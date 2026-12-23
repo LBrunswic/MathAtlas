@@ -11,7 +11,8 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff
 Programme target `T-loc-c0-metric-causality`, part 2 (layer 3, model `C0`; DEC-310). Source:
 Sbierski, arXiv 1507.00601, Definition 2.15 (`InexSchwarzschild2.tex:406`), Remarks 2.3 and 2.16,
 Lemma 2.17 (`:425`).
-No label is marked: `schwdef:extension` is a definition with a reading (OQ-115), see SCOPE.
+No label is marked. Definition 2.15 and Lemma 2.17 as printed, with no time orientation of `M̃`, are in
+`Lorentz.C0Extension.Extension`, marked there.
 
 > A $C^k$-extension of $(M,g)$ is a smooth isometric embedding $\iota : M \hookrightarrow \tilde{M}$
 > of $M$ into a proper subset of a Lorentzian manifold $(\tilde{M}, \tilde{g})$, where $\tilde{M}$
@@ -57,7 +58,7 @@ Minkowski space (`minkowskiSlab_isSpacetimeExtension`).
 | `M` connected | ⚠ weakened: only in `preserves_or_reverses`, `isSpacetimeExtension_or_dual` |
 | `M̃` connected | ⚠ weakened: only in `exists_timelikeArc_leaving`, `exists_leaving` |
 | `ι(M)` a proper subset | ✓ carried: `range ι ≠ univ` |
-| `M̃` not assumed time-oriented | ⚠ strengthened: a `TimeOrientation` of `M̃` (OQ-115) |
+| `M̃` not assumed time-oriented | ⚠ strengthened: a `TimeOrientation` of `M̃` (OQ-115). Not asked in `Lorentz.C0Extension` |
 
 ## SCOPE (disclosed)
 
@@ -66,8 +67,9 @@ Minkowski space (`minkowskiSlab_isSpacetimeExtension`).
   a non-orientable `M̃` to a double cover is not here.
 * `N` is non-empty in `chartIso` and `isSpacetimeExtension`, as lean-causal's definition asks, and
   in `exists_timelikeArc_leaving` and `exists_leaving`.
-* Lemma 2.17 is proved for a time-oriented `M̃` only; its proof orients a neighbourhood of a
-  boundary point. The curve of `exists_leaving` is chronal in lean-causal's sense, not C¹.
+* Lemma 2.17 is here for a time-oriented `M̃` only. Without a time orientation, as printed, it is
+  `TimeOrientation.IsCkExtension.exists_timelikeCurve_leaving` (`Lorentz.C0Extension.Extension`), whose
+  proof orients a neighbourhood of a boundary point. The curve of `exists_leaving` is chronal in lean-causal's sense, not C¹.
 * `≤` and `≪` are those of piecewise C¹ curves (docs/DESIGN.md, § 4).
 * `Metric.pullback` is shown continuous only. That it is C^n for `gM` of class C^n and `ι` of class C^{n+1} is
   `Metric.IsCkMetric.pullback` (`Lorentz/StructureGlue/Regularity.lean`); Lipschitz regularity is not treated.

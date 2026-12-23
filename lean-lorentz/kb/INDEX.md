@@ -57,3 +57,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0049](entries/0049-the-second-bianchi-identity.md) | pattern | The second Bianchi identity, and the curvature in a frame |
 | [0050](entries/0050-two-developments-from-past-sets.md) | pattern | Past sets of Minkowski space, and two developments of the same data for the Born–Infeld equation |
 | [0051](entries/0051-products-with-a-euclidean-space.md) | pattern | Products with a Euclidean space: global hyperbolicity without limit curves |
+| [0052](entries/0052-manifolds-without-time-orientation.md) | pattern | Lorentzian manifolds without a time orientation, extensions, and Cauchy hypersurfaces as Sbierski defines them |

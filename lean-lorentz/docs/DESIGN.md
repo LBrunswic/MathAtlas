@@ -92,6 +92,10 @@ the equality of the two relations is not proved here.
   is given by the piecewise C^n timelike curves of `W`, every `n ≠ 0` (`Lorentz/C0Curves/Smoothing.lean`,
   `causality_lt_iff_exists_curveOn_Icc`; chords in a chart, no exponential map). So `≪` is Sbierski's, and his
   definitions are in `Lorentz/C0Curves/`. The second is cited. Locally Lipschitz timelike curves are not treated.
+- **A Lorentzian manifold without a time orientation** is a `Metric` with no `TimeOrientation`; its timelike curves are
+  `Metric.IsPiecewiseTimelikeCurve`. It has no `Causality`: a causal argument is made on a neighbourhood with a time orientation
+  (`Metric.exists_nhds_timeOrientation`) and its curves brought back (`Metric.IsPiecewiseTimelikeCurve.opens_val`). So the extensions of
+  Sbierski's Definition 2.15 (`TimeOrientation.IsCkExtension`) ask none (`Lorentz/C0Extension/`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and

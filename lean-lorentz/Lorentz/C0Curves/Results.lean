@@ -90,7 +90,7 @@ The declarations:
   orientation, which the paper does not name, is any one.
 * Def 2.10: the ends `a < b` are real numbers, as printed. A curve over an unbounded interval, as at :586,
   is read after a bounded change of parameter, or by the package's end points, defined over every interval.
-* Def 2.12, Cauchy hypersurfaces, is not here (OQ-114).
+* Def 2.12, Cauchy hypersurfaces, is in `Lorentz.C0Extension.Cauchy`, not marked (OQ-114).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
