@@ -2862,3 +2862,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 70200be8 3da05676 e0b9518a, ledgers d739b21a, statuses 04af1c87 d31a1df4
 - wall time: 07:29–08:22; agents in parallel: 3
 - next: the three promoted targets
+
+## 2026-12-23 09:33 · wave of 3 · T-bbs-ds-region-shapes, T-bbs-ds-annulus-full-turn, T-bbs-ads-tachyon-line
+- T-bbs-ds-region-shapes: closed, more than asked; audit minor (rounds 1 and 2, exact pairs, predicted sha256 checked). Under its hypotheses a de Sitter region is an annulus or a disc with one BTZ-like point; two isolated ends never occur without a singular point of another kind. bbsthm:thierry for a surface of the class: only (I2) and the cited input are left (thierry_of_hyphyp). Not a proof of the theorem; both rows partial.
+- T-bbs-ds-annulus-full-turn: closed; audit minor (rounds 1 and 2, texts). The de Sitter half of bbsprop:hyphyp for a region without singular point in its closure. The other half is bbsprop:hypdegree0, of which nothing is in Lean; its roadmap block now states the hypotheses in full.
+- T-bbs-ads-tachyon-line: closed; audit minor (round 1), then a second auditor who recomputed the signs from the text alone. The two singular lines have the same sign in each convention: OQ-187, to the author, with OQ-179. The closer corrected a sentence of the first auditor before it went to the author (in the literal convention l.1235–1237 stands, reason included).
+- a remark for the author on l.2191–2192 (a white hole and a black hole need a third singularity), not an error.
+- not_degreeZero_of_adjacent was left out of the decls of bbsprop:hyphyp: tools/restate.py reads a name starting with not_ as a refutation.
+- new planned target T-bbs-ads-photon-lines (l.1429, the light-like lines); promoted: T-bbs-ads-tachyon-singular.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub red on ett, ers-predictability, sbierski-mghd, sbierski-schwarzschild (ledger drift: /ett-programme has uncommitted work in lean-causal, on which they are built) and on gate-tests, which runs the same check. No commit of this wave touches them.
+- commits: a03e8ba1 143aa324 1e1aa3ae, ledgers 74275140
+- wall time: 08:24–09:33; agents in parallel: 3 closers, then auditors
+- next: plan (fifty-eighth, BBS): bbsprop:hypdegree0 and the tachyons in bbscor:Lclosed
