@@ -1623,13 +1623,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:spectral_gap_tori"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-egf-sg-gabber-galil", "T-egf-sg-burger-torus", "T-egf-sg-torus-domination"]
 evidence = "Added by the planning run of 2026-12-23 (SYNTHESIS.md, 'What the literature does not settle', item 4, and the open point 'sharper sampling-time bounds': every constant of Quant/ and Alpha/Torus is proportional to 1/(1 − ‖P‖)). The certificate below was found and checked by the planner OUTSIDE Lean (scratch scripts, not archived); it is a proof obligation, not a source. New file lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean; imports EGF.SpectralGap.GabberGalilTorus. Method: exactly gabberGalilTorus_sum_le (GabberGalilTorus.lean:408): for non-negative square-summable a on ℤ² with a 0 = 0, 2 a(z) a(Az) ≤ w_A(z) a(z)² + w_A(z)⁻¹ a(Az)² with w_{A⁻¹}(Az) w_A(z) = 1, so the form is at most sup_z ¼ Σ_A w_A(z); then normGap_of_oneSidedGap_zero / normGap_of_nonneg_test_zero (TorusDomination.lean:631, :613) and torusUniformKernel_gaps_of_normGap (BurgerTorus.lean:1226) for every translation. The frequencies move by A⁻ᵀ (inv_transpose_matS, inv_transpose_matT, BurgerTorus.lean:1012, :1021), so the tables below are used after swapping the two coordinates; S is unchanged up to sign. (1) MINIMAL FOUR MOVES, weights by the direction of z = (x, y) ≠ 0, for S(x,y) = (−y,x), S⁻¹, T(x,y) = (x+y,y), T⁻¹(x,y) = (x−y,y), with s = 183/200, t = 59/80, τ = 9/10, σ = 24/25. S and S⁻¹ have the same weight w_S: s if |x| > |y| > 0, 1/s if |y| > |x| > 0, 1 if |x| = |y|, σ if y = 0, 1/σ if x = 0. w_T: t if xy > 0; for xy < 0: 1/t if |x| > |y|, 1 if |y| > |x|, 1/τ if |x| = |y|; 1 if y = 0; τ if x = 0. w_{T⁻¹}(x, y) = w_T(−x, y). Largest row sum: ¼(2/s + t + 1) = 92593/94400 ≈ 0.980858, at |y| > |x| > 0; the row |x| > |y| > 0 gives ¼(2s + t + 1/t) ≈ 0.98084. The product relations and the bound were checked in exact arithmetic on all |x|, |y| ≤ 60; the weights depend on the cell only, so the proof is a finite case analysis. Statement: minimalMoves_normGap_sharp : ∀ b, NormGap (markovOp₀ …) (92593/94400), and minimalMoves_gaps_sharp in the form of minimalMoves_gaps (BurgerTorus.lean:1314). It improves the conditional 0.9824815 of T-egf-sg-cited-kesten, with no hypothesis: say so in SCOPE, without touching that file. (2) UNIT SHEARS {T^±1, U^±1}, U(x,y) = (x,y+x): on each open cell the weights are 1/√2, 1/√2 for the two moves going up, √2 for the move to the parent and 1 for the move across the axis, row sum 1 + 2√2; rays with ω = 7/8 for (1,0) → (1,±1) and 1/ω back, 1 for the fixed ray, 1/√2 up from |x| = |y|. So ‖P_b‖ ≤ (1 + 2√2)/4 ≈ 0.957107 for every b. (3) EQUALITY for the unit shears at b = 0: the primitive frequencies above (1, 1) form a binary tree (Stern-Brocot; depth = sum of the partial quotients) and the fourth move matches (x, y) with a frequency of the same depth in the neighbouring quadrant; the radial function 2^{−depth/2} cut at M levels has Rayleigh quotient → (1 + 2√2)/4. Pattern: exists_test_burgerMoves and norm_markovOp₀_burgerMoves_zero (GabberGalilTorus.lean:735, :790). Numerically 0.94407 at depth 16. (4) Optional: the exact norm of the minimal four moves at b = 0 stays OPEN; finer cells give numerically 0.98071, and finite blocks at least 0.97678 (|x|, |y| ≤ 300). A lower bound close to it by the two-type radial function may be added; an exact value is not asked for. Corrections: none. OQ-178 (a) quotes 23/2640; if it is ruled yes after this closes, the text can take the better constant."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23)"
+commit = "b418bec8"
 
 [[target]]
 id = "T-egf-alpha-universal-criterion"
@@ -1638,13 +1639,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:universality_true"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-egf-alpha-limits", "T-egf-alpha-kozlov"]
 evidence = "Added by the planning run of 2026-12-23, settling the point T-egf-alpha-limits left undecided (the conclusion of Theorem B.1 for a policy bounded below with no finite λ̂ ~ λ). The proofs below are the planner's, by hand; each step is a proof obligation. New file lean-egf/scaffold/EGFScaffold/Alpha/Liouville.lean; imports EGF.UniversalFamily, EGF.UniversalityErgodic, EGF.Alpha.Limits. Setting: lam a finite non-zero measure on a measurable S, π a Markov kernel. def IsSuperharmonic lam π g: g bounded measurable and ∫ g dπ(x) ≤ g(x) for lam-a.e. x. (1) NECESSITY, no nonsingularity: if g is superharmonic, bounded and not a.e. constant then ¬ IsUniversalPolicy lam π (UniversalFamily.lean:113). Proof: choose probabilities F_init, F_term ≪ lam with ∫ g dF_init < ∫ g dF_term; for every finite outflow F ≪ lam the defect D = F_init + Fπ − F_term − F has ∫ g dD ≤ ∫ g dF_init − ∫ g dF_term < 0, so the two errors are at least a constant over sup|g|. It strengthens isKernelErgodic_of_isUniversalPolicy (UniversalityErgodic.lean:1620), the case g = 1_A. (2) SUFFICIENCY, for lam.bind π ≪ lam: if every bounded superharmonic function is a.e. constant then IsUniversalPolicy lam π. Proof: L the transfer on L¹(lam); the closure of the convex cone {h − Lh : h ∈ L¹, h ≥ 0} is all of L¹₀; otherwise Hahn-Banach (ProperCone.hyperplane_separation_point, Mathlib/Analysis/Convex/Cone/Dual.lean:132, or geometric_hahn_banach_closed_point) gives a continuous functional non-negative on the cone and negative at some mean-zero φ; it is integration against a bounded g (no (L¹)* = L^∞ was found at the pin by a quick grep: for a finite measure restrict it to L², use Riesz there, and bound g from |ℓ(1_A)| ≤ ‖ℓ‖ lam A; a mathlib-scout question), g is superharmonic, hence constant, so ⟨g, φ⟩ = 0, a contradiction. Then truncate h to a bounded density. (3) universal_iff_superharmonic_const, (1) and (2) together; recover Theorem B.1 under ergodicity (universal_iff_ergodic, UniversalityErgodic.lean:1632): for an invariant finite λ̂ ~ λ the integral of g − πg against λ̂ is 0. (4) TWO MOVES: T : S ≃ᵐ S ergodic for the finite lam it preserves, p measurable with 0 < p < 1 a.e.: IsUniversalPolicy lam (stepKernel T p hp) (Limits.lean:221). Proof: d = g∘T − g satisfies p d ≤ (1 − p) d∘T⁻¹, so {d < 0} is mapped into itself by T, hence a.e. invariant; it is not conull, as ∫ d = 0; so d ≥ 0, d = 0 and g is constant. No integrability of log(p/(1 − p)), no continuity, no invariant measure. (5) Instances: the half-circle policy (halfCirclePolicy, irrational θ) is universal although it has no non-zero finite invariant measure ≪ λ (halfCircle_limits); one ergodic translation of 𝕋^d with its inverse, or one ergodic automorphism of 𝕋^d with its inverse, under ANY softmax head; assemble halfCircle_universal_without_invariant. Scope to disclose: two moves inverse to each other; p ≥ 3 moves with general weights are not covered, and universality can fail there (T-egf-alpha-not-universal). No rate. No corrections entry: v2's Theorem B.1 is not wrong, its hypothesis is not necessary; a strengthening belongs to the new iteration (DEC-303)."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23)"
+commit = "b418bec8"
 
 [[target]]
 id = "T-egf-alpha-not-universal"
@@ -1653,7 +1655,7 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:universality_true"]
-status = "planned"
+status = "ready"
 owner = "closer"
 priority = 8
 depends = ["T-egf-alpha-universal-criterion"]
@@ -1668,13 +1670,14 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:sampling_theorem"]
-status = "active"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-egf-quant-stopping", "T-egf-quant-alpha", "T-egf-alpha-conductance"]
 evidence = "Added by the planning run of 2026-12-23 (SYNTHESIS.md, 'What the literature does not settle (quantitative)', item 2: lower bounds on 𝔼τ from bounded densities; V5, 'is O(log(1/ε)/gap) the right order?'). The arguments are the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/Quant/LowerBound.lean; imports EGF.Quant.Stopping, EGF.Quant.Alpha, EGF.Alpha.Conductance. Setting: F a GenerativeFlow with policy π on (S, lam), F_init a probability with F_init ≤ K • lam, s_τ the sampled state under F.pathLaw (Sampling.lean:825), τ ≥ 1. (1) One step: the law of s_t, on the event that the chain has not stopped, is at most F_init π^{t−1} (pathLaw_map_state, :1291, or chainLaw_eq, :1598; occ_succ, :250); so if lam π ≤ lam, P(τ ≥ t, s_t ∈ B) ≤ K lam(B). (2) λ-PRESERVING WEIGHTS (constant weights included): with κ = K lam(B) and q = P(s_τ ∈ B), P(τ > n) ≥ q − nκ for every n, hence 𝔼τ = Σ_{n≥0} P(τ > n) ≥ q²/(2κ). (3) For a flow with virtual errors: q ≥ F_term(B) − ε by the sampling theorem (sampling_theorem, :1636, with the ½-normalized distance: state the constant exactly). Concrete instance, minimal four moves at any translation, F_init = λ, F_term = M 1_B λ with λ(B) = 1/M: 𝔼τ ≥ (1 − ε)² M/2, against the upper M(T + 1) + 1: the order M is right up to the factor log(1/ε)/gap. At M = 10, ε = 1/100: at least 4.9. (4) CONDUCTANCE CLASS (T-egf-alpha-conductance): λ̂ = hλ invariant with h ∈ [a/A, A/a]: F_init ≤ K (A/a) λ̂ and λ̂(B) ≤ (A/a) λ(B), so 𝔼τ ≥ (a/A)² q²/(2Kλ(B)); e^{−4B} for edge-symmetric logits in [−B, B]. (5) ANY WEIGHTS on p ≥ 2 invertible λ-preserving moves: λπ ≤ pλ, so P(τ ≥ t, s_t ∈ B) ≤ K p^{t−1} λ(B); if q ≥ 2Kλ(B), 𝔼τ ≥ (q/2)(⌊log_p(q/(2Kλ(B)))⌋ + 1). Reading for the experiments (T-egf-alpha-policy-diagnostic): a trained flow whose 𝔼τ is below (2) steers, i.e. its weights are far from λ-preserving. Whether log M is attained by some weights is open and not asked for. Each theorem with one concrete instance. No corrections entry."
 added = "2026-12-23"
 proposed_by = "egf-planner (planning run of 2026-12-23)"
+commit = "b418bec8"
 
 [[target]]
 id = "T-egf-sg-torus-dim"
@@ -1728,7 +1731,7 @@ stream = "lean"
 kind = "close"
 paper = "egf"
 labels = ["theo:universality_tori"]
-status = "planned"
+status = "ready"
 owner = "closer"
 priority = 10
 depends = ["T-egf-sg-four-moves-sharp", "T-egf-quant-families", "T-egf-quant-alpha", "T-egf-quant-mse"]
