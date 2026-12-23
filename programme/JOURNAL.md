@@ -1825,3 +1825,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - every field of Causal.CBG.Geometry for smooth structures of a local class is now in Lean or a short assembly, but the restart: T-loc-vacuum-restart, whose exact statement and missing pieces the last audit wrote.
 - ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (2630 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
 - next: T-loc-vacuum-restart, then T-loc-vacuum-geometry; a planning run
+
+## 2026-12-23 · wave of 4, extended · T-loc-vacuum-restart, T-lor-null-geodesics, T-loc-quasilinear-reading, T-loc-quasilinear-inextensible, T-abs-gluing-pre-pushouts
+- T-loc-vacuum-restart (layer 3): Sbierski's Theorem 3.6 and the restart fields of Causal.CBG.Geometry for a class of smooth metrics with local uniqueness, a named hypothesis. The audit checked clause by clause that his Theorem 2.6 (cited) gives it for the Ricci-flat metrics; it is proved for flat metrics, and false for all smooth metrics in dimension two. mghdthm:NotMCGHD stays partial: no Ricci tensor, OQ-186 open.
+- T-lor-null-geodesics (layer 3): a causal curve without ≪ between its ends is a null geodesic up to its parameter; corners; a causal curve in an achronal set stays causal for a second metric that agrees on one side.
+- T-loc-quasilinear-reading (layer 3): the properties of a development read in ℝ^{d+1}; ten ERS theorems applied to g(u, du), the hypotheses left listed per row (local uniqueness, the frontier step, the slice restart).
+- T-loc-quasilinear-inextensible (layer 3): found done by the audit of the previous one, written by the auditor and audited by another agent.
+- T-abs-gluing-pre-pushouts (layer 1, exclusive): group 2 of 6, eleven sites, no statement changed.
+- Two parallel closers had proved one lemma under one name; the more general one stays.
+- A finding on ghd_02_19.tex:880 was dropped by the audit as unfair to the authors.
+- the auditor of the restart assembled the Geometry of the class and derived the maximal development from it: T-loc-vacuum-geometry started at once.
+- binders: ers-predictability 28, 27, 6; sbierski-mghd 19, 19, 9; sbierski-schwarzschild 30, 30, 4
+- ladder: 474/474 pairs. gates: lean-causal ✓, lean-lorentz ✓ (2940 strict declarations), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- next: T-loc-vacuum-geometry; a planning run
