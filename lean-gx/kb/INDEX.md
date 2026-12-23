@@ -1103,3 +1103,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1098](entries/1098-a-hyperbolic-region-without-cone-point-w.md) | pattern | A hyperbolic region without cone point whose circle develops onto ℝP̃¹ is a disc: HypExpDisc.exp_disc |
 | [1099](entries/1099-two-hs-maps-from-a-connected-open-set-of.md) | pattern | Two HS-maps from a connected open set of HS² that agree near one point agree: HypExpDisc.IsHSMap.eqOn |
 | [1100](entries/1100-every-element-of-so-1-2-fixes-a-point-of.md) | pattern | Every element of SO₀(1,2) fixes a point of the closed disc: HypExpDisc.exists_fixed |
+| [1101](entries/1101-read-by-the-charts-as-g-c-near-every-t-d.md) | pattern | « Read by the charts as G • c near every t » does not determine a path where c stops: HypComplete.IsCoherentReading |
+| [1102](entries/1102-from-limits-along-paths-to-a-limit-withi.md) | pattern | From limits along paths to a limit within an open set, and at the points of a horocycle: HypComplete.exists_limit_within, exists_limit_horoball |
+| [1103](entries/1103-a-path-of-near-an-apex-without-metric-an.md) | pattern | A path of ℍ² near an apex, without metric and without link type: HypComplete.ConeChart.exists_lift, gaugeSq_le, photonB_cases |

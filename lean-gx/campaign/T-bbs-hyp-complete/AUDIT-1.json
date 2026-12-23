@@ -1,0 +1,246 @@
+{
+ "target": "T-bbs-hyp-complete",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean statements are right, not vacuous, and nothing is hidden; the refutation of the first title is right. Minor: one sentence of the REPORT on N65 is too strong, and six docstring wordings.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HSHypComplete.lean": "763999676216c648aaf577e8bb0f63d12c1fb70714354bd0a9b615b415970939",
+  "same file with master_text.7_docstring_edits": "c8a6fee6ebbc955c7df86d6d2b8d5a682b8ea355bed1d136cf4122ce1dd77765",
+  "that file renamed by the rules of grad16.py": "6ccc748f991d91564e4d4ade5a7adf0bbc2e565128f1a2547a417f378b06628d"
+ },
+ "labels": [
+  {
+   "label": "(none; consumer bbsprop:hypdegree0)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No bold label. l.1933–1936 has no \\label; metric completeness, finite type and cusps are disclosed as absent. Row bbsprop:hypdegree0 gets no Lean file."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true: exit 0, no output, for the file as audited and for the file with the docstring edits. #print axioms on the 106 declarations: 105 propext, Classical.choice, Quot.sound; exists_const none. Renamed copies by the rules of grad16.py: HSHypExpDisc first, then HSHypComplete compiled against its olean, exit 0, no output; the line « open Set Filter Topology GX » is left as it is and is not ambiguous. No lake build run."
+ },
+ "checks": {
+  "a_title_false": "Right. The first title, written out as one Lean proposition for M = HS² (hypotheses in its order), is refuted by exists_path_without_limit (scratch file, standard axioms). All hypotheses hold: IsSingularHSSurface, the region, compact closure, c continuous on [0, 1] in ℍ²_b, ℓ continuous on [0, 1[ in H ∖ sing, the readings at every t.",
+  "a_N65": "N65 § 2 step 0 says « G • c, G ∈ SO₀(1,2) locally constant ». If for each chart e there is one locally constant function Γ e of t, the conclusion of the first title holds in full, stops of c allowed: proved in a scratch file with standard axioms, from exists_limit_of_coherent (text under optional_lean). So the note is right in that reading and silent on the other; the planner's title chose the other. The REPORT says « the same gap is in N65 »: too strong.",
+  "b_uses": [
+   {
+    "where": "N65 § 2 step 1, start (small c)",
+    "use": "none: for small c, B_c lies in the target of the chart e at z",
+    "served_by": "no completeness needed"
+   },
+   {
+    "where": "step 1, « continued along the geodesics ending at p »",
+    "use": "j is constructed by growing B_c, not path by path; along one geodesic, an injective c",
+    "served_by": "exists_limit_hsMap (exists_limit also applies, by frequently_ne)"
+   },
+   {
+    "where": "step 1 and T-bbs-hyp-first-cone, the limit at every boundary point of B_c in ℍ²_b",
+    "use": "X with β(X) = c",
+    "served_by": "exists_limit_horoball, C = c²"
+   },
+   {
+    "where": "step 1, extension beyond a regular horocycle",
+    "use": "near X, j = e.symm ∘ (G • ·) on B_c, one G",
+    "served_by": "exists_limit_horoball, second conclusion (derived in a scratch file). The end of the horocycle at p is covered by e.symm. The gluing of the local extensions and the compactness off p are left to T-bbs-hyp-first-cone; neither uses completeness"
+   },
+   {
+    "where": "step 1, c = ∞, « the map on all of ℍ²_b »",
+    "use": "union of the maps on the B_c, equal by IsHSMap.eqOn",
+    "served_by": "no completeness needed beyond the extension at each finite c"
+   },
+   {
+    "where": "step 1, injectivity on [X, p[: j(gX) = x",
+    "use": "j → x along [P₂, X[ and j ∘ g = j there; gX ∈ B_c, where j is continuous with regular values",
+    "served_by": "exists_limit_horoball, then uniqueness of the limit (M Hausdorff)"
+   },
+   {
+    "where": "thin sector at X, continued beyond ∂ℍ²_b",
+    "use": "j → x along a ray, radial reading; e.symm beyond p",
+    "served_by": "exists_limit_horoball for the limit along any path of B_c, then ConeRecut.radial, or exists_isConeRecut_of_ray"
+   },
+   {
+    "where": "step 2, T-bbs-hyp-exp-disc, along the boundary arc",
+    "use": "none; the limits at the points of ∂ℍ²_b come from the side maps k",
+    "served_by": "exp_disc has no completeness hypothesis. The theorems audited here say nothing at a point of ∂ℍ²_b, and nothing asks them to"
+   },
+   {
+    "where": "step 3, T-bbs-cone-recut, T-bbs-cone-recut-circle",
+    "use": "none; j and its limit are hypotheses",
+    "served_by": "not needed"
+   },
+   {
+    "where": "end, T-bbs-hypdegree0, induction over (U, A′)",
+    "use": "step 1 again on U, not compact, with closure H the same compact set",
+    "served_by": "exists_limit_horoball: M is not asked compact"
+   },
+   {
+    "where": "a path that may stop",
+    "use": "occurs nowhere in N65 § 2 except in the wording of step 0; the paths used are geodesics",
+    "served_by": "exists_limit_hsMap has no condition on c in any case"
+   },
+   {
+    "where": "N65 § 3, T-bbs-hypdegree0-hyperbolic (outside § 2), H = ℍ²_b/⟨f⟩",
+    "use": "j onto H and the quotient",
+    "served_by": "not one of the theorems here, and not needed from them: surjectivity should follow by IsHSMap.eqOn on small balls; by hand, to be written in that target"
+   }
+  ],
+  "b_conclusion": "No gap remains from completeness. The route of N65 § 2 is unchanged.",
+  "c_statements": "#check of the five theorems: only [TopologicalSpace M] as instance; hypotheses IsSingularHSSurface, H ∈ A.hypRegions b, IsCompact (closure H), and those on j, c, ℓ, S, X. Conclusions in full: y ∈ H, convergence, and for every e ∈ A.atlas at y one G for the whole germ and e y = G • (endpoint). G depends on e, as it must. A chart at y exists iff y ∉ A.sing (support_eq).",
+  "c_singular": "y ∈ H is regular, or an apex with link at p̄ over a point of ℍ²_b (time-like), of any cone angle, trivial holonomy included. Photons: y ∉ A.photonPart is proved for every regular photon and every singular point whose link has a light-like p (mem_photonPart_iff_minkQ), so light-like, trivial-holonomy, cuspidal and extreme BTZ-like points alike, by photonB_cases without the type. closure H ∖ H is made of photons (frontier_hypRegion_subset_photonPart).",
+  "d_first_cone": "exists_limit_horoball gives alternative (b)'s « j → x at X within B_c » word for word, x = y when y is singular, and the extension at a regular y. radial asks a connected W of polar parameters, points in B_c, and the limit along one path of W of height tending to 0: the limit within B_c gives it for every such path (derived in a scratch file for any path of B_c ending at X). The roadmap's « along one path only » is out of date. In the notes C = c².",
+  "e_instances": "All hypotheses at once: exists_limit, instance_hs2 and instance_suspension (singular limit); exists_limit_hsMap, instance_hs2 with instance_hsMap; exists_limit_horoball, instance_hs2 with instance_horoball, put in one statement in a scratch file, with X ∈ closure as well, so exists_limit_within too, by exists_nhds_cone; exists_limit_of_coherent by either. No instance of exists_limit_horoball with a singular limit is given; not needed for non-vacuity.",
+  "f_docstrings": "Every declaration cited exists and says what is claimed, but for the wordings in master_text.7. l.1933–1936 and l.1862 checked; the quotation of l.1933–1936 is exact.",
+  "overlap": "exists_nhds_cone contains HypExpDisc.exists_nhds_isPreconnected (S = ℍ²_b, by convex_cone). Keep both: the second is in a file audited clean and imported here; to derive it, exists_nhds_cone would have to move there. No name clash.",
+  "scope": "The closer's files are HSHypComplete.lean and its campaign directory. The other changes in git status (HSConeRecut, HSHypExpDisc and their directories, roadmap.toml by the master, lean-causal, lean-egf, lean-lorentz, references) are not of this target."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hyp-complete/REPORT.json, scope_findings[0]",
+   "what": "« The same gap is in N65 § 2 step 0 » is false when G is read as a locally constant function of t for each chart; the statement is then true.",
+   "fix": "master_text.8_report_edits, first pair"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-hyp-complete/REPORT.json, labels[0].hypotheses[2]",
+   "what": "« Needed » said of the condition « constant near no t »; the counterexample shows that some condition is needed, and SCOPE (c) says so.",
+   "fix": "master_text.8_report_edits, second pair"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHypComplete.lean:25, 43, 71, 76, 1275",
+   "what": "« the hypotheses of the target », « (not in the target) », « as the target states them » become false once the title is corrected; « the condition on c is needed » says more than exists_path_without_limit.",
+   "fix": "master_text.7_docstring_edits, pairs 1 to 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSHypComplete.lean:78",
+   "what": "« $\\Sigma$ closed, connected » is between quotation marks and is not the text of l.1862.",
+   "fix": "master_text.7_docstring_edits, pair 6"
+  }
+ ],
+ "master_text": {
+  "1_note": {
+   "file": "papers/bbs/certificate/curation.toml",
+   "row": "bbsprop:hypdegree0",
+   "field": "notes",
+   "old": "such a pair is allowed but none is constructed (GX/BBS/HSHypExpDisc.lean).",
+   "new": "such a pair is allowed but none is constructed (GX/BBS/HSHypExpDisc.lean). T-bbs-hyp-complete (2026-12-23), another step: on a singular HS-surface, compact or not, a hyperbolic region H of sign b and compact closure is complete in this sense. Let j be a continuous map from an open set S of HS² to the regular points of H, read in the charts near each point as an element of SO₀(1,2). Then j has a limit in H, regular or singular, at the end of every path that converges in ℍ²_b and lies in S before its end (exists_limit_hsMap); and, when S is a horodisc of ℍ²_b, at every point of its horocycle (exists_limit_horoball; GX/BBS/HSHypComplete.lean). l.1934 says « a complete hyperbolic surface », a property of a metric; no metric on H is defined in Lean.",
+   "sentence": "T-bbs-hyp-complete (2026-12-23), another step: on a singular HS-surface, compact or not, a hyperbolic region H of sign b and compact closure is complete in this sense. Let j be a continuous map from an open set S of HS² to the regular points of H, read in the charts near each point as an element of SO₀(1,2). Then j has a limit in H, regular or singular, at the end of every path that converges in ℍ²_b and lies in S before its end (exists_limit_hsMap); and, when S is a horodisc of ℍ²_b, at every point of its horocycle (exists_limit_horoball; GX/BBS/HSHypComplete.lean). l.1934 says « a complete hyperbolic surface », a property of a metric; no metric on H is defined in Lean.",
+   "note": "The old text is in dry17, not in the hub's file; it occurs once. In dry17 the sentence of T-bbs-cone-recut follows it. Changed from the draft: the surface and the sign named, the regular values of j, « lies in S before its end », the limit may be singular."
+  },
+  "2_blocked_on": {
+   "applies_to": "blocked_on_after_wave of lean-gx/campaign/T-bbs-hyp-exp-disc/AUDIT-2.json",
+   "old": "the completeness of H, in the form of the limit of a path read in the charts (GX/BBS/HSHypComplete.lean)",
+   "new": "the completeness of H, of compact closure, in the form of the limits, along paths and at the points of a horocycle, of a map to H read in the charts as elements of SO₀(1,2) (GX/BBS/HSHypComplete.lean)",
+   "why": "« The limit of a path read in the charts » is the statement that is false when the path stops. The rest of the text is right for this target."
+  },
+  "3_kb": [
+   {
+    "title": "« Read by the charts as G • c near every t » does not determine a path where c stops: HypComplete.IsCoherentReading",
+    "body": "Let ℓ be a path of a singular HS-surface with e (ℓ t′) = G • c t′ near every t, G ∈ SO₀(1,2) chosen for each t. On an interval where c is constant, G is determined only up to the stabiliser of c t, and ℓ can turn there: exists_path_without_limit, c converges in ℍ²_b and ℓ goes to infinity. Remedies: c constant near no t (∃ᶠ t′ in 𝓝[Ico 0 1] t, c t′ ≠ c t; exists_limit; an injective c has it, frequently_ne), or ℓ = j ∘ c with j an HS-map on an open set (exists_limit_hsMap, no condition on c). IsCoherentReading is the common form: the elements persist, and two charts differ by the chart change."
+   },
+   {
+    "title": "From limits along paths to a limit within an open set, and at the points of a horocycle: HypComplete.exists_limit_within, exists_limit_horoball",
+    "body": "If a map has a limit along every path that ends at X, and X has arbitrarily small open neighbourhoods W with W ∩ S connected, it has a limit at X within S: join the points of a sequence by paths in the W n ∩ S, put them on one path (exists_concat, parameter t/(1 − t)), and interleave two sequences to compare their limits. For S the rays over a convex cone, exists_nhds_cone gives the W; it contains HypExpDisc.exists_nhds_isPreconnected as the case S = ℍ²_b. horoball b p C is {σ ∈ ℍ²_b : B(p, σ)²/(−Q(σ)) < C}, so C is the square of the gauge; convex_cone_horoball, mem_closure_horoball."
+   },
+   {
+    "title": "A path of ℍ² near an apex, without metric and without link type: HypComplete.ConeChart.exists_lift, gaugeSq_le, photonB_cases",
+    "body": "In a cone chart at y, singular (coneChart_of_link) or regular (exists_coneChart_of_regular), a path off the apices read along c is [E (S r), T r] with [cos T p + sin T w(S)] = g • c for one g. For c on [t₁, t₂] reparametrise by projIcc, on [t₁, 1[ by 1 − (1 − t₁)/(1 + |r|). gaugeSq_le: for Q(p) ≤ 0, B(p, σ)²/(−Q(σ)) changes from σ to τ by a factor at most (√R + √(R − 1))², R = coshSq σ τ = B(σ, τ)²/(Q(σ)Q(τ)). At a light-like p, B(p, w(·)) is negative (use the gauge), or has a zero s₀ (the path stays between two consecutive points of s₀ + ℤ), or is positive (no point of ℍ²_± at small height): photonB_cases, noEscape_null, no_limit_null."
+   }
+  ],
+  "4_strict_docstrings": "None: no strict file of GX/BBS cites l.1933–1936 or the completeness of H. SCOPE (a) of HSHypExpDisc stays true.",
+  "5_roadmap": {
+   "file": "roadmap/roadmap.toml",
+   "edits": [
+    {
+     "target": "T-bbs-hyp-complete",
+     "field": "title",
+     "old": "BBS § 5 (l.1932–1936, « every hyperbolic region is a complete hyperbolic surface with cone singularities […] and cusps »), research (N65 § 2, step 0): hyperbolic regions with compact closure are complete. A : SingularHSStructure M, IsSingularHSSurface M A, H ∈ A.hypRegions b, closure H compact; c : ℝ → HS² continuous on [0, 1] with values in ℍ²_b; ℓ : ℝ → M continuous on [0, 1[ with values in H ∖ A.sing, such that for every t ∈ [0, 1[ and every e ∈ A.atlas with ℓ t ∈ e.source there is G ∈ SO₀(1,2) with e (ℓ t′) = G • c t′ for t′ ∈ [0, 1[ near t. Then ℓ converges at 1⁻ to a point of H (regular, or a singular point of H); if that point y is regular, every chart e at y has e (ℓ t) = G • c t for t < 1 near 1 and one G, and e y = G • c 1. No hypothesis on the cone angles, on the degrees of the photons, nor on closed causal curves. File lean-gx/GX/BBS/HSHypComplete.lean; instances HS² and the suspension of an elliptic circle of any cone angle θ > 0 (GX.exists_elliptic_coneAngle), H its region of either sign",
+     "new": "BBS § 5 (l.1933–1936, « every hyperbolic region is a complete hyperbolic surface with cone singularities […] and cusps »), research (N65 § 2, step 0): hyperbolic regions with compact closure are complete, along paths read in the charts. « HS-map »: j from a set S ⊆ HS² to M, continuous on S, such that at every point σ of S j σ ∉ A.sing and for every e ∈ A.atlas with j σ ∈ e.source there is G ∈ SO₀(1,2) with e ∘ j = G • near σ in S. A : SingularHSStructure M, IsSingularHSSurface M A, H ∈ A.hypRegions b, closure H compact. (1) Let j be an HS-map on an open S ⊆ HS² with j(S) ⊆ H, and c : ℝ → HS² continuous on [0, 1] with values in ℍ²_b, c t ∈ S for t ∈ [0, 1[. Then j ∘ c converges at 1⁻ to a point y of H (regular, or a singular point of H); if y is regular, every chart e at y has one G ∈ SO₀(1,2) with e ∘ j = G • near c t for every t < 1 near 1, and e y = G • c 1. (2) Let c be continuous on [0, 1] with values in ℍ²_b and constant near no t ∈ [0, 1[; let ℓ : ℝ → M be continuous on [0, 1[ with values in H ∖ A.sing, such that for every t ∈ [0, 1[ and every e ∈ A.atlas with ℓ t ∈ e.source there is G ∈ SO₀(1,2) with e (ℓ t′) = G • c t′ for t′ ∈ [0, 1[ near t. Then ℓ converges at 1⁻ to a point y of H; if y is regular, every chart e at y has one G with e (ℓ t) = G • c t for t < 1 near 1, and e y = G • c 1. Without the condition « constant near no t », (2) is false, on HS². (3) Let p ∈ ∂ℍ²₊ ∪ ∂ℍ²₋, B_c = {σ ∈ ℍ²_b : |B(σ, p)|/√(−Q(σ)) < c}, j an HS-map on B_c with values in H, X ∈ ℍ²_b with |B(X, p)|/√(−Q(X)) = c. Then j has a limit y ∈ H at X within B_c; if y is regular, every chart e at y has one G with e ∘ j = G • on B_c near X, and e y = G • X. No hypothesis on the cone angles, on the degrees of the photons, nor on closed causal curves. File lean-gx/GX/BBS/HSHypComplete.lean; instances HS² for (1), (2), (3), and for (2), with a singular limit, the suspension of an elliptic circle of any cone angle θ > 0 (GX.exists_elliptic_coneAngle), H its region of either sign"
+    },
+    {
+     "target": "T-bbs-hyp-complete",
+     "field": "evidence",
+     "old": "Not needed: a distance on H.",
+     "new": "Not needed: a distance on H. Result (2026-12-23; GX/BBS/HSHypComplete.lean): the first title was (2) without the condition on c, and it is false (exists_path_without_limit): on HS², H = ℍ²_b, both signs, c goes back and forth on a geodesic, by 1/(n + 1), and stops at each turn, so it converges; ℓ makes a half-turn at each stop and goes to infinity. While c stops, the element G near t is not unique: « G is constant (uniqueness of the lift) », in (1) of the route, fails there. Proved: (1) exists_limit_hsMap, with no condition on c; (2) exists_limit; (3) exists_limit_horoball, from exists_limit_within, which holds for every open S and every X ∈ ℍ²_b in closure S with arbitrarily small open neighbourhoods W such that W ∩ S is connected; (1) and (2) from exists_limit_of_coherent. Photons of every kind are excluded without distinction of type, by the sign of B(p, ·) on the directions of the link (photonB_cases, noEscape_null, no_limit_null). At a singular limit only the convergence is stated; the reading there is GX.ConeRecut.radial. Not proved: that compactness of closure H is needed."
+    },
+    {
+     "target": "T-bbs-hyp-first-cone",
+     "field": "evidence",
+     "old": "One dispatch, after T-bbs-hyp-complete, whose statement gives the limit of j at every point of the horocycle β = c.",
+     "new": "One dispatch. At every X ∈ ℍ²_b with β(X) = c, GX.HypComplete.exists_limit_horoball (GX/BBS/HSHypComplete.lean) gives a limit y ∈ H of j within B_c; if y is regular, every chart e at y has one G ∈ SO₀(1,2) with e ∘ j = G • on B_c near X, so e.symm ∘ (G • ·) extends j near X. There B_c is horoball b p C with C = c² (gaugeSq is β²)."
+    },
+    {
+     "target": "T-bbs-hyp-first-cone",
+     "field": "evidence",
+     "old": "At a singular limit T-bbs-hyp-complete gives the limit along one path only; the limit in B_c, and the injectivity near X, come from the radial lemma",
+     "new": "At a singular limit y = x the same theorem gives j → x at X within B_c, so along every path of B_c that ends at X; the reading in the link, and the injectivity near X, come from the radial lemma"
+    },
+    {
+     "target": "T-bbs-hypdegree0",
+     "field": "evidence",
+     "old": "No distance on H, no fundamental group, no cited theorem.",
+     "new": "No distance on H, no fundamental group, no cited theorem. Correction to N65 § 2, step 0 (2026-12-23): « read by the charts as G • c, G ∈ SO₀(1,2) locally constant » has to mean that for each chart G is one locally constant function of t; with an element chosen separately near each t, as in the first title of T-bbs-hyp-complete, the statement is false when c stops (GX.HypComplete.exists_path_without_limit). The proof uses step 0 only for an HS-map j on an open set, where G is determined: the limits of j at the points of a horocycle, and along a geodesic that ends there (GX.HypComplete.exists_limit_horoball, exists_limit_hsMap). Its route is unchanged. These theorems do not ask M compact, so they apply to the structure A′ on U."
+    }
+   ],
+   "note": "Each old text occurs once in the hub's file and in dry17; both parse after the five edits. They do not overlap the edits of T-bbs-hyp-exp-disc and T-bbs-cone-recut already in dry17. Statuses by tools/roadmap.py set, without --evidence. The optional theorem is not mentioned in the title."
+  },
+  "6_correction_N65": {
+   "journal": "N65 § 2, step 0 (papers/bbs/NOTES-3+1.md): « read by the charts as G • c, G ∈ SO₀(1,2) locally constant » has to mean that for each chart G is one locally constant function of t. With an element chosen separately near each t, as the title of T-bbs-hyp-complete had it, the statement is false when c stops: on HS², c goes back and forth by 1/(n + 1) with a stop at each turn, and ℓ goes to infinity (GX.HypComplete.exists_path_without_limit). The proof of N65 uses step 0 only for HS-maps on open sets, where G is determined, and its route is unchanged (exists_limit_hsMap, exists_limit_horoball).",
+   "evidence_of_T-bbs-hypdegree0": "last pair of 5_roadmap"
+  },
+  "7_docstring_edits": {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSHypComplete.lean",
+   "edits": [
+    {
+     "old": "(the hypotheses of the target, in its\n    order of quantifiers)",
+     "new": "(the hypotheses of the target as\n    first stated, in its order of quantifiers)"
+    },
+    {
+     "old": "* **The condition on `c` is needed**: `exists_path_without_limit b`:",
+     "new": "* **Without a condition on `c` it is false**: `exists_path_without_limit b`:"
+    },
+    {
+     "old": "| the target / l.1933–1936 | here |",
+     "new": "| the target as first stated / l.1933–1936 | here |"
+    },
+    {
+     "old": "| (not in the target) | ⚠ **added**",
+     "new": "| (not in the target as first stated) | ⚠ **added**"
+    },
+    {
+     "old": "**The hypotheses on the pair of paths `(c, ℓ)`**, as the target states them:",
+     "new": "**The hypotheses on the pair of paths `(c, ℓ)`**, as the target first stated them:"
+    },
+    {
+     "old": "| « $\\Sigma$ closed, connected » (l.1862) |",
+     "new": "| « $\\Sigma$ denotes a closed (compact without boundary) connected positive causal HS-surface » (l.1862) |"
+    }
+   ],
+   "note": "Docstrings only; the file with these edits was typechecked, as is and renamed."
+  },
+  "8_report_edits": {
+   "file": "lean-gx/campaign/T-bbs-hyp-complete/REPORT.json",
+   "edits": [
+    {
+     "old": " The same gap is in papers/bbs/NOTES-3+1.md N65 § 2 step 0 (G locally constant does not make G unique).",
+     "new": " papers/bbs/NOTES-3+1.md N65 § 2 step 0 says « G ∈ SO₀(1,2) locally constant »: this holds if, for each chart, G is one locally constant function of t (checked by the auditor, AUDIT-1.json, optional_lean), and fails if an element is chosen separately near each t, as in the title; the note does not say which."
+    },
+    {
+     "old": "\"note\": \"exists_limit: c is constant near no t in [0,1[ (frequently c t' != c t in [0,1[ near t). Needed: exists_path_without_limit.",
+     "new": "\"note\": \"exists_limit: c is constant near no t in [0,1[ (frequently c t' != c t in [0,1[ near t). Without a condition the statement is false: exists_path_without_limit; this one is sufficient."
+    }
+   ],
+   "note": "Raw JSON text; the file parses after both. Its sha256 field has to follow the docstring edits."
+  }
+ },
+ "optional_lean": {
+  "advice": "Not needed by any consumer. If wanted, after exists_limit in section Main: it makes the reading of N65 checkable in the library. If it is left out, the journal sentence stands on this file.",
+  "code": "/-- **The form of N65 § 2, step 0**: for each chart `e` the element is one locally constant function `Γ e` of `t`. -/\ntheorem exists_limit_of_locallyConstant (hA : IsSingularHSSurface M A) (hH : H ∈ A.hypRegions b) (hcpt : IsCompact (closure H))\n    (h : IsReadAlong A b H c ℓ) (Γ : OpenPartialHomeomorph M (HS 2) → ℝ → Causal.Flat.lorentz 2)\n    (hΓ : ∀ t ∈ Ico (0 : ℝ) 1, ∀ e ∈ A.atlas, ℓ t ∈ e.source →\n      ∀ᶠ t' in 𝓝[Ico 0 1] t, Γ e t' = Γ e t ∧ e (ℓ t') = Γ e t • c t') :\n    ∃ y ∈ H, Tendsto ℓ (𝓝[<] 1) (𝓝 y) ∧ ∀ e ∈ A.atlas, y ∈ e.source →\n      ∃ G : Causal.Flat.lorentz 2, (∀ᶠ t in 𝓝[<] (1 : ℝ), e (ℓ t) = G • c t) ∧ e y = G • c 1 := by\n  haveI := hA.1.t2Space\n  haveI : PreconnectedSpace (Ico (0:ℝ) 1) := Subtype.preconnectedSpace isPreconnected_Ico\n  have h00 : (0:ℝ) ∈ Ico (0:ℝ) 1 := ⟨le_rfl, zero_lt_one⟩\n  -- a clopen property of times holds everywhere\n  have clop : ∀ P : ℝ → Prop, (∀ s ∈ Ico (0:ℝ) 1, P s → ∀ᶠ s' in 𝓝[Ico 0 1] s, P s') →\n      (∀ s ∈ Ico (0:ℝ) 1, (∃ᶠ s' in 𝓝[Ico 0 1] s, P s') → P s) →\n      (∃ s ∈ Ico (0:ℝ) 1, P s) → ∀ s ∈ Ico (0:ℝ) 1, P s := by\n    intro P ho hcl ⟨s, hs, hp⟩\n    have hc : IsClopen {x : Ico (0:ℝ) 1 | P x} := by\n      constructor\n      · rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]\n        intro x hx\n        have h1 : ∀ᶠ s' in 𝓝[Ico 0 1] (x:ℝ), ¬ P s' := by\n          by_contra hh; exact hx (hcl x x.2 hh)\n        rw [nhds_subtype_eq_comap_nhdsWithin]\n        exact h1.comap _\n      · rw [isOpen_iff_mem_nhds]\n        intro x hx\n        rw [nhds_subtype_eq_comap_nhdsWithin]\n        exact (ho x x.2 hx).comap _\n    have := hc.eq_univ ⟨⟨s, hs⟩, hp⟩\n    intro x hx\n    have h2 : (⟨x, hx⟩ : Ico (0:ℝ) 1) ∈ {x : Ico (0:ℝ) 1 | P x} := by rw [this]; trivial\n    exact h2\n  by_cases hconst : ∀ t ∈ Ico (0:ℝ) 1, c t = c 0\n  · have hl : ∀ t ∈ Ico (0:ℝ) 1, ℓ t = ℓ 0 := by\n      refine clop (fun t => ℓ t = ℓ 0) (fun s hs hp => ?_) (fun s hs hf => ?_) ⟨0, h00, rfl⟩\n      · obtain ⟨e, he, hx⟩ := A.exists_chart (h.mem_region s hs).2\n        filter_upwards [hΓ s hs e he hx, eventually_mem_nhdsWithin,\n          (h.continuousOn_lift s hs).preimage_mem_nhdsWithin (e.open_source.mem_nhds hx)] with s' h1 h2 h3\n        have e1 := ((hΓ s hs e he hx).self_of_nhdsWithin hs).2\n        rw [← hp]\n        exact e.injOn h3 hx (by rw [h1.2, e1, hconst _ h2, hconst _ hs])\n      · by_contra hne\n        exact hf ((h.continuousOn_lift s hs).eventually (isOpen_ne.mem_nhds hne) |>.mono fun _ h => h)\n    have hc1 : c 1 = c 0 := by\n      have h1 : Tendsto c (𝓝[Ico 0 1] 1) (𝓝 (c 1)) :=\n        (h.continuousOn_path 1 ⟨zero_le_one, le_rfl⟩).mono Ico_subset_Icc_self\n      rw [nhdsWithin_Ico_eq_nhdsLT zero_lt_one] at h1\n      refine tendsto_nhds_unique h1 (tendsto_const_nhds.congr' ?_)\n      filter_upwards [Ico_mem_nhdsLT zero_lt_one] with t ht using (hconst t ht).symm\n    refine ⟨ℓ 0, (h.mem_region 0 h00).1, tendsto_const_nhds.congr' ?_, fun e he hy => ⟨Γ e 0, ?_, ?_⟩⟩\n    · filter_upwards [Ico_mem_nhdsLT zero_lt_one] with t ht using (hl t ht).symm\n    · have e1 := ((hΓ 0 h00 e he hy).self_of_nhdsWithin h00).2\n      filter_upwards [Ico_mem_nhdsLT zero_lt_one] with t ht\n      rw [hl t ht, hconst t ht, e1]\n    · rw [hc1]; exact ((hΓ 0 h00 e he hy).self_of_nhdsWithin h00).2\n  · have hK : IsCoherentReading A c ℓ fun t e G => G = Γ e t := by\n      refine ⟨fun t _ e _ _ => ⟨_, rfl⟩, ?_, ?_⟩\n      · rintro t ht e he hx G rfl\n        filter_upwards [hΓ t ht e he hx] with t' h1 using ⟨h1.2, h1.1.symm⟩\n      · rintro t ht e he hx e' he' hx' G G' rfl rfl\n        obtain ⟨g, hg⟩ := eventually_smul_eq_of_mem_gxGroupoid (A.compatible e he e' he') hx hx'\n        suffices hgG : g = Γ e' t * (Γ e t)⁻¹ by rw [← hgG]; exact hg\n        by_contra hne\n        have hfix : ∀ σ : HS 2, g • Γ e t • σ = Γ e' t • σ → ((Γ e' t)⁻¹ * (g * Γ e t)) • σ = σ := by\n          intro σ hσ; rw [mul_smul, mul_smul, hσ, inv_smul_smul]\n        have hn1 : (Γ e' t)⁻¹ * (g * Γ e t) ≠ 1 := by\n          intro h1; rw [inv_mul_eq_one] at h1; exact hne (by rw [h1]; group)\n        refine hconst ?_\n        have key := clop (fun s => ℓ s = ℓ t ∧ c s = c t ∧ Γ e s = Γ e t ∧ Γ e' s = Γ e' t) ?_ ?_\n          ⟨t, ht, rfl, rfl, rfl, rfl⟩\n        · intro s hs; rw [(key s hs).2.1, (key 0 h00).2.1]\n        · rintro s hs ⟨p1, p2, p3, p4⟩\n          have a1 := hΓ s hs e he (p1 ▸ hx)\n          have a2 := hΓ s hs e' he' (p1 ▸ hx')\n          have a3 := (h.continuousOn_lift s hs).eventually (p1.symm ▸ hg)\n          rw [p3] at a1; rw [p4] at a2\n          have a4 : ∀ᶠ s' in 𝓝[Ico 0 1] s, g • Γ e t • c s' = Γ e' t • c s' := by\n            filter_upwards [a1, a2, a3] with s' b1 b2 b3\n            rw [← b1.2, ← b2.2]; exact b3.symm\n          have a5 := hfix _ (a4.self_of_nhdsWithin hs)\n          filter_upwards [a1, a2, a4, eventually_mem_nhdsWithin,\n            (h.continuousOn_lift s hs).preimage_mem_nhdsWithin (e.open_source.mem_nhds (p1 ▸ hx))]\n            with s' b1 b2 b3 b4 b5\n          have b6 : c s' = c s := by\n            by_contra hcc\n            exact hn1 (eq_one_of_fix_two (h.mem_hyp s' ⟨b4.1, b4.2.le⟩)\n              (h.mem_hyp s ⟨hs.1, hs.2.le⟩) hcc (hfix _ b3) a5)\n          refine ⟨?_, b6.trans p2, b1.1, b2.1⟩\n          rw [← p1]\n          exact e.injOn b5 (p1 ▸ hx) (by rw [b1.2, (a1.self_of_nhdsWithin hs).2, b6])\n        · intro s hs hf\n          have q1 : ℓ s = ℓ t := by\n            by_contra hh\n            exact hf ((h.continuousOn_lift s hs).eventually (isOpen_ne.mem_nhds hh) |>.mono fun _ h k => h k.1)\n          have q2 : c s = c t := by\n            by_contra hh\n            exact hf (((h.continuousOn_path.mono Ico_subset_Icc_self) s hs).eventually\n              (isOpen_ne.mem_nhds hh) |>.mono fun _ h k => h k.2.1)\n          obtain ⟨s', k1, k2, k3⟩ := (hf.and_eventually ((hΓ s hs e he (q1 ▸ hx)).and\n            (hΓ s hs e' he' (q1 ▸ hx')))).exists\n          exact ⟨q1, q2, k2.1.symm.trans k1.2.2.1, k3.1.symm.trans k1.2.2.2⟩\n    obtain ⟨y, hy, hl, hr⟩ := exists_limit_of_coherent hA hH hcpt h.continuousOn_path h.mem_hyp\n      h.continuousOn_lift h.mem_region hK\n    refine ⟨y, hy, hl, fun e he hye => ?_⟩\n    obtain ⟨G, hG, hG1⟩ := hr e he hye\n    exact ⟨G, hG.mono fun t ht => ht.2, hG1⟩\n"
+ },
+ "further_round_needed": "A short one if the docstring edits or optional_lean are applied, to confirm them; the mathematics does not have to be read again."
+}

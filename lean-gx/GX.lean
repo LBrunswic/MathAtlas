@@ -265,6 +265,7 @@ import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSRegionShapes
 import GX.BBS.HSAnnulusFullTurn
 import GX.BBS.HSHypExpDisc
+import GX.BBS.HSHypComplete
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular
 import GX.BBS.HSTorusSwap
