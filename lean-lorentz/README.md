@@ -18,6 +18,9 @@ protocol) before writing a file.
 | `Lorentz.Metric` | `Metric`, its regularity classes, `TimeOrientation`, timelike and causal vectors |
 | `Lorentz.Curves` | C¹ arcs, `TimeOrientation.precausality` with axioms (a), (b), (c) |
 | `Lorentz.Minkowski` | Minkowski space `ℝ × F`, the first instance |
+| `Lorentz.MetricCausality` | `TimeOrientation.causality`: `≪` is open, the precausality glues, causally arc-connected, for a continuous metric; the light cone of Minkowski space |
+| `Lorentz.MetricRegularity` | locally Lipschitz does not depend on the chart on a C² manifold; C¹ implies Lipschitz; orientations with the same cones |
+| `Lorentz.OdeDependence.*` | pure analysis: the maximal flow of a C^n field on a Banach space is C^n jointly in time and initial point; variational equation (namespace `ODE`, stated as mathlib would) |
 
 ## Conventions
 

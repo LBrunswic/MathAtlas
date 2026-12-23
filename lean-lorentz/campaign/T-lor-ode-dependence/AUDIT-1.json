@@ -1,0 +1,28 @@
+{
+  "target": "T-lor-ode-dependence",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [],
+  "statement": {
+    "decl": "ContDiffOn.exists_localFlow",
+    "faithful": true,
+    "marked_correctly": true,
+    "notes": "No paper label. Hypotheses: E complete real normed space, U open, ContDiffOn ℝ n f U, n : ℕ∞, n ≠ 0, x₀ ∈ U. ε and V depend on x₀ only; regularity is joint on Ioo (-ε) ε ×ˢ V; uniqueness covers every integral curve in U on any order-connected J containing 0, with derivatives within J, so one-sided at the ends of J."
+  },
+  "build": {"ok": true, "sorry": 0, "axioms": "standard", "warnings": 0,
+    "notes": "The five files, copied to /tmp with the import prefix changed to Lorentz., compile with -DwarningAsError=true. The closer's oleans are newer than the sources. lake build was not rerun (dispatch: scratch files only). Axioms printed for 16 principal declarations of the REPORT, not for all."},
+  "probes": [
+    {"what": "flowDomain is maximal: (t, x) ∈ flowDomain f U ↔ some integral curve in U from x on an order-connected J containing 0 has t ∈ J", "result": "proved"},
+    {"what": "f x = x² on ℝ: (t, x) ∈ flowDomain ↔ t * x < 1, with flow x / (1 - t x)", "result": "proved"},
+    {"what": "spray (x, v) ↦ (v, Γ x v v) on O ×ˢ univ, Γ C¹, A (x, v) = (x, c • v): flow_map gives position(t; x, c v) = position(c t; x, v) and velocity(t; x, c v) = c velocity(c t; x, v) for every real c; the domains correspond by iff when c ≠ 0", "result": "proved"},
+    {"what": "flow_smul at c = 0 (constant flow) and mem_flowDomain_smul at c = -1 on x²", "result": "proved"},
+    {"what": "import Mathlib together with the target's modules", "result": "no name clash"}
+  ],
+  "findings": [
+    {"severity": "minor", "where": "scaffold/LorentzScaffold/OdeDependence/Flow.lean (ODE.constCLM)", "what": "Duplicate of mathlib's ContinuousLinearMap.const (Mathlib/Topology/ContinuousMap/Algebra.lean:604); equality checked by ext; rfl.", "fix": "Use ContinuousLinearMap.const (R := ℝ) (Icc (0:ℝ) 1) and delete constCLM and constCLM_apply."},
+    {"severity": "minor", "where": "scaffold/LorentzScaffold/OdeDependence/Volterra.lean (ODE.ext), Flow.lean (ODE.residual), Nemytskii.lean (ContinuousMap.exists_forall_dist_lt)", "what": "Generic helper names in mathlib namespaces. No clash at the pin, but ODE.ext is ambiguous with other ext terms under open ODE and any of them may clash at a mathlib bump.", "fix": "Rename (ODE.iccExt, ODE.flowResidual, ContinuousMap.exists_forall_dist_comp_lt) or make them private or protected where one file uses them."},
+    {"severity": "minor", "where": "scaffold/LorentzScaffold/OdeDependence/Flow.lean (flow_flow, isIntegralCurveOn_flow)", "what": "The set of times {t | (t, x) ∈ flowDomain f U} is called an interval, but its order-connectedness is proved only inside flow_flow. A consumer needs it to feed the flow back to flow_eq_of_isIntegralCurveOn.", "fix": "Extract hord as ODE.ordConnected_flowDomain."},
+    {"severity": "minor", "where": "scaffold/LorentzScaffold/OdeDependence/Variational.lean:8; campaign/T-lor-ode-dependence/REPORT.json notes", "what": "Graduation is not only the import prefix: this docstring names LorentzScaffold.OdeDependence.Flow, and Lorentz.lean lists its modules by hand.", "fix": "At graduation also change the prefix in that docstring and add import Lorentz.OdeDependence to Lorentz.lean."},
+    {"severity": "minor", "where": "scaffold/LorentzScaffold/OdeDependence/Flow.lean, module docstring", "what": "No Hypothesis checklist section (kb 0006 item 4); it is only in REPORT.json.", "fix": "Copy the REPORT's three hypothesis rows into the docstring."}
+  ]
+}

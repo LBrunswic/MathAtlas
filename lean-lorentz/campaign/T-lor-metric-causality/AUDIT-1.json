@@ -1,0 +1,65 @@
+{
+ "target": "T-lor-metric-causality",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": "581e0c30ab2c214b29c15f6bd3ccaf64",
+ "labels": [
+  {
+   "label": "ex:causalities_lines",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and reported partial, correctly: item 5 (ETT.tex:276) for a time-oriented metric only. The REPORT marks the time orientation 'strengthened'; the module's own table does not (finding 1)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "import_gate": "ok",
+  "notes": "lake env lean with -DwarningAsError=true, no output. No lake build was run, by dispatch. #print axioms on 24 declarations: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "openness": "isOpen_lt_right/left: instances NormedAddCommGroup E, NormedSpace R E, TopologicalSpace M, ChartedSpace E M, IsManifold 1 M; arguments g, tau, U, x. No other hypothesis.",
+  "gluing": "precausality_glues : tau.precausality.Glues, Causal.Precausality.Glues of the pin (Causal/GluingCausality.lean:137). Of the 28547 constants its proof reaches, none is Causal.Causality* and none is TimeOrientation.causality.",
+  "causality": "toPrecausality := tau.precausality, by rfl. CausallyArcConnected and AbsolutelyMinimal are the ladder's definitions.",
+  "curves": "Causal.CurveOn over [0,1], both directions, every open U. x = y for le: constant curve. lt x x only by a closed chronal curve.",
+  "reverse": "equality of precausalities with Causal.Precausality.dual, le and lt, every U.",
+  "instance": "minkowskiTime_instance elaborates at F = PUnit and F = R.",
+  "auditor_probes": "Proved in /tmp, not kept: (a) U = {t != 1/2}, every F: (0,0) << (1,0) in top (the file's theorem) and not (0,0) <=_U (1,0), both points in U; (b) F = R: not (0,0) <= (1,2) in top, although time increases."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricCausality.lean:12, :39, :41-51",
+   "what": "Line 12 says 'for one time orientation; see SCOPE', but SCOPE does not mention the time orientation. The checklist row says 'carried', while the paper's item 5 asks for no time orientation and REPORT.json says 'strengthened'.",
+   "fix": "Row: '⚠ strengthened: a continuous timelike field (TimeOrientation); ETT.tex:276 does not ask for one'. Add to SCOPE: 'Item 5 says every Lorentzian manifold; here a time orientation is given. Items 1-4 are not in this file.'"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricCausality.lean:568-660",
+   "what": "The instance does not test the light cone. Its negative statements use only that time increases, so they would also hold for a Galilean relation. The general theorems are not affected; auditor probe (b) shows the cone is right.",
+   "fix": "Recommended, not required for graduation: add not (0,0) <= (1,2) for F = R (t - x is monotone along causal arcs), or leave it to T-lor-minkowski-comparison and say so in SCOPE."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricCausality.lean:50; lean-lorentz/Lorentz/Curves.lean:13-14; lean-lorentz/Lorentz/Minkowski.lean:14-15; lean-lorentz/docs/DESIGN.md:58-69",
+   "what": "Text that is or becomes stale at graduation. Curves.lean gives the openness to this target as future work. Minkowski.lean gives it the comparison with Causal.minkowski, now T-lor-minkowski-comparison's. DESIGN section 3 describes the target as to do and lists the comparison under it. Line 50 calls glues_of_curves 'planned': a live, still untracked lean-causal/Causal/GluingCurves.lean now has it, but the pin does not.",
+   "fix": "At the move: import Lorentz.MetricCausality in Lorentz.lean, add a README module row, and update the two docstrings and DESIGN section 3. Keep the local glues_of_curves until the pin moves. The module needs no code edit."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricCausality.lean:77",
+   "what": "continuous_of_trivial_bundle is a general bundle lemma placed in Lorentz.TimeOrientation, and absent from REPORT extra_decls although a kb_proposal names it.",
+   "fix": "Optional: move it to namespace Lorentz or make it private."
+  }
+ ],
+ "paper_findings": [
+  {
+   "where": "ETT.tex:276",
+   "fair": true,
+   "note": "Item 5 asks for no time orientation; time orientability is defined at ETT.tex:176-177 and not required; the definition at ETT.tex:166 asks orientability only. It is an imprecision, not an error, and the REPORT presents it so: it says that no counterexample is formalized."
+  }
+ ],
+ "scope": "The closer's files are the module and REPORT.json. The other changes in git status (lean-causal/, lean/docs/, MetricRegularity.lean, OdeDependence/) are attributed to other work: some are in the dispatch, the lean-causal and lean/docs ones were present at the start of this audit."
+}

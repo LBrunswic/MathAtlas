@@ -12,7 +12,7 @@ inhabited, and it is the model the causality is checked on.
 ## SCOPE (disclosed)
 
 * The comparison of `minkowskiTime.precausality` with lean-causal's `Causal.minkowski` is
-  T-lor-metric-causality's.
+  T-lor-minkowski-comparison's; `Lorentz.MetricCausality` bounds its relations by the light cone.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -1,0 +1,137 @@
+{
+ "target": "T-lor-metric-causality",
+ "package": "lean-lorentz",
+ "files": [
+  "Lorentz/MetricCausality.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (print axioms on the main declarations; the file also elaborates with warningAsError)",
+ "provides": {
+  "causally_arc_connected": "Lorentz.TimeOrientation.causality_causallyArcConnected",
+  "absolutely_minimal": "Lorentz.TimeOrientation.causality_absolutelyMinimal"
+ },
+ "items": [
+  {
+   "item": "1. I^±_U(x) open, continuous metric",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.isOpen_lt_right",
+    "Lorentz.TimeOrientation.isOpen_lt_left",
+    "Lorentz.TimeOrientation.TimelikeStep.eventually_lt",
+    "Lorentz.TimeOrientation.isOpen_isFutureTimelike"
+   ],
+   "note": "FiniteDimensional not used"
+  },
+  {
+   "item": "2. arcs are lean-causal curves; relations realised by curves over [0,1] on every open U; gluing on the precausality",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsArc.causalCurveOn",
+    "Lorentz.TimeOrientation.IsArc.chronalCurveOn",
+    "Lorentz.TimeOrientation.le_iff_exists_curveOn",
+    "Lorentz.TimeOrientation.lt_iff_exists_curveOn",
+    "Lorentz.glues_of_curves",
+    "Lorentz.TimeOrientation.precausality_glues"
+   ]
+  },
+  {
+   "item": "3. the causality, causally arc-connected",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.causality",
+    "Lorentz.TimeOrientation.causality_toPrecausality",
+    "Lorentz.TimeOrientation.causality_causallyArcConnected",
+    "Lorentz.TimeOrientation.causality_absolutelyMinimalOn",
+    "Lorentz.TimeOrientation.causality_absolutelyMinimal"
+   ]
+  },
+  {
+   "item": "instance: Minkowski space R x F, any real inner product space F",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_instance",
+    "Lorentz.minkowskiTime_zero_lt_one",
+    "Lorentz.minkowskiTime_not_one_le_zero",
+    "Lorentz.minkowskiTime_not_le_of_simultaneous",
+    "Lorentz.minkowskiTime_eq_or_fst_lt",
+    "Lorentz.minkowskiTime_norm_le_of_le",
+    "Lorentz.minkowskiTime_norm_lt_of_lt",
+    "Lorentz.minkowskiTime_not_zero_le_of_one_lt_norm",
+    "Lorentz.minkowskiTime_real_not_zero_le"
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "label": "ex:causalities_lines",
+   "tex_lines": [
+    265,
+    278
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.TimeOrientation.causality"
+   ],
+   "hypotheses": [
+    {
+     "paper": "every Lorentzian manifold (item 5, line 276)",
+     "here": "strengthened",
+     "note": "a time orientation is given: a continuous timelike field"
+    },
+    {
+     "paper": "smooth or C^1 metric",
+     "here": "weakened",
+     "note": "continuous metric on a C^1 manifold; finite dimension, Hausdorff and countability not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "ETT.tex:276 says 'more generally every Lorentzian manifold', without a time orientation. The introduction (ETT.tex:176-177) defines time orientability but item 5 does not ask for it. The future and past relations need a time orientation to be chosen; suggested wording: 'every time-oriented Lorentzian manifold'. No counterexample to an unoriented reading is formalized: the item does not say which relations are meant."
+   ],
+   "questions": [
+    "Which causal curves does item 5 mean for a metric that is not smooth? Reading taken (docs/DESIGN.md, section 4): chains of C^1 arcs, at every regularity. It is not compared with locally Lipschitz causal curves."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.TimeOrientation.reverse_precausality",
+  "Lorentz.TimeOrientation.reverse_causality",
+  "Lorentz.TimeOrientation.reverse_reverse",
+  "Lorentz.TimeOrientation.IsArc.subarc",
+  "Lorentz.TimeOrientation.IsArc.reverse",
+  "Lorentz.TimeOrientation.IsArc.curveOn",
+  "Lorentz.TimeOrientation.exists_curveOn_of_transGen",
+  "Lorentz.TimeOrientation.IsFutureTimelike.smul",
+  "Lorentz.TimeOrientation.IsFutureCausal.smul",
+  "Lorentz.TimeOrientation.continuous_val_field",
+  "Lorentz.Metric.continuous_val_self",
+  "Lorentz.velocity_comp_affine",
+  "Lorentz.contMDiffOn_comp_affine",
+  "Lorentz.chartVec",
+  "Lorentz.continuousOn_chartVec",
+  "Lorentz.velocity_chart_symm",
+  "Lorentz.minkowskiTime_causalStep_fst_lt",
+  "Lorentz.continuous_of_trivial_bundle",
+  "Lorentz.minkowskiTime_exists_hasDerivWithinAt",
+  "Lorentz.minkowskiTime_causalStep_norm_le"
+ ],
+ "kb_proposals": [
+  "Velocities at different base points: state the equality in TangentBundle (Lorentz.velocity_chart_symm), not between TangentSpace fibres; a predicate on velocities then transports by rw.",
+  "Continuity of g(v, w) on the tangent bundle: Continuous.clm_bundle_apply₂ with E₃ := Bundle.Trivial M ℝ and the base map (b := ...) given explicitly, then FiberBundle.continuousAt_totalSpace (Lorentz.continuous_of_trivial_bundle).",
+  "Past from future: TimeOrientation.reverse_precausality identifies the opposite orientation with Causal.Precausality.dual."
+ ],
+ "notes": "No definition of Lorentz/ had to change. lean-causal's own Causal.CurveOn, Precausality.Glues, Causality.CausallyArcConnected and AbsolutelyMinimal are concluded. glues_of_curves is in namespace Lorentz so that it cannot clash with the planned Causal.Precausality.glues_of_curves; drop it when the pin moves. The comparison with Causal.minkowski is left to T-lor-minkowski-comparison; one inclusion's estimate is here: on every open U, x ≤_U y gives ‖y.2 - x.2‖ ≤ y.1 - x.1, strictly for ≪_U. Graduation is a file move: the module imports only Lorentz.*, strict Causal.* and mathlib. The curation of ex:causalities_lines (blocked_on this target) was not touched.",
+ "fix_rounds": [
+  {
+   "audit": "AUDIT-1.json",
+   "changes": [
+    "docstring: time orientation marked strengthened; SCOPE says that a time orientation is given and that items 1-4 are not in the file",
+    "light cone estimates in Minkowski space, and the pair (0,0), (1,v) with ‖v‖ > 1; minkowskiTime_instance has it as a further conjunct",
+    "continuous_of_trivial_bundle moved to namespace Lorentz"
+   ],
+   "left_to_master": "Lorentz.lean, README, and the texts of Curves, Minkowski and DESIGN"
+  }
+ ]
+}

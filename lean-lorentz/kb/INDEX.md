@@ -9,3 +9,7 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0001](entries/0001-one-metric-type.md) | convention | One type `Metric`, continuous; regularity is a hypothesis |
 | [0002](entries/0002-constant-sections.md) | pattern | Constant sections over a vector space: bilinear forms, vector fields |
 | [0003](entries/0003-innersl-is-conjugate-linear.md) | pitfall | `innerSL ℝ` is conjugate-linear in its type: name the real bilinear form |
+| [0004](entries/0004-tangent-vectors-base-points.md) | pattern | Tangent vectors at different base points: compare in TangentBundle, or read them in a chart |
+| [0005](entries/0005-past-from-future.md) | pattern | The past is the future of the reversed orientation |
+| [0006](entries/0006-metric-name-clash.md) | pitfall | Inside namespace Lorentz, Metric means Lorentz.Metric |
+| [0007](entries/0007-ode-flow.md) | pattern | Smooth dependence of an ODE on the initial point: ODE.contDiffOn_flow |

@@ -10,8 +10,8 @@ future-directed causal arcs of the open set `U` goes from `x` to `y`, or `x = y`
 a nonempty chain of timelike ones does. A chain of C¹ arcs is a piecewise C¹ curve, and
 `Relation.TransGen` builds concatenation in.
 
-This file gives axioms (a), (b) and (c) of a causality. The openness of `≪_U`, which makes a
-`Causal.Causality` of `TimeOrientation.precausality`, is T-lor-metric-causality's.
+This file gives axioms (a), (b) and (c) of a causality. The openness of `≪_U`, the gluing and the
+resulting `Causal.Causality` are in `Lorentz.MetricCausality`.
 
 ## SCOPE (disclosed)
 

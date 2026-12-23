@@ -1,0 +1,95 @@
+{
+  "package": "T-lor-ode-dependence",
+  "target": "T-lor-ode-dependence",
+  "files": [
+    "Lorentz/OdeDependence.lean",
+    "Lorentz/OdeDependence/Nemytskii.lean",
+    "Lorentz/OdeDependence/Volterra.lean",
+    "Lorentz/OdeDependence/Flow.lean",
+    "Lorentz/OdeDependence/Variational.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "labels": [],
+  "target_status": "closed",
+  "main_decl": "ContDiffOn.exists_localFlow",
+  "hypotheses": [
+    {
+      "target": "E a real Banach space",
+      "here": "carried",
+      "note": "any dimension, no restriction to finite dimension"
+    },
+    {
+      "target": "f of class C^k on an open set, k >= 1, k a natural number or infinity",
+      "here": "carried",
+      "note": "n : ℕ∞, n ≠ 0, ContDiffOn ℝ n f U, IsOpen U; the analytic case ω is not treated"
+    },
+    {
+      "target": "uniqueness on (-ε, ε) × V",
+      "here": "strengthened conclusion",
+      "note": "among integral curves in U, on any order-connected J containing 0, inside (-ε, ε) or not"
+    }
+  ],
+  "extra_decls": [
+    "ContinuousMap.nemytskii",
+    "ContinuousMap.applyCLM",
+    "ContinuousMap.hasFDerivAt_nemytskii",
+    "ContinuousMap.contDiffOn_nemytskii",
+    "ODE.primitiveCLM",
+    "ODE.isUnit_one_sub_primitive_comp",
+    "ODE.IsUnitCurve",
+    "ODE.IsUnitCurve.eqOn",
+    "ODE.IsUnitCurve.exists_family",
+    "ODE.flowDomain",
+    "ODE.flow",
+    "ODE.isOpen_flowDomain",
+    "ODE.contDiffOn_flow",
+    "ODE.hasDerivAt_flow",
+    "ODE.isIntegralCurveOn_flow",
+    "ODE.flow_eq_of_isIntegralCurveOn",
+    "ODE.ordConnected_flowDomain",
+    "ODE.mem_flowDomain_iff",
+    "ODE.contDiffOn_of_isLocalFlow",
+    "ODE.flow_smul",
+    "ODE.flow_map",
+    "ODE.flow_flow",
+    "ODE.hasDerivAt_of_forall_rescale",
+    "ODE.differentiableAt_flow_right",
+    "ODE.hasDerivAt_fderiv_flow",
+    "ODE.fderiv_flow_zero",
+    "ODE.hasStrictFDerivAt_flow",
+    "ODE.flow_eq_of_eq_zero",
+    "ODE.fderiv_flow_of_eq_zero",
+    "ODE.flow_clm",
+    "ODE.contDiff_exp_smul_apply",
+    "ODE.isUnitCurve_sq",
+    "ODE.flow_sq",
+    "ODE.mem_flowDomain_sq"
+  ],
+  "instance": "ODE.flow_clm, ODE.contDiff_exp_smul_apply: the linear field A, U = univ, flow (t, x) ↦ exp (t • A) x on ℝ × E; ODE.mem_flowDomain_sq, ODE.flow_sq: f y = y ^ 2 on ℝ, domain {t * x < 1}, flow x / (1 - t * x) (blow-up in finite time)",
+  "findings": [
+    "The evidence of the target is confirmed: mathlib fabf563a has a flow Lipschitz in the initial point (IsPicardLindelof.exists_forall_mem_closedBall_eq_hasDerivWithinAt_lipschitzOnWith) or continuous in (x, t), and ContDiff in t only (ODE.contDiffOn_enat_Icc_of_hasDerivWithinAt); nothing in Geometry/Manifold/IntegralCurve gives a derivative in the initial point.",
+    "The hypothesis is ContDiffOn on an open set, not ContDiffAt: for n = ∞, ContDiffAt gives a neighbourhood for each finite order and no common one."
+  ],
+  "questions": [],
+  "not_done": [
+    "time-dependent or parameter-dependent fields: by suspension, not written",
+    "differentiability in t of D_x Φ (t, x) in operator norm: stated for each vector",
+    "flow_flow assumes (t + s, x) in the domain; the converse (from (s, Φ(t, x)) in the domain) is not proved",
+    "manifold version"
+  ],
+  "kb_proposals": [
+    "Smooth dependence: ODE.contDiffOn_flow gives C^n on the whole maximal domain, not only near t = 0. For homogeneity of geodesics use ODE.flow_map with A (x, v) = (x, c • v).",
+    "The implicit function theorem gives ContDiffAt at the base point only: for n = ∞ apply it at every point of the open domain, with a Volterra inverse, instead of shrinking a neighbourhood.",
+    "ContinuousLinearMap composition lemmas on C(K, E) fail to elaborate against an expected type (compactOpen against the norm topology): use have h := hf.continuousLinearMap_comp L first, then exact."
+  ],
+  "notes": "Imports are Mathlib and the target's own modules. Graduation is a move of the five files with the import prefix changed, and `import Lorentz.OdeDependence` added to Lorentz.lean, which lists its modules by hand. The namespace is ODE (mathlib's), and ContinuousMap for the composition operator. E and F share a universe in contDiffOn_nemytskii. Axioms: propext, Classical.choice, Quot.sound.",
+  "audit_round_1": [
+    "ODE.constCLM deleted, ContinuousLinearMap.const used",
+    "renamed: ODE.ext -> ODE.iccExt (with its lemmas), ODE.residual -> ODE.flowResidual (with its lemmas), ContinuousMap.exists_forall_dist_lt -> exists_forall_dist_comp_lt",
+    "added ODE.ordConnected_flowDomain, ODE.mem_flowDomain_iff",
+    "added the y ^ 2 instance",
+    "hypothesis checklist in Flow.lean; Variational.lean's docstring no longer names the library",
+    "homogeneity for a spray left to T-lor-geodesics"
+  ]
+}

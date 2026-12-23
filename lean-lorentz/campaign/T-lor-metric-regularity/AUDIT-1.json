@@ -1,0 +1,49 @@
+{
+ "target": "T-lor-metric-regularity",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": "87857852cf3850f8c0324b99f7d9e81a",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "import_gate": "ok",
+  "notes": "lake build LorentzScaffold.MetricRegularity LorentzScaffold.MetricCausality: ok. lake env lean -DwarningAsError=true: no output. #print axioms on 36 declarations, all those of the REPORT included: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "1_chart_independence": "True as claimed. IsManifold.maximalAtlas 𝓘(ℝ,E) 2 M, every y of e.target, full neighbourhoods, operator norm. Hypotheses: normed space E, IsManifold 1 (Metric's own) and 2; no finite dimension. coordIn e y = g_{e⁻¹y}(D(e⁻¹)·, D(e⁻¹)·), equal to coord on the target of a preferred chart; change of charts by D(e'∘e⁻¹), with e⁻¹ y ∈ e'.source asked. Not trivial: auditor probe, the continuous metric -(1+√|x|)dx² on ℝ is a Metric and is not IsLocallyLipschitz.",
+  "2_C1_implies_lipschitz": "Correct in any dimension: ContDiffAt ℝ 1 of coord x₀ at the centre, then mathlib's ContDiffAt.exists_lipschitzOnWith (strict differentiability at the point; no compactness).",
+  "3_time_orientations": "isFutureCausal_iff_iff_val_field_neg, precausality_congr: C¹ manifold, continuous metric only. precausality_eq_iff: FiniteDimensional, used by compactness of the unit sphere, disclosed. precausality_eq_or_eq_dual: PreconnectedSpace, so the empty manifold is included and the result is trivially true there. Dimension 1 (-dt² on ℝ): both statements apply; auditor probe, ∂_t and -∂_t have different precausalities.",
+  "4_chart_dependence": "bendChart is in the C¹ maximal atlas of ℝ (both directions C¹), its inverse is bend, the coefficient is -(1+√|y|)², not Lipschitz at 0 = the chosen point of the target. The statement says what the docstring says.",
+  "5_overlap": "Both modules import together without a clash. Auditor probe: MetricRegularity on top of MetricCausality, with the edits of findings 1 and 2, compiles under warningAsError (858 lines instead of 915)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricRegularity.lean:421-469, :484",
+   "what": "IsArc.backward and precausality_reverse duplicate IsArc.reverse and reverse_precausality of MetricCausality, which graduates first and whose isOpen_lt_left uses them. The file also reproves as continuous_val_field_field (:327-336) what continuous_val_field gives.",
+   "fix": "Keep MetricCausality's names. In MetricRegularity: replace `import Lorentz.Curves` by the import of MetricCausality; delete :421-469; at :484 write `rw [← reverse_precausality]`. Keep reverse_isFutureCausal_iff (used at :706). Optional: prove continuous_val_field_field by `τ.continuous_val_field.comp τ'.continuous_field`. All checked to compile."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricRegularity.lean:773-778, :33",
+   "what": "minkowskiTime_reverse_precausality_ne asks FiniteDimensional ℝ F, which the statement does not need (kb 0007, weakest hypotheses).",
+   "fix": "With MetricCausality imported: rewrite by reverse_precausality, then minkowskiTime_zero_lt_one and minkowskiTime_not_one_le_zero (checked to compile). Drop 'and the Minkowski example of it' from SCOPE."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MetricRegularity.lean:9-42",
+   "what": "The docstring contract (lean-causal kb 0006) asks for a '## Hypothesis checklist'; the module has none. The hypotheses are given in SCOPE, truthfully. The module has no paper label.",
+   "fix": "Add the table: manifold C² for items 1-2, C¹ for item 3; metric continuous; finite dimension only for the converse; preconnected only for eq_or_eq_dual."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Metric.lean:26-27; lean-lorentz/docs/DESIGN.md:38-41; lean-lorentz/README.md:20-24; lean-lorentz/Lorentz.lean; campaign/T-lor-metric-regularity/REPORT.json",
+   "what": "Stale at graduation: 'the package has not proved that yet', 'Two early lemmas are owed'. The REPORT will name two deleted declarations.",
+   "fix": "Metric.lean SCOPE: cite Lorentz.MetricRegularity (TimeOrientation.precausality_congr). DESIGN § 2: the two lemmas are proved, with names, and ChartDependence for the C¹ case. Add the module row to the README and the import to Lorentz.lean; update REPORT decls, extra_decls and notes."
+  }
+ ],
+ "scope": "The closer's files are the module and REPORT.json. The other changes in git status belong to other targets."
+}

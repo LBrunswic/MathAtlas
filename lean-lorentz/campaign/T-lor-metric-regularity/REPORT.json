@@ -1,0 +1,90 @@
+{
+ "target": "T-lor-metric-regularity",
+ "package": "T-lor-metric-regularity",
+ "files": [
+  "Lorentz/MetricRegularity.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "items": [
+  {
+   "item": "1. IsLocallyLipschitz does not depend on the chart",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.coordIn",
+    "Lorentz.Metric.coordIn_chartAt",
+    "Lorentz.Metric.coordIn_eq_pullback",
+    "Lorentz.Metric.isLocallyLipschitz_iff_forall_chart",
+    "Lorentz.Metric.isLocallyLipschitz_iff_locallyLipschitzOn",
+    "Lorentz.Metric.isLocallyLipschitz_of_cover"
+   ],
+   "hypotheses": [
+    "IsManifold 1 and IsManifold 2 (the first is Metric's own argument); no finite dimension"
+   ],
+   "instance": "Lorentz.minkowski_locallyLipschitzOn_chart: every C² chart of ℝ × F",
+   "sharpness": "Lorentz.ChartDependence.exists_c1_chart_not_lipschitz: false with the C¹ maximal atlas"
+  },
+  {
+   "item": "2. IsCkMetric n, n ≥ 1, implies IsLocallyLipschitz",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsCkMetric.contDiffAt_coord",
+    "Lorentz.Metric.IsCkMetric.isLocallyLipschitz",
+    "Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le"
+   ],
+   "hypotheses": [
+    "IsManifold 2, asked by the definition of IsLocallyLipschitz; no finite dimension"
+   ],
+   "instance": "Lorentz.minkowski_isLocallyLipschitz"
+  },
+  {
+   "item": "3. time orientations with the same future cones",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.isFutureCausal_iff_iff_val_field_neg",
+    "Lorentz.TimeOrientation.precausality_congr",
+    "Lorentz.TimeOrientation.precausality_eq_of_val_field_neg",
+    "Lorentz.TimeOrientation.precausality_reverse",
+    "Lorentz.TimeOrientation.precausality_eq_or_eq_dual",
+    "Lorentz.TimeOrientation.precausality_eq_iff",
+    "Lorentz.TimeOrientation.precausality_eq_iff_isFutureCausal"
+   ],
+   "hypotheses": [
+    "C¹ manifold, continuous metric",
+    "PreconnectedSpace M for precausality_eq_or_eq_dual only",
+    "FiniteDimensional ℝ E for exists_local_time and the converse precausality_eq_iff(_isFutureCausal) only: compactness of the unit sphere"
+   ],
+   "instance": "Lorentz.minkowskiTilt_precausality (∂_t + w, |w| < 1, against ∂_t; the fields differ by minkowskiTilt_field_ne); Lorentz.minkowskiTime_reverse_precausality_ne (∂_t against -∂_t)"
+  }
+ ],
+ "findings": [
+  "No definition of the package had to change. IsLocallyLipschitz as defined is equivalent to the chart-free statement on a C² manifold.",
+  "Metric.lean's SCOPE sentence 'the notions built on it depend only on its cone; the package has not proved that yet' can be updated once this file graduates; likewise docs/DESIGN.md § 2, 'two early lemmas are owed'.",
+  "The auditor's C¹ example is formalised with the inverse chart x + (2/3)x|x|^{1/2} (an integral of 1 + √|t|), as a chart of the C¹ maximal atlas of ℝ. It is not stated for a ChartedSpace having that chart as preferred chart, since IsLocallyLipschitz asks for a C² structure."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "Lorentz.locallyLipschitzOn_iff_of_isOpen",
+  "Lorentz.Metric.dsymm",
+  "Lorentz.Metric.form",
+  "Lorentz.Metric.coordIn_lipschitz_transfer",
+  "Lorentz.Metric.val_eq_coordIn",
+  "Lorentz.Metric.mdifferentiable_of_mem_maximalAtlas",
+  "Lorentz.Metric.continuousAt_coordIn_chartAt",
+  "Lorentz.TimeOrientation.fieldIn",
+  "Lorentz.TimeOrientation.continuousAt_fieldIn",
+  "Lorentz.TimeOrientation.continuous_val_field_field",
+  "Lorentz.TimeOrientation.IsArc.backward",
+  "Lorentz.TimeOrientation.IsArc.lt_of_mfderiv_pos",
+  "Lorentz.TimeOrientation.exists_timelikeStep",
+  "Lorentz.TimeOrientation.exists_local_time"
+ ],
+ "kb_proposals": [
+  "Read a metric in a chart with Metric.coordIn e and Metric.val_eq_coordIn: name the chart derivative as an endomorphism of E (Metric.dsymm), so that rewriting the base point does not meet dependent types.",
+  "Evaluate a form on tangent vectors of ℝ with a lemma quantified over r : ℝ, applied to the vector: simpa leaves @Eq (TangentSpace ..) against @Eq ℝ.",
+  "Inside namespace Lorentz, `Metric.x` resolves to Lorentz.Metric first; use _root_.Metric for mathlib's balls when a name fails."
+ ],
+ "notes": "Overlap with LorentzScaffold.MetricCausality (T-lor-metric-causality), written at the same time and not imported: TimeOrientation.precausality_reverse is its reverse_precausality, IsArc.backward is its IsArc.reverse. The names were kept distinct so that both files can be imported together; at graduation one of each pair can go.",
+ "graduation": "2026-12-23: IsArc.backward and precausality_reverse deleted for MetricCausality's IsArc.reverse and reverse_precausality; minkowskiTime_reverse_precausality_ne no longer asks finite dimension (AUDIT-1)."
+}

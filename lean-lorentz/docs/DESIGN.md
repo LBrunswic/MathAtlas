@@ -37,8 +37,10 @@ would state each causal lemma several times.
   causal vector is never orthogonal to the orienting field (`TimeOrientation.val_field_ne_zero`).
 - **Lipschitz metrics need a C² manifold** (C^{1,1} would do). The coefficients change by the
   derivative of the change of charts, which on a C¹ manifold is only continuous, so the property
-  would depend on the chart. Two early lemmas are owed: independence of the chart, and
-  `IsCkMetric 1 → IsLocallyLipschitz`.
+  would depend on the chart. On a C² manifold it does not
+  (`Metric.isLocallyLipschitz_iff_forall_chart`), it fails on a C¹ one
+  (`ChartDependence.exists_c1_chart_not_lipschitz`), and a C¹ metric is Lipschitz
+  (`Metric.IsCkMetric.isLocallyLipschitz`).
 - **Continuity** is stated as mathlib does for Riemannian metrics, as a section of the bundle of
   bilinear forms (compare `Bundle.ContMDiffRiemannianMetric`).
 - **Time orientation.** `TimeOrientation g` carries a continuous timelike field. Two orientations
@@ -55,17 +57,19 @@ causal arcs does. A chain of C¹ arcs is a piecewise C¹ curve. Taking `Relation
 steps makes concatenation, and so transitivity, free, and no theorem handles a partition of
 `[a, b]`. Axioms (a), (b) and (c) are proved.
 
-**T-lor-metric-causality** makes it a `Causal.Causality`:
+`TimeOrientation.causality` (`Lorentz/MetricCausality.lean`) makes it a `Causal.Causality`, for any
+continuous metric:
 
 1. `≪_U` is open, for a continuous metric: in a chart near the end point, a cone narrower than the
    metric's holds on a neighbourhood, so the last arc can be replaced by one ending at any near
-   point. No exponential map is used.
+   point. No exponential map is used (`isOpen_lt_right`, `isOpen_lt_left`).
 2. A C¹ causal arc is an ETT causal curve, so `≤` is realised by causal curves and the causality is
-   causally arc-connected. It then glues on every open set. State this for `τ.precausality`, not for
-   the `Causality` built from it: when DEC-308's field lands, the proof of gluing is an input of that
-   `Causality` (`Precausality.glues_of_curves`, `lean-causal/docs/GLUING-DESIGN.md` § 4, step 1). That lemma is
-   in no library yet, so the target proves it locally unless the pin has moved past that step.
-3. `minkowskiTime F` gives lean-causal's `Causal.minkowski`, up to a causal isomorphism.
+   causally arc-connected. It then glues on every open set. This is proved for `τ.precausality`
+   (`precausality_glues`), not for the `Causality` built from it: when DEC-308's field lands, the proof
+   of gluing is an input of that `Causality`. `Lorentz.glues_of_curves` is a local copy of
+   `Causal.Precausality.glues_of_curves`, to drop when the pin moves.
+3. `minkowskiTime F` should give lean-causal's `Causal.minkowski`, up to a causal isomorphism
+   (T-lor-minkowski-comparison). Its relations stay in the light cone (`minkowskiTime_norm_le_of_le`).
 
 ## 4. Which causal curves, below smooth regularity
 

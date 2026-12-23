@@ -24,7 +24,7 @@ is stated at the weakest regularity its proof uses.
   vectors orthogonal to it. This is `(-, +, …, +)` with one minus sign, without Sylvester's law.
   Every timelike vector then has the property of `t` (`Metric.IsTimelike.pos_of_orthogonal`).
 * `TimeOrientation` carries the timelike field as data. The notions built on it depend only on
-  its cone; the package has not proved that yet.
+  its cone (`TimeOrientation.precausality_congr`, `Lorentz.MetricRegularity`).
 * No connectedness, separation or countability is part of the structures: a theorem asks for what
   it uses.
 
