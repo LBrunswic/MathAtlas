@@ -234,6 +234,9 @@ import GX.BBS.HSPosposBothRegions
 import GX.BBS.HSPosposBothAssembly
 import GX.BBS.HSHyphypNonPositive
 import GX.BBS.HSRegionFrontier
+import GX.BBS.HSPhotonSidesApex
+import GX.BBS.HSPhotonSides
+import GX.BBS.HSAnnulusSides
 import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSPosposLeafPast
 import GX.BBS.HSPosposLeafCover

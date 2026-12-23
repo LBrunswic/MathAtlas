@@ -1041,3 +1041,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1036](entries/1036-put-a-singular-structure-on-a-completed.md) | pattern | Put a singular structure on a completed space with SingularChartStructure.carry |
 | [1037](entries/1037-a-directed-intersection-of-compact-conne.md) | pattern | A directed intersection of compact connected sets of a Hausdorff space is connected |
 | [1038](entries/1038-annulusends-u-a-b-does-not-depend-on-the.md) | pattern | annulusEnds U = {A, B} does not depend on the homeomorphism, but A and B may be equal |
+| [1039](entries/1039-treat-a-regular-and-a-singular-photon-at.md) | pattern | Treat a regular and a singular photon at once with LightChart |
+| [1040](entries/1040-all-of-s-near-x-lies-in-one-component-of.md) | pattern | « All of S near x lies in one component of S » is OneGerm S x |

@@ -1,0 +1,144 @@
+{
+ "target": "T-bbs-photon-sides",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "verdict_scope": "« minor » is the verdict on the target (three Lean files and REPORT.json). The master's text has its own verdict, « major », under master_text.",
+ "labels": [
+  {
+   "label": "(none) BBS § 5, l.1866-1890, l.1898-1907, « open » in l.1941",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exists_trivialHolonomy_sides now states p ∈ bdPiece b, all hypotheses of photon_sides and the sides of sign b. exists_double_sides now has λ = cond c (-1) 1 and all four circles. cuspidal_germ and extremeBTZ_germ are right."
+  },
+  {
+   "label": "(none) BBS l.2066-2070, HSAnnulusSides (first audit)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "not_mem_both_ends: right, T2 only. oneGerm_of_mem_closure covers isolated and non-isolated photons. disjoint_annulusEnd and not_both_ends_meet hold for de Sitter and hyperbolic regions, without compactness. annulus_frontier: the ends are two whole components of the photon part. dsRegion_other_boundary_component: C′ is {x} with x isolated and extreme BTZ-like, or a member of nonisolatedComponents; it is another one because it is non-empty and disjoint from C. Hypotheses satisfiable (dS² in HS²; the suspension of .extremeBTZ b). Compactness enters only through the compactness of closure U; the docstrings do not claim it is necessary, nor the degree bound (SCOPE (d)). « Circle » read as component of the non-isolated photons is disclosed (SCOPE (a)). assembled_ds_ends_of_annulus is said, in the header, SCOPE (b), its docstring and the REPORT, not to be an instance."
+  }
+ ],
+ "audit_1_findings": [
+  "1 exists_trivialHolonomy_sides: fixed",
+  "2 exists_double_sides: fixed",
+  "3 finding on l.1900-1901: fixed",
+  "4 SCOPE (d): fixed, and the lemma is proved in HSAnnulusSides"
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "The five scaffold files typecheck with -DwarningAsError=true, in order, against fresh oleans in a scratch directory; no lake build. The same text with GXScaffold replaced by GX, together with AdSBTZSingular, elaborates in one file after import GX without name clash."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-photon-sides/REPORT.json, second label, findings[0]",
+   "what": "« l.2068 is right » covers « i.e. its future boundary » (l.2068-2069), which SCOPE (c) says is not treated. « The paper gives no argument …; it uses that no photon has degree >= 4 » can be read as said of the paper, and the collar of l.1898-1908, from which the paper could deduce it, is not named.",
+   "fix": "l.2068 (« Let C' be the other connected boundary component of T ») is right without positivity, on a compact singular HS-surface no photon of which has degree >= 4: the boundary of an annular de Sitter region is the disjoint union of C and C', and C' is one extreme BTZ-like photon or the whole of another component of the non-isolated photons, the dichotomy of l.2069-2070. That the two ends do not reach the same circle is not argued in print; it would follow from the collar of l.1898-1908, asserted there without proof. The Lean proof uses the degree bound and not the collar. « i.e. its future boundary » is not treated."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusSides.lean:418-420",
+   "what": "The docstring of assembled_hyp_ends says that each circle passes through a light-like singularity of degree 2. The statement does not; it is in assembled_sides and Assembled.not_isBTZLike.",
+   "fix": "Add « (`assembled_sides`, `Assembled.not_isBTZLike`) » after « of degree `2` »."
+  }
+ ],
+ "master_text": {
+  "verdict": "major",
+  "findings": [
+   {
+    "severity": "major",
+    "where": "OQ-179.txt",
+    "what": "The sides are now right and every line number and declaration name in it is right, as is the direction of each γ. Four things would still mislead the author. (i) The last column says that only the wording of two findings depends on the answer. The literal reading reverses DEC-232 and DEC-250 (b), under which bbsdef:hs_surface_interaction_singular_line, bbsrem:cheminsing, bbsrem:positive_negative and bbsrem:positive_negative2 are marked; bbsrem:cheminsing then fails as printed. (ii) The past-oriented clause l.1309-1310 is given only as failing in the convention of record; it holds for IsPositive under the printed gluing rule (second clause of bbsrem_cuttachyon2_reading), so it is positive evidence for the literal side. (iii) The strongest Lean evidence is missing: cheminsing at l.1500, light-like members included, and the attraction remarks l.1245-1249, l.1476-1477. (iv) « in Lean » covers the sentence on « the inverse of the holonomy », which is a reading (HSLinkRemarks, cutGlueHol). Smaller: gx ≥ x is on I⁺ for space-like links; l.1445-1447 does not say which way γ glues; « with a sufficiently big parabolic element » is dropped from the remark; orientation is not mentioned.",
+    "fix": "Replace the row by: | OQ-179 | 2026-12-23 | BBS, the sign of positivity at space-like and light-like singularities of degree ≥ 2 (text corrected on 2026-12-23 after re-audits: the first version put l.1304–1305 on the wrong side and gave only part of the evidence). L is the quotient of L̃_p by δ^k g (l.733–740, l.896–897), and it is positive when gx ≥ x (l.906–915, on I⁺; l.919–921, on L̃_p). Is g the factor of ρ(γ₀) for the developing map, as these lines say when read literally (the library's IsPositive), or the gluing map of the surgeries, which is its inverse (the convention of record, DEC-232 and DEC-250 (b), delegated: GX.GammaLinkCircle.IsPositiveGlue)? The two are opposite at every such singularity with g ≠ 1. FOR THE CONVENTION OF RECORD. In Lean, the surgeries being read on their links: the light-like and space-like members of the family of bbsrem:cheminsing are positive, as printed at l.1500 (GX.bbsrem_cheminsing), and are not in the literal reading (GX.not_cheminsing_lightlike_positive, GX.not_cheminsing_spacelike_positive); positive means attracting, l.1245–1249 and l.1476–1477 (GX.GammaLinkCircle.IsLiftedDev.isPositiveGlue_iff_deflect, GX.GammaLinkCircle.IsLiftedDev.isPositiveGlue_iff_deflect_of_null); the rule of l.1307–1309 for a future-oriented ray holds (GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2) and fails in the literal reading (GX.not_cuttachyon2_future_printed). By reading only: l.1231–1233 and l.1243–1244 use « the holonomy » for the map that continues a curve across the cut; at l.1286–1293 γ carries a point reached from the past to the point from which the curve continues, that is, the past copy to the future copy, and positive means that γx is in the past of x; at l.1303–1305 γ glues the future copy into the past copy, the other direction, so « γ is the inverse of the holonomy » says that the holonomy is the gluing map of l.1286–1293; l.1445–1447 has the criterion of l.1291–1293 (the direction of γ is not repeated there); in the proof of bbsprop:hyphyp positive surgeries deviate the return map to the past (l.2131–2146); in the remark (l.2167–2171) the positive way keeps two closed leaves and the negative way, with a big enough parabolic element, destroys them. FOR THE LITERAL READING: the definition itself (l.733–740, l.896–915, l.919–921), and the clause of l.1309–1310 for a past-oriented ray, which under the rule of l.1303–1305 holds for IsPositive (GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2_reading) and fails in the convention of record (GX.not_cuttachyon2_past_printed). No single gluing rule makes both clauses of l.1307–1310 true, in either convention. WHAT IT DECIDES. (1) On the closed connected causal surface of GX.HyphypNonPositive.hyphyp_statement_of_record the other hypotheses of bbsprop:hyphyp hold (orientation, l.949, argued and not formalized) and its conclusion fails; that surface is not IsPositiveGlue and is IsPositive. So in the convention of record it shows « the positivity hypothesis is necessary » (l.2162), and in the literal reading bbsprop:hyphyp is false as printed. (2) With the convention of record, l.906–921 should say that g is the gluing map (the inverse of the factor of ρ(γ₀)), and l.1310 should read « future ». With the literal reading, DEC-232 and DEC-250 (b) are reversed, and the passages listed for the convention of record are the ones to correct. Reading taken: the convention of record. Which does the author mean? | the wording of the findings on bbsprop:hyphyp and bbsrem:pospos; if the literal reading is chosen, also the rows marked under DEC-232 and DEC-250 (b) (bbsdef:hs_surface_interaction_singular_line, bbsrem:cheminsing, bbsrem:positive_negative, bbsrem:positive_negative2 and every statement with IsPositiveGlue). No proof waits on it | OPEN |"
+   },
+   {
+    "severity": "minor",
+    "where": "DEC-319.txt (c)",
+    "what": "« what a surgery in one component leaves in the other for every λ is a closed causal curve, not « closed leaves » » reads as if the closed leaves did not survive. The other component is untouched by the surgery; what is missing is only a statement about its leaves. (a) and (b) are right.",
+    "fix": "(c) DEC-297: the « negative way » is on l.2169, and what GX.PosposSurvival.hasCCC_otherComponent proves of the other component, for every λ, is that it contains a closed causal curve; that its closed leaves survive, as the row says, is not stated in Lean"
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsprop:hyphyp, paper_findings[0], last sentence",
+    "what": "« Evidence read off the text, not formalized: … only the literal definition goes the other way » is wrong: the clause l.1309-1310 also goes the other way, and part of the evidence is formalized.",
+    "fix": "The evidence for each is listed in OQ-179: the sign step of the printed proof (l.2131–2146), the remark (l.2167–2171), l.1286–1293 and l.1445–1447 agree with the convention of record (read off the text, not formalized); the literal definition and the clause of l.1309–1310 for a past-oriented ray go the other way."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsprop:hyphyp, paper_findings[1]",
+    "what": "The proved statement is for a compact singular HS-surface, and « i.e. its future boundary » is not part of it; « the statement is proved » does not say either.",
+    "fix": "l.2068 « Let C′ be the other connected boundary component of T »: that the two ends of the annulus T do not both reach C is not argued there; it follows from the collar of C of l.1898–1908, itself asserted without proof. An omitted deduction, not an error: on a compact singular HS-surface no photon of which has degree ≥ 4, which a closed causal surface is, the boundary of T is proved to be the disjoint union of C and C′, without positivity and without the collar (GX.AnnulusSides.dsRegion_other_boundary_component). That C′ is the future boundary (l.2068–2069) is not treated."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsprop:hyphyp, notes, T-bbs-photon-sides",
+    "what": "The last clause has no hypothesis: compactness and the degree bound are both needed for the cited theorem. « H̄ is open » needs neither, but follows « where no singularity has degree ≥ 4 ».",
+    "fix": "T-bbs-photon-sides (2026-12-23): in a singular HS-surface, a photon that is not isolated and has no singularity of degree ≥ 4 is in the closure of exactly one de Sitter region and exactly one hyperbolic region, and the same two serve its whole component of the non-isolated photons if none of them has degree ≥ 4 (photon_sides, component_sides); H̄ is open for every hyperbolic region, with no bound on degrees (isOpen_hypCompletion, l.1941); on a compact surface no photon of which has degree ≥ 4, the frontier of an annular de Sitter region adjacent to a hyperbolic one along C is the disjoint union of C and C′, C′ one isolated extreme BTZ-like photon or another whole component of the non-isolated photons (dsRegion_other_boundary_component)."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsprop:hyphyp, decls",
+    "what": "photon_sides, component_sides and isOpen_hypCompletion are cited in the notes and are not in decls.",
+    "fix": "Add \"GX.PhotonSides.photon_sides\", \"GX.PhotonSides.component_sides\", \"GX.PhotonSides.isOpen_hypCompletion\"."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsrem:pospos, notes, after T-bbs-pospos-survival",
+    "what": "One stale « Open: … » sentence is left. It lists « every leaf of 𝓕₂ joins the two boundary components » (l.2170) as open, which T-bbs-pospos-leaf-every settles further on, and says that the other component keeps « its closed leaves », the wording corrected elsewhere.",
+    "fix": "Replace the sentence from « Open: which sign of λ » to « printed « positive tachyons » (l.2168). » by: x and y are light-like degree-2 points, printed « positive tachyons » (l.2168)."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsrem:pospos, paper_findings[4]",
+    "what": "« supported by l.1445–1447 » is the incomplete list of the first OQ-179.",
+    "fix": "Replace « supported by l.1445–1447 » by « the evidence is in OQ-179 »."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml, bbsthm:thierry, notes, last sentence",
+    "what": "« used by the same proof » has the defect AUDIT-2 of T-bbs-region-frontier corrected for the sentence before it: l.2214-2229 never states the fact.",
+    "fix": "T-bbs-photon-sides (2026-12-23): a third fact the same proof uses without stating it, that a component of the non-isolated photons has one de Sitter region and one hyperbolic region along it; see bbsprop:hyphyp."
+   },
+   {
+    "severity": "minor",
+    "where": "GX/BBS/HSPosposBothAssembly.lean, SCOPE (a) (diff l.158-168)",
+    "what": "The declaration cited does not prove the sentence on « the inverse of the holonomy »; it proves the criterion of l.1307-1309. The past-oriented clause is not mentioned.",
+    "fix": "So does the tachyon surgery, by reading: the `γ` of l.1303–1305 glues the future copy into the past copy, so « `γ` is the inverse of the holonomy » says that the holonomy is the gluing map of l.1286–1293. In Lean, under that rule, the criterion of l.1307–1309 for a future-oriented ray holds for `IsPositiveGlue` (`GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2`) and fails for `IsPositive` (`GX.not_cuttachyon2_future_printed`); for the clause of l.1309–1310 (past-oriented ray) it is the opposite (`GX.not_cuttachyon2_past_printed`)."
+   },
+   {
+    "severity": "minor",
+    "where": "GX/BBS/AdSBTZQuotient.lean, SCOPE (a)",
+    "what": "The singular structure graduates in the same commit, so the pointer to the space alone is already incomplete.",
+    "fix": "the singular spacetime `ℬ` (its space is `GX.BBS.AdSBTZSpace`, its singular structure `GX.BBS.AdSBTZSingular`), a Causality on the quotient."
+   },
+   {
+    "severity": "minor",
+    "where": "GX/BBS/AdSBTZRegularPart.lean, SCOPE (a)",
+    "what": "The pointer GX.BBS.AdSBTZSpace is given for a list that includes the charts at c and c₊, which are not there.",
+    "fix": "* **(a) Not here**: the lines `c`, `c₊` and charts of `ℬ` at their points (`GX.BBS.AdSBTZLineChart`, `GX.BBS.AdSBTZSingular`), `ℬ ≅ S² × ℝ` (l.1386–1388; `GX.BBS.AdSBTZSpace`), the identification with the metric of [BTZ] (l.1383–1384), a `Causality` on either space."
+   },
+   {
+    "severity": "minor",
+    "where": "GX/BBS/HSHyphypNonPositive.lean:70 (not in the diff)",
+    "what": "The checklist row on H̄ says « that it is open is not proved in general ». HSPhotonSides proves it.",
+    "fix": "✓ DEC-314 (b): `hypCompletion`; that it is open is `GX.PhotonSides.isOpen_hypCompletion` (`GX.BBS.HSPhotonSides`)"
+   },
+   {
+    "severity": "minor",
+    "where": "lean-gx/kb/entries/1017",
+    "what": "The added sentence omits that the lemma is for κ-structures, which the audit asked for.",
+    "fix": "The library already had GX.SingularChartStructure.isIso_of_locally_eqOn (GX.BBS.CommonSubExtension), for κ-structures only, which asks for agreement on the whole source of the local isomorphism."
+   }
+  ],
+  "checked_ok": [
+   "The diff applies cleanly to the present files; the TOML parses; every strict declaration named resolves after import GX, and the new ones in the renamed files.",
+   "All line corrections: l.2162-2167, l.2165-2169, l.2168, l.2169, l.2169-2171, l.2214, l.1380-1382.",
+   "HSPosposSurvival, HSPosposLeafEnds, PosposThreshold, HSPosposBoth, HSPosposComplete, HSPosposLink, kb 1021 and 1027, REPORT.json of leaf-past, GX.lean.",
+   "Row bbsrem:open_domain_intersection_future: as AUDIT-2 of T-bbs-ads-btz-singular asked, and true against adsBTZSpace_singular and adsBTZSpace_futures_printed.",
+   "Row bbsrem:pospos: the other corrections of AUDIT-2 of T-bbs-pospos-closed-leaves are applied and right.",
+   "Row bbsthm:thierry: nl_reason and the region-frontier sentence. Row bbsprop:hyphyp: the region-frontier sentence.",
+   "DEC-319 (a) and (b)."
+  ]
+ }
+}

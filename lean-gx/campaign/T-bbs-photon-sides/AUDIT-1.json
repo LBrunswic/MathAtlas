@@ -1,0 +1,44 @@
+{
+ "target": "T-bbs-photon-sides",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none) BBS § 5, colI_v1.tex l.1866-1890, l.1898-1907, « open » in l.1941 (research, N62 § 4)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(a) germs_of_photon is right: OneGerm S x gives, in every neighbourhood V, a connected K in V ∩ S containing all of S near x, for dsPart and for hypPart true ∪ hypPart false. Types from IsApexLink.photon_types (cuspidal, extremeBTZ, lightlike b c 2, trivialHolonomy 2): exhaustive below degree 4, the first two are isolated, so the non-isolated singular case is the last two; regular photons go through the regular link. (b) photon_sides + Sides.existsUnique give exactly one region of each kind, the hyperbolic one unique over both signs and of the sign of x, with ¬HasHighDegreeAt at x only. (c) isolated_photon_sides is exhaustive under ¬HasHighDegreeAt x: regular photons, lightlike and trivialHolonomy of degree 2 are shown not isolated. (d) component_sides needs neither compactness nor connectedness. Taken alone it does not exclude an annular region T both of whose ends reach the same circle C: it says only that T is the one de Sitter region at C, and that near C all de Sitter points are in T. germs_of_photon does exclude it. At x in C take V missing the core circle of T; the connected K in V ∩ dsPart containing all de Sitter points near x lies in T and, if both ends accumulate at x, meets both halves of T, hence the core: contradiction. So the two end sets are disjoint at every non-isolated photon; C lies in their union and is connected, so C is in exactly one of them. The auditor compiled this in a scratch file (standard axioms), from frontier T = union of the two ends. It is not stated in the target's files. For both ends at one extreme BTZ-like photon, OneGerm is proved inside extremeBTZ_puncturedIn but not exported. (e) isOpen_hypCompletion is right without a degree hypothesis (only cuspidal points are added, and cuspidal_puncturedIn has none), consistent with l.1941. (f) not_highDegree_of_isCausal is the first clause of IsCausal. (g) instances concrete: HS² (both circles), lightlike b c 2 for all four (b,c), trivialHolonomy 2, cuspidal and extremeBTZ for both b, the completed double at zeta = 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonSides.lean:632-640",
+   "what": "Docstring of exists_trivialHolonomy_sides claims p ∈ ∂ℍ²₊, that the hypotheses of photon_sides hold, and sides « of sign + ». The statement gives none of these: p is any point whose regular link has type .trivialHolonomy 2, only « ∈ sing » is stated, and b is existential.",
+   "fix": "State the hypotheses in the conclusion, and p ∈ ∂ℍ²₊ with b = true; or cut the docstring to what is stated."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonSides.lean:720-730 (also l.58-60 and the instance line of REPORT.json)",
+   "what": "Docstring of exists_double_sides claims λ = −1 and λ = 1 and « the conclusion of assembled_sides ». The statement has ∃ l (only its sign follows, from Assembled.hasType) and gives only the two circles of the first copy, not their images under the swap.",
+   "fix": "Add l = cond c (-1) 1 and the two swapped clauses of assembled_sides, or cut the docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-photon-sides/REPORT.json findings[0]",
+   "what": "« The paper gives no argument » at l.1900-1901 is true but misplaced: there A_H is a component of A ∖ C comprising time-like elements, so it is connected and lies in one hyperbolic region trivially. What is unargued is the annulus of l.1898 and that one component of A ∖ C is time-like and the other de Sitter. The finding also omits its degree hypothesis (< 4 at the photons of C, part of « causal » in the paper).",
+   "fix": "Report it as a confirmation at the level of regions, name the annulus and the two sides of C as the unargued point, and state the degree hypothesis."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPhotonSides.lean:74-80 (SCOPE)",
+   "what": "SCOPE does not say what (1)/(3) give for an annular de Sitter region, although T-bbs-thierry-assembly expects this target to show that its two ends reach different circles and HSRegionFrontier SCOPE (a) defers to it. Sides alone does not give it; germs_of_photon does, in a short lemma that is not stated.",
+   "fix": "Add the lemma to the target that joins the two files, or a SCOPE line pointing to germs_of_photon rather than Sides."
+  }
+ ]
+}
