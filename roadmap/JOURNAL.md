@@ -2827,5 +2827,5 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - rulings proposed and not yet taken: N64 § 6 (a) (tachyon spacetime, ℬ for the general data), needed by no ready target, and (b) (closed leaves through a space-like point).
 - stale prose in the bbs curation, to correct with the next integration: bbsprop:hypdegree0, bbscor:de_sitter_region_homeomorphic, bbsthm:converse, bbsrem:theorem_despite_terminology_inspired, bbscor:Lclosed, bbsrem:kind_singularity_appears_several, bbsprop:hyphyp.
 - atlas: the Lean overlay of bbs, btz, gx refreshed at 8ed4e37f.
-- gates: roadmap ✓, papers-check ✓, atlas ✓ (no Lean changed)
+- gates: roadmap ✓, atlas ✓; papers-check red on papers/ett only (its ledger is behind /ett-programme's work in progress; this commit touches no Lean and nothing of that paper). This line first said « papers-check ✓ »: it was written before the result, and the push went out with it.
 - next: wave 10: T-bbs-leaf-sink-btz, T-bbs-leaf-sink-lightlike, T-bbs-leaf-sink-extreme
