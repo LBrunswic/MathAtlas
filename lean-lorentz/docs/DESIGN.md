@@ -198,6 +198,11 @@ the constraints. Tensor fields on `Sig` are read in charts by `formIn`, and the 
 A common development of two developments of the same data is an open set of the first with its map, `IsCommonGHD`
 (`Lorentz/CommonDevelopments.lean`), Sbierski's Def 2.4; the maximal one is the one that contains the others.
 
+The definitions as Sbierski prints them are bundled, in `Lorentz/PrintedDefinitions/`: `VacuumData K`, data on a connected manifold of dimension
+`d ≥ 1` that satisfy the constraints, and `GHD E D`, a connected Hausdorff vacuum development of them. State a printed statement with these;
+prove it with the unbundled `IsGHD`, `IsExtensionOf`, `IsCommonGHD` and translate (`GHD.isExtension_iff_isExtensionOf`, `GHD.isCGHDIn_iff`).
+An isometry of GHDs preserves the time orientation and commutes with the embeddings of the data.
+
 ## 8. Imports and place
 
 Mathlib, and named strict `Causal.*` modules of the pinned lean-causal; never the root `Causal`,

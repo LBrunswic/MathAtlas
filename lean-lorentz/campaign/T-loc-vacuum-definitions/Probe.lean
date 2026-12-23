@@ -1,0 +1,32 @@
+import Lorentz.PrintedDefinitions
+open Lorentz
+#print axioms VacuumData
+#print axioms GHD
+#print axioms isGHD_iff_printed
+#print axioms isGHD_iff_causal
+#print axioms GHD.isCauchySurface
+#print axioms GHD.isExtension_iff_printed
+#print axioms GHD.IsCGHD
+#print axioms GHD.IsCGHDIn
+#print axioms GHD.isCGHDIn_iff
+#print axioms GHD.IsCorrespondingBoundaryPoints
+#print axioms GHD.isCorrespondingBoundaryPoints_iff
+#print axioms GHD.isGHD_of_isometry
+#print axioms GHD.isExtension_congr
+#print axioms GHD.isCGHD_congr
+#print axioms GHD.IsCGHD.comm
+#print axioms GHD.IsCGHD.exists_isCGHDIn
+#print axioms GHD.IsCGHDIn.isCGHD
+#print axioms vacuumLocalTheory_iff_ghd
+#print axioms VacuumLocalTheory.ghd_exists_isExtension
+#print axioms VacuumLocalTheory.ghd_exists_isMGHD
+#print axioms VacuumLocalTheory.existsUnique_isometryClass
+#print axioms VacuumLocalTheory.ghd_existsUnique_isMCGHD
+#print axioms VacuumLocalTheory.isCGHDIn_exists_larger
+#print axioms VacuumLocalTheory.isMCGHD_not_corresponding
+#print axioms minkowskiGHD
+#print axioms minkowskiGHD_halfSpace_isCGHDIn
+#print axioms minkowskiGHD_halfSpace_corresponding
+#print axioms minkowskiGHD_halfSpace_not_isMCGHD
+#print axioms minkowskiGHD_isMGHD
+#print axioms not_descends_without_data
