@@ -2883,3 +2883,16 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - atlas: the Lean overlay of bbs, btz, gx refreshed at 1e1aa3ae.
 - gates: roadmap ✓, atlas ✓, papers-check red on papers/ers-predictability papers/ett papers/sbierski-mghd papers/sbierski-schwarzschild  (no Lean changed)
 - next: wave 14: T-bbs-hyp-complete, T-bbs-hyp-exp-disc, T-bbs-cone-recut
+
+## 2026-12-23 10:52 · wave of 3 · T-bbs-hyp-exp-disc, T-bbs-hyp-complete, T-bbs-cone-recut
+- three steps of the proof on paper of bbsprop:hypdegree0 (N65 § 2). An independent referee read that proof before the wave ended: no wrong step, gaps filled (lean-gx/campaign/T-bbs-cone-recut/N65-PROOF.json).
+- T-bbs-hyp-exp-disc: closed; audit minor (round 1), clean (round 2). The region without cone point, a map from the whole hyperbolic plane being given.
+- T-bbs-hyp-complete: closed with a corrected title; audit minor (rounds 1 and 2, exact pairs). The planned title was false, and the planner, the referee and the master had missed it. N65 § 2, step 0 (papers/bbs/NOTES-3+1.md): « read by the charts as G • c, G ∈ SO₀(1,2) locally constant » has to mean that for each chart G is one locally constant function of t. With an element chosen separately near each t, as the title of T-bbs-hyp-complete had it, the statement is false when c stops: on HS², c goes back and forth by 1/(n + 1) with a stop at each turn, and ℓ goes to infinity (GX.HypComplete.exists_path_without_limit). The proof of N65 uses step 0 only for HS-maps on open sets, where G is determined, and its route is unchanged (exists_limit_hsMap, exists_limit_horoball).
+- T-bbs-cone-recut: closed; audit minor (rounds 1 and 2, exact pairs). Title corrected: the arc is not reduced to a point.
+- the row bbsprop:hypdegree0 gets a note and no Lean file: nothing of the proposition is proved yet (status « none »).
+- the shared notion of HS-map is one definition (GX.HypExpDisc.IsHSMap).
+- promoted: T-bbs-hyp-first-cone, T-bbs-cone-recut-circle.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub red on ers-predictability, sbierski-mghd, sbierski-schwarzschild (ledger drift: /ett-programme has uncommitted work in lean-causal) and on gate-tests, which runs the same check. No commit of this wave touches them.
+- commits: dc3c23a4 42c995dd 46b241dc, ledgers e421019b
+- wall time: 09:53–10:52; agents in parallel: 3 closers and a referee, then auditors
+- next: T-bbs-hyp-first-cone, T-bbs-cone-recut-circle, T-bbs-ds-side-structure
