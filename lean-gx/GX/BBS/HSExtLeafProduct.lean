@@ -97,7 +97,7 @@ the regular part that end at `z`, which are on one leaf (`GX.RegionAnnulus.ends_
 ## SCOPE (disclosed)
 
 * **(a) Not `bbscor:de_sitter_region_homeomorphic`.** Only the regions beside a component of the non-isolated photons are treated, except in `subsingleton_btz` and `extEndsAt_btz`; the hypothesis that `T`
-  contains no closed extended `ε`-leaf is added, and is not proved to follow from positivity; the Misner points, and the points of `T` over `dS²` of a degree
+  contains no closed extended `ε`-leaf is added (it follows from the others if every point of `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy: `GX.TachyonCycle.extRegionOver_of_positive`); the Misner points, and the points of `T` over `dS²` of a degree
   other than `2` that are not BTZ-like, are excluded by hypothesis; and when `T` has a BTZ-like point what is proved is that `T°` is an annulus, not that `T` is a disc.
 * **(b) The circle.** That `Z` is homeomorphic to `Circle` is a hypothesis of `annulus`. It is proved for `instance_hsPt`; for the suspensions it is not proved here.
 * **(c) The other end.** The end of the sign other than `b` is not described: nothing is said of its component when it is a photon.

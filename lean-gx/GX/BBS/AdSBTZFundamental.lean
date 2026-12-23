@@ -75,7 +75,8 @@ imports the strict `GX.BBS.AdSBTZTopology` only.
 ## SCOPE (disclosed)
 
 * **(a) Not here**: the singular spacetime `ℬ` (the lines `c`, `c₊` adjoined) and its homeomorphism
-  type `S² × ℝ` (l.1387–1388), which stay with T-bbs-ads-btz-lines; the component `D`.
+  type `S² × ℝ` (l.1387–1388), which are in `GX.BBS.AdSBTZSpace` and `GX.BBS.AdSBTZSingular`; the component `D`
+  (`GX.BBS.AdSBTZOtherComponent`).
 * **(b)** `ζ > 0` in (iii)–(iv); at `ζ < 0` the rapidity interval is `]φ₁ + ζ, φ₁[` and the
   statements are the same up to `γ₀ ↦ γ₀⁻¹`, not written.
 * **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`

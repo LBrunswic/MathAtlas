@@ -71,6 +71,8 @@ from the de Sitter side is behind. This does not depend on the orientation of `Z
 * **(e) The degrees** (l.1926) are not compared.
 * **(f) The structure from the hyperbolic side** (l.1905) is given by its developing pairs, not as an atlas on `Z`. For a given `E`, `D` is unique up to `G̃` (`GX.ConeRecutCircle.exists_eq_comp`).
 * **(g)** `exists_sideDev_formula` repeats the construction of `GX.DeSitterSide.exists_isSideDev_apex`, with the slit given and the formula stated.
+* **(h) The hypotheses on `Σ` and `T`** (compact, no closed causal curve in `T`, BTZ-like points) are not needed for the comparison: for a singular HS-surface no photon of which has degree `≥ 4`, `Z` a component of the non-isolated photons, homeomorphic to the circle, and `T`, `H` its two sides, see
+  `GX.SideLocal.Hyps.pointCompare`, `holonomy_le`, `holonomy_ge`, `surjective_of_positiveGlue`, `surjective_of_positive`. `one_point` is stated for `TwoSides` only.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSDeSitterSide`, `GX.BBS.HSConeRecutCircle`, `GX.BBS.HSHypFirstCone`, `GX.BBS.PositiveEvery`,
 `GX.BBS.HSPosposComplete`, `GX.BBS.HSLinkRemarks`; lean-causal only through them (DEC-33).

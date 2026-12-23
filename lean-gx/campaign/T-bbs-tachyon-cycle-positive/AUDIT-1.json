@@ -1,0 +1,289 @@
+{
+ "target": "T-bbs-tachyon-cycle-positive",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean file is right as it stands: statements, instances, docstrings and SCOPE. The findings are on REPORT.json (one false sentence in a kb proposal, one replacement that says a little more than the theorem it cites, one replacement and one list item to make exact) and on hub text that predates the target.",
+ "further_round_needed": false,
+ "further_round_reason": "The Lean file is not edited, and all the corrections are wording outside it, compiled or parsed on copies.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked; partial, and so described. The roadmap title is proved clause by clause. leaf_ends_of_positive is the corollary for a T whose singular points are BTZ-like or in S₂, positive of record and of non-trivial holonomy at S₂, the end being a BTZ-like point of T or a photon of frontier T; the type of the photon and its component are GX.LeafEndsNoTachyon.photon_types and boundary_component."
+  }
+ ],
+ "by_hand_first": {
+  "setting": "p ∈ dS², k, l the future null directions of the ε-leaf and of the (−ε)-arc. A return with linear part g, g[k] = [k], g k = c k, sends the label of p + s l to the label of p + s′ l, s′ = s/c + O(s²): c > 1 contracts the labels.",
+  "inequality": "A leaf that starts at p + s l and comes back before the arc is followed forward to p + s′ l. If s′ ≤ s, the arc from s′ to s closes it into a causal curve. So s′ > s on both sides: s < 0 gives c₋ ≥ 1, s > 0 gives c₊ ≤ 1. The same for ε = 1 and ε = −1, the arc being directed to the future.",
+  "contradiction": "Positive of record: G₋⁻¹G₊ multiplies k by the product of the factors, each ≥ 1 and one > 1, so c₊ > c₋ ≥ 1 ≥ c₊.",
+  "opposite_sign": "c₊ < c₋ agrees with c₊ ≤ 1 ≤ c₋: no contradiction. With mixed signs the product may be anything.",
+  "numerical": "g = null rotation of parameter r then boost of factor c, s = ±0.001, both ε: s′ − s = +0.0002 at s < 0 and −0.0002 at s > 0 for c = 1.25; the opposite signs for c = 0.8; for c = 1, r = −0.3 it is +3·10⁻⁷ on both sides (the parabolic case, compatible with no closed causal curve). r does not change the signs for c ≠ 1."
+ },
+ "checks": {
+  "a_title": "Exact. T2Space and LocallyConnectedSpace are in noClosedExtLeafIn as in the title, and derived from hA.1 in noClosedExtLeafIn_surface. IsPositiveGlueAt and HasHolonomyAt are existential on the link; for x ∈ S₂ HasHolonomyAt is equivalent to the same for all links (compiled here), and IsApexLink.isPositiveGlue does it for the sign. Hausdorff is used once: with the step y ⇝ x assumed, trivialHolonomy_of_cycle compiles without it.",
+  "b_corollaries": "Exactly the consumers' forms: leaf_ends_of_positive has the conclusion of LeafEndsGeneral.leaf_ends, hypotheses_of_positive gives ExtLeafProduct.Hypotheses (its clause no_closed for both ε), extRegionOver_of_positive ExtRegionOver for one ε, hyps_of_positive LeafEndsGeneral.Hyps. Hypotheses complete.",
+  "c_instances": "Applied here: hyps_of_positive and DSEnds on every DSDouble from dsDouble_instance; extRegionOver_of_positive for both ε and both b, with T ∩ S₂ ≠ ∅, from susp_instance; all the hypotheses of trivialHolonomy_of_region on Parabolic.surf from parabolic_instance. parabolic_instance shows that the hypothesis on the holonomy cannot be dropped from noClosedExtLeafIn, and says that the surface is not compact.",
+  "d_other_sign": "p ≤ 1 ≤ m holds whatever the signs: compiled here (probe_factors). That p < m is compatible with it is said to concern this proof only. exists_nonpositive_of_cycle has no instance, disclosed in SCOPE (c) and in REPORT.json. No sentence decides OQ-179.",
+  "e_left_of_Lclosed": "Compared with l.2046–2053. (1) and (4) exact. (2) exact; the ruling N66 § 8 (b) would settle it as a matter of statement: the row would be about surfaces without such points. That nothing is lost, because such a point can be declared regular again and the leaf is then a closed causal curve, is by hand; the library has it on Parabolic only (exists_ccc_range_eq_closedLeaf). (3) omits the degrees ≥ 4, excluded by l.1116. Besides, as disclosed in GX.BBS.HSLeafEndsGeneral, SCOPE (d) and (e): the leaves are the relation ⇝ and the limit sets are taken along it.",
+  "f_docstrings": "Every claim is stated by the declaration it cites, hypotheses complete. Line citations checked: 855–922, 1862, 2022–2024, 2027–2028, 2041–2053, 2044, 2142–2145. No bold label, no public name starting with not_. The five old strings of REPORT.json occur once each.",
+  "scope": "HSTachyonCycle.lean and the campaign directory only. HSSideLocal.lean and AdSBTZMetric.lean belong to other targets."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true: 0 error, 0 warning, 11 s; the copy renamed by the rules of grad24.py compiles with the same option; #print axioms on the 12 theorems and the 5 tools: propext, Classical.choice, Quot.sound. The one occurrence of the word sorry is « 0 `sorry` » in the docstring. The lake build reported by the closer was not rerun (dispatch)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "REPORT.json, kb_proposals[2]",
+   "what": "« a return to the same point gives no closed causal curve » is false for the chain used, which ends at z ≠ y: the returned point is near z, so it is not the starting point, and going forward to the same point of the arc closes a causal curve. With t < t′ in place of t ≤ t′ the proof compiles (probe_strict). The Lean file does not say it; kb 1152 (title and body) and the evidence of the target in the roadmap do. In GX/BBS/HSCycleReturn.lean, SCOPE (c), it is right only for a chain from y to y.",
+   "fix": "report_edits[0], master_text 2_kb_pairs, 3_strict_docstrings[3], 4_roadmap[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, strict_docstrings_out_of_date[4]",
+   "what": "It asks positivity « of every point met » by the chain; trivialHolonomy_of_cycle asks it of every x ∈ S₂ with y ⇝ x ⇝ y and non-trivial holonomy. That the two agree is by hand.",
+   "fix": "report_edits[2], master_text 3_strict_docstrings[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, strict_docstrings_out_of_date[3]",
+   "what": "It keeps « a return to the same point gives none » beside the theorem that ends the chain elsewhere.",
+   "fix": "report_edits[1], master_text 3_strict_docstrings[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, left_of_the_label (3)",
+   "what": "« that is, excludes the Misner points » leaves out the points over dS² of degree ≥ 4, excluded by the definition of causal (l.1116).",
+   "fix": "report_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/bbs/certificate/curation.toml, bbscor:de_sitter_region_homeomorphic, blocked_on",
+   "what": "Not of the closer: « has no target yet » for the Misner points; T-bbs-misner-near is ready.",
+   "fix": "master_text 1_curation[8]"
+  }
+ ],
+ "probe_strict": {
+  "note": "Compiled in the renamed copy of the file in place of exists_flowBox_chart … trivialHolonomy_of_cycle; standard axioms. Not in the library. In the step key, t < t′.",
+  "lean": "/-- **A flow box in one chart** at a regular de Sitter point `z`, `ε² = 1`: a chart `e` at `z`, a point `y` a little after `z` on its `ε`-leaf, in the source of `e` and with the same label, and the\n`(−ε)`-arc `u(s)`, `|s| < r`, through `y`. Every `q` near `z` is joined by a future `ε`-arc to some `u(s)` of the same label, and the side of `q` is minus the sign of `s`. -/\ntheorem exists_flowBox_chart (hε : ε ^ 2 = 1) (hz : z ∈ A.regDeSitter) :\n    ∃ (e : OpenPartialHomeomorph M (HS 2)) (y : M) (r : ℝ), e ∈ A.atlas ∧ z ∈ e.source ∧ y ∈ e.source ∧\n      e y ∈ HS.piece 2 .deSitter ∧ y ≠ z ∧ A.IsoFutArc ε z y ∧ isoField ε (e z) = isoField ε (e y) ∧ 0 < r ∧\n      (∀ s, |s| < r → isoCurve (-ε) (e y) s ∈ e.target) ∧\n      ∀ᶠ q in 𝓝 z, ∃ s, |s| < r ∧ A.IsoFutArc ε q (e.symm (isoCurve (-ε) (e y) s)) ∧\n        isoField ε (isoCurve (-ε) (e y) s) = isoField ε (e q) ∧ side ε e z q = -SignType.sign s := by\n  have hε' : (-ε) ^ 2 = 1 := neg_sq_eq_one hε\n  obtain ⟨e, he, hze, hzd⟩ := hz\n  have hseg : ∀ᶠ s in 𝓝 (0 : ℝ), isoCurve ε (e z) s ∈ e.target := by\n    refine (continuous_isoCurve hε hzd).continuousAt.preimage_mem_nhds (e.open_target.mem_nhds ?_)\n    rw [isoCurve_zero]; exact e.map_source hze\n  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.1 hseg\n  set δ := r / 2\n  have hδ : 0 < δ := by simp only [δ]; linarith\n  have hδ' : δ < r := by simp only [δ]; linarith\n  have hseg' : ∀ t ∈ Icc (0 : ℝ) 1, isoCurve ε (e z) (t * δ) ∈ e.target := fun t ht => by\n    refine hball ?_\n    rw [Real.dist_eq, sub_zero, abs_mul, abs_of_nonneg ht.1, abs_of_pos hδ]\n    nlinarith [ht.2]\n  obtain ⟨d, hdc, hdz, hd⟩ := exists_reading hze hzd\n  obtain ⟨p, q, hp, hp0, hq, hq0, hpq⟩ := exists_meet' hε (d z) δ\n  rw [hdz] at hpq\n  set σ' := isoCurve ε (e z) δ with hσ'\n  have hσ'd : σ' ∈ HS.piece 2 .deSitter := isoCurve_mem_deSitter hε hzd δ\n  have hσ't : σ' ∈ e.target := by\n    have := hseg' 1 ⟨zero_le_one, le_rfl⟩\n    rwa [one_mul] at this\n  have hτ : ∀ᶠ s in 𝓝 (0 : ℝ), isoCurve (-ε) σ' s ∈ e.target := by\n    refine (continuous_isoCurve hε' hσ'd).continuousAt.preimage_mem_nhds (e.open_target.mem_nhds ?_)\n    rw [isoCurve_zero]; exact hσ't\n  obtain ⟨r', hr', hball'⟩ := Metric.eventually_nhds_iff.1 hτ\n  have hey : e (e.symm σ') = σ' := e.right_inv hσ't\n  have hpd : ContinuousAt (fun y => p (d y)) z := ContinuousAt.comp hp hdc\n  have hqr : ∀ᶠ y in 𝓝 z, |q (d y)| < r' := by\n    have h1 : ContinuousAt (fun y => q (d y)) z := ContinuousAt.comp hq.self_of_nhds hdc\n    have : ∀ᶠ y in 𝓝 z, q (d y) ∈ Metric.ball (0 : ℝ) r' :=\n      h1.eventually (by simp only [hq0]; exact Metric.ball_mem_nhds 0 hr')\n    simpa [Real.dist_eq] using this\n  have hsgn : ∀ᶠ y in 𝓝 z, 0 < p (d y) :=\n    hpd.eventually (lt_mem_nhds (show 0 < p (d z) by rw [hp0]; exact hδ))\n  have hflow := (flow_near hε he hze hzd hpd (by simp only [hp0]; exact hseg')).2\n  have hlab : ∀ {τ : HS 2} (_ : τ ∈ HS.piece 2 .deSitter) (l : ℝ), isoField ε (isoCurve ε τ l) = isoField ε τ :=\n    fun hτ l => (mem_isoLeaf_iff hε hτ (isoCurve_mem_deSitter hε hτ l)).1 (isoCurve_mem_isoLeaf ε _ l)\n  refine ⟨e, e.symm σ', r', he, hze, e.map_target hσ't, by rwa [hey], fun h => ?_, ?_, by rw [hey, hσ', hlab hzd], hr',\n    fun s hs => ?_, ?_⟩\n  · have h1 : isoCurve ε (e z) δ = isoCurve ε (e z) 0 := by rw [isoCurve_zero, ← hσ', ← hey, h]\n    exact hδ.ne' (isoCurve_injective hε hzd h1)\n  · have := isoFutArc_of_isoCurve hε he hzd hδ.le fun s hs => hball (y := s) (by\n      rw [Real.dist_eq, sub_zero, abs_of_nonneg hs.1]; exact hs.2.trans_lt hδ')\n    rwa [isoCurve_zero, e.left_inv hze] at this\n  · rw [hey]; exact hball' (by rwa [Real.dist_eq, sub_zero])\n  · filter_upwards [hd, hdc.eventually hpq, hqr, hsgn, hflow,\n      (e.continuousAt hze).eventually (eventually_sign_label hε hzd),\n      (e.continuousAt hze).eventually (eventually_sign_base hε hzd δ)] with y ⟨hys, hdy⟩ h1 h2 h3 h4 h5 h6\n    have hyd : e y ∈ HS.piece 2 .deSitter := hdy ▸ (d y).2\n    rw [hdy] at h1\n    have h7 : isoField ε (isoCurve (-ε) σ' (q (d y))) = isoField ε (e y) := by rw [← h1, hlab hyd]\n    rw [hey]\n    refine ⟨q (d y), h2, h1 ▸ h4.1 h3.le, h7, ?_⟩\n    unfold side\n    rw [h5, ← h6, ← h7, coe_isoField_dS hε (isoCurve_mem_deSitter hε' hσ'd _)]\n    obtain ⟨b1, b2, -⟩ := label_parabola hε hσ'd (q (d y))\n    congr 1\n    exact sign_eq_of_eq_mul (neg_pos.2 b1) (by rw [b2]; ring)\n\n/-- **The product of the factors is `> 1`** if every point of the list with a link of non-trivial holonomy is positive of record\nand there is one. -/\ntheorem one_lt_prod {l : List M} {cs : List ℝ} (h : List.Forall₂ (PassFactor A) l cs)\n    (hp : ∀ x ∈ l, HasHolonomyAt A x → A.IsPositiveGlueAt x) :\n    1 ≤ cs.prod ∧ ((∃ x ∈ l, HasHolonomyAt A x) → 1 < cs.prod) := by\n  induction h with\n  | nil => simp\n  | @cons a c l cs h _ ih =>\n    obtain ⟨h1, h2⟩ := ih fun x hx => hp x (List.mem_cons_of_mem _ hx)\n    have h3 : 1 ≤ c := by\n      by_cases hh : HasHolonomyAt A a\n      · exact (h.2.2.1 hh (hp _ List.mem_cons_self hh)).le\n      · exact (h.2.1 hh).ge\n    rw [List.prod_cons]\n    refine ⟨one_le_mul_of_one_le_of_one_le h3 h1, ?_⟩\n    rintro ⟨x, hx, hh⟩\n    rcases List.mem_cons.1 hx with rfl | hx\n    · exact one_lt_mul_of_lt_of_le (h.2.2.1 hh (hp _ List.mem_cons_self hh)) h1\n    · exact one_lt_mul_of_le_of_lt h3 (h2 ⟨x, hx, hh⟩)\n\nend FlowBox\n\n/-! ## 3. The theorem -/\n\nsection Theorem\n\nvariable {M : Type*} [TopologicalSpace M] {A : SingularHSStructure M} {ε : ℝ} {x z : M} {T V : Set M}\n\n/-- **A closed extended leaf without closed causal curve near one of its points.** `A` a singular HS-structure on a Hausdorff space, `ε² = 1`, `z` a\nregular de Sitter point, `V` a neighbourhood of `z` from no point of which a closed causal curve starts. If every `x ∈ S₂` with\n`z ⇝ x ⇝ z` and a link of non-trivial holonomy is positive of record, then no `x ∈ S₂` with `z ⇝ x ⇝ z` has a link of non-trivial holonomy. -/\ntheorem trivialHolonomy_of_cycle [T2Space M] (hε : ε ^ 2 = 1) (hz : z ∈ A.regDeSitter) (hV : V ∈ 𝓝 z)\n    (hc : ∀ γ : ℝ → M, A.IsClosedCausalCurve γ → γ 0 ∉ V)\n    (hp : ∀ x ∈ sTwo A, ExtRel A ε z x → ExtRel A ε x z → HasHolonomyAt A x → A.IsPositiveGlueAt x)\n    (hx : x ∈ sTwo A) (h1 : ExtRel A ε z x) (h2 : ExtRel A ε x z) : ¬ HasHolonomyAt A x := by\n  intro hh\n  have hε' : (-ε) ^ 2 = 1 := neg_sq_eq_one hε\n  obtain ⟨e, y, r, he, hze, hye, hyd, hyz, hzy, hlab, hr, htgt, hbox⟩ := exists_flowBox_chart hε hz\n  obtain ⟨N1, N2, hN1, hN2, k1', k2', hdis⟩ := t2_separation hyz\n  have hy : y ∈ A.regDeSitter := ⟨e, he, hye, hyd⟩\n  have hzy' : A.IsoFutLeafRel ε z y := .single hzy\n  -- a chain from `y` to `z` through `x`; its points are on the cycle\n  have hyx : ExtRel A ε y x := ((Chain.leaf hzy').mem_or_after hε hx h1).resolve_left List.not_mem_nil\n  obtain ⟨l, hxl, hl⟩ := exists_chain_through hε hy hz hx hyx h2\n  obtain ⟨Gm, Gp, cs, a1, a2, a3, a4, -⟩ := exists_transport hε hl he hye he hze\n  have hc1 : 1 < cs.prod := (one_lt_prod a3 fun x' hx' => hp x' (hl.mem hx').1\n    (ExtRelOn.trans (.of_leaf hzy') (hl.mem hx').2.1) (hl.mem hx').2.2).2 ⟨x, hxl, hh⟩\n  -- the multipliers\n  obtain ⟨k, hk, b1⟩ := HS.exists_coe_smul Gm (isoField ε (e y))\n  rw [a1.1, hlab] at b1\n  have b2 : (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) = k⁻¹ • ((isoField ε (e y) : HS 2) : 𝕄) :=\n    (eq_inv_smul_iff₀ hk.ne').2 b1.symm\n  have b3 : (Gp : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) = (cs.prod * k⁻¹) • ((isoField ε (e y) : HS 2) : 𝕄) := by\n    have h6 := congrArg (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) a4\n    have h7 : (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (((Gm⁻¹ * Gp : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2)) =\n        (Gp : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) := LinearEquiv.apply_symm_apply (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) _\n    rw [h7, map_smul, b2, smul_smul] at h6\n    exact h6\n  -- the return is not strictly earlier on the `(−ε)`-arc through `y`\n  have key : ∀ {s : SignType} {G : Causal.Flat.lorentz 2}, PassBy (A.IsoFutLeafRel ε) ε s e y e z G →\n      ∀ᶠ t in 𝓝 (0 : ℝ), -SignType.sign t = s → ∃ t', t < t' ∧ -SignType.sign t' = s ∧\n        isoField ε (isoCurve (-ε) (e y) t') = G • isoField ε (isoCurve (-ε) (e y) t) := by\n    intro s G hG\n    have h0 : isoCurve (-ε) (e y) 0 ∈ e.target := by rw [isoCurve_zero]; exact e.map_source hye\n    have hu : Tendsto (fun t => e.symm (isoCurve (-ε) (e y) t)) (𝓝 0) (𝓝 y) := by\n      have := (e.continuousAt_symm h0).tendsto.comp ((continuous_isoCurve hε' hyd).tendsto 0)\n      simpa [Function.comp_def, isoCurve_zero, e.left_inv hye] using this\n    have hrr : ∀ᶠ t in 𝓝 (0 : ℝ), |t| < r := by\n      have : ∀ᶠ t in 𝓝 (0 : ℝ), t ∈ Metric.ball (0 : ℝ) r := Metric.ball_mem_nhds 0 hr\n      simpa [Real.dist_eq] using this\n    filter_upwards [hu.eventually (hG.2 _ (inter_mem hbox (inter_mem hV (hN2.mem_nhds k2')))), hrr, hu.eventually (hN1.mem_nhds k1')] with t d1 d2 d0 d3\n    have d4 : e (e.symm (isoCurve (-ε) (e y) t)) = isoCurve (-ε) (e y) t := e.right_inv (htgt t d2)\n    obtain ⟨q', ⟨⟨t', f1, f2, f3, f4⟩, hqV, hqN⟩, g1, -, g2, g3⟩ := d1 (by\n      unfold side\n      rw [d4, coe_isoField_dS hε hyd, sign_cross hε hyd, d3])\n    rw [d4] at g2\n    refine ⟨t', ?_, by rw [← f4, g3], f3.trans g2⟩\n    by_contra hlt\n    push Not at hlt\n    have k1 := (isoFutArc_of_isoCurve hε' he hyd hlt fun s hs => htgt s\n      (abs_lt.2 ⟨(abs_lt.1 f1).1.trans_le hs.1, hs.2.trans_lt (abs_lt.1 d2).2⟩)).futPathRel\n    have hq : q' ≠ e.symm (isoCurve (-ε) (e y) t) := fun h => (Set.disjoint_left.1 hdis d0) (h ▸ hqN)\n    obtain ⟨γ, hγ, h0', -⟩ := PosposSurvival.exists_ccc_of_futPathRel (f2.futPathRel.trans k1) g1.futPathRel hq\n    exact hc γ hγ (h0' ▸ hqV)\n  have hi := inv_pos.2 hk\n  have m1 : 1 ≤ k⁻¹ := (factor_of_later hε hyd hi b2).1 (by\n    filter_upwards [(key a1).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t j1 j2\n    have j2 : t < 0 := j2\n    obtain ⟨t', j3, j4, j5⟩ := j1 (by rw [sign_neg j2]; rfl)\n    refine ⟨t', j3.le, ?_, j5⟩\n    by_contra j6\n    push Not at j6\n    rw [sign_pos j6] at j4\n    exact absurd j4 (by decide))\n  have m2 : cs.prod * k⁻¹ ≤ 1 := (factor_of_later hε hyd (mul_pos (one_pos.trans hc1) hi) b3).2 (by\n    filter_upwards [(key a2).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t j1 j2\n    have j2 : 0 < t := j2\n    obtain ⟨t', j3, -, j5⟩ := j1 (by rw [sign_pos j2])\n    exact ⟨t', j3.le, j5⟩)\n  nlinarith\n\n"
+ },
+ "probe_factors": {
+  "note": "Compiled in the renamed copy; standard axioms. Not in the library. No hypothesis on signs or holonomies: m ≥ 1 and p = (product of the factors) · m ≤ 1.",
+  "lean": "theorem prod_pos' {l : List M} {cs : List ℝ} (h : List.Forall₂ (PassFactor A) l cs) : 0 < cs.prod := by\n  induction h with\n  | nil => simp\n  | cons h _ ih => rw [List.prod_cons]; exact mul_pos h.1 ih\n\n/-- **A closed extended leaf without closed causal curve near one of its points.** `A` a singular HS-structure on a Hausdorff space, `ε² = 1`, `z` a\nregular de Sitter point, `V` a neighbourhood of `z` from no point of which a closed causal curve starts. If every `x ∈ S₂` with\n`z ⇝ x ⇝ z` and a link of non-trivial holonomy is positive of record, then no `x ∈ S₂` with `z ⇝ x ⇝ z` has a link of non-trivial holonomy. -/\ntheorem trivialHolonomy_of_cycle [T2Space M] (hε : ε ^ 2 = 1) (hz : z ∈ A.regDeSitter) (hV : V ∈ 𝓝 z)\n    (hc : ∀ γ : ℝ → M, A.IsClosedCausalCurve γ → γ 0 ∉ V)\n    (hx : x ∈ sTwo A) (h1 : ExtRel A ε z x) (h2 : ExtRel A ε x z) : ∃ (l : List M) (cs : List ℝ) (m : ℝ), x ∈ l ∧ List.Forall₂ (PassFactor A) l cs ∧ 1 ≤ m ∧ cs.prod * m ≤ 1 := by\n  have hε' : (-ε) ^ 2 = 1 := neg_sq_eq_one hε\n  obtain ⟨e, y, r, he, hze, hye, hyd, hzy, hlab, hr, htgt, hbox⟩ := exists_flowBox_chart hε hz\n  have hy : y ∈ A.regDeSitter := ⟨e, he, hye, hyd⟩\n  have hzy' : A.IsoFutLeafRel ε z y := .single hzy\n  -- a chain from `y` to `z` through `x`; its points are on the cycle\n  have hyx : ExtRel A ε y x := ((Chain.leaf hzy').mem_or_after hε hx h1).resolve_left List.not_mem_nil\n  obtain ⟨l, hxl, hl⟩ := exists_chain_through hε hy hz hx hyx h2\n  obtain ⟨Gm, Gp, cs, a1, a2, a3, a4, -⟩ := exists_transport hε hl he hye he hze\n  have hc1 : 0 < cs.prod := prod_pos' a3\n  -- the multipliers\n  obtain ⟨k, hk, b1⟩ := HS.exists_coe_smul Gm (isoField ε (e y))\n  rw [a1.1, hlab] at b1\n  have b2 : (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) = k⁻¹ • ((isoField ε (e y) : HS 2) : 𝕄) :=\n    (eq_inv_smul_iff₀ hk.ne').2 b1.symm\n  have b3 : (Gp : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) = (cs.prod * k⁻¹) • ((isoField ε (e y) : HS 2) : 𝕄) := by\n    have h6 := congrArg (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) a4\n    have h7 : (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (((Gm⁻¹ * Gp : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2)) =\n        (Gp : 𝕄 ≃ₗ[ℝ] 𝕄) (isoField ε (e y) : HS 2) := LinearEquiv.apply_symm_apply (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) _\n    rw [h7, map_smul, b2, smul_smul] at h6\n    exact h6\n  -- the return is not strictly earlier on the `(−ε)`-arc through `y`\n  have key : ∀ {s : SignType} {G : Causal.Flat.lorentz 2}, PassBy (A.IsoFutLeafRel ε) ε s e y e z G →\n      ∀ᶠ t in 𝓝 (0 : ℝ), -SignType.sign t = s → ∃ t', t ≤ t' ∧ -SignType.sign t' = s ∧\n        isoField ε (isoCurve (-ε) (e y) t') = G • isoField ε (isoCurve (-ε) (e y) t) := by\n    intro s G hG\n    have h0 : isoCurve (-ε) (e y) 0 ∈ e.target := by rw [isoCurve_zero]; exact e.map_source hye\n    have hu : Tendsto (fun t => e.symm (isoCurve (-ε) (e y) t)) (𝓝 0) (𝓝 y) := by\n      have := (e.continuousAt_symm h0).tendsto.comp ((continuous_isoCurve hε' hyd).tendsto 0)\n      simpa [Function.comp_def, isoCurve_zero, e.left_inv hye] using this\n    have hrr : ∀ᶠ t in 𝓝 (0 : ℝ), |t| < r := by\n      have : ∀ᶠ t in 𝓝 (0 : ℝ), t ∈ Metric.ball (0 : ℝ) r := Metric.ball_mem_nhds 0 hr\n      simpa [Real.dist_eq] using this\n    filter_upwards [hu.eventually (hG.2 _ (inter_mem hbox hV)), hrr] with t d1 d2 d3\n    have d4 : e (e.symm (isoCurve (-ε) (e y) t)) = isoCurve (-ε) (e y) t := e.right_inv (htgt t d2)\n    obtain ⟨q', ⟨⟨t', f1, f2, f3, f4⟩, hqV⟩, g1, -, g2, g3⟩ := d1 (by\n      unfold side\n      rw [d4, coe_isoField_dS hε hyd, sign_cross hε hyd, d3])\n    rw [d4] at g2\n    refine ⟨t', ?_, by rw [← f4, g3], f3.trans g2⟩\n    by_contra hlt\n    push Not at hlt\n    have k1 := (isoFutArc_of_isoCurve hε' he hyd hlt.le fun s hs => htgt s\n      (abs_lt.2 ⟨(abs_lt.1 f1).1.trans_le hs.1, hs.2.trans_lt (abs_lt.1 d2).2⟩)).futPathRel\n    have hne : e.symm (isoCurve (-ε) (e y) t) ≠ e.symm (isoCurve (-ε) (e y) t') := fun h =>\n      hlt.ne' (isoCurve_injective hε' hyd (e.symm.injOn (htgt t d2) (htgt t' f1) h))\n    -- a closed causal curve starts at `q' ∈ V`\n    by_cases hq : q' = e.symm (isoCurve (-ε) (e y) t)\n    · obtain ⟨γ, hγ, h0', -⟩ := PosposSurvival.exists_ccc_of_futPathRel f2.futPathRel (hq ▸ k1) (hq ▸ hne)\n      exact hc γ hγ (h0' ▸ hqV)\n    · obtain ⟨γ, hγ, h0', -⟩ := PosposSurvival.exists_ccc_of_futPathRel (f2.futPathRel.trans k1) g1.futPathRel hq\n      exact hc γ hγ (h0' ▸ hqV)\n  have hi := inv_pos.2 hk\n  have m1 : 1 ≤ k⁻¹ := (factor_of_later hε hyd hi b2).1 (by\n    filter_upwards [(key a1).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t j1 j2\n    have j2 : t < 0 := j2\n    obtain ⟨t', j3, j4, j5⟩ := j1 (by rw [sign_neg j2]; rfl)\n    refine ⟨t', j3, ?_, j5⟩\n    by_contra j6\n    push Not at j6\n    rw [sign_pos j6] at j4\n    exact absurd j4 (by decide))\n  have m2 : cs.prod * k⁻¹ ≤ 1 := (factor_of_later hε hyd (mul_pos hc1 hi) b3).2 (by\n    filter_upwards [(key a2).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with t j1 j2\n    have j2 : 0 < t := j2\n    obtain ⟨t', j3, -, j5⟩ := j1 (by rw [sign_pos j2])\n    exact ⟨t', j3, j5⟩)\n  exact ⟨l, cs, k⁻¹, hxl, a3, m1, m2⟩\n\n"
+ },
+ "lean_edits": [],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-cycle-positive/REPORT.json",
+   "old": "The inequalities are weak on purpose: a return to the same point gives no closed causal curve.",
+   "new": "Weak inequalities are enough."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-cycle-positive/REPORT.json",
+   "old": "* **(c) What is not here, and is in `GX.BBS.HSTachyonCycle`** (T-bbs-tachyon-cycle-positive)**:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (a\\n  return to the same point gives none, see (b)).",
+   "new": "* **(c) What is not here, and is in `GX.BBS.HSTachyonCycle`:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (for a\\n  chain from `y` to `y`, `q′` may be `q`, see (b), and this gives none)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-cycle-positive/REPORT.json",
+   "old": "On a Hausdorff space, for a chain that starts at a regular point with a neighbourhood from no point of which a closed causal curve starts, the first\\n  is excluded when every point met is positive of record and one has non-trivial holonomy: `GX.TachyonCycle.trivialHolonomy_of_cycle`, which excludes the chain itself.",
+   "new": "On a Hausdorff space, if no closed causal curve starts in some neighbourhood of `y`, the first\\n  does not occur, nor does the chain, when every `x ∈ S₂` with `y ⇝ x ⇝ y` and non-trivial holonomy is positive of record and there is one: `GX.TachyonCycle.trivialHolonomy_of_cycle`."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-cycle-positive/REPORT.json",
+   "old": "(3) That causality leaves in T only points that are BTZ-like or in S2, that is, excludes the Misner points: T-bbs-misner-near.",
+   "new": "(3) That in a causal surface every singular point of T is BTZ-like or in S2: the degrees >= 4 are excluded by the definition (l.1116), the Misner points are T-bbs-misner-near."
+  }
+ ],
+ "master_text": {
+  "1_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "it is not proved to follow from the other conditions, nor from positivity.",
+    "new": "it is not proved in that file to follow from the other conditions, nor from positivity (see the last entry)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "That the leaves near y come back by going round is not stated, and no closed continued leaf is excluded in that file (GX/BBS/HSCycleReturn.lean).\"",
+    "new": "That the leaves near y come back by going round is not stated, and no closed continued leaf is excluded in that file (GX/BBS/HSCycleReturn.lean). T-bbs-tachyon-cycle-positive (2026-12-23), partial, the closed continued leaves are excluded when the points of S₂ are positive in the convention of record and of non-trivial holonomy. On a singular HS-surface, let T be a de Sitter region that contains no closed causal curve of the regular part, and suppose that every point of S₂ in T is positive in the convention of record and of non-trivial holonomy. Then T contains no closed continued leaf, of either foliation, through a point of S₂ (noClosedExtLeafIn_surface). A form for one leaf asks less: in a T without closed causal curve, if on a closed continued leaf all the points of S₂ of non-trivial holonomy are positive in the convention of record, then the leaf has no point of S₂ of non-trivial holonomy (trivialHolonomy_of_region). So a closed continued leaf in T with a point of S₂ of non-trivial holonomy has one that is not positive in the convention of record, hence positive in the literal reading (exists_nonpositive_of_cycle); no surface with such a leaf is given, and OQ-179 is not decided. If moreover the surface is compact and the singular points inside T are BTZ-like or in S₂, the future half-leaf, continued through S₂, of every regular point of T and of every point of S₂ in T converges to exactly one point, which is a future BTZ-like point of T or a photon of ∂ℍ²₊(Σ) on the frontier of T; the past one likewise, with past and ∂ℍ²₋(Σ) (leaf_ends_of_positive). The hypothesis on the holonomy cannot be dropped from the first theorem: a non-compact surface satisfies the others and has a closed continued leaf (parabolic_instance), but its point of S₂ is a regular point declared singular, so this says nothing of the corollary. Instances of all the conditions, for both foliations: the double of every de Sitter triangle with time-like sides (dsDouble_instance), and the suspension of a space-like circle of degree 2 positive in the convention of record, both apices being in T (susp_instance) (GX/BBS/HSTachyonCycle.lean).\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"a de Sitter region T with a point of S₂, that is, a point whose link is based at a point of dS² and has degree 2, space-like or of trivial holonomy. On a compact singular HS-surface, if T contains no closed causal curve of the regular part and its singular points are BTZ-like or in S₂, the ends of the half-leaves continued through S₂, as at l.2027–2028, are done under one more condition, that T contains no closed continued leaf, of the foliation considered, through a point of S₂ (GX/BBS/HSLeafEndsGeneral.lean). Left: (1) that this condition can be dropped. For a surface positive in the convention of record (OQ-179) no point of S₂ of which in T has trivial holonomy, this is T-bbs-tachyon-cycle-positive (planned). For points of trivial holonomy, which are regular points declared singular, it has no target, and positivity does not give it on a non-compact surface (Parabolic.second_alternative, GX/BBS/HSLeafExtended.lean). For the other sign of the space-like points, whether it fails on a closed surface is T-bbs-lclosed-tachyon-cycle (planned). Whether « CCC » at l.2044 includes a leaf closed through a space-like singularity is not decided (papers/bbs/NOTES-3+1.md N64 § 6). (2) That causality excludes the Misner points, which the library has for 𝔢(L) only (hasCCC_of_misner; T-bbs-misner-near, ready). For a region all of whose singular points are BTZ-like the ends of the half-leaves are done (GX/BBS/HSLeafEndsNoTachyon.lean). That the photon component through an end is a circle rests on the cited input CompactOneManifoldInput (DEC-295), and is stated when no photon has degree ≥ 4\"",
+    "new": "blocked_on = \"a de Sitter region T with a singular point that is not BTZ-like, as follows. S₂ is the set of the points whose link is based at a point of dS² and has degree 2, space-like or of trivial holonomy. On a compact singular HS-surface, if T contains no closed causal curve of the regular part, its singular points are BTZ-like or in S₂, and each of its points of S₂ is positive in the convention of record and of non-trivial holonomy, the ends of the half-leaves of either foliation, continued through S₂ as at l.2027–2028, are done (GX/BBS/HSTachyonCycle.lean). Left: (1) the convention of positivity (OQ-179). If T has a space-like point of degree 2 that is not positive in the convention of record, the ends are done only under one more condition, that T contains no closed continued leaf, of the foliation considered, through a point of S₂ (GX/BBS/HSLeafEndsGeneral.lean); whether this condition fails on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned). Whether « CCC » at l.2044 includes a leaf closed through a space-like singularity is not decided (papers/bbs/NOTES-3+1.md N64 § 6). (2) The points of trivial holonomy in S₂, which are regular points declared singular and are not in the list l.855–922: the same condition stays for the closed continued leaves all of whose points of S₂ are such. It has no target, and positivity does not give it on a non-compact surface (Parabolic.second_alternative, GX/BBS/HSLeafExtended.lean). (3) That in a causal surface every singular point of T is BTZ-like or in S₂. The degrees ≥ 4 are excluded by the definition (l.1116); that a Misner point gives a closed causal curve is in the library for 𝔢(L) only (hasCCC_of_misner; T-bbs-misner-near, ready). (4) That the photon component through an end is a circle, when it is not an extreme BTZ-like point: it rests on the cited input CompactOneManifoldInput (DEC-295), and is stated when no photon has degree ≥ 4 (GX.LeafEndsNoTachyon.boundary_component). For a region all of whose singular points are BTZ-like the ends of the half-leaves are done, without positivity (GX/BBS/HSLeafEndsNoTachyon.lean)\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/HSCycleReturn.lean\"]",
+    "new": "\"GX/BBS/HSCycleReturn.lean\", \"GX/BBS/HSTachyonCycle.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.CycleReturn.closed_chain_return\"]",
+    "new": "\"GX.CycleReturn.closed_chain_return\", \"GX.TachyonCycle.noClosedExtLeafIn\", \"GX.TachyonCycle.noClosedExtLeafIn_surface\", \"GX.TachyonCycle.trivialHolonomy_of_region\", \"GX.TachyonCycle.exists_nonpositive_of_cycle\", \"GX.TachyonCycle.leaf_ends_of_positive\", \"GX.TachyonCycle.hyps_of_positive\", \"GX.TachyonCycle.dsDouble_instance\", \"GX.TachyonCycle.susp_instance\", \"GX.TachyonCycle.parabolic_instance\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "The condition on closed continued leaves is not printed, and is not proved there to follow from positivity.",
+    "new": "The condition on closed continued leaves is not printed, and is not proved there to follow from positivity (see the last entry)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "T has no BTZ-like point in them (GX/BBS/HSExtLeafProduct.lean).\"",
+    "new": "T has no BTZ-like point in them (GX/BBS/HSExtLeafProduct.lean). T-bbs-tachyon-cycle-positive (2026-12-23), partial, on the condition of the previous entry: on a singular HS-surface, a de Sitter region T that contains no closed causal curve of the regular part, and every point of S₂ of which is positive in the convention of record and of non-trivial holonomy, contains no closed continued leaf, of either foliation, through a point of S₂ (GX.TachyonCycle.noClosedExtLeafIn_surface). So for such a T the condition can be omitted from the previous entry, for both foliations (GX.TachyonCycle.hypotheses_of_positive, GX.TachyonCycle.extRegionOver_of_positive). Nothing more is proved there on the shape of T (GX/BBS/HSTachyonCycle.lean).\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "that T has no closed leaf continued through such points.",
+    "new": "that T has no closed leaf continued through such points; this follows from positivity in the convention of record and non-trivial holonomies at these points, if T contains no closed causal curve (GX/BBS/HSTachyonCycle.lean)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the exclusion of the Misner points by causality, which the library has for 𝔢(L) only (hasCCC_of_misner), has no target yet.",
+    "new": "the exclusion of the Misner points by causality, which the library has for 𝔢(L) only (hasCCC_of_misner; T-bbs-misner-near, ready)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/HSExtLeafProduct.lean\"]",
+    "new": "\"GX/BBS/HSExtLeafProduct.lean\", \"GX/BBS/HSTachyonCycle.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.ExtLeafProduct.instance_spacelike\"]",
+    "new": "\"GX.ExtLeafProduct.instance_spacelike\", \"GX.TachyonCycle.noClosedExtLeafIn_surface\", \"GX.TachyonCycle.hypotheses_of_positive\", \"GX.TachyonCycle.extRegionOver_of_positive\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "that T contains no closed continued leaf of this foliation (GX/BBS/HSLeafEndsGeneral.lean).",
+    "new": "that T contains no closed continued leaf of this foliation (GX/BBS/HSLeafEndsGeneral.lean); this follows from positivity in the convention of record and non-trivial holonomies at the points of degree 2 of T, if T contains no closed causal curve (GX/BBS/HSTachyonCycle.lean)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(dsEnds, GX/BBS/HSLeafEndsGeneral.lean), and is open without this last condition;",
+    "new": "(dsEnds, GX/BBS/HSLeafEndsGeneral.lean); this last condition follows from positivity in the convention of record and non-trivial holonomies at these points, if there is no closed causal curve (hyps_of_positive, GX/BBS/HSTachyonCycle.lean), and DSEnds is open without it otherwise;"
+   }
+  ],
+  "1_curation_if_DEC_323_is_recorded": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(2) The points of trivial holonomy in S₂, which are regular points declared singular and are not in the list l.855–922: the same condition stays for the closed continued leaves all of whose points of S₂ are such. It has no target, and positivity does not give it on a non-compact surface (Parabolic.second_alternative, GX/BBS/HSLeafExtended.lean). ",
+    "new": "(2) Nothing is left on the points of trivial holonomy in S₂, which are regular points declared singular: the row is about surfaces without such a point in dS²(Σ) (DEC-323). The forms that allow them have one more condition, that T contains no closed continued leaf through a point of S₂. "
+   }
+  ],
+  "1_note": "Order: 1_curation, then, only if the row of 5_decisions is recorded as DEC-323, 1_curation_if_DEC_323_is_recorded, whose old string is in the new blocked_on of bbscor:Lclosed. bbscor:Lclosed stays partial (lean_proved_override) and unmarked; no blocked_on names the target. bbsthm:thierry and bbsprop:hyphyp: blocked_on only. Then ledger_curate.py --paper, ledger build, restate.py seed.",
+  "2_kb_new": [
+   {
+    "title": "No closed leaf continued through tachyons in a region positive of record: TachyonCycle.noClosedExtLeafIn_surface, with leaf_ends_of_positive, hyps_of_positive, hypotheses_of_positive, extRegionOver_of_positive",
+    "body": "GX/BBS/HSTachyonCycle.lean. A a singular HS-surface, ε = ±1, T ∈ A.dsRegions without closed causal curve, every x ∈ T ∩ S₂ with IsPositiveGlueAt and HasHolonomyAt (a link of type other than .trivialHolonomy 2): ¬ HasClosedExtLeafIn A ε T. Use it wherever a statement of LeafEndsGeneral or ExtLeafProduct asks for that hypothesis: under their other hypotheses, compactness among them, leaf_ends_of_positive and extRegionOver_of_positive are leaf_ends and extRegionOver without it, hyps_of_positive gives LeafEndsGeneral.Hyps (so DSEnds) and hypotheses_of_positive gives ExtLeafProduct.Hypotheses. From A.IsPositiveGlue the sign at x ∈ S₂ is by sTwo_subset_sing. For one leaf, trivialHolonomy_of_region: positivity is asked only of the points of the leaf with non-trivial holonomy, and one such point excludes the leaf. The hypothesis on the holonomy cannot be dropped on a non-compact surface (parabolic_instance); on a compact one it is not known. Instances: the double of a DSTriangle (dsDouble_instance), the suspension of a circle of type .spacelike false 2, with photons (susp_instance)."
+   },
+   {
+    "title": "The sign that excludes a closed continued leaf is positivity of record, not « all of one sign »: without closed causal curve the multipliers satisfy p ≤ 1 ≤ m, and only m < p contradicts it",
+    "body": "GX/BBS/HSTachyonCycle.lean. m, p > 0 are the factors by which the return beside a closed continued leaf multiplies its null vector, on the past and on the future side; p/m is the product of the factors of the points of S₂ met (CycleReturn.PassFactor): > 1 for a point positive of record of non-trivial holonomy, < 1 for one positive in the literal convention, 1 for trivial holonomy. That p ≤ 1 ≤ m, whatever the signs, is a step of the proof of trivialHolonomy_of_cycle and not a separate statement. For points positive in the literal convention p < m, so the proof gives nothing; that the exclusion then fails is argued by hand only (papers/bbs/NOTES-3+1.md N64 § 2). What is proved is exists_nonpositive_of_cycle: M Hausdorff and locally connected, T a de Sitter region without closed causal curve, a closed continued leaf of T through a point of S₂ of non-trivial holonomy passes through one that is not positive of record. When all the holonomies are trivial there is no contradiction either: Parabolic.surf (parabolic_instance), which is not compact."
+   },
+   {
+    "title": "To compare a return map with the identity through its labels: along the (−ε)-line through σ the product of the ε-label with the null vector of σ is −t² times a positive function (TachyonCycle.label_parabola, factor_of_later); make the closed causal curve start at the returned point",
+    "body": "GX/BBS/HSTachyonCycle.lean. ε² = 1, G ∈ SO₀(1,2) multiplies the null vector of the ε-leaf of σ ∈ dS² by m > 0. If, for t < 0 near 0, G sends the label of parameter t to that of some t′ with t ≤ t′ ≤ 0, then m ≥ 1; if, for t > 0 near 0, it sends it to that of some t′ ≥ t, then m ≤ 1. No Möbius coordinate and no orientation of the photons is needed, and the proof is the same for both ε. Weak inequalities are enough. To put the closed causal curve near a given point z: PosposSurvival.exists_ccc_of_futPathRel gives γ with γ 0 the first of the two points, so start at the returned point, which is in any prescribed neighbourhood V of z; the hypothesis is then « no closed causal curve starts in V », and for V = T open LeafExtended.range_subset_dsRegion puts the whole curve in T."
+   }
+  ],
+  "2_kb_pairs": [
+   {
+    "file": "lean-gx/kb/entries/1152-a-return-along-a-closed-leaf-end-the-cha.md",
+    "old": "then slide the returned point forward to the transversal; a return to the same point gives no closed causal curve",
+    "new": "then slide the returned point forward to the transversal; it is not strictly earlier there, and this is enough"
+   },
+   {
+    "file": "lean-gx/kb/INDEX.md",
+    "old": "then slide the returned point forward to the transversal; a return to the same point gives no closed causal curve",
+    "new": "then slide the returned point forward to the transversal; it is not strictly earlier there, and this is enough"
+   },
+   {
+    "file": "lean-gx/kb/entries/1152-a-return-along-a-closed-leaf-end-the-cha.md",
+    "old": "The statements PassBy do not say that the leaf goes round, so without a factor ≠ 1 the point found may be the starting one: only « not strictly earlier » can be proved. Compiled in lean-gx/campaign/T-bbs-cycle-return/AUDIT-1.json, probe_cycle_positive.",
+    "new": "The statements PassBy do not say that the leaf goes round, so for a chain from y to y, without a factor ≠ 1, the point found may be the starting one, which gives no closed causal curve. With the chain ended at z ≠ y it is near z and is not the starting one: then a return to the same point of the arc does give a closed causal curve, and the return is strictly later (compiled in lean-gx/campaign/T-bbs-tachyon-cycle-positive/AUDIT-1.json, probe_strict). « Not strictly earlier » is enough for the multipliers. Done in GX/BBS/HSTachyonCycle.lean (TachyonCycle.trivialHolonomy_of_cycle)."
+   },
+   {
+    "file": "lean-gx/kb/entries/1143-to-show-that-no-extended-leaf-closes-up.md",
+    "old": "dsKite for one, satisfies all the hypotheses of leaf_ends for both ε.",
+    "new": "dsKite for one, satisfies all the hypotheses of leaf_ends for both ε. (3) By the signs, for a de Sitter region of a singular HS-surface: TachyonCycle.noClosedExtLeafIn_surface, if the region contains no closed causal curve and its points of S₂ are positive of record and of non-trivial holonomy (GX/BBS/HSTachyonCycle.lean)."
+   }
+  ],
+  "2_note": "The pair on INDEX.md goes with the title of 1152; the file name of 1152 is unchanged. If INDEX.md is regenerated, leave that pair out.",
+  "3_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSExtLeafProduct.lean",
+    "old": "contains no closed extended `ε`-leaf is added, and is not proved to follow from positivity; the Misner points,",
+    "new": "contains no closed extended `ε`-leaf is added (it follows from the others if every point of `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy: `GX.TachyonCycle.extRegionOver_of_positive`); the Misner points,"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafEndsGeneral.lean",
+    "old": "  *not* proved here to follow from positivity or from the absence of closed causal curves. A closed causal\n",
+    "new": "  *not* proved here to follow from positivity or from the absence of closed causal curves. (Under the other hypotheses of (H), if every point of\n  `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy, it holds: `GX.TachyonCycle.leaf_ends_of_positive`.) A closed causal\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafEndsGeneral.lean",
+    "old": "Whether it follows\n  from them, on a compact surface, is not decided here (SCOPE (a), (c)).",
+    "new": "Whether it follows\n  from them, on a compact surface, is not decided here (SCOPE (a), (c)); it does if every point of `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy\n  (`GX.TachyonCycle.noClosedExtLeafIn_surface`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSCycleReturn.lean",
+    "old": "* **(c) What is left to T-bbs-tachyon-cycle-positive:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (a\n  return to the same point gives none, see (b)).",
+    "new": "* **(c) What is not here, and is in `GX.BBS.HSTachyonCycle`:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (for a\n  chain from `y` to `y`, `q′` may be `q`, see (b), and this gives none)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSCycleReturn.lean",
+    "old": "For `ε`-leaves without closed causal curve in `T`, the first is what T-bbs-tachyon-cycle-positive is to contradict.",
+    "new": "On a Hausdorff space, if no closed causal curve starts in some neighbourhood of `y`, the first\n  does not occur, nor does the chain, when every `x ∈ S₂` with `y ⇝ x ⇝ y` and non-trivial holonomy is positive of record and there is one: `GX.TachyonCycle.trivialHolonomy_of_cycle`."
+   }
+  ],
+  "3_note": "[0] to [2] are the closer's, unchanged and true; [3] and [4] are corrected. To be applied with the graduation, since they name GX.TachyonCycle. Copies of the three files compile. GX/BBS/HSThierryAssembly.lean, HSLeafEndsRegular.lean, HSLeafEndsNoTachyon.lean, HSRegionAnnulus.lean, HSRegionShapes.lean, HSLeafExtended.lean: no sentence becomes untrue.",
+  "4_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "so ≤ on the two sides gives factor(G₋) ≥ 1 ≥ factor(G₊), against one_le_prod.",
+    "new": "so ≤ on the two sides gives factor(G₋) ≥ 1 ≥ factor(G₊), against one_le_prod. Result (2026-12-23; GX/BBS/HSTachyonCycle.lean, namespace GX.TachyonCycle): noClosedExtLeafIn is the title, for ε = ±1; noClosedExtLeafIn_surface the same on a singular HS-surface, where Hausdorff and locally connected are theorems. Beyond the title: trivialHolonomy_of_region, for one closed extended leaf, asks positivity of record only of its points of S₂ of non-trivial holonomy, and one such point excludes the leaf; trivialHolonomy_of_cycle, the same without region; exists_nonpositive_of_cycle, a closed extended leaf through a point of non-trivial holonomy meets one that is not positive of record (no surface with such a leaf is given). For the consumers: leaf_ends_of_positive, hyps_of_positive (LeafEndsGeneral.Hyps, so DSEnds), hypotheses_of_positive (ExtLeafProduct.Hypotheses), extRegionOver_of_positive. Instances: dsDouble_instance (every DSTriangle), susp_instance (beside circles of photons), parabolic_instance (the hypothesis on the holonomy cannot be dropped on a non-compact surface). Correction of the sentence above: with the chain ended at z ≠ y, a return to the same point of the arc does give a closed causal curve (AUDIT-1.json, probe_strict); ≤ is enough. Argued only: that the exclusion fails for the other sign (N64 § 2). bbscor:Lclosed partial."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "positivity of record of the apices and the absence of isolated photons in frontier T are still to be written for it.",
+    "new": "the absence of isolated photons in frontier T is still to be written for it. Since T-bbs-tachyon-cycle-positive (2026-12-23; GX/BBS/HSTachyonCycle.lean, namespace GX.TachyonCycle). To use: noClosedExtLeafIn_surface gives ¬ HasClosedExtLeafIn A ε T for ε = ±1 from the other hypotheses of the title if every point of T ∩ S₂ has a link of non-trivial holonomy, and hypotheses_of_positive gives ExtLeafProduct.Hypotheses A T Z b directly. The title allows trivial holonomy, so its hypothesis on closed extended leaves stays there. For the second instance, susp_instance: the circle has type .spacelike false 2, both apices are in T ∩ S₂, every point of T ∩ S₂ is positive of record with a link of non-trivial holonomy, and for each b some Z has ExtLeafProduct.Hypotheses. label_parabola gives the ε-labels along a (−ε)-line, for both ε."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "exists_product does not serve there, its Z being the set of the ends.",
+    "new": "exists_product does not serve there, its Z being the set of the ends. Since T-bbs-tachyon-cycle-positive (2026-12-23; GX/BBS/HSTachyonCycle.lean, namespace GX.TachyonCycle). To use: noClosedExtLeafIn_surface gives the hypothesis on closed extended leaves, for ε = ±1, if every point of T ∩ S₂ is positive of record with a link of non-trivial holonomy; hypotheses_of_positive and extRegionOver_of_positive give the product beside a component Z without that hypothesis, leaf_ends_of_positive the ends. The form of the title, with the hypothesis, is the more general one and is to be kept. dsDouble_instance has every hypothesis at once on the double of any DSTriangle, the kite included, T being the whole surface."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "In the literal reading the statement is false (HyphypNoTachyon.isPositiveGlue_needed).",
+    "new": "In the literal reading the statement is false (HyphypNoTachyon.isPositiveGlue_needed). Since T-bbs-tachyon-cycle-positive (2026-12-23; GX/BBS/HSTachyonCycle.lean, namespace GX.TachyonCycle). To use: under IsPositiveGlue, with every point of S₂ of non-trivial holonomy, the hypothesis hp of its theorems is by sTwo_subset_sing; noClosedExtLeafIn_surface for one region, hyps_of_positive for the surface (LeafEndsGeneral.Hyps, so DSEnds and the ends of every extended half-leaf), hypotheses_of_positive for the product beside C. The last two ask that every singular point of dS²(Σ), resp. of T, be BTZ-like or in S₂, which is T-bbs-misner-near. susp_instance is the first instance of the title, but for the adjacent hyperbolic regions."
+   }
+  ],
+  "4_note": "status, commit and evidence line of the graduation are the master's; do not pass --evidence, it would replace the text.",
+  "5_decisions": {
+   "new_row": "| DEC-323 | 2026-12-23 | BBS § 5.2, « singularity » in a de Sitter region, after T-bbs-tachyon-cycle-positive (GX/BBS/HSTachyonCycle.lean); DEC-229 (a), on trivial holonomy of degree ≥ 4, is kept: (a) a point of 𝒮 with a link based at a point of dS², of type .trivialHolonomy 2, is, of record, a regular point declared singular and not a singularity of the list l.855–922; that the list has no such type is read in the text and is not part of this ruling. Points of trivial holonomy of ℍ²(Σ) and of the photons are not concerned; (b) the statements of record of bbscor:de_sitter_region_homeomorphic (l.2035–2039), bbscor:Lclosed (l.2046–2053), bbsprop:hyphyp (l.2056–2063) and bbsthm:thierry (l.2175–2195) are for surfaces without such a point in dS²(Σ). The forms that allow these points, with « no closed extended leaf » (GX.LeafExtended.HasClosedExtLeafIn) as a hypothesis, are kept beside; a mark says nothing of them; (c) the leaves of these rows are the oriented leaves of the regular de Sitter part continued through the points with a link based at a point of dS² of degree 2 (l.2027–2028), that is GX.LeafExtended.ExtRel; (d) nothing is marked by this ruling. OQ-179 is untouched, and it is not said whether « CCC » at l.2044 includes a leaf closed through a space-like singularity. In a de Sitter region whose points as in (c) are positive in the convention of record and of non-trivial holonomy, such a leaf does not exist as soon as there is no closed causal curve of the regular part (GX.TachyonCycle.noClosedExtLeafIn_surface): this is a theorem and not part of this ruling (papers/bbs/NOTES-3+1.md N66 § 8 (b); it takes the first half of N64 § 6 (b)) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, a conceptual distinction; the author may reverse it by a later DEC row (session 2026-12-23) |",
+   "new_row_note": "DEC-323 is the next free number at the time of this audit (the last is DEC-322). To be recorded or not by the master.",
+   "OQ-179_pair": {
+    "file": "registers/DECISIONS.md",
+    "old": "is the deviation to the past of l.2142–2144. All this says in which convention",
+    "new": "is the deviation to the past of l.2142–2144. Also proved in the library (T-bbs-tachyon-cycle-positive, 2026-12-23): a de Sitter region without closed causal curve, all of whose points over dS² of degree 2 are positive in the convention of record and of non-trivial holonomy, contains no leaf of either isotropic foliation that closes up through such points (GX.TachyonCycle.noClosedExtLeafIn_surface); argued only: that the proof gives no contradiction for points positive in the literal reading, and that such a leaf can then exist. All this says in which convention"
+   },
+   "OQ-179_note": "The first half is proved; the second is marked « argued only »."
+  }
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HSTachyonCycle.lean": {
+   "before": "32b617c22bebf53ab05526be43629416f255737f50dbe6e65e0f4e65587c7218",
+   "after": "32b617c22bebf53ab05526be43629416f255737f50dbe6e65e0f4e65587c7218",
+   "note": "no edit"
+  },
+  "lean-gx/campaign/T-bbs-tachyon-cycle-positive/REPORT.json": {
+   "before": "983f71d400febf664bc1da4d8c4b5827e63bd855fca999aac9106f57352e1caf",
+   "after": "0f1580756f6eb44b1972f916b24b56f92ff315b16ed97dd51b5d3769638d5e44"
+  }
+ },
+ "pairs_note": "Every old string occurs once in its file at the time of the audit; the pairs were applied in the order given on copies: the TOML files and REPORT.json parse, the edited Lean files compile."
+}

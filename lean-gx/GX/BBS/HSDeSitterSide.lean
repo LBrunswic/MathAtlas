@@ -74,6 +74,9 @@ if `b = true` and the antipodal one if `b = false`: the future half-leaves of `s
   For `b = false` the charts are those of the antipodal structure, `−e` for `e ∈ A.atlas`.
 * **(e)** Whether `D` is onto is not studied here. It is if `T` has no singular point and `frontier T` no isolated photon (`GX.DeSitterSideFullTurn.full_turn`).
 * **(f)** Positivity is not used, so neither convention (OQ-179) matters.
+* **(g) The hypotheses on `Σ` and `T`** (compact, no closed causal curve in `T`, BTZ-like points) serve only the product `T ∖ 𝒮 ≃ₜ Z × ℝ`. Without them, for a singular HS-surface no photon of which has degree `≥ 4`, `Z` a component of the non-isolated photons, homeomorphic to
+  the circle, and `T`, `H` its two sides (`GX.SideLocal.Hyps`): (1) is `GX.SideLocal.Hyps.exists_isSidePair` and `isSidePair_iff_one`; (2) is `exists_eq`, with `ψ` a homeomorphism, and its converse `comp`; if `Z` has no singular point the pairs are the hyperbolic-side pairs,
+  `isSidePair_iff_isHypSidePair`. The atlas `sideChartedSpace` and (3) in the form `IsDev` are here for `Hyps` only.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSAnnulusFullTurn` (and through it on
 `GX.BBS.HSRegionAnnulus`, `GX.BBS.HSLeafSinkLight`, `GX.BBS.HSPhotonApexArcs`, `GX.BBS.RP1Circles`); lean-causal only through it (DEC-33).

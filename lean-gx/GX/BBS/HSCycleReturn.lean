@@ -91,15 +91,16 @@ is that of the leaf, whose vector `Pⁿ` fixes; so does `G` (`eq_self_of_three`)
   no regularisation, and no return map is defined; the past and the future side of one leaf are compared. That a factor `c > 1` is a deviation to the past is argued in `GX.BBS.HSTachyonPassage`, SCOPE (a), not stated in Lean.
 * **(b) `G₋`, `G₊` are not unique, and `q′` is one point.** They are asserted to exist for each chain. It is not stated that `q′` is reached from `q` by following
   the chain: for `y = y′` the statement does not say how many times one goes round, and if no point met has non-trivial holonomy `G₋ = G₊ = 1`, `q′ = q` satisfies it too (by hand). `c ≠ 1` excludes this.
-* **(c) What is left to T-bbs-tachyon-cycle-positive:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (a
-  return to the same point gives none, see (b)). For this it is convenient to end the chain at a point a little before `y` on its leaf, with `exists_transport`, and not at `y`.
+* **(c) What is not here, and is in `GX.BBS.HSTachyonCycle`:** the order of the labels along the `(−ε)`-arc through `y`, and that a return strictly earlier on this arc gives a closed causal curve (for a
+  chain from `y` to `y`, `q′` may be `q`, see (b), and this gives none). For this it is convenient to end the chain at a point a little before `y` on its leaf, with `exists_transport`, and not at `y`.
 * **(d) Signs (OQ-179).** Both conventions are in the statement, side by side. If points of both signs are met the product may be `1`, `> 1` or `< 1`, and nothing is stated but the product.
 * **(e) The factors.** `PassFactor A x` is a set of numbers: that the factor depends only on `x` is not stated. Nor is the position on the leaf: `GX.TachyonPassage.exists_passBy` gives, for one point of `S₂`, a point `σ` of
   the leaf strictly after `e y` with `G₋ σ = G₊ σ` strictly before `e′ y′`; nothing of this is stated here for a chain. T-bbs-ds-turn-tachyon needs it.
 * **(f) `S₂` contains regular points declared singular** (type `.trivialHolonomy 2`), not singularities in the sense of l.893–915; they are met with factor `1`. The signs and the types do not depend on the link
   (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `…isPositiveGlue`, `…isPositive`).
 * **(g) What the instances do not show.** No surface is given here with a chain through two points of non-trivial holonomy, nor with a closed chain through one: the strict inequalities `m < p`, `p < m` of
-  `closed_chain_return` have no instance here. For `ε`-leaves without closed causal curve in `T`, the first is what T-bbs-tachyon-cycle-positive is to contradict.
+  `closed_chain_return` have no instance here. On a Hausdorff space, if no closed causal curve starts in some neighbourhood of `y`, the first
+  does not occur, nor does the chain, when every `x ∈ S₂` with `y ⇝ x ⇝ y` and non-trivial holonomy is positive of record and there is one: `GX.TachyonCycle.trivialHolonomy_of_cycle`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSTachyonPassage` and `GX.BBS.HSLeafEndsGeneral`; lean-causal only through them (DEC-33).
 -/

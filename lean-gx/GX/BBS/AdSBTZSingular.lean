@@ -10,7 +10,8 @@ Target `T-bbs-ads-btz-singular` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N62 § 3; DEC-254, DEC-275 (b), DEC-280 (a), DEC-315, DEC-317). Source
 `papers/bbs/legacy/labeled/colI_v1.tex`, l.1370–1377 and `bbsrem:open_domain_intersection_future`
 (l.1379–1391). No label is marked: a general geodesic `c`, the metric of [BTZ] (l.1383–1384) and
-`ζ < 0` are not here (SCOPE (a), (b), (c); the first and the third are in `GX.BBS.AdSGeneralBTZ`). 0 `sorry`, standard axioms only.
+`ζ < 0` are not here (SCOPE (a), (b), (c); the first and the third are in `GX.BBS.AdSGeneralBTZ`, the second in
+`GX.BBS.AdSBTZMetric`, where the remark is marked). 0 `sorry`, standard axioms only.
 
 > The resulting space is a manifold $\mathcal{B}$ containing two singular lines, that we abusively
 > still denote $c$ and $c_+$, and is locally $\AdS_3$ outside $c$, $c_+$. (l.1373–1374)
@@ -99,7 +100,8 @@ on the links, and the futures are proved from them and from `E = I⁺(c̃) ∩ I
   going to the lines (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the singular structure of this file
   is transported in `GX.BBS.AdSGeneralBTZ` (`GX.adsGeneralBTZ_structure`, `GX.AdSBTZData.space_singular`).
 * **(b) Not here**: that `E/⟨γ₀⟩` is « precisely a static BTZ black-hole as first introduced by »
-  [BTZ] (l.1383–1384), a comparison with the metric of that paper.
+  [BTZ] (l.1383–1384), a comparison with the metric of that paper: for `ζ > 0`, `GX.adsBTZMetric_printed`
+  (`GX.BBS.AdSBTZMetric`), in the reading of DEC-324.
 * **(c)** `ζ < 0` is not stated here; it is `GX.AdSBTZData.ofRecord_neg_printed` (`GX.BBS.AdSGeneralBTZ`).
 * **(d)** The causal relations of `ℬ` are a `Causal.Precausality`; that they form a
   `Causal.Causality` (open `I^±_U`) is not proved.

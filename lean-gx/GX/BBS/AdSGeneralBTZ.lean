@@ -6,8 +6,8 @@ import GX.BBS.AdSTachyonSpace
 
 Target `T-bbs-ads-general-btz` (`roadmap/roadmap.toml`, kind `research`; route `papers/bbs/NOTES-3+1.md` N63 § 5,
 N64 §§ 5–6, N65 § 7; DEC-317, DEC-320 (b)). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1370–1377 and
-`bbsrem:open_domain_intersection_future` (l.1379–1391). No label is marked: the comparison with the metric of [BTZ]
-(l.1383–1384) is not here (SCOPE (a)). 0 `sorry`, standard axioms only.
+`bbsrem:open_domain_intersection_future` (l.1379–1391). No label is marked here: the comparison with the metric of [BTZ]
+(l.1383–1384) is in `GX.BBS.AdSBTZMetric`, where the remark is marked (SCOPE (a)). 0 `sorry`, standard axioms only.
 
 > Consider the same data $(c, c_{+}, P_{1}, P_{2})$ […] but now remove $D$, and glue the boundaries $P_{1}$, $P_{2}$ of
 > $W$ by a hyperbolic element $\gamma_{0}$ fixing every point in $c$. The resulting space is a manifold $\mathcal{B}$
@@ -77,7 +77,7 @@ normal form induces (`GX.IsAdsLift.preserves_adsInstLift`).
 ## SCOPE (disclosed)
 
 * **(a) Not here**: that `E/⟨γ₀⟩` is « precisely a static BTZ black-hole as first introduced by » [BTZ] (l.1383–1384):
-  `T-bbs-ads-btz-metric`.
+  for every datum `D`, `GX.AdSBTZData.btzMetric_printed` (`GX.BBS.AdSBTZMetric`), in the reading of DEC-324.
 * **(b) What is stated through a normal form.** The explicit formula of `ℬ ≃ₜ S² × ℝ`, the line charts, the half-planes
   `N.φ '' P(φ)`, the glued `W` and its strip `δ` are stated for every `N : D.Normal φ₁ ζ`, in the coordinates of
   the data of record. The glued `W` is `adsTachyonW φ₁`, at the geodesic of record, mapped to `ℬ` by `φ`; no gluing with a strip is

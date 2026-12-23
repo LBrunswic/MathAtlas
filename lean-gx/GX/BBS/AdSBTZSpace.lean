@@ -74,7 +74,8 @@ l.1375–1376 before the gluing; and no point of `W̄` is in `I⁺(c̃₊)` or i
   « BTZ-like » singularities), and a causality on `ℬ`. The homeomorphisms off the lines are stated as
   homeomorphisms; the isometry of the glued `W` with `E/⟨γ₀⟩` is
   `GX.isIso_adsBTZRegularHomeo` (`GX.BBS.AdSBTZRegularPart`).
-* **(b)** The identification with the metric of Bañados–Teitelboim–Zanelli (l.1383–1384).
+* **(b) Not here**: the identification of `E/⟨γ₀⟩` with the metric of Bañados–Teitelboim–Zanelli (l.1383–1384); for `ζ > 0` it is
+  `GX.adsBTZMetric_printed` (`GX.BBS.AdSBTZMetric`), in the reading of DEC-324.
 * **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The space `ℬ` of a
   general space-like geodesic `c` and of every isometry `γ₀ ≠ id` fixing it pointwise is homeomorphic to some
   `AdSBTZSpace φ₁ ζ`, `ζ > 0`, the lines going to the lines (`GX.adsGeneralData_printed`,

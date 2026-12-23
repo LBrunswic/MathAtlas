@@ -44,7 +44,8 @@ type `.btzFuture` (`.btzPast` for `b = false`), or a photon of `∂ℍ²₊(Σ)`
   holds at every de Sitter region, for an `ε` that may depend on it.
 * **The hypothesis on closed extended leaves** is necessary for the conclusion: `ends_iff_no_closed`, under the other
   hypotheses of (H) it holds iff the extended future half-leaf of every regular point of `T` has an end. Whether it follows
-  from them, on a compact surface, is not decided here (SCOPE (a), (c)).
+  from them, on a compact surface, is not decided here (SCOPE (a), (c)); it does if every point of `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy
+  (`GX.TachyonCycle.noClosedExtLeafIn_surface`).
   `no_end_of_closed`, `no_pastEnd_of_closed`: the points after, resp. before, a point `x ∈ S` with `x ⇝ x`
   have no future, resp. past, end. `parabolic_no_end`: a surface where this happens (SCOPE (c)).
 * **The order**, for `M` Hausdorff and any set `S` of points with a flow box (`GX.ApexFlowBox.IsFlowBox`),
@@ -107,7 +108,8 @@ fold (`GX.DSTriangle.fold_time_local`) is continuous, the apices included, and i
 ## SCOPE (disclosed)
 
 * **(a) Not `bbscor:Lclosed`: a hypothesis is added**, that `T` contains no closed extended `ε`-leaf. It is
-  *not* proved here to follow from positivity or from the absence of closed causal curves. A closed causal
+  *not* proved here to follow from positivity or from the absence of closed causal curves. (Under the other hypotheses of (H), if every point of
+  `T ∩ S₂` is positive in the convention of record and has a link of non-trivial holonomy, it holds: `GX.TachyonCycle.leaf_ends_of_positive`.) A closed causal
   curve is `GX.SingularHSStructure.IsClosedCausalCurve`, which does not pass through the points of `𝒮` (OQ-139
   (a), as taken by DEC-231); whether « CCC » at l.2044 includes the leaves closed through a space-like
   singularity is not decided here (N64 § 6 (b)).

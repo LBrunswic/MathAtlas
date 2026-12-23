@@ -346,6 +346,9 @@ import GX.BBS.HSLeafEndsGeneral
 import GX.BBS.CauchyPrinted
 import GX.BBS.HSCycleReturn
 import GX.BBS.HSExtLeafProduct
+import GX.BBS.HSTachyonCycle
+import GX.BBS.HSSideLocal
+import GX.BBS.AdSBTZMetric
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle

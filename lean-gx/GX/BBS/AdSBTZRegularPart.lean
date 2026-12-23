@@ -71,8 +71,8 @@ the two spaces.
 
 * **(a) Not here**: the lines `c`, `c₊` and charts of `ℬ` at their points
   (`GX.BBS.AdSBTZLineChart`, `GX.BBS.AdSBTZSingular`), `ℬ ≅ S² × ℝ` (l.1386–1388;
-  `GX.BBS.AdSBTZSpace`), the identification with the metric of [BTZ] (l.1383–1384), a `Causality` on either
-  space.
+  `GX.BBS.AdSBTZSpace`), the identification with the metric of [BTZ] (l.1383–1384;
+  `GX.BBS.AdSBTZMetric`), a `Causality` on either space.
 * **(b)** `W̄` is the closure of `W` in `E`. The closure in `ũAdS₃` also has points of `c̃`
   (`adsGeodPt_zero_mem_closure_adsBTZW`), which are not in the regular part.
 * **(c)** `ζ > 0`, as in `adsTachyonW`: `W` lies between `P₁ = P(φ₁)` and `P₂ = γ₀ P₁ = P(φ₁ + ζ)`.

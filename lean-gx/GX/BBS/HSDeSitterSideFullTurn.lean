@@ -57,7 +57,8 @@ Research target `T-bbs-ds-side-full-turn` (`roadmap/roadmap.toml`; `papers/bbs/N
 * **(b) The singular points in `T`** are excluded. For a BTZ-like point, the first alternative of the conclusion (l.2061), whether `D` is onto is not decided here. For a tachyon in `T` the paper uses its regularization (l.2074–2096); no
   surgery is made here, neither for tachyons nor for the light-like points of `Z`.
 * **(c) The isolated photons.** `isolated_needed` has an extreme BTZ-like point in `frontier T`, the second alternative of the conclusion (l.2061–2062).
-* **(d) The closed causal curves.** That the hypothesis on them is used is not proved for the pairs of this file: `GX.DeSitterSide.Hyps` contains it. For the developing pairs in the charts of a circle without singular point it is
+* **(d) The closed causal curves.** The hypothesis on them is used: on the regular HS-torus, for one de Sitter region `T`, which contains a closed causal curve, and its circle of photons of sign `b` (both `b`), a de Sitter-side pair exists and no `D` is onto (`GX.SideLocal.instance_torus`).
+  That the other hypotheses of `full_turn` hold there is compiled in `lean-gx/campaign/T-bbs-ds-side-tachyon/AUDIT-1.json`, `probe_torus`, not in the library. For the developing pairs in the charts of a circle without singular point see
   `GX.AnnulusFullTurn.no_ccc_needed_torus`.
 * **(e) The circle.** `Z` homeomorphic to the circle is a hypothesis, proved in the instances. For the photons at the other ends of the leaves no circle is a hypothesis, and none is claimed.
 * **(f) The structure** on `Z` is the reading of l.1907–1916 taken in `GX.BBS.HSDeSitterSide`, SCOPE (a) and (c).
