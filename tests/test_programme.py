@@ -2205,7 +2205,7 @@ class DualRuleCoverage(unittest.TestCase):
                  for r in rev if r["sort"] == "pair"]
         got = [(k["id"], k["kind"], k["target"], sorted(r["name"] for r in k["rules"])) for k in self.keys]
         self.assertEqual(got, want)
-        self.assertEqual((len(self.keys), sum(len(k["rules"]) for k in self.keys)), (24, 46))
+        self.assertEqual((len(self.keys), sum(len(k["rules"]) for k in self.keys)), (25, 47))
         for k in self.keys:          # the patterned rule is the one into C.dual
             for r in k["rules"]:
                 self.assertEqual(r["dir"], "intro" if k["kind"] == "intro" else
@@ -2214,7 +2214,7 @@ class DualRuleCoverage(unittest.TestCase):
     def test_the_derived_examples_and_each_keys_own(self):
         exs = self.dt["examples"]
         kinds = [e["kind"] for e in exs]
-        self.assertEqual([kinds.count(k) for k in ("single", "conj", "intro", "pair")], [68, 7, 4, 6])
+        self.assertEqual([kinds.count(k) for k in ("single", "conj", "intro", "pair")], [72, 7, 6, 6])
         self.assertEqual(len(exs), self.dual_test.count(drc.PROBE_TAIL) - self.dual_test.count("fail_if_success"))
         self.assertTrue(all(e["text"] == self.dual_test.split("\n")[e["line"] - 1] for e in exs))
         for k in self.keys:
@@ -2259,11 +2259,11 @@ class DualRuleCoverage(unittest.TestCase):
     def test_the_shipped_plan(self):
         runs = drc.plan(self.keys, self.dt, edges=self.edges)
         self.assertEqual([n for n, *_ in runs][:3], ["baseline", "is_causal", "strongly_causal"])
-        self.assertEqual(len(runs), 1 + 24 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+        self.assertEqual(len(runs), 1 + 25 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
         name, _, text, meta = next(r for r in runs if r[0] == "causally_open")
         bl = drc.blocks(text)
         roles = [b[0] for b in bl]
-        self.assertEqual([roles.count(r) for r in ("pre", "own", "probe", "control")], [2, 2, 83, 1])
+        self.assertEqual([roles.count(r) for r in ("pre", "own", "probe", "control")], [2, 2, 89, 1])
         lines = text.split("\n")
         erase = next(i + 1 for i, x in enumerate(lines) if x.startswith("erase_aesop_rules"))
         self.assertEqual(lines[erase - 1], "erase_aesop_rules [Causal.LadderDual.causallyOpen_of_dual (rule_sets := "
@@ -2282,7 +2282,7 @@ class DualRuleCoverage(unittest.TestCase):
         self.assertNotIn(ctl, meta["own"])
         self.assertIn(ctl, meta["predicted_closing"])
         base = drc.blocks(runs[0][2])
-        self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (85, 85))
+        self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (91, 91))
         self.assertNotIn("erase_aesop_rules", runs[0][2])
         rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges)
         self.assertEqual(len(rules), 1 + 46 + sum(2 * len(p) for _, p in drc.EXCEPTIONS.values()))
@@ -2500,11 +2500,11 @@ class DualRuleCoverage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, "-B", script, "--plan", "--keep", tmp], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("24 keys, 46 rules (Dual.lean); 85 derived examples (DualTest.lean); 24 runs", r.stdout)
+            self.assertIn("25 keys, 47 rules (Dual.lean); 91 derived examples (DualTest.lean); 25 runs", r.stdout)
             self.assertIn("nothing compiled", r.stdout)
             self.assertIn("freshness not checked (--plan compiles nothing and runs no lake)", r.stdout)
             files = sorted(os.listdir(tmp))
-            self.assertEqual(len(files), 1 + 24 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+            self.assertEqual(len(files), 1 + 25 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
             self.assertIn("Baseline.lean", files)
         after = {n: os.stat(os.path.join(lad, n)).st_mtime_ns for n in os.listdir(lad)}
         self.assertEqual(after, before)

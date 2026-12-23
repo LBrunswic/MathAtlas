@@ -1,0 +1,96 @@
+{
+ "target": "T-abs-gluing-retype",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "rem:deux_pushup",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The lightlike-line half stays on Causality; the deuxPushup half is over precausalities with OpenChronology."
+  },
+  {
+   "label": "cexemple:point_transparent",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. transparentLine_not_glues states AbsolutelyMinimal and not Glues, as the old theorem did."
+  },
+  {
+   "label": "ex:open_subset",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The claim that openSubset_not_unique needs no split is right: openSubset_not_unique_of_absolutelyMinimal proves both witnesses minimal on every open set."
+  },
+  {
+   "label": "defi:fonction_temps",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed."
+  },
+  {
+   "label": "rem:K_neq_I",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed. The counterexample under gluing is not_bubbleKminusAsPrinted (Causal/BubbleK.lean:506)."
+  },
+  {
+   "label": "rem:mesure_unilaterale_ptr",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "partial, disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean on each of the 14 files: no error, no warning. collectAxioms over every constant of the 14 modules. No lake build, as dispatched."
+ },
+ "checks": {
+  "predicates": "Script comparison of every copied def and structure with its original after renaming: same text, up to binders, toPrecausality and the dropped clauses of the constructors. Every bridge exists except IsTimeGraph (used only in the proof of HasTimeFunction.curvesExtend, in no statement about an object) and IsTimeFunctionOrder (private in Agreement; the original names the old orderLine). Both exceptions are legitimate.",
+  "objects": "9 rfl equalities; OpenChronology and not Glues rechecked for all nine in an own probe.",
+  "coverage": "Own walk, closed under definitions: every non-auxiliary constant whose type mentions one of the nine objects, ofRelation or IsTimeFunctionOrder is in the table, or concerns puncturedPlane, bowtie, fan, totalLine, sourceLine, radialLine (sibling targets) or diagonalCausality, pointSpace (they glue). check.lean rerun: identical output. Of 37 DIFFERS, 36 have an example in Agreement; the other is the definition deuxPushup, which has its rfl example.",
+  "independence": "Own transitive walk from 660 constants (1254 reached), against the nine objects and the other non-gluing objects of the design that exist under the names tried: none reached. The Causality-valued constants reached are the timelike, lightlike and spacelike lines and general constructors.",
+  "step3": "Simulated on the constant graph and the import graph. No new constant uses a table row marked for deletion; the only collisions are pointedCover and pointed_chain_lt_one; the survivors that use a deleted row are isTimeFunction_gerochTime (Geroch), diagonalCausality (Chains) and pointSpace (SubExtension) with their gluing lemmas, and the module each needs does not import it. The files were not compiled with the namespace dropped."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/Measures.lean:71,72,83",
+   "what": "The docstrings copy the bold marks of defi:mesure_dieckmann and rem:mesure_bord. They fall within the first 4000 characters, which tools/ledger.py lean_index reads, so after graduation the ledger lists this file as certifying both labels, while its header says that it certifies none.",
+   "fix": "Remove the ** around the three labels, before graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype/REPORT.json (step3_keep)",
+   "what": "The list omits helpers which the new modules use and whose only library users are deleted: Causality.Icc_subset_of_curveOn and id_localIsomorphism_of_eq (Causal.Morphism), chartIso_intervalChart (Causal.GXStructure), GluedCausality.onOpen_absolutelyMinimal (Causal.GluingCausality), Causality.InterpolatesOn and Interpolates (Causal.DeuxPushup).",
+   "fix": "Add them to step3_keep."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/Restriction.lean",
+   "what": "Two later steps touch this file and the REPORT does not say so. T-abs-gluing-pre-constructors restates the same constructors on Precausality in Causal.Local, Morphism, GXStructure and CurveComponents: if it uses the names restrict, relativeTo, pullback, chartLocal, chartTransport, the declarations collide. At step 3 Causality.pullback asks an open map, so pullback_toPrecausality (l.417) no longer elaborates as stated.",
+   "fix": "Record in the REPORT notes and in the scope of pre-constructors that it moves these definitions down and trims Restriction, and that l.417 takes the new hypothesis at step 3."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-gluing-retype/REPORT.json (findings, citations to re-point)",
+   "what": "papers/ett/certificate/curation.toml cites localIsomorphism_not_unique (l.489) and GX_not_unique_without_minimality (l.698). Both names survive with another shape, and the first loses its conjunct on the timelike line.",
+   "fix": "Add both rows to the list of citations to re-read at step 3."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/TimelikeLineTop.lean:175-183; the *_separates_* theorems of GateLine, JumpLine, GlobalLine, PointedLine",
+   "what": "GLUING-DESIGN section 2 has a restated theorem say OpenChronology and not Glues and the rest. Only deux_pushup includes OpenChronology. The docstring of localIsomorphism_not_unique speaks of a precausality with an open chronology, which its statement does not say. Nothing is lost: each object has its own openChronology and not_glues theorem.",
+   "fix": "Add P.OpenChronology as a conjunct at least to localIsomorphism_not_unique, or say in each SCOPE that the pair is in the object's own theorems."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/NoGluing/Morphisms.lean:18; GlobalLine.lean:212,239; GateLine.lean:270; PointedLine.lean (docstring of bubble_need_not_meet_Kplus)",
+   "what": "Stale docstrings: NoGluing.GluingModels.orderLine_not_glues does not exist (it is NoGluing.orderLine_not_glues); the global and gated lines are called causalities; the bubble docstring calls the mechanism open, while the SCOPE of the file says it is refuted.",
+   "fix": "Correct the name, write precausality, and cite not_bubbleKminusAsPrinted."
+  }
+ ],
+ "graduation": "Order: Basic and Morphisms; Curves, Measures, Restriction; the eight object modules. A move with import CausalScaffold.NoGluing.X rewritten to Causal.NoGluing.X and 13 imports added to Causal.lean; the globs take subdirectories. Agreement may stay in the scaffold until step 3, with its imports rewritten. check.lean filters on the scaffold prefix and must be adapted.",
+ "scope": "No path outside the dispatched files and the campaign directory is attributable to this target; the other changes in git status are other targets' untracked files and regenerated lean/docs."
+}

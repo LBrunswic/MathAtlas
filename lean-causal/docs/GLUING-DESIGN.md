@@ -1,7 +1,10 @@
 # The gluing refactor of `Causal.Causality` (DEC-167)
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
-T-lad-gluing-reading and T-bind-gluing. Done so far: the base of step 1 (T-abs-gluing-defs, 2026-12-23).
+T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs) and the first part of
+step 2, the lines (T-abs-gluing-retype, `Causal.NoGluing.*`). At step 3 read that target's REPORT
+(`step3_keep`, and the citations that change shape: `programme/ladder.toml`'s use of `Causal.deux_pushup` for its
+gluing half, the ett rows `ex:open_subset` and `prop:GX_espace_temps_topo`).
 
 ## 1. What is ruled
 

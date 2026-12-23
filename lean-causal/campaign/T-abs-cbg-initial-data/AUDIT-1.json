@@ -1,0 +1,81 @@
+{
+ "target": "T-abs-cbg-initial-data",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghddef:globally_hyperbolic_development_ghd",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. DataDev = GH admissible spacetime + topological embedding onto a Cauchy surface; vacuum equation lives in the geometry's Str, the conditions on g, k and the smoothness of iota in the class. Time orientation is in the causality; nothing lost."
+  },
+  {
+   "label": "mghddef:extension",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. psi∘iota = iota' and IsMor, which preserves the order, hence the time orientation; injectivity derived."
+  },
+  {
+   "label": "mghdthm:LocalTheory",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. Second half is the named hypothesis DataLocalUniqueness (U in the class, as Def 2.3), first half is nonemptiness."
+  },
+  {
+   "label": "mghdthm:CommonExtension",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. Exact modulo DataLocalUniqueness and ClosedUnderExtension."
+  },
+  {
+   "label": "mghdthm:MGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. Existence and uniqueness up to isomorphism as printed; the unique-morphism form under SurfaceRigid at one member."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Module and Probe.lean elaborate with no warning; every declaration named in REPORT.json probed. The 58 transitive Causal imports contain no module of tools/ladder.py MODEL_LAYER."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:59 and :619-620; REPORT.json kb_proposals[1]",
+   "what": "'there is no other' / 'exactly the germClass N0' is false for the empty class, which satisfies the three hypotheses and is no germClass (checked in Lean). The theorem eq_germClass is right: it assumes a member. Line 57 'in every geometry' also omits [ConnectedSpace Sig].",
+   "fix": "Say: 'for a connected datum, the non-empty classes with these properties are exactly the germClass N0'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:69, :143-146",
+   "what": "The justification of ClosedUnderExtension speaks of g and k near iota(Sig) only. For vacuum the extension must also satisfy the field equation everywhere; that holds only because the equation is in the geometry's Str (every DataDev is already vacuum). In a geometry of all Lorentzian metrics the class of vacuum developments is not closed under extension and the theorem does not apply.",
+   "fix": "State: the field equation must be part of Geometry.Str, never of the class; the class may only impose conditions on the germ at iota(Sig) (metric, k, smoothness of iota)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:77-81, :636-644; REPORT.json findings of mghdthm:MGHD",
+   "what": "The witness that A1 does not give SurfaceRigid has a one-point Cauchy surface (d = 0); Sbierski assumes d >= 1 (l.343). Nothing shows independence for d >= 1. There a causal route exists: a morphism over Sig has causally convex image, so J^-(x) ∩ Sig is carried to J^-(f x) ∩ Sig; if these traces separate points near Sig, two morphisms agree on an open set and A1 concludes, with no metric input.",
+   "fix": "Disclose 'd = 0' in SCOPE and the declaration docstring; do not present SurfaceRigid as independent for d >= 1."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:184-186, :611-614",
+   "what": "Local uniqueness of germClass N0 is formal and carries no PDE content. That the class of Sbierski's (g,k)-developments equals germClass N0 is exactly Thm 2.6; a user taking germClass as 'the same data' would hide it.",
+   "fix": "Add one sentence to both docstrings."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:10-13, :67; REPORT.json labels",
+   "what": "mghddef:PreDefCGHD (l.374) is served by HasCommonSubDev and in the checklist, but missing from the served labels and from REPORT.json; the binder has a row for it.",
+   "fix": "Add it, partial, unmarked."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/CBG/InitialData.lean:66",
+   "what": "The quotation of Def 2.2 drops 'time orientation preserving'.",
+   "fix": "Restore the words and say that IsMor preserves the order (isEMorphismOn_of_isMor)."
+  }
+ ]
+}

@@ -862,7 +862,8 @@
 #   relative to a set S (DEC-311: the facts the CBG proofs consume are the localisation properties):
 #   strongly_tarentin_past_off, chronal_past_empty_on, k_past_on, k_past_dense_on. The fifth named
 #   property of that module, Causal.Causality.StronglyTarentinFuture (Z⁺ = M), reads no set and is
-#   T-lad-strongly-tarentin-node's; it is named in words here.
+#   T-lad-strongly-tarentin-node's; it is named in words here. [Dated: the node
+#   strongly_tarentin_future, next paragraph.]
 # * Two consequences, the redundancies among them: Causal.Causality.tarentin_of_KPastDenseOn (no
 #   `at`) and Causal.Causality.KPastDenseOn.of_tarentin (at [tarentin, is_causal, push_up,
 #   causally_arc_connected]).
@@ -874,6 +875,29 @@
 #   corrected.
 # Consequences go from 149 to 151, 68 of them with the key, 13 with no `at`. No [[property]],
 # [[implies]], [[fails]], [[fact]], [[transfer]] or [[open]] entry changes.
+# After T-lad-strongly-tarentin-node (2026-12-23) 474 of 474: the causality-sort node
+# strongly_tarentin_future (DEC-311; Causal.Causality.StronglyTarentinFuture, Z⁺(M) = M) brings 42 pairs
+# to classify (462 causality-sort pairs; 282 ill-typed). Of the 42, 3 are implied (chronal_neighbours →
+# it and it → has_chronal_neighbour, its two edges; it → curves_extend, the [[fact]]) and 39 refuted,
+# none open; the matrix was compared line by line before and after and no old pair moved. In all: 44
+# implied, 424 refuted, 6 [[open]] (2 causality-sort, 4 geometry-sort). 38 of the 39 hold in either
+# reading of defi:causalite, by witnesses absolutely minimal on every open set, so they stay when
+# DEC-167's gluing removes the others; it → absolutely_minimal is refuted by the density causality
+# only (no gluing), and holds trivially in a gluing reading, as every X → absolutely_minimal.
+# * The node is one-sided. Its `dual` key introduces tarentin, from the node of C and of C.dual; the
+#   past form is no node.
+# * Three names are restatements of theorems of the library in the node's words, one line each, in the
+#   module Causal.StronglyTarentin: Causal.Causality.ChronalNeighbours.stronglyTarentinFuture,
+#   Causal.Causality.StronglyTarentinFuture.hasChronalNeighbourEverywhere and
+#   Causal.Causality.StronglyTarentinFuture.tarentin. emit-lean's rules need them (the edges' comment).
+#   Every other name was read from the sources, with no build.
+# * Four [[fails]] entries (the section after the density causality's) and five consequences (the
+#   section after has_chronal_neighbour's). Causal.Causality.tarentin_of_KPastDenseOn takes the node as
+#   its `at`, and the consequences over a Causal.CBG.Geometry that named Z⁺(M) = M in words name the id.
+# Consequences go from 151 to 156, 68 of them with the key, 12 with no `at`. Causal/Ladder/Rules.lean,
+# Causal/Ladder/Test.lean, Causal/Ladder/Dual.lean and Causal/Ladder/DualTest.lean change (emit-lean),
+# and Rules' import closure gains Causal.CBG.SingularPast's, so none of those modules may use
+# causal_ladder (kb/0221).
 #
 # Three sorts of property (T-lad-cbg-geometry-nodes, T-lad-nested-nodes, 2026-11-20); `pair` is
 # described after `geometry`. A property of sort `causality` (the default: no `sort` field) has a Lean
@@ -1682,6 +1706,46 @@ lean = "Causal.Causality.LocallyStronglyCausal"
 what = "every point has an open neighbourhood W strongly causal as a spacetime (StronglyCausalOn W: every neighbourhood of every point of W contains a neighbourhood, not necessarily open, causally convex in W; strongly_causal's DEC-7 form with the relations of W)"
 dual = "Causal.Causality.dual_locallyStronglyCausal"
 
+# ---- strongly_tarentin_future (T-lad-strongly-tarentin-node, 2026-12-23; DEC-311): Z⁺(M) = M, the
+# fifth fact the CBG proofs consume (Causal/CBG/SingularPast.lean, T-abs-hoist-cbg-geometry, ETT
+# layer, no model) and the only one with no parameter, so a node where the four at a singular set S
+# are edge hypotheses. Causal.Causality.StronglyTarentinFuture is ∀ p, p ∈ C.Zplus, and
+# Causal.Causality.Zplus is {p | ∀ U ∈ 𝓝 p, (I⁺(p) ∩ U) ≠ ∅}, chronology taken in M
+# (def:strongly_tarentin_point). ETT's fact is rem:btz_pas_tarentin: every point of an
+# E_{≥0}-manifold is strongly tarentin in the future, and those not strongly tarentin in the past are
+# the BTZ points. No label: ETT states it of its models and names no such spacetime.
+# * One-sided, as causally_open_future is. Its past form Z⁻(M) = M is the node for C.dual, by
+#   definition (Causal.Causality.dual_Zplus is rfl), and is no node; it is the edge hypothesis
+#   strongly_tarentin_past_off at S = ∅. The two forms are independent, in Lean on E₀ (Z⁺ = E₀,
+#   Causal.E0.mem_Zplus; Z⁻ = E₀ less the axis, Causal.E0.mem_Zminus_iff) and on the notched plane.
+#   So the `dual` key is an introduction: the node of C and of C.dual give tarentin
+#   (Z⁺ = Z⁻ = M ⇒ tarentin, Causal.Causality.tarentin_of_Zplus_Zminus, whose hypotheses are the set
+#   equalities; the key names its form in the node's words). It does not introduce
+#   chronal_neighbours, which fails on the global line, where both sides hold
+#   (Causal.globalLine_separates_Z, no causality with gluing). On an absolutely minimal T1 spacetime the
+#   two sides are exactly chronal_neighbours (Causal.Causality.AbsolutelyMinimal.chronalNeighbours_iff_Z,
+#   a consequence below), which gives tarentin: once absolutely_minimal is a fact (DEC-167, step 4 of
+#   lean-causal/docs/GLUING-DESIGN.md) the key may name chronal_neighbours, if the schema lets a key
+#   have a standing.
+# * What it is near. Causal.Causality.ChronalFutureNeighbours (chronology in every open V; no node)
+#   gives it (Causal.Causality.ChronalFutureNeighbours.mem_Zplus). It says more than I⁺(p) ≠ ∅ at every
+#   p, and the three agree under absolute minimality on a T1 space
+#   (Causal.Causality.AbsolutelyMinimal.mem_Zplus_iff, chronalFutureNeighbours_iff); I⁺(p) ≠ ∅ and the
+#   node agree under causal arc-connectedness too (Causal.Causality.CausallyArcConnected.mem_Zplus_iff).
+#   So under DEC-167 it is the future half of chronal_neighbours on every ETT spacetime.
+# Layer 3: a field of the bundle Causal.Causality.SingularFlatAxioms (mem_Zplus), hence every
+# E_{≥0}-manifold (Causal.SFALocal.mem_Zplus) and E₀-manifold (Causal.SFALocalE0.mem_Zplus), BTZ points
+# included, where chronal_neighbours fails; and through chronal_neighbours ⇒ it, every model with chronal
+# neighbours (the static spacetimes, E_α, the flat cylinders). Causal.CBG.Geometry asks it, at every
+# globally hyperbolic admissible spacetime.
+# Separations: every pair is decided in Lean and no [[open]] entry joins the node (its [[fails]]
+# section follows the density causality's).
+[[property]]
+id = "strongly_tarentin_future"
+lean = "Causal.Causality.StronglyTarentinFuture"
+what = "every point is strongly tarentin in the future, Z⁺(M) = M: I⁺(p) meets every neighbourhood of p, chronology taken in M (one-sided: a BTZ point, I⁻ = ∅, qualifies)"
+dual = { introduces = "tarentin", lemma = "Causal.Causality.StronglyTarentinFuture.tarentin" }
+
 # ------------------------------------------------------------------ properties of a geometry
 # Sort `geometry` (header): Sbierski 1309.7591's A1, A3, A4 in lean-causal's CBG interface, the fields
 # `rigid`, `germExt_future`/`germExt_past`, `slice_future`/`slice_past` of Causal.CBG.Geometry
@@ -1914,8 +1978,8 @@ note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. I
 # fields stronglyTarentinPast, chronalPastEmpty, kPast and kPastDense of Causal.CBG.Geometry, asked at
 # S = 𝔊.sing s 0 of every globally hyperbolic, Hausdorff, connected, second countable (M, s).
 # * S = ∅, the smooth case: strongly_tarentin_past_off is Z⁻(M) = M, a real hypothesis; the three
-#   others are vacuous. With Z⁺(M) = M (Causal.Causality.StronglyTarentinFuture, in words until
-#   T-lad-strongly-tarentin-node) the five facts then reduce to Z⁺ = Z⁻ = M.
+#   others are vacuous. With the node strongly_tarentin_future the five facts then reduce to
+#   Z⁺ = Z⁻ = M.
 # * In S (by the binders): strongly_tarentin_past_off passes to a larger S, the three others to a
 #   smaller one. strongly_tarentin_past_off and chronal_past_empty_on together determine S, the
 #   complement of Z⁻(M) (a point of Z⁻ has a non-empty I⁻,
@@ -2174,8 +2238,9 @@ status = "checked"
 # (Causal.lightlikeLine_separates_Z). Through the closure every counterexample that is not tarentin
 # has no chronal neighbours (Causal.Causality.not_chronalNeighbours_of_not_tarentin), and a model with
 # chronal neighbours lacking X refutes tarentin → X as well. The weaker form
-# Causal.Causality.tarentin_of_Zplus_Zminus (Z⁺ = Z⁻ = M) has no node for its premise (OQ-51): not
-# recorded.
+# Causal.Causality.tarentin_of_Zplus_Zminus (Z⁺ = Z⁻ = M) is the introduction in the `dual` key of
+# strongly_tarentin_future, not an edge: its premise is that node for C and for C.dual
+# (T-lad-strongly-tarentin-node).
 [[implies]]
 from = ["chronal_neighbours"]
 to = "tarentin"
@@ -2198,6 +2263,30 @@ status = "checked"
 from = ["chronal_neighbours"]
 to = "has_chronal_neighbour"
 witness = "Causal.Causality.ChronalNeighbours.hasChronalNeighbourEverywhere"
+status = "checked"
+
+# T-lad-strongly-tarentin-node (2026-12-23). The two edges of strongly_tarentin_future. Their content
+# is Causal.Causality.ChronalNeighbours.mem_Zplus (h : C.ChronalNeighbours) (x : M) : x ∈ C.Zplus
+# (Causal/LadderLocal.lean) and Causal.Causality.hasChronalNeighbourEverywhere_of_forall_mem_Zplus
+# (h : ∀ p, p ∈ C.Zplus) : C.HasChronalNeighbourEverywhere (Causal/ChronalNeighbourBridge.lean), both
+# {M} [TopologicalSpace M] {C : Causality M} with no other premise and no instance argument, so no
+# standing. Each witness is its restatement with the node's definition: a causal_ladder rule matches
+# definitions, and StronglyTarentinFuture is not reducible, so the pointwise forms would never fire.
+# Chronal neighbours in every open set: the future side in V = Int U gives a point of I⁺(x) in U.
+# Strict, in either reading: E₀ and the notched plane's time reversal ([[fails]] below).
+[[implies]]
+from = ["chronal_neighbours"]
+to = "strongly_tarentin_future"
+witness = "Causal.Causality.ChronalNeighbours.stronglyTarentinFuture"
+status = "checked"
+
+# A point of Z⁺ has a non-empty I⁺ (the neighbourhood U = M): the future side of the chronal
+# neighbour. Strict, in either reading: the notched plane, whose corner has a chronological past and no
+# chronological future ([[fails]] below).
+[[implies]]
+from = ["strongly_tarentin_future"]
+to = "has_chronal_neighbour"
+witness = "Causal.Causality.StronglyTarentinFuture.hasChronalNeighbourEverywhere"
 status = "checked"
 
 # prop:topological_spacetime_absolutely_minimal (ETT.tex:698), as printed (J⁺ only): the node
@@ -4196,6 +4285,86 @@ to = "absolutely_minimal"
 witness = "Causal.densCausality_separates"
 status = "checked"
 
+# ---- strongly_tarentin_future's separations (T-lad-strongly-tarentin-node, 2026-12-23). Read from
+# the sources, with no build. Of its 42 pairs 3 are implied (its two edges, and curves_extend, the
+# [[fact]]) and 39 refuted, none open: the 20 X → it but chronal_neighbours', the 19 it → X. Four
+# entries, in either reading: each model is causally arc-connected, hence absolutely minimal on every
+# open set, and stays under DEC-167's gluing (step 4 of lean-causal/docs/GLUING-DESIGN.md). None of the
+# witnesses names StronglyTarentinFuture (it is younger): each states Z⁺ or the chronal future
+# neighbours, and its comment gives the step; the conjoined statements are the keeper's proposal
+# (T-abs-strongly-tarentin-conjoined).
+# Through the closure, with no entry of their own:
+# * causally_plain → it, by the isolated line (it has no chronal neighbour at the origin, so it lacks
+#   has_chronal_neighbour and the node; Causal.isolatedLine_separates, either reading);
+# * it → the 17 X other than chronal_neighbours and tarentin, by the models with chronal neighbours
+#   lacking X, 16 in either reading: → causally_compact, is_causal, strongly_causal,
+#   strongly_causal_open, globally_hyperbolic, time_function (the flat time cylinders),
+#   causally_open, causally_open_future, their local forms, push_up, locally_push_up, causally_plain
+#   (the chronal membrane and its time reversal), causally_arc_connected (the rational-jump plane),
+#   future_one_connected (the spatially compact flat cylinder), locally_strongly_causal (Galileo's
+#   spacetime in its curve form).
+# * it → absolutely_minimal by the density causality (above) only, in the no-gluing reading: it goes
+#   when T-lad-gluing-reading makes absolutely_minimal a fact, and the pair is then implied.
+# The global line (Z⁺ = Z⁻ = M without chronal neighbours, Causal.globalLine_separates_Z) would refute
+# it → chronal_neighbours and → absolutely_minimal in the no-gluing reading only: no entry, since step 4
+# removes it and E₀ and the density causality refute them.
+
+# The lightlike line once more, on the witness that states its Z⁺. Causal.lightlikeLine_separates_Z
+# (Causal/ChronalTarentin.lean) : GloballyHyperbolic ∧ PushUp ∧ CausallyOpen ∧ CausallyArcConnected ∧
+# Tarentin ∧ Zplus = ∅ ∧ Zminus = ∅ ∧ ¬ ChronalNeighbours of lightlikeLine. Zplus = ∅ on ℝ refutes the
+# node. Through the closure 18 of the 20 pairs X → it, all but causally_plain's (the isolated line) and
+# has_chronal_neighbour's (the next entry). They are refuted already, since the lightlike line lacks
+# has_chronal_neighbour; this entry is the direct one.
+# Reading: either (causally arc-connected).
+[[fails]]
+from = ["globally_hyperbolic", "push_up", "causally_open", "causally_arc_connected", "tarentin"]
+to = "strongly_tarentin_future"
+witness = "Causal.lightlikeLine_separates_Z"
+status = "checked"
+
+# The notched plane (above), on its corner. Causal.notchedCausality_separates_hasChronalNeighbour
+# conjoins every id of `from` with ¬ ChronalFutureNeighbours, and with AbsolutelyMinimal and T2Space;
+# there Z⁺ = M gives I⁺(x) ≠ ∅ at every x (Causal.Causality.Iplus_nonempty_of_mem_Zplus), hence
+# ChronalFutureNeighbours (Causal.Causality.AbsolutelyMinimal.chronalFutureNeighbours_iff, T1). So the
+# node fails, at the corner: nothing is ≫ a point of the notched edge
+# (Causal.notchedCausality_not_lt_of_mem_edge). It settles has_chronal_neighbour → it: a chronal
+# neighbour at every point, on the past side here, does not make every point strongly tarentin in the
+# future, even with causal plainness, push-up and global hyperbolicity. E₀'s time reversal would do too
+# (Z⁻ fails on the axis); the notched plane is model-free.
+# Reading: either (absolutely minimal on every open set, a conjunct).
+[[fails]]
+from = ["has_chronal_neighbour", "absolutely_minimal", "causally_arc_connected", "causally_plain", "push_up", "locally_push_up", "causally_open_future", "locally_causally_open_future", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend"]
+to = "strongly_tarentin_future"
+witness = "Causal.notchedCausality_separates_hasChronalNeighbour"
+status = "checked"
+
+# Its time reversal. Causal.notchedCausality_dual_separates_hasChronalNeighbour conjoins every other
+# id of `from` with ChronalFutureNeighbours and ¬ Tarentin; ChronalFutureNeighbours gives the node
+# (Causal.Causality.ChronalFutureNeighbours.mem_Zplus). It settles it → tarentin: Z⁺ = M alone does not
+# give tarentin, the dual key's introduction needs both sides. With the entry above, the node is
+# one-sided in a model-free pair C, C.dual.
+# Reading: either (absolutely minimal on every open set, a conjunct).
+[[fails]]
+from = ["strongly_tarentin_future", "has_chronal_neighbour", "absolutely_minimal", "causally_arc_connected", "causally_plain", "push_up", "locally_push_up", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend"]
+to = "tarentin"
+witness = "Causal.notchedCausality_dual_separates_hasChronalNeighbour"
+status = "checked"
+
+# E₀, the BTZ model (a model witness, layer 3). Causal.E0.separates_chronalNeighbours
+# (Causal/Model/E0ChronalNeighbour.lean) : T2Space ∧ SecondCountableTopology ∧ ConnectedSpace of E0 ∧
+# every other id of `from` ∧ ChronalFutureNeighbours ∧ ¬ NonemptyChronalCones ∧ ¬ ChronalPastNeighbours ∧
+# ¬ ChronalNeighbours, for Causal.E0.causality (no instance argument); ChronalFutureNeighbours gives the
+# node, which Causal.E0.mem_Zplus states directly. It gives it → chronal_neighbours with tarentin
+# (the entry above gives the pair too, through chronal_neighbours ⇒ tarentin): the node with tarentin,
+# push-up, plainness, strong causality and global hyperbolicity does not give chronal
+# neighbours, which is why the CBG over E_{≥0} asks the node and not chronal_neighbours.
+# Reading: either (causally arc-connected).
+[[fails]]
+from = ["strongly_tarentin_future", "has_chronal_neighbour", "tarentin", "absolutely_minimal", "causally_arc_connected", "is_causal", "push_up", "causally_plain", "globally_hyperbolic", "strongly_causal", "strongly_causal_open", "curves_extend"]
+to = "chronal_neighbours"
+witness = "Causal.E0.separates_chronalNeighbours"
+status = "checked"
+
 # ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of
 # ETT's spacetimes, each with a `space` key listing what its Lean witness states of the space. Since
 # T-tool-ladder-space (599b0b0) refuted() and `matrix` count a [[fails]] only when its space, closed
@@ -6174,6 +6343,63 @@ statement = "the node is invariant under time reversal: C.dual has a chronal nei
 witness = "Causal.Causality.dual_hasChronalNeighbourEverywhere"
 status = "checked"
 
+# ---- consequences at strongly_tarentin_future (T-lad-strongly-tarentin-node, 2026-12-23), read from
+# the sources with no build. The first three are the future half of the CBG's K-calculus
+# (Causal/CBG/SingularPast.lean, ETT layer), prop:K_densite_sing, prop:K_monotone and J⁺(p) ≠ {p};
+# their past halves take the four edge hypotheses at S (the comment of that table). Tarentin from the
+# node and two of them is in the block of the redundancies, below. Pointwise forms, with no entry:
+# K⁺(p) = I⁺(p) at p ∈ Z⁺ (Causal.Causality.PushUp.Kplus_eq_Iplus, push-up;
+# Causal.Causality.Kplus_eq_Iplus_of_mem_Zplus, causally_plain), which the node gives at every p, and
+# x ↦ I⁺(x) injective on Z⁺ (Causal.Causality.Iplus_injOn_Zplus, at strongly_causal above), on all of
+# M under the node.
+#
+# (hZ : C.StronglyTarentinFuture) (hP : C.PushUp) (x : M) : C.Jplus ⊤ {x} ⊆ closure (C.Kplus ⊤ {x}).
+[[consequence]]
+at = ["strongly_tarentin_future", "push_up"]
+statement = "prop:K_densite_sing, future half: J⁺(x) is in the closure of K⁺(x), for every x"
+witness = "Causal.Causality.StronglyTarentinFuture.Jplus_subset_closure_Kplus"
+standing = ["first_countable"]
+status = "checked"
+
+# (hZ : C.StronglyTarentinFuture) (hP : C.PushUp) (hqp : C.le ⊤ q p) : C.Kplus ⊤ {p} ⊆ C.Kplus ⊤ {q}.
+# Causality is not asked, unlike the past half.
+[[consequence]]
+at = ["strongly_tarentin_future", "push_up"]
+statement = "prop:K_monotone, future half: q ≤ p gives K⁺(p) ⊆ K⁺(q)"
+witness = "Causal.Causality.StronglyTarentinFuture.Kplus_subset_of_le"
+standing = ["first_countable"]
+status = "checked"
+
+# [T1Space M] [ConnectedSpace M] [Nontrivial M] (hZ : C.StronglyTarentinFuture) (p : M) :
+# C.Jplus ⊤ {p} ≠ {p}, i.e. Causal.Causality.NoFutureEndpoint.
+[[consequence]]
+at = "strongly_tarentin_future"
+statement = "no future endpoint: J⁺(p) ≠ {p} for every p"
+witness = "Causal.Causality.StronglyTarentinFuture.Jplus_ne_singleton"
+under = "M has two points at least"
+standing = ["T1", "connected"]
+status = "checked"
+
+# (hP : C.PushUp) (hZ : ∀ p, p ∈ C.Zplus) (hW : IsOpen W) : IsOpen (C.Jminus ⊤ W)
+# (Causal/Remarks/SingularRowsDiamond.lean; hZ is the node unfolded). The past side of causal
+# openness, at U = M only: chronology is taken in M. The node is on the future side and opens J⁻, as
+# push_up with chronal past neighbours gives causally_open_future.
+[[consequence]]
+at = ["push_up", "strongly_tarentin_future"]
+statement = "J⁻(W) is open for every open W"
+witness = "Causal.Causality.isOpen_Jminus_of_pushUp"
+under = "W open in M"
+status = "checked"
+
+# [T1Space M] (h : C.AbsolutelyMinimal) : C.ChronalNeighbours ↔ C.Zplus = univ ∧ C.Zminus = univ
+# (Causal/ChronalNeighbourBridge.lean). Without absolute minimality the global line refutes ⇐.
+[[consequence]]
+at = "absolutely_minimal"
+statement = "chronal_neighbours holds iff strongly_tarentin_future holds for C and for C.dual (Z⁺(M) = M and Z⁻(M) = M)"
+witness = "Causal.Causality.AbsolutelyMinimal.chronalNeighbours_iff_Z"
+standing = ["T1"]
+status = "checked"
+
 # ---- consequences at future_one_connected (T-lad-future-one-connected-node, 2026-11-27). Read from
 # the sources, with no build: Causal/TimelikeHomotopy.lean (T-abs-timelike-homotopy, 9448424) and
 # Causal/DiamondConfinement.lean (T-abs-diamond-confinement, db0e8e7f), both ETT layer, no model; each
@@ -6461,9 +6687,9 @@ status = "checked"
 # ---- consequences at geometry properties: theorems over a Causal.CBG.Geometry 𝔊 (header).
 # Since T-abs-hoist-cbg-geometry (DEC-197, DEC-311, DEC-190) the module and all of CBG are ETT-layer.
 # A2 asks the facts the proofs consume, not SingularFlatAxioms: the nodes causally_arc_connected,
-# tarentin and push_up, and five facts named in Causal.CBG.SingularPast: Z⁺(M) = M
-# (Causal.Causality.StronglyTarentinFuture, in words until T-lad-strongly-tarentin-node) and four at the
-# singular set, edge hypotheses since T-lad-singular-past-hypotheses (2026-12-23). A Geometry has all
+# tarentin and push_up, and five facts named in Causal.CBG.SingularPast: the node
+# strongly_tarentin_future (since T-lad-strongly-tarentin-node, 2026-12-23) and four at the singular
+# set, edge hypotheses since T-lad-singular-past-hypotheses (2026-12-23). A Geometry has all
 # its fields; `edge_hypotheses` and `under` name the A2 facts the witness's proof consumes, as `at`
 # names the geometry field (read from the sources, through the lemmas it calls: Causal.CBG.Geometry.K_dense,
 # Causal.CBG.Geometry.K_monotone, Causal.CBG.kSide_future, Causal.CBG.kSide_past). The
@@ -6485,7 +6711,7 @@ at = "rigid"
 edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "CBG: a globally hyperbolic admissible M₀ (Hausdorff, connected, second countable) with a Cauchy surface has a universal Cauchy development"
 witness = "Causal.CBG.cbg"
-under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts (absolutely minimal on every open; on globally hyperbolic admissible spacetimes causally_arc_connected, tarentin, push_up, time_function, Z⁺(M) = M (Causal.Causality.StronglyTarentinFuture) and, as edge hypotheses taken at S = sing₀(M) (𝔊.sing s 0), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; compact J⁺(Σ) ∩ J⁻(p); second countability from a Cauchy surface)"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts (absolutely minimal on every open; on globally hyperbolic admissible spacetimes causally_arc_connected, tarentin, push_up, time_function, strongly_tarentin_future and, as edge hypotheses taken at S = sing₀(M) (𝔊.sing s 0), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; compact J⁺(Σ) ∩ J⁻(p); second countability from a Cauchy surface)"
 status = "checked"
 
 # Level B ⇒ Level A (Causal/CBG/FromModel.lean): every field but A3, A4 is derived from the local
@@ -6526,7 +6752,7 @@ at = "cauchy_slice"
 edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "Sbierski Thm 3.6: if U has a corresponding boundary point, U enlarges to an open U' > U with a morphism ψ' extending ψ, globally hyperbolic, with Σ as Cauchy surface"
 witness = "Causal.CBG.CGHDData.exists_extension"
-under = "a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3; of A2, on the globally hyperbolic M and N: causally_arc_connected, tarentin, push_up, compact J^±(Σ) ∩ J^∓(p), every point in Z⁺ (Causal.Causality.StronglyTarentinFuture) and, as edge hypotheses taken at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
+under = "a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3; of A2, on the globally hyperbolic M and N: causally_arc_connected, tarentin, push_up, compact J^±(Σ) ∩ J^∓(p), strongly_tarentin_future and, as edge hypotheses taken at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
 status = "checked"
 
 # ---- consequences at pair properties: theorems about C nested in C' (header). The transfers of a
@@ -7054,15 +7280,15 @@ status = "checked"
 # 2026-12-23). Causal/CBG/SingularPast.lean, ETT layer, {M} [TopologicalSpace M] {C : Causality M}
 # {S : Set M}, any set S; read with no build.
 # Tarentin from the density of K⁻: [FirstCountableTopology M] (hZp : C.StronglyTarentinFuture)
-# (hZ : C.StronglyTarentinPastOff S) (hD : C.KPastDenseOn S) : C.Tarentin. No hypothesis is a node
-# (Z⁺ = M is T-lad-strongly-tarentin-node's; `at` takes it then), so there is no `at`, and the
-# standing word is a class on M, the space the edge hypotheses read. Neither causality nor push-up is
-# asked. At S = ∅ it says that Z⁺ = Z⁻ = M gives tarentin.
+# (hZ : C.StronglyTarentinPastOff S) (hD : C.KPastDenseOn S) : C.Tarentin. `at` is hZp, the one
+# hypothesis that is a node (since T-lad-strongly-tarentin-node, 2026-12-23; no `at` before). Neither
+# causality nor push-up is asked. At S = ∅ it says that Z⁺ = Z⁻ = M gives tarentin.
 [[consequence]]
+at = "strongly_tarentin_future"
 edge_hypotheses = ["strongly_tarentin_past_off", "k_past_dense_on"]
 statement = "tarentin holds when every point is strongly tarentin in the future, the points off S are strongly tarentin in the past and K⁻ is dense at the points of S"
 witness = "Causal.Causality.tarentin_of_KPastDenseOn"
-under = "M first countable; every point strongly tarentin in the future, Z⁺(M) = M (hZp: Causal.Causality.StronglyTarentinFuture); strongly_tarentin_past_off (hZ) and k_past_dense_on (hD), hypotheses at one and the same set S, any set; the conclusion is the node tarentin"
+under = "M first countable; strongly_tarentin_past_off (hZ) and k_past_dense_on (hD), hypotheses at one and the same set S, any set; the conclusion is the node tarentin"
 standing = ["first_countable"]
 status = "checked"
 

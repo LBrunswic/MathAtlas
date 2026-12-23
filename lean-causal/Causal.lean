@@ -146,6 +146,7 @@ import Causal.MaximalAEAtlasIso
 import Causal.SingularGeroch
 import Causal.CBG.CausalConvex
 import Causal.CBG.SingularPast
+import Causal.StronglyTarentin
 import Causal.CBG.Geometry
 import Causal.CBG.LocalModel
 import Causal.CBG.ETTSection4
@@ -157,6 +158,7 @@ import Causal.CBG.Pgcd
 import Causal.CBG.NoCorresponding
 import Causal.CBG.Ppcm
 import Causal.CBG.Maximal
+import Causal.CBG.InitialData
 import Causal.CBG.FromModel
 import Causal.Flat.CBGSlice
 import Causal.Flat.CBGGerm
@@ -371,6 +373,20 @@ import Causal.ErsEtaleMghdWitnesses
 import Causal.FlrwTypeClosedAmbient
 import Causal.ExtensibleAlongCurve
 import Causal.MeetsCauchyAntisymmetrySharp
+import Causal.LocalOfOpens
+import Causal.NoGluing.Basic
+import Causal.NoGluing.Curves
+import Causal.NoGluing.DeuxPushup
+import Causal.NoGluing.GateLine
+import Causal.NoGluing.GlobalLine
+import Causal.NoGluing.JumpLine
+import Causal.NoGluing.Measures
+import Causal.NoGluing.Morphisms
+import Causal.NoGluing.OrderLine
+import Causal.NoGluing.PointedLine
+import Causal.NoGluing.Restriction
+import Causal.NoGluing.TimelikeLineTop
+import Causal.NoGluing.TransparentLine
 
 /-!
 # Causal — topological spacetimes

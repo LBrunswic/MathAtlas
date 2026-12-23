@@ -16,6 +16,7 @@ import Causal.Properties
 import Causal.PushUpOfMinimalLocal
 import Causal.StrongCausality
 import Causal.StrongCausalityHull
+import Causal.StronglyTarentin
 
 /-!
 # The rules of `causal_ladder`, generated from the causality ladder
@@ -70,6 +71,10 @@ attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.Pu
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.ChronalNeighbours.tarentin
 -- chronal_neighbours ⇒ has_chronal_neighbour
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.ChronalNeighbours.hasChronalNeighbourEverywhere
+-- chronal_neighbours ⇒ strongly_tarentin_future
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.ChronalNeighbours.stronglyTarentinFuture
+-- strongly_tarentin_future ⇒ has_chronal_neighbour
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.StronglyTarentinFuture.hasChronalNeighbourEverywhere
 -- absolutely_minimal ∧ locally_causally_open_future ⇒ causally_open_future
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.AbsolutelyMinimal.causallyOpenFuture_of_locallyCausallyOpenFuture
 -- absolutely_minimal ∧ locally_causally_open ⇒ causally_open
