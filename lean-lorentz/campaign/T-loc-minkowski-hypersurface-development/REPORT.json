@@ -1,0 +1,126 @@
+{
+  "target": "T-loc-minkowski-hypersurface-development",
+  "package": "lean-lorentz",
+  "date": "2026-12-23",
+  "files": [
+    "scaffold/LorentzScaffold/HypersurfaceDevelopment.lean",
+    "scaffold/LorentzScaffold/HypersurfaceDevelopment/Local.lean",
+    "scaffold/LorentzScaffold/HypersurfaceDevelopment/Theorems.lean",
+    "scaffold/LorentzScaffold/HypersurfaceDevelopment/Examples.lean",
+    "campaign/T-loc-minkowski-hypersurface-development/probe.lean",
+    "campaign/T-loc-minkowski-hypersurface-development/probe.out"
+  ],
+  "builds": true,
+  "build_command": "flock /tmp/lean-lorentz.build.lock lake build LorentzScaffold.HypersurfaceDevelopment (no warning)",
+  "sorry_count": 0,
+  "verdict": "The target's statement is true and proved in full, in a stronger form: S the image of a C1 immersion, possibly disconnected or empty, not assumed spacelike, closed or embedded; F of any finite dimension, 0 and 1 included.",
+  "labels": [],
+  "statements": [
+    {
+      "decl": "Lorentz.exists_isDevelopmentIn_of_immersion",
+      "what": "S = range iota, iota C1 with injective differential from a manifold without boundary, dim K + 1 = dim (R x F), S acausal for m, S in U open: there is W with Minkowski.IsDevelopmentIn S U W, i.e. S <= W <= U, W globally hyperbolic, S a Cauchy surface of W for ETT's inextensible causal curves and for the inextendible timelike curves, piecewise C^n, for every n != 0"
+    },
+    {
+      "decl": "Lorentz.exists_isDevelopmentIn_of_isAcausal",
+      "what": "the general lemma: S any acausal set whose projection to F is open; no smoothness"
+    },
+    {
+      "decl": "Lorentz.exists_isDevelopmentIn_iff",
+      "what": "for S acausal, equivalent: a development in every open U containing S; S is a Cauchy surface, for the timelike curves of some class, of some open W containing S; the projection of S to F is open"
+    },
+    {
+      "decl": "Lorentz.isOpen_snd_range_of_immersion",
+      "what": "the projection of an acausal C1 immersed hypersurface is open"
+    },
+    {
+      "decl": "Lorentz.graphBox_isCauchySurfaceOn",
+      "what": "the local step"
+    },
+    {
+      "decl": "Lorentz.Metric.IsSpacelikeHypersurface.exists_isDevelopmentIn",
+      "what": "the spacelike case"
+    },
+    {
+      "decl": "Lorentz.Quasilinear.WaveData.hDm_of_isAcausal, hDm_printed_of_isAcausal",
+      "what": "the hypothesis hDm of WaveData.ers_theorem_4_79, _4_80 and of the _printed forms; probe.lean elaborates the four theorems with it filled in"
+    },
+    {
+      "decl": "Lorentz.minkowskiTime_not_isFutureEnd_of_inextensible, minkowskiTime_not_isPastEnd_of_inextensible",
+      "what": "an ETT-inextensible causal curve of an open W of Minkowski space has no end point in W"
+    }
+  ],
+  "hypotheses": [
+    {
+      "paper": "S smooth, embedded",
+      "here": "weakened",
+      "note": "C1 immersion; embeddedness not used"
+    },
+    {
+      "paper": "S connected",
+      "here": "weakened",
+      "note": "not used"
+    },
+    {
+      "paper": "S acausal for m",
+      "here": "carried",
+      "note": ""
+    },
+    {
+      "paper": "S spacelike for m",
+      "here": "not asked",
+      "note": "null tangent vectors allowed; S contains no null segment, being acausal, so the points with one cannot fill a curve tangent to them"
+    },
+    {
+      "paper": "S closed in R x F, or in U",
+      "here": "not asked",
+      "note": ""
+    },
+    {
+      "paper": "S without edge",
+      "here": "automatic",
+      "note": "from the manifold without boundary; for a bare set it is the openness of the projection, necessary and sufficient"
+    },
+    {
+      "paper": "dim F",
+      "here": "finite",
+      "note": "infinite dimension not treated"
+    }
+  ],
+  "cases": {
+    "not closed": "true; the instances cap and nullTangent",
+    "edge": "a hypersurface without boundary contains no edge point; for a set that does, false: segment_not_isDevelopmentIn, {0} x [0,1]",
+    "null tangent directions": "true; nullTangent, t = x - x^3/3, |x| < 1. d/dt is never tangent (mfderiv_ne_vertical_of_isAcausal), and only that is used",
+    "dim F = 0 or 1": "true; the proof is uniform. In dimension 0 the sphere is empty and the box is an interval; an example in probe.lean"
+  },
+  "proof": "Differs from the plan of the roadmap. W_p is explicit: |t - f(a)| < r, |x - a| < r, |t - f(y)| < |x - y| for all y on the sphere |y - a| = r. An inextensible curve above the graph has a past end point e; e satisfies the three conditions, so it is in W_p, a contradiction. No compactness of J^-(z) above the graph, no extension of f. W is the union of all open D <= U with a Cauchy surface contained in S (Causal.Causality.isCauchySurfaceOn_sSup_of_isAcausalOn); global hyperbolicity by causallyConvexIn_of_isAcausalOn_of_secondCountable and GloballyHyperbolicOn.of_causallyConvexIn.",
+  "ladder": {
+    "property": "globally_hyperbolic",
+    "decl": "Lorentz.Minkowski.IsDevelopmentIn.globallyHyperbolic",
+    "note": "Causal.Causality.GloballyHyperbolic for the spacetime (W, m restricted)"
+  },
+  "instances": [
+    "cap: t = |x|^2/2, |x| < 1, every finite-dimensional F: cap_isDevelopmentIn (every open U containing it), cap_isDevelopmentIn_thin (U = {|t - |x|^2/2| < eps}), cap_isBounded, cap_not_isClosed (F nontrivial), cap_not_affine (F nontrivial), cap_isSpacelikeHypersurface",
+    "nullTangent in the plane: nullTangent_isAcausal, nullTangent_isDevelopmentIn, nullTangent_mfderiv, nullTangent_not_isSpacelikeHypersurface",
+    "negative: segment_not_isDevelopmentIn"
+  ],
+  "axioms": "probe.out: 23 declarations, each [propext, Classical.choice, Quot.sound]",
+  "not_proved": [
+    "W is the domain of dependence of S in U, or its interior: not stated",
+    "W connected for S connected: not stated here",
+    "a version in a general globally hyperbolic spacetime: the proof uses the light cones of R x F, so it does not come at no cost",
+    "uniqueness or maximality of W"
+  ],
+  "consumers": [
+    "T-loc-quasilinear-mughd: hDm is discharged; hex is a hypothesis there. hlocal, hstay, hstep are already gone in the strict WaveData.ers_theorem_4_79_smooth and _4_80_smooth. What is left there is hG, which the paper's GHDs do not need (AUDIT-1.json, plan_review)",
+    "the m-GHD W inside a GHD U: that W is a Cauchy development for g(u, du) is not in these files; Quasilinear.ers_theorem_4_79 derives it from its other hypotheses"
+  ],
+  "findings": [
+    "ghd_02_19.tex:1061: the citation of O'Neill 14.38 and 14.43 can be avoided. S is spacelike for g(f0, alpha0) and only acausal for m, so it can have m-null tangent vectors (nullTangent is such an acausal curve); a reference that asks S to be spacelike would not apply directly. O'Neill's text was not consulted."
+  ],
+  "questions": [],
+  "kb_proposals": [
+    "In Minkowski space an acausal set S has a globally hyperbolic neighbourhood with Cauchy surface S inside every open U containing it iff its projection to F is open (Lorentz.exists_isDevelopmentIn_iff); every acausal C1 immersed hypersurface qualifies, null tangents included.",
+    "For a local domain of dependence, impose « not causally related to S over the sphere » instead of compactness of the past above S: the end point of a curve that misses S inherits the condition."
+  ],
+  "notes": "No label marked. Local.lean imports Lorentz.QuasilinearEquation.Theorems for causallyConvexIn_of_isAcausalOn_of_secondCountable and WaveData. At graduation the imports LorentzScaffold.HypersurfaceDevelopment.* become Lorentz.*. minkowskiTime_not_isFutureEnd_of_inextensible overlaps the strict TimeOrientation.not_isFutureEnd_of_inextensible, IsPastEnd.norm_le the strict exists_isPastEnd_le_of_bddBelow; disclosed in Local.lean. The unrelated changes of lean-causal/ shown by git status are not of this run."
+}

@@ -12,7 +12,7 @@ Theorem 4.64, Remark 4.67 and Corollaries 4.68, 4.69, 4.71 are in `Lorentz.Quasi
 `g` and `F` are smooth. The theorems `…_of_prop_4_63` of `Lorentz.Quasilinear.WaveData`, their hypothesis `hlocal` given by `ers_prop_4_63_printed`:
 
 * `ers_theorem_4_64_component_smooth`: the maximal common GHD is the component of `U₁ ∩ U₂` that contains `S` (`:850`); no cited hypothesis is left.
-* `ers_theorem_4_79_smooth`, `ers_theorem_4_80_smooth`: left `hex`, `hDm`, `hG`.
+* `ers_theorem_4_79_smooth`, `ers_theorem_4_80_smooth`: left `hex`, `hDm`, `hG`; `hDm` is proved in `Lorentz.HypersurfaceDevelopment`.
 * `ers_theorem_4_75_eqOn_of_data`: the agreement of local developments of the same data; `localUniq` proved, left `hmeet` and `hσ`.
 * `eqOn_of_solves`: a solution on the domain of a connected development, with the same data, is that development. Nothing is asked of its metric.
 * `exists_localDevelopment_forall`: **the paper's `DS_p`: one neighbourhood, globally hyperbolic with Cauchy surface `S_p`, on which every solution

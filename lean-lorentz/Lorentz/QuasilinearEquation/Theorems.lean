@@ -33,7 +33,7 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 | `S` connected, m-acausal | ✓ carried |
 | a GHD (`:814`), an m-GHD (`:974`), a UGHD (`:1053`) | ✓ `IsGHD` (`Data`), `IsMGHD`, `IsUGHD` |
 | Theorem 4.75: a GHD exists | ⚠ named: `hex` |
-| O'Neill 14.38, 14.43: the domain of dependence of `S` in `U` for Minkowski (`:1061`) | ⚠ named: `hDm` |
+| O'Neill 14.38, 14.43: the domain of dependence of `S` in `U` for Minkowski (`:1061`) | ⚠ named: `hDm`; proved in `Lorentz.HypersurfaceDevelopment` (`WaveData.hDm_of_isAcausal`, `hDm_printed_of_isAcausal`) |
 | an open set with a Cauchy surface is globally hyperbolic (`:1042`, implicit) | ⚠ named: `hG`. In `_printed` it is asked of all developments, in the other form of m-developments |
 | Prop. 4.63; Theorem 4.64, Steps 2–5 | ⚠ named: `hlocal`, `hstay`, `hstep`, for each pair (m-GHD, GHD) |
 

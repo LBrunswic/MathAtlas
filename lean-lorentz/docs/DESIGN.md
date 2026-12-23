@@ -155,6 +155,9 @@ developments (`Lorentz/GluedRestart.lean`). To enlarge a development inside a la
 `WaveData.IsGHD.sup`, which asks nothing of the time orientations. (4.83) with its chart is `PrintedBoundaryAt`; proofs use its topological content,
 `Causal.Causality.OneSidedAt`.
 
+In Minkowski space, a development of an acausal `S` inside a given open `U` is `Minkowski.IsDevelopmentIn S U W` (`Lorentz/HypersurfaceDevelopment/`), with both notions
+of Cauchy surface. No domain of dependence is defined: `W` is the union of all the open subsets of `U` that have a Cauchy surface contained in `S`; small boxes show that it contains `S`, and it is globally hyperbolic because `S` is acausal in the whole space.
+
 The Born–Infeld scalar of ERS § 3 (`Lorentz/BornInfeld/`) is this equation for `g = biForm c`, `F = 0`, on `ℝ × ℝ`, in the coordinates `(x⁰, x¹)`. `c` is a parameter,
 `c ≠ 0`, with `m = -c (dx⁰)² + c (dx¹)²` as in the paper: for `c < 0` the time of `m` is `x¹`, and `m` is not the package's `minkowskiForm`. The null coordinates
 `(ξ, η)` and `(ρ, σ)` are pairs of `ℝ × ℝ`; `inMink` reads a set of the `(ξ, η)` plane in `(x⁰, x¹)`. Nothing is cited.
