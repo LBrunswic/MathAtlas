@@ -6,9 +6,9 @@ import Causal.CBG.FamilyGluing
 # Gluing inventory (DEC-167), ETT layer: the gluing of two spacetimes glues
 
 No paper label is certified by this file. **A local copy of a generic construction** of the
-sibling target `T-abs-gluing-generic` ("the family gluing and pushout"), proved here because the
-inventory needs it for one concrete object, the branching line (`Causal.CBG.Geometry`,
-`branchingCausality`, model layer): the master merges duplicates at graduation.
+sibling target `T-abs-gluing-generic` ("the family gluing and pushout"), proved here for one
+object of the inventory, the branching line, which now cites `CBG.branchingPrecausality_glues`. The
+compatibility is not needed: see `Gluing.precausality_glues` (`Causal.PushoutCausal`).
 
 * `hereditary_of_reads`: on an open `N ⊆ e(X)`, `e` continuous, a causality reading on the open
   subsets of `N` the relations of `D` pulled back along `e` glues hereditarily on `N` when `D`

@@ -365,3 +365,5 @@ rediscover. One fact per entry.
 | [0357](entries/0357-cauchy-surface-of-a-convex-open-set.md) | pattern | A Cauchy surface of B is one of any open set causally convex in B that contains it |
 | [0358](entries/0358-the-restart-gives-the-germ-extension.md) | fact | CBG asks the restart; the germ extension A3 is a theorem, not usable to prove a model's restart |
 | [0359](entries/0359-weakening-a-structure-without-breaking-instances.md) | pattern | To weaken a structure's fields, keep the old ones in a structure extending it, the new ones as defaults |
+| [0360](entries/0360-generated-glues-without-compatibility.md) | fact | A generated precausality glues when its pieces do, with no compatibility |
+| [0361](entries/0361-bool-families-of-causalities.md) | pitfall | A Bool-indexed family of causalities written with `cond` has no rfl bridge to its precausalities |

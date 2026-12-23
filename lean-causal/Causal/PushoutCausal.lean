@@ -21,6 +21,11 @@ library. This file gives the topological-spacetime counterpart:
 * a causality on the gluing restricting to `C₁` and `C₂` exists **iff** they agree along `W`
   (`exists_isGluingCausality_iff`): the compatibility is the weakest hypothesis.
 
+**Gluing** (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1). The three constructors have the
+precausalities `Precausality.pushLocal`, `Gluing.prePieces` and `Gluing.precausality`, which glue when
+the pieces do, compatible or not (`Precausality.pushLocal_glues`, `Gluing.prePieces_glues`,
+`Gluing.precausality_glues`).
+
 ## Hypothesis checklist
 
 | paper hypothesis | here |
@@ -32,7 +37,7 @@ library. This file gives the topological-spacetime counterpart:
 ## SCOPE (disclosed)
 
 * "Strong morphism" and "local isomorphism" are those of `Causal.Morphism`, under its
-  readings (SCOPE (a), (c) there) awaiting the author. This is why the file stays in the scaffold.
+  readings (SCOPE (a), (c) there), ruled by DEC-12.
 * The generated causality is one choice among the causalities restricting to `C₁` and `C₂`; it is
   the minimal one (`lem:union_causalite`). Uniqueness is not stated here.
 
@@ -41,7 +46,7 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 
 namespace Causal
 
-open Set Topology Filter Function TopologicalSpace
+open Set Topology Filter Function TopologicalSpace Relation
 
 universe u v w
 
@@ -53,38 +58,85 @@ section Transport
 
 variable [TopologicalSpace X] {Z : Type*} [TopologicalSpace Z] {e : X → Z}
 
+/-- A precausality on `X`, transported along the open embedding `e` to a precausality on the open
+subset `e(X)` of `Z`. -/
+def Precausality.pushLocal (P : Precausality X) (he : IsOpenEmbedding e) :
+    LocalPrecausality (⟨range e, he.isOpen_range⟩ : Opens Z) where
+  le U a b := ∃ x y, e x = a ∧ e y = b ∧ P.le (preimageOpens he.continuous U) x y
+  lt U a b := ∃ x y, e x = a ∧ e y = b ∧ P.lt (preimageOpens he.continuous U) x y
+  le_mem_left := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact P.le_mem_left h
+  le_mem_right := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact P.le_mem_right h
+  lt_mem_left := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact P.lt_mem_left h
+  lt_mem_right := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact P.lt_mem_right h
+  le_refl := by
+    intro U a hU ha
+    obtain ⟨x, rfl⟩ : a ∈ range e := hU ha
+    exact ⟨x, x, rfl, rfl, P.le_refl ha⟩
+  le_trans := by
+    rintro U a b c - ⟨x, y, rfl, rfl, h₁⟩ ⟨y', z, hy, rfl, h₂⟩
+    obtain rfl := he.injective hy
+    exact ⟨x, z, rfl, rfl, P.le_trans h₁ h₂⟩
+  lt_trans := by
+    rintro U a b c - ⟨x, y, rfl, rfl, h₁⟩ ⟨y', z, hy, rfl, h₂⟩
+    obtain rfl := he.injective hy
+    exact ⟨x, z, rfl, rfl, P.lt_trans h₁ h₂⟩
+  le_mono := by
+    rintro U V - hVU a b ⟨x, y, rfl, rfl, h⟩
+    exact ⟨x, y, rfl, rfl, P.le_mono (fun z hz => hVU hz) h⟩
+  lt_mono := by
+    rintro U V - hVU a b ⟨x, y, rfl, rfl, h⟩
+    exact ⟨x, y, rfl, rfl, P.lt_mono (fun z hz => hVU hz) h⟩
+
+/-- **Transport along an open embedding, hereditary form**: extended to `Z`, the transport of a
+precausality absolutely minimal on every open set is absolutely minimal on every open set. -/
+theorem Precausality.pushLocal_extend_absolutelyMinimalOn_all (P : Precausality X)
+    (he : IsOpenEmbedding e) (h : ∀ W : Opens X, P.AbsolutelyMinimalOn W) (W : Opens Z) :
+    (P.pushLocal he).extend.AbsolutelyMinimalOn W := by
+  intro S hS V hV a b
+  let S' : Set (Opens X) := (fun O => preimageOpens he.continuous O) '' S
+  have hS' : ∀ x ∈ preimageOpens he.continuous W, ∃ O ∈ S', x ∈ O := by
+    intro x hx
+    obtain ⟨O, hO, hxO⟩ := hS (e x) hx
+    exact ⟨_, ⟨O, hO, rfl⟩, hxO⟩
+  have hVW : preimageOpens he.continuous (V ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) ≤
+      preimageOpens he.continuous W := fun z hz => hV hz.1
+  have hinf : ∀ O : Opens Z,
+      preimageOpens he.continuous (V ⊓ O ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) =
+        preimageOpens he.continuous (V ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) ⊓
+          preimageOpens he.continuous O := fun O =>
+    (congrArg (preimageOpens he.continuous) (inf_right_comm V O _)).trans rfl
+  refine ⟨fun hab => ?_, fun hab => ?_⟩
+  · rcases hab with ⟨rfl, ha⟩ | ⟨x, y, rfl, rfl, hxy⟩
+    · obtain ⟨O, hO, haO⟩ := hS a (hV ha)
+      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, ha, haO⟩⟩
+    · refine TransGen.lift e (fun c d hcd => ?_) ((h _ S' hS' _ hVW x y).1 hxy)
+      obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
+      refine ⟨O, hO, Or.inr ⟨c, d, rfl, rfl, ?_⟩⟩
+      rw [← hinf] at hcd
+      exact hcd
+  · obtain ⟨x, y, rfl, rfl, hxy⟩ := hab
+    refine TransGen.lift e (fun c d hcd => ?_) ((h _ S' hS' _ hVW x y).2 hxy)
+    obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
+    refine ⟨O, hO, ⟨c, d, rfl, rfl, ?_⟩⟩
+    rw [← hinf] at hcd
+    exact hcd
+
+/-- **The transport of a precausality that glues along an open embedding glues**: the gluing of
+`Causality.pushLocal`. -/
+theorem Precausality.pushLocal_glues {P : Precausality X} (h : P.Glues) (he : IsOpenEmbedding e) :
+    (P.pushLocal he).Glues :=
+  fun W _ => P.pushLocal_extend_absolutelyMinimalOn_all he h W
+
 /-- A causality on `X`, transported along the open embedding `e` to a causality on the open
 subset `e(X)` of `Z`. -/
 def Causality.pushLocal (C : Causality X) (he : IsOpenEmbedding e) :
     LocalCausality (⟨range e, he.isOpen_range⟩ : Opens Z) where
-  le U a b := ∃ x y, e x = a ∧ e y = b ∧ C.le (preimageOpens he.continuous U) x y
-  lt U a b := ∃ x y, e x = a ∧ e y = b ∧ C.lt (preimageOpens he.continuous U) x y
-  le_mem_left := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact C.le_mem_left h
-  le_mem_right := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact C.le_mem_right h
-  lt_mem_left := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact C.lt_mem_left h
-  lt_mem_right := by rintro U a b - ⟨x, y, rfl, rfl, h⟩; exact C.lt_mem_right h
-  le_refl := by
-    intro U a hU ha
-    obtain ⟨x, rfl⟩ : a ∈ range e := hU ha
-    exact ⟨x, x, rfl, rfl, C.le_refl ha⟩
-  le_trans := by
-    rintro U a b c - ⟨x, y, rfl, rfl, h₁⟩ ⟨y', z, hy, rfl, h₂⟩
-    obtain rfl := he.injective hy
-    exact ⟨x, z, rfl, rfl, C.le_trans h₁ h₂⟩
-  lt_trans := by
-    rintro U a b c - ⟨x, y, rfl, rfl, h₁⟩ ⟨y', z, hy, rfl, h₂⟩
-    obtain rfl := he.injective hy
-    exact ⟨x, z, rfl, rfl, C.lt_trans h₁ h₂⟩
-  le_mono := by
-    rintro U V - hVU a b ⟨x, y, rfl, rfl, h⟩
-    exact ⟨x, y, rfl, rfl, C.le_mono (fun z hz => hVU hz) h⟩
-  lt_mono := by
-    rintro U V - hVU a b ⟨x, y, rfl, rfl, h⟩
-    exact ⟨x, y, rfl, rfl, C.lt_mono (fun z hz => hVU hz) h⟩
+  toLocalPrecausality := C.toPrecausality.pushLocal he
   le_of_lt := by
     rintro U a b - ⟨x, y, rfl, rfl, h⟩
     exact ⟨x, y, rfl, rfl, C.le_of_lt h⟩
   isOpen_lt_right U a _ := by
+    change IsOpen {b | ∃ x y, e x = a ∧ e y = b ∧ C.lt (preimageOpens he.continuous U) x y}
     by_cases ha : a ∈ range e
     · obtain ⟨x, rfl⟩ := ha
       have : {b | ∃ x' y, e x' = e x ∧ e y = b ∧ C.lt (preimageOpens he.continuous U) x' y} =
@@ -104,6 +156,7 @@ def Causality.pushLocal (C : Causality X) (he : IsOpenEmbedding e) :
       rintro ⟨x, y, rfl, -, -⟩
       exact ha ⟨x, rfl⟩
   isOpen_lt_left U a _ := by
+    change IsOpen {b | ∃ x y, e x = b ∧ e y = a ∧ C.lt (preimageOpens he.continuous U) x y}
     by_cases ha : a ∈ range e
     · obtain ⟨x, rfl⟩ := ha
       have : {b | ∃ y x', e y = b ∧ e x' = e x ∧ C.lt (preimageOpens he.continuous U) y x'} =
@@ -122,6 +175,9 @@ def Causality.pushLocal (C : Causality X) (he : IsOpenEmbedding e) :
       simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
       rintro ⟨y, x, -, rfl, -⟩
       exact ha ⟨x, rfl⟩
+
+theorem Causality.pushLocal_toLocalPrecausality (C : Causality X) (he : IsOpenEmbedding e) :
+    (C.pushLocal he).toLocalPrecausality = C.toPrecausality.pushLocal he := rfl
 
 theorem Causality.pushLocal_le_iff (C : Causality X) (he : IsOpenEmbedding e) {U : Opens Z}
     {x y : X} :
@@ -173,15 +229,62 @@ def cover : Bool → Opens (Gluing j₁ j₂) := fun b => cond b (O₁ hj₁ hj�
 theorem mem_cover (z : Gluing j₁ j₂) : ∃ b, z ∈ cover hj₁ hj₂ b :=
   (exists_ι z).elim (fun ⟨x, hx⟩ => ⟨true, x, hx⟩) (fun ⟨y, hy⟩ => ⟨false, y, hy⟩)
 
+/-- The two transported precausalities, as precausalities on the gluing. -/
+def prePieces (P₁ : Precausality X) (P₂ : Precausality Y) : Bool → Precausality (Gluing j₁ j₂) :=
+  fun b => cond b (P₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend
+    (P₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend
+
+/-- The precausality of the gluing: the one generated by `P₁` on `ι₁(X)` and `P₂` on `ι₂(Y)`. -/
+def precausality (P₁ : Precausality X) (P₂ : Precausality Y) : Precausality (Gluing j₁ j₂) :=
+  Precausality.generated (cover hj₁ hj₂) (mem_cover hj₁ hj₂) (prePieces hj₁ hj₂ P₁ P₂)
+
+section Glues
+
+variable {P₁ : Precausality X} {P₂ : Precausality Y}
+
+/-- The gluing of `Gluing.pieces`: the transports of two precausalities that glue glue. -/
+theorem prePieces_glues (h₁ : P₁.Glues) (h₂ : P₂.Glues) (b : Bool) :
+    (prePieces hj₁ hj₂ P₁ P₂ b).Glues := by
+  cases b
+  · exact LocalPrecausality.extend_glues _ (Precausality.pushLocal_glues h₂ _)
+  · exact LocalPrecausality.extend_glues _ (Precausality.pushLocal_glues h₁ _)
+
+/-- **The precausality of a gluing glues** when the two pieces do: the gluing of
+`Gluing.causality`. No compatibility is used. -/
+theorem precausality_glues (h₁ : P₁.Glues) (h₂ : P₂.Glues) :
+    (precausality hj₁ hj₂ P₁ P₂).Glues :=
+  Precausality.generated_glues _ fun b W _ => prePieces_glues hj₁ hj₂ h₁ h₂ b W
+
+end Glues
+
 /-- The two transported causalities, as causalities on the gluing. -/
-def pieces (C₁ : Causality X) (C₂ : Causality Y) : Bool → Causality (Gluing j₁ j₂) :=
-  fun b => cond b (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend
-    (C₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend
+def pieces (C₁ : Causality X) (C₂ : Causality Y) : Bool → Causality (Gluing j₁ j₂) := fun b =>
+  { toPrecausality := prePieces hj₁ hj₂ C₁.toPrecausality C₂.toPrecausality b
+    le_of_lt := by
+      cases b
+      · exact (C₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend.le_of_lt
+      · exact (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend.le_of_lt
+    isOpen_lt_right := by
+      cases b
+      · exact (C₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend.isOpen_lt_right
+      · exact (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend.isOpen_lt_right
+    isOpen_lt_left := by
+      cases b
+      · exact (C₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend.isOpen_lt_left
+      · exact (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend.isOpen_lt_left }
+
+theorem pieces_toPrecausality (C₁ : Causality X) (C₂ : Causality Y) (b : Bool) :
+    (pieces hj₁ hj₂ C₁ C₂ b).toPrecausality =
+      prePieces hj₁ hj₂ C₁.toPrecausality C₂.toPrecausality b := rfl
 
 /-- The causality of the gluing: the one generated (`theo:causalite_engendre`) by `C₁` on
 `ι₁(X)` and `C₂` on `ι₂(Y)`. -/
 def causality (C₁ : Causality X) (C₂ : Causality Y) : Causality (Gluing j₁ j₂) :=
   Causality.generated (cover hj₁ hj₂) (mem_cover hj₁ hj₂) (pieces hj₁ hj₂ C₁ C₂)
+
+theorem causality_toPrecausality (C₁ : Causality X) (C₂ : Causality Y) :
+    (causality hj₁ hj₂ C₁ C₂).toPrecausality =
+      precausality hj₁ hj₂ C₁.toPrecausality C₂.toPrecausality := rfl
 
 variable {hj₁ hj₂}
 

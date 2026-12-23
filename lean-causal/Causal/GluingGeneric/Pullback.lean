@@ -99,7 +99,7 @@ theorem pullback_absolutelyMinimalOn_all_of_isOpenEmbedding (D : Causality M) {�
 theorem pullback_val_agree (C : Causality M) (W : Opens M) (V : Opens W) (x y : W) :
     ((C.pullback continuous_subtype_val).le V x y ↔ ((C.restrict W).toSubtype).le V x y) ∧
       ((C.pullback continuous_subtype_val).lt V x y ↔ ((C.restrict W).toSubtype).lt V x y) := by
-  exact C.pullback_le_lt_iff_of_injective continuous_subtype_val Subtype.val_injective
+  exact C.toPrecausality.pullback_le_lt_iff_of_injective Subtype.val_injective
     (V := V) (U := imageOpens V) rfl x y
 
 theorem pullback_val_absolutelyMinimalOn_iff (C : Causality M) (W : Opens M) (V : Opens W) :

@@ -24,7 +24,8 @@ Cited, unmarked: `lem:precausalite_engendre_minimale` — `ETT.tex:498`,
   `AbsolutelyMinimalOn (U i)`), and **that hypothesis does not give the hereditary conclusion**:
   `generated_single_transparentLine` (one chart, the transparent-point line).
 * **Transport along an open embedding** (`Causality.pushLocal`, extended): hereditary ⇒ hereditary
-  (`pushLocal_extend_absolutelyMinimalOn_all`); M-only ⇒ M-only on the whole target
+  (`pushLocal_extend_absolutelyMinimalOn_all`; the precausality forms of the hereditary results of this
+  list are in the modules of the constructors, `Causal.PushoutCausal`, `Causal.CBG.FamilyGluing`); M-only ⇒ M-only on the whole target
   (`pushLocal_extend_absolutelyMinimal`; the library's `absolutelyMinimalOn_pushLocal_extend` gives
   it on the image).
 * **The gluing of two spacetimes** (`Gluing.causality`, the causality of `defi:ppcm`'s gluing):
@@ -92,34 +93,7 @@ variable {X : Type v} [TopologicalSpace X] {Z : Type w} [TopologicalSpace Z] {e 
 theorem pushLocal_extend_absolutelyMinimalOn_all (C : Causality X) (he : IsOpenEmbedding e)
     (h : ∀ W : Opens X, C.AbsolutelyMinimalOn W) (W : Opens Z) :
     (C.pushLocal he).extend.AbsolutelyMinimalOn W := by
-  intro S hS V hV a b
-  let S' : Set (Opens X) := (fun O => preimageOpens he.continuous O) '' S
-  have hS' : ∀ x ∈ preimageOpens he.continuous W, ∃ O ∈ S', x ∈ O := by
-    intro x hx
-    obtain ⟨O, hO, hxO⟩ := hS (e x) hx
-    exact ⟨_, ⟨O, hO, rfl⟩, hxO⟩
-  have hVW : preimageOpens he.continuous (V ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) ≤
-      preimageOpens he.continuous W := fun z hz => hV hz.1
-  have hinf : ∀ O : Opens Z,
-      preimageOpens he.continuous (V ⊓ O ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) =
-        preimageOpens he.continuous (V ⊓ (⟨range e, he.isOpen_range⟩ : Opens Z)) ⊓
-          preimageOpens he.continuous O := fun O =>
-    (congrArg (preimageOpens he.continuous) (inf_right_comm V O _)).trans rfl
-  refine ⟨fun hab => ?_, fun hab => ?_⟩
-  · rcases hab with ⟨rfl, ha⟩ | ⟨x, y, rfl, rfl, hxy⟩
-    · obtain ⟨O, hO, haO⟩ := hS a (hV ha)
-      exact TransGen.single ⟨O, hO, Or.inl ⟨rfl, ha, haO⟩⟩
-    · refine TransGen.lift e (fun c d hcd => ?_) ((h _ S' hS' _ hVW x y).1 hxy)
-      obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
-      refine ⟨O, hO, Or.inr ⟨c, d, rfl, rfl, ?_⟩⟩
-      rw [← hinf] at hcd
-      exact hcd
-  · obtain ⟨x, y, rfl, rfl, hxy⟩ := hab
-    refine TransGen.lift e (fun c d hcd => ?_) ((h _ S' hS' _ hVW x y).2 hxy)
-    obtain ⟨_, ⟨O, hO, rfl⟩, hcd⟩ := hcd
-    refine ⟨O, hO, ⟨c, d, rfl, rfl, ?_⟩⟩
-    rw [← hinf] at hcd
-    exact hcd
+  exact C.toPrecausality.pushLocal_extend_absolutelyMinimalOn_all he h W
 
 /-- **Transport along an open embedding, M-only form**, on the whole target. -/
 theorem pushLocal_extend_absolutelyMinimal (C : Causality X) (he : IsOpenEmbedding e)
@@ -140,10 +114,7 @@ variable {X : Type u} {Y : Type v} {W : Type w} [TopologicalSpace X] [Topologica
 theorem causality_absolutelyMinimalOn_all {C₁ : Causality X} {C₂ : Causality Y}
     (h₁ : ∀ V : Opens X, C₁.AbsolutelyMinimalOn V) (h₂ : ∀ V : Opens Y, C₂.AbsolutelyMinimalOn V)
     (V : Opens (Gluing j₁ j₂)) : (causality hj₁ hj₂ C₁ C₂).AbsolutelyMinimalOn V := by
-  refine Causality.generated_absolutelyMinimalOn_all _ (fun b W' _ => ?_) V
-  cases b
-  · exact C₂.pushLocal_extend_absolutelyMinimalOn_all _ h₂ W'
-  · exact C₁.pushLocal_extend_absolutelyMinimalOn_all _ h₁ W'
+  exact precausality_glues hj₁ hj₂ h₁ h₂ V
 
 /-- **The causality of the gluing, M-only form.** No compatibility is used. -/
 theorem causality_absolutelyMinimal {C₁ : Causality X} {C₂ : Causality Y}
@@ -151,8 +122,8 @@ theorem causality_absolutelyMinimal {C₁ : Causality X} {C₂ : Causality Y}
     (causality hj₁ hj₂ C₁ C₂).AbsolutelyMinimal := by
   refine Causality.generated_absolutelyMinimal _ fun b => ?_
   cases b
-  · exact C₂.absolutelyMinimalOn_pushLocal_extend _ h₂
-  · exact C₁.absolutelyMinimalOn_pushLocal_extend _ h₁
+  · exact C₂.absolutelyMinimalOn_pushLocal_extend (isOpenEmbedding_ι₂ hj₁ hj₂) h₂
+  · exact C₁.absolutelyMinimalOn_pushLocal_extend (isOpenEmbedding_ι₁ hj₁ hj₂) h₁
 
 end Gluing
 
@@ -166,8 +137,7 @@ variable {I : Type v} {Mi : I → Type u} [∀ i, TopologicalSpace (Mi i)] (D : 
 theorem causality_absolutelyMinimalOn_all {C : ∀ i, Causality (Mi i)}
     (hA : ∀ i, ∀ W : Opens (Mi i), (C i).AbsolutelyMinimalOn W) (W : Opens D.Glued) :
     (D.causality C).AbsolutelyMinimalOn W :=
-  Causality.generated_absolutelyMinimalOn_all _
-    (fun i W' _ => (C i).pushLocal_extend_absolutelyMinimalOn_all _ (hA i) W') W
+  D.precausality_glues hA W
 
 section OfOpens
 
@@ -178,8 +148,7 @@ when `Y` is. -/
 theorem ofOpensCausality_absolutelyMinimalOn_all (Y : Causality X) (V : I → Opens X)
     (hY : ∀ W : Opens X, Y.AbsolutelyMinimalOn W) (i : I) (W : Opens (V i)) :
     (ofOpensCausality Y V i).AbsolutelyMinimalOn W :=
-  Y.pullback_absolutelyMinimalOn_all_of_isOpenEmbedding (V i).isOpen.isOpenEmbedding_subtypeVal
-    (fun U _ => hY U) W
+  ofOpensPrecausality_glues hY V i W
 
 /-- The M-only form of a piece of `ofOpens V` is the absolute minimality of `Y` on `V i`. -/
 theorem ofOpensCausality_absolutelyMinimal_iff (Y : Causality X) (V : I → Opens X) (i : I) :

@@ -12,7 +12,7 @@ minimal, in each of the forms the library has for a restriction.
 * **The constructors on precausalities**, their bridges to the causalities and their gluing are in the
   modules of the constructors (`lean-causal/docs/GLUING-DESIGN.md`, § 4, step 1):
   `Precausality.restrict` in `Causal.Local`, `LocalPrecausality.toSubtype` and `Precausality.pullback`
-  in `Causal.Morphism`, `Precausality.relativeTo` in `Causal.CurveComponents`, `Precausality.ChartIso`,
+  (with `Precausality.pullback_le_lt_iff_of_injective`) in `Causal.Morphism`, `Precausality.relativeTo` in `Causal.CurveComponents`, `Precausality.ChartIso`,
   `chartLocal` and `chartTransport` in `Causal.GXStructure`. This file keeps what relates them.
 * **The three restrictions are absolutely minimal exactly when the open subset is**:
   `Precausality.restrict_toSubtype_absolutelyMinimal_iff`, `pullback_val_absolutelyMinimal_iff`,
@@ -67,27 +67,6 @@ end Precausality
 section Pullback
 
 namespace Precausality
-
-/-- Along an injective map `e`, the pulled-back precausality reads
-the relations of `P` on the image: for `U = e(V)`, `x ≤_V y` iff `e x ≤_U e y`, and likewise for
-`≪`. -/
-theorem pullback_le_lt_iff_of_injective {X : Type u} [TopologicalSpace X]
-    {Z : Type w} [TopologicalSpace Z] (P : Precausality Z) {e : X → Z}
-    (hi : Injective e) {V : Opens X} {U : Opens Z} (hU : (U : Set Z) = e '' V) (x y : X) :
-    ((P.pullback e).le V x y ↔ P.le U (e x) (e y)) ∧
-      ((P.pullback e).lt V x y ↔ P.lt U (e x) (e y)) := by
-  have hmem : ∀ {a : X}, e a ∈ U → a ∈ V := fun {a} ha => by
-    rw [← SetLike.mem_coe, hU] at ha
-    obtain ⟨b, hb, e'⟩ := ha
-    exact hi e' ▸ hb
-  refine ⟨⟨?_, fun h => ?_⟩, ⟨PullLink.transGen_imp P.isRelFamily_lt hU, fun h => ?_⟩⟩
-  · rintro (⟨rfl, hx⟩ | h)
-    · exact P.le_refl (by rw [← SetLike.mem_coe, hU]; exact mem_image_of_mem _ hx)
-    · exact PullLink.transGen_imp P.isRelFamily_le hU h
-  · exact Or.inr (Relation.TransGen.single ⟨V, le_rfl, hi.injOn, hmem (P.le_mem_left h),
-      hmem (P.le_mem_right h), U, hU, h⟩)
-  · exact Relation.TransGen.single ⟨V, le_rfl, hi.injOn, hmem (P.lt_mem_left h),
-      hmem (P.lt_mem_right h), U, hU, h⟩
 
 /-- The pullback along the inclusion of an open set `W` is the restriction to `W` read on `↥W`. -/
 theorem pullback_val_agree (P : Precausality M) (W : Opens M) (V : Opens W) (x y : W) :

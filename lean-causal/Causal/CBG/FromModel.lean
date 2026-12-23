@@ -592,7 +592,7 @@ theorem chartedCausality_absolutelyMinimal (hA : ∀ W : Opens Y, D.AbsolutelyMi
     (D.chartTransport_chartIso (chartAt Y x)).absolutelyMinimalOn le_rfl (hA _)
 
 /-- **The generated causality is absolutely minimal on every open set** (Level A
-`absolutelyMinimalOn`, kb/0014). -/
+`absolutelyMinimalOn`, kb/0014). `hGD` is not needed: `chartedPrecausality_glues`. -/
 theorem chartedCausality_absolutelyMinimalOn (hGD : ∀ e ∈ G, ChartIso D D e)
     (hA : ∀ W : Opens Y, D.AbsolutelyMinimalOn W) (W : Opens M) :
     (chartedCausality D M).AbsolutelyMinimalOn W :=

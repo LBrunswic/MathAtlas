@@ -2,7 +2,8 @@
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
 T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs), its first group, the 11 constructors
-on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), and
+on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), its
+second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), and
 the whole of step 2
 (`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
 their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
@@ -172,9 +173,9 @@ port are stated on its causality and must be restated on the precausality.
 one it imports, no statement changes, and every full name resolves. Three kinds of site differ:
 
 - the 28 objects of § 3 are exempt (step 2 treats them);
-- a conditional constructor (`arcCausality`, `spokesCausality`, `chartedCausality`, `pullback` for an open
-  map) gets a conditional lemma; its new hypothesis enters its signature in step 3. `generated` keeps its
-  signature: its pieces bring their own gluing;
+- a conditional constructor (`arcCausality`, `spokesCausality`, `pullback` for an open
+  map) gets a conditional lemma; its new hypothesis enters its signature in step 3. `generated` and
+  `chartedCausality` keep their signatures: their pieces bring their own gluing;
 - a site obtained by choice (`flatCausality`) inherits gluing from its constructor.
 
 **Step 2: restate the 28 (T-abs-gluing-retype).** New modules `Causal/NoGluing/*.lean`, ETT layer, no
@@ -213,7 +214,10 @@ T-abs-hoist-cbg-geometry, which edits the CBG structures.
 
 1. Add the field to `Causality` and the matching one to `LocalCausality`.
 2. Fill each site with the `fooPre_glues` of step 1, and give the conditional constructors their
-   hypothesis.
+   hypothesis. `CBG.chartedCausality_absolutelyMinimalOn` loses `hGD`, which it never needed, and `hA`,
+   which the field gives: its three uses here change, and nine in lean-gx at its bump. Two lemmas without
+   a user are deleted: `Causality.pullback_le_lt_iff_of_injective` (its precausality form stays) and
+   `GluingModels.Gluing.causality_hereditary`.
 3. Delete the old non-gluing objects and their theorems, and drop the namespace `NoGluing`. Cited
    full names then resolve again, now to statements about precausalities.
 4. Add `Causality.absolutelyMinimal` and `Causality.absolutelyMinimalOn`. Theorems with an

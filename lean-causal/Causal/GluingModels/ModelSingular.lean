@@ -29,7 +29,7 @@ No paper label is certified by this file. The model objects of the inventory of
   - `massiveOf κ` and every model of the family `massAModelCausality o` (`E₀` at `none`, `E_κ`
     at `some κ`);
   - the branching line (`CBG.branchingCausality`, non-Hausdorff), the gluing of two timelike
-    lines (`GluingModels.Gluing.causality_hereditary`);
+    lines (`CBG.branchingPrecausality_glues`);
   - `withoutChronology C` whenever `C` glues hereditarily.
 * **do not glue** (not absolutely minimal on `M`): the `ofRelation` witnesses of
   `Causal.Remarks.Tarentin`, `sourceLine` and `radialLine` (their own docstrings say "not local").
@@ -124,8 +124,7 @@ theorem massAModelCausality_hereditary (o : Option {κ : ℝ // 0 < κ}) :
 `]-∞, 0[`, though it is not Hausdorff. -/
 theorem branchingCausality_hereditary :
     ∀ W : Opens CBG.BranchingLine, CBG.branchingCausality.AbsolutelyMinimalOn W :=
-  Gluing.causality_hereditary CBG.branchingLine_compatibleAlong timelikeLine_absolutelyMinimalOn
-    timelikeLine_absolutelyMinimalOn
+  CBG.branchingPrecausality_glues
 
 theorem branchingCausality_minimal : CBG.branchingCausality.AbsolutelyMinimal :=
   absolutelyMinimal_of_forall branchingCausality_hereditary
@@ -136,7 +135,7 @@ theorem branchingCausality_minimal : CBG.branchingCausality.AbsolutelyMinimal :=
 chronological half is empty. -/
 theorem withoutChronology_absolutelyMinimalOn {M : Type*} [TopologicalSpace M] {C : Causality M}
     {W : Opens M} (h : C.AbsolutelyMinimalOn W) : C.withoutChronology.AbsolutelyMinimalOn W :=
-  fun S hS V hV x y => ⟨(h S hS V hV x y).1, fun hxy => hxy.elim⟩
+  Precausality.withoutChronology_absolutelyMinimalOn h
 
 theorem withoutChronology_hereditary {M : Type*} [TopologicalSpace M] {C : Causality M}
     (h : ∀ W : Opens M, C.AbsolutelyMinimalOn W) :

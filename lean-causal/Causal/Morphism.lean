@@ -72,7 +72,9 @@ marked: its uniqueness is false as written, in both sentences (OQ-13).
   each stated on the precausality the causality is built on: `LocalPrecausality.diagonal_glues`,
   `LocalPrecausality.toSubtype_glues` (an equivalence, `toSubtype_glues_iff`) and
   `Precausality.pullback_glues`, along an **open** map; without openness it fails
-  (`sierpinski_pullback_not_absolutelyMinimal`, `Causal.GluingGeneric.Pullback`).
+  (`sierpinski_pullback_not_absolutelyMinimal`, `Causal.GluingGeneric.Pullback`). Along an injective
+  map the pullback reads the relations on the image
+  (`Precausality.pullback_le_lt_iff_of_injective`), open or not.
 * Naturality of the sheaf morphism is automatic (its components are restrictions of `φ`) and is
   not stated.
 
@@ -842,6 +844,27 @@ def Precausality.pullback (Q : Precausality M) (φ : N → M) : Precausality N w
 
 namespace Precausality
 
+/-- Along an injective map `e`, the pulled-back precausality reads
+the relations of `P` on the image: for `U = e(V)`, `x ≤_V y` iff `e x ≤_U e y`, and likewise for
+`≪`. -/
+theorem pullback_le_lt_iff_of_injective {X : Type u} [TopologicalSpace X]
+    {Z : Type w} [TopologicalSpace Z] (P : Precausality Z) {e : X → Z}
+    (hi : Function.Injective e) {V : Opens X} {U : Opens Z} (hU : (U : Set Z) = e '' V) (x y : X) :
+    ((P.pullback e).le V x y ↔ P.le U (e x) (e y)) ∧
+      ((P.pullback e).lt V x y ↔ P.lt U (e x) (e y)) := by
+  have hmem : ∀ {a : X}, e a ∈ U → a ∈ V := fun {a} ha => by
+    rw [← SetLike.mem_coe, hU] at ha
+    obtain ⟨b, hb, e'⟩ := ha
+    exact hi e' ▸ hb
+  refine ⟨⟨?_, fun h => ?_⟩, ⟨PullLink.transGen_imp P.isRelFamily_lt hU, fun h => ?_⟩⟩
+  · rintro (⟨rfl, hx⟩ | h)
+    · exact P.le_refl (by rw [← SetLike.mem_coe, hU]; exact mem_image_of_mem _ hx)
+    · exact PullLink.transGen_imp P.isRelFamily_le hU h
+  · exact Or.inr (Relation.TransGen.single ⟨V, le_rfl, hi.injOn, hmem (P.le_mem_left h),
+      hmem (P.le_mem_right h), U, hU, h⟩)
+  · exact Relation.TransGen.single ⟨V, le_rfl, hi.injOn, hmem (P.lt_mem_left h),
+      hmem (P.lt_mem_right h), U, hU, h⟩
+
 variable (Q : Precausality M) {φ : N → M}
 
 /-- **The pullback along an open map**, hereditary form: the pullback of a precausality absolutely
@@ -897,6 +920,16 @@ def Causality.pullback (D : Causality M) (hφ : Continuous φ) : Causality N whe
 theorem Causality.pullback_toPrecausality {M : Type u} [TopologicalSpace M] {N : Type v}
     [TopologicalSpace N] (C : Causality M) {φ : N → M} (hφ : Continuous φ) :
     (C.pullback hφ).toPrecausality = C.toPrecausality.pullback φ := rfl
+
+/-- Along an injective continuous map `e`, the pulled-back causality (`Causality.pullback`) reads
+the relations of `C` on the image: for `U = e(V)`, `x ≤_V y` iff `e x ≤_U e y`, and likewise for
+`≪`. The precausality form, `Precausality.pullback_le_lt_iff_of_injective`, is the one to cite. -/
+theorem Causality.pullback_le_lt_iff_of_injective {X : Type u} [TopologicalSpace X]
+    {Z : Type w} [TopologicalSpace Z] (C : Causality Z) {e : X → Z} (hc : Continuous e)
+    (hi : Function.Injective e) {V : Opens X} {U : Opens Z} (hU : (U : Set Z) = e '' V) (x y : X) :
+    ((C.pullback hc).le V x y ↔ C.le U (e x) (e y)) ∧
+      ((C.pullback hc).lt V x y ↔ C.lt U (e x) (e y)) :=
+  C.toPrecausality.pullback_le_lt_iff_of_injective hi hU x y
 
 /-- `ex:open_subset`, second sentence, existence: along a local homeomorphism, the pulled-back
 causality makes `φ` a local isomorphism. -/

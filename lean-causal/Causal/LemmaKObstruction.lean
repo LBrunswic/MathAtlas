@@ -31,7 +31,8 @@ named in round 1 cannot supply one.
   `withoutChronology` (`CausallyArcConnected.withoutChronology`). So the bare form holds for `C` as soon as it holds
   for `C.withoutChronology`, where `Z^± = ∅` and push-up fails: **no proof of the bare form can go
   through `Z^±`, push-up or `≪`** (the chronal route of `Causal.LemmaKBare` is closed for it), and
-  any counterexample may be taken lightlike.
+  any counterexample may be taken lightlike. `C.withoutChronology` is built on
+  `Precausality.withoutChronology`, which glues when the precausality of `C` does (`Precausality.withoutChronology_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1).
 * **Tarentin forbids branching** (`Tarentin.exists_bounds_nhds`, `not_tarentin_of_branching`):
   every point has arbitrarily close `p, q` with a whole neighbourhood in `J(p, q)`; so a point
   near which two points have no common causal upper bound inside a fixed neighbourhood is not
@@ -104,6 +105,38 @@ universe u
 
 variable {M : Type u} [TopologicalSpace M]
 
+/-! ### A precausality without chronology -/
+
+namespace Precausality
+
+/-- **`P` without chronology**: the causal relation of `P`, and `≪_U = ∅` for every open `U`. -/
+def withoutChronology (P : Precausality M) : Precausality M where
+  le := P.le
+  lt _ _ _ := False
+  le_mem_left := P.le_mem_left
+  le_mem_right := P.le_mem_right
+  lt_mem_left h := h.elim
+  lt_mem_right h := h.elim
+  le_refl := P.le_refl
+  le_trans := P.le_trans
+  lt_trans h _ := h
+  le_mono := P.le_mono
+  lt_mono _ _ _ h := h
+
+variable {P : Precausality M}
+
+/-- `P` without chronology is absolutely minimal on `W` when `P` is: the causal half is that of `P`,
+the chronological half is empty. -/
+theorem withoutChronology_absolutelyMinimalOn {W : Opens M} (h : P.AbsolutelyMinimalOn W) :
+    P.withoutChronology.AbsolutelyMinimalOn W :=
+  fun S hS V hV x y => ⟨(h S hS V hV x y).1, fun hxy => hxy.elim⟩
+
+/-- **Gluing survives the removal of chronology**: the gluing of `Causality.withoutChronology`. -/
+theorem withoutChronology_glues (h : P.Glues) : P.withoutChronology.Glues :=
+  fun W => withoutChronology_absolutelyMinimalOn (h W)
+
+end Precausality
+
 namespace Causality
 
 variable {C : Causality M}
@@ -155,20 +188,13 @@ theorem not_isCauchySurface_of_vacuousCharts [T2Space M] (hcaus : C.IsCausal) {S
 /-- **`C` without chronology**: the causal relation of `C`, and `≪_U = ∅` for every open `U`
 (the lightlike line is the timelike line without chronology, `timelikeLine_withoutChronology`). -/
 def withoutChronology (C : Causality M) : Causality M where
-  le := C.le
-  lt _ _ _ := False
-  le_mem_left := C.le_mem_left
-  le_mem_right := C.le_mem_right
-  lt_mem_left h := h.elim
-  lt_mem_right h := h.elim
-  le_refl := C.le_refl
-  le_trans := C.le_trans
-  lt_trans h _ := h
-  le_mono := C.le_mono
-  lt_mono _ _ _ h := h
+  toPrecausality := C.toPrecausality.withoutChronology
   le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
+  isOpen_lt_right _ _ := isOpen_empty
+  isOpen_lt_left _ _ := isOpen_empty
+
+theorem withoutChronology_toPrecausality (C : Causality M) :
+    C.withoutChronology.toPrecausality = C.toPrecausality.withoutChronology := rfl
 
 @[simp] theorem withoutChronology_le {U : Opens M} {x y : M} :
     C.withoutChronology.le U x y ↔ C.le U x y := Iff.rfl

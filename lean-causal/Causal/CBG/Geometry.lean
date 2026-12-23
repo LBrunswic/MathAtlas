@@ -130,7 +130,8 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
   the timelike half-line has **no universal development** (`kinkIso`), the line is not
   ETT-maximal (`arctanSelf`, a non-surjective Cauchy self-embedding) and rigidity fails
   (`timelikeLine_not_isRigid`); rigidity into the non-T2 branching line fails for every morphism
-  predicate containing its two inclusions (`not_isRigidFor_branchingLine`). **Not formalized**:
+  predicate containing its two inclusions (`not_isRigidFor_branchingLine`). The branching line glues
+  (`branchingPrecausality_glues`; `docs/GLUING-DESIGN.md`, § 4, step 1). **Not formalized**:
   design §2's T2 witness proper (without T2 carriers the branching line IS a minimal
   over-extension, so `CommonSubExtension` / `CommonOverExtension` must ask T2) — only the weaker
   rigidity failure into a non-T2 target is proved; and the long ray (size bound; no long line in
@@ -785,9 +786,21 @@ theorem branchingLine_compatibleAlong :
   subst hV
   exact ⟨Iff.rfl, Iff.rfl⟩
 
+/-- The precausality of the branching line (`Gluing.precausality`). -/
+noncomputable def branchingPrecausality : Precausality BranchingLine :=
+  Gluing.precausality isOpenEmbedding_branchInc isOpenEmbedding_branchInc
+    timelikeLine.toPrecausality timelikeLine.toPrecausality
+
+/-- **The branching line glues**, though it is not Hausdorff: the gluing of `branchingCausality`. -/
+theorem branchingPrecausality_glues : branchingPrecausality.Glues :=
+  Gluing.precausality_glues _ _ timelikeLine_absolutelyMinimalOn timelikeLine_absolutelyMinimalOn
+
 /-- The causality of the branching line (`Gluing.causality`). -/
 noncomputable def branchingCausality : Causality BranchingLine :=
   Gluing.causality isOpenEmbedding_branchInc isOpenEmbedding_branchInc timelikeLine timelikeLine
+
+theorem branchingCausality_toPrecausality :
+    branchingCausality.toPrecausality = branchingPrecausality := rfl
 
 /-- The two inclusions of `ℝ` in the branching line are abstract morphisms. -/
 theorem isEMorphism_branching_ι₁ :
