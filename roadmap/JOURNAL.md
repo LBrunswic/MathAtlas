@@ -2988,3 +2988,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 88b163f2, ledgers 49dcbb8d
 - wall time: 17:12–17:50; agents in parallel: 3
 - next: T-bbs-ds-turn-tachyon, T-bbs-ds-shapes-tachyon, T-bbs-misner-near
+
+## 2026-12-23 18:36 · wave of 3 · T-bbs-ds-turn-tachyon, T-bbs-ds-shapes-tachyon, T-bbs-misner-near
+- T-bbs-ds-turn-tachyon: closed in one dispatch, by a simpler proof than N66 § 3 (μ = Λ ∘ λ, a supremum in place of finiteness); audit minor (round 1, exact pairs applied): argument redone by hand first, 3000 random annuli per sign developed, no failure in the convention of record. The auditor compiled T-bbs-hyphyp-tachyon from it (probe_hyphyp in its AUDIT-1.json), to be audited in that target's file.
+- T-bbs-ds-shapes-tachyon: closed; audit minor (round 1, exact pairs applied). bbscor:de_sitter_region_homeomorphic stays partial.
+- T-bbs-misner-near: closed; audit minor (round 1, exact pairs applied). bbscor:Lclosed stays partial.
+- ruling (delegated): DEC-325, the limit sets of a leaf. New question for the author: OQ-193, whether « CCC » at l.2044 includes a leaf closed through space-like singularities. If it does, bbscor:Lclosed and bbscor:de_sitter_region_homeomorphic need no positivity (compiled in the audits, probe_wide), and what is left of them is the cited input of DEC-295.
+- two findings on the paper added to bbscor:de_sitter_region_homeomorphic (the index formula alone allows a torus; a slip of wording at l.2031), checked by the master against the TeX.
+- promoted: T-bbs-hyphyp-tachyon.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/ett (ledger.json not what build would write; /ett-programme was editing lean-causal), and gate-tests RED (test_no_model_in_gates runs the whole gate).
+- commits: 185d049d, ledgers bdd32ba6
+- wall time: 17:52–18:36; agents in parallel: 3
+- next: T-bbs-hyphyp-tachyon, T-bbs-s7-particle-printed, T-bbs-ads-photon-data
