@@ -2977,3 +2977,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 503b0f86, ledgers b71d1a70
 - wall time: 16:05–17:10; agents in parallel: 3
 - next: T-bbs-tachyon-cycle-positive, T-bbs-ds-side-tachyon, T-bbs-ads-btz-metric
+
+## 2026-12-23 17:50 · wave of 3 · T-bbs-tachyon-cycle-positive, T-bbs-ds-side-tachyon, T-bbs-ads-btz-metric
+- T-bbs-ads-btz-metric: closed; two independent audits, both « mark, bucket A » (minor, minor, exact pairs applied). bbsrem:open_domain_intersection_future is marked: closure of bbs 33 of 68. The clauses on the Killing vector are in the library at the geodesic of record only; in general they are compiled in AUDIT-2.json (probe_component), and the row says so.
+- T-bbs-tachyon-cycle-positive: closed; audit minor (round 1, no Lean change). The auditor corrected a false sentence of kb 1152 and of the roadmap (a return to the same point does give a closed causal curve for a chain ended at z ≠ y).
+- T-bbs-ds-side-tachyon: closed; audit minor (round 1, exact pairs applied). Probes for the consumers in its AUDIT-1.json: probe_tachyon, probe_disc (the last step of T-bbs-hyphyp-tachyon).
+- rulings (delegated): DEC-323, a regular point declared singular is not a singularity in § 5.2 (it marks nothing); DEC-324, « static BTZ black-hole » is read by the description in [BTZ]. OQ-179: evidence, still open.
+- promoted: T-bbs-ds-turn-tachyon, T-bbs-ds-shapes-tachyon.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/sbierski-schwarzschild (ledger.json not what build would write; leased by /ett-programme, rebuilt since in 3b75b255), and gate-tests RED for the same cause.
+- commits: 88b163f2, ledgers 49dcbb8d
+- wall time: 17:12–17:50; agents in parallel: 3
+- next: T-bbs-ds-turn-tachyon, T-bbs-ds-shapes-tachyon, T-bbs-misner-near
