@@ -2739,3 +2739,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 4bf22a3c (OQ-179) 54bec7c9 e2b022ad, ledgers 14bc359d
 - wall time: 00:54–01:18; agents in parallel: 2
 - next: plan (BBS, fifty-fifth): no closer target is ready
+
+## 2026-12-23 01:36 · plan (BBS, fifty-fifth)
+- planner: N62. Ready, five closers in lean-gx, pairwise independent:
+  - T-bbs-pospos-counterexample (now a closer's): the conclusion of bbsprop:hyphyp fails on the causal S̄₂, with IsPositive and ¬ IsPositiveGlue in one theorem; includes « an annulus is not a disk », by lifting through Circle.exp;
+  - T-bbs-ads-btz-line-chart: one cone chart covers each of the lines c, c₊ of ℬ;
+  - T-bbs-pospos-closed-leaves: l.2168–2169, two CCC that are leaves, for λ > −tanh(ζ/4);
+  - T-bbs-region-frontier, T-bbs-photon-sides: the frontier of a disk or annulus region, and the one region on each side of a circle of photons.
+- Planned: T-bbs-ads-btz-singular, T-bbs-ads-tachyon-line, T-bbs-thierry-assembly. N62 § 4 corrects N53 § 1: the printed proof of bbsthm:thierry needs no separation theorem on the sphere, given its three inputs.
+- DEC-317 (the singular structure of ℬ) and DEC-318 (the implication to bbsthm:thierry), delegated.
+- T-bbs-pospos-surgery is to be marked done after the counterexample and closed-leaves.
+- gates: roadmap ✓, registers ✓ (no Lean), atlas ✓; the full hub gate was not run
+- next: `wave --owner closer`: pospos-counterexample, ads-btz-line-chart, pospos-closed-leaves
