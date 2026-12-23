@@ -108,6 +108,15 @@
 # fixed background of another equation, which is not this paper's setting (papers/sbierski-mghd carries
 # the E_α entries).
 #
+# lean-lorentz, 2026-12-23. The key `lorentz` of a geometric entry lists declarations of the package
+# lean-lorentz (the library Lorentz) that prove part of its `proves` for every continuous time-oriented
+# metric. tools/binder.py resolves lean-causal's names only and ignores the key, so `by` names the
+# targets (T-lor-metric-causality, T-loc-c0-metric-causality, both done). T-bind-lorentz-names folds
+# the key into `by` when the tool reads the package.
+# Here the names of `lorentz` are properties of the spacetime U; T-loc-quasilinear-reading reads them on U
+# inside ℝ^{d+1}, as `proves` means them, so its id stays in `by`. InextensibleNestedOn C_g C_m (4.79, 4.80)
+# is T-loc-quasilinear-inextensible's; T-loc-quasilinear-nesting keeps (4.62) and the curve nestings.
+#
 # Findings of this binder (reported to the master):
 # * Thm 4.64 with Rem 4.67, Cors 4.68, 4.69, 4.71, 4.73, and Thm 4.75, are in Lean as skeletons
 #   (Causal.ErsUniqueness, Causal.ErsUnions, and their DEC-162 / DEC-190 forms in
@@ -288,7 +297,7 @@ by = ["Causal.minkowski_isCausal"]
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["curve_nested", "causally_arc_connected"]
-by = ["T-loc-born-infeld-causal", "T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder"]
+by = ["T-loc-born-infeld-causal", "T-loc-quasilinear-nesting", "T-loc-quasilinear-reading", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "ersprop:PropLocUniqueness"
@@ -299,7 +308,7 @@ note = "Prop 4.63 (ghd_02_19.tex:836). The PDE gives agreement on small DS_p (Lo
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "causally_arc_connected", "local_uniqueness"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "ersthm:ThmUnique"
@@ -310,7 +319,7 @@ note = "Thm 4.64 (ghd_02_19.tex:858, proof 865–912), Causal.ErsUniqueness (T-a
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "causally_arc_connected", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "ersrem:RemTime"
@@ -321,7 +330,7 @@ note = "Remark 4.67 (ghd_02_19.tex:914). Under 4.64, U₁ ∩ U₂ is the greate
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "causally_arc_connected", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "erscor:CorDisCon"
@@ -332,7 +341,7 @@ note = "Cor 4.68 (ghd_02_19.tex:921): the contrapositive of 4.64 — disagreemen
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "erscor:globally_defined_globally_hyperbolic"
@@ -343,7 +352,7 @@ note = "Cor 4.69 (ghd_02_19.tex:926): U₁ = ℝ^{d+1}, so the hypotheses on U�
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin"]
 
 # ------------------------------------------------------------------ §4.3 superluminal, §4.4 subluminal
 [[bind]]
@@ -365,7 +374,7 @@ note = "Cor 4.71 (ghd_02_19.tex:959): 4.70 + 4.64, global uniqueness for superlu
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["is_causal", "inextensible_nested", "globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "erslem:two_ghds_subluminal_quasilinear"
@@ -394,7 +403,7 @@ by = ["Causal.minkowski_isCausal"]
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["curve_nested", "globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "ersrem:us_remark_better_bounds"
@@ -418,7 +427,7 @@ note = "Thm 4.75 (ghd_02_19.tex:1001). The claim u_p = u_q on DS_p ∩ DS_q is p
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "ersthm:ThmUMGHD"
@@ -442,13 +451,13 @@ by = ["Causal.minkowski_isCausal"]
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["curve_nested", "causally_arc_connected"]
-by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder"]
+by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-reading", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "ersthm:ThmMUGHD"
 ett = ["Causal.ers_theorem_4_79_secondCountable", "Causal.ers_theorem_4_79_of_exists", "Causal.IsMDevelopment.isUniqueDevelopment_secondCountable", "Causal.IsDevelopment.exists_isMDevelopment_le", "Causal.ers_remark_4_78", "Causal.Causality.ers_corollary_4_73_secondCountable"]
 localisation = ["curve_nested", "inextensible_nested", "causally_arc_connected", "is_causal", "globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-edge_note = "Through Cor 4.73's 4.64: local_uniqueness, slice_restart and frontier_stays_in, the ladder's [[edge_hypothesis]] ids (programme/ladder.toml, T-lad-edge-hypotheses, 1b8e26a1), cited by id since T-bind-edge-hypotheses (2026-11-27), proved at the quasilinear entry by T-loc-quasilinear-slice (slice_restart, local_uniqueness) and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package, behind T-lor-exp-convex. inextensible_nested is a node since T-lad-nested-inextensible (DEC-161 (b)) and leaves open_localisation (T-bind-ers-rulings, 2026-11-23): ers_theorem_4_79_secondCountable takes `hinext : InextensibleNestedOn (cau u) Cm U` on every development (D_m(S) ∩ U₁ an m-GHD needs S g(u₁)-Cauchy there, not a consequence of curve nesting, kb/0045), the ladder's consequence at [curve_nested, inextensible_nested]; its layer 3 is T-loc-quasilinear-nesting (for smooth g(u) a g-inextensible causal curve of U has no endpoint in U, hence is m-inextensible once it is m-causal). The Minkowski fact hDm (O'Neill 14.38, 14.43: int D_m(S, U₁) m-GH with Cauchy surface S) is named and has no Lean supplier."
+edge_note = "Through Cor 4.73's 4.64: local_uniqueness, slice_restart and frontier_stays_in, the ladder's [[edge_hypothesis]] ids (programme/ladder.toml, T-lad-edge-hypotheses, 1b8e26a1), cited by id since T-bind-edge-hypotheses (2026-11-27), proved at the quasilinear entry by T-loc-quasilinear-slice (slice_restart, local_uniqueness) and T-loc-quasilinear-frontier (frontier_stays_in), DEC-147's package, behind T-lor-exp-convex. inextensible_nested is a node since T-lad-nested-inextensible (DEC-161 (b)) and leaves open_localisation (T-bind-ers-rulings, 2026-11-23): ers_theorem_4_79_secondCountable takes `hinext : InextensibleNestedOn (cau u) Cm U` on every development (D_m(S) ∩ U₁ an m-GHD needs S g(u₁)-Cauchy there, not a consequence of curve nesting, kb/0045), the ladder's consequence at [curve_nested, inextensible_nested]; its layer 3 is T-loc-quasilinear-inextensible (for smooth g(u) a g-inextensible causal curve of U has no endpoint in U, hence is m-inextensible once it is m-causal). The Minkowski fact hDm (O'Neill 14.38, 14.43: int D_m(S, U₁) m-GH with Cauchy surface S) is named and has no Lean supplier."
 note = "Thm 4.79 (ghd_02_19.tex:1055), Causal.ErsMughd (T-abs-ers-mughd), unmarked. The MUGHD is the union of all UGHDs, glued by ers_remark_4_78 under subluminality (S acausal in the union for g(v)); non-empty by IsDevelopment.exists_isMDevelopment_le (D_m(S) ∩ U₁) and IsMDevelopment.isUniqueDevelopment (4.73). ers_theorem_4_77_greatest is not used: it is about one causality and all S-Cauchy opens, with no solution. ERS's appeal to Remark 4.67 for pairs of UGHDs (:1063) is valid (their overlap is connected, by Lemma 4.72's argument) but not checked in the paper; the Lean route bypasses it. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): ers_theorem_4_79_secondCountable (Causal.ErsSecondCountable) is ers_theorem_4_79 less `hmext` and `hthrough` on a Hausdorff, second countable background, with IsMDevelopment.isUniqueDevelopment_secondCountable for the non-emptiness, so curves_extend leaves the row and its Minkowski entry; ers_theorem_4_79_of_exists takes no curve hypothesis."
 [[bind.geometric]]
 model = "minkowski"
@@ -457,7 +466,7 @@ by = ["Causal.minkowski_isCausal"]
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["curve_nested", "inextensible_nested", "causally_arc_connected", "globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-inextensible", "T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "ersthm:consider_subluminal_quasilinear_wave"
@@ -472,7 +481,7 @@ by = ["Causal.minkowski_isCausal"]
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["curve_nested", "inextensible_nested", "causally_arc_connected", "globally_hyperbolic", "tarentin", "local_uniqueness", "slice_restart", "frontier_stays_in"]
-by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier"]
+by = ["T-loc-quasilinear-nesting", "T-loc-quasilinear-inextensible", "T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "ersthm:ThmNotBlocking"
@@ -483,7 +492,7 @@ note = "Thm 4.82 (ghd_02_19.tex:1100, proof 1114–1139). The component A of U�
 [[bind.geometric]]
 model = "quasilinear"
 proves = ["globally_hyperbolic", "tarentin", "one_sided_boundary", "slice_restart", "local_uniqueness", "frontier_stays_in"]
-by = ["T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Causal.ers_lemma_4_86_oneSidedBoundary"]
+by = ["T-loc-quasilinear-reading", "T-loc-quasilinear-causal-ladder", "T-loc-quasilinear-slice", "T-loc-quasilinear-frontier", "Causal.ers_lemma_4_86_oneSidedBoundary", "Lorentz.TimeOrientation.causality_tarentin"]
 
 [[bind]]
 label = "erslem:PropertyTimelike"

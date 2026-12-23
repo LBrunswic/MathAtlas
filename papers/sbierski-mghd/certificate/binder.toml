@@ -64,14 +64,12 @@
 #      `data_local_uniqueness` any two developments of the same data have a common Cauchy sub-development
 #                       (Thm 2.6, second half).
 # Since T-lad-cbg-geometry-nodes (9f5cfce) `rigid`, `germ_extension`, `cauchy_slice` (sort `geometry`),
-# `curves_extend` and `time_function` are ladder nodes. In `open_localisation` are
-# `data_local_uniqueness` (T-lad-development-nodes, behind T-abs-cbg-initial-data, which defines it) and,
-# in Lean but not yet in the ladder, the five facts of Causal.CBG.SingularPast (the [[proposed]] block;
-# T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Open there means that the id is missing,
-# not the proof: each model's entry gives them, flat-gx in Lean.
+# `curves_extend` and `time_function` are ladder nodes; so is strongly_tarentin_future since d127de88,
+# and the four other facts of Causal.CBG.SingularPast are edge hypotheses. Only
+# `data_local_uniqueness` is left in `open_localisation` (T-lad-development-nodes).
 #
-# Models. `smooth-vacuum` is Sbierski's own class (smooth vacuum Einstein): nothing of it is in Lean
-# (the package Lorentz has the metrics and the precausality of their curves, 763b1eea; DEC-147, DEC-307). `flat-gx` (the
+# Models. `smooth-vacuum` is Sbierski's own class (smooth vacuum Einstein). In Lean, for every continuous
+# metric: arc-connected, minimal, tarentin, Z^± = M (lean-lorentz). Push-up, A1, A3, A4 are owed. `flat-gx` (the
 # (Isom, Minkowski)-manifolds of DEC-29) is the hub's model and is in Lean: Causal.CBG.flatGeometry,
 # Causal.CBG.flat_cbg; its A3 and A4 as instances of the ladder definitions are
 # Causal.CBG.flat_germExtFuture / flat_germExtPast (LocalModel.GermExtFuture/Past) and
@@ -140,11 +138,18 @@
 #   calculus through kSide_future; Geometry.K_monotone, derived from the A2 fields) and
 #   exists_minimal_of_isCompact. The 2026-11-20 binder had germ_extension open on this row; dropped.
 # * Lean's CBG takes a GH spacetime M₀ as initial datum; Sbierski's datum is (M̄, ḡ, k̄), and his Thm 2.8
-#   needs Thm 2.6's local uniqueness to compare GHDs that share no M₀: T-abs-cbg-initial-data.
+#   needs Thm 2.6's local uniqueness to compare GHDs that share no M₀: Causal.CBG.InitialData.
 # * Routes replaced in Lean (each recorded in the module's checklist): Lemma 3.3 by lifting causal
 #   curves along a local homeomorphism (no geodesics); Lemma 3.9 by a ≤-minimal point of a compact set
 #   (Zorn, no null geodesics, no openness of C); the GH of the gluings by chains (TwoPiece, ManyPiece),
 #   not timelike curves; the cocycle (3.15) through the ppcm, not through an intersection of CGHDs.
+
+#
+# lean-lorentz, 2026-12-23. The key `lorentz` of a geometric entry lists declarations of the package
+# lean-lorentz (the library Lorentz) that prove part of its `proves` for every continuous time-oriented
+# metric. tools/binder.py resolves lean-causal's names only and ignores the key, so `by` names the
+# targets (T-lor-metric-causality, T-loc-c0-metric-causality, both done). T-bind-lorentz-names folds
+# the key into `by` when the tool reads the package.
 
 # ------------------------------------------------------------------ proposed localisation ids
 # Not yet ladder nodes; each row lists the ones it needs in `open_localisation`. The id is not
@@ -153,52 +158,24 @@
 # cites. A row listing it here would read the edge hypothesis (tools/binder.py resolves both tables).
 [[proposed]]
 id = "data_local_uniqueness"
-lean = "none yet for data (T-abs-cbg-initial-data defines it). Its fixed-background counterpart is the ladder's edge hypothesis local_uniqueness (Causal.Causality.LocalUniqueness); in the CBG setting a common Cauchy development of two developments of one GH datum M₀ exists with no hypothesis (Causal.CBG.isCGHD_range)"
+lean = "Causal.CBG.DataLocalUniqueness (Causal.CBG.InitialData, T-abs-cbg-initial-data, d127de88); not in the ladder yet. Its fixed-background counterpart is the edge hypothesis local_uniqueness (Causal.Causality.LocalUniqueness)"
 target = "T-lad-development-nodes"
 what = "two developments of the same initial data have a common Cauchy sub-development (Sbierski Thm 2.6, second half)"
 
-# The five facts of Causal.CBG.SingularPast (lean-causal/Causal/CBG/SingularPast.lean; DEC-311), fields of
-# Causal.CBG.Geometry on globally hyperbolic spacetimes, S = sing₀(M).
-[[proposed]]
-id = "strongly_tarentin_future"
-lean = "Causal.Causality.StronglyTarentinFuture"
-target = "T-lad-strongly-tarentin-node"
-what = "Z⁺(M) = M: I⁺(p) accumulates at every p"
-
-[[proposed]]
-id = "strongly_tarentin_past_off"
-lean = "Causal.Causality.StronglyTarentinPastOff"
-target = "T-lad-singular-past-hypotheses"
-what = "every point off S is in Z⁻(M); with S = ∅, Z⁻(M) = M"
-
-[[proposed]]
-id = "chronal_past_empty_on"
-lean = "Causal.Causality.ChronalPastEmptyOn"
-target = "T-lad-singular-past-hypotheses"
-what = "I⁻(p) = ∅ at the points of S; vacuous for S = ∅"
-
-[[proposed]]
-id = "k_past_on"
-lean = "Causal.Causality.KPastOn"
-target = "T-lad-singular-past-hypotheses"
-what = "K⁻(p) = J⁻(p) ∖ {p} at the points of S; vacuous for S = ∅"
-
-[[proposed]]
-id = "k_past_dense_on"
-lean = "Causal.Causality.KPastDenseOn"
-target = "T-lad-singular-past-hypotheses"
-what = "a point of S is in the closure of K⁻(x) for every x above it; vacuous for S = ∅"
+# The five facts of Causal.CBG.SingularPast, proposed here until 2026-12-23, are in the ladder:
+# strongly_tarentin_future is a node (T-lad-strongly-tarentin-node, d127de88), the four others are edge
+# hypotheses relative to the set S = sing₀(M) (T-lad-singular-past-hypotheses).
 
 # ------------------------------------------------------------------ §2 the setting
 [[bind]]
 label = "mghddef:globally_hyperbolic_development_ghd"
-ett = ["Causal.CBG.Dev", "Causal.IsCauchyEmbedding"]
+ett = ["Causal.CBG.Dev", "Causal.CBG.DataDev", "Causal.IsCauchyEmbedding"]
 localisation = ["globally_hyperbolic", "absolutely_minimal", "causally_arc_connected", "push_up", "tarentin"]
-note = "Def 2.1 (Maximal_GHD2.tex:360). A GHD is a development `Dev 𝔊 s₀`: a structure, a Cauchy embedding of the datum and a structure morphism. ETT's datum is a GH spacetime M₀; Sbierski's is (M̄, ḡ, k̄), read as the class of developments of Σ under local uniqueness (T-abs-cbg-initial-data). The localisation step is reading the smooth GH Lorentzian manifold as an ETT spacetime: O'Neill's GH gives ETT's (causal, compact diamonds) and the A2 causal facts. Those are the four nodes listed beside globally_hyperbolic and, consumed by the rows that glue, the five facts of Causal.CBG.SingularPast (the [[proposed]] block; DEC-311)."
+note = "Def 2.1 (Maximal_GHD2.tex:360). A GHD is a development `Dev 𝔊 s₀`: a structure, a Cauchy embedding of the datum and a structure morphism. ETT's datum is a GH spacetime M₀; Sbierski's is (M̄, ḡ, k̄), read as the class of developments of Σ under local uniqueness (Causal.CBG.InitialData). The localisation step is reading the smooth GH Lorentzian manifold as an ETT spacetime: O'Neill's GH gives ETT's (causal, compact diamonds) and the A2 causal facts. Those are the four nodes listed beside globally_hyperbolic and, consumed by the rows that glue, the five facts of Causal.CBG.SingularPast (strongly_tarentin_future and the four edge hypotheses at S = ∅; DEC-311). Over a datum Σ with no M₀ a GHD is Causal.CBG.DataDev (Causal.CBG.InitialData, d127de88; partial, unmarked), and the data select a class 𝒟 of them."
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["globally_hyperbolic", "absolutely_minimal", "causally_arc_connected", "push_up", "tarentin"]
-by = ["T-loc-smooth-causal-ladder"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin"]
@@ -210,15 +187,15 @@ by = ["Causal.cosmicString_globallyHyperbolic", "Causal.cosmicString_globallyHyp
 
 [[bind]]
 label = "mghddef:extension"
-ett = ["Causal.CBG.Dev.IsMorphism"]
+ett = ["Causal.CBG.Dev.IsMorphism", "Causal.CBG.DataDev.IsMorphism", "Causal.CBG.DataDev.IsMorphism.injective"]
 localisation = []
 note = "Def 2.2 (Maximal_GHD2.tex:369). An extension is a morphism of developments; Sbierski's 'isometric embedding' is not asked: injectivity is derived (Lemma 3.3, Causal.CBG.injOn_of_injOn_cauchy), as his remark after Lemma 3.3 says."
 
 [[bind]]
 label = "mghddef:PreDefCGHD"
-ett = ["Causal.CBG.CommonSubDev"]
+ett = ["Causal.CBG.CommonSubDev", "Causal.CBG.DataDev.HasCommonSubDev"]
 localisation = []
-note = "Def 2.3 (Maximal_GHD2.tex:374), the symmetric CGHD: ETT def:common_sub_extension with injective morphisms of developments."
+note = "Def 2.3 (Maximal_GHD2.tex:374), the symmetric CGHD: ETT def:common_sub_extension with injective morphisms of developments. Over initial data: Causal.CBG.DataDev.HasCommonSubDev (Causal.CBG.InitialData, d127de88; partial, unmarked)."
 
 [[bind]]
 label = "mghddef:DefCGHD"
@@ -234,46 +211,46 @@ note = "Remark 2.5 (Maximal_GHD2.tex:388). (1) Isometry classes are proper class
 
 [[bind]]
 label = "mghdthm:LocalTheory"
-ett = ["T-abs-cbg-initial-data", "Causal.CBG.Dev.self"]
+ett = ["Causal.CBG.DataLocalUniqueness", "Causal.CBG.dataLocalUniqueness_iff_exists_isMaximalIn", "Causal.CBG.Dev.self"]
 localisation = []
 open_localisation = ["data_local_uniqueness"]
-open_reason = "data_local_uniqueness is not a ladder node and has no Lean definition for data (T-abs-cbg-initial-data defines it, T-lad-development-nodes adds it). Smooth-vacuum: Choquet-Bruhat 1952, cited PDE. Flat-gx: the datum is the GH spacetime M₀ itself (Dev.self), local existence and uniqueness are built in."
-note = "Thm 2.6 (Maximal_GHD2.tex:403), cited. It is pure layer 3 for Einstein (local well-posedness); its ETT role is the hypothesis that makes 'developments of the same data' a directed family (T-abs-cbg-initial-data)."
+open_reason = "data_local_uniqueness has its Lean definition, Causal.CBG.DataLocalUniqueness (d127de88), and no ladder id yet (T-lad-development-nodes, ready). Smooth-vacuum: Choquet-Bruhat 1952, a cited PDE theorem. Flat-gx: the datum is the GH spacetime M₀ itself (Dev.self), and local existence and uniqueness are built in."
+note = "Thm 2.6 (Maximal_GHD2.tex:403), cited. It is pure layer 3 for Einstein (local well-posedness); its ETT role is the hypothesis that makes 'developments of the same data' a directed family: Causal.CBG.DataLocalUniqueness 𝒟, the theorem's second half as a hypothesis (partial, unmarked); 𝒟.Nonempty is its first half. For a connected datum and a non-empty class closed under extension and sub-development it is equivalent to the existence of a maximal member (dataLocalUniqueness_iff_exists_isMaximalIn)."
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = []
-by = ["T-loc-vacuum-slice"]
+by = ["T-loc-vacuum-slice", "T-loc-vacuum-geometry"]
 
 [[bind]]
 label = "mghdthm:CommonExtension"
-ett = ["Causal.CBG.exists_common_extension", "Causal.CBG.exists_ppcm", "Causal.CBG.t2Space_gluing_mcghd", "Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair", "Causal.Causality.TwoPiece.globallyHyperbolic", "T-abs-cbg-initial-data"]
-localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-open_localisation = ["data_local_uniqueness", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
-open_reason = "data_local_uniqueness: T-lad-development-nodes, behind T-abs-cbg-initial-data. Every other localisation property is a ladder node (rigid, germ_extension, cauchy_slice of sort geometry since T-lad-cbg-geometry-nodes); flat-gx proves them in Lean, smooth-vacuum owes them. The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours)."
-note = "Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). Gluing along the MCGHD (Thm 3.4) is Hausdorff because it has no corresponding boundary points (Thm 3.13 + the topological criterion of Causal.GluingHausdorff, T-abs-gluing-hausdorff); its GH is proved by chains (Causal.Causality.TwoPiece.globallyHyperbolic, in Causal.CBG.Ppcm with the Cauchy sides and piece charts, over the two-piece core Causal.Causality.TwoPiece, ETT-layer in Causal.TwoPiece since T-abs-two-piece-hoist), not Sbierski's timelike curves. For two GHDs of the same DATA, take the datum M₀ := their CGHD (Thm 2.6): T-abs-cbg-initial-data."
+ett = ["Causal.CBG.exists_common_extension", "Causal.CBG.exists_ppcm", "Causal.CBG.t2Space_gluing_mcghd", "Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair", "Causal.Causality.TwoPiece.globallyHyperbolic", "Causal.CBG.exists_common_extension_data", "Causal.CBG.DataDev.hasCommonSubDev_iff_hasCommonExtension"]
+localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+open_localisation = ["data_local_uniqueness"]
+open_reason = "data_local_uniqueness has its Lean definition, Causal.CBG.DataLocalUniqueness (d127de88), and no ladder id yet (T-lad-development-nodes, ready). No model provides it: smooth-vacuum cites it (Thm 2.6)."
+note = "Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). Gluing along the MCGHD (Thm 3.4) is Hausdorff because it has no corresponding boundary points (Thm 3.13 + the topological criterion of Causal.GluingHausdorff, T-abs-gluing-hausdorff); its GH is proved by chains (Causal.Causality.TwoPiece.globallyHyperbolic, in Causal.CBG.Ppcm with the Cauchy sides and piece charts, over the two-piece core Causal.Causality.TwoPiece, ETT-layer in Causal.TwoPiece since T-abs-two-piece-hoist), not Sbierski's timelike curves. For two GHDs of the same DATA, take the datum M₀ := their CGHD (Thm 2.6): Causal.CBG.exists_common_extension_data (Causal.CBG.InitialData, d127de88; partial, unmarked), under DataLocalUniqueness and ClosedUnderExtension. What a vacuum model owes is in that module's header."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-by = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "T-loc-vacuum-geometry"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "T-loc-vacuum-geometry", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms", "Causal.CBG.flat_rigid", "Causal.CBG.flat_germExtFuture", "Causal.CBG.flat_germExtPast", "Causal.CBG.flat_slice_future", "Causal.CBG.flat_slice_past", "Causal.CBG.flat_hasTimeFunction", "Causal.CBG.flat_cbg"]
 
 [[bind]]
 label = "mghdthm:MGHD"
-ett = ["Causal.CBG.cbg", "Causal.CBG.maxDev_isUniversal", "Causal.CBG.Dev.IsUniversal.existsUnique_iso", "Causal.CBG.mcghd_cocycle", "Causal.CBG.maxSpace_t2", "Causal.Causality.ManyPiece.globallyHyperbolic", "Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair", "Causal.CBG.Dev.isUniversal_of_small", "T-abs-cbg-initial-data"]
-localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-open_localisation = ["data_local_uniqueness", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
-open_reason = "As Thm 2.7. Also used and not a ladder property: second countability of a GH spacetime with a second-countable Cauchy surface (Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), owed by smooth-vacuum in T-loc-vacuum-geometry. The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours)."
-note = "Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). Glue the small developments along their pairwise MCGHDs (FamilyGlueData; Hausdorff by the family criterion of Causal.GluingHausdorff), cocycle, T2 from the pairs, GH by chains BEFORE second countability (design §6), universality, uniqueness up to unique isomorphism. Sbierski's size bound (GHDs inside M̄ × ℝ, via a timelike flow) is replaced by SmallDev. Universality over all developments of the DATA, not of one M₀, is T-abs-cbg-initial-data."
+ett = ["Causal.CBG.cbg", "Causal.CBG.maxDev_isUniversal", "Causal.CBG.Dev.IsUniversal.existsUnique_iso", "Causal.CBG.mcghd_cocycle", "Causal.CBG.maxSpace_t2", "Causal.Causality.ManyPiece.globallyHyperbolic", "Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair", "Causal.CBG.Dev.isUniversal_of_small", "Causal.CBG.isMaximalIn_ofDev", "Causal.CBG.exists_isMaximalIn", "Causal.CBG.DataDev.IsMaximalIn.exists_iso"]
+localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+open_localisation = ["data_local_uniqueness"]
+open_reason = "data_local_uniqueness has its Lean definition, Causal.CBG.DataLocalUniqueness (d127de88), and no ladder id yet (T-lad-development-nodes, ready). As Thm 2.7. Also used and not a ladder property: second countability of a GH spacetime with a second countable Cauchy surface (Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), owed by smooth-vacuum in T-loc-vacuum-geometry."
+note = "Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). Glue the small developments along their pairwise MCGHDs (FamilyGlueData; Hausdorff by the family criterion of Causal.GluingHausdorff), cocycle, T2 from the pairs, GH by chains BEFORE second countability (design §6), universality, uniqueness up to unique isomorphism. Sbierski's size bound (GHDs inside M̄ × ℝ, via a timelike flow) is replaced by SmallDev. Universality over all developments of the DATA, not of one M₀, is Causal.CBG.InitialData (d127de88; partial, unmarked): exists_isMaximalIn, unique up to isomorphism by DataDev.IsMaximalIn.exists_iso, under DataLocalUniqueness, ClosedUnderExtension and a member. With each embedding unique (exists_isUniversalIn) it also takes SurfaceRigid, the first-order step of Cor 3.2, which T-loc-vacuum-rigid supplies; which form is of record is OQ-183. What a vacuum model owes is in that module's header."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-by = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "T-loc-vacuum-geometry"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "T-loc-vacuum-geometry", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms", "Causal.CBG.flatGeometry", "Causal.CBG.flat_rigid", "Causal.CBG.flat_germExtFuture", "Causal.CBG.flat_germExtPast", "Causal.CBG.flat_slice_future", "Causal.CBG.flat_slice_past", "Causal.CBG.flat_hasTimeFunction", "Causal.CBG.flat_cbg", "Causal.CBG.flat_cbg_ett"]
 
 # ------------------------------------------------------------------ §3.1 the MCGHD
@@ -285,7 +262,7 @@ note = "Lemma 3.1 (Maximal_GHD2.tex:437). Layer 3 for smooth-vacuum (geodesics i
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["rigid"]
-by = ["T-loc-vacuum-rigid-germ"]
+by = ["T-loc-vacuum-rigid"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["rigid"]
@@ -299,7 +276,7 @@ note = "Cor 3.2 (Maximal_GHD2.tex:452). Agreement on Σ propagates to U₁ ∩ U
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["rigid"]
-by = ["T-loc-vacuum-rigid-germ"]
+by = ["T-loc-vacuum-rigid"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["rigid"]
@@ -313,7 +290,7 @@ note = "Lemma 3.3 (Maximal_GHD2.tex:463). Model-free: timelike geodesics replace
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["causally_arc_connected", "time_function"]
-by = ["T-loc-smooth-causal-ladder"]
+by = ["T-loc-c0-globally-hyperbolic", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["causally_arc_connected", "time_function"]
@@ -332,12 +309,12 @@ label = "mghdthm:ExMCGHD"
 ett = ["Causal.CBG.exists_mcghd", "Causal.CBG.mcghd_unique", "Causal.CBG.cauchy_pgcd_geometry", "Causal.isCauchyInclusion_iSup_of_secondCountable", "Causal.isCauchyInclusion_sSup_of_secondCountable", "Causal.IsCauchyInclusion.causallyConvexIn_of_secondCountable", "Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable", "Causal.Causality.inextensible_ordConnectedComponent_of_le"]
 localisation = ["causally_arc_connected", "absolutely_minimal", "rigid", "time_function"]
 open_localisation = ["data_local_uniqueness"]
-open_reason = "Non-emptiness of the family of CGHDs is Thm 2.6 (data_local_uniqueness, T-lad-development-nodes), automatic for ETT's datum M₀."
+open_reason = "data_local_uniqueness has its Lean definition, Causal.CBG.DataLocalUniqueness (d127de88), and no ladder id yet (T-lad-development-nodes, ready). It gives the non-emptiness of the family of CGHDs (Thm 2.6), automatic for ETT's datum M₀."
 note = "Thm 3.4 (Maximal_GHD2.tex:485). The union of all CGHDs: a union of Cauchy inclusions is a Cauchy inclusion (no Zorn), well defined by A1 (Cor 3.2), injective by Lemma 3.3. The proof's 'the corresponding curve segment in U_α is inextendible in U_α' is inextensible_ordConnectedComponent_of_le, ETT-layer since T-abs-hoist-model-free (Causal.CurveComponents), no curve hypothesis. Rebound 2026-11-23 (T-bind-curves-corollaries, DEC-190): the union and its convexity are Causal.isCauchyInclusion_iSup_of_secondCountable, isCauchyInclusion_sSup_of_secondCountable, IsCauchyInclusion.causallyConvexIn_of_secondCountable and Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable (Causal.CExtConnexeSecondCountable, T-abs-c-ext-connexe-second-countable), the originals (isCauchyInclusion_iSup, causallyConvexIn_of_isCauchySurfaceOn, ETT-layer in Causal.CBG.CausalConvex) less `hext : CurvesExtendOn B`, so curves_extend leaves the row and its entries. The rest of the row (exists_mcghd, mcghd_unique, cauchy_pgcd_geometry in Causal.CBG.Pgcd) is over a CBG geometry, ETT layer since T-abs-hoist-cbg-geometry (e8e0bdfd), and takes the curve extension from the ladder's fact, no longer from an A2 field. No E_alpha entry: rigid has no E_α instance in Lean."
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["causally_arc_connected", "absolutely_minimal", "rigid", "time_function"]
-by = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-vacuum-rigid", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["causally_arc_connected", "absolutely_minimal", "rigid", "time_function"]
@@ -353,17 +330,15 @@ note = "Def 3.5 (Maximal_GHD2.tex:527). Pure topology (Causal.GluingHausdorff, T
 [[bind]]
 label = "mghdthm:NotMCGHD"
 ett = ["Causal.CBG.IsCGHD.exists_lt", "Causal.CBG.CGHDData.exists_extension"]
-localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function"]
-open_localisation = ["strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
-open_reason = "The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours)."
+localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 note = "Thm 3.6 (Maximal_GHD2.tex:537, proof 662–702). A strictly larger CGHD from Lemma 3.9's spacelike point, A3 (germ_extension) and A4 (cauchy_slice) — the ladder's consequence at cauchy_slice (CGHDData.exists_extension); Sbierski's convex neighbourhood with V ∩ ∂U ⊆ C is not needed (one germ on O ∋ p). The τ_q construction (time separation, Gauss lemma) is the smooth-vacuum proof of A4, not part of the ETT argument; flat-gx uses cone slices (Causal.CBG.minkowski_coneSlice)."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function"]
-by = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms", "Causal.CBG.flat_germExtFuture", "Causal.CBG.flat_germExtPast", "Causal.CBG.flat_germ_future", "Causal.CBG.flat_slice_future", "Causal.CBG.flat_slice_past", "Causal.CBG.minkowski_coneSlice", "Causal.CBG.flat_hasTimeFunction"]
 
 [[bind]]
@@ -374,7 +349,7 @@ note = "Prop 3.7 (Maximal_GHD2.tex:544, proof 563–581), rebound 2026-11-21 aft
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["push_up", "tarentin", "causally_arc_connected"]
-by = ["T-loc-smooth-causal-ladder"]
+by = ["T-loc-smooth-causal-ladder", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "flat-gx"
 proves = ["push_up", "tarentin", "causally_arc_connected"]
@@ -401,55 +376,49 @@ by = ["Causal.CBG.flat_germExtFuture", "Causal.CBG.flat_germExtPast", "Causal.CB
 [[bind]]
 label = "mghdlem:SpacelikePoint"
 ett = ["Causal.CBG.CGHDData.exists_spacelike_corresponding", "Causal.CBG.IsCorrPair.exists_corresponds_of_le", "Causal.Causality.exists_minimal_of_isCompact", "Causal.Causality.exists_minimal_of_isCompact_on", "Causal.Causality.spacelike_iff"]
-localisation = ["causally_arc_connected", "push_up", "tarentin"]
-open_localisation = ["strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
-open_reason = "The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours). E_alpha by its chronal neighbours, with S = ∅."
+localisation = ["causally_arc_connected", "push_up", "tarentin", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 note = "Lemma 3.9 (Maximal_GHD2.tex:615, proof 627–642). Null geodesic generators replaced by a ≤-minimal point of the compact ∂U ∩ J⁺(Σ) ∩ J⁻(p₀) (Zorn; exists_minimal_of_isCompact, ETT-layer in Causal.CompactMinimal since T-abs-hoist-model-free, with its open-set form exists_minimal_of_isCompact_on, which ERS's Step 2 uses) and the K⁻ cluster argument: no geodesic, no time function, no A3 (CGHDData is A3's GH setting only; rebound 2026-11-21, the A3 entry dropped). The K⁻ calculus comes from the A2 fields (kSide_future: push-up, closed J± by tarentin, the five facts at the singular set, causal arc-connectedness for the acausality of S and the convexity of U, with curves extended by the ladder's fact), and K⁻ is monotone by Geometry.K_monotone. Rebound 2026-12-23 (T-bind-cbg-hoist): curves_extend leaves the row, causally_arc_connected joins it. (3.10) ⇔ ETT's J(Σ, p) ∖ {p} ⊆ U (spacelike_iff); spacelike_iff and IsCorrPair.exists_corresponds_of_le are ETT-layer in Causal.CorrespondingSpacelike since T-abs-hoist-cbg-cores, CGHDData.exists_spacelike_corresponding stays over the CBG geometry. The fixed-background form is ERS's (4.65), Causal.Causality.exists_spacelike_boundary_point."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["causally_arc_connected", "push_up", "tarentin"]
-by = ["T-loc-smooth-causal-ladder"]
+proves = ["causally_arc_connected", "push_up", "tarentin", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["causally_arc_connected", "push_up", "tarentin"]
+proves = ["causally_arc_connected", "push_up", "tarentin", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms"]
 [[bind.geometric]]
 model = "E_alpha"
-proves = ["causally_arc_connected", "push_up", "tarentin"]
-by = ["Causal.cosmicString_pushUp", "Causal.cosmicString_tarentin", "Causal.cosmicString_causallyArcConnected", "Causal.cosmicString_chronalNeighbours"]
+proves = ["causally_arc_connected", "push_up", "tarentin", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["Causal.cosmicString_pushUp", "Causal.cosmicString_tarentin", "Causal.cosmicString_causallyArcConnected", "Causal.cosmicString_chronalNeighbours", "Causal.Causality.ChronalNeighbours.stronglyTarentinFuture"]
 
 [[bind]]
 label = "mghdlem:FuturePoint"
 ett = ["Causal.Causality.exists_lt_Jminus_compl_subset", "Causal.CBG.exists_lt_Jminus_compl_subset_of_cauchy"]
-localisation = ["tarentin", "push_up"]
-open_localisation = ["strongly_tarentin_future", "strongly_tarentin_past_off", "k_past_on", "k_past_dense_on"]
-open_reason = "p ∈ Z⁺ (strongly_tarentin_future) and the density of K⁻(p) in J⁻(p) (the three others, with push-up; Causal.CBG.Geometry.K_dense) are hypotheses of the model-free lemma. The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours). E_alpha by its chronal neighbours, with S = ∅."
+localisation = ["tarentin", "push_up", "strongly_tarentin_future", "strongly_tarentin_past_off", "k_past_on", "k_past_dense_on"]
 note = "Lemma 3.11 (Maximal_GHD2.tex:644, proof 652–658). Model-free: p ∈ Z⁺, closed J±, J⁻(p) ⊆ closure K⁻(p), compact J⁺(S) ∩ J⁻(x), U causally convex — all from the A2 fields at Level A (Causal.CBG.exists_lt_Jminus_compl_subset_of_cauchy, through kSide_future and stronglyTarentinFuture). 'The relation ≤ is closed' replaced by a directed family above p; the past side needs p off the BTZ locus (R4, E_0). It is also ERS Thm 4.64's Step 3, inside the restart SliceRestart of Causal.ErsUniqueness (papers/ers-predictability). exists_lt_Jminus_compl_subset is in the ETT-layer Causal.CorrespondingSpacelike since T-abs-hoist-cbg-cores."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["tarentin", "push_up"]
-by = ["T-loc-smooth-causal-ladder"]
+proves = ["tarentin", "push_up", "strongly_tarentin_future", "strongly_tarentin_past_off", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["tarentin", "push_up"]
+proves = ["tarentin", "push_up", "strongly_tarentin_future", "strongly_tarentin_past_off", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms"]
 [[bind.geometric]]
 model = "E_alpha"
-proves = ["tarentin", "push_up"]
-by = ["Causal.cosmicString_tarentin", "Causal.cosmicString_pushUp", "Causal.cosmicString_chronalNeighbours"]
+proves = ["tarentin", "push_up", "strongly_tarentin_future", "strongly_tarentin_past_off", "k_past_on", "k_past_dense_on"]
+by = ["Causal.cosmicString_tarentin", "Causal.cosmicString_pushUp", "Causal.cosmicString_chronalNeighbours", "Causal.Causality.ChronalNeighbours.stronglyTarentinFuture"]
 
 [[bind]]
 label = "mghdthm:TNDVersion"
 ett = ["Causal.CBG.correspondingSet_mcghd_eq_empty", "Causal.CBG.t2Space_gluing_mcghd", "Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair"]
-localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-open_localisation = ["strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
-open_reason = "The five facts of Causal.CBG.SingularPast are fields A2 of Causal.CBG.Geometry and have no ladder id yet (T-lad-strongly-tarentin-node, T-lad-singular-past-hypotheses). Every entry supplies them: flat-gx by Causal.CBG.flat_singularFlatAxioms with an empty singular set, smooth-vacuum by T-loc-smooth-causal-ladder (S = ∅, Z^± = M from chronal neighbours)."
+localisation = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 note = "Thm 3.13 (Maximal_GHD2.tex:708): Thm 3.6 by tertium non datur on the MCGHD of Thm 3.4 (A1 for the MCGHD, A3 and A4 for the step); with the topological criterion of Causal.GluingHausdorff it is the Hausdorffness of the gluing."
 [[bind.geometric]]
 model = "smooth-vacuum"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
-by = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+by = ["T-loc-c0-globally-hyperbolic", "T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid", "T-loc-vacuum-rigid-germ", "T-loc-vacuum-slice", "Lorentz.TimeOrientation.causality_absolutelyMinimalOn", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.TimeOrientation.causality_tarentin", "Lorentz.TimeOrientation.causality_Zplus", "Lorentz.TimeOrientation.causality_Zminus"]
 [[bind.geometric]]
 model = "flat-gx"
-proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function"]
+proves = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid", "germ_extension", "cauchy_slice", "time_function", "strongly_tarentin_future", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 by = ["Causal.CBG.flat_singularFlatAxioms", "Causal.CBG.flat_rigid", "Causal.CBG.flat_germExtFuture", "Causal.CBG.flat_germExtPast", "Causal.CBG.flat_slice_future", "Causal.CBG.flat_slice_past", "Causal.CBG.flat_hasTimeFunction"]

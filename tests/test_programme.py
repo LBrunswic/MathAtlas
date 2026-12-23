@@ -1471,6 +1471,16 @@ class Binder(unittest.TestCase):
         r = {"label": "thm:x", "ett": ["T-abs-x"], "localisation": ["a"], "open_localisation": ["a"]}
         self.assertEqual(self.errs([r]), [])
 
+    def test_a_binder_resolves_lorentz_names_and_the_ladder_does_not(self):
+        import binder as bd
+        name = "Lorentz.TimeOrientation.causality_tarentin"
+        self.assertIn(name, bd.lean_names())
+        self.assertIn("Causal.CBG.cbg", bd.lean_names())
+        self.assertNotIn(name, ld.lean_names())
+        self.assertFalse(bd.ref_ok("TimeOrientation.causality_tarentin", bd.lean_names(), set()))
+        self.assertFalse(bd.ref_ok("Lorentz.no_such_theorem", bd.lean_names(), set()))
+        self.assertEqual(sorted({k[0] for k in ld._INDEX}), ["Causal", "Lorentz"])    # one entry each
+
     def test_lean_names_resolve_namespace_exactly(self):
         for x in ("toC", "Causal.B.toC"):        # B.toC is declared: a suffix either way
             r = {"label": "thm:x", "ett": [x]}

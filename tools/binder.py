@@ -20,7 +20,7 @@ A binder is papers/<slug>/certificate/binder.toml, authored by the programme-pla
 Every label, ladder id, Lean name and target id must resolve; every localisation property must be
 provided by some geometric entry (or the row says `open_localisation = ["..."]` with a reason).
 A Lean name resolves namespace-exactly, as in tools/ladder.py: it is the full name of a declaration
-of lean-causal/Causal (namespace and section blocks read, comments blanked); a dotted suffix of a
+of lean-causal/Causal or lean-lorentz/Lorentz (layer 3's package, DEC-307; namespace and section blocks read, comments blanked); a dotted suffix of a
 declared name, or a declared name that is a suffix of it, is not enough.
 """
 import glob
@@ -33,6 +33,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import ladder as ld  # noqa: E402
 
+LORENTZ_ROOT = os.path.join(ROOT, "lean-lorentz")
 PROGRAMME = os.path.join(ROOT, "programme", "roadmap.toml")
 
 
@@ -45,8 +46,13 @@ def binders(slugs=None):
     return out
 
 
+def lean_names():
+    """The full names a binder may cite: those of lean-causal and of lean-lorentz."""
+    return ld.lean_names() | ld.lean_names(LORENTZ_ROOT, "Lorentz")
+
+
 def ref_ok(x, names, targets):
-    """A programme target id, or a Lean full name of lean-causal/Causal (namespace-exact)."""
+    """A programme target id, or a Lean full name of lean_names (namespace-exact)."""
     return x in targets if x.startswith("T-") else ld.resolves(x, names)
 
 
@@ -97,7 +103,7 @@ def main(argv):
         sys.exit(__doc__)
     cmd, slugs = argv[0], argv[1:]
     bs = binders(slugs)
-    names = ld.lean_names()   # the declarations' full names
+    names = lean_names()   # the declarations' full names
     lad = ld.load()
     ladder_ids = {p["id"] for p in lad.get("property", [])}
     edge_ids = {e["id"] for e in lad.get("edge_hypothesis", []) if e.get("id")}

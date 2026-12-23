@@ -494,9 +494,10 @@ def refuted(data, clo=None, off=False):
     return bad
 
 
-def lean_names(root=LEAN_ROOT):
-    """The full names of the declarations of lean-causal/Causal (lean_index's)."""
-    return set(lean_index(root)["decls"])
+def lean_names(root=LEAN_ROOT, lib="Causal"):
+    """The full names of the declarations of lean-causal/Causal (lean_index's), or of another package's
+    strict library `lib` at `root`. The ladder reads lean-causal only; tools/binder.py reads lean-lorentz too."""
+    return set((lean_index(root) if lib == "Causal" else lean_index(root, lib))["decls"])
 
 
 def resolves(name, names):
@@ -1181,18 +1182,20 @@ def _signature(code, pos):
 _INDEX = {}
 
 
-def lean_index(root=LEAN_ROOT):
-    """Memoised _lean_index, keyed on the root and every source's size and mtime."""
-    files = sorted(glob.glob(os.path.join(root, "Causal", "**", "*.lean"), recursive=True))
-    key = (os.path.abspath(root), tuple((f, os.stat(f).st_mtime_ns, os.stat(f).st_size) for f in files))
+def lean_index(root=LEAN_ROOT, lib="Causal"):
+    """Memoised _lean_index, keyed on the root, the library and every source's size and mtime; one
+    entry is kept per library."""
+    files = sorted(glob.glob(os.path.join(root, lib, "**", "*.lean"), recursive=True))
+    key = (lib, os.path.abspath(root), tuple((f, os.stat(f).st_mtime_ns, os.stat(f).st_size) for f in files))
     if key not in _INDEX:
-        _INDEX.clear()
-        _INDEX[key] = _lean_index(root)
+        for k in [k for k in _INDEX if k[0] == lib]:
+            del _INDEX[k]
+        _INDEX[key] = _lean_index(root, lib)
     return _INDEX[key]
 
 
-def _lean_index(root=LEAN_ROOT):
-    """What emit-lean reads off the Causal library's sources, without Lean:
+def _lean_index(root=LEAN_ROOT, lib="Causal"):
+    """What emit-lean reads off the Causal library's sources (or those of `lib`), without Lean:
     `decls`   fully qualified name -> module, for every declaration (namespaces tracked);
     `imports` module -> the Causal modules its header imports;
     `sigs`    fully qualified name -> (explicit binders, type), for every `def` and `abbrev`;
@@ -1200,7 +1203,7 @@ def _lean_index(root=LEAN_ROOT):
     `generated` the modules whose first line is emit-lean's GENERATED line (T-tac-ladder-dual-key: a
               hand-written Causal/Ladder/Dual.lean is never overwritten)."""
     decls, imports, sigs, tsigs, generated = {}, {}, {}, {}, set()
-    for f in sorted(glob.glob(os.path.join(root, "Causal", "**", "*.lean"), recursive=True)):
+    for f in sorted(glob.glob(os.path.join(root, lib, "**", "*.lean"), recursive=True)):
         mod = os.path.relpath(f, root)[:-len(".lean")].replace(os.sep, ".")
         with open(f, encoding="utf-8") as fh:
             raw = fh.read()
@@ -1221,7 +1224,7 @@ def _lean_index(root=LEAN_ROOT):
                     continue
                 m = IMPORT.match(s)
                 if m:
-                    if m.group(1).startswith("Causal."):
+                    if m.group(1).startswith(lib + "."):
                         imports[mod].append(m.group(1))
                     continue
                 header = False

@@ -69,7 +69,7 @@
 #     T-lad-c0-extension-nodes, e9adc425; only strongly_causal implies it, the ladder's 21 [[open]] pairs
 #     argued to fail). Its entries are model C0 (T-lor-metric-causality and T-loc-c0-metric-causality, in the
 #     package Lorentz by DEC-310; locally_strongly_causal by Lemma 2.4's cone
-#     sandwich, T-loc-c0-chart-diameter) and, for Lemma 2.17 alone, the hub's models as ambient spacetimes;
+#     sandwich, T-loc-c0-cone-sandwich) and, for Lemma 2.17 alone, the hub's models as ambient spacetimes;
 #   * the EMBEDDED spacetime N = ι⁻¹(…) (Minkowski, the Schwarzschild exterior, interior, maximal):
 #     causally_arc_connected (for the identification, (3)) and future one-connectedness (the node
 #     future_one_connected). Its entries are model minkowski and model schwarzschild.
@@ -78,8 +78,8 @@
 # EuclideanSpace; its metric facts (timelike diameter) go in DEC-147's package. `schwarzschild`: the
 # maximal analytic Schwarzschild spacetime of §4.1 (d ≥ 3) and its regions, a member of the class
 # smooth-vacuum that the paper treats; nothing of it is in Lean (T-loc-schwarzschild-model, behind
-# T-loc-smooth-causal-ladder; the package Lorentz exists, 763b1eea, DEC-307). `smooth-vacuum`: smooth ambient spacetimes (the C^∞ case
-# of Lemma 2.17, e.g. M_ext ↪ M_max), through T-loc-smooth-causal-ladder. `E_alpha` (DEC-188: the 3+1
+# T-loc-schwarzschild-plane and T-lor-warped-product; the package Lorentz exists, 763b1eea, DEC-307). `smooth-vacuum`: smooth ambient spacetimes (the C^∞ case
+# of Lemma 2.17, e.g. M_ext ↪ M_max), a case of C0's lemmas. `E_alpha` (DEC-188: the 3+1
 # cosmic string Causal.cosmicString α of record, α_H = α/2π, the 2+1 massive α its corollary), `E_0`
 # (DEC-159's BTZ case: I⁻ = ∅ ≠ I⁺ at a BTZ point, why the hypothesis is one-sided) and `flat-gx`
 # (Causal.CBG.flat_singularFlatAxioms) appear on Lemma 2.17 only, as ambient spacetimes: that is where
@@ -106,8 +106,8 @@
 #   points qualify, exists_leaving_of_frontier_subset_Zplus); and it is local
 #   (exists_leaving_of_local: arc-connectedness and the chronal neighbour asked near ∂ι(M) only). The
 #   curve is future or past (D = C ∨ D = C.dual), Sbierski's 'otherwise reverse the time orientation'
-#   (:485). Its layer 3 for Sbierski's class C0 is a target (T-loc-c0-metric-causality); for minkowski
-#   and E_alpha it is in Lean.
+#   (:485). Its layer 3 is in Lean for the class C0 with M̃ time-oriented (lean-lorentz,
+#   T-loc-c0-metric-causality, ce9ff158), and for minkowski and E_alpha.
 # * Prop 2.6 (I^± open) is an AXIOM of an ETT causality (defi:causalite, Causal/Causality.lean:264–266,
 #   Causal.Causality.isOpen_Iplus): in ETT it is what makes a C⁰ metric's curve relation a causality
 #   at all, so its proof is the C0 model's layer 3, not a theorem of the ETT layer. Sbierski's remark
@@ -192,6 +192,13 @@
 #   Thm 3.1 Step 1.2: s₀ ∈ (0, ε), the vertex γ̃(−s₀), :528, :621): notational.
 # * :589 (Thm 3.1 Step 2.2) writes γ(1) = (Δ, 0, …, 0) for λ(1), the curve of that step being λ: a typo.
 
+#
+# lean-lorentz, 2026-12-23. The key `lorentz` of a geometric entry lists declarations of the package
+# lean-lorentz (the library Lorentz) that prove part of its `proves` for every continuous time-oriented
+# metric. tools/binder.py resolves lean-causal's names only and ignores the key, so `by` names the
+# targets (T-lor-metric-causality, T-loc-c0-metric-causality, both done). T-bind-lorentz-names folds
+# the key into `by` when the tool reads the package.
+
 # ------------------------------------------------------------------ proposed localisation ids
 # None since 2026-11-27. future_one_connected and locally_strongly_causal, proposed here, are ladder
 # nodes (T-lad-future-one-connected-node, f92836fe; T-lad-c0-extension-nodes, e9adc425). The last
@@ -208,7 +215,7 @@ findings = ["§1 (:153–158) justifies the identification (1.2) by the exterior
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -237,7 +244,7 @@ note = "Def 2.1 (:235–237): piecewise smooth timelike curves, one-sided tangen
 [[bind.geometric]]
 model = "C0"
 proves = ["causally_arc_connected"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
+by = ["Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected"]
@@ -245,7 +252,7 @@ by = ["Causal.minkowski_causallyArcConnected"]
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["causally_arc_connected"]
-by = ["T-loc-smooth-causal-ladder"]
+by = ["Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "schwdef:future_past_directed"
@@ -255,7 +262,7 @@ note = "Def 2.2 (:239–246): future/past directed, p ≪ q by a future directed
 [[bind.geometric]]
 model = "C0"
 proves = ["causally_arc_connected"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
+by = ["Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected"]
@@ -263,7 +270,7 @@ by = ["Causal.minkowski_causallyArcConnected"]
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["causally_arc_connected"]
-by = ["T-loc-smooth-causal-ladder"]
+by = ["Lorentz.TimeOrientation.causality_causallyArcConnected"]
 
 [[bind]]
 label = "schwrem:setting_above_definition_time_oriented"
@@ -279,7 +286,7 @@ note = "Lemma 2.4 (:258–288): a near-Minkowskian chart along a timelike curve.
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "locally_strongly_causal"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere"]
 
 [[bind]]
 label = "schwprop:FutureOpen"
@@ -289,7 +296,7 @@ note = "Prop 2.6 (:291–306): I^±(p, M) open for a continuous metric. In ETT t
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
+by = ["Lorentz.TimeOrientation.isOpen_lt_right", "Lorentz.TimeOrientation.isOpen_lt_left"]
 [[bind.geometric]]
 model = "minkowski"
 proves = []
@@ -365,11 +372,11 @@ by = ["T-loc-schwarzschild-model"]
 label = "schwdef:extension"
 ett = ["Causal.Causality.exists_leaving_of_isOpenEmbedding", "Causal.ChartIso", "Causal.IsSpacetimeExtension", "Causal.IsSpacetimeExtension.rel_top_iff", "Causal.IsSpacetimeExtension.image_Iplus_inter_Iminus", "Causal.IsSpacetimeExtension.dual"]
 localisation = []
-note = "Def 2.15 (:403–411): a C^k-extension is a smooth isometric embedding ι : M ↪ M̃ of the same dimension onto a proper subset (connected manifolds, so ∂ι(M) ≠ ∅, footnote :406). ETT: an open embedding with proper range (all Lemma 2.17 uses of ι: IsOpenEmbedding, range ι ≠ univ; same dimension ⇒ open image is invariance of domain, layer 3) which is causally an isomorphism onto the open ι(M) (the isometry: Causal.ChartIso along ι, Causal/GXStructure.lean:86), so that M's causality is the restriction of M̃'s to ι(M) (Rem 2.3). The notion is Causal.IsSpacetimeExtension CN C ι (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160): ι an open embedding with range ι ≠ M̃ which is a Causal.ChartIso along ι, [Nonempty N] (a manifold is non-empty, footnote :406); N's relations on every open are M̃'s on its image (rel_top_iff; the diamonds, image_Iplus_inter_Iminus), and it is invariant under time reversal (dual). Readings taken, disclosed in the module: M̃ is time-oriented (R3, OQ-115); N's connectedness (Sbierski's tacit convention, :401) is not asked, only M̃ preconnected being used (Lemma 2.17); smoothness, the isometry and the dimension enter only through openness and the causality. Whether the notion should carry more (an IsEMorphism field, N connected) is the closer's question 1, proposed as an OQ by the planner. Proving that a C⁰ isometric embedding is such a map is the C0 model's."
+note = "Def 2.15 (:403–411): a C^k-extension is a smooth isometric embedding ι : M ↪ M̃ of the same dimension onto a proper subset (connected manifolds, so ∂ι(M) ≠ ∅, footnote :406). ETT: an open embedding with proper range (all Lemma 2.17 uses of ι: IsOpenEmbedding, range ι ≠ univ; same dimension ⇒ open image is invariance of domain, layer 3) which is causally an isomorphism onto the open ι(M) (the isometry: Causal.ChartIso along ι, Causal/GXStructure.lean:86), so that M's causality is the restriction of M̃'s to ι(M) (Rem 2.3). The notion is Causal.IsSpacetimeExtension CN C ι (Causal.C0ExtensionSkeleton, T-abs-c0-extension-skeleton, 1faaa160): ι an open embedding with range ι ≠ M̃ which is a Causal.ChartIso along ι, [Nonempty N] (a manifold is non-empty, footnote :406); N's relations on every open are M̃'s on its image (rel_top_iff; the diamonds, image_Iplus_inter_Iminus), and it is invariant under time reversal (dual). Readings taken, disclosed in the module: M̃ is time-oriented (R3, OQ-115); N's connectedness (Sbierski's tacit convention, :401) is not asked, only M̃ preconnected being used (Lemma 2.17); smoothness, the isometry and the dimension enter only through openness and the causality. Whether the notion should carry more (an IsEMorphism field, N connected) is the closer's question 1, proposed as an OQ by the planner. A C¹ injective isometric map of equal finite dimension preserving the time orientation is such a map when its range is proper: Lorentz.Metric.IsIsometricMap.isSpacetimeExtension (T-loc-c0-metric-causality, ce9ff158); for M connected the orientation is preserved up to reversing M̃'s (isSpacetimeExtension_or_dual), so of OQ-115 only the time-orientability of M̃ remains."
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
+by = ["Lorentz.Metric.IsIsometricMap.isSpacetimeExtension", "Lorentz.Metric.IsIsometricMap.isSpacetimeExtension_or_dual"]
 
 [[bind]]
 label = "schwrem:course_question_extendibility_also"
@@ -381,15 +388,15 @@ note = "Rem 2.16 (:413–421). (1) Extendibility matters for non-smooth M too: t
 label = "schwlem:ExtensionLemma"
 ett = ["Causal.Causality.exists_leaving_of_isOpenEmbedding", "Causal.Causality.exists_leaving_of_hasChronalNeighbourEverywhere", "Causal.Causality.exists_leaving_of_isOpenEmbedding_of_chronalNeighbours", "Causal.Causality.futureBoundary_union_pastBoundary_nonempty_iff"]
 localisation = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
-note = "Lemma 2.17 (:425–440), locating the extension; DEC-159 (OQ-51). Layer 1 in Lean, ETT layer, sorry-free: Causal.Causality.exists_leaving_of_isOpenEmbedding (Causal/LocateExtension.lean:418; the ladder's consequence at causally_arc_connected, programme/ladder.toml, the boundary form) takes M̃ connected ([PreconnectedSpace M]) and causally arc-connected, ι an open embedding of a non-empty space with range ι ≠ M̃, and HasChronalNeighbour at every frontier point of ι(N) (an edge hypothesis, DEC-159), and gives a chronal curve of C or C.dual in ι(N) on [0, 1) ending on ∂ι(N), chronal in the spacetime ι(N) on every [0, s], s < 1. That edge hypothesis is the ladder's [[edge_hypothesis]] chronal_neighbour_at_boundary (T-lad-edge-hypotheses; the row cites it beside the node since T-bind-edge-hypotheses, 2026-11-27). The node has_chronal_neighbour (Causal.Causality.HasChronalNeighbourEverywhere) gives it at every point, which is how each model entry proves it: exists_leaving_of_hasChronalNeighbourEverywhere (Causal/ChronalNeighbourBridge.lean:269, the ladder's consequence at has_chronal_neighbour ∧ causally_arc_connected); with chronal_neighbours, exists_leaving_of_isOpenEmbedding_of_chronalNeighbours (:293). Sharp: one frontier point with a chronal neighbour is necessary and sufficient (futureBoundary_union_pastBoundary_nonempty_iff, LocateExtension.lean:354), and without it the lemma is false (Causal.not_exists_leaving_bare, :648: the isolated line, causally arc-connected, causally open and plain; by Causal.isolatedLine_separates also globally hyperbolic, causally compact and strongly causal, so no global causality condition replaces the hypothesis). Both localisation properties are of the EXTENSION M̃ (header): Sbierski's proof uses connectedness of M̃, openness of ι(M) and of I^± (an ETT axiom), and 'Let q̃ ∈ I⁻(p̃, Ũ)' (:431), i.e. a chronal neighbour at p̃, on one side. ETT is more general (header, findings): one-sided (BTZ points, Causal.closedHalfLine_oneSided, exists_leaving_of_frontier_subset_Zplus), local (exists_leaving_of_local), only ι(M) open used. Layer 3 per ambient class: C0 is Sbierski's (any C^k, k ∈ ℕ); smooth-vacuum the C^∞ case, and schwarzschild as an ambient of its own regions (M_ext ↪ M_max, M_int ↪ M_max, the classical extensions; T-loc-schwarzschild-model); minkowski and E_alpha in Lean; E_0 and flat-gx through T-loc-e0-has-chronal-neighbour's lemma for every SingularFlatAxioms causality (Causal.Causality.SingularFlatAxioms.hasChronalNeighbourEverywhere, from the field mem_Zplus; the E₀ instance Causal.E0.hasChronalNeighbourEverywhere; Causal.Model.E0ChronalNeighbour, 524cc76; at a BTZ point the future disjunct only). The inextensibility of the leaving curve in ι(N), which the lemma does not address, is Causal.Causality.futureInextensible_of_leaving on a Hausdorff M̃ (T-abs-schw-causal-lemmas)."
+note = "Lemma 2.17 (:425–440), locating the extension; DEC-159 (OQ-51). Layer 1 in Lean, ETT layer, sorry-free: Causal.Causality.exists_leaving_of_isOpenEmbedding (Causal/LocateExtension.lean:418; the ladder's consequence at causally_arc_connected, programme/ladder.toml, the boundary form) takes M̃ connected ([PreconnectedSpace M]) and causally arc-connected, ι an open embedding of a non-empty space with range ι ≠ M̃, and HasChronalNeighbour at every frontier point of ι(N) (an edge hypothesis, DEC-159), and gives a chronal curve of C or C.dual in ι(N) on [0, 1) ending on ∂ι(N), chronal in the spacetime ι(N) on every [0, s], s < 1. That edge hypothesis is the ladder's [[edge_hypothesis]] chronal_neighbour_at_boundary (T-lad-edge-hypotheses; the row cites it beside the node since T-bind-edge-hypotheses, 2026-11-27). The node has_chronal_neighbour (Causal.Causality.HasChronalNeighbourEverywhere) gives it at every point, which is how each model entry proves it: exists_leaving_of_hasChronalNeighbourEverywhere (Causal/ChronalNeighbourBridge.lean:269, the ladder's consequence at has_chronal_neighbour ∧ causally_arc_connected); with chronal_neighbours, exists_leaving_of_isOpenEmbedding_of_chronalNeighbours (:293). Sharp: one frontier point with a chronal neighbour is necessary and sufficient (futureBoundary_union_pastBoundary_nonempty_iff, LocateExtension.lean:354), and without it the lemma is false (Causal.not_exists_leaving_bare, :648: the isolated line, causally arc-connected, causally open and plain; by Causal.isolatedLine_separates also globally hyperbolic, causally compact and strongly causal, so no global causality condition replaces the hypothesis). Both localisation properties are of the EXTENSION M̃ (header): Sbierski's proof uses connectedness of M̃, openness of ι(M) and of I^± (an ETT axiom), and 'Let q̃ ∈ I⁻(p̃, Ũ)' (:431), i.e. a chronal neighbour at p̃, on one side. ETT is more general (header, findings): one-sided (BTZ points, Causal.closedHalfLine_oneSided, exists_leaving_of_frontier_subset_Zplus), local (exists_leaving_of_local), only ι(M) open used. Layer 3 per ambient class: C0 is Sbierski's (any C^k, k ∈ ℕ), in Lean for a time-oriented M̃ (lean-lorentz, ce9ff158: Lorentz.Metric.IsIsometricMap.exists_leaving, and exists_timelikeArc_leaving with one C¹ timelike arc); smooth-vacuum the C^∞ case, and schwarzschild as an ambient of its own regions (M_ext ↪ M_max, M_int ↪ M_max, the classical extensions; T-loc-schwarzschild-model); minkowski and E_alpha in Lean; E_0 and flat-gx through T-loc-e0-has-chronal-neighbour's lemma for every SingularFlatAxioms causality (Causal.Causality.SingularFlatAxioms.hasChronalNeighbourEverywhere, from the field mem_Zplus; the E₀ instance Causal.E0.hasChronalNeighbourEverywhere; Causal.Model.E0ChronalNeighbour, 524cc76; at a BTZ point the future disjunct only). The inextensibility of the leaving curve in ι(N), which the lemma does not address, is Causal.Causality.futureInextensible_of_leaving on a Hausdorff M̃ (T-abs-schw-causal-lemmas)."
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
+by = ["Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected", "Lorentz.Metric.IsIsometricMap.exists_leaving", "Lorentz.Metric.IsIsometricMap.exists_timelikeArc_leaving"]
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
-by = ["T-loc-smooth-causal-ladder", "Causal.Causality.ChronalNeighbours.hasChronalNeighbourEverywhere"]
+by = ["Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
@@ -421,7 +428,7 @@ note = "Thm 3.1 (:475–624). Step 1: Lemma 2.17 (exists_leaving_of_isOpenEmbedd
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -437,7 +444,7 @@ note = "Thm 4.9 (:778–781, proof from Thms 4.10, 4.11 at :797–813). Lemma 2.
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter", "Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere", "Lorentz.TimeOrientation.causality_causallyArcConnected"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -451,7 +458,7 @@ note = "Thm 4.10 (:785–788, proof :1077–1079 'analogous to the proof of Theo
 [[bind.geometric]]
 model = "C0"
 proves = ["locally_strongly_causal"]
-by = ["T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -466,7 +473,7 @@ note = "Thm 4.11 (:790–793, proof :1559–1993): no C⁰-extension of M_int in
 [[bind.geometric]]
 model = "C0"
 proves = ["locally_strongly_causal"]
-by = ["T-loc-c0-chart-diameter"]
+by = ["T-loc-c0-cone-sandwich", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
