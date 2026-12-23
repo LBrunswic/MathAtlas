@@ -1,0 +1,45 @@
+{
+ "target": "T-bbs-pospos-normalisation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial: right. (1) lam_spec: existence, lambda != 0, and uniqueness of l in P = B_a parab(l) B_a^-1 with a = F(u)/2; lam is a total function (0 when no l exists). IsParabolic is trSq = 4 and != 1 on PSL(2,R), so the sign of the SL2 lift does not matter; exists_parab_of_baseU treats both lifts. What is unique is the l of the conjugation, not the l for which the surfaces are HS-isomorphic: that is not stated. hyperbolic_fixes_baseU is genuine (diag(2,1/2), trSq > 4). (2) Theta_spec: an HS-isomorphism between PosposGlue.surgered at (baseU, parab lambda) and at (u, P), with explicit formulas on both charts, cut leaf, IsoFutLeafRel 1 (iff), isoFolLeaf 1, region -> dsBand. (3) surgery_spec speaks of surgered at (u, P) and of lam u P. ccc_iff, the count, compact_iff_ccc and causal have no hidden existential; JoinsOnCompletion is existential in the link circle, the cut chart (at baseU) and Phi, as the strict theorem is, and is disclosed in SCOPE (c). (4) past_boundary_DI is an iff over every point of the torus; the frontier version is proved too; surgery_at_every_photon quantifies over every lift u and every parabolic P fixing it. The surgery in D_J is not covered. Instances concrete at zeta = 1. The sign of lambda is not decided anywhere."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true on a copy of the file with #print axioms appended: no error or warning. The 25 theorems of the REPORT's decls depend on propext, Classical.choice, Quot.sound only. No lake build, as dispatched. No full-name clash under GX.PosposNormalisation."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposNormalisation.lean:80",
+   "what": "SCOPE (b), and the REPORT's hypothesis note « The component D_J is GX.TorusSwap.swap_spec, not repeated », can be read as saying that swap_spec settles the surgery in D_J. swap_spec is about the unsurgered torus: it exchanges D_I and D_J and carries K over u to K over R_pi u. No declaration defines the surgery at a photon over X < 0 (PosposGlue.Space needs X(u) > 0). Moreover R_pi negates F, so it carries V+ to the side F < F(R_pi u): in the image of a surgery the parabolic acts on the side of smaller F (PosposBoth.strip_two, at baseU), and a rule « P on the side F > F_0 » copied to D_J would give the inverse parabolic.",
+   "fix": "SCOPE (b): « The photons over X < 0 are not treated: PosposGlue.Space is defined for X(u) > 0 only. GX.TorusSwap.swap_spec gives the involution of the torus exchanging D_I and D_J and carrying the closed leaf over u to the one over R_pi u; that a surgery in D_J is the image of one in D_I is not stated here. As R_pi negates F, the image has its parabolic on the side F < F(R_pi u). »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposNormalisation.lean:83",
+   "what": "SCOPE (c) and (e) do not say that JoinsOnCompletion leaves the holonomy of the link untied to P (the strict docstring of region_leaf_every_completed says so for P_lambda), nor that the other completed-surface statements are not transported to (u, P): completed_ccc_meets_iff, completed_ccc_avoids, completed_exists_two_closed_leaves. For lambda >= -tanh(zeta/4) nothing is stated on a completed surface at (u, P), while l.2168-2169 speaks of the resulting spacetime with x and y singular. hasCCC_otherComponent is not transported either.",
+   "fix": "Add to (c): « The holonomy of the link is not related to P in the statement. » Add to (e): « On a completed surface at (u, P): the threshold, the causality and the two closed leaves (strict at baseU: completed_ccc_meets_iff, completed_ccc_avoids, completed_exists_two_closed_leaves). The closed causal curve of the other component (hasCCC_otherComponent, at baseU). »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposNormalisation.lean:1602",
+   "what": "The docstring, and the module docstring's line on half_instance_other_regimes, say that the two P have lambda = 1 and lambda = -tanh(1/4). The statement gives only « parabolic » and the counts; the values of lambda are lam_PHalf.",
+   "fix": "Cite lam_PHalf for the two values, or add lam uHalf (PHalf 1) = 1 and lam uHalf (PHalf (-tanh(1/4))) = -tanh(1/4) to the statement."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-normalisation/REPORT.json",
+   "what": "kb_proposals: the first says « any statement » and « any (u, P) », but Theta needs X(u) > 0 and P parabolic, and transports only what an HS-isomorphism preserves; the second gives only « compatible with j1 » where Causal.Gluing.desc needs g1 (j1 w) = g2 (j2 w) on the overlap; the third repeats kb entry 0971, and GX.parab is in GX/Singular/Quotient.lean.",
+   "fix": "Use the texts given in the audit's hand-back; drop the third."
+  }
+ ]
+}

@@ -245,6 +245,7 @@ import GX.BBS.HSPosposLeafPast
 import GX.BBS.HSPosposLeafCover
 import GX.BBS.HSPosposLeafEvery
 import GX.BBS.HSPosposClosedLeaves
+import GX.BBS.HSPosposNormalisation
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular
 import GX.BBS.HSTorusSwap

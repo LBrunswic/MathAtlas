@@ -1052,3 +1052,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1047](entries/1047-near-a-point-y-of-the-future-arc-of-a-de.md) | pattern | Near a point y of ∂ℍ²₊ the future arc of a de Sitter point stays near y |
 | [1048](entries/1048-antipodal-a-with-exchanges-and-and-also.md) | pattern | antipodal A with −ε exchanges ∂ℍ²₊ and ∂ℍ²₋ and also future and past half-leaves |
 | [1049](entries/1049-a-leaf-ray-that-converges-to-a-photon-is.md) | pattern | A leaf ray that converges to a photon is injective without any causality hypothesis |
+| [1050](entries/1050-pass-from-baseu-parab-l-to-a-photon-u-an.md) | pattern | Pass from baseU, parab l to a photon u and a parabolic P fixing it with PosposNormalisation.Theta |
+| [1051](entries/1051-build-an-isomorphism-between-two-posposg.md) | pattern | Build an isomorphism between two PosposGlue.Space from homeomorphisms of the two pieces |

@@ -80,9 +80,11 @@ it is `GX.PosposLeafEvery.cutPt`), `B_ζ = HS.boost 1 ζ`, and the return map is
   necessary »).
 * **(f) The photon.** The headline, the count, the completed surface and the instances are at the
   photon `u₀ = baseU` with `P = parab λ`. The leaf of a fixed label (`isoFolLeaf_of_returnFixed`),
-  `disjoint_leafSet` and `isCCCLeaf_leafSet` hold for any `u₀` over `X > 0` and any `P` fixing it. The reduction of
-  an arbitrary photon `x` of l.2165, with a parabolic fixing it, to `baseU` and `parab λ` is not
-  proved.
+  `disjoint_leafSet` and `isCCCLeaf_leafSet` hold for any `u₀` over `X > 0` and any `P` fixing it. The count and the CCC leaves at
+  an arbitrary photon `x` of the past boundary of `D_I` (l.2165), with an arbitrary parabolic fixing
+  it, are in `GX.BBS.HSPosposNormalisation` (`surgery_spec`, `surgery_at_every_photon`), by an
+  HS-isomorphism with the surface at `baseU` and `parab λ` for the `λ` of `lam_spec`;
+  `completed_exists_two_closed_leaves` is not transported there.
 * **(g) Nothing printed is asserted or refuted.**
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
