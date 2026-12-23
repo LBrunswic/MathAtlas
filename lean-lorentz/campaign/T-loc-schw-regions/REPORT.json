@@ -1,0 +1,287 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-regions",
+ "files": [
+  "scaffold/LorentzScaffold/Schwarzschild.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Radial.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Regions.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Coordinates.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Isometries.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Curves.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Spacetime.lean",
+  "scaffold/LorentzScaffold/Schwarzschild/Joining.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-regions/Probe.lean",
+  "campaign/T-loc-schw-regions/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 75 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None proposed. Section 4.1 has no ledger row, and the target closes no row by itself.",
+ "hypotheses": "d >= 3 and m > 0 only, as [Fact (3 <= d)] and [Fact (0 < m)]. The theorems with r^* have 0 <= c, c the point where r^* vanishes (the paper: c > r_+).",
+ "definitions_against_the_print": [
+  {
+   "print": ":641 r_+ = (2m)^{1/(d-2)}, D(r) = 1 - 2m/r^{d-2} = 1 - r_+^{d-2}/r^{d-2}",
+   "lean": [
+    "Lorentz.Schwarzschild.rPlus",
+    "Lorentz.Schwarzschild.D",
+    "Lorentz.Schwarzschild.D_eq",
+    "Lorentz.Schwarzschild.rPlus_pow",
+    "Lorentz.Schwarzschild.D_rPlus",
+    "Lorentz.Schwarzschild.D_pos_iff",
+    "Lorentz.Schwarzschild.D_neg_iff"
+   ],
+   "verdict": "the same, for every d >= 3; the horizon is at (2m)^{1/(d-2)}, not at 2m, when d > 3"
+  },
+  {
+   "print": ":645 M_ext = R x ](2m)^{1/(d-2)}, oo[ x S^{d-1}; :659 M_int = R x ]0, (2m)^{1/(d-2)}[ x S^{d-1}",
+   "lean": [
+    "Lorentz.Schwarzschild.Exterior",
+    "Lorentz.Schwarzschild.Interior"
+   ],
+   "verdict": "the same, bracketed as (t, r) in an open set of R^2, then the sphere"
+  },
+  {
+   "print": ":648 g_ext, :662 g_int",
+   "lean": [
+    "Lorentz.Schwarzschild.extMetric",
+    "Lorentz.Schwarzschild.intMetric",
+    "Lorentz.Schwarzschild.extMetric_form",
+    "Lorentz.Schwarzschild.intMetric_form",
+    "Lorentz.Schwarzschild.extMetric_isCkMetric",
+    "Lorentz.Schwarzschild.intMetric_isCkMetric"
+   ],
+   "verdict": "the same formula; smooth, analytic included"
+  },
+  {
+   "print": ":654 d/dt future in M_ext; :664 -d/dr future in M_int",
+   "lean": [
+    "Lorentz.Schwarzschild.extTime",
+    "Lorentz.Schwarzschild.intTime",
+    "Lorentz.Schwarzschild.extTime_field",
+    "Lorentz.Schwarzschild.intTime_field"
+   ],
+   "verdict": "the same"
+  },
+  {
+   "print": ":652 Ric = 0",
+   "lean": [],
+   "verdict": "Not a statement of the paper: a historical remark for d = 3, with a citation of Schwarzschild; for d > 3 only 'Tangherlini generalised'. No proof of the paper and no consumer uses it. Not proved."
+  },
+  {
+   "print": ":728-737 1/D = (r_+/(d-2))/(r - r_+) + w, (RStar2) r^* = int_c^r 1/D; :682 (RStar) for d = 3",
+   "lean": [
+    "Lorentz.Schwarzschild.regW",
+    "Lorentz.Schwarzschild.inv_D_eq",
+    "Lorentz.Schwarzschild.rStar",
+    "Lorentz.Schwarzschild.rStar_eq_integral",
+    "Lorentz.Schwarzschild.hasDerivAt_rStar",
+    "Lorentz.Schwarzschild.bijOn_rStar",
+    "Lorentz.Schwarzschild.tendsto_rStar_rPlus",
+    "Lorentz.Schwarzschild.tendsto_rStar_atTop",
+    "Lorentz.Schwarzschild.rStar_three"
+   ],
+   "verdict": "the same. rStar is one formula on both sides of the horizon, (r_+/(d-2)) log|r - r_+| + W(r)"
+  },
+  {
+   "print": ":739-746 F-tilde and its derivative",
+   "lean": [
+    "Lorentz.Schwarzschild.tildeF",
+    "Lorentz.Schwarzschild.tildeF_eq_exp",
+    "Lorentz.Schwarzschild.tildeF_eq_neg_exp",
+    "Lorentz.Schwarzschild.hasDerivAt_tildeF",
+    "Lorentz.Schwarzschild.deriv_tildeF_pos"
+   ],
+   "verdict": "the same, F-tilde' > 0 at the horizon included; range and inverse not here"
+  },
+  {
+   "print": ":758 v^* = t + r^*; :763 (VRel); :768 (MetricEd)",
+   "lean": [
+    "Lorentz.Schwarzschild.vStar",
+    "Lorentz.Schwarzschild.vStar_eq_log",
+    "Lorentz.Schwarzschild.extMetric_eddington",
+    "Lorentz.Schwarzschild.hasFDerivAt_vStar",
+    "Lorentz.Schwarzschild.contMDiff_vStar_ext"
+   ],
+   "verdict": "the same, with gamma_{d-1} in (MetricEd), see findings"
+  },
+  {
+   "print": ":1872 r^*_int = int_0^r 1/D, v^*_int = r^*_int + t, u^*_int = r^*_int - t; with a constant b, (2r_+/(d-2)) log v and log u",
+   "lean": [
+    "Lorentz.Schwarzschild.rStarInt",
+    "Lorentz.Schwarzschild.continuousOn_rStarInt",
+    "Lorentz.Schwarzschild.strictAntiOn_rStarInt",
+    "Lorentz.Schwarzschild.vStarInt",
+    "Lorentz.Schwarzschild.uStarInt",
+    "Lorentz.Schwarzschild.rStar_eq_rStarInt_add",
+    "Lorentz.Schwarzschild.vStar_eq_add",
+    "Lorentz.Schwarzschild.vStar_eq_log",
+    "Lorentz.Schwarzschild.uStar_eq_log",
+    "Lorentz.Schwarzschild.planeForm_null"
+   ],
+   "verdict": "the same; b = rStar d m c 0. Correct as printed"
+  },
+  {
+   "print": ":671-752 u, v, t_I, t_II, -uv = F-tilde(r), g_max on the plane",
+   "lean": [
+    "Lorentz.Schwarzschild.kruskalU",
+    "Lorentz.Schwarzschild.kruskalV",
+    "Lorentz.Schwarzschild.kruskal_mul",
+    "Lorentz.Schwarzschild.t_eq_log",
+    "Lorentz.Schwarzschild.hasFDerivAt_kruskalU",
+    "Lorentz.Schwarzschild.hasFDerivAt_kruskalV",
+    "Lorentz.Schwarzschild.planeForm_kruskal"
+   ],
+   "verdict": "regions I and II only, u and v as functions of (t, r). The coefficient -2r_+/((d-2) F-tilde') of g_max is right, and by hand it gives -(16 m^3/r) e^{-r/2m} for d = 3"
+  },
+  {
+   "print": ":848 h_ext = D^{-1} g_ext = -dt^2 + D^{-2} dr^2 + (r^2/D) gamma",
+   "lean": [
+    "Lorentz.Schwarzschild.optMetric",
+    "Lorentz.Schwarzschild.optMetric_form",
+    "Lorentz.Schwarzschild.optMetric_eq",
+    "Lorentz.Schwarzschild.optTime",
+    "Lorentz.Schwarzschild.optTime_causality",
+    "Lorentz.Schwarzschild.optTime_isFutureDirectedCurve_iff"
+   ],
+   "verdict": "the same"
+  }
+ ],
+ "statements": [
+  {
+   "what": "future timelike and causal vectors of both regions, by components, equivalences; (RVel) :1450 is r' < 0 in the interior",
+   "decls": [
+    "Lorentz.Schwarzschild.extTime_isFutureTimelike_iff",
+    "Lorentz.Schwarzschild.extTime_isFutureCausal_iff",
+    "Lorentz.Schwarzschild.intTime_isFutureTimelike_iff",
+    "Lorentz.Schwarzschild.intTime_isFutureCausal_iff"
+   ]
+  },
+  {
+   "what": "along a future-directed timelike curve (Defs 2.1, 2.2, class C^n, n != 0): in M_ext t, v^*, u, v increase strictly and u^* = r^* - t decreases; in M_int r decreases, v^*_int, u^*_int, u, v increase",
+   "decls": [
+    "Lorentz.Schwarzschild.ext_strictMonoOn",
+    "Lorentz.Schwarzschild.int_strictMonoOn"
+   ]
+  },
+  {
+   "what": "the same for << and <= in every open set (for <= the null coordinates in the wide sense), so |r^*(y) - r^*(x)| <= t(y) - t(x) in M_ext, |t(y) - t(x)| <= r^*_int(y) - r^*_int(x) in M_int, strict for <<",
+   "decls": [
+    "Lorentz.Schwarzschild.ext_lt_of_lt",
+    "Lorentz.Schwarzschild.ext_le_of_le",
+    "Lorentz.Schwarzschild.ext_abs_lt_of_lt",
+    "Lorentz.Schwarzschild.ext_abs_le_of_le",
+    "Lorentz.Schwarzschild.int_lt_of_lt",
+    "Lorentz.Schwarzschild.int_le_of_le",
+    "Lorentz.Schwarzschild.int_abs_lt_of_lt",
+    "Lorentz.Schwarzschild.int_abs_le_of_le"
+   ]
+  },
+  {
+   "what": "the maps (t, r, w) -> (+-t + a, r, A w), A in O(d): smooth isometries. In M_ext those with +t keep the time orientation, those with -t reverse it; in M_int all keep it. Their effect on << and on timelike curves",
+   "decls": [
+    "Lorentz.Schwarzschild.extIso",
+    "Lorentz.Schwarzschild.intIso",
+    "Lorentz.Schwarzschild.extIso_isIsometricMap",
+    "Lorentz.Schwarzschild.intIso_isIsometricMap",
+    "Lorentz.Schwarzschild.extIso_preserves",
+    "Lorentz.Schwarzschild.extIso_reverses",
+    "Lorentz.Schwarzschild.intIso_preserves",
+    "Lorentz.Schwarzschild.extIso_lt_iff",
+    "Lorentz.Schwarzschild.extIso_neg_lt_iff",
+    "Lorentz.Schwarzschild.intIso_lt_iff",
+    "Lorentz.Schwarzschild.extIso_isFutureDirectedCurve",
+    "Lorentz.Schwarzschild.extIso_isPastDirectedCurve",
+    "Lorentz.Schwarzschild.intIso_isFutureDirectedCurve"
+   ]
+  },
+  {
+   "what": "(ChooseRotation) :1797-1803, the distance of the sphere being the angle: a linear isometry of determinant 1 sends p to q and moves no point by more than angle(p, q)",
+   "decls": [
+    "Lorentz.Schwarzschild.exists_rotation",
+    "Lorentz.Schwarzschild.exists_rotation_sph"
+   ]
+  },
+  {
+   "what": "timelike segments by their coordinates (t(s), r(s), w(s)), equivalences",
+   "decls": [
+    "Lorentz.Schwarzschild.ext_isTimelikeSegment_iff",
+    "Lorentz.Schwarzschild.int_isTimelikeSegment_iff",
+    "Lorentz.Schwarzschild.contMDiffOn_curve_iff",
+    "Lorentz.Schwarzschild.velocityOn_curve"
+   ]
+  },
+  {
+   "what": "fixed angle: the curves are those of the plane; (t0, r0, w) << (t1, r1, w) iff |r^*(r1) - r^*(r0)| < t1 - t0 in M_ext, iff |t1 - t0| < r^*_int(r1) - r^*_int(r0) in M_int; also in the null coordinates; the lines of -d/dr",
+   "decls": [
+    "Lorentz.Schwarzschild.ext_isFutureDirectedCurve_slice_iff",
+    "Lorentz.Schwarzschild.int_isFutureDirectedCurve_slice_iff",
+    "Lorentz.Schwarzschild.ext_lt_slice_iff",
+    "Lorentz.Schwarzschild.ext_lt_slice_iff_null",
+    "Lorentz.Schwarzschild.ext_lt_rest_iff",
+    "Lorentz.Schwarzschild.int_lt_slice_iff",
+    "Lorentz.Schwarzschild.int_lt_slice_iff_null",
+    "Lorentz.Schwarzschild.int_lt_radial_iff"
+   ]
+  },
+  {
+   "what": "both regions: analytic manifolds of dimension d + 1, Hausdorff, second countable, connected; analytic metric; causally_arc_connected (the target's provides), causal, chronal neighbours, push-up",
+   "decls": [
+    "Lorentz.Schwarzschild.exterior_spacetime",
+    "Lorentz.Schwarzschild.interior_spacetime"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.schw_instance_five",
+   "what": "d = 4, m = 1/2, r_+ = 1, r^*_int(r) = r - (1/2) log((1+r)/(1-r)): related and unrelated points in both regions"
+  },
+  {
+   "decl": "Lorentz.Schwarzschild.extPlane_three",
+   "what": "d = 3: the plane and its form are those of Lorentz.schwMetric"
+  }
+ ],
+ "findings": [
+  ":750, :768 and :1016 print r^2 gamma_{d-2} (r^2/D gamma_{d-2} at :1016); gamma_{d-1} is meant, the metric of the unit (d-1)-sphere, as defined at :650 and used at :648, :662, :848, :1479, :1894. Not another convention: :768 is the metric of :648 in other coordinates, :1016 is the one of :848, and at :704 d = 3 has gamma_2. A misprint of the index, harmless. extMetric_eddington has gamma_{d-1}.",
+  ":721 (already in the binder, on schwthm:MainThm): the maps of regions III and IV are said to preserve the time orientation; they reverse it. Computation, not in Lean: t_IV = a log(-v/u) has (d_u + d_v) t = a(1/v - 1/u) < 0 for v < 0 < u; on III, (d_u + d_v)(-uv) = -(u + v) > 0, so r increases. :752 says only « isometric », which is right. For IV the reflection t -> -t repairs it (extIso_reverses). For III no map (+-t + a, r, A w) does, since all keep the orientation of M_int (intIso_preserves): III is isometric to M_int with the opposite orientation. A slip, harmless: at :809 only « both regions are isometric » is used, with (u, v) -> (v, u), and III is not used.",
+  "Checked and right as printed: D'(r_+) = (d-2)/r_+ (:728), F-tilde' (:743), the coefficient of g_max (:704, :750), (VRel) (:763), the constant b (:1872), (BoundTVel) and (BoundAngVel) (:1477-1495; by hand, not in Lean)."
+ ],
+ "questions": [],
+ "not_proved": [
+  "Ric = 0 (see above)",
+  "the maximal extension: r(u, v), regions III and IV, (u, v) as a diffeomorphism, the range of F-tilde; analyticity of r^*, W, F-tilde (C^oo is proved for r^* off the horizon)",
+  "global hyperbolicity; {r = r_0} as Cauchy hypersurfaces",
+  "the angle as the distance of the round metric",
+  "a sufficient condition for << between points of different angles, but at one radius of M_ext (ext_exists_lt_sphere, auditor); null curves of a slice"
+ ],
+ "consumers_need": {
+  "T-loc-schwarzschild-model": "With T-loc-schwarzschild-plane: r(u, v) = F-tilde^{-1}(-uv) and the isometries I -> extPlane, II -> intPlane. kruskal_mul, t_eq_log, planeForm_kruskal and the derivatives of kruskalU, kruskalV are the two computations. Left: the range of F-tilde, the bijection, the product with the sphere between two bases (isIsometricMap_prodMap is for one base).",
+  "T-loc-schw-exterior-optical": "optMetric, optTime and their equality of curves give the conformal step on (R x ]r_+, oo[) x S^{d-1}. Left: the Riemannian metric D^{-2} dr^2 + (r^2/D) gamma on N = ]r_+, oo[ x S^{d-1}, the re-bracketing to R x N with staticMetric, parametrisation by t (t increases: ext_strictMonoOn), and the homotopies.",
+  "T-loc-schw-exterior-divergence": "(RadialGeod) :1064: ext_lt_slice_iff_null gives << as soon as Delta v^* > 2(r^*(r_f) - r^*(gamma_r(0))) and Delta v^* > 0, a bound uniform for r_f < R by strictMonoOn_rStar. sigma_2 is a segment by ext_isTimelikeSegment_iff. (Sphere), (RadialGeod) and L(sigma_2) are ext_exists_lt_sphere, ext_exists_lt_radial, ext_rest_lorentzLength (Joining, auditor). Left: the assembly of Case 2; Case 1.",
+  "T-loc-schw-interior-reach": "int_isTimelikeSegment_iff with r = -s gives (BoundTVel) and (BoundAngVel) by algebra. The t half of Lemma 6.2 also follows from int_abs_lt_of_lt and the continuity of r^*_int at 0 (continuousOn_rStarInt, rStarInt_zero). Left: the integral of the angular bound, angle <= length on the sphere, Cauchy hypersurfaces, global hyperbolicity.",
+  "T-loc-schw-interior-one-connected": "int_isTimelikeSegment_iff turns the convex combination (:1541-1553) into the convexity of x^2; r is strictly monotone along the curves (int_strictMonoOn). Left: the parametrisation by r, and the homotopy.",
+  "T-lor-warped-sphere-homotopy": "Nothing from here: it is about any base. The regions are warpedMetric over extPlaneMetric and intPlaneMetric with the function r, so its theorem applies to them as it is.",
+  "T-loc-schw-interior-compact, T-loc-schw-interior-chart": "exists_rotation_sph and intIso_isFutureDirectedCurve give the curve sigma-hat of :1820-1826; int_lt_radial_iff the step of (BlockContained)."
+ },
+ "extra_decls": [
+  "Lorentz.TimeOrientation.lt_of_lt_of_mfderiv_pos",
+  "Lorentz.TimeOrientation.eq_or_lt_of_le_of_mfderiv_pos",
+  "Lorentz.TimeOrientation.le_of_le_of_mfderiv_nonneg",
+  "Lorentz.TimeOrientation.isPiecewiseTimelike_of_segments",
+  "Lorentz.Schwarzschild.exists_rotation",
+  "Lorentz.Schwarzschild.gram_three_nonneg",
+  "Lorentz.Schwarzschild.hasMFDerivAt_lift",
+  "Lorentz.Schwarzschild.contMDiff_lift",
+  "Lorentz.Schwarzschild.isLorentzForm_diagForm_neg"
+ ],
+ "kb_proposals": [
+  "Schwarzschild regions: open scoped Lorentz.WarpedProduct Lorentz.Schwarzschild, carry [Fact (3 <= d)] [Fact (0 < m)]; a point is ((t, r), w), so t = x.1.1.1, r = x.1.1.2. Read a vector by extTime_isFutureTimelike_iff / intTime_isFutureTimelike_iff, a curve by ext_isTimelikeSegment_iff / int_isTimelikeSegment_iff.",
+  "A function that increases along the relations: TimeOrientation.lt_of_lt_of_mfderiv_pos (df > 0 on future timelike vectors gives f x < f y for x << y). When df is only >= 0 on causal vectors (a null coordinate), le_of_le_of_mfderiv_nonneg with a second function k, dk > 0. A function of (t, r) on W x S^{d-1} is differentiated by hasMFDerivAt_lift.",
+  "Real.log is log|.|: one formula for the tortoise coordinate on both sides of the horizon, and HasDerivAt needs r != r_+ only.",
+  "Pitfall: name the function explicitly, (f := fun x : Exterior d m => ...), when a lemma on f x < f y is applied to coordinates; otherwise Lean takes the projections of the point for f."
+ ],
+ "notes": "No mark, no label, no named hypothesis. The two instances fact_finrank and the connectedness of the sphere and of the planes are scoped in Lorentz.Schwarzschild. Four general theorems on time orientations are outside that namespace (extra_decls, first four); no clash found in Lorentz/ or the scaffold. Built with lake build LorentzScaffold.Schwarzschild, no warning."
+}

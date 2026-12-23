@@ -1,0 +1,342 @@
+{
+ "target": "T-loc-schw-regions",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The definitions are the paper's, for every d ≥ 3 and m > 0: horizon, metrics, spheres, time orientations, r*, v*, r*_int, v*_int, u*_int, and u, v on regions I and II. Nothing to mark, rightly: § 4.1 has no ledger row and no labelled statement. Minor: one finding on the paper named a line that is right (:752) and went a little too far about region III; one SCOPE uses « half-turn » where it is wrong for d > 3. Four statements that later targets need were missing and are written (Joining.lean).",
+ "labels": [],
+ "no_label": "Confirmed: :635–770 has no statement environment; the first one is Theorem 4.9, :778.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the seven files and Probe.lean: exit 0; 71 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module: no name clash. The patched Curves and Isometries, the strict WarpedProduct/Examples and Joining.lean compile, with the scaffold import names; the four new theorems have standard axioms."
+ },
+ "checks": {
+  "D_and_horizon": "D = 1 − 2m/r^{d−2}; r₊ = (2m)^{1/(d−2)}, a real power, r₊^{d−2} = 2m proved; for d > 3 the horizon is not 2m. D′ = 2m(d−2)/r^{d−1}, D′(r₊) = (d−2)/r₊. D > 0 iff r > r₊.",
+  "metrics": "extMetric_form and intMetric_form are :648 and :662 word for word; γ̊ is the metric induced on the unit sphere of ℝ^d, of dimension d − 1. Signature inside: ∂_r timelike.",
+  "orientations": "fields ∂_t outside, −∂_r inside: :654, :664. Inside, g(σ′, −∂_r) = −D⁻¹σ_r′ < 0 gives σ_r′ < 0: (RVel), and this is intTime_isFutureTimelike_iff.",
+  "d_3": "1/D = 2m/(r − 2m) + 1: scale = 2m, w = 1. r* = r + 2m log(r/2m − 1) up to a constant: (RStar). −2·2m/F̃′ with F̃′ = (r/4m²)e^{r/2m} gives −(16m³/r)e^{−r/2m}: :704.",
+  "d_4": "1/D = r²/(r² − r₊²) = (r₊/2)/(r − r₊) + 1 − (r₊/2)/(r + r₊): scale = r₊/2; the Lean's w = (2r + r₊)/(2(r + r₊)) is the same. r*_int = r + (r₊/2) log((r₊ − r)/(r₊ + r)): the instance, r₊ = 1.",
+  "coordinates": "v* = t + r*, dv* = dt + D⁻¹dr. v*_int = r*_int + t, u*_int = r*_int − t, on 0 ≤ r < r₊, r*_int < 0. v = e^{v*/2a}, u = −e^{u*/2a} outside with u* = r* − t, u = e^{u*/2a} inside, a = r₊/(d−2): −uv = ±e^{r*/a} = F̃(r); a log|v/u| = (v* − u*)/2 = t. Right. The condition is 0 ≤ c, wider than the paper's c > r₊: c = r₊ is allowed, where Lean's log 0 = 0 only changes the constant.",
+  "monotony": "Outside, along the future: t, v* increase, u* decreases, so u = −e^{u*/2a} and v increase. Inside: r decreases, D⁻¹dr > |dt|, so v*_int and u*_int increase, and u, v too. Both agree with ∂_u, ∂_v future on M_max (:800).",
+  "isometries": "(t, r, θ) ↦ (±t + a, r, Aθ), A ∈ O(d). Outside −t reverses the orientation. Inside ∂_r is kept, so all preserve it: right, and easily got wrong.",
+  "angle": "arccos⟨p, q⟩, disclosed; that it is the distance of the round metric is not proved. exists_rotation: the product of the reflections in the lines ℝp and ℝ(p + q) turns the plane by the angle of p, q and is the identity on its orthogonal: det 1, no point moves by more. Right.",
+  "fixed_angle": "ext: |Δr*| < Δt; int: |Δt| < Δr*_int. Necessary by the monotony of the null coordinates in the whole region, sufficient by an explicit curve in the slice. Equivalences for ≪ of the region, not for ≪ inside a smaller open set.",
+  "conformal": "h = D⁻¹g, :848. Same ≤, ≪ and the same timelike curves. Lengths differ by √D: not stated.",
+  "provides": "causally_arc_connected, the only one of the target, is Causal.Causality.CausallyArcConnected, the ladder's; the others are Causal.Causality.{IsCausal, ChronalNeighbours, PushUp}, the ladder's is_causal, chronal_neighbours, push_up. All proved for both regions, on the whole of each. The three connectedness and dimension facts are as stated.",
+  "finding_index": "Kept. The author defines γ̊_{d−1} as the metric of the unit (d − 1)-sphere (:650) and has it at :648, :662, :848, :1479, :1894, and γ̊_2 for d = 3 at :704. :768 and :1016 are the metrics of :648 and :848 again, with γ̊_{d−2}. Not a convention: a misprint, harmless.",
+  "finding_regions": "Kept for :721, already in the binder. Withdrawn for :752, which says « isometric » and nothing on the orientation. For region III the statement is now only what is proved.",
+  "duplicate": "WarpedProduct.schwSphereMetric is the case d = 3 with r > 2m and r > 0 both asked, on another type. Only its own instance uses it. Not re-pointed: WarpedProduct comes before in the imports, and its hypothesis is m real. A pointer is added, with « nothing should be built on it ». OpenFields.schwMetric is the plane of d = 3, used by AmbientReading and LipschitzPushUp; extPlane_three ties it.",
+  "scope": "git status: this target's own files; the other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json, second finding",
+   "what": ":752 is listed among the wrong lines; it claims no preservation of the time orientation. « III is M_int with the opposite orientation, not M_int » says more than intIso_preserves gives.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Isometries.lean, SCOPE",
+   "what": "« the product of two half-turns »: the reflections in lines are half-turns for d = 3 only.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json, consumers_need",
+   "what": "T-loc-schw-interior-spacelike-diameter, T-loc-schw-interior-infinite-diameter, T-loc-schw-exterior-inextendible and T-loc-schw-c0-inextendible also rest on this target and are not in the list; the conformal change of length is not named.",
+   "fix": "consumers, below."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/WarpedProduct/Examples.lean",
+   "what": "SCOPE stale; a second Schwarzschild exterior without a pointer.",
+   "fix": "graduation."
+  }
+ ],
+ "consumers": {
+  "T-loc-schw-exterior-divergence": {
+   "there": "(RadialGeod): ext_exists_lt_radial. (Sphere): ext_exists_lt_sphere, for any two angles, with no great circle. L(σ₂): ext_rest_lorentzLength. All new. Then Case 2 is lorentzDist_add_le twice, with vStar constant shifts.",
+   "missing": "Case 1: (a) L_g ≥ (1/√2) L_h on {D > 1/2}, that is the length under a conformal change of metric, nowhere in the package; (b) the lower bound of the distance of h_ext, by a Riemannian distance on ]R, ∞[ × S^{d−1} or by a direct curve; (c) t → ∞ along the curve: from v* → ∞, or from ext_abs_lt_of_lt when r → ∞."
+  },
+  "T-loc-schw-interior-reach": {
+   "there": "The half about t, for ≤ and with one radius for all curves: int_exists_abs_t_lt (new). (BoundAngVel) by algebra from int_isTimelikeSegment_iff: r²|θ′|² < |D|⁻¹ for r = −s, so |θ′| < r^{(d−4)/2}/√(2m − r^{d−2}), of finite integral at 0 since d ≥ 3.",
+   "missing": "(a) angle(θ(s), θ(s′)) ≤ ∫|θ′| on the sphere: the largest hole, needed also by the two homotopy targets; (b) the reparametrisation by −r of a curve with corners; (c) {r = r₀} Cauchy: an inextendible curve takes every radius."
+  },
+  "T-loc-schw-exterior-optical": {
+   "there": "optMetric, equality of the timelike curves, t strictly increasing (ext_strictMonoOn).",
+   "missing": "(a) the Riemannian metric D⁻²dr² + (r²/D)γ̊ on ]r₊, ∞[ × S^{d−1}; (b) the diffeomorphism ((t, r), θ) ↦ (t, (r, θ)), isometric to staticMetric of it; (c) the reparametrisation by t. TimelikeHomotopic for h_ext and g_ext is the same by optTime_isFutureDirectedCurve_iff."
+  },
+  "T-loc-schw-interior-one-connected": {
+   "there": "int_isTimelikeSegment_iff makes (:1541–1553) a convexity; int_strictMonoOn.",
+   "missing": "the reparametrisation by r, shared with reach; the straightening on the sphere is T-lor-warped-sphere-homotopy's."
+  },
+  "T-loc-schwarzschild-model": {
+   "there": "kruskal_mul, t_eq_log, planeForm_kruskal, derivatives of u, v, F̃ and F̃′ > 0.",
+   "missing": "(a) the range of F̃ on ]0, ∞[, ]−r₊e^{W(0)/a}, ∞[, and its inverse; (b) (t, r) ↦ (u, v) as a diffeomorphism onto regions I and II; (c) an isometry of products over two different bases: isIsometricMap_prodMap has one base only; (d) for region IV the swap (u, v) ↦ (v, u), then extIso_reverses is not needed."
+  },
+  "T-loc-schw-interior-compact, T-loc-schw-interior-chart": {
+   "there": "exists_rotation_sph, intIso_isFutureDirectedCurve, int_lt_radial_iff; the t half of (ChoiceMu) by int_exists_abs_t_lt.",
+   "missing": "the distance |Δt| + |Δr| + angle on M_int, continuous; the angular half of (ChoiceMu), from reach."
+  },
+  "T-loc-schw-interior-infinite-diameter, T-loc-schw-interior-spacelike-diameter": {
+   "there": "v*_int, u*_int smooth, increasing, with r*_int(r) → 0 at 0: what the set N of :1874–1880 is made of; (BlockContained) is int_lt_radial_iff with lt_trans.",
+   "missing": "the metric induced on {r = r₁}, :1894, and its lengths; that N is globally hyperbolic."
+  },
+  "T-loc-schw-exterior-inextendible, T-loc-schw-c0-inextendible": {
+   "there": "smooth metric, connected, Hausdorff, second countable, dimension d + 1; ≪ and curves by coordinates.",
+   "missing": "IsSettingManifold for the two regions, one line from exterior_spacetime, interior_spacetime; Thm 4.10 takes a timelike γ of no given direction: past directed ones are excluded since v* decreases along them (ext_strictMonoOn for the reversed curve)."
+  },
+  "T-lor-warped-sphere-homotopy": {
+   "there": "applies to the regions as they are.",
+   "missing": "nothing."
+  }
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Spacetime\n",
+   "new": "import LorentzScaffold.Schwarzschild.Spacetime\nimport LorentzScaffold.Schwarzschild.Joining\n",
+   "why": "The auditor's module."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "| `Spacetime` | the two regions as spacetimes; instances |\n",
+   "new": "| `Spacetime` | the two regions as spacetimes; instances |\n| `Joining` | (Sphere), (RadialGeod) and the observer at rest of Proposition 4.14; the half about `t` of Lemma 6.2 |\n",
+   "why": "The auditor's module."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Curves.lean",
+   "old": "* No sufficient condition for `≪` between points of different angles.",
+   "new": "* No sufficient condition for `≪` between points of different angles; at one radius of `M_ext` there is one, `ext_exists_lt_sphere` (`Joining`).",
+   "why": "After the new module."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Isometries.lean",
+   "old": "* The rotation of `exists_rotation` is the product of two half-turns, or of two reflections when `q = -p`.",
+   "new": "* The rotation of `exists_rotation` is the product of the maps `x ↦ 2⟨x, e⟩e - x` of the lines of `p` and `p + q`, or of two reflections in hyperplanes when `q = -p`.",
+   "why": "« Half-turn » is right for these maps in dimension 3 only."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json",
+   "old": "\":721 and :752 (already in the binder, on schwthm:MainThm): the maps of regions III and IV reverse the time orientation. Computation, not in Lean: t_IV = a log(-v/u) has (d_u + d_v) t = a(1/v - 1/u) < 0 for v < 0 < u; on III, (d_u + d_v)(-uv) = -(u + v) > 0, so r increases. What this target adds: for IV the reflection t -> -t repairs it (extIso_reverses). For III no map of the family (+-t + a, r, A w) does, since all keep the orientation of M_int (intIso_preserves). So III is M_int with the opposite orientation, not M_int. The paper does not use III.\"",
+   "new": "\":721 (already in the binder, on schwthm:MainThm): the maps of regions III and IV are said to preserve the time orientation; they reverse it. Computation, not in Lean: t_IV = a log(-v/u) has (d_u + d_v) t = a(1/v - 1/u) < 0 for v < 0 < u; on III, (d_u + d_v)(-uv) = -(u + v) > 0, so r increases. :752 says only « isometric », which is right. For IV the reflection t -> -t repairs it (extIso_reverses). For III no map (+-t + a, r, A w) does, since all keep the orientation of M_int (intIso_preserves): III is isometric to M_int with the opposite orientation. A slip, harmless: at :809 only « both regions are isometric » is used, with (u, v) -> (v, u), and III is not used.\"",
+   "why": ":752 does not claim that the orientation is preserved, and must not be listed; « III is ... not M_int » went beyond what is proved."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json",
+   "old": "\":750, :768 and :1016 print r^2 gamma_{d-2}; it must be gamma_{d-1}, the metric of the unit (d-1)-sphere as defined at :650 and used at :648, :662, :848. A misprint of the index: M_max = H x S^{d-1} (:748). extMetric_eddington has the corrected index.\"",
+   "new": "\":750, :768 and :1016 print r^2 gamma_{d-2} (r^2/D gamma_{d-2} at :1016); gamma_{d-1} is meant, the metric of the unit (d-1)-sphere, as defined at :650 and used at :648, :662, :848, :1479, :1894. Not another convention: :768 is the metric of :648 in other coordinates, :1016 is the one of :848, and at :704 d = 3 has gamma_2. A misprint of the index, harmless. extMetric_eddington has gamma_{d-1}.\"",
+   "why": "The check asked for: no convention of the author covers it."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json",
+   "old": "\"a sufficient condition for << between points of different angles; null curves of a slice\"",
+   "new": "\"a sufficient condition for << between points of different angles, but at one radius of M_ext (ext_exists_lt_sphere, auditor); null curves of a slice\"",
+   "why": "After the new module."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-regions/REPORT.json",
+   "old": "  \"scaffold/LorentzScaffold/Schwarzschild/Spacetime.lean\"\n",
+   "new": "  \"scaffold/LorentzScaffold/Schwarzschild/Spacetime.lean\",\n  \"scaffold/LorentzScaffold/Schwarzschild/Joining.lean\"\n",
+   "why": "The auditor's module."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Joining.lean",
+   "content": "import LorentzScaffold.Schwarzschild.Curves\nimport LorentzScaffold.Schwarzschild.Isometries\n\n/-!\n# Joining points of the Schwarzschild regions, and moving little near `r = 0`\n\nProgramme target T-loc-schw-regions (`programme/roadmap.toml`; layer 3, model `schwarzschild`). Source: Sbierski, arXiv 1507.00601 (`InexSchwarzschild2.tex`). **No label is marked**: these are\nsteps of proofs, in the form that the later targets use.\n\n* `ext_exists_lt_sphere`: (Sphere), `:1057–1061`: at a radius `r > r₊`, some `T > 0` is enough to go from any angle to any other.\n* `ext_exists_lt_radial`: (RadialGeod), `:1063–1066`: some `Δ > 0` is enough, in the coordinate `v^*`, to go from the radius `r₀` to any radius below `R`, at a fixed angle.\n* `ext_rest_lorentzLength`: the observer at rest at the radius `r` has length `√D(r) (b - a)`; it is `L(σ₂)`, `:1069–1072`.\n* `int_exists_abs_t_lt`: Lemma 6.2, `:1457–1472`, the half about `t`, for `≤`: below some radius a causal curve moves by less than `ε` in `t`.\n\n## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| `d ≥ 3`, `m > 0` | ✓ carried |\n| the start `γ(0)` of (Sphere) | ⚠ weakened: any point of the radius `r`, the same `T` |\n| the curves of (Sphere), (RadialGeod), parametrised by `v^*` | the relation `≪`; a curve over `[0, 1]`, not parametrised by `v^*` |\n| the curves of Lemma 6.2, parametrised by `-r` | ⚠ weakened: any two points `x ≤ y` |\n\n## SCOPE (disclosed)\n\n* (Sphere) is proved by the openness of `≪` and the connectedness and compactness of the sphere, not by great circles; `T` is not computed.\n* The half of Lemma 6.2 about the sphere is not here.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Bundle Set Topology TopologicalSpace Module Filter\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\n\nset_option maxSynthPendingDepth 3\n\nnoncomputable section\n\nnamespace Lorentz\n\nnamespace Schwarzschild\n\nvariable {d : ℕ} {m : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n\n/-- **(Sphere)** (`:1057–1061`): for `r > r₊` there is `T > 0` with `(t, r, θ) ≪ (t + T, r, θ′)` for all `t`, `θ`, `θ′`. -/\ntheorem ext_exists_lt_sphere {r : ℝ} (hr : rPlus d m < r) :\n    ∃ T > 0, ∀ (t : ℝ) (θ θ' : Sph d), (extTime d m).causality.lt ⊤ (⟨(t, r), hr⟩, θ) (⟨(t + T, r), hr⟩, θ') := by\n  let P : ℝ → Sph d → Exterior d m := fun t θ ↦ (⟨(t, r), hr⟩, θ)\n  have hP : ∀ t, Continuous (P t) := fun t ↦ by fun_prop\n  -- translations of `t`\n  have htr : ∀ (a t s : ℝ) (θ θ' : Sph d), (extTime d m).causality.lt ⊤ (P t θ) (P s θ') → (extTime d m).causality.lt ⊤ (P (t + a) θ) (P (s + a) θ') := fun a t s θ θ' h ↦ by\n    have h1 := (extIso_lt_iff a (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin d)))).2 h\n    have h2 : ∀ (t : ℝ) (θ : Sph d), extIso m 1 a (LinearIsometryEquiv.refl ℝ (EuclideanSpace ℝ (Fin d))) (P t θ) = P (t + a) θ := fun t θ ↦\n      Prod.ext (Subtype.ext (Prod.ext (by change (((1 : ℤˣ) : ℤ) : ℝ) * t + a = t + a; simp) rfl)) (Subtype.ext rfl)\n    rwa [h2, h2] at h1\n  have hrest : ∀ {t s : ℝ} (θ : Sph d), t < s → (extTime d m).causality.lt ⊤ (P t θ) (P s θ) := fun θ h ↦ (ext_lt_rest_iff θ hr).2 h\n  have hopen : ∀ (x : Exterior d m) (t : ℝ), IsOpen {θ' | (extTime d m).causality.lt ⊤ x (P t θ')} := fun x t ↦\n    ((extTime d m).causality.isOpen_lt_right ⊤ x).preimage (hP t)\n  have hopen' : ∀ (x : Exterior d m) (t : ℝ), IsOpen {θ' | (extTime d m).causality.lt ⊤ (P t θ') x} := fun x t ↦\n    ((extTime d m).causality.isOpen_lt_left ⊤ x).preimage (hP t)\n  obtain ⟨θ₀⟩ : Nonempty (Sph d) := inferInstance\n  -- the angles that are reached from `θ₀`\n  let V : ℕ → Set (Sph d) := fun k ↦ {θ | (extTime d m).causality.lt ⊤ (P 0 θ₀) (P (k + 1) θ)}\n  have hV : ∀ k, IsOpen (V k) := fun k ↦ hopen _ _\n  have hmono : Monotone V := fun k l hkl θ h ↦ by\n    rcases hkl.eq_or_lt with rfl | h1\n    · exact h\n    · have h2 : (k : ℝ) < l := by exact_mod_cast h1\n      exact (extTime d m).causality.lt_trans h (hrest θ (by linarith))\n  have hstep : ∀ {θ θ'} {k}, θ ∈ V k → (extTime d m).causality.lt ⊤ (P 0 θ) (P 1 θ') → θ' ∈ V (k + 1) := fun {θ θ' k} h h1 ↦ by\n    have h2 := htr (k + 1) _ _ _ _ h1\n    rw [zero_add, add_comm (1 : ℝ)] at h2\n    change (extTime d m).causality.lt ⊤ _ (P ((k + 1 : ℕ) + 1) θ')\n    push_cast\n    exact (extTime d m).causality.lt_trans h h2\n  have hU : (⋃ k, V k) = univ := by\n    refine IsClopen.eq_univ ⟨⟨isOpen_iff_mem_nhds.2 fun θ hθ ↦ ?_⟩, isOpen_iUnion hV⟩ ⟨θ₀, mem_iUnion.2 ⟨0, hrest θ₀ (by norm_num)⟩⟩\n    filter_upwards [(hopen' (P 1 θ) 0).mem_nhds (hrest θ zero_lt_one)] with θ' h1 h2\n    obtain ⟨k, hk⟩ := mem_iUnion.1 h2\n    exact hθ (mem_iUnion.2 ⟨k + 1, hstep hk h1⟩)\n  obtain ⟨k, hk⟩ := isCompact_univ.elim_directed_cover V hV hU.ge hmono.directed_le\n  refine ⟨k + 1, by positivity, fun t θ θ' ↦ ?_⟩\n  obtain ⟨A, -, hA, -⟩ := exists_rotation_sph θ₀ θ\n  have h1 : (sphEquiv A).symm θ' ∈ V k := hk (mem_univ _)\n  have h2 := (extIso_lt_iff t A).2 h1\n  have h3 : ∀ (s : ℝ) (θ : Sph d), extIso m 1 t A (P s θ) = P (s + t) (sphEquiv A θ) := fun s θ ↦\n    Prod.ext (Subtype.ext (Prod.ext (by change (((1 : ℤˣ) : ℤ) : ℝ) * s + t = s + t; simp) rfl)) rfl\n  rw [h3, h3, hA, Homeomorph.apply_symm_apply, zero_add, add_comm _ t] at h2\n  exact h2\n\n/-- **(RadialGeod)** (`:1063–1066`): for `r₀, R > r₊` there is `Δ > 0` such that, at every angle `θ`, a point of radius `r₀` is `≪` every point of radius `< R` whose `v^*` is larger by\n`Δ`. -/\ntheorem ext_exists_lt_radial {c : ℝ} (hc : 0 ≤ c) {r₀ R : ℝ} (hR : rPlus d m < R) :\n    ∃ Δ > 0, ∀ (θ : Sph d) (p q : extPlane d m), p.1.2 = r₀ → q.1.2 < R → vStar d m c q.1 = vStar d m c p.1 + Δ → (extTime d m).causality.lt ⊤ (p, θ) (q, θ) := by\n  refine ⟨2 * |rStar d m c R - rStar d m c r₀| + 1, by positivity, fun θ p q hp hq h ↦ (ext_lt_slice_iff_null θ hc).2 ⟨by rw [h]; linarith [abs_nonneg (rStar d m c R - rStar d m c r₀)], ?_⟩⟩\n  have h1 := strictMonoOn_rStar (d := d) (m := m) hc q.2 hR hq\n  have h2 := le_abs_self (rStar d m c R - rStar d m c r₀)\n  unfold vStar at h\n  unfold uStar\n  rw [hp] at h ⊢\n  linarith\n\n/-- **The length of the observer at rest** at the radius `r` over `[a, b]`: `√D(r) (b - a)`. In the coordinates `(v^*, r, θ)` this is the curve `σ₂` of `:1069`, and its length is the one that\n(MetricEd) gives. -/\ntheorem ext_rest_lorentzLength {r a b : ℝ} (hr : rPlus d m < r) (θ : Sph d) (hab : a ≤ b) :\n    (extMetric d m).lorentzLength (fun t ↦ ((⟨(t, r), hr⟩, θ) : Exterior d m)) a b = √(D d m r) * (b - a) := by\n  rcases hab.eq_or_lt with rfl | hab\n  · simp [Metric.lorentzLength]\n  have hc : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, Model d) 1 (fun t ↦ ((⟨(t, r), hr⟩, θ) : Exterior d m)) (Icc a b) :=\n    contMDiffOn_curve_iff.2 ⟨contDiffOn_id, contDiffOn_const, contMDiffOn_const⟩\n  have h : ∀ t ∈ uIcc a b, (extMetric d m).speedOn (fun t ↦ ((⟨(t, r), hr⟩, θ) : Exterior d m)) (Icc a b) t = √(D d m r) := fun t ht ↦ by\n    rw [uIcc_of_le hab.le] at ht\n    have hu := uniqueDiffOn_Icc hab t ht\n    have h1 := velocityOn_curve ((hc t ht).mdifferentiableWithinAt one_ne_zero) hu\n    have h2 : (Metric.velocityOn (E := EuclideanSpace ℝ (Fin (d - 1))) (fun _ : ℝ ↦ θ) (Icc a b) t : EuclideanSpace ℝ (Fin (d - 1))) = 0 := by\n      unfold Metric.velocityOn\n      rw [mfderivWithin_const]; rfl\n    have h3 : derivWithin (fun t : ℝ ↦ t) (Icc a b) t = 1 := derivWithin_id' _ _ hu\n    rw [Metric.speedOn_of_velocityOn h1]\n    refine congrArg (fun x : ℝ ↦ √(-x)) ((extMetric_form _ _ _).trans ?_) |>.trans (by rw [neg_neg])\n    simp only [h2, h3, derivWithin_fun_const]\n    simp [D]\n    exact Or.inr (map_zero (sphForm d θ 0))\n  rw [Metric.lorentzLength, intervalIntegral.integral_congr h, intervalIntegral.integral_const, smul_eq_mul, mul_comm]\n\n/-- **Lemma 6.2, the half about `t`** (`:1457–1472`): for `ε > 0` and `0 < r₀ < r₊` there is `0 < r̃ < r₀` such that `x ≤ y` in `M_int` and `r(x) ≤ r̃` give `|t(y) - t(x)| < ε`. -/\ntheorem int_exists_abs_t_lt {ε r₀ : ℝ} (hε : 0 < ε) (h₀ : 0 < r₀) (h₀' : r₀ < rPlus d m) :\n    ∃ r' ∈ Ioo 0 r₀, ∀ {U : Opens (Interior d m)} {x y : Interior d m}, (intTime d m).causality.le U x y → x.1.1.2 ≤ r' → |y.1.1.1 - x.1.1.1| < ε := by\n  have h1 : Tendsto (rStarInt d m) (𝓝[>] 0) (𝓝 0) := by\n    have h2 := continuousOn_rStarInt (d := d) (m := m) 0 ⟨le_rfl, rPlus_pos⟩\n    rw [ContinuousWithinAt, rStarInt_zero] at h2\n    exact h2.mono_left (nhdsWithin_le_iff.2 (mem_of_superset (Ioo_mem_nhdsGT rPlus_pos) Ioo_subset_Ico_self))\n  obtain ⟨r', h2, h3⟩ := ((h1.eventually (lt_mem_nhds (neg_lt_zero.2 hε))).and (Ioo_mem_nhdsGT h₀)).exists\n  refine ⟨r', h3, fun {U x y} hxy hx ↦ (int_abs_le_of_le hxy).trans_lt ?_⟩\n  have h4 := rStarInt_neg y.1.2.1 y.1.2.2\n  have h5 := (strictAntiOn_rStarInt (d := d) (m := m)).antitoneOn ⟨x.1.2.1.le, x.1.2.2⟩ ⟨h3.1.le, h3.2.trans h₀'⟩ hx\n  linarith\n\nend Schwarzschild\nend Lorentz\n",
+   "why": "Written by the auditor: what T-loc-schw-exterior-divergence and T-loc-schw-interior-reach lacked and could be had from this target at once. To be read by somebody else."
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0066-schwarzschild-regions.md",
+   "content": "---\nid: 0066\ntitle: \"The Schwarzschild regions: points, vectors, curves, functions that increase\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `open scoped Lorentz.WarpedProduct Lorentz.Schwarzschild`; carry `[Fact (3 ≤ d)] [Fact (0 < m)]`. A point is `((t, r), θ)`: `t = x.1.1.1`, `r = x.1.1.2`, `θ = x.2`. The horizon is `rPlus d m`, `2m` only for d = 3 (`rPlus_three`).\n- Read a vector by `extTime_isFutureTimelike_iff`, `intTime_isFutureTimelike_iff`, a curve by `ext_isTimelikeSegment_iff`, `int_isTimelikeSegment_iff`, two points of one angle by `ext_lt_slice_iff`, `int_lt_slice_iff` (or `_null`, in `v^*`, `u^*`).\n- Future is t increasing outside, r decreasing inside. The reflections of t reverse the orientation of `M_ext` and keep that of `M_int`.\n- Join points: `ext_exists_lt_sphere` (other angle, same radius), `ext_exists_lt_radial` (other radius, uniform in `v^*`). Near r = 0: `int_exists_abs_t_lt`.\n- A function that increases along the relations: `TimeOrientation.lt_of_lt_of_mfderiv_pos`; for a null coordinate and `≤`, `le_of_le_of_mfderiv_nonneg` with a second function k, dk > 0. Differentiate a function of (t, r) on `W × S^{d-1}` by `hasMFDerivAt_lift`. Name the function, `(f := fun x : Exterior d m ↦ …)`, or Lean takes a projection of the point for f.\n- `Real.log` is log|·|: `rStar` is one formula on both sides of the horizon. `rStar` depends on its zero c ≥ 0, `rStarInt` does not; they differ by a constant inside (`rStar_eq_rStarInt_add`).\n- For d = 3 the plane and its form are those of `schwMetric` (`extPlane_three`). `WarpedProduct.schwSphereMetric` is the same exterior on another type; do not build on it.\n",
+   "why": "kb 0066."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Radial\n",
+   "new": "import Lorentz.Schwarzschild.Radial\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Regions\n",
+   "new": "import Lorentz.Schwarzschild.Regions\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Coordinates\n",
+   "new": "import Lorentz.Schwarzschild.Coordinates\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Isometries\n",
+   "new": "import Lorentz.Schwarzschild.Isometries\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Curves\n",
+   "new": "import Lorentz.Schwarzschild.Curves\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Spacetime\n",
+   "new": "import Lorentz.Schwarzschild.Spacetime\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Joining\n",
+   "new": "import Lorentz.Schwarzschild.Joining\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Regions.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Radial\n",
+   "new": "import Lorentz.Schwarzschild.Radial\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Coordinates.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Regions\n",
+   "new": "import Lorentz.Schwarzschild.Regions\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Isometries.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Regions\n",
+   "new": "import Lorentz.Schwarzschild.Regions\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Curves.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Coordinates\n",
+   "new": "import Lorentz.Schwarzschild.Coordinates\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Spacetime.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Isometries\n",
+   "new": "import Lorentz.Schwarzschild.Isometries\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Spacetime.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Curves\n",
+   "new": "import Lorentz.Schwarzschild.Curves\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Joining.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Curves\n",
+   "new": "import Lorentz.Schwarzschild.Curves\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Schwarzschild/Joining.lean",
+   "old": "import LorentzScaffold.Schwarzschild.Isometries\n",
+   "new": "import Lorentz.Schwarzschild.Isometries\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlowChart\n",
+   "new": "import Lorentz.FlowChart\nimport Lorentz.Schwarzschild\n",
+   "why": "Import, away from the end of the list."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/WarpedProduct/Examples.lean",
+   "old": "* The exterior for `d ≥ 4`, where `D(r) = 1 - 2m/r^{d-2}`, and the interior are not here.",
+   "new": "* The exterior for every `d ≥ 3`, where `D(r) = 1 - 2m/r^{d-2}`, and the interior are in `Lorentz.Schwarzschild`. `schwSphereMetric` stays as an example of a warped\n  product; for `d = 3` it has the same formula on another type of points (`Schwarzschild.extPlane_three`), and nothing should be built on it.",
+   "why": "Stale; and a duplicate to be named so."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.Schwarzschild.*` | Sbierski 1507.00601, § 4.1: the Schwarzschild exterior and interior of dimension `d + 1 ≥ 4`, horizon `(2m)^{1/(d-2)}`, metrics and time orientations; `r^*`, `v^*`, `u^*`, `u`, `v` as functions of `(t, r)`; what increases along `≪`, `≤` and timelike curves; the isometries and their effect on the orientation; `≪` at a fixed angle; the conformal metric `D⁻¹ g_ext`. Not the maximal extension |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives",
+   "new": "The Schwarzschild exterior and interior (`Lorentz/Schwarzschild/`) are warped products over open sets of the plane `(t, r)`, for every\n`d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds: the maximal\nextension is not there.\n\nA warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives",
+   "why": "Next to the warped products."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0065](entries/0065-flow-charts.md) | pattern | Flow charts of a vector field, and charts with a prescribed inverse |",
+   "new": "| [0065](entries/0065-flow-charts.md) | pattern | Flow charts of a vector field, and charts with a prescribed inverse |\n| [0066](entries/0066-schwarzschild-regions.md) | pattern | The Schwarzschild regions: points, vectors, curves, functions that increase |",
+   "why": "Index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "recorded on schwthm:MainThm, its use.\n",
+   "new": "recorded on schwthm:MainThm, its use.\n# * §4.1, :750, :768 and Prop 4.14, :1016 print γ̊_{d−2} for γ̊_{d−1}, the metric of the unit (d−1)-sphere (:650,\n#   :648, :662, :848). A misprint of the index, harmless (T-loc-schw-regions).\n",
+   "why": "The one new slip; § 4.1 has no row."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "# Split again 2026-12-23, after the wave of 8: the two regions M_ext and M_int, warped products, are T-loc-schw-regions,\n",
+   "new": "# Split again 2026-12-23, after the wave of 8: the two regions M_ext and M_int, warped products, are T-loc-schw-regions\n# (in Lean since 2026-12-23: Lorentz.Schwarzschild.exterior_spacetime, interior_spacetime and the module Lorentz.Schwarzschild),\n",
+   "why": "Header."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "al (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "new": "al (same audit).\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = [\"has_chronal_neighbour\", \"causally_arc_connected\", \"locally_strongly_causal\"]\nby = [\"Lorentz.TimeOrientation.causality_locallyStronglyCausal\", \"Lorentz.TimeOrientation.step_1_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\", \"Lorentz.TimeOrientation.causality_hasChronalNeighbourEverywhere\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "why": "schwarzschild list of label = \"schwthm:dimensional_maximal_analytic_schwarzschild\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\"]\nby = [\"T-loc-schw-regions\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "new": "\"Lorentz.TimeOrientation.timelikeSeparated_iff_of_isClosed\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\"]\nby = [\"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]",
+   "why": "schwarzschild list of label = \"schwdef:timelike_separated_set\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "new": "\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "why": "schwarzschild list of label = \"schwthm:MainThm\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ientation.IsCkExtension.not_extends_of_tendsto_lorentzDist\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\"]",
+   "new": "ientation.IsCkExtension.not_extends_of_tendsto_lorentzDist\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\"]",
+   "why": "schwarzschild list of label = \"schwthm:Exterior\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-spacelike-diameter-finite\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "new": "_3\", \"Lorentz.Metric.IsIsometricMap.lorentzLength_le_chart\"]\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"causally_arc_connected\", \"future_one_connected\"]\nby = [\"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-spacelike-diameter-finite\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]",
+   "why": "schwarzschild list of label = \"schwthm:Inex\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ki's curves; T-lor-chronal-polygons turns it into the node.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\"]",
+   "new": "ki's curves; T-lor-chronal-polygons turns it into the node.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"T-lor-warped-sphere-homotopy\"]",
+   "why": "schwarzschild list of label = \"schwprop:ExtFutCon\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ric h_ext; r bounded through explicit curves σ₁ * σ₂ * σ₃).\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"T-loc-schw-exterior-divergence\", \"T-loc-schw-regions\"]",
+   "new": "ric h_ext; r bounded through explicit curves σ₁ * σ₂ * σ₃).\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"T-loc-schw-exterior-divergence\", \"Lorentz.Schwarzschild.exterior_spacetime\"]",
+   "why": "schwarzschild list of label = \"schwprop:LengthToInfty\": the target is done."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": ", as printed; the case {r < r̃} alone would not be the row.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-regions\", \"T-lor-warped-sphere-homotopy\"]",
+   "new": ", as printed; the case {r < r̃} alone would not be the row.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = [\"future_one_connected\"]\nby = [\"T-lor-chronal-polygons\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\"]",
+   "why": "schwarzschild list of label = \"schwprop:IntFutCon\": the target is done."
+  }
+ ],
+ "lean_written_by_the_auditor": "Schwarzschild/Joining.lean, in new_files: ext_exists_lt_sphere, ext_exists_lt_radial, ext_rest_lorentzLength, int_exists_abs_t_lt. Compiled, standard axioms. To be read by somebody else, docstring included.",
+ "notes": "Apply new_files BEFORE the edits here: the first edit imports Joining.lean, and the graduation changes its imports. Then edits, then graduation, in order; each `old` occurs once at its turn (simulated so), and binder.toml parses afterwards. Lorentz.lean is anchored after FlowChart, the kb index on the row 0065. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

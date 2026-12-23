@@ -71,3 +71,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0063](entries/0063-patching-local-solutions.md) | pattern | Patching local solutions, and time orientations of `g(u, du)` |
 | [0064](entries/0064-the-unique-maximal-development.md) | pattern | The unique maximal development: connected overlaps, and cones that turn |
 | [0065](entries/0065-flow-charts.md) | pattern | Flow charts of a vector field, and charts with a prescribed inverse |
+| [0066](entries/0066-schwarzschild-regions.md) | pattern | The Schwarzschild regions: points, vectors, curves, functions that increase |

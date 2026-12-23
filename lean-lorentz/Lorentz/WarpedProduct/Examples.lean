@@ -14,7 +14,8 @@ Programme target T-lor-warped-product (`programme/roadmap.toml`; layer 3, model 
 
 ## SCOPE (disclosed)
 
-* The exterior for `d ≥ 4`, where `D(r) = 1 - 2m/r^{d-2}`, and the interior are not here.
+* The exterior for every `d ≥ 3`, where `D(r) = 1 - 2m/r^{d-2}`, and the interior are in `Lorentz.Schwarzschild`. `schwSphereMetric` stays as an example of a warped
+  product; for `d = 3` it has the same formula on another type of points (`Schwarzschild.extPlane_three`), and nothing should be built on it.
 * That the metric of `kinkScale_instance` is not C¹ is not proved. For `n = 0` it is false: the fibre is two points, and the metric is `-dt²`.
 * `dustTime`: `t^{2/3}` is the scale factor of dust for flat space sections of dimension 3. Over the sphere it is an FLRW metric, and no matter model is claimed.
 

@@ -1,0 +1,83 @@
+import Lorentz.Schwarzschild
+
+open scoped Lorentz.WarpedProduct Lorentz.Schwarzschild
+open Lorentz Lorentz.Schwarzschild
+
+-- nothing is left to supply for given d, m
+example [Fact (3 ≤ 7)] [Fact ((0 : ℝ) < 2)] : (extMetric 7 2).IsCkMetric 3 := extMetric_isCkMetric _
+
+#print axioms rPlus_pow
+#print axioms hasDerivAt_D_rPlus
+#print axioms inv_D_eq
+#print axioms rStar_eq_integral
+#print axioms hasDerivAt_rStar
+#print axioms bijOn_rStar
+#print axioms rStar_three
+#print axioms contDiffOn_rStar
+#print axioms rStar_eq_rStarInt_add
+#print axioms continuousOn_rStarInt
+#print axioms strictAntiOn_rStarInt
+#print axioms hasDerivAt_tildeF
+#print axioms extMetric_form
+#print axioms intMetric_form
+#print axioms extTime_field
+#print axioms intTime_field
+#print axioms extMetric_isCkMetric
+#print axioms intMetric_isCkMetric
+#print axioms extTime_isFutureTimelike_iff
+#print axioms extTime_isFutureCausal_iff
+#print axioms intTime_isFutureTimelike_iff
+#print axioms intTime_isFutureCausal_iff
+#print axioms optMetric_form
+#print axioms optTime_causality
+#print axioms optTime_isFutureDirectedCurve_iff
+#print axioms hasFDerivAt_vStar
+#print axioms hasFDerivAt_vStarInt
+#print axioms hasFDerivAt_uStarInt
+#print axioms hasFDerivAt_kruskalU
+#print axioms hasFDerivAt_kruskalV
+#print axioms kruskal_mul
+#print axioms t_eq_log
+#print axioms vStar_eq_log
+#print axioms uStar_eq_log
+#print axioms planeForm_null
+#print axioms planeForm_kruskal
+#print axioms extMetric_eddington
+#print axioms contMDiff_vStar_ext
+#print axioms contMDiff_vStarInt
+#print axioms ext_lt_of_lt
+#print axioms ext_le_of_le
+#print axioms ext_strictMonoOn
+#print axioms int_lt_of_lt
+#print axioms int_le_of_le
+#print axioms int_strictMonoOn
+#print axioms extIso_isIsometricMap
+#print axioms intIso_isIsometricMap
+#print axioms extIso_preserves
+#print axioms extIso_reverses
+#print axioms intIso_preserves
+#print axioms extIso_isCausalIso
+#print axioms extIso_isCausalIso_dual
+#print axioms intIso_isCausalIso
+#print axioms extIso_isFutureDirectedCurve
+#print axioms extIso_isPastDirectedCurve
+#print axioms intIso_isFutureDirectedCurve
+#print axioms exists_rotation_sph
+#print axioms ext_isTimelikeSegment_iff
+#print axioms int_isTimelikeSegment_iff
+#print axioms ext_isFutureDirectedCurve_slice_iff
+#print axioms int_isFutureDirectedCurve_slice_iff
+#print axioms ext_lt_slice_iff
+#print axioms ext_lt_slice_iff_null
+#print axioms int_lt_slice_iff
+#print axioms int_lt_slice_iff_null
+#print axioms int_lt_radial_iff
+#print axioms exterior_spacetime
+#print axioms interior_spacetime
+#print axioms extPlane_three
+#print axioms rStarInt_four_half
+#print axioms schw_instance_five
+#print axioms ext_exists_lt_sphere
+#print axioms ext_exists_lt_radial
+#print axioms ext_rest_lorentzLength
+#print axioms int_exists_abs_t_lt

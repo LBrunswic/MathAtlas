@@ -228,6 +228,10 @@ achronal, so a negative statement on developments must say what its `S` is: for 
 `Lorentz/NoUGHD.lean` is of that kind; `Lorentz/NoUGHDLine.lean`, with `S` a closed straight line in the plane, is the scenario of Conjecture 4.81, and
 `Lorentz/NoUGHDFlat.lean` is its product with `ℝ^{d-1}`. A product with a Euclidean space is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`.
 
+The Schwarzschild exterior and interior (`Lorentz/Schwarzschild/`) are warped products over open sets of the plane `(t, r)`, for every
+`d ≥ 3`, with `d` and `m` explicit and their inequalities as `Fact`s; a point is `((t, r), θ)`. They are two separate manifolds: the maximal
+extension is not there.
+
 A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
 `E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global
 hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there.
