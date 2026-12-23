@@ -1,0 +1,28 @@
+{
+  "target": "T-egf-correct-series-caption",
+  "round": 1,
+  "verdict": "minor",
+  "scope": "Uncommitted diff of main.tex against c48e1dd. Entry C-81 only. The edited main.tex needs no change; the one minor finding is in the register's summary, which the v3 package will print.",
+  "entries": [
+    {
+      "id": "C-81",
+      "faithful": true,
+      "hypotheses_ok": true,
+      "refutation_answered": true,
+      "notes": "Text: l.805 and l.907 are the register's corrected text; every other line equals c48e1dd except the two identical % EGF-C81 markers (l.811, l.910), checked line by line. Truth: with lambda invariant and lambda-hat = lambda, summable mixing gives geometric decay (EGF.mixingCoeff_self_add_le, mixingCoeff_self_le_pow_div), hence a power contraction; the lifted partial sum is truncatedOutflow, a non-negative finite measure << lambda with defect <= epsilon (tvMass_construction with errors_eq_tvMass; quantitative_universality_of_powContraction, which takes F_init << lambda, F_term <= M lambda and an L2 density difference). A finite lambda is normalised to a probability. Bounded densities unsaid: harmless. Neither sentence claims the construction for all data without qualification; both point to the remark (l.923), which states bounded densities and the truncation for general F_init, F_term << lambda, and general data are covered at epsilon by EGF.main_universality. Definition 3.2 itself asks bounded densities. Epsilon-exactness unsaid: harmless. Definition 3.2 and Theorem B.1 define universality by errors < epsilon, l.805 cites Theorem B.1, l.907 directly follows it, and 'from the partial sums' does not say that the limit is the outflow or that it is exact. No word is needed. Refutation: minimalMoves_series_not_liftable denies that the SUM can be lifted by a finite multiple of lambda; the new sentences claim only the partial sums, so they no longer cover it. Agreement: same construction as l.770 (partial sums, bounded densities, fixed point as the sum) and l.923 (partial sums lifted by a multiple of lambda), both unchanged. C-82's caption (l.1586, formerly l.1584) is unchanged. No other printed sentence calls the outflow a convergent series."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "undefined": 0,
+    "notes": "latexmk -g in a copy under /tmp, deleted afterwards: 23 pages, no error, no 'undefined' in main.log. The working copy itself holds no main.log. git status there: main.tex only."
+  },
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "papers/egf/programme/corrections.toml, C-81, summary (not main.tex)",
+      "what": "The summary says 'Under summable mixing' without 'lambda invariant and lambda-hat = lambda'. T-egf-v3-package copies it into the printed 'Changes from version 2' section, where it would claim more than l.805, l.907 and the anchors: a multiple of lambda is not an invariant lift when lambda is not invariant.",
+      "fix": "Replace 'Under summable mixing the outflow is obtained' by 'For lambda invariant, under summable mixing with lambda-hat = lambda, the outflow is obtained', before the v3 package is rebuilt."
+    }
+  ]
+}
