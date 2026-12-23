@@ -109,6 +109,9 @@ the equality of the two relations is not proved here.
   `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;
   no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).
+- **Riemannian lengths of a degenerate or only continuous metric** (`Lorentz/SpacelikeDiameter/`): `arcLength ℓ`, `pathEDist ℓ S`, `pathDiam ℓ S` for a speed `ℓ` on the
+  tangent vectors, with values in `ℝ≥0∞`. The diameter of a set is by the curves in it, not `Metric.ediam`. `spacelikeDiam` is over the hypersurfaces of
+  Definition 2.12.
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and

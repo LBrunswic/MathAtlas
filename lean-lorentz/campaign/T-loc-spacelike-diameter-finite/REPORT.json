@@ -1,0 +1,298 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-spacelike-diameter-finite",
+ "files": [
+  "scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Field.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Hypersurface.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Length.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Examples.lean",
+  "scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-spacelike-diameter-finite/Probe.lean",
+  "campaign/T-loc-spacelike-diameter-finite/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 19 declarations (probe.log). `lake build LorentzScaffold.SpacelikeDiameter` passes, no warning from these files; `import Lorentz` and these modules together elaborate, so no name clashes with the strict library.",
+ "argument_by_hand": {
+  "well_defined": "A Cauchy hypersurface Σ of Def 2.12 is achronal: a timelike curve between two of its points would extend to an inextendible timelike curve (add half orbits of a smooth timelike field at both ends) that meets Σ at two times. So no vector tangent to Σ is timelike and g(γ',γ') >= 0. The induced form is only continuous and may be degenerate: the distance is a pseudo-distance.",
+  "step_1": "Take a maximal finite set of indices s, containing one with V_k non-empty, such that any two points of the union of the V_k, k in s, are at distance at most the sum of the diam V_k. If the union is not Σ, Σ connected gives k outside s with V_k meeting it, and s ∪ {k} works, by the triangle inequality.",
+  "sigma_connected": "Not proved in the print. Let T be a smooth future timelike field. Each maximal orbit of T is an inextendible timelike curve, so it meets Σ at one time. For A open and closed in Σ let Q(A) be the points whose orbit meets A. Q(A) is a neighbourhood of A (Σ is a graph over the flow box), and being a neighbourhood passes along an orbit by translation in flow boxes, so Q(A) is open. N is the disjoint union of Q(A) and Q(Σ \\ A), so A is empty or Σ.",
+  "step_2": "Σ ∩ U is the graph of a smooth f over B (inverse function theorem for the space part of ψ on Σ; its differential is injective since ∂_0 is timelike and Σ has no timelike tangent vector). For X = a ∂_0 + w: g(X,X) = a^2 g_00 + 2a g_0i w^i + g_ij w^i w^j <= (C + C^2/|c|)(d|w|)^2, by maximising in a. So the lift to Σ of a curve of B has length at most K times its Euclidean length, K = sqrt(C + C^2/|c|) d + 1, for every Σ."
+ },
+ "labels": [
+  {
+   "label": "schwdef:spacelike_diameter",
+   "printed_name": "Definition 5.1",
+   "tex_lines": [
+    1114,
+    1120
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "depends_on_open_question": "OQ-114. The supremum is over the Cauchy hypersurfaces of Def 2.12; the value may change if fewer are counted. If ETT's notion is taken, the class is smaller and diam_s can only decrease. Whether the value does change is not proved.",
+   "decls": [
+    "Lorentz.TimeOrientation.spacelikeDiam",
+    "Lorentz.Metric.hypersurfaceDiam"
+   ],
+   "vocabulary": [
+    "Lorentz.Metric.inducedSpeed",
+    "Lorentz.pathDiam",
+    "Lorentz.pathEDist",
+    "Lorentz.IsPathIn",
+    "Lorentz.arcLength",
+    "Lorentz.IsPiecewiseContMDiff (strict)",
+    "Lorentz.TimeOrientation.IsCauchyHypersurface (Def 2.12, unmarked, OQ-114)"
+   ],
+   "faithfulness_lemmas": [
+    "Lorentz.Metric.arcLength_inducedSpeed_eq: the length is the printed integral over [0,1]",
+    "Lorentz.TimeOrientation.IsCauchyHypersurface.val_mfderiv_nonneg: the printed « well-defined since the tangent space ... does not contain timelike vectors »",
+    "Lorentz.Metric.hypersurfaceDiam_eq_of_range_eq: diam Σ depends on the subset Σ of N only"
+   ],
+   "clauses": [
+    [
+     "(N,g) connected and globally hyperbolic, C^0 metric",
+     "g : Metric E M, continuous, no more; connected and globally hyperbolic not asked by the definition"
+    ],
+    [
+     "sup over Σ Cauchy hypersurface of N",
+     "all of Def 2.12: smooth embedded, null tangent vectors allowed, not only spacelike ones; Σ in the universe of N"
+    ],
+    [
+     "sup over p, q in Σ",
+     "p, q : Sig, equal or not"
+    ],
+    [
+     "inf over piecewise smooth γ : [0,1] → Σ, γ(0)=p, γ(1)=q",
+     "IsPathIn on Sig, S = univ; ∞ if there is no curve"
+    ],
+    [
+     "L(γ) = ∫_0^1 √g(γ',γ')",
+     "arcLength of inducedSpeed, value in [0,∞], equal to the printed integral"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "N connected, globally hyperbolic",
+     "here": "weakened",
+     "note": "not used by the definition; the supremum over no hypersurface is 0"
+    },
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The definition is meaningful as printed. What it needs is that no tangent vector of Σ is timelike; the footnote's argument (:1179, « we could find a small timelike curve lying in the Cauchy hypersurface ») also needs that a timelike curve extends to an inextendible one, for a continuous metric: proved.",
+    "Precision, not an error: Cauchy hypersurfaces may have null tangent vectors, so the induced metric is not Riemannian and diam Σ is for a pseudo-distance. Instance pathEDist_smoothStep_eq_zero: a Cauchy hypersurface of the Minkowski plane with two different points at distance 0. The paper says so at :1208 for the induced metric."
+   ],
+   "questions": []
+  },
+  {
+   "label": "schwdef:DefRegFlowChart",
+   "printed_name": "Definition 5.2",
+   "tex_lines": [
+    1124,
+    1132
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "depends_on_open_question": "no. The definition names a globally hyperbolic N and none of its conditions uses it.",
+   "decls": [
+    "Lorentz.Metric.IsRegularFlowChart"
+   ],
+   "vocabulary": [
+    "Lorentz.Metric.IsFlowLineChart",
+    "Lorentz.Metric.components (strict)",
+    "Lorentz.flowPoint (strict)",
+    "Lorentz.pathDiam",
+    "Lorentz.normSpeed",
+    "Lorentz.IsFutureEnd, IsPastEnd (strict)"
+   ],
+   "clauses": [
+    [
+     "a chart ψ : U → D for N, U ⊆ N, D ⊆ ℝ^{d+1}",
+     "OpenPartialHomeomorph M (CoordSpace d), smooth with smooth inverse; N may be modelled on any E of dimension d+1"
+    ],
+    [
+     "(1) |g_{μν}| <= C < ∞ and g_00 <= c < 0",
+     "IsFlowLineChart.bounds, constants uniform on D"
+    ],
+    [
+     "(2) D = ⋃_{x in B} I_x × {x}, I_x an open and connected interval",
+     "target_eq, isOpen, ordConnected, and I_x non-empty for x in B, so that B is the projection of D"
+    ],
+    [
+     "(2) diam_e(B) < ∞",
+     "pathDiam (normSpeed ℝ^d) B < ∞, by the curves of B"
+    ],
+    [
+     "(3) the timelike curves s ↦ ψ^{-1}(s,x) are inextendible in N",
+     "no limit in N at either end of I_x, future or past directed; equivalent to Def 2.10 for a bounded I_x (inextendible_of_bounded)"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "N globally hyperbolic",
+     "here": "weakened",
+     "note": "not used by the definition"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Precision, not an error: Def 5.2 (2), l.1129. diam_e(B) is the diameter of B for the Riemannian metric e on B, that is by the lengths of the curves in B, as diam Σ is in Def 5.1. The paper uses it so: l.1211 (« the Euclidean metric on B_k »), l.1221–1223 (a curve in B_k of coordinate length at most diam_e(B_k) + 1), l.1974 (the diameter with respect to the metric η, compared with that of B_ℓ). The words « the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric », and l.164 in the introduction, can also be taken as sup |x − y|; with that meaning Theorem 5.3 would fail for d = 2, for a bounded strip that winds round a circle for ever (Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top). For a convex B the two are equal. The words « for the curves in B » at l.1129 would settle it.",
+    "Precision, not an error: Def 5.2 (3), l.1130, uses « inextendible » of Def 2.10, which is for intervals with real ends; I_x may be unbounded, ℝ in Minkowski space. Read: no limit in N at the ends of I_x.",
+    "Misprint in the introduction, :164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}."
+   ],
+   "questions": [
+    "None on diam_e(B): :1211, :1221-1223 and :1974 fix it as the diameter by the curves in B.",
+    "I_x non-empty for x in B: with empty I_x allowed, B would not be determined by D."
+   ]
+  },
+  {
+   "label": "schwthm:DiamFinite",
+   "printed_name": "Theorem 5.3",
+   "tex_lines": [
+    1136,
+    1141
+   ],
+   "proof_lines": [
+    1145,
+    1235
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "depends_on_open_question": "The row is named in OQ-114, but the theorem holds for either answer: sbierski_theorem_5_3 for Def 2.12, exists_hypersurfaceDiam_le_of_isCauchySurface for ETT's Cauchy surfaces among the smooth embedded hypersurfaces; « globally hyperbolic » is not used.",
+   "decls": [
+    "Lorentz.sbierski_theorem_5_3"
+   ],
+   "general_form": "Lorentz.exists_hypersurfaceDiam_le",
+   "why_curves_in_B": "Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top",
+   "clauses": [
+    [
+     "(N,g) connected and globally hyperbolic, C^0 metric",
+     "ConnectedSpace M, τ.HasCauchyHypersurface (not used), g continuous"
+    ],
+    [
+     "ψ_k : U_k → D_k, k = 1..K, regular flow charts, ⋃ U_k = N",
+     "ψ : Fin K → OpenPartialHomeomorph M (CoordSpace d), g.IsRegularFlowChart (ψ k), ⋃ source = univ"
+    ],
+    [
+     "diam_s(N) < ∞",
+     "τ.spacelikeDiam < ⊤"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "M Hausdorff, second countable, smooth, dimension d+1 >= 2 (:228)",
+     "here": "carried",
+     "note": "second countable is used for the smooth timelike field"
+    },
+    {
+     "paper": "N globally hyperbolic",
+     "here": "weakened",
+     "note": "carried in the anchor, not used"
+    },
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": "no derivative of g is used"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "See Definition 5.2: with sup |x - y| in place of the diameter by curves in B the bound would fail, exists_subsetDiam_lt_top_spacelikeDiam_eq_top (d = 2). It is not the paper's meaning (:1221-1223), so this is no finding on the theorem.",
+    "Precision, not an error: Step 1, l.1158, uses that Σ is connected, which is not said to follow from N connected. It does, along the integral curves of a smooth timelike vector field, for a continuous metric too (Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace).",
+    "Precision: in Step 1 (:1155–1158) the order (5.4) needs the V_k non-empty; for a regular flow chart V_k is empty only if U_k is. Drop the empty charts first.",
+    "Step 2.2 (the slope of f) is correct and can be avoided: g_00 a^2 + 2 a g_0i w^i <= (g_0i w^i)^2/|g_00| bounds the induced metric at once (Metric.val_chartVector_le)."
+   ],
+   "questions": []
+  },
+  {
+   "label": "schwthm:connected_globally_hyperbolic_lorentzian",
+   "printed_name": "theorem* of the introduction, twin of Theorem 5.3",
+   "tex_lines": [
+    167,
+    171
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "depends_on_open_question": "as Theorem 5.3",
+   "decls": [
+    "Lorentz.sbierski_theorem_5_3"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "Same statement. The introduction (:164) says « B ⊆ ℝ^d has finite diameter with respect to the Euclidean metric on ℝ^d », an announcement of Definition 5.2, and its sketch of the proof (:172) uses it as the proof does."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.exists_spacelikeDiam_pos_lt_top",
+   "says": "finite: for every d >= 1, a connected, globally hyperbolic open W of Minkowski space with Cauchy hypersurface the open unit ball of {t = 0}, one regular flow chart covering W, 0 < diam_s(W) < ∞ (by Theorem 5.3)"
+  },
+  {
+   "decl": "Lorentz.minkowski_spacelikeDiam",
+   "says": "infinite: Minkowski space ℝ × F, F ≠ 0"
+  },
+  {
+   "decl": "Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top",
+   "says": "infinite, with a bounded B: the spiral strip"
+  },
+  {
+   "decl": "Lorentz.pathEDist_smoothStep_eq_zero",
+   "says": "two different points of a Cauchy hypersurface at distance 0"
+  }
+ ],
+ "ladder": "nothing: a metric statement, `provides` is empty",
+ "not_proved": [
+  "whether diam_s changes when only ETT's Cauchy surfaces are counted",
+  "the bound of Theorem 5.3 with sup |x - y| in place of diam_e(B), for d = 1 (by hand it is harmless: Σ is a curve and Σ ∩ U_k has total length at most K |B_k|)",
+  "the value of diam_s for the ball; that W there is the double cone |t| < 1 - |x|",
+  "symmetry of pathEDist; that a Cauchy hypersurface is closed; N ≅ ℝ × Σ",
+  "spacelikeDiam over hypersurfaces in larger universes (the bound of exists_hypersurfaceDiam_le holds in every universe)"
+ ],
+ "consumers": {
+  "T-loc-c0-spacelike-diameter": "Has: Theorem 5.3, IsFlowLineChart, isRegularFlowChart_of_convex (B = B_1(0) is a ball), IsMaximalFlowLine (maximal orbits of T without end points, on a manifold), exists_contMDiff_isFutureTimelike, exists_section, val_mfderiv_nonneg. Needs: the flow map Φ_s jointly smooth on the manifold (only its orbits are here), and Steps 2.1–2.3 (precompactness, h_f continuous up to the boundary).",
+  "T-loc-schw-interior-infinite-diameter": "Has: spacelikeDiam, hypersurfaceDiam_le_spacelikeDiam, le_pathEDist, pathEDist_le_pathDiam, and arcLength_comp_le with enorm_sub_le_arcLength to bound lengths from below by a function (as pathDiam_spiralStrip does with the angle). Needs: N, its Cauchy hypersurfaces {r = f_n(t)} as IsCauchyHypersurface, and the estimate of the t-length.",
+  "T-loc-schw-interior-spacelike-diameter": "Has: Theorem 5.3; exists_graph for the slice {r = r_1}; pathDiam_image_le for « the coordinate diameter of B_ℓ is finite » (:1974). Needs: that a regular flow chart composed with an isometry of N (the rotations, :1987) is one, and that the restriction to B_ℓ and to the maximal intervals J_x is one (:1965–1972): neither is proved here. The reading of diam_e(B) is the one its proof uses."
+ },
+ "extra_decls": [
+  "Lorentz.exists_isMaximalFlowLine",
+  "Lorentz.IsMaximalFlowLine.not_isEnd",
+  "Lorentz.TimeOrientation.exists_contMDiff_isFutureTimelike",
+  "Lorentz.TimeOrientation.exists_isInextendibleTimelike_through_of_continuous",
+  "Lorentz.TimeOrientation.IsPiecewiseTimelike.exists_prolongation_of_continuous",
+  "Lorentz.TimeOrientation.IsMetOnce.not_lt",
+  "Lorentz.TimeOrientation.IsCauchyHypersurface.exists_section",
+  "Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace",
+  "Lorentz.exists_local_section",
+  "Lorentz.IsEmbeddedHypersurface.exists_reparam",
+  "Lorentz.pathDiam_image_le",
+  "Lorentz.enorm_sub_le_arcLength",
+  "Lorentz.pathDiam_eq_ediam_of_convex",
+  "Lorentz.exists_dev"
+ ],
+ "kb_proposals": [
+  "A distance for a degenerate or only continuous metric: pathEDist ℓ S p q and pathDiam ℓ S for any speed ℓ on the tangent vectors, in [0,∞]; lengths are lower integrals, so comparisons need no measurability. Compare two of them with pathDiam_image_le (a bound of the differential), from below with enorm_sub_le_arcLength.",
+  "On a manifold, orbits without a flow: IsMaximalFlowLine T I c, exists_isMaximalFlowLine, not_isEnd. With a smooth timelike field (exists_contMDiff_isFutureTimelike) they give inextendible timelike curves for a continuous metric, where the geodesic lemmas ask for C².",
+  "Cauchy hypersurfaces of Def 2.12 for a continuous metric: achronal (IsMetOnce.not_lt), no timelike tangent vector (val_mfderiv_nonneg), locally a graph over any chart with ∂_0 timelike (exists_section), connected if N is (preconnectedSpace).",
+  "An inverse function theorem with a smooth inverse for maps from a manifold to a vector space: exists_local_section. isLocalDiffeomorphAt_of_mfderiv gives a C¹ inverse only.",
+  "Test spacetimes with a prescribed Cauchy hypersurface: exists_dev, for an open connected P ⊆ ℝ^d, with one global chart. A bounded P of infinite diameter for curves: spiralStrip.",
+  "`ω` is a token under `open scoped ContDiff` (analytic): it cannot name a variable."
+ ],
+ "notes": "No label is marked by the closer. For the marks (AUDIT-1): Def 5.1 waits on OQ-114; Def 5.2, Theorem 5.3 and its twin can be marked, the meaning of diam_e(B) being fixed by the paper's proof."
+}

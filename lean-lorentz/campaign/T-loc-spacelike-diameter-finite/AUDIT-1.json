@@ -1,0 +1,496 @@
+{
+ "target": "T-loc-spacelike-diameter-finite",
+ "auditor_round": 1,
+ "verdict": "major",
+ "summary": "The Lean is right, and stronger than it says: Definition 5.2, Theorem 5.3 and its twin can be marked now; Definition 5.1 is faithful and waits on OQ-114, which names it. The verdict is major for one finding on the paper: « Theorem 5.3 is FALSE » in the natural reading of « diameter ». The paper's own proof fixes the meaning, the diameter of (B, e) by the curves in B. The finding becomes a precision, the counterexample stays as an illustration under another name, and no OQ row is needed.",
+ "labels": [
+  {
+   "label": "schwdef:spacelike_diameter",
+   "tex_lines": [
+    1114,
+    1120
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "no mark: OQ-114",
+   "declaration": "Lorentz.TimeOrientation.spacelikeDiam",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "notes": [
+    "Supremum over IsCauchyHypersurface, Def 2.12 verbatim: smooth embedded, null tangent vectors allowed. Then sup over p, q, inf over piecewise smooth curves of Σ over [0, 1], and the printed integral (arcLength_inducedSpeed_eq), of the square root of a number ≥ 0 (val_mfderiv_nonneg): the printed « well-defined ».",
+    "The form may be degenerate: a pseudo-distance, as :1208 allows. No curve: ∞; no hypersurface: 0.",
+    "Dependence on OQ-114: yes. The question asks by name whether Sbierski's or ETT's notion is of record for this row, and the value of the supremum can depend on it. The closer is right."
+   ]
+  },
+  {
+   "label": "schwdef:DefRegFlowChart",
+   "tex_lines": [
+    1124,
+    1132
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Metric.IsRegularFlowChart",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "notes": [
+    "Clause by clause: a smooth chart onto D ⊆ ℝ^{d+1}; uniform C and c < 0; D = ⋃ I_x × {x}, I_x open, an interval, non-empty (so that B is determined); diam_e(B) < ∞ by curves in B; no limit in N at either end of I_x, which is Def 2.10 for a bounded I_x.",
+    "« Globally hyperbolic » is a standing assumption, in no condition: independent of OQ-114."
+   ]
+  },
+  {
+   "label": "schwthm:DiamFinite",
+   "tex_lines": [
+    1136,
+    1141
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.sbierski_theorem_5_3",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "notes": [
+    "Hypothesis by hypothesis as printed; « globally hyperbolic » carried and not used. d ≥ 1, Hausdorff, second countable: :228.",
+    "OQ-114 names the row, but the theorem holds for either answer. For Def 2.12: as stated. For ETT's: exists_hypersurfaceDiam_le_of_isCauchySurface, added, bounds the smooth embedded hypersurfaces that are ETT Cauchy surfaces, by the same constant. So the mark presupposes no answer; the anchor stays the printed one."
+   ]
+  },
+  {
+   "label": "schwthm:connected_globally_hyperbolic_lorentzian",
+   "tex_lines": [
+    167,
+    171
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.sbierski_theorem_5_3",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "notes": [
+    "The same statement, with D_k written out. :164 announces Definition 5.2; :172 uses « the finiteness of the diameter of B_k » as the proof does."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the eight files and Probe.lean: exit 0; 19 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module, and the module with LorentzScaffold.SphereHomotopy: no name clash. The patched Definition, Theorem, Examples and Spiral were compiled in a chain, each on the patched one before: no warning, standard axioms."
+ },
+ "checks": {
+  "diam_e_the_text": ":1129 « the coordinate diameter diam_e(B) … is the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric e ». In this section a diameter is defined once, at :1117: sup over points, inf over curves in the set, of L. e is a Riemannian metric in the paper: :1211 « e is the Euclidean metric on B_k ⊆ ℝ^d », :1223 L_e(γ) = ∫√e(γ′, γ′). :1221: « There exists a curve γ : [0,1] → B_k … of coordinate-length ≤ diam_e(B_k) + 1 », with no further word: this is the definition of an infimum over curves in B_k, and has no other justification. :1974: the coordinate diameter of B_ℓ is compared with the diameter for the induced metric η « since one ignores the distance traversed in the x₀-direction »: lengths of curves again. So the meaning is fixed.",
+  "diam_e_shape_of_B": "B is assumed neither convex nor a ball nor connected in Definition 5.2. In the uses it is a ball (:1420, B₁(0)) or the image of a ball or half ball under a chart that extends to the closure (:1957, :1967), and there both meanings give a finite number.",
+  "spiral_by_hand": "P: turn θ + 2π lies in ρ − 1 < e^{−2π}e^{−θ} < e^{−θ}/2, so the turns are disjoint; P open, connected, in the disc of radius 2. |dθ| ≤ |dz|/ρ ≤ |dz|: a curve that turns by Θ is at least Θ long, so the diameter by curves is ∞. W the development of {0} × P in ℝ^{1+2}: open, connected, {0} × P a smooth embedded hypersurface met once by every inextendible timelike curve; the lines x = const in W are intervals round 0 without end points in W; components ±1, 0. The slice has the metric of P, so diam_s(W) = ∞. All right.",
+  "diam_e_verdict": "Precision, not an error. The statement is right in the sense in which the author uses his words; the words alone leave a doubt that « for the curves in B » would remove.",
+  "theorem_by_hand": "X = a∂₀ + w: a²g₀₀ + 2a g₀ᵢwⁱ + gᵢⱼwⁱwʲ ≤ (C + C²/|c|)(Σ|wᵢ|)² and Σ|wᵢ| ≤ d|w|. The line over x ∈ B is timelike, inextendible, met once: a graph, smooth by the inverse function theorem since no tangent vector of Σ is timelike. The lift of a curve of B has length ≤ K L_e. Step 1: with V_k non-empty and Σ connected. Sum of the K diam_e(B_k), the same for every Σ. Right. A regular flow chart has B connected, as :1221 supposes.",
+  "connectedness_of_Σ": "The orbits of a smooth timelike field T send N onto Σ, one point each; the set of points whose orbit meets an open and closed A ⊆ Σ is open. Right, for a continuous metric, T being smooth. An unstated step of the paper, true.",
+  "universes": "spacelikeDiam takes Σ in the universe of N and its model in that of the model: enough, since the diameter depends on the subset only (hypersurfaceDiam_eq_of_range_eq) and the bound of the theorem is in every universe.",
+  "instances": "Ball: diam_s > 0 from the centre and a point at 1/2, finite by the theorem. Minkowski: the slice has infinite diameter. smoothStep: slope 1 on [0, 1], so ds² = −dx² + dx² = 0 there, and the distance of 0 and 1 is 0. Right.",
+  "duplicates": "With SphereHomotopy/Circle.lean, graduating now: IsPiecewiseContMDiff.congr (there congr_of_ordConnected), comp_contMDiffOn (there map_contMDiffOn), union_Icc (there union), isPiecewiseContMDiff_of_contMDiffOn (there on [a, b] only). Different names, so no clash. The versions here are the more general or equal ones: see for_the_registers. Nothing else; Metric.lorentzLength is for −g and real-valued, another object.",
+  "scope": "git status: this target's own files; the other untracked files belong to T-lor-warped-sphere-homotopy.",
+  "docstrings": "Checklists and SCOPE present; fair after the edits."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json, schwthm:DiamFinite and schwdef:DefRegFlowChart; lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean, Theorem.lean, Definition.lean",
+   "what": "« Theorem 5.3 is FALSE » if diam_e(B) is read as sup |x − y|, given as a finding on the paper and as an open question. The proof (:1211, :1221–1223) and :1974 use the diameter by curves in B, so the printed theorem is right as its author means it.",
+   "fix": "edits: a precision; the theorem of Spiral.lean renamed; the question withdrawn; marks."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json, « GAP, filled »",
+   "what": "The connectedness of Σ is a true, unstated step, not a gap.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean, SCOPE",
+   "what": "The independence of OQ-114 was asserted, not stated as a theorem.",
+   "fix": "edits: exists_hypersurfaceDiam_le_of_isCauchySurface."
+  }
+ ],
+ "for_the_registers": [
+  "No new OQ row. Its text would ask what diam_e(B) means, and :1221–1223 answers.",
+  "OQ-114, evidence to add if the coordinator agrees (it settles nothing): Theorem 5.3 of 1507.00601 is proved for either answer. Lorentz.sbierski_theorem_5_3 is for the hypersurfaces of Def 2.12, Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface for ETT's Cauchy surfaces among the smooth embedded hypersurfaces, and global hyperbolicity is not used. So the rows schwthm:DiamFinite and its twin no longer wait on this question; schwdef:cauchy_hypersurface and schwdef:spacelike_diameter do.",
+  "Duplicates: T-lor-warped-sphere-homotopy goes first. This target can graduate as it is, no name clashes. Afterwards, one small clean-up: put the lemmas on IsPiecewiseContMDiff (congr, comp_contMDiffOn, union_Icc, isPiecewiseContMDiff_of_contMDiffOn, comp_affine of SpacelikeDiameter/Length.lean, and prodMk of SphereHomotopy/Circle.lean) in one module beside Lorentz.C0Curves.Definitions, and drop congr_of_ordConnected, map_contMDiffOn, union and isPiecewiseContMDiff_Icc_of_contMDiffOn of Circle.lean.",
+  "The strong marker of tools/restate.py looks for names in not_ and for FALSE: after the edits neither is in the certificates for these rows."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "* `SpacelikeDiameter.Spiral`: Theorem 5.3 is false if `diam_e(B)` is read as the diameter of a subset of `ℝ^d`.",
+   "new": "* `SpacelikeDiameter.Spiral`: why `diam_e(B)` is taken by the curves in `B`: with `sup ‖x - y‖` in its place the bound of Theorem 5.3 would not hold.",
+   "why": "The paper's proof fixes the meaning; the printed theorem is not false."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "* `Metric.IsRegularFlowChart`: **Definition 5.2**, `diam_e(B)` being the diameter for the curves of `B`. `Metric.IsRegularFlowChartSubset`: the same\n  with `diam_e(B) = sup ‖x - y‖`. The first implies the second (`IsRegularFlowChart.subset_reading`); they agree for a convex `B`.",
+   "new": "* `Metric.IsRegularFlowChart`: **Definition 5.2**, `diam_e(B)` being the diameter of `B` for the metric `e` on `B`, by the lengths of the curves in `B`, as\n  `diam Σ` in Definition 5.1. The paper uses it so: `:1211`, « the Euclidean metric on `B_k` »; `:1221–1223`, a curve in `B_k` of coordinate length at most\n  `diam_e(B_k) + 1`; `:1974`. `Metric.IsRegularFlowChartSubset`, for comparison: the same with `sup ‖x - y‖`. The first implies the second\n  (`IsRegularFlowChart.subset_reading`); they agree for a convex `B`.",
+   "why": "The meaning is fixed by the paper's own use, with the lines."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "/-- **The other reading of Definition 5.2**: `diam_e(B) = sup_{x, y ∈ B} ‖x - y‖`, the diameter of `B` as a subset of `ℝ^d`. With it Theorem 5.3 is\nfalse (`not_sbierski_theorem_5_3_subset`). -/",
+   "new": "/-- For comparison: Definition 5.2 with `sup_{x, y ∈ B} ‖x - y‖`, the diameter of `B` as a subset of `ℝ^d`, in place of `diam_e(B)`. It is not what the paper\nuses; the bound of Theorem 5.3 would not hold with it (`exists_subsetDiam_lt_top_spacelikeDiam_eq_top`). -/",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "/-- The reading taken asks more than the other one. -/",
+   "new": "/-- A regular flow chart has a base `B` that is bounded in `ℝ^d`. -/",
+   "why": "Says what is proved."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "/-- For a convex `B`, a ball for example, the two readings agree. -/",
+   "new": "/-- For a convex `B`, a ball for example, it is enough that `B` is bounded in `ℝ^d`. -/",
+   "why": "Says what is proved."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "* `sbierski_theorem_5_3`: the statement, with `Metric.IsRegularFlowChart` for « regular flow chart ». With `Metric.IsRegularFlowChartSubset` it is false:\n  `not_sbierski_theorem_5_3_subset` (`SpacelikeDiameter/Spiral.lean`).\n",
+   "new": "* `sbierski_theorem_5_3`: the statement, with `Metric.IsRegularFlowChart` for « regular flow chart ».\n* `exists_hypersurfaceDiam_le_of_isCauchySurface`: the bound for the smooth embedded hypersurfaces that are Cauchy surfaces of ETT.\n",
+   "why": "The comparison belongs to Spiral.lean; the ETT form is new."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "* The theorem does not depend on OQ-114: it bounds the diameters of the hypersurfaces of Definition 2.12, and with them those of ETT's Cauchy surfaces\n  that are smooth embedded hypersurfaces. « Globally hyperbolic » is not used.",
+   "new": "* The theorem holds whatever the answer to OQ-114: it bounds the diameters of the hypersurfaces of Definition 2.12, and with them those of ETT's Cauchy\n  surfaces that are smooth embedded hypersurfaces (`exists_hypersurfaceDiam_le_of_isCauchySurface`). « Globally hyperbolic » is not used.",
+   "why": "Now a theorem."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "* `diam_e(B)` finite is asked for the curves of `B`; so each `B_k` is connected.",
+   "new": "* `diam_e(B)` is by the curves in `B`, as in the proof (`:1221–1223`); so each `B_k` is connected.",
+   "why": "The proof gives the meaning."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "omit [SigmaCompactSpace M] in\n/-- **Sbierski 1507.00601, Theorem 5.3, as printed**",
+   "new": "/-- **The bound for ETT's Cauchy surfaces**: the same constant serves for the smooth embedded hypersurfaces that are Cauchy surfaces of ETT, which are among\nthose of Definition 2.12. So Theorem 5.3 also holds if `diam_s` is taken over ETT's (OQ-114). -/\ntheorem exists_hypersurfaceDiam_le_of_isCauchySurface [PreconnectedSpace M] (hd : finrank ℝ E = d + 1) (hd1 : 1 ≤ d) {K : Type*} [Finite K]\n    {ψ : K → OpenPartialHomeomorph M (CoordSpace d)} (hψ : ∀ k, g.IsRegularFlowChart (ψ k)) (hcov : ⋃ k, (ψ k).source = univ) :\n    ∃ C : ENNReal, C < ⊤ ∧ ∀ (τ : TimeOrientation g) (F : Type w) [NormedAddCommGroup F] [NormedSpace ℝ F] (Sig : Type w') [TopologicalSpace Sig]\n      [ChartedSpace F Sig] (ι : Sig → M), IsEmbeddedHypersurface E F ι → τ.causality.IsCauchySurface (range ι) → g.hypersurfaceDiam F ι ≤ C := by\n  obtain ⟨C, hC, h⟩ := exists_hypersurfaceDiam_le.{u, v, w, w'} hd hd1 hψ hcov\n  exact ⟨C, hC, fun τ F _ _ Sig _ _ ι h1 h2 ↦ h τ F Sig ι (TimeOrientation.isCauchyHypersurface_of_isCauchySurface (by omega) h1 h2)⟩\n\nomit [SigmaCompactSpace M] in\n/-- **Sbierski 1507.00601, Theorem 5.3, as printed**",
+   "why": "Written by the auditor: makes the independence of OQ-114 a theorem."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "# Theorem 5.3 fails for the diameter of `B` as a subset of `ℝ^d`",
+   "new": "# Why the coordinate diameter of `B` is taken by the curves in `B`",
+   "why": "Title."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "Definition 5.2 asks that « the \\emph{coordinate diameter} $\\diam_e(B)$ of $B$ is finite, where $\\diam_e(B)$ is the diameter of $B \\subseteq \\R^d$ with respect\nto the standard Euclidean metric $e$ » (`:1129`; in the introduction, `:164`, « $B \\subseteq \\R^d$ has finite diameter with respect to the Euclidean metric on\n$\\R^d$ »). The proof takes a curve **of `B`** of coordinate length at most `diam_e(B) + 1` (`:1221–1224`), so `diam_e(B)` is the diameter for the curves of\n`B`. This file shows that the other reading, `sup ‖x - y‖`, will not do.\n\n",
+   "new": "In Definition 5.2, `diam_e(B)` is « the diameter of $B \\subseteq \\R^d$ with respect to the standard Euclidean metric $e$ » (`:1129`; in the introduction, `:164`, «\n$B \\subseteq \\R^d$ has finite diameter with respect to the Euclidean metric on $\\R^d$ »). The paper means the diameter of `(B, e)` by the lengths of the curves in\n`B`, as for `Σ` in Definition 5.1: the proof of Theorem 5.3 takes a curve **in `B_k`** of coordinate length at most `diam_e(B_k) + 1` (`:1221–1223`). The words\nalone could also be taken as `sup ‖x - y‖`. This file shows that the difference matters: with `sup ‖x - y‖` the bound of the theorem would not hold.\n\n",
+   "why": "The file is about a wording, not about an error."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "* `not_sbierski_theorem_5_3_subset`: a globally",
+   "new": "* `exists_subsetDiam_lt_top_spacelikeDiam_eq_top`: a globally",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "covered by one\n  chart that is regular in the other reading; `diam_s = ∞`.",
+   "new": "covered by one\n  chart that has the properties of Definition 5.2 with `sup ‖x - y‖` for `diam_e(B)`; `diam_s = ∞`.",
+   "why": "Wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "* `d = 2`. Nothing is proved on the other reading for `d = 1`.",
+   "new": "* `d = 2`. Nothing is proved with `sup ‖x - y‖` for `d = 1`.",
+   "why": "Wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "/-! ## 2. Theorem 5.3 with the other reading of Definition 5.2 -/",
+   "new": "/-! ## 2. A spacetime over the strip -/",
+   "why": "Wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "/-- **Theorem 5.3 is false if `diam_e(B)` in Definition 5.2 is the diameter `sup ‖x - y‖` of `B` as a subset of `ℝ^d`** (`d = 2`): a connected,\nglobally hyperbolic",
+   "new": "/-- **A bounded base `B` is not enough** (`d = 2`): with `sup ‖x - y‖` in place of `diam_e(B)` in Definition 5.2 the bound of Theorem 5.3 would not hold. A connected,\nglobally hyperbolic",
+   "why": "Fair wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "has all the properties of Definition 5.2 in\nthis reading,",
+   "new": "has all the properties of Definition 5.2 in\nthis form,",
+   "why": "Wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "theorem not_sbierski_theorem_5_3_subset : ",
+   "new": "theorem exists_subsetDiam_lt_top_spacelikeDiam_eq_top : ",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/Probe.lean",
+   "old": "#print axioms Lorentz.not_sbierski_theorem_5_3_subset",
+   "new": "#print axioms Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"IMPRECISE (:1129; introduction :164). « diam_e(B) is the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric e » reads naturally as sup |x - y|. With that reading Theorem 5.3 is FALSE for d = 2 (see that row). The proof (:1221–1224, a curve γ : [0,1] → B_k of coordinate length at most diam_e(B_k) + 1) and the use in Theorem 4.11 (:1974) take the diameter for curves in B. A smallest correction: « where diam_e(B) is the diameter of B with respect to the distance given by the curves in B », as for Σ in Definition 5.1. For a convex B, as in Theorem 5.7, the two agree (proved).\"",
+   "new": "\"Precision, not an error: Def 5.2 (2), l.1129. diam_e(B) is the diameter of B for the Riemannian metric e on B, that is by the lengths of the curves in B, as diam Σ is in Def 5.1. The paper uses it so: l.1211 (« the Euclidean metric on B_k »), l.1221–1223 (a curve in B_k of coordinate length at most diam_e(B_k) + 1), l.1974 (the diameter with respect to the metric η, compared with that of B_ℓ). The words « the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric », and l.164 in the introduction, can also be taken as sup |x − y|; with that meaning Theorem 5.3 would fail for d = 2, for a bounded strip that winds round a circle for ever (Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top). For a convex B the two are equal. The words « for the curves in B » at l.1129 would settle it.\"",
+   "why": "Not « IMPRECISE », not FALSE: the paper's use fixes the meaning."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"Precision: (3) refers to Definition 2.10, which is for intervals with real ends a < b; I_x may be unbounded, for example ℝ in Minkowski space. Read as: no limit in N at the ends of I_x.\"",
+   "new": "\"Precision, not an error: Def 5.2 (3), l.1130, uses « inextendible » of Def 2.10, which is for intervals with real ends; I_x may be unbounded, ℝ in Minkowski space. Read: no limit in N at the ends of I_x.\"",
+   "why": "Same content, as in the certificate."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"FALSE if diam_e(B) in Def 5.2 is read as sup |x - y|, d = 2: not_sbierski_theorem_5_3_subset. P = {ρ e^{iθ} : θ > 0, e^{-θ}/2 < ρ - 1 < e^{-θ}} is open, connected and contained in the disc of radius 2, and a curve of P that turns by θ has length at least θ. A globally hyperbolic open W ⊆ ℝ^{1+2} with Cauchy hypersurface {0} × P has the standard coordinates as one chart with (1), (3) and sup |x-y| < ∞, and diam_s(W) = ∞. The proof breaks at :1221. With the reading by curves in B the theorem and its proof are right.\"",
+   "new": "\"See Definition 5.2: with sup |x - y| in place of the diameter by curves in B the bound would fail, exists_subsetDiam_lt_top_spacelikeDiam_eq_top (d = 2). It is not the paper's meaning (:1221-1223), so this is no finding on the theorem.\"",
+   "why": "The printed theorem is right."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"GAP, filled: « the connectedness of Σ » (:1158) is used and not proved; it follows from N connected (IsCauchyHypersurface.preconnectedSpace, for a continuous metric).\"",
+   "new": "\"Precision, not an error: Step 1, l.1158, uses that Σ is connected, which is not said to follow from N connected. It does, along the integral curves of a smooth timelike vector field, for a continuous metric too (Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace).\"",
+   "why": "« GAP » is too strong: an unstated, true step."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"Same statement. The introduction's Def 5.2 (:164) says « B ⊆ ℝ^d has finite diameter with respect to the Euclidean metric on ℝ^d », nearer to the reading under which the theorem is false.\"",
+   "new": "\"Same statement. The introduction (:164) says « B ⊆ ℝ^d has finite diameter with respect to the Euclidean metric on ℝ^d », an announcement of Definition 5.2, and its sketch of the proof (:172) uses it as the proof does.\"",
+   "why": "No second reading."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"diam_e(B): read as the diameter for the piecewise smooth curves of B (Metric.IsRegularFlowChart). The other reading is Metric.IsRegularFlowChartSubset. It is for the author to say that the first is the definition of record; no OQ row exists for it.\"",
+   "new": "\"None on diam_e(B): :1211, :1221-1223 and :1974 fix it as the diameter by the curves in B.\"",
+   "why": "The proof forces the reading: no question for the author, no OQ row."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"Not on OQ-114: the definition names a globally hyperbolic N and does not use it. It depends on the reading of diam_e(B), which has no OQ number yet: see questions.\"",
+   "new": "\"no. The definition names a globally hyperbolic N and none of its conditions uses it.\"",
+   "why": "Follows from the above."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"Its truth does not depend on OQ-114: the bound is for every Cauchy hypersurface of Def 2.12, which include ETT's Cauchy surfaces among the smooth embedded hypersurfaces, and « globally hyperbolic » is not used. Its wording does (diam_s, Def 2.12). It depends on the reading of diam_e(B) in Def 5.2.\"",
+   "new": "\"The row is named in OQ-114, but the theorem holds for either answer: sbierski_theorem_5_3 for Def 2.12, exists_hypersurfaceDiam_le_of_isCauchySurface for ETT's Cauchy surfaces among the smooth embedded hypersurfaces; « globally hyperbolic » is not used.\"",
+   "why": "Follows from the above."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"counterexample_to_other_reading\": \"Lorentz.not_sbierski_theorem_5_3_subset\"",
+   "new": "\"why_curves_in_B\": \"Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top\"",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"decl\": \"Lorentz.not_sbierski_theorem_5_3_subset\"",
+   "new": "\"decl\": \"Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top\"",
+   "why": "The old name reads as a refutation of the printed theorem, which it is not (and tools/restate.py would take it for one)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-spacelike-diameter-finite/REPORT.json",
+   "old": "\"No label is marked. For the marks: Def 5.1 waits on OQ-114; Def 5.2, Theorem 5.3 and its twin wait on the reading of diam_e(B), a new question, with the counterexample as evidence. Suggested ledger bucket for Theorem 5.3 while the question is open: partial. Restatement register: Def 5.2, « diam_e(B) ».\"",
+   "new": "\"No label is marked by the closer. For the marks (AUDIT-1): Def 5.1 waits on OQ-114; Def 5.2, Theorem 5.3 and its twin can be marked, the meaning of diam_e(B) being fixed by the paper's proof.\"",
+   "why": "Follows from the above."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0068-lengths-of-a-degenerate-metric.md",
+   "content": "---\nid: 0068\ntitle: \"Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `pathEDist ℓ S p q`, `pathDiam ℓ S` for any speed ℓ, in [0, ∞], by the piecewise smooth curves in S. From above by `pathDiam_image_le` (a bound of the differential, K ≠ 0), from below by `enorm_sub_le_arcLength`. For the norm (`normSpeed`), `pathDiam` of a convex set is `Metric.ediam`; of a bounded set it can be ∞ (`spiralStrip`).\n- Cauchy hypersurfaces of Def 2.12, continuous metric: achronal (`IsMetOnce.not_lt`), no timelike tangent vector (`val_mfderiv_nonneg`), locally a graph over a chart with ∂₀ timelike (`exists_section`), connected if the spacetime is (`preconnectedSpace`). ETT's smooth embedded Cauchy surfaces are among them (`isCauchyHypersurface_of_isCauchySurface`).\n- Orbits on a manifold without a flow map: `exists_isMaximalFlowLine`, `IsMaximalFlowLine.not_isEnd`. With `exists_contMDiff_isFutureTimelike` they give inextendible timelike curves for a continuous metric; the geodesic lemmas ask for C².\n- An inverse function theorem with a smooth inverse, from a manifold to a vector space: `exists_local_section`.\n- Test spacetimes with a given Cauchy hypersurface {0} × P: `exists_dev`, P ⊆ ℝ^d open and connected, one global chart.\n- Before a finding on a word of a paper, read what its proof does with it: « diameter of B » in Def 5.2 is by curves in B because the proof takes one.\n",
+   "why": "kb 0068."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Field\n",
+   "new": "import Lorentz.SpacelikeDiameter.Field\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Hypersurface\n",
+   "new": "import Lorentz.SpacelikeDiameter.Hypersurface\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Length\n",
+   "new": "import Lorentz.SpacelikeDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Definition\n",
+   "new": "import Lorentz.SpacelikeDiameter.Definition\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Theorem\n",
+   "new": "import Lorentz.SpacelikeDiameter.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Examples\n",
+   "new": "import Lorentz.SpacelikeDiameter.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Spiral\n",
+   "new": "import Lorentz.SpacelikeDiameter.Spiral\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Hypersurface.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Field\n",
+   "new": "import Lorentz.SpacelikeDiameter.Field\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Hypersurface\n",
+   "new": "import Lorentz.SpacelikeDiameter.Hypersurface\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Length\n",
+   "new": "import Lorentz.SpacelikeDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Definition\n",
+   "new": "import Lorentz.SpacelikeDiameter.Definition\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Examples.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Theorem\n",
+   "new": "import Lorentz.SpacelikeDiameter.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Spiral.lean",
+   "old": "import LorentzScaffold.SpacelikeDiameter.Examples\n",
+   "new": "import Lorentz.SpacelikeDiameter.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter.lean",
+   "old": "model C0). **No label is marked.**",
+   "new": "model C0). Marked: Definition 5.2 in\n`SpacelikeDiameter.Definition`; Theorem 5.3 and its twin of the introduction in `SpacelikeDiameter.Theorem`. Definition 5.1 is not marked: OQ-114.",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. No label is marked in this file.\n\n`schwdef:spacelike_diameter` (Definition 5.1, `:1114–1120`):",
+   "new": "`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:\n\n* **`schwdef:DefRegFlowChart`** — Definition 5.2, `:1124–1132`: `Lorentz.Metric.IsRegularFlowChart`.\n\nNot marked: `schwdef:spacelike_diameter`, which waits on OQ-114.\n\nDefinition 5.1, `:1114–1120`:",
+   "why": "The mark of Def 5.2."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Definition.lean",
+   "old": "`schwdef:DefRegFlowChart` (Definition 5.2, `:1124–1132`):\n",
+   "new": "Definition 5.2, `:1124–1132`:\n",
+   "why": "Follows."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SpacelikeDiameter/Theorem.lean",
+   "old": "`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. No label is marked in this file.\n\n`schwthm:DiamFinite` (Theorem 5.3, `:1136–1141`; its twin in the introduction is `schwthm:connected_globally_hyperbolic_lorentzian`, `:167–171`):",
+   "new": "`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:\n\n* **`schwthm:DiamFinite`** — Theorem 5.3, `:1136–1141`: `Lorentz.sbierski_theorem_5_3`.\n* **`schwthm:connected_globally_hyperbolic_lorentzian`** — the same theorem in the introduction, `:167–171`: `Lorentz.sbierski_theorem_5_3`.\n\nTheorem 5.3:",
+   "why": "The marks."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.ChartDiameter\n",
+   "new": "import Lorentz.ChartDiameter\nimport Lorentz.SpacelikeDiameter\n",
+   "why": "Import, away from the end."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.SpacelikeDiameter.*` | Sbierski 1507.00601, § 5, for a continuous metric: the spacelike diameter (Definition 5.1), regular flow charts (Definition 5.2), Theorem 5.3; Cauchy hypersurfaces are achronal, without timelike tangent vectors, locally graphs over a chart with ∂/∂x₀ timelike, connected when the spacetime is; lengths and diameters for a degenerate metric; maximal integral curves on a manifold; instances with diameter finite and infinite |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "- `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`",
+   "new": "- **Riemannian lengths of a degenerate or only continuous metric** (`Lorentz/SpacelikeDiameter/`): `arcLength ℓ`, `pathEDist ℓ S`, `pathDiam ℓ S` for a speed `ℓ` on the\n  tangent vectors, with values in `ℝ≥0∞`. The diameter of a set is by the curves in it, not `Metric.ediam`. `spacelikeDiam` is over the hypersurfaces of\n  Definition 2.12.\n- `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`",
+   "why": "§ 4."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |",
+   "new": "| [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |\n| [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |",
+   "why": "After the row 0067."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwthm:MainThm\"\n",
+   "new": "[[row]]\nlabel = \"schwdef:spacelike_diameter\"\ndecls = [\"Lorentz.TimeOrientation.spacelikeDiam\", \"Lorentz.Metric.hypersurfaceDiam\", \"Lorentz.Metric.arcLength_inducedSpeed_eq\", \"Lorentz.TimeOrientation.IsCauchyHypersurface.val_mfderiv_nonneg\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/SpacelikeDiameter/Definition.lean\", \"../lean-lorentz/Lorentz/SpacelikeDiameter/Hypersurface.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"B\"\nblocked_on = \"OQ-114 (the reading of Sbierski's Cauchy hypersurfaces against ETT's, DEC-14)\"\nnotes = \"Unmarked: OQ-114 names this row. The printed definition is in Lean (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.TimeOrientation.spacelikeDiam, the supremum over the Cauchy hypersurfaces of Def 2.12, for a continuous metric, with the printed length; faithful, so a ruling for the verbatim notion marks the row without further work.\"\npaper_findings = [\"Precision, not an error: a Cauchy hypersurface may have null tangent vectors, as l.1208 says, so diam Σ is for a pseudo-distance: two different points can be at distance 0 (Lorentz.pathEDist_smoothStep_eq_zero).\"]\n\n[[row]]\nlabel = \"schwdef:DefRegFlowChart\"\ndecls = [\"Lorentz.Metric.IsRegularFlowChart\", \"Lorentz.Metric.IsFlowLineChart\", \"Lorentz.Metric.IsFlowLineChart.inextendible_of_bounded\", \"Lorentz.Metric.IsFlowLineChart.isRegularFlowChart_of_convex\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.Metric.IsRegularFlowChart, clause by clause, for a continuous metric. The coordinate diameter of B is by the curves in B, as the proof of Thm 5.3 uses it. No condition depends on « globally hyperbolic », so not on OQ-114.\"\npaper_findings = [\"Precision, not an error: Def 5.2 (2), l.1129. diam_e(B) is the diameter of B for the Riemannian metric e on B, that is by the lengths of the curves in B, as diam Σ is in Def 5.1. The paper uses it so: l.1211 (« the Euclidean metric on B_k »), l.1221–1223 (a curve in B_k of coordinate length at most diam_e(B_k) + 1), l.1974 (the diameter with respect to the metric η, compared with that of B_ℓ). The words « the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric », and l.164 in the introduction, can also be taken as sup |x − y|; with that meaning Theorem 5.3 would fail for d = 2, for a bounded strip that winds round a circle for ever (Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top). For a convex B the two are equal. The words « for the curves in B » at l.1129 would settle it.\", \"Precision, not an error: Def 5.2 (3), l.1130, uses « inextendible » of Def 2.10, which is for intervals with real ends; I_x may be unbounded, ℝ in Minkowski space. Read: no limit in N at the ends of I_x.\", \"Misprint, introduction, l.164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}.\"]\n\n[[row]]\nlabel = \"schwthm:DiamFinite\"\ndecls = [\"Lorentz.sbierski_theorem_5_3\", \"Lorentz.exists_hypersurfaceDiam_le\", \"Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.sbierski_theorem_5_3, for a continuous metric, no hypothesis added. It holds for either answer to OQ-114: the bound is for every Cauchy hypersurface of Def 2.12 (Lorentz.exists_hypersurfaceDiam_le), so for ETT's Cauchy surfaces among the smooth embedded hypersurfaces (Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface), and « globally hyperbolic » is not used.\"\npaper_findings = [\"Precision, not an error: Step 1, l.1158, uses that Σ is connected, which is not said to follow from N connected. It does, along the integral curves of a smooth timelike vector field, for a continuous metric too (Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace).\", \"Precision, not an error: Step 1, l.1155, the order asks the V_k to be non-empty; V_k is empty only if U_k is, and such charts are left out first.\"]\n\n[[row]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"\ndecls = [\"Lorentz.sbierski_theorem_5_3\", \"Lorentz.exists_hypersurfaceDiam_le\", \"Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface\"]\nbucket = \"A\"\nnotes = \"The introduction's theorem*, twin of schwthm:DiamFinite (ledger.toml twins). Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.sbierski_theorem_5_3, for a continuous metric, no hypothesis added. It holds for either answer to OQ-114: the bound is for every Cauchy hypersurface of Def 2.12 (Lorentz.exists_hypersurfaceDiam_le), so for ETT's Cauchy surfaces among the smooth embedded hypersurfaces (Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface), and « globally hyperbolic » is not used.\"\npaper_findings = [\"Misprint, introduction, l.164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}.\"]\n\n[[row]]\nlabel = \"schwthm:MainThm\"\n",
+   "why": "Four new rows, three marked."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Metric (the induced Riemannian length), with no synthetic analogue known",
+   "new": "Metric (the length of the induced form, degenerate where Σ has a null tangent), with no synthetic analogue known",
+   "why": "Row Def 5.1."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Thm 4.11 not using Lemma 2.17).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"T-loc-spacelike-diameter-finite\"]",
+   "new": "Thm 4.11 not using Lemma 2.17). In Lean as printed since 2026-12-23: Lorentz.TimeOrientation.spacelikeDiam, over the Cauchy hypersurfaces of Def 2.12; not marked, OQ-114 (T-loc-spacelike-diameter-finite).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.spacelikeDiam\"]",
+   "why": "Row Def 5.1."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by curves in B, as Step 2 of Thm 5.3 uses it.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"T-loc-spacelike-diameter-finite\"]",
+   "new": "by curves in B, as Step 2 of Thm 5.3 uses it (:1211, :1221–1223). In Lean since 2026-12-23: Lorentz.Metric.IsRegularFlowChart; marked (T-loc-spacelike-diameter-finite).\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.Metric.IsRegularFlowChart\"]",
+   "why": "Row Def 5.2."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwdef:DefRegFlowChart\"\n",
+   "new": "label = \"schwdef:DefRegFlowChart\"\nfindings = [\"Precision, not an error: Def 5.2 (2), l.1129. diam_e(B) is the diameter of B for the Riemannian metric e on B, that is by the lengths of the curves in B, as diam Σ is in Def 5.1. The paper uses it so: l.1211 (« the Euclidean metric on B_k »), l.1221–1223 (a curve in B_k of coordinate length at most diam_e(B_k) + 1), l.1974 (the diameter with respect to the metric η, compared with that of B_ℓ). The words « the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric », and l.164 in the introduction, can also be taken as sup |x − y|; with that meaning Theorem 5.3 would fail for d = 2, for a bounded strip that winds round a circle for ever (Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top). For a convex B the two are equal. The words « for the curves in B » at l.1129 would settle it.\", \"Precision, not an error: Def 5.2 (3), l.1130, uses « inextendible » of Def 2.10, which is for intervals with real ends; I_x may be unbounded, ℝ in Minkowski space. Read: no limit in N at the ends of I_x.\", \"Misprint, introduction, l.164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}.\"]\n",
+   "why": "Findings, as in the curation."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "as printed: the proof uses no derivative of g.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"T-loc-spacelike-diameter-finite\"]",
+   "new": "as printed: the proof uses no derivative of g. In Lean since 2026-12-23: Lorentz.sbierski_theorem_5_3; marked (T-loc-spacelike-diameter-finite). It holds for either answer to OQ-114.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.sbierski_theorem_5_3\"]",
+   "why": "Row Thm 5.3."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwthm:DiamFinite\"\n",
+   "new": "label = \"schwthm:DiamFinite\"\nfindings = [\"Precision, not an error: Step 1, l.1158, uses that Σ is connected, which is not said to follow from N connected. It does, along the integral curves of a smooth timelike vector field, for a continuous metric too (Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace).\", \"Precision, not an error: Step 1, l.1155, the order asks the V_k to be non-empty; V_k is empty only if U_k is, and such charts are left out first.\"]\n",
+   "why": "Findings, as in the curation."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "ledger twin); bound as it is: metric.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"T-loc-spacelike-diameter-finite\"]",
+   "new": "ledger twin); bound as it is: metric. Marked with it, 2026-12-23.\"\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.sbierski_theorem_5_3\"]",
+   "why": "The twin."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-spacelike-diameter\", \"T-loc-spacelike-diameter-finite\", \"Lorentz.Schwarzschild.interior_spacetime\"",
+   "new": "\"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\"",
+   "why": "Row Thm 4.11."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"Lorentz.IsFlowChart.exists_narrow_connected\", \"T-loc-spacelike-diameter-finite\"]",
+   "new": "\"Lorentz.IsFlowChart.exists_narrow_connected\", \"Lorentz.sbierski_theorem_5_3\"]",
+   "why": "Row Thm 5.7."
+  }
+ ],
+ "lean_written_by_the_auditor": "exists_hypersurfaceDiam_le_of_isCauchySurface (Theorem.lean, in edits), standard axioms. One theorem renamed, statement unchanged. To be read by somebody else, with the reworded docstrings.",
+ "notes": "Apply edits, new_files, graduation in this order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. probe.log still has the old name: run the probe again. The kb index is anchored on the row 0067. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

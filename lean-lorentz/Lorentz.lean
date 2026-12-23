@@ -70,4 +70,5 @@ import Lorentz.FlowChart
 import Lorentz.Schwarzschild
 import Lorentz.TimelikeDiameter
 import Lorentz.ChartDiameter
+import Lorentz.SpacelikeDiameter
 import Lorentz.MinkowskiInextendible
