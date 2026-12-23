@@ -2829,3 +2829,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - atlas: the Lean overlay of bbs, btz, gx refreshed at 8ed4e37f.
 - gates: roadmap ✓, atlas ✓; papers-check red on papers/ett only (its ledger is behind /ett-programme's work in progress; this commit touches no Lean and nothing of that paper). This line first said « papers-check ✓ »: it was written before the result, and the push went out with it.
 - next: wave 10: T-bbs-leaf-sink-btz, T-bbs-leaf-sink-lightlike, T-bbs-leaf-sink-extreme
+
+## 2026-12-23 06:47 · wave of 3 · T-bbs-leaf-sink-btz, T-bbs-leaf-sink-lightlike, T-bbs-leaf-sink-extreme
+- all three closed; audits minor (round 1), then target clean or one-line texts, applied verbatim (round 2). At the BTZ-like, extreme BTZ-like and light-like points a half-leaf that accumulates there ends there, and one of the other time direction does not accumulate there. No positivity used.
+- bbscor:Lclosed stays partial. Left: the space-like points of degree 2 (T-bbs-apex-flow-box, T-bbs-leaf-trapped-extended), the assembly (T-bbs-leaf-ends-no-tachyon), the circle of photons.
+- one leaf ray shared by two of the three files; the third keeps its own (injectivity proved, not assumed).
+- DEC-320 (delegated): the structures of record of the tachyon spacetime and of ℬ for the general data; unblocks T-bbs-ads-general-btz. 28 outdated sentences of the bbs curation corrected, read by a second auditor, who changed four of them.
+- for the next plan: STALE-ROWS remarks: the evidence of T-bbs-ds-annulus-full-turn (« none in the library »: GX/BBS/PhotonCircles.lean has the structure on a circle without singular point); T-bbs-s7-surgery-key cites l.3005–3008 for l.3009–3010; T-bbs-ads-tachyon-singular must prove independence of the strip width δ.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub red on papers/ett and papers/sbierski-mghd, and on gate-tests, which runs the same check: /ett-programme has uncommitted work in lean-causal and papers/sbierski-mghd. No commit of this wave touches them.
+- commits: 011a5be8 (DEC-320, curation) 9dee5657 c20de3f3 5e89733a, ledgers a7fb47ba
+- wall time: 06:15–06:47; agents in parallel: 3 closers, 4 auditors
+- next: T-bbs-line-foliation, T-bbs-apex-flow-box, T-bbs-ads-tachyon-space
