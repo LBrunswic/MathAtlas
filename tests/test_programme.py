@@ -1525,7 +1525,8 @@ class LadderEdgeConsequences(unittest.TestCase):
     consequence of in edge_hypotheses, and may then omit `at`. check resolves the witness
     namespace-exactly, checks the ids (an unknown one and a property id told apart), keeps `at` of one
     sort and reads `standing` as before; matrix, emit-lean and the summary line ignore the entries
-    (summary() counts them apart)."""
+    (summary() counts them apart). Since T-tool-ladder-under-names its `under` names every id of the
+    key: base() writes one naming both ids where an entry gives none."""
     NAMES = NAMES | {CC + "A", CC + "B", CC + "C", CC + "D", CC + "E", "P.eh", "P.eh2", "w_cons"}
     LINE = re.compile(r"ladder: \d+ properties, \d+ implications, \d+ counterexamples, (\d+) consequences; "
                       r"\d+ of \d+ ordered pairs classified \(within one sort\), \d+ ill-typed \(across sorts\), "
@@ -1538,7 +1539,8 @@ class LadderEdgeConsequences(unittest.TestCase):
                                      {"id": "eh2", "lean": "P.eh2", "what": "y"}])
         d["property"].append(cprop("g", "P.g", sort="geometry"))
         if cons:
-            d["consequence"] = [dict({"statement": "s", "witness": "w_cons", "status": "checked"}, **c)
+            d["consequence"] = [dict({"statement": "s", "witness": "w_cons", "status": "checked",
+                                      "under": "eh and eh2, in words"}, **c)
                                 for c in cons]
         return d
 
@@ -1589,6 +1591,43 @@ class LadderEdgeConsequences(unittest.TestCase):
         # the hint appears only for an edge-hypothesis id
         self.assertEqual(self.chk(self.base({"at": ["zz"]})), ["consequence w_cons: unknown property 'zz'"])
 
+    def test_under_names_every_id_of_the_key(self):
+        """T-tool-ladder-under-names: a missing `under`, or one that does not name each id of the key
+        as a whole word, is one violation, naming the ids it lacks."""
+        both = ["eh", "eh2"]
+        lost = "consequence w_cons: under does not name %s, in edge_hypotheses (by id, as a whole word)"
+        for key, under in (("eh", "eh (hstep)"), (["eh"], "x; eh's existential"), (["eh"], "it takes eh."),
+                           (["eh"], "`eh`: on U"), (["eh"], "eh_2, then eh"), (both, "eh2,\neh"),
+                           (both, "eh/eh2")):
+            for at in ({}, {"at": "a"}):
+                self.assertEqual(self.chk(self.base(dict(at, edge_hypotheses=key, under=under))), [], under)
+        for key, under, ids in (("eh", "in words only", "eh"), (["eh"], "eh2", "eh"), (["eh"], "Eh", "eh"),
+                                (["eh"], "eh_on, on_eh, eh-like, non-eh, P.eh, eh.mono, ehé", "eh"),
+                                (both, "eh", "eh2"), (both, "eh2", "eh"), (both, "neither", "eh, eh2")):
+            for at in ({}, {"at": "a"}, {"at": "a", "status": "seed"}):
+                self.assertEqual(self.chk(self.base(dict(at, edge_hypotheses=key, under=under))),
+                                 [lost % ids], under)
+        for under in ("", "  ", None, 3):
+            errs = self.chk(self.base({"edge_hypotheses": both, "under": under}))
+            self.assertEqual(len(errs), 1, errs)
+            self.assertIn("consequence w_cons: missing under", errs[0])
+            self.assertIn("eh, eh2", errs[0])
+        d = self.base({"edge_hypotheses": "eh"})
+        del d["consequence"][0]["under"]
+        self.assertEqual(len(self.chk(d)), 1)
+        # without the key nothing is asked of `under`
+        self.assertEqual(self.chk(self.base({"at": "a", "under": "in words"})), [])
+
+    def test_under_may_cite_an_id_absent_from_the_key(self):
+        """The converse is no violation: such a citation says what the witness does not take, or
+        takes only in part. The shipped ladder has both."""
+        self.assertEqual(self.chk(self.base({"edge_hypotheses": "eh", "under": "eh; no eh2"},
+                                            {"at": "a", "under": "eh's existential"})), [])
+        d = ld.load()
+        eids = [e["id"] for e in d["edge_hypothesis"]]
+        self.assertTrue(any(ld._names_id(c.get("under", ""), i) and i not in ld.ids_of(c["edge_hypotheses"])
+                            for c in d["consequence"] if "edge_hypotheses" in c for i in eids))
+
     def test_an_edge_hypothesis_id_where_a_property_is_asked_is_hinted(self):
         hint = "unknown property 'eh' (an [[edge_hypothesis]] id, no node"
         for kind, e in (("implies", edge(["eh"], "b", "w_ab")), ("fact", {"property": "eh", "witness": "w_ab",
@@ -1638,7 +1677,8 @@ class LadderEdgeConsequences(unittest.TestCase):
                 c["edge_hypotheses"] = got
                 cited += 1
         w = keyed["consequence"][0]["witness"]
-        keyed["consequence"] += [{"edge_hypotheses": i, "statement": "probe", "witness": w, "status": "seed"}
+        keyed["consequence"] += [{"edge_hypotheses": i, "statement": "probe", "witness": w, "status": "seed",
+                                  "under": i}
                                  for i in eids]
         self.assertGreater(cited, 0)
         self.assertEqual(ld.check(keyed, names, labels), [])
@@ -1672,7 +1712,7 @@ class LadderStandingSpace(unittest.TestCase):
     class on a space they do not read (the gluing of correspondingCompact_of_t2Space) takes no word,
     and `under` says it. A convention of the docstring, with no form keyed by space: these tests pin
     both, so that a per-space form cannot arrive without the docstring that says it."""
-    UNDER = "compact on Y only, locally_compact on X only; the gluing Hausdorff, in words only"
+    UNDER = "eh; compact on Y only, locally_compact on X only; the gluing Hausdorff, in words only"
 
     def ladder(self, **c):
         d = ladder5([edge(["a"], "b", "w_ab")],

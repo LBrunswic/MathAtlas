@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Breakages of a copy of programme/ladder.toml: one per rule `tools/ladder.py check` gained with
 T-tool-ladder-py (and its successors: the `dual` key's, T-tac-ladder-dual-key; a consequence's
-edge_hypotheses key, T-tool-ladder-edge-consequences; the line-reference lint,
+edge_hypotheses key, T-tool-ladder-edge-consequences, whose ids its `under` names,
+T-tool-ladder-under-names; the line-reference lint,
 T-tool-ladder-lineref-lint, and its distance bound, T-tool-ladder-lineref-near; a key on every
 causality- and pair-sort node of a keyed ladder, T-tool-ladder-dual-coverage). Each must make the
 check fail, with the violation named here; each of EDGE_BREAKAGES, LINEREF_BREAKAGES and
@@ -68,8 +69,13 @@ def _consequence(at, witness, extra=""):
         at, _q(witness), extra)
 
 
-def _edge_consequence(eh, witness, at=None, extra=""):
-    """A [[consequence]] with an edge_hypotheses key (the TOML value `eh`), and `at` only if given."""
+def _edge_consequence(eh, witness, at=None, extra="", under=True):
+    """A [[consequence]] with an edge_hypotheses key (the TOML value `eh`), and `at` only if given. Its
+    `under` names the ids of `eh`, or is the text `under`, or is absent (None)."""
+    if under is True:
+        under = "fixture: %s" % eh.replace('"', "")
+    if under is not None:
+        extra += "under = %s\n" % _q(under)
     return "\n[[consequence]]\n%sedge_hypotheses = %s\nstatement = \"fixture\"\nwitness = %s\nstatus = \"checked\"\n%s" % (
         "" if at is None else "at = %s\n" % at, eh, _q(witness), extra)
 
@@ -332,6 +338,16 @@ EDGE_BREAKAGES = {
     "edge-consequence-standing": ("unknown standing word 'Hausdorff'",
                                   lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"],
                                                               extra='standing = ["Hausdorff"]\n')),
+    # T-tool-ladder-under-names: `under` names every id of the key, as a whole word
+    "edge-consequence-under-missing": ("missing under: with edge_hypotheses",
+                                       lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"], under=None)),
+    "edge-consequence-under-unnamed": ("(by id, as a whole word)",
+                                       lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"],
+                                                                   under="fixture: the edge hypothesis, in words")),
+    "edge-consequence-under-part-word": (
+        "(by id, as a whole word)",
+        lambda p: _edge_consequence(_lst([p["eh"]]), p["cons"]["witness"],
+                                    under="fixture: {0}_on, pre_{0}, {0}-like, non-{0}, Causal.{0}".format(p["eh"]))),
 }
 BREAKAGES.update(EDGE_BREAKAGES)
 

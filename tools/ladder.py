@@ -47,7 +47,7 @@ be dropped silently, and its edge chained as unconditional).
                      hypothesis on, e.g. "a causality and an open set"); note. A localisation hypothesis
                      the rulings keep OUT of the nodes (DEC-159, DEC-162, DEC-166 (b)): it classifies no
                      pair, so matrix and emit-lean ignore the table; an `under` may cite it by id, in
-                     words and unchecked, a [[consequence]] names it in edge_hypotheses, checked (below),
+                     words, a [[consequence]] names it in edge_hypotheses and in `under`, checked (below),
                      and tools/binder.py accepts its ids as localisation, open_localisation and proves ids.
                      Its id is no [[property]] id, and its Lean name resolves (T-tool-ladder-edge-hypotheses).
 
@@ -69,8 +69,13 @@ The witness resolves namespace-exactly and `standing` is read as on every conseq
 spaces, when there is no `at`: Standing hypotheses, below). An [[edge_hypothesis]] id in `at`, or
 in the ids of another entry (from, to, a fact's property, a transfer's narrower and wider), is an
 unknown property, with a hint naming the key (a transfer's pair and property say only that it is
-not a property). `under` is not compared with the key. matrix, emit-lean and dot read no
-[[consequence]], so they ignore the key and the entries without `at`.
+not a property). `under` is compared with the key one way (T-tool-ladder-under-names): with the key,
+it must name every id of it as a whole word (an id inside a longer word, hyphenated word or dotted
+name does not count), and a missing `under` is refused. The converse is not checked: an `under` may
+cite an id absent from the key, to say that the witness does not take it (« no frontier_stays_in ») or
+takes a relative of it (« local_uniqueness's existential »), and the key holds only what it takes,
+concludes or refutes. Nor is the role read: that a keyed id is not cited negatively is for a reader.
+matrix, emit-lean and dot read no [[consequence]], so they ignore the key and the entries without `at`.
 
 status is seed | checked. Lean names (property `lean`, every witness and counterexample) resolve
 NAMESPACE-EXACTLY: a name is found when it is the full name of a declaration of
@@ -565,6 +570,28 @@ def _edge_refs(tag, e, known, edge_known, errs):
     return xs
 
 
+def _names_id(text, i):
+    """Whether the prose `text` names the id `i` as a whole word: not inside a longer word, a
+    hyphenated one or a dotted name (`i's` and `i.` at the end of a sentence do name it)."""
+    return re.search(r"(?<![\w.-])%s(?![\w-]|\.\w)" % re.escape(i), text) is not None
+
+
+def _under_names(tag, e, xs, errs):
+    """T-tool-ladder-under-names: the `under` of the [[consequence]] `e` names every id of `xs`, the
+    valid ids of its edge_hypotheses key. One violation per entry; the converse is not one (docstring)."""
+    if not xs:
+        return
+    under = e.get("under")
+    if not isinstance(under, str) or not under.strip():
+        errs.append("%s: missing under: with edge_hypotheses it says, by id, how the witness takes %s" % (
+            tag, ", ".join(xs)))
+        return
+    lost = [x for x in xs if not _names_id(under, x)]
+    if lost:
+        errs.append("%s: under does not name %s, in edge_hypotheses (by id, as a whole word)" % (
+            tag, ", ".join(lost)))
+
+
 def _transfer_sides(t):
     """(source ids, target ids) of a transfer: the wider C' is the source of `to_narrower`."""
     nar, wid = ids_of(t.get("narrower")) or [], ids_of(t.get("wider")) or []
@@ -670,7 +697,9 @@ def check(data, names=None, labels=None, index=None, text=None):
             if kind == "consequence":
                 # T-tool-ladder-edge-consequences: with an edge_hypotheses key (even a malformed one,
                 # refused by _edge_refs) `at` may be absent; without it, as before
-                _edge_refs(tag, e, known, edge_known, errs)
+                refs = _edge_refs(tag, e, known, edge_known, errs)
+                _under_names(tag, e, [x for x in dict.fromkeys(refs) if x in edge_known and x not in known],
+                             errs)
                 at = ids_of(e.get("at"))
                 if at is None:
                     errs.append("%s: at must be an id or a list of ids" % tag)
