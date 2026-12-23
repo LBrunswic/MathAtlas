@@ -27,6 +27,9 @@ protocol) before writing a file.
 | `Lorentz.Geodesic.*` | Christoffel map by the Koszul identity, spray in a chart, geodesics on `M` (independence of the chart, existence, uniqueness, joint regularity, homogeneity), conservation of `g(γ′, γ′)` and of the future direction; the conformal formula as a curved test |
 | `Lorentz.Exp.*` | the exponential map: C^m in a chart, `fst + snd` at the zero section, normal balls uniform in the base point; on a Hausdorff `M`, a local diffeomorphism at 0, natural under C² isometric maps; short future vectors give `≪` and `≤` |
 | `Lorentz.LipschitzPushUp.*` | the ladder's `push_up`, `locally_push_up`, `causally_plain`, `causally_open` for any locally Lipschitz metric on a finite-dimensional C² manifold, hence for any C¹ one (DEC-168) |
+| `Lorentz.GloballyHyperbolic` | O'Neill's global hyperbolicity is ETT's, for a continuous metric; closed `≤`, time function; `causality_geometryFacts`, the fields A2 of `Causal.CBG.Geometry` that name no Cauchy surface, for a locally Lipschitz metric; the light cones of Minkowski space |
+| `Lorentz.ConvexNbhd.*` | Whitehead's convex neighbourhoods (`Metric.IsConvexNormal`): exactly one geodesic inside, depending C^m on its end points |
+| `Lorentz.GaussLemma.*` | the Gauss lemma on the whole domain of `exp`, which is open; normal neighbourhoods (`Metric.IsNormalNbhd`), the radial function, and `≪`, `≤` from the centre |
 
 ## Conventions
 

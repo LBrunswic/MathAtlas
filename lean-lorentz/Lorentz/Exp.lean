@@ -18,9 +18,9 @@ import Lorentz.Exp.Examples
 
 ## SCOPE (disclosed)
 
-Target T-lor-exp-local-diffeo of `programme/roadmap.toml`: no paper, no label. Not here: that the whole
-domain of `exp` in `TM` is open and `exp` C^m on it; convex neighbourhoods (T-lor-convex-nbhds); the
-Gauss lemma (T-lor-gauss-lemma).
+Target T-lor-exp-local-diffeo of `programme/roadmap.toml`: no paper, no label. Elsewhere: that the
+whole domain of `exp` in `TM` is open and `exp` C^m on it, and the Gauss lemma (`Lorentz.GaussLemma`);
+convex neighbourhoods (`Lorentz.ConvexNbhd`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

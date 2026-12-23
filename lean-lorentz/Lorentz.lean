@@ -10,3 +10,6 @@ import Lorentz.IsometricEmbedding
 import Lorentz.Geodesic
 import Lorentz.Exp
 import Lorentz.LipschitzPushUp
+import Lorentz.GloballyHyperbolic
+import Lorentz.ConvexNbhd
+import Lorentz.GaussLemma

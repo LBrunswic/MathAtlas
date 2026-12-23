@@ -1,0 +1,132 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-globally-hyperbolic",
+ "files": [
+  "Lorentz/GloballyHyperbolic.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on the 14 main declarations); elaborates with warningAsError and no warning",
+ "provides": {
+  "globally_hyperbolic": "Lorentz.TimeOrientation.globallyHyperbolic_iff (from O'Neill's form); Lorentz.minkowskiTime_globallyHyperbolic (instance)",
+  "strongly_causal": "Lorentz.TimeOrientation.stronglyCausal_of_globallyHyperbolic",
+  "time_function": "Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic",
+  "curves_extend": "Lorentz.TimeOrientation.causality_curvesExtend",
+  "strongly_tarentin_future": "Lorentz.TimeOrientation.causality_stronglyTarentinFuture"
+ },
+ "labels": [],
+ "items": [
+  {
+   "item": "ETT's global hyperbolicity iff O'Neill's, continuous metric, T2",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.globallyHyperbolic_iff",
+    "Lorentz.TimeOrientation.globallyHyperbolic_iff_oNeill",
+    "Causal.Causality.stronglyCausal_iff_diamond_subset",
+    "Causal.Causality.CausallyArcConnected.stronglyCausal_iff_curve",
+    "Causal.Causality.isCompact_diamond_of_lt"
+   ],
+   "note": "The second form is O'Neill 14.20 spelled out: causal curves with end points in V stay in U, and compactness for p < q only. No second countability."
+  },
+  {
+   "item": "Consequences",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.stronglyCausal_of_globallyHyperbolic",
+    "Lorentz.TimeOrientation.isClosed_le_of_globallyHyperbolic",
+    "Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic",
+    "Lorentz.TimeOrientation.causality_curvesExtend",
+    "Lorentz.TimeOrientation.finiteDimensional_of_globallyHyperbolic"
+   ],
+   "note": "T2 for the first two and the last (which also asks M non-empty); T2 and second countable for the time function; T1 and second countable, without global hyperbolicity, for curves_extend. 'closed <=' is no ladder node: stated as closedness of {(x,y) | x <= y} and of J^±(K), K compact."
+  },
+  {
+   "item": "The facts at S = empty, by name",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.causality_stronglyTarentinFuture",
+    "Lorentz.TimeOrientation.causality_stronglyTarentinPastOff",
+    "Lorentz.TimeOrientation.causality_chronalPastEmptyOn",
+    "Lorentz.TimeOrientation.causality_kPastOn",
+    "Lorentz.TimeOrientation.causality_kPastDenseOn",
+    "Lorentz.TimeOrientation.chronalPastEmptyOn_iff"
+   ],
+   "note": "Continuous metric, no separation or countability. strongly_tarentin_past_off holds at every S. chronalPastEmptyOn_iff: chronal_past_empty_on holds at S only if S is empty."
+  },
+  {
+   "item": "The A2 facts of Causal.CBG.Geometry with no Cauchy surface, one theorem",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.causality_geometryFacts"
+   ],
+   "note": "Locally Lipschitz, C2 manifold, finite dimension, T2, second countable. Order of the fields: absolutelyMinimalOn, causallyArcConnected, tarentin, pushUp, stronglyTarentinFuture, stronglyTarentinPast, chronalPastEmpty, kPast, kPastDense, timeFunction (the field's body verbatim). Global hyperbolicity is used by timeFunction only."
+  },
+  {
+   "item": "Abstract theorems applied",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.alexandrovTopology_eq_of_globallyHyperbolic",
+    "Lorentz.TimeOrientation.not_forall_le_of_inextensible",
+    "Lorentz.TimeOrientation.isAcausal_of_isCauchySurface",
+    "Lorentz.TimeOrientation.causality_Kminus_subset_of_le"
+   ]
+  },
+  {
+   "item": "Globally hyperbolic instance",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_le_iff",
+    "Lorentz.minkowskiTime_lt_iff",
+    "Lorentz.minkowskiTime_globallyHyperbolic",
+    "Lorentz.minkowskiTime_globallyHyperbolic_iff",
+    "Lorentz.minkowskiTime_isCauchySurface",
+    "Lorentz.minkowskiTime_geometryFacts"
+   ],
+   "note": "R x F is globally hyperbolic iff F is finite-dimensional. {t = 0} is a Cauchy surface in ETT's sense."
+  },
+  {
+   "item": "Instance that is not globally hyperbolic",
+   "status": "closed",
+   "decls": [
+    "Lorentz.puncturedPlane_not_globallyHyperbolic",
+    "Lorentz.TimeOrientation.restrict_stronglyCausal"
+   ],
+   "note": "The Minkowski plane minus the origin is strongly causal; compactness of a diamond is what fails."
+  }
+ ],
+ "remaining_A2_fields": [
+  {
+   "field": "isCompact_Jplus_inter_Jminus",
+   "owed_by": "T-abs-compact-slabs (layer 1), then T-loc-smooth-causal-ladder for the instance; every hypothesis it lists is in Lean for a locally Lipschitz globally hyperbolic metric"
+  },
+  {
+   "field": "isCompact_Jminus_inter_Jplus",
+   "owed_by": "the same"
+  },
+  {
+   "field": "secondCountable_of_cauchy",
+   "owed_by": "T-loc-vacuum-geometry (its title: second countability of GH, Geroch 1968)"
+  }
+ ],
+ "findings": [
+  "Def 2.1 (Maximal_GHD2.tex:360) also asks that iota(Mbar) be a Cauchy surface: not treated, open as OQ-184. Nothing here depends on it. ETT's IsCauchySurface counts every inextensible ETT causal curve; Sbierski's the inextendible piecewise smooth ones.",
+  "For a globally hyperbolic metric on a non-empty T2 manifold, finite dimension is a consequence, not a hypothesis.",
+  "minkowskiTime_le_iff and minkowskiTime_lt_iff compute both relations on the whole space: T-lor-minkowski-comparison can start from them."
+ ],
+ "questions": [
+  "O'Neill's strong causality is stated for piecewise smooth causal curves; the reading taken is the diamond form (the points of the piecewise C1 causal curves from a to b are the z with a <= z <= b), proved equivalent to the form with ETT's causal curves. For a non-smooth metric <= is that of piecewise C1 curves (OQ-180, open)."
+ ],
+ "extra_decls": [
+  "Causal.Causality.stronglyCausal_iff_diamond_subset",
+  "Causal.Causality.CausallyArcConnected.stronglyCausal_iff_curve",
+  "Causal.Causality.isCompact_diamond_of_lt",
+  "Lorentz.velocity_segment",
+  "Lorentz.minkowskiTime_le_of_norm_le"
+ ],
+ "kb_proposals": [
+  "The relations of Minkowski space on the whole space: Lorentz.minkowskiTime_le_iff and minkowskiTime_lt_iff; on an open U, minkowskiTime_le_of_norm_le when the segment lies in U",
+  "To show that a restricted metric is not globally hyperbolic: isClosed_Jplus_singleton pulled back along a line of points converging to a point outside J+(p)"
+ ],
+ "notes": "No Causal module was built: Causal.Geroch, imported for the extension step, already had its olean. The three model-free lemmas in namespace Causal.Causality belong in lean-causal.",
+ "audit_round_1": "2026-12-23, by the master: the SCOPE says that the equality of the piecewise smooth and piecewise C¹ relations of a smooth metric is cited, not proved; the checklist rows on connectedness and finite dimension; absolutelyMinimalOn is a field of Geometry beside A2; minkowskiTime_geometryFacts lists its six properties."
+}

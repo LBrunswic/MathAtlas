@@ -1,0 +1,84 @@
+{
+ "target": "T-lor-gauss-lemma",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "1. Gauss lemma: chart, first variation, M",
+   "faithful": true,
+   "notes": "Signs, base points and types right: the derivative of exp_x at v is a map T_xM -> T_{exp_x v}M, both arguments are paired by g at exp_x v, the right-hand side by g at x; T_xM = E through the preferred chart, consistent with mfderiv_expAt_zero = id. Holds for every v of the domain, conjugate points included. C2 metric, C3 manifold; exp is used as C1 only, the exchange of derivatives is the variational equation of the C1 flow. Curved check, numerical (RK4 and central differences, metric e^{2f}(-dt^2+dx^2), f = x^2 + 0.3tx, base point (0.2,0.4), three v): Gauss agrees to 1e-8 for two w each; first_variation_expIn with moving base point, term +Gamma_x(a,v), agrees to 1e-8; the non-radial product g(d exp a, d exp a) differs from g_x(a,a) (-1.65 against -1.44), as SCOPE says. gauss_lemma was also instantiated in Lean at e^{2x^2}(-dt^2+dx^2), on a ball of vectors given by exists_isNormalNbhd."
+  },
+  {
+   "item": "2. isOpen_expDomain, contMDiffOn_exp",
+   "faithful": true,
+   "notes": "Open in the bundle topology of TM, model I.tangent; m+1 <= n, n+1 <= k, m != 0, m in N-infinity. Hausdorff enters in exists_union (two geodesics with one velocity agree) and in exp_eq (unique end point). The chain: R t = the flow at time t is read on an open W containing the initial data; isPreconnected_Icc.induction gives R 1 from R 0, with a neighbourhood in [0,1] of each t, both directions; W is shrunk at each step and stays open around the initial data, and each q of W has a true geodesic on an open interval containing 0 and 1, so nearby data are in the domain. Complete."
+  },
+  {
+   "item": "3. IsExpDiffeo, IsNormalNbhd",
+   "faithful": true,
+   "notes": "Sound; no conclusion is hidden. The fields are what 'exp_x restricts to a diffeomorphism' means, except that only differentiability of the inverse is asked (weaker, enough). Existence is proved. IsNormalNbhd is derivable from IsConvexNormal at each x in V, with V in Phi.target, V radial, Phi.symm = w x (compiled, see api_lemmas); the converse fails, one centre against all pairs. Both are needed: IsNormalNbhd should be the package's notion at one centre, IsConvexNormal the one for a set; exists_normal is an unbundled IsNormalNbhd plus the class C^m."
+  },
+  {
+   "item": "4. radialSq, radial",
+   "faithful": true,
+   "notes": "d(radialSq)_q(u) = 2 g_q(P(q), u), P(q) the end velocity of the geodesic from x. Timelike, causal, future timelike, future causal: iff with exp_x^{-1} q, all four."
+  },
+  {
+   "item": "5. relations",
+   "faithful": true,
+   "notes": "V open, V in Phi.target, and for the iff V radial (needed for <= only from the vector to the relation). Phi.target itself satisfies it. y = x: vector 0, not timelike, le by the first disjunct; x in V follows. Past: y << x iff -exp_x^{-1} y is future timelike, by the reversed orientation: right. le uses push-up, hence finite dimension; disclosed. The claim on Gauss alone is right as worded: P = 0 at x and for a null start radialSq has no sign to first or second order, so the argument does not start."
+  },
+  {
+   "item": "6. for T-lor-time-separation",
+   "faithful": true,
+   "notes": "Sufficient: contMDiffOn_radialSq with the C^m inverse, hasMFDerivAt_radialSq, isTimelike_radial_iff, monotony along <=_V. tau_q lives on the past of q, and the past form of the monotony is not stated; it follows in four lines (compiled, see api_lemmas)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "method": "lake build LorentzScaffold.GaussLemma once; lake env lean -DwarningAsError=true on the six files; #print axioms on 21 declarations. Probe in /tmp, deleted."
+ },
+ "scope": "Only the dispatched files and the campaign directory for this target.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GaussLemma/Chart.lean:32",
+   "what": "The docstring sends the reader to Exp.lean for the statement on the manifold. It is in GaussLemma/Manifold.lean (Metric.gauss_lemma).",
+   "fix": "Write 'is in GaussLemma/Manifold.lean'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GaussLemma/Causal.lean:227",
+   "what": "isFutureTimelike_symm_of_le has no past form, while lt_iff and le_iff have one, and T-lor-time-separation needs exactly the past one.",
+   "fix": "Add IsExpDiffeo.isFutureTimelike_neg_symm_of_le (proof in api_lemmas)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GaussLemma/Radial.lean:83",
+   "what": "The relation with IsConvexNormal is only in the REPORT's notes. T-lor-exp-convex would rebuild it.",
+   "fix": "At graduation add IsConvexNormal.exists_isNormalNbhd (proof in api_lemmas), after both files are strict, and say in the docstring of IsNormalNbhd: one centre; for a set normal at each of its points, IsConvexNormal. Do not change the audited structure IsConvexNormal."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GaussLemma/Examples.lean:68",
+   "what": "minkowskiTime_lt_iff_norm_sub_lt is the statement of minkowskiTime_lt_iff (GloballyHyperbolic.lean:399), with the extra hypothesis CompleteSpace F.",
+   "fix": "Keep minkowskiTime_lt_iff. Turn this one into an example, or delete it with its mentions at Examples.lean:7 and in the REPORT; rindler_lt_iff already tests lt_iff."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/Exp/Manifold.lean:36, Lorentz/Exp.lean:22, docs/DESIGN.md:107-109, README.md:28, Lorentz.lean, kb/INDEX.md",
+   "what": "Texts that graduation makes stale: the first three say that the openness of the domain of exp, or the Gauss lemma, is not done. The REPORT names DESIGN, Exp.lean and Exp/Manifold.lean, not the others.",
+   "fix": "Update the three SCOPE texts, import Lorentz.GaussLemma in Lorentz.lean, add a README row and a kb entry from kb_proposals. Replace the target ids T-lor-exp-convex and T-lor-time-separation in the new SCOPEs when those are done."
+  }
+ ],
+ "report_claims": "Checked and true, the instances flat as disclosed. The note that the timelike half of T-lor-exp-convex follows in a few lines was recompiled; so does the causal half, for x, y in V: le V x y iff y = x or w x y future causal, in finite dimension.",
+ "api_lemmas": {
+  "note": "Compiled against both scaffolds, standard axioms. Namespace Lorentz.Metric; maxSynthPendingDepth 3; the second one with [g.IsStrong] [T2Space M] [IsManifold I(R,E) 3 M].",
+  "IsConvexNormal.exists_isNormalNbhd": "theorem IsConvexNormal.exists_isNormalNbhd {m : ℕ∞ω} (hm : m ≠ 0) {V : Set M} {w : ∀ x : M, M → TangentSpace 𝓘(ℝ, E) x}\n    (h : g.IsConvexNormal m V w) {x : M} (hx : x ∈ V) :\n    ∃ Φ : OpenPartialHomeomorph E M, g.IsNormalNbhd x Φ ∧ V ⊆ Φ.target ∧ Metric.IsRadial Φ V ∧\n      ∀ y ∈ V, Φ.symm y = w x y := by\n  obtain ⟨Φ, h1, h2, h3, h4, h5, h6, h7, h8⟩ := h.exists_normal x hx\n  have hN := Metric.isNormalNbhd_of_starConvex hm h1 h2 h3 h4 h8\n  refine ⟨Φ, hN, h5, hN.isRadial_of_expAt h5 fun y hy t ht ↦ ?_, h6⟩\n  rw [h6 y hy]\n  exact h.exp_smul_mem x hx y hy t ht",
+  "IsExpDiffeo.isFutureTimelike_neg_symm_of_le": "theorem IsExpDiffeo.isFutureTimelike_neg_symm_of_le (h : g.IsExpDiffeo x Φ) (hg : g.IsCkMetric 2)\n    {V : Opens M} (hV : (V : Set M) ⊆ Φ.target) {y z : M}\n    (hy : τ.IsFutureTimelike (x := x) (-Φ.symm y)) (hzy : τ.causality.le V z y) :\n    τ.IsFutureTimelike (x := x) (-Φ.symm z) ∧ (y = z ∨ g.radialSq x Φ z < g.radialSq x Φ y) := by\n  have h1 := h.isFutureTimelike_symm_of_le (τ := τ.reverse) hg hV (y := y) (z := z)\n    ((TimeOrientation.reverse_isFutureTimelike_iff (x := x)).2 hy)\n    (by rw [TimeOrientation.reverse_causality]; exact hzy)\n  exact ⟨(TimeOrientation.reverse_isFutureTimelike_iff (x := x)).1 h1.1, h1.2⟩"
+ }
+}

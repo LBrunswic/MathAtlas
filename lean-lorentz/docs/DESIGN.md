@@ -104,9 +104,12 @@ Geodesics are done (`Lorentz/Geodesic/`): integral curves of the spray **in a ch
 `ODE.contDiffOn_flow` gives the joint regularity, glued by uniqueness on `M`. One chart suffices near
 the zero section, which is where the exponential map is first needed. The exponential map is
 done near the zero section (`Lorentz/Exp/`): `Metric.exp` on a Hausdorff `M`, a local diffeomorphism at 0,
-and `exists_uniform_normal_ball`, uniform in the base point. What remains: convex neighbourhoods
-(T-lor-convex-nbhds), the Gauss lemma (T-lor-gauss-lemma) and their use (T-lor-exp-convex). That the whole
-domain of `exp` is open is not proved.
+and `exists_uniform_normal_ball`, uniform in the base point. Its whole
+domain is open and `exp` is C^m on it (`Lorentz/GaussLemma/ExpDomain.lean`). Convex neighbourhoods
+(`Lorentz/ConvexNbhd/`): `Metric.IsConvexNormal g m V w` for a set, with `w x y` the initial velocity of the
+geodesic from `x` to `y`. The Gauss lemma (`Lorentz/GaussLemma/`): `Metric.IsNormalNbhd g x Φ` at one centre,
+where `≪` and `≤` from `x` are the timelike and causal vectors (`lt_iff`, `le_iff`; finite dimension for `≤`,
+through push-up). What remains is their use for the causality of a convex set (T-lor-exp-convex).
 
 ## 7. What stays cited
 

@@ -33,8 +33,8 @@ Hausdorff `M` the end point is unique (`Metric.IsGeodesicOn.exp_eq`).
 ## SCOPE (disclosed)
 
 * `exp p = π p` outside `expDomain`, a junk value.
-* That the whole of `expDomain` is open and that `exp` is C^m on it is **not** proved; the statements
-  are on a neighbourhood of the zero section.
+* The statements are on a neighbourhood of the zero section. That the whole of `expDomain` is open and
+  that `exp` is C^m on it is in `Lorentz.GaussLemma.ExpDomain`.
 * `Metric.expAt g x : E → M` reads `T_x M` as the model space `E`, to which it is equal by definition in
   mathlib; this is the identification by the derivative of the preferred chart at `x`.
 

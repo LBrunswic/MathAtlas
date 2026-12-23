@@ -19,3 +19,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0011](entries/0011-geodesics-chart-by-chart.md) | pattern | Geodesics: work in a chart, glue by uniqueness; time statements by preconnectedness |
 | [0012](entries/0012-exponential-map.md) | pattern | The exponential map: Metric.exp and its API |
 | [0013](entries/0013-chart-data-to-the-whole-space.md) | pattern | Extending chart data to the whole space; comparing cones locally |
+| [0014](entries/0014-convex-and-normal-neighbourhoods.md) | pattern | Convex and normal neighbourhoods: IsConvexNormal for a set, IsNormalNbhd at a centre |
+| [0015](entries/0015-differentiating-geodesics.md) | pattern | Differentiating a geodesic in its initial data for a C² metric |
+| [0016](entries/0016-global-hyperbolicity-tests.md) | pattern | Testing global hyperbolicity on a model |

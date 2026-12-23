@@ -1,0 +1,84 @@
+{
+ "target": "T-lor-convex-nbhds",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "1. IsConvexNormal",
+   "faithful": true,
+   "notes": "O'Neill's convex set: normal neighbourhood of each of its points. exists_normal asks only V ⊆ Φ.target, but V itself is normal: w x '' V is open and star-shaped about 0, and Φ restricted to it is onto V (proved in scratch from the fields and IsConvexNormal.smul; not stated in the files). Injectivity of exp_x on Φ.source comes from Φ being a partial homeomorphism that equals exp_x there. exp_eq follows from exists_normal (redundant, harmless); no field is a hidden hypothesis, the structure is a conclusion of the existence theorems. w is unique on V × V for a C² metric, C³ Hausdorff M (proved in scratch, not stated). V = ∅ satisfies it with any w, harmless: every existence statement has x₀ ∈ V. V is not asked connected; it is path-connected by its geodesics when nonempty. Parameters g, m, V, w right; w a parameter is what makes inter and the balls with a common w statable. Without Hausdorff, exp is a chosen end point, so the predicate is meaningful on Hausdorff M only; the theorems that produce it assume T2."
+  },
+  {
+   "item": "2. the existence theorems",
+   "faithful": true,
+   "notes": "m : N-infinity, m != 0, C^n metric, m+1 <= n, C^k manifold, n+1 <= k: C² on C³ gives C¹. Order of choice is right: the ball where the bound on Γ holds, then the normal ball, then R. Finite dimension enters by isStrong_of_finiteDimensional and toEuclidean only; Hausdorff only through exp on M. Uniqueness is among all geodesics over [0,1] that stay in V, with no bound on the initial velocity: eq_of_expIn_mem takes the first T with |T v| = ρ, and continuity of w gives T v = w in the open ball B(0,ρ), a contradiction. In exists_isOpen_existsUnique_geodesic uniqueness holds even against the geodesics of the larger ball."
+  },
+  {
+   "item": "3. every ball in V, any centre",
+   "faithful": true,
+   "notes": "True. For B(p,r) nonempty inside B(x₀,R), p is in B(x₀,ε), so |x-p| < 2ε, and the bound 2ε|LΓ(v,v)| <= |Lv|² makes t ↦ |L(x-p)|² convex; the strict inequality at the ends passes inside. r <= 0 gives the empty set. Same w."
+  },
+  {
+   "item": "4. instances",
+   "faithful": true,
+   "notes": "By hand: U = e^{x+t}, V = e^{x-t}, dU dV = e^{2x}(dx²-dt²); geodesics are affine in (U,V); the image of the plane is the open quadrant, convex: yes. {x<0} is {UV<1}, not convex; the midpoint of the images of (∓1,-1/4) has UV = ((e^{3/4}+e^{-5/4})/2)² ≈ 1.44 > 1. conformalVel is the derivative at 0, correct. Curved metric: exists_isConvexNormal was instantiated in scratch at e^{2x²}(-dt²+dx²), whose box of the exponent is not 0, with m = ∞, n = k = ω; it compiles."
+  },
+  {
+   "item": "5. for T-lor-exp-convex",
+   "faithful": true,
+   "notes": "Sufficient. From the fields alone, in scratch: w x is C^m on V as a map to E, so t ↦ w x (γ t) is C¹ on [0,1] along a C¹ arc of V; w(x,y) timelike gives x ≪_V y by lt_exp, and le_exp does the causal case. The relations are indexed by U : Opens M, so V need not be made a manifold. Joint continuity of w (contMDiffOn) gives the closedness of ≤_V; velocityOn_one gives the past from the future; Φ gives the differentiability and the invertible derivative of exp_x at w x y that the Gauss lemma asks. For global hyperbolicity use exists_isConvexNormal_chartBall with L = toEuclidean, not exists_isConvexNormal, which does not give the smaller balls."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "method": "lake env lean -DwarningAsError=true on the four files; #print axioms on 15 declarations; no lake build, by the dispatch"
+ },
+ "scope": "Only the four dispatched files and the campaign directory; GaussLemma, GloballyHyperbolic are other targets'.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexNbhd/Manifold.lean:63 (IsConvexNormal), REPORT.json",
+   "what": "The target's title says that w(x, y) is small. The chart theorem gives only |w| < ρ for some ρ, and nothing on M says it. The REPORT does not disclose it. It is a consequence: w x x = 0 and w is continuous.",
+   "fix": "Add IsConvexNormal.eventually_mem (proof in api_lemmas), or disclose it in SCOPE and in the REPORT's not_proved. With the balls of common w it gives V with w(V × V) in any given neighbourhood of the zero vector at x₀."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexNbhd/Manifold.lean:89-205",
+   "what": "Missing consequences that the consumers need or that justify the definition: uniqueness of w on V × V; w x '' V open and star-shaped (V itself is normal, O'Neill's definition); w x C^m on V as a map to E, and C¹ along an arc. Reading w x y ∈ TangentSpace as an element of E needs explicit annotations (M' := E), (F := E), which every consumer would otherwise find again.",
+   "fix": "Add the compiled lemmas of api_lemmas to the namespace IsConvexNormal. Say in the docstring of the structure that V itself is normal, by isOpen_image and starConvex_image."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexNbhd/Manifold.lean:431 (exists_isOpen_existsUnique_geodesic)",
+   "what": "The docstring says connected open neighbourhoods, and the name says isOpen, but the statement has neither openness, nor connectedness, nor x₀ ∈ V: they are isOpen_chartBall, isConnected_chartBall and R > 0.",
+   "fix": "Rename it exists_chartBall_existsUnique_geodesic, and cite the two lemmas in the docstring instead of claiming the properties."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ConvexNbhd/Chart.lean:75-86, Manifold.lean:247, Examples.lean:37-42,98,112",
+   "what": "Generic names in Lorentz: exists_ball_subset, isOpen_preimage_ball, convex_preimage_ball, nullMap; in Lorentz.Metric, contMDiffOn_dsymm says nothing of what it states (a C^m map into TM given by coordinates). refl_mem_maximalAtlas and contMDiffOn_tangent_of_contDiffOn are general lemmas placed in an examples file. The IsStrong instance of the conformal metric is anonymous, global and redundant. No clash today.",
+   "fix": "exists_hilbertBall_subset, isOpen_hilbertBall, convex_hilbertBall, conformalNullMap, contMDiffOn_tangentBundle_of_chart. Move refl_mem_maximalAtlas and contMDiffOn_tangent_of_contDiffOn beside it (Manifold.lean), and IsGeodesicOn.eq_expIn and coordVec_dsymm to Exp/Manifold.lean if the master accepts an edit there. Delete the instance: with Lorentz.Exp alone, inferInstance finds it (checked)."
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz.lean, docs/DESIGN.md:105-109, Lorentz/Exp.lean:22, README.md:28, kb/INDEX.md",
+   "what": "Graduation: these still announce convex neighbourhoods as to be done. The REPORT lists only Lorentz.lean and DESIGN section 6.",
+   "fix": "Also update the SCOPE of Exp.lean, add a README row and a kb entry (the predicate, chartBall for nested sets with one w, the reading of w as a map to E). Replace the target id in the SCOPE of ConvexNbhd.lean when T-lor-exp-convex is done."
+  }
+ ],
+ "report_claims": "Checked and true, except the omission of the smallness of w.",
+ "api_lemmas": {
+  "note": "Compiled against the scaffold, standard axioms. Context: open Bundle Set Topology Filter TopologicalSpace, scoped Manifold ContDiff, maxSynthPendingDepth 3; namespace Lorentz.Metric.IsConvexNormal; w w' : ∀ x : M, M → TangentSpace 𝓘(ℝ, E) x; from unique on, [g.IsStrong] [IsManifold 𝓘(ℝ, E) 3 M] [T2Space M].",
+  "contMDiffOn_right": "theorem contMDiffOn_right (h : g.IsConvexNormal m V w) {x : M} (hx : x ∈ V) :\n    ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) m (M' := E) (w x) V := by\n  obtain ⟨Φ, -, -, -, -, h5, h6, -, h8⟩ := h.exists_normal x hx\n  exact (h8.mono h5).congr fun y hy ↦ (h6 y hy).symm",
+  "contDiffOn_comp (scratch name arc)": "theorem arc (h : g.IsConvexNormal m V w) (hm : 1 ≤ m) {x : M} (hx : x ∈ V) {γ : ℝ → M}\n    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc 0 1)) (hV : MapsTo γ (Icc 0 1) V) :\n    ContDiffOn ℝ 1 (F := E) (fun t ↦ w x (γ t)) (Icc 0 1) :=\n  (((h.contMDiffOn_right hx).of_le hm).comp hγ hV).contDiffOn",
+  "isOpen_image": "theorem isOpen_image (h : g.IsConvexNormal m V w) {x : M} (hx : x ∈ V) :\n    IsOpen ((fun y ↦ (w x y : E)) '' V) := by\n  obtain ⟨Φ, -, -, -, -, h5, h6, -, -⟩ := h.exists_normal x hx\n  have := Φ.symm.isOpen_image_of_subset_source h.isOpen h5\n  rwa [image_congr fun y hy ↦ h6 y hy] at this",
+  "eventually_mem (scratch name small)": "theorem small (h : g.IsConvexNormal m V w) {x : M} (hx : x ∈ V)\n    {Ω : Set (TangentBundle 𝓘(ℝ, E) M)} (hΩ : Ω ∈ 𝓝 (⟨x, 0⟩ : TangentBundle 𝓘(ℝ, E) M)) :\n    ∀ᶠ p : M × M in 𝓝 (x, x), (⟨p.1, w p.1 p.2⟩ : TangentBundle 𝓘(ℝ, E) M) ∈ Ω := by\n  have h1 := (h.contMDiffOn.continuousOn).continuousAt\n    ((h.isOpen.prod h.isOpen).mem_nhds (⟨hx, hx⟩ : (x, x) ∈ V ×ˢ V))\n  refine h1.eventually_mem ?_\n  change Ω ∈ 𝓝 (⟨x, w x x⟩ : TangentBundle 𝓘(ℝ, E) M)\n  rwa [h.self hx]",
+  "unique": "theorem unique (h : g.IsConvexNormal m V w) (h' : g.IsConvexNormal m V w') (hg : g.IsCkMetric 2)\n    {x y : M} (hx : x ∈ V) (hy : y ∈ V) : w x y = w' x y := by\n  obtain ⟨h1, h2, h3⟩ := h.isGeodesicOn hg hx hy\n  have h5 := h'.velocity_eq _ h1 (h.exp_smul_mem x hx y hy)\n  have h6 := (isGeodesicOn_exp_smul hg (h.exp_eq x hx y hy).1).2.2\n  rw [h5] at h6\n  have h7 : ∀ r s : M, r = x → s = y → (⟨r, w' r s⟩ : TangentBundle 𝓘(ℝ, E) M) = ⟨x, w' x y⟩ := by\n    rintro r s rfl rfl; rfl\n  rw [h7 _ _ h2 h3] at h6\n  exact (eq_of_heq (TotalSpace.mk.inj h6).2).symm",
+  "starConvex_image": "theorem starConvex_image (h : g.IsConvexNormal m V w) (hg : g.IsCkMetric 2) {x : M} (hx : x ∈ V) :\n    StarConvex ℝ 0 ((fun y ↦ (w x y : E)) '' V) := by\n  rw [starConvex_zero_iff]\n  rintro _ ⟨y, hy, rfl⟩ t h0 h1\n  exact ⟨_, h.exp_smul_mem x hx y hy t ⟨h0, h1⟩, h.smul hg hx hy ⟨h0, h1⟩⟩",
+  "lt_of_isFutureTimelike (scratch name lt_of)": "theorem lt_of (V : Opens M) (h : g.IsConvexNormal m (V : Set M) w) (hg : g.IsCkMetric 2)\n    {τ : TimeOrientation g} {x y : M} (hx : x ∈ V) (hy : y ∈ V) (hw : τ.IsFutureTimelike (w x y)) :\n    τ.causality.lt V x y := by\n  have := lt_exp hg (h.exp_eq x hx y hy).1 hw (h.exp_smul_mem x hx y hy)\n  rwa [(h.exp_eq x hx y hy).2] at this"
+ }
+}

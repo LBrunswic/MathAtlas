@@ -1,0 +1,75 @@
+{
+ "target": "T-loc-c0-globally-hyperbolic",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghddef:globally_hyperbolic_development_ghd",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, rightly: only 'globally hyperbolic' is treated. Listed properties, all in Lean: globally_hyperbolic by TimeOrientation.globallyHyperbolic_iff_oNeill / globallyHyperbolic_iff (from O'Neill's form); absolutely_minimal by causality_absolutelyMinimal(On); causally_arc_connected by causality_causallyArcConnected; push_up by causality_pushUp (smooth => locally Lipschitz by Metric.IsCkMetric.isLocallyLipschitz_of_one_le, finite dimension); tarentin by causality_tarentin. The Cauchy surface of Def 2.1 is OQ-184 and no listed property."
+  },
+  {
+   "label": "mghdlem:IsoDiffeo",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "causally_arc_connected by causality_causallyArcConnected; time_function by hasTimeFunction_of_globallyHyperbolic (T2, second countable). Complete."
+  },
+  {
+   "label": "mghdlem:SpacelikePoint",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "causally_arc_connected, push_up, tarentin as above; strongly_tarentin_future by causality_stronglyTarentinFuture; strongly_tarentin_past_off by causality_stronglyTarentinPastOff (every S); chronal_past_empty_on, k_past_on, k_past_dense_on at the empty set by causality_chronalPastEmptyOn, causality_kPastOn, causality_kPastDenseOn. Complete for the listed properties. The compactness of J+(S) with J-(x), consumed but not listed, stays with T-abs-compact-slabs."
+  },
+  {
+   "label": "mghdlem:FuturePoint",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "tarentin, push_up, strongly_tarentin_future, strongly_tarentin_past_off, k_past_on, k_past_dense_on by the same declarations. Complete for the listed properties; same remark on compactness."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean with warningAsError: no warning. collectAxioms on all the module's non-internal constants: propext, Classical.choice, Quot.sound only. No lake build run, as dispatched."
+ },
+ "checks": {
+  "oneill": "Def 14.20 and 14.11 are read correctly: strong causality at every point, every neighbourhood; compactness for the pairs p < q. The Lean pairs are p <= q with p != q, contained in O'Neill's p < q, so O'Neill's hypothesis gives the Lean one. ETT's curves are a wider class than piecewise C1 ones; stronglyCausal_iff_diamond_subset is what makes the two forms agree. Hausdorff is used in the forward direction (compact diamonds closed, hence strong causality); the converse needs T1 only (probed).",
+  "geometryFacts": "Probe: a Causal.CBG.Geometry whose structures are the time-oriented locally Lipschitz metrics on C2 manifolds modelled on E, sing = empty. absolutelyMinimalOn, causallyArcConnected, tarentin, pushUp, stronglyTarentinFuture, stronglyTarentinPast, chronalPastEmpty, kPast, kPastDense, timeFunction are filled by the ten conjuncts with no conversion; every other field but isMor_sing was left sorry in the probe.",
+  "vacuity": "chronalPastEmpty, kPast and kPastDense say nothing at the empty set; the content is Z- = M with push-up. By chronalPastEmptyOn_iff no other choice of sing at 0 is possible, so nothing is hidden.",
+  "remaining": "The A2 fields left are exactly the two compactness fields (T-abs-compact-slabs, then T-loc-smooth-causal-ladder) and secondCountable_of_cauchy (T-loc-vacuum-geometry): complete. isMor_sing becomes trivial. The sheaf laws, isEMorphismOn_of_isMor, restrict, transport, glue, A1, A3 and A4 get nothing from this target.",
+  "instances": "finiteDimensional_of_globallyHyperbolic assumes no finite dimension (T2 and M non-empty, both needed as stated), so minkowskiTime_globallyHyperbolic_iff is not circular. minkowskiTime_le_iff and _lt_iff are on the whole space, as disclosed. {t = 0} is Cauchy for ETT's curves, and inextensible curves exist (probed by causality_curvesExtend), so it is not vacuous. The punctured plane is right."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GloballyHyperbolic.lean:60",
+   "what": "For smooth metrics the SCOPE passes from O'Neill's and Sbierski's piecewise SMOOTH causal curves to the package's piecewise C1 ones without saying that the equality of the two relations <= is not proved. Both strong causality and the compact diamonds depend on it. OQ-180 covers only metrics that are not smooth.",
+   "fix": "Add to the SCOPE bullet, and to the REPORT question: 'for a smooth metric the piecewise smooth and piecewise C1 curves give the same <=; this is cited (DESIGN section 4), not proved'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GloballyHyperbolic.lean:50",
+   "what": "The checklist says 'connected, finite-dimensional: not used, except finite dimension for push-up'. False: not_forall_le_of_inextensible assumes ConnectedSpace M and Nontrivial M, and minkowskiTime_globallyHyperbolic, minkowskiTime_isCauchySurface and minkowskiTime_geometryFacts assume F finite-dimensional.",
+   "fix": "Write: 'connected: not used, except in not_forall_le_of_inextensible (with two points); finite-dimensional: not used, except for push-up and the Minkowski instances'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GloballyHyperbolic.lean:261",
+   "what": "absolutelyMinimalOn is called a field A2 (also line 32 and the REPORT item). In Causal.CBG.Geometry it is a separate field, not tagged A2 and asked without global hyperbolicity.",
+   "fix": "'The field absolutelyMinimalOn and the facts A2 that name no Cauchy surface'."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/GloballyHyperbolic.lean:514",
+   "what": "minkowskiTime_geometryFacts is described as 'all the facts', but states six properties, of which only the time function and push-up are among the ten of causality_geometryFacts.",
+   "fix": "List the six in the docstring, or conjoin causality_geometryFacts applied to minkowskiTime F."
+  }
+ ],
+ "graduation": [
+  "The three lemmas of namespace Causal.Causality have no duplicate in lean-causal (names and statements searched). They belong in Causal/StrongCausality.lean (the two iffs; the curve form needs the concatenation API of Causal.Curves/ArcConnected) and beside GloballyHyperbolic (isCompact_diamond_of_lt). They may graduate in place; when the pin of lean-causal moves, delete them here in the same commit, since a duplicate theorem builds silently (lean-causal kb/0082).",
+  "Move the file to Lorentz/GloballyHyperbolic.lean, add it to Lorentz.lean and to the table of README.md. The import gate passes.",
+  "Binder sbierski-mghd: replace the target id by the declarations above in the smooth-vacuum entries of the four rows. T-loc-smooth-causal-ladder keeps the two compactness fields, CompactSlabs and the KSide data."
+ ]
+}
