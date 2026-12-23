@@ -1964,3 +1964,14 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed statements: ett 90 of 136, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
 - gates: lean-causal ✓ (20767), lean-lorentz ✓ (10312), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - next: T-lor-gluing-bump (exclusive in lean-lorentz), T-loc-singular-smooth-structure, T-abs-boundary-chart-two-causalities; then the FLRW targets and T-loc-smooth-admissible-measures
+
+## 2026-12-23 · wave of 10 · T-lor-gluing-bump, T-abs-boundary-chart-two-causalities, T-loc-singular-smooth-structure, T-loc-singular-general, T-loc-singular-vecteur, T-loc-singular-flow, T-loc-smooth-admissible-measures, T-loc-flrw-one-connected, T-loc-flrw-causal, T-lor-chronal-polygons
+- ETT's singular flat spacetimes (layer 3): smooth structure, the printed definition def:singular_spacetime, lem:vecteur and lem:Sigma_separe, marked. Every Hausdorff, second countable, causal one has a smooth future field without zeros and a complete causal flow. The whole of theo:geroch_sing in the form of DEC-18 compiles as a scratch; it waits on OQ-202 only.
+- T-loc-smooth-admissible-measures (layer 3): ETT prop:mesure_dieckmann_Lorentz is proved, in lean-lorentz; unmarked until OQ-198.
+- T-lor-gluing-bump: lean-lorentz follows the causalities that glue (DEC-167).
+- Sbierski 2312.07443 (layer 3), not ledgered yet (OQ-204): closed and flat FLRW spacetimes are future one-connected (Proposition 3.1, K = 1 and 0), and Proposition 3.6 on slices and particle horizons.
+- T-lor-chronal-polygons (layer 3): a chronal curve is homotopic, with fixed ends, to a chain of timelike geodesics; so future one-connected in Sbierski's sense gives it in ETT's. The binder of sbierski-schwarzschild uses it for Propositions 4.12 and 6.5.
+- closed statements: ett 95 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (21102), lean-lorentz ✓ (10467), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-198 and 202 (one row each, at once); 188 and 186, 114, 194; the wording of ETT, 195, 196, 197, 199, 200, 201, 203, 205, 206, 207; 204 (next paper); 115, 189, 190, 191
+- next: T-loc-c0-boundary-graph (under way), then T-loc-c0-past-boundary-chart and T-loc-flrw-c0-inextendible; T-abs-strongly-tarentin-conjoined, T-abs-cbg-corresponding-compact, T-lor-minkowski-comparison
