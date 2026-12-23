@@ -1,0 +1,28 @@
+import Lorentz.ChronalPolygons
+import Lorentz.WarpedProduct.Examples
+
+open Set TopologicalSpace Module
+open scoped Manifold ContDiff Lorentz.WarpedProduct Lorentz.Schwarzschild
+
+namespace Lorentz
+
+#print axioms Metric.IsConvexNormal.continuousOn_splitGeodesic
+#print axioms Metric.IsConvexNormal.chronalHomotopyOn_splitCurve
+#print axioms TimeOrientation.exists_isGeodesicChain
+#print axioms TimeOrientation.futureOneConnectedOn_of_isPiecewiseTimelike
+#print axioms TimeOrientation.IsFutureOneConnected.futureOneConnected
+#print axioms TimeOrientation.IsFutureOneConnected.futureOneConnectedOn
+#print axioms TimeOrientation.futureOneConnected_of_c2
+#print axioms TimeOrientation.futureOneConnected_of_smooth
+#print axioms minkowskiTime_futureOneConnected
+#print axioms Schwarzschild.extTime_futureOneConnected
+#print axioms Schwarzschild.intTime_futureOneConnected
+#print axioms Schwarzschild.intTime_futureOneConnectedOn_below
+#print axioms WarpedProduct.flrwTime_futureOneConnected
+#print axioms WarpedProduct.flrw_sphere_futureOneConnected
+#print axioms WarpedProduct.flrw_flat_futureOneConnected
+#check @TimeOrientation.exists_isGeodesicChain
+#check @TimeOrientation.IsFutureOneConnected.futureOneConnected
+#check @TimeOrientation.IsFutureOneConnected.futureOneConnectedOn
+
+end Lorentz

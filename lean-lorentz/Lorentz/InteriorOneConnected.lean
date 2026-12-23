@@ -38,7 +38,7 @@ up to an affine map: `-r` is a clock (`TimeOrientation.isFutureOneConnected_of_c
 
 ## SCOPE (disclosed)
 
-* The homotopies are Sbierski's. ETT's future one-connectedness, with chronal curves, is not here (T-lor-chronal-polygons).
+* The homotopies are Sbierski's. ETT's future one-connectedness, with chronal curves, is `intTime_futureOneConnected` (`Lorentz.ChronalPolygons`).
 * The analytic class `k = ω` is not here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

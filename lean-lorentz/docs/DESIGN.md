@@ -266,6 +266,9 @@ take convex combinations of the others in coordinates where the cone is convex (
 `Lorentz/CommonClock.lean` does the first step for a function that increases on all future timelike vectors, and reduces the second to common timelike segments; the FLRW spacetimes with `K = 1`, `0`
 (`Lorentz/FlrwOneConnected/`) and the Schwarzschild interior are instances.
 
+Two notions of future one-connected are in use: `TimeOrientation.IsFutureOneConnected n`, Sbierski's, with piecewise C^n timelike curves, and `Causal.Causality.FutureOneConnected`, ETT's, with chronal curves, which are
+only continuous. Prove the first: for a C² metric it gives the second (`Lorentz/ChronalPolygons/`). The converse is not proved.
+
 For first order systems the same estimate is `Lorentz/HyperbolicSystem/` (namespace `SymmetricHyperbolic`): `|A^i ∂_i U| ≤ C |U|`, `U = 0` on
 `{φ = 0}` and `A(dφ)` positive definite give `U = 0` near the point. The principal part is an energy form `A : V → W →L W →L V`, so no inner product
 and no basis is fixed. It serves the vacuum equations in a frame parallel along the normal geodesics, where the curvature solves a Maxwell-like

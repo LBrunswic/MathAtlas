@@ -78,6 +78,7 @@ import Lorentz.CommonClock
 import Lorentz.InteriorOneConnected
 import Lorentz.FlrwOneConnected
 import Lorentz.TimelikeDiameter
+import Lorentz.ChronalPolygons
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible

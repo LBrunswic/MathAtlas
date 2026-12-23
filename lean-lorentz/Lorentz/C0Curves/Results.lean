@@ -83,7 +83,7 @@ The declarations:
 * Props 2.6 and 2.7 name no time orientation; `I^±` is defined by Def 2.2 for a time-oriented `(M, g)`. They are proved
   for every time orientation.
 * Whether ETT's future one-connectedness (chronal curves, only continuous) is Sbierski's is not proved
-  (T-lor-chronal-polygons).
+  here. For a C² metric Sbierski's gives ETT's (`Lorentz.ChronalPolygons`); the converse is not proved.
 * Def 2.10: the predicates are defined for any map; the curves of the definition are those with `IsFutureDirectedCurve`.
 * Def 2.13 (2): the curves from `p` to `q` are over `[0, 1]`, as (1) asks.
 * The sentence after Def 2.14: `I^±(A, M ∖ K)`, for a set `A`, is the union of the `I^±(p, M ∖ K)`, `p ∈ A ∖ K`; the time

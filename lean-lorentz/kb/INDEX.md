@@ -93,3 +93,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0085](entries/0085-future-one-connected-by-a-common-clock.md) | pattern | Future one-connected, by a common clock and common timelike segments |
 | [0086](entries/0086-null-frontiers-by-density-points.md) | pattern | Null frontiers by density points, and a finite measure of the class of Lebesgue on a manifold |
 | [0087](entries/0087-how-far-causal-curves-go-in-flrw.md) | pattern | How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons |
+| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |

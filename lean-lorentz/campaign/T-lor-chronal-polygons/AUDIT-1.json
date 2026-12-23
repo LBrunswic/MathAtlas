@@ -1,0 +1,278 @@
+{
+ "target": "T-lor-chronal-polygons",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true on the four files; Probe.lean reproduces probe.log. The edited files and the edited probe were compiled at their final paths in /tmp, against Lorentz.FlrwOneConnected as it is now in the strict library."
+ },
+ "checks": {
+  "piece": "V convex, c chronal in V on [a, b], sigma = a + t(b - a). On [a, sigma] the slice is exp((s - a)/(sigma - a) w(c a, c sigma)), on [sigma, b] it is c; both agree at sigma. t = 0: sigma = a, the slice is c. t = 1: the geodesic from c(a) to c(b). The ends are fixed: the fraction is 0 at s = a, and at s = b the maximum is b with fraction 1. Right.",
+  "corner": "Away from max(s, sigma) = a the fraction is continuous and exp(l w(x, y)) is jointly continuous on V x V x [0, 1]. max(s, sigma) = a forces s = a and sigma = a, so t = 0. There the end c(max(s, sigma)) tends to c(a), w(x, x) = 0, and compactness of [0, 1] gives one neighbourhood of c(a) for all fractions. No limit of the fraction is claimed. Right.",
+  "slices": "For sigma > a, c(a) << c(sigma) in V, so the geodesic is a timelike arc in V (chronalCurveOn_of_lt), after an affine change of parameter; it is joined at sigma to c. ETT's chronal curve is continuous and locally increasing for << in every open set, so corners cost nothing. In the larger W the slice is c outside [a, b]: two more joints.",
+  "subdivision": "The preimages of the convex sets cover [0, 1]; Lebesgue's number gives finitely many cut points, constant 1 after N. The induction replaces the piece i of the curve already changed; it is still c on [t i, 1], so the piece lies in the same convex set, chosen for c. Empty pieces are skipped. The pieces already done are not touched, so they remain geodesic arcs, and the vertices stay.",
+  "transitivity": "ChronallyHomotopicOn is Causal.Causality's, the one in FutureOneConnectedOn; its trans takes a shared middle curve. In exists_isGeodesicChain it is the curve of step i, the same function in both. In futureOneConnectedOn_of_isPiecewiseTimelike, c ~ chain, chain ~ chain' by H, chain' ~ c' by symm; the ends of the chains are p and q (right_zero, right_one). Right.",
+  "indices": "m natural or oo, not 0, class of the curves; g of class C^n, m + 1 <= n (exp is C^m); M of class C^k, n + 1 <= k. m = 1: C^2 metric, C^3 manifold. m = oo: n = k = oo. All in the statements. Also carried: Hausdorff, finite dimension. No connectedness, no second countability, no completeness, and none is needed.",
+  "three_passages": "IsFutureOneConnected.futureOneConnected (the spacetime), .futureOneConnectedOn (an open W, from the spacetime W: curves are lifted to W and the homotopy pushed back), futureOneConnectedOn_of_isPiecewiseTimelike (from chronal homotopies between piecewise C^m curves). H of the last asks chronal homotopies only, so it is weaker than Sbierski's notion. Right.",
+  "consequences": "All conclude Causal.Causality.FutureOneConnected, the definition of the ladder's node, with no hypothesis left for Minkowski and the two regions of Schwarzschild. FLRW had its hypothesis H in the statement; now that Lorentz.FlrwOneConnected is in the strict library it is discharged by one application for S^n, n >= 2, and Euclidean spaces.",
+  "duplicates": "Causal.minkowski_chronalHomotopyOn_sbierskiSplit is the same homotopy for the segments of Causal.minkowski n in a convex open set. It is not a duplicate to remove: lean-causal is upstream and has no exponential map. Causal.minkowski_futureOneConnected is about lean-causal's model, minkowskiTime_futureOneConnected about the causality of the metric.",
+  "flrw_type": "No change in lean-causal. The docstring of Causal.FlrwType says that Prop 3.1 is layer 3 and enters as C.FutureOneConnectedOn W: still true. The same for the SCOPE of Causal.TimelikeHomotopy, neither notion implies the other without a layer-3 comparison: this target is that comparison, in one direction and for C^2 metrics.",
+  "binder": "proves = [future_one_connected] of Props 4.12 and 6.5 rested on this target's id; it now rests on extTime_ and intTime_futureOneConnected. Six by lists, three notes, one comment. The marks do not move: the printed propositions are about Sbierski's curves."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean:20",
+   "what": "FLRW is left with a hypothesis H, which is now a theorem of the strict library.",
+   "fix": "edits: flrw_sphere_futureOneConnected, flrw_flat_futureOneConnected"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean:18-25",
+   "what": "The checklist says class C^2 in one column and C^n in the other, and does not say that the class of the curves in the hypothesis is tied to that of the metric; the SCOPE omits metrics that are only continuous, for which Definition 2.13 is stated (it is in the REPORT).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean:47",
+   "what": "p = c(a) in the docstring of IsGeodesicArc is not in the definition: it follows for a C^2 metric.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean:10",
+   "what": "\"The model is the homotopy of Step 2.1, with the split at the time of the slice\": it does not say why, the printed one has end slices that are not timelike (recorded in the binder).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean:20",
+   "what": "The hypothesis Metric.IsStrong of the file is not in its SCOPE.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/{InteriorOneConnected,ExteriorOneConnected/Theorem,C0Curves/Results}.lean",
+   "what": "Three SCOPEs say that the comparison is not here or not proved (T-lor-chronal-polygons).",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.flrw_sphere_futureOneConnected",
+  "Lorentz.WarpedProduct.flrw_flat_futureOneConnected"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean",
+   "old": "as in `Causal.minkowski_chronalHomotopyOn_sbierskiSplit`.\n",
+   "new": "as in `Causal.minkowski_chronalHomotopyOn_sbierskiSplit`\n(the straight segments of Minkowski space); the printed one splits at the middle of the slice, and its first and last slices stop for half of the time.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean",
+   "old": "at the slice `t`, with `σ = a + t (b - a)`, the geodesic",
+   "new": "at the slice `t ∈ [0, 1]`, with `σ = a + t (b - a)`, the geodesic"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean",
+   "old": "* The metric is C² on a C³ Hausdorff manifold.",
+   "new": "* The metric is C² on a C³ Hausdorff manifold, and `Metric.IsStrong`, as it is in finite dimension."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "old": "* The converse, ETT's notion gives Sbierski's, is not here.\n",
+   "new": "* The converse, ETT's notion gives Sbierski's, is not here. So the two notions are not proved equivalent.\n* Metrics that are only continuous or Lipschitz are not treated: the proof uses convex neighbourhoods. Definition 2.13 is for continuous metrics.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "old": "| `g` of class C² | C^n",
+   "new": "| the metric | C^n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "old": "| `M` of class C³, Hausdorff, `E` finite-dimensional | carried, `M` of class C^k, `n + 1 ≤ k` |\n",
+   "new": "| the manifold | Hausdorff, of finite dimension, of class C^k, `n + 1 ≤ k`: C³ for `m = 1` |\n| the curves of Sbierski's notion | piecewise C^m, the same `m`, homotopies included; the paper's is `m = ∞`, with `g` and `M` smooth |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "old": "`v` a future-directed timelike vector at `p = c(a)`. -/",
+   "new": "`v` a future-directed timelike vector at `p`; `p = c(a)` when `g` is C². -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean",
+   "old": "import Lorentz.InteriorOneConnected\n",
+   "new": "import Lorentz.InteriorOneConnected\nimport Lorentz.FlrwOneConnected.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean",
+   "old": "import LorentzScaffold.ChronalPolygons.Polygon\n",
+   "new": "import Lorentz.ChronalPolygons.Polygon\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "old": "import LorentzScaffold.ChronalPolygons.Piece\n",
+   "new": "import Lorentz.ChronalPolygons.Piece\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons.lean",
+   "old": "import LorentzScaffold.ChronalPolygons.Consequences\n",
+   "new": "import Lorentz.ChronalPolygons.Consequences\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean",
+   "old": "* `WarpedProduct.flrwTime_futureOneConnected`: for `-dt² + a(t)² h`, with Sbierski's notion as the hypothesis `H`.\n\n## SCOPE (disclosed)\n\n* No FLRW spacetime is proved future one-connected here; that is T-loc-flrw-one-connected.\n",
+   "new": "* `WarpedProduct.flrwTime_futureOneConnected`: for `-dt² + a(t)² h`, with Sbierski's notion as the hypothesis `H`; **`WarpedProduct.flrw_sphere_futureOneConnected`**, `flrw_flat_futureOneConnected`: for\n  `S^n`, `n ≥ 2`, and for a Euclidean space, `H` proved (`Lorentz.FlrwOneConnected`: Sbierski 2312.07443, Proposition 3.1, `K = 1` and `K = 0`).\n\n## SCOPE (disclosed)\n\n* The scale factor is of class C², as in 2312.07443; `Lorentz.FlrwOneConnected` asks only that it is continuous. `K = -1` is not here.\n* The marks of Propositions 4.12 and 6.5 are on the statements with Sbierski's curves, not on these.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean",
+   "old": "  TimeOrientation.futureOneConnected_of_c2 (flrwMetric_isCkMetric ha ha0 hh haC) H\n\n",
+   "new": "  TimeOrientation.futureOneConnected_of_c2 (flrwMetric_isCkMetric ha ha0 hh haC) H\n\n/-- **The FLRW spacetimes over a sphere are future one-connected in ETT's sense**: `J × S^n`, `n ≥ 2`, `J` an open set of times, `-dt² + a(t)² γ`, `a > 0` of class C². It is Proposition 3.1 of Sbierski\n2312.07443, `K = 1`, for chronal curves. -/\ntheorem flrw_sphere_futureOneConnected (haC : ContDiffOn ℝ 2 a J) (ha0 : ∀ t ∈ J, 0 < a t) {d : ℕ} (hd : 2 ≤ d) (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℝ V]\n    [Fact (Module.finrank ℝ V = d + 1)] : (flrwTime J (roundMetric V d) haC.continuousOn ha0).causality.FutureOneConnected :=\n  flrwTime_futureOneConnected haC (isCkForm_roundMetric 2) (flrw_sphere_isFutureOneConnected _ _ one_ne_zero hd V)\n\n/-- **The flat FLRW spacetimes are future one-connected in ETT's sense**: `J × V`, `V` a Euclidean space, `-dt² + a(t)² |dx|²`, `a > 0` of class C² (`K = 0`). -/\ntheorem flrw_flat_futureOneConnected (haC : ContDiffOn ℝ 2 a J) (ha0 : ∀ t ∈ J, 0 < a t) (V : Type u) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] :\n    (flrwTime J (riemannianMetricVectorSpace V) haC.continuousOn ha0).causality.FutureOneConnected :=\n  flrwTime_futureOneConnected haC ((riemannianMetricVectorSpace V).contMDiff.of_le le_top) (flrw_flat_isFutureOneConnected _ _ one_ne_zero V)\n\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons.lean",
+   "old": "`ChronalPolygons.Consequences`: Minkowski space, Schwarzschild, `-dt² + a(t)² h`.",
+   "new": "`ChronalPolygons.Consequences`: Minkowski space, the two regions of Schwarzschild, `-dt² + a(t)² h` over spheres and Euclidean spaces."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0088-from-timelike-to-chronal-curves.md",
+   "content": "---\nid: 0088\ntitle: \"From timelike curves to chronal curves, up to homotopy\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To get the ladder's `future_one_connected` for a C² metric: prove `IsFutureOneConnected`, then `TimeOrientation.futureOneConnected_of_c2` (piecewise C¹ curves) or `futureOneConnected_of_smooth` (piecewise smooth curves). For an open set `W`: `IsFutureOneConnected.futureOneConnectedOn`, from the spacetime `W`.\n- To replace a chronal curve by a piecewise C^m timelike one in `W`: `TimeOrientation.exists_isGeodesicChain`. The vertices stay on the curve.\n- A homotopy that splits a curve at a moving time σ: write it as one point of one geodesic, with the end `c (max s σ)` and the fraction `(s - a)/(max s σ - a)` (`splitGeodesic`). No pasting along `s = σ`. The fraction has no limit at `σ = s = a`; there the geodesics shrink uniformly in the fraction (`IsCompact.eventually_forall_of_forall_eventually`).\n- To change a curve piece by piece: induct on the subdivision of `Causal.exists_subdivision_Icc`, keep the curve equal to the old one on `[t i, 1]`, and compose with `ChronallyHomotopicOn.trans`. Homotopies need not be glued along the parameter of the curve.\n- The converse, from chronal homotopies to timelike ones, is not proved: every slice would have to be replaced by a chain, continuously in the slice.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-lor-chronal-polygons/Probe.lean",
+   "old": "import LorentzScaffold.ChronalPolygons\n",
+   "new": "import Lorentz.ChronalPolygons\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-chronal-polygons/Probe.lean",
+   "old": "#print axioms WarpedProduct.flrwTime_futureOneConnected\n",
+   "new": "#print axioms WarpedProduct.flrwTime_futureOneConnected\n#print axioms WarpedProduct.flrw_sphere_futureOneConnected\n#print axioms WarpedProduct.flrw_flat_futureOneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-chronal-polygons/Probe.lean",
+   "old": "/-- Closed FLRW: `H` has the text of the conclusion of `flrw_sphere_isFutureOneConnected` (scaffold `FlrwOneConnected`, `k = 1`, `J = posLine`), which is not imported. -/\nexample {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {n : ℕ} [Fact (finrank ℝ V = n + 1)] {a : ℝ → ℝ} (ha : ContinuousOn a WarpedProduct.posLine)\n    (ha0 : ∀ t ∈ WarpedProduct.posLine, 0 < a t) (haC : ContDiffOn ℝ 2 a WarpedProduct.posLine)\n    (H : (WarpedProduct.flrwTime WarpedProduct.posLine (WarpedProduct.roundMetric V n) ha ha0).IsFutureOneConnected ((1 : ℕ∞) : ℕ∞ω)) :\n    (WarpedProduct.flrwTime WarpedProduct.posLine (WarpedProduct.roundMetric V n) ha ha0).causality.FutureOneConnected :=\n  WarpedProduct.flrwTime_futureOneConnected haC (WarpedProduct.isCkForm_roundMetric 2) H\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.TimelikeDiameter\n",
+   "new": "import Lorentz.TimelikeDiameter\nimport Lorentz.ChronalPolygons\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.IsometricEmbedding` |",
+   "new": "| `Lorentz.ChronalPolygons.*` | for a C² metric every chronal curve of an open set `W` is chronally homotopic in `W`, with fixed ends, to a chain of timelike geodesic arcs; so Sbierski's future one-connectedness (1507.00601, Definition 2.13) gives ETT's, the node `future_one_connected` of the ladder: Minkowski space, the Schwarzschild exterior and interior, FLRW over `S^d`, `d ≥ 2`, and `ℝ^d`. Not the converse |\n| `Lorentz.IsometricEmbedding` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "For first order systems the same estimate is `Lorentz/HyperbolicSystem/`",
+   "new": "Two notions of future one-connected are in use: `TimeOrientation.IsFutureOneConnected n`, Sbierski's, with piecewise C^n timelike curves, and `Causal.Causality.FutureOneConnected`, ETT's, with chronal curves, which are\nonly continuous. Prove the first: for a C² metric it gives the second (`Lorentz/ChronalPolygons/`). The converse is not proved.\n\nFor first order systems the same estimate is `Lorentz/HyperbolicSystem/`"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorOneConnected.lean",
+   "old": "with chronal curves, is not here (T-lor-chronal-polygons).",
+   "new": "with chronal curves, is `intTime_futureOneConnected` (`Lorentz.ChronalPolygons`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExteriorOneConnected/Theorem.lean",
+   "old": "with chronal curves, is not here (T-lor-chronal-polygons).",
+   "new": "with chronal curves, is `extTime_futureOneConnected` (`Lorentz.ChronalPolygons`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0Curves/Results.lean",
+   "old": "is Sbierski's is not proved\n  (T-lor-chronal-polygons).",
+   "new": "is Sbierski's is not proved\n  here. For a C² metric Sbierski's gives ETT's (`Lorentz.ChronalPolygons`); the converse is not proved."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0087](entries/0087-how-far-causal-curves-go-in-flrw.md) | pattern | How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons |\n",
+   "new": "| [0087](entries/0087-how-far-causal-curves-go-in-flrw.md) | pattern | How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons |\n| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |\n"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "\"Lorentz.Schwarzschild.extTime_futureOneConnected\", \"Lorentz.Schwarzschild.intTime_futureOneConnected\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]",
+   "new": "\"Lorentz.Schwarzschild.extTime_futureOneConnected\", \"Lorentz.Schwarzschild.intTime_futureOneConnected\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\"]",
+   "new": "\"Lorentz.Schwarzschild.extTime_futureOneConnected\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]",
+   "new": "\"Lorentz.Schwarzschild.intTime_futureOneConnected\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]",
+   "new": "\"Lorentz.Schwarzschild.extTime_futureOneConnected\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_below_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]",
+   "new": "\"Lorentz.Schwarzschild.intTime_futureOneConnected\", \"Lorentz.Schwarzschild.intTime_futureOneConnectedOn_below\", \"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_below_isFutureOneConnected\", \"Lorentz.Schwarzschild.interior_spacetime\", \"Lorentz.WarpedProduct.isFutureOneConnected_of_line\", \"Lorentz.WarpedProduct.timelikeHomotopic_of_line\"]"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "and T-lor-chronal-polygons the comparison of ETT's chronal curves with Sbierski's timelike ones up to homotopy.",
+   "new": "and T-lor-chronal-polygons the comparison of ETT's chronal curves with Sbierski's timelike ones up to homotopy\n# (in Lean since 2026-12-23: Lorentz.TimeOrientation.exists_isGeodesicChain, IsFutureOneConnected.futureOneConnected; the converse is not)."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "The printed proposition is about Sbierski's curves; T-lor-chronal-polygons turns it into the node.\"",
+   "new": "The printed proposition is about Sbierski's curves; for ETT's chronal curves, the node: Lorentz.Schwarzschild.extTime_futureOneConnected (T-lor-chronal-polygons).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "For ETT's chronal curves T-lor-chronal-polygons is left.\"",
+   "new": "For ETT's chronal curves, the node: Lorentz.Schwarzschild.intTime_futureOneConnected, and intTime_futureOneConnectedOn_below for {r < r̃} (T-lor-chronal-polygons).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Lorentz.TimeOrientation.TimelikeHomotopic; marked (T-loc-c0-timelike-curves).\"",
+   "new": "Lorentz.TimeOrientation.TimelikeHomotopic; marked (T-loc-c0-timelike-curves). The comparison, for a C² metric on a C³ Hausdorff manifold: Sbierski's future one-connectedness gives ETT's, Lorentz.TimeOrientation.IsFutureOneConnected.futureOneConnected; the converse is not proved (T-lor-chronal-polygons).\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Whether his future one-connectedness is ETT's is not proved (T-lor-chronal-polygons);",
+   "new": "For a C² metric his future one-connectedness gives ETT's (Lorentz.TimeOrientation.IsFutureOneConnected.futureOneConnected, T-lor-chronal-polygons); the converse is not proved;"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Piece.lean",
+   "to": "lean-lorentz/Lorentz/ChronalPolygons/Piece.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+   "to": "lean-lorentz/Lorentz/ChronalPolygons/Polygon.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean",
+   "to": "lean-lorentz/Lorentz/ChronalPolygons/Consequences.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChronalPolygons.lean",
+   "to": "lean-lorentz/Lorentz/ChronalPolygons.lean"
+  }
+ ],
+ "notes": [
+  "Order: the two FLRW graduations, then edits, graduation, new_files, moves, build. The edited files import modules at their final paths.",
+  "The row of kb 0088 is anchored on the row of 0087, which the graduation of T-loc-flrw-causal writes; all other anchors are untouched by it. Simulated on the tree as it is with that list applied.",
+  "The edit of Lorentz/C0Curves/Results.lean changes one sentence of a docstring and rebuilds most of the Schwarzschild modules; it can wait for another change of that file, the sentence is not false meanwhile.",
+  "binder.toml and curation.toml belong to papers/sbierski-schwarzschild: after the move run tools/binder.py check, tools/ledger_curate.py --paper and the ledger build.",
+  "Probe.lean loses its example with H and gains two axiom checks: regenerate probe.log.",
+  "The converse of the comparison, if wanted, is a target of its own."
+ ]
+}

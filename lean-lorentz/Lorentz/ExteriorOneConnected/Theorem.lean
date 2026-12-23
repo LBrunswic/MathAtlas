@@ -34,7 +34,7 @@ convex, which is the sign of the curvature of the paper. Neither completeness no
 
 ## SCOPE (disclosed)
 
-* The homotopies are Sbierski's. ETT's future one-connectedness, with chronal curves, is not here (T-lor-chronal-polygons).
+* The homotopies are Sbierski's. ETT's future one-connectedness, with chronal curves, is `extTime_futureOneConnected` (`Lorentz.ChronalPolygons`).
 * The analytic class `k = ω` is not here. (`r^*` is analytic, `:732`; in the package it is shown to be of class C^∞.)
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

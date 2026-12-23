@@ -1,0 +1,77 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-chronal-polygons",
+ "files": [
+  "scaffold/LorentzScaffold/ChronalPolygons.lean",
+  "scaffold/LorentzScaffold/ChronalPolygons/Piece.lean",
+  "scaffold/LorentzScaffold/ChronalPolygons/Polygon.lean",
+  "scaffold/LorentzScaffold/ChronalPolygons/Consequences.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-chronal-polygons/Probe.lean",
+  "campaign/T-lor-chronal-polygons/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 13 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None proposed: Definition 2.13 and Propositions 4.12 and 6.5 of papers/sbierski-schwarzschild are stated with Sbierski's curves.",
+ "definitions": {
+  "IsGeodesicArc τ c a b": "c(s) = exp_p((s - a)/(b - a) v) on [a, b], v a future-directed timelike vector at p in the domain of exp",
+  "IsGeodesicChain τ t c": "t : ℕ → ℝ with t 0 = 0, monotone, eventually 1; c is a geodesic arc over each [t n, t (n+1)] of positive length",
+  "splitGeodesic g w c a b t s": "with σ = a + t (b - a): the point at the fraction (s - a)/(max(s, σ) - a) of the geodesic from c(a) to c(max(s, σ)); it is the geodesic to c(σ), then c"
+ },
+ "statements": [
+  {
+   "what": "every chronal curve of W is chronally homotopic in W, fixed ends, to a chain of timelike geodesic arcs with vertices on it, piecewise C^m",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_isGeodesicChain",
+    "Lorentz.Metric.IsConvexNormal.chronalHomotopyOn_splitCurve"
+   ]
+  },
+  {
+   "what": "Sbierski's future one-connectedness gives ETT's, for M and for an open W",
+   "decls": [
+    "Lorentz.TimeOrientation.IsFutureOneConnected.futureOneConnected",
+    "Lorentz.TimeOrientation.IsFutureOneConnected.futureOneConnectedOn",
+    "Lorentz.TimeOrientation.futureOneConnectedOn_of_isPiecewiseTimelike",
+    "Lorentz.TimeOrientation.futureOneConnected_of_c2",
+    "Lorentz.TimeOrientation.futureOneConnected_of_smooth"
+   ]
+  },
+  {
+   "what": "the ladder's future_one_connected (Causal.Causality.FutureOneConnected)",
+   "decls": [
+    "Lorentz.minkowskiTime_futureOneConnected",
+    "Lorentz.Schwarzschild.extTime_futureOneConnected",
+    "Lorentz.Schwarzschild.intTime_futureOneConnected",
+    "Lorentz.Schwarzschild.intTime_futureOneConnectedOn_below"
+   ]
+  },
+  {
+   "what": "-dt² + a² h, a and h of class C², from Sbierski's notion",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwTime_futureOneConnected"
+   ]
+  }
+ ],
+ "hypotheses": "C^n metric, m + 1 ≤ n, m ≥ 1 the class of the curves (C² for m = 1), on a Hausdorff C^k manifold, n + 1 ≤ k, of finite dimension.",
+ "instances": [
+  "Minkowski space, the Schwarzschild exterior and interior, and the open sets {r < r̃} of the interior."
+ ],
+ "findings": [],
+ "questions": [],
+ "not_proved": [
+  "The converse, ETT's notion gives Sbierski's. By hand one replaces every slice of a chronal homotopy by a chain with the same cut points; geodesics of different convex sets must then be compared.",
+  "Metrics that are only continuous or Lipschitz: the proof uses convex neighbourhoods."
+ ],
+ "consumers_need": {
+  "Closed FLRW (Sbierski 2312.07443, Theorem 1.5)": "flrwTime_futureOneConnected haC (isCkForm_roundMetric 2) (flrw_sphere_isFutureOneConnected ha ha0 one_ne_zero hn V). The Probe compiles it with the last argument as a hypothesis H; the scaffold FlrwOneConnected was not imported. It asks a of class C², which is the paper's hypothesis.",
+  "ladder / binder of papers/sbierski-schwarzschild": "extTime_futureOneConnected and intTime_futureOneConnected are the node for the models of Propositions 4.12 and 6.5."
+ },
+ "kb_proposals": [
+  "A homotopy that splits a curve at a moving time σ: write it as one point of one geodesic, with the end c(max(s, σ)) and the fraction (s - a)/(max(s, σ) - a). No pasting along s = σ; continuity fails for the fraction only at the corner σ = s = a, where the geodesics shrink uniformly in the fraction (IsCompact.eventually_forall_of_forall_eventually).",
+  "Replace the pieces of a curve one after the other, by induction on the subdivision of Causal.exists_subdivision_Icc, and compose the homotopies: no gluing of homotopies along the parameter is needed."
+ ],
+ "notes": "No named hypothesis. No file outside the dispatch was changed. flrwTime_futureOneConnected carries its one-connectedness hypothesis H in its statement."
+}
