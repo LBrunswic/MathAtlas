@@ -422,6 +422,7 @@ import Causal.PuncturedChronologyClaims
 import Causal.PuncturedPlaneCurve
 import Causal.PlainNotArc
 import Causal.LocalPlainness
+import Causal.FlrwTwoCausalities
 import Causal.ChainsOrderCompact
 import Causal.CompactSlabsBase
 import Causal.CompactSlabs
