@@ -1766,3 +1766,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - 12 targets added, 5 promoted (294 in all); binders refreshed: status unchanged (layer 3 in Lean 0, 0, 4). No new reading.
 - tools/roadmap.py: a keeper's target may name its package.
 - wave of 4 started: T-abs-gluing-pre-constructors (exclusive, lean-causal), T-lor-convex-nbhds, T-lor-gauss-lemma, T-loc-c0-globally-hyperbolic. T-loc-btz-tamifying-initial left out: /atlas-team holds lean-gx.
+
+## 2026-12-23 · wave of 4, extended by 2 · T-abs-gluing-pre-constructors, T-lor-convex-nbhds, T-lor-gauss-lemma, T-loc-c0-globally-hyperbolic, then T-lor-exp-convex, T-loc-vacuum-rigid
+- T-abs-gluing-pre-constructors (layer 1, exclusive): the 11 constructors prove gluing on their precausality; a compile test fills the future field. Audit: minor, fixed.
+- T-loc-c0-globally-hyperbolic (layer 3): O'Neill's global hyperbolicity is ETT's; ten facts of CBG's geometry for a locally Lipschitz metric; three remain, about a Cauchy surface. Audit: minor, fixed.
+- T-lor-convex-nbhds, T-lor-gauss-lemma, T-lor-exp-convex (layer 3): Whitehead's neighbourhoods; the Gauss lemma on the whole domain of exp, which is open; ≪ and ≤ of a convex set read off geodesics; small convex globally hyperbolic neighbourhoods (lenses, not balls). Audits: minor, fixed.
+- T-loc-vacuum-rigid (layer 3): Sbierski 1309.7591 Lemma 3.1, marked: the first closed row of papers/sbierski-mghd. The field rigid of Causal.CBG.Geometry, and the morphisms of the smooth geometries.
+- Found by an audit: the field glue of Causal.CBG.Geometry is false for time-oriented Lorentzian metrics, being asked for non-Hausdorff glued spaces; its consumers need Hausdorff connected ones only (recorded in T-loc-vacuum-geometry; a lean-causal target for the planner).
+- The two last targets were started before the wave closed, since lean-lorentz was free while lean-causal rebuilt.
+- binders: ers-predictability 28 rows, 27, 0; sbierski-mghd 19, 19, 7 (0 before); sbierski-schwarzschild 30, 30, 4
+- ladder: 474/474 pairs, unchanged
+- gates: lean-causal ✓, lean-lorentz ✓ (1551 strict declarations), ladder ✓, binder ✓, roadmaps ✓, tests ✓, hub: run before the push
+- commits: 0996c0b3 eac37cf6 96075b38
+- next: a planning run (the glue field; what the six targets unblock), then the wave
