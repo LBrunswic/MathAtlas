@@ -1715,3 +1715,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-lorentz ✓, lean-causal ✓, ladder ✓, binder ✓, both roadmaps ✓, hub: all gates green, no new red
 - commits: 763b1eea 554654d3 e8e0bdfd d227463d cc1808f7 f1fd4f27
 - next: `wave` is empty, so a planning run: the gluing step 1 by module groups and step 2 in four parts; T-lor-metric-causality; what the hoist unblocks (T-abs-cbg-initial-data, T-abs-cbg-corresponding-compact, T-bind-cbg-hoist); the tamifying targets after DEC-312
+
+## 2026-12-23 · planning run, then wave of 5 · T-abs-gluing-defs, T-lor-metric-causality, T-lor-metric-regularity, T-lor-ode-dependence, T-lad-singular-past-hypotheses
+- Planning run: 20 targets added (gluing steps 1 and 2 by parts; the Lorentz chain), 5 promoted; T-bind-cbg-hoist done. OQ-180 (the ≤ of record for a Lipschitz metric) and OQ-181 (the scaffold's lem:C_ext_connexe) opened.
+- T-lor-metric-causality (localisation, layer 3): a time-oriented continuous metric gives a Causal.Causality, ≪ open, gluing on every open set, causally arc-connected; Minkowski's relations stay in the light cone. Audit: minor, fixed.
+- T-lor-metric-regularity (layer 3): locally Lipschitz is chart independent on a C² manifold and not on a C¹ one (formalised); C¹ implies Lipschitz; same cones, same precausality. Audit: minor, fixed.
+- T-lor-ode-dependence (analysis): the maximal flow of a C^n field on a Banach space is C^n jointly. Absent from the pinned mathlib. Audit: minor, fixed.
+- T-abs-gluing-defs (abstract, layer 1): gluing stated on precausalities above the structure; glues_of_curves. Audit: minor, fixed.
+- T-lad-singular-past-hypotheses (ladder): four edge hypotheses, two consequences.
+- T-loc-btz-tamifying-initial was left out: /atlas-team held lean-gx.
+- ladder: 432/432 pairs, 28 implications, 151 consequences; binders: layer 3 still 0 (the models' ladder properties come next)
+- gates: lean-causal ✓, lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓, hub: see the commit after this one if red
+- commits: 05691797 c5481424 1f06c884 a4af44f7 8991c919 909ae9ad
+- next: T-abs-gluing-retype, T-lor-geodesics, T-lor-open-fields, T-loc-c0-metric-causality, T-lor-minkowski-comparison, T-abs-cbg-initial-data

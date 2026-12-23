@@ -1867,13 +1867,14 @@ kind = "abstract"
 uses = ["absolutely_minimal"]
 package = "lean-causal"
 exclusive = true
-status = "active"
+status = "done"
 owner = "closer"
 priority = 2
 depends = ["T-abs-gluing-design"]
 evidence = "2026-12-23: DEC-167, DEC-308; lean-causal/docs/GLUING-DESIGN.md § 2 and § 4. No field is added, no name changes and no statement changes. Today AbsolutelyMinimalOn is in Causal/Generated.lean:239 and Glues in Causal/GluingCausality.lean:137, above which no construction site can import. The auditor compiled glues_of_curves (importing Causal.ArcConnected, from CurveOn.transGen_link; ArcConnected reaches Causality, Curves, Generated, Properties, Reachable, Subdivision only) and the four lowest models. Exclusive: Causal/Causality.lean is below the whole library, so everything rebuilds. It goes first of the whole refactor. Step 2 (T-abs-gluing-retype and its three companions) then imports Glues from a low module instead of Causal.GluingCausality, and the rest of step 1 needs glues_of_curves. Acceptance: make -C lean-causal check; every full name resolves (tools/ladder.py check, tools/binder.py check); causality_dual_glues or the like in Causal/Causality.lean."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 2026-12-23)"
+commit = "909ae9ad"
 
 [[target]]
 id = "T-abs-gluing-pre-constructors"
@@ -1978,7 +1979,7 @@ stream = "abstract"
 kind = "abstract"
 uses = ["absolutely_minimal"]
 package = "lean-causal"
-status = "planned"
+status = "ready"
 owner = "closer"
 priority = 2
 depends = ["T-abs-gluing-design", "T-abs-gluing-models", "T-abs-gluing-defs"]
@@ -3260,13 +3261,14 @@ kind = "localisation"
 model = "C0"
 provides = ["causally_arc_connected", "absolutely_minimal"]
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 2
 depends = ["T-pkg-smooth-lorentz"]
 evidence = "DEC-147 (a). The representation is the package design note's (T-pkg-smooth-lorentz). model = smooth-lorentz names the class of all smooth time-oriented Lorentzian manifolds, of which the binders' smooth-vacuum and quasilinear classes are special cases; its layer-1 consumers are every smooth-vacuum and quasilinear entry of both binders. Openness of I^± holds already for continuous metrics (references/sbierski/notes/chrusciel2012lorentzian.md: locally uniformly timelike curves have open futures) and needs no geodesics, so this target needs no exponential map. Causal arc-connectedness: an ETT causal curve (continuous and monotone for ≤_U) joining p to q gives p ≤_U q by monotonicity, and a piecewise C¹ causal curve is such a curve. Absolute minimality on every open follows by Causal.Causality.CausallyArcConnected.absolutelyMinimalOn_all (Causal/GXStructure.lean:492). The check against Causal.minkowski is the closer's: equal causalities on ℝ^{1+n}, or a causal isomorphism (Causal.IsCausalIso, Causal/CausalIsoInvariance.lean:180). Planned until the package exists. Re-read 2026-11-23 (planning run after wave 30): stays planned: it waits on T-pkg-smooth-lorentz, blocked on OQ-100 (OPEN: the package's name and directory). 2026-12-23: ready. The package exists (lean-lorentz, 763b1eea; DEC-307), and lean-lorentz/docs/DESIGN.md § 3 fixes the scope. Given: Lorentz.TimeOrientation.precausality with (a), (b), (c) (Lorentz/Curves.lean). To prove, for a continuous metric (Lorentz.Metric with no further hypothesis), so that C⁰, Lipschitz and smooth metrics are served at once: (1) ≪_U is open on both sides: keep the last arc on [0, s] and add a segment of a chart to any near point, the cone being open for a continuous metric; the past side by TimeOrientation.reverse; no exponential map. (2) A C¹ causal arc is a causal curve in lean-causal's sense (CurveOn), so ≤ and ≪ are realised by curves over [0, 1] on every open set, for τ.precausality; hence τ.precausality.Glues, by a local copy of glues_of_curves from the pinned CurveOn.transGen_link (Causal.Precausality.glues_of_curves is not in the pin 32ed80d4; Glues is, in Causal.GluingCausality). (3) Then τ.causality : Causal.Causality M and its CausallyArcConnected. Gluing and arc-connectedness are stated on the precausality, since DEC-308's field will ask the proof before the Causality exists. Causal.Causality.CausallyArcConnected.absolutelyMinimalOn_all, cited above, takes a Causality and is not to be used for it. Split off: the comparison with Causal.minkowski is T-lor-minkowski-comparison; chronal neighbours and isometric embeddings are T-loc-c0-metric-causality. The ett ledger's ex:causalities_lines item 5 is blocked on this target: its curation moves when this one is done."
 added = "2026-11-22"
 proposed_by = "programme-planner (planning run on the author's rulings DEC-147–206, d1c40af)"
+commit = "8991c919"
 
 [[target]]
 id = "T-lor-minkowski-comparison"
@@ -3292,13 +3294,14 @@ kind = "localisation"
 model = "lipschitz"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 4
 depends = ["T-pkg-smooth-lorentz"]
 evidence = "2026-12-23: the two early lemmas lean-lorentz/docs/DESIGN.md § 2 owes, with the remark on time orientations that Lorentz/Metric.lean's SCOPE records as unproved. The definition reads the coefficients (Lorentz.Metric.coord) near the centre of each preferred chart only; the coefficients change by the derivative of the change of charts, which is C¹ on a C² manifold, hence locally Lipschitz in finite dimension or, in general, near a point by continuity of its derivative. T-loc-lipschitz-plain needs both: the first to work in one chart, the second so that a smooth metric is a Lipschitz one. Independent of T-lor-metric-causality: a new module importing Lorentz.Metric (and Lorentz.Curves for the last item)."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 2026-12-23)"
+commit = "8991c919"
 
 [[target]]
 id = "T-lor-open-fields"
@@ -3324,13 +3327,14 @@ kind = "localisation"
 model = "smooth-lorentz"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-pkg-smooth-lorentz"]
 evidence = "2026-12-23: found while splitting T-lor-exp-convex. The pinned mathlib (fabf563a) has a flow that is Lipschitz in the initial point and no more (Mathlib/Analysis/ODE/PicardLindelof.lean:398–446, ExistUnique.lean:23–29; grep), while exp needs a derivative in the initial velocity. Route: the implicit function theorem for (x, γ) ↦ γ − x − ∫ f(γ) on E × C([0, T], E), whose partial derivative in γ is invertible (Volterra), once composition by f is shown C^k on C([0, T], E); or the variational equation with Gronwall. Pure analysis, no manifold and no metric: a module of its own, stated as mathlib would, so that it could be offered there. It is under localisation because the geodesic chain alone uses it."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 2026-12-23)"
+commit = "8991c919"
 
 [[target]]
 id = "T-lor-geodesics"
