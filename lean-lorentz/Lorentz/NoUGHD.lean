@@ -11,7 +11,8 @@ Source: Eperon–Reall–Sbierski 1802.03020, `papers/ers-predictability/legacy/
 **The reading.** `S` is any connected embedded spacelike hypersurface, as `:814` says: not a closed subset, and nothing like achronal. In every example here `S` winds round
 and is not closed. That `S` winding round destroys uniqueness is the authors' own remark, for the linear wave equation (`:930`), and their Figure 16 draws a straight `S`. So this
 settles the printed sentence and **not the scenario of `:1082`**: an example
-in the plane with `S = {y = 0}`, the scenario of `:1082`, is `Lorentz.Quasilinear.ers_conjecture_4_81_line` (`Lorentz.NoUGHDLine`). This module is what is known for every `d ≥ 1`.
+in the plane with `S = {y = 0}`, the scenario of `:1082`, is `Lorentz.Quasilinear.ers_conjecture_4_81_line` (`Lorentz.NoUGHDLine`), and with `S = {x⁰ = 0}` for every `d ≥ 1` `ers_conjecture_4_81_flat` (`Lorentz.NoUGHDFlat`). What this module has and
+they have not is `F = 0`, and data that come from a solution near the closure of a bounded `S`.
 
 * **`ers_conjecture_4_81_winding`: the printed sentence holds in this reading, on `ℝ^{d+1}` for every `d ≥ 1`.** The equation is `g^{μν}(u, du) ∂_μ ∂_ν u = 0`, `g` smooth and Lorentz metric
   valued for all `(u, du)`. `ers_conjecture_4_81_plane`: the equation and the data of the logarithmic spiral, `Lorentz.QuasilinearUniqueness.Examples`, where
@@ -39,7 +40,8 @@ plane if `d > 1`): a development goes from one turn of `S` to the next, a third 
 
 * **`S` is not a closed subset of `ℝ^{d+1}`**: the spiral accumulates at the origin (`spiralData_surface_not_isClosed`), the bounded `S` has an edge. The paper asks
   only « a connected hypersurface » (`:814`) and takes itself data on relatively compact open pieces `S_p` of a hypersurface (`:843`, `:1012`), and on a hypersurface that winds round in `ℝ × (B_2 ∖ B_1)` (`:930`). Against the reading: `:930` calls
-  for assumptions on `S` like achronality, and Theorem 4.79, whose analogue the conjecture is about, has an m-acausal `S`. For a closed `S` nothing is proved in this module; for `d = 1` see `Lorentz.NoUGHDLine`.
+  for assumptions on `S` like achronality, and Theorem 4.79, whose analogue the conjecture is about, has an m-acausal `S`. For a closed `S` nothing is proved in this module; see `Lorentz.NoUGHDLine` for `d = 1` and
+  `Lorentz.NoUGHDFlat` for every `d ≥ 1`.
 * For `d > 1` the equation is not the product of the one of the plane with a Euclidean factor: `g` depends on `du` too, so that the metrics of the solutions
   are conformally flat (`Lorentz.NoUGHD.Coil`).
 
@@ -133,7 +135,7 @@ theorem exists_data_no_ughd (d : ℕ) (hd : 1 ≤ d) :
 and is not closed; the statement does not say so). There are a quasilinear wave equation
 `g^{μν}(u, du) ∂_μ ∂_ν u = F(u, du)`, `g` smooth and Lorentz metric valued, `F` smooth, `F(0, 0) = 0`, and initial data for it on a connected hypersurface, that have a
 globally hyperbolic development and no unique globally hyperbolic development. The scenario of the authors' Figure 16, with a straight `S`, is not settled by it, but by
-`ers_conjecture_4_81_line`, for `d = 1`. -/
+`ers_conjecture_4_81_line`, for `d = 1`, and `ers_conjecture_4_81_flat`, for every `d ≥ 1`. -/
 theorem ers_conjecture_4_81_winding (d : ℕ) (hd : 1 ≤ d) :
     ∃ (g : ℝ → (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) → EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ)
       (F : ℝ → (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) → ℝ),

@@ -1,0 +1,286 @@
+{
+ "target": "T-loc-quasilinear-no-ughd-flat",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_summary": "No error in the statements or in the mathematics. ers_conjecture_4_81_flat is the printed sentence on R^{d+1} for every d ≥ 1, with S the whole hyperplane {x⁰ = 0}. Findings: three module docstrings and one line of the REPORT; no statement or proof changes.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial, and to stay so until the author rules (OQ-192). Clause by clause at least the printed sentence for every d ≥ 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files: exit 0, no output. Then all five compiled in order as a private chain in /tmp, each against the fresh oleans of the others, first as they stand and again with the edits below: exit 0. Probe.lean, 12 declarations: propext, Classical.choice, Quot.sound. No instance, macro, axiom or sorry in the files. No package build."
+ },
+ "checks": {
+  "1_statement": "V = EuclideanSpace ℝ (Fin (d+1)), hypothesis 1 ≤ d, coordinate 0 is x⁰; the proof sets d = n + 1, and n = 0 is the plane: the ℝ⁰ factor is trivial and g is lineG of (x¹ + i x⁰) (compiled probe d_one_metric). g, F smooth in (u, du); g Lorentzian for all (u, du); F(0,0) = 0. D : WaveData over ℝ^d, surface = {x | x 0 = 0}, all of it, closed, connected (so non-empty). A GHD exists; no (U, u) is a UGHD; in every open N ⊇ S two GHDs differ. IsGHD and IsUniqueGHD are the strict definitions, :814 and :1053. No hypothesis is hidden.",
+  "2_equation": "By hand: with e = e^{iu}, Re(e^{-2iu}(v¹+iv⁰)(w¹+iw⁰)) = cos 2u (v¹w¹ - v⁰w⁰) + sin 2u (v⁰w¹ + v¹w⁰), plus the Euclidean sum over i ≥ 2: the first clause. du(e) = cos u ∂₁u + sin u ∂₀u, du(ie) = cos u ∂₀u - sin u ∂₁u: the second. Data: u = 0, du = x¹/(1+(x¹)²) dx⁰, y⁰ being x¹. g is block diagonal, so is its inverse: the wave operator is that of the plane plus Σ_{i≥2} ∂_i², which is in the equation and vanishes on the solution; mixed terms g^{0i}, g^{1i} are 0. formTrace is the trace with the inverse of the full metric of V, so no term is dropped (isSolution_iff_coordinates applies, compiled for every n). F contains no ∂_i u, i ≥ 2: a choice, which (4.61) allows. Lorentzian for every u: the plane block has determinant -1, the rest is positive.",
+  "2_numerics": "In ℝ^{3+1}, explicit 4 × 4 inverse, all second derivatives by differences, 400 random points: residual below 2e-3, the order of the differencing error at step 2e-3; with (x²)² added to u the residual is about 21, so the test sees the extra variables.",
+  "3_general_lemma_by_hand": "N = M × F, g_M + |dw|², M globally hyperbolic. (a) A future causal vector (a, b) has |b|² ≤ -g_M(a, a), and a ≠ 0 is future causal: the projection of a causal curve is causal. (b) Near a point -g_M(a, a) ≤ ℓ(a)² on the future cone, ℓ linear in a chart and ≥ 0 there; a compact diamond of M is covered by finitely many such neighbourhoods and, M being strongly causal, a causal curve in it is cut into boundedly many pieces: w is bounded above it. (c) So diamonds of N are relatively compact; N is causal, as equal projections force equal w by (b); limits of causal curves in a compact set are causal curves, so diamonds are closed. (d) If the projection of an inextendible curve had an end point, w would have finite variation near it and the curve an end point: so the projection is inextendible and meets S; once, S being acausal in M. This uses F complete, never M complete.",
+  "3_against_lean": "Same proof, with chains in place of limit curves and a comparison with one inextensible curve in (d). Hypotheses: g_M continuous, M of class C¹, Hausdorff, second countable; g_N C², N of class C³, used only for the local closedness of ≤ by convex neighbourhoods. As g_N = g_M + |dw|², g_M is then C² in charts in which the product is C³; « g_M continuous » is no real gain in the product, and nothing false. Second countability is used for the time function. In the application all are met: g smooth, open sets of vector spaces.",
+  "3_instances": "Non-vacuous: flatLineTime_isProductWith; and, compiled by this auditor, euclProdTime_facts applied to (lineDom δ, g(u)) with any Euclidean F, all hypotheses discharged (lean_by_auditor).",
+  "3_cauchy_notions": "ETT's (continuous causal curves) is proved on N and gives the timelike one, piecewise C^n, n ≠ 0, by the strict isTimelikeCauchyOn_of_isCauchySurfaceOn; IsGHD asks n = ∞. Both are met exactly once.",
+  "4_quantifiers": "IsUniqueGHD compares with every GHD (U', u') of the data on V. To refute it for an arbitrary (U₁, u₁) one competitor suffices, and it is a product. (U₁, u₁) itself is any open set and any function, dependent on w or not: only S ⊆ U₁, u₁ = 0 on S and continuity at (-sinh s, w) are used. η is chosen after u₁, N and w; δ = η/2 after η.",
+  "5_duplicates": "No theorem on products in Lorentz or Causal; no name of the new files is taken in the strict library or the other scaffold files. Partial overlaps, harmless: euclProdForm b is Quasilinear.pullForm of the two projections, summed; flatLineData_exists_ne repeats some 25 lines of lineData_exists_ne, which is stated for a GHD of the plane. A common lemma on lineMap (π - η, s) would serve both; not required.",
+  "5_claims": "The mechanism is credited to the authors in NoUGHDFlat.lean and the REPORT; F ≠ 0, data independent of the other variables and not of compact support, and x < -sinh(π/2) are in SCOPE. The product lemma is classical, which was not said.",
+  "scope": "New files of this target only. No query was sent outside; the literature was not searched."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Bounded.lean:13-16",
+   "what": "The docstring gives fewer hypotheses than the two theorems have.",
+   "fix": "edits 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Product.lean:4-20",
+   "what": "A classical lemma presented without saying so.",
+   "fix": "edit 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean:14-15",
+   "what": "« No conformal map to Minkowski space is used »: one is, for the plane factor.",
+   "fix": "edit 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-flat/REPORT.json",
+   "what": "O'Neill's definition is globallyHyperbolic_iff_oNeill; the lemma is classical.",
+   "fix": "edit 5"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, OQ-192 (b)",
+   "what": "« by hand, not compiled » is out of date for d > 1.",
+   "fix": "for the master: « every d ≥ 1 with S = {x⁰ = 0} is in Lean since 2026-12-23, ers_conjecture_4_81_flat; question (b) falls, the form of record would be this one, SCOPE: F ≠ 0 »"
+  }
+ ],
+ "lean_by_auditor": {
+  "notes": "Compiled in /tmp, deleted; nothing to add to the library. Axioms standard.",
+  "inst_line": "theorem inst_line {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F] {δ : ℝ} (h0 : 0 < δ) (h1 : δ < π/2) : the hypotheses hL, hc, hTc, hT of euclProdTime_facts hold for W = lineDom h0 h1, G = field lineG (lineU δ), T z = cosh (lineInv δ z) * lineLog (1, 0), and the product is globally hyperbolic with Cauchy surface (real line) × F for the piecewise smooth timelike curves",
+  "d_one_metric": "theorem d_one_metric (a p v w) : flatLineG (flatSplit 0) a p v w = lineG a 0 ⟨v 1, v 0⟩ ⟨w 1, w 0⟩"
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Bounded.lean",
+   "old": "* `HasBoundedFibres.globallyHyperbolic`: if `D` is globally hyperbolic and `≤` is locally closed in `N`, then `C` is globally hyperbolic.",
+   "new": "* `HasBoundedFibres.globallyHyperbolic`: if `D` is globally hyperbolic and tarentin, `M` Hausdorff and second countable, `C` causally arc-connected and `≤` locally closed in `N`,\n  then `C` is globally hyperbolic.",
+   "severity": "minor",
+   "what": "Hypotheses of the theorem missing from the docstring."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Bounded.lean",
+   "old": "if moreover `S` is a Cauchy surface of `M`, then `π⁻¹(S)` is one of `N`.",
+   "new": "if moreover `S` is a Cauchy surface of `M`, `D` is causally arc-connected, `C` is tarentin and no point of `N` is its own causal future or its own\n  causal past, then `π⁻¹(S)` is one of `N`.",
+   "severity": "minor",
+   "what": "The same."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Product.lean",
+   "old": "No completeness of `M` is asked and none is used:",
+   "new": "That the product of a globally hyperbolic Lorentzian manifold with a complete Riemannian one is globally hyperbolic is classical; here the factor is Euclidean. No completeness of `M` is\nasked and none is used:",
+   "severity": "minor",
+   "what": "The lemma is not new and should not look so."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean",
+   "old": "No conformal map to Minkowski space is\n  used, as it is in `Lorentz.NoUGHD.Dimension`.",
+   "new": "The product is not mapped conformally to\n  Minkowski space, as it is in `Lorentz.NoUGHD.Dimension`; only its plane factor is, in `lineTime_facts`.",
+   "severity": "minor",
+   "what": "The base of the product is handled by a conformal map to the Minkowski plane."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-flat/REPORT.json",
+   "old": "equivalent to O'Neill's on a Hausdorff manifold (TimeOrientation.globallyHyperbolic_iff).",
+   "new": "equivalent to O'Neill's on a Hausdorff manifold (TimeOrientation.globallyHyperbolic_iff_oNeill). The statement is classical (complete Riemannian factor); only the Euclidean case is proved.",
+   "severity": "minor",
+   "what": "Exact name; the lemma is classical."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0051-products-with-a-euclidean-space.md",
+   "content": "---\nid: 0051\ntitle: \"Products with a Euclidean space: global hyperbolicity without limit curves\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `TimeOrientation.IsProductWith τN τM π f` (`Lorentz/NoUGHDFlat/Product.lean`): `N` is `M × F` with `g_M + |df|²`, `F` Euclidean, given by its two projections. State a product this way and not on `M × F` with the product charts: `ModelProd E F` and `E × F` do not mix well, and an open set of a vector space is then a product at once. For `W × F`, `W` open in a vector space, use `euclProdTime_facts`.\n- It gives global hyperbolicity, the Cauchy surface `π⁻¹(S)` for ETT's causal curves and for the piecewise C^n timelike curves. Needed: `M` globally hyperbolic, Hausdorff, second countable; `g_N` of class C², `N` of class C³. Not needed: `M` connected, or bounds on `g_M`. Only a Euclidean fibre is done; the classical statement has any complete Riemannian one, and a converse.\n- Without a metric: `HasBoundedFibres C D π f` for two causalities. The one estimate is local: near each point of the base `‖f y - f x‖ ≤ φ (π y) - φ (π x)` along `x ≤ y`. `exists_cone_bound` gives it from `-g(v, v) ≤ ℓ(v)²` on the future cone.\n- The step that replaces limit curves is `exists_forall_mem_of_sub_lt`: on a compact set of pairs where a time function increases strictly off an open neighbourhood `O` of the diagonal, a small increase puts the pair in `O`. So a relation in a compact set is a chain of at most `n` short ones, `n` uniform; bounds add up and limits pass by an ultrafilter (`le_of_mem_closure`), given that `≤` is locally closed (`isLocallyClosedLE_causality`, by convex neighbourhoods).\n- To pass an example for (4.61) from the plane to `ℝ^{d+1}`: `g(u) + |dw|²`, `F` on the restriction of `du` to the plane, `u` independent of `w`; `formTrace_prod`. The competitors of a UGHD need not be products: the argument uses one point of `S` and continuity (`flatLineData_exists_ne`).\n- Pitfall: `contDiff_lineG.comp (contDiff_id.prodMk contDiff_const)` times out; use `contDiff_spiralG_zero`. Pitfall: `exists_between` or `prodForm` in namespace `Lorentz` hides the root name, or clashes with `Lorentz/HyperbolicSystem`.\n"
+  }
+ ],
+ "graduation": {
+  "notes": "Paths before the move; apply after « edits », in order; then move NoUGHDFlat.lean and NoUGHDFlat/ to Lorentz/. Checked on copies on 2026-12-23: each old occurs once, no « LorentzScaffold » is left in the five files, binder and curation parse, the edited NoUGHD.lean and NoUGHDLine.lean compile. After the two other graduations recheck README, DESIGN, Lorentz.lean, binder and curation: the anchors are lines of the NoUGHD modules or of this row, which those should not touch. The index line is appended, after 0049 and 0050. The row ersconj:ConUni stays unmarked and partial (lean_proved_override kept): it waits on the author, OQ-192. Then ledger_curate, the binder gate, restate. A second audit of the edited text before graduating, by the hub's own habit.",
+  "replacements": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean",
+    "old": "import LorentzScaffold.NoUGHDFlat.Development",
+    "new": "import Lorentz.NoUGHDFlat.Development"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat.Product`",
+    "new": "`Lorentz.NoUGHDFlat.Product`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean",
+    "old": "import LorentzScaffold.NoUGHDFlat.Equation",
+    "new": "import Lorentz.NoUGHDFlat.Equation"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean",
+    "old": "import LorentzScaffold.NoUGHDFlat.Product",
+    "new": "import Lorentz.NoUGHDFlat.Product"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat.Equation`",
+    "new": "`Lorentz.NoUGHDFlat.Equation`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Development.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat.Product`",
+    "new": "`Lorentz.NoUGHDFlat.Product`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Product.lean",
+    "old": "import LorentzScaffold.NoUGHDFlat.Bounded",
+    "new": "import Lorentz.NoUGHDFlat.Bounded"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Product.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat`",
+    "new": "`Lorentz.NoUGHDFlat`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Bounded.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat.Product`",
+    "new": "`Lorentz.NoUGHDFlat.Product`"
+   },
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Equation.lean",
+    "old": "`LorentzScaffold.NoUGHDFlat`",
+    "new": "`Lorentz.NoUGHDFlat`"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/NoUGHD.lean",
+    "old": "is `Lorentz.Quasilinear.ers_conjecture_4_81_line` (`Lorentz.NoUGHDLine`). This module is what is known for every `d ≥ 1`.",
+    "new": "is `Lorentz.Quasilinear.ers_conjecture_4_81_line` (`Lorentz.NoUGHDLine`), and with `S = {x⁰ = 0}` for every `d ≥ 1` `ers_conjecture_4_81_flat` (`Lorentz.NoUGHDFlat`). What this module has and\nthey have not is `F = 0`, and data that come from a solution near the closure of a bounded `S`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/NoUGHD.lean",
+    "old": "For a closed `S` nothing is proved in this module; for `d = 1` see `Lorentz.NoUGHDLine`.",
+    "new": "For a closed `S` nothing is proved in this module; see `Lorentz.NoUGHDLine` for `d = 1` and\n  `Lorentz.NoUGHDFlat` for every `d ≥ 1`."
+   },
+   {
+    "file": "lean-lorentz/Lorentz/NoUGHD.lean",
+    "old": "`ers_conjecture_4_81_line`, for `d = 1`. -/",
+    "new": "`ers_conjecture_4_81_line`, for `d = 1`, and `ers_conjecture_4_81_flat`, for every `d ≥ 1`. -/"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/NoUGHDLine.lean",
+    "old": "* `d = 1` only. For `d > 1` nothing is proved here with a closed `S`.",
+    "new": "* `d = 1` only. For every `d ≥ 1`, with `S` the hyperplane `{x⁰ = 0}`, see `Lorentz.NoUGHDFlat`, the product of this example with a Euclidean space."
+   },
+   {
+    "file": "lean-lorentz/Lorentz.lean",
+    "old": "import Lorentz.NoUGHDLine\n",
+    "new": "import Lorentz.NoUGHDLine\nimport Lorentz.NoUGHDFlat\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.NoUGHDLine`, `.*` |",
+    "new": "| `Lorentz.NoUGHDFlat`, `.*` | ERS 1802.03020, Conjecture 4.81 (unmarked), on `ℝ^{d+1}` for every `d ≥ 1` with smooth data on the hyperplane `S = {x⁰ = 0}` (`ers_conjecture_4_81_flat`): the product of the example of `Lorentz.NoUGHDLine` with `ℝ^{d-1}`; a GHD exists, none is a UGHD, and in every neighbourhood of `S` two GHDs differ; nothing cited. General lemma: the product of a globally hyperbolic Lorentzian manifold with a Euclidean space is globally hyperbolic, with Cauchy surface `S × F` (`TimeOrientation.IsProductWith.globallyHyperbolic`, `.isCauchySurface`, `.isTimelikeCauchyOn`; for two causalities without a metric, `HasBoundedFibres`) |\n| `Lorentz.NoUGHDLine`, `.*` |"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "(`ers_conjecture_4_81_line`). `d = 1` only; nothing cited |",
+    "new": "(`ers_conjecture_4_81_line`). `d = 1`; nothing cited |"
+   },
+   {
+    "file": "lean-lorentz/docs/DESIGN.md",
+    "old": "with `S` a closed straight line in the plane, is the scenario of Conjecture 4.81.",
+    "new": "with `S` a closed straight line in the plane, is the scenario of Conjecture 4.81, and\n`Lorentz/NoUGHDFlat.lean` is its product with `ℝ^{d-1}`. A product of Lorentzian manifolds is stated by its two projections (`TimeOrientation.IsProductWith`), not on `M × F`."
+   },
+   {
+    "file": "lean-lorentz/kb/entries/0046-no-ughd-and-the-hypersurface.md",
+    "old": "this fails for `sinh`, where `(u, du)` does not determine `|cosh ζ|`.",
+    "new": "this fails for `sinh`, where `(u, du)` does not determine `|cosh ζ|`. There take the product with a Euclidean space, which needs no conformal flatness (0051, `Lorentz.NoUGHDFlat`)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "the package, unmarked (Lorentz.Quasilinear.ers_conjecture_4_81_line; T-loc-quasilinear-no-ughd-closed).",
+    "new": "the package, unmarked (Lorentz.Quasilinear.ers_conjecture_4_81_flat; T-loc-quasilinear-no-ughd-flat)."
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "every GHD disagrees with one of them near S. For every d ≥ 1, with an S that winds round",
+    "new": "every GHD disagrees with one of them near S. For every d ≥ 1, with S the hyperplane {x⁰ = 0}: Lorentz.Quasilinear.ers_conjecture_4_81_flat (T-loc-quasilinear-no-ughd-flat), the product of this example with R^{d-1}. For every d ≥ 1, with an S that winds round"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/binder.toml",
+    "old": "by = [\"Lorentz.Quasilinear.ers_conjecture_4_81_line\",",
+    "new": "by = [\"Lorentz.Quasilinear.ers_conjecture_4_81_flat\", \"Lorentz.Quasilinear.ers_conjecture_4_81_line\","
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "decls = [\"Lorentz.Quasilinear.ers_conjecture_4_81_line\", \"Lorentz.Quasilinear.line_family\",",
+    "new": "decls = [\"Lorentz.Quasilinear.ers_conjecture_4_81_flat\", \"Lorentz.Quasilinear.flatLine_family\", \"Lorentz.Quasilinear.flatLine_no_ughd\", \"Lorentz.Quasilinear.ers_conjecture_4_81_line\", \"Lorentz.Quasilinear.line_family\","
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "extra_lean_files = [\"../lean-lorentz/Lorentz/NoUGHDLine.lean\",",
+    "new": "extra_lean_files = [\"../lean-lorentz/Lorentz/NoUGHDFlat.lean\", \"../lean-lorentz/Lorentz/NoUGHDLine.lean\","
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "Unmarked, strict and sorry-free, waiting for the author's ruling (OQ-192): Lorentz.Quasilinear.ers_conjecture_4_81_line (T-loc-quasilinear-no-ughd-closed) proves the sentence of l.1080 by an example in R^{1+1} with",
+    "new": "Unmarked, strict and sorry-free, waiting for the author's ruling (OQ-192): Lorentz.Quasilinear.ers_conjecture_4_81_flat (T-loc-quasilinear-no-ughd-flat) proves the sentence of l.1080 on R^{d+1} for every d ≥ 1, with smooth data on the hyperplane {x^0 = 0}; it is the product with R^{d-1} of Lorentz.Quasilinear.ers_conjecture_4_81_line (T-loc-quasilinear-no-ughd-closed), an example in R^{1+1} with"
+   },
+   {
+    "file": "papers/ers-predictability/certificate/curation.toml",
+    "old": "The paper does not say for which d; for d > 1 and a closed S nothing is in Lean.",
+    "new": "The paper does not say for which d. Not in Lean: an example with F = 0 and a closed S."
+   }
+  ],
+  "append": [
+   {
+    "file": "lean-lorentz/kb/INDEX.md",
+    "line": "| [0051](entries/0051-products-with-a-euclidean-space.md) | pattern | Products with a Euclidean space: global hyperbolicity without limit curves |"
+   }
+  ]
+ },
+ "note_edits": {
+  "notes": "Not applied. With them the note still compiles and fits on one page. The Lean name of the flat theorem should be written there only once it has graduated.",
+  "edits": [
+   {
+    "file": "~/Dropbox/ERS-conjecture-4.81-private/note.tex",
+    "old": "an explicit example in the plane}\\\\[4pt]",
+    "new": "an explicit example}\\\\[4pt]"
+   },
+   {
+    "file": "~/Dropbox/ERS-conjecture-4.81-private/note.tex",
+    "old": "Hence $u_1$ is not a UGHD. $\\hfill\\square$\n",
+    "new": "Hence $u_1$ is not a UGHD. $\\hfill\\square$\n\n\\medskip\\noindent\\textbf{Every dimension.} For $d\\ge1$ take on $\\C\\times\\R^{d-1}\\ni(z,w)$ the metric $g(u)+|dw|^2$, the same $F$, and the same data on the whole hyperplane $S=\\{y=0\\}$. The same $u$, independent of $w$, solves the equation on $U_\\delta\\times\\R^{d-1}$, and the last argument is unchanged for any GHD $u_1$, even dependent on $w$. Global hyperbolicity: a causal curve projects to one of $U_\\delta$, and $|dw|\\le|\\cosh\\zeta|\\,d\\theta$ along it, so $w$ is bounded above a compact diamond; the usual argument for a product with a complete Riemannian factor gives global hyperbolicity, with Cauchy surface $S$.\n"
+   },
+   {
+    "file": "~/Dropbox/ERS-conjecture-4.81-private/note.tex",
+    "old": "(\\texttt{ers\\_conjecture\\_4\\_81\\_line}). Two independent readings recomputed it,",
+    "new": "(\\texttt{ers\\_conjecture\\_4\\_81\\_line}; every $d\\ge1$: \\texttt{ers\\_conjecture\\_4\\_81\\_flat}). Two independent readings recomputed the plane example,"
+   },
+   {
+    "file": "~/Dropbox/ERS-conjecture-4.81-private/note.tex",
+    "old": "(1) One space dimension. A product with $\\R^{d-1}$ should give every $d$, by hand only.",
+    "new": "(1) For $d>1$ the data and the developments do not depend on $w$."
+   },
+   {
+    "file": "~/Dropbox/ERS-conjecture-4.81-private/note.tex",
+    "old": "$du$ is unbounded at the points $\\pm i$, on the edge of every $U_\\delta$;",
+    "new": "$du$ is unbounded near the points $z=\\pm i$, on the edge of every domain;"
+   }
+  ]
+ },
+ "assessment": "With this the restriction to one space dimension falls. Proved, nothing cited: for every d ≥ 1 there are an equation (4.61) on R^{d+1} and smooth data on {x⁰ = 0} with a GHD and no UGHD, and no neighbourhood of S on which the solution is uniquely defined. What a referee could still ask: F = 0 or a natural equation; data of compact support or depending on all variables; stability; the return near other points of S. None is in the printed sentence.",
+ "recommendation_on_the_mark": "None before the author rules on OQ-192. If he takes the literal sentence, this theorem and not the plane one should be the anchor."
+}

@@ -33,7 +33,7 @@ The mechanism, a family of GHDs that bend round and come back to a straight `S`,
 
 ## SCOPE (disclosed)
 
-* `d = 1` only. For `d > 1` nothing is proved here with a closed `S`.
+* `d = 1` only. For every `d ≥ 1`, with `S` the hyperplane `{x⁰ = 0}`, see `Lorentz.NoUGHDFlat`, the product of this example with a Euclidean space.
 * `F ≠ 0`, a quadratic form in `du` with coefficients that depend on `u`. (4.61) allows it; an example with `F = 0` and a closed `S` is not here.
 * The points `±i` are on the frontier of every `lineDom`, and `du` is unbounded near them: the domains bend round a singular point of the solution. The data are smooth and bounded on all of `S`.
 * The family comes back near `(x, 0)` for `x < -sinh (π/2)` only: that is what is proved, and in these domains it does not come back near the points with `-sinh (π/2) < x < 0`.

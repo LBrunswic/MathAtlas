@@ -1,0 +1,121 @@
+{
+ "target": "T-loc-quasilinear-no-ughd-flat",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "verdict_summary": "No error found, after trying to break it. ers_conjecture_4_81_flat is the printed sentence of :1080, for every d >= 1, with S the whole hyperplane {x^0 = 0}. The one gap in the documentation, that the paper asks connected domains, is closed by two short compiled lemmas. Two of the five edits add Lean, so one reader who is not this auditor should look at them; no statement or existing proof changes.",
+ "independence": "The five Lean files and the Probe were read, and a view formed, before AUDIT-1 was opened. Edits 1 to 5 of AUDIT-1 were already applied in the files read.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial until the author rules (OQ-192). If the literal sentence is taken, anchor this theorem."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, exit 0, on the five files; Probe, 12 declarations: propext, Classical.choice, Quot.sound. The edited Equation.lean and NoUGHDFlat.lean compiled as copies, exit 0 (NoUGHDFlat.lean against the present Equation: its edits are in the docstring). No package build."
+ },
+ "checks": {
+  "printed_sentence": "g, F smooth in (u, du), g Lorentzian for all values, F(0,0) = 0 (:812); S connected, embedded, spacelike, smooth data (:814); a GHD exists; no (U, u) is a UGHD (:1053); two GHDs differ in every open N containing S (:1082). d >= 1 is the only hypothesis. The equation is (4.61) in the canonical coordinates: isSolution_iff_coordinates applied to the canonical basis of R^{n+2} and to flatLineU, compiled.",
+  "connected_domains": ":100 and :115 ask a hyperbolic solution, so a GHD, to have a connected domain; :812-814, the definitions of Section 4, do not. In Lean IsGHD allows any open U. Compiled by this auditor (lean_by_auditor): with connected domains asked of the GHD that exists and of every competitor, the conclusion holds, for every d >= 1. By hand, moreover, a GHD on a connected S always has a connected domain: each point is on an inextendible timelike curve, which meets S.",
+  "quantifiers": "(U1, u1) arbitrary: only S inside U1, u1 = 0 on S and continuity at (-sinh s, w). It need not be a product nor independent of w. Any time orientation. The value at the comparison point is > 1 against < 1.",
+  "vacuity": "None: the data are a term, the GHD is explicit, both hypotheses of the general lemma are discharged for lineDom. n = 0 (d = 1) gives the plane example.",
+  "coordinates": "Recomputed: Re(e^{-2iu}(v1 + i v0)(w1 + i w0)) = cos 2u (v1 w1 - v0 w0) + sin 2u (v0 w1 + v1 w0); du(e) = cos u d1u + sin u d0u, du(ie) = cos u d0u - sin u d1u. As dx^0 dx^1 is the symmetric product, the docstring's 2 sin 2u is right.",
+  "product_lemma": "True with the hypotheses given. The bound |b|^2 <= -g_M(a,a) comes from g_N(v,v) <= 0; near a point -g_M(a,a) <= l(a)^2 on the future cone with l >= 0; strong causality of the base keeps short relations in a chart; a chain of n short relations, n uniform by a time function, replaces the limit curve, and the C^2 product metric is used only for the local closedness of the relation. Cauchy: an inextensible curve that missed S x F would stay in a compact set on one side. No completeness of M is needed. isHomeomorph onto M x F is what makes the fibre complete: with an open part of F the lemma would fail, and IsProductWith excludes it.",
+  "graduation_of_AUDIT_1": "All replacements apply once each on the files as they stand; TOML parses. They say what is proved, but for two omissions corrected below: the C^2 hypothesis and F not 0 in the README row, finite dimension and the notion of Cauchy surface in kb 0051.",
+  "note_edits_of_AUDIT_1": "All five are true and need no change. The bound in the note is right: |dw|^2 <= |cosh zeta|^2 (dtheta^2 - ds^2). The Lean name of the flat theorem only after graduation, as AUDIT-1 says. The note was read, not compiled.",
+  "OQ_192": "The master's correction proposed by AUDIT-1 is right in substance. That this is the form of record stays the author's choice."
+ },
+ "referee": [
+  "The equation is made for the purpose: F is not 0, g depends on u only, no Lagrangian or physical origin. An example with F = 0 and a closed S is by hand only, in the plane, and cites local existence.",
+  "The data are not of compact support and do not depend on x^2, ..., x^d; the example in higher dimension is the plane one times a Euclidean space.",
+  "Is it stable, or generic? Nothing is said on perturbations of the data or of the equation.",
+  "du is unbounded near {+i, -i} x R^{d-1}, on the edge of every domain: is a singularity needed? By hand, no: the upper and lower edges of the region can be lowered so that the closures miss these points (T-loc-quasilinear-no-ughd/AUDIT-2, singular_points). Not in Lean.",
+  "The return is shown near x < -sinh(pi/2) only; the paper asks no more.",
+  "Priority: the mechanism is the authors'; the literature was searched only briefly.",
+  "None of these is an objection to the printed sentence."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean",
+   "what": "The connected domains of :100 and :115 are not mentioned.",
+   "fix": "edits 1 to 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean, README, kb 0051",
+   "what": "The regularity asked by the general lemma is left out of its short statements.",
+   "fix": "edit 4; the corrected README row and kb entry"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-flat/REPORT.json",
+   "what": "« the flat hyperplane of :1082 »: the text does not say flat; the figure does.",
+   "fix": "edit 5"
+  }
+ ],
+ "lean_by_auditor": {
+  "notes": "Compiled in /tmp, axioms standard. The two lemmas are in edits 1 and 2; the theorem is a check, not proposed for the library.",
+  "statement": "theorem ers_conjecture_4_81_flat_connected (d : ℕ) (hd : 1 ≤ d) :\n    ∃ (g : ℝ → (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) → EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ)\n      (F : ℝ → (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) → ℝ),\n      ContDiff ℝ ∞ (fun p : ℝ × (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) ↦ g p.1 p.2) ∧ (∀ a p, IsLorentzForm (g a p)) ∧\n      ContDiff ℝ ∞ (fun p : ℝ × (EuclideanSpace ℝ (Fin (d + 1)) →L[ℝ] ℝ) ↦ F p.1 p.2) ∧ F 0 0 = 0 ∧\n      ∃ D : WaveData g (EuclideanSpace ℝ (Fin d)) (EuclideanSpace ℝ (Fin d)), D.surface = {x | x 0 = 0} ∧\n        (∃ U u, D.IsGHD F U u ∧ IsConnected (U : Set (EuclideanSpace ℝ (Fin (d + 1))))) ∧\n          ∀ U u, D.IsGHD F U u → ∃ U' u', D.IsGHD F U' u' ∧ IsConnected (U' : Set (EuclideanSpace ℝ (Fin (d + 1)))) ∧ ∃ x ∈ U ⊓ U', u x ≠ u' x"
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Equation.lean",
+   "old": "theorem mem_flatLineDom {v : V} : v ∈ flatLineDom L h0 h1 ↔ coilP L v ∈ lineDom h0 h1 := Iff.rfl\n",
+   "new": "theorem mem_flatLineDom {v : V} : v ∈ flatLineDom L h0 h1 ↔ coilP L v ∈ lineDom h0 h1 := Iff.rfl\n\n/-- **The domains are connected**, as the paper asks of a hyperbolic solution (`ghd_02_19.tex:100`). -/\ntheorem flatLineDom_isConnected : IsConnected (flatLineDom L h0 h1 : Set V) := by\n  have h : IsConnected ((lineMap '' (lineBand δ : Set (ℝ × ℝ))) ×ˢ (univ : Set X)) :=\n    ((lineBand_isConnected h0).image _ contDiff_lineMap.continuous.continuousOn).prod isConnected_univ\n  have e : (flatLineDom L h0 h1 : Set V) = L.symm '' ((lineMap '' (lineBand δ : Set (ℝ × ℝ))) ×ˢ (univ : Set X)) := by\n    ext v\n    exact ⟨fun hv ↦ ⟨L v, ⟨hv, trivial⟩, L.symm_apply_apply v⟩, by rintro ⟨q, hq, rfl⟩; rw [SetLike.mem_coe, mem_flatLineDom, coilP_symm]; exact hq.1⟩\n  rw [e]\n  exact h.image _ L.symm.continuous.continuousOn\n",
+   "severity": "minor",
+   "what": "The paper's hyperbolic solutions have a connected domain (:100, :115); IsGHD does not ask it. Compiled."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat/Equation.lean",
+   "old": "/-- **The function `u`**, `lineU` of the component in the plane. -/",
+   "new": "/-- The region `lineBand δ` of the plane `(θ, s)` is connected. -/\ntheorem lineBand_isConnected {δ : ℝ} (h0 : 0 < δ) : IsConnected (lineBand δ : Set (ℝ × ℝ)) := by\n  refine ⟨⟨(0, 0), zero_mem_lineBand h0 0⟩, isPreconnected_of_forall ((0, 0) : ℝ × ℝ) fun p hp ↦ ?_⟩\n  refine ⟨(fun s : ℝ ↦ ((0, s) : ℝ × ℝ)) '' univ ∪ (fun t : ℝ ↦ ((t, p.2) : ℝ × ℝ)) '' uIcc 0 p.1, ?_, .inl ⟨0, trivial, rfl⟩,\n    .inr ⟨p.1, right_mem_uIcc, rfl⟩, ?_⟩\n  · rintro _ (⟨s, -, rfl⟩ | ⟨t, ht, rfl⟩)\n    · exact zero_mem_lineBand h0 s\n    · have h := zero_mem_lineBand h0 p.2\n      exact ⟨(lt_min h.1 hp.1).trans_le ht.1, ht.2.trans_lt (max_lt h.2 hp.2)⟩\n  · exact IsPreconnected.union (0, p.2) ⟨p.2, trivial, rfl⟩ ⟨0, left_mem_uIcc, rfl⟩\n      (isPreconnected_univ.image _ (by fun_prop)) (isPreconnected_uIcc.image _ (by fun_prop))\n\n/-- **The function `u`**, `lineU` of the component in the plane. -/",
+   "severity": "minor",
+   "what": "Used by the previous one. Compiled."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean",
+   "old": "| « there does not exist any UGHD » |",
+   "new": "| a hyperbolic solution has a connected domain (`:100`, `:115`) | ⚠ not asked in `IsGHD`; `:812` does not ask it either. It makes no difference: the domains of the family, the only competitors used, are connected (`flatLineDom_isConnected`) |\n| « there does not exist any UGHD » |",
+   "severity": "minor",
+   "what": "The definition of a GHD in Section 2 asks a connected domain. If only connected domains counted, there would still be no UGHD: the competitors are connected."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/NoUGHDFlat.lean",
+   "old": "* The general lemma: the product of a globally hyperbolic Lorentzian manifold with a Euclidean space is globally hyperbolic, with Cauchy surface `S × F`\n",
+   "new": "* The general lemma: the product of a globally hyperbolic Lorentzian manifold with a Euclidean space is globally hyperbolic, with Cauchy surface `S × F`, the product metric being C²\n",
+   "severity": "minor",
+   "what": "The regularity asked in the lemma."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-quasilinear-no-ughd-flat/REPORT.json",
+   "old": "with S the flat hyperplane of :1082 and Figure 16.",
+   "new": "with S a flat hyperplane, as Figure 16 draws it (:1082 does not say that S is flat).",
+   "severity": "minor",
+   "what": "The text of :1082 says only « the initial data hypersurface S »."
+  }
+ ],
+ "graduation": {
+  "notes": "The list of AUDIT-1 stands, with one replacement changed: use this « new » for the README row whose « old » is the same. Apply after the edits above.",
+  "replacements_corrected": [
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "| `Lorentz.NoUGHDLine`, `.*` |",
+    "new": "| `Lorentz.NoUGHDFlat`, `.*` | ERS 1802.03020, Conjecture 4.81 (unmarked), on `ℝ^{d+1}` for every `d ≥ 1` with smooth data on the hyperplane `S = {x⁰ = 0}` (`ers_conjecture_4_81_flat`): the product of the example of `Lorentz.NoUGHDLine` with `ℝ^{d-1}`; a GHD exists, none is a UGHD, and in every neighbourhood of `S` two GHDs differ; nothing cited. `F ≠ 0`. General lemma: the product of a globally hyperbolic Lorentzian manifold with a Euclidean space, the product metric being C², is globally hyperbolic, with Cauchy surface `S × F` (`TimeOrientation.IsProductWith.globallyHyperbolic`, `.isCauchySurface`, `.isTimelikeCauchyOn`; for two causalities without a metric, `HasBoundedFibres`) |\n| `Lorentz.NoUGHDLine`, `.*` |"
+   }
+  ]
+ },
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0051-products-with-a-euclidean-space.md",
+   "content": "---\nid: 0051\ntitle: \"Products with a Euclidean space: global hyperbolicity without limit curves\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `TimeOrientation.IsProductWith τN τM π f` (`Lorentz/NoUGHDFlat/Product.lean`): `N` is `M × F` with `g_M + |df|²`, `F` Euclidean, given by its two projections. State a product this way and not on `M × F` with the product charts: `ModelProd E F` and `E × F` do not mix well, and an open set of a vector space is then a product at once. For `W × F`, `W` open in a vector space, use `euclProdTime_facts`.\n- It gives global hyperbolicity, the Cauchy surface `π⁻¹(S)` for ETT's causal curves and for the piecewise C^n timelike curves. Needed: finite dimensions; `M` globally hyperbolic, Hausdorff, second countable; `g_N` of class C², `N` of class C³; `S` a Cauchy surface for ETT's causal curves. Not needed: `M` connected, or bounds on `g_M`. Only a Euclidean fibre is done; the classical statement has any complete Riemannian one, and a converse.\n- Without a metric: `HasBoundedFibres C D π f` for two causalities. The one estimate is local: near each point of the base `‖f y - f x‖ ≤ φ (π y) - φ (π x)` along `x ≤ y`. `exists_cone_bound` gives it from `-g(v, v) ≤ ℓ(v)²` on the future cone.\n- The step that replaces limit curves is `exists_forall_mem_of_sub_lt`: on a compact set of pairs where a time function increases strictly off an open neighbourhood `O` of the diagonal, a small increase puts the pair in `O`. So a relation in a compact set is a chain of at most `n` short ones, `n` uniform; bounds add up and limits pass by an ultrafilter (`le_of_mem_closure`), given that `≤` is locally closed (`isLocallyClosedLE_causality`, by convex neighbourhoods).\n- To pass an example for (4.61) from the plane to `ℝ^{d+1}`: `g(u) + |dw|²`, `F` on the restriction of `du` to the plane, `u` independent of `w`; `formTrace_prod`. The competitors of a UGHD need not be products: the argument uses one point of `S` and continuity (`flatLineData_exists_ne`).\n- Pitfall: `contDiff_lineG.comp (contDiff_id.prodMk contDiff_const)` times out; use `contDiff_spiralG_zero`. Pitfall: `exists_between` or `prodForm` in namespace `Lorentz` hides the root name, or clashes with `Lorentz/HyperbolicSystem`.\n"
+  }
+ ],
+ "note_edits": {
+  "notes": "None: those of AUDIT-1 stand."
+ }
+}

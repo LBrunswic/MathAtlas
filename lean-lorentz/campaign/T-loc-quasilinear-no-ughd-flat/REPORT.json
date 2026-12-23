@@ -1,0 +1,84 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-quasilinear-no-ughd-flat",
+ "files": [
+  "scaffold/LorentzScaffold/NoUGHDFlat.lean",
+  "scaffold/LorentzScaffold/NoUGHDFlat/Bounded.lean",
+  "scaffold/LorentzScaffold/NoUGHDFlat/Product.lean",
+  "scaffold/LorentzScaffold/NoUGHDFlat/Equation.lean",
+  "scaffold/LorentzScaffold/NoUGHDFlat/Development.lean"
+ ],
+ "probes": ["campaign/T-loc-quasilinear-no-ughd-flat/Probe.lean"],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 12 declarations (Probe.lean): propext, Classical.choice, Quot.sound",
+ "equation": "The natural product one, not a modified equation: g(u) = Re(e^{-2iu} dz^2) + |dw|^2 on C x X, F(u, du) = -8 du(e^{iu}, 0) du(i e^{iu}, 0), solution lineU(z) independent of w, S = {Im z = 0} x X. In coordinates of R^{d+1}: g(u) = cos 2u ((dx^1)^2 - (dx^0)^2) + 2 sin 2u dx^0 dx^1 + sum_{i>=2} (dx^i)^2; F = -8 (cos u d_1u + sin u d_0u)(cos u d_0u - sin u d_1u); u = 0, du = x^1/(1+(x^1)^2) dx^0 on S = {x^0 = 0}.",
+ "labels": [
+  {
+   "label": "ersconj:ConUni",
+   "tex_lines": [1078, 1081],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Quasilinear.ers_conjecture_4_81_flat",
+    "Lorentz.Quasilinear.flatLine_no_ughd",
+    "Lorentz.Quasilinear.flatLine_family",
+    "Lorentz.Quasilinear.flatLine_not_uniquely_defined"
+   ],
+   "hypotheses": [
+    {"paper": "quasilinear wave equations of the form (4.61), g smooth Lorentz metric valued, F smooth, F(0,0) = 0 (:808-812)", "here": "same", "note": "for all (u,du); F is not 0"},
+    {"paper": "on R^{d+1}", "here": "every d >= 1", "note": "EuclideanSpace R (Fin (d+1)); the general statements are on V = C x X, X an inner product space of finite dimension, also 0"},
+    {"paper": "initial data on a connected hypersurface S (:814)", "here": "same, and S is the whole hyperplane {x^0 = 0}, closed", "note": "smooth data on all of S, S spacelike"},
+    {"paper": "there does not exist any UGHD (:1053)", "here": "same", "note": "WaveData.IsUniqueGHD; every open U, every u, every time orientation"},
+    {"paper": "not said: a GHD exists", "here": "added to the conclusion and proved", "note": "flatLineData_isGHD, for every delta in ]0, pi/2["}
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "No restriction on d or on S is left. The row is reported partial and unmarked only because the dispatch says no mark and the choice of the formalization of record is the author's (OQ-192)."
+   ]
+  }
+ ],
+ "statements": [
+  {"item": "the sentence of :1080 on R^{d+1} for every d >= 1 with S = {x^0 = 0}; a GHD exists; in every open N containing S two GHDs differ at a point", "decls": ["Lorentz.Quasilinear.ers_conjecture_4_81_flat"], "status": "closed"},
+  {"item": "the same on R^{n+2} with metric, F and data in coordinates; neither subluminal nor superluminal, for any flat Lorentzian metric", "decls": ["Lorentz.Quasilinear.flatLine_no_ughd"], "status": "closed"},
+  {"item": "the family that comes back: every GHD differs from one member at points above S arbitrarily near (x, w), for every x < -sinh(pi/2) and every w", "decls": ["Lorentz.Quasilinear.flatLine_family", "Lorentz.Quasilinear.flatLineData_exists_ne"], "status": "closed"},
+  {"item": "sharpness (:1082): in every open N containing S two GHDs differ at a point", "decls": ["Lorentz.Quasilinear.flatLine_not_uniquely_defined"], "status": "closed"},
+  {"item": "general lemma: the product of a globally hyperbolic Lorentzian manifold with a finite-dimensional Euclidean space F is globally hyperbolic, with Cauchy surface S x F for the continuous causal curves (ETT) and for the timelike curves piecewise of any class", "decls": ["Lorentz.TimeOrientation.IsProductWith.globallyHyperbolic", "Lorentz.TimeOrientation.IsProductWith.isCauchySurface", "Lorentz.TimeOrientation.IsProductWith.isTimelikeCauchyOn"], "status": "closed"},
+  {"item": "the same for the metric G + |dw|^2 on W x F, W open in a finite-dimensional normed space, G of class C^2", "decls": ["Lorentz.euclProdTime_facts"], "status": "closed"},
+  {"item": "the same for two causalities, no metric: N embedded as a closed subset of M x F, with a local bound of the displacement in F by a function of M", "decls": ["Lorentz.HasBoundedFibres.globallyHyperbolic", "Lorentz.HasBoundedFibres.isCauchySurface"], "status": "closed"}
+ ],
+ "global_hyperbolicity_by_hand": "The product IS globally hyperbolic; the unbounded factor |cosh zeta|^2 does no harm. A causal curve of the product projects to a causal curve of the base, and |dw|^2 <= -g_M(v, v) for the projected velocity v. Near a point of the base -g_M(v, v) <= l(v)^2 on future causal vectors, l linear in a chart, so |w(y) - w(x)| <= l(y) - l(x). A compact diamond of the base is covered by finitely many such neighbourhoods, and a relation in it is a chain of boundedly many short ones (time function); so w is bounded over a compact diamond. Diamonds are closed: a relation is a chain of at most n short ones, n uniform, the intermediate points converge in the compact set, and short relations are closed by the convex neighbourhoods. Cauchy: if an inextensible causal curve did not meet S x F, its projection would stay on one side of a point of an inextensible curve of the base through S, hence in a compact diamond in that direction, so the curve would stay in a compact set and could be extended.",
+ "hypotheses_of_the_general_lemma": "g_M continuous, M of class C^1, Hausdorff, second countable, finite dimension, not connected; g_N of class C^2 on N of class C^3; N given with its two projections (any charts). M globally hyperbolic in ETT's sense, equivalent to O'Neill's on a Hausdorff manifold (TimeOrientation.globallyHyperbolic_iff_oNeill). The statement is classical (complete Riemannian factor); only the Euclidean case is proved. The Cauchy surface of the base is one of ETT's.",
+ "comparison_with_printed_conjecture": "The conjecture (:1080) is existential and names neither d nor S. It is proved here for every d >= 1 with S a flat hyperplane, as Figure 16 draws it (:1082 does not say that S is flat). More than printed: a GHD exists, every neighbourhood of S has two GHDs that differ, and the family is explicit. The mechanism is the authors'.",
+ "not_proved": [
+  "an example with F = 0 and a closed S",
+  "data of compact support, or data that depend on x^2, ..., x^d",
+  "that the family comes back near points (x, w) with x >= -sinh(pi/2)",
+  "the converse of the general lemma, and the product with a complete Riemannian manifold that is not Euclidean",
+  "no literature search in this run"
+ ],
+ "extra_decls": [
+  "Lorentz.exists_cone_bound",
+  "Lorentz.isLocallyClosedLE_causality",
+  "Lorentz.Jplus_Jminus_ne_singleton",
+  "Lorentz.TimeOrientation.IsProductWith.hasBoundedFibres",
+  "Lorentz.HasBoundedFibres.le_of_mem_closure",
+  "Lorentz.HasBoundedFibres.exists_norm_le",
+  "Lorentz.Quasilinear.flatLineG",
+  "Lorentz.Quasilinear.flatLineF",
+  "Lorentz.Quasilinear.formTrace_prod",
+  "Lorentz.Quasilinear.flatLineU_isSolution",
+  "Lorentz.Quasilinear.flatLineTime_isProductWith",
+  "Lorentz.Quasilinear.flatLineTime_facts",
+  "Lorentz.Quasilinear.flatLineData",
+  "Lorentz.Quasilinear.flatLineData_surface"
+ ],
+ "kb_proposals": [
+  "pattern: global hyperbolicity without limit curves. If relations project to a globally hyperbolic base and a displacement in the fibre is bounded locally by a function of the base, use HasBoundedFibres (two causalities, no metric). The step is exists_forall_mem_of_sub_lt: on a compact set of pairs where a time function T increases strictly off an open neighbourhood O of the diagonal, a small increase of T puts the pair in O; then every relation in a compact set is a chain of n short ones, n uniform, and limits pass by an ultrafilter.",
+  "pattern: state a product of Lorentzian manifolds by its two projections (TimeOrientation.IsProductWith), not on M x F with the product charts: ModelProd E F and E x F do not mix well, and an open set of a vector space is then a product at once.",
+  "pitfall: contDiff_lineG.comp (contDiff_id.prodMk contDiff_const) times out in isDefEq; use contDiff_spiralG_zero, a function of one variable.",
+  "pitfall: a theorem named exists_between or prodForm in namespace Lorentz hides or clashes with the root one or that of HyperbolicSystem."
+ ],
+ "notes": "No label is marked. Imports from the strict library only (Lorentz.NoUGHD.Coil, Lorentz.NoUGHDLine, Lorentz.ConvexCausality, Lorentz.CauchyNotions, Lorentz.GloballyHyperbolic). The SCOPE of Lorentz.NoUGHDLine and Lorentz.NoUGHD, which say that nothing is proved for d > 1 with a closed S, should point here after graduation; those files are outside this dispatch."
+}
