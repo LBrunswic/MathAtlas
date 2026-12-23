@@ -1891,3 +1891,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - Sbierski's Theorem 2.6, second half (local uniqueness for the vacuum equations), looks provable by the energy method of Lorentz.WaveUniqueness; Theorems 2.7, 3.4, 3.6, 3.13 would then cite nothing: four targets, the first started.
 - no row of the three papers waits on the Geroch engine any more.
 - wave of 5 started: T-loc-quasilinear-no-ughd, T-loc-born-infeld-solution, T-lor-hyperbolic-system-uniqueness, T-abs-gluing-pre-static (exclusive), T-tool-ledger-decl-files. lean-gx is /atlas-team's.
+
+## 2026-12-23 · correction on ERS Conjecture 4.81
+- The planning entry above says that the conjecture looks true « through the mechanism the authors describe ». The audit of T-loc-quasilinear-no-ughd corrects it: what is proved in Lean is the printed sentence, with an S that winds round and is not closed. The authors say themselves that such an S breaks uniqueness, even for the linear wave equation (:930); their Figure 16 has a straight S. The conjecture is not to be called settled.
+- a proof by hand for S = {y = 0} was found by the audit; it is now a target, T-loc-quasilinear-no-ughd-closed.
+- T-loc-born-infeld-solution: ERS Theorems 3.22, 3.35, Lemmas 3.23, 3.25, 3.27, 3.32, marked. ers-predictability: 16 of 32 closed.
+- T-tool-ledger-decl-files: ledger.py finds the file that defines a declaration.
