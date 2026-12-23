@@ -1,0 +1,429 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-thierry-literal-sphere",
+ "files": [
+  "scaffold/GXScaffold/BBS/ThierryLiteralSphere.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/ThierryLiteralSphere.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ThierryLiteralSphere.lean": "acae54657ff8aecf605095f7d413f26bfbd4e43ad49df6756ac8b0b1dcb8a711"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on literal_reading_fails, exists_isLiteralSphere_angle, exists_isLiteralSphere_one, isEllipticOfAngle_dsReg, exists_iso_model)",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true: no message",
+  "lake_build": "lake build GXScaffold.BBS.ThierryLiteralSphere: success, 9012 jobs; no lake build of lean-gx was running",
+  "graduated_copy": "/tmp/tls/grad/ThierryLiteralSphere.lean, renamed by the rules of /tmp/atlas02f/grad31.py (the script was not run): compiles with -DwarningAsError=true",
+  "docstring": "« ## SCOPE » at character 5481, end of the module docstring at 7038; no bold label; no public name starting with not_, none containing Cex"
+ },
+ "outcome": "The whole target, (A) to (F), is closed in this dispatch. The sketch hand_instance of T-bbs-thierry-tachyon/AUDIT-1.json and N67 § 6 are right. Nothing is left for a second dispatch.",
+ "hand_and_numerical_check": {
+  "numerical": "zeta = 1, lambda = -1 (Python, /tmp/tls/num.py): half trace of B P^-1 = 0.606531 = e^(-1/2); the lift x -> G(x) - x takes values in [0.128, 0.558], so there is no fixed point and G x < x + 1; angle from the rotation number (10^5 iterates) 1.83821, against 2 arccos(e^(-1/2)) = 1.838213; window ]-coth(1/4), -tanh(1/4)[ = ]-4.0830, -0.2449[.",
+  "surface": "S-bar-2 at zeta = 1, lambda = -1: one hyperbolic annulus of each sign, two de Sitter annuli T1, T2, four circles of photons with one light-like point of degree 2 on each; IsPositive, not IsPositiveGlue (strict library).",
+  "surgery": "Kept: the open set S-bar-2 minus closure of the future hyperbolic part, that is H- , the two past circles with their light-like points, T1 and T2. Added: two copies of the suspension of cone angle theta minus closure of its past hyperbolic region. Glued along T_i = T'. The two light-like points of the future circles are removed.",
+  "closed_causal_curves": "A closed causal curve reads in dS² everywhere, so by connectedness it stays in one of the two de Sitter regions, which is a region of S-bar-2; S-bar-2 is causal for lambda < -tanh(zeta/4).",
+  "signs": "The two light-like points left have the sign of lambda < 0 (IsPositive, not IsPositiveGlue); the two cone points have angle theta < 2 pi, positive in both conventions."
+ },
+ "choice_of_the_gluing": "One gluing (exists_glue, on GX.SingularChartStructure.glue) of the open set Y of S-bar-2 with N x Bool, N the open disc of the model, rather than two successive gluings or a family gluing: the Hausdorff clause is checked once. The three embeddings J, K true, K false are open partial homeomorphisms of the whole surfaces with sources Y and N, so that every later statement is about S-bar-2 and the suspension and not about subtypes.",
+ "parts": [
+  {
+   "part": "(A) holonomy and angle",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.holonomy_conj",
+    "GXScaffold.LiteralSphere.hasSideHolonomy_dsReg",
+    "GXScaffold.LiteralSphere.isRotLift_holG",
+    "GXScaffold.LiteralSphere.coneθ_mem",
+    "GXScaffold.LiteralSphere.exists_coneθ_eq",
+    "GXScaffold.LiteralSphere.isEllipticOfAngle_dsReg",
+    "GXScaffold.LiteralSphere.window_one"
+   ]
+  },
+  {
+   "part": "(B) isomorphism of closures with the suspension",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.exists_model",
+    "GXScaffold.LiteralSphere.exists_iso_model"
+   ]
+  },
+  {
+   "part": "(C) glued space, Hausdorff, compact, connected",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.twoCopies",
+    "GXScaffold.LiteralSphere.exists_glue",
+    "GXScaffold.LiteralSphere.exists_capped",
+    "GXScaffold.LiteralSphere.CapData.exists_capped",
+    "GXScaffold.LiteralSphere.Capped.compactSpace",
+    "GXScaffold.LiteralSphere.Capped.connectedSpace"
+   ]
+  },
+  {
+   "part": "(D) regions, signs, causality",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.Capped.regions",
+    "GXScaffold.LiteralSphere.Capped.isSingularHSSurface",
+    "GXScaffold.LiteralSphere.Capped.isCausal",
+    "GXScaffold.LiteralSphere.Capped.isPositive"
+   ]
+  },
+  {
+   "part": "(E) sphere",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.sphere_of_three",
+    "GXScaffold.LiteralSphere.exists_radius_past",
+    "GXScaffold.LiteralSphere.Capped.exists_attach",
+    "GXScaffold.LiteralSphere.Capped.sphere",
+    "GXScaffold.LiteralSphere.continuous_annMap",
+    "GXScaffold.LiteralSphere.exists_annulus"
+   ],
+   "note": "GX.RegionShapesTachyon.sphere_of_two_near is not used: it needs the complement of the two cone points to be Circle x R. The route is one continuous map from the suspension of a circle onto the surface."
+  },
+  {
+   "part": "(F) failure of the theorem",
+   "status": "proved",
+   "decls": [
+    "GXScaffold.LiteralSphere.IsLiteralSphere",
+    "GXScaffold.LiteralSphere.exists_isLiteralSphere",
+    "GXScaffold.LiteralSphere.exists_isLiteralSphere_angle",
+    "GXScaffold.LiteralSphere.exists_isLiteralSphere_one",
+    "GXScaffold.LiteralSphere.IsLiteralSphere.two_future",
+    "GXScaffold.LiteralSphere.IsLiteralSphere.no_btz",
+    "GXScaffold.LiteralSphere.IsLiteralSphere.no_situation",
+    "GXScaffold.LiteralSphere.literal_reading_fails"
+   ]
+  }
+ ],
+ "declarations": [
+  "GXScaffold.LiteralSphere.act",
+  "GXScaffold.LiteralSphere.act_mul",
+  "GXScaffold.LiteralSphere.act_one",
+  "GXScaffold.LiteralSphere.act_inv_act",
+  "GXScaffold.LiteralSphere.act_act_inv",
+  "GXScaffold.LiteralSphere.continuous_act",
+  "GXScaffold.LiteralSphere.act_mem_strip",
+  "GXScaffold.LiteralSphere.labelPt_act",
+  "GXScaffold.LiteralSphere.ReadsOn",
+  "GXScaffold.LiteralSphere.eq_of_eventually_labelPt",
+  "GXScaffold.LiteralSphere.exists_delta_of_labelPt_eq",
+  "GXScaffold.LiteralSphere.lor_delta_zpow",
+  "GXScaffold.LiteralSphere.eq_one_of_local",
+  "GXScaffold.LiteralSphere.eqOn_of_reads",
+  "GXScaffold.LiteralSphere.exists_match",
+  "GXScaffold.LiteralSphere.ReadsOn.act",
+  "GXScaffold.LiteralSphere.ReadsOn.mono",
+  "GXScaffold.LiteralSphere.bG",
+  "GXScaffold.LiteralSphere.pG",
+  "GXScaffold.LiteralSphere.holG",
+  "GXScaffold.LiteralSphere.bG_apply",
+  "GXScaffold.LiteralSphere.pG_apply",
+  "GXScaffold.LiteralSphere.lor_bG",
+  "GXScaffold.LiteralSphere.lor_pG",
+  "GXScaffold.LiteralSphere.pG_zero",
+  "GXScaffold.LiteralSphere.pG_inv_zero",
+  "GXScaffold.LiteralSphere.holG_zero",
+  "GXScaffold.LiteralSphere.bL_zero_mem",
+  "GXScaffold.LiteralSphere.win_spec",
+  "GXScaffold.LiteralSphere.angF_zero",
+  "GXScaffold.LiteralSphere.angF_bL_zero",
+  "GXScaffold.LiteralSphere.dom",
+  "GXScaffold.LiteralSphere.isOpen_dom",
+  "GXScaffold.LiteralSphere.dom_subset",
+  "GXScaffold.LiteralSphere.isPreconnected_dom",
+  "GXScaffold.LiteralSphere.dom_win",
+  "GXScaffold.LiteralSphere.dom_inBand",
+  "GXScaffold.LiteralSphere.alpha",
+  "GXScaffold.LiteralSphere.beta",
+  "GXScaffold.LiteralSphere.alpha_eq",
+  "GXScaffold.LiteralSphere.beta_eq",
+  "GXScaffold.LiteralSphere.isOpen_inBand",
+  "GXScaffold.LiteralSphere.continuous_bandPt",
+  "GXScaffold.LiteralSphere.continuousOn_alpha",
+  "GXScaffold.LiteralSphere.reads_alpha",
+  "GXScaffold.LiteralSphere.leafDom",
+  "GXScaffold.LiteralSphere.isOpen_leafDom",
+  "GXScaffold.LiteralSphere.leafPt",
+  "GXScaffold.LiteralSphere.continuous_leafPt",
+  "GXScaffold.LiteralSphere.beta_eq'",
+  "GXScaffold.LiteralSphere.continuousOn_beta",
+  "GXScaffold.LiteralSphere.reads_beta",
+  "GXScaffold.LiteralSphere.beta_eq_alpha",
+  "GXScaffold.LiteralSphere.beta_eq_alpha_holG",
+  "GXScaffold.LiteralSphere.alpha_injOn",
+  "GXScaffold.LiteralSphere.base_mem",
+  "GXScaffold.LiteralSphere.holonomy_conj",
+  "GXScaffold.LiteralSphere.halfTrace",
+  "GXScaffold.LiteralSphere.coneθ",
+  "GXScaffold.LiteralSphere.halfTrace_mem",
+  "GXScaffold.LiteralSphere.coneθ_mem",
+  "GXScaffold.LiteralSphere.isRotLift_holG",
+  "GXScaffold.LiteralSphere.exists_coneθ_eq",
+  "GXScaffold.LiteralSphere.window_one",
+  "GXScaffold.LiteralSphere.hyps_of_adjacent",
+  "GXScaffold.LiteralSphere.hasSideHolonomy_of_iso",
+  "GXScaffold.LiteralSphere.dsReg",
+  "GXScaffold.LiteralSphere.circOf",
+  "GXScaffold.LiteralSphere.dsReg_disjoint_sing",
+  "GXScaffold.LiteralSphere.hyps_dsReg",
+  "GXScaffold.LiteralSphere.copy",
+  "GXScaffold.LiteralSphere.exists_copyIso",
+  "GXScaffold.LiteralSphere.hasSideHolonomy_dsReg",
+  "GXScaffold.LiteralSphere.isEllipticOfAngle_dsReg",
+  "GXScaffold.LiteralSphere.isIso_of_local",
+  "GXScaffold.LiteralSphere.isOpenEmbedding_copy",
+  "GXScaffold.LiteralSphere.twoCopies",
+  "GXScaffold.LiteralSphere.copyHom",
+  "GXScaffold.LiteralSphere.isIso_copyHom",
+  "GXScaffold.LiteralSphere.exists_glue",
+  "GXScaffold.LiteralSphere.IsCapped",
+  "GXScaffold.LiteralSphere.exists_capped",
+  "GXScaffold.LiteralSphere.RingPicture",
+  "GXScaffold.LiteralSphere.RingPicture.T_sub",
+  "GXScaffold.LiteralSphere.RingPicture.Cm_sub",
+  "GXScaffold.LiteralSphere.RingPicture.Cp_sub",
+  "GXScaffold.LiteralSphere.RingPicture.photon_notMem_T",
+  "GXScaffold.LiteralSphere.RingPicture.photon_notMem_Hm",
+  "GXScaffold.LiteralSphere.RingPicture.photon_notMem_Hp",
+  "GXScaffold.LiteralSphere.RingPicture.isOpen_Hm",
+  "GXScaffold.LiteralSphere.RingPicture.isOpen_Hp",
+  "GXScaffold.LiteralSphere.RingPicture.disj_Hm_Hp",
+  "GXScaffold.LiteralSphere.RingPicture.disj_Hm_T",
+  "GXScaffold.LiteralSphere.RingPicture.disj_Hp_T",
+  "GXScaffold.LiteralSphere.RingPicture.disj_cl",
+  "GXScaffold.LiteralSphere.RingPicture.disj_clHp_T",
+  "GXScaffold.LiteralSphere.RingPicture.disj_clHm_T",
+  "GXScaffold.LiteralSphere.RingPicture.Cm_sub_cl",
+  "GXScaffold.LiteralSphere.RingPicture.Cp_sub_cl",
+  "GXScaffold.LiteralSphere.RingPicture.cases",
+  "GXScaffold.LiteralSphere.CapData",
+  "GXScaffold.LiteralSphere.keep",
+  "GXScaffold.LiteralSphere.CapData.exists_capped",
+  "GXScaffold.LiteralSphere.Capped",
+  "GXScaffold.LiteralSphere.Capped.T_keep",
+  "GXScaffold.LiteralSphere.Capped.Hm_keep",
+  "GXScaffold.LiteralSphere.Capped.T'_keep",
+  "GXScaffold.LiteralSphere.Capped.Hp'_keep",
+  "GXScaffold.LiteralSphere.Capped.J_eq_K",
+  "GXScaffold.LiteralSphere.Capped.image_T",
+  "GXScaffold.LiteralSphere.Capped.cases",
+  "GXScaffold.LiteralSphere.Capped.contJ",
+  "GXScaffold.LiteralSphere.Capped.contK",
+  "GXScaffold.LiteralSphere.Capped.compactSpace",
+  "GXScaffold.LiteralSphere.Capped.J_mem_closure",
+  "GXScaffold.LiteralSphere.Capped.K_mem_closure",
+  "GXScaffold.LiteralSphere.Capped.connectedSpace",
+  "GXScaffold.LiteralSphere.components_two",
+  "GXScaffold.LiteralSphere.components_one",
+  "GXScaffold.LiteralSphere.hypPart_iff_of_isIso",
+  "GXScaffold.LiteralSphere.dsPart_iff_of_isIso",
+  "GXScaffold.LiteralSphere.Capped.J_src",
+  "GXScaffold.LiteralSphere.Capped.K_src",
+  "GXScaffold.LiteralSphere.Capped.cover",
+  "GXScaffold.LiteralSphere.Capped.hypPart_false",
+  "GXScaffold.LiteralSphere.Capped.hypPart_true",
+  "GXScaffold.LiteralSphere.Capped.dsPart",
+  "GXScaffold.LiteralSphere.Capped.isOpen_JT",
+  "GXScaffold.LiteralSphere.Capped.isOpen_KHp",
+  "GXScaffold.LiteralSphere.Capped.disj_JT",
+  "GXScaffold.LiteralSphere.Capped.disj_KHp",
+  "GXScaffold.LiteralSphere.Capped.regions",
+  "GXScaffold.LiteralSphere.Capped.sing_cases",
+  "GXScaffold.LiteralSphere.Capped.isSingularHSSurface",
+  "GXScaffold.LiteralSphere.Capped.isCausal",
+  "GXScaffold.LiteralSphere.Capped.isPositive",
+  "GXScaffold.LiteralSphere.Capped.isPositiveGlueAt",
+  "GXScaffold.LiteralSphere.subset_of_regions",
+  "GXScaffold.LiteralSphere.ring_of",
+  "GXScaffold.LiteralSphere.ring_of_picture",
+  "GXScaffold.LiteralSphere.ring_double",
+  "GXScaffold.LiteralSphere.exists_model",
+  "GXScaffold.LiteralSphere.exists_iso_model",
+  "GXScaffold.LiteralSphere.capData",
+  "GXScaffold.LiteralSphere.sphere_of_polar",
+  "GXScaffold.LiteralSphere.endv",
+  "GXScaffold.LiteralSphere.endv_mem",
+  "GXScaffold.LiteralSphere.sphere_of_three",
+  "GXScaffold.LiteralSphere.exists_radius_past",
+  "GXScaffold.LiteralSphere.Capped.exists_attach",
+  "GXScaffold.LiteralSphere.Capped.sphere",
+  "GXScaffold.LiteralSphere.cut",
+  "GXScaffold.LiteralSphere.continuous_cut",
+  "GXScaffold.LiteralSphere.cut_mem",
+  "GXScaffold.LiteralSphere.cut_of_mem",
+  "GXScaffold.LiteralSphere.cut_sq",
+  "GXScaffold.LiteralSphere.one_sub_tanh_sq",
+  "GXScaffold.LiteralSphere.hmVec",
+  "GXScaffold.LiteralSphere.hmVec_sq",
+  "GXScaffold.LiteralSphere.norm_hmVec",
+  "GXScaffold.LiteralSphere.hmPt",
+  "GXScaffold.LiteralSphere.coe_hmPt",
+  "GXScaffold.LiteralSphere.continuous_hmPt",
+  "GXScaffold.LiteralSphere.minkQ_hmPt",
+  "GXScaffold.LiteralSphere.hsTorusP_hmPt",
+  "GXScaffold.LiteralSphere.hmPt_mem",
+  "GXScaffold.LiteralSphere.hsTorusF_hmPt",
+  "GXScaffold.LiteralSphere.eq_of_coe_smul",
+  "GXScaffold.LiteralSphere.smul_mink3",
+  "GXScaffold.LiteralSphere.boost_hmPt",
+  "GXScaffold.LiteralSphere.rotPi_hmPt",
+  "GXScaffold.LiteralSphere.exists_hmPt",
+  "GXScaffold.LiteralSphere.hmPt_mem_hyp",
+  "GXScaffold.LiteralSphere.mT",
+  "GXScaffold.LiteralSphere.continuous_mT",
+  "GXScaffold.LiteralSphere.mT_add",
+  "GXScaffold.LiteralSphere.mT_eq",
+  "GXScaffold.LiteralSphere.swap_mT",
+  "GXScaffold.LiteralSphere.hmPt_zero",
+  "GXScaffold.LiteralSphere.mT_mem_K",
+  "GXScaffold.LiteralSphere.of_mT_mem_K",
+  "GXScaffold.LiteralSphere.of_mT_mem_Kτ",
+  "GXScaffold.LiteralSphere.mT_mem_Kτ",
+  "GXScaffold.LiteralSphere.torMap",
+  "GXScaffold.LiteralSphere.isOpenEmbedding_torMap",
+  "GXScaffold.LiteralSphere.torMap_notMem_sing",
+  "GXScaffold.LiteralSphere.mT_cut",
+  "GXScaffold.LiteralSphere.mT_mem_M₀_of_Ioo",
+  "GXScaffold.LiteralSphere.torMap_mem_hypPart",
+  "GXScaffold.LiteralSphere.exists_torMap_of_hypPart",
+  "GXScaffold.LiteralSphere.photonPt_eq_hmPt",
+  "GXScaffold.LiteralSphere.arcM_eq",
+  "GXScaffold.LiteralSphere.mem_circ_true",
+  "GXScaffold.LiteralSphere.Tbar_torMap",
+  "GXScaffold.LiteralSphere.mem_circ_false",
+  "GXScaffold.LiteralSphere.annMap",
+  "GXScaffold.LiteralSphere.annMap_of_mem",
+  "GXScaffold.LiteralSphere.annMap_of_K",
+  "GXScaffold.LiteralSphere.annMap_of_Kτ",
+  "GXScaffold.LiteralSphere.mT_cases",
+  "GXScaffold.LiteralSphere.x₁_mem_sing",
+  "GXScaffold.LiteralSphere.x₂_mem_sing",
+  "GXScaffold.LiteralSphere.exists_shift",
+  "GXScaffold.LiteralSphere.annMap_mem_circ_true",
+  "GXScaffold.LiteralSphere.annMap_mem_circ_false",
+  "GXScaffold.LiteralSphere.annMap_cut",
+  "GXScaffold.LiteralSphere.annMap_mem_closure",
+  "GXScaffold.LiteralSphere.annMap_surj",
+  "GXScaffold.LiteralSphere.annMap_eq_iff",
+  "GXScaffold.LiteralSphere.continuous_annMap",
+  "GXScaffold.LiteralSphere.exists_annulus",
+  "GXScaffold.LiteralSphere.IsLiteralSphere",
+  "GXScaffold.LiteralSphere.annulus_image",
+  "GXScaffold.LiteralSphere.exists_isLiteralSphere_of_assembled",
+  "GXScaffold.LiteralSphere.exists_isLiteralSphere",
+  "GXScaffold.LiteralSphere.exists_isLiteralSphere_angle",
+  "GXScaffold.LiteralSphere.exists_isLiteralSphere_one",
+  "GXScaffold.LiteralSphere.IsLiteralSphere.two_future",
+  "GXScaffold.LiteralSphere.IsLiteralSphere.no_btz",
+  "GXScaffold.LiteralSphere.IsLiteralSphere.no_situation",
+  "GXScaffold.LiteralSphere.literal_reading_fails"
+ ],
+ "hypotheses": [
+  {
+   "decl": "exists_isLiteralSphere",
+   "hypotheses": "0 < zeta, -(tanh (zeta/4))^-1 < lambda < -tanh (zeta/4)",
+   "instance": "zeta = 1, lambda = -1 (window_one, exists_isLiteralSphere_one)"
+  },
+  {
+   "decl": "the statements on Assembled D hζ l Ψ",
+   "hypotheses": "the clauses of GX.PosposBothAssembly.Assembled and the window",
+   "instance": "GX.PosposBothAssembly.pospos_both_assembly gives D, Ψ for every zeta > 0 and lambda ≠ 0; used in exists_isLiteralSphere"
+  },
+  {
+   "decl": "CapData, Capped, IsCapped, RingPicture, sphere_of_three, exists_glue",
+   "hypotheses": "structures of data",
+   "instance": "all met together in exists_isLiteralSphere_of_assembled"
+  },
+  {
+   "decl": "IsLiteralSphere",
+   "hypotheses": "-",
+   "instance": "exists_isLiteralSphere_one"
+  }
+ ],
+ "labels": [
+  {
+   "label": "bbsthm:thierry",
+   "tex_lines": [
+    2175,
+    2195
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [],
+   "hypotheses": [
+    {
+     "paper": "positive (l.2176)",
+     "here": "reading",
+     "note": "IsPositive, the literal reading of l.896-921; the row and its record (IsPositiveGlue) are not touched"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "In the literal reading of l.906-915 and l.919-921 (GX.SingularHSStructure.IsPositive), the first sentence of the theorem (l.2176-2177, « at most one future hyperbolic component ») and the list of l.2179-2195 fail on a causal sphere: one past hyperbolic annulus, two de Sitter annuli, two future hyperbolic discs with one cone point of angle theta each, for every theta in ]0, 2 pi[. This sphere is not positive in the convention of record (IsPositiveGlue), so it says nothing against GX.Thierry.thierry_printed, the theorem in that convention. The orientation (l.949) is argued, not formalized. Which of the two readings the text means is OQ-179 and is not decided."
+   ],
+   "questions": [
+    "OQ-179, unchanged. The reading taken here is the literal one, because the dispatch asks for it."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GXScaffold.LiteralSphere.eqOn_of_reads",
+  "GXScaffold.LiteralSphere.exists_match",
+  "GXScaffold.LiteralSphere.eq_one_of_local",
+  "GXScaffold.LiteralSphere.isIso_of_local",
+  "GXScaffold.LiteralSphere.twoCopies",
+  "GXScaffold.LiteralSphere.exists_glue",
+  "GXScaffold.LiteralSphere.hyps_of_adjacent",
+  "GXScaffold.LiteralSphere.ring_of",
+  "GXScaffold.LiteralSphere.sphere_of_polar",
+  "GXScaffold.LiteralSphere.sphere_of_three",
+  "GXScaffold.LiteralSphere.exists_radius_past",
+  "GXScaffold.LiteralSphere.exists_annulus"
+ ],
+ "left_for_next_dispatch": [],
+ "questions": [],
+ "kb_proposals": [
+  {
+   "title": "To compute the holonomy of a de Sitter annulus from an explicit model, compare two maps of the strip that read pt: LiteralSphere.holonomy_conj",
+   "body": "GX/BBS/ThierryLiteralSphere.lean. GX.AnnulusNormalForm.exists_form gives an abstract map Ψ from the strip onto T that reads the points labelPt and has the powers of f as fibres. To identify f, write explicit maps on parts of the strip that read labelPt too (alpha on a band, beta on a neighbourhood of a cut), match them with Ψ at one point (exists_match: they agree near it up to one g in G̃) and propagate along a connected open set (eqOn_of_reads). The gluing rule of the model then gives an element of the group of the fibres, and injectivity on a fundamental domain says that it is a generator. No leaf and no point of the circles is looked at, so light-like points on the circles cost nothing. Use b = true: the label of GX.PosposGlue.lab (iota 1) is the second label y of labelPt true."
+  },
+  {
+   "title": "To glue several copies of a surface at once, glue with N × Bool: LiteralSphere.twoCopies, exists_capped",
+   "body": "twoCopies A is the structure on N × Bool. exists_glue takes an HS-isomorphism Φ between open sets of two whole surfaces and a separation condition on the points off Φ.source and off Φ.target; OpenPartialHomeomorph.disjointUnion joins the maps of the copies, and isIso_of_local shows that the union is an HS-isomorphism. exists_capped returns open partial homeomorphisms J : M → X and K i : N → X with the kept open sets as sources, so regions, links and signs are carried by GX.ConeRecut.regPiece_iff_of_isIso, isApexLink_iff_of_isIso, singPiece_iff_of_isIso, without subtypes."
+  },
+  {
+   "title": "To prove that a glued surface is a sphere, give one map from the suspension of a circle: LiteralSphere.sphere_of_three",
+   "body": "An annulus e : S × ℝ → X and two discs a i : S' × ℝ → X (parameters read on [0, 1]), attached along the ends of e, with X Hausdorff; the discs may be parametrised by another circle, the reparametrisation of the boundary is found by the proof. No homeomorphism of pieces has to be chosen compatible on the circles, and no classification of surfaces is used. GX.RegionShapesTachyon.sphere_of_two_near needs the complement of two points to be known to be Circle × ℝ first."
+  },
+  {
+   "title": "To extend an embedding of a punctured surface continuously to the puncture, use le_nhds_of_unique_clusterPt in the compact target: LiteralSphere.continuous_annMap",
+   "body": "If the punctured piece embeds as an open set of a compact Hausdorff X, a cluster value at the puncture is not a point of the image, so it is one of the added points; one pair of disjoint open sets says which one. For S̄₂ the open sets are those of GX.PosposBothComplete.exists_sepOpen, and closure ℍ²₋(S̄₂) is a closed annulus (exists_annulus), the light-like points included."
+  }
+ ],
+ "strict_docstrings": [
+  {
+   "file": "GX/BBS/HSThierry.lean",
+   "where": "SCOPE (c), line 106",
+   "old": "* **(c) Literal reading.** `isPositive_not_enough` is not a counterexample to the printed theorem in the reading `IsPositive`: nothing is proved here on the homeomorphism type of `S̄₂`. In that reading the theorem is neither proved nor refuted here.",
+   "new": "* **(c) Literal reading.** `isPositive_not_enough` is not a counterexample to the printed theorem in the reading `IsPositive`: nothing is proved here on the homeomorphism type of `S̄₂`. In that reading the theorem fails on a sphere with two future hyperbolic regions, `GX.LiteralSphere.literal_reading_fails` (`GX.BBS.ThierryLiteralSphere`), orientation (l.949) being argued; which reading is meant is OQ-179."
+  },
+  {
+   "file": "GX/BBS/HSThierry.lean",
+   "where": "docstring of isPositive_not_enough, line 947",
+   "old": "Nothing is claimed of the homeomorphism type of `S̄₂`, so nothing on the printed statement, which is for a sphere; which reading is meant is OQ-179. -/",
+   "new": "Nothing is claimed of the homeomorphism type of `S̄₂`, so nothing on the printed statement, which is for a sphere (for a sphere: `GX.LiteralSphere.literal_reading_fails`); which reading is meant is OQ-179. -/"
+  },
+  {
+   "file": "GX/BBS/HSAnnulusIso.lean",
+   "where": "SCOPE (d), line 64",
+   "old": "No instance has a light-like point on a circle: `GX.AnnulusNormalForm.instance_lightlike` has one region with such points, and no second one is compared to it.",
+   "new": "No instance of this file has a light-like point on a circle; `GX.LiteralSphere.exists_iso_model` (`GX.BBS.ThierryLiteralSphere`) compares a region with one light-like point on each circle to a suspension without any."
+  }
+ ],
+ "notes": "The three replacements are to be made only with the graduation of the file. The strict file is heavy but quick: about 20 s to build. In the scaffold the name `glue` must stay written SingularChartStructure.glue: alone it is ambiguous after the renaming. The file SurgeryKey.lean of the other closer was neither read nor imported."
+}

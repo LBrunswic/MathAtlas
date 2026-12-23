@@ -368,6 +368,8 @@ import GX.BBS.HSAnnulusNormalForm
 import GX.BBS.InextensibleCurves
 import GX.BBS.BigBangFuture
 import GX.BBS.HSAnnulusIso
+import GX.BBS.SurgeryKey
+import GX.BBS.ThierryLiteralSphere
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle
