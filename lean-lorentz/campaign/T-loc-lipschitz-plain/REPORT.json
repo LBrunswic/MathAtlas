@@ -1,0 +1,131 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-lipschitz-plain",
+ "files": [
+  "Lorentz/LipschitzPushUp.lean",
+  "Lorentz/LipschitzPushUp/Model.lean",
+  "../lean-causal/Causal/NestedPushUp.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (print axioms on the main declarations); the three files elaborate with warningAsError",
+ "provides": {
+  "locally_push_up": "Lorentz.TimeOrientation.causality_locallyPushUp",
+  "push_up": "Lorentz.TimeOrientation.causality_pushUp",
+  "causally_plain": "Lorentz.TimeOrientation.causality_causallyPlain",
+  "causally_open": "Lorentz.TimeOrientation.causality_causallyOpen"
+ },
+ "labels": [],
+ "items": [
+  {
+   "item": "The four ladder properties of tau.causality for g.IsLocallyLipschitz, C2 manifold, E finite-dimensional",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.causality_locallyPushUp",
+    "Lorentz.TimeOrientation.causality_pushUp",
+    "Lorentz.TimeOrientation.causality_causallyPlain",
+    "Lorentz.TimeOrientation.causality_causallyOpen"
+   ],
+   "note": "lean-causal's own definitions; no separation, countability or connectedness assumed"
+  },
+  {
+   "item": "Corollary for IsCkMetric n, n >= 1",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsCkMetric.causality_pushUp"
+   ]
+  },
+  {
+   "item": "Step 1: a Causal.LipschitzMetric near every point, same form and cones",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsLipschitzModel",
+    "Lorentz.TimeOrientation.exists_isLipschitzModel",
+    "Lorentz.IsLorentzForm.isLorentzian",
+    "Lorentz.exists_map_into_ball"
+   ],
+   "note": "Two departures from the planned route. The map into the ball is x -> p + phi(x)(x - p), phi a smooth bump, instead of the nearest-point retraction. The model's time orientation is the constant vector A(e_* tau(x0)), timelike in the cone of tau near x0, instead of an extension of the field. The extended form takes only values the coefficients take in the ball, so its signature is Lorentzian everywhere."
+  },
+  {
+   "item": "Step 2: C1 arcs against the model's paths",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.IsLipschitzModel.causalStep",
+    "Lorentz.TimeOrientation.IsLipschitzModel.timeStep",
+    "Lorentz.TimeOrientation.IsLipschitzModel.timelikeStep",
+    "Lorentz.TimeOrientation.IsLipschitzModel.le_model",
+    "Lorentz.TimeOrientation.IsLipschitzModel.lt_model_iff",
+    "Lorentz.TimeOrientation.IsLipschitzModel.pushUpOn"
+   ]
+  },
+  {
+   "item": "Descent to a smaller <= with the same <<, as general lemmas on two causalities",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.PushUpOn.of_map",
+    "Causal.Causality.PushUpOn.of_leNested",
+    "Causal.Causality.PushUp.of_leNested",
+    "Causal.Causality.LocallyPushUp.of_leNested",
+    "Causal.Causality.CausallyPlain.of_leNested"
+   ],
+   "note": "Hypotheses are LeNested C C', LtNested C C', LtNested C' C; plainness does not need LtNested C C'. The metric theorem uses PushUpOn.of_map (comparison along a chart). Plainness of tau.causality is obtained from push-up and chronal neighbours, not by descent."
+  },
+  {
+   "item": "An abstract theorem of the pin applied",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.causality_K_eq_I"
+   ],
+   "note": "Causal.Causality.K_lorentzien (K^+-(p) = I^+-(p)), hypotheses absolute minimality, plainness, nonempty cones all discharged; [T1Space M] asked there"
+  },
+  {
+   "item": "Instances",
+   "status": "closed",
+   "decls": [
+    "Lorentz.kinkTime",
+    "Lorentz.kinkTime_pushUp",
+    "Lorentz.kinkTime_lt_of_lightRay",
+    "Lorentz.schwTime_pushUp"
+   ],
+   "note": "kinkTime_lt_of_lightRay uses push-up on concrete points: (0,0) <= (2,3) along a light ray starting on the line where the metric is not C1, (2,3) << (3,3), hence (0,0) << (3,3). schwTime_pushUp is the exterior r > 2m, r > 0 only, for every real m."
+  }
+ ],
+ "findings": [
+  "Causal.PlainnessModels.LipschitzModel (lean-causal) says in its SCOPE that the passage from a chart to a metric on R^{1+n} is « argued, not formalized ». It is now proved in lean-lorentz (exists_isLipschitzModel), and lean-lorentz/docs/DESIGN.md section 4, last bullet, can say so.",
+  "Causal openness does not descend by the argument for push-up and plainness: J^+_C(V) is only a subset of J^+_C'(V). It is obtained from push-up and chronal neighbours."
+ ],
+ "questions": [
+  "OQ-180 (open): the theorems are about the package's piecewise C1 <=. They are not claimed on a manifold for the <= of locally Lipschitz causal curves.",
+  "Chrusciel-Grant's plainness (Def. 1.16) is local and about points: every p has SOME cylindrical neighbourhood U with ∂Ǐ^±(p,U) = ∂J^±(p,U), Ǐ by locally uniformly timelike curves (Def. 1.3: locally Lipschitz, timelike a.e. for one smooth metric ǧ ≺ g) and J by Lipschitz causal curves. The conclusion here is ETT's definition, for every open U and every set A (Causal.Causality.CausallyPlain). That the two notions are equivalent is not proved."
+ ],
+ "extra_decls": [
+  "Lorentz.exists_linearEquiv_euclidean",
+  "Lorentz.IsLorentzForm.bilinearComp",
+  "Lorentz.fc_ft_congr",
+  "Lorentz.locallyLipschitz_bilinearComp",
+  "Lorentz.dsymm_bijective",
+  "Lorentz.exists_extension_of_hasDerivWithinAt",
+  "Lorentz.exists_chart_curve",
+  "Lorentz.exists_curve_of_chart",
+  "Lorentz.velocity_eq_of_hasDerivWithinAt"
+ ],
+ "kb_proposals": [
+  "To extend chart data to the whole space, compose with x -> p + phi(x)(x - p), phi a ContDiffBump (Lorentz.exists_map_into_ball): smooth, any norm, identity on the half ball, and a pointwise property such as the signature is kept.",
+  "A local comparison of cones may use a constant timelike vector as the orienting field (Lorentz.fc_ft_congr): only the cone enters the relations, so continuity of the field off the centre of the chart is not needed.",
+  "Read an arc in a chart with Lorentz.exists_chart_curve and carry a curve back with Lorentz.exists_curve_of_chart; a curve C1 on [0,1] extends to the line by Lorentz.exists_extension_of_hasDerivWithinAt."
+ ],
+ "notes": "No Causal module had to be built beyond those already built. The files import Causal.PlainnessModels.{LipschitzModel,LipschitzPushUp}, Causal.Remarks.Tarentin, Causal.NestedCausalities, Causal.LadderLocal.",
+ "round": 2,
+ "audit_responses": [
+  "Finding 1: Def. 1.16 stated in the SCOPE of LipschitzPushUp.lean and here, with the quantifier on U and the definition of Ǐ, checked against references/sbierski/text/chrusciel2012lorentzian.txt.",
+  "Finding 2: IsLipschitzModel.causal is an iff, τ.IsFutureCausal v ↔ v ≠ 0 ∧ L.FC (A (e x)) (chartD A e x v); fc_ft_congr is an iff on both cones; docstrings follow.",
+  "Finding 3: dsymm_bijective left as it is; the edit for graduation is in graduation_edits, compiled on a copy with Lorentz.Geodesic.Spray imported.",
+  "Finding 4: Nested.lean is self-contained for lean-causal as Causal/NestedPushUp.lean (imports Causal.NestedCausalities and Causal.LadderLocal, namespace Causal.Causality, quotes, checklist, SCOPE); it also elaborates under warningAsError against the live lean-causal.",
+  "Finding 5: a Hypothesis checklist in Model.lean and in Nested.lean."
+ ],
+ "graduation_edits": {
+  "Nested.lean": "Move to lean-causal/Causal/NestedPushUp.lean unchanged. In LipschitzPushUp.lean, `import LorentzScaffold.LipschitzPushUp.Nested` becomes `import Causal.NestedPushUp`, and `import LorentzScaffold.LipschitzPushUp.Model` becomes `import Lorentz.LipschitzPushUp.Model`. Model.lean imports no scaffold module and needs no edit for the move.",
+  "dsymm_bijective": "Move dchart, dsymm_comp_dchart and dchart_comp_dsymm from Lorentz/Geodesic/Spray.lean to Lorentz/MetricRegularity.lean, after mdifferentiable_of_mem_maximalAtlas. In Model.lean delete the theorem dsymm_bijective and the line `have hmd`, and in hbL replace h6 and h7 by the text under new_h6_h7.",
+  "new_h6_h7": "    have h6 := Metric.dsymm_comp_dchart hea (e.map_target hz)\n    rw [e.right_inv hz] at h6\n    have h7 : IsLorentzForm (g.coordIn e (A.symm (ρ z))) :=\n      (g.isLorentzForm_form (e.symm (A.symm (ρ z)))).bilinearComp\n        (Q := Metric.dchart e (e.symm (A.symm (ρ z)))) (fun v ↦ congrArg (fun L ↦ L v) h6)\n        fun v hv ↦ ((congrArg (fun L ↦ L v) (Metric.dchart_comp_dsymm hea hz)).symm.trans\n          (congrArg (Metric.dchart e _) hv)).trans (map_zero (Metric.dchart e _))\n"
+ }
+}

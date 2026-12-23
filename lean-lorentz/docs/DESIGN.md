@@ -85,9 +85,10 @@ the equality of the two relations is not proved here.
   causal plainness for Lipschitz metrics on ℝ^{1+n} (`Causal.LipschitzMetric.{causality, pushUp,
   causallyPlain}`, `Causal/PlainnessModels/`, DEC-168), with `≤` by Lipschitz paths and `≪` by C¹
   timelike ones. The two `≤` need not be proved equal: the C¹ one is contained in the Lipschitz one
-  with the same `≪`, and both properties pass to a smaller `≤`. What remains is the passage from
-  charts to the manifold: that model is global on ℝ^{1+n}, and extending a chart's metric to
-  it is argued there, not formalised.
+  with the same `≪`, and both properties pass to a smaller `≤`. The passage to a manifold
+  is proved (`Lorentz/LipschitzPushUp/`): the coefficients of a chart are extended by a bump, not by the
+  nearest-point retraction, so `TimeOrientation.causality_pushUp` and `causality_causallyPlain` hold for
+  every locally Lipschitz metric in finite dimension.
 
 ## 5. The quasilinear setting (ERS)
 
@@ -101,10 +102,11 @@ function's regularity. ERS compares developments inside one ambient
 
 Geodesics are done (`Lorentz/Geodesic/`): integral curves of the spray **in a chart**, where
 `ODE.contDiffOn_flow` gives the joint regularity, glued by uniqueness on `M`. One chart suffices near
-the zero section, which is where the exponential map is first needed. What remains, T-lor-exp-local-diffeo
-to T-lor-exp-convex: `exp` a local diffeomorphism at 0 by the inverse function theorem, convex normal
-neighbourhoods, the Gauss lemma. It needs the Christoffel symbols in a chart, so `g.IsCkMetric 2`
-at least. It is likely more than one target; the planner splits it.
+the zero section, which is where the exponential map is first needed. The exponential map is
+done near the zero section (`Lorentz/Exp/`): `Metric.exp` on a Hausdorff `M`, a local diffeomorphism at 0,
+and `exists_uniform_normal_ball`, uniform in the base point. What remains: convex neighbourhoods
+(T-lor-convex-nbhds), the Gauss lemma (T-lor-gauss-lemma) and their use (T-lor-exp-convex). That the whole
+domain of `exp` is open is not proved.
 
 ## 7. What stays cited
 

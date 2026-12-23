@@ -17,3 +17,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0009](entries/0009-open-subset-of-a-manifold.md) | pattern | An open subset W of M has the tangent spaces and coordinate changes of M |
 | [0010](entries/0010-max-synth-pending-depth.md) | pitfall | Norms on E →L E →L ℝ: set_option maxSynthPendingDepth 3 |
 | [0011](entries/0011-geodesics-chart-by-chart.md) | pattern | Geodesics: work in a chart, glue by uniqueness; time statements by preconnectedness |
+| [0012](entries/0012-exponential-map.md) | pattern | The exponential map: Metric.exp and its API |
+| [0013](entries/0013-chart-data-to-the-whole-space.md) | pattern | Extending chart data to the whole space; comparing cones locally |

@@ -1,0 +1,70 @@
+{
+ "target": "T-loc-lipschitz-plain",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": {
+  "LipschitzPushUp.lean": "880db67fe167d50cb7b31d33e8988a59",
+  "LipschitzPushUp/Model.lean": "7b190fa95ad6049f11f0c56e2557848c",
+  "LipschitzPushUp/Nested.lean": "4a5cf5543850715b324c7d2d613f2ed7"
+ },
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "import_gate": "ok (31 files)",
+  "notes": "lake env lean -DwarningAsError=true on the three files: no output. No lake build was run (dispatch). #print axioms on the 12 theorems probed (four ladder theorems, IsCkMetric corollary, causality_K_eq_I, three instances, three of_leNested lemmas): propext, Classical.choice, Quot.sound at most. The three modules import together with the strict modules Geodesic, IsometricEmbedding, OdeDependence and with Causal.PlainnessModels.Lorentzian without a name clash."
+ },
+ "checks": {
+  "1_conclusions_and_hypotheses": "The four conclusions are the pin's Causal.Causality.LocallyPushUp (LadderLocal.lean:151), PushUp (Properties.lean:69), CausallyPlain (:55), CausallyOpen (:130), on τ.causality. Hypotheses, read off #check: NormedAddCommGroup E, NormedSpace ℝ E, FiniteDimensional ℝ E, TopologicalSpace M, ChartedSpace E M, IsManifold 1 (from Metric), IsManifold 2, g.IsLocallyLipschitz. No T1, T2, countability, connectedness; T1Space only in causality_K_eq_I, stated. Empty M: trivially true. E = 0: a metric forces M empty; the proof derives Nontrivial E from the timelike vector. dim E = 1: n = 0, model on ℝ × ℝ⁰, no degenerate step; auditor probe with -dt² on ℝ: both theorems apply and 0 ≪ 1 is proved, so ≪ is not empty.",
+  "2_key_steps": "Model: b(z) = coordIn e (A⁻¹ρ(z)) pulled back by A⁻¹, ρ into the open ball, so every value is a value of the coefficients in the chart's target (Lorentzian everywhere) and b is locally Lipschitz as a composite; ρ = id on the half ball gives form_eq on U. Constant field T = A(e_*τ(x₀)): timelike at every b(z), and g(τ(x), e_*⁻¹T) < 0 on the ball, so fc_ft_congr gives the same cones; the zero vector is handled (the model's FC admits 0, the package's does not). C¹ arc ⟹ IsCausalPath: extension by integration of the clamped derivative, globally Lipschitz as the pin asks. Timelike paths: both classes are C¹ with everywhere timelike derivative, and lt_model_iff proves both directions (the pin's push-up outputs a polygon, a TransGen of C¹ segments, which is transported segment by segment). pushUpOn is over every open V ≤ U, with image A(e(V)). Globalisation by causality_causallyArcConnected and the pin's CausallyArcConnected.pushUp_of_locallyPushUp, no separation.",
+  "3_descent": "All true. PushUpOn.of_map asks inclusion of ≤, inclusion of ≪, reflection of ≪ on V, and nothing on the converse for ≤; each is used. PushUp needs LtNested both ways, plainness only LeNested C C' and LtNested C' C, as stated. Openness is rightly not claimed to descend.",
+  "4_ck": "IsCkMetric.causality_pushUp: 1 ≤ n in ℕ∞ω, on a C² manifold, through IsCkMetric.isLocallyLipschitz_of_one_le. For n ≥ 2 the class is only chart-independent on a C^{n+1} manifold, but the implication holds on a C² one. Auditor probe: with only IsManifold ∞ assumed, the IsManifold 1 and 2 instances are found and the corollary applies to a C^∞ metric.",
+  "5_instances": "By hand: -(1+|x|)dt² + dx², null rays dt/dx = (1+x)^(-1/2) for x ≥ 0, t = 2(√(1+x) - 1), t(3) = 2. The curve s ↦ (2(√(1+3s)-1), 3s) has velocity (3/√(1+3s), 3), g = -9 + 9 = 0, future, starts on the kink x = 0, ends at (2,3); the observer x = 3 has g(∂_t,∂_t) = -4. kinkMetric is not C¹ (strict library). schwTime_pushUp is the open set r > 0, r > 2m of the (t,r) plane, for every real m, analytic metric.",
+  "6_sharpness": "Lipschitz is used twice, and cannot be dropped from the chain: hbl in exists_isLipschitzModel supplies the field LipschitzMetric.locallyLipschitz from hg, and the pin consumes it in exists_goodBall and GoodBall.shift, linearly in ‖x - y‖. No statement here gives push-up for a continuous metric (Chruściel-Grant Th. 1.20 (i) forbids plainness there). For a continuous metric the files give nothing beyond the strict library.",
+  "7_placement": "Nested.lean is layer 1. No duplicate in the pin, the live lean-causal or its scaffold. Its nearest neighbour is ChartIso.pushUpOn (Causal/Remarks/MassiveManifold.lean), an instance of PushUpOn.of_map (auditor probe). Only PushUpOn.of_map is used by the metric theorem."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp.lean:55-57; REPORT.json questions[1]",
+   "what": "Chruściel-Grant's Definition 1.16 is local: every p has SOME cylindrical neighbourhood U with ∂Ǐ^±(p,U) = ∂J^±(p,U), Ǐ being the future by locally uniformly timelike curves. The SCOPE writes the equality without the quantifier on U and without defining Ǐ, so it reads as an equality for every U.",
+   "fix": "Write: « every p has a cylindrical neighbourhood U with ∂Ǐ^±(p, U) = ∂J^±(p, U), Ǐ by locally uniformly timelike curves (Def. 1.16) »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp/Model.lean:203-215 (and :16-17)",
+   "what": "The docstring of IsLipschitzModel says that the cones of L are those of τ; the field `causal` is one implication only (future causal for τ implies FC for L). Nothing false is proved and only that direction is used, but the structure says less than its docstring.",
+   "fix": "Say « the timelike cones are the same, and future causal vectors of τ are future causal for L », or make `causal` an iff on v ≠ 0."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp/Model.lean:217-226",
+   "what": "dsymm_bijective restates Lorentz.Metric.dsymm_comp_dchart and dchart_comp_dsymm (Lorentz/Geodesic/Spray.lean:110-118).",
+   "fix": "Move those two lemmas and dchart from Spray to MetricRegularity, beside dsymm, and derive or drop dsymm_bijective (derivation checked to compile with Spray imported); or keep it and name the duplicate."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp/Nested.lean (whole file)",
+   "what": "docs/DESIGN.md § 1: a theorem of causality theory that needs no metric belongs in lean-causal. The file imports only Causal.NestedCausalities and Causal.LadderLocal and lives in namespace Causal.Causality.",
+   "fix": "Graduate it to lean-causal (e.g. Causal/NestedPushUp.lean) and bump the pin: lean-causal/Causal has no commit since the pinned d127de88, and the file compiles unchanged against the live package under warningAsError. If the bump is not wanted now, graduate it here and record the move as owed; never leave it in both."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp/Model.lean:7-33, lean-lorentz/scaffold/LorentzScaffold/LipschitzPushUp/Nested.lean:4-30",
+   "what": "No « ## Hypothesis checklist » (lean-causal kb 0006). Neither file has a paper label, and the hypotheses are stated truthfully in prose.",
+   "fix": "Add a short table to each: Model, C² manifold, finite dimension, g locally Lipschitz; Nested, the three nestings and which lemma uses which."
+  }
+ ],
+ "graduation": [
+  "Replace the LorentzScaffold.LipschitzPushUp.* imports; add Lorentz.LipschitzPushUp to Lorentz.lean and to the README table.",
+  "docs/DESIGN.md § 4, last bullet: the extension of a chart's metric to ℝ^{1+n} is now proved (exists_isLipschitzModel), by a bump and not by the nearest-point retraction.",
+  "Causal/PlainnessModels/LipschitzModel.lean SCOPE says « argued, not formalized »: when lean-causal is next edited, name Lorentz.TimeOrientation.exists_isLipschitzModel. It proves the extension, not Causal.IsLipschitzLorentzian for τ.causality, whose ChartIso asks for equal ≤ (OQ-180).",
+  "The three kb_proposals of the REPORT are correct and worth adding."
+ ],
+ "scope": {
+  "ok": true,
+  "notes": "In lean-lorentz, git status shows only the three files, this campaign directory and the other closer's Exp files and campaign directory. The curation.toml, lean-egf and lean-causal scaffold entries belong to other loops."
+ }
+}

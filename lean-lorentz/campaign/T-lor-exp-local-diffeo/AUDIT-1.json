@@ -1,0 +1,66 @@
+{
+ "target": "T-lor-exp-local-diffeo",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "1. expIn",
+   "faithful": true,
+   "notes": "expDomainIn = {p | (1,p) in geodesicFlowDomainIn e}, expIn = first component of the flow at time 1, as in the title. contDiffOn_expIn is on the whole of expDomainIn, open. Derivative fst + snd at (x,0), for every x in e.target. Bookkeeping: metric C^n, manifold and chart C^k with k >= n+1, conclusion C^m with m+1 <= n, m : N-infinity, m != 0. m = n = k = infinity was instantiated in a scratch file. The C^2/C^3 case gives C^1."
+  },
+  {
+   "item": "2. exists_uniform_normal_ball",
+   "faithful": true,
+   "notes": "delta and rho are chosen after x0 and W and before x: uniform. B(x0,delta) is in Phi.target, open, for every x. Uniqueness of w only within B(0,rho), stated so. w is C^m on the product, jointly. W controls the whole geodesic. Enough for Whitehead: a scratch lemma proves, from the stated conclusions only, that a geodesic staying in B(x0,delta) over [0,1] has initial velocity w(x,y), hence in B(0,rho) (standard axioms). So 'exactly one geodesic inside' follows. Missing, for T-lor-convex-nbhds: a Euclidean norm on E (E carries any norm; finite dimension or a Hilbert E), the bound of Gamma near x0 (contDiffOn_christoffelIn), strict convexity of |c - x0|^2 along geodesics in W, and the maximum principle that then keeps short geodesics in the Euclidean ball V inside B(x0,delta). W must be chosen first, where the bound holds."
+  },
+  {
+   "item": "3. exp on M",
+   "faithful": true,
+   "notes": "Choice is harmless on a Hausdorff M: exp_eq gives the end point of every geodesic with the given initial velocity. Outside expDomain the value is the base point, disclosed. exp_smul covers t of any sign, t = 0 included. expAt x is a function on the model space E, equal by definition to T_xM in mathlib, disclosed; the manifold structure is that of E. hasMFDerivAt_expAt_zero and mfderiv_expAt_zero: identity. isLocalDiffeomorphAt_prod_exp is for the model tangent on TM and prod on M x M. Openness of the whole expDomain is not proved, disclosed, not asked."
+  },
+  {
+   "item": "4. naturality",
+   "faithful": true,
+   "notes": "C^2 is used and disclosed. No cheap derivation from C^1: the transformation law already contains D^2(iota), and mollification does not control it for a map that is only C^1 (the commutator needs Holder exponent > 1/2 on the derivative). The geometric route (iota preserves C^1 timelike curves and their length, so maximising timelike geodesics, so iota = exp o d iota o exp^-1 near a point) needs the Gauss lemma and convex neighbourhoods, and gives C^{n-1} only. T-loc-vacuum-rigid should assume C^2; Sbierski's isometries are smooth. It is enough there: a scratch file proves, from eventually_expAt and map_expAt_nhds, that two C^2 isometric maps with onto derivative that agree to first order at x agree near x, the open step of Lemma 3.1."
+  },
+  {
+   "item": "5. causal steps",
+   "faithful": true,
+   "notes": "IsFutureCausal contains v != 0, so le_exp does not speak of v = 0 (there x <=_U x by reflexivity). Future: g(field, v) < 0. U is any open set; the hypothesis is that the geodesic stays in U. eventually_* are along the neighbourhood filter of a zero vector in TM, hence uniform in the base point."
+  },
+  {
+   "item": "6. instances",
+   "faithful": true,
+   "notes": "By hand: with X+T = e^{x+t}, X-T = e^{x-t}, dX^2 - dT^2 = e^{2x}(dx^2 - dt^2); the geodesic from (1,1) in (X+T, X-T) with velocity (w+u, w-u) is a straight line, so x+t = log(1+w+u), x-t = log(1+w-u): the formula. Gamma(v,v) = 2 dx(v) v - g0(v,v) d_x = (2 v0 v1, v0^2 + v1^2): agrees. For (u,w) = (1,0), X-T = 1-s vanishes at s = 1, the horizon: d_t is not in the domain."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Six files recompiled with lake env lean -DwarningAsError=true: no error, no warning. Axioms collected for all 101 constants of the modules: propext, Classical.choice, Quot.sound. Oleans of a lake build are present and newer than the sources. No lake build was run by the auditor, as dispatched."
+ },
+ "scope": "No tracked file of lean-lorentz is modified; the untracked files are those of the REPORT and of T-loc-lipschitz-plain. No mark is claimed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Exp/Isometry.lean:50",
+   "what": "christoffel_pullback_of_differentiableAt repeats about 35 lines of the strict christoffel_pullback (Lorentz/Geodesic/Christoffel.lean:150), of which it is the general form. Disclosed in the REPORT.",
+   "fix": "At graduation move it, unchanged, to Christoffel.lean before christoffel_pullback (no variable of Isometry.lean is used beyond E, E'), and replace the proof of christoffel_pullback, statement unchanged, by: have hf := contDiff_bilinearComp_self (E := E) (n := 1); have hBd : DifferentiableAt ℝ B y := ((hf.differentiable one_ne_zero _).comp y ((hB'.comp y (hφ.differentiableAt two_ne_zero)).prodMk ((hφ.fderiv_right (m := 1) (by norm_num)).differentiableAt one_ne_zero))).congr_of_eventuallyEq h; exact christoffel_pullback_of_differentiableAt hφ hBd hB' hs (h.mono fun z hz a b ↦ by simp [hz, bilinearComp_apply]) hy hy' hsurj v w. This proof was compiled in a scratch file. Mention the general form in the docstring of Christoffel.lean."
+  },
+  {
+   "severity": "minor",
+   "where": "docs/DESIGN.md:102, Lorentz/Geodesic.lean (SCOPE), README.md, kb/entries/0008",
+   "what": "They still say that the exponential map remains to be done, and kb/0008 gives only the C^1 inverse function theorem.",
+   "fix": "At graduation: Lorentz.lean imports Lorentz.Exp; imports LorentzScaffold.Exp.* become Lorentz.Exp.*; README row; DESIGN section 6 and the SCOPE of Geodesic.lean updated; kb/0008 cites isLocalDiffeomorphAt_of_extChartAt and exists_openPartialHomeomorph_of_contDiffOn for class C^m; the three kb proposals entered."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Exp/Chart.lean:282,294; scaffold/LorentzScaffold/Exp/Manifold.lean:424",
+   "what": "Helper names are vague in the public namespace Lorentz.Metric: shear, two_le_three_le, isManifold_tangent do not concern a metric.",
+   "fix": "Optional: make them private where one file uses them, or rename."
+  }
+ ],
+ "notes": "For T-lor-convex-nbhds, the scratch lemma: from the uniqueness clause and the continuity of w, if (x,v) is in expDomainIn e and exp(x,tv) is in B(x0,delta) for t in [0,1], then v = w(x, exp(x,v)). Proof: if |v| >= rho take T = rho/|v|; tv = w(x, exp(x,tv)) for t < T, so by continuity at T too, and |Tv| = rho contradicts w in B(0,rho). It is about 35 lines and could be added to Exp/Chart.lean."
+}

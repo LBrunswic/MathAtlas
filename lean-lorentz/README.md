@@ -25,6 +25,8 @@ protocol) before writing a file.
 | `Lorentz.OpenFields` | a function on an open set as a metric, with exactly its regularity; restriction to an open subset; nested cones give nested causalities; the (t, r) plane of the Schwarzschild exterior |
 | `Lorentz.IsometricEmbedding` | an injective isometric map of equal finite dimension preserving the time orientation is an open embedding and a causal isomorphism onto its image; `Causal.IsSpacetimeExtension`; the inverse function theorem on manifolds |
 | `Lorentz.Geodesic.*` | Christoffel map by the Koszul identity, spray in a chart, geodesics on `M` (independence of the chart, existence, uniqueness, joint regularity, homogeneity), conservation of `g(γ′, γ′)` and of the future direction; the conformal formula as a curved test |
+| `Lorentz.Exp.*` | the exponential map: C^m in a chart, `fst + snd` at the zero section, normal balls uniform in the base point; on a Hausdorff `M`, a local diffeomorphism at 0, natural under C² isometric maps; short future vectors give `≪` and `≤` |
+| `Lorentz.LipschitzPushUp.*` | the ladder's `push_up`, `locally_push_up`, `causally_plain`, `causally_open` for any locally Lipschitz metric on a finite-dimensional C² manifold, hence for any C¹ one (DEC-168) |
 
 ## Conventions
 

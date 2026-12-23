@@ -145,12 +145,14 @@ theorem contDiffAt_christoffel [CompleteSpace E] {m n : ℕ∞ω} (hmn : m + 1 �
     contDiff_koszul.contDiffAt.comp y (hB.fderiv_right hmn)
   exact ((compL ℝ E (E →L[ℝ] ℝ) E).contDiff.contDiffAt.comp y h1).clm_comp h2
 
-/-- **The change of coordinates**: for `B = φ^* B'` near `y`,
-`Dφ(Γ(v, w)) = D²φ(v, w) + Γ'(Dφ v, Dφ w)`. -/
-theorem christoffel_pullback {φ : E → E} (hφ : ContDiffAt ℝ 2 φ y)
-    (hB' : DifferentiableAt ℝ B' (φ y))
+/-- **The change of the Christoffel map** by a map `φ : E → E'` of class C² with `B = φ^* B'` near `y`:
+`Dφ(Γ(v, w)) = D²φ(v, w) + Γ'(Dφ v, Dφ w)`. For `E = E'` this is `christoffel_pullback`. -/
+theorem christoffel_pullback_of_differentiableAt {E' : Type*} [NormedAddCommGroup E']
+    [NormedSpace ℝ E'] {B : E → E →L[ℝ] E →L[ℝ] ℝ}
+    {B' : E' → E' →L[ℝ] E' →L[ℝ] ℝ} {y : E} {φ : E → E'} (hφ : ContDiffAt ℝ 2 φ y)
+    (hB : DifferentiableAt ℝ B y) (hB' : DifferentiableAt ℝ B' (φ y))
     (hs : ∀ v w, B' (φ y) v w = B' (φ y) w v)
-    (h : B =ᶠ[𝓝 y] fun z ↦ (B' (φ z)).bilinearComp (fderiv ℝ φ z) (fderiv ℝ φ z))
+    (h : ∀ᶠ z in 𝓝 y, ∀ a b, B z a b = B' (φ z) (fderiv ℝ φ z a) (fderiv ℝ φ z b))
     (hy : (B y).IsInvertible) (hy' : (B' (φ y)).IsInvertible)
     (hsurj : Function.Surjective (fderiv ℝ φ y)) (v w : E) :
     fderiv ℝ φ y (christoffel B y v w) =
@@ -162,34 +164,44 @@ theorem christoffel_pullback {φ : E → E} (hφ : ContDiffAt ℝ 2 φ y)
   have hsnd : ∀ a b, fderiv ℝ (fderiv ℝ φ) y a b = fderiv ℝ (fderiv ℝ φ) y b a :=
     hφ.isSymmSndFDerivAt (by simp)
   -- the derivative of the pull-back
-  have hD : ∀ a b c, HasFDerivAt (fun z ↦ B z b c) (fderiv ℝ (fun z ↦ B z b c) y) y ∧
-      fderiv ℝ (fun z ↦ B z b c) y a =
+  have hD : ∀ a b c, fderiv ℝ (fun z ↦ B z b c) y a =
       fderiv ℝ B' (φ y) (fderiv ℝ φ y a) (fderiv ℝ φ y b) (fderiv ℝ φ y c) +
       B' (φ y) (fderiv ℝ (fderiv ℝ φ) y a b) (fderiv ℝ φ y c) +
       B' (φ y) (fderiv ℝ φ y b) (fderiv ℝ (fderiv ℝ φ) y a c) := by
     intro a b c
     have h4 := (h3.clm_apply (h2.clm_apply (hasFDerivAt_const b y))).clm_apply
       (h2.clm_apply (hasFDerivAt_const c y))
-    have h5 := h4.congr_of_eventuallyEq (f₁ := fun z ↦ B z b c)
-      (h.mono fun z hz ↦ by simp [hz, bilinearComp_apply])
-    refine ⟨h5.differentiableAt.hasFDerivAt, ?_⟩
+    have h5 := h4.congr_of_eventuallyEq (f₁ := fun z ↦ B z b c) (h.mono fun z hz ↦ hz b c)
     rw [h5.fderiv]
     simp
     ring
-  have hBd : DifferentiableAt ℝ B y := by
-    have hf := contDiff_bilinearComp_self (E := E) (n := 1)
-    exact ((hf.differentiable one_ne_zero _).comp y
-      (h3.differentiableAt.prodMk h2.differentiableAt)).congr_of_eventuallyEq h
   refine hy'.injective (ContinuousLinearMap.ext fun u' ↦ ?_)
   obtain ⟨u, rfl⟩ := hsurj u'
   have h6 : B' (φ y) (fderiv ℝ φ y (christoffel B y v w)) (fderiv ℝ φ y u) =
-      B y (christoffel B y v w) u := by
-    rw [h.eq_of_nhds, bilinearComp_apply]
+      B y (christoffel B y v w) u := (h.self_of_nhds _ _).symm
   rw [h6, christoffel_koszul hy, map_add, add_apply, christoffel_koszul hy',
-    fderiv_apply_apply hBd, fderiv_apply_apply hBd, fderiv_apply_apply hBd, (hD v w u).2,
-    (hD w v u).2, (hD u v w).2, hsnd w v, hsnd u v, hsnd u w,
+    fderiv_apply_apply hB, fderiv_apply_apply hB, fderiv_apply_apply hB, hD v w u,
+    hD w v u, hD u v w, hsnd w v, hsnd u v, hsnd u w,
     hs (fderiv ℝ φ y w), hs (fderiv ℝ φ y v)]
   ring
+
+/-- **The change of coordinates**: for `B = φ^* B'` near `y`,
+`Dφ(Γ(v, w)) = D²φ(v, w) + Γ'(Dφ v, Dφ w)`. -/
+theorem christoffel_pullback {φ : E → E} (hφ : ContDiffAt ℝ 2 φ y)
+    (hB' : DifferentiableAt ℝ B' (φ y))
+    (hs : ∀ v w, B' (φ y) v w = B' (φ y) w v)
+    (h : B =ᶠ[𝓝 y] fun z ↦ (B' (φ z)).bilinearComp (fderiv ℝ φ z) (fderiv ℝ φ z))
+    (hy : (B y).IsInvertible) (hy' : (B' (φ y)).IsInvertible)
+    (hsurj : Function.Surjective (fderiv ℝ φ y)) (v w : E) :
+    fderiv ℝ φ y (christoffel B y v w) =
+      fderiv ℝ (fderiv ℝ φ) y v w + christoffel B' (φ y) (fderiv ℝ φ y v) (fderiv ℝ φ y w) := by
+  have hf := contDiff_bilinearComp_self (E := E) (n := 1)
+  have hBd : DifferentiableAt ℝ B y :=
+    ((hf.differentiable one_ne_zero _).comp y ((hB'.comp y (hφ.differentiableAt two_ne_zero)).prodMk
+      ((hφ.fderiv_right (m := 1) (by norm_num)).differentiableAt
+        one_ne_zero))).congr_of_eventuallyEq h
+  exact christoffel_pullback_of_differentiableAt hφ hBd hB' hs
+    (h.mono fun z hz a b ↦ by simp [hz, bilinearComp_apply]) hy hy' hsurj v w
 
 /-! ### The geodesic spray -/
 

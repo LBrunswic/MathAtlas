@@ -36,7 +36,7 @@ It is a vector field on `e.target ×ˢ univ ⊆ E × E`, not a section of `T(TM)
 ## SCOPE (disclosed)
 
 Target T-lor-geodesics of `programme/roadmap.toml`: no paper, no label. The exponential map itself is
-T-lor-exp-local-diffeo's.
+in `Lorentz.Exp`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
