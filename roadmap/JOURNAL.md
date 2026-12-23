@@ -2934,3 +2934,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 616cd0ba, ledgers ce8a1419
 - wall time: 13:00–13:37; agents in parallel: 3
 - next: T-bbs-hyphyp-no-tachyon, T-bbs-hypdegree0-hyperbolic; then a planning run
+
+## 2026-12-23 14:42 · wave of 3 · T-bbs-hyphyp-no-tachyon, T-bbs-hypdegree0-hyperbolic, T-bbs-curation-debts
+- T-bbs-hyphyp-no-tachyon: closed; audit minor (rounds 1 and 2, exact pairs applied). Light-like points allowed on the circles, convention of record. bbsprop:hyphyp and bbsthm:thierry stay partial.
+- T-bbs-hypdegree0-hyperbolic: closed; audit minor (round 1, exact pairs applied, docstrings and ledger text only). bbsprop:hypdegree0 stays partial: for a circle through a light-like point, the existence of a hyperbolic-side pair beside a de Sitter region with a singular point that is not BTZ-like.
+- T-bbs-curation-debts: closed; three readings by two auditors (major, major, minor). The first proposed bucket A for 36 or 37 rows more, the second withdrew seven of these, the third two. Closure of bbs: 29 of 68 (1 before); no new mathematics but bordgh_particle, a corollary. Held because of OQ-179: bbsdef:hs_surface_interaction_singular_line, bbsrem:cheminsing, bbsrem:positive_negative, bbsrem:positive_negative2, bbsrem:easy_construct_singular_hyperbolic.
+- a judgement the author may reverse: eight rows of § 6.5 are in A although they use the Cauchy surfaces of record, stronger than the printed ones when there is a particle (DEC-269 (a)); list in lean-gx/campaign/T-bbs-curation-debts/AUDIT-3.json.
+- two audit pairs on DEC-321 (d) not applied: a recorded DEC row is append-only; the progress is in the row bbsprop:hypdegree0.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/ers-predictability, sbierski-mghd, sbierski-schwarzschild (ledger.json not what build would write), leased by /ett-programme; all other hub gates pass.
+- commits: 9ea5d0fe, ledgers 442d7cfb
+- wall time: 13:38–14:42; agents in parallel: 3
+- next: planning run: no ready closer target of bbs
