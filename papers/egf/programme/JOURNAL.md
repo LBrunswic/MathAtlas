@@ -357,3 +357,17 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178 (the two strengthenings in v2); the v3 review (git diff camera-ready..HEAD, or the c48e1dd package)
 - not dispatched: T-egf-ablation-loss-buffer, the GPU being held by a vLLM process (23 of 24 GB)
 - next: T-egf-ablation-loss-buffer, T-egf-sg-gabber-galil, T-egf-sg-estimator-sphere, T-egf-quant-linfty
+
+## 2026-12-23 00:25 · wave of 3 · T-egf-quant-linfty, T-egf-sg-gabber-galil, T-egf-sg-estimator-sphere
+- rulings since the last entry: DEC-314 and DEC-315 concern BBS, not EGF
+- T-egf-quant-linfty (close): graduated as EGF.Quant.LInfty, AUDIT-1 minor, fixed. Total variation 1 from lambda at every step for any finite lambda-preserving family (the planned symmetry is not needed), no L-infinity rate, no bounded inverse; on T^2 beside the L2 gap 23/2640. C-18 confirmed
+- T-egf-sg-gabber-galil (close): graduated as EGF.SpectralGap.GabberGalilTorus, AUDIT-1 minor, fixed. Norm at most sqrt(3)/2 for the shears by m, m' with |m m'| >= 4 at every translation, sharp at zero translations; Sanov4's certified gap goes from 51/2378 to 1 - sqrt(3)/2. It does not reach the minimal four moves: the unit shears exceed sqrt(3)/2
+- T-egf-sg-estimator-sphere (close): graduated as EGF.SpectralGap.EstimatorSphere, AUDIT-1 minor (docstrings), fixed. Upper bounds on the gap for the ablation's S^2 families, no gap for AxisZ and Oct6, density certified from traces, existence only under BourgainGamburdTheorem1; no unconditional lower bound. The Haar rows concern exact rotations within 2e-6 of the config's decimals
+- corrections: 0 found, 2 proved, 1 adopted, 77 applied, 0 reviewed; 3 superseded (unchanged)
+- ledger: 14/16 rows closed (bucket A), unchanged; the results are recorded in notes
+- v2: c48e1dd, unchanged; repro: 79c8208, unchanged
+- gates: lean-egf ✓ (6354 declarations, 49 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: 597a5c26 342ba36e d5718b97 e87b5328 (hub)
+- asks: OQ-178; the v3 review; the two-spirals caption (previous entry)
+- not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
+- next: T-egf-alpha-conductance, T-egf-quant-exact, T-egf-quant-families, and T-egf-ablation-generators-gaps (CPU) in the experimenter's slot
