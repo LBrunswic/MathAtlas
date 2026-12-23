@@ -1612,3 +1612,266 @@ depends = ["T-egf-impl-archaeology"]
 evidence = "Added by the planning run of 2026-12-09 (second), for DEC-298 (2). GPU, node1 only, one job at a time; after T-egf-ablation-generators by priority. It pins its factors from T-egf-impl-archaeology's report ('flags for the loss/buffer ablation'). Questions first: if the archaeology leaves questions only the author can answer, they go to the author before this GPU queue starts (the master asks, as with the eight questions of fact). A factor the author answers is pinned to the answer; a factor left unanswered runs its candidate readings as arms (as C-34's two readings were run); only a factor with no candidate reading the sources support makes this target needs-ruling, with that one question (the master sets it). Base: the generators ablation's T^2 base, configs/torus_il.toml arm checker-4x128-periodic (exact TV 0.097 +- 0.034), one factor changed per arm, 2 seeds (0, 1), 20000 steps, about 11 min a run. Factors, the base level first: (1) loss form and sign (C-35, C-2): eq15/corrected; alg1/corrected; squared; eq15/printed and alg1/printed, one seed each (the printed sign does not train on the star, results/T-egf-repro-torus-il/REPORT.md section 5; checked once on the checkerboard); (2) b: 10; 2, 50; (3) R's weight: 0.01 over both halves; 0, 1e-3, 1e-1, and 0.01 over the forward paths only (reg_paths = forward); (4) the backward factor: delta_f_init (as reproduced); f_hat_init (DEC-142, C-38; the S^2 default); (5) the buffer's composition: forward and backward (Algorithm 1, the base); forward only; backward only; forward-then-backward, in each reading the archaeology names (at least: a forward path from F_init continued by a backward path from its last state; and ErgodicFlow's BidirectionalOnlineBuffer layout, a backward path from the target glued to a forward path from F_init, trainable_mean ergoflow/replay.py:131-178), with the weights p_t of each segment as the sources give them, else the forward weights on the forward segment and the backward factor restarted at the turning point, recorded; (6) B: 256; 64, 1024; (7) refresh and batch management: a fresh buffer and one gradient step per refill (refresh_every 1, the base); refresh_every 10 and 100; ErgodicFlow's storage, PATH_BUFFER_SIZE minibatches of PATH_BATCH_SIZE paths reused for REJUVENATION_TIME epochs, one minibatch per step (trainable_mean ergoflow/HPtuning.py:314-325, :343-415; checkerboard_ffjord_3.json: 50 x 256 paths, 2 epochs, so 100 steps per refill), with the cross-entropy on the minibatch's own target samples instead of a separate kappa batch of 1024, as the archaeology finds it; (8) reweighting: the weights p_t detached (the base) or differentiated (weights_grad); floored at 0.01 (survival_min, ergoflow/loss.py:12-14); the pre-ICML draft's one factor prod f_out/(f_in + f_init) for both buffers (~/Dropbox/ErgodicGFN Camera ready/old/EGFN.tex:186); the penalty normalized by the total flow (any_flow, loss.py:19-20); as the archaeology finds them; (9) variance reduction, as the archaeology recovers it; at least the stopping time integrated out by p_t (the base) against a sampled stopping time (indicator weights), and the exact expectation under a uniform nu_train (the setting of the torus_il arm star-uniform-nu) against the buffer's Monte-Carlo estimate. About 24 arms x 2 seeds ~ 9 GPU-hours. Then one arm combining the best level of each factor that beat the base (2 seeds); one 'ErgodicFlow recipe' arm with all of the archaeology's TF choices at once, translated into the paper's orientation (2 seeds); and, if the author answers, one 'author's recipe' arm. On S^2 (volcano-val at the generators ablation's 25000-step schedule, 2 seeds each): the base, the best composition (5) and the best batch management (7), ~ 2.5 GPU-hours. Budget about 12 GPU-hours, cap 14; state it before the queue, after CPU smoke tests of the new buffer modes (the forward-then-backward sampler keeps the laws of its segments; the TF storage reuses each path for REJUVENATION_TIME epochs; every weight in (0, 1]) and a one-seed pilot of each new mode. Metrics: those of T-egf-ablation-generators (exact TV unfiltered and filtered, held-out NLL floored at 1e-4, KL(p || q-hat), delta, E tau, F_out*(S), the curves every 2000 steps), plus the diagnostics the variance-reduction factors aim at: the standard deviation of the loss and of the gradient norm over the last 1000 steps, and the wall time per step and per path sampled. Results: results/T-egf-ablation-loss-buffer/ (REPORT.md generated from the CSVs; runs.csv, summary.csv, factors.csv with each arm's flags and the source file:line it comes from, figures/). The report states, per factor, the effect against the base (mean +- sd, with the number of seeds); which buffer composition trains best, and whether forward-then-backward paths matter as the author recalls (DEC-298); whether the ErgodicFlow recipe fits the checkerboard better than the base; which levels change only the speed and which the end point; and, for C-63 and C-78, which settings the reported runs most plausibly used, as measurement, never as a reading of the paper. After T-egf-impl-archaeology (65d1a9f): take the factors from REPORT.md's flag table, not from the factor list above where they disagree; in particular factor (7) is 50 steps per refill (25 minibatches x 2 epochs of the glued buffer), and the ErgodicFlow recipe arm must name its configuration (train_checker_imitation_shift_1.json, the last edit, or checkerboard_ffjord_3.json). The 13 questions of fact were put to the author on 2026-12-09; an unanswered one runs its candidate readings as arms, as REPORT.md lists them. The author's answer to question 1 of T-egf-impl-archaeology's REPORT.md (composition), 2026-12-10, in the /egf-programme session, verbatim: « The layout if I recall was Two tensors T1, T2 of shape (B//2, L, d) B = batch size = number of paths L = length of path d = embedding dim T1 = take sample from Finit, apply forward kernel T2 = Take samples from Fterm, apply backwards kernel ». Reading: Algorithm 1's two buffers, reading (iii), as two separate tensors of B/2 paths each (B paths per step in all): forward paths from F_init under pi*, backward paths from F_term (the target kappa, in the paper's names) under the backward kernel; no glued row and no kappa slot. Consequence: the base composition is `two` with B/2 per direction (egf_repro's B per direction is the same layout at twice the batch); `glued` (ErgodicFlow's late ℝ² code), `forward`, `backward` and `continued` stay ablation arms, as DEC-298 asks for an ablation of the buffer, not as candidate readings of the reported runs. Questions 2 to 13 are still open. The author's answers of 2026-12-10, in the /egf-programme session, to the master's numbered questions (item 2: refresh and reuse, and the epoch; item 3: variance reduction; item 4: ErgodicFlow's reversed orientation in the reported T2/S2 runs; item 5: F_init's trainable mass; item 6: the unused figures and what 'was important' meant), verbatim: « 2. i dont recall the exact choice, I think for each epoch K batches were generated and trained upon. That is essentially the same a regenerating every step. 3- i dont recall 4. Yes 5. Not is the imitation learning mode (mass is known to be 1) 6. The local code is 2 months before publication. The actual code is ln company machines. We abates quite a bit. » and « I also recall that ablation on the b parameter (the relative scale of the FM term and CE term) showed a strong sensibility to this parameter. It seems there are passing of attraction that jail the training into a zero flow. We did not conduct the loss landscape analysis. » Readings (the master's): refresh = K batches generated per epoch and each trained on once (K = 25 by l.496), close to regenerating every step, so REPORT.md's storage arm runs with reuse_epochs = 1 beside the base; variance reduction unknown, so its candidate arms run; the reported T2/S2 code kept ErgodicFlow's reversed parameterization (the MLP on f_in*, the softmax on the backward policy), so `model.parametrization = reversed` is a principal arm, not an optional one, on T2 and in the S2 confirmation; F_init's mass is fixed at 1 in imitation learning (no trainable-mass arm for IL); ErgodicFlow is the code of two months before publication and the final code is on company machines, with extensive ablations since, so ErgodicFlow's values are candidates, not the reported settings. Added by the master on these answers: a sweep of b (the relative scale of the FM term and the cross-entropy) over several orders of magnitude, with more seeds than the other factors, and a collapse detector for the zero flow (F_out*(S) and E tau near 0, f_hat_term near f_init) reported per arm as the fraction of seeds jailed; the author recalls a strong sensitivity to b and basins of attraction of the zero flow. DEC-303 (2026-12-10): this is a design-space study. Its factors are design choices to measure (composition, including 'continued'; refresh; the backward factor; b with the collapse detector; the parameterization; the variance-reduction candidates; reweighting), not readings of the 2025 runs; questions 2-13 of the archaeology are closed as 'not recorded' and need no answer. Arms that only match the 2025 code (the ErgodicFlow-recipe arms, Keras's eps and weight decay) are optional, run last if the budget allows. Planning run of 2026-12-10 (DEC-300), coordination: (a) the b sweep and the zero-flow collapse detector stay here, at the base initial scale; T-egf-loss-landscape-measure reuses these runs as its default-scale column and adds the initial-scale axis, the S² arm, the slices and the Hessian without rerunning them: record per run the detector's quantities every 1000 steps (F_out*(S), E τ, ‖f̂_term − f_init‖), run the sweep in both parameterizations if the budget allows (else the reversed one, the author's), and keep the checkpoints of one jailed and one trained run per parameterization for its slices; (b) model.parametrization = reversed is implemented by T-egf-repro-reversed, which runs first (priority 7 against 8): reuse that implementation and its tests; (c) T-egf-loss-landscape-theory (CPU, the master) may finish first and predict the jailing region in b: if so, place this sweep's b values across its predicted boundary, within the budget."
 added = "2026-12-09"
 proposed_by = "egf-planner (planning run of 2026-12-09, second: DEC-298 as amended by DEC-299)"
+
+# ------------------------------------------------------------------------------------------------
+# planning run of 2026-12-23: the open points of the waves of 2026-12-22/23 (DEC-303, DEC-305)
+
+[[target]]
+id = "T-egf-sg-four-moves-sharp"
+title = "Sharper gaps on 𝕋² for every translation, no cited Prop: ‖P_b‖ ≤ 92593/94400 for EGF's minimal four moves (gap 1807/94400 against 23/2640, 2.2 times better) and ‖P_b‖ ≤ (1 + 2√2)/4 for the unit shears (TU4), with equality at zero translations, by a four-cell weighted AM-GM certificate"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:spectral_gap_tori"]
+status = "ready"
+owner = "closer"
+priority = 7
+depends = ["T-egf-sg-gabber-galil", "T-egf-sg-burger-torus", "T-egf-sg-torus-domination"]
+evidence = "Added by the planning run of 2026-12-23 (SYNTHESIS.md, 'What the literature does not settle', item 4, and the open point 'sharper sampling-time bounds': every constant of Quant/ and Alpha/Torus is proportional to 1/(1 − ‖P‖)). The certificate below was found and checked by the planner OUTSIDE Lean (scratch scripts, not archived); it is a proof obligation, not a source. New file lean-egf/scaffold/EGFScaffold/SpectralGap/FourMovesSharp.lean; imports EGF.SpectralGap.GabberGalilTorus. Method: exactly gabberGalilTorus_sum_le (GabberGalilTorus.lean:408): for non-negative square-summable a on ℤ² with a 0 = 0, 2 a(z) a(Az) ≤ w_A(z) a(z)² + w_A(z)⁻¹ a(Az)² with w_{A⁻¹}(Az) w_A(z) = 1, so the form is at most sup_z ¼ Σ_A w_A(z); then normGap_of_oneSidedGap_zero / normGap_of_nonneg_test_zero (TorusDomination.lean:631, :613) and torusUniformKernel_gaps_of_normGap (BurgerTorus.lean:1226) for every translation. The frequencies move by A⁻ᵀ (inv_transpose_matS, inv_transpose_matT, BurgerTorus.lean:1012, :1021), so the tables below are used after swapping the two coordinates; S is unchanged up to sign. (1) MINIMAL FOUR MOVES, weights by the direction of z = (x, y) ≠ 0, for S(x,y) = (−y,x), S⁻¹, T(x,y) = (x+y,y), T⁻¹(x,y) = (x−y,y), with s = 183/200, t = 59/80, τ = 9/10, σ = 24/25. S and S⁻¹ have the same weight w_S: s if |x| > |y| > 0, 1/s if |y| > |x| > 0, 1 if |x| = |y|, σ if y = 0, 1/σ if x = 0. w_T: t if xy > 0; for xy < 0: 1/t if |x| > |y|, 1 if |y| > |x|, 1/τ if |x| = |y|; 1 if y = 0; τ if x = 0. w_{T⁻¹}(x, y) = w_T(−x, y). Largest row sum: ¼(2/s + t + 1) = 92593/94400 ≈ 0.980858, at |y| > |x| > 0; the row |x| > |y| > 0 gives ¼(2s + t + 1/t) ≈ 0.98084. The product relations and the bound were checked in exact arithmetic on all |x|, |y| ≤ 60; the weights depend on the cell only, so the proof is a finite case analysis. Statement: minimalMoves_normGap_sharp : ∀ b, NormGap (markovOp₀ …) (92593/94400), and minimalMoves_gaps_sharp in the form of minimalMoves_gaps (BurgerTorus.lean:1314). It improves the conditional 0.9824815 of T-egf-sg-cited-kesten, with no hypothesis: say so in SCOPE, without touching that file. (2) UNIT SHEARS {T^±1, U^±1}, U(x,y) = (x,y+x): on each open cell the weights are 1/√2, 1/√2 for the two moves going up, √2 for the move to the parent and 1 for the move across the axis, row sum 1 + 2√2; rays with ω = 7/8 for (1,0) → (1,±1) and 1/ω back, 1 for the fixed ray, 1/√2 up from |x| = |y|. So ‖P_b‖ ≤ (1 + 2√2)/4 ≈ 0.957107 for every b. (3) EQUALITY for the unit shears at b = 0: the primitive frequencies above (1, 1) form a binary tree (Stern-Brocot; depth = sum of the partial quotients) and the fourth move matches (x, y) with a frequency of the same depth in the neighbouring quadrant; the radial function 2^{−depth/2} cut at M levels has Rayleigh quotient → (1 + 2√2)/4. Pattern: exists_test_burgerMoves and norm_markovOp₀_burgerMoves_zero (GabberGalilTorus.lean:735, :790). Numerically 0.94407 at depth 16. (4) Optional: the exact norm of the minimal four moves at b = 0 stays OPEN; finer cells give numerically 0.98071, and finite blocks at least 0.97678 (|x|, |y| ≤ 300). A lower bound close to it by the two-type radial function may be added; an exact value is not asked for. Corrections: none. OQ-178 (a) quotes 23/2640; if it is ruled yes after this closes, the text can take the better constant."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-universal-criterion"
+title = "Universality without any invariant measure: a nonsingular policy is ε-universal iff every bounded superharmonic function is a.e. constant; hence every policy {T, T⁻¹} with T ergodic and λ-preserving and any positive weights is universal, the half-circle policy of T-egf-alpha-limits included"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:universality_true"]
+status = "ready"
+owner = "closer"
+priority = 7
+depends = ["T-egf-alpha-limits", "T-egf-alpha-kozlov"]
+evidence = "Added by the planning run of 2026-12-23, settling the point T-egf-alpha-limits left undecided (the conclusion of Theorem B.1 for a policy bounded below with no finite λ̂ ~ λ). The proofs below are the planner's, by hand; each step is a proof obligation. New file lean-egf/scaffold/EGFScaffold/Alpha/Liouville.lean; imports EGF.UniversalFamily, EGF.UniversalityErgodic, EGF.Alpha.Limits. Setting: lam a finite non-zero measure on a measurable S, π a Markov kernel. def IsSuperharmonic lam π g: g bounded measurable and ∫ g dπ(x) ≤ g(x) for lam-a.e. x. (1) NECESSITY, no nonsingularity: if g is superharmonic, bounded and not a.e. constant then ¬ IsUniversalPolicy lam π (UniversalFamily.lean:113). Proof: choose probabilities F_init, F_term ≪ lam with ∫ g dF_init < ∫ g dF_term; for every finite outflow F ≪ lam the defect D = F_init + Fπ − F_term − F has ∫ g dD ≤ ∫ g dF_init − ∫ g dF_term < 0, so the two errors are at least a constant over sup|g|. It strengthens isKernelErgodic_of_isUniversalPolicy (UniversalityErgodic.lean:1620), the case g = 1_A. (2) SUFFICIENCY, for lam.bind π ≪ lam: if every bounded superharmonic function is a.e. constant then IsUniversalPolicy lam π. Proof: L the transfer on L¹(lam); the closure of the convex cone {h − Lh : h ∈ L¹, h ≥ 0} is all of L¹₀; otherwise Hahn-Banach (ProperCone.hyperplane_separation_point, Mathlib/Analysis/Convex/Cone/Dual.lean:132, or geometric_hahn_banach_closed_point) gives a continuous functional non-negative on the cone and negative at some mean-zero φ; it is integration against a bounded g (no (L¹)* = L^∞ was found at the pin by a quick grep: for a finite measure restrict it to L², use Riesz there, and bound g from |ℓ(1_A)| ≤ ‖ℓ‖ lam A; a mathlib-scout question), g is superharmonic, hence constant, so ⟨g, φ⟩ = 0, a contradiction. Then truncate h to a bounded density. (3) universal_iff_superharmonic_const, (1) and (2) together; recover Theorem B.1 under ergodicity (universal_iff_ergodic, UniversalityErgodic.lean:1632): for an invariant finite λ̂ ~ λ the integral of g − πg against λ̂ is 0. (4) TWO MOVES: T : S ≃ᵐ S ergodic for the finite lam it preserves, p measurable with 0 < p < 1 a.e.: IsUniversalPolicy lam (stepKernel T p hp) (Limits.lean:221). Proof: d = g∘T − g satisfies p d ≤ (1 − p) d∘T⁻¹, so {d < 0} is mapped into itself by T, hence a.e. invariant; it is not conull, as ∫ d = 0; so d ≥ 0, d = 0 and g is constant. No integrability of log(p/(1 − p)), no continuity, no invariant measure. (5) Instances: the half-circle policy (halfCirclePolicy, irrational θ) is universal although it has no non-zero finite invariant measure ≪ λ (halfCircle_limits); one ergodic translation of 𝕋^d with its inverse, or one ergodic automorphism of 𝕋^d with its inverse, under ANY softmax head; assemble halfCircle_universal_without_invariant. Scope to disclose: two moves inverse to each other; p ≥ 3 moves with general weights are not covered, and universality can fail there (T-egf-alpha-not-universal). No rate. No corrections entry: v2's Theorem B.1 is not wrong, its hypothesis is not necessary; a strengthening belongs to the new iteration (DEC-303)."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-not-universal"
+title = "Weights bounded below do not give universality: five λ-preserving moves, a family stable under inverse whose group is ergodic, with weights in {1/8, 1/2}, form a policy that is not ε-universal, although the same moves with constant weights are universal"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:universality_true"]
+status = "planned"
+owner = "closer"
+priority = 8
+depends = ["T-egf-alpha-universal-criterion"]
+evidence = "Added by the planning run of 2026-12-23, from the same open point (SYNTHESIS.md, 'What the literature does not settle (α)', item 1): for state-dependent weights, ergodicity of the moves and a positive lower bound on the weights do not suffice. The construction is the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean; imports EGF.Alpha.Liouville once graduated, EGF.Alpha.Invariance, EGF.DefEGF. Space: S = ⊔ₙ Eₙ with λ(Eₙ) = 2^{−n−1}; convenient model ℕ × Fin 3 × circle with (Σ 2^{−n−1} δₙ) ⊗ uniform ⊗ Haar, Eₙ split into thirds Eₙʲ, j : Fin 3. Moves: Φ_j (j : Fin 3), an involution exchanging Eₙʲ with Eₙ₊₁ ∖ Eₙ₊₁ʲ for every n and fixing E₀ ∖ E₀ʲ (both have measure 2^{−n−1}/3; circle ≃ Fin 2 × circle by doubling), hence λ-preserving; Ψ and Ψ⁻¹, the rotation by an irrational angle of the whole of each level (the three thirds cyclically with an irrational cocycle, or any map ergodic on each Eₙ). (1) The family is λ-preserving, stable under inverse and group-ergodic: an invariant set is null or full on each level by Ψ, and the Φ_j link consecutive levels. (2) Weights: at x ∈ Eₙʲ, 1/2 on Φ_j (one level up) and 1/8 on each of the other four; measurable, ≥ 1/8, sum 1. (3) g = 2^{−n} on Eₙ is superharmonic: for n ≥ 1, ½·2^{−n−1} + 2·⅛·2^{−n+1} + 2·⅛·2^{−n} = 2^{−n}; for n = 0 the left side is ½·½ + ½ = 3/4 ≤ 1. It is bounded and not constant, so the policy is not universal by T-egf-alpha-universal-criterion (1). (4) Consequences: no finite invariant λ̂ ≪ λ, λ̂ ≠ 0 (T-egf-alpha-kozlov, isUniversalPolicy_of_invariant); with constant positive weights the same moves are universal (λ invariant, ergodic). Assemble weights_bounded_below_not_universal. Scope to disclose: measurable weights and piecewise-defined moves; for CONTINUOUS weights, and for affine moves of 𝕋² or rotations of S², universality under weights bounded below stays open. What it says of the paper: nothing printed is refuted (Theorems 3.5 and 3.6 need one good member of the family); it bears on trained policies."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-quant-lower-bound"
+title = "Lower bounds on the sampling time (DEC-305 (2)): for any λ-preserving policy, F_init ≤ Kλ and P(s_τ ∈ B) ≥ q give 𝔼τ ≥ q²/(2Kλ(B)), so the factor M of the upper bounds is unavoidable; for conductance weights with a constant (A/a)²; for any weights on p moves only a logarithmic bound"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:sampling_theorem"]
+status = "ready"
+owner = "closer"
+priority = 8
+depends = ["T-egf-quant-stopping", "T-egf-quant-alpha", "T-egf-alpha-conductance"]
+evidence = "Added by the planning run of 2026-12-23 (SYNTHESIS.md, 'What the literature does not settle (quantitative)', item 2: lower bounds on 𝔼τ from bounded densities; V5, 'is O(log(1/ε)/gap) the right order?'). The arguments are the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/Quant/LowerBound.lean; imports EGF.Quant.Stopping, EGF.Quant.Alpha, EGF.Alpha.Conductance. Setting: F a GenerativeFlow with policy π on (S, lam), F_init a probability with F_init ≤ K • lam, s_τ the sampled state under F.pathLaw (Sampling.lean:825), τ ≥ 1. (1) One step: the law of s_t, on the event that the chain has not stopped, is at most F_init π^{t−1} (pathLaw_map_state, :1291, or chainLaw_eq, :1598; occ_succ, :250); so if lam π ≤ lam, P(τ ≥ t, s_t ∈ B) ≤ K lam(B). (2) λ-PRESERVING WEIGHTS (constant weights included): with κ = K lam(B) and q = P(s_τ ∈ B), P(τ > n) ≥ q − nκ for every n, hence 𝔼τ = Σ_{n≥0} P(τ > n) ≥ q²/(2κ). (3) For a flow with virtual errors: q ≥ F_term(B) − ε by the sampling theorem (sampling_theorem, :1636, with the ½-normalized distance: state the constant exactly). Concrete instance, minimal four moves at any translation, F_init = λ, F_term = M 1_B λ with λ(B) = 1/M: 𝔼τ ≥ (1 − ε)² M/2, against the upper M(T + 1) + 1: the order M is right up to the factor log(1/ε)/gap. At M = 10, ε = 1/100: at least 4.9. (4) CONDUCTANCE CLASS (T-egf-alpha-conductance): λ̂ = hλ invariant with h ∈ [a/A, A/a]: F_init ≤ K (A/a) λ̂ and λ̂(B) ≤ (A/a) λ(B), so 𝔼τ ≥ (a/A)² q²/(2Kλ(B)); e^{−4B} for edge-symmetric logits in [−B, B]. (5) ANY WEIGHTS on p ≥ 2 invertible λ-preserving moves: λπ ≤ pλ, so P(τ ≥ t, s_t ∈ B) ≤ K p^{t−1} λ(B); if q ≥ 2Kλ(B), 𝔼τ ≥ (q/2)(⌊log_p(q/(2Kλ(B)))⌋ + 1). Reading for the experiments (T-egf-alpha-policy-diagnostic): a trained flow whose 𝔼τ is below (2) steers, i.e. its weights are far from λ-preserving. Whether log M is attained by some weights is open and not asked for. Each theorem with one concrete instance. No corrections entry."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-sg-torus-dim"
+title = "Explicit gaps on 𝕋^d for every d ≥ 2 with no cited Prop: the 𝕋² moves placed on r pairs of coordinates covering {1, …, d} give 1 − ‖P_b‖ ≥ g·m/r for every translation, g the 𝕋² gap and m the least number of pairs through a coordinate; 2d moves suffice for d even, with a gap of order 1/d"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:spectral_gap_tori"]
+status = "ready"
+owner = "closer"
+priority = 8
+depends = ["T-egf-sg-burger-torus", "T-egf-sg-torus-domination", "T-egf-sg-cited-kesten"]
+evidence = "Added by the planning run of 2026-12-23, for '𝕋^d, d ≥ 3, without a cited Prop'; the argument is the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean; imports EGF.SpectralGap.BurgerTorus, .TorusDomination, .GabberGalilTorus, .CitedKesten (for elemSL only). Setting: a finite family of pairs e = (i, j), i ≠ j in Fin d, of size r ≥ 1; on each pair a 2 × 2 family A_1..A_p of integer matrices of determinant ±1, symmetric (closed under inverse), acting on the coordinates (i, j) and as the identity elsewhere (def embedPair i j A : Matrix (Fin d) (Fin d) ℤ); any translations in 𝕋^d; uniform weights 1/(rp). (1) The hypothesis on 𝕋²: a one-sided bound c < 1 at zero translations for the 2 × 2 family (c = 2617/2640 for the minimal four moves, minimalMoves_oneSidedGap, BurgerTorus.lean:1136; √3/2 for Sanov4). Keep c generic, so that T-egf-sg-four-moves-sharp plugs in. (2) At zero translations and for a ≥ 0 in ℓ²(ℤ^d ∖ 0): fibre ℤ^d over the coordinates outside e; on each fibre the form of the pair e is at most c on (k_i, k_j) ≠ 0 and is the identity on (k_i, k_j) = 0. Sum over e: the form is at most 1 − ((1 − c)/r) · #{e : (k_i, k_j) ≠ 0}, and k ≠ 0 has a non-zero coordinate, met by at least m pairs. (3) Hence OneSidedGap at zero translations and, by the domination (normGap_of_oneSidedGap_zero, TorusDomination.lean:631), ‖P_b‖ ≤ 1 − (1 − c) m/r for every b, with summable L²-mixing and universality through torusUniformKernel_gaps_of_normGap (BurgerTorus.lean:1226). (4) Instances: all pairs (unit shears: the elementary matrices): m/r = 2/d, compared with elemSL_gaps_of_kkn (CitedKesten.lean:1651), which is conditional; disjoint pairs {1,2}, {3,4}, … for d even (2d moves, m/r = 2/d); d odd with ⌈d/2⌉ pairs, one overlapping (m/r = 1/⌈d/2⌉). With 23/2640 this is 23/(1320 d) for d even. (5) The order 1/d is right for disjoint pairs: at b = 0, functions of one pair of coordinates give 1 − ‖P₀‖ ≤ (1 − ‖P₀^{𝕋²}‖)/r. Bears on Section 6's remark on higher dimension (v1 l.698) as new theory only; no corrections entry. d = 1 is excluded."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-quant-exact-generic"
+title = "Exact universality fails generically on 𝕋²: one bounded f_init, arbitrarily close to 1, has no exact finite outflow to the uniform target for a dense G_δ of translations of the minimal four moves, and for every translation of any prescribed countable set (Baire)"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["def:universal_family"]
+status = "ready"
+owner = "closer"
+priority = 9
+depends = ["T-egf-quant-exact", "T-egf-quant-linfty"]
+evidence = "Added by the planning run of 2026-12-23, on the point T-egf-quant-exact left open (its question: 'whether one f_init defeats all translations at once'). The Baire argument is the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/Quant/ExactGeneric.lean; imports EGF.Quant.Exact. Notation of EGF/Quant/Exact.lean: G_b = greenSol for torusUniformKernel minimalMoves b, uniform one-sided gap c = 1 − 23/2640 in b. Work in the complete space Z of φ ∈ L^∞(𝕋²) with ∫ φ = 0 (closed in Lp ℝ ⊤; topToL2Zero, Exact.lean:734), or in bounded measurable functions modulo a.e. equality. (1) E(b, N) = {φ ∈ Z : G_b φ ≥ −N a.e.} is closed (G_b continuous on L², L^∞ → L² continuous). (2) It has empty interior. If it contained the ball of radius r at φ₀, let H = |G_b φ₀|, A = {H ≤ K} of positive measure; a slow function centred INSIDE A (wordRamp of a small B ⊂ A, LInfty.lean:229; exists_slow, :450, takes B from HasSmallSets, so first prove the version with B ⊂ A, A of positive measure: 𝕋² has no atoms) gives f with f ≥ n on B, mean zero, |f − L_b f| ≤ 1; then φ₀ − r (f − L_b f) is in the ball and its image by G_b is at most K − rn on B, below −N for n large. (3) So for each b the set of φ with an exact finite outflow to the uniform target is meagre in Z (isFlowMatching_greenSol_add, leastMass_ne_top_iff: an exact outflow exists iff G_b φ is bounded below), and so is its union over a countable set of b's (Baire: Mathlib/Topology/Baire). Scaling by δ keeps |f_init − 1| ≤ δ and f_init ≥ 0. Statement: ∀ countable C, ∀ δ > 0, ∃ f_init measurable, |f_init − 1| ≤ δ, ∫ f_init = 1, ∀ b ∈ C, no finite F_out is flow matching for (f_init λ, λ). (4) Dense G_δ of translations: b ↦ G_b φ is continuous into L²(𝕋²) (resolvent identity G_b − G_b' = G_b (L_b − L_b') G_b', ‖G_b‖ ≤ 1/(1 − c), and strong continuity of translations in L²), so {b : ess inf G_b φ < −N} is open; it contains a countable dense set for the φ of (3); intersect over N. Corollary: with uniform weights and translations in a countable set (all those representable in floating point), the affine toroidal family is not universal in the sense of Definition 3.2 as printed: one f_init defeats them all; ε-universality is untouched. (5) Optional: the same for constant positive weights (countably many), each with its own gap by comparison with the uniform ones. OPEN, not asked for: every translation at once (an uncountable union of meagre sets), Haar-almost every translation, state-dependent weights. Do not claim them. Corrections: strengthens C-18's refutation; C-18's text is unchanged."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-density-tails"
+title = "The invariant density of a state-dependent policy has two-sided polynomial tails: for weights αᵢ ≥ a and moves with a uniform norm gap ρ < 1, any invariant density h satisfies λ{h < aⁿ u} and λ{h > a⁻ⁿ v} ≤ C κⁿ, so h and 1/h are in some L^s, s > 0 explicit"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:universality_true"]
+status = "ready"
+owner = "closer"
+priority = 9
+depends = ["T-egf-alpha-near-constant", "T-egf-alpha-kozlov", "T-egf-sg-gabber-galil"]
+evidence = "Added by the planning run of 2026-12-23, in place of 'an L^∞ or a lower bound on the invariant density in the near-constant class' (SYNTHESIS.md, α, item 2; T-egf-quant-alpha's open point). A true essential bound is not claimed either way: no L^∞ theory exists here (T-egf-quant-linfty) and no route was found; this weaker form needs no near-constancy. The argument is the planner's, by hand. New file lean-egf/scaffold/EGFScaffold/Alpha/DensityTails.lean; imports EGF.Alpha.NearConstant, EGF.Alpha.Kozlov, EGF.SpectralGap.GabberGalilTorus. Setting: lam a probability, Φ : Fin p → X ≃ᵐ X λ-preserving, w = 1/p, NormGap (markovOp₀ ℝ w hΦ) ρ with ρ < 1; α an EGF weight family with αᵢ ≥ a > 0 a.e.; h ≥ 0 integrable with transferFun Φ α h = h a.e. (Invariance.lean:234). (1) Harnack along the moves: h ≥ a (h ∘ Φᵢ⁻¹) a.e. for every i, i.e. h(Φᵢ x) ≥ a h(x). (2) Expansion: if Φᵢ⁻¹(A) ⊆ B a.e. for every i, or Φᵢ(A) ⊆ B for every i, then λ(A) ≤ λ(B) (λ(B) + ρ² (1 − λ(B))) (Cauchy-Schwarz between 1_A and the transfer, or the average, of 1_B). (3) Tails: with A = {h < a u}, B = {h < u}: λ{h < aⁿ u} ≤ κⁿ λ{h < u}, κ = 1 − (1 − ρ²)(1 − λ{h < u}) < 1 as soon as λ{h < u} < 1; the same with {h > v/a} and {h > v}. (4) Hence 1/h and h are in L^s(λ) for s < log(1/κ)/log(1/a), with explicit bounds; and h > 0 a.e. again when h ≠ 0 (T-egf-alpha-kozlov (1) by another route). (5) Near-constant class: ‖h − 1‖₂ ≤ η gives λ{h < 1/2} ≤ 4η² (Chebyshev), which fixes u = 1/2. (6) Instances: Sanov4 (ρ = √3/2) and the minimal four moves (ρ = 2617/2640), a = 1/8, with s computed. The exponents are small (as λ{h < u} → 0 at best about 0.14 for Sanov4 and 0.008 for the minimal moves): say so. For that reason no sampling-time bound is planned from it (an 𝔼τ of order ε^{−4/s}). No corrections entry."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-quant-sharp-constants"
+title = "The worked sampling times with the sharper 𝕋² gaps: Quant.Families, Quant.Alpha and Quant.PathAverage re-instantiated at 1 − ‖P‖ ≥ 1807/94400 (minimal four moves) and (3 − 2√2)/4 (unit shears)"
+stream = "lean"
+kind = "close"
+paper = "egf"
+labels = ["theo:universality_tori"]
+status = "planned"
+owner = "closer"
+priority = 10
+depends = ["T-egf-sg-four-moves-sharp", "T-egf-quant-families", "T-egf-quant-alpha", "T-egf-quant-mse"]
+evidence = "Added by the planning run of 2026-12-23 ('sharper sampling-time bounds'). Instantiation only: no new method; the graduated files are not edited. New file lean-egf/scaffold/EGFScaffold/Quant/SharpConstants.lean; imports EGF.SpectralGap.FourMovesSharp once graduated, EGF.Quant.Families, EGF.Quant.Alpha, EGF.Quant.PathAverage. (1) minimalMoves_quantitative_universality (Quant/Universality.lean:574) with c = 92593/94400: at F_init = λ, M = 10, ε = 1/100 the planner computes T + 1 = 296 and 𝔼τ ≤ 2961 + 1/200, against 652 and 6521 (recompute in Lean: rounding). (2) TU4 with (1 + 2√2)/4: T + 1 = 131, 𝔼τ ≤ 1311 + 1/200. (3) The three α-classes: replace 23/2640 by 1807/94400 in the λ-preserving, edge-symmetric and near-uniform statements (Quant/Alpha.lean:553, :566, :623), the near-uniform class growing to δ < 1807/94400. (4) The path-average factor (1 + c)/(1 − c) = 186993/1807 ≈ 103.5 against 5257/23 ≈ 228.6. (5) The list of superseded worked numbers, for the curation notes. Drop this target if the closer of T-egf-sg-four-moves-sharp delivers it as an annex."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-reaudit-marked"
+title = "Re-audit, pass 1 of 4: the eight packages of the certified labels and of the loss, graduated on a minor audit with fixes never re-audited"
+stream = "lean"
+kind = "tooling"
+paper = "egf"
+status = "ready"
+owner = "master"
+package = "lean-egf"
+priority = 8
+depends = []
+evidence = "Added by the planning run of 2026-12-23: lean-egf/docs/CAMPAIGN.md:149-150 graduates only a file whose last audit is clean. 39 packages (about 45,000 lines) graduated up to the morning of 2026-12-22 have a last audit 'minor' and no re-audit after the fixes; the four passes cover them all. This pass (last audit round and its findings): T-egf-backward-policy (AUDIT-1, 3), T-egf-headline (Defs.lean and Universality.lean; AUDIT-2, 3), T-egf-sampling (AUDIT-1, 3), T-egf-sampling-corollaries (AUDIT-1, 4), T-egf-universality (UniversalFamily.lean; AUDIT-1, 4), T-egf-families-of-record (AUDIT-1, 4), T-egf-def-egf (AUDIT-1, 1), T-egf-loss (AUDIT-1, 4; no label marked, but it anchors the sign correction). First because the ledger's closure rests on them. Dispatch target-auditor once per file, read-only, in parallel within the loop's caps; each writes AUDIT-n.json in the file's own campaign directory. Scope of each: were the last audit's findings fixed in the file as it stands; is every sentence of the module docstring, SCOPE and the declaration docstrings true (the known failure mode: the eight files re-audited on 2026-12-23 had no wrong theorem, one false docstring sentence and four curation notes missing hypotheses); a concrete instance of every added hypothesis; and the master's text about the file (papers/egf/certificate/curation.toml, lean-egf/kb/entries, the roadmap title). Build and axioms: rerun only if the file changed since its last audit. Fixes are docstrings and notes only, by the master, each re-audited; a wrong THEOREM is a major finding and becomes a closer's target. Then make -C lean-egf check once, and the ledger if a note changed."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-reaudit-anchors"
+title = "Re-audit, pass 2 of 4: eight files that anchor applied corrections (families, ergodicity, mixing, witnesses)"
+stream = "lean"
+kind = "tooling"
+paper = "egf"
+status = "planned"
+owner = "master"
+package = "lean-egf"
+priority = 9
+depends = ["T-egf-reaudit-marked"]
+evidence = "Added by the planning run of 2026-12-23, as T-egf-reaudit-marked (its evidence has the rule and the count): T-egf-inflow-nonsingular (AUDIT-1, 5 findings), T-egf-mixing-criteria (AUDIT-1, 5), T-egf-families (TorusFamilies.lean; AUDIT-3, 3), T-egf-families-sphere (SphereFamilies.lean; AUDIT-1, 4), T-egf-universality-ergodic (AUDIT-1, 3), T-egf-correction-witnesses (AUDIT-1, 3), T-egf-tori-minimal (AUDIT-1, 6), T-egf-sphere-dense-ergodic (AUDIT-1, 4). v2's applied corrections name their declarations. Dispatch target-auditor once per file, read-only, in parallel within the loop's caps; each writes AUDIT-n.json in the file's own campaign directory. Scope of each: were the last audit's findings fixed in the file as it stands; is every sentence of the module docstring, SCOPE and the declaration docstrings true (the known failure mode: the eight files re-audited on 2026-12-23 had no wrong theorem, one false docstring sentence and four curation notes missing hypotheses); a concrete instance of every added hypothesis; and the master's text about the file (papers/egf/certificate/curation.toml, lean-egf/kb/entries, the roadmap title). Build and axioms: rerun only if the file changed since its last audit. Fixes are docstrings and notes only, by the master, each re-audited; a wrong THEOREM is a major finding and becomes a closer's target. Then make -C lean-egf check once, and the ledger if a note changed."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-reaudit-constants"
+title = "Re-audit, pass 3 of 4: eight files on which every explicit constant of the quantitative work rests"
+stream = "lean"
+kind = "tooling"
+paper = "egf"
+status = "planned"
+owner = "master"
+package = "lean-egf"
+priority = 9
+depends = ["T-egf-reaudit-anchors"]
+evidence = "Added by the planning run of 2026-12-23, as T-egf-reaudit-marked: T-egf-sg-operators (AUDIT-1, 3 findings), T-egf-sg-bridges (AUDIT-1, 8), T-egf-sg-torus-domination (AUDIT-1, 2), T-egf-sg-burger-torus (AUDIT-1, 3), T-egf-sg-relations (AUDIT-1, 2), T-egf-quant-torus (Quant/Universality.lean; AUDIT-1, 3), T-egf-quant-stopping (AUDIT-1, 2), T-egf-alpha-preserving (AUDIT-1, 4). Dispatch target-auditor once per file, read-only, in parallel within the loop's caps; each writes AUDIT-n.json in the file's own campaign directory. Scope of each: were the last audit's findings fixed in the file as it stands; is every sentence of the module docstring, SCOPE and the declaration docstrings true (the known failure mode: the eight files re-audited on 2026-12-23 had no wrong theorem, one false docstring sentence and four curation notes missing hypotheses); a concrete instance of every added hypothesis; and the master's text about the file (papers/egf/certificate/curation.toml, lean-egf/kb/entries, the roadmap title). Build and axioms: rerun only if the file changed since its last audit. Fixes are docstrings and notes only, by the master, each re-audited; a wrong THEOREM is a major finding and becomes a closer's target. Then make -C lean-egf check once, and the ledger if a note changed."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-reaudit-rest"
+title = "Re-audit, pass 4 of 4: the remaining fifteen files (literature bridges, refutations, tests, estimators); the pass may be split in two"
+stream = "lean"
+kind = "tooling"
+paper = "egf"
+status = "planned"
+owner = "master"
+package = "lean-egf"
+priority = 10
+depends = ["T-egf-reaudit-constants"]
+evidence = "Added by the planning run of 2026-12-23, as T-egf-reaudit-marked: T-egf-alpha-invariance (AUDIT-1, 3 findings), T-egf-alpha-kozlov (3), T-egf-loss-landscape-lean (5), T-egf-sg-burger-cones (5), T-egf-sg-certificates (2), T-egf-sg-cited-bg-norm (2), T-egf-sg-cited-cg (1), T-egf-sg-estimator-torus (3), T-egf-sg-r6-dense (3), T-egf-sg-refute-sphere-plane (AUDIT-2, 2), T-egf-sg-refute-torus (AUDIT-2, 2), T-egf-sg-sphere-moments (1), T-egf-sg-sphere-tests (2), T-egf-sg-torus-fourier (1), T-egf-spectral-gap-so3 (3). If passes 1 to 3 found nothing beyond wording, a docstring-and-notes check without rebuilding is enough here. Dispatch target-auditor once per file, read-only, in parallel within the loop's caps; each writes AUDIT-n.json in the file's own campaign directory. Scope of each: were the last audit's findings fixed in the file as it stands; is every sentence of the module docstring, SCOPE and the declaration docstrings true (the known failure mode: the eight files re-audited on 2026-12-23 had no wrong theorem, one false docstring sentence and four curation notes missing hypotheses); a concrete instance of every added hypothesis; and the master's text about the file (papers/egf/certificate/curation.toml, lean-egf/kb/entries, the roadmap title). Build and axioms: rerun only if the file changed since its last audit. Fixes are docstrings and notes only, by the master, each re-audited; a wrong THEOREM is a major finding and becomes a closer's target. Then make -C lean-egf check once, and the ledger if a note changed."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-correct-series-caption"
+title = "One wording, two places: the outflow comes from the partial sums of a convergent series (C-81)"
+stream = "paper"
+kind = "correct"
+paper = "egf"
+status = "ready"
+owner = "corrector"
+priority = 8
+depends = ["T-egf-adopt-dec141", "T-egf-quant-exact", "T-egf-repro-report-ablations"]
+evidence = "Added by the planning run of 2026-12-23 from the journal entries of 2026-12-22 23:30 and 2026-12-23 00:50. Two edits of main.tex at c48e1dd: l.805 and l.906 (C-81). The two-spirals caption (C-82, l.1584) was taken out by the master on 2026-12-23: no ruling covers it, it waits on the author. The master adopts C-81 (DEC-141; its anchors and refutation are graduated) before dispatching, since the corrector applies adopted entries only. The checker reads C-81 against EGF.minimalMoves_series_not_liftable and against v2 l.770 and l.921, which stay as they are. Then T-egf-v3-package."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-v3-package"
+title = "Rebuild the v3 candidate after the batch of C-81 and C-82: the 'Changes from version 2' section regenerated, the tarball and the preview, for the author's review"
+stream = "paper"
+kind = "tooling"
+status = "planned"
+owner = "master"
+package = "none"
+priority = 10
+depends = ["T-egf-v2-package", "T-egf-correct-series-caption"]
+evidence = "Added by the planning run of 2026-12-23: T-egf-v2-package is done at c48e1dd, before C-81 and C-82. Same procedure (DEC-306): replace the generated section by tools/corrections.py errata --format tex --since 166f242, latexmk, source_v2.tar.gz and preview_v2.pdf overwritten and checked with pdflatex alone; never upload. If OQ-178 is ruled yes first, plan its batch and make this target depend on it, so that the package is built once."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-head-pilot"
+title = "CPU pilot: a softmax head with edge-symmetric logits (explicit invariant measure, certified gap) against the ordinary head and uniform weights, small networks on 𝕋²"
+stream = "repro"
+kind = "repro"
+status = "ready"
+owner = "experimenter"
+priority = 7
+depends = ["T-egf-alpha-conductance", "T-egf-alpha-torus", "T-egf-quant-alpha", "T-egf-ablation-generators-gaps"]
+evidence = "Added by the planning run of 2026-12-23 (DEC-303, DEC-305: a new experiment, not a reproduction of a figure). CPU only (scripts/guard.py without --gpu), so it does not wait for the GPU. QUESTION: what does putting the policy in the certified class cost or gain, at equal size, in exact TV, 𝔼τ and training stability? A pilot is meaningful for this PAIRED comparison (same seeds, sizes and steps, exact TV on a grid) and not for absolute quality: it does not compare with Table nll or the 4x128 results. HEAD (new option model.alpha.head = edge_symmetric, reusing the alpha MLP q): s_i(x) = ½ (u_i(x) + u_{bar i}(Φ_i x)), u = B tanh(q/B), α = softmax(s); then s_i(x) = s_{bar i}(Φ_i x) and |s| ≤ B, the hypotheses of EGF.Alpha.Conductance; it needs Φ_{bar i} = Φ_i⁻¹ exactly, so tie_inverse = true in ALL arms. Unit tests before any run: the edge symmetry; h ∝ Σ_i exp(s_i) invariant on the grid (transfer residual); the closed-form inflow with the new head. The head re-evaluates q at Φ_i x: measure its cost per step first. ARMS, forward parameterization: free softmax; edge-symmetric with B = 0.5, 2 and 8 (certified factor e^{−2B}: 0.37, 0.018, 1e−7, so the B = 8 certificate is empty in practice: say so); uniform weights α = 1/4 (f_out* alone trained). BASE: minimal four moves, targets checkerboard and two spirals, nets 2x64, periodic encoding, B = 128 paths per direction, t_max 20, kappa batch 512, b 10, R 0.01, 10000 steps, lr 1e-3, 3 seeds: 30 runs. MEASURED by the planner on node1 at load 32 to 40 (4 threads): 39 ms a step for the free head at this size, so about 6.5 min a run; the paper-size base (4x128, B 256, t_max 50) took 1.5 s a step on 8 threads, about 8.5 h a run, so it is out of reach on CPU. The cost of the edge-symmetric head is not measured. If the queue would exceed 8 h, drop the two-spirals target first, then a seed. At most 8 threads in all: other loops build Lean here. GATE, fixed in the config before the queue: the free head must reach exact TV ≤ 0.30 on the checkerboard for 2 of 3 seeds (the 4x128 base: 0.097 ± 0.034); otherwise double the steps once, else stop and report that the size is too small. REPORT: exact TV, NLL, 𝔼τ and F_out*(S), truncated fraction, transient collapses, per arm with paired differences; the realised logit range and the certified gap with its declaration (EGF.Alpha.Torus: 23/2640 · e^{−2B}; T-egf-sg-four-moves-sharp's constant if graduated); 𝔼τ beside the certified upper bound, which concerns a constructed flow of the same policy and NOT the trained f_out*: never read it as a guarantee on the trained sampler. No significance claim from 3 seeds beyond the paired differences. results/T-egf-alpha-head-pilot/, REPORT.md generated from CSVs. The GPU version is T-egf-alpha-head."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-policy-diagnostic"
+title = "What trained policies look like (CPU, checkpoints only, no training): invariant density, distance to the three certified classes, spectral gap on a grid, and 𝔼τ against the lower bounds, for the finished 𝕋² and S² runs"
+stream = "repro"
+kind = "repro"
+status = "planned"
+owner = "experimenter"
+priority = 8
+depends = ["T-egf-quant-lower-bound", "T-egf-alpha-head-pilot"]
+evidence = "Added by the planning run of 2026-12-23. It uses the new theory on existing runs: runs/T-egf-ablation-generators (30 𝕋² and 18 S² runs), runs/T-egf-repro-torus-il and runs/T-egf-repro-reversed (checkpoint.pt present; runs/ is on node1 only). No training, CPU. Per checkpoint: (1) S_α = Σ_i α_i∘Φ_i⁻¹ on the grid: sup and L² distance to 1 (λ-preserving class); min and max of α; δ = Σ_i ‖α_i − 1/p‖_∞ against the certified thresholds (near-uniform class); the edge asymmetry of the logits where inverses are paired, translations tied or not (T-egf-alpha-torus proves nothing about where a trained head falls: this measures it). (2) The invariant density h of the trained policy by iterating the grid transfer (Ulam cells, two resolutions, long-trajectory check): min, max, quantiles, and whether it stabilises under refinement; a numerical estimate, not a certificate. (3) The second singular value of the grid operator on mean-zero functions relative to λ̂, at two resolutions, labelled as an estimate that finite blocks bias (SYNTHESIS.md, Q3). (4) 𝔼τ against T-egf-quant-lower-bound (2), maximised over the superlevel sets B of the realised terminal density: a run below the λ-preserving bound steers; and against the logarithmic bound (5), which holds for any weights. Expected informative case: S² volcano, 𝔼τ between 8.6 and 26 with a concentrated target; the checkerboard (M = 2, 𝔼τ ≈ 1.5) gives a bound of about 1 and says nothing. Pre-register the quantities; no correlation claim across families beyond what 2 seeds allow. results/T-egf-alpha-policy-diagnostic/. It waits for the pilot only because experimenters run one at a time and its head code serves (1)."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-alpha-head"
+title = "GPU: the edge-symmetric head against the ordinary one at the reproduced sizes, on 𝕋² (4x128 checkerboard, two spirals) and S² (volcano)"
+stream = "repro"
+kind = "repro"
+status = "planned"
+owner = "experimenter"
+priority = 9
+depends = ["T-egf-alpha-head-pilot", "T-egf-ablation-loss-buffer"]
+evidence = "Added by the planning run of 2026-12-23. GPU, node1, one job at a time, behind T-egf-ablation-loss-buffer (the GPU is held by a vLLM process, 23 of 24 GB, on 2026-12-23). The arms the pilot leaves standing, at the base of T-egf-ablation-generators: 𝕋² minimal four moves with tied inverses, 4x128, 20000 steps, 3 seeds (the free head must be rerun with tied inverses: the finished ST4 runs are untied); S² R6, volcano, 25000 steps, 2 seeds, where the certified gap is conditional (Bourgain-Gamburd as a named Prop) and is reported as such. Budget: 𝕋² 11 min a free run, S² about 21 min, the edge-symmetric head more (factor from the pilot); cap 10 GPU-hours. Same report as the pilot. Drop it if the pilot shows no difference beyond seed noise in TV, 𝔼τ and stability, and say so."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"
+
+[[target]]
+id = "T-egf-torus-dim"
+title = "GPU: EGFs on 𝕋^d, d = 2, 4, 6, with the 2d covering moves of T-egf-sg-torus-dim: does the training cost follow the certified gap of order 1/d?"
+stream = "repro"
+kind = "repro"
+status = "planned"
+owner = "experimenter"
+priority = 10
+depends = ["T-egf-sg-torus-dim", "T-egf-ablation-loss-buffer"]
+evidence = "Added by the planning run of 2026-12-23. Section 6 says the experiments are limited to low dimension and asks how many moves are needed; T-egf-sg-torus-dim gives 2d moves with a gap of order 1/d for every translation. GPU, node1. Targets with an exact density: products over coordinate pairs of the 𝕋² checkerboard (exact NLL and entropy in every d), and one non-product target (the product tilted by a low-frequency coupling, its constant by quadrature at d = 4). Families: disjoint pairs (2d moves); all pairs at d = 4 (24 moves, the same certified order); 2d translations as the control with no gap. Nets 4x128 at d = 2, width scaled once and fixed in the config; exact NLL minus entropy on held-out points, 𝔼τ, F_out*(S), pairwise marginal TV. 3 dimensions × 2 families + the all-pairs arm, 2 seeds; time one run per dimension first, cap 12 GPU-hours. For product targets M grows like 2^{d/2}: read 𝔼τ with T-egf-quant-lower-bound's M/2 beside it. The generators ablation found no gap-against-metric correlation at d = 2: a flat result is an acceptable outcome and is reported as measured."
+added = "2026-12-23"
+proposed_by = "egf-planner (planning run of 2026-12-23)"

@@ -1316,3 +1316,35 @@ corrected = '''v2 l.307 (C-30's text): ``\dots\ has spectral radius $<1$ on the 
 summary = "The spectral radius of the summable-mixing criterion is Gelfand's, lim ||T^n||^(1/n), i.e. some power of the operator is a strict contraction on mean-zero functions (Conze-Guivarc'h's property (SG)); the real spectrum of the operator on real densities can be empty."
 batch = "T-egf-correct-spectral-radius"
 v2_commit = "746f0f7"
+
+# --------------------------------------------------------------------------------------------
+# Planning run of 2026-12-23: two wordings (T-egf-quant-exact's findings; the reproduction report,
+# section 13)                                                                batch C-series-caption
+
+[[correction]]
+id = "C-81"
+label = "theo:universality_true"
+where = "The two sentences saying that summable mixing gives the outflow as a convergent series: Section 6's first limitation, and the text after Theorem B.1"
+printed = ["main.tex:697", "main.tex:775"]
+kind = "gap"
+finding = '''Found by T-egf-quant-exact (REPORT.json, findings; AUDIT-1 judged it a wording matter). The wording is not v1's own: v1 l.697 and l.775 are the lines whose replacements carry it. v2 (c48e1dd) l.805, C-56's text for v1 l.697 as amended by C-72: 'under which, for lambda invariant and lambda-hat = lambda, the outflow is a convergent series'; v2 l.906, C-29's text for v1 l.775 as amended by C-72: 'summable L2-mixing with lambda-hat = lambda gives the outflow as a convergent series'. For an EXACT outflow this is false: on T^2 with EGF's minimal four moves, uniform weights and any fixed translations (lambda invariant, L2 gap 23/2640, so summably mixing with lambda-hat = lambda), there are bounded f_init arbitrarily close to 1 for which the series of densities converges in L2(lambda) but its sum is not essentially bounded below, so no finite multiple of lambda lifts it to a non-negative outflow (EGF.minimalMoves_series_not_liftable, EGF/Quant/Exact.lean:1048). For the epsilon-exact outflow the context means it is loose: what is an outflow is a partial sum lifted by a multiple of lambda (EGF.tvMass_construction; with a rate, EGF.quantitative_universality_of_powContraction), and the multiple depends on the partial sum. v2 l.770 (C-39: 'can be obtained from the partial sums of a series whose sum is a fixed point') and l.921 (C-21's remark: 'its partial sums, lifted by a multiple of lambda, give the outflow directly') already say it right and are not edited. Not covered by C-18 (Definition 3.2), C-29, C-39, C-56 or C-72, all applied. Not an entry: l.770's last sentence proposes a DEQ-EGF whose f_out is a fixed point; it is a proposal, not a claim, though for such f_init no non-negative finite fixed point exists.'''
+refutation = ["EGF.minimalMoves_series_not_liftable"]
+anchor = ["EGF.quantitative_universality_of_powContraction", "EGF.tvMass_construction", "EGF.minimalMoves_series_not_liftable"]
+basis = ["DEC-141"]
+status = "adopted"
+added_hypotheses = []
+corrected = '''v2 l.805 (at c48e1dd): ``but under which, for $\lambda$ invariant and $\widehat\lambda=\lambda$, the outflow is obtained from the partial sums of a convergent series (the remark after its proof), is more subtle.'' for ``but under which, for $\lambda$ invariant and $\widehat\lambda=\lambda$, the outflow is a convergent series (the remark after its proof), is more subtle.''; v2 l.906: ``When $\lambda$ itself is invariant, summable $L^2$-mixing with $\widehat\lambda=\lambda$ (Definition~\ref{def:summably_mixing}) gives the outflow from the partial sums of a convergent series (see the remark after the proof); universality itself needs only ergodicity.'' for ``\dots\ gives the outflow as a convergent series (see the remark after the proof); \dots''.'''
+summary = "Under summable mixing the outflow is obtained from the partial sums of a convergent series (lifted by a multiple of lambda, with errors as small as wanted); the sum itself need not give a non-negative outflow."
+batch = "T-egf-correct-series-caption"
+
+[[correction]]
+id = "C-82"
+where = "Appendix E, the two-spirals figure: the instability its main caption reads off the 9x64 panel"
+printed = "main.tex:1412"
+kind = "typo"
+finding = '''Found by T-egf-repro-report-ablations (LBrunswic/egf-reproduction 79c8208, results/T-egf-repro-report/REPORT.md, section 13.3; the hub's journal, 2026-12-22 23:30). The main caption of the two-spirals size ablation (v1 l.1412; v2 l.1584 at c48e1dd, as C-45 and C-76 left it) says that after depth 4 'the training seemingly becomes less stable as shown by the 9x64 experiment'. Its own 9x64 panel does not show it: the picture distance to the 8x64 panel is 0.167 against 0.170 between adjacent panels of the figure, and the image (ablation/2spiral/9x64.png) is two clean spirals, checked by eye by the planner. The same sentence is supported by the panels of the star (0.625 against 0.175) and of the four circles (0.475 against 0.186): those captions stay. What the reimplementation measured (section 13.2): its 9x64 runs have more transient collapses during training than its 4x64 runs (2.3 against 0.3 a run, three seeds a side, p 0.013), while a worse final quality at 9x64 is not resolved. C-45 (sizes, spelling) and C-76 (punctuation) do not cover the claim. DEC-303 (2) does cover it: v2's experimental claims are reworded to what the reproduction measured, and by DEC-303 (1) how the original 9x64 run behaved during training is not recorded; there is one reading of the sentence and no question for the author, who sees the edit at the v3 review. The master disagrees (2026-12-23): DEC-303 (2) names C-34, C-36, C-46 and C-63, not this entry, and keeps new results out of v2, while the proposed text reports one; so no ruling covers it, it stays found, and it goes to the author as an OQ row. No number of the reimplementation enters v2. Nothing to prove; the kind is 'typo' as for C-34, C-36, C-46 and C-63, the register's kind for entries with no Lean content.'''
+basis = ["DEC-141", "DEC-303"]
+status = "found"
+added_hypotheses = []
+corrected = '''v2 l.1584 (at c48e1dd), the caption of Figure~\ref{fig:size_spirals}: ``Increasing depth and width increases quality until depth 4, then the training seemingly becomes less stable: the 9x64 panel does not show it, but in the reimplementation cited in the Experiments section the 9x64 runs collapse temporarily during training more often than the 4x64 runs.'' for ``Increasing depth and width increases quality until depth 4, then the training seemingly becomes less stable as shown by the 9x64 experiment.'' (the next sentence, on the constant learning rate, stays; the corrector uses the section's label for ``the Experiments section'').'''
+summary = "The two-spirals ablation's caption no longer says that the 9x64 panel shows the instability: the panel does not show it, and the reimplementation's runs do."
