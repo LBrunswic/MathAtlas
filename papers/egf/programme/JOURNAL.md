@@ -404,3 +404,17 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178; the v3 review; whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
 - next: T-egf-quant-alpha, T-egf-quant-mse; then a planning run
+
+## 2026-12-23 02:15 · wave of 2 · T-egf-quant-alpha, T-egf-quant-mse
+- rulings since the last entry: none about EGF
+- T-egf-quant-alpha (close): graduated as EGF.Quant.Alpha, AUDIT-1 minor, fixed, AUDIT-2 clean. Sampling-time bounds for the three classes of state-dependent weights at the minimal four moves: at F_init = lambda, M = 10, epsilon = 1/100, E tau at most 13071 (lambda-preserving, a = 1/8), 27721 (edge-symmetric logits, exp(2B) = 2), 12624 (logits within 1/480), each + 1/200, against 6521 for uniform weights
+- T-egf-quant-mse (close): graduated as EGF.Quant.PathAverage, AUDIT-1 minor, fixed, AUDIT-2 clean. The exact stationary variance, the burn-in mean square error, the pseudo-spectral gap; Hoeffding tails under the named Prop FanJiangSunHoeffding, checked against the PDF and on about 1500 chains. The roadmap's planned bias exponent n0 + 1 was wrong (n0): refuted and corrected. A remark: rudolf2012explicit (arXiv v2) has an off-by-one in Lemma 2.10 (2.3), Lemma 3.25 (3.13) and what follows; Theorem 3.41 at p = infinity, non-reversible, is proved as we use it
+- process: the master's draft note on T-egf-quant-mse was false as worded (no mean zero, no norm gap) and its note on T-egf-quant-alpha imprecise; both caught by the audits before any commit and replaced. A first « hub gate » of this wave had run in lean-egf by mistake and was discarded; the gate below is the real one
+- corrections: 0 found, 2 proved, 1 adopted, 77 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: c48e1dd, unchanged; repro: 1b68e58
+- gates: lean-egf ✓ (7252 declarations, 57 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, papers/egf ✓; hub: RED on the ledgers of ett, barbot, ers-predictability, sbierski-mghd, sbierski-schwarzschild (and gate-tests, which re-runs papers-check): lean-causal is being edited under the live /ett-programme lease; not reverted
+- commits: 8eafc624 ba82e538 8028d355 c20c7312 (hub)
+- asks: OQ-178; the v3 review; whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer, the GPU still held by a vLLM process
+- next: a planning run: no ready Lean target is left
