@@ -3031,3 +3031,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - ruling (d) of N67 § 8 NOT taken: proving global hyperbolicity from a Cauchy surface inside lean-gx would go round the graduation of the Geroch engine, which is before the author (T-ett-geroch-engine-strict). T-bbs-s6-cauchy-sc-assembly and T-bbs-s6-cbg-causal-inputs wait, and with them bbsprop:extension2.
 - promoted: T-bbs-classising-printed, T-bbs-ds-annulus-normal-form.
 - next: wave of 3: T-bbs-photon-turns, T-bbs-ends-projective, T-bbs-vertex-own-futures (active)
+
+## 2026-12-23 21:09 · wave of 3 · T-bbs-photon-turns, T-bbs-ends-projective, T-bbs-vertex-own-futures
+- T-bbs-photon-turns: closed; two independent audits (minor, clean). bbsrem:case_tachyons_see_remark goes to bucket A.
+- T-bbs-ends-projective: closed; two independent audits (minor, minor, exact pairs applied). bbsrem:causally_regular_hs_sphere_containing is marked, bucket A. Closure of bbs 36 of 68.
+- T-bbs-vertex-own-futures: closed; audit minor (round 1, exact pairs applied), the definition of a causal curve at the vertex tested against the text.
+- rulings (delegated): DEC-329, DEC-330 (it changes two points of DEC-249, itself delegated), DEC-331.
+- promoted: T-bbs-ctc-own, T-bbs-big-bang-future.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, papers-check ✓; hub: gate-tests RED only: test_no_model_in_gates runs the whole gate and met a ledger out of date for a moment (a paper of /ett-programme; the papers-check of the same run passed).
+- commits: efe77424, ledgers a75016bd
+- wall time: 20:21–21:09; agents in parallel: 3
+- next: T-bbs-classising-printed, T-bbs-ctc-own, T-bbs-ds-annulus-normal-form
