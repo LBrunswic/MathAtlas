@@ -1,0 +1,110 @@
+{
+ "target": "T-bbs-thierry-assembly",
+ "package": "T-bbs-thierry-assembly",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSThierryAssembly.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "bbsthm:thierry",
+   "tex_lines": [
+    2175,
+    2195
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GXScaffold.ThierryAssembly.thierry_of_inputs",
+    "GXScaffold.ThierryAssembly.thierry_of_printed_inputs",
+    "GXScaffold.ThierryAssembly.situation",
+    "GXScaffold.ThierryAssembly.cases_exclusive",
+    "GXScaffold.ThierryAssembly.whiteBlack_iff_one",
+    "GXScaffold.ThierryAssembly.regularBar_iff_of_no_cusp",
+    "GXScaffold.ThierryAssembly.regularBar_of_regular",
+    "GXScaffold.ThierryAssembly.thierry_of_timelike_sing",
+    "GXScaffold.ThierryAssembly.every_situation_realised",
+    "GXScaffold.ThierryAssembly.dsEnds_of_conclusionFails",
+    "GXScaffold.ThierryAssembly.exists_isPositive_no_situation"
+   ],
+   "hypotheses": [
+    {
+     "paper": "homeomorphic to the sphere (l.2176)",
+     "here": "weakened",
+     "note": "compact and connected"
+    },
+    {
+     "paper": "causal",
+     "here": "weakened",
+     "note": "no photon of degree >= 4; the clause on closed causal curves is not used in thierry_of_inputs (the paper uses it for (I3))"
+    },
+    {
+     "paper": "positive",
+     "here": "not assumed",
+     "note": "enters only through (I2)"
+    },
+    {
+     "paper": "bbscor:de_sitter_region_homeomorphic (l.2036-2038)",
+     "here": "added",
+     "note": "(I1): DSShapes is the index-formula form, DSShapesPrinted the text; dsShapes_of_printed derives the first from the second and (I3)"
+    },
+    {
+     "paper": "bbsprop:hyphyp (l.2058-2062)",
+     "here": "added",
+     "note": "(I2): HyphypHolds; hyphypHolds_iff compares it with HyphypHyps -> HyphypConcl"
+    },
+    {
+     "paper": "bbscor:Lclosed (l.2047-2052)",
+     "here": "added",
+     "note": "(I3): DSEnds, a consequence of the corollary and weaker than its text; the passage from the text is argued in the docstring, not formalized"
+    },
+    {
+     "paper": "photons are circles and points (l.1866-1868)",
+     "here": "added",
+     "note": "CompactOneManifoldInput, cited input of DEC-295, used only to apply (I2)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2215-2217: bbsprop:hyphyp gives that the completions are disks; the text concludes « these hyperbolic components are disks ». If the completion of H contains a cuspidal singularity it differs from H. The implication gives case (1) for the completions; the printed case (1) follows if no point is cuspidal (regularBar_iff_of_no_cusp). Whether a cusp can occur there is not decided. For a positive surface the argument of bbsprop:hyphyp seems to exclude it (N62 § 4; not formalized).",
+    "l.2036-2038: the text of the corollary allows a disk or a sphere without BTZ-like singularity. The index formula of l.2031 excludes both (argued, not formalized), and so does (I3) (dsShapes_of_printed). The omitted fact, that a disk region contains exactly one BTZ-like singularity, is used in case (2) (l.2184-2185) and at l.2066, « If $T$ is a disk, we are done ». An omission, not an error."
+   ],
+   "questions": [
+    "OQ-176 (exactly one or at least one in case (4)): not decided. The theorem concludes the exact form, which gives the inclusive one; under (I1) and (I3) the two are equivalent (whiteBlack_iff_one).",
+    "OQ-179 (sign of positivity): not decided. Record convention: (I2) is what bbsprop:hyphyp asserts of a closed connected causal positive surface. Literal reading: the hypotheses of bbsprop:hyphyp do not give (I2); exists_isPositive_no_situation is an IsPositive closed connected causal surface where (I2) fails and no situation holds. (I3) holds on it: each of its de Sitter regions is adjacent to a hyperbolic region of each sign (dsEnds_of_conclusionFails). Whether (I1) holds on it is not known, and it is not claimed to be a sphere."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "GXScaffold.ThierryAssembly.component_cases",
+  "GXScaffold.ThierryAssembly.sides_of_meets",
+  "GXScaffold.ThierryAssembly.isAdjacentAlong_of_sides",
+  "GXScaffold.ThierryAssembly.not_past_and_future",
+  "GXScaffold.ThierryAssembly.dsEnds_of_no_sing",
+  "GXScaffold.ThierryAssembly.DSShapes.printed"
+ ],
+ "kb_proposals": [
+  "`first | exact absurd ⟨a, b⟩ h | ...` can leak elaboration errors instead of trying the next alternative; `exact (h ⟨a, b⟩).elim` does not."
+ ],
+ "notes": "bbsthm:thierry is NOT marked and not proved: the file is an implication (DEC-318). #print axioms gives [propext, Classical.choice, Quot.sound] for thierry_of_inputs, thierry_of_printed_inputs, thierry_of_timelike_sing, whiteBlack_iff_one, inputs_extreme, every_situation_realised, timelike_sing_instances, exists_isPositive_no_situation. lake build GXScaffold.BBS.HSThierryAssembly rebuilt this module only, before the AUDIT-1 fixes; no lake build was run after them, so the .olean on disk is the earlier version. After them the file and its copy renamed GXScaffold -> GX both typecheck with -DwarningAsError=true (exit 0), and #print axioms on dsEnds_of_conclusionFails and exists_isPositive_no_situation gives the same three axioms. With GXScaffold replaced by GX and `open GX` dropped from line 128, a scratch copy compiles with warningAsError and no output. CompactOneManifoldInput is not proved, so the instances (structure Inputs) do not include it; their situation is proved without it. Beyond the scope: DSShapesPrinted (the text of the corollary) with dsShapes_of_printed, thierry_of_timelike_sing (every singular point in H^2(Sigma): (I3) is a theorem and the printed case (1) comes out), regularBar_of_regular, exists_isPositive_no_situation. One stuck background shell of this session (a `cat` waiting on stdin, no Lean process) was left to its 30 min limit, since kill is forbidden. AUDIT-1.json confirms the kb proposal but contains no replacement wording for it, so kb_proposals is unchanged.",
+ "decl_lines": {
+  "thierry_of_inputs": 565,
+  "thierry_of_printed_inputs": 691,
+  "situation": 197,
+  "cases_exclusive": 212,
+  "whiteBlack_iff_one": 606,
+  "regularBar_iff_of_no_cusp": 704,
+  "regularBar_of_regular": 713,
+  "thierry_of_timelike_sing": 761,
+  "every_situation_realised": 1046,
+  "dsEnds_of_conclusionFails": 1059,
+  "exists_isPositive_no_situation": 1080,
+  "component_cases": 291,
+  "sides_of_meets": 323,
+  "isAdjacentAlong_of_sides": 339,
+  "not_past_and_future": 266,
+  "dsEnds_of_no_sing": 752,
+  "DSShapes.printed": 824
+ }
+}

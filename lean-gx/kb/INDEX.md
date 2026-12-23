@@ -1059,3 +1059,4 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1054](entries/1054-a-whole-leaf-that-is-not-closed-run-the.md) | pattern | A whole leaf that is not closed: run the plaque-step argument on its closure, then remove the photons |
 | [1055](entries/1055-the-four-photon-circles-of-hstorusquotie.md) | pattern | The four photon circles of hsTorusQuotient: circMap winds AddCircle (2ζ) by photonPt, the X < 0 ones come from TorusSwap.swap |
 | [1056](entries/1056-a-compact-leaf-of-a-boost-quotient-maxim.md) | pattern | A compact leaf of a boost quotient: maximise the invariant function τ, affine along each leaf |
+| [1057](entries/1057-exact-absurd-a-b-h-inside-first-a-mismat.md) | pattern | `exact absurd ⟨a, b⟩ h` inside `first`: a mismatch is an error, not a failure |

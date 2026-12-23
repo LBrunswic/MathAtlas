@@ -82,7 +82,8 @@ every de Sitter region (SCOPE (a)). 0 `sorry`, standard axioms only.
 * **(d) « A point in a circle of photons »**: proved here is that the limit is a regular photon, of the
   sign of l.2051, in `frontier T`. That the component of `𝒫(Σ)` through it is a circle is not stated
   here; for that see `GX.IsSingularHSSurface.photonPart_global` and its hypotheses.
-* **(e)** `DSEndsAt` is defined here because `DSEnds` is not in the library yet.
+* **(e)** `DSEndsAt` is the clause for one region of `GX.ThierryAssembly.DSEnds`
+  (`GX.BBS.HSThierryAssembly`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict
 `GX.BBS.HSLeafNotTrapped`, `GX.BBS.HSPhotonSides`, `GX.BBS.HSPositiveMass` and

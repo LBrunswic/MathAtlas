@@ -1,0 +1,51 @@
+{
+ "target": "T-bbs-thierry-assembly",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsthm:thierry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, and described everywhere as an implication; status partial is right. Hypotheses of thierry_of_inputs are exactly: compact, connected, IsSingularHSSurface, no photon of degree >= 4, CompactOneManifoldInput, DSShapes, HyphypHolds, DSEnds. Conclusion: AtMostOneHypRegion and exactly one of ThierryRegularBar, ThierryHoles, ThierryBigBang, ThierryWhiteBlackOne. (I1)-(I3) hold together in each of the four situations, on spheres (every_situation_realised). OQ-176 and OQ-179 are not decided."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSThierryAssembly.lean:112 (and 1054; lean-gx/campaign/T-bbs-thierry-assembly/REPORT.json questions[1])",
+   "what": "« Whether (I1) and (I3) hold on it is not known » is false for (I3): every surface with GX.HyphypNonPositive.ConclusionFails satisfies DSEnds, from its fields hypRegions_eq and exists_adjacent and GX.PhotonSides.sides_of_isAdjacentAlong. The proof below typechecks with standard axioms. (I1) is open: the homeomorphism type of its de Sitter regions is not determined (HSHyphypNonPositive SCOPE (d)).",
+   "fix": "Replace the sentence by « (I3) holds on it: each of its de Sitter regions is adjacent to a hyperbolic region of each sign. Whether (I1) holds on it is not known. », and either add this lemma and DSEnds to exists_isPositive_no_situation, or say « argued, not formalized ». Change l.1054 and REPORT in the same way.\ntheorem dsEnds_of_conclusionFails {M : Type} [TopologicalSpace M] {A : SingularHSStructure M} (h : ConclusionFails A) : DSEnds A := by\n  have hA := h.surface.isSingularHSSurface\n  haveI := h.surface.compactSpace\n  haveI := h.surface.connectedSpace\n  have hhd := not_highDegree_of_isCausal h.surface.isCausal\n  intro T hT\n  have key : ∀ b, (frontier T ∩ bdPart A b).Nonempty := by\n    intro b\n    obtain ⟨H, hH⟩ := h.hypRegions_eq b\n    have hHm : H ∈ A.hypRegions b := by rw [hH]; rfl\n    obtain ⟨Z, hZ⟩ := h.exists_adjacent T hT b H hHm\n    have hS := sides_of_isAdjacentAlong hA hhd hT hHm hZ\n    obtain ⟨y, hy, hZy⟩ := hZ.component\n    have hyZ : y ∈ Z := by rw [hZy]; exact mem_connectedComponentIn hy\n    exact ⟨y, IsRegion.subset_frontier hA (Or.inl hT) (singleton_subset_iff.2 hy) (singleton_subset_iff.2 (hZ.subset hyZ).1) rfl, hS.sign hyZ⟩\n  exact ⟨Or.inr (key false), Or.inr (key true)⟩"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSThierryAssembly.lean:102-104; lean-gx/campaign/T-bbs-thierry-assembly/REPORT.json findings[0]",
+   "what": "True, but it leaves the author with the impression that case (1) may be false. The text has no argument for a cusp in case (1) (l.1859-2235 read in full; bbsprop:hypdegree0 and bbsprop:hyphyp both assume that the completion is not a disk, so neither treats a disk H̄ with a cusp). But N62 § 4 argues that the printed conclusion is still right for a positive surface, by the argument of bbsprop:hyphyp: this must be said with the finding.",
+   "fix": "REPORT finding and ledger finding: the wording in the hand-back. SCOPE (a), add: « For a positive surface the argument of bbsprop:hyphyp seems to exclude it (N62 § 4; not formalized). »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-thierry-assembly/REPORT.json findings[1]",
+   "what": "Right, but incomplete: the same omitted consequence (a disk region contains exactly one BTZ-like singularity) is used at l.2066 « If T is a disk, we are done », not only in case (2). It is an omission, not an error. That the index formula excludes both is argued, not formalized; what is formalized is that (I3) excludes both (dsShapes_of_printed).",
+   "fix": "the wording in the hand-back"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-thierry-assembly/REPORT.json findings[2]",
+   "what": "Not a finding about the paper: it is the information for OQ-176, already in questions[0].",
+   "fix": "Do not enter it in paper_findings. It may be added to OQ-176, with l.2227-2228 (« one black hole and one white hole »)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/HSLeafEndsRegular.lean:85",
+   "what": "« DSEndsAt is defined here because DSEnds is not in the library yet » is out of date once this file graduates.",
+   "fix": "« DSEndsAt is the clause for one region of GX.ThierryAssembly.DSEnds (GX.BBS.HSThierryAssembly). »; at l.39 and l.754 the target's name may become that declaration's."
+  }
+ ],
+ "notes": "Typecheck with -DwarningAsError=true: exit 0, no output; the same for the copy renamed GXScaffold -> GX. #print axioms on 21 declarations: propext, Classical.choice, Quot.sound. The kb proposal was reproduced on a four-line example. No file of this target outside its scaffold file and campaign directory; no other changed file in the tree was attributed to it. Argued, not formalized: without « positive » the printed case (1) does not follow from (I1)-(I3). In HS², cut ℍ²₋ along a segment and insert, cut open along its finite side, the double of a hyperbolic triangle with one ideal vertex: H̄₋ is a disk, H₋ is not (one cusp), T = dS², and the two new cone angles exceed 2π, so the surface is not positive (l.1510-1511)."
+}
