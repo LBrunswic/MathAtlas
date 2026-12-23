@@ -482,3 +482,23 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: a planning run (no Lean target is ready), then T-egf-reaudit-rest
+
+## 2026-12-23 07:32 · wave of 4 · T-egf-quant-exact-steering, T-egf-quant-uniform-cost, T-egf-alpha-torus-sink, T-egf-quant-flow-litreview; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- before the wave: the second planning run of 2026-12-23 wrote these targets and the two below
+- T-egf-quant-exact-steering (close): graduated as EGF.Quant.ExactSteering, AUDIT-4 clean. State-dependent weights make flow matching exact: J_i = w_i (u - u o Phi_i)^+, (I - P)u = f_init - f_term, |F_out| <= |phi|_2 / sqrt(2(1 - c)); minimal four moves at paired translations, M = 10: E tau <= 16.34. With all measurable softmax heads the family is universal as printed. For finitely many continuous parameters it is not, by hand only (AUDIT-3, finite_parameter_statement); not in Lean
+- T-egf-quant-uniform-cost (close): graduated as EGF.Quant.UniformCost, AUDIT-2 clean. Centred square, M = 10: uniform weights need E tau >= 33.129 and 2229.51 suffices; the worst case over targets <= M lam is of order M, for a fixed policy and epsilon
+- T-egf-alpha-torus-sink (close): graduated as EGF.Alpha.TorusSink, AUDIT-2 clean. Weights >= a, a < 1/11, on the minimal four moves with a common fixed point: not universal. Open: floors from 1/11 to about 0.2484, continuous weights, no common fixed point, S^2
+- T-egf-quant-flow-litreview (planner): done, 990e6450, 18 papers. The policy is prior art on finite graphs (electric walk: kelner2010electric, kolesov2026electric); its length bound through the gap was not found stated
+- held docstring edits applied at graduation were audited too (AUDIT-5 minor, AUDIT-6 clean): the master's 'unavoidable for conductance policies' overclaimed; the theorem has conductances in [a, A] and the factor a/A
+- process slip: the graduation script wrote lean-egf/EGF, EGF.lean and kb before their leases were taken; no other loop held them, leases taken right after
+- T-egf-alpha-head-pilot (repro, CPU): checkerboard seed 0, exact TV: free 0.166, edge-symmetric 0.149 (B = 0.5), 0.183 (B = 2), 0.145 (B = 8), uniform 0.480; seed 1 running; one seed, no reading
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (8639 declarations, 68 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: fa6a0c62 a534c13f 990e6450 9ea19b0c 663dd74a 52425371 103e3ff2 (hub)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- for the planner: a closer target for the finite-parameter theorem
+- next: T-egf-quant-source-head, T-egf-quant-uniform-log; then T-egf-reaudit-rest
