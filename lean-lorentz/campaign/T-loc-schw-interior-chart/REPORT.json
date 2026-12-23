@@ -1,0 +1,87 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-chart",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorChart.lean",
+  "scaffold/LorentzScaffold/InteriorChart/Cones.lean",
+  "scaffold/LorentzScaffold/InteriorChart/Separation.lean",
+  "scaffold/LorentzScaffold/InteriorChart/Chart.lean",
+  "scaffold/LorentzScaffold/InteriorChart/Theorem.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-chart/Probe.lean",
+  "campaign/T-loc-schw-interior-chart/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 12 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None proposed: the target is a part of the proof of schwthm:Inex and closes no row.",
+ "definitions": {
+  "StepOneChart gM ι γ γ' μ ε ρ δ ψ": "-μ ∈ ]-1, 0[; ε, ρ, δ > 0; ρ + δ < ε; ψ smooth with its inverse; ψ.target = {x | x₀ ∈ ]-ε, ε[, |x'| < ρ + δ}; γ̃(0) ∈ ψ.source and ψ(γ̃(0)) = 0; bounds (property 1), future (2), slab (3), leaves (4), below (the fifth).",
+  "doubleCone67 d h": "(x⁺ + C⁻_{6/7}) ∩ (x⁻ + C⁺_{6/7}), x^± = (±h, 0) (mem_doubleCone67_iff); written by |x'| < (√13/6)(h ∓ x₀)."
+ },
+ "statements": [
+  {
+   "what": "Step 1, :1564-1572 and :1841-1850: the chart ψ̃",
+   "decls": [
+    "Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart",
+    "Lorentz.Schwarzschild.StepOneChart",
+    "Lorentz.Schwarzschild.StepOneChart.sSup_lt"
+   ],
+   "lean": "InteriorExit gM ι γ γ' → O ∈ 𝓝 (γ' 0) → ∃ μ ε ρ δ ψ, StepOneChart gM ι γ γ' μ ε ρ δ ψ ∧ ψ.source ⊆ O ∧ ρ = √13 / 8 * ε ∧ δ = ε / 25"
+  },
+  {
+   "what": "Step 1.5, :1772-1825",
+   "decls": [
+    "Lorentz.Schwarzschild.exists_forall_meets",
+    "Lorentz.Schwarzschild.exists_intIso_dist_lt"
+   ],
+   "lean": "n ≠ 0 → γ future timelike of class n over [-1, 0[ → r(γ(s)) → 0 → -1 ≤ a < b < 0 → W open → closure (sepSet γ a b) ⊆ W → w₀ ≪ γ a → ∃ μ, -μ ∈ Ioo b 0 ∧ ∀ z, γ(-μ) ≪ z → every future timelike curve of class n over [0, 1] from w₀ to z meets W"
+  },
+  {
+   "what": "Step 1.4 and the end of Step 1, :1751-1770, :1827-1839",
+   "decls": [
+    "Lorentz.Schwarzschild.ExitChart.exists_future_subset_doubleCone",
+    "Lorentz.Schwarzschild.ExitChart.exists_segment",
+    "Lorentz.Schwarzschild.ExitChart.exists_segment_below",
+    "Lorentz.exists_way_down"
+   ],
+   "lean": "ExitChart gM ι γ γ' r₀ k ε φ σ → InteriorExit gM ι γ γ' → r(γ(-1)) < r₀ < r₊ → ∃ a ∈ Ioo (-(ε/20)) 0, ∀ z, γ(k a) ≪ z → z ∈ agreeSet ι σ ∧ φ (ι z) ∈ doubleCone67 d (3/4 ε) ∧ IsPastCaught γ r₀ z"
+  }
+ ],
+ "instances": [
+  "None for InteriorExit, ExitChart, StepOneChart as used here: Theorem 4.11 says that InteriorExit has no instance. exists_forall_meets has hypotheses on M_int only, which the radial line of sepSet_instance satisfies: exists_forall_meets_instance, with a = -1/2, b = -1/4 and every open W that contains the closure (added at the audit)."
+ ],
+ "lean_for_the_plan_read": "The four theorems of AUDIT-1 of T-loc-schw-interior-compact, read and redone by hand: right. None is taken over. mem_of_future and vertical_of_future are contained in exists_future_subset_doubleCone and in the field below, not_end_lt in the proof of leaves. not_exists_iff_not_interiorExit is for T-loc-schw-interior-spacelike-diameter; its left side is Lorentz.Schwarzschild.InteriorNotExtends d m gM (Lorentz/MaximalInextendible/Theorem.lean), so it is better stated with that definition.",
+ "findings": [
+  {
+   "at": ":1777, :1811, :1820-1824",
+   "kind": "constant",
+   "known": "AUDIT-1 of T-loc-schw-interior-infinite-diameter",
+   "text": "The finding of that audit, not a new one; one record on the row schwthm:Inex. With the distance of :1777, a sum, a translation with |Δt| < δ followed by h ∈ B_δ(id) moves a point by less than 2δ, not δ. δ/4 in the choice of μ, and h ∈ B_{δ/2}(id), repair it. With the maximum of the three distances, used in the Lean, δ/2 is right."
+  },
+  {
+   "at": ":1846",
+   "kind": "misprint",
+   "text": "« ψ̃⁻¹(...) ⊆ I⁻(γ(-μ), M_int) »: the right side is ι(I⁻(γ(-μ), M_int)), as in property 3, :1568."
+  }
+ ],
+ "findings_note": "The references to steps that are off by one (:1760, :1824) are already recorded. Left to the reader and right: that ι(K̄) is in the domain of φ̃ (:1751); that ι sends I⁺(γ(-μ)) into the component on which (PastPreserving) applies (:1839, :1933). One δ serves for properties 3 and 4: both ask ρ + δ ≤ (√11/5)(3/4) ε, and √13/8 < 3√11/20.",
+ "questions": [],
+ "not_proved": [
+  "Steps 2 and 3 of Theorem 4.11 (T-loc-schw-interior-spacelike-diameter)."
+ ],
+ "consumers_need": {
+  "T-loc-schw-interior-spacelike-diameter": [
+   "The Probe derives from StepOneChart, in the shapes of spacelikeDiam_lt_top_of_boundaryChart (RegularFlowCharts/Assembly.lean, as on disk on 2026-12-23): mem_slab and slab of IsBoundaryChart with b = -19/20 ε, hP, hP₀, hP₀P with P = ball 0 (ρ + δ) and P₀ = closedBall 0 ρ, h3, h4, h25, with w = γ(-μ). The other fields of IsBoundaryChart are contMDiffOn, contMDiffOn_symm, mem_target, bounds and Metric.isOpen_ball. That file is not imported.",
+   "Not given here: the open set N, the Cauchy hypersurfaces and the rotations of Step 2, and the contradiction with the infinite spacelike diameter."
+  ]
+ },
+ "changes_wanted_elsewhere": [],
+ "kb_proposals": [
+  "To run a curve of a chart in a spacetime that the chart extends, when (PastPreserving) gives the points but not the curve: take the segment as an arc of the domain (isArc_segment on chartOn), lift it by IsIsometricMap.exists_lift, and get its direction from one point where the time orientations agree (ExitChart.exists_segment).",
+  "Cones of opening a in R^{d+1} are easier by their slope: C⁺_{6/7} = {|x'| < (√13/6) x₀} (mem_conePlus_67_iff). A boundary curve of a double cone is a broken line of two segments through the edge x₀ = 0; a rational bound of the slope (33/50 for 5/6, 601/1000 for 6/7) leaves linear arithmetic."
+ ],
+ "notes": "No named hypothesis. No file outside the dispatch was changed. Imports Lorentz.InteriorCompact (strict). Built with lake build LorentzScaffold.InteriorChart, no warning."
+}

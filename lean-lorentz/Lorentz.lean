@@ -81,4 +81,5 @@ import Lorentz.SpacelikeDiameter
 import Lorentz.RegularFlowCharts
 import Lorentz.InteriorDiameter
 import Lorentz.InteriorCompact
+import Lorentz.InteriorChart
 import Lorentz.MinkowskiInextendible

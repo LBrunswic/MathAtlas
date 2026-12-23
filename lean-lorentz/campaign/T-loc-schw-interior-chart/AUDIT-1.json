@@ -1,0 +1,243 @@
+{
+ "target": "T-loc-schw-interior-chart",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Steps 1.4, 1.5 and the end of Step 1 are in Lean: from InteriorExit alone, the chart with the four printed properties and the fifth that Step 3.1 needs. No Lean statement or proof is wrong, and nothing in the hypotheses is more than Theorem 4.11's. No row and no mark, as proposed. To correct: three missing hypothesis checklists, two files that do not say that the set-up is to be refuted, and a theorem that can have an instance and had none in Lean.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files, in place, after the graduation of T-lor-regular-flow-charts; Probe.lean gives probe.log again. The edited and moved copies, Lorentz/InteriorCompact/Chart.lean with its new pointer, and Lorentz.lean compile in a temporary directory; the edited probe gives the same log."
+ },
+ "checks": {
+  "hypotheses": "exists_stepOneChart takes InteriorExit and a neighbourhood O of γ̃(0), which may be the whole of M̃. The five fields of InteriorExit are the hypotheses of Theorem 4.11 (:790–792) to be refuted: extension in the sense of Definition 2.15 with k = 0, γ and γ̃ of Definition 2.1, γ̃ = ι ∘ γ on [-1, 0), r → 0. That γ is future-directed and γ̃(0) ∉ ι(M_int) are proved. No structure carries more: ExitChart is obtained from it.",
+  "property_1": "|g̃_μν| ≤ 1 + δ_d and g̃₀₀ ≤ -1 + δ_d < 0, δ_d = 7/(32(d+1)), on the whole image of the chart. As printed.",
+  "property_2": "p ≫ γ(-μ) gives ι(p) in the domain and |x'| < ρ, with the smaller radius, as printed.",
+  "property_3": "{x₀ ≤ -19ε/20} of the image is in ι(I⁻(γ(-μ), M_int)), as printed.",
+  "property_4": "leaves gives a time outside ι(M_int); sSup_lt is the printed supremum, with the set not empty and inside ]-ε, ε[, so the real supremum has its meaning.",
+  "property_5": "For p ≫ γ(-μ) the vertical line below ψ̃(ι(p)) is in ι(M_int) down to -ε: the one that the plan of T-loc-schw-interior-infinite-diameter asked for.",
+  "for_Step_3": "StepOneChart gives IsBoundaryChart of the strict library with b = -19ε/20 and P the ball of radius ρ + δ, and h3, h4, h25 of spacelikeDiam_lt_top_of_boundaryChart: checked in Lean against the real structure (now in the probe).",
+  "constants": "6/7: slope √(49/36 - 1) = √13/6 = 0.60093 < 0.601. 5/6: slope √11/5 = 0.66332 > 0.66. ρ = (√13/6)(3/4)ε = (√13/8)ε = 0.45069 ε, the radius of the double cone at x₀ = 0, as :1841. ρ + δ < 0.491 ε. Property 3 asks less than 0.66 (19/20 - 1/20) ε = 0.594 ε, since -μ/k > -ε/20. Property 4 asks less than 0.66 · (3/4) ε = 0.495 ε, and this is the tight one: δ < 0.0468 ε at best, and 1/25 is allowed.",
+  "exists_way_down": "A boundary point on the lower cone goes straight to x⁻; one on the upper cone goes first to the edge x₀ = 0 in the same direction of the space part, along the cone from x⁺, then along the lower cone. Both slopes are √13/6 < √11/5, so the directions are in C⁻_{5/6}. Neither segment meets the open double cone, since on each one of the two inequalities is an equality. x⁺ is covered, with any direction. x⁻ is excluded, and in the use it is excluded by chronology.",
+  "exists_forall_meets": "The order is right: μ is chosen before z and the curve. The class n of the curves that meet W is that of γ; it is used at n = 1, for both, and ≪ does not depend on the class. Past and future: the printed curves run to the past, the same by reversal.",
+  "first_exit": "In exists_future_subset_doubleCone the first time outside U is taken; the point is in the closed double cone because that is compact in the chart and M̃ is Hausdorff; the time orientations agree there by connectedness of the curve; (PastPreserving) then gives the way down, against Step 1.5. This is the printed argument.",
+  "findings_on_the_print": ":1811 is the constant already recorded in the audit of T-loc-schw-interior-infinite-diameter: one record, on the row schwthm:Inex. :1846 is a true misprint: ι is missing on the right side; property 3 has it.",
+  "duplicates": "exists_concat is a short form over [0, 1] of the general exists_glue; doubleCone67 is not closedConeDiamond, which has opening 5/8 and other vertices. None to remove.",
+  "open_questions": "None.",
+  "scope": "git status shows only the scaffold files and the campaign directory of this target, besides those of T-loc-schw-interior-spacelike-diameter."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Chart.lean, lean-lorentz/scaffold/LorentzScaffold/InteriorChart.lean",
+   "what": "The statements assume InteriorExit, which Theorem 4.11 refutes, and the files do not say so. Theorem.lean says it in its text, not in its SCOPE.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/{Cones,Separation,Chart}.lean",
+   "what": "No hypothesis checklist; no SCOPE in Cones.lean.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Separation.lean, exists_forall_meets",
+   "what": "It is about M_int only and holds of real curves, but no instance was in Lean: the REPORT says in words that there is one.",
+   "fix": "edits: exists_forall_meets_instance"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-chart/Probe.lean",
+   "what": "The probe copies IsBoundaryChart by hand; the structure is in the strict library now.",
+   "fix": "edits: the real one"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-interior-chart/REPORT.json, findings",
+   "what": "The constant of :1811 is written again as a finding.",
+   "fix": "edits: a reference to the first record"
+  }
+ ],
+ "for_the_registers": [
+  "No new OQ row."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Cones.lean",
+   "old": "  (`:1834`, « this curve can be chosen to lie in the boundary »).\n",
+   "new": "  (`:1834`, « this curve can be chosen to lie in the boundary »).\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| `x^± = (±¾ε, 0)` | ⚠ weakened: `(±h, 0)`; `0 < h < ε` for the way down |\n| `d ≥ 3` | ⚠ weakened: any `d`; `d ≥ 1` for the way down |\n\n## SCOPE (disclosed)\n\n* The cones are written by their slope, `|x′|` against `x₀`. No metric is in this file: that the directions in `C⁻_{5/6}` are timelike is `Lorentz.C0ConeSandwich`.\n",
+   "why": "Docstring contract: no hypothesis checklist."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Separation.lean",
+   "old": "* **`exists_forall_meets`**: Step 1.5, for every open neighbourhood `W` of `K̄` and every `w₀ ≪ γ(a)`.\n\n",
+   "new": "* **`exists_forall_meets`**: Step 1.5, for every open neighbourhood `W` of `K̄` and every `w₀ ≪ γ(a)`. `exists_forall_meets_instance`: a radial line.\n\n## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| `γ` a timelike curve of `M_int` over `[-1, 0[` with `r → 0` | ✓ carried, future-directed; ⚠ weakened: class C^n, `n ≠ 0`, the class of the curves that meet `W` |\n| `U`, the open neighbourhood of `K̄` of Step 1.4 | ⚠ weakened: any open `W ⊇ K̄` |\n| `γ(x₀⁻)`, `x₀⁻ < y₀⁻ < y₀⁺ < 0` | ⚠ weakened: any `w₀ ≪ γ(a)`; `-1 ≤ a < b < 0` |\n| the extension `ι` | ⚠ weakened: not used |\n\n",
+   "why": "Docstring contract: no hypothesis checklist. And the theorem is about M_int only, so it can have an instance."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Separation.lean",
+   "old": "  rw [dist_comm]; exact (hGd _).trans_le (min_le_left _ _)\n\n",
+   "new": "  rw [dist_comm]; exact (hGd _).trans_le (min_le_left _ _)\n\n/-- **An instance of Step 1.5**: `γ(s) = (0, -s r₊/2, θ)`, `a = -1/2`, `b = -1/4`, `w₀ = γ(-3/4)`. `K` is not empty, for every open `W` that contains its closure there is `μ` as in the theorem, and there are\ntimelike curves from `w₀` to points of `I⁺(γ(-μ))`. -/\ntheorem exists_forall_meets_instance (θ : Sph d) : ∃ γ : ℝ → Interior d m, (sepSet γ (-1 / 2) (-1 / 4)).Nonempty ∧ ∀ W : Set (Interior d m), IsOpen W → closure (sepSet γ (-1 / 2) (-1 / 4)) ⊆ W →\n    ∃ μ, -μ ∈ Ioo (-1 / 4) 0 ∧ (∃ z, (intTime d m).causality.lt ⊤ (γ (-μ)) z ∧ ∃ c : ℝ → Interior d m, (intTime d m).IsPiecewiseTimelike 1 (Icc 0 1) c ∧ c 0 = γ (-3 / 4) ∧ c 1 = z) ∧\n      ∀ z, (intTime d m).causality.lt ⊤ (γ (-μ)) z → ∀ c : ℝ → Interior d m, (intTime d m).IsPiecewiseTimelike 1 (Icc 0 1) c → c 0 = γ (-3 / 4) → c 1 = z → ∃ s ∈ Icc (0 : ℝ) 1, c s ∈ W := by\n  obtain ⟨γ, hγ, hr, h⟩ := sepSet_instance (m := m) θ\n  have hγ := hγ.of_le (by simp : (1 : ℕ∞ω) ≤ ∞)\n  have hlt : ∀ {s s' : ℝ}, s ∈ Ico (-1 : ℝ) 0 → s' ∈ Ico (-1 : ℝ) 0 → s < s' → (intTime d m).causality.lt ⊤ (γ s) (γ s') := fun hs hs' h ↦\n    hγ.lt_of_lt one_ne_zero (W := ⊤) (fun _ _ ↦ trivial) hs hs' h\n  refine ⟨γ, ⟨_, (h (-1 / 2) (-1 / 4) (by norm_num) (by norm_num) (by norm_num)).1⟩, fun W hW hK ↦ ?_⟩\n  obtain ⟨μ, hμ, h1⟩ := exists_forall_meets one_ne_zero hγ hr (by norm_num) (by norm_num) (by norm_num) hW hK (hlt (s := -3 / 4) (by norm_num) (by norm_num) (by norm_num))\n  have hμI : -μ ∈ Ico (-1 : ℝ) 0 := ⟨by linarith [hμ.1], hμ.2⟩\n  have hμI' : -μ / 2 ∈ Ico (-1 : ℝ) 0 := ⟨by linarith [hμ.1], by linarith [hμ.2]⟩\n  obtain ⟨c, hc, -, hc0, hc1⟩ := (TimeOrientation.causality_lt_iff_exists_curveOn_Icc (n := 1) one_ne_zero zero_lt_one).1\n    (hlt (s := -3 / 4) (by norm_num) hμI' (by linarith [hμ.1]))\n  exact ⟨μ, hμ, ⟨γ (-μ / 2), hlt hμI hμI' (by linarith [hμ.2]), c, hc, hc0, hc1⟩, h1⟩\n\n",
+   "why": "An instance of Step 1.5: the hypotheses hold together, and the curves it speaks of exist."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Chart.lean",
+   "old": "* **`ExitChart.exists_future_subset_doubleCone`**: there is `μ > 0` with `(φ̃ ∘ ι)(I⁺(γ(-μ), M_int)) ⊆ (x⁺ + C⁻_{6/7}) ∩ (x⁻ + C⁺_{6/7})`. The set `U` of Step 1.4 is in the proof.\n\n## SCOPE (disclosed)\n\n",
+   "new": "* **`ExitChart.exists_future_subset_doubleCone`**: there is `μ > 0` with `(φ̃ ∘ ι)(I⁺(γ(-μ), M_int)) ⊆ (x⁺ + C⁻_{6/7}) ∩ (x⁻ + C⁺_{6/7})`. The set `U` of Step 1.4 is in the proof.\n\n## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| the set-up of the proof, `:1560` | `InteriorExit`, carried |\n| the chart `φ̃` of Step 1.1 | `ExitChart`, which exists by `InteriorExit.exists_exitChart` |\n| `r(γ(-1)) < r₀ < r₊` | ✓ carried |\n\n## SCOPE (disclosed)\n\n* **The set-up is to be refuted** (`Lorentz.InteriorCompact`): by Theorem 4.11 no `InteriorExit` exists. The statements of this file are steps of a proof by contradiction, and have no instance.\n",
+   "why": "Docstring contract: no hypothesis checklist. The statements that assume the set-up are to be refuted; this file did not say so."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Theorem.lean",
+   "old": "## SCOPE (disclosed)\n\n* The chart does not depend",
+   "new": "## SCOPE (disclosed)\n\n* **The set-up is to be refuted**: by Theorem 4.11 no `InteriorExit` exists, so `exists_stepOneChart` is a step of a proof by contradiction and has no instance.\n* The chart does not depend",
+   "why": "The same line in the SCOPE of the main file."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart.lean",
+   "old": "  **`Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart`**.\n",
+   "new": "  **`Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart`**.\n\nTheorem 4.11 is proved by contradiction. `Chart` and `Theorem` assume the set-up `InteriorExit`, which the theorem says does not exist: they are steps of that proof, not facts on an existing object. `Cones`\nand `Separation` do not depend on it.\n",
+   "why": "The statements that assume the set-up are to be refuted; this file did not say so."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-chart/REPORT.json",
+   "old": "\"text\": \"With the distance of :1777, a sum,",
+   "new": "\"text\": \"The finding of that audit, not a new one; one record on the row schwthm:Inex. With the distance of :1777, a sum,",
+   "why": "One record, not two."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-chart/REPORT.json",
+   "old": "which the radial line of sepSet_instance satisfies (with W = univ, or any open W containing the compact closure).\"",
+   "new": "which the radial line of sepSet_instance satisfies: exists_forall_meets_instance, with a = -1/2, b = -1/4 and every open W that contains the closure (added at the audit).\"",
+   "why": "Follows."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-chart/Probe.lean",
+   "old": "/-- The hypotheses `hψ` (all the fields of `IsBoundaryChart`), `h3`, `h4`, `h25` of `spacelikeDiam_lt_top_of_boundaryChart` (RegularFlowCharts, being written), copied: `b = -19/20 ε`,\n",
+   "new": "/-- `StepOneChart` gives the chart that `spacelikeDiam_lt_top_of_boundaryChart` asks for. -/\nexample (h : StepOneChart gM ι γ γ' μ ε ρ δ ψ) : IsBoundaryChart gM ι ψ ε (-(19 / 20 * ε)) (_root_.Metric.ball 0 (ρ + δ)) :=\n  have hε := h.eps_pos\n  ⟨h.contMDiffOn, h.contMDiffOn_symm, h.mem_target, _root_.Metric.isOpen_ball, h.bounds, ⟨by linarith, by linarith⟩, fun x hx h0 ↦ (h.slab x hx h0).imp fun _ hp ↦ hp.2⟩\n\n/-- The hypotheses `h3`, `h4`, `h25` of `spacelikeDiam_lt_top_of_boundaryChart` (`Lorentz.RegularFlowCharts.Assembly`), copied: `b = -19/20 ε`,\n",
+   "why": "The real IsBoundaryChart, now in the strict library."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0078-cones-of-a-chart-by-their-slope.md",
+   "content": "---\nid: 0078\ntitle: \"Cones of a chart by their slope, a broken line on the boundary of a double cone, segments of a chart as curves of the spacetime\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The cone C⁺_a = {⟨x, e₀⟩ > a |x|} of ℝ^{d+1} is {|x′| < k x₀}, k = √(1 - a²)/a (`mem_conePlus_67_iff`, k = √13/6 for 6/7; `norm_sq_eq_spacePart`). With rational bounds of the slopes (0.601 for 6/7, 33/50 for 5/6) the geometry is linear arithmetic.\n- A curve down the boundary of a double cone is a broken line of at most two segments through the edge x₀ = 0 (`exists_way_down`); no curve in a hypersurface is needed.\n- To run a segment of a chart in a spacetime that the chart extends: `isArc_segment` on `chartOn`, lift by `IsIsometricMap.exists_lift`, and take its direction from one point where the time orientations agree (`ExitChart.exists_segment`).\n- To show that a curve does not leave an open set given in a chart: take the first time outside. The limit is in the closed set, compact in the chart, so still in the chart (`ExitChart.exists_future_subset_doubleCone`).\n- Two timelike curves over [0, 1] as one over [0, 1]: `IsPiecewiseTimelike.exists_concat`; for other intervals `exists_glue`.\n- A proof by contradiction cut into targets: say in each file which statements assume the set-up to be refuted, and give an instance to those that do not (`exists_forall_meets_instance`).\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart.lean",
+   "old": "import LorentzScaffold.InteriorChart.Theorem\n",
+   "new": "import Lorentz.InteriorChart.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Theorem.lean",
+   "old": "import LorentzScaffold.InteriorChart.Chart\n",
+   "new": "import Lorentz.InteriorChart.Chart\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Chart.lean",
+   "old": "import LorentzScaffold.InteriorChart.Cones\n",
+   "new": "import Lorentz.InteriorChart.Cones\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Chart.lean",
+   "old": "import LorentzScaffold.InteriorChart.Separation\n",
+   "new": "import Lorentz.InteriorChart.Separation\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-chart/Probe.lean",
+   "old": "import LorentzScaffold.InteriorChart\n",
+   "new": "import Lorentz.InteriorChart\nimport Lorentz.RegularFlowCharts\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.InteriorCompact\n",
+   "new": "import Lorentz.InteriorCompact\nimport Lorentz.InteriorChart\n",
+   "why": "Import."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/InteriorCompact/Chart.lean",
+   "old": "of the chart of Step 1, `:1564–1572`, are not here.",
+   "new": "of the chart of Step 1, `:1564–1572`, are in `Lorentz.InteriorChart`.",
+   "why": "Pointer."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.RegularFlowCharts.*` |",
+   "new": "| `Lorentz.InteriorChart.*` | Sbierski 1507.00601, Steps 1.4, 1.5 and the end of Step 1 of the proof by contradiction of Theorem 4.11: the future of a late point of a timelike curve of the interior can be reached from an early one only through a given neighbourhood of `K̄`; under the set-up to be refuted (`InteriorExit`), the chart `ψ̃` with the four printed properties and the one that Step 3 uses besides; the double cone of opening `6/7`. Not Theorem 4.11 |\n| `Lorentz.RegularFlowCharts.*` |",
+   "why": "Row."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "A statement about an `InteriorExit` is a step of that proof only. The general part of its Step 3\n",
+   "new": "A statement about an `InteriorExit` is a step of that proof only. Step 1 ends in the chart\n`StepOneChart` (`Lorentz/InteriorChart/`), the only thing that Step 3 takes from it. The general part of its Step 3\n",
+   "why": "Design."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |",
+   "new": "| [0077](entries/0077-regular-flow-charts.md) | pattern | Regular flow charts from a chart of an extension: pull-backs, causally convex sets, finite covers, finite coordinate diameters |\n| [0078](entries/0078-cones-of-a-chart-by-their-slope.md) | pattern | Cones of a chart by their slope, a broken line on the boundary of a double cone, segments of a chart as curves of the spacetime |",
+   "why": "kb index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "(in Lean since 2026-12-23: Lorentz.InteriorCompact) and T-loc-schw-interior-chart, Step 2",
+   "new": "(in Lean since 2026-12-23: Lorentz.InteriorCompact) and T-loc-schw-interior-chart (in Lean since 2026-12-23: Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart), Step 2",
+   "why": "Header."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "the chart properties (1)–(4) of Step 1, a connected GH N",
+   "new": "the chart properties (1)–(4) of Step 1, and a fifth that Step 3.1 uses (in Lean since 2026-12-23: Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart, a step of the proof by contradiction), a connected GH N",
+   "why": "Row Thm 4.11."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "why": "A list `by` that names the target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "by = [\"Lorentz.Schwarzschild.maximal_spacetime\", \"Lorentz.Schwarzschild.max_cases\", \"T-loc-schw-exterior-optical\", \"Lorentz.Schwarzschild.exterior_isFutureOneConnected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.sbierski_theorem_4_10\", \"T-loc-schw-interior-reach\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "why": "A list `by` that names the target."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\"",
+   "new": "by = [\"Lorentz.Schwarzschild.interior_isFutureOneConnected\", \"Lorentz.Schwarzschild.InteriorExit.exists_stepOneChart\", \"T-loc-schw-interior-spacelike-diameter\", \"Lorentz.sbierski_theorem_5_3\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"Lorentz.Schwarzschild.int_exists_reach_lt\", \"Lorentz.Schwarzschild.int_isCauchyHypersurface\", \"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\"",
+   "why": "A list `by` that names the target."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart.lean",
+   "to": "lean-lorentz/Lorentz/InteriorChart.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Cones.lean",
+   "to": "lean-lorentz/Lorentz/InteriorChart/Cones.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Separation.lean",
+   "to": "lean-lorentz/Lorentz/InteriorChart/Separation.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Chart.lean",
+   "to": "lean-lorentz/Lorentz/InteriorChart/Chart.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorChart/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/InteriorChart/Theorem.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "exists_forall_meets_instance: Step 1.5 for the radial line, with K not empty and with curves of the kind it speaks of. The derivation of IsBoundaryChart from StepOneChart in the probe.",
+ "notes": "Order: edits, graduation (paths before the move), new_files, moves. Each old occurs once when applied in order, against the tree at fb747ecb. binder.py check passes on the simulated tree. scaffold/LorentzScaffold/InteriorInextendible/Theorem.lean, of another target, imports LorentzScaffold.InteriorChart.Theorem: re-point it when this one moves. The curation rows are not touched, so that the edits of when_4_11_is_proved (T-loc-schw-c0-inextendible, AUDIT-1) still apply to them; in the binder that list does not touch the lines changed here."
+}

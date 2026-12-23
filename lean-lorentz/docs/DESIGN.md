@@ -244,7 +244,8 @@ In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski,
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.
 
 The proof of Theorem 4.11 is by contradiction and cut into several targets. Its hypotheses are the structure `Schwarzschild.InteriorExit` (`Lorentz/InteriorCompact/`), and nothing else is assumed: `ExitChart` is
-proved to exist from it. A statement about an `InteriorExit` is a step of that proof only. The general part of its Step 3
+proved to exist from it. A statement about an `InteriorExit` is a step of that proof only. Step 1 ends in the chart
+`StepOneChart` (`Lorentz/InteriorChart/`), the only thing that Step 3 takes from it. The general part of its Step 3
 is `spacelikeDiam_lt_top_of_boundaryChart` (`Lorentz/RegularFlowCharts/`), which is not vacuous: no Schwarzschild is in it. An extension carries no time orientation; a chart of it does, and the two are compared on `TimeOrientation.agreeSet`.
 
 A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
