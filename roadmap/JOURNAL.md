@@ -2850,3 +2850,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: c12ffad6 10c2773e 716ebb57, ledgers 9c64cdf6
 - wall time: 06:50–07:27; agents in parallel: 3
 - next: T-bbs-ds-region-annulus, T-bbs-leaf-trapped-extended, and one AdS target
+
+## 2026-12-23 08:22 · wave of 3 · T-bbs-ads-tachyon-space, T-bbs-leaf-trapped-extended, T-bbs-ds-region-annulus
+- T-bbs-ds-region-annulus: closed; audit minor (rounds 1 and 2: docstrings, then kb texts). A de Sitter region (no closed causal curve, no photon of degree ≥ 4, singular points BTZ-like) whose closure meets a circle of photons is Z × ℝ off its BTZ-like point, without the index formula. bbscor:de_sitter_region_homeomorphic partial.
+- T-bbs-leaf-trapped-extended: closed; audit minor (rounds 1 and 2, exact pairs, the predicted sha256 checked). Its instance of the second alternative is a regular point declared singular on a non-compact surface: nothing on the corollary. The planned title of T-bbs-leaf-ends-general corrected.
+- T-bbs-ads-tachyon-space: closed; audit minor (round 1), clean (round 2). The homeomorphism DEC-320 (a) names.
+- WRONG STATUS PUBLISHED, corrected: bbsthm:thierry was shown « closed » in the ledger and on the public atlas from 1a5c19e8 (03:35 UTC) to 04af1c87 (about 08:00 UTC), and bbsrem:pospos too. The master attached Lean files to the row without lean_proved_override, and ledger.py calls such a row closed. Found by the auditor of T-bbs-ds-region-annulus. A review of the 192 closed rows of bbs, gx, btz made seven more partial (d31a1df4); ledger.py check now fails on a row closed by default or closed with a blocked_on, with two breakages in its fixture.
+- to do: remove the bold of the label at GX/BBS/StableClass.lean l.39 (an accidental mark, bbsrem:stablecausal); mark and audit bbsrem:easy_construct_singular_hyperbolic (DEC-294) or leave it partial; bucket « A » for the marked rows of bbs.
+- promoted: T-bbs-ds-region-shapes, T-bbs-ds-annulus-full-turn, T-bbs-ads-tachyon-line. T-bbs-tachyon-cycle-positive is to be sized by the next plan.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, hub: all green, before and after the change of the check
+- commits: 70200be8 3da05676 e0b9518a, ledgers d739b21a, statuses 04af1c87 d31a1df4
+- wall time: 07:29–08:22; agents in parallel: 3
+- next: the three promoted targets
