@@ -1,5 +1,6 @@
 import Lorentz.TimelikeDiameter.Length
 import Lorentz.TimelikeDiameter.Distance
+import Lorentz.TimelikeDiameter.Conformal
 import Lorentz.TimelikeDiameter.Minkowski
 import Lorentz.TimelikeDiameter.Examples
 
@@ -12,6 +13,7 @@ Target T-loc-minkowski-timelike-diameter (`programme/roadmap.toml`; layer 3). Ma
 * `Length`: `Metric.lorentzLength`: it exists, is positive on timelike curves, additive, independent of the parametrisation;
 * `Distance`: Definition 2.9, `TimeOrientation.lorentzDist` and `timelikeDiam`, with values in `[0, ∞]`; the reverse triangle
   inequality; open subsets;
+* `Conformal`: lengths and distances for `Ω g`; a lower bound of a length by right derivatives;
 * `Minkowski`: the straight line is the longest curve, and the only one up to its parameter; `d(p, q)² = -m(q - p, q - p)` for
   `p ≪ q`; Step 2.2: `d(λ(0), λ(s)) → ∞` along a future inextendible timelike curve;
 * `Examples`: a curve as in Step 2.2 whose own length is bounded; the slab `{0 < t < a}` has timelike diameter `a`; a smooth

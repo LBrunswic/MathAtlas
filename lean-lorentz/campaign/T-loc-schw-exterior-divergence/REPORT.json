@@ -1,0 +1,184 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-exterior-divergence",
+ "files": [
+  "scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+  "scaffold/LorentzScaffold/SchwarzschildDivergence/Length.lean",
+  "scaffold/LorentzScaffold/SchwarzschildDivergence/Stretch.lean",
+  "scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+  "scaffold/LorentzScaffold/SchwarzschildDivergence/Theorem.lean",
+  "scaffold/LorentzScaffold/SchwarzschildDivergence/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-exterior-divergence/Probe.lean",
+  "campaign/T-loc-schw-exterior-divergence/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 35 declarations (Probe.lean, probe.log): propext, Classical.choice, Quot.sound",
+ "source": "papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:1000-1074, Proposition 4.14",
+ "labels": [
+  {
+   "label": "schwprop:LengthToInfty",
+   "tex_lines": [
+    1000,
+    1003
+   ],
+   "status": "closed",
+   "marked": false,
+   "mark_candidate": {
+    "decl": "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior",
+    "at": "n = ∞, c > r_+ (first example of Probe.lean)",
+    "open_question": "none: it depends on no OQ. The definitions used (Definitions 2.1, 2.2, 2.9) are marked rows. No curation row exists for this label."
+   },
+   "decls": [
+    "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior",
+    "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_three",
+    "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_Ici",
+    "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_Ico",
+    "Lorentz.Schwarzschild.exists_lt_lorentzDist_exterior"
+   ],
+   "hypotheses": [
+    {
+     "paper": "d >= 3, m > 0 (:641)",
+     "here": "carried",
+     "note": "[Fact (3 <= d)], [Fact (0 < m)]"
+    },
+    {
+     "paper": "gamma : [0, oo) -> M_ext",
+     "here": "carried",
+     "note": "a function on R of which only the values on Ici 0 count; the general form is over any interval I"
+    },
+    {
+     "paper": "future directed timelike curve (Definitions 2.1, 2.2: piecewise smooth)",
+     "here": "carried at n = oo, weakened otherwise",
+     "note": "IsFutureDirectedCurve n, n != 0; the distance is that of the same class n"
+    },
+    {
+     "paper": "v^*(gamma(s)) -> oo",
+     "here": "carried",
+     "note": "v^* = t + r^*, r^* zero at c. The paper: c > r_+ (:732), and (RStar) for d = 3 (:683). Here any c >= 0; tendsto_lorentzDist_exterior_three has the formula of (RStar)"
+    },
+    {
+     "paper": "d_{M_ext}(gamma(0), gamma(s)) -> oo",
+     "here": "carried",
+     "note": "Definition 2.9, values in [0, oo], convergence to ⊤"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No error in the statement. The two cases are exhaustive as printed: not r -> oo gives R (which may be taken > r_+) and points gamma(s_n), s_n arbitrarily large, of radius < R.",
+    "Precision, not an error, Case 2 (:1055): d(gamma(0), gamma(s_n)) -> oo is shown at the points s_n. For all s it follows from d(gamma(0), gamma(s_n)) <= d(gamma(0), gamma(s)), s > s_n, by the reverse triangle inequality, which the paper leaves to the reader. In Lean: Lorentz.TimeOrientation.lorentzDist_mono_right.",
+    "Precision, not an error, Case 1 (:1024-1045): with gamma parametrised by t, the limit s -> oo is t -> oo. It is so, because |r^*(y) - r^*(x)| < t(y) - t(x) along gamma and r -> oo. In Case 1 the hypothesis v^* -> oo need not be asked: it follows from r -> oo.",
+    "Misprint, :1068, :1069: « v_1 » for the v^*_1 of :1060. (Withdrawn at the audit: that the square at :1068 is also large for a small n_0. The paper chooses n_0, and chooses it large.)",
+    "Misprint already reported (T-loc-schw-regions): :1016 has gamma_{d-2} for gamma_{d-1}.",
+    "(TDist), :1031, checked by hand only: right, with the distance of M-bar_{ext,R} an infimum of lengths, and without a shortest curve; only >= is used. Lean replaces it, see steps."
+   ],
+   "questions": []
+  }
+ ],
+ "steps": [
+  {
+   "print": ":1014-1021 the conformal metric, L_g > (1/sqrt 2) L_h where D > 1/2",
+   "lean": [
+    "Lorentz.Metric.speedOn_of_conformal",
+    "Lorentz.Metric.lorentzLength_of_conformal",
+    "Lorentz.Metric.lorentzLength_conformal_le",
+    "Lorentz.Metric.le_lorentzLength_conformal",
+    "Lorentz.Metric.IsConformalTo.lorentzDist_le",
+    "Lorentz.Metric.IsConformalTo.le_lorentzDist",
+    "Lorentz.Schwarzschild.exists_half_lt_D",
+    "Lorentz.Schwarzschild.sqrt_half_mul_le_lorentzLength"
+   ],
+   "note": "general manifold, continuous metrics, g' = Omega g. With >=, not the printed strict inequality, which is not needed"
+  },
+  {
+   "print": ":1024-1045 (TDist), epsilon, sqrt(2 (s - s_0) epsilon - epsilon^2)",
+   "lean": [
+    "Lorentz.Schwarzschild.stretch",
+    "Lorentz.Schwarzschild.ext_isPiecewiseTimelike_stretch",
+    "Lorentz.Schwarzschild.sqrt_le_lorentzLength_stretch",
+    "Lorentz.Schwarzschild.exists_stretch",
+    "Lorentz.Schwarzschild.ext_exists_lt_sub",
+    "Lorentz.Metric.sub_le_lorentzLength"
+   ],
+   "note": "Another route. gamma(s_0) << gamma(s_1) and << is open, so gamma(s_0) << gamma(s_1) moved back by delta in t. From there follow gamma with t replaced by an affine function of t, r and theta unchanged, up to gamma(s): its h-length is at least sqrt(2 delta T), T = t(gamma(s)) - t(gamma(s_1)). No Riemannian distance, no reparametrisation by t, corners allowed"
+  },
+  {
+   "print": ":1009-1046 Case 1",
+   "lean": [
+    "Lorentz.Schwarzschild.exists_lt_lorentzDist_of_radius_atTop"
+   ],
+   "note": "r -> oo only; from every point; any interval"
+  },
+  {
+   "print": ":1057-1066 (Sphere), (RadialGeod)",
+   "lean": [
+    "Lorentz.Schwarzschild.ext_exists_lt_sphere",
+    "Lorentz.Schwarzschild.ext_exists_lt_radial"
+   ],
+   "note": "strict library"
+  },
+  {
+   "print": ":1068-1073 sigma_1 * sigma_2 * sigma_3, L(sigma_2) > C",
+   "lean": [
+    "Lorentz.Schwarzschild.exists_lt_lorentzDist_of_radius_lt",
+    "Lorentz.Schwarzschild.ext_rest_le_lorentzDist",
+    "Lorentz.Schwarzschild.ext_rest_lorentzLength"
+   ],
+   "note": "for every point y with r(y) < R and v^*(y) >= V, uniformly; the concatenation is lorentzDist_add_le"
+  },
+  {
+   "print": ":1048-1074 Case 2",
+   "lean": [
+    "Lorentz.Schwarzschild.exists_lt_lorentzDist_of_radius_frequently_lt"
+   ],
+   "note": "from every point; any interval; v^* not bounded"
+  },
+  {
+   "print": ":1006 the two cases",
+   "lean": [
+    "Lorentz.Schwarzschild.exists_lt_lorentzDist_exterior"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.Schwarzschild.ext_rest_divergence",
+   "what": "Case 2: the observer at rest at any r > r_+, over [0, oo)"
+  },
+  {
+   "decl": "Lorentz.Schwarzschild.ext_outgoing_divergence",
+   "what": "Case 1: r = r_+ + e^s, t = 2 r^*(r), over [0, oo)"
+  },
+  {
+   "decl": "Lorentz.Schwarzschild.ext_rest_divergence_Ico",
+   "what": "t = -1/s, r constant, over [-1, 0), from every point"
+  }
+ ],
+ "not_proved": [
+  "(TDist), the equality with a Riemannian distance",
+  "the strict inequality of :1020",
+  "that d is finite on M_ext",
+  "d of M_{ext,R}, the open part r > R: the bounds are for d of M_ext"
+ ],
+ "theorem_4_10_needs": {
+  "there": "tendsto_lorentzDist_exterior_Ico has the form of hdist in Lorentz.TimeOrientation.IsCkExtension.not_extends_of_tendsto_lorentzDist. isFutureDirectedCurve_of_vStar: Theorem 4.10 says « timelike curve », no direction; v^* -> oo gives the future one. Probe.consumer puts the three together: Theorem 4.10 with Proposition 4.12 as a hypothesis.",
+  "missing": "Proposition 4.12 only, (extTime d m).IsFutureOneConnected ∞ (T-loc-schw-exterior-one-connected)."
+ },
+ "extra_decls": [
+  "Lorentz.TimeOrientation.lorentzDist_mono_right",
+  "Lorentz.TimeOrientation.lorentzDist_mono_left",
+  "Lorentz.Schwarzschild.ext_isFutureDirectedCurve_of_hasDerivAt",
+  "Lorentz.Schwarzschild.ext_rest_isFutureDirectedCurve",
+  "Lorentz.Schwarzschild.isFutureDirectedCurve_of_vStar"
+ ],
+ "kb_proposals": [
+  "Lengths for g' = Omega g: Metric.lorentzLength_of_conformal, le_lorentzLength_conformal, lorentzLength_conformal_le (bounds along the curve); distances: Metric.IsConformalTo.lorentzDist_le, le_lorentzDist (bounds on the whole manifold).",
+  "Bound a length from below, corners allowed: Metric.sub_le_lorentzLength (a function F with right derivatives, F' <= the integrand off a countable set).",
+  "A long curve near a given timelike curve of a static metric: gain delta in t by the openness of <<, then replace t by an affine function of t (Schwarzschild.exists_stretch). No Riemannian distance, no smooth reparametrisation.",
+  "A timelike curve of M_ext at fixed angle from its derivatives: ext_isFutureDirectedCurve_of_hasDerivAt. Monotony of d in one end: TimeOrientation.lorentzDist_mono_right, lorentzDist_mono_left.",
+  "∀ᶠ from Ico_mem_nhdsLT: give the statement as a have with type ∀ᶠ before .and; otherwise the membership unfolds to an ∃."
+ ],
+ "notes": "No mark in the files. On graduation, Length.lean is general and goes to Lorentz/TimelikeDiameter/Conformal.lean (AUDIT-1); the two lorentzDist_mono lemmas of Cases.lean belong in TimelikeDiameter/Distance.lean."
+}

@@ -74,4 +74,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0066](entries/0066-schwarzschild-regions.md) | pattern | The Schwarzschild regions: points, vectors, curves, functions that increase |
 | [0067](entries/0067-timelike-homotopies-in-warped-products.md) | pattern | Timelike homotopies in warped products: clocks, great circles, and the line in place of the sphere |
 | [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |
+| [0069](entries/0069-lower-bounds-of-lorentzian-distances.md) | pattern | Lower bounds of Lorentzian lengths and distances: conformal factor, right derivatives, stretching the time |
 | [0071](entries/0071-reach-of-causal-curves-and-the-angle.md) | pattern | The distance of the round sphere, the reach of causal curves, and global hyperbolicity over a line |

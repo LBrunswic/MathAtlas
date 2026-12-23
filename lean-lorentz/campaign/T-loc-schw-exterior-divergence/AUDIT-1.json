@@ -1,0 +1,370 @@
+{
+ "target": "T-loc-schw-exterior-divergence",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Proposition 4.14 is in Lean as printed, with no hypothesis added, and can be marked. Nothing is wrong in a Lean statement or proof. To correct: the title of the umbrella file (it said timelike diameter), three findings on the paper that were worded as gaps or a slip, and the placement of three general pieces.",
+ "labels": [
+  {
+   "label": "schwprop:LengthToInfty",
+   "tex_lines": [
+    1000,
+    1003
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.Schwarzschild.tendsto_lorentzDist_exterior",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Theorem.lean",
+   "notes": [
+    "Curve: IsFutureDirectedCurve n (Ici 0) γ, Definitions 2.1 and 2.2 over [0, ∞); at n = ∞ the paper's piecewise smooth curves. Values of γ outside [0, ∞) play no part.",
+    "v^* = t + r^*, with r^*(c) = 0. For d > 3 the paper takes some c > r₊ (:732); Lean allows every c ≥ 0. For d = 3 (RStar), :683, vanishes at some c > 2m and is then rStar 3 m c: checked in Lean by the auditor; tendsto_lorentzDist_exterior_three also has the printed formula. So every d ≥ 3 is covered.",
+    "Distance: Definition 2.9 on the whole of M_ext, with values in [0, ∞], of the same class n; the limit is ⊤.",
+    "No open question: OQ-114, OQ-115 and OQ-154 concern notions that do not occur."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six files; Probe.lean gives probe.log again; the edited and moved copies compile in a temporary directory, and the probe gives the same log on them"
+ },
+ "checks": {
+  "case_split": "Exhaustive: the negation of « for all R, eventually r > R » gives R and points of γ arbitrarily late with r ≤ R, so r < R + 1.",
+  "case_1": "By hand: γ(s₀) ≪ γ(s₁) and ≪ is open, so γ(s₀) ≪ (t₁ - δ, r₁, θ₁). With T = t(γ(s)) - t₁ and slope l = 1 + δ/T, l² - 1 ≥ 2δ/T, so L_h ≥ √(2δT); D ≥ 1/2 gives L_g ≥ √(δT) → ∞, since T > r^*(γ(s)) - r^*(γ(s₁)) → ∞.",
+  "case_2": "By hand: σ₁ to the angle of y at radius r(γ(s₀)), rest for a time t₁ - (t₀ + T) at least (|C| + 1)/√D, then σ₃; the bound is uniform in y with r(y) < R and v^*(y) ≥ V. Monotony of d carries it to all later points.",
+  "conformal_signs": "g' = Ω g gives √(-g') = √Ω √(-g). Used with g' = g_ext, g = h_ext, Ω = D ≥ 1/2: L_g ≥ √(1/2) L_h, the direction of :1020. optMetric is D⁻¹ g_ext (optMetric_eq).",
+  "TDist": "Checked by hand, right as printed; only ≥ is used. The stretching replaces it and :1033–1043 entirely; it is disclosed.",
+  "form_for_Theorem_4_10": "tendsto_lorentzDist_exterior_Ico is hdist of Lorentz.not_extends_of_tendsto_lorentzDist (class k ≠ 0) and of IsCkExtension.not_extends_of_tendsto_lorentzDist (∞) without change; both checked in Lean. Theorem 4.10 says « timelike curve »: isFutureDirectedCurve_of_vStar gives the direction.",
+  "instances": "One for each case and one over [-1, 0), for every d, m, θ; hypotheses proved, not assumed. The hypothesis v^* → ∞ is a real one: t = -e^{-s} at rest is a future curve over [0, ∞) with v^* bounded (checked in Lean by the auditor).",
+  "duplicates": "None in the strict library for the conformal lengths or for the monotony of d.",
+  "scope": "git status shows only the scaffold files and the campaign directory of this target, besides the files of other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean:8",
+   "what": "The title says that the timelike diameter diverges along curves to infinity. It is the distance d(γ(0), γ(s)), and r may stay bounded along γ.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json, findings :1055 and :1024-1045; lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean:14",
+   "what": "« Implicit step … not said », « a step that the paper leaves out ». Both are steps left to the reader.",
+   "fix": "edits: precisions, not errors"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json, finding :1068",
+   "what": "« Slip, harmless »: the paper chooses n₀, and may choose it large. Not a slip. Only « v_1 » for v^*_1 is a misprint.",
+   "fix": "edits: withdrawn, the misprint kept"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean:22, :154",
+   "what": "Case 1 is presented as free of the hypothesis v^* → ∞. It follows from r → ∞, so this is no gain.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Length.lean; lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean:41-53",
+   "what": "General lemmas in a Schwarzschild directory.",
+   "fix": "graduation: Length.lean becomes Lorentz/TimelikeDiameter/Conformal.lean; lorentzDist_mono_right and lorentzDist_mono_left go to TimelikeDiameter/Distance.lean"
+  }
+ ],
+ "for_the_registers": [
+  "No new OQ row.",
+  "programme/roadmap.toml, title of T-loc-schw-exterior-divergence: « The timelike diameter diverges along curves to infinity » should read « The Lorentzian distance diverges along the timelike curves with v^* → ∞ ». The planner's to change.",
+  "Theorem 4.10 then waits for Proposition 4.12 only (T-loc-schw-exterior-one-connected)."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "# The timelike diameter diverges along curves to infinity in the Schwarzschild exterior",
+   "new": "# The Lorentzian distance diverges along the timelike curves of the Schwarzschild exterior with `v^* → ∞`",
+   "why": "The proposition is about d(γ(0), γ(s)), not the diameter, and r may stay bounded along γ."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "The coordinate `v^*` is not in the\n  hypotheses: `r → ∞` gives `t → ∞`, since `|r^*(y) - r^*(x)| < t(y) - t(x)` for `x ≪ y`.",
+   "new": "The coordinate `v^*` is not in the\n  hypotheses: `r → ∞` gives `t → ∞`, since `|r^*(y) - r^*(x)| < t(y) - t(x)` for `x ≪ y`, and so `v^* → ∞`.",
+   "why": "v* → ∞ follows, so nothing is weakened."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "a step that the paper leaves out.",
+   "new": "a step that the paper leaves to the reader.",
+   "why": "Fair wording."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "| `v^* → ∞` | Case 1: not used. Case 2:",
+   "new": "| `v^* → ∞` | Case 1: not asked, it follows from `r → ∞`. Case 2:",
+   "why": "Same."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "at its end. Then `d(γ(s₀), γ(s)) → ∞` for every `s₀`. Nothing is asked of `v^*`. -/",
+   "new": "at its end. Then `d(γ(s₀), γ(s)) → ∞` for every `s₀`. That `v^* → ∞` follows, and is not asked. -/",
+   "why": "Same."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json",
+   "old": "\"Implicit step, Case 2 (:1055): d(gamma(0), gamma(s_n)) -> oo is shown for a sequence only. For all s it follows from d(gamma(0), gamma(s_n)) <= d(gamma(0), gamma(s)), s > s_n, the reverse triangle inequality; not said. In Lean:",
+   "new": "\"Precision, not an error, Case 2 (:1055): d(gamma(0), gamma(s_n)) -> oo is shown at the points s_n. For all s it follows from d(gamma(0), gamma(s_n)) <= d(gamma(0), gamma(s)), s > s_n, by the reverse triangle inequality, which the paper leaves to the reader. In Lean:",
+   "why": "A step left to the reader."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json",
+   "old": "\"Implicit step, Case 1 (:1024-1045): with gamma parametrised by t, s -> oo needs t -> oo along gamma. True: |r^*(y) - r^*(x)| < t(y) - t(x) along gamma and r -> oo. Not said. In Case 1 the hypothesis v^* -> oo is not needed.\"",
+   "new": "\"Precision, not an error, Case 1 (:1024-1045): with gamma parametrised by t, the limit s -> oo is t -> oo. It is so, because |r^*(y) - r^*(x)| < t(y) - t(x) along gamma and r -> oo. In Case 1 the hypothesis v^* -> oo need not be asked: it follows from r -> oo.\"",
+   "why": "Same; and v* → ∞ is a consequence there."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json",
+   "old": "\"Slip, harmless, :1068: D(gamma_r(0)) [n_0 - Delta v^* - v_1]^2 > C^2 also holds for n_0 much smaller than Delta v^* + v_1; n_0 > Delta v^* + v_1 is meant, so that sigma_2 has a domain (:1069). The « v_1 » of :1068, :1069 is the v^*_1 of :1060.\"",
+   "new": "\"Misprint, :1068, :1069: « v_1 » for the v^*_1 of :1060. (Withdrawn at the audit: that the square at :1068 is also large for a small n_0. The paper chooses n_0, and chooses it large.)\"",
+   "why": "Not a slip: n₀ is chosen by the author, and σ₂ has a domain by its definition."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/REPORT.json",
+   "old": "\"No mark in the files. On graduation, Length.lean is general and could sit in TimelikeDiameter or BornInfeldCausal;",
+   "new": "\"No mark in the files. On graduation, Length.lean is general and goes to Lorentz/TimelikeDiameter/Conformal.lean (AUDIT-1);",
+   "why": "Decided."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0069-lower-bounds-of-lorentzian-distances.md",
+   "content": "---\nid: 0069\ntitle: \"Lower bounds of Lorentzian lengths and distances: conformal factor, right derivatives, stretching the time\"\nkind: pattern\ncreated: 2026-12-23\n---\n- For `g' = Ω g`: `Metric.le_lorentzLength_conformal`, `lorentzLength_conformal_le` ask the bounds of Ω along the curve only; `Metric.IsConformalTo.le_lorentzDist`, `lorentzDist_le` ask them on the whole manifold. For a region, bound the length of the one curve and use the first two.\n- A length from below, corners allowed: `Metric.sub_le_lorentzLength`, for a function F with right derivatives at most the integrand off a countable set.\n- A long curve near a given timelike curve of a static metric (`Schwarzschild.exists_stretch`): `≪` is open, so go to the start moved back by δ in t; then keep r, θ and replace t by the affine function of t with slope 1 + δ/T, T the increase of t. The length is at least √(2 δ T) for `-dt² + h̄`. No Riemannian distance, no parametrisation by t.\n- `d(p, q) ≤ d(p, r)` for q ≪ r: `TimeOrientation.lorentzDist_mono_right`, and `_mono_left`. They bring a bound at some points of a curve to all later ones.\n- A limit at the end of a curve over any interval: state it as ∃ s ∈ I, ∀ s' ∈ I, s ≤ s' → …; `[0, ∞)` and `[-1, 0)` are then two short corollaries.\n- A timelike curve of `M_ext` at a fixed angle from its derivatives: `Schwarzschild.ext_isFutureDirectedCurve_of_hasDerivAt`.\n- `Ico_mem_nhdsLT` used under `.and`: state it first as a `have` of type `∀ᶠ`; otherwise the membership unfolds.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Length\n",
+   "new": "",
+   "why": "Length.lean goes to TimelikeDiameter/Conformal.lean."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Stretch\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Stretch\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Cases\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Cases\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Theorem\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Examples\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Stretch.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Length\n",
+   "new": "import Lorentz.TimelikeDiameter.Conformal\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Stretch\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Stretch\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Theorem.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Cases\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Cases\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Examples.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence.Theorem\n",
+   "new": "import Lorentz.SchwarzschildDivergence.Theorem\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "`InexSchwarzschild2.tex:1000–1074`). In the scaffold the label is not marked.",
+   "new": "`InexSchwarzschild2.tex:1000–1074`), marked in `SchwarzschildDivergence.Theorem`.",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "| `Length` | any manifold, continuous metric: lengths and distances for `Ω g`; a lower bound of a length by right derivatives |\n",
+   "new": "",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "old": "| `Examples` | a curve for each case |\n",
+   "new": "| `Examples` | a curve for each case |\n\nThe lengths and distances for `Ω g`, on any manifold, are in `Lorentz.TimelikeDiameter.Conformal`; (Sphere) and (RadialGeod) of the proof in `Lorentz.Schwarzschild.Joining`.\n",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Theorem.lean",
+   "old": "layer 3, model `schwarzschild`). Source: `schwprop:LengthToInfty`, Sbierski, arXiv 1507.00601, Proposition 4.14\n(`InexSchwarzschild2.tex:1000–1074`). In the scaffold the label is not marked.\n",
+   "new": "layer 3, model `schwarzschild`). Source: Sbierski, arXiv 1507.00601,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex`. Certified:\n\n* **`schwprop:LengthToInfty`** — Proposition 4.14, `:1000–1003`: `Lorentz.Schwarzschild.tendsto_lorentzDist_exterior`, at `n = ∞`.\n\nThe statement:\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "/-- `d(p, q) ≤ d(p, r)` for `q ≪ r`. -/\ntheorem TimeOrientation.lorentzDist_mono_right {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    {g : Metric E M} {τ : TimeOrientation g} {n : ℕ∞ω} (hn : n ≠ 0) {p q r : M} (h : τ.CurveLt n q r) : τ.lorentzDist n p q ≤ τ.lorentzDist n p r := by\n  by_cases h1 : τ.CurveLt n p q\n  · exact le_self_add.trans (lorentzDist_add_le hn h1 h)\n  · rw [lorentzDist_of_not_mem h1]; exact zero_le\n\n/-- `d(q, r) ≤ d(p, r)` for `p ≪ q`. -/\ntheorem TimeOrientation.lorentzDist_mono_left {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    {g : Metric E M} {τ : TimeOrientation g} {n : ℕ∞ω} (hn : n ≠ 0) {p q r : M} (h : τ.CurveLt n p q) : τ.lorentzDist n q r ≤ τ.lorentzDist n p r := by\n  by_cases h1 : τ.CurveLt n q r\n  · exact le_add_self.trans (lorentzDist_add_le hn h h1)\n  · rw [lorentzDist_of_not_mem h1]; exact zero_le\n\n",
+   "new": "",
+   "why": "The two general lemmas go to TimelikeDiameter/Distance.lean."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimelikeDiameter/Distance.lean",
+   "old": "theorem lorentzDist_le_timelikeDiam (p q : M)",
+   "new": "/-- `d(p, q) ≤ d(p, r)` for `q ≪ r`. -/\ntheorem lorentzDist_mono_right (hn : n ≠ 0) (h : τ.CurveLt n q r) : τ.lorentzDist n p q ≤ τ.lorentzDist n p r := by\n  by_cases h1 : τ.CurveLt n p q\n  · exact le_self_add.trans (lorentzDist_add_le hn h1 h)\n  · rw [lorentzDist_of_not_mem h1]; exact zero_le\n\n/-- `d(q, r) ≤ d(p, r)` for `p ≪ q`. -/\ntheorem lorentzDist_mono_left (hn : n ≠ 0) (h : τ.CurveLt n p q) : τ.lorentzDist n q r ≤ τ.lorentzDist n p r := by\n  by_cases h1 : τ.CurveLt n q r\n  · exact le_add_self.trans (lorentzDist_add_le hn h h1)\n  · rw [lorentzDist_of_not_mem h1]; exact zero_le\n\ntheorem lorentzDist_le_timelikeDiam (p q : M)",
+   "why": "The two lemmas, in their place."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimelikeDiameter/Distance.lean",
+   "old": "* `lorentzDist_add_le`: `d(p, q) + d(q, r) ≤ d(p, r)` for `p ≪ q ≪ r`.\n",
+   "new": "* `lorentzDist_add_le`: `d(p, q) + d(q, r) ≤ d(p, r)` for `p ≪ q ≪ r`. `lorentzDist_mono_right`, `lorentzDist_mono_left`: `d` does not decrease when `r` goes to the future or `p` to the past.\n",
+   "why": "Docstring."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "old": "* `TimeOrientation.lorentzDist_mono_right`: `d(p, q) ≤ d(p, r)` for `q ≪ r`; it leads from the points",
+   "new": "\n`TimeOrientation.lorentzDist_mono_right` (`d(p, q) ≤ d(p, r)` for `q ≪ r`, `Lorentz.TimelikeDiameter.Distance`) leads from the points",
+   "why": "The lemma is no longer in this file."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimelikeDiameter.lean",
+   "old": "import Lorentz.TimelikeDiameter.Distance\n",
+   "new": "import Lorentz.TimelikeDiameter.Distance\nimport Lorentz.TimelikeDiameter.Conformal\n",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimelikeDiameter.lean",
+   "old": "* `Minkowski`: the straight line",
+   "new": "* `Conformal`: lengths and distances for `Ω g`; a lower bound of a length by right derivatives;\n* `Minkowski`: the straight line",
+   "why": "Umbrella."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Schwarzschild.lean",
+   "old": "the observer at rest of Proposition 4.14; the half",
+   "new": "the observer at rest of Proposition 4.14 (which is in `Lorentz.SchwarzschildDivergence`); the half",
+   "why": "Pointer."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SpacelikeDiameter\n",
+   "new": "import Lorentz.SchwarzschildDivergence\nimport Lorentz.SpacelikeDiameter\n",
+   "why": "Import, away from the end."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.SpacelikeDiameter.*` | Sbierski",
+   "new": "| `Lorentz.SchwarzschildDivergence.*` | Sbierski 1507.00601, Proposition 4.14: along a future-directed timelike curve `γ` of the Schwarzschild exterior with `v^* → ∞`, `d(γ(0), γ(s)) → ∞`, for every `d ≥ 3`; also from every point of `γ` and over `[-1, 0)`, the form that `Lorentz.MinkowskiInextendible.General` asks for; a curve for each of the two cases of the proof |\n| `Lorentz.SpacelikeDiameter.*` | Sbierski",
+   "why": "Row."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "the reverse triangle inequality, open subsets; in Minkowski space",
+   "new": "the reverse triangle inequality, open subsets; lengths and distances for `Ω g`; in Minkowski space",
+   "why": "TimelikeDiameter gains Conformal.lean."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "`exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n",
+   "new": "`exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine\n  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.\n",
+   "why": "Design."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |",
+   "new": "| [0068](entries/0068-lengths-of-a-degenerate-metric.md) | pattern | Lengths and diameters for a degenerate metric, Cauchy hypersurfaces of a continuous metric, orbits on a manifold |\n| [0069](entries/0069-lower-bounds-of-lorentzian-distances.md) | pattern | Lower bounds of Lorentzian lengths and distances: conformal factor, right derivatives, stretching the time |",
+   "why": "kb index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwdef:spacelike_diameter\"\n",
+   "new": "[[row]]\nlabel = \"schwprop:LengthToInfty\"\ndecls = [\"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_three\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_Ico\", \"Lorentz.Schwarzschild.exists_lt_lorentzDist_exterior\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-schw-exterior-divergence, 2026-12-23; AUDIT-1): Lorentz.Schwarzschild.tendsto_lorentzDist_exterior at n = ∞, for every d ≥ 3 and m > 0, no hypothesis added; r^* is normalised at any c ≥ 0, and for d = 3 the coordinate of (RStar) is in tendsto_lorentzDist_exterior_three. The conclusion holds from every point of γ, and over [−1, 0), as Thm 4.10 uses it. (TDist), l.1031, is replaced by an explicit curve and is not proved. It depends on no open question.\"\npaper_findings = [\"Precision, not an error: Case 2, l.1055, shows d(γ(0), γ(s_n)) → ∞ at the points s_n. For all s it follows from d(γ(0), γ(s_n)) ≤ d(γ(0), γ(s)), s > s_n, by the reverse triangle inequality, which is left to the reader (Lorentz.TimeOrientation.lorentzDist_mono_right).\", \"Precision, not an error: Case 1, l.1024–1045. With γ parametrised by t, the limit s → ∞ is t → ∞. It is so, because the increase of r^* along γ is less than that of t, and r → ∞ (Lorentz.Schwarzschild.ext_abs_lt_of_lt).\", \"Misprints: l.1016, γ̊_{d−2} for γ̊_{d−1}, the metric of the unit (d−1)-sphere, as at l.750 and l.768 (T-loc-schw-regions); l.1068–1069, v_1 for the v^*_1 of l.1060.\"]\n\n[[row]]\nlabel = \"schwdef:spacelike_diameter\"\n",
+   "why": "A new row: marked, so closed and not partial."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "label = \"schwprop:LengthToInfty\"\n",
+   "new": "label = \"schwprop:LengthToInfty\"\nfindings = [\"Precision, not an error: Case 2, l.1055, shows d(γ(0), γ(s_n)) → ∞ at the points s_n. For all s it follows from d(γ(0), γ(s_n)) ≤ d(γ(0), γ(s)), s > s_n, by the reverse triangle inequality, which is left to the reader (Lorentz.TimeOrientation.lorentzDist_mono_right).\", \"Precision, not an error: Case 1, l.1024–1045. With γ parametrised by t, the limit s → ∞ is t → ∞. It is so, because the increase of r^* along γ is less than that of t, and r → ∞ (Lorentz.Schwarzschild.ext_abs_lt_of_lt).\", \"Misprints: l.1016, γ̊_{d−2} for γ̊_{d−1}, the metric of the unit (d−1)-sphere, as at l.750 and l.768 (T-loc-schw-regions); l.1068–1069, v_1 for the v^*_1 of l.1060.\"]\n",
+   "why": "Row Prop 4.14."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "explicit curves σ₁ * σ₂ * σ₃).\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"T-loc-schw-exterior-divergence\", ",
+   "new": "explicit curves σ₁ * σ₂ * σ₃). In Lean since 2026-12-23: Lorentz.Schwarzschild.tendsto_lorentzDist_exterior; marked (T-loc-schw-exterior-divergence). From every point of γ over [−1, 0), as Thm 4.10 needs: Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_Ico.\"\n[[bind.geometric]]\nmodel = \"schwarzschild\"\nproves = []\nby = [\"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", ",
+   "why": "Row Prop 4.14."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", ",
+   "new": "by = [\"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior_Ico\", ",
+   "why": "Row Thm 4.10."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "(T-loc-minkowski-timelike-diameter, T-loc-schw-exterior-divergence)",
+   "new": "(T-loc-minkowski-timelike-diameter, Lorentz.Schwarzschild.tendsto_lorentzDist_exterior)",
+   "why": "Row Def 2.9."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"\n",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"\n",
+   "why": "Row before schwthm:connected_globally_hyperbolic_lorentzian (Thm 4.9 and its twin)."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"T-loc-schw-exterior-divergence\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"\n",
+   "new": "by = [\"T-loc-schwarzschild-model\", \"T-loc-schw-exterior-optical\", \"T-loc-schw-exterior-one-connected\", \"Lorentz.Schwarzschild.tendsto_lorentzDist_exterior\", \"T-loc-schw-interior-one-connected\", \"T-loc-schw-interior-chart\", \"T-loc-schw-interior-spacelike-diameter\", \"T-loc-schw-c0-inextendible\", \"Lorentz.Schwarzschild.exterior_spacetime\", \"Lorentz.Schwarzschild.interior_spacetime\", \"T-lor-warped-sphere-homotopy\", \"T-lor-chronal-polygons\", \"T-loc-schw-exterior-inextendible\", \"T-loc-schw-interior-reach\", \"T-loc-schw-interior-compact\", \"T-loc-schw-interior-infinite-diameter\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"\n",
+   "why": "Row before schwthm:Exterior (Thm 4.9 and its twin)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-exterior-divergence/Probe.lean",
+   "old": "import LorentzScaffold.SchwarzschildDivergence\n",
+   "new": "",
+   "why": "import Lorentz covers it after the move."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Length.lean",
+   "to": "lean-lorentz/Lorentz/TimelikeDiameter/Conformal.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence.lean",
+   "to": "lean-lorentz/Lorentz/SchwarzschildDivergence.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Stretch.lean",
+   "to": "lean-lorentz/Lorentz/SchwarzschildDivergence/Stretch.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Cases.lean",
+   "to": "lean-lorentz/Lorentz/SchwarzschildDivergence/Cases.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/SchwarzschildDivergence/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SchwarzschildDivergence/Examples.lean",
+   "to": "lean-lorentz/Lorentz/SchwarzschildDivergence/Examples.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "Two short general proofs restated in Distance.lean (lorentzDist_mono_right, lorentzDist_mono_left), the closer's proofs in the variables of that file. Two throwaway checks, deleted: (RStar) is rStar 3 m c for some c > 2m; a future curve over [0, ∞) with v^* bounded.",
+ "notes": "Order: edits, graduation (paths before the move), new_files, moves. Each old occurs once when the lists are applied in order. The change of TimelikeDiameter/Distance.lean rebuilds what imports it. If T-loc-schw-exterior-one-connected graduates first, the three binder `by` lists and the last kb row change and those olds must be taken again. On the simulated tree binder.py check passes and the TOML files parse."
+}

@@ -25,7 +25,7 @@ The definition:
   `L` is `Metric.lorentzLength` over `[0, 1]`.
 * `lorentzDist_eq_iSup`: the first case is the supremum over no curve. `lorentzDist_pos_iff`: `d(p, q) > 0` exactly for `p ≪ q`.
 * `ofReal_lorentzLength_le`: curves over any `[a, b]` count.
-* `lorentzDist_add_le`: `d(p, q) + d(q, r) ≤ d(p, r)` for `p ≪ q ≪ r`.
+* `lorentzDist_add_le`: `d(p, q) + d(q, r) ≤ d(p, r)` for `p ≪ q ≪ r`. `lorentzDist_mono_right`, `lorentzDist_mono_left`: `d` does not decrease when `r` goes to the future or `p` to the past.
 * `restrict_lorentzDist_eq`: the distance of `(U, g|_U)`, `U` open, is the supremum over the curves of `M` that stay in `U`; it is at
   most that of `M` (`restrict_lorentzDist_le`).
 
@@ -182,6 +182,18 @@ theorem lorentzDist_add_le (hn : n ≠ 0) (hpq : τ.CurveLt n p q) (hqr : τ.Cur
     ((isFutureDirectedCurve_iff hn).2 ⟨⟨0, by simp, 2, by simp, two_ne_zero.symm⟩, hd⟩)
   rwa [← h3, h4, h5, ENNReal.ofReal_add (Metric.lorentzLength_nonneg zero_le_one)
     (Metric.lorentzLength_nonneg zero_le_one), h6, h7] at h8
+
+/-- `d(p, q) ≤ d(p, r)` for `q ≪ r`. -/
+theorem lorentzDist_mono_right (hn : n ≠ 0) (h : τ.CurveLt n q r) : τ.lorentzDist n p q ≤ τ.lorentzDist n p r := by
+  by_cases h1 : τ.CurveLt n p q
+  · exact le_self_add.trans (lorentzDist_add_le hn h1 h)
+  · rw [lorentzDist_of_not_mem h1]; exact zero_le
+
+/-- `d(q, r) ≤ d(p, r)` for `p ≪ q`. -/
+theorem lorentzDist_mono_left (hn : n ≠ 0) (h : τ.CurveLt n p q) : τ.lorentzDist n q r ≤ τ.lorentzDist n p r := by
+  by_cases h1 : τ.CurveLt n q r
+  · exact le_add_self.trans (lorentzDist_add_le hn h h1)
+  · rw [lorentzDist_of_not_mem h1]; exact zero_le
 
 theorem lorentzDist_le_timelikeDiam (p q : M) : τ.lorentzDist n p q ≤ τ.timelikeDiam n :=
   le_iSup₂ (f := fun p q ↦ τ.lorentzDist n p q) p q

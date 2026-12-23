@@ -107,6 +107,8 @@ the equality of the two relations is not proved here.
   `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`;
   `Metric.IsIsometricMap.exists_lift` brings back those of `M̃` in `ι(M)`. A C⁰-inextendibility by lengths starts from
   `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).
+  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine
+  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;
   no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).
 - **Riemannian lengths of a degenerate or only continuous metric** (`Lorentz/SpacelikeDiameter/`): `arcLength ℓ`, `pathEDist ℓ S`, `pathDiam ℓ S` for a speed `ℓ` on the

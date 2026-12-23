@@ -20,7 +20,7 @@ ledger row.
 | `Isometries` | translations and reflections of `t`, rotations; their effect on the time orientation; a rotation that sends `p` to `q` |
 | `Curves` | timelike curves by their coordinates; curves and relations at a fixed angle |
 | `Spacetime` | the two regions as spacetimes; instances |
-| `Joining` | (Sphere), (RadialGeod) and the observer at rest of Proposition 4.14; the half about `t` of Lemma 6.2 |
+| `Joining` | (Sphere), (RadialGeod) and the observer at rest of Proposition 4.14 (which is in `Lorentz.SchwarzschildDivergence`); the half about `t` of Lemma 6.2 |
 
 To use them: `open scoped Lorentz.WarpedProduct Lorentz.Schwarzschild` (the charts of the product; the dimension of the sphere and connectedness).
 
