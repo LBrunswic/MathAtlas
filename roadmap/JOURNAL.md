@@ -3012,3 +3012,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 8c95803d, ledgers abc67dcb
 - wall time: 18:38–19:16; agents in parallel: 3
 - next: T-bbs-thierry-tachyon, T-bbs-compact-one-manifold, T-bbs-ads-photon-lines; then a planning run
+
+## 2026-12-23 20:05 · wave of 3 · T-bbs-thierry-tachyon, T-bbs-compact-one-manifold, T-bbs-ads-photon-lines
+- T-bbs-thierry-tachyon: closed; audit minor (round 1), minor (round 2, crossed, exact pairs applied). bbsthm:thierry in the convention of record, without cited input (GX.Thierry.thierry_printed), with its two corollaries. The four rows bbsthm:thierry, bbsprop:hyphyp, bbscor:Lclosed, bbscor:de_sitter_region_homeomorphic need no further proof in the convention of record; they stay partial until the author answers OQ-179 (and OQ-193 for the two corollaries, which then need no sign). OQ-176 changes only the displayed words: the two forms are proved equivalent there.
+- T-bbs-compact-one-manifold: closed; audit clean (round 1); split in GX/Topology/CompactOneManifold.lean and GX/BBS/HSPhotonCircles.lean on its recommendation. The cited input of DEC-295 is a theorem. The title « without hypothesis » for the photons was false (degree 4) and is corrected.
+- T-bbs-ads-photon-lines: closed; audit minor (round 1, exact pairs applied). Finding on l.1429: the two light-like lines have one sign, in either convention; joined to OQ-187.
+- rulings: DEC-327 (a fact), DEC-328 (delegated: two words of the cases of bbsthm:thierry).
+- new target: T-bbs-ads-photon-space (planned).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/ett and papers/sbierski-schwarzschild (ledger.json not what build would write), and gate-tests RED: the nested gate, and test_programme.DualRuleCoverage.test_the_shipped_plan, on /ett-programme's own plan. All are leased by /ett-programme.
+- commits: 8cc18e10, ledgers 5320ae7e
+- wall time: 19:18–20:05; agents in parallel: 3
+- next: planning run
