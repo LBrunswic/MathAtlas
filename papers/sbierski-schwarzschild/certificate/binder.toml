@@ -67,8 +67,8 @@
 #     chronal_neighbour_at_boundary, which the node gives at every frontier point), and the precompact
 #     chart diamonds of step (2), the node locally_strongly_causal (Causal.Causality.LocallyStronglyCausal,
 #     T-lad-c0-extension-nodes, e9adc425; only strongly_causal implies it, the ladder's 21 [[open]] pairs
-#     argued to fail). Its entries are model C0 (T-loc-c0-metric-causality, needs-ruling: where C⁰ metrics
-#     live, as T-loc-lipschitz-plain asks for C^{0,1}; locally_strongly_causal by Lemma 2.4's cone
+#     argued to fail). Its entries are model C0 (T-lor-metric-causality and T-loc-c0-metric-causality, in the
+#     package Lorentz by DEC-310; locally_strongly_causal by Lemma 2.4's cone
 #     sandwich, T-loc-c0-chart-diameter) and, for Lemma 2.17 alone, the hub's models as ambient spacetimes;
 #   * the EMBEDDED spacetime N = ι⁻¹(…) (Minkowski, the Schwarzschild exterior, interior, maximal):
 #     causally_arc_connected (for the identification, (3)) and future one-connectedness (the node
@@ -78,7 +78,7 @@
 # EuclideanSpace; its metric facts (timelike diameter) go in DEC-147's package. `schwarzschild`: the
 # maximal analytic Schwarzschild spacetime of §4.1 (d ≥ 3) and its regions, a member of the class
 # smooth-vacuum that the paper treats; nothing of it is in Lean (T-loc-schwarzschild-model, behind
-# T-pkg-smooth-lorentz, blocked on OQ-100). `smooth-vacuum`: smooth ambient spacetimes (the C^∞ case
+# T-loc-smooth-causal-ladder; the package Lorentz exists, 763b1eea, DEC-307). `smooth-vacuum`: smooth ambient spacetimes (the C^∞ case
 # of Lemma 2.17, e.g. M_ext ↪ M_max), through T-loc-smooth-causal-ladder. `E_alpha` (DEC-188: the 3+1
 # cosmic string Causal.cosmicString α of record, α_H = α/2π, the 2+1 massive α its corollary), `E_0`
 # (DEC-159's BTZ case: I⁻ = ∅ ≠ I⁺ at a BTZ point, why the hypothesis is one-sided) and `flat-gx`
@@ -136,7 +136,7 @@
 #   isolated line, which refutes the bare lemma (Causal.not_exists_leaving_bare), is globally
 #   hyperbolic, causally compact, strongly causal and has a time function (Causal.isolatedLine_separates,
 #   T-abs-isolated-line-conjoined, 166420a2), and lacks has_chronal_neighbour.
-# * Readings, not taken (OQ rows): (R1) where C⁰ metrics live (T-loc-c0-metric-causality's question);
+# * Readings. (R1) is ruled: C⁰ metrics live in the package Lorentz (DEC-310). Not taken (OQ rows):
 #   (R2) Def 2.12's Cauchy hypersurfaces count inextendible TIMELIKE curves of a smooth embedded
 #   hypersurface, ETT's IsCauchySurface inextensible CAUSAL curves (DEC-14): for a spacelike C¹ Σ every
 #   ETT Cauchy surface is one of Sbierski's, so diam_s over ETT's class is ≤ Sbierski's, and the
@@ -208,7 +208,7 @@ findings = ["§1 (:153–158) justifies the identification (1.2) by the exterior
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -237,7 +237,7 @@ note = "Def 2.1 (:235–237): piecewise smooth timelike curves, one-sided tangen
 [[bind.geometric]]
 model = "C0"
 proves = ["causally_arc_connected"]
-by = ["T-loc-c0-metric-causality"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected"]
@@ -255,7 +255,7 @@ note = "Def 2.2 (:239–246): future/past directed, p ≪ q by a future directed
 [[bind.geometric]]
 model = "C0"
 proves = ["causally_arc_connected"]
-by = ["T-loc-c0-metric-causality"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected"]
@@ -279,7 +279,7 @@ note = "Lemma 2.4 (:258–288): a near-Minkowskian chart along a timelike curve.
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "locally_strongly_causal"]
-by = ["T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
 
 [[bind]]
 label = "schwprop:FutureOpen"
@@ -289,7 +289,7 @@ note = "Prop 2.6 (:291–306): I^±(p, M) open for a continuous metric. In ETT t
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-metric-causality"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
 [[bind.geometric]]
 model = "minkowski"
 proves = []
@@ -369,7 +369,7 @@ note = "Def 2.15 (:403–411): a C^k-extension is a smooth isometric embedding �
 [[bind.geometric]]
 model = "C0"
 proves = []
-by = ["T-loc-c0-metric-causality"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
 
 [[bind]]
 label = "schwrem:course_question_extendibility_also"
@@ -385,7 +385,7 @@ note = "Lemma 2.17 (:425–440), locating the extension; DEC-159 (OQ-51). Layer 
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
-by = ["T-loc-c0-metric-causality"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality"]
 [[bind.geometric]]
 model = "smooth-vacuum"
 proves = ["has_chronal_neighbour", "chronal_neighbour_at_boundary", "causally_arc_connected"]
@@ -421,7 +421,7 @@ note = "Thm 3.1 (:475–624). Step 1: Lemma 2.17 (exists_leaving_of_isOpenEmbedd
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "minkowski"
 proves = ["causally_arc_connected", "future_one_connected"]
@@ -437,7 +437,7 @@ note = "Thm 4.9 (:778–781, proof from Thms 4.10, 4.11 at :797–813). Lemma 2.
 [[bind.geometric]]
 model = "C0"
 proves = ["has_chronal_neighbour", "causally_arc_connected", "locally_strongly_causal"]
-by = ["T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
+by = ["T-lor-metric-causality", "T-loc-c0-metric-causality", "T-loc-c0-chart-diameter"]
 [[bind.geometric]]
 model = "schwarzschild"
 proves = ["causally_arc_connected", "future_one_connected"]
