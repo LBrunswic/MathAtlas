@@ -7,8 +7,8 @@ import Causal.NoGluing.Galileo
 Programme target `T-abs-gluing-retype-constructions` (DEC-167, DEC-309;
 `lean-causal/docs/GLUING-DESIGN.md`, §§ 1, 3–4, step 2). No label of `ETT.tex` is certified by this
 file. Its imports are those of `Causal.GalileoCurveForm`, no model. It restates the seven theorems of
-`Causal.GalileoCurveForm` which compare the causality `Causal.galileoCurve n`, which glues, with the
-printed Galileo spacetime, now the precausality `NoGluing.galileo n`.
+`Causal.GalileoCurveForm` which compare the former causality `Causal.galileoCurve n`, which glues, with the
+printed Galileo spacetime, now the precausality `galileo n`.
 
 > Galileo's spacetime $(\RR^{n+1},\leq,\ll)$, where for every open $\U$,
 > $$(t,x_1,\cdots,x_n)\ll_{\U}  (t',x_1',\cdots,x_n')$$ if $t<t'$ and both points lie in the same
@@ -41,8 +41,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 namespace Causal
 
 open Set TopologicalSpace Topology Function Filter Relation
-
-namespace NoGluing
 
 variable {n : ℕ} {U : Opens (ℝ × (Fin n → ℝ))} {p q : ℝ × (Fin n → ℝ)}
 
@@ -145,7 +143,5 @@ theorem exists_galileo_lt_not_galileoCurve_lt (hn : 1 ≤ n) :
   refine galileoCurve_ne_galileo hn (Precausality.ext ?_ hlt)
   funext U p q
   exact propext (or_congr_left (iff_of_eq (congrFun (congrFun (congrFun hlt U) p) q)))
-
-end NoGluing
 
 end Causal

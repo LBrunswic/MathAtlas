@@ -14,8 +14,7 @@ file. ETT-layer imports only, no model, no metric notion.
 > kept as history and none is retired. (DEC-309, `lean-causal/docs/GLUING-DESIGN.md:14`)
 
 * **`Precausality.OpenChronology`** — axiom (c) and the openness of `I^±_U(x)`: what a `Causality`
-  has besides being a precausality (`Causality.openChronology`), and all it has until its gluing
-  field exists.
+  has besides being a precausality that glues (`Causality.openChronology`).
 * **The copied predicates**, each `Causal.Precausality.X`, word for word `Causal.Causality.X`, with
   the bridge `Causality.x_iff_toPrecausality` (`Iff.rfl`), or `Causality.X_eq_toPrecausality` (`rfl`)
   for a set or a topology: `CausallyPlain`, `PushUp`, `PushUpOn`, `LocallyPushUp`, `diamond`,
@@ -62,8 +61,8 @@ variable {M : Type u} [TopologicalSpace M]
 
 /-- **What `defi:causalite` asks of a precausality besides gluing**: axiom (c) and the openness of
 the chronological futures and pasts. A `Causality` is a precausality with it
-(`Causality.openChronology`); once `Causality` has its gluing field (DEC-167, DEC-308) it is a
-precausality with `OpenChronology` and `Glues`. The objects of `Causal.NoGluing` satisfy it and do
+(`Causality.openChronology`), and a precausality with `OpenChronology` and `Glues` is a causality
+(DEC-167, DEC-308). The objects of `Causal.NoGluing` satisfy it and do
 not glue. -/
 structure Precausality.OpenChronology (P : Precausality M) : Prop where
   /-- (c), in relational form. -/
@@ -496,8 +495,8 @@ theorem OpenChronology.tarentin_of_Zplus_Zminus (hP : P.OpenChronology) (hZp : P
 /-! ### A precausality from one global relation -/
 
 /-- The precausality whose relations on an open `U` are the restrictions to `U` of a global preorder
-`R` and of a global transitive relation `S` (`Causality.ofRelation` without its three hypotheses on
-`S`, which are `ofRelation_openChronology`). -/
+`R` and of a global transitive relation `S` (three hypotheses on `S` give it an open chronology,
+`ofRelation_openChronology`). -/
 def ofRelation (R S : M → M → Prop) (hrefl : ∀ x, R x x)
     (htrans : ∀ x y z, R x y → R y z → R x z) (hStrans : ∀ x y z, S x y → S y z → S x z) :
     Precausality M where
@@ -524,8 +523,7 @@ variable {R S : M → M → Prop} {hrefl : ∀ x, R x x} {htrans : ∀ x y z, R 
 @[simp] theorem ofRelation_lt :
     (ofRelation R S hrefl htrans hStrans).lt U x y ↔ x ∈ U ∧ y ∈ U ∧ S x y := Iff.rfl
 
-/-- `ofRelation R S` has an open chronology when `S ⊂ R` has open sections: the three hypotheses of
-`Causality.ofRelation`. -/
+/-- `ofRelation R S` has an open chronology when `S ⊂ R` has open sections. -/
 theorem ofRelation_openChronology (hSR : ∀ x y, S x y → R x y) (hright : ∀ x, IsOpen {y | S x y})
     (hleft : ∀ y, IsOpen {x | S x y}) :
     (ofRelation R S hrefl htrans hStrans).OpenChronology where
@@ -687,7 +685,7 @@ end Precausality
 
 /-- `Precausality.ofRelation` relating two distinct points of a `T2.5` space is not absolutely
 minimal (`Causal.GluingModels.ofRelation_not_absolutelyMinimal`, restated). -/
-theorem NoGluing.GluingModels.ofRelation_not_absolutelyMinimal [T25Space M] {R S : M → M → Prop}
+theorem GluingModels.ofRelation_not_absolutelyMinimal [T25Space M] {R S : M → M → Prop}
     {hrefl : ∀ x, R x x} {htrans : ∀ x y z, R x y → R y z → R x z}
     {hStrans : ∀ x y z, S x y → S y z → S x z} {x y : M} (hne : x ≠ y) (hR : R x y) :
     ¬ (Precausality.ofRelation R S hrefl htrans hStrans).AbsolutelyMinimal := fun h =>

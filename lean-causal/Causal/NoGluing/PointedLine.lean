@@ -8,10 +8,10 @@ import Causal.NoGluing.Measures
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). Not marked: `rem:K_neq_I` — `ETT.tex:871`, `rem:mesure_unilaterale_ptr` —
 `ETT.tex:1045`. ETT-layer imports only, no model, no metric notion. It restates, for the
-precausalities `NoGluing.pointedLine` and `NoGluing.pointedLineMR` (one object under two names,
+precausalities `pointedLine` and `pointedLineMR` (one object under two names,
 `pointedLineMR_eq_pointedLine`), every theorem of `Causal.LinesReachable`, `Causal.MeasureRemarks`,
 `Causal.NestedConverse` and `Causal.GluingModels.NonMinimal` on the causalities of those names, under
-the same name with `NoGluing` after `Causal`.
+the same name.
 
 * **The object** — `pointedLine` (only `0` has a future, `0 ≤_U y` for `[0, y] ⊂ U`; no chronology),
   `pointedLine_openChronology`, `pointedLine_not_glues`: over the cover `{t < 1, t > 0}` a chain from
@@ -46,8 +46,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Filter Relation MeasureTheory
 
@@ -322,7 +320,5 @@ theorem pointedLineMR_not_admissible (μ : Measure ℝ) :
     ¬ (pointedLineMR.AdmissiblePast μ ∧ pointedLineMR.AdmissibleFuture μ) := by
   obtain ⟨h1, h2, h3, h4, h5⟩ := pointedLineMR_obstruction_hypotheses
   exact Precausality.not_admissiblePast_and_admissibleFuture h1 h2 h3 h4 h5
-
-end NoGluing
 
 end Causal

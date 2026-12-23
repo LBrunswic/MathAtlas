@@ -721,6 +721,7 @@ noncomputable def causality : Causal.Causality E0 where
   le_of_lt h := CLt.cle h
   isOpen_lt_right := isOpen_CLt_right
   isOpen_lt_left := isOpen_CLt_left
+  glues := precausality_glues
 
 theorem causality_toPrecausality : causality.toPrecausality = precausality := rfl
 

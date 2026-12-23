@@ -19,7 +19,7 @@ rediscover. One fact per entry.
 | [0011](entries/0011-never-outrun-the-paper.md) | house-rule | A Lean statement narrower than the paper's is never its certificate |
 | [0012](entries/0012-model-facts-as-hypotheses.md) | pattern | The singular part's model facts are named hypotheses, witnessed on a line |
 | [0013](entries/0013-measures-on-open-sets.md) | convention | A measure on an open `U` is a measure on `M` with `μ Uᶜ = 0` |
-| [0014](entries/0014-no-gluing-axiom.md) | pitfall | No gluing axiom: a counterexample may exploit it, and must say so |
+| [0014](entries/0014-no-gluing-axiom.md) | pitfall | A causality glues; an object that does not is a precausality, and refutes nothing about spacetimes |
 | [0015](entries/0015-graduation-checklist.md) | house-rule | Graduating a scaffold file: what the gates do not catch by themselves |
 | [0016](entries/0016-namespace-shadowing.md) | pitfall | Names that resolve to the wrong lemma inside `namespace Causality` |
 | [0017](entries/0017-curves-over-intervals.md) | pattern | Curves over an interval, inextensibility, and the two traps of "maximal under extension" |
@@ -383,3 +383,4 @@ rediscover. One fact per entry.
 | [0375](entries/0375-curves-for-a-local-relation.md) | pitfall | A curve for a local relation is not yet a curve for the relation it defines |
 | [0376](entries/0376-the-precausality-of-the-curves.md) | pattern | The precausality of the curves of a precausality always glues |
 | [0377](entries/0377-the-chronal-half-fails-alone.md) | fact | Under gluing, the chronal half of causal arc-connectedness can fail alone: puncturedChronology |
+| [0378](entries/0378-removing-objects-by-declaration-ranges.md) | pattern | Removing objects from the library: read the users and the line ranges off the environment |

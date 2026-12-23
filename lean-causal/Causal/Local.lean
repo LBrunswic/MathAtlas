@@ -198,6 +198,8 @@ structure LocalCausality (W : Opens M) extends LocalPrecausality W where
   le_of_lt : ∀ {U : Opens M} {x y : M}, U ≤ W → lt U x y → le U x y
   isOpen_lt_right : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U x y}
   isOpen_lt_left : ∀ (U : Opens M) (x : M), U ≤ W → IsOpen {y | lt U y x}
+  /-- The gluing clause on the open subsets of `W` (DEC-167, DEC-308). -/
+  glues : toLocalPrecausality.Glues
 
 namespace LocalCausality
 
@@ -209,6 +211,7 @@ def extend : Causality M where
   le_of_lt h := Or.inr (L.le_of_lt inf_le_right h)
   isOpen_lt_right U x := L.isOpen_lt_right (U ⊓ W) x inf_le_right
   isOpen_lt_left U x := L.isOpen_lt_left (U ⊓ W) x inf_le_right
+  glues := L.toLocalPrecausality.extend_glues L.glues
 
 variable {L} {U : Opens M} {x y : M}
 
@@ -226,6 +229,7 @@ def Causality.restrict (C : Causality M) (W : Opens M) : LocalCausality W where
   le_of_lt _ h := C.le_of_lt h
   isOpen_lt_right U x _ := C.isOpen_lt_right U x
   isOpen_lt_left U x _ := C.isOpen_lt_left U x
+  glues := Precausality.restrict_glues C.glues W
 
 theorem Causality.restrict_toLocalPrecausality (C : Causality M) (W : Opens M) :
     (C.restrict W).toLocalPrecausality = C.toPrecausality.restrict W := rfl

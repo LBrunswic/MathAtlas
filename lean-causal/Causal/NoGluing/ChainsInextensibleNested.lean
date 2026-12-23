@@ -13,8 +13,8 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 * **The coarse space keeps its causality.** `CoarsePoint` is preirreducible, so `allRelated` glues
   there and is the causality `LineDevelopment.allRelatedCausality CoarsePoint`. Hence
-  **`NoGluing.not_inextensibleNestedOn_mono` is the old statement, about causalities**, and so are the
-  theorems `NoGluing.CoarsePoint.…` behind it: `separates_inextensibleNestedOn_mono` says that both of
+  **`not_inextensibleNestedOn_mono` is the old statement, about causalities**, and so are the
+  theorems `CoarsePoint.…` behind it: `separates_inextensibleNestedOn_mono` says that both of
   its causalities glue.
 * **On `ℝ` it is a precausality**: `timelikeLine_inextensibleNestedOn_allRelated` and
   `timelikeLine_inextensibleNested_basics`. The first follows from the same statement into the
@@ -131,8 +131,6 @@ theorem Causality.inextensibleNestedOn_iff_toPrecausality (C C' : Causality M) (
     C.InextensibleNestedOn C' W ↔ C.toPrecausality.InextensibleNestedOn C'.toPrecausality W :=
   forall₂_congr fun I c =>
     imp_congr (C.inextensible_iff_toPrecausality W I c) (C'.inextensible_iff_toPrecausality W I c)
-
-namespace NoGluing
 
 /-! ### The timelike line, nested in the relation of any two points -/
 
@@ -395,7 +393,5 @@ theorem not_inextensibleNestedOn_mono :
   CoarsePoint.not_allRelated_inextensibleNestedOn_nearOpens
     (h CoarsePoint _ _ CoarsePoint.nearOpens ⊤ le_top
       CoarsePoint.allRelated_inextensibleNestedOn_top)
-
-end NoGluing
 
 end Causal

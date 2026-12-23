@@ -9,6 +9,7 @@ import Causal.CurvesExtend
 import Causal.CurvesExtendSecondCountable
 import Causal.DeuxPushup
 import Causal.DiamondConfinement
+import Causal.Generated
 import Causal.GlobalHyperbolicity
 import Causal.LadderLocal
 import Causal.LevinTimeFunction
@@ -103,6 +104,9 @@ attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.Ha
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.HasTimeFunction.isCausal
 -- globally_hyperbolic ∧ tarentin ⇒ time_function (standing: T2, second_countable)
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.GloballyHyperbolic.hasTimeFunction
+-- fact: absolutely_minimal, a premise above: also forward
+attribute [aesop safe apply (rule_sets := [CausalLadder])] Causal.Causality.absolutelyMinimal
+attribute [aesop safe forward (pattern := C) (rule_sets := [CausalLadder])] Causal.Causality.absolutelyMinimal
 -- fact: curves_extend (standing: T1, second_countable)
 attribute [aesop safe apply (rule_sets := [CausalLadder])] Causal.Causality.curvesExtend_of_t1_secondCountable
 

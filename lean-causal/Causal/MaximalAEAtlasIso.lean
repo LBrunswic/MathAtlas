@@ -275,6 +275,7 @@ def segCausality (F : Set ℂ) : Causality ℂ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := segPrecausality_glues F
 
 theorem segCausality_toPrecausality (F : Set ℂ) :
     (segCausality F).toPrecausality = segPrecausality F := rfl

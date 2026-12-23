@@ -16,7 +16,7 @@ Cited, unmarked: `theo:causalite_engendre` — `ETT.tex:514`, `prop:GX_espace_te
 DEC-167 says the uniqueness of `prop:GX_espace_temps_topo` holds as printed under gluing. The
 library proves existence of an absolutely minimal causality and uniqueness among absolutely minimal
 ones (`existsUnique_causality_GX_maximal`). This file adds that the causality is hereditarily
-minimal, so that the statement holds under either form of the gluing field.
+minimal, which is the gluing field (DEC-308).
 
 ## What is proved (no `sorry` in this file)
 
@@ -26,8 +26,8 @@ minimal, so that the statement holds under either form of the gluing field.
   (merely) absolutely minimal ones.
 * `existsUnique_causality_GX_absolutelyMinimalOn_all`: `prop:GX_espace_temps_topo` over the maximal
   atlas with a hereditarily minimal causality, unique among the absolutely minimal ones; so the
-  uniqueness holds among hereditarily minimal causalities too (the first reading of OQ-95) and
-  among absolutely minimal ones (the second).
+  uniqueness holds among hereditarily minimal causalities too and
+  among absolutely minimal ones.
 * The general principle behind it is the library's `Causal.absolutelyMinimalOn_of_locally`
   (`Causal.GXStructure`): **M-only + hereditary on the members of an open cover ⇒ hereditary**.
 

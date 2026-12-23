@@ -467,6 +467,7 @@ def generated (U : ι → Opens M) (hU : ∀ x : M, ∃ i, x ∈ U i) (C : ι �
     refine Filter.mem_of_superset (((C i).isOpen_lt_left (V ⊓ U i) z).mem_nhds hi) ?_
     intro y' hy'
     exact TransGen.head' ⟨i, hy'⟩ hzx
+  glues := Precausality.generated_glues hU fun i W _ => (C i).glues W
 
 variable {hU : ∀ x : M, ∃ i, x ∈ U i}
 
@@ -497,6 +498,10 @@ theorem generated_absolutelyMinimalOn_all (hU : ∀ x : M, ∃ i, x ∈ U i)
   Precausality.generated_absolutelyMinimalOn_all hU hA W
 
 end Hereditary
+
+/-- **Every causality is absolutely minimal** (DEC-167): `absolutelyMinimalOn` at the whole space. -/
+theorem absolutelyMinimal (C : Causality M) : C.AbsolutelyMinimal :=
+  Precausality.absolutelyMinimal_iff.2 (C.glues ⊤)
 
 section Plain
 

@@ -4,6 +4,13 @@ import Causal.CausallyPlainLocZ
 /-!
 # Model-free transfer of local causal facts through isomorphic charts
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `SFATransfer.topTotal`, `SFATransfer.topTotal_le_iff`,
+`SFATransfer.topTotal_lt_iff`, `SFATransfer.chartIso_topTotal`, `SFATransfer.topTotal_mem_Zminus`,
+in `Causal.NoGluing.TopEnlarge`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Target `T-ett-sfa-local-e0`, scope (a) (ETT layer: no model, no `Causal.Port.*`, kb/0047). Cited,
 **unmarked** (SCOPE): `rem:btz_pas_tarentin` — `ETT.tex:1358`, `rem:sing_tarentin` —
 `ETT.tex:1364`. This module proves the chart half of « immediate from Definitions
@@ -42,7 +49,8 @@ family of models; the instance at `E₀`-manifolds is `Causal.Port.SFALocalE0`.
   `I⁻(x) = ∅`; then `x ∉ Z⁻` (`notMem_Zminus_of_Iminus_eq_empty`).
 * **Metrizability** from Hausdorff, second countable and locally compact
   (`metrizableSpace_of_locallyCompact`, Urysohn).
-* **Absolute minimality cannot be dropped from `Iminus_eq_empty_of_cover`**: `topTotal D` is `D`
+* **Absolute minimality, which every causality has (DEC-167), cannot be dropped from
+  `Iminus_eq_empty_of_cover` for precausalities**: `topTotal D` is `D`
   on every open set `U ≠ M` and relates every pair at `M`; a chart with source `≠ M` which is an
   isomorphism for `D` is one for it (`chartIso_topTotal`), and every point is in its `Z⁻`
   (`topTotal_mem_Zminus`). Instance at `E₀`: `SFALocalE0.e0_topTotal_separates`.
@@ -68,7 +76,7 @@ family of models; the instance at `E₀`-manifolds is `Causal.Port.SFALocalE0`.
   `SFALocalE0.isoChartsCover_of_dec25` is one line.
 * **Absolute minimality is used for `I⁻(x) = ∅`.** A `ChartIso` constrains the relations of the
   open subsets of its source, hence those of `M` only when a single chart's source is all of `M`;
-  otherwise, without absolute minimality, `≪_M` may add pairs no chart sees (kb/0014).
+  otherwise, for a precausality that does not glue, `≪_M` may add pairs no chart sees (kb/0014).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -313,82 +321,13 @@ theorem metrizableSpace_of_locallyCompact [T2Space M] [SecondCountableTopology M
 
 end Global
 
-/-! ### Absolute minimality cannot be dropped: `topTotal` -/
+/-! ### For `topTotal` (`Causal.NoGluing.TopEnlarge`) -/
 
 section TopTotal
 
 variable {M : Type u} [TopologicalSpace M]
 
-/-- **`D` with every pair related at `M`**: the relations of every open set `U ≠ M` are those of
-`D`; at `U = M` every pair is causally and chronologically related. A causality with no gluing
-(kb/0014). -/
-def topTotal (D : Causality M) : Causality M where
-  le U x y := U = ⊤ ∨ D.le U x y
-  lt U x y := U = ⊤ ∨ D.lt U x y
-  le_mem_left {U x y} h := by
-    rcases h with rfl | h
-    · trivial
-    · exact D.le_mem_left h
-  le_mem_right {U x y} h := by
-    rcases h with rfl | h
-    · trivial
-    · exact D.le_mem_right h
-  lt_mem_left {U x y} h := by
-    rcases h with rfl | h
-    · trivial
-    · exact D.lt_mem_left h
-  lt_mem_right {U x y} h := by
-    rcases h with rfl | h
-    · trivial
-    · exact D.lt_mem_right h
-  le_refl hx := Or.inr (D.le_refl hx)
-  le_trans {U x y z} h₁ h₂ := by
-    rcases h₁ with h | h₁
-    · exact Or.inl h
-    · rcases h₂ with h | h₂
-      · exact Or.inl h
-      · exact Or.inr (D.le_trans h₁ h₂)
-  lt_trans {U x y z} h₁ h₂ := by
-    rcases h₁ with h | h₁
-    · exact Or.inl h
-    · rcases h₂ with h | h₂
-      · exact Or.inl h
-      · exact Or.inr (D.lt_trans h₁ h₂)
-  le_mono {U V} hVU {x y} h := by
-    rcases h with rfl | h
-    · exact Or.inl (top_le_iff.1 hVU)
-    · exact Or.inr (D.le_mono hVU h)
-  lt_mono {U V} hVU {x y} h := by
-    rcases h with rfl | h
-    · exact Or.inl (top_le_iff.1 hVU)
-    · exact Or.inr (D.lt_mono hVU h)
-  le_of_lt h := h.imp id D.le_of_lt
-  isOpen_lt_right U x := by
-    show IsOpen ({_y | U = ⊤} ∪ {y | D.lt U x y})
-    exact isOpen_const.union (D.isOpen_lt_right U x)
-  isOpen_lt_left U x := by
-    show IsOpen ({_y | U = ⊤} ∪ {y | D.lt U y x})
-    exact isOpen_const.union (D.isOpen_lt_left U x)
-
 variable {D : Causality M} {U : Opens M} {x y : M}
-
-theorem topTotal_le_iff (hU : U ≠ ⊤) : (topTotal D).le U x y ↔ D.le U x y := or_iff_right hU
-
-theorem topTotal_lt_iff (hU : U ≠ ⊤) : (topTotal D).lt U x y ↔ D.lt U x y := or_iff_right hU
-
-/-- A chart whose source is not all of `M` is an isomorphism for `topTotal D` as soon as it is one
-for `D`. -/
-theorem chartIso_topTotal {Y : Type v} [TopologicalSpace Y] {DY : Causality Y}
-    {e : OpenPartialHomeomorph M Y} (h : ChartIso D DY e) (hs : chartSource e ≠ ⊤) :
-    ChartIso (topTotal D) DY e := by
-  intro V hV a ha b hb
-  have hV' : V ≠ ⊤ := fun h' => hs (top_le_iff.1 (h' ▸ hV))
-  rw [topTotal_le_iff hV', topTotal_lt_iff hV']
-  exact h V hV a ha b hb
-
-/-- Every point is strongly tarentin in the past for `topTotal D`. -/
-theorem topTotal_mem_Zminus (D : Causality M) (p : M) : p ∈ (topTotal D).Zminus :=
-  fun _ hU => ⟨p, Precausality.mem_Iminus_singleton.2 (Or.inl rfl), mem_of_mem_nhds hU⟩
 
 /-- The identity of a space, restricted to an open set, is an isomorphism of any causality onto
 itself (`Causal.chartIso_refl_restrOpen`, which is for `ℝ`, for any space). -/

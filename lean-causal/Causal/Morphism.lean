@@ -8,6 +8,16 @@ import Mathlib.Topology.Order.IntermediateValue
 /-!
 # Morphisms of topological spacetimes, and time functions
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `timelikeLineTop`, `timelikeLineTop_not_isCausal`,
+`timelikeLineTop_not_absolutelyMinimal`, `localIsomorphism_not_unique`, in
+`Causal.NoGluing.TimelikeLineTop`; `orderLine`, `Causality.IsTimeFunctionOrder`,
+`Causality.IsTimeFunction.isTimeFunctionOrder`, `Causality.isTimeFunctionOrder_iff`,
+`Causality.isTimeFunction_iff_order`, in `Causal.NoGluing.Morphisms`;
+`orderLine_id_not_isTimeFunction`, in `Causal.NoGluing.OrderLine`. Where the text below calls one of
+them a causality, read a precausality with an open chronology.
+
 **`defi:categorie_C`** — `ETT.tex:232`. **`def:category_topological_spacetimes`** — `ETT.tex:254`.
 `ex:open_subset` — `ETT.tex:259`. **`defi:fonction_temps`** — `ETT.tex:1028`.
 The readings (a), (b), (c) of SCOPE were ruled by the author on 2026-10-30 (DEC-12, which rules
@@ -39,7 +49,7 @@ marked: its uniqueness is false as written, in both sentences (OQ-13).
 | strong morphism: open, inducing a sheaf morphism | ✓ carried (DEC-10): continuous, open, and a morphism of `𝐂` from `φ⁻¹U` to `U` for every open `U` (`StrongMorphism.of_components`, `component`) |
 | time function: a morphism to `(ℝ,≤,<)` | ✓ carried as a strong morphism (DEC-10) to `timelikeLine` |
 | `ex:open_subset`, uniqueness, first sentence | ⚠ strengthened: false as written (`openSubset_not_unique`); proved for an inclusion which also reflects the relations (`InclusionStrong.eq_restrict`) |
-| `ex:open_subset`, uniqueness, second sentence | ⚠ strengthened: false as written (`localIsomorphism_not_unique`); proved among absolutely minimal causalities (`LocalIsomorphism.unique`) |
+| `ex:open_subset`, uniqueness, second sentence | ✓ among absolutely minimal causalities, that is among all (`LocalIsomorphism.unique`, DEC-167); false for precausalities (`localIsomorphism_not_unique`) |
 | `ex:open_subset`, existence | ✓ carried: `restrict_inclusionStrong`, `pullback_localIsomorphism` (any local homeomorphism) |
 
 ## SCOPE (disclosed)
@@ -59,9 +69,9 @@ marked: its uniqueness is false as written, in both sentences (OQ-13).
   `N` is not asked to be second countable or Hausdorff; the paper says nothing of `N`, and a
   local homeomorphism (the line with two origins onto `ℝ`) need not have a Hausdorff source.
 * **Second sentence: uniqueness fails without a gluing property.** The witness
-  `timelikeLineTop` is a causality only because, like the paper's "equivalently" form,
-  `Causality` has no gluing axiom; it is not causal, not absolutely minimal, not local in the
-  sheaf sense. Among absolutely minimal causalities uniqueness holds (`LocalIsomorphism.unique`).
+  `timelikeLineTop` is a precausality with an open chronology, which is what the paper's
+  "equivalently" form asks; it does not glue, so it is no causality (DEC-167). Among causalities
+  uniqueness holds (`LocalIsomorphism.unique`; its minimality hypotheses are `C.absolutelyMinimal`).
   First sentence: the witness `diagonal` is not of that kind (equality on each open set, glued
   from any cover); there uniqueness fails because a strong morphism only asks the relations of
   `W` to imply those of `M`.
@@ -72,7 +82,7 @@ marked: its uniqueness is false as written, in both sentences (OQ-13).
   each stated on the precausality the causality is built on: `LocalPrecausality.diagonal_glues`,
   `LocalPrecausality.toSubtype_glues` (an equivalence, `toSubtype_glues_iff`) and
   `Precausality.pullback_glues`, along an **open** map; without openness it fails
-  (`sierpinski_pullback_not_absolutelyMinimal`, `Causal.GluingGeneric.Pullback`). Along an injective
+  (`sierpinski_pullback_not_absolutelyMinimal`, `Causal.NoGluing.SierpinskiPullback`). Along an injective
   map the pullback reads the relations on the image
   (`Precausality.pullback_le_lt_iff_of_injective`), open or not.
 * Naturality of the sheaf morphism is automatic (its components are restrictions of `φ`) and is
@@ -449,6 +459,7 @@ def LocalCausality.diagonal (W : Opens M) : LocalCausality W where
   le_of_lt _ h := h.elim
   isOpen_lt_right _ _ _ := isOpen_empty
   isOpen_lt_left _ _ _ := isOpen_empty
+  glues := LocalPrecausality.diagonal_glues W
 
 theorem LocalCausality.diagonal_toLocalPrecausality (W : Opens M) :
     (LocalCausality.diagonal W).toLocalPrecausality = LocalPrecausality.diagonal W := rfl
@@ -639,6 +650,7 @@ def LocalCausality.toSubtype (L : LocalCausality W) : Causality W where
     (L.isOpen_lt_right (imageOpens V) x (imageOpens_le _)).preimage continuous_subtype_val
   isOpen_lt_left V x :=
     (L.isOpen_lt_left (imageOpens V) x (imageOpens_le _)).preimage continuous_subtype_val
+  glues := L.toLocalPrecausality.toSubtype_glues L.glues
 
 theorem Causality.toSubtype_toPrecausality {W : Opens M} (L : LocalCausality W) :
     L.toSubtype.toPrecausality = L.toLocalPrecausality.toSubtype := rfl
@@ -908,33 +920,25 @@ end Precausality
 
 end PrecausalityPullback
 
-/-- The causality pulled back along the continuous map `φ`: chains of relations read through `φ`
-in open sets on which `φ` is injective. -/
-def Causality.pullback (D : Causality M) (hφ : Continuous φ) : Causality N where
+/-- The causality pulled back along the continuous **open** map `φ`: chains of relations read through
+`φ` in open sets on which `φ` is injective. Openness is what makes it glue; along any map the general
+form is `Precausality.pullback`. -/
+def Causality.pullback (D : Causality M) (hφ : Continuous φ) (ho : IsOpenMap φ) : Causality N where
   toPrecausality := D.toPrecausality.pullback φ
   le_of_lt h := Or.inr (TransGen.mono (fun _ _ ⟨W, hW, hi, ha, hb, U, hU, hr⟩ =>
     ⟨W, hW, hi, ha, hb, U, hU, D.le_of_lt hr⟩) h)
   isOpen_lt_right _ x := PullLink.isOpen_transGen_right hφ D.isOpen_lt_right x
   isOpen_lt_left _ x := PullLink.isOpen_transGen_left hφ D.isOpen_lt_left x
+  glues := Precausality.pullback_glues ho D.glues
 
 theorem Causality.pullback_toPrecausality {M : Type u} [TopologicalSpace M] {N : Type v}
-    [TopologicalSpace N] (C : Causality M) {φ : N → M} (hφ : Continuous φ) :
-    (C.pullback hφ).toPrecausality = C.toPrecausality.pullback φ := rfl
-
-/-- Along an injective continuous map `e`, the pulled-back causality (`Causality.pullback`) reads
-the relations of `C` on the image: for `U = e(V)`, `x ≤_V y` iff `e x ≤_U e y`, and likewise for
-`≪`. The precausality form, `Precausality.pullback_le_lt_iff_of_injective`, is the one to cite. -/
-theorem Causality.pullback_le_lt_iff_of_injective {X : Type u} [TopologicalSpace X]
-    {Z : Type w} [TopologicalSpace Z] (C : Causality Z) {e : X → Z} (hc : Continuous e)
-    (hi : Function.Injective e) {V : Opens X} {U : Opens Z} (hU : (U : Set Z) = e '' V) (x y : X) :
-    ((C.pullback hc).le V x y ↔ C.le U (e x) (e y)) ∧
-      ((C.pullback hc).lt V x y ↔ C.lt U (e x) (e y)) :=
-  C.toPrecausality.pullback_le_lt_iff_of_injective hi hU x y
+    [TopologicalSpace N] (C : Causality M) {φ : N → M} (hφ : Continuous φ) (ho : IsOpenMap φ) :
+    (C.pullback hφ ho).toPrecausality = C.toPrecausality.pullback φ := rfl
 
 /-- `ex:open_subset`, second sentence, existence: along a local homeomorphism, the pulled-back
 causality makes `φ` a local isomorphism. -/
 theorem Causality.pullback_localIsomorphism (D : Causality M) (hφ : IsLocalHomeomorph φ) :
-    LocalIsomorphism (D.pullback hφ.continuous) D φ := by
+    LocalIsomorphism (D.pullback hφ.continuous hφ.isOpenMap) D φ := by
   refine ⟨hφ, fun x => ?_⟩
   obtain ⟨e, hxe, rfl⟩ := hφ x
   refine ⟨⟨e.source, e.open_source⟩, hxe, e.injOn, fun V' hV' U hU y hy z hz => ⟨?_, ?_⟩⟩
@@ -995,44 +999,6 @@ theorem LocalIsomorphism.unique {D : Causality M} {C₁ C₂ : Causality N}
         (h₂.le_of_absolutelyMinimal h₁ m₂ V x y).2⟩
   cases C₁; cases C₂; cases key; rfl
 
-/-- The timelike line, with every pair of points related in `ℝ` itself.
-
-**A pathological witness, disclosed.** It satisfies every axiom of `Causality` (the paper's
-"equivalently" form, which carries no gluing axiom), and it is nothing else: it is not causal
-(`timelikeLineTop_not_isCausal`), not absolutely minimal (`timelikeLineTop_not_absolutelyMinimal`),
-and not local in the sheaf sense — its relation on `ℝ` is not generated by its relations on the
-small open sets, on which it is the timelike line. It exists only to show that uniqueness in
-`ex:open_subset` needs a gluing property. -/
-def timelikeLineTop : Causality ℝ where
-  le U x y := U = ⊤ ∨ timelikeLine.le U x y
-  lt U x y := timelikeLine.lt U x y
-  le_mem_left := by
-    rintro U x y (rfl | h)
-    · trivial
-    · exact timelikeLine.le_mem_left h
-  le_mem_right := by
-    rintro U x y (rfl | h)
-    · trivial
-    · exact timelikeLine.le_mem_right h
-  lt_mem_left h := timelikeLine.lt_mem_left h
-  lt_mem_right h := timelikeLine.lt_mem_right h
-  le_refl hx := Or.inr (timelikeLine.le_refl hx)
-  le_trans := by
-    rintro U x y z (rfl | h₁) h₂
-    · exact Or.inl rfl
-    · rcases h₂ with rfl | h₂
-      · exact Or.inl rfl
-      · exact Or.inr (timelikeLine.le_trans h₁ h₂)
-  lt_trans h₁ h₂ := timelikeLine.lt_trans h₁ h₂
-  le_mono := by
-    rintro U V hVU x y (rfl | h)
-    · exact Or.inl (top_le_iff.1 hVU)
-    · exact Or.inr (timelikeLine.le_mono hVU h)
-  lt_mono hVU _ _ h := timelikeLine.lt_mono hVU h
-  le_of_lt h := Or.inr (timelikeLine.le_of_lt h)
-  isOpen_lt_right := timelikeLine.isOpen_lt_right
-  isOpen_lt_left := timelikeLine.isOpen_lt_left
-
 theorem id_localIsomorphism_of_eq {C : Causality ℝ} (V : ℝ → Opens ℝ) (hV : ∀ x, x ∈ V x)
     (hC : ∀ x, ∀ V' : Opens ℝ, V' ≤ V x → ∀ y z,
       (C.le V' y z ↔ timelikeLine.le V' y z) ∧ (C.lt V' y z ↔ timelikeLine.lt V' y z)) :
@@ -1043,83 +1009,11 @@ theorem id_localIsomorphism_of_eq {C : Causality ℝ} (V : ℝ → Opens ℝ) (h
   subst this
   exact hC x U hV' y z
 
-/-- `timelikeLineTop` is not causal: `1 ≤_ℝ 0` and `0 ≤_ℝ 1`. -/
-theorem timelikeLineTop_not_isCausal : ¬ timelikeLineTop.IsCausal := fun h =>
-  zero_ne_one (h (Or.inl rfl) (Or.inl rfl))
-
-/-- `timelikeLineTop` is not absolutely minimal: on the cover by the intervals `]x-1, x+1[` its
-relations are those of the timelike line, which never chain `1` to `0`. -/
-theorem timelikeLineTop_not_absolutelyMinimal : ¬ timelikeLineTop.AbsolutelyMinimal := by
-  intro h
-  let S : Set (Opens ℝ) := range fun x : ℝ => (⟨Ioo (x - 1) (x + 1), isOpen_Ioo⟩ : Opens ℝ)
-  have hS : ∀ z ∈ (⊤ : Opens ℝ), ∃ O ∈ S, z ∈ O :=
-    fun z _ => ⟨_, ⟨z, rfl⟩, show z ∈ Ioo (z - 1) (z + 1) from ⟨by linarith, by linarith⟩⟩
-  have hchain := ((Precausality.absolutelyMinimal_iff.1 h) S hS ⊤ le_top 1 0).1 (Or.inl rfl)
-  have key : ∀ a b : ℝ, TransGen (fun a b => ∃ O ∈ S, timelikeLineTop.le (⊤ ⊓ O) a b) a b →
-      a ≤ b := by
-    intro a b hab
-    have step : ∀ a b : ℝ, (∃ O ∈ S, timelikeLineTop.le (⊤ ⊓ O) a b) → a ≤ b := by
-      rintro a b ⟨O, ⟨x, rfl⟩, hO | hO⟩
-      · have : x + 1 ∈ (⊤ ⊓ (⟨Ioo (x - 1) (x + 1), isOpen_Ioo⟩ : Opens ℝ) : Opens ℝ) := by
-          rw [hO]; trivial
-        exact absurd this.2.2 (lt_irrefl _)
-      · exact hO.1
-    induction hab with
-    | single hl => exact step _ _ hl
-    | tail _ hl ih => exact ih.trans (step _ _ hl)
-  exact absurd (key 1 0 hchain) (by norm_num)
-
-/-- **`ex:open_subset`, second sentence, uniqueness fails without a gluing property**: the identity
-of `ℝ`, a local homeomorphism, is a local isomorphism from two distinct causalities to the timelike
-line. The second, `timelikeLineTop`, is a causality only because the library (as the paper's
-"equivalently" form) carries no gluing axiom: it is not causal, not absolutely minimal, not local
-in the sheaf sense. Among absolutely minimal causalities uniqueness holds
-(`LocalIsomorphism.unique`). -/
-theorem localIsomorphism_not_unique :
-    LocalIsomorphism timelikeLine timelikeLine id ∧
-      LocalIsomorphism timelikeLineTop timelikeLine id ∧ timelikeLineTop ≠ timelikeLine := by
-  refine ⟨id_localIsomorphism_of_eq (fun _ => ⊤) (fun _ => trivial)
-    (fun _ _ _ _ _ => ⟨Iff.rfl, Iff.rfl⟩), ?_, ?_⟩
-  · refine id_localIsomorphism_of_eq (fun x => ⟨Ioo (x - 1) (x + 1), isOpen_Ioo⟩)
-      (fun x => ⟨by linarith, by linarith⟩) fun x V' hV' y z => ⟨?_, Iff.rfl⟩
-    have hne : V' ≠ ⊤ := by
-      rintro rfl
-      have : x + 1 ∈ Ioo (x - 1) (x + 1) := hV' (show x + 1 ∈ (⊤ : Opens ℝ) from trivial)
-      exact lt_irrefl _ this.2
-    exact ⟨fun h => h.resolve_left hne, Or.inr⟩
-  · intro h
-    have h1 : timelikeLineTop.le ⊤ 1 0 := Or.inl rfl
-    rw [h] at h1
-    exact absurd h1.1 (by norm_num)
-
 end LocalHomeomorph
 
 /-! ### `defi:fonction_temps`: time functions -/
 
 section TimeFunction
-
-/-- The order of `ℝ`, restricted to each open set: reading (b), alternative. -/
-def orderLine : Causality ℝ where
-  le U x y := x ≤ y ∧ x ∈ U ∧ y ∈ U
-  lt U x y := x < y ∧ x ∈ U ∧ y ∈ U
-  le_mem_left h := h.2.1
-  le_mem_right h := h.2.2
-  lt_mem_left h := h.2.1
-  lt_mem_right h := h.2.2
-  le_refl hx := ⟨le_rfl, hx, hx⟩
-  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, h₁.2.1, h₂.2.2⟩
-  lt_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, h₁.2.1, h₂.2.2⟩
-  le_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
-  lt_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
-  le_of_lt h := ⟨h.1.le, h.2⟩
-  isOpen_lt_right U x := by
-    by_cases hx : x ∈ U
-    · simp only [hx, true_and]; exact isOpen_Ioi.inter U.isOpen
-    · simp [hx]
-  isOpen_lt_left U x := by
-    by_cases hx : x ∈ U
-    · simp only [hx, and_true]; exact isOpen_Iio.inter U.isOpen
-    · simp [hx]
 
 namespace Causality
 
@@ -1128,9 +1022,6 @@ variable (C : Causality M)
 /-- `defi:fonction_temps` (DEC-10): a **time function** is a strong morphism to the timelike line
 `(ℝ, ≤, <)`. -/
 def IsTimeFunction (T : M → ℝ) : Prop := StrongMorphism C timelikeLine T
-
-/-- `defi:fonction_temps`, reading (b) alternative: a strong morphism to `orderLine`. -/
-def IsTimeFunctionOrder (T : M → ℝ) : Prop := StrongMorphism C orderLine T
 
 variable {C} {T : M → ℝ} {U V W : Opens M} {x y : M}
 
@@ -1172,17 +1063,6 @@ theorem comp {M' : Type*} [TopologicalSpace M'] {C' : Causality M'} {φ : M' →
     (h : C.IsTimeFunction T) (hφ : StrongMorphism C' C φ) : C'.IsTimeFunction (T ∘ φ) :=
   StrongMorphism.comp h hφ
 
-/-- A time function is a time function in the reading of the order (`orderLine`). -/
-theorem isTimeFunctionOrder (h : C.IsTimeFunction T) : C.IsTimeFunctionOrder T where
-  continuous := h.continuous
-  isOpenMap := h.isOpenMap
-  map_le O V hV _ _ hxy := by
-    have := StrongMorphism.map_le h O V hV hxy
-    exact ⟨this.1, this.2 (left_mem_Icc.2 this.1), this.2 (right_mem_Icc.2 this.1)⟩
-  map_lt O V hV _ _ hxy := by
-    have := StrongMorphism.map_lt h O V hV hxy
-    exact ⟨this.1, this.2 (left_mem_Icc.2 this.1.le), this.2 (right_mem_Icc.2 this.1.le)⟩
-
 /-- Past from future (kb/0002): `-T` is a time function for the reversed causality. -/
 theorem dual (h : C.IsTimeFunction T) : C.dual.IsTimeFunction (fun x => -T x) where
   continuous := h.continuous.neg
@@ -1205,27 +1085,6 @@ end IsTimeFunction
 theorem dual_isTimeFunction : C.dual.IsTimeFunction (fun x => -T x) ↔ C.IsTimeFunction T :=
   ⟨fun h => by simpa using h.dual, IsTimeFunction.dual⟩
 
-/-- In the reading of the order, a time function is a continuous open map, non-decreasing for
-`≤_M` and increasing for `≪_M`. -/
-theorem isTimeFunctionOrder_iff : C.IsTimeFunctionOrder T ↔ Continuous T ∧ IsOpenMap T ∧
-    (∀ x y, C.le ⊤ x y → T x ≤ T y) ∧ (∀ x y, C.lt ⊤ x y → T x < T y) := by
-  constructor
-  · intro h
-    exact ⟨h.continuous, h.isOpenMap,
-      fun _ _ hxy => (h.map_le ⊤ ⊤ rfl hxy).1, fun _ _ hxy => (h.map_lt ⊤ ⊤ rfl hxy).1⟩
-  · rintro ⟨hc, ho, hle, hlt⟩
-    refine ⟨hc, ho, fun O V hV x y hxy => ?_, fun O V hV x y hxy => ?_⟩
-    · have hx : T x ∈ O := by
-        have := C.le_mem_left hxy; rw [← SetLike.mem_coe, hV] at this; exact this
-      have hy : T y ∈ O := by
-        have := C.le_mem_right hxy; rw [← SetLike.mem_coe, hV] at this; exact this
-      exact ⟨hle x y (C.le_mono le_top hxy), hx, hy⟩
-    · have hx : T x ∈ O := by
-        have := C.lt_mem_left hxy; rw [← SetLike.mem_coe, hV] at this; exact this
-      have hy : T y ∈ O := by
-        have := C.lt_mem_right hxy; rw [← SetLike.mem_coe, hV] at this; exact this
-      exact ⟨hlt x y (C.lt_mono le_top hxy), hx, hy⟩
-
 /-- Along a curve in `V`, the image by a continuous `T` of the segment between the endpoints lies
 in `T(V)`. -/
 theorem Icc_subset_of_curveOn {r : Opens M → M → M → Prop} (hr : IsRelFamily r)
@@ -1236,41 +1095,10 @@ theorem Icc_subset_of_curveOn {r : Opens M → M → M → Prop} (hr : IsRelFami
   obtain ⟨s, hs, rfl⟩ := intermediate_value_Icc zero_le_one hcont hz
   exact hV (hc.mem s hs)
 
-/-- **The two readings (b) agree on a causally arc-connected spacetime.** -/
-theorem isTimeFunction_iff_order (hC : C.CausallyArcConnected) :
-    C.IsTimeFunction T ↔ C.IsTimeFunctionOrder T := by
-  refine ⟨IsTimeFunction.isTimeFunctionOrder, fun h => ?_⟩
-  obtain ⟨hc, ho, hle, hlt⟩ := isTimeFunctionOrder_iff.1 h
-  refine ⟨hc, ho, fun O V hV x y hxy => ?_, fun O V hV x y hxy => ?_⟩
-  · have hmaps : MapsTo T V O := fun p hp => by
-      have : p ∈ T ⁻¹' O := by rw [← hV]; exact hp
-      exact this
-    obtain ⟨c, hcV, rfl, rfl⟩ := ((hC V le_top _ _).1).1 hxy
-    exact ⟨hle _ _ (C.le_mono le_top hxy), Icc_subset_of_curveOn C.isRelFamily_le hc hcV hmaps⟩
-  · have hmaps : MapsTo T V O := fun p hp => by
-      have : p ∈ T ⁻¹' O := by rw [← hV]; exact hp
-      exact this
-    obtain ⟨c, hcV, rfl, rfl⟩ := ((hC V le_top _ _).2).1 hxy
-    exact ⟨hlt _ _ (C.lt_mono le_top hxy), Icc_subset_of_curveOn C.isRelFamily_lt hc hcV hmaps⟩
-
 end Causality
 
 /-- The identity of `ℝ` is a time function on the timelike line. -/
 theorem timelikeLine_isTimeFunction_id : timelikeLine.IsTimeFunction id := StrongMorphism.id
-
-/-- **The two readings (b) differ in general**: the identity is a time function on `orderLine` in
-the reading of the order, and not in the reading of the timelike line. -/
-theorem orderLine_id_not_isTimeFunction :
-    orderLine.IsTimeFunctionOrder id ∧ ¬ orderLine.IsTimeFunction id := by
-  refine ⟨StrongMorphism.id, fun h => ?_⟩
-  let O : Opens ℝ := ⟨Iio 1 ∪ Ioi 2, isOpen_Iio.union isOpen_Ioi⟩
-  have hxy : orderLine.le O 0 3 :=
-    ⟨by norm_num, Or.inl (by norm_num : (0 : ℝ) < 1), Or.inr (by norm_num : (2 : ℝ) < 3)⟩
-  have := h.Icc_subset (O := O) (fun _ hp => hp) hxy
-  have h15 : (3 / 2 : ℝ) ∈ (O : Set ℝ) := this ⟨by norm_num, by norm_num⟩
-  rcases h15 with h15 | h15
-  · exact absurd (mem_Iio.1 h15) (by norm_num)
-  · exact absurd (mem_Ioi.1 h15) (by norm_num)
 
 /-- The timelike line `(ℝ, ≤, <)` as an object of the category of topological spacetimes. -/
 def timelikeSpacetime : Spacetime.{0} where

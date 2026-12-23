@@ -6,6 +6,14 @@ import Causal.GluingModels.NonMinimal
 /-!
 # Galileo's spacetime in its curve form: absolutely minimal, causally open, tarentin and plain, and not locally strongly causal
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `galileoCurve_lt_imp_galileo`, `galileoCurve_le_imp_galileo`,
+`galileoCurve_lt_iff_galileo_of_convex`, `galileoCurve_le_iff_galileo_of_convex`,
+`galileoCurve_lt_iff_transGen_convex`, `galileoCurve_ne_galileo`,
+`exists_galileo_lt_not_galileoCurve_lt`, in `Causal.NoGluing.GalileoCurveForm`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 No label of `ETT.tex` is certified or marked here. The file is the programme target
 `T-abs-galileo-curve-form` (layer 1, `programme/roadmap.toml`), a ladder witness. The model is
 Galileo's spacetime `ℝ × ℝⁿ` (`ℝⁿ` carried as `Fin n → ℝ`, with its product topology) with the
@@ -45,7 +53,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
   `galileoCurve_not_causallyCompact`, `galileoCurve_not_stronglyCausalOn` (no non-empty open set
   is strongly causal as a spacetime), and `∀ W, AbsolutelyMinimalOn W` (through
   `CausallyArcConnectedOn.absolutelyMinimalOn`). The rest by `causal_ladder`.
-* Against the printed causality: finer on every open set (`galileoCurve_lt_imp_galileo`), equal on
+* Against the printed relations, a precausality: finer on every open set (`galileoCurve_lt_imp_galileo`), equal on
   convex ones (`galileoCurve_lt_iff_galileo_of_convex`, `galileoCurve_le_iff_galileo_of_convex`),
   different for `n ≥ 1` (`galileoCurve_ne_galileo`, `exists_galileo_lt_not_galileoCurve_lt`);
   and generated, by chains, by the printed relations of the convex open subsets of the members of
@@ -62,7 +70,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
 | push-up, causally open, tarentin, chronal neighbours, causally plain | ✓ conjuncts 4–13, with the local and one-sided forms and `HasChronalNeighbourEverywhere` |
 | `¬ LocallyStronglyCausal` (the slab argument in a convex open `W`) | ✓ conjunct 19; stronger, `galileoCurve_not_stronglyCausalOn`; the slab lemma in a convex open, `galileoCurve_slab_subset_of_convex` |
 | causal, the time coordinate a time function, future one-connected, curves extend, not causally compact | ✓ conjuncts 14–18 and 22; also `¬ StronglyCausal`, `¬ StronglyCausalOpen`, `¬ GloballyHyperbolic` |
-| the curve form agrees with the printed causality on convex opens | ✓ `galileoCurve_lt_iff_galileo_of_convex`, `galileoCurve_le_iff_galileo_of_convex` |
+| the curve form agrees with the printed relations on convex opens | ✓ `galileoCurve_lt_iff_galileo_of_convex`, `galileoCurve_le_iff_galileo_of_convex` |
 
 ## SCOPE (disclosed)
 
@@ -71,7 +79,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
   one at a time, in memory; kb/0247). No statement mentions a metric: `segment` and `Convex` are
   affine notions. Balls of the sup norm are used inside proofs only.
 * **No reading is decided.** OQ-108 asks whether item 4 is meant with the causality its small open
-  sets generate (reading (a)). This file proves facts about both causalities and marks no label.
+  sets generate (reading (a)). This file and `Causal.NoGluing.GalileoCurveForm` prove facts about both and mark no label.
   `galileoCurve_lt_iff_transGen_convex` says the curve form is generated, by chains, from the
   printed relations of the convex open sets. The paper's own generation
   (`def:precausality_generated_notation_lemma`, `ETT.tex:393`, in which absolute minimality is
@@ -333,6 +341,7 @@ def galileoCurve (n : ℕ) : Causality (ℝ × (Fin n → ℝ)) where
       Set.ext fun _ => galileoCurveLt_iff_graphLt
     rw [this]
     exact isOpen_galileoGraphLt_left U y
+  glues := galileoCurvePre_glues n
 
 theorem galileoCurve_toPrecausality (n : ℕ) :
     (galileoCurve n).toPrecausality = galileoCurvePre n := rfl
@@ -550,7 +559,7 @@ theorem galileoCurve_futureOneConnected : (galileoCurve n).FutureOneConnected :=
   exact convex_univ
 
 /-- Between two points of distinct times the full diamond of `M` is the open slab with its two
-vertices, as for the printed causality (`galileoOn_diamond_top`). -/
+vertices, as for the printed relations (`galileoOn_diamond_top`). -/
 theorem galileoCurve_diamond_top (hpq : p.1 < q.1) :
     (galileoCurve n).diamond ⊤ p q = {r | p.1 < r.1 ∧ r.1 < q.1} ∪ {p, q} := by
   have hlt : ∀ a b : ℝ × (Fin n → ℝ), galileoCurveLt n ⊤ a b ↔ a.1 < b.1 := fun _ _ =>
@@ -631,104 +640,6 @@ theorem galileoCurve_not_locallyStronglyCausal (hn : 1 ≤ n) :
   intro h
   obtain ⟨W, hpW, hW⟩ := h 0
   exact galileoCurve_not_stronglyCausalOn hn ⟨0, hpW⟩ hW
-
-/-! ### The printed causality -/
-
-/-- The curve form is finer than the printed causality on every open set: a curve of `U` lies in
-one connected component of `U`. -/
-theorem galileoCurve_lt_imp_galileo (h : (galileoCurve n).lt U p q) : (galileo n).lt U p q := by
-  obtain ⟨γ, hγc, rfl, rfl, hγU, hγm⟩ := h
-  have h0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := left_mem_Icc.2 zero_le_one
-  have h1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := right_mem_Icc.2 zero_le_one
-  exact ⟨hγU h0, hγm h0 h1 zero_lt_one,
-    (isPreconnected_Icc.image γ hγc).subset_connectedComponentIn (mem_image_of_mem γ h0)
-      hγU.image_subset (mem_image_of_mem γ h1)⟩
-
-theorem galileoCurve_le_imp_galileo (h : (galileoCurve n).le U p q) : (galileo n).le U p q :=
-  h.imp_left galileoCurve_lt_imp_galileo
-
-/-- **On a convex open set the curve form is the printed causality**, chronological relations:
-the straight segment. -/
-theorem galileoCurve_lt_iff_galileo_of_convex (hU : Convex ℝ (U : Set (ℝ × (Fin n → ℝ)))) :
-    (galileoCurve n).lt U p q ↔ (galileo n).lt U p q := by
-  refine ⟨galileoCurve_lt_imp_galileo, fun ⟨hp, hpq, hq⟩ => ?_⟩
-  exact galileoCurve_lt_of_segment_subset hpq
-    (hU.segment_subset hp (connectedComponentIn_subset _ _ hq))
-
-/-- **On a convex open set the curve form is the printed causality**, causal relations. -/
-theorem galileoCurve_le_iff_galileo_of_convex (hU : Convex ℝ (U : Set (ℝ × (Fin n → ℝ)))) :
-    (galileoCurve n).le U p q ↔ (galileo n).le U p q :=
-  or_congr_left (galileoCurve_lt_iff_galileo_of_convex hU)
-
-/-- **The curve form is generated by the printed relations of small convex open sets**: for any
-open cover `S`, `p ≪_U q` iff a chain of steps joins `p` to `q`, each a printed relation
-`≪_B` in a convex open `B ⊆ U ∩ O`, `O ∈ S`. -/
-theorem galileoCurve_lt_iff_transGen_convex (S : Set (Opens (ℝ × (Fin n → ℝ))))
-    (hS : ∀ x, ∃ O ∈ S, x ∈ O) :
-    (galileoCurve n).lt U p q ↔
-      TransGen (fun a b => ∃ B : Opens (ℝ × (Fin n → ℝ)), ∃ O ∈ S, B ≤ U ⊓ O ∧
-        Convex ℝ (B : Set (ℝ × (Fin n → ℝ))) ∧ (galileo n).lt B a b) p q := by
-  constructor
-  · rintro ⟨γ, hγc, rfl, rfl, hγU, hγm⟩
-    let r : Opens (ℝ × (Fin n → ℝ)) → ℝ × (Fin n → ℝ) → ℝ × (Fin n → ℝ) → Prop := fun N =>
-      TransGen (fun a b => ∃ B : Opens (ℝ × (Fin n → ℝ)), ∃ O ∈ S, B ≤ N ⊓ O ∧
-        Convex ℝ (B : Set (ℝ × (Fin n → ℝ))) ∧ (galileo n).lt B a b)
-    have hr : IsRelFamily r := by
-      refine ⟨fun h => ?_, fun h => ?_, fun h₁ h₂ => h₁.trans h₂, fun hN _ _ h => ?_⟩
-      · obtain ⟨z, ⟨B, O, -, hB, -, hab⟩, -⟩ := TransGen.head'_iff.1 h
-        exact (hB hab.1).1
-      · obtain ⟨z, -, ⟨B, O, -, hB, -, hab⟩⟩ := TransGen.tail'_iff.1 h
-        exact (hB hab.mem_right).1
-      · exact h.mono fun a b ⟨B, O, hO, hB, hc, hab⟩ =>
-          ⟨B, O, hO, hB.trans (inf_le_inf_right O hN), hc, hab⟩
-    have hc : CurveOn r U γ 0 1 := by
-      refine ⟨fun t ht => hγU ht, fun t ht N hN htN => ?_⟩
-      obtain ⟨O, hOS, hO⟩ := hS (γ t)
-      obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 (N ⊓ O).isOpen (γ t) ⟨htN, hO⟩
-      obtain ⟨δ, hδ, hδc⟩ := Metric.continuousWithinAt_iff.1 (hγc t ht) ε hε
-      refine ⟨t - δ, t + δ, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 => ?_⟩
-      have hd1 : dist s t < δ := by rw [Real.dist_eq, abs_lt]; constructor <;> linarith
-      have hd2 : dist s' t < δ := by rw [Real.dist_eq, abs_lt]; constructor <;> linarith
-      let B : Opens (ℝ × (Fin n → ℝ)) := ⟨Metric.ball (γ t) ε, Metric.isOpen_ball⟩
-      have hBc : Convex ℝ (B : Set (ℝ × (Fin n → ℝ))) := convex_ball (γ t) ε
-      refine TransGen.single ⟨B, O, hOS, fun z hz => hball hz, hBc, ?_⟩
-      exact (galileoCurve_lt_iff_galileo_of_convex hBc).1
-        (galileoCurve_lt_of_segment_subset (hγm hs hs' h2)
-          ((convex_ball (γ t) ε).segment_subset (hδc hs hd1) (hδc hs' hd2)))
-    exact CurveOn.rel_of_lt hr hc le_rfl zero_lt_one le_rfl
-  · intro h
-    induction h with
-    | single hab =>
-      obtain ⟨B, O, -, hB, hc, hab⟩ := hab
-      exact (galileoCurve n).lt_mono (hB.trans inf_le_left)
-        ((galileoCurve_lt_iff_galileo_of_convex hc).2 hab)
-    | tail _ hbc ih =>
-      obtain ⟨B, O, -, hB, hc, hbc⟩ := hbc
-      exact (galileoCurve n).lt_trans ih ((galileoCurve n).lt_mono (hB.trans inf_le_left)
-        ((galileoCurve_lt_iff_galileo_of_convex hc).2 hbc))
-
-/-- **The curve form is not the printed causality** (`n ≥ 1`): one is absolutely minimal
-(`galileoCurve_causallyArcConnected`), the other not (`GluingModels.galileo_not_minimal`). -/
-theorem galileoCurve_ne_galileo (hn : 1 ≤ n) : galileoCurve n ≠ galileo n := by
-  intro h
-  have hAM : (galileoCurve n).AbsolutelyMinimal :=
-    Causality.CausallyArcConnected.absolutelyMinimal galileoCurve_causallyArcConnected
-  rw [h] at hAM
-  exact GluingModels.galileo_not_minimal n hn hAM
-
-/-- **The printed causality relates strictly more** (`n ≥ 1`): on some open set, a printed
-chronological relation that no time-increasing curve of that set realises. -/
-theorem exists_galileo_lt_not_galileoCurve_lt (hn : 1 ≤ n) :
-    ∃ (U : Opens (ℝ × (Fin n → ℝ))) (p q : ℝ × (Fin n → ℝ)),
-      (galileo n).lt U p q ∧ ¬ (galileoCurve n).lt U p q := by
-  by_contra hcon
-  simp only [not_exists, not_and, not_not] at hcon
-  have hlt : (galileoCurve n).lt = (galileo n).lt := by
-    funext U p q
-    exact propext ⟨galileoCurve_lt_imp_galileo, hcon U p q⟩
-  refine galileoCurve_ne_galileo hn (Causality.ext ?_ hlt)
-  funext U p q
-  exact propext (or_congr_left (iff_of_eq (congrFun (congrFun (congrFun hlt U) p) q)))
 
 /-! ### The full form -/
 

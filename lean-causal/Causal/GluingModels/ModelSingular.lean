@@ -18,6 +18,13 @@ import Causal.LemmaKObstruction
 /-!
 # Gluing inventory (DEC-167), model layer: E₀, the singular flat spacetimes, the Remarks and Port
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `GluingModels.sourceLine_not_minimal`,
+`GluingModels.sourceLine_not_hereditary`, `GluingModels.radialLine_not_minimal`,
+`GluingModels.radialLine_not_hereditary`, in `Causal.NoGluing.TarentinLines`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 No paper label is certified by this file. The model objects of the inventory of
 `T-abs-gluing-models` beyond the static ones (`GluingModels.ModelStatic`):
 
@@ -46,7 +53,8 @@ No paper label is certified by this file. The model objects of the inventory of
 
 ## SCOPE (disclosed)
 
-* No definition changes; OQ-95 and OQ-96 are not decided here.
+* Since the gluing field (DEC-308) the theorems of this file on a causality are instances of
+  `Causality.absolutelyMinimalOn`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -95,7 +103,7 @@ variable {M : Type*} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Mi
 
 /-- **On an `E≥0`-manifold, the causality of a DEC-25 iso-charts cover glues hereditarily as soon as
 it glues on `M`** (`SFALocal.causallyArcConnected`, `cor:massA_cac`): for these objects the two
-forms of OQ-95 coincide. -/
+forms of gluing coincide. -/
 theorem eManifold_hereditary_of_minimal (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) :
     ∀ W : Opens M, C.AbsolutelyMinimalOn W :=
@@ -141,24 +149,6 @@ theorem withoutChronology_hereditary {M : Type*} [TopologicalSpace M] {C : Causa
     (h : ∀ W : Opens M, C.AbsolutelyMinimalOn W) :
     ∀ W : Opens M, C.withoutChronology.AbsolutelyMinimalOn W := fun W =>
   withoutChronology_absolutelyMinimalOn (h W)
-
-/-! ### The non-local witnesses of `Causal.Remarks.Tarentin` -/
-
-/-- `sourceLine` (`y ≤ z ↔ y = z ∨ 0 ≤ y < z` in every open set) is not absolutely minimal. -/
-theorem sourceLine_not_minimal : ¬ sourceLine.AbsolutelyMinimal :=
-  not_absolutelyMinimal_of_le_of_ne zero_ne_one fun V h0 h1 => by
-    unfold sourceLine; exact ⟨h0, h1, Or.inr ⟨le_rfl, zero_lt_one⟩⟩
-
-theorem sourceLine_not_hereditary : ¬ ∀ W, sourceLine.AbsolutelyMinimalOn W :=
-  not_forall_of_not_absolutelyMinimal sourceLine_not_minimal
-
-/-- `radialLine` (`y ≤ z ↔ y = z ∨ |y| < |z|` in every open set) is not absolutely minimal. -/
-theorem radialLine_not_minimal : ¬ radialLine.AbsolutelyMinimal :=
-  not_absolutelyMinimal_of_le_of_ne zero_ne_one fun V h0 h1 => by
-    unfold radialLine; exact ⟨h0, h1, Or.inr (by norm_num)⟩
-
-theorem radialLine_not_hereditary : ¬ ∀ W, radialLine.AbsolutelyMinimalOn W :=
-  not_forall_of_not_absolutelyMinimal radialLine_not_minimal
 
 end GluingModels
 

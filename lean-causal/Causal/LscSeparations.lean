@@ -96,14 +96,14 @@ variable {M : Type u} [TopologicalSpace M] {ι : Type v} {γ : ι → ℝ → M}
 
 /-- **The diamond of an open `U` for coherent arcs** (the `U`-form of `ArcCoherent.mem_diamond`):
 the first point, or a point of the piece of one arc between the two ends, the piece inside `U`. -/
-theorem ArcCoherent.mem_diamond_on (hc : ArcCoherent γ)
-    (hz : z ∈ (arcCausality γ).diamond U p q) :
+theorem ArcCoherent.mem_diamond_on (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i))
+    (hz : z ∈ (arcCausality γ hγ).diamond U p q) :
     z = p ∨ ∃ i s r t, 0 ≤ s ∧ s ≤ r ∧ r ≤ t ∧ t ≤ 1 ∧ γ i s = p ∧ γ i r = z ∧ γ i t = q ∧
       ∀ ρ ∈ Icc s t, γ i ρ ∈ U := by
   obtain ⟨hpz, hzq⟩ := Causality.mem_diamond.1 hz
-  rcases hc.le_iff.1 hpz with ⟨-, h⟩ | ⟨i, s, r, hs, hsr, hr, rfl, rfl, hU₁⟩
+  rcases (hc.le_iff hγ).1 hpz with ⟨-, h⟩ | ⟨i, s, r, hs, hsr, hr, rfl, rfl, hU₁⟩
   · exact Or.inl h.symm
-  rcases hc.le_iff.1 hzq with ⟨-, h⟩ | ⟨j, s', t, hs', hs't, ht, hz', rfl, hU₂⟩
+  rcases (hc.le_iff hγ).1 hzq with ⟨-, h⟩ | ⟨j, s', t, hs', hs't, ht, hz', rfl, hU₂⟩
   · exact Or.inr ⟨i, s, r, r, hs, hsr, le_rfl, hr, rfl, rfl, h, hU₁⟩
   · obtain ⟨e, hagree⟩ := hc i j r s' ⟨hs.trans hsr, hr⟩ ⟨hs', hs't.trans ht⟩ hz'.symm
     subst e
@@ -115,12 +115,13 @@ theorem ArcCoherent.mem_diamond_on (hc : ArcCoherent γ)
 
 /-- **A subset of `U` convex along every piece of arc inside `U` is causally convex in `U`**
 (`defi:convexite_causale`; the `U`-form of `ArcCoherent.causallyConvexIn`). -/
-theorem ArcCoherent.causallyConvexIn_on (hc : ArcCoherent γ) {V : Set M} (hVU : V ⊆ U)
+theorem ArcCoherent.causallyConvexIn_on (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i))
+    {V : Set M} (hVU : V ⊆ U)
     (hV : ∀ i s r t, 0 ≤ s → s ≤ r → r ≤ t → t ≤ 1 → (∀ ρ ∈ Icc s t, γ i ρ ∈ U) →
       γ i s ∈ V → γ i t ∈ V → γ i r ∈ V) :
-    (arcCausality γ).CausallyConvexIn V U := by
+    (arcCausality γ hγ).CausallyConvexIn V U := by
   refine ⟨hVU, fun p hp q hq z hz => ?_⟩
-  rcases hc.mem_diamond_on hz with rfl | ⟨i, s, r, t, hs, hsr, hrt, ht, rfl, rfl, rfl, hU⟩
+  rcases hc.mem_diamond_on hγ hz with rfl | ⟨i, s, r, t, hs, hsr, hrt, ht, rfl, rfl, rfl, hU⟩
   · exact hp
   · exact hV i s r t hs hsr hrt ht hU hp hq
 
@@ -226,7 +227,7 @@ theorem loopFan_causallyConvexIn_box {W : Opens loopSet} {a b c d : ℝ}
     (hcross : ∀ n s t, 0 ≤ s → s < 1 / 2 → 1 / 2 < t → t ≤ 1 → loopγ n (1 / 2) ∈ W →
       loopγ n s ∈ loopBox a b c d → loopγ n t ∈ loopBox a b c d → 1 + combEps n < d) :
     loopFan.CausallyConvexIn (loopBox a b c d) W := by
-  refine loopγ_coherent.causallyConvexIn_on hBW fun n s r t hs hsr hrt ht hW hsB htB => ?_
+  refine loopγ_coherent.causallyConvexIn_on continuous_loopγ hBW fun n s r t hs hsr hrt ht hW hsB htB => ?_
   have hε := combEps_pos n
   have hs1 : s ∈ Icc (0 : ℝ) 1 := ⟨hs, by linarith⟩
   have hr1 : r ∈ Icc (0 : ℝ) 1 := ⟨by linarith, by linarith⟩

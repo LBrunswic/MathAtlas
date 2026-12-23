@@ -8,6 +8,14 @@ import Mathlib.NumberTheory.Real.Irrational
 /-!
 # Strong causality lifts along causal maps to strongly causal spacetimes
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `weakMorphism_timelikeLineTop_id`,
+`timelikeLineTop_not_stronglyCausal`, `timelikeLineTop_tarentin`,
+`timelikeLineTop_alexandrovTopology_ne`, `not_alexandrovTopology_eq_lift_of_weakMorphism`,
+`timelikeLineTop_separates_lift`, in `Causal.NoGluing.TimelikeLineTop`. Where the text below calls
+one of them a causality, read a precausality with an open chronology.
+
 No label of `ETT.tex` is certified here, and none is marked. ETT programme, layer 1, target
 `T-abs-strong-causality-lifts` (`programme/roadmap.toml:1944`), proposed by the author in the
 session of 2026-11-24. The target, as recorded (`programme/roadmap.toml:1945`, `:1953`):
@@ -572,6 +580,7 @@ def symmRationalLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := symmRationalLinePre_glues
 
 theorem symmRationalLine_toPrecausality : symmRationalLine.toPrecausality = symmRationalLinePre := rfl
 
@@ -681,93 +690,5 @@ theorem not_stronglyCausal_lift_of_curves :
   exact symmRationalLine_not_stronglyCausal (h ℝ ℝ ℝ _ symmRationalLine timelikeLine timelikeLine
     id id le_rfl hcurve hcurve timelikeLine_stronglyCausal timelikeLine_stronglyCausal
     real_hasBasis_connectedComponentIn_inter)
-
-/-! ### With weak morphisms and no gluing: `timelikeLineTop` -/
-
-/-- The identity from `timelikeLineTop` to the timelike line is a weak morphism. -/
-theorem weakMorphism_timelikeLineTop_id : WeakMorphism timelikeLineTop timelikeLine id := by
-  refine ⟨continuous_id, fun x U hxU => ?_⟩
-  let O : Opens ℝ := U ⊓ ⟨Ioo (x - 1) (x + 1), isOpen_Ioo⟩
-  have hO : O ≠ ⊤ := by
-    intro h
-    have hmem : x + 1 ∈ O := h ▸ (trivial : x + 1 ∈ (⊤ : Opens ℝ))
-    exact lt_irrefl _ hmem.2.2
-  refine ⟨O, ⟨hxU, by linarith, by linarith⟩, fun _ hy => hy.1, fun y z hyz => ?_,
-    fun y z hyz => timelikeLine.lt_mono inf_le_left hyz⟩
-  rcases hyz with h | h
-  · exact absurd h hO
-  · exact timelikeLine.le_mono inf_le_left h
-
-theorem timelikeLineTop_not_stronglyCausal : ¬ timelikeLineTop.StronglyCausal := by
-  intro h
-  obtain ⟨V, hV, hVU, hconv⟩ := h 0 (Ioo (-1) 1) (Ioo_mem_nhds (by norm_num) (by norm_num))
-  have h0 : (0 : ℝ) ∈ V := mem_of_mem_nhds hV
-  have h2 : (2 : ℝ) ∈ timelikeLineTop.diamond ⊤ 0 0 :=
-    Causality.mem_diamond.2 ⟨Or.inl rfl, Or.inl rfl⟩
-  have := hVU (hconv.2 0 h0 0 h0 h2)
-  norm_num at this
-
-theorem timelikeLineTop_tarentin : timelikeLineTop.Tarentin := by
-  intro x U hU
-  have hdiam : timelikeLineTop.diamond ⊤ x x = univ :=
-    eq_univ_of_forall fun _ => Causality.mem_diamond.2 ⟨Or.inl rfl, Or.inl rfl⟩
-  refine ⟨x, mem_of_mem_nhds hU, x, mem_of_mem_nhds hU, ?_⟩
-  rw [Causality.openDiamond, hdiam, interior_univ]
-  trivial
-
-theorem timelikeLineTop_alexandrovTopology_ne :
-    timelikeLineTop.alexandrovTopology ≠ (inferInstance : TopologicalSpace ℝ) := by
-  intro h
-  have htop : (⊤ : TopologicalSpace ℝ) ≤ timelikeLineTop.alexandrovTopology := by
-    refine le_generateFrom ?_
-    rintro S ⟨p, q, rfl⟩
-    have hdiam : timelikeLineTop.diamond ⊤ p q = univ :=
-      eq_univ_of_forall fun _ => Causality.mem_diamond.2 ⟨Or.inl rfl, Or.inl rfl⟩
-    rw [Causality.openDiamond, hdiam, interior_univ]
-    exact @isOpen_univ ℝ ⊤
-  rw [h] at htop
-  have hopen : IsOpen[⊤] (Ioi (0 : ℝ)) := TopologicalSpace.le_def.1 htop _ isOpen_Ioi
-  rcases (TopologicalSpace.isOpen_top_iff _).1 hopen with h0 | h0
-  · have : (1 : ℝ) ∈ Ioi (0 : ℝ) := by norm_num
-    rw [h0] at this; exact this
-  · have : (-1 : ℝ) ∈ Ioi (0 : ℝ) := by rw [h0]; trivial
-    norm_num at this
-
-/-- **Without gluing, weak morphisms and tarentin do not help either.** -/
-theorem not_alexandrovTopology_eq_lift_of_weakMorphism :
-    ¬ ∀ (N M X : Type) (τc : TopologicalSpace N) [TopologicalSpace N] [TopologicalSpace M]
-      [TopologicalSpace X] (C : Causality N) (CM : Causality M) (CX : Causality X) (p : N → M)
-      (D : N → X), ‹TopologicalSpace N› ≤ τc →
-      WeakMorphism C CM p → WeakMorphism C CX D → C.Tarentin →
-      CM.StronglyCausal → CX.StronglyCausal →
-      (∀ x : N, (𝓝 x).HasBasis
-        (fun WV : Set M × Set X => IsOpen WV.1 ∧ p x ∈ WV.1 ∧ IsOpen WV.2 ∧ D x ∈ WV.2)
-        (fun WV => @connectedComponentIn N τc (p ⁻¹' WV.1) x ∩ D ⁻¹' WV.2)) →
-      C.StronglyCausal ∨ C.alexandrovTopology = ‹TopologicalSpace N› := by
-  intro h
-  rcases h ℝ ℝ ℝ _ timelikeLineTop timelikeLine timelikeLine id id le_rfl
-    weakMorphism_timelikeLineTop_id weakMorphism_timelikeLineTop_id timelikeLineTop_tarentin
-    timelikeLine_stronglyCausal timelikeLine_stronglyCausal
-    real_hasBasis_connectedComponentIn_inter with h | h
-  · exact timelikeLineTop_not_stronglyCausal h
-  · exact timelikeLineTop_alexandrovTopology_ne h
-
-/-- **The conjoined witness without gluing.** The identity from `timelikeLineTop` to the timelike
-line is a weak morphism; `timelikeLineTop` is tarentin; the basis hypothesis holds; and
-`timelikeLineTop` is neither strongly causal nor Alexandrov, nor causal, nor absolutely minimal
-(it is a causality only because `Causality` carries no gluing axiom, kb/0014). -/
-theorem timelikeLineTop_separates_lift :
-    WeakMorphism timelikeLineTop timelikeLine id ∧ timelikeLineTop.Tarentin ∧
-      timelikeLine.StronglyCausal ∧
-      (∀ x : ℝ, (𝓝 x).HasBasis
-        (fun WV : Set ℝ × Set ℝ => IsOpen WV.1 ∧ id x ∈ WV.1 ∧ IsOpen WV.2 ∧ id x ∈ WV.2)
-        (fun WV => connectedComponentIn (id ⁻¹' WV.1) x ∩ id ⁻¹' WV.2)) ∧
-      ¬ timelikeLineTop.StronglyCausal ∧
-      timelikeLineTop.alexandrovTopology ≠ (inferInstance : TopologicalSpace ℝ) ∧
-      ¬ timelikeLineTop.IsCausal ∧ ¬ timelikeLineTop.AbsolutelyMinimal :=
-  ⟨weakMorphism_timelikeLineTop_id, timelikeLineTop_tarentin, timelikeLine_stronglyCausal,
-    real_hasBasis_connectedComponentIn_inter, timelikeLineTop_not_stronglyCausal,
-    timelikeLineTop_alexandrovTopology_ne, timelikeLineTop_not_isCausal,
-    timelikeLineTop_not_absolutelyMinimal⟩
 
 end Causal

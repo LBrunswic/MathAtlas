@@ -346,6 +346,7 @@ def causality : Causality (Minkowski n) where
     · show γ b + (b / (b - a) + -1 / (b - a) * b) • (z - γ a) = γ b
       have : b / (b - a) + -1 / (b - a) * b = 0 := by field_simp; ring
       rw [this, zero_smul, add_zero]
+  glues := L.precausality_glues
 
 theorem causality_toPrecausality : L.causality.toPrecausality = L.precausality := rfl
 

@@ -247,7 +247,6 @@ import Causal.NestedConverse
 import Causal.NestedTransfer
 import Causal.SbierskiProp37
 import Causal.ChronalNeighbourBridge
-import Causal.PushUpNotOpen
 import Causal.GateLineLocal
 import Causal.Dec8MinimalWitness
 import Causal.PushUpOfMinimalLocal

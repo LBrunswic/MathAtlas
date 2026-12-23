@@ -175,6 +175,7 @@ def Causality.pushLocal (C : Causality X) (he : IsOpenEmbedding e) :
       simp only [mem_setOf_eq, mem_empty_iff_false, iff_false]
       rintro ⟨y, x, -, rfl, -⟩
       exact ha ⟨x, rfl⟩
+  glues := Precausality.pushLocal_glues C.glues he
 
 theorem Causality.pushLocal_toLocalPrecausality (C : Causality X) (he : IsOpenEmbedding e) :
     (C.pushLocal he).toLocalPrecausality = C.toPrecausality.pushLocal he := rfl
@@ -271,7 +272,8 @@ def pieces (C₁ : Causality X) (C₂ : Causality Y) : Bool → Causality (Gluin
     isOpen_lt_left := by
       cases b
       · exact (C₂.pushLocal (isOpenEmbedding_ι₂ hj₁ hj₂)).extend.isOpen_lt_left
-      · exact (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend.isOpen_lt_left }
+      · exact (C₁.pushLocal (isOpenEmbedding_ι₁ hj₁ hj₂)).extend.isOpen_lt_left
+    glues := prePieces_glues hj₁ hj₂ C₁.glues C₂.glues b }
 
 theorem pieces_toPrecausality (C₁ : Causality X) (C₂ : Causality Y) (b : Bool) :
     (pieces hj₁ hj₂ C₁ C₂ b).toPrecausality =

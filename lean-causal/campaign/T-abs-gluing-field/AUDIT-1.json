@@ -1,0 +1,530 @@
+{
+ "target": "T-abs-gluing-field",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "cexemple:point_transparent",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Mark removed, rightly: the line of the counter-example is no topological spacetime under DEC-167."
+  },
+  {
+   "label": "rem:galileo_spacetime_not_strongly",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked. The bold label of a declaration docstring is gone, not disclosed in the REPORT."
+  },
+  {
+   "label": "all other marks of strict lean-causal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "127 bold labels before, 125 after, the two above being the difference; none gained."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "I compiled the changed Lean files and Check.lean with lake env lean against the present oleans. The one sorry met is the old one of scaffold GerochCauchy. I did not rerun the package gate; check.log records it green. No package build of my own."
+ },
+ "checks": {
+  "field": "Causality and LocalCausality have glues on every open set, as DEC-308 rules. 104 sites, less 27 retyped, less the duplicate NoGluing.arcCausality, make 76, each filled by its lemma of step 1. Each of the 27 has a proof that it does not glue. The two arcCausality had equal type and value.",
+  "nothing_lost": "Own comparison of the elaborated environments before and after: no declared name lost without a counterpart; every theorem whose hypotheses changed is a restated one or one of the disclosed signatures (pullback asks an open map, the arcs continuity; chartedCausality_absolutelyMinimalOn lost hypotheses). names.json misses one auxiliary, Precausality.mk.congr_simp.",
+  "names_in_registers": "Two binder lines cite names that no longer exist (binder_edits); kb/0369 cited arcPre_glues (edits). No other name cited by the ladder, binders, curations or ledgers of this change is unresolved; three in programme/roadmap.toml are older.",
+  "keeper_list": "Right: 23 separations go, push_up ⇏ causally_plain is re-pointed to lightlikeLine_not_causallyPlain. ladder.py check passes on the keeper's present file, with 89 separations and all 474 pairs classified.",
+  "bumps": "lean-lorentz and lean-gx: the sites listed agree with my grep; not compiled.",
+  "edits_tested": "The 66 edits touch 38 files, each old text occurring once at its turn; in the Lean files only comments change; the 35 edited Lean files compile.",
+  "probes": "left in /tmp/aud_pushouts"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/SubExtensionAbstract.lean (docstring); Causal/CBG/ETTSubExtension.lean; Causal/SubExtension.lean:21,60",
+   "what": "The texts still say that not_cauchyPgcdAbstract refutes CauchyPgcdAbstract, and that the abstract proposition is open for causalities that glue. The theorem now refutes Precausality.CauchyPgcdOpenChronology, and the question is settled: cauchyPgcd_of_glues (second countable), not_cauchyPgcdAbstract_univ (without).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "about 30 modules, README.md, kb/0369",
+   "what": "The head paragraph '**Moved** ... where the text below calls one of them a causality, read a precausality' was put instead of correcting the text: sentences calling a non-gluing object a causality, or citing Causality.ofRelation / Causality.topEnlarge, which are gone, remained.",
+   "fix": "edits: the sentences I found are corrected, not only covered by the paragraph"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/InextensibleNestedBasics.lean, SchwCausalLemmas.lean, CausalIsoInvariance.lean; names.json; REPORT.json citations_with_new_meaning",
+   "what": "About eleven theorems (CoarsePoint.*, not_inextensibleNestedOn_mono, forkPoint_leaving_futureExtensible) are recorded as now on a precausality. They are on the causality LineDevelopment.allRelatedCausality, which glues: their meaning is unchanged. The binder of sbierski-schwarzschild (458) and the ladder's comment on CoarsePoint.separates_inextensibleNestedOn_mono need no correction.",
+   "fix": "edits in the three modules; REPORT and names.json left as the closer's record"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/NoGluing/Galileo.lean:176",
+   "what": "The REPORT discloses one lost mark; the text comparison shows a second bold label gone, rem:galileo_spacetime_not_strongly. It stood in a declaration's docstring, against the module's own SCOPE ('written without its mark'), and the ledger had the row partial. Its removal is right.",
+   "fix": "none; recorded here"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/UnionGloballyHyperbolic.lean:61",
+   "what": "The checklist names timelikeLineTop_union_counterexample twice, once as if of causalities, and still calls minimality of the union a strengthening for a causality.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, next_bump_of_lean_gx",
+   "what": "Read by grep only, by the closer and by me; not compiled. The natural-topology site (GX/BTZ/Manifolds.lean:2098) has no known gluing proof and fibreCausality does not glue: both may cost mathematics, not a line, at the lean-gx bump.",
+   "fix": "open a target before the pin of lean-gx moves; the pins do not move now, so nothing breaks at this commit"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/Causal/LinesReachable.lean",
+   "old": "* **The punctured null plane is a causality in the library's sense whose relation on an open\n  `U` is the restriction to `U` of the global one** (`Causality.ofRelation`), not the causality",
+   "new": "* **The punctured null plane is a precausality whose relation on an open `U` is the restriction\n  to `U` of the global one** (`Precausality.ofRelation`), not the causality"
+  },
+  {
+   "file": "lean-causal/Causal/Galileo.lean",
+   "old": "* Proved besides: Galileo's spacetime is a causality (`galileoOn`), it is causal",
+   "new": "* **As printed it does not glue** for `n ≥ 1` (`Causal.GluingModels.galileo_not_minimal`), so it is\n  no topological spacetime under DEC-167: the remark is proved of a precausality. The curve form,\n  which glues, is `Causal.galileoCurve` (`Causal.GalileoCurveForm`; OQ-108).\n* Proved besides: Galileo's spacetime is a precausality with an open chronology (`galileoOn`), it is causal"
+  },
+  {
+   "file": "lean-causal/Causal/DeuxPushup.lean",
+   "old": "`deuxPushup`, a causal causality on `ℝ` (second countable",
+   "new": "`deuxPushup`, a causal precausality on `ℝ` (second countable"
+  },
+  {
+   "file": "lean-causal/Causal/DeuxPushup.lean",
+   "old": "  (`DeuxPushup.interior_extLe_subset_closure`, `Causality.ofRelation_causallyPlain`).",
+   "new": "  (`DeuxPushup.interior_extLe_subset_closure`, `Precausality.ofRelation_causallyPlain`)."
+  },
+  {
+   "file": "lean-causal/Causal/DeuxPushup.lean",
+   "old": "  (`Causality.ofRelation`, kb/0014, kb/0019). By the finding, any causality on a `T1` space which\n  is causally plain and fails push-up is not absolutely minimal, so neither the \"spokes\" device\n  (kb/0037) nor any generated causality can serve.",
+   "new": "  (`Precausality.ofRelation`, kb/0014, kb/0019). By the finding, no causality on a `T1` space is\n  causally plain and fails push-up, so neither the \"spokes\" device\n  (kb/0037) nor any generated causality can serve."
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "is confirmed (`fan`); the implication is\nrefuted only for non-local causalities (`bowtie`) and is open for local ones.",
+   "new": "is confirmed for\nprecausalities (`fan`) and for a causality (`Causal.not_causallyCompleteOrder_imp_causallyCompact`,\nmaximal chains read as in DEC-21); the implication is refuted for precausalities that do not glue\nonly (`bowtie`) and is open for causalities without the hypotheses of DEC-22."
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "not absolutely minimal); open for local ones |",
+   "new": "not absolutely minimal); open for causalities |"
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "✓ confirmed: `not_causallyComplete_imp_causallyCompact` (`fan`, causal, `T2`, second countable; also non-local) |",
+   "new": "✓ confirmed for a precausality that does not glue: `not_causallyComplete_imp_causallyCompact` (`fan`, causal, `T2`, second countable) |"
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "* **The remark's witnesses are non-local.** `bowtie`",
+   "new": "* **The remark's witnesses here are no causalities.** `bowtie`"
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "step 1), and no longer on\n  `Causality.ofRelation`.",
+   "new": "step 1)."
+  },
+  {
+   "file": "lean-causal/Causal/Chains.lean",
+   "old": "/-! ### Why the bowtie is non-local: a local causality on a discrete space is trivial -/",
+   "new": "/-! ### Why the bowtie does not glue: a causality on a discrete space is trivial -/"
+  },
+  {
+   "file": "lean-causal/Causal/ChainsCurves.lean",
+   "old": "  Negative example, non-local (kb/0019): `ℚ` with the causality of its order,",
+   "new": "  Negative example, a precausality (kb/0019): `ℚ` with the relations of its order,"
+  },
+  {
+   "file": "lean-causal/Causal/ChainsCurves.lean",
+   "old": "/-! ### A negative example for connectedness: the rationals (non-local, kb/0019) -/",
+   "new": "/-! ### Causal curves on the rationals (kb/0019) -/"
+  },
+  {
+   "file": "lean-causal/Causal/ChainsOrder.lean",
+   "old": "  Non-local (kb/0019): `ℚ` with its order",
+   "new": "  A precausality that does not glue (kb/0019): `ℚ` with its order"
+  },
+  {
+   "file": "lean-causal/Causal/CExtConnexeSecondCountable.lean",
+   "old": "(needed for non-local\n  causalities, `gateLine_cauchyInclusion_not_causallyConvex`; open under DEC-167's reading)",
+   "new": "(needed for\n  precausalities, `gateLine_cauchyInclusion_not_causallyConvex`; open for causalities, DEC-167)"
+  },
+  {
+   "file": "lean-causal/Causal/ChronalNeighbourConjoined.lean",
+   "old": "  `Causal.globalLine_separates_tarentin`. **No-gluing reading only**: its last conjunct is\n  `¬ globalLine.AbsolutelyMinimal`. Under DEC-167 every ETT causality is absolutely minimal, so\n  `globalLine` is no causality in that reading, and T-lad-gluing-reading may remove the entry.",
+   "new": "  `Causal.globalLine_separates_tarentin`. **Precausalities only**: its last conjunct is\n  `¬ globalLine.AbsolutelyMinimal`, so `globalLine` is no causality (DEC-167), and it separates\n  nothing on the ladder."
+  },
+  {
+   "file": "lean-causal/Causal/GateLineLocal.lean",
+   "old": "* **The first non-implication needs a non-local causality.**",
+   "new": "* **The first non-implication needs a precausality that does not glue.**"
+  },
+  {
+   "file": "lean-causal/Causal/LemmaKBare.lean",
+   "old": "  `orderLine` and `timelikeLineTop` are not local (kb/0014;",
+   "new": "  `orderLine` and `timelikeLineTop` do not glue, so they are no causalities (kb/0014;"
+  },
+  {
+   "file": "lean-causal/Causal/Minkowski.lean",
+   "old": "  `Causality.ofRelation` (kb/0014, kb/0019):",
+   "new": "  `Precausality.ofRelation` (kb/0014, kb/0019):"
+  },
+  {
+   "file": "lean-causal/Causal/Minkowski.lean",
+   "old": "`Causality.ofRelation`. -/",
+   "new": "`Precausality.ofRelation`. -/"
+  },
+  {
+   "file": "lean-causal/Causal/PushUpOfMinimalLocal.lean",
+   "old": "* **What follows for the gluing reading** (OQ-18, OQ-67 (b); not a ruling): if every causality is\n  absolutely minimal, local and global",
+   "new": "* **What follows from gluing** (DEC-167, DEC-308): every causality is\n  absolutely minimal, so local and global"
+  },
+  {
+   "file": "lean-causal/Causal/PushUpOfMinimalLocal.lean",
+   "old": "so the gated and jump lines separate them only without\n  gluing (kb/0073). The half-chronological line's separations hold in either reading.",
+   "new": "so the gated and jump lines separate them for\n  precausalities only (kb/0073). The half-chronological line glues: its separations are of causalities."
+  },
+  {
+   "file": "lean-causal/Causal/InextensibleNestedBasics.lean",
+   "old": "Where the text below calls one of them a causality, read\na precausality with an open chronology.",
+   "new": "There `allRelated` is a precausality, read so\nbelow on `ℝ`; on the coarse space, which is preirreducible, it glues, and the statements on\n`CoarsePoint` and `not_inextensibleNestedOn_mono` are about the causality\n`LineDevelopment.allRelatedCausality`: they are unchanged."
+  },
+  {
+   "file": "lean-causal/Causal/SchwCausalLemmas.lean",
+   "old": "Where the text below calls one of them a causality, read a\nprecausality with an open chronology.",
+   "new": "The first is about a precausality with an open\nchronology; the fork point's is about the causality `LineDevelopment.allRelatedCausality`, which\nglues, and is unchanged."
+  },
+  {
+   "file": "lean-causal/Causal/CausalIsoInvariance.lean",
+   "old": "Where the text below calls one of them a causality, read a\nprecausality with an open chronology.",
+   "new": "The doubled line is a precausality with an open\nchronology; `exists_isTimeFunction_not_isCausal` is about a causality, `ℝ × ℝ` with each vertical\nfibre run both ways."
+  },
+  {
+   "file": "lean-causal/Causal/InextensibleNotLeNested.lean",
+   "old": "so under DEC-167 it is no causality, and its\n  separation would be a no-gluing witness.",
+   "new": "so it is no causality (DEC-167), and its\n  separation is one of precausalities."
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/Tarentin.lean",
+   "old": "  witnessed (`sourceLine_no_past`, non-local). **Finding**: \"no past\" alone does not exclude\n  tarentin — proved in Lean for non-local causalities only (`no_past_not_enough`, on `radialLine`);\n  for the paper's local causalities by a planar argument,",
+   "new": "  witnessed on a precausality (`sourceLine_no_past`). **Finding**: \"no past\" alone does not exclude\n  tarentin — proved in Lean for precausalities that do not glue only (`no_past_not_enough`, on\n  `radialLine`); for causalities by a planar argument,"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/CausalConvex.lean",
+   "old": "  arc-connectedness among non-absolutely-minimal causalities.",
+   "new": "  arc-connectedness among precausalities that do not glue."
+  },
+  {
+   "file": "lean-causal/Causal/CBG/CausalConvex.lean",
+   "old": "for non-local causalities, `gateLine_cauchyInclusion_not_causallyConvex`; open under Level A.)",
+   "new": "for precausalities, `gateLine_cauchyInclusion_not_causallyConvex`; open for causalities.)"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/CausalConvex.lean",
+   "old": "causal arc-connectedness is needed for convexity among non-local causalities\n",
+   "new": "causal arc-connectedness is needed for convexity among precausalities\n"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSubExtension.lean",
+   "old": "  causal `IsRigid`, retired 2026-11-21) are not used. The second was\n  refuted, by non-local witnesses on `ℝ`, in `Causal.CBG.SubExtensionAbstract`\n  (`not_cauchyPgcdAbstract` with the library's directional `Equivalent`;",
+   "new": "  causal `IsRigid`, retired 2026-11-21) are not used. The second is false without second\n  countability (`not_cauchyPgcdAbstract_univ`, `Causal.LongRayPgcd`) and true with it\n  (`cauchyPgcd_of_glues`, `Causal.GluedPgcd`). For precausalities it is\n  refuted on `ℝ`, in `Causal.NoGluing.Dens`\n  (`not_cauchyPgcdAbstract` with the library's directional `Equivalent`;"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "`ETT.tex:1932`. This file refutes the **abstract** form of the scaffold",
+   "new": "`ETT.tex:1932`. This file states the **abstract** form of the scaffold"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "`CauchyPgcdAbstract` (kb/0022). The paper's statement over",
+   "new": "`CauchyPgcdAbstract` (kb/0022), and keeps the lemmas on `ℝ` of its refutation for precausalities\n(`Causal.NoGluing.Dens`). For causalities it is false without second countability\n(`not_cauchyPgcdAbstract_univ`, `Causal.LongRayPgcd`) and a theorem with it (`cauchyPgcd_of_glues`,\n`Causal.GluedPgcd`). The paper's statement over"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "## What is proved (no `sorry` in this file)\n\n* `not_cauchyPgcdAbstract : ¬ CauchyPgcdAbstract.{0}`. Witness on",
+   "new": "## What is proved of precausalities, in `Causal.NoGluing.Dens` (no `sorry`)\n\n* `not_cauchyPgcdAbstract : ¬ Precausality.CauchyPgcdOpenChronology.{0}`. Witness on"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "Both are causalities\n  (`densCausality`, `bigCausality`), globally",
+   "new": "Both are precausalities with an\n  open chronology, globally"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "  morphism `X → Y`), which `CauchyPgcdAbstract` quantifies",
+   "new": "  morphism `X → Y`), which the proposition quantifies"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "* **The witness is non-local** (kb/0014, kb/0019; `not_absolutelyMinimalOn_witness`): the\n  causalities relate",
+   "new": "* **The witness does not glue** (kb/0014, kb/0019; `not_absolutelyMinimalOn_witness`): the\n  precausalities relate"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "because a carrier's causality is not\n  determined by local isomorphisms (the scaffold `sorry`'s obstructions (3)/(4)). It says nothing\n  about local (absolutely minimal) causalities: whether a locality hypothesis such as absolute\n  minimality suffices for the abstract statement is **open** (absolute minimality is not a gluing\n  axiom, kb/0014). Over",
+   "new": "because a carrier's relations are not\n  determined by local isomorphisms (the scaffold `sorry`'s obstructions (3)/(4)). It says nothing\n  about causalities, which glue: there the abstract statement holds when `M₁` and `M₂` are second\n  countable (`cauchyPgcd_of_glues`), and fails without it (`not_cauchyPgcdAbstract_univ`). Over"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/SubExtensionAbstract.lean",
+   "old": "/-! ### The witness is non-local (kb/0014, kb/0019) -/",
+   "new": "/-! ### The open set across whose gap the witness relates points (kb/0014, kb/0019) -/"
+  },
+  {
+   "file": "lean-causal/Causal/SubExtension.lean",
+   "old": "(2026-11-21,\n`Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract`).",
+   "new": "(2026-11-21,\n`Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract_univ`)."
+  },
+  {
+   "file": "lean-causal/Causal/SubExtension.lean",
+   "old": "is refuted (`not_cauchyPgcdAbstract`); the\n",
+   "new": "is refuted (`not_cauchyPgcdAbstract_univ`),\n  and holds for `M₁`, `M₂` second countable (`cauchyPgcd_of_glues`); the\n"
+  },
+  {
+   "file": "lean-causal/Causal/SubExtension.lean",
+   "old": "step 1), and no longer on `Causality.ofRelation`.",
+   "new": "step 1)."
+  },
+  {
+   "file": "lean-causal/Causal/GluingGeneric/Linear.lean",
+   "old": "`totalLine`, `Causality.ofRelation`\n",
+   "new": "`totalLine`, `Precausality.ofRelation`\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingGeneric/OfRelation.lean",
+   "old": "`Causality.ofRelation R S` (`Causal.LinesReachable`) restricts one global preorder `R` and one\nglobal transitive relation `S` to every open set. It is now `Precausality.ofRelation`\n(`Causal.NoGluing.Basic`), a precausality (kb/0014), and so is what says exactly when it glues.",
+   "new": "`Precausality.ofRelation R S` (`Causal.NoGluing.Basic`) restricts one global preorder `R` and one\nglobal transitive relation `S` to every open set. It is a precausality (kb/0014); the theorems that\nsay exactly when it glues are in the same module."
+  },
+  {
+   "file": "lean-causal/Causal/GluingGeneric/OfRelation.lean",
+   "old": "* `Causality.ofRelation_absolutelyMinimalOn_of_eq`: if",
+   "new": "* `Precausality.ofRelation_absolutelyMinimalOn_of_eq`: if"
+  },
+  {
+   "file": "lean-causal/Causal/GluingModels/NonMinimal.lean",
+   "old": "  - the `Causality.ofRelation` objects",
+   "new": "  - the `Precausality.ofRelation` objects"
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "It cannot be dropped: `timelikeLineTop_union_counterexample`; for precausalities, `timelikeLineTop_union_counterexample` |",
+   "new": "For a causality it is no hypothesis (`Causality.absolutelyMinimalOn`). For precausalities it cannot be dropped: `timelikeLineTop_union_counterexample` |"
+  },
+  {
+   "file": "lean-causal/Causal/GXStructure.lean",
+   "old": "  (`Causality.topEnlarge`, non-local by kb/0014) keeps every chart an isomorphism\n",
+   "new": "  (`Precausality.topEnlarge`, which does not glue, kb/0014) keeps every chart an isomorphism\n"
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/Dens.lean",
+   "old": "`Causal.CBG.SubExtensionAbstract` and of `Causal.GluingModels.NonMinimal` on the four causalities\n",
+   "new": "`Causal.CBG.SubExtensionAbstract` and of `Causal.GluingModels.NonMinimal` on the four former causalities\n"
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/ChainsAllRelated.lean",
+   "old": "* When the field `glues` exists, `allRelatedCausality` takes `allRelated_glues` for it.",
+   "new": "* The field `glues` of `allRelatedCausality` is `allRelated_glues`."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/ChainsLinearGluing.lean",
+   "old": "* When the field `glues` exists, `connectedLinearCausality` takes\n  `linearCausality_absolutelyMinimalOn_all hIcc` for it.",
+   "new": "* The field `glues` of `connectedLinearCausality` is\n  `linearCausality_absolutelyMinimalOn_all hIcc`."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/ChainsPathRelated.lean",
+   "old": "When the field `glues` exists,\n  `pathRelated` takes `pathRelatedPre_glues`.",
+   "new": "Its field `glues`\n  is `pathRelatedPre_glues`."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/ChainsLinear.lean",
+   "old": "uses the chain maps: when the\n  old `linearCausality` is deleted, `Causal.ChainsCurves` imports this module, so it must stay\n  below it.",
+   "new": "uses the chain maps:\n  `Causal.ChainsCurves` imports this module, so it must stay\n  below it."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/GateLine.lean",
+   "old": "(in the library's\nreading of `defi:causalite`, without gluing; OQ-18)\n",
+   "new": "(for\nprecausalities: the gated line does not glue)\n"
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/GateLine.lean",
+   "old": "relation, and stay there when the causality is deleted.",
+   "new": "relation, and stay there."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/DeuxPushup.lean",
+   "old": "and stay there when the causality is deleted.",
+   "new": "and stay there."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/TransparentLine.lean",
+   "old": "and stay there when the causality is deleted.",
+   "new": "and stay there."
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/Basic.lean",
+   "old": "(`Causality.ofRelation` without its three hypotheses on\n`S`, which are `ofRelation_openChronology`). -/",
+   "new": "(three hypotheses on `S` give it an open chronology,\n`ofRelation_openChronology`). -/"
+  },
+  {
+   "file": "lean-causal/Causal/NoGluing/Basic.lean",
+   "old": "has open sections: the three hypotheses of\n`Causality.ofRelation`. -/",
+   "new": "has open sections. -/"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "so the printed J⁺-only `def:causally_open_spacetime_open` is strictly weaker than DEC-8's two-sided reading (in the library's reading of `defi:causalite`; OQ in the register);",
+   "new": "so for precausalities the printed J⁺-only `def:causally_open_spacetime_open` is strictly weaker than DEC-8's two-sided reading (the gated line does not glue, so this says nothing of spacetimes; now in `NoGluing.GateLine`);"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "sharpness models `globalLine`, `sierpinskiCausality`; 2026-11-21;",
+   "new": "sharpness models `globalLine` (a precausality, in `NoGluing.GlobalLine`), `sierpinskiCausality`; 2026-11-21;"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "the inventory of 75 concrete causalities (51",
+   "new": "the inventory of the 75 concrete objects that were causalities before the field `glues` (those that do not glue are now precausalities, in `NoGluing.*`; 51"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "`densCausality_separates`, the dens causality deciding all 20 causality nodes:",
+   "new": "`densCausality_separates` (now in `NoGluing.DensSeparates`), the density precausality deciding all 20 causality nodes:"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "and of chronal_neighbours ⇏ absolutely_minimal (no-gluing reading);",
+   "new": "and of chronal_neighbours ⇏ absolutely_minimal, for precausalities only;"
+  },
+  {
+   "file": "lean-causal/kb/entries/0369-chains-of-steps-glue-by-curves.md",
+   "old": "`arcPre_glues`,",
+   "new": "`arcPrecausality_glues`,"
+  },
+  {
+   "file": "lean-causal/docs/GLUING-DESIGN.md",
+   "old": "Each target lists the predicates it copies. The naming rule: insert `NoGluing` after `Causal` and\nkeep the rest, so",
+   "new": "Each target lists the predicates it copies. The naming rule of step 2 (step 3 dropped the\nnamespace `NoGluing`): insert `NoGluing` after `Causal` and keep the rest, so"
+  }
+ ],
+ "binder_edits": [
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "(Causal.exists_isTimeFunction_not_isCausal, on the doubled line, which does not glue; for a causality that glues Causal.NoGluing.exists_isTimeFunction_not_isCausal, ℝ × ℝ with each vertical fibre run both ways)",
+   "new": "(Causal.exists_isTimeFunction_not_isCausal, ℝ × ℝ with each vertical fibre run both ways; on the doubled line, which does not glue, Causal.doubledLine_separates_isTimeFunction)"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Causal.NoGluing.allRelated_chronallySeparated_not_iff",
+   "new": "Causal.allRelated_chronallySeparated_not_iff"
+  }
+ ],
+ "ett_rows": [
+  {
+   "label": "ex:causalities_lines",
+   "what_changes": "Item 4 as printed (Causal.galileo n, Causal.galileoOn) is a precausality: for n ≥ 1 it does not glue (Causal.GluingModels.galileo_not_minimal), so it is no causality under DEC-167. Items 1-3 and Minkowski space are unchanged.",
+   "proposal": "Keep partial. Add NoGluing/Galileo.lean, GalileoCurveForm.lean to the files; say in the notes that item 4 as printed is not a causality for n ≥ 1 and that Causal.galileoCurve n (curve form, glues) is; a paper_finding saying so. The reading of item 4 stays OQ-108's."
+  },
+  {
+   "label": "rem:deux_pushup",
+   "what_changes": "The witness of 'plain but not push-up' (Causal.deuxPushup, Causal.deux_pushup) is a precausality. For causalities on a T1 space plain gives push-up (Causal.Causality.pushUp_of_causallyPlain_of_absolutelyMinimal, Causal.not_deux_pushup_neither).",
+   "proposal": "Keep partial. Anchor the true half on Causal.lightlikeLine_pushUp, Causal.lightlikeLine_not_causallyPlain and Causal.deux_pushup_lightlikeLine, and record 'neither implies the other' as false in its second half under DEC-167, with Causal.not_deux_pushup_neither. The note 'both halves proved in the library's reading' is no longer true. A restatement candidate."
+  },
+  {
+   "label": "defi:fonction_temps",
+   "what_changes": "Causal.orderLine and Causal.orderLine_id_not_isTimeFunction are on a precausality; Causality.IsTimeFunctionOrder and its lemmas are unchanged. The definition and its mark are not touched.",
+   "proposal": "No change of status. Notes: the example separating the two definitions is on a precausality."
+  },
+  {
+   "label": "ex:open_subset",
+   "what_changes": "Causal.timelikeLineTop and Causal.localIsomorphism_not_unique are about precausalities. For causalities the second sentence is true: Causal.LocalIsomorphism.unique. The first sentence's uniqueness is still false for causalities (Causal.openSubset_not_unique_of_absolutelyMinimal).",
+   "proposal": "Move the two names out of the evidence against the second sentence and cite Causal.LocalIsomorphism.unique for it; keep the finding on the first sentence only. The restatement entry (status found) is to be re-read: its finding on the second sentence falls."
+  },
+  {
+   "label": "cexemple:point_transparent",
+   "what_changes": "The transparent-point line does not glue (Causal.transparentLine_not_glues), no causality has its relations (Causal.not_exists_gluedCausality_transparentLine), and no causality can be absolutely minimal on M and not on an open subset (Causal.Causality.absolutelyMinimalOn). So 'this is a topological spacetime' is false under DEC-167 and the label lost its mark, rightly. The next build of the ledger gives lean_stated none.",
+   "proposal": "No witness that glues can exist, so the row cannot be certified again as printed. Anchor it on the precausality: decls as now plus Causal.transparentLine_not_glues, Causal.not_exists_gluedCausality_transparentLine and Causal.point_transparent_glued; lean_proved_override = \"partial\"; bucket and the note 'Every assertion proved' to be changed; a paper_finding, and a restatement entry ('precausality' for 'topological spacetime')."
+  },
+  {
+   "label": "rem:minimalite_non_hereditaire",
+   "what_changes": "The remark opposes minimality on M to minimality on the open subsets. For causalities the two are the same; the example is on a precausality.",
+   "proposal": "Read again with the preceding row; keep partial, and say that the remark concerns precausalities."
+  },
+  {
+   "label": "rem:K_neq_I",
+   "what_changes": "Causal.pointedLine and Causal.bubble_need_not_meet_Kplus are on a precausality. The witnesses for K ≠ I (Causal.halfChronoLine, Causal.E0.K_neq_I) are causalities and unchanged.",
+   "proposal": "Status unchanged. Notes: only the bubble example rests on a precausality. The restatement (checked) names no pointed line, so it keeps its support."
+  },
+  {
+   "label": "rem:K_plongement_hypotheses",
+   "what_changes": "Causal.puncturedPlane and Causal.hypothesis_a_needed are on a precausality. Causal.puncturedPlaneCurve_hypothesis_a_needed says the same of a causality.",
+   "proposal": "Make Causal.puncturedPlaneCurve_hypothesis_a_needed the anchor (it is already in decls); keep the other as history."
+  },
+  {
+   "label": "rem:mesure_unilaterale_ptr",
+   "what_changes": "Causal.pointedLineMR and its three theorems are on a precausality.",
+   "proposal": "Say so in the notes; the restatement entry (checked) names none of them. A witness on a causality is not known to me."
+  },
+  {
+   "label": "def:causal_chain",
+   "what_changes": "Causal.linearCausality X is a precausality, a causality when every closed interval is preconnected (Causal.connectedLinearCausality). The definition of a chain map reads the precausality; for X = ℝ nothing changes.",
+   "proposal": "Keep partial (OQ-12). Notes: the structure on X is a precausality for a general linear order, so 'causal morphism' is read from a precausality."
+  },
+  {
+   "label": "def:causally_connected",
+   "what_changes": "Causal.rat_not_causallyConnectedCurves is on a precausality. The definition and its mark are unchanged.",
+   "proposal": "Status unchanged; the note on ℚ says precausality."
+  },
+  {
+   "label": "def:causally_complete",
+   "what_changes": "Causal.rat_not_causallyCompleteOrder is on a precausality. The half-plane example (Causal.halfPlane_not_causallyCompleteOrder) is a causality.",
+   "proposal": "Status unchanged; cite the half-plane as the example."
+  },
+  {
+   "label": "rem:causal_completeness_slightly_weaker",
+   "what_changes": "Causal.bowtie and Causal.fan are precausalities: nothing in Lean refutes 'compact ⇒ complete' for causalities any more. The anchors of the restatement (DEC-22: Causal.Causality.causallyCompleteOrder_of_causallyCompact, Causal.not_causallyCompleteOrder_imp_causallyCompact) are on causalities.",
+   "proposal": "Row: keep the status; move the bowtie and the fan to the notes. Restatement entry (checked): 'without them the implication fails' is proved for precausalities only, so its refutation and finding are to be reworded, and its kind re-read; the rewritten statement stands."
+  },
+  {
+   "label": "prop:GX_espace_temps_topo",
+   "what_changes": "Causal.GX_maximal_not_unique and Causal.GX_not_unique_without_minimality are about precausalities. For causalities uniqueness holds as printed (Causal.existsUnique_gluedCausality_GX).",
+   "proposal": "The finding 'FALSE as stated in the library's reading' falls: anchor on the unique existence for causalities, and dismiss the restatement entry with DEC-167 as the reason. This changes the row's status, so it is the author's."
+  },
+  {
+   "label": "rem:btz_pas_tarentin",
+   "what_changes": "Causal.SFALocalE0.e0_topTotal_separates is on a precausality (E₀ with ≤ on M enlarged to all pairs).",
+   "proposal": "Status unchanged; notes: that separation does not concern a singular flat spacetime."
+  },
+  {
+   "label": "rem:galileo_spacetime_not_strongly",
+   "what_changes": "The theorems Causal.galileoOn_* are on a precausality. The curve form Causal.galileoCurve n glues and is not strongly causal for n ≥ 1 (Causal.galileoCurve_separates).",
+   "proposal": "Keep partial. Add Causal.galileoCurve_separates to decls as the form on a causality, and add DEC-167 to the blockers with OQ-108."
+  },
+  {
+   "label": "lem:past_BTZ",
+   "what_changes": "Causal.LineDevelopment.circle_line, cited in the finding on compact components, is on a precausality. Causal.LineDevelopment.pathRelated_circle_line says it of a causality.",
+   "proposal": "Replace the name in the finding and in decls; the finding stands."
+  },
+  {
+   "label": "prop:Cauchy_pgcd",
+   "what_changes": "Causal.not_cauchyPgcdAbstract refutes Precausality.CauchyPgcdOpenChronology, no longer Causal.CauchyPgcdAbstract. For causalities: false without second countability (Causal.not_cauchyPgcdAbstract_univ), true with it (Causal.cauchyPgcd_of_glues). The paper's spacetimes are second countable (ETT.tex:255).",
+   "proposal": "Row: cite Causal.cauchyPgcd_of_glues beside ett_cauchy_pgcd; the sentence 'the abstract form is false' to be corrected. Restatement entry (found): its six refuting names are about precausalities, so none refutes the proposition; dismissal is the likely outcome, the gap about the injectivity of φ_M staying a finding on the proof."
+  },
+  {
+   "label": "rem:terminology_borrowed_archytas_tarentum",
+   "what_changes": "The finding rests on Causal.no_past_not_enough, now on a precausality.",
+   "proposal": "The finding already says 'non-local causalities only': write 'precausalities that do not glue'."
+  },
+  {
+   "label": "cexemple:misner_tarentin",
+   "what_changes": "Causal.sourceLine and Causal.radialLine are precausalities: the witness of the hypotheses and the refutation of 'no past, hence not tarentin' are of precausalities.",
+   "proposal": "Keep partial. In the restatement (checked), 'a causal, tarentin causality on ℝ' is to read 'precausality'; the planar example that glues is by hand. A target for a planar witness in Lean is worth opening."
+  },
+  {
+   "label": "cor:massA_causalite",
+   "what_changes": "Causal.twoLines_dec25_not_unique is about precausalities; for causalities, which glue, agreement near every point gives equality (kb/0014), so the example has no counterpart; I have not looked for a Lean statement of the corollary's uniqueness in that form.",
+   "proposal": "Move the name to the notes; the finding on uniqueness without minimality no longer concerns a causality."
+  }
+ ],
+ "new_files": []
+}

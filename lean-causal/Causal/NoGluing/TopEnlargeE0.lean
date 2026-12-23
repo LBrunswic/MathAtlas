@@ -61,8 +61,6 @@ theorem Causality.isoChartsCover_iff_toPrecausality (C : Causality M) (DX : Caus
 
 end Cover
 
-namespace NoGluing
-
 namespace SFALocalE0
 
 open SFATransfer
@@ -103,7 +101,5 @@ theorem e0_topTotal_separates :
   simp [mem_chartSource] at hy
 
 end SFALocalE0
-
-end NoGluing
 
 end Causal

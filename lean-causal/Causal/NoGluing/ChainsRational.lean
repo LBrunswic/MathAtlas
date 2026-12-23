@@ -15,7 +15,7 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 > $M$ is causally complete if every maximal causal chain is Dedekind-complete. (`ETT.tex:353`)
 
-* **`NoGluing.linearCausality ℚ`** does not glue (`linearCausality_rat_not_glues`), is not causally
+* **`linearCausality ℚ`** does not glue (`linearCausality_rat_not_glues`), is not causally
   connected in DEC-20's reading (`rat_not_causallyConnectedCurves`), not causally arc-connected
   (`rat_not_causallyArcConnected`), not causally complete in DEC-21's
   (`rat_not_causallyCompleteOrder`), and causally complete for curves
@@ -34,9 +34,8 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 ## SCOPE (disclosed)
 
-* **The bridges of the copied predicates are in `NoGluing.AgreementChains`**: the originals live in
-  `Causal.ChainsCurves` and `Causal.ChainsOrder`, which import the Minkowski model, and this module
-  is of the ETT layer.
+* **The bridges of the copied predicates are in `Causal.ChainsCurves` and `Causal.ChainsOrder`**, beside
+  the originals: those modules import the Minkowski model, and this one is of the ETT layer.
 * `CausallyCompleteCurves` does not imply `CausallyCompleteOrder` **for precausalities**. On a
   causality the question is not settled by this witness.
 
@@ -138,8 +137,6 @@ theorem dedekindComplete_iff_isLUBOn {S : Set M} : P.DedekindComplete S ↔
     fun s' hs' hub => hs2 ⟨s', hs'⟩ fun x hx => hub _ hx⟩
 
 end Precausality
-
-namespace NoGluing
 
 /-! ### Connectedness and gluing -/
 
@@ -252,7 +249,5 @@ theorem rat_separates_completeness :
       (linearCausality ℚ).CausallyCompleteCurves ∧ ¬ (linearCausality ℚ).CausallyCompleteOrder :=
   ⟨linearCausality_openChronology, linearCausality_rat_not_glues, rat_causallyCompleteCurves,
     rat_not_causallyCompleteOrder⟩
-
-end NoGluing
 
 end Causal

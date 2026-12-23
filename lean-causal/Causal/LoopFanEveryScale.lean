@@ -156,14 +156,14 @@ theorem continuous_scaledFanγ (i : ℕ × ℕ) : Continuous (scaledFanγ i) :=
   ((continuous_levelEmbed i.1).comp (continuous_loopArc i.2)).subtype_mk _
 
 /-- The precausality of the loop fan at every scale: that of its arcs. -/
-noncomputable def scaledFanPre : Precausality scaledFanSet := arcPre scaledFanγ
+noncomputable def scaledFanPre : Precausality scaledFanSet := arcPrecausality scaledFanγ
 
 /-- **The loop fan at every scale glues**: its arcs are continuous. -/
-theorem scaledFanPre_glues : scaledFanPre.Glues := arcPre_glues continuous_scaledFanγ
+theorem scaledFanPre_glues : scaledFanPre.Glues := arcPrecausality_glues continuous_scaledFanγ
 
 /-- **The causality of the loop fan at every scale**: `≤_U` along the oriented arcs inside `U`,
 `≪` empty. -/
-noncomputable def scaledFan : Causality scaledFanSet := arcCausality scaledFanγ
+noncomputable def scaledFan : Causality scaledFanSet := arcCausality scaledFanγ continuous_scaledFanγ
 
 theorem scaledFan_toPrecausality : scaledFan.toPrecausality = scaledFanPre := rfl
 
@@ -234,7 +234,7 @@ theorem scaledFanγ_coherent : ArcCoherent scaledFanγ := by
 `x` along one arc whose piece between them lies in `U`. -/
 theorem scaledFan_le_iff {U : Opens scaledFanSet} {x y : scaledFanSet} :
     scaledFan.le U x y ↔ (x ∈ U ∧ x = y) ∨ arcStep scaledFanγ U x y :=
-  scaledFanγ_coherent.le_iff
+  scaledFanγ_coherent.le_iff continuous_scaledFanγ
 
 /-! ## Feet, tops, and the size of a level -/
 
@@ -373,7 +373,7 @@ theorem scaledFan_not_locallyStronglyCausal : ¬ scaledFan.LocallyStronglyCausal
 /-- **A time function** (the ladder's `time_function`): `−X`, continuous and strictly increasing
 along each arc (`X = 2⁻ᵏ ε_n (1 − 2t)` along the arc `(k, n)`). -/
 theorem scaledFan_hasTimeFunction : scaledFan.HasTimeFunction := by
-  refine scaledFanγ_coherent.hasTimeFunction (T := fun z => -z.val.1)
+  refine scaledFanγ_coherent.hasTimeFunction continuous_scaledFanγ (T := fun z => -z.val.1)
     (continuous_fst.comp continuous_subtype_val).neg fun i s hs t ht hst => ?_
   show -(levelEmbed i.1 (loopArc i.2 s)).1 < -(levelEmbed i.1 (loopArc i.2 t)).1
   simp only [levelEmbed]
@@ -432,7 +432,7 @@ theorem scaledFan_not_causallyOpenFutureOn {W : Opens scaledFanSet}
     exact tendsto_const_nhds.add tendsto_combEps
   obtain ⟨m, x, hxV, hxle⟩ := (htend.eventually (hJ.mem_nhds hyJ)).exists
   have hxdiag : ¬ x.val.2.1 < x.val.1 := by
-    rcases scaledFanγ_coherent.le_iff.1 hxle with ⟨-, rfl⟩ |
+    rcases (scaledFanγ_coherent.le_iff continuous_scaledFanγ).1 hxle with ⟨-, rfl⟩ |
         ⟨j, s', t', hs', hst', ht', rfl, hz, -⟩
     · rw [scaledFanγ_zero_snd]; exact lt_irrefl _
     · obtain ⟨-, hagree⟩ := scaledFanγ_coherent j (0, m) t' (1 / 2) ⟨hs'.trans hst', ht'⟩
@@ -472,7 +472,7 @@ theorem scaledFan_separates :
   have hAC : scaledFan.CausallyArcConnected :=
     arcCausality_causallyArcConnected continuous_scaledFanγ
   have hAM : scaledFan.AbsolutelyMinimal := hAC.absolutelyMinimal
-  have hPU : scaledFan.PushUp := arcCausality_pushUp
+  have hPU : scaledFan.PushUp := arcCausality_pushUp continuous_scaledFanγ
   have hGH : scaledFan.GloballyHyperbolic :=
     scaledFanγ_coherent.globallyHyperbolic continuous_scaledFanγ
   have hTF : scaledFan.HasTimeFunction := scaledFan_hasTimeFunction
@@ -494,7 +494,7 @@ theorem scaledFan_separates :
     fun W => Causality.futureOneConnectedOn_of_forall_not_lt (hlt W), hNLSC,
     fun _ ha => scaledFan_not_stronglyCausalOn ha,
     fun _ => hNLSC (by causal_ladder), fun _ => hNLSC (by causal_ladder),
-    fun _ => hNLSC (by causal_ladder), arcCausality_not_chronalNeighbours,
+    fun _ => hNLSC (by causal_ladder), arcCausality_not_chronalNeighbours continuous_scaledFanγ,
     Causality.not_causallyPlain_of_forall_not_lt (hlt ⊤),
     Causality.not_hasChronalNeighbourEverywhere_of_forall_not_lt (hlt ⊤),
     fun _ => hNLCOF (by causal_ladder), fun _ => hNLCOF (by causal_ladder), hNLCOF,

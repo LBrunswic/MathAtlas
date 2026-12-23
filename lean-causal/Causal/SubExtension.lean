@@ -18,7 +18,7 @@ declarations left in the scaffold remainder, which imports this module, are
 `IsCauchyEmbedding.exists_mem_image_inf` (`sorry`, `lem:C_ext_connexe`) and its dependants
 `IsCauchyEmbedding.isCauchySurfaceOn_inf` and `IsCauchyEmbedding.c_ext_connexe`; the abstract
 `cauchy_pgcd` (`sorry`, `prop:Cauchy_pgcd`) stood there until it was retired as refuted (2026-11-21,
-`Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract`).
+`Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract_univ`).
 
 > A common sub-extension of $M_1$ and $M_2$ is a singular flat spacetime $M$ equipped with Cauchy
 > embeddings $M_0\rightarrow M$, $M\rightarrow M_1$ and $M\rightarrow M_2$ making the diagram
@@ -57,7 +57,8 @@ declarations left in the scaffold remainder, which imports this module, are
   the scaffold remainder.
 * `prop:Cauchy_pgcd`: here, the set `ℰ` (`IsPgcdCandidate`), the gluing step
   (`IsPgcdCandidate.eqOn`, `pgcdMap_eqOn`), `pgcdOpens`, `pgcdMap` and the witnesses; the
-  abstract proposition (`Causal.CauchyPgcdAbstract`) is refuted (`not_cauchyPgcdAbstract`); the
+  abstract proposition (`Causal.CauchyPgcdAbstract`) is refuted (`not_cauchyPgcdAbstract_univ`),
+  and holds for `M₁`, `M₂` second countable (`cauchyPgcd_of_glues`); the
   paper's statement is proved over the CBG geometry (`Causal.CBG.ett_cauchy_pgcd`).
 * **Rigidity.** `IsRigid` fails on the timelike line (`timelikeLine_not_isRigid`), a fact about the
   abstraction, not about the paper. It holds jointly with the Cauchy embedding and `ℰ`-membership
@@ -70,7 +71,7 @@ declarations left in the scaffold remainder, which imports this module, are
 * `defi:ppcm`'s gluing (`Causal.Pushout`) closes the square and receives a unique map to every
   common over-extension under rigidity (`gluing_comm`, `exists_unique_desc`).
 * `pointSpace` is built on `pointSpacePre`, which glues (`pointSpacePre_glues`;
-  `docs/GLUING-DESIGN.md`, § 4, step 1), and no longer on `Causality.ofRelation`.
+  `docs/GLUING-DESIGN.md`, § 4, step 1).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -470,6 +471,7 @@ def pointSpace : Causality Unit where
   le_of_lt h := h.2.2.elim
   isOpen_lt_right _ _ := by simp [pointSpacePre]
   isOpen_lt_left _ _ := by simp [pointSpacePre]
+  glues := pointSpacePre_glues
 
 theorem pointSpace_toPrecausality : pointSpace.toPrecausality = pointSpacePre := rfl
 

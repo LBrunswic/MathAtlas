@@ -192,6 +192,7 @@ def withoutChronology (C : Causality M) : Causality M where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := Precausality.withoutChronology_glues C.glues
 
 theorem withoutChronology_toPrecausality (C : Causality M) :
     C.withoutChronology.toPrecausality = C.toPrecausality.withoutChronology := rfl

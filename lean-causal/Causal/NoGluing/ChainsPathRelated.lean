@@ -9,7 +9,7 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 > The objects that do not glue are restated as statements about precausalities. Their findings are
 > kept as history and none is retired. (DEC-309, `lean-causal/docs/GLUING-DESIGN.md:14`)
 
-* **`NoGluing.LineDevelopment.pathRelated X`** — on a locally path-connected `X`, `x ≤_U y` and
+* **`LineDevelopment.pathRelated X`** — on a locally path-connected `X`, `x ≤_U y` and
   `x ≪_U y` iff a path of `U` joins `x` to `y`. It is a causality; it is causally arc-connected
   (`pathRelatedPre_causallyArcConnected`), so it glues (`pathRelatedPre_glues`).
 * **It has the causal curves of `allRelated X`** (`pathRelated_causalCurveOn_iff_allRelated`), hence its
@@ -25,15 +25,13 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 ## SCOPE (disclosed)
 
-* The object is new: the old library has no causality with these curves. When the field `glues` exists,
-  `pathRelated` takes `pathRelatedPre_glues`.
+* The object is new: the old library has no causality with these curves. Its field `glues`
+  is `pathRelatedPre_glues`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 namespace LineDevelopment
 
@@ -117,6 +115,7 @@ def pathRelated (X : Type u) [TopologicalSpace X] [LocPathConnectedSpace X] : Ca
       exact ⟨fun h => JoinedIn.symm h, fun h => JoinedIn.symm h⟩
     rw [h]
     exact U.isOpen.pathComponentIn x
+  glues := pathRelatedPre_glues X
 
 /-! ### The same curves as `allRelated` -/
 
@@ -174,7 +173,5 @@ theorem pathRelated_circle_line (P : ℝ) [Fact (0 < P)] :
     hrange, hemb⟩
 
 end LineDevelopment
-
-end NoGluing
 
 end Causal

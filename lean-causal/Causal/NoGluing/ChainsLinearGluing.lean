@@ -12,12 +12,12 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-308, DEC-309;
 > A causal chain is an embedding $c:(X,\leq) \rightarrow M$ where $(X,\leq)$ is linearly ordered
 > and endowed with the order topology, and where $c$ is a causal morphism. (`ETT.tex:331`)
 
-* **`NoGluing.linearCausality_openChronology`** — with no hypothesis on `X`.
-* **`NoGluing.linearCausality_glues_iff`** — in the order topology, `linearCausality X` glues iff
+* **`linearCausality_openChronology`** — with no hypothesis on `X`.
+* **`linearCausality_glues_iff`** — in the order topology, `linearCausality X` glues iff
   every closed interval of `X` is preconnected, iff it is absolutely minimal on `X`
-  (`NoGluing.linearCausality_absolutelyMinimal_iff`). The `⇐` halves are the restatements of
+  (`linearCausality_absolutelyMinimal_iff`). The `⇐` halves are the restatements of
   `Causal.linearCausality_absolutelyMinimalOn_all` and `…_of_dense`; the `⇒` half is new.
-* **`NoGluing.connectedLinearCausality`** — the causality, kept where it glues; on `ℝ` it is the
+* **`connectedLinearCausality`** — the causality, kept where it glues; on `ℝ` it is the
   lightlike line (`connectedLinearCausality_real`).
 * **It does not glue** on `ℕ` and `ℤ` (`linearCausality_nat_not_glues`, `…_int_not_glues`), nor on
   `ℚ` (`linearCausality_rat_not_glues`, `NoGluing.ChainsRational`).
@@ -31,15 +31,13 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-308, DEC-309;
 
 ## SCOPE (disclosed)
 
-* When the field `glues` exists, `connectedLinearCausality` takes
-  `linearCausality_absolutelyMinimalOn_all hIcc` for it.
+* The field `glues` of `connectedLinearCausality` is
+  `linearCausality_absolutelyMinimalOn_all hIcc`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Relation Filter
 
@@ -175,11 +173,12 @@ theorem linearCausality_glues_iff [OrderTopology X] :
 /-- **The causality of a linearly ordered space with connected intervals**: its precausality is
 `linearCausality X`, which glues (`linearCausality_absolutelyMinimalOn_all`). -/
 def connectedLinearCausality (X : Type v) [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
-    (_hIcc : ∀ a b : X, IsPreconnected (Icc a b)) : Causality X where
+    (hIcc : ∀ a b : X, IsPreconnected (Icc a b)) : Causality X where
   toPrecausality := linearCausality X
   le_of_lt := linearCausality_openChronology.le_of_lt
   isOpen_lt_right := linearCausality_openChronology.isOpen_lt_right
   isOpen_lt_left := linearCausality_openChronology.isOpen_lt_left
+  glues := linearCausality_absolutelyMinimalOn_all hIcc
 
 @[simp] theorem connectedLinearCausality_toPrecausality [OrderTopology X]
     (hIcc : ∀ a b : X, IsPreconnected (Icc a b)) :
@@ -241,7 +240,5 @@ theorem GluingModels.linearCausality_nat_not_minimal :
 
 theorem linearCausality_nat_not_glues : ¬ (linearCausality ℕ).Glues :=
   Precausality.not_glues_of_not_absolutelyMinimal GluingModels.linearCausality_nat_not_minimal
-
-end NoGluing
 
 end Causal

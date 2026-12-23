@@ -162,6 +162,7 @@ def timelikeLine : Causality ℝ where
   le_of_lt h := ⟨h.1.le, h.2⟩
   isOpen_lt_right := isOpen_setOf_lt_and_Icc_subset_right
   isOpen_lt_left := isOpen_setOf_lt_and_Icc_subset_left
+  glues := timelikeLinePre_glues
 
 theorem timelikeLine_toPrecausality : timelikeLine.toPrecausality = timelikeLinePre := rfl
 
@@ -190,6 +191,7 @@ def lightlikeLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := lightlikeLinePre_glues
 
 theorem lightlikeLine_toPrecausality : lightlikeLine.toPrecausality = lightlikeLinePre := rfl
 
@@ -221,6 +223,7 @@ def spacelikeLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := spacelikeLinePre_glues
 
 theorem spacelikeLine_toPrecausality : spacelikeLine.toPrecausality = spacelikeLinePre := rfl
 

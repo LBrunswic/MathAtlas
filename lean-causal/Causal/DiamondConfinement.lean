@@ -596,6 +596,7 @@ def twoWayLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := twoWayLinePre_glues
 
 theorem twoWayLine_toPrecausality : twoWayLine.toPrecausality = twoWayLinePre := rfl
 

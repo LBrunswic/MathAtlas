@@ -259,6 +259,7 @@ def chronalMembrane : Causality (ℝ × ℝ) where
     obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
     filter_upwards [hyz.eventually_left] with y' hy'
     exact TransGen.head' hy' hzx
+  glues := chronalMembranePre_glues
 
 theorem chronalMembrane_toPrecausality : chronalMembrane.toPrecausality = chronalMembranePre := rfl
 

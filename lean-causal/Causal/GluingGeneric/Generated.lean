@@ -3,6 +3,12 @@ import Causal.GluingGeneric.Pullback
 /-!
 # Gluing in its hereditary form, generic constructions (3): generated causalities and gluings
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `generated_single_transparentLine`, in
+`Causal.NoGluing.TransparentLine`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 No label of `ETT.tex` is marked by this file (target `T-abs-gluing-generic`, DEC-167 step 1a).
 Cited, unmarked: `lem:precausalite_engendre_minimale` — `ETT.tex:498`,
 `theo:causalite_engendre` — `ETT.tex:514`, `defi:ppcm` — `ETT.tex:1987`.
@@ -43,7 +49,7 @@ Cited, unmarked: `lem:precausalite_engendre_minimale` — `ETT.tex:498`,
 
 | paper hypothesis | here |
 |---|---|
-| `lem:precausalite_engendre_minimale`: each `(≤^i,≪^i)` absolutely minimal | ⚠ strengthened (the hereditary reading, OQ-95): absolutely minimal on every open subset of `U i`. The paper's proof (`ETT.tex:508`) uses absolute minimality on `U_i`, quantified over the open subsets of `U_i`, which is the library's `AbsolutelyMinimalOn (U i)`; that does not give the hereditary conclusion (the single-chart transparent-point counterexample) |
+| `lem:precausalite_engendre_minimale`: each `(≤^i,≪^i)` absolutely minimal | ⚠ strengthened (the hereditary reading, DEC-308): absolutely minimal on every open subset of `U i`. The paper's proof (`ETT.tex:508`) uses absolute minimality on `U_i`, quantified over the open subsets of `U_i`, which is the library's `AbsolutelyMinimalOn (U i)`; that does not give the hereditary conclusion (the single-chart transparent-point counterexample) |
 | — the family is a cover | ✓ carried: `hU` |
 | `theo:causalite_engendre` (B), (C) Baire | ⚠ weakened: not used |
 
@@ -51,9 +57,9 @@ Cited, unmarked: `lem:precausalite_engendre_minimale` — `ETT.tex:498`,
 
 * `lem:precausalite_engendre_minimale` is not marked: its statement is certified in the M-only
   reading by the library (`Precausality.generated_absolutelyMinimal`, marked there); the
-  hereditary form proved here is its reading under OQ-95's hereditary field, where "absolutely
+  hereditary form proved here is its reading under the hereditary gluing field (DEC-308), where "absolutely
   minimal" of a causality on `U_i` means "on every open subset of `U_i`". Which reading is the
-  formalization of record is the author's (OQ-95).
+  formalization of record is the author's.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -65,23 +71,6 @@ open Set TopologicalSpace Topology Relation Function GluingGeneric
 universe u v w
 
 variable {M : Type u} [TopologicalSpace M]
-
-/-- **The hypothesis `AbsolutelyMinimalOn (U i)` of `generated_absolutelyMinimal` does not give
-the hereditary conclusion**: one chart `U = ℝ` with the transparent-point line, absolutely minimal
-on `ℝ`; the generated causality is the transparent-point line, not absolutely minimal on
-`ℝ ∖ {0}`. -/
-theorem generated_single_transparentLine :
-    (∀ i : Unit, transparentLine.AbsolutelyMinimalOn ((fun _ => ⊤ : Unit → Opens ℝ) i)) ∧
-      ¬ (Causality.generated (fun _ : Unit => (⊤ : Opens ℝ)) (fun _ => ⟨(), trivial⟩)
-        (fun _ => transparentLine)).AbsolutelyMinimalOn realMinusZero := by
-  refine ⟨fun _ => transparentLine_absolutelyMinimalOn_top, fun h => ?_⟩
-  have hB : Precausality.Compatible (fun _ : Unit => (⊤ : Opens ℝ))
-      (fun _ => transparentLine.toPrecausality) := fun _ _ _ _ _ _ => ⟨Iff.rfl, Iff.rfl⟩
-  refine transparentLine_not_absolutelyMinimalOn ((Precausality.absolutelyMinimalOn_congr ?_).1 h)
-  intro V _ x y
-  have hU : ∀ x : ℝ, ∃ i : Unit, x ∈ (fun _ : Unit => (⊤ : Opens ℝ)) i := fun _ => ⟨(), trivial⟩
-  exact ⟨Precausality.generated_le_iff (hU := hU) (i := ()) hB le_top,
-    Precausality.generated_lt_iff (hU := hU) (i := ()) hB le_top⟩
 
 /-! ### Transport along an open embedding -/
 

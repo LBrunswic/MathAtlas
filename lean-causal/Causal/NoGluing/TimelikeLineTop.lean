@@ -8,10 +8,9 @@ import Causal.NoGluing.Basic
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). Not marked: `ex:open_subset` — `ETT.tex:259`. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.timelikeLineTop`, every theorem of
+metric notion. It restates, for the precausality `timelikeLineTop`, every theorem of
 `Causal.Morphism`, `Causal.CauchyExtension`, `Causal.GXStructure`, `Causal.StrongCausalityLifts` and
-`Causal.GluingModels.NonMinimal` on the causality `Causal.timelikeLineTop`, under the same name with
-`NoGluing` after `Causal`.
+`Causal.GluingModels.NonMinimal` on the former causality `Causal.timelikeLineTop`, under the same name.
 
 > More generally, if $\phi:N\rightarrow M$ is a local homeomorphism onto a topological spacetime $M$,
 > then $N$ carries a unique causality for which $\phi$ is a local isomorphism of topological
@@ -80,8 +79,6 @@ theorem Precausality.chartIso_intervalChart {P : Precausality ℝ}
     exact lt_irrefl _ this.2
   rw [himg]
   simpa [intervalChart] using hC U hne a b
-
-namespace NoGluing
 
 /-! ### The object -/
 
@@ -310,7 +307,5 @@ theorem timelikeLineTop_separates_lift :
     real_hasBasis_connectedComponentIn_inter, timelikeLineTop_not_stronglyCausal,
     timelikeLineTop_alexandrovTopology_ne, timelikeLineTop_not_isCausal,
     timelikeLineTop_not_absolutelyMinimal⟩
-
-end NoGluing
 
 end Causal

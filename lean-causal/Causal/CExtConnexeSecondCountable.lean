@@ -108,9 +108,11 @@ the library form (the row keeps `sigma_separe`).
   rows' smooth-vacuum layer 3 is not built.
 * **What stays named**: `lem:image_diamant`, `lem:passe_pgcd` the compactness of `J⁺(Σ) ∩ J⁻(p)`
   (`hK`) and `N` causally arc-connected (`hDac`); `lem:passe_pgcd` the `sing₀` facts;
-  `lem:Sigma_separe` the splitting `ψ`; `inf_causallyConvexIn` `hDac` (needed for non-local
-  causalities, `gateLine_cauchyInclusion_not_causallyConvex`; open under DEC-167's reading); Lemma
-  3.3 the time function of `M`; the union `CausallyArcConnectedOn B`.
+  `lem:Sigma_separe` the splitting `ψ`; `inf_causallyConvexIn` `hDac` and the union
+  `CausallyArcConnectedOn B` (needed for the convexity of precausalities,
+  `gateLine_cauchyInclusion_not_causallyConvex`; dropped for causalities, which glue, in `Causal.GluedPgcd`:
+  `IsCauchyEmbedding.inf_causallyConvexIn_of_glues`, `isCauchyInclusion_iSup_of_glues`); Lemma 3.3 the
+  time function of `M`.
 * **Not here**: `lem:C_ext_connexe`'s middle step, "`φ(Σ)` is a Cauchy surface of `A ∩ B`"
   (`T-abs-c-ext-connexe-cauchy`).
 

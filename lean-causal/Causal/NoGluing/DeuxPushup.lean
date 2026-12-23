@@ -6,9 +6,9 @@ import Causal.NoGluing.Basic
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). Not marked: `rem:deux_pushup` — `ETT.tex:314`. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.deuxPushup`, every theorem of
-`Causal.DeuxPushup`, `Causal.GluingCausality` and `Causal.GluingModels.NonMinimal` on the causality
-`Causal.deuxPushup`, under the same name with `NoGluing` after `Causal`.
+metric notion. It restates, for the precausality `deuxPushup`, every theorem of
+`Causal.DeuxPushup`, `Causal.GluingCausality` and `Causal.GluingModels.NonMinimal` on the former causality
+`Causal.deuxPushup`, under the same name.
 
 > Definitions \ref{defi:causalement_plat} and \ref{defi:pushup} are the topological and the
 > relational form of one classical phenomenon, and neither implies the other. The lightlike line
@@ -37,7 +37,7 @@ metric notion. It restates, for the precausality `NoGluing.deuxPushup`, every th
   citation of the old `deux_pushup` for `push_up ⇏ causally_plain` is to be moved to
   `deux_pushup_lightlikeLine`.
 * The global relations and their lemmas (`Causal.DeuxPushup.le`, `lt`, `phi`, `psi`, `rich`, …) are
-  those of `Causal.DeuxPushup`: they name no causality, and stay there when the causality is deleted.
+  those of `Causal.DeuxPushup`: they name no causality, and stay there.
 * `deuxPushup_not_interpolates` and `deuxPushup_not_absolutelyMinimal` are proved directly; the
   originals derive them from the theorems on causalities.
 
@@ -82,8 +82,6 @@ theorem interpolates_iff_toPrecausality : C.Interpolates ↔ C.toPrecausality.In
 end Causality
 
 end Interpolates
-
-namespace NoGluing
 
 /-! ### The object -/
 
@@ -217,7 +215,5 @@ imply causal plainness (the lightlike line). -/
 theorem not_causallyPlain_of_pushUp_bare :
     ¬ ∀ C : Causality ℝ, C.PushUp → C.CausallyPlain :=
   fun h => lightlikeLine_not_causallyPlain (h _ lightlikeLine_pushUp)
-
-end NoGluing
 
 end Causal

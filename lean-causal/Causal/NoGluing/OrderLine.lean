@@ -8,10 +8,10 @@ import Causal.NoGluing.Morphisms
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). Not marked: `defi:fonction_temps` — `ETT.tex:1028`. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.orderLine` (defined in
+metric notion. It restates, for the precausality `orderLine` (defined in
 `NoGluing.Morphisms`), every theorem of `Causal.Morphism`, `Causal.CausalIsoInvariance`,
-`Causal.StrongCausalityLiftsCurves` and `Causal.GluingModels.NonMinimal` on the causality
-`Causal.orderLine`, under the same name with `NoGluing` after `Causal`. The theorems on
+`Causal.StrongCausalityLiftsCurves` and `Causal.GluingModels.NonMinimal` on the former causality
+`Causal.orderLine`, under the same name. The theorems on
 `Causality.IsTimeFunctionOrder` are in `NoGluing.Morphisms`.
 
 * **The object** — `orderLine_openChronology`, `orderLine_not_glues`: `0 ≤ 1` in every open set
@@ -45,8 +45,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology
 
@@ -194,7 +192,5 @@ theorem orderLine_strongCausalityLift_of_le_realised :
   ⟨orderLine_openChronology, orderLine_not_causallyArcConnected, orderLine_le_realised,
     fun _ hc => timelikeLine_causalCurveOn_of_orderLine hc, GluingModels.orderLine_not_minimal,
     orderLine_stronglyCausalOpen.stronglyCausal, orderLine_stronglyCausalOpen⟩
-
-end NoGluing
 
 end Causal

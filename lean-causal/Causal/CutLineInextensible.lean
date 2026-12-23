@@ -18,8 +18,7 @@ ladder's own predicates, in place of the indirect `Causal.not_isCauchySurface_of
   `(cutLine 1).LeNested timelikeLine` (the `from`, `le_nested`),
   `¬ (cutLine 1).InextensibleNestedOn timelikeLine ⊤` (the failure of `inextensible_nested` at
   `W = M`), the cut line causal, and both causalities glue — the cut line and the timelike line
-  absolutely minimal on `M` and on every open set (both forms of DEC-167's gluing, whichever OQ-95
-  rules; `timelikeLine_absolutelyMinimal`, `timelikeLine_absolutelyMinimalOn`) — so that the
+  absolutely minimal on `M` and on every open set (the second is the gluing field, DEC-308; `timelikeLine_absolutelyMinimal`, `timelikeLine_absolutelyMinimalOn`) — so that the
   witness stands in either reading of `defi:causalite`.
 * `cutLine_not_inextensibleNestedOn_top` — the failure alone: the identity over `[1, ∞)` is
   inextensible for the cut line (`cutLine_inextensible_Ici`: it starts at `1`, whose causal past is
@@ -41,7 +40,7 @@ ladder's own predicates, in place of the indirect `Causal.not_isCauchySurface_of
 | `from = "le_nested"`: `Causality.LeNested C C'`, `C` narrower | ✓ `(cutLine 1).LeNested timelikeLine` |
 | `to = "inextensible_nested"`: `Causality.InextensibleNestedOn C C' W`, `W = M` unless named | ✓ refuted at `W = ⊤` |
 | space (none: `ℝ` is Hausdorff and second countable) | ✓ `ℝ`, no instance argument |
-| gluing (DEC-167, both forms of OQ-95) | ✓ `AbsolutelyMinimal` and `∀ W, AbsolutelyMinimalOn W` |
+| gluing (DEC-167, DEC-308) | ✓ `AbsolutelyMinimal` and `∀ W, AbsolutelyMinimalOn W` |
 
 ## SCOPE (disclosed)
 
@@ -92,7 +91,7 @@ theorem cutLine_one_not_noPastEndpoint : ¬ (cutLine 1).NoPastEndpoint := fun h 
 /-- **The direct witness for `le_nested ⇏ inextensible_nested`** (`programme/ladder.toml`,
 `[[fails]] from = "le_nested"`, `to = "inextensible_nested"`): the line cut at `1` is ≤-nested in
 the timelike line and not inextensibly nested in it at `M`; it is causal, and both causalities
-glue, on `M` and on every open set (DEC-167, either form of OQ-95). -/
+glue, on `M` and on every open set (DEC-167, DEC-308). -/
 theorem cutLine_separates_inextensibleNested :
     (cutLine 1).LeNested timelikeLine ∧ ¬ (cutLine 1).InextensibleNestedOn timelikeLine ⊤ ∧
       (cutLine 1).IsCausal ∧ (cutLine 1).AbsolutelyMinimal ∧

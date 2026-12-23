@@ -5,7 +5,7 @@ import Causal.SubExtension
 
 `lem:C_ext_connexe` — `ETT.tex:1932`, not marked: it rests on a tagged `sorry`. `prop:Cauchy_pgcd`
 — `ETT.tex:1945`: its abstract form, which stood here with a `sorry`, is refuted and was retired on
-2026-11-21 (T-ett-pgcd-retire; `Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract`).
+2026-11-21 (T-ett-pgcd-retire; `Causal.CauchyPgcdAbstract`, `not_cauchyPgcdAbstract_univ`).
 
 **Split (DEC-73, 2026-11-02).** This file was `CausalScaffold.SubExtension` in full; its sorry-free
 part (`IsRigid`, `CommonSubExtension`, `CommonOverExtension`, `IsPgcdCandidate`, `pgcdOpens`,
@@ -48,9 +48,10 @@ until 2026-11-21, `cauchy_pgcd` (`sorry`, since retired as refuted). No statemen
 * `prop:Cauchy_pgcd` (abstract form retired as refuted, see the end of this file); proved, in `Causal.SubExtension`: the set
   `ℰ` (`IsPgcdCandidate`), the gluing step (`IsPgcdCandidate.eqOn`, `pgcdMap_eqOn`). Of the
   obstructions its `sorry` names, two are gaps in the paper's argument (φ injective, the Cauchy
-  inclusion into the union) and two are obstructions of the abstraction only (no gluing axiom,
-  kb/0014; no transport of global hyperbolicity along a local isomorphism without absolute
-  minimality).
+  inclusion into the union) and two were obstructions of the abstraction only (no gluing axiom at the
+  time; no transport of global hyperbolicity along a local isomorphism without absolute minimality).
+  A causality now glues (DEC-167), and on second countable spaces the abstract form is a theorem
+  (`cauchyPgcd_of_glues`, `Causal.GluedPgcd`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -115,8 +116,10 @@ theorem IsCauchyEmbedding.c_ext_connexe [T2Space N] [ConnectedSpace M]
 /-! ### `prop:Cauchy_pgcd`: retired (T-ett-pgcd-retire, 2026-11-21)
 
 The abstract `cauchy_pgcd` that stood here (`sorry`) is refuted as stated: its statement is the
-strict `Causal.CauchyPgcdAbstract` (`Causal.CBG.SubExtensionAbstract`), and `not_cauchyPgcdAbstract`
-and `cauchyPgcdAbstract_counterexample_symm` refute it with non-local witnesses on `ℝ` (kb/0022).
+strict `Causal.CauchyPgcdAbstract` (`Causal.CBG.SubExtensionAbstract`), and `not_cauchyPgcdAbstract_univ`
+(`Causal.LongRayPgcd`) refutes it, for want of second countability; with it, `cauchyPgcd_of_glues`
+(`Causal.GluedPgcd`) proves it. Its form for precausalities is refuted on `ℝ` (`not_cauchyPgcdAbstract`,
+`cauchyPgcdAbstract_counterexample_symm`, `Causal.NoGluing.Dens`).
 A `sorry` on a refuted statement is a hazard for any importer, so it is retired. The paper's
 `prop:Cauchy_pgcd` is proved over the CBG geometry (`Causal.CBG.ett_cauchy_pgcd`, DEC-60). -/
 

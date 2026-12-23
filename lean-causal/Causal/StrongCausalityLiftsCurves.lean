@@ -6,6 +6,14 @@ import Causal.GluingModels.NonMinimal
 /-!
 # The lifting of strong causality with `≤` realised by causal curves, and the glued refutation
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `orderLine_causalCurveOn_of_timelikeLine`,
+`timelikeLine_causalCurveOn_of_orderLine`, `orderLine_le_realised`,
+`orderLine_not_causallyArcConnected`, `orderLine_strongCausalityLift_of_le_realised`, in
+`Causal.NoGluing.OrderLine`. Where the text below calls one of them a causality, read a precausality
+with an open chronology.
+
 No label of `ETT.tex` is certified here, and none is marked. ETT programme, layer 1, target
 `T-abs-lift-curves-forms` (`programme/roadmap.toml:2018`), proposed by the auditor of
 `T-abs-strong-causality-lifts` (`campaign/T-abs-strong-causality-lifts/AUDIT-1.json`, findings
@@ -34,7 +42,7 @@ and `le_top_map_of_curves` (`Causal.StrongCausalityLifts`) take it.
   `not_stronglyCausal_lift_of_curves` (the printed form refuted) does not read as their negation.
 * **Strictly weaker than arc-connectedness**: `orderLine_strongCausalityLift_of_le_realised`.
   `orderLine` is not causally arc-connected, meets `harc` and the other hypotheses, and the harc
-  forms give its strong causality. It is not absolutely minimal: no-gluing reading only. For a
+  forms give its strong causality. It does not glue: it is a precausality. For a
   causality that glues: `puncturedChronology_strongCausalityLift_of_le_realised`
   (`Causal.PuncturedChronologyClaims`).
 * **The glued refutation** `not_stronglyCausal_lift_of_curves_glued`, one statement: inside the
@@ -190,85 +198,6 @@ example : type_of% @Causality.stronglyCausal_lift_self := by
   intro M X _ _ CM CX N _ C p D hC hp hD hM hX hB
   exact Causality.stronglyCausal_lift_self_of_le_realised
     (Causality.CausallyArcConnected.exists_causalCurveOn_top hC) hp hD hM hX hB
-
-/-! ### The harc forms reach beyond causal arc-connectedness: `orderLine` -/
-
-/-- A causal curve of the timelike line is one of `orderLine`: `≤_U` of the timelike line lies
-in `orderLine`'s. -/
-theorem orderLine_causalCurveOn_of_timelikeLine {W : Opens ℝ} {c : ℝ → ℝ} {a b : ℝ}
-    (hc : timelikeLine.CausalCurveOn W c a b) : orderLine.CausalCurveOn W c a b where
-  mem := hc.mem
-  rel t ht N hN htN := by
-    obtain ⟨l, u, hl, hu, h⟩ := hc.rel t ht N hN htN
-    refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 => ?_⟩
-    obtain ⟨hle, hsub⟩ := timelikeLine_le.1 (h s hs s' hs' h1 h2 h3)
-    exact ⟨hle, hsub (left_mem_Icc.2 hle), hsub (right_mem_Icc.2 hle)⟩
-
-/-- A causal curve of `orderLine` at `⊤` is one of the timelike line: near `c t` it is
-non-decreasing inside an open interval around `c t`, which is convex. -/
-theorem timelikeLine_causalCurveOn_of_orderLine {c : ℝ → ℝ} {a b : ℝ}
-    (hc : orderLine.CausalCurveOn ⊤ c a b) : timelikeLine.CausalCurveOn ⊤ c a b where
-  mem _ _ := trivial
-  rel t ht N _ htN := by
-    obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 (N.isOpen.mem_nhds htN)
-    obtain ⟨l', u', hl', hu', h⟩ := hc.rel t ht ⟨Ioo l u, isOpen_Ioo⟩ le_top ⟨hl, hu⟩
-    refine ⟨l', u', hl', hu', fun s hs s' hs' h1 h2 h3 => ?_⟩
-    obtain ⟨hle, hs1, hs2⟩ := h s hs s' hs' h1 h2 h3
-    have hs1' : c s ∈ Ioo l u := hs1
-    have hs2' : c s' ∈ Ioo l u := hs2
-    exact timelikeLine_le.2 ⟨hle, fun z hz => hsub ⟨hs1'.1.trans_le hz.1, hz.2.trans_lt hs2'.2⟩⟩
-
-/-- **`≤` of `orderLine` at `⊤` is realised by causal curves**: `a ≤ z` is joined by the
-segment `t ↦ a + t (z - a)`. -/
-theorem orderLine_le_realised :
-    ∀ a z : ℝ, orderLine.le ⊤ a z →
-      ∃ c : ℝ → ℝ, orderLine.CausalCurveOn ⊤ c 0 1 ∧ c 0 = a ∧ c 1 = z := by
-  intro a z haz
-  have hza : 0 ≤ z - a := sub_nonneg.2 haz.1
-  refine ⟨fun t => a + t * (z - a), orderLine_causalCurveOn_of_timelikeLine
-    (timelikeLine_causalCurveOn_of_monotone (fun s t hst => ?_) (by fun_prop) 0 1),
-    by simp, by ring⟩
-  exact add_le_add_right (mul_le_mul_of_nonneg_right hst hza) a
-
-/-- **`orderLine` is not causally arc-connected**: `0 ≤ 2` in `ℝ ∖ {1}`, and no curve of
-`ℝ ∖ {1}` joins them. -/
-theorem orderLine_not_causallyArcConnected : ¬ orderLine.CausallyArcConnected := by
-  intro h
-  let U : Opens ℝ := ⟨{1}ᶜ, isOpen_compl_singleton⟩
-  have h02 : orderLine.le U 0 2 :=
-    ⟨by norm_num, show (0 : ℝ) ∈ ({1}ᶜ : Set ℝ) by norm_num,
-      show (2 : ℝ) ∈ ({1}ᶜ : Set ℝ) by norm_num⟩
-  obtain ⟨c, hc, h0, h1⟩ := (h U le_top 0 2).1.1 h02
-  have hcont : ContinuousOn c (Icc 0 1) := CurveOn.continuousOn orderLine.isRelFamily_le hc
-  obtain ⟨t, ht, hct⟩ := intermediate_value_Icc zero_le_one hcont
-    (show (1 : ℝ) ∈ Icc (c 0) (c 1) by rw [h0, h1]; norm_num)
-  have hmem : c t ∈ ({1}ᶜ : Set ℝ) := hc.mem t ht
-  exact hmem hct
-
-/-- **The harc forms apply where the causally arc-connected forms do not.** `orderLine` (the
-order of `ℝ` restricted to each open set) is not causally arc-connected, but its `≤` at `⊤` is
-realised by causal curves. `id` into the timelike line sends its causal curves to causal curves,
-and the basis holds with the components in `ℝ`. So `stronglyCausal_lift_self_of_le_realised` and
-`stronglyCausalOpen_lift_of_le_realised` give its strong causality in both forms. It is not
-absolutely minimal (`GluingModels.orderLine_not_minimal`): a witness of the no-gluing reading only. The one that glues is
-`puncturedChronology_strongCausalityLift_of_le_realised` (`Causal.PuncturedChronologyClaims`). -/
-theorem orderLine_strongCausalityLift_of_le_realised :
-    ¬ orderLine.CausallyArcConnected ∧
-      (∀ a z : ℝ, orderLine.le ⊤ a z →
-        ∃ c : ℝ → ℝ, orderLine.CausalCurveOn ⊤ c 0 1 ∧ c 0 = a ∧ c 1 = z) ∧
-      (∀ c : ℝ → ℝ, orderLine.CausalCurveOn ⊤ c 0 1 →
-        timelikeLine.CausalCurveOn ⊤ (id ∘ c) 0 1) ∧
-      ¬ orderLine.AbsolutelyMinimal ∧ orderLine.StronglyCausal ∧ orderLine.StronglyCausalOpen := by
-  obtain ⟨-, -, -, hsc, hsco, -⟩ := timelikeLine_strongCausalityLift
-  have hp : ∀ c : ℝ → ℝ, orderLine.CausalCurveOn ⊤ c 0 1 →
-      timelikeLine.CausalCurveOn ⊤ (id ∘ c) 0 1 := fun _ hc =>
-    timelikeLine_causalCurveOn_of_orderLine hc
-  exact ⟨orderLine_not_causallyArcConnected, orderLine_le_realised, hp,
-    GluingModels.orderLine_not_minimal,
-    Causality.stronglyCausal_lift_self_of_le_realised orderLine_le_realised hp hp hsc hsc
-      real_hasBasis_connectedComponentIn_inter,
-    Causality.stronglyCausalOpen_lift_of_le_realised _ le_rfl orderLine_le_realised hp hp hsco
-      hsco real_hasBasis_connectedComponentIn_inter⟩
 
 /-! ### The symmetric rational line: not causal, not tarentin, `≤` not realised by curves -/
 

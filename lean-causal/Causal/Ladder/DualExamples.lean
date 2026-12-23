@@ -119,8 +119,8 @@ example [T2Space M] [SecondCountableTopology M] (hG : C.dual.GloballyHyperbolic)
 /-! ## The shapes of the time-reversed witnesses (kb/0091) -/
 
 -- the half-lit line's facts give its time reversal's
-example (hM : C.AbsolutelyMinimal) (hK : C.CausallyArcConnected) (hG : C.GloballyHyperbolic)
-    (hP : C.PushUp) (hS : C.StronglyCausalOpen) (hT : C.HasTimeFunction)
+example (hK : C.CausallyArcConnected) (hG : C.GloballyHyperbolic) (hP : C.PushUp)
+    (hS : C.StronglyCausalOpen) (hT : C.HasTimeFunction)
     (_hF : C.CausallyOpenFuture) :
     C.dual.AbsolutelyMinimal ∧ C.dual.CausallyArcConnected ∧ C.dual.GloballyHyperbolic ∧
       C.dual.PushUp ∧ C.dual.LocallyPushUp ∧ C.dual.StronglyCausalOpen ∧
@@ -138,7 +138,7 @@ example (h : C.GloballyHyperbolic) (f : C.dual.IsCausal → False) : False := f 
 -- negations read backwards (kb/0080): one failure of the time reversal gives the others
 example (hn : ¬ C.dual.CausallyOpenFuture) : ¬ C.CausallyOpen ∧ ¬ C.dual.CausallyOpen :=
   ⟨fun _ => hn (by causal_ladder), fun _ => hn (by causal_ladder)⟩
-example (hM : C.AbsolutelyMinimal) (hn : ¬ C.dual.CausallyOpenFuture) :
+example (hn : ¬ C.dual.CausallyOpenFuture) :
     ¬ C.dual.LocallyCausallyOpenFuture ∧ ¬ C.LocallyCausallyOpen ∧ ¬ C.dual.LocallyCausallyOpen :=
   ⟨fun _ => hn (by causal_ladder), fun _ => hn (by causal_ladder), fun _ => hn (by causal_ladder)⟩
 

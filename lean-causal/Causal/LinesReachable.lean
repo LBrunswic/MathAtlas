@@ -5,6 +5,18 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # `K^±` on lines and on the punctured null plane: the hypotheses that cannot be dropped
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `Precausality.ofRelation` (once `Causality.ofRelation`), in
+`Causal.NoGluing.Basic`; `pointedLine`, `pointedLine_Kplus_zero`, `bubble_need_not_meet_Kplus`, in
+`Causal.NoGluing.PointedLine`; `puncturedPlane`, `PuncturedPlane.le_top_iff`,
+`PuncturedPlane.lt_top_iff`, `PuncturedPlane.isOpen_lt`, `PuncturedPlane.mem_Zminus`,
+`PuncturedPlane.mem_Zplus`, `PuncturedPlane.pushUp`, `PuncturedPlane.isCausal`,
+`PuncturedPlane.hypothesis_b_minus`, `PuncturedPlane.hypothesis_b_plus`,
+`PuncturedPlane.not_le_xm_xp`, `PuncturedPlane.Kminus_xm_subset`, `PuncturedPlane.Kplus_xp_subset`,
+`hypothesis_a_needed`, in `Causal.NoGluing.PuncturedPlane`. Where the text below calls one of them a
+causality, read a precausality with an open chronology.
+
 `rem:K_neq_I` — `ETT.tex:871`. `rem:K_plongement_hypotheses` — `ETT.tex:951`.
 
 > Causal plainness cannot be dropped from Proposition \ref{prop:tarentin_fort_K}. If $B$ is a
@@ -53,7 +65,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
   punctured null plane (`ℝ² ∖ {0}` with the product order, the null rays through the puncture
   blocked) `M` is causal, (b) holds at every point for both signs, `J^-((1,0))` is not closed,
   and `K^-((-1,0)) ⊂ K^-((1,0))`, `K^+((1,0)) ⊂ K^+((-1,0))` while `(-1,0) ≰ (1,0)`
-  (`hypothesis_a_needed`). (b) is needed: on the spacelike line `M` is causal, (a) holds,
+  (`hypothesis_a_needed`, on a precausality; for a causality, `puncturedPlaneCurve_hypothesis_a_needed`,
+  `Causal.PuncturedPlaneCurve`). (b) is needed: on the spacelike line `M` is causal, (a) holds,
   `K^± ≡ ∅`, and the conclusion and injectivity fail (`hypothesis_b_needed`). Side assertions:
   "one only gets `x ∈ cl J^-(y)`" (`mem_closure_Jminus_of_Kminus_subset`); GH supplies (a)
   (`GloballyHyperbolic.hypothesis_a`, `K_order_embedding_of_globallyHyperbolic`); at a point of
@@ -66,11 +79,12 @@ import Mathlib.Analysis.SpecificLimits.Basic
   `ETT.tex:953` the sentence reasons through `prop:tarentin_fort_K`, so its "push-up" is causal
   plainness, which the spacelike line lacks: the sentence is not contradicted. `prop:K_densite_sing` belongs to the
   singular model spaces and is not stated. Not marked.
-* **The punctured null plane is a causality in the library's sense whose relation on an open
-  `U` is the restriction to `U` of the global one** (`Causality.ofRelation`), not the causality
+* **The punctured null plane is a precausality whose relation on an open `U` is the restriction
+  to `U` of the global one** (`Precausality.ofRelation`), not the causality
   of Minkowski space minus a point seen as a Lorentzian manifold. Everything in
   `prop:K_plongement_ordre` reads the relations of `M` only, so the counterexample is one; the
-  two causalities agree on `U = M`.
+  two agree on `U = M`. It does not glue. The causality of the monotone curves of the plane,
+  `puncturedPlaneCurve` (`Causal.PuncturedPlaneCurve`), glues and has the same relations in `M`.
 * `halfChronoLine` is built on `halfChronoLinePre`, which glues (`halfChronoLinePre_glues`;
   `docs/GLUING-DESIGN.md`, § 4, step 1).
 
@@ -175,47 +189,6 @@ theorem Jplus_subset_closure_Iplus_of_pushUp (hU : C.PushUp)
 
 end Causality
 
-/-! ### A causality from one global relation -/
-
-section OfRelation
-
-variable {M : Type u} [TopologicalSpace M]
-
-/-- The causality whose relations on an open `U` are the restrictions to `U` of a global
-preorder `R` and of a global transitive relation `S ⊂ R` with open sections. -/
-def Causality.ofRelation (R S : M → M → Prop) (hrefl : ∀ x, R x x)
-    (htrans : ∀ x y z, R x y → R y z → R x z) (hStrans : ∀ x y z, S x y → S y z → S x z)
-    (hSR : ∀ x y, S x y → R x y) (hright : ∀ x, IsOpen {y | S x y})
-    (hleft : ∀ y, IsOpen {x | S x y}) : Causality M where
-  le U x y := x ∈ U ∧ y ∈ U ∧ R x y
-  lt U x y := x ∈ U ∧ y ∈ U ∧ S x y
-  le_mem_left h := h.1
-  le_mem_right h := h.2.1
-  lt_mem_left h := h.1
-  lt_mem_right h := h.2.1
-  le_refl hx := ⟨hx, hx, hrefl _⟩
-  le_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, htrans _ _ _ h₁.2.2 h₂.2.2⟩
-  lt_trans h₁ h₂ := ⟨h₁.1, h₂.2.1, hStrans _ _ _ h₁.2.2 h₂.2.2⟩
-  le_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
-  lt_mono h _ _ h' := ⟨h h'.1, h h'.2.1, h'.2.2⟩
-  le_of_lt h := ⟨h.1, h.2.1, hSR _ _ h.2.2⟩
-  isOpen_lt_right U x := by
-    by_cases hx : x ∈ U
-    · have : {y | x ∈ U ∧ y ∈ U ∧ S x y} = (U : Set M) ∩ {y | S x y} := by
-        ext y; simp [hx]
-      rw [this]; exact U.isOpen.inter (hright x)
-    · have : {y | x ∈ U ∧ y ∈ U ∧ S x y} = ∅ := by ext y; simp [hx]
-      rw [this]; exact isOpen_empty
-  isOpen_lt_left U y := by
-    by_cases hy : y ∈ U
-    · have : {x | x ∈ U ∧ y ∈ U ∧ S x y} = (U : Set M) ∩ {x | S x y} := by
-        ext x; simp [hy]
-      rw [this]; exact U.isOpen.inter (hleft y)
-    · have : {x | x ∈ U ∧ y ∈ U ∧ S x y} = ∅ := by ext x; simp [hy]
-      rw [this]; exact isOpen_empty
-
-end OfRelation
-
 /-! ### `rem:K_neq_I`: the half-chronological line -/
 
 /-- The chronological future of the half-chronological line is open. -/
@@ -274,6 +247,7 @@ def halfChronoLine : Causality ℝ where
   le_of_lt h := ⟨h.2.1.le, h.2.2⟩
   isOpen_lt_right := isOpen_halfChrono_right
   isOpen_lt_left := isOpen_halfChrono_left
+  glues := halfChronoLinePre_glues
 
 theorem halfChronoLine_toPrecausality : halfChronoLine.toPrecausality = halfChronoLinePre := rfl
 
@@ -369,69 +343,6 @@ theorem causallyPlain_cannot_be_dropped_plus :
     Causality.dual_isCausal.2 h3, h4, fun h => h5 (Causality.dual_causallyPlain.1 h), h6⟩
 
 end HalfChrono
-
-/-! ### `rem:K_neq_I`: a bubble need not meet `K^+` -/
-
-/-- The **pointed line**: only `0` has a future, `0 ≤_U y` for `y ≥ 0` with `[0,y] ⊂ U`; no
-chronology. -/
-def pointedLine : Causality ℝ where
-  le U x y := (x = y ∧ x ∈ U) ∨ (x = 0 ∧ 0 < y ∧ Icc 0 y ⊆ (U : Set ℝ))
-  lt _ _ _ := False
-  le_mem_left h := h.elim (fun h => h.2) fun h => by
-    rw [h.1]; exact h.2.2 (left_mem_Icc.2 h.2.1.le)
-  le_mem_right h := h.elim (fun h => h.1 ▸ h.2) fun h => h.2.2 (right_mem_Icc.2 h.2.1.le)
-  lt_mem_left h := h.elim
-  lt_mem_right h := h.elim
-  le_refl hx := Or.inl ⟨rfl, hx⟩
-  le_trans h₁ h₂ := by
-    rcases h₁ with ⟨rfl, -⟩ | h₁
-    · exact h₂
-    · rcases h₂ with ⟨rfl, -⟩ | ⟨rfl, h, -⟩
-      · exact Or.inr h₁
-      · exact absurd h₁.2.1 (lt_irrefl 0)
-  lt_trans h _ := h
-  le_mono h _ _ h' := h'.elim (fun h' => Or.inl ⟨h'.1, h h'.2⟩)
-    fun h' => Or.inr ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
-  lt_mono _ _ _ h' := h'
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
-
-theorem pointedLine_Kplus_zero : pointedLine.Kplus ⊤ {0} = ∅ := by
-  refine eq_empty_of_forall_notMem fun y hy => ?_
-  set u : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1) with hu
-  have hut : Tendsto u atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  obtain ⟨N, hN⟩ := Causality.mem_Kplus_singleton.1 hy u hut
-  have hmem := interiorWithin_subset hN
-  simp only [mem_inter_iff, mem_iInter] at hmem
-  have hpos : ∀ n, u n ≠ 0 := fun n => by simp only [hu]; positivity
-  have key : ∀ n ≥ N, u n = y := fun n hn => by
-    have := hmem.2 n hn
-    simp only [Precausality.mem_Jplus_singleton] at this
-    rcases this with ⟨h, -⟩ | ⟨h, -⟩
-    · exact h
-    · exact absurd h (hpos n)
-  have h1 := key N le_rfl
-  have h2 := key (N + 1) (Nat.le_succ N)
-  have : u N = u (N + 1) := h1.trans h2.symm
-  simp only [hu, Nat.cast_add, Nat.cast_one] at this
-  have hN0 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
-  rw [div_eq_div_iff hN0.ne' (by positivity)] at this
-  linarith
-
-/-- `rem:K_neq_I`: the remark's mechanism fails in general. On the pointed line `]0,+∞[` is a
-causal bubble of `J^+(0)` — non-empty, open, contained in `J^+(0)`, disjoint from `I^+(0)` —
-and it does not meet `K^+(0)`. The pointed line is not tarentin and `0 ∉ Z^+`, so this says
-nothing under the hypotheses of `prop:tarentin_fort_K`, where the mechanism is open. -/
-theorem bubble_need_not_meet_Kplus :
-    let B : Set ℝ := Ioi 0
-    B.Nonempty ∧ IsOpen B ∧ B ⊆ pointedLine.Jplus ⊤ {0} ∧ B ∩ pointedLine.Iplus ⊤ {0} = ∅ ∧
-      B ∩ pointedLine.Kplus ⊤ {0} = ∅ := by
-  refine ⟨nonempty_Ioi, isOpen_Ioi, fun y hy => ?_, ?_, ?_⟩
-  · simp only [Precausality.mem_Jplus_singleton]
-    exact Or.inr ⟨rfl, hy, fun _ _ => trivial⟩
-  · ext z; simp [pointedLine, Precausality.mem_Iplus]
-  · rw [pointedLine_Kplus_zero, inter_empty]
 
 /-! ### `rem:K_plongement_hypotheses`: (b) cannot be dispensed with — the spacelike line -/
 
@@ -590,23 +501,9 @@ theorem isOpen_S_left (q : PuncturedPlane) : IsOpen {p | S p q} :=
 
 end PuncturedPlane
 
-open PuncturedPlane in
-/-- The **punctured null plane** as a causality. -/
-def puncturedPlane : Causality PuncturedPlane :=
-  Causality.ofRelation R S R_refl R_trans S_trans S_R isOpen_S_right isOpen_S_left
-
 namespace PuncturedPlane
 
 variable {p q : PuncturedPlane}
-
-@[simp] theorem le_top_iff : puncturedPlane.le ⊤ p q ↔ R p q := by
-  simp [puncturedPlane, Causality.ofRelation]
-
-@[simp] theorem lt_top_iff : puncturedPlane.lt ⊤ p q ↔ S p q := by
-  simp [puncturedPlane, Causality.ofRelation]
-
-theorem isOpen_lt : IsOpen {z : PuncturedPlane × PuncturedPlane | puncturedPlane.lt ⊤ z.1 z.2} := by
-  simpa using isOpen_S
 
 /-- A neighbourhood of `z` contains a point `z + s(δ, δ)`, `δ > 0`, for `s = ±1`. -/
 theorem exists_shift (z : PuncturedPlane) {N : Set PuncturedPlane} (hN : N ∈ 𝓝 z) {s : ℝ}
@@ -636,56 +533,11 @@ theorem exists_shift (z : PuncturedPlane) {N : Set PuncturedPlane} (hN : N ∈ �
     exact ⟨⟨_, h'⟩, htN (hin _ (by positivity) (by linarith)), d / 4, by positivity, rfl, rfl⟩
   · exact ⟨⟨_, h⟩, htN (hin _ (by positivity) (by linarith)), d / 2, by positivity, rfl, rfl⟩
 
-/-- Every point of the punctured null plane is strongly tarentin in the past. -/
-theorem mem_Zminus (z : PuncturedPlane) : z ∈ puncturedPlane.Zminus := by
-  intro N hN
-  obtain ⟨v, hvN, δ, hδ, h1, h2⟩ := exists_shift z hN (Or.inr rfl)
-  refine ⟨v, ?_, hvN⟩
-  rw [Precausality.mem_Iminus_singleton, lt_top_iff]
-  exact ⟨by rw [h1]; linarith, by rw [h2]; linarith⟩
-
-/-- Every point of the punctured null plane is strongly tarentin in the future. -/
-theorem mem_Zplus (z : PuncturedPlane) : z ∈ puncturedPlane.Zplus := by
-  intro N hN
-  obtain ⟨v, hvN, δ, hδ, h1, h2⟩ := exists_shift z hN (Or.inl rfl)
-  refine ⟨v, ?_, hvN⟩
-  rw [Precausality.mem_Iplus_singleton, lt_top_iff]
-  exact ⟨by rw [h1]; linarith, by rw [h2]; linarith⟩
-
-theorem pushUp : puncturedPlane.PushUp := by
-  rw [Causality.pushUp_iff]
-  intro U a b c
-  refine ⟨fun h₁ h₂ => ⟨h₁.1, h₂.2.1, ?_⟩, fun h₁ h₂ => ⟨h₁.1, h₂.2.1, ?_⟩⟩
-  · exact ⟨h₁.2.2.1.trans_le h₂.2.2.1, h₁.2.2.2.trans_le h₂.2.2.2.1⟩
-  · exact ⟨h₁.2.2.1.trans_lt h₂.2.2.1, h₁.2.2.2.1.trans_lt h₂.2.2.2⟩
-
-theorem isCausal : puncturedPlane.IsCausal := by
-  intro p q hpq hqp
-  rw [le_top_iff] at hpq hqp
-  exact Subtype.ext (Prod.ext (le_antisymm hpq.1 hqp.1) (le_antisymm hpq.2.1 hqp.2.1))
-
-/-- Hypothesis (b) of `prop:K_plongement_ordre` holds at every point, for the past. -/
-theorem hypothesis_b_minus (x : PuncturedPlane) :
-    puncturedPlane.Jminus ⊤ {x} ⊆ closure (puncturedPlane.Kminus ⊤ {x}) :=
-  (Causality.Jminus_subset_closure_Iminus_of_pushUp pushUp fun z _ => mem_Zminus z).trans
-    (closure_mono (Causality.Iminus_subset_Kminus isOpen_lt))
-
-/-- Hypothesis (b) of `prop:K_plongement_ordre` holds at every point, for the future. -/
-theorem hypothesis_b_plus (x : PuncturedPlane) :
-    puncturedPlane.Jplus ⊤ {x} ⊆ closure (puncturedPlane.Kplus ⊤ {x}) :=
-  (Causality.Jplus_subset_closure_Iplus_of_pushUp pushUp fun z _ => mem_Zplus z).trans
-    (closure_mono (Causality.Iplus_subset_Kplus isOpen_lt))
-
 /-- The point `(-1, 0)`. -/
 def xm : PuncturedPlane := ⟨(-1, 0), by simp⟩
 
 /-- The point `(1, 0)`. -/
 def xp : PuncturedPlane := ⟨(1, 0), by simp⟩
-
-theorem not_le_xm_xp : ¬ puncturedPlane.le ⊤ xm xp := by
-  rw [le_top_iff]
-  rintro ⟨-, -, h, -⟩
-  exact h ⟨rfl, rfl, by norm_num [xm], by norm_num [xp]⟩
 
 theorem tendsto_shift (a b : ℝ) (σ : ℝ)
     (hne : ∀ n : ℕ, (a + σ * (1 / ((n : ℝ) + 1)), b + σ * (1 / ((n : ℝ) + 1))) ≠ 0)
@@ -699,81 +551,6 @@ theorem tendsto_shift (a b : ℝ) (σ : ℝ)
   rw [add_zero] at h1 h2
   exact h1.prodMk_nhds h2
 
-theorem Kminus_xm_subset : puncturedPlane.Kminus ⊤ {xm} ⊆ puncturedPlane.Kminus ⊤ {xp} := by
-  intro z hz
-  have hne : ∀ n : ℕ, ((-1 : ℝ) + (-1) * (1 / ((n : ℝ) + 1)), (0 : ℝ) + (-1) * (1 / ((n : ℝ) + 1)))
-      ≠ 0 := fun n h => by
-    have := congrArg Prod.snd h
-    simp only [Prod.snd_zero, zero_add, neg_mul, one_mul, neg_eq_zero] at this
-    have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-    linarith
-  obtain ⟨N, hN⟩ := Causality.mem_Kminus_singleton.1 hz _
-    (tendsto_shift (-1) 0 (-1) hne xm.2)
-  have hmem := interiorWithin_subset hN
-  simp only [mem_inter_iff, mem_iInter] at hmem
-  have hzq := hmem.2 N le_rfl
-  rw [Precausality.mem_Jminus_singleton, le_top_iff] at hzq
-  have hε : (0 : ℝ) < 1 / ((N : ℝ) + 1) := by positivity
-  obtain ⟨h1, h2, -, -⟩ := hzq
-  refine Causality.Iminus_subset_Kminus isOpen_lt ?_
-  rw [Precausality.mem_Iminus_singleton, lt_top_iff]
-  refine ⟨?_, ?_⟩
-  · show z.1.1 < 1
-    have : z.1.1 ≤ -1 + -1 * (1 / ((N : ℝ) + 1)) := h1
-    linarith
-  · show z.1.2 < 0
-    have : z.1.2 ≤ 0 + -1 * (1 / ((N : ℝ) + 1)) := h2
-    linarith
-
-theorem Kplus_xp_subset : puncturedPlane.Kplus ⊤ {xp} ⊆ puncturedPlane.Kplus ⊤ {xm} := by
-  intro z hz
-  have hne : ∀ n : ℕ, ((1 : ℝ) + 1 * (1 / ((n : ℝ) + 1)), (0 : ℝ) + 1 * (1 / ((n : ℝ) + 1)))
-      ≠ 0 := fun n h => by
-    have := congrArg Prod.snd h
-    simp only [Prod.snd_zero, zero_add, one_mul] at this
-    have : (0 : ℝ) < 1 / ((n : ℝ) + 1) := by positivity
-    linarith
-  obtain ⟨N, hN⟩ := Causality.mem_Kplus_singleton.1 hz _
-    (tendsto_shift 1 0 1 hne xp.2)
-  have hmem := interiorWithin_subset hN
-  simp only [mem_inter_iff, mem_iInter] at hmem
-  have hzq := hmem.2 N le_rfl
-  rw [Precausality.mem_Jplus_singleton, le_top_iff] at hzq
-  have hε : (0 : ℝ) < 1 / ((N : ℝ) + 1) := by positivity
-  obtain ⟨h1, h2, -, -⟩ := hzq
-  refine Causality.Iplus_subset_Kplus isOpen_lt ?_
-  rw [Precausality.mem_Iplus_singleton, lt_top_iff]
-  refine ⟨?_, ?_⟩
-  · show (-1 : ℝ) < z.1.1
-    have : 1 + 1 * (1 / ((N : ℝ) + 1)) ≤ z.1.1 := h1
-    linarith
-  · show (0 : ℝ) < z.1.2
-    have : 0 + 1 * (1 / ((N : ℝ) + 1)) ≤ z.1.2 := h2
-    linarith
-
 end PuncturedPlane
-
-open PuncturedPlane in
-/-- **`rem:K_plongement_hypotheses`, (a) is needed.** The punctured null plane is causal,
-hypothesis (b) of `prop:K_plongement_ordre` holds at every point for both signs, the causal past
-of `(1,0)` is not closed (it misses `(-1,0)`, which is in its closure), and both implications of
-`prop:K_plongement_ordre` fail at the pair `(-1,0)`, `(1,0)`. -/
-theorem hypothesis_a_needed :
-    puncturedPlane.IsCausal ∧
-      (∀ x, puncturedPlane.Jplus ⊤ {x} ⊆ closure (puncturedPlane.Kplus ⊤ {x})) ∧
-      (∀ x, puncturedPlane.Jminus ⊤ {x} ⊆ closure (puncturedPlane.Kminus ⊤ {x})) ∧
-      xm ∈ closure (puncturedPlane.Jminus ⊤ {xp}) ∧ xm ∉ puncturedPlane.Jminus ⊤ {xp} ∧
-      ¬ IsClosed (puncturedPlane.Jminus ⊤ {xp}) ∧
-      puncturedPlane.Kminus ⊤ {xm} ⊆ puncturedPlane.Kminus ⊤ {xp} ∧
-      puncturedPlane.Kplus ⊤ {xp} ⊆ puncturedPlane.Kplus ⊤ {xm} ∧
-      ¬ puncturedPlane.le ⊤ xm xp := by
-  have hcl : xm ∈ closure (puncturedPlane.Jminus ⊤ {xp}) :=
-    Causality.mem_closure_Jminus_of_Kminus_subset (hypothesis_b_minus xm) Kminus_xm_subset
-  have hnot : xm ∉ puncturedPlane.Jminus ⊤ {xp} := by
-    rw [Precausality.mem_Jminus_singleton]; exact not_le_xm_xp
-  refine ⟨isCausal, hypothesis_b_plus, hypothesis_b_minus, hcl, hnot, fun h => ?_,
-    Kminus_xm_subset, Kplus_xp_subset, not_le_xm_xp⟩
-  rw [h.closure_eq] at hcl
-  exact hnot hcl
 
 end Causal

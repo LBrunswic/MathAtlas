@@ -6,6 +6,14 @@ import Causal.LineDevelopment
 /-!
 # Sbierski 1507.00601 §2's causal lemmas in ETT: pasts along a curve, leaving, separation
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `allRelated_chronallySeparated_not_iff`,
+`forkPoint_leaving_futureExtensible`, `forkPoint_not_t2Space`, in
+`Causal.NoGluing.ChainsAllRelated`. The first is about a precausality with an open
+chronology; the fork point's is about the causality `LineDevelopment.allRelatedCausality`, which
+glues, and is unchanged.
+
 Programme target `T-abs-schw-causal-lemmas` (`programme/roadmap.toml`; layer 1, stream abstract,
 ETT-layer imports only, no model, no metric). Source: J. Sbierski, *The C⁰-inextendibility of the
 Schwarzschild spacetime and the spacelike diameter in Lorentzian geometry*, arXiv 1507.00601 v2,
@@ -514,31 +522,6 @@ theorem timelikeLine_not_chronallySeparated_empty :
     (by simp) (by norm_num)
   exact hs
 
-/-- **The `⇒` of the reformulation needs arc-connectedness**: for `allRelated ℝ` (every two points
-of an open set related), `{-1}` and `{1}` are timelike separated by the closed `{0}` (every chronal
-curve is continuous), yet `1 ∈ I⁺(-1, ℝ ∖ {0})`. -/
-theorem allRelated_chronallySeparated_not_iff :
-    (LineDevelopment.allRelated ℝ).ChronallySeparated {0} {-1} {1} ∧
-      ¬ ((LineDevelopment.allRelated ℝ).Iplus ⟨{0}ᶜ, isClosed_singleton.isOpen_compl⟩ {-1} ∩ {1}
-        = ∅) := by
-  constructor
-  · intro σ hσ h0 h1
-    have hcont : ContinuousOn σ (Icc 0 1) := by
-      rcases hσ with hσ | hσ
-      · exact CurveOn.continuousOn (LineDevelopment.allRelated ℝ).isRelFamily_lt hσ
-      · exact CurveOn.continuousOn (LineDevelopment.allRelated ℝ).dual.isRelFamily_lt hσ
-    rw [mem_singleton_iff] at h0 h1
-    have hmem : (0 : ℝ) ∈ Icc (σ 0) (σ 1) := by rw [h0, h1]; norm_num
-    obtain ⟨s, hs, hs0⟩ := intermediate_value_Icc zero_le_one hcont hmem
-    exact ⟨s, hs, hs0⟩
-  · intro h
-    have hm : (1 : ℝ) ∈ (LineDevelopment.allRelated ℝ).Iplus
-        ⟨{0}ᶜ, isClosed_singleton.isOpen_compl⟩ {-1} ∩ {1} :=
-      ⟨⟨-1, rfl, show (-1 : ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num,
-        show (1 : ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num⟩, rfl⟩
-    rw [h] at hm
-    exact hm
-
 /-- On the reversed timelike line, `t ↦ 1 - t` is a future chronal curve over `[0, 1]`. -/
 theorem timelikeLine_dual_chronalCurveOn :
     timelikeLine.dual.ChronalCurveOn ⊤ (fun t => 1 - t) 0 1 := by
@@ -624,39 +607,5 @@ theorem continuous_toP : Continuous toP := by
     rw [this]; exact isOpen_Iio
 
 end ForkPoint
-
-open ForkPoint in
-/-- **The Hausdorff hypothesis of `futureInextensible_of_leaving` cannot be dropped**: on the
-non-Hausdorff `ForkPoint` with `allRelated`, `toQ` is a chronal curve of the space over `[0, 1]`,
-lies in the open `xp = {x, p}` on `[0, 1)` and leaves it at `1` (`toQ 1 = q`), yet over `[0, 1)` it
-is future-extensible in `{x, p}`: `toP` over `[0, 1]` extends it by `p`, the other limit. -/
-theorem forkPoint_leaving_futureExtensible :
-    (LineDevelopment.allRelated ForkPoint).ChronalCurveOn ⊤ toQ 0 1 ∧
-      (∀ t ∈ Ico (0 : ℝ) 1, toQ t ∈ ForkPoint.xp) ∧ toQ 1 ∉ ForkPoint.xp ∧
-      (LineDevelopment.allRelated ForkPoint).FutureExtensible ForkPoint.xp (Ico 0 1) toQ := by
-  have hQ : ∀ t ∈ Ico (0 : ℝ) 1, toQ t = ForkPoint.x := fun t ht => by simp [toQ, ht.2]
-  refine ⟨LineDevelopment.allRelated_chronalCurveOn continuous_toQ 0 1,
-    fun t ht => by rw [hQ t ht]; simp [ForkPoint.xp], by simp [toQ, ForkPoint.xp], ?_⟩
-  have hPW : ∀ t ∈ Icc (0 : ℝ) 1, toP t ∈ ForkPoint.xp := fun t _ => by
-    by_cases h : t < 1 <;> simp [toP, h, ForkPoint.xp]
-  refine ⟨Icc 0 1, toP, ⟨⟨0, left_mem_Icc.2 zero_le_one⟩, ordConnected_Icc, fun a ha b hb => ?_⟩,
-    ⟨id, strictMonoOn_id, fun t ht => ⟨ht.1, ht.2.le⟩, by rw [image_id]; exact ordConnected_Ico,
-      fun t ht => ?_, fun t ht t' ht' htt' => ⟨t', ⟨ht'.1, htt'.trans_lt ht.2⟩, rfl⟩⟩,
-    ⟨1, right_mem_Icc.2 zero_le_one, fun t ht => ?_⟩⟩
-  · rcases le_or_gt a b with hab | hab
-    · have hc : (LineDevelopment.allRelated ForkPoint).ChronalCurveOn ForkPoint.xp toP a b :=
-        CurveOn.restrict (LineDevelopment.allRelated_chronalCurveOn continuous_toP 0 1)
-          ha.1 hb.2 le_top fun t ht => hPW t ⟨ha.1.trans ht.1, ht.2.trans hb.2⟩
-      exact hc.causalCurveOn
-    · exact CurveOn.of_lt hab
-  · simp [toP, hQ t ht, ht.2]
-  · rw [hQ t ht]; simp [toP]
-
-open ForkPoint in
-/-- So `ForkPoint` is not Hausdorff (from `futureInextensible_of_leaving` itself). -/
-theorem forkPoint_not_t2Space : ¬ T2Space ForkPoint := by
-  intro hT
-  obtain ⟨hγ, hmem, h1, hext⟩ := forkPoint_leaving_futureExtensible
-  exact (ChronalCurveOn.futureInextensible_of_leaving hγ zero_lt_one le_top hmem h1).2 hext
 
 end Causal

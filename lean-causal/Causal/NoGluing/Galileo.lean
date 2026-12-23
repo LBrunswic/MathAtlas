@@ -10,10 +10,9 @@ Programme target `T-abs-gluing-retype-constructions` (DEC-167, DEC-309;
 `lean-causal/docs/GLUING-DESIGN.md`, §§ 3–4, step 2). Not marked: `rem:galileo_spacetime_not_strongly`
 — `ETT.tex:670`, `ex:causalities_lines` — `ETT.tex:265`. ETT-layer imports only, no model; the one
 metric notion is the unit circle, an instance. It restates, for the precausalities
-`NoGluing.galileoOn X` and `NoGluing.galileo n`, every theorem of `Causal.Galileo`,
-`Causal.GluingModels.NonMinimal` and `Causal.GluingModels.Minimal` on the causalities
-`Causal.galileoOn X` and `Causal.galileo n`, under the same name with `NoGluing` after
-`Causal`.
+`galileoOn X` and `galileo n`, every theorem of `Causal.Galileo`,
+`Causal.GluingModels.NonMinimal` and `Causal.GluingModels.Minimal` on the former causalities
+`Causal.galileoOn X` and `Causal.galileo n`, under the same name.
 
 > Galileo's spacetime $(\RR^{n+1},\leq,\ll)$, where for every open $\U$,
 > $$(t,x_1,\cdots,x_n)\ll_{\U}  (t',x_1',\cdots,x_n')$$ if $t<t'$ and both points lie in the same
@@ -64,8 +63,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 namespace Causal
 
 open Set TopologicalSpace Topology Relation
-
-namespace NoGluing
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -443,12 +440,13 @@ theorem galileo_zero_glues : (galileo 0).Glues := GluingModels.galileo_zero_here
 
 variable (X) in
 /-- **Galileo's spacetime with a point as space, a causality**: `galileoOn X`, which has an open
-chronology and glues (`galileoOn_glues_of_subsingleton`, the value of the gluing field of DEC-167). -/
+chronology and glues (`galileoOn_glues_of_subsingleton`, the value of the gluing field, DEC-167). -/
 def galileoPoint [Subsingleton X] [LocallyConnectedSpace (ℝ × X)] : Causality (ℝ × X) where
   toPrecausality := galileoOn X
   le_of_lt := (galileoOn_openChronology X).le_of_lt
   isOpen_lt_right := (galileoOn_openChronology X).isOpen_lt_right
   isOpen_lt_left := (galileoOn_openChronology X).isOpen_lt_left
+  glues := galileoOn_glues_of_subsingleton
 
 @[simp] theorem galileoPoint_toPrecausality [Subsingleton X] [LocallyConnectedSpace (ℝ × X)] :
     (galileoPoint X).toPrecausality = galileoOn X := rfl
@@ -474,7 +472,5 @@ theorem galileo_separates (n : ℕ) (hn : 1 ≤ n) :
       ¬ (galileo n).Glues :=
   ⟨galileo_openChronology n, galileoOn_isCausal, galileo_not_stronglyCausal n hn,
     galileo_not_glues n hn⟩
-
-end NoGluing
 
 end Causal

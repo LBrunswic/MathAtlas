@@ -69,8 +69,11 @@ derived examples are reported (those the erasure loses), never required to fail,
 with what ladder.py's model of DualTest (dual_lits' edges, the reversals and introductions, as
 dual_close reads them) predicts the erasure loses: a disagreement is reported for the planner,
 not a failure. A key whose rules are redundant is an EXCEPTION, listed below with the route that
-closes its examples without them; each partner key on that route gives a joint run, erasing both
-keys' rules, which must be covered, so the exception's reason is checked by Lean too.
+closes its examples without them; each partner on that route gives a joint run, erasing the key's
+rules and the partner's, which must be covered, so the exception's reason is checked by Lean too. A
+partner is another dual key, or `fact:<id>`: a [[fact]] of the ladder, whose rules (the apply one
+and the forward one, one name) are read off Rules.lean, under its `-- fact: <id>` comment. That is
+the one justification of a key whose node a fact proves outright (absolutely_minimal).
 
 The verdict logic (reading the two texts, the scratch files, Lean's messages, the exit status)
 is tested without Lean in tests/test_programme.py (DualRuleCoverage), on recorded outputs of this
@@ -90,6 +93,7 @@ ROOT = os.path.dirname(HERE)                                            # the hu
 LADDER_PY = os.path.join(ROOT, "tools", "ladder.py")
 LADDER_DIR = os.path.join(HERE, "Causal", "Ladder")
 DUAL = os.path.join(LADDER_DIR, "Dual.lean")
+RULES = os.path.join(LADDER_DIR, "Rules.lean")
 DUAL_TEST = os.path.join(LADDER_DIR, "DualTest.lean")
 #: the modules Lake must report up to date (`lake build --no-build`, which builds nothing): DualTest
 #: imports exactly the modules a scratch file imports, so its being up to date covers their closure
@@ -112,11 +116,16 @@ LEAN_OPTIONS = ("-DmaxErrors=0",)
 AESOP_FAILED = "tactic 'aesop' failed"
 PROBE_TAIL = " := by causal_ladder"
 
+#: the prefix of an EXCEPTION's partner that is a fact of the ladder, not a dual key
+FACT = "fact:"
+_GLUES = "redundant since every causality glues (the fact absolutely_minimal, DEC-167, 2026-12-23): "
+
 #: The keys whose erasure is known to leave every own example closing (per key, and per rule for
-#: each of their rules): key id -> (the reason, the partner keys). Listed, never hidden: each run of
-#: such a key is reported `uncovered (EXCEPTION)`, and the reason is checked, not taken on trust:
-#: for each partner, a joint run erases the key's rules with the partner's, and must make an own
-#: example fail. An excepted key that turns out covered, or a joint run that is not, fails the check.
+#: each of their rules): key id -> (the reason, the partners: dual keys, or FACT + a fact's id).
+#: Listed, never hidden: each run of such a key is reported `uncovered (EXCEPTION)`, and the reason
+#: is checked, not taken on trust: for each partner, a joint run erases the key's rules with the
+#: partner's, and must make an own example fail. An excepted key that turns out covered, or a joint
+#: run that is not, fails the check.
 EXCEPTIONS = {
     "globally_hyperbolic": (
         "redundant on a bare space (T-tac-dual-rule-coverage, 2026-11-28): globally_hyperbolic(C) gives "
@@ -125,6 +134,25 @@ EXCEPTIONS = {
         "Causal.Causality.IsCausal.globallyHyperbolic concludes globally_hyperbolic(C.dual) (DualTest's "
         "conjunctive example `is_causal(C) ∧ causally_compact(C) ⇒ globally_hyperbolic(C.dual)`); the "
         "converse alike", ("is_causal", "causally_compact")),
+    "causally_open": (
+        _GLUES + "causally_open(C) gives locally_causally_open(C), which crosses to C.dual by its own key and "
+        "gives causally_open(C.dual) back, C.dual being absolutely minimal by the fact; the converse alike",
+        ("locally_causally_open", FACT + "absolutely_minimal")),
+    "locally_causally_open": (
+        _GLUES + "locally_causally_open(C) gives causally_open(C) by the fact, which crosses to C.dual by its own "
+        "key and gives locally_causally_open(C.dual); the converse alike",
+        ("causally_open", FACT + "absolutely_minimal")),
+    "causally_open_future": (
+        _GLUES + "causally_open_future of C and of C.dual give locally_causally_open_future of both, whose "
+        "introduction gives locally_causally_open(C), hence causally_open(C) by the fact",
+        ("locally_causally_open_future", FACT + "absolutely_minimal")),
+    "locally_causally_open_future": (
+        _GLUES + "locally_causally_open_future of C and of C.dual give causally_open_future of both by the fact, "
+        "whose introduction gives causally_open(C), hence locally_causally_open(C)",
+        ("causally_open_future", FACT + "absolutely_minimal")),
+    "absolutely_minimal": (
+        _GLUES + "the fact alone closes both own examples, their hypothesis unused; no other key is on the route",
+        (FACT + "absolutely_minimal",)),
 }
 
 #: DualTest's section headers (`/-! ## <title> -/`) -> the kind of its examples; examples are read
@@ -137,6 +165,9 @@ _LIT = re.compile(r"^(\w+)\((C(?:\.dual)?)(?:, C'(?:\.dual)?)?\)$")
 _COMMENT = re.compile(r"^-- (.+?) ⇒ (\w+\([^)]*\))(?: \((.*)\))?$")
 _KEY = re.compile(r"^-- (\w+)(?: introduces (\w+))?: (\S+) \((.*)\)$")
 _ATTR = re.compile(r"^attribute \[aesop safe forward (\(pattern := [^)]*\) )?\(rule_sets := \[(\w+)\]\)\] (\w+)$")
+_FACT = re.compile(r"^-- fact: (\w+)\b")
+_FACT_ATTR = re.compile(r"^attribute \[aesop safe (?:apply|forward \(pattern := \w+\)) "
+                        r"\(rule_sets := \[(\w+)\]\)\] (\S+)$")
 _MARK = re.compile(r"^-- \[(pre|own|probe|control) (\d+)\] ")
 
 
@@ -195,6 +226,30 @@ def parse_dual(text):
         if dirs != (["intro"] if k["kind"] == "intro" else ["of", "to"]):
             raise Unreadable("Dual.lean: key %s has the rules %s" % (k["id"], dirs))
     return keys
+
+
+def parse_facts(text):
+    """The facts of Rules.lean: id -> the names of its rules, off the attribute lines under its
+    `-- fact: <id>` comment (its apply rule and its forward one have one name, listed once)."""
+    out, cur = {}, None
+    for line in text.split("\n"):
+        m = _FACT.match(line)
+        if m:
+            cur = m.group(1)
+            out[cur] = []
+            continue
+        if cur is None or not line.startswith("attribute "):
+            cur = None               # the lines of a fact follow its comment, nothing between
+            continue
+        m = _FACT_ATTR.match(line)
+        if not m or m.group(1) != RULE_SET:
+            raise Unreadable("Rules.lean: not a rule of the fact %s: %r" % (cur, line))
+        if m.group(2) not in out[cur]:
+            out[cur].append(m.group(2))
+    for x, names in out.items():
+        if len(names) != 1:
+            raise Unreadable("Rules.lean: the fact %s has the rules %s, not one name" % (x, names))
+    return out
 
 
 def parse_dual_test(text):
@@ -293,7 +348,9 @@ def model_close(start, edges, to, of, one):
 
 
 def predicted_closing(examples, edges, keys, erased):
-    """The numbers of the examples the model closes once the rules named in `erased` are gone."""
+    """The numbers of the examples the model closes once the rules named in `erased` are gone (a dual
+    key's, or an edge's or a fact's, whose rule has the name of its witness)."""
+    edges = [e for e in edges if e.get("witness") not in erased]
     to = {k["id"] for k in keys for r in k["rules"] if r["dir"] == "to" and r["name"] not in erased}
     of = {k["id"] for k in keys for r in k["rules"] if r["dir"] == "of" and r["name"] not in erased}
     one = {k["id"]: k["target"] for k in keys for r in k["rules"] if r["dir"] == "intro" and r["name"] not in erased}
@@ -526,16 +583,19 @@ def exit_status(runs, baseline, exceptions=None):
 
 # ---------------------------------------------------------------- the runs
 
-def plan(keys, dt, per_rule=False, only=None, erase_instead=None, edges=None, exceptions=None):
+def plan(keys, dt, per_rule=False, only=None, erase_instead=None, edges=None, exceptions=None, facts=None):
     """[(name, filename, text, meta)] for the baseline and each run, in Dual.lean's order; a run of an
-    excepted key is followed by its joint runs, one per partner."""
+    excepted key is followed by its joint runs, one per partner. `facts`: parse_facts' answer."""
     exceptions = EXCEPTIONS if exceptions is None else exceptions
     exs = dt["examples"]
     by_id = {k["id"]: k for k in keys}
     comments = {e["n"]: e["comment"] for e in exs}
+    partner_rules = {k["id"]: [r["name"] for r in k["rules"]] for k in keys}
+    partner_rules.update({FACT + x: names for x, names in (facts or {}).items()})
     for kid, (_, partners) in exceptions.items():
-        if kid not in by_id or not partners or not set(partners) <= set(by_id) - {kid}:
-            raise Unreadable("EXCEPTIONS: %s or its partners %s are not dual keys of Dual.lean" % (kid, partners))
+        if kid not in by_id or not partners or not set(partners) <= set(partner_rules) - {kid}:
+            raise Unreadable("EXCEPTIONS: %s is not a dual key of Dual.lean, or its partners %s are not dual keys "
+                             "or facts (%s<id>) of Rules.lean" % (kid, partners, FACT))
     allnames = []
     out = [("baseline", "Baseline.lean",
             scratch(dt, "dual_rule_coverage: the baseline, nothing erased: every derived DualTest example, probed, "
@@ -549,7 +609,7 @@ def plan(keys, dt, per_rule=False, only=None, erase_instead=None, edges=None, ex
             units = [(n, [r["name"] for r in by_id[erase_instead]["rules"]], o) for n, _, o in units]
         elif k["id"] in exceptions:
             units = [u2 for n, rules, o in units for u2 in [(n, rules, o, None)] + [
-                ("%s+%s" % (n, p), rules + [r["name"] for r in by_id[p]["rules"]], o, p)
+                ("%s+%s" % (n, p), rules + partner_rules[p], o, p)
                 for p in exceptions[k["id"]][1]]]
         for name, rules, owns, *joint in units:
             joint = joint[0] if joint else None
@@ -573,7 +633,7 @@ def plan(keys, dt, per_rule=False, only=None, erase_instead=None, edges=None, ex
                          " (the fixture: %s's rules, not its own)" % erase_instead if erase_instead else
                          " (a joint run: the EXCEPTION's reason, with %s's rules)" % joint if joint else ""))
             stem = name.split("+")[0].split(".")[-1] if per_rule else name.split("+")[0]
-            fname = "Erase_%s%s.lean" % (re.sub(r"\W", "_", stem), "_with_" + joint if joint else "")
+            fname = "Erase_%s.lean" % re.sub(r"\W", "_", stem + ("_with_" + joint if joint else ""))
             allnames.append(fname)
             meta = {"erased": rules, "own": owns, "control": control, "comments": comments, "key": k["id"],
                     "joint": joint, "predicted_closing": sorted(keep) if keep is not None else None}
@@ -669,13 +729,15 @@ def main(argv):
             keys = parse_dual(fh.read())
         with open(DUAL_TEST, encoding="utf-8") as fh:
             dt = parse_dual_test(fh.read())
+        with open(RULES, encoding="utf-8") as fh:
+            facts = parse_facts(fh.read())
         ids = {k["id"] for k in keys}
         bad = [x for x in opts["key"] + ([opts["erase_instead"]] if opts["erase_instead"] else []) if x not in ids]
         if bad:
             print("dual_rule_coverage: not a dual key of Dual.lean: %s" % ", ".join(bad))
             return 2
         edges, model_why = model_edges()
-        runs = plan(keys, dt, opts["per_rule"], set(opts["key"]), opts["erase_instead"], edges)
+        runs = plan(keys, dt, opts["per_rule"], set(opts["key"]), opts["erase_instead"], edges, facts=facts)
     except Unreadable as exc:
         print("dual_rule_coverage: %s; nothing compiled" % exc)
         return 2

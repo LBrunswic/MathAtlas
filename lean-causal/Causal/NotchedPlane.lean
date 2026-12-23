@@ -356,6 +356,7 @@ def notchedCausality : Causality notchedPlane where
     obtain ⟨z, hyz, hzx⟩ := TransGen.head'_iff.1 hy
     filter_upwards [hyz.eventually_left] with y' hy'
     exact TransGen.head' hy' hzx
+  glues := notchedPrecausality_glues
 
 theorem notchedCausality_toPrecausality :
     notchedCausality.toPrecausality = notchedPrecausality := rfl

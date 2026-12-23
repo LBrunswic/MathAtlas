@@ -152,14 +152,14 @@ theorem continuous_rayCircleγ (i : RayCircleArc) : Continuous (rayCircleγ i) :
   | ray n => exact (by fun_prop : Continuous fun s : ℝ => (1 + (n : ℝ) * max (1 - s) 0, (0 : ℝ)))
 
 /-- The precausality of the ray glued to the circle: that of its arcs. -/
-noncomputable def rayCirclePre : Precausality rayCircleSet := arcPre rayCircleγ
+noncomputable def rayCirclePre : Precausality rayCircleSet := arcPrecausality rayCircleγ
 
 /-- **The ray glued to the circle glues**, as a precausality: its arcs are continuous. -/
-theorem rayCirclePre_glues : rayCirclePre.Glues := arcPre_glues continuous_rayCircleγ
+theorem rayCirclePre_glues : rayCirclePre.Glues := arcPrecausality_glues continuous_rayCircleγ
 
 /-- **The causality of the ray glued to the circle**: `≤_U` along the arcs inside `U` (inward
 along the ray, counterclockwise round the circle), `≪` empty. -/
-noncomputable def rayCircle : Causality rayCircleSet := arcCausality rayCircleγ
+noncomputable def rayCircle : Causality rayCircleSet := arcCausality rayCircleγ continuous_rayCircleγ
 
 theorem rayCircle_toPrecausality : rayCircle.toPrecausality = rayCirclePre := rfl
 
@@ -200,13 +200,13 @@ theorem rayCircleγ_low_one : rayCircleγ .low 1 = rayCircleQ := by
 
 /-- `q ≤ y`, along the upper half-circle. -/
 theorem rayCircle_le_Q_Y : rayCircle.le ⊤ rayCircleQ rayCircleY := by
-  have h := arcCausality_le_arc (γ := rayCircleγ) RayCircleArc.up (le_refl (0 : ℝ)) zero_le_one
+  have h := arcCausality_le_arc continuous_rayCircleγ RayCircleArc.up (le_refl (0 : ℝ)) zero_le_one
     le_rfl
   rwa [rayCircleγ_up_zero, rayCircleγ_up_one] at h
 
 /-- `y ≤ q`, along the lower half-circle. -/
 theorem rayCircle_le_Y_Q : rayCircle.le ⊤ rayCircleY rayCircleQ := by
-  have h := arcCausality_le_arc (γ := rayCircleγ) RayCircleArc.low (le_refl (0 : ℝ)) zero_le_one
+  have h := arcCausality_le_arc continuous_rayCircleγ RayCircleArc.low (le_refl (0 : ℝ)) zero_le_one
     le_rfl
   rwa [rayCircleγ_low_zero, rayCircleγ_low_one] at h
 
@@ -293,7 +293,7 @@ theorem rayCircleAngle_le_of_arcStep {U : Opens rayCircleSet} (hU : rayCircleY �
 /-- **The angle does not decrease along `≤_U`, for `U` off `y`.** -/
 theorem rayCircleAngle_le_of_le {U : Opens rayCircleSet} (hU : rayCircleY ∉ U)
     {x z : rayCircleSet} (h : rayCircle.le U x z) : rayCircleAngle x ≤ rayCircleAngle z := by
-  rcases (arcCausality_le (γ := rayCircleγ)).1 h with ⟨-, rfl⟩ | hT
+  rcases (arcCausality_le continuous_rayCircleγ).1 h with ⟨-, rfl⟩ | hT
   · exact le_rfl
   · clear h
     induction hT with
@@ -728,7 +728,7 @@ theorem rayCircle_separates_pastInextensible_meets :
       rayCircle.PastInextensible ⊤ univ rayCircleRay ∧ rayCircleRay 0 = rayCircleQ ∧
       (∃ t ∈ (univ : Set ℝ), rayCircleRay t ∈ rayCircle.Jplus ⊤ {rayCircleY}) ∧
       ¬ ∃ t ∈ (univ : Set ℝ), rayCircleRay t ∈ ({rayCircleY} : Set rayCircleSet) := by
-  exact ⟨inferInstance, inferInstance, fun _ _ _ => arcCausality_not_lt,
+  exact ⟨inferInstance, inferInstance, fun _ _ _ => arcCausality_not_lt continuous_rayCircleγ,
     rayCircle_causallyArcConnected, rayCircle_absolutelyMinimal, rayCircle_absolutelyMinimalOn,
     rayCircle_not_isCausal, ⟨rayCircle_le_Q_Y, rayCircle_le_Y_Q, rayCircleQ_ne_Y⟩,
     rayCircle_isCauchySurface_Y, rayCircleRay_pastInextensible, rayCircleRay_zero,

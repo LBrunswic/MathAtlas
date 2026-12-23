@@ -741,6 +741,7 @@ def staticCausality [GeodesicSpace X] : Causality (ℝ × X) where
     rw [this]
     exact (isOpen_setOf_staticLt (U.isOpen.preimage continuous_flipT) _).preimage
       continuous_flipT
+  glues := staticPre_glues
 
 theorem staticCausality_toPrecausality [GeodesicSpace X] :
     (staticCausality X).toPrecausality = staticPre X := rfl

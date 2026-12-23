@@ -6,9 +6,8 @@ import Causal.NoGluing.DensPredicates
 Programme target `T-abs-gluing-retype-dens` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2, item 4). No label of `ETT.tex` is certified by this file; cited: `prop:Cauchy_pgcd`,
 `ETT.tex:1945`. ETT-layer imports only. It restates every theorem of
-`Causal.CBG.SubExtensionAbstract` and of `Causal.GluingModels.NonMinimal` on the four causalities
-`Causal.DensWitness.{densCausality, bigCausality, wideCausality, far2Causality}`, under the same name
-with `NoGluing` after `Causal`.
+`Causal.CBG.SubExtensionAbstract` and of `Causal.GluingModels.NonMinimal` on the four former causalities
+`Causal.DensWitness.{densCausality, bigCausality, wideCausality, far2Causality}`, under the same name.
 
 > There exists a common sub-extension $\pgcd$ of $M_1$ and $M_2$ which is maximal, and it is
 > unique up to equivalence. (`ETT.tex:1947–1948`)
@@ -45,14 +44,12 @@ with `NoGluing` after `Causal`.
   bijectively to every common sub-extension.
 * The density `DensWitness.dens` and its lemmas, `DensWitness.gapSet`,
   `DensWitness.eqOn_of_local_midpoint` and `DensWitness.small_of_le_Ioo` name no causality. They are
-  used from `Causal.CBG.SubExtensionAbstract` and stay there at step 3.
+  used from `Causal.CBG.SubExtensionAbstract` and stay there.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 namespace DensWitness
 
@@ -857,7 +854,5 @@ theorem cauchyPgcdAbstract_counterexample_symm :
   ⟨densCausality_openChronology, bigCausality_openChronology, isCauchyEmbedding_dens_big,
     bigCausality_isRigid, midSub wideCausality_isMid, midSub far2Causality_isMid, midSub_isMaximal _,
     midSub_isMaximal _, not_isMorphism_wide_far2, not_isMorphism_far2_wide⟩
-
-end NoGluing
 
 end Causal

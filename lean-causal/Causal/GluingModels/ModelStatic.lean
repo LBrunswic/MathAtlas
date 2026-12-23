@@ -38,7 +38,8 @@ glue **hereditarily** (`∀ W, C.AbsolutelyMinimalOn W`), hence on `M`:
 
 ## SCOPE (disclosed)
 
-* No definition changes; OQ-95 and OQ-96 are not decided here.
+* Since the gluing field (DEC-308) the theorems of this file on a causality are instances of
+  `Causality.absolutelyMinimalOn`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -110,8 +111,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Set E}
 /-- **Minkowski space with spokes along a cone glues hereditarily**: `spokesPrecausality_glues`
 (`Causal.KBorelien`), proved there on the precausality. -/
 theorem spokes_hereditary (hA : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c • z ∈ A) :
-    ∀ W : Opens (ℝ × E), (spokesCausality A).AbsolutelyMinimalOn W :=
-  spokesPrecausality_glues fun z hz c hc _ => hA z hz c hc
+    ∀ W : Opens (ℝ × E), (spokesCausality A (Spokes.shrink_of_cone hA)).AbsolutelyMinimalOn W :=
+  (spokesCausality A _).absolutelyMinimalOn
 
 end Spokes
 

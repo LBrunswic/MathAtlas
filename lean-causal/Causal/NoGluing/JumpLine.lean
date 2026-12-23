@@ -1,4 +1,4 @@
-import Causal.PushUpNotOpen
+import Causal.LadderLocal
 import Causal.FutureOneConnectedVacuous
 import Causal.NoGluing.Curves
 
@@ -7,9 +7,9 @@ import Causal.NoGluing.Curves
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). No label of `ETT.tex` is certified by this file. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.jumpLine`, every theorem of
-`Causal.PushUpNotOpen`, `Causal.FutureOneConnectedVacuous` and `Causal.GluingModels.NonMinimal` on
-the causality `Causal.jumpLine`, under the same name with `NoGluing` after `Causal`.
+metric notion. It restates, for the precausality `jumpLine`, every theorem of
+`Causal.PushUpNotOpen` (a module which held nothing else and is gone), `Causal.FutureOneConnectedVacuous` and `Causal.GluingModels.NonMinimal` on
+the former causality `Causal.jumpLine`, under the same name.
 
 * **The object** — `jumpLine`, `jumpLine_openChronology`, `jumpLine_not_glues`: over the cover
   `{ℝ ∖ {1}, ℝ ∖ {0}}` every localised relation is an equality, so `0 ≤ 1` is not generated.
@@ -45,8 +45,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology
 
@@ -358,7 +356,5 @@ theorem jumpLine_separates_futureOneConnected :
     hPU.locallyPushUp, hLCO, hLCO.future, hGH, hGH.2, hGH.1, hSCO.stronglyCausal, hSCO, hTF,
     hTF.curvesExtend, hNAM, hNCOF, hNCO, hNAC, hNCN, hNT, hNCP,
     Precausality.not_hasChronalNeighbourEverywhere_of_forall_not_lt fun _ _ h => h⟩
-
-end NoGluing
 
 end Causal

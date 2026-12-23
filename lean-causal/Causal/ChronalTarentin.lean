@@ -3,6 +3,13 @@ import Causal.ChronalNeighbourBridge
 /-!
 # Chronal neighbours give the tarentin property, and so does chronology at strongly tarentin points
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `globalLine_Zplus`, `globalLine_Zminus`,
+`globalLine_tarentin`, `globalLine_separates_Z`, `globalLine_separates_tarentin`, in
+`Causal.NoGluing.GlobalLine`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Programme target `T-abs-chronal-neighbours-tarentin` (`programme/roadmap.toml:767`; layer 1, no
 label of `ETT.tex`; ETT-layer imports only, no model, no metric notion).
 
@@ -15,13 +22,13 @@ chronology in `M` at every point, inside every neighbourhood, i.e. every point s
 the future and in the past (`Z⁺ = Z⁻ = M`): `Causality.tarentin_of_Zplus_Zminus`, pointwise
 `Causality.exists_lt_lt_of_mem_Zplus_of_mem_Zminus`, from the chronological diamond
 `Causality.Iplus_inter_Iminus_subset_openDiamond` (`I⁺_U(p) ∩ I⁻_U(q) ⊆ Int J_U(p, q)`) and
-`Causality.mem_openDiamond_of_lt_of_lt`. Strictly weaker than chronal neighbours:
-`globalLine_separates_Z`; neither is necessary for tarentin: `lightlikeLine_separates_Z`.
+`Causality.mem_openDiamond_of_lt_of_lt`. Strictly weaker than chronal neighbours,
+for precausalities: `globalLine_separates_Z`; neither is necessary for tarentin: `lightlikeLine_separates_Z`.
 **`T-abs-chronal-neighbours-tarentin/3-separations`** —
 `isolatedLine_separates_chronalNeighbours_tarentin` (causally arc-connected, causally plain, not
 tarentin, hence without chronal neighbours: the evidence's second way to
 `causally_plain ⇏ chronal_neighbours`, through `tarentin_and_plain_needed`);
-`globalLine_separates_tarentin` (tarentin, push-up, causally open, causal, not absolutely minimal).
+`globalLine_separates_tarentin` (a precausality: tarentin, push-up, causally open, causal, not absolutely minimal).
 
 > Chronal neighbours give the tarentin property (ChronalNeighbours.tarentin): for N ∈ 𝓝 x and
 > V = interior N, p ≪_V x ≪_V p' with p, p' ∈ V, and I⁺_V(p) ∩ I⁻_V(p') is an open
@@ -44,7 +51,7 @@ tarentin, hence without chronal neighbours: the evidence's second way to
 
 | hypothesis | here |
 |---|---|
-| target: `ChronalNeighbours` (chronology in every open `V`, both sides) | ✓ carried in `ChronalNeighbours.tarentin`; ⚠ weakened in `tarentin_of_Zplus_Zminus` to `Z⁺ = Z⁻ = M` (chronology in `M`, inside each neighbourhood), strictly (`globalLine_separates_Z`) |
+| target: `ChronalNeighbours` (chronology in every open `V`, both sides) | ✓ carried in `ChronalNeighbours.tarentin`; ⚠ weakened in `tarentin_of_Zplus_Zminus` to `Z⁺ = Z⁻ = M` (chronology in `M`, inside each neighbourhood), strictly for precausalities (`globalLine_separates_Z`) |
 | separation, countability (ETT's spacetimes are `T2`, second countable, `ETT.tex:255`) | ⚠ weakened: none used, in any theorem of this file |
 
 ## SCOPE (disclosed)
@@ -57,11 +64,11 @@ tarentin, hence without chronal neighbours: the evidence's second way to
   `le_mono` (`V ≤ ⊤`). The argument is correct as stated and asks nothing more.
 * **Chronology in `V` is used only to put `p, p'` in `N`.** By `lt_mono` the chronological diamond
   of `V` lies in that of `M`, so `p ≪_M x ≪_M p'` with `p, p' ∈ N` is enough: that is `x ∈ Z⁺ ∩ Z⁻`
-  (`def:strongly_tarentin_point`), part 2. It is strictly weaker: `globalLine` (`≪` only in `ℝ`
+  (`def:strongly_tarentin_point`), part 2. It is strictly weaker for precausalities: `globalLine` (`≪` only in `ℝ`
   itself) has `Z⁺ = Z⁻ = ℝ` and no chronal neighbours. Under absolute minimality on a `T1` space the
   two hypotheses coincide (`AbsolutelyMinimal.chronalNeighbours_iff_Z`,
   `Causal/ChronalNeighbourBridge.lean:222`), so `globalLine`, not absolutely minimal, separates them
-  in the reading without gluing only (kb/0014, OQ-18).
+  among precausalities only (kb/0014).
 * **Neither hypothesis is necessary.** The lightlike line is tarentin (its `≤` is the timelike
   line's) with empty chronology, so `Z⁺ = Z⁻ = ∅` and no chronal neighbours: the edge does not
   reverse. It is causally arc-connected, hence absolutely minimal: this holds in either reading.
@@ -76,8 +83,8 @@ tarentin, hence without chronal neighbours: the evidence's second way to
   arc-connected, hence absolutely minimal: its entry holds in either reading; the ladder already
   records `causally_plain ⇏ chronal_neighbours` through `isolatedLine_separates_chronalNeighbours`,
   so this is the second way the evidence names. `globalLine_separates_tarentin` is not absolutely
-  minimal: `tarentin ⇏ absolutely_minimal` (and `⇏ causally_arc_connected`) in the reading without
-  gluing only (kb/0014, kb/0073, OQ-18, OQ-67 (b)).
+  minimal: `tarentin ⇏ absolutely_minimal` (and `⇏ causally_arc_connected`) among
+  precausalities only (kb/0014, kb/0073).
 * `causal_ladder` does not know the edge (checked: it fails on `C.ChronalNeighbours ⊢ C.Tarentin`),
   and no other ladder step occurs in this file. No `sorry`.
 
@@ -136,7 +143,7 @@ theorem exists_lt_lt_of_mem_Zplus_of_mem_Zminus (hp : x ∈ C.Zplus) (hm : x ∈
 
 /-- **Every point strongly tarentin in the future and in the past gives the tarentin property**
 (`Z⁺ = Z⁻ = M ⇒ tarentin`), with no separation axiom. The weakest hypothesis of this file: strictly
-weaker than chronal neighbours (`globalLine_separates_Z`), and not necessary
+weaker than chronal neighbours for precausalities (`globalLine_separates_Z`), and not necessary
 (`lightlikeLine_separates_Z`). -/
 theorem tarentin_of_Zplus_Zminus (hZp : C.Zplus = univ) (hZm : C.Zminus = univ) :
     C.Tarentin := by
@@ -189,43 +196,6 @@ theorem not_chronalNeighbours_of_not_tarentin (h : ¬ C.Tarentin) : ¬ C.Chronal
 end Causality
 
 /-! ## Sharpness: the globally chronological line and the lightlike line -/
-
-/-- Every point of the globally chronological line is strongly tarentin in the future. -/
-theorem globalLine_Zplus : globalLine.Zplus = univ := by
-  refine eq_univ_of_forall fun x N hN => ?_
-  obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 hN
-  refine ⟨(x + u) / 2, Precausality.mem_Iplus_singleton.2 ⟨rfl, by linarith⟩, hsub ?_⟩
-  constructor <;> linarith
-
-/-- Every point of the globally chronological line is strongly tarentin in the past. -/
-theorem globalLine_Zminus : globalLine.Zminus = univ := by
-  refine eq_univ_of_forall fun x N hN => ?_
-  obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ := mem_nhds_iff_exists_Ioo_subset.1 hN
-  refine ⟨(l + x) / 2, Precausality.mem_Iminus_singleton.2 ⟨rfl, by linarith⟩, hsub ?_⟩
-  constructor <;> linarith
-
-/-- The globally chronological line is tarentin (`tarentin_of_Zplus_Zminus`). -/
-theorem globalLine_tarentin : globalLine.Tarentin :=
-  Causality.tarentin_of_Zplus_Zminus globalLine_Zplus globalLine_Zminus
-
-/-- **`Z⁺ = Z⁻ = M` is strictly weaker than chronal neighbours**: on `ℝ` (Hausdorff, second
-countable), the globally chronological line has every point strongly tarentin in the future and in
-the past, is therefore tarentin, and has no chronal neighbours. Not absolutely minimal
-(`globalLine_not_absolutelyMinimal`): the two hypotheses agree under absolute minimality on a `T1`
-space (`AbsolutelyMinimal.chronalNeighbours_iff_Z`). -/
-theorem globalLine_separates_Z :
-    globalLine.Zplus = univ ∧ globalLine.Zminus = univ ∧ globalLine.Tarentin ∧
-      ¬ globalLine.ChronalNeighbours :=
-  ⟨globalLine_Zplus, globalLine_Zminus, globalLine_tarentin, globalLine_not_chronalNeighbours⟩
-
-/-- **A tarentin causality which is not absolutely minimal**: on `ℝ`, the globally chronological
-line is tarentin, has push-up, is causally open and causal, and is not absolutely minimal (in the
-reading of `defi:causalite` without gluing: kb/0014). -/
-theorem globalLine_separates_tarentin :
-    globalLine.Tarentin ∧ globalLine.PushUp ∧ globalLine.CausallyOpen ∧ globalLine.IsCausal ∧
-      ¬ globalLine.ChronalNeighbours ∧ ¬ globalLine.AbsolutelyMinimal :=
-  ⟨globalLine_tarentin, globalLine_pushUp, globalLine_causallyOpen, globalLine_isCausal,
-    globalLine_not_chronalNeighbours, globalLine_not_absolutelyMinimal⟩
 
 /-- No point of the lightlike line is strongly tarentin in the future: its chronology is empty. -/
 theorem lightlikeLine_Zplus : lightlikeLine.Zplus = ∅ := by

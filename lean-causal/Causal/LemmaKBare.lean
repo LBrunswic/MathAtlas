@@ -93,7 +93,7 @@ the strict sides off `Σ`), hence `M`. (3) an inextensible curve leaves `J^-(Σ)
   `Σ ⊆ ℝ` is an interval meeting the inextensible curve of a chart once, hence a point, and a
   point is a Cauchy surface (`timelikeLine_isCauchySurface_singleton`,
   `lightlikeLine_isCauchySurface_zero`). `spacelikeLine` violates `J^±(p) ≠ {p}`;
-  `orderLine` and `timelikeLineTop` are not local (kb/0014; the latter is not even causal). `puncturedPlane` has push-up and `Z^± = M`
+  `orderLine` and `timelikeLineTop` do not glue, so they are no causalities (kb/0014; the latter is not even causal). `puncturedPlane` has push-up and `Z^± = M`
   but is not GH (a diamond around the puncture is not compact). The massive models `E_α` are
   static (proved in `Causal.Model.LemmaKModels`). **Not tried**: gluings (`Causal/Pushout*.lean`) and any
   `E_{≥0}`-manifold with a BTZ line and a compact Cauchy surface — none is constructed in the

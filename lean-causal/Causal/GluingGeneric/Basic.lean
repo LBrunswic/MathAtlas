@@ -5,6 +5,12 @@ import Causal.TransparentLine
 /-!
 # Gluing in its hereditary form, generic constructions (1): restriction, extension, dual
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `transparentLine_restrict_toSubtype_not_absolutelyMinimal`,
+`transparentLine_relativeTo_separates`, in `Causal.NoGluing.TransparentLine`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 No label of `ETT.tex` is marked by this file. It is the first module of the programme target
 `T-abs-gluing-generic` (DEC-167, step 1a): for each generic construction of a causality in the
 ETT layer, which form of the gluing clause it preserves. Cited, unmarked:
@@ -18,11 +24,12 @@ ETT layer, which form of the gluing clause it preserves. Cited, unmarked:
 > An open subset of a topological spacetime carries a unique topological spacetime structure for
 > which the inclusion is a strong morphism. (`ETT.tex:260`)
 
-DEC-167 reads the sheaf clause with gluing. The form of the clause is open (OQ-95): the
-**hereditary form** `∀ W : Opens M, P.AbsolutelyMinimalOn W` (the sheaf condition on every open
-set), or the **M-only form** `P.AbsolutelyMinimal` (`def:topological_space_causality_absolutely`
+DEC-167 reads the sheaf clause with gluing. Its form is the hereditary one (DEC-308), and it is a field
+of `Causality`: `∀ W : Opens M, P.AbsolutelyMinimalOn W` (the sheaf condition on every open set). The
+other form studied here is the **M-only form** `P.AbsolutelyMinimal` (`def:topological_space_causality_absolutely`
 as printed). Every statement below is written with one of these two expressions, unabbreviated,
-so that it serves whatever name the design gives the field.
+as before the ruling. For a causality both now hold outright (`Causality.absolutelyMinimalOn`,
+`Causality.absolutelyMinimal`); what the file proves serves precausalities.
 
 ## What is proved (no `sorry` in this file)
 
@@ -205,26 +212,6 @@ theorem LocallyCausallyArcConnected.absolutelyMinimal_iff_all
   ⟨fun h => hloc.absolutelyMinimalOn h, fun h => Precausality.absolutelyMinimal_iff.2 (h ⊤)⟩
 
 end Causality
-
-/-! ### The transparent-point line separates the two forms on restrictions -/
-
-/-- **The M-only form is not preserved by restriction to an open subset, as a spacetime**: the
-transparent-point line is absolutely minimal, its restriction to `ℝ ∖ {0}` is not. -/
-theorem transparentLine_restrict_toSubtype_not_absolutelyMinimal :
-    transparentLine.AbsolutelyMinimal ∧
-      ¬ ((transparentLine.restrict realMinusZero).toSubtype).AbsolutelyMinimal := by
-  refine ⟨transparentLine_absolutelyMinimal, fun h => ?_⟩
-  exact transparentLine_not_absolutelyMinimalOn
-    ((Causality.restrict_toSubtype_absolutelyMinimal_iff _ _).1 h)
-
-/-- The extension of a causality given on `W` may be absolutely minimal on `M` without being so
-on `W`: `relativeTo (ℝ ∖ {0})` of the transparent-point line. -/
-theorem transparentLine_relativeTo_separates :
-    (transparentLine.relativeTo realMinusZero).AbsolutelyMinimal ∧
-      ¬ (transparentLine.relativeTo realMinusZero).AbsolutelyMinimalOn realMinusZero := by
-  exact ⟨Causality.relativeTo_absolutelyMinimal transparentLine_absolutelyMinimal _,
-    fun h => transparentLine_not_absolutelyMinimalOn
-      ((Causality.relativeTo_absolutelyMinimalOn_iff le_rfl).1 h)⟩
 
 /-! ### `ex:open_subset`, first sentence: uniqueness fails under gluing -/
 

@@ -59,7 +59,7 @@ theorems.
   to the quadratic form `−dt² + ‖dx‖²`.
 * `prop:mesure_dieckmann_Lorentz` is not attempted here; see `Causal.MinkowskiMeasure`.
 * The counterexamples are built with the **local** causality of curves, not with
-  `Causality.ofRelation` (kb/0014, kb/0019): they refute statements about this absolutely
+  `Precausality.ofRelation` (kb/0014, kb/0019): they refute statements about this absolutely
   minimal causality.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -230,7 +230,7 @@ noncomputable def dec15Time (n : ℕ) (hn : 0 < n) (p : Minkowski n) : ℝ := p.
 `g(τe) = τ` on `[0, 1]`), is a Cauchy time function in the sense of DEC-10, is **not** strictly
 increasing along `≤`, and `T⁻¹(0)` — which contains the null segment `{(τ, τe) : τ ∈ [0, 1]}` —
 is **not** a Cauchy surface (DEC-14). This is a local causality: it is not built with
-`Causality.ofRelation`. -/
+`Precausality.ofRelation`. -/
 theorem minkowski_dec15 (hn : 0 < n) :
     (minkowski n).IsCauchyTimeFunction (dec15Time n hn) ∧
       (∀ τ ∈ Icc (0 : ℝ) 1, dec15Time n hn (τ, τ • unitVec n hn) = 0) ∧

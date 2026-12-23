@@ -4,7 +4,7 @@ title: "A relation defined by chains of steps glues once each step is realised b
 kind: pattern
 created: 2026-12-23
 ---
-`CurveOn.exists_of_transGen` then `Precausality.glues_of_curves` (`Causal.GluingCurves`): `arcPre_glues`,
+`CurveOn.exists_of_transGen` then `Precausality.glues_of_curves` (`Causal.GluingCurves`): `arcPrecausality_glues`,
 `oneWayMembranePre_glues`, `notchedPrecausality_glues`.
 
 - `CurveOn.exists_const` serves a reflexive clause; `CurveOn.imp` turns a curve for `≪` into one for `≤`.

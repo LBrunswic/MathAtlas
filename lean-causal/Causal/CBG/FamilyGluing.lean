@@ -779,7 +779,7 @@ theorem ofOpensPrecausality_glues {Q : Precausality X} (h : Q.Glues) (V : I → 
 /-- The pieces of `ofOpens V` with the causalities pulled back (`Causality.pullback`) from one
 causality `Y` on `X` along the inclusions `V i → X`. -/
 def ofOpensCausality (Y : Causality X) (V : I → Opens X) (i : I) : Causality (V i) :=
-  Y.pullback continuous_subtype_val
+  Y.pullback continuous_subtype_val (V i).isOpen.isOpenMap_subtype_val
 
 theorem ofOpensCausality_toPrecausality (Y : Causality X) (V : I → Opens X) (i : I) :
     (ofOpensCausality Y V i).toPrecausality = ofOpensPrecausality Y.toPrecausality V i := rfl

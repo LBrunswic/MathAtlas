@@ -18,7 +18,7 @@ constructors `Causal.Causality.topEnlarge` and `Causal.SFATransfer.topTotal`.
 > (`prop:GX_espace_temps_topo`, `ETT.tex:589`)
 
 * **`Precausality.topEnlarge`** — the relations of `P`, with every pair causally related in `M`
-  itself; **`NoGluing.SFATransfer.topTotal`** — the same with every pair chronologically related in
+  itself; **`SFATransfer.topTotal`** — the same with every pair chronologically related in
   `M` too. Both keep an open chronology (`topEnlarge_openChronology`, `topTotal_openChronology`).
 * **When they glue**, on a `T1` space: `topEnlarge P` glues iff `P` glues and already relates every
   pair in `M`, that is iff nothing was enlarged (`Precausality.topEnlarge_glues_iff`); for
@@ -166,8 +166,6 @@ theorem topEnlarge_glues_iff [T1Space M] :
     rwa [topEnlarge_eq_self ht]
 
 end Precausality
-
-namespace NoGluing
 
 /-! ### Every pair causally and chronologically related in `M` -/
 
@@ -408,7 +406,5 @@ theorem GX_maximal_not_unique :
   exact hnmin (h ▸ hmin)
 
 end TwoLines
-
-end NoGluing
 
 end Causal

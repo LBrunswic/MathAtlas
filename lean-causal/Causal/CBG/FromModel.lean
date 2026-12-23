@@ -592,13 +592,10 @@ theorem chartedCausality_absolutelyMinimal (hA : ∀ W : Opens Y, D.AbsolutelyMi
     (D.chartTransport_chartIso (chartAt Y x)).absolutelyMinimalOn le_rfl (hA _)
 
 /-- **The generated causality is absolutely minimal on every open set** (Level A
-`absolutelyMinimalOn`, kb/0014). `hGD` is not needed: `chartedPrecausality_glues`. -/
-theorem chartedCausality_absolutelyMinimalOn (hGD : ∀ e ∈ G, ChartIso D D e)
-    (hA : ∀ W : Opens Y, D.AbsolutelyMinimalOn W) (W : Opens M) :
+`absolutelyMinimalOn`), as every causality is. -/
+theorem chartedCausality_absolutelyMinimalOn (W : Opens M) :
     (chartedCausality D M).AbsolutelyMinimalOn W :=
-  absolutelyMinimalOn_of_locally (chartedCausality_absolutelyMinimal hA)
-    (fun x => ⟨chartSource (chartAt Y x), mem_chart_source Y x, fun _ hW =>
-      (chartedCausality_chartIso hGD hA x).absolutelyMinimalOn hW (hA _)⟩) W
+  (chartedCausality D M).absolutelyMinimalOn W
 
 end ChartedCausality
 
@@ -686,7 +683,7 @@ theorem isEMorphismOn_of_liftPropOn [ClosedUnderRestriction G] (hGD : ∀ e ∈ 
     · have := ((hO.rel_iff hGD hA (V ⊓ O) inter_subset_right U' rfl (CM.lt_mem_left hab)
         (CM.lt_mem_right hab)).2).1 hab
       exact CN.lt_mono hU'U this
-  have hmin := chartedCausality_absolutelyMinimalOn (M := M) hGD hA
+  have hmin := chartedCausality_absolutelyMinimalOn (D := D) (M := M)
   refine ⟨hcont, himgOpen, ?_, ?_, ?_⟩
   · intro V U hV hmaps x y hxy
     have hc := ((hmin V S (hS V hV) V le_rfl x y).1 hxy)
@@ -1147,7 +1144,7 @@ noncomputable def GermGeometry.ofLocalModelOfGermSlice (𝔐 : LocalModel.{u})
   isEMorphismOn_of_isMor h := LocalModel.isEMorphismOn_of_isMor h
   absolutelyMinimalOn {M} _ s W := by
     letI := s.1; haveI := s.2
-    exact chartedCausality_absolutelyMinimalOn 𝔐.chartIso_mem 𝔐.absolutelyMinimalOn_Y W
+    exact chartedCausality_absolutelyMinimalOn W
   isMor_inv {M N} _ _ _ {s t W f} h hinj := by
     letI := s.1; letI := t.1
     exact liftPropOn_invFunOn W.isOpen h hinj

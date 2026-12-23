@@ -5,6 +5,14 @@ import Causal.LinesReachable
 /-!
 # Remarks on tarentin spacetimes, `K^± = I^±` on Lorentzian manifolds, and two remarks on proofs
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `sourceLine`, `sourceLine_le_top`, `sourceLine_no_past`,
+`radialLine`, `radialLine_le_top`, `radialLine_isCausal`, `radialLine_Jminus_zero`,
+`radialLine_Jplus_zero`, `radialLine_tarentin`, `no_past_not_enough`, in
+`Causal.NoGluing.TarentinLines`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Target `T-ett-unanchored` (2026-11-20). No label is marked (SCOPE): Lorentzian manifolds and the
 Misner singularity are not in the library; the `E₀` model is (`Causal.E0`), read under OQ-34 and
 OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
@@ -49,9 +57,9 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
 
 * `cexemple:misner_tarentin`, the mechanism: `not_tarentin_of_no_past` (a point with no past near
   it whose causal future is not a neighbourhood of it), `not_tarentin_of_Jminus_eq`, its hypotheses
-  witnessed (`sourceLine_no_past`, non-local). **Finding**: "no past" alone does not exclude
-  tarentin — proved in Lean for non-local causalities only (`no_past_not_enough`, on `radialLine`);
-  for the paper's local causalities by a planar argument, unproved here (SCOPE).
+  witnessed on a precausality (`sourceLine_no_past`). **Finding**: "no past" alone does not exclude
+  tarentin — proved in Lean for precausalities that do not glue only (`no_past_not_enough`, on
+  `radialLine`); for causalities by a planar argument, unproved here (SCOPE).
 * `rem:tarentin_exemples`: assembly `tarentin_exemples` (Minkowski, `E_α`, the structure, and the
   mechanism above).
 * `cor:K_lorentzien`: `K_lorentzien` (absolutely minimal T1, `I^±(p) ≠ ∅`, **causally plain**),
@@ -82,9 +90,9 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
   `p = x`, so `J^+(x)` is a neighbourhood of `x`. The hypotheses of `not_tarentin_of_Jminus_eq`
   are satisfiable (`sourceLine_no_past`, `ℝ` with `y ≤ z ↔ y = z ∨ 0 ≤ y < z`, non-local).
   **Finding:** "a singular point has no past. Hence `M` is not tarentin" (`ETT.tex:1370–1371`) is
-  not a valid inference by itself. *In Lean, for non-local causalities only* (kb/0014, kb/0019):
+  not a valid inference by itself. *In Lean, for precausalities that do not glue only* (kb/0014, kb/0019):
   `radialLine` (on `ℝ`, `y ≤ z ↔ y = z ∨ |y| < |z|`, `y ≪ z ↔ |y| < |z|`, built with
-  `Causality.ofRelation`) is causal and tarentin with `J^-(0) = {0}` (`no_past_not_enough`). It is
+  `Precausality.ofRelation`) is causal and tarentin with `J^-(0) = {0}` (`no_past_not_enough`). It is
   tarentin at `0` *because* it is non-local: its relation `-s ≤ t`, `|s| < |t|`, crosses the
   origin, which no curve of `ℝ` does; the local line with the same time `|·|` is not tarentin at
   `0`. *For the paper's local causalities* the finding rests on a planar argument (the auditor's,
@@ -105,7 +113,7 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
 * `rem:terminology_borrowed_archytas_tarentum` reads tarentin as "every observer has a future and a
   past" (`ETT.tex:684–685`). Read weakly (`p ≤ x ≤ q` with `p, q` in any neighbourhood, `p = x`
   allowed) this is the definition. Read as `J^-(x) ≠ {x}` and `J^+(x) ≠ {x}` it does not follow
-  from tarentin: in Lean for non-local causalities (`no_past_not_enough`, kb/0019), and for local
+  from tarentin: in Lean for precausalities that do not glue (`no_past_not_enough`, kb/0019), and for local
   ones by the planar argument above (unproved here).
 * `rem:tarentin_exemples`. "Lorentzian manifolds are tarentin": instance `minkowski_tarentin`;
   "every `E_{≥0}`-manifold": the field `tarentin` of `SingularFlatAxioms` (`rem:sing_tarentin`,
@@ -163,173 +171,6 @@ theorem not_tarentin_of_Jminus_eq (hx : C.Jminus ⊤ {x} = {x}) (hJ : C.Jplus �
   exact hmem
 
 end Causality
-
-/-- `ℝ` with `y ≤ z ↔ y = z ∨ 0 ≤ y < z` and `y ≪ z ↔ 0 < y < z` in every open set
-(`Causality.ofRelation`, not local: kb/0014). The origin has no past and its causal future is
-`[0, ∞[`. -/
-def sourceLine : Causality ℝ :=
-  Causality.ofRelation (fun y z => y = z ∨ (0 ≤ y ∧ y < z)) (fun y z => 0 < y ∧ y < z)
-    (fun _ => Or.inl rfl)
-    (fun _ _ _ hxy hyz => by
-      rcases hxy with rfl | ⟨h0, hxy⟩
-      · exact hyz
-      · rcases hyz with rfl | ⟨-, hyz⟩
-        · exact Or.inr ⟨h0, hxy⟩
-        · exact Or.inr ⟨h0, hxy.trans hyz⟩)
-    (fun _ _ _ h₁ h₂ => ⟨h₁.1, h₁.2.trans h₂.2⟩)
-    (fun _ _ h => Or.inr ⟨h.1.le, h.2⟩)
-    (fun y => by
-      by_cases hy : 0 < y
-      · have h : {z : ℝ | 0 < y ∧ y < z} = Ioi y := by ext z; simp [hy]
-        rw [h]
-        exact isOpen_Ioi
-      · simp [hy])
-    (fun _ => isOpen_Ioo)
-
-theorem sourceLine_le_top {y z : ℝ} : sourceLine.le ⊤ y z ↔ y = z ∨ (0 ≤ y ∧ y < z) :=
-  ⟨fun h => h.2.2, fun h => ⟨trivial, trivial, h⟩⟩
-
-/-- **Witness of the hypotheses of `not_tarentin_of_Jminus_eq`** (kb/0011), at `x = 0` on
-`sourceLine`: `J^-(0) = {0}` and `J^+(0) = [0, ∞[` is not a neighbourhood of `0`; hence the line is
-not tarentin. -/
-theorem sourceLine_no_past :
-    sourceLine.Jminus ⊤ {0} = {0} ∧ sourceLine.Jplus ⊤ {0} ∉ 𝓝 (0 : ℝ) ∧
-      ¬ sourceLine.Tarentin := by
-  have hJm : sourceLine.Jminus ⊤ {0} = {0} := by
-    ext z
-    rw [Precausality.mem_Jminus_singleton, sourceLine_le_top, mem_singleton_iff]
-    constructor
-    · rintro (h | ⟨h0, h⟩)
-      · exact h
-      · exact absurd (h0.trans_lt h) (lt_irrefl _)
-    · exact Or.inl
-  have hJp : sourceLine.Jplus ⊤ {0} ∉ 𝓝 (0 : ℝ) := by
-    intro h
-    obtain ⟨ε, hε, hb⟩ := Metric.mem_nhds_iff.1 h
-    have hm : -(ε / 2) ∈ Metric.ball (0 : ℝ) ε := by
-      rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (half_pos hε)]
-      exact half_lt_self hε
-    have h' := hb hm
-    rw [Precausality.mem_Jplus_singleton, sourceLine_le_top] at h'
-    rcases h' with h' | ⟨-, h'⟩ <;> linarith
-  exact ⟨hJm, hJp, Causality.not_tarentin_of_Jminus_eq hJm hJp⟩
-
-/-! ### "No past" alone does not refute tarentin: the radial line -/
-
-/-- **The radial line**: `ℝ` with `y ≤ z ↔ y = z ∨ |y| < |z|` and `y ≪ z ↔ |y| < |z|` in every open
-set (`Causality.ofRelation`, not local: kb/0014, kb/0019). Time is `|·|`, the origin is a source;
-no curve of `ℝ` realises `-s ≤ t`, so this is not a topological spacetime in the paper's sheaf
-sense. -/
-def radialLine : Causality ℝ :=
-  Causality.ofRelation (fun y z => y = z ∨ |y| < |z|) (fun y z => |y| < |z|)
-    (fun _ => Or.inl rfl)
-    (fun _ _ _ hxy hyz => by
-      rcases hxy with rfl | hxy
-      · exact hyz
-      · rcases hyz with rfl | hyz
-        · exact Or.inr hxy
-        · exact Or.inr (hxy.trans hyz))
-    (fun _ _ _ h₁ h₂ => h₁.trans h₂)
-    (fun _ _ h => Or.inr h)
-    (fun _ => isOpen_lt continuous_const continuous_abs)
-    (fun _ => isOpen_lt continuous_abs continuous_const)
-
-theorem radialLine_le_top {y z : ℝ} : radialLine.le ⊤ y z ↔ y = z ∨ |y| < |z| :=
-  ⟨fun h => h.2.2, fun h => ⟨trivial, trivial, h⟩⟩
-
-theorem radialLine_isCausal : radialLine.IsCausal := by
-  intro y z hyz hzy
-  rw [radialLine_le_top] at hyz hzy
-  rcases hyz with h | h
-  · exact h
-  · rcases hzy with h' | h'
-    · exact h'.symm
-    · exact absurd (h.trans h') (lt_irrefl _)
-
-/-- The origin has no past: `J^-(0) = {0}`. -/
-theorem radialLine_Jminus_zero : radialLine.Jminus ⊤ {0} = {0} := by
-  ext z
-  rw [Precausality.mem_Jminus_singleton, radialLine_le_top, mem_singleton_iff]
-  constructor
-  · rintro (h | h)
-    · exact h
-    · simp at h
-      exact absurd h (not_lt.2 (abs_nonneg z))
-  · intro h
-    exact Or.inl h
-
-/-- The causal future of the origin is everything. -/
-theorem radialLine_Jplus_zero : radialLine.Jplus ⊤ {0} = univ := by
-  refine eq_univ_of_forall fun z => ?_
-  rw [Precausality.mem_Jplus_singleton, radialLine_le_top]
-  by_cases hz : z = 0
-  · exact Or.inl hz.symm
-  · exact Or.inr (by simpa using abs_pos.2 hz)
-
-/-- The radial line is tarentin. -/
-theorem radialLine_tarentin : radialLine.Tarentin := by
-  intro x U hU
-  obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.1 hU
-  by_cases hx : x = 0
-  · subst hx
-    refine ⟨0, hball (Metric.mem_ball_self hε), ε / 2, hball ?_, ?_⟩
-    · rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hε)]
-      exact half_lt_self hε
-    · have hsub : Ioo (-(ε / 2)) (ε / 2) ⊆ radialLine.diamond ⊤ 0 (ε / 2) := by
-        intro z hz
-        rw [Causality.mem_diamond, radialLine_le_top, radialLine_le_top]
-        refine ⟨?_, Or.inr ?_⟩
-        · by_cases hz0 : z = 0
-          · exact Or.inl hz0.symm
-          · exact Or.inr (by simpa using abs_pos.2 hz0)
-        · rw [abs_of_pos (half_pos hε)]
-          exact abs_lt.2 hz
-      exact mem_interior_iff_mem_nhds.2
-        (mem_of_superset (Ioo_mem_nhds (by linarith) (by linarith)) hsub)
-  · have hx0 : 0 < |x| := abs_pos.2 hx
-    set t : ℝ := min (1 / 2) (ε / (2 * |x|)) with ht
-    have ht0 : 0 < t := lt_min (by norm_num) (div_pos hε (by positivity))
-    have ht1 : t < 1 := lt_of_le_of_lt (min_le_left _ _) (by norm_num)
-    have htε : |x| * t < ε := by
-      have hle : t ≤ ε / (2 * |x|) := min_le_right _ _
-      calc |x| * t ≤ |x| * (ε / (2 * |x|)) := mul_le_mul_of_nonneg_left hle hx0.le
-        _ = ε / 2 := by field_simp
-        _ < ε := half_lt_self hε
-    have hp : |x * (1 - t)| = |x| * (1 - t) := by
-      rw [abs_mul, abs_of_pos (by linarith : (0 : ℝ) < 1 - t)]
-    have hq : |x * (1 + t)| = |x| * (1 + t) := by
-      rw [abs_mul, abs_of_pos (by linarith : (0 : ℝ) < 1 + t)]
-    refine ⟨x * (1 - t), hball ?_, x * (1 + t), hball ?_, ?_⟩
-    · rw [Metric.mem_ball, Real.dist_eq, show x * (1 - t) - x = -(x * t) by ring, abs_neg,
-        abs_mul, abs_of_pos ht0]
-      exact htε
-    · rw [Metric.mem_ball, Real.dist_eq, show x * (1 + t) - x = x * t by ring, abs_mul,
-        abs_of_pos ht0]
-      exact htε
-    · have hO : IsOpen {z : ℝ | |x * (1 - t)| < |z| ∧ |z| < |x * (1 + t)|} :=
-        (isOpen_lt continuous_const continuous_abs).inter
-          (isOpen_lt continuous_abs continuous_const)
-      have hsub : {z : ℝ | |x * (1 - t)| < |z| ∧ |z| < |x * (1 + t)|} ⊆
-          radialLine.diamond ⊤ (x * (1 - t)) (x * (1 + t)) := by
-        intro z hz
-        rw [Causality.mem_diamond, radialLine_le_top, radialLine_le_top]
-        exact ⟨Or.inr hz.1, Or.inr hz.2⟩
-      have hxmem : x ∈ {z : ℝ | |x * (1 - t)| < |z| ∧ |z| < |x * (1 + t)|} := by
-        refine ⟨?_, ?_⟩
-        · rw [hp]; nlinarith
-        · rw [hq]; nlinarith
-      exact mem_interior_iff_mem_nhds.2 (mem_of_superset (hO.mem_nhds hxmem) hsub)
-
-/-- **Finding on `cexemple:misner_tarentin`, for non-local causalities** (kb/0014, kb/0019): a
-point with no past does not by itself refute tarentin. The radial line is causal and tarentin,
-its origin has `J^-(0) = {0}`, and (as `not_tarentin_of_no_past` requires it not to be) `J^+(0)`
-is a neighbourhood of `0`. It is tarentin at `0` only because it is not local (its relation crosses
-the origin); for local causalities see the planar argument of the module's SCOPE (unproved). -/
-theorem no_past_not_enough :
-    ∃ C : Causality ℝ, C.Tarentin ∧ C.IsCausal ∧ C.Jminus ⊤ {0} = {0} ∧
-      C.Jplus ⊤ {0} ∈ 𝓝 0 :=
-  ⟨radialLine, radialLine_tarentin, radialLine_isCausal, radialLine_Jminus_zero,
-    radialLine_Jplus_zero ▸ univ_mem⟩
 
 /-! ### `rem:tarentin_exemples` -/
 

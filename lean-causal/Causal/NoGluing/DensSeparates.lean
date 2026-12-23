@@ -7,7 +7,7 @@ import Causal.NoGluing.Dens
 Programme target `T-abs-gluing-retype-dens` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2, item 4). No label of `ETT.tex` is certified by this file. ETT-layer imports only. It
 restates `Causal.DensSeparates` and `Causal.Ers464WithoutArc`'s theorem on
-`Causal.DensWitness.densCausality`, for the precausality `NoGluing.DensWitness.densCausality`.
+`Causal.DensWitness.densCausality`, for the precausality `DensWitness.densCausality`.
 
 * **`densCausality_separates`** — each of the 20 ladder nodes of the original is decided on the
   density precausality, with `OpenChronology` as first conjunct. It is globally hyperbolic and
@@ -45,8 +45,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace
 
@@ -158,7 +156,5 @@ theorem densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noAr
       clampAgree V} (⊤ ⊓ ersWitnessIoo) := ⟨hdev, fun V hV => hV.le⟩
   exact ⟨densCausality_not_causallyArcConnected, hagree, hgr.isLUB.sSup_eq, hgr,
     clampAgree_of_subset subset_rfl⟩
-
-end NoGluing
 
 end Causal

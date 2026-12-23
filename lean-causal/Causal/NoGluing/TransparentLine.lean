@@ -8,11 +8,10 @@ import Causal.NoGluing.Basic
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-172, DEC-308, DEC-309;
 `lean-causal/docs/GLUING-DESIGN.md`, § 4, step 2). ETT-layer imports only, no model, no metric notion.
 Not marked: `cexemple:point_transparent` — `ETT.tex:472`, `rem:minimalite_non_hereditaire` —
-`ETT.tex:485` (the mark stays with `Causal.TransparentLine` until the author has read the label on
-precausalities). It restates, for the precausality `NoGluing.transparentLine`, every theorem of
+`ETT.tex:485` (unmarked everywhere until the author has read the label on
+precausalities). It restates, for the precausality `transparentLine`, every theorem of
 `Causal.TransparentLine`, `Causal.GluingGeneric.{Basic, Pullback, Generated}`,
-`Causal.GluingCausality` and `Causal.GluingModels.Minimal` on the causality `Causal.transparentLine`,
-under the same name with `NoGluing` after `Causal`.
+`Causal.GluingCausality` and `Causal.GluingModels.Minimal` on the former causality `Causal.transparentLine`, under the same name.
 
 > Endow $M=\RR$ with the following causality: for $\W$ open and $x,y\in \W$,
 > $$x\leq_\W y \iff x\leq y \text{ and } [x,y]\subset \W\cup\{0\}, \qquad
@@ -44,14 +43,12 @@ under the same name with `NoGluing` after `Causal`.
   all absolutely minimal: it is stated on `GluedCausality`.
 * The topological lemmas `isOpen_transparent_right`, `isOpen_transparent_left`,
   `Icc_subset_union_of_trans`, `Icc_subset_or_cross` and the open set `realMinusZero` are those of
-  `Causal.TransparentLine`: they name no relation, and stay there when the causality is deleted.
+  `Causal.TransparentLine`: they name no relation, and stay there.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Relation
 
@@ -371,7 +368,5 @@ theorem point_transparent_glued :
       ∀ (M : Type u) [TopologicalSpace M] (C : GluedCausality M) (W : Opens M),
         (C.onOpen W).toPrecausality.AbsolutelyMinimal :=
   ⟨point_transparent.2, transparentLine_not_glues.2, fun _ _ C W => C.onOpen_absolutelyMinimal W⟩
-
-end NoGluing
 
 end Causal

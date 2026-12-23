@@ -70,8 +70,8 @@ causal closedness, `J^±(S)` closed) may be needed. What is proved: `J(p,q)` is 
 * The precausality of `C.reflChrono` is `C.toPrecausality.reflChrono`, which glues when that of `C`
   does (`Precausality.reflChrono_glues`); that of the counterexample is `chronoMinkowskiPre n`, which
   glues (`chronoMinkowskiPre_glues`).
-* The counterexample is a **local** causality (absolutely minimal, kb/0014): not an artefact of
-  the missing gluing axiom. It satisfies the paper's definition of a topological spacetime
+* The counterexample is a **local** causality (absolutely minimal, kb/0014): it glues, as
+  every causality (DEC-167). It satisfies the paper's definition of a topological spacetime
   (`ETT.tex:254–255`) and every hypothesis of `theo:geroch` in both readings of local causal
   convexity.
 * The repaired form is a **conjecture offered for the author's ruling**, not the paper's
@@ -152,6 +152,7 @@ def reflChrono (C : Causality M) : Causality M where
   le_of_lt h := Or.inr h
   isOpen_lt_right := C.isOpen_lt_right
   isOpen_lt_left := C.isOpen_lt_left
+  glues := Precausality.reflChrono_glues C.glues
 
 theorem reflChrono_toPrecausality (C : Causality M) :
     C.reflChrono.toPrecausality = C.toPrecausality.reflChrono := rfl

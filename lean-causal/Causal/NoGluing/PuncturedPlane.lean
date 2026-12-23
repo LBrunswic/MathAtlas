@@ -9,9 +9,8 @@ import Causal.NoGluing.Measures
 Programme target `T-abs-gluing-retype-constructions` (DEC-167, DEC-309;
 `lean-causal/docs/GLUING-DESIGN.md`, §§ 3–4, step 2). Not marked: `rem:K_plongement_hypotheses` —
 `ETT.tex:951`. ETT-layer imports only, no model, no metric notion. It restates, for the precausality
-`NoGluing.puncturedPlane`, every theorem of `Causal.LinesReachable`, `Causal.GluingModels.NonMinimal`
-and `Causal.GluingGeneric.OfRelation` on the causality `Causal.puncturedPlane`, under the same name
-with `NoGluing` after `Causal`.
+`puncturedPlane`, every theorem of `Causal.LinesReachable`, `Causal.GluingModels.NonMinimal`
+and `Causal.GluingGeneric.OfRelation` on the former causality `Causal.puncturedPlane`, under the same name.
 
 > Neither hypothesis can be dispensed with. Without $(a)$ one only gets
 > $x\in \overline{J^-(y)}$; global hyperbolicity supplies $(a)$ through Proposition
@@ -134,8 +133,6 @@ theorem Jplus_subset_closure_Iplus_of_pushUp (hU : P.PushUp)
   exact Jminus_subset_closure_Iminus_of_pushUp (P := P.dual) hU' hZ
 
 end Precausality
-
-namespace NoGluing
 
 open Causal.PuncturedPlane (R S R_refl R_trans S_trans S_R isOpen_S isOpen_S_right isOpen_S_left
   exists_shift xm xp tendsto_shift)
@@ -313,7 +310,5 @@ theorem hypothesis_a_needed :
     Kminus_xm_subset, Kplus_xp_subset, not_le_xm_xp⟩
   rw [h.closure_eq] at hcl
   exact hnot hcl
-
-end NoGluing
 
 end Causal

@@ -71,11 +71,11 @@ function and extending causal curves, and is neither locally push-up nor push-up
   minimal); it is the first witness of the ladder lacking local push-up (whose `[[open]]` notes
   read "no Lean model lacks local push-up"), and it also shows that `lem:pushup_local`'s cover
   cannot be dropped. Absolute minimality: the gated line
-  (`gateLine_separates_pushUp`, `Causal/GateLineLocal.lean`), in the reading without gluing only.
-* **What follows for the gluing reading** (OQ-18, OQ-67 (b); not a ruling): if every causality is
-  absolutely minimal, local and global push-up coincide on `T1` spaces, and local and global causal
-  openness (both forms) coincide outright, so the gated and jump lines separate them only without
-  gluing (kb/0073). The half-chronological line's separations hold in either reading.
+  (`gateLine_separates_pushUp`, `Causal.NoGluing.GateLine`), a precausality.
+* **What follows from gluing** (DEC-167, DEC-308): every causality is
+  absolutely minimal, so local and global push-up coincide on `T1` spaces, and local and global causal
+  openness (both forms) coincide outright, so the gated and jump lines separate them for
+  precausalities only (kb/0073). The half-chronological line glues: its separations are of causalities.
 * **Properties of the half-chronological line reading `≤` only** are the timelike line's by
   definitional equality (kb/0052), except those passing through the structure `CausalCurveIn`,
   which is indexed by the causality: `halfChronoLine_inextensible_id` re-proves the timelike
@@ -330,6 +330,7 @@ def veeCausality : Causality Vee where
   isOpen_lt_left U y := by
     rw [Vee.isOpen_iff]
     exact ⟨fun h => ⟨h.1, by decide, h.2.2⟩, fun h => absurd rfl h.2.1⟩
+  glues := veePrecausality_glues
 
 theorem veeCausality_toPrecausality : veeCausality.toPrecausality = veePrecausality := rfl
 

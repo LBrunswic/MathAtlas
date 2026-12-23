@@ -1,19 +1,12 @@
 # The gluing refactor of `Causal.Causality` (DEC-167)
 
 The design of T-abs-gluing-design (2026-12-23). It binds T-abs-gluing-retype, T-abs-gluing-field,
-T-lad-gluing-reading and T-bind-gluing. Done so far (2026-12-23): the base of step 1 (T-abs-gluing-defs), its first group, the 11 constructors
-on one space or along one map (T-abs-gluing-pre-constructors; its Probe.lean fills the future fields), its
-second, the 11 gluings of causalities (T-abs-gluing-pre-pushouts; the same), its third, the 15 lines and
-small spaces (T-abs-gluing-pre-lines; the same), its fourth, the 12 planes, arcs and fans
-(T-abs-gluing-pre-planes; the same), its fifth, the 9 static spacetimes and metrics on ℝ^{1+n}
-(T-abs-gluing-pre-static; the same), its sixth and last, the 9 flat, singular and E₀ models
-(T-abs-gluing-pre-flat; the same), and the whole of step 2
-(`Causal.NoGluing.*`; T-abs-gluing-retype and its parts -chains, -constructions, -dens). Before step 3 read
-their four REPORTs: `step3_keep`, `step3_delete`, `step3_moves`, `citations_to_repoint`, and the renamings of
-the two refutations of `CauchyPgcdAbstract`. New construction sites since the inventory:
-`connectedLinearCausality`, `allRelatedCausality`, `twoWayFibres`, `pathRelated`, `arcCausality γ hγ`,
-`galileoPoint`, `longCausality`, `pointCausality`, `puncturedChronology`, `twoWayLine`, `puncturedPlaneCurve`; each has its gluing proof on its
-precausality. Two results changed what gluing means for the library: on a Hausdorff second countable space a
+T-lad-gluing-reading and T-bind-gluing. **Steps 1 to 3 are done** (2026-12-23): `Causality` and
+`LocalCausality` have the field `glues`; the objects that do not glue are precausalities, in the modules
+`Causal.NoGluing.*` and in the namespace `Causal`. What each removed name became is in
+`campaign/T-abs-gluing-field/REPORT.json`. Step 4 is T-lad-gluing-reading, then T-bind-gluing.
+
+Two results changed what gluing means for the library: on a Hausdorff second countable space a
 globally hyperbolic open set that glues realises `≤` by causal curves (`Causal.GluedArcs`), and
 `CauchyPgcdAbstract` holds for causalities that glue, under second countability (`Causal.GluedPgcd`).
 
@@ -119,17 +112,15 @@ Constructors that do not always glue:
   Hausdorff space it glues only on the diagonal (`ofRelation_absolutelyMinimalOn_all_iff`). The
   closer reads each use; one that glues stays a `Causality` through its own gluing proof. The two uses
   that glue, `diagonalCausality` and `pointSpace`, no longer go through it (T-abs-gluing-pre-lines).
-- `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc. Since
-  T-abs-gluing-pre-planes that form is `arcPre`, with `arcPre_glues`, in `Causal/GHWithoutTarentin.lean`; it
-  equals `NoGluing.arcPrecausality` by `rfl`. Step 3 keeps one: the definition and its gluing proof where they
-  are, above the site, under the name `arcPrecausality`, which some twelve restated theorems carry; the copy
-  in `Causal/NoGluing/Arcs.lean` goes and those theorems stay there. `GHWithoutTarentin` then needs no import
-  of the restated modules, contrary to `step3_moves` of T-abs-gluing-retype-constructions.
+- `arcCausality γ hγ` takes `hγ : ∀ i, Continuous (γ i)`; `arcPrecausality γ` takes any arc. Both, with
+  `arcPrecausality_glues`, are in `Causal/GHWithoutTarentin.lean`; the theorems on the precausality are in
+  `Causal/NoGluing/Arcs.lean` (`arcPrecausality_*`, `ArcCoherent.precausality_*`), those on the causality keep
+  their names and take `hγ`.
 - `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A; `spokesPrecausality A` glues when A contains
   c • z for z ∈ A, 0 < c ≤ 1, so for a cone (`spokesPrecausality_glues`), and not for A = {1} ⊆ ℝ
-  (`Probe.spokes_singleton_not_glues`, `campaign/T-abs-gluing-pre-static/Probe.lean`). In step 3 the
+  (`Probe.spokes_singleton_not_glues`, `campaign/T-abs-gluing-pre-static/Probe.lean`). The
   definition takes that hypothesis; the general form stays as `spokesPrecausality`.
-- `Causality.pullback` glues for an open map only; its general form is conditional too.
+- `Causality.pullback` takes an open map; its general form is `Precausality.pullback`.
 - `Causal/DiamondConfinement.lean` built inside a proof a causality that does not glue
   (`Probe.oldWitness_not_glues`, `campaign/T-abs-gluing-pre-planes/Probe.lean`). The theorem now rests on
   `twoWayLine`, which glues (T-abs-gluing-pre-planes); its statement is unchanged.
@@ -207,8 +198,8 @@ existing file edited, so this step is not exclusive. It splits into four targets
    glue. The target reports whether the abstract statement is open for them, and the ETT row that
    cites the refutation is re-read.
 
-Each target lists the predicates it copies. The naming rule: insert `NoGluing` after `Causal` and
-keep the rest, so `Causal.gateLine_separates_pushUp` is restated as
+Each target lists the predicates it copies. The naming rule of step 2 (step 3 dropped the
+namespace `NoGluing`): insert `NoGluing` after `Causal` and keep the rest, so `Causal.gateLine_separates_pushUp` is restated as
 `Causal.NoGluing.gateLine_separates_pushUp`, and `Causal.GluingModels.pointedLine_not_minimal` as
 `Causal.NoGluing.GluingModels.pointedLine_not_minimal`. A theorem that joins a gluing half and a
 non-gluing half is split, and the gluing half is stated on `Causality` (`deux_pushup`,
@@ -226,7 +217,9 @@ on a precausality only: `Causal.puncturedPlaneCurve_hypothesis_a_needed` for `Ca
 `StrongCausalityLiftsCurves`. It adds one construction site, `puncturedPlaneCurve`, with
 `puncturedPlaneCurvePre_glues`.
 
-**Step 3: the field (T-abs-gluing-field).** Atomic and exclusive, after steps 1 and 2 and after
+**Step 3: the field (T-abs-gluing-field).** Done 2026-12-23, as follows, but for three points: the theorems on
+coherent arcs on a precausality are `ArcCoherent.precausality_*`; the module `Causal.PushUpNotOpen`, left empty, is
+gone; the fields on absolute minimality of `CBG.LocalModel` and `CBG.PreGeometry` stay, redundant. Atomic and exclusive, after steps 1 and 2 and after
 T-abs-hoist-cbg-geometry, which edits the CBG structures.
 
 1. Add the field to `Causality` and the matching one to `LocalCausality`.

@@ -6,6 +6,15 @@ import Mathlib.CategoryTheory.Iso
 /-!
 # Causal isomorphisms and what they transport; causality from a function increasing along `≤`
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `IsCausalIso.isTimeFunctionOrder_comp_iff`, in
+`Causal.NoGluing.OrderLine`; `doubledLine`, `doubledLine_isTimeFunction_fst`,
+`doubledLine_not_isCausal`, `exists_isTimeFunction_not_isCausal`, in
+`Causal.NoGluing.ChainsDoubledLine`. The doubled line is a precausality with an open
+chronology; `exists_isTimeFunction_not_isCausal` is about a causality, `ℝ × ℝ` with each vertical
+fibre run both ways.
+
 Programme target `T-abs-causal-iso-invariance` (layer 1, `programme/roadmap.toml`): ETT-layer
 imports only (`Causal.CauchyExtension`, `Causal.LadderLocal`, `Causal.GXStructure`), no model,
 no metric. No label of
@@ -246,6 +255,7 @@ def Causality.transport (C : Causality M) (e : M ≃ₜ N) : Causality N where
   le_of_lt h := C.le_of_lt h
   isOpen_lt_right _ a := (C.isOpen_lt_right _ (e.symm a)).preimage e.symm.continuous
   isOpen_lt_left _ a := (C.isOpen_lt_left _ (e.symm a)).preimage e.symm.continuous
+  glues := Precausality.transport_glues C.glues e
 
 theorem Causality.transport_toPrecausality (C : Causality M) (e : M ≃ₜ N) :
     (C.transport e).toPrecausality = C.toPrecausality.transport e := rfl
@@ -900,14 +910,6 @@ theorem isTimeFunction_comp_iff {T : N → ℝ} :
   have hTe : (T ∘ e) ∘ e.symm = T := funext fun a => by simp
   rwa [hTe] at this
 
-/-- The same for the alternative reading (b) of `defi:fonction_temps` (`IsTimeFunctionOrder`). -/
-theorem isTimeFunctionOrder_comp_iff {T : N → ℝ} :
-    C.IsTimeFunctionOrder (T ∘ e) ↔ D.IsTimeFunctionOrder T := by
-  refine ⟨fun hT => ?_, fun hT => StrongMorphism.comp hT h.strong⟩
-  have := StrongMorphism.comp hT h.strong_symm
-  have hTe : (T ∘ e) ∘ e.symm = T := funext fun a => by simp
-  rwa [hTe] at this
-
 theorem isCauchyTimeFunction_comp_iff {T : N → ℝ} :
     C.IsCauchyTimeFunction (T ∘ e) ↔ D.IsCauchyTimeFunction T := by
   refine ⟨fun hT => ⟨h.isTimeFunction_comp_iff.1 hT.1, fun c hc => ?_⟩,
@@ -962,69 +964,6 @@ theorem IsCausalIso.isCausal_of_timeFunction {C : Causality M} {D : Causality N}
     (h : IsCausalIso C D e) {α : Type*} [Preorder α] {T : M → α}
     (hT : ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) : D.IsCausal :=
   h.isCausal_iff.1 (Causality.isCausal_of_timeFunction hT)
-
-/-! ### ETT's time function does not make the causality causal -/
-
-/-- The doubled line `ℝ × Bool`: `p ≤_U q` iff `p = q ∈ U`, or `p.1 ≤ q.1` and the two fibres
-over `[p.1, q.1]` lie in `U`; no chronology. -/
-def doubledLine : Causality (ℝ × Bool) where
-  le U p q := (p = q ∧ p ∈ U) ∨ (p.1 ≤ q.1 ∧ Icc p.1 q.1 ×ˢ (univ : Set Bool) ⊆ U)
-  lt _ _ _ := False
-  le_mem_left h := by
-    rcases h with ⟨-, hp⟩ | ⟨hpq, hsub⟩
-    · exact hp
-    · exact hsub ⟨left_mem_Icc.2 hpq, trivial⟩
-  le_mem_right h := by
-    rcases h with ⟨rfl, hp⟩ | ⟨hpq, hsub⟩
-    · exact hp
-    · exact hsub ⟨right_mem_Icc.2 hpq, trivial⟩
-  lt_mem_left h := h.elim
-  lt_mem_right h := h.elim
-  le_refl hx := Or.inl ⟨rfl, hx⟩
-  le_trans := @fun U p q r h₁ h₂ => by
-    rcases h₁ with ⟨rfl, -⟩ | ⟨h1, s1⟩
-    · exact h₂
-    · rcases h₂ with ⟨rfl, -⟩ | ⟨h2, s2⟩
-      · exact Or.inr ⟨h1, s1⟩
-      · refine Or.inr ⟨h1.trans h2, fun z hz => ?_⟩
-        rcases le_total z.1 q.1 with hz' | hz'
-        · exact s1 ⟨⟨hz.1.1, hz'⟩, hz.2⟩
-        · exact s2 ⟨⟨hz', hz.1.2⟩, hz.2⟩
-  lt_trans h _ := h
-  le_mono := @fun U V hVU p q h' => by
-    rcases h' with ⟨rfl, hp⟩ | ⟨h1, s1⟩
-    · exact Or.inl ⟨rfl, hVU hp⟩
-    · exact Or.inr ⟨h1, fun z hz => hVU (s1 hz)⟩
-  lt_mono _ _ _ h' := h'
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
-
-theorem doubledLine_isTimeFunction_fst : doubledLine.IsTimeFunction Prod.fst := by
-  refine (⟨continuous_fst, isOpenMap_fst, ?_, fun _ _ _ _ _ h => h.elim⟩ :
-    StrongMorphism doubledLine timelikeLine Prod.fst)
-  intro O V hV p q hpq
-  rcases hpq with ⟨rfl, hp⟩ | ⟨h1, s1⟩
-  · have hp' : p ∈ (V : Set (ℝ × Bool)) := hp
-    rw [hV] at hp'
-    exact ⟨le_rfl, by simpa using hp'⟩
-  · refine ⟨h1, fun z hz => ?_⟩
-    have hz' : ((z, true) : ℝ × Bool) ∈ (V : Set (ℝ × Bool)) := s1 ⟨hz, trivial⟩
-    rw [hV] at hz'
-    exact hz'
-
-theorem doubledLine_not_isCausal : ¬ doubledLine.IsCausal := by
-  intro h
-  have hle : ∀ b b' : Bool, doubledLine.le ⊤ ((0 : ℝ), b) ((0 : ℝ), b') :=
-    fun _ _ => Or.inr ⟨le_rfl, fun _ _ => trivial⟩
-  have := h (hle false true) (hle true false)
-  simp at this
-
-/-- **A time function in the sense of `defi:fonction_temps` does not make the causality causal**:
-it is non-decreasing along `≤`, not strictly increasing. -/
-theorem exists_isTimeFunction_not_isCausal :
-    ∃ (C : Causality (ℝ × Bool)) (T : ℝ × Bool → ℝ), C.IsTimeFunction T ∧ ¬ C.IsCausal :=
-  ⟨doubledLine, Prod.fst, doubledLine_isTimeFunction_fst, doubledLine_not_isCausal⟩
 
 /-! ### Witnesses -/
 

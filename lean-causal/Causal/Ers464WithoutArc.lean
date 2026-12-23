@@ -4,6 +4,13 @@ import Causal.CBG.SubExtensionAbstract
 /-!
 # ERS19 Theorem 4.64 and its corollaries with "GHD" read "`S` Cauchy", without arc-connectedness
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said:
+`densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc`, in
+`Causal.NoGluing.DensSeparates`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Programme target `T-abs-ers-4-64-without-arc` (`programme/roadmap.toml`; layer 1: ETT-layer
 imports only, `Causal.Ers475CauchyForm` and, for the witnesses, `Causal.CBG.SubExtensionAbstract`;
 no model; no metric notion in a statement). Source: Eperon–Reall–Sbierski, arXiv 1802.03020,
@@ -101,7 +108,7 @@ Against the paper. Rows not listed are the trade forms', carried unchanged (`hgl
   `corollaries` run the 4.64 (three forms), 4.67, 4.69, 4.71 and 4.73 forms on it.
   `timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc` is the timelike
   line's proper instance. `densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc`
-  takes the non-local `densCausality` of `Causal.CBG.SubExtensionAbstract`. There `harc` fails,
+  takes the precausality `densCausality` of `Causal.NoGluing.Dens`, which does not glue. There `harc` fails,
   so the trade forms do not apply, while the `…_noArc` forms do. `S = {0}` is acausal there, so
   the originals of `Causal.ErsUniqueness` still apply: a configuration with `S` Cauchy and not
   acausal is not given. Cor 4.68's forms (which do not ask `u₂` a development) and the m-GHD
@@ -380,7 +387,6 @@ theorem ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable_noArc [T2Space M
 
 end Causality
 
-
 section Developments
 
 variable {β : Type v} {sol : Opens M → (M → β) → Prop} {cau : (M → β) → Causality M}
@@ -611,30 +617,5 @@ theorem timelikeLine_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc
         (⊤ ⊓ ersWitnessIoo) ∧
       clampAgree ersWitnessIoo :=
   conclusions (D := timelikeLine) (fun h => h.1) fun h => h
-
-open ErsNoArcWitness in
-/-- **The `…_noArc` forms apply where the trade forms do not** (kb/0011): `densCausality`
-(`Causal.CBG.SubExtensionAbstract`: `x ≤_U y` iff `x ≤ y`, `x, y ∈ U` and `U` fills at least half
-of `]x, y]`) is not causally arc-connected on `ℝ` (it is not even absolutely minimal:
-`0 ≤ 1` in `]-1/4, 1/4[ ∪ ]1/2, 5/4[`), so `harc` fails and the trade forms of
-`Causal.Ers464SecondCountable` do not apply; it goes up and contains the timelike line's
-relations, so the hypotheses of the 4.64 (two forms), 4.67 and 4.69 `…_noArc` forms hold on the
-witness data, and they give their conclusions (4.71/4.73 follow from `corollaries`, not stated
-here; 4.68's `hdis` fails on this data; the 4.68 and m-GHD forms are witnessed in
-`Causal.ErsWitnesses` and `Causal.ErsSCWitnesses`). (`{0}` is acausal there, so the originals of `Causal.ErsUniqueness` apply too.) -/
-theorem densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc :
-    ¬ DensWitness.densCausality.CausallyArcConnectedOn ⊤ ∧
-      clampAgree (⊤ ⊓ ersWitnessIoo) ∧
-      DensWitness.densCausality.maxCommonDevelopment ({0} : Set ℝ) ⊤ ersWitnessIoo clampAgree =
-        ⊤ ⊓ ersWitnessIoo ∧
-      IsGreatest {V | DensWitness.densCausality.IsCommonDevelopment ({0} : Set ℝ) ⊤ ersWitnessIoo
-        clampAgree V} (⊤ ⊓ ersWitnessIoo) ∧
-      clampAgree ersWitnessIoo := by
-  refine ⟨fun h => ?_, conclusions (D := DensWitness.densCausality)
-    (fun h => (DensWitness.densCausality_le.1 h).1) DensWitness.densCausality_le_of_timelike⟩
-  -- the ladder step `causally_arc_connected ⇒ absolutely_minimal`
-  have h' : DensWitness.densCausality.CausallyArcConnected := h
-  have hmin : DensWitness.densCausality.AbsolutelyMinimal := by causal_ladder
-  exact DensWitness.not_absolutelyMinimalOn_witness.1 (Precausality.absolutelyMinimal_iff.1 hmin)
 
 end Causal

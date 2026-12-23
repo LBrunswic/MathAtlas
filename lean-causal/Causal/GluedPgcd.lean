@@ -53,7 +53,7 @@ surface.
 | `i₁`, `i₂` Cauchy embeddings | ✓ carried |
 | `IsRigid C₁ C₂` | ⚠ weakened: `IsInjRigid C₁ C₂`, injective morphisms only; it cannot be dropped (`timelikeLine_not_isInjRigid`) |
 | (none) `M₁`, `M₂` second countable | ⚠ strengthened: instances; ETT's (`ETT.tex:255`), and needed (`Causal.LongRayPgcd`) |
-| (none) gluing | ⚠ strengthened: `C₁.Glues`, ETT's (DEC-167), and needed (`NoGluing.not_cauchyPgcdAbstract`); nothing asked of `C₀`, `C₂`, or the carriers |
+| (none) gluing | ⚠ strengthened: `C₁.Glues`, ETT's (DEC-167), and needed (`not_cauchyPgcdAbstract`); nothing asked of `C₀`, `C₂`, or the carriers |
 
 ## SCOPE (disclosed)
 

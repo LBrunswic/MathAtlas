@@ -97,8 +97,8 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
   subsets of `M` onto open subsets of models. gx's `X_A`-charts (connected image, centred at a
   point sent into `S_α`) are among them (`isAEChart_iff_isAEMorphism`), so the conclusion covers
   them; over fewer charts the conclusion is weaker.
-* **Uniqueness** is false in the library's gluing-free reading of `defi:causalite` already for
-  `(G,X)`-manifolds (`GX_maximal_not_unique`, `Causal.GXStructure`); proved among absolutely
+* **Uniqueness** is false among precausalities (no gluing) already for
+  `(G,X)`-manifolds (`GX_maximal_not_unique`, `Causal.NoGluing.TopEnlarge`); proved among absolutely
   minimal causalities, for which one isomorphic chart at each point suffices.
 * **The remark.** Where `f` is a local homeomorphism it reads in `X_A`-charts as an `X_A`-chart,
   so the proposition's causalities make it a local isomorphism. At a branch point it is not, and

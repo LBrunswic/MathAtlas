@@ -2238,11 +2238,19 @@ class DualRuleCoverage(unittest.TestCase):
         with open(ld.DUAL_TEST, encoding="utf-8") as fh:
             cls.dual_test = fh.read()
         cls.dt = drc.parse_dual_test(cls.dual_test)
+        with open(ld.RULES, encoding="utf-8") as fh:
+            cls.facts = drc.parse_facts(fh.read())
         cls.ix, cls.data = ld.lean_index(), ld.load()
         cls.edges = ld.dual_lits(cls.data, cls.ix)[4]
 
     def _by(self, kid):
         return next(k for k in self.keys if k["id"] == kid)
+
+    def _rules(self, partner):
+        """The rules of an EXCEPTION's partner: a dual key's, or a fact's (`fact:<id>`)."""
+        if partner.startswith(drc.FACT):
+            return set(self.facts[partner[len(drc.FACT):]])
+        return {r["name"] for r in self._by(partner)["rules"]}
 
     def test_the_keys_and_rules_read_off_dual_are_the_emitters(self):
         rev, intro, faults = ld.dual_keys(self.data, self.ix)
@@ -2264,7 +2272,18 @@ class DualRuleCoverage(unittest.TestCase):
     def test_the_derived_examples_and_each_keys_own(self):
         exs = self.dt["examples"]
         kinds = [e["kind"] for e in exs]
-        self.assertEqual([kinds.count(k) for k in ("single", "conj", "intro", "pair")], [72, 7, 6, 6])
+        # what the ladder's model says DualTest derives, read here off dual_close (not off the text), so
+        # that an example the parser drops or misreads fails whatever the ladder's size
+        forms, ids, two, one, edges = ld.dual_lits(self.data, self.ix)
+        single = [([(a, s)], (b, 1 - s)) for a in ids for s in (0, 1) for b in ids
+                  if (b, 1 - s) in ld.dual_close({(a, s)}, edges, two, one)]
+        conj = [([(x, 0 if x in two else 1) for x in e["from"]], (e["to"], 1)) for e in edges
+                if isinstance(e["from"], list) and len(e["from"]) > 1 and set(e["from"]) & set(two)]
+        self.assertEqual([(e["lhs"], e["rhs"]) for e in exs if e["kind"] == "single"], single)
+        self.assertEqual([(e["lhs"], e["rhs"]) for e in exs if e["kind"] == "conj"], conj)
+        self.assertTrue(single and conj)
+        self.assertEqual([kinds.count(k) for k in ("intro", "pair")],
+                         [2 * sum(1 for k in self.keys if k["kind"] == x) for x in ("intro", "pair")])
         self.assertEqual(len(exs), self.dual_test.count(drc.PROBE_TAIL) - self.dual_test.count("fail_if_success"))
         self.assertTrue(all(e["text"] == self.dual_test.split("\n")[e["line"] - 1] for e in exs))
         for k in self.keys:
@@ -2307,13 +2326,14 @@ class DualRuleCoverage(unittest.TestCase):
                                      "  fail_if_success have : %s := by causal_ladder" % pair["goal"], "  trivial"])
 
     def test_the_shipped_plan(self):
-        runs = drc.plan(self.keys, self.dt, edges=self.edges)
+        runs = drc.plan(self.keys, self.dt, edges=self.edges, facts=self.facts)
         self.assertEqual([n for n, *_ in runs][:3], ["baseline", "is_causal", "strongly_causal"])
         self.assertEqual(len(runs), 1 + 25 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
         name, _, text, meta = next(r for r in runs if r[0] == "causally_open")
         bl = drc.blocks(text)
         roles = [b[0] for b in bl]
-        self.assertEqual([roles.count(r) for r in ("pre", "own", "probe", "control")], [2, 2, 89, 1])
+        self.assertEqual([roles.count(r) for r in ("pre", "own", "probe", "control")],
+                         [2, 2, len(self.dt["examples"]) - 2, 1])
         lines = text.split("\n")
         erase = next(i + 1 for i, x in enumerate(lines) if x.startswith("erase_aesop_rules"))
         self.assertEqual(lines[erase - 1], "erase_aesop_rules [Causal.LadderDual.causallyOpen_of_dual (rule_sets := "
@@ -2332,16 +2352,19 @@ class DualRuleCoverage(unittest.TestCase):
         self.assertNotIn(ctl, meta["own"])
         self.assertIn(ctl, meta["predicted_closing"])
         base = drc.blocks(runs[0][2])
-        self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (91, 91))
+        n = len(self.dt["examples"])
+        self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (n, n))
         self.assertNotIn("erase_aesop_rules", runs[0][2])
-        rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges)
-        self.assertEqual(len(rules), 1 + 47 + sum(2 * len(p) for _, p in drc.EXCEPTIONS.values()))
+        rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges, facts=self.facts)
+        self.assertEqual(len(rules), 1 + 47 + sum(len(self._by(k)["rules"]) * len(p)
+                                                 for k, (_, p) in drc.EXCEPTIONS.items()))
         joint = [r for r in runs if r[3].get("joint")]
         self.assertEqual({(r[3]["key"], r[3]["joint"]) for r in joint},
                          {(k, p) for k, (_, ps) in drc.EXCEPTIONS.items() for p in ps})
         for _, _, _, m in joint:
-            self.assertEqual(set(m["erased"]), {r["name"] for k in (m["key"], m["joint"]) for r in self._by(k)["rules"]})
-        fix = drc.plan(self.keys, self.dt, only={"is_causal"}, erase_instead="tarentin", edges=self.edges)
+            self.assertEqual(set(m["erased"]), self._rules(m["key"]) | self._rules(m["joint"]))
+        fix = drc.plan(self.keys, self.dt, only={"is_causal"}, erase_instead="tarentin", edges=self.edges,
+                       facts=self.facts)
         self.assertEqual([r[3]["erased"] for r in fix[1:]], [[r["name"] for r in self._by("tarentin")["rules"]]])
 
     def _scratch(self, owns=(1,), control=3, erased=("R.a_of_dual", "R.a_dual")):
@@ -2525,7 +2548,7 @@ class DualRuleCoverage(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual(drc.dry_run_problems(r.stdout), [], r.stdout)
 
-    def test_the_model_is_dual_close_and_predicts_each_key_but_the_exception(self):
+    def test_the_model_is_dual_close_and_predicts_each_key_but_the_exceptions(self):
         forms, ids, two, one, edges = ld.dual_lits(self.data, self.ix)
         for e in self.dt["examples"]:
             if e["kind"] in ("single", "conj"):
@@ -2539,8 +2562,52 @@ class DualRuleCoverage(unittest.TestCase):
             self.assertEqual(mine <= keep, k["id"] in drc.EXCEPTIONS, k["id"])
             self.assertEqual(bool(mine & keep), k["id"] in drc.EXCEPTIONS, k["id"])
             for p in drc.EXCEPTIONS.get(k["id"], ("", ()))[1]:
-                gone = {r["name"] for q in (k["id"], p) for r in self._by(q)["rules"]}
+                gone = self._rules(k["id"]) | self._rules(p)
                 self.assertFalse(mine & drc.predicted_closing(exs, self.edges, self.keys, gone), (k["id"], p))
+
+    def test_the_facts_read_off_rules_are_the_emitters(self):
+        """The rules an EXCEPTION's `fact:<id>` partner erases: each emitted [[fact]]'s witness, read off
+        Rules.lean; a text whose fact lines moved is refused, never read as a fact without rules."""
+        emitted = ld.emitted_facts(self.data, self.ix)[0]
+        self.assertEqual(self.facts, {f["property"]: [f["witness"]] for f, *_ in emitted})
+        self.assertIn("absolutely_minimal", self.facts)
+        rule = "attribute [aesop safe %s (rule_sets := [CausalLadder])] %s"
+        text = "\n".join(["-- a ⇒ b", rule % ("forward", "L.ab"), "-- fact: p, a premise above: also forward",
+                          rule % ("apply", "L.p"), rule % ("forward (pattern := C)", "L.p"),
+                          "-- fact: q (standing: T1)", rule % ("apply", "L.q"), "-- skipped fact L.r (r): sort: …"])
+        self.assertEqual(drc.parse_facts(text), {"p": ["L.p"], "q": ["L.q"]})
+        for bad in (text.replace(rule % ("apply", "L.q"), ""),                       # a fact without a rule
+                    text.replace("[aesop safe apply", "[aesop norm apply"),           # a rule of another form
+                    text.replace(rule % ("forward (pattern := C)", "L.p"), rule % ("forward (pattern := C)", "L.z"))):
+            with self.assertRaises(drc.Unreadable):
+                drc.parse_facts(bad)
+
+    def test_a_fact_partner_is_erased_with_the_key_and_must_be_needed(self):
+        """An exception made redundant by a fact is justified by a joint run erasing the fact's rules with
+        the key's: the run is planned so, the model says the pair is needed, a fact that is not on the
+        key's route leaves the joint run uncovered (the check fails), and one that is no rule of
+        Rules.lean, or facts not read at all, are refused."""
+        am = drc.FACT + "absolutely_minimal"
+        self.assertEqual(drc.EXCEPTIONS["absolutely_minimal"][1], (am,))
+        run = next(r for r in drc.plan(self.keys, self.dt, only={"absolutely_minimal"}, edges=self.edges,
+                                       facts=self.facts) if r[3].get("joint"))
+        self.assertEqual((run[0], run[1]), ("absolutely_minimal+" + am,
+                                            "Erase_absolutely_minimal_with_fact_absolutely_minimal.lean"))
+        self.assertIn("Causal.Causality.absolutelyMinimal (rule_sets := [CausalLadder])", next(
+            x for x in run[2].split("\n") if x.startswith("erase_aesop_rules")))
+        self.assertFalse(set(run[3]["own"]) & set(run[3]["predicted_closing"]))
+        self.assertIn(run[3]["control"], run[3]["predicted_closing"])
+        exc = {"globally_hyperbolic": ("not its route", (am,))}
+        off = next(r for r in drc.plan(self.keys, self.dt, only={"globally_hyperbolic"}, edges=self.edges,
+                                       exceptions=exc, facts=self.facts) if r[3].get("joint"))
+        self.assertTrue(set(off[3]["own"]) <= set(off[3]["predicted_closing"]))
+        good = {"verdict": {"status": "baseline-ok", "anomalies": []}}
+        self.assertEqual(drc.exit_status([self._run("uncovered", key="globally_hyperbolic", name=off[0],
+                                                    joint=am)], good, exc)[0], 1)
+        for facts, partner in ((self.facts, drc.FACT + "nosuch"), (self.facts, "nosuch"), (None, am)):
+            with self.assertRaises(drc.Unreadable):
+                drc.plan(self.keys, self.dt, edges=self.edges, facts=facts,
+                         exceptions={"absolutely_minimal": ("r", (partner,))})
 
     def test_the_cli_plans_on_the_shipped_tree_and_writes_nothing_there(self):
         script = drc.__file__
@@ -2550,7 +2617,8 @@ class DualRuleCoverage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, "-B", script, "--plan", "--keep", tmp], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("25 keys, 47 rules (Dual.lean); 91 derived examples (DualTest.lean); 25 runs", r.stdout)
+            self.assertIn("25 keys, 47 rules (Dual.lean); %d derived examples (DualTest.lean); 25 runs"
+                          % len(self.dt["examples"]), r.stdout)
             self.assertIn("nothing compiled", r.stdout)
             self.assertIn("freshness not checked (--plan compiles nothing and runs no lake)", r.stdout)
             files = sorted(os.listdir(tmp))

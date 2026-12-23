@@ -3,6 +3,12 @@ import Causal.Geroch
 /-!
 # Cauchy embeddings and Cauchy extensions, abstractly
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `timelikeLine_isGloballyHyperbolicOn_not`, in
+`Causal.NoGluing.TimelikeLineTop`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 `def:cauchy_embedding_cauchy_extension` — `ETT.tex:1858`. `lem:Cauchy_plongement_toutes` —
 `ETT.tex:1865`. Neither is marked: both are read in an abstraction of the singular flat setting
 (below) that the author has not ruled on, and the lemma's (ii)⇒(i) needs a Cauchy surface of `M`.
@@ -447,7 +453,6 @@ theorem isEMorphism_iff : IsEMorphism C D φ ↔ StrongMorphism C D φ ∧ Local
         locally := fun x _ => by
           obtain ⟨V, hx, hinj, hm⟩ := hl.2 x
           exact ⟨V, le_top, hx, hinj, hm⟩ }
-
 
 /-- The identity is an abstract morphism. -/
 theorem IsEMorphism.id : IsEMorphism C C id where
@@ -902,9 +907,6 @@ theorem timelikeLine_cauchy_plongement_toutes :
 
 theorem timelikeLine_curvesExtend : timelikeLine.CurvesExtend := fun _ _ _ _ _ =>
   ⟨univ, id, timelikeLine_inextensible_id, fun x _ => ⟨x, trivial, rfl⟩⟩
-
-theorem timelikeLine_isGloballyHyperbolicOn_not :
-    ¬ timelikeLineTop.GloballyHyperbolicOn ⊤ := fun h => timelikeLineTop_not_isCausal h.1
 
 end Causal
 

@@ -12,14 +12,14 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 > A time function $T$ on $M$ is a morphism of topological spacetimes
 > $(M,\leq,\ll)\xrightarrow{~~T~~}(\RR,\leq,<)$. (`defi:fonction_temps`, `ETT.tex:1028`)
 
-* **`NoGluing.doubledLine`** — `ℝ × Bool` with `p ≤_U q` iff `p = q ∈ U`, or `p.1 ≤ q.1` and the two
+* **`doubledLine`** — `ℝ × Bool` with `p ≤_U q` iff `p = q ∈ U`, or `p.1 ≤ q.1` and the two
   fibres over `[p.1, q.1]` lie in `U`: a precausality with an open chronology which does not glue, with a
   time function (`doubledLine_isTimeFunction_fst`) and not causal (`doubledLine_not_isCausal`),
   conjoined in `doubledLine_separates_isTimeFunction`.
-* **`NoGluing.exists_isTimeFunction_not_isCausal`** — there is a **causality**, which glues, with a time
+* **`exists_isTimeFunction_not_isCausal`** — there is a **causality**, which glues, with a time
   function and not causal. This is `Causal.exists_isTimeFunction_not_isCausal` on `ℝ × ℝ` instead of
   `ℝ × Bool`; its first witness, the doubled line, does not glue.
-* **The new witness**, `NoGluing.twoWayFibres`, on `ℝ × ℝ`: `p ≤_U q` iff `p.1 = q.1` and the vertical
+* **The new witness**, `twoWayFibres`, on `ℝ × ℝ`: `p ≤_U q` iff `p.1 = q.1` and the vertical
   segment from `p` to `q` lies in `U`, in either direction; no chronology. It is causally arc-connected
   (`twoWayFibresPre_causallyArcConnected`), so it glues (`twoWayFibresPre_glues`).
 
@@ -33,15 +33,13 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 ## SCOPE (disclosed)
 
 * `twoWayFibres` is not in the old library: it is added so that a statement about causalities, which the
-  ladder and a binder cite, stays one. The old statement, on `ℝ × Bool`, follows from
-  `doubledLine_separates_isTimeFunction` (`NoGluing.AgreementChains`). When the field `glues` exists it takes `twoWayFibresPre_glues`.
+  ladder and a binder cite, stays one. The statement on `ℝ × Bool` is `doubledLine_separates_isTimeFunction`, on
+  precausalities.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Relation
 
@@ -210,6 +208,7 @@ def twoWayFibres : Causality (ℝ × ℝ) where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := by simp [twoWayFibresPre]
   isOpen_lt_left _ _ := by simp [twoWayFibresPre]
+  glues := twoWayFibresPre_glues
 
 theorem twoWayFibres_isTimeFunction_fst : twoWayFibres.IsTimeFunction Prod.fst := by
   refine (⟨continuous_fst, isOpenMap_fst, ?_, fun _ _ _ _ _ h => h.elim⟩ :
@@ -232,7 +231,5 @@ theorem exists_isTimeFunction_not_isCausal :
     ∃ (C : Causality (ℝ × ℝ)) (T : ℝ × ℝ → ℝ), C.Glues ∧ C.IsTimeFunction T ∧ ¬ C.IsCausal :=
   ⟨twoWayFibres, Prod.fst, twoWayFibresPre_glues, twoWayFibres_isTimeFunction_fst,
     twoWayFibres_not_isCausal⟩
-
-end NoGluing
 
 end Causal

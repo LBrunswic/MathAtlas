@@ -13,11 +13,11 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 Three precausalities made of one global relation (`Precausality.ofRelation`), none of which glues:
 
-* **`NoGluing.bowtie`** — four discrete events, two past and two future: causal, causally compact, not
+* **`bowtie`** — four discrete events, two past and two future: causal, causally compact, not
   causally complete. Hence `not_causallyCompact_imp_causallyComplete`.
-* **`NoGluing.fan`** — `ℕ` discrete, `0` below and `1` above every event: causal, causally complete,
+* **`fan`** — `ℕ` discrete, `0` below and `1` above every event: causal, causally complete,
   not causally compact. Hence `not_causallyComplete_imp_causallyCompact`.
-* **`NoGluing.totalLine`** — `ℝ` with any two points related: causally complete, not causally compact,
+* **`totalLine`** — `ℝ` with any two points related: causally complete, not causally compact,
   not causal.
 * For each, `…_openChronology`, `…_not_absolutelyMinimal`, `…_not_glues`, and the conjunction
   `…_separates_completeness`.
@@ -45,8 +45,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology
 
@@ -283,7 +281,5 @@ theorem not_causallyComplete_imp_causallyCompact :
       (P : Precausality N), P.OpenChronology → P.IsCausal → P.CausallyComplete →
         P.CausallyCompact :=
   fun h => fan_not_causallyCompact (h ℕ fan fan_openChronology fan_isCausal fan_causallyComplete)
-
-end NoGluing
 
 end Causal

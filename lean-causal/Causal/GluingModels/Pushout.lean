@@ -13,10 +13,8 @@ compatibility is not needed: see `Gluing.precausality_glues` (`Causal.PushoutCau
 * `hereditary_of_reads`: on an open `N ⊆ e(X)`, `e` continuous, a causality reading on the open
   subsets of `N` the relations of `D` pulled back along `e` glues hereditarily on `N` when `D`
   does.
-* `Gluing.causality_minimal`, `Gluing.causality_hereditary`: the causality of the gluing of two
-  spacetimes (`Causal.PushoutCausal`, `defi:ppcm`'s topological counterpart) glues on `M` when
-  both pieces do, and hereditarily when both pieces do hereditarily and agree along the common
-  open set (`Gluing.CompatibleAlong`).
+* `Gluing.causality_minimal`: the causality of the gluing of two spacetimes (`Causal.PushoutCausal`,
+  `defi:ppcm`'s topological counterpart) glues on `M` when both pieces do.
 
 ## Hypothesis checklist
 
@@ -26,7 +24,8 @@ compatibility is not needed: see `Gluing.precausality_glues` (`Causal.PushoutCau
 
 ## SCOPE (disclosed)
 
-* No definition changes; OQ-95 and OQ-96 are not decided here.
+* Since the gluing field (DEC-308) the theorems of this file on a causality are instances of
+  `Causality.absolutelyMinimalOn`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -85,21 +84,6 @@ theorem causality_minimal (h₁ : C₁.AbsolutelyMinimal) (h₂ : C₂.Absolutel
   cases b
   · exact Causality.absolutelyMinimalOn_pushLocal_extend C₂ (isOpenEmbedding_ι₂ hj₁ hj₂) h₂
   · exact Causality.absolutelyMinimalOn_pushLocal_extend C₁ (isOpenEmbedding_ι₁ hj₁ hj₂) h₁
-
-/-- **The causality of a gluing glues hereditarily** when both pieces do and agree along the
-common open set. -/
-theorem causality_hereditary (hC : CompatibleAlong j₁ j₂ C₁ C₂)
-    (h₁ : ∀ W : Opens X, C₁.AbsolutelyMinimalOn W) (h₂ : ∀ W : Opens Y, C₂.AbsolutelyMinimalOn W) :
-    ∀ V : Opens (Gluing j₁ j₂), (causality hj₁ hj₂ C₁ C₂).AbsolutelyMinimalOn V := by
-  refine absolutelyMinimalOn_of_locally
-    (causality_minimal (absolutelyMinimal_of_forall h₁) (absolutelyMinimal_of_forall h₂))
-    fun z => ?_
-  obtain ⟨b, hb⟩ := mem_cover hj₁ hj₂ z
-  cases b
-  · exact ⟨O₂ hj₁ hj₂, hb, hereditary_of_reads continuous_ι₂ le_rfl
-      (isGluingCausality_causality hC).2 h₂⟩
-  · exact ⟨O₁ hj₁ hj₂, hb, hereditary_of_reads continuous_ι₁ le_rfl
-      (isGluingCausality_causality hC).1 h₁⟩
 
 end Gluing
 

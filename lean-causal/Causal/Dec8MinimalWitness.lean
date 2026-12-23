@@ -135,6 +135,7 @@ def halfLightLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := halfLightLinePre_glues
 
 theorem halfLightLine_toPrecausality : halfLightLine.toPrecausality = halfLightLinePre := rfl
 

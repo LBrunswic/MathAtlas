@@ -28,12 +28,18 @@ import Mathlib.Topology.Bases
 | (b) monotone in the open set | ✓ carried: `le_mono`, `lt_mono` |
 | (c) `I^±_U(A) ⊂ J^±_U(A)` | ✓ carried: `Causality.le_of_lt`, the relational form (`Iplus_subset_Jplus`) |
 | `≪_U` is open (`defi:categorie_C`; "a standing assumption") | ✓ carried: `isOpen_lt_right`, `isOpen_lt_left`, stated in `M`; `U` being open this is openness in `U` |
+| the sheaf clause ("A causality is a sheaf") | ✓ carried, read with gluing: `glues` (DEC-167, DEC-308) |
 | `M` second countable and Hausdorff (`def:category_topological_spacetimes`) | not part of the structure: each theorem asks for what it uses |
 
 ## SCOPE (disclosed)
 
-* The structure is the paper's **"equivalently"** form. The paper's word *sheaf*, read with gluing
-  (DEC-167), is the property `Precausality.Glues` of this file; it is not a field of `Causality`.
+* The structure is the paper's **"equivalently"** form together with the paper's word *sheaf*, read
+  with gluing on every open set (DEC-167, DEC-308): the field `glues`, which is `Precausality.Glues`.
+  So every causality is absolutely minimal (`Causality.absolutelyMinimalOn`, and
+  `Causality.absolutelyMinimal` in `Causal.Generated`), and every open subset of a spacetime is one.
+* **A relation that does not glue is a `Precausality`** (DEC-309). What it has besides, axiom (c) and
+  the openness of `≪`, is `Precausality.OpenChronology` (`Causal.NoGluing.Basic`). The modules
+  `Causal.NoGluing.*` hold the objects of that kind and what is proved of them.
 * `defi:categorie_C` is carried for objects only (each `(U, ≤_U, ≪_U)` is a preorder and an open
   transitive relation contained in it); morphisms are not defined here: the label is not claimed.
 * `dual` (time reversal) is not in the paper: it is the device by which a statement about the
@@ -255,7 +261,7 @@ end Gluing
 end Precausality
 
 /-- A **causality** on `M` (`defi:causalite`): a precausality whose chronological relation is
-contained in the causal one, axiom (c), and is open. -/
+contained in the causal one, axiom (c), and is open, and which glues (the sheaf clause). -/
 @[ext]
 structure Causality (M : Type u) [TopologicalSpace M] extends Precausality M where
   /-- (c), in relational form. -/
@@ -264,6 +270,9 @@ structure Causality (M : Type u) [TopologicalSpace M] extends Precausality M whe
   isOpen_lt_right : ∀ (U : Opens M) (x : M), IsOpen {y | lt U x y}
   /-- `I^-_U(x)` is open. -/
   isOpen_lt_left : ∀ (U : Opens M) (x : M), IsOpen {y | lt U y x}
+  /-- The sheaf clause, read with gluing (DEC-167) on every open set (DEC-308): the relations of an
+  open set are the chains of relations of the members of any cover of it. -/
+  glues : toPrecausality.Glues
 
 namespace Causality
 
@@ -275,11 +284,16 @@ def dual : Causality M where
   le_of_lt h := C.le_of_lt h
   isOpen_lt_right U x := C.isOpen_lt_left U x
   isOpen_lt_left U x := C.isOpen_lt_right U x
+  glues := C.glues.dual
 
 variable {C} {U V : Opens M} {A B : Set M} {x y z : M}
 
 @[simp] theorem dual_toPrecausality : C.dual.toPrecausality = C.toPrecausality.dual := rfl
 @[simp] theorem dual_dual : C.dual.dual = C := rfl
+
+/-- **Every causality is absolutely minimal on every open set** (DEC-167, DEC-308): the gluing
+field. -/
+theorem absolutelyMinimalOn (C : Causality M) (W : Opens M) : C.AbsolutelyMinimalOn W := C.glues W
 
 /-- Axiom (c) of `defi:causalite`, for the future. -/
 theorem Iplus_subset_Jplus : C.Iplus U A ⊆ C.Jplus U A :=

@@ -6,19 +6,14 @@ import Causal.NoGluing.ChronalNeighboursOn
 # The gluing of a union of globally hyperbolic open sets cannot be dropped: a precausality
 
 Programme target `T-abs-gluing-witnesses` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
-§ 4, step 3). No label of `ETT.tex` is certified here. This is a model module: it imports
+§ 4). No label of `ETT.tex` is certified here. This is a model module: it imports
 `Causal.Model.UnionGloballyHyperbolic`, for the half-lines `halfLines` and the Cauchy surface
 `{0}` of their intersections; no ETT-layer module may import it. It restates, for the
-precausality `NoGluing.timelikeLineTop`, the two theorems of that module on the causality
-`Causal.timelikeLineTop`, under the same names with `NoGluing` after `Causal`.
+precausality `timelikeLineTop`, the two theorems of that module on the former causality
+`Causal.timelikeLineTop`, under the same names.
 
-> * `timelikeLineTop` does not glue. When gluing becomes a field of `Causality` (DEC-167,
->   `docs/GLUING-DESIGN.md`, step 3) it is a precausality only, and
->   `timelikeLineTop_union_counterexample` is to be restated about precausalities or removed.
-> (`Causal.Model.UnionGloballyHyperbolic`, SCOPE)
-
-* `NoGluing.timelikeLineTop_le_iff`: on an open set other than `ℝ`, its `≤` is the timelike line's.
-* `NoGluing.timelikeLineTop_union_counterexample`: on `]-∞, 1[` and `]-1, +∞[`, with `S = {0}`,
+* `timelikeLineTop_le_iff`: on an open set other than `ℝ`, its `≤` is the timelike line's.
+* `timelikeLineTop_union_counterexample`: on `]-∞, 1[` and `]-1, +∞[`, with `S = {0}`,
   every hypothesis of `Causality.globallyHyperbolicOn_iSup` on the members and on their
   intersections holds; the union `ℝ` is not globally hyperbolic, and the precausality is not
   absolutely minimal on it.
@@ -41,8 +36,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 namespace Causal
 
 open Set TopologicalSpace Topology
-
-namespace NoGluing
 
 theorem timelikeLineTop_le_iff {V : Opens ℝ} (hV : V ≠ ⊤) {x y : ℝ} :
     timelikeLineTop.le V x y ↔ timelikeLine.le V x y := (timelikeLineTop_agree hV x y).1
@@ -94,7 +87,5 @@ theorem timelikeLineTop_union_counterexample :
     exact timelikeLine_isGloballyHyperbolicOn_not
   · rw [iSup_halfLines]
     exact fun h => timelikeLineTop_not_absolutelyMinimal (Precausality.absolutelyMinimal_iff.2 h)
-
-end NoGluing
 
 end Causal

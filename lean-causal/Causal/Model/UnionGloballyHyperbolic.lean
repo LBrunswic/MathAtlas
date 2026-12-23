@@ -6,6 +6,12 @@ import Causal.Model.FlatTimeCylinder
 /-!
 # The union of globally hyperbolic developments: two counterexamples and the instances
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `timelikeLineTop_le_iff`,
+`timelikeLineTop_union_counterexample`, in `Causal.Model.UnionTimelikeLineTop`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 Programme target `T-abs-ers-union-gh`: the models of `Causal.UnionGloballyHyperbolic`. This is
 a model module (it imports `Causal.Flat.*` and `Causal.Model.*`); no ETT-layer module may import it.
 **No label is marked.**
@@ -14,7 +20,8 @@ a model module (it imports `Causal.Flat.*` and `Causal.Model.*`); no ETT-layer m
   cannot be dropped. In the flat time cylinder `ℤe₀\𝐌ⁿ`, the complements of the slices `{t = 2/3}` and
   `{t = 1/3}` are globally hyperbolic with Cauchy surface `{t = 0}`, and their union is the cylinder,
   which is not causal. Every dimension is covered; for `d = 0` it is the timelike circle.
-* `timelikeLineTop_union_counterexample`: the gluing of the union cannot be dropped.
+* `timelikeLineTop_union_counterexample`: the gluing of the union cannot be dropped for precausalities
+  (in `Causal.Model.UnionTimelikeLineTop`).
 * `timelikeLine_globallyHyperbolicOn_iSup`, `minkowski_globallyHyperbolicOn_sup`: instances with two
   open sets, neither contained in the other.
 * `timelikeLine_ers_theorem_4_77_globallyHyperbolic`,
@@ -24,10 +31,8 @@ a model module (it imports `Causal.Flat.*` and `Causal.Model.*`); no ETT-layer m
 
 * In `timeCylinder_union_counterexample`, that `S` is not a Cauchy surface of `U₁ ∩ U₂` is deduced from
   the theorem itself.
-* `timelikeLineTop` does not glue. When gluing becomes a field of `Causality` (DEC-167,
-  `docs/GLUING-DESIGN.md`, step 3) it is a precausality only.
-  `timelikeLineTop_le_iff` and `timelikeLineTop_union_counterexample` are restated about precausalities,
-  under the same names in `NoGluing`, in `Causal.Model.UnionTimelikeLineTop`.
+* `timelikeLineTop` does not glue, so it is a precausality only (DEC-167). `timelikeLineTop_le_iff` and
+  `timelikeLineTop_union_counterexample` are in `Causal.Model.UnionTimelikeLineTop`.
 * The instance of Theorem 4.75 has the data of `timelikeLine_ers_theorem_4_75`: one patch is `ℝ`
   itself. No `sorry`.
 
@@ -197,10 +202,6 @@ theorem timelikeLine_globallyHyperbolicOn_iSup :
     (fun _ => timelikeLine_globallyHyperbolicOn _)
     (fun b => by simpa using halfLines_isCauchySurfaceOn b b) halfLines_isCauchySurfaceOn
 
-theorem timelikeLineTop_le_iff {V : Opens ℝ} (hV : V ≠ ⊤) {x y : ℝ} :
-    timelikeLineTop.le V x y ↔ timelikeLine.le V x y :=
-  ⟨fun h => h.resolve_left hV, Or.inr⟩
-
 theorem halfLines_ne_top {b : Bool} {V : Opens ℝ} (hV : V ≤ halfLines b) : V ≠ ⊤ := by
   rintro rfl
   cases b
@@ -208,55 +209,6 @@ theorem halfLines_ne_top {b : Bool} {V : Opens ℝ} (hV : V ≤ halfLines b) : V
     exact lt_irrefl _ this
   · have : (1 : ℝ) < 1 := hV (show (1 : ℝ) ∈ (⊤ : Opens ℝ) from trivial)
     exact lt_irrefl _ this
-
-/-- **The gluing of the union cannot be dropped** (hypothesis `hW` of `globallyHyperbolicOn_iSup`).
-`timelikeLineTop` is the timelike line on every proper open set, and relates all the points of `ℝ`
-in `ℝ`. It is a causality by the axioms of `Causality`, and it does not glue. On the half-lines
-`]-∞, 1[` and `]-1, +∞[`, whose union is `ℝ`, with `S = {0}`, every other hypothesis of
-`globallyHyperbolicOn_iSup` holds, and the union is not globally hyperbolic. -/
-theorem timelikeLineTop_union_counterexample :
-    (∀ b, timelikeLineTop.GloballyHyperbolicOn (halfLines b)) ∧
-    (∀ b, timelikeLineTop.CausallyArcConnectedOn (halfLines b)) ∧
-    (∀ b, timelikeLineTop.PushUpOn (halfLines b)) ∧
-    (∀ b, timelikeLineTop.ChronalNeighboursOn (halfLines b)) ∧
-    (∀ b, timelikeLineTop.IsCauchySurfaceOn (halfLines b) {0}) ∧
-    (∀ b b', timelikeLineTop.IsCauchySurfaceOn (halfLines b ⊓ halfLines b') {0}) ∧
-    ¬ timelikeLineTop.GloballyHyperbolicOn (⨆ b, halfLines b) ∧
-    ¬ timelikeLineTop.AbsolutelyMinimalOn (⨆ b, halfLines b) := by
-  have hle : ∀ b, ∀ V : Opens ℝ, V ≤ halfLines b → ∀ x y,
-      timelikeLine.le V x y ↔ timelikeLineTop.le V x y := fun b V hV x y =>
-    (timelikeLineTop_le_iff (halfLines_ne_top hV)).symm
-  have hG : ∀ b, timelikeLineTop.GloballyHyperbolicOn (halfLines b) := by
-    intro b
-    have h := timelikeLine_globallyHyperbolicOn (halfLines b)
-    refine ⟨fun x y h₁ h₂ => h.1 ((hle b _ le_rfl x y).2 h₁) ((hle b _ le_rfl y x).2 h₂),
-      fun p q => ?_⟩
-    have : timelikeLineTop.diamond (halfLines b) p q = timelikeLine.diamond (halfLines b) p q := by
-      ext z; rw [mem_diamond, mem_diamond, hle b _ le_rfl, hle b _ le_rfl]
-    rw [this]; exact h.2 p q
-  have hC : ∀ b, timelikeLineTop.CausallyArcConnectedOn (halfLines b) := by
-    intro b
-    refine causallyArcConnectedOn_iff.2 fun V hV p q => ⟨fun h => ?_, fun h => ?_⟩
-    · obtain ⟨c, hc, h0, h1⟩ := (timelikeLine_causallyArcConnected V le_top p q).1.1
-        ((hle b V hV p q).2 h)
-      exact ⟨c, causalCurveOn_of_agree (fun O hO => hle b O (hO.trans hV)) hc, h0, h1⟩
-    · obtain ⟨c, hc, h0, h1⟩ := (timelikeLine_causallyArcConnected V le_top p q).2.1 h
-      exact ⟨c, ⟨hc.mem, hc.rel⟩, h0, h1⟩
-  have hP : ∀ b, timelikeLineTop.PushUpOn (halfLines b) := fun b V hV x y z =>
-    ⟨fun h₁ h₂ => (pushUp_iff.1 timelikeLine_pushUp V).1 h₁ ((hle b V hV y z).2 h₂),
-      fun h₁ h₂ => (pushUp_iff.1 timelikeLine_pushUp V).2 ((hle b V hV x y).2 h₁) h₂⟩
-  have hN : ∀ b, timelikeLineTop.ChronalNeighboursOn (halfLines b) := fun b =>
-    timelikeLine_chronalNeighbours.chronalNeighboursOn (halfLines b)
-  have hS₂ : ∀ b b', timelikeLineTop.IsCauchySurfaceOn (halfLines b ⊓ halfLines b') {0} :=
-    fun b b' => isCauchySurfaceOn_of_agree (fun V hV => hle b V (hV.trans inf_le_left))
-      (halfLines_isCauchySurfaceOn b b')
-  have hS : ∀ b, timelikeLineTop.IsCauchySurfaceOn (halfLines b) {0} := fun b => by
-    simpa using hS₂ b b
-  have hnot : ¬ timelikeLineTop.GloballyHyperbolicOn (⨆ b, halfLines b) := by
-    rw [iSup_halfLines]
-    exact fun h => timelikeLineTop_not_isCausal h.1
-  exact ⟨hG, hC, hP, hN, hS, hS₂, hnot, fun hW =>
-    hnot (globallyHyperbolicOn_iSup halfLines hW hG hC hP hN hS hS₂).2.2⟩
 
 /-! ## 4. Instances -/
 

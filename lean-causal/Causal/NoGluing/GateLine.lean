@@ -6,9 +6,9 @@ import Causal.NoGluing.Curves
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). No label of `ETT.tex` is certified by this file. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.gateLine`, every theorem of
+metric notion. It restates, for the precausality `gateLine`, every theorem of
 `Causal.CBG.CausalConvex`, `Causal.GateLineLocal` and `Causal.GluingModels.NonMinimal` on the
-causality `Causal.gateLine`, under the same name with `NoGluing` after `Causal`.
+former causality `Causal.gateLine`, under the same name.
 
 * **The object** — `gateLine`, `gateLine_openChronology`, `gateLine_not_glues`: over the cover
   `{line, {⋆}}` a chain of localised relations from a point of the line stays on the line, so
@@ -36,7 +36,7 @@ causality `Causal.gateLine`, under the same name with `NoGluing` after `Causal`.
   gluing axiom cannot be dropped, and nothing about an ETT causality.
 * The open sets `gateLineOpens`, `gateStar`, `gateA`, `gateLineTrace`, `gateLineLine` and the map
   `gateArc` are those of `Causal.CBG.CausalConvex` and `Causal.GateLineLocal`: they name no
-  relation, and stay there when the causality is deleted.
+  relation, and stay there.
 * `gateLine_not_causallyArcConnected` had no name of its own; it follows here from the failure of
   absolute minimality.
 
@@ -44,8 +44,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Filter Function Sum
 
@@ -270,9 +268,9 @@ theorem gateLine_curve_cases {W : Opens (ℝ ⊕ Unit)} {I : Set ℝ} {c : ℝ �
 
 /-- **The gated line lies outside the CBG framework's Level A**: it is not absolutely minimal (on
 `⊤`), i.e. it is a non-local precausality. Over the cover `{line, ⋆}`, a chain of localised relations
-starting on the line stays on the line, so `0 ≤ ⋆` is not generated. Whether absolute minimality
-(the design's standing assumption on `Geometry.causality`) can replace causal arc-connectedness in
-§3 step 3 (convexity) is left open. -/
+starting on the line stays on the line, so `0 ≤ ⋆` is not generated. On a second countable space absolute
+minimality (the design's standing assumption on `Geometry.causality`) replaces causal arc-connectedness
+in §3 step 3 (convexity): `IsCauchyInclusion.causallyConvexIn_of_glues` (`Causal.GluedPgcd`). -/
 theorem gateLine_not_absolutelyMinimalOn :
     ¬ Precausality.AbsolutelyMinimalOn gateLine ⊤ := by
   intro h
@@ -408,7 +406,8 @@ arc-connected; and `0 ≤ ⋆` is realised by no chain of localised relations, s
 absolutely minimal** (last conjunct, `gateLine_not_absolutelyMinimalOn`). **Scope**: "a Cauchy
 inclusion into a causal T2 spacetime with `CurvesExtend` is causally convex" (design §3 step 3)
 is false without arc-connectedness **for non-absolutely-minimal (non-local) precausalities**; under
-Level A (absolutely minimal on every open), the setting the design concerns, it is **open**. -/
+Level A (absolutely minimal on every open), the setting the design concerns, it holds without it when the
+space is second countable (`IsCauchyInclusion.causallyConvexIn_of_glues`, `Causal.GluedPgcd`). -/
 theorem gateLine_cauchyInclusion_not_causallyConvex :
     gateLine.OpenChronology ∧
       gateLine.IsCausal ∧ gateLine.CurvesExtend ∧ gateLine.IsCauchyInclusion gateA ⊤ ∧
@@ -634,8 +633,8 @@ theorem gateLine_stronglyCausal : gateLine.StronglyCausal :=
 
 /-! ### The separations -/
 
-/-- **The printed causal openness is strictly weaker than DEC-8's two-sided one** (in the library's
-reading of `defi:causalite`, without gluing; OQ-18)
+/-- **The printed causal openness is strictly weaker than DEC-8's two-sided one** (for
+precausalities: the gated line does not glue)
 (`causally_open_future ⇏ causally_open`; also `locally_causally_open`, `globally_hyperbolic`,
 `is_causal`, `strongly_causal(_open)`, `curves_extend`, `locally_push_up ⇏ causally_open`). The
 gated line is causally open in the future (`def:causally_open_spacetime_open` as printed), locally
@@ -674,7 +673,5 @@ theorem gateLine_separates_pushUp :
     gateLine_causallyOpenFuture,
     gateLine_locallyCausallyOpen, gateLine_not_causallyArcConnected,
     gateLine_not_pushUp⟩
-
-end NoGluing
 
 end Causal

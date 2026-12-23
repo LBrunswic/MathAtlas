@@ -10,11 +10,11 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 > A causal chain is an embedding $c:(X,\leq) \rightarrow M$ where $(X,\leq)$ is linearly ordered
 > and endowed with the order topology, and where $c$ is a causal morphism. (`ETT.tex:331`)
 
-* **`NoGluing.linearCausality X`** — `x ≤_W y` iff `x ≤ y` and `[x, y] ⊆ W`, no chronology: a
+* **`linearCausality X`** — `x ≤_W y` iff `x ≤ y` and `[x, y] ⊆ W`, no chronology: a
   precausality. It has an open chronology, and in the order topology it glues iff the closed intervals of
   `X` are connected: both are in `NoGluing.ChainsLinearGluing`.
 * **The chain maps**, whose definition names it: `Precausality.IsCausalChainMap`, and
-  `NoGluing.Causality.IsCausalChainMap`, its case for a causality, with the four theorems of
+  `Causality.IsCausalChainMap`, its case for a causality, with the four theorems of
   `Causal.Chains` on it. The general forms are proved for any precausality.
 * **The copied predicates**, each `Causal.Precausality.X`, word for word `Causal.Causality.X`, with a
   bridge `Causality.x_iff_toPrecausality` (`Iff.rfl`): `IsCausalChain`, `IsMaximalChain`,
@@ -32,8 +32,8 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 
 * The readings (a)–(d) are those of `Causal.Chains`, unchanged.
 * **This module imports `Causal.Chains` and `Causal.NoGluing.Morphisms` only**, because
-  `Causal.ChainsCurves` (`Causality.CausalCurveIn.isCausalChain_range`) uses the chain maps: when the
-  old `linearCausality` is deleted, `Causal.ChainsCurves` imports this module, so it must stay
+  `Causal.ChainsCurves` (`Causality.CausalCurveIn.isCausalChain_range`) uses the chain maps:
+  `Causal.ChainsCurves` imports this module, so it must stay
   below it.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -49,7 +49,7 @@ universe u v
 
 /-- `def:causal_chain` (1), reading (a): the precausality carried by a linearly ordered space
 `(X, ≤)`: `x ≤_W y` iff `x ≤ y` and `[x, y] ⊆ W`; no chronological relation. -/
-def NoGluing.linearCausality (X : Type v) [LinearOrder X] [TopologicalSpace X] :
+def linearCausality (X : Type v) [LinearOrder X] [TopologicalSpace X] :
     Precausality X where
   le W x y := x ≤ y ∧ Icc x y ⊆ (W : Set X)
   lt _ _ _ := False
@@ -63,13 +63,13 @@ def NoGluing.linearCausality (X : Type v) [LinearOrder X] [TopologicalSpace X] :
   le_mono h _ _ h' := ⟨h'.1, fun _ hz => h (h'.2 hz)⟩
   lt_mono _ _ _ h' := h'
 
-@[simp] theorem NoGluing.linearCausality_le {X : Type v} [LinearOrder X] [TopologicalSpace X]
+@[simp] theorem linearCausality_le {X : Type v} [LinearOrder X] [TopologicalSpace X]
     {W : Opens X} {x y : X} :
-    (NoGluing.linearCausality X).le W x y ↔ x ≤ y ∧ Icc x y ⊆ (W : Set X) := Iff.rfl
+    (linearCausality X).le W x y ↔ x ≤ y ∧ Icc x y ⊆ (W : Set X) := Iff.rfl
 
 /-- On `ℝ` the precausality of the order is that of the lightlike line, which glues. -/
-theorem NoGluing.linearCausality_real :
-    NoGluing.linearCausality ℝ = lightlikeLine.toPrecausality := rfl
+theorem linearCausality_real :
+    linearCausality ℝ = lightlikeLine.toPrecausality := rfl
 
 variable {M : Type u} [TopologicalSpace M]
 
@@ -82,11 +82,11 @@ section Defs
 variable (P : Precausality M)
 
 /-- `def:causal_chain` (1): an embedding `c : X → M`, `X` linearly ordered with the order
-topology, which is a causal morphism, read as a weak morphism from `NoGluing.linearCausality X`. -/
+topology, which is a causal morphism, read as a weak morphism from `linearCausality X`. -/
 structure IsCausalChainMap {X : Type v} [LinearOrder X] [TopologicalSpace X] [OrderTopology X]
     (c : X → M) : Prop where
   isEmbedding : IsEmbedding c
-  weakMorphism : WeakMorphism (NoGluing.linearCausality X) P c
+  weakMorphism : WeakMorphism (linearCausality X) P c
 
 /-- `def:causal_chain` (2): "for every `x ∈ S` and every neighbourhood `U` of `x` there exists a
 neighbourhood `V ⊂ U` of `x` such that `S ∩ V` is totally ordered for `≤_V`." `V` is open. -/
@@ -133,7 +133,7 @@ variable {X : Type v} [TopologicalSpace X]
 generalisation of `CurveOn.rel_of_lt` from `ℝ` to `X`, by a supremum argument. -/
 theorem WeakMorphism.le_of_Icc_subset [ConditionallyCompleteLinearOrder X]
     [DenselyOrdered X]
-    [OrderTopology X] {c : X → M} (hc : WeakMorphism (NoGluing.linearCausality X) P c) {V : Opens M}
+    [OrderTopology X] {c : X → M} (hc : WeakMorphism (linearCausality X) P c) {V : Opens M}
     {y z : X} (hyz : y ≤ z) (hV : ∀ s ∈ Icc y z, c s ∈ V) : P.le V (c y) (c z) := by
   set T : Set X := {s | s ∈ Icc y z ∧ ∀ s' ∈ Icc y s, P.le V (c y) (c s')} with hT
   have hyT : y ∈ T := ⟨⟨le_rfl, hyz⟩, fun s' hs' => by
@@ -258,12 +258,10 @@ end Causality
 
 /-! ### The chain maps of a causality -/
 
-namespace NoGluing
-
 variable {C : Causality M}
 
 /-- `Causality.IsCausalChainMap`, restated: its source is the precausality
-`NoGluing.linearCausality X`. -/
+`linearCausality X`. -/
 def Causality.IsCausalChainMap (C : Causality M) {X : Type v} [LinearOrder X] [TopologicalSpace X]
     [OrderTopology X] (c : X → M) : Prop :=
   C.toPrecausality.IsCausalChainMap c
@@ -329,7 +327,5 @@ theorem spacelikeLine_not_isCausalChainMap_id :
     hle ⟨by linarith, fun r hr => hlu ⟨by linarith [hr.1], by linarith [hr.2]⟩⟩
   have := h'.1
   linarith
-
-end NoGluing
 
 end Causal

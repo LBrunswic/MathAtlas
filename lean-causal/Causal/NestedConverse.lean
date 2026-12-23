@@ -5,6 +5,15 @@ import Mathlib.NumberTheory.Real.Irrational
 /-!
 # Curve nesting gives ≤-nesting when the narrower causality is causally arc-connected, and not without; curve nesting is transitive
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `pointedLine_le`, `pointedLine_causalCurveOn_eq`,
+`pointedLine_curveNestedOn`, `pointedLine_le_zero_one`, `pointedLine_not_leNested_spacelikeLine`,
+`pointedLine_not_causallyArcConnected`, `pointedLine_isCausal`, `pointedLine_pushUp`,
+`not_leNested_of_curveNested_bare`, `not_leNested_of_curveNested_wider_bare`,
+`pointedLine_separates_curveNested`, in `Causal.NoGluing.PointedLine`. Where the text below calls
+one of them a causality, read a precausality with an open chronology.
+
 Programme target `T-abs-nested-converse` (`programme/roadmap.toml`; layer 1, no label of
 `ETT.tex`). Imports: `Causal.NestedCausalities`, `Causal.LinesReachable` (ETT layer, no model) and
 `Mathlib.NumberTheory.Real.Irrational` (an irrational between two reals). Sources: the ladder's
@@ -17,7 +26,7 @@ Programme target `T-abs-nested-converse` (`programme/roadmap.toml`; layer 1, no 
   `Causality.CurveNestedOn.le_of_causallyArcConnectedOn`, the equivalences
   `Causality.leNested_iff_curveNestedOn_top`, `Causality.curveNestedOn_iff_of_causallyArcConnectedOn`.
   Nothing is asked of the wider `C'`.
-* **`T-abs-nested-converse/2-bare`** — `not_leNested_of_curveNested_bare`: the pointed line is
+* **`T-abs-nested-converse/2-bare`** — `not_leNested_of_curveNested_bare`, for precausalities (for causalities, part 4): the pointed line is
   curve-nested in the spacelike line and `0 ≤ 1` holds in the first only. A causal curve of the
   pointed line is constant (`pointedLine_causalCurveOn_eq`), so it is curve-nested in every
   causality of `ℝ` (`pointedLine_curveNestedOn`); witness `pointedLine_separates_curveNested`. The
@@ -52,7 +61,7 @@ Programme target `T-abs-nested-converse` (`programme/roadmap.toml`; layer 1, no 
 | 1-converse: `C` causally arc-connected | ✓ carried (`CausallyArcConnected`, a ladder node); only its `≤` half (a `C`-causal curve of `U` through each `x ≤_U y`) is used; it cannot be weakened to absolute minimality (`rationalLine`) |
 | 1-converse: curve nesting at `M` | ✓ carried; the open-set form asks it on `W` only, with `C` arc-connected on `W` |
 | 1-converse: `C'` causally arc-connected (the target's fallback) | not needed: a `C'`-causal curve of `U` from `x` to `y` gives `x ≤_U y` for `C'` in every causality (`CausalCurveOn.le_of_le`); nor sufficient in place of the hypothesis on `C` (`spacelikeLine`) |
-| 2-bare: the pointed line, the spacelike line | ✓ `Causal.pointedLine`, `Causal.spacelikeLine` of the library |
+| 2-bare: the pointed line, the spacelike line | ✓ `Causal.pointedLine` (a precausality), `Causal.spacelikeLine` of the library |
 | 3-trans: a chain `C_g ≤ C_b ≤ C_m` of cone bounds | ✓ curve nesting on one open `W` at each step |
 | 4-absolutely-minimal: (beyond the target, no source hypothesis) | a new line, `rationalLine`, defined here |
 
@@ -160,58 +169,6 @@ end Causality
 
 /-! ## 3. The bare converse fails: the pointed line in the spacelike line -/
 
-theorem pointedLine_le {U : Opens ℝ} {x y : ℝ} :
-    pointedLine.le U x y ↔ (x = y ∧ x ∈ U) ∨ (x = 0 ∧ 0 < y ∧ Icc 0 y ⊆ (U : Set ℝ)) :=
-  Iff.rfl
-
-/-- **A causal curve of the pointed line is constant** on its segment. -/
-theorem pointedLine_causalCurveOn_eq {W : Opens ℝ} {c : ℝ → ℝ} {a b : ℝ}
-    (hc : pointedLine.CausalCurveOn W c a b) {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
-    c s = c t := by
-  wlog hst : s ≤ t generalizing s t
-  · exact (this ht hs (le_of_not_ge hst)).symm
-  have hcont : ContinuousOn c (Icc s t) :=
-    (CurveOn.continuousOn pointedLine.isRelFamily_le hc).mono (Icc_subset_Icc hs.1 ht.2)
-  rcases pointedLine_le.1 (hc.le_of_le hs.1 hst ht.2) with ⟨heq, -⟩ | ⟨h0, hpos, -⟩
-  · exact heq
-  · -- `c s = 0 < c t`: the curve takes the value `c t / 2` on `[s, t]`, which is neither
-    -- `0` nor `c t`
-    obtain ⟨r, hr, hcr⟩ := intermediate_value_Icc hst hcont
-      (show c t / 2 ∈ Icc (c s) (c t) from ⟨by rw [h0]; linarith, by linarith⟩)
-    rcases pointedLine_le.1 (hc.le_of_le (hs.1.trans hr.1) hr.2 ht.2) with ⟨h, -⟩ | ⟨h, -, -⟩
-    · rw [hcr] at h; linarith
-    · rw [hcr] at h; linarith
-
-/-- The pointed line is curve-nested in every causality of `ℝ`, on every open set. -/
-theorem pointedLine_curveNestedOn (C' : Causality ℝ) (W : Opens ℝ) :
-    Causality.CurveNestedOn pointedLine C' W :=
-  fun _ _ _ hc => Causality.causalCurveOn_of_forall_eq hc.mem fun _ hs _ ht =>
-    pointedLine_causalCurveOn_eq hc hs ht
-
-theorem pointedLine_le_zero_one : pointedLine.le ⊤ 0 1 :=
-  Or.inr ⟨rfl, one_pos, fun _ _ => trivial⟩
-
-theorem pointedLine_not_leNested_spacelikeLine : ¬ pointedLine.LeNested spacelikeLine := fun h =>
-  zero_ne_one (h pointedLine_le_zero_one).1
-
-theorem pointedLine_not_causallyArcConnected : ¬ pointedLine.CausallyArcConnected := fun h =>
-  pointedLine_not_leNested_spacelikeLine
-    ((pointedLine_curveNestedOn spacelikeLine ⊤).leNested_of_causallyArcConnected h)
-
-theorem pointedLine_isCausal : pointedLine.IsCausal := by
-  intro x y hxy hyx
-  rcases pointedLine_le.1 hxy with ⟨h, -⟩ | ⟨rfl, hy, -⟩
-  · exact h
-  · rcases pointedLine_le.1 hyx with ⟨h, -⟩ | ⟨rfl, -, -⟩
-    · exact h.symm
-    · exact absurd hy (lt_irrefl 0)
-
-/-- The pointed line has the push-up property, vacuously. -/
-theorem pointedLine_pushUp : pointedLine.PushUp := by
-  rw [Causality.pushUp_iff]
-  intro U x y z
-  exact ⟨fun h _ => h.elim, fun _ h => h.elim⟩
-
 /-- **The spacelike line is causally arc-connected**: `≤` is the diagonal, realised by constant
 curves, and `≪` is empty, as are its chronal curves. -/
 theorem spacelikeLine_causallyArcConnected : spacelikeLine.CausallyArcConnected := by
@@ -220,29 +177,6 @@ theorem spacelikeLine_causallyArcConnected : spacelikeLine.CausallyArcConnected 
   refine ⟨fun h => ?_, fun h => False.elim h⟩
   obtain ⟨rfl, hp⟩ := h
   exact ⟨fun _ => p, Causality.causalCurveOn_const hp, rfl, rfl⟩
-
-/-- **The bare converse is false**: curve nesting at `M` does not give ≤-nesting. -/
-theorem not_leNested_of_curveNested_bare :
-    ¬ ∀ C C' : Causality ℝ, Causality.CurveNestedOn C C' ⊤ → C.LeNested C' := fun h =>
-  pointedLine_not_leNested_spacelikeLine (h _ _ (pointedLine_curveNestedOn spacelikeLine ⊤))
-
-/-- **Nor with the wider causality causally arc-connected**: the hypothesis is on the narrower. -/
-theorem not_leNested_of_curveNested_wider_bare :
-    ¬ ∀ C C' : Causality ℝ, C'.CausallyArcConnected → Causality.CurveNestedOn C C' ⊤ →
-      C.LeNested C' := fun h =>
-  pointedLine_not_leNested_spacelikeLine
-    (h _ _ spacelikeLine_causallyArcConnected (pointedLine_curveNestedOn spacelikeLine ⊤))
-
-/-- The conjoined witness: the pointed line is curve-nested in the spacelike line on every open,
-not ≤-nested in it, not causally arc-connected, causal and with push-up; the spacelike line is
-causally arc-connected. -/
-theorem pointedLine_separates_curveNested :
-    (∀ W : Opens ℝ, Causality.CurveNestedOn pointedLine spacelikeLine W) ∧
-      ¬ pointedLine.LeNested spacelikeLine ∧ ¬ pointedLine.CausallyArcConnected ∧
-      pointedLine.IsCausal ∧ pointedLine.PushUp ∧ spacelikeLine.CausallyArcConnected :=
-  ⟨pointedLine_curveNestedOn spacelikeLine, pointedLine_not_leNested_spacelikeLine,
-    pointedLine_not_causallyArcConnected, pointedLine_isCausal, pointedLine_pushUp,
-    spacelikeLine_causallyArcConnected⟩
 
 /-! ## 4. Absolute minimality of the narrower causality does not suffice: the rational line -/
 
@@ -323,6 +257,7 @@ def rationalLine : Causality ℝ where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := rationalLinePre_glues
 
 theorem rationalLine_toPrecausality : rationalLine.toPrecausality = rationalLinePre := rfl
 

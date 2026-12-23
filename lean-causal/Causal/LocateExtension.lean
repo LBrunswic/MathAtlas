@@ -563,6 +563,7 @@ def isolatedLine : Causality ℝ where
     isOpen_setOf_lt_and_Icc_subset_right (U ⊓ ⟨{0}ᶜ, isOpen_compl_singleton⟩) x
   isOpen_lt_left U y :=
     isOpen_setOf_lt_and_Icc_subset_left (U ⊓ ⟨{0}ᶜ, isOpen_compl_singleton⟩) y
+  glues := isolatedLinePre_glues
 
 theorem isolatedLine_toPrecausality : isolatedLine.toPrecausality = isolatedLinePre := rfl
 
@@ -856,6 +857,7 @@ def closedHalfLine : Causality ClosedHalfLine where
   le_of_lt h := ⟨h.1.le, h.2⟩
   isOpen_lt_right := closedHalfLine_isOpen_right
   isOpen_lt_left := closedHalfLine_isOpen_left
+  glues := closedHalfLinePre_glues
 
 theorem closedHalfLine_toPrecausality : closedHalfLine.toPrecausality = closedHalfLinePre := rfl
 

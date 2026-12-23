@@ -9,10 +9,10 @@ Programme target `T-abs-gluing-retype-chains` (DEC-167, DEC-309; `lean-causal/do
 > The causality extends to all of $M$, but every causal curve issued from a singular point is future
 > directed, so a singular point has no past. Hence $M$ is not tarentin. (`ETT.tex:1369–1371`)
 
-* **`NoGluing.sourceLine`** — `y ≤ z ↔ y = z ∨ 0 ≤ y < z` on `ℝ`: the origin has no past, its causal
+* **`sourceLine`** — `y ≤ z ↔ y = z ∨ 0 ≤ y < z` on `ℝ`: the origin has no past, its causal
   future is no neighbourhood of it, and it is not tarentin (`sourceLine_no_past`): the witness of the
   hypotheses of `Precausality.not_tarentin_of_Jminus_eq`.
-* **`NoGluing.radialLine`** — `y ≤ z ↔ y = z ∨ |y| < |z|` on `ℝ`: causal, tarentin, and its origin has
+* **`radialLine`** — `y ≤ z ↔ y = z ∨ |y| < |z|` on `ℝ`: causal, tarentin, and its origin has
   no past. Hence `no_past_not_enough`: "no past" alone does not refute tarentin.
 * For each, `…_openChronology` and `…_not_glues`.
 * `Precausality.not_tarentin_of_no_past` and `…_of_Jminus_eq` are the two lemmas of
@@ -68,8 +68,6 @@ theorem not_tarentin_of_Jminus_eq (hx : P.Jminus ⊤ {x} = {x}) (hJ : P.Jplus �
   exact hmem
 
 end Precausality
-
-namespace NoGluing
 
 /-! ### The source line -/
 
@@ -273,7 +271,5 @@ theorem radialLine_separates_tarentin :
       radialLine.Jminus ⊤ {0} = {0} ∧ radialLine.Jplus ⊤ {0} = univ :=
   ⟨radialLine_openChronology, radialLine_not_glues, radialLine_tarentin, radialLine_isCausal,
     radialLine_Jminus_zero, radialLine_Jplus_zero⟩
-
-end NoGluing
 
 end Causal

@@ -99,6 +99,7 @@ def ofOpens {W : Opens M} (C : Causality W) : LocalCausality W where
       · rintro ⟨z, h, rfl⟩; exact ⟨z.2, hx, h⟩
     · convert isOpen_empty using 1
       ext y; exact ⟨fun h => hx h.2.1, fun h => h.elim⟩
+  glues := LocalPrecausality.ofOpens_glues C.glues
 
 /-- `ofOpens` is inverse to `toSubtype`: the space `W` gets `C` back. -/
 theorem ofOpens_toSubtype {W : Opens M} (C : Causality W) : (ofOpens C).toSubtype = C :=

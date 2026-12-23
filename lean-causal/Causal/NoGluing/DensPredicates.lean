@@ -38,9 +38,8 @@ Programme target `T-abs-gluing-retype-dens` (DEC-167, DEC-309; `lean-causal/docs
 * `CommonSubExtension` has one field more than the original, `openChronology`: the original has it
   inside its `Causality`. Without it a carrier would be any precausality, and `IsMaximal` would
   quantify over more objects.
-* The converse of `CommonSubExtension.toPre` uses that today a precausality with an open chronology is
-  a causality. At step 3 it needs gluing, so it is in `CausalScaffold.NoGluing.AgreementDens`, which
-  goes at step 3, and not here.
+* `CommonSubExtension.toPre` has no converse here: a precausality with an open chronology is a causality
+  only when it glues.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -230,7 +229,7 @@ end SubExtension
 `Causal.CauchyPgcdAbstract` with each causality replaced by a precausality with `OpenChronology`,
 gluing not asked. With `M₀` connected, `M₁`, `M₂` Hausdorff, `i₁`, `i₂` Cauchy embeddings and the
 rigidity `IsRigid P₁ P₂`, a maximal common sub-extension exists and any two maximal ones are
-equivalent. It is false (`NoGluing.not_cauchyPgcdAbstract`). -/
+equivalent. It is false (`not_cauchyPgcdAbstract`). -/
 def CauchyPgcdOpenChronology : Prop :=
   ∀ (M₀ M₁ M₂ : Type u) [TopologicalSpace M₀] [TopologicalSpace M₁] [TopologicalSpace M₂]
     (P₀ : Precausality M₀) (P₁ : Precausality M₁) (P₂ : Precausality M₂) (i₁ : M₀ → M₁)

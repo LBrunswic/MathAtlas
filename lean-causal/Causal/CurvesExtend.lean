@@ -534,7 +534,7 @@ theorem HasTimeFunction.curvesExtend (h : C.HasTimeFunction) : C.CurvesExtend :=
 `Causality.isCausal_of_exists_timeFunction` (`Causal.CausalIsoInvariance`, which takes this
 body) read through `HasTimeFunction`, proved here directly so that this module need not import
 that one; continuity is not used. ETT's time function (`defi:fonction_temps`) does not suffice
-(`exists_isTimeFunction_not_isCausal`, the doubled line, kb/0058). -/
+(`exists_isTimeFunction_not_isCausal`, `ℝ × ℝ` with each vertical fibre run both ways, kb/0058). -/
 theorem HasTimeFunction.isCausal (h : C.HasTimeFunction) : C.IsCausal := by
   obtain ⟨T, -, hT⟩ := h
   intro x y hxy hyx

@@ -7,6 +7,16 @@ import Mathlib.Order.Interval.Set.IsoIoo
 /-!
 # Cauchy inclusions are causally convex; unions of Cauchy inclusions; `lem:C_ext_connexe` re-routed
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `gateLine`, `gateLine_le_inl_inl`, `gateLine_le_inl_inr`,
+`gateLine_le_inr_inl`, `gateLine_le_inr_inr`, `gateLine_le_antisymm`, `gateLine_isCausal`,
+`gateLine_diamond_inl_inl`, `gateLine_globallyHyperbolicOn`, `gateLine_curvesExtend`,
+`gateLine_curve_cases`, `gateLine_isEMorphism_inl_comp`, `gateLine_isCauchySurfaceOn_lineOpens`,
+`gateLine_isCauchySurfaceOn_of_line`, `gateLine_not_absolutelyMinimalOn`,
+`gateLine_cauchyInclusion_not_causallyConvex`, in `Causal.NoGluing.GateLine`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 No label is marked (package WP-36b-CBGCausalConvex, design `docs/CBG-DESIGN.md` §3 steps 1 and 3,
 package 2). Numbering is the design's: **§3 step 1** is `lem:C_ext_connexe` (re-routed), **§3 step
 3** is `prop:Cauchy_pgcd`'s two new ingredients — *convexity* (a Cauchy inclusion is causally
@@ -50,8 +60,10 @@ model fact (kb/0012).
    arc-connected with `CurvesExtendOn B` ⟹ `A` is causally convex in `B`. For `B = ⊤`: a Cauchy
    inclusion into a causal T2 spacetime with `CurvesExtend` **and causal arc-connectedness** is
    causally convex.
-   **The last hypothesis cannot be dropped for non-absolutely-minimal (non-local) causalities;
-   whether it can be dropped under Level A (absolutely minimal on every open) is OPEN.**
+   **The last hypothesis cannot be dropped for precausalities that are not absolutely minimal.
+   A causality glues (Level A: absolutely minimal on every open), and it can be dropped for a Cauchy
+   inclusion when `M` is second countable** (`IsCauchyInclusion.causallyConvexIn_of_glues`,
+   `Causal.GluedPgcd`); without second countability this is not decided.
    Witness (`gateLine_cauchyInclusion_not_causallyConvex`, whose statement conjoins
    `¬ AbsolutelyMinimalOn gateLine ⊤`): on the *gated line* (the timelike line plus an isolated
    point `⋆`, with `a ≤ ⋆` for `a ≤ 10` in every open set containing `a`, `⋆` and the gate `5`),
@@ -97,7 +109,7 @@ model fact (kb/0012).
 | (C_ext_connexe) `M` connected, GH | ✓ carried: `[ConnectedSpace M]` (`c_ext_connexe_of_connectedSpace`); ⚠ weakened to `PreconnectedSpace M` for preconnectedness; no splitting |
 | (C_ext_connexe) curves of `N` extend | ⚠ named: `D.CurvesExtend` (kb/0012; discharged by a time function, `CurvesExtend.lean`) |
 | (C_ext_connexe) `N` causally arc-connected, `hthrough`, `φ(Σ)` Cauchy in `A ∩ B` | ⚠ weakened: not used (all three were hypotheses or a `sorry` of `SubExtension.c_ext_connexe`) |
-| (§3 step 3, convexity) `B` causal T2, `CurvesExtend` | ✓ carried as `≤_B` antisymmetric, `[T2Space M]`; ⚠ named: `CurvesExtendOn B`; ⚠ strengthened by `CausallyArcConnectedOn B` — necessary among non-local causalities (gated line, not absolutely minimal: `gateLine_cauchyInclusion_not_causallyConvex`), **open** for absolutely minimal ones (Level A); discharged on flat instances |
+| (§3 step 3, convexity) `B` causal T2, `CurvesExtend` | ✓ carried as `≤_B` antisymmetric, `[T2Space M]`; ⚠ named: `CurvesExtendOn B`; ⚠ strengthened by `CausallyArcConnectedOn B` — necessary among precausalities that do not glue (gated line, not absolutely minimal: `gateLine_cauchyInclusion_not_causallyConvex`), not needed for a causality on a second countable space (`IsCauchyInclusion.causallyConvexIn_of_glues`, `Causal.GluedPgcd`); discharged on flat instances |
 | (§3 step 3, convexity) GH of `A`, `B` | ⚠ weakened: not used |
 | (§3 step 3, union) common Cauchy surface; directed / compatible family | ⚠ weakened: produced, not assumed (`isCauchyInclusion_iSup`), or assumed (`isCauchyInclusion_iSup_of_common`); no family condition |
 | (§3 step 3, union) ambient `B` with `A → B` a Cauchy inclusion, `≤_B` antisymmetric | ⚠ strengthened: the union is taken inside an ambient open `B` into which `A` (or `S`) is Cauchy-included (the design's `M₁`) |
@@ -118,14 +130,15 @@ model fact (kb/0012).
 * `CurvesExtendOn W` is the relative form of the named `CurvesExtend`; it is a theorem under a
   time function (`curvesExtendOn_of_timeFunction`), for every open `W`.
 * The gated-line witness is disconnected and not absolutely minimal, so the necessity of
-  `CausallyArcConnectedOn B` for convexity (§3 step 3) is established **only among non-local
-  causalities**; under Level A (absolutely minimal on every open) it is open — neither a proof
-  nor a connected, absolutely minimal counterexample is known.
+  `CausallyArcConnectedOn B` for convexity (§3 step 3) is established **only among
+  precausalities that do not glue**; for causalities, which glue, it is not necessary on a second countable
+  space (`IsCauchyInclusion.causallyConvexIn_of_glues`, and `isCauchyInclusion_iSup_of_glues` for the
+  union, `Causal.GluedPgcd`), and not decided without second countability.
 * Witnesses (kb/0011): on the timelike line, `timelikeLine_causalConvex_hypotheses` (the
   hypotheses of all three steps are jointly satisfiable, with `A = B = ⊤`) and
   `timelikeLine_causalConvex_proper` (convexity and union with `A = ]-1, 1[` a **proper** open
   subset of `B = ℝ`, where convexity is not trivial); on the gated line, the necessity of
-  arc-connectedness among non-absolutely-minimal causalities.
+  arc-connectedness among precausalities that do not glue.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -536,7 +549,8 @@ variable {M : Type u} [TopologicalSpace M] {C : Causality M}
 Hausdorff, `B` causally arc-connected with curves extending in `B`; the antisymmetry of `≤_B` is the
 global hyperbolicity of `B`. For `B = ⊤`: a Cauchy inclusion into a causal T2 spacetime with
 `CurvesExtend` and causal arc-connectedness is causally convex. (Arc-connectedness cannot be dropped
-for non-local causalities, `gateLine_cauchyInclusion_not_causallyConvex`; open under Level A.) -/
+for precausalities, `gateLine_cauchyInclusion_not_causallyConvex`; for causalities it can when `M` is
+second countable, `IsCauchyInclusion.causallyConvexIn_of_glues`.) -/
 theorem IsCauchyInclusion.causallyConvexIn [T2Space M] {A B : Opens M}
     (h : IsCauchyInclusion C A B) (hC : C.CausallyArcConnectedOn B) (hext : C.CurvesExtendOn B) :
     C.CausallyConvexIn (A : Set M) B := by
@@ -830,221 +844,14 @@ theorem timelikeLine_causalConvex_hypotheses :
   exact timelikeLine_isCauchyEmbedding_id.c_ext_connexe_of_isConnected hA hA
     timelikeLine_isCauchySurface_zero isConnected_singleton timelikeLine_curvesExtend
 
-
-/-! ### Witness: causal arc-connectedness is needed for convexity among non-local causalities
+/-! ### Witness: causal arc-connectedness is needed for convexity among precausalities
 (kb/0011, kb/0019) -/
 
 section GateLine
 
 open Sum
 
-/-- The gated line. -/
-def gateLine : Causality (ℝ ⊕ Unit) where
-  le U x y := match x, y with
-    | inl a, inl b => a ≤ b ∧ Icc a b ⊆ inl ⁻¹' (U : Set (ℝ ⊕ Unit))
-    | inr _, inr _ => (inr () : ℝ ⊕ Unit) ∈ U
-    | inl a, inr _ => a ≤ 10 ∧ (inl a : ℝ ⊕ Unit) ∈ U ∧ (inr () : ℝ ⊕ Unit) ∈ U ∧
-        (inl 5 : ℝ ⊕ Unit) ∈ U
-    | inr _, inl _ => False
-  lt U x y := match x, y with
-    | inl a, inl b => a < b ∧ Icc a b ⊆ inl ⁻¹' (U : Set (ℝ ⊕ Unit))
-    | _, _ => False
-  le_mem_left := by
-    intro U x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact h.2 (left_mem_Icc.2 h.1)
-    · exact h.2.1
-    · exact h.elim
-    · exact h
-  le_mem_right := by
-    intro U x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact h.2 (right_mem_Icc.2 h.1)
-    · exact h.2.2.1
-    · exact h.elim
-    · exact h
-  lt_mem_left := by
-    intro U x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact h.2 (left_mem_Icc.2 h.1.le)
-    all_goals exact h.elim
-  lt_mem_right := by
-    intro U x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact h.2 (right_mem_Icc.2 h.1.le)
-    all_goals exact h.elim
-  le_refl := by
-    intro U x hx
-    rcases x with a | ⟨⟩
-    · exact ⟨le_rfl, fun z hz => by rw [Icc_self] at hz; rw [mem_singleton_iff.1 hz]; exact hx⟩
-    · exact hx
-  le_trans := by
-    intro U x y z h₁ h₂
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩ <;> rcases z with c | ⟨⟩
-    · exact ⟨h₁.1.trans h₂.1, fun w hw => by
-        rcases le_total w b with h | h
-        · exact h₁.2 ⟨hw.1, h⟩
-        · exact h₂.2 ⟨h, hw.2⟩⟩
-    · exact ⟨h₁.1.trans h₂.1, h₁.2 (left_mem_Icc.2 h₁.1), h₂.2.2.1, h₂.2.2.2⟩
-    · exact h₂.elim
-    · exact h₁
-    · exact h₁.elim
-    · exact h₁.elim
-    · exact h₂.elim
-    · exact h₁
-  lt_trans := by
-    intro U x y z h₁ h₂
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩ <;> rcases z with c | ⟨⟩
-    · exact ⟨h₁.1.trans h₂.1, fun w hw => by
-        rcases le_total w b with h | h
-        · exact h₁.2 ⟨hw.1, h⟩
-        · exact h₂.2 ⟨h, hw.2⟩⟩
-    all_goals first | exact h₁.elim | exact h₂.elim
-  le_mono := by
-    intro U V hVU x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact ⟨h.1, fun z hz => hVU (h.2 hz)⟩
-    · exact ⟨h.1, hVU h.2.1, hVU h.2.2.1, hVU h.2.2.2⟩
-    · exact h.elim
-    · exact hVU h
-  lt_mono := by
-    intro U V hVU x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact ⟨h.1, fun z hz => hVU (h.2 hz)⟩
-    all_goals exact h.elim
-  le_of_lt := by
-    intro U x y h
-    rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-    · exact ⟨h.1.le, h.2⟩
-    all_goals exact h.elim
-  isOpen_lt_right := by
-    intro U x
-    rw [isOpen_sum_iff]
-    rcases x with a | ⟨⟩
-    · refine ⟨isOpen_setOf_lt_and_Icc_subset_right
-        ⟨inl ⁻¹' (U : Set (ℝ ⊕ Unit)), U.isOpen.preimage continuous_inl⟩ a, ?_⟩
-      convert isOpen_empty
-      ext ⟨⟩; simp
-    · constructor
-      · convert isOpen_empty; ext b; simp
-      · convert isOpen_empty; ext ⟨⟩; simp
-  isOpen_lt_left := by
-    intro U x
-    rw [isOpen_sum_iff]
-    rcases x with a | ⟨⟩
-    · refine ⟨isOpen_setOf_lt_and_Icc_subset_left
-        ⟨inl ⁻¹' (U : Set (ℝ ⊕ Unit)), U.isOpen.preimage continuous_inl⟩ a, ?_⟩
-      convert isOpen_empty
-      ext ⟨⟩; simp
-    · constructor
-      · convert isOpen_empty; ext b; simp
-      · convert isOpen_empty; ext ⟨⟩; simp
-
 variable {U : Opens (ℝ ⊕ Unit)} {a b : ℝ} {u v : Unit}
-
-@[simp] theorem gateLine_le_inl_inl :
-    gateLine.le U (inl a) (inl b) ↔ a ≤ b ∧ Icc a b ⊆ inl ⁻¹' (U : Set (ℝ ⊕ Unit)) := Iff.rfl
-
-@[simp] theorem gateLine_le_inl_inr :
-    gateLine.le U (inl a) (inr u) ↔ a ≤ 10 ∧ (inl a : ℝ ⊕ Unit) ∈ U ∧ (inr () : ℝ ⊕ Unit) ∈ U ∧
-      (inl 5 : ℝ ⊕ Unit) ∈ U := Iff.rfl
-
-@[simp] theorem gateLine_le_inr_inl : ¬ gateLine.le U (inr u) (inl b) := id
-
-@[simp] theorem gateLine_le_inr_inr :
-    gateLine.le U (inr u) (inr v) ↔ (inr () : ℝ ⊕ Unit) ∈ U := Iff.rfl
-
-/-- `≤_U` is antisymmetric on every open set of the gated line. -/
-theorem gateLine_le_antisymm {x y : ℝ ⊕ Unit} (h₁ : gateLine.le U x y) (h₂ : gateLine.le U y x) :
-    x = y := by
-  rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-  · exact congrArg inl (le_antisymm h₁.1 h₂.1)
-  · exact h₂.elim
-  · exact h₁.elim
-  · rfl
-
-/-- The gated line is causal. -/
-theorem gateLine_isCausal : gateLine.IsCausal := fun _ _ h₁ h₂ => gateLine_le_antisymm h₁ h₂
-
-/-- A diamond of `U` between two points of the line is the segment between them. -/
-theorem gateLine_diamond_inl_inl (h : gateLine.le U (inl a) (inl b)) :
-    gateLine.diamond U (inl a) (inl b) = inl '' Icc a b := by
-  ext z
-  rw [Causality.mem_diamond]
-  rcases z with c | ⟨⟩
-  · simp only [gateLine_le_inl_inl, mem_image, inl.injEq, exists_eq_right, mem_Icc]
-    constructor
-    · rintro ⟨⟨h1, -⟩, h2, -⟩; exact ⟨h1, h2⟩
-    · rintro ⟨h1, h2⟩
-      exact ⟨⟨h1, fun w hw => h.2 ⟨hw.1, hw.2.trans h2⟩⟩, h2, fun w hw => h.2 ⟨h1.trans hw.1, hw.2⟩⟩
-  · simp
-
-/-- **The gated line is globally hyperbolic on `⊤` and on every open set missing the gate.** -/
-theorem gateLine_globallyHyperbolicOn (hU : U = ⊤ ∨ (inl 5 : ℝ ⊕ Unit) ∉ U) :
-    gateLine.GloballyHyperbolicOn U := by
-  refine ⟨fun x y h₁ h₂ => gateLine_le_antisymm h₁ h₂, fun p q => ?_⟩
-  by_cases hpq : gateLine.le U p q
-  swap
-  · have : gateLine.diamond U p q = ∅ := eq_empty_of_forall_notMem fun z hz =>
-      hpq (gateLine.le_trans (Causality.mem_diamond.1 hz).1 (Causality.mem_diamond.1 hz).2)
-    rw [this]; exact isCompact_empty
-  rcases p with a | ⟨⟩ <;> rcases q with b | ⟨⟩
-  · rw [gateLine_diamond_inl_inl hpq]; exact isCompact_Icc.image continuous_inl
-  · have hU' : U = ⊤ := hU.resolve_right fun h => h hpq.2.2.2
-    subst hU'
-    have : gateLine.diamond ⊤ (inl a) (inr ()) = inl '' Icc a 10 ∪ {inr ()} := by
-      ext z
-      rw [Causality.mem_diamond]
-      rcases z with c | ⟨⟩
-      · simp [Opens.coe_top]
-      · simp only [mem_union, mem_image, reduceCtorEq, and_false, exists_false,
-          mem_singleton_iff, or_true, iff_true]
-        exact ⟨by simpa using hpq, by simp⟩
-    rw [this]; exact (isCompact_Icc.image continuous_inl).union isCompact_singleton
-  · exact hpq.elim
-  · have : gateLine.diamond U (inr ()) (inr ()) = {inr ()} := by
-      ext z
-      rw [Causality.mem_diamond]
-      rcases z with c | ⟨⟩
-      · simp
-      · simp only [gateLine_le_inr_inr, mem_singleton_iff, and_self, iff_true]; exact hpq
-    rw [this]; exact isCompact_singleton
-
-/-- Curves extend on the gated line: `inl a ↦ a`, `⋆ ↦ 11` is a continuous time function. -/
-theorem gateLine_curvesExtend : gateLine.CurvesExtend := by
-  rw [← Causality.curvesExtendOn_top (C := gateLine)]
-  refine Causality.curvesExtendOn_of_timeFunction (T := Sum.elim id fun _ => (11 : ℝ))
-    (continuous_id.sumElim continuous_const) (fun x y h hne => ?_) ⊤
-  rcases x with a | ⟨⟩ <;> rcases y with b | ⟨⟩
-  · exact lt_of_le_of_ne h.1 fun h' => hne (congrArg inl h')
-  · simp only [elim_inl, id_eq, elim_inr]; linarith [h.1]
-  · exact h.elim
-  · exact (hne rfl).elim
-
-
-/-- A causal curve of the gated line stays on the line or at `⋆`: `Sum.isLeft ∘ c` is continuous
-on every segment of the (preconnected) interval, into the discrete `Bool`. -/
-theorem gateLine_curve_cases {W : Opens (ℝ ⊕ Unit)} {I : Set ℝ} {c : ℝ → ℝ ⊕ Unit}
-    (hc : gateLine.CausalCurveIn W I c) :
-    (∀ t ∈ I, (c t).isLeft = true) ∨ ∀ t ∈ I, c t = inr () := by
-  obtain ⟨t₀, ht₀⟩ := hc.nonempty
-  have hsame : ∀ t ∈ I, (c t).isLeft = (c t₀).isLeft := by
-    intro t ht
-    have hsub : [[t₀, t]] ⊆ I := hc.ordConnected.uIcc_subset ht₀ ht
-    have hcont : ContinuousOn c [[t₀, t]] := by
-      rw [uIcc]
-      exact hc.continuousOn_Icc (hsub (by simp [uIcc])) (hsub (by simp [uIcc]))
-    have hpre : IsPreconnected ((isLeft ∘ c) '' [[t₀, t]]) :=
-      isPreconnected_uIcc.image _ (continuous_isLeft.comp_continuousOn hcont)
-    exact hpre.subsingleton ⟨t, right_mem_uIcc, rfl⟩ ⟨t₀, left_mem_uIcc, rfl⟩
-  cases h₀ : (c t₀).isLeft
-  · refine Or.inr fun t ht => ?_
-    have h := hsame t ht
-    rw [h₀] at h
-    rcases hct : c t with a | ⟨⟩
-    · rw [hct] at h; exact absurd h (by simp)
-    · rfl
-  · exact Or.inl fun t ht => (hsame t ht).trans h₀
 
 /-- **An inextensible curve of `W` inside an open `W' ≤ W` is inextensible in `W'`** (any
 causality): its strict extensions in `W'` are strict extensions in `W`. -/
@@ -1057,92 +864,12 @@ theorem Causality.inextensible_of_le_of_mem {M : Type u} [TopologicalSpace M] {C
       fun a ha b hb => CurveOn.mono_opens C.isRelFamily_le (hS.curve.curve a ha b hb) hW⟩,
       hS.reparam, hS.grows⟩⟩⟩
 
-/-- **`inl ∘ g` is an abstract morphism from the timelike line to the gated line**, for `g`
-strictly increasing, continuous and open. -/
-theorem gateLine_isEMorphism_inl_comp {g : ℝ → ℝ} (hgm : StrictMono g) (hgc : Continuous g)
-    (hgo : IsOpenMap g) : IsEMorphism timelikeLine gateLine (inl ∘ g) := by
-  have himg : ∀ {x y : ℝ}, x ≤ y → g '' Icc x y = Icc (g x) (g y) := fun {x y} hxy =>
-    Subset.antisymm (image_subset_iff.2 fun w hw => ⟨hgm.monotone hw.1, hgm.monotone hw.2⟩)
-      (intermediate_value_Icc hxy hgc.continuousOn)
-  refine
-    { continuousOn := (continuous_inl.comp hgc).continuousOn
-      isOpen_image := fun V _ => (isOpenMap_inl.comp hgo) _ V.isOpen
-      map_le := fun V U _ hmaps x y hxy => ?_
-      map_lt := fun V U _ hmaps x y hxy => ?_
-      locally := fun x _ => ⟨⊤, le_rfl, trivial, (inl_injective.comp hgm.injective).injOn,
-        fun V' _ U hU y _ z _ => ?_⟩ }
-  · obtain ⟨hxy, hsub⟩ := timelikeLine_le.1 hxy
-    refine ⟨hgm.monotone hxy, ?_⟩
-    rw [← himg hxy]
-    rintro _ ⟨w, hw, rfl⟩
-    exact hmaps (hsub hw)
-  · obtain ⟨hxy, hsub⟩ := timelikeLine_lt.1 hxy
-    refine ⟨hgm hxy, ?_⟩
-    rw [← himg hxy.le]
-    rintro _ ⟨w, hw, rfl⟩
-    exact hmaps (hsub hw)
-  · have hpre : inl ⁻¹' (U : Set (ℝ ⊕ Unit)) = g '' V' := by
-      rw [hU, image_comp, preimage_image_eq _ inl_injective]
-    have hsub : y ≤ z → (Icc y z ⊆ (V' : Set ℝ) ↔ Icc (g y) (g z) ⊆ inl ⁻¹' (U : Set (ℝ ⊕ Unit))) :=
-      fun h => by rw [hpre, ← himg h, image_subset_image_iff hgm.injective]
-    constructor
-    · show (y ≤ z ∧ Icc y z ⊆ (V' : Set ℝ)) ↔ (g y ≤ g z ∧ _)
-      rw [hgm.le_iff_le]
-      exact and_congr_right hsub
-    · show (y < z ∧ Icc y z ⊆ (V' : Set ℝ)) ↔ (g y < g z ∧ _)
-      rw [hgm.lt_iff_lt]
-      exact and_congr_right fun h => hsub h.le
-
 /-- The part of the gated line over the image of an open map `g : ℝ → ℝ`, as an open set. -/
 def gateLineOpens {g : ℝ → ℝ} (hgo : IsOpenMap g) : Opens (ℝ ⊕ Unit) :=
   ⟨(inl ∘ g) '' univ, (isOpenMap_inl.comp hgo) _ isOpen_univ⟩
 
 /-- The isolated point `⋆` of the gated line, as an open set. -/
 def gateStar : Opens (ℝ ⊕ Unit) := ⟨range inr, isOpenMap_inr.isOpen_range⟩
-
-/-- **Cauchy surfaces of the line transported to the gated line**: `{inl (g s)}` is a Cauchy
-surface of the part of the line over `g(ℝ)` when `{s}` is one of the timelike line. -/
-theorem gateLine_isCauchySurfaceOn_lineOpens {g : ℝ → ℝ} (hgm : StrictMono g) (hgc : Continuous g)
-    (hgo : IsOpenMap g) {s : ℝ} (hs : timelikeLine.IsCauchySurface {s}) :
-    gateLine.IsCauchySurfaceOn (gateLineOpens hgo) {inl (g s)} := by
-  have h := IsEMorphismOn.isCauchySurfaceOn_image_iff (gateLine_isEMorphism_inl_comp hgm hgc hgo)
-    (inl_injective.comp hgm.injective).injOn (V := ⊤) le_rfl (U := gateLineOpens hgo)
-    (by simp [gateLineOpens]) (S := {s}) (subset_univ _)
-  rw [image_singleton] at h
-  exact h.1 hs
-
-/-- **A Cauchy surface of the gated line, component by component**: if the line part `L` of an
-open `O` has the Cauchy surface `{p}`, then `{p, ⋆}` is a Cauchy surface of `O`. -/
-theorem gateLine_isCauchySurfaceOn_of_line {O L : Opens (ℝ ⊕ Unit)}
-    (hL : (L : Set (ℝ ⊕ Unit)) = (O : Set (ℝ ⊕ Unit)) ∩ range inl) {p : ℝ ⊕ Unit}
-    (hLC : gateLine.IsCauchySurfaceOn L {p}) :
-    gateLine.IsCauchySurfaceOn O {p, inr ()} := by
-  have hLO : L ≤ O := fun x hx => by
-    have h : x ∈ (L : Set (ℝ ⊕ Unit)) := hx
-    rw [hL] at h; exact h.1
-  intro I c hc
-  rcases gateLine_curve_cases hc.1 with hl | hr
-  · have hmem : ∀ t ∈ I, c t ∈ L := fun t ht => by
-      show c t ∈ (L : Set (ℝ ⊕ Unit))
-      rw [hL]
-      refine ⟨hc.1.mem ht, ?_⟩
-      have h := hl t ht
-      rcases hct : c t with a | ⟨⟩
-      · exact ⟨a, rfl⟩
-      · rw [hct] at h; exact absurd h (by simp)
-    obtain ⟨x, ⟨hx1, hx2⟩, huniq⟩ := hLC I c (Causality.inextensible_of_le_of_mem hLO hc hmem)
-    refine ⟨x, ⟨hx1, Or.inl hx2⟩, fun y hy => ?_⟩
-    obtain ⟨hy1, hy2⟩ := hy
-    rcases hy2 with hy2 | hy2
-    · exact huniq y ⟨hy1, hy2⟩
-    · obtain ⟨t, ht, rfl⟩ := hy1
-      have h := hl t ht
-      rw [mem_singleton_iff.1 hy2] at h
-      exact absurd h (by simp)
-  · obtain ⟨t₀, ht₀⟩ := hc.1.nonempty
-    refine ⟨inr (), ⟨⟨t₀, ht₀, hr t₀ ht₀⟩, Or.inr rfl⟩, ?_⟩
-    rintro _ ⟨⟨t, ht, rfl⟩, -⟩
-    exact hr t ht
 
 /-- The order isomorphism `ℝ ≃ ]-1, 1[` of mathlib, as a map `ℝ → ℝ`. -/
 noncomputable def gateArc (x : ℝ) : ℝ := (orderIsoIooNegOneOne ℝ x : ℝ)
@@ -1167,91 +894,6 @@ theorem gate_notMem_gateA : (inl 5 : ℝ ⊕ Unit) ∉ gateA := by
   · have h : gateArc w = 5 := inl_injective hw
     linarith [gateArc_lt_one w]
   · exact inr_ne_inl hu
-
-/-- **The gated line lies outside the CBG framework's Level A**: it is not absolutely minimal (on
-`⊤`), i.e. it is a non-local causality. Over the cover `{line, ⋆}`, a chain of localised relations
-starting on the line stays on the line, so `0 ≤ ⋆` is not generated. Whether absolute minimality
-(the design's standing assumption on `Geometry.causality`) can replace causal arc-connectedness in
-§3 step 3 (convexity) is left open. -/
-theorem gateLine_not_absolutelyMinimalOn :
-    ¬ Precausality.AbsolutelyMinimalOn gateLine.toPrecausality ⊤ := by
-  intro h
-  have hcov : ∀ x ∈ (⊤ : Opens (ℝ ⊕ Unit)),
-      ∃ O ∈ ({gateLineOpens IsOpenMap.id, gateStar} : Set (Opens (ℝ ⊕ Unit))), x ∈ O := by
-    rintro (a | ⟨⟩) -
-    · exact ⟨_, Or.inl rfl, ⟨a, trivial, rfl⟩⟩
-    · exact ⟨_, Or.inr rfl, ⟨(), rfl⟩⟩
-  have hrel : gateLine.le ⊤ (inl 0 : ℝ ⊕ Unit) (inr ()) :=
-    ⟨by norm_num, trivial, trivial, trivial⟩
-  have hgen := ((h _ hcov ⊤ le_rfl (inl 0) (inr ())).1 hrel)
-  -- a localised step from a point of the line lands on the line
-  have hstep : ∀ a b : ℝ ⊕ Unit, (∃ O ∈ ({gateLineOpens IsOpenMap.id, gateStar} :
-      Set (Opens (ℝ ⊕ Unit))), gateLine.le (⊤ ⊓ O) a b) → a.isLeft = true → b.isLeft = true := by
-    rintro a b ⟨O, hO, hab⟩ ha
-    have haO : a ∈ O := ((inf_le_right : ⊤ ⊓ O ≤ O) (gateLine.le_mem_left hab))
-    have hbO : b ∈ O := ((inf_le_right : ⊤ ⊓ O ≤ O) (gateLine.le_mem_right hab))
-    rcases hO with rfl | rfl
-    · obtain ⟨w, -, rfl⟩ := hbO; rfl
-    · obtain ⟨u, rfl⟩ := haO; exact absurd ha (by simp)
-  have hend : ∀ b, Relation.TransGen (fun a b => ∃ O ∈ ({gateLineOpens IsOpenMap.id, gateStar} :
-      Set (Opens (ℝ ⊕ Unit))), gateLine.le (⊤ ⊓ O) a b) (inl 0) b → b.isLeft = true := by
-    intro b hb
-    induction hb with
-    | single h => exact hstep _ _ h rfl
-    | tail _ h ih => exact hstep _ _ h ih
-  exact absurd (hend _ hgen) (by simp)
-
-/-- **Witness (kb/0011, kb/0019): among non-local causalities, causal arc-connectedness cannot be
-dropped from §3 step 3 (convexity).** On the gated line — the timelike line plus an isolated
-point `⋆`, with `a ≤ ⋆` for `a ≤ 10` in every open set containing `a`, `⋆` and the gate `5` — the
-open set `A = ]-1, 1[ ∪ {⋆}` is Cauchy-included in the whole space with the common Cauchy surface
-`{g 0, ⋆}`; the space is causal, Hausdorff, with curves extending (a continuous time function),
-and globally hyperbolic; yet `A` is **not** causally convex: `g 0 ≤ 5 ≤ ⋆` with `5 ∉ A`. The
-relation `5 ≤ ⋆` is realised by no causal curve, so the gated line is not causally
-arc-connected; and `0 ≤ ⋆` is realised by no chain of localised relations, so it is **not
-absolutely minimal** (last conjunct, `gateLine_not_absolutelyMinimalOn`). **Scope**: "a Cauchy
-inclusion into a causal T2 spacetime with `CurvesExtend` is causally convex" (design §3 step 3)
-is false without arc-connectedness **for non-absolutely-minimal (non-local) causalities**; under
-Level A (absolutely minimal on every open), the setting the design concerns, it is **open**. -/
-theorem gateLine_cauchyInclusion_not_causallyConvex :
-    gateLine.IsCausal ∧ gateLine.CurvesExtend ∧ IsCauchyInclusion gateLine gateA ⊤ ∧
-      ¬ gateLine.CausallyConvexIn (gateA : Set (ℝ ⊕ Unit)) ⊤ ∧
-      ¬ gateLine.CausallyArcConnected ∧
-      ¬ Precausality.AbsolutelyMinimalOn gateLine.toPrecausality ⊤ := by
-  have hstarA : (inr () : ℝ ⊕ Unit) ∈ gateA := Or.inr ⟨(), rfl⟩
-  have hpA : (inl (gateArc 0) : ℝ ⊕ Unit) ∈ gateA := Or.inl ⟨0, trivial, rfl⟩
-  have hLA : (gateLineOpens gateArc_isOpenMap : Set (ℝ ⊕ Unit)) =
-      (gateA : Set (ℝ ⊕ Unit)) ∩ range inl := by
-    ext x
-    constructor
-    · rintro ⟨w, -, rfl⟩; exact ⟨Or.inl ⟨w, trivial, rfl⟩, ⟨_, rfl⟩⟩
-    · rintro ⟨hx | ⟨u, hu⟩, ⟨a, ha⟩⟩
-      · exact hx
-      · exact absurd (ha.trans hu.symm) inl_ne_inr
-  have hLtop : (gateLineOpens IsOpenMap.id : Set (ℝ ⊕ Unit)) =
-      ((⊤ : Opens (ℝ ⊕ Unit)) : Set (ℝ ⊕ Unit)) ∩ range inl := by
-    ext x
-    simp only [gateLineOpens, Opens.coe_mk, Opens.coe_top, univ_inter, image_univ, comp_id]
-  have hCA : gateLine.IsCauchySurfaceOn gateA {inl (gateArc 0), inr ()} :=
-    gateLine_isCauchySurfaceOn_of_line hLA
-      (gateLine_isCauchySurfaceOn_lineOpens gateArc_strictMono gateArc_continuous gateArc_isOpenMap
-        timelikeLine_isCauchySurface_zero)
-  have hCtop : gateLine.IsCauchySurfaceOn ⊤ {inl (gateArc 0), inr ()} :=
-    gateLine_isCauchySurfaceOn_of_line hLtop
-      (gateLine_isCauchySurfaceOn_lineOpens strictMono_id continuous_id IsOpenMap.id
-        (timelikeLine_isCauchySurface_singleton (gateArc 0)))
-  have hincl : IsCauchyInclusion gateLine gateA ⊤ :=
-    ⟨le_top, gateLine_globallyHyperbolicOn (Or.inr gate_notMem_gateA),
-      gateLine_globallyHyperbolicOn (Or.inl rfl), _,
-      insert_subset hpA (singleton_subset_iff.2 hstarA), hCA, hCtop⟩
-  have hnc : ¬ gateLine.CausallyConvexIn (gateA : Set (ℝ ⊕ Unit)) ⊤ := fun h =>
-    gate_notMem_gateA (h.2 _ hpA _ hstarA (Causality.mem_diamond.2
-      ⟨⟨by linarith [gateArc_lt_one 0], fun _ _ => trivial⟩,
-        ⟨by norm_num, trivial, trivial, trivial⟩⟩))
-  refine ⟨gateLine_isCausal, gateLine_curvesExtend, hincl, hnc, fun hac => hnc ?_,
-    gateLine_not_absolutelyMinimalOn⟩
-  exact hincl.causallyConvexIn hac ((Causality.curvesExtendOn_top (C := gateLine)).2
-    gateLine_curvesExtend)
 
 end GateLine
 

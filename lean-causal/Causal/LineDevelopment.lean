@@ -5,6 +5,13 @@ import Mathlib.Topology.Instances.AddCircle.Real
 /-!
 # The development of a translation line, model-free
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `LineDevelopment.allRelated`,
+`LineDevelopment.allRelated_chronalCurveOn`, `LineDevelopment.circle_line`, in
+`Causal.NoGluing.ChainsAllRelated`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Roadmap target `T-ett-line-development`; ETT layer: it imports no model (no `Causal.Port`,
 `Causal.Model`, `Causal.CBG`, `Causal.SingularFlat`). **No label is marked.** It serves
 `lem:past_BTZ` — `ETT.tex:1515`, its (a), as a model-free tool for the fields `BTZAxioms.line`
@@ -52,8 +59,8 @@ at every manifold are `Causal.SFALine.line` and `Causal.SFAMassiveLine.massive_l
   `timelikeLine_id_line`: `S = ℝ`, `γ = id`); the circle `ℝ / Pℤ` (`circle_isTranslationAtlas`,
   `circle_isLineDevelopment`: `γ = (↑)`, periodic and not injective,
   `circle_periodic_not_injective`; no closed embedding `ℝ → ℝ / Pℤ` exists,
-  `not_isClosedEmbedding_circle`, so (7) needs its injectivity); with `allRelated` (every two
-  points of an open set related, not causal) the periodic `γ` satisfies the conclusion of
+  `not_isClosedEmbedding_circle`, so (7) needs its injectivity); with the precausality `allRelated` (every two
+  points of an open set related, not causal; for a causality, `pathRelated_circle_line`) the periodic `γ` satisfies the conclusion of
   `exists_line` and is chronal (`circle_line`).
 
 ## Hypothesis checklist (`exists_development`, `exists_line`)
@@ -1091,63 +1098,6 @@ theorem circle_periodic_not_injective :
   have := h (show ((0 : ℝ) : AddCircle P) = ((0 + P : ℝ) : AddCircle P) from
     (AddCircle.coe_add_period P 0).symm)
   linarith
-
-/-- **The causality relating every two points** of an open set: not causal as soon as
-two points differ; every continuous map is a causal curve of it. -/
-def allRelated (X : Type*) [TopologicalSpace X] : Causality X where
-  le U x y := x ∈ U ∧ y ∈ U
-  lt U x y := x ∈ U ∧ y ∈ U
-  le_mem_left h := h.1
-  le_mem_right h := h.2
-  lt_mem_left h := h.1
-  lt_mem_right h := h.2
-  le_refl hx := ⟨hx, hx⟩
-  le_trans h₁ h₂ := ⟨h₁.1, h₂.2⟩
-  lt_trans h₁ h₂ := ⟨h₁.1, h₂.2⟩
-  le_mono h _ _ h' := ⟨h h'.1, h h'.2⟩
-  lt_mono h _ _ h' := ⟨h h'.1, h h'.2⟩
-  le_of_lt h := h
-  isOpen_lt_right U x := by
-    by_cases hx : x ∈ U
-    · simpa [hx] using U.isOpen
-    · simp [hx]
-  isOpen_lt_left U x := by
-    by_cases hx : x ∈ U
-    · simpa [hx] using U.isOpen
-    · simp [hx]
-
-/-- Every continuous map is a chronal curve of `allRelated`. -/
-theorem allRelated_chronalCurveOn {X : Type*} [TopologicalSpace X] {c : ℝ → X}
-    (hc : Continuous c) (a b : ℝ) : (allRelated X).ChronalCurveOn ⊤ c a b where
-  mem _ _ := trivial
-  rel t _ N _ htN := by
-    obtain ⟨l, u, ⟨hl, hu⟩, hsub⟩ :=
-      mem_nhds_iff_exists_Ioo_subset.1 ((N.isOpen.preimage hc).mem_nhds htN)
-    exact ⟨l, u, hl, hu, fun s _ s' _ h1 h2 h3 =>
-      ⟨hsub ⟨h1, h2.trans h3⟩, hsub ⟨h1.trans h2, h3⟩⟩⟩
-
-/-- **A circle in a non-causal spacetime**: with `allRelated`, the periodic `γ = (↑)` satisfies
-the conclusion of `exists_line` (and of `BTZAxioms.line` with `S₀` the circle), the closed
-embedding vacuously, the causality not being causal; and it is not a closed embedding. -/
-theorem circle_line :
-    ¬ (allRelated (AddCircle P)).IsCausal ∧
-      (fun t : ℝ => (t : AddCircle P)) 0 = 0 ∧
-      ((allRelated (AddCircle P)).IsCausal → IsClosedEmbedding (fun t : ℝ => (t : AddCircle P))) ∧
-      (allRelated (AddCircle P)).Inextensible ⊤ univ (fun t : ℝ => (t : AddCircle P)) ∧
-      (∀ a b, (allRelated (AddCircle P)).ChronalCurveOn ⊤ (fun t : ℝ => (t : AddCircle P)) a b) ∧
-      range (fun t : ℝ => (t : AddCircle P)) = connectedComponentIn univ 0 ∧
-      ¬ IsClosedEmbedding (fun t : ℝ => (t : AddCircle P)) := by
-  have hnc : ¬ (allRelated (AddCircle P)).IsCausal := fun h =>
-    circle_half_ne_zero P (@h ((P / 2 : ℝ) : AddCircle P) 0 ⟨trivial, trivial⟩ ⟨trivial, trivial⟩)
-  have hdev := circle_isLineDevelopment P
-  have hchron : ∀ a b, (allRelated (AddCircle P)).ChronalCurveOn ⊤
-      (fun t : ℝ => (t : AddCircle P)) a b := allRelated_chronalCurveOn hdev.continuous
-  have hcin : (allRelated (AddCircle P)).CausalCurveIn ⊤ univ (fun t : ℝ => (t : AddCircle P)) :=
-    ⟨univ_nonempty, ordConnected_univ, fun a _ b _ => (hchron a b).causalCurveOn⟩
-  exact ⟨hnc, AddCircle.coe_zero P, fun h => absurd h hnc,
-    inextensible_of_not_tendsto hcin (fun x _ => hdev.not_tendsto_atTop x)
-      (fun x _ => hdev.not_tendsto_atBot x), hchron, hdev.range_eq,
-    not_isClosedEmbedding_circle P _⟩
 
 end Witnesses
 

@@ -34,7 +34,7 @@ morphisms of singular `(G,X)`-manifolds) is a follow-up, not done here.
 | (b) `X_α` causally arc-connected | ✓ carried |
 | (b) its causality extends the natural one of `reg(X_α)` | ⚠ reading: every regular chart `r α k` is a `ChartIso` |
 | topological spacetimes (second countable, Hausdorff) | ⚠ weakened: not used |
-| uniqueness, as written | ⚠ strengthened: among absolutely minimal causalities; false as stated already for `J = ∅` (`GX_maximal_not_unique`) |
+| uniqueness, as written | ✓ among absolutely minimal causalities, that is among all (DEC-167); false for precausalities already for `J = ∅` (`GX_maximal_not_unique`) |
 | remark: "branched `(G,X)`-morphism" | ⚠ strengthened: unbranched, regular points only (a chart into `X` at every point); source absolutely minimal |
 
 ## SCOPE (disclosed)

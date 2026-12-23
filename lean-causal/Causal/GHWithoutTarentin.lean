@@ -123,8 +123,8 @@ variable (γ) in
 /-- **The precausality carried by the arcs `γ`**: `x ≤_U y` iff `x = y ∈ U` or a chain of steps
 along the arcs inside `U` runs from `x` to `y`; `≪` empty. Reflexivity, transitivity and
 monotonicity are free (`TransGen`); the reflexive clause serves the points on no arc. It glues when
-the arcs are continuous (`arcPre_glues`), not always (`Causal.GluingModels.jumpArc`). -/
-def arcPre : Precausality M where
+the arcs are continuous (`arcPrecausality_glues`), not always (`Causal.GluingModels.jumpArc`). -/
+def arcPrecausality : Precausality M where
   le U x y := (x ∈ U ∧ x = y) ∨ TransGen (arcStep γ U) x y
   lt _ _ _ := False
   le_mem_left h := by
@@ -155,96 +155,99 @@ def arcPre : Precausality M where
 
 /-- A step is realised by its arc, reparametrised over `[0, 1]`: a curve of `U` for `≤`. -/
 theorem arcStep.exists_curveOn (hγ : ∀ i, Continuous (γ i)) (h : arcStep γ U x y) :
-    ∃ c : ℝ → M, CurveOn (arcPre γ).le U c 0 1 ∧ c 0 = x ∧ c 1 = y := by
+    ∃ c : ℝ → M, CurveOn (arcPrecausality γ).le U c 0 1 ∧ c 0 = x ∧ c 1 = y := by
   obtain ⟨i, s, t, h0, hst, h1, rfl, rfl, hU⟩ := h
   rcases hst.lt_or_eq with hlt | heq
-  · have hc : CurveOn (arcPre γ).le U (γ i) s t := by
+  · have hc : CurveOn (arcPrecausality γ).le U (γ i) s t := by
       refine ⟨hU, fun r _ N _ hrN => ?_⟩
       obtain ⟨l, u, ⟨hl, hu⟩, hlu⟩ := mem_nhds_iff_exists_Ioo_subset.1
         ((hγ i).continuousAt.preimage_mem_nhds (N.isOpen.mem_nhds hrN))
       refine ⟨l, u, hl, hu, fun σ hσ σ' hσ' h1' h2 h3 =>
         Or.inr (TransGen.single ⟨i, σ, σ', by linarith [hσ.1], h2.le, by linarith [hσ'.2], rfl, rfl,
           fun ρ hρ => hlu ⟨by linarith [hρ.1], by linarith [hρ.2]⟩⟩)⟩
-    have hc' : CurveOn (arcPre γ).le U (γ i) ((t - s) * 0 + s) ((t - s) * 1 + s) := by
+    have hc' : CurveOn (arcPrecausality γ).le U (γ i) ((t - s) * 0 + s) ((t - s) * 1 + s) := by
       rw [mul_zero, zero_add, mul_one, sub_add_cancel]; exact hc
     exact ⟨_, CurveOn.comp_affine (sub_pos.2 hlt) hc', by simp, by simp⟩
   · subst heq
-    exact CurveOn.exists_const (fun _ => (arcPre γ).le_refl) (hU s ⟨le_rfl, le_rfl⟩)
+    exact CurveOn.exists_const (fun _ => (arcPrecausality γ).le_refl) (hU s ⟨le_rfl, le_rfl⟩)
 
 /-- `≤` of continuous arcs is realised by curves: the arcs of a chain of steps, concatenated. -/
-theorem arcPre_exists_curveOn (hγ : ∀ i, Continuous (γ i)) (h : (arcPre γ).le U x y) :
-    ∃ c : ℝ → M, CurveOn (arcPre γ).le U c 0 1 ∧ c 0 = x ∧ c 1 = y := by
+theorem arcPrecausality_exists_curveOn (hγ : ∀ i, Continuous (γ i)) (h : (arcPrecausality γ).le U x y) :
+    ∃ c : ℝ → M, CurveOn (arcPrecausality γ).le U c 0 1 ∧ c 0 = x ∧ c 1 = y := by
   rcases h with ⟨hx, rfl⟩ | h
-  · exact CurveOn.exists_const (fun _ => (arcPre γ).le_refl) hx
-  · exact CurveOn.exists_of_transGen (arcPre γ).isRelFamily_le
+  · exact CurveOn.exists_const (fun _ => (arcPrecausality γ).le_refl) hx
+  · exact CurveOn.exists_of_transGen (arcPrecausality γ).isRelFamily_le
       (fun _ _ h => h.exists_curveOn hγ) h
 
 /-- **The precausality of continuous arcs glues** (`Precausality.glues_of_curves`). The hypothesis
-enters the signature of `arcCausality` with the gluing field (`docs/GLUING-DESIGN.md`, step 3). -/
-theorem arcPre_glues (hγ : ∀ i, Continuous (γ i)) : (arcPre γ).Glues :=
-  (arcPre γ).glues_of_curves (fun _ _ _ h => arcPre_exists_curveOn hγ h) fun _ _ _ h => h.elim
+is needed (`Causal.GluingModels.jumpArc`), and is in the signature of `arcCausality`. -/
+theorem arcPrecausality_glues (hγ : ∀ i, Continuous (γ i)) : (arcPrecausality γ).Glues :=
+  (arcPrecausality γ).glues_of_curves (fun _ _ _ h => arcPrecausality_exists_curveOn hγ h) fun _ _ _ h => h.elim
 
 variable (γ) in
-/-- **The causality carried by the arcs `γ`**: `x ≤_U y` iff `x = y ∈ U` or a chain of steps
-along the arcs inside `U` runs from `x` to `y`; `≪` empty (`arcPre`). -/
-def arcCausality : Causality M where
-  toPrecausality := arcPre γ
+/-- **The causality carried by the continuous arcs `γ`**: `x ≤_U y` iff `x = y ∈ U` or a chain of steps
+along the arcs inside `U` runs from `x` to `y`; `≪` empty (`arcPrecausality`). -/
+def arcCausality (hγ : ∀ i, Continuous (γ i)) : Causality M where
+  toPrecausality := arcPrecausality γ
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := arcPrecausality_glues hγ
 
-theorem arcCausality_toPrecausality : (arcCausality γ).toPrecausality = arcPre γ := rfl
+theorem arcCausality_toPrecausality (hγ : ∀ i, Continuous (γ i)) :
+    (arcCausality γ hγ).toPrecausality = arcPrecausality γ := rfl
 
-theorem arcCausality_le :
-    (arcCausality γ).le U x y ↔ (x ∈ U ∧ x = y) ∨ TransGen (arcStep γ U) x y := Iff.rfl
+theorem arcCausality_le (hγ : ∀ i, Continuous (γ i)) :
+    (arcCausality γ hγ).le U x y ↔ (x ∈ U ∧ x = y) ∨ TransGen (arcStep γ U) x y := Iff.rfl
 
-theorem arcCausality_not_lt : ¬ (arcCausality γ).lt U x y := id
+theorem arcCausality_not_lt (hγ : ∀ i, Continuous (γ i)) : ¬ (arcCausality γ hγ).lt U x y := id
 
-theorem arcStep.le (h : arcStep γ U x y) : (arcCausality γ).le U x y :=
+theorem arcStep.le (h : arcStep γ U x y) : (arcPrecausality γ).le U x y :=
   Or.inr (TransGen.single h)
 
 /-- Along an arc, the later point follows the earlier one in `M`. -/
-theorem arcCausality_le_arc (i : ι) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
-    (arcCausality γ).le ⊤ (γ i s) (γ i t) :=
+theorem arcCausality_le_arc (hγ : ∀ i, Continuous (γ i)) (i : ι) {s t : ℝ} (hs : 0 ≤ s)
+    (hst : s ≤ t) (ht : t ≤ 1) :
+    (arcCausality γ hγ).le ⊤ (γ i s) (γ i t) :=
   arcStep.le ⟨i, s, t, hs, hst, ht, rfl, rfl, fun _ _ => trivial⟩
 
 /-- A step is realised by its arc, reparametrised over `[0, 1]`: a causal curve of `U`. -/
 theorem arcStep.exists_causalCurveOn (hγ : ∀ i, Continuous (γ i)) (h : arcStep γ U x y) :
-    ∃ c : ℝ → M, (arcCausality γ).CausalCurveOn U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
+    ∃ c : ℝ → M, (arcCausality γ hγ).CausalCurveOn U c 0 1 ∧ c 0 = x ∧ c 1 = y :=
   h.exists_curveOn hγ
 
 /-- **The arc causality is causally arc-connected** (`def:causal_arc_connectedness`): a chain of
 steps is realised by the concatenation of their arcs (`CurveOn.exists_concat`); `≪` is empty. -/
 theorem arcCausality_causallyArcConnected (hγ : ∀ i, Continuous (γ i)) :
-    (arcCausality γ).CausallyArcConnected := by
+    (arcCausality γ hγ).CausallyArcConnected := by
   rw [Causality.CausallyArcConnected, Causality.causallyArcConnectedOn_iff]
   intro U _ p q
-  exact ⟨arcPre_exists_curveOn hγ, fun h => False.elim h⟩
+  exact ⟨arcPrecausality_exists_curveOn hγ, fun h => False.elim h⟩
 
 theorem arcCausality_causallyArcConnectedOn (hγ : ∀ i, Continuous (γ i)) (W : Opens M) :
-    (arcCausality γ).CausallyArcConnectedOn W :=
+    (arcCausality γ hγ).CausallyArcConnectedOn W :=
   Causality.CausallyArcConnectedOn.mono (arcCausality_causallyArcConnected hγ) le_top
 
 /-- **The arc causality is absolutely minimal** (`cor:causalement_connexe_minimal`). -/
 theorem arcCausality_absolutelyMinimal (hγ : ∀ i, Continuous (γ i)) :
-    (arcCausality γ).AbsolutelyMinimal :=
+    (arcCausality γ hγ).AbsolutelyMinimal :=
   (arcCausality_causallyArcConnected hγ).absolutelyMinimal
 
 /-- Absolutely minimal on every open set, for every cover of it (the gluing reading of
 `defi:causalite`, OQ-18). -/
 theorem arcCausality_absolutelyMinimalOn (hγ : ∀ i, Continuous (γ i)) (W : Opens M) :
-    (arcCausality γ).AbsolutelyMinimalOn W :=
-  arcPre_glues hγ W
+    (arcCausality γ hγ).AbsolutelyMinimalOn W :=
+  arcPrecausality_glues hγ W
 
 /-- Push-up holds vacuously: `≪` is empty. -/
-theorem arcCausality_pushUp : (arcCausality γ).PushUp := by
+theorem arcCausality_pushUp (hγ : ∀ i, Continuous (γ i)) : (arcCausality γ hγ).PushUp := by
   rw [Causality.pushUp_iff]
   intro U x y z
   exact ⟨fun h _ => h.elim, fun _ h => h.elim⟩
 
 /-- No chronal neighbours: `≪` is empty. -/
-theorem arcCausality_not_chronalNeighbours [Nonempty M] :
-    ¬ (arcCausality γ).ChronalNeighbours := fun h =>
+theorem arcCausality_not_chronalNeighbours [Nonempty M] (hγ : ∀ i, Continuous (γ i)) :
+    ¬ (arcCausality γ hγ).ChronalNeighbours := fun h =>
   let ⟨_, _, hp⟩ := h.1 ⊤ (Classical.arbitrary M) trivial
   hp
 
@@ -274,15 +277,15 @@ theorem ArcCoherent.transGen_iff (hc : ArcCoherent γ) :
 
 /-- **For coherent arcs `≤_U` is the planner's**: `x = y ∈ U`, or `y` follows `x` along one arc
 whose piece between them lies in `U`. -/
-theorem ArcCoherent.le_iff (hc : ArcCoherent γ) :
-    (arcCausality γ).le U x y ↔ (x ∈ U ∧ x = y) ∨ arcStep γ U x y := by
-  rw [arcCausality_le, hc.transGen_iff]
+theorem ArcCoherent.le_iff (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) :
+    (arcCausality γ hγ).le U x y ↔ (x ∈ U ∧ x = y) ∨ arcStep γ U x y := by
+  rw [arcCausality_le hγ, hc.transGen_iff]
 
 /-- `≤_M` for coherent arcs: equal, or along one arc in the order of the parameters. -/
-theorem ArcCoherent.le_top_iff (hc : ArcCoherent γ) :
-    (arcCausality γ).le ⊤ x y ↔
+theorem ArcCoherent.le_top_iff (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) :
+    (arcCausality γ hγ).le ⊤ x y ↔
       x = y ∨ ∃ i s t, 0 ≤ s ∧ s ≤ t ∧ t ≤ 1 ∧ γ i s = x ∧ γ i t = y := by
-  rw [hc.le_iff]
+  rw [hc.le_iff hγ]
   constructor
   · rintro (⟨-, h⟩ | ⟨i, s, t, h0, hst, h1, hx, hy, -⟩)
     · exact Or.inl h
@@ -293,89 +296,90 @@ theorem ArcCoherent.le_top_iff (hc : ArcCoherent γ) :
 
 /-- **Coherent arcs give a causal spacetime** (`def:causal_spacetime`): `x ≤ y ≤ x` along arcs
 reaches both points at the same parameters. -/
-theorem ArcCoherent.isCausal (hc : ArcCoherent γ) : (arcCausality γ).IsCausal := by
+theorem ArcCoherent.isCausal (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) :
+    (arcCausality γ hγ).IsCausal := by
   intro x y hxy hyx
-  rcases hc.le_top_iff.1 hxy with h | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
+  rcases (hc.le_top_iff hγ).1 hxy with h | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
   · exact h
-  rcases hc.le_top_iff.1 hyx with h | ⟨j, s', t', hs', hst', ht', hy, hx⟩
+  rcases (hc.le_top_iff hγ).1 hyx with h | ⟨j, s', t', hs', hst', ht', hy, hx⟩
   · exact h.symm
   have e1 := (hc i j t s' ⟨hs.trans hst, ht⟩ ⟨hs', hst'.trans ht'⟩ hy.symm).1
   have e2 := (hc i j s t' ⟨hs, hst.trans ht⟩ ⟨hs'.trans hst', ht'⟩ hx.symm).1
   have : s = t := by linarith
   rw [this]
 
-theorem ArcCoherent.mem_diamond (hc : ArcCoherent γ) {p q : M}
-    (hz : z ∈ (arcCausality γ).diamond ⊤ p q) :
+theorem ArcCoherent.mem_diamond (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) {p q : M}
+    (hz : z ∈ (arcCausality γ hγ).diamond ⊤ p q) :
     z = p ∨ ∃ i s r t, 0 ≤ s ∧ s ≤ r ∧ r ≤ t ∧ t ≤ 1 ∧ γ i s = p ∧ γ i r = z ∧ γ i t = q := by
   obtain ⟨hpz, hzq⟩ := Causality.mem_diamond.1 hz
-  rcases hc.le_top_iff.1 hpz with h | ⟨i, s, r, hs, hsr, hr, rfl, rfl⟩
+  rcases (hc.le_top_iff hγ).1 hpz with h | ⟨i, s, r, hs, hsr, hr, rfl, rfl⟩
   · exact Or.inl h.symm
-  rcases hc.le_top_iff.1 hzq with h | ⟨j, s', t, hs', hs't, ht, hz', rfl⟩
+  rcases (hc.le_top_iff hγ).1 hzq with h | ⟨j, s', t, hs', hs't, ht, hz', rfl⟩
   · exact Or.inr ⟨i, s, r, r, hs, hsr, le_rfl, hr, rfl, rfl, h⟩
   · obtain ⟨e, hagree⟩ := hc i j r s' ⟨hs.trans hsr, hr⟩ ⟨hs', hs't.trans ht⟩ hz'.symm
     exact Or.inr ⟨j, s, r, t, hs, hsr, by linarith, ht, (hagree s ⟨hs, hsr⟩).symm,
       (hagree r ⟨hs.trans hsr, le_rfl⟩).symm, rfl⟩
 
 /-- **The diamond between two points of an arc is the piece of the arc between them.** -/
-theorem ArcCoherent.diamond_eq_image (hc : ArcCoherent γ) (i : ι) {s t : ℝ} (hs : 0 ≤ s)
-    (hst : s ≤ t) (ht : t ≤ 1) :
-    (arcCausality γ).diamond ⊤ (γ i s) (γ i t) = γ i '' Icc s t := by
+theorem ArcCoherent.diamond_eq_image (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) (i : ι)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (ht : t ≤ 1) :
+    (arcCausality γ hγ).diamond ⊤ (γ i s) (γ i t) = γ i '' Icc s t := by
   ext z
   constructor
   · intro hz
-    rcases hc.mem_diamond hz with rfl | ⟨j, s₁, r, t₁, hs₁, hs₁r, hrt₁, ht₁, hp, rfl, hq⟩
+    rcases hc.mem_diamond hγ hz with rfl | ⟨j, s₁, r, t₁, hs₁, hs₁r, hrt₁, ht₁, hp, rfl, hq⟩
     · exact ⟨s, ⟨le_rfl, hst⟩, rfl⟩
     · obtain ⟨e₁, -⟩ := hc i j s s₁ ⟨hs, hst.trans ht⟩ ⟨hs₁, hs₁r.trans (hrt₁.trans ht₁)⟩ hp.symm
       obtain ⟨e₂, hagree⟩ := hc i j t t₁ ⟨hs.trans hst, ht⟩ ⟨hs₁.trans (hs₁r.trans hrt₁), ht₁⟩
         hq.symm
       exact ⟨r, ⟨by linarith, by linarith⟩, hagree r ⟨hs₁.trans hs₁r, by linarith⟩⟩
   · rintro ⟨r, hr, rfl⟩
-    exact Causality.mem_diamond.2 ⟨arcCausality_le_arc i hs hr.1 (hr.2.trans ht),
-      arcCausality_le_arc i (hs.trans hr.1) hr.2 ht⟩
+    exact Causality.mem_diamond.2 ⟨arcCausality_le_arc hγ i hs hr.1 (hr.2.trans ht),
+      arcCausality_le_arc hγ i (hs.trans hr.1) hr.2 ht⟩
 
 /-- **Coherent continuous arcs give a causally compact spacetime** (`def:causally_compact`): a
 diamond is empty, a point, or a compact piece of an arc. -/
 theorem ArcCoherent.causallyCompact (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) :
-    (arcCausality γ).CausallyCompact := by
+    (arcCausality γ hγ).CausallyCompact := by
   intro p q
-  by_cases hpq : (arcCausality γ).le ⊤ p q
-  · rcases hc.le_top_iff.1 hpq with rfl | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
-    · have hsub : (arcCausality γ).diamond ⊤ p p ⊆ {p} := fun z hz => by
+  by_cases hpq : (arcCausality γ hγ).le ⊤ p q
+  · rcases (hc.le_top_iff hγ).1 hpq with rfl | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
+    · have hsub : (arcCausality γ hγ).diamond ⊤ p p ⊆ {p} := fun z hz => by
         obtain ⟨h1, h2⟩ := Causality.mem_diamond.1 hz
-        exact hc.isCausal h2 h1
+        exact hc.isCausal hγ h2 h1
       exact ((Set.finite_singleton p).subset hsub).isCompact
-    · rw [hc.diamond_eq_image i hs hst ht]
+    · rw [hc.diamond_eq_image hγ i hs hst ht]
       exact isCompact_Icc.image (hγ i)
-  · have : (arcCausality γ).diamond ⊤ p q = ∅ := by
+  · have : (arcCausality γ hγ).diamond ⊤ p q = ∅ := by
       refine eq_empty_of_forall_notMem fun z hz => ?_
       obtain ⟨h1, h2⟩ := Causality.mem_diamond.1 hz
-      exact hpq ((arcCausality γ).le_trans h1 h2)
+      exact hpq ((arcCausality γ hγ).le_trans h1 h2)
     rw [this]
     exact isCompact_empty
 
 /-- **Coherent continuous arcs give a globally hyperbolic spacetime** (`def:globally_hyperbolic`). -/
 theorem ArcCoherent.globallyHyperbolic (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) :
-    (arcCausality γ).GloballyHyperbolic :=
-  ⟨hc.isCausal, hc.causallyCompact hγ⟩
+    (arcCausality γ hγ).GloballyHyperbolic :=
+  ⟨hc.isCausal hγ, hc.causallyCompact hγ⟩
 
 /-- A continuous function strictly increasing along each arc is a time function (the ladder's
 `time_function`). -/
-theorem ArcCoherent.hasTimeFunction (hc : ArcCoherent γ) {T : M → ℝ} (hT : Continuous T)
+theorem ArcCoherent.hasTimeFunction (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) {T : M → ℝ} (hT : Continuous T)
     (hmono : ∀ i, StrictMonoOn (fun r => T (γ i r)) (Icc 0 1)) :
-    (arcCausality γ).HasTimeFunction := by
+    (arcCausality γ hγ).HasTimeFunction := by
   refine ⟨T, hT, fun x y hxy hne => ?_⟩
-  rcases hc.le_top_iff.1 hxy with h | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
+  rcases (hc.le_top_iff hγ).1 hxy with h | ⟨i, s, t, hs, hst, ht, rfl, rfl⟩
   · exact absurd h hne
   rcases hst.lt_or_eq with hlt | heq
   · exact hmono i ⟨hs, hst.trans ht⟩ ⟨hs.trans hst, ht⟩ hlt
   · exact absurd (by rw [heq]) hne
 
 /-- A set convex along each arc is causally convex in `M` (`defi:convexite_causale`). -/
-theorem ArcCoherent.causallyConvexIn (hc : ArcCoherent γ) {V : Set M}
+theorem ArcCoherent.causallyConvexIn (hc : ArcCoherent γ) (hγ : ∀ i, Continuous (γ i)) {V : Set M}
     (hV : ∀ i s r t, 0 ≤ s → s ≤ r → r ≤ t → t ≤ 1 → γ i s ∈ V → γ i t ∈ V → γ i r ∈ V) :
-    (arcCausality γ).CausallyConvexIn V ⊤ := by
+    (arcCausality γ hγ).CausallyConvexIn V ⊤ := by
   refine ⟨fun _ _ => trivial, fun p hp q hq z hz => ?_⟩
-  rcases hc.mem_diamond hz with rfl | ⟨i, s, r, t, hs, hsr, hrt, ht, rfl, rfl, rfl⟩
+  rcases hc.mem_diamond hγ hz with rfl | ⟨i, s, r, t, hs, hsr, hrt, ht, rfl, rfl, rfl⟩
   · exact hp
   · exact hV i s r t hs hsr hrt ht hp hq
 
@@ -455,13 +459,13 @@ theorem continuous_forkγ (i : ℕ ⊕ ℕ) : Continuous (forkγ i) :=
   (continuous_forkArc i).subtype_mk _
 
 /-- The fork's precausality: that of its arcs. -/
-noncomputable def forkPrecausality : Precausality forkSet := arcPre forkγ
+noncomputable def forkPrecausality : Precausality forkSet := arcPrecausality forkγ
 
 /-- **The fork glues**: its arcs are continuous. -/
-theorem forkPrecausality_glues : forkPrecausality.Glues := arcPre_glues continuous_forkγ
+theorem forkPrecausality_glues : forkPrecausality.Glues := arcPrecausality_glues continuous_forkγ
 
 /-- **The fork's causality**: `≤_U` along the oriented arcs inside `U`, `≪` empty. -/
-noncomputable def forkCausality : Causality forkSet := arcCausality forkγ
+noncomputable def forkCausality : Causality forkSet := arcCausality forkγ continuous_forkγ
 
 theorem forkCausality_toPrecausality : forkCausality.toPrecausality = forkPrecausality := rfl
 
@@ -561,7 +565,7 @@ theorem forkγ_coherent : ArcCoherent forkγ := by
 oriented arc whose piece between them lies in `U`. -/
 theorem fork_le_iff {U : Opens forkSet} {x y : forkSet} :
     forkCausality.le U x y ↔ (x ∈ U ∧ x = y) ∨ arcStep forkγ U x y :=
-  forkγ_coherent.le_iff
+  forkγ_coherent.le_iff continuous_forkγ
 
 theorem fork_causallyArcConnected : forkCausality.CausallyArcConnected :=
   arcCausality_causallyArcConnected continuous_forkγ
@@ -607,7 +611,7 @@ theorem isOpen_forkBox (a b c d : ℝ) : IsOpen (forkBox a b c d) :=
 arc between two points of the box, and both coordinates are monotone along the arcs. -/
 theorem fork_causallyConvexIn_box (a b c d : ℝ) :
     forkCausality.CausallyConvexIn (forkBox a b c d) ⊤ :=
-  forkγ_coherent.causallyConvexIn fun i _ _ _ _ hsr hrt _ hs ht =>
+  forkγ_coherent.causallyConvexIn continuous_forkγ fun i _ _ _ _ hsr hrt _ hs ht =>
     ⟨mem_Ioo_of_monotone (forkArc_monotone i).1 hsr hrt hs.1 ht.1,
       mem_Ioo_of_monotone (forkArc_monotone i).2 hsr hrt hs.2 ht.2⟩
 
@@ -692,17 +696,17 @@ theorem fork_not_hasTimeFunction : ¬ forkCausality.HasTimeFunction := by
   rintro ⟨T, hT, hlt⟩
   have hne : ∀ x y : forkSet, x.val.1 ≠ y.val.1 → x ≠ y := fun x y h e => h (by rw [e])
   have hAW : T forkA < T forkW := by
-    refine hlt _ _ (arcCausality_le_arc (Sum.inl 0) le_rfl (by norm_num) (by norm_num))
+    refine hlt _ _ (arcCausality_le_arc continuous_forkγ (Sum.inl 0) le_rfl (by norm_num) (by norm_num))
       (hne _ _ ?_)
     rw [forkA_val, forkW_val]; norm_num
   have hWX : ∀ n, T forkW < T (forkγ (Sum.inl n) 1) := fun n => by
     rw [← forkγ_inl_half n]
-    refine hlt _ _ (arcCausality_le_arc (Sum.inl n) (by norm_num) (by norm_num) le_rfl)
+    refine hlt _ _ (arcCausality_le_arc continuous_forkγ (Sum.inl n) (by norm_num) (by norm_num) le_rfl)
       (hne _ _ ?_)
     rw [forkγ_inl_half n, forkW_val, forkX_val]; norm_num
   have hBY : ∀ n, T forkB < T (forkγ (Sum.inr n) 1) := fun n => by
     rw [← forkγ_inr_zero n]
-    refine hlt _ _ (arcCausality_le_arc (Sum.inr n) le_rfl zero_le_one le_rfl) (hne _ _ ?_)
+    refine hlt _ _ (arcCausality_le_arc continuous_forkγ (Sum.inr n) le_rfl zero_le_one le_rfl) (hne _ _ ?_)
     rw [forkγ_inr_zero n, forkB_val, forkY_val]; norm_num
   have h1 : T forkW ≤ T forkB :=
     ge_of_tendsto' ((hT.tendsto _).comp tendsto_forkX) fun n => (hWX n).le
@@ -713,7 +717,7 @@ theorem fork_not_hasTimeFunction : ¬ forkCausality.HasTimeFunction := by
 /-- `w ≰ b` in the fork: `b` lies on no arc from `a`, and `w` on no arc from `b`. -/
 theorem fork_not_le_W_B : ¬ forkCausality.le ⊤ forkW forkB := by
   intro h
-  rcases forkγ_coherent.le_top_iff.1 h with h | ⟨i, s, t, hs, hst, ht, hw, hb⟩
+  rcases (forkγ_coherent.le_top_iff continuous_forkγ).1 h with h | ⟨i, s, t, hs, hst, ht, hw, hb⟩
   · have := congrArg (fun z : forkSet => z.val.1) h
     simp only [forkW_val, forkB_val] at this
     norm_num at this
@@ -746,7 +750,7 @@ theorem fork_not_isClosed_Jplus : ¬ IsClosed (forkCausality.Jplus ⊤ {forkW}) 
   fork_not_le_W_B (Precausality.mem_Jplus_singleton.1 (h.mem_of_tendsto tendsto_forkX
     (Eventually.of_forall fun n => Precausality.mem_Jplus_singleton.2 (by
       rw [← forkγ_inl_half n]
-      exact arcCausality_le_arc (Sum.inl n) (by norm_num) (by norm_num) le_rfl))))
+      exact arcCausality_le_arc continuous_forkγ (Sum.inl n) (by norm_num) (by norm_num) le_rfl))))
 
 /-- **The fork's `≤_M` is not closed in `M × M`** (`prop:GH_Jferme` without tarentin): `w ≤ x_n`,
 `x_n → b`, `w ≰ b`. -/
@@ -786,13 +790,13 @@ theorem continuous_loopγ (n : ℕ) : Continuous (loopγ n) :=
   (continuous_loopArc n).subtype_mk _
 
 /-- The loop fan's precausality: that of its arcs. -/
-noncomputable def loopFanPre : Precausality loopSet := arcPre loopγ
+noncomputable def loopFanPre : Precausality loopSet := arcPrecausality loopγ
 
 /-- **The loop fan glues**: its arcs are continuous. -/
-theorem loopFanPre_glues : loopFanPre.Glues := arcPre_glues continuous_loopγ
+theorem loopFanPre_glues : loopFanPre.Glues := arcPrecausality_glues continuous_loopγ
 
 /-- **The loop fan's causality**: `≤_U` along the oriented arcs inside `U`, `≪` empty. -/
-noncomputable def loopFan : Causality loopSet := arcCausality loopγ
+noncomputable def loopFan : Causality loopSet := arcCausality loopγ continuous_loopγ
 
 theorem loopFan_toPrecausality : loopFan.toPrecausality = loopFanPre := rfl
 
@@ -830,7 +834,7 @@ theorem loopγ_coherent : ArcCoherent loopγ := by
 /-- `≤_U` of the loop fan, as the planner states it. -/
 theorem loopFan_le_iff {U : Opens loopSet} {x y : loopSet} :
     loopFan.le U x y ↔ (x ∈ U ∧ x = y) ∨ arcStep loopγ U x y :=
-  loopγ_coherent.le_iff
+  loopγ_coherent.le_iff continuous_loopγ
 
 theorem loopFan_causallyArcConnected : loopFan.CausallyArcConnected :=
   arcCausality_causallyArcConnected continuous_loopγ
@@ -882,7 +886,7 @@ theorem tendsto_loopQ : Tendsto (fun n => loopγ n 1) atTop (𝓝 loopA) := by
 /-- **The loop fan has a time function** (the ladder's `time_function`): `−x`, continuous and
 strictly increasing along each tent. -/
 theorem loopFan_hasTimeFunction : loopFan.HasTimeFunction := by
-  refine loopγ_coherent.hasTimeFunction (T := fun z => -z.val.1)
+  refine loopγ_coherent.hasTimeFunction continuous_loopγ (T := fun z => -z.val.1)
     (continuous_fst.comp continuous_subtype_val).neg fun n s hs t ht hst => ?_
   show -(loopArc n s).1 < -(loopArc n t).1
   rw [loopArc_of_mem hs, loopArc_of_mem ht]
@@ -900,8 +904,8 @@ theorem loopFan_not_stronglyCausalAt : ∃ U ∈ 𝓝 loopA, ∀ V ∈ 𝓝 loop
       (by show loopA.val.2 < 1; rw [loopA_val]; norm_num), fun V hV hVU hconv => ?_⟩
   obtain ⟨n, hpn, hqn⟩ := ((tendsto_loopP.eventually hV).and (tendsto_loopQ.eventually hV)).exists
   have hpeak : loopγ n (1 / 2) ∈ loopFan.diamond ⊤ (loopγ n 0) (loopγ n 1) :=
-    Causality.mem_diamond.2 ⟨arcCausality_le_arc n le_rfl (by norm_num) (by norm_num),
-      arcCausality_le_arc n (by norm_num) (by norm_num) le_rfl⟩
+    Causality.mem_diamond.2 ⟨arcCausality_le_arc continuous_loopγ n le_rfl (by norm_num) (by norm_num),
+      arcCausality_le_arc continuous_loopγ n (by norm_num) (by norm_num) le_rfl⟩
   have h1 : (loopγ n (1 / 2)).val.2 < 1 := hVU (hconv.2 _ hpn _ hqn hpeak)
   rw [loopPeak_val] at h1
   have := combEps_pos n
@@ -934,7 +938,7 @@ theorem fork_separates :
       ¬ forkCausality.ChronalNeighbours := by
   have hAC : forkCausality.CausallyArcConnected := fork_causallyArcConnected
   have hAM : forkCausality.AbsolutelyMinimal := hAC.absolutelyMinimal
-  have hPU : forkCausality.PushUp := arcCausality_pushUp
+  have hPU : forkCausality.PushUp := arcCausality_pushUp continuous_forkγ
   have hGH : forkCausality.GloballyHyperbolic := fork_globallyHyperbolic
   have hSCO : forkCausality.StronglyCausalOpen := fork_stronglyCausalOpen
   have hNT : ¬ forkCausality.HasTimeFunction := fork_not_hasTimeFunction
@@ -944,7 +948,7 @@ theorem fork_separates :
   -- globally_hyperbolic ∧ tarentin ⇒ time_function (T2, second countable)
   exact ⟨inferInstance, inferInstance, hAM, hAC, hPU, by causal_ladder, by causal_ladder,
     by causal_ladder, hGH, hSCO, by causal_ladder, hNT, fun _ => hNT (by causal_ladder),
-    arcCausality_not_chronalNeighbours⟩
+    arcCausality_not_chronalNeighbours continuous_forkγ⟩
 
 /-- **Global hyperbolicity and a time function, without tarentin, do not give strong causality**
 (`globally_hyperbolic`, `time_function`, `is_causal ⇏ strongly_causal`, `strongly_causal_open`,
@@ -963,7 +967,7 @@ theorem loopFan_separates :
       ¬ loopFan.ChronalNeighbours := by
   have hAC : loopFan.CausallyArcConnected := loopFan_causallyArcConnected
   have hAM : loopFan.AbsolutelyMinimal := hAC.absolutelyMinimal
-  have hPU : loopFan.PushUp := arcCausality_pushUp
+  have hPU : loopFan.PushUp := arcCausality_pushUp continuous_loopγ
   have hGH : loopFan.GloballyHyperbolic := loopFan_globallyHyperbolic
   have hTF : loopFan.HasTimeFunction := loopFan_hasTimeFunction
   have hNSC : ¬ loopFan.StronglyCausal := loopFan_not_stronglyCausal
@@ -974,7 +978,8 @@ theorem loopFan_separates :
   -- (T2)
   exact ⟨inferInstance, inferInstance, hAM, hAC, hPU, by causal_ladder, by causal_ladder,
     by causal_ladder, hGH, hTF, by causal_ladder, hNSC, fun _ => hNSC (by causal_ladder),
-    fun _ => hNSC (by causal_ladder), arcCausality_not_chronalNeighbours⟩
+    fun _ => hNSC (by causal_ladder),
+    arcCausality_not_chronalNeighbours continuous_loopγ⟩
 
 /-- **Levin's edge is sharp in tarentin**: on a Hausdorff, second countable space, a globally
 hyperbolic, strongly causal (open form), causally arc-connected causality need not have a time

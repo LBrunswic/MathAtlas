@@ -1,6 +1,7 @@
 import Causal.Cauchy
 import Causal.Measure
 import Causal.MeasureRemarks
+import Causal.NoGluing.Morphisms
 
 /-!
 # The generalised Geroch theorem: (i) ⇒ (ii) and (ii) ⇒ (iii)

@@ -313,7 +313,7 @@ theorem chartedCausality_eq_flatCausality :
   have hagree : ∀ x : M, AgreeOn (chartedCausality (minkowski d) M) (flatCausality d M)
       (chartSource (chartAt (Minkowski d) x)) := fun x V hV a b =>
     (h1 x).agree (flatCausality_chartIso_chartAt x) hV a b
-  have hA1 := chartedCausality_absolutelyMinimalOn (M := M) hGD minkowski_absolutelyMinimalOn ⊤
+  have hA1 := chartedCausality_absolutelyMinimalOn (D := minkowski d) (M := M) ⊤
   have hA2 := flatCausality_absolutelyMinimalOn (d := d) (M := M) ⊤
   have key : ∀ V : Opens M, ∀ x y : M,
       ((chartedCausality (minkowski d) M).le V x y ↔ (flatCausality d M).le V x y) ∧

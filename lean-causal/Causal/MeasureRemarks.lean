@@ -5,6 +5,13 @@ import Mathlib.Probability.Distributions.Gaussian.Real
 /-!
 # Measure remarks: `K^±(p)` is open in `J^±(p)`, and the one-sidedness of admissible measures
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `pointedLineMR`, `pointedLineMR_Kplus_zero`,
+`pointedLineMR_obstruction_hypotheses`, `pointedLineMR_not_admissible`, in
+`Causal.NoGluing.PointedLine`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 `rem:K_borelien` — `ETT.tex:829`. `rem:mesure_unilaterale_ptr` — `ETT.tex:1045`.
 
 Neither is marked; see SCOPE.
@@ -47,7 +54,7 @@ Neither is marked; see SCOPE.
   (`prop:K_calcul` (b)) and fails on the lightlike line, where `K^+(p) = ]p, +∞[` and
   `I^+(p) = ∅` (`lightlikeLine_chain`). With it, the obstruction is proved
   (`not_admissiblePast_and_admissibleFuture`, `…_of_pushUp`).
-  Its hypotheses are satisfied on the pointed line at `p = 0`, `q = 1`
+  Stated on precausalities, its hypotheses are satisfied on the pointed line, which does not glue, at `p = 0`, `q = 1`
   (`pointedLineMR_obstruction_hypotheses`, `pointedLineMR_not_admissible`); the `_of_pushUp`
   form has no witness here, one needing dimension at least 2; it has one at `E₀`
   (`Causal.SingularRowsGeroch.nonvacuous_e0_chain`; also `Causal.E0.mesure_unilaterale`).
@@ -139,7 +146,7 @@ theorem not_admissiblePast_and_admissibleFuture {μ : Measure M} (hpq : C.le ⊤
 /-- `rem:mesure_unilaterale_ptr`, with `K^+(p) = I^+(p)` obtained from push-up at a point
 strongly tarentin in the future. Not witnessed in this file: `p ∈ Z^+(M)` forces chronological-future points near `p` off the
 chain, so a witness needs dimension at least 2 (`pointedLineMR_obstruction_hypotheses` witnesses
-the general form only). The witness is at `E₀`: `Causal.SingularRowsGeroch.nonvacuous_e0_chain`. -/
+the general form only, for a precausality). The witness is at `E₀`: `Causal.SingularRowsGeroch.nonvacuous_e0_chain`. -/
 theorem not_admissiblePast_and_admissibleFuture_of_pushUp [FirstCountableTopology M]
     {μ : Measure M} (hP : C.PushUp) (hZ : p ∈ C.Zplus) (hpq : C.le ⊤ p q) (hne : p ≠ q)
     (hline : C.Jminus ⊤ {q} \ C.Jminus ⊤ {p} ⊆ C.Jplus ⊤ {p})
@@ -246,98 +253,5 @@ theorem lightlikeLine_admissible_past_and_future :
   · exact (lightlikeLine_Jplus_diff_Kplus_subsingleton A).countable.measure_zero _
 
 end Lightlike
-
-
-/-! ### The hypotheses of the obstruction are satisfiable: the pointed line -/
-
-section Pointed
-
-open Causality
-
-/-- The **pointed line** (rebuilt here from WP-2's `pointedLine`, under a distinct name): only
-`0` has a future, `0 ≤_U y` for `y > 0` with `[0,y] ⊂ U`; no chronology. -/
-def pointedLineMR : Causality ℝ where
-  le U x y := (x = y ∧ x ∈ U) ∨ (x = 0 ∧ 0 < y ∧ Icc 0 y ⊆ (U : Set ℝ))
-  lt _ _ _ := False
-  le_mem_left h := h.elim (fun h => h.2) fun h => by
-    rw [h.1]; exact h.2.2 (left_mem_Icc.2 h.2.1.le)
-  le_mem_right h := h.elim (fun h => h.1 ▸ h.2) fun h => h.2.2 (right_mem_Icc.2 h.2.1.le)
-  lt_mem_left h := h.elim
-  lt_mem_right h := h.elim
-  le_refl hx := Or.inl ⟨rfl, hx⟩
-  le_trans h₁ h₂ := by
-    rcases h₁ with ⟨rfl, -⟩ | h₁
-    · exact h₂
-    · rcases h₂ with ⟨rfl, -⟩ | ⟨rfl, h, -⟩
-      · exact Or.inr h₁
-      · exact absurd h₁.2.1 (lt_irrefl 0)
-  lt_trans h _ := h
-  le_mono h _ _ h' := h'.elim (fun h' => Or.inl ⟨h'.1, h h'.2⟩)
-    fun h' => Or.inr ⟨h'.1, h'.2.1, fun _ hz => h (h'.2.2 hz)⟩
-  lt_mono _ _ _ h' := h'
-  le_of_lt h := h.elim
-  isOpen_lt_right _ _ := by simp
-  isOpen_lt_left _ _ := by simp
-
-/-- On the pointed line `K^+(0) = ∅` (the argument of WP-2's `pointedLine_Kplus_zero`). -/
-theorem pointedLineMR_Kplus_zero : pointedLineMR.Kplus ⊤ {0} = ∅ := by
-  refine eq_empty_of_forall_notMem fun y hy => ?_
-  set u : ℕ → ℝ := fun n => 1 / ((n : ℝ) + 1) with hu
-  have hut : Tendsto u atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  obtain ⟨N, hN⟩ := Causality.mem_Kplus_singleton.1 hy u hut
-  have hmem := interiorWithin_subset hN
-  simp only [mem_inter_iff, mem_iInter] at hmem
-  have hpos : ∀ n, u n ≠ 0 := fun n => by simp only [hu]; positivity
-  have key : ∀ n ≥ N, u n = y := fun n hn => by
-    have := hmem.2 n hn
-    simp only [Precausality.mem_Jplus_singleton] at this
-    rcases this with ⟨h, -⟩ | ⟨h, -⟩
-    · exact h
-    · exact absurd h (hpos n)
-  have h1 := key N le_rfl
-  have h2 := key (N + 1) (Nat.le_succ N)
-  have : u N = u (N + 1) := h1.trans h2.symm
-  simp only [hu, Nat.cast_add, Nat.cast_one] at this
-  have hN0 : (0 : ℝ) < (N : ℝ) + 1 := by positivity
-  rw [div_eq_div_iff hN0.ne' (by positivity)] at this
-  linarith
-
-/-- The hypotheses of `not_admissiblePast_and_admissibleFuture` are satisfiable: the pointed
-line at `p = 0`, `q = 1`, where `J^-(1) ∖ J^-(0) = {1} ⊂ J^+(0)`, `I^- = ∅` and
-`K^+(0) = ∅ = I^+(0)`. The obstruction is therefore not vacuous: no measure on the pointed line
-is admissible in the past and in the future at once (`pointedLineMR_not_admissible`).
-
-The `_of_pushUp` form (`not_admissiblePast_and_admissibleFuture_of_pushUp`) has no witness
-here (its witness is at `E₀`, `Causal.SingularRowsGeroch.nonvacuous_e0_chain`): the pointed line has push-up (vacuously) but `0 ∉ Z^+` since `I^+(0) = ∅`. A witness
-needs `p ∈ Z^+(M)`, i.e. points `r ≫ p` arbitrarily close to `p`, which therefore have
-`p ∈ I^-(r) ≠ ∅` and must lie off the chain `]p, q]`: a second direction besides the chain, as
-in the 3-dimensional BTZ model. None is built here; at `E₀` it is
-`Causal.SingularRowsGeroch.nonvacuous_e0_chain`. -/
-theorem pointedLineMR_obstruction_hypotheses :
-    pointedLineMR.le ⊤ 0 1 ∧ (0 : ℝ) ≠ 1 ∧
-    pointedLineMR.Jminus ⊤ {1} \ pointedLineMR.Jminus ⊤ {0} ⊆ pointedLineMR.Jplus ⊤ {0} ∧
-    (∀ r ∈ pointedLineMR.Jminus ⊤ {1} \ pointedLineMR.Jminus ⊤ {0},
-      pointedLineMR.Iminus ⊤ {r} = ∅) ∧
-    pointedLineMR.Kplus ⊤ {0} ⊆ pointedLineMR.Iplus ⊤ {0} := by
-  refine ⟨Or.inr ⟨rfl, one_pos, fun _ _ => trivial⟩, zero_ne_one, ?_, fun r _ => ?_, ?_⟩
-  · rintro r ⟨hr1, hr0⟩
-    simp only [Precausality.mem_Jminus_singleton] at hr1 hr0
-    simp only [Precausality.mem_Jplus_singleton]
-    rcases hr1 with ⟨rfl, -⟩ | ⟨rfl, -, -⟩
-    · exact Or.inr ⟨rfl, one_pos, fun _ _ => trivial⟩
-    · exact absurd (Or.inl ⟨rfl, trivial⟩) hr0
-  · ext x
-    simp [pointedLineMR, Precausality.mem_Iminus]
-  · rw [pointedLineMR_Kplus_zero]
-    exact empty_subset _
-
-/-- The obstruction applied: no measure on the pointed line is admissible in the past and in the
-future at once. -/
-theorem pointedLineMR_not_admissible (μ : Measure ℝ) :
-    ¬ (pointedLineMR.AdmissiblePast μ ∧ pointedLineMR.AdmissibleFuture μ) := by
-  obtain ⟨h1, h2, h3, h4, h5⟩ := pointedLineMR_obstruction_hypotheses
-  exact not_admissiblePast_and_admissibleFuture h1 h2 h3 h4 h5
-
-end Pointed
 
 end Causal

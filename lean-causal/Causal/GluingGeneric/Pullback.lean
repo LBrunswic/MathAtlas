@@ -6,6 +6,13 @@ import Causal.ChronalNeighbourBridge
 /-!
 # Gluing in its hereditary form, generic constructions (2): pullback, transport, charts
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `transparentLine_pullback_val_not_absolutelyMinimal`,
+`transparentLine_chartTransport_not_absolutelyMinimal`, in `Causal.NoGluing.TransparentLine`;
+`sierpinski_pullback_not_absolutelyMinimal`, in `Causal.NoGluing.SierpinskiPullback`. Where the text
+below calls one of them a causality, read a precausality with an open chronology.
+
 No label of `ETT.tex` is marked by this file (target `T-abs-gluing-generic`, DEC-167 step 1a).
 Cited, unmarked: `ex:open_subset` — `ETT.tex:259`, `prop:GX_espace_temps_topo` — `ETT.tex:589`.
 
@@ -33,7 +40,7 @@ Cited, unmarked: `ex:open_subset` — `ETT.tex:259`, `prop:GX_espace_temps_topo`
   `Causal.ChronalNeighbourBridge`; every precausality on Sierpiński space is hereditarily minimal,
   `Precausality.absolutelyMinimalOn_prop`) is not absolutely minimal
   (`sierpinski_pullback_not_absolutelyMinimal`; as a statement about the precausality
-  `Precausality.pullback`, `NoGluing.sierpinski_pullback_not_absolutelyMinimal`).
+  `Precausality.pullback`, `sierpinski_pullback_not_absolutelyMinimal`).
 * **Transport by a homeomorphism / causal isomorphism**: both forms, both directions
   (`IsCausalIso.absolutelyMinimalOn_all_iff`, `Causality.transport_absolutelyMinimalOn_all_iff`,
   `Causality.transport_absolutelyMinimal_iff`; the M-only one for `IsCausalIso` is the library's
@@ -79,32 +86,32 @@ set. -/
 theorem pullback_absolutelyMinimalOn_all (D : Causality M) {φ : N → M} (hφ : Continuous φ)
     (ho : IsOpenMap φ)
     (hD : ∀ U : Opens M, (U : Set M) ⊆ range φ → D.AbsolutelyMinimalOn U) (W : Opens N) :
-    (D.pullback hφ).AbsolutelyMinimalOn W :=
+    (D.pullback hφ ho).AbsolutelyMinimalOn W :=
   D.toPrecausality.pullback_absolutelyMinimalOn_all ho hD W
 
 /-- `ex:open_subset`, second sentence, existence, hereditary form: along a local homeomorphism the
 pullback of a hereditarily minimal causality is hereditarily minimal. -/
 theorem pullback_absolutelyMinimalOn_all_of_isLocalHomeomorph (D : Causality M) {φ : N → M}
     (hφ : IsLocalHomeomorph φ) (hD : ∀ U : Opens M, D.AbsolutelyMinimalOn U) (W : Opens N) :
-    (D.pullback hφ.continuous).AbsolutelyMinimalOn W :=
+    (D.pullback hφ.continuous hφ.isOpenMap).AbsolutelyMinimalOn W :=
   D.pullback_absolutelyMinimalOn_all hφ.continuous hφ.isOpenMap (fun U _ => hD U) W
 
 /-- Along an open embedding, absolute minimality of `D` on the open subsets of the image
 suffices. -/
 theorem pullback_absolutelyMinimalOn_all_of_isOpenEmbedding (D : Causality M) {φ : N → M}
     (hφ : IsOpenEmbedding φ) (hD : ∀ U : Opens M, (U : Set M) ⊆ range φ → D.AbsolutelyMinimalOn U)
-    (W : Opens N) : (D.pullback hφ.continuous).AbsolutelyMinimalOn W :=
+    (W : Opens N) : (D.pullback hφ.continuous hφ.isOpenMap).AbsolutelyMinimalOn W :=
   D.pullback_absolutelyMinimalOn_all hφ.continuous hφ.isOpenMap hD W
 
 /-- The pullback along the inclusion of an open set `W` is the restriction to `W` read on `↥W`. -/
 theorem pullback_val_agree (C : Causality M) (W : Opens M) (V : Opens W) (x y : W) :
-    ((C.pullback continuous_subtype_val).le V x y ↔ ((C.restrict W).toSubtype).le V x y) ∧
-      ((C.pullback continuous_subtype_val).lt V x y ↔ ((C.restrict W).toSubtype).lt V x y) := by
+    ((C.pullback continuous_subtype_val W.isOpen.isOpenMap_subtype_val).le V x y ↔ ((C.restrict W).toSubtype).le V x y) ∧
+      ((C.pullback continuous_subtype_val W.isOpen.isOpenMap_subtype_val).lt V x y ↔ ((C.restrict W).toSubtype).lt V x y) := by
   exact C.toPrecausality.pullback_le_lt_iff_of_injective Subtype.val_injective
     (V := V) (U := imageOpens V) rfl x y
 
 theorem pullback_val_absolutelyMinimalOn_iff (C : Causality M) (W : Opens M) (V : Opens W) :
-    (C.pullback continuous_subtype_val).AbsolutelyMinimalOn V ↔
+    (C.pullback continuous_subtype_val W.isOpen.isOpenMap_subtype_val).AbsolutelyMinimalOn V ↔
       C.AbsolutelyMinimalOn (imageOpens V) := by
   exact (Precausality.absolutelyMinimalOn_congr fun V' _ x y => C.pullback_val_agree W V' x y).trans
     (C.restrict_toSubtype_absolutelyMinimalOn_iff W V)
@@ -112,20 +119,11 @@ theorem pullback_val_absolutelyMinimalOn_iff (C : Causality M) (W : Opens M) (V 
 /-- **Pullback along an open embedding, M-only form**: along the inclusion of `W` it is absolute
 minimality of `C` on `W`, which `C.AbsolutelyMinimal` does not give. -/
 theorem pullback_val_absolutelyMinimal_iff (C : Causality M) (W : Opens M) :
-    (C.pullback (continuous_subtype_val (p := (· ∈ W)))).AbsolutelyMinimal ↔
+    (C.pullback (continuous_subtype_val (p := (· ∈ W))) W.isOpen.isOpenMap_subtype_val).AbsolutelyMinimal ↔
       C.AbsolutelyMinimalOn W := by
   rw [Precausality.absolutelyMinimal_iff, pullback_val_absolutelyMinimalOn_iff, imageOpens_top]
 
 end Causality
-
-/-- **The M-only form is not preserved by pullback along an open embedding**: the transparent-point
-line is absolutely minimal, its pullback along `ℝ ∖ {0} → ℝ` is not. -/
-theorem transparentLine_pullback_val_not_absolutelyMinimal :
-    transparentLine.AbsolutelyMinimal ∧
-      ¬ (transparentLine.pullback
-        (continuous_subtype_val (p := (· ∈ realMinusZero)))).AbsolutelyMinimal := by
-  exact ⟨transparentLine_absolutelyMinimal, fun h => transparentLine_not_absolutelyMinimalOn
-    ((Causality.pullback_val_absolutelyMinimal_iff _ _).1 h)⟩
 
 /-! ### Openness of the map cannot be dropped: Sierpiński space -/
 
@@ -177,45 +175,6 @@ theorem not_isOpenMap_sierpinskiMap : ¬ IsOpenMap sierpinskiMap := by
   rw [mem_singleton_iff] at hb
   subst hb
   exact Bool.false_ne_true (of_eq_true hbT)
-
-/-- **Pullback along a continuous map which is not open**: the library's `sierpinskiCausality`
-(`Causal.ChronalNeighbourBridge`) is hereditarily minimal, its pullback along `sierpinskiMap`
-relates `false` to `true` in `Bool` and is not absolutely minimal (on the cover by points, every
-step is trivial). -/
-theorem sierpinski_pullback_not_absolutelyMinimal :
-    (∀ W : Opens Prop, sierpinskiCausality.AbsolutelyMinimalOn W) ∧
-      ¬ (sierpinskiCausality.pullback continuous_sierpinskiMap).AbsolutelyMinimal := by
-  refine ⟨fun W => Precausality.absolutelyMinimalOn_prop _ W, fun h => ?_⟩
-  rw [Precausality.absolutelyMinimal_iff] at h
-  let P := sierpinskiCausality.pullback continuous_sierpinskiMap
-  have hinj : InjOn sierpinskiMap ((⊤ : Opens Bool) : Set Bool) := by
-    intro a _ b _ hab
-    revert hab
-    cases a <;> cases b <;> simp [sierpinskiMap]
-  have himg : ((⊤ : Opens Prop) : Set Prop) = sierpinskiMap '' ((⊤ : Opens Bool) : Set Bool) := by
-    ext p
-    simp only [Opens.coe_top, mem_univ, image_univ, mem_range, true_iff]
-    by_cases hp : p
-    · exact ⟨true, by simp [sierpinskiMap, hp]⟩
-    · exact ⟨false, by simp [sierpinskiMap, hp]⟩
-  have hle : P.le ⊤ false true := Or.inr (TransGen.single
-    ⟨⊤, le_rfl, hinj, trivial, trivial, ⊤, himg, Or.inr rfl⟩)
-  let S : Set (Opens Bool) := range fun b : Bool => (⟨{b}, isOpen_discrete _⟩ : Opens Bool)
-  have hS : ∀ z ∈ (⊤ : Opens Bool), ∃ O ∈ S, z ∈ O := fun z _ => ⟨_, ⟨z, rfl⟩, rfl⟩
-  have key : ∀ a b : Bool, TransGen (fun a b => ∃ O ∈ S, P.le (⊤ ⊓ O) a b) a b → a = b := by
-    intro a b hab
-    induction hab with
-    | @single b' hl =>
-      obtain ⟨_, ⟨c, rfl⟩, hl⟩ := hl
-      have h1 : a = c := (P.le_mem_left hl).2
-      have h2 : b' = c := (P.le_mem_right hl).2
-      exact h1.trans h2.symm
-    | @tail b' c' _ hl ih =>
-      obtain ⟨_, ⟨c, rfl⟩, hl⟩ := hl
-      have h1 : b' = c := (P.le_mem_left hl).2
-      have h2 : c' = c := (P.le_mem_right hl).2
-      exact ih.trans (h1.trans h2.symm)
-  exact Bool.false_ne_true (key _ _ ((h S hS ⊤ le_top false true).1 hle))
 
 /-! ### Transport by a homeomorphism -/
 
@@ -308,14 +267,5 @@ theorem chartTransport_subtypeCoe_absolutelyMinimal_iff (D : Causality X) (W : O
         (Causality.restrict_toSubtype_absolutelyMinimal_iff D W)))
 
 end Causality
-
-/-- The chart `ℝ ∖ {0} → ℝ` of the transparent-point line transports an absolutely minimal
-causality to a non absolutely minimal one. -/
-theorem transparentLine_chartTransport_not_absolutelyMinimal :
-    transparentLine.AbsolutelyMinimal ∧
-      ¬ (transparentLine.chartTransport
-        (realMinusZero.openPartialHomeomorphSubtypeCoe ⟨⟨1, one_ne_zero⟩⟩)).AbsolutelyMinimal := by
-  exact ⟨transparentLine_absolutelyMinimal, fun h => transparentLine_not_absolutelyMinimalOn
-    ((Causality.chartTransport_subtypeCoe_absolutelyMinimal_iff _ _ _).1 h)⟩
 
 end Causal

@@ -14,13 +14,13 @@ development on a circle) and Sbierski's 1507.00601 Def 2.14 and Step 1 of Thm 3.
 > The objects that do not glue are restated as statements about precausalities. Their findings are
 > kept as history and none is retired. (DEC-309, `lean-causal/docs/GLUING-DESIGN.md:14`)
 
-* **`NoGluing.LineDevelopment.allRelated X`** — `x ≤_U y` and `x ≪_U y` iff `x, y ∈ U`. Its open
+* **`LineDevelopment.allRelated X`** — `x ≤_U y` and `x ≪_U y` iff `x, y ∈ U`. Its open
   chronology is `allRelated_openChronology`; its causal and chronal curves are the continuous maps
   (`allRelated_causalCurveOn_iff`, `allRelated_chronalCurveOn_iff`).
 * **It glues iff `X` is preirreducible** (any two non-empty open sets meet),
   `allRelated_glues_iff`; so it does not glue on a Hausdorff space with two points
   (`allRelated_not_glues`), `ℝ` and the circle included.
-* **`NoGluing.LineDevelopment.allRelatedCausality X`** — the causality, kept on a preirreducible `X`.
+* **`LineDevelopment.allRelatedCausality X`** — the causality, kept on a preirreducible `X`.
   The three-point space `ForkPoint` is one, so `forkPoint_leaving_futureExtensible` stays a statement
   about a causality, which glues.
 * The restated theorems: `circle_line`, `allRelated_chronallySeparated_not_iff`, both with the open
@@ -40,11 +40,11 @@ development on a circle) and Sbierski's 1507.00601 Def 2.14 and Step 1 of Thm 3.
 ## SCOPE (disclosed)
 
 * `circle_line` and `allRelated_chronallySeparated_not_iff` are about precausalities. The circle has
-  a version on a causality, `NoGluing.LineDevelopment.pathRelated_circle_line`
+  a version on a causality, `LineDevelopment.pathRelated_circle_line`
   (`NoGluing.ChainsPathRelated`). For the second, `puncturedChronology_chronallySeparated_not_iff`
   (`Causal.PuncturedChronologyClaims`) shows that the reformulation of Def 2.14 needs causal
   arc-connectedness of a causality that glues, too.
-* When the field `glues` exists, `allRelatedCausality` takes `allRelated_glues` for it.
+* The field `glues` of `allRelatedCausality` is `allRelated_glues`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -135,8 +135,6 @@ theorem chronallySeparated_iff_toPrecausality (K A B : Set M) :
     C.ChronallySeparated K A B ↔ C.toPrecausality.ChronallySeparated K A B := Iff.rfl
 
 end Causality
-
-namespace NoGluing
 
 namespace LineDevelopment
 
@@ -236,6 +234,7 @@ def allRelatedCausality (X : Type*) [TopologicalSpace X] [PreirreducibleSpace X]
   le_of_lt := (allRelated_openChronology X).le_of_lt
   isOpen_lt_right := (allRelated_openChronology X).isOpen_lt_right
   isOpen_lt_left := (allRelated_openChronology X).isOpen_lt_left
+  glues := allRelated_glues X
 
 @[simp] theorem allRelatedCausality_toPrecausality (X : Type*) [TopologicalSpace X]
     [PreirreducibleSpace X] : (allRelatedCausality X).toPrecausality = allRelated X := rfl
@@ -287,7 +286,7 @@ theorem Causality.curveNestedOn_allRelated (C : Causality M) (W : Opens M) :
 
 /-! ### It is not absolutely minimal on a `T₂.₅` space with two points -/
 
-/-- The precausality relating every two points (`NoGluing.LineDevelopment.allRelated`) is not
+/-- The precausality relating every two points (`LineDevelopment.allRelated`) is not
 absolutely minimal on a `T2.5` space with two points. -/
 theorem GluingModels.allRelated_not_minimal {X : Type*} [TopologicalSpace X] [T25Space X] {x y : X}
     (hne : x ≠ y) : ¬ (LineDevelopment.allRelated X).AbsolutelyMinimal :=
@@ -422,7 +421,5 @@ theorem forkPoint_not_t2Space : ¬ T2Space ForkPoint := by
   intro hT
   obtain ⟨hγ, hmem, h1, hext⟩ := forkPoint_leaving_futureExtensible
   exact (Causal.Causality.ChronalCurveOn.futureInextensible_of_leaving hγ zero_lt_one le_top hmem h1).2 hext
-
-end NoGluing
 
 end Causal

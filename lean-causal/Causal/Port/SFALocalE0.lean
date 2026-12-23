@@ -4,6 +4,12 @@ import Causal.Port.BPrimeE0
 /-!
 # `SingularFlatAxioms`' chartwise fields at every `E₀`-manifold
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `SFALocalE0.e0_topTotal_separates`, in
+`Causal.NoGluing.TopEnlargeE0`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Target `T-ett-sfa-local-e0`, scope (b) and (c). Cited, **unmarked** (SCOPE):
 `rem:btz_pas_tarentin` — `ETT.tex:1358`, `rem:sing_tarentin` — `ETT.tex:1364`. For an
 `E₀`-manifold `M` (a singular `(Isom(𝐌³), 𝐌³)`-manifold whose singular points lie in a.e. charts
@@ -43,7 +49,7 @@ and `sing_α(M) = ∅` for `α ≠ 0`.
   satisfies every hypothesis, with `sing₀ = axis ≠ ∅`; `sing E0 = Causal.E0.singE0`, so
   with `nonvacuous`, `e0_singularFlatAxioms` shows that the hypotheses of `singularFlatAxioms_iff`
   and both its sides hold there. **Absolute minimality is used for the BTZ half**
-  (`e0_topTotal_separates`): a non-minimal causality on `E₀` with one isomorphic chart into `E₀`
+  (`e0_topTotal_separates`): a precausality on `E₀` that does not glue with one isomorphic chart into `E₀`
   at every point (not every chart; it is not causal, kb/0014) has every point in `Z⁻`.
 
 ## Hypothesis checklist
@@ -88,8 +94,8 @@ and `sing_α(M) = ∅` for `α ≠ 0`.
   `M` (on `E₀`, any causality making the identity an isomorphism has `I⁻(p) = ∅` on the axis). It uses the absolute minimality of the
   natural causality, with a cover whose members through a BTZ point are all sources of charts into
   `E₀` (the sources of charts of the maximal a.e. atlas lie in `Reg(M)`). Without minimality it
-  can fail when one isomorphic chart is asked at each point (`e0_topTotal_separates`, a causality
-  without gluing, not causal, for which the identity of `E₀` is not an isomorphism, kb/0014); in
+  can fail when one isomorphic chart is asked at each point (`e0_topTotal_separates`, a precausality,
+  not causal, for which the identity of `E₀` is not an isomorphism, kb/0014); in
   the paper's every-chart form it can fail only on an `E₀`-manifold that no single chart covers
   (two disjoint copies of `E₀`; not formalized): the paper's « immediate
   ... read in a chart » holds for the BTZ half only through the uniqueness of
@@ -462,43 +468,6 @@ theorem nonvacuous :
 theorem e0_singularFlatAxioms : E0.causality.SingularFlatAxioms (sing E0) := by
   rw [sing_e0]
   exact E0.singularFlatAxioms
-
-/-- **Read in a chart is not enough for the BTZ half: absolute minimality is needed** (kb/0014).
-`topTotal E0.causality` (`E0.causality` on every open set `≠ E₀`, every pair related at `E₀`) has
-an isomorphic chart into `E₀` at every point (the identity restricted to the complement of a
-point), so `Z⁺ = E₀` and it is tarentin by the transfer; yet every point, the axis included, is
-strongly tarentin in the past, and it is not absolutely minimal. -/
-theorem e0_topTotal_separates :
-    IsoChartsCover (topTotal E0.causality) (minkowski 2) (fun _ : Unit => E0.causality) ∧
-      (∀ p, p ∈ (topTotal E0.causality).Zplus) ∧ (topTotal E0.causality).Tarentin ∧
-      (∀ p : E0, p ∈ (topTotal E0.causality).Zminus) ∧
-      ¬ (topTotal E0.causality).AbsolutelyMinimal := by
-  have hne : ∀ x : E0, ∃ y : E0, y ≠ x := fun x =>
-    ⟨(x.1 + 1, x.2), fun h => by
-      have h1 := congrArg Prod.fst h
-      simp at h1⟩
-  have hcov : IsoChartsCover (topTotal E0.causality) (minkowski 2)
-      (fun _ : Unit => E0.causality) := by
-    intro x
-    obtain ⟨y, hyx⟩ := hne x
-    refine Or.inr ⟨(), (OpenPartialHomeomorph.refl E0).restrOpen ({y}ᶜ) isOpen_compl_singleton,
-      by simpa using hyx.symm, chartIso_topTotal (chartIso_restrOpen_refl E0.causality _) ?_⟩
-    intro h
-    have hy : y ∈ chartSource
-        ((OpenPartialHomeomorph.refl E0).restrOpen ({y}ᶜ) isOpen_compl_singleton) :=
-      h ▸ (trivial : y ∈ (⊤ : Opens E0))
-    simp [mem_chartSource] at hy
-  refine ⟨hcov, IsoChartsCover.mem_Zplus hcov (minkowski_locZplus 2) fun _ => E0LM.e0_locZplus,
-    IsoChartsCover.tarentin hcov (minkowski_locTarentin 2) (fun _ => E0LM.e0_locTarentin),
-    topTotal_mem_Zminus _, fun hmin => ?_⟩
-  have hp : ((0 : ℝ), (0 : ℂ)) ∈ E0.axis := rfl
-  refine notMem_Zminus_of_Iminus_eq_empty (Iminus_eq_empty_of_cover hmin (S := {O | O ≠ ⊤})
-    (fun y => ?_) fun O hO _ z hz => E0LM.e0_locNoPast O _ hp z ((topTotal_lt_iff hO).1 hz))
-    (topTotal_mem_Zminus _ _)
-  obtain ⟨z, hzy⟩ := hne y
-  refine ⟨⟨{z}ᶜ, isOpen_compl_singleton⟩, fun h => ?_, hzy.symm⟩
-  have hz : z ∈ (⟨{z}ᶜ, isOpen_compl_singleton⟩ : Opens E0) := h ▸ (trivial : z ∈ (⊤ : Opens E0))
-  exact hz rfl
 
 end Witness
 

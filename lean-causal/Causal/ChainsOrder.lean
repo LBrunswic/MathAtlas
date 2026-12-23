@@ -6,6 +6,12 @@ import Mathlib.Analysis.SpecificLimits.Basic
 /-!
 # Causal completeness by maximal chains of the causal order (DEC-21, DEC-22)
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `rat_not_causallyCompleteOrder`,
+`rat_causallyCompleteCurves`, in `Causal.NoGluing.ChainsRational`. Where the text below calls one of
+them a causality, read a precausality with an open chronology.
+
 **`def:causally_complete`** — `ETT.tex:353`, as ruled by DEC-21.
 **`rem:causal_completeness_slightly_weaker`** — `ETT.tex:356`, under the hypotheses of DEC-22.
 
@@ -55,7 +61,7 @@ bound". DEC-22: the remark carries T2, tarentin, causal, causally arc-connected,
 * **(d) Negative examples.** Local: the half-plane `ℝ × ]0,∞[` (an open subset of 1+1 Minkowski,
   its causality of curves); the two null rays `t + x = 1` and `t − x = 1` form a maximal chain of
   `(M, ≤)` whose cut at the missing corner `(1, 0)` has no bound (`halfPlane_not_causallyCompleteOrder`).
-  Non-local (kb/0019): `ℚ` with its order (`rat_not_causallyCompleteOrder`; not absolutely
+  A precausality that does not glue (kb/0019): `ℚ` with its order (`rat_not_causallyCompleteOrder`; not absolutely
   minimal, not causally arc-connected: `rat_not_absolutelyMinimal`, `rat_not_causallyArcConnected`), which is causally
   complete for curves (`rat_causallyCompleteCurves`): reading (b) of `Causal.ChainsCurves`
   does not imply this notion. Whether this notion implies reading (b), or does under the
@@ -545,47 +551,9 @@ theorem halfPlane_not_causallyCompleteOrder :
 
 end HalfPlane
 
-/-! ### A non-local example: the rationals -/
-
-/-- `ℚ` with the causality of its order (non-local, kb/0019) is not causally complete: its only
-maximal chain is `ℚ`, cut at `√2`. -/
-theorem rat_not_causallyCompleteOrder : ¬ (linearCausality ℚ).CausallyCompleteOrder := by
-  intro h
-  have hchain : IsChain ((linearCausality ℚ).le ⊤) univ := fun x _ y _ _ => by
-    rcases le_total x y with hxy | hxy
-    · exact Or.inl ⟨hxy, fun _ _ => trivial⟩
-    · exact Or.inr ⟨hxy, fun _ _ => trivial⟩
-  have hmax : IsMaxChain ((linearCausality ℚ).le ⊤) univ :=
-    ⟨hchain, fun T _ hsub => subset_antisymm hsub (subset_univ T)⟩
-  have hc := Causality.dedekindComplete_iff_isLUBOn.1 (h _ hmax)
-  obtain ⟨s, -, hs1, hs2⟩ := hc {x : ℚ | (x : ℝ) < √2} (subset_univ _)
-    ⟨0, by simp⟩ ⟨2, trivial, fun a ha => ⟨by
-      have : (a : ℝ) < 2 := ha.trans (by
-        rw [Real.sqrt_lt' (by norm_num)]; norm_num)
-      exact_mod_cast this.le, fun _ _ => trivial⟩⟩
-  have hirr := irrational_sqrt_two
-  rcases lt_or_gt_of_ne (hirr.ne_rat s).symm with hlt | hgt
-  · obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hlt
-    have := (hs1 q hq2).1
-    have : (q : ℝ) ≤ s := by exact_mod_cast this
-    linarith
-  · obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn hgt
-    have := (hs2 q trivial fun a ha => ⟨by
-      have : (a : ℝ) < q := ha.trans hq1
-      exact_mod_cast this.le, fun _ _ => trivial⟩).1
-    have : (s : ℝ) ≤ q := by exact_mod_cast this
-    linarith
-
-/-- On `ℚ` every inextensible causal curve is constant, so reading (b) holds:
-`CausallyCompleteCurves` does not imply `CausallyCompleteOrder` (non-local witness). -/
-theorem rat_causallyCompleteCurves : (linearCausality ℚ).CausallyCompleteCurves := by
-  intro I c hc
-  have hsub := rat_causalCurveIn_subsingleton hc.1
-  have key : ∀ (D : Causality ℚ), D.SupCompleteIn (c '' I) := by
-    intro D A hA ⟨a, ha⟩ _
-    refine ⟨a, hA ha, fun a' ha' => ?_, fun s' hs' _ => ?_⟩
-    · rw [hsub (hA ha') (hA ha)]; exact D.le_refl trivial
-    · rw [hsub (hA ha) hs']; exact D.le_refl trivial
-  exact ⟨key _, key _⟩
+/-- The bridge to the predicate of a precausality (`Causal.NoGluing.ChainsRational`). -/
+theorem Causality.causallyCompleteOrder_iff_toPrecausality {M : Type u} [TopologicalSpace M]
+    (C : Causality M) :
+    C.CausallyCompleteOrder ↔ C.toPrecausality.CausallyCompleteOrder := Iff.rfl
 
 end Causal

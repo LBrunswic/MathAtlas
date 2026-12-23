@@ -11,4 +11,5 @@ created: 2026-12-23
 - A coverage or dependence walk must add the constructors of a structure.
 - A def whose hypothesis is a proof it does not use drops the instance binders of the section: write them in
   its signature.
-- In `Causal.NoGluing`, `h.foo` for `h : Causal.arcStep …` resolves to the old `Causal.arcStep.foo`.
+- The restated objects are in the modules `Causal.NoGluing.*`, in the namespace `Causal`: `allRelated X` is a
+  precausality, `allRelatedCausality X` the causality of a preirreducible space.

@@ -58,7 +58,7 @@ model, no metric). **No label is marked.** Source: Eperon–Reall–Sbierski, ar
 | Hausdorff, second countable | ✓ carried |
 | each `U i` globally hyperbolic, causally arc-connected, push-up, chronal neighbours | ✓ carried |
 | `S` a Cauchy surface of each `U i` and each `U i ∩ U j` | ✓ carried; `S ⊆ U i` is not asked |
-| (not in the title) | ⚠ strengthened: the union is absolutely minimal, that is `C` glues on it. `CausallyArcConnected`, on `M` or on the union, implies it. It cannot be dropped: `timelikeLineTop_union_counterexample`; for precausalities, `NoGluing.timelikeLineTop_union_counterexample` |
+| (not in the title) | ⚠ strengthened: the union is absolutely minimal, that is `C` glues on it. `CausallyArcConnected`, on `M` or on the union, implies it. For a causality it is no hypothesis (`Causality.absolutelyMinimalOn`). For precausalities it cannot be dropped: `timelikeLineTop_union_counterexample` |
 
 | Theorem 4.77 | here |
 |---|---|
@@ -79,9 +79,8 @@ model, no metric). **No label is marked.** Source: Eperon–Reall–Sbierski, ar
 ## SCOPE (disclosed)
 
 * **No label is marked**: both rows keep their named analytic inputs.
-* **Gluing.** The axioms of `Causality` do not contain gluing today; every causality of ETT glues
-  (DEC-167), and it is to become a field (`docs/GLUING-DESIGN.md`, step 3). Then `hW` and `hglue` hold
-  for every causality.
+* **Gluing.** Gluing is a field of `Causality` (DEC-167, DEC-308), so `hW` and `hglue` hold for every
+  causality (`Causality.absolutelyMinimalOn`). The statements keep them.
 * **The overlaps.** The hypothesis on `U i ∩ U j` cannot be dropped:
   `timeCylinder_union_counterexample`.
 * Counterexamples and instances are in `Causal.Model.UnionGloballyHyperbolic`. Whether

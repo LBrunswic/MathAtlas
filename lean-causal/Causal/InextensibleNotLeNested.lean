@@ -38,7 +38,7 @@ the same mechanism and glues on `M` and on every open set.
   only); the rational line is causal, absolutely minimal, and absolutely minimal on every open
   set; the spacelike line is causal, causally arc-connected, absolutely minimal, and absolutely
   minimal on every open set. Both forms of DEC-167's gluing hold for both causalities, so the
-  separation stands whichever form OQ-95 rules.
+  separation stands in the reading of DEC-308.
 * Beside it: the spacelike line's causal curves are constant (`spacelikeLine_causalCurveOn_eq`),
   the nesting holds the other way too (`spacelikeLine_inextensibleNestedOn_rationalLine`), and the
   spacelike line is ≤-nested in the rational line (`spacelikeLine_leNested_rationalLine`): the two
@@ -59,7 +59,7 @@ the same mechanism and glues on `M` and on every open set.
 | `from = "inextensible_nested"`: `Causality.InextensibleNestedOn C C' W`, `C` narrower, `W = M` unless named | ✓ on every open `W`, `C = rationalLine`, `C' = spacelikeLine` |
 | `to = "le_nested"`: `Causality.LeNested C C'` | ✓ refuted: `rationalLine.le ⊤ 0 1`, not `spacelikeLine.le ⊤ 0 1` |
 | space (none: `ℝ` is Hausdorff and second countable) | ✓ `ℝ`, no instance argument |
-| gluing (DEC-167, both forms of OQ-95) | ✓ `AbsolutelyMinimal` and `∀ W, AbsolutelyMinimalOn W`, for both causalities |
+| gluing (DEC-167, DEC-308) | ✓ `AbsolutelyMinimal` and `∀ W, AbsolutelyMinimalOn W`, for both causalities |
 | the model-free lemma: "every causal curve of `W` constant" | ✓ carried as written, an inline `∀` over segment curves (no ladder node says it) |
 | the converse (beyond the target): `C` causally arc-connected | ✓ a ladder node of `C`; `T1Space`, `SecondCountableTopology`, the standing of `InextensibleNestedOn.curveNestedOn_of_t1_secondCountable`; nothing of `C'` |
 
@@ -78,8 +78,8 @@ the same mechanism and glues on `M` and on every open set.
   import it while it uses `causal_ladder` (kb/0221).
 * The model-free lemma's hypothesis is not a ladder property: it is the statement's own
   ("every causal curve of `W` is constant"), written inline, not as a new definition.
-* Not the pointed line: it is not absolutely minimal, so under DEC-167 it is no causality, and its
-  separation would be a no-gluing witness.
+* Not the pointed line: it is not absolutely minimal, so it is no causality (DEC-167), and its
+  separation is one of precausalities.
 * Curve nesting is not a conjunct: the rational line is curve-nested in every causality of `ℝ`
   (`rationalLine_curveNestedOn`), and the ladder's closure gives it on a T1, second countable `M`.
 
@@ -223,7 +223,7 @@ theorem not_leNested_of_inextensibleNestedOn_bare :
 `from = "inextensible_nested"`, `to = "le_nested"`): the rational line is inextensibly nested in
 the spacelike line on every open set and not ≤-nested in it; the rational line is causal and glues
 on `M` and on every open set; the spacelike line is causal, causally arc-connected, and glues on
-`M` and on every open set (DEC-167, either form of OQ-95). -/
+`M` and on every open set (DEC-167, DEC-308). -/
 theorem rationalLine_separates_inextensibleNested :
     (∀ W : Opens ℝ, rationalLine.InextensibleNestedOn spacelikeLine W) ∧
       ¬ rationalLine.LeNested spacelikeLine ∧ rationalLine.IsCausal ∧

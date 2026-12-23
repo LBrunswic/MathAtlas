@@ -334,6 +334,7 @@ noncomputable def longCausality : Causality LongSpace.{u} where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := longPre_glues
 
 theorem longCausality_glues : longCausality.{u}.Glues := longPre_glues
 
@@ -645,6 +646,7 @@ def pointCausality : Causality PUnit.{u + 1} where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := pointPre_glues
 
 theorem pointCausality_glues : pointCausality.{u}.Glues := pointPre_glues
 

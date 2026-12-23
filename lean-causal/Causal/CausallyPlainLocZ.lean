@@ -41,7 +41,7 @@ and this module proves criteria for it.
 
 | hypothesis | here |
 |---|---|
-| push-up (`defi:pushup`) | ✓ carried (`PushUp`); cannot be dropped: `timelikeLineTop` (`Causal.Morphism`, `≤_ℝ` total, `≪` the timelike line's) has chronal neighbours, fails push-up (`1 ≪ 2 ≤_ℝ 0`) and is not plain (`J⁺_ℝ({0}) = ℝ`, `I⁺_ℝ({0}) = ]0, ∞[`); not in the library (T-abs-timelike-line-top); a causality without gluing only (kb/0014) |
+| push-up (`defi:pushup`) | ✓ carried (`PushUp`); cannot be dropped: `timelikeLineTop` (`Causal.NoGluing.TimelikeLineTop`, `≤_ℝ` total, `≪` the timelike line's) has chronal neighbours, fails push-up (`1 ≪ 2 ≤_ℝ 0`) and is not plain (`J⁺_ℝ({0}) = ℝ`, `I⁺_ℝ({0}) = ]0, ∞[`); not in the library (T-abs-timelike-line-top); a precausality that does not glue (kb/0014) |
 | chronal neighbours in every open set | ✓ carried (`ChronalNeighbours`, kb/0053); cannot be dropped: the lightlike line has push-up and is not plain (`Causal.deux_pushup`) |
 | separation, countability | none asked |
 

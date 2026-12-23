@@ -38,8 +38,6 @@ namespace Causal
 
 open Set TopologicalSpace Topology Relation
 
-namespace NoGluing
-
 attribute [local instance] continuousConstSMul_multiplicative_real lineSingularGX
   twoLinesSingularGX
 
@@ -89,7 +87,5 @@ theorem twoLines_dec25_natural :
         IsAtlasCausalityDEC25 (Multiplicative ℝ) C timelikeLine (fun _ : Unit => timelikeLine) :=
   let ⟨h, C, _, _, _, hC, _, hg, _⟩ := twoLines_dec25_not_unique
   ⟨h, C, hg, hC⟩
-
-end NoGluing
 
 end Causal

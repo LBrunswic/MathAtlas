@@ -82,11 +82,8 @@ variable {d : ℕ}
 /-! ### 2. The instance: every flat spacetime is locally strongly causal -/
 
 /-- **Any causality for which the chart at each point is an isomorphism onto `𝐌ⁿ` is locally
-strongly causal**: no compatibility of the charts, no absolute minimality (so any causality with
-the chart condition, not only the flat one; argued, not stated here: the 𝐌ⁿ analogues of
-`GX_maximal_not_unique`'s non-minimal causalities, whose own case on `ℝ ⊕ ℝ` is
-`Causality.locallyStronglyCausal_of_forall_chartIso_of_stronglyCausal` with
-`timelikeLine_stronglyCausal`). -/
+strongly causal**: no compatibility of the charts, and the absolute minimality of `C`, which every
+causality has (DEC-167), is not used. -/
 theorem locallyStronglyCausal_of_chartIso_chartAt {M : Type u} [TopologicalSpace M]
     [ChartedSpace (Minkowski d) M] {C : Causality M}
     (hC : ∀ x : M, ChartIso C (minkowski d) (chartAt (Minkowski d) x)) : C.LocallyStronglyCausal :=

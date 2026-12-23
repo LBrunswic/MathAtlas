@@ -4,6 +4,15 @@ import Causal.LadderLocal
 /-!
 # Chronal neighbours at a point in `M` and in every open set: the bridge
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `globalLine`, `globalLine_nonemptyChronalCones`,
+`globalLine_not_chronalPastNeighbours`, `globalLine_not_chronalNeighbours`,
+`globalLine_not_absolutelyMinimal`, `globalLine_pushUp`, `globalLine_isCausal`,
+`globalLine_causallyOpen`, `globalLine_separates`, `not_chronalNeighbours_of_t1_bare`, in
+`Causal.NoGluing.GlobalLine`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 Programme target `T-abs-chronal-neighbour-bridge` (`programme/roadmap.toml:571–583`; layer 1, no
 label of `ETT.tex`; ETT-layer imports only, no model, no metric notion). It joins
 `HasChronalNeighbour` of `Causal.LocateExtension` (one point, one side, chronology in `M`;
@@ -21,8 +30,8 @@ chronology in `M`: `HasChronalNeighbourEverywhere` (every point, one side) and
   under absolute minimality on a `T1` space, `ChronalNeighbours` iff `I⁺(x)` and `I⁻(x)` are
   non-empty for every `x`; also `CausallyArcConnected.chronalNeighbours_iff` (no separation, one
   side each: `CausallyArcConnected.chronalPastNeighbours_iff`, `…chronalFutureNeighbours_iff`) and
-  `AbsolutelyMinimal.chronalNeighbours_iff_Z`. Neither hypothesis can be dropped: `globalLine_separates`
-  (`T2`, not absolutely minimal), `sierpinskiCausality_separates` (absolutely minimal, not `T1`);
+  `AbsolutelyMinimal.chronalNeighbours_iff_Z`. Every causality is absolutely minimal (DEC-167); neither
+  hypothesis can be dropped for precausalities: `globalLine_separates` (`T2`, a precausality that does not glue), `sierpinskiCausality_separates` (absolutely minimal, not `T1`);
   the latter also shows that `T1` cannot be dropped from `AbsolutelyMinimal.chronalPastNeighbours_iff`
   (`not_chronalPastNeighbours_of_absolutelyMinimal_bare`).
 * **`T-abs-chronal-neighbour-bridge/2-leaving`** — `exists_leaving_of_chronalNeighbours`,
@@ -52,14 +61,14 @@ chronology in `M`: `HasChronalNeighbourEverywhere` (every point, one side) and
 | target hypothesis | here |
 |---|---|
 | (0) `ChronalNeighbours` | ✓ carried; one half suffices for the one-sided conclusion (the proof uses the future one) |
-| (1) absolute minimality, `T1` | ✓ carried, both necessary (`globalLine_separates`, `sierpinskiCausality_separates`); ⚠ an alternative: causal arc-connectedness alone, no separation (`CausallyArcConnected.chronalNeighbours_iff`) |
+| (1) absolute minimality, `T1` | ✓ carried; the first holds of every causality and is necessary for precausalities (`globalLine_separates`), the second is necessary (`sierpinskiCausality_separates`); ⚠ an alternative: causal arc-connectedness alone, no separation (`CausallyArcConnected.chronalNeighbours_iff`) |
 | (2) `exists_leaving`'s: `M` preconnected, causally arc-connected, `O` open, non-empty, proper; `HasChronalNeighbour` on `∂O` | ✓ carried, the last replaced by `ChronalNeighbours` (stronger: a corollary); ⚠ weakened in `exists_leaving_of_locallyCausallyArcConnected`: local causal arc-connectedness, past neighbours only |
 | (2) `exists_leaving_of_isOpenEmbedding`'s: `ι` open embedding, `N` non-empty, `range ι ≠ univ` | ✓ carried |
 
 ## SCOPE (disclosed)
 
 * **Three strengths of chronology.** `ChronalNeighbours` ⇒ `NonemptyChronalCones` ⇒
-  `HasChronalNeighbourEverywhere`, both strict: `globalLine` (`≪` only in `ℝ` itself) has non-empty
+  `HasChronalNeighbourEverywhere`, both strict: the precausality `globalLine` (`≪` only in `ℝ` itself) has non-empty
   cones without chronal neighbours; the closed half-line has a chronal neighbour everywhere and
   `I⁻(0) = ∅`. The first arrow reverses under absolute minimality on a `T1` space or under causal
   arc-connectedness; the second never does by those hypotheses (the half-line has both).
@@ -71,12 +80,12 @@ chronology in `M`: `HasChronalNeighbourEverywhere` (every point, one side) and
   `Causality.K_eq_I_of_pushUp` (`Causal.Remarks.Tarentin`), modules not imported here.
 * **The local leaving form** needs neither absolute minimality nor causal arc-connectedness of `M`;
   local arc-connectedness with absolute minimality is arc-connectedness
-  (`LocallyCausallyArcConnected.causallyArcConnected`), so it is more general only on a
-  non-absolutely-minimal spacetime with chronal neighbours; no such example is given here.
+  (`LocallyCausallyArcConnected.causallyArcConnected`), so for causalities, which are absolutely minimal
+  (DEC-167), it is no more general.
 * **The Sierpiński space** (`Prop`, `{True}` open) is not one of ETT's spacetimes (not `T1`): it
   shows only that the separation axiom of `chronalNeighbours_iff` and of the strict
   `AbsolutelyMinimal.chronalPastNeighbours_iff` is used. Every cover of it contains `⊤`, so every
-  causality on it is absolutely minimal. `globalLine` and the closed half-line are Hausdorff and
+  causality on it is absolutely minimal. `globalLine` (a precausality) and the closed half-line are Hausdorff and
   second countable; `globalLine` is moreover causal, causally open and has push-up, so it also
   separates these from absolute minimality (`globalLine_separates`).
 * Non-vacuity: the timelike line has `ChronalNeighbours` (`timelikeLine_chronalNeighbours`), hence
@@ -198,8 +207,8 @@ theorem ChronalNeighbours.hasChronalNeighbourEverywhere (h : C.ChronalNeighbours
 /-- **Under absolute minimality on a `T1` space, chronal neighbours in every open set are
 non-empty chronological cones at every point**: both sides of
 `AbsolutelyMinimal.chronalPastNeighbours_iff` (`Causal.LadderLocal`), the future one through
-`C.dual`. Neither hypothesis can be dropped (`globalLine_separates`,
-`sierpinskiCausality_separates`). -/
+`C.dual`. For a causality the first hypothesis always holds (`Causality.absolutelyMinimal`); for
+precausalities neither can be dropped (`globalLine_separates`, `sierpinskiCausality_separates`). -/
 theorem AbsolutelyMinimal.chronalNeighbours_iff [T1Space M] (h : C.AbsolutelyMinimal) :
     C.ChronalNeighbours ↔ ∀ x : M, (C.Iplus ⊤ {x}).Nonempty ∧ (C.Iminus ⊤ {x}).Nonempty := by
   rw [ChronalNeighbours, AbsolutelyMinimal.chronalPastNeighbours_iff h,
@@ -370,133 +379,6 @@ theorem not_chronalNeighbours_of_hasChronalNeighbourEverywhere_bare :
   closedHalfLine_not_chronalNeighbours (h ClosedHalfLine closedHalfLine
     closedHalfLine_causallyArcConnected closedHalfLine_hasChronalNeighbourEverywhere)
 
-/-! ### Absolute minimality cannot be dropped: chronology in `ℝ` only -/
-
-/-- **The globally chronological line**: on `ℝ`, `x ≪_U y` iff `U = ℝ` and `x < y`; `x ≤_U y` iff
-`x = y ∈ U`, or `U = ℝ` and `x < y`. Every point has a chronological future and past in `ℝ`, and
-none in a proper open set: the generated causality of the cover by proper opens is the diagonal. -/
-def globalLine : Causality ℝ where
-  le U x y := (x = y ∧ x ∈ U) ∨ (U = ⊤ ∧ x < y)
-  lt U x y := U = ⊤ ∧ x < y
-  le_mem_left h := by
-    rcases h with ⟨-, h⟩ | ⟨rfl, -⟩
-    · exact h
-    · trivial
-  le_mem_right h := by
-    rcases h with ⟨rfl, h⟩ | ⟨rfl, -⟩
-    · exact h
-    · trivial
-  lt_mem_left h := h.1 ▸ trivial
-  lt_mem_right h := h.1 ▸ trivial
-  le_refl hx := Or.inl ⟨rfl, hx⟩
-  le_trans h₁ h₂ := by
-    rcases h₁ with ⟨rfl, -⟩ | ⟨hU, h1⟩
-    · exact h₂
-    rcases h₂ with ⟨rfl, -⟩ | ⟨-, h2⟩
-    · exact Or.inr ⟨hU, h1⟩
-    · exact Or.inr ⟨hU, h1.trans h2⟩
-  lt_trans h₁ h₂ := ⟨h₁.1, h₁.2.trans h₂.2⟩
-  le_mono h _ _ h' := by
-    rcases h' with ⟨h1, h2⟩ | ⟨rfl, h2⟩
-    · exact Or.inl ⟨h1, h h2⟩
-    · exact Or.inr ⟨top_le_iff.1 h, h2⟩
-  lt_mono h _ _ h' := by
-    obtain ⟨rfl, h2⟩ := h'
-    exact ⟨top_le_iff.1 h, h2⟩
-  le_of_lt h := Or.inr h
-  isOpen_lt_right U x := by
-    by_cases hU : U = ⊤
-    · simp only [hU, true_and]
-      exact isOpen_Ioi
-    · simp only [hU, false_and, setOf_false]
-      exact isOpen_empty
-  isOpen_lt_left U y := by
-    by_cases hU : U = ⊤
-    · simp only [hU, true_and]
-      exact isOpen_Iio
-    · simp only [hU, false_and, setOf_false]
-      exact isOpen_empty
-
-theorem globalLine_nonemptyChronalCones : globalLine.NonemptyChronalCones := fun x =>
-  ⟨⟨x + 1, Precausality.mem_Iplus_singleton.2 ⟨rfl, lt_add_one x⟩⟩,
-    ⟨x - 1, Precausality.mem_Iminus_singleton.2 ⟨rfl, sub_one_lt x⟩⟩⟩
-
-/-- `0` has no chronological past in the open `(-1, ∞)`. -/
-theorem globalLine_not_chronalPastNeighbours : ¬ globalLine.ChronalPastNeighbours := fun h => by
-  let V : Opens ℝ := ⟨Ioi (-1), isOpen_Ioi⟩
-  obtain ⟨p, -, hp⟩ := h V 0 (show (0 : ℝ) ∈ Ioi (-1) by norm_num)
-  have hV : V = ⊤ := hp.1
-  have h2 : (-2 : ℝ) ∈ (V : Set ℝ) := by rw [hV]; trivial
-  exact absurd (mem_Ioi.1 h2) (by norm_num)
-
-theorem globalLine_not_chronalNeighbours : ¬ globalLine.ChronalNeighbours := fun h =>
-  globalLine_not_chronalPastNeighbours h.1
-
-/-- The globally chronological line is not absolutely minimal: by
-`AbsolutelyMinimal.chronalNeighbours_of_nonemptyChronalCones` (`ℝ` is `T1`). -/
-theorem globalLine_not_absolutelyMinimal : ¬ globalLine.AbsolutelyMinimal := fun h =>
-  globalLine_not_chronalNeighbours
-    (Causality.AbsolutelyMinimal.chronalNeighbours_of_nonemptyChronalCones h
-      globalLine_nonemptyChronalCones)
-
-/-- The globally chronological line has push-up: both relations are those of `<` in `ℝ` itself. -/
-theorem globalLine_pushUp : globalLine.PushUp := by
-  rw [Causality.pushUp_iff]
-  intro U x y z
-  refine ⟨fun hxy hyz => ?_, fun hxy hyz => ?_⟩
-  · rcases hyz with ⟨rfl, -⟩ | ⟨-, hyz⟩
-    · exact hxy
-    · exact ⟨hxy.1, hxy.2.trans hyz⟩
-  · rcases hxy with ⟨rfl, -⟩ | ⟨-, hxy⟩
-    · exact hyz
-    · exact ⟨hyz.1, hxy.trans hyz.2⟩
-
-/-- The globally chronological line is causal: `≤_ℝ` is the order of `ℝ`. -/
-theorem globalLine_isCausal : globalLine.IsCausal := by
-  intro x y hxy hyx
-  rcases hxy with ⟨rfl, -⟩ | ⟨-, hxy⟩
-  · rfl
-  rcases hyx with ⟨rfl, -⟩ | ⟨-, hyx⟩
-  · rfl
-  · exact absurd (hxy.trans hyx) (lt_irrefl _)
-
-/-- The globally chronological line is causally open: `J^±_U(V)` is `V` when `U ≠ ℝ`, and
-`V ∪ I^±(V)` when `U = ℝ`. -/
-theorem globalLine_causallyOpen : globalLine.CausallyOpen := by
-  refine ⟨fun U V hVU => ?_, fun U V hVU => ?_⟩
-  · rw [isOpen_iff_mem_nhds]
-    rintro y ⟨x, hx, hxy⟩
-    rcases hxy with ⟨rfl, -⟩ | ⟨hU, hxy⟩
-    · exact Filter.mem_of_superset (V.isOpen.mem_nhds hx)
-        fun z hz => ⟨z, hz, Or.inl ⟨rfl, hVU hz⟩⟩
-    · exact Filter.mem_of_superset (isOpen_Ioi.mem_nhds hxy)
-        fun z hz => ⟨x, hx, Or.inr ⟨hU, hz⟩⟩
-  · rw [isOpen_iff_mem_nhds]
-    rintro y ⟨x, hx, hyx⟩
-    rcases hyx with ⟨rfl, -⟩ | ⟨hU, hyx⟩
-    · exact Filter.mem_of_superset (V.isOpen.mem_nhds hx)
-        fun z hz => ⟨z, hz, Or.inl ⟨rfl, hVU hz⟩⟩
-    · exact Filter.mem_of_superset (isOpen_Iio.mem_nhds hyx)
-        fun z hz => ⟨x, hx, Or.inr ⟨hU, hz⟩⟩
-
-/-- **Absolute minimality cannot be dropped** from `AbsolutelyMinimal.chronalNeighbours_iff`, nor
-from `AbsolutelyMinimal.chronalPastNeighbours_iff`: on `ℝ` (Hausdorff, second countable), a causal,
-causally open causality with push-up and non-empty chronological cones, without chronal (past)
-neighbours, hence not absolutely minimal. -/
-theorem globalLine_separates :
-    globalLine.NonemptyChronalCones ∧ globalLine.PushUp ∧ globalLine.CausallyOpen ∧
-      globalLine.IsCausal ∧ ¬ globalLine.ChronalPastNeighbours ∧
-      ¬ globalLine.ChronalNeighbours ∧ ¬ globalLine.AbsolutelyMinimal :=
-  ⟨globalLine_nonemptyChronalCones, globalLine_pushUp, globalLine_causallyOpen,
-    globalLine_isCausal, globalLine_not_chronalPastNeighbours, globalLine_not_chronalNeighbours,
-    globalLine_not_absolutelyMinimal⟩
-
-/-- The bare form: on a `T1` space, non-empty chronological cones do not give chronal neighbours. -/
-theorem not_chronalNeighbours_of_t1_bare :
-    ¬ ∀ (X : Type) [TopologicalSpace X] [T1Space X] (D : Causality X),
-      D.NonemptyChronalCones → D.ChronalNeighbours := fun h =>
-  globalLine_not_chronalNeighbours (h ℝ globalLine globalLine_nonemptyChronalCones)
-
 /-! ### `T1` cannot be dropped: the Sierpiński space -/
 
 /-- The precausality of `sierpinskiCausality`. -/
@@ -551,6 +433,7 @@ def sierpinskiCausality : Causality Prop where
   le_of_lt h := Or.inr h
   isOpen_lt_right _ _ := isOpen_const
   isOpen_lt_left _ _ := isOpen_const
+  glues := sierpinskiPrecausality_glues
 
 theorem sierpinskiCausality_toPrecausality : sierpinskiCausality.toPrecausality = sierpinskiPrecausality := rfl
 

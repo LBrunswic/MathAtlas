@@ -4,17 +4,23 @@ import Causal.TimelikeHomotopy
 import Causal.Ladder.Rules
 
 /-!
-# The density causality's full form: globally hyperbolic and tarentin, not causally arc-connected
+# The density precausality's full form: globally hyperbolic and tarentin, not causally arc-connected
+
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `DensWitness.densCausality_lt_of_timelike`,
+`DensWitness.densCausality_pushUp`, `densCausality_separates`, in `Causal.NoGluing.DensSeparates`.
+Where the text below calls one of them a causality, read a precausality with an open chronology.
 
 No label of `ETT.tex` is certified here. The file is the programme target
 `T-abs-dens-separates` (layer 1, `programme/roadmap.toml`).
 
 * **`Causal.densCausality_separates`** decides each of the ladder's 20 causality-sort nodes on
-  the density causality.
-* `Causal.DensWitness.densCausality` lives in `Causal.CBG.SubExtensionAbstract`. It sets
+  the density precausality.
+* `Causal.DensWitness.densCausality` lives in `Causal.NoGluing.Dens`. It sets
   `x ≤_U y` iff `x ≤ y`, `x, y ∈ U` and `U` fills at least half of `]x, y]`.
 * It is the conjoined Lean witness of `[globally_hyperbolic, tarentin] ⇏ causally_arc_connected`,
-  in the no-gluing reading. When this module was written, the ladder's comment named that
+  among precausalities. When this module was written, the ladder's comment named that
   separation and left it unrecorded:
 
 > The separation [globally_hyperbolic, tarentin] ⇏ causally_arc_connected, which no counterexample
@@ -58,10 +64,9 @@ No label of `ETT.tex` is certified here. The file is the programme target
 
 ## SCOPE (disclosed)
 
-* **No-gluing reading only** (kb/0014, OQ-18, DEC-167). The density causality is not absolutely
-  minimal: `0 ≤ 1` in `]-1/4, 1/4[ ∪ ]1/2, 5/4[`. So it is not one of ETT's spacetimes when
-  `defi:causalite` is read with gluing, and in that reading it refutes nothing. The reading is the
-  last two conjuncts.
+* **Precausalities only** (kb/0014, DEC-167). The density precausality is not absolutely
+  minimal: `0 ≤ 1` in `]-1/4, 1/4[ ∪ ]1/2, 5/4[`. So it is no causality, and it
+  refutes nothing about spacetimes.
 * **Layer 1.** The direct imports are `Causal.Ers464WithoutArc`, `Causal.GluingModels.NonMinimal`,
   `Causal.TimelikeHomotopy` and `Causal.Ladder.Rules`.
   * `tools/ladder.py`'s `model_path` is `None` for each, checked one at a time in memory
@@ -92,29 +97,6 @@ namespace Causal
 open Set TopologicalSpace
 
 namespace DensWitness
-
-/-- The density causality contains the timelike line's chronology. -/
-theorem densCausality_lt_of_timelike {U : Opens ℝ} {x y : ℝ} (h : timelikeLine.lt U x y) :
-    densCausality.lt U x y := by
-  obtain ⟨hxy, hsub⟩ := h
-  refine ⟨hxy, hsub (left_mem_Icc.2 hxy.le), hsub (right_mem_Icc.2 hxy.le), ?_⟩
-  rw [dens_of_subset hxy.le (Ioc_subset_Icc_self.trans hsub)]
-  linarith
-
-/-- **The density causality has push-up**: `≤_U` followed or preceded by `≪_U` is `≪_U`, because
-the measure of `U ∩ ]x, z]` adds over `y`. -/
-theorem densCausality_pushUp : densCausality.PushUp := by
-  rw [Causality.pushUp_iff]
-  intro U x y z
-  constructor
-  · rintro ⟨hxy, hx, -, h1⟩ ⟨hyz, -, hz, h2⟩
-    refine ⟨hxy.trans_le hyz, hx, hz, ?_⟩
-    rw [dens_add _ hxy.le hyz]
-    linarith
-  · rintro ⟨hxy, hx, -, h1⟩ ⟨hyz, -, hz, h2⟩
-    refine ⟨hxy.trans_lt hyz, hx, hz, ?_⟩
-    rw [dens_add _ hxy hyz.le]
-    linarith
 
 /-- A causality of `ℝ` containing the timelike line's chronology has chronal neighbours, as the
 timelike line does. -/
@@ -169,59 +151,5 @@ theorem futureOneConnectedOn_of_timelike {D : Causality ℝ}
     (hΓ.chronalCurveOn t ht), hΓ.fix_zero, hΓ.fix_one, hΓ.eqOn_zero, hΓ.eqOn_one⟩
 
 end DensWitness
-
-open DensWitness in
-/-- **The density causality's full form**: every causality-sort node of the ladder decided on
-`densCausality`. Positive conjuncts, in this order:
-* globally hyperbolic, tarentin (the entry's `from`);
-* causal, causally compact, strongly causal, with a time function, curves extend (their ladder
-  closure on `ℝ`);
-* strongly causal with open neighbourhoods, push-up (also locally), causally open (also in the
-  future, and both locally), causally plain, chronal neighbours (and one at every point), future
-  one-connected (also on every open set).
-
-Negative conjuncts: not causally arc-connected, not absolutely minimal, not absolutely minimal on
-every open set. The ladder steps (`causal_ladder`):
-* globally_hyperbolic ⇒ is_causal, causally_compact;
-* globally_hyperbolic ∧ tarentin ⇒ strongly_causal (T2), time_function (T2, second countable);
-* time_function ⇒ curves_extend;
-* push_up ∧ chronal_neighbours ⇒ causally_open, causally_plain;
-* strongly_causal ∧ causally_open ⇒ strongly_causal_open;
-* push_up ⇒ locally_push_up;
-* causally_open ⇒ causally_open_future, locally_causally_open;
-* causally_open_future ⇒ locally_causally_open_future;
-* chronal_neighbours ⇒ has_chronal_neighbour. -/
-theorem densCausality_separates :
-    densCausality.GloballyHyperbolic ∧ densCausality.Tarentin ∧
-      densCausality.IsCausal ∧ densCausality.CausallyCompact ∧ densCausality.StronglyCausal ∧
-      densCausality.HasTimeFunction ∧ densCausality.CurvesExtend ∧
-      densCausality.StronglyCausalOpen ∧ densCausality.PushUp ∧ densCausality.LocallyPushUp ∧
-      densCausality.CausallyOpen ∧ densCausality.CausallyOpenFuture ∧
-      densCausality.LocallyCausallyOpenFuture ∧ densCausality.LocallyCausallyOpen ∧
-      densCausality.CausallyPlain ∧ densCausality.ChronalNeighbours ∧
-      densCausality.HasChronalNeighbourEverywhere ∧ densCausality.FutureOneConnected ∧
-      (∀ W : Opens ℝ, densCausality.FutureOneConnectedOn W) ∧
-      ¬ densCausality.CausallyArcConnected ∧ ¬ densCausality.AbsolutelyMinimal ∧
-      ¬ ∀ W : Opens ℝ, densCausality.AbsolutelyMinimalOn W := by
-  have hGH : densCausality.GloballyHyperbolic := densCausality_globallyHyperbolic
-  have hT : densCausality.Tarentin := Causality.tarentinOn_top.1
-    (ErsNoArcWitness.data (D := densCausality) (fun h => (densCausality_le.1 h).1)
-      densCausality_le_of_timelike).2.1
-  have hPU : densCausality.PushUp := densCausality_pushUp
-  have hCN : densCausality.ChronalNeighbours :=
-    chronalNeighbours_of_timelike densCausality_lt_of_timelike
-  have hFOC : ∀ W : Opens ℝ, densCausality.FutureOneConnectedOn W :=
-    futureOneConnectedOn_of_timelike (fun h => (densCausality_lt.1 h).1)
-      densCausality_lt_of_timelike
-  have hNAC : ¬ densCausality.CausallyArcConnected :=
-    densCausality_ers_theorem_4_64_of_isCauchySurfaceOn_secondCountable_noArc.1
-  have hNAM : ¬ densCausality.AbsolutelyMinimal := GluingModels.densCausality_not_minimal
-  have hCO : densCausality.CausallyOpen := by causal_ladder
-  have hCOF : densCausality.CausallyOpenFuture := by causal_ladder
-  have hSC : densCausality.StronglyCausal := by causal_ladder
-  exact ⟨hGH, hT, by causal_ladder, by causal_ladder, hSC, by causal_ladder, by causal_ladder,
-    by causal_ladder, hPU, by causal_ladder, hCO, hCOF, by causal_ladder, by causal_ladder,
-    by causal_ladder, hCN, by causal_ladder, hFOC ⊤, hFOC, hNAC, hNAM,
-    GluingModels.not_forall_of_not_absolutelyMinimal hNAM⟩
 
 end Causal

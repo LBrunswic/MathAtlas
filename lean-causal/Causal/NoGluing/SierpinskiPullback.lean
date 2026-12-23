@@ -5,10 +5,10 @@ import Causal.NoGluing.Basic
 # The pullback along a map which is not open, as a precausality that does not glue
 
 Programme target `T-abs-gluing-witnesses` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
-§ 4, step 3). Not marked: `ex:open_subset` — `ETT.tex:259`. ETT-layer imports only, no model, no
+§ 4). Not marked: `ex:open_subset` — `ETT.tex:259`. ETT-layer imports only, no model, no
 metric notion. It restates `Causal.sierpinski_pullback_not_absolutelyMinimal`
 (`Causal.GluingGeneric.Pullback`) for the precausality `Precausality.pullback`, under the same
-name with `NoGluing` after `Causal`: `Causality.pullback` along a map which is not open does not
+name: `Causality.pullback` along a map which is not open does not
 glue in general, so it is no causality once gluing is part of the definition.
 
 > More generally, if $\phi:N\rightarrow M$ is a local homeomorphism onto a topological spacetime
@@ -17,10 +17,10 @@ glue in general, so it is no causality once gluing is part of the definition.
 
 * `Precausality.OpenChronology.pullback`: the pullback along a continuous map keeps an open
   chronology.
-* `NoGluing.sierpinski_pullback_not_absolutelyMinimal`: along the continuous bijection `Bool → Prop`
+* `sierpinski_pullback_not_absolutelyMinimal`: along the continuous bijection `Bool → Prop`
   from the discrete space onto Sierpiński space, which is not open, the pullback of
   `sierpinskiCausality`, which glues, has an open chronology and is not absolutely minimal.
-* `NoGluing.sierpinski_pullback_not_glues`: so it does not glue.
+* `sierpinski_pullback_not_glues`: so it does not glue.
 
 ## Hypothesis checklist
 
@@ -52,8 +52,6 @@ theorem Precausality.OpenChronology.pullback {M : Type u} {N : Type v} [Topologi
     ⟨W, hW, hi, ha, hb, U, hU, hQ.le_of_lt hr⟩) h)
   isOpen_lt_right _ x := PullLink.isOpen_transGen_right hφ hQ.isOpen_lt_right x
   isOpen_lt_left _ x := PullLink.isOpen_transGen_left hφ hQ.isOpen_lt_left x
-
-namespace NoGluing
 
 /-- **Pullback along a continuous map which is not open**: `sierpinskiCausality`
 (`Causal.ChronalNeighbourBridge`) glues; its pullback along the continuous `sierpinskiMap`, which
@@ -97,7 +95,5 @@ theorem sierpinski_pullback_not_absolutelyMinimal :
 theorem sierpinski_pullback_not_glues :
     ¬ (sierpinskiCausality.toPrecausality.pullback sierpinskiMap).Glues :=
   Precausality.not_glues_of_not_absolutelyMinimal sierpinski_pullback_not_absolutelyMinimal.2.2.2
-
-end NoGluing
 
 end Causal

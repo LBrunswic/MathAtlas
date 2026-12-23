@@ -4,13 +4,20 @@ import Causal.Chains
 /-!
 # Gluing in its hereditary form, generic constructions (5): the causality of a linear order
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `linearCausality_absolutelyMinimalOn_all`,
+`linearCausality_absolutelyMinimalOn_all_of_dense`, `linearCausality_int_not_absolutelyMinimal`, in
+`Causal.NoGluing.ChainsLinearGluing`. Where the text below calls one of them a causality, read a
+precausality with an open chronology.
+
 No label of `ETT.tex` is marked by this file (target `T-abs-gluing-generic`, DEC-167 step 1a).
 Cited, unmarked: `def:causal_chain` — `ETT.tex:329`.
 
 > A causal chain is an embedding $c:(X,\leq) \rightarrow M$ where $(X,\leq)$ is linearly ordered and
 > endowed with the order topology, and where $c$ is a causal morphism. (`ETT.tex:331`)
 
-`linearCausality X` (`Causal.Chains`, `def:causal_chain` (1), reading (a)) is the causality of a
+`linearCausality X` (`Causal.NoGluing.ChainsLinear`, `def:causal_chain` (1), reading (a)) is the precausality of a
 linearly ordered space: `x ≤_W y` iff `x ≤ y` and `[x, y] ⊆ W`; no chronology. On `ℝ` it is the
 lightlike line (`linearCausality_real`).
 
@@ -25,7 +32,7 @@ lightlike line (`linearCausality_real`).
 * **The hypothesis cannot be dropped**: `linearCausality ℤ` is not absolutely minimal
   (`linearCausality_int_not_absolutelyMinimal`; M-only form, so neither form), by the jump lemma.
   The library already has the same for `ℚ` (`Causal.rat_not_absolutelyMinimal`,
-  `Causal.ChainsCurves`).
+  `Causal.NoGluing.ChainsRational`).
 
 ## Hypothesis checklist
 
@@ -36,7 +43,7 @@ lightlike line (`linearCausality_real`).
 
 ## SCOPE (disclosed)
 
-* The other `Causal.Chains` constructions (`bowtie`, `fan`, `totalLine`, `Causality.ofRelation`
+* The other `Causal.Chains` constructions (`bowtie`, `fan`, `totalLine`, `Precausality.ofRelation`
   sites, and `diagonalCausality`) are treated in `Causal.GluingGeneric.OfRelation`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -79,76 +86,5 @@ theorem reflTransGen_union {X : Type v} [LinearOrder X] {r : X → X → Prop} {
 end GluingGeneric
 
 variable {X : Type v} [LinearOrder X] [TopologicalSpace X]
-
-/-- **The causality of a linear order, hereditary form**: in the order topology, with preconnected
-closed intervals, `linearCausality X` is absolutely minimal on every open set. -/
-theorem linearCausality_absolutelyMinimalOn_all [OrderTopology X]
-    (hIcc : ∀ a b : X, IsPreconnected (Icc a b)) (W : Opens X) :
-    (linearCausality X).AbsolutelyMinimalOn W := by
-  intro S hS V hV x y
-  refine ⟨fun hxy => ?_, fun hxy => False.elim hxy⟩
-  obtain ⟨hxy, hsub⟩ := hxy
-  have hP : ∀ u ∈ uIcc x y, ∀ v ∈ uIcc x y, u ≤ v →
-      ReflTransGen (fun a b => ∃ O ∈ S, (linearCausality X).le (V ⊓ O) a b) u v := by
-    refine (hIcc x y).induction₂' (fun a b => ∀ u ∈ uIcc a b, ∀ v ∈ uIcc a b, u ≤ v →
-      ReflTransGen (fun a b => ∃ O ∈ S, (linearCausality X).le (V ⊓ O) a b) u v) ?_ ?_
-      (left_mem_Icc.2 hxy) (right_mem_Icc.2 hxy)
-    · intro a ha
-      obtain ⟨O, hO, haO⟩ := hS a (hV (hsub ha))
-      have hN : ((V ⊓ O : Opens X) : Set X) ∈ 𝓝 a := (V ⊓ O).isOpen.mem_nhds ⟨hsub ha, haO⟩
-      obtain ⟨b, c, habc, hbc, hbcN⟩ := exists_Icc_mem_subset_of_mem_nhds hN
-      have hloc : ∀ b' ∈ Icc b c, ∀ u ∈ uIcc a b', ∀ v ∈ uIcc a b', u ≤ v →
-          ReflTransGen (fun a b => ∃ O ∈ S, (linearCausality X).le (V ⊓ O) a b) u v := by
-        intro b' hb' u hu v hv huv
-        have hsubbc : uIcc a b' ⊆ Icc b c := uIcc_subset_Icc habc hb'
-        exact ReflTransGen.single
-          ⟨O, hO, huv, (Icc_subset_Icc (hsubbc hu).1 (hsubbc hv).2).trans hbcN⟩
-      filter_upwards [mem_nhdsWithin_of_mem_nhds hbc] with b' hb'
-      exact ⟨hloc b' hb', by rw [uIcc_comm]; exact hloc b' hb'⟩
-    · intro a b c _ _ _ hab hbc u hu v hv huv
-      exact GluingGeneric.reflTransGen_union ordConnected_uIcc ordConnected_uIcc right_mem_uIcc
-        left_mem_uIcc hab hbc u (uIcc_subset_uIcc_union_uIcc hu) v
-        (uIcc_subset_uIcc_union_uIcc hv) huv
-  rcases reflTransGen_iff_eq_or_transGen.1 (hP x left_mem_uIcc y right_mem_uIcc hxy) with h | h
-  · rw [h]
-    have hx : x ∈ V := hsub (left_mem_Icc.2 hxy)
-    obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    refine TransGen.single ⟨O, hO, le_rfl, fun z hz => ?_⟩
-    rw [Icc_self, mem_singleton_iff] at hz
-    subst hz
-    exact ⟨hx, hxO⟩
-  · exact h
-
-theorem linearCausality_absolutelyMinimalOn_all_of_dense {X : Type v}
-    [ConditionallyCompleteLinearOrder X] [DenselyOrdered X] [TopologicalSpace X] [OrderTopology X]
-    (W : Opens X) : (linearCausality X).AbsolutelyMinimalOn W :=
-  linearCausality_absolutelyMinimalOn_all (fun _ _ => isPreconnected_Icc) W
-
-/-- **Without connected intervals the causality of a linear order does not glue**: on `ℤ`
-(discrete), `0 ≤ 1` with `[0, 1] = {0, 1}`, and no chain of steps inside `{0}` or `{1}` joins
-them. -/
-theorem linearCausality_int_not_absolutelyMinimal : ¬ (linearCausality ℤ).AbsolutelyMinimal := by
-  intro h
-  rw [Precausality.absolutelyMinimal_iff] at h
-  let A : Opens ℤ := ⟨{0}, isOpen_discrete _⟩
-  let B : Opens ℤ := ⟨{1}, isOpen_discrete _⟩
-  have hcl : ∀ z ∈ (⊤ : Opens ℤ), z ∉ closure (A : Set ℤ) ∨ z ∉ closure (B : Set ℤ) := by
-    intro z _
-    have hA : closure (A : Set ℤ) = {0} := closure_discrete _
-    have hB : closure (B : Set ℤ) = {1} := closure_discrete _
-    rw [hA, hB]
-    by_cases hz : z = 0
-    · right; rw [hz]; simp
-    · left; simpa using hz
-  have hle : (linearCausality ℤ).le (A ⊔ B) 0 1 := by
-    refine ⟨zero_le_one, fun z hz => ?_⟩
-    have : z = 0 ∨ z = 1 := by
-      obtain ⟨h0, h1⟩ := hz
-      omega
-    rcases this with rfl | rfl
-    · exact Opens.mem_sup.2 (Or.inl rfl)
-    · exact Opens.mem_sup.2 (Or.inr rfl)
-  have h1 : (1 : ℤ) ∈ A := (h.mem_of_le_sup le_top le_top hcl (show (0 : ℤ) ∈ A from rfl)).1 hle
-  exact absurd (show (1 : ℤ) = 0 from h1) (by norm_num)
 
 end Causal

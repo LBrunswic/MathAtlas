@@ -21,7 +21,7 @@ only, no model, no metric notion.
   non-decreasing in both coordinates, runs from `x` to `y` (`puncturedPlaneCurve_le_iff`), and
   `x ≪_U y` iff one strictly increasing in both does (`puncturedPlaneCurve_lt_iff`). It glues
   (`puncturedPlaneCurve_glues`). In `M` its relations are those of the precausality
-  `NoGluing.puncturedPlane`, the product order with the null rays through the puncture blocked
+  `puncturedPlane`, the product order with the null rays through the puncture blocked
   (`puncturedPlaneCurve_le_top_iff`, `puncturedPlaneCurve_lt_top_iff`).
 * **`puncturedPlaneCurve_hypothesis_a_needed`** — it is causal, hypothesis (b) of
   `prop:K_plongement_ordre` holds at every point for both signs, `J^-((1,0))` is not closed, and
@@ -38,7 +38,7 @@ only, no model, no metric notion.
 ## SCOPE (disclosed)
 
 * Every conjunct about `J^±` and `K^±` reads the relations of `M` only. They are transferred from
-  `NoGluing.hypothesis_a_needed`, whose precausality has the same relations in `M`.
+  `hypothesis_a_needed`, whose precausality has the same relations in `M`.
 * The statement is about half (a) of the remark. Half (b), on the spacelike line, is
   `hypothesis_b_needed` (`Causal.LinesReachable`).
 * Push-up is not stated for `puncturedPlaneCurve`.
@@ -304,7 +304,7 @@ end PuncturedPlaneCurve
 /-! ### The causality -/
 
 /-- **The punctured null plane with the causality of its monotone curves.** It glues
-(`puncturedPlaneCurve_glues`), unlike `NoGluing.puncturedPlane`, which has the same relations in `M`
+(`puncturedPlaneCurve_glues`), unlike `puncturedPlane`, which has the same relations in `M`
 (`puncturedPlaneCurve_le_top_iff`, `puncturedPlaneCurve_lt_top_iff`). -/
 def puncturedPlaneCurve : Causality PuncturedPlane where
   toPrecausality := puncturedPlaneCurvePre
@@ -313,6 +313,7 @@ def puncturedPlaneCurve : Causality PuncturedPlane where
     exact ⟨c, hc.imp fun _ _ _ h => ⟨h.1, h.2.1, h.2.2.1.le, h.2.2.2.le⟩, h⟩
   isOpen_lt_right := PuncturedPlaneCurve.isOpen_lt_right
   isOpen_lt_left := PuncturedPlaneCurve.isOpen_lt_left
+  glues := puncturedPlaneCurvePre_glues
 
 theorem puncturedPlaneCurve_toPrecausality :
     puncturedPlaneCurve.toPrecausality = puncturedPlaneCurvePre := rfl
@@ -467,24 +468,24 @@ theorem puncturedPlaneCurve_le_top_iff : puncturedPlaneCurve.le ⊤ p q ↔ R p 
 
 /-! ### `rem:K_plongement_hypotheses`: (a) cannot be dispensed with -/
 
-private theorem jplus_top_eq : puncturedPlaneCurve.Jplus ⊤ = NoGluing.puncturedPlane.Jplus ⊤ := by
+private theorem jplus_top_eq : puncturedPlaneCurve.Jplus ⊤ = puncturedPlane.Jplus ⊤ := by
   ext A y
   exact exists_congr fun x => and_congr_right fun _ =>
-    puncturedPlaneCurve_le_top_iff.trans NoGluing.PuncturedPlane.le_top_iff.symm
+    puncturedPlaneCurve_le_top_iff.trans PuncturedPlane.le_top_iff.symm
 
 private theorem jminus_top_eq :
-    puncturedPlaneCurve.Jminus ⊤ = NoGluing.puncturedPlane.Jminus ⊤ := by
+    puncturedPlaneCurve.Jminus ⊤ = puncturedPlane.Jminus ⊤ := by
   ext A y
   exact exists_congr fun x => and_congr_right fun _ =>
-    puncturedPlaneCurve_le_top_iff.trans NoGluing.PuncturedPlane.le_top_iff.symm
+    puncturedPlaneCurve_le_top_iff.trans PuncturedPlane.le_top_iff.symm
 
-private theorem kplus_top_eq : puncturedPlaneCurve.Kplus ⊤ = NoGluing.puncturedPlane.Kplus ⊤ := by
+private theorem kplus_top_eq : puncturedPlaneCurve.Kplus ⊤ = puncturedPlane.Kplus ⊤ := by
   ext1 A
   rw [Causality.Kplus_eq_toPrecausality]
   simp only [Precausality.Kplus, jplus_top_eq]
 
 private theorem kminus_top_eq :
-    puncturedPlaneCurve.Kminus ⊤ = NoGluing.puncturedPlane.Kminus ⊤ := by
+    puncturedPlaneCurve.Kminus ⊤ = puncturedPlane.Kminus ⊤ := by
   ext1 A
   rw [Causality.Kminus_eq_toPrecausality]
   simp only [Precausality.Kminus, jminus_top_eq]
@@ -503,10 +504,10 @@ theorem puncturedPlaneCurve_hypothesis_a_needed :
       puncturedPlaneCurve.Kminus ⊤ {xm} ⊆ puncturedPlaneCurve.Kminus ⊤ {xp} ∧
       puncturedPlaneCurve.Kplus ⊤ {xp} ⊆ puncturedPlaneCurve.Kplus ⊤ {xm} ∧
       ¬ puncturedPlaneCurve.le ⊤ xm xp := by
-  have hle : ∀ x y, puncturedPlaneCurve.le ⊤ x y ↔ NoGluing.puncturedPlane.le ⊤ x y := fun _ _ =>
-    puncturedPlaneCurve_le_top_iff.trans NoGluing.PuncturedPlane.le_top_iff.symm
+  have hle : ∀ x y, puncturedPlaneCurve.le ⊤ x y ↔ puncturedPlane.le ⊤ x y := fun _ _ =>
+    puncturedPlaneCurve_le_top_iff.trans PuncturedPlane.le_top_iff.symm
   rw [jplus_top_eq, jminus_top_eq, kplus_top_eq, kminus_top_eq, hle]
-  obtain ⟨-, hcaus, h⟩ := NoGluing.hypothesis_a_needed
+  obtain ⟨-, hcaus, h⟩ := hypothesis_a_needed
   exact ⟨puncturedPlaneCurve_glues, fun x y hxy hyx => hcaus ((hle x y).1 hxy) ((hle y x).1 hyx), h⟩
 
 end Causal

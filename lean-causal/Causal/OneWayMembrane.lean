@@ -206,6 +206,7 @@ def oneWayMembrane : Causality (ℝ × ℝ) where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues := oneWayMembranePre_glues
 
 theorem oneWayMembrane_toPrecausality : oneWayMembrane.toPrecausality = oneWayMembranePre := rfl
 

@@ -5,6 +5,13 @@ import Causal.NotchedPlane
 /-!
 # Conjoined witnesses for the separations of `has_chronal_neighbour`: the notched plane, its time reversal and the global line
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `globalLine_hasChronalNeighbourEverywhere`,
+`globalLine_separates_hasChronalNeighbour`,
+`not_absolutelyMinimal_of_hasChronalNeighbourEverywhere_bare`, in `Causal.NoGluing.GlobalLine`.
+Where the text below calls one of them a causality, read a precausality with an open chronology.
+
 No label of `ETT.tex` is certified here. The file is the programme target
 `T-abs-chronal-neighbour-conjoined` (layer 1, `programme/roadmap.toml`). It implements the keeper's
 proposals of T-lad-has-chronal-neighbour (5117a6d). When this module was written (the ladder at
@@ -46,12 +53,12 @@ entry at one declaration (done at `552aa09f`).
 * `Causal.globalLine_separates_hasChronalNeighbour`: the seven conjuncts of
   `Causal.globalLine_separates`, plus the node and `globalLine.Tarentin`
   (`Causal.globalLine_tarentin`). So it also carries every conjunct of
-  `Causal.globalLine_separates_tarentin`. **No-gluing reading only**: its last conjunct is
-  `¬ globalLine.AbsolutelyMinimal`. Under DEC-167 every ETT causality is absolutely minimal, so
-  `globalLine` is no causality in that reading, and T-lad-gluing-reading may remove the entry.
+  `Causal.globalLine_separates_tarentin`. **Precausalities only**: its last conjunct is
+  `¬ globalLine.AbsolutelyMinimal`, so `globalLine` is no causality (DEC-167), and it separates
+  nothing on the ladder.
 * Bare forms: `Causal.not_tarentin_of_hasChronalNeighbourEverywhere_bare` (either reading: the
   hypothesis class asks absolute minimality on every open set) and
-  `Causal.not_absolutelyMinimal_of_hasChronalNeighbourEverywhere_bare` (no-gluing reading only).
+  `Causal.not_absolutelyMinimal_of_hasChronalNeighbourEverywhere_bare` (precausalities only).
 
 ## Hypothesis checklist
 
@@ -216,28 +223,6 @@ theorem notchedCausality_dual_separates_hasChronalNeighbour :
       (Causality.dual_chronalPastNeighbours.1 h),
     hNCOF, hNLCOF, hNCO, hNLCO, hNCN, hNT⟩
 
-/-! ## The globally chronological line -/
-
-/-- **The global line has a chronal neighbour at every point**: its chronological cones are
-non-empty (`globalLine_nonemptyChronalCones`). -/
-theorem globalLine_hasChronalNeighbourEverywhere : globalLine.HasChronalNeighbourEverywhere :=
-  globalLine_nonemptyChronalCones.hasChronalNeighbourEverywhere
-
-/-- **The global line, conjoined with `has_chronal_neighbour` for the ladder**: a chronal neighbour
-at every point, tarentin (`globalLine_tarentin`), and every conjunct of `globalLine_separates`:
-non-empty chronological cones, push-up, causally open, causal; no chronal past neighbours, no
-chronal neighbours, **not absolutely minimal**. So it also carries every conjunct of
-`globalLine_separates_tarentin`. A witness in the reading of `defi:causalite` without gluing only:
-under DEC-167 every causality is absolutely minimal, and `globalLine` is none. -/
-theorem globalLine_separates_hasChronalNeighbour :
-    globalLine.HasChronalNeighbourEverywhere ∧ globalLine.Tarentin ∧
-      globalLine.NonemptyChronalCones ∧ globalLine.PushUp ∧ globalLine.CausallyOpen ∧
-      globalLine.IsCausal ∧ ¬ globalLine.ChronalPastNeighbours ∧
-      ¬ globalLine.ChronalNeighbours ∧ ¬ globalLine.AbsolutelyMinimal :=
-  let ⟨hNCC, hPU, hCO, hIC, hNCPN, hNCN, hNAM⟩ := globalLine_separates
-  ⟨globalLine_hasChronalNeighbourEverywhere, globalLine_tarentin, hNCC, hPU, hCO, hIC, hNCPN, hNCN,
-    hNAM⟩
-
 /-! ## Bare forms -/
 
 /-- **A chronal neighbour at every point does not give tarentin**, among Hausdorff, second
@@ -255,17 +240,5 @@ theorem not_tarentin_of_hasChronalNeighbourEverywhere_bare :
       notchedCausality_hasChronalNeighbourEverywhere notchedCausality_causallyPlain
       notchedCausality_pushUp notchedCausality_globallyHyperbolic
       notchedCausality_causallyOpenFuture)
-
-/-- **A chronal neighbour at every point does not give absolute minimality**, among Hausdorff,
-second countable spacetimes that are tarentin, push-up, causally open and causal: the global
-line. In the reading of `defi:causalite` without gluing only (under DEC-167 every causality is
-absolutely minimal, and the global line is none). -/
-theorem not_absolutelyMinimal_of_hasChronalNeighbourEverywhere_bare :
-    ¬ ∀ (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]
-      (C : Causality M), C.HasChronalNeighbourEverywhere → C.Tarentin → C.PushUp →
-        C.CausallyOpen → C.IsCausal → C.AbsolutelyMinimal :=
-  fun h => globalLine_not_absolutelyMinimal
-    (h ℝ globalLine globalLine_hasChronalNeighbourEverywhere globalLine_tarentin globalLine_pushUp
-      globalLine_causallyOpen globalLine_isCausal)
 
 end Causal

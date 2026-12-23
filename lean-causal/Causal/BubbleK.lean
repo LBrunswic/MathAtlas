@@ -188,6 +188,7 @@ theorem halfChronoLine_bubble_inter_Kminus :
 section Bubble
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {A : Set E}
+  {hAs : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c ≤ 1 → c • z ∈ A}
 
 /-- The bubble `{(t, x) : t < 0, -t < ‖x‖, x ∈ A}`: the points of the open lower half-space
 outside the past light cone of the origin, over the spokes. -/
@@ -199,13 +200,13 @@ noncomputable def spokesApprox (n : ℕ) : ℝ × E := (-(1 / ((n : ℝ) + 1)), 
 
 /-- Every point of `spokesCausality A` is strongly tarentin in the future: `≪` is that of
 Minkowski space. -/
-theorem spokes_mem_Zplus (x : ℝ × E) : x ∈ (spokesCausality A).Zplus :=
+theorem spokes_mem_Zplus (x : ℝ × E) : x ∈ (spokesCausality A hAs).Zplus :=
   staticCausality.mem_Zplus x
 
 /-- **Below the slice `t = 0` a spoke cannot be used**: if `y.1 < 0`, then `x ≤ y` means `x = y`
 or `x ≪ y`. -/
 theorem spokes_eq_or_lt_of_le {x y : ℝ × E} (hy : y.1 < 0)
-    (h : (spokesCausality A).le ⊤ x y) : x = y ∨ (spokesCausality A).lt ⊤ x y := by
+    (h : (spokesCausality A hAs).le ⊤ x y) : x = y ∨ (spokesCausality A hAs).lt ⊤ x y := by
   rw [spokesCausality.le_top_iff] at h
   rcases h with (⟨rfl, -⟩ | h) | ⟨a, b, -, hab, hby⟩
   · exact Or.inl rfl
@@ -216,22 +217,22 @@ theorem spokes_eq_or_lt_of_le {x y : ℝ × E} (hy : y.1 < 0)
 
 /-- `I^-(o) = {(t, x) : ‖x‖ < -t}`. -/
 theorem spokes_mem_Iminus_origin {y : ℝ × E} :
-    y ∈ (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} ↔ ‖y.2‖ < -y.1 := by
+    y ∈ (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} ↔ ‖y.2‖ < -y.1 := by
   rw [Precausality.mem_Iminus_singleton, spokesCausality.lt_top_iff]
   simp
 
 /-- **The bubble lies in `J^-(o)`**: `(t, x) ≪ (0, x)`, then the spoke from `(0, x)` to `o`. -/
 theorem spokesBubble_subset_Jminus :
-    spokesBubble A ⊆ (spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))} := by
+    spokesBubble A ⊆ (spokesCausality A hAs).Jminus ⊤ {((0 : ℝ), (0 : E))} := by
   rintro ⟨t, x⟩ ⟨ht, -, hx⟩
   rw [Precausality.mem_Jminus_singleton]
-  refine (spokesCausality A).le_trans ((spokesCausality A).le_of_lt ?_) (spokes_le_origin hx)
+  refine (spokesCausality A hAs).le_trans ((spokesCausality A hAs).le_of_lt ?_) (spokes_le_origin hx)
   rw [spokesCausality.lt_top_iff]
   simpa using ht
 
 /-- **The bubble is disjoint from `I^-(o)`.** -/
 theorem spokesBubble_inter_Iminus :
-    spokesBubble A ∩ (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} = ∅ := by
+    spokesBubble A ∩ (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} = ∅ := by
   refine eq_empty_of_forall_notMem ?_
   rintro y ⟨⟨-, hy, -⟩, hI⟩
   rw [spokes_mem_Iminus_origin] at hI
@@ -259,15 +260,15 @@ theorem tendsto_spokesApprox : Tendsto (spokesApprox E) atTop (𝓝 ((0 : ℝ), 
   exact h.prodMk_nhds tendsto_const_nhds
 
 theorem spokesApprox_lt_origin (n : ℕ) :
-    (spokesCausality A).lt ⊤ (spokesApprox E n) ((0 : ℝ), (0 : E)) := by
+    (spokesCausality A hAs).lt ⊤ (spokesApprox E n) ((0 : ℝ), (0 : E)) := by
   rw [spokesCausality.lt_top_iff]
   simp only [spokesApprox, sub_self, norm_zero, zero_sub, neg_neg]
   positivity
 
 /-- `J^-(u n) = {u n} ∪ I^-(u n) ⊆ I^-(o)`. -/
 theorem spokes_Jminus_approx_subset (n : ℕ) :
-    (spokesCausality A).Jminus ⊤ {spokesApprox E n} ⊆
-      (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
+    (spokesCausality A hAs).Jminus ⊤ {spokesApprox E n} ⊆
+      (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
   intro y hy
   rw [Precausality.mem_Jminus_singleton] at hy
   rw [Precausality.mem_Iminus_singleton]
@@ -277,17 +278,17 @@ theorem spokes_Jminus_approx_subset (n : ℕ) :
     linarith
   rcases spokes_eq_or_lt_of_le hn hy with rfl | h
   · exact spokesApprox_lt_origin n
-  · exact (spokesCausality A).lt_trans h (spokesApprox_lt_origin n)
+  · exact (spokesCausality A hAs).lt_trans h (spokesApprox_lt_origin n)
 
 /-- **The bubble misses every `J^-(u n)`.** -/
 theorem spokesBubble_inter_Jminus_approx (n : ℕ) :
-    spokesBubble A ∩ (spokesCausality A).Jminus ⊤ {spokesApprox E n} = ∅ := by
+    spokesBubble A ∩ (spokesCausality A hAs).Jminus ⊤ {spokesApprox E n} = ∅ := by
   exact subset_empty_iff.1 ((inter_subset_inter_right _ (spokes_Jminus_approx_subset n)).trans
     spokesBubble_inter_Iminus.subset)
 
 theorem spokes_Kminus_origin_subset_Iminus :
-    (spokesCausality A).Kminus ⊤ {((0 : ℝ), (0 : E))} ⊆
-      (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
+    (spokesCausality A hAs).Kminus ⊤ {((0 : ℝ), (0 : E))} ⊆
+      (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
   intro y hy
   obtain ⟨N, hN⟩ := Causality.mem_Kminus_singleton.1 hy _ tendsto_spokesApprox
   have hyN := interiorWithin_subset hN
@@ -296,32 +297,32 @@ theorem spokes_Kminus_origin_subset_Iminus :
 
 /-- `≪` is open in `M × M`. -/
 theorem spokes_isOpen_lt :
-    IsOpen {z : (ℝ × E) × (ℝ × E) | (spokesCausality A).lt ⊤ z.1 z.2} := by
-  have : {z : (ℝ × E) × (ℝ × E) | (spokesCausality A).lt ⊤ z.1 z.2} =
+    IsOpen {z : (ℝ × E) × (ℝ × E) | (spokesCausality A hAs).lt ⊤ z.1 z.2} := by
+  have : {z : (ℝ × E) × (ℝ × E) | (spokesCausality A hAs).lt ⊤ z.1 z.2} =
       {z | ‖z.2.2 - z.1.2‖ < z.2.1 - z.1.1} := by
     ext z
-    exact spokesCausality.lt_top_iff (A := A)
+    exact spokesCausality.lt_top_iff (hA := hAs)
   rw [this]
   exact isOpen_lt (continuous_snd.snd.sub continuous_fst.snd).norm
     (continuous_snd.fst.sub continuous_fst.fst)
 
 /-- `K^-(o) = I^-(o)`, with no causal plainness. -/
 theorem spokes_Kminus_origin_eq_Iminus :
-    (spokesCausality A).Kminus ⊤ {((0 : ℝ), (0 : E))} =
-      (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
+    (spokesCausality A hAs).Kminus ⊤ {((0 : ℝ), (0 : E))} =
+      (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
   exact Subset.antisymm spokes_Kminus_origin_subset_Iminus
     (Causality.Iminus_subset_Kminus spokes_isOpen_lt)
 
 /-- **The bubble misses `K^-(o)`.** -/
 theorem spokesBubble_inter_Kminus :
-    spokesBubble A ∩ (spokesCausality A).Kminus ⊤ {((0 : ℝ), (0 : E))} = ∅ := by
+    spokesBubble A ∩ (spokesCausality A hAs).Kminus ⊤ {((0 : ℝ), (0 : E))} = ∅ := by
   rw [spokes_Kminus_origin_eq_Iminus]
   exact spokesBubble_inter_Iminus
 
 /-- The bubble lies in `I^-(J^-(o))`: `(t, x) ≪ (0, x) ≤ o`. -/
 theorem spokesBubble_subset_Iminus_Jminus :
     spokesBubble A ⊆
-      (spokesCausality A).Iminus ⊤ ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) := by
+      (spokesCausality A hAs).Iminus ⊤ ((spokesCausality A hAs).Jminus ⊤ {((0 : ℝ), (0 : E))}) := by
   rintro ⟨t, x⟩ ⟨ht, -, hx⟩
   refine ⟨((0 : ℝ), x), Precausality.mem_Jminus_singleton.2 (spokes_le_origin hx), ?_⟩
   rw [spokesCausality.lt_top_iff]
@@ -330,20 +331,20 @@ theorem spokesBubble_subset_Iminus_Jminus :
 /-- **Causal plainness fails at `o` itself** (`defi:causalement_plat` with `U = M`, `A = {o}`):
 the bubble lies in `Int J^-(o)` and misses `cl I^-(o)`. -/
 theorem spokes_not_plain_at_origin (hA : IsOpen A) {z : E} (hz : z ∈ A) (hz0 : z ≠ 0) :
-    ¬ interior ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
-      closure ((spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))}) := by
+    ¬ interior ((spokesCausality A hAs).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
+      closure ((spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))}) := by
   intro hP
   have hB := isOpen_spokesBubble hA
   obtain ⟨y, hy⟩ := spokesBubble_nonempty hz hz0
-  have hint : y ∈ interior ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) :=
+  have hint : y ∈ interior ((spokesCausality A hAs).Jminus ⊤ {((0 : ℝ), (0 : E))}) :=
     interior_maximal spokesBubble_subset_Jminus hB hy
   obtain ⟨w, hwB, hwI⟩ := mem_closure_iff.1 (hP hint) _ hB hy
   exact notMem_empty w (spokesBubble_inter_Iminus.subset ⟨hwB, hwI⟩)
 
 /-- **The push-up of `defi:pushup` fails at `o`** too: `I^-(J^-(o)) ⊄ I^-(o)`. -/
 theorem spokes_not_pushUp_at_origin {z : E} (hz : z ∈ A) (hz0 : z ≠ 0) :
-    ¬ (spokesCausality A).Iminus ⊤ ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
-      (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
+    ¬ (spokesCausality A hAs).Iminus ⊤ ((spokesCausality A hAs).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
+      (spokesCausality A hAs).Iminus ⊤ {((0 : ℝ), (0 : E))} := by
   intro h
   obtain ⟨y, hy⟩ := spokesBubble_nonempty hz hz0
   exact notMem_empty y (spokesBubble_inter_Iminus.subset
@@ -356,25 +357,25 @@ causal; the bubble `spokesBubble A` of
 `J^-(o)` misses every `J^-(u n)` and `K^-(o)`; `K^-(o) = I^-(o)`; not causally plain. -/
 theorem spokes_bubble_witness (hAo : IsOpen A) (hAc : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c • z ∈ A)
     {z : E} (hz : z ∈ A) (hz0 : z ≠ 0) :
-    (spokesCausality A).Tarentin ∧ (spokesCausality A).AbsolutelyMinimal ∧
-      (spokesCausality A).IsCausal ∧
-      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A).Zminus ∧
-      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A).Zplus ∧
+    (spokesCausality A (Spokes.shrink_of_cone hAc)).Tarentin ∧ (spokesCausality A (Spokes.shrink_of_cone hAc)).AbsolutelyMinimal ∧
+      (spokesCausality A (Spokes.shrink_of_cone hAc)).IsCausal ∧
+      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A (Spokes.shrink_of_cone hAc)).Zminus ∧
+      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A (Spokes.shrink_of_cone hAc)).Zplus ∧
       (spokesBubble A).Nonempty ∧ IsOpen (spokesBubble A) ∧
-      spokesBubble A ⊆ (spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))} ∧
-      spokesBubble A ∩ (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
-      (∀ n, spokesBubble A ∩ (spokesCausality A).Jminus ⊤ {spokesApprox E n} = ∅) ∧
-      spokesBubble A ∩ (spokesCausality A).Kminus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
-      (spokesCausality A).Kminus ⊤ {((0 : ℝ), (0 : E))} =
-        (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} ∧
-      ¬ interior ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
-        closure ((spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))}) ∧
-      ¬ (spokesCausality A).Iminus ⊤ ((spokesCausality A).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
-        (spokesCausality A).Iminus ⊤ {((0 : ℝ), (0 : E))} ∧
-      ¬ (spokesCausality A).CausallyPlain ∧ ¬ (spokesCausality A).PushUp := by
-  have hpl := spokes_not_plain_at_origin hAo hz hz0
-  have hpu := spokes_not_pushUp_at_origin hz hz0
-  exact ⟨spokes_tarentin, spokes_absolutelyMinimal hAc, spokes_isCausal, spokes_mem_Zminus _,
+      spokesBubble A ⊆ (spokesCausality A (Spokes.shrink_of_cone hAc)).Jminus ⊤ {((0 : ℝ), (0 : E))} ∧
+      spokesBubble A ∩ (spokesCausality A (Spokes.shrink_of_cone hAc)).Iminus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
+      (∀ n, spokesBubble A ∩ (spokesCausality A (Spokes.shrink_of_cone hAc)).Jminus ⊤ {spokesApprox E n} = ∅) ∧
+      spokesBubble A ∩ (spokesCausality A (Spokes.shrink_of_cone hAc)).Kminus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
+      (spokesCausality A (Spokes.shrink_of_cone hAc)).Kminus ⊤ {((0 : ℝ), (0 : E))} =
+        (spokesCausality A (Spokes.shrink_of_cone hAc)).Iminus ⊤ {((0 : ℝ), (0 : E))} ∧
+      ¬ interior ((spokesCausality A (Spokes.shrink_of_cone hAc)).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
+        closure ((spokesCausality A (Spokes.shrink_of_cone hAc)).Iminus ⊤ {((0 : ℝ), (0 : E))}) ∧
+      ¬ (spokesCausality A (Spokes.shrink_of_cone hAc)).Iminus ⊤ ((spokesCausality A (Spokes.shrink_of_cone hAc)).Jminus ⊤ {((0 : ℝ), (0 : E))}) ⊆
+        (spokesCausality A (Spokes.shrink_of_cone hAc)).Iminus ⊤ {((0 : ℝ), (0 : E))} ∧
+      ¬ (spokesCausality A (Spokes.shrink_of_cone hAc)).CausallyPlain ∧ ¬ (spokesCausality A (Spokes.shrink_of_cone hAc)).PushUp := by
+  have hpl := spokes_not_plain_at_origin (hAs := Spokes.shrink_of_cone hAc) hAo hz hz0
+  have hpu := spokes_not_pushUp_at_origin (hAs := Spokes.shrink_of_cone hAc) hz hz0
+  exact ⟨spokes_tarentin, spokes_absolutelyMinimal, spokes_isCausal, spokes_mem_Zminus _,
     spokes_mem_Zplus _, spokesBubble_nonempty hz hz0, isOpen_spokesBubble hAo,
     spokesBubble_subset_Jminus, spokesBubble_inter_Iminus, spokesBubble_inter_Jminus_approx,
     spokesBubble_inter_Kminus, spokes_Kminus_origin_eq_Iminus, hpl, hpu,
@@ -385,17 +386,17 @@ theorem spokes_bubble_witness (hAo : IsOpen A) (hAc : ∀ z ∈ A, ∀ c : ℝ, 
 bubble of `J^+(o)` that misses `K^+(o) = I^+(o)`. -/
 theorem spokes_bubble_witness_future (hAo : IsOpen A)
     (hAc : ∀ z ∈ A, ∀ c : ℝ, 0 < c → c • z ∈ A) {z : E} (hz : z ∈ A) (hz0 : z ≠ 0) :
-    (spokesCausality A).dual.Tarentin ∧ (spokesCausality A).dual.AbsolutelyMinimal ∧
-      (spokesCausality A).dual.IsCausal ∧
-      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A).dual.Zplus ∧
-      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A).dual.Zminus ∧
+    (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Tarentin ∧ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.AbsolutelyMinimal ∧
+      (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.IsCausal ∧
+      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Zplus ∧
+      ((0 : ℝ), (0 : E)) ∈ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Zminus ∧
       (spokesBubble A).Nonempty ∧ IsOpen (spokesBubble A) ∧
-      spokesBubble A ⊆ (spokesCausality A).dual.Jplus ⊤ {((0 : ℝ), (0 : E))} ∧
-      spokesBubble A ∩ (spokesCausality A).dual.Iplus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
-      spokesBubble A ∩ (spokesCausality A).dual.Kplus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
-      (spokesCausality A).dual.Kplus ⊤ {((0 : ℝ), (0 : E))} =
-        (spokesCausality A).dual.Iplus ⊤ {((0 : ℝ), (0 : E))} ∧
-      ¬ (spokesCausality A).dual.CausallyPlain := by
+      spokesBubble A ⊆ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Jplus ⊤ {((0 : ℝ), (0 : E))} ∧
+      spokesBubble A ∩ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Iplus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
+      spokesBubble A ∩ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Kplus ⊤ {((0 : ℝ), (0 : E))} = ∅ ∧
+      (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Kplus ⊤ {((0 : ℝ), (0 : E))} =
+        (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.Iplus ⊤ {((0 : ℝ), (0 : E))} ∧
+      ¬ (spokesCausality A (Spokes.shrink_of_cone hAc)).dual.CausallyPlain := by
   obtain ⟨hT, hM, hC, hZm, hZp, hne, hB, hBJ, hBI, -, hBK, hKI, -, -, hP, -⟩ :=
     spokes_bubble_witness hAo hAc hz hz0
   exact ⟨Causality.dual_tarentin.2 hT, Causality.dual_absolutelyMinimal.2 hM,
@@ -418,24 +419,33 @@ theorem spokesBubble_Ioi :
     have hx0 : 0 < x := by linarith
     exact ⟨ht, by rwa [abs_of_pos hx0], hx0⟩
 
+/-- `]0, +∞[` is a cone. -/
+theorem Spokes.shrink_Ioi : ∀ z ∈ Ioi (0 : ℝ), ∀ c : ℝ, 0 < c → c ≤ 1 → c • z ∈ Ioi (0 : ℝ) :=
+  Spokes.shrink_of_cone fun z hz c hc => by rw [mem_Ioi, smul_eq_mul]; exact mul_pos hc hz
+
+/-- `ℂ ∖ {0}` is a cone. -/
+theorem Spokes.shrink_compl_zero :
+    ∀ z ∈ ({0}ᶜ : Set ℂ), ∀ c : ℝ, 0 < c → c ≤ 1 → c • z ∈ ({0}ᶜ : Set ℂ) :=
+  Spokes.shrink_of_cone fun _ hz _ hc => smul_ne_zero hc.ne' hz
+
 /-- **Minkowski space `ℝ × ℝ` with one spoke** (`A = ]0, +∞[`): the witness. -/
 theorem spokes_bubble_witness_real :
-    (spokesCausality (Ioi (0 : ℝ))).Tarentin ∧ (spokesCausality (Ioi (0 : ℝ))).AbsolutelyMinimal ∧
-      (spokesCausality (Ioi (0 : ℝ))).IsCausal ∧
-      ((0 : ℝ), (0 : ℝ)) ∈ (spokesCausality (Ioi (0 : ℝ))).Zminus ∧
-      ((0 : ℝ), (0 : ℝ)) ∈ (spokesCausality (Ioi (0 : ℝ))).Zplus ∧
+    (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Tarentin ∧ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).AbsolutelyMinimal ∧
+      (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).IsCausal ∧
+      ((0 : ℝ), (0 : ℝ)) ∈ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Zminus ∧
+      ((0 : ℝ), (0 : ℝ)) ∈ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Zplus ∧
       (spokesBubble (Ioi (0 : ℝ))).Nonempty ∧ IsOpen (spokesBubble (Ioi (0 : ℝ))) ∧
-      spokesBubble (Ioi (0 : ℝ)) ⊆ (spokesCausality (Ioi (0 : ℝ))).Jminus ⊤ {((0 : ℝ), (0 : ℝ))} ∧
-      spokesBubble (Ioi (0 : ℝ)) ∩ (spokesCausality (Ioi (0 : ℝ))).Iminus ⊤ {((0 : ℝ), (0 : ℝ))} =
+      spokesBubble (Ioi (0 : ℝ)) ⊆ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Jminus ⊤ {((0 : ℝ), (0 : ℝ))} ∧
+      spokesBubble (Ioi (0 : ℝ)) ∩ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Iminus ⊤ {((0 : ℝ), (0 : ℝ))} =
         ∅ ∧
       (∀ n, spokesBubble (Ioi (0 : ℝ)) ∩
-        (spokesCausality (Ioi (0 : ℝ))).Jminus ⊤ {spokesApprox ℝ n} = ∅) ∧
-      spokesBubble (Ioi (0 : ℝ)) ∩ (spokesCausality (Ioi (0 : ℝ))).Kminus ⊤ {((0 : ℝ), (0 : ℝ))} =
+        (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Jminus ⊤ {spokesApprox ℝ n} = ∅) ∧
+      spokesBubble (Ioi (0 : ℝ)) ∩ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Kminus ⊤ {((0 : ℝ), (0 : ℝ))} =
         ∅ ∧
-      (spokesCausality (Ioi (0 : ℝ))).Kminus ⊤ {((0 : ℝ), (0 : ℝ))} =
-        (spokesCausality (Ioi (0 : ℝ))).Iminus ⊤ {((0 : ℝ), (0 : ℝ))} ∧
-      ¬ (spokesCausality (Ioi (0 : ℝ))).CausallyPlain ∧
-      ¬ (spokesCausality (Ioi (0 : ℝ))).PushUp := by
+      (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Kminus ⊤ {((0 : ℝ), (0 : ℝ))} =
+        (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).Iminus ⊤ {((0 : ℝ), (0 : ℝ))} ∧
+      ¬ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).CausallyPlain ∧
+      ¬ (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).PushUp := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, -, -, h13, h14⟩ :=
     spokes_bubble_witness (A := Ioi (0 : ℝ)) isOpen_Ioi
       (fun z hz c hc => by rw [mem_Ioi, smul_eq_mul]; exact mul_pos hc hz)
@@ -444,19 +454,19 @@ theorem spokes_bubble_witness_real :
 
 /-- **The `ℝ × ℂ` witness** (`A = ℂ ∖ {0}`, spokes in every direction): the same conclusions. -/
 theorem spokes_bubble_witness_complex :
-    (spokesCausality ({0}ᶜ : Set ℂ)).Tarentin ∧
-      (spokesCausality ({0}ᶜ : Set ℂ)).AbsolutelyMinimal ∧
-      (spokesCausality ({0}ᶜ : Set ℂ)).IsCausal ∧
-      ((0 : ℝ), (0 : ℂ)) ∈ (spokesCausality ({0}ᶜ : Set ℂ)).Zminus ∧
+    (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Tarentin ∧
+      (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).AbsolutelyMinimal ∧
+      (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).IsCausal ∧
+      ((0 : ℝ), (0 : ℂ)) ∈ (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Zminus ∧
       (spokesBubble ({0}ᶜ : Set ℂ)).Nonempty ∧ IsOpen (spokesBubble ({0}ᶜ : Set ℂ)) ∧
       spokesBubble ({0}ᶜ : Set ℂ) ⊆
-        (spokesCausality ({0}ᶜ : Set ℂ)).Jminus ⊤ {((0 : ℝ), (0 : ℂ))} ∧
+        (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Jminus ⊤ {((0 : ℝ), (0 : ℂ))} ∧
       spokesBubble ({0}ᶜ : Set ℂ) ∩
-        (spokesCausality ({0}ᶜ : Set ℂ)).Iminus ⊤ {((0 : ℝ), (0 : ℂ))} = ∅ ∧
+        (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Iminus ⊤ {((0 : ℝ), (0 : ℂ))} = ∅ ∧
       spokesBubble ({0}ᶜ : Set ℂ) ∩
-        (spokesCausality ({0}ᶜ : Set ℂ)).Kminus ⊤ {((0 : ℝ), (0 : ℂ))} = ∅ ∧
-      (spokesCausality ({0}ᶜ : Set ℂ)).Kminus ⊤ {((0 : ℝ), (0 : ℂ))} =
-        (spokesCausality ({0}ᶜ : Set ℂ)).Iminus ⊤ {((0 : ℝ), (0 : ℂ))} := by
+        (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Kminus ⊤ {((0 : ℝ), (0 : ℂ))} = ∅ ∧
+      (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Kminus ⊤ {((0 : ℝ), (0 : ℂ))} =
+        (spokesCausality ({0}ᶜ : Set ℂ) Spokes.shrink_compl_zero).Iminus ⊤ {((0 : ℝ), (0 : ℂ))} := by
   obtain ⟨hT, hM, hC, hZm, -, hne, hB, hBJ, hBI, -, hBK, hKI, -⟩ :=
     spokes_bubble_witness (A := ({0}ᶜ : Set ℂ)) isOpen_compl_singleton
       (fun z hz c hc => smul_ne_zero hc.ne' hz) (z := 1) one_ne_zero one_ne_zero
@@ -506,7 +516,7 @@ with one spoke. -/
 theorem not_bubbleKminusAsPrinted : ¬ BubbleKminusAsPrinted := by
   intro h
   obtain ⟨hT, hM, -, hZ, -, hne, hB, hBJ, hBI, -, hBK, -⟩ := spokes_bubble_witness_real
-  obtain ⟨⟨y, hy⟩, -⟩ := h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ))) hM hT _ hZ _ hne hB hBJ hBI
+  obtain ⟨⟨y, hy⟩, -⟩ := h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi) hM hT _ hZ _ hne hB hBJ hBI
   exact notMem_empty y (hBK.subset hy)
 
 /-- **Finding: the bubble sentence is false as printed** (the `K^+` form the remark prints), by
@@ -518,7 +528,7 @@ theorem not_bubbleKplusAsPrinted : ¬ BubbleKplusAsPrinted := by
       (fun z hz c hc => by rw [mem_Ioi, smul_eq_mul]; exact mul_pos hc hz)
       (mem_Ioi.2 one_pos) one_ne_zero
   obtain ⟨⟨y, hy⟩, -⟩ :=
-    h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ))).dual hM hT _ hZ _ hne hB hBJ hBI
+    h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).dual hM hT _ hZ _ hne hB hBJ hBI
   exact notMem_empty y (hBK.subset hy)
 
 /-- **Finding: the bubble sentence's conclusion is false too** (past form): `K^-(o) = I^-(o)` at
@@ -526,7 +536,7 @@ the witness, which has a causal bubble of `J^-(o)`. -/
 theorem not_bubbleKminusNeAsPrinted : ¬ BubbleKminusNeAsPrinted := by
   intro h
   obtain ⟨hT, hM, -, hZ, -, hne, hB, hBJ, hBI, -, -, hKI, -⟩ := spokes_bubble_witness_real
-  exact h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ))) hM hT _ hZ _ hne hB hBJ hBI hKI
+  exact h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi) hM hT _ hZ _ hne hB hBJ hBI hKI
 
 /-- **Finding: the bubble sentence's conclusion is false too** (the `K^+` form), by time
 reversal. -/
@@ -536,6 +546,6 @@ theorem not_bubbleKplusNeAsPrinted : ¬ BubbleKplusNeAsPrinted := by
     spokes_bubble_witness_future (A := Ioi (0 : ℝ)) isOpen_Ioi
       (fun z hz c hc => by rw [mem_Ioi, smul_eq_mul]; exact mul_pos hc hz)
       (mem_Ioi.2 one_pos) one_ne_zero
-  exact h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ))).dual hM hT _ hZ _ hne hB hBJ hBI hKI
+  exact h (ℝ × ℝ) (spokesCausality (Ioi (0 : ℝ)) Spokes.shrink_Ioi).dual hM hT _ hZ _ hne hB hBJ hBI hKI
 
 end Causal

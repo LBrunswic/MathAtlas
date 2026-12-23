@@ -6,10 +6,9 @@ import Causal.NoGluing.Basic
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUING-DESIGN.md`,
 § 4, step 2). No label of `ETT.tex` is certified by this file. ETT-layer imports only, no model, no
-metric notion. It restates, for the precausality `NoGluing.globalLine`, every theorem of
+metric notion. It restates, for the precausality `globalLine`, every theorem of
 `Causal.ChronalNeighbourBridge`, `Causal.ChronalTarentin`, `Causal.ChronalNeighbourConjoined` and
-`Causal.GluingModels.NonMinimal` on the causality `Causal.globalLine`, under the same name with
-`NoGluing` after `Causal`.
+`Causal.GluingModels.NonMinimal` on the former causality `Causal.globalLine`, under the same name.
 
 * **The object** — `globalLine` (`≪` only in `ℝ` itself), `globalLine_openChronology`,
   `globalLine_not_glues`: a cover without `ℝ` generates no chronology.
@@ -38,8 +37,6 @@ Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
 
 namespace Causal
-
-namespace NoGluing
 
 open Set TopologicalSpace Topology Filter
 
@@ -277,7 +274,5 @@ theorem not_absolutelyMinimal_of_hasChronalNeighbourEverywhere_bare :
   fun h => globalLine_not_absolutelyMinimal
     (h ℝ globalLine globalLine_openChronology globalLine_hasChronalNeighbourEverywhere globalLine_tarentin globalLine_pushUp
       globalLine_causallyOpen globalLine_isCausal)
-
-end NoGluing
 
 end Causal

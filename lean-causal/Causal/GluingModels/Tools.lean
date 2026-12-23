@@ -7,11 +7,18 @@ import Mathlib.Topology.Separation.Regular
 /-!
 # Gluing inventory (DEC-167), the tools: the two forms of gluing, and three ways to refute it
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `GluingModels.ofRelation_not_absolutelyMinimal`, in
+`Causal.NoGluing.Basic`; `GluingModels.topEnlarge_not_absolutelyMinimal`,
+`GluingModels.topTotal_not_absolutelyMinimal`, in `Causal.NoGluing.TopEnlarge`. Where the text below
+calls one of them a causality, read a precausality with an open chronology.
+
 No paper label is certified by this file. It serves the inventory of the target
 `T-abs-gluing-models` (programme roadmap): under DEC-167 the sheaf clause of `defi:causalite`
 (`ETT.tex:237`) is read *with gluing*, every ETT causality is absolutely minimal
-(`def:topological_space_causality_absolutely`, `ETT.tex:397`), and the library's `Causality` will
-gain a gluing field whose form is open (OQ-95):
+(`def:topological_space_causality_absolutely`, `ETT.tex:397`), and the library's `Causality` has
+the gluing field, in the first of these two forms (DEC-308):
 
 * **hereditary**: `∀ W : Opens M, C.AbsolutelyMinimalOn W` (the sheaf condition on every open);
 * **on `M`**: `C.AbsolutelyMinimal`, `def:topological_space_causality_absolutely` as printed.
@@ -26,7 +33,7 @@ Three refutation tools, used by the inventory's `NonMinimal` module:
   relation of an open `A ⊔ B ≤ W`, whose parts have disjoint closures, inside the part it starts
   from (the cover `{M ∖ cl B, M ∖ cl A}`). Hence `not_absolutelyMinimal_of_le_of_ne`: on a `T2.5`
   space, a precausality relating two distinct points in *every* open set containing both (the
-  shape of `Causality.ofRelation`, kb/0014) is not absolutely minimal.
+  shape of `Precausality.ofRelation`, kb/0014) is not absolutely minimal.
 * `topEnlarge_not_absolutelyMinimal`, `topTotal_not_absolutelyMinimal`: enlarging the relation of
   `M` alone (kb/0014) destroys absolute minimality on a `T1` space as soon as the enlarged
   relation is new; the cover `{M ∖ {x}, M ∖ {y}}` never sees `M`.
@@ -45,7 +52,8 @@ form lemmas and `forall_of_causallyArcConnected`. They are proved here, in the n
 
 ## SCOPE (disclosed)
 
-* Nothing here changes a definition. The field's form is the master's (OQ-95).
+* The lemmas on `AbsolutelyMinimalOn` and `AbsolutelyMinimal` serve precausalities; for a causality both
+  hold (`Causality.absolutelyMinimalOn`, `Causality.absolutelyMinimal`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -159,7 +167,7 @@ theorem not_absolutelyMinimalOn_of_lt_split {Q : Precausality M} {W A B : Opens 
 
 /-- **Non-local relations are not glued** (kb/0014): on a `T2.5` space, a precausality in which
 `x ≤_V y` for every open `V` containing two distinct points `x`, `y` is not absolutely minimal.
-Every `Causality.ofRelation` whose relation `R` relates two distinct points is of this shape. -/
+Every `Precausality.ofRelation` whose relation `R` relates two distinct points is of this shape. -/
 theorem not_absolutelyMinimal_of_le_of_ne [T25Space M] {Q : Precausality M} {x y : M} (hne : x ≠ y)
     (h : ∀ V : Opens M, x ∈ V → y ∈ V → Q.le V x y) : ¬ Q.AbsolutelyMinimal := by
   obtain ⟨u, hxu, hu, v, hyv, hv, huv⟩ := exists_open_nhds_disjoint_closure hne
@@ -174,13 +182,6 @@ theorem not_absolutelyMinimal_of_lt_of_ne [T25Space M] {Q : Precausality M} {x y
   refine not_absolutelyMinimal_of_not_top
     (not_absolutelyMinimalOn_of_lt_split (A := ⟨u, hu⟩) (B := ⟨v, hv⟩) huv le_top hxu hyv ?_)
   exact h _ (Or.inl hxu) (Or.inr hyv)
-
-/-- `Causality.ofRelation` (`Causal.LinesReachable`) relating two distinct points of a `T2.5`
-space is not absolutely minimal. -/
-theorem ofRelation_not_absolutelyMinimal [T25Space M] {R S : M → M → Prop} {hrefl htrans hStrans hSR
-    hright hleft} {x y : M} (hne : x ≠ y) (hR : R x y) :
-    ¬ (Causality.ofRelation R S hrefl htrans hStrans hSR hright hleft).AbsolutelyMinimal :=
-  not_absolutelyMinimal_of_le_of_ne hne fun _ hx hy => ⟨hx, hy, hR⟩
 
 end Split
 
@@ -220,25 +221,6 @@ theorem pairCover {x y : M} [T1Space M] (hne : x ≠ y) :
       have : y ∈ ((⊤ : Opens M) : Set M) := trivial
       rw [← hOtop] at this
       exact this rfl
-
-/-- **`Causality.topEnlarge` is not glued** (`Causal.GXStructure`, kb/0014): on a `T1` space,
-if `C` does not relate two distinct points `x`, `y` on `M`, the causality relating every pair at
-`M` alone is not absolutely minimal. `timelikeLineTop` is the case of the timelike line. -/
-theorem topEnlarge_not_absolutelyMinimal [T1Space M] {C : Causality M} {x y : M} (hne : x ≠ y)
-    (hxy : ¬ C.le ⊤ x y) : ¬ C.topEnlarge.AbsolutelyMinimal := by
-  intro h
-  obtain ⟨hS, hS'⟩ := pairCover (M := M) hne
-  have hc := ((Precausality.absolutelyMinimal_iff.1 h) _ hS ⊤ le_rfl x y).1 (Or.inl rfl)
-  exact hxy (le_top_of_chain_ne_top hS' _ (fun hN hab => hab.resolve_left hN) hc)
-
-/-- **`SFATransfer.topTotal` is not glued** (`Causal.SFATransfer`, kb/0014): the same, for the
-causality relating every pair causally and chronologically at `M` alone. -/
-theorem topTotal_not_absolutelyMinimal [T1Space M] {D : Causality M} {x y : M} (hne : x ≠ y)
-    (hxy : ¬ D.le ⊤ x y) : ¬ (SFATransfer.topTotal D).AbsolutelyMinimal := by
-  intro h
-  obtain ⟨hS, hS'⟩ := pairCover (M := M) hne
-  have hc := ((Precausality.absolutelyMinimal_iff.1 h) _ hS ⊤ le_rfl x y).1 (Or.inl rfl)
-  exact hxy (le_top_of_chain_ne_top hS' _ (fun hN hab => hab.resolve_left hN) hc)
 
 end TopEnlarge
 

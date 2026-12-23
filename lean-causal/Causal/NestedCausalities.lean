@@ -335,6 +335,7 @@ def cutLine (a : ℝ) : Causality ℝ where
         ext x; simp only [mem_setOf_eq]; tauto
       rw [this]
       exact isOpen_setOf_lt_and_Icc_subset_left U y
+  glues := cutLinePre_glues a
 
 theorem cutLine_toPrecausality (a : ℝ) :
     (cutLine a).toPrecausality = cutLinePre a := rfl

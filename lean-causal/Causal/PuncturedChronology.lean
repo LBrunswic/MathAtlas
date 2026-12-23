@@ -141,6 +141,7 @@ def puncturedChronology : Causality ℝ where
         {x | timelikeLine.lt U x y} ∩ ({(0 : ℝ)}ᶜ ∩ {_x | y ≠ 0}) := rfl
     exact this ▸ (timelikeLine.isOpen_lt_left U y).inter
       (isOpen_compl_singleton.inter isOpen_const)
+  glues := puncturedChronologyPre_glues
 
 variable {U W : Opens ℝ} {x y : ℝ}
 

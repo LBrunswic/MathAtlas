@@ -3,7 +3,6 @@ import Causal.LemmaKObstruction
 import Causal.RationalLineExtras
 import Causal.ChronalNeighbourBridge
 import Causal.PushUpOfMinimalLocal
-import Causal.PushUpNotOpen
 import Causal.StrongCausalityLifts
 import Causal.DeuxPushup
 import Causal.GluingModels.Minimal
@@ -11,6 +10,12 @@ import Causal.Ladder.Rules
 
 /-!
 # Future one-connectedness without chronology, and the five conjoined witnesses of `future_one_connected ⇏ X`
+
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `jumpLine_separates_futureOneConnected`, in
+`Causal.NoGluing.JumpLine`. Where the text below calls one of them a causality, read a precausality
+with an open chronology.
 
 No label of `ETT.tex` is certified here (no `**` mark). The file is the programme target
 `T-abs-future-one-connected-vacuous` (layer 1, `programme/roadmap.toml`). The ladder node is
@@ -46,8 +51,8 @@ node `X` but `curves_extend`) were each "False, argued", and the ladder named th
     locally_causally_open, locally_causally_open_future, tarentin (and globally_hyperbolic). Either reading.
   - `lightlikeLine_separates_futureOneConnected` covers → has_chronal_neighbour. Either reading.
   - `halfChronoLine_separates_futureOneConnected` covers → push_up, locally_push_up. Either reading.
-  - `jumpLine_separates_futureOneConnected` covers → absolutely_minimal. No-gluing reading only:
-    the line is not absolutely minimal (DEC-167, kb/0014).
+  - `jumpLine_separates_futureOneConnected` covers → absolutely_minimal. A precausality:
+    the line does not glue (DEC-167, kb/0014).
   - `symmRationalLine_separates_futureOneConnected` covers → is_causal, strongly_causal,
     strongly_causal_open, globally_hyperbolic, time_function. Either reading. `0 ≤ 1 ≤ 0`, and
     every other fact of the line not in the library, is proved inside the theorem.
@@ -66,7 +71,7 @@ node `X` but `curves_extend`) were each "False, argued", and the ladder named th
 ## SCOPE (disclosed)
 
 * **Layer 1.** The direct imports are `Causal.TimelikeHomotopy`, `LemmaKObstruction`,
-  `RationalLineExtras`, `ChronalNeighbourBridge`, `PushUpOfMinimalLocal`, `PushUpNotOpen`,
+  `RationalLineExtras`, `ChronalNeighbourBridge`, `PushUpOfMinimalLocal`, `NoGluing.JumpLine`,
   `StrongCausalityLifts`, `DeuxPushup`, `GluingModels.Minimal` and `Ladder.Rules`.
   `tools/ladder.py`'s `model_path` is `None` for each (kb/0247). No statement mentions a metric.
   The module is a leaf. `causal_ladder` runs here, and nothing it is built from imports this file
@@ -292,30 +297,6 @@ theorem halfChronoLine_separates_futureOneConnected :
     GluingModels.halfChronoLine_hereditary, hAC, hGH, by causal_ladder, hC, hSC, hSCO, hCO, hCOF,
     by causal_ladder, by causal_ladder, hT, hTF, hCE, hNLPU, hNPU, halfChronoLine_not_causallyPlain,
     halfChronoLine_not_chronalNeighbours, halfChronoLine_not_hasChronalNeighbourEverywhere⟩
-
-/-- **The jump line's full form, with the node** (the no-gluing reading only: it is not absolutely
-minimal, and every `X ⇒ absolutely_minimal` holds in a gluing reading, DEC-167). It is future
-one-connected, vacuously, on every open set. It is push-up (also locally), two-sided locally
-causally open, globally hyperbolic, causally compact, causal, strongly causal in both forms, with a
-time function, and curves extend. It is not absolutely minimal, not causally open in the future or
-two-sided, not causally arc-connected, without chronal neighbours, not tarentin, not causally
-plain, and has no chronal neighbour at some point. -/
-theorem jumpLine_separates_futureOneConnected :
-    jumpLine.FutureOneConnected ∧ (∀ W : Opens ℝ, jumpLine.FutureOneConnectedOn W) ∧
-      jumpLine.PushUp ∧ jumpLine.LocallyPushUp ∧ jumpLine.LocallyCausallyOpen ∧
-      jumpLine.LocallyCausallyOpenFuture ∧ jumpLine.GloballyHyperbolic ∧
-      jumpLine.CausallyCompact ∧ jumpLine.IsCausal ∧ jumpLine.StronglyCausal ∧
-      jumpLine.StronglyCausalOpen ∧ jumpLine.HasTimeFunction ∧ jumpLine.CurvesExtend ∧
-      ¬ jumpLine.AbsolutelyMinimal ∧ ¬ jumpLine.CausallyOpenFuture ∧ ¬ jumpLine.CausallyOpen ∧
-      ¬ jumpLine.CausallyArcConnected ∧ ¬ jumpLine.ChronalNeighbours ∧ ¬ jumpLine.Tarentin ∧
-      ¬ jumpLine.CausallyPlain ∧ ¬ jumpLine.HasChronalNeighbourEverywhere := by
-  obtain ⟨hPU, hLCO, hGH, hSCO, hTF, hNCOF, hNCO, hNAM, hNAC, hNCN, hNT, hNCP⟩ :=
-    jumpLine_separates_causallyOpenFuture
-  exact ⟨Causality.futureOneConnectedOn_of_forall_not_lt fun _ _ h => h,
-    fun _ => Causality.futureOneConnectedOn_of_forall_not_lt fun _ _ h => h, hPU, by causal_ladder,
-    hLCO, by causal_ladder, hGH, by causal_ladder, by causal_ladder, by causal_ladder, hSCO, hTF,
-    by causal_ladder, hNAM, hNCOF, hNCO, hNAC, hNCN, hNT, hNCP,
-    Causality.not_hasChronalNeighbourEverywhere_of_forall_not_lt fun _ _ h => h⟩
 
 /-- **The symmetric rational line's full form, with the node** (either reading: absolutely minimal
 on every open set for every cover, `symmRationalLine_absolutelyMinimalOn`). It is future

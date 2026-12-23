@@ -1,5 +1,6 @@
 import Causal.Minkowski
 import Causal.Geroch
+import Causal.NoGluing.ChainsRational
 import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.Instances.RatLemmas
 import Mathlib.Topology.ContinuousMap.Compact
@@ -8,6 +9,12 @@ import Mathlib.NumberTheory.Real.Irrational
 
 /-!
 # Causal connectedness and causal completeness by inextensible causal curves (DEC-20)
+
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `rat_not_causallyConnectedCurves`,
+`rat_not_causallyArcConnected`, `rat_not_absolutelyMinimal`, in `Causal.NoGluing.ChainsRational`.
+Where the text below calls one of them a causality, read a precausality with an open chronology.
 
 **`def:causally_connected`** — `ETT.tex:337`, as ruled by DEC-20.
 `def:causally_complete`, `rem:causal_completeness_slightly_weaker` — `ETT.tex:353`, `356`: DEC-21
@@ -41,7 +48,7 @@ DEC-13, `Causal.Inextensible`).
   `c` over an interval `I` with `c s = p`, `c t = q`, `s ≤ t`. The timelike line and every static
   spacetime over a geodesic space, Minkowski `ℝ^{1,n}` for every `n` included, are causally
   connected; the literal definition fails for `ℝ^{1,n}`, `n ≥ 1` (`minkowski_not_causallyConnected`).
-  Negative example, non-local (kb/0019): `ℚ` with the causality of its order, whose causal curves
+  Negative example, a precausality (kb/0019): `ℚ` with the relations of its order, whose causal curves
   are constant (`rat_not_causallyConnectedCurves`); it is not causally arc-connected
   (`rat_not_causallyArcConnected`) nor absolutely minimal (`rat_not_absolutelyMinimal`). Under
   causal arc-connectedness and causality, connectedness follows from "every causal curve lies on
@@ -408,68 +415,12 @@ theorem CausalCurveIn.isCausalChain_range (hc : C.CausalCurveIn ⊤ univ c) (he 
 
 end Causality
 
-/-! ### A negative example for connectedness: the rationals (non-local, kb/0019) -/
+/-! ### Causal curves on the rationals (kb/0019) -/
 
 /-- On `ℚ` (totally disconnected) every causal curve, of any causality, is constant. -/
 theorem rat_causalCurveIn_subsingleton {D : Causality ℚ} {W : Opens ℚ} {I : Set ℝ} {c : ℝ → ℚ}
     (hc : D.CausalCurveIn W I c) : (c '' I).Subsingleton :=
   hc.isConnected_image.isPreconnected.subsingleton
-
-/-- **`ℚ` with the causality of its order is not causally connected**: `0 ≤ 1`, and no causal
-curve meets two points. The causality `linearCausality ℚ` is not causally arc-connected and not
-absolutely minimal: a non-local witness (kb/0019). -/
-theorem rat_not_causallyConnectedCurves : ¬ (linearCausality ℚ).CausallyConnectedCurves := by
-  intro h
-  obtain ⟨I, c, hc, s, hs, t, ht, -, hcs, hct⟩ := h 0 1 ⟨zero_le_one, fun _ _ => trivial⟩
-  have := rat_causalCurveIn_subsingleton hc.1 ⟨s, hs, rfl⟩ ⟨t, ht, rfl⟩
-  rw [hcs, hct] at this
-  exact zero_ne_one this
-
-/-- `ℚ` with the causality of its order is **not causally arc-connected**: `0 ≤ 1` and no causal
-curve joins them. -/
-theorem rat_not_causallyArcConnected : ¬ (linearCausality ℚ).CausallyArcConnected := by
-  intro hC
-  obtain ⟨γ, hγ, h0, h1⟩ := (hC ⊤ le_rfl 0 1).1.1 ⟨zero_le_one, fun _ _ => trivial⟩
-  have hsub := (isPreconnected_Icc.image γ
-    (hγ.continuousOn (linearCausality ℚ).isRelFamily_le)).subsingleton
-  have := hsub ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩
-  rw [h0, h1] at this
-  exact zero_ne_one this
-
-/-- `ℚ` with the causality of its order is **not absolutely minimal**: for the cover by the two
-sides of `√2`, the generated relation never crosses `√2`, while `1 ≤ 2`. -/
-theorem rat_not_absolutelyMinimal : ¬ (linearCausality ℚ).AbsolutelyMinimal := by
-  rw [Precausality.absolutelyMinimal_iff]
-  intro h
-  let O₁ : Opens ℚ := ⟨{x | (x : ℝ) < √2}, isOpen_lt Rat.continuous_coe_real continuous_const⟩
-  let O₂ : Opens ℚ := ⟨{x | √2 < (x : ℝ)}, isOpen_lt continuous_const Rat.continuous_coe_real⟩
-  have hne : ∀ x : ℚ, (x : ℝ) ≠ √2 := fun x hx => irrational_sqrt_two.ne_rat x hx.symm
-  have hS : ∀ x ∈ (⊤ : Opens ℚ), ∃ O ∈ ({O₁, O₂} : Set (Opens ℚ)), x ∈ O := fun x _ => by
-    rcases lt_or_gt_of_ne (hne x) with hx | hx
-    · exact ⟨O₁, Or.inl rfl, hx⟩
-    · exact ⟨O₂, Or.inr rfl, hx⟩
-  have hstep : ∀ a b : ℚ, (∃ O ∈ ({O₁, O₂} : Set (Opens ℚ)), (linearCausality ℚ).le (⊤ ⊓ O) a b) →
-      ((a : ℝ) < √2 ↔ (b : ℝ) < √2) := by
-    rintro a b ⟨O, hO, hab⟩
-    have ha := (linearCausality ℚ).le_mem_left hab
-    have hb := (linearCausality ℚ).le_mem_right hab
-    rcases hO with rfl | rfl
-    · exact ⟨fun _ => hb.2, fun _ => ha.2⟩
-    · exact ⟨fun h' => absurd h' (not_lt.2 (le_of_lt ha.2)),
-        fun h' => absurd h' (not_lt.2 (le_of_lt hb.2))⟩
-  have key : ∀ x y : ℚ, Relation.TransGen
-      (fun a b => ∃ O ∈ ({O₁, O₂} : Set (Opens ℚ)), (linearCausality ℚ).le (⊤ ⊓ O) a b) x y →
-      ((x : ℝ) < √2 ↔ (y : ℝ) < √2) := by
-    intro x y hxy
-    induction hxy with
-    | single h' => exact hstep _ _ h'
-    | tail _ h' ih => exact ih.trans (hstep _ _ h')
-  have h12 := key 1 2 ((h _ hS ⊤ le_rfl 1 2).1 ⟨by norm_num, fun _ _ => trivial⟩)
-  have h1 : ((1 : ℚ) : ℝ) < √2 := by
-    push_cast; rw [Real.lt_sqrt (by norm_num)]; norm_num
-  have h2 : ¬ ((2 : ℚ) : ℝ) < √2 := by
-    push_cast; rw [Real.lt_sqrt (by norm_num)]; norm_num
-  exact h2 (h12.1 h1)
 
 /-! ### Static spacetimes -/
 
@@ -881,5 +832,31 @@ theorem minkowski_curveChain_not_maximal (hn : 0 < n) {p q : Minkowski n}
     IsEmbedding.of_leftInverse (f := Prod.fst) (fun _ => rfl) continuous_fst hΓ.1.continuous
   exact ⟨_, hΓ, ⟨p.1, Prod.ext rfl hp⟩, ⟨q.1, Prod.ext rfl hq⟩,
     hΓ.1.isCausalChain_range he, minkowski_not_isMaximalChain hn _⟩
+
+/-! ### The bridges to the predicates of a precausality (`Causal.NoGluing.ChainsRational`) -/
+
+section Bridges
+
+variable {M : Type u} [TopologicalSpace M] (C : Causality M)
+
+theorem Causality.causallyConnectedCurves_iff_toPrecausality :
+    C.CausallyConnectedCurves ↔ C.toPrecausality.CausallyConnectedCurves :=
+  forall₂_congr fun _ _ => imp_congr Iff.rfl <| exists₂_congr fun I c =>
+    and_congr (C.inextensible_iff_toPrecausality ⊤ I c) Iff.rfl
+
+theorem Causality.isLUBOn_iff_toPrecausality (S A : Set M) (s : M) :
+    C.IsLUBOn S A s ↔ C.toPrecausality.IsLUBOn S A s := Iff.rfl
+
+theorem Causality.supCompleteIn_iff_toPrecausality (S : Set M) :
+    C.SupCompleteIn S ↔ C.toPrecausality.SupCompleteIn S := Iff.rfl
+
+theorem Causality.ambientDedekindComplete_iff_toPrecausality (S : Set M) :
+    C.AmbientDedekindComplete S ↔ C.toPrecausality.AmbientDedekindComplete S := Iff.rfl
+
+theorem Causality.causallyCompleteCurves_iff_toPrecausality :
+    C.CausallyCompleteCurves ↔ C.toPrecausality.CausallyCompleteCurves :=
+  forall₂_congr fun I c => imp_congr (C.inextensible_iff_toPrecausality ⊤ I c) Iff.rfl
+
+end Bridges
 
 end Causal

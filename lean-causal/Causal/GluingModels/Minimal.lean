@@ -26,6 +26,14 @@ import Causal.Subdivision
 /-!
 # Gluing inventory (DEC-167), ETT layer: the concrete causalities that glue
 
+**Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
+glue are precausalities, and what is proved of them is stated on precausalities. From this module,
+under the same full names unless said: `GluingModels.linearCausality_real_hereditary`, in
+`Causal.NoGluing.ChainsLinearGluing`; `GluingModels.transparentLine_not_hereditary`, in
+`Causal.NoGluing.TransparentLine`; `GluingModels.galileoOn_point_hereditary`,
+`GluingModels.galileo_zero_hereditary`, in `Causal.NoGluing.Galileo`. Where the text below calls one
+of them a causality, read a precausality with an open chronology.
+
 No paper label is certified by this file. For every concrete causality of the ETT layer that is
 absolutely minimal, the inventory of `T-abs-gluing-models` needs both forms of gluing
 (`Causal.GluingModels`, `Tools`): **hereditary**, `∀ W, C.AbsolutelyMinimalOn W`, and **on `M`**,
@@ -42,7 +50,7 @@ proves the forms the strict library lacks; the forms it has are cited in the inv
   `n = 0`; a subdivision of the time segment).
 * The transparent-point line (`cexemple:point_transparent`, `ETT.tex:472`) is glued on `M`
   (`transparentLine_absolutelyMinimal`) and not hereditarily (`transparentLine_not_hereditary`):
-  it is the object that separates the two forms of OQ-95.
+  it is the object that separates the two forms, and a precausality (`Causal.NoGluing.TransparentLine`).
 
 ## Hypothesis checklist
 
@@ -52,8 +60,8 @@ proves the forms the strict library lacks; the forms it has are cited in the inv
 
 ## SCOPE (disclosed)
 
-* No definition changes. The inventory does not decide the field's form (OQ-95) nor the fate of
-  the non-minimal objects (OQ-96); those are in `GluingModels.NonMinimal`.
+* Since the gluing field (DEC-308) the theorems of this file are instances of
+  `Causality.absolutelyMinimalOn` and `Causality.absolutelyMinimal`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -92,17 +100,6 @@ theorem closedHalfLine_minimal : closedHalfLine.AbsolutelyMinimal :=
 /-- The time-reversed half-lit line glues on `M`. -/
 theorem halfLightLine_dual_minimal : halfLightLine.dual.AbsolutelyMinimal :=
   absolutelyMinimal_of_forall halfLightLine_dual_absolutelyMinimalOn
-
-/-- The causality of the order of `ℝ` is the lightlike line, which glues hereditarily. -/
-theorem linearCausality_real_hereditary :
-    ∀ W : Opens ℝ, (linearCausality ℝ).AbsolutelyMinimalOn W :=
-  lightlikeLine_absolutelyMinimalOn
-
-/-- The transparent-point line does **not** glue hereditarily: it is not absolutely minimal on
-`ℝ ∖ {0}` (`cexemple:point_transparent`); it glues on `M` (`transparentLine_absolutelyMinimal`). -/
-theorem transparentLine_not_hereditary :
-    ¬ ∀ W : Opens ℝ, transparentLine.AbsolutelyMinimalOn W := fun h =>
-  transparentLine_not_absolutelyMinimalOn (h _)
 
 /-! ### The cut line, by hand -/
 
@@ -199,58 +196,6 @@ theorem galileo_point_segment {V : Opens (ℝ × X)} {p q : ℝ × X}
   obtain ⟨r, hr, hrs⟩ := hpre.Icc_subset ⟨p, mem_connectedComponentIn hpV, rfl⟩ ⟨q, hq, rfl⟩ hs
   have : r = (s, p.2) := Prod.ext hrs (Subsingleton.elim _ _)
   exact this ▸ hr
-
-/-- **Galileo's spacetime with a point as space glues hereditarily** (`n = 0` in
-`ex:causalities_lines` item 4): a chronological relation runs along the time segment, which a
-subdivision cuts into steps inside the members of the cover. -/
-theorem galileoOn_point_hereditary : ∀ W : Opens (ℝ × X), (galileoOn X).AbsolutelyMinimalOn W := by
-  intro W S hS V hV
-  -- the chronological half
-  have hlt : ∀ p q : ℝ × X, (galileoOn X).lt V p q →
-      TransGen (fun a b => ∃ O ∈ S, (galileoOn X).lt (V ⊓ O) a b) p q := by
-    rintro p q ⟨hpV, hpq, hqc⟩
-    let φ : ℝ → ℝ × X := fun s => (s, p.2)
-    have hφ : Continuous φ := continuous_id.prodMk continuous_const
-    have hseg := galileo_point_segment hqc
-    have hsegV : ∀ s ∈ Icc p.1 q.1, φ s ∈ (V : Set (ℝ × X)) := fun s hs =>
-      connectedComponentIn_subset _ _ (hseg s hs)
-    have hcover : Icc p.1 q.1 ⊆ ⋃ i : S, φ ⁻¹' ((V ⊓ i.1 : Opens (ℝ × X)) : Set (ℝ × X)) := by
-      intro s hs
-      obtain ⟨O, hO, hsO⟩ := hS (φ s) (hV (hsegV s hs))
-      exact mem_iUnion.2 ⟨⟨O, hO⟩, ⟨hsegV s hs, hsO⟩⟩
-    obtain ⟨t, ht0, hmono, ⟨m, hm⟩, -, hsub⟩ := exists_subdivision_Icc hpq.le
-      (fun i : S => (V ⊓ i.1).isOpen.preimage hφ) hcover
-    have key : ∀ n, ReflTransGen (fun a b => ∃ O ∈ S, (galileoOn X).lt (V ⊓ O) a b) p (φ (t n)) := by
-      intro n
-      induction n with
-      | zero =>
-        have : φ (t 0) = p := Prod.ext (by simp [φ, ht0]) rfl
-        rw [this]
-      | succ n ih =>
-        obtain ⟨i, hi⟩ := hsub n
-        rcases (hmono (Nat.le_succ n)).eq_or_lt with heq | hlt'
-        · rwa [← heq]
-        refine ih.tail ⟨i.1, i.2, hi ⟨le_rfl, hlt'.le⟩, hlt', ?_⟩
-        have hT : IsPreconnected (φ '' Icc (t n) (t (n + 1))) :=
-          isPreconnected_Icc.image _ hφ.continuousOn
-        exact hT.subset_connectedComponentIn ⟨t n, ⟨le_rfl, hlt'.le⟩, rfl⟩
-          (by rintro _ ⟨r, hr, rfl⟩; exact hi hr) ⟨t (n + 1), ⟨hlt'.le, le_rfl⟩, rfl⟩
-    have hend : φ (t m) = q := Prod.ext (by simp [φ, hm m le_rfl]) (Subsingleton.elim _ _)
-    have hpq' := key m
-    rw [hend] at hpq'
-    rcases reflTransGen_iff_eq_or_transGen.1 hpq' with h | h
-    · exact absurd (congrArg Prod.fst h) (ne_of_gt hpq)
-    · exact h
-  intro x y
-  refine ⟨fun hxy => ?_, hlt x y⟩
-  rcases hxy with h | ⟨rfl, hx⟩
-  · exact TransGen.mono (fun a b ⟨O, hO, hab⟩ => ⟨O, hO, Or.inl hab⟩) (hlt x y h)
-  · obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
-    exact TransGen.single ⟨O, hO, Or.inr ⟨rfl, hx, hxO⟩⟩
-
-/-- Galileo's spacetime `ℝ^{0+1}` glues hereditarily. -/
-theorem galileo_zero_hereditary : ∀ W, (galileo 0).AbsolutelyMinimalOn W :=
-  galileoOn_point_hereditary
 
 end GalileoPoint
 

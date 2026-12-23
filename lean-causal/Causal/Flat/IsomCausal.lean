@@ -64,7 +64,7 @@ framework, i.e. `prop:GX_espace_temps_topo` of ETT (`Causal/GXStructure.lean`) f
   absolutely minimal on every open set, and convex balls form a basis, so they are equal
   (`isomTransport_eq`).
 * Uniqueness of `flatCausality` is among **absolutely minimal** causalities, as in
-  `existsUnique_causality_GX_maximal` (ETT's SCOPE (d) there: without gluing it is false in
+  `existsUnique_causality_GX_maximal` (ETT's SCOPE (d) there: without gluing, for precausalities, it is false in
   general, `GX_maximal_not_unique`).
   The paper claims no uniqueness (l.484–492): this is extra content, not a strengthened paper
   hypothesis. With a covering chart it holds outright (`eq_flatCausality_of_covering_chart`).

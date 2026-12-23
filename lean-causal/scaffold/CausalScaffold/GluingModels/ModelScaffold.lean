@@ -23,7 +23,8 @@ graduates without it. The declarations here are proved in full (axioms: `propext
 
 ## SCOPE (disclosed)
 
-* No definition changes; OQ-95 and OQ-96 are not decided here.
+* Since the gluing field (DEC-308) the theorems of this file on a causality are instances of
+  `Causality.absolutelyMinimalOn`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

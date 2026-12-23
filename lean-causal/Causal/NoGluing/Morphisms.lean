@@ -14,17 +14,17 @@ Programme target `T-abs-gluing-retype` (DEC-167, DEC-309; `lean-causal/docs/GLUI
   `StrongMorphism`, `WeakMorphism`, `LocalIsomorphism`, `IsTimeFunction`; their bridges are
   `Causality.strongMorphism_iff_toPrecausality` and `…weakMorphism…` (field by field),
   `…localIsomorphism…` and `…isTimeFunction…`.
-* **`NoGluing.orderLine`** — the order of `ℝ` restricted to each open set, a precausality which does
-  not glue (`NoGluing.orderLine_not_glues`, `NoGluing.OrderLine`). It is the target of
+* **`orderLine`** — the order of `ℝ` restricted to each open set, a precausality which does
+  not glue (`orderLine_not_glues`, `NoGluing.OrderLine`). It is the target of
   the second reading of `defi:fonction_temps`, `Precausality.IsTimeFunctionOrder`, which therefore
-  moves with it: `NoGluing.Causality.IsTimeFunctionOrder` and its three theorems.
+  moves with it: `Causality.IsTimeFunctionOrder` and its three theorems.
 
 ## Hypothesis checklist
 
 | hypothesis | here |
 |---|---|
 | time function: a morphism to `(ℝ, ≤, <)` | ✓ carried, in both readings of DEC-12 |
-| a causality `C` on the source | ⚠ weakened: any precausality, except in `NoGluing.Causality.isTimeFunction_iff_order` |
+| a causality `C` on the source | ⚠ weakened: any precausality, except in `Causality.isTimeFunction_iff_order` |
 
 ## SCOPE (disclosed)
 
@@ -149,8 +149,6 @@ end Causality
 
 /-! ### The order of `ℝ` on each open set, and the time functions it reads -/
 
-namespace NoGluing
-
 /-- The order of `ℝ`, restricted to each open set: reading (b) of DEC-12, alternative. A precausality
 with an open chronology which does not glue (`NoGluing.OrderLine`). -/
 def orderLine : Precausality ℝ where
@@ -166,11 +164,9 @@ def orderLine : Precausality ℝ where
   le_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
   lt_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
 
-end NoGluing
-
-/-- `defi:fonction_temps`, reading (b) alternative: a strong morphism to `NoGluing.orderLine`. -/
+/-- `defi:fonction_temps`, reading (b) alternative: a strong morphism to `orderLine`. -/
 def Precausality.IsTimeFunctionOrder (P : Precausality M) (T : M → ℝ) : Prop :=
-  P.StrongMorphism NoGluing.orderLine T
+  P.StrongMorphism orderLine T
 
 namespace Precausality
 
@@ -215,8 +211,6 @@ theorem isTimeFunctionOrder_iff : P.IsTimeFunctionOrder T ↔ Continuous T ∧ I
 
 end Precausality
 
-namespace NoGluing
-
 variable {C : Causality M} {T : M → ℝ}
 
 /-- `Causality.IsTimeFunctionOrder`, restated: its target `orderLine` is a precausality. -/
@@ -251,7 +245,5 @@ theorem Causality.isTimeFunction_iff_order (hC : C.CausallyArcConnected) :
       exact this
     obtain ⟨c, hcV, rfl, rfl⟩ := ((hC V le_top _ _).2).1 hxy
     exact ⟨hlt _ _ (C.lt_mono le_top hxy), Causality.Icc_subset_of_curveOn C.isRelFamily_lt hc hcV hmaps⟩
-
-end NoGluing
 
 end Causal
