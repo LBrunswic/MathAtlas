@@ -107,6 +107,9 @@ Constructors that do not always glue:
 - `arcCausality` takes `∀ i, Continuous (γ i)`; its precausality form takes any arc.
 - `spokesCausality A` (`Causal/KBorelien.lean`) takes any set A, and gluing is proved for a cone.
   The definition takes the cone hypothesis, or its general form becomes a precausality.
+- `Causality.pullback` glues for an open map only; its general form is conditional too.
+- `Causal/DiamondConfinement.lean:572–585` builds a causality inside a proof, and by the planner's
+  argument (not in Lean) it does not glue. T-abs-gluing-pre-planes gives the theorem another witness.
 - `linearCausality X` becomes a precausality; it is a causality where a gluing proof is supplied.
 - `topEnlarge` and `topTotal` become precausality constructors.
 - `Causality.generated` asks for hereditary pieces, as lem:precausalite_engendre_minimale reads.
@@ -114,6 +117,10 @@ Constructors that do not always glue:
   `Causality.restrict`, `LocalCausality.diagonal`, `pushLocal` and `chartLocal`; step 1 prepares them.
 
 ## 4. Four steps
+
+The order is: the base of step 1 (T-abs-gluing-defs: its items 1 and 2), then step 2, which needs
+`Glues` in `Causal/Causality.lean`, then the sites of step 1 by groups (T-abs-gluing-pre-*), then
+steps 3 and 4.
 
 Steps 1 and 2 keep the library building throughout and may go in either order, but not at the same
 time, since step 1 is exclusive. Step 3 is atomic.
