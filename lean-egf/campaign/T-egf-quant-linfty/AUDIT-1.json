@@ -1,0 +1,64 @@
+{
+ "target": "T-egf-quant-linfty",
+ "package": "T-egf-quant-linfty",
+ "round": 1,
+ "auditor_round": 1,
+ "file": "scaffold/EGFScaffold/Quant/LInfty.lean",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, SCOPE says why (certified in its corrected form in EGF/UniversalFamily.lean). Quote main.tex:250-251 verbatim, line numbers right. The planned statements (a)-(c) are all present, none weakened; (b) is proved without the planned symmetry."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true clean; lake build EGFScaffold.Quant.LInfty ok; #print axioms on all 66 declarations: 61 [propext, Classical.choice, Quot.sound], 4 [propext, Quot.sound], 1 [propext]; typechecks beside `import EGF` (no name clash)"
+ },
+ "checks": {
+  "quantifiers": "Rate: refutes any r -> 0 bounding all bounded measurable mean-zero phi (from C >= 1 at each n). Inverse: refutes a finite C uniform in f. Boundedness makes the integrals genuine and the norms finite; phi = 0 satisfies both bounds, so it is not what refutes them. The witnesses are the centred indicator of A_n B and the centred ramp.",
+  "direction": "Kernel: images of the words. Transfer: kernel powers of the inverse moves (a.e., bounded measurable phi, constant weights); the refutations are applied to the inverse family.",
+  "tvDist": "EGF.tvDist is tvMass/2, equal to the setwise supremum for equal masses (tvDist_eq_iSup), so 1 is the maximum. The pointwise form needs NoAtoms and measurable singletons, not invertible or lambda-preserving moves.",
+  "small_sets": "No Mathlib lemma found by grep at the pin (NoAtoms, non-atomic, countablePartitionSet). Discharged on T^d, d >= 1. smallSets_needed refutes both conclusions on Bool.",
+  "symmetry": "The ramp runs on Phi_i and Phi_i^-1 (2p moves); its witness moves by at most 1 along each original move, so the conclusion is about the original kernel. The planned symmetric bounds are proved too: measurability, |f_n - int f_n dpi(x)| <= 1, int f_n <= n (sum p^k) lambda(B).",
+  "torus": "minimalMoves_l2_gap_no_linfty_theory: every b, no hypothesis, both sides in one statement, constants 23/2640 and 2640/23.",
+  "changed_plan_claims": "No planned form is claimed false; dropping the symmetry is a strengthening and is disclosed."
+ },
+ "scope_check": "no change attributable to this closer outside its file and campaign directory; the other entries of git status belong to lean-gx, papers/bbs and the sibling closers",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LInfty.lean:932-952",
+   "what": "LInftyCoin.moves, pol and pol_eq rebuild EGF.Coin.moves, Coin.pol and Coin.isEGFPolicy_pol (EGF/UniversalFamily.lean, already imported transitively): pol_eq says pol = Kernel.const Bool Coin.lam, which is Coin.pol by definition. The docstrings do not mention it.",
+   "fix": "State smallSets_needed for Coin.pol, with Coin.isEGFPolicy_pol, and drop the three; or keep them and say in the docstring that pol = Coin.pol, restated as an egfKernelConst."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LInfty.lean:466-473",
+   "what": "IsEGFPolicy.integral_eq_sum_of_measurable is the inner step hstrong of IsEGFPolicy.integral_ae_eq_sum (EGF/Alpha/Invariance.lean:535) and of kernelIntegral_ae_eq_sum (EGF/Alpha/Dirichlet.lean), extracted; neither is cited. No strict declaration states it, so this is not a duplicate statement.",
+   "fix": "Cite both in the docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LInfty.lean:36, 223, 403",
+   "what": "The clipped ramp is not credited: the plan and SYNTHESIS.md:1033-1035 give it as [D, after brunswic2026universality Thm 72].",
+   "fix": "Add 'after brunswic2026universality Thm 72 (v1, as the knowledge base records it)' to the wordRamp docstring or the (b) row."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LInfty.lean:39",
+   "what": "The table row for (c) says 'every torus family, every translation' without 'uniform weights'; torusUniformKernel_no_linfty_theory is for weights 1/p only. The theorem's own docstring says so.",
+   "fix": "Write 'every torus family with uniform weights, every translation'."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Quant/LInfty.lean:871",
+   "what": "Line over 100 columns.",
+   "fix": "Break it."
+  }
+ ]
+}

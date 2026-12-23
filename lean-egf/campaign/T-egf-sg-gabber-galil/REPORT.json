@@ -1,0 +1,95 @@
+{
+  "package": "T-egf-sg-gabber-galil",
+  "target": "T-egf-sg-gabber-galil",
+  "files": [
+    "scaffold/EGFScaffold/SpectralGap/GabberGalilTorus.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "labels": [
+    {
+      "label": "theo:spectral_gap_tori",
+      "tex_lines": [
+        810,
+        817
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "EGF.shearNbr_cases",
+        "EGF.gabberGalilTorus_sum_le",
+        "EGF.burgerMoves_normGap_sqrt_three",
+        "EGF.burgerMoves_gaps_sqrt_three",
+        "EGF.norm_markovOp₀_burgerMoves_zero",
+        "EGF.oneSidedGap_burgerMoves_zero_iff",
+        "EGF.spectralRadiusLt_burgerMoves_zero_iff",
+        "EGF.iSup_norm_markovOp₀_burgerMoves",
+        "EGF.ablSanov4_sharp",
+        "EGF.sqrt_three_div_two_lt_norm_unitShears"
+      ],
+      "hypotheses": [
+        {
+          "paper": "roadmap: the shears by 2 and their inverses",
+          "here": "weakened",
+          "note": "shears by any integers m, m' with |m m'| >= 4; Sanov4 is m = m' = 2"
+        },
+        {
+          "paper": "roadmap (1): non-negative l^2 sequences on Z^2 minus 0",
+          "here": "weakened",
+          "note": "any sign; stated on Z^2 with a 0 = 0"
+        },
+        {
+          "paper": "uniform weights 1/p",
+          "here": "carried",
+          "note": "constant weights 1/4; position-dependent weights are not covered"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "No finding about the paper's text: the target proves an effective form of the conclusion of the cited Theorem 5 (main.tex:810-817) for one kind of family, not the theorem.",
+        "Roadmap (3) asks for test functions 'along the free orbit'. At m = m' = 2 the orbit of the root is not free (EGF.shearNbr_word_fixes: a reduced word fixes the frequency (1, 2)); the test functions live on the embedded ternary tree of frequencies above (1, m). The value sqrt(3)/2 is unaffected."
+      ],
+      "questions": []
+    }
+  ],
+  "planned_statements": {
+    "(1)": [
+      "EGF.shearNbr_cases",
+      "EGF.sum_ggWeight_le",
+      "EGF.gabberGalilTorus_sum_le"
+    ],
+    "(2)": [
+      "EGF.burgerMoves_normGap_sqrt_three",
+      "EGF.burgerMoves_gaps_sqrt_three",
+      "EGF.ablSanov4_sharp"
+    ],
+    "(3)": [
+      "EGF.exists_test_burgerMoves",
+      "EGF.norm_markovOp₀_burgerMoves_zero",
+      "EGF.oneSidedGap_burgerMoves_zero_iff",
+      "EGF.spectralRadiusLt_burgerMoves_zero_iff",
+      "EGF.iSup_norm_markovOp₀_burgerMoves",
+      "EGF.ablSanov4_sharp"
+    ]
+  },
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "corrections": [],
+  "extra_decls": [
+    "EGF.shearRegion_cases",
+    "EGF.re_inner_markovOp_burgerMoves_zero",
+    "EGF.card_shearLevel",
+    "EGF.shearLevel_unique",
+    "EGF.avg_shearRadial",
+    "EGF.TorusFamily.norm_op_eq_burgerMoves"
+  ],
+  "kb_proposals": [
+    "Exact norm on T^2: for the shears by m, m' with |m m'| >= 4 and inverses, weights 1/4, ||P_b|| <= sqrt(3)/2 for every translation, equality at b = 0 (EGF.SpectralGap.GabberGalilTorus); the upper bound sums 2uv <= g u^2 + g^-1 v^2 move by move and reindexes by burgerPairing, no kernel on Z^2 x Z^2 needed.",
+    "Lower bounds on ||P_0|| without Kesten: a tree embedded in the frequencies (unique parent, three children) with the radial function 3^(-n/2) on M + 2 levels; the inner levels are an eigenvector, so only positivity is needed at the two boundary levels.",
+    "omega on natAbs with four sign splits and nonlinear atoms times out; split it into one-pair lemmas (EGF.shear_pair_lt, _gt, _ge, _up) and feed the products as atoms."
+  ],
+  "notes": "Case analysis checked numerically before formalizing: |z_i| <= 60, axes and diagonals included, m, m' in 1..7. The weight sum is <= 2 sqrt 3 at every z != 0 exactly when m m' >= 4 on that range; no failing z for the shears by 2 (patterns: three above and one below, or two above and two incomparable). For m m' < 4 only m = m' = 1 is refuted in Lean (EGF.sqrt_three_div_two_lt_norm_unitShears, from EGF.ablTU4_bounds). The module imports EGF.SpectralGap.EstimatorTorus for the ablation family. No name clash with EGF/ or the scaffold (61 names swept); axioms of all 61 checked. Nothing ported from GFNBounds."
+}

@@ -1443,7 +1443,8 @@ theorem ablSanov4_report : estimateTorus ablSanov4 ablSanov4Certs =
 /-- **Sanov4** = `{T^{±2}, U^{±2}}` (the shears by `2`, `EGF.burgerMoves 2 2`), constant weights
 `1/4`. Lower bound on the gap, N1 and N2, every translation: `51/2378 ≈ 0.02145` (Burger block
 at `(2, 2)`). Upper bound at zero translations: `218/1029 ≈ 0.212` (a 43-term test polynomial;
-Kesten's value `1 − √3/2 ≈ 0.134` is cited, not used). -/
+the sharp `1 − √3/2 ≈ 0.134`, for every translation and exact at zero translations, is
+`EGF.ablSanov4_sharp`, `EGF/SpectralGap/GabberGalilTorus.lean`). -/
 theorem ablSanov4_bounds :
     (∀ b, OneSidedGap (ablSanov4.op ablSanov4_valid b) (1 - 51 / 2378)) ∧
     (∀ b, NormGap (ablSanov4.op ablSanov4_valid b) (1 - 51 / 2378)) ∧

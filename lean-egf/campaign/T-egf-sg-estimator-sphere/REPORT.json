@@ -1,0 +1,350 @@
+{
+ "package": "T-egf-sg-estimator-sphere",
+ "target": "T-egf-sg-estimator-sphere",
+ "files": [
+  "scaffold/EGFScaffold/SpectralGap/EstimatorSphere.lean"
+ ],
+ "builds": true,
+ "build_checks": {
+  "lake_build": "flock /tmp/lean-egf-build.lock taskset -c 0-11 lake build EGFScaffold.SpectralGap.EstimatorSphere: success, 71 s for the module; nothing upstream rebuilt",
+  "warningAsError": "lake env lean -DwarningAsError=true: exit 0",
+  "axiom_sweep": "by hand: Lean.collectAxioms over every non-internal constant of the module, all of EGF/** imported beside it: propext, Classical.choice, Quot.sound only",
+  "name_clash": "none with EGF/** (compiled together)",
+  "data_check": "haarDecimals equals the 54 decimals of the config's Haar12 arm, and Haar2/Haar4 use its first two (script)"
+ },
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "named_props": [
+  "EGF.BourgainGamburdTheorem1",
+  "EGF.BourgainGamburdNorm",
+  "EGF.BenoistDeSaxceSO3",
+  "EGF.LPSVGates",
+  "EGF.LPSFloorSphere"
+ ],
+ "sides": "Every number is an upper bound on a gap (a lower bound on an operator quantity) or an exact refutation. There is no certified lower bound on a gap for any family; existence carries a named Prop as a hypothesis in the statement.",
+ "items": {
+  "data": [
+   "EGF.SphereFamily",
+   "EGF.SphereFamily.valid",
+   "EGF.SphereFamily.symmetric",
+   "EGF.SphereFamily.rot",
+   "EGF.SphereFamily.op",
+   "EGF.SphereFamily.kernel"
+  ],
+  "bridges (master's note)": [
+   "EGF.sphUnif",
+   "EGF.sphUnif_eq",
+   "EGF.sphUnif_two",
+   "EGF.sphUnif_six",
+   "EGF.isRotation_transpose",
+   "EGF.toSO3_transpose",
+   "EGF.SphereFamily.rot_eq",
+   "EGF.SphereFamily.op_eq",
+   "EGF.SphereFamily.kernel_eq",
+   "EGF.SphereFamily.rot_symm",
+   "EGF.SphereFamily.isSelfAdjoint_op",
+   "EGF.isAlgebraic_qsqrt2ToReal"
+  ],
+  "(1) upper bounds": [
+   "EGF.SphereFamily.rayleighCheck_sound",
+   "EGF.SphereFamily.normCheck_sound",
+   "EGF.SphereFamily.not_spectralRadiusLt_of_le_norm_sq",
+   "EGF.casoratian_twoTerm",
+   "EGF.not_spectralRadiusLt_of_twoTerm",
+   "EGF.SphereFamily.twoTermCheck_sound"
+  ],
+  "(2) exact refutations": [
+   "EGF.SphereFamily.norm_op_eq_one_of_two",
+   "EGF.SphereFamily.invariantCheck_sound",
+   "EGF.SphereFamilyNoGap",
+   "EGF.sphereFamilyNoGap_of_invariant"
+  ],
+  "(3) conditional existence": [
+   "EGF.trace_axis_entry",
+   "EGF.dense_of_trace_cert",
+   "EGF.qsqrt2NonInt_sound",
+   "EGF.SphereFamily.denseCheck_sound",
+   "EGF.SphereFamily.gap_of_dense_words",
+   "EGF.SphereFamily.hasNormGap_of_dense_words",
+   "EGF.SphereFamily.hasNormGap_of_symmetric_dense",
+   "EGF.SphereFamily.spectralRadiusLt_of_dense_words_bds"
+  ],
+  "(4) LPS, cited, primary unread": [
+   "EGF.SphereFamily.isVGates_sound"
+  ],
+  "(5) no lower bound": "by design: no such field in EGF.SphereReport",
+  "(6) instances": "see families",
+  "estimator": [
+   "EGF.SphereCerts",
+   "EGF.SphereReport",
+   "EGF.estimateSphere",
+   "EGF.SphereReport.Sound",
+   "EGF.estimateSphere_sound"
+  ]
+ },
+ "families": [
+  {
+   "family": "R6",
+   "data": "EGF.sphR6 = EGF.r6",
+   "N1_gap_upper": "(2 - sqrt2)/3",
+   "N2_gap_upper": "(2 - sqrt2)/3",
+   "radius_gap_upper": "(2 - sqrt2)/3",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphR6_valid",
+    "EGF.sphR6_report",
+    "EGF.sphR6_bounds",
+    "EGF.sphR6_eq",
+    "EGF.sphR6_op",
+    "EGF.sphR6_hasNormGap_of_r6_dense"
+   ]
+  },
+  {
+   "family": "R3",
+   "data": "EGF.sphR3 = EGF.r3",
+   "N1_gap_upper": "(2 - sqrt2)/3",
+   "N2_gap_upper": "1 - sqrt(1/2 + 2 sqrt2/9)",
+   "radius_gap_upper": "1 - sqrt(1/2 + 2 sqrt2/9) (non-symmetric; two-term recurrence)",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphR3_valid",
+    "EGF.sphR3_report",
+    "EGF.sphR3_bounds",
+    "EGF.sphR3_eq",
+    "EGF.sphR3_op"
+   ]
+  },
+  {
+   "family": "W6",
+   "data": "EGF.sphW6 = EGF.w6",
+   "N1_gap_upper": "4/15",
+   "N2_gap_upper": "4/15",
+   "radius_gap_upper": "4/15",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphW6_valid",
+    "EGF.sphW6_report",
+    "EGF.sphW6_bounds",
+    "EGF.sphW6_eq",
+    "EGF.sphW6_op"
+   ]
+  },
+  {
+   "family": "so3Witness",
+   "data": "EGF.sphWitness = EGF.so3Witness",
+   "N1_gap_upper": "1/5",
+   "N2_gap_upper": "1657/10000",
+   "radius_gap_upper": "1657/10000",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphWitness_valid",
+    "EGF.sphWitness_report",
+    "EGF.sphWitness_bounds",
+    "EGF.sphWitness_eq",
+    "EGF.sphWitness_op"
+   ]
+  },
+  {
+   "family": "so3Pair",
+   "data": "EGF.sphPair = EGF.so3Pair",
+   "N1_gap_upper": "1/5",
+   "N2_gap_upper": "0",
+   "radius_gap_upper": "1 - sqrt(4/5) (two-term recurrence)",
+   "exact": "||P0|| = 1",
+   "existence_conditional": "N3 at m = 2, radius < 1, N1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphPair_valid",
+    "EGF.sphPair_report",
+    "EGF.sphPair_bounds",
+    "EGF.sphPair_eq",
+    "EGF.sphPair_op"
+   ]
+  },
+  {
+   "family": "AxisZ",
+   "data": "EGF.sphAxisZ = EGF.axisZ",
+   "N1_gap_upper": "0",
+   "N2_gap_upper": "0",
+   "radius_gap_upper": "0",
+   "exact": "no gap in any notion, every constant weights; no N1 for measurable state-dependent weights",
+   "existence_conditional": "none",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphAxisZ_valid",
+    "EGF.sphAxisZ_report",
+    "EGF.sphAxisZ_noGap",
+    "EGF.sphAxisZ_eq",
+    "EGF.sphAxisZ_op"
+   ]
+  },
+  {
+   "family": "Oct6",
+   "data": "EGF.sphOct6 = EGF.oct6",
+   "N1_gap_upper": "0",
+   "N2_gap_upper": "0",
+   "radius_gap_upper": "0",
+   "exact": "as AxisZ",
+   "existence_conditional": "none",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphOct6_valid",
+    "EGF.sphOct6_report",
+    "EGF.sphOct6_noGap",
+    "EGF.sphOct6_eq",
+    "EGF.sphOct6_op"
+   ]
+  },
+  {
+   "family": "Haar2 (rounded)",
+   "data": "EGF.sphHaar2",
+   "N1_gap_upper": "553/10000",
+   "N2_gap_upper": "0",
+   "radius_gap_upper": "none certified",
+   "exact": "||P0|| = 1",
+   "existence_conditional": "N3 at m = 2, radius < 1, N1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphHaar2_valid",
+    "EGF.sphHaar2_report",
+    "EGF.sphHaar2_bounds"
+   ],
+   "N3": "||P0^2||^2 >= 877/1000",
+   "rounding": "exact rational rotations EGF.haarExact within 2e-6 entrywise of the config decimals (EGF.haarExact_dist, haarExact_dist_real); nothing claimed of the float matrices"
+  },
+  {
+   "family": "Haar4 (rounded)",
+   "data": "EGF.sphHaar4",
+   "N1_gap_upper": "553/10000",
+   "N2_gap_upper": "553/10000",
+   "radius_gap_upper": "553/10000",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphHaar4_valid",
+    "EGF.sphHaar4_report",
+    "EGF.sphHaar4_bounds"
+   ],
+   "rounding": "exact rational rotations EGF.haarExact within 2e-6 entrywise of the config decimals (EGF.haarExact_dist, haarExact_dist_real); nothing claimed of the float matrices"
+  },
+  {
+   "family": "Haar12 (rounded)",
+   "data": "EGF.sphHaar12",
+   "N1_gap_upper": "523/1000",
+   "N2_gap_upper": "2395/10000",
+   "radius_gap_upper": "2395/10000",
+   "exact": null,
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphHaar12_valid",
+    "EGF.sphHaar12_report",
+    "EGF.sphHaar12_bounds"
+   ],
+   "rounding": "exact rational rotations EGF.haarExact within 2e-6 entrywise of the config decimals (EGF.haarExact_dist, haarExact_dist_real); nothing claimed of the float matrices"
+  },
+  {
+   "family": "V-gates (comparison, not in the ablation)",
+   "data": "EGF.sphVGates = EGF.vGates",
+   "N1_gap_upper": "3626/10000",
+   "N2_gap_upper": "3626/10000",
+   "radius_gap_upper": "3626/10000",
+   "exact": "cited, primary unread [S]: ||P0|| = sqrt5/3 under EGF.LPSVGates and EGF.LPSFloorSphere",
+   "existence_conditional": "N2 (norm gap), radius < 1, summable L2-mixing, under EGF.BourgainGamburdTheorem1",
+   "certified_lower_bound": "none (by design)",
+   "theorems": [
+    "EGF.sphVGates_valid",
+    "EGF.sphVGates_report",
+    "EGF.sphVGates_bounds",
+    "EGF.sphVGates_eq",
+    "EGF.sphVGates_op"
+   ]
+  }
+ ],
+ "deviations": [
+  "Density is certified by one checker on traces (two word differences t, g: tr t - 1 not an algebraic integer of Q(sqrt2), and the axis cosine from tr(gt), tr(g t^T), tr g), not by looking for so3Witness's generators or citing r6_dense. It covers all nine dense families, the rounded Haar ones included, so these too get a conditional existence statement (for the rounded family only). The roadmap's route is kept as EGF.SphereFamily.hasNormGap_of_symmetric_dense and EGF.sphR6_hasNormGap_of_r6_dense.",
+  "Roadmap (3), 'algebraic and dense, any symmetry => radius < 1 under BenoistDeSaxceSO3', is replaced by dense differences of m-letter words with an explicit m. That some m exists for every dense algebraic family is [P], not formalized; the roadmap's form is neither proved nor refuted. BenoistDeSaxceSO3Printed is not used.",
+  "Existence is stated under BourgainGamburdTheorem1, which BourgainGamburdNorm implies, for any constant positive weights.",
+  "A test certificate carries a claimed v, checked to be at most the exact test value; v is the exact value for R6, R3, W6, so3Witness (N1) and so3Pair, and a rounded-down rational elsewhere.",
+  "Added: the two-term recurrence, which bounds the Gelfand radius of non-symmetric families (the master's advisory for R3, and new for so3Pair).",
+  "Better numerical test functions were left out for kernel time: so3Witness and so3Pair N1 at degree 8 (value about 0.8341), V-gates at degree 7 (about 0.6685), R3 norm at degree 6 (about 0.9405). These figures are floating-point, outside Lean."
+ ],
+ "labels": [
+  {
+   "label": "theo:spectral_gap_sphere",
+   "tex_lines": [
+    830,
+    834
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.estimateSphere_sound",
+    "EGF.SphereFamily.denseCheck_sound",
+    "EGF.SphereFamily.gap_of_dense_words",
+    "EGF.SphereFamily.hasNormGap_of_symmetric_dense"
+   ],
+   "hypotheses": [
+    {
+     "paper": "SO(d), algebraic entries",
+     "here": "strengthened",
+     "note": "d = 3, entries in Q(sqrt2)"
+    },
+    {
+     "paper": "generated group dense",
+     "here": "certified",
+     "note": "decided from traces for each family"
+    },
+    {
+     "paper": "stable under inverse",
+     "here": "weakened",
+     "note": "needed only for N2 when m > 1"
+    },
+    {
+     "paper": "alpha^i = 1/p",
+     "here": "weakened",
+     "note": "any constant positive rational weights"
+    },
+    {
+     "paper": "(none)",
+     "here": "added",
+     "note": "a named Prop, for every existence statement"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "The instances take constant weights 1/p, as the theorem does (main.tex:833); the ablation's runs use learned, state-dependent weights, which no bound here covers (only the AxisZ and Oct6 N1 refutations do). Reading taken: constant uniform weights, disclosed in SCOPE."
+   ]
+  }
+ ],
+ "corrections": "none found, none expected",
+ "extra_decls": [
+  "EGF.dense_of_trace_cert",
+  "EGF.trace_axis_entry",
+  "EGF.not_spectralRadiusLt_of_twoTerm",
+  "EGF.casoratian_twoTerm",
+  "EGF.hasOneSidedGap_avgOp_of_hasPowContraction",
+  "EGF.isAlgebraic_qsqrt2ToReal"
+ ],
+ "kb_proposals": [
+  "Density in SO(3) is decidable from traces: with t = k R_z(theta) k^-1, tr(gt) + tr(g t^T) - (tr t - 1) tr g = (3 - tr t)<u, g u>, so no axis is needed (EGF.dense_of_trace_cert); in Q(sqrt2), 2a or a^2 - 2b^2 not an integer shows a + b sqrt2 is not an algebraic integer.",
+  "A non-self-adjoint operator with T^2 x = a T x - b x (x, Tx independent) has Gelfand radius >= sqrt|b|: the Casoratian grows like b^m (EGF.not_spectralRadiusLt_of_twoTerm).",
+  "Kernel cost of sphere test polynomials: degree 5 with 6 terms and 4-6 rotations takes 10-15 s, degree 7-8 with 8-15 terms exceeds a minute; compiled #eval hides this.",
+  "A conjunct `forall (k : Type*)` inside a theorem's conjunction leaves universe metavariables when only another conjunct is used by rw: split it into its own theorem."
+ ],
+ "notes": "Imports EGF.SpectralGap.RefuteTorus besides the planned modules, for EGF.NoGapInAnyNotion. The module keeps 11 #eval lines (info only); each value is also a _report theorem checked by decide +kernel. Graduation is a file move."
+}

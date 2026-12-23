@@ -77,3 +77,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0068](entries/0068-quant-estimate.md) | pattern | Sample sizes for Algorithm 1's loss estimate: Hoeffding on path functionals, unbiased for the truncated occupation |
 | [0069](entries/0069-alpha-dirichlet.md) | pattern | Dirichlet and variance forms relative to an invariant measure, gap comparison c m/M, and mixing from a bounded density |
 | [0070](entries/0070-alpha-near-constant.md) | pattern | Near-constant weights: rho + delta < 1 gives the invariant density by a Neumann series, uniqueness, decay and universality |
+| [0071](entries/0071-quant-linfty.md) | pattern | No L-infinity theory for EGF kernels: total variation 1 from every point at every step, no bounded inverse, beside an L2 gap |
+| [0072](entries/0072-sg-gabber-galil.md) | pattern | The exact norm sqrt(3)/2 on the torus for shears by m, m' with abs(m m') >= 4, by weighted AM-GM, sharp at zero translations |
+| [0073](entries/0073-sg-estimator-sphere.md) | pattern | The spectral-gap estimator on the sphere: density from traces, radius bounds from a two-term recurrence, kernel costs |
