@@ -1,0 +1,76 @@
+{
+ "target": "T-egf-sg-cited-kesten",
+ "package": "T-egf-sg-cited-kesten",
+ "auditor_round": 2,
+ "round": 2,
+ "file": "scaffold/EGFScaffold/SpectralGap/CitedKesten.lean",
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "lean_file_verdict": "clean",
+ "report_verdict": "minor",
+ "notes_verdict": "minor",
+ "summary": "The major finding and the three minor findings of AUDIT-1 are fixed. The Lean file is clean; REPORT.json has one stale word. The master's notes contain no false mathematical statement about the Lean, but one note credits norm bounds to theorems that do not state them, and three further points need wording.",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. No conclusion uses Theorem B.3."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "declarations_probed": 129,
+  "method": "lake build of the module; lake env lean -DwarningAsError=true, no output; #print axioms on the 129 declarations found by a text scan"
+ },
+ "checks": [
+  "PardoTheoremB3Printed is the printed Theorem B.3: PSL(2,Z), t = ru with r = S and u = T, the set {t, t̄, u, ū} of four distinct elements (pardoGensTU_injective), weight 1/4, ρ the one-sided Rayleigh supremum of the right walk (§1.3.1), strict, 0.926762.",
+  "Certificate recomputed outside Lean from the file's list: 88 entries, all of determinant 1, distinct modulo ±1, in the ball of radius 6; norm squared 1939; the four coefficients add to 7190; quotient 7190/(4·1939) = 3595/3878 = 0.927024... > 0.926762. not_pardoTheoremB3Printed has no hypothesis.",
+  "norm_markovOp₀_stSL_ge: 79/85 at b = 0, no hypothesis; the same value as in AUDIT-1.",
+  "0.926762 occurs in the file only as the refuted printed value, and PardoTheoremB3Printed only in its definition, its refutation and the documentation.",
+  "PardoPSL2Bound's docstring is accurate and says that nothing in it is a proof. Recomputed: 0.96209 at radius 13; sphere sizes and type rules as in AUDIT-1.",
+  "Erratum numbers recomputed with exact quotients: {t, u}, radius 11, 2178 elements, 0.96179; {r, u}, radii 14, 18, 20: 0.96370, 0.96797, 0.96932.",
+  "Note T-egf-alpha-limits (curation.toml:11): each sentence follows from halfCircle_limits and the file's definitions. The absence of a sigma-finite equivalent invariant measure follows from the sixth conjunct.",
+  "Note T-egf-alpha-torus (curation.toml:51): ergodicity and universality hold in all three classes; 23a/660, exp(-2B)·23/2640, the translations and 23/2640 agree with the theorems; the assembled theorem is pointwise in the parameter. One precision below.",
+  "pardo2018cone.md, SYNTHESIS.md:140, round-2-summary.md:29, INDEX.md and refs.jsonl: the withdrawal is correct and the cited names exist. Two wordings below."
+ ],
+ "findings": [
+  {
+   "part": "A",
+   "severity": "minor",
+   "where": "campaign/T-egf-sg-cited-kesten/REPORT.json labels[0].questions[1]",
+   "what": "'the sixth Prop (KalubaNowakSL3)': there are now five.",
+   "fix": "Write 'the added fifth Prop'."
+  },
+  {
+   "part": "B",
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:61",
+   "what": "The note credits ||P_b|| < 0.9824815 to EGF.minimalMoves_gaps_of_pardo and ||P_b|| <= 1 - 0.157999(d-2)/(2d(d-1)) to EGF.elemSL_gaps_of_kkn. Those theorems state the kernel's gap notions and mixing-coefficient bounds, not the operator norm. For the elementary moves the note also omits the uniform weights and 'every translation'.",
+   "fix": "Cite EGF.norm_markovOp₀_minimalMoves_lt and EGF.norm_markovOp₀_elemSL_le_of_kkn for the norms, and the two _gaps_ theorems for the gap notions and mixing. Add 'with uniform weights at every translation' to the second."
+  },
+  {
+   "part": "B",
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:51",
+   "what": "For softmax weights, 'gap exp(-2B) 23/2640' does not say in which space. The theorem bounds the operator on mean-zero functions of L2(lambda-hat), lambda-hat the explicit invariant probability with density in [exp(-2B), exp(2B)], in general not lambda. Next to class 1, whose gap is in L2(lambda), it reads as the same space.",
+   "fix": "Write 'gap exp(-2B) 23/2640 in L2(lambda-hat), lambda-hat the invariant probability proportional to sum_i exp(s_i) lambda'."
+  },
+  {
+   "part": "B",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/notes/pardo2018cone.md:194 and :190",
+   "what": "Line 194: 'The type function behind B.3 inherits the error' reverses the order. The successor rules of Theorem B.1 (Table 3) are wrong, and B.2 and B.3 are both derived from them. Line 190 still recommends checking 'the 6 + 3 inequalities printed here'; the 3 are those of B.3.",
+   "fix": "Line 194: 'The successor rules of Theorem B.1 (Table 3) are wrong; B.2 and B.3 both use them: B.2 counts 10 elements at distance 2, there are 8.' Line 190: 'the 6 inequalities of Theorem 4.3'."
+  },
+  {
+   "part": "B",
+   "severity": "minor",
+   "where": "references/egf-spectral-gap/notes/kaluba2018certifying.md:125-127",
+   "what": "Still imprecise. The lines list (1−δ)λ₀ as certified lower bounds, while the caption of Table 1, quoted at line 32 of the same note, certifies λ > (1−δ)λ₀ − prec − 2^m‖r‖₁. The κ test cannot decide: 0.2799 and 0.279899996 both give κ = 0.215986, printed 0.21599. That is rounded up although the caption says 'down-rounded', so κ cannot support the last digits either. For SL(3,Z) the difference is about 3.4e-9, but it is the reason 0.976675 is not reached. For SL(5,Z), with ‖r‖₁ < 2.0e-4 and 2^m = 4, the caption gives 2.6492, not 2.65000; the printed κ = 0.36400 does match 2.65, so the table does not settle which value the authors certify.",
+   "fix": "Write '(1−δ)λ₀ = 0.27990, 0.54050, 1.31500, 2.65000; the certified bound is this minus prec + 2^m‖r‖₁ (line 32); for SL(3,Z) at d = 2, 0.279899996 by kaluba2018property §5.1 and Definition 4.8'."
+  }
+ ]
+}

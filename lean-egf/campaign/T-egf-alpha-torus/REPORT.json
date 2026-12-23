@@ -1,0 +1,151 @@
+{
+ "package": "T-egf-alpha-torus",
+ "target": "T-egf-alpha-torus",
+ "files": [
+  "scaffold/EGFScaffold/Alpha/Torus.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": {
+  "method": "scratch file outside the repository importing EGF and EGFScaffold.Alpha.Torus together (also the kb 0039 name-clash check), Lean.collectAxioms on every constant of the module",
+  "outside_standard": [],
+  "result": "every constant depends on a subset of [propext, Classical.choice, Quot.sound]"
+ },
+ "gate": "Not run. `lake env lean -DwarningAsError=true` on the file: no output. `lake build EGFScaffold.Alpha.Torus` built only this module.",
+ "planned_statements": {
+  "input": [
+   "EGF.HasUniformTorusGap",
+   "EGF.hasUniformTorusGap_minimalMoves"
+  ],
+  "(1)": [
+   "EGF.TorusPreservingClass",
+   "EGF.TorusPreservingClass.mixing_universal",
+   "EGF.minimalMoves_lambdaPreserving"
+  ],
+  "(2)": [
+   "EGF.softmaxWeights",
+   "EGF.IsPairedTranslation",
+   "EGF.TorusEdgeLogits",
+   "EGF.TorusEdgeLogits.mixing_universal",
+   "EGF.minimalMoves_edgeLogits",
+   "EGF.isPairedTranslation_iff",
+   "EGF.pairedTranslations",
+   "EGF.isPairedTranslation_minimalMoves_iff"
+  ],
+  "(3)": [
+   "EGF.TorusNearUniform",
+   "EGF.TorusNearUniform.pos",
+   "EGF.TorusNearUniform.invariant_universal",
+   "EGF.minimalMoves_nearUniform",
+   "EGF.torusNearUniform_softmaxWeights",
+   "EGF.minimalMoves_nearUniform_of_logits"
+  ],
+  "(4)": [
+   "EGF.affineToroidalFamily_minimalMoves_alpha",
+   "EGF.InTorusAlphaClass",
+   "EGF.InTorusAlphaClass.isUniversalPolicy",
+   "EGF.InTorusAlphaClass.isUniversalFamilyEps",
+   "EGF.fixedHeadModel",
+   "EGF.InTorusAlphaClass.isUniversalFamilyEps_fixedHeadModel"
+  ],
+  "(4, optional)": [
+   "EGF.hasUniformTorusGap_burgerMoves",
+   "EGF.hasUniformTorusGap_burgerMoves_sqrt_three",
+   "EGF.burgerGap_mem",
+   "EGF.burgerMoves_alpha_universal"
+  ],
+  "instances": [
+   "EGF.exists_nonconstant_preserving",
+   "EGF.exists_nonconstant_edgeLogits",
+   "EGF.exists_nonconstant_nearUniform"
+  ]
+ },
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "tex_lines": [
+    291,
+    292
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "EGF.affineToroidalFamily_minimalMoves_alpha",
+    "EGF.InTorusAlphaClass.isUniversalFamilyEps",
+    "EGF.minimalMoves_lambdaPreserving",
+    "EGF.minimalMoves_edgeLogits",
+    "EGF.minimalMoves_nearUniform"
+   ],
+   "hypotheses": [
+    {
+     "paper": "moves in Aff(T^d), any d and p",
+     "here": "strengthened",
+     "note": "d = 2, p = 4, linear parts S^{+-1}, T^{+-1} in the headline; the generic theorems take any d, p and a uniform gap g at every translation"
+    },
+    {
+     "paper": "translation parts are parameters (:288)",
+     "here": "carried in classes 1 and 3, strengthened in class 2",
+     "note": "class 2 needs b_{bar i} = -A_i^{-1} b_i: two free translations out of four, bijectively"
+    },
+    {
+     "paper": "softmax head alpha",
+     "here": "strengthened",
+     "note": "alpha lies in one of the three classes"
+    },
+    {
+     "paper": "mild technical assumptions",
+     "here": "replaced",
+     "note": "the family is eps-universal if the model realizes the head of one parameter in a class together with outflows dense in the non-negative cone of L2 (C-31's richness, at alpha instead of 1/p)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No printed statement is refuted or corrected here; no corrections entry is anchored. The results strengthen Theorem 3.5 at state-dependent policies (DEC-303: new iteration)."
+   ],
+   "questions": []
+  }
+ ],
+ "constants": {
+  "(1)": "c = 4a: 4a(1 - 23/2640) + 1 - 4a = 1 - 4a*23/2640 = 1 - 23a/660. Confirmed. a <= 1/4 is derived from the sum, not assumed.",
+  "(2)": "a/A = e^{-B}/e^{B}: 1 - e^{-2B}*23/2640; density of lambda-hat in [e^{-2B}, e^{2B}]; gamma_n <= e^{4B}(1 - e^{-2B}*23/2640)^{2n}. Confirmed.",
+  "(3)": "1 - rho - delta = 23/2640 - delta: |h - 1|_2 <= delta/(23/2640 - delta). Confirmed.",
+  "smallness of class 3": "23/2640 = 0.00871 bounds the SUM of the four sup deviations from 1/4: equal deviations are below 0.00218, under 0.9% of 1/4. Logits with |s_i| <= 1/240 suffice (proved), with no symmetry; the bound e^{2B} - 1 < 23/2640 behind it allows B up to about 0.00434. Class 3 is a small perturbation result."
+ },
+ "deviations": [
+  "The planned hypothesis a <= 1/4 is dropped (it follows).",
+  "(3) gives positivity of the weights from delta < 23/2640 <= 1/4, so no positivity hypothesis; it adds the conditional summable mixing when h is bounded above.",
+  "(1)-(3) are first proved for any d, p, moves and gap g (g <= 1/p in class 3), then specialized.",
+  "Added beyond the plan: family-level eps-universality with a state-dependent head, the logits criterion for class 3, the bijection of paired translations with two free ones.",
+  "The Burger form is a universality bundle at both constants; its explicit gaps are the generic theorems at g = (3 - 2 sqrt 2)/8 and g = 1 - sqrt 3/2 (|m m'| >= 4).",
+  "The file is 1090 lines against the 350-500 planned; the instances are about 410 of them."
+ ],
+ "instances": {
+  "class 1": "EGF.exists_nonconstant_preserving, every b: alpha = (1/4 + u/4, 1/4 - u/4, 1/4, 1/4), u(x) = |2x - e| with e = e(b) (Phi_1^{-1} y = e - Phi_0^{-1} y since S^2 = -1); a = 1/8, gamma_n <= (1 - 23/5280)^{2n}.",
+  "class 2": "EGF.exists_nonconstant_edgeLogits, every pair of free translations and every B > 0: logits (v, v o Phi_0^{-1}, 0, 0), v(x) = 2B|x - q|, q a fixed point of Phi_0; lambda-hat != lambda and lambda pi != lambda.",
+  "class 3": "EGF.exists_nonconstant_nearUniform, every b and every 0 < t < 23/2640: alpha = (1/4 + t u, 1/4 - t u, 1/4, 1/4), u(x) = |x - q|, delta = t; lambda pi != lambda.",
+  "non-constant means": "IsNonconstantHead: no constant vector w has alpha_i = w_i a.e. for all i (stronger than taking two values at points). The class membership and the conclusions are conjuncts, for the flows of an explicit affine toroidal model (fixedHeadModel)."
+ },
+ "extra_decls": [
+  "EGF.exists_two_nsmul_eq",
+  "EGF.norm_torus_le",
+  "EGF.exists_symm_one_eq_sub",
+  "EGF.torusEdgeLogits_edgeLogits",
+  "EGF.hasUniformTorusGap_of_complex"
+ ],
+ "kb_proposals": [
+  "State-dependent weights on T^2: feed a gap g at every translation (HasUniformTorusGap) to the three classes; the moves b_0, b_1 of S, S^{-1} differ by a point reflection of the preimages (S^2 = -1), which gives lambda-preserving tilts u(x) = |2x - e| at every translation, and paired translations are two free ones; class 3 is tiny (logits within 1/240)."
+ ],
+ "notes": "Imports only graduated EGF modules. The scaffold siblings Alpha/Limits.lean and SpectralGap/CitedKesten.lean are not imported; names were checked against EGF only, not against them.",
+ "fix_rounds": [
+  {
+   "round": 1,
+   "audit": "AUDIT-1.json (major)",
+   "changes": [
+    "major: EGF.affineToroidalFamily_minimalMoves_alpha was stated as `forall F in the family, exists theta with flow theta = F and (class of alpha_theta -> conclusions)`, so the conclusions held only for a parameter chosen by the theorem. It is now `forall theta : M.Theta`, about (M.flow minimalMoves theta).policy: the conclusions hold for every parameter whose head lies in a class. Docstring updated. The form over F in the family is dropped, not kept as a corollary: for any theta with flow theta = F it is a rewrite of the new statement.",
+    "same pattern searched in the other family-level statements, none found: InTorusAlphaClass.isUniversalFamilyEps takes theta_0 from the reader (its `exists theta` is in the richness hypothesis, where it belongs); burgerMoves_alpha_universal has no parameter; the three instances state their conclusions for every F of the family, with the head named.",
+    "minor 1: the table row for (4) reworded as the audit asks.",
+    "minor 2: exists_two_nsmul_eq now uses Mathlib's DivisibleBy instance."
+   ]
+  }
+ ]
+}

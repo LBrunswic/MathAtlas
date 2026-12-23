@@ -1,0 +1,52 @@
+{
+ "target": "T-egf-alpha-limits",
+ "package": "T-egf-alpha-limits",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/Alpha/Limits.lean",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial. The file proves that the theorem's hypothesis fails for one ergodic EGF with weights in [1/3,2/3]; SCOPE says the theorem, the universality of this policy and the existence of an invariant probability are not decided."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "checked": [
+  "lake build EGFScaffold.Alpha.Limits succeeds; lake env lean -DwarningAsError=true is silent; #print axioms on all 87 declarations with EGF imported: 86 on propext, Classical.choice, Quot.sound, 1 on propext, Quot.sound; REPORT's 87 names are exactly the file's.",
+  "mutuallySingular_of_not_coboundary, by hand: T-invariance of J = p phi - (q phi) o T gives J = c; c >= 0 gives F o T - F <= log(p/q) for F = log(q phi), c <= 0 the reverse; zero mean and ae_eq_of_comp_sub_le (truncation, Fatou, no integrability of F) turn the inequality into equality, so c = 0 and p/(q o T) = phi o T/phi; phi is integrable because nu is finite. Pure types come from Kozlov's bind_withDensity_rnDeriv_eq. Zero mean is used only to turn the inequality into equality, and is needed (with drift, Thm 3.1(2)(i)-(ii) gives densities without a coboundary). Integrability is a visible hypothesis, so the Bochner junk value 0 is not used. Ergodicity, finiteness of lambda and 0 < p < 1 are visible; none of them decides the conclusion.",
+  "Half-circle cocycle, by hand: log h_ex = +-log 2 gives G o R = -G, G o R^2 = G, 2 theta irrational, G constant, G = -G, contradiction with G != 0. Correct. The source's stronger claim (ergodic cocycle) is not claimed.",
+  "The two Props are restrictions implied by the quoted source (conze2000marches Cor. 5.8 and 5.3, checked in the PDF text). Composition by T is written T there ('L'operateur de composition par T sera encore note T'), so h = p/(q o T) is right; the walk goes to Tx with probability p(x): compiled probe, halfCirclePolicy theta x = p(x) delta_{x+theta} + (1-p(x)) delta_{x-theta}. The integrable phi reading is Thm 3.1(2)(iii). Neither is vacuous: the coboundary premise is proved to hold.",
+  "h_theta: p, q o T in {1/3,2/3}, so the values are 1/2, 1, 2. The plan's 'four values' is wrong, the REPORT is right.",
+  "(4) CzudekNonUniqueness against the PDF: d >= 2, rational independence, analyticity of the lift, symmetry (4), 0 < p < 1, two distinct ergodic stationary probabilities: implied by Theorem 1(2) (an extreme invariant probability is IsKernelErgodic). The proof of exists_singular_ergodic_of_czudek is not vacuous modulo the Prop.",
+  "(5): evaluating D at its minimum is correct and needs neither continuity of r nor measurability of alpha. (6): through IsEGFPolicy.pow_apply_eq_one; lambda != 0 is needed and visible. (7): Dirac mass and the instance at b = 0 as claimed.",
+  "Quotes and line numbers main.tex:262, :775, v2 l.903 at c48e1dd verified. SCOPE lies within the first 8000 characters. No re-proof of an EGF or Mathlib lemma found (isKernelErgodic_dirac generalizes the StoppingBool one, disclosed).",
+  "git status: nothing by this closer outside its two paths; Alpha/Torus.lean, SpectralGap/ and lean-gx files belong to other targets."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Alpha/Limits.lean:12 (title), :61-62, :913",
+   "what": "'no invariant lamHat ~ lambda' and 'the absence of lamHat' are false without 'finite' (or sigma-finite): infinity * volume is invariant under halfCirclePolicy theta and equivalent to volume, for every theta (compiled probe; same phenomenon as EGF's invariant_top_smul, EGF/Alpha/Invariance.lean). The printed definition main.tex:262, quoted just below, does not ask for finiteness. The theorems are correct: they say IsFiniteMeasure or SigmaFinite, and not_isSummablyL2Mixing treats the infinite case.",
+   "fix": "Write 'no finite (nor sigma-finite) invariant lamHat ~ lambda' in the title and at :62 and :913, and add one SCOPE sentence: infinity * lambda is invariant, and is excluded by the summability clause only."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Alpha/Limits.lean:943-947",
+   "what": "The docstring says irrationality is needed in both Props. For ConzeGuivarchCor58Instance the theorem gives only invariance of volume at theta = 0; the Prop also has the premise that h_0 is not an integrable coboundary, which is neither stated nor mentioned. The claim is true (compiled probe: h_0 = p/q is 2 or 1/2 while phi o T/phi = 1).",
+   "fix": "Add the conjunct ¬ IsIntegrableMulCoboundary (circleRot 0) volume (cgH (circleRot 0) halfP), or restrict the sentence to the cocycle Prop and the conclusions of (3)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/Alpha/Limits.lean:367",
+   "what": "The quotation of Thm 3.1(2)(iii) drops the source's parenthesis without a mark; the source reads 'h (donc aussi p/q) est un cobord multiplicatif de la forme h = T phi/phi, avec phi > 0 et mu-integrable'.",
+   "fix": "Quote it in full or put (…) after h."
+  }
+ ]
+}

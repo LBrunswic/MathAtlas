@@ -1,0 +1,56 @@
+{
+ "target": "T-egf-quant-families",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "file": "lean-egf/EGF/Quant/Families.lean",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial in the REPORT, rightly; SCOPE says why."
+  },
+  {
+   "label": "theo:universality_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial in the REPORT, rightly; SCOPE says why."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the graduated file: exit 0, no output. collectAxioms on the module's 59 non-internal constants, through import EGF: standard only. Every fully qualified declaration the REPORT names resolves. No lake build (dispatch)."
+ },
+ "audit_1_findings": [
+  {
+   "n": 1,
+   "status": "closed",
+   "note": "Fixed: ablST2_hasQuantRate is at 2/(1 - sqrt(1 - 51/38048)) = 2983.16, N0 = 2, from the certified contraction of the square; ablST2_hasQuantRate_rat derives 152192/51 = 2984.16 by mono; conjunct 8 of ablation_quantitative_universality uses the exact constant, and its docstring and the table agree."
+  },
+  {
+   "n": 2,
+   "status": "closed",
+   "note": "Fixed in the module and in REPORT for both labels; the universality row is now 'changed'."
+  },
+  {
+   "n": 3,
+   "status": "closed",
+   "note": "Fixed."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:51 (row theo:universality_tori)",
+   "what": "The note gives mass 'at most M K log(||phi||_2/epsilon)' and cites EGF.ablation_quantitative_universality, whose bound is M ceil(K log(||phi||_2/epsilon)). The bound without the ceiling is that of the abl..._hasQuantRate theorems, with log+ (as printed it is negative when ||phi||_2 < epsilon). F_term <= M lambda and phi in L2 are not said.",
+   "fix": "Write 'for F_term <= M lambda and phi in L2(lambda), mass at most M ceil(K log(||phi||_2/epsilon))' for that citation, or cite EGF.HasQuantRate with M K log+(||phi||_2/epsilon).",
+   "scope": "curation"
+  }
+ ],
+ "observations": [
+  "The curation note of row theo:universality_sphere is right."
+ ]
+}

@@ -83,3 +83,6 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0074](entries/0074-alpha-conductance.md) | pattern | Edge-symmetric conductances: an explicit reversible invariant measure and the gap 1 - (a/A)(1 - r), the softmax form |
 | [0075](entries/0075-quant-exact.md) | pattern | Exact outflows: the Green solution, the least mass, and by the closed graph a bounded source with none on the torus |
 | [0076](entries/0076-quant-families.md) | pattern | Quantitative universality family by family: one rate constant K per policy, the ablation's torus families, the sphere conditionally |
+| [0077](entries/0077-alpha-torus.md) | pattern | State-dependent weights on the torus: three classes with a certified gap at the minimal four moves, and non-constant instances |
+| [0078](entries/0078-alpha-limits.md) | pattern | What positive weights do not give: an ergodic EGF on the circle with no finite equivalent invariant measure, no contraction on average, no irreducibility |
+| [0079](entries/0079-sg-cited-kesten.md) | pattern | Norms on the torus from the regular representation, under named cited Props; a published theorem refuted by a finite certificate |

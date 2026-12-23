@@ -1,0 +1,58 @@
+{
+ "target": "T-egf-alpha-dirichlet",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "file": "lean-egf/EGF/Alpha/Dirichlet.lean",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial in the REPORT, rightly; SCOPE says why."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the graduated file: exit 0, no output. collectAxioms on the module's 98 non-internal constants, through import EGF: standard only. Every fully qualified declaration the REPORT names resolves. No lake build (dispatch)."
+ },
+ "audit_1_findings": [
+  {
+   "n": 1,
+   "status": "closed",
+   "note": "Fixed. Docstring (4) and REPORT separate the two operators; isSummablyL2Mixing_of_invariant_density_le is the anchor. The o, y_k, z_k chain was rechecked by hand: lambda-hat = (1, q_k, q_k) is invariant for sum q_k = 1/2, lambda-hat <= lambda, gamma_1 is at least of order k for every k. Labelled as not in Lean."
+  },
+  {
+   "n": 2,
+   "status": "closed",
+   "note": "Fixed. witness now has w >= 0, sum w = 1, both one-sided bounds, both Gelfand radii and ergodicity; the docstring matches its conjuncts one by one. spectralRadiusLt_transferOp0 is the hypothesis of (4), derived from normGap_transferOp0."
+  },
+  {
+   "n": 3,
+   "status": "closed",
+   "note": "Fixed: :155, :161 and :225 say what the row says. LambdaPreserving.lean:49 is corrected too."
+  },
+  {
+   "n": 4,
+   "status": "closed",
+   "note": "Fixed in the checklist, SCOPE and REPORT."
+  },
+  {
+   "n": 5,
+   "status": "closed",
+   "note": "Fixed: lemma dropped, no reference to it left in EGF/, the scaffold or the kb."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19 (row def:summably_mixing)",
+   "what": "The note credits 'summable mixing with an explicit rate, ergodicity and universality' to EGF.IsEGFPolicy.mixing_universal_of_bounds, which states no rate: the rate is EGF.IsEGFPolicy.mixingCoeff_le_of_bounds. It also omits the hypotheses that carry the result: lambda-preserving moves, m > 0, c > 0 and a norm gap r < 1 of the constant-weight policy.",
+   "fix": "Write: 'for lambda-preserving moves, m, c > 0 and a norm gap r < 1 of the constant-weight policy, gamma_n <= (M^2/m)(1 - (c^2 m/M)(1 - r^2))^n (EGF.IsEGFPolicy.mixingCoeff_le_of_bounds), hence summable mixing, ergodicity and universality (EGF.IsEGFPolicy.mixing_universal_of_bounds)'.",
+   "scope": "curation"
+  }
+ ],
+ "observations": []
+}

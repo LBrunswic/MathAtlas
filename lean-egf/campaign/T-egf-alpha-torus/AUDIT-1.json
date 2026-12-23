@@ -1,0 +1,38 @@
+{
+ "target": "T-egf-alpha-torus",
+ "auditor_round": 1,
+ "verdict": "major",
+ "summary": "One major finding, in the statement of the assembly (4): it reads `forall F in the family, exists theta with flow theta = F and (class of alpha_theta -> conclusions)`, where the plan needs `forall theta`. The fix is one line and was typechecked with the closer's own proof. Everything else checked is sound: constants, the generic and minimal-moves theorems, the pairing bijection, the three instances, the mark, the docstring contract, scope. The mathematics of (4) is already in the file (minimalMoves_lambdaPreserving, minimalMoves_edgeLogits, minimalMoves_nearUniform with isEGFPolicy_flow).",
+ "labels": [
+  {"label": "theo:universality_tori", "faithful": true, "marked_correctly": true, "notes": "Unmarked and `partial`, as it should be: d = 2, p = 4 and a head in one of three classes are disclosed in the checklist, SCOPE and REPORT. The record form stays EGF.universality_tori_of_record. The major finding is against planned statement (4), not against a claim of certification of the label."}
+ ],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard", "method": "lake build EGFScaffold.Alpha.Torus (3231 jobs, ok); lake env lean -DwarningAsError=true on the file, no output; collectAxioms on all 109 constants of the module, imported together with EGF: none beyond propext, Classical.choice, Quot.sound; no name clash with EGF"},
+ "checked": {
+  "constants": "4a*23/2640 = 23a/660; a <= 1/4 from the sum; at a = 1/8, 23/5280. e^{-B}/e^{B} = e^{-2B}, so 1 - e^{-2B}*23/2640, density in [e^{-2B}, e^{2B}], prefactor e^{4B}. 1 - rho = 23/2640 gives delta/(23/2640 - delta). |s_i| <= 1/240: the sum of deviations is <= e^{1/120} - 1 = 0.008368 < 23/2640 = 0.008712. Burger constants 0.02145 (1/46.6) and 0.13397.",
+  "classes": "HasUniformTorusGap quantifies over every b and is discharged by minimalMoves_gaps. The three structures say what the plan says; g <= 1/p is a visible hypothesis of class 3 and gives the positivity of the weights (23/2640 <= 1/4).",
+  "pairing": "isPairedTranslation_iff is an equivalence with the inverse-move identity; isPairedTranslation_minimalMoves_iff gives existence and uniqueness of (c0, c1), hence the bijection.",
+  "family": "InTorusAlphaClass.isUniversalFamilyEps is about affineToroidalFamily A M. Richness is C-31's with the head alpha_{theta0} in place of 1/p: some theta with the same b, the same alpha and scalar head f, for f in a set dense in the non-negative L2 cone. It is satisfiable (fixedHeadModel, all non-negative L2 heads). SCOPE says that nothing places a trained model in a class.",
+  "class 1 instance": "Phi_0^{-1}y = S^{-1}(y - b0) and Phi_1^{-1}y = S(y - b1) = -S^{-1}y - S b1 = e - Phi_0^{-1}y with e = -S b1 - S^{-1} b0. u(e - x) = |2e - 2x - e| = |e - 2x| = u(x). So S_alpha(y) = 1 + (u(Phi_0^{-1}y) - u(Phi_1^{-1}y))/4 = 1 at every y and for every b. Also confirmed numerically at five random (b, y). u <= 1/2 gives alpha_i >= 1/8. Sum 1 and continuity hold.",
+  "class 2 instance": "s_1(Phi_0 x) = v(x) = s_0(x); s_0(Phi_1 x) = v(Phi_0^{-1}x) = s_1(x) by pairing. Fixed point: 2 q0 = c00 - c01, q1 = q0 + c01. |x| <= 1/2 gives 0 <= v <= B. The sum of exp s is 4 at q and > 4 at another point, so lambda-hat != lambda; lambda pi != lambda by uniqueness.",
+  "class 3 instance": "deviations (t/2, t/2, 0, 0), sum t; S_alpha(Phi_0 q) = 1 - t u(e - q) < 1, so lambda pi != lambda.",
+  "non-constant": "IsNonconstantHead excludes a.e. equality with any constant vector; proved by continuity and full support. Class membership and conclusions are conjuncts of each instance.",
+  "plan changes": "No planned form is claimed false. The deviations listed in the REPORT agree with the plan's text (a <= 1/4 dropped because it follows). The assembly's quantifier is not listed.",
+  "docstring": "Quotes of main.tex:288 and :291 are verbatim; :293 and :1022 point at the right text. Labels are within 4000 characters and SCOPE within 8000. Class 3 is presented as a small perturbation result.",
+  "length": "1091 lines against 350-500 planned, disclosed; about 410 are the instances. No large re-proof of a library result was found.",
+  "scope": "git status shows only the dispatched file, the campaign directory, and other closers' files."
+ },
+ "findings": [
+  {"severity": "major",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Torus.lean:577-602 (affineToroidalFamily_minimalMoves_alpha); docstring :566-576; table :38",
+   "what": "The class hypotheses sit under `exists theta`, so the theorem gives conclusions only for a parameter it chooses, not for the parameter the reader has. Planned (4) is about the flows whose head lies in a class, i.e. every theta. Two parameters can give the same flow with one head in a class and the other in none. Example at b = 0: Phi_0 and Phi_1 agree at x0 = (1/2, 0). Take the class 2 instance with B large enough that it is not in class 3, and move a small mass from alpha_1 to alpha_0 at x0 only. The kernel is unchanged, but the new head breaks the ratio condition alpha_0(x0)/alpha_1(x0) = alpha_1(x1)/alpha_0(x1), x1 = (0, 1/2), so it is not in class 2; it is not in class 1 (lambda pi != lambda) nor in class 3. For the model with both heads, that second parameter satisfies the statement with all three implications empty. The loss comes only from null-set changes of the head, and the conclusions do hold at each theta by the three minimalMoves theorems, but the headline does not state them and the REPORT does not disclose it.",
+   "fix": "State it as `forall theta : M.Theta, (forall a, TorusPreservingClass ... (M.b theta) a (M.alpha theta) -> ...) /\\ ... /\\ ...` with `(M.flow minimalMoves theta).policy` for F.policy. The proof becomes `intro theta`, dropping `theta, rfl` from the refine. This was typechecked in a scratch probe, since deleted. Keep `forall F in affineToroidalFamily` as a corollary only if wanted. Change the docstring to `for every parameter theta of a model M`, and update REPORT.json."},
+  {"severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Torus.lean:38",
+   "what": "The table row `(4) every flow of the family of a model, in each class` can be read as saying that every flow of the family lies in a class, which SCOPE denies.",
+   "fix": "`(4) for every parameter of a model whose head lies in one of the classes, the conclusions of that class`."},
+  {"severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/Torus.lean:690-698",
+   "what": "exists_two_nsmul_eq re-proves the divisibility of the torus, which Mathlib gives by the instance DivisibleBy (AddCircle p) Z and its Pi instance.",
+   "fix": "`⟨DivisibleBy.div y (2:ℤ), by rw [← natCast_zsmul]; exact DivisibleBy.div_cancel y two_ne_zero⟩` (typechecked)."}
+ ]
+}

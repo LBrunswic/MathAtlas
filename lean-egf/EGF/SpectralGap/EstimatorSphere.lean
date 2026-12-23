@@ -20,8 +20,10 @@ for families given as exact data (target `T-egf-sg-estimator-sphere`).
 > \eqref{equ:forward_policy} has a spectral gap. (`main.tex:832–833`)
 
 **No unconditional lower bound on a gap, for any family, by design**: the only number bounding a gap
-from below is the V-gates' `√5/3`, conditional on the two LPS `Prop`s (`isVGates_sound`). A field of the report is an upper bound on a gap, an exact refutation, or existence without a
-number under `BourgainGamburdTheorem1` (or the symmetric `BenoistDeSaxceSO3`).
+from below is `1 − √5/3` for the V-gates (`‖P₀‖ = √5/3`), conditional on the two LPS `Prop`s
+(`isVGates_sound`). A field of the report is an upper bound on a gap, an exact refutation, existence
+without a number under `BourgainGamburdTheorem1` (or the symmetric `BenoistDeSaxceSO3`), or the flag
+`lpsCitedPrimaryUnread` of that cited value.
 
 ## Hypothesis checklist
 

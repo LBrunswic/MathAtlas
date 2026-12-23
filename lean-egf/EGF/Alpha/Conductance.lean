@@ -51,10 +51,10 @@ Notation: `Z = ∫ ∑ⱼcⱼ dλ`, `λ̂ = condMeasure λ c`, `T = transferOp�
 constant `1 − (a/A)(1 − ρ_u)` is a SYNTHESIS `[D]` item, proved here; no literature item is an
 input (`biskup2011recent` Lemma 1.1 has the reversible measure of the walk on `ℤᵈ`, Lemma 2.1 that
 of its environment chain). (2) has content only for `∑c` integrable: otherwise `condMeasure` is `0`.
-`[NeZero p]` appears only where the hypotheses do not give `p ≥ 1`. Not proved: that this class is all of the reversible
-policies when the family acts freely a.e. (SYNTHESIS Q5); Peskun's comparison for non-reversible
-weights (B11, optional in the plan); the `𝕋²` instance (`T-egf-alpha-torus`). A generic softmax head
-is not edge-symmetric. Nothing is ported from GFNBounds.
+`[NeZero p]` appears only where the hypotheses do not give `p ≥ 1`. Not proved: that this class is
+all of the reversible policies when the family acts freely a.e. (SYNTHESIS Q5); Peskun's comparison
+for non-reversible weights (B11, optional in the plan); the `𝕋²` instance (`T-egf-alpha-torus`). A
+generic softmax head is not edge-symmetric. Nothing is ported from GFNBounds.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. Target
 `T-egf-alpha-conductance` (`papers/egf/programme/roadmap.toml`).

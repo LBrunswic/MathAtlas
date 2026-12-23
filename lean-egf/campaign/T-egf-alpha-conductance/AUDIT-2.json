@@ -1,0 +1,50 @@
+{
+ "target": "T-egf-alpha-conductance",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "clean",
+ "file": "lean-egf/EGF/Alpha/Conductance.lean",
+ "labels": [
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial in the REPORT, rightly; SCOPE says why."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the graduated file: exit 0, no output. collectAxioms on the module's 96 non-internal constants, through import EGF: standard only. Every fully qualified declaration the REPORT names resolves. No lake build (dispatch)."
+ },
+ "audit_1_findings": [
+  {
+   "n": 1,
+   "status": "closed",
+   "note": "Fixed: [NeZero p] is dropped from mixing_universal_softmax and derived inside from weight_sum at a point; it remains only in IsConductanceFamily.of_le and isConductanceFamily_exp, where nothing gives p >= 1. The theorem is instantiated by ConductanceZMod3.softmax_normGap (B = log 2, r = 1/2, bound 7/8)."
+  },
+  {
+   "n": 2,
+   "status": "closed",
+   "note": "Fixed in the (2) row, the docstring of isReversible_condKernel and SCOPE."
+  },
+  {
+   "n": 3,
+   "status": "closed",
+   "note": "Fixed: Lemma 1.1 is the walk, Lemma 2.1 the environment chain, as in the note biskup2011recent.md:15-17."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:19 (row def:summably_mixing)",
+   "what": "The note says 'edge-symmetric conductances in [a, A]' without a > 0. mixing_universal_condKernel asks 0 < a; at a = 0 the stated bound is 1 and nothing follows.",
+   "fix": "Write 'in [a, A], a > 0'.",
+   "scope": "curation"
+  }
+ ],
+ "observations": [
+  "Conductance.lean:54 is 120 characters, left unwrapped by the fix (cosmetic; about 260 such lines in the library)."
+ ]
+}

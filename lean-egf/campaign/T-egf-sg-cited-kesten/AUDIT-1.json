@@ -1,0 +1,69 @@
+{
+ "target": "T-egf-sg-cited-kesten",
+ "package": "T-egf-sg-cited-kesten",
+ "auditor_round": 1,
+ "round": 1,
+ "file": "scaffold/EGFScaffold/SpectralGap/CitedKesten.lean",
+ "verdict": "major",
+ "summary": "One major finding: PardoPSL2BoundTU (pardo2018cone Theorem B.3) is false, and BekkaTorusRegular with it implies False (checked in Lean), so norm_markovOp₀_stSL_lt proves nothing. The Lean form copies the printed theorem correctly; the printed theorem is wrong. The other five Props follow from their sources and the statements that use them are correct.",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, correctly. 'faithful' concerns the scope claimed for the label; the B.3 row is refuted by the major finding."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "declarations_probed": 107
+ },
+ "props": {
+  "BekkaTorusRegular": "OK. Example 9.4 prints the equality for every probability measure on every Γ ≤ GL_d(Z) at d = 2; no symmetry. Lean restricts to SL_2(Z) and finite support, action f(γ⁻¹x), complex L²₀. Stabilisers of nonzero frequencies are amenable. Trivial and finite Γ: both norms are 1. −1 in Γ: no conflict (it fixes no nonzero frequency).",
+  "KestenFree": "OK. Page image of shalom2000explicit p. 840: S = S⁻¹ free generators and their inverses, μ = (1/|S|) Σ s, ‖λ(μ)‖ = √(2m−1)/m < 1. m ≥ 2 is a restriction.",
+  "PardoPSL2Bound": "OK. ρ = one-sided Rayleigh supremum of the right walk (§1.3.1), uniform on the set S ∪ S̄ = {r, u, ū} (3 elements), strict, 0.976642. Independently checked: sphere sizes agree with Theorem 1.3 to radius 14; Theorem 3.3's successor rule holds on the ball of radius 12 (1968 vertices); the printed weights give exactly 0.97664151670... < 0.976642 there.",
+  "PardoPSL2BoundTU": "FALSE (major finding). Definition, generators, strictness and digits agree with the printed Theorem B.3.",
+  "KalubaKielakNowakSLn": "OK. Δ = |S| − Σ s over E_ij^{±1}, |S| = 2n(n−1) (equation (1), Definition 3.1); Corollary 4.2 with n = 3, k = 0, λ = 0.157999 gives 0.157999(m − 2), m ≥ 3; Remark 5.4's constant agrees with this normalization. Spectral gap = infimum over representations without invariant vectors (kaluba2018certifying §1); complex unitary representations are real orthogonal ones by restriction of scalars. Computed gaps on F_p^n minus 0 for 11 pairs (n, p), n ≤ 8, are all larger (1.17 to 10.3).",
+  "KalubaNowakSL3": "Admissible as a cited Prop. §5.1 prints that x = Δ² − 0.2799Δ has a 4·10⁻⁹-approximate decomposition; Definition 4.8 says x + εΔ ∈ Σ²₂, so Δ² − 0.279899996Δ ∈ Σ²₂. This is the first display in the proof of Corollary 4.9; the residual is multiplied by 2^{2⌈log₂ 2⌉} = 4 (Lemma 4.10), and Ozawa's λ bounds λ(G, S) below (kaluba2018certifying after Theorem 1). The digits are the reader's arithmetic and should be labelled so."
+ },
+ "checks": [
+  "Chain: p_*μ = ½δ_r + ¼δ_u + ¼δ_ū = ¾ν₃ + ¼δ_r; ¾·0.976642 + ¼ = 0.9824815; 1 − 0.157999/12 = 0.98683341... ≤ 0.986834; 1 − 0.279899996/12 = 0.976675000333... ≤ 0.9766751. norm_regularOp_SL_eq_PSL and the quotient theorem state what is claimed (αᵢ ≥ 0; equality for p onto with finite kernel). koopmanRep_no_invariant holds for d ≥ 2.",
+  "The closer's finding on the plan is right: 0.157999(n − 2) gives 0.986834 at d = 3, and 0.976675 needs the other certificate. The plan's literature line 'λ ≥ 0.27990' reads the column (1 − δ)λ₀ of Table 2, not the certified bound, which subtracts the residual.",
+  "Consistency: kestenFree_two_of_bekka agrees with the unconditional √3/2; walkRho_ge_of_bekka gives 5/6 < 0.976642. The same test applied to the t, u family gives the contradiction of the major finding.",
+  "Each conclusion displays its Props as hypotheses, holds for every b, with constant uniform weights. No name clash with EGF/ or Mathlib. SCOPE and checklist lie within the first 8000 characters; main.tex line numbers are right.",
+  "Scope: at the start of the audit git status showed only the dispatched file, the campaign directory and other targets' untracked paths. Tracked files outside the scope (hub.toml, EGF/Alpha/Conductance.lean, EGF/SpectralGap/EstimatorSphere.lean, curation.toml, programme/roadmap.toml) became modified while the audit ran, after the closer's REPORT."
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "where": "scaffold/EGFScaffold/SpectralGap/CitedKesten.lean:869 (PardoPSL2BoundTU), :1109 (norm_markovOp₀_stSL_lt); also :7, :35, :74, :86, :867, :908-934, :946-956, :1092-1120 and REPORT.json",
+   "what": "PardoPSL2BoundTU is false, so norm_markovOp₀_stSL_lt is vacuous; its conclusion is false at b = 0. (a) Lean, by a probe now deleted, standard axioms: torusTestFn_le_norm with 24 frequencies gives 79/85 = 0.92941... ≤ ‖P₀‖ for stSL, hence BekkaTorusRegular → PardoPSL2BoundTU → False. (b) Without Bekka, in exact integer arithmetic outside Lean: a vector supported on 150 elements (the ball of radius 6) of PSL₂(Z) has Rayleigh quotient 14943/15940 = 0.93745 for the walk on {t, t̄, u, ū}; floating point on a ball of at least 30000 elements gives ρ ≥ 0.9686. (c) The source's error is in Appendix B: Theorem B.2 gives sphere sizes 1, 4, 10, 24, but t̄u = ūt and tū = ut̄ leave 8 elements at distance 2, and enumeration gives 1, 4, 8, 13, 22, 38. Table 3 gives the type {tū, ut̄} two successors and one neighbour of equal length, which with its two predecessors makes 5 neighbours in a 4-regular graph; r = tū really has 1, 1 and 2. So the f₁ of Theorem B.3 is not the right function.",
+   "fix": "Remove PardoPSL2BoundTU, norm_markovOp₀_stSL_lt, norm_regularOp_nuTU, pardoGensTU_injective and 0.926762 from the title, SCOPE and tables. Preferably keep stSL and state the refutation: 79/85 ≤ ‖P₀‖ at b = 0, and BekkaTorusRegular → ¬ (walkRho {t, t̄, u, ū} < 0.926762). Report under findings that pardo2018cone Theorem B.3 is false. Witness (frequency: coefficient), one of each pair ±k: (1,0):4, (0,1):5, (1,1):4, (1,-1):3, (1,2):3, (2,1):2, (1,-2):1, (2,-1):1, (1,3):1, (2,3):1, (3,1):1, (3,2):1; the coefficient at −k is the same."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/SpectralGap/CitedKesten.lean:37 and :1197-1200; REPORT.json named_props[5]",
+   "what": "The SCOPE row and the docstring present 0.2799 − 4·10⁻⁹ as the source's [V] statement. The source prints the approximate decomposition, not the number 0.279899996 nor the gap. SCOPE line 41 and the REPORT disclose the subtraction; the row and the docstring do not.",
+   "fix": "Write '[V] §5.1 with Definition 4.8; the value 0.279899996 is our arithmetic'. Keep the Prop."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/EGFScaffold/SpectralGap/CitedKesten.lean:77-83; REPORT.json named_props[1].quote",
+   "what": "The Kesten quote is garbled by OCR ('|| A(/^) ||= ^/2m — 1/m < 1', '¥m'') under the heading 'verbatim', with no mark that it is garbled. In the Bekka quote, '...' elides nothing.",
+   "fix": "Mark it '(OCR garbled; the page prints ‖λ(μ)‖ = √(2m−1)/m < 1)', or quote bekka2016spectral §4.2, which prints the same formula legibly. Remove the '...'."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].hypotheses[0].note",
+   "what": "'six named cited Props [...] as the roadmap plans': the roadmap plans five; KalubaNowakSL3 is the closer's addition, as the REPORT itself says under deviations.",
+   "fix": "Say 'five planned and one added' (after the major fix: four planned and one added)."
+  }
+ ],
+ "for_the_master": [
+  "The bound 0.926762 also stands in papers/egf/programme/roadmap.toml:616 and :926, references/egf-spectral-gap/SYNTHESIS.md:140, references/egf-spectral-gap/notes/pardo2018cone.md:6, 28, 143, 160, 172, and lean-egf/campaign/T-egf-quant-families/REPORT.json:253. These need the correction; the variant family is not known to be better than the minimal one.",
+  "references/egf-spectral-gap/notes/kaluba2018certifying.md:125 lists (1 − δ)λ₀ values as certified bounds."
+ ]
+}
