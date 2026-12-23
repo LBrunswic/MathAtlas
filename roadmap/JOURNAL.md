@@ -3053,3 +3053,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 08cd3865, ledgers 734852e4
 - wall time: 21:12–22:03; agents in parallel: 3
 - next: T-bbs-big-bang-future, T-bbs-ds-annulus-iso, T-bbs-inextensible-curves
+
+## 2026-12-23 22:44 · wave of 3 · T-bbs-big-bang-future, T-bbs-ds-annulus-iso, T-bbs-inextensible-curves
+- T-bbs-big-bang-future: closed; two independent audits (minor, minor, exact pairs applied). bbsrem:theorem_despite_terminology_inspired is marked, bucket A, on l.2202–2204 only; two findings on wording proposed by the closer were dropped by the first audit, the printed sentence being right. Closure of bbs 39 of 68.
+- T-bbs-ds-annulus-iso: closed; audit minor (round 1, exact pairs applied). The auditor compiled the whole of T-bbs-s7-surgery-key from it (rehearsal in its AUDIT-1.json), to be audited in that target's file.
+- T-bbs-inextensible-curves: closed; audit minor (round 1, exact pairs applied). Two certified rows lose a caveat.
+- ruling (delegated): DEC-334.
+- T-ett-geroch-engine-strict is the question OQ-202, the author's; bbsprop:extension2 waits on it.
+- promoted: T-bbs-s7-surgery-key, T-bbs-thierry-literal-sphere.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/barbot, ers-predictability, ett, sbierski-mghd, sbierski-schwarzschild (ledger.json not what build would write; /ett-programme was committing lean-causal during the gate) and gate-tests RED (the nested gate).
+- commits: dd445748, ledgers e6adccb2
+- wall time: 22:05–22:44; agents in parallel: 3
+- next: T-bbs-s7-surgery-key, T-bbs-thierry-literal-sphere
