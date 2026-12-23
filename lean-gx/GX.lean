@@ -265,10 +265,13 @@ import GX.BBS.HSRegionAnnulus
 import GX.BBS.HSRegionShapes
 import GX.BBS.HSAnnulusFullTurn
 import GX.BBS.HSDeSitterSide
+import GX.BBS.HSDeSitterSideFullTurn
 import GX.BBS.HSHypExpDisc
 import GX.BBS.HSConeRecut
 import GX.BBS.HSHypFirstCone
 import GX.BBS.HSConeRecutCircle
+import GX.BBS.HSHypDegreeZero
+import GX.BBS.HSLightlikeSides
 import GX.BBS.HSHypComplete
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular

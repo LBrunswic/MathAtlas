@@ -58,7 +58,7 @@ The step, from the note (`NOTES-3+1.md`, N65 § 2, step 1, a text of the planner
 ## SCOPE (disclosed)
 
 * **(a) What is missing from `bbsprop:hypdegree0`.** Nothing is said here of a circle of photons, of its `ℝP¹`-structure or of its degree; the proposition is not stated. The case (a) gives, up to an element of `SO₀(1,2)`,
-  the map that `GX.HypExpDisc.exp_disc` asks for, the case (b) the one of the re-cut; the induction on the cone points is T-bbs-hypdegree0.
+  the map that `GX.HypExpDisc.exp_disc` asks for, the case (b) the one of the re-cut; the induction on the cone points is in `GX.BBS.HSHypDegreeZero`.
 * **(b) `near` is on a neighbourhood of `p` in `HS²`.** « Equal to `e.symm` near `p` » is an equality of functions near `p` in `HS²`, so also on `∂ℍ²_b` and a little beyond. It gives the form
   « within `ℍ²_b` » that `GX.HypExpDisc.IsSideMap.exists_smul_eqOn` asks.
 * **(c) Not claimed**: that `j` is injective on `B_c`; that `X` is the only point of its horocycle with a singular limit (one is chosen); that `X`, `x`, `c` do not depend on the chart; where the

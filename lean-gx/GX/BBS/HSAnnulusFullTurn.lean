@@ -63,10 +63,11 @@ photons through a regular photon `z₀ ∈ frontier T` of sign `b`. `ℝP̃¹ = 
 ## SCOPE (disclosed)
 
 * **(a) What is missing from `bbsprop:hyphyp`.** The hypothesis « `H̄` is not homeomorphic to the disk » does not appear: the proposition needs `bbsprop:hypdegree0`,
-  which is not proved in the hub (T-bbs-hypdegree0). Together with it, or with the weaker « `Z` is of degree `0` », `full_turn` excludes such a `T` beside such an `H`; this combination is not stated.
+  of which « of degree `0` », for a circle without singular point, is `GX.HypDegreeZero.circleOfDegreeZero`. With it `full_turn` excludes such a `T` beside such an `H`, if the cone angles of `H` are `≤ 2π`: `GX.HypDegreeZero.isOpenDisk_of_adjacent`.
   The regions with a singular point in their closure are not treated: neither those with a BTZ-like point in `T` or an extreme BTZ-like point in `frontier T` (the two
   alternatives of the conclusion, l.2061–2062, so both fail for the `T` of this file), nor those with a tachyon in `T` or a light-like point on a boundary circle, for which
   the paper uses its regularization (l.2074–2096) and positivity (l.2131–2148).
+  For light-like points on the boundary circles, `T` itself without singular point, see `GX.BBS.HSDeSitterSideFullTurn` and, for the comparison with the side of `H`, `GX.BBS.HSLightlikeSides`.
 * **(b) The circle.** That a component of the photons without singular point is homeomorphic to `Circle` follows from the classification of compact connected 1-manifolds, a cited
   input of the hub (`CompactOneManifoldInput`, DEC-295); here it is a hypothesis, as in « the circle of photons ». It is proved in the instances, without the input.
 * **(c) Which structure.** The structure on `Z` is read in the charts of `A` at the points of `Z`. By `GX.BBS.PhotonCircles`, SCOPE (c), this is the reading of the hub for the structure
@@ -74,7 +75,7 @@ photons through a regular photon `z₀ ∈ frontier T` of sign `b`. `ℝP̃¹ = 
   not as an equality of two structures. It is defined in `GX.BBS.HSDeSitterSide`, light-like points on `Z` allowed. The paper asserts that the two coincide when `Z` has no light-like singularity (l.1923);
   for `Z` without singular point, and under the hypotheses of that file, they have the same developing pairs (`GX.DeSitterSide.isDev_iff_isSidePair`). `full_turn` does not need it.
   `CircleOfDegreeZero A Z` is for a `Z` without singular point: it is false for a circle through one (`not_circleOfDegreeZero_of_sing`), so it does not state
-  `bbsprop:hypdegree0` for a circle `C` with light-like singularities, whose structure from the hyperbolic side is not defined in the hub.
+  `bbsprop:hypdegree0` for a circle `C` with light-like singularities, whose structure from the hyperbolic side is read on the pairs of `GX.HypExpDisc.IsHypSidePair` (DEC-321).
 * **(d) Degree `0`.** `IsDegreeZero` covers the parabolic and the hyperbolic circles of degree `0` (l.710); `bbsprop:hypdegree0` says « hyperbolic of degree 0 », which implies it. That `L` is isomorphic to
   the quotient of `]x₀, x₁[` by `f` (l.717, l.752–753) is not restated.
 * **(e)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110).

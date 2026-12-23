@@ -1,0 +1,216 @@
+{
+ "target": "T-bbs-ds-side-full-turn",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The theorem is the one of the roadmap, with its hypotheses and no other, and the proofs are complete. The findings are wording: docstrings that say more or less than the declaration they cite, two sentences of REPORT.json, and one imprecise sentence of the master's note.",
+ "further_round_needed": "No new reading of the mathematics. If the replacements are applied verbatim, a check of their application is enough; the sha256 after file_edits is given.",
+ "sha256": {
+  "audited": "5838f258f086e96803ec8c38e7ab85e12675e5262eab5074b3e030f2fdfd6d00",
+  "after_file_edits": "76fbb940cf27dca5f313e03b641308f7e0b0d8b62f4a6e56cc1265000e9df9c4",
+  "after_file_edits_renamed_by_grad18_rules": "7e850a650f5877c2a3bdfbb576d4ade2a1866cedd27c348d44c672fe479da3b3"
+ },
+ "labels": [
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and disclosed: the de Sitter half, for T without singular point. No mark in the file, none is due."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, no output, on the file, on its copy renamed by the rules of /tmp/atlas02f/grad18.py, and on both after file_edits; #print axioms on the 30 declarations of the renamed copy: propext, Classical.choice, Quot.sound. No lake build was run."
+ },
+ "checks": {
+  "a_main_theorem": "full_turn has the hypotheses of the title: M compact, IsSingularHSSurface, no photon of degree ≥ 4, T ∈ dsRegions, T ∩ sing = ∅, no closed causal curve with range in T, no isolated photon in frontier T, Z a component of the non-isolated photons, a point of Z in closure T of sign b, Z a circle. It proves that a pair exists and that every pair is onto, for every b. IsSidePair.surjective has Hyps, which adds only the clause on BTZ-like points, empty here (hyps_of). None is hidden in a structure: Between is derived (Hyps.between), never assumed by a theorem of section 3.",
+  "b_far_end": "Redone by hand. Let z be the past end; f = −dev is continuous at z along dS²(Σ), with f z ∈ ∂ℍ²₋, and near each de Sitter point of V a chart is e = g • f. A leaf of dS² runs from −u to u, u ∈ ∂ℍ²₊ being its label; when a point of dS² tends to m ∈ ∂ℍ²₋, the past ends of both leaves through it tend to m, so both labels tend to −m. Here −m = −f z = dev z, whether z is regular or light-like. One element: at c s one K = g⁻¹G reads both labels in f, G serving both foliations (exists_readsBoth). K is locally constant in s, by openness of ReadsBy and uniqueness for the ε-foliation, so it is one K for all s ≤ s₂. The ε-label K • D(a) is constant, hence equal to dev z; the other, K • D(β s), tends to dev z; so D(β s) → D(a) modulo ℤ. In a chart at z this would be the old proof; at a light-like z there is no chart, and dev replaces it. exists_dev needs z not isolated and of degree ≥ 1 only.",
+  "c_one_element": "exists_one_element holds at every p ∈ T, for every chart of signed A b at p and both ε: the leaf path over a passes through p (prodT) and exists_readsBoth is for every s. The structure is signed A b, which the docstring did not say.",
+  "d_holonomy": "« Not of degree 0 » is GX.AnnulusFullTurn.IsDegreeZero, for the structure sideChartedSpace h: some lifted holonomy has a fixed point. It is the notion of the library, not CircleOfDegreeZero, which is false on a circle with a singular point. The docstrings did not name it. The clause on f is not empty: a circle has a lifted holonomy (GX.exists_hasLiftedHolonomy).",
+  "e_instances": "isolated_needed states Hyps and T ∩ sing = ∅, that is every hypothesis but the one on isolated photons, with north isolated and in frontier T; pairs exist and none is onto. instance_lightlike states every hypothesis of full_turn, one by one, with north ∈ Z ∩ sing and south ∈ frontier T ∩ sing, the end of sign !b of an ε-leaf for both ε. Both light-like signs c occur, so one of them is IsPositiveGlue. Both are existence statements: one circle for each type; the module docstring read as if for all.",
+  "f_duplication": "Acceptable as a noted debt, not to be generalised now. exists_leafPath, ne, strictMono, turn, surjective are the old proofs up to the name of the structure (75 to 96 % of the lines are the same), and leaf_turn mostly. Fibred implies Between: compiled (rehearsal, fibred_between). But Between extends Side, which is in HSDeSitterSide.lean, and this imports HSAnnulusFullTurn.lean: to keep one copy, Side and IsSideDev have to move below HSAnnulusFullTurn, a change of two strict files with consumers, without a new statement. The import of HSRegionShapes serves exists_regionOver in isolated_needed only; it makes no cycle, and the consumer needs that file anyway. Acceptable.",
+  "g_consumer": "Rehearsed, see rehearsal. In the annular case: the extreme end, or every pair is onto (consumer). If C has no singular point, H is a disc and H̄ = H, with cone angles ≤ 2π only, whatever C′ is (consumer_regular): the comparison of the two sides is not needed there. If C has a light-like point, the conclusion of T-bbs-lightlike-two-sides is what is missing (consumer_light). HSHypDegreeZero.lean, used there, is under its own audit.",
+  "h_docstrings": "Line citations checked: l.1116, l.1862, l.1923–1926, l.2044, l.2056–2150; the two quotations are exact. No bold label, no public name starting with not_. REPORT.json: the two docstring replacements apply, once each; I reword the first.",
+  "scope_of_files": "git status: from this target, the Lean file and the campaign directory only. HSHypDegreeZero.lean and T-bbs-hypdegree0 belong to another target; the lean-causal, lean-lorentz and programme files to other loops.",
+  "errors_of_the_paper": "None claimed, rightly: the failure beside an extreme BTZ-like point is the second alternative of the conclusion."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean:33-36",
+   "what": "« Their suspensions satisfy all the hypotheses », « the suspension of a circle of type … »: the theorems give one circle of each type. The cited extreme_photons and extreme_pair do not state that Z has no singular point; isolated_needed does.",
+   "fix": "file_edits 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean:24",
+   "what": "« not of degree 0 »: the notion and the structure are not named, and the library has two notions.",
+   "fix": "file_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean:53-54",
+   "what": "SCOPE (a) does not say that for a Z without singular point the comparison exists already, so that the file does more for such Z than it seems.",
+   "fix": "file_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean:29-30, 64",
+   "what": "The repeated proofs are disclosed in REPORT.json only.",
+   "fix": "file_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean:714-715",
+   "what": "The charts, ε and the half-leaves are those of signed A b; not said.",
+   "fix": "file_edits 6"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ds-side-full-turn/REPORT.json",
+   "what": "« the only singular points are light-like points of the two circles »: it is in closure T only, and the regularization is l.2074–2096. « Fibred should give Between (not proved) »: it does.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "the master's note",
+   "what": "« To conclude on H̄ the comparison … is needed »: only if C has a light-like point. Also « a circle of photons that meets the closure of T » is a component of the non-isolated photons, and the regularization is l.2074–2096, as elsewhere in the row.",
+   "fix": "master_text 1"
+  }
+ ],
+ "file_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "* **Instances** `instance_lightlike`, both signs `b`: circles of type `.lightlike b c 2`, both `c`, and `.trivialHolonomy 2`. Their suspensions satisfy all the hypotheses, with the singular apex `p̄` on `Z`, and with the singular apex `−p̄` as the\n  other end of an `ε`-leaf of `T`, both `ε`.",
+   "new": "* **Instances** `instance_lightlike`, both signs `b`: for each of the types `.lightlike b c 2`, both `c`, and `.trivialHolonomy 2`, one circle of that type whose suspension satisfies all the hypotheses, with the singular apex `p̄` on `Z`,\n  and with the singular apex `−p̄` as the other end of an `ε`-leaf of `T`, both `ε`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "* **The hypothesis on isolated photons is used** `isolated_needed`, both signs `b`: on the suspension of a circle of type `.extremeBTZ (!b)` all the other hypotheses hold, `p̄` is an isolated photon in `frontier T`, pairs exist and\n  none is onto. There `Z` has no singular point (`extreme_photons`, `extreme_pair`: the developed photon is on an arc from `p` to `−p`, so never `−p`).",
+   "new": "* **The hypothesis on isolated photons is used** `isolated_needed`, both signs `b`: on the suspension of one circle of type `.extremeBTZ (!b)` all the other hypotheses hold, `p̄` is an isolated photon in `frontier T`, `Z` has no singular\n  point, pairs exist and none is onto. `extreme_photons`: `Z` as a graph over the circle; `extreme_pair`: a pair that is not onto (in its proof, the developed photon is on an arc from `p` to `−p`, so never `−p`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "  `GX.DeSitterSide.Hyps`. `holonomy_of_side`: the structure on `Z` from the de Sitter side is not of degree `0`, and `f x > x` for each of its lifted holonomies `f` and all `x`.",
+   "new": "  `GX.DeSitterSide.Hyps`. `holonomy_of_side`: the structure on `Z` from the de Sitter side (`GX.DeSitterSide.sideChartedSpace`) is not of degree `0`, in the sense of `GX.AnnulusFullTurn.IsDegreeZero` (no lifted holonomy has a\n  fixed point), and `f x > x` for each of its lifted holonomies `f` and all `x`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "  not compared with the one from the hyperbolic side, which may differ from it (l.1923–1926) and is the one of `bbsprop:hypdegree0`. No contradiction is derived.",
+   "new": "  not compared with the one from the hyperbolic side, which may differ from it (l.1923–1926) and is the one of `bbsprop:hypdegree0`. If `Z` has no singular point, whatever the photons at the other ends of the leaves are, the pairs\n  are the developing pairs of the charts of `A` (`GX.DeSitterSide.isDev_iff_isSidePair`), so `Z` is not of degree `0` in the sense of `GX.AnnulusFullTurn.CircleOfDegreeZero`; this is not stated here. No contradiction is derived."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "* **(h)** Positivity is not used, so neither convention (OQ-179) matters.\n",
+   "new": "* **(h)** Positivity is not used, so neither convention (OQ-179) matters.\n* **(i) Repeated proofs.** `Between.exists_leafPath`, `ne`, `strictMono`, `turn`, `surjective`, and much of `leaf_turn`, repeat proofs of `GX.BBS.HSAnnulusFullTurn`, which are stated for `Fibred`. `Fibred` implies `Between`; this is not\n  stated here. One copy would do.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSDeSitterSideFullTurn.lean",
+   "old": "half-leaves of sign `b`, and one `G ∈ SO₀(1,2)` that reads the ends of the `ε`-leaves near `p` from `D` near `a`, and those of the `(−ε)`-leaves from `D` near `a'`. -/",
+   "new": "half-leaves of sign `b`, and one `G ∈ SO₀(1,2)` that reads the ends of the `ε`-leaves near `p` from `D` near `a`, and those of the `(−ε)`-leaves from `D` near `a'`. Charts, `ε` and\nhalf-leaves are those of `signed A b`: for `b = false`, the antipodal structure, the two foliations of `A` are exchanged (`GX.DeSitterSide.endsAt_iff_signed`). -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-side-full-turn/REPORT.json",
+   "old": "\"sha256\": \"5838f258f086e96803ec8c38e7ab85e12675e5262eab5074b3e030f2fdfd6d00\"",
+   "new": "\"sha256\": \"76fbb940cf27dca5f313e03b641308f7e0b0d8b62f4a6e56cc1265000e9df9c4\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-side-full-turn/REPORT.json",
+   "old": "For the de Sitter half no regularization (l.2072–2093) is needed when the only singular points are light-like points of the two circles:",
+   "new": "For the de Sitter half no regularization (l.2074–2096) is needed when the only singular points in closure T are light-like points of the two circles:"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-side-full-turn/REPORT.json",
+   "old": "Fibred should give Between (not proved), so a later refactoring could keep one copy.",
+   "new": "Much of leaf_turn repeats too. Fibred gives Between (compiled in AUDIT-1.json, rehearsal, fibred_between), so a later refactoring can keep one copy."
+  }
+ ],
+ "master_text": {
+  "1_note": "T-bbs-ds-side-full-turn (2026-12-23), partial, the de Sitter half with light-like points on the two circles: on a compact singular HS-surface no photon of which has degree ≥ 4, let T be a de Sitter region that contains no closed causal curve and no singular point, and whose frontier contains no isolated photon, and Z a component of the non-isolated photons that is a circle and meets the closure of T; Z may contain light-like points, and so may the rest of the frontier of T. Then every developing map D of the structure of Z from the de Sitter side is onto, so that this structure is not of degree 0 (full_turn, holonomy_of_side). The proof uses neither the regularization (l.2074–2096) nor positivity. The hypothesis on isolated photons is used: such a photon is an extreme BTZ-like point, the second alternative of the proposition, and on the suspension of one extreme BTZ-like circle, for both signs, no D is onto (isolated_needed). For the conclusion on H̄: if C has no singular point, the structure is that of the HS-charts (isDev_iff_isSidePair), and bbsprop:hypdegree0 for circles without singular point is what is needed, whatever C′ is; if C has a light-like point, the comparison with the structure from the hyperbolic side is needed too. Neither conclusion is stated there (GX/BBS/HSDeSitterSideFullTurn.lean).",
+  "2_curation_file": "papers/bbs/certificate/curation.toml",
+  "2_curation_edits": [
+   {
+    "field": "blocked_on",
+    "old": "that its developing map is onto when T lies between two circles (T-bbs-ds-side-full-turn), the comparison with the structure from the hyperbolic side (T-bbs-lightlike-two-sides) and the assembly (T-bbs-hyphyp-no-tachyon) are planned.",
+    "new": "its developing map is onto when T has no singular point and lies between two circles (GX/BBS/HSDeSitterSideFullTurn.lean); if C has a light-like point, the comparison with the structure from the hyperbolic side (T-bbs-lightlike-two-sides) is not proved; the assembly (T-bbs-hyphyp-no-tachyon) is not done."
+   },
+   {
+    "field": "extra_lean_files",
+    "old": "\"GX/BBS/HSAnnulusFullTurn.lean\", \"GX/BBS/HSDeSitterSide.lean\"]",
+    "new": "\"GX/BBS/HSAnnulusFullTurn.lean\", \"GX/BBS/HSDeSitterSide.lean\", \"GX/BBS/HSDeSitterSideFullTurn.lean\"]"
+   },
+   {
+    "field": "decls",
+    "old": "\"GX.AnnulusFullTurn.no_ccc_needed_torus\"]",
+    "new": "\"GX.AnnulusFullTurn.no_ccc_needed_torus\", \"GX.DeSitterSideFullTurn.full_turn\", \"GX.DeSitterSideFullTurn.isolated_needed\"]"
+   },
+   {
+    "field": "notes (one word of the previous note, stale otherwise)",
+    "old": "Not treated: whether D is onto, and how the two structures differ",
+    "new": "Not treated there: whether D is onto, and how the two structures differ"
+   },
+   {
+    "field": "notes (addition)",
+    "old": "Nothing of the proposition is proved there (GX/BBS/HSDeSitterSide.lean).",
+    "new": "Nothing of the proposition is proved there (GX/BBS/HSDeSitterSide.lean). T-bbs-ds-side-full-turn (2026-12-23), partial, the de Sitter half with light-like points on the two circles: on a compact singular HS-surface no photon of which has degree ≥ 4, let T be a de Sitter region that contains no closed causal curve and no singular point, and whose frontier contains no isolated photon, and Z a component of the non-isolated photons that is a circle and meets the closure of T; Z may contain light-like points, and so may the rest of the frontier of T. Then every developing map D of the structure of Z from the de Sitter side is onto, so that this structure is not of degree 0 (full_turn, holonomy_of_side). The proof uses neither the regularization (l.2074–2096) nor positivity. The hypothesis on isolated photons is used: such a photon is an extreme BTZ-like point, the second alternative of the proposition, and on the suspension of one extreme BTZ-like circle, for both signs, no D is onto (isolated_needed). For the conclusion on H̄: if C has no singular point, the structure is that of the HS-charts (isDev_iff_isSidePair), and bbsprop:hypdegree0 for circles without singular point is what is needed, whatever C′ is; if C has a light-like point, the comparison with the structure from the hyperbolic side is needed too. Neither conclusion is stated there (GX/BBS/HSDeSitterSideFullTurn.lean)."
+   }
+  ],
+  "2_merge": "Additions only. The first pair touches the middle of blocked_on, not its beginning (T-bbs-hypdegree0, planned), which is the other auditor's. The two pairs on notes are at its end: a note of T-bbs-hypdegree0 can go before or after mine. lean_proved_override stays partial. paper_findings: no change. bbsprop:hypdegree0 needs nothing from here.",
+  "3_kb_entries": [
+   {
+    "title": "The developing map from the de Sitter side is onto when T has no singular point and frontier T no isolated photon: DeSitterSideFullTurn.full_turn",
+    "body": "GX/BBS/HSDeSitterSideFullTurn.lean. For every de Sitter-side pair (E, D) of T, Z, b; light-like points are allowed on Z and at the other ends of the leaves, and no circle is asked there. From h : Hyps A T Z b use IsSidePair.surjective hP h hTs hiso; from the separate hypotheses full_turn, or hyps_of. When T is an annulus, hiso comes from AnnulusSides.dsRegion_other_boundary_component, after the extreme BTZ-like end is split off: with one the conclusion can fail (isolated_needed). If Z has no singular point, isSidePair_iff_isDev and circleOfDegreeZero_iff turn the result into « Z is not of degree 0 » for the HS-charts, even if the other circle has light-like points. The steps are stated for Between, which AnnulusFullTurn.Fibred implies."
+   },
+   {
+    "title": "At a light-like far end read the leaf by minus a development of the antipodal structure, not by a chart: DeSitterSideFullTurn.Between.tendsto_bdAngle",
+    "body": "The past end z of a leaf of T is a photon of ∂ℍ²₋(Σ); for A.neg it is one of ∂ℍ²₊, so exists_dev gives IsSideDev A.neg V dev with V a neighbourhood of z. Near every de Sitter point of V a chart of A is g • f, f = −dev, g ∈ SO₀(1,2), and f tends to f z along the leaf. ReadsBy is AnnulusFullTurn.Reads with a map M → HS² in the place of the chart; its element is unique (Between.readsBy_unique), hence constant on the end of the leaf. One label is constant there, and both tend to −f z = dev z, so they agree in the limit. The direction of the leaf at z is not needed."
+   },
+   {
+    "title": "A.neg.neg = A is an equality of structures: DeSitterSideFullTurn.neg_neg_eq",
+    "body": "SingularHSStructure.isIso_neg_neg gives an isomorphism only. With the equality, rw turns a lemma stated for A.neg (RegionAnnulus.bdPart_neg, DeSitterSide.exists_isSideDev_apex) into one for A."
+   }
+  ],
+  "4_strict_docstring_edits": [
+   {
+    "file": "lean-gx/GX/BBS/HSDeSitterSide.lean",
+    "old": "that one serves both is stated near the points of `Z` only (`IsSidePair.reads_both`), not along a leaf.",
+    "new": "that one serves both is stated near the points of `Z` only (`IsSidePair.reads_both`), not along a leaf;\n  at every point of `T`, if `T` has no singular point and `frontier T` no isolated photon, it is `GX.DeSitterSideFullTurn.exists_one_element`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSDeSitterSide.lean",
+    "old": "* **(e)** Whether `D` is onto is not studied.",
+    "new": "* **(e)** Whether `D` is onto is not studied here. It is if `T` has no singular point and `frontier T` no isolated photon (`GX.DeSitterSideFullTurn.full_turn`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSAnnulusFullTurn.lean",
+    "optional": true,
+    "old": "the paper uses its regularization (l.2074–2096) and positivity (l.2131–2148).",
+    "new": "the paper uses its regularization (l.2074–2096) and positivity (l.2131–2148).\n  For light-like points on the boundary circles, `T` itself without singular point, see `GX.BBS.HSDeSitterSideFullTurn`."
+   }
+  ],
+  "4_note": "The third is optional: HSAnnulusFullTurn.lean is imported by HSDeSitterSide.lean and others, and its sentence is about its own file. GX.lean takes import GX.BBS.HSDeSitterSideFullTurn after GX.BBS.HSDeSitterSide.",
+  "5_roadmap_file": "roadmap/roadmap.toml",
+  "5_roadmap_edits": [
+   {
+    "target": "T-bbs-ds-side-full-turn",
+    "field": "evidence",
+    "old": "on a second component of the photons, for which no circle is given: side_core does not ask for one.\"",
+    "new": "on a second component of the photons, for which no circle is given: side_core does not ask for one. Result (2026-12-23; GX/BBS/HSDeSitterSideFullTurn.lean): proved as stated, both signs (full_turn; IsSidePair.surjective from Hyps). The turn along one leaf is leaf_turn; at every point of T one G serves both foliations (exists_one_element); every lifted holonomy f of the structure from the de Sitter side satisfies f x > x (holonomy_of_side). At a light-like far end the leaf is read by minus a development of the antipodal structure (Between.tendsto_bdAngle). All hypotheses at once: the suspension of one circle of each of the types .lightlike b c 2, both c, and .trivialHolonomy 2, both signs b, singular at both apices (instance_lightlike). The hypothesis on isolated photons is used (isolated_needed, extreme BTZ-like, both signs). Not treated: singular points in T, the hyperbolic side. Debt: Between repeats five proofs written for AnnulusFullTurn.Fibred, which implies it.\""
+   },
+   {
+    "target": "T-bbs-hyphyp-no-tachyon",
+    "field": "evidence",
+    "old": "After it, what separates bbsthm:thierry from a proof given the input is the tachyons in dS²(Σ).\"",
+    "new": "After it, what separates bbsthm:thierry from a proof given the input is the tachyons in dS²(Σ). From GX/BBS/HSDeSitterSideFullTurn.lean: in the annular case T has no singular point (RegionShapes.dsShape); by AnnulusSides.dsRegion_other_boundary_component the other end is one extreme BTZ-like point, second alternative, or a component of the non-isolated photons, and then no point of frontier T is isolated and full_turn applies to C as it stands, no circle being asked of C′. If C has no singular point, whatever C′ is, isSidePair_iff_isDev and circleOfDegreeZero_iff say that C is not of degree 0, and T-bbs-hypdegree0 (2) gives the disc: no comparison and no convention there. T-bbs-lightlike-two-sides is needed only for the C with a light-like point. The three steps compile (rehearsal in lean-gx/campaign/T-bbs-ds-side-full-turn/AUDIT-1.json: consumer, consumer_regular, consumer_light, the last with the conclusion of T-bbs-lightlike-two-sides as a hypothesis). Left: that target, the case split over T and the instances.\""
+   }
+  ],
+  "5_note": "Status and commit are the master's to set. T-bbs-ds-side-structure needs no change: its « not stated: one G along a whole leaf » is about its own file."
+ },
+ "rehearsal": {
+  "how": "lake env lean, no error, standard axioms on the four theorems; imports the scaffold modules of T-bbs-ds-side-full-turn and T-bbs-hypdegree0 as built on 2026-12-23. Not part of the library.",
+  "source": "import GXScaffold.BBS.HSDeSitterSideFullTurn\nimport GXScaffold.BBS.HSHypDegreeZero\n\nopen Set Filter Topology GX GX.RegionAnnulus GX.DeSitterSide GX.PosposBothAssembly GXScaffold.DeSitterSideFullTurn\n\nuniverse u\nvariable {M : Type u} [TopologicalSpace M] {A : SingularHSStructure M} {T Z H : Set M} {b : Bool}\n\n/-- the debt: `Fibred` gives `Between`. -/\ntheorem fibred_between [T2Space M] (hF : AnnulusFullTurn.Fibred A T Z) : Between A T Z where\n  sat := hF.sat\n  prod η hη := by\n    rw [show T \\ A.sing = T from sdiff_eq_left.2 (Set.disjoint_left.2 fun p hp => (A.mem_regDeSitter_iff.1 (hF.ds hp)).1)]\n    exact hF.prod η hη\n  photon := fun z hz => Or.inl (hF.bd hz)\n  sink η hη z hz := sink_regular hη (hF.bd hz)\n  dev z hz := by\n    obtain ⟨hns, h⟩ := A.mem_regPiece_iff.1 (hF.bd hz)\n    obtain ⟨e, he, hze⟩ := mem_support.1 (show z ∈ support A.atlas by rw [A.support_eq]; exact hns)\n    exact ⟨_, e.open_source.mem_nhds hze, e, isSideDev_chart he⟩\n  ds := hF.ds\n  sat' := hF.sat'\n  far ε hε p hp := by\n    obtain ⟨z, hz, hE⟩ := hF.past ε hε p hp\n    obtain ⟨hns, h⟩ := A.mem_regPiece_iff.1 hz\n    obtain ⟨e, he, hze⟩ := mem_support.1 (show z ∈ support A.atlas by rw [A.support_eq]; exact hns)\n    have hV : (SingularHSStructure.negChart e).source ∈ 𝓝 z := by\n      rw [SingularHSStructure.negChart_source]; exact e.open_source.mem_nhds hze\n    refine ⟨z, hE, ?_, _, hV, _, isSideDev_chart (A := A.neg) (e := SingularHSStructure.negChart e) ⟨e, he, rfl⟩⟩\n    rw [bdPart_neg]; exact Or.inl hz\n\n/-- the consumer: the annular case between two circles. -/\ntheorem consumer [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hT : T ∈ A.dsRegions) (hTs : T ∩ A.sing = ∅)\n    (hR : IsOpenAnnulus T)\n    (hc : ¬ ∃ γ : ℝ → M, A.IsClosedCausalCurve γ ∧ range γ ⊆ T) (hH : H ∈ A.hypRegions b) (hZ : IsAdjacentAlong A T H Z) :\n    (∃ x, frontier T = Z ∪ {x} ∧ x ∉ Z ∧ A.IsExtremeBTZLikeAt x) ∨\n      (Hyps A T Z b ∧ (∃ E D, IsSidePair A T Z b E D) ∧ ∀ E D, IsSidePair A T Z b E D → Function.Surjective D) := by\n  obtain ⟨C', -, -, -, hd, hf, h | h⟩ := AnnulusSides.dsRegion_other_boundary_component hA hhd hT hR hZ\n  · obtain ⟨x, rfl, -, hx⟩ := h\n    exact Or.inl ⟨x, hf, fun h => Set.disjoint_left.1 hd h rfl, hx⟩\n  · have hS := PhotonSides.sides_of_isAdjacentAlong hA hhd hT hH hZ\n    have hZn := RegionGraph.mem_nonisolatedComponents_of_sides hA hhd hZ.component hS\n    have key : ∀ Y ∈ nonisolatedComponents A.photonPart, ∀ z ∈ Y, ¬ IsIsolatedPt A.photonPart z := by\n      rintro _ ⟨x, hx, rfl⟩ z hz hi\n      exact (connectedComponentIn_subset _ _ hz).2 ⟨hi.mem, hi⟩\n    have hiso : ∀ z ∈ frontier T, ¬ IsIsolatedPt A.photonPart z := by\n      rw [hf]; rintro z (hz | hz)\n      · exact key Z hZn z hz\n      · exact key C' h z hz\n    obtain ⟨φ⟩ := id hZ.circle\n    have hadj : (Z ∩ closure T ∩ PhotonSides.bdPart A b).Nonempty :=\n      ⟨φ.symm 1, ⟨(φ.symm 1).2, hS.closure_ds (φ.symm 1).2⟩, hS.sign (φ.symm 1).2⟩\n    exact Or.inr ⟨hyps_of hA hhd hT hTs hc hZn hadj hZ.circle, full_turn hA hhd hT hTs hc hiso hZn hadj hZ.circle⟩\n\n/-- light-like points on the other circle only: no comparison is needed, and no positivity but the cone angles. -/\ntheorem consumer_regular [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hT : T ∈ A.dsRegions) (hTs : T ∩ A.sing = ∅)\n    (hR : IsOpenAnnulus T)\n    (hc : ¬ ∃ γ : ℝ → M, A.IsClosedCausalCurve γ ∧ range γ ⊆ T) (hH : H ∈ A.hypRegions b) (hZ : IsAdjacentAlong A T H Z)\n    (hns : ∀ z ∈ Z, z ∉ A.sing) (hang : GXScaffold.HypDegreeZero.AnglesLe A H) :\n    (∃ x, frontier T = Z ∪ {x} ∧ x ∉ Z ∧ A.IsExtremeBTZLikeAt x) ∨\n      (IsOpenDisk H ∧ frontier H = Z ∧ HyphypNonPositive.hypCompletion A H = H) := by\n  refine (consumer hA hhd hT hTs hR hc hH hZ).imp_right fun ⟨h, ⟨E, D, hP⟩, hs⟩ => ?_\n  have hdev := (isSidePair_iff_isDev h hns).1 hP\n  have hdeg : ¬ AnnulusFullTurn.CircleOfDegreeZero A Z := by\n    rw [AnnulusFullTurn.circleOfDegreeZero_iff hdev, not_not]; exact hs E D hP\n  obtain ⟨⟨z₀, hz₀, rfl⟩, hcirc, hsub⟩ := hZ\n  exact GXScaffold.HypDegreeZero.isOpenDisk_of_not_degreeZero hA hH isClosed_closure.isCompact hang hz₀ hcirc hns\n    (hsub.trans inter_subset_right) hdeg\n\n/-- light-like points on `Z`: what T-bbs-lightlike-two-sides has to give. -/\ntheorem consumer_light [CompactSpace M] (hA : IsSingularHSSurface M A)\n    (hhd : ∀ x ∈ A.sing, x ∈ A.photonPart → ¬ A.HasHighDegreeAt x) (hT : T ∈ A.dsRegions) (hTs : T ∩ A.sing = ∅)\n    (hR : IsOpenAnnulus T)\n    (hc : ¬ ∃ γ : ℝ → M, A.IsClosedCausalCurve γ ∧ range γ ⊆ T) (hH : H ∈ A.hypRegions b) (hZ : IsAdjacentAlong A T H Z)\n    (hang : GXScaffold.HypDegreeZero.AnglesLe A H)\n    (two_sides : ∃ (E : ℝ → M) (D_H : ℝ → ℝ), HypExpDisc.IsHypSidePair A Z H b E D_H ∧\n      ∀ E' D, IsSidePair A T Z b E' D → Function.Surjective D → Function.Surjective D_H) :\n    (∃ x, frontier T = Z ∪ {x} ∧ x ∉ Z ∧ A.IsExtremeBTZLikeAt x) ∨\n      (IsOpenDisk H ∧ frontier H = Z ∧ HyphypNonPositive.hypCompletion A H = H) := by\n  refine (consumer hA hhd hT hTs hR hc hH hZ).imp_right fun ⟨h, ⟨E, D, hP⟩, hs⟩ => ?_\n  obtain ⟨E', D', h1, h2⟩ := two_sides\n  exact GXScaffold.HypDegreeZero.isOpenDisk_of_surjective hA hH isClosed_closure.isCompact hang h1 (h2 E D hP (hs E D hP))\n\n#print axioms consumer_light\n#print axioms fibred_between\n#print axioms consumer\n#print axioms consumer_regular\n"
+ }
+}

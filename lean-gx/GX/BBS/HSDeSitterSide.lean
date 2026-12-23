@@ -63,15 +63,16 @@ if `b = true` and the antipodal one if `b = false`: the future half-leaves of `s
 
 * **(a) A definition.** The text gives the structure by the leaf space; `leafCharts` and `IsSidePair` are the reading of it taken here. A leaf is identified with
   its end `z ∈ Z`; that this is a homeomorphism from the leaf space is not stated separately (`GX.RegionAnnulus`, SCOPE (b)).
-* **(b) The hyperbolic side.** Nothing is said on it at a light-like point, nor on the difference of the two structures there (l.1923–1926). In (3) the structure given by the
+* **(b) The hyperbolic side.** Nothing is said here on it at a light-like point, nor on the difference of the two structures there (l.1923–1926); see `GX.LightlikeSides.TwoSides.pointCompare`. In (3) the structure given by the
   charts of `A` along `Z` is the hub's reading of the one « from the hyperbolic side » (`GX.BBS.PhotonCircles`, SCOPE (c)). (3) compares the developing pairs;
   the equality of the two atlases is not stated.
 * **(c) Orientation.** `E` and `D` are not oriented: `ψ` in (2) may reverse the orientation; `g ∈ G̃` preserves it. That `ψ` is a homeomorphism, and that
   conversely `(E ∘ ψ, g ∘ D ∘ ψ)` is a pair, are not stated.
-* **(d) One `G`.** In `IsSidePair` the element `G` may depend on `η`; that one serves both is stated near the points of `Z` only (`IsSidePair.reads_both`), not along a leaf.
+* **(d) One `G`.** In `IsSidePair` the element `G` may depend on `η`; that one serves both is stated near the points of `Z` only (`IsSidePair.reads_both`), not along a leaf;
+  at every point of `T`, if `T` has no singular point and `frontier T` no isolated photon, it is `GX.DeSitterSideFullTurn.exists_one_element`.
   For one `η` it is unique (`IsSidePair.reads_unique`), and no `a` is without a leaf (`IsSidePair.exists_leaf`).
   For `b = false` the charts are those of the antipodal structure, `−e` for `e ∈ A.atlas`.
-* **(e)** Whether `D` is onto is not studied.
+* **(e)** Whether `D` is onto is not studied here. It is if `T` has no singular point and `frontier T` no isolated photon (`GX.DeSitterSideFullTurn.full_turn`).
 * **(f)** Positivity is not used, so neither convention (OQ-179) matters.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSAnnulusFullTurn` (and through it on

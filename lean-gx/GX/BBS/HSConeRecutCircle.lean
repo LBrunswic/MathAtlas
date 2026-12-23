@@ -52,7 +52,7 @@ hyperbolic-side pair for `Z`, `H`, `b` (`GX.HypExpDisc.IsHypSidePair`): `D` is a
 
 ## SCOPE (disclosed)
 
-* **(a) What is missing from `bbsprop:hypdegree0`.** The sector and `j` are hypotheses (at a first cone point `GX.HypFirstCone.first_cone` gives them, and `GX.HypFirstCone.IsFirstCone.exists_isConeRecut` the re-cut), and the induction on the cone points is T-bbs-hypdegree0. Nothing here says that `H` is a disc.
+* **(a) What is missing from `bbsprop:hypdegree0`.** The sector and `j` are hypotheses (at a first cone point `GX.HypFirstCone.first_cone` gives them, and `GX.HypFirstCone.IsFirstCone.exists_isConeRecut` the re-cut), and the induction on the cone points is in `GX.BBS.HSHypDegreeZero`. Nothing here says that `H` is a disc.
 * **(b) `U` and `M`.** `A′` is a structure on the subtype `U`: « the pair `(E, D′)` for `Z`, `H` » is `(E′, D′)` with `E′ : ℝ → U` equal to `E` in `M`, for the preimages of `Z` and `H` in `U`.
 * **(c) « `f′` conjugate in `G̃` to `ρ f` ».** For the pair built here `f′ = ρ f`; the conjugation is for the other pairs, `holonomy_conj`. « `ρ` the lift of a rotation of angle `2π − θ` » is
   `GX.GTilde.IsRotLift (2π − θ) ρ`: `ρ = q R̃(2π − θ) q⁻¹`, `R̃(φ) t = t + φ/2π`. When `D` decreases the angle is `−(2π − θ)` and `y − 1 < ρ y ≤ y`: the bounds are proved for the inverse,
@@ -60,7 +60,7 @@ hyperbolic-side pair for `Z`, `H`, `b` (`GX.HypExpDisc.IsHypSidePair`): `D` is a
 * **(d) The two senses.** `exists_angle` excludes that increasing angles decrease in `ℝP̃¹`: a `GX.TFrame` is given by an element of `SO₀(1,2)`. So `D` increases when `Z` is run along increasing angles; the other
   sense is the pair run backwards.
 * **(e) Light-like points on `Z`** are allowed off the sector: `IsHypSidePair` does not ask `E a` to be regular. The photons of the sector are regular, since `j` is an HS-map there. No instance with a light-like
-  point on `Z` is given.
+  point on `Z` is given here; hyperbolic-side pairs through light-like points are in `GX.BBS.HSLightlikeSides`.
 * **(f) The converse** « `D′` onto implies `D` onto » is not claimed.
 * **(g)** Nothing printed is refuted, and the open questions OQ-175, OQ-176, OQ-179, OQ-187 are not touched.
 
@@ -1101,7 +1101,7 @@ theorem circle_increasing (hP : IsHypSidePair A Z H b₀ E D) (hD : StrictMono D
   exact ⟨S.closure_subset, S.mem_hypRegions, E', D', _, h1, h2, h3, h4, ⟨q, rfl⟩,
     rot_conj_bounds q (sub_nonneg.2 S.θ_le) (by linarith [S.θ_pos])⟩
 
-/-- **`D` onto implies `D′` onto** (what T-bbs-hypdegree0 needs), `D` increasing or decreasing, no holonomy in the statement. -/
+/-- **`D` onto implies `D′` onto** (used in `GX.HypDegreeZero.disc_aux`), `D` increasing or decreasing, no holonomy in the statement. -/
 theorem exists_surjective (hP : IsHypSidePair A Z H b₀ E D) :
     closure H ⊆ U ∧ (Subtype.val ⁻¹' H : Set U) ∈ A'.hypRegions b₀ ∧
       ∃ (E' : ℝ → U) (D' : ℝ → ℝ), (∀ s, (E' s : M) = E s) ∧

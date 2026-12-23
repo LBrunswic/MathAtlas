@@ -116,7 +116,7 @@ below, **none marked** (the master records research results). 0 `sorry`.
   the universal cover `d̃S²` with `R±` (l.2979–2981); the structure from the de Sitter side
   (l.1906–1922, through Mess's Prop. 17); « transversely projective » (l.1913) beyond
   `GX.iota_rp1ToBdMinus`; the coincidence of the two sides (l.1923) and its failure at light-like
-  singularities (l.1924–1926).
+  singularities (l.1924–1926). For HS-surfaces see `GX.BBS.HSDeSitterSide` and `GX.BBS.HSLightlikeSides`.
 * **(e) Left and right.** The paper does not say which foliation is the left one. Here `ε = 1` is
   left: `vol3 σ w n_L = −s ⟨n_L | w⟩ ≥ 0` for every future causal `w` (`GX.vol3_nullDir`,
   `GX.vol3_nullDir_nonneg`). On `dS²` and for `w` future timelike it is `> 0`
