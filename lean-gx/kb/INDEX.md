@@ -1026,3 +1026,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1021](entries/1021-on-region-h-l-with-l-tanh-4-the-1-leaf-r.md) | pattern | On region hζ l with l < −tanh(ζ/4) the 1-leaf relation is an order with compact intervals |
 | [1022](entries/1022-for-a-limit-at-an-apex-of-cutchart-space.md) | pattern | For a limit at an apex of CutChart.Space along one direction use tendsto_symm_of_dir |
 | [1023](entries/1023-identify-a-glued-space-with-a-model-by-a.md) | pattern | Identify a glued space with a model by a proper map with the fibres of the class map |
+| [1024](entries/1024-a-type-proved-at-one-apex-link-holds-at.md) | pattern | A type proved at one apex link holds at every link by IsApexLink.linkType_eq |
+| [1025](entries/1025-an-embedded-open-interval-plus-one-point.md) | pattern | An embedded open interval plus one point, compact, is a circle: circle_of_arc |
+| [1026](entries/1026-bdpiece-and-band-each-exist-twice-in-the.md) | pattern | bdPiece and band each exist twice in the pospos files: open the namespaces with hiding |

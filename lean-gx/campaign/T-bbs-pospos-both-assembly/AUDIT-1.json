@@ -1,0 +1,56 @@
+{
+ "target": "T-bbs-pospos-both-assembly",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, rightly; the sign of the « negative way » (l.2169) is left undecided. (a) Assembled is a Prop structure with parameters one D, one Ψ; pospos_both_assembly has only hζ : 0 < ζ and hl0 : λ ≠ 0; every field is proved, none is a named input. (b) isCausal_iff proves both clauses of IsCausal on Sbar: degree by noHighDegree_Sbar at the four apices, curves by IsRegIso.ccc_iff. That a CCC avoids the apices is built into IsFutureCausalCurve (each point in a chart of the atlas, read in dS²), the reading HSCausal discloses (its SCOPE (a), DEC-231); it agrees with bbslem:CTC, which puts CCC in the de Sitter region (l.1068-1069), and the apices are photons. (c) dsRegions, hypRegions: set equalities on Sbar; the homeomorphism with Circle × ℝ is of the subset hypPart b of SbarSpace. (d) IsBTZLike covers btzPast, btzFuture, extremeBTZ (l.873-876, l.886-891); quantified over every link at p̄ and every local model at either apex. The type .lightlike _ _ 2 also excludes the cuspidal types. (e) IsPositiveGlue is the convention of record (DEC-232, DEC-250 (b)); it is the one agreeing with l.1446-1447's gluing convention, not with a literal reading of l.896 and l.919-921 (finding 1). (f) IsAdjacentAlong is DEC-314 (a) word for word and is proved for the four pairs (region, sign). (h) ζ = 1 with λ = −1 and λ = 1, numerals; L, C, D, Ψ existential."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true: rc 0. #print axioms of the 11 theorems among the REPORT's decls (all but the definitions Assembled, IsAdjacentAlong): propext, Classical.choice, Quot.sound. No lake build, as dispatched."
+ },
+ "consumer_check": {
+  "contradiction": "yes, once the listed items are written",
+  "argument": "T = Ψ '' DI or Ψ '' DJ, H = hypPart b, C = circ b or T̄ '' circ b, λ < −tanh(ζ/4). Alternative 1 needs a BTZ-like point in T, alternative 2 an extreme BTZ-like point in ∂T; no singular point has such a type, so both fail whatever the topology of T.",
+  "checked_by_scratch_probe": [
+   "Sbar connected (l.1862), from Assembled, adjacent_spec and dsPart_eq",
+   "no apex link has type btzPast, btzFuture, extremeBTZ or cuspidal",
+   "every de Sitter region of Sbar is disjoint from the singular set"
+  ],
+  "remaining": [
+   "definition of H̄ (l.1941-1942, DEC-314 (b)) and H̄ = H on Sbar (no cuspidal point)",
+   "H is not an open disk (GX.IsOpenDisk, DEC-314 (c)): Circle × ℝ is not homeomorphic to ℝ²; the only item needing new mathematics in the library",
+   "connectedness of Sbar, stated and proved in the library",
+   "restatement through IsBTZLikeAt / IsExtremeBTZLikeAt (HSThierryCases), and T ∩ sing = ∅",
+   "the statement of record, with ¬ IsPositiveGlue as the one hypothesis that fails"
+  ]
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-both-assembly/REPORT.json: labels[0].findings[0]; lean-gx/scaffold/GXScaffold/BBS/HSPosposBothAssembly.lean:64-66",
+   "what": "The finding rests on a convention the printed text does not settle, and does not say so. By l.896 L is the quotient by δ^k g, and l.919-921 call it positive when gx ≥ x: read literally this is the library's IsPositive, for which S̄₂ with λ < −tanh(ζ/4) is positive and causal. IsPositiveGlue is DEC-232's ruling (holonomy = gluing map), supported by the worked examples (l.1446-1447); l.1305 itself calls the gluing map the inverse of the holonomy. The author should see that the choice decides between « positivity is necessary » and « bbsprop:hyphyp is false as printed ».",
+   "fix": "Add one sentence with l.896, l.919-921, l.1305 and l.1446-1447 to the finding, and to SCOPE (a)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposBothAssembly.lean:62-73 (SCOPE) and 1148-1187 (Assembled); lean-gx/campaign/T-bbs-pospos-both-assembly/REPORT.json: notes",
+   "what": "The section of bbsprop:hyphyp assumes Σ connected (l.1862). Connectedness of S̄₂ is neither a clause nor listed among what is not proved, so the consumer could miss it. It is true: a scratch proof from Assembled, adjacent_spec and dsPart_eq compiled with standard axioms.",
+   "fix": "Add the theorem (closures of the four regions, joined along the circles, cover S̄₂), or disclose the omission in SCOPE (e)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposBothAssembly.lean:55, 133-134, 249-250",
+   "what": "« a closed causal curve avoids them » is presented as a fact, while IsFutureCausalCurve requires it by definition. The reading is disclosed in HSCausal SCOPE (a), not here; SCOPE (c) treats the apices for the regions only.",
+   "fix": "Say in SCOPE (c) that causal curves stay in Σ ∖ 𝒮 by definition (HSCausal SCOPE (a)), and that the apices, being photons, are outside the de Sitter region where l.1068-1069 puts the CCC."
+  }
+ ],
+ "scope": "git status: this target touched only its Lean file and its campaign directory; the other untracked files are lean-egf's and T-bbs-ads-btz-space's. The REPORT's declaration lists match the 83 declarations of the file."
+}
