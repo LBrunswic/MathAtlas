@@ -502,3 +502,18 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - for the planner: a closer target for the finite-parameter theorem
 - next: T-egf-quant-source-head, T-egf-quant-uniform-log; then T-egf-reaudit-rest
+
+## 2026-12-23 08:14 · wave of 2 · T-egf-quant-source-head, T-egf-quant-uniform-log; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-quant-source-head (close): graduated as EGF.Quant.SourceHead, AUDIT-3 clean. One scalar V, weights w_i V(Phi_i x)/PV(x), constant backward weights; from F_init = lambda within epsilon with E tau <= 1 + epsilon/2 + a + T, T = ceil(log(sqrt(M - 1)/epsilon)/g), at every translation of the minimal four moves: 297.01 at M = 10, 418.01 at M = 1000 (epsilon = 1/100). A separation from uniform forward weights is proved at M = 1000 only
+- T-egf-quant-uniform-log (close): graduated as EGF.Quant.UniformLog, AUDIT-3 clean. Uniform weights, zero translations, centred square: least E tau of order M log(1/epsilon) on both sides, M >= 10 and epsilon <= M^-100 or M >= 20 and epsilon <= M^-12; no flow with finite E tau is exact (M >= 9.06). At M = 10 it beats 33.129 only at extreme precision (numerically about 10^-57, 10^-30 for the best form of the bound). SYNTHESIS V5 updated
+- T-egf-alpha-head-pilot (repro, CPU), exact TV, seeds 0 and 1: free 0.166, 0.170; edge-symmetric B = 0.5: 0.149, 0.403; B = 2: 0.183, 0.195; B = 8: 0.145, running. The B = 0.5 seed is unexplained; no reading before the third seed and the report
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (8860 declarations, 70 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: 4 new reds at 93d16f2b (papers-check of ers-predictability, sbierski-mghd, sbierski-schwarzschild; gate-tests, which re-runs it): the run started while /ett-programme had committed Lean but not yet its ledgers (4cf28a3d); papers-check and gate-tests re-run alone after it, green; the full make check was not repeated
+- commits: c023ab12 9cfda87c 93d16f2b (hub)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- for the planner: the source head from a general F_init (source-head AUDIT-1, statement and constants); the finite-parameter theorem (exact-steering AUDIT-3)
+- next: a planning run (no closer target is ready), then T-egf-reaudit-rest
