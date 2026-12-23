@@ -2,6 +2,9 @@
 """The numbers of a progress report of the ETT programme, read off one commit of the repository.
 
     python3 reports/programme/numbers.py OUTDIR --rev REV   write OUTDIR/generated/ (below)
+    python3 reports/programme/numbers.py OUTDIR --rev REV --since PREV --text TEX
+                                                            the same for a report of results since the
+                                                            report at commit PREV (see "Since" below)
     python3 reports/programme/numbers.py --prose FILE...    exit 1 if a FILE shares a 12-word run
                                                             with a legacy draft (papers/*/legacy/orig)
 
@@ -33,6 +36,20 @@ Writes OUTDIR/generated/numbers.tex (one \\newcommand per figure: \\num... for c
 for commit ids and dates, and \\progPdfId, the md5 of REV, which report.tex makes the PDF's /ID so
 that the PDF does not depend on the directory it is built in) and one table body per table
 (*.tex). No model is called and no Lean is built.
+
+Since. With --since PREV the figures are fewer, and each is given at REV and at PREV: the ledgers,
+the ladder, the binders, the roadmap and the open questions that concern the programme. --text TEX
+is the report's own source, read for the names it cites. Every claim that a file can settle is
+settled here, at REV, and the generation fails otherwise:
+
+  \\lean{Causal.x}, \\lean{Lorentz.x}   declared in lean-causal/Causal or lean-lorentz/Lorentz
+  \\scaff{Causal.x}                   declared in lean-causal/scaffold/CausalScaffold
+  \\closed{label}, \\notclosed{label}   the ledger row of that label is closed in bucket A, or is not
+  \\ettlbl{label}                      a row of papers/ett/ledger
+  \\rst{status}{label}                 papers/ett/certificate/restatements.toml gives it that status
+  \\oq{OQ-n}                           an OPEN row of registers/DECISIONS.md
+  \\dec{DEC-n}                         a row of registers/DECISIONS.md
+  \\tgt{status}{T-id}                  a target of programme/roadmap.toml with that status
 
 The --prose check reads tools/no_legacy_prose.py's normalise() and shingles() from the working
 tree, and every papers/*/legacy/orig/**/*.tex: the gate's own reading, applied to this report.
@@ -505,6 +522,189 @@ def journal_now(snap, macros, tables):
     tables["journal-author"] = rows
 
 
+# ------------------------------------------------------------------ a report of results since PREV
+
+SINCE_LEDGERS = ("sbierski-schwarzschild", "sbierski-mghd", "ers-predictability", "ett")
+SINCE_PATHS = PATHS + ["papers/ett/certificate/restatements.toml", "lean-lorentz/Lorentz",
+                       "lean-causal/scaffold/CausalScaffold"]
+OQ_PROGRAMME = re.compile(r"papers/(?:ett|ers-|sbierski-)|programme T-|ETT programme|\bETT\b|\bett\b|Sbierski|\bERS\b")
+
+
+def rows_of(snap, slug):
+    path = os.path.join(snap, "papers", slug, "ledger", "ledger.json")
+    return json.load(open(path, encoding="utf-8"))["statements"] if os.path.exists(path) else None
+
+
+def is_closed(r):
+    return r.get("bucket") == "A" and r.get("lean_proved") == "closed"
+
+
+def ledgers_since(snap, old, sr, macros, tables):
+    out = []
+    for slug in SINCE_LEDGERS:
+        now, before = rows_of(snap, slug), rows_of(old, slug)
+        target = [r for r in now if r.get("bucket") != "T"]
+        closed = sum(map(is_closed, now))
+        f = sr.ledger_figures(slug)
+        assert (f["closed"], f["target"]) == (closed, len(target)), (slug, f, closed, len(target))
+        was = sum(map(is_closed, before)) if before is not None else None
+        for k, v in (("rows", len(now)), ("target", len(target)), ("closed", closed),
+                     ("not closed", len(target) - closed), ("closed before", "---" if was is None else was)):
+            macros[macro_name("ledger", slug, k)] = v
+        out.append("\\csname paper@%s\\endcsname & %d & %s & %d & %d \\\\" % (
+            slug, len(target), "---" if was is None else was, closed, len(target) - closed))
+    tables["ledgers"] = out
+
+
+def ladder_line(snap):
+    rc, out = run_tool(snap, "ladder.py", "check")
+    assert rc == 0, "ladder check reported violations"
+    mt = CHECK.match(out.strip().splitlines()[-1])
+    rc, mout = run_tool(snap, "ladder.py", "matrix")
+    assert mt and rc == 0
+    pairs = [l.split()[:3] for l in mout.splitlines() if l.strip()]
+    return [int(x) for x in mt.groups()[:6]], pairs
+
+
+def ladder_since(snap, old, macros, tables):
+    import tomllib
+    load = lambda d: tomllib.load(open(os.path.join(d, "programme", "ladder.toml"), "rb"))
+    now, before = load(snap), load(old)
+    (a, pa), (b, pb) = ladder_line(snap), ladder_line(old)
+    names = ("properties", "implications", "counterexamples", "consequences", "pairs classified", "pairs within a sort")
+    rows = ["%s & %d & %d \\\\" % (n, y, x) for n, x, y in zip(names, a, b)]
+    ca, cb = (collections.Counter(p[2] for p in q) for q in (pa, pb))
+    for n, k in (("pairs implied", "implied"), ("pairs refuted", "fails"), ("pairs recorded open", "open")):
+        rows.append("%s & %d & %d \\\\" % (n, cb.get(k, 0), ca.get(k, 0)))
+        macros[macro_name("ladder", k)] = ca.get(k, 0)
+    tables["ladder"] = rows
+    for n, x in zip(names, a):
+        macros[macro_name("ladder", n)] = x
+    ids = lambda d: [p["id"] for p in d["property"]]
+    macros["progLadderNew"] = ", ".join("\\lean{%s}" % x for x in ids(now) if x not in ids(before))
+    macros["progLadderOpen"] = ", ".join("(\\lean{%s}, \\lean{%s})" % (p[0], p[1]) for p in pa if p[2] == "open")
+    macros["progLadderFacts"] = ", ".join("\\lean{%s}" % f["property"] for f in now.get("fact", []))
+
+
+def binders_since(snap, macros, tables):
+    rc, _ = run_tool(snap, "binder.py", "check")
+    assert rc == 0, "binder check reported violations"
+    st = binder_status(snap)
+    tables["binders"] = ["\\csname paper@%s\\endcsname & %d & %d & %d \\\\" % ((s,) + st[s])
+                         for s in SINCE_LEDGERS if s in st]
+
+
+def roadmap_since(snap, old, rm, macros):
+    load = lambda d: rm.load(os.path.join(d, "programme", "roadmap.toml")).get("target", [])
+    now, before = load(snap), {t["id"]: t["status"] for t in load(old)}
+    by = collections.Counter(t["status"] for t in now)
+    macros[macro_name("targets")] = len(now)
+    for s in rm.STATUS:
+        macros[macro_name("targets", s)] = by.get(s, 0)
+    macros[macro_name("targets done since")] = sum(
+        1 for t in now if t["status"] == "done" and before.get(t["id"]) != "done")
+    return {t["id"]: t["status"] for t in now}
+
+
+def registers_since(snap, text, macros, tables):
+    decs, oqs = {}, {}
+    for line in open(os.path.join(snap, "registers", "DECISIONS.md"), encoding="utf-8"):
+        if line.startswith("| DEC-"):
+            decs[cells(line)[0]] = line
+        elif line.startswith("| OQ-"):
+            c = cells(line)
+            if c[-1].startswith("OPEN"):
+                oqs[c[0]] = (c, bool(OQ_PROGRAMME.search(line)))
+    ours = [k for k, (_, p) in oqs.items() if p]
+    named = set(re.findall(r"\\oq\{(OQ-\d+)\}", text))
+    for q in sorted(named):
+        assert q in oqs, "not an open question: " + q
+        assert q in ours, "open, but not found by OQ_PROGRAMME: " + q
+    rest = sorted((q for q in ours if q not in named), key=lambda q: int(q[3:]))
+    macros[macro_name("oq open")] = len(ours)
+    macros[macro_name("oq named")] = len(named)
+    macros[macro_name("oq rest")] = len(rest)
+    macros["progOqRest"] = ", ".join("\\mbox{%s}" % q for q in rest) or "none"
+    return decs
+
+
+def declared(snap):
+    """The last components of the names declared in the two strict libraries and in the scaffold, by library."""
+    pat = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec)\s+)*"
+                     r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance)\s+([^\s({\[:]+)", re.M)
+    got = {}
+    for lib, root in (("Causal", "lean-causal/Causal"), ("Lorentz", "lean-lorentz/Lorentz"),
+                      ("scaffold", "lean-causal/scaffold/CausalScaffold")):
+        names = got.setdefault(lib, set())
+        for f in glob.glob(os.path.join(snap, root, "**", "*.lean"), recursive=True):
+            for n in pat.findall(open(f, encoding="utf-8").read()):
+                names.add(n.split(".")[-1])
+    return got
+
+
+def check_text(snap, text, targets, decs):
+    import tomllib
+    bad = []
+    names = declared(snap)
+    ledger_decls = {d for s in SINCE_LEDGERS for r in rows_of(snap, s) for d in r.get("decls", [])}
+    for n in sorted(set(re.findall(r"\\lean\{((?:Causal|Lorentz)\.[^}/]+)\}", text))):
+        if n not in ledger_decls and n.split(".")[-1] not in names[n.split(".")[0]]:
+            bad.append("no such declaration: " + n)
+    bad += ["not in the scaffold: " + n for n in re.findall(r"\\scaff\{([^}]*)\}", text)
+            if n.split(".")[-1] not in names["scaffold"]]
+    rows = {r["label"]: r for s in SINCE_LEDGERS for r in rows_of(snap, s)}
+    for l in re.findall(r"\\closed\{([^}]*)\}", text):
+        if l not in rows or not is_closed(rows[l]):
+            bad.append("not a closed row: " + l)
+    for l in re.findall(r"\\notclosed\{([^}]*)\}", text):
+        if l not in rows or is_closed(rows[l]):
+            bad.append("not an open row: " + l)
+    ett = {r["label"] for r in rows_of(snap, "ett")}
+    bad += ["not a row of papers/ett: " + l for l in re.findall(r"\\ettlbl\{([^}]*)\}", text) if l not in ett]
+    rst = {e["label"]: e["status"] for e in tomllib.load(open(os.path.join(
+        snap, "papers", "ett", "certificate", "restatements.toml"), "rb"))["entry"]}
+    used = re.findall(r"\\rst\{([^}]*)\}\{([^}]*)\}", text)
+    bad += ["restatement %s is %s, not %s" % (l, rst.get(l), s) for s, l in used if rst.get(l) != s]
+    missing = {l for l, s in rst.items() if s != "dismissed"} - {l for _, l in used}
+    bad += ["restatement not in the text: " + l for l in sorted(missing)]
+    bad += ["target %s is %s, not %s" % (i, targets.get(i), s)
+            for s, i in re.findall(r"\\tgt\{([^}]*)\}\{([^}]*)\}", text) if targets.get(i) != s]
+    bad += ["no ruling " + d for d in re.findall(r"\\dec\{(DEC-\d+)\}", text) if d not in decs]
+    if bad:
+        sys.exit("numbers: FAIL\n  " + "\n  ".join(bad))
+    return collections.Counter(rst.values())
+
+
+def generate_since(outdir, rev, prev, texfile):
+    # comments are not claims, and the preamble of the report defines the macros it is read for
+    text = re.sub(r"(?<!\\)%.*", "", open(texfile, encoding="utf-8").read()).split("\\begin{document}", 1)[1]
+    sha, psha = (git("rev-parse", r + "^{commit}").strip() for r in (rev, prev))
+    t, pt = commit_time(sha), commit_time(psha)
+    macros = {"progRev": sha[:7], "progRevTime": utc(t), "progRevDate": long_date(t),
+              "progPrevRev": psha[:7], "progPrevDate": long_date(pt),
+              "progPdfId": hashlib.md5(sha.encode()).hexdigest().upper()}
+    tables = {}
+    with tempfile.TemporaryDirectory(prefix="progsnap.") as snap, \
+            tempfile.TemporaryDirectory(prefix="progprev.") as old:
+        extract(sha, SINCE_PATHS, snap)
+        extract(psha, PATHS, old)
+        mods = tools_of(snap)
+        ledgers_since(snap, old, mods["status_report"], macros, tables)
+        ladder_since(snap, old, macros, tables)
+        binders_since(snap, macros, tables)
+        targets = roadmap_since(snap, old, mods["roadmap"], macros)
+        decs = registers_since(snap, text, macros, tables)
+        rst = check_text(snap, text, targets, decs)
+        for s in ("found", "checked", "dismissed"):
+            macros[macro_name("restatements", s)] = rst.get(s, 0)
+        macros[macro_name("restatements live")] = sum(v for k, v in rst.items() if k != "dismissed")
+        macros[macro_name("lorentz modules")] = len(glob.glob(
+            os.path.join(snap, "lean-lorentz", "Lorentz", "**", "*.lean"), recursive=True))
+    gen = write(outdir, macros, tables)
+    print("numbers: %d macros, %d tables from %s (%s UTC), since %s -> %s" % (
+        len(macros), len(tables), sha[:7], utc(t), psha[:7], os.path.relpath(gen)))
+
+
 # ------------------------------------------------------------------ main
 
 def write(outdir, macros, tables):
@@ -571,7 +771,11 @@ def main(argv):
         sys.exit(prose(argv[1:]))
     if not argv or argv[0].startswith("-") or "--rev" not in argv:
         sys.exit(__doc__)
-    generate(argv[0], argv[argv.index("--rev") + 1])
+    opt = lambda k: argv[argv.index(k) + 1]
+    if "--since" in argv:
+        generate_since(argv[0], opt("--rev"), opt("--since"), opt("--text"))
+    else:
+        generate(argv[0], opt("--rev"))
 
 
 if __name__ == "__main__":
