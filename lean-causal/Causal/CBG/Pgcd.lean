@@ -56,7 +56,7 @@ Def 2.4, Cor 3.2, Lemma 3.3, **Thm 3.4**.
   of `Geometry.timeFunction`, `Dev.causality_hasTimeFunction`; for the MCGHD `mcghdMap_injOn`:
   ETT gap 1 closed), the
   image is Cauchy-included (`IsCGHD.isCauchyInclusion_image`, by causal convexity, not by
-  transport); and `Geometry.causality_restrict`, the planned lemma of `CBG/Geometry`'s SCOPE:
+  transport); and `Geometry.causality_restrict`, cited by `CBG/Geometry`'s SCOPE:
   the causality of `restrict s W` is the restriction of `causality s`.
 * **Witness** (`causal_pgcd_not_unique`): in the causal reading (abstract `IsEMorphism`, no
   rigidity), on the timelike line (local, absolutely minimal), the half-line development has two
@@ -483,7 +483,7 @@ theorem mcghd_factor [ConnectedSpace M₀] (X : Dev 𝔊.toPreGeometry s₀)
   rw [hbinj.injOn.leftInvOn_invFunOn (show x ∈ ((⊤ : Opens X.carrier) : Set X.carrier)
     from trivial)]
 
-/-! ### The causality of an induced structure (the planned lemma of `Geometry`'s SCOPE) -/
+/-! ### The causality of an induced structure (cited by `Geometry`'s SCOPE) -/
 
 section Restrict
 
@@ -567,8 +567,8 @@ end RelOfImage
 
 variable {M : Type u} [TopologicalSpace M]
 
-/-- **The causality of `restrict s W` is the restriction of `causality s`** (the "planned lemma of
-package 4" of `CBG/Geometry`'s SCOPE): for every open `V` of `↥W`, `x ≤_V y` for the induced
+/-- **The causality of `restrict s W` is the restriction of `causality s`** (cited by
+`CBG/Geometry`'s SCOPE): for every open `V` of `↥W`, `x ≤_V y` for the induced
 structure iff `x ≤_{V} y` in `M`. The inclusion is a structure morphism (`isMor_val`), hence an
 abstract morphism, giving `→`; it is an injective local isomorphism into a causality absolutely
 minimal on every open set (`absolutelyMinimalOn`), giving `←` (`rel_of_image_localIso`, a

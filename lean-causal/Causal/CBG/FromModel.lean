@@ -202,7 +202,8 @@ Lemma 3.8, Thm 3.6.
 * `Geometry`/`LocalModel` still have no inhabitant (kb/0011, kb/0012): this file proves the
   derivation, not satisfiability; the flat check is package 12.
 * `glue` field: Level A's `glue` does not require the pieces non-empty; the construction glues
-  the non-empty ones (an empty piece embeds vacuously).
+  the non-empty ones (an empty piece embeds vacuously). It uses neither that `Z` is Hausdorff nor
+  that it is preconnected, which the field supplies.
 * **The exported `FamilyGlueData` form (gx review C5) has two constraints gx's B21 Lemma 2.3
   must bridge.** (i) It asks `[∀ i, Nonempty (M i)]` (the inverse of an open embedding as an
   `OpenPartialHomeomorph` needs a junk value); a family with empty pieces must first drop them,
@@ -1154,7 +1155,7 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : LocalModel.{u}) (hA3f : 𝔐.G
   isMor_transport {M M'} _ _ e s := by
     letI := s.1; haveI := s.2
     exact liftPropOn_transport e
-  glue {Z} _ {ι} M _ s e he hcov htrans := by
+  glue {Z} _ _ _ {ι} M _ s e he hcov htrans := by
     let ι' := {i : ι // Nonempty (M i)}
     let M' : ι' → Type u := fun i => M i.1
     letI : ∀ i : ι', Nonempty (M' i) := fun i => i.2

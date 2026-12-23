@@ -45,8 +45,8 @@
 | `Causal.Flat.barbot_B_zero_geroch` | Flat/GerochFlat:147 | 71,455 | same |
 | `Causal.Flat.barbot_B_zero` | Flat/TheoremBInputs:358 | 71,257 | same |
 | `Causal.Flat.barbot_B_of_externals` | Flat/TheoremBInputs:337 | 71,092 | same |
-| `Causal.CBG.cbg` | CBG/Maximal:1093 | 15,869 | same |
-| `Causal.CBG.cbg_of_hasTimeFunctions` | CBG/Maximal:1103 | 15,871 | same |
+| `Causal.CBG.cbg` | CBG/Maximal:1106 | 15,869 | same |
+| `Causal.CBG.cbg_of_hasTimeFunctions` | CBG/Maximal:1116 | 15,871 | same |
 | `Causal.CBG.flat_cbg` | Flat/CBG:875 | 53,916 | same |
 | `Causal.CBG.flat_cbg_gh` | Flat/CBG:887 | 53,946 | same |
 | `Causal.CBG.flat_cbg_of` / `flat_cbg_gh_of` | Flat/CBG:843 / 860 | 53,777 / 53,807 | same |
@@ -160,7 +160,7 @@ Every witness listed here is sorry-free under `collectAxioms`.
 
 - **`Causal.CBG.cbg`** is parametric over an abstract `𝔊 : Geometry`, a structure whose fields are the framework's sheaf and gluing laws plus the round-2 `timeFunction` field. This structure is a *framework*, not a named external.
   - Its other hypotheses are `T2Space`, `ConnectedSpace`, `SecondCountableTopology`, GH, and a Cauchy surface.
-  - **Instantiated sorry-free** by `flatGeometry d` (Flat/CBG:824) and by `CBG.ofLocalModelNoBTZ` (CBG/FromModel:2947).
+  - **Instantiated sorry-free** by `flatGeometry d` (Flat/CBG:824) and by `CBG.ofLocalModelNoBTZ` (CBG/FromModel:2961).
   - In `cbg_of_hasTimeFunctions`, the extra `Geometry.HasTimeFunctions` is redundant: every geometry satisfies it, and for the flat model it is `flatGeometryOf_hasTimeFunctions` (Flat/CBG:833).
 - **`flat_cbg`** has **no named external**. Its hypotheses are T2, connected, the `Minkowski d`-charted `HasGroupoid` structure, GH, and a Cauchy surface `S`.
   - `flat_cbg_gh` drops `S`, which it obtains from `flatGerochGH`.

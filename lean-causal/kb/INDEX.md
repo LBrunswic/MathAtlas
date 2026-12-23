@@ -360,3 +360,4 @@ rediscover. One fact per entry.
 | [0352](entries/0352-what-survives-gluing.md) | pattern | Before demoting an object to a precausality, check that it does not glue |
 | [0353](entries/0353-what-gluing-gives.md) | fact | What gluing gives: causal curves for ≤, and local, invertible morphisms |
 | [0354](entries/0354-moving-declarations-down.md) | pitfall | Moving a declaration to a module with fewer imports can change its type; rebuilding a constructor on its precausality does not |
+| [0355](entries/0355-glue-hausdorff-only.md) | fact | CBG's glue field is asked of Hausdorff, preconnected glued spaces only |

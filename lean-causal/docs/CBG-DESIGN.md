@@ -46,7 +46,7 @@ structure Geometry where
   inv : IsMor s t W f → InjOn f W → IsMor t s (f '' W) (invFunOn f W)
   restrict : Str M → (W : Opens M) → Str W
   transport : (e : M ≃ₜ M') → Str M → Str M'
-  glue : FamilyGlueData → (compatible) → Str glued
+  glue : FamilyGlueData → (compatible) → Str glued   -- Hausdorff, preconnected glued spaces only (2026-12-23)
   rigid : IsConnected V → IsMor s t V f → IsMor s t V g → O ≤ V → O.Nonempty → EqOn f g O → EqOn f g V   -- A1
   axioms : SingularFlatAxioms (causality s) (sing s); curvesExtend; sigmaCompact          -- A2
   germExt : …  -- A3, Sbierski Lemma 3.8 / cor:ext_continue, K⁻ AND K⁺ versions (no duality)

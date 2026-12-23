@@ -1,0 +1,84 @@
+{
+ "target": "T-abs-cbg-glue-hausdorff",
+ "package": "T-abs-cbg-glue-hausdorff",
+ "files": [
+  "Causal/CBG/Geometry.lean",
+  "Causal/CBG/Ppcm.lean",
+  "Causal/CBG/Maximal.lean",
+  "Causal/CBG/FromModel.lean"
+ ],
+ "new_files": [
+  "campaign/T-abs-cbg-glue-hausdorff/Probe.lean",
+  "campaign/T-abs-cbg-glue-hausdorff/dump-diff.txt",
+  "campaign/T-abs-cbg-glue-hausdorff/REPORT.json"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "T-abs-cbg-glue-hausdorff/glue",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.CBG.Geometry.glue",
+    "Causal.CBG.exists_ppcmStr",
+    "Causal.CBG.maxSpace_preconnected",
+    "Causal.CBG.exists_maxStr",
+    "Causal.CBG.Geometry.ofLocalModelOfGermSlice"
+   ],
+   "hypotheses": [
+    {
+     "paper": "glue on every topological space Z (old field)",
+     "here": "weakened",
+     "note": "asked only when [T2Space Z] [PreconnectedSpace Z]: a Geometry has less to prove, so every theorem over Geometry covers at least the same geometries. Second countability of Z is not supplied by the field."
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "changes": [
+  "Geometry.lean: the field glue takes [T2Space Z] [PreconnectedSpace Z]; docstring, a row of the hypothesis table, a SCOPE bullet. The SCOPE bullet calling the causality of restrict a planned lemma was stale: it now cites Geometry.causality_restrict (Pgcd) and pieceChart_of_isMor (Ppcm). The file keeps its line numbers after the SCOPE edit.",
+  "Ppcm.lean: ppcm_connectedSpace moved up, before ppcm_ι₁_eq_ι₂_iff, statement and proof unchanged; exists_ppcmStr supplies t2Space_gluing_mcghd and ppcm_connectedSpace.",
+  "Maximal.lean: new lemma maxSpace_preconnected, with no base index (with no small development the space is empty); exists_maxStr supplies maxSpace_t2 and it. maxStr keeps its signature.",
+  "FromModel.lean: glue in ofLocalModelOfGermSlice takes two more binders, unused; one line of SCOPE."
+ ],
+ "no_circularity": "t2Space_gluing_mcghd is in NoCorresponding, imported by Ppcm, and reads only the structures of the two developments. ppcm_connectedSpace uses ppcm_ι₁_emb and the connectedness of N₁, N₂. maxSpace_t2, maxSpace_connected are stated on maxGlueData, before maxStr exists. None of the two facts used for ppcm depends on ppcmStr; the maxSpace_* facts depend on ppcmStr, through the cocycle of maxGlueData, and not on maxStr (AUDIT-1, transitive dependencies).",
+ "point_of_the_change": {
+  "probe": "campaign/T-abs-cbg-glue-hausdorff/Probe.lean",
+  "geometry_gluesOn": "the field is GluesOn 𝔊.Str 𝔊.IsMor Z for every T2, preconnected Z.",
+  "not_gluesOn_branchingLine": "a toy morphism predicate (structures: functions M → ℝ; f is a morphism when t ∘ f - s is continuous, the logarithm of the boost between two fields) does not glue on the branching line, with transition 1/x on x < 0. So the old field fails for it.",
+  "gluesOn_of_paracompact": "the same toy glues on every paracompact Hausdorff space, by a partition of unity.",
+  "boost_unbounded": "the last step of the audit's counterexample, on a null coordinate.",
+  "limits": "Predicate-level only: the toy has no causality and is not a Geometry, and it is not claimed to glue on a T2 preconnected space that is not paracompact. For time orientations themselves the gluing in the counterexample is by hand (lean-lorentz/campaign/T-loc-vacuum-rigid/AUDIT-1.json, finding 1), and the new field is T-lor-structure-glue's to prove: Geroch (T-lor-second-countable), then a partition of unity."
+ },
+ "checks": {
+  "make check": "taskset -c 0-11 make -C lean-causal check: exit 0, all gates green; axiom sweep of 20642 strict declarations in 421 modules, standard axioms.",
+  "declaration_diff": "dump-diff.txt, with dump_body.lean and dump_cmp.py of T-abs-hoist-dual-cover, modules reached from Causal: 20627 to 20629 constants. Removed: none. Added: maxSpace_preconnected and its auxiliary match_1_1. No module moved. Types changed: Geometry.glue, the generated declarations of Geometry (mk, rec, recOn, casesOn, injectivity, noConfusion, sizeOf), and the auxiliary ofLocalModelOfGermSlice._proof_11. Values only: exists_ppcmStr, exists_maxStr. No statement of cbg, ppcm, InitialData or ETTSection4 changed.",
+  "tools": "ladder.py check and binder.py check green.",
+  "probe": "typechecks; axioms propext, Classical.choice, Quot.sound."
+ },
+ "lean_gx_at_next_bump": [
+  "The roadmap evidence says that lean-gx builds no Geometry by hand. It does: lean-gx/GX/BTZ/CBG.lean:2065 fills the field itself. Replace `glue {Z} _ {ι} M _ s e he hcov htrans` by `glue {Z} _ _ _ {ι} M _ s e he hcov htrans`; the body, a copy of FromModel's, is unchanged. Not built here, lean-gx being pinned.",
+  "This is on top of the edits listed in campaign/T-abs-hoist-cbg-geometry/REPORT.json if the pin is still 51cbb004."
+ ],
+ "stale_text_outside_my_files": [
+  "docs/CBG-DESIGN.md:49: `glue : FamilyGlueData → (compatible) → Str glued`: add that Z is T2 and preconnected.",
+  "lean-lorentz/kb/entries/0018-morphisms-and-first-order-agreement.md:13: calls the pin's field false for time orientations; true until lean-lorentz bumps its pin.",
+  "programme/roadmap.toml: evidence of T-loc-vacuum-geometry ('glue being false as stated until T-abs-cbg-glue-hausdorff') and of this target ('lean-gx … builds no Geometry by hand')."
+ ],
+ "line_citations": [
+  "Geometry.lean:329 and :339, cited by Causal/Remarks/SingularRowsDiamondPast.lean:44 and SingularRowsSecondCountable.lean:57: same text as before.",
+  "Stale: docs/BARBOT-DEPENDENCIES.md:48, 49, 163 (Maximal:1093, :1103, FromModel:2947). This edit moves cbg to :1106 and cbg_of_hasTimeFunctions to :1116; ofLocalModelNoBTZ is at :2961 (it was already off, at :2960). Also lean-lorentz/Lorentz/IsometryRigid/Morphism.lean:48-55 describes the old field, until its pin moves.",
+  "lean-gx's citations of FromModel.lean and Geometry.lean refer to its pinned revision."
+ ],
+ "extra_decls": [
+  "Causal.CBG.maxSpace_preconnected"
+ ],
+ "kb_proposals": [
+  "The field glue of Causal.CBG.Geometry is asked of T2, preconnected glued spaces only: a model proves gluing there and nowhere else. A structure with a global choice (a time orientation) glues on a Hausdorff manifold by a partition of unity and not on a branched one (Probe of T-abs-cbg-glue-hausdorff: the class of 1/x on the branching line)."
+ ],
+ "notes": "No git write. Only files of the dispatch's write set were edited."
+}

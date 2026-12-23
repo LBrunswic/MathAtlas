@@ -44,8 +44,9 @@ model). Cited, unmarked: `theo:CBG` — `ETT.tex:1884`, its proof `ETT.tex:2335�
 * The construction, in Sbierski's order: index set `SmallDev 𝔊 s₀ : Type u` (package 9);
   `maxGlueData` (`FamilyGlueData`, package 8) along the pairwise MCGHDs, symmetry
   `mcghdMap_mem_symm`, identity `mcghd_self`, **cocycle `mcghd_cocycle`**; `maxSpace_t2` (T2 from
-  the pairs: `t2Space_gluing_mcghd`, package 6); `maxSpace_connected`; the structure
-  `exists_maxStr` (`Geometry.glue`); **`maxStr_globallyHyperbolic` FIRST** (design §6 risk:
+  the pairs: `t2Space_gluing_mcghd`, package 6); `maxSpace_connected`,
+  `maxSpace_preconnected`; the structure `exists_maxStr` (`Geometry.glue`);
+  **`maxStr_globallyHyperbolic` FIRST** (design §6 risk:
   without `curvesExtend`/`isCompact_*` on `M̃`), `maxStr_isCauchySurface`, THEN
   `maxSpace_secondCountable` (`Geometry.secondCountable_of_cauchy`); `maxDev`;
   **universality `maxDev_isUniversal`** (DEC-59).
@@ -889,10 +890,22 @@ theorem maxSpace_connected (i₀ : SmallDev 𝔊.toPreGeometry s₀) :
       mem_iInter.2 fun i => ⟨i.toDev.emb a₀, maxι_emb hinj i i₀ a₀⟩⟩
       fun i => isPreconnected_range ((maxGlueData hinj).continuous_ι i)⟩
 
+/-- `M̃` is preconnected, with no base index: with no small development it is empty. -/
+theorem maxSpace_preconnected : PreconnectedSpace (MaxSpace hinj) := by
+  rcases isEmpty_or_nonempty (SmallDev 𝔊.toPreGeometry s₀) with h | ⟨⟨i₀⟩⟩
+  · haveI : IsEmpty (MaxSpace hinj) :=
+      ⟨fun z => let ⟨i, _⟩ := (maxGlueData hinj).exists_ι z; h.elim i⟩
+    infer_instance
+  · exact (maxSpace_connected hinj i₀).toPreconnectedSpace
+
 /-- **`M̃` carries a structure for which every `ι i` is a morphism** (`Geometry.glue`; Sbierski,
-proof of Thm 2.8, steps 2–3, « exactly as in the proof of Theorem 2.7 »). -/
+proof of Thm 2.8, steps 2–3, « exactly as in the proof of Theorem 2.7 »). The field asks a
+Hausdorff, preconnected space: `maxSpace_t2` and `maxSpace_preconnected`, neither of which reads the
+structure. -/
 theorem exists_maxStr : ∃ t : 𝔊.Str (MaxSpace hinj),
     ∀ i : SmallDev 𝔊.toPreGeometry s₀, 𝔊.IsMor i.toDev.str t ⊤ ((maxGlueData hinj).ι i) :=
+  haveI := maxSpace_t2 hinj
+  haveI := maxSpace_preconnected hinj
   𝔊.glue (Z := MaxSpace hinj) (fun i : SmallDev 𝔊.toPreGeometry s₀ => i.Carrier)
     (fun i => i.toDev.str) (maxGlueData hinj).ι (maxGlueData hinj).isOpenEmbedding_ι
     (fun z => by

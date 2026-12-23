@@ -63,7 +63,7 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
 | analytic model `def:analytique` (`these.tex:3335–3340`), `prop:isom` (injective) | ✓ `LocalModel.localUnique_sing` (B2 at a singular point: `f : reg(U) → reg(Y)` into the **same** model, the component of `y₀`; one element of `G` on that component, « automorphisme de $Y$ »), injectivity carried |
 | famille analytique (b), `def:incompatibles` (`these.tex:3328–3332`, `3346–3353`) | ⚠ reading: carried as the `MapsTo` hypotheses of B2 (same model / fully regular target); derived at the instance (package 11) |
 | Liouville on the regular part (`prop:GX_liouville`) | ⚠ added: `LocalModel.localUnique_reg` (B2 on a fully regular component, values in a fully regular component) + `regularChart` — not a thesis definition; true for gx's `𝕄 ⊕ Σ_α 𝔼_α` and for `Minkowski d` |
-| manifolds Hausdorff, connected (`these.tex:1357`, `5729`) | ✓ `Dev` carriers `T2Space`, `ConnectedSpace` |
+| manifolds Hausdorff, connected (`these.tex:1357`, `5729`) | ✓ `Dev` carriers `T2Space`, `ConnectedSpace`; ⚠ weakened: `glue` asks a structure on a glued space that is `T2Space` and `PreconnectedSpace`, not on every one. Time orientations do not glue on a non-Hausdorff space: with one global continuous timelike field in the structure, and morphisms that keep the cones only, two Minkowski planes glued along small discs `D_k → 0` by boosts of rapidity `k` carry no such field. A Hausdorff connected glued manifold of finite dimension with a C² Lorentzian metric is second countable (Geroch), and there a partition of unity gives the field. The field asking less, `cbg` covers more geometries |
 | second countable (`these.tex:1357`, `rem:CBG_manquant` (i)) | ✓ carried (gx review C2): `Dev` carriers `SecondCountableTopology`; the A2/B3 fields assume it, and since interface round 3 so do A3 (`germExt_*`: `M` and `N`) and A4 (`slice_*`: `M`); ⚠ added obligation `secondCountable_of_cauchy` (GH + SC Cauchy surface ⇒ SC), for `M̄` (package 10) |
 | the causal facts of `𝔼≥0`-manifolds (`defi:causal_E0`, `ETT.tex:1344`; `prop:K_calcul`, `prop:K_densite_sing`) | ⚠ weakened (DEC-197, DEC-311): Level A asks **only the consequences the CBG proofs consume**, each its own A2 field (`causallyArcConnected`, `tarentin`, `pushUp`, `stronglyTarentinFuture`, `stronglyTarentinPast`, `chronalPastEmpty`, `kPast`, `kPastDense`), on globally hyperbolic `M`; the bundle `SingularFlatAxioms` (corrected, DEC-64: `Iplus_of_lt`) is not a hypothesis of CBG, it is Level B's field B3, from which `CBG/FromModel` derives them |
 | curves extend | ✓ no field (DEC-190): a theorem on T1, second countable spaces, `Causality.curvesExtend_of_t1_secondCountable` (`Causal.CurvesExtendSecondCountable`), used directly by the CBG proofs; the A2 and B3 fields `curvesExtend` are removed |
@@ -140,10 +140,11 @@ Framework (DEC-60): Brunswic's thesis, **rigid morphisms of singular `(G,X)`-man
   satisfiability is witnessed only by `CBG/FromModel` (package 11) and `Flat/CBG` (package 12).
   Before the gate closes, the flat `LocalModel` (`Y = Minkowski d`, `singY = ∅`, `G` the isometry
   groupoid, `regularChart := refl`) is to be checked field by field (gx or package 12).
-* No field relates the causality of `restrict s W`, `transport e s` or the glued structure to the
-  original causality. The intended derivation — `isMor_val` / `isMor_transport` / the glue
-  embeddings, then `isEMorphismOn_of_isMor`, `absolutelyMinimalOn` and `LocalIsomorphism.unique` —
-  is a **planned lemma** of package 4 (`Pgcd`, restrict) and package 7 (`Ppcm`, glue).
+* No field relates the causality of `restrict s W`, `transport e s` or the glued structure to the original
+  one: `Geometry.causality_restrict` (`Pgcd`), `Geometry.le_transport_iff` and `lt_transport_iff` (`Bound`),
+  and `pieceChart_of_isMor` (`Ppcm`) do.
+* **`glue` is asked of Hausdorff, preconnected `Z` only** (T-abs-cbg-glue-hausdorff; checklist).
+  Its two uses prove both facts before the structure: `exists_ppcmStr`, `exists_maxStr`.
 * `Dev` carriers are types (open subsets as subtypes, `restrict`): a development is an object.
 * **A2 since T-abs-hoist-cbg-geometry (DEC-197, DEC-311, DEC-190).** The former A2 fields
   `singularFlatAxioms` and `curvesExtend` are gone; the module imports no model. gx review, applied:
@@ -243,7 +244,7 @@ structure Geometry extends PreGeometry.{u} where
     IsMor t s ((isEMorphismOn_of_isMor h).imageOpens W le_rfl) (invFunOn f W)
   /-- The structure induced on an open subset. §3.3 (the MCGHD `pgcdOpens` as a development).
   Its causality is the restriction of `causality s` by `isMor_val`, `isEMorphismOn_of_isMor`,
-  `absolutelyMinimalOn` and `LocalIsomorphism.unique` — a planned lemma of package 4 (`Pgcd`). -/
+  `absolutelyMinimalOn` and `LocalIsomorphism.unique`: `Geometry.causality_restrict` (`Pgcd`). -/
   restrict : ∀ {M : Type u} [TopologicalSpace M], Str M → (W : Opens M) → Str W
   /-- A map into `W` is a morphism into `restrict s W` iff it is one into `M`. §3.3 (the
   embedding of `M₀` into the MCGHD). -/
@@ -255,14 +256,14 @@ structure Geometry extends PreGeometry.{u} where
     (M ≃ₜ M') → Str M → Str M'
   isMor_transport : ∀ {M M' : Type u} [TopologicalSpace M] [TopologicalSpace M'] (e : M ≃ₜ M')
     (s : Str M), IsMor s (transport e s) ⊤ e
-  /-- **Gluing** (the sheaf axiom of structures). Pieces `M i` open-embedded in `Z`, covering it,
-  with transitions that are morphisms, glue to a structure on `Z` for which every embedding is a
-  morphism. §3.5 (`ppcm`), §3.7 (`FamilyGlueData.Glued`, whose `ι i` are such embeddings). The
-  glued causality agrees with `Gluing.causality` by the same derivation as for `restrict`
-  (planned lemma, package 7). The transition hypothesis `∃ φ : M i → M j` is unsatisfiable when
-  `M j` is empty and `M i` is not; harmless, developments being non-empty. -/
-  glue : ∀ {Z : Type u} [TopologicalSpace Z] {ι : Type u} (M : ι → Type u)
-    [∀ i, TopologicalSpace (M i)] (s : ∀ i, Str (M i)) (e : ∀ i, M i → Z)
+  /-- **Gluing**. Pieces `M i` open-embedded in a **Hausdorff, preconnected** `Z`, covering it,
+  with transitions that are morphisms, glue to a structure on `Z` making every embedding a morphism.
+  §3.5 (`ppcm`), §3.7 (`FamilyGlueData.Glued`). Not asked of a non-Hausdorff `Z`: time orientations
+  do not glue there (checklist). `Z` may be empty, and is not known to be second countable: a
+  model proves that from its own structure, if it needs it. The hypothesis `∃ φ : M i → M j` is unsatisfiable when `M j` is empty
+  and `M i` is not; harmless, developments being non-empty. -/
+  glue : ∀ {Z : Type u} [TopologicalSpace Z] [T2Space Z] [PreconnectedSpace Z] {ι : Type u}
+    (M : ι → Type u) [∀ i, TopologicalSpace (M i)] (s : ∀ i, Str (M i)) (e : ∀ i, M i → Z)
     (he : ∀ i, IsOpenEmbedding (e i)), (∀ z, ∃ i, z ∈ range (e i)) →
     (∀ i j, ∃ φ : M i → M j,
       IsMor (s i) (s j) ⟨e i ⁻¹' range (e j), (he j).isOpen_range.preimage (he i).continuous⟩ φ ∧

@@ -103,12 +103,11 @@ Cited, unmarked: `prop:ppcm_Cauchy` — `ETT.tex:1994`, `defi:ppcm` — `ETT.tex
   is always supplied by `mcghdMap_injOn`, and `CBG/Maximal`'s family construction passes it per
   pair; removing it would only move `N₁ N₂` to explicit arguments throughout. `ppcm_hj₂` and
   `ppcm_secondCountable` no longer take it (they had stopped using it).
-* The causality of the glued structure is **not** identified with `Gluing.causality` (the planned
-  lemma `CBG/Geometry`'s SCOPE and `glue` docstring assign to this package): the obligation is
+* The causality of the glued structure is **not** identified with `Gluing.causality` (the lemma
+  `CBG/Geometry` first planned for this package): the obligation is
   **discharged by replacement** — the two charts `ι₁`, `ι₂` (`pieceChart_of_isMor`: open embeddings
   matching the relations, from the morphisms and absolute minimality) carry all the causal
-  information the proof reads, and `TwoPiece` (`Causal.TwoPiece`) is the model-free form. The
-  `Geometry` text is the master's to update (reported, `REPORT.json`).
+  information the proof reads, and `TwoPiece` (`Causal.TwoPiece`) is the model-free form.
 * `ppcmStr` is a choice (`Classical.choose` of `Geometry.glue`); `ppcmDev_desc` and
   `ppcmDev_unique` make the result independent of it up to unique isomorphism of developments.
 * `ppcm_le_of_image` (private) is a third copy of `Flat.LocalIso.rel_of_image` (causal half;
@@ -686,6 +685,15 @@ theorem ppcm_ι₁_emb (x : M₀) :
   (ppcm_ι₁_eq ((isCGHD_mcghd (N₁ := N₁) (N₂ := N₂)).1.1 (N₁.emb_mem_range x))).trans
     (congrArg _ (congrFun (isCGHD_mcghd (N₁ := N₁) (N₂ := N₂)).2.2 x))
 
+/-- `ppcm` is connected: the union of the connected `ι₁(N₁)`, `ι₂(N₂)`, which meet along the image
+of `M₀`. -/
+theorem ppcm_connectedSpace : ConnectedSpace (PpcmSpace N₁ N₂) := by
+  rw [connectedSpace_iff_univ, ← Gluing.range_ι₁_union_range_ι₂]
+  obtain ⟨x₀⟩ := (inferInstance : Nonempty M₀)
+  exact IsConnected.union ⟨Gluing.ι₁ _ _ (N₁.emb x₀), mem_range_self _, N₂.emb x₀,
+    (ppcm_ι₁_emb x₀).symm⟩ (isConnected_range Gluing.continuous_ι₁)
+    (isConnected_range Gluing.continuous_ι₂)
+
 /-- **The identification is exactly along the MCGHD**: `ι₁ x = ι₂ y` iff `x ∈ U` and
 `ψ(x) = y`. -/
 theorem ppcm_ι₁_eq_ι₂_iff (hinj : InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁ N₂)) {x : N₁.carrier}
@@ -724,7 +732,9 @@ noncomputable def ppcmPieceEmb : ∀ b : ULift.{u} Bool, ppcmPiece N₁ N₂ b �
 
 /-- **`ppcm` carries a structure for which both inclusions are morphisms** (`Geometry.glue`; the
 transitions are `id`, `ψ` on `U` and `ψ⁻¹` on `ψ(U)`: Sbierski's atlas, proof of Thm 2.7,
-step 1; ETT's « the charts of `M₁` and `M₂` descend », `ETT.tex:2000`). -/
+step 1; ETT's « the charts of `M₁` and `M₂` descend », `ETT.tex:2000`). The field asks a Hausdorff,
+preconnected space: `t2Space_gluing_mcghd` and `ppcm_connectedSpace`, neither of which reads the
+structure. -/
 theorem exists_ppcmStr (hinj : InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁ N₂)) :
     ∃ t : 𝔊.Str (PpcmSpace N₁ N₂), 𝔊.IsMor N₁.str t ⊤ (Gluing.ι₁ _ _) ∧
       𝔊.IsMor N₂.str t ⊤ (Gluing.ι₂ _ _) := by
@@ -732,6 +742,8 @@ theorem exists_ppcmStr (hinj : InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁ N₂)
   have hj₁ := ppcm_hj₁ (N₁ := N₁) (N₂ := N₂)
   have hj₂ := ppcm_hj₂ (N₁ := N₁) (N₂ := N₂)
   have hψ := (isCGHD_mcghd (N₁ := N₁) (N₂ := N₂)).2.1
+  haveI : T2Space (PpcmSpace N₁ N₂) := t2Space_gluing_mcghd
+  haveI : ConnectedSpace (PpcmSpace N₁ N₂) := ppcm_connectedSpace
   obtain ⟨t, ht⟩ := 𝔊.glue (ppcmPiece N₁ N₂) (ppcmPieceStr N₁ N₂) (ppcmPieceEmb N₁ N₂)
     (by
       rintro ⟨_ | _⟩
@@ -887,15 +899,6 @@ theorem ppcm_isCauchySurface (hinj : InjOn (mcghdMap N₁ N₂) (mcghdOpens N₁
     (fun _ ⟨x, _, hx⟩ => hx ▸ c₁.mem x) hSA hSB ?_
   rintro _ ⟨σ, hσ, rfl⟩ _ ⟨σ', hσ', rfl⟩ h
   exact congrArg _ (hac σ hσ σ' hσ' ((c₁.le_iff σ σ').1 h))
-
-/-- `ppcm` is connected: the union of the connected `ι₁(N₁)`, `ι₂(N₂)`, which meet along the image
-of `M₀`. -/
-theorem ppcm_connectedSpace : ConnectedSpace (PpcmSpace N₁ N₂) := by
-  rw [connectedSpace_iff_univ, ← Gluing.range_ι₁_union_range_ι₂]
-  obtain ⟨x₀⟩ := (inferInstance : Nonempty M₀)
-  exact IsConnected.union ⟨Gluing.ι₁ _ _ (N₁.emb x₀), mem_range_self _, N₂.emb x₀,
-    (ppcm_ι₁_emb x₀).symm⟩ (isConnected_range Gluing.continuous_ι₁)
-    (isConnected_range Gluing.continuous_ι₂)
 
 /-- `ppcm` is second countable (an open quotient of the second-countable `N₁ ⊔ N₂`; Sbierski,
 proof of Thm 2.7, step 2; ETT `ETT.tex:2000–2001`). -/

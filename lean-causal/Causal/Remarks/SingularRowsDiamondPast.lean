@@ -41,7 +41,7 @@ of `Causal.CBG.Geometry` (« A2, time-reversed form (no duality) »).
 
 ## Hypothesis checklist
 
-| A2's field (`Causal/CBG/Geometry.lean:329`) | here |
+| A2's field (`Causal.CBG.Geometry`) | here |
 |---|---|
 | an admissible spacetime of the geometry: a singular flat spacetime, `E_{≥0}`-manifold | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` absolutely minimal with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `…_of_isAtlasCausalityDEC25` |
 | Hausdorff, second countable (« manifold », `ETT.tex:254`) | ✓ carried for the compactness; ⚠ weakened for the openness: not used |

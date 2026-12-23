@@ -54,7 +54,7 @@ hyperbolicity nor absolute minimality is used. This is the conclusion of the fie
 
 ## Hypothesis checklist
 
-| the field `secondCountable_of_cauchy` (`Causal/CBG/Geometry.lean:339`) | here |
+| the field `secondCountable_of_cauchy` (`Causal.CBG.Geometry`) | here |
 |---|---|
 | an admissible spacetime of the geometry, an `E_{≥0}`-manifold | ⚠ read (DEC-25, OQ-18): `[SingularGXStructure (Flat.isom 2) (Minkowski 2) M]`, `C` with `IsoChartsCoverDEC25` over `massAModelCausality`; the natural causality in `…_of_isAtlasCausalityDEC25` |
 | `[T2Space M]` | ✓ carried: the line developments and the flat theorem on `Reg(M)` use it |

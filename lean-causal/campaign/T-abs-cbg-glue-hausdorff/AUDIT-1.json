@@ -1,0 +1,61 @@
+{
+ "target": "T-abs-cbg-glue-hausdorff",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-cbg-glue-hausdorff/glue",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No paper label, no mark. The field differs from HEAD by the binders [T2Space Z] [PreconnectedSpace Z] only (elaborated type read). Weaker hypothesis on a Geometry, so cbg, ppcm, InitialData and ETTSection4 are at least as strong as before."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "Geometry, Ppcm, Maximal re-elaborated with warningAsError: exit 0. FromModel not re-elaborated (olean of the closer's build used, newer than the source); make check not rerun, as dispatched. Probe.lean: exit 0. Axioms of cbg, exists_ppcm, exists_ppcmStr, exists_maxStr, maxSpace_preconnected, ofLocalModelOfGermSlice, flatGeometry and the four probe theorems: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "types_unchanged": "Independent dump of type hashes, modules reached from Causal.CBG.InitialData: working tree against the olean of lean-lorentz's pin 72580564, whose Causal/CBG equals HEAD's. Under Causal.CBG only Geometry.glue, the generated declarations of Geometry (mk, rec, casesOn, ...) and the new maxSpace_preconnected (with match_1_1) differ. ETTSection4 and FromModel are outside that dump: for them, dump-diff.txt and the textual diff (ETTSection4 untouched, FromModel two binders).",
+  "no_circularity": "Transitive constants computed. t2Space_gluing_mcghd and ppcm_connectedSpace use none of Geometry.glue, ppcmStr, maxStr. maxSpace_t2, maxSpace_connected, maxSpace_preconnected do not use maxStr; they do use ppcmStr (finding 3), which is prior, so there is no circle. Empty case: with SmallDev empty, MaxSpace is empty by exists_ι, hence preconnected; T2 comes from t2Space_iff with no index.",
+  "field_provable_for_smooth_structures": "Yes, by hand; no second countability of Z or of the pieces need be added. Str = charted space on a fixed finite-dimensional E, C^∞ atlas, C^∞ Lorentzian metric, TimeOrientation; morphisms IsMorOn at n = ∞. (1) Atlas and metric are sheaf data: the transition φ is e_j⁻¹ ∘ e_i on the overlap, C^∞ and isometric, so both descend to Z with no choice and no paracompactness. (2) Z is then a connected (or empty) Hausdorff finite-dimensional manifold with a C^∞ Lorentzian metric, hence second countable (Geroch 1968; equivalently, a connected Hausdorff manifold with a linear connection is second countable, through the parallelism of its frame bundle). Neither the orientation nor any countability of the family or of the pieces is used. So Prüfer-type and long-line-type spaces are never such a Z: with a glued metric they would be second countable. Uncountably many pieces do no harm. (3) Z is paracompact; the push-forwards of the pieces' fields are timelike in one future cone on each overlap, since IsMorOn keeps it, and that cone is convex, so a partition of unity gives a continuous timelike field of the same cones and each e_i is IsMorOn on ⊤. For empty Z everything is trivial. The order (metric, then Geroch, then orientation) is that of the evidence of T-lor-second-countable and T-lor-structure-glue. What is still owed is Geroch in Lean, not a stronger field.",
+  "what_the_consumers_have": "T2 and connected (or empty) glued space; pieces T2, connected, second countable, globally hyperbolic. For ppcm, ppcm_secondCountable takes no structure and could have been supplied; for the maximal development second countability of Z is proved after the structure, so the field rightly does not ask it.",
+  "toy_of_the_probe": "Its four theorems say what their docstrings say. LogField does not carry a metric, so it may fail on a Hausdorff non-paracompact Z; the probe and the REPORT disclose this, and it is no evidence against the field.",
+  "counterexample_in_the_table": "Correct: at c_k → 0 the field of the first piece has null components with positive limits, the boost multiplies one by e^k, so the field read in the second piece has no limit at 0.",
+  "lean_gx": "Confirmed: lean-gx/GX/BTZ/CBG.lean:2065 fills glue by name, in the same binder form; the proposed replacement `glue {Z} _ _ _ {ι} M _ s e he hcov htrans` is right. No other hand-built Geometry in GX (ofLocalModelOfBTZ passes through it). Not built.",
+  "scope": "The closer's edits are the four CBG files and the campaign directory. The other changes in git status belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/Geometry.lean:245-246",
+   "what": "The docstring of the field restrict still calls its causality « a planned lemma of package 4 (Pgcd) », the claim the closer corrected as stale in the SCOPE of the same file.",
+   "fix": "Replace by: its causality is the restriction of causality s: Geometry.causality_restrict (Pgcd)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/Geometry.lean:143-144",
+   "what": "The rewritten SCOPE bullet drops transport. That fact is proved too, and CBG/Bound.lean:43-44 and :270 cite « the planned lemma of Geometry's SCOPE for transport », which no longer exists. CBG/Pgcd.lean:59, :486, :570 likewise cite a planned lemma of the SCOPE.",
+   "fix": "Name transport in the bullet: Geometry.le_transport_iff, lt_transport_iff (Bound). In Bound.lean and Pgcd.lean, drop the words « planned lemma » at the next edit of those files."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-cbg-glue-hausdorff/REPORT.json, no_circularity",
+   "what": "« None mentions ppcmStr or maxStr » is false transitively: maxSpace_t2, maxSpace_connected and maxSpace_preconnected depend on ppcmStr, hence on Geometry.glue, through maxGlueData, whose cocycle uses the ppcm of two developments. The conclusion holds: they do not depend on maxStr, and exists_ppcmStr rests on neither.",
+   "fix": "Say: the facts on MaxSpace use the field glue for pairs (ppcmStr), never maxStr; the two facts for ppcm use neither."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CBG/Geometry.lean:66 (table) and :261-262 (docstring of glue)",
+   "what": "« A Hausdorff connected glued manifold with a Lorentzian metric is second countable (Geroch) » omits the regularity and the dimension: the theorem cited is for a C² metric in finite dimension (T-lor-second-countable), while Lorentz.Metric is only continuous. « that is proved from the structure » is true of such a model, not of every Geometry.",
+   "fix": "Table: « with a C² Lorentzian metric, of finite dimension ». Docstring: « a model that needs it proves it from its own structure »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/docs/CBG-DESIGN.md:49; lean-causal/docs/BARBOT-DEPENDENCIES.md:48, 49, 163; programme/roadmap.toml (evidence of this target and of T-loc-vacuum-geometry)",
+   "what": "Text made stale, outside the closer's write set and correctly listed in the REPORT. Lines checked: cbg is at Maximal.lean:1106, cbg_of_hasTimeFunctions at :1116, ofLocalModelNoBTZ at FromModel.lean:2961. The roadmap's « lean-gx builds no Geometry by hand » is false.",
+   "fix": "The master updates them at graduation; cite the BARBOT rows by declaration name. lean-lorentz's Morphism.lean:53-57 and kb 0018 stay true until its pin moves; amend them at that bump."
+  }
+ ]
+}
