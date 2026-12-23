@@ -53,11 +53,12 @@ DEC-149 (OQ-33): `SingularFlatAxioms` carries the same local closedness as DEC-1
 
 ## SCOPE (disclosed)
 
-* **Not proved: local causal closedness at an `E_{≥0}`-manifold.** It is the closedness of the
-  models' causal relations on small causally convex chart domains (`lem:densite_modele`), a
-  layer-3 lemma the library does not have. Once proved, `SingularRowsGeroch`'s forms here lose
-  their hypothesis and `CausalScaffold.SingularRowsGerochEquiv.geroch_sing_iii_imp_i` (which
-  omits it) follows.
+* **Local causal closedness at an `E_{≥0}`-manifold is not proved here.** It is the closedness of the
+  models' causal relations on small causally convex chart domains, proved in
+  `Causal.Remarks.SingularLocallyClosed` (T-loc-singular-locally-closed). (iii)⇒(i) without the
+  hypothesis is `SingularLocallyClosed.globallyHyperbolic_of_isCauchySurface`
+  (`CausalScaffold.SingularLocallyClosed.Engine`), from which
+  `CausalScaffold.SingularRowsGerochEquiv.geroch_sing_iii_imp_i` follows.
 * `CausalScaffold.SingularGeroch.geroch_sing_of_stronglyCausal` (the printed abstraction, false:
   `Causal.not_geroch_sing_of_stronglyCausal`) is not edited here.
 * Model layer: imports `CausalScaffold.GerochCauchy` (Minkowski) and `Causal.SingularGeroch`.

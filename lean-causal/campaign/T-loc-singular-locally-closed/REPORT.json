@@ -1,0 +1,106 @@
+{
+ "package": "T-loc-singular-locally-closed",
+ "target": "T-loc-singular-locally-closed",
+ "files": [
+  "scaffold/CausalScaffold/SingularLocallyClosed.lean",
+  "scaffold/CausalScaffold/SingularLocallyClosed/Engine.lean",
+  "campaign/T-loc-singular-locally-closed/Axioms.lean",
+  "campaign/T-loc-singular-locally-closed/LorentzProbe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "tex_lines": [
+    1771,
+    1779
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.SingularLocallyClosed.exists_opens_closure_le",
+    "Causal.SingularLocallyClosed.locallyCausallyClosed",
+    "Causal.SingularLocallyClosed.globallyHyperbolic_of_isCauchySurface"
+   ],
+   "hypotheses": [
+    {
+     "paper": "singular flat spacetime",
+     "here": "read",
+     "note": "DEC-25, OQ-18: SingularGXStructure (Flat.isom 2) (Minkowski 2) M, IsoChartsCoverDEC25 ... massAModelCausality"
+    },
+    {
+     "paper": "connected, Hausdorff, second countable, strongly causal",
+     "here": "weakened",
+     "note": "not used for the local closedness; (iii)=>(i) uses Hausdorff, second countable and strongly causal (DEC-18)"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "statements": {
+  "main": "exists_opens_closure_le: for C with IsoChartsCoverDEC25 over E>=0, every p and every neighbourhood N of p, there is an open U, p in U, U inside N, with closure {z | C.le U z.1 z.2} ∩ U ×ˢ U ⊆ {z | C.le U z.1 z.2}. All points: regular, massive, BTZ.",
+  "engine": "locallyCausallyClosed: C.LocallyCausallyClosed (the engine's definition, CausalScaffold.GerochEquiv), by unfolding; no second definition is introduced.",
+  "consumer_check": "globallyHyperbolic_of_isCauchySurface: (iii)=>(i) of theo:geroch_sing at a strongly causal, Hausdorff, second countable E>=0-manifold, no closedness hypothesis.",
+  "in_charts": "closure_le_inter_subset_iff / isCausallyClosedOn_iff_chartImage: for U open in the source of a ChartIso, the property holds for U iff it holds for e(U).",
+  "instances": "nonvacuous_e0 (a BTZ point of E0), nonvacuous_epi (a point of the massive line of E_pi), puncture_locally_not_globally_closed and puncture_locallyCausallyClosed (E0 minus a point of its axis: non-empty BTZ line, global <= not closed, strongly causal, locally causally closed, no Cauchy surface)."
+ },
+ "decls_main": [
+  "Causal.SingularLocallyClosed.closure_le_inter_subset_of_causallyConvexIn",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_stronglyCausalOpen",
+  "Causal.SingularLocallyClosed.closure_le_inter_subset_iff",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_chartIso",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_isoChartsCover",
+  "Causal.SingularLocallyClosed.static_isClosed_le",
+  "Causal.SingularLocallyClosed.e0_isClosed_le",
+  "Causal.SingularLocallyClosed.minkowski_exists_opens_closure_le",
+  "Causal.SingularLocallyClosed.massAModel_exists_opens_closure_le",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le",
+  "Causal.SingularLocallyClosed.exists_opens_le_of_mem_closure",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_isAtlasCausalityDEC25",
+  "Causal.SingularLocallyClosed.nonvacuous_e0",
+  "Causal.SingularLocallyClosed.puncture_locally_not_globally_closed",
+  "Causal.SingularLocallyClosed.nonvacuous_epi"
+ ],
+ "decls_engine": [
+  "Causal.SingularLocallyClosed.isCausallyClosedOn_iff_chartImage",
+  "Causal.SingularLocallyClosed.exists_isCausallyClosedOn",
+  "Causal.SingularLocallyClosed.locallyCausallyClosed",
+  "Causal.SingularLocallyClosed.exists_isOpen_closure_le_top",
+  "Causal.SingularLocallyClosed.globallyHyperbolic_of_isCauchySurface",
+  "Causal.SingularLocallyClosed.puncture_locallyCausallyClosed"
+ ],
+ "axioms": {
+  "result": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "printed_for": "16 declarations, campaign/T-loc-singular-locally-closed/Axioms.lean; no sorryAx"
+ },
+ "lean_lorentz": "LorentzProbe.lean, run in lean-lorentz (lake env lean): Lorentz.IsLocallyClosedLE C iff the property written out here, one open U at each p. Typechecks.",
+ "not_proved": [
+  "The equivalence and the 'Moreover' of theo:geroch_sing (T-loc-singular-geroch).",
+  "That U can be taken causally convex in M (not claimed; kb/0165)."
+ ],
+ "consumers_need": {
+  "T-loc-singular-geroch": "The local closedness is no longer an input. (iii)=>(i) is globallyHyperbolic_of_isCauchySurface; with it Causal.SingularRowsGeroch.geroch_sing_iii_imp_i (scaffold, one sorry) can be closed. Still needed: T-abs-geroch-engine for a strict version, T-loc-singular-flow for the Moreover.",
+  "T-abs-geroch-engine": "Nothing from here. When it graduates, Engine.lean can become strict with GerochIIIImpI's forms.",
+  "T-loc-singular-smooth-structure": "Does not use this result."
+ },
+ "extra_decls": [
+  "Causal.SingularLocallyClosed.closure_le_inter_subset_of_causallyConvexIn",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_stronglyCausalOpen",
+  "Causal.SingularLocallyClosed.closure_le_inter_subset_iff",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_chartIso",
+  "Causal.SingularLocallyClosed.exists_opens_closure_le_of_isoChartsCover",
+  "Causal.SingularLocallyClosed.static_isClosed_le"
+ ],
+ "kb_proposals": [
+  "Local causal closedness passes through a ChartIso both ways (closure_le_inter_subset_iff); a model with <= closed, strongly causal (open form) and causally arc-connected gives a basis of such open sets, and IsoChartsCover carries it to M with no global hypothesis on M.",
+  "E0 minus a point of its axis (CupCapBTZCounterexample.puncture) is an instance of an E>=0-manifold whose global <= is not closed: use it to test statements that take U = M."
+ ],
+ "notes": "SingularLocallyClosed.lean imports strict modules only (SFAManifolds, ModelRowsE0, CupCapBTZCounterexample) and can graduate without T-abs-geroch-engine. Engine.lean imports the scaffold (GerochIIIImpI) and must wait for it. The planner's route is the one used; the closedness is written out as the target's evidence asks. OQ-130 (c): its input left, the model lemma, is now proved."
+}

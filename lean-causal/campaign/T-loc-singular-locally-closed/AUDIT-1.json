@@ -1,0 +1,141 @@
+{
+ "target": "T-loc-singular-locally-closed",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cited, unmarked, partial. The target closes no row."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean with warnings as errors on both files, the 16 declarations of Axioms.lean, LorentzProbe.lean in lean-lorentz; then again on the moved and edited files in a copy. No package build."
+ },
+ "checks": {
+  "main": "exists_opens_closure_le: every E≥0-manifold (DEC-25), every causality with IsoChartsCoverDEC25 and nothing else, every point, inside every neighbourhood. No separation, countability, connectedness, strong causality or minimality.",
+  "massive": "x ≤ y iff d(x₂, y₂) ≤ y₁ − x₁ on ℝ × C_κ, for every κ > 0, the apex included: both sides are continuous, so the relation is closed. At angles above 2π too, d being a metric.",
+  "btz": "In the developed coordinates x ≤ y gives τ_x ≤ τ_y and r_x ≤ r_y (E0.nullCone_lift_iff), so r does not decrease. If the upper limit is on the axis, so is the lower one, and τ passes to the limit. If the lower limit alone is on the axis, x ≤ y reads τ_x ≤ τ_y − r_y/2 (le_axis_iff). If neither is, r_x r_y (Δθ)² is bounded, finitely many windings matter, and the condition is closed. No bad limit. The Lean goes through GloballyHyperbolic.isClosed_le, with E₀ tarentin and its diamonds compact.",
+  "convex": "StronglyCausalOpen gives an open causally convex V inside every neighbourhood; causal arc-connectedness gives ≤_V = ≤ on V. Both are proved at E^{1,2}, at every E_κ and at E₀.",
+  "charts": "closure_le_inter_subset_iff is an iff, each direction by continuity of e × e (of its inverse) at points of the open set; the image of e⁻¹(V) is exactly V.",
+  "instances": "A BTZ point of E₀, a massive point of E_π. E₀ minus (0,0): the statement is for any natural causality; one exists and is unique (isE0Natural_natCausality). ≤ is not closed there because J⁺((−1,0)) is not.",
+  "notion": "Causality.IsCausallyClosedOn and LocallyCausallyClosed by unfolding; equivalent to Lorentz.IsLocallyClosedLE (probe compiled).",
+  "corollary": "globallyHyperbolic_of_isCauchySurface uses SingularRowsGeroch.geroch_sing_iii_imp_i_of_locallyCausallyClosed (scaffold), no sorry beneath it. It stays in the scaffold with all of Engine.lean until T-abs-geroch-engine (OQ-202, open).",
+  "duplicates": "None. GerochEquiv's locallyCausallyClosed_of_isClosed_le needs a globally closed ≤. static_isClosed_le and e0_isClosed_le are new names; the library had closed J^±(p) only for the static models."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularLocallyClosed.lean, checklist",
+   "what": "« read (OQ-18) » : the question is ruled",
+   "fix": "edits or graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularLocallyClosed.lean, The argument, 1",
+   "what": "the limit at a BTZ point was told for regular x_n only, and as if it were the proof; it is now a complete argument by hand, said to be by hand",
+   "fix": "edits or graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularLocallyClosed.lean, Instances",
+   "what": "did not say that the punctured E₀ has a natural causality",
+   "fix": "edits or graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "CausalScaffold/GerochIIIImpI.lean, SCOPE",
+   "what": "says the library lacks this lemma: stale on graduation",
+   "fix": "edits or graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "CausalScaffold.lean",
+   "what": "Engine.lean was not imported by the root, so the axiom sweep did not see it",
+   "fix": "edits or graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": "None in the files. In a scratch file, deleted: r does not decrease along E₀'s ≤, and closedness at a BTZ upper limit without global hyperbolicity. Both compiled.",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed.lean",
+   "old": "⚠ read (DEC-25, OQ-18): `[SingularGXStructure",
+   "new": "✓ as ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167): `[SingularGXStructure"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed.lean",
+   "old": "   On `E₀`, `≤` is closed because `E₀` is tarentin with compact diamonds. At a BTZ point `y`, what\n   could fail is a sequence of regular `x_n ≤ y_n → y` with a regular limit `x`, since `J⁻(y)` is\n   the half-line below `y`; but `r` does not decrease to the future, so `r(x_n) ≤ r(y_n) → 0` and\n   `x` is on the axis; there `x ≤ y` reads `τ_x ≤ τ_y`, the limit of `τ(x_n) ≤ τ(y_n)`.\n",
+   "new": "   On `E₀`, `≤` is closed because `E₀` is tarentin with compact diamonds\n   (`GloballyHyperbolic.isClosed_le`): this is the proof below. By hand, at a BTZ point `y`, where\n   `J⁻(y)` is the half-line below `y`: if `x_n ≤ y_n`, `x_n → x` and `y_n → y`, then `r` and `τ` do\n   not decrease to the future (`E0.nullCone_lift_iff`), so `r(x) ≤ r(y) = 0`, `x` is on the axis, and\n   `τ(x) ≤ τ(y)`, which is `x ≤ y` there (`E0.le_axis_iff'`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed.lean",
+   "old": "  `E_{≥0}`-manifold with a non-empty BTZ line whose global `≤` is **not** closed. So `U = M` does not\n  do in general.\n",
+   "new": "  `E_{≥0}`-manifold with a non-empty BTZ line whose global `≤` is **not** closed. So `U = M` does not\n  do in general. Its natural causality exists and is unique\n  (`CupCapBTZCounterexample.isE0Natural_natCausality`, `SFALocalE0.existsUnique_isE0Natural`).\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed/Engine.lean",
+   "old": "import CausalScaffold.SingularLocallyClosed\n",
+   "new": "import Causal.Remarks.SingularLocallyClosed\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed/Engine.lean",
+   "old": "`CausalScaffold.SingularLocallyClosed` writes the property out;",
+   "new": "`Causal.Remarks.SingularLocallyClosed` writes the property out;"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed/Engine.lean",
+   "old": "is separate because the engine is in the scaffold (T-abs-geroch-engine).",
+   "new": "is separate, and stays in the scaffold, because the engine is there (T-abs-geroch-engine, OQ-202)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochIIIImpI.lean",
+   "old": "* **Not proved: local causal closedness at an `E_{≥0}`-manifold.** It is the closedness of the\n  models' causal relations on small causally convex chart domains (`lem:densite_modele`), a\n  layer-3 lemma the library does not have. Once proved, `SingularRowsGeroch`'s forms here lose\n  their hypothesis and `CausalScaffold.SingularRowsGerochEquiv.geroch_sing_iii_imp_i` (which\n  omits it) follows.\n",
+   "new": "* **Local causal closedness at an `E_{≥0}`-manifold is not proved here.** It is the closedness of the\n  models' causal relations on small causally convex chart domains, proved in\n  `Causal.Remarks.SingularLocallyClosed` (T-loc-singular-locally-closed). (iii)⇒(i) without the\n  hypothesis is `SingularLocallyClosed.globallyHyperbolic_of_isCauchySurface`\n  (`CausalScaffold.SingularLocallyClosed.Engine`), from which\n  `CausalScaffold.SingularRowsGerochEquiv.geroch_sing_iii_imp_i` follows.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold.lean",
+   "old": "import CausalScaffold.SingularRowsGerochEquiv\n",
+   "new": "import CausalScaffold.SingularRowsGerochEquiv\nimport CausalScaffold.SingularLocallyClosed.Engine\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Port.CupCapBTZCounterexample\n",
+   "new": "import Causal.Port.CupCapBTZCounterexample\nimport Causal.Remarks.SingularLocallyClosed\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Port.CupCapBTZCounterexample` | — | /atlas-team (T-ett-cupcap-btz-cex): `lem:cup_cap_BTZ` as printed is false: `E₀` minus a point of its BTZ line; cites, unmarked (partial): `lem:cup_cap_BTZ`; 2026-11-21 |\n",
+   "new": "| `Causal.Port.CupCapBTZCounterexample` | — | /atlas-team (T-ett-cupcap-btz-cex): `lem:cup_cap_BTZ` as printed is false: `E₀` minus a point of its BTZ line; cites, unmarked (partial): `lem:cup_cap_BTZ`; 2026-11-21 |\n| `Causal.Remarks.SingularLocallyClosed` | — | ETT programme, layer 3 (T-loc-singular-locally-closed): every `E_{≥0}`-manifold is locally causally closed: at every point, inside every neighbourhood, an open `U ∋ p` with `≤_U` closed in `U × U` (`exists_opens_closure_le`), for every causality with an isomorphic chart at each point; the property passes through a chart isomorphism both ways (`closure_le_inter_subset_iff`); `E₀` minus a point of its axis, where the global `≤` is not closed; cites, unmarked: `theo:geroch_sing`, `lem:densite_modele`; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `CausalScaffold.SingularGeroch` | — | the remainder of the DEC-78 split: `geroch_sing_of_stronglyCausal` (`theo:geroch_sing`, the equivalence, DEC-18) and its witness `timelikeLine_geroch_sing`; rests on `GerochEquiv`; imports `Causal.SingularGeroch` |\n",
+   "new": "| `CausalScaffold.SingularGeroch` | — | the remainder of the DEC-78 split: `geroch_sing_of_stronglyCausal` (`theo:geroch_sing`, the equivalence, DEC-18) and its witness `timelikeLine_geroch_sing`; rests on `GerochEquiv`; imports `Causal.SingularGeroch` |\n| `CausalScaffold.SingularLocallyClosed.Engine` | — | the same in the Geroch engine's vocabulary (`locallyCausallyClosed`), and (iii)⇒(i) of `theo:geroch_sing` at every strongly causal, Hausdorff, second countable `E_{≥0}`-manifold (`globallyHyperbolic_of_isCauchySurface`); no `sorry` in it or beneath it; in the scaffold because `GerochEquiv` is (T-abs-geroch-engine, OQ-202) |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |\n",
+   "new": "| [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |\n| [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0380-local-causal-closedness-through-charts.md",
+   "content": "---\nid: 0380\ntitle: \"Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis\"\nkind: fact\ncreated: 2026-12-23\n---\n« Every point has an open `U` with `≤_U` closed in `U × U` » (the hypothesis of the Geroch engine, DEC-149) is\n`Causal.SingularLocallyClosed.exists_opens_closure_le`, at every point of every `E_{≥0}`-manifold, BTZ points included.\nIt asks one isomorphic chart at each point (`IsoChartsCoverDEC25`): not Hausdorff, not strongly causal.\n\nFor another family of models, `exists_opens_closure_le_of_isoChartsCover` asks of each model three facts: `≤` closed on\nthe whole model, `StronglyCausalOpen`, `CausallyArcConnected`. On a causally convex open `V` of the model, `≤_V` is then\nthe model's `≤`. The property passes through a `ChartIso` both ways (`closure_le_inter_subset_iff`); the `U` obtained is\nconvex in the model, not in `M` (0165).\n\nDo not take `U = M`: on `E₀` minus a point of its axis (`CupCapBTZCounterexample.puncture`, strongly causal) the global\n`≤` is not closed (`puncture_locally_not_globally_closed`). Try a statement about closed `≤` on this instance first.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularLocallyClosed.lean",
+   "to": "lean-causal/Causal/Remarks/SingularLocallyClosed.lean"
+  }
+ ],
+ "order": "edits; moves; new_files; graduation. Paths in edits and graduation are those before the move.",
+ "not_run": "lake build, the axiom sweep and the kb check. Causal.lean and CausalScaffold.lean were not elaborated."
+}

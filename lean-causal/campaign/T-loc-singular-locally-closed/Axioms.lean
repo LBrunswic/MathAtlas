@@ -1,0 +1,18 @@
+import CausalScaffold.SingularLocallyClosed.Engine
+open Causal.SingularLocallyClosed
+#print axioms closure_le_inter_subset_of_causallyConvexIn
+#print axioms closure_le_inter_subset_iff
+#print axioms exists_opens_closure_le_of_isoChartsCover
+#print axioms massAModel_exists_opens_closure_le
+#print axioms exists_opens_closure_le
+#print axioms exists_opens_le_of_mem_closure
+#print axioms exists_opens_closure_le_of_isAtlasCausalityDEC25
+#print axioms nonvacuous_e0
+#print axioms nonvacuous_epi
+#print axioms puncture_locally_not_globally_closed
+#print axioms isCausallyClosedOn_iff_chartImage
+#print axioms exists_isCausallyClosedOn
+#print axioms locallyCausallyClosed
+#print axioms exists_isOpen_closure_le_top
+#print axioms globallyHyperbolic_of_isCauchySurface
+#print axioms puncture_locallyCausallyClosed

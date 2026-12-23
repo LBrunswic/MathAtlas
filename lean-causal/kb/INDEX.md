@@ -385,3 +385,4 @@ rediscover. One fact per entry.
 | [0377](entries/0377-the-chronal-half-fails-alone.md) | fact | Under gluing, the chronal half of causal arc-connectedness can fail alone: puncturedChronology |
 | [0378](entries/0378-removing-objects-by-declaration-ranges.md) | pattern | Removing objects from the library: read the users and the line ranges off the environment |
 | [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |
+| [0380](entries/0380-local-causal-closedness-through-charts.md) | fact | Local causal closedness of E≥0-manifolds comes from the models, through charts, with no global hypothesis |

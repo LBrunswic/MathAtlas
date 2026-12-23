@@ -327,6 +327,7 @@ import Causal.Port.SFAMassiveLine
 import Causal.Port.SFAManifolds
 import Causal.Remarks.SingularRowsLocal
 import Causal.Port.CupCapBTZCounterexample
+import Causal.Remarks.SingularLocallyClosed
 import Causal.Remarks.SingularRowsK
 import Causal.Remarks.SingularRowsGeroch
 import Causal.BubbleK
