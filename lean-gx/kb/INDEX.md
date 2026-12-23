@@ -1109,3 +1109,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1104](entries/1104-polar-coordinates-of-hs-at-a-time-like-p.md) | pattern | Polar coordinates of HS² at a time-like point and of a singular HS-surface at a cone point: ConeRecut.pol, ConeRecut.ConePolar |
 | [1105](entries/1105-an-hs-map-near-a-cone-point-is-radial-as.md) | pattern | An HS-map near a cone point is radial as soon as it tends to it along one path: ConeRecut.radial |
 | [1106](entries/1106-to-change-the-charts-of-a-singular-hs-su.md) | pattern | To change the charts of a singular HS-surface on a set, put the arc to remove in the singular set, then restrict: ConeRecut.exists_recut |
+| [1107](entries/1107-to-continue-a-chart-over-b-from-a-photon.md) | pattern | To continue a chart over ℍ²_b from a photon, take the largest star-shaped continuation: HypFirstCone.Continues, exists_maximal, exists_first, Continues.extend |
+| [1108](entries/1108-an-hs-map-injective-on-a-geodesic-from-a.md) | pattern | An HS-map injective on a geodesic from a cone point is injective on a thin sector: three ranges of height in polar parameters (HypFirstCone.exists_thin) |
+| [1109](entries/1109-after-gxscaffold-gx-a-name-brought-by-op.md) | pattern | After GXScaffold → GX a name brought by `open GX.Foo (bar)` loses against an existing GX.bar |

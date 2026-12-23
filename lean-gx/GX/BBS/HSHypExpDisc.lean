@@ -53,8 +53,8 @@ Research target `T-bbs-hyp-exp-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-
 
 ## SCOPE (disclosed)
 
-* **(a) What is missing from `bbsprop:hypdegree0`.** The existence of `j` is a hypothesis. It is to come from the completeness of `H` and from the re-charting of the cone points, which has also to keep
-  « `D` onto » (T-bbs-hyp-complete, T-bbs-hyp-first-cone, T-bbs-cone-recut, T-bbs-cone-recut-circle); so nothing is said here of an `H` with a cone point, nor is the proposition stated. « Hyperbolic » (l.1943) is not touched.
+* **(a) What is missing from `bbsprop:hypdegree0`.** The existence of `j` is a hypothesis. For `closure H` compact and a regular photon on `Z`, `GX.HypFirstCone.first_cone` gives such a `j`, to be adjusted as in (h), or else a first cone point; the cone points have then to be re-charted, which has also to keep
+  « `D` onto » (T-bbs-cone-recut, T-bbs-cone-recut-circle); so nothing is said here of an `H` with a cone point, nor is the proposition stated. « Hyperbolic » (l.1943) is not touched.
 * **(b) Light-like points on `Z`.** `exp_disc` allows singular points on `Z`: `IsHypSidePair` does not ask that `E a` be regular. No instance with a singular point on `Z` is given, and it is not proved that
   such a pair exists for a circle through a light-like point, nor that it is the structure « from the hyperbolic side » of l.1898–1905. `isHypSidePair_of_isDev` is for `Z` without singular point.
 * **(c) The pair.** `IsHypSidePair` does not ask that `Z` be a component of the photons, nor a circle; neither is stated as a consequence.

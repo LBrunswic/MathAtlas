@@ -28,7 +28,7 @@ removed, and the charts are changed in a sector.
 * **HS-maps**: `GX.HypExpDisc.IsHSMap A S j`, the definition shared by the targets of N65 § 2.
 * **Polar coordinates at a cone point** (§ 3): `ConePolar A x F θ δ Q`; they exist at every `x` with a link `C` at `p̄` over a point
   of `ℍ²_b`, with `θ = C.coneAngle` (`exists_conePolar`), and up to height `π` at `p̄` in `𝔢(L)` (`exists_conePolar_susp`).
-* **The radial lemma** (§ 4), a section of its own, for T-bbs-hyp-first-cone. `radial`: an HS-map `j` on an open set, read on a
+* **The radial lemma** (§ 4), a section of its own, used in `GX.HypFirstCone.exists_thin`. `radial`: an HS-map `j` on an open set, read on a
   connected set `W` of polar parameters of height `< δ` about `X`, that tends to `x` along **one** path of `W` whose height
   tends to `0`, is read in the link, near each point of `W`, as one `G ∈ SO₀(1,2)` with `G X = p`; it tends to `x` uniformly on
   `W`, and is injective on `W` if the angles of `W` differ by less than the cone angle. `ConePolar.radial`: with the polar
@@ -65,7 +65,7 @@ removed, and the charts are changed in a sector.
 ## SCOPE (disclosed)
 
 * **(a) What is missing from `bbsprop:hypdegree0`.** This file says nothing of a circle of photons, nor of its `ℝP¹`-structure, and
-  does not produce `j`: see T-bbs-hyp-first-cone and T-bbs-cone-recut-circle. The printed proof (l.1946–2016) is not followed.
+  does not produce `j`: `GX.HypFirstCone.first_cone` does, and `GX.HypFirstCone.IsFirstCone.exists_isConeRecut` applies the theorem to it; for the circle see T-bbs-cone-recut-circle. The printed proof (l.1946–2016) is not followed.
 * **(b) `U` and `M`.** `A′` is a structure on the subtype `U`; every equality of sets is an equality of subsets of `U`, the sets of `M`
   being taken by their preimages. `isCompact_arc` and `isClosed_sector` are statements in `M`.
 * **(c) The sense of `h`.** `h` acts on the angles of `F`: it is the identity on `]a′, a]` and adds `2π − θ` on `[b, b′[`. For the other
