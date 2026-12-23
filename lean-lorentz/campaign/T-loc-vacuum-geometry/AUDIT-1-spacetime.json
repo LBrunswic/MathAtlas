@@ -1,0 +1,329 @@
+{
+ "target": "T-loc-vacuum-geometry",
+ "auditor_round": 1,
+ "part": "1 of 2: VacuumGeometry.lean, Opens, Geometry, Maximal, Complete, Flat. SlabsIn, FirstJet, JetData are the other auditor's.",
+ "verdict": "major",
+ "verdict_note": "One major finding, in REPORT.json only: a claimed precision about the paper is false. The Lean statements of this part are correct and have no major finding. With the edits below applied the part can graduate after a re-check of the edited text.",
+ "labels": [
+  {
+   "label": "mghdthm:CommonExtension",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed. classDev_exists_common_extension: two developments of one spacetime M0, not of data. The differences (M0 for the data, a class P with three named properties for Ric = 0, ETT's Cauchy surfaces) are in the checklist and the SCOPE."
+  },
+  {
+   "label": "mghdthm:MGHD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed. classDev_exists_isUniversal: M0 globally hyperbolic with a Cauchy surface. Uniqueness is stated among the universal developments, whose definition asks more than « an extension of any other GHD »; the two agree (proved by the audit, minor finding 1)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files, rc 0 each; Axioms.lean rerun, the 19 declarations use propext, Classical.choice, Quot.sound; the same for LorentzStructure.restrict, isMor_restrict_iff, passesToOpens_isLocallyIsometricTo, surjective_of_expDomain_eq_univ. No lake build was run."
+ },
+ "checks": {
+  "1_classGeometry": "The hypotheses are exactly IsLocalClass, PassesToOpens, LocalUniqueness and dim K + 1 = dim E, with E and K of finite dimension. All are satisfied together by the flat metrics (theorems). hK matters: without it LocalUniqueness would be empty, no hypersurface having the right dimension. No field is filled by a vacuous fact except sing = empty, which is disclosed. Universes: E, the spacetimes and M0 in one universe u, K in any universe. Nothing needed is excluded: a second countable manifold modelled on R^(d+1) has a copy in Type 0. LocalUniqueness.{u,u,w} is what localUniqueness_flat gives.",
+  "2_developments": "Dev: carrier Hausdorff, connected, second countable; a structure of the class; emb : M0 -> N a morphism on all of M0, injective, both spacetimes globally hyperbolic, some Cauchy surface of M0 sent onto a Cauchy surface of N. IsMorphism: a morphism on all of N commuting with emb. IsUniversal: from every development exactly one morphism. Existence of the maps is « an extension of any other GHD » restricted to the developments of M0; the maps are open embeddings (classDev_isMorphism_isOpenEmbedding), so Def 2.2 is met. Differences from the printed theorems: all disclosed, but for the wording of finding 3 and the uniqueness clause of finding 2.",
+  "3_complete": "Sound. The image of an isometric map is open; if q is in its closure, a convex normal neighbourhood of q contains a point of the image, and the geodesic from it to q lifts by completeness. Non-empty source, connected Hausdorff target, equal dimension, C1 and C2 metrics are all in the statement. Completeness is for all geodesics, of the three causal types.",
+  "4_flat": "No hypothesis on the class is left. The half-space is globally hyperbolic with the Cauchy surface {t = 0}, both proved in the statement; its development is Minkowski space and the inclusion is not onto. Instantiated by the audit at F = EuclideanSpace R (Fin 3), a = 1.",
+  "5_names": "No clash with the strict libraries. One duplicate: minkowskiStr rebuilds Lorentz.minkowskiStructure F infinity infinity (equal by rfl). The Ricci target in progress (scaffold LorentzScaffold/Ricci) defines no class yet; it should use PassesToOpens and IsLocalClass of this target for its class.",
+  "6_passage_to_opens": "To be dropped. See the major finding.",
+  "7_scope": "git status: nothing outside the dispatched files and the campaign directory for this target; LorentzScaffold/Ricci and the lean-gx files are other targets'."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json: findings[0]",
+   "what": "False finding. The report says that Sbierski uses the passage to open subsets « without a word », at DefCGHD (l.382-385). DefCGHD does not use it: it speaks of a GHD (U, g|_U, iota), so that U is a GHD is part of the definition. Where the paper uses it, in the proof of the existence of the MCGHD, it says so: « It is clear that U is open an thus a time-oriented Ricci-flat Lorentzian manifold » (Maximal_GHD2.tex:501). Invariance under isometries is said at :392, and that the glued metric is Ricci-flat at :765.",
+   "fix": "Remove the finding; nothing goes to the author. PassesToOpens stays a hypothesis of the Lean, since P is an arbitrary class."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Maximal.lean, checklist row « unique up to isometry »",
+   "what": "The uniqueness clause is among the Q' with Q'.IsUniversal, which asks a unique map from every development. The paper's MGHD asks a map only. As stated the clause looks « strengthened » and has a stronger hypothesis on Q', not disclosed. The two hypotheses are equivalent, by rigidity.",
+   "fix": "Edit: classDev_isMorphism_eq and classDev_isUniversal_iff, compiled by the audit, no hypothesis on P. The same remark applies to IsUniversalIn in JetData."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Maximal.lean, « The words of the paper »",
+   "what": "« It is a GHD of the data that M0 induces on its Cauchy surface » holds only if that surface is smooth and spacelike; ETT's Cauchy surfaces are only topological.",
+   "fix": "Edit."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Maximal.lean, SCOPE and checklist",
+   "what": "« The paper's, for the timelike curves »: the paper defines no Cauchy surface; its proofs use timelike curves (l.502, 699, 767). The row « (implicit) the equation is local … » : the paper says these properties (:392, :501, :765).",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Geometry.lean, checklist",
+   "what": "The line numbers l.332, l.335, l.337 are wrong: the quotes are at l.340, 343, 345. PassesToOpens has no row.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Complete.lean, first bullet",
+   "what": "« So a complete spacetime has no proper extension » omits the regularity: the theorem asks a C2 map and a C2 metric on the target.",
+   "fix": "Edit."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry/Flat.lean, minkowskiStr and SCOPE",
+   "what": "minkowskiStr duplicates minkowskiStructure. flat_cbg is not « the same theorem »: it states existence only, and its form flat_cbg_gh asks no Cauchy surface.",
+   "fix": "Edits, compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "VacuumGeometry.lean",
+   "what": "« Theorem 2.6 as a named hypothesis »: LocalUniqueness is a consequence of its second half, not the theorem. The list of what separates the files from the printed theorems omits the notion of Cauchy surface.",
+   "fix": "Edits."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "* `classDev_isMorphism_isOpenEmbedding`: a morphism",
+   "new": "* `classDev_isUniversal_iff`: `Q` is universal as soon as every development of `M₀` has a map to it, the printed definition of\n  the MGHD. So the uniqueness above is among all the developments that extend every other, as printed.\n* `classDev_isMorphism_isOpenEmbedding`: a morphism"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "which carries a Cauchy surface of `M₀` onto a Cauchy surface of `N`. It is a GHD of the data that `M₀` induces on its Cauchy\nsurface; `M₀` takes the place",
+   "new": "which carries a Cauchy surface of `M₀` onto a Cauchy surface of `N`. When `M₀` has a smooth spacelike Cauchy surface, `N` is a GHD\nof the data that `M₀` induces on it; `M₀` takes the place"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "The existence of\nthe map says that `Q` is « an extension of any other GHD », the printed definition of the MGHD. The uniqueness of\nthe map is more than the paper prints; it is its Cor 3.2, for maps that agree on `M₀`.",
+   "new": "The existence of\nthe map says that `Q` is « an extension of any other GHD », here of any other development of `M₀`. The uniqueness of\nthe map is not printed in Thm 2.8; it follows from the existence (`classDev_isMorphism_eq`, `classDev_isUniversal_iff`), by\nrigidity, since two such maps agree on the image of `M₀`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "| (implicit) the equation is local, and kept by isometries and by restriction | `IsLocalClass`, `PassesToOpens`, named hypotheses |",
+   "new": "| the equation is kept by isometries (`:392`) and by restriction to an open set (`:501`), and is local (`:765`) | `IsLocalClass`, `PassesToOpens`, named hypotheses |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "* « Cauchy surface » is ETT's: met exactly once by every inextensible causal curve. The paper's, for the timelike curves, is\n  weaker (`nullStep_not_isCauchySurface`); which one is of record is OQ-184, open.",
+   "new": "* « Cauchy surface » is ETT's: met exactly once by every inextensible causal curve. The paper gives no definition; its proofs\n  use the inextendible timelike curves, which asks less of the surface (`nullStep_not_isCauchySurface`). Which one is of record is\n  OQ-184, open."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "It is proved for the flat\n  metrics, `VacuumGeometry/Flat`.",
+   "new": "It is proved for the flat\n  metrics (`localUniqueness_flat`); the theorems without it are in `VacuumGeometry/Flat`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "variable {K : Type w} [NormedAddCommGroup K]",
+   "new": "/-- **Two morphisms between the same developments are equal**: they agree on the open image of `M₀`, and morphisms are rigid\n(Sbierski's Lemma 3.1). Nothing is asked of the class `P`. -/\ntheorem classDev_isMorphism_eq [Nonempty M₀] {N N' : Causal.CBG.Dev (classPreGeometry P) s₀}\n    {f f' : N.carrier → N'.carrier} (hf : N.IsMorphism N' f) (hf' : N.IsMorphism N' f') : f = f' := by\n  letI := N.str.1.cs; haveI := N.str.1.man1; haveI := N.str.1.man\n  letI := N'.str.1.cs; haveI := N'.str.1.man1; haveI := N'.str.1.man\n  have h2 : (2 : ℕ∞ω) ≤ ∞ := show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top\n  have h3 : (3 : ℕ∞ω) ≤ ∞ := show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top\n  haveI : IsManifold 𝓘(ℝ, E) 3 N.carrier := .of_le h3\n  haveI : IsManifold 𝓘(ℝ, E) 3 N'.carrier := .of_le h3\n  have hr := TimeOrientation.isRigidFor rfl (N.str.1.isCk.of_le h2) (N'.str.1.isCk.of_le h2) N.str.1.τ N'.str.1.τ h2\n  refine funext fun z ↦ hr ⊤ (by rw [Opens.coe_top]; exact isConnected_univ) f f' hf.1 hf'.1\n    ((classPreGeometry_isEMorphismOn N.isMor).imageOpens ⊤ le_rfl) le_top\n    ⟨N.emb (Classical.arbitrary M₀), Classical.arbitrary M₀, trivial, rfl⟩ ?_ (show z ∈ (⊤ : Opens N.carrier) from trivial)\n  rintro _ ⟨x, -, rfl⟩\n  exact (congrFun hf.2 x).trans (congrFun hf'.2 x).symm\n\n/-- **Universal is « an extension of any other »**, the printed definition of the maximal development: the uniqueness of the maps\nis automatic. -/\ntheorem classDev_isUniversal_iff [Nonempty M₀] {Q : Causal.CBG.Dev (classPreGeometry P) s₀} :\n    Q.IsUniversal ↔ ∀ N : Causal.CBG.Dev (classPreGeometry P) s₀, ∃ f : N.carrier → Q.carrier, N.IsMorphism Q f :=\n  ⟨fun h N ↦ (h N).exists, fun h N ↦ (h N).imp fun _ hf ↦ ⟨hf, fun _ hg ↦ classDev_isMorphism_eq hg hf⟩⟩\n\nvariable {K : Type w} [NormedAddCommGroup K]"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Geometry.lean",
+   "old": "are smooth » (l.332)",
+   "new": "are smooth » (l.340)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Geometry.lean",
+   "old": "« connected and time oriented » (l.335)",
+   "new": "« connected and time oriented » (l.343)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Geometry.lean",
+   "old": "| `Ric(g) = 0` (l.337) | replaced by the class `P`. « Exactly the same proof applies » to other equations « as long as a local existence and uniqueness statement holds » (l.337) |",
+   "new": "| `Ric(g) = 0` (l.345) | replaced by the class `P`. For other equations « exactly the same proof applies », « as long as a local existence and uniqueness statement holds » (l.345) |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Geometry.lean",
+   "old": "| Theorem 2.6, local uniqueness | named hypothesis `LocalUniqueness E K P` |",
+   "new": "| Theorem 2.6, local uniqueness | named hypothesis `LocalUniqueness E K P`, which for `Ric = 0` is a consequence of it |\n| a vacuum metric is vacuum on an open subset (used at l.501) | named hypothesis `PassesToOpens` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Complete.lean",
+   "old": "  manifold to a connected Hausdorff one of the same dimension is onto. So a complete spacetime has no proper extension.",
+   "new": "  manifold with a C¹ metric to a connected Hausdorff one of the same dimension with a C² metric is onto. So a complete\n  spacetime has no proper extension of class C²."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Flat.lean",
+   "old": "* `Causal.CBG.flat_cbg` of lean-causal is the same theorem for another presentation of the flat spacetimes, atlases with\n  values in the group of the affine isometries. The two geometries are not compared here.",
+   "new": "* `Causal.CBG.flat_cbg` of lean-causal is the analogue for another presentation of the flat spacetimes, by atlases whose changes\n  of charts are affine isometries (linear part in `SO₀(1, d)`). There the Cauchy surface is not a hypothesis either\n  (`flat_cbg_gh`). The two geometries are not compared here."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Flat.lean",
+   "old": "⟨{ g := minkowski F, isCk := minkowski_isCkMetric F ∞, τ := minkowskiTime F }, minkowski_isFlatMetric⟩",
+   "new": "⟨minkowskiStructure F ∞ ∞, minkowski_isFlatMetric⟩"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry.lean",
+   "old": "has local uniqueness (Theorem 2.6 as a\nnamed hypothesis).",
+   "new": "has local uniqueness (a named hypothesis,\nwhich for `Ric = 0` is a consequence of Theorem 2.6)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry.lean",
+   "old": "What separates these from the printed theorems: the class of the Ricci-flat metrics, the data `(ḡ, k̄)`, and\nTheorem 2.6. See the SCOPE of `JetData`.",
+   "new": "What separates these from the printed theorems: the class of the Ricci-flat metrics, the data `(ḡ, k̄)`, Theorem 2.6, and\nthe notion of Cauchy surface (ETT's here; OQ-184). See the SCOPE of `Maximal` and of `JetData`."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "  \"PassesToOpens is a hypothesis that Sbierski uses without a word: U with g|_U is a GHD (label DefCGHD, l.382–385). It is immediate for Ric = 0.\",\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "     \"note\": \"up to a unique isometry commuting with the embeddings\"",
+   "new": "     \"note\": \"up to a unique isometry commuting with the embeddings; over M0 the competitors are all the developments that extend every other, as printed (classDev_isUniversal_iff)\""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Opens\n",
+   "new": "import Lorentz.VacuumGeometry.Opens\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Geometry\n",
+   "new": "import Lorentz.VacuumGeometry.Geometry\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Complete.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Maximal\n",
+   "new": "import Lorentz.VacuumGeometry.Maximal\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Flat.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Complete\n",
+   "new": "import Lorentz.VacuumGeometry.Complete\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Opens\n",
+   "new": "import Lorentz.VacuumGeometry.Opens\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Geometry\n",
+   "new": "import Lorentz.VacuumGeometry.Geometry\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Maximal\n",
+   "new": "import Lorentz.VacuumGeometry.Maximal\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Complete\n",
+   "new": "import Lorentz.VacuumGeometry.Complete\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Flat\n",
+   "new": "import Lorentz.VacuumGeometry.Flat\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.SlabsIn\n",
+   "new": "import Lorentz.VacuumGeometry.SlabsIn\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.FirstJet\n",
+   "new": "import Lorentz.VacuumGeometry.FirstJet\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.JetData\n",
+   "new": "import Lorentz.VacuumGeometry.JetData\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumRestart\n",
+   "new": "import Lorentz.VacuumRestart\nimport Lorentz.VacuumGeometry\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/Structure.lean",
+   "old": "* No `Causal.CBG.Geometry` is built. Its field `restrict` asks that `P` pass to open subsets; the restart does not.",
+   "new": "* No `Causal.CBG.Geometry` is built here; `Lorentz.classGeometry` (`Lorentz/VacuumGeometry/Geometry.lean`) is. Its field `restrict`\n  asks that `P` pass to open subsets (`PassesToOpens`); the restart does not."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class.",
+   "new": "  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class: it is `PassesToOpens`\n  (`Lorentz/VacuumGeometry/Opens.lean`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+   "old": "* No `Causal.CBG.Geometry` is built: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in\n  `Lorentz/VacuumRestart/`. `A2Facts`",
+   "new": "* No `Causal.CBG.Geometry` is built here: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in\n  `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). `A2Facts`"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+   "old": "This is the `IsMor` of the instance of `Causal.CBG.Geometry` that T-loc-vacuum-geometry builds, defined\nhere once.",
+   "new": "This is the `IsMor` of the instance `Lorentz.classGeometry` of `Causal.CBG.Geometry`\n(`Lorentz/VacuumGeometry/Geometry.lean`), defined here once."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.VacuumRestart.*` | the restart at a corresponding boundary point (Sbierski 1309.7591, Theorem 3.6) for smooth metrics of a class with `LocalUniqueness`, a named hypothesis: for the Ricci-flat metrics it is Theorem 2.6, cited; for the flat ones it is proved; in dimension two it is false for the class of all smooth metrics. The fields `restart_future`, `restart_past` of `Causal.CBG.Geometry`; small developments near a point of a spacelike slice; the time reversal of a `LorentzStructure` |\n",
+   "new": "| `Lorentz.VacuumRestart.*` | the restart at a corresponding boundary point (Sbierski 1309.7591, Theorem 3.6) for smooth metrics of a class with `LocalUniqueness`, a named hypothesis: for the Ricci-flat metrics it is Theorem 2.6, cited; for the flat ones it is proved; in dimension two it is false for the class of all smooth metrics. The fields `restart_future`, `restart_past` of `Causal.CBG.Geometry`; small developments near a point of a spacelike slice; the time reversal of a `LorentzStructure` |\n| `Lorentz.VacuumGeometry.*` | `classGeometry`: the `Causal.CBG.Geometry` of a class of smooth metrics that is local, kept by isometries, passes to open subsets and has `LocalUniqueness`; so a globally hyperbolic spacetime of the class with a Cauchy surface has a maximal globally hyperbolic development, unique up to a unique isometry (Sbierski 1309.7591, Theorems 2.7 and 2.8 over a spacetime, not over data `(ḡ, k̄)`), and so do data given by a first jet on a hypersurface; with no hypothesis on the class for the flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.",
+   "new": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.\n\nA class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has\n`LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8\nover a globally hyperbolic spacetime. Statements are over `classPreGeometry P`, which asks nothing of `P`; the\ngeometry appears in the proofs only. The class of the Ricci-flat metrics is T-lor-ricci's."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). ",
+   "new": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). In Lean for smooth metrics over a spacetime M₀, not over data (partial, unmarked): Lorentz.classDev_exists_common_extension, for a class of metrics that is local, kept by isometries, passes to open subsets and has Lorentz.LocalUniqueness (Lorentz.classGeometry is its Causal.CBG.Geometry); with no hypothesis on the class for the flat metrics (Lorentz.flat_exists_common_extension). "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). ",
+   "new": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). In Lean for smooth metrics over a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's; OQ-184), not over data (partial, unmarked): Lorentz.classDev_exists_isUniversal, under the same hypotheses on the class as Thm 2.7; Lorentz.flat_exists_isUniversal for the flat metrics, with none; Lorentz.minkowskiHalfSpace_isUniversal, an example where the maximal development is strictly larger. "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "(Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), owed by smooth-vacuum in T-loc-vacuum-geometry.\"",
+   "new": "(Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), at smooth-vacuum Lorentz.TimeOrientation.secondCountable_of_cauchy.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"T-loc-vacuum-geometry\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]",
+   "new": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"Lorentz.classGeometry\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"T-loc-vacuum-geometry\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]",
+   "new": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"Lorentz.classGeometry\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.flat_exists_isUniversal\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.classDev_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.\""
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:MGHD\"\ndecls = [\"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"Causal/CBG/Bound.lean\", \"Causal/CBG/Maximal.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghdthm:MGHD\"\ndecls = [\"Lorentz.classDev_exists_isUniversal\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/Bound.lean\", \"Causal/CBG/Maximal.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.\""
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |\n",
+   "new": "| [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |\n| [0031](entries/0031-the-geometry-of-a-class-of-metrics.md) | pattern | The geometry of a class of metrics, and maximal developments |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0031-the-geometry-of-a-class-of-metrics.md",
+   "content": "---\nid: 0031\ntitle: \"The geometry of a class of metrics, and maximal developments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The Causal.CBG.Geometry of a class P of smooth metrics is classGeometry hloc hopen huniq hK. State theorems over classPreGeometry P, which asks nothing of P; give (𝔊 := classGeometry hloc hopen huniq hK) to the abstract theorem in the proof.\n- A new class owes three facts: IsLocalClass, PassesToOpens, LocalUniqueness. For the metrics locally isometric to a given one the first two are isLocalClass_isLocallyIsometricTo and passesToOpens_isLocallyIsometricTo; for the flat ones the third is localUniqueness_flat.\n- Maximal over a spacetime is Dev.IsUniversal. By classDev_isUniversal_iff it is enough to give one morphism from each development; two morphisms are equal by classDev_isMorphism_eq.\n- To identify a maximal development in an example: classDev_isUniversal_of_isGeodesicallyComplete. Model: minkowskiHalfSpace_isUniversal.\n- Structures bundled in a Dev: letI for str.1.cs, haveI for str.1.man1 and str.1.man, of each development, then give the unbundled lemma its time orientations by name (τN := N.str.1.τ).\n- From morphisms near each point of a Cauchy surface to one near the surface: Causal.Causality.slabsIn (Lorentz/VacuumGeometry/SlabsIn.lean).\n- Do not import Causal.CBG.ETTSection4 for the injectivity of morphisms: it brings Causal.Flat. Use Causal.CBG.injective_of_injOn_cauchy.\n",
+   "when": "graduation"
+  }
+ ],
+ "graduation_notes": [
+  "graduation is applied after the files are moved from scaffold/LorentzScaffold to Lorentz and after `edits`. Every old string was checked to occur exactly once, in order, on the files of 2026-12-23. The edited Geometry, Maximal, Complete and Flat compile with -DwarningAsError=true; the moved files were not compiled.",
+  "The imports of SlabsIn, FirstJet and JetData are the other auditor's. The two audits may both touch VacuumGeometry.lean, README.md, DESIGN.md section 7, kb entry 0031 and the binder: apply the second by hand where an old string has changed.",
+  "Lorentz/Hypersurface/TimelikeCauchy.lean, SCOPE, third bullet, is stale too (T-loc-vacuum-geometry named as future). It is not in the list because the theorem that replaces it, classDataDev_surfaceRigid, is in JetData. Text: « exists_eqOn_of_eqOn_isTimelikeCauchyOn is not stated as DataDev.SurfaceRigid, which needs a Causal.CBG.PreGeometry; for the structures of a class of smooth metrics that is Lorentz.classDataDev_surfaceRigid (Lorentz/VacuumGeometry/JetData.lean) ».",
+  "The binder row LocalTheory and the names jetClass_* are left to the other audit. Rows CommonExtension and MGHD stay unmarked, partial, bucket D. After the curation edit: tools/ledger_curate.py --paper papers/sbierski-mghd, then tools/binder.py check.",
+  "axioms.log does not cover the two lemmas added by the edits; the audit checked classDev_isUniversal_iff, which uses classDev_isMorphism_eq: standard axioms."
+ ]
+}

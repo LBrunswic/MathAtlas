@@ -1,0 +1,28 @@
+import Lorentz.SecondFundamentalForm
+open Lorentz
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_symm
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_eq_chart
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_eq_deriv_normal
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.contMDiff_secondFundamentalForm
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_firstJet
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_isMorOn
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_coordIn_eq
+#print axioms Lorentz.FirstJetAgree.sameDataAt
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_reverse
+#print axioms Lorentz.exists_isOpen_injOn
+#print axioms Lorentz.Metric.IsSpacelikeHypersurface.exists_isOpen_injOn_normalExp
+#print axioms Lorentz.firstJetAgree_of_normalExp
+#print axioms Lorentz.exists_firstJetAgree_of_sameData
+#print axioms Lorentz.exists_firstJetAgree_of_sameData_of_connected
+#print axioms Lorentz.sameData_iff_exists_firstJetAgree
+#print axioms Lorentz.localUniqueness_iff_ofData
+#print axioms Lorentz.localUniquenessOfData_flat
+#print axioms Lorentz.minkowski_graph_secondFundamentalForm
+#print axioms Lorentz.hyperboloid_secondFundamentalForm
+#print axioms Lorentz.hyperboloid_not_sameDataAt_reverse
+#print axioms Lorentz.bump_secondFundamentalForm
+#print axioms Lorentz.bump_exists_firstJetAgree
+set_option pp.universes false
+#check @Lorentz.sameData_iff_exists_firstJetAgree
+#check @Lorentz.exists_firstJetAgree_of_sameData_of_connected

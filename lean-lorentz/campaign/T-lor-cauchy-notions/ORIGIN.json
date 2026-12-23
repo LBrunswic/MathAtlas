@@ -1,0 +1,48 @@
+{
+ "target": "T-lor-cauchy-notions",
+ "package": "lean-lorentz",
+ "origin": "written by the auditor of the data half of T-loc-vacuum-geometry (AUDIT-2-data.json, cauchy_sketch)",
+ "sketch": {
+  "status": "PROVED in Lean by the auditor, not only sketched: compiles with warnings as errors, no sorry, standard axioms. Nothing is missing.",
+  "statement": "Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff: M smooth, Hausdorff, second countable, g smooth, W open and globally hyperbolic, ι an embedded spacelike hypersurface with ι(Sig) ⊆ W: τ.IsTimelikeCauchyOn ∞ W (range ι) ↔ τ.causality.IsCauchySurfaceOn W (range ι). W = ⊤ gives M.",
+  "regularity": "C¹ embedded hypersurface; C^n metric on a C^(n+1) manifold, timelike curves piecewise C^m, m + 1 ≤ n, m ≥ 1: so a C² metric on a C³ manifold with m = 1. The surface need not be closed or connected as a hypothesis. C² is needed by the lemmas used, not shown to be necessary.",
+  "steps": [
+   {
+    "step": "0. Counterexample search",
+    "argument": "None with S spacelike. What fails without it: nullStep (Lorentz.nullStep_isTimelikeCauchyOn, nullStep_not_isCauchySurface), where the points of the null segment are causally related; a smoothed graph t = f(x) with f' = 1 on an interval fails in the same way, so smoothness alone does not help. An isolated null tangent is harmless (|f'| = 1 at one point only: the graph is still acausal). So the exact condition is local acausality: necessary, since an ETT Cauchy surface is acausal, and sufficient, by steps 2 to 4."
+   },
+   {
+    "step": "1. Local acausality: the only use of « spacelike »",
+    "argument": "Each q in S has an open U with S ∩ U acausal in U. Metric.IsSpacelikeHypersurface.exists_isAcausalOn_range (Lorentz/Hypersurface/LocallyAcausal). It asks a C¹ embedded hypersurface, dim + 1, positive definite, and a continuous metric."
+   },
+   {
+    "step": "2. S is acausal",
+    "argument": "p ≤ q in S, p ≠ q. A causal curve c from p to q (causality_causallyArcConnected); first time s₁ at q; s < s₁ close: z = c s ≠ q and z ≤_U q (field rel of CurveOn). Trichotomy: IsTimelikeCauchyOn.mem_or. z ∈ S: step 1. z ∈ I⁺(S): σ ≪ z ≤ q, so σ ≪ q (push-up, Metric.IsCkMetric.causality_pushUp), against IsTimelikeCauchyOn.not_mem_Iminus at σ. z ∈ I⁻(S): p ≤ z, against not_mem_Iminus at z."
+   },
+   {
+    "step": "3. No inextensible causal curve stays in I⁺(S)",
+    "argument": "Its past half from t₀ is in J⁻(c t₀) ∩ J⁺(S), compact by IsTimelikeCauchyOn.compactSlabs; but the curve leaves every compact set before t₀: Causal.Causality.Inextensible.exists_notMem_of_isCompact (Lorentz/ConvexCausality/Abstract), with strong causality from GloballyHyperbolic.stronglyCausal. For I⁻(S): IsTimelikeCauchyOn.reverse and Inextensible.dual_reverse."
+   },
+   {
+    "step": "4. S is met, once",
+    "argument": "If c misses S, c(I) is connected in the disjoint open sets I⁺(S), I⁻(S), so in one of them, against step 3. Once: step 2."
+   },
+   {
+    "step": "5. On an open W",
+    "argument": "IsTimelikeCauchyOn.restrict, globallyHyperbolic_toSubtype, restrict_causality; local acausality passes to W; back by IsEMorphismOn.isCauchySurfaceOn_image_iff for the inclusion."
+   },
+   {
+    "step": "6. The converse",
+    "argument": "Known: TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn."
+   }
+  ],
+  "consequence": "For spacelike surfaces the comparison of OQ-184 is a theorem, no longer cited. The GHDs of the paper (Def 2.1, ḡ Riemannian) have ETT Cauchy surfaces, so DataDev loses none of them. The ruling stays the author's.",
+  "edits_after_new_file": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+    "old": "For a\n  spacelike hypersurface the two notions agree, by hand (O'Neill, Ch. 14); in Lean only « ETT's implies the other » (OQ-184).",
+    "new": "For a\n  spacelike hypersurface the two notions agree (`Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`; OQ-184)."
+   }
+  ]
+ }
+}

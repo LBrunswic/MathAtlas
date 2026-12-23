@@ -22,7 +22,8 @@ import Lorentz.ConvexNbhd.Manifold
 ## SCOPE (disclosed)
 
 * The metric `e^{2x} (-dt² + dx²)` is flat (`Lorentz/Exp/Examples.lean`): it tests `Γ ≠ 0`, not curvature.
-* That `e^{2x²} (-dt² + dx²)` is curved is a remark; the curvature is not defined in this library.
+* That `e^{2x²} (-dt² + dx²)` is curved is a remark here. The curvature is defined in `Lorentz/Ricci/`, where the Ricci tensor of
+  `e^{x²} (-dt² + dx²)` is computed (`curvedPlane_ricci`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

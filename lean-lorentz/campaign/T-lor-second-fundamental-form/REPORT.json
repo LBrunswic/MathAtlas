@@ -1,0 +1,179 @@
+{
+ "target": "T-lor-second-fundamental-form",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/SecondFundamentalForm.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Calculus.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Basic.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Natural.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/NormalExp.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Converse.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Uniqueness.lean",
+  "scaffold/LorentzScaffold/SecondFundamentalForm/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-second-fundamental-form/Probe.lean",
+  "campaign/T-lor-second-fundamental-form/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock lake build LorentzScaffold.SecondFundamentalForm",
+ "warnings": 0,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only: #print axioms on 23 declarations, in probe.log; the declarations added by AUDIT-1 are in AUDIT-1.json",
+ "provides": [],
+ "conventions": {
+  "sign": "k(v,w) = g(nabla_v N, d iota w) = -g(N, nabla_v d iota w), N the FUTURE unit normal. k = +g-bar on the unit hyperboloid; d_s g = 2k in Gaussian coordinates. The paper gives no sign (Maximal_GHD2.tex:364 'with respect to the future normal'); its constraint equations (:355-356) are invariant under k -> -k.",
+  "hypersurface": "Metric.IsSpacelikeHypersurface: injective C^1, dim S + 1 = dim M, iota^* g positive definite. Regularity of iota and 'embedding' are separate hypotheses.",
+  "connection": "no connection on M is defined; nabla is written with the Christoffel map of a chart (covHess), and chart independence is a theorem."
+ },
+ "labels": [
+  {
+   "label": "mghddef:globally_hyperbolic_development_ghd",
+   "tex_lines": [
+    360,
+    367
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm",
+    "Lorentz.Metric.IsSpacelikeHypersurface.SameDataAt"
+   ],
+   "note": "Only item 2 of the definition (the second fundamental form for the future normal). The vacuum equation and the bundled development are other targets.",
+   "hypotheses": [
+    {
+     "paper": "g, iota smooth",
+     "here": "weakened",
+     "note": "g of class C^1, iota C^2, on C^2 manifolds, for (1)-(3); smooth for (4)"
+    },
+    {
+     "paper": "iota an embedding",
+     "here": "weakened",
+     "note": "an injective immersion for (1)-(3); a topological embedding for (4)"
+    },
+    {
+     "paper": "dimension d >= 1, connected, second countable",
+     "here": "weakened",
+     "note": "d = 0 allowed; for (4) S connected, or iota(S), iota'(S) in open metrizable subsets; S not empty"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Precision, l.364: the sign of the second fundamental form 'with respect to the future normal' is not given. Nothing in the paper depends on it, two developments being compared with one convention; the data (g-bar, k-bar) and (g-bar, -k-bar) both satisfy the printed constraints."
+   ],
+   "questions": [
+    "l.364, the sign of k. Reading taken: k(v,w) = g(nabla_v N, w). The comparison theorems are the same statements with the other sign."
+   ]
+  }
+ ],
+ "items": [
+  {
+   "item": "(1) second fundamental form",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm",
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_symm",
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_eq_chart",
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_eq_deriv_normal",
+    "Lorentz.Metric.IsSpacelikeHypersurface.contMDiff_secondFundamentalForm"
+   ],
+   "statement": "A bilinear form on T_xS; symmetric; its value in ANY charts c of S and e of M of the C^2 atlases; equal to g(nabla_v N, d iota w); a C^m tensor field for g of class C^{m+1}, iota of class C^{m+2}."
+  },
+  {
+   "item": "(2) naturality",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_isMorOn",
+    "Lorentz.Metric.IsSpacelikeHypersurface.secondFundamentalForm_reverse"
+   ],
+   "statement": "A morphism (TimeOrientation.IsMorOn n, n >= 2) defined on an open set containing iota x, with iota' = f o iota near x, carries (g-bar, k) to (g-bar, k) at x. Reversing the time orientation gives -k."
+  },
+  {
+   "item": "(3) determined by the first jet",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_firstJet",
+    "Lorentz.Metric.IsSpacelikeHypersurface.sameDataAt_of_coordIn_eq",
+    "Lorentz.FirstJetAgree.sameDataAt"
+   ],
+   "statement": "If in one chart at iota x the coefficients of phi^* gN and of gM have the same value and first derivative at iota x, and d phi maps the future to the future, the data agree at x. FirstJetAgree implies it."
+  },
+  {
+   "item": "(4) converse",
+   "status": "closed",
+   "decls": [
+    "Lorentz.exists_firstJetAgree_of_sameData",
+    "Lorentz.exists_firstJetAgree_of_sameData_of_connected",
+    "Lorentz.sameData_iff_exists_firstJetAgree",
+    "Lorentz.firstJetAgree_of_normalExp"
+   ],
+   "statement": "NEAR THE WHOLE HYPERSURFACE: for smooth metrics on Hausdorff manifolds and embedded spacelike iota : S -> M, iota' : S -> N with S connected and the same (g-bar, k-bar), there is phi : OpenPartialHomeomorph M N, smooth both ways, range iota in its source, phi o iota = iota', and FirstJetAgree tauM tauN phi (range iota), the exact clause of LocalUniqueness. An equivalence. phi is exp(s N) -> exp(s N').",
+   "method": "Gaussian normal coordinates: isNormalMap_normalExp, exists_isOpen_injOn_normalExp"
+  },
+  {
+   "item": "LocalUniqueness and the data",
+   "status": "closed",
+   "decls": [
+    "Lorentz.LocalUniquenessOfData",
+    "Lorentz.localUniqueness_iff_ofData",
+    "Lorentz.localUniquenessOfData_flat"
+   ],
+   "statement": "LocalUniqueness E K P is equivalent to the same statement with 'same induced metric and same second fundamental form' in place of phi, for every class P. It holds for the flat class."
+  },
+  {
+   "item": "examples",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowski_secondFundamentalForm",
+    "Lorentz.minkowski_graph_secondFundamentalForm",
+    "Lorentz.hyperboloid_secondFundamentalForm",
+    "Lorentz.hyperboloid_secondFundamentalForm_pos",
+    "Lorentz.hyperboloid_not_sameDataAt_reverse",
+    "Lorentz.secondFundamentalForm_linear",
+    "Lorentz.conformal_slice_secondFundamentalForm",
+    "Lorentz.bump_secondFundamentalForm",
+    "Lorentz.bump_exists_firstJetAgree"
+   ],
+   "statement": "k = 0 for the slices t = <a,x>, |a| < 1 (flat and boosted); k = g-bar, nonzero, on the unit hyperboloid; the two time orientations give different data there; k = e^f d_t f <.,.> on t = 0 for exp(2f)(-dt^2+|dx|^2), every dimension (from the audit); for exp(2t^2)(-dt^2+dx^2), k = 0 on t = 0, and the converse has an instance between this metric and Minkowski's."
+  }
+ ],
+ "remains_for_thm_2_6": [
+  "Between Thm 2.6 as printed and LocalUniquenessOfData for P = vacuum (none of it proved here; the second item is proved in the Lean of AUDIT-1.json, key initial_data, and the constraints are not needed there):",
+  "the class Ric = 0 as a P (T-lor-ricci), passing to open subsets;",
+  "Def 2.1 takes the whole manifold M, connected, as development, LocalUniquenessOfData an open subset A of M: A is connected, and GloballyHyperbolicOn A, IsTimelikeCauchyOn A pass to the manifold A. The data of the restricted metric are the same by sameDataAt_of_isMorOn;",
+  "the constraint equations for the data of a vacuum metric (Gauss, Codazzi), unless Thm 2.6 is stated without them;",
+  "Thm 2.6 itself (Choquet-Bruhat 1952), cited."
+ ],
+ "extra_decls": [
+  "Lorentz.covHess",
+  "Lorentz.covHess_comp_left",
+  "Lorentz.covHess_comp_right",
+  "Lorentz.pullField",
+  "Lorentz.fderiv_pullField",
+  "Lorentz.jet_eq_of_pullField_jet_eq",
+  "Lorentz.IsNormalMap",
+  "Lorentz.IsNormalMap.fderiv_time",
+  "Lorentz.exists_isOpen_injOn",
+  "Lorentz.exists_partialDiffeomorph_of_injOn",
+  "Lorentz.exists_isOpen_metrizable",
+  "Lorentz.Metric.IsSpacelikeHypersurface.normalExp",
+  "Lorentz.Metric.IsSpacelikeHypersurface.isLocalDiffeomorphAt_normalExp",
+  "Lorentz.Metric.IsSpacelikeHypersurface.unitNormal_of_isometric",
+  "Lorentz.Metric.IsSpacelikeHypersurface.covDerivNormal",
+  "Lorentz.readIn",
+  "Lorentz.Metric.pullCoordIn_eventuallyEq",
+  "Lorentz.Metric.dchart_chartAt_eq_toCoord"
+ ],
+ "kb_proposals": [
+  "The data (g-bar, k-bar): compare two hypersurfaces with Metric.IsSpacelikeHypersurface.SameDataAt; FirstJetAgree gives it (FirstJetAgree.sameDataAt), and it gives FirstJetAgree with a phi near the whole hypersurface (exists_firstJetAgree_of_sameData_of_connected). A named hypothesis may be stated on the data: localUniqueness_iff_ofData.",
+  "Second derivatives of a map into a manifold: covHess (D^2 f + Gamma(Df, Df)) in charts, readIn c e f for the map read in charts; covariant at the target (covHess_comp_left, first jets suffice), a tangent term at the source (covHess_comp_right).",
+  "First jets of pull-backs: pullField, pullField_jet_congr, jet_eq_of_pullField_jet_eq (cancel a submersion).",
+  "To make a local diffeomorphism injective near a set: exists_isOpen_injOn (metrizable spaces), then exists_partialDiffeomorph_of_injOn; a connected subset is in an open metrizable set by Geroch's theorem (exists_isOpen_metrizable)."
+ ],
+ "notes": [
+  "Files to move: SecondFundamentalForm.lean and the directory; the imports LorentzScaffold.SecondFundamentalForm.* become Lorentz.SecondFundamentalForm.*.",
+  "At graduation the docstrings of VacuumRestart/LocalUniqueness.lean (step 2 'by hand'; 'the package has no second fundamental form'; SCOPE) and the SCOPE of Hypersurface/Basic.lean are out of date.",
+  "For T-loc-vacuum-initial-data: the body of TimeOrientation.SameFirstJet (scaffold VacuumGeometry/FirstJet.lean, another closer) is the right member of sameData_iff_exists_firstJetAgree, so for connected Sig and smooth spacelike developments jetClass is the class of the developments with the same (g-bar, k-bar): dataClass_eq_jetClass, in the Lean of AUDIT-1.json, key initial_data.",
+  "FirstJetAgree asks M and N in one universe; SameDataAt does not."
+ ]
+}

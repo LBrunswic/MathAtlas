@@ -28,3 +28,7 @@ import Lorentz.QuasilinearInextensible
 import Lorentz.StructureGlue
 import Lorentz.SmoothCausal
 import Lorentz.VacuumRestart
+import Lorentz.CauchyNotions
+import Lorentz.VacuumGeometry
+import Lorentz.Ricci
+import Lorentz.SecondFundamentalForm

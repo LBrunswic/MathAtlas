@@ -1,0 +1,366 @@
+{
+ "target": "T-lor-ricci",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The definition of the Riemann and Ricci tensors is right: signs, order of the arguments, trace, checked against known metrics in dimension 4. The class has the shape its consumers ask. The findings are in docstrings, plus one duplicate lemma.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on each of the five files and on Probe.lean (output identical to probe.log). No lake build."
+ },
+ "checks": {
+  "1_definition": "By reading: R(u,v)w = D_uΓ(v,w) - D_vΓ(u,w) + Γ(u,Γ(v,w)) - Γ(v,Γ(u,w)), R(∂_c,∂_d)∂_b = R^a_{bcd}∂_a, Ric_{db} = R^a_{bad}. These are the conventions of MTW and Hawking-Ellis as the auditor knows them too; the books were not opened. By an independent computation in Lean (key independent_check, no sorry, standard axioms), for B = ε dt² + a(t)² dx² + b(t)² dy² + c(t)² dz², ε² = 1, any a, b, c: Ric_tt = -(a''/a + b''/b + c''/c), Ric_xx = -ε a (a'' + a'(b'/b + c'/c)), and cyclically, off-diagonal 0. Cases: FLRW (ε = -1, a = b = c): Ric_tt = -3a''/a, Ric_xx = a a'' + 2a'²; de Sitter a = e^{Ht}: Ric = 3H² g; dt² + cos² t dx² + sin² t dy² + dz² (S³ × ℝ, positive definite): Ric = 2 on S³ and 0 on ℝ, so positive on spheres; Kasner: 0. The distinct factors a, b, c in dimension 4 detect an error of index that dimension 2 hides. `bridge` identifies Metric.ricci on a vector space with this computation.",
+  "2_chart_independence": "dchart_riemann and ricci_eq_curvatureIn hold in every chart of IsManifold.maximalAtlas 𝓘(ℝ, E) 3, at every point of its source, for g C² and strong, M C³. Tensoriality is in the type: continuous multilinear maps on T_x M. Junk values: g not C², M not C³, and ricci = 0 in infinite dimension; the first is excluded by the conjunct IsCkMetric 2 of IsRicciFlat, the last was not said at IsRicciFlat (finding 2).",
+  "3_naturality": "For f C², isometric on an open W, with df onto on W, or equal finite dimensions. contDiffAt_three_of_christoffel is a true and proved regularity statement for the map read in charts; that f is C³ is not stated on the manifold, and the docstrings do not claim that it is.",
+  "4_class": "isLocalClass_isRicciFlat has exactly the type IsLocalClass k n (2 ≤ n, 3 ≤ k). PassesToOpens follows in two lines (passesToOpens_isRicciFlat). classGeometry is instantiated at the class with LocalUniqueness as the only hypothesis on it (and dim K + 1 = dim E): key vacuum_corollaries, compiled, standard axioms. LocalUniqueness for this class has no proof in Lean; it is not vacuous, by the cited theorem. minkowski_vacuum_isUniversal is an instance of every other hypothesis.",
+  "5_examples": "Values right. Ric(e^{2f}η) = -(□f)η in dimension 2 gives dt² - dx² for f = x²/2. e^{2x}η has constant Γ ≠ 0, so its zero curvature does test the quadratic terms. Missing was a metric Ricci-flat and not flat; the auditor gives one, Ricci/Kasner.lean (new_files).",
+  "6_duplicates": "One: finding 1. No name clash: Ricci, VacuumGeometry and SecondFundamentalForm.Basic import together; the names of SecondFundamentalForm.Natural, not built yet, were compared by hand.",
+  "7_scope": "git status shows nothing of this target outside its files. The other untracked and modified files belong to other targets.",
+  "8_simulation": "On a copy outside the repository: `edits` and the new file, then the graduation of T-loc-vacuum-geometry by its two audits, then `graduation`. Every `old` occurs once, in order. All the Ricci and VacuumGeometry modules, the root Lorentz.lean and the other edited strict files compile with -DwarningAsError=true."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean (Metric.IsStrong.restrict)",
+   "what": "Duplicate of the instance of Lorentz/IsometryRigid/Rigid.lean:146, which was not imported.",
+   "fix": "Import Lorentz.IsometryRigid.Rigid and delete the theorem (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean (IsRicciFlat)",
+   "what": "In infinite dimension every C² metric is in the class, since the trace is 0. Said in Tensor.lean, not at the class; the checklist says « finite-dimensional: carried » where several theorems ask only g.IsStrong.",
+   "fix": "Docstring and checklist (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Curvature.lean, checklist, first row",
+   "what": "« differentiable for the rest » is false: curvature_skew and ricciTrace_symm ask B of class C².",
+   "fix": "Row corrected (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Tensor.lean, checklist, first row",
+   "what": "« carried, in every theorem » is false of ricci_apply, riemann_antisymm and christoffelIn_eq, which ask less.",
+   "fix": "Row corrected (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean, « What is not proved », and Ricci.lean, SCOPE",
+   "what": "Local uniqueness in the sense of LocalUniqueness is said to be Choquet-Bruhat's theorem. It is a consequence of it, by an argument by hand, as Lorentz/VacuumRestart/LocalUniqueness says.",
+   "fix": "Text corrected (edits), in REPORT.json also."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Examples.lean",
+   "what": "No example separated Ricci-flat from flat, so nothing in the files showed that the class is larger than the flat one. It was disclosed.",
+   "fix": "New file Ricci/Kasner.lean, dimension 4, exponents (2/3, 2/3, -1/3)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-ricci/REPORT.json, findings",
+   "what": "The list of stale strict texts omits Lorentz/ConvexNbhd/Examples.lean:25 (« the curvature is not defined in this library »).",
+   "fix": "Added (edits); the text is corrected in graduation."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Curvature.lean",
+   "old": "| `B` of class C² | weakened: `Γ` of class C¹ at the point, for the naturality; differentiable for the rest |",
+   "new": "| `B` of class C² | weakened: `Γ` of class C¹ at the point, for the naturality; differentiable, for the commutator and the Bianchi identity. Carried in `curvature_skew` and `ricciTrace_symm` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Tensor.lean",
+   "old": "| `g` of class C², `M` of class C³ | carried, in every theorem but not in the definitions |",
+   "new": "| `g` of class C², `M` of class C³ | carried, in the theorems on the values of the tensors but not in the definitions |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "import Lorentz.StructureGlue.LocalClass\n",
+   "new": "import Lorentz.StructureGlue.LocalClass\nimport Lorentz.IsometryRigid.Rigid\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "[IsManifold 𝓘(ℝ, E) 3 M] {g : Metric E M} [hst : g.IsStrong]\n\nomit [IsManifold 𝓘(ℝ, E) 3 M] in\ntheorem Metric.IsStrong.restrict (W : Opens M) : (g.restrict W).IsStrong := ⟨fun x ↦ hst.isInvertible x.1⟩\n",
+   "new": "[IsManifold 𝓘(ℝ, E) 3 M] {g : Metric E M} [g.IsStrong]\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "  haveI := Metric.IsStrong.restrict (g := g) W\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "**What is not proved.** That this class has local uniqueness (`LocalUniqueness E K IsRicciFlat`, Sbierski 1309.7591, Thm 2.6) is the\ntheorem of Choquet-Bruhat (1952). It is cited, not proved, here and in `Lorentz/VacuumRestart/LocalUniqueness`.",
+   "new": "**What is not proved.** That this class has local uniqueness (`LocalUniqueness` for this `P`) is a consequence of Sbierski 1309.7591,\nThm 2.6, the theorem of Choquet-Bruhat (1952). The theorem is cited, not proved, and the argument from it is by hand, in\n`Lorentz/VacuumRestart/LocalUniqueness`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "| `E` finite-dimensional | carried |",
+   "new": "| `E` finite-dimensional | carried in `isLocalClass_isRicciFlat` and `isRicciFlat_of_isLocallyIsometricTo`; weakened to `g.IsStrong` in the rest. In infinite dimension the class has no meaning: `Metric.ricci` is `0` there |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "No Ricci-flat metric that is not flat is given:\n  Schwarzschild's is not in this file.",
+   "new": "`Ricci/Kasner` gives a Ricci-flat metric that is\n  not flat, in dimension 4. Schwarzschild's metric is not treated."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Class.lean",
+   "old": "`g` is of class C² and `Ric = 0`. It is meant on a manifold of class C³. -/",
+   "new": "`g` is of class C² and `Ric = 0`. It is meant on a manifold of class C³ and of\nfinite dimension: in infinite dimension `Metric.ricci` is `0`, a junk value, and every C² metric is in the class. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Examples.lean",
+   "old": "No metric is given that is Ricci-flat and not flat.",
+   "new": "A metric that is Ricci-flat and not flat is in `Ricci/Kasner`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import LorentzScaffold.Ricci.Examples\nimport LorentzScaffold.Ricci.Kasner\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci.lean",
+   "old": "`e^{x²} (-dt² + dx²)` is not |\n",
+   "new": "`e^{x²} (-dt² + dx²)` is not |\n| `Ricci/Kasner` | Kasner's metrics in dimension 4: the Ricci tensor for all exponents; one that is Ricci-flat and not flat |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci.lean",
+   "old": "That the class of the Ricci-flat metrics has local uniqueness is the theorem of Choquet-Bruhat (1952): cited, not proved. OQ-186 is\nopen and nothing here decides it.",
+   "new": "That the class of the Ricci-flat metrics has local uniqueness is a consequence of the theorem of Choquet-Bruhat (1952), which is cited,\nnot proved. OQ-186 is open and nothing here decides it."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "  \"scaffold/LorentzScaffold/Ricci/Examples.lean\",\n",
+   "new": "  \"scaffold/LorentzScaffold/Ricci/Examples.lean\",\n  \"scaffold/LorentzScaffold/Ricci/Kasner.lean\",\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "    \"Lorentz.exists_not_isRicciFlat\"\n",
+   "new": "    \"Lorentz.exists_not_isRicciFlat\",\n    \"Lorentz.kasner_ricci\",\n    \"Lorentz.isRicciFlat_kasner\",\n    \"Lorentz.kasner_riemann_ne_zero\",\n    \"Lorentz.exists_isRicciFlat_not_flat\"\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "a test of the quadratic terms.\"",
+   "new": "a test of the quadratic terms. Ricci/Kasner.lean was added by AUDIT-1: the Ricci tensor of Kasner's metrics in dimension 4, and one that is Ricci-flat and not flat; its axioms are recorded in AUDIT-1.json, not in probe.log.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "  \"Lorentz.Metric.IsIsometricOn.christoffelIn_eq\",\n  \"Lorentz.Metric.IsStrong.restrict\"\n",
+   "new": "  \"Lorentz.Metric.IsIsometricOn.christoffelIn_eq\"\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "  \"A Ricci-flat metric that is not flat (Schwarzschild, not asked)\",",
+   "new": "  \"Schwarzschild's metric (not asked)\","
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "  \"LocalUniqueness for the Ricci-flat metrics (Sbierski 1309.7591, Thm 2.6; Choquet-Bruhat 1952).",
+   "new": "  \"LocalUniqueness for the Ricci-flat metrics, a consequence, by hand, of Sbierski 1309.7591, Thm 2.6 (Choquet-Bruhat 1952)."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "become out of date on graduation: Lorentz/StructureGlue/LocalClass.lean:34,",
+   "new": "become out of date on graduation: Lorentz/ConvexNbhd/Examples.lean:25, Lorentz/StructureGlue/LocalClass.lean:34,"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Curvature\n",
+   "new": "import Lorentz.Ricci.Curvature\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Tensor\n",
+   "new": "import Lorentz.Ricci.Tensor\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Class\n",
+   "new": "import Lorentz.Ricci.Class\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import Lorentz.Ricci.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Kasner\n",
+   "new": "import Lorentz.Ricci.Kasner\nimport Lorentz.Ricci.Vacuum\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Tensor.lean",
+   "old": "import LorentzScaffold.Ricci.Curvature\n",
+   "new": "import Lorentz.Ricci.Curvature\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Class.lean",
+   "old": "import LorentzScaffold.Ricci.Tensor\n",
+   "new": "import Lorentz.Ricci.Tensor\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Examples.lean",
+   "old": "import LorentzScaffold.Ricci.Class\n",
+   "new": "import Lorentz.Ricci.Class\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Kasner.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import Lorentz.Ricci.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "one that is Ricci-flat and not flat |\n",
+   "new": "one that is Ricci-flat and not flat |\n| `Ricci/Vacuum` | the common extension and the maximal development of `Lorentz/VacuumGeometry` for `Ric = 0`; local uniqueness is a hypothesis, cited |\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumGeometry\n",
+   "new": "import Lorentz.VacuumGeometry\nimport Lorentz.Ricci\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "The vacuum\nequation is meant to be one; OQ-186, whether and how it enters the structures, is open, and nothing here\ndecides it.",
+   "new": "The Ricci-flat\nmetrics are one (`isLocalClass_isRicciFlat`, `Lorentz/Ricci/Class.lean`); OQ-186, whether and how the vacuum equation\nenters the structures, is open, and nothing here decides it."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "* That the vacuum equation is a local class is not proved: the package has no Ricci tensor.\n",
+   "new": "* The class of the Ricci-flat metrics is not in this file: see `Lorentz/Ricci/Class.lean`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "* No Ricci tensor and no second fundamental form is defined in the package. That the vacuum equation gives such a class is\n  the argument above, by hand.",
+   "new": "* The Ricci-flat metrics are a class `P` of the package, `IsRicciFlat` (`Lorentz/Ricci/Class.lean`). That they have local uniqueness\n  is the argument above, by hand, from Thm 2.6, cited. `(ḡ, k̄)` is not named here."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConvexNbhd/Examples.lean",
+   "old": "* That `e^{2x²} (-dt² + dx²)` is curved is a remark; the curvature is not defined in this library.",
+   "new": "* That `e^{2x²} (-dt² + dx²)` is curved is a remark here. The curvature is defined in `Lorentz/Ricci/`, where the Ricci tensor of\n  `e^{x²} (-dt² + dx²)` is computed (`curvedPlane_ricci`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "What separates these from the printed theorems: the class of the Ricci-flat metrics, the data `(ḡ, k̄)`, Theorem 2.6, and\n",
+   "new": "The theorems for the class `Ric = 0` are in `Lorentz/Ricci/Vacuum.lean`.\n\nWhat separates these from the printed theorems: the data `(ḡ, k̄)`, Theorem 2.6, and\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Opens.lean",
+   "old": "* That the vacuum equation passes to open subsets is not stated: the package has no Ricci tensor.",
+   "new": "* That the Ricci-flat metrics pass to open subsets is `passesToOpens_isRicciFlat` (`Lorentz/Ricci/Vacuum.lean`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "The class of the Ricci-flat metrics is not defined in the package, and\n  Theorem 2.6 is cited, not proved.",
+   "new": "The class of the Ricci-flat metrics is `IsRicciFlat`, and its geometry is\n  `vacuumGeometry` (`Lorentz/Ricci/`), under `LocalUniqueness`: Theorem 2.6 is cited, not proved."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "**What is missing to Theorems 2.7 and 2.8 as printed**: the class `P` of the Ricci-flat metrics with its properties; `(ḡ, k̄)`\n",
+   "new": "**What is missing to Theorems 2.7 and 2.8 as printed** (for the Ricci-flat metrics see `Lorentz/Ricci/Vacuum.lean`): `(ḡ, k̄)`\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "he flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n",
+   "new": "he flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n| `Lorentz.Ricci.*` | the Riemann and Ricci tensors of a C² metric on a C³ manifold, from the Christoffel map of a chart: independent of the chart, natural under C² isometric maps, with their symmetries (conventions of Misner–Thorne–Wheeler); the class `IsRicciFlat`, local, kept by isometries, passing to open subsets; Ricci tensors of `e^{x²} (-dt² + dx²)` and of Kasner's metrics, one of them Ricci-flat and not flat; `Lorentz.VacuumGeometry.*` for `Ric = 0`, where local uniqueness (Choquet-Bruhat, cited) is the only hypothesis left on the class |\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "\ngeometry appears in the proofs only. The class of the Ricci-flat metrics is T-lor-ricci's.",
+   "new": "\ngeometry appears in the proofs only.\n\nThe vacuum class is `IsRicciFlat` (`Lorentz/Ricci/`): `g` of class C² and `Ric = 0`. `Metric.riemann` and `Metric.ricci` are defined on\n`T_x M` in the preferred chart at `x`, for every metric, with junk values below C², on a manifold that is not C³, and, for `ricci`, in\ninfinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. Signs:\n`R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`, so de Sitter space has\n`Ric = c g` with `c > 0`. `IsLocalClass` and `PassesToOpens` are proved for it; its `LocalUniqueness`,\n`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| The geometry of a class of metrics, and maximal developments |\n",
+   "new": "| The geometry of a class of metrics, and maximal developments |\n| [0032](entries/0032-the-ricci-tensor.md) | pattern | The Ricci tensor and the Ricci-flat class |\n"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "and the\n# class of the Ricci-flat metrics itself is owed (T-lor-ricci).",
+   "new": "and the\n# class of the Ricci-flat metrics is Lorentz.IsRicciFlat (Lorentz.isLocalClass_isRicciFlat; Lorentz/Ricci/)."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "sbierski_theorem_3_6\", \"T-lor-ricci\", ",
+   "new": "sbierski_theorem_3_6\", \"Lorentz.isLocalClass_isRicciFlat\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "restart_past\", \"T-lor-ricci\", ",
+   "new": "restart_past\", \"Lorentz.isLocalClass_isRicciFlat\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Missing for a mark: the Ricci tensor (T-lor-ricci), and the ruling on the form of record.",
+   "new": "The Ricci-flat metrics are such a class P but for that hypothesis (Lorentz.isLocalClass_isRicciFlat, T-lor-ricci). Missing for a mark: the ruling on the form of record."
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.classDev_exists_common_extension\", ",
+   "new": "decls = [\"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.classDev_exists_isUniversal\", ",
+   "new": "decls = [\"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), ",
+   "new": "Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). For Ric = 0: Lorentz.vacuum_exists_common_extension, where local uniqueness is the only hypothesis left on the class. Missing for the printed statement: "
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), ",
+   "new": "Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). For Ric = 0: Lorentz.vacuum_exists_isUniversal, where local uniqueness is the only hypothesis left on the class. Missing for the printed statement: "
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Kasner.lean",
+   "when": "now",
+   "content": "import LorentzScaffold.Ricci.Examples\n\n/-!\n# Kasner's metrics: Ricci-flat and not flat\n\nTarget T-lor-ricci (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.\n\n`kasner p q r` is `-e^{2s} ds² + e^{2ps} dx² + e^{2qs} dy² + e^{2rs} dz²` on `ℝ × ℝ × ℝ × ℝ`: Kasner's metric\n`-dt² + t^{2p} dx² + t^{2q} dy² + t^{2r} dz²` on `t > 0`, with `t = e^s`.\n\n* `kasner_ricci`: **its Ricci tensor, for all `p, q, r`**. In dimension four, so that an error of index would show.\n* `isRicciFlat_kasner`: **it is Ricci-flat when `p + q + r = 1` and `p² + q² + r² = 1`.**\n* `kasner_riemann_ne_zero`, `kasner_not_isLocallyIsometricTo`: if moreover `p ∉ {0, 1}`, its Riemann tensor is nowhere `0`, and\n  the metric is not locally isometric to Minkowski space.\n* `exists_isRicciFlat_not_flat`: so **the class of the Ricci-flat metrics is not that of the flat ones**; the exponents are\n  `(2/3, 2/3, -1/3)`.\n\n## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| none printed: these are instances | the exponents are any real numbers in `kasner_ricci` |\n\n## SCOPE (disclosed)\n\n* Nothing is said of the causality of these metrics, nor of a development of them.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace Filter ContinuousLinearMap\nopen scoped Manifold ContDiff\n\nset_option maxSynthPendingDepth 3\n\nnoncomputable section\n\nnamespace Lorentz\n\nnamespace Kasner\n\n/-- The coordinates `(s, x, y, z)`. -/\nabbrev Space := ℝ × ℝ × ℝ × ℝ\n\n/-- `(v, w) ↦ φ(v) ψ(w)`. -/\ndef tensor (φ ψ : Space →L[ℝ] ℝ) : Space →L[ℝ] Space →L[ℝ] ℝ := φ.smulRight ψ\n\n/-- `(v, w) ↦ φ(v) ψ(w) u`. -/\ndef tensorVec (φ ψ : Space →L[ℝ] ℝ) (u : Space) : Space →L[ℝ] Space →L[ℝ] Space := φ.smulRight (ψ.smulRight u)\n\ntheorem tensor_apply (φ ψ : Space →L[ℝ] ℝ) (v w : Space) : tensor φ ψ v w = φ v * ψ w := rfl\n\ntheorem tensorVec_apply (φ ψ : Space →L[ℝ] ℝ) (u v w : Space) : tensorVec φ ψ u v w = φ v • ψ w • u := rfl\n\n/-- `ds`. -/\ndef ds : Space →L[ℝ] ℝ := fst ℝ ℝ _\n/-- `dx`. -/\ndef dx : Space →L[ℝ] ℝ := fst ℝ ℝ _ ∘L snd ℝ ℝ _\n/-- `dy`. -/\ndef dy : Space →L[ℝ] ℝ := fst ℝ ℝ _ ∘L snd ℝ ℝ _ ∘L snd ℝ ℝ _\n/-- `dz`. -/\ndef dz : Space →L[ℝ] ℝ := snd ℝ ℝ _ ∘L snd ℝ ℝ _ ∘L snd ℝ ℝ _\n\ntheorem ds_apply (v : Space) : ds v = v.1 := rfl\ntheorem dx_apply (v : Space) : dx v = v.2.1 := rfl\ntheorem dy_apply (v : Space) : dy v = v.2.2.1 := rfl\ntheorem dz_apply (v : Space) : dz v = v.2.2.2 := rfl\n\nvariable (p q r : ℝ)\n\n/-- The coefficients of `-e^{2s} ds² + e^{2ps} dx² + e^{2qs} dy² + e^{2rs} dz²`. -/\ndef form (a : Space) : Space →L[ℝ] Space →L[ℝ] ℝ :=\n  (-Real.exp (2 * a.1)) • tensor ds ds + Real.exp (2 * p * a.1) • tensor dx dx + Real.exp (2 * q * a.1) • tensor dy dy +\n    Real.exp (2 * r * a.1) • tensor dz dz\n\ntheorem form_apply (a v w : Space) : form p q r a v w = -Real.exp (2 * a.1) * (v.1 * w.1) +\n    Real.exp (2 * p * a.1) * (v.2.1 * w.2.1) + Real.exp (2 * q * a.1) * (v.2.2.1 * w.2.2.1) +\n      Real.exp (2 * r * a.1) * (v.2.2.2 * w.2.2.2) := rfl\n\ntheorem contDiff_form (n : ℕ∞ω) : ContDiff ℝ n (form p q r) := by\n  have h : ∀ (c : ℝ), ContDiff ℝ n fun a : Space ↦ Real.exp (c * a.1) := fun c ↦ (contDiff_const.mul contDiff_fst).exp\n  exact ((((h 2).neg.smul contDiff_const).add ((h (2 * p)).smul contDiff_const)).add\n    ((h (2 * q)).smul contDiff_const)).add ((h (2 * r)).smul contDiff_const)\n\n/-- The part of the Christoffel map that does not depend on the point. -/\ndef christoffelConst : Space →L[ℝ] Space →L[ℝ] Space :=\n  tensorVec ds ds (1, 0, 0, 0) + p • (tensorVec ds dx (0, 1, 0, 0) + tensorVec dx ds (0, 1, 0, 0)) +\n    q • (tensorVec ds dy (0, 0, 1, 0) + tensorVec dy ds (0, 0, 1, 0)) +\n      r • (tensorVec ds dz (0, 0, 0, 1) + tensorVec dz ds (0, 0, 0, 1))\n\n/-- The Christoffel map of Kasner's metric. -/\ndef christoffelMap (a : Space) : Space →L[ℝ] Space →L[ℝ] Space :=\n  christoffelConst p q r + (p * Real.exp (2 * (p - 1) * a.1)) • tensorVec dx dx (1, 0, 0, 0) +\n    (q * Real.exp (2 * (q - 1) * a.1)) • tensorVec dy dy (1, 0, 0, 0) +\n      (r * Real.exp (2 * (r - 1) * a.1)) • tensorVec dz dz (1, 0, 0, 0)\n\ntheorem hasFDerivAt_exp (c : ℝ) (a : Space) :\n    HasFDerivAt (fun a : Space ↦ Real.exp (c * a.1)) ((Real.exp (c * a.1) * c) • ds) a := by\n  have h := ((hasFDerivAt_fst (𝕜 := ℝ) (p := a)).const_mul c).exp\n  refine h.congr_fderiv ?_\n  rw [smul_smul]\n  rfl\n\n/-- The trace of an endomorphism of `ℝ × ℝ × ℝ × ℝ`. -/\ntheorem trace_space (A : Space →ₗ[ℝ] Space) : LinearMap.trace ℝ Space A =\n    (A (1, 0, 0, 0)).1 + (A (0, 1, 0, 0)).2.1 + (A (0, 0, 1, 0)).2.2.1 + (A (0, 0, 0, 1)).2.2.2 := by\n  let b : Module.Basis (Fin 1 ⊕ Fin 1 ⊕ Fin 1 ⊕ Fin 1) ℝ Space :=\n    (Module.Basis.singleton (Fin 1) ℝ).prod ((Module.Basis.singleton (Fin 1) ℝ).prod\n      ((Module.Basis.singleton (Fin 1) ℝ).prod (Module.Basis.singleton (Fin 1) ℝ)))\n  rw [LinearMap.trace_eq_matrix_trace ℝ b, Matrix.trace]\n  simp [b, LinearMap.toMatrix_apply, Module.Basis.prod_apply, add_assoc]\n  rfl\n\nend Kasner\n\nopen Kasner\n\nvariable (p q r : ℝ)\n\n/-- **Kasner's metric** `-e^{2s} ds² + e^{2ps} dx² + e^{2qs} dy² + e^{2rs} dz²` on `ℝ × ℝ × ℝ × ℝ`; with `t = e^s` it is\n`-dt² + t^{2p} dx² + t^{2q} dy² + t^{2r} dz²`. -/\ndef kasner : Metric Kasner.Space Kasner.Space where\n  val := Kasner.form p q r\n  symm a v w := by\n    change Kasner.form p q r a v w = Kasner.form p q r a w v\n    rw [form_apply, form_apply]; ring\n  signature a := by\n    refine ⟨((1, 0, 0, 0) : Kasner.Space), ?_, fun v hv hv0 ↦ ?_⟩\n    · change Kasner.form p q r a (1, 0, 0, 0) (1, 0, 0, 0) < 0\n      rw [form_apply]; simp [Real.exp_pos]\n    · change Kasner.form p q r a (1, 0, 0, 0) v = 0 at hv\n      change 0 < Kasner.form p q r a v v\n      rw [form_apply] at hv ⊢\n      obtain ⟨t, x, y, z⟩ := v\n      have ht : t = 0 := by simpa using hv\n      subst ht\n      have h1 := Real.exp_pos (2 * p * a.1)\n      have h2 := Real.exp_pos (2 * q * a.1)\n      have h3 := Real.exp_pos (2 * r * a.1)\n      have h4 : x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0 := by\n        by_contra h\n        push Not at h\n        obtain ⟨rfl, rfl, rfl⟩ := h\n        exact hv0 rfl\n      have k1 := mul_nonneg h1.le (mul_self_nonneg x)\n      have k2 := mul_nonneg h2.le (mul_self_nonneg y)\n      have k3 := mul_nonneg h3.le (mul_self_nonneg z)\n      simp only [mul_zero, zero_add]\n      rcases h4 with h | h | h\n      · linarith [mul_pos h1 (mul_self_pos.2 h)]\n      · linarith [mul_pos h2 (mul_self_pos.2 h)]\n      · linarith [mul_pos h3 (mul_self_pos.2 h)]\n  contMDiff_zero := contMDiff_form (contDiff_form p q r 0)\n\n/-- Kasner's metric is analytic. -/\ntheorem kasner_isCkMetric (n : ℕ∞ω) : (kasner p q r).IsCkMetric n := contMDiff_form (contDiff_form p q r n)\n\ntheorem kasner_christoffelIn :\n    (kasner p q r).christoffelIn (OpenPartialHomeomorph.refl Kasner.Space) = Kasner.christoffelMap p q r := by\n  have h1 : (kasner p q r).coordIn (OpenPartialHomeomorph.refl Kasner.Space) = Kasner.form p q r := by\n    funext y\n    have h : Metric.dsymm (OpenPartialHomeomorph.refl Kasner.Space) y = .id ℝ Kasner.Space := mfderiv_id\n    rw [Metric.coordIn, h]\n    rfl\n  haveI : (kasner p q r).IsStrong := Metric.isStrong_of_finiteDimensional _\n  funext a\n  rw [Metric.christoffelIn, h1]\n  have hB : HasFDerivAt (Kasner.form p q r) _ a :=\n    (((((hasFDerivAt_exp 2 a).neg.smul_const (tensor ds ds)).add ((hasFDerivAt_exp (2 * p) a).smul_const (tensor dx dx))).add\n      ((hasFDerivAt_exp (2 * q) a).smul_const (tensor dy dy))).add ((hasFDerivAt_exp (2 * r) a).smul_const (tensor dz dz)))\n  refine ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ Eq.symm ?_\n  refine (eq_christoffel_iff (Metric.IsStrong.isInvertible (g := kasner p q r) a) v w _).2 fun u ↦ ?_\n  change Kasner.form p q r a (Kasner.christoffelMap p q r a v w) u = 1 / 2 * (fderiv ℝ (Kasner.form p q r) a v w u +\n    fderiv ℝ (Kasner.form p q r) a w v u - fderiv ℝ (Kasner.form p q r) a u v w)\n  rw [hB.fderiv]\n  have e : ∀ c : ℝ, Real.exp (2 * c * a.1) = Real.exp (2 * a.1) * Real.exp (2 * (c - 1) * a.1) := fun c ↦ by\n    rw [← Real.exp_add]; ring_nf\n  simp [form_apply, Kasner.christoffelMap, Kasner.christoffelConst, tensor_apply, tensorVec_apply, ds_apply, dx_apply, dy_apply,\n    dz_apply]\n  rw [e p, e q, e r]\n  ring\n\ntheorem kasner_riemann (a : Kasner.Space) : ((kasner p q r).riemann a : Kasner.Space →L[ℝ] Kasner.Space →L[ℝ]\n    Kasner.Space →L[ℝ] Kasner.Space) = curvature (Kasner.christoffelMap p q r) a := by\n  change (kasner p q r).curvatureIn (chartAt Kasner.Space a) (chartAt Kasner.Space a a) = _\n  rw [chartAt_self_eq, Metric.curvatureIn, kasner_christoffelIn]\n  rfl\n\ntheorem Kasner.fderiv_christoffelMap (a : Kasner.Space) : fderiv ℝ (Kasner.christoffelMap p q r) a =\n    ((p * (Real.exp (2 * (p - 1) * a.1) * (2 * (p - 1)))) • ds).smulRight (tensorVec dx dx (1, 0, 0, 0)) +\n      ((q * (Real.exp (2 * (q - 1) * a.1) * (2 * (q - 1)))) • ds).smulRight (tensorVec dy dy (1, 0, 0, 0)) +\n      ((r * (Real.exp (2 * (r - 1) * a.1) * (2 * (r - 1)))) • ds).smulRight (tensorVec dz dz (1, 0, 0, 0)) := by\n  have h : ∀ c : ℝ, HasFDerivAt (fun a : Kasner.Space ↦ c * Real.exp (2 * (c - 1) * a.1))\n      ((c * (Real.exp (2 * (c - 1) * a.1) * (2 * (c - 1)))) • ds) a := fun c ↦\n    ((hasFDerivAt_exp (2 * (c - 1)) a).const_mul c).congr_fderiv (smul_smul _ _ _)\n  have h1 : HasFDerivAt (Kasner.christoffelMap p q r) _ a :=\n    ((((hasFDerivAt_const (Kasner.christoffelConst p q r) a).add ((h p).smul_const (tensorVec dx dx (1, 0, 0, 0)))).add\n      ((h q).smul_const (tensorVec dy dy (1, 0, 0, 0)))).add ((h r).smul_const (tensorVec dz dz (1, 0, 0, 0))))\n  rw [h1.fderiv, zero_add]\n\n/-- **The Ricci tensor of Kasner's metric**, for all exponents. -/\ntheorem kasner_ricci (a v w : Kasner.Space) :\n    ((kasner p q r).ricci a : Kasner.Space →ₗ[ℝ] Kasner.Space →ₗ[ℝ] ℝ) v w =\n      (p + q + r - (p ^ 2 + q ^ 2 + r ^ 2)) * (v.1 * w.1) +\n        (p + q + r - 1) * (p * Real.exp (2 * (p - 1) * a.1) * (v.2.1 * w.2.1) +\n          q * Real.exp (2 * (q - 1) * a.1) * (v.2.2.1 * w.2.2.1) + r * Real.exp (2 * (r - 1) * a.1) * (v.2.2.2 * w.2.2.2)) := by\n  change ricciTrace ((kasner p q r).riemann a : Kasner.Space →L[ℝ] Kasner.Space →L[ℝ] Kasner.Space →L[ℝ] Kasner.Space) v w = _\n  rw [kasner_riemann, ricciTrace_apply, trace_space]\n  simp only [ricciEndo_apply, curvature_apply, Kasner.fderiv_christoffelMap]\n  simp [Kasner.christoffelMap, Kasner.christoffelConst, tensorVec_apply, ds_apply, dx_apply, dy_apply, dz_apply]\n  ring\n\nvariable {p q r}\n\n/-- **Kasner's metric is Ricci-flat** when `p + q + r = 1` and `p² + q² + r² = 1`. -/\ntheorem isRicciFlat_kasner (h1 : p + q + r = 1) (h2 : p ^ 2 + q ^ 2 + r ^ 2 = 1) :\n    IsRicciFlat Kasner.Space (kasner p q r) :=\n  ⟨kasner_isCkMetric p q r 2, fun a ↦ LinearMap.ext fun v ↦ LinearMap.ext fun w ↦\n    (kasner_ricci p q r a v w).trans (by rw [h1, h2]; simp)⟩\n\n/-- **Kasner's metric is curved at every point** for `p ∉ {0, 1}`: `R(∂_s, ∂_x)∂_s = p (p - 1) ∂_x`. -/\ntheorem kasner_riemann_ne_zero (h0 : p ≠ 0) (h1 : p ≠ 1) (a : Kasner.Space) : (kasner p q r).riemann a ≠ 0 := by\n  intro h\n  have h2 := kasner_riemann p q r a\n  rw [h] at h2\n  have h3 := congrArg (fun R : Kasner.Space →L[ℝ] Kasner.Space →L[ℝ] Kasner.Space →L[ℝ] Kasner.Space ↦\n    (R (1, 0, 0, 0) (0, 1, 0, 0) (1, 0, 0, 0)).2.1) h2\n  have h4 : (0 : ℝ) = p * p - p := by\n    refine h3.trans ?_\n    simp only [curvature_apply, Kasner.fderiv_christoffelMap]\n    simp [Kasner.christoffelMap, Kasner.christoffelConst, tensorVec_apply, ds_apply, dx_apply, dy_apply, dz_apply]\n  have h5 : p * (1 - p) = 0 := by linarith\n  rcases mul_eq_zero.1 h5 with h | h\n  · exact h0 h\n  · exact h1 (by linarith)\n\n/-- **Kasner's metric is not locally isometric to Minkowski space**, for `p ∉ {0, 1}`. -/\ntheorem kasner_not_isLocallyIsometricTo (h0 : p ≠ 0) (h1 : p ≠ 1) {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]\n    [FiniteDimensional ℝ F] (hF : Module.finrank ℝ F = 3) {k : ℕ∞ω} (hk : 2 ≤ k) :\n    ¬ (minkowski F).IsLocallyIsometricTo k Kasner.Space (kasner p q r) := by\n  intro h\n  haveI : (kasner p q r).IsStrong := Metric.isStrong_of_finiteDimensional _\n  haveI : (minkowski F).IsStrong := Metric.isStrong_of_finiteDimensional _\n  obtain ⟨W, f, hx, hf⟩ := h 0\n  have hf2 := hf.of_le hk\n  have hd : Module.finrank ℝ Kasner.Space = Module.finrank ℝ (ℝ × F) := by simp [Kasner.Space, Module.finrank_prod, hF]\n  have hs : ∀ x ∈ W, Function.Surjective (mfderiv 𝓘(ℝ, Kasner.Space) 𝓘(ℝ, ℝ × F) f x) := fun x hx ↦ by\n    let A : Kasner.Space →L[ℝ] ℝ × F := mfderiv 𝓘(ℝ, Kasner.Space) 𝓘(ℝ, ℝ × F) f x\n    have hA : Function.Injective (A : Kasner.Space →ₗ[ℝ] ℝ × F) := hf2.mfderiv_injective hx\n    exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hd).1 hA\n  refine kasner_riemann_ne_zero (q := q) (r := r) h0 h1 0 ?_\n  refine ContinuousLinearMap.ext fun u ↦ ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ ?_\n  refine hf2.mfderiv_injective hx ?_\n  rw [hf2.mfderiv_riemann (kasner_isCkMetric p q r 2) (minkowski_isCkMetric F 2) hs hx, minkowski_riemann]\n  exact (map_zero _).symm\n\n/-- **The class of the Ricci-flat metrics is larger than that of the flat ones**: Kasner's metric with the exponents\n`(2/3, 2/3, -1/3)`. -/\ntheorem exists_isRicciFlat_not_flat : ∃ g : Metric Kasner.Space Kasner.Space, g.IsCkMetric ω ∧ IsRicciFlat Kasner.Space g ∧\n    ∀ {k : ℕ∞ω}, 2 ≤ k → ¬ (minkowski (EuclideanSpace ℝ (Fin 3))).IsLocallyIsometricTo k Kasner.Space g :=\n  ⟨kasner (2 / 3) (2 / 3) (-1 / 3), kasner_isCkMetric _ _ _ ω, isRicciFlat_kasner (by norm_num) (by norm_num),\n    fun hk ↦ kasner_not_isLocallyIsometricTo (by norm_num) (by norm_num) (by simp) hk⟩\n\nend Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "when": "graduation",
+   "content": "import Lorentz.Ricci.Class\nimport Lorentz.Ricci.Examples\nimport Lorentz.VacuumGeometry\n\n/-!\n# The maximal development of a vacuum spacetime, under local uniqueness\n\nTarget T-lor-ricci (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.\nSource: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309.7591),\n`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`, Theorems 2.6 (`:403`), 2.7 (`:411`) and 2.8 (`:417`).\n\nThe theorems of `Lorentz/VacuumGeometry` for the class `Ric = 0`. Two of the three hypotheses on the class are proved\n(`isLocalClass_isRicciFlat`, `passesToOpens_isRicciFlat`). **The third, `VacuumLocalUniqueness E K`, is a hypothesis of every\ntheorem below that needs it.** It is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952): cited, not\nproved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`.\n\n* `VacuumLocalUniqueness E K`: local uniqueness for the Ricci-flat metrics, a proposition.\n* `vacuumPreGeometry E`: the smooth time-oriented Ricci-flat spacetimes modelled on `E`; `vacuumGeometry`: their\n  `Causal.CBG.Geometry`.\n* `vacuum_exists_common_extension`, `vacuum_exists_isUniversal`: **Theorems 2.7 and 2.8 over a vacuum spacetime `M₀`.**\n* `vacuum_jetClass_exists_common_extension`, `vacuum_jetClass_exists_isUniversalIn`: **the same for the data given by a first jet\n  on a hypersurface.**\n* `minkowski_vacuum_isUniversal`: an instance. Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |\n| smooth, connected, time oriented | ✓ carried |\n| Theorem 2.6, local uniqueness | ⚠ `VacuumLocalUniqueness E K`, a named hypothesis |\n| Theorem 2.6, existence of a GHD | ⚠ not used: `M₀`, or `N₀`, is given |\n| initial data `(M̄, ḡ, k̄)` | ⚠ replaced by a vacuum spacetime `M₀`, or by the first jet of a development `N₀` |\n| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`; `d = 0` is not excluded |\n\n## SCOPE (disclosed)\n\n* These are not Theorems 2.7 and 2.8 as printed; what separates them is in the SCOPE of `VacuumGeometry/Maximal` and\n  `VacuumGeometry/JetData`. « Cauchy surface » is ETT's (OQ-184).\n* Whether `LocalUniqueness` is the form of record of the cited theorem is OQ-186, open; nothing here decides it.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace Function Module\nopen scoped Manifold ContDiff\n\nnoncomputable section\n\nnamespace Lorentz\n\nopen Causal.CBG\n\nuniverse u v w\n\n/-- **The Ricci-flat metrics pass to open subsets**: the third property of a class, `PassesToOpens`. -/\ntheorem passesToOpens_isRicciFlat {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {k n : ℕ∞ω} (hk : 3 ≤ k) : PassesToOpens.{u, v} (E := E) k n (fun M _ _ _ g ↦ IsRicciFlat M g) := by\n  intro M _ _ _ _ g _ h W\n  haveI : IsManifold 𝓘(ℝ, E) 3 M := .of_le hk\n  exact h.restrict W\n\n/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`. This is a\nproposition, not a theorem of this library. It is a consequence of Sbierski's Theorem 2.6, second half, the theorem of\nChoquet-Bruhat (1952), **cited, not proved**; the argument is in `Lorentz/VacuumRestart/LocalUniqueness`. -/\ndef VacuumLocalUniqueness (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] : Prop :=\n  LocalUniqueness.{u, u, w} E K (fun M _ _ _ g ↦ IsRicciFlat M g)\n\n/-- **The smooth time-oriented vacuum spacetimes** modelled on `E`: `Ric = 0`, no cosmological constant. -/\nabbrev vacuumPreGeometry (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] : PreGeometry.{u} :=\n  classPreGeometry (E := E) fun M _ _ _ g ↦ IsRicciFlat M g\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n\nprivate theorem isLocalClass_vacuum : IsLocalClass.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=\n  isLocalClass_isRicciFlat (show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n    (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n\nprivate theorem passesToOpens_vacuum : PassesToOpens.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=\n  passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n\n/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is cited. -/\ndef vacuumGeometry (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E) : Geometry.{u} :=\n  classGeometry isLocalClass_vacuum passesToOpens_vacuum huniq hK\n\nsection Spacetime\n\nvariable {M₀ : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀] {s₀ : (vacuumPreGeometry E).Str M₀}\n\n/-- **Theorem 2.7 over a vacuum spacetime**: two globally hyperbolic vacuum developments of `M₀` have a common extension. The local\nuniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (N₁ N₂ : Dev (vacuumPreGeometry E) s₀) :\n    ∃ (Q : Dev (vacuumPreGeometry E) s₀) (f₁ : N₁.carrier → Q.carrier) (f₂ : N₂.carrier → Q.carrier),\n      N₁.IsMorphism Q f₁ ∧ N₂.IsMorphism Q f₂ ∧ IsOpenEmbedding f₁ ∧ IsOpenEmbedding f₂ :=\n  classDev_exists_common_extension isLocalClass_vacuum passesToOpens_vacuum huniq hK N₁ N₂\n\n/-- **Theorem 2.8 over a vacuum spacetime**: a connected Hausdorff globally hyperbolic vacuum spacetime `M₀` with a Cauchy surface has\na maximal globally hyperbolic vacuum development, an extension of every other, unique up to a unique isometry commuting with\nthe maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_exists_isUniversal (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (hG : ((vacuumPreGeometry E).causality s₀).GloballyHyperbolic) {S : Set M₀}\n    (hS : ((vacuumPreGeometry E).causality s₀).IsCauchySurface S) :\n    ∃ Q : Dev (vacuumPreGeometry E) s₀, Q.IsUniversal ∧\n      ∀ Q' : Dev (vacuumPreGeometry E) s₀, Q'.IsUniversal →\n        ∃! f : Q.carrier → Q'.carrier, Q.IsMorphism Q' f ∧\n          ∃ g : Q'.carrier → Q.carrier, Q'.IsMorphism Q g ∧ g ∘ f = id ∧ f ∘ g = id :=\n  classDev_exists_isUniversal isLocalClass_vacuum passesToOpens_vacuum huniq hK hG hS\n\nend Spacetime\n\nsection Data\n\nvariable {Sig : Type u} [TopologicalSpace Sig] [ConnectedSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig]\n  {N₀ : DataDev (vacuumPreGeometry E) Sig}\n\n/-- **Theorem 2.7 for a first jet, in vacuum**: two vacuum developments of `Sig` with the first jet of `N₀` have a common extension\nwith this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_jetClass_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (h₀ : IsSmoothSpacelikeDev K N₀) {N₁ N₂ : DataDev (vacuumPreGeometry E) Sig} (h₁ : N₁ ∈ jetClass N₀)\n    (h₂ : N₂ ∈ jetClass N₀) :\n    ∃ Q ∈ jetClass N₀, ∃ (f₁ : N₁.carrier → Q.carrier) (f₂ : N₂.carrier → Q.carrier),\n      N₁.IsMorphism Q f₁ ∧ N₂.IsMorphism Q f₂ ∧ Injective f₁ ∧ Injective f₂ :=\n  jetClass_exists_common_extension isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀ h₁ h₂\n\n/-- **Theorem 2.8 for a first jet, in vacuum**: among the vacuum developments of `Sig` with the first jet of `N₀` one is an extension of\nevery other, unique up to a unique isometry commuting with the maps from `Sig`. `N₀` is given; the existence of a first\ndevelopment for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_jetClass_exists_isUniversalIn (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (h₀ : IsSmoothSpacelikeDev K N₀) :\n    ∃ Q : DataDev (vacuumPreGeometry E) Sig, Q.IsUniversalIn (jetClass N₀) ∧\n      ∀ Q' : DataDev (vacuumPreGeometry E) Sig, Q'.IsUniversalIn (jetClass N₀) →\n        ∃! f : Q.carrier → Q'.carrier, Q.IsMorphism Q' f ∧\n          ∃ g : Q'.carrier → Q.carrier, Q'.IsMorphism Q g ∧ g ∘ f = id ∧ f ∘ g = id :=\n  jetClass_exists_isUniversalIn isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀\n\nend Data\n\nsection Instance\n\nvariable (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n\n/-- A flat structure, as a vacuum one. -/\ndef flatToVacuum {M : Type u} [TopologicalSpace M] (s : (flatPreGeometry F).Str M) : (vacuumPreGeometry (ℝ × F)).Str M :=\n  ⟨s.1, by\n    letI := s.1.cs; haveI := s.1.man; haveI := s.1.man1\n    haveI : IsManifold 𝓘(ℝ, ℝ × F) 3 M := .of_le (n := ∞) (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n    exact IsFlatMetric.isRicciFlat (s.1.isCk.of_le (show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)) s.2⟩\n\nvariable {F}\n\n/-- Minkowski space, as a vacuum development of its causally convex open subset `W ⊇ {t = 0}`. -/\ndef minkowskiVacuumDev {W : Opens (ℝ × F)} (hW : (minkowskiTime F).causality.CausallyConvexIn (W : Set (ℝ × F)) ⊤)\n    (hSW : {z : ℝ × F | z.1 = 0} ⊆ W) : Dev (vacuumPreGeometry (ℝ × F)) (flatToVacuum F (minkowskiOpenStr F W)) where\n  carrier := ℝ × F\n  str := flatToVacuum F (minkowskiStr F)\n  emb := Subtype.val\n  isCauchyEmbedding := (minkowskiOpenDev hW hSW).isCauchyEmbedding\n  isMor := (minkowskiOpenDev hW hSW).isMor\n\n/-- **An instance**: Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`: not only among the flat\nones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis, cited. -/\ntheorem minkowski_vacuum_isUniversal (huniq : VacuumLocalUniqueness (ℝ × F) F) {a : ℝ} (ha : 0 < a) :\n    ∃ hS : {z : ℝ × F | z.1 = 0} ⊆ halfSpace F a,\n      (minkowskiVacuumDev (halfSpace_causallyConvexIn a) hS).IsUniversal := by\n  obtain ⟨hS, -⟩ := minkowskiHalfSpace_isUniversal (F := F) ha\n  haveI := minkowskiOpen_connectedSpace (halfSpace_causallyConvexIn (F := F) a) hS\n  exact ⟨hS, classDev_isUniversal_of_isGeodesicallyComplete isLocalClass_vacuum passesToOpens_vacuum huniq\n    (by simp [finrank_prod, add_comm]) _ (minkowskiStr_isGeodesicallyComplete F)⟩\n\nend Instance\n\nend Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0032-the-ricci-tensor.md",
+   "when": "graduation",
+   "content": "---\nid: 0032\ntitle: \"The Ricci tensor and the Ricci-flat class\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Metric.riemann and Metric.ricci are on T_x M. To compute them, choose a chart: Metric.dchart_riemann, Metric.ricci_eq_curvatureIn. On a vector space the chart is the identity: find the Christoffel map with eq_christoffel_iff, then curvature_apply and ricciTrace_apply. Models: curvedPlane_ricci, kasner_ricci.\n- Signs: R(u, v)w = [∇_u, ∇_v]w - ∇_[u,v] w, Ric(v, w) = tr (u ↦ R(u, v)w); positive on round spheres and on de Sitter space.\n- Test a curvature formula in dimension 3 or more, on a metric with distinct factors: in dimension 2 Ric is a multiple of g, and an error of index does not show.\n- To move the tensors by an isometric map: IsIsometricOn.ricci_mfderiv_of_finrank_eq (C² is enough). Independence of the chart is the case f = id, so prove one statement for a map between two arbitrary charts.\n- The class of the vacuum equation is fun M _ _ _ g ↦ IsRicciFlat M g, with isLocalClass_isRicciFlat and passesToOpens_isRicciFlat. Local uniqueness stays a hypothesis, VacuumLocalUniqueness.\n- A derivative that must be composed: name it with a type on the model spaces (let D : E →L[ℝ] E' := mfderiv ...). A type ascription is not enough: instances are searched on TangentSpace.\n"
+  }
+ ],
+ "vacuum_corollaries": {
+  "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+  "when": "graduation; the same text is in new_files",
+  "scaffold_variant": "To compile it before graduation, replace the three imports by LorentzScaffold.Ricci and LorentzScaffold.VacuumGeometry.",
+  "hypotheses_left": "VacuumLocalUniqueness E K (cited) and finrank K + 1 = finrank E",
+  "decls": [
+   "Lorentz.passesToOpens_isRicciFlat",
+   "Lorentz.VacuumLocalUniqueness",
+   "Lorentz.vacuumPreGeometry",
+   "Lorentz.vacuumGeometry",
+   "Lorentz.vacuum_exists_common_extension",
+   "Lorentz.vacuum_exists_isUniversal",
+   "Lorentz.vacuum_jetClass_exists_common_extension",
+   "Lorentz.vacuum_jetClass_exists_isUniversalIn",
+   "Lorentz.minkowski_vacuum_isUniversal"
+  ],
+  "content": "import Lorentz.Ricci.Class\nimport Lorentz.Ricci.Examples\nimport Lorentz.VacuumGeometry\n\n/-!\n# The maximal development of a vacuum spacetime, under local uniqueness\n\nTarget T-lor-ricci (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`). No label is marked.\nSource: Sbierski, *On the existence of a maximal Cauchy development* (arXiv:1309.7591),\n`papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex`, Theorems 2.6 (`:403`), 2.7 (`:411`) and 2.8 (`:417`).\n\nThe theorems of `Lorentz/VacuumGeometry` for the class `Ric = 0`. Two of the three hypotheses on the class are proved\n(`isLocalClass_isRicciFlat`, `passesToOpens_isRicciFlat`). **The third, `VacuumLocalUniqueness E K`, is a hypothesis of every\ntheorem below that needs it.** It is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952): cited, not\nproved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`.\n\n* `VacuumLocalUniqueness E K`: local uniqueness for the Ricci-flat metrics, a proposition.\n* `vacuumPreGeometry E`: the smooth time-oriented Ricci-flat spacetimes modelled on `E`; `vacuumGeometry`: their\n  `Causal.CBG.Geometry`.\n* `vacuum_exists_common_extension`, `vacuum_exists_isUniversal`: **Theorems 2.7 and 2.8 over a vacuum spacetime `M₀`.**\n* `vacuum_jetClass_exists_common_extension`, `vacuum_jetClass_exists_isUniversalIn`: **the same for the data given by a first jet\n  on a hypersurface.**\n* `minkowski_vacuum_isUniversal`: an instance. Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| `Ric(g) = 0` | ✓ carried: `IsRicciFlat` |\n| smooth, connected, time oriented | ✓ carried |\n| Theorem 2.6, local uniqueness | ⚠ `VacuumLocalUniqueness E K`, a named hypothesis |\n| Theorem 2.6, existence of a GHD | ⚠ not used: `M₀`, or `N₀`, is given |\n| initial data `(M̄, ḡ, k̄)` | ⚠ replaced by a vacuum spacetime `M₀`, or by the first jet of a development `N₀` |\n| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`; `d = 0` is not excluded |\n\n## SCOPE (disclosed)\n\n* These are not Theorems 2.7 and 2.8 as printed; what separates them is in the SCOPE of `VacuumGeometry/Maximal` and\n  `VacuumGeometry/JetData`. « Cauchy surface » is ETT's (OQ-184).\n* Whether `LocalUniqueness` is the form of record of the cited theorem is OQ-186, open; nothing here decides it.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace Function Module\nopen scoped Manifold ContDiff\n\nnoncomputable section\n\nnamespace Lorentz\n\nopen Causal.CBG\n\nuniverse u v w\n\n/-- **The Ricci-flat metrics pass to open subsets**: the third property of a class, `PassesToOpens`. -/\ntheorem passesToOpens_isRicciFlat {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n    {k n : ℕ∞ω} (hk : 3 ≤ k) : PassesToOpens.{u, v} (E := E) k n (fun M _ _ _ g ↦ IsRicciFlat M g) := by\n  intro M _ _ _ _ g _ h W\n  haveI : IsManifold 𝓘(ℝ, E) 3 M := .of_le hk\n  exact h.restrict W\n\n/-- **Local uniqueness for the vacuum equation `Ric = 0`**, for spacetimes modelled on `E` and hypersurfaces modelled on `K`. This is a\nproposition, not a theorem of this library. It is a consequence of Sbierski's Theorem 2.6, second half, the theorem of\nChoquet-Bruhat (1952), **cited, not proved**; the argument is in `Lorentz/VacuumRestart/LocalUniqueness`. -/\ndef VacuumLocalUniqueness (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (K : Type w) [NormedAddCommGroup K] [NormedSpace ℝ K] : Prop :=\n  LocalUniqueness.{u, u, w} E K (fun M _ _ _ g ↦ IsRicciFlat M g)\n\n/-- **The smooth time-oriented vacuum spacetimes** modelled on `E`: `Ric = 0`, no cosmological constant. -/\nabbrev vacuumPreGeometry (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E] : PreGeometry.{u} :=\n  classPreGeometry (E := E) fun M _ _ _ g ↦ IsRicciFlat M g\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K] [FiniteDimensional ℝ K]\n\nprivate theorem isLocalClass_vacuum : IsLocalClass.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=\n  isLocalClass_isRicciFlat (show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n    (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n\nprivate theorem passesToOpens_vacuum : PassesToOpens.{u, u} (E := E) ∞ ∞ (fun M _ _ _ g ↦ IsRicciFlat M g) :=\n  passesToOpens_isRicciFlat (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n\n/-- **The `Causal.CBG.Geometry` of the vacuum spacetimes**, under local uniqueness, which is cited. -/\ndef vacuumGeometry (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E) : Geometry.{u} :=\n  classGeometry isLocalClass_vacuum passesToOpens_vacuum huniq hK\n\nsection Spacetime\n\nvariable {M₀ : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀] {s₀ : (vacuumPreGeometry E).Str M₀}\n\n/-- **Theorem 2.7 over a vacuum spacetime**: two globally hyperbolic vacuum developments of `M₀` have a common extension. The local\nuniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (N₁ N₂ : Dev (vacuumPreGeometry E) s₀) :\n    ∃ (Q : Dev (vacuumPreGeometry E) s₀) (f₁ : N₁.carrier → Q.carrier) (f₂ : N₂.carrier → Q.carrier),\n      N₁.IsMorphism Q f₁ ∧ N₂.IsMorphism Q f₂ ∧ IsOpenEmbedding f₁ ∧ IsOpenEmbedding f₂ :=\n  classDev_exists_common_extension isLocalClass_vacuum passesToOpens_vacuum huniq hK N₁ N₂\n\n/-- **Theorem 2.8 over a vacuum spacetime**: a connected Hausdorff globally hyperbolic vacuum spacetime `M₀` with a Cauchy surface has\na maximal globally hyperbolic vacuum development, an extension of every other, unique up to a unique isometry commuting with\nthe maps from `M₀`. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_exists_isUniversal (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (hG : ((vacuumPreGeometry E).causality s₀).GloballyHyperbolic) {S : Set M₀}\n    (hS : ((vacuumPreGeometry E).causality s₀).IsCauchySurface S) :\n    ∃ Q : Dev (vacuumPreGeometry E) s₀, Q.IsUniversal ∧\n      ∀ Q' : Dev (vacuumPreGeometry E) s₀, Q'.IsUniversal →\n        ∃! f : Q.carrier → Q'.carrier, Q.IsMorphism Q' f ∧\n          ∃ g : Q'.carrier → Q.carrier, Q'.IsMorphism Q g ∧ g ∘ f = id ∧ f ∘ g = id :=\n  classDev_exists_isUniversal isLocalClass_vacuum passesToOpens_vacuum huniq hK hG hS\n\nend Spacetime\n\nsection Data\n\nvariable {Sig : Type u} [TopologicalSpace Sig] [ConnectedSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig]\n  {N₀ : DataDev (vacuumPreGeometry E) Sig}\n\n/-- **Theorem 2.7 for a first jet, in vacuum**: two vacuum developments of `Sig` with the first jet of `N₀` have a common extension\nwith this first jet. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_jetClass_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (h₀ : IsSmoothSpacelikeDev K N₀) {N₁ N₂ : DataDev (vacuumPreGeometry E) Sig} (h₁ : N₁ ∈ jetClass N₀)\n    (h₂ : N₂ ∈ jetClass N₀) :\n    ∃ Q ∈ jetClass N₀, ∃ (f₁ : N₁.carrier → Q.carrier) (f₂ : N₂.carrier → Q.carrier),\n      N₁.IsMorphism Q f₁ ∧ N₂.IsMorphism Q f₂ ∧ Injective f₁ ∧ Injective f₂ :=\n  jetClass_exists_common_extension isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀ h₁ h₂\n\n/-- **Theorem 2.8 for a first jet, in vacuum**: among the vacuum developments of `Sig` with the first jet of `N₀` one is an extension of\nevery other, unique up to a unique isometry commuting with the maps from `Sig`. `N₀` is given; the existence of a first\ndevelopment for data `(ḡ, k̄)` is the other half of Theorem 2.6. The local uniqueness `huniq` (Choquet-Bruhat) is a hypothesis, cited. -/\ntheorem vacuum_jetClass_exists_isUniversalIn (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (h₀ : IsSmoothSpacelikeDev K N₀) :\n    ∃ Q : DataDev (vacuumPreGeometry E) Sig, Q.IsUniversalIn (jetClass N₀) ∧\n      ∀ Q' : DataDev (vacuumPreGeometry E) Sig, Q'.IsUniversalIn (jetClass N₀) →\n        ∃! f : Q.carrier → Q'.carrier, Q.IsMorphism Q' f ∧\n          ∃ g : Q'.carrier → Q.carrier, Q'.IsMorphism Q g ∧ g ∘ f = id ∧ f ∘ g = id :=\n  jetClass_exists_isUniversalIn isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀\n\nend Data\n\nsection Instance\n\nvariable (F : Type u) [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]\n\n/-- A flat structure, as a vacuum one. -/\ndef flatToVacuum {M : Type u} [TopologicalSpace M] (s : (flatPreGeometry F).Str M) : (vacuumPreGeometry (ℝ × F)).Str M :=\n  ⟨s.1, by\n    letI := s.1.cs; haveI := s.1.man; haveI := s.1.man1\n    haveI : IsManifold 𝓘(ℝ, ℝ × F) 3 M := .of_le (n := ∞) (show ((3 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n    exact IsFlatMetric.isRicciFlat (s.1.isCk.of_le (show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)) s.2⟩\n\nvariable {F}\n\n/-- Minkowski space, as a vacuum development of its causally convex open subset `W ⊇ {t = 0}`. -/\ndef minkowskiVacuumDev {W : Opens (ℝ × F)} (hW : (minkowskiTime F).causality.CausallyConvexIn (W : Set (ℝ × F)) ⊤)\n    (hSW : {z : ℝ × F | z.1 = 0} ⊆ W) : Dev (vacuumPreGeometry (ℝ × F)) (flatToVacuum F (minkowskiOpenStr F W)) where\n  carrier := ℝ × F\n  str := flatToVacuum F (minkowskiStr F)\n  emb := Subtype.val\n  isCauchyEmbedding := (minkowskiOpenDev hW hSW).isCauchyEmbedding\n  isMor := (minkowskiOpenDev hW hSW).isMor\n\n/-- **An instance**: Minkowski space is the maximal vacuum development of the half-space `{t < a}`, `a > 0`: not only among the flat\nones (`minkowskiHalfSpace_isUniversal`). Local uniqueness in vacuum is a hypothesis, cited. -/\ntheorem minkowski_vacuum_isUniversal (huniq : VacuumLocalUniqueness (ℝ × F) F) {a : ℝ} (ha : 0 < a) :\n    ∃ hS : {z : ℝ × F | z.1 = 0} ⊆ halfSpace F a,\n      (minkowskiVacuumDev (halfSpace_causallyConvexIn a) hS).IsUniversal := by\n  obtain ⟨hS, -⟩ := minkowskiHalfSpace_isUniversal (F := F) ha\n  haveI := minkowskiOpen_connectedSpace (halfSpace_causallyConvexIn (F := F) a) hS\n  exact ⟨hS, classDev_isUniversal_of_isGeodesicallyComplete isLocalClass_vacuum passesToOpens_vacuum huniq\n    (by simp [finrank_prod, add_comm]) _ (minkowskiStr_isGeodesicallyComplete F)⟩\n\nend Instance\n\nend Lorentz\n"
+ },
+ "independent_check": {
+  "what": "The computation of check 1, run by the auditor; not for the library.",
+  "content": "import LorentzScaffold.Ricci\nopen Lorentz Set Topology Filter ContinuousLinearMap\nopen scoped Manifold ContDiff\nset_option maxSynthPendingDepth 3\nnoncomputable section\nabbrev V4 := ℝ × ℝ × ℝ × ℝ\ndef p0 : V4 →L[ℝ] ℝ := fst ℝ ℝ _\ndef p1 : V4 →L[ℝ] ℝ := (fst ℝ ℝ _) ∘L (snd ℝ ℝ _)\ndef p2 : V4 →L[ℝ] ℝ := (fst ℝ ℝ _) ∘L (snd ℝ ℝ _) ∘L (snd ℝ ℝ _)\ndef p3 : V4 →L[ℝ] ℝ := (snd ℝ ℝ _) ∘L (snd ℝ ℝ _) ∘L (snd ℝ ℝ _)\n@[simp] lemma p0a (v : V4) : p0 v = v.1 := rfl\n@[simp] lemma p1a (v : V4) : p1 v = v.2.1 := rfl\n@[simp] lemma p2a (v : V4) : p2 v = v.2.2.1 := rfl\n@[simp] lemma p3a (v : V4) : p3 v = v.2.2.2 := rfl\ndef sqf (φ : V4 →L[ℝ] ℝ) : V4 →L[ℝ] V4 →L[ℝ] ℝ := φ.smulRight φ\ndef T (φ ψ : V4 →L[ℝ] ℝ) (u : V4) : V4 →L[ℝ] V4 →L[ℝ] V4 := φ.smulRight (ψ.smulRight u)\n@[simp] lemma sqa (φ v w) : sqf φ v w = φ v * φ w := rfl\n@[simp] lemma Ta (φ ψ u v w) : T φ ψ u v w = φ v • ψ w • u := rfl\n/-- ε dt² + a² dx² + b² dy² + c² dz² -/\ndef B (ε : ℝ) (a b c : ℝ → ℝ) (y : V4) : V4 →L[ℝ] V4 →L[ℝ] ℝ :=\n  ε • sqf p0 + (a y.1)^2 • sqf p1 + (b y.1)^2 • sqf p2 + (c y.1)^2 • sqf p3\ndef Tx : V4 →L[ℝ] V4 →L[ℝ] V4 := T p0 p1 (0,1,0,0) + T p1 p0 (0,1,0,0)\ndef Ty : V4 →L[ℝ] V4 →L[ℝ] V4 := T p0 p2 (0,0,1,0) + T p2 p0 (0,0,1,0)\ndef Tz : V4 →L[ℝ] V4 →L[ℝ] V4 := T p0 p3 (0,0,0,1) + T p3 p0 (0,0,0,1)\ndef G (ε : ℝ) (a a' b b' c c' : ℝ → ℝ) (y : V4) : V4 →L[ℝ] V4 →L[ℝ] V4 :=\n  (-ε * (a y.1 * a' y.1)) • T p1 p1 (1,0,0,0) + (-ε * (b y.1 * b' y.1)) • T p2 p2 (1,0,0,0)\n  + (-ε * (c y.1 * c' y.1)) • T p3 p3 (1,0,0,0)\n  + (a' y.1 / a y.1) • Tx + (b' y.1 / b y.1) • Ty + (c' y.1 / c y.1) • Tz\n\nlemma lift {f : ℝ → ℝ} {f' : ℝ} {y : V4} (h : HasDerivAt f f' y.1) : HasFDerivAt (fun z : V4 ↦ f z.1) (f' • p0) y := by\n  have := h.hasFDerivAt.comp y (p0.hasFDerivAt (x := y))\n  refine this.congr_fderiv ?_\n  ext <;> simp [mul_comm]\n\nvariable {ε : ℝ} (hε : ε * ε = 1) {a a' b b' c c' : ℝ → ℝ} {y : V4}\n\nlemma Binv (hε : ε * ε = 1) (h1 : a y.1 ≠ 0) (h2 : b y.1 ≠ 0) (h3 : c y.1 ≠ 0) : (B ε a b c y).IsInvertible := by\n  have hinj : Function.Injective ((B ε a b c y : V4 →L[ℝ] V4 →L[ℝ] ℝ) : V4 →ₗ[ℝ] (V4 →L[ℝ] ℝ)) := by\n    refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_\n    have k := fun w ↦ congrArg (fun L : V4 →L[ℝ] ℝ ↦ L w) hv\n    have k0 := k (1,0,0,0); have k1 := k (0,1,0,0); have k2 := k (0,0,1,0); have k3 := k (0,0,0,1)\n    simp [B, h1, h2, h3] at k0 k1 k2 k3\n    have : ε ≠ 0 := by rintro rfl; simp at hε\n    ext <;> simp_all\n  have hd : Module.finrank ℝ V4 = Module.finrank ℝ (V4 →L[ℝ] ℝ) := by\n    rw [← (LinearMap.toContinuousLinearMap (𝕜 := ℝ) (E := V4) (F' := ℝ)).finrank_eq]\n    exact (Subspace.dual_finrank_eq (K := ℝ) (V := V4)).symm\n  exact ⟨(LinearEquiv.ofInjectiveOfFinrankEq _ hinj hd).toContinuousLinearEquiv, by ext <;> rfl⟩\n\nlemma chr (hε : ε * ε = 1) (h1 : a y.1 ≠ 0) (h2 : b y.1 ≠ 0) (h3 : c y.1 ≠ 0)\n    (d1 : HasDerivAt a (a' y.1) y.1) (d2 : HasDerivAt b (b' y.1) y.1) (d3 : HasDerivAt c (c' y.1) y.1) :\n    christoffel (B ε a b c) y = G ε a a' b b' c c' y := by\n  have hB : HasFDerivAt (B ε a b c) _ y :=\n    ((((hasFDerivAt_const (ε • sqf p0) y).add ((lift (d1.pow 2)).smul_const (sqf p1))).add\n      ((lift (d2.pow 2)).smul_const (sqf p2))).add ((lift (d3.pow 2)).smul_const (sqf p3)))\n  refine ContinuousLinearMap.ext fun v ↦ ContinuousLinearMap.ext fun w ↦ Eq.symm ?_\n  refine (eq_christoffel_iff (Binv hε h1 h2 h3) v w _).2 fun u ↦ ?_\n  rw [hB.fderiv]\n  simp [B, G, Tx, Ty, Tz]\n  field_simp\n  linear_combination (-1 : ℝ) * (a y.1 * a' y.1 * v.2.1 * w.2.1 * u.1 + b y.1 * b' y.1 * v.2.2.1 * w.2.2.1 * u.1\n    + c y.1 * c' y.1 * v.2.2.2 * w.2.2.2 * u.1) * hε\n\nlemma tr4 (A : V4 →ₗ[ℝ] V4) : LinearMap.trace ℝ V4 A = (A (1,0,0,0)).1 + (A (0,1,0,0)).2.1 + (A (0,0,1,0)).2.2.1\n    + (A (0,0,0,1)).2.2.2 := by\n  let b : Module.Basis (Fin 1 ⊕ Fin 1 ⊕ Fin 1 ⊕ Fin 1) ℝ V4 :=\n    (Module.Basis.singleton (Fin 1) ℝ).prod ((Module.Basis.singleton (Fin 1) ℝ).prod\n      ((Module.Basis.singleton (Fin 1) ℝ).prod (Module.Basis.singleton (Fin 1) ℝ)))\n  rw [LinearMap.trace_eq_matrix_trace ℝ b, Matrix.trace]\n  simp [b, LinearMap.toMatrix_apply, Module.Basis.prod_apply, add_assoc]\n  rfl\n\n/-- All of Ricci of ε dt² + a² dx² + b² dy² + c² dz². -/\ntheorem ric (hε : ε * ε = 1) {a₂ b₂ c₂ : ℝ} (h1 : ∀ᶠ t in 𝓝 y.1, a t ≠ 0) (h2 : ∀ᶠ t in 𝓝 y.1, b t ≠ 0) (h3 : ∀ᶠ t in 𝓝 y.1, c t ≠ 0)\n    (d1 : ∀ᶠ t in 𝓝 y.1, HasDerivAt a (a' t) t) (d2 : ∀ᶠ t in 𝓝 y.1, HasDerivAt b (b' t) t)\n    (d3 : ∀ᶠ t in 𝓝 y.1, HasDerivAt c (c' t) t)\n    (e1 : HasDerivAt a' a₂ y.1) (e2 : HasDerivAt b' b₂ y.1) (e3 : HasDerivAt c' c₂ y.1) (v w : V4) :\n    ricciTrace (curvature (christoffel (B ε a b c)) y) v w =\n      -(a₂ / a y.1 + b₂ / b y.1 + c₂ / c y.1) * (v.1 * w.1)\n      - ε * a y.1 * (a₂ + a' y.1 * (b' y.1 / b y.1 + c' y.1 / c y.1)) * (v.2.1 * w.2.1)\n      - ε * b y.1 * (b₂ + b' y.1 * (a' y.1 / a y.1 + c' y.1 / c y.1)) * (v.2.2.1 * w.2.2.1)\n      - ε * c y.1 * (c₂ + c' y.1 * (a' y.1 / a y.1 + b' y.1 / b y.1)) * (v.2.2.2 * w.2.2.2) := by\n  have hc : Tendsto (fun z : V4 ↦ z.1) (𝓝 y) (𝓝 y.1) := continuous_fst.continuousAt\n  have hG : christoffel (B ε a b c) =ᶠ[𝓝 y] G ε a a' b b' c c' := by\n    filter_upwards [hc.eventually h1, hc.eventually h2, hc.eventually h3, hc.eventually d1, hc.eventually d2, hc.eventually d3]\n      with z z1 z2 z3 z4 z5 z6 using chr hε z1 z2 z3 z4 z5 z6\n  have n1 := h1.self_of_nhds\n  have n2 := h2.self_of_nhds\n  have n3 := h3.self_of_nhds\n  have f1 := d1.self_of_nhds\n  have f2 := d2.self_of_nhds\n  have f3 := d3.self_of_nhds\n  have hGd : HasFDerivAt (G ε a a' b b' c c') _ y :=\n    (((((((lift ((f1.mul e1).const_mul (-ε))).smul_const (T p1 p1 (1,0,0,0))).add\n      ((lift ((f2.mul e2).const_mul (-ε))).smul_const (T p2 p2 (1,0,0,0)))).add\n      ((lift ((f3.mul e3).const_mul (-ε))).smul_const (T p3 p3 (1,0,0,0)))).add\n      ((lift (e1.div f1 n1)).smul_const Tx)).add ((lift (e2.div f2 n2)).smul_const Ty)).add\n      ((lift (e3.div f3 n3)).smul_const Tz))\n  rw [curvature_congr hG, ricciTrace_apply, tr4]\n  simp only [ricciEndo_apply, curvature_apply, hGd.fderiv]\n  simp [G, Tx, Ty, Tz]\n  field_simp\n  ring\n\n/-- FLRW, Lorentzian: Ric_tt = -3 a''/a, Ric_xx = a a'' + 2 a'^2. -/\ntheorem flrw {a₂ : ℝ} (h1 : ∀ᶠ t in 𝓝 y.1, a t ≠ 0) (d1 : ∀ᶠ t in 𝓝 y.1, HasDerivAt a (a' t) t) (e1 : HasDerivAt a' a₂ y.1) (v w : V4) :\n    ricciTrace (curvature (christoffel (B (-1) a a a)) y) v w = -(3 * a₂ / a y.1) * (v.1 * w.1)\n     + (a y.1 * a₂ + 2 * a' y.1 ^2) * (v.2.1 * w.2.1 + v.2.2.1 * w.2.2.1 + v.2.2.2 * w.2.2.2) := by\n  have := h1.self_of_nhds\n  rw [ric (by norm_num) h1 h1 h1 d1 d1 d1 e1 e1 e1]\n  field_simp; ring\n\n/-- de Sitter: Ric = 3 H² g. -/\ntheorem deSitter (H : ℝ) (v w : V4) : ricciTrace (curvature (christoffel (B (-1) (fun t ↦ Real.exp (H*t)) (fun t ↦ Real.exp (H*t))\n    (fun t ↦ Real.exp (H*t)))) y) v w = 3 * H^2 * B (-1) (fun t ↦ Real.exp (H*t)) (fun t ↦ Real.exp (H*t)) (fun t ↦ Real.exp (H*t)) y v w := by\n  have h : ∀ t : ℝ, HasDerivAt (fun t ↦ Real.exp (H*t)) (H * Real.exp (H*t)) t := fun t ↦ by\n    simpa [mul_comm] using ((hasDerivAt_id t).const_mul H).exp\n  rw [flrw (.of_forall fun t ↦ (Real.exp_pos _).ne') (.of_forall h) ((h y.1).const_mul H)]\n  have := (Real.exp_pos (H * y.1)).ne'\n  simp [B]; field_simp; ring\n\n/-- Kasner (2/3, 2/3, -1/3), in 1/3-powers of `t > 0`: Ricci-flat; its Riemann tensor is not zero. -/\ndef ks (p t : ℝ) : ℝ := t ^ p\ntheorem kasner (hy : 0 < y.1) {p q r : ℝ} (s1 : p + q + r = 1) (s2 : p^2+q^2+r^2 = 1) (v w : V4) :\n    ricciTrace (curvature (christoffel (B (-1) (ks p) (ks q) (ks r))) y) v w = 0 := by\n  have hp : ∀ᶠ t in 𝓝 y.1, 0 < t := lt_mem_nhds hy\n  have hn : ∀ p, ∀ᶠ t in 𝓝 y.1, ks p t ≠ 0 := fun p ↦ hp.mono fun t ht ↦ (Real.rpow_pos_of_pos ht p).ne'\n  have hd : ∀ p t : ℝ, 0 < t → HasDerivAt (ks p) (p * ks p t / t) t := fun p t ht ↦ by\n    have := Real.hasDerivAt_rpow_const (p := p) (Or.inl ht.ne')\n    rw [Real.rpow_sub_one ht.ne'] at this\n    rw [mul_div_assoc]; exact this\n  have he : ∀ p t : ℝ, 0 < t → HasDerivAt (fun t ↦ p * ks p t / t) (p * (p-1) * ks p t / t^2) t := fun p t ht ↦ by\n    have := ((hd p t ht).const_mul p).div (hasDerivAt_id t) ht.ne'\n    refine this.congr_deriv ?_\n    have := ht.ne'\n    simp; field_simp\n  rw [ric (by norm_num) (hn p) (hn q) (hn r) (hp.mono (hd p)) (hp.mono (hd q)) (hp.mono (hd r)) (he p _ hy) (he q _ hy) (he r _ hy)]\n  have n1 := (hn p).self_of_nhds\n  have n2 := (hn q).self_of_nhds\n  have n3 := (hn r).self_of_nhds\n  have n0 := hy.ne'\n  field_simp\n  obtain rfl : r = 1 - p - q := by linarith\n  linear_combination (-(v.1*w.1) ) * s2\n\n/-- A Riemannian sign check: S³ = dt² + cos² dx² + sin² dy² times a line: Ric = 2 g on S³, 0 on the line. -/\ntheorem hopf (hs : Real.sin y.1 ≠ 0) (hc : Real.cos y.1 ≠ 0) (v w : V4) :\n    ricciTrace (curvature (christoffel (B 1 Real.cos Real.sin (fun _ ↦ 1))) y) v w =\n      2 * (v.1 * w.1 + Real.cos y.1^2 * (v.2.1 * w.2.1) + Real.sin y.1^2 * (v.2.2.1 * w.2.2.1)) := by\n  rw [ric (a' := fun t ↦ - Real.sin t) (b' := Real.cos) (c' := fun _ ↦ 0) (by norm_num)\n    (Real.continuous_cos.continuousAt.eventually_ne hc) (Real.continuous_sin.continuousAt.eventually_ne hs) (.of_forall fun _ ↦ one_ne_zero)\n    (.of_forall Real.hasDerivAt_cos) (.of_forall Real.hasDerivAt_sin) (.of_forall fun t ↦ hasDerivAt_const t 1)\n    (Real.hasDerivAt_sin _).neg (Real.hasDerivAt_cos _) (hasDerivAt_const _ 0)]\n  field_simp; ring\n\n/-- The bridge: on a vector space, `Metric.ricci` is `ricciTrace` of the curvature of the coefficients. -/\ntheorem bridge {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (g : Lorentz.Metric E E) (x v w : E) :\n    (g.ricci x : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) v w = ricciTrace (curvature (christoffel (fun y ↦ g.form y)) x) v w := by\n  have h1 : g.coordIn (OpenPartialHomeomorph.refl E) = fun y ↦ g.form y := by\n    funext y\n    have h : Lorentz.Metric.dsymm (OpenPartialHomeomorph.refl E) y = .id ℝ E := mfderiv_id\n    rw [Lorentz.Metric.coordIn, h]\n    rfl\n  change ricciTrace (curvature (christoffel (g.coordIn (chartAt E x))) (chartAt E x x)) v w = _\n  rw [chartAt_self_eq, h1]; rfl\n#print axioms kasner\n#print axioms hopf\n#print axioms deSitter\n#print axioms bridge\n"
+ },
+ "graduation_notes": [
+  "Order: T-loc-vacuum-geometry graduated with both its audits (kb 0031); `edits` and Ricci/Kasner.lean applied here; Ricci.lean and Ricci/*.lean moved to Lorentz/; then `graduation` and the two new files marked graduation.",
+  "The audit of T-lor-second-fundamental-form may replace the same sentence of Lorentz/VacuumRestart/LocalUniqueness.lean (« No Ricci tensor and no second fundamental form … »). Apply the second by hand.",
+  "The entries for binder.toml and curation.toml of sbierski-mghd are proposals within the graduation; rows stay unmarked, partial. After them: tools/ledger_curate.py --paper papers/sbierski-mghd, then tools/binder.py check. These tools were not run here.",
+  "probe.log does not cover Kasner.lean and Vacuum.lean; the audit printed their axioms: propext, Classical.choice, Quot.sound."
+ ]
+}

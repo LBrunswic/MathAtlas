@@ -58,9 +58,9 @@ of `x`. The connectedness of `U₁ ∩ U₂` is not used.
 * `M` causal is `IsCausal` for the piecewise C¹ causal curves; the paper's global hyperbolicity speaks of piecewise
   smooth ones. The two agree for a smooth metric (`globallyHyperbolic_iff_ofClass`,
   `Lorentz.SmoothCausal.SmoothCurves`). The proof only uses that there is no closed timelike curve.
-* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`, which needs a
-  `Causal.CBG.PreGeometry` of smooth metrics (T-loc-vacuum-geometry);
-  `campaign/T-lor-hypersurfaces/Probe.lean` deduces it for the structures of T-loc-vacuum-rigid's probe.
+* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`: a `Causal.CBG.DataDev` carries ETT's
+  Cauchy surface. For those it is `Lorentz.classDataDev_surfaceRigid` (`Lorentz/VacuumGeometry/JetData`), at every
+  development, for the smooth metrics of any class.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -36,3 +36,7 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0028](entries/0028-null-geodesics-and-corners.md) | pattern | Null geodesics: causal curves without ≪, corners, joining two geodesic pieces |
 | [0029](entries/0029-a-causality-on-an-open-set-read-in-the-ambient-space.md) | pattern | A causality on an open set, read in the ambient space |
 | [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |
+| [0031](entries/0031-the-geometry-of-a-class-of-metrics.md) | pattern | The geometry of a class of metrics, and maximal developments |
+| [0032](entries/0032-the-ricci-tensor.md) | pattern | The Ricci tensor and the Ricci-flat class |
+| [0033](entries/0033-the-two-notions-of-cauchy-surface.md) | pattern | The two notions of Cauchy surface, and when they agree |
+| [0034](entries/0034-the-second-fundamental-form.md) | pattern | The second fundamental form, and the data `(ḡ, k̄)` |

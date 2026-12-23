@@ -35,7 +35,9 @@ Here the first notion, which asks less; so a theorem with this hypothesis holds 
 * Only future-directed curves are counted. A past-directed one is a future-directed one run backwards, with the
   same points.
 * « Exactly one point » is about points and not times. On a causal spacetime this is the same.
-* That a Cauchy surface for timelike curves is one of ETT, for a spacelike hypersurface, is not proved (OQ-114).
+* That a Cauchy surface for timelike curves is one of ETT, for a spacelike hypersurface, is
+  `Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff` (`Lorentz.CauchyNotions`), for a C² metric and a globally
+  hyperbolic `W`; for a surface with a null piece it is false (`nullStep_not_isCauchySurface`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

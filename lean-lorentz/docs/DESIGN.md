@@ -134,7 +134,8 @@ arbitrarily small neighbourhoods both convex and globally hyperbolic (a chart ba
 `TimeOrientation.IsMorOn n W f` is the morphism of the smooth geometries of `Causal.CBG`. The time
 separation of a convex set (`Lorentz/TimeSeparation/`): `τ.pastTimeSep V w q`. Lemma 3.8 (`Lorentz/ExtendIsometry/`)
 and Corollary 3.2 (`Lorentz/Hypersurface/`) are stated for `IsTimelikeCauchyOn`, Cauchy surfaces met once by
-the inextendible timelike curves, which ETT's satisfy. Null geodesics
+the inextendible timelike curves, which ETT's satisfy; for a spacelike hypersurface in a globally hyperbolic open set the
+two notions agree (`Lorentz/CauchyNotions.lean`). Null geodesics
 (`Lorentz/NullGeodesic/`): a causal curve of ETT from `x` to `y`, not `x ≪_U y`, is constant or, up to its parameter, a
 null geodesic (`TimeOrientation.eqOn_or_isNullPregeodesicOn_of_not_lt`), and a corner between two causal geodesics
 gives `≪_U` (`lt_of_corner`), by the Gauss lemma and push-up. Conjugate points are not treated.
@@ -147,6 +148,24 @@ the source, and the module that uses it says so in its SCOPE. Local well-posedne
 (`Lorentz/VacuumRestart/`) as `LocalUniqueness E K P`, on a class `P` of metrics: two metrics of the class with the same
 first jet along a spacelike hypersurface, through a diffeomorphism, are isometric near each of its points. It is a theorem for the flat
 metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.
+
+A class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has
+`LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8
+over a globally hyperbolic spacetime. Statements are over `classPreGeometry P`, which asks nothing of `P`; the
+geometry appears in the proofs only.
+
+The vacuum class is `IsRicciFlat` (`Lorentz/Ricci/`): `g` of class C² and `Ric = 0`. `Metric.riemann` and `Metric.ricci` are defined on
+`T_x M` in the preferred chart at `x`, for every metric, with junk values below C², on a manifold that is not C³, and, for `ricci`, in
+infinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. Signs:
+`R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`, so de Sitter space has
+`Ric = c g` with `c > 0`. `IsLocalClass` and `PassesToOpens` are proved for it; its `LocalUniqueness`,
+`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited.
+
+The second fundamental form is `Metric.IsSpacelikeHypersurface.secondFundamentalForm` (`Lorentz/SecondFundamentalForm/`), a bilinear form on
+`T_x S`. **Sign: `k(v, w) = g(∇_v N, dι w)`, `N` the future unit normal**, so `k > 0` where the hypersurface expands to the future; Sbierski
+1309.7591 gives no sign. No connection is defined on `M`: `covHess` is the covariant second derivative of a map, in charts. The data
+`(ḡ, k̄)` of two hypersurfaces are compared by `SameDataAt`, which is `FirstJetAgree` up to a diffeomorphism
+(`sameData_iff_exists_firstJetAgree`).
 
 ## 8. Imports and place
 

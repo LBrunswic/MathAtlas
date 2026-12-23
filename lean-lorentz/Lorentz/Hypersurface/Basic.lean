@@ -34,7 +34,7 @@ is marked. Served: `mghddef:globally_hyperbolic_development_ghd` (`Maximal_GHD2.
 
 ## SCOPE (disclosed)
 
-* The second fundamental form is not here (T-lor-second-fundamental-form).
+* The second fundamental form is in `Lorentz/SecondFundamentalForm/`.
 * `inducedEDist` is the infimum of the lengths of the C¹ curves of `S`, with values in `[0, ∞]`. That it is
   finite on a connected `S`, and that it generates the topology of `S`, is not proved here.
 

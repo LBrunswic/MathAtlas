@@ -1,0 +1,291 @@
+{
+ "target": "T-loc-vacuum-geometry",
+ "part": "data: SlabsIn, FirstJet, JetData",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "mghdthm:LocalTheory",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, disclosed, unmarked. Second half only, for developments with the same first jet, from LocalUniqueness (jetClass_eq_germClass). The first half is not proved."
+  },
+  {
+   "label": "mghdthm:CommonExtension",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, disclosed, unmarked. jetClass_exists_common_extension: N1, N2 in jetClass N0 have a common extension in jetClass N0, by injective morphisms over Sig."
+  },
+  {
+   "label": "mghdthm:MGHD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, disclosed, unmarked. jetClass_exists_isUniversalIn: a member of jetClass N0 that receives every member by exactly one morphism over Sig; two such are isomorphic by exactly one isomorphism over Sig. This covers both readings of OQ-183."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the three files, exit 0; Axioms.lean rerun, output identical to axioms.log. No lake build. The edited files were compiled as copies in /tmp, exit 0, against the existing oleans."
+ },
+ "checks": {
+  "1_jetClass": "N is in jetClass N0 when there is an OpenPartialHomeomorph phi, smooth with smooth inverse, iota0(Sig) in its source, phi o iota0 = iota, such that at the points of iota0(Sig), in every chart of the maximal smooth atlas of N0, the coefficients of phi^*g_N and g_N0 and their first derivatives agree, and dphi sends the orienting field to a future timelike vector. No hidden choice: phi is existential, every chart is asked, the orienting field only fixes the time orientation. Non-empty (self_mem_jetClass). Not trivially satisfied: the slices c = 1 and c = 2 are separated (minkowskiSliceDev_two_notMem). Reflexive, stable by morphisms; independence of the member is proved by the auditor under the theorem's hypotheses (added in edits). Same (gbar, kbar): first jet => gbar is in Lean; first jet => kbar and the converse are by hand, and the files say so. Both are correct: a first jet fixes the Christoffel symbols along S and dphi maps the future normal to the future normal; conversely, in Gaussian coordinates g = -dt^2 + h_t, h_0 = gbar and the t-derivative of h_t at 0 is a constant times kbar. phi near the whole surface is no real restriction, by hand: the 2-jet of phi along S is determined by iota', the isometry and the Christoffel symbols, so local maps glue by a partition of unity, and S, S' are closed and embedded.",
+  "2_theorems": "Hypotheses: IsLocalClass, PassesToOpens, LocalUniqueness, dim K + 1 = dim E, E and K finite-dimensional, Sig connected and smooth, IsSmoothSpacelikeDev K N0. The dimension hypothesis is redundant with IsSmoothSpacelikeDev; harmless. Missing to the printed 2.7 and 2.8: the Ricci-flat class; (gbar, kbar) and the equivalence; one development (first half of 2.6); the paper's timelike Cauchy surfaces.",
+  "3_gluing": "Sound. Two local isometries f_x, f_z are compared at y in D_x and D_z: a causal curve from q in S to y lies in both slabs, hence in the component V of O_x and O_z at iota q; both equal iota' on S near q, so they agree on V. The glued f is a morphism locally, so orientation is kept; f o iota = iota'. The union of the D_x is causally convex, so S is Cauchy in it, it is connected and globally hyperbolic. Injectivity is not assumed: it is DataDev.IsMorphism.injective. SurfaceRigid is for ETT's Cauchy surfaces, at every DataDev; its source is Cor 3.2 for the timelike notion, which is weaker.",
+  "4_instance": "Every hypothesis proved. minkowskiSlice_exists_isUniversalIn is a weak instance: N0 is complete, so the maximal development is N0 itself. The auditor proved a strict one, the half-space {t < a} with {t = 0} (in edits).",
+  "5_finding": "True, for data given by a first jet, which is what the Lean says; for (gbar, kbar) it also uses the equivalence by hand. LocalUniqueness is local in its conclusion only: its hypotheses keep two globally hyperbolic developments and phi near the whole surface. The auditor's probe removes the second restriction. It is a remark on the paper, not an error of the paper.",
+  "7_names": "No clash in Lorentz or in the pinned Causal. Lorentz.mfderiv_slice is a general name for a special computation; acceptable.",
+  "8_scope": "git status shows nothing of this target outside its files and its campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "JetData.lean:47",
+   "what": "SCOPE: « every member of the class generates the same class (jetClass_eq_of_mem) ». The theorem gives jetClass N0 = germClass N, not jetClass N.",
+   "fix": "Two theorems added in edits, proved: isSmoothSpacelikeDev_of_mem_jetClass, jetClass_eq_jetClass_of_mem."
+  },
+  {
+   "severity": "minor",
+   "where": "JetData.lean:285",
+   "what": "The only instance has a maximal development equal to N0.",
+   "fix": "Added in edits, proved: isUniversalIn_jetClass_of_isGeodesicallyComplete, minkowskiSlice_halfSpace_not_surjective."
+  },
+  {
+   "severity": "minor",
+   "where": "JetData.lean:101",
+   "what": "« agree near it »: the conclusion is agreement on some non-empty open set.",
+   "fix": "Edit."
+  },
+  {
+   "severity": "minor",
+   "where": "JetData.lean:43",
+   "what": "The list of what is missing to 2.7 and 2.8 omits the notion of Cauchy surface; the same in REPORT.json, missing_to_the_printed_theorems.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "JetData.lean:34",
+   "what": "The rows of the checklist for (gbar, kbar) and Ric = 0 are replacements without the warning sign; the dimension row and the paper's sentences are missing (docstring contract).",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "JetData.lean:267",
+   "what": "No example shows that the class separates two second fundamental forms.",
+   "fix": "Disclosed in edits; an example belongs to T-lor-second-fundamental-form."
+  },
+  {
+   "severity": "minor",
+   "where": "SlabsIn.lean:10",
+   "what": "The gluing is in VacuumGeometry/FirstJet, not JetData.",
+   "fix": "Edit."
+  },
+  {
+   "severity": "minor",
+   "where": "SlabsIn.lean:14",
+   "what": "The header and the checklist omit the hypotheses Tarentin and CausallyArcConnected; the domain of dependence sentence is by hand.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "FirstJet.lean:25",
+   "what": "The checklist omits Hausdorff, second countable, and ETT's Cauchy surfaces.",
+   "fix": "Edit."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json: vacuum_initial_data.plan 2",
+   "what": "The step said to be unchecked holds; it is now checked in Lean.",
+   "fix": "Edit; the proof is in next_target.lean."
+  }
+ ],
+ "next_target": {
+  "id": "T-loc-vacuum-initial-data",
+  "statement": "-- names of T-lor-ricci and T-lor-second-fundamental-form to be adapted: IsRicciFlat, secondForm\ndef dataClass (gbar kbar : Sig → K →L[ℝ] K →L[ℝ] ℝ) : Set (DataDev (classPreGeometry RicciFlat) Sig) :=\n  {N | letI := N.str.1.cs; haveI := N.str.1.man1\n    ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ N.emb ∧\n    (∀ x v w, N.str.1.g.val (N.emb x) (mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) N.emb x v) (mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) N.emb x w) = gbar x v w) ∧\n    ∀ x v w, N.str.1.τ.secondForm N.emb x v w = kbar x v w}\n\ntheorem sbierski_2_7 (hWP : LocalUniqueness E K RicciFlat) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    (hpos : ∀ x v, v ≠ 0 → 0 < gbar x v v) {N₁ N₂} (h₁ : N₁ ∈ dataClass gbar kbar) (h₂ : N₂ ∈ dataClass gbar kbar) :\n    ∃ Q ∈ dataClass gbar kbar, ∃ f₁ f₂, N₁.IsMorphism Q f₁ ∧ N₂.IsMorphism Q f₂ ∧ Injective f₁ ∧ Injective f₂\n\ntheorem sbierski_2_8 (hWP) (hK) (hpos) (hex : (dataClass gbar kbar).Nonempty) :\n    ∃ Q, Q.IsUniversalIn (dataClass gbar kbar) ∧ ∀ Q', Q'.IsUniversalIn (dataClass gbar kbar) →\n      ∃! f, Q.IsMorphism Q' f ∧ ∃ g, Q'.IsMorphism Q g ∧ g ∘ f = id ∧ f ∘ g = id\n-- Sig : Type u connected, smooth over K; E : Type u, E and K finite-dimensional.\n-- Smoothness of gbar, kbar, the symmetry of kbar and the constraints follow from a member, so they are not hypotheses.\n-- To print 2.8, replace hex by the first half of Theorem 2.6 as a second named hypothesis: smooth (gbar, kbar) with the\n-- constraint equations have a development. That form needs the scalar curvature and the divergence on Sig; hex does not.",
+  "steps": [
+   {
+    "kind": "mathematics",
+    "where": "T-lor-ricci",
+    "what": "RicciFlat is IsLocalClass ∞ ∞ and PassesToOpens ∞ ∞: naturality of Ric under diffeomorphic isometries and its locality. The two wrappers are bookkeeping."
+   },
+   {
+    "kind": "mathematics",
+    "where": "T-lor-second-fundamental-form",
+    "what": "The second fundamental form for the future unit normal, with one sign convention; invariance under a morphism (gives ClosedUnderExtension and ClosedUnderSubDev)."
+   },
+   {
+    "kind": "mathematics",
+    "where": "T-lor-second-fundamental-form",
+    "what": "Same (gbar, kbar) => for each x a phi near iota x with phi o iota = iota' near x and FirstJetAgree on a piece iota(V). The local form is enough; ask that target for it, not for a phi near the whole surface."
+   },
+   {
+    "kind": "mathematics, small, optional",
+    "where": "new lemma",
+    "what": "A spacelike hypersurface that is a Cauchy surface for the timelike curves is one of ETT, in a globally hyperbolic spacetime; then every GHD of the paper is a DataDev, and the open part of OQ-184 for spacelike surfaces is proved, not cited. By hand. Acausal: let p < q in S and z on the causal curve close to q. M = S ∪ I⁺(S) ∪ I⁻(S) (IsTimelikeCauchyOn.mem_or). z in I⁺(S) gives q in I⁺(S), z in I⁻(S) gives p in I⁻(S), by push-up, against achronality; z in S is against the local acausality (exists_isAcausalOn_range). Met: an inextensible causal curve that misses S stays in I⁺(S) or in I⁻(S), so one half of it stays in a compact slab (IsTimelikeCauchyOn.compactSlabs), against global hyperbolicity."
+   },
+   {
+    "kind": "bookkeeping, done by the auditor",
+    "where": "lean below",
+    "what": "isCauchySurfaceOn_slabsIn: S ∩ O is a Cauchy surface of slabsIn S O. SameFirstJetNear.exists_isMorOn_near: LocalUniqueness applied to the pieces, with one phi near each point."
+   },
+   {
+    "kind": "bookkeeping",
+    "where": "FirstJet",
+    "what": "exists_isMorOn_nhds from the near form: split the proof after `choose O f`; the rest uses only the maps f x and iota'."
+   },
+   {
+    "kind": "bookkeeping",
+    "where": "new module",
+    "what": "DataLocalUniqueness (dataClass gbar kbar): the common sub-development as in hasCommonSubDev_of_mem_jetClass, in the class by ClosedUnderSubDev. No jetClass is needed, nor the equality dataClass = jetClass N0."
+   },
+   {
+    "kind": "bookkeeping",
+    "where": "new module",
+    "what": "Conclude with exists_common_extension_data, exists_isUniversalIn, classDataDev_surfaceRigid, existsUnique_iso, as in JetData."
+   }
+  ],
+  "tests": "The plane, the slice t = 0 and a curved spacelike graph parametrised by arc length: same gbar, different kbar, so different classes.",
+  "lean": "import LorentzScaffold.VacuumGeometry\nopen Set Topology TopologicalSpace Function Module\nopen scoped Manifold ContDiff\nnoncomputable section\n\nnamespace Causal.Causality\ntheorem isCauchySurfaceOn_slabsIn {M : Type*} [TopologicalSpace M] [T1Space M] [SecondCountableTopology M]\n    {C : Causality M} {S : Set M} {O : Set M} (hS : C.IsCauchySurface S) (hcaus : C.IsCausal) (hac : C.IsAcausal S)\n    (hcov : ∀ y, y ∈ C.Jplus ⊤ S ∪ C.Jminus ⊤ S) (ho : IsOpen (C.slabsIn S O)) :\n    C.IsCauchySurfaceOn ⟨C.slabsIn S O, ho⟩ (S ∩ O) := by\n  have hV : C.CausallyConvexIn (C.slabsIn S O) ⊤ := by\n    have h := causallyConvexIn_iUnion_slabsIn hcaus hac hcov (fun _ : Unit ↦ O)\n    rwa [iUnion_const] at h\n  have hsub : C.slabsIn S O ⊆ O := slabsIn_subset hcov\n  -- a point of `S` causally related to a point of `slabsIn S O` is in `O`\n  have hrel : ∀ s ∈ S, ∀ y ∈ C.slabsIn S O, C.le ⊤ s y ∨ C.le ⊤ y s → s ∈ C.slabsIn S O := fun s hs y hy h ↦\n    mem_slabsIn hcaus hac hs (h.elim (fun h ↦ hy.1 ⟨⟨s, hs, C.le_refl trivial⟩, y, rfl, h⟩)\n      fun h ↦ hy.2 ⟨⟨s, hs, C.le_refl trivial⟩, y, rfl, h⟩)\n  intro I c hc\n  obtain ⟨I₀, hI₀I, ρ, hne, ho', htf, hρm, hρmono, hρid, hρc, -⟩ :=\n    exists_tailFree_retraction hc.1.nonempty hc.1.ordConnected\n      (fun a ha b hb => CurveOn.continuousOn C.isRelFamily_le (hc.1.curve a ha b hb))\n  have hc₀ : C.Inextensible ⟨C.slabsIn S O, ho⟩ I₀ c := hc.of_retraction hI₀I hne ho' hρm hρmono hρid hρc\n  obtain ⟨J, γ, ψ, hγ, -, hψ, -, hmaps, hoc, heq⟩ :=\n    exists_subArc_of_tailFree (hc₀.1.mono_opens le_top) htf\n  obtain ⟨_, ⟨⟨u, hu, rfl⟩, huS⟩, huniq⟩ := hS J γ hγ\n  have hu' : γ u ∈ C.slabsIn S O := by\n    obtain ⟨t, ht⟩ := hne\n    have h1 : γ (ψ t) ∈ C.slabsIn S O := by rw [heq t ht]; exact hc₀.1.mem ht\n    refine hrel _ huS _ h1 ?_\n    rcases le_total u (ψ t) with h | h\n    · exact .inl (hγ.1.le_of_le hu (hmaps ht) h)\n    · exact .inr (hγ.1.le_of_le (hmaps ht) hu h)\n  have hle : ∀ y ∈ c '' I ∩ (S ∩ O), y = γ u := by\n    rintro _ ⟨⟨t, ht, rfl⟩, htS, -⟩\n    refine huniq _ ⟨⟨ψ (ρ t), hmaps (hρm ht), ?_⟩, htS⟩\n    rw [heq _ (hρm ht), hρc t ht]\n  suffices hmeet : ∃ t ∈ I₀, γ u = c t by\n    obtain ⟨t, ht, he⟩ := hmeet\n    exact ⟨γ u, ⟨⟨t, hI₀I ht, he.symm⟩, huS, hsub hu'⟩, hle⟩\n  by_contra hno\n  push Not at hno\n  refine hc₀.2 ⟨{v | ∃ t ∈ I₀, v ∈ uIcc u (ψ t)}, γ, ⟨?_, ?_, ?_⟩,\n    ⟨ψ, hψ, fun t ht => ⟨t, ht, right_mem_uIcc⟩, hoc, heq⟩, ⟨u, ?_, hno⟩⟩\n  · obtain ⟨t, ht⟩ := hne\n    exact ⟨u, t, ht, left_mem_uIcc⟩\n  · refine ordConnected_of_uIcc_subset_left (x := u) ?_\n    rintro v ⟨t, ht, hv⟩ w hw\n    exact ⟨t, ht, uIcc_subset_uIcc left_mem_uIcc hv hw⟩\n  · have hK : ∀ v, (∃ t ∈ I₀, v ∈ uIcc u (ψ t)) → v ∈ J ∧ γ v ∈ C.slabsIn S O := by\n      rintro v ⟨t, ht, hv⟩\n      have hvJ : v ∈ J := hγ.1.ordConnected.uIcc_subset hu (hmaps ht) hv\n      refine ⟨hvJ, ?_⟩\n      have hctV : γ (ψ t) ∈ C.slabsIn S O := by rw [heq t ht]; exact hc₀.1.mem ht\n      rcases mem_uIcc.1 hv with h | h\n      · exact hV.2 _ hu' _ hctV (mem_diamond.2\n          ⟨hγ.1.le_of_le hu hvJ h.1, hγ.1.le_of_le hvJ (hmaps ht) h.2⟩)\n      · exact hV.2 _ hctV _ hu' (mem_diamond.2\n          ⟨hγ.1.le_of_le (hmaps ht) hvJ h.1, hγ.1.le_of_le hvJ hu h.2⟩)\n    have hKo : OrdConnected {v | ∃ t ∈ I₀, v ∈ uIcc u (ψ t)} := by\n      refine ordConnected_of_uIcc_subset_left (x := u) ?_\n      rintro v ⟨t, ht, hv⟩ w hw\n      exact ⟨t, ht, uIcc_subset_uIcc left_mem_uIcc hv hw⟩\n    intro a ha b hb\n    exact CurveOn.restrict (hγ.1.curve a (hK a ha).1 b (hK b hb).1) le_rfl le_rfl le_top\n      fun v hv => (hK v (hKo.out ha hb hv)).2\n  · obtain ⟨t, ht⟩ := hne\n    exact ⟨t, ht, left_mem_uIcc⟩\nend Causal.Causality\n\n\nset_option maxSynthPendingDepth 3\nnamespace Lorentz\nuniverse u v w u'\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {N : Type v} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]\n  {gM : Metric E M} {gN : Metric E N} {τM : TimeOrientation gM} {τN : TimeOrientation gN}\n\n/-- The same first jet near each point. -/\ndef TimeOrientation.SameFirstJetNear (τM : TimeOrientation gM) (τN : TimeOrientation gN) {Sig : Type u'}\n    [TopologicalSpace Sig] (ι : Sig → M) (ι' : Sig → N) : Prop :=\n  ∀ x : Sig, ∃ (V : Opens Sig) (φ : OpenPartialHomeomorph M N), x ∈ V ∧ ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ φ.source ∧\n    ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) ∞ φ.symm φ.target ∧ (∀ y ∈ V, ι y ∈ φ.source ∧ φ (ι y) = ι' y) ∧\n    FirstJetAgree τM τN φ (ι '' V)\n\nvariable {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K]\n  {P : ∀ (M : Type v) [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M], Metric E M → Prop}\n  [IsManifold 𝓘(ℝ, E) ∞ M] [IsManifold 𝓘(ℝ, E) ∞ N] [T2Space M] [T2Space N]\n  [SecondCountableTopology M] [SecondCountableTopology N]\n  {Sig : Type v} [TopologicalSpace Sig] [ChartedSpace K Sig] [IsManifold 𝓘(ℝ, K) ∞ Sig]\n\n/-- A small development around a piece of the Cauchy surface. -/\ntheorem exists_isDevelopmentOf_piece {ι : Sig → M} (hgM : gM.IsCkMetric ∞) (hι : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ ι)\n    (hιe : IsEmbedding ι) (hιs : gM.IsSpacelikeHypersurface K ι) (hGM : τM.causality.GloballyHyperbolic)\n    (hSM : τM.causality.IsCauchySurface (range ι)) (V : Opens Sig) :\n    ∃ A : Opens M, τM.IsDevelopmentOf K A (ι ∘ (Subtype.val : V → Sig)) := by\n  haveI : IsManifold 𝓘(ℝ, E) 2 M := .of_le (n := ∞) (show ((2 : ℕ∞) : ℕ∞ω) ≤ ∞ by exact_mod_cast le_top)\n  have hA := hgM.a2Facts (τ := τM) (by simp) hGM\n  have hac := hSM.isAcausal_of_t1_secondCountable hA.causallyArcConnected\n  have hcov : ∀ y, y ∈ τM.causality.Jplus ⊤ (range ι) ∪ τM.causality.Jminus ⊤ (range ι) := fun y ↦\n    hSM.mem_Jplus_union_Jminus (W := ⊤) trivial\n  obtain ⟨O, hO, hOV⟩ := hιe.isInducing.isOpen_iff.1 V.isOpen\n  have ho := Causal.Causality.isOpen_slabsIn\n    (TimeOrientation.isClosed_le_of_globallyHyperbolic hGM).1 hA.tarentin\n    (hA.isCompact_Jplus_inter_Jminus _ hSM) (hA.isCompact_Jminus_inter_Jplus _ hSM) hO\n  have hr : range (ι ∘ (Subtype.val : V → Sig)) = range ι ∩ O := by\n    rw [range_comp, Subtype.range_coe, inter_comm, ← image_preimage_eq_inter_range, hOV]\n  have hS := Causal.Causality.isCauchySurfaceOn_slabsIn hSM hGM.1 hac hcov ho\n  have hconv : τM.causality.CausallyConvexIn (τM.causality.slabsIn (range ι) O) ⊤ := by\n    have h := Causal.Causality.causallyConvexIn_iUnion_slabsIn hGM.1 hac hcov (fun _ : Unit ↦ O)\n    rwa [iUnion_const] at h\n  have hc : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ (ι ∘ (Subtype.val : V → Sig)) := hι.comp contMDiff_subtype_val\n  refine ⟨⟨_, ho⟩, hc, hιe.comp .subtypeVal, ⟨hc.of_le (by simp), hιe.injective.comp Subtype.val_injective,\n    hιs.finrank_add_one, fun x v hv ↦ ?_⟩, ?_, .of_causallyConvexIn hA.causallyArcConnected hGM hconv, ?_⟩\n  · have h1 : (mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) (ι ∘ (Subtype.val : V → Sig)) x v : E) = mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) ι x v :=\n      mfderiv_comp_opens_val (hι.mdifferentiable (by simp) (x : Sig)) v\n    have h2 := hιs.val_pos (x : Sig) v hv\n    change 0 < gM.form (ι x) (mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) (ι ∘ (Subtype.val : V → Sig)) x v : E)\n      (mfderiv 𝓘(ℝ, K) 𝓘(ℝ, E) (ι ∘ (Subtype.val : V → Sig)) x v : E)\n    rw [h1]\n    exact h2\n  · rw [hr]\n    exact fun y hy ↦ Causal.Causality.mem_slabsIn hGM.1 hac hy.1 hy.2\n  · rw [hr]\n    exact TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn (by simp) hS\n\ntheorem TimeOrientation.SameFirstJetNear.exists_isMorOn_near {ι : Sig → M} {ι' : Sig → N}\n    (huniq : LocalUniqueness.{u, v, w} E K P) (hgM : gM.IsCkMetric ∞) (hgN : gN.IsCkMetric ∞) (hPM : P M gM)\n    (hPN : P N gN) (hι : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ ι) (hιe : IsEmbedding ι) (hιs : gM.IsSpacelikeHypersurface K ι)\n    (hι' : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ ι') (hι's : gN.IsSpacelikeHypersurface K ι')\n    (hι'e : IsEmbedding ι') (hGM : τM.causality.GloballyHyperbolic) (hGN : τN.causality.GloballyHyperbolic)\n    (hSM : τM.causality.IsCauchySurface (range ι)) (hSN : τN.causality.IsCauchySurface (range ι'))\n    (h : τM.SameFirstJetNear τN ι ι') (x : Sig) :\n    ∃ (O : Opens M) (f : M → N), ι x ∈ O ∧ τM.IsMorOn τN ∞ O f ∧ ∀ y : Sig, ι y ∈ O → f (ι y) = ι' y := by\n  haveI : LocallyConnectedSpace Sig := ChartedSpace.locallyConnectedSpace K Sig\n  obtain ⟨V₀, φ, hx, h1, h2, h3, h4⟩ := h x\n  let V : Opens Sig := ⟨connectedComponentIn (V₀ : Set Sig) x, V₀.isOpen.connectedComponentIn⟩\n  have hV : (V : Set Sig) ⊆ V₀ := connectedComponentIn_subset _ _\n  have hxV : x ∈ V := mem_connectedComponentIn hx\n  haveI : ConnectedSpace V := isConnected_iff_connectedSpace.1 ⟨⟨x, hxV⟩, isPreconnected_connectedComponentIn⟩\n  obtain ⟨A, hA⟩ := exists_isDevelopmentOf_piece hgM hι hιe hιs hGM hSM V\n  obtain ⟨B, hB⟩ := exists_isDevelopmentOf_piece hgN hι' hι'e hι's hGN hSN V\n  have he : φ ∘ (ι ∘ (Subtype.val : V → Sig)) = ι' ∘ Subtype.val := funext fun y ↦ (h3 y (hV y.2)).2\n  obtain ⟨O, f, hO, hf, hfe⟩ := huniq hgM hgN hPM hPN τM τN A B (ι ∘ (Subtype.val : V → Sig)) φ h1 h2\n    (by rintro _ ⟨y, rfl⟩; exact (h3 y (hV y.2)).1)\n    (h4.mono (by rintro _ ⟨y, rfl⟩; exact ⟨y, hV y.2, rfl⟩)) hA (he ▸ hB) ⟨x, hxV⟩\n  obtain ⟨O', hO', hOV⟩ := hιe.isInducing.isOpen_iff.1 V.isOpen\n  refine ⟨O ⊓ ⟨O', hO'⟩, f, ⟨hO, ?_⟩, hf.mono inf_le_left, fun y hy ↦ ?_⟩\n  · have : x ∈ ι ⁻¹' O' := by rw [hOV]; exact hxV\n    exact this\n  · have hyV : y ∈ (V : Set Sig) := by rw [← hOV]; exact hy.2\n    exact (hfe ⟨y, hyV⟩ hy.1).trans (h3 y (hV hyV)).2\nend Lorentz\n#print axioms Lorentz.TimeOrientation.SameFirstJetNear.exists_isMorOn_near\n"
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/SlabsIn.lean",
+   "old": "Cauchy surface `S`. It is the tool that turns morphisms near each point of `S` into one morphism near `S`\n(`VacuumGeometry/JetData`).",
+   "new": "Cauchy surface `S`. It is the tool that turns morphisms near each point of `S` into one morphism near `S`\n(`VacuumGeometry/FirstJet`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/SlabsIn.lean",
+   "old": "* `isOpen_slabsIn`: it is open, for `O` open, when `≤` is closed and the slabs are compact.",
+   "new": "* `isOpen_slabsIn`: it is open, for `O` open, when `≤` is closed, the slabs are compact and `M` is tarentin."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/SlabsIn.lean",
+   "old": "| `M` globally hyperbolic | causal, and `≤` closed |",
+   "new": "| `M` globally hyperbolic | causal, `≤` closed, tarentin, causally arc-connected: each a hypothesis of the lemmas that use it |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/SlabsIn.lean",
+   "old": "* No metric. The set is contained in the domain of dependence of `S ∩ O`; the two are not compared.",
+   "new": "* No metric. By hand: the set is contained in the domain of dependence of `S ∩ O`. The two are not compared in Lean."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/FirstJet.lean",
+   "old": "| `M̄` connected | carried, asked by `LocalUniqueness` |",
+   "new": "| `M̄` connected | carried, asked by `LocalUniqueness` |\n| Hausdorff, second countable | carried: both spaces Hausdorff, `M` second countable |\n| `ι(M̄)` a Cauchy surface | ⚠ ETT's, for the causal curves (OQ-184) |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/FirstJet.lean",
+   "old": "* `φ` is one map, defined near all of `ι(Sig)`, as `LocalUniqueness` asks.",
+   "new": "* `φ` is one map, defined near all of `ι(Sig)`, as `LocalUniqueness` asks. By hand this is no restriction compared with one\n  `φ` near each point: the 2-jet of `φ` along `ι(Sig)` is determined by `ι'` and the two metrics, so the local maps can be glued\n  by a partition of unity, and the result is injective near `ι(Sig)`, `ι(Sig)` and `ι'(Sig)` being closed and embedded."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "## Hypothesis checklist\n",
+   "new": "> Given two GHDs $M$ and $M'$ of the same initial data, there exists a GHD $\\tilde{M}$ that is an extension of $M$ and\n> $M'$. (Thm 2.7)\n\n> Given initial data there exists a GHD $\\tilde{M}$ that is an extension of any other GHD of the same initial data. The GHD\n> $\\tilde{M}$ is unique up to isometry and is called the maximal globally hyperbolic development (MGHD) of the given initial\n> data. (Thm 2.8)\n\n## Hypothesis checklist\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "  class separates the slices `c = 1` and `c = 2`, whose first fundamental forms differ.\n",
+   "new": "  class separates the slices `c = 1` and `c = 2`, whose first fundamental forms differ.\n* `isUniversalIn_jetClass_of_isGeodesicallyComplete`: a geodesically complete development is the maximal one of its first jet.\n  `minkowskiSlice_halfSpace_not_surjective`: the half-space `{t < a}`, `a > 0`, with the slice `{t = 0}`: its maximal\n  development is Minkowski space, strictly larger.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "| `ι^* g = ḡ`, `ι^* k = k̄` | `SameFirstJet`:",
+   "new": "| `ι^* g = ḡ`, `ι^* k = k̄` | ⚠ replaced by `SameFirstJet`:"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "| `Ric(g) = 0` | the class `P` |",
+   "new": "| `Ric(g) = 0` | ⚠ replaced by the class `P`, with `IsLocalClass`, `PassesToOpens`, `LocalUniqueness` |\n| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`, carried (`IsSmoothSpacelikeDev` contains it); `d = 0` is not excluded |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "  development of `(ḡ, k̄)`, Theorem 2.6, cited.\n",
+   "new": "  development of `(ḡ, k̄)`, Theorem 2.6, cited; and the Cauchy surfaces of the paper, those of the timelike curves. For a\n  spacelike hypersurface the two notions agree, by hand (O'Neill, Ch. 14); in Lean only « ETT's implies the other » (OQ-184).\n* In Lean the class is shown to separate two first fundamental forms. That it separates two second fundamental forms is not\n  tested by an example; it is in the definition, `FirstJetAgree.fderiv_eq`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "* `N₀`, `ι₀` is a reference development; every member of the class generates the same class (`jetClass_eq_of_mem`).",
+   "new": "* `N₀`, `ι₀` is a reference development; every member of the class generates the same class (`jetClass_eq_jetClass_of_mem`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "variable [FiniteDimensional ℝ E]\n\n/-- The class `jetClass N₀` passes",
+   "new": "/-- **Every development with the first jet of `N₀` is smooth and spacelike**, `N₀` being so. -/\ntheorem isSmoothSpacelikeDev_of_mem_jetClass {K : Type w} [NormedAddCommGroup K] [NormedSpace ℝ K] [ChartedSpace K Sig]\n    {N₀ N : DataDev (classPreGeometry P) Sig} (h₀ : IsSmoothSpacelikeDev K N₀) (hN : N ∈ jetClass N₀) :\n    IsSmoothSpacelikeDev K N := by\n  letI := N₀.str.1.cs; haveI := N₀.str.1.man1; haveI := N₀.str.1.man\n  letI := N.str.1.cs; haveI := N.str.1.man1; haveI := N.str.1.man\n  have h₀' : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ N₀.emb ∧ N₀.str.1.g.IsSpacelikeHypersurface K N₀.emb := h₀\n  have hv := fun x ↦ TimeOrientation.SameFirstJet.val_mfderiv_eq (K := K) (x := x) hN\n    (h₀'.1.mdifferentiable (by simp) x)\n  have h1 : ContMDiff 𝓘(ℝ, K) 𝓘(ℝ, E) ∞ N.emb := by\n    obtain ⟨φ, h1, -, h3, h4, -⟩ := hN\n    rw [← h4]\n    exact h1.comp_contMDiff h₀'.1 fun x ↦ h3 (mem_range_self x)\n  refine ⟨h1, h1.of_le (by simp), N.isEmbedding.injective, h₀'.2.finrank_add_one, fun x v hv0 ↦ ?_⟩\n  rw [hv x v v]\n  exact h₀'.2.val_pos x v hv0\n\nvariable [FiniteDimensional ℝ E]\n\n/-- The class `jetClass N₀` passes"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "/-- **Global uniqueness for a first jet** (Sbierski, Theorem 2.7,",
+   "new": "/-- **The class does not depend on the member chosen**: a member `N` of `jetClass N₀` has the same class. -/\ntheorem jetClass_eq_jetClass_of_mem {N : DataDev (classPreGeometry P) Sig} (hN : N ∈ jetClass N₀) :\n    jetClass N₀ = jetClass N :=\n  (jetClass_eq_of_mem hloc hopen huniq hK h₀ hN).trans\n    (jetClass_eq_germClass hloc hopen huniq hK (isSmoothSpacelikeDev_of_mem_jetClass h₀ hN)).symm\n\n/-- **Global uniqueness for a first jet** (Sbierski, Theorem 2.7,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "  exact ⟨Q, hQ, fun Q' hQ' ↦ DataDev.IsUniversalIn.existsUnique_iso (𝔊 := classGeometry hloc hopen huniq hK) hQ hQ'⟩\n",
+   "new": "  exact ⟨Q, hQ, fun Q' hQ' ↦ DataDev.IsUniversalIn.existsUnique_iso (𝔊 := classGeometry hloc hopen huniq hK) hQ hQ'⟩\n\n/-- **A geodesically complete development is the maximal one of its first jet.** -/\ntheorem isUniversalIn_jetClass_of_isGeodesicallyComplete (hc : N₀.str.1.IsGeodesicallyComplete) :\n    N₀.IsUniversalIn (jetClass N₀) :=\n  let 𝔊 := classGeometry hloc hopen huniq hK\n  isUniversalIn_ofDev (𝔊 := 𝔊)\n    (dataLocalUniqueness_jetClass hloc hopen huniq hK h₀) (closedUnderExtension_jetClass hloc hopen huniq hK N₀)\n    (self_mem_jetClass N₀) (classDataDev_surfaceRigid N₀)\n    (classDev_isUniversal_of_isGeodesicallyComplete hloc hopen huniq hK\n      (DataDev.toDev (𝔊 := 𝔊) (DataDev.IsMorphism.id (𝔊 := 𝔊) N₀)) hc)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "/-- **`SurfaceRigid` holds at every development**: two morphisms near `ι(Sig)` with the same values on `ι(Sig)` agree near it,\nSbierski's Cor 3.2.",
+   "new": "/-- **`SurfaceRigid` holds at every development**: two morphisms near `ι(Sig)` with the same values on `ι(Sig)` agree on a\nnon-empty open set, from Sbierski's Cor 3.2."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+   "old": "  (flat_jetClass_exists_isUniversalIn (minkowskiSliceDev_isSmoothSpacelikeDev hc)).imp fun _ h ↦ h.1\n",
+   "new": "  (flat_jetClass_exists_isUniversalIn (minkowskiSliceDev_isSmoothSpacelikeDev hc)).imp fun _ h ↦ h.1\n\n/-- **A development that is not its own maximal one**: the half-space `{t < a}`, `a > 0`, with the slice `{t = 0}`. Minkowski\nspace is the maximal flat development of its first jet, and the half-space embeds in it, not onto. -/\ntheorem minkowskiSlice_halfSpace_not_surjective {a : ℝ} (ha : 0 < a) :\n    ∃ N₁ : DataDev (flatPreGeometry F) F, N₁.carrier = halfSpace F a ∧ IsSmoothSpacelikeDev F N₁ ∧\n      (minkowskiSliceDev F one_ne_zero).IsUniversalIn (jetClass N₁) ∧\n      ∃ f, N₁.IsMorphism (minkowskiSliceDev F one_ne_zero) f ∧ ¬ Surjective f := by\n  have hK : finrank ℝ F + 1 = finrank ℝ (ℝ × F) := by simp [finrank_prod, add_comm]\n  let 𝔊 := classGeometry (isLocalClass_flat F) (passesToOpens_flat F) (localUniqueness_flat (K := F)) hK\n  let M := minkowskiSliceDev F one_ne_zero\n  have hM : IsSmoothSpacelikeDev F M := minkowskiSliceDev_isSmoothSpacelikeDev one_ne_zero\n  have hr : range M.emb = {z : ℝ × F | z.1 = 0} := by\n    ext ⟨t, x⟩\n    exact ⟨fun ⟨y, hy⟩ ↦ (congrArg Prod.fst hy).symm, fun ht ↦ ⟨x, Prod.ext (Eq.symm ht) (one_smul ℝ x)⟩⟩\n  have hS : {z : ℝ × F | z.1 = 0} ⊆ halfSpace F a := fun z hz ↦ by\n    change z.1 < a; rw [show z.1 = 0 from hz]; exact ha\n  have hc := halfSpace_causallyConvexIn (F := F) a\n  haveI := minkowskiOpen_connectedSpace hc hS\n  let N₁ := DataDev.restrict (𝔊 := 𝔊) M (halfSpace F a) (hr ▸ hS) (isConnected_iff_connectedSpace.2 this) (by\n    rw [hr]; exact minkowski_isCauchySurfaceOn_of_causallyConvexIn hc hS)\n  have h1 : N₁.IsMorphism M Subtype.val := DataDev.restrict_isMorphism (𝔊 := 𝔊) M _ _ _ _\n  have h2 : N₁ ∈ jetClass M := closedUnderSubDev_jetClass (isLocalClass_flat F) (passesToOpens_flat F)\n    (localUniqueness_flat (K := F)) hK M M (self_mem_jetClass M) N₁ _ h1\n  refine ⟨N₁, rfl, isSmoothSpacelikeDev_of_mem_jetClass hM h2, ?_, Subtype.val, h1, fun h ↦ ?_⟩\n  · rw [← jetClass_eq_jetClass_of_mem (isLocalClass_flat F) (passesToOpens_flat F) (localUniqueness_flat (K := F)) hK hM h2]\n    exact isUniversalIn_jetClass_of_isGeodesicallyComplete (isLocalClass_flat F) (passesToOpens_flat F)\n      (localUniqueness_flat (K := F)) hK hM (minkowskiStr_isGeodesicallyComplete F)\n  · obtain ⟨x, hx⟩ := h ((a, 0) : ℝ × F)\n    have h3 : x.1.1 < a := x.2\n    have h4 : x.1.1 = a := congrArg Prod.fst hx\n    linarith\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/Axioms.lean",
+   "old": "#print axioms minkowskiSlice_exists_isUniversalIn",
+   "new": "#print axioms minkowskiSlice_exists_isUniversalIn\n#print axioms jetClass_eq_jetClass_of_mem\n#print axioms isUniversalIn_jetClass_of_isGeodesicallyComplete\n#print axioms minkowskiSlice_halfSpace_not_surjective"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "for the 19 declarations of",
+   "new": "for the 22 declarations of"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "One lemma is missing: S inter O is a Cauchy surface of slabsIn(S, O), in the manner of IsCauchySurfaceOn.of_causallyConvexIn. The gluing step exists_isMorOn_nhds does not change. This plan step is by hand, not checked in Lean.",
+   "new": "S inter O is a Cauchy surface of slabsIn(S, O), in the manner of IsCauchySurfaceOn.of_causallyConvexIn. The gluing step exists_isMorOn_nhds does not change. Checked in Lean by the auditor (AUDIT-1-data.json, next_target.lean): the morphism near each point, from a phi near each point."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "Existence of one development of (gbar, kbar) (constraints): Theorem 2.6, first half, cited as a named hypothesis.\"",
+   "new": "Existence of one development of (gbar, kbar) (constraints): Theorem 2.6, first half, cited as a named hypothesis.\",\n   \"The Cauchy surfaces of the paper are those of the timelike curves; a DataDev carries ETT's (OQ-184). For a spacelike hypersurface the two agree, by hand.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-vacuum-geometry/REPORT.json",
+   "old": "minkowskiSliceDev, minkowskiSliceDev_isSmoothSpacelikeDev, minkowskiSliceDev_two_notMem\"",
+   "new": "minkowskiSliceDev, minkowskiSliceDev_isSmoothSpacelikeDev, minkowskiSliceDev_two_notMem\",\n  \"Lorentz.isSmoothSpacelikeDev_of_mem_jetClass, jetClass_eq_jetClass_of_mem, isUniversalIn_jetClass_of_isGeodesicallyComplete, minkowskiSlice_halfSpace_not_surjective (from the audit)\""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/FirstJet.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.SlabsIn",
+   "new": "import Lorentz.VacuumGeometry.SlabsIn"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Flat\n",
+   "new": "import Lorentz.VacuumGeometry.Flat\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.FirstJet\n",
+   "new": "import Lorentz.VacuumGeometry.FirstJet\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Hypersurface/TimelikeCauchy.lean",
+   "old": "* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`, which needs a\n  `Causal.CBG.PreGeometry` of smooth metrics (T-loc-vacuum-geometry);\n  `campaign/T-lor-hypersurfaces/Probe.lean` deduces it for the structures of T-loc-vacuum-rigid's probe.",
+   "new": "* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`: a `Causal.CBG.DataDev` carries ETT's\n  Cauchy surface. For those it is `Lorentz.classDataDev_surfaceRigid` (`Lorentz/VacuumGeometry/JetData`), at every\n  development, for the smooth metrics of any class."
+  }
+ ],
+ "graduation_notes": [
+  "graduation edits apply after the move of the three files to lean-lorentz/Lorentz/VacuumGeometry/ and after `edits`.",
+  "Rerun Axioms.lean after the build and replace axioms.log: three declarations are added.",
+  "The edits of SlabsIn and FirstJet are in docstrings only. JetData gains four theorems.",
+  "Tested on copies outside the repository: the edits of AUDIT-1-spacetime.json and of this file apply in either order without conflict; the nine modules compile with warnings as errors; the 22 declarations of Axioms.lean are on the three standard axioms."
+ ]
+}

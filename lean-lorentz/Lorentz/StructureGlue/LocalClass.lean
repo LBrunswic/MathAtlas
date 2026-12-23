@@ -5,9 +5,9 @@ import Lorentz.StructureGlue.Structure
 
 Target T-lor-structure-glue (`programme/roadmap.toml`). No label is marked.
 
-`IsLocalClass k n P`: the property `P` of metrics modelled on `E` is local and kept by isometries. The vacuum
-equation is meant to be one; OQ-186, whether and how it enters the structures, is open, and nothing here
-decides it.
+`IsLocalClass k n P`: the property `P` of metrics modelled on `E` is local and kept by isometries. The Ricci-flat
+metrics are one (`isLocalClass_isRicciFlat`, `Lorentz/Ricci/Class.lean`); OQ-186, whether and how the vacuum equation
+enters the structures, is open, and nothing here decides it.
 
 * `IsLocalClass.of_cover`, `LorentzStructure.InClass.of_cover`: a metric covered by isometric open embeddings
   of metrics of the class is in the class. It holds for **every** such metric, not only for the one that
@@ -29,9 +29,10 @@ decides it.
 
 * `IsLocalClass` does not ask that `P` pass to an open subset, the proofs do not use it, and it does not follow:
   « every point has a compact open neighbourhood » is such a class, and a ball of a torus is not in it. The field
-  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class.
+  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class: it is `PassesToOpens`
+  (`Lorentz/VacuumGeometry/Opens.lean`).
 * `P` speaks of metrics on types of one universe.
-* That the vacuum equation is a local class is not proved: the package has no Ricci tensor.
+* The class of the Ricci-flat metrics is not in this file: see `Lorentz/Ricci/Class.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

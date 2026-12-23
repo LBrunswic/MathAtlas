@@ -1,0 +1,73 @@
+{
+ "target": "T-lor-cauchy-notions",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on CauchyNotions, the VacuumGeometry modules changed and the umbrella; the edited TimelikeData compiled as a copy"
+ },
+ "checks": {
+  "CauchyNotions": "Every statement read against its docstring: correct. The iff for any set S asks S ⊆ W, W globally hyperbolic, C² at least; it is not vacuous (halfSpace_slice_isCauchySurfaceOn) and local acausality is a real condition (nullStep_not_isLocallyAcausal). Finite regularity: 1 ≤ m, m + 1 ≤ n, n + 1 ≤ k. IsDevelopmentOf: no added hypothesis but g smooth and M second countable. Common development: the three surfaces, the last through the open image. Ambient form: S is the image of κ, σ globally hyperbolic on W; it fits g(u, du) of ERS (l.814). Header, checklist and SCOPE true.",
+  "TimelikeData": "IsPaperDev is Def 2.1 without the data and the equation, for the piecewise smooth timelike curves, in the hypotheses and in the conclusions. The competitors are not assumed second countable. Theorem 2.7 is complete; Theorem 2.8 lacked « unique up to isometry ».",
+  "graduation": "The 11 replacements have each `old` exactly once; the two register rows get evidence only, true, with no bar character. kb 0033 true.",
+  "JetData": "The hand edit of SCOPE (« The Cauchy surfaces are not missing ») and the row of the checklist are true."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/TimelikeData.lean",
+   "what": "The header announces Theorem 2.8, but the uniqueness up to isometry is in no statement of the file, and is not disclosed.",
+   "fix": "edits: paperDev_maximal_unique, proved, with the printed notion of maximal."
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, graduation of TimelikeCurves.lean",
+   "what": "« For other surfaces it is false »: it holds for every locally acausal one.",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, graduation",
+   "what": "The imports of TimelikeData and of the umbrella are not changed.",
+   "fix": "graduation"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/TimelikeData.lean",
+   "old": "* `minkowskiSlice_isPaperDev`: an instance",
+   "new": "* `paperDev_maximal_unique`: the maximal development is unique up to a unique isometry commuting with the maps from `Sig`.\n* `minkowskiSlice_isPaperDev`: an instance"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/TimelikeData.lean",
+   "old": "| Theorem 2.6, first half: a GHD exists | ⚠ one development is given |",
+   "new": "| Theorem 2.6, first half: a GHD exists | ⚠ one development is given |\n| dimension `d + 1`, `d ≥ 1` | `dim K + 1 = dim E`, carried; `d = 0` is not excluded |\n| « unique up to isometry » | ✓ `paperDev_maximal_unique`, among the developments that extend every other, as printed |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/TimelikeData.lean",
+   "old": "omit hloc hopen huniq hK in\n/-- **An instance**",
+   "new": "/-- **« Unique up to isometry »** (Theorem 2.8): let `(Q, t, κ)` and `(Q', t', κ')` be developments of the paper with the first jet of\n`(M₀, s₀, ι₀)`, each an extension of every other. Then there is exactly one isometry `f : Q → Q'` with `f ∘ κ = κ'`, preserving the\ntime orientation. The uniqueness of the extension maps is not asked. -/\ntheorem paperDev_maximal_unique {M₀ Q Q' : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀]\n    [TopologicalSpace Q] [T2Space Q] [ConnectedSpace Q] [TopologicalSpace Q'] [T2Space Q'] [ConnectedSpace Q']\n    {s₀ : (classPreGeometry P).Str M₀} {ι₀ : Sig → M₀} (h₀ : IsPaperDev K s₀ ι₀)\n    {t : (classPreGeometry P).Str Q} {κ : Sig → Q} (h : IsPaperDev K t κ) (hj : SameJet s₀ ι₀ t κ)\n    {t' : (classPreGeometry P).Str Q'} {κ' : Sig → Q'} (h' : IsPaperDev K t' κ') (hj' : SameJet s₀ ι₀ t' κ')\n    (hQ : ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] (s : (classPreGeometry P).Str M) (ι : Sig → M),\n      IsPaperDev K s ι → SameJet s₀ ι₀ s ι → ∃ f : M → Q, (classPreGeometry P).IsMor s t ⊤ f ∧ f ∘ ι = κ)\n    (hQ' : ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] (s : (classPreGeometry P).Str M) (ι : Sig → M),\n      IsPaperDev K s ι → SameJet s₀ ι₀ s ι → ∃ f : M → Q', (classPreGeometry P).IsMor s t' ⊤ f ∧ f ∘ ι = κ') :\n    ∃! f : Q → Q', ((classPreGeometry P).IsMor t t' ⊤ f ∧ f ∘ κ = κ') ∧\n      ∃ g : Q' → Q, ((classPreGeometry P).IsMor t' t ⊤ g ∧ g ∘ κ' = κ) ∧ g ∘ f = id ∧ f ∘ g = id := by\n  have key := fun {D : DataDev (classPreGeometry P) Sig} ↦\n    jetClass_isUniversalIn_iff hloc hopen huniq hK h₀.isSmoothSpacelikeDev (Q := D)\n  have hsp : ∀ N ∈ jetClass h₀.toDataDev, IsPaperDev K N.str N.emb := fun N hN ↦\n    isPaperDev_of_isSmoothSpacelikeDev (isSmoothSpacelikeDev_of_mem_jetClass h₀.isSmoothSpacelikeDev hN)\n  exact DataDev.IsUniversalIn.existsUnique_iso (𝔊 := classGeometry hloc hopen huniq hK)\n    (M₁ := h.toDataDev) (M₂ := h'.toDataDev)\n    (key.2 ⟨hj, fun N hN ↦ hQ N.carrier N.str N.emb (hsp N hN) hN⟩)\n    (key.2 ⟨hj', fun N hN ↦ hQ' N.carrier N.str N.emb (hsp N hN) hN⟩)\n\nomit hloc hopen huniq hK in\n/-- **An instance**"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/TimelikeCurves.lean",
+   "old": "hyperbolic `W`; for other surfaces it is false (`nullStep_not_isCauchySurface`).",
+   "new": "hyperbolic `W`; for a surface with a null piece it is false (`nullStep_not_isCauchySurface`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/TimelikeData.lean",
+   "old": "import LorentzScaffold.CauchyNotions\nimport LorentzScaffold.VacuumGeometry.JetData\n",
+   "new": "import Lorentz.CauchyNotions\nimport Lorentz.VacuumGeometry.JetData\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.TimelikeData\n",
+   "new": "import Lorentz.VacuumGeometry.TimelikeData\n"
+  }
+ ],
+ "notes": "graduation applies after the moves and after the graduation of AUDIT-1.json. If the graduation of T-loc-vacuum-geometry already changes the umbrella's import, drop the third."
+}

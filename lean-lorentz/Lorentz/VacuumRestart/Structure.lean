@@ -24,7 +24,8 @@ Target T-loc-vacuum-restart (`programme/roadmap.toml`; layer 3, model `smooth-va
 
 ## SCOPE (disclosed)
 
-* No `Causal.CBG.Geometry` is built. Its field `restrict` asks that `P` pass to open subsets; the restart does not.
+* No `Causal.CBG.Geometry` is built here; `Lorentz.classGeometry` (`Lorentz/VacuumGeometry/Geometry.lean`) is. Its field `restrict`
+  asks that `P` pass to open subsets (`PassesToOpens`); the restart does not.
 * The space `M`, the space `N` and the model `E` are in one universe in `Causal.CBG.PreGeometry`. Here `E` may be in
   another one.
 

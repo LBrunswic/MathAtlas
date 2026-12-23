@@ -1,0 +1,186 @@
+{
+ "target": "T-lor-ricci",
+ "package": "lean-lorentz",
+ "files": [
+  "scaffold/LorentzScaffold/Ricci.lean",
+  "scaffold/LorentzScaffold/Ricci/Curvature.lean",
+  "scaffold/LorentzScaffold/Ricci/Tensor.lean",
+  "scaffold/LorentzScaffold/Ricci/Class.lean",
+  "scaffold/LorentzScaffold/Ricci/Examples.lean",
+  "scaffold/LorentzScaffold/Ricci/Kasner.lean",
+  "scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+  "campaign/T-lor-ricci/Probe.lean",
+  "campaign/T-lor-ricci/probe.log"
+ ],
+ "builds": true,
+ "build_command": "flock /tmp/lean-lorentz.build.lock lake build LorentzScaffold.Ricci",
+ "sorry_count": 0,
+ "labels": [],
+ "conventions": {
+  "source": "Misner-Thorne-Wheeler / Hawking-Ellis, from memory. O'Neill's Riemann tensor has the opposite sign, his Ricci tensor is the same (from memory).",
+  "signature": "(-,+,...,+)",
+  "riemann": "R(u,v)w = nabla_u nabla_v w - nabla_v nabla_u w - nabla_[u,v] w = D_uG(v,w) - D_vG(u,w) + G(u,G(v,w)) - G(v,G(u,w)); R(d_c,d_d)d_b = R^a_{bcd} d_a. curvature_eq_commutator proves the commutator form.",
+  "ricci": "Ric(v,w) = tr(u -> R(u,v)w), i.e. Ric_{db} = R^a_{bad}; symmetric (ricci_symm)"
+ },
+ "items": [
+  {
+   "item": "The Riemann and Ricci tensors",
+   "status": "closed",
+   "decls": [
+    "Lorentz.curvature",
+    "Lorentz.curvature_eq_commutator",
+    "Lorentz.Metric.curvatureIn",
+    "Lorentz.Metric.riemann",
+    "Lorentz.Metric.ricci"
+   ],
+   "hypotheses": [],
+   "note": "Defined on T_xM in the preferred chart at x, whose derivative at x is the identity. Defined for every Metric; junk values below C2 or on a manifold that is not C3."
+  },
+  {
+   "item": "Independence of the chart",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.dchart_riemann",
+    "Lorentz.Metric.ricci_eq_curvatureIn"
+   ],
+   "hypotheses": [
+    {
+     "target": "g C2, M C3",
+     "here": "carried"
+    },
+    {
+     "target": "E finite-dimensional",
+     "here": "weakened",
+     "note": "g strong; Ricci is 0 by LinearMap.trace in infinite dimension"
+    }
+   ],
+   "note": "Every chart of the C3 maximal atlas, every point of its source."
+  },
+  {
+   "item": "Locality and open subsets",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.ricci_restrict",
+    "Lorentz.isRicciFlat_iff_forall_restrict",
+    "Lorentz.IsRicciFlat.restrict",
+    "Probe.passesToOpens"
+   ],
+   "hypotheses": [
+    {
+     "target": "g C2, M C3",
+     "here": "carried"
+    }
+   ],
+   "note": "The property 'passes to open subsets' is proved unfolded; the statement is PassesToOpens k n of T-loc-vacuum-geometry for 3 <= k and any n."
+  },
+  {
+   "item": "Naturality",
+   "status": "closed",
+   "decls": [
+    "Lorentz.contDiffAt_three_of_christoffel",
+    "Lorentz.curvature_pullback",
+    "Lorentz.Metric.IsIsometricOn.mfderiv_riemann",
+    "Lorentz.Metric.IsIsometricOn.ricci_mfderiv",
+    "Lorentz.Metric.IsIsometricOn.ricci_mfderiv_of_finrank_eq"
+   ],
+   "hypotheses": [
+    {
+     "target": "f of class C3",
+     "here": "weakened",
+     "note": "C2; f is then C3"
+    },
+    {
+     "target": "f global",
+     "here": "weakened",
+     "note": "isometric on an open set W"
+    },
+    {
+     "target": "same model space",
+     "here": "weakened",
+     "note": "df onto on W, automatic in equal finite dimension"
+    }
+   ]
+  },
+  {
+   "item": "The class",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsRicciFlat",
+    "Lorentz.isLocalClass_isRicciFlat",
+    "Lorentz.isRicciFlat_iff_of_diffeomorph",
+    "Lorentz.isRicciFlat_of_isLocallyIsometricTo",
+    "Probe.ricciFlat_glue",
+    "Probe.VacuumLocalUniqueness"
+   ],
+   "hypotheses": [
+    {
+     "target": "E finite-dimensional",
+     "here": "carried"
+    },
+    {
+     "target": "smooth",
+     "here": "weakened",
+     "note": "IsLocalClass k n for 2 <= n and 3 <= k"
+    }
+   ],
+   "note": "IsRicciFlat M g is 'g is C2 and Ric = 0': the C2 conjunct keeps out metrics on which ricci is a junk value. P := fun M _ _ _ g => IsRicciFlat M g has the shape of IsLocalClass and LocalUniqueness (probe)."
+  },
+  {
+   "item": "Examples",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowski_riemann",
+    "Lorentz.isRicciFlat_minkowski",
+    "Lorentz.IsFlatMetric.isRicciFlat",
+    "Lorentz.conformalMinkowski_snd_riemann",
+    "Lorentz.curvedPlane_ricci",
+    "Lorentz.curvedPlane_ricci_eq",
+    "Lorentz.not_isRicciFlat_curvedPlane",
+    "Lorentz.not_isRicciFlat_curvedPlane_restrict",
+    "Lorentz.exists_not_isRicciFlat",
+    "Lorentz.kasner_ricci",
+    "Lorentz.isRicciFlat_kasner",
+    "Lorentz.kasner_riemann_ne_zero",
+    "Lorentz.exists_isRicciFlat_not_flat"
+   ],
+   "hypotheses": [],
+   "note": "curvedPlane is e^{x^2}(-dt^2+dx^2) on R x R, analytic, with Ric = dt^2 - dx^2 = -e^{-x^2} g at every point. e^{2x}(-dt^2+dx^2) has a nonzero Christoffel map and zero curvature: a test of the quadratic terms. Ricci/Kasner.lean was added by AUDIT-1: the Ricci tensor of Kasner's metrics in dimension 4, and one that is Ricci-flat and not flat; its axioms are recorded in AUDIT-1.json, not in probe.log."
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.passesToOpens_isRicciFlat, vacuumPreGeometry, vacuumGeometry, vacuum_exists_common_extension, vacuum_exists_isUniversal, vacuum_jetClass_exists_common_extension, vacuum_jetClass_exists_isUniversalIn, vacuum_paperDev_exists_common_extension, vacuum_paperDev_exists_maximal, minkowski_vacuum_isUniversal (Ricci/Vacuum.lean, from the audits; axioms in the AUDIT files)",
+  "Lorentz.curvature_bianchi",
+  "Lorentz.curvature_skew",
+  "Lorentz.ricciTrace_symm",
+  "Lorentz.trace_eq_zero_of_skew",
+  "Lorentz.Metric.riemann_antisymm",
+  "Lorentz.Metric.riemann_bianchi",
+  "Lorentz.Metric.riemann_skew",
+  "Lorentz.Metric.ricci_symm",
+  "Lorentz.Metric.fderiv_read_in_charts",
+  "Lorentz.Metric.contDiffAt_read_in_charts",
+  "Lorentz.Metric.IsIsometricOn.christoffelIn_eq"
+ ],
+ "axioms": "propext, Classical.choice, Quot.sound for each of the 24 declarations printed in probe.log",
+ "cited_not_proved": [
+  "LocalUniqueness for the Ricci-flat metrics, a consequence, by hand, of Sbierski 1309.7591, Thm 2.6 (Choquet-Bruhat 1952). Lorentz.VacuumLocalUniqueness (Ricci/Vacuum.lean) is the proposition, not a proof; it is a hypothesis of the vacuum_* theorems on common extensions and maximal developments. For d = 0 Thm 2.6 does not apply; there it is by proper time, by hand."
+ ],
+ "not_done": [
+  "Schwarzschild's metric (not asked)",
+  "Continuity of x -> Ric_x",
+  "Zero Riemann tensor implies locally flat",
+  "Cosmological constant"
+ ],
+ "findings": [
+  "The strict docstrings that say 'the package has no Ricci tensor' become out of date on graduation: Lorentz/ConvexNbhd/Examples.lean:25, Lorentz/StructureGlue/LocalClass.lean:34, Lorentz/VacuumRestart/LocalUniqueness.lean:58, and in the scaffold VacuumGeometry.lean:29, VacuumGeometry/Opens.lean:30, Geometry.lean:42, JetData.lean:43."
+ ],
+ "questions": [
+  "OQ-186 is untouched: whether a theorem with LocalUniqueness for this class as a hypothesis is the form of record."
+ ],
+ "kb_proposals": [
+  "The Ricci tensor: Metric.ricci, computed in any chart by Metric.ricci_eq_curvatureIn, moved by isometric maps with IsIsometricOn.ricci_mfderiv_of_finrank_eq; the class IsRicciFlat, with isLocalClass_isRicciFlat and IsRicciFlat.restrict.",
+  "Independence of the chart is naturality for f = id: prove one statement for an isometric map between two arbitrary charts and specialise.",
+  "A linear map between tangent spaces that must be composed: name it with a type on the model spaces (let D : E ->L[R] E' := mfderiv ...); a type ascription is not enough, instances are searched on TangentSpace."
+ ],
+ "notes": "Ricci/*.lean import only strict modules and each other, but for Ricci/Vacuum.lean, which imports VacuumGeometry and graduates after it. Graduation is a move with LorentzScaffold.Ricci renamed to Lorentz.Ricci in the imports."
+}

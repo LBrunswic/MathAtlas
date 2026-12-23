@@ -30,8 +30,8 @@ argument from Thm 2.6 as printed is:
 1. `A ⊆ M` and `B ⊆ N`, with the restricted metrics, are vacuum, globally hyperbolic, and have the Cauchy surface `Sig`;
    they are connected, since `Sig` is and every point is on a timelike curve that meets it, hence second countable
    (Geroch, `Metric.secondCountableTopology`). So is `Sig`, embedded in `A`.
-2. They are developments of the same data: the values of the coefficients along `Sig` give `ḡ`, their first derivatives
-   give the Christoffel symbols along `Sig`, hence `k̄`, and `dφ` maps the future normal to the future normal. `(ḡ, k̄)` satisfies the
+2. They are developments of the same data `(ḡ, k̄)`. This step is in Lean, `FirstJetAgree.sameDataAt`
+   (`Lorentz/SecondFundamentalForm/Natural.lean`), and so is its converse, `exists_firstJetAgree_of_sameData_of_connected`. `(ḡ, k̄)` satisfies the
    constraint equations, by those of Gauss and Codazzi, since the metrics are vacuum.
 3. The common development of Thm 2.6 is an open `O ⊇ ι(Sig)` of `A` with a morphism `f` on it, `f ∘ ι = φ ∘ ι`. The
    conclusion below asks less: one `O` near each point, no Cauchy property, no injectivity.
@@ -55,8 +55,9 @@ In every dimension it is a theorem for the flat ones (`localUniqueness_flat`, `V
 ## SCOPE (disclosed)
 
 * `P` speaks of metrics on types of one universe, so `M` and `N` are in one universe.
-* No Ricci tensor and no second fundamental form is defined in the package. That the vacuum equation gives such a class is
-  the argument above, by hand.
+* The Ricci-flat metrics are a class `P` of the package, `IsRicciFlat` (`Lorentz/Ricci/Class.lean`). That they have local uniqueness
+  is the argument above, by hand but for step 2, from Thm 2.6, cited.
+* The equivalent hypothesis on the data `(ḡ, k̄)`, with no `φ`, is `LocalUniquenessOfData` (`Lorentz/SecondFundamentalForm/Uniqueness.lean`).
 * `IsDevelopmentOf` asks the Cauchy surface for the piecewise smooth timelike curves and `GloballyHyperbolicOn` for the
   piecewise C¹ causal curves; for a smooth metric these are the paper's (`Lorentz.SmoothCausal.SmoothCurves`).
 
@@ -100,7 +101,7 @@ in every chart of the smooth atlas, the coefficients of `φ^* gN` and of `gM` ha
 derivatives, and `dφ` sends the orienting field of `M` to a future-directed vector.
 
 Along a spacelike hypersurface `S` this gives the same induced metric and the same second fundamental form, for the
-future normals, to `S ⊆ M` and `φ(S) ⊆ N`. Neither is named: the package has no second fundamental form. -/
+future normals, to `S ⊆ M` and `φ(S) ⊆ N`: `FirstJetAgree.sameDataAt` (`Lorentz/SecondFundamentalForm/Natural.lean`). -/
 structure FirstJetAgree {gM : Metric E M} {gN : Metric E N} (τM : TimeOrientation gM) (τN : TimeOrientation gN)
     (φ : M → N) (S : Set M) : Prop where
   coordIn_eq : ∀ x ∈ S, ∀ e ∈ IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ M, x ∈ e.source →

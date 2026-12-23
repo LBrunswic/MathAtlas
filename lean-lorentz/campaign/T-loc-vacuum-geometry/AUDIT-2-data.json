@@ -1,0 +1,97 @@
+{
+ "target": "T-loc-vacuum-geometry",
+ "auditor_round": 2,
+ "part": "cross-check of the spacetime half; timelike and causal Cauchy surfaces",
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the eight modules; Axioms.lean identical to axioms.log"
+ },
+ "checks": {
+  "classDev_isMorphism_eq": "True. Two maps N → N' commuting with the maps from M₀ agree on the open image of M₀; rigidity on the connected N. Nonempty M₀ is needed for the open set and holds in every use (M₀ connected).",
+  "classDev_isUniversal_iff": "True and not vacuous (minkowskiHalfSpace_isUniversal). It is the paper's « extension of any other GHD » with the developments of M₀ in place of the GHDs of the data; the embedding of Def 2.2 is classDev_isMorphism_isOpenEmbedding. Two docstrings said « the printed definition » without that restriction.",
+  "minkowskiStr": "The replacement by minkowskiStructure F ∞ ∞ is definitionally the old structure (rfl checked).",
+  "docstrings": "Line numbers 340, 343, 345, 392, 501, 765 and the quotations checked against the source. Geometry, Complete and the umbrella: true. Flat: one false word."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean:21, :121",
+   "what": "« The printed definition of the MGHD »: only among the developments of M₀.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Flat.lean: SCOPE",
+   "what": "« There the Cauchy surface is not a hypothesis either »: flat_exists_isUniversal asks for one, and so does flat_cbg.",
+   "fix": "edits"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "* `classDev_isUniversal_iff`: `Q` is universal as soon as every development of `M₀` has a map to it, the printed definition of\n  the MGHD. So the uniqueness above is among all the developments that extend every other, as printed.",
+   "new": "* `classDev_isUniversal_iff`: `Q` is universal as soon as every development of `M₀` has a map to it: the printed definition of\n  the MGHD, with the developments of `M₀` in place of the GHDs of the data. So the uniqueness above is among all the developments\n  of `M₀` that extend every other."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Maximal.lean",
+   "old": "/-- **Universal is « an extension of any other »**, the printed definition of the maximal development: the uniqueness of the maps\nis automatic. -/",
+   "new": "/-- **Universal is « an extension of any other »**, the printed definition of the maximal development, here among the\ndevelopments of `M₀`: the uniqueness of the maps is automatic. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/Flat.lean",
+   "old": "There the Cauchy surface is not a hypothesis either\n  (`flat_cbg_gh`).",
+   "new": "There a form without the Cauchy surface as a hypothesis is proved too\n  (`flat_cbg_gh`); here it is asked."
+  }
+ ],
+ "cauchy_sketch": {
+  "status": "PROVED in Lean by the auditor, not only sketched: compiles with warnings as errors, no sorry, standard axioms. Nothing is missing.",
+  "statement": "Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff: M smooth, Hausdorff, second countable, g smooth, W open and globally hyperbolic, ι an embedded spacelike hypersurface with ι(Sig) ⊆ W: τ.IsTimelikeCauchyOn ∞ W (range ι) ↔ τ.causality.IsCauchySurfaceOn W (range ι). W = ⊤ gives M.",
+  "regularity": "C¹ embedded hypersurface; C^n metric on a C^(n+1) manifold, timelike curves piecewise C^m, m + 1 ≤ n, m ≥ 1: so a C² metric on a C³ manifold with m = 1. The surface need not be closed or connected as a hypothesis. C² is needed by the lemmas used, not shown to be necessary.",
+  "steps": [
+   {
+    "step": "0. Counterexample search",
+    "argument": "None with S spacelike. What fails without it: nullStep (Lorentz.nullStep_isTimelikeCauchyOn, nullStep_not_isCauchySurface), where the points of the null segment are causally related; a smoothed graph t = f(x) with f' = 1 on an interval fails in the same way, so smoothness alone does not help. An isolated null tangent is harmless (|f'| = 1 at one point only: the graph is still acausal). So the exact condition is local acausality: necessary, since an ETT Cauchy surface is acausal, and sufficient, by steps 2 to 4."
+   },
+   {
+    "step": "1. Local acausality: the only use of « spacelike »",
+    "argument": "Each q in S has an open U with S ∩ U acausal in U. Metric.IsSpacelikeHypersurface.exists_isAcausalOn_range (Lorentz/Hypersurface/LocallyAcausal). It asks a C¹ embedded hypersurface, dim + 1, positive definite, and a continuous metric."
+   },
+   {
+    "step": "2. S is acausal",
+    "argument": "p ≤ q in S, p ≠ q. A causal curve c from p to q (causality_causallyArcConnected); first time s₁ at q; s < s₁ close: z = c s ≠ q and z ≤_U q (field rel of CurveOn). Trichotomy: IsTimelikeCauchyOn.mem_or. z ∈ S: step 1. z ∈ I⁺(S): σ ≪ z ≤ q, so σ ≪ q (push-up, Metric.IsCkMetric.causality_pushUp), against IsTimelikeCauchyOn.not_mem_Iminus at σ. z ∈ I⁻(S): p ≤ z, against not_mem_Iminus at z."
+   },
+   {
+    "step": "3. No inextensible causal curve stays in I⁺(S)",
+    "argument": "Its past half from t₀ is in J⁻(c t₀) ∩ J⁺(S), compact by IsTimelikeCauchyOn.compactSlabs; but the curve leaves every compact set before t₀: Causal.Causality.Inextensible.exists_notMem_of_isCompact (Lorentz/ConvexCausality/Abstract), with strong causality from GloballyHyperbolic.stronglyCausal. For I⁻(S): IsTimelikeCauchyOn.reverse and Inextensible.dual_reverse."
+   },
+   {
+    "step": "4. S is met, once",
+    "argument": "If c misses S, c(I) is connected in the disjoint open sets I⁺(S), I⁻(S), so in one of them, against step 3. Once: step 2."
+   },
+   {
+    "step": "5. On an open W",
+    "argument": "IsTimelikeCauchyOn.restrict, globallyHyperbolic_toSubtype, restrict_causality; local acausality passes to W; back by IsEMorphismOn.isCauchySurfaceOn_image_iff for the inclusion."
+   },
+   {
+    "step": "6. The converse",
+    "argument": "Known: TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn."
+   }
+  ],
+  "consequence": "For spacelike surfaces the comparison of OQ-184 is a theorem, no longer cited. The GHDs of the paper (Def 2.1, ḡ Riemannian) have ETT Cauchy surfaces, so DataDev loses none of them. The ruling stays the author's.",
+  "new_file": {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CauchyNotions.lean",
+   "content": "import Lorentz.SmoothCausal\nimport Lorentz.Hypersurface\nimport Lorentz.ConvexCausality.Abstract\nimport Lorentz.TimelikeLines.Append\n\n/-!\n# A spacelike Cauchy surface of the timelike curves is one of ETT\n\nWritten by the auditor of T-loc-vacuum-geometry (`programme/roadmap.toml`; layer 3, model `smooth-vacuum`); it concerns OQ-184.\nNo label is marked.\n\n* `TimeOrientation.IsTimelikeCauchyOn.isCauchySurfaceOn_of_isLocallyAcausal`: in a globally hyperbolic open set `W`, a Cauchy\n  surface of the inextendible timelike curves that is locally acausal is met exactly once by every inextensible causal curve.\n* `Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`: **for an embedded spacelike hypersurface the two notions agree.**\n\n**The proof.** Acausal: if `p < q` in `S`, take `z ≠ q` on a causal curve from `p` to `q`, close to `q`. `z` is in `S`, in `I⁺(S)`\nor in `I⁻(S)`. The first is against the local acausality; the second gives `σ ≪ q` by push-up, the third `p ≤ z ≪ σ`, both\nagainst `J⁺(S) ∩ I⁻(S) = ∅`. Met: a causal curve that misses `S` stays in `I⁺(S)` or in `I⁻(S)`; its past half, or its future half,\nis in a compact slab, and an inextensible curve leaves every compact set.\n\n## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| smooth | weakened in the first theorems: C^n metric on a C^(n+1) manifold, curves of class C^m, `m + 1 ≤ n`; so C² with `m = 1` |\n| `W` globally hyperbolic | carried |\n| `S` spacelike | used only for the local acausality; the hypersurface is C¹ and embedded |\n| second countable | carried; Geroch gives it for a connected Hausdorff `M` |\n\n## SCOPE (disclosed)\n\n* « Spacelike » cannot be dropped: `nullStep_isTimelikeCauchyOn`, `nullStep_not_isCauchySurface`. It is not necessary: local acausality is.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology TopologicalSpace Filter Module\nopen scoped Manifold ContDiff\nnoncomputable section\nnamespace Lorentz\nuniverse u v w w'\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] [T2Space M]\n  {g : Metric E M} {τ : TimeOrientation g}\n\n/-- Every point of `S` has a neighbourhood `U` in which `S` is acausal. -/\ndef TimeOrientation.IsLocallyAcausal (τ : TimeOrientation g) (S : Set M) : Prop :=\n  ∀ q ∈ S, ∃ U : Opens M, q ∈ U ∧ τ.causality.IsAcausalOn U (S ∩ U)\n\nnamespace TimeOrientation\nvariable {m : ℕ∞} (hm : m ≠ 0) {n k : ℕ∞ω} (hmn : (m : ℕ∞ω) + 1 ≤ n) (hk : n + 1 ≤ k)\n  [IsManifold 𝓘(ℝ, E) k M] (hg : g.IsCkMetric n) {S : Set M}\ninclude hm hmn hk hg\n\n/-- Step 1. A locally acausal Cauchy surface of the timelike curves is acausal. -/\ntheorem IsTimelikeCauchyOn.isAcausal_of_isLocallyAcausal (hS : τ.IsTimelikeCauchyOn m ⊤ S)\n    (hcaus : τ.causality.IsCausal) (hloc : τ.IsLocallyAcausal S) : τ.causality.IsAcausal S := by\n  haveI : IsManifold 𝓘(ℝ, E) 3 M := .of_le (three_le_of_succ_le hm hmn hk)\n  haveI : IsManifold 𝓘(ℝ, E) 2 M := .of_le (n := 3) (by norm_num)\n  have hPU := (Metric.IsCkMetric.causality_pushUp τ (by norm_num)\n    (hg.of_le (two_le_of_succ_le hm hmn))).2.1\n  intro p hp q hq hpq\n  by_contra hne\n  obtain ⟨c, hc, h0, h1⟩ := (τ.causality_causallyArcConnected ⊤ le_rfl p q).1.1 hpq\n  have hcc := Causal.CurveOn.continuousOn τ.causality.isRelFamily_le hc\n  have hle : ∀ s ∈ Icc (0 : ℝ) 1, ∀ t ∈ Icc (0 : ℝ) 1, s ≤ t → τ.causality.le ⊤ (c s) (c t) :=\n    fun s hs t ht h ↦ hc.le_of_le hs.1 h ht.2\n  -- the first time at `q`\n  let T : Set ℝ := Icc 0 1 ∩ c ⁻¹' {q}\n  have hT : IsClosed T := hcc.preimage_isClosed_of_isClosed isClosed_Icc isClosed_singleton\n  have hbd : BddBelow T := ⟨0, fun s hs ↦ hs.1.1⟩\n  have hs₁ : sInf T ∈ T := hT.csInf_mem ⟨1, ⟨zero_le_one, le_rfl⟩, h1⟩ hbd\n  set s₁ := sInf T\n  have hpos : 0 < s₁ := lt_of_le_of_ne hs₁.1.1 fun h ↦ hne (by rw [← h0, h]; exact hs₁.2)\n  obtain ⟨U, hqU, hac⟩ := hloc q hq\n  have hcs : c s₁ = q := hs₁.2\n  obtain ⟨l, r, hl, hr, hrel⟩ := hc.rel s₁ hs₁.1 U le_top (by rw [hcs]; exact hqU)\n  -- a point of the curve just before `q`\n  obtain ⟨s, h2, h3⟩ := exists_between (max_lt hl hpos)\n  have hsI : s ∈ Icc (0 : ℝ) 1 := ⟨(lt_of_le_of_lt (le_max_right _ _) h2).le, h3.le.trans hs₁.1.2⟩\n  have hzq : τ.causality.le U (c s) q := by\n    have := hrel s hsI s₁ hs₁.1 (lt_of_le_of_lt (le_max_left _ _) h2) h3 hr\n    rwa [hcs] at this\n  have hz : c s ≠ q := fun h ↦ absurd (csInf_le hbd (show s ∈ T from ⟨hsI, h⟩)) (not_le.2 h3)\n  have hpz : τ.causality.le ⊤ p (c s) := h0 ▸ hle 0 ⟨le_rfl, zero_le_one⟩ s hsI hsI.1\n  have hzq' : τ.causality.le ⊤ (c s) q := τ.causality.le_mono le_top hzq\n  rcases hS.mem_or hm hmn hk hg (c s) with h | ⟨σ, hσ, h⟩ | h\n  · exact hz (hac _ ⟨h, τ.causality.isRelFamily_le.mem_left hzq⟩ _ ⟨hq, hqU⟩ hzq)\n  · exact hS.not_mem_Iminus hm hmn hk hg hcaus ⟨σ, hσ, τ.causality.le_refl trivial⟩\n      ⟨q, hq, hPU.lt_of_lt_of_le h hzq'⟩\n  · exact hS.not_mem_Iminus hm hmn hk hg hcaus ⟨p, hp, hpz⟩ h\n\n/-- Step 2. An inextensible causal curve is not contained in `I⁺(S)`. -/\ntheorem IsTimelikeCauchyOn.not_mapsTo_Iplus [SecondCountableTopology M] (hS : τ.IsTimelikeCauchyOn m ⊤ S)\n    (hG : τ.causality.GloballyHyperbolic) {I : Set ℝ} {c : ℝ → M} (hc : τ.causality.Inextensible ⊤ I c) :\n    ¬ ∀ t ∈ I, c t ∈ τ.causality.Iplus ⊤ S := by\n  intro h\n  haveI : IsManifold 𝓘(ℝ, E) 3 M := .of_le (three_le_of_succ_le hm hmn hk)\n  haveI : IsManifold 𝓘(ℝ, E) 2 M := .of_le (n := 3) (by norm_num)\n  obtain ⟨t₀, ht₀⟩ := hc.1.nonempty\n  have hT := τ.causality_tarentin\n  have hJp : ∀ p : M, τ.causality.Jplus ⊤ {p} ≠ {p} := fun p hp ↦ by\n    obtain ⟨z, -, hz⟩ := τ.causality_chronalFutureNeighbours ⊤ p trivial\n    have h1 : z = p := by\n      have : z ∈ τ.causality.Jplus ⊤ {p} := ⟨p, rfl, τ.causality.le_of_lt hz⟩\n      rwa [hp] at this\n    exact not_lt_self_of_isCausal hG.1 p (h1 ▸ hz)\n  have hJm : ∀ p : M, τ.causality.Jminus ⊤ {p} ≠ {p} := fun p hp ↦ by\n    obtain ⟨z, -, hz⟩ := τ.causality_chronalPastNeighbours ⊤ p trivial\n    have h1 : z = p := by\n      have : z ∈ τ.causality.Jminus ⊤ {p} := ⟨p, rfl, τ.causality.le_of_lt hz⟩\n      rwa [hp] at this\n    exact not_lt_self_of_isCausal hG.1 p (h1 ▸ hz)\n  have hcl := (isClosed_le_of_globallyHyperbolic hG).2\n  -- the past half of the curve is in the compact slab `J⁻(c t₀) ∩ J⁺(S)`\n  obtain ⟨-, t, ht, htt, hK⟩ := hc.exists_notMem_of_isCompact τ.causality_causallyArcConnected hG.1 (hG.stronglyCausal hT)\n    (fun x ↦ (hcl {x} isCompact_singleton).1) (fun x ↦ (hcl {x} isCompact_singleton).2) hJm hJp\n    (hS.compactSlabs hm hmn hk hg hG (c t₀)).1 ht₀\n  exact hK ⟨⟨_, rfl, hc.1.le_of_le ht ht₀ htt⟩, Causal.Causality.Iplus_subset_Jplus (h t ht)⟩\n\n/-- **A locally acausal Cauchy surface of the timelike curves is one of ETT**, on a globally hyperbolic `M`. -/\ntheorem IsTimelikeCauchyOn.isCauchySurface_of_isLocallyAcausal [SecondCountableTopology M]\n    (hS : τ.IsTimelikeCauchyOn m ⊤ S) (hG : τ.causality.GloballyHyperbolic) (hloc : τ.IsLocallyAcausal S) :\n    τ.causality.IsCauchySurface S := by\n  have hm0 : (m : ℕ∞ω) ≠ 0 := by exact_mod_cast hm\n  have hac := hS.isAcausal_of_isLocallyAcausal hm hmn hk hg hG.1 hloc\n  intro I c hc\n  have hmeet : ∃ t ∈ I, c t ∈ S := by\n    by_contra hno\n    push Not at hno\n    have hcon : IsPreconnected (c '' I) := hc.1.ordConnected.isPreconnected.image c\n      hc.1.continuousOn\n    have hsub : c '' I ⊆ τ.causality.Iplus ⊤ S ∪ τ.causality.Iminus ⊤ S := by\n      rintro _ ⟨t, ht, rfl⟩\n      exact (hS.mem_or hm hmn hk hg (c t)).resolve_left (hno t ht)\n    rcases hcon.subset_or_subset Causal.Causality.isOpen_Iplus Causal.Causality.isOpen_Iminus\n      (disjoint_left.2 fun x hx ↦ hS.not_mem_Iminus hm hmn hk hg hG.1 (Causal.Causality.Iplus_subset_Jplus hx)) hsub\n      with h | h\n    · exact hS.not_mapsTo_Iplus hm hmn hk hg hG hc fun t ht ↦ h (mem_image_of_mem c ht)\n    · refine (hS.reverse hm0).not_mapsTo_Iplus hm hmn hk hg (I := -I) (c := fun t ↦ c (-t))\n        (by rw [reverse_causality]; exact Causal.Causality.dual_globallyHyperbolic.2 hG)\n        (by rw [reverse_causality]; exact hc.dual_reverse) fun t ht ↦ ?_\n      rw [reverse_causality]\n      exact h (mem_image_of_mem c ht)\n  obtain ⟨t, ht, htS⟩ := hmeet\n  refine ⟨c t, ⟨mem_image_of_mem c ht, htS⟩, ?_⟩\n  rintro _ ⟨⟨s, hs, rfl⟩, hsS⟩\n  rcases le_total s t with h | h\n  · exact hac _ hsS _ htS (hc.1.le_of_le hs ht h)\n  · exact (hac _ htS _ hsS (hc.1.le_of_le ht hs h)).symm\n\n/-- **The form on an open set `W`**. -/\ntheorem IsTimelikeCauchyOn.isCauchySurfaceOn_of_isLocallyAcausal [SecondCountableTopology M] {W : Opens M}\n    (hSW : S ⊆ W) (hS : τ.IsTimelikeCauchyOn m W S) (hG : τ.causality.GloballyHyperbolicOn W)\n    (hloc : τ.IsLocallyAcausal S) : τ.causality.IsCauchySurfaceOn W S := by\n  have hm0 : (m : ℕ∞ω) ≠ 0 := by exact_mod_cast hm\n  have hE := (IsMorOn.val τ m hm0 W ⊤).isEMorphismOn rfl hm0\n  have himg : Subtype.val '' (Subtype.val ⁻¹' S : Set W) = S := by\n    rw [image_preimage_eq_inter_range, Subtype.range_coe, inter_eq_left.2 hSW]\n  rw [← himg]\n  refine (hE.isCauchySurfaceOn_image_iff Subtype.val_injective.injOn le_rfl\n    (by rw [Opens.coe_top, image_univ, Subtype.range_coe]) (subset_univ _)).1 ?_\n  refine (hS.restrict hm0).isCauchySurface_of_isLocallyAcausal hm hmn hk (hg.restrict W)\n    (by rw [restrict_causality]; exact Causal.Causality.globallyHyperbolic_toSubtype hG) fun q hq ↦ ?_\n  obtain ⟨U, hU, hac⟩ := hloc q hq\n  refine ⟨⟨Subtype.val ⁻¹' (U : Set M), U.isOpen.preimage continuous_subtype_val⟩, hU, ?_⟩\n  rintro x ⟨hx, hxU⟩ y ⟨hy, hyU⟩ hxy\n  refine Subtype.ext (hac _ ⟨hx, hxU⟩ _ ⟨hy, hyU⟩ ?_)\n  have h1 := (τ.restrict_precausality_le_iff _ x y).1 hxy\n  refine τ.causality.le_mono ?_ h1\n  rintro _ ⟨z, hz, rfl⟩\n  exact hz\n\nend TimeOrientation\n\nomit [T2Space M] in\n/-- An embedded spacelike hypersurface is locally acausal. -/\ntheorem Metric.IsSpacelikeHypersurface.isLocallyAcausal {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F]\n    {Sig : Type w'} [TopologicalSpace Sig] [ChartedSpace F Sig] [IsManifold 𝓘(ℝ, F) 1 Sig] {ι : Sig → M}\n    (h : g.IsSpacelikeHypersurface F ι) (hι : IsEmbedding ι) (τ : TimeOrientation g) :\n    τ.IsLocallyAcausal (range ι) := by\n  rintro _ ⟨x, rfl⟩\n  exact h.exists_isAcausalOn_range hι τ x\n\n/-- **For an embedded spacelike hypersurface of a globally hyperbolic open set of a smooth spacetime, the two notions of\nCauchy surface agree.** -/\ntheorem Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff [SecondCountableTopology M] [IsManifold 𝓘(ℝ, E) ∞ M]\n    {F : Type w} [NormedAddCommGroup F] [NormedSpace ℝ F] {Sig : Type w'} [TopologicalSpace Sig] [ChartedSpace F Sig]\n    [IsManifold 𝓘(ℝ, F) 1 Sig] {ι : Sig → M} (h : g.IsSpacelikeHypersurface F ι) (hι : IsEmbedding ι)\n    (hg : g.IsCkMetric ∞) {W : Opens M} (hW : range ι ⊆ W) (hG : τ.causality.GloballyHyperbolicOn W) :\n    τ.IsTimelikeCauchyOn ∞ W (range ι) ↔ τ.causality.IsCauchySurfaceOn W (range ι) :=\n  ⟨fun hS ↦ TimeOrientation.IsTimelikeCauchyOn.isCauchySurfaceOn_of_isLocallyAcausal (m := ⊤) (by simp) (n := ∞) (k := ∞)\n    (by rfl) (by rfl) hg hW hS hG (h.isLocallyAcausal hι τ),\n    fun hS ↦ TimeOrientation.isTimelikeCauchyOn_of_isCauchySurfaceOn (by simp) hS⟩\nend Lorentz\n"
+  },
+  "edits_after_new_file": [
+   {
+    "file": "lean-lorentz/scaffold/LorentzScaffold/VacuumGeometry/JetData.lean",
+    "old": "For a\n  spacelike hypersurface the two notions agree, by hand (O'Neill, Ch. 14); in Lean only « ETT's implies the other » (OQ-184).",
+    "new": "For a\n  spacelike hypersurface the two notions agree (`Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`; OQ-184)."
+   }
+  ]
+ }
+}

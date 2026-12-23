@@ -29,8 +29,8 @@ Target T-loc-smooth-causal-ladder (`programme/roadmap.toml`; layer 3, model `smo
 
 ## SCOPE (disclosed)
 
-* No `Causal.CBG.Geometry` is built: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in
-  `Lorentz/VacuumRestart/`. `A2Facts` is not used by lean-causal;
+* No `Causal.CBG.Geometry` is built here: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in
+  `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). `A2Facts` is not used by lean-causal;
   that a `Geometry` gives it for each of its structures is checked in
   `campaign/T-loc-smooth-causal-ladder/Probe.lean`.
 * The twelfth field A2, `secondCountable_of_cauchy`, is `Lorentz.TimeOrientation.secondCountable_of_cauchy`, for a C²

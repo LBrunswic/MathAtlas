@@ -1,0 +1,687 @@
+{
+ "target": "T-lor-ricci",
+ "auditor_round": 2,
+ "part": "Ricci/Kasner.lean, Ricci/Vacuum.lean; the merged graduation of T-loc-vacuum-geometry, T-lor-ricci, T-lor-cauchy-notions",
+ "verdict": "minor",
+ "mark": "none",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the six Ricci modules, CauchyNotions and JetData as they stand: rc 0. In /tmp, with `edits` and `merged_graduation` applied: VacuumGeometry (nine modules and the root), CauchyNotions, Ricci (six and the root) compile under their final names Lorentz.*, warnings as errors, and so do the ten strict files that change. Lorentz.lean was not compiled. #print axioms on the vacuum theorems and on Kasner's: propext, Classical.choice, Quot.sound. Every Lorentz name in the new binder and curation text, and in the kb entries, resolves. No lake build."
+ },
+ "checks": {
+  "kasner": "Correct. The metric is on all of R^4 in (s, x, y, z), that is on the whole of t > 0 with t = e^s; analytic; signature proved. The Ricci tensor is computed for all exponents and agrees with the known one: Ric_tt = (sum p - sum p^2)/t^2, Ric_xx = p (sum p - 1) t^(2p-2). Ricci-flat under sum p = 1 and sum p^2 = 1, at every point. Not flat: R(d_s, d_x) d_s = p (p - 1) d_x, non-zero at every point for p not 0 or 1; and no locally isometric map of class C^k, k >= 2, to R x F, dim F = 3. The exponents (2/3, 2/3, -1/3) meet both conditions.",
+  "VacuumLocalUniqueness": "It is LocalUniqueness for the class Ric = 0, a definition, never asserted. For smooth metrics and d >= 1 it follows from Sbierski's Thm 2.6, second half: A and B, restricted, are connected vacuum GHDs, second countable by Geroch; the equal first jets give the same (gbar, kbar), which satisfies the constraints by Gauss and Codazzi; the CGHD gives the map f. The conclusion asked is weaker than a CGHD. The files say cited, with the argument by hand. For d = 0, not excluded, Thm 2.6 says nothing: finding 1.",
+  "ricci_flat_in_statements": "Yes. A structure of vacuumPreGeometry E is a pair with a proof of IsRicciFlat, so M0, every development, Q and the competitors are Ricci-flat; extracted in a probe from a Dev and from a DataDev by Q.str.2. IsRicciFlat asks class C2, automatic for these smooth metrics.",
+  "corollaries": "The statements are those of VacuumGeometry at the class Ric = 0. Two of the three class hypotheses are proved; what is left is VacuumLocalUniqueness E K and dim K + 1 = dim E. No other hypothesis is hidden.",
+  "half_space": "Genuine: the half-space {t < a}, a > 0, is not all of Minkowski space (non-surjectivity of the inclusion checked in a probe), and the competitors are all vacuum developments, not the flat ones only. It stays under VacuumLocalUniqueness, as its docstring says.",
+  "names": "No clash with the strict libraries or the other scaffold files.",
+  "sequence": "The three lists in the order asked fail at three entries of T-lor-ricci: 15 (VacuumGeometry.lean was reworded by the Cauchy audit), 28 and 29 (the curation text of T-loc-vacuum-geometry/AUDIT-2 has a sentence on first jets that the old string omits). The other 76 apply, each old occurring once. They also left LorentzScaffold imports in VacuumGeometry.lean, and nothing for TimelikeData.lean and Ricci/Vacuum.lean. All corrected in merged_graduation; `from` gives the origin of each entry."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Ricci/Vacuum.lean, header and VacuumLocalUniqueness",
+   "what": "« It is a consequence of Theorem 2.6 » without d >= 1; the statement does not exclude d = 0.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "Ricci/Vacuum.lean, SCOPE",
+   "what": "« What separates them is in the SCOPE of Maximal and JetData » : those list the Ricci-flat class, which is here. The Cauchy surfaces of the paper's proofs are available (TimelikeData) and were not used.",
+   "fix": "Edits, with two corollaries, proved: vacuum_paperDev_exists_common_extension, vacuum_paperDev_exists_maximal."
+  },
+  {
+   "severity": "minor",
+   "where": "Ricci/Kasner.lean, header",
+   "what": "« If moreover p not in {0, 1} »: the curvature statement does not use the two conditions. « Not locally isometric » is for maps of class C2.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "T-lor-ricci/REPORT.json",
+   "what": "Ricci/Vacuum.lean is missing.",
+   "fix": "Edits."
+  },
+  {
+   "severity": "minor",
+   "where": "T-lor-cauchy-notions/AUDIT-1.json, graduation 3 and 4",
+   "what": "The regularity and the global hyperbolicity are omitted in GloballyHyperbolic.lean, a file on continuous metrics; the smoothness of g(u, du) in QuasilinearNesting.lean (isTimelikeCauchyOn_iff_ambient asks it).",
+   "fix": "Corrected in merged_graduation."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Kasner.lean",
+   "old": "`-dt² + t^{2p} dx² + t^{2q} dy² + t^{2r} dz²` on `t > 0`, with `t = e^s`.\n",
+   "new": "`-dt² + t^{2p} dx² + t^{2q} dy² + t^{2r} dz²` on the whole of `t > 0`, with `t = e^s`. The change of variable is by hand.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Kasner.lean",
+   "old": "if moreover `p ∉ {0, 1}`, its Riemann tensor is nowhere `0`, and\n  the metric is not locally isometric to Minkowski space.",
+   "new": "if `p ∉ {0, 1}`, and for any `q`, `r`, its Riemann tensor is\n  nowhere `0`, and the metric is not locally isometric to Minkowski space by maps of class C²."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Kasner.lean",
+   "old": "/-- **Kasner's metric is not locally isometric to Minkowski space**, for `p ∉ {0, 1}`. -/",
+   "new": "/-- **Kasner's metric is not locally isometric to Minkowski space** by maps of class C^k, `k ≥ 2`, for `p ∉ {0, 1}`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "theorem below that needs it.** It is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952): cited, not\nproved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`.",
+   "new": "theorem below that needs it.** For `d ≥ 1` it is a consequence of Theorem 2.6, the local uniqueness theorem of Choquet-Bruhat (1952):\ncited, not proved. The argument from Theorem 2.6 is by hand, in `Lorentz/VacuumRestart/LocalUniqueness`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "* `minkowski_vacuum_isUniversal`: an instance.",
+   "new": "* `vacuum_paperDev_exists_common_extension`, `vacuum_paperDev_exists_maximal`: the same with the Cauchy surfaces of the paper's proofs,\n  by timelike curves (`VacuumGeometry/TimelikeData`).\n* `minkowski_vacuum_isUniversal`: an instance, under `VacuumLocalUniqueness`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "`dim K + 1 = dim E`; `d = 0` is not excluded |",
+   "new": "`dim K + 1 = dim E`; `d = 0` is not excluded, and Theorem 2.6 does not cover it: there local uniqueness is by proper time, by hand |\n| `ι(M̄)` a Cauchy surface | ✓ by timelike curves in `vacuum_paperDev_*`; ETT's in the others, the same for a spacelike hypersurface (`CauchyNotions`) |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "  `VacuumGeometry/JetData`. « Cauchy surface » is ETT's (OQ-184).",
+   "new": "  `VacuumGeometry/JetData`, the class of the Ricci-flat metrics excepted. The Cauchy surface of `M₀` is ETT's (OQ-184)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "proposition, not a theorem of this library. It is a consequence of Sbierski's Theorem 2.6, second half, the theorem of\nChoquet-Bruhat (1952), **cited, not proved**; the argument is in `Lorentz/VacuumRestart/LocalUniqueness`. -/",
+   "new": "proposition, not a theorem of this library. For hypersurfaces of dimension at least 1 it is a consequence of Sbierski's Theorem 2.6,\nsecond half, the theorem of Choquet-Bruhat (1952), **cited, not proved**; the argument, by hand, is in\n`Lorentz/VacuumRestart/LocalUniqueness`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Ricci/Vacuum.lean",
+   "old": "end Data\n",
+   "new": "/-- **Theorem 2.7 in vacuum, with the Cauchy surfaces of the paper's proofs**, by timelike curves: two globally hyperbolic vacuum\ndevelopments of `Sig` with the same first jet have a common extension. The local uniqueness `huniq` is a hypothesis, cited. -/\ntheorem vacuum_paperDev_exists_common_extension (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    {M₁ M₂ : Type u} [TopologicalSpace M₁] [T2Space M₁] [ConnectedSpace M₁] [TopologicalSpace M₂] [T2Space M₂]\n    [ConnectedSpace M₂] {s₁ : (vacuumPreGeometry E).Str M₁} {s₂ : (vacuumPreGeometry E).Str M₂} {ι₁ : Sig → M₁} {ι₂ : Sig → M₂}\n    (h₁ : IsPaperDev K s₁ ι₁) (h₂ : IsPaperDev K s₂ ι₂) (hj : SameJet s₁ ι₁ s₂ ι₂) :\n    ∃ (Q : Type u) (_ : TopologicalSpace Q) (_ : T2Space Q) (_ : ConnectedSpace Q) (_ : SecondCountableTopology Q)\n      (t : (vacuumPreGeometry E).Str Q) (κ : Sig → Q), IsPaperDev K t κ ∧ SameJet s₁ ι₁ t κ ∧\n      (∃ f, (vacuumPreGeometry E).IsMor s₁ t ⊤ f ∧ f ∘ ι₁ = κ ∧ Injective f) ∧\n      ∃ f, (vacuumPreGeometry E).IsMor s₂ t ⊤ f ∧ f ∘ ι₂ = κ ∧ Injective f :=\n  paperDev_exists_common_extension isLocalClass_vacuum passesToOpens_vacuum huniq hK h₁ h₂ hj\n\n/-- **Theorem 2.8 in vacuum, with the Cauchy surfaces of the paper's proofs**, by timelike curves: among the globally hyperbolic\nvacuum developments of `Sig` with the first jet of `(M₀, s₀, ι₀)` one is an extension of every other, by a unique map. The local\nuniqueness `huniq` is a hypothesis, cited. -/\ntheorem vacuum_paperDev_exists_maximal (huniq : VacuumLocalUniqueness E K) (hK : finrank ℝ K + 1 = finrank ℝ E)\n    {M₀ : Type u} [TopologicalSpace M₀] [T2Space M₀] [ConnectedSpace M₀] {s₀ : (vacuumPreGeometry E).Str M₀} {ι₀ : Sig → M₀}\n    (h₀ : IsPaperDev K s₀ ι₀) :\n    ∃ (Q : Type u) (_ : TopologicalSpace Q) (_ : T2Space Q) (_ : ConnectedSpace Q) (_ : SecondCountableTopology Q)\n      (t : (vacuumPreGeometry E).Str Q) (κ : Sig → Q), IsPaperDev K t κ ∧ SameJet s₀ ι₀ t κ ∧\n      ∀ (M : Type u) [TopologicalSpace M] [T2Space M] [ConnectedSpace M] (s : (vacuumPreGeometry E).Str M) (ι : Sig → M),\n        IsPaperDev K s ι → SameJet s₀ ι₀ s ι → ∃! f : M → Q, (vacuumPreGeometry E).IsMor s t ⊤ f ∧ f ∘ ι = κ :=\n  paperDev_exists_maximal isLocalClass_vacuum passesToOpens_vacuum huniq hK h₀\n\nend Data\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "  \"scaffold/LorentzScaffold/Ricci/Kasner.lean\",\n",
+   "new": "  \"scaffold/LorentzScaffold/Ricci/Kasner.lean\",\n  \"scaffold/LorentzScaffold/Ricci/Vacuum.lean\",\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "Probe.VacuumLocalUniqueness is the proposition, not a proof.",
+   "new": "Lorentz.VacuumLocalUniqueness (Ricci/Vacuum.lean) is the proposition, not a proof; it is a hypothesis of the vacuum_* theorems on common extensions and maximal developments. For d = 0 Thm 2.6 does not apply; there it is by proper time, by hand."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": " \"extra_decls\": [\n",
+   "new": " \"extra_decls\": [\n  \"Lorentz.passesToOpens_isRicciFlat, vacuumPreGeometry, vacuumGeometry, vacuum_exists_common_extension, vacuum_exists_isUniversal, vacuum_jetClass_exists_common_extension, vacuum_jetClass_exists_isUniversalIn, vacuum_paperDev_exists_common_extension, vacuum_paperDev_exists_maximal, minkowski_vacuum_isUniversal (Ricci/Vacuum.lean, from the audits; axioms in the AUDIT files)\",\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ricci/REPORT.json",
+   "old": "Ricci/*.lean import only strict modules and each other. Graduation",
+   "new": "Ricci/*.lean import only strict modules and each other, but for Ricci/Vacuum.lean, which imports VacuumGeometry and graduates after it. Graduation"
+  }
+ ],
+ "merged_graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Opens\n",
+   "new": "import Lorentz.VacuumGeometry.Opens\n",
+   "from": "T-loc-vacuum-geometry 0"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Geometry\n",
+   "new": "import Lorentz.VacuumGeometry.Geometry\n",
+   "from": "T-loc-vacuum-geometry 1"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Complete.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Maximal\n",
+   "new": "import Lorentz.VacuumGeometry.Maximal\n",
+   "from": "T-loc-vacuum-geometry 2"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Flat.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Complete\n",
+   "new": "import Lorentz.VacuumGeometry.Complete\n",
+   "from": "T-loc-vacuum-geometry 3"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Opens\n",
+   "new": "import Lorentz.VacuumGeometry.Opens\n",
+   "from": "T-loc-vacuum-geometry 4"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Geometry\n",
+   "new": "import Lorentz.VacuumGeometry.Geometry\n",
+   "from": "T-loc-vacuum-geometry 5"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Maximal\n",
+   "new": "import Lorentz.VacuumGeometry.Maximal\n",
+   "from": "T-loc-vacuum-geometry 6"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Complete\n",
+   "new": "import Lorentz.VacuumGeometry.Complete\n",
+   "from": "T-loc-vacuum-geometry 7"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Flat\n",
+   "new": "import Lorentz.VacuumGeometry.Flat\n",
+   "from": "T-loc-vacuum-geometry 8"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.SlabsIn\n",
+   "new": "import Lorentz.VacuumGeometry.SlabsIn\n",
+   "from": "T-loc-vacuum-geometry 9"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.FirstJet\n",
+   "new": "import Lorentz.VacuumGeometry.FirstJet\n",
+   "from": "T-loc-vacuum-geometry 10"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.JetData\n",
+   "new": "import Lorentz.VacuumGeometry.JetData\n",
+   "from": "T-loc-vacuum-geometry 11"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumRestart\n",
+   "new": "import Lorentz.VacuumRestart\nimport Lorentz.VacuumGeometry\n",
+   "from": "T-loc-vacuum-geometry 12"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/Structure.lean",
+   "old": "* No `Causal.CBG.Geometry` is built. Its field `restrict` asks that `P` pass to open subsets; the restart does not.",
+   "new": "* No `Causal.CBG.Geometry` is built here; `Lorentz.classGeometry` (`Lorentz/VacuumGeometry/Geometry.lean`) is. Its field `restrict`\n  asks that `P` pass to open subsets (`PassesToOpens`); the restart does not.",
+   "from": "T-loc-vacuum-geometry 13"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class.",
+   "new": "  `restrict` of `Causal.CBG.Geometry` needs this third property for structures in a class: it is `PassesToOpens`\n  (`Lorentz/VacuumGeometry/Opens.lean`).",
+   "from": "T-loc-vacuum-geometry 14"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+   "old": "* No `Causal.CBG.Geometry` is built: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in\n  `Lorentz/VacuumRestart/`. `A2Facts`",
+   "new": "* No `Causal.CBG.Geometry` is built here: `glue` and `transport` are in `Lorentz/StructureGlue/`, the restart in\n  `Lorentz/VacuumRestart/`, the assembly in `Lorentz/VacuumGeometry/Geometry.lean` (`classGeometry`). `A2Facts`",
+   "from": "T-loc-vacuum-geometry 15"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/IsometryRigid/Morphism.lean",
+   "old": "This is the `IsMor` of the instance of `Causal.CBG.Geometry` that T-loc-vacuum-geometry builds, defined\nhere once.",
+   "new": "This is the `IsMor` of the instance `Lorentz.classGeometry` of `Causal.CBG.Geometry`\n(`Lorentz/VacuumGeometry/Geometry.lean`), defined here once.",
+   "from": "T-loc-vacuum-geometry 16"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.VacuumRestart.*` | the restart at a corresponding boundary point (Sbierski 1309.7591, Theorem 3.6) for smooth metrics of a class with `LocalUniqueness`, a named hypothesis: for the Ricci-flat metrics it is Theorem 2.6, cited; for the flat ones it is proved; in dimension two it is false for the class of all smooth metrics. The fields `restart_future`, `restart_past` of `Causal.CBG.Geometry`; small developments near a point of a spacelike slice; the time reversal of a `LorentzStructure` |\n",
+   "new": "| `Lorentz.VacuumRestart.*` | the restart at a corresponding boundary point (Sbierski 1309.7591, Theorem 3.6) for smooth metrics of a class with `LocalUniqueness`, a named hypothesis: for the Ricci-flat metrics it is Theorem 2.6, cited; for the flat ones it is proved; in dimension two it is false for the class of all smooth metrics. The fields `restart_future`, `restart_past` of `Causal.CBG.Geometry`; small developments near a point of a spacelike slice; the time reversal of a `LorentzStructure` |\n| `Lorentz.VacuumGeometry.*` | `classGeometry`: the `Causal.CBG.Geometry` of a class of smooth metrics that is local, kept by isometries, passes to open subsets and has `LocalUniqueness`; so a globally hyperbolic spacetime of the class with a Cauchy surface has a maximal globally hyperbolic development, unique up to a unique isometry (Sbierski 1309.7591, Theorems 2.7 and 2.8 over a spacetime, not over data `(ḡ, k̄)`), and so do data given by a first jet on a hypersurface; with no hypothesis on the class for the flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n",
+   "from": "T-loc-vacuum-geometry 17"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.",
+   "new": "metrics (`localUniqueness_flat`). Whether it is the form of record for vacuum is OQ-186.\n\nA class `P` that is local and kept by isometries (`IsLocalClass`), passes to open subsets (`PassesToOpens`) and has\n`LocalUniqueness` gives a `Causal.CBG.Geometry`, `classGeometry` (`Lorentz/VacuumGeometry/`), and so Sbierski's Theorems 2.7 and 2.8\nover a globally hyperbolic spacetime. Statements are over `classPreGeometry P`, which asks nothing of `P`; the\ngeometry appears in the proofs only. The class of the Ricci-flat metrics is T-lor-ricci's.",
+   "from": "T-loc-vacuum-geometry 18"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). ",
+   "new": "note = \"Thm 2.7 (Maximal_GHD2.tex:411, proof 723–775). In Lean for smooth metrics over a spacetime M₀, not over data (partial, unmarked): Lorentz.classDev_exists_common_extension, for a class of metrics that is local, kept by isometries, passes to open subsets and has Lorentz.LocalUniqueness (Lorentz.classGeometry is its Causal.CBG.Geometry); with no hypothesis on the class for the flat metrics (Lorentz.flat_exists_common_extension). For data given by the first jet of one development along the hypersurface: Lorentz.jetClass_exists_common_extension. ",
+   "from": "T-loc-vacuum-geometry 19"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). ",
+   "new": "note = \"Thm 2.8 (Maximal_GHD2.tex:417, proof 780–840). In Lean for smooth metrics over a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's; OQ-184), not over data (partial, unmarked): Lorentz.classDev_exists_isUniversal, under the same hypotheses on the class as Thm 2.7; Lorentz.flat_exists_isUniversal for the flat metrics, with none; Lorentz.minkowskiHalfSpace_isUniversal, an example where the maximal development is strictly larger. For data given by a first jet: Lorentz.jetClass_exists_isUniversalIn, with each embedding unique (Lorentz.classDataDev_surfaceRigid). ",
+   "from": "T-loc-vacuum-geometry 20"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "(Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), owed by smooth-vacuum in T-loc-vacuum-geometry.\"",
+   "new": "(Geroch 1968, Sbierski item 5; the Geometry field secondCountable_of_cauchy), at smooth-vacuum Lorentz.TimeOrientation.secondCountable_of_cauchy.\"",
+   "from": "T-loc-vacuum-geometry 21"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"T-loc-vacuum-geometry\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]",
+   "new": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"Lorentz.classGeometry\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\"]",
+   "from": "T-loc-vacuum-geometry 22"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"T-loc-vacuum-geometry\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]",
+   "new": "model = \"smooth-vacuum\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Lorentz.TimeOrientation.causality_a2Facts\", \"Lorentz.TimeOrientation.isRigidFor\", \"Lorentz.LorentzStructure.restart_future\", \"Lorentz.LorentzStructure.restart_past\", \"Lorentz.TimeOrientation.causality_slice_future\", \"Lorentz.classGeometry\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDataDev_surfaceRigid\", \"Lorentz.flat_exists_isUniversal\", \"T-loc-vacuum-initial-data\", \"Lorentz.TimeOrientation.causality_absolutelyMinimalOn\", \"Lorentz.TimeOrientation.causality_causallyArcConnected\", \"Lorentz.TimeOrientation.causality_tarentin\", \"Lorentz.TimeOrientation.causality_pushUp\", \"Lorentz.TimeOrientation.hasTimeFunction_of_globallyHyperbolic\", \"Lorentz.TimeOrientation.causality_stronglyTarentinFuture\", \"Lorentz.TimeOrientation.causality_stronglyTarentinPastOff\", \"Lorentz.TimeOrientation.causality_chronalPastEmptyOn\", \"Lorentz.TimeOrientation.causality_kPastOn\", \"Lorentz.TimeOrientation.causality_kPastDenseOn\", \"Lorentz.Metric.IsCkMetric.isLocallyLipschitz_of_one_le\"]\n[[bind.geometric]]\nmodel = \"flat-gx\"\nproves = [\"absolutely_minimal\", \"causally_arc_connected\", \"push_up\", \"tarentin\", \"rigid\", \"germ_extension\", \"slice_restart\", \"cauchy_slice\", \"time_function\", \"strongly_tarentin_future\", \"strongly_tarentin_past_off\", \"chronal_past_empty_on\", \"k_past_on\", \"k_past_dense_on\"]\nby = [\"Causal.CBG.flat_singularFlatAxioms\", \"Causal.CBG.flatGermGeometry\", \"Causal.CBG.flatGeometry\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.flat_germExtFuture\", \"Causal.CBG.flat_germExtPast\", \"Causal.CBG.flat_slice_future\", \"Causal.CBG.flat_slice_past\", \"Causal.CBG.flat_hasTimeFunction\", \"Causal.CBG.flat_cbg\", \"Causal.CBG.flat_cbg_ett\"]",
+   "from": "T-loc-vacuum-geometry 23"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.\"",
+   "from": "T-loc-vacuum-geometry 24"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:MGHD\"\ndecls = [\"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"Causal/CBG/Bound.lean\", \"Causal/CBG/Maximal.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghdthm:MGHD\"\ndecls = [\"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Maximal.lean\", \"../lean-lorentz/Lorentz/VacuumGeometry/Flat.lean\", \"Causal/CBG/Bound.lean\", \"Causal/CBG/Maximal.lean\", \"Causal/GluingHausdorff.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), the data (T-loc-vacuum-initial-data), and the rulings OQ-184, OQ-186.\"",
+   "from": "T-loc-vacuum-geometry 25"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |\n",
+   "new": "| [0030](entries/0030-the-restart-and-local-uniqueness.md) | pattern | The restart, local uniqueness of a class, small developments |\n| [0031](entries/0031-the-geometry-of-a-class-of-metrics.md) | pattern | The geometry of a class of metrics, and maximal developments |\n",
+   "from": "T-loc-vacuum-geometry 26"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/FirstJet.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.SlabsIn",
+   "new": "import Lorentz.VacuumGeometry.SlabsIn",
+   "from": "T-loc-vacuum-geometry 27"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.Flat\n",
+   "new": "import Lorentz.VacuumGeometry.Flat\n",
+   "from": "T-loc-vacuum-geometry 28"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.FirstJet\n",
+   "new": "import Lorentz.VacuumGeometry.FirstJet\n",
+   "from": "T-loc-vacuum-geometry 29"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Hypersurface/TimelikeCauchy.lean",
+   "old": "* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`, which needs a\n  `Causal.CBG.PreGeometry` of smooth metrics (T-loc-vacuum-geometry);\n  `campaign/T-lor-hypersurfaces/Probe.lean` deduces it for the structures of T-loc-vacuum-rigid's probe.",
+   "new": "* `exists_eqOn_of_eqOn_isTimelikeCauchyOn` is not stated as `DataDev.SurfaceRigid`: a `Causal.CBG.DataDev` carries ETT's\n  Cauchy surface. For those it is `Lorentz.classDataDev_surfaceRigid` (`Lorentz/VacuumGeometry/JetData`), at every\n  development, for the smooth metrics of any class.",
+   "from": "T-loc-vacuum-geometry 30"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no model provides it in Lean. Smooth-vacuum: Choquet-Bruhat",
+   "new": "in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). Smooth-vacuum: Choquet-Bruhat",
+   "from": "T-loc-vacuum-geometry 31"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no model provides it in Lean. Smooth-vacuum cites it (Thm 2.6)",
+   "new": "in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). Smooth-vacuum cites it (Thm 2.6)",
+   "from": "T-loc-vacuum-geometry 32"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no model provides it in Lean. As Thm 2.7. Also used",
+   "new": "in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). As Thm 2.7. Also used",
+   "from": "T-loc-vacuum-geometry 33"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "no model provides it in Lean. It gives the non-emptiness of the family",
+   "new": "in Lean only for data given by a first jet along the hypersurface, under Lorentz.LocalUniqueness (Lorentz.dataLocalUniqueness_jetClass; with no hypothesis for the flat metrics). It gives the non-emptiness of the family",
+   "from": "T-loc-vacuum-geometry 34"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "98df92a9); no model provides it\n# in Lean, so it alone is in `open_localisation`.",
+   "new": "98df92a9); in Lean only for\n# data given by a first jet (Lorentz.dataLocalUniqueness_jetClass), so it alone is in `open_localisation`.",
+   "from": "T-loc-vacuum-geometry 35"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "by = [\"T-loc-vacuum-initial-data\"]",
+   "new": "by = [\"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"T-loc-vacuum-initial-data\"]",
+   "from": "T-loc-vacuum-geometry 36"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:LocalTheory\"\nnl_status_override = \"cited\"\nnl_reason = \"local existence and uniqueness (Choquet-Bruhat 1952), cited right after the statement (l.408: 'proven by Choquet-Bruhat in 1952, see [Choquet52]'); the paper takes it as given\"\ndecls = [\"Causal.CBG.Dev.self\"]\nextra_lean_files = [\"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Open localisation: local_uniqueness. Deferred: the smooth-vacuum geometric lemmas (layer 3, T-pkg-smooth-lorentz).\"",
+   "new": "label = \"mghdthm:LocalTheory\"\nnl_status_override = \"cited\"\nnl_reason = \"local existence and uniqueness (Choquet-Bruhat 1952), cited right after the statement (l.408: 'proven by Choquet-Bruhat in 1952, see [Choquet52]'); the paper takes it as given\"\ndecls = [\"Lorentz.dataLocalUniqueness_jetClass\", \"Lorentz.jetClass_eq_germClass\", \"Causal.CBG.Dev.self\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/VacuumGeometry/JetData.lean\", \"Causal/CBG/Geometry.lean\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nnotes = \"Unmarked, partial (T-cur-sbierski-layer1, 2026-11-21): its ETT argument (layer 1) is in Lean with the localisation properties as hypotheses (the binder's ett names, papers/sbierski-mghd/certificate/binder.toml), narrower than the row, so no anchor and no mark (Lean ≥ paper). Layer 3 (T-loc-vacuum-geometry, lean-lorentz): the second half only, for developments with the same first jet along the hypersurface, from the named hypothesis Lorentz.LocalUniqueness (one isometry near each point): Lorentz.dataLocalUniqueness_jetClass, Lorentz.jetClass_eq_germClass. The first half, and the theorem for data (ḡ, k̄), stay cited.\"",
+   "from": "T-loc-vacuum-geometry 37"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Curvature\n",
+   "new": "import Lorentz.Ricci.Curvature\n",
+   "from": "T-lor-ricci 0"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Tensor\n",
+   "new": "import Lorentz.Ricci.Tensor\n",
+   "from": "T-lor-ricci 1"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Class\n",
+   "new": "import Lorentz.Ricci.Class\n",
+   "from": "T-lor-ricci 2"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import Lorentz.Ricci.Examples\n",
+   "from": "T-lor-ricci 3"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "import LorentzScaffold.Ricci.Kasner\n",
+   "new": "import Lorentz.Ricci.Kasner\nimport Lorentz.Ricci.Vacuum\n",
+   "from": "T-lor-ricci 4"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Tensor.lean",
+   "old": "import LorentzScaffold.Ricci.Curvature\n",
+   "new": "import Lorentz.Ricci.Curvature\n",
+   "from": "T-lor-ricci 5"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Class.lean",
+   "old": "import LorentzScaffold.Ricci.Tensor\n",
+   "new": "import Lorentz.Ricci.Tensor\n",
+   "from": "T-lor-ricci 6"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Examples.lean",
+   "old": "import LorentzScaffold.Ricci.Class\n",
+   "new": "import Lorentz.Ricci.Class\n",
+   "from": "T-lor-ricci 7"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Kasner.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import Lorentz.Ricci.Examples\n",
+   "from": "T-lor-ricci 8"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci.lean",
+   "old": "one that is Ricci-flat and not flat |\n",
+   "new": "one that is Ricci-flat and not flat |\n| `Ricci/Vacuum` | the common extension and the maximal development of `Lorentz/VacuumGeometry` for `Ric = 0`; local uniqueness is a hypothesis, cited |\n",
+   "from": "T-lor-ricci 9"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumGeometry\n",
+   "new": "import Lorentz.VacuumGeometry\nimport Lorentz.Ricci\n",
+   "from": "T-lor-ricci 10"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "The vacuum\nequation is meant to be one; OQ-186, whether and how it enters the structures, is open, and nothing here\ndecides it.",
+   "new": "The Ricci-flat\nmetrics are one (`isLocalClass_isRicciFlat`, `Lorentz/Ricci/Class.lean`); OQ-186, whether and how the vacuum equation\nenters the structures, is open, and nothing here decides it.",
+   "from": "T-lor-ricci 11"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/StructureGlue/LocalClass.lean",
+   "old": "* That the vacuum equation is a local class is not proved: the package has no Ricci tensor.\n",
+   "new": "* The class of the Ricci-flat metrics is not in this file: see `Lorentz/Ricci/Class.lean`.\n",
+   "from": "T-lor-ricci 12"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumRestart/LocalUniqueness.lean",
+   "old": "* No Ricci tensor and no second fundamental form is defined in the package. That the vacuum equation gives such a class is\n  the argument above, by hand.",
+   "new": "* The Ricci-flat metrics are a class `P` of the package, `IsRicciFlat` (`Lorentz/Ricci/Class.lean`). That they have local uniqueness\n  is the argument above, by hand, from Thm 2.6, cited. `(ḡ, k̄)` is not named here.",
+   "from": "T-lor-ricci 13"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConvexNbhd/Examples.lean",
+   "old": "* That `e^{2x²} (-dt² + dx²)` is curved is a remark; the curvature is not defined in this library.",
+   "new": "* That `e^{2x²} (-dt² + dx²)` is curved is a remark here. The curvature is defined in `Lorentz/Ricci/`, where the Ricci tensor of\n  `e^{x²} (-dt² + dx²)` is computed (`curvedPlane_ricci`).",
+   "from": "T-lor-ricci 14"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "What separates these from the printed theorems: the class of the Ricci-flat metrics, the data `(ḡ, k̄)` and Theorem 2.6.\n",
+   "new": "The theorems for the class `Ric = 0` are in `Lorentz/Ricci/Vacuum.lean`.\n\nWhat separates these from the printed theorems: the data `(ḡ, k̄)` and Theorem 2.6.\n",
+   "from": "T-lor-ricci 15 (corrected)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Opens.lean",
+   "old": "* That the vacuum equation passes to open subsets is not stated: the package has no Ricci tensor.",
+   "new": "* That the Ricci-flat metrics pass to open subsets is `passesToOpens_isRicciFlat` (`Lorentz/Ricci/Vacuum.lean`).",
+   "from": "T-lor-ricci 16"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/Geometry.lean",
+   "old": "The class of the Ricci-flat metrics is not defined in the package, and\n  Theorem 2.6 is cited, not proved.",
+   "new": "The class of the Ricci-flat metrics is `IsRicciFlat`, and its geometry is\n  `vacuumGeometry` (`Lorentz/Ricci/`), under `LocalUniqueness`: Theorem 2.6 is cited, not proved.",
+   "from": "T-lor-ricci 17"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/JetData.lean",
+   "old": "**What is missing to Theorems 2.7 and 2.8 as printed**: the class `P` of the Ricci-flat metrics with its properties; `(ḡ, k̄)`\n",
+   "new": "**What is missing to Theorems 2.7 and 2.8 as printed** (for the Ricci-flat metrics see `Lorentz/Ricci/Vacuum.lean`): `(ḡ, k̄)`\n",
+   "from": "T-lor-ricci 18"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "he flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n",
+   "new": "he flat metrics; a geodesically complete development is the maximal one; the half-space `{t < a}`, `a > 0`, whose maximal flat development is Minkowski space |\n| `Lorentz.Ricci.*` | the Riemann and Ricci tensors of a C² metric on a C³ manifold, from the Christoffel map of a chart: independent of the chart, natural under C² isometric maps, with their symmetries (conventions of Misner–Thorne–Wheeler); the class `IsRicciFlat`, local, kept by isometries, passing to open subsets; Ricci tensors of `e^{x²} (-dt² + dx²)` and of Kasner's metrics, one of them Ricci-flat and not flat; `Lorentz.VacuumGeometry.*` for `Ric = 0`, where local uniqueness (Choquet-Bruhat, cited) is the only hypothesis left on the class |\n",
+   "from": "T-lor-ricci 19"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "\ngeometry appears in the proofs only. The class of the Ricci-flat metrics is T-lor-ricci's.",
+   "new": "\ngeometry appears in the proofs only.\n\nThe vacuum class is `IsRicciFlat` (`Lorentz/Ricci/`): `g` of class C² and `Ric = 0`. `Metric.riemann` and `Metric.ricci` are defined on\n`T_x M` in the preferred chart at `x`, for every metric, with junk values below C², on a manifold that is not C³, and, for `ricci`, in\ninfinite dimension; `Metric.dchart_riemann` and `Metric.ricci_eq_curvatureIn` give them in any chart. Signs:\n`R(u, v)w = ∇_u∇_v w - ∇_v∇_u w - ∇_[u,v] w`, `Ric(v, w) = tr (u ↦ R(u, v)w)`, signature `(-, +, …, +)`, so de Sitter space has\n`Ric = c g` with `c > 0`. `IsLocalClass` and `PassesToOpens` are proved for it; its `LocalUniqueness`,\n`VacuumLocalUniqueness` (`Lorentz/Ricci/Vacuum.lean`), is a hypothesis, cited.",
+   "from": "T-lor-ricci 20"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| The geometry of a class of metrics, and maximal developments |\n",
+   "new": "| The geometry of a class of metrics, and maximal developments |\n| [0032](entries/0032-the-ricci-tensor.md) | pattern | The Ricci tensor and the Ricci-flat class |\n",
+   "from": "T-lor-ricci 21"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "and the\n# class of the Ricci-flat metrics itself is owed (T-lor-ricci).",
+   "new": "and the\n# class of the Ricci-flat metrics is Lorentz.IsRicciFlat (Lorentz.isLocalClass_isRicciFlat; Lorentz/Ricci/).",
+   "from": "T-lor-ricci 22"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "sbierski_theorem_3_6\", \"T-lor-ricci\", ",
+   "new": "sbierski_theorem_3_6\", \"Lorentz.isLocalClass_isRicciFlat\", ",
+   "from": "T-lor-ricci 23"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "restart_past\", \"T-lor-ricci\", ",
+   "new": "restart_past\", \"Lorentz.isLocalClass_isRicciFlat\", ",
+   "from": "T-lor-ricci 24"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Missing for a mark: the Ricci tensor (T-lor-ricci), and the ruling on the form of record.",
+   "new": "The Ricci-flat metrics are such a class P but for that hypothesis (Lorentz.isLocalClass_isRicciFlat, T-lor-ricci). Missing for a mark: the ruling on the form of record.",
+   "from": "T-lor-ricci 25"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.classDev_exists_common_extension\", ",
+   "new": "decls = [\"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", ",
+   "from": "T-lor-ricci 26 (extended)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "decls = [\"Lorentz.classDev_exists_isUniversal\", ",
+   "new": "decls = [\"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", ",
+   "from": "T-lor-ricci 27 (extended)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), ",
+   "new": "Lorentz.classDev_exists_common_extension: two developments of one spacetime M₀, not of data (ḡ, k̄), have a common extension, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). For Ric = 0: Lorentz.vacuum_exists_common_extension, over a spacetime, Lorentz.vacuum_jetClass_exists_common_extension, for a first jet, and Lorentz.vacuum_paperDev_exists_common_extension, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. Missing for the printed statement: ",
+   "from": "T-lor-ricci 28 (corrected)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). Missing for the printed statement: the Ricci-flat class (T-lor-ricci), ",
+   "new": "Lorentz.classDev_exists_isUniversal: a globally hyperbolic spacetime M₀ with a Cauchy surface (ETT's, OQ-184), in place of data (ḡ, k̄), has a maximal development, unique up to a unique isometry, for a class of smooth metrics that is local, kept by isometries, passes to open subsets and has local uniqueness (Lorentz.LocalUniqueness, a named hypothesis: for Ric = 0 a consequence of Thm 2.6, cited; for the flat metrics proved, so there no hypothesis on the class is left). The same for data given by the first jet of one development along the hypersurface (Lorentz.jetClass_*). For Ric = 0: Lorentz.vacuum_exists_isUniversal, over a spacetime, Lorentz.vacuum_jetClass_exists_isUniversalIn, for a first jet, and Lorentz.vacuum_paperDev_exists_maximal, the same with the Cauchy surfaces of the paper's proofs, by timelike curves; local uniqueness is the only hypothesis left on the class. Missing for the printed statement: ",
+   "from": "T-lor-ricci 29 (corrected)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.VacuumRestart",
+   "new": "import Lorentz.VacuumRestart\nimport Lorentz.CauchyNotions",
+   "from": "T-lor-cauchy-notions 0"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.VacuumRestart.*` | the restart",
+   "new": "| `Lorentz.CauchyNotions` | for an embedded spacelike hypersurface in a globally hyperbolic open set, C² metric: met once by every inextendible timelike curve iff a Cauchy surface of ETT; for any set, ETT's notion is the timelike one with local acausality |\n| `Lorentz.VacuumRestart.*` | the restart",
+   "from": "T-lor-cauchy-notions 1"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/TimelikeCurves.lean",
+   "old": "is not proved (OQ-114).",
+   "new": "is\n  `Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff` (`Lorentz.CauchyNotions`), for a C² metric and a globally\n  hyperbolic `W`; for other surfaces it is false (`nullStep_not_isCauchySurface`).",
+   "from": "T-lor-cauchy-notions 2"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+   "old": "inextendible piecewise smooth ones, and the two notions are not compared here.",
+   "new": "inextendible piecewise smooth ones. For a C² metric, timelike curves and a spacelike\n  hypersurface of a globally hyperbolic open set the two agree (`Lorentz.CauchyNotions`).",
+   "from": "T-lor-cauchy-notions 3 (corrected)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+   "old": "For a spacelike `S` the two notions are expected to agree; cited, not proved (OQ-184).",
+   "new": "For `g(u, du)` smooth, `S` spacelike and `U` globally hyperbolic for it, as in a GHD (`:814`), it is the notion by timelike curves (`TimeOrientation.isTimelikeCauchyOn_iff_ambient`, `Lorentz.CauchyNotions`).",
+   "from": "T-lor-cauchy-notions 4 (corrected)"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "the inextendible timelike curves, which ETT's satisfy. Null geodesics",
+   "new": "the inextendible timelike curves, which ETT's satisfy; for a spacelike hypersurface in a globally hyperbolic open set the\ntwo notions agree (`Lorentz/CauchyNotions.lean`). Null geodesics",
+   "from": "T-lor-cauchy-notions 5"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "and for smooth metrics the two agree on spacelike hypersurfaces. Sbierski's uses:",
+   "new": "and for smooth metrics the two agree on spacelike hypersurfaces of a globally hyperbolic N (ETT's sense), in Lean: Lorentz.Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff. Not covered: a metric below C², and a Σ with null tangents, which Def 2.12 allows. Sbierski's uses:",
+   "from": "T-lor-cauchy-notions 6"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "and S a Cauchy surface in ETT's sense, by causal curves (OQ-184 asks the same question for another paper).",
+   "new": "and S a Cauchy surface of U_1 for Minkowski's metric m in ETT's sense, by causal curves. For g(u_2, du_2) that sense is the one by timelike curves, S being spacelike (l.814; Lorentz.TimeOrientation.isTimelikeCauchyOn_iff_ambient, proved 2026-12-23); for m, S is not asked spacelike, and the comparison is not proved.",
+   "from": "T-lor-cauchy-notions 7"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "are proved for the timelike notion, so they do not wait on the answer. Where a result",
+   "new": "are proved for the timelike notion, so they do not wait on the answer. Evidence of 2026-12-23 (T-lor-cauchy-notions), proved in Lean, in place of « cited » above: for an embedded spacelike hypersurface in a globally hyperbolic open set of a smooth spacetime (C² is enough) the two notions agree (`Lorentz.Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`); for any set, ETT's notion is the timelike one with local acausality. Def 2.1 asks ḡ Riemannian and M globally hyperbolic, so the Cauchy surface of every development of the paper is one of ETT, and no development is lost by asking ETT's. What this leaves: « timelike curve » is read as piecewise smooth, and nothing is proved if only curves without corners are counted; surfaces with null pieces, for which the notions differ, are not in Def 2.1. Where a result",
+   "from": "T-lor-cauchy-notions 8"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "for smooth metrics the two agree on spacelike hypersurfaces. The layer-3 targets use",
+   "new": "for smooth metrics the two agree on spacelike hypersurfaces. Evidence of 2026-12-23 (T-lor-cauchy-notions): this last sentence is proved in Lean, for an embedded spacelike hypersurface, a metric of class C² and N globally hyperbolic in ETT's sense (`Lorentz.Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff`). It does not settle Defs 2.12 and 5.1, where the metric is only continuous and Σ may have null tangents: a surface with a null piece can be a Cauchy surface for the timelike curves and not for ETT (`Lorentz.nullStep_not_isCauchySurface`, a surface with corners). The layer-3 targets use",
+   "from": "T-lor-cauchy-notions 9"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0032](entries/0032-the-ricci-tensor.md) | pattern | The Ricci tensor and the Ricci-flat class |\n",
+   "new": "| [0032](entries/0032-the-ricci-tensor.md) | pattern | The Ricci tensor and the Ricci-flat class |\n| [0033](entries/0033-the-two-notions-of-cauchy-surface.md) | pattern | The two notions of Cauchy surface, and when they agree |\n",
+   "from": "T-lor-cauchy-notions 10 (corrected: order of the index)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.TimelikeData\n",
+   "new": "import Lorentz.VacuumGeometry.TimelikeData\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/TimelikeData.lean",
+   "old": "import LorentzScaffold.CauchyNotions\n",
+   "new": "import Lorentz.CauchyNotions\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/TimelikeData.lean",
+   "old": "import LorentzScaffold.VacuumGeometry.JetData\n",
+   "new": "import Lorentz.VacuumGeometry.JetData\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/VacuumGeometry/TimelikeData.lean",
+   "old": "the Ricci-flat class, `(ḡ, k̄)` and Theorem 2.6 are not here.",
+   "new": "`(ḡ, k̄)` and Theorem 2.6 are not here. For the Ricci-flat\n  class see `Lorentz/Ricci/Vacuum.lean`.",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "import LorentzScaffold.Ricci.Class\n",
+   "new": "import Lorentz.Ricci.Class\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "import LorentzScaffold.Ricci.Examples\n",
+   "new": "import Lorentz.Ricci.Examples\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Ricci/Vacuum.lean",
+   "old": "import LorentzScaffold.VacuumGeometry\n",
+   "new": "import Lorentz.VacuumGeometry\n",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass",
+   "new": "\"Lorentz.vacuum_exists_common_extension\", \"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/binder.toml",
+   "old": "\"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass",
+   "new": "\"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [",
+   "new": "label = \"mghdthm:CommonExtension\"\ndecls = [\"Lorentz.vacuum_paperDev_exists_common_extension\", \"Lorentz.vacuum_exists_common_extension\", \"Lorentz.classDev_exists_common_extension\", \"Lorentz.jetClass_exists_common_extension\", \"Lorentz.flat_exists_common_extension\", \"Causal.CBG.exists_common_extension\", \"Causal.CBG.exists_ppcm\", \"Causal.CBG.t2Space_gluing_mcghd\", \"Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.Causality.TwoPiece.globallyHyperbolic\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", ",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  },
+  {
+   "file": "papers/sbierski-mghd/certificate/curation.toml",
+   "old": "label = \"mghdthm:MGHD\"\ndecls = [\"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [",
+   "new": "label = \"mghdthm:MGHD\"\ndecls = [\"Lorentz.vacuum_paperDev_exists_maximal\", \"Lorentz.vacuum_exists_isUniversal\", \"Lorentz.classDev_exists_isUniversal\", \"Lorentz.jetClass_exists_isUniversalIn\", \"Lorentz.classDev_isUniversal_iff\", \"Lorentz.flat_exists_isUniversal\", \"Lorentz.minkowskiHalfSpace_isUniversal\", \"Causal.CBG.cbg\", \"Causal.CBG.maxDev_isUniversal\", \"Causal.CBG.Dev.IsUniversal.existsUnique_iso\", \"Causal.CBG.mcghd_cocycle\", \"Causal.CBG.maxSpace_t2\", \"Causal.Causality.ManyPiece.globallyHyperbolic\", \"Causal.CBG.FamilyGlueData.t2Space_iff_forall_not_isCorrespondingBoundaryPair\", \"Causal.CBG.Dev.isUniversal_of_small\"]\nextra_lean_files = [\"../lean-lorentz/Lorentz/Ricci/Vacuum.lean\", ",
+   "from": "T-lor-ricci AUDIT-2 (added)"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0031-the-geometry-of-a-class-of-metrics.md",
+   "when": "graduation",
+   "content": "---\nid: 0031\ntitle: \"The geometry of a class of metrics, and maximal developments\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The Causal.CBG.Geometry of a class P of smooth metrics is classGeometry hloc hopen huniq hK. State theorems over classPreGeometry P, which asks nothing of P; give (𝔊 := classGeometry hloc hopen huniq hK) to the abstract theorem in the proof.\n- A new class owes three facts: IsLocalClass, PassesToOpens, LocalUniqueness. For the metrics locally isometric to a given one the first two are isLocalClass_isLocallyIsometricTo and passesToOpens_isLocallyIsometricTo; for the flat ones the third is localUniqueness_flat.\n- Maximal over a spacetime is Dev.IsUniversal. By classDev_isUniversal_iff it is enough to give one morphism from each development; two morphisms are equal by classDev_isMorphism_eq.\n- To identify a maximal development in an example: classDev_isUniversal_of_isGeodesicallyComplete. Model: minkowskiHalfSpace_isUniversal.\n- Structures bundled in a Dev: letI for str.1.cs, haveI for str.1.man1 and str.1.man, of each development, then give the unbundled lemma its time orientations by name (τN := N.str.1.τ).\n- From morphisms near each point of a Cauchy surface to one near the surface: Causal.Causality.slabsIn (Lorentz/VacuumGeometry/SlabsIn.lean).\n- Do not import Causal.CBG.ETTSection4 for the injectivity of morphisms: it brings Causal.Flat. Use Causal.CBG.injective_of_injOn_cauchy.\n- Over a hypersurface Sig: jetClass N₀ is the class of the developments with the first jet of N₀; it does not depend on the member (jetClass_eq_jetClass_of_mem), and maximal is universal there (jetClass_isUniversalIn_iff). SurfaceRigid is classDataDev_surfaceRigid, for any class of smooth metrics.\n- With the Cauchy surfaces of the paper's proofs, by timelike curves: IsPaperDev, SameJet, paperDev_exists_common_extension, paperDev_exists_maximal (Lorentz/VacuumGeometry/TimelikeData.lean).\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0032-the-ricci-tensor.md",
+   "when": "graduation",
+   "content": "---\nid: 0032\ntitle: \"The Ricci tensor and the Ricci-flat class\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Metric.riemann and Metric.ricci are on T_x M. To compute them, choose a chart: Metric.dchart_riemann, Metric.ricci_eq_curvatureIn. On a vector space the chart is the identity: find the Christoffel map with eq_christoffel_iff, then curvature_apply and ricciTrace_apply. Models: curvedPlane_ricci, kasner_ricci.\n- Signs: R(u, v)w = [∇_u, ∇_v]w - ∇_[u,v] w, Ric(v, w) = tr (u ↦ R(u, v)w); positive on round spheres and on de Sitter space.\n- Test a curvature formula in dimension 3 or more, on a metric with distinct factors: in dimension 2 Ric is a multiple of g, and an error of index does not show.\n- To move the tensors by an isometric map: IsIsometricOn.ricci_mfderiv_of_finrank_eq (C² is enough). Independence of the chart is the case f = id, so prove one statement for a map between two arbitrary charts.\n- The class of the vacuum equation is fun M _ _ _ g ↦ IsRicciFlat M g, with isLocalClass_isRicciFlat and passesToOpens_isRicciFlat. Local uniqueness stays a hypothesis, VacuumLocalUniqueness.\n- A derivative that must be composed: name it with a type on the model spaces (let D : E →L[ℝ] E' := mfderiv ...). A type ascription is not enough: instances are searched on TangentSpace.\n- The maximal development for Ric = 0 is in Lorentz/Ricci/Vacuum.lean: vacuum_exists_isUniversal over a spacetime, vacuum_jetClass_exists_isUniversalIn and vacuum_paperDev_exists_maximal for a first jet, each under VacuumLocalUniqueness.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0033-the-two-notions-of-cauchy-surface.md",
+   "when": "graduation",
+   "content": "---\nid: 0033\ntitle: \"The two notions of Cauchy surface, and when they agree\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Spacelike, embedded, in a globally hyperbolic open W, metric C² or better: IsTimelikeCauchyOn and ETT's IsCauchySurfaceOn are the same, `Metric.IsSpacelikeHypersurface.isTimelikeCauchyOn_iff` (`_of_class` in finite regularity). State a theorem for the timelike notion, which asks less; convert when an abstract theorem asks ETT's.\n- For any set: ETT's = timelike + locally acausal, `TimeOrientation.isCauchySurfaceOn_iff_isTimelikeCauchyOn_and_isLocallyAcausal`. The counterexample without it is nullStep.\n- From a development of data: `IsDevelopmentOf.isCauchySurfaceOn`; for a common development, its three surfaces: `IsCommonDevelopment.isCauchySurface_of_isSpacelikeHypersurface`; for a metric on an open set read in the ambient space: `isTimelikeCauchyOn_iff_ambient`.\n- To show that an image is locally acausal, transfer « Cauchy surface » by `IsEMorphismOn.isCauchySurfaceOn_image_iff` and use `IsCauchySurfaceOn.isAcausalOn_of_t1_secondCountable` on the open image.\n"
+  }
+ ],
+ "graduation_notes": [
+  "Order: `edits`; move VacuumGeometry.lean, VacuumGeometry/ (with TimelikeData), CauchyNotions.lean, Ricci.lean, Ricci/ (with Vacuum) to Lorentz/; merged_graduation; new_files. Use the moved Ricci/Vacuum.lean, not the copy in T-lor-ricci/AUDIT-1.json.",
+  "merged_graduation replaces the three lists. It was simulated on the tree as it stood when this file was written. SecondFundamentalForm is not in it: its audit may change the same sentence of VacuumRestart/LocalUniqueness.lean.",
+  "Two entries add evidence to the rows OQ-184 and OQ-114 of registers/DECISIONS.md; both stay open, and whether to apply them is the master's.",
+  "Then tools/ledger_curate.py --paper for sbierski-mghd and ers-predictability, and tools/binder.py check. Not run by the audit."
+ ]
+}

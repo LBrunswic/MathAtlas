@@ -58,7 +58,8 @@ Minkowski plane without its origin is strongly causal and has a diamond that is 
 * **Definition 2.1's Cauchy surface is not treated.** Which curves it counts is open (OQ-184; OQ-114
   for timelike curves). `isAcausal_of_isCauchySurface` and `minkowskiTime_isCauchySurface` use ETT's
   `IsCauchySurface`, which counts all inextensible ETT causal curves; Sbierski's counts the
-  inextendible piecewise smooth ones, and the two notions are not compared here.
+  inextendible piecewise smooth ones. For a C² metric, timelike curves and a spacelike
+  hypersurface of a globally hyperbolic open set the two agree (`Lorentz.CauchyNotions`).
 * O'Neill's strong causality speaks of piecewise smooth causal curves. The points of the piecewise
   C¹ ones from `a` to `b` are the `z` with `a ≤ z ≤ b`, by the definition of `≤`, so
   `Causal.Causality.stronglyCausal_iff_diamond_subset` is the form for them, and
