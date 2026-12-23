@@ -419,6 +419,12 @@ import Causal.CompactSlabs
 import Causal.CauchySliceCausal
 import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal
+import Causal.UnionGloballyHyperbolic
+import Causal.Model.UnionGloballyHyperbolic
+import Causal.OpenSetDictionary
+import Causal.PastSeparation
+import Causal.CBG.A2Facts
+import Causal.StrongCausalityCriteria
 
 /-!
 # Causal — topological spacetimes

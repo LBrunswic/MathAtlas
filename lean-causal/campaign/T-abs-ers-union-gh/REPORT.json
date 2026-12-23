@@ -1,0 +1,172 @@
+{
+  "target": "T-abs-ers-union-gh",
+  "package": "T-abs-ers-union-gh",
+  "files": [
+    "scaffold/CausalScaffold/UnionGloballyHyperbolic.lean",
+    "scaffold/CausalScaffold/UnionGloballyHyperbolic/Examples.lean"
+  ],
+  "probes": [
+    "campaign/T-abs-ers-union-gh/Probe.lean"
+  ],
+  "builds": true,
+  "sorry_count": 0,
+  "axioms": {
+    "declarations_checked": 17,
+    "all": "propext, Classical.choice, Quot.sound"
+  },
+  "layer": "tools/ladder.py model_path is None for CausalScaffold.UnionGloballyHyperbolic (layer 1). Examples is a model module.",
+  "labels": [
+    {
+      "label": "T-abs-ers-union-gh (roadmap target, no paper label)",
+      "tex_lines": [],
+      "status": "closed",
+      "marked": false,
+      "decls": [
+        "Causal.Causality.globallyHyperbolicOn_iSup",
+        "Causal.Causality.globallyHyperbolicOn_iSup_of_ladder",
+        "Causal.Causality.globallyHyperbolicOn_sup",
+        "Causal.Causality.IsCauchyFamily.antisymm",
+        "Causal.Causality.IsCauchyFamily.le_iff",
+        "Causal.Causality.IsCauchyFamily.causallyConvexIn",
+        "Causal.Causality.IsCauchyFamily.isCauchySurfaceOn",
+        "Causal.Causality.IsCauchyFamily.globallyHyperbolicOn"
+      ],
+      "statement": "[T2Space M] [SecondCountableTopology M]; hW: C.AbsolutelyMinimalOn (⨆ i, U i); for all i: GloballyHyperbolicOn (U i), CausallyArcConnectedOn (U i), PushUpOn (U i), ChronalNeighboursOn (U i), IsCauchySurfaceOn (U i) S; for all i j: IsCauchySurfaceOn (U i ⊓ U j) S. Conclusion: every U i is causally convex in ⨆ U i, S is a Cauchy surface of ⨆ U i, and ⨆ U i is globally hyperbolic (its antisymmetry is the first clause of GloballyHyperbolicOn). _of_ladder: the ladder properties on M, and no hW.",
+      "hypotheses": [
+        {
+          "paper": "Hausdorff, second countable",
+          "here": "carried",
+          "note": ""
+        },
+        {
+          "paper": "each U_i globally hyperbolic, causally arc-connected, push-up, chronal neighbours",
+          "here": "carried",
+          "note": "antisymmetry, convexity and the Cauchy surface use neither push-up, nor chronal neighbours, nor compact diamonds, and only the causal half of arc-connectedness on U_i (JoinedByCurvesOn)"
+        },
+        {
+          "paper": "S a Cauchy surface of each U_i and each U_i ∩ U_j",
+          "here": "carried",
+          "note": "S ⊆ U_i is not asked"
+        },
+        {
+          "paper": "(absent from the title)",
+          "here": "strengthened",
+          "note": "C is absolutely minimal (glues) on the union. Implied by causal arc-connectedness of M or of the union, and by DEC-167. It cannot be dropped with today's axioms: timelikeLineTop_union_counterexample"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "The title omits a hypothesis: that C glues on the union (AbsolutelyMinimalOn (⨆ U i)). Without it the statement is false for the present structure Causality: Causal.timelikeLineTop_union_counterexample (timelikeLineTop, half-lines ]-∞,1[ and ]-1,+∞[, S = {0}).",
+        "No step of the sketch (1)-(6) is false once the union glues. Steps (2)-(4) are replaced by one lemma without closed curves: for A ≤ B with Cauchy surface S, z ∈ J⁺_B(S), x ∈ A and z ≤_B x give z ≤_A x (le_of_le_of_mem_Jplus); then induction along the chain that gluing gives.",
+        "The hypothesis on U_i ∩ U_j cannot be dropped: Causal.timeCylinder_union_counterexample, the flat time cylinder in every dimension d ≥ 0, with the complements of {t = 2/3} and {t = 1/3} and S = {t = 0}. The union is the whole cylinder, which is not causal.",
+        "Stronger than the title: on U_i the causal relation of the union is ≤_{U_i} (IsCauchyFamily.le_iff)."
+      ],
+      "questions": []
+    },
+    {
+      "label": "ersthm:ThmEx",
+      "tex_lines": [
+        1001,
+        1022
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "Causal.Causality.ers_theorem_4_75_globallyHyperbolic"
+      ],
+      "row_gains": "U = ⋃ DS_p is globally hyperbolic with Cauchy surface S (ghd_02_19.tex:1021, printed and not argued), and each DS_p is causally convex in U. hcaus is gone. The conclusion no longer needs Geroch (iii) ⇒ (i).",
+      "hypotheses": [
+        {
+          "paper": "causality of g(u) on U",
+          "here": "replaced",
+          "note": "hcaus (≤_U antisymmetric) is replaced by Cu.AbsolutelyMinimalOn (⨆ D i), gluing (DEC-167)"
+        },
+        {
+          "paper": "causality of g(u_p) on DS_p",
+          "here": "strengthened",
+          "note": "hglue: cau i is absolutely minimal on D i, new against ers_theorem_4_75_secondCountable; also true of every causality by DEC-167"
+        },
+        {
+          "paper": "patches and Theorem 4.64 in each component",
+          "here": "named",
+          "note": "hex, hdev (IsCauchyLocalDevelopment, which carries tarentin and the compact slabs), hcomp (RestartsIn): unchanged"
+        }
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": []
+    },
+    {
+      "label": "ersthm:ThmUMGHD",
+      "tex_lines": [
+        1031,
+        1045
+      ],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "Causal.Causality.ers_theorem_4_77_globallyHyperbolic",
+        "Causal.Causality.IsGHDevelopment"
+      ],
+      "row_gains": "U_max is globally hyperbolic with Cauchy surface S, and it is the greatest globally hyperbolic development; each development is causally convex in it. hcaus is gone.",
+      "hypotheses": [
+        {
+          "paper": "a development",
+          "here": "read",
+          "note": "IsGHDevelopment: open V ⊇ S, globally hyperbolic, S Cauchy in V, for one causality C. ers_theorem_4_77_greatest quantifies over the opens with S Cauchy only, so neither statement contains the other; M is moreover second countable here"
+        },
+        {
+          "paper": "g(u_max, du_max) Lorentzian",
+          "here": "named",
+          "note": "U_max causally arc-connected, with push-up and chronal neighbours: new hypotheses, ladder properties"
+        },
+        {
+          "paper": "Remark 4.67",
+          "here": "named",
+          "note": "hpair, for globally hyperbolic developments, unchanged"
+        },
+        {
+          "paper": "local existence",
+          "here": "named",
+          "note": "hex, unchanged"
+        }
+      ],
+      "sorries": [],
+      "findings": [
+        "ERS conclude that U_max is globally hyperbolic (ghd_02_19.tex:1042) from the unique meeting of S with inextendible timelike curves; that U_max is causal is not said there. This is no gap in the paper: for a Lorentzian metric a hypersurface met exactly once by every inextendible timelike curve gives global hyperbolicity (O'Neill, Ch. 14). In ETT that step is not available (chronological Minkowski space), and the theorem proved here replaces it, from the global hyperbolicity of the developments and Remark 4.67."
+      ],
+      "questions": []
+    }
+  ],
+  "counterexamples": [
+    "Causal.timeCylinder_union_counterexample",
+    "Causal.timelikeLineTop_union_counterexample"
+  ],
+  "instances": [
+    "Causal.timelikeLine_globallyHyperbolicOn_iSup",
+    "Causal.minkowski_globallyHyperbolicOn_sup",
+    "Causal.timelikeLine_ers_theorem_4_77_globallyHyperbolic",
+    "Causal.timelikeLine_ers_theorem_4_75_globallyHyperbolic"
+  ],
+  "extra_decls": [
+    "Causal.Causality.JoinedByCurvesOn",
+    "Causal.Causality.CausallyArcConnectedOn.joinedByCurvesOn",
+    "Causal.Causality.GloballyHyperbolicOn.joinedByCurvesOn",
+    "Causal.Causality.IsCauchySurfaceOn.isAcausalOn_of_joined",
+    "Causal.Causality.le_of_le_of_mem_Jplus",
+    "Causal.Causality.exists_mem_between_of_isCauchySurfaceOn",
+    "Causal.Causality.GloballyHyperbolicOn.isCompact_Jplus_inter_Jminus",
+    "Causal.Causality.ChronalNeighboursOn.tarentinOn",
+    "Causal.Causality.CausallyArcConnectedOn.iSup",
+    "Causal.Causality.PushUpOn.iSup",
+    "Causal.Causality.ChronalNeighboursOn.iSup",
+    "Causal.IsEMorphismOn.globallyHyperbolicOn_image"
+  ],
+  "kb_proposals": [
+    "A union of globally hyperbolic opens with S Cauchy in each piece and each overlap is globally hyperbolic: globallyHyperbolicOn_iSup, _sup for two pieces; do not carry the causality of the union (hcaus) as a hypothesis. The union must glue; causal arc-connectedness gives it.",
+    "To compare ≤ of two developments, use le_of_le_of_mem_Jplus: below a point of A, the part of J⁺_B(S) lies in A. Then argue along the chains of gluing, not along curves of the union.",
+    "A Causality without gluing (timelikeLineTop) refutes local-to-global statements: ask AbsolutelyMinimalOn of the union, not arc-connectedness of the pieces alone.",
+    "Global hyperbolicity on the image of a fundamental domain: IsEMorphismOn.globallyHyperbolicOn_image, with cylProj, cylSlab for the time cylinder."
+  ],
+  "notes": "Not addressed: ERS 4.79, 4.80 and 4.82, which the roadmap evidence also names; the theorem applies where the overlaps have S as Cauchy surface. Whether push-up and chronal neighbours are necessary for global hyperbolicity of the union is not examined. timelikeLineTop_union_counterexample uses Causal.timelikeLineTop, a new use site for step 3 of docs/GLUING-DESIGN.md: it is then to be restated about precausalities or removed, and hW, hglue become automatic. If graduated, Examples belongs under Causal/Model/ and the main module directly under Causal/."
+}

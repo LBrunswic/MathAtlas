@@ -1,0 +1,451 @@
+{
+ "target": "T-abs-lorentz-modelfree-hoist",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-lorentz-modelfree-hoist (no paper label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "A diff of the sources: OpenSetDictionary is AmbientReading/Abstract.lean with the three renamings, diamond_subset replaced by causallyConvexIn_diamond.1, and IsCommonDevelopment.edge. The bodies deleted from GloballyHyperbolic, SliceLevel and SmoothCausal/Facts are verbatim in the new modules, so the types are the same. For ConvexCausality/Abstract the comparison of type hashes is the REPORT's; here its users recompile. a2Facts_empty and Geometry.a2Facts are true and useful: the first shortens Lorentz.TimeOrientation.causality_a2Facts (tested, last lorentz_bump edit), the second replaces a check in a probe."
+  }
+ ],
+ "layer": "tools/ladder.py model_path is None for the four modules; no metric. Mathlib's Real.log only reparametrises a curve.",
+ "names": "Free in Causal, CausalScaffold, lean-lorentz's scaffold. One file importing Causal, the four modules, T-abs-ers-union-gh's two, Causal.GerochEngine, Lorentz (edited) and the three scaffolds elaborates: no name is held twice.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard, 94 constants (Probe.lean)",
+  "command": "lake env lean -DwarningAsError=true"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "StrongCausalityCriteria.lean, checklist",
+   "what": "The hypothesis J^±(x) ≠ {x} of part 3 is missing from the checklist.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "A2Facts.lean, SCOPE; REPORT, findings",
+   "what": "Two relatives of kSide_empty are not named: kSide_future (Causal.CBG.Corresponding), over a Geometry, and GX.….kSide_of_pushUp (lean-gx, GX/Lorentz/CommonSubCorrespond.lean:142).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT, findings",
+   "what": "The list of metric-free modules left in lean-lorentz omits QuasilinearFrontier/Abstract.lean, in the scaffold.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT, for_the_master",
+   "what": "No texts for the README rows, and the kb is not mentioned.",
+   "fix": "edits, merged_graduation"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Hoist/StrongCausalityCriteria.lean",
+   "old": "| strongly causal | the conclusion of 2; ✓ carried in 3 |\n",
+   "new": "| strongly causal | the conclusion of 2; ✓ carried in 3 |\n| no causal end point, `J^±(x) ≠ {x}` | ✓ carried in 3 |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Hoist/A2Facts.lean",
+   "old": "  about pairs of structures and are not in it.\n",
+   "new": "  about pairs of structures and are not in it.\n* `Causal.CBG.Geometry` has the `K`-calculus with its singular set as `kSide_future` (`Causal.CBG.Corresponding`); `kSide_empty`\n  is for one causality, without a `Geometry`.\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-lorentz-modelfree-hoist/REPORT.json",
+   "old": "To cite at lean-gx's pin bump.\"",
+   "new": "To cite at lean-gx's pin bump. Likewise GX/Lorentz/CommonSubCorrespond.lean, l. 142, kSide_of_pushUp: the K-calculus of kSide_empty, from tarentin, Z⁻ = M, causal arc-connectedness, curve extension and a Cauchy surface with compact slabs in place of chronal neighbours and the neighbourhood property.\""
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-lorentz-modelfree-hoist/REPORT.json",
+   "old": "it imports Causal.Flat.Cosmological, which is not layer 1).\"",
+   "new": "it imports Causal.Flat.Cosmological, which is not layer 1). A third is in the scaffold and graduates before the bump: QuasilinearFrontier/Abstract.lean (lean-causal imports only).\""
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-lorentz-modelfree-hoist/REPORT.json",
+   "old": "README: one row each.\"",
+   "new": "README: one row each. kb: entries 0366 to 0368, after those of T-abs-ers-union-gh. Texts: AUDIT-1.json, merged_graduation.\""
+  }
+ ],
+ "new_files": [
+  {
+   "path": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic.lean"
+  },
+  {
+   "path": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic/Examples.lean"
+  },
+  {
+   "path": "lean-causal/kb/entries/0364-union-of-developments-is-globally-hyperbolic.md",
+   "content": "---\nid: 0364\ntitle: \"A union of globally hyperbolic developments of S is globally hyperbolic\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `Causality.globallyHyperbolicOn_iSup` (two pieces: `globallyHyperbolicOn_sup`), Hausdorff and second countable: each piece globally hyperbolic, causally arc-connected, with push-up and chronal neighbours, `S` a Cauchy surface of each piece and of each overlap. Do not carry the causality of the union (`hcaus`) as a hypothesis.\n- The union must glue (`AbsolutelyMinimalOn`); causal arc-connectedness of the union gives it, that of the pieces does not: `timelikeLineTop_union_counterexample`. The overlaps cannot be dropped: `timeCylinder_union_counterexample`.\n- To compare `≤` of two developments: `Causality.le_of_le_of_mem_Jplus` (for `A ≤ B`, `z ∈ J⁺_B(S)`, `x ∈ A`, `z ≤_B x` give `z ≤_A x`), then argue along the chains of gluing, not along curves of the union.\n"
+  },
+  {
+   "path": "lean-causal/kb/entries/0365-global-hyperbolicity-of-an-injective-image.md",
+   "content": "---\nid: 0365\ntitle: \"Global hyperbolicity of the image of a fundamental domain\"\nkind: pattern\ncreated: 2026-12-23\n---\n`IsEMorphismOn.globallyHyperbolicOn_image` (`Causal.UnionGloballyHyperbolic`): a morphism injective on a globally hyperbolic open `W` makes `f(W)` globally hyperbolic, when `f(W)` glues. Its companion for Cauchy surfaces is `IsEMorphismOn.isCauchySurfaceOn_image_iff`. Example: the slabs of the time cylinder, `cylSlab_globallyHyperbolicOn`, `cylSlab_isCauchySurfaceOn` (`Causal.Model.UnionGloballyHyperbolic`).\n"
+  },
+  {
+   "path": "lean-causal/Causal/OpenSetDictionary.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/Hoist/OpenSetDictionary.lean"
+  },
+  {
+   "path": "lean-causal/Causal/PastSeparation.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/Hoist/PastSeparation.lean"
+  },
+  {
+   "path": "lean-causal/Causal/CBG/A2Facts.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/Hoist/A2Facts.lean"
+  },
+  {
+   "path": "lean-causal/Causal/StrongCausalityCriteria.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/Hoist/StrongCausalityCriteria.lean"
+  },
+  {
+   "path": "lean-causal/kb/entries/0366-open-set-properties-on-the-space.md",
+   "content": "---\nid: 0366\ntitle: \"A property on an open set W is that property of the space ↥W, both ways\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `Causal.OpenSetDictionary`: for `C` on `M`, each property on `W` (arc-connected, push-up, chronal neighbours, tarentin, globally hyperbolic, Cauchy surface, compact slabs, acausal, causally open) is that of `(C.restrict W).toSubtype`: `Causality.…_iff_toSubtype`.\n- For `C` on the space `↥W`, read in `M` by `(LocalCausality.ofOpens C).extend`: `LocalCausality.extend_ofOpens_…_iff`. On all of `M`, chronal neighbours fail as soon as `W ≠ M`, and tarentin at every non-isolated point outside `W`: ask the forms on `W`.\n"
+  },
+  {
+   "path": "lean-causal/kb/entries/0367-closed-relation-strongly-causal.md",
+   "content": "---\nid: 0367\ntitle: \"A closed causal relation gives strong causality, and no imprisoned inextensible curve\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.StrongCausalityCriteria`. Locally compact Hausdorff, causally arc-connected, causal, `≤` closed: strongly causal (`Causality.stronglyCausal_of_isClosed_le`). Strongly causal, causal, causally arc-connected, `J^±(x)` closed and `≠ {x}`: an inextensible causal curve is eventually outside every compact set, at both ends (`Causality.Inextensible.forall_notMem_of_isCompact`). O'Neill's strong causality, with diamonds or with curves, is ETT's (`stronglyCausal_iff_diamond_subset`, `CausallyArcConnected.stronglyCausal_iff_curve`).\n"
+  },
+  {
+   "path": "lean-causal/kb/entries/0368-rehearsing-a-move-between-packages.md",
+   "content": "---\nid: 0368\ntitle: \"Rehearsing a hoist and the pin bump without touching .lake\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `cp -rs` the built oleans of lean-causal into a scratch LEAN_PATH entry, remove the links to be replaced (`lean -o` writes through a link), add the new modules under their future names, and compile edited copies of the consumer with `lean -o`. The entry must hold the whole root directory `Causal`: Lean resolves a root in the first entry that has it.\n- To check that a moved declaration is unchanged, compare the hash of its type in both environments, the level parameters instantiated with fixed names. The order of the implicit binders is seen, the names of binders are not.\n"
+  }
+ ],
+ "merged_graduation": [
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "import CausalScaffold.UnionGloballyHyperbolic\n",
+   "new": "import Causal.UnionGloballyHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "`T-abs-ers-union-gh`: the models of `CausalScaffold.UnionGloballyHyperbolic`. This is\n",
+   "new": "`T-abs-ers-union-gh`: the models of `Causal.UnionGloballyHyperbolic`. This is\n"
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "* `IsEMorphismOn.globallyHyperbolicOn_image`: global hyperbolicity passes to the image under an\n  injective morphism, when the image glues.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "/-! ## 1. Transport of global hyperbolicity -/\n\n/-- **Global hyperbolicity of an open set passes to its image** under a morphism which is injective on\nit, when the image glues. -/\ntheorem IsEMorphismOn.globallyHyperbolicOn_image {M : Type u} {N : Type v} [TopologicalSpace M]\n    [TopologicalSpace N] {C : Causality M} {D : Causality N} {W : Opens M} {f : M → N}\n    (h : IsEMorphismOn C D W f) (hinj : InjOn f W) {U : Opens N} (hU : (U : Set N) = f '' W)\n    (hD : D.AbsolutelyMinimalOn U) (hG : C.GloballyHyperbolicOn W) : D.GloballyHyperbolicOn U := by\n  have hmaps : MapsTo f W U := fun x hx => by\n    show f x ∈ (U : Set N); rw [hU]; exact mem_image_of_mem f hx\n  have hle : ∀ {x y : M}, x ∈ W → y ∈ W → (D.le U (f x) (f y) ↔ C.le W x y) := fun hx hy =>\n    ⟨(h.rel_of_glues hinj le_rfl hU hD hx hy).1, fun h' => h.map_le W U le_rfl hmaps h'⟩\n  have hex : ∀ {z : N}, z ∈ U → ∃ x ∈ W, f x = z := fun {z} hz => by\n    rwa [← SetLike.mem_coe, hU] at hz\n  refine ⟨fun x y hxy hyx => ?_, fun p q => ?_⟩\n  · obtain ⟨a, ha, rfl⟩ := hex (D.le_mem_left hxy)\n    obtain ⟨b, hb, rfl⟩ := hex (D.le_mem_right hxy)\n    rw [hG.1 ((hle ha hb).1 hxy) ((hle hb ha).1 hyx)]\n  · by_cases hp : p ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hp (D.le_mem_left (mem_diamond.1 hz).1)]\n      exact isCompact_empty\n    by_cases hq : q ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hq (D.le_mem_right (mem_diamond.1 hz).2)]\n      exact isCompact_empty\n    obtain ⟨a, ha, rfl⟩ := hex hp\n    obtain ⟨b, hb, rfl⟩ := hex hq\n    have himg : D.diamond U (f a) (f b) = f '' C.diamond W a b := by\n      ext z\n      rw [mem_diamond]\n      constructor\n      · rintro ⟨h₁, h₂⟩\n        obtain ⟨c, hc, rfl⟩ := hex (D.le_mem_right h₁)\n        exact ⟨c, mem_diamond.2 ⟨(hle ha hc).1 h₁, (hle hc hb).1 h₂⟩, rfl⟩\n      · rintro ⟨c, hc, rfl⟩\n        obtain ⟨h₁, h₂⟩ := mem_diamond.1 hc\n        have hcW := C.le_mem_right h₁\n        exact ⟨(hle ha hcW).2 h₁, (hle hcW hb).2 h₂⟩\n    rw [himg]\n    exact (hG.2 a b).image_of_continuousOn\n      (h.continuousOn.mono fun c hc => C.le_mem_right (mem_diamond.1 hc).1)\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "import Causal.Ers475CauchyForm\n",
+   "new": "import Causal.Ers475CauchyForm\nimport Causal.GluedPgcd\n"
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "* Counterexamples and instances are in `CausalScaffold.UnionGloballyHyperbolic.Examples`.",
+   "new": "* Counterexamples and instances are in `Causal.Model.UnionGloballyHyperbolic`."
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "* `ers_theorem_4_77_globallyHyperbolic`, `ers_theorem_4_75_globallyHyperbolic`: the skeletons of\n",
+   "new": "* `IsEMorphismOn.globallyHyperbolicOn_image`: global hyperbolicity passes to the image under an\n  injective morphism, when the image glues.\n* `ers_theorem_4_77_globallyHyperbolic`, `ers_theorem_4_75_globallyHyperbolic`: the skeletons of\n"
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "end Causality\n\nend Causal\n",
+   "new": "end Causality\n\n/-! ## 5. Transport of global hyperbolicity -/\n\nopen Causality in\n/-- **Global hyperbolicity of an open set passes to its image** under a morphism which is injective on\nit, when the image glues. -/\ntheorem IsEMorphismOn.globallyHyperbolicOn_image {M : Type u} {N : Type v} [TopologicalSpace M]\n    [TopologicalSpace N] {C : Causality M} {D : Causality N} {W : Opens M} {f : M → N}\n    (h : IsEMorphismOn C D W f) (hinj : InjOn f W) {U : Opens N} (hU : (U : Set N) = f '' W)\n    (hD : D.AbsolutelyMinimalOn U) (hG : C.GloballyHyperbolicOn W) : D.GloballyHyperbolicOn U := by\n  have hmaps : MapsTo f W U := fun x hx => by\n    show f x ∈ (U : Set N); rw [hU]; exact mem_image_of_mem f hx\n  have hle : ∀ {x y : M}, x ∈ W → y ∈ W → (D.le U (f x) (f y) ↔ C.le W x y) := fun hx hy =>\n    ⟨(h.rel_of_glues hinj le_rfl hU hD hx hy).1, fun h' => h.map_le W U le_rfl hmaps h'⟩\n  have hex : ∀ {z : N}, z ∈ U → ∃ x ∈ W, f x = z := fun {z} hz => by\n    rwa [← SetLike.mem_coe, hU] at hz\n  refine ⟨fun x y hxy hyx => ?_, fun p q => ?_⟩\n  · obtain ⟨a, ha, rfl⟩ := hex (D.le_mem_left hxy)\n    obtain ⟨b, hb, rfl⟩ := hex (D.le_mem_right hxy)\n    rw [hG.1 ((hle ha hb).1 hxy) ((hle hb ha).1 hyx)]\n  · by_cases hp : p ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hp (D.le_mem_left (mem_diamond.1 hz).1)]\n      exact isCompact_empty\n    by_cases hq : q ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hq (D.le_mem_right (mem_diamond.1 hz).2)]\n      exact isCompact_empty\n    obtain ⟨a, ha, rfl⟩ := hex hp\n    obtain ⟨b, hb, rfl⟩ := hex hq\n    have himg : D.diamond U (f a) (f b) = f '' C.diamond W a b := by\n      ext z\n      rw [mem_diamond]\n      constructor\n      · rintro ⟨h₁, h₂⟩\n        obtain ⟨c, hc, rfl⟩ := hex (D.le_mem_right h₁)\n        exact ⟨c, mem_diamond.2 ⟨(hle ha hc).1 h₁, (hle hc hb).1 h₂⟩, rfl⟩\n      · rintro ⟨c, hc, rfl⟩\n        obtain ⟨h₁, h₂⟩ := mem_diamond.1 hc\n        have hcW := C.le_mem_right h₁\n        exact ⟨(hle ha hcW).2 h₁, (hle hcW hb).2 h₂⟩\n    rw [himg]\n    exact (hG.2 a b).image_of_continuousOn\n      (h.continuousOn.mono fun c hc => C.le_mem_right (mem_diamond.1 hc).1)\n\nend Causal\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.CauchySliceCausal\n",
+   "new": "import Causal.Model.CauchySliceCausal\nimport Causal.UnionGloballyHyperbolic\nimport Causal.Model.UnionGloballyHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |",
+   "new": "| `Causal.UnionGloballyHyperbolic`, `Causal.Model.UnionGloballyHyperbolic` | — | ETT programme, layer 1 (T-abs-ers-union-gh): on a Hausdorff, second countable space, a union of open sets, each globally hyperbolic, causally arc-connected, with push-up and chronal neighbours, with `S` a Cauchy surface of each and of each overlap, is globally hyperbolic with Cauchy surface `S`, and each member is causally convex in it, when the union glues (`globallyHyperbolicOn_iSup`, `_sup`); neither the gluing nor the overlaps can be dropped (`timelikeLineTop_union_counterexample`, `timeCylinder_union_counterexample`); Eperon–Reall–Sbierski 1802.03020 Thms 4.75 and 4.77 with global hyperbolicity concluded and without `hcaus`; nothing marked; 2026-12-23 |\n| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |"
+  },
+  {
+   "file": "lean-causal/Causal/ErsUnions.lean",
+   "old": "  which is a part of the printed conclusion assumed.\n",
+   "new": "  which is a part of the printed conclusion assumed. When the causalities glue it is not needed, and\n  `U` is GH: `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/NestedCausalities.lean",
+   "old": "* `dependenceDomainOn` is an `abbrev` of the library's",
+   "new": "* For globally hyperbolic developments, 4.77 without `hcaus` and with global hyperbolicity concluded is\n  `ers_theorem_4_77_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).\n* `dependenceDomainOn` is an `abbrev` of the library's"
+  },
+  {
+   "file": "lean-causal/Causal/Ers475CauchyForm.lean",
+   "old": "4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d)).\n",
+   "new": "4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d));\n  `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`) trades it for gluing.\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |\n",
+   "new": "| [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |\n| [0364](entries/0364-union-of-developments-is-globally-hyperbolic.md) | pattern | A union of globally hyperbolic developments of S is globally hyperbolic |\n| [0365](entries/0365-global-hyperbolicity-of-an-injective-image.md) | pattern | Global hyperbolicity of the image of a fundamental domain |\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "ett = [\"Causal.Causality.ers_theorem_4_75_secondCountable\", \"Causal.Causality.ers_theorem_4_75_eqOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_in_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.maxDevelopmentIn_eq_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCauchyLocalDevelopment\", \"Causal.Causality.IsCauchySurfaceOn.of_inter_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\"]",
+   "new": "ett = [\"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.IsCauchyFamily.globallyHyperbolicOn\", \"Causal.Causality.ers_theorem_4_75_secondCountable\", \"Causal.Causality.ers_theorem_4_75_eqOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_in_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.maxDevelopmentIn_eq_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCauchyLocalDevelopment\", \"Causal.Causality.IsCauchySurfaceOn.of_inter_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "localisation = [\"globally_hyperbolic\", \"tarentin\", \"is_causal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]",
+   "new": "localisation = [\"globally_hyperbolic\", \"tarentin\", \"absolutely_minimal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "open_localisation = [\"is_causal\"]\nopen_reason = \"is_causal: the union U = ⋃ DS_p is causal (≤_U of the patched causality antisymmetric), a part of the printed conclusion (U a GHD, :1021) assumed, as in row 4.77 (OQ-41 (d), DEC-161 (d): recorded). For a general quasilinear equation no T-loc target supplies it: Lorentz.Quasilinear.ambientCausality_isCausal needs the equation subluminal. 2026-12-23 (planning run after the wave of 7): the pieces are globally hyperbolic with Cauchy surface S in every overlap, and this gives the union causal and globally hyperbolic: layer 1, T-abs-ers-union-gh. When it is in Lean, is_causal leaves open_localisation.\"\n",
+   "new": ""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and the union causal. GH of U is not concluded (OQ-57 (c), DEC-162).",
+   "new": "and the union causal. T-abs-ers-union-gh (Causal.UnionGloballyHyperbolic, 2026-12-23): ers_theorem_4_75_globallyHyperbolic concludes that U is globally hyperbolic with Cauchy surface S, each DS_p being causally convex in U, and does not ask that U be causal: is_causal leaves the row, which until then carried it as open (DEC-161 (d)). It asks instead that g(u_p)'s causality glue on DS_p and g(u)'s on U: absolutely_minimal (DEC-167), which the ambient causality of a metric is."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\", \"T-loc-quasilinear-existence\"",
+   "new": "proves = [\"globally_hyperbolic\", \"tarentin\", \"absolutely_minimal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_absolutelyMinimalOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\", \"T-loc-quasilinear-existence\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "ett = [\"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]",
+   "new": "ett = [\"Causal.Causality.ers_theorem_4_77_globallyHyperbolic\", \"Causal.Causality.globallyHyperbolicOn_iSup\", \"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "localisation = [\"is_causal\", \"inextensible_nested\"]\nopen_localisation = [\"is_causal\"]\nopen_reason = \"is_causal is `hcaus`, the causality of the union of the developments, an added hypothesis (DEC-161 (d)) that no geometric lemma provides, as in the row of Thm 4.75. Until 2026-12-23 the quasilinear entry claimed it. 2026-12-23 (planning run after the wave of 7): superseded for globally hyperbolic pieces by T-abs-ers-union-gh (layer 1), as in the row of Thm 4.75.\"\n",
+   "new": "localisation = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\", \"inextensible_nested\"]\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "the Lean skeleton adds 'the union is causal' (`hcaus`, the row's is_causal) and concludes 'S is a Cauchy surface of the union', not GH (Geroch (iii) ⇒ (i) unproved); the added hypothesis is recorded, not dropped.",
+   "new": "the skeletons ers_theorem_4_77 and _greatest add 'the union is causal' (`hcaus`) and conclude 'S is a Cauchy surface of the union', not GH; the added hypothesis was recorded. T-abs-ers-union-gh (Causal.UnionGloballyHyperbolic, 2026-12-23): for globally hyperbolic developments, as printed, ers_theorem_4_77_globallyHyperbolic concludes that U_max is the greatest globally hyperbolic development, and does not ask that it be causal, so is_causal leaves the row; it asks that U_max be causally arc-connected, with push-up and chronal neighbours, which the ambient causality of a C¹ metric is."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proves = [\"inextensible_nested\"]\nby = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\"]",
+   "new": "proves = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\", \"inextensible_nested\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnected\", \"Lorentz.TimeOrientation.ambientCausality_pushUpOn\", \"Lorentz.TimeOrientation.ambientCausality_chronalNeighboursOn\", \"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "(d) Thm 4.77's added hypothesis (the union causal) recorded; (e)",
+   "new": "(d) Thm 4.77's added hypothesis (the union causal) recorded, and since\n# T-abs-ers-union-gh not needed for globally hyperbolic developments; (e)"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "decls = [\"Causal.Causality.ers_theorem_4_75\", ",
+   "new": "decls = [\"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_75\", "
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/ErsUnions.lean\"]",
+   "new": "extra_lean_files = [\"Causal/ErsUnions.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: local_uniqueness, slice_restart, frontier_stays_in, is_causal. Readings open: OQ-57, OQ-77.\"",
+   "new": "Open localisation: local_uniqueness, slice_restart, frontier_stays_in. Since 2026-12-23 (T-abs-ers-union-gh) the union is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked, only that the causalities glue (Causal.Causality.ers_theorem_4_75_globallyHyperbolic); still partial, local existence and the localisation hypotheses named. Readings OQ-57, OQ-77: ruled (DEC-162).\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "decls = [\"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]",
+   "new": "decls = [\"Causal.Causality.ers_theorem_4_77_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/NestedCausalities.lean\"]",
+   "new": "extra_lean_files = [\"Causal/NestedCausalities.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: inextensible_nested. Readings open: OQ-41.\"",
+   "new": "Since 2026-12-23 (T-abs-ers-union-gh) the union of the globally hyperbolic developments is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked (Causal.Causality.ers_theorem_4_77_globallyHyperbolic); still partial: local existence and the Cauchy overlaps (Remark 4.67) are named hypotheses. Reading OQ-41: ruled (DEC-161).\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in the previous entry, OQ-41 (d))\"\nstanding = [\"T2\", \"second_countable\", \"locally_connected\"]\nstatus = \"checked\"\n",
+   "new": "for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in the previous entry, OQ-41 (d); when the causalities glue it is not needed: Causal.Causality.ers_theorem_4_75_globallyHyperbolic)\"\nstanding = [\"T2\", \"second_countable\", \"locally_connected\"]\nstatus = \"checked\"\n\n# The union of globally hyperbolic developments (Causal/UnionGloballyHyperbolic.lean, T-abs-ers-union-gh):\n# [T2Space M] [SecondCountableTopology M] (U : ι → Opens M) (hW : C.AbsolutelyMinimalOn (⨆ i, U i));\n# for every i: hG : C.GloballyHyperbolicOn (U i), hC : C.CausallyArcConnectedOn (U i),\n# hP : C.PushUpOn (U i), hN : C.ChronalNeighboursOn (U i), hS : C.IsCauchySurfaceOn (U i) S;\n# hpair : ∀ i j, C.IsCauchySurfaceOn (U i ⊓ U j) S. The nodes are read on the members. S ⊆ U i is not\n# asked. hW holds when C glues (DEC-167) or is causally arc-connected on the union. Neither hW nor hpair can\n# be dropped: Causal.timelikeLineTop_union_counterexample, Causal.timeCylinder_union_counterexample\n# (Causal/Model/UnionGloballyHyperbolic.lean). Two members: Causal.Causality.globallyHyperbolicOn_sup; the\n# nodes read on M, without hW: Causal.Causality.globallyHyperbolicOn_iSup_of_ladder. It supplies « the\n# union is causal » of ERS Thms 4.75 and 4.77 for globally hyperbolic developments:\n# Causal.Causality.ers_theorem_4_75_globallyHyperbolic, ers_theorem_4_77_globallyHyperbolic.\n# Non-vacuity: Causal.timelikeLine_globallyHyperbolicOn_iSup, Causal.minkowski_globallyHyperbolicOn_sup.\n[[consequence]]\nat = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\"]\nstatement = \"the union of globally hyperbolic developments of S is globally hyperbolic: for open sets U i having the four nodes, with S a Cauchy surface of each U i and of each U i ∩ U j, the union ⋃ U i is globally hyperbolic (in particular causal) with Cauchy surface S, and each U i is causally convex in it\"\nwitness = \"Causal.Causality.globallyHyperbolicOn_iSup\"\nunder = \"the nodes read on each U i seen as a spacetime (GloballyHyperbolicOn, CausallyArcConnectedOn, PushUpOn, ChronalNeighboursOn); S a Cauchy surface of each U i and of each U i ∩ U j (IsCauchySurfaceOn), S ⊆ U i not asked; absolutely_minimal read on the union (AbsolutelyMinimalOn (⋃ U i), hW)\"\nstanding = [\"T2\", \"second_countable\"]\nstatus = \"checked\"\n",
+   "for": "ladder-keeper (T-lad-record-ers-union)"
+  },
+  {
+   "file": "lean-causal/Causal/OpenSetDictionary.lean",
+   "old": "**Scaffold; the future strict module is `Causal.OpenSetDictionary`.**\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/PastSeparation.lean",
+   "old": "**Scaffold; the future strict module is `Causal.PastSeparation`.**\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/CBG/A2Facts.lean",
+   "old": "**Scaffold; the future strict module is `Causal.CBG.A2Facts`.**\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/StrongCausalityCriteria.lean",
+   "old": "**Scaffold; the future strict module is `Causal.StrongCausalityCriteria`.**\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.UnionGloballyHyperbolic\n",
+   "new": "import Causal.Model.UnionGloballyHyperbolic\nimport Causal.OpenSetDictionary\nimport Causal.PastSeparation\nimport Causal.CBG.A2Facts\nimport Causal.StrongCausalityCriteria\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |",
+   "new": "| `Causal.OpenSetDictionary` | — | ETT programme, layer 1 (T-abs-lorentz-modelfree-hoist), from lean-lorentz: each property on an open `W` is that of the space `↥W`, for a causality of `M` (`…_iff_toSubtype`) and for one of `↥W` read in `M` (`extend_ofOpens_…`); a Cauchy surface is closed in its development; the edge hypotheses of ERS Theorem 4.64 when nothing is to be extended; 2026-12-23 |\n| `Causal.PastSeparation` | — | ETT programme, layer 1 (T-abs-lorentz-modelfree-hoist), from lean-lorentz: what the choice of the level of the time separation uses (Sbierski 1309.7591 Thm 3.6, ERS Thm 4.64 Step 4), `IsPastSeparation` and `exists_level`, with no metric; 2026-12-23 |\n| `Causal.CBG.A2Facts` | — | ETT programme, layer 1 (T-abs-lorentz-modelfree-hoist), from lean-lorentz: the facts A2 of `Causal.CBG.Geometry` for one causality, given by every `Geometry`; all of them without singular point from global hyperbolicity, causal arc-connectedness, push-up and chronal neighbours (`a2Facts_empty`); `kSide_empty`; 2026-12-23 |\n| `Causal.StrongCausalityCriteria` | — | ETT programme, layer 1 (T-abs-lorentz-modelfree-hoist), from lean-lorentz: O'Neill's strong causality is ETT's; a closed `≤` gives strong causality; an inextensible causal curve leaves every compact set at both ends; 2026-12-23 |\n| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0365](entries/0365-global-hyperbolicity-of-an-injective-image.md) | pattern | Global hyperbolicity of the image of a fundamental domain |\n",
+   "new": "| [0365](entries/0365-global-hyperbolicity-of-an-injective-image.md) | pattern | Global hyperbolicity of the image of a fundamental domain |\n| [0366](entries/0366-open-set-properties-on-the-space.md) | pattern | A property on an open set W is that property of the space ↥W, both ways |\n| [0367](entries/0367-closed-relation-strongly-causal.md) | fact | A closed causal relation gives strong causality, and no imprisoned inextensible curve |\n| [0368](entries/0368-rehearsing-a-move-between-packages.md) | pattern | Rehearsing a hoist and the pin bump without touching .lake |\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0325-open-set-as-spacetime.md",
+   "old": "(`Causality.isCauchySurfaceOn_iff_restrict_toSubtype`).",
+   "new": "(`Causality.isCauchySurfaceOn_iff_restrict_toSubtype`; `S ⊆ U` not asked, and the other properties, in `Causal.OpenSetDictionary`, kb/0366)."
+  }
+ ],
+ "lorentz_bump": {
+  "delete": [
+   "lean-lorentz/Lorentz/AmbientReading/Abstract.lean",
+   "lean-lorentz/Lorentz/ConvexCausality/Abstract.lean"
+  ],
+  "edits": [
+   {
+    "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+    "old": "import Causal.StronglyTarentin\n",
+    "new": "import Causal.StronglyTarentin\nimport Causal.StrongCausalityCriteria\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+    "old": "/-! ## Model-free lemmas -/\n\nnamespace Causal.Causality\n\nvariable {X : Type u} [TopologicalSpace X] {C : Causality X}\n\n/-- **O'Neill's strong causality is ETT's**: it is enough that the diamonds with vertices in `V`\nstay in `U`, `V` itself not being asked causally convex. The union of those diamonds is. -/\ntheorem stronglyCausal_iff_diamond_subset : C.StronglyCausal ↔\n    ∀ p : X, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ ∀ a ∈ V, ∀ b ∈ V, C.diamond ⊤ a b ⊆ U := by\n  refine ⟨fun h p U hU ↦ ?_, fun h p U hU ↦ ?_⟩\n  · obtain ⟨V, hV, hVU, hc⟩ := h p U hU\n    exact ⟨V, hV, hVU, fun a ha b hb ↦ (hc.2 a ha b hb).trans hVU⟩\n  · obtain ⟨V, hV, -, hc⟩ := h p U hU\n    refine ⟨{z | ∃ a ∈ V, ∃ b ∈ V, z ∈ C.diamond ⊤ a b}, ?_, ?_, fun _ _ ↦ trivial, ?_⟩\n    · exact Filter.mem_of_superset hV fun x hx ↦\n        ⟨x, hx, x, hx, mem_diamond.2 ⟨C.le_refl trivial, C.le_refl trivial⟩⟩\n    · rintro z ⟨a, ha, b, hb, hz⟩\n      exact hc a ha b hb hz\n    · rintro x ⟨a, ha, b', _, hx⟩ y ⟨a', _, b, hb, hy⟩ z hz\n      rw [mem_diamond] at hx hy hz\n      exact ⟨a, ha, b, hb, mem_diamond.2 ⟨C.le_trans hx.1 hz.1, C.le_trans hz.2 hy.2⟩⟩\n\n/-- **The same with curves**, in a causally arc-connected space: every causal curve with end points\nin `V` stays in `U`. This is O'Neill's wording. -/\ntheorem CausallyArcConnected.stronglyCausal_iff_curve (hC : C.CausallyArcConnected) :\n    C.StronglyCausal ↔ ∀ p : X, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ ∀ c : ℝ → X,\n      C.CausalCurveOn ⊤ c 0 1 → c 0 ∈ V → c 1 ∈ V → ∀ t ∈ Icc (0 : ℝ) 1, c t ∈ U := by\n  rw [stronglyCausal_iff_diamond_subset]\n  refine forall₃_congr fun p U _ ↦ exists_congr fun V ↦ and_congr_right fun _ ↦\n    and_congr_right fun _ ↦ ⟨fun h c hc h0 h1 t ht ↦ ?_, fun h a ha b hb z hz ↦ ?_⟩\n  · exact h _ h0 _ h1 (mem_diamond.2 ⟨hc.le_of_le le_rfl ht.1 ht.2, hc.le_of_le ht.1 ht.2 le_rfl⟩)\n  · rw [mem_diamond] at hz\n    obtain ⟨c₁, hc₁, h0, h1⟩ := (hC ⊤ le_rfl a z).1.1 hz.1\n    obtain ⟨c₂, hc₂, h0', h1'⟩ := (hC ⊤ le_rfl z b).1.1 hz.2\n    -- `c₁` over `[0, 1]`, then `c₂` over `[1, 2]`, brought back over `[0, 1]`: `z` is at `1 / 2`\n    have h₂ : CurveOn C.le ⊤ (fun t ↦ c₂ (1 * t + (-1))) 1 2 :=\n      CurveOn.comp_affine one_pos (by norm_num; exact hc₂)\n    have h₃ := CurveOn.concat C.isRelFamily_le hc₁ h₂ zero_le_one one_le_two\n      (by simp [h1, h0'])\n    have h₄ := CurveOn.comp_affine (k := 2) (m := 0) (a' := 0) (b' := 1) two_pos\n      (by norm_num; exact h₃)\n    have h₅ := h _ h₄ (by simpa [h0] using ha) (by norm_num; rwa [h1']) (1 / 2)\n      ⟨by norm_num, by norm_num⟩\n    norm_num at h₅\n    rwa [h1] at h₅\n\n/-- A space whose causality is causal has compact diamonds as soon as those of the pairs `p < q` are\ncompact: the others are empty or a point. -/\ntheorem isCompact_diamond_of_lt (hC : C.IsCausal)\n    (h : ∀ p q : X, C.le ⊤ p q → p ≠ q → IsCompact (C.diamond ⊤ p q)) (p q : X) :\n    IsCompact (C.diamond ⊤ p q) := by\n  by_cases hpq : C.le ⊤ p q\n  · by_cases hne : p = q\n    · subst hne\n      have : C.diamond ⊤ p p = {p} := by\n        ext z\n        rw [mem_diamond, mem_singleton_iff]\n        exact ⟨fun hz ↦ hC hz.2 hz.1, fun hz ↦ by rw [hz]; exact ⟨hpq, hpq⟩⟩\n      rw [this]\n      exact isCompact_singleton\n    · exact h p q hpq hne\n  · have : C.diamond ⊤ p q = ∅ := by\n      ext z\n      rw [mem_diamond]\n      exact ⟨fun hz ↦ hpq (C.le_trans hz.1 hz.2), False.elim⟩\n    rw [this]\n    exact isCompact_empty\n\nend Causal.Causality\n\n",
+    "new": ""
+   },
+   {
+    "file": "lean-lorentz/Lorentz/ConvexCausality/Relations.lean",
+    "old": "import Lorentz.GaussLemma\nimport Lorentz.ConvexCausality.Abstract\n",
+    "new": "import Lorentz.GaussLemma\nimport Lorentz.GloballyHyperbolic\nimport Causal.StrongCausalityCriteria\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/CauchyNotions.lean",
+    "old": "import Lorentz.ConvexCausality.Abstract\n",
+    "new": "import Causal.StrongCausalityCriteria\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/ConvexCausality.lean",
+    "old": "* `ConvexCausality.Abstract`: model-free. A causal causality with a closed `≤` is strongly causal, and its\n  inextensible curves are eventually outside every compact set.\n",
+    "new": "* Used from lean-causal, `Causal.StrongCausalityCriteria`: a causal causality with a closed `≤` is strongly causal,\n  and its inextensible curves are eventually outside every compact set.\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/AmbientReading.lean",
+    "old": "import Lorentz.AmbientReading.Abstract\n",
+    "new": ""
+   },
+   {
+    "file": "lean-lorentz/Lorentz/AmbientReading.lean",
+    "old": "* `Abstract`: for any causality, the properties on an open `W ⊆ M` are those of the space `↥W`. lean-causal imports only.\n",
+    "new": "* Used from lean-causal, `Causal.OpenSetDictionary`: for any causality, the properties on an open `W ⊆ M` are those of\n  the space `↥W`.\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/AmbientReading/Metric.lean",
+    "old": "import Lorentz.AmbientReading.Abstract\n",
+    "new": "import Causal.OpenSetDictionary\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/AmbientReading/Metric.lean",
+    "old": "The dictionary is `Lorentz.AmbientReading.Abstract`;",
+    "new": "The dictionary is `Causal.OpenSetDictionary`;"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/AmbientReading/Examples.lean",
+    "old": "/-- When `W` itself is a common development of `W` and `U₂`, the three edge hypotheses of Theorem 4.64 hold: the\nrestart is `W`. -/\ntheorem _root_.Causal.Causality.IsCommonDevelopment.edge {M : Type u} [TopologicalSpace M] {C : Causal.Causality M}\n    {S : Set M} {W U₂ : Opens M} {agree : Opens M → Prop} (h : C.IsCommonDevelopment S W U₂ agree W) :\n    (∃ O, C.IsCommonDevelopment S W U₂ agree O) ∧\n    (∀ O, C.IsCommonDevelopment S W U₂ agree O → C.FrontierStaysIn W S O ((W ⊓ U₂ : Opens M) : Set M)) ∧\n    ∀ O, C.IsCommonDevelopment S W U₂ agree O → C.SliceRestart W S O ((W ⊓ U₂ : Opens M) : Set M)\n      fun _ ↦ ∃ O', C.IsCommonDevelopment S W U₂ agree O' ∧ O < O' := by\n  refine ⟨⟨W, h⟩, fun O _ q _ ↦ ⟨fun _ x hx ↦ h.le ?_, fun _ x hx ↦ h.le ?_⟩, fun O hO p hp _ ↦\n    ⟨W, h, lt_of_le_of_ne (hO.le.trans inf_le_left) ?_⟩⟩\n  · obtain ⟨⟨⟨_, _, hx⟩, _⟩, _⟩ := hx; exact C.le_mem_left hx\n  · obtain ⟨⟨⟨_, _, hx⟩, _⟩, _⟩ := hx; exact C.le_mem_right hx\n  · rintro rfl\n    exact (O.isOpen.frontier_eq ▸ hp.1).2 hp.2.1\n\n",
+    "new": ""
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+    "old": "import Causal.CorrespondingSpacelike\n",
+    "new": "import Causal.CorrespondingSpacelike\nimport Causal.PastSeparation\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+    "old": "/-! ## 1. The choice of the level, for a causality and an open set -/\n\nnamespace Causal.Causality\n\nuniverse u\n\nvariable {M : Type u} [TopologicalSpace M] {C : Causality M} {A V : Opens M} {U S : Set M} {q r r₀ : M}\n  {f : M → ℝ}\n\n/-- `f` **behaves on `V` as the time separation to `q`**: continuous, positive exactly on `I⁻_V(q)`, and\nstrictly decreasing there along `≤_V` and along `≪_V`. -/\nstructure IsPastSeparation (C : Causality M) (V : Opens M) (q : M) (f : M → ℝ) : Prop where\n  continuousOn : ContinuousOn f V\n  pos_iff : ∀ r, 0 < f r ↔ C.lt V r q\n  lt_of_le : ∀ ⦃r r'⦄, C.le V r r' → C.lt V r' q → r ≠ r' → f r' < f r\n  lt_of_lt : ∀ ⦃r r'⦄, C.lt V r r' → C.lt V r' q → f r' < f r\n\n/-- **The points of the slab outside `U` below `q`**, `J⁻_A(q) ∩ Uᶜ ∩ J⁺_A(S)`: the set of Sbierski's\nLemma 3.11. -/\ndef slabOutside (C : Causality M) (A : Opens M) (U S : Set M) (q : M) : Set M :=\n  C.Jminus A {q} ∩ Uᶜ ∩ C.Jplus A S\n\ntheorem mem_slabOutside : r ∈ C.slabOutside A U S q ↔ C.le A r q ∧ r ∉ U ∧ r ∈ C.Jplus A S := by\n  simp [slabOutside, and_assoc]\n\nnamespace IsPastSeparation\n\n/-- **A point of `J⁺_A(S)` outside `U` where `f` is at least its maximum on the slab outside `U` is in\n`closure U`**: otherwise a little to its past `f` would be larger, still in `J⁺_A(S)` and outside `U`. -/\ntheorem mem_closure (hf : C.IsPastSeparation V q f) (hP : C.ChronalPastNeighbours) (hVA : V ≤ A)\n    (hSU : S ⊆ U) (hsep : ∀ y ∈ V, y ∈ C.Jplus A S \\ S → C.Jplus A S ∈ 𝓝 y)\n    (hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) (hrU : r ∉ U) (hrS : r ∈ C.Jplus A S)\n    (hpos : 0 < f r) (hle : f r₀ ≤ f r) : r ∈ closure U := by\n  by_contra hn\n  have hrq : C.lt V r q := (hf.pos_iff r).1 hpos\n  have hN : (closure U)ᶜ ∩ C.Jplus A S ∩ V ∈ 𝓝 r :=\n    inter_mem (inter_mem (isClosed_closure.isOpen_compl.mem_nhds hn)\n      (hsep r (C.lt_mem_left hrq) ⟨hrS, fun h ↦ hrU (hSU h)⟩)) (V.isOpen.mem_nhds (C.lt_mem_left hrq))\n  obtain ⟨r₁, h1, h2⟩ := hP ⟨interior _, isOpen_interior⟩ r (mem_interior_iff_mem_nhds.2 hN)\n  have h2 : C.lt ⟨_, isOpen_interior⟩ r₁ r := h2\n  obtain ⟨⟨h3, h4⟩, -⟩ := interior_subset h1\n  have h5 : C.lt V r₁ r := C.lt_mono (fun _ hx ↦ (interior_subset hx).2) h2\n  have h6 := hf.lt_of_lt h5 hrq\n  exact absurd (hmax r₁ (mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt (C.lt_trans h5 hrq)),\n    fun h ↦ h3 (subset_closure h), h4⟩)) (not_le.2 (hle.trans_lt h6))\n\n/-- **The choice of the level** (Sbierski, Thm 3.6, l. 681–691; ERS, Thm 4.64, Step 4). `K = J⁻_A(q) ∩ Uᶜ ∩\nJ⁺_A(S)` is compact, lies in `V`, and contains a point `p ≪_V q`; `S ⊆ U`; `J⁺_A(S)` is a neighbourhood of its points in\n`V ∖ S`; `C` has chronal past neighbours. Then the separation has a maximum `f r₀ > 0`\non `K`, at a point `r₀` of the frontier of `U`; in `J⁺_A(S)` the level `{f = f r₀}` is in `closure U`, and the\npoints above the level are in `U`. -/\ntheorem exists_level (hf : C.IsPastSeparation V q f) (hP : C.ChronalPastNeighbours) (hVA : V ≤ A)\n    (hSU : S ⊆ U) (hsep : ∀ y ∈ V, y ∈ C.Jplus A S \\ S → C.Jplus A S ∈ 𝓝 y)\n    (hK : IsCompact (C.slabOutside A U S q)) (hKV : C.slabOutside A U S q ⊆ V) {p : M}\n    (hpU : p ∉ U) (hpS : p ∈ C.Jplus A S) (hpq : C.lt V p q) :\n    ∃ r₀ ∈ C.slabOutside A U S q, r₀ ∈ frontier U ∧ 0 < f r₀ ∧\n      (∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) ∧\n      (∀ r ∈ C.Jplus A S, f r = f r₀ → r ∈ closure U) ∧\n      ∀ r ∈ C.Jplus A S, f r₀ < f r → r ∈ U := by\n  have hpK : p ∈ C.slabOutside A U S q :=\n    mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt hpq), hpU, hpS⟩\n  obtain ⟨r₀, h1, h2⟩ := hK.exists_isMaxOn ⟨p, hpK⟩ (hf.continuousOn.mono hKV)\n  have hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀ := fun x hx ↦ h2 hx\n  have h3 : 0 < f r₀ := ((hf.pos_iff p).2 hpq).trans_le (hmax p hpK)\n  obtain ⟨-, h4, h5⟩ := mem_slabOutside.1 h1\n  refine ⟨r₀, h1, ⟨hf.mem_closure hP hVA hSU hsep hmax h4 h5 h3 le_rfl, fun h ↦ h4 (interior_subset h)⟩,\n    h3, hmax, fun r hr he ↦ ?_, fun r hr hlt ↦ ?_⟩\n  · by_cases hrU : r ∈ U\n    · exact subset_closure hrU\n    · exact hf.mem_closure hP hVA hSU hsep hmax hrU hr (h3.trans_eq he.symm) he.ge\n  · by_contra hrU\n    exact absurd (hmax r (mem_slabOutside.2 ⟨C.le_mono hVA (C.le_of_lt ((hf.pos_iff r).1 (h3.trans hlt))),\n      hrU, hr⟩)) (not_le.2 hlt)\n\n/-- **ETT's form of (3.10) at every point of the level**: `J⁺_A(S) ∩ J⁻_A(r) ∖ {r} ⊆ U`, if `≤_A` is `≤_V`\nbetween the points of a set `W` that contains the slab outside `U` below `q`. -/\ntheorem diff_subset (hf : C.IsPastSeparation V q f) (hVA : V ≤ A) {W : Set M}\n    (hKW : C.slabOutside A U S q ⊆ W) (hW : ∀ x ∈ W, ∀ y ∈ W, C.le A x y → C.le V x y)\n    (hmax : ∀ x ∈ C.slabOutside A U S q, f x ≤ f r₀) (hrW : r ∈ W) (hpos : 0 < f r) (hle : f r₀ ≤ f r) :\n    (C.Jplus A S ∩ C.Jminus A {r}) \\ {r} ⊆ U := by\n  rintro x ⟨⟨hxS, hxr⟩, hne⟩\n  by_contra hxU\n  have hxr : C.le A x r := Precausality.mem_Jminus_singleton.1 hxr\n  have hrq := (hf.pos_iff r).1 hpos\n  have hxK : x ∈ C.slabOutside A U S q :=\n    mem_slabOutside.2 ⟨C.le_trans hxr (C.le_mono hVA (C.le_of_lt hrq)), hxU, hxS⟩\n  exact absurd (hmax x hxK) (not_le.2 (hle.trans_lt\n    (hf.lt_of_le (hW x (hKW hxK) r hrW hxr) hrq hne)))\n\n/-- The levels `{f = c}`, `c > 0`, are acausal in `V`. -/\ntheorem isAcausalOn (hf : C.IsPastSeparation V q f) {c : ℝ} (hc : 0 < c) :\n    C.IsAcausalOn V {r | f r = c} := by\n  intro x hx y hy hxy\n  by_contra hne\n  exact (hf.lt_of_le hxy ((hf.pos_iff y).1 (hc.trans_eq (Eq.symm hy))) hne).ne (Eq.trans hy (Eq.symm hx))\n\nend IsPastSeparation\n\n/-- ETT's form of (3.10) gives Sbierski's, and ERS's `IsSpacelikeBoundaryPoint`, at a frontier point of the open\nset `U` that is in `J⁺_A(S)`. `U` is not asked to be causally convex; `spacelike_iff` is the equivalence, for `U` causally convex. -/\ntheorem isSpacelikeBoundaryPoint_of_diff_subset (hU : IsOpen U)\n    (h : (C.Jplus A S ∩ C.Jminus A {r}) \\ {r} ⊆ U) (hr : r ∈ frontier U) (hrS : r ∈ C.Jplus A S) :\n    C.Jminus A {r} ∩ frontier U ∩ C.Jplus A S ⊆ {r} ∧ C.IsSpacelikeBoundaryPoint A S (frontier U) r := by\n  have h1 : C.Jminus A {r} ∩ frontier U ∩ C.Jplus A S ⊆ {r} := by\n    rintro x ⟨⟨hx1, hx2⟩, hx3⟩\n    by_contra hne\n    rw [hU.frontier_eq] at hx2\n    exact hx2.2 (h ⟨⟨hx3, hx1⟩, hne⟩)\n  refine ⟨h1, .inl (h1.antisymm ?_)⟩\n  rintro _ rfl\n  exact ⟨⟨Precausality.mem_Jminus_singleton.2 (C.le_refl (C.le_mem_right hrS.choose_spec.2)), hr⟩, hrS⟩\n\n/-- `J⁺(S) ∖ S ⊆ I⁺(S)`, when `J⁺(S)` is a neighbourhood of the points of `J⁺(S) ∖ S`. -/\ntheorem Jplus_diff_subset_Iplus (hPU : C.PushUp) (hP : C.ChronalPastNeighbours)\n    (hsep : ∀ y ∈ C.Jplus ⊤ S \\ S, C.Jplus ⊤ S ∈ 𝓝 y) : C.Jplus ⊤ S \\ S ⊆ C.Iplus ⊤ S := by\n  intro y hy\n  obtain ⟨z, h1, h2⟩ := hP ⟨interior _, isOpen_interior⟩ y (mem_interior_iff_mem_nhds.2 (hsep y hy))\n  have h2 : C.lt ⟨_, isOpen_interior⟩ z y := h2\n  obtain ⟨s, hs, hsz⟩ := interior_subset h1\n  exact ⟨s, hs, (pushUp_iff.1 hPU ⊤).2 hsz (C.lt_mono le_top h2)⟩\n\nend Causal.Causality\n\n",
+    "new": ""
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+    "old": "1. **For a causality `C`, an ambient open set `A` and a function `f`** (namespace `Causal.Causality`; no metric):\n",
+    "new": "1. **For a causality `C`, an ambient open set `A` and a function `f`** (lean-causal, `Causal.PastSeparation`; no metric):\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+    "old": "* Part 1 uses no metric. It is here because the pinned lean-causal does not move during this wave; it can move there\n  unchanged.\n",
+    "new": "* The abstract argument of part 1 is in lean-causal (`Causal.PastSeparation`); here are the metrics that satisfy it.\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SliceLevel.lean",
+    "old": "/-- **The time separation of a convex set is a past separation** in the sense of part 1. -/\n",
+    "new": "/-! ## 1. The time separation of a convex set is a past separation -/\n\n/-- **The time separation of a convex set is a past separation** in the sense of `Causal.PastSeparation`. -/\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+    "old": "import Causal.CauchySliceCausal\n",
+    "new": "import Causal.CauchySliceCausal\nimport Causal.CBG.A2Facts\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+    "old": "/-! ## 1. Model-free: the facts as one structure, and the `K`-calculus without singular point -/\n\nnamespace Causal.CBG\n\n/-- **The facts A2 of `Causal.CBG.Geometry`, for one causality** `C` with singular set `sing₀`: the bodies of\nthe eleven fields A2 of `Geometry` on a second countable `M`, in their order (`secondCountable_of_cauchy`,\nthe twelfth, is empty there). In a `Geometry` each is asked of the globally hyperbolic structures only. -/\nstructure A2Facts {M : Type u} [TopologicalSpace M] (C : Causality M) (sing₀ : Set M) : Prop where\n  causallyArcConnected : C.CausallyArcConnected\n  tarentin : C.Tarentin\n  pushUp : C.PushUp\n  stronglyTarentinFuture : C.StronglyTarentinFuture\n  stronglyTarentinPast : C.StronglyTarentinPastOff sing₀\n  chronalPastEmpty : C.ChronalPastEmptyOn sing₀\n  kPast : C.KPastOn sing₀\n  kPastDense : C.KPastDenseOn sing₀\n  timeFunction : ∃ T : M → ℝ, Continuous T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y\n  isCompact_Jplus_inter_Jminus : ∀ S : Set M, C.IsCauchySurface S → ∀ p : M,\n    IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {p})\n  isCompact_Jminus_inter_Jplus : ∀ S : Set M, C.IsCauchySurface S → ∀ p : M,\n    IsCompact (C.Jminus ⊤ S ∩ C.Jplus ⊤ {p})\n\n/-- **The `K`-calculus of a spacetime without singular point**: globally hyperbolic, push-up, chronal\nneighbours. `S` is any set such that `J⁺(S)` is a neighbourhood of the points of `J⁺(S) ∖ S` and the slabs\n`J⁺(S) ∩ J⁻(x)` are compact. -/\ntheorem kSide_empty {M : Type u} [TopologicalSpace M] [T2Space M] [FirstCountableTopology M]\n    {C : Causality M} (hG : C.GloballyHyperbolic) (hP : C.PushUp) (hN : C.ChronalNeighbours)\n    {S : Set M} (hsep : ∀ y ∈ C.Jplus ⊤ S \\ S, C.Jplus ⊤ S ∈ 𝓝 y)\n    (hK : ∀ x, IsCompact (C.Jplus ⊤ S ∩ C.Jminus ⊤ {x})) : KSide C S ∅ where\n  pushUp := hP\n  causal := hG.1\n  isClosed_Jplus := hG.isClosed_Jplus_singleton hN.tarentin\n  isClosed_Jminus := hG.isClosed_Jminus_singleton hN.tarentin\n  Kminus_reg x _ := hP.Kminus_eq_Iminus (hN.1.mem_Zminus x)\n  mem_Zminus x _ := hN.1.mem_Zminus x\n  Kminus_sing _ hx := hx.elim\n  Iminus_sing _ hx := hx.elim\n  dense x := Causality.KPastDenseOn.Jminus_subset_closure_Kminus (S := (∅ : Set M))\n    (fun _ h ↦ h.elim) hP (fun y _ ↦ hN.1.mem_Zminus y) (fun _ h ↦ h.elim) x\n  separates := hsep\n  isCompact := hK\n\nend Causal.CBG\n\n",
+    "new": ""
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+    "old": "1. `Causal.CBG.A2Facts C sing₀`: the bodies of the fields A2 of `Causal.CBG.Geometry` for one causality (DEC-311: the\n   eight consumed facts, the time function, the two slabs). `Causal.CBG.kSide_empty`: the `K`-calculus `KSide C S ∅`\n",
+    "new": "1. Used from lean-causal (module `Causal.CBG.A2Facts`): `Causal.CBG.A2Facts C sing₀`, the bodies of the fields A2 of\n   `Causal.CBG.Geometry` for one causality (DEC-311: the eight consumed facts, the time function, the two slabs), and\n   `Causal.CBG.kSide_empty`, the `K`-calculus `KSide C S ∅`\n"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+    "old": "`A2Facts` is not used by lean-causal;\n  that a `Geometry` gives it for each of its structures is checked in\n  `campaign/T-loc-smooth-causal-ladder/Probe.lean`.\n",
+    "new": "That a\n  `Geometry` gives `A2Facts` for each of its structures is `Causal.CBG.Geometry.a2Facts`.\n"
+   },
+   {
+    "file": "lean-lorentz/README.md",
+    "old": "equivalences for any causality (`Causal` namespace, to move to lean-causal), then for a metric given on `W` only",
+    "new": "equivalences for any causality (lean-causal, `Causal.OpenSetDictionary`), then for a metric given on `W` only"
+   },
+   {
+    "file": "lean-lorentz/Lorentz/SmoothCausal/Facts.lean",
+    "old": "    Causal.CBG.A2Facts τ.causality ∅ where\n  causallyArcConnected := τ.causality_causallyArcConnected\n  tarentin := τ.causality_tarentin\n  pushUp := τ.causality_pushUp hg\n  stronglyTarentinFuture := τ.causality_stronglyTarentinFuture\n  stronglyTarentinPast := τ.causality_stronglyTarentinPastOff ∅\n  chronalPastEmpty := τ.causality_chronalPastEmptyOn\n  kPast := τ.causality_kPastOn\n  kPastDense := τ.causality_kPastDenseOn\n  timeFunction := hasTimeFunction_of_globallyHyperbolic hG\n  isCompact_Jplus_inter_Jminus S hS p := by\n    rw [inter_comm]; exact (τ.causality_compactSlabs hg hG hS p).1\n  isCompact_Jminus_inter_Jplus S hS p := by\n    rw [inter_comm]; exact (τ.causality_compactSlabs hg hG hS p).2\n",
+    "new": "    Causal.CBG.A2Facts τ.causality ∅ :=\n  Causal.CBG.a2Facts_empty hG τ.causality_causallyArcConnected (τ.causality_pushUp hg)\n    τ.causality_chronalNeighbours\n"
+   }
+  ],
+  "also": "In the same commit: `rev` of Causal in lean-lorentz/lakefile.toml to the commit that holds the graduated modules, then `lake update Causal`. The REPORT's 20 edits are exact and complete; the 21st, optional, is the shorter causality_a2Facts."
+ },
+ "order": [
+  "1. T-abs-ers-union-gh/AUDIT-1.json, edits (6), not repeated here",
+  "2. edits (5)",
+  "3. new_files (11: 4 of union-gh, 7 here), moves by move_from",
+  "4. merged_graduation (31 of union-gh, the last for the ladder-keeper, then 8 here)",
+  "5. later, at the pin bump: lorentz_bump, deletions and edits in one commit"
+ ],
+ "tested": {
+  "copy": "Steps 1 to 5 were applied to a copy under /tmp, each old found once at its turn. 178 modules compiled one by one against today's lean-causal: the two of union-gh, the four here, the 153 of Lorentz with its root (two files deleted), the 19 of LorentzScaffold (C0Curves, QuasilinearFrontier, QuasilinearEquation included); 0 failures, strict ones with warningAsError. causal_import_gate.py and sorry_count.py pass on the copy.",
+  "scaffolds": "The three scaffolds import neither deleted file and use no renamed name. They were compiled where they stand, as LorentzScaffold.*, not under their graduated names.",
+  "probes": "Of the 20 Lean files under lean-lorentz/campaign, 18 compile after the bump. The other two fail for reasons the bump does not touch: T-loc-vacuum-geometry/Axioms.lean imports a scaffold module since graduated, T-loc-quasilinear-equation/AuditProbe.lean names an unknown constant of Mathlib.",
+  "with_geroch_engine": "The edits of T-abs-geroch-engine/AUDIT-1.json still find their anchors once each after the merged list."
+ },
+ "gluing_design": "No new construction site: the four modules define no Causality, and neither does union-gh. No edit of docs/GLUING-DESIGN.md.",
+ "notes": [
+  "Between the graduation and the bump lean-lorentz keeps its copies; its pin does not see the new modules, so nothing clashes.",
+  "If a graduation of the three scaffolds rewrites a line used as an anchor in lorentz_bump, that edit must be re-read: the anchors are those of today.",
+  "kb 0366 to 0368 follow 0364 and 0365 of union-gh, and the INDEX edit is anchored on the row of 0365."
+ ]
+}

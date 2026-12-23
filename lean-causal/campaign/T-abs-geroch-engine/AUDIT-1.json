@@ -1,0 +1,278 @@
+{
+ "target": "T-abs-geroch-engine",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. (iii)⇒(i) is proved with local causal closedness (ruled, DEC-148), causal openness and non-empty chronal cones added; all three are disclosed. The files say that the ruled form, without the last two, rests on a sorry and that the printed form is false."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "Private build under /tmp, lake env's lean, no lake build. GerochEngine and the examples: -DwarningAsError=true, exit 0. GerochEquiv.edited: exit 0, two sorry warnings (geroch_iii_imp_i_of_locallyCausallyClosed, geroch_iii_imp_i). GerochCauchy, GerochIIIImpI, SingularGeroch, CompactSlabsCounterexample, SingularRowsGerochEquiv, GluingModels/ModelScaffold and the root CausalScaffold rebuilt from source against it: exit 0, no new sorry (GerochCauchy and SingularRowsGerochEquiv have their own one each). SubExtension, CompactCauchy, LemmaKSCOpen taken as built: they do not import GerochEquiv. collectAxioms over the constants of the two new modules: nothing beyond propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "layer": "42 package modules in the import closure of GerochEngine, none under Minkowski, Static, SingularFlat, Flat, Model, Port.",
+  "moved": "27 declarations, names kept. Type hashes before and after, over every constant of Causal.* and CausalScaffold.*: only exists_pastUnboundedAt_frontier and not_pastUnboundedAt_of_isCauchySurface (and its match auxiliary) change, four constants go, gh_of_cauchy comes. PastNoncompactAt has the same body as the old PastUnboundedAt, checked by rfl: harmless. Bodies compared as text: five differ, as the REPORT says.",
+  "dropped": "No Lean file of lean-causal, lean-gx or lean-lorentz uses the four names outside GerochEquiv.lean. papers/bbs/NOTES-3+1.md:6906 names one, in a dated note.",
+  "gh_of_cauchy": "The statement of probe_gh's gh_of_cauchy, up to the order of the instance arguments. Each hypothesis is the library's Prop of that name and is used. NoPastEndpoint enters through sigma_separe_of_nonemptyChronalCones, to exclude x ≪ x. probe_gh compiles against lean-lorentz's pin with GerochEngine added, standard axioms.",
+  "mathematics": "Sound. (1) If J⁻(V) ∩ J⁺(S) is in no compact set for every V ∋ y, the same holds at some z ≤ y on the frontier of any small compact N ∋ y, by compactness of the closed relation on N × N. (2) Iterating on balls of half the largest admissible radius gives a decreasing chain with no limit, hence an inextensible curve all of whose points are above terms of the chain. (3) Those points are again unbounded, J⁻ of open sets being open, so the curve misses S, S being acausal: contradiction. (4) The same chain for closure J⁺(p) ∖ J⁺(p), now in a compact set, has a cluster point, a limit by strong causality: contradiction, so J⁺(p) is closed. Diamonds are then closed in a compact set. Strong causality and local causal closedness are both used and disclosed; the title's short form omits causal arc-connectedness, openness of J^± and closedness of J^±(S), which every docstring states.",
+  "necessity": "chronoMinkowski_engine_hypotheses (GerochIIIImpI) has every other hypothesis of the engine, not local causal closedness, and is not globally hyperbolic.",
+  "instances": "Genuine. Minkowski space, every dimension, slice t = 0: no hypothesis goes through global hyperbolicity (transitive constants). Timelike line: finding 1.",
+  "geroch_equiv": "The two sorry statements, the three printed forms, the ruled forms and the witness have unchanged types. (iii)⇒(i) without added hypotheses is said to be unproved, and the printed form false.",
+  "edits": "All 19 olds occur exactly once, also when applied in sequence; each curation edit falls in the row its « why » names; both curation files still parse. IsCausallyClosedOn unfolds to the lean-gx form by Iff.rfl.",
+  "scope": "The target's only files are in its campaign directory; no tracked file is modified."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-geroch-engine/GerochEngineExamples.lean:15-19",
+   "what": "False sentence. « None of them is obtained from global hyperbolicity here »: timelikeLine_stronglyCausal and timelikeLine_isCauchySurface_zero depend on timelikeLine_globallyHyperbolic (transitive constants computed). For Minkowski space the sentence is true of every hypothesis and of the slice.",
+   "fix": {
+    "replace": "`minkowski_globallyHyperbolic`): what is checked is that the hypotheses hold together. None of them\nis obtained from global hyperbolicity here: local causal closedness comes from the formula for `≤_M`\n(`timelikeLine_isClosed_le`, `minkowski_isClosed_le`).",
+    "by": "`minkowski_globallyHyperbolic`): what is checked is that the hypotheses hold together. On Minkowski\nspace none of them is obtained from global hyperbolicity. On the timelike line strong causality\n(`timelikeLine_stronglyCausal`) and the Cauchy surface `{0}` are. In both, local causal closedness\ncomes from the formula for `≤_M` (`timelikeLine_isClosed_le`, `minkowski_isClosed_le`)."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-geroch-engine/GerochEngine.lean:80-81",
+   "what": "The strict module does not say where gh_of_cauchy is instantiated, nor that its own witness takes local causal closedness from global hyperbolicity, which the examples module discloses.",
+   "fix": {
+    "replace": "* **Non-vacuity**: the timelike line, `timelikeLine_engine_hypotheses` and\n  `timelikeLine_geroch_of_locallyCausallyClosed_of_causallyOpen`.",
+    "by": "* **Non-vacuity**: the timelike line, `timelikeLine_engine_hypotheses` and\n  `timelikeLine_geroch_of_locallyCausallyClosed_of_causallyOpen`, where local causal closedness is\n  taken from global hyperbolicity. `gh_of_cauchy` on Minkowski space, with no hypothesis taken from\n  global hyperbolicity: `Causal.Model.GerochEngine`."
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-geroch-engine/GerochEngine.lean:541-542",
+   "what": "Layout only: a line of more than 100 characters in the docstring.",
+   "fix": {
+    "replace": "/-- **No point is past-unbounded (`PastNoncompactAt`) relative to `J⁺(S)`**: a past-unbounded point would start a\nchain of past-unbounded points without limit (`exists_antitone_chain`), whose inextensible curve",
+    "by": "/-- **No point is past-unbounded (`PastNoncompactAt`) relative to `J⁺(S)`**: a past-unbounded point\nwould start a chain of past-unbounded points without limit (`exists_antitone_chain`), whose\ninextensible curve"
+   }
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-geroch-engine/REPORT.json edits",
+   "what": "The pin-bump edits of lean-gx leave five mentions of GerochEquiv or of its line numbers in ParticleGHLocal.lean (l.20, 22, 291, 301) and ParticleLocalSC.lean (l.160).",
+   "fix": "Five edits added at the end of edits_atlas. ParticleGHLocal.lean:17 is inside a dated quotation of N40 and stays."
+  }
+ ],
+ "questions_for_the_master": [
+  "T-ett-geroch-engine-strict (roadmap/roadmap.toml, needs-ruling) asks which loop does this graduation, and roadmap/JOURNAL.md calls it a question for the author. No DEC row answers it in registers/DECISIONS.md. A needs-ruling target moves only on a DEC row: get the answer or its row before graduating. This is not a defect of the files.",
+  "Causal/SingularGeroch.lean:66 and Causal/Flat/FlatSpacetime.lean:697 say that GerochEquiv has one sorry; it has two, before and after this target. Correct them when those strict files are next edited."
+ ],
+ "new_files": [
+  {
+   "from": "lean-causal/campaign/T-abs-geroch-engine/GerochEngine.lean",
+   "to": "lean-causal/Causal/GerochEngine.lean",
+   "note": "apply findings 2 and 3"
+  },
+  {
+   "from": "lean-causal/campaign/T-abs-geroch-engine/GerochEngineExamples.lean",
+   "to": "lean-causal/Causal/Model/GerochEngine.lean",
+   "note": "apply finding 1"
+  },
+  {
+   "from": "lean-causal/campaign/T-abs-geroch-engine/GerochEquiv.edited.lean",
+   "to": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+   "note": "replaces the file of sha256 5074e39a0cefa7a613accf02825a42f59e203b74426feee3ab2095857fa4c77b, unchanged at the audit"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.CompactSlabsBase\n",
+   "new": "import Causal.CompactSlabsBase\nimport Causal.GerochEngine\n",
+   "when": "graduation",
+   "why": "the root imports every strict module",
+   "report_index": 1
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.CompactSlabs\n",
+   "new": "import Causal.Model.CompactSlabs\nimport Causal.Model.GerochEngine\n",
+   "when": "graduation",
+   "why": "same, for the examples",
+   "report_index": 2
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `CausalScaffold.GerochEquiv` | — | `theo:geroch`, the equivalence; one `sorry`, the cited (iii)⇒(i) |",
+   "new": "| `Causal.GerochEngine`, `Causal.Model.GerochEngine` | — | ETT programme, layer 1 (T-abs-geroch-engine): the sorry-free part of `CausalScaffold.GerochEquiv`, same full names: `LocallyCausallyClosed` (DEC-148), the engine `globallyHyperbolic_of_isCauchySurface_of_isOpen` ((iii)⇒(i) without limit curves), `gh_of_cauchy` on named properties, `geroch_of_locallyCausallyClosed_of_causallyOpen`; cites, unmarked: `theo:geroch`; instances on the timelike line and Minkowski space; 2026-12-23 |\n| `CausalScaffold.GerochEquiv` | — | `theo:geroch`, the equivalence: the form ruled by DEC-148 and the printed form (false), one `sorry` each, both (iii)⇒(i); imports `Causal.GerochEngine` |",
+   "when": "graduation",
+   "why": "module table; the old row also said one sorry, the file has two",
+   "report_index": 9
+  },
+  {
+   "file": "lean-causal/kb/entries/0279-local-causal-closedness-dec-148-is-causa.md",
+   "old": "Causality.LocallyCausallyClosed (CausalScaffold.GerochEquiv)",
+   "new": "Causality.LocallyCausallyClosed (Causal.GerochEngine)",
+   "when": "graduation",
+   "why": "kb",
+   "report_index": 10
+  },
+  {
+   "file": "lean-causal/kb/entries/0280-iii-i-without-limit-curves-or-a-time-fun.md",
+   "old": "Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen. The hypotheses are",
+   "new": "Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen (Causal.GerochEngine; on named properties Causality.gh_of_cauchy). The hypotheses are",
+   "when": "graduation",
+   "why": "kb",
+   "report_index": 11
+  },
+  {
+   "file": "lean-causal/Causal/CompactSlabs.lean",
+   "old": "  (`CausalScaffold.GerochEquiv`).\n",
+   "new": "  (`Causal.GerochEngine`), on named properties `gh_of_cauchy`.\n",
+   "when": "optional (strict docstring: rebuilds its importers)",
+   "why": "names the scaffold as the home of the engine: false after the move",
+   "report_index": 12
+  },
+  {
+   "file": "lean-causal/Causal/FlrwTypeClosedAmbient.lean",
+   "old": "shape of the scaffold's `IsCausallyClosedOn U` (`CausalScaffold.GerochEquiv`, written out here\n  because a strict module cannot import the scaffold).",
+   "new": "shape of `IsCausallyClosedOn U` (`Causal.GerochEngine`, which this module does not import),\n  written out here.",
+   "when": "optional (strict docstring: rebuilds its importers)",
+   "why": "same: the definition is strict after the move",
+   "report_index": 13
+  }
+ ],
+ "edits_atlas": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "extra_lean_files = [\"scaffold/CausalScaffold/GerochEquiv.lean\", \"Causal/Geroch.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"]",
+   "new": "extra_lean_files = [\"scaffold/CausalScaffold/GerochEquiv.lean\", \"Causal/GerochEngine.lean\", \"Causal/Geroch.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"]",
+   "when": "graduation",
+   "why": "theo:geroch: three of its decls move to Causal/GerochEngine.lean; its lean_proved_override stays partial. /atlas-team curation",
+   "report_index": 3
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal.Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen\", \"Causal.Causality.geroch_tfae_locallyCausallyClosed\"",
+   "new": "\"Causal.Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen\", \"Causal.Causality.gh_of_cauchy\", \"Causal.Causality.geroch_iii_imp_i_of_causallyOpen\", \"Causal.Causality.geroch_tfae_locallyCausallyClosed\"",
+   "when": "graduation (optional)",
+   "why": "theo:geroch: names the engine on named properties and the sorry-free (iii)⇒(i)",
+   "report_index": 4
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"scaffold/CausalScaffold/GerochIIIImpI.lean\", \"scaffold/CausalScaffold/GerochEquiv.lean\"]",
+   "new": "\"scaffold/CausalScaffold/GerochIIIImpI.lean\", \"scaffold/CausalScaffold/GerochEquiv.lean\", \"Causal/GerochEngine.lean\"]",
+   "when": "graduation",
+   "why": "theo:geroch_sing: its (iii)⇒(i) uses the engine; none of its decls moves",
+   "report_index": 5
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "four restated CBGCompact lemmas left for a hoist, kb/0047)",
+   "new": "four restated CBGCompact lemmas, dropped for those of Causal.CompactSlabsBase by T-abs-geroch-engine)",
+   "when": "graduation",
+   "why": "theo:geroch notes: the hoist is done",
+   "report_index": 6
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "the Geroch engine for the Cauchy class (lean-causal scaffold CausalScaffold/GerochEquiv.lean)",
+   "new": "the Geroch engine for the Cauchy class (lean-causal Causal/GerochEngine.lean, strict, not in lean-gx's pin yet)",
+   "when": "graduation",
+   "why": "bbsprop:ghtime blocked_on",
+   "report_index": 7
+  },
+  {
+   "file": "papers/bbs/certificate/curation.toml",
+   "old": "which with the engine itself are scaffold only in lean-causal (CausalScaffold/GerochEquiv.lean; its graduation awaits the author)",
+   "new": "which with the engine itself are strict in lean-causal (Causal/GerochEngine.lean) and wait for lean-gx's pin bump (T-gx-causal-pin-bump-geroch)",
+   "when": "graduation",
+   "why": "bbsprop:extension2 blocked_on",
+   "report_index": 8
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "Both\nare scaffold definitions of lean-causal, which a strict lean-gx module may not import; they are\nstated here verbatim, unfolded.",
+   "new": "Both\nare strict in lean-causal since `Causal.GerochEngine`; they are stated here verbatim, unfolded.",
+   "when": "pin bump of lean-gx",
+   "why": "true until lean-gx's pin contains the module",
+   "report_index": 14
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "`LocallyCausallyClosed` are lean-causal scaffold\n  definitions; the statements here are their bodies, verbatim. Once the engine is strict\n  (T-ett-geroch-engine-strict) and pinned (T-gx-causal-pin-bump-geroch), each is the definition\n  by `Iff.rfl`.",
+   "new": "`LocallyCausallyClosed` are definitions of\n  lean-causal's `Causal.GerochEngine`; the statements here are their bodies, verbatim, so each is\n  the definition by `Iff.rfl`.",
+   "when": "pin bump of lean-gx",
+   "why": "same",
+   "report_index": 15
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleLocalSC.lean",
+   "old": "the body of the scaffold `IsCausallyClosedOn` of `GerochEquiv` (l.108–113)",
+   "new": "the body of `IsCausallyClosedOn` of `Causal.GerochEngine`",
+   "when": "pin bump of lean-gx",
+   "why": "same",
+   "report_index": 16
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleLocalSC.lean",
+   "old": "`IsCausallyClosedOn` (lean-causal scaffold)",
+   "new": "`IsCausallyClosedOn` (lean-causal `Causal.GerochEngine`)",
+   "when": "pin bump of lean-gx",
+   "why": "same",
+   "report_index": 17
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/StrongCausalEscape.lean",
+   "old": "C.le U z.1 z.2}` », which a strict lean-gx module may not import; it is stated here verbatim,",
+   "new": "C.le U z.1 z.2}` »; it is stated here verbatim,",
+   "when": "pin bump of lean-gx",
+   "why": "same",
+   "report_index": 18
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/StrongCausalEscape.lean",
+   "old": "lean-causal's scaffold `IsCausallyClosedOn`\n(`scaffold/CausalScaffold/GerochEquiv.lean` l.108–110)",
+   "new": "lean-causal's `IsCausallyClosedOn`\n(`Causal/GerochEngine.lean`)",
+   "when": "pin bump of lean-gx",
+   "why": "same",
+   "report_index": 19
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "The engine's variables (lean-causal `scaffold/CausalScaffold/GerochEquiv.lean` l.587):",
+   "new": "The engine's variables (lean-causal `Causal/GerochEngine.lean`, section `Engine`):",
+   "when": "pin bump of lean-gx",
+   "why": "added by the audit: names the scaffold file as the home, or cites its lines, which move"
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "causal closedness (l.108–117): «",
+   "new": "causal closedness (section `LocalClosedness`): «",
+   "when": "pin bump of lean-gx",
+   "why": "added by the audit: names the scaffold file as the home, or cites its lines, which move"
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "`IsCausallyClosedOn U` of lean-causal's `GerochEquiv`). -/",
+   "new": "`IsCausallyClosedOn U` of lean-causal's `Causal.GerochEngine`). -/",
+   "when": "pin bump of lean-gx",
+   "why": "added by the audit: names the scaffold file as the home, or cites its lines, which move"
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleGHLocal.lean",
+   "old": "`LocallyCausallyClosed` of lean-causal's `GerochEquiv` (l.116–117), verbatim. -/",
+   "new": "`LocallyCausallyClosed` of lean-causal's `Causal.GerochEngine`, verbatim. -/",
+   "when": "pin bump of lean-gx",
+   "why": "added by the audit: names the scaffold file as the home, or cites its lines, which move"
+  },
+  {
+   "file": "lean-gx/GX/Lorentz/ParticleLocalSC.lean",
+   "old": "of lean-causal's `GerochEquiv`) and which is",
+   "new": "of lean-causal's `Causal.GerochEngine`) and which is",
+   "when": "pin bump of lean-gx",
+   "why": "added by the audit: names the scaffold file as the home, or cites its lines, which move"
+  }
+ ]
+}

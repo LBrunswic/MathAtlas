@@ -86,6 +86,8 @@ it uses, among these three: item 1 only `≤` at `M` (or at `W`); item 2 inexten
   function, spacelike level sets and their domains of dependence are named hypotheses.
 * 4.77 concludes that `S` is a Cauchy surface of the union; "globally hyperbolic" from it is
   Geroch's (iii)⇒(i), the cited and unproved step of `CausalScaffold.GerochEquiv`, not invoked.
+* For globally hyperbolic developments, 4.77 without `hcaus` and with global hyperbolicity concluded is
+  `ers_theorem_4_77_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).
 * `dependenceDomainOn` is an `abbrev` of the library's `Causality.dependenceDomain`
   (`Causal.DependenceDomain`, hoisted out of `Causal.Flat.LipschitzGraph` by
   T-abs-hoist-model-free, renamed from `Flat.dependenceDomain` by DEC-198): two-sided, as the

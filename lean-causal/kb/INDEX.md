@@ -369,3 +369,8 @@ rediscover. One fact per entry.
 | [0361](entries/0361-bool-families-of-causalities.md) | pitfall | A Bool-indexed family of causalities written with `cond` has no rfl bridge to its precausalities |
 | [0362](entries/0362-gluing-by-the-timelike-chains.md) | pattern | A causality cut out of the timelike line glues by the timelike line's chains, without curves |
 | [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |
+| [0364](entries/0364-union-of-developments-is-globally-hyperbolic.md) | pattern | A union of globally hyperbolic developments of S is globally hyperbolic |
+| [0365](entries/0365-global-hyperbolicity-of-an-injective-image.md) | pattern | Global hyperbolicity of the image of a fundamental domain |
+| [0366](entries/0366-open-set-properties-on-the-space.md) | pattern | A property on an open set W is that property of the space ↥W, both ways |
+| [0367](entries/0367-closed-relation-strongly-causal.md) | fact | A closed causal relation gives strong causality, and no imprisoned inextensible curve |
+| [0368](entries/0368-rehearsing-a-move-between-packages.md) | pattern | Rehearsing a hoist and the pin bump without touching .lake |

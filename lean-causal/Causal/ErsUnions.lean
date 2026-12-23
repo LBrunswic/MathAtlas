@@ -85,7 +85,8 @@ Cauchy surface `S_p ⊆ S`. In Theorem 4.75 each local solution `u_p` has its ow
   `CausalScaffold.GerochEquiv`). ERS do not argue the Cauchy property of `U` either
   (ghd_02_19.tex:1021–1022); it is Thm 4.77's open–closed argument, with `S` Cauchy in each
   `DS_p ∩ DS_q` (a by-product of the claim) and `≤_U` antisymmetric (ETT's component lemma),
-  which is a part of the printed conclusion assumed.
+  which is a part of the printed conclusion assumed. When the causalities glue it is not needed, and
+  `U` is GH: `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).
 * **The route of the claim.** ERS apply 4.64 to the domains of dependence `D_pS_A`, `D_qS_A`
   of a component `S_A` of `A ∩ S` and show `D_pS_A ∩ D_qS_A = A` by a boundary argument. Here
   4.64's argument is run in `A` itself (`maxDevelopmentIn_eq`): the maximal development in `A`

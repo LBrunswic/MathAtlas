@@ -77,7 +77,8 @@ checklist of `Causal.ErsUnions` stands for them.
 
 * **No label is marked.** Both rows keep the originals' named analytic inputs (Sogge's local
   existence and uniqueness, Theorem 4.64's restart located in each component, `FrontierStaysIn`;
-  OQ-57 (b)) and 4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d)).
+  OQ-57 (b)) and 4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d));
+  `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`) trades it for gluing.
 * **Why no causal arc-connectedness.** The target's title asks the trade "`S` Cauchy in the
   patch, the patch causally arc-connected" (kb/0218: deriving `IsAcausalOn` from a Cauchy surface
   needs `harc`). The originals use the acausality of `S` in `W` only to show that a union of

@@ -1,0 +1,287 @@
+{
+ "target": "T-abs-ers-union-gh",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-ers-union-gh (no paper label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "globallyHyperbolicOn_iSup: the title plus hW, disclosed. Every hypothesis is used: hW in the chains, hG for antisymmetry and compact diamonds, hC for curves and slabs, hP and hN for the slabs (hN also for tarentin), hS, hpair. S ⊆ U i is rightly not asked: a Cauchy surface of U i depends on S ∩ U i only. hW cannot be dropped with today's axioms (timelikeLineTop_union_counterexample proves every other hypothesis). It is automatic when the union is causally arc-connected (CausallyArcConnectedOn.absolutelyMinimalOn) or under DEC-167. Arc-connectedness of the pieces alone does not give it. Convexity: le_of_le_of_mem_Jplus, then induction along the chain; the proof was read and is sound."
+  },
+  {
+   "label": "ersthm:ThmEx",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. Gained against ers_theorem_4_75_secondCountable: U globally hyperbolic, each patch causally convex, no hcaus. New: the patch causalities glue (hglue) and Cu glues on U. Fair: DEC-167, and proved for the causality of a metric (Lorentz.TimeOrientation.ambientCausality_absolutelyMinimalOn)."
+  },
+  {
+   "label": "ersthm:ThmUMGHD",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. Gained against ers_theorem_4_77_greatest: the greatest globally hyperbolic development, as printed (ghd_02_19.tex:814, 1034), and no hcaus. New: the developments are globally hyperbolic (the paper's definition), M second countable, U_max causally arc-connected with push-up and chronal neighbours (in Lean for a C¹ metric: ambientCausality_*). One causality for all developments, as in the original."
+  }
+ ],
+ "layer": "model_path is None for the main module; Examples is a model module, as declared",
+ "counterexamples": "Both prove every other hypothesis. For the time cylinder, Hausdorff and second countable are instances or used in the proof (timeCylinder_t2Space), not conjuncts, and gluing follows from the stated causal arc-connectedness.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard, on the 17 declarations of Probe.lean",
+  "command": "lake env lean -DwarningAsError=true"
+ },
+ "OQ-41 (d)": {
+  "evidence_text": "T-abs-ers-union-gh (2026-12-23): for globally hyperbolic developments, the paper's definition, hcaus is not needed and the union is globally hyperbolic (Causal.Causality.ers_theorem_4_77_globallyHyperbolic, ers_theorem_4_75_globallyHyperbolic), once the causality glues (DEC-167) and, for 4.77, is causally arc-connected with push-up and chronal neighbours on the union. For developments read 'S Cauchy' only (ers_theorem_4_77_greatest) hcaus stays.",
+  "settles": "It answers the question 'may it be dropped?' for both rows. DEC-161 (d) recorded the hypothesis and is not contradicted; no ruling is needed, and none is made here."
+ },
+ "duplicates": "None in lean-causal, lean-lorentz, lean-gx for the main results. timelikeLine_isCauchySurfaceOn_zero_of_ordConnected generalises timelikeLine_isCauchySurfaceOn_of_ordConnected (Causal.Ers482Solution, bounded case): to be said in its docstring (edits). IsGHDevelopment is not IsDevelopment (Causal.ErsMughd), IsDevelopmentIn or IsCommonDevelopment: it asks global hyperbolicity.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "UnionGloballyHyperbolic.lean:612",
+   "what": "« ers_theorem_4_77_greatest without its hypothesis that the union is causal, for developments that are globally hyperbolic » omits the second countability and the three hypotheses added on the union. The checklist omits second countability.",
+   "fix": "edits 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "UnionGloballyHyperbolic.lean:642",
+   "what": "The docstring of 4.75 does not say that the earlier form asks no gluing, so that neither contains the other.",
+   "fix": "edit 3"
+  },
+  {
+   "severity": "minor",
+   "where": "Examples.lean:214",
+   "what": "The lemma generalises a strict one without saying so.",
+   "fix": "edit 4"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, ersthm:ThmUMGHD",
+   "what": "« that U_max is causal is not argued there » reads as a gap in the paper. It is none: for a Lorentzian metric the Cauchy hypersurface gives global hyperbolicity (O'Neill, Ch. 14). It should not go to the author as a finding.",
+   "fix": "edits 5, 6"
+  },
+  {
+   "severity": "minor",
+   "where": "Examples.lean:46",
+   "what": "IsEMorphismOn.globallyHyperbolicOn_image names no model and would be stranded in a model module (kb/0061).",
+   "fix": "moved to the main module in graduation"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic.lean",
+   "old": "development of `S`, and every development is causally convex in it. This is\n`ers_theorem_4_77_greatest` without its hypothesis that the union is causal, for developments that\nare globally hyperbolic.\n",
+   "new": "development of `S`, and every development is causally convex in it. Beside\n`ers_theorem_4_77_greatest`: the hypothesis that the union is causal is gone, and global hyperbolicity\nis concluded; in exchange the developments are globally hyperbolic, `M` is second countable, and\n`hC`, `hP`, `hN` are asked of the union. Neither statement contains the other.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic.lean",
+   "old": "| Theorem 4.77 | here |\n|---|---|\n",
+   "new": "| Theorem 4.77 | here |\n|---|---|\n| the background `ℝ^{d+1}` | ⚠ weakened: any Hausdorff, second countable `M` |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic.lean",
+   "old": "`ers_theorem_4_75_secondCountable` asks that `≤` of `Cu` be antisymmetric on `U = ⋃ DS_p` and concludes\nthat `S` is a Cauchy surface of `U`. Here `Cu` is asked",
+   "new": "`ers_theorem_4_75_secondCountable` asks that `≤` of `Cu` be antisymmetric on `U = ⋃ DS_p` and concludes\nthat `S` is a Cauchy surface of `U`; it asks no gluing, so neither statement contains the other. Here\n`Cu` is asked"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic/Examples.lean",
+   "old": "/-- An order-connected open set of the timelike line containing `0` has `{0}` as Cauchy surface. -/\n",
+   "new": "/-- An order-connected open set of the timelike line containing `0` has `{0}` as Cauchy surface:\n`timelikeLine_isCauchySurfaceOn_of_ordConnected` (`Causal.Ers482Solution`) without its boundedness\nhypotheses. -/\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-ers-union-gh/REPORT.json",
+   "old": "that U_max is causal is not argued there. The theorem proved here supplies it from the global hyperbolicity of the developments and Remark 4.67.",
+   "new": "that U_max is causal is not said there. This is no gap in the paper: for a Lorentzian metric a hypersurface met exactly once by every inextendible timelike curve gives global hyperbolicity (O'Neill, Ch. 14). In ETT that step is not available (chronological Minkowski space), and the theorem proved here replaces it, from the global hyperbolicity of the developments and Remark 4.67."
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-ers-union-gh/REPORT.json",
+   "old": "so neither statement contains the other\"",
+   "new": "so neither statement contains the other; M is moreover second countable here\""
+  }
+ ],
+ "new_files": [
+  {
+   "path": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic.lean"
+  },
+  {
+   "path": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "move_from": "lean-causal/scaffold/CausalScaffold/UnionGloballyHyperbolic/Examples.lean"
+  },
+  {
+   "path": "lean-causal/kb/entries/0364-union-of-developments-is-globally-hyperbolic.md",
+   "content": "---\nid: 0364\ntitle: \"A union of globally hyperbolic developments of S is globally hyperbolic\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `Causality.globallyHyperbolicOn_iSup` (two pieces: `globallyHyperbolicOn_sup`), Hausdorff and second countable: each piece globally hyperbolic, causally arc-connected, with push-up and chronal neighbours, `S` a Cauchy surface of each piece and of each overlap. Do not carry the causality of the union (`hcaus`) as a hypothesis.\n- The union must glue (`AbsolutelyMinimalOn`); causal arc-connectedness of the union gives it, that of the pieces does not: `timelikeLineTop_union_counterexample`. The overlaps cannot be dropped: `timeCylinder_union_counterexample`.\n- To compare `≤` of two developments: `Causality.le_of_le_of_mem_Jplus` (for `A ≤ B`, `z ∈ J⁺_B(S)`, `x ∈ A`, `z ≤_B x` give `z ≤_A x`), then argue along the chains of gluing, not along curves of the union.\n"
+  },
+  {
+   "path": "lean-causal/kb/entries/0365-global-hyperbolicity-of-an-injective-image.md",
+   "content": "---\nid: 0365\ntitle: \"Global hyperbolicity of the image of a fundamental domain\"\nkind: pattern\ncreated: 2026-12-23\n---\n`IsEMorphismOn.globallyHyperbolicOn_image` (`Causal.UnionGloballyHyperbolic`): a morphism injective on a globally hyperbolic open `W` makes `f(W)` globally hyperbolic, when `f(W)` glues. Its companion for Cauchy surfaces is `IsEMorphismOn.isCauchySurfaceOn_image_iff`. Example: the slabs of the time cylinder, `cylSlab_globallyHyperbolicOn`, `cylSlab_isCauchySurfaceOn` (`Causal.Model.UnionGloballyHyperbolic`).\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "import CausalScaffold.UnionGloballyHyperbolic\n",
+   "new": "import Causal.UnionGloballyHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "`T-abs-ers-union-gh`: the models of `CausalScaffold.UnionGloballyHyperbolic`. This is\n",
+   "new": "`T-abs-ers-union-gh`: the models of `Causal.UnionGloballyHyperbolic`. This is\n"
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "* `IsEMorphismOn.globallyHyperbolicOn_image`: global hyperbolicity passes to the image under an\n  injective morphism, when the image glues.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/Model/UnionGloballyHyperbolic.lean",
+   "old": "/-! ## 1. Transport of global hyperbolicity -/\n\n/-- **Global hyperbolicity of an open set passes to its image** under a morphism which is injective on\nit, when the image glues. -/\ntheorem IsEMorphismOn.globallyHyperbolicOn_image {M : Type u} {N : Type v} [TopologicalSpace M]\n    [TopologicalSpace N] {C : Causality M} {D : Causality N} {W : Opens M} {f : M → N}\n    (h : IsEMorphismOn C D W f) (hinj : InjOn f W) {U : Opens N} (hU : (U : Set N) = f '' W)\n    (hD : D.AbsolutelyMinimalOn U) (hG : C.GloballyHyperbolicOn W) : D.GloballyHyperbolicOn U := by\n  have hmaps : MapsTo f W U := fun x hx => by\n    show f x ∈ (U : Set N); rw [hU]; exact mem_image_of_mem f hx\n  have hle : ∀ {x y : M}, x ∈ W → y ∈ W → (D.le U (f x) (f y) ↔ C.le W x y) := fun hx hy =>\n    ⟨(h.rel_of_glues hinj le_rfl hU hD hx hy).1, fun h' => h.map_le W U le_rfl hmaps h'⟩\n  have hex : ∀ {z : N}, z ∈ U → ∃ x ∈ W, f x = z := fun {z} hz => by\n    rwa [← SetLike.mem_coe, hU] at hz\n  refine ⟨fun x y hxy hyx => ?_, fun p q => ?_⟩\n  · obtain ⟨a, ha, rfl⟩ := hex (D.le_mem_left hxy)\n    obtain ⟨b, hb, rfl⟩ := hex (D.le_mem_right hxy)\n    rw [hG.1 ((hle ha hb).1 hxy) ((hle hb ha).1 hyx)]\n  · by_cases hp : p ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hp (D.le_mem_left (mem_diamond.1 hz).1)]\n      exact isCompact_empty\n    by_cases hq : q ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hq (D.le_mem_right (mem_diamond.1 hz).2)]\n      exact isCompact_empty\n    obtain ⟨a, ha, rfl⟩ := hex hp\n    obtain ⟨b, hb, rfl⟩ := hex hq\n    have himg : D.diamond U (f a) (f b) = f '' C.diamond W a b := by\n      ext z\n      rw [mem_diamond]\n      constructor\n      · rintro ⟨h₁, h₂⟩\n        obtain ⟨c, hc, rfl⟩ := hex (D.le_mem_right h₁)\n        exact ⟨c, mem_diamond.2 ⟨(hle ha hc).1 h₁, (hle hc hb).1 h₂⟩, rfl⟩\n      · rintro ⟨c, hc, rfl⟩\n        obtain ⟨h₁, h₂⟩ := mem_diamond.1 hc\n        have hcW := C.le_mem_right h₁\n        exact ⟨(hle ha hcW).2 h₁, (hle hcW hb).2 h₂⟩\n    rw [himg]\n    exact (hG.2 a b).image_of_continuousOn\n      (h.continuousOn.mono fun c hc => C.le_mem_right (mem_diamond.1 hc).1)\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "import Causal.Ers475CauchyForm\n",
+   "new": "import Causal.Ers475CauchyForm\nimport Causal.GluedPgcd\n"
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "* Counterexamples and instances are in `CausalScaffold.UnionGloballyHyperbolic.Examples`.",
+   "new": "* Counterexamples and instances are in `Causal.Model.UnionGloballyHyperbolic`."
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "* `ers_theorem_4_77_globallyHyperbolic`, `ers_theorem_4_75_globallyHyperbolic`: the skeletons of\n",
+   "new": "* `IsEMorphismOn.globallyHyperbolicOn_image`: global hyperbolicity passes to the image under an\n  injective morphism, when the image glues.\n* `ers_theorem_4_77_globallyHyperbolic`, `ers_theorem_4_75_globallyHyperbolic`: the skeletons of\n"
+  },
+  {
+   "file": "lean-causal/Causal/UnionGloballyHyperbolic.lean",
+   "old": "end Causality\n\nend Causal\n",
+   "new": "end Causality\n\n/-! ## 5. Transport of global hyperbolicity -/\n\nopen Causality in\n/-- **Global hyperbolicity of an open set passes to its image** under a morphism which is injective on\nit, when the image glues. -/\ntheorem IsEMorphismOn.globallyHyperbolicOn_image {M : Type u} {N : Type v} [TopologicalSpace M]\n    [TopologicalSpace N] {C : Causality M} {D : Causality N} {W : Opens M} {f : M → N}\n    (h : IsEMorphismOn C D W f) (hinj : InjOn f W) {U : Opens N} (hU : (U : Set N) = f '' W)\n    (hD : D.AbsolutelyMinimalOn U) (hG : C.GloballyHyperbolicOn W) : D.GloballyHyperbolicOn U := by\n  have hmaps : MapsTo f W U := fun x hx => by\n    show f x ∈ (U : Set N); rw [hU]; exact mem_image_of_mem f hx\n  have hle : ∀ {x y : M}, x ∈ W → y ∈ W → (D.le U (f x) (f y) ↔ C.le W x y) := fun hx hy =>\n    ⟨(h.rel_of_glues hinj le_rfl hU hD hx hy).1, fun h' => h.map_le W U le_rfl hmaps h'⟩\n  have hex : ∀ {z : N}, z ∈ U → ∃ x ∈ W, f x = z := fun {z} hz => by\n    rwa [← SetLike.mem_coe, hU] at hz\n  refine ⟨fun x y hxy hyx => ?_, fun p q => ?_⟩\n  · obtain ⟨a, ha, rfl⟩ := hex (D.le_mem_left hxy)\n    obtain ⟨b, hb, rfl⟩ := hex (D.le_mem_right hxy)\n    rw [hG.1 ((hle ha hb).1 hxy) ((hle hb ha).1 hyx)]\n  · by_cases hp : p ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hp (D.le_mem_left (mem_diamond.1 hz).1)]\n      exact isCompact_empty\n    by_cases hq : q ∈ U\n    swap\n    · rw [eq_empty_of_forall_notMem fun z hz => hq (D.le_mem_right (mem_diamond.1 hz).2)]\n      exact isCompact_empty\n    obtain ⟨a, ha, rfl⟩ := hex hp\n    obtain ⟨b, hb, rfl⟩ := hex hq\n    have himg : D.diamond U (f a) (f b) = f '' C.diamond W a b := by\n      ext z\n      rw [mem_diamond]\n      constructor\n      · rintro ⟨h₁, h₂⟩\n        obtain ⟨c, hc, rfl⟩ := hex (D.le_mem_right h₁)\n        exact ⟨c, mem_diamond.2 ⟨(hle ha hc).1 h₁, (hle hc hb).1 h₂⟩, rfl⟩\n      · rintro ⟨c, hc, rfl⟩\n        obtain ⟨h₁, h₂⟩ := mem_diamond.1 hc\n        have hcW := C.le_mem_right h₁\n        exact ⟨(hle ha hcW).2 h₁, (hle hcW hb).2 h₂⟩\n    rw [himg]\n    exact (hG.2 a b).image_of_continuousOn\n      (h.continuousOn.mono fun c hc => C.le_mem_right (mem_diamond.1 hc).1)\n\nend Causal\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.CauchySliceCausal\n",
+   "new": "import Causal.Model.CauchySliceCausal\nimport Causal.UnionGloballyHyperbolic\nimport Causal.Model.UnionGloballyHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |",
+   "new": "| `Causal.UnionGloballyHyperbolic`, `Causal.Model.UnionGloballyHyperbolic` | — | ETT programme, layer 1 (T-abs-ers-union-gh): on a Hausdorff, second countable space, a union of open sets, each globally hyperbolic, causally arc-connected, with push-up and chronal neighbours, with `S` a Cauchy surface of each and of each overlap, is globally hyperbolic with Cauchy surface `S`, and each member is causally convex in it, when the union glues (`globallyHyperbolicOn_iSup`, `_sup`); neither the gluing nor the overlaps can be dropped (`timelikeLineTop_union_counterexample`, `timeCylinder_union_counterexample`); Eperon–Reall–Sbierski 1802.03020 Thms 4.75 and 4.77 with global hyperbolicity concluded and without `hcaus`; nothing marked; 2026-12-23 |\n| `Causal.CauchySliceCausal`, `Causal.Model.CauchySliceCausal` | — |"
+  },
+  {
+   "file": "lean-causal/Causal/ErsUnions.lean",
+   "old": "  which is a part of the printed conclusion assumed.\n",
+   "new": "  which is a part of the printed conclusion assumed. When the causalities glue it is not needed, and\n  `U` is GH: `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/NestedCausalities.lean",
+   "old": "* `dependenceDomainOn` is an `abbrev` of the library's",
+   "new": "* For globally hyperbolic developments, 4.77 without `hcaus` and with global hyperbolicity concluded is\n  `ers_theorem_4_77_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`).\n* `dependenceDomainOn` is an `abbrev` of the library's"
+  },
+  {
+   "file": "lean-causal/Causal/Ers475CauchyForm.lean",
+   "old": "4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d)).\n",
+   "new": "4.75 keeps `hcaus`, a part of the printed conclusion assumed (OQ-41 (d));\n  `ers_theorem_4_75_globallyHyperbolic` (`Causal.UnionGloballyHyperbolic`) trades it for gluing.\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |\n",
+   "new": "| [0363](entries/0363-openness-clauses-behind-a-precausality.md) | pitfall | Rebuilding a causality on a named precausality: what breaks in the openness clauses |\n| [0364](entries/0364-union-of-developments-is-globally-hyperbolic.md) | pattern | A union of globally hyperbolic developments of S is globally hyperbolic |\n| [0365](entries/0365-global-hyperbolicity-of-an-injective-image.md) | pattern | Global hyperbolicity of the image of a fundamental domain |\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "ett = [\"Causal.Causality.ers_theorem_4_75_secondCountable\", \"Causal.Causality.ers_theorem_4_75_eqOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_in_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.maxDevelopmentIn_eq_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCauchyLocalDevelopment\", \"Causal.Causality.IsCauchySurfaceOn.of_inter_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\"]",
+   "new": "ett = [\"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.IsCauchyFamily.globallyHyperbolicOn\", \"Causal.Causality.ers_theorem_4_75_secondCountable\", \"Causal.Causality.ers_theorem_4_75_eqOn_secondCountable\", \"Causal.Causality.ers_theorem_4_64_in_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.maxDevelopmentIn_eq_of_isCauchySurfaceOn_secondCountable\", \"Causal.Causality.IsCauchyLocalDevelopment\", \"Causal.Causality.IsCauchySurfaceOn.of_inter_eq\", \"Causal.Causality.isCauchySurfaceOn_iSup_of_inf\", \"Causal.Causality.isCauchySurfaceOn_of_componentOpens\", \"Causal.Causality.ers_theorem_4_75\", \"Causal.Causality.ers_theorem_4_75_eqOn\", \"Causal.Causality.ers_theorem_4_64_in\", \"Causal.Causality.maxDevelopmentIn_eq\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "localisation = [\"globally_hyperbolic\", \"tarentin\", \"is_causal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]",
+   "new": "localisation = [\"globally_hyperbolic\", \"tarentin\", \"absolutely_minimal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "open_localisation = [\"is_causal\"]\nopen_reason = \"is_causal: the union U = ⋃ DS_p is causal (≤_U of the patched causality antisymmetric), a part of the printed conclusion (U a GHD, :1021) assumed, as in row 4.77 (OQ-41 (d), DEC-161 (d): recorded). For a general quasilinear equation no T-loc target supplies it: Lorentz.Quasilinear.ambientCausality_isCausal needs the equation subluminal. 2026-12-23 (planning run after the wave of 7): the pieces are globally hyperbolic with Cauchy surface S in every overlap, and this gives the union causal and globally hyperbolic: layer 1, T-abs-ers-union-gh. When it is in Lean, is_causal leaves open_localisation.\"\n",
+   "new": ""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "and the union causal. GH of U is not concluded (OQ-57 (c), DEC-162).",
+   "new": "and the union causal. T-abs-ers-union-gh (Causal.UnionGloballyHyperbolic, 2026-12-23): ers_theorem_4_75_globallyHyperbolic concludes that U is globally hyperbolic with Cauchy surface S, each DS_p being causally convex in U, and does not ask that U be causal: is_causal leaves the row, which until then carried it as open (DEC-161 (d)). It asks instead that g(u_p)'s causality glue on DS_p and g(u)'s on U: absolutely_minimal (DEC-167), which the ambient causality of a metric is."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proves = [\"globally_hyperbolic\", \"tarentin\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\", \"T-loc-quasilinear-existence\"",
+   "new": "proves = [\"globally_hyperbolic\", \"tarentin\", \"absolutely_minimal\", \"local_uniqueness\", \"slice_restart\", \"frontier_stays_in\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.Quasilinear.ambient_facts_of_contDiffOn\", \"Lorentz.TimeOrientation.ambientCausality_tarentinOn\", \"Lorentz.TimeOrientation.ambientCausality_absolutelyMinimalOn\", \"T-loc-quasilinear-slice\", \"T-loc-quasilinear-local-development\", \"T-lor-linear-wave-uniqueness\", \"T-loc-quasilinear-existence\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "ett = [\"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]",
+   "new": "ett = [\"Causal.Causality.ers_theorem_4_77_globallyHyperbolic\", \"Causal.Causality.globallyHyperbolicOn_iSup\", \"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "localisation = [\"is_causal\", \"inextensible_nested\"]\nopen_localisation = [\"is_causal\"]\nopen_reason = \"is_causal is `hcaus`, the causality of the union of the developments, an added hypothesis (DEC-161 (d)) that no geometric lemma provides, as in the row of Thm 4.75. Until 2026-12-23 the quasilinear entry claimed it. 2026-12-23 (planning run after the wave of 7): superseded for globally hyperbolic pieces by T-abs-ers-union-gh (layer 1), as in the row of Thm 4.75.\"\n",
+   "new": "localisation = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\", \"inextensible_nested\"]\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "the Lean skeleton adds 'the union is causal' (`hcaus`, the row's is_causal) and concludes 'S is a Cauchy surface of the union', not GH (Geroch (iii) ⇒ (i) unproved); the added hypothesis is recorded, not dropped.",
+   "new": "the skeletons ers_theorem_4_77 and _greatest add 'the union is causal' (`hcaus`) and conclude 'S is a Cauchy surface of the union', not GH; the added hypothesis was recorded. T-abs-ers-union-gh (Causal.UnionGloballyHyperbolic, 2026-12-23): for globally hyperbolic developments, as printed, ers_theorem_4_77_globallyHyperbolic concludes that U_max is the greatest globally hyperbolic development, and does not ask that it be causal, so is_causal leaves the row; it asks that U_max be causally arc-connected, with push-up and chronal neighbours, which the ambient causality of a C¹ metric is."
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "proves = [\"inextensible_nested\"]\nby = [\"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\"]",
+   "new": "proves = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\", \"inextensible_nested\"]\nby = [\"Lorentz.TimeOrientation.ambientCausality_globallyHyperbolicOn_iff\", \"Lorentz.TimeOrientation.ambientCausality_causallyArcConnected\", \"Lorentz.TimeOrientation.ambientCausality_pushUpOn\", \"Lorentz.TimeOrientation.ambientCausality_chronalNeighboursOn\", \"Lorentz.Quasilinear.IsTimelikeField.fieldLines_isCausal\", \"Lorentz.Quasilinear.inextensibleNestedOn_fieldLines_or_dual\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "(d) Thm 4.77's added hypothesis (the union causal) recorded; (e)",
+   "new": "(d) Thm 4.77's added hypothesis (the union causal) recorded, and since\n# T-abs-ers-union-gh not needed for globally hyperbolic developments; (e)"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "decls = [\"Causal.Causality.ers_theorem_4_75\", ",
+   "new": "decls = [\"Causal.Causality.ers_theorem_4_75_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_75\", "
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/ErsUnions.lean\"]",
+   "new": "extra_lean_files = [\"Causal/ErsUnions.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: local_uniqueness, slice_restart, frontier_stays_in, is_causal. Readings open: OQ-57, OQ-77.\"",
+   "new": "Open localisation: local_uniqueness, slice_restart, frontier_stays_in. Since 2026-12-23 (T-abs-ers-union-gh) the union is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked, only that the causalities glue (Causal.Causality.ers_theorem_4_75_globallyHyperbolic); still partial, local existence and the localisation hypotheses named. Readings OQ-57, OQ-77: ruled (DEC-162).\""
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "decls = [\"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]",
+   "new": "decls = [\"Causal.Causality.ers_theorem_4_77_globallyHyperbolic\", \"Causal.Causality.ers_theorem_4_77\", \"Causal.Causality.ers_theorem_4_77_greatest\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/NestedCausalities.lean\"]",
+   "new": "extra_lean_files = [\"Causal/NestedCausalities.lean\", \"Causal/UnionGloballyHyperbolic.lean\"]"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/curation.toml",
+   "old": "Open localisation: inextensible_nested. Readings open: OQ-41.\"",
+   "new": "Since 2026-12-23 (T-abs-ers-union-gh) the union of the globally hyperbolic developments is concluded globally hyperbolic with Cauchy surface S, and its causality is not asked (Causal.Causality.ers_theorem_4_77_globallyHyperbolic); still partial: local existence and the Cauchy overlaps (Remark 4.67) are named hypotheses. Reading OQ-41: ruled (DEC-161).\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in the previous entry, OQ-41 (d))\"\nstanding = [\"T2\", \"second_countable\", \"locally_connected\"]\nstatus = \"checked\"\n",
+   "new": "for the conclusion's causality Cu (agreeing with each cau i on the opens of D i), ≤_U of Cu antisymmetric (is_causal of Cu read on U: part of ERS's printed conclusion, assumed as in the previous entry, OQ-41 (d); when the causalities glue it is not needed: Causal.Causality.ers_theorem_4_75_globallyHyperbolic)\"\nstanding = [\"T2\", \"second_countable\", \"locally_connected\"]\nstatus = \"checked\"\n\n# The union of globally hyperbolic developments (Causal/UnionGloballyHyperbolic.lean, T-abs-ers-union-gh):\n# [T2Space M] [SecondCountableTopology M] (U : ι → Opens M) (hW : C.AbsolutelyMinimalOn (⨆ i, U i));\n# for every i: hG : C.GloballyHyperbolicOn (U i), hC : C.CausallyArcConnectedOn (U i),\n# hP : C.PushUpOn (U i), hN : C.ChronalNeighboursOn (U i), hS : C.IsCauchySurfaceOn (U i) S;\n# hpair : ∀ i j, C.IsCauchySurfaceOn (U i ⊓ U j) S. The nodes are read on the members. S ⊆ U i is not\n# asked. hW holds when C glues (DEC-167) or is causally arc-connected on the union. Neither hW nor hpair can\n# be dropped: Causal.timelikeLineTop_union_counterexample, Causal.timeCylinder_union_counterexample\n# (Causal/Model/UnionGloballyHyperbolic.lean). Two members: Causal.Causality.globallyHyperbolicOn_sup; the\n# nodes read on M, without hW: Causal.Causality.globallyHyperbolicOn_iSup_of_ladder. It supplies « the\n# union is causal » of ERS Thms 4.75 and 4.77 for globally hyperbolic developments:\n# Causal.Causality.ers_theorem_4_75_globallyHyperbolic, ers_theorem_4_77_globallyHyperbolic.\n# Non-vacuity: Causal.timelikeLine_globallyHyperbolicOn_iSup, Causal.minkowski_globallyHyperbolicOn_sup.\n[[consequence]]\nat = [\"globally_hyperbolic\", \"causally_arc_connected\", \"push_up\", \"chronal_neighbours\"]\nstatement = \"the union of globally hyperbolic developments of S is globally hyperbolic: for open sets U i having the four nodes, with S a Cauchy surface of each U i and of each U i ∩ U j, the union ⋃ U i is globally hyperbolic (in particular causal) with Cauchy surface S, and each U i is causally convex in it\"\nwitness = \"Causal.Causality.globallyHyperbolicOn_iSup\"\nunder = \"the nodes read on each U i seen as a spacetime (GloballyHyperbolicOn, CausallyArcConnectedOn, PushUpOn, ChronalNeighboursOn); S a Cauchy surface of each U i and of each U i ∩ U j (IsCauchySurfaceOn), S ⊆ U i not asked; absolutely_minimal read on the union (AbsolutelyMinimalOn (⋃ U i), hW)\"\nstanding = [\"T2\", \"second_countable\"]\nstatus = \"checked\"\n",
+   "for": "ladder-keeper (T-lad-record-ers-union)"
+  }
+ ],
+ "order": "edits (scaffold files, REPORT); then new_files (the two moves, by move_from, and the kb entries); then graduation, in order.",
+ "tested": "All of it was applied to a copy under /tmp: the two graduated modules, ErsUnions, NestedCausalities and Ers475CauchyForm compile with warnings as errors; tools/binder.py check and tools/ladder.py check pass on the copy.",
+ "notes": [
+  "kb numbers 0364 and 0365 are the next free ones today. T-abs-geroch-engine and T-abs-lorentz-modelfree-hoist may take them first: then renumber the file names, the id lines and the INDEX rows.",
+  "The INDEX, README and Causal.lean anchors are existing lines, so additions by the sibling targets do not break them unless they rewrite those lines.",
+  "No registers row is edited. The curation edits need the ledger rebuilt (ledger_curate, then ledger).",
+  "timelikeLineTop_union_counterexample is a new use site of a causality that does not glue: for the target of step 3 of docs/GLUING-DESIGN.md.",
+  "A new ladder consequence and no [[implies]]: Causal/Ladder is not re-emitted."
+ ]
+}
