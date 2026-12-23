@@ -32,9 +32,11 @@
 # [[edge_hypothesis]] id, lean, what; label; reads; note (T-tool-ladder-edge-hypotheses): a
 #                 localisation hypothesis that is no node. It classifies no pair; a consequence names it
 #                 in edge_hypotheses (checked) and says in its `under`, by id and in words, how the
-#                 witness takes it (unchecked). Seven: five since T-lad-edge-hypotheses,
-#                 past_boundary_chart since T-lad-programme-properties, and corresponding_compact since
-#                 T-lad-gluing-nodes; the table before the implications
+#                 witness takes it (unchecked). Eleven: five since T-lad-edge-hypotheses,
+#                 past_boundary_chart since T-lad-programme-properties, corresponding_compact since
+#                 T-lad-gluing-nodes, and the four at a singular set S (strongly_tarentin_past_off,
+#                 chronal_past_empty_on, k_past_on, k_past_dense_on) since
+#                 T-lad-singular-past-hypotheses; the table before the implications
 #
 # status `seed`: the witness name exists, but its hypotheses have not been read against the entry;
 # the ladder-keeper reads them and turns it `checked` (or fixes `from`, `standing`, `under`).
@@ -852,6 +854,26 @@
 #   a common development.
 # No entry is added, removed or changed: no witness, `at`, `under`, `statement`, `note` or key. So no
 # pair moves, and emit-lean, which reads no comment, writes nothing new on this account.
+# After T-lad-singular-past-hypotheses (2026-12-23) still 432 of 432, the same 41, 385 and 6: the
+# matrix was saved before the edit and compared after it (byte-identical), and emit-lean --dry-run
+# reports the four generated modules unchanged. Read from the sources with no build (a closer held
+# lean-causal), each name resolved by tools/ladder.py's index.
+# * Four [[edge_hypothesis]] entries, the facts of Causal/CBG/SingularPast.lean (e8e0bdfd) that are
+#   relative to a set S (DEC-311: the facts the CBG proofs consume are the localisation properties):
+#   strongly_tarentin_past_off, chronal_past_empty_on, k_past_on, k_past_dense_on. The fifth named
+#   property of that module, Causal.Causality.StronglyTarentinFuture (Z⁺ = M), reads no set and is
+#   T-lad-strongly-tarentin-node's; it is named in words here.
+# * Two consequences, the redundancies among them: Causal.Causality.tarentin_of_KPastDenseOn (no
+#   `at`) and Causal.Causality.KPastDenseOn.of_tarentin (at [tarentin, is_causal, push_up,
+#   causally_arc_connected]).
+# * The key on the consequences over a Causal.CBG.Geometry whose proof reads the four facts,
+#   Causal.CBG.cbg and Causal.CBG.CGHDData.exists_extension, and on the one that provides them,
+#   Causal.CBG.Geometry.ofLocalModelOfGermSlice. Not on Causal.CBG.IsCGHD.eqOn,
+#   Causal.CBG.CGHDData.ext_continue and Causal.CBG.CGHDData.isOpen_correspondingSet, whose proofs read
+#   none of them; ext_continue's `under`, which named "the A2 causal facts at the singular set", is
+#   corrected.
+# Consequences go from 149 to 151, 68 of them with the key, 13 with no `at`. No [[property]],
+# [[implies]], [[fails]], [[fact]], [[transfer]] or [[open]] entry changes.
 #
 # Three sorts of property (T-lad-cbg-geometry-nodes, T-lad-nested-nodes, 2026-11-20); `pair` is
 # described after `geometry`. A property of sort `causality` (the default: no `sort` field) has a Lean
@@ -868,7 +890,8 @@
 #   IsRigidFor (𝔐.IsMor s t) for all structures s, t with Hausdorff target). At Level A all three
 #   are fields of Causal.CBG.Geometry and hold outright.
 # * A consequence at a geometry property is a theorem over a Causal.CBG.Geometry, whose fields carry
-#   all three (and the A2 causal facts); it is listed at the property whose field its proof consumes.
+#   all three (and the A2 causal facts); it is listed at the property whose field its proof consumes,
+#   and names in edge_hypotheses the A2 facts at the singular set that its proof consumes.
 # * No geometry-sort [[implies]] is recorded. At Level B, `germ_extension` ⇒ `rigid` and
 #   `cauchy_slice` ⇒ `rigid` hold with the premise unused: every local model is rigid
 #   (Causal.CBG.eqOn_of_liftPropOn, from the field LocalModel.rigid). That premise-free fact is the
@@ -1813,6 +1836,10 @@ dual = "Causal.Causality.dual_inextensibleNestedOn_iff"
 # no causality, so it fits no sort and is an edge hypothesis, as one_sided_boundary is. Its `what` was
 # read from the source with no build on 2026-11-28 (Causal.Gluing.CorrespondingCompact,
 # Causal/GluingCompact.lean). ETT states no such property: no label.
+# The last four (T-lad-singular-past-hypotheses, 2026-12-23) are facts at a singular set. DEC-311
+# (OQ-97) makes the consequences of SingularFlatAxioms that the CBG proofs consume the localisation
+# properties of the CBG; these four read a causality and a set S of points, so they fit no sort and are
+# edge hypotheses, as one_sided_boundary is. Their block, below, says what each becomes at S = ∅.
 
 [[edge_hypothesis]]
 id = "slice_restart"
@@ -1879,6 +1906,64 @@ lean = "Causal.Gluing.CorrespondingCompact"
 reads = "a gluing datum, two maps j₁ : W → X and j₂ : W → Y into topological spaces X and Y (open embeddings in the theorems that read the gluing); no causality"
 what = "CorrespondingCompact j₁ j₂ is ∀ x ∈ frontier (range j₁), ∃ V ∈ 𝓝 x, ∃ K : Set Y, IsCompact K ∧ ∀ x' ∈ V, ∀ y, IsCorrespondingBoundaryPair j₁ j₂ x' y → y ∈ K: every boundary point x of j₁(W) in X has a neighbourhood V and a compact K ⊆ Y holding every point y of ∂ j₂(W) that corresponds to a point x' of V (Sbierski 1309.7591 Def 3.5, Causal.Gluing.IsCorrespondingBoundaryPair: x' ∈ ∂ j₁(W), y ∈ ∂ j₂(W), and all neighbourhoods V ∋ x', V' ∋ y have a w with j₁ w ∈ V and j₂ w ∈ V'). As the points of ∂ j₁(W) converge in X, their corresponding points cannot escape every compact set of Y. It is the X-side property (Chruściel's M₁); the Y side is CorrespondingCompact j₂ j₁. Pure topology"
 note = "DEC-160 (OQ-40) makes this compactness a ladder localisation property. Its Lean definition is a predicate on a gluing datum with no causality, so it fits none of the sorts causality, geometry and pair; it is an edge hypothesis, as one_sided_boundary is, and classifies no pair. Its consequences are [[consequence]] entries with no `at`, since this id belongs to no node, each naming it in edge_hypotheses (T-lad-record-edge-consequences; their block, before the transfers): the proper-map form, C closed, H closed, the non-Hausdorff points closed with the property on both sides, the two family forms and the connectedness step of prop:Cauchy_point_min; and, since T-lad-record-local-uniqueness-forms, its five sufficient conditions, which conclude it (the key records the link, not its direction). This note keeps the rest. Forms. It is Iff.rfl to the inline hypothesis of Causal.Gluing.isClosed_nonHausdorffLeft_of_isCompact (Causal.Gluing.correspondingCompact_iff). The restriction to boundary points is cosmetic: it holds at every point of X (Causal.Gluing.correspondingCompact_iff_forall). It is equivalent to the properness of the projection of the corresponding pairs onto X when X is weakly locally compact (Causal.Gluing.correspondingCompact_iff_isProperMap), the direction from the property, with no hypothesis, being an entry. The pair form beside it needs no hypothesis at all: the corresponding pairs are closed in X × Y for any spaces and maps (Causal.Gluing.isClosed_correspondingPairs, ETT prop:C_connexe's second half). The compact form is in the entries. C is closed through Causal.Gluing.CorrespondingCompact.isClosed_image_fst (a closed set of corresponding pairs projects to a closed set of X); DEC-160's two forms in one statement are Causal.Gluing.isClosed_correspondingPairs_and_nonHausdorffLeft; the both-sides form goes through the Y-side H (Causal.Gluing.preimage_ι₂_nonHausdorffPoints); the connectedness step is the one in ETT's proof of prop:Cauchy_point_min (ETT.tex:2303, through prop:C_connexe). Without the property the step fails as topology with both halves of prop:C_connexe holding (Causal.Gluing.expGluing_not_subset_correspondingLeft). That is the ETT ledger's finding at prop:C_connexe (papers/ett/ledger/LEDGER.md: the step needs the partners kept in a compact set), whose conclusion holds in the CBG setting by another route (Causal.CBG.IsCorrPair.exists_corresponds_of_le, with the compact J⁺(ψ S) ∩ J⁻(p₀')). Where it fails. On the exponential gluing (j₁ (a, c) = (a, eᶜ), j₂ (a, c) = (a, c) on (0, ∞) × ℝ, into two copies of ℝ²) the point corresponding to (0, b) is (0, log b), which escapes as b → 0⁺: the property fails (Causal.Gluing.not_correspondingCompact_expGluing), H is not closed (Causal.Gluing.not_isClosed_nonHausdorffLeft_expGluing), nor are the gluing's non-Hausdorff points (Causal.Gluing.not_isClosed_nonHausdorffPoints_expGluing), while the pairs are closed (all three in Causal.Gluing.expGluing_witness). There the Y-side property holds (Causal.Gluing.correspondingCompact_expGluing_swap), so neither side implies the other. On the shear gluing (j₁ (a, c) = (a, a c)) the origin corresponds to every point of {0} × ℝ: the property fails (Causal.Gluing.not_correspondingCompact_shearGluing) and H, the origin, is closed (Causal.Gluing.isClosed_nonHausdorffLeft_shearGluing; both in Causal.Gluing.shearGluing_witness). So the property is strictly stronger than the closedness of H, and the compact form's converse fails. It holds with a corresponding pair on the line with two origins (Causal.Gluing.correspondingCompact_lineTwoOrigins), whose non-Hausdorff points are therefore closed (Causal.Gluing.isClosed_nonHausdorffPoints_lineTwoOrigins). Sufficient conditions, each an entry: no corresponding pair (Causal.Gluing.correspondingCompact_of_forall_not); ∂ j₂(W) compact (Causal.Gluing.correspondingCompact_of_isCompact_frontier); Y compact (Causal.Gluing.correspondingCompact_of_compactSpace); on a locally compact X, near every point of the closure of C the corresponding points are the values of a map continuous there (Causal.Gluing.correspondingCompact_of_continuousOn); a Hausdorff gluing along open embeddings (Causal.Gluing.correspondingCompact_of_t2Space). A3 read as topology does not give it: on the exponential gluing the corresponding points are, near every point of C itself, the values of the continuous map (a, b) ↦ (a, log b), and the property fails at (0, 0), a point of closure C ∖ C (Causal.Gluing.expGluing_continuous_extension_witness). So an extension at corresponding points, the shape of Sbierski's Lemma 3.8 and of the geometry node germ_extension (A3, Causal.CBG.LocalModel.GermExtFuture), does not imply the property as topology; whether A3 gives it in the CBG setting is not in Lean (the docstring of correspondingCompact_of_continuousOn). The two other facts OQ-40 asked about stay out of the ladder under DEC-160: uniqueness of the corresponding point and openness of C in ∂U fail for a bare gluing (Causal.Gluing.shearGluing_not_unique, Causal.Gluing.shearGluing_not_isOpen_in_frontier), and in the CBG setting they are derived from causal properties and A3 (Causal.CBG.IsCorrPair.eq_of_corresponds, Causal.CBG.CGHDData.isOpen_correspondingSet), as papers/sbierski-mghd's binder records. No binder names this id: Sbierski's MGHD argument uses the pair criterion (Causal.Gluing.t2Space_iff_forall_not_isCorrespondingBoundaryPair), not H closed. No label: ETT states no such property, prop:C_connexe is the pair form's row, and the step that needs the compactness is inside a proof. Layer 3: no model supplies it in Lean and no localisation target is planned for it."
+
+# The facts at a singular set (T-lad-singular-past-hypotheses, 2026-12-23; the table's comment). Read
+# from lean-causal/Causal/CBG/SingularPast.lean (T-abs-hoist-cbg-geometry, e8e0bdfd; ETT layer, no
+# model), with no build. Each is a predicate on a causality C and a set S of M, any set: S stands for
+# sing₀(M), the BTZ points, and nothing in the definitions asks S closed or C causal. They are the
+# fields stronglyTarentinPast, chronalPastEmpty, kPast and kPastDense of Causal.CBG.Geometry, asked at
+# S = 𝔊.sing s 0 of every globally hyperbolic, Hausdorff, connected, second countable (M, s).
+# * S = ∅, the smooth case: strongly_tarentin_past_off is Z⁻(M) = M, a real hypothesis; the three
+#   others are vacuous. With Z⁺(M) = M (Causal.Causality.StronglyTarentinFuture, in words until
+#   T-lad-strongly-tarentin-node) the five facts then reduce to Z⁺ = Z⁻ = M.
+# * In S (by the binders): strongly_tarentin_past_off passes to a larger S, the three others to a
+#   smaller one. strongly_tarentin_past_off and chronal_past_empty_on together determine S, the
+#   complement of Z⁻(M) (a point of Z⁻ has a non-empty I⁻,
+#   Causal.Causality.Iminus_nonempty_of_mem_Zminus; argued, not one Lean statement), and give S closed
+#   (Causal.Causality.ChronalPastEmptyOn.isClosed).
+# * Not independent: the two redundancies are entries (the block before corresponding_compact's).
+# * One-sided: the module states no past-future swap of them, and none has a time-reversal key (the
+#   table has none).
+# * Used by the K-calculus of the same module, named here and no entry: J⁻(x) ⊆ closure K⁻(x)
+#   (Causal.Causality.KPastDenseOn.Jminus_subset_closure_Kminus, all but chronal_past_empty_on, with
+#   push-up), K⁻ monotone along ≤ (Causal.Causality.KPastDenseOn.Kminus_subset_of_le, all four, with
+#   is_causal and push_up), J⁻(p) ≠ {p} (Causal.Causality.KPastDenseOn.Jminus_ne_singleton, all but
+#   chronal_past_empty_on, on a connected T1 space with two points).
+# * Layer 3: the bundle Causal.Causality.SingularFlatAxioms gives them at S = sing 0 (k_past_on for a
+#   causal C, by Causal.Causality.Kminus_eq_Jminus_diff; k_past_dense_on by
+#   Causal.Causality.SingularFlatAxioms.K_densite_sing), inline in
+#   Causal.CBG.Geometry.ofLocalModelOfGermSlice. E₀ satisfies the bundle (Causal.E0.singularFlatAxioms),
+#   is globally hyperbolic (Causal.E0.globallyHyperbolic) and has S ≠ ∅
+#   (Causal.E0.singE0_zero_nonempty); the flat manifolds satisfy it with S = ∅
+#   (Causal.CBG.flat_singularFlatAxioms).
+# No label: ETT states these as facts of its models, in rows the notes cite, not as definitions.
+[[edge_hypothesis]]
+id = "strongly_tarentin_past_off"
+lean = "Causal.Causality.StronglyTarentinPastOff"
+reads = "a causality C and a set S of points of M (sing₀(M), the BTZ points, in the CBG)"
+what = "C.StronglyTarentinPastOff S is ∀ p ∉ S, p ∈ C.Zminus: every point off S is strongly tarentin in the past, M ∖ S ⊆ Z⁻(M), i.e. I⁻(p) meets every neighbourhood of p. With S = ∅ it is Z⁻(M) = M"
+note = "ETT rem:btz_pas_tarentin (the points not strongly tarentin in the past are the BTZ points), one inclusion. DEC-311. It does not say that the points of S are outside Z⁻: that is chronal_past_empty_on's consequence. In the CBG: K⁻ = I⁻ off sing₀ (with push-up, Causal.Causality.PushUp.Kminus_eq_Iminus). At S = univ it is vacuous."
+
+[[edge_hypothesis]]
+id = "chronal_past_empty_on"
+lean = "Causal.Causality.ChronalPastEmptyOn"
+reads = "a causality C and a set S of points of M (sing₀(M), the BTZ points, in the CBG)"
+what = "C.ChronalPastEmptyOn S is ∀ p ∈ S, C.Iminus ⊤ {p} = ∅: no point of M is chronologically before a point of S. With S = ∅ it is vacuous"
+note = "ETT defi:causal_E0 (I⁻(p) = ∅ at a singular point of E₀). DEC-311. In the CBG: lem:corresponding_K, and the monotony of K⁻ at a singular tip."
+
+[[edge_hypothesis]]
+id = "k_past_on"
+lean = "Causal.Causality.KPastOn"
+reads = "a causality C and a set S of points of M (sing₀(M), the BTZ points, in the CBG)"
+what = "C.KPastOn S is ∀ p ∈ S, C.Kminus ⊤ {p} = C.Jminus ⊤ {p} ∖ {p}: at the points of S, K⁻(p) is the causal past less p. With S = ∅ it is vacuous"
+note = "ETT prop:K_calcul (c), where it is derived for M causal from the shape of the past at a singular point (Causal.Causality.Kminus_eq_Jminus_diff, from Causal.Causality.SingularPastAt). DEC-311. Alone it allows J⁻(p) = {p} with K⁻(p) = ∅ at p ∈ S; k_past_dense_on excludes that (Causal.Causality.KPastDenseOn.Jminus_ne_singleton)."
+
+[[edge_hypothesis]]
+id = "k_past_dense_on"
+lean = "Causal.Causality.KPastDenseOn"
+reads = "a causality C and a set S of points of M (sing₀(M), the BTZ points, in the CBG)"
+what = "C.KPastDenseOn S is ∀ p ∈ S, ∀ x, C.le ⊤ p x → p ∈ closure (C.Kminus ⊤ {x}): a point p of S is a limit of points of K⁻(x), for every x ≥ p, x = p included. With S = ∅ it is vacuous"
+note = "ETT prop:K_densite_sing at a singular point of the past. DEC-311. x ranges over all of J⁺(p), in S or not. It is redundant given the node tarentin and the three other facts, with is_causal, push_up and causally_arc_connected (Causal.Causality.KPastDenseOn.of_tarentin), and conversely gives tarentin with strongly_tarentin_past_off and Z⁺(M) = M (Causal.Causality.tarentin_of_KPastDenseOn): two entries, so a model may discharge either. Both stay fields of Causal.CBG.Geometry, which asks what its proofs consume."
 
 # ------------------------------------------------------------------ implications
 
@@ -6376,7 +6461,12 @@ status = "checked"
 # ---- consequences at geometry properties: theorems over a Causal.CBG.Geometry 𝔊 (header).
 # Since T-abs-hoist-cbg-geometry (DEC-197, DEC-311, DEC-190) the module and all of CBG are ETT-layer.
 # A2 asks the facts the proofs consume, not SingularFlatAxioms: the nodes causally_arc_connected,
-# tarentin and push_up, and five facts at the singular set named in Causal.CBG.SingularPast. The
+# tarentin and push_up, and five facts named in Causal.CBG.SingularPast: Z⁺(M) = M
+# (Causal.Causality.StronglyTarentinFuture, in words until T-lad-strongly-tarentin-node) and four at the
+# singular set, edge hypotheses since T-lad-singular-past-hypotheses (2026-12-23). A Geometry has all
+# its fields; `edge_hypotheses` and `under` name the A2 facts the witness's proof consumes, as `at`
+# names the geometry field (read from the sources, through the lemmas it calls: Causal.CBG.Geometry.K_dense,
+# Causal.CBG.Geometry.K_monotone, Causal.CBG.kSide_future, Causal.CBG.kSide_past). The
 # curvesExtend fields of Geometry and LocalModel are gone: the proofs take
 # Causality.curvesExtend_of_t1_secondCountable (the [[fact]] curves_extend).
 
@@ -6392,27 +6482,33 @@ status = "checked"
 # theo:CBG, universal reading (DEC-59), Sbierski Thm 2.8. Listed here once; it consumes every field.
 [[consequence]]
 at = "rigid"
+edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "CBG: a globally hyperbolic admissible M₀ (Hausdorff, connected, second countable) with a Cauchy surface has a universal Cauchy development"
 witness = "Causal.CBG.cbg"
-under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts (absolutely minimal on every open; on globally hyperbolic admissible spacetimes causally_arc_connected, tarentin, push_up, time_function and the five facts of Causal.CBG.SingularPast at the singular set; compact J⁺(Σ) ∩ J⁻(p); second countability from a Cauchy surface)"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts (absolutely minimal on every open; on globally hyperbolic admissible spacetimes causally_arc_connected, tarentin, push_up, time_function, Z⁺(M) = M (Causal.Causality.StronglyTarentinFuture) and, as edge hypotheses taken at S = sing₀(M) (𝔊.sing s 0), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; compact J⁺(Σ) ∩ J⁻(p); second countability from a Cauchy surface)"
 status = "checked"
 
 # Level B ⇒ Level A (Causal/CBG/FromModel.lean): every field but A3, A4 is derived from the local
-# model, so germ_extension and cauchy_slice are its only hypotheses. The witness is a definition.
+# model, so germ_extension and cauchy_slice are its only hypotheses. The witness is a definition. It
+# takes none of the four edge hypotheses at the singular set: it proves them, as fields of the Geometry
+# it builds, from Causal.Causality.SingularFlatAxioms of the local model (the key records the link).
 [[consequence]]
 at = "germ_extension"
+edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "a local model with germ_extension and cauchy_slice (both time directions) defines a Causal.CBG.Geometry, to which CBG applies"
 witness = "Causal.CBG.Geometry.ofLocalModelOfGermSlice"
-under = "cauchy_slice (geometry ladder node); read at Level B"
+under = "cauchy_slice (geometry ladder node); read at Level B; strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on, the edge hypotheses at S = sing₀(M), are conclusions, not hypotheses: fields of the Geometry built, on its globally hyperbolic spacetimes, derived from the local model's Causal.Causality.SingularFlatAxioms"
 status = "checked"
 
 # cor:ext_continue via A3 (Causal/CBG/Corresponding.lean), both time directions; curves_extend,
-# the [[fact]], places p in J⁺(Σ) or J⁻(Σ).
+# the [[fact]], places p in J⁺(Σ) or J⁻(Σ). The proof reads A3 and no A2 field (`under` said "the A2
+# causal facts at the singular set" until T-lad-singular-past-hypotheses), so it has no key; nor has the
+# next entry, which goes through it.
 [[consequence]]
 at = "germ_extension"
 statement = "cor:ext_continue: at a corresponding boundary point p of a common Cauchy sub-development U, ψ extends to a morphism φ near p with φ p = q, and ψ(x) → q as x → p in U"
 witness = "Causal.CBG.CGHDData.ext_continue"
-under = "a Causal.CBG.Geometry (germ_extension its field A3; the A2 causal facts at the singular set); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
+under = "a Causal.CBG.Geometry (germ_extension its field A3; no A2 field is read); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
 status = "checked"
 
 [[consequence]]
@@ -6423,12 +6519,14 @@ under = "a Causal.CBG.Geometry (germ_extension its field A3); M Hausdorff, conne
 status = "checked"
 
 # Sbierski Thm 3.6, local form = prop:Cauchy_non_max with C read as Cdist (the ETT ledger's finding):
-# Lemma 3.9 picks p, A3 the germ (ext_continue), A4 the slice.
+# Lemma 3.9 picks p, A3 the germ (ext_continue), A4 the slice. The A2 facts enter through Lemma 3.9
+# (Causal.CBG.CGHDData.exists_spacelike: kSide_future, kSide_past, K_monotone), on M and on N.
 [[consequence]]
 at = "cauchy_slice"
+edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "Sbierski Thm 3.6: if U has a corresponding boundary point, U enlarges to an open U' > U with a morphism ψ' extending ψ, globally hyperbolic, with Σ as Cauchy surface"
 witness = "Causal.CBG.CGHDData.exists_extension"
-under = "a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
+under = "a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3; of A2, on the globally hyperbolic M and N: causally_arc_connected, tarentin, push_up, compact J^±(Σ) ∩ J^∓(p), every point in Z⁺ (Causal.Causality.StronglyTarentinFuture) and, as edge hypotheses taken at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
 status = "checked"
 
 # ---- consequences at pair properties: theorems about C nested in C' (header). The transfers of a
@@ -6950,6 +7048,35 @@ statement = "ERS Thm 4.80 (ersthm:consider_subluminal_quasilinear_wave), skeleto
 witness = "Causal.ers_theorem_4_80_secondCountable"
 under = "as Thm 4.79's (the previous entry): curve nesting and inextensible nesting of each solution's cau u in Cm on its U (the two nodes: hsub, hinext), causally_arc_connected of cau u on U (harc); is_causal of Cm (hm); S preconnected and acausal for Cm; the abstract equation (Causal.SolutionLocal, Causal.SolutionsGlue, Causal.CausalityFollows); a development exists (hex); the Minkowski fact hDm; globally_hyperbolic and tarentin of each m-development's causality on its domain (hG, hT), compact slabs; for every m-development (U₁, u₁) and development (U₂, u₂): a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)), frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂)) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development') for cau u₁ and every common development V, edge hypotheses and no nodes (DEC-162)"
 standing = ["T2", "second_countable"]
+status = "checked"
+
+# ---- the two redundancies among the facts at a singular set (T-lad-singular-past-hypotheses,
+# 2026-12-23). Causal/CBG/SingularPast.lean, ETT layer, {M} [TopologicalSpace M] {C : Causality M}
+# {S : Set M}, any set S; read with no build.
+# Tarentin from the density of K⁻: [FirstCountableTopology M] (hZp : C.StronglyTarentinFuture)
+# (hZ : C.StronglyTarentinPastOff S) (hD : C.KPastDenseOn S) : C.Tarentin. No hypothesis is a node
+# (Z⁺ = M is T-lad-strongly-tarentin-node's; `at` takes it then), so there is no `at`, and the
+# standing word is a class on M, the space the edge hypotheses read. Neither causality nor push-up is
+# asked. At S = ∅ it says that Z⁺ = Z⁻ = M gives tarentin.
+[[consequence]]
+edge_hypotheses = ["strongly_tarentin_past_off", "k_past_dense_on"]
+statement = "tarentin holds when every point is strongly tarentin in the future, the points off S are strongly tarentin in the past and K⁻ is dense at the points of S"
+witness = "Causal.Causality.tarentin_of_KPastDenseOn"
+under = "M first countable; every point strongly tarentin in the future, Z⁺(M) = M (hZp: Causal.Causality.StronglyTarentinFuture); strongly_tarentin_past_off (hZ) and k_past_dense_on (hD), hypotheses at one and the same set S, any set; the conclusion is the node tarentin"
+standing = ["first_countable"]
+status = "checked"
+
+# Density of K⁻ from tarentin: [FirstCountableTopology M] (hT : C.Tarentin) (hc : C.IsCausal)
+# (hP : C.PushUp) (hC : C.CausallyArcConnected) (hZ : C.StronglyTarentinPastOff S)
+# (hI : C.ChronalPastEmptyOn S) (hK : C.KPastOn S) : C.KPastDenseOn S. Z⁺ = M is not asked. At S = ∅
+# the conclusion is vacuous.
+[[consequence]]
+at = ["tarentin", "is_causal", "push_up", "causally_arc_connected"]
+edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "K⁻ is dense at the points of S when the points off S are strongly tarentin in the past and, at the points of S, the chronological past is empty and K⁻(p) = J⁻(p) ∖ {p}"
+witness = "Causal.Causality.KPastDenseOn.of_tarentin"
+under = "M first countable; strongly_tarentin_past_off (hZ), chronal_past_empty_on (hI) and k_past_on (hK), hypotheses at one and the same set S, any set; k_past_dense_on, at the same S, is the conclusion"
+standing = ["first_countable"]
 status = "checked"
 
 # ---- consequences of an edge hypothesis alone, with no `at` (T-lad-record-edge-consequences,
