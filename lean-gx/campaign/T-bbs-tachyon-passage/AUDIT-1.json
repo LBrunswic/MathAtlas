@@ -1,0 +1,209 @@
+{
+ "target": "T-bbs-tachyon-passage",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "tachyon_passage is the title, sign and side included; the sign was recomputed independently, by hand and numerically. No hidden or unsatisfiable hypothesis. The findings are wording: four docstring places and four sentences of REPORT.json.",
+ "further_round_needed": false,
+ "further_round_reason": "The pairs change comments and text only; no statement and no proof changes. The edited file and its renamed copy compile with -DwarningAsError=true. The gates are still to be run on the final tree.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "wording_note": "All the pairs (lean_edits, report_edits, master_text) are wording and may be applied verbatim without another round. A reworded pair, or adding probe_factor_mul to the library, needs one.",
+ "sha256": {
+  "note": "Hub for the Lean file and REPORT.json; /tmp/atlas02f/chk22c for the three others.",
+  "before": {
+   "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean": "2b39787eb6462ff3998fc7b4939b9e2eae5305babbab72bcaa3f8466ac2505c0",
+   "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json": "efd57324a88c3272ddcfbb5e18ee59257c9808d06c5c4b8f568351dd93593b2e",
+   "papers/bbs/certificate/curation.toml": "7fba91268c92417eec0615800c47ab0c366eac767ce3f4dcc36e663e6d4343de",
+   "roadmap/roadmap.toml": "d4ffbe1ba33ed9712682f4b0132e8f8a9e1b2f97ceed8f2b82ef383289f81c4a",
+   "registers/DECISIONS.md": "cf717ff15009287e854fdd76c3dcdf53c79fb1ad08d5008d88811af822811014"
+  },
+  "after_pairs": {
+   "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean": "8d85fb85d1304e13e2a409229172eb3c0b9140e1f3c2d78b37da901ed8231dcb",
+   "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json": "2832f78fbc44bfa9e77cf12754bddb56efbf5a4e73069edc0cf0c977c58b4445",
+   "papers/bbs/certificate/curation.toml": "e8f5e91ffbd4abd6782c473c4a53ebceec14d79b9abbfdfb429c07e410045d6d",
+   "roadmap/roadmap.toml": "ee518a6c004c709dc322c5937aaec1c779d06dadc13841e3d464d3f28737fc82",
+   "registers/DECISIONS.md": "5706e5da1eaf261bf8b6434a4f320613a7a5740760d380c1abf012f30c633a55"
+  }
+ },
+ "independent_computation": {
+  "done": "The hand computation was made from the library's definitions before the proofs of sections 2 to 8 of the file were read; its module docstring, with the proof sketch, and section 1 had been seen. The program was run after.",
+  "by_hand": "Let d be the developing map with d(s+1) = rho d(s), s1 < s2 < s1+1 over the past and the future eps-direction at p. A leaf near that of q1 with s > s1 goes through ]s1, s2[ and keeps its reading; with s < s1 it goes down to s2 - 1, so its reading at s2 is multiplied by rho. If the order of the directions is -N, -F, N, F (N, F the null vectors of the eps- and the (-eps)-line), the half-turn after s1 is on the past side: G_- = 1, G_+ = rho; positive of record means that g lowers I+ = ]N, F[, towards N, so the factor of rho on N is > 1. In the other orientation G_- = rho, G_+ = 1, I+ = ]F, N[, g moves it towards F, the factor of rho is < 1 and that of G_-^-1 G_+ = rho^-1 is > 1. Exchanging eps and -eps exchanges the two orders. So c > 1 for a positive circle in all cases.",
+  "numeric": "p = (0,1,0), boosts of rapidity +-0.7, both orientations, both eps, isoDir computed from its characterisation in the library, leaves followed past p on each side: c = 2.0138 = e^0.7 for the four positive cases, 0.4966 for the four others. The side is kept in all 8. A point q = q1 - h F, from which a future (-eps)-arc goes to the leaf, has B(q, N) > 0: this is side 1, the past.",
+  "comparison": "The boost with factor c on N multiplies by 1/c the coordinate near N on the null directions. For c > 1 the leaves on the future side arrive nearer to the leaf of q2: this is l.2142-2144 in the convention of record. Argued, as the file says."
+ },
+ "labels": [
+  {
+   "label": "BBS:l2027:tachyon-passage (pseudo-label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not a statement of the paper, no row closed, no mark. Lean at least as strong as the title of the roadmap."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 0-11 lake env lean -DwarningAsError=true, exit 0: the file, its copy renamed by the rules of grad22.py, the file after the pairs, and a renamed copy of it. The copies of the three modules of the wave compile and are imported together with GX.BBS.HSHyphypNoTachyon and GX.BBS.AdSTachyonLine without name clash. collectAxioms on the 61 non-internal constants of the module: propext, Classical.choice, Quot.sound. The one « sorry » is in the docstring « 0 sorry »."
+ },
+ "checks": {
+  "a_title": "Clause by clause equal or stronger. Order: G_-, G_+, c, then for all U, V, then for q near q1; so they depend on x, q1, q2, e1, e2 only. U and V inside the sources of the charts is no loss: shrink. e1, e2 are any charts of the atlas at q1, q2. M Hausdorff is not used. The last clause gives the three kinds for every q near q1; by eventually_side_iff they exclude each other.",
+  "b_definitions": "PastSide, FutureSide: the arc along -eps goes from q to w, resp. from w to q, w different from q, w on an eps-arc through y: they say what their names say, with the library's IsoFutArcIn (-eps). PassBy contains the regular reading and the side at y'. frequently_sides makes both clauses non-empty. Consumers: PassBy.trans composes with the product G' G, side by side; compiled in a probe: two tachyons in succession on one leaf, from q1 to q3, the first positive of record with non-trivial holonomy, the second positive of record, give a factor > 1. That the factors multiply is not in the file (probe_factor_mul).",
+  "c_signs": "Agree with the independent computation. Trivial holonomy: c = 1 and G_- = G_+. « Hyperbolic » is Causal.Flat.IsHyperbolic, a boost of rapidity different from 0, so different from 1.",
+  "d_sigma": "On the leaf of e1 q1, strictly after it; its image by G_-, equal to that by G_+, strictly before e2 q2. Hence G_-^-1 G_+ fixes sigma and the other null direction there. That sigma is the position of x is in the proof only: findings[1].",
+  "e_links": "The theorem takes any link of x at the apex. Type, degree and sign of record do not depend on it: GX.SingularHSStructure.IsApexLink.linkType_eq, IsApexLink.isPositiveGlue, in the strict library. Not said in the file: findings[3].",
+  "f_instances": "passage_susp_instance: every hypothesis at once, both signs, both eps, every developing data, at every p of dS². passage_declared_instance: HS² with a declared point, both eps, a singular HS-surface. exists_positive_negative does not record the degree in its conclusion: true.",
+  "g_argued": "The reading « deviation in the past direction » is called argued in SCOPE (a) and in REPORT.json. SCOPE (c) gave its reading of l.2028 without that word: findings[2]. No sentence decides OQ-179: both signs are in the statement, and SCOPE (b) follows from IsSpacelikePositive.not_isPositiveGlue.",
+  "h_docstrings": "The other claims are stated by the declarations they cite, with their hypotheses. Line citations l.2027-2028 and l.2142-2145 right, quotations verbatim. No bold label, no name in not_, no maxHeartbeats.",
+  "report": "True but for the four sentences of report_edits; its numeric values are those found here.",
+  "scope": "In lean-gx, git status shows the file, the campaign directory, and those of the two other targets of the wave. The changes in lean-causal, lean-lorentz, tools and tests appeared during this audit, are absent from the status at its start, and are in no file of this target; they were not examined. This audit wrote AUDIT-1.json only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean:1892-1895",
+   "what": "Docstring of passage_susp_instance: « and for all of these, the factor c … » reads as a statement for all q1, q2, e1, e2; the Lean gives some of them and some G_-, G_+.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean:1813-1814; REPORT.json, beyond_the_title",
+   "what": "σ is said to be the position of x developed from q1, resp. q2. The statement does not say it; SCOPE (e) does say so.",
+   "fix": "lean_edits[1], report_edits[0], report_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean, SCOPE (c); REPORT.json",
+   "what": "« G₋ ≠ G₊ is what the sentence [l.2028] is about » is a reading, given as a fact.",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean, SCOPE (f)",
+   "what": "Not said: that degree, type and sign do not depend on the link, which the consumers need, and that the factors of a chain multiply is not stated.",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, for_consumers",
+   "what": "« factor_conj does the conjugation » suggests that the multiplication of the factors is in the file. κ is given in the chart at q1 only; the consumer reads it at q2.",
+   "fix": "report_edits[1], report_edits[2]"
+  }
+ ],
+ "probe_factor_mul": {
+  "note": "Compiled after import of the renamed module, with open GX, local notation 𝕄 for Causal.Minkowski 2; standard axioms. Not in the library.",
+  "lean": "theorem factor_mul {n n' : HS 2} {Gm Gp Gm' Gp' : Causal.Flat.lorentz 2} {c c' : ℝ}\n    (hm : Gm • n = n')\n    (h : ((Gm⁻¹ * Gp : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (n : 𝕄) = c • (n : 𝕄))\n    (h' : ((Gm'⁻¹ * Gp' : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (n' : 𝕄) = c' • (n' : 𝕄)) :\n    (((Gm' * Gm)⁻¹ * (Gp' * Gp) : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (n : 𝕄) = (c' * c) • (n : 𝕄) := by\n  obtain ⟨a, ha, h1⟩ := HS.exists_coe_smul Gm n\n  rw [hm] at h1\n  have e : (Gm' * Gm)⁻¹ * (Gp' * Gp) = Gm⁻¹ * (Gm'⁻¹ * Gp') * Gm * (Gm⁻¹ * Gp) := by group\n  have i : ((Gm⁻¹ : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) ((Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (n : 𝕄)) = n :=\n    LinearEquiv.symm_apply_apply (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) _\n  have k : (Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (n : 𝕄) = a⁻¹ • (n' : 𝕄) := by rw [h1, inv_smul_smul₀ ha.ne']\n  rw [e]\n  show ((Gm⁻¹ : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (((Gm'⁻¹ * Gp' : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄)\n    ((Gm : 𝕄 ≃ₗ[ℝ] 𝕄) (((Gm⁻¹ * Gp : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) (n : 𝕄)))) = _\n  rw [h, map_smul, map_smul, map_smul, k, map_smul, h', smul_comm a⁻¹ c', ← k, map_smul, i, smul_smul, mul_comm]"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean",
+   "old": "every hypothesis of `tachyon_passage` holds for some `q₁`, `q₂`, `e₁`,\n`e₂`; and for all of these, the factor `c` of `G₋⁻¹ G₊` is `> 1` for `C` and `< 1` for `C′`. -/",
+   "new": "every hypothesis of `tachyon_passage` holds for some `q₁`, `q₂`, `e₁`,\n`e₂`, for which there are passages `G₋`, `G₊` whose factor `c` is `> 1` for `C` and `< 1` for `C′`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean",
+   "old": "  before `e₂ q₂` (the position of `x` developed from `q₁`, resp. from `q₂`);",
+   "new": "  before `e₂ q₂` (by the proof, not by the statement, the position of `x` developed from `q₁`, resp. from `q₂`);"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean",
+   "old": "* **(c) « but not differentially »** (l.2028) is not stated. `G₋ ≠ G₊` for non-trivial holonomy is what the sentence is about; no\n  differentiable structure at `x` and no transversal map is defined here.",
+   "new": "* **(c) « but not differentially »** (l.2028) is not stated. That it is about `G₋ ≠ G₊` for non-trivial holonomy is a reading,\n  argued and not formalized; no differentiable structure at `x` and no transversal map is defined here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HSTachyonPassage.lean",
+   "old": "* **(f)** The link is read at `p̄` (`GX.SingularHSStructure.IsApexLink`). Degrees other than `2` are not treated.",
+   "new": "* **(f)** The link is read at `p̄` (`GX.SingularHSStructure.IsApexLink`). Its type, so its degree, and its sign of record are the same\n  for all the links of `x` at `p̄` (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `…isPositiveGlue`). Degrees other than `2` are not\n  treated.\n* **(g) Chains.** `PassBy.trans` composes the elements. That the factors `c` of successive passages multiply is not stated here."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json",
+   "old": "the position of x developed from q1, resp. q2. It is the second fixed direction that T-bbs-ds-turn-tachyon needs (label u, strictly between v and w).",
+   "new": "by the proof, not by the statement, the position of x developed from q1, resp. q2. By hand, the other null direction at sigma is the label u that T-bbs-ds-turn-tachyon needs."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json",
+   "old": "The factors multiply because every G sends the null direction of the leaf to the next one; factor_conj does the conjugation.",
+   "new": "The factors multiply because every G sends the null direction of the leaf to the next one; this is not in the file (compiled in AUDIT-1, probe_factor_mul)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json",
+   "old": "\"T-bbs-ds-turn-tachyon\": \"kappa = G_-^-1 G_+ fixes the direction v of the leaf and the point sigma, hence the other null direction at sigma, which is the label u; sigma strictly after e1 q1 on the line.\"",
+   "new": "\"T-bbs-ds-turn-tachyon\": \"In the chart at q1, kappa = G_-^-1 G_+ fixes the direction v of the leaf and the point sigma, hence the other null direction at sigma, which is the label u (by hand); sigma is strictly after e1 q1 on the line. In the chart at q2 it is G_+ G_-^-1, with the same factor on the null vector of the leaf, and it fixes G_- sigma, strictly before e2 q2.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-tachyon-passage/REPORT.json",
+   "old": "\"That G_- != G_+ is the '(but not differentially)' of l.2028: no transversal map is defined.\"",
+   "new": "\"That G_- != G_+ is the '(but not differentially)' of l.2028, a reading: no transversal map is defined.\",\n  \"That sigma is the position of x developed from q1, resp. q2, and that the other null direction at sigma is a label.\""
+  }
+ ],
+ "master_text": {
+  "1_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "The proposition is not proved (GX/BBS/HSHyphypRegular.lean, GX/BBS/HSHyphypNoTachyon.lean).",
+    "new": "The proposition is not proved (GX/BBS/HSHyphypRegular.lean, GX/BBS/HSHyphypNoTachyon.lean). T-bbs-tachyon-passage (2026-12-23), partial, the passage beside one space-like point of degree 2, toward l.2142–2144. Let x be a point of a singular HS-structure whose link is based at a point of dS² and has degree 2, trivial holonomy included; for either isotropic foliation, take a leaf of the regular part that ends at x and one that starts from x. The leaves near the first that pass on the past side of x, and those that pass on the future side, come near the second, and their directions, read in a chart before x and in a chart after x, correspond by two elements G₋ and G₊ of SO₀(1,2), one for each side. G₋⁻¹G₊ multiplies the null vector of the first leaf by a number c > 0: c = 1 and G₋ = G₊ if the holonomy is trivial; if not, c > 1 when the link is positive in the convention of record and c < 1 when it is not (tachyon_passage). That c > 1 means that the leaves on the future side arrive nearer to the second leaf, which is how we read the deviation to the past of l.2142–2144, is argued and not formalized; the regularization and the comparison of the return maps f and f′ are not in Lean (GX/BBS/HSTachyonPassage.lean)."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/HSLightlikeSides.lean\", \"GX/BBS/HSHyphypRegular.lean\", \"GX/BBS/HSHyphypNoTachyon.lean\"]",
+    "new": "\"GX/BBS/HSLightlikeSides.lean\", \"GX/BBS/HSHyphypRegular.lean\", \"GX/BBS/HSHyphypNoTachyon.lean\", \"GX/BBS/HSTachyonPassage.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.HyphypNoTachyon.isPositiveGlue_needed\"]",
+    "new": "\"GX.HyphypNoTachyon.isPositiveGlue_needed\", \"GX.TachyonPassage.tachyon_passage\", \"GX.TachyonPassage.exists_passBy\", \"GX.TachyonPassage.passage_susp_instance\"]"
+   }
+  ],
+  "1_note": "No row is proved. One sentence for bbsprop:hyphyp (partial, unmarked), whose proof has l.2142-2144, with extra_lean_files and decls. bbsthm:thierry and bbscor:Lclosed: read whole in chk22c, no sentence becomes untrue, nothing to add. No blocked_on changes, and none names the target or its file.",
+  "2_kb": [
+   {
+    "title": "The leaves beside a space-like point of degree 2: TachyonPassage.tachyon_passage; for chains of passages use PassBy, exists_passBy_leaf, exists_passBy and PassBy.trans",
+    "body": "GX/BBS/HSTachyonPassage.lean. PassBy R ε s e y e′ y′ G: G sends isoField ε (e y) to isoField ε (e′ y′), and for every V ∈ 𝓝 y′ each q near y with side ε e y q = s has q′ ∈ V with R q q′, direction G • isoField ε (e q) and the same side s (1 past, −1 future). Take R = A.IsoFutLeafRel ε. Along a leaf of the regular part one G serves for every s (exists_passBy_leaf). Beside x with a link C of degree 2 over dS², from q₁ with FutureEnd A ε q₁ x to q₂ with PastEnd A ε q₂ x, there are two, G₋ for s = 1 and G₊ for s = −1 (exists_passBy), and G₋⁻¹G₊ multiplies the null vector of the leaf by c: c > 1 for C.IsPositiveGlue with C.linkType ≠ .trivialHolonomy 2, c < 1 for ¬ C.IsPositiveGlue, c = 1 and G₋ = G₊ for .trivialHolonomy 2. Type and sign do not depend on the link: SingularHSStructure.IsApexLink.linkType_eq, IsApexLink.isPositiveGlue. The factors of successive passages multiply, since each G₋ carries the null direction of the leaf to the next one; this lemma is not in the file (its proof is in lean-gx/campaign/T-bbs-tachyon-passage/AUDIT-1.json, probe_factor_mul)."
+   },
+   {
+    "title": "The side of an ε-leaf is the sign of B(e q, isoField ε (e y)): 1 in the past, −1 in the future along the (−ε)-arcs; eventually_side_iff translates it into arcs",
+    "body": "GX/BBS/HSTachyonPassage.lean. For ε = ±1, y a regular de Sitter point, e a chart at y and U a neighbourhood of y inside e.source: for q near y, TachyonPassage.side ε e y q is 1 iff PastSide A ε U y q (a future (−ε)-arc inside U goes from q to a point w ≠ q joined to y by an ε-arc inside U), −1 iff FutureSide A ε U y q, 0 iff an ε-arc inside U joins y and q. From arcs to sign no nearness is needed (side_of_arcs). Near y the sign is kept when the two points move along their ε-leaves by the same parameter (eventually_sign_arc), and does not depend on the chart (exists_chart_change); on the (−ε)-line through σ ∈ dS² it is minus the sign of the parameter of isoCurve (−ε) σ (sign_cross). For the foliation −ε the sides are along the arcs of − −ε: rewrite with neg_neg."
+   },
+   {
+    "title": "An arc IsoFutArcIn ε U with U ⊆ e.source can be read in the chart e, whatever chart it was given with: TachyonPassage.read_in_chart",
+    "body": "GX/BBS/HSTachyonPassage.lean. IsoFutArcIn carries its own chart. For ε = ±1, e ∈ A.atlas and U ⊆ e.source, an arc A.IsoFutArcIn ε U y w gives e y ∈ dS², e w ∈ isoLeaf ε (e y) and DSLe (e y) (e w). Proof: rel_of_local_Icc and the chart changes along the arc. In the other direction, isoFutArcIn_isoCurve makes an arc from a piece of isoCurve inside e.target."
+   },
+   {
+    "title": "Signs between the two null lines at p ∈ dS² without choosing an orientation: TachyonPassage.exists_products, one constant K whose sign cancels",
+    "body": "GX/BBS/HSTachyonPassage.lean. For any identification θ of T_p HS² with ℂ, v(y) a lift of the direction linkCover p θ y, N and F the null vectors of the ε- and of the (−ε)-line at p: B(v y′, F) B(v y, N) − B(v y, F) B(v y′, N) = K sin π(y′ − y), K ≠ 0. The sign of K carries both θ and ε. At the direction −N it gives the side just after the past ε-direction; at y and g y, y future time-like and g a lift of an element of Γ_p with a fixed point, it gives the sign of (factor on N) − 1 (sign_factor). In the product the sign of K cancels (exists_half_turns), so neither an oriented θ nor a choice of ε is needed."
+   }
+  ],
+  "3_strict_docstrings": [],
+  "3_note": "None to change. « but not differentially » stays not treated in HSApexFlowBox, HSIsotropicApexChart and HSIsotropicApexOrient.",
+  "4_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: matching the two sides b < 0, b > 0 of the flow box with the two half-turns of directions, for both ε.",
+    "new": "Riskiest step: matching the two sides b < 0, b > 0 of the flow box with the two half-turns of directions, for both ε. Result (2026-12-23; GX/BBS/HSTachyonPassage.lean, namespace GX.TachyonPassage): tachyon_passage is the title, sign included, for U and V inside the sources of the charts; M Hausdorff is used only for the existence of q₁, q₂ (exists_ends). Beyond the title: G₋ = G₊ for trivial holonomy; every q near q₁ on neither side is joined to q₁ by an ε-arc; a point σ ∈ dS² on the ε-leaf of e₁ q₁, strictly after e₁ q₁, with G₋ σ = G₊ σ strictly before e₂ q₂. In the form for chains: PassBy, PassBy.trans, exists_passBy_leaf, exists_passBy. Instances (passage_susp_instance, passage_declared_instance): a positive and a non-positive circle of degree 2 at every p ∈ dS², from exists_apexChart_degree_two since exists_positive_negative does not record the degree, and HS² with a declared point. Argued, not in Lean: that c > 1 is the deviation to the past of l.2142–2144."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "State « positive » and « non-trivial holonomy » for the points of a list carried by the chain, not for all of S₂.",
+    "new": "State « positive » and « non-trivial holonomy » for the points of a list carried by the chain, not for all of S₂. Since T-bbs-tachyon-passage (2026-12-23; GX/BBS/HSTachyonPassage.lean, namespace GX.TachyonPassage). To use: PassBy (A.IsoFutLeafRel ε) ε s e y e′ y′ G, with s = 1 for the past side and s = −1 for the future one, is the statement for one side; exists_passBy_leaf (a step along a leaf, one G for every s); exists_passBy (from y with FutureEnd at x ∈ S₂ to y′ with PastEnd at x: G₋ for s = 1, G₊ for s = −1, with the factor c and its sign); PassBy.trans; eventually_side_iff (the side in a chart, as PastSide and FutureSide). The type and the sign of a point do not depend on the link (SingularHSStructure.IsApexLink.linkType_eq, IsApexLink.isPositiveGlue). Left: the induction on the chain with the list of its points of S₂, and that the factors multiply, which is not in the file but was compiled in the audit, with two tachyons in succession (AUDIT-1.json, probe_factor_mul)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the order of the labels along the (−ε)-arc for both ε (AnnulusFullTurn.turnSign).",
+    "new": "Riskiest step: the order of the labels along the (−ε)-arc for both ε (AnnulusFullTurn.turnSign). Since T-bbs-tachyon-passage (2026-12-23; GX/BBS/HSTachyonPassage.lean, namespace GX.TachyonPassage): at one point x of the cycle, exists_passBy gives G₋ and G₊ with G₋⁻¹G₊ multiplying the null vector of the leaf by c, that is, factor(G₊) = c · factor(G₋), with c > 1 for a link positive in the convention of record and of non-trivial holonomy, and c = 1 for trivial holonomy. « IsPositiveGlueAt x » and « a link of non-trivial holonomy » may be about two links: SingularHSStructure.IsApexLink.isPositiveGlue and IsApexLink.linkType_eq make them one. Along the (−ε)-line through e y the side is minus the sign of the parameter (sign_cross). The order of the labels is not there."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "If too long, split at the lemma on ℝ (a list of elements κ_i of G̃) and the geometry.",
+    "new": "If too long, split at the lemma on ℝ (a list of elements κ_i of G̃) and the geometry. Since T-bbs-tachyon-passage (2026-12-23; GX/BBS/HSTachyonPassage.lean, namespace GX.TachyonPassage). To use: tachyon_passage or exists_passBy for −ε, the sides being then along the ε-arcs (neg_neg). In the chart e₁ at q₁, G₋⁻¹G₊ multiplies the null vector of the (−ε)-leaf by c, c > 1 for IsPositiveGlue and non-trivial holonomy, and fixes σ, on this leaf strictly after e₁ q₁. By hand: in the chart e₂ at q₂, κ is G₊G₋⁻¹, from the past side to the future one, with the same c on the null vector of the leaf, whose direction is v; so κ attracts at v, as said above; it fixes σ′ = G₋ σ, strictly before e₂ q₂, hence also isoField ε σ′, which is the label u. Left: the lift of κ to G̃ with fixed points, v < u < w for the lifted labels, and the inequality."
+   }
+  ],
+  "5_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Argued only: that this implication is the sign step of the printed proof (l.2131–2146).",
+    "new": "Argued only: that this implication is the sign step of the printed proof (l.2131–2146). Also proved in the library (T-bbs-tachyon-passage, 2026-12-23): beside a space-like point of degree 2 of non-trivial holonomy, the leaves of either isotropic foliation that pass on its past side and those that pass on its future side carry the directions by two elements G₋ and G₊ of SO₀(1,2), and G₋⁻¹G₊ multiplies the null vector of the leaf that ends at the point by a factor > 1 if the point is positive in the convention of record and < 1 if it is positive in the literal reading (GX.TachyonPassage.tachyon_passage); argued only: that a factor > 1 is the deviation to the past of l.2142–2144."
+   }
+  ]
+ },
+ "pairs_note": "Checked on copies: every old string occurs once in its file (hub for the Lean file and REPORT.json, chk22c for the others), the TOML and JSON files parse, the number of bars of the OQ-179 row is unchanged, no blocked_on names T-bbs-tachyon-passage or its file."
+}

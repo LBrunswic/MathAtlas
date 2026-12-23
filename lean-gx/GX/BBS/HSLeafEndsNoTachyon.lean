@@ -75,7 +75,9 @@ past, half-leaf of `p` converges to `z`.
   `x ∈ T ∩ 𝒮` that the hypothesis excludes: the space-like points of degree `2`, those with trivial
   holonomy (b), and the Misner points. The paper continues the
   leaves through the first (l.2027–2028), while `A.IsoFutLeafRel` stops there, so `btz_needed` is not a counterexample
-  to the corollary. The paper excludes the Misner points by causality (l.1116–1125); that a Misner point gives a
+  to the corollary. For the leaves continued through the points over `dS²` of degree `2`, those with trivial holonomy included,
+  `GX.LeafEndsGeneral.leaf_ends` is the statement for a `T` that contains no closed causal curve and, for the `ε`
+  considered, no closed continued leaf, and whose other singular points are BTZ-like. The paper excludes the Misner points by causality (l.1116–1125); that a Misner point gives a
   closed causal curve is in the library for `𝔢(L)` only (`GX.GammaLinkCircle.DevData.hasCCC_of_misner`),
   so that `T` has none is part of the hypothesis here. *For a region as in `leaf_ends`*: that `Z ≃ₜ Circle` in
   `boundary_component` rests on `CompactOneManifoldInput` (DEC-295) and on the degrees; without the input

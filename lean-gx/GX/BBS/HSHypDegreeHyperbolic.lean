@@ -8,8 +8,8 @@ import GX.BBS.HSLightlikeSides
 
 **What of `bbsprop:hypdegree0` is proved here, and what is not** (`papers/bbs/legacy/labeled/colI_v1.tex` l.1938–1944). Proved: for a circle of photons `C` **without singular point**, « `H̄` is not homeomorphic to
 the disk » implies that `C` is **hyperbolic of degree `0`** (`circleHyperbolicOfDegreeZero_of_isPositive`, under hypotheses which l.1862 contains). For a `C` **with light-like points**, which the paper allows
-(l.1895–1896), the same is proved of every pair that develops `C` from the side of `H` (`isHyperbolic_of_pair`), and such a pair is proved to exist only under hypotheses on the de Sitter side
-(`isHyperbolic_of_twoSides`). Not proved: that a pair exists for every other circle through a light-like point. So **no label is marked.** 0 `sorry`, standard axioms only. Research target
+(l.1895–1896), the same is proved of every pair that develops `C` from the side of `H` (`isHyperbolic_of_pair`), and such a pair is proved to exist here only under hypotheses on the de Sitter side
+(`isHyperbolic_of_twoSides`). On a singular HS-surface no photon of which has degree `≥ 4` it exists for every circle of photons, and the whole proposition is `GX.HypDegreeLightlike.hyperbolicOfDegreeZero_of_photonCircle`. **No label is marked** in this file. 0 `sorry`, standard axioms only. Research target
 `T-bbs-hypdegree0-hyperbolic` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N65 § 3); « of degree `0` » is `GX.BBS.HSHypDegreeZero`.
 
 **The proof is not the printed one** (l.1946–2016): no shortest loop, no closed geodesic, no metric on `H`. No error of the printed proof is claimed here.
@@ -74,8 +74,8 @@ monotone. It remains to see that `H̄` is a disc if `f` is parabolic. Run `C` so
 
 ## SCOPE (disclosed)
 
-* **(a) Light-like points on `C`.** `CircleHyperbolicOfDegreeZero` is for a circle without singular point: it implies `GX.AnnulusFullTurn.CircleOfDegreeZero`, which is false for a circle through one. For the others the statement is on pairs. That a pair exists is proved for a compact surface no
-  photon of which has degree `≥ 4`, if the de Sitter region on the other side of `C` contains no closed causal curve and its singular points are BTZ-like (`GX.LightlikeSides.TwoSides.exists_isHypSidePair`); beside a de Sitter region with a singular point that is not BTZ-like, first a space-like point of degree `2`, it is not proved.
+* **(a) Light-like points on `C`.** `CircleHyperbolicOfDegreeZero` is for a circle without singular point: it implies `GX.AnnulusFullTurn.CircleOfDegreeZero`, which is false for a circle through one. For the others the statement is on pairs. That a pair exists is proved, for the theorems of this file, for a compact surface no
+  photon of which has degree `≥ 4`, if the de Sitter region on the other side of `C` contains no closed causal curve and its singular points are BTZ-like (`GX.LightlikeSides.TwoSides.exists_isHypSidePair`); beside a de Sitter region with a singular point that is not BTZ-like, first a space-like point of degree `2`, it is not proved here: `GX.HypDegreeLightlike.exists_isHypSidePair` asks nothing of the de Sitter region.
 * **(b) `H̄` and `H`.** The word « of degree `0` » needs only that `H` is not a disc (`GX.HypDegreeZero.circleOfDegreeZero`); the word « hyperbolic » needs `H̄`.
 * **(c) Not claimed**: the converse, that `C` is not hyperbolic of degree `0` when `H̄` is a disc; that every cone angle of `H` is `2π` when `f` is parabolic (the proof gives « or `H` is a disc »); that `≤ 2π` is needed.
 * **(d) Instances.** None has a singular point of cone angle `< 2π` in an `H` such that `H̄` is not a disc; the link of the singular point of `instance_torus_declared` is regular. The surface of `instance_lightlike` is `IsPositive` and not `IsPositiveGlue`: which is the printed « positive » is OQ-179,

@@ -115,7 +115,10 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   holds on it too (`GX.RegionShapes.dsShapes_of_assembled`, `GX.BBS.HSRegionShapes`): of the three inputs only (I2) fails.
 * **(d)** Which inputs are theorems, and where. (I3): `dsEnds_of_no_sing`,
   `dsEnds_of_conclusionFails` for the surface of (c), and `GX.LeafEndsNoTachyon.dsEnds` when every singular
-  point in a de Sitter region is BTZ-like and no such region contains a closed causal curve. (I1): the first sentence
+  point in a de Sitter region is BTZ-like and no such region contains a closed causal curve, and `GX.LeafEndsGeneral.dsEnds` on
+  a compact surface when every singular point in a de Sitter region is BTZ-like or over `dS²` of degree `2`, no such region
+  contains a closed causal curve, and each contains, for one of the two foliations, no closed leaf continued through its
+  points of degree `2` (`GX.LeafExtended.HasClosedExtLeafIn`). (I1): the first sentence
   of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a
   region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of
   the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`); all of `DSShapes`, given the cited input, on a

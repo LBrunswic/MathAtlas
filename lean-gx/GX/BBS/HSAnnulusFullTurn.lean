@@ -77,7 +77,7 @@ photons through a regular photon `z₀ ∈ frontier T` of sign `b`. `ℝP̃¹ = 
   `CircleOfDegreeZero A Z` is for a `Z` without singular point: it is false for a circle through one (`not_circleOfDegreeZero_of_sing`), so it does not state
   `bbsprop:hypdegree0` for a circle `C` with light-like singularities, whose structure from the hyperbolic side is read on the pairs of `GX.HypExpDisc.IsHypSidePair` (DEC-321).
 * **(d) Degree `0`.** `IsDegreeZero` covers the parabolic and the hyperbolic circles of degree `0` (l.710); `bbsprop:hypdegree0` says « hyperbolic of degree 0 », which implies it. That `L` is isomorphic to
-  the quotient of `]x₀, x₁[` by `f` (l.717, l.752–753) is not restated.
+  the quotient of `]x₀, x₁[` by `f` (l.717, l.752–753) is not restated. `bbsprop:hypdegree0` is `GX.HypDegreeLightlike.hyperbolicOfDegreeZero_of_photonCircle`.
 * **(e)** In `leaf_turn` the image of `D ∘ β` is found from its limits at the two ends. The developing map of the universal cover of `T` (l.2107) is not constructed, nor `W` (l.2110).
 * **(f)** Positivity is not used, so neither convention (OQ-179) matters; OQ-176 is not touched.
 

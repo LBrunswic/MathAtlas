@@ -87,7 +87,8 @@ through a point of `S₂`. The past form is the future one for the antipodal str
 
 * **(a) Not `bbscor:Lclosed`.** `closure_extHalfLeaf_meets` gives one point of the closure, a photon or a
   singular point outside `S₂`, and does not say which; nor that the half-leaf converges, nor that it passes
-  through finitely many points of `S₂`.
+  through finitely many points of `S₂`. For a singular HS-surface, under the hypotheses of `closure_extHalfLeaf_meets` and if
+  every point of `T ∩ A.sing` is BTZ-like or in `S₂`, these are in `GX.LeafEndsGeneral.leaf_ends` and `statement`.
 * **(b) A definition, not a reading of the paper.** The extended relation is a definition of this library,
   after l.2027–2028. A closed causal curve is `GX.SingularHSStructure.IsClosedCausalCurve`: it lives in the
   regular de Sitter part and does not pass through singular points (OQ-139 (a), as taken by DEC-231). A

@@ -1,0 +1,135 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-tachyon-passage",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSTachyonPassage.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "BBS:l2027:tachyon-passage (pseudo-label; the statement is not in the paper)",
+   "tex_lines": [
+    2027,
+    2028,
+    2142,
+    2145
+   ],
+   "status": "closed",
+   "marked": false,
+   "status_note": "'closed' is relative to the roadmap title, proved in full without added hypothesis. The title is true as written, sign included. No ledger label is concerned: l.2142-2144 compares return maps after a regularisation, which is not treated here.",
+   "decls": [
+    "GXScaffold.TachyonPassage.tachyon_passage",
+    "GXScaffold.TachyonPassage.exists_passBy",
+    "GXScaffold.TachyonPassage.PassBy",
+    "GXScaffold.TachyonPassage.PassBy.trans",
+    "GXScaffold.TachyonPassage.exists_passBy_leaf",
+    "GXScaffold.TachyonPassage.side",
+    "GXScaffold.TachyonPassage.PastSide",
+    "GXScaffold.TachyonPassage.FutureSide",
+    "GXScaffold.TachyonPassage.eventually_side_iff",
+    "GXScaffold.TachyonPassage.side_of_arcs",
+    "GXScaffold.TachyonPassage.frequently_sides",
+    "GXScaffold.TachyonPassage.exists_ends",
+    "GXScaffold.TachyonPassage.susp_passage",
+    "GXScaffold.TachyonPassage.exists_half_turns",
+    "GXScaffold.TachyonPassage.passage_susp_instance",
+    "GXScaffold.TachyonPassage.passage_declared_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "roadmap: M Hausdorff",
+     "here": "weakened",
+     "note": "not used in the theorem; used only in exists_ends (existence of q1, q2)"
+    },
+    {
+     "paper": "roadmap: q not on the eps-leaf of q1",
+     "here": "weakened",
+     "note": "every q near q1 is treated; the third case is an eps-arc inside U between q1 and q"
+    },
+    {
+     "paper": "roadmap: every V in the neighbourhoods of q2",
+     "here": "same",
+     "note": "V (and U) inside the source of the chart, no loss: shrink V"
+    },
+    {
+     "paper": "Sigma closed, connected, positive, causal (l.2022-2024)",
+     "here": "weakened",
+     "note": "not used; degree 2, which the paper gets from causality (l.2027-2028), is a hypothesis"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "beyond_the_title": [
+  "G_- = G_+ (not only c = 1) for trivial holonomy.",
+  "A point sigma of dS2 on the eps-leaf of e1 q1, strictly after e1 q1, with G_- sigma = G_+ sigma strictly before e2 q2: by the proof, not by the statement, the position of x developed from q1, resp. q2. By hand, the other null direction at sigma is the label u that T-bbs-ds-turn-tachyon needs.",
+  "Both sides are met near q1 (frequently_sides), so the two clauses are not empty; the three cases past / future / on the plaque exclude each other near q1 (eventually_side_iff)."
+ ],
+ "checks": {
+  "by_hand": "With D the lifted developing map, D(s+1) = g D(s) + 2, the past and future eps-directions at p at s1 < s2 < s1+1. Side after s1: reading d on [s1, s2], G = g2 g1^-1; other side: G = g2 rho g1^-1. After s1 one is on the past side for one orientation and on the future side for the other; for IsPositiveGlue (g D <= D on I+) the factor of G_-^-1 G_+ on N is > 1 in both cases, for both eps.",
+  "numeric": "p = (0,1,0), g the boost of rapidity +-0.7, eps = +-1, one leaf on each side followed past p: factor 2.0138 = e^0.7 for the positive of record, 0.4966 = e^-0.7 for the other, the same for both eps; the side is kept. It agrees with the title and with l.2142-2144 read in the convention of record.",
+  "graduation_copy": "a copy renamed by the rules of grad22.py compiles with -DwarningAsError=true; the only import lines are GX.BBS.HSLeafExtended and GX.BBS.PositiveDeflection"
+ },
+ "argued_not_proved": [
+  "That c > 1 is 'the deviation is in the past direction' (l.2142-2144): on the future side the leaf arrives nearer to that of q2 than with G_-. The comparison f(x) <= f'(x) of return maps is not stated.",
+  "That G_- != G_+ is the '(but not differentially)' of l.2028, a reading: no transversal map is defined.",
+  "That sigma is the position of x developed from q1, resp. q2, and that the other null direction at sigma is a label.",
+  "Uniqueness of G_-, G_+ is not claimed; nothing is said about other points of the half-leaf of q in V (returns)."
+ ],
+ "notes_on_OQ_179": "Untouched: the statement has both signs side by side. A circle that is IsSpacelikePositive (literal convention) is not IsPositiveGlue (strict), so c < 1 for it.",
+ "for_consumers": {
+  "T-bbs-cycle-return": "Use PassBy with R = A.IsoFutLeafRel eps: exists_passBy (through S2, G_- for s = 1, G_+ for s = -1), exists_passBy_leaf (along a leaf, one G for every s, and DSLe (G . e y) (e' y')), PassBy.trans. The factors multiply because every G sends the null direction of the leaf to the next one; this is not in the file (compiled in AUDIT-1, probe_factor_mul).",
+  "T-bbs-ds-turn-tachyon": "In the chart at q1, kappa = G_-^-1 G_+ fixes the direction v of the leaf and the point sigma, hence the other null direction at sigma, which is the label u (by hand); sigma is strictly after e1 q1 on the line. In the chart at q2 it is G_+ G_-^-1, with the same factor on the null vector of the leaf, and it fixes G_- sigma, strictly before e2 q2."
+ },
+ "extra_decls": [
+  "GXScaffold.TachyonPassage.eventually_sign_label",
+  "GXScaffold.TachyonPassage.eventually_sign_base",
+  "GXScaffold.TachyonPassage.eventually_sign_arc",
+  "GXScaffold.TachyonPassage.sign_cross",
+  "GXScaffold.TachyonPassage.eventually_mem_leaf",
+  "GXScaffold.TachyonPassage.read_in_chart",
+  "GXScaffold.TachyonPassage.exists_factor",
+  "GXScaffold.TachyonPassage.eq_one_of_factor",
+  "GXScaffold.TachyonPassage.exists_products",
+  "GXScaffold.TachyonPassage.sign_factor",
+  "GXScaffold.TachyonPassage.isHyperbolic_of_ne_one",
+  "GXScaffold.TachyonPassage.isoFutArcIn_radial",
+  "GXScaffold.TachyonPassage.eventually_axis",
+  "GXScaffold.TachyonPassage.eventually_order",
+  "GXScaffold.TachyonPassage.periodLabel_near",
+  "GXScaffold.TachyonPassage.exists_passBy_of_isIso",
+  "GXScaffold.TachyonPassage.continuousAt_arcPt_comp"
+ ],
+ "kb_proposals": [
+  {
+   "title": "The leaves beside a space-like point of degree 2: TachyonPassage.tachyon_passage; for chains use PassBy, PassBy.trans, exists_passBy_leaf and exists_passBy",
+   "body": "PassBy R eps s e y e' y' G says that the points near y on the side s (1 past, -1 future) of its eps-leaf have, on their R-image, a point near y' with direction G . isoField and the same side. It composes, a leaf of the regular part gives one G for all s, and a point of S2 gives two, which differ by an element with factor c on the null vector: c > 1 for IsPositiveGlue and non-trivial holonomy, c < 1 for not IsPositiveGlue, G_- = G_+ for .trivialHolonomy 2."
+  },
+  {
+   "title": "The side of an eps-leaf is the sign of B(e q, isoField eps (e y)): 1 in the past, -1 in the future; eventually_side_iff translates it into (-eps)-arcs",
+   "body": "The null vector N = isoField eps (e y) depends only on the leaf, so the form B(., N) does not change when y moves along it. Along a future (-eps)-arc near y, B(., N) / sqrt(Q) decreases (argued; sign_cross is the form in Lean). PastSide / FutureSide are the forms by library arcs (IsoFutArcIn) inside a neighbourhood U; the two agree near y for U inside the source of the chart (TachyonPassage.eventually_side_iff, side_of_arcs)."
+  },
+  {
+   "title": "An arc IsoFutArcIn eps U with U inside e.source can be read in the chart e, whatever chart it was given with: TachyonPassage.read_in_chart",
+   "body": "Gives e y in dS2, e w in isoLeaf eps (e y) and DSLe (e y) (e w). Proof by rel_of_local_Icc and the chart changes."
+  },
+  {
+   "title": "Sign computations between two null lines at p without choosing the orientation: TachyonPassage.exists_products (B(v y', F) B(v y, N) - B(v y, F) B(v y', N) = K sin pi(y' - y))",
+   "body": "The sign of K carries the orientation of the identification theta and the label eps. Applied at the direction -N it gives the side just after the past eps-direction, applied at y and g y with y future time-like it gives the sign of the factor of g on N minus 1 (sign_factor); the two signs of K cancel (exists_half_turns)."
+  },
+  {
+   "title": "ContinuousAt.comp with continuousAt_arcPt times out by unfolding; use TachyonPassage.continuousAt_arcPt_comp",
+   "body": "exact ContinuousAt.comp (g := fun q => arcPt p q.1 q.2) ... reaches the heartbeat limit in whnf. Generalise the function first, then compose, then subst: this is what continuousAt_arcPt_comp does."
+  }
+ ],
+ "strict_docstrings_out_of_date": [],
+ "notes": "No strict docstring becomes false. Those that say '(but not differentially) is not treated' (HSApexFlowBox SCOPE (b), HSIsotropicApexChart SCOPE (d), HSIsotropicApexOrient SCOPE (b)) stay true. The circles of passage_susp_instance come from GX.exists_apexChart_degree_two, which records degree 2 together with IsSpacelikePositive / IsSpacelikeNegative; the conclusion of GX.exists_positive_negative does not record the degree. The file needs no maxHeartbeats option."
+}
