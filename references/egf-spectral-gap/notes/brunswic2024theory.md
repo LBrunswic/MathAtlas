@@ -133,6 +133,7 @@ FM, DB and TB losses (generalized f-divergence forms) are shown unstable (Thm 3)
   4. Morozov note this paper "overlooked" that P_B can be fixed by hand.
 - [[brunswic2026universality]] keeps this paper's stability notion and its sampling theorem (Thm 1, certified). It shows that freezing gives curvature but not stability. It adds that under a frozen P_B, circulation is how strictly unimodal generators reach balance, which qualifies "push flows to get stuck into cycles".
 - With the round-1–4 KB: the acyclic 0-flow on the circle is the GFlowNet face of the ergodic-rotation examples. An irrational rotation alone has no spectral gap (cf. [[bekka2015spectral]], [[hoory2006expander]] on when averaging operators have gaps), so the wandering it creates is not damped. For EGF it is the gap of the averaged family that makes F − F̄ vanish ([D]).
+- (Round 6) [[lovasz2021flows]] Thm 4.17 realises every acyclic flow on a standard Borel space by its own random walk, the measurable counterpart of exact sampling for acyclic flows.
 
 ## Open questions
 - Is Corollary 1's identity off by one in the published version too (F̄(S* → S*) vs F̄_out(S*))? The proceedings PDF should be checked.

@@ -149,6 +149,7 @@ Experiments on cyclic hypergrids and permutation Cayley graphs support a "scalin
   - **Tension in scope.** The doubling graph shows that finiteness of E[nτ] (Lemma 3.4), automatic on finite graphs, is **not sufficient** on infinite graphs. There a finite mean backward length coexists with B̂ = ∞ and failed exact L² flow matching, and the mean backward length "is not the quantity to estimate": B̂ is.
   - The two papers measure different things. Morozov minimize E[nτ] to keep *sampling* short; Brunswic 2026 argue *training* speed is priced by B̂.
 - With round-5 notes on stopping rules (not yet present at writing: [[lovasz1995exact]], [[beveridge2010exit]]): the identity "mean length = total exit frequency" is the conservation identity of exit frequencies. Morozov's flows are the exit frequencies of the stopping rule "walk forward with P_F until s_f". To be cross-linked when those notes exist.
+- (Round 6) [[maksimov2026your]] and [[morozov2026learning]] answer the first open question below: with a trained P_B the least total flow is a Kantorovich (Beckmann) cost with graph distance, not the access time of a fixed chain. Its minimizers lie outside the class P_B > 0. [[kelner2010electric]] and [[kolesov2026electric]] give an explicit flow, the electric walk.
 
 ## Open questions
 - Is the minimal total flow over trained P_B (Morozov's objective) the Lovász–Winkler access time from the initial distribution to the target, as the round's guiding lead suggests? Morozov give no characterization of the minimum.

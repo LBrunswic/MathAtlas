@@ -1376,3 +1376,188 @@ lean-egf's c = 2617/2640).
 - a rate for KL-weakFM training.
 
 A Lean target there would be research, not formalization.
+
+---
+
+## Q12 — exact flows (round 6)
+
+Round 6 (2026-12-23, T-egf-quant-flow-litreview) read 18 papers (T1 ×4, T2 ×8, T3 ×6; most of them
+in the sections named in each note, not cover to cover) and verified 104 quotes. The plan and summary are `rounds/round-6-plan.md` and `round-6-summary.md`. Grades and
+confidences are as above; a `[D]` is a proof obligation, never a cited input. "Not found" means not
+found by the 47 index searches, 17 web searches and one citation chain of the round. It is not a
+claim of novelty.
+
+**The construction to place.** λ a probability, Φ₁…Φ_p λ-preserving, closed under inversion with
+symmetric weights w, P f = Σ wᵢ f∘Φᵢ, a gap g, φ = f_init − f_term, (I − P)u = φ,
+J_i = w_i(u − u∘Φ_i)⁺, policy J_i/ΣJ_j, stopping with probability f_term/(f_term + ΣJ_j), and
+E τ ≤ 1 + ‖φ‖₂/√(2g).
+
+### (a) The potential flow and its length bound
+
+**The policy is prior art on finite graphs, under the name "electric walk".** Confidence high.
+- kelner2010electric (ISAAC 2009) forwards "along an edge with positive flow, with probability
+  proportional to the edge flow value" and calls it the electric walk `[V §1]`. Its Appendix C treats a
+  general unit flow, with a start law and an exit probability at each vertex `[V]`. This is the policy
+  above after cancelling min(f_init, f_term).
+- kolesov2026electric (arXiv 2025) uses it as a **generative sampler**: movement rule and termination
+  probability on a connected graph (Def. 3.1), and "transforms distribution p … into distribution q"
+  (Cor. 3.3) `[V]`. It does not cite kelner2010electric or the non-acyclic GFlowNets.
+- shaul2025flow (ICLR 2025) has the **same flux formula** in continuous time: conductance times the
+  positive part of a potential difference, the potential solving a discrete Poisson equation, and
+  unique as the least kinetic energy flux `[V (21)–(22), Prop. B.1]`.
+- Among flows of given divergence the potential flow has least energy: Thomson's principle, for two
+  points `[P levin2008markov Thm 9.10]` and for measures `[P robertson2024resistance Thm 3.4]`.
+- Do not confuse it with the *elfs* process, which samples an edge by its energy f_e²/w_e and restarts
+  `[V apers2022elfs]`.
+
+**The length bound: every ingredient is known, the statement was not found.** Confidence medium.
+- Mean length = ℓ¹ norm of a circulation-free flow `[V schild2018localization §1; kelner2010electric
+  App. D]`; for GFlowNets, E n_τ = normalized total flow `[V morozov2025revisiting Prop. 3.12]`.
+- Energy ≤ ‖h‖₂²/λ₂ `[V robertson2024resistance §2]`, and ‖·‖₁ ≤ √m‖·‖₂ on edges `[P
+  kelner2010electric App. A, behind the m^{1/2} of Thm 1.6]`.
+- Together, on a d-regular graph with n vertices: √(m/λ₂)‖φ/n‖₂ = ‖φ‖_{L²}/√(2g), with m = nd/2 and
+  λ₂ = dg `[D]`. So the bound is a three-line consequence of quoted facts, constant included.
+- The continuous counterpart is W₂(µ, ν) ≤ 2‖µ − ν‖_{Ḣ⁻¹(µ)} `[V peyre2018comparison Thm 1]`.
+- Not found: the bound for an L² density on a measured group action, or for a GFlowNet.
+
+**A better bound in M, from the ℓ¹ argument of the same literature** `[D]`.
+- kelner2010electric bounds the latency on expanders by O(d_max α⁻² ln n) `[V Thm 1.6]`, and
+  schild2018localization reproves the expander case by cutting the Neumann series at the mixing time
+  `[V Ex. 1.2]`. Their L¹ → L¹ norm is infinite for EGF, but the cut works from an L² density:
+  - ΣJ_i has integral ½Σw_i∫|u − u∘Φ_i| ≤ ‖u‖₁ ≤ Σ_t min(2, c^t‖φ‖₂), under a two-sided gap
+    ‖P₀‖ ≤ c = 1 − g;
+  - so **E τ ≤ 1 + 2T + c^T‖φ‖₂/g for every T**, and with T = ⌈log‖φ‖₂/g⌉ (‖φ‖₂ ≥ 1),
+    E τ ≤ 1 + 2T + 1/g.
+- The *same* potential flow is therefore exact with E τ = O((1 + log M)/g). No k-step prefix is needed
+  (item (7) of the exact-steering target).
+- At g = 1807/94400: 412.9 against 162.5 at M = 1000; the logarithmic bound wins from M ≈ 1.2·10⁴.
+- Checked on 1944 random symmetric chains of 4 to 39 states: no violation.
+
+**It is not the shortest flow.** Confidence high.
+- Even for adjacent s, t in an expander the electric walk takes an O(log n) path with constant
+  probability `[V kelner2010electric Remark D.1]`. On some graphs it is of order √m times longer than
+  the shortest path `[P schild2018localization Ex. 1.1]`.
+- On 185 random symmetric chains of 4 to 11 states the ratio to the least flow was at most 1.94, median
+  1.26 `[D]`.
+
+### (b) Flows of prescribed divergence on measure spaces and graphings
+
+**The framework is Lovász's theory of flows on measurable spaces.** Confidence high.
+- A σ-τ flow is a measure ϕ ≥ 0 on J × J with ϕ₁ − ϕ₂ = σ − τ `[V lovasz2021flows §4.3]`. For EGF,
+  ϕ = Σ_i (J_iλ) ⊗ δ_{Φ_i x}, which is flow matching `[D]`.
+- Feasible flows under a capacity ψ exist iff ψ(S × S^c) ≥ σ(S) − τ(S) for all S `[V Thm 4.11]`.
+- Every acyclic flow is realised by a random walk, the walk of the flow itself `[V Thm 4.17]`. This is
+  the exact sampling theorem for acyclic flows; the potential flow is acyclic `[D]`.
+
+**With a gap or expansion.** Confidence high for the sources.
+- A finite measure and a spectral gap make the action expanding, and then sets of equal measure that
+  essentially cover each other are equidecomposable with finitely many Borel pieces, up to null sets
+  `[V grabowski2022measurable Thm 1.6; P Prop. 5.3]`. That is an exact, deterministic transport of
+  **bounded** length, for indicators.
+- The method is that of lyons2011perfect, whose matching theorem extends to "measure-preserving
+  equivalence relations with expansive generating graphings" `[V]`.
+- So "a gap gives exact transport" is known. "With finite **mean** length bounded by the gap, for all
+  L² densities" was not found.
+- `[D]` Bounded length can fail on 𝕋² where the mean is finite: linear moves fix 0, and words of
+  bounded length do not reach every neighbourhood of 0.
+- `[D]` From Lovász's Theorem 4.11 and a one-sided gap: an exact flow exists with
+  **f_out ≤ (ess sup φ − ess inf φ)/g almost everywhere**. Non-constructive; feasibility checked on 185
+  random chains. The potential flow gives only f_out ∈ L².
+
+**Without a gap.** Confidence high for one map.
+- For **every** ergodic map τ there is a bounded mean-zero f with no integrable transfer function `[V
+  adams2017joint Remark 9.8]`, and generic f has not even a measurable one `[V Prop. 9.1]`. An
+  integrable exact flow with the moves τ^{±1} would give one `[D]`. Item (6) of the exact-steering
+  target (irrational rotations) is a special case.
+- But a gap is **not necessary for a given pair**: on 𝕋^k, enough translations carry a bounded exact
+  flow between sets of small boundary `[V marks2017borel Lemma 4.2, Lemma 2.1; D reading]`.
+- Some graphings carry no non-zero integrable antisymmetric circulation `[V kun2021measurable Thm
+  1.2]`. There an integrable flow of given divergence is unique, so the potential flow, when it exists,
+  is the shortest `[D]`.
+- Not found: a characterisation of the families for which every bounded φ has an integrable flow.
+
+### (c) Non-acyclic GFlowNets: least length, uniform backward policy
+
+- **The least expected length over all policies is a Kantorovich cost.** Confidence high on finite
+  graphs.
+  - With the source law fixed, the minimum-flow GFlowNet equals optimal transport with shortest-path
+    cost, "also equivalent to the discrete graph-based formulation of the Beckmann problem" `[V
+    maksimov2026your Thm 3.2]`.
+  - From one source state, the minimizers move only along shortest paths `[V morozov2026learning Thm
+    3.4]`.
+  - On measurable spaces the linear-programming duality is lovasz2021flows Thm 4.12 `[P]`.
+  - So « the least outflow over all EGF policies is a transport distance along the moves » is known on
+    finite graphs and should be cited, not claimed.
+- **This answers the open question of round 5** on morozov2025revisiting. The least total flow over a
+  *trained* backward policy is a Beckmann cost, not the access time of a fixed chain.
+- **Uniform backward policy.**
+  - On finite graphs a fixed P_B > 0 determines the forward policy and the flows uniquely, with finite
+    but possibly large mean length `[V morozov2025revisiting Lemma 3.4, Prop. 3.8, Cor. 3.11]`. So item
+    (1) of T-egf-quant-source-head (α_i ∝ f_in*(Φ_i x)) is detailed balance with a frozen P_B, known
+    there `[D reading]`.
+  - A positive P_B cannot be length-optimal when some edge lies on no shortest path `[D from
+    morozov2026learning Thm 3.4]`.
+  - On an infinite graph a uniform backward policy can fail outright, being transient `[V
+    brunswic2026universality, round 5]`.
+  - On acyclic graphs the entropy-maximal backward policy counts paths and is not the uniform one in
+    general `[V mohammadpour2024maximum]`; path counts are infinite with cycles.
+  - Not found: the reversibility of that forward policy, its gap, or the bound O(log(M/ε)/g).
+- The follow-up arXiv 2610.05490 (withdrawn, round 5) cites neither the optimal-transport paper nor the
+  electrical-flow literature.
+
+### (d) State-dependent weights and an attracting fixed point
+
+Confidence low: the searches were few and gave little.
+- **Nearest result, deterministic.** For two planar matrices whose products all have determinant 1, a
+  choice depending on x(t) sends every point of ℝ² to 0, although no fixed sequence contracts `[V
+  jungers2017feedback Example 1, after Stanford–Urbano 1994]`. In control theory this is *feedback
+  stabilizability* of a switched linear system.
+- **Not found:** a random walk on ℝ² or 𝕋² by SL₂(ℤ) maps, with weights bounded below, that converges
+  to a fixed point. Nor a theorem excluding it for measurable or continuous weights.
+- Round 4's item 1 of "What the literature does not settle (α)" therefore stands as far as sources go.
+
+### What to cite, and what may be claimed
+
+| programme statement | status | cite |
+|---|---|---|
+| the policy "move in proportion to J_i, stop with f_term/(f_term + f_out)" | **known**, finite graphs | kelner2010electric; kolesov2026electric for generation |
+| J_i = w_i(u − u∘Φ_i)⁺ from a Poisson equation | **known** (electrical flow); same flux in shaul2025flow | levin2008markov Ch. 9; shaul2025flow |
+| edge flows on a measure space, sampled by their own walk | **known** for acyclic flows | lovasz2021flows; brunswic2024theory |
+| E τ = 1 + total flow | **known** | morozov2025revisiting; schild2018localization |
+| E τ ≤ 1 + ‖φ‖₂/√(2g) | elementary combination; **statement not found** | the ingredients: kelner2010electric, robertson2024resistance, peyre2018comparison |
+| least E τ over all policies = transport cost along the moves | **known**, finite graphs | maksimov2026your; morozov2026learning; lovasz2021flows |
+| no exact flow for some bounded φ on T^{±1}, T ergodic | **known** as a coboundary statement | adams2017joint |
+| exact universality on 𝕋² with explicit constants for the paper's four moves | not found | — |
+| adding a circulation to make all weights positive | **known** device | campbell2024generative Prop. 3.3 |
+
+A safe sentence: « The policy is the electric walk of Kelner and Maymounkov, used for generation on
+finite graphs by Kolesov et al.; we carry it to measure-preserving families with a spectral gap, where
+Thomson's energy bound gives a finite mean length. »
+
+### Corrections to the reading of earlier sections
+
+The earlier sections are left as written. Three of their sentences are true for a **fixed** kernel only:
+1. Q9, "the ε-truncated `EGF.tvMass_construction` is necessary, not a convenience": necessary for the
+   constant-weight policy. With state-dependent weights exact outflows exist under the gap `[D]`.
+2. Q9 (V5), "V2's factor M is unavoidable": for λ-preserving policies and, up to a/A, conductance ones,
+   as `EGF/Quant/LowerBound.lean` states. With free weights and F_init = λ, a time
+   of order √M, or log M, is enough `[D]`.
+3. Q9, "exact rules are a sup-norm problem": for stopping rules of one kernel. Over all kernels on the
+   moves it is a Beckmann (L¹) problem.
+
+### What the literature does not settle (exact flows)
+
+1. Which families without a gap give integrable exact flows for all bounded densities.
+2. The least E τ over all policies on 𝕋² in terms of M and g; both bounds above are upper bounds for one
+   flow.
+3. Regularity of the potential weights: nothing on continuity of u for L² or bounded φ on 𝕋².
+4. A random sink under SL₂(ℤ) moves with a floor on the weights.
+5. Primary texts unread: Lawler–Narayanan 2009 (ℓ^p bounds by the mixing time, `[S
+   schild2018localization]`), Harsha et al. 2008 (average latency), Stanford–Urbano 1994, Beckmann
+   1952, Essid–Solomon 2018, Laczkovich 1988 and 1992.
+
+### Recommended reading order (exact flows)
+
+kelner2010electric (§1, App. C–D), kolesov2026electric (§3.2), lovasz2021flows (§4.3),
+maksimov2026your (§3), schild2018localization (§1), adams2017joint (§8–§9), grabowski2022measurable
+(§1.2, Prop. 5.3).
