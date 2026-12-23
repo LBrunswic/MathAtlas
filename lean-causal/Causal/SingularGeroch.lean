@@ -87,7 +87,7 @@ declarations left in the scaffold remainder, which imports this module and
   `Jminus_ne_singleton`).
 * **The splitting `M ≃ Σ × ℝ`** is proved from the named hypothesis `VecteurFlow C`, the flow of
   the `C¹` non-singular future causal vector field of `lem:vecteur` (l.1751–1769, a differentiable
-  object the library does not have), with what the proof (l.1787–1796) asserts of it: complete,
+  object; at causal `E_{≥0}`-manifolds the flow exists, `Causal.Remarks.SingularFlow`), with what the proof (l.1787–1796) asserts of it: complete,
   continuous, its orbits inextensible causal curves, each orbit injective when `M` is causal
   (`X` non-singular, so an orbit returning to a point is a closed causal curve; `M` is causal
   under DEC-18, and `geroch_sing_split` asks `IsCausal` only), and `ψ : Σ × ℝ → M` open (the
@@ -148,7 +148,8 @@ structure SingularFlatSpacetime (C : Causality M) (sing : ℝ → Set M) : Prop
 
 /-- **The flow of the vector field `X` of `lem:vecteur`** (`ETT.tex:1751–1769`), with what the
 proof of `theo:geroch_sing` asserts of it (`ETT.tex:1787–1796`), a named hypothesis (kb/0012):
-the library has no differentiable structure. -/
+this abstraction has no differentiable structure. At causal `E_{≥0}`-manifolds the flow exists
+(`Causal.Remarks.SingularFlow`). -/
 structure VecteurFlow (C : Causality M) where
   /-- The flow `Φ` of `X`, complete ("up to multiplying it by a positive scalar field"). -/
   flow : M → ℝ → M

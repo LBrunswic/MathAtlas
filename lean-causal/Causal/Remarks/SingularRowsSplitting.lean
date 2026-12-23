@@ -56,16 +56,16 @@ natural causality is one), the theorems of `Causal.SingularSplitting` are applie
 | — strongly causal (DEC-18) | ⚠ weakened: causal |
 | `lem:Sigma_separe`: `M` globally hyperbolic | ⚠ weakened: causal; ✓ carried by `K_ordre_Sigma_of_isCausalFlow` (`cor:K_ordre_Sigma`) |
 | `Σ` a Cauchy surface | ✓ carried (DEC-14) |
-| the flow of `lem:vecteur` | ⚠ named: `IsCausalFlow C φ` (`Causal.SingularSplitting`); equivalent to `VecteurFlow` here (`nonempty_vecteurFlow_iff`) |
+| the flow of `lem:vecteur` | ⚠ named: `IsCausalFlow C φ` (`Causal.SingularSplitting`); equivalent to `VecteurFlow` here (`nonempty_vecteurFlow_iff`); it exists at every `M` (`Causal.Remarks.SingularFlow`, later in the import order) |
 | `E₀`'s vertical field `X_0` (l.1763) | ⚠ read: the τ-translation of `Causal.E0` (OQ-34, OQ-35) |
 | `E₀`, `Isom(E^{1,2})` | ⚠ read: `Causal.E0` (OQ-34, OQ-35), `Flat.isom 2` (OQ-82) |
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** The rows rest on DEC-25 and the readings OQ-18, OQ-34/OQ-35 and OQ-82. The
-  flow of `lem:vecteur` stays a named hypothesis at a general `M` (`IsCausalFlow`):
-  `lem:vecteur` is not formalized. It is discharged at `E₀` only. The equivalence of
-  `theo:geroch_sing` rests on OQ-32's tagged `sorry` (`CausalScaffold.SingularRowsGerochEquiv`).
+* **Why unmarked.** The flow of `lem:vecteur` is a named hypothesis in this file (`IsCausalFlow`),
+  discharged at `E₀` only. `Causal.Remarks.SingularFlow` proves that it exists at every Hausdorff,
+  second countable `E_{≥0}`-manifold, and marks `lem:Sigma_separe`. The equivalence of
+  `theo:geroch_sing` is not here (its (iii)⇒(i) is in the scaffold, OQ-202).
 * **The τ-flow is null.** Along an orbit `r` is constant, and `≪` asks `r₁ < r₂` (`ClosedLt`).
   No other flow helps: a chronal flow gives every point a chronological past, and a BTZ point has
   none. So the chronal-flow route (`IsCausalFlow.exists_isCauchySplitting_of_isChronalFlow`,

@@ -68,7 +68,8 @@ variable {C : Causality M}
 /-- **The splitting of `theo:geroch_sing`, carried as a named hypothesis** (kb/0012): `ψ` is a
 homeomorphism `S × ℝ → M` with `ψ(x, 0) = x` whose lines `t ↦ ψ(x, t)` are future causal, in the
 sense that `s ≤ t` gives `ψ(x, s) ≤ ψ(x, t)`. The paper builds `ψ` as the flow of a causal
-vector field (`lem:vecteur`); the library has neither. -/
+vector field (`lem:vecteur`); at `E_{≥0}`-manifolds it is constructed in
+`Causal.Remarks.SingularFlow`. -/
 structure IsCauchySplitting (C : Causality M) (S : Set M) (ψ : S × ℝ ≃ₜ M) : Prop where
   zero : ∀ x : S, ψ (x, 0) = x
   mono : ∀ (x : S) ⦃s t : ℝ⦄, s ≤ t → C.le ⊤ (ψ (x, s)) (ψ (x, t))

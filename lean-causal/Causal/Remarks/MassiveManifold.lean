@@ -20,7 +20,8 @@ regular charts of `E_α` are isomorphisms, `hreg` — is assumed here; the libra
 isomorphisms (`Causal.Model.EAlphaSectors`: `hreg_sectorChart`, `massA_positive_massive`). With no BTZ model, `massA_positive` assumes `hreg` and the atlas only. Cited,
 unmarked: `cor:massA_causalite` — `ETT.tex:1396`, `cor:massA_cac` — `ETT.tex:1408`,
 `cor:pushup_sing` — `ETT.tex:1419`. `prop:GX_sing_dec` (`ETT.tex:1435`) and `lem:vecteur`
-(`ETT.tex:1751`) are smooth statements with no declaration here (SCOPE).
+(`ETT.tex:1751`) are smooth statements, proved in `Causal.Remarks.SingularSmooth` and
+`Causal.Remarks.SingularVecteur` (SCOPE).
 
 > Every $\mass{\geq 0}$-manifold carries a natural absolutely minimal causality. [Proof:] By
 > Corollary \ref{cor:model_minimal} the model spaces $\mass{\kappa}$, $\kappa\geq0$, are
@@ -89,9 +90,9 @@ unmarked: `cor:massA_causalite` — `ETT.tex:1396`, `cor:massA_cac` — `ETT.tex
   consequences are the fields `t2`, `secondCountable`, `metrizable`, `locallyCompact`,
   `noIsolated`, `isClosed_sing`, `interior_sing` of `SingularFlatAxioms`.
 * `lem:vecteur` (a `C¹` non-singular future causal vector field, parallel to the singular
-  lines) is not stated: no differentiable structure, no tangent vectors. The flow it is used for
-  is the named hypothesis `VecteurFlow` of `Causal.SingularGeroch` (`theo:geroch_sing`), with
-  the `C⁰` properties the proof asserts (kb/0022).
+  lines) is not here: it is `Causal.Remarks.SingularVecteur`. The flow it is used for is the named
+  hypothesis `VecteurFlow` of `Causal.SingularGeroch` (`theo:geroch_sing`), with the `C⁰`
+  properties the proof asserts (kb/0022); on a causal `M` it exists, by `Causal.Remarks.SingularFlow`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

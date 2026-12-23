@@ -330,6 +330,7 @@ import Causal.Port.CupCapBTZCounterexample
 import Causal.Remarks.SingularLocallyClosed
 import Causal.Remarks.SingularSmooth.Coordinates
 import Causal.Remarks.SingularSmooth
+import Causal.Remarks.SingularVecteur
 import Causal.Remarks.SingularRowsK
 import Causal.Remarks.SingularRowsGeroch
 import Causal.BubbleK
@@ -338,6 +339,7 @@ import Causal.Remarks.SingularRowsCauchy
 import Causal.Remarks.SingularRowsDiamond
 import Causal.SingularSplitting
 import Causal.Remarks.SingularRowsSplitting
+import Causal.Remarks.SingularFlow
 import Causal.Remarks.SingularRowsDiamondPast
 import Causal.Remarks.SingularRowsCauchyExt
 import Causal.Remarks.SingularRowsSecondCountable

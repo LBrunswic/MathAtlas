@@ -99,8 +99,8 @@ its (iii)⇒(i).
 * **What is marked.** The readings are ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167), and
   `rem:mesure_unilaterale` is marked. `rem:mesure_unilaterale_ptr` is false in the generality
   printed (`Causal.MeasureRemarks`). `theo:geroch_sing` is not marked: the
-  equivalence of `theo:geroch_sing` (scaffold remainder) rests on one `sorry` (OQ-32) and its splitting on
-  `VecteurFlow`.
+  equivalence of `theo:geroch_sing` (scaffold remainder) rests on one `sorry` (OQ-32); its splitting rests
+  here on `VecteurFlow`, and is proved with no flow assumed in `Causal.Remarks.SingularFlow`.
 * **The one `sorry`** (in the scaffold remainder `CausalScaffold.SingularRowsGerochEquiv`),
   `geroch_sing_iii_imp_i`: (iii)⇒(i) at a strongly causal, connected,
   Hausdorff, second countable `E_{≥0}`-manifold. The paper's route is `theo:geroch`'s cited

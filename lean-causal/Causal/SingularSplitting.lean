@@ -70,8 +70,9 @@ the « Moreover ». This module imports no model directly.
 
 ## SCOPE (disclosed)
 
-* **Why unmarked.** The flow of `lem:vecteur` stays a named hypothesis, now `IsCausalFlow` (a
-  `C¹` field and its flow need a differentiable structure the library does not have). The setting
+* **Why unmarked.** The flow of `lem:vecteur` stays a named hypothesis, now `IsCausalFlow`: the
+  abstraction has no differentiable structure. At `E_{≥0}`-manifolds the flow exists, and
+  `lem:Sigma_separe` is marked, in `Causal.Remarks.SingularFlow`. The setting
   is `SingularFlatAxioms`, whose instance at `E_{≥0}`-manifolds rests on OQ-18, OQ-34, OQ-35 and
   OQ-82. The equivalence of `theo:geroch_sing` is not here (its (iii)⇒(i) is OQ-32's tagged `sorry`).
 * **The route.** The topological content of l.1792 is the continuity of the hitting time, which

@@ -1,0 +1,146 @@
+{
+ "target": "T-loc-singular-vecteur",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "lem:vecteur passes; clean once `edits` are applied. No major finding.",
+ "labels": [
+  {
+   "label": "lem:vecteur",
+   "where": "ETT.tex:1751-1759",
+   "passes": true,
+   "faithful": true,
+   "marked_correctly": true,
+   "theorem": "Causal.SingularSmooth.exists_vecteur (h = AxisChange.refl)",
+   "notes": "C^1: C^∞, in the structure of prop:GX_sing_dec. Non-singular: X x ≠ 0 at every point. Future causal: non-zero and in the closed future cone in every flat chart at a regular point. Parallel to the line: (c, 0), c > 0, in every model chart at a singular point. Hypotheses: Hausdorff, second countable, MassACovered; connectedness and strong causality not used."
+  }
+ ],
+ "checks": {
+  "chart_independence": "IsFutureParallel quantifies over all flat charts and all model charts at the point, so nothing depends on a choice. It is not vacuous: every singular point has a model chart, and two of them differ by (t, z) -> (t + s, ζz), whose derivative keeps (1, 0) (exists_screw_modelChart, modelChart_velocity).",
+  "future_at_a_singular_point": "A reading, since the flat metric is not defined on the line. It is confirmed by T-loc-singular-flow: orbits of such a field are future causal curves of the natural causality.",
+  "partition_of_unity": "By hand: at a singular point every chart of smoothAtlas is a model chart, because a flat chart has a regular source; so only vectors (c, 0), c > 0 are added. The conditions are convex and miss 0. The local sections are the constant (1, 0) of a chart, smooth. The paper's sketch is complete there.",
+  "not_claimed": "Nothing timelike. e0_vertical_null: ∂_τ is null on E₀ off the axis.",
+  "instance": "vecteur_nonvacuous_e0, vecteur_nonvacuous_epi: the hypotheses at E₀ and E_π, with a singular point.",
+  "scope": "layer 3, imports strict modules only"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on both files as delivered; both edited files at their final paths and the eight other edited modules compiled the same way in /tmp; #print axioms on the REPORT's declarations and on exists_vecteur_splitting"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularVecteur.lean, isFutureCausal_iff_norm",
+   "what": "duplicate of Causal.Flat.isFutureCausal_iff_norm_le, which is in scope",
+   "fix": "edits: removed, the library lemma used"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularVecteur.lean, header and checklist",
+   "what": "readings which are ruled were marked as open readings; the chart independence was not said in the definition's paragraph",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_the_auditor": "none in this file but the replacement of the duplicate",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "(layer 3, the singular flat models). **No label is marked.**\nCited: `lem:vecteur` — `ETT.tex:1751`.\n",
+   "new": "(layer 3, the singular flat models).\n**`lem:vecteur`** — `ETT.tex:1751`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "there is no flat chart, and the vector is asked to be `(c, 0)`, `c > 0`, in the coordinates\n`(t, z)` of every chart into a model: tangent to the singular line `{z = 0}`, in the direction in which\n`t` (`τ` on `E₀`) increases. That",
+   "new": "there is no flat chart, and the vector is asked to be `(c, 0)`, `c > 0`, in the coordinates\n`(t, z)` of every chart into a model: tangent to the singular line `{z = 0}`, in the direction in which\n`t` (`τ` on `E₀`) increases. One chart is enough:\ntwo differ by a screw motion, which keeps `(1, 0)`. That"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "| a singular flat spacetime | ⚠ read (DEC-25): `[",
+   "new": "| a singular flat spacetime | ✓ as ruled (DEC-25, DEC-150, DEC-151, DEC-152): `["
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "connected and strongly causal not used |",
+   "new": "⚠ weakened: connected not used, and no causality condition |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "| `C¹`, non-singular | ✓ `C^∞`, `X x ≠ 0` |",
+   "new": "| `C¹`, non-singular | ✓ `C^∞`, `X x ≠ 0`, in the smooth structure of `prop:GX_sing_dec` (`Causal.Remarks.SingularSmooth`) |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "| future causal | ⚠ read: `IsFutureParallel`, above |",
+   "new": "| future causal | ✓ at a regular point: a non-zero future causal vector in every flat chart; ⚠ read at a singular point, where the flat metric is not defined: along the line, towards the future |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "theorem isFutureCausal_iff_norm {w : Minkowski 2} : Flat.IsFutureCausal w ↔ ‖w.2‖ ≤ w.1 := by\n  unfold Flat.IsFutureCausal\n  constructor\n  · rintro ⟨h1, h2⟩\n    have h3 : ‖w.2‖ ^ 2 ≤ w.1 ^ 2 := by unfold Flat.minkQ at h2; linarith\n    exact (pow_le_pow_iff_left₀ (norm_nonneg _) h1 two_ne_zero).1 h3\n  · intro h\n    refine ⟨(norm_nonneg _).trans h, ?_⟩\n    have := pow_le_pow_left₀ (norm_nonneg _) h 2\n    unfold Flat.minkQ; linarith\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "  rw [isFutureCausal_iff_norm]\n",
+   "new": "  rw [Flat.isFutureCausal_iff_norm_le]\n"
+  }
+ ],
+ "new_files": [],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "to": "lean-causal/Causal/Remarks/SingularVecteur.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "That such a field has causal orbits is `CausalScaffold.SingularFlow`.",
+   "new": "That such a field has causal orbits is\n`Causal.Remarks.SingularFlow`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularVecteur.lean",
+   "old": "(`CausalScaffold.SingularFlow`)",
+   "new": "(`Causal.Remarks.SingularFlow`)"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularSmooth\n",
+   "new": "import Causal.Remarks.SingularSmooth\nimport Causal.Remarks.SingularVecteur\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularSmooth`, `.SingularSmooth.Coordinates` | `prop:GX_sing_dec`, `rem:singular_flat_spacetime_therefore` | ETT programme, layer 3 (T-loc-singular-smooth-structure): every `E_{≥0}`-manifold is a real-analytic 3-manifold in the coordinates of its models, those of `ℝ³` in brunswic2021cauchy, and `sing(M)`, `sing_α(M)` are closed 1-submanifolds (`exists_smooth_structure`; the only structure with these charts); the flat charts of `Reg M` alone do not determine it (`exists_two_smooth_structures`); the remark for strongly causal `M` (DEC-18); 2026-12-23 |\n",
+   "new": "| `Causal.Remarks.SingularSmooth`, `.SingularSmooth.Coordinates` | `prop:GX_sing_dec`, `rem:singular_flat_spacetime_therefore` | ETT programme, layer 3 (T-loc-singular-smooth-structure): every `E_{≥0}`-manifold is a real-analytic 3-manifold in the coordinates of its models, those of `ℝ³` in brunswic2021cauchy, and `sing(M)`, `sing_α(M)` are closed 1-submanifolds (`exists_smooth_structure`; the only structure with these charts); the flat charts of `Reg M` alone do not determine it (`exists_two_smooth_structures`); the remark for strongly causal `M` (DEC-18); 2026-12-23 |\n| `Causal.Remarks.SingularVecteur` | `lem:vecteur` | ETT programme, layer 3 (T-loc-singular-vecteur): on every Hausdorff, second countable `E_{≥0}`-manifold, in the smooth structure of `Causal.Remarks.SingularSmooth`, a `C^∞` vector field without zeros, future causal in every flat chart and, at a singular point, tangent to the singular line towards the future (`exists_vecteur`, `IsFutureParallel`); by a partition of unity of the vertical fields of the charts; the field may be null, and `∂_τ` is null on `E₀` off the axis (`e0_vertical_null`); 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/MassiveManifold.lean",
+   "old": "`cor:pushup_sing` — `ETT.tex:1419`. `prop:GX_sing_dec` (`ETT.tex:1435`) and `lem:vecteur`\n(`ETT.tex:1751`) are smooth statements with no declaration here (SCOPE).\n",
+   "new": "`cor:pushup_sing` — `ETT.tex:1419`. `prop:GX_sing_dec` (`ETT.tex:1435`) and `lem:vecteur`\n(`ETT.tex:1751`) are smooth statements, proved in `Causal.Remarks.SingularSmooth` and\n`Causal.Remarks.SingularVecteur` (SCOPE).\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/MassiveManifold.lean",
+   "old": "  lines) is not stated: no differentiable structure, no tangent vectors. The flow it is used for\n  is the named hypothesis `VecteurFlow` of `Causal.SingularGeroch` (`theo:geroch_sing`), with\n  the `C⁰` properties the proof asserts (kb/0022).\n",
+   "new": "  lines) is not here: it is `Causal.Remarks.SingularVecteur`. The flow it is used for is the named\n  hypothesis `VecteurFlow` of `Causal.SingularGeroch` (`theo:geroch_sing`), with the `C⁰`\n  properties the proof asserts (kb/0022); on a causal `M` it exists, by `Causal.Remarks.SingularFlow`.\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"lem:vecteur\"\nbucket = \"D\"\nblocked_on = \"no differentiable structure, tangent vectors or flows on singular flat spacetimes in the library\"\nnotes = \"T-ett-unanchored (atlas-team, 2026-11-20), audit AUDIT-1 minor (fixed in round 1). Not attempted. Not attempted: a C¹ non-singular future causal vector field parallel to the singular lines, built by a partition of unity (O'Neill Lemma 32). Missing infrastructure: a differentiable structure on singular flat spacetimes, tangent vectors and their causal character, flows. What theo:geroch_sing uses of it is already the named hypothesis Causal.Causality.VecteurFlow (Causal.SingularGeroch, kb/0022).\"\n",
+   "new": "[[row]]\nlabel = \"lem:vecteur\"\nextra_lean_files = [\"Causal/Remarks/SingularVecteur.lean\"]\ndecls = [\"Causal.SingularSmooth.exists_vecteur\", \"Causal.SingularSmooth.IsFutureParallel\", \"Causal.SingularSmooth.exists_section_isFutureParallel\", \"Causal.SingularSmooth.convex_isFutureParallel\", \"Causal.SingularSmooth.exists_flat_vertical\", \"Causal.SingularSmooth.exists_flat_velocity\", \"Causal.SingularSmooth.modelChart_velocity\", \"Causal.SingularSmooth.IsFutureParallel.ne_zero\", \"Causal.SingularSmooth.e0_vertical_null\", \"Causal.SingularSmooth.vecteur_nonvacuous_e0\", \"Causal.SingularSmooth.vecteur_nonvacuous_epi\"]\nbucket = \"A\"\nnotes = \"Marked in Causal/Remarks/SingularVecteur.lean (T-loc-singular-vecteur, AUDIT-1, 2026-12-23): on every Hausdorff, second countable E≥0-manifold, in the smooth structure of prop:GX_sing_dec, a C^∞ field without zeros, future causal in every flat chart, and at a singular point (c, 0), c > 0, in the coordinates (t, z) of every model chart (IsFutureParallel): parallel to the singular line, towards the future. Connectedness and strong causality are not used. The proof is the paper's. The field may be null (∂_τ on E₀, e0_vertical_null). Its flow is Causal/Remarks/SingularFlow.lean. Before: T-ett-unanchored (atlas-team, 2026-11-20), audit AUDIT-1 minor (fixed in round 1). not attempted: a C¹ non-singular future causal vector field parallel to the singular lines, built by a partition of unity (O'Neill Lemma 32). Missing infrastructure: a differentiable structure on singular flat spacetimes, tangent vectors and their causal character, flows. What theo:geroch_sing uses of it is already the named hypothesis Causal.Causality.VecteurFlow (Causal.SingularGeroch, kb/0022).\"\n"
+  }
+ ],
+ "restatements": [
+  {
+   "label": "lem:vecteur",
+   "action": "no entry",
+   "why": "holds as printed"
+  }
+ ],
+ "order": "Both edits lists first, then this graduation list, then that of T-loc-singular-flow, then the two moves. The two files graduate together: SingularFlow imports SingularVecteur.",
+ "simulation": "On a /tmp copy: ledger_curate applies and --check passes, ledger check passes, restate check passes (32 entries), detect names none of the three labels anew. Only changes of status: lem:vecteur none -> closed (strict), lem:Sigma_separe partial -> closed; theo:geroch_sing stays partial.",
+ "not_run": [
+  "no lake build of the package, no make check"
+ ]
+}

@@ -61,7 +61,7 @@ imports `Causal.SingularFlat`; its model-free steps are in the ETT-layer `Causal
 ## SCOPE (disclosed)
 
 * **Why unmarked.** Only the « In particular » is proved; the equalities `J^±(Σ) = ψ(Σ × ℝ_±)`
-  need `ψ`, the flow of `lem:vecteur`, which the library does not have (T-ett-geroch-split-flow).
+  need `ψ`, from the flow of `lem:vecteur`: `Causal.Remarks.SingularFlow`, where the lemma is marked.
   The setting is the abstraction `SingularFlatAxioms`, whose `E_{≥0}`-manifold instance rests on
   the readings OQ-18, OQ-34, OQ-35 and OQ-82.
 * **The route.** (1) The constant curve at `x`, extended to an inextensible one

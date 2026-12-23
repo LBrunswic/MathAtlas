@@ -71,9 +71,9 @@ absolutely minimal causality `C` with an isomorphic chart at each point over the
 
 * **What is marked.** Every row rests on DEC-25 and on readings which are ruled: DEC-167 (the
   causality of a singular spacetime), DEC-150/DEC-151 (`E₀`), DEC-152 (the group).
-  `cor:K_ordre_Sigma` is marked. `lem:Sigma_separe` is not: it is proved in its « In particular »
-  only, the equalities `J^±(Σ) = ψ(Σ × ℝ_±)` needing the flow of `lem:vecteur`
-  (T-ett-geroch-split-flow). `lem:Cauchy_plongement_toutes` is marked, in DEC-17's reading of the
+  `cor:K_ordre_Sigma` is marked. `lem:Sigma_separe` is not marked here, where only its
+  « In particular » is proved: the equalities `J^±(Σ) = ψ(Σ × ℝ_±)` need the flow of `lem:vecteur`, and
+  the lemma is marked in `Causal.Remarks.SingularFlow`. `lem:Cauchy_plongement_toutes` is marked, in DEC-17's reading of the
   morphisms.
 * On `cor:K_ordre_Sigma`. Its proof (l.2090) takes from `lem:Sigma_separe` only that `J⁺(Σ)` is a
   neighbourhood of `x`. That holds with no `ψ`, so the corollary does not depend on
