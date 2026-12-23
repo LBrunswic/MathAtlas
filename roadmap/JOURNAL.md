@@ -2783,3 +2783,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - For the author once it is proved (numerical so far): c and c₊ of the tachyon spacetime have the same sign, so l.1233 and l.1235 cannot both hold.
 - gates: roadmap ✓ (no Lean), atlas ✓; the full hub gate was not run
 - next: `wave --owner closer`: region-graph, leaf-not-trapped, annulus-fill
+
+## 2026-12-23 03:44 · wave of 3 · T-bbs-annulus-fill, T-bbs-region-graph, T-bbs-leaf-not-trapped
+- T-bbs-annulus-fill: closed; audit minor (round 1), clean (round 2). two_isolated_sphere has no instance on an HS-surface in Lean; the auditor's candidate (the double of a triangle with two photon vertices) is not formalized.
+- T-bbs-region-graph: closed; audit minor (round 1), clean (round 2). With T-bbs-annulus-fill, the two lemmas T-bbs-thierry-assembly lacked.
+- T-bbs-leaf-not-trapped: closed (bbscor:Lclosed becomes partial); audit minor (round 1), clean (round 2). Causality in place of Poincaré–Bendixson.
+- Findings on the paper, none an error of substance: l.2042–2043, the sequences (t_n) must tend to ∓∞; l.2215–2227, details of counts not written out.
+- The master's ledger text was audited before it was applied; three corrections taken.
+- Promoted, dependencies done and scopes complete (N63): T-bbs-thierry-assembly (DEC-318), T-bbs-leaf-ends-regular.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓; hub: gate-tests red on four tests of tests/test_programme.py only (DualRuleCoverage). Not this wave's: /ett-programme holds that file and lean-causal, and was changing both during the gate.
+- commits: 95e651f8 2d6fc141 7a14a1c8, ledgers 1a5c19e8
+- wall time: 03:16–03:44; agents in parallel: 3
+- next: `wave --owner closer`
