@@ -549,3 +549,18 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
 - next: a planning run (the cone-union lemma; a literature check of the two-head construction)
+
+## 2026-12-23 10:53 · planning run, then wave of 2 · T-egf-quant-heads-litreview, T-egf-sg-burger-cones-real; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- planning run (fourth of 2026-12-23): the two targets below; no further Lean target is worth doing for the paper. The closer line pauses until a ruling or an experiment calls for it
+- T-egf-quant-heads-litreview (planner): round 7 of references/egf-spectral-gap, 11 papers, SYNTHESIS Q13. One head: the family is brunswic2026universality's (Thm 8, 20; preprint, v1, withdrawn in v2 for an administrative reason). Two heads: the two legs are the oblivious routing of schapira2017oblivious on finite undirected graphs; exact flows without inverse moves follow by hand from lovasz2021flows Thm 4.11 under a one-sided gap on a standard Borel space. The memoryless two-function form with exactness and logarithmic length was not found, which is not a claim of novelty; OpenAlex limited the round and five older sources were not accessible
+- its first version attributed to schapira2017oblivious a path length O(log n) on every graph: false, found by the audit (T-egf-quant-two-heads/AUDIT-3), corrected with nine lesser points; the prior-work paragraphs of TwoHeads, SourceHead, SourceHeadGeneral and ExactSteering are the auditor's texts, AUDIT-5 clean
+- T-egf-sg-burger-cones-real (close): graduated as EGF.SpectralGap.BurgerConesReal, AUDIT-1 clean by an auditor other than the lemma's author. Completeness only
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (9142 declarations, 74 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub at c98226ea: RED on papers/ers-predictability, papers/sbierski-mghd, papers/sbierski-schwarzschild (and gate-tests, which re-runs papers-check): ledgers stale against the live /ett-programme loop's uncommitted work in lean-causal, not reverted
+- commits: 575c43c7 d4cdbc0e a78c224d 6fdd3b4a c98226ea (hub)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows, whether brunswic2026universality may be cited, whether the head results are meant for a follow-up
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: the report of T-egf-alpha-head-pilot; then only rulings and the GPU
