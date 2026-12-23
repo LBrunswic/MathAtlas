@@ -2922,3 +2922,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: c1c571bd, ledgers ea23f5e1
 - wall time: 11:42–12:58, of which about 1 h waiting for the lease of registers/DECISIONS.md or gating; agents in parallel: 3
 - next: T-bbs-hyphyp-regular-circles, T-bbs-hypdegree0-hyperbolic, T-bbs-ads-general-btz
+
+## 2026-12-23 13:37 · wave of 3 · T-bbs-hyphyp-regular-circles, T-bbs-ads-tachyon-singular, T-bbs-ads-general-btz
+- T-bbs-hyphyp-regular-circles: closed; audit minor (rounds 1 and 2), clean (round 3, the ten passages of round 2). The conclusion of bbsprop:hyphyp for a circle without singular point; CompactOneManifoldInput is not needed for it. For this class of connected surfaces the conclusion of bbsthm:thierry, given the circles or the input. Both rows stay partial: neither is proved in general.
+- T-bbs-ads-tachyon-singular: closed; audit minor (round 1), minor (round 2, one register sentence, exact pair applied). One sentence of evidence in OQ-187, still open, the author's.
+- T-bbs-ads-general-btz: closed; audit minor (round 1), clean (round 2). The row bbsrem:open_domain_intersection_future stays partial: the metric of [BTZ] is missing.
+- the later rounds were crossed: each auditor read the other's texts.
+- one commit for the three targets, whose texts were merged and audited together.
+- promoted: T-bbs-hyphyp-no-tachyon.
+- gates: lean-gx ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: papers-check RED on papers/barbot, ers-predictability, ett, sbierski-mghd, sbierski-schwarzschild (ledger.json not what build would write), whose Lean roots /ett-programme was editing and committing during the gate; gate-tests RED for the same cause (test_no_model_in_gates runs the whole gate). None is of this wave.
+- commits: 616cd0ba, ledgers ce8a1419
+- wall time: 13:00–13:37; agents in parallel: 3
+- next: T-bbs-hyphyp-no-tachyon, T-bbs-hypdegree0-hyperbolic; then a planning run
