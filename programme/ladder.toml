@@ -135,8 +135,9 @@
 #   push_up; causally_plain → push_up; causally_plain → locally_push_up (its [[open]] entry removed).
 # * One pair, fails → open: causally_plain → causally_arc_connected, which only deuxPushup and the
 #   density causality refuted. globally_hyperbolic, causally_compact and [globally_hyperbolic, tarentin] →
-#   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates).
-# In all 474 of 474: 70 implied (66 causality-sort), 398 refuted (394 causality-sort), 6 [[open]] (2
+#   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates). The pair is refuted
+#   again since, by a causality that glues (Causal.nullJumpPlane_separates, T-abs-minimal-not-arc-connected).
+# In all 474 of 474: 70 implied (66 causality-sort), 399 refuted (395 causality-sort), 5 [[open]] (1
 # causality-sort, 4 geometry-sort). The dated paragraphs below give the counts of their day.
 #
 # Classified pairs, within one sort since T-tool-ladder-py: 98 of 314 (92 of the 306 causality-sort
@@ -895,7 +896,7 @@
 #   ambient`). It glues. Of the three pairs that wanted an
 #   absolutely minimal witness (T-lad-record-plain-chronal's paragraph above), globally_hyperbolic,
 #   causally_compact → causally_arc_connected have one now; causally_plain → causally_arc_connected
-#   still wants it ([[open]] since T-lad-gluing-reading).
+#   wanted it still, and has it since T-abs-minimal-not-arc-connected (Causal.nullJumpPlane_separates).
 # * One [[fails]] entry removed: is_causal → strongly_causal by Galileo's spacetime as printed, which
 #   does not glue for n ≥ 1 (DEC-309). Its name and finding stay in the comment where it stood.
 # [[fails]] entries stay 112, and 23 of them rested on objects that do not glue (24 before); those
@@ -3684,7 +3685,7 @@ to = "causally_arc_connected"
 witness = "Causal.rationalJumpPlane_separates"
 status = "checked"
 
-# The rational-jump plane once more (the same witness). In every open set W about any point m,
+# The rational-jump plane once more. In every open set W about any point m,
 # (m.1, q) ≤_W (m.1, q') by a jump and (m.1, q') ≪_W (m.1 + (q' − q)/2, q') by a vertical timelike
 # segment, and the composite is not ≪ (Causal.rationalJumpPlane_not_pushUpOn). Entry to =
 # locally_push_up: lacking it, it lacks push_up, and, backwards through absolutely_minimal ∧
@@ -3698,11 +3699,43 @@ status = "checked"
 # Causal.not_causallyPlain_of_chronalNeighbours_causallyOpen_bare; the chronal membrane, with chronal
 # neighbours and without push-up, is causally open in the future only, and timelikeLineTop, argued
 # causally open without push-up, does not glue).
+# It is future one-connected too: the witness conjoins that with the nodes of
+# Causal.rationalJumpPlane_separates (Causal/PlainNotArc.lean); it moves no pair.
 # It glues (as above).
 [[fails]]
-from = ["chronal_neighbours", "absolutely_minimal", "tarentin", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "is_causal", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend"]
+from = ["chronal_neighbours", "absolutely_minimal", "tarentin", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "is_causal", "strongly_causal_open", "strongly_causal", "time_function", "curves_extend", "future_one_connected"]
 to = "locally_push_up"
-witness = "Causal.rationalJumpPlane_separates"
+witness = "Causal.rationalJumpPlane_separates_futureOneConnected"
+status = "checked"
+
+# The null-jump plane (Causal.nullJumpPlane, Causal/PlainNotArc.lean, T-abs-minimal-not-arc-connected:
+# on ℝ^{1+1} with coordinates (t, x), ≪_U is the rational-jump plane's, chains of timelike segments of
+# U; x ≤_U y iff x ≪_U y, or x = y ∈ U, or y is reached from x by a segment of U along the null
+# direction (1, 1) between two rational times). Causal.nullJumpPlane_separates : CausallyPlain ∧
+# AbsolutelyMinimal ∧ PushUp ∧ LocallyPushUp ∧ CausallyOpen ∧ CausallyOpenFuture ∧
+# LocallyCausallyOpen ∧ LocallyCausallyOpenFuture ∧ Tarentin ∧ ChronalNeighbours ∧
+# HasChronalNeighbourEverywhere ∧ StronglyTarentinFuture ∧ IsCausal ∧ StronglyCausalOpen ∧
+# StronglyCausal ∧ LocallyStronglyCausal ∧ HasTimeFunction ∧ CurvesExtend ∧ FutureOneConnected ∧
+# ¬ CausallyArcConnected ∧ ¬ LocallyCausallyArcConnected ∧ ¬ CausallyCompact ∧ ¬ GloballyHyperbolic
+# (no instance argument; the time function is t). So the 22 causality-sort nodes are decided: 19 hold,
+# each an id of `from`, and 3 fail. (0, 0) ≤_M (1, 1), and no causal curve of any open set joins them
+# (Causal.nullJumpPlane_zero_one_separates): on a null line a causal curve is one of the rational line,
+# which is constant. The chronal half of causal arc-connectedness holds in every open set
+# (Causal.nullJumpPlane_lt_iff_exists_chronalCurveOn).
+# One entry, to = causally_arc_connected: the only one to refute causally_plain →
+# causally_arc_connected. Entries to causally_compact and globally_hyperbolic would
+# move no pair. The construction (Causal.JumpLeaves.causality) never gives a causally compact causality
+# (Causal.JumpLeaves.causality_not_causallyCompact), so it says nothing of causally_plain ∧
+# causally_compact or causally_plain ∧ globally_hyperbolic → causally_arc_connected; for the causal half
+# see Causal.Precausality.GloballyHyperbolicOn.exists_causalCurveOn (Hausdorff, second countable).
+# The same with Galileo's chronology and jumps at constant time, Causal.galileoJump, has 15 of the nodes
+# and no entry: it has no time function and is not locally strongly causal
+# (Causal.galileoJump_separates).
+# It glues (Causal.JumpLeaves.pre_glues).
+[[fails]]
+from = ["causally_plain", "absolutely_minimal", "push_up", "locally_push_up", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "tarentin", "chronal_neighbours", "has_chronal_neighbour", "strongly_tarentin_future", "is_causal", "strongly_causal_open", "strongly_causal", "locally_strongly_causal", "time_function", "curves_extend", "future_one_connected"]
+to = "causally_arc_connected"
+witness = "Causal.nullJumpPlane_separates"
 status = "checked"
 
 # ---- T-lad-has-chronal-neighbour (2026-11-23; DEC-159): the separations of has_chronal_neighbour.
@@ -4047,8 +4080,8 @@ status = "checked"
 #   causalities the timelike line without the chronology of 0 gives it
 #   (Causal.puncturedChronology_separates, its section below).
 # * the 18 nodes → absolutely_minimal. Those pairs are implied now, by the [[fact]].
-# It also refuted causally_plain → causally_arc_connected, which is [[open]] for causalities (the end of
-# the file).
+# It also refuted causally_plain → causally_arc_connected; for causalities the null-jump plane does
+# (Causal.nullJumpPlane_separates, its section above).
 
 # ---- strongly_tarentin_future's separations (T-lad-strongly-tarentin-node, 2026-12-23). Read from
 # the sources, with no build. Of its 42 pairs 3 are implied (its two edges, and curves_extend, the
@@ -4148,7 +4181,7 @@ status = "checked"
 # Entries to the six other lacks would move no pair: causally_plain, push_up, locally_push_up,
 # chronal_neighbours, has_chronal_neighbour, strongly_tarentin_future.
 # It does not touch causally_plain → causally_arc_connected, not being causally plain: that pair is
-# [[open]] (the end of the file).
+# the null-jump plane's (Causal.nullJumpPlane_separates, after the rational-jump plane).
 # It glues (absolutely minimal on every open set, a conjunct; Causal.puncturedChronology_glues).
 [[fails]]
 from = ["globally_hyperbolic", "causally_compact", "is_causal", "tarentin", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "time_function", "curves_extend", "absolutely_minimal", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "future_one_connected"]
@@ -5745,8 +5778,8 @@ status = "checked"
 #   its cross relation joins two components of M, so the cover by the two lines does not generate it.
 #   It does not glue, so it is a precausality and no causality (DEC-309).
 #   Absolutely minimal models that are not causally arc-connected are on the ladder (the rational-jump
-#   plane; the timelike line without the chronology of 0, Causal.puncturedChronology_separates); whether
-#   (2.4) fails on one is not examined here.
+#   plane; the null-jump plane, Causal.nullJumpPlane_separates; the timelike line without the
+#   chronology of 0, Causal.puncturedChronology_separates); whether (2.4) fails on one is not examined here.
 # Neither is a [[fails]] entry: a consequence is not a pair. The pair the ray and circle would refute,
 # causally_arc_connected ∧ absolutely_minimal ⇏ is_causal, is refuted already
 # (Causal.Flat.timeCylinder_separates_locallyStronglyCausal), so no pair moves. The hypotheses are met
@@ -7732,7 +7765,9 @@ note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_l
 # the line cut at 1's): 6 [[open]] entries are left, the 2 causality-sort ones here and the 4
 # geometry-sort ones above, and none of the pair sort. T-lad-gluing-reading (2026-12-23) removed
 # causally_plain → locally_push_up, implied, and added causally_plain → causally_arc_connected,
-# reopened: still 6, 2 of them causality-sort.
+# reopened: still 6, 2 of them causality-sort. T-abs-minimal-not-arc-connected (2026-12-23) removed it,
+# refuted by the null-jump plane: 5 are left, strongly_causal → strongly_causal_open here and the 4
+# geometry-sort ones above.
 
 # → absolutely_minimal: none, and none can come: the [[fact]] absolutely_minimal implies every one
 # (T-lad-gluing-reading, 2026-12-23).
@@ -7753,15 +7788,11 @@ note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_l
 # accumulating at a point.
 
 
-# → causally_arc_connected: one, reopened by T-lad-gluing-reading (2026-12-23). The pair was refuted by
-# deuxPushup and the density causality, which do not glue. No declaration of the library
-# settles it: every causality it proves not causally arc-connected is proved not causally plain (the
-# rational line, the symmetric rational line, the rational-jump plane, the timelike line without the
-# chronology of 0), and no theorem concludes causal arc-connectedness from plainness.
-[[open]]
-from = "causally_plain"
-to = "causally_arc_connected"
-note = "False, argued: Galileo's curve form with rational jumps at constant time, on ℝ × ℝ with coordinates (t, x). ≪_U is Causal.galileoCurve 1's (a continuous curve of U with strictly increasing t runs from p to q), and p ≤_U q iff p ≪_U q, or p = q ∈ U, or p and q have the same t, both x rational, x rising from p to q, and the segment between them lies in U. Push-up: tilt the jump slightly in time and join it to the curve; so ≤_U is transitive. It glues: a curve subdivides, and a jump subdivides at rational points. It is causally plain: if p ≤_U q then the points just above q in time are in I⁺_U(p), so J⁺_U(A) lies in the closure of I⁺_U(A), and likewise in the past. It is not causally arc-connected: (0, 0) ≤ (0, 1), and a causal curve between them stays at t = 0, where it takes constant or rational values, so it is constant (the argument of Causal.rationalLine_causalCurveOn_eq, run on a slice as in Causal.rationalJumpPlane_zero_one_separates). Wants the construction and its separation in Lean (T-abs-minimal-not-arc-connected). In Lean, for an open W globally hyperbolic on a Hausdorff second countable space, x ≤_W y gives a causal curve of W (Causal.Precausality.GloballyHyperbolicOn.exists_causalCurveOn), so a counterexample to the causal half at M is not globally hyperbolic; the chronal half fails on a causality that glues and is not plain (Causal.puncturedChronology_separates). The witnesses of this pair until T-lad-gluing-reading, deuxPushup and the density causality (Causal.deux_pushup, Causal.densCausality_separates), do not glue"
+# → causally_arc_connected: none. causally_plain → causally_arc_connected, which stood here, reopened by
+# T-lad-gluing-reading (2026-12-23) when deuxPushup and the density causality left, is refuted by a
+# causality that glues, Causal.nullJumpPlane_separates (T-abs-minimal-not-arc-connected; its [[fails]]
+# entry after the rational-jump plane's). The construction its note argued, Galileo's curve form with
+# rational jumps at constant time, is Causal.galileoJump, and is right (Causal.galileoJump_separates).
 
 
 # → strongly_causal_open

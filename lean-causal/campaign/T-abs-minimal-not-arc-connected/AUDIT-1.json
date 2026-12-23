@@ -1,0 +1,170 @@
+{
+ "target": "T-abs-minimal-not-arc-connected",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "T-abs-minimal-not-arc-connected",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "A programme target; no paper label is certified or marked."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean, warnings as errors, on the closer's file and on the edited one. No package build."
+ },
+ "checks": {
+  "construction": "JumpLeaves asks: pos and each line continuous; the lines are the leaves, parametrised by pos; the leaf increases strictly along ≪; ≪_U absorbs on each side a rise of U along a leaf (push, pull), over real and not only rational positions. Transitivity of ≤_U: ≪ then ≪ by C, a step beside ≪ by push and pull, two steps on one leaf by the rational line. By hand, gluing: for W, a cover S of W and V ≤ W, ≪_V is a chain in C. A jump from a to b in V has its segment in V, compact; a Lebesgue number of the cover of [a, b] by the traces of the members, and rational subdivision points between a and b (both rational), cut it into jumps each inside one V ∩ O. That is what pre_glues does, through rationalLine on the slices.",
+  "general": "Push-up is push and pull. Causal: a cycle keeps the leaf, so it is made of steps, which raise pos. Not causally compact: the positions of J(line 0 0, line 0 1) are the rationals of [0, 1], and the image of a compact set by pos would be closed.",
+  "no_causal_curve": "Along a causal curve the leaf does not decrease, so with equal ends it is constant; the position is then a causal curve of the rational line on the slice, which is constant. Every open W and every segment s₀ ≤ s₁ is covered, and the monotone reparametrisations with it, since causal curves are any curves with the local relation.",
+  "galileoJump": "push and pull: the segment is compact in U, so its end can be moved a little in time; the tilted segment is a ≪_U of galileoCurve. No time function: T(0,0) < T(0,1) < T(s,0) for all s > 0, against continuity at (0,0). Not strongly causal on any non-empty open set: its diamonds contain those of galileoCurve 1. Right.",
+  "nullJumpPlane": "leaf t − x, position t: a timelike vector (|dx| < dt) raises t − x strictly; a null segment followed by a short timelike one is a timelike one, inside U when the time shift is small. Time function t: it rises strictly along ≪ and along jumps. Strongly causal in both forms: t − x and t + x do not decrease along ≤, so the open boxes in these coordinates are causally convex in M; both nodes are the ladder's (StronglyCausalOpen with V open). Right.",
+  "plain": "The node asks Int J^±_U(A) ⊆ cl I^±_U(A) for every open U and every A (Causal.Causality.CausallyPlain). By hand: if p ≤_U q, the points of U just after q in time are in I⁺_U(q), hence in I⁺_U(p) by push-up, and tend to q; so even J⁺_U(A) ⊆ cl I⁺_U(A). In Lean by the ladder's edge push_up ∧ chronal_neighbours ⇒ causally_plain, whose hypotheses are proved.",
+  "future_one_connected": "Convex combinations of two chronal curves of M with the same ends: the plane is convex, and displacements of a combination are combinations of timelike vectors of one cone. The endpoints and the four boundary clauses are checked. For galileoJump it is galileoCurve's. The node is read at ⊤, as the ladder defines it.",
+  "layer": "tools/ladder.py model_path is None for the module with its imports: no model module in the closure.",
+  "ladder": "The witness states all 19 ids of `from`, each as the property's declaration, and the negation of `to`; the remaining 3 causality-sort nodes are refuted by it. On a copy with the module graduated: ladder.py check passes, 90 counterexamples, 474 of 474; the matrix changes by one line, causally_plain → causally_arc_connected, open to fails; 70 implied, 399 refuted, 5 open.",
+  "duplicates": "None in substance. eventually_segment_subset_right generalises Causal.eventually_segment_subset_of_isOpen from ℝ × ℝ to a normed space; the special case may later follow from it, but it sits in a lower module, so it is left."
+ },
+ "rationalJumpPlane": "future_one_connected is true of it (Causal.rationalJumpPlane_futureOneConnected), but Causal.rationalJumpPlane_separates does not state it, so the entries could not gain it with that witness. I wrote the conjoined statement, Causal.rationalJumpPlane_separates_futureOneConnected, and give it to the entry → locally_push_up, where it strengthens the conjunction. The entry → causally_arc_connected is left as it is: the new entry has every id of its `from` and more. No pair moves.",
+ "optional_entries": "The REPORT's five optional entries move no pair and are not proposed; the section's comment names what galileoJump gives.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "PlainNotArc.lean, docstring",
+   "what": "The quotation begins in the middle of a sentence and cites the ladder's open entry as if it stood; the entry goes with this change.",
+   "fix": "edits: quoted from its first words, the ladder dated at 78036515"
+  },
+  {
+   "severity": "minor",
+   "where": "PlainNotArc.lean, module docstring",
+   "what": "rationalJumpPlane's future one-connectedness, proved beyond the target, was not mentioned, and was not conjoined with the nodes, so the ladder could not use it.",
+   "fix": "edits: one theorem and one line"
+  },
+  {
+   "severity": "minor",
+   "where": "PlainNotArc.lean, two helper lemmas",
+   "what": "Their docstrings did not say what they state (tendsto_add_time) or that a special case exists (eventually_segment_subset_right).",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "Causal.rationalJumpPlane_separates_futureOneConnected (a conjunction of proved statements)"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "> on ℝ × ℝ with coordinates (t, x). ≪_U is",
+   "new": "> Galileo's curve form with rational jumps at constant time, on ℝ × ℝ with coordinates (t, x).\n> ≪_U is"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "> between them lies in U. (`programme/ladder.toml`, the open entry causally_plain →\n> causally_arc_connected)",
+   "new": "> between them lies in U. (`programme/ladder.toml` at `78036515`, the note of the entry `[[open]]`\n> causally_plain → causally_arc_connected, which this file settles)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "  causal in both forms. `not_causallyArcConnected_of_causallyPlain_bare` is the bare refutation.",
+   "new": "  causal in both forms. `not_causallyArcConnected_of_causallyPlain_bare` is the bare refutation.\n* Beyond the target, `rationalJumpPlane_separates_futureOneConnected`: `Causal.rationalJumpPlane`,\n  whose chronology is the null-jump plane's, is future one-connected, conjoined with the nodes of\n  `Causal.rationalJumpPlane_separates`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "/-- A segment with one end moved a little stays in an open set. -/",
+   "new": "/-- A segment with one end moved a little stays in an open set, in a normed space\n(`Causal.eventually_segment_subset_of_isOpen` is the case of `ℝ × ℝ`). -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "/-- The time axis at a point. -/",
+   "new": "/-- Moving a point a little along the time axis: `z + (s, 0)` tends to `z` as `s` tends to `0`. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "old": "/-- **`(0, 0) ≤_M (1, 1)`, and no causal curve joins them**,",
+   "new": "/-- **The rational-jump plane with future one-connectedness, conjoined for the ladder**: the twelve\nnodes of `rationalJumpPlane_separates` and `FutureOneConnected` hold, and push-up, local push-up,\ncausal plainness and causal arc-connectedness fail. -/\ntheorem rationalJumpPlane_separates_futureOneConnected :\n    rationalJumpPlane.FutureOneConnected ∧ rationalJumpPlane.ChronalNeighbours ∧\n      rationalJumpPlane.AbsolutelyMinimal ∧ rationalJumpPlane.Tarentin ∧\n      rationalJumpPlane.CausallyOpen ∧ rationalJumpPlane.CausallyOpenFuture ∧\n      rationalJumpPlane.LocallyCausallyOpen ∧ rationalJumpPlane.LocallyCausallyOpenFuture ∧\n      rationalJumpPlane.IsCausal ∧ rationalJumpPlane.StronglyCausalOpen ∧\n      rationalJumpPlane.StronglyCausal ∧ rationalJumpPlane.HasTimeFunction ∧\n      rationalJumpPlane.CurvesExtend ∧ ¬ rationalJumpPlane.CausallyArcConnected ∧\n      ¬ rationalJumpPlane.PushUp ∧ ¬ rationalJumpPlane.LocallyPushUp ∧\n      ¬ rationalJumpPlane.CausallyPlain := by\n  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, -, -⟩ :=\n    rationalJumpPlane_separates\n  exact ⟨rationalJumpPlane_futureOneConnected, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12,\n    h13, h14, h15, h16⟩\n\n/-- **`(0, 0) ≤_M (1, 1)`, and no causal curve joins them**,"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0379-rational-jumps-along-leaves.md",
+   "content": "---\nid: 0379\ntitle: \"Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal\"\nkind: pattern\ncreated: 2026-12-23\n---\n`Causal.JumpLeaves.causality` (`Causal.PlainNotArc`) adds to a causality the rises between rational positions of a leaf.\nIt asks two things: a coordinate `leaf` that increases strictly along `≪`, and `≪_U` absorbing on both sides a rise of\n`U` along a leaf. Then, with no more proof:\n\n- it glues (on a leaf it is `Causal.rationalLine`), has push-up and is causal;\n- a causal curve with both ends on one leaf is constant, so no non-empty open set is causally arc-connected;\n- chronal neighbours and future one-connectedness pass from the old causality: they read `≪` only.\n\nIt is never causally compact, so it cannot separate anything from `causally_compact` or `globally_hyperbolic`.\n\n`FutureOneConnected` does not pass by `rfl` between two causalities with the same `≪`: `ChronalHomotopyOn` is a structure\nover the causality. Rebuild it field by field (`JumpLeaves.causality_futureOneConnected`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/PlainNotArc.lean",
+   "to": "lean-causal/Causal/PlainNotArc.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.PuncturedPlaneCurve\n",
+   "new": "import Causal.PuncturedPlaneCurve\nimport Causal.PlainNotArc\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.PuncturedChronology` | — | ETT programme, layer 1: a causality of ℝ that glues, is globally hyperbolic, tarentin and strongly causal, and is not causally arc-connected; it decides all 22 causality nodes of the ladder; 2026-12-23 |\n",
+   "new": "| `Causal.PuncturedChronology` | — | ETT programme, layer 1: a causality of ℝ that glues, is globally hyperbolic, tarentin and strongly causal, and is not causally arc-connected; it decides all 22 causality nodes of the ladder; 2026-12-23 |\n| `Causal.PlainNotArc` | — | ETT programme, layer 1 (T-abs-minimal-not-arc-connected): causally plain does not give causally arc-connected, for causalities. `JumpLeaves.causality` adds to a causality rational jumps along leaves; it glues, has push-up, is causal, is not causally compact, and is causally arc-connected on no non-empty open set. Two instances, each deciding the 22 causality nodes of the ladder: `nullJumpPlane` on ℝ^{1+1} (`nullJumpPlane_separates`: causally plain, a time function, strongly causal in both forms, chronal neighbours, future one-connected), and `galileoJump` (`galileoJump_separates`: the same but for the time function and strong causality). In both only the causal half of arc-connectedness fails. Also `rationalJumpPlane_separates_futureOneConnected`; nothing marked; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0378](entries/0378-removing-objects-by-declaration-ranges.md) | pattern | Removing objects from the library: read the users and the line ranges off the environment |\n",
+   "new": "| [0378](entries/0378-removing-objects-by-declaration-ranges.md) | pattern | Removing objects from the library: read the users and the line ranges off the environment |\n| [0379](entries/0379-rational-jumps-along-leaves.md) | pattern | Relations without curves: rational jumps along leaves keep a causality gluing, plain and strongly causal |\n"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "# → causally_arc_connected: one, reopened by T-lad-gluing-reading (2026-12-23). The pair was refuted by\n# deuxPushup and the density causality, which do not glue. No declaration of the library\n# settles it: every causality it proves not causally arc-connected is proved not causally plain (the\n# rational line, the symmetric rational line, the rational-jump plane, the timelike line without the\n# chronology of 0), and no theorem concludes causal arc-connectedness from plainness.\n[[open]]\nfrom = \"causally_plain\"\nto = \"causally_arc_connected\"\nnote = \"False, argued: Galileo's curve form with rational jumps at constant time, on ℝ × ℝ with coordinates (t, x). ≪_U is Causal.galileoCurve 1's (a continuous curve of U with strictly increasing t runs from p to q), and p ≤_U q iff p ≪_U q, or p = q ∈ U, or p and q have the same t, both x rational, x rising from p to q, and the segment between them lies in U. Push-up: tilt the jump slightly in time and join it to the curve; so ≤_U is transitive. It glues: a curve subdivides, and a jump subdivides at rational points. It is causally plain: if p ≤_U q then the points just above q in time are in I⁺_U(p), so J⁺_U(A) lies in the closure of I⁺_U(A), and likewise in the past. It is not causally arc-connected: (0, 0) ≤ (0, 1), and a causal curve between them stays at t = 0, where it takes constant or rational values, so it is constant (the argument of Causal.rationalLine_causalCurveOn_eq, run on a slice as in Causal.rationalJumpPlane_zero_one_separates). Wants the construction and its separation in Lean (T-abs-minimal-not-arc-connected). In Lean, for an open W globally hyperbolic on a Hausdorff second countable space, x ≤_W y gives a causal curve of W (Causal.Precausality.GloballyHyperbolicOn.exists_causalCurveOn), so a counterexample to the causal half at M is not globally hyperbolic; the chronal half fails on a causality that glues and is not plain (Causal.puncturedChronology_separates). The witnesses of this pair until T-lad-gluing-reading, deuxPushup and the density causality (Causal.deux_pushup, Causal.densCausality_separates), do not glue\"",
+   "new": "# → causally_arc_connected: none. causally_plain → causally_arc_connected, which stood here, reopened by\n# T-lad-gluing-reading (2026-12-23) when deuxPushup and the density causality left, is refuted by a\n# causality that glues, Causal.nullJumpPlane_separates (T-abs-minimal-not-arc-connected; its [[fails]]\n# entry after the rational-jump plane's). The construction its note argued, Galileo's curve form with\n# rational jumps at constant time, is Causal.galileoJump, and is right (Causal.galileoJump_separates)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# ---- T-lad-has-chronal-neighbour (2026-11-23; DEC-159): the separations of has_chronal_neighbour.\n",
+   "new": "# The null-jump plane (Causal.nullJumpPlane, Causal/PlainNotArc.lean, T-abs-minimal-not-arc-connected:\n# on ℝ^{1+1} with coordinates (t, x), ≪_U is the rational-jump plane's, chains of timelike segments of\n# U; x ≤_U y iff x ≪_U y, or x = y ∈ U, or y is reached from x by a segment of U along the null\n# direction (1, 1) between two rational times). Causal.nullJumpPlane_separates : CausallyPlain ∧\n# AbsolutelyMinimal ∧ PushUp ∧ LocallyPushUp ∧ CausallyOpen ∧ CausallyOpenFuture ∧\n# LocallyCausallyOpen ∧ LocallyCausallyOpenFuture ∧ Tarentin ∧ ChronalNeighbours ∧\n# HasChronalNeighbourEverywhere ∧ StronglyTarentinFuture ∧ IsCausal ∧ StronglyCausalOpen ∧\n# StronglyCausal ∧ LocallyStronglyCausal ∧ HasTimeFunction ∧ CurvesExtend ∧ FutureOneConnected ∧\n# ¬ CausallyArcConnected ∧ ¬ LocallyCausallyArcConnected ∧ ¬ CausallyCompact ∧ ¬ GloballyHyperbolic\n# (no instance argument; the time function is t). So the 22 causality-sort nodes are decided: 19 hold,\n# each an id of `from`, and 3 fail. (0, 0) ≤_M (1, 1), and no causal curve of any open set joins them\n# (Causal.nullJumpPlane_zero_one_separates): on a null line a causal curve is one of the rational line,\n# which is constant. The chronal half of causal arc-connectedness holds in every open set\n# (Causal.nullJumpPlane_lt_iff_exists_chronalCurveOn).\n# One entry, to = causally_arc_connected: the only one to refute causally_plain →\n# causally_arc_connected. Entries to causally_compact and globally_hyperbolic would\n# move no pair. The construction (Causal.JumpLeaves.causality) never gives a causally compact causality\n# (Causal.JumpLeaves.causality_not_causallyCompact), so it says nothing of causally_plain ∧\n# causally_compact or causally_plain ∧ globally_hyperbolic → causally_arc_connected; for the causal half\n# see Causal.Precausality.GloballyHyperbolicOn.exists_causalCurveOn (Hausdorff, second countable).\n# The same with Galileo's chronology and jumps at constant time, Causal.galileoJump, has 15 of the nodes\n# and no entry: it has no time function and is not locally strongly causal\n# (Causal.galileoJump_separates).\n# It glues (Causal.JumpLeaves.pre_glues).\n[[fails]]\nfrom = [\"causally_plain\", \"absolutely_minimal\", \"push_up\", \"locally_push_up\", \"causally_open\", \"causally_open_future\", \"locally_causally_open\", \"locally_causally_open_future\", \"tarentin\", \"chronal_neighbours\", \"has_chronal_neighbour\", \"strongly_tarentin_future\", \"is_causal\", \"strongly_causal_open\", \"strongly_causal\", \"locally_strongly_causal\", \"time_function\", \"curves_extend\", \"future_one_connected\"]\nto = \"causally_arc_connected\"\nwitness = \"Causal.nullJumpPlane_separates\"\nstatus = \"checked\"\n\n# ---- T-lad-has-chronal-neighbour (2026-11-23; DEC-159): the separations of has_chronal_neighbour.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# It glues (as above).\n[[fails]]\nfrom = [\"chronal_neighbours\", \"absolutely_minimal\", \"tarentin\", \"causally_open\", \"causally_open_future\", \"locally_causally_open\", \"locally_causally_open_future\", \"is_causal\", \"strongly_causal_open\", \"strongly_causal\", \"time_function\", \"curves_extend\"]\nto = \"locally_push_up\"\nwitness = \"Causal.rationalJumpPlane_separates\"",
+   "new": "# It is future one-connected too: the witness conjoins that with the nodes of\n# Causal.rationalJumpPlane_separates (Causal/PlainNotArc.lean); it moves no pair.\n# It glues (as above).\n[[fails]]\nfrom = [\"chronal_neighbours\", \"absolutely_minimal\", \"tarentin\", \"causally_open\", \"causally_open_future\", \"locally_causally_open\", \"locally_causally_open_future\", \"is_causal\", \"strongly_causal_open\", \"strongly_causal\", \"time_function\", \"curves_extend\", \"future_one_connected\"]\nto = \"locally_push_up\"\nwitness = \"Causal.rationalJumpPlane_separates_futureOneConnected\""
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# The rational-jump plane once more (the same witness).",
+   "new": "# The rational-jump plane once more."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "#   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates).\n# In all 474 of 474: 70 implied (66 causality-sort), 398 refuted (394 causality-sort), 6 [[open]] (2\n# causality-sort, 4 geometry-sort).",
+   "new": "#   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates). The pair is refuted\n#   again since, by a causality that glues (Causal.nullJumpPlane_separates, T-abs-minimal-not-arc-connected).\n# In all 474 of 474: 70 implied (66 causality-sort), 399 refuted (395 causality-sort), 5 [[open]] (1\n# causality-sort, 4 geometry-sort)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "causally_plain → causally_arc_connected\n#   still wants it ([[open]] since T-lad-gluing-reading).",
+   "new": "causally_plain → causally_arc_connected\n#   wanted it still, and has it since T-abs-minimal-not-arc-connected (Causal.nullJumpPlane_separates)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# It also refuted causally_plain → causally_arc_connected, which is [[open]] for causalities (the end of\n# the file).",
+   "new": "# It also refuted causally_plain → causally_arc_connected; for causalities the null-jump plane does\n# (Causal.nullJumpPlane_separates, its section above)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "not being causally plain: that pair is\n# [[open]] (the end of the file).",
+   "new": "not being causally plain: that pair is\n# the null-jump plane's (Causal.nullJumpPlane_separates, after the rational-jump plane)."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# reopened: still 6, 2 of them causality-sort.",
+   "new": "# reopened: still 6, 2 of them causality-sort. T-abs-minimal-not-arc-connected (2026-12-23) removed it,\n# refuted by the null-jump plane: 5 are left, strongly_causal → strongly_causal_open here and the 4\n# geometry-sort ones above."
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "#   plane; the timelike line without the chronology of 0, Causal.puncturedChronology_separates); whether\n#   (2.4)",
+   "new": "#   plane; the null-jump plane, Causal.nullJumpPlane_separates; the timelike line without the\n#   chronology of 0, Causal.puncturedChronology_separates); whether (2.4)"
+  }
+ ],
+ "order": "edits first (path before the move), then moves, graduation, new_files, ladder_edits; then `python3 tools/ladder.py emit-lean`, which rewrites Causal/Ladder/Test.lean and DualTest.lean (Rules.lean and Dual.lean do not change; both tests compile on my copy)."
+}

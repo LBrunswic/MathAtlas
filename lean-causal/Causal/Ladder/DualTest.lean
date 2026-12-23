@@ -24,7 +24,7 @@ from hypotheses about `C`, and conversely. `Derived`: every single-property pair
 examples), each conjunctive rule used on `C.dual` with its two-sided premises given on `C` (7),
 each introduction of a two-sided node from a one-sided one and its past form, of `C` and of
 `C.dual` (6), and each pair node both ways (6). `Not derived`: the pairs across time reversal
-that a counterexample of the ladder, or its time reversal, refutes (511 examples: every
+that a counterexample of the ladder, or its time reversal, refutes (512 examples: every
 `P(C) ⇏ Q(C.dual)`, and every `P(C.dual) ⇏ Q(C)` with a one-sided end). A refuted pair stays
 underived however the ladder grows; a derived one goes with a withdrawn rule, and emit-lean
 writes this file again. The first command fails if a model module is imported, directly or
@@ -1272,6 +1272,10 @@ example (_h0 : Causal.Causality.CausallyPlain C) : True := by
 example (_h0 : Causal.Causality.CausallyPlain C) : True := by
   fail_if_success have : Causal.Causality.CausallyOpenFuture C.dual := by causal_ladder
   trivial
+-- causally_plain(C) ⇏ causally_arc_connected(C.dual) (refuted: Causal.nullJumpPlane_separates)
+example (_h0 : Causal.Causality.CausallyPlain C) : True := by
+  fail_if_success have : Causal.Causality.CausallyArcConnected C.dual := by causal_ladder
+  trivial
 -- causally_plain(C) ⇏ tarentin(C.dual) (refuted: Causal.isolatedLine_separates)
 example (_h0 : Causal.Causality.CausallyPlain C) : True := by
   fail_if_success have : Causal.Causality.Tarentin C.dual := by causal_ladder
@@ -2080,7 +2084,7 @@ example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.CausallyCompact C.dual := by causal_ladder
   trivial
--- future_one_connected(C) ⇏ push_up(C.dual) (refuted: Causal.halfChronoLine_separates_futureOneConnected)
+-- future_one_connected(C) ⇏ push_up(C.dual) (refuted: Causal.rationalJumpPlane_separates_futureOneConnected)
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.PushUp C.dual := by causal_ladder
   trivial
@@ -2092,11 +2096,11 @@ example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.CausallyOpenFuture C.dual := by causal_ladder
   trivial
--- future_one_connected(C) ⇏ causally_arc_connected(C.dual) (refuted: Causal.rationalLine_separates_futureOneConnected)
+-- future_one_connected(C) ⇏ causally_arc_connected(C.dual) (refuted: Causal.nullJumpPlane_separates)
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.CausallyArcConnected C.dual := by causal_ladder
   trivial
--- future_one_connected(C) ⇏ causally_plain(C.dual) (refuted: Causal.rationalLine_separates_futureOneConnected)
+-- future_one_connected(C) ⇏ causally_plain(C.dual) (refuted: Causal.rationalJumpPlane_separates_futureOneConnected)
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.CausallyPlain C.dual := by causal_ladder
   trivial
@@ -2108,7 +2112,7 @@ example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
--- future_one_connected(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_futureOneConnected)
+-- future_one_connected(C) ⇏ locally_push_up(C.dual) (refuted: Causal.rationalJumpPlane_separates_futureOneConnected)
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
   trivial
