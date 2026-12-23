@@ -42,7 +42,8 @@ past, half-leaf of `p` converges to `z`.
 * **(I3)**: `dsEndsAt` at `T`; `dsEnds` and `dsEnds_of_dsPart`, the predicate `GX.ThierryAssembly.DSEnds` for a
   surface all of whose de Sitter regions are such; `thierry_of_inputs`, the implication of that name in
   `GX.BBS.HSThierryAssembly` with (I3) proved. It is not `bbsthm:thierry`: (I1), (I2) and the cited input
-  remain hypotheses.
+  remain hypotheses. Under its other hypotheses, (I2) not needed, (I1) is a theorem (`GX.RegionShapes.dsShapes`);
+  `GX.RegionShapes.thierry_of_hyphyp` is the implication without (I1).
 * **The hypothesis on `T ∩ 𝒮`.** `exists_futureEnd_of_degree`, `exists_pastEnd_of_degree`: at every point with a
   link over `dS²` of degree `≥ 1`, trivial holonomy included, some half-leaf of each direction ends.
   In degree `2`, which ones is `GX.ApexFlowBox.IsFlowBox.futureEnd_iff`, `pastEnd_iff`

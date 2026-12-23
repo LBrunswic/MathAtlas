@@ -75,13 +75,17 @@ the input (I1) of `bbsthm:thierry`, a step towards `bbscor:de_sitter_region_home
   in `T` that is not BTZ-like: space-like of degree `2`, of trivial holonomy, or a Misner point, which the paper excludes by causality
   (l.1116–1125). If `T ∩ 𝒮 = ∅`, `T` itself is the annulus: with `Z ≃ₜ Circle` this is the first alternative of
   `GX.ThierryAssembly.DSShapes`, the form (I1) has in `GX.BBS.HSThierryAssembly`. The two others are not proved here for any class.
+  In `GX.BBS.HSRegionShapes`, for the class of `one_end_component`: one end is always on a component of the non-isolated
+  photons (`GX.RegionShapes.exists_regionOver`), and if these components are circles, `T` is an annulus without BTZ-like
+  point or a disc with exactly one (`GX.RegionShapes.dsShape`).
 * **(b)** `leaves` is about the leaves of the regular de Sitter part. The homeomorphism of the leaf space onto `Z` (l.1910–1912, for an
   annulus next to `C`) is not stated separately; it is the first component of `product`.
 * **(c)** Whether `T ∖ 𝒮` is an annulus with photons of degree `≥ 4` is not decided; `degree_needed` refutes « exactly one leaf » only.
 * **(d)** On the instances of `instance_singular_photon`, `Z ≃ₜ Circle` is not proved. `CompactOneManifoldInput` is not proved in the hub,
   so no instance satisfies all the hypotheses of `annulus_of_input`; its other hypotheses hold on the instances.
-* **(e)** In `one_end_component` the component of the photons may be one extreme BTZ-like point; no product is proved in that case, nor when
-  the end is a point of `T`. That this point is then BTZ-like of sign `b` is not in the statement; it follows from
+* **(e)** In `one_end_component` the component of the photons may be one extreme BTZ-like point; no product is proved here in that case, nor when
+  the end is a point of `T`; the end of the other sign is then on a component of the non-isolated photons, which gives the
+  product (`GX.RegionShapes.exists_regionOver`). That an end which is a point of `T` is BTZ-like of sign `b` is not in the statement; it follows from
   `GX.LeafEndsNoTachyon.leaf_ends`.
 * **(f)** Positivity is not used, so neither convention (OQ-179) matters; OQ-176 is not touched.
 

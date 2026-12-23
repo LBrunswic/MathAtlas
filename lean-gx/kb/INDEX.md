@@ -1091,3 +1091,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1086](entries/1086-nearby-leaves-do-not-cross-a-small-box-t.md) | pattern | Nearby leaves do not cross a small box twice when the half-leaf ends at a sink: RegionAnnulus.label_local, then exists_lineBox_of_label |
 | [1087](entries/1087-a-de-sitter-region-whose-closure-meets-a.md) | pattern | A de Sitter region whose closure meets a component Z of the non-isolated photons is Z × ℝ off its BTZ-like point: RegionAnnulus.regionOver_of_adjacent |
 | [1088](entries/1088-how-many-leaves-end-at-a-light-like-poin.md) | pattern | How many leaves end at a light-like point: the direction of the leaf is fixed by Γ_p, so GammaLinkCircle.IsLiftedDev.ncard_chartFiber counts them |
+| [1089](entries/1089-no-de-sitter-region-lies-between-two-iso.md) | pattern | No de Sitter region lies between two isolated ends: RegionShapes.exists_regionOver gives the component of photons |
+| [1090](entries/1090-continue-a-function-that-is-locally-b-v.md) | pattern | Continue a function that is locally B(σ̂, v) along the leaves: RegionShapes.exists_gauge, with uniqueness gauge_congr |
+| [1091](entries/1091-around-an-apex-of-degree-0-a-local-gauge.md) | pattern | Around an apex of degree 0 a local gauge has one vector, a multiple of p: RegionShapes.not_down_near |

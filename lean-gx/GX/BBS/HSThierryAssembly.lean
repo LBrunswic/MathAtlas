@@ -111,14 +111,16 @@ Cases (2) and (3) (l.2184–2189) are quoted in `GX.BBS.HSThierryCases`, whose p
   `IsPositiveGlue`, where (I2) fails and none of the four situations holds. It is the surface of
   `GX.HyphypNonPositive.exists_conclusionFails_one`. That it is not a sphere is not proved here, so
   nothing is claimed about `bbsthm:thierry` in that reading. (I3) holds on it: each of its de Sitter
-  regions is adjacent to a hyperbolic region of each sign (`dsEnds_of_conclusionFails`). Whether (I1)
-  holds on it is not known.
+  regions is adjacent to a hyperbolic region of each sign (`dsEnds_of_conclusionFails`). (I1)
+  holds on it too (`GX.RegionShapes.dsShapes_of_assembled`, `GX.BBS.HSRegionShapes`): of the three inputs only (I2) fails.
 * **(d)** Which inputs are theorems, and where. (I3): `dsEnds_of_no_sing`,
   `dsEnds_of_conclusionFails` for the surface of (c), and `GX.LeafEndsNoTachyon.dsEnds` when every singular
   point in a de Sitter region is BTZ-like and no such region contains a closed causal curve. (I1): the first sentence
   of l.2036 is a theorem on the instances, and, on a compact surface no photon of which has degree `≥ 4`, for a
   region without singular point and without closed causal curve whose closure meets a component `Z ≃ₜ Circle` of
-  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`); where every singular point is in `ℍ²(Σ)`,
+  the non-isolated photons (`GX.RegionAnnulus.regionOver_of_adjacent`); all of `DSShapes`, given the cited input, on a
+  compact surface no photon of which has degree `≥ 4`, when every singular point in a de Sitter region is BTZ-like and no
+  such region contains a closed causal curve (`GX.RegionShapes.dsShapes`); where every singular point is in `ℍ²(Σ)`,
   `thierry_of_timelike_sing` needs no more of (I1) than that sentence. (I2): only on the
   instances, and where no de Sitter region is adjacent to a hyperbolic one.
 * **(e)** The instances cannot include `CompactOneManifoldInput`, which is not proved; their situation is
@@ -1078,8 +1080,8 @@ theorem dsEnds_of_conclusionFails {M : Type*} [TopologicalSpace M] {A : Singular
 
 /-- **(I2) and the two readings of « positive »** (OQ-179, not decided): a closed connected causal singular
 HS-surface, `IsPositive` and not `IsPositiveGlue`, on which (I3) holds, (I2) fails and none of the
-four situations holds. Whether (I1) holds on it is not known, and nothing is claimed on its homeomorphism
-type (l.2176 asks for a sphere). -/
+four situations holds. (I1) holds on it too
+(`GX.RegionShapes.dsShapes_of_assembled`). Nothing is claimed on its homeomorphism type (l.2176 asks for a sphere). -/
 theorem exists_isPositive_no_situation :
     ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularHSStructure M),
       IsClosedCausalHSSurface A ∧ A.IsPositive ∧ ¬ A.IsPositiveGlue ∧ DSEnds A ∧

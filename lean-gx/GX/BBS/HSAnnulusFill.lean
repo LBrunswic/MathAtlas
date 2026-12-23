@@ -60,7 +60,9 @@ Names in `GX.HSAnnulusFill`; « annulus » and « disc » are `GX.IsOpenAnnulus`
   `GX.AnnulusFill.onePoint_complex_ends`. A candidate, not formalized: the double of the
   triangle with vertices the photons `(1, 1, 0)`, `(−1, 1, 0)` and the de Sitter point `(0, 1, 1)`
   (coordinates `(t, x, y)`), whose sides are time-like. `GX.DSTriangle` does not cover it: its vertices
-  satisfy `Q = 1`. In `hypCompletion_isOpenDisk_iff` the case of two cuspidal points is excluded by
+  satisfy `Q = 1`. If the region is a de Sitter one, on a compact surface no photon of which has degree `≥ 4`, it contains a
+  closed causal curve or a singular point that is not BTZ-like (`GX.RegionShapes.exists_regionOver`).
+  In `hypCompletion_isOpenDisk_iff` the case of two cuspidal points is excluded by
   the same argument.
 * **(c)** That an annular region has an isolated photon in its closure is a hypothesis. The other
   possibility for an end, a component of the non-isolated photons, is in `GX.BBS.HSAnnulusSides`.
