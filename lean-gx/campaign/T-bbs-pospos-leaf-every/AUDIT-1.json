@@ -1,0 +1,44 @@
+{
+ "target": "T-bbs-pospos-leaf-every",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Reported partial, unmarked; correct. region_leaf_every: every p in region, only 0 < zeta and l < -tanh(zeta/4); both ends are of the leaf of p, FutRay after p with limit on nhdsLT b in regPiece .bdPlus, PastRay before p with limit on nhdsGT a in regPiece .bdMinus. Exceptional alternatives: B w = baseU (past), P_l w = B baseU (future), each with ell-pt w on p's leaf in either order. The two iffs have no hypothesis beyond l < -tanh(zeta/4) and p in region. leaf_joins: both rays at one p. exists_exceptional: an exceptional leaf without photon end on each side. Completed: past end xBar (north apex, -u0, l.2165 past boundary), future end yBar (south apex, u0, l.2166 future boundary); l != 0 is derived from l < -tanh(zeta/4), the cut chart is produced, not assumed. Instance zeta = 1, l = -1: explicit labels, off the cut leaf, exceptional on neither side. Sign of the printed negative way (l.2169) not decided."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafEvery.lean:120-138, 248-254",
+   "what": "FutRay, PastRay, RunsTo and ComesFrom do not require the curve c to be continuous: c is a family increasing for the leaf order, in range i1, with a limit. The docstrings call it a ray and say the leaf runs to the photon; neither they nor SCOPE says that continuity is not part of the statement. The accumulation asked by the roadmap is proved, and the curves constructed in the band are continuous (continuousAt_ray), so nothing is false.",
+   "fix": "Add one sentence to the docstrings of FutRay/PastRay or to SCOPE (d), or add a ContinuousOn field."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafEvery.lean:1323-1329, 52-54",
+   "what": "The docstring of region_leaf_every_completed says « the link L of P_l at x = -u0 » and « the cut chart D and the HS-isomorphism of pospos_complete_iso ». The statement gives only C.pt = xPt and C.HasType (.lightlike false true 2); the lifted holonomy that identifies the link as that of P_l, and the compactness of the completed surface, are in pospos_complete_iso but are not exported.",
+   "fix": "Say « a link of type .lightlike false true 2 at x = -u0 (in the proof, that of pospos_complete_iso) », or export the IsLiftedDev clause and CompactSpace."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-pospos-leaf-every/REPORT.json: findings[0], questions[1]",
+   "what": "The finding is fair and refutes nothing. It can be more precise: l.2165-2166 put x in the past boundary and y in the future boundary component of T before the surgery, while l.2169-2171 speak of the surgered region, where x and y are singular points. The text therefore supports counting them in the boundary components, and the question is only whether that is kept after the surgery. That the ends lie in two identified components is not proved, as SCOPE (c) discloses.",
+   "fix": "State the before/after distinction in the finding if it goes to the author; no Lean change."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSPosposLeafEvery.lean:85-88 (SCOPE (c)); REPORT findings[0]",
+   "what": "Optional remark, auditor's hand computation, not compiled: the two exceptional leaves can be the same leaf. At l = -coth(zeta/2) < -tanh(zeta/4), the SL2 trace 2cosh(zeta/2) + 2l sinh(zeta/2) of B^-1 P is 0, so (B^-1 P)^2 = 1 in PSL2 and B^-1 u0 = P^-1 B u0: one leaf then runs from xBar to yBar with no photon end on either side. The file's statements allow this, but the texts mention only leaves lacking a photon end « on one side ».",
+   "fix": "Mention that a leaf may be exceptional on both sides, or leave as is."
+  }
+ ]
+}
