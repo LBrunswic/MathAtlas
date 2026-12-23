@@ -32,11 +32,12 @@
 # [[edge_hypothesis]] id, lean, what; label; reads; note (T-tool-ladder-edge-hypotheses): a
 #                 localisation hypothesis that is no node. It classifies no pair; a consequence names it
 #                 in edge_hypotheses (checked) and says in its `under`, by id and in words, how the
-#                 witness takes it (unchecked). Eleven: five since T-lad-edge-hypotheses,
+#                 witness takes it (unchecked). Twelve: five since T-lad-edge-hypotheses,
 #                 past_boundary_chart since T-lad-programme-properties, corresponding_compact since
-#                 T-lad-gluing-nodes, and the four at a singular set S (strongly_tarentin_past_off,
+#                 T-lad-gluing-nodes, the four at a singular set S (strongly_tarentin_past_off,
 #                 chronal_past_empty_on, k_past_on, k_past_dense_on) since
-#                 T-lad-singular-past-hypotheses; the table before the implications
+#                 T-lad-singular-past-hypotheses, and data_local_uniqueness since
+#                 T-lad-development-nodes; the table before the implications
 #
 # status `seed`: the witness name exists, but its hypotheses have not been read against the entry;
 # the ladder-keeper reads them and turns it `checked` (or fixes `from`, `standing`, `under`).
@@ -898,6 +899,17 @@
 # Causal/Ladder/Test.lean, Causal/Ladder/Dual.lean and Causal/Ladder/DualTest.lean change (emit-lean),
 # and Rules' import closure gains Causal.CBG.SingularPast's, so none of those modules may use
 # causal_ladder (kb/0221).
+# After T-lad-development-nodes (2026-12-23) still 474 of 474, the same 44, 424 and 6: the matrix was
+# saved before the edit and compared after it (byte-identical), and emit-lean --dry-run reports the four
+# generated modules unchanged. Read from lean-causal/Causal/CBG/InitialData.lean (T-abs-cbg-initial-data,
+# d127de88) with no build, each name resolved by tools/ladder.py's index.
+# * One [[edge_hypothesis]] entry, data_local_uniqueness (Causal.CBG.DataLocalUniqueness; Sbierski
+#   1309.7591 Thm 2.6, second half). It is not local_uniqueness, the fixed-background one, whose note
+#   said that no Lean predicate exists for Sbierski's data and now names this one.
+# * Four consequences at [rigid, germ_extension, cauchy_slice]: Thm 2.7 for data, Thm 2.8's existence
+#   and its uniqueness, and the equivalence of local uniqueness with the existence of a maximal member.
+# Consequences go from 156 to 160, 72 of them with the key, 12 with no `at`. No [[property]],
+# [[implies]], [[fails]], [[fact]], [[transfer]] or [[open]] entry changes.
 #
 # Three sorts of property (T-lad-cbg-geometry-nodes, T-lad-nested-nodes, 2026-11-20); `pair` is
 # described after `geometry`. A property of sort `causality` (the default: no `sort` field) has a Lean
@@ -1900,10 +1912,14 @@ dual = "Causal.Causality.dual_inextensibleNestedOn_iff"
 # no causality, so it fits no sort and is an edge hypothesis, as one_sided_boundary is. Its `what` was
 # read from the source with no build on 2026-11-28 (Causal.Gluing.CorrespondingCompact,
 # Causal/GluingCompact.lean). ETT states no such property: no label.
-# The last four (T-lad-singular-past-hypotheses, 2026-12-23) are facts at a singular set. DEC-311
+# The next four (T-lad-singular-past-hypotheses, 2026-12-23) are facts at a singular set. DEC-311
 # (OQ-97) makes the consequences of SingularFlatAxioms that the CBG proofs consume the localisation
 # properties of the CBG; these four read a causality and a set S of points, so they fit no sort and are
 # edge hypotheses, as one_sided_boundary is. Their block, below, says what each becomes at S = ∅.
+# The twelfth, data_local_uniqueness (T-lad-development-nodes, 2026-12-23), is a predicate on a class of
+# developments of one datum over a geometry. It reads no single causality, and it is no property of the
+# geometry (over one geometry some classes have it and others do not), so it fits no sort. DEC-162 made
+# its fixed-background counterpart, local_uniqueness, an edge hypothesis too.
 
 [[edge_hypothesis]]
 id = "slice_restart"
@@ -1924,7 +1940,7 @@ id = "local_uniqueness"
 lean = "Causal.Causality.LocalUniqueness"
 reads = "a causality C, a set S and an open L of M, and an agreement predicate on the opens of M (the solutions); a fixed background"
 what = "C.LocalUniqueness S L agree is ∀ p ∈ S, ∃ D : Opens M, p ∈ D ∧ D ≤ L ∧ agree D ∧ ∃ Sp ⊆ S, C.IsCauchySurfaceOn D Sp: every point of S lies in an open D ⊆ L on which the solutions agree and which has a Cauchy surface Sp ⊆ S (Sogge's DS_p; only p ∈ D is asked, not p ∈ Sp)"
-note = "ERS Prop 4.63's PDE input on a fixed background (Sogge, energy estimates). DEC-162 makes it an edge hypothesis, not a node. It is taken as hloc, with L = U₁ ∩ U₂, by Causal.Causality.ers_prop_4_63 and its forms and by the _of_localUniqueness_ forms of Thm 4.64 (Causal.Causality.ers_theorem_4_64_of_localUniqueness). It is the field localUniq of Causal.Causality.RestartsIn (Thm 4.75), on S ∩ A with L = A a component of DS_p ∩ DS_q. The hypothesis hlocal : ∃ V, C.IsCommonDevelopment S U₁ U₂ agree V of Causal.Causality.ers_theorem_4_64, and of the forms through it, is its existential: under Thm 4.64's other hypotheses Prop 4.63 derives hlocal from local_uniqueness (the union Causal.Causality.localDevelopmentUnion), and Causal.Causality.ers_theorem_4_64_of_localUniqueness is that derivation. The entries name hlocal 'local_uniqueness's existential'. The shape differs on a varying background. In the CBG setting the datum is a globally hyperbolic spacetime M₀ with two developments N₁, N₂, and a common Cauchy development (Causal.CBG.IsCGHD) exists with no hypothesis but M₀ non-empty: ι₁(M₀) itself (Causal.CBG.isCGHD_range). For Sbierski's initial data (Thm 2.6, a Riemannian datum) no Lean predicate exists yet: T-abs-cbg-initial-data defines one, and T-lad-development-nodes plans it as a node under its own id, data_local_uniqueness, because check refuses an edge-hypothesis id that is a [[property]] id. The planner renamed the data form so on 2026-11-27, in T-lad-development-nodes and in papers/sbierski-mghd's binder, whose [[proposed]] block and the open_localisation of Thms 2.6, 2.7, 2.8, 3.4 name data_local_uniqueness. Layer 3 on a fixed background: T-loc-quasilinear-slice, behind T-pkg-smooth-lorentz."
+note = "ERS Prop 4.63's PDE input on a fixed background (Sogge, energy estimates). DEC-162 makes it an edge hypothesis, not a node. It is taken as hloc, with L = U₁ ∩ U₂, by Causal.Causality.ers_prop_4_63 and its forms and by the _of_localUniqueness_ forms of Thm 4.64 (Causal.Causality.ers_theorem_4_64_of_localUniqueness). It is the field localUniq of Causal.Causality.RestartsIn (Thm 4.75), on S ∩ A with L = A a component of DS_p ∩ DS_q. The hypothesis hlocal : ∃ V, C.IsCommonDevelopment S U₁ U₂ agree V of Causal.Causality.ers_theorem_4_64, and of the forms through it, is its existential: under Thm 4.64's other hypotheses Prop 4.63 derives hlocal from local_uniqueness (the union Causal.Causality.localDevelopmentUnion), and Causal.Causality.ers_theorem_4_64_of_localUniqueness is that derivation. The entries name hlocal 'local_uniqueness's existential'. The shape differs on a varying background. In the CBG setting the datum is a globally hyperbolic spacetime M₀ with two developments N₁, N₂, and a common Cauchy development (Causal.CBG.IsCGHD) exists with no hypothesis but M₀ non-empty: ι₁(M₀) itself (Causal.CBG.isCGHD_range). For Sbierski's initial data (Thm 2.6, a Riemannian datum) the predicate is another, on a class of developments of the datum, and has its own id: the edge hypothesis data_local_uniqueness (Causal.CBG.DataLocalUniqueness, T-lad-development-nodes). No Lean statement relates the two. Layer 3 on a fixed background: T-loc-quasilinear-slice, behind T-pkg-smooth-lorentz."
 
 [[edge_hypothesis]]
 id = "one_sided_boundary"
@@ -2028,6 +2044,30 @@ lean = "Causal.Causality.KPastDenseOn"
 reads = "a causality C and a set S of points of M (sing₀(M), the BTZ points, in the CBG)"
 what = "C.KPastDenseOn S is ∀ p ∈ S, ∀ x, C.le ⊤ p x → p ∈ closure (C.Kminus ⊤ {x}): a point p of S is a limit of points of K⁻(x), for every x ≥ p, x = p included. With S = ∅ it is vacuous"
 note = "ETT prop:K_densite_sing at a singular point of the past. DEC-311. x ranges over all of J⁺(p), in S or not. It is redundant given the node tarentin and the three other facts, with is_causal, push_up and causally_arc_connected (Causal.Causality.KPastDenseOn.of_tarentin), and conversely gives tarentin with strongly_tarentin_past_off and Z⁺(M) = M (Causal.Causality.tarentin_of_KPastDenseOn): two entries, so a model may discharge either. Both stay fields of Causal.CBG.Geometry, which asks what its proofs consume."
+
+# Local uniqueness for initial data (T-lad-development-nodes, 2026-12-23; the table's comment). Read
+# from lean-causal/Causal/CBG/InitialData.lean (T-abs-cbg-initial-data, d127de88; ETT layer, no model),
+# with no build. The datum is a topological space Sig. A development of it, Causal.CBG.DataDev 𝔊 Sig, is
+# a Hausdorff, connected, second countable, globally hyperbolic spacetime of the geometry with a
+# topological embedding of Sig onto a Cauchy surface; a morphism over Sig
+# (Causal.CBG.DataDev.IsMorphism) is a structure morphism commuting with the embeddings. The conditions
+# ι^*g = ḡ, ι^*k = k̄ are carried by the class 𝒟, the field equation by the geometry's structures.
+# * What the theorems ask of 𝒟 besides, always in words in `under`: Causal.CBG.ClosedUnderExtension 𝒟
+#   (a development that extends a member is a member), 𝒟 non-empty (Thm 2.6, first half), and, for the
+#   converse only, Causal.CBG.ClosedUnderSubDev 𝒟. None has an id: they say what a class of
+#   developments of the same data is, not a localisation property.
+# * Causal.CBG.DataDev.SurfaceRigid is not recorded, neither as an id nor in an `under`. It is taken only
+#   by the universal reading of Thm 2.8 for data, unique morphisms over Sig
+#   (Causal.CBG.exists_isUniversalIn); whether a model owes it is OQ-183's question (OPEN). The entries
+#   below are the form as printed, which does not take it, and decide nothing.
+# No label: the source is Sbierski 1309.7591 Thm 2.6 (mghdthm:LocalTheory in papers/sbierski-mghd);
+# `label` is an ETT label, and ETT's datum is a spacetime M₀, for which the property is built in.
+[[edge_hypothesis]]
+id = "data_local_uniqueness"
+lean = "Causal.CBG.DataLocalUniqueness"
+reads = "a class 𝒟 : Set (Causal.CBG.DataDev 𝔊 Sig) of developments of one datum Sig (a topological space) over a geometry 𝔊 (its Causal.CBG.PreGeometry); no single causality"
+what = "DataLocalUniqueness 𝒟 is ∀ N₁ ∈ 𝒟, ∀ N₂ ∈ 𝒟, ∃ U ∈ 𝒟, ∃ f₁ : U → N₁, ∃ f₂ : U → N₂, U.IsMorphism N₁ f₁ ∧ U.IsMorphism N₂ f₂: any two developments of the class have a common Cauchy sub-development in the class (Sbierski's CGHD), f₁ and f₂ being structure morphisms that commute with the embeddings of Sig"
+note = "Sbierski 1309.7591 Thm 2.6, second half (local well-posedness, for Einstein's equations). It is taken as hloc by Causal.CBG.exists_common_extension_data (Thm 2.7) and Causal.CBG.exists_isMaximalIn (Thm 2.8, existence), two entries at [rigid, germ_extension, cauchy_slice]. It is necessary too: for a connected datum and a non-empty class closed under extensions and sub-developments it is equivalent to the existence of a maximal member (Causal.CBG.dataLocalUniqueness_iff_exists_isMaximalIn, an entry). For one pair, with no class, a common sub-development exists iff a common extension does (Causal.CBG.DataDev.hasCommonSubDev_iff_hasCommonExtension, connected datum), and two members with no common sub-development forbid a maximal member (Causal.CBG.not_exists_isMaximalIn_of_not_hasCommonSubDev, connected datum, any class). Classes that have it: over every geometry, for a connected datum, the class generated by one development N₀, those sharing a Cauchy sub-development with it (Causal.CBG.dataLocalUniqueness_germClass); the non-empty classes with it and closed both ways are exactly these (Causal.CBG.DataLocalUniqueness.eq_germClass). That is formal, with no PDE content: that the developments of the same (ḡ, k̄) form such a class is Thm 2.6 itself. It is not local_uniqueness (Causal.Causality.LocalUniqueness), which reads two solutions on one fixed background. Over a spacetime M₀ as datum (Causal.CBG.cbg) nothing is asked: two developments of M₀ share M₀ (Causal.CBG.isCGHD_range). Layer 3: no model in Lean supplies it for a class given by data; for the vacuum equations it is Choquet-Bruhat's theorem, cited."
 
 # ------------------------------------------------------------------ implications
 
@@ -6753,6 +6793,54 @@ edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_pas
 statement = "Sbierski Thm 3.6: if U has a corresponding boundary point, U enlarges to an open U' > U with a morphism ψ' extending ψ, globally hyperbolic, with Σ as Cauchy surface"
 witness = "Causal.CBG.CGHDData.exists_extension"
 under = "a Causal.CBG.Geometry (cauchy_slice its field A4, germ_extension its field A3; of A2, on the globally hyperbolic M and N: causally_arc_connected, tarentin, push_up, compact J^±(Σ) ∩ J^∓(p), strongly_tarentin_future and, as edge hypotheses taken at the singular set S = sing₀, strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on); M Hausdorff, connected, second countable; N Hausdorff, connected, second countable"
+status = "checked"
+
+# Sbierski Thms 2.7 and 2.8 for initial data (T-lad-development-nodes, 2026-12-23; the edge hypothesis
+# data_local_uniqueness and its block's comment). Causal/CBG/InitialData.lean, ETT layer: 𝔊 a
+# Causal.CBG.Geometry, Sig any topological space, 𝒟 any set of developments of Sig. The method: a common
+# sub-development U of N₁ and N₂ is a spacetime of which both are developments, so CBG's common extension
+# over the datum U (Causal.CBG.exists_common_extension) and Causal.CBG.cbg over a member N₀ apply. A3,
+# A4 and the K-calculus at sing₀ enter through these two, hence the `at` and the four edge hypotheses,
+# as on Causal.CBG.cbg.
+# * Which member is maximal: for any N₀ ∈ 𝒟, the maximal development of the spacetime N₀
+#   (Causal.CBG.isMaximalIn_ofDev), through which the existence goes.
+# * The uniqueness does not take data_local_uniqueness, so its key does not name it. Like Thm 2.8 as
+#   printed it is up to isomorphism over Sig, not up to a unique one: that is the universal reading
+#   (Causal.CBG.DataDev.IsUniversalIn.existsUnique_iso), whose existence takes
+#   Causal.CBG.DataDev.SurfaceRigid (OQ-183, OPEN); no entry.
+# * In the equivalence, ⇒ is the existence entry (closure under extensions). ⇐ is
+#   Causal.CBG.DataDev.IsMaximalIn.dataLocalUniqueness (closure under sub-developments, connected
+#   datum): the intersection of the images of two members in a maximal one.
+[[consequence]]
+at = ["rigid", "germ_extension", "cauchy_slice"]
+edge_hypotheses = ["data_local_uniqueness", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "Sbierski Thm 2.7 for initial data: any two developments N₁, N₂ of a class 𝒟 of developments of one datum have a common extension P in 𝒟, by injective morphisms over the datum"
+witness = "Causal.CBG.exists_common_extension_data"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts, asked on its globally hyperbolic spacetimes as for Causal.CBG.cbg, among them, as edge hypotheses taken at S = sing₀(M), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; data_local_uniqueness, Causal.CBG.DataLocalUniqueness 𝒟 (hloc); 𝒟 closed under extensions (Causal.CBG.ClosedUnderExtension 𝒟: a development that extends a member by a morphism over Sig is a member)"
+status = "checked"
+
+[[consequence]]
+at = ["rigid", "germ_extension", "cauchy_slice"]
+edge_hypotheses = ["data_local_uniqueness", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "Sbierski Thm 2.8 for initial data, existence: a class 𝒟 of developments of one datum has a maximal member, a development in 𝒟 into which every member of 𝒟 maps by a morphism over the datum"
+witness = "Causal.CBG.exists_isMaximalIn"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts, asked on its globally hyperbolic spacetimes as for Causal.CBG.cbg, among them, as edge hypotheses taken at S = sing₀(M), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; data_local_uniqueness, Causal.CBG.DataLocalUniqueness 𝒟 (hloc); 𝒟 closed under extensions (Causal.CBG.ClosedUnderExtension 𝒟: a development that extends a member by a morphism over Sig is a member); 𝒟 non-empty (Thm 2.6, first half)"
+status = "checked"
+
+[[consequence]]
+at = ["rigid", "germ_extension", "cauchy_slice"]
+edge_hypotheses = ["strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "Sbierski Thm 2.8 for initial data, uniqueness: two maximal members of a class 𝒟 of developments of one datum are isomorphic over the datum (mutually inverse morphisms over it)"
+witness = "Causal.CBG.DataDev.IsMaximalIn.exists_iso"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts, asked on its globally hyperbolic spacetimes as for Causal.CBG.cbg, among them, as edge hypotheses taken at S = sing₀(M), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; 𝒟 closed under extensions (Causal.CBG.ClosedUnderExtension 𝒟: a development that extends a member by a morphism over Sig is a member); no local uniqueness is taken"
+status = "checked"
+
+[[consequence]]
+at = ["rigid", "germ_extension", "cauchy_slice"]
+edge_hypotheses = ["data_local_uniqueness", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
+statement = "local uniqueness for the data is necessary and sufficient for Thm 2.8: a class 𝒟 of developments of one datum has local uniqueness iff it has a maximal member"
+witness = "Causal.CBG.dataLocalUniqueness_iff_exists_isMaximalIn"
+under = "a Causal.CBG.Geometry: rigid, germ_extension, cauchy_slice (geometry ladder nodes: fields A1, A3, A4) and the A2 causal facts, asked on its globally hyperbolic spacetimes as for Causal.CBG.cbg, among them, as edge hypotheses taken at S = sing₀(M), strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on; data_local_uniqueness, Causal.CBG.DataLocalUniqueness 𝒟, is the left side of the equivalence, not a hypothesis; 𝒟 closed under extensions (Causal.CBG.ClosedUnderExtension 𝒟: a development that extends a member by a morphism over Sig is a member) and under sub-developments (Causal.CBG.ClosedUnderSubDev 𝒟); 𝒟 non-empty; the datum Sig connected ([ConnectedSpace Sig])"
 status = "checked"
 
 # ---- consequences at pair properties: theorems about C nested in C' (header). The transfers of a
