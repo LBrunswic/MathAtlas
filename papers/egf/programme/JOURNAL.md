@@ -578,3 +578,15 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - commits: c43f06be 2dae19bf 824dff18 2abaf646 f99b67de (hub) · d9cb709 7f4d9ee 0f064b6 39439d2 ad51224 (repro)
 - asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, the two cited rows, whether brunswic2026universality may be cited, whether the head results are meant for a follow-up; the GPU
 - next: the report of T-egf-alpha-source-head-pilot; after it only rulings and the GPU
+
+## 2026-12-23 23:32 · T-egf-alpha-source-head-pilot; the loop stops
+- rulings since the last entry: none about EGF
+- T-egf-alpha-source-head-pilot (repro, pre-registration f5cce49, results 797e90d): INCONCLUSIVE by the committed rule. S^2, 2x64, 20000 steps: 2 comparable pairs of the source head against the free forward head where 3 are needed (S missed TV 0.30 on seed 1, 0.303); E tau 6.10, 6.01, 5.90 against 5.24, 6.27, 8.44. The free reversed arm did not fit the 8 h. T-egf-alpha-head keeps its source-head arm, with two needs noted: the free reversed arm, and an arm matched in parameters
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: 797e90d
+- gates: roadmaps ✓, corrections ✓, unit tests ✓; no Lean, ledger or v2 change since c98226ea, so no hub gate was run for this entry
+- commits: 20efe159 6e55f723 (hub) · f5cce49 279a0f1 b37733a a6d834a a4c12fd 797e90d (repro)
+- asks: OQ-178, OQ-182, the v3 review (and v2 l.292), pardo2018cone's Theorem B.3, whether to exempt the two cited rows, whether brunswic2026universality may be cited, whether the head results are meant for a follow-up; the GPU
+- why it stops: T-egf-v3-package waits on OQ-178 and OQ-182; T-egf-ablation-loss-buffer, T-egf-alpha-head, T-egf-loss-landscape-measure and T-egf-torus-dim need the GPU, held by a vLLM process; no Lean target is worth doing for the paper (fourth planning run of 2026-12-23)
+- to restart: /loop /egf-programme, after a ruling or once the GPU is free
