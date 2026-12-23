@@ -1347,6 +1347,19 @@ def check():
         if s.get("bucket") == "T" and s["lean_proved"] == "closed":
             fail.append("%s: terminal but closed in Lean -- a closed claim is done, not terminal"
                         % s["label"])
+    # `build` calls a row closed when its strict files have no sorry: a tool file or an implication
+    # attached by extra_lean_files then shows the statement as proved (bbsthm:thierry, 2026-12-23).
+    idx, pmap = lean_index(src), read_paper_map()
+    for s in led["statements"]:
+        if s["lean_proved"] != "closed":
+            continue
+        marked = any(is_strict(f) for f in idx.get(s["label"], {}).get("files", []))
+        if not (marked or s.get("lean_proved_override") or s["label"] in pmap
+                or s.get("lean_via_twin")):
+            fail.append("%s: closed by default: no mark in a strict file and no "
+                        "lean_proved_override" % s["label"])
+        if s.get("blocked_on"):
+            fail.append("%s: closed, but blocked_on is set" % s["label"])
     if not led["statements"]:
         fail.append("the ledger has no statements at all: nothing labelled in %s" % CFG.root)
     if os.path.exists(CFG.ledger):
