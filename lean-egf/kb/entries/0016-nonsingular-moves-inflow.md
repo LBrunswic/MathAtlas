@@ -5,7 +5,7 @@ kind: pattern
 created: 2026-11-21
 ---
 Found by T-egf-inflow-nonsingular. For an EGF policy the inflow is absolutely continuous as soon as
-every move is nonsingular: `EGF.InflowAC.of_map_ac` (any measurable space, measurable `Φᵢ`, no
+`F_out ≪ λ` and every move is nonsingular: `EGF.InflowAC.of_map_ac` (any measurable space, measurable `Φᵢ`, no
 inverse, no σ-finiteness), through `EGF.IsEGFPolicy.bind_eq_sum_map` (`μπ = ∑ᵢ (Φᵢ)₊(αⁱ μ)` for any
 `μ`). For measure-preserving moves (tori, spheres) use `EGF.map_ac_of_measurePreserving` or
 `EGF.InflowAC.of_measurePreserving`, and `EGF.backward_policy_measurePreserving` (`J ≡ 1`). The

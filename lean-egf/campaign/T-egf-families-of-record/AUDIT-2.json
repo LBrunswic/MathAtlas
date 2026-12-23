@@ -1,0 +1,302 @@
+{
+ "target": "T-egf-families-of-record",
+ "package": "T-egf-families-of-record",
+ "auditor_round": 2,
+ "round": 2,
+ "files": [
+  "lean-egf/EGF/FamiliesOfRecord.lean"
+ ],
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.universalityToriOfRecord, with no hypothesis. It still covers v2's present text (l.330 at dd23fb9, after C-54 and C-73). Instances for the main clause, the no-periodic-vector clause and the T^1 clause; none in Lean for the amenability clause (disclosed, still true of the library). The refutation of the printed form is conditional on l.820 being satisfiable, with the unconditional EGF.not_isUniversalFamilyEps_of_constantHeads (d >= 1) beside it."
+  },
+  {
+   "label": "theo:universality_sphere",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.universalitySphereOfRecord, with no hypothesis; covers v2's present text (l.352 at dd23fb9). Instances on S^1 and S^2; the printed form is refuted on both."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "No lake build and no make check (two closers were building). The sources are unchanged since the commit that graduated or last edited them, and each olean is newer than its source. Probes against the strict oleans (taskset -c 0-11 lake env lean, in /tmp): every declaration named by the audited rows, kb entries and module docstrings exists; #print axioms on the marked declarations gives [propext, Classical.choice, Quot.sound]."
+ },
+ "previous_findings": [
+  {
+   "audit": 1,
+   "finding": 1,
+   "fixed": "partly: status updated, text not quoted"
+  },
+  {
+   "audit": 1,
+   "finding": 2,
+   "fixed": "partly: l.322 and l.343 attributed to the wrong commit"
+  },
+  {
+   "audit": 1,
+   "finding": 3,
+   "fixed": true
+  },
+  {
+   "audit": 1,
+   "finding": 4,
+   "fixed": "no in curation.toml; yes in C-73 and v2"
+  }
+ ],
+ "checks": [
+  "The v1 quotations are verbatim; the v2 ones are verbatim at 49d6ed0 only. The cited Lean line numbers (TorusFamilies 1154, 1164; SphereFamilies 1206, 1220; SphereDense 679) are right.",
+  "The false SCOPE sentence concerns the summary of a proof, not a statement; the docstring of isGroupErgodic_of_not_bgConditionII and the proof are right."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:74",
+   "what": "FALSE SENTENCE: the finite group is the one induced on the quotient Q^d/W (the Lean: factorProjection W L), not on W. For the linear part diag(cat map, 1) of T^3 and k = e_3 the orbit is {k}, W is the plane of the cat map, and the action on W is infinite.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      74,
+      75,
+      76
+     ],
+     "old": "its annihilator is a proper\ninvariant rational subspace on which the linear parts act through a finite group, hence\namenably.",
+     "new": "its annihilator `W` is a\nproper invariant rational subspace, and the linear parts act on the quotient `ℚ^d/W` through a\nfinite, hence amenable, group."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:18",
+   "what": "Wrong declaration cited: constOutflow is the single constant model, the \"every model\" claim is not_isUniversalFamilyEps_of_constantHeads. Both, and the refutation, need d >= 1.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      18,
+      19
+     ],
+     "old": "refuted by `EGF.not_universalityToriPrinted` (`:1164`, wherever l.820 is satisfiable) and every\nmodel whose heads ignore the state fails (`EGF.not_isUniversalFamilyEps_constOutflow`);",
+     "new": "refuted, for `d ≥ 1`, by `EGF.not_universalityToriPrinted` (`:1164`, wherever l.820 is satisfiable)\nand every model whose heads ignore the state fails (`EGF.not_isUniversalFamilyEps_of_constantHeads`;\nthe constant model, `EGF.not_isUniversalFamilyEps_constOutflow`);"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:9",
+   "what": "l.322 is not a line of 49d6ed0, against l.50 of the docstring (AUDIT-1 finding 2, half fixed).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      9
+     ],
+     "old": "C-54's parameter clause, adopted and applied at v2 `main.tex:322`)",
+     "new": "C-54's parameter clause, applied at v2 `main.tex:322` at v2 commit 01f6112)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:14",
+   "what": "As above, l.343.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      14
+     ],
+     "old": "C-54's parameter clause, adopted and applied at v2 `main.tex:343`)",
+     "new": "C-54's parameter clause, applied at v2 `main.tex:343` at v2 commit 01f6112)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:30",
+   "what": "The two block quotations are verbatim at 49d6ed0 and are no longer v2's text: C-54 (01f6112) and C-73 (ce54a97) changed both theorems (now l.330 and l.352 at dd23fb9).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      30
+     ],
+     "old": "The corrected text of record (v2, `~/Dropbox/ErgodicGFN arXiv/source/main.tex`):",
+     "new": "The corrected text as first applied (v2 commit 49d6ed0, `~/Dropbox/ErgodicGFN arXiv/source/main.tex`;\nsince reworded by C-54, below, and C-73, which cites Theorem 5 only for its condition (ii)):"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/FamiliesOfRecord.lean:49",
+   "what": "The last sentence is false for l.322 and l.343, and AUDIT-1 finding 1 asked for C-54's text to be quoted: it is only paraphrased.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/FamiliesOfRecord.lean",
+     "lines": [
+      49,
+      50
+     ],
+     "old": "parameter (\"for some translation parts\", \"for some rotations\"), the flows of the family there being\nEGFs. The v2 line numbers of this docstring are those of v2 commit 49d6ed0.",
+     "new": "parameter: \"provided that, for some translation parts of the $(\\Phi_i)_{i=1}^p$, its model realizes\n[...] together with [...] and the group generated by these $\\Phi_i$ acts ergodically on\n$(\\mathbb T^d,\\lambda)$ (the flows of the family at these translation parts are then EGFs)\"; for\nspheres \"for some rotations $(\\Phi_i)_{i=1}^p$ of the family [...] these $\\Phi_i$ generate a dense\nsubgroup\". The v2 line numbers of this docstring are those of v2 commit 49d6ed0 unless another\ncommit is named."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:52",
+   "what": "AUDIT-1 finding 4 NOT FIXED: the loose wording is still offered to the author (only frequencies k != 0 with a non-zero coefficient have finite orbits; the annihilator is the rational subspace W, not the factor torus). It is also overtaken by C-73, whose applied text is right.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      52
+     ],
+     "old": "The author may want v2 l.879 to say 'If condition (ii) is false ..., the group acts ergodically: an invariant set A would give an invariant indicator whose non-zero Fourier frequencies have finite orbits under the transposed linear parts, and the annihilator of such an orbit is an invariant factor torus with finite (hence amenable) projection', keeping the spectral-gap remark as context. Proposed for C-28's batch (or a new entry); not a reading.",
+     "new": "Applied to v2's Appendix B.2 as C-73 (DEC-301, v2 ce54a97), which keeps Theorem 5 cited only for condition (ii) and its equivalence with the spectral gap."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:52",
+   "what": "Stale status.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      52
+     ],
+     "old": "\"C-54 (found): its strongest form is proved for both theorems",
+     "new": "\"C-54 (applied, v2 01f6112): its strongest form is proved for both theorems"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:70",
+   "what": "Stale status.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      70
+     ],
+     "old": "\"C-54 (found), sphere half: its",
+     "new": "\"C-54 (applied, v2 01f6112), sphere half: its"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:52",
+   "what": "Stale: formalized in EGF/SpectralGap/CitedConzeGuivarch.lean, conditionally on the cited Theorem 5.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      52
+     ],
+     "old": "the two-sided gap holds for every group violating (ii) (not formalized).",
+     "new": "the two-sided form, spectral radius < 1 on mean-zero functions, holds for every group violating (ii) and every constant positive weights (EGF.gaps_torus_of_bekkaGuivarch, under Theorem 5 as a named Prop)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:52",
+   "what": "Omitted hypothesis d >= 1 of both cited theorems.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      52
+     ],
+     "old": "is false for every satisfiable choice of moves: a family",
+     "new": "is false for every satisfiable choice of moves (d >= 1): a family"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:51",
+   "what": "Read alone it contradicts the later sentence and the ledger: the label is marked.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      51
+     ],
+     "old": "AUDIT-3 minor (wording, fixed at graduation). Unmarked: the corrected form",
+     "new": "AUDIT-3 minor (wording, fixed at graduation). Unmarked in EGF/TorusFamilies.lean (the mark is in EGF/FamiliesOfRecord.lean, below): the corrected form"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:69",
+   "what": "The same for the sphere.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      69
+     ],
+     "old": "fixed at graduation or recorded on C-32). Unmarked: the corrected form",
+     "new": "fixed at graduation or recorded on C-32). Unmarked in EGF/SphereFamilies.lean (the mark is in EGF/FamiliesOfRecord.lean, below): the corrected form"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:70",
+   "what": "Stale: it became C-49.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      70
+     ],
+     "old": "(EGF.not_universality_sphere_identity). Proposed for C-28's batch.\"",
+     "new": "(EGF.not_universality_sphere_identity). Correction C-49, applied.\""
+    }
+   ]
+  }
+ ]
+}

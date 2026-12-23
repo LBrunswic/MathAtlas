@@ -41,7 +41,7 @@ imported (OQ-1, `kb/0001`): `GFNBounds.Core.SamplingGeneral` (`MFlow`, `MFlow.sa
 > $\delta\Finit:=(\Finit+\Finstar-\Fterm-\Foutstar)^-$ and
 > $\delta\Fterm:=(\Finit+\Finstar-\Fterm-\Foutstar)^+$ respectively. Define the positive and
 > negative parts of a measure $\mu$ as ${\mu}^\pm$. The virtual initial and terminal distributions
-> are $\Finithat := \Finit+ \delta\Finit$ and $\Ftermhat := \Fterm+ \delta\Fterm$. (`main.tex:316`)
+> are $\Finithat := \Finit+ \delta\Finit$ and $\Ftermhat := \Fterm+ \delta\Fterm$. (`main.tex:316–317`)
 
 > Let $(\ForwardPolicyStar, \foutstar)$ be a generative flow and let $\Finit$ and $\Fterm$ initial
 > and terminal distributions. Assume that $\Finit\neq 0$ and consider the sample $s_\tau$ of the
@@ -80,7 +80,7 @@ imported (OQ-1, `kb/0001`): `GFNBounds.Core.SamplingGeneral` (`MFlow`, `MFlow.sa
 | `F_term ≠ 0` (`theo:sampling_theorem`) | ✓ `hterm` |
 | `(π, F_out)` a generative flow | ✓ `EGF.GenerativeFlow`: `π` Markov, `F_out` finite (`main.tex:161`) |
 | the flow-matching constraint | ✓ `GenerativeFlow.IsFlowMatching`, an equality of measures, `F_in = F_out π = EGF.inflow` |
-| the sampler of `main.tex:163–165` | ✓ `GenerativeFlow.pathLaw` (the definition `pathKernel`: the state moves by `π` whatever the flag; a lowered flag is raised at the new state with probability `stop`); `pathLaw_spec` checks its clauses (a randomized stopping time, a confirmation question) |
+| the sampler of `main.tex:163–165` | ✓ `GenerativeFlow.pathLaw` (the definition `pathKernel`: the state moves by `π` whatever the flag; a lowered flag is raised at the new state with probability `stop`); `pathLaw_spec` checks its clauses (a randomized stopping time: DEC-141, ruling OQ-60; correction C-13) |
 | `𝔼(τ) ≤ F_out(𝒮)/F_init(𝒮) + 1` | ✓ `∫⁻ τ dP`, in `[0, ∞]` |
 | `s_τ ∼ F_term` (`x ∼ μ`: the law is `μ/μ(𝒮)`, `main.tex:159`) | ✓ `τ < ∞` a.s. and `law(s_τ) = F_term/F_term(𝒮)` |
 | `F_init ≠ 0` (`theo:negative_control`) | ✓ `hinit`; no flow matching is assumed |

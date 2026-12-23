@@ -60,7 +60,8 @@ hypothesis `λπ ≪ λ` is not needed in (2); it is assumed only where the `λ`
 determine `πg` a.e. `g` is bounded everywhere in `IsSuperharmonic` because, without `λπ ≪ λ`, its
 values on `λ`-null sets matter. Superharmonic cannot be replaced by harmonic, nor by ergodicity for
 `λ` (`absorbKernel_not_universal`). (4) treats two moves inverse to each other; three moves or more
-with general weights are not covered. Its positivity hypothesis (one of the two weights a.e.
+with general weights are not covered, and for five `λ`-preserving moves with continuous weights bounded
+below universality can fail (`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`). Its positivity hypothesis (one of the two weights a.e.
 positive) is sufficient and cannot be dropped altogether (`stepMoves_weights_pos_needed`); it is not
 claimed necessary. No rate: the outflow comes from Hahn–Banach. `λ` infinite is not treated. The
 truncation step of `isUniversalPolicy_of_finite_outflow` is copied from

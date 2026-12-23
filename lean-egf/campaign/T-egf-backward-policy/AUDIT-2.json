@@ -1,0 +1,163 @@
+{
+ "target": "T-egf-backward-policy",
+ "package": "T-egf-backward-policy",
+ "file": "lean-egf/EGF/BackwardPolicy.lean",
+ "auditor_round": 2,
+ "round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:backward_policy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Marked in the corrected form of record (DEC-141; C-7, C-8, C-9). backward_policy_rnDeriv: lambda sigma-finite (automatic for the paper's finite lambda), (Phi_i)_* lambda << lambda, J the lambda-Jacobian; the four conclusions are F_in = f_in lambda, the printed kernel is a backward policy, its weights sum to 1 F_in-a.e., setwise uniqueness F_in-a.e. IsBackwardPolicy is l.745 itself. Both printed forms are refuted beside it."
+  }
+ ],
+ "previous_findings": [
+  "1 (ergodicity caveat): fixed, l.15-17 and SCOPE.",
+  "2 (REPORT wording): the curation says that printed_inflow_not_ac refutes the f_in line only.",
+  "3(b) (sigma-finite): fixed, l.76. 3(a) (the two readings agree): NOT fixed in the curation, see findings."
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true EGF/<file>.lean` exits 0 with no output. `sorry` occurs in no code. #print axioms on the principal declarations of the four packages (21 in all), from a probe under /tmp, deleted: exactly [propext, Classical.choice, Quot.sound] each. No lake build was run."
+ },
+ "scope": "Strict files unmodified in the working tree. This audit wrote one file, this one.",
+ "quotes": "The > blocks were compared with main.tex by script, whitespace ignored; the only differences are display markup (alignment marks, line breaks, \\text).",
+ "instances": [
+  "backward_policy_rnDeriv: EGF.cx_rnDeriv_reading. backward_policy_addHaar: EGF.cx_lebesgue."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/BackwardPolicy.lean:57",
+   "what": "The row says Phi_*lambda = J lambda is needed and cites printed_inflow_not_ac. That theorem shows only that lambda << Lebesgue does not suffice. Necessity (for every F_out << lambda, positive weights) is EGF.bind_ac_iff_map_ac, in a later module. The 'i.e.' holds for sigma-finite lambda.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/BackwardPolicy.lean",
+     "lines": [
+      57
+     ],
+     "old": "`Φᵢ₊λ = Jᵢ λ`, i.e. `Φᵢ₊λ ≪ λ`, needed (`printed_inflow_not_ac`);",
+     "new": "`Φᵢ₊λ = Jᵢ λ`, i.e. `Φᵢ₊λ ≪ λ` for σ-finite `λ`; `λ ≪` Lebesgue alone does not suffice (`printed_inflow_not_ac`), and `Φᵢ₊λ ≪ λ` is necessary for positive weights and every `F_out ≪ λ` (`EGF.bind_ac_iff_map_ac`, `EGF/InflowNonsingular.lean`);"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:88",
+   "what": "AUDIT-1 finding 3(a), still in the curation: on a Riemannian manifold a coordinate Jacobian depends on the chart, so the two readings do not agree in general.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      88
+     ],
+     "old": "Every application in the paper takes lambda Lebesgue, Haar or a Riemannian volume, where the two readings agree.",
+     "new": "Every application in the paper takes lambda Lebesgue, Haar or a Riemannian volume, where the two readings agree when the Jacobian is taken in orthonormal frames (charts in which lambda is Lebesgue), not in arbitrary charts."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:87; lean-egf/kb/entries/0016-nonsingular-moves-inflow.md:7",
+   "what": "The condition F_out << lambda is missing (EGF.inflow_ac_of_map_ac, EGF.InflowAC.of_map_ac), in the note and in kb 0016.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      87
+     ],
+     "old": "F_in ≪ λ from the diffeomorphism decomposition as soon as the moves are nonsingular (EGF.inflow_ac_of_map_ac",
+     "new": "F_in ≪ λ from the diffeomorphism decomposition as soon as F_out ≪ λ and the moves are nonsingular (EGF.inflow_ac_of_map_ac"
+    },
+    {
+     "file": "lean-egf/kb/entries/0016-nonsingular-moves-inflow.md",
+     "lines": [
+      7
+     ],
+     "old": "For an EGF policy the inflow is absolutely continuous as soon as\nevery move is nonsingular:",
+     "new": "For an EGF policy the inflow is absolutely continuous as soon as\n`F_out ≪ λ` and every move is nonsingular:"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:88",
+   "what": "EGF.bind_ac_iff_map_ac is about lambda pi << lambda, i.e. every F_out << lambda. For one given F_out nonsingularity is not necessary (EGF.inflow_ac_iff is the exact criterion).",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      88
+     ],
+     "old": "for positive weights nonsingularity is necessary (EGF.bind_ac_iff_map_ac)",
+     "new": "for positive weights nonsingularity is necessary for F_in << lambda to hold for every F_out << lambda (EGF.bind_ac_iff_map_ac with EGF.inflow_ac_forall_iff)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:88",
+   "what": "The hypotheses of the two |J| = 1 lemmas are missing: sigma-finite lambda for the first; for the second, Haar measure on a finite-dimensional real space and a differentiable inverse. The second says nothing on a torus or a sphere.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      88
+     ],
+     "old": "|J| = 1 a.e. in both readings of the Jacobian, EGF.rnDeriv_map_ae_eq_one and EGF.coordJac_ae_eq_one)",
+     "new": "|J| = 1 a.e. for the lambda-Jacobian, lambda sigma-finite, EGF.rnDeriv_map_ae_eq_one, and for the coordinate Jacobian with lambda Haar on a finite-dimensional real space and Phi_i^{-1} differentiable, EGF.coordJac_ae_eq_one)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0007-posterior-is-backward-policy.md:7",
+   "what": "kb 0007: uniqueness is F_in-a.e. and among finite kernels.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0007-posterior-is-backward-policy.md",
+     "lines": [
+      7
+     ],
+     "old": "gives existence and `ae_eq_posterior_of_compProd_eq` uniqueness on standard Borel spaces",
+     "new": "gives existence and `ae_eq_posterior_of_compProd_eq` uniqueness (F_in-a.e., among finite kernels), for a Markov π and a finite F_out on a non-empty standard Borel space"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0010-cheap-counterexamples-on-r.md:7",
+   "what": "kb 0010: too general. The pair (x + 1, x − √2) is built of translations and is ergodic (this file's own SCOPE).",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0010-cheap-counterexamples-on-r.md",
+     "lines": [
+      7
+     ],
+     "old": "Formal counterexamples built this way are not ergodic: say so beside them.",
+     "new": "A counterexample whose only move is one translation (or the identity and one translation) is not topologically ergodic: say so beside it."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  }
+ ]
+}

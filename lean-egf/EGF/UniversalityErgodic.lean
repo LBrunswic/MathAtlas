@@ -62,13 +62,15 @@ file is the strengthening C-29 (`papers/egf/programme/corrections.toml`), see SC
 
 No `sorry`; nothing is assumed beyond Mathlib. The label is not marked: its printed statement is
 certified by `EGF.main_universality` (`EGF/Universality.lean`); this file proves the strengthening
-C-29 (mixing replaced by ergodicity, ergodicity necessary), whose adoption is the author's. Reading
+C-29 (mixing replaced by ergodicity, ergodicity necessary), adopted by DEC-144 and applied in v2. Reading
 taken: "ergodic" is Walters' invariant sets for the kernel (`IsKernelErgodic`), relative to the
 invariant `λ̂` of `def:summably_mixing`, which under `λ̂ ~ λ` is the same as relative to `λ`.
 Necessity needs no invariant measure; sufficiency assumes the invariant `λ̂ ~ λ` finite (an
 infinite `λ̂` with summable mixing forces a trivial `λ`, `EGF.trivial_of_lamHat_univ_eq_top`, but
 under ergodicity alone finiteness cannot be dropped, even for a σ-finite `λ̂`:
-`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`). No theorem of this file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,
+`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`; nor for an EGF of record with
+`λ`-preserving moves and weights bounded below: `EGF.weights_bounded_below_not_universal`,
+`EGF/Alpha/NotUniversal.lean`). No theorem of this file assumes mixing except `isKernelErgodic_of_tendsto` and `isKernelErgodic_of_isSummablyL2Mixing`,
 which read `def:summably_mixing` as `EGF.Defs` does; the others do not depend on OQ-47. The
 `Markov.*` block ports GFNBounds' density action (wave 0: copied, not imported; each ported
 declaration names its source); four of its lemmas are original

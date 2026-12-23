@@ -1603,7 +1603,9 @@ theorem norm_markovOp₀_elemSL_le (hd : 2 ≤ d) {lam : ℝ} (h : ElementaryLap
   exact mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 /-- **(6) `‖P_b‖ ≤ 1 − 0.157999 (d − 2)/(2d(d − 1))` on `L²₀(𝕋^d)`**, every `d ≥ 3`, elementary
-affine moves with any translations, uniform weights. Conditional on `KalubaKielakNowakSLn`. -/
+affine moves with any translations, uniform weights. Conditional on `KalubaKielakNowakSLn`.
+Superseded by `EGF.norm_markovOp₀_elemSL_le_unconditional` (`EGF.SpectralGap.TorusDim`): a better
+constant, every `d ≥ 2`, no cited `Prop`. -/
 theorem norm_markovOp₀_elemSL_le_of_kkn (hK : KalubaKielakNowakSLn) (hd : 3 ≤ d)
     (b : ElemIndex d → UnitAddTorus (Fin d)) :
     ‖markovOp₀ ℂ (fun _ : ElemIndex d => 1 / (2 * d * (d - 1) : ℝ))
@@ -1636,7 +1638,8 @@ theorem norm_markovOp₀_elemSL_three_of_kkn (hK : KalubaKielakNowakSLn)
   exact h.trans (by norm_num)
 
 /-- **(6) at `d = 3` with `λ₃ = 0.279899996`**: `‖P_b‖ ≤ 0.9766751`, weights `1/12`. Conditional
-on `KalubaNowakSL3`. -/
+on `KalubaNowakSL3`. `EGF.elemSL_constant_lt` (`EGF.SpectralGap.TorusDim`): the unconditional
+bound is `< 0.97141` here. -/
 theorem norm_markovOp₀_elemSL_three_of_kn (hK : KalubaNowakSL3)
     (b : ElemIndex 3 → UnitAddTorus (Fin 3)) :
     ‖markovOp₀ ℂ (fun _ : ElemIndex 3 => (1 / 12 : ℝ))
@@ -1648,7 +1651,7 @@ theorem norm_markovOp₀_elemSL_three_of_kn (hK : KalubaNowakSL3)
 
 /-- (6) for the paper's uniform kernel, the elementary moves listed by any `e : Fin p ≃ S`:
 the paper-facing gap notions with `c = 1 − 0.157999 (d − 2)/(2d(d − 1))`, every translation.
-Conditional on `KalubaKielakNowakSLn`. -/
+Conditional on `KalubaKielakNowakSLn`; `EGF.elemSL_gaps` (`EGF.SpectralGap.TorusDim`) is not. -/
 theorem elemSL_gaps_of_kkn (hK : KalubaKielakNowakSLn) (hd : 3 ≤ d) {p : ℕ}
     (e : Fin p ≃ ElemIndex d) (b : Fin p → UnitAddTorus (Fin d)) :
     let A : Fin p → Matrix (Fin d) (Fin d) ℤ := fun i => elemSL (e i)

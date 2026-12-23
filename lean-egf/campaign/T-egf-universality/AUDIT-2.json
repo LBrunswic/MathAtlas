@@ -1,0 +1,197 @@
+{
+ "target": "T-egf-universality",
+ "package": "T-egf-universality",
+ "auditor_round": 2,
+ "round": 2,
+ "files": [
+  "lean-egf/EGF/UniversalFamily.lean"
+ ],
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.IsUniversalFamilyEps is the corrected Definition 3.2 (C-18, C-19). Refutations of the printed exact form's consequence: EGF.exact_universality_fails, and on T^2 EGF.minimalMoves_eps_universal_not_exact."
+  },
+  {
+   "label": "theo:universality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.universality keeps the printed mixing hypothesis with the adopted corrections C-20 and C-18; the unsatisfiability of the printed density is beside it (EGF.not_dense_L2_of_nonneg). Instances: EGF.isUniversalFamilyEps_fixedPolicyFamily, EGF.Coin.isUniversalFamilyEps_family. v2's current text (C-29) is EGF.universality_of_ergodic_family."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "No lake build and no make check (two closers were building). The sources are unchanged since the commit that graduated or last edited them, and each olean is newer than its source. Probes against the strict oleans (taskset -c 0-11 lake env lean, in /tmp): every declaration named by the audited rows, kb entries and module docstrings exists; #print axioms on the marked declarations gives [propext, Classical.choice, Quot.sound]."
+ },
+ "previous_findings": [
+  {
+   "audit": 1,
+   "finding": 1,
+   "fixed": true
+  },
+  {
+   "audit": 1,
+   "finding": 2,
+   "fixed": true
+  },
+  {
+   "audit": 1,
+   "finding": 3,
+   "fixed": true
+  },
+  {
+   "audit": 1,
+   "finding": 4,
+   "fixed": true
+  }
+ ],
+ "checks": [
+  "All quotations are verbatim. The provenance line FamilyUniversality.lean:515 is right. kb/0017 is exact."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/UniversalFamily.lean:11",
+   "what": "Stale and one omitted condition: since C-29 (DEC-144) and C-80 the text of record of Theorem 3.4 has an ergodic policy, not a summably mixing one; and unsatisfiability needs lambda != 0. The mark stands: EGF.universality is the printed statement with the smallest correction.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalFamily.lean",
+     "lines": [
+      11,
+      12,
+      13
+     ],
+     "old": "**`theo:universality`** — `main.tex:277`, in its corrected form of record (DEC-141, correction\nC-20): `EGF.universality`. As printed its density hypothesis is never satisfied\n(`EGF.not_dense_L2_of_nonneg`), and the conclusion is ε-universality (see SCOPE).",
+     "new": "**`theo:universality`** — `main.tex:277`, in its corrected form (DEC-141, correction C-20), with the\nprinted mixing hypothesis: `EGF.universality`. As printed its density hypothesis is never satisfied\non a finite `λ ≠ 0` (`EGF.not_dense_L2_of_nonneg`), and the conclusion is ε-universality (see SCOPE).\nv2 states it under ergodicity, which mixing implies (C-29, DEC-144):\n`EGF.universality_of_ergodic_family` (`EGF/UniversalityErgodic.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/UniversalFamily.lean:36",
+   "what": "Omitted condition of both theorems: lambda != 0.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalFamily.lean",
+     "lines": [
+      36
+     ],
+     "old": "`−1` is at `L²` distance `≥ λ(𝒮)^{1/2}` from every `f ≥ 0`: the printed hypothesis is unsatisfiable |",
+     "new": "`−1` is at `L²` distance `≥ λ(𝒮)^{1/2}` from every `f ≥ 0` (`λ ≠ 0`): the printed hypothesis is unsatisfiable for `λ ≠ 0` finite |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/UniversalFamily.lean:38",
+   "what": "Not false, but overtaken: EGF.Quant.Exact refutes the exact form in the paper's own setting. Optional.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalFamily.lean",
+     "lines": [
+      38
+     ],
+     "old": "false, on `Bool`, for a family of EGFs |",
+     "new": "false, on `Bool`, for a family of EGFs (on `𝕋²`, for the minimal four moves at fixed translations with uniform weights: `EGF.minimalMoves_eps_universal_not_exact`, `EGF/Quant/Exact.lean`) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:43; papers/egf/certificate/curation.toml:40; papers/egf/certificate/curation.toml:41",
+   "what": "The row never says that the text of record is now C-29's; add also \"EGF.universality_of_ergodic_family\" to its decls and \"EGF/UniversalityErgodic.lean\" to its extra_lean_files.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      43,
+      44
+     ],
+     "old": "(EGF.not_dense_L2_of_nonneg).\"\npaper_findings = [\"main.tex:277: 'the set of f_out* is dense",
+     "new": "(EGF.not_dense_L2_of_nonneg). v2's Theorem 3.4 is stated under ergodicity for a finite invariant measure equivalent to lambda, for any family of generative flows (C-29, DEC-144; C-80, DEC-301): EGF.universality_of_ergodic_family, which contains EGF.universality since mixing gives ergodicity (EGF.isKernelErgodic_of_isSummablyL2Mixing) when the invariant measure is finite.\"\npaper_findings = [\"main.tex:277: 'the set of f_out* is dense"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      40
+     ],
+     "old": "extra_lean_files = [\"EGF/UniversalFamily.lean\", \"EGF/Universality.lean\", \"EGF/Defs.lean\"]",
+     "new": "extra_lean_files = [\"EGF/UniversalFamily.lean\", \"EGF/Universality.lean\", \"EGF/Defs.lean\", \"EGF/UniversalityErgodic.lean\"]"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      41
+     ],
+     "old": "decls = [\"EGF.universality\", \"EGF.universality_of_isDenseL2\",",
+     "new": "decls = [\"EGF.universality\", \"EGF.universality_of_ergodic_family\", \"EGF.universality_of_isDenseL2\","
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:35",
+   "what": "Omitted and unclear hypotheses (lambda a probability; what \"small sets\" means).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      35
+     ],
+     "old": "For any finite family of invertible lambda-preserving moves and small sets, the n-step law",
+     "new": "For lambda a probability with measurable sets of arbitrarily small positive measure (EGF.HasSmallSets) and any finite family of invertible lambda-preserving moves, the n-step law"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:35",
+   "what": "Omitted hypotheses of EGF.exact_outflow_theory.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      35
+     ],
+     "old": "under a one-sided gap an exact finite outflow exists iff the least mass",
+     "new": "for lambda an invariant probability, a one-sided gap on L2_0(lambda), and finite F_init, F_term << lambda of equal non-zero mass with d(F_init - F_term)/d lambda in L2(lambda), an exact finite outflow exists iff the least mass"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:36",
+   "what": "Stale: \"presumably\" is settled by C-20.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      36
+     ],
+     "old": "\"main.tex:277 (theo:universality, not this target): 'the set of f_out is dense in L2(S, lambda)' cannot hold for non-negative outflows, which are not dense in L2; presumably dense in the non-negative cone.\"",
+     "new": "\"main.tex:277 (theo:universality): 'the set of f_out is dense in L2(S, lambda)' cannot hold for non-negative outflows when lambda != 0 (EGF.not_dense_L2_of_nonneg); corrected to density in the non-negative cone (C-20, applied).\""
+    }
+   ]
+  }
+ ]
+}

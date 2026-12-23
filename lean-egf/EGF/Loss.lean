@@ -5,10 +5,10 @@ import EGF.InflowNonsingular
 # The KL-weakFM loss, the KL decomposition, and the loss bound on the sampling error
 
 `cor:pinsker_negative_control` — `main.tex:374` (with Eq. (15) `main.tex:362–366`, Algorithm 1
-`main.tex:383–404` and the discussion `main.tex:405–425`). No mark: the label is marked in
+`main.tex:383–404` and the discussion `main.tex:407–425`). No mark: the label is marked in
 `EGF/SamplingCorollaries.lean` in its corrected form of record (DEC-141, C-1); this file proves
 its reverse direction (C-5), the loss of Eq. (15) and its control of the sampling error (C-2,
-C-35), Algorithm 1's weights (C-3) and the EGF forms without `InflowAC` (C-6).
+C-35), Algorithm 1's weights (C-3, C-38) and the EGF forms without `InflowAC` (C-6).
 
 > Let $\deltafinit=\min(0,\finit+\finstar-\foutstar)$  and
 > $\ftermhat = \max(0,\finit+\finstar-\foutstar)$. The KL-weakFM loss can then be defined as
@@ -43,12 +43,12 @@ C-35), Algorithm 1's weights (C-3) and the EGF forms without `InflowAC` (C-6).
 | `δf_init = min(0, ·)` (`:362`) | ✗ corrected (C-1, C-2): `deltaFinitDensity = max(0, −·)`; printed kept (`klwfmLossPrinted`, `SwapM.printed_loss_tendsto_bot`) |
 | `b > 0` (`:366`) | ⚠ the control holds for `b ≥ 1 + N` with `λ ≤ N ν_train` (C-35), the floor `H ≤ L` for `b ≥ N` (sufficient, not shown necessary); `SwapM.loss_lt_entropy`: `0 < b < log 2` breaks the floor |
 | `ν_train` "a training distribution of paths" | ⚠ read: a measure on states, `E_{ν_train} = ∫ · dν_train` (any measure; a probability in the paper) |
-| `κ` a target probability, `H(κ)` (`:405`, `:420`) | ✓ `κ ≪ λ`, `log dκ/dλ ∈ L¹(κ)` (finite entropy) |
+| `κ` a target probability, `H(κ)` (`:358`, `:420`) | ✓ `κ ≪ λ`, `log dκ/dλ ∈ L¹(κ)` (finite entropy) |
 | `L` in `(−∞, +∞]` | ✓ `klwfmLoss : EReal`, `⊤` off `LossFinite` (justified: `crossEntropy_posPart_integrable`) |
 | `f = dF/dλ` (`:196`) | ✓ `F_init, F_out ≪ λ`, `InflowAC`; for an EGF, nonsingular moves (C-6) |
 | `(𝒮, λ)` Polish, `λ` finite | ⚠ weakened: any measurable space, `λ` σ-finite |
 | `KL(κ̂/κ̂(𝒮) ‖ κ)` at `:418` | ✗ false (`Null.printed_kl_decomposition_false_finite`); true for `KL(κ ‖ κ̂/κ̂(𝒮))` (C-5) |
-| `p_t` backward, `δf_init/f_in` (`:400`) | ✗ printed sign: negative (`Swap3`); corrected: in `(0, 1]`; if `B←` holds reversed-sampler paths (a reading, OQ-83), the factor is `(f_init + δf_init)/f_in` |
+| `p_t` backward, `δf_init/f_in` (`:400`) | ✗ printed sign: negative (`Swap3`); corrected: in `(0, 1]`; as `B←` holds reversed-sampler paths (DEC-142, ruling OQ-83; C-38), the ratio is `(f_init + δf_init)/f_in` |
 
 ## SCOPE (disclosed)
 
@@ -64,14 +64,15 @@ negative control by `sampling_error_control`, Pinsker by `EGF.pinsker`, the tria
 `tvDist_triangle`), inhabited (`Null.loss_controls_sampling_inhabited`, `SwapM.lossFinite`);
 Algorithm 1's weights (`algBackwardFactor_mem_Ioc`, `Swap3.printed_algBackwardFactor_neg`;
 the forward one is the sampler's continuation, `cont_kappaHat_ae_eq`); the finding that the
-backward weight of `main.tex:400` is not the reversed sampler's (which law `B←` holds is a reading,
-OQ-83; that the reversed sampler is the time reversal of the forward paths is not proved here) (`reverse_isFlowMatching_iff`,
+backward weight of `main.tex:400` is not the reversed sampler's (`B←` holds paths of the
+reversed sampler: DEC-142, ruling OQ-83; C-38; that the reversed sampler is the time reversal of the forward paths is not proved here) (`reverse_isFlowMatching_iff`,
 `reverse_sampling_posterior`, `reverse_cont_ae_eq`, `algBackwardFactorReversed_eq`,
 `printed_reverse_not_isFlowMatching`); the EGF forms with nonsingular moves (`*_nonsingular`).
 Not proved: that the reversed sampler's path law is the time reversal of the forward one (only
 flow matching, its terminal and its continuation are); the squared penalty of `main.tex:407`
-(C-35). Algorithm 1's Monte-Carlo estimator of `E_{ν_train} δf_init` is in
-`EGF/Quant/Estimate.lean`.
+(C-35). Algorithm 1's Monte-Carlo estimator is in `EGF/Quant/Estimate.lean`:
+its mean is `b m E_{ν_train} δf_init` when `δf_init ≤ K` `ν_train`-a.e., `ν_train` the buffer's
+`t_max`-truncated law and `m` its mass before normalization (`m ≥ 1` if the buffer is not empty and `t_max ≥ 1`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -124,7 +125,8 @@ noncomputable def klwfmLossRealPrinted (lam νtrain : Measure S) (b : ℝ) (F : 
 
 open Classical in
 /-- Eq. (15) **as printed**, in `[−∞, +∞]`: `+∞` where the cross-entropy is, `−∞` where only the
-(non-positive) printed penalty is infinite. -/
+(non-positive) printed penalty is infinite; these are the paper's own values when `b > 0` and `H(κ)`
+is finite. -/
 noncomputable def klwfmLossPrinted (lam νtrain : Measure S) (b : ℝ) (F : GenerativeFlow S)
     (Finit κ : Measure S) : EReal :=
   if (∀ᵐ s ∂κ, 0 < ftermHatDensity lam F.policy F.outflow Finit s) ∧
@@ -496,7 +498,9 @@ theorem printed_kl_decomposition_false :
 
 /-- **The loss bound is not vacuous**: on `Bool` with the counting measure, the flow with no
 outflow, `F_init = κ` uniform, `ν_train = λ`, `N = 1`, `b = 2`, every hypothesis of
-`loss_controls_sampling` holds and the loss is finite. -/
+`loss_controls_sampling` holds and the loss is finite. Stated here: `λ ≤ N ν_train`, the finite
+entropy, `LossFinite`; the others are `Swap.ac_count` and `1 + 1 ≤ 2`. The defect is `0` in this
+instance. -/
 theorem loss_controls_sampling_inhabited :
     Measure.count ≤ ((1 : ℝ≥0) : ℝ≥0∞) • (Measure.count : Measure Bool) ∧
     Integrable (fun s => Real.log (dens Measure.count unif s)) unif ∧
@@ -1014,9 +1018,9 @@ noncomputable def algBackwardFactorReversed (lam : Measure S) (F : GenerativeFlo
     / dens lam (inflow F.policy F.outflow) s)⁻¹
 
 /-- Where `f_in > 0`, the reversed factor is `f_in/(f_init + δf_init + f_in) ∈ (0, 1]`, and it is at
-most the factor of `main.tex:400`, strictly where `f_init > 0` and with equality where `f_init = 0`:
-under the reading that `B←` holds reversed-sampler paths (OQ-83), the printed weights overstate
-the survival of a backward path wherever the source has density. -/
+most the factor of `main.tex:400` taken with C-3's sign (`algBackwardFactor`), strictly where
+`f_init > 0` and with equality where `f_init = 0`: as `B←` holds reversed-sampler paths (DEC-142,
+ruling OQ-83; C-38), the weights of `main.tex:400` with that sign overstate the survival of a backward path wherever the source has density. -/
 theorem algBackwardFactorReversed_eq (lam : Measure S) (F : GenerativeFlow S) (Finit : Measure S)
     {s : S} (hs : 0 < dens lam (inflow F.policy F.outflow) s) :
     algBackwardFactorReversed lam F Finit s

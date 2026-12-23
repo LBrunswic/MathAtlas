@@ -8,7 +8,8 @@ Found by T-egf-def-egf (`EGF/DefEGF.lean`, DEC-146). An EGF is `EGF.IsEGFErgodic
 `Φ : Fin p → S ≃ᵐ S` and fields `policy` (`IsEGFPolicy`, C-27), `nonsingular`
 (`lam.map (Φ i) ≪ lam ∧ lam.map (Φ i).symm ≪ lam`), `ergodic` (`IsGroupErgodic lam (egfGroup Φ)`).
 Use `h.ergodic_moves` for the generator form, `h.isKernelErgodic hpos` for the kernel (positive
-weights), `h.isUniversalPolicy` / `h.isUniversalFamilyEps` for universality, `h.inflowAC` for
+weights), `h.isUniversalPolicy` / `h.isUniversalFamilyEps` for universality (`λ` finite, positive weights and a
+finite invariant `λ̂ ~ λ` given), `h.inflowAC` for
 `F_in ≪ λ`. Torus and sphere moves as measurable equivalences: `EGF.torusAffineME`, `EGF.rotME`
 (their `egfGroup` is `torusAffineGroup` / `sphereRotGroup` by `rfl`). A set a.e.-invariant under
 quasi-measure-preserving generators and their inverses is a.e.-invariant under the generated subgroup

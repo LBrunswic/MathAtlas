@@ -15,6 +15,6 @@ action `EGF.Markov.densityActionL2` (a contraction of `L²(λ̂)`) whose fixed p
 invariant set, then `exists_eventuallyEq_const_of_forall_separating` with rational half-lines), and
 Mathlib's `ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection`. Necessity needs no
 invariant measure: an invariant set blocks every outflow `≪ λ` (`EGF.two_le_errors_of_invariant_set`).
-"Ergodic" here is for `λ̂`, not `def:egf`'s topological ergodicity (OQ-48). Pitfalls at this pin:
+"Ergodic" here is of the kernel for `λ̂`; `def:egf`'s (DEC-146) is of the group of the moves for `λ`. Pitfalls at this pin:
 `ENNReal.mul_lt_mul_left` multiplies on the right; `Measure.map_dirac` needs
 `MeasurableSingletonClass` (the measurable form is `Measure.map_dirac'`).

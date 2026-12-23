@@ -1,0 +1,294 @@
+{
+ "target": "T-egf-loss",
+ "package": "T-egf-loss",
+ "file": "lean-egf/EGF/Loss.lean",
+ "auditor_round": 2,
+ "round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked here, as stated. klwfmLoss is Eq. (15) with the negative part (C-1, C-2); loss_controls_sampling and _essSup carry every condition by name (finite entropy, lambda <= N nu_train, resp. lambda << nu_train with a finite essential supremum, b >= 1 + N, a finite loss). kl_decomposition is C-5; both printed refutations meet the presuppositions. The reversed-sampler statements are C-38's anchors."
+  }
+ ],
+ "previous_findings": [
+  "1 (the l.400 finding is a reading): applied then; the reading has since been ruled (DEC-142), so the text is now stale, see findings.",
+  "2 ('suffices' for 'needs'): fixed.",
+  "3 (quotes): fixed.",
+  "4 (conditions of the top value): fixed on klwfmLoss; klwfmLossPrinted has the same omission, see findings."
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true EGF/<file>.lean` exits 0 with no output. `sorry` occurs in no code. #print axioms on the principal declarations of the four packages (21 in all), from a probe under /tmp, deleted: exactly [propext, Classical.choice, Quot.sound] each. No lake build was run."
+ },
+ "scope": "Strict files unmodified in the working tree. This audit wrote one file, this one.",
+ "quotes": "The > blocks were compared with main.tex by script, whitespace ignored; the only differences are display markup (alignment marks, line breaks, \\text).",
+ "instances": [
+  "loss_controls_sampling: applied in the probe to Null.flow, unif, b = 2, N = 1. loss_controls_sampling_nonsingular and pinsker_negative_control_isEGF_nonsingular: applied to SwapM.flow m (defect m), one homeomorphic, topologically ergodic move."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:51; lean-egf/EGF/Loss.lean:67; lean-egf/EGF/Loss.lean:1017; lean-egf/EGF/Loss.lean:11",
+   "what": "Stale at three places and in the header. DEC-142 (2026-11-22) rules OQ-83: the backward buffer holds reversed-sampler paths, and C-38, applied in v2, rests on this file. Also, at l.1016 the comparison is with algBackwardFactor, which has C-3's sign, not with the factor as printed.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      51
+     ],
+     "old": "if `B←` holds reversed-sampler paths (a reading, OQ-83), the factor is `(f_init + δf_init)/f_in`",
+     "new": "as `B←` holds reversed-sampler paths (DEC-142, ruling OQ-83; C-38), the ratio is `(f_init + δf_init)/f_in`"
+    },
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      67
+     ],
+     "old": "(which law `B←` holds is a reading,\nOQ-83; that the reversed sampler",
+     "new": "(`B←` holds paths of the\nreversed sampler: DEC-142, ruling OQ-83; C-38; that the reversed sampler"
+    },
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      1017
+     ],
+     "old": "most the factor of `main.tex:400`, strictly where `f_init > 0` and with equality where `f_init = 0`:\nunder the reading that `B←` holds reversed-sampler paths (OQ-83), the printed weights overstate\nthe survival",
+     "new": "most the factor of `main.tex:400` taken with C-3's sign (`algBackwardFactor`), strictly where\n`f_init > 0` and with equality where `f_init = 0`: as `B←` holds reversed-sampler paths (DEC-142,\nruling OQ-83; C-38), the weights of `main.tex:400` with that sign overstate the survival"
+    },
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      11
+     ],
+     "old": "Algorithm 1's weights (C-3) and the EGF forms",
+     "new": "Algorithm 1's weights (C-3, C-38) and the EGF forms"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:46; lean-egf/EGF/Loss.lean:8",
+   "what": "Line number: l.405 is blank. kappa is a target probability at l.358 (and l.375). The discussion starts at l.407.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      46
+     ],
+     "old": "`H(κ)` (`:405`, `:420`)",
+     "new": "`H(κ)` (`:358`, `:420`)"
+    },
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      8
+     ],
+     "old": "the discussion `main.tex:405–425`",
+     "new": "the discussion `main.tex:407–425`"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:73",
+   "what": "Imprecise since EGF/Quant/Estimate.lean: the mean of the estimate is b m E_{nu_train} delta f_init, m >= 1 the mass and nu_train the buffer's own t_max-truncated law (EGF.integral_weakFMEstimate).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      73
+     ],
+     "old": "Algorithm 1's Monte-Carlo estimator of `E_{ν_train} δf_init` is in\n`EGF/Quant/Estimate.lean`.",
+     "new": "Algorithm 1's Monte-Carlo estimator is in `EGF/Quant/Estimate.lean`:\nits mean is `b m E_{ν_train} δf_init`, `ν_train` the buffer's `t_max`-truncated law and `m ≥ 1` its\nmass before normalization."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:126",
+   "what": "The docstring gives the infinite values without their conditions, as klwfmLoss did in AUDIT-1 finding 4. No theorem is affected: the refutation uses finite values only.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      126
+     ],
+     "old": "`−∞` where only the\n(non-positive) printed penalty is infinite. -/",
+     "new": "`−∞` where only the\n(non-positive) printed penalty is infinite; these are the paper's own values when `b > 0` and `H(κ)`\nis finite. -/"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Loss.lean:498",
+   "what": "The theorem states four of the hypotheses. The others (absolute continuity with respect to the counting measure, InflowAC, b >= 1 + N) do hold: I applied loss_controls_sampling to this instance in the probe.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      498
+     ],
+     "old": "every hypothesis of\n`loss_controls_sampling` holds and the loss is finite. -/",
+     "new": "every hypothesis of\n`loss_controls_sampling` holds and the loss is finite. Stated here: `λ ≤ N ν_train`, the finite\nentropy, `LossFinite`; the others are `Swap.ac_count` and `1 + 1 ≤ 2`. The defect is `0` in this\ninstance. -/"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:135; papers/egf/certificate/curation.toml:135; papers/egf/certificate/curation.toml:136; papers/egf/certificate/curation.toml:136; lean-egf/kb/entries/0018-loss-kl-and-reversed-flow.md:15",
+   "what": "Stale: OQ-83 and OQ-84 are ruled (DEC-142, DEC-143) and C-35, C-38 are applied.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      135
+     ],
+     "old": "(C-2 adopted; C-35, which weak-FM term is of record, is OQ-84)",
+     "new": "(C-2 adopted; C-35: Eq. (15)'s linear form is of record, DEC-143, ruling OQ-84)"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      135
+     ],
+     "old": "(C-3 adopted; which law the backward buffer holds is OQ-83)",
+     "new": "(C-3 adopted; the backward buffer holds reversed-sampler paths, DEC-142, ruling OQ-83; correction C-38)"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "which law the buffer holds is not printed (l.392): OQ-83.",
+     "new": "which law the buffer holds is not printed (l.392); DEC-142 rules that it holds these paths (OQ-83; correction C-38)."
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "Corrections C-2, C-35 (OQ-84).",
+     "new": "Corrections C-2, C-35 (DEC-143, ruling OQ-84)."
+    },
+    {
+     "file": "lean-egf/kb/entries/0018-loss-kl-and-reversed-flow.md",
+     "lines": [
+      15
+     ],
+     "old": "what Algorithm 1's backward buffer holds is OQ-83)",
+     "new": "Algorithm 1's backward buffer holds its paths, DEC-142)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:135; papers/egf/certificate/curation.toml:136",
+   "what": "Missing hypotheses of the loss bound: lambda << nu_train with a finite essential supremum (necessary by the row's own C-58 finding), finite H(kappa), a finite loss.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      135
+     ],
+     "old": "the loss controlling the sampling error for b ≥ 1 + ‖dλ/dν_train‖_∞",
+     "new": "the loss, when finite, controlling the sampling error for λ ≪ ν_train, ‖dλ/dν_train‖_∞ < ∞, κ ≪ λ of finite entropy and b ≥ 1 + ‖dλ/dν_train‖_∞"
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "b ≥ N gives the floor and b ≥ 1 + N the control of the sampling error, N = ‖dλ/dν_train‖_∞ (",
+     "new": "for λ ≪ ν_train, N = ‖dλ/dν_train‖_∞ < ∞ and κ of finite entropy, b ≥ N gives the floor and b ≥ 1 + N, with a finite loss, the control of the sampling error ("
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:136",
+   "what": "The decomposition needs H(kappa) finite (C-5 lists it).",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "It holds for KL(κ ‖ κ̂/κ̂(𝒮)) (EGF.kl_decomposition)",
+     "new": "It holds for KL(κ ‖ κ̂/κ̂(𝒮)) when H(κ) is finite (EGF.kl_decomposition; its +∞ case EGF.klDiv_eq_top_iff_crossEntropy)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/programme/corrections.toml:133; papers/egf/programme/corrections.toml:133; papers/egf/programme/corrections.toml:133; papers/egf/programme/corrections.toml:133; papers/egf/programme/corrections.toml:133",
+   "what": "C-38's line numbers into Loss.lean are one short.",
+   "edits": [
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      133
+     ],
+     "old": "EGF/Loss.lean:1170",
+     "new": "EGF/Loss.lean:1171"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      133
+     ],
+     "old": "(EGF.reverse_sampling, :1197)",
+     "new": "(EGF.reverse_sampling, :1198)"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      133
+     ],
+     "old": "EGF.reverse_cont_ae_eq_backwardFactor, :1289",
+     "new": "EGF.reverse_cont_ae_eq_backwardFactor, :1290"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      133
+     ],
+     "old": "EGF.algBackwardFactorReversed_eq, :1019",
+     "new": "EGF.algBackwardFactorReversed_eq, :1020"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      133
+     ],
+     "old": "EGF.printed_reverse_not_isFlowMatching, :1260",
+     "new": "EGF.printed_reverse_not_isFlowMatching, :1261"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  }
+ ]
+}

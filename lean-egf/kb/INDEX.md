@@ -91,3 +91,5 @@ docstring contract is its `0006`; weakest hypotheses `0007`; no quiet weakening 
 | [0082](entries/0082-sg-four-moves-sharp.md) | pattern | The minimal four moves' gap pinned to within 0.0004: weights by cell above, the Stern-Brocot tree below; the unit shears exactly |
 | [0083](entries/0083-alpha-universal-criterion.md) | pattern | Universality is a Liouville property: bounded superharmonic functions constant, no invariant measure needed |
 | [0084](entries/0084-quant-lower-bound.md) | pattern | Lower bounds on the expected sampling time: the factor M is needed, log M for arbitrary weights |
+| [0085](entries/0085-alpha-not-universal.md) | pattern | Ergodic, positive continuous weights, lambda-preserving moves, and not universal: a drifting tower |
+| [0086](entries/0086-sg-torus-dim.md) | pattern | Gaps on T^d from planar blocks covering the coordinates: 1 - (1 - c)/ceil(d/2), no property (T) |

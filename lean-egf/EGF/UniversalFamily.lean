@@ -8,9 +8,11 @@ import Mathlib.NumberTheory.Real.Irrational
 probability measures (DEC-141 rules OQ-49, OQ-50; corrections C-18, C-19): `EGF.IsUniversalFamilyEps`.
 The exact printed form stays `EGF.IsUniversalFamily` (`EGF/Defs.lean`).
 
-**`theo:universality`** — `main.tex:277`, in its corrected form of record (DEC-141, correction
-C-20): `EGF.universality`. As printed its density hypothesis is never satisfied
-(`EGF.not_dense_L2_of_nonneg`), and the conclusion is ε-universality (see SCOPE).
+**`theo:universality`** — `main.tex:277`, in its corrected form (DEC-141, correction C-20), with the
+printed mixing hypothesis: `EGF.universality`. As printed its density hypothesis is never satisfied
+on a finite `λ ≠ 0` (`EGF.not_dense_L2_of_nonneg`), and the conclusion is ε-universality (see SCOPE).
+v2 states it under ergodicity, which mixing implies (C-29, DEC-144):
+`EGF.universality_of_ergodic_family` (`EGF/UniversalityErgodic.lean`).
 
 > On a state space $(\Statespace,\lambda)$, a family of generative flow family is universal if for
 > any two distributions $\mu,\nu\ll \lambda$ with bounded density there is a flow
@@ -33,9 +35,9 @@ C-20): `EGF.universality`. As printed its density hypothesis is never satisfied
 | `isUniversalFamilyEps_of_policy`, `…_of_isDenseNonnegConeL2` | a family containing `(π, f λ)` for `f ∈ D`, `D` `L¹`-dense in bounded `g ≥ 0` (or `L²`-dense in the cone), `π` universal, is ε-universal |
 | **`universality`**, `universality_of_isDenseL2` | `theo:universality` corrected: summably `L²`-mixing `π`, `D` dense in the non-negative cone of `L²(λ)` |
 | `fixedPolicyFamily`, `isUniversalFamilyEps_fixedPolicyFamily` | `{π} × L²₊(λ)` is ε-universal |
-| `le_eLpNorm_sub_neg_one`, **`not_dense_L2_of_nonneg`** | `−1` is at `L²` distance `≥ λ(𝒮)^{1/2}` from every `f ≥ 0`: the printed hypothesis is unsatisfiable |
+| `le_eLpNorm_sub_neg_one`, **`not_dense_L2_of_nonneg`** | `−1` is at `L²` distance `≥ λ(𝒮)^{1/2}` from every `f ≥ 0` (`λ ≠ 0`): the printed hypothesis is unsatisfiable for `λ ≠ 0` finite |
 | `UniversalityPrinted`, `universalityPrinted` | the printed theorem, as a `Prop`; it holds, vacuously |
-| `UniversalityExactCone`, `Coin.*`, **`exact_universality_fails`** | the cone correction with the exact definition: false, on `Bool`, for a family of EGFs |
+| `UniversalityExactCone`, `Coin.*`, **`exact_universality_fails`** | the cone correction with the exact definition: false, on `Bool`, for a family of EGFs (on `𝕋²`, for the minimal four moves at fixed translations with uniform weights: `EGF.minimalMoves_eps_universal_not_exact`, `EGF/Quant/Exact.lean`) |
 | `tvMass_le_errors_of_inflow_eq`, `Coin.allOutflows_reading_fails` | "the set of `f_out*`" read as all outflows: even the corrected theorem fails |
 
 ## Hypothesis checklist
@@ -45,16 +47,17 @@ C-20): `EGF.universality`. As printed its density hypothesis is never satisfied
 | a parameterized family of EGF | ⚠ weakened: any `Set (GenerativeFlow S)` |
 | it contains a summably `L²`-mixing `π*` | ✓ `IsSummablyL2Mixing π lam`; `π` Markov because it is the policy of a member |
 | "the set of `f_out*`", paired with `π*` | ✓ `D` with `(π, f λ) ∈ 𝓕` for `f ∈ D` (outflow `f⁺ λ`); the other reading is false (`Coin.allOutflows_reading_fails`), see SCOPE |
-| dense in `L²(𝒮, λ)` | ⚠ weakened to dense in the non-negative cone (C-20; implied, `IsDenseL2.isDenseNonnegConeL2`); as printed, with `f_out* ≥ 0`, unsatisfiable (`not_dense_L2_of_nonneg`); approximants a.e.-strongly measurable (elements of `L²`) |
+| dense in `L²(𝒮, λ)` | ⚠ weakened to dense in the non-negative cone (C-20; implied, `IsDenseL2.isDenseNonnegConeL2`); as printed, with `f_out* ≥ 0`, unsatisfiable for `λ ≠ 0` (`not_dense_L2_of_nonneg`); approximants a.e.-strongly measurable (elements of `L²`) |
 | `f_out* ≥ 0` | ⚠ weakened: `D` may contain signed functions; the outflow is `(ofReal ∘ f) λ` |
 | `λ` finite (`main.tex:155`, `:161`) | ✓ `[IsFiniteMeasure lam]` in `universality`; none in `isUniversalFamilyEps_of_policy` |
 | conclusion "universal" (Definition 3.2, exact) | ✗ false under the corrected hypotheses (`exact_universality_fails`); proved: ε-universality, `IsUniversalFamilyEps` (C-18, DEC-141) |
 
 ## SCOPE (disclosed)
 
-Nothing is assumed beyond Mathlib. Both labels are marked in their corrected forms of record
-(DEC-141; corrections C-18, C-19, C-20, adopted at graduation): `EGF.IsUniversalFamilyEps` for
-`def:universal_family`, `EGF.universality` for `theo:universality`. The paper gives no proof of Theorem 3.4 beyond `main.tex:774`; the derivation
+Nothing is assumed beyond Mathlib. Both labels are marked in corrected forms (DEC-141):
+`EGF.IsUniversalFamilyEps` for `def:universal_family` (C-18, C-19), the form of record, and
+`EGF.universality` for `theo:universality` (C-20, with C-18's conclusion), which keeps the printed
+mixing hypothesis; v2's text weakens it to ergodicity (C-29, `EGF.universality_of_ergodic_family`). The paper gives no proof of Theorem 3.4 beyond `main.tex:774`; the derivation
 from Theorem B.1 is `isUniversalFamilyEps_of_policy` (the defect is 2-Lipschitz in the outflow, in
 total variation) plus `L² ⇒ L¹` on a finite `λ`. Reading taken: "the set of `f_out*`"
 is the set of outflows paired with the mixing `π*` (under either reading this is the form of

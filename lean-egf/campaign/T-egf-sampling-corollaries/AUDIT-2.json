@@ -1,0 +1,145 @@
+{
+ "target": "T-egf-sampling-corollaries",
+ "package": "T-egf-sampling-corollaries",
+ "file": "lean-egf/EGF/SamplingCorollaries.lean",
+ "auditor_round": 2,
+ "round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "cor:sampling_error_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Clause 5 is the printed bound; kappa any finite measure. No added hypothesis."
+  },
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Marked in its corrected form (C-1, DEC-141): delta is the negative-part mass. The measure form has no added hypothesis; the density form names F_init, F_out, F_in << lambda, presupposed by l.196. The printed form is refuted at KL = 0 by printed_false_of_mem_Ioo and Swap."
+  }
+ ],
+ "previous_findings": [
+  "1 (l.418, the reverse divergence): recorded in the curation and as C-5; proved in EGF/Loss.lean.",
+  "2 (l.423): recorded in the curation and as C-4; proved in EGF/Loss.lean.",
+  "3 (KL = infinity in the printed Prop): fixed.",
+  "4 (the kappa row): fixed."
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true EGF/<file>.lean` exits 0 with no output. `sorry` occurs in no code. #print axioms on the principal declarations of the four packages (21 in all), from a probe under /tmp, deleted: exactly [propext, Classical.choice, Quot.sound] each. No lake build was run."
+ },
+ "scope": "Strict files unmodified in the working tree. This audit wrote one file, this one.",
+ "quotes": "The > blocks were compared with main.tex by script, whitespace ignored; the only differences are display markup (alignment marks, line breaks, \\text).",
+ "instances": [
+  "pinsker_negative_control_density: Swap (Bool, counting measure, delta = 1/2). The EGF form with nonsingular moves: instantiated in the probe on SwapM.flow m, one homeomorphic move, topologically ergodic."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SamplingCorollaries.lean:77",
+   "what": "Omitted condition: for an EGF, InflowAC is proved here only when F_out = f_out lambda and (Phi_i)_* lambda = J_i lambda; EGF.InflowAC.of_map_ac needs F_out << lambda and nonsingular moves. For lambda << Lebesgue alone it is false (printed_inflow_not_ac).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SamplingCorollaries.lean",
+     "lines": [
+      77
+     ],
+     "old": "for an EGF `InflowAC` is proved |",
+     "new": "for an EGF `InflowAC` is proved when `F_out = f_out λ` and `Φᵢ₊λ = Jᵢ λ` (`inflowAC_of_isEGFPolicy`), and as soon as `F_out ≪ λ` and `Φᵢ₊λ ≪ λ` in `EGF/InflowNonsingular.lean` (`EGF.InflowAC.of_map_ac`, C-6) |"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SamplingCorollaries.lean:907",
+   "what": "'with no named hypothesis' hides hJ, which the statement assumes.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SamplingCorollaries.lean",
+     "lines": [
+      907
+     ],
+     "old": "in the density form, with no\nnamed hypothesis: `F_in ≪ λ` is discharged by `inflowAC_of_isEGFPolicy`.",
+     "new": "in the density form, when\n`F_out = f_out λ` and `Φᵢ₊λ = Jᵢ λ`: then `F_in ≪ λ` is discharged by `inflowAC_of_isEGFPolicy`\n(`EGF.pinsker_negative_control_isEGF_nonsingular`, `EGF/Loss.lean`, asks only `Φᵢ₊λ ≪ λ`)."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/SamplingCorollaries.lean:85",
+   "what": "Stale: OQ-60 is ruled (DEC-141).",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SamplingCorollaries.lean",
+     "lines": [
+      85
+     ],
+     "old": "rests on OQ-60's two confirmations (the `½` of `TV`, the randomized stopping time), as that of",
+     "new": "rests on the two readings DEC-141 rules (OQ-60: the `½` of `TV`, the randomized stopping time), as that of"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:127",
+   "what": "Stale, as in the file: OQ-60 is ruled.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      127
+     ],
+     "old": "rests on OQ-60 like theo:negative_control.",
+     "new": "TV with the 1/2 and the randomized stopping time are of record by DEC-141 (OQ-60), as for theo:negative_control."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:136",
+   "what": "'with no named hypothesis' omits F_out = f_out lambda and (Phi_i)_* lambda = J_i lambda.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "and for an EGF with no named hypothesis (EGF.pinsker_negative_control_isEGF)",
+     "new": "and for an EGF without the hypothesis InflowAC, when F_out = f_out lambda and Phi_i push lambda = J_i lambda (EGF.pinsker_negative_control_isEGF) or, more generally, F_out << lambda and Phi_i push lambda << lambda (EGF.pinsker_negative_control_isEGF_nonsingular)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:136",
+   "what": "Stale: OQ-55 is ruled (DEC-141, the nonsingular form).",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      136
+     ],
+     "old": "so the EGF instance holds whatever OQ-55 rules; only the printed",
+     "new": "and more generally as soon as F_out << lambda and Phi_i push lambda << lambda (EGF.InflowAC.of_map_ac), the form of record (DEC-141, ruling OQ-55); only the printed"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  }
+ ]
+}

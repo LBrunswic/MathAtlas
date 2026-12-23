@@ -1,0 +1,403 @@
+{
+ "target": "T-egf-alpha-not-universal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial: a counterexample bounding the hypotheses of v2's Theorem B.1, not a proof of the label. Its statements carry the properties claimed, up to the docstring findings."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build EGFScaffold.Alpha.NotUniversal and lake env lean -DwarningAsError=true: clean. collectAxioms over the module's 164 constants: propext, Classical.choice, Quot.sound. It imports beside EGF without clash."
+ },
+ "checks": [
+  "Example, by hand: Phi_j is an involution exchanging the third j of level n (mass 2^(-n-1)/3) with the two others of level n+1 (half of it each), k + 2y doubling Haar, fixing the thirds other than j at level 0, and stable on the null level infinity; moves are homeomorphisms; Psi^-1 is the fifth move; an invariant set is null or full in each third by the odometer, and level 0 to level 1 links the thirds. lambda is a probability positive on open sets; the space is compact metrizable: all conjuncts.",
+  "Weights: q + 4(1 - q)/4 = 1; locally constant in the first factor, hence continuous at level infinity; minimum (1 - q)/4 as q > 1/5. q = min(1 - 4a, 1/2) gives q > 1/3 iff a < 1/6 and (1 - q)/4 >= a: the bound 1/6 is right and not attained.",
+  "g: q rho = (1 - q)/2 gives equality at n >= 1; at level 0 the mean is 3(1 - q)/2 <= 1 iff q >= 1/3; 0 = 0 at level infinity. Values 1 and rho < 1 on two levels of positive mass: not a.e. constant. Non-universality goes through universal_iff_superharmonic_const for the library's IsUniversalPolicy, and through the family criterion for IsUniversalFamilyEps.",
+  "Consistency: universal_iff_ergodic fails by the finite invariant measure equivalent to lambda; isUniversalPolicy_of_stepMoves by the number of moves; nearConst_universal by rho + sum delta < 1; the conductance class by the upper bound on c (the weights are edge-symmetric with c = h alpha, h unbounded); IsEGFErgodic.isKernelErgodic applies and holds, the policy being ergodic for lambda. no_invariant is for finite nu << lambda with conclusion nu = 0, as claimed; isUniversalPolicy_const uses the same moves, any constant positive weights of sum 1.",
+  "Numerics, independent script: exact rational checks on a finite factor (three thirds, levels 0..6, fibre Z/2^(6-n), atoms of equal mass) for q = 1/2, 2/5, 9/10, 103/300: involutions, inverse closure, transitivity, sum of weights, pi g = g off level 0 and 1 - (3q - 1)/2 at 0, edge symmetry of h alpha. Linear programme on that factor (levels 0..5 and 0..8) and on the lumped chain (20 and 60 levels): the minimal errors are never below 2(1 - rho^N) and tend to it (q = 1/2: 1, 1.75, 1.96875 at N = 1, 3, 6; q = 2/5: 0.5, 1.15625, 1.64404); at q = 1/5 they tend to 0, at q = 1/3 they decrease like 1/levels.",
+  "Instances: Mathlib at the pin has MeasurableSpace and DiscreteMeasurableSpace on the extended naturals but no BorelSpace; the new one is a proposition on the canonical structures, so no diamond, and a later Mathlib instance would only duplicate it. The 2-adic MeasurableSpace is data but scoped in EGF.DyadicTower, equal to borel by definition; no other one in the packages.",
+  "Quotes main.tex:775-776 and v2 l.904 verbatim, line numbers right; label within 4000 characters, SCOPE present.",
+  "Scope of writes: under lean-egf the closer's files only (one Lean file, one campaign directory); the modified curation.toml is the master's note; SpectralGap/ is the sibling's.",
+  "All edits below were applied together to a copy of the Lean file: it typechecks with -DwarningAsError=true. Each old occurs exactly once."
+ ],
+ "v2": {
+  "file": "ErgodicGFN arXiv/source/main.tex at dd23fb9 (read-only)",
+  "readings": [
+   {
+    "line": 240,
+    "quote": "Unless a measure is named, an ergodic policy is one ergodic for a finite invariant measure equivalent to $\\lambda$, as in Theorems~\\ref{theo:universality} and~\\ref{theo:universality_true}.",
+    "rightly_read": true,
+    "why": "Explicit; it covers 'an ergodic policy', and the two sentences before it give ergodicity for lambda separately."
+   },
+   {
+    "line": 292,
+    "quote": "The next theorem states that if the family contains an ergodic policy $\\ForwardPolicyStar$, then the family is universal.",
+    "rightly_read": "only with l.240 in mind",
+    "why": "The convention is 52 lines and one subsection earlier, right after 'If the policy ... is ergodic for $\\lambda$'. Theorem 3.4 states the measure 20 lines later. A reader who takes 'ergodic for lambda' reads a statement this target makes false, for an EGF of record. Worth a clarification."
+   },
+   {
+    "line": 304,
+    "quote": "Ergodicity alone ensures the convergence of $\\varphi\\pi^n$ only in the much weaker Ces\\`aro sense, and this is enough for universality (Theorem~\\ref{theo:universality}, Appendix~B.1).",
+    "rightly_read": true,
+    "why": "It comments Definition 3.3, whose pi has an invariant lambda-hat, and refers to the theorem."
+   },
+   {
+    "line": 907,
+    "quote": "When $\\lambda$ itself is invariant, summable $L^2$-mixing with $\\widehat\\lambda=\\lambda$ (Definition~\\ref{def:summably_mixing}) gives the outflow from the partial sums of a convergent series (see the remark after the proof); universality itself needs only ergodicity.",
+    "rightly_read": true,
+    "why": "Directly under Theorem B.1, in a sentence that assumes lambda invariant; true even with 'ergodic for lambda'."
+   },
+   {
+    "line": 312,
+    "quote": "provided  that it contains some $\\ForwardPolicyStar$ ergodic for a finite invariant measure equivalent to $\\lambda$",
+    "rightly_read": true,
+    "why": "Theorem 3.4 names the measure."
+   },
+   {
+    "line": 904,
+    "quote": "which admits a finite invariant measure $\\widehat\\lambda$ equivalent to $\\lambda$ for which it is ergodic",
+    "rightly_read": true,
+    "why": "Theorem B.1 names the measure; this target shows the clause cannot be dropped."
+   }
+  ],
+  "proposed_correction": {
+   "id": "C-83 (next free)",
+   "label": "theo:universality",
+   "where": "the sentence announcing Theorem 3.4",
+   "printed": "main.tex:261",
+   "kind": "gap",
+   "status": "proved",
+   "anchor": [
+    "EGF.universality_of_ergodic_family",
+    "EGF.weights_bounded_below_not_universal"
+   ],
+   "finding": "v2 l.292 announces Theorem 3.4 as 'if the family contains an ergodic policy, then the family is universal'. True by the convention of l.240 only: with 'ergodic for lambda' it is false, even for an EGF with lambda-preserving moves, positive weights bounded below and every outflow of L2+(lambda).",
+   "corrected": "v2 l.292: ``The next theorem states that a family containing a policy $\\ForwardPolicyStar$ ergodic for a finite invariant measure equivalent to $\\lambda$, together with a dense set of outflows, is universal.'' for ``The next theorem states that if the family contains an ergodic policy $\\ForwardPolicyStar$, then the family is universal.''",
+   "summary": "The sentence announcing Theorem 3.4 names the invariant measure for which the policy is ergodic.",
+   "note": "A wording clarification, not an error; optional. Saying in v2 that ergodicity for lambda does not suffice would be a new result, which DEC-303 leaves to the new iteration: not proposed."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:622",
+   "what": "The error bound is stated for finite outflows F_out << lambda only, while the docstring of weights_bounded_below_not_universal says 'for every outflow' and the first table row names no restriction. The restriction to F_out << lambda is moreover not needed: integral_superharm_le holds at every state, so EGF.two_mul_integral_sub_le_errors applies with F_out itself as reference measure. Finiteness is needed for the statement.",
+   "fix": "Drop the hypothesis F_out << lambda from the three statements and say 'finite' in the docstrings. Tested: the file with all edits of this audit typechecks under -DwarningAsError=true. (Not wanted: keep the statements and write 'for every finite outflow F_out << lambda' in the two places.)",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "622",
+     "old": "theorem two_mul_le_errors (μ : Measure X) {q",
+     "new": "theorem two_mul_le_errors {q"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "625",
+     "old": "    (hterm : ∀ᵐ s ∂Fterm, s.2.1 = 0) (hout : Fout ≪ lam μ) :",
+     "new": "    (hterm : ∀ᵐ s ∂Fterm, s.2.1 = 0) :"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "632",
+     "old": "two_mul_integral_sub_le_errors (lam μ) (policy D R q) (measurable_superharm q)",
+     "new": "two_mul_integral_sub_le_errors Fout (policy D R q) (measurable_superharm q)"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "634",
+     "old": "    (ae_of_all _ (integral_superharm_le D R hq hq1)) Finit Fterm Fout hout",
+     "new": "    (ae_of_all _ (integral_superharm_le D R hq hq1)) Finit Fterm Fout\n    Measure.AbsolutelyContinuous.rfl"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "619-621",
+     "old": "/-- **The explicit obstruction**: from any `F_init` carried by the levels `≥ N` to any `F_term`\ncarried by the level `0`, every finite outflow `F_out ≪ λ` has errors of total mass at least\n`2 (1 − ρᴺ)`. -/",
+     "new": "/-- **The explicit obstruction**: from any probability `F_init` carried by the levels `≥ N` to any\nprobability `F_term` carried by the level `0`, every finite outflow `F_out`, `≪ λ` or not, has\nerrors of total mass at least `2 (1 − ρᴺ)`. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "779-780",
+     "old": "bounded densities, carried by the levels `≥ N` and by the level `0`, such that every finite outflow\n`F_out ≪ λ` has errors of total mass at least `2 (1 − ρᴺ)`. -/",
+     "new": "bounded densities, carried by the levels `≥ N` and by the level `0`, such that every finite outflow\n`F_out` has errors of total mass at least `2 (1 − ρᴺ)`. -/"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "788-789",
+     "old": "      ∀ Fout : Measure (Fin 3 × ℕ∞ × X), IsFiniteMeasure Fout → Fout ≪ lam μ →\n",
+     "new": "      ∀ Fout : Measure (Fin 3 × ℕ∞ × X), IsFiniteMeasure Fout →\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "802-803",
+     "old": "hP4, hQ4, fun Fout h1 h2 =>\n    two_mul_le_errors D R μ hq hq1 N P Q Fout hP4 hQ4 h2⟩",
+     "new": "hP4, hQ4, fun Fout h1 =>\n    two_mul_le_errors D R hq hq1 N P Q Fout hP4 hQ4⟩"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "1165-1166",
+     "old": "      ∀ Fout : Measure Space, IsFiniteMeasure Fout → Fout ≪ lam →\n",
+     "new": "      ∀ Fout : Measure Space, IsFiniteMeasure Fout →\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "1137-1138",
+     "old": "`{π} × L²₊(λ)`; for every `N` there is a pair with bounded densities whose errors are at least\n`2 (1 − ρᴺ)` for every outflow.",
+     "new": "`{π} × L²₊(λ)`; for every `N` there is a pair with bounded densities whose errors are at least\n`2 (1 − ρᴺ)` for every finite outflow."
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "41",
+     "old": "`F_init` carried by the levels `≥ N`, `F_term` by the level `0`, any finite `F_out ≪ λ`: errors",
+     "new": "probabilities `F_init` carried by the levels `≥ N`, `F_term` by the level `0`, any finite `F_out`: errors"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "61-62",
+     "old": "The errors are bounded below for outflows\n`F_out ≪ λ`, those of `IsUniversalPolicy`.",
+     "new": "The errors are bounded below for every\nfinite outflow, `≪ λ` or not; those of `IsUniversalPolicy` have bounded densities."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:37",
+   "what": "First table row: 'all the properties above' claims more than the statement. The involution, the exchange of thirds, the masses of the levels and the probabilities of going up and down are in the definitions and in Tower lemmas (upDown_involutive, upDown_same, upDown_succ, lam_apply, sum_upDown), not among the conjuncts; and 'pairs with errors' does not say for which outflows.",
+   "fix": "Name the conjuncts.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "37",
+     "old": "every `q ∈ (1/3, 1)`: all the properties above; every flow",
+     "new": "every `q ∈ (1/3, 1)`: `𝒮` compact metrizable, `λ` a probability charging the open sets, the five `λ`-preserving homeomorphisms stable under inverse, their group ergodic for `λ`, continuous weights `q` and `(1 − q)/4`; the policy ergodic for `λ`; every flow"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "37",
+     "old": "are not universal; pairs with errors `≥ 2(1 − ρᴺ)`, every `N`; no finite",
+     "new": "are not universal; for every `N` a pair with bounded densities and errors `≥ 2(1 − ρᴺ)` for every finite `F_out`; no finite"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:39",
+   "what": "Third table row: the refuted positive form is given without four of its hypotheses (lambda a probability charging the open sets, moves preserving lambda, stable under inverse, group ergodic). Fourth row: 'the same' for a general (X, mu) also covers clauses not stated at that generality (compactness, metrizability, ergodicity of the policy), and the conditions on X and mu of the topological ones are not given.",
+   "fix": "State them.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "39",
+     "old": "the planned positive form (compact metrizable `𝒮`, homeomorphisms, continuous weights `≥ a`), false",
+     "new": "the positive form (`𝒮` compact metrizable, `λ` a probability charging the open sets, finitely many `λ`-preserving homeomorphisms stable under inverse, their group ergodic for `λ`, continuous weights `≥ a`), false"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "40",
+     "old": "| `Tower.*` | the same for any",
+     "new": "| `Tower.*` | the construction, the superharmonic `g`, the failure of universality and the invariant measures for any"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "40",
+     "old": "`D`, `R` homeomorphisms for the topological clauses |",
+     "new": "for the continuity of the moves, `D`, `R` homeomorphisms; for `λ` charging the open sets, `μ` charging them |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:51",
+   "what": "The checklist does not say which hypothesis fails in two graduated positive results on state-dependent weights, the near-constant and the conductance classes. Near-constant: rho + sum delta_i < 1 fails for every choice (contrapositive of nearConst_universal). Conductance: the example IS of conductance form, c_i = h alpha_i with h = (4q/(1 - q))^n and bar exchanging Psi and Psi^-1 (edge symmetry checked exactly on a finite factor, 4 values of q); what fails is the upper bound c_i <= A, and sum c is not lambda-integrable.",
+   "fix": "Two rows.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "51",
+     "old": "| two moves `T, T⁻¹`, `T` ergodic (`isUniversalPolicy_of_stepMoves`) | ✗ five moves |",
+     "new": "| two moves `T, T⁻¹`, `T` ergodic (`isUniversalPolicy_of_stepMoves`) | ✗ five moves |\n| `αᵢ` within `δᵢ` of constants `wᵢ`, `ρ + ∑ᵢδᵢ < 1`, `ρ` a norm gap of the weights `w` (`IsEGFPolicy.nearConst_universal`) | ✗ for every `w`, `δ`, `ρ` (contrapositive) |\n| edge-symmetric conductances `0 < a ≤ cᵢ ≤ A`, a norm gap of the uniform weights (`mixing_universal_condKernel`) | ✗ no bound `A`: the weights are of this form with `cᵢ = h αᵢ`, `h` as above unbounded (by hand, not proved here) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:56-57",
+   "what": "SCOPE says no statement of v2 is refuted without the reading this depends on: v2 l.292 ('if the family contains an ergodic policy ..., then the family is universal') is true by the convention of l.240 only.",
+   "fix": "Name the convention.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "56-57",
+     "old": "The label is not marked. No statement of the paper or of v2 is refuted. `𝒮` is compact, metrizable\nand",
+     "new": "The label is not marked. No statement of the paper or of v2 is refuted: in v2 an ergodic policy, no\nmeasure named, is one ergodic for a finite invariant measure equivalent to `λ` (l.240). Read with\n« ergodic for `λ` », v2 l.292 would be false. `𝒮` is compact, metrizable and"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:1132-1135",
+   "what": "Three docstring lines run past 100 characters after an insertion (102, 144 and 130 characters among them).",
+   "fix": "Reflow the assembly docstring.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "1132-1135",
+     "old": "which charges every non-empty open set, for every `q ∈ (1/3, 1)`, with `ρ = (1 − q)/(2q) < 1`: the five moves are `λ`-preserving homeomorphisms,\nstable under inverse, with a group ergodic for `λ`; the weights are continuous, sum to `1`, and take\nthe values `q` and `(1 − q)/4`, so are at least `(1 − q)/4 > 0`; every flow with this policy is an EGF of record and the policy is\nergodic for `λ`;",
+     "new": "which charges every non-empty open set, for every `q ∈ (1/3, 1)`, with `ρ = (1 − q)/(2q) < 1`: the\nfive moves are `λ`-preserving homeomorphisms, stable under inverse, with a group ergodic for `λ`;\nthe weights are continuous, sum to `1`, and take the values `q` and `(1 − q)/4`, so are at least\n`(1 − q)/4 > 0`; every flow with this policy is an EGF of record and the policy is ergodic for `λ`;"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean:246-248",
+   "what": "Re-proof: the inner sum of tsum_mass is Mathlib's ENNReal.tsum_geometric_add_one.",
+   "fix": "Use it.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/Alpha/NotUniversal.lean",
+     "lines": "246-248",
+     "old": "    simp_rw [pow_succ]\n    rw [ENNReal.tsum_mul_right, ENNReal.tsum_geometric, ENNReal.one_sub_inv_two, inv_inv]\n    exact ENNReal.mul_inv_cancel (by simp) (by simp)",
+     "new": "    rw [ENNReal.tsum_geometric_add_one, ENNReal.one_sub_inv_two, inv_inv]\n    exact ENNReal.inv_mul_cancel (by simp) (by simp)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "file",
+   "where": "lean-egf/campaign/T-egf-alpha-not-universal/REPORT.json:165",
+   "what": "REPORT finding on v2: l.907 is not false when read with 'ergodic for lambda'. Its sentence opens with 'When $\\lambda$ itself is invariant', and with lambda finite and invariant ergodicity for lambda is Theorem B.1's hypothesis with lambda-hat = lambda. Only l.292 depends on l.240; l.304 ('this is enough for universality') depends on the invariant lambda-hat of Definition 3.3 and points to Theorem 3.4.",
+   "fix": "Correct the sentence.",
+   "edits": [
+    {
+     "file": "lean-egf/campaign/T-egf-alpha-not-universal/REPORT.json",
+     "lines": "165",
+     "old": "Two v2 sentences are correct only through the convention of l.240",
+     "new": "One v2 sentence is correct only through the convention of l.240"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-alpha-not-universal/REPORT.json",
+     "lines": "165",
+     "old": "l.292 'if the family contains an ergodic policy, then the family is universal' and l.907 'universality itself needs only ergodicity'. Read with 'ergodic for lambda' both would be false, now even",
+     "new": "l.292 'if the family contains an ergodic policy $\\\\ForwardPolicyStar$, then the family is universal'. Read with 'ergodic for lambda' it would be false, now even"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-alpha-not-universal/REPORT.json",
+     "lines": "165",
+     "old": "with lambda-preserving homeomorphisms and continuous weights bounded below. l.145",
+     "new": "with lambda-preserving homeomorphisms and continuous weights bounded below. l.907 'universality itself needs only ergodicity' is in a sentence that assumes lambda invariant, and l.304 in the setting of Definition 3.3, which has an invariant lambda-hat: both are right as they stand. l.145"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "graduated docstrings",
+   "where": "lean-egf/EGF/Alpha/Liouville.lean:62-63",
+   "what": "Liouville SCOPE: 'three moves or more with general weights are not covered' is now known to be false in general.",
+   "fix": "Point to the counterexample.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Liouville.lean",
+     "lines": "62-63",
+     "old": "(4) treats two moves inverse to each other; three moves or more\nwith general weights are not covered.",
+     "new": "(4) treats two moves inverse to each other; three moves or more\nwith general weights are not covered, and for five `λ`-preserving moves with continuous weights bounded\nbelow universality can fail (`EGF.weights_bounded_below_not_universal`, `EGF/Alpha/NotUniversal.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "graduated docstrings",
+   "where": "lean-egf/EGF/Alpha/Limits.lean:60",
+   "what": "Limits SCOPE says a policy bounded below refutes the hypothesis 'not its conclusion'; true of the half-circle, but the conclusion fails for another EGF bounded below.",
+   "fix": "Add the pointer.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Alpha/Limits.lean",
+     "lines": "60",
+     "old": "(`EGF.isUniversalPolicy_halfCirclePolicy`, `EGF/Alpha/Liouville.lean`). No printed",
+     "new": "(`EGF.isUniversalPolicy_halfCirclePolicy`, `EGF/Alpha/Liouville.lean`). The conclusion fails for\nanother EGF with weights bounded below (`EGF.weights_bounded_below_not_universal`,\n`EGF/Alpha/NotUniversal.lean`). No printed"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "graduated docstrings",
+   "where": "lean-egf/EGF/UniversalityErgodic.lean:71",
+   "what": "UniversalityErgodic SCOPE gives only the shift of Z, not an EGF of record, for the need of finiteness.",
+   "fix": "Add the EGF of record.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/UniversalityErgodic.lean",
+     "lines": "71",
+     "old": "`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`).",
+     "new": "`EGF.not_universalityErgodicSigmaFinite`, `EGF/Alpha/Liouville.lean`; nor for an EGF of record with\n`λ`-preserving moves and weights bounded below: `EGF.weights_bounded_below_not_universal`,\n`EGF/Alpha/NotUniversal.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "graduated docstrings",
+   "where": "lean-egf/EGF/DefEGF.lean:38",
+   "what": "DefEGF: 'the clause is what Theorem B.1 / 3.4 under ergodicity (C-29) need, and all they need' omits the positive weights and the finite invariant lambda-hat of the three theorems named; read alone it is now refuted. SCOPE does not say the invariant measure cannot be dropped.",
+   "fix": "State the hypotheses.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/DefEGF.lean",
+     "lines": "38",
+     "old": "| the clause is what Theorem B.1 / 3.4 under ergodicity (C-29) need, and all they need |",
+     "new": "| for positive weights and a finite invariant `λ̂ ~ λ`, the clause is what Theorem B.1 / 3.4 under ergodicity (C-29) need, and all they need |"
+    },
+    {
+     "file": "lean-egf/EGF/DefEGF.lean",
+     "lines": "63-64",
+     "old": "Not part of the definition: positive weights and a finite invariant `λ̂ ~ λ`, hypotheses of the\nlink to universality only.",
+     "new": "Not part of the definition: positive weights and a finite invariant `λ̂ ~ λ`, hypotheses of the\nlink to universality only; the second cannot be dropped (`EGF.weights_bounded_below_not_universal`,\n`EGF/Alpha/NotUniversal.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "note",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "'this theorem's finite invariant measure cannot be dropped': the row's printed theorem has no finite invariant measure in its statement (it asks summable L2-mixing); the hypothesis is v2's Theorem B.1 (C-29). The note does not say what replaces it (ergodicity for lambda).",
+   "fix": "Name v2 and the weaker hypothesis.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "not an anchor, no cited Prop: this theorem's finite invariant measure cannot be dropped.",
+     "new": "not an anchor, no cited Prop: in v2's form of this theorem (C-29) the finite invariant measure cannot be dropped, even for an EGF of record; ergodicity for lambda does not suffice."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "scope": "note",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "'it reads ergodic as ergodic for a finite invariant measure equivalent to lambda (l.240)' omits the condition of l.240, 'Unless a measure is named'.",
+   "fix": "Quote the condition.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": "11",
+     "old": "Nothing printed in v2 is contradicted: it reads ergodic as ergodic for a finite invariant measure equivalent to lambda (l.240).",
+     "new": "Nothing printed in v2 is contradicted: an ergodic policy, no measure named, is there one ergodic for a finite invariant measure equivalent to lambda (l.240)."
+    }
+   ]
+  }
+ ]
+}

@@ -65,7 +65,8 @@ Blocks: `η = 204/1189 ≤ 3 − 2√2` (`burgerEtaQ_le`) per Burger block, `η 
 given as data. **Constant weights** everywhere: the ablation's learned, state-dependent `αⁱ(s)` are
 not covered (SYNTHESIS, "What the literature does not settle" 5); the families are instantiated
 with the uniform weights `1/p` (a reading, reported as a question). Lower bounds on `𝕋²` only
-(`d ≥ 3` needs property (T) certificates, SYNTHESIS M5). Upper bounds at `b = 0` only: none at
+(this estimator has no certificate for `d ≥ 3`; block families of `𝕋^d` have gaps with no cited
+`Prop` in `EGF.SpectralGap.TorusDim`). Upper bounds at `b = 0` only: none at
 trained real translations (SYNTHESIS Q4). The numbers are what the certificates prove, not the
 gaps' values. ST4-zero, T2-zero and Quarter4 share the data of ST4, T2 and Tr4: their theorems are
 the `b = 0` or frozen-translation readings of the same report. Certificates are offline searches;

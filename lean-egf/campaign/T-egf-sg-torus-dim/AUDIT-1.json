@@ -1,0 +1,239 @@
+{
+ "target": "T-egf-sg-torus-dim",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, status partial, disclosed: Theorem 5 is not proved; the file gives effective gaps for block families with constant weights. Quotes verbatim, main.tex:811, 812-815, 818 right."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard (77 declarations probed: 76 on propext, Classical.choice, Quot.sound; 1 on propext, Quot.sound)"
+ },
+ "checks": [
+  "normGap_of_blocks by hand: Re<P_0 f, g> <= (K/2)(|f|^2 + |g|^2) for all f, g, then |P_0| <= K by the test vector g = (|f|/|P_0 f|) P_0 f: right without self-adjointness. Fibre by fibre each block weighs 1 where z vanishes on it (weights alpha_k of sum 1 fix that frequency) and c elsewhere; z != 0 has z_j != 0, so the row sum is at most 1 - (1 - c) coverage(j) <= 1 - (1 - c) q; overlaps are harmless because only blocks through one j are counted. Every b by norm_markovOp₀_torusAffine_le (weights >= 0). Blocks of any size m, different moves and weights per block.",
+  "Covering: k-th pair (min(2k, d-2), +1), k < ceil(d/2); 4R moves = 2d (d even), 2(d+1) (d odd); d = 2 gives R = 1 and the graduated constants 1807/94400, (3 - 2 sqrt 2)/4, 1 - sqrt 3/2; d = 3: (0,1), (1,2), overlap in one coordinate, constant (1 - c)/2.",
+  "Table recomputed at d = 2, 3, 4, 5, 6, 10: every entry agrees. (3 - 2 sqrt 2)/(2d) beats 0.157999(d-2)/(2d(d-1)) for d >= 3 since 0.157999 < 3 - 2 sqrt 2; at d = 3 0.028595 against 0.013167 and 0.0233249.",
+  "(5) at b = 0: least coverage, m/d, 1/R (the coordinate 0 is in one pair, d = 3 included), 1/d, and equality (1 - c)/R for both shear families when d >= 2, d != 3 (the first pair is disjoint from the others) agree with the statements.",
+  "Numerical sections of P_0 (own script; 1 - top eigenvalue, an upper bound on the gap; radius 100, 18, 7 at d = 2, 3, 4): all above the certified gaps. d = 3: minimal 0.0337, unit 0.0749, Sanov 0.1698, elementary 0.0765; d = 4: 0.0176, 0.0390, 0.1178, 0.0876.",
+  "Consequences: torusUniformKernel is the paper's kernel with weights 1/p; IsUniversalPolicy and IsSummablyL2Mixing need c < 1, stated; HasQuantRate with K = R/(1 - c) from N_0 = 1; 94400/1807 R, 4(3 + 2 sqrt 2) R, 2(2 + sqrt 3) R, 2(3 + 2 sqrt 2) d right.",
+  "No statement has a cited Prop among its hypotheses. No name clash with EGF or the scaffold. The other sentences of the note are what the cited declarations prove.",
+  "Scope: nothing outside the dispatched file and campaign directory is attributable to this target; the other dirty paths belong to other loops, and curation.toml is the master's note."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "verdict": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:405-425",
+   "what": "norm_le_of_forall_re_inner_le re-proves mathlib's ContinuousLinearMap.opNorm_le_of_re_inner_le (Mathlib/Analysis/InnerProductSpace/LinearMap.lean:409): 18 lines for a two-line corollary. The statement is right, for non-self-adjoint T too (test g = (|f|/|Tf|) Tf).",
+   "fix": "Derive it from the mathlib lemma.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      408,
+      425
+     ],
+     "old": "  refine T.opNorm_le_bound hK fun f => ?_\n  rcases eq_or_ne (T f) 0 with h0 | h0\n  · rw [h0, norm_zero]; positivity\n  have h1 : 0 < ‖T f‖ := norm_pos_iff.2 h0\n  have h2 : 0 < ‖f‖ := norm_pos_iff.2 fun h' => h0 (by rw [h', map_zero])\n  have h3 := h f (((‖f‖ / ‖T f‖ : ℝ) : ℂ) • T f)\n  have h4 : ‖((‖f‖ / ‖T f‖ : ℝ) : ℂ) • T f‖ = ‖f‖ := by\n    rw [norm_smul, Complex.norm_real, Real.norm_of_nonneg (by positivity)]\n    field_simp\n  have h5 : RCLike.re ⟪T f, ((‖f‖ / ‖T f‖ : ℝ) : ℂ) • T f⟫_ℂ = ‖f‖ * ‖T f‖ := by\n    rw [inner_smul_right, inner_self_eq_norm_sq_to_K]\n    have : ((‖f‖ / ‖T f‖ : ℝ) : ℂ) * ((‖T f‖ : ℝ) : ℂ) ^ 2 = ((‖f‖ * ‖T f‖ : ℝ) : ℂ) := by\n      rw [← Complex.ofReal_pow, ← Complex.ofReal_mul]\n      congr 1; field_simp\n    exact (congrArg RCLike.re this).trans (Complex.ofReal_re _)\n  rw [h4, h5] at h3\n  have h6 : ‖f‖ * ‖T f‖ ≤ ‖f‖ * (K * ‖f‖) := by nlinarith\n  exact le_of_mul_le_mul_left h6 h2\n",
+     "new": "  refine T.opNorm_le_of_re_inner_le hK fun f g hf hg => (h f g).trans (le_of_eq ?_)\n  rw [hf, hg]; ring\n"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      404,
+      405
+     ],
+     "old": "omit [Fintype ι] in\ntheorem norm_le_of_forall_re_inner_le",
+     "new": "omit [Fintype ι] in\n/-- `Re⟪Tf, g⟫ ≤ (K/2)(‖f‖² + ‖g‖²)` for all `f`, `g` gives `‖T‖ ≤ K`, no self-adjointness\n(mathlib's `ContinuousLinearMap.opNorm_le_of_re_inner_le`). -/\ntheorem norm_le_of_forall_re_inner_le"
+    },
+    {
+     "file": "lean-egf/campaign/T-egf-sg-torus-dim/REPORT.json",
+     "lines": [
+      267,
+      267
+     ],
+     "old": "(norm_le_of_forall_re_inner_le); it splits over fibres.",
+     "new": "(norm_le_of_forall_re_inner_le, from mathlib's ContinuousLinearMap.opNorm_le_of_re_inner_le); it splits over fibres."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "verdict": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:32-36",
+   "what": "The table rows of coverMoves_*, elemSL_* and of (5) do not say that the weights are uniform (the header says 'constant' only); for unequal weights on the pairs the constants (1 - c)/R and (3 - 2 sqrt 2)/(2d) are not proved. Row 36 also states the r-block bound for constant weights, where oneSidedGap_block_of_blocks gives beta_k in place of 1/r. The lower bound of coverMoves_minimalMoves_normGap is in no row.",
+   "fix": "State uniform weights in each row; add the minimal moves' lower bound.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      32,
+      32
+     ],
+     "old": "| `m = 2`, `R` covering pairs, `d ≥ 2`: `‖P_b‖",
+     "new": "| `m = 2`, `R` covering pairs, the same `p` moves on each, uniform weights, `d ≥ 2`: `‖P_b‖"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      33,
+      33
+     ],
+     "old": "| `4R` moves (`2d` for `d` even): gap",
+     "new": "| `4R` moves (`2d` for `d` even), uniform weights: gap"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      33,
+      33
+     ],
+     "old": "`|m m'| ≥ 4`), every `b`, `d ≥ 2` |",
+     "new": "`|m m'| ≥ 4`), every `b`, `d ≥ 2`; minimal moves at `b = 0`, `d ≠ 3`: gap `< (1947/100000)/R` |"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      34,
+      34
+     ],
+     "old": "| the elementary moves, `2d(d − 1)` of them, `d ≥ 2`",
+     "new": "| the elementary moves, `2d(d − 1)` of them, uniform weights, `d ≥ 2`"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      35,
+      35
+     ],
+     "old": "and `≤ 1/d` for the elementary moves |",
+     "new": "and, with uniform weights, `≤ 1/d` for the elementary moves |"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      36,
+      36
+     ],
+     "old": "| at `b = 0`, one block disjoint from the others: `1 − ‖P₀‖",
+     "new": "| at `b = 0`, one block disjoint from the others, uniform weights (the first: any weights of sum `1`, `β_k > 0` in place of `1/r`): `1 − ‖P₀‖"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "verdict": "file",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:1385-1388",
+   "what": "Docstring of elemSL_constant_lt: 'Both sides are upper bounds on the same norm' is wrong for the inequality displayed first, whose two sides are lower bounds on the gap 1 - ||P_b||.",
+   "fix": "Reword.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      1387,
+      1388
+     ],
+     "old": "Both sides are upper\nbounds on the same norm; neither contradicts the other.",
+     "new": "The first\ncompares lower bounds on the gap `1 − ‖P_b‖`, the second upper bounds on `‖P_b‖`, for the same\noperator."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "verdict": "file",
+   "where": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean:67-68, lean-egf/EGF/Quant/Families.lean:84-85, lean-egf/EGF/SpectralGap/CitedKesten.lean:1605-1606, 1650-1651",
+   "what": "Graduated docstrings made stale by this target (not defects of the file; apply at graduation). EstimatorTorus says d >= 3 'needs property (T) certificates', now false; Families says 'nothing on T^d, d >= 3'; CitedKesten presents its conditional elementary-moves bounds without the better unconditional one.",
+   "fix": "Apply with the graduation move.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/SpectralGap/EstimatorTorus.lean",
+     "lines": [
+      68,
+      68
+     ],
+     "old": "(`d ≥ 3` needs property (T) certificates, SYNTHESIS M5).",
+     "new": "(this estimator has no certificate for `d ≥ 3`; block families of `𝕋^d` have gaps with no cited\n`Prop` in `EGF.SpectralGap.TorusDim`)."
+    },
+    {
+     "file": "lean-egf/EGF/Quant/Families.lean",
+     "lines": [
+      84,
+      85
+     ],
+     "old": "conditional), so nothing on `𝕋^d`,\n`d ≥ 3`;",
+     "new": "conditional); `𝕋^d`, `d ≥ 3`,\nwhose rates are `EGF.coverMoves_quant` and `EGF.elemSL_gaps` (`EGF.SpectralGap.TorusDim`, no cited\n`Prop`);"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedKesten.lean",
+     "lines": [
+      1606,
+      1606
+     ],
+     "old": "affine moves with any translations, uniform weights. Conditional on `KalubaKielakNowakSLn`. -/",
+     "new": "affine moves with any translations, uniform weights. Conditional on `KalubaKielakNowakSLn`.\nSuperseded by `EGF.norm_markovOp₀_elemSL_le_unconditional` (`EGF.SpectralGap.TorusDim`): a better\nconstant, every `d ≥ 2`, no cited `Prop`. -/"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedKesten.lean",
+     "lines": [
+      1639,
+      1639
+     ],
+     "old": "on `KalubaNowakSL3`. -/",
+     "new": "on `KalubaNowakSL3`. `EGF.elemSL_constant_lt` (`EGF.SpectralGap.TorusDim`): the unconditional\nbound is `< 0.97141` here. -/"
+    },
+    {
+     "file": "lean-egf/EGF/SpectralGap/CitedKesten.lean",
+     "lines": [
+      1650,
+      1651
+     ],
+     "old": "the paper-facing gap notions with `c = 1 − 0.157999 (d − 2)/(2d(d − 1))`, every translation.\nConditional on `KalubaKielakNowakSLn`. -/",
+     "new": "the paper-facing gap notions with `c = 1 − 0.157999 (d − 2)/(2d(d − 1))`, every translation.\nConditional on `KalubaKielakNowakSLn`; `EGF.elemSL_gaps` (`EGF.SpectralGap.TorusDim`) is not. -/"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "verdict": "notes",
+   "where": "papers/egf/certificate/curation.toml:61 (note T-egf-sg-torus-dim)",
+   "what": "Sentence 2 drops hypotheses of EGF.coverMoves_normGap and blurs its objects: the planar moves must have determinant +-1; c bounds the norm of their uniform AVERAGE on mean-zero functions of T^2, not of the moves; the same family sits on every pair; the pairs are the fixed cover (0,1), (2,3), ..., (d-2, d-1) (any cover with least multiplicity n among r pairs is EGF.uniformBlockMoves_normGap, constant (1 - c) n/r).",
+   "fix": "Rewrite the sentence.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      61,
+      61
+     ],
+     "old": "With R = ceil(d/2) coordinate pairs covering the coordinates, a planar family of four moves of norm at most c <= 1 at zero translations placed on each pair gives ||P_b|| <= 1 - (1 - c)/R on mean-zero functions (EGF.coverMoves_normGap;",
+     "new": "Let R = ceil(d/2). Integer 2 x 2 matrices of determinant +-1 whose uniform average at zero translations has norm at most c <= 1 on mean-zero functions of T^2, placed on each of the R covering pairs (0, 1), (2, 3), ..., (d - 2, d - 1), give ||P_b|| <= 1 - (1 - c)/R on mean-zero functions of T^d (EGF.coverMoves_normGap; r pairs with every coordinate in at least n of them: 1 - (1 - c) n/r, EGF.uniformBlockMoves_normGap;"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "verdict": "notes",
+   "where": "papers/egf/certificate/curation.toml:61 (note T-egf-sg-torus-dim)",
+   "what": "The comparison 'better than the conditional bound ... for every d >= 3' cites no declaration; it is EGF.elemSL_constant_lt.",
+   "fix": "Cite it.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      61,
+      61
+     ],
+     "old": "better than the conditional bound of T-egf-sg-cited-kesten for every d >= 3.",
+     "new": "better than the conditional bound of T-egf-sg-cited-kesten for every d >= 3 (EGF.elemSL_constant_lt)."
+    }
+   ]
+  }
+ ]
+}

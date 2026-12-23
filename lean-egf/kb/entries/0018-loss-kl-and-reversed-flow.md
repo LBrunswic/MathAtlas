@@ -12,7 +12,7 @@ counting measure on `Bool`: `EGF.rnDeriv_count_bool` (`μ.rnDeriv count b = μ{b
 `EGF.integral_bool`; `Integrable.of_finite` discharges every integrability hypothesis. The
 continuation probability in densities is `EGF.cont_ae_eq_ratio`; a flow reversed along a backward
 policy is `EGF.GenerativeFlow.reverse`, flow matching from `κ̂` to `F_init + δF_init`
-(`EGF.reverse_isFlowMatching_iff`; what Algorithm 1's backward buffer holds is OQ-83). Pitfalls:
+(`EGF.reverse_isFlowMatching_iff`; Algorithm 1's backward buffer holds its paths, DEC-142). Pitfalls:
 `λ` is a keyword (no identifier `hKλ`); a `rw` with an implicit point argument rewrites every
 instance once unified, so repeating it fails (use `simp only`); `rw [eq_withDensity_dens hinit]`
 rewrites every `Finit`, also inside densities (use `congrArg₂ (· + ·) h1 h2`);

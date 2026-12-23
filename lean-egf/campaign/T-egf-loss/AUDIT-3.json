@@ -1,0 +1,47 @@
+{
+ "target": "T-egf-loss",
+ "package": "T-egf-loss",
+ "file": "lean-egf/EGF/Loss.lean",
+ "auditor_round": 3,
+ "round": 3,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "summary": "Every AUDIT-2 edit is in place, and each was read once in its context (module docstring, declaration docstring, curation row, kb entry, corrections entry). No sentence is broken by an edit. One condition is still omitted, see findings.",
+ "labels": [
+  {
+   "label": "cor:pinsker_negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "As in round 2: the statements are unchanged."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Not rerun in this round. The diff of the file against 87e019c8 lies entirely in docstrings; exit 0 and the axioms are those of round 2. The master reports make -C lean-egf check green after the edits."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Loss.lean:74",
+   "what": "Omitted conditions, from AUDIT-2's own wording: EGF.integral_weakFMEstimate assumes delta f_init in [0, K] nu_train-a.e.; EGF.one_le_trainMass assumes a non-empty buffer and t_max >= 1. The replacement keeps the number of lines, so C-38's line numbers stay right.",
+   "fix": "Replace old by new.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Loss.lean",
+     "lines": [
+      74
+     ],
+     "old": "its mean is `b m E_{ν_train} δf_init`, `ν_train` the buffer's `t_max`-truncated law and `m ≥ 1` its\nmass before normalization.",
+     "new": "its mean is `b m E_{ν_train} δf_init` when `δf_init ≤ K` `ν_train`-a.e., `ν_train` the buffer's\n`t_max`-truncated law and `m` its mass before normalization (`m ≥ 1` if the buffer is not empty and `t_max ≥ 1`)."
+    }
+   ]
+  }
+ ],
+ "checks": [
+  "C-38's line numbers 1175, 1202, 1294, 1024, 1265 are those of the five declarations."
+ ]
+}

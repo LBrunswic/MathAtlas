@@ -1,0 +1,197 @@
+{
+ "target": "T-egf-sampling",
+ "package": "T-egf-sampling",
+ "file": "lean-egf/EGF/Sampling.lean",
+ "auditor_round": 2,
+ "round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:virtual_flows",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "virtualInit, virtualTerm over the Jordan parts; the remark of l.320 is proved."
+  },
+  {
+   "label": "theo:sampling_theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The printed statement, with no added hypothesis beyond the reading of the sampler as a randomized stopping time, now ruled (DEC-141, OQ-60 (b), C-13). tau < infinity a.s. is an extra clause. EGF.Quant.Stopping refines the bound to an identity and makes nothing in this file false."
+  },
+  {
+   "label": "theo:negative_control",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The printed statement with F_init != 0 and no flow matching; TV with the 1/2 (DEC-141, OQ-60 (a), C-11). The unhalved form is refuted by TwoPoint.negative_control_sharp."
+  },
+  {
+   "label": "theo:negative_control_appendix",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The same statement and the same anchor."
+  }
+ ],
+ "previous_findings": [
+  "1 (pathLaw_spec wording): fixed in the table, the checklist and the docstring.",
+  "2 ('every version gives the same sampler law'): NOT fixed in the curation, see findings.",
+  "3 (main.tex:322): NOT fixed in the curation, see findings."
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "`taskset -c 0-11 lake env lean -DwarningAsError=true EGF/<file>.lean` exits 0 with no output. `sorry` occurs in no code. #print axioms on the principal declarations of the four packages (21 in all), from a probe under /tmp, deleted: exactly [propext, Classical.choice, Quot.sound] each. No lake build was run."
+ },
+ "scope": "Strict files unmodified in the working tree. This audit wrote one file, this one.",
+ "quotes": "The > blocks were compared with main.tex by script, whitespace ignored; the only differences are display markup (alignment marks, line breaks, \\text).",
+ "instances": [
+  "sampling_theorem: Resample.sampling_theorem_inhabited. main_quantitative_sampling: TwoPoint.negative_control_sharp."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Sampling.lean:83",
+   "what": "Stale: OQ-60 was ruled by DEC-141 (2026-11-21); this is no longer a question. The reading is correction C-13.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Sampling.lean",
+     "lines": [
+      83
+     ],
+     "old": "(a randomized stopping time, a confirmation question)",
+     "new": "(a randomized stopping time: DEC-141, ruling OQ-60; correction C-13)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/EGF/Sampling.lean:44",
+   "what": "Line number: the last quoted sentence is l.317.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Sampling.lean",
+     "lines": [
+      44
+     ],
+     "old": "$\\Ftermhat := \\Fterm+ \\delta\\Fterm$. (`main.tex:316`)",
+     "new": "$\\Ftermhat := \\Fterm+ \\delta\\Fterm$. (`main.tex:316–317`)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "file"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:104; papers/egf/programme/corrections.toml:285",
+   "what": "AUDIT-1 finding 2, still in the curation, and in C-14's finding. pathLaw_hazard_rnDeriv gives the hazard of the sampler built with `stop`, for Mathlib's version of the derivative. No Lean statement compares the laws of samplers built from two versions. The applied text of C-14 claims only the hazard, and is right.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      104
+     ],
+     "old": "so every version gives the same sampler law (EGF.GenerativeFlow.pathLaw_hazard_rnDeriv)",
+     "new": "so the constructed sampler has the printed hazard for every version of the derivative (EGF.GenerativeFlow.pathLaw_hazard_rnDeriv, stated for Mathlib's version; two versions agree a.e. for the unstopped mass). That samplers built from two versions have the same law is not stated in Lean"
+    },
+    {
+     "file": "papers/egf/programme/corrections.toml",
+     "lines": [
+      285
+     ],
+     "old": "so every version gives the same sampler law.",
+     "new": "so the sampler obeys the printed hazard for every version (that samplers built from two versions have the same law is not stated in Lean)."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:112",
+   "what": "AUDIT-1 finding 3, still in the curation: l.322 is the \\label; the flow is written at l.323 (and l.846).",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      112
+     ],
+     "old": "main.tex:322 writes the flow (pi*, f_out*)",
+     "new": "main.tex:323 (and :846) writes the flow (pi*, f_out*)"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:103; papers/egf/certificate/curation.toml:111; papers/egf/certificate/curation.toml:119",
+   "what": "Stale in the three rows: OQ-60 is ruled (DEC-141; corrections C-11, C-13).",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      103
+     ],
+     "old": "Rests on the confirmations of OQ-60 (b).",
+     "new": "The sampler is read as a randomized stopping time, of record by DEC-141 (OQ-60 (b); correction C-13)."
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      111
+     ],
+     "old": "Rests on OQ-60 (a), (b).",
+     "new": "TV with the 1/2 and the randomized stopping time are of record by DEC-141 (OQ-60; corrections C-11, C-13)."
+    },
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      119
+     ],
+     "old": "is the one formalized). Rests on OQ-60.",
+     "new": "is the one formalized). TV with the 1/2 and the randomized stopping time are of record by DEC-141 (OQ-60; corrections C-11, C-13)."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/egf/certificate/curation.toml:103",
+   "what": "The T-egf-quant-stopping note drops hypotheses: sampling_theorem_ergodic needs a finite invariant lambda-hat with F_term, F_out << lambda-hat; the four-move form needs F_term, F_out << lambda; the uniqueness and least-mass statements need lambda-hat finite, invariant, ergodic (non-zero for the second) and outflows << lambda-hat. sampling_theorem_truncated states the bound (F_out(S)/F_init(S) + 1)/(t + 1); the bound with E tau is two other lemmas.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      103
+     ],
+     "old": "equality and visits (F_term + F_out)/F_init(S) under ergodicity (EGF.sampling_theorem_ergodic), for the minimal four moves on T^2 at every translation; exact outflows unique up to c lambda-hat, least iff ess inf of the density is 0; truncation at t costs at most E tau/(t + 1) in total variation (EGF.sampling_theorem_truncated).",
+     "new": "equality and expected visits (F_term + F_out)/F_init(S) when lambda-hat is finite and invariant, the policy ergodic for it, and F_term, F_out << lambda-hat (EGF.sampling_theorem_ergodic), in particular for the minimal four moves on T^2 with uniform weights at every translation when F_term, F_out << lambda (EGF.minimalMoves_lintegral_stopTime_eq); for such a lambda-hat, non-zero, two exact outflows << lambda-hat differ by c lambda-hat, and one has the least mass iff the ess inf of its density is 0; truncation at t costs at most E tau/(t + 1) in total variation (EGF.tvDist_truncatedSample_le with EGF.measure_lt_stopTime_le), hence at most (F_out(S)/F_init(S) + 1)/(t + 1) under flow matching (EGF.sampling_theorem_truncated)."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/kb/entries/0011-ionescu-tulcea-chain.md:7",
+   "what": "kb 0011: OQ-60 is ruled, and a look-ahead decision can break the law, it need not.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0011-ionescu-tulcea-chain.md",
+     "lines": [
+      7
+     ],
+     "old": "A decision allowed to look ahead keeps the hazard but breaks the law of s_τ (OQ-60).",
+     "new": "A decision allowed to look ahead can keep the hazard and break the law of s_τ (OQ-60, ruled by DEC-141)."
+    }
+   ],
+   "fix": "Replace old by new, as given in edits.",
+   "part": "notes"
+  }
+ ]
+}

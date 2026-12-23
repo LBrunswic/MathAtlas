@@ -74,7 +74,7 @@ With `E := F_init + F_in − F_out`:
 | `TV` | ✓ `tvDist = ½‖·‖` (OQ-60 (a)) |
 | `KL` | ✓ Mathlib's `InformationTheory.klDiv`, in `[0, ∞]`, `√(½ KL)` as `(KL/2)^{1/2}`; in `ℝ` when `KL < ∞` |
 | `δ := ∫ δf_init dλ`, `δf_init = min(0, f_init + f_in − f_out)` (`main.tex:362`, `:379`) | ✗ false as printed (`printed_false_of_mem_Ioo`); corrected (DEC-141, C-1) to `max(0, −(f_init + f_in − f_out))`, the negative part of `main.tex:316`, `:333` |
-| the densities `f = dF/dλ` (`main.tex:196`) | ✓ presupposed, as the paper does: `F_init ≪ λ`, `F_out ≪ λ`, `InflowAC λ F` (`F_in ≪ λ`, a named hypothesis); for an EGF `InflowAC` is proved |
+| the densities `f = dF/dλ` (`main.tex:196`) | ✓ presupposed, as the paper does: `F_init ≪ λ`, `F_out ≪ λ`, `InflowAC λ F` (`F_in ≪ λ`, a named hypothesis); for an EGF `InflowAC` is proved when `F_out = f_out λ` and `Φᵢ₊λ = Jᵢ λ` (`inflowAC_of_isEGFPolicy`), and as soon as `F_out ≪ λ` and `Φᵢ₊λ ≪ λ` in `EGF/InflowNonsingular.lean` (`EGF.InflowAC.of_map_ac`, C-6) |
 | `(𝒮, λ)` Polish, `λ` finite (`main.tex:155`, `:358`) | ⚠ weakened: any measurable space, `λ` σ-finite, in the density form only |
 
 ## SCOPE (disclosed)
@@ -82,7 +82,7 @@ With `E := F_init + F_in − F_out`:
 **`cor:sampling_error_control` is marked.** It is `EGF.main_quantitative_sampling` at
 `F_term := κ̂`: there `δF_term = (E − E⁺)⁺ = 0`, so `F̂_term = κ̂`; `δF_init = E⁻`; `F̂_term(𝒮) = 1 + δ`;
 and the triangle inequality adds `TV(κ̂/κ̂(𝒮) ‖ κ/κ(𝒮))`. No `λ` and no density enter. The mark
-rests on OQ-60's two confirmations (the `½` of `TV`, the randomized stopping time), as that of
+rests on the two readings DEC-141 rules (OQ-60: the `½` of `TV`, the randomized stopping time), as that of
 `theo:negative_control` does. `κ ≠ 0` is not assumed.
 
 **The mark of `cor:pinsker_negative_control` is its corrected form.** As printed, `δf_init = min(0, ·) ≤ 0`
@@ -904,8 +904,9 @@ theorem inflowAC_of_isEGFPolicy (lam : Measure S) {p : ℕ} (Φ : Fin p → S �
   rw [hout, inflow_eq_withDensity lam Φ J hJm hJ hπ hf]
   exact withDensity_absolutelyContinuous _ _
 
-/-- **`cor:pinsker_negative_control` for an EGF** (`def:egf`), in the density form, with no
-named hypothesis: `F_in ≪ λ` is discharged by `inflowAC_of_isEGFPolicy`. The maps are the
+/-- **`cor:pinsker_negative_control` for an EGF** (`def:egf`), in the density form, when
+`F_out = f_out λ` and `Φᵢ₊λ = Jᵢ λ`: then `F_in ≪ λ` is discharged by `inflowAC_of_isEGFPolicy`
+(`EGF.pinsker_negative_control_isEGF_nonsingular`, `EGF/Loss.lean`, asks only `F_out ≪ λ` and `Φᵢ₊λ ≪ λ`). The maps are the
 homeomorphisms of `EGF.IsEGF`, measurable for the Borel σ-algebra. -/
 theorem pinsker_negative_control_isEGF [TopologicalSpace S] [BorelSpace S] (lam : Measure S)
     [SigmaFinite lam] (F : GenerativeFlow S) {p : ℕ} {Φ : Fin p → S ≃ₜ S} {α : Fin p → S → ℝ}

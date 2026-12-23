@@ -1,0 +1,85 @@
+{
+ "target": "T-egf-headline",
+ "package": "T-egf-headline",
+ "auditor_round": 4,
+ "round": 4,
+ "files": [
+  "lean-egf/EGF/Defs.lean",
+  "lean-egf/EGF/Universality.lean"
+ ],
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Statement unchanged since the previous audit; the mark stands."
+  },
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Statement unchanged since the previous audit; the mark stands."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "Not rerun: the master's make -C lean-egf check is green on these texts and every olean is newer than its source. The diff touches comments only. Axioms were printed in the previous round."
+ },
+ "previous_findings": "Every edit of the previous audit is in place, once.",
+ "checks": [
+  "Every edited passage of Defs.lean, Universality.lean, the two curation rows and kb 0019, 0024 reread in context: no condition omitted, no sentence broken, except the finding.",
+  "The new note on T-egf-alpha-not-universal in the row theo:universality_true agrees with the signature of EGF.weights_bounded_below_not_universal and with v2 l.240.",
+  "The new sentence of UniversalityErgodic.lean (l.70-73) is true (the example has a sigma-finite invariant measure equivalent to lambda and no finite non-zero one) and agrees with Defs.lean, Universality.lean and kb 0019."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Universality.lean:40; lean-egf/EGF/Universality.lean:71",
+   "what": "The citation added by AUDIT-3 is indirect, and at l.71 incomplete: isKernelErgodic_of_isUniversalPolicy alone starts from a universal policy and concludes for lambda. The exact statement (gamma_0 < infinity and gamma_n -> 0 give ergodicity for lamHat) is already in the library: EGF.isKernelErgodic_of_tendsto (EGF/UniversalityErgodic.lean:1703). AUDIT-3 missed it.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Universality.lean",
+     "lines": [
+      40
+     ],
+     "old": "(`main_universality_of_tendsto` with `EGF.isKernelErgodic_of_isUniversalPolicy`, `EGF/UniversalityErgodic.lean`; for summable mixing",
+     "new": "(`EGF.isKernelErgodic_of_tendsto`, `EGF/UniversalityErgodic.lean`; for summable mixing"
+    },
+    {
+     "file": "lean-egf/EGF/Universality.lean",
+     "lines": [
+      71
+     ],
+     "old": "ergodic (`EGF.isKernelErgodic_of_isUniversalPolicy`, `EGF/UniversalityErgodic.lean`);",
+     "new": "ergodic (`EGF.isKernelErgodic_of_tendsto`, `EGF/UniversalityErgodic.lean`);"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits."
+  }
+ ],
+ "suggestions": [
+  {
+   "severity": "optional",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:12",
+   "what": "The note is right (both theorems are named); the direct theorem is shorter.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      12
+     ],
+     "old": "(in Lean: EGF.main_universality_of_tendsto with EGF.isKernelErgodic_of_isUniversalPolicy; under summability",
+     "new": "(in Lean: EGF.isKernelErgodic_of_tendsto; under summability"
+    }
+   ],
+   "fix": "Replace old by new, as given in edits."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "target": "T-egf-def-egf",
+ "package": "T-egf-def-egf",
+ "auditor_round": 2,
+ "round": 2,
+ "files": [
+  "lean-egf/EGF/DefEGF.lean"
+ ],
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "def:egf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.IsEGFErgodic is the corrected text (C-26, C-27; DEC-146), word for word by isEGFErgodic_iff_symmDiff. The added field nonsingular is a property of diffeomorphisms for the volume; instances for Haar measure, tori, spheres, a circle rotation and the swap. The printed form EGF.IsEGF and its comparison stand beside it."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "No lake build and no make check (two closers were building). The sources are unchanged since the commit that graduated or last edited them, and each olean is newer than its source. Probes against the strict oleans (taskset -c 0-11 lake env lean, in /tmp): every declaration named by the audited rows, kb entries and module docstrings exists; #print axioms on the marked declarations gives [propext, Classical.choice, Quot.sound]."
+ },
+ "previous_findings": [
+  {
+   "audit": 1,
+   "finding": 1,
+   "fixed": true
+  }
+ ],
+ "checks": [
+  "The v1 quotation and the corrected text agree with the paper and corrections.toml (the display equation is set inline). TorusFamilies.lean:567 is right. No later module makes 'not formalized' (Furstenberg) stale."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/DefEGF.lean:38",
+   "what": "Omitted conditions, and \"all they need\" is false without positive weights: EGF.ZeroWeight.isEGFErgodic_not_isKernelErgodic (EGF/CorrectionWitnesses.lean) is an EGF whose policy is not universal.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/DefEGF.lean",
+     "lines": [
+      38
+     ],
+     "old": "the clause is what Theorem B.1 / 3.4 under ergodicity (C-29) need, and all they need |",
+     "new": "for positive weights and a finite invariant `λ̂ ~ λ`, `λ` finite, the clause is equivalent to the policy being universal (C-29) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/DefEGF.lean:39",
+   "what": "Omitted hypotheses (density of the outflows is essential: the constant-outflow family is not epsilon-universal).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/DefEGF.lean",
+     "lines": [
+      39
+     ],
+     "old": "measure-preserving moves, uniform policy: ε-universal iff the group is ergodic iff every member is an EGF |",
+     "new": "`p ≥ 1` measure-preserving moves, `λ` finite, a family of flows with the uniform policy, outflows `≪ λ` and dense in the non-negative cone of `L²(λ)`: ε-universal iff the group is ergodic iff every member is an EGF |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/DefEGF.lean:67",
+   "what": "Overtaken by a later module, which settles the paper's exact setting in this direction.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/DefEGF.lean",
+     "lines": [
+      67,
+      68
+     ],
+     "old": "The measure `δ_true` of `isEGFErgodic_not_isEGF` is not of full support. No `sorry`,\nno axiom.",
+     "new": "The measure `δ_true` of `isEGFErgodic_not_isEGF` is not of full support; the witness for the volume\nis the cat map of `𝕋²` (`EGF.CatFixed.isEGFErgodic_not_isEGF`, `EGF/CorrectionWitnesses.lean`).\nNo `sorry`, no axiom."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:27",
+   "what": "Stale and in contradiction with the rest of the note: the label is marked on EGF.IsEGFErgodic.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      27
+     ],
+     "old": "Unmarked: stated with the printed forward-word clause (OQ-48);",
+     "new": "EGF.IsEGF is the printed form, unmarked: stated with the forward-word clause (OQ-48, ruled by DEC-146);"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:27",
+   "what": "Stale: OQ-48 is ruled by DEC-146 and C-26 is applied.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      27
+     ],
+     "old": "the ergodicity clause still waits on OQ-48 (C-26).",
+     "new": "the ergodicity clause is DEC-146's (C-26, applied), in EGF.IsEGFErgodic below."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:28",
+   "what": "Stale: formalized, as the last finding of the same row says.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      28
+     ],
+     "old": "(a fixed point of measure zero), which is not formalized here.",
+     "new": "(a fixed point of measure zero): the cat map of T^2 (EGF.CatFixed.isEGFErgodic_not_isEGF)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "lean-egf/kb/entries/0031-def-egf-of-record.md:11",
+   "what": "Omitted hypotheses.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0031-def-egf-of-record.md",
+     "lines": [
+      11
+     ],
+     "old": "`h.isUniversalPolicy` / `h.isUniversalFamilyEps` for universality,",
+     "new": "`h.isUniversalPolicy` / `h.isUniversalFamilyEps` for universality (`λ` finite, positive weights and a\nfinite invariant `λ̂ ~ λ` given),"
+    }
+   ]
+  }
+ ]
+}

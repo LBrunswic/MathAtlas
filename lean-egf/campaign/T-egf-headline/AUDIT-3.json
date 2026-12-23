@@ -1,0 +1,364 @@
+{
+ "target": "T-egf-headline",
+ "package": "T-egf-headline",
+ "auditor_round": 3,
+ "round": 3,
+ "files": [
+  "lean-egf/EGF/Defs.lean",
+  "lean-egf/EGF/Universality.lean"
+ ],
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:universality_true",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "EGF.main_universality reread against main.tex:775: fewer hypotheses (no Polish space, no ergodicity, no L2 densities), lambda finite (l.161), f_out >= 0, bounded and in L2, defect < eps for every eps > 0. The printed form is true, so no refutation is due. Instance: EGF.main_universality_const."
+  },
+  {
+   "label": "def:summably_mixing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The printed definition in the reading of DEC-145. Not vacuous: EGF.isSummablyL2Mixing_const."
+  },
+  {
+   "label": "def:egf",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in EGF/Defs.lean, rightly; the mark is in EGF/DefEGF.lean."
+  },
+  {
+   "label": "def:universal_family",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in EGF/Defs.lean, rightly; the mark is in EGF/UniversalFamily.lean."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "No lake build and no make check (two closers were building). The sources are unchanged since the commit that graduated or last edited them, and each olean is newer than its source. Probes against the strict oleans (taskset -c 0-11 lake env lean, in /tmp): every declaration named by the audited rows, kb entries and module docstrings exists; #print axioms on the marked declarations gives [propext, Classical.choice, Quot.sound]."
+ },
+ "previous_findings": [
+  {
+   "audit": 2,
+   "finding": 1,
+   "fixed": true
+  },
+  {
+   "audit": 2,
+   "finding": 2,
+   "fixed": true
+  },
+  {
+   "audit": 2,
+   "finding": 3,
+   "fixed": "in the register (OQ-47) and curation; REPORT.json still says 'neither summability implies the other', moot since DEC-145"
+  }
+ ],
+ "checks": [
+  "The proof sketch of the SCOPE (truncation at T, lift by (T+1)K lamHat, truncated density) was compared with the proof of main_universality_of_tendsto and is right.",
+  "Curation rows theo:universality_true and def:summably_mixing: the claims on later modules (Kozlov, Quant/Universality, NearConstant, Limits, Quant/Alpha, Liouville; LambdaPreserving, Dirichlet, Conductance, PathAverage) were compared with the Lean signatures. Those on Liouville and Limits are exact.",
+  "A probe proves IsKernelErgodic pi lam and IsKernelErgodic pi lamHat from the hypotheses of main_universality_of_tendsto."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:14",
+   "what": "Stale: DEC-146 ruled the question (OQ-48) and def:egf is marked on EGF.IsEGFErgodic.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      14,
+      15
+     ],
+     "old": "(not marked: the \"group\" of the sentence and the words of its \"that is\"\nclause differ, a question for the author; see SCOPE)",
+     "new": "(the printed forward-word form, unmarked here; the label is marked in its\ncorrected form of record, DEC-146, in `EGF/DefEGF.lean`; see SCOPE)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:37",
+   "what": "The quotation is not verbatim (the italics and the citation are dropped), and the module quotes without comment a remark the library now refutes (EGF/MixingCriteria.lean).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      37,
+      38,
+      39
+     ],
+     "old": "which has a so-called\n> spectral gap. Informally the spectrum of the Koopman operator is bounded away from 1 on the\n> subspace $\\{\\phi~|~\\int \\phi d\\lambda =0\\}$. (`main.tex:273`)",
+     "new": "which has a so-called\n> {\\it spectral gap} \\cite{conze2013ergodicity}. Informally the spectrum of the Koopman operator is\n> bounded away from 1 on the subspace $\\{\\phi~|~\\int \\phi d\\lambda =0\\}$. (`main.tex:273`; only its\n> operator is used here: the remark is false as printed in both its readings, C-30,\n> `EGF.not_spectralGapRemarkPrinted`, `EGF.not_spectralRadiusCriterionWithoutInvariance`)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:82",
+   "what": "Stale question mark: ruled by DEC-146.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      82
+     ],
+     "old": "| topological ergodicity | ? the \"that is\" clause verbatim (forward words, `t ≥ 0`); the group reading is `IsTopologicallyErgodicGroup` |",
+     "new": "| topological ergodicity | the printed \"that is\" clause verbatim (forward words, `t ≥ 0`); the group reading is `IsTopologicallyErgodicGroup`; neither is of record (DEC-146: the group ergodic for `λ`, `IsEGFErgodic`) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:83",
+   "what": "Stale question mark: ruled by DEC-141.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      83
+     ],
+     "old": "| ? probability measures, `dμ/dλ ≤ C` `λ`-a.e. |",
+     "new": "| ✓ probability measures (DEC-141, OQ-49; C-19), `dμ/dλ ≤ C` `λ`-a.e. |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:94",
+   "what": "Stale: the confirmation was given (DEC-145, 2026-11-22).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      94,
+      95
+     ],
+     "old": "and the REPORT asks the author to confirm the reading taken\n(both marks rest on it).",
+     "new": "and DEC-145 (OQ-47) rules the reading taken here, that of\n`L²(λ)`, of record (both marks rest on it)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Defs.lean:99",
+   "what": "Stale: ruled by DEC-146.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Defs.lean",
+     "lines": [
+      99
+     ],
+     "old": "so which is meant is the author's call.",
+     "new": "and DEC-146 (OQ-48) replaces both\nby the ergodicity of the group for `λ` (`IsEGFErgodic`, marked in `EGF/DefEGF.lean`)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Universality.lean:40",
+   "what": "\"not formalized\" is stale: a probe derives IsKernelErgodic for lam and for lamHat from exactly the hypotheses of main_universality_of_tendsto, in two steps.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Universality.lean",
+     "lines": [
+      40
+     ],
+     "old": "ergodicity of `(π, λ̂)` itself follows from `γ₀ < ∞`, `γₙ → 0` (not formalized) |",
+     "new": "ergodicity of `(π, λ̂)` itself follows from `γ₀ < ∞`, `γₙ → 0` (`main_universality_of_tendsto` with `EGF.isKernelErgodic_of_isUniversalPolicy`, `EGF/UniversalityErgodic.lean`; for summable mixing `EGF.isKernelErgodic_of_isSummablyL2Mixing`) |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "file",
+   "where": "lean-egf/EGF/Universality.lean:70",
+   "what": "The same stale \"not formalized\".",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/EGF/Universality.lean",
+     "lines": [
+      70,
+      71
+     ],
+     "old": "already force `(π, λ̂)` to be\n   ergodic (not formalized);",
+     "new": "already force `(π, λ̂)` to be\n   ergodic (`EGF.isKernelErgodic_of_isUniversalPolicy`, `EGF/UniversalityErgodic.lean`);"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:12",
+   "what": "Stale, and it contradicts the first finding of the same row, which says the sketch is formalized.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      12
+     ],
+     "old": "already force (pi, lambda-hat) to be ergodic (sketch, not formalized: an invariant set",
+     "new": "already force (pi, lambda-hat) to be ergodic (in Lean: EGF.main_universality_of_tendsto with EGF.isKernelErgodic_of_isUniversalPolicy; under summability EGF.isKernelErgodic_of_isSummablyL2Mixing; sketch: an invariant set"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:12",
+   "what": "MISSING HYPOTHESIS, false as written: the theorem assumes (unitMeanZero lam).Nonempty, and its docstring gives the Dirac mass as the counterexample without it. The conclusion about l.697 and l.702 is unaffected (both witnesses satisfy it).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      12
+     ],
+     "old": "no measure-preserving automorphism of a sigma-finite lambda is, EGF.not_isSummablyL2Mixing_of_map_eq)",
+     "new": "no measure-preserving automorphism of a sigma-finite lambda is, as soon as L2(lambda) has a mean-zero function of norm 1, EGF.not_isSummablyL2Mixing_of_map_eq; for a Dirac mass every gamma_n is 0)"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:12",
+   "what": "Stale: def:egf is no longer topological ergodicity.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      12
+     ],
+     "old": "not the topological ergodicity of def:egf (OQ-48). Correction C-29 (OQ-85).",
+     "new": "not the ergodicity of def:egf (of the group generated by the moves, for lambda: DEC-146); with positive weights and nonsingular moves the two agree (EGF.isEGFErgodic_iff_isKernelErgodic). Correction C-29 (OQ-85)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "False as it reads: E tau is not at most epsilon (tau >= 1). The Lean bound is 1 + epsilon/2 + (T+1)M. Uniform weights and phi in L2 are omitted.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      11
+     ],
+     "old": "truncated outflows with defect, E tau and TV(s_tau, F_term) <= epsilon (EGF.quantitative_universality_of_tvMass_le); on T^2 with no cited Prop, T + 1 >= (2640/23) log(||phi||_2/epsilon) for the minimal four moves at every translation",
+     "new": "truncated outflows of mass (T+1)M with defect and TV(s_tau, F_term) at most epsilon and E tau <= 1 + epsilon/2 + (T+1)M (EGF.quantitative_universality_of_tvMass_le); on T^2 with uniform weights, phi = dF_init/d lambda - dF_term/d lambda in L2(lambda) and no cited Prop, T + 1 >= (2640/23) log(||phi||_2/epsilon) suffices for the minimal four moves at every translation"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "Omitted hypotheses of EGF.IsEGFPolicy.bind_lebesgue_parts: lambda sigma-finite, the invariant measure finite.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      11
+     ],
+     "old": "The absolutely continuous and singular parts of an invariant measure are each invariant when the moves send null sets to null sets",
+     "new": "For lambda sigma-finite, the absolutely continuous and singular parts of a finite invariant measure of an EGF policy are each invariant when the (invertible) moves send null sets to null sets"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:11",
+   "what": "Omitted hypothesis: the section of EGF.IsEGFPolicy.nearConst_* has [IsProbabilityMeasure lam] and measurable equivalences.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      11
+     ],
+     "old": "For lambda-preserving moves and a constant w with sum 1 and norm gap rho",
+     "new": "For lambda a probability, invertible lambda-preserving moves and a constant w with sum 1 and norm gap rho"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "papers/egf/certificate/curation.toml:20",
+   "what": "Stale: the source has since been read (C-79, T-egf-sg-cited-cg).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "papers/egf/certificate/curation.toml",
+     "lines": [
+      20
+     ],
+     "old": "and l.274 is true. conze2013ergodicity not consulted.",
+     "new": "and l.274 is true. conze2013ergodicity was consulted later: its property (SG) is the spectral-radius form (C-79; EGF/SpectralGap/CitedConzeGuivarch.lean)."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "lean-egf/kb/entries/0019-universality-from-ergodicity.md:18",
+   "what": "Stale since DEC-146.",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0019-universality-from-ergodicity.md",
+     "lines": [
+      18
+     ],
+     "old": "\"Ergodic\" here is for `λ̂`, not `def:egf`'s topological ergodicity (OQ-48).",
+     "new": "\"Ergodic\" here is of the kernel for `λ̂`; `def:egf`'s (DEC-146) is of the group of the moves for `λ`."
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "part": "notes",
+   "where": "lean-egf/kb/entries/0024-mixing-under-invariance.md:13",
+   "what": "The same missing hypothesis as in the curation row (entry cites the notion marked in Defs.lean).",
+   "fix": "Replace old by new, as given in edits.",
+   "edits": [
+    {
+     "file": "lean-egf/kb/entries/0024-mixing-under-invariance.md",
+     "lines": [
+      13,
+      14
+     ],
+     "old": "`γ_n = γ_0` (`EGF.mixingCoeff_deterministic`) and it is never summably mixing\n(`EGF.not_isSummablyL2Mixing_of_map_eq`).",
+     "new": "`γ_n = γ_0` (`EGF.mixingCoeff_deterministic`) and, when `e` preserves the σ-finite `λ` and\n`unitMeanZero λ` is non-empty (not for a Dirac mass), it is not summably mixing\n(`EGF.not_isSummablyL2Mixing_of_map_eq`)."
+    }
+   ]
+  }
+ ]
+}

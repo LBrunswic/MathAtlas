@@ -37,7 +37,7 @@ Anchor: `EGF.main_universality` (DEC-133, story fragment S-egf-1).
 |---|---|
 | `(𝒮, λ)` a measured Polish space, `λ` finite (`main.tex:155`, `:161`) | ⚠ weakened: any `MeasurableSpace S`; `[IsFiniteMeasure lam]` carried (the standing assumption of `main.tex:161`, used by the proof at `:793`) |
 | `π` a Markov kernel | ✓ `[IsMarkovKernel π]` |
-| `π` ergodic on `(𝒮, λ)` | ⚠ weakened: not assumed. In Walters' sense (`main.tex:211`, `:819`) it includes the invariance `λπ = λ`, which is what is genuinely dropped; ergodicity of `(π, λ̂)` itself follows from `γ₀ < ∞`, `γₙ → 0` (not formalized) |
+| `π` ergodic on `(𝒮, λ)` | ⚠ weakened: not assumed. In Walters' sense (`main.tex:211`, `:819`) it includes the invariance `λπ = λ`, which is what is genuinely dropped; ergodicity of `(π, λ̂)` itself follows from `γ₀ < ∞`, `γₙ → 0` (`EGF.isKernelErgodic_of_tendsto`, `EGF/UniversalityErgodic.lean`; for summable mixing `EGF.isKernelErgodic_of_isSummablyL2Mixing`) |
 | summable `L²`-mixing coefficients | ✓ `IsSummablyL2Mixing π lam` (`def:summably_mixing`); only `γ₀ < ∞` and `γₙ → 0` are used (`main_universality_of_tendsto`) |
 | `F_init, F_term` probability measures, `≪ λ` | ✓ carried |
 | densities of `F_init, F_term` in `L²(λ)` | ⚠ weakened: not assumed |
@@ -68,7 +68,7 @@ measurable set to be `λ`-null or `λ`-conull (`trivial_of_lamHat_univ_eq_top`),
 1. The Polish structure and the `L²` densities of `F_init`, `F_term` are not needed, and
    summability of `(γₙ)` can be weakened to `γₙ → 0` with `γ₀ < ∞` (`main_universality_of_tendsto`).
    Ergodicity proper is not an extra assumption: `γ₀ < ∞`, `γₙ → 0` already force `(π, λ̂)` to be
-   ergodic (not formalized); what the Lean theorem genuinely drops is the invariance of `λ` (2).
+   ergodic (`EGF.isKernelErgodic_of_tendsto`, `EGF/UniversalityErgodic.lean`); what the Lean theorem genuinely drops is the invariance of `λ` (2).
    Where `λ` is invariant (every application in the paper, `main.tex:819`, `:836`, and the
    Walters reading of (2)), the submultiplicativity argument of (3) makes `γₙ → 0` imply
    summability, so the weakening can be strict only for a non-invariant `λ`; no example is given.

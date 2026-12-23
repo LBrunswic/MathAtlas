@@ -37,6 +37,7 @@ import EGF.SpectralGap.GabberGalilTorus
 import EGF.SpectralGap.EstimatorSphere
 import EGF.SpectralGap.CitedKesten
 import EGF.SpectralGap.FourMovesSharp
+import EGF.SpectralGap.TorusDim
 import EGF.SpectralGap.CitedConzeGuivarch
 import EGF.Quant.Universality
 import EGF.Quant.Stopping
@@ -56,4 +57,5 @@ import EGF.Alpha.Torus
 import EGF.Alpha.Limits
 import EGF.Quant.Alpha
 import EGF.Alpha.Liouville
+import EGF.Alpha.NotUniversal
 import EGF.Quant.LowerBound

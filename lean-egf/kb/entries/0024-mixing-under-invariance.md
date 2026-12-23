@@ -10,7 +10,8 @@ a.e. (`EGF.transfer_add_ae`), keeps the mean (`EGF.integral_transfer`) and contr
 Reduce a mixing claim to `γ_N < 1` (`EGF.isSummablyL2Mixing_of_mixingCoeff_lt_one`) or, for a
 reversible kernel, to a two-sided Rayleigh bound (`EGF.isSummablyL2Mixing_of_reversible`). The kernel
 of an automorphism `e` has `transfer … n φ =ᵐ φ ∘ e.symm^[n]` (`EGF.transfer_deterministic_ae`), so
-`γ_n = γ_0` (`EGF.mixingCoeff_deterministic`) and it is never summably mixing
+`γ_n = γ_0` (`EGF.mixingCoeff_deterministic`) and, when `e` preserves the σ-finite `λ` and
+`unitMeanZero λ` is non-empty (not for a Dirac mass), it is not summably mixing
 (`EGF.not_isSummablyL2Mixing_of_map_eq`). On `(Bool, Coin.lam)`, `EGF.Swap.eq_of_ae_eq` turns an a.e.
 equality into an equality, so `rnDeriv` and `transfer` compute pointwise. OQ-47's reading with `H`
 normalized in `L²(λ̂)` is vacuous for `λ̂ = ∞ • λ` (`EGF.unitMeanZero_top_smul`): a statement in that

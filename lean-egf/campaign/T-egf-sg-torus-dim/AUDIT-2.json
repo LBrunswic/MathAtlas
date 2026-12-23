@@ -1,0 +1,89 @@
+{
+ "target": "T-egf-sg-torus-dim",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_verdict": "minor",
+ "notes_verdict": "clean",
+ "labels": [
+  {
+   "label": "theo:spectral_gap_tori",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial, disclosed. No statement changed since AUDIT-1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard (77 declarations: 76 on propext, Classical.choice, Quot.sound; 1 on propext, Quot.sound)",
+  "warnings_as_errors": "lake env lean -DwarningAsError=true: exit 0, no output"
+ },
+ "checks": [
+  "AUDIT-1's 10 edits to TorusDim.lean and REPORT.json and 2 to the curation note are in place; the 5 to EGF/ are pending and each old still occurs exactly once.",
+  "norm_le_of_forall_re_inner_le compiles through ContinuousLinearMap.opNorm_le_of_re_inner_le, statement unchanged.",
+  "The module docstring was read in full: the findings below are what remains.",
+  "The curation note was read in full: each sentence is what the cited declarations prove, with determinant +-1, the uniform average, the fixed cover, the least coverage n/r and uniform weights stated."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:35",
+   "what": "Omitted condition, made misleading by the AUDIT-1 edit of this row: 1 - ||P_0|| <= 1/R is proved for the covering moves with uniform weights only (one_sub_inv_le_norm_coverMoves), and is not true in general for unequal weights, where the pair through the coordinate 0 may weigh more than 1/R. The n/r bound of one_sub_div_le_norm_uniformBlockMoves is in no row.",
+   "fix": "Put uniform weights in front of all three bounds.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      35,
+      35
+     ],
+     "old": "`≤ 1/R` for any covering moves, and, with uniform weights, `≤ 1/d` for the elementary moves |",
+     "new": "and, with uniform weights, `≤ n/r` when some coordinate lies in at most `n` of the `r` blocks, `≤ 1/R` for any covering moves, `≤ 1/d` for the elementary moves |"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:43",
+   "what": "The checklist reads as if every statement held for constant weights >= 0; the kernel consequences (mixing, universality, HasQuantRate) and all the instances are for uniform weights.",
+   "fix": "Say so.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      43,
+      43
+     ],
+     "old": "constant weights `≥ 0`; position-dependent",
+     "new": "constant weights `≥ 0` in `normGap_of_blocks`; the instances and the mixing, universality and sampling consequences keep uniform weights; position-dependent"
+    }
+   ]
+  },
+  {
+   "severity": "minor",
+   "where": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean:6, 922",
+   "what": "The title is overlong, uses n and r undefined, and omits uniform weights; line 922 is a docstring line over 100 characters.",
+   "fix": "Shorten the title; rewrap.",
+   "edits": [
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      6,
+      6
+     ],
+     "old": "# Explicit gaps on `𝕋^d`, every `d ≥ 2`, every translation, no cited theorem: planar moves on pairs of coordinates covering `{0, …, d − 1}` give `‖P_b‖ ≤ 1 − (1 − c) n/r`; `2d` moves suffice for `d` even, with a gap of order `1/d`",
+     "new": "# Explicit gaps on `𝕋^d`, every `d ≥ 2`, every translation, no cited theorem: planar moves on `⌈d/2⌉` covering pairs of coordinates, uniform weights; for `d` even, `2d` moves and a gap of order `1/d`"
+    },
+    {
+     "file": "lean-egf/scaffold/EGFScaffold/SpectralGap/TorusDim.lean",
+     "lines": [
+      922,
+      924
+     ],
+     "old": "`p` planar moves, average of norm\nat most `c ≤ 1` on `L²₀(𝕋²)` at zero translations give `‖P_b‖ ≤ 1 − (1 − c)/⌈d/2⌉` on `L²₀(𝕋^d)`,\nuniform weights. ",
+     "new": "`p` planar moves,\naverage of norm at most `c ≤ 1` on `L²₀(𝕋²)` at zero translations, give\n`‖P_b‖ ≤ 1 − (1 − c)/⌈d/2⌉` on `L²₀(𝕋^d)`, uniform weights. "
+    }
+   ]
+  }
+ ]
+}

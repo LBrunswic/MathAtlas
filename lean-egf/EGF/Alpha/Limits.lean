@@ -57,7 +57,9 @@ q = 2/3 »): on `ℝ/ℤ`, `π(x) = p(x) δ_{x+θ} + (1 − p(x)) δ_{x−θ}`, 
 
 `theo:universality_true` is not marked. (3) refutes its **hypothesis** for a policy bounded below,
 not its conclusion: the half-circle policy is universal for every irrational `θ`
-(`EGF.isUniversalPolicy_halfCirclePolicy`, `EGF/Alpha/Liouville.lean`). No printed statement is refuted. The existence of an invariant probability of the half-circle
+(`EGF.isUniversalPolicy_halfCirclePolicy`, `EGF/Alpha/Liouville.lean`). The conclusion fails for
+another EGF with weights bounded below (`EGF.weights_bounded_below_not_universal`,
+`EGF/Alpha/NotUniversal.lean`). No printed statement is refuted. The existence of an invariant probability of the half-circle
 policy (Cor. 5.8, first sentence) is not proved: « every invariant probability is singular » is a
 statement about whichever exist; the absence of a finite (or σ-finite) invariant `λ̂ ~ λ` does not
 depend on it. Finiteness matters: `∞ · λ` is invariant and equivalent to `λ`

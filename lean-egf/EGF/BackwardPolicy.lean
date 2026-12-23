@@ -54,7 +54,7 @@ examples checked by hand, see SCOPE).
 | paper | here |
 |---|---|
 | `𝒮` a differential manifold | ⚠ weakened: any measurable space |
-| `λ ≪` Lebesgue | ⚠ strengthened: `Φᵢ₊λ = Jᵢ λ`, i.e. `Φᵢ₊λ ≪ λ`, needed (`printed_inflow_not_ac`); implied by `λ` equivalent to Lebesgue (`map_ac_of_equiv_addHaar`) |
+| `λ ≪` Lebesgue | ⚠ strengthened: `Φᵢ₊λ = Jᵢ λ`, i.e. `Φᵢ₊λ ≪ λ` for σ-finite `λ`; `λ ≪` Lebesgue alone does not suffice (`printed_inflow_not_ac`), and `Φᵢ₊λ ≪ λ` is necessary for positive weights and every `F_out ≪ λ` (`EGF.bind_ac_iff_map_ac`, `EGF/InflowNonsingular.lean`); implied by `λ` equivalent to Lebesgue (`map_ac_of_equiv_addHaar`) |
 | `Φᵢ` diffeomorphisms | ⚠ weakened: measurable bijections `𝒮 ≃ᵐ 𝒮` (on `ℝᵈ`: with differentiable inverse) |
 | `|J_s Φᵢ⁻¹|` | corrected (DEC-141, C-8): `Jᵢ` with `Φᵢ₊λ = Jᵢ λ` (the `λ`-Jacobian); `coordJac` on `ℝᵈ` with Haar `λ` |
 | `π*(s) = ∑ αⁱ(s) δ_{Φᵢ(s)}` | ✓ `IsEGFPolicy` (`EGF.Defs`: `α` measurable, `∑ αⁱ = 1`); no ergodicity |
