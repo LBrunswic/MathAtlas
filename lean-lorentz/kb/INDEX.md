@@ -94,3 +94,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0086](entries/0086-null-frontiers-by-density-points.md) | pattern | Null frontiers by density points, and a finite measure of the class of Lebesgue on a manifold |
 | [0087](entries/0087-how-far-causal-curves-go-in-flrw.md) | pattern | How far causal curves of a warped product over the line go, and FLRW spacetimes without particle horizons |
 | [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |
+| [0089](entries/0089-two-causalities-on-one-space.md) | pattern | Two causalities on one space: compare them on a basis |
+| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |

@@ -1,0 +1,111 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-boundary-graph",
+ "files": [
+  "scaffold/LorentzScaffold/BoundaryGraph.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Extension.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Sweep.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Lift.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Graph.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Past.lean",
+  "scaffold/LorentzScaffold/BoundaryGraph/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-boundary-graph/Probe.lean",
+  "campaign/T-loc-c0-boundary-graph/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 17 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None: the papers have no ledger.",
+ "definitions": {
+  "TimeOrientation.IsExtensionOfClass gM l k ι": "2312.07443, Def 1.2 (:126-132), for C^k: a smooth isometric embedding, equal dimensions, ∂ι(N) ≠ ∅; the metric of N of class C^l, that of M of class C^k; both manifolds smooth, Hausdorff, second countable, of dimension ≥ 2; no connectedness. IsCkExtension is unchanged and implies it with l = ∞.",
+  "TimeOrientation.futureBoundary / pastBoundary": "Def 1.3 (:142-146): p ∈ ∂ι(N), end of a smooth timelike curve over [-1, 0] whose part over [-1, 0[ is ι ∘ γ, γ future- (past-) directed. The past one is the future one for the opposite orientation. A piecewise smooth curve gives the same set (mem_futureBoundary_of_isPiecewiseTimelikeCurve).",
+  "TimeOrientation.IsPastCkInextendible l k": "Def 1.4 (:147-150): no extension has a past boundary point. The universes of the extensions are parameters.",
+  "IsPastBoundaryChart gM ι τ S δ ε₀ ε₁ f ψ p": "Prop 2.1 time reversed: ψ onto ]-ε₀, ε₀[ × ]-ε₁, ε₁[^d, ψ(p) = 0, |g̃ - m| < δ, f Lipschitz with values in ]-ε₀, ε₀[, f(0) = 0; above ((2.2): over the graph in ι(I⁻(S))), orientation (∂/∂x₀ future-directed for N there), graph ((2.3)), achronal (no timelike curve of the chart joins two points of the graph), stays_above ((2.4) for timelike curves). IsFutureBoundaryChart is the printed orientation."
+ },
+ "statements": [
+  {
+   "what": "Prop 2.1 / 2.2 for the past boundary",
+   "decls": [
+    "Lorentz.exists_isPastBoundaryChart",
+    "Lorentz.exists_isPastBoundaryChart_of_isCauchyHypersurface"
+   ],
+   "lean": "IsExtensionOfClass gM l k ι → finrank E' = d + 1 → Preperfect S → τ.IsMetOnce ∞ S → p ∈ τ.pastBoundary gM ι → 0 < δ → O ∈ 𝓝 p → ∃ ε₀ > 0, ∃ r > 0, ∀ ε₁ ∈ Ioc 0 r, ∃ f ψ, IsPastBoundaryChart gM ι τ S δ ε₀ ε₁ f ψ p ∧ ψ.source ⊆ O"
+  },
+  {
+   "what": "the same for the future boundary, as printed",
+   "decls": [
+    "Lorentz.exists_isFutureBoundaryChart",
+    "Lorentz.exists_isFutureBoundaryChart_of_isCauchyHypersurface"
+   ]
+  },
+  {
+   "what": "the sweep",
+   "decls": [
+    "Lorentz.IsSweep.sub_mem",
+    "Lorentz.IsSweep.mem_lowerRegion_of_sub_mem",
+    "Lorentz.IsSweep.graphFun_le",
+    "Lorentz.IsSweep.graph_notMem",
+    "Lorentz.IsSweep.lipschitzOnWith_graphFun"
+   ]
+  },
+  {
+   "what": "curves of the chart in N",
+   "decls": [
+    "Lorentz.mem_futureTrace_of_curve",
+    "Lorentz.mem_range_of_curve",
+    "Lorentz.TimeOrientation.IsMetOnce.not_forall_mem_future",
+    "Lorentz.below_of_lt",
+    "Lorentz.not_lt_of_graph",
+    "Lorentz.graph_mem_futureBoundary"
+   ]
+  }
+ ],
+ "the_sweep_written_out": [
+  "Orientation of the print (future boundary). R is the trace of ι(M) in the box ]-ε, ε[ × B, open; P ⊆ R that of ι(I⁺(Σ)). Two facts. (T) If a future timelike segment of R starts in P, it is in P: read in M it is a timelike curve that starts in I⁺(Σ). (K) If all the points of a future timelike segment but the lowest, x, are in P, then x ∈ R: otherwise the segment without x is, in M, a past-directed timelike curve without past end point that stays in I⁺(Σ); it meets Σ, which is achronal, a contradiction. Moreover the slab {x₀ ≤ s₀} is in P.",
+  "Let D be the set of points a such that the vertical line below a, down to the bottom of the box, is in P, a included. Claim: if a ∈ D, u = (u₀, u') is in the cone |u'| ≤ c u₀, u₀ > 0, and u₀ < ε + s₀, then b = a - u ∈ P. If b₀ ≤ s₀ the slab gives it; otherwise a₀ - 2u₀ > -ε, and the triangle below fits in the box.",
+  "Triangle: z(l, τ) = (τ + l u₀, a' - l u'), 0 ≤ l ≤ 1, a₀ - 2u₀ ≤ τ ≤ a₀ - 2 l u₀. For fixed τ it is the segment ρ_τ of the print: it starts at (τ, a') on the vertical line below a, goes up in the direction (u₀, -u'), which is timelike since the cone is symmetric in u', and ends on [b, a]. b = z(1, a₀ - 2u₀).",
+  "By (T), if the part of ρ_τ up to a point is in R, the part is in P, because (τ, a') ∈ P.",
+  "Suppose the triangle is not in R. The set of its (l, τ) with z ∉ R is compact; let q = z(l*, τ*) be a point of it with τ* maximal. l* > 0, since the line below a is in P. Every point of the triangle with τ > τ* is in R, hence in P by the previous step. Consider the straight segment from q to a: a - q = (a₀ - τ* - l* u₀, l* u'), and a₀ - τ* ≥ 2 l* u₀, so a - q is in the cone. In the parameters it is the segment from (l*, τ*) to (0, a₀); the triangle is convex in (l, τ) and τ* < a₀, so all its points but q have τ > τ* and are in P. By (K), q ∈ R, a contradiction. This segment replaces the short curve to q of Figure 2, and no distinction is needed when q is on σ.",
+  "So the triangle is in R and in P, and b ∈ P. The same for the points under b gives b ∈ D. A long u is cut into steps u/N; the base is convex. Hence D is a past set for the cone.",
+  "Consequences. (1) f(y) = sup {s : (s, y) ∈ D} ≤ |y|/c: otherwise 0 ∈ D ⊆ R, but p ∉ ι(M). (2) f(y) - f(y') ≤ |y - y'|/c. (3) (f(y), y) ∉ R: otherwise (T) on a short vertical segment pushes the supremum up. (4) A timelike curve of the chart that ends under the graph starts under it: at the last time on or over the graph it is on it, all later points are in P, and (K) for curves contradicts (3). (5) Achronality: move the later point down, then (4)."
+ ],
+ "constants": "The cones of C0ConeSandwich (δ ≤ 7/(32(d+1)), C⁺_{5/6}) in place of -½ dx₀² + Σ dx_i² ≺ g̃; the segments have |u'| ≤ (33/50) u₀ (mem_conePlus_56_of_le), so f has the Lipschitz constant 50/33. The base cube is in the ball of radius (33/100) ε₀.",
+ "findings": [
+  {
+   "at": "sbierski2017proof.txt:155-157, checked on page 4 of the PDF",
+   "kind": "constant",
+   "text": "« we can assume that ε₁ < ½ ε₀. Together with our choice of δ this implies […] that for any x ∈ (-ε₁, ε₁)^d the straight line connecting (9/10 ε₀, x) with 0 is timelike ». The choice of δ is that the cone |x|² < ½ x₀² is in that of g̃, and here ½ (9/10 ε₀)² = 0.405 ε₀². In the cube |x|² goes up to d ε₁², so up to d ε₀²/4: this is 0.25 ε₀² for d = 1, but 0.5 ε₀² for d = 2. So the inclusion of cones chosen for δ does not give the claim near the corners when d ≥ 2. For d = 2, 3 a smaller δ gives it (d/4 < 0.81). For d ≥ 4 no smaller δ does: near the corners |x| > 9/10 ε₀. ε₁ ≤ ε₀/(2√d) is enough for every d. A slip in a constant: ε₁ can be taken as small as wanted there, and nothing else changes."
+  },
+  {
+   "at": "page 5, the display after « we have in fact shown »",
+   "kind": "misprint",
+   "text": "(ε₀, ε₀) for (-ε₀, ε₀)."
+  }
+ ],
+ "findings_note": "The sweep, « see Figure 2 », is left to the reader and is right. In the continuity argument the triangle can leave the box through the bottom; short steps, or the slab, avoid it.",
+ "instances": [
+  "Lorentz.WarpedProduct.half_instance: the half {t < 0} of the static cylinder ℝ × S^d, d ≥ 1, in the cylinder, with S = {t = -1} and the boundary point (0, q₀); a future chart, and a past one for the opposite orientation."
+ ],
+ "questions": [],
+ "not_proved": [
+  "(2.4) for causal curves: stays_below and stays_above are for timelike ones. For causal curves the same proof needs that every inextendible causal curve of M meets Σ, and push-up in M (z ≪ x ≤ z' gives z ≪ z'), for g ∈ C². The proof of Theorem 1.5 uses (2.4) for timelike curves only; Proposition 2.6, for K = -1, has causal ones.",
+  "Prop 2.5 of 2312.07443 (a point with a spacelike direction), used for K = -1 only."
+ ],
+ "consumers_need": {
+  "T-loc-c0-past-boundary-chart": [
+   "The metric of the spacetime is only used as a continuous one here; IsExtensionOfClass gM 2 0 ι is the form for FLRW. For the slices of FLRW use exists_isPastBoundaryChart_of_isCauchyHypersurface with flrwSphere_isCauchyHypersurface.",
+   "ε₁ can be taken as small as wanted with ε₀ fixed, for (4.1).",
+   "To be done there: the vertical lines as smooth timelike curves and their lifts (the proof of graph_mem_futureBoundary and exists_segment_curve do it for the line below a graph point); (4.1); the compact diamond; the avoidance of compact sets; the agreement of the chronologies above the graph. For the last: the field orientation gives agreeSet for any time orientation of the chart by ∂/∂x₀, exists_lift_of_agree lifts the curves of the region, lt_of_lt_agreeSet is the converse. The frontier of the region above the graph misses ι(N) by graph.",
+   "The product box ]-ε₀, ε₀[ × ]-ε₁, ε₁[^d is not the cube of IsNearMinkowskiChart. The chart is a restriction of one with a cube, which the statement does not export; if the lemmas of C0ConeSandwich are wanted for ψ itself, either export it or prove the cone lemmas for a convex box."
+  ]
+ },
+ "changes_wanted_elsewhere": [],
+ "kb_proposals": [
+  "To show that a set of a chart is a past set for a cone when only its vertical lines are known: sweep a triangle by segments that start on the known vertical line, and at the first bad segment join the bad point to the vertex by a straight segment (IsSweep.sub_mem). Everything is in ℝ × F, with two hypotheses on the spacetime.",
+  "Prove a boundary statement for the future, as printed, and get the past one by TimeOrientation.reverse and flipChart; IsMetOnce does not see the orientation."
+ ],
+ "notes": "No named hypothesis. No file outside the dispatch was changed."
+}

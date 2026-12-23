@@ -73,7 +73,8 @@ Minkowski plane without its origin is strongly causal and has a diamond that is 
   `isCompact_Jplus_inter_Jminus`, `isCompact_Jminus_inter_Jplus` (`Lorentz.SmoothCausal.Facts`,
   `causality_a2Facts`) and `secondCountable_of_cauchy` (`Lorentz.SecondCountable`, for a C² metric).
 * `minkowskiTime_le_iff` and `minkowskiTime_lt_iff` compute the relations of `Lorentz.minkowskiTime`
-  on the whole space. They are not a comparison with lean-causal's `Causal.minkowski`.
+  on the whole space only. For every open set, and for the equality with lean-causal's
+  `Causal.minkowski`, see `Lorentz.MinkowskiComparison`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -51,7 +51,8 @@ light cone: `x ≤ y` gives `‖y.2 - x.2‖ ≤ y.1 - x.1`, strictly for `≪`
 * The curves of `Causal.CurveOn` realising `≤_U` are continuous and locally increasing; the converse
   proved is that such a curve gives the relation, not that it is piecewise C¹.
 * The comparison of `minkowskiTime.causality` with `Causal.minkowski` is not made here
-  (T-lor-minkowski-comparison): the relations are shown to stay in the light cone, not to fill it.
+  (`Lorentz.MinkowskiComparison`: they are equal). Here the relations are shown to stay in the light
+  cone, not to fill it.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

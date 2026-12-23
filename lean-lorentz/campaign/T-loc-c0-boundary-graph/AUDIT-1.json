@@ -1,0 +1,189 @@
+{
+ "target": "T-loc-c0-boundary-graph",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.BoundaryGraph; each of the six files with -DwarningAsError=true; Probe.lean reproduces probe.log (17 declarations). The edited files, at their final module names, were compiled in /tmp with warningAsError, then the edited probe (same output) and the edited root Lorentz.lean, so no name clashes with the strict library."
+ },
+ "checks": {
+  "IsExtensionOfClass": "Definition 1.2 for C^k: smooth embedding, isometric, equal dimensions, non-empty frontier, g̃ of class C^k. Connectedness is not asked, and 2312.07443 does not ask it in the definition; 1711.11380 assumes it tacitly. Fair: for a connected N the component of M that contains ι(N) is an extension with the same boundaries. Dimension at least 2 is the standing assumption of 1507.00601.",
+  "boundaries": "Definition 1.3: p in the frontier, a curve smooth on [-1, 0], timelike there (ends included), ι∘γ on [-1, 0[, γ future-directed in N; past: the same for the opposite orientation, so γ is past-directed. As printed, orientations included. The piecewise smooth curve of 1711.11380 gives the same set (proved).",
+  "IsPastCkInextendible": "Definition 1.4: no C^k-extension has a past boundary point. As printed, but true for no reason if N is not a setting manifold or gN is not C^l (finding 1).",
+  "hypotheses": "Σ met exactly once by every inextendible piecewise smooth timelike curve, no isolated point: weaker than a Cauchy hypersurface, which gives both (the _of_isCauchyHypersurface forms). d ≥ 1 follows from IsSettingManifold; d ≥ 2 is not needed. g ∈ C² is not used. δ > 0 is any.",
+  "quantifiers": "for δ and O: ε₀, then r, then every ε₁ ≤ r; f and the chart depend on ε₁. More than the print, and what (4.1) needs: ε₁ small with ε₀ fixed.",
+  "fields": "(i) mem_source, apply_eq_zero. (ii) near, over the whole chart. Domain: mem_target is ]-ε₀, ε₀[ × ]-ε₁, ε₁[^d exactly. f Lipschitz on the cube with values in ]-ε₀, ε₀[. (2.2) above: x₀ > f gives a point of I⁻(S) of N. (2.3) graph: in ∂⁻ι(N). Achronal: no piecewise smooth timelike curve of the chart has both ends on the graph, in either direction; footnote 6 of 2312.07443 is for smooth ones. Orientation: g̃(∂₀, dι(field)) < 0, so ∂₀ is future-directed for N over the graph, also for the past chart, where x₀ is reversed and so is the field.",
+  "(2.4)": "Printed after Proposition 2.1 for causal curves; not part of either proposition. Remark 2.5 of 1711.11380 has it for timelike curves, which is what is proved. The proof of Theorem 1.5 uses it once, for (4.2) (:1107), for I^±, so timelike curves; the field futureClosed of Causal.Causality.PastBoundaryChartData is on ≪. Causal curves occur in Proposition 2.6, for K = -1. Nothing short for the programme's consumer.",
+  "sweep": "D is compact, the bad point of greatest τ exists, the segment from it to the vertex has τ' = (1 - t)τ + t a₀ > τ and stays in the parameter domain: read, and it is what Figure 2 is for.",
+  "instance": "half_instance: {t < 0} in ℝ × S^d, d ≥ 1, Σ = {t = -1}, a compact Cauchy hypersurface; (0, q₀) is proved to be a boundary point by the observer at rest. Both theorems are applied to it, the past one for the opposite orientation, whose past boundary is not empty. Real, not degenerate; the boundary is the flat slice.",
+  "remark on ε₁ < ½ ε₀": "Right, on the paper's constants. Its δ gives timelike for |x|² < ½ x₀², at x₀ = 9/10 ε₀: 0.405 ε₀²; the cube gives |x|² < d ε₀²/4. True for d = 1, not given for d ≥ 2. To be fair: for d = 2, 3 a smaller δ gives the claim (0.5, 0.75 < 0.81), and only for d ≥ 4 is the claim false near the corners, in Minkowski space already. ε₁ ≤ ε₀/(2√d) is enough and costs nothing, since ε₁ can be made small there. The REPORT did not say the part on d = 2, 3.",
+  "remark on the display": "Right: page 5 has (ε₀, ε₀) × (-ε₁, ε₁)^d, read on the page and in the positions of the characters of the PDF; the same set is (-ε₀, ε₀) × … in (2.3)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean, IsPastCkInextendible",
+   "what": "The hypotheses on N (setting manifold, metric of class C^l) are inside IsExtensionOfClass, so the definition holds for no reason when they fail. The docstring does not say it.",
+   "fix": "edits: docstring; the theorem of T-loc-flrw-c0-inextendible must state IsSettingManifold and IsCkMetric beside it, as sbierski_theorem_4_9 does."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean, namespace IsExtensionOfClass",
+   "what": "No lemma lowers the classes l and k; the consumers have a metric of class C², or smooth, and l = 0.",
+   "fix": "edits: IsExtensionOfClass.of_le, proved and compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean and Graph.lean, checklist and SCOPE",
+   "what": "They do not say why leaving out connectedness is harmless, nor that (2.4) for causal curves is outside the propositions and not needed for Theorem 1.5.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-boundary-graph/REPORT.json, findings and not_proved",
+   "what": "The remark on ε₁ < ½ ε₀ does not say that for d = 2, 3 a smaller δ is enough. « the same proof would do » for causal curves leaves out push-up in M.",
+   "fix": "graduation: two replacements in REPORT.json"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.TimeOrientation.IsExtensionOfClass.of_le"
+ ],
+ "for_the_author": [
+  "1711.11380, page 4: ε₁ < ½ ε₀ is enough for d = 1 only with the cone -½ dx₀² + …; ε₁ ≤ ε₀/(2√d) is enough for every d. A slip in a constant, without consequence.",
+  "1711.11380, page 5, first display after Figure 2: (ε₀, ε₀) for (-ε₀, ε₀)."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean",
+   "old": "of dimension at least two (`IsSettingManifold`); connectedness is not asked |",
+   "new": "of dimension at least two (`IsSettingManifold`); connectedness is not asked. For a connected `N` this changes neither boundary: `M` can be replaced by its component that contains `ι(N)` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean",
+   "old": "/-- It does not depend on the time orientation of `N`. -/",
+   "new": "/-- The classes can be lowered. -/\ntheorem of_le {l' k' : ℕ∞} (hl : l' ≤ l) (hk : k' ≤ k) : τ.IsExtensionOfClass gM l' k' ι :=\n  { h with\n    isCkMetric_source := h.isCkMetric_source.of_le (by exact_mod_cast hl)\n    isCkMetric := h.isCkMetric.of_le (by exact_mod_cast hk) }\n\n/-- It does not depend on the time orientation of `N`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean",
+   "old": "The extensions have their model space in `Type u'` and their points in `Type v'`. -/",
+   "new": "The extensions have their model space in `Type u'` and their points in `Type v'`.\n\n`IsExtensionOfClass` contains hypotheses on `N`. If `N` is not a setting manifold, or `gN` is not of class `C^l`, there is no extension and this is true for no reason: a theorem that concludes it must also\ngive `IsSettingManifold E N` and `gN.IsCkMetric l`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Graph.lean",
+   "old": "* (2.4) is printed for causal curves; `stays_below` is for timelike ones.",
+   "new": "* (2.4) of 2312.07443 is printed for causal curves, after the proposition; `stays_below` is for timelike ones, as in Remark 2.5 of 1711.11380. The proof of (4.2), for Theorem 1.5, uses it for timelike ones only."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-boundary-graph/REPORT.json",
+   "old": "In the cube |x|² goes up to d ε₁², so up to d ε₀²/4: this is 0.25 ε₀² for d = 1, but 0.5 ε₀² for d = 2. For d ≥ 4 the points near the corners have |x| > 9/10 ε₀. ε₁ < ε₀/(2√d) repairs it; nothing else changes.",
+   "new": "In the cube |x|² goes up to d ε₁², so up to d ε₀²/4: this is 0.25 ε₀² for d = 1, but 0.5 ε₀² for d = 2. So the inclusion of cones chosen for δ does not give the claim near the corners when d ≥ 2. For d = 2, 3 a smaller δ gives it (d/4 < 0.81). For d ≥ 4 no smaller δ does: near the corners |x| > 9/10 ε₀. ε₁ ≤ ε₀/(2√d) is enough for every d. A slip in a constant: ε₁ can be taken as small as wanted there, and nothing else changes."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-boundary-graph/REPORT.json",
+   "old": "For a Cauchy surface of ETT, met by the causal curves too, the same proof would do.",
+   "new": "For causal curves the same proof needs that every inextendible causal curve of M meets Σ, and push-up in M (z ≪ x ≤ z' gives z ≪ z'), for g ∈ C². The proof of Theorem 1.5 uses (2.4) for timelike curves only; Proposition 2.6, for K = -1, has causal ones."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Examples\n",
+   "new": "import Lorentz.BoundaryGraph.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Lift.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Extension\n",
+   "new": "import Lorentz.BoundaryGraph.Extension\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Lift.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Sweep\n",
+   "new": "import Lorentz.BoundaryGraph.Sweep\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Graph.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Lift\n",
+   "new": "import Lorentz.BoundaryGraph.Lift\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Past.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Graph\n",
+   "new": "import Lorentz.BoundaryGraph.Graph\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Examples.lean",
+   "old": "import LorentzScaffold.BoundaryGraph.Past\n",
+   "new": "import Lorentz.BoundaryGraph.Past\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-boundary-graph/Probe.lean",
+   "old": "import LorentzScaffold.BoundaryGraph\n",
+   "new": "import Lorentz.BoundaryGraph\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.MinkowskiInextendible\n",
+   "new": "import Lorentz.MinkowskiInextendible\nimport Lorentz.BoundaryGraph\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.MinkowskiInextendible.*` |",
+   "new": "| `Lorentz.BoundaryGraph.*` | Sbierski 1711.11380, Proposition 2.2, and 2312.07443, Proposition 2.1, for the future and the past boundary: near a boundary point `p` of a globally hyperbolic spacetime in a C⁰-extension there is a chart onto a box with `\\|g̃_μν − m_μν\\| < δ` in which the boundary contains the graph of a Lipschitz function, achronal, one side of which is in `ι(I^±(Σ))`; the metrics are only continuous; extensions of a C^l metric, `∂^±ι(M)`, past C^k-inextendible (2312.07443, Definitions 1.2–1.4); (2.4) for timelike curves, not for causal ones. Not Theorem 1.5 |\n| `Lorentz.MinkowskiInextendible.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "  `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n",
+   "new": "  `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n- **The boundary of a spacetime in an extension** (`Lorentz/BoundaryGraph/`): `TimeOrientation.IsExtensionOfClass gM l k ι` is an extension of a C^l metric by a C^k one, connectedness not asked;\n  `IsCkExtension`, for a smooth metric, gives it. `futureBoundary gM ι`, `pastBoundary gM ι` are the ends of smooth timelike curves; no time orientation of `M̃`. `IsPastBoundaryChart` is a chart onto a box\n  `]-ε₀, ε₀[ × ]-ε₁, ε₁[^d`, not a cube; `ε₁` can be made small with `ε₀` fixed.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |\n",
+   "new": "| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |\n| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0090-a-past-set-from-its-vertical-lines.md",
+   "content": "---\nid: 0090\ntitle: \"A past set for a cone from its vertical lines, and boundary statements for the two directions of time\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To show that a set of a chart is a past set for a cone when only its vertical lines are known: sweep a triangle by segments that start on the known vertical line, and at the first bad segment join the bad point to the vertex by a straight segment (`IsSweep.sub_mem`, `Lorentz/BoundaryGraph/Sweep.lean`). Work in `ℝ × F` with two hypotheses on the spacetime: a forward segment in `ι(M)` that starts in `ι(I⁺(Σ))` stays there, and a segment in `ι(I⁺(Σ))` but for its lowest point has that point in `ι(M)`. A long segment is cut into short steps, so that the triangle stays in the box.\n- From the past set everything follows without another curve: `f(y) ≤ |y|/c`, `f` Lipschitz with the constant `1/c`, the graph outside `ι(M)`.\n- Prove a boundary statement for the future, as printed, and get the past one by `TimeOrientation.reverse` and `flipChart` (`x₀ ↦ -x₀`); `IsMetOnce` does not see the orientation (`IsMetOnce.reverse`).\n- The cube `]-ε₁, ε₁[^d` is in the ball of radius `r` when `√d ε₁ ≤ r`, not when `ε₁ ≤ r`: use `exists_spaceCube_norm_lt` to have the segments from `(s, x)` to `0` timelike.\n- An inextendibility defined by « no extension has … » is true for no reason when the hypotheses on `N` inside the notion of extension fail. State them beside the conclusion (`IsPastCkInextendible`, `sbierski_theorem_4_9`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Extension.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Extension.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Sweep.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Sweep.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Lift.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Lift.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Graph.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Graph.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Past.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Past.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryGraph/Examples.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryGraph/Examples.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, build, then probe.log (its text does not change). No binder and no curation row names the target.",
+  "kb INDEX.md: the row 0090 is anchored on the row 0088. If 0089 is graduated first with the same anchor, it still applies; then put the two rows in order.",
+  "T-loc-c0-past-boundary-chart imports LorentzScaffold.BoundaryGraph: after the move its imports become Lorentz.BoundaryGraph.",
+  "git status shows other untracked files (T-lor-minkowski-comparison, two targets of lean-causal): they are not the closer's of this target. No tracked file is changed."
+ ]
+}

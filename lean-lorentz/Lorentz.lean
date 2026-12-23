@@ -11,6 +11,7 @@ import Lorentz.Geodesic
 import Lorentz.Exp
 import Lorentz.LipschitzPushUp
 import Lorentz.GloballyHyperbolic
+import Lorentz.MinkowskiComparison
 import Lorentz.ConvexNbhd
 import Lorentz.GaussLemma
 import Lorentz.ConvexCausality
@@ -92,4 +93,5 @@ import Lorentz.InteriorCompact
 import Lorentz.InteriorChart
 import Lorentz.InteriorInextendible
 import Lorentz.MinkowskiInextendible
+import Lorentz.BoundaryGraph
 import Lorentz.AdmissibleMeasures

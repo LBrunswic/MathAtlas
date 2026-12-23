@@ -1,0 +1,159 @@
+{
+ "target": "T-lor-minkowski-comparison",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake build LorentzScaffold.MinkowskiComparison, then lake env lean -DwarningAsError=true on the file and lake env lean on Probe.lean, under the lock; #print axioms on the 8 declarations of the REPORT and on the 7 others. The pin of Causal is unchanged (9a31365b; the checkout is clean).",
+  "edited_files": "The scaffold file with the edits applied compiles with -DwarningAsError=true and, written as Lorentz.MinkowskiComparison, serves the edited Probe.lean (8 standard axiom lines) and a file that imports it with the whole library Lorentz: no clash. Done in /tmp. The docstring edits of the four strict modules were applied to copies, not rebuilt."
+ },
+ "checks": {
+  "definitions": "Metric side: x ≤_U y is (x = y and x ∈ U) or a non-empty chain of C¹ arcs of U with causal future-directed velocity; x ≪_U y is a non-empty chain of timelike ones. Static side: staticLe is x.1 ≤ y.1 and a map that is 1-Lipschitz on [x.1, y.1] with its graph in U; staticLt is x.1 < y.1 and a constant c < 1. minkowskiTime_le_iff_staticLe and minkowskiTime_lt_iff_staticLt were restated with both sides unfolded, in a probe: they are these sentences.",
+  "strict_reflexive": "≤ is reflexive on U on both sides (the constant map over a point). ≪ is strict on both: ‖Δx‖ < Δt on a convex set, so x ≪ x never holds.",
+  "n": "Causal.Minkowski n = ℝ × EuclideanSpace ℝ (Fin n): n is the dimension of space, n + 1 of spacetime. n = 0 is included and is the time line.",
+  "every_F": "No hidden hypothesis: #check shows NormedAddCommGroup F and InnerProductSpace ℝ F only. GeodesicSpace F, which staticCausality needs, is an instance for every real normed space. The theorem elaborates for F = the span of the unit vectors of ℓ² (infinite dimension, not complete). Both sides mean something there: the arcs have their derivative in F, no integral is taken, and the topology is that of ℝ × F.",
+  "proof_inputs": "eq_of_agree_on_basis asks AbsolutelyMinimalOn on every open set for both: it is the field glues of each Causality, not an assumption. The basis is the convex open sets, by balls of ℝ × F.",
+  "isomorphisms": "IsCausalIso is lean-causal's: a homeomorphism, strong morphism both ways, so both relations correspond on every open set. The map is (t, v) ↦ (t, e v); FiniteDimensional ℝ F and finrank F = n only.",
+  "ladder": "The five provided properties have the types of programme/ladder.toml (Causal.Causality.GloballyHyperbolic, StronglyCausal, CausallyArcConnected, ChronalNeighbours, Causal.Precausality.AbsolutelyMinimal). Globally hyperbolic is for F of finite dimension, which covers Causal.minkowski n; it is false otherwise (minkowskiTime_globallyHyperbolic_iff).",
+  "duplicates": "No name clash and no statement already in the strict libraries in this generality. minkowskiTime_pushUp does not follow from TimeOrientation.causality_pushUp, which asks finite dimension (checked). The convex cone forms extend minkowski_convex_lt_iff (F complete) and minkowski_convex_le_iff (F of finite dimension) of two Examples files: not disclosed, see findings.",
+  "scope": "git status shows no change outside the scaffold file and the campaign directory for this target; the other untracked paths belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean:10 and :173",
+   "what": "The definition of ≤ is given without x.1 ≤ y.1. Without it the condition on [x.1, y.1] is empty when y.1 < x.1.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean:27-28",
+   "what": "The convex cone forms for the metric are in the strict library under stronger hypotheses (Lorentz.minkowski_convex_lt_iff, Lorentz.minkowski_convex_le_iff), and those of Causal.minkowski are Causal.Flat.le_iff_of_convex and lt_iff_of_convex. Neither the docstring nor the REPORT says so.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean:46-51",
+   "what": "The SCOPE lists globally hyperbolic and future one-connected without saying that they are for F of finite dimension, in a file that is about every F; the first is false in infinite dimension.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/GloballyHyperbolic.lean:76",
+   "what": "A sixth note on the missing comparison, not in the REPORT's stale_notes.",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "kb text 0089, point 2",
+   "what": "\"On a non-convex set the relation is not the restricted cone\" is false in general: on the union of two small balls far apart in space at the same time, it is. It can be smaller.",
+   "fix": "new_files"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "`x ≤_U y` if the graph over `[x.1, y.1]` of a 1-Lipschitz map joins `x` to `y` in `U`, and\n`x ≪_U y` if",
+   "new": "`x ≤_U y` if `x.1 ≤ y.1` and the graph over `[x.1, y.1]` of a 1-Lipschitz map joins `x` to `y` in\n`U`, and `x ≪_U y` if"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "* `minkowskiTime_causality_eq_staticCausality`: for every real inner product space `F`, of any\n  dimension,",
+   "new": "* `minkowskiTime_causality_eq_staticCausality`: for every real inner product space `F`, of any\n  dimension, complete or not,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "  `staticCausality_lt_iff_of_convex`.\n",
+   "new": "  `staticCausality_lt_iff_of_convex`. For the metric they extend `minkowski_convex_lt_iff`\n  (`Lorentz.TimeSeparation.Examples`, `F` complete) and `minkowski_convex_le_iff`\n  (`Lorentz.ConvexCausality.Examples`, `F` of finite dimension), whose proofs use the exponential map;\n  for `staticCausality` they extend `Causal.Flat.le_iff_of_convex` and `Causal.Flat.lt_iff_of_convex`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "`F`; in `Lorentz.GloballyHyperbolic` they are for `F` of finite dimension.",
+   "new": "`F`; in `minkowskiTime_geometryFacts` (`Lorentz.GloballyHyperbolic`) they are for `F` of finite\n  dimension."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "* The other properties of the model are already in the package and are not restated: globally\n  hyperbolic (`minkowskiTime_globallyHyperbolic`), causally arc-connected\n  (`TimeOrientation.causality_causallyArcConnected`), absolutely minimal\n  (`TimeOrientation.causality_absolutelyMinimal`), chronal neighbours\n  (`TimeOrientation.causality_chronalNeighbours`), future one-connected\n  (`minkowskiTime_futureOneConnected`).\n",
+   "new": "* The other properties of the model are already in the package and are not restated. For every `F`:\n  causally arc-connected (`TimeOrientation.causality_causallyArcConnected`), absolutely minimal\n  (`TimeOrientation.causality_absolutelyMinimal`), chronal neighbours\n  (`TimeOrientation.causality_chronalNeighbours`). For `F` of finite dimension: globally hyperbolic\n  (`minkowskiTime_globallyHyperbolic`; false in infinite dimension,\n  `minkowskiTime_globallyHyperbolic_iff`), future one-connected (`minkowskiTime_futureOneConnected`).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "old": "/-- `x ≤_U y` for the metric iff the graph of a 1-Lipschitz map joins `x` to `y` in `U`. -/",
+   "new": "/-- `x ≤_U y` for the metric iff `x.1 ≤ y.1` and the graph of a 1-Lipschitz map joins `x` to `y` in\n`U`. -/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-lor-minkowski-comparison/Probe.lean",
+   "old": "import LorentzScaffold.MinkowskiComparison\n",
+   "new": "import Lorentz.MinkowskiComparison\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.GloballyHyperbolic\n",
+   "new": "import Lorentz.GloballyHyperbolic\nimport Lorentz.MinkowskiComparison\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.GloballyHyperbolic` | O'Neill's",
+   "new": "| `Lorentz.MinkowskiComparison` | the causality of the metric `-dt² + \\|dx\\|²` on `ℝ × F` is lean-causal's `Causal.staticCausality F`, for every real inner product space `F`; it is `Causal.minkowski n` for `F = EuclideanSpace ℝ (Fin n)`, `n` the dimension of space, and causally isomorphic to it for `F` of finite dimension `n`; on a convex open set `≤` and `≪` are the light cones |\n| `Lorentz.GloballyHyperbolic` | O'Neill's"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "3. `minkowskiTime F` should give lean-causal's `Causal.minkowski`, up to a causal isomorphism\n   (T-lor-minkowski-comparison). Its relations stay in the light cone (`minkowskiTime_norm_le_of_le`).\n",
+   "new": "3. For Minkowski space it is lean-causal's: `(minkowskiTime F).causality = Causal.staticCausality F` for every\n   real inner product space `F`, and `Causal.minkowski n` for `F = EuclideanSpace ℝ (Fin n)`, `n` the dimension of\n   space. For `F` of finite dimension `n` it is causally isomorphic to `Causal.minkowski n`\n   (`Lorentz/MinkowskiComparison.lean`).\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/Minkowski.lean",
+   "old": "* The comparison of `minkowskiTime.precausality` with lean-causal's `Causal.minkowski` is\n  T-lor-minkowski-comparison's; `Lorentz.MetricCausality` bounds its relations by the light cone.\n",
+   "new": "* The comparison with lean-causal's `Causal.minkowski` is not here: the two causalities are equal,\n  `Lorentz.MinkowskiComparison`. `Lorentz.MetricCausality` bounds the relations by the light cone.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/MetricCausality.lean",
+   "old": "  (T-lor-minkowski-comparison): the relations are shown to stay in the light cone, not to fill it.\n",
+   "new": "  (`Lorentz.MinkowskiComparison`: they are equal). Here the relations are shown to stay in the light\n  cone, not to fill it.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/GloballyHyperbolic.lean",
+   "old": "  on the whole space. They are not a comparison with lean-causal's `Causal.minkowski`.\n",
+   "new": "  on the whole space only. For every open set, and for the equality with lean-causal's\n  `Causal.minkowski`, see `Lorentz.MinkowskiComparison`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearNesting.lean",
+   "old": "the comparison of `C_m` with `Causal.minkowski`\n  (T-lor-minkowski-comparison).\n",
+   "new": "the equality of `C_m` with lean-causal's\n  `Causal.staticCausality` (`Lorentz.MinkowskiComparison`).\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |\n",
+   "new": "| [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |\n| [0089](entries/0089-two-causalities-on-one-space.md) | pattern | Two causalities on one space: compare them on a basis |\n"
+  },
+  {
+   "file": "papers/ers-predictability/certificate/binder.toml",
+   "old": "# Lorentz.minkowskiTime; that it is Causal.minkowski's is T-lor-minkowski-comparison. Then\n",
+   "new": "# Lorentz.minkowskiTime; it is Causal.minkowski's: Lorentz.minkowskiTime_causality_eq_minkowski\n# (T-lor-minkowski-comparison, done: Lorentz.MinkowskiComparison). Then\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0089-two-causalities-on-one-space.md",
+   "content": "---\nid: 0089\ntitle: \"Two causalities on one space: compare them on a basis\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To prove two causalities equal: compute both on the members of a basis, then apply `Causal.Causality.eq_of_agree_on_basis` (`Causal.Flat.IsomCausal`). Its two gluing hypotheses are the fields `glues`. No curve of one kind has to be replaced by one of the other.\n- In `ℝ × F`, take the convex open sets: segments stay inside, and both relations are the cones (`Lorentz.minkowskiTime_le_iff_of_convex`, `Lorentz.staticCausality_le_iff_of_convex`, and the `lt` forms). On an open set that is not convex the relation can be smaller than the cone restricted to it: in the plane minus the origin, `(-1, -1) ≤ (1, 1)` fails.\n- To use a theorem of lean-causal on Minkowski space: `rw [Lorentz.minkowskiTime_causality_eq_minkowski]` for `F = EuclideanSpace ℝ (Fin n)`, `n` the dimension of space; `rw [Lorentz.minkowskiTime_causality_eq_staticCausality]` for any real inner product space `F`. The theorems on `Causal.staticCausality F` ask no finite dimension, except those with `[ProperSpace F]`; a few ask `[CompleteSpace F]` or `[Nontrivial F]`.\n- For another `F` of finite dimension: `Lorentz.minkowskiTime_isCausalIso_minkowski` gives a causal isomorphism onto `Causal.minkowski n`; carry the property with the lemmas `Causal.IsCausalIso.…_iff` (`Causal.CausalIsoInvariance`, `Causal.TimelikeHomotopy`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/MinkowskiComparison.lean",
+   "to": "lean-lorentz/Lorentz/MinkowskiComparison.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, build.",
+  "No new `by` entry in a binder: the equality is not itself a ladder property, and the minkowski entries of ers-predictability already name a Causal.* and a Lorentz.* theorem for each property that has both. Only the comment at line 127 changes; the parsed content of binder.toml is the same.",
+  "The four docstring edits in Lorentz/{Minkowski,MetricCausality,GloballyHyperbolic,QuasilinearNesting}.lean rebuild most of the library. They can wait for another change of those files, except that Minkowski.lean, MetricCausality.lean and QuasilinearNesting.lean then still present a done target as open.",
+  "The kb number 0089 and the anchor on the row of 0088 are free now; T-loc-c0-boundary-graph, under way, could take the number first.",
+  "minkowskiTime_pushUp is extra: push_up is not in the target's `provides`."
+ ]
+}

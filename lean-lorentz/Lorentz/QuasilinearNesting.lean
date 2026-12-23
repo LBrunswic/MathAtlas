@@ -94,8 +94,8 @@ provides `curve_nested`, `is_causal`). Paper: Eperon–Reall–Sbierski 1802.030
 * `{t = 0}` is shown to be a Cauchy surface of the slab for the timelike curves of `g(u, du)` only, not in
   ETT's sense, so neither `Quasilinear.ers_lemma_4_72` nor `Quasilinear.ers_lemma_4_86` is applied to it.
 * Not here: `InextensibleNestedOn` (`Lorentz.QuasilinearInextensible`), the integral curves of (4.62)
-  (T-loc-quasilinear-timelike-lines), the comparison of `C_m` with `Causal.minkowski`
-  (T-lor-minkowski-comparison).
+  (T-loc-quasilinear-timelike-lines), the equality of `C_m` with lean-causal's
+  `Causal.staticCausality` (`Lorentz.MinkowskiComparison`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

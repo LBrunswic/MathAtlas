@@ -1,0 +1,81 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-minkowski-comparison",
+ "files": [
+  "scaffold/LorentzScaffold/MinkowskiComparison.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-minkowski-comparison/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 8 declarations: propext, Classical.choice, Quot.sound",
+ "provides": {
+  "globally_hyperbolic": "Lorentz.minkowskiTime_globallyHyperbolic (already strict, F of finite dimension; false otherwise, minkowskiTime_globallyHyperbolic_iff)",
+  "strongly_causal": "Lorentz.minkowskiTime_stronglyCausal (new: every F; it was a conjunct of minkowskiTime_geometryFacts, F of finite dimension)",
+  "causally_arc_connected": "Lorentz.TimeOrientation.causality_causallyArcConnected (already strict)",
+  "absolutely_minimal": "Lorentz.TimeOrientation.causality_absolutelyMinimal (already strict)",
+  "chronal_neighbours": "Lorentz.TimeOrientation.causality_chronalNeighbours (already strict)",
+  "push_up": "Lorentz.minkowskiTime_pushUp (new, not in the target's list: every F)"
+ },
+ "labels": [],
+ "statements": [
+  {
+   "what": "equality of the two causalities, on every open set, for every real inner product space F",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_causality_eq_staticCausality",
+    "Lorentz.minkowskiTime_le_iff_staticLe",
+    "Lorentz.minkowskiTime_lt_iff_staticLt"
+   ]
+  },
+  {
+   "what": "F = EuclideanSpace R (Fin n): equality with Causal.minkowski n",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_causality_eq_minkowski"
+   ]
+  },
+  {
+   "what": "F of finite dimension n: Causal.IsCausalIso onto Causal.minkowski n through a linear isometry; any linear isometry F = F' is a causal isomorphism",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_isCausalIso_minkowski",
+    "Lorentz.minkowskiTime_isCausalIso",
+    "Lorentz.spaceIsometryHomeo"
+   ]
+  },
+  {
+   "what": "on a convex open set both relations are the cones, for both causalities",
+   "status": "closed",
+   "decls": [
+    "Lorentz.minkowskiTime_le_iff_of_convex",
+    "Lorentz.minkowskiTime_lt_iff_of_convex",
+    "Lorentz.staticCausality_le_iff_of_convex",
+    "Lorentz.staticCausality_lt_iff_of_convex"
+   ]
+  }
+ ],
+ "definitions_checked": [
+  "n is the dimension of space: Causal.Minkowski n = R x EuclideanSpace R (Fin n).",
+  "<= is reflexive on U on both sides: x = y in U, or a chain of arcs; the graph over a point.",
+  "<< on a convex set is the strict cone on both sides; << of lean-causal asks x.1 < y.1 and a Lipschitz constant c < 1."
+ ],
+ "extra_decls": [
+  "Lorentz.exists_staticCurve_of_convex",
+  "Lorentz.minkowskiTime_lt_of_norm_lt"
+ ],
+ "findings": [],
+ "questions": [],
+ "kb_proposals": [
+  "0089, text in the hand-back: comparing two causalities by a basis"
+ ],
+ "stale_notes": [
+  "Lorentz/Minkowski.lean:15",
+  "Lorentz/MetricCausality.lean:54",
+  "Lorentz/QuasilinearNesting.lean:98",
+  "docs/DESIGN.md:79 (section 3, item 3)",
+  "papers/ers-predictability/certificate/binder.toml:127"
+ ],
+ "notes": "The last step was already in lean-causal at the pin: Causal.Causality.eq_of_agree_on_basis (Causal/Flat/IsomCausal.lean). The first build compiled Causal.Flat.IsomCausal in .lake/packages/Causal; the pin is unchanged. The Probe states the transfer of future one-connectedness by IsCausalIso.futureOneConnectedOn_iff with lean-causal's theorem as a hypothesis, because Causal.Model.MinkowskiFutureOneConnected is not built at the pin."
+}
