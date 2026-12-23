@@ -328,6 +328,8 @@ import Causal.Port.SFAManifolds
 import Causal.Remarks.SingularRowsLocal
 import Causal.Port.CupCapBTZCounterexample
 import Causal.Remarks.SingularLocallyClosed
+import Causal.Remarks.SingularSmooth.Coordinates
+import Causal.Remarks.SingularSmooth
 import Causal.Remarks.SingularRowsK
 import Causal.Remarks.SingularRowsGeroch
 import Causal.BubbleK

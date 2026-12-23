@@ -1,0 +1,245 @@
+{
+ "target": "T-loc-singular-smooth-structure",
+ "auditor_round": 1,
+ "verdict": "Both rows pass now; there is no question for the author. Major on one finding of REPORT.json, withdrawn; minor on the modules, whose Lean is right",
+ "labels": [
+  {
+   "label": "prop:GX_sing_dec",
+   "faithful": true,
+   "passes": "now",
+   "notes": "exists_smooth_structure. Hypothesis: MassACovered M, which is the definition of an E≥0-manifold (DEC-25). Analytic, over ℝ × ℂ of dimension 3; the only structure with these charts; sing(M) and sing_α(M), every α ≥ 0, closed with slice charts onto {z = 0}. Instances with singular points: E₀, E_π."
+  },
+  {
+   "label": "rem:singular_flat_spacetime_therefore",
+   "faithful": true,
+   "passes": "now, on the statement as ruled by DEC-18 (M strongly causal)",
+   "notes": "The structure, and each hypothesis theo:geroch prints (l.1257-1261): metrizable, locally compact, tarentin, causally arc-connected, locally causally convex (StronglyCausal, l.662-666, DEC-7), J^±(p) ≠ {p}, the pair of measures. I added the hypothesis which DEC-148 adds to theo:geroch, local causal closedness: without it « all the hypotheses » was not true of the theorem of record. OQ-130 (a), open, asks whether theo:geroch needs more, among others non-empty chronal cones, which fail at BTZ points: if it is answered so, this row is to be read again."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean with warnings as errors on the closer's two files, then in a copy on the edited and moved ones, on SFAManifolds.lean and MassiveManifold.lean; the 13 declarations of Axioms.lean. No package build."
+ },
+ "question_settled": {
+  "answer": "The source fixes the structure.",
+  "evidence": [
+   "BTZ_1.tex:267 (brunswic2021cauchy, papers/btz/legacy/orig): E_α, α > 0, is « the singular 𝕄-manifold defined by the flat Lorentzian metric ds² = −dt² + dr² + (α/2π · r)² dθ² on ℝ³ where (t, r, θ) are cylindrical coordinates of ℝ³ ».",
+   "BTZ_1.tex:268: E₀ by −2dτdr + dr² + r²dθ² « on ℝ³ where (τ, r, θ) are cylindrical coordinates of ℝ³ ».",
+   "BTZ_1.tex:391-396: Cor. 1.6, an a.e. morphism which is a local homeomorphism is a local diffeomorphism; Cor. 1.7 follows from it.",
+   "ETT.tex:1325-1331: the models are quoted from that paper, with the same coordinates."
+  ],
+  "consequence": "The models carry the smooth structure of ℝ³. With θ of period 2π there and κ in ETT, the smooth coordinates are (t, r e^{2πiθ/κ}) and (τ, r e^{iθ}): those of the module. The structure (t + |z|, z) is not that of the source; in those coordinates the metric does not have the printed form."
+ },
+ "checks": {
+  "massive": "Off the line, on a sector of half-opening at most π/2 and κ/4, the flat coordinate u and w = r e^{2πiθ/κ} have |u| = |w| and arg w = (2π/κ)(φ + arg u): each is an analytic function of the other, by a branch of log(u/u₀), which crosses the seam of the angle; valid for κ > 2π. The developments differ by isometries, which are affine.",
+  "btz": "(τ, r, θ) ↦ (2τ + rθ² − r, r, −rθ) on a branch of θ; its inverse is rational in (a, b, c) for b = r > 0, composed with exp. Analytic both ways off the axis.",
+  "on_the_line": "Two charts at a singular point are into the same model (type invariance) and differ by (t, z) ↦ (t + s, ζz), |ζ| = 1 (prop:isom of the source): affine, so smooth on the line. At κ = 2π the coordinates are a flat chart.",
+  "uniqueness": "A structure whose maximal atlas contains these charts has the same maximal atlas; true as stated.",
+  "submanifolds": "Closedness from the charts; the slice chart is the model chart. sing_α is open in sing, one angle for each point. Empty at α = 2π (DEC-74, DEC-155).",
+  "naturality": "ψ an a.e. isomorphism chart: a chart into a model composed with ψ is one, a flat chart composed with ψ is g times a flat chart. Cor. 1.6 of the source.",
+  "two_structures": "(t, z) ↦ (t + |z|, z) commutes with the screws and is analytic with analytic inverse off z = 0, so the flat charts are common. The change of coordinates restricted to real z is s ↦ t + |s|, not differentiable at 0: the C^n structures differ for every n ≥ 1. Right.",
+  "duplicates": "None in lean-causal. gx has the coordinates of the models but no smooth structure on M."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "REPORT.json, finding and question on prop:GX_sing_dec",
+   "what": "« it does not say which smooth structure is meant », « the print leaves it open ». The paper cited, whose corollary the statement is, defines the models on ℝ³ in named coordinates. The finding would have told the author that his statement is ambiguous, and the question would have asked him what he has written.",
+   "fix": "withdrawn; what remains is a wording note: ETT.tex quotes the coordinates without « on ℝ³ »"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmooth.singular_flat_spacetime_therefore",
+   "what": "omitted local causal closedness, a hypothesis of theo:geroch since DEC-148",
+   "fix": "edits: added from SingularLocallyClosed.exists_opens_closure_le"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmooth.lean, The argument",
+   "what": "« gives another structure »: an analytic change gives the same one",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SFAManifolds.lean, MassiveManifold.lean",
+   "what": "« no differentiable structure in the library »: stale on graduation",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "One conjunct of SingularSmooth.singular_flat_spacetime_therefore (local causal closedness) and its two-line proof; to be read by someone else before the mark."
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": " **No label is\nmarked.** Cited: `prop:GX_sing_dec` — `ETT.tex:1435`; `rem:singular_flat_spacetime_therefore` —\n`ETT.tex:1508`.\n",
+   "new": "\n**`prop:GX_sing_dec`** — `ETT.tex:1435`. **`rem:singular_flat_spacetime_therefore`** —\n`ETT.tex:1508`, for `M` strongly causal as ruled by DEC-18; without it the remark fails (by hand, DEC-18).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "**Which structure.** The print does not name it. Here it is the one in which the following are charts\ninto `ℝ × ℂ`: the flat charts of `Reg M` (the maximal a.e. atlas), and the charts into the models\n`E_κ`, `κ > 0`, read in `(t, r e^{2πiθ/κ})`, and into `E₀`, read in `(τ, r e^{iθ})`: the cylindrical\ncoordinates of `ETT.tex:1327–1333`, the angle normalised to a full turn.\n",
+   "new": "**Which structure.** The one of the source of the statement. `brunswic2021cauchy` defines the models by\na metric « on `ℝ³` where `(t, r, θ)` », resp. `(τ, r, θ)`, « are cylindrical coordinates of `ℝ³` »\n(`papers/btz`, `BTZ_1.tex:267–268`; the angle there makes a full turn), so a model has the smooth\nstructure of `ℝ³`, and Cor. 1.7 gives `M` the one its charts carry. In that structure the following\nare charts into `ℝ × ℂ`: the flat charts of `Reg M` (the maximal a.e. atlas), and the charts into the\nmodels, read in `(t, r e^{2πiθ/κ})` on `E_κ`, `κ > 0` (`θ ∈ ℝ/κℤ` as in `ETT.tex:1327–1329`), and in\n`(τ, r e^{iθ})` on `E₀`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "different as `C^n` structures for\n  every `n ≠ 0`. `trans_mem_maxAtlas` holds for both, so naturality does not choose either.",
+   "new": "different as `C^n` structures for\n  every `n ≠ 0`. `trans_mem_maxAtlas` holds for both, so naturality does not choose either. The choice\n  is in the definition of the models, above: the second is not the structure of the source."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "commutes with them and is analytic off the axis (`AxisChange`) gives another structure.",
+   "new": "commutes with them and is analytic off the axis (`AxisChange`) gives a structure too, for the shear\n`(t + |z|, z)` a different one."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "* `singular_flat_spacetime_therefore`: the remark, under DEC-18.",
+   "new": "* `singular_flat_spacetime_therefore`: the remark, under DEC-18: the structure, every hypothesis which\n  `theo:geroch` prints (`ETT.tex:1257–1261`), and the one DEC-148 adds, local causal closedness."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "analytic, over `ℝ × ℂ`; ⚠ read: the structure above, which the print does not name |",
+   "new": "analytic, over `ℝ × ℂ`, in the structure above, that of `brunswic2021cauchy` |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "| the remark: strong causality | ⚠ strengthened, as ruled (DEC-18) |",
+   "new": "| the remark: strong causality | ⚠ strengthened, as ruled (DEC-18) |\n| the remark: « locally causally convex » (`theo:geroch`, l.1258) | ✓ `StronglyCausal`: a basis of causally convex neighbourhoods (l.662–666, DEC-7; l.1216) |\n| the remark: « all the hypotheses of Geroch's Theorem » | ✓ those printed and DEC-148's; OQ-130 asks whether `theo:geroch` needs more |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "/-- `prop:GX_sing_dec` (`ETT.tex:1435`), the structure named: an",
+   "new": "/-- **`prop:GX_sing_dec`** (`ETT.tex:1435`): an"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "is a real-analytic 3-manifold\n(`exists_smooth_structure`) and satisfies the hypotheses of `theo:geroch`. -/",
+   "new": "is a real-analytic 3-manifold\n(`exists_smooth_structure`) and satisfies the hypotheses of `theo:geroch`, with the local causal\nclosedness of DEC-148. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "/-- `rem:singular_flat_spacetime_therefore` (`ETT.tex:1508`), with",
+   "new": "/-- **`rem:singular_flat_spacetime_therefore`** (`ETT.tex:1508`), with"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "        IsAEChart (Flat.isom 2) (Minkowski 2) f → modelChart AxisChange.refl f ∈ maxAtlas cs ω) ∧\n    MetrizableSpace M ∧",
+   "new": "        IsAEChart (Flat.isom 2) (Minkowski 2) f → modelChart AxisChange.refl f ∈ maxAtlas cs ω) ∧\n    (∀ p : M, ∃ U : Opens M, p ∈ U ∧\n      closure {z : M × M | C.le U z.1 z.2} ∩ ((U : Set M) ×ˢ (U : Set M)) ⊆\n        {z : M × M | C.le U z.1 z.2}) ∧\n    MetrizableSpace M ∧"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "  exact ⟨⟨cs, h1, h2, h3⟩, SFAManifolds.geroch_hypotheses hmin hC hSC⟩",
+   "new": "  refine ⟨⟨cs, h1, h2, h3⟩, fun p => ?_, SFAManifolds.geroch_hypotheses hmin hC hSC⟩\n  obtain ⟨U, hp, -, hU⟩ := SingularLocallyClosed.exists_opens_closure_le hC p univ_mem\n  exact ⟨U, hp, hU⟩"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "import Causal.Port.SFAManifolds\n",
+   "new": "import Causal.Remarks.SingularLocallyClosed\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth/Coordinates.lean",
+   "old": "`E₀` (`ETT.tex:1327–1333`), against",
+   "new": "`E₀` (`BTZ_1.tex:267–268`, `ETT.tex:1327–1333`), against"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0384-smooth-structure-of-a-singular-manifold.md",
+   "content": "---\nid: 0384\ntitle: \"The smooth structure of an E≥0-manifold comes from the coordinates of its models, not from its flat charts\"\nkind: fact\ncreated: 2026-12-23\n---\n`Causal.SingularSmooth.exists_smooth_structure` (`Causal.Remarks.SingularSmooth`): the charts into `E_κ` read in\n`(t, r e^(2πiθ/κ))`, into `E₀` read in `(τ, r e^(iθ))`, and the flat charts of `Reg M`, generate one real-analytic\nstructure. These are the coordinates of `ℝ³` in which brunswic2021cauchy defines the models (`BTZ_1.tex:267–268`).\n\nThe flat charts of `Reg M` do not determine it: `(t + |z|, z)` gives another structure with the same flat charts, the same\nclosed singular lines and smooth a.e. isomorphisms (`exists_two_smooth_structures`). Name the model coordinates in every\nsmooth statement; look in the paper cited for how it defines the model before calling a structure unspecified.\n\nTechnique: to put charts in `contDiffGroupoid` without computing inverses, show that near each point the two coordinate\nmaps are analytic functions of each other (`CompatAt`, `symm_trans_mem_contDiffGroupoid`); the relation is symmetric and\ntransitive, and a branch of `log(u/u₀)` crosses the seam of the angle.\n\n`smoothStructure` is a definition, not an instance: state with the `ChartedSpace` as an explicit argument.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmooth.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmooth/Coordinates.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmooth/Coordinates.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "import CausalScaffold.SingularSmooth.Coordinates\n",
+   "new": "import Causal.Remarks.SingularSmooth.Coordinates\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth/Coordinates.lean",
+   "old": "`CausalScaffold.SingularSmooth`",
+   "new": "`Causal.Remarks.SingularSmooth`"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmooth.lean",
+   "old": "(`SingularSmooth.Coordinates`)",
+   "new": "(`Causal.Remarks.SingularSmooth.Coordinates`)"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularLocallyClosed\n",
+   "new": "import Causal.Remarks.SingularLocallyClosed\nimport Causal.Remarks.SingularSmooth.Coordinates\nimport Causal.Remarks.SingularSmooth\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularLocallyClosed` | — | ETT programme, layer 3 (T-loc-singular-locally-closed): every `E_{≥0}`-manifold is locally causally closed: at every point, inside every neighbourhood, an open `U ∋ p` with `≤_U` closed in `U × U` (`exists_opens_closure_le`), for every causality with an isomorphic chart at each point; the property passes through a chart isomorphism both ways (`closure_le_inter_subset_iff`); `E₀` minus a point of its axis, where the global `≤` is not closed; cites, unmarked: `theo:geroch_sing`, `lem:densite_modele`; 2026-12-23 |\n",
+   "new": "| `Causal.Remarks.SingularLocallyClosed` | — | ETT programme, layer 3 (T-loc-singular-locally-closed): every `E_{≥0}`-manifold is locally causally closed: at every point, inside every neighbourhood, an open `U ∋ p` with `≤_U` closed in `U × U` (`exists_opens_closure_le`), for every causality with an isomorphic chart at each point; the property passes through a chart isomorphism both ways (`closure_le_inter_subset_iff`); `E₀` minus a point of its axis, where the global `≤` is not closed; cites, unmarked: `theo:geroch_sing`, `lem:densite_modele`; 2026-12-23 |\n| `Causal.Remarks.SingularSmooth`, `.SingularSmooth.Coordinates` | `prop:GX_sing_dec`, `rem:singular_flat_spacetime_therefore` | ETT programme, layer 3 (T-loc-singular-smooth-structure): every `E_{≥0}`-manifold is a real-analytic 3-manifold in the coordinates of its models, those of `ℝ³` in brunswic2021cauchy, and `sing(M)`, `sing_α(M)` are closed 1-submanifolds (`exists_smooth_structure`; the only structure with these charts); the flat charts of `Reg M` alone do not determine it (`exists_two_smooth_structures`); the remark for strongly causal `M` (DEC-18); 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Port/SFAManifolds.lean",
+   "old": "| « a differential manifold » (l.1509) | not formalized (no differentiable structure in the library) |",
+   "new": "| « a differential manifold » (l.1509) | not here: `Causal.Remarks.SingularSmooth` |"
+  },
+  {
+   "file": "lean-causal/Causal/Port/SFAManifolds.lean",
+   "old": "  `rem:singular_flat_spacetime_therefore`'s « differential manifold » is not formalized and its\n  strong causality is assumed (DEC-18).",
+   "new": "  `rem:singular_flat_spacetime_therefore` is marked in `Causal.Remarks.SingularSmooth`, which has its\n  « differential manifold »; its strong causality is assumed (DEC-18)."
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/MassiveManifold.lean",
+   "old": "  `brunswic2021cauchy`) is not stated: the library has no smooth structure on a singular\n  `(G,X)`-manifold, and no submanifolds. Its topological\n",
+   "new": "  `brunswic2021cauchy`) is not here: it is `Causal.Remarks.SingularSmooth`. Its topological\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0382](entries/0382-a-clopen-basis-makes-every-open-subset-inherit.md) | fact | Absolute minimality passes to every open subset under a clopen basis, only to the clopen ones on a Hausdorff, locally path-connected space |\n",
+   "new": "| [0382](entries/0382-a-clopen-basis-makes-every-open-subset-inherit.md) | fact | Absolute minimality passes to every open subset under a clopen basis, only to the clopen ones on a Hausdorff, locally path-connected space |\n| [0384](entries/0384-smooth-structure-of-a-singular-manifold.md) | fact | The smooth structure of an E≥0-manifold comes from the coordinates of its models, not from its flat charts |\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"prop:GX_sing_dec\"\nbucket = \"D\"\nblocked_on = \"no smooth structure on a singular (G,X)-manifold, and no submanifolds, in the library\"\nnotes = \"T-ett-unanchored (atlas-team, 2026-11-20), audit AUDIT-1 minor (fixed in round 1). Not attempted. Not attempted: cited (Cor. 1.7 of brunswic2021cauchy), a smooth statement; the library has no smooth structure on a singular (G,X)-manifold, and no submanifolds. Its topological consequences stand in as the fields t2, secondCountable, metrizable, locallyCompact, noIsolated, isClosed_sing, interior_sing of SingularFlatAxioms (Causal.SingularFlat).\"\n\n",
+   "new": "[[row]]\nlabel = \"prop:GX_sing_dec\"\nextra_lean_files = [\"Causal/Remarks/SingularSmooth.lean\", \"Causal/Remarks/SingularSmooth/Coordinates.lean\"]\ndecls = [\"Causal.SingularSmooth.exists_smooth_structure\", \"Causal.SingularSmooth.isManifold_smoothStructure\", \"Causal.SingularSmooth.isClosedLineSubmanifold_sing\", \"Causal.SingularSmooth.isClosedLineSubmanifold_sing_angle\", \"Causal.SingularSmooth.maxAtlas_eq_of_smoothAtlas_subset\", \"Causal.SingularSmooth.trans_mem_maxAtlas\", \"Causal.SingularSmooth.finrank_model\", \"Causal.SingularSmooth.exists_two_smooth_structures\", \"Causal.SingularSmooth.nonvacuous_e0\", \"Causal.SingularSmooth.nonvacuous_epi\"]\nbucket = \"A\"\nnotes = \"T-loc-singular-smooth-structure (2026-12-23), audit AUDIT-1: every E≥0-manifold (DEC-25) is a real-analytic 3-manifold, sing(M) and every sing_α(M), α ≥ 0, are closed 1-submanifolds (exists_smooth_structure). The structure is that of the source: brunswic2021cauchy defines E_α, α ≥ 0, by a metric on ℝ³ in cylindrical coordinates (BTZ_1.tex:267-268), and Cor. 1.7 gives M the structure its charts carry; it is the only one with these charts. The flat charts of Reg(M) alone do not determine it (exists_two_smooth_structures). sing_α(M) is empty at α = 2π (DEC-74, DEC-155). Hausdorff and second countable are not used. Marked in Causal/Remarks/SingularSmooth.lean.\"\npaper_findings = [\"ETT.tex:1435-1438, a wording note: the smooth structure is that of ℝ³ in the cylindrical coordinates of the models, as brunswic2021cauchy defines them (BTZ_1.tex:267-268); ETT.tex:1327-1331 quotes the metrics and the coordinates but not « on ℝ³ ». The words would help, since the flat charts of the regular part do not determine the structure at a singular point: (t, z) and (t + |z|, z) give two (Causal.SingularSmooth.exists_two_smooth_structures).\"]\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:singular_flat_spacetime_therefore\"\nextra_lean_files = [\"Causal/SingularGeroch.lean\", \"Causal/Static.lean\", \"Causal/Port/MeasuresE0.lean\", \"Causal/Remarks/MeasuresManifolds.lean\", \"Causal/MeasureTransfer.lean\", \"Causal/Port/SFAManifolds.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.Causality.SingularFlatAxioms.geroch_hypotheses\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses_of_singularFlat\", \"Causal.Causality.SingularFlatAxioms.Jplus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.Jminus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.not_open_subset_singleton\", \"Causal.timelikeLine_geroch_hypotheses\", \"Causal.E0.geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_geroch_hypotheses\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_modelMeasures\", \"Causal.MeasuresManifolds.e0Manifold_modelMeasures\", \"Causal.MeasuresManifolds.e0_nonvacuous\", \"Causal.MeasuresManifolds.e0Manifold_nonvacuous\", \"Causal.SFAManifolds.geroch_hypotheses\", \"Causal.SFAManifolds.geroch_hypotheses_of_isAtlasCausalityDEC25\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses_natural\", \"Causal.SFAManifolds.nonvacuous_e0_geroch\", \"Causal.SFAManifolds.nonvacuous_epi_geroch\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\"]\nbucket = \"D\"\nsize = \"S\"\nblocked_on = \"OQ-18 (« natural »: SFAManifolds.geroch_hypotheses holds for every absolutely minimal causality with an isomorphic chart at each point), OQ-82 (the group), OQ-34, OQ-35 (the reading of E₀); « a differential manifold » is not formalized (no differentiable structure in the library)\"\n",
+   "new": "[[row]]\nlabel = \"rem:singular_flat_spacetime_therefore\"\nextra_lean_files = [\"Causal/SingularGeroch.lean\", \"Causal/Static.lean\", \"Causal/Port/MeasuresE0.lean\", \"Causal/Remarks/MeasuresManifolds.lean\", \"Causal/MeasureTransfer.lean\", \"Causal/Port/SFAManifolds.lean\", \"Causal/Remarks/SingularSmooth.lean\"]\ndecls = [\"Causal.SingularSmooth.singular_flat_spacetime_therefore\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses\", \"Causal.Causality.SingularFlatAxioms.geroch_hypotheses_of_singularFlat\", \"Causal.Causality.SingularFlatAxioms.Jplus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.Jminus_ne_singleton\", \"Causal.Causality.SingularFlatAxioms.not_open_subset_singleton\", \"Causal.timelikeLine_geroch_hypotheses\", \"Causal.E0.geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_geroch_hypotheses\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses\", \"Causal.MeasuresManifolds.massA_modelMeasures\", \"Causal.MeasuresManifolds.e0Manifold_modelMeasures\", \"Causal.MeasuresManifolds.e0_nonvacuous\", \"Causal.MeasuresManifolds.e0Manifold_nonvacuous\", \"Causal.SFAManifolds.geroch_hypotheses\", \"Causal.SFAManifolds.geroch_hypotheses_of_isAtlasCausalityDEC25\", \"Causal.MeasuresManifolds.e0Manifold_geroch_hypotheses_natural\", \"Causal.SFAManifolds.nonvacuous_e0_geroch\", \"Causal.SFAManifolds.nonvacuous_epi_geroch\", \"Causal.SFAManifolds.nonvacuous_e0Manifold\"]\nbucket = \"A\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "notes = \"With strong causality assumed (DEC-18), a singular flat spacetime satisfies the hypotheses of theo:geroch. (WP-11, audited) T-ett-measures-e0 (atlas-team, 2026-11-21), audit AUDIT-1 minor (a docstring nit, stale texts, the finding's rewording; fixed at graduation), Causal/Port/MeasuresE0.lean: E0.geroch_hypotheses: the strict SingularFlatAxioms.geroch_hypotheses at E₀, with E0.stronglyCausal (DEC-18) and E0.modelMeasures, nothing extra; the model facts and ModelMeasures are discharged at E₀. Non-vacuity beyond the row: E0.geroch_sing_i_imp_ii and E0.geroch_sing_i_imp_iii (a Cauchy time function and a Cauchy surface at E₀; witnesses for theo:geroch_sing, not anchors here). Hypotheses: a singular flat spacetime → strengthened (M = E₀); strongly causal → carried (DEC-18); « a differential manifold » → not formalized (no differentiable structure in the library). T-ett-measures-manifolds (atlas-team, 2026-11-21), audit AUDIT-1 minor (fixed at graduation), Causal/Remarks/MeasuresManifolds.lean. The added hypothesis ModelMeasures of the strict SingularFlatAxioms.geroch_hypotheses is discharged at every strongly causal E≥0-manifold with an isomorphic chart at each point. massA_geroch_hypotheses assumes SingularFlatAxioms, IsoChartsCoverDEC25 over MassAModel and StronglyCausal (DEC-18). At every Hausdorff, second countable, strongly causal E₀-manifold, e0Manifold_geroch_hypotheses gives the same from the three BTZ fields. Hypotheses: a singular flat spacetime → strengthened (SingularFlatAxioms with an isomorphic chart at each point; DEC-25, OQ-18); strongly causal → carried (DEC-18, read as DEC-7's StronglyCausal); Hausdorff, second countable → carried; « a differential manifold » → not formalized. Witnesses with a singular point: e0_nonvacuous, e0Manifold_nonvacuous. T-ett-singular-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (fixed at graduation), Causal/Port/SFAManifolds.lean: MeasuresManifolds' conditionals made unconditional. Under DEC-18 the remark holds at every strongly causal, Hausdorff, second countable E≥0-manifold, connected or not, for every absolutely minimal causality with an isomorphic chart at each point (geroch_hypotheses: MeasuresManifolds.massA_geroch_hypotheses fed with SFAManifolds.singularFlatAxioms). The natural one is included (geroch_hypotheses_of_isAtlasCausalityDEC25, OQ-18). At E₀-manifolds with their natural causality: MeasuresManifolds.e0Manifold_geroch_hypotheses_natural. Neither SingularFlatAxioms nor ModelMeasures is left as a hypothesis. Witnesses with a singular point: E₀ (nonvacuous_e0_geroch, nonvacuous_e0Manifold) and E_π (nonvacuous_epi_geroch). Hypotheses: a singular flat spacetime → weakened (every such E≥0-manifold, connected or not; DEC-25, OQ-18); strongly causal → strengthened, as ruled (DEC-18, DEC-7's StronglyCausal); « a differential manifold » → not formalized; E₀ and Isom(E^{1,2}) → read (OQ-34, OQ-35; OQ-82). The finding behind DEC-18 stands.\"",
+   "new": "notes = \"With strong causality assumed (DEC-18), a singular flat spacetime satisfies the hypotheses of theo:geroch. (WP-11, audited) T-ett-measures-e0 (atlas-team, 2026-11-21), audit AUDIT-1 minor (a docstring nit, stale texts, the finding's rewording; fixed at graduation), Causal/Port/MeasuresE0.lean: E0.geroch_hypotheses: the strict SingularFlatAxioms.geroch_hypotheses at E₀, with E0.stronglyCausal (DEC-18) and E0.modelMeasures, nothing extra; the model facts and ModelMeasures are discharged at E₀. Non-vacuity beyond the row: E0.geroch_sing_i_imp_ii and E0.geroch_sing_i_imp_iii (a Cauchy time function and a Cauchy surface at E₀; witnesses for theo:geroch_sing, not anchors here). Hypotheses: a singular flat spacetime → strengthened (M = E₀); strongly causal → carried (DEC-18); « a differential manifold » → not formalized (no differentiable structure in the library). T-ett-measures-manifolds (atlas-team, 2026-11-21), audit AUDIT-1 minor (fixed at graduation), Causal/Remarks/MeasuresManifolds.lean. The added hypothesis ModelMeasures of the strict SingularFlatAxioms.geroch_hypotheses is discharged at every strongly causal E≥0-manifold with an isomorphic chart at each point. massA_geroch_hypotheses assumes SingularFlatAxioms, IsoChartsCoverDEC25 over MassAModel and StronglyCausal (DEC-18). At every Hausdorff, second countable, strongly causal E₀-manifold, e0Manifold_geroch_hypotheses gives the same from the three BTZ fields. Hypotheses: a singular flat spacetime → strengthened (SingularFlatAxioms with an isomorphic chart at each point; DEC-25, OQ-18); strongly causal → carried (DEC-18, read as DEC-7's StronglyCausal); Hausdorff, second countable → carried; « a differential manifold » → not formalized. Witnesses with a singular point: e0_nonvacuous, e0Manifold_nonvacuous. T-ett-singular-sfa (atlas-team, 2026-11-21), audit AUDIT-1 minor (fixed at graduation), Causal/Port/SFAManifolds.lean: MeasuresManifolds' conditionals made unconditional. Under DEC-18 the remark holds at every strongly causal, Hausdorff, second countable E≥0-manifold, connected or not, for every absolutely minimal causality with an isomorphic chart at each point (geroch_hypotheses: MeasuresManifolds.massA_geroch_hypotheses fed with SFAManifolds.singularFlatAxioms). The natural one is included (geroch_hypotheses_of_isAtlasCausalityDEC25, OQ-18). At E₀-manifolds with their natural causality: MeasuresManifolds.e0Manifold_geroch_hypotheses_natural. Neither SingularFlatAxioms nor ModelMeasures is left as a hypothesis. Witnesses with a singular point: E₀ (nonvacuous_e0_geroch, nonvacuous_e0Manifold) and E_π (nonvacuous_epi_geroch). Hypotheses: a singular flat spacetime → weakened (every such E≥0-manifold, connected or not; DEC-25, OQ-18); strongly causal → strengthened, as ruled (DEC-18, DEC-7's StronglyCausal); « a differential manifold » → not formalized; E₀ and Isom(E^{1,2}) → read (OQ-34, OQ-35; OQ-82). The finding behind DEC-18 stands. T-loc-singular-smooth-structure (2026-12-23), audit AUDIT-1: « a differential manifold » is proved, in the structure of prop:GX_sing_dec, and joined to the hypotheses which theo:geroch prints and to the local causal closedness of DEC-148 (SingularSmooth.singular_flat_spacetime_therefore). The readings are ruled: DEC-25, DEC-150, DEC-151, DEC-152, DEC-167. The mark is on the remark as ruled by DEC-18, for M strongly causal; the finding and the restatement stand. If OQ-130 (a) adds hypotheses to theo:geroch the row is to be read again: chronal cones are empty at BTZ points. Marked in Causal/Remarks/SingularSmooth.lean.\""
+  }
+ ],
+ "restatements": [
+  {
+   "label": "rem:singular_flat_spacetime_therefore",
+   "action": "stays, to be redrafted and checked again",
+   "status": "checked",
+   "why": "false as printed (DEC-18). Its text drops « a differential manifold » because the library had no such structure: it can come back, with the anchor SingularSmooth.singular_flat_spacetime_therefore; local causal closedness is to be added to the list."
+  },
+  {
+   "label": "prop:GX_sing_dec",
+   "action": "no entry",
+   "why": "holds as printed; the paper finding is a wording note"
+  }
+ ],
+ "oq": null,
+ "when_ruled": [],
+ "when_ruled_note": "Empty: no ruling is needed. The marks are in edits and take effect with the move.",
+ "order": "edits; moves; new_files; graduation; ett_curation with ledger_curate. Paths are those before the moves. kb 0384 goes after the 0382 line of the index.",
+ "simulation": "On a copy: ledger_curate applies, ledger check passes, restate check passes; the two rows go to closed, none to partial elsewhere: 92 closed, 40 partial, 5 none.",
+ "not_run": "lake build, the axiom sweep, the kb check."
+}

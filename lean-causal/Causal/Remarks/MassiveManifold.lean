@@ -85,8 +85,7 @@ unmarked: `cor:massA_causalite` — `ETT.tex:1396`, `cor:massA_cac` — `ETT.tex
   absolutely minimal such causality (`prop:GX_sing_espace_temps_topo`'s uniqueness, in its
   absolutely minimal form, OQ-18).
 * `prop:GX_sing_dec` (a smooth 3-manifold, `sing_α` closed 1-submanifolds; cited, Cor. 1.7 of
-  `brunswic2021cauchy`) is not stated: the library has no smooth structure on a singular
-  `(G,X)`-manifold, and no submanifolds. Its topological
+  `brunswic2021cauchy`) is not here: it is `Causal.Remarks.SingularSmooth`. Its topological
   consequences are the fields `t2`, `secondCountable`, `metrizable`, `locallyCompact`,
   `noIsolated`, `isClosed_sing`, `interior_sing` of `SingularFlatAxioms`.
 * `lem:vecteur` (a `C¹` non-singular future causal vector field, parallel to the singular

@@ -1,0 +1,15 @@
+import CausalScaffold.SingularSmooth
+open Causal.SingularSmooth
+#print axioms compatAt_aeAtlas_massiveCoord
+#print axioms compatAt_aeAtlas_e0
+#print axioms isManifold_smoothStructure
+#print axioms modelChart_refl_mem_maxAtlas
+#print axioms maxAtlas_eq_of_smoothAtlas_subset
+#print axioms trans_mem_maxAtlas
+#print axioms isClosedLineSubmanifold_sing
+#print axioms isClosedLineSubmanifold_sing_angle
+#print axioms exists_smooth_structure
+#print axioms exists_two_smooth_structures
+#print axioms singular_flat_spacetime_therefore
+#print axioms nonvacuous_e0
+#print axioms nonvacuous_epi
