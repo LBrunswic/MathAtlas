@@ -435,3 +435,19 @@ One entry per `/egf-programme` iteration, newest last (format in `.claude/skills
 - asks: OQ-178 (its figure is now 1807/94400; the auditor confirmed a sentence for v2), OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
 - not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process); T-egf-v3-package (waits on OQ-178 and OQ-182, to be built once)
 - next: T-egf-alpha-not-universal, T-egf-sg-torus-dim, T-egf-reaudit-marked
+
+## 2026-12-23 04:20 · wave of 3 · T-egf-alpha-not-universal, T-egf-sg-torus-dim, T-egf-reaudit-marked; T-egf-alpha-head-pilot running
+- rulings since the last entry: none about EGF
+- T-egf-alpha-not-universal (close): graduated as EGF.Alpha.NotUniversal, AUDIT-3 clean. Five lambda-preserving homeomorphisms of a compact totally disconnected space, group ergodic, continuous weights bounded below: ergodic for lambda and not universal. With the half-circle policy (universal without a finite invariant measure) it shows Theorem B.1's finite invariant measure is neither necessary nor removable. Open on a connected manifold with three or more moves
+- T-egf-sg-torus-dim (close): graduated as EGF.SpectralGap.TorusDim, AUDIT-3 clean. Gaps on T^d at every translation, uniform weights, no cited Prop: (1 - c)/ceil(d/2) for planar families on covering pairs (2d moves, d even), (3 - 2 sqrt 2)/(2d) for the 2d(d - 1) elementary moves, better than the conditional bound for every d >= 3; order 1/d at zero translations
+- T-egf-reaudit-marked (master): backward-policy, headline, sampling, sampling-corollaries, universality, families-of-record, def-egf, loss: no wrong theorem, every mark faithful, about a hundred docstring, note and register edits, every last audit clean. T-egf-reaudit-anchors is next (31 packages left in three passes)
+- T-egf-alpha-head-pilot (repro, CPU): implemented, pre-registered and pushed (LBrunswic/egf-reproduction a1c112b), the queue started 04:12 UTC under an 8 h cap; watch runs/T-egf-alpha-head-pilot/logs/queue.log, collect with scripts/collect_alpha_head_pilot.py then scripts/report_alpha_head_pilot.py. Tracked files of that repository stay untouched while it runs
+- for the planner: an optional wording of v2 l.292 (« if the family contains an ergodic policy, then the family is universal » holds through l.240's convention only), text in AUDIT-1 of T-egf-alpha-not-universal; not an error, so not covered by DEC-141
+- corrections: 1 found, 2 proved, 1 adopted, 78 applied, 0 reviewed; 3 superseded
+- ledger: 14/16 rows closed (bucket A), unchanged
+- v2: dd23fb9; repro: a1c112b
+- gates: lean-egf ✓ (8012 declarations, 62 modules, 0 sorry), corrections ✓, roadmaps ✓, unit tests ✓, v2 not touched; hub: make check green
+- commits: ee367fd1 37fc5839 a8dae808 2209887e (hub) · a1c112b (repro)
+- asks: OQ-178, OQ-182, the v3 review, whether to tell pardo2018cone's author about Theorem B.3
+- not dispatched: T-egf-ablation-loss-buffer (GPU held by a vLLM process; and the pilot holds the experimenter's slot); T-egf-v3-package (waits on OQ-178 and OQ-182)
+- next: T-egf-quant-exact-generic, T-egf-alpha-density-tails, T-egf-reaudit-anchors; then T-egf-quant-sharp-constants
