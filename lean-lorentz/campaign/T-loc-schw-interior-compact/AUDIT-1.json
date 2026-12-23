@@ -1,0 +1,248 @@
+{
+ "target": "T-loc-schw-interior-compact",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Steps 1.1 to 1.3 are proved from the hypotheses of Theorem 4.11 alone. InteriorExit has exactly those hypotheses, and an ExitChart is built from it with nothing more, so a contradiction reached later will prove the theorem. Minor: the umbrella does not say that the set-up is to be refuted, two files lack a checklist, some line numbers are off. No row, no mark: confirmed.",
+ "labels": [],
+ "rows_and_marks": "No ``**`label`**`` in the four files; Theorem 4.11 is not claimed.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the four files, exit 0; Probe.lean gives the committed log, 30 lines, all [propext, Classical.choice, Quot.sound]. `import Lorentz` with the module: no name clash. The three patched modules compile, with the scaffold import names."
+ },
+ "checks": {
+  "InteriorExit": {
+   "isCkExtension": "« a C⁰-extension ι : M_int ↪ M̃ », Definition 2.15, k = 0; no time orientation of M̃.",
+   "timelike": "« a timelike curve γ : [−1, 0) → M_int », piecewise smooth, no direction.",
+   "timelike' and eqOn": "« ι ∘ γ can be extended as a timelike curve to [−1, 0] ».",
+   "tendsto_radius": "« (r ∘ γ)(s) → 0 ».",
+   "exact": "Compiled: the printed theorem for (M̃, g̃) ⇔ no InteriorExit gM ι γ γ' (not_exists_iff_not_interiorExit, below). So no field is stronger than the theorem.",
+   "no_hidden_contradiction": "By hand: the first four fields hold together for ι = maxInt : M_int → M_max and the past directed curve u = v = −s/2·√κ, κ the bound of uv, which leaves region II at u = v = 0. Only r → 0 fails there (r → r₊). So a refutation has to use tendsto_radius."
+  },
+  "ExitChart": "exists_exitChart has InteriorExit as its only hypothesis, then r₀ in ]r(γ(−1)), r₊[, which is not empty, and a neighbourhood. near and axis are Lemma 2.4 (sbierski_lemma_2_4), orientation is exists_isChartOrientation, avoid is the choice of the neighbourhood: ι(S_aux) is compact, so closed, and γ̃(0) ∉ ι(M_int). k is chosen first.",
+  "agreeSet": "g̃(σ, dι τ) < 0 at ι(q). Never 0, since both vectors are timelike, so an open and closed condition on ι⁻¹(U).",
+  "S_aux": "r*_int decreases from 0, |Δt| ≤ |Δr*_int| along ≤. γ(−1) to γ(s), back to p, up to q, back to z: four steps inside {r ≤ r₀}, each at most |r*_int(r₀)|. Hence the 4.",
+  "IsPastCaught": "A definition, not an assumption: proved for the points of the print (isPastCaught_of_lt) and for γ. It passes to the past in {r < r₀}.",
+  "PastPreserving": "By hand: lift the curve from its last exit time a; its lift is future directed, by x₀ in the chart; r reaches r₀ on S_aux only, which the chart avoids, so r < r₀ on it, and it converges at a, a contradiction. The printed form has the component of γ̃(]−ε, 0[) and I⁺(I⁻(γ) ∩ {r < r₀}). As printed.",
+  "confinement": "A curve γ(ka) → x → γ(kb), Prop 6.5, timelikeHomotopy_mapsTo_chart. Right. The double cone has its vertices at (a, 0) and 0, a little larger than the diamond.",
+  "FuturePastPreserving": "Both inclusions of :1614 and of :1630, as subsets of M̃; the times of the chart are s, those of γ are ks, which is the reparametrisation of :1578.",
+  "SeparatedByK": "Definition 2.14 for every timelike curve over [0, 1]. The time found is in J⁺(γ(b)) and not in I⁺(γ(b)); by push-up it is in I⁺(γ(a)). It replaces Δ₊ < Δ₋ and uses the same two facts. J⁺ closed: global hyperbolicity.",
+  "tube_and_radius": "The isometry carries x′ to p and x near x: y ≪ G x ≤ G x′ = p. The two reaches δ/2 add up to δ, strictly. The time in the curve with the radius of p exists by continuity, and is after b/2.",
+  "closure_of_K": "|t − t(γ(a))| ≤ |r*_int(r(γ(a)))|, r₁ ≤ r ≤ r(γ(a)) < r₊: a compact box of M_int. r → 0 is indeed not used: if r stays away from 0 the bound below is trivial.",
+  "constants": "On the 5/8 double cone |y′|² ≤ (39/25) min(y₀², (y₀ + s)²) ≤ (39/100)s², so |y′| ≤ 0.625 s < 0.125 ε. The 6/7 cone from (±3ε/4, 0) has slope √13/6 = 0.601 and height at least 3ε/4 − ε/5 = 0.55 ε there: radius 0.33 ε. Strict. 5/6 is used only in pastPreserving_cone and at the end point 0.",
+  "vertical_mem_range": "y = φ̃(ι(q)) − u e₀ in the box: difference u e₀, in the open 5/6 cone. Right. It asks for the point y only in the box, and the box is convex in x₀, so the whole line below is covered.",
+  "usable": "Tested: Property 2 gives agreeSet and IsPastCaught on I⁺(γ(ka)), hence the fifth property, and no point to which (PastPreserving) applies is ≫ γ̃(0), the core of Property 4. Three short theorems, below.",
+  "duplicates": "mem_closedConeDiamond_of_curve, timelikeHomotopy_mapsTo_chart and isCompact_closedConeDiamond are used, not redone. int_exists_tendsto_past is the past version of int_exists_tendsto. Lorentz.opensMap (restriction of a map to open sets) is not the subject of Kruskal's contMDiff_opensMap (a map given by a formula on a vector space), in spite of the name; no clash.",
+  "scope": "This target's files only; the other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "what": "Announces Steps 1.1 to 1.3 without saying that the set-up is to be refuted. Chart.lean says it, but in its text and not in SCOPE.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Orientation.lean, Separation.lean",
+   "what": "No hypothesis checklist; no SCOPE in Orientation.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean, Separation.lean",
+   "what": "Eight line numbers are off by up to six lines: the choice of y₀⁻ is at :1607, (FuturePastPreserving) at :1612–1626, (DefK) at :1640–1644.",
+   "fix": "edits."
+  }
+ ],
+ "paper_findings": "None, as the REPORT says. The Schwarzschild steps left to the reader are right.",
+ "lean_for_the_plan": {
+  "status": "Written by the auditor, compiled with -DwarningAsError=true, standard axioms. For T-loc-schw-interior-chart and T-loc-schw-interior-spacelike-diameter, not part of this graduation. Somebody else must read the statements; the module docstring is to be added.",
+  "files": [
+   {
+    "proposed": "beginning of lean-lorentz/scaffold/LorentzScaffold/InteriorChart.lean",
+    "decls": [
+     "Lorentz.Schwarzschild.not_exists_iff_not_interiorExit",
+     "Lorentz.Schwarzschild.ExitChart.mem_of_future",
+     "Lorentz.Schwarzschild.ExitChart.vertical_of_future",
+     "Lorentz.Schwarzschild.ExitChart.not_end_lt"
+    ],
+    "content": "import LorentzScaffold.InteriorCompact\n\nopen Set Topology TopologicalSpace Filter Function\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\n\nnoncomputable section\n\nnamespace Lorentz\n\nnamespace Schwarzschild\n\nuniverse u v\n\nvariable {d : ℕ} {m : ℝ} [hd : Fact (3 ≤ d)] [hm : Fact (0 < m)]\n  {E' : Type u} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {M : Type v} [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') 1 M]\n  {gM : Metric E' M} {ι : Interior d m → M} {γ : ℝ → Interior d m} {γ' : ℝ → M}\n\n/-- Theorem 4.11 as printed (`:790–792`), for the target `(M, gM)`, says exactly that the set-up `InteriorExit` is impossible. -/\ntheorem not_exists_iff_not_interiorExit : (¬ ∃ (ι : Interior d m → M) (γ : ℝ → Interior d m), (intTime d m).IsCkExtension gM 0 ι ∧\n    (intMetric d m).IsPiecewiseTimelikeCurve ∞ (Ico (-1) 0) γ ∧ Tendsto (fun s ↦ (γ s).1.1.2) (𝓝[<] 0) (𝓝 0) ∧\n      ∃ γ' : ℝ → M, gM.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0)) ↔\n    ∀ (ι : Interior d m → M) (γ : ℝ → Interior d m) (γ' : ℝ → M), ¬ InteriorExit gM ι γ γ' :=\n  ⟨fun h ι γ γ' X ↦ h ⟨ι, γ, X.isCkExtension, X.timelike, X.tendsto_radius, γ', X.timelike', X.eqOn⟩,\n    fun h ⟨ι, γ, h1, h2, h3, γ', h4, h5⟩ ↦ h ι γ γ' ⟨h1, h2, h4, h5, h3⟩⟩\n\nnamespace ExitChart\n\nvariable {r₀ k ε : ℝ} {φ : OpenPartialHomeomorph M (CoordSpace d)} {σ : TimeOrientation (gM.restrict (chartDomain φ))}\n\n/-- **What (PastPreserving) asks, from Property 2** (`:1567`): if `ι` sends `I⁺(γ(k a))` into the chart, the time orientations agree on it, and the pasts of its points are caught. -/\ntheorem mem_of_future (C : ExitChart gM ι γ γ' r₀ k ε φ σ) (X : InteriorExit gM ι γ γ') (hγr : (γ (-1)).1.1.2 < r₀) (h₀' : r₀ < rPlus d m) {a : ℝ} (ha : a ∈ Ioo (-ε) 0)\n    (h2 : ∀ x, (intTime d m).causality.lt ⊤ (γ (k * a)) x → ι x ∈ φ.source) {x : Interior d m} (hx : (intTime d m).causality.lt ⊤ (γ (k * a)) x) :\n    x ∈ TimeOrientation.agreeSet ι (intTime d m) σ ∧ IsPastCaught γ r₀ x := by\n  have hin : (∞ : ℕ∞ω) ≠ 0 := by simp\n  have A := C.axis_mem X ha\n  refine ⟨?_, X.isPastCaught_of_le ((γ (-1)).1.2.1.trans hγr) h₀' hγr A.1 ((intTime d m).causality.le_refl trivial) ((X.radius_le A.1).trans_lt hγr) ((intTime d m).causality.le_of_lt hx)⟩\n  obtain ⟨c, hc, -, h0, h1⟩ := (TimeOrientation.causality_lt_iff_exists_curveOn_Icc (n := ∞) hin zero_lt_one).1 hx\n  have i0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := by simp\n  refine TimeOrientation.subset_agreeSet X.isIsometricMap (isPreconnected_Icc.image c (hc.continuousOn hin)) ?_ ⟨0, i0, h0⟩ (C.axis_mem_agreeSet X ha) ⟨1, by simp, h1⟩\n  rintro _ ⟨u, hu, rfl⟩\n  rcases hu.1.eq_or_lt with h | h\n  · rw [← h, h0]; exact A.2.1\n  · exact h2 _ (h0 ▸ hc.lt_of_lt hin (W := ⊤) (fun _ _ ↦ trivial) i0 hu h)\n\n/-- **The fifth property**: under Property 2, the vertical line of the chart below a point of `I⁺(γ(k a))` is in `ι(M_int)`. -/\ntheorem vertical_of_future (C : ExitChart gM ι γ γ' r₀ k ε φ σ) (X : InteriorExit gM ι γ γ') (hγr : (γ (-1)).1.1.2 < r₀) (h₀' : r₀ < rPlus d m) {a : ℝ} (ha : a ∈ Ioo (-ε) 0)\n    (h2 : ∀ x, (intTime d m).causality.lt ⊤ (γ (k * a)) x → ι x ∈ φ.source) {x : Interior d m} (hx : (intTime d m).causality.lt ⊤ (γ (k * a)) x) {u : ℝ} (hu : 0 < u)\n    (hy : φ (ι x) - u • stdVec 0 ∈ coordBox d ε) : φ.symm (φ (ι x) - u • stdVec 0) ∈ range ι :=\n  C.vertical_mem_range X (C.mem_of_future X hγr h₀' ha h2 hx).1 (C.mem_of_future X hγr h₀' ha h2 hx).2 h₀' hu hy\n\n/-- **The core of Property 4** (`:1569`): no point to which (PastPreserving) applies is after `γ̃(0)` in the chart. -/\ntheorem not_end_lt (C : ExitChart gM ι γ γ' r₀ k ε φ σ) (X : InteriorExit gM ι γ γ') (h₀' : r₀ < rPlus d m) {q : Interior d m} (hq : q ∈ TimeOrientation.agreeSet ι (intTime d m) σ)\n    (hqr : IsPastCaught γ r₀ q) (h0 : γ' 0 ∈ φ.source) : ¬ σ.causality.lt ⊤ ⟨γ' 0, h0⟩ ⟨ι q, hq.1⟩ := fun h ↦ by\n  obtain ⟨p, hp, -⟩ := C.pastPreserving X hq hqr h₀' h\n  exact X.notMem_range ⟨p, hp⟩\n\nend ExitChart\n\nend Schwarzschild\n\nend Lorentz\n"
+   }
+  ]
+ },
+ "for_the_registers": [
+  "The left side of not_exists_iff_not_interiorExit is InteriorNotExtends of T-loc-schw-c0-inextendible, word for word: Theorem 4.11 should be stated in that form."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "old": "**No label is marked.**\n",
+   "new": "**No label is marked.**\n\nTheorem 4.11 is proved by contradiction. The set-up `InteriorExit`, a C⁰-extension of `M_int` with a timelike curve that leaves it at `r = 0`, is what the theorem says does not exist, and every statement on an\n`ExitChart` of `Chart` assumes it: these are steps of that proof, not facts on an existing object. The statements of `Orientation` and `Separation` do not depend on it.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "≤ 4 |r^*_int(r₀)|` |\n",
+   "new": "≤ 4 |r^*_int(r₀)|` |\n| the chart of Step 1.1 | proved to exist from `InteriorExit` alone (`exists_exitChart`); every field of `ExitChart` comes from there |\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "## SCOPE (disclosed)\n\n",
+   "new": "## SCOPE (disclosed)\n\n* **The set-up is to be refuted.** Once Theorem 4.11 is proved, no `InteriorExit` exists, and the statements that assume one hold of nothing. They have no instance, and none is claimed. Its fields are the\n  hypotheses of Theorem 4.11 (`:790–792`) and nothing else.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "(PastPreserving), `:1590–1604`. Hypotheses",
+   "new": "(PastPreserving), `:1591–1602`. Hypotheses"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "the set of the print (`:1594`)",
+   "new": "the set of the print (`:1596`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "/-- **(PastPreserving)** (`:1590–1606`).",
+   "new": "/-- **(PastPreserving)** (`:1591–1602`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "`γ̃(]-ε, 0[)` »** (`:1592`)",
+   "new": "`γ̃(]-ε, 0[)` »** (`:1595`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "as printed** (`:1590–1597`)",
+   "new": "as printed** (`:1592–1597`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "/-- **The confinement** (`:1614–1626`)",
+   "new": "/-- **The confinement** (`:1623–1626`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "/-- **(FuturePastPreserving)** (`:1615–1621`)",
+   "new": "/-- **(FuturePastPreserving)** (`:1612–1626`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "/-- **The choice of `y₀⁻`** (`:1612–1613`)",
+   "new": "/-- **The choice of `y₀⁻`** (`:1607`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Separation.lean",
+   "old": "/-- **The set `K` of (DefK)** (`:1642–1645`)",
+   "new": "/-- **The set `K` of (DefK)** (`:1640–1644`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Separation.lean",
+   "old": "## SCOPE (disclosed)\n\n",
+   "new": "## Hypothesis checklist\n\n| paper hypothesis | here |\n|---|---|\n| `γ` a timelike curve of `M_int` over `[-1, 0[` | ✓ carried, future-directed; ⚠ weakened: class C^n, `n ≠ 0` |\n| `y₀⁻ < y₀⁺ < 0` | ✓ carried in Step 1.3.1; for the compactness only `-1 ≤ y₀⁺ < 0` |\n| `r(γ(s)) → 0`; the extension `ι` | ⚠ weakened: not used |\n\n## SCOPE (disclosed)\n\n* The curves of Definition 2.14 are of the class C^n of `γ`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Orientation.lean",
+   "old": "\nProvenance: mathlib",
+   "new": "\n## Hypothesis checklist\n\n| hypothesis | here |\n|---|---|\n| `ι` isometric, of class C¹; the metrics continuous | ✓ carried |\n| `ι` injective, an embedding; equal dimensions | not needed |\n\n## SCOPE (disclosed)\n\n* That `τ` and `σ` agree is a hypothesis at one point of a connected set. Nothing is said for two components of `ι⁻¹(U)`.\n\nProvenance: mathlib"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0076-a-spacetime-inside-a-chart-of-its-extension.md",
+   "content": "---\nid: 0076\ntitle: \"A spacetime inside a chart of its extension: time orientations, pasts that stay inside, and a set-up to be refuted\"\nkind: pattern\ncreated: 2026-12-23\n---\n- To compare the time orientation of N with that of a chart of an extension of N: `TimeOrientation.agreeSet ι τ σ`, open. On a connected set that ι sends into the chart, one point of agreement is enough (`subset_agreeSet`); then `lt_of_lt_agreeSet` sends `≪` of N to `≪` of the chart. Apply it to the image of a curve. No connectedness component is needed.\n- To show that a timelike curve of the chart ending in ι(N) stays in ι(N): take its last time a outside ι(N), lift the rest (`Metric.IsIsometricMap.exists_lift`), and show that the lift converges at a. In `M_int`: `Schwarzschild.int_exists_tendsto_past`, if r stays below some r₀ < r₊.\n- A barrier such as S_aux: put the property « the causal past meets {r = r₀} in S_aux only » in a definition (`IsPastCaught`) that passes to the past. A theorem that returns the same property can be applied again.\n- A set in the chronological diamond of two points of a curve stays in the chart: `ExitChart.confinement`, from future one-connectedness and `timelikeHomotopy_mapsTo_chart`.\n- For a proof by contradiction cut into several targets, put the hypotheses in a structure (`InteriorExit`) with exactly the hypotheses of the theorem to be refuted, prove everything else from it, and say in the docstring that it has no instance in the end.\n- A tube about a future curve in a spacetime with isometries: ≪ is open, and an isometry close to the identity moves the rest of the curve (`int_exists_tube`). No deformation of the curve.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "old": "import LorentzScaffold.InteriorCompact.Orientation\n",
+   "new": "import Lorentz.InteriorCompact.Orientation\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "old": "import LorentzScaffold.InteriorCompact.Separation\n",
+   "new": "import Lorentz.InteriorCompact.Separation\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "old": "import LorentzScaffold.InteriorCompact.Chart\n",
+   "new": "import Lorentz.InteriorCompact.Chart\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "import LorentzScaffold.InteriorCompact.Orientation\n",
+   "new": "import Lorentz.InteriorCompact.Orientation\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "old": "import LorentzScaffold.InteriorCompact.Separation\n",
+   "new": "import Lorentz.InteriorCompact.Separation\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-schw-interior-compact/Probe.lean",
+   "old": "import LorentzScaffold.InteriorCompact\n",
+   "new": "import Lorentz.InteriorCompact\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.InteriorDiameter\n",
+   "new": "import Lorentz.InteriorDiameter\nimport Lorentz.InteriorCompact\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.InteriorOneConnected` |",
+   "new": "| `Lorentz.InteriorCompact.*` | Sbierski 1507.00601, Steps 1.1 to 1.3 of the proof by contradiction of Theorem 4.11: the time orientation of a spacetime compared with that of a chart of an extension; under the set-up to be refuted (`InteriorExit`), a chart in which pasts stay in the interior; the set `K`, which separates two parts of a timelike curve of the interior and has compact closure. Not Theorem 4.11 |\n| `Lorentz.InteriorOneConnected` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.\n",
+   "new": "and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.\n\nThe proof of Theorem 4.11 is by contradiction and cut into several targets. Its hypotheses are the structure `Schwarzschild.InteriorExit` (`Lorentz/InteriorCompact/`), and nothing else is assumed: `ExitChart` is\nproved to exist from it. A statement about an `InteriorExit` is a step of that proof only. An extension carries no time orientation; a chart of it does, and the two are compared on `TimeOrientation.agreeSet`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |",
+   "new": "| [0074](entries/0074-the-maximal-schwarzschild-spacetime.md) | pattern | The maximal Schwarzschild spacetime: its regions, its isometries, and the ends of its timelike curves |\n| [0076](entries/0076-a-spacetime-inside-a-chart-of-its-extension.md) | pattern | A spacetime inside a chart of its extension: time orientations, pasts that stay inside, and a set-up to be refuted |"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "# T-loc-schw-interior-compact and T-loc-schw-interior-chart, Step 2",
+   "new": "# T-loc-schw-interior-compact (in Lean since 2026-12-23: Lorentz.InteriorCompact) and T-loc-schw-interior-chart, Step 2"
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\"",
+   "new": "\"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:connected_globally_hyperbolic_lorentzian\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\"",
+   "new": "\"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwthm:Exterior\""
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"T-loc-schw-interior-compact\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\"",
+   "new": "\"Lorentz.Schwarzschild.ExitChart.pastPreserving\", \"Lorentz.Schwarzschild.isCompact_closure_sepSet\", \"Lorentz.Schwarzschild.sbierski_theorem_4_11_step_2\"]\n\n[[bind]]\nlabel = \"schwprop:ExtFutCon\""
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact.lean",
+   "to": "lean-lorentz/Lorentz/InteriorCompact.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Orientation.lean",
+   "to": "lean-lorentz/Lorentz/InteriorCompact/Orientation.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Separation.lean",
+   "to": "lean-lorentz/Lorentz/InteriorCompact/Separation.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/InteriorCompact/Chart.lean",
+   "to": "lean-lorentz/Lorentz/InteriorCompact/Chart.lean"
+  }
+ ],
+ "lean_written_by_the_auditor": "None in this target. Four short theorems under lean_for_the_plan.",
+ "notes": "Order: edits, new_files, graduation (paths before the move), moves. Each old occurs once at its turn on the tree at 46f968a9; the binder parses. The binder anchors are the ends of the `by` lists, after the id of T-loc-schw-c0-inextendible, so that target's graduation may replace that id without harm, but not the whole lines. kb index: anchored on the row 0074; if 0075 is there already, put 0076 after it. The curation is not touched: the row of Theorem 4.11 stays partial. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

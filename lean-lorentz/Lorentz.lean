@@ -79,4 +79,5 @@ import Lorentz.Kruskal
 import Lorentz.MaximalInextendible
 import Lorentz.SpacelikeDiameter
 import Lorentz.InteriorDiameter
+import Lorentz.InteriorCompact
 import Lorentz.MinkowskiInextendible

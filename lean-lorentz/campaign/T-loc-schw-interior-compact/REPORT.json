@@ -1,0 +1,109 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-schw-interior-compact",
+ "files": [
+  "scaffold/LorentzScaffold/InteriorCompact.lean",
+  "scaffold/LorentzScaffold/InteriorCompact/Orientation.lean",
+  "scaffold/LorentzScaffold/InteriorCompact/Separation.lean",
+  "scaffold/LorentzScaffold/InteriorCompact/Chart.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-schw-interior-compact/Probe.lean",
+  "campaign/T-loc-schw-interior-compact/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 30 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None proposed: the target is a part of the proof of schwthm:Inex and closes no row.",
+ "set_up": {
+  "InteriorExit gM ι γ γ'": "ι is a C^0-extension of M_int (Def 2.15, no time orientation on the target); γ' timelike over [-1, 0], γ timelike over [-1, 0[, γ' = ι ∘ γ there; r(γ(s)) -> 0. Proved from it: γ is future-directed, γ'(0) is not in ι(M_int). The proof is by contradiction: Theorem 4.11 will refute this structure.",
+  "ExitChart gM ι γ γ' r₀ k ε φ σ": "φ a near-Minkowskian chart onto ]-ε, ε[^{d+1} with coneDelta d; φ(γ'(k s)) = s e₀ for -ε < s <= 0; σ the time orientation of φ.source by ∂/∂x₀; φ.source does not meet ι(auxSurface γ r₀)",
+  "agreeSet ι (intTime d m) σ": "the points q with ι(q) in the chart where the two time orientations agree; open; if it contains one point of a connected set that ι sends into the chart, it contains the set",
+  "IsPastCaught γ r₀ q": "r(q) < r₀, and every z <= q of radius r₀ is in S_aux. It contains I⁺(I⁻(γ) ∩ {r < r₀}) and γ, and passes to the past inside {r < r₀}"
+ },
+ "statements": [
+  {
+   "what": "Step 1.1: the chart exists, for every r₀ with r(γ(-1)) < r₀ < r_+, inside any given neighbourhood of γ'(0)",
+   "decls": [
+    "Lorentz.Schwarzschild.InteriorExit.exists_exitChart",
+    "Lorentz.Schwarzschild.isCompact_auxSurface",
+    "Lorentz.Schwarzschild.InteriorExit.notMem_range"
+   ]
+  },
+  {
+   "what": "(PastPreserving), general form, printed form, and in coordinates",
+   "decls": [
+    "Lorentz.Schwarzschild.ExitChart.pastPreserving",
+    "Lorentz.Schwarzschild.ExitChart.pastPreserving_printed",
+    "Lorentz.Schwarzschild.ExitChart.pastPreserving_cone",
+    "Lorentz.Schwarzschild.ExitChart.vertical_mem_range"
+   ]
+  },
+  {
+   "what": "the confinement, (FuturePastPreserving) with both inclusions, (FuturePastPreserving2)",
+   "decls": [
+    "Lorentz.Schwarzschild.ExitChart.confinement",
+    "Lorentz.Schwarzschild.ExitChart.futurePastPreserving",
+    "Lorentz.Schwarzschild.ExitChart.futurePastPreserving₂"
+   ]
+  },
+  {
+   "what": "Step 1.3.1: K separates γ(]b, 0[) from I⁻(γ(a)), Def 2.14",
+   "decls": [
+    "Lorentz.Schwarzschild.sepSet",
+    "Lorentz.Schwarzschild.sepSet_eq",
+    "Lorentz.Schwarzschild.sepSet_timelikeSeparated"
+   ]
+  },
+  {
+   "what": "Step 1.3.2: the closure of K is compact in M_int; r → 0 is not needed",
+   "decls": [
+    "Lorentz.Schwarzschild.int_exists_tube",
+    "Lorentz.Schwarzschild.int_exists_radius",
+    "Lorentz.Schwarzschild.sepSet_subset_box",
+    "Lorentz.Schwarzschild.isCompact_closure_sepSet"
+   ]
+  },
+  {
+   "what": "the closure of K goes into the chart, in the closed 5/8 double cone; that cone is in the open 6/7 double cone for every -ε/5 < y₀⁻ < 0",
+   "decls": [
+    "Lorentz.Schwarzschild.ExitChart.closure_sepSet",
+    "Lorentz.Schwarzschild.closedConeDiamond_subset"
+   ]
+  }
+ ],
+ "instances": [
+  "Lorentz.Schwarzschild.sepSet_instance: a radial line; its K is not empty and has compact closure. InteriorExit and ExitChart have no instance: Theorem 4.11 says that there is none."
+ ],
+ "lean_for_the_plan_read": "int_exists_tube and int_exists_radius, redone by hand: right, taken over with two comments changed.",
+ "findings": [],
+ "findings_note": "Nothing wrong in :1576-1749. The choice of t₀, t₁ (:1577), the comparison of the two time orientations (:1583, :1602) and the closedness of J in the confinement (:1624) are left to the reader and are right. The known misprints are in the binder (:1623) and in the audit of T-loc-schw-interior-infinite-diameter (:1675).",
+ "questions": [],
+ "not_proved": [
+  "Steps 1.4 and 1.5 and the properties 1-4 of the chart of Step 1 (T-loc-schw-interior-chart)"
+ ],
+ "consumers_need": {
+  "T-loc-schw-interior-chart": [
+   "Fifth property: for p in I⁺(γ(-μ)) with ι(p) in the chart, vertical_mem_range, given p in agreeSet and IsPastCaught p. IsPastCaught: isPastCaught_of_le from γ(-μ). agreeSet: subset_agreeSet along a curve from γ(-μ) to p that ι sends into the chart, which is Property 2.",
+   "Property 3: pastPreserving_cone from γ(k s), with axis_mem_agreeSet and isPastCaught_curve; it gives also p << γ(k s) and that p is again in agreeSet and caught.",
+   "Property 4: by contradiction, a whole vertical line up to 3ε/4 in ι(M_int): subset_agreeSet from its bottom point, isPastCaught_of_le from the same point (r < r₀ is in IsPastCaught), then pastPreserving to γ'(0), against notMem_range.",
+   "Step 1.4: closure_sepSet and closedConeDiamond_subset give ι(closure K) in the open 6/7 double cone.",
+   "Step 1.5: sepSet_timelikeSeparated with a = k y₀⁻, b = k y₀⁺; int_exists_reach_lt; exists_rotation_sph. The times of sepSet are those of γ, not of the chart: factor k.",
+   "Left: the δ-neighbourhood of closure K, the path τ on the boundary of the 6/7 double cone, the numbers ρ and δ, property 1 from near."
+  ]
+ },
+ "extra_decls": [
+  "Lorentz.Metric.IsIsometricMap.opensMap",
+  "Lorentz.TimeOrientation.agreeSet",
+  "Lorentz.TimeOrientation.subset_agreeSet",
+  "Lorentz.TimeOrientation.lt_of_lt_agreeSet",
+  "Lorentz.Schwarzschild.int_exists_tendsto_past",
+  "Lorentz.Schwarzschild.isCompact_intBox"
+ ],
+ "kb_proposals": [
+  "To compare the time orientation of a spacetime N with that of a chart of an extension: TimeOrientation.agreeSet, open, with subset_agreeSet on connected sets (a curve, a vertical line) and lt_of_lt_agreeSet for ≪. No connectedness component is needed.",
+  "A timelike curve of a chart that ends in ι(N): take its last time outside ι(N), lift the rest by exists_lift, and show that the lift has a limit at that time (int_exists_tendsto_past in the Schwarzschild interior)."
+ ],
+ "notes": "No mark, no named hypothesis. No file of the strict library was changed. Built with lake build LorentzScaffold.InteriorCompact."
+}

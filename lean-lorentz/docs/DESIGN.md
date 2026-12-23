@@ -243,6 +243,9 @@ Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as 
 In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.
 
+The proof of Theorem 4.11 is by contradiction and cut into several targets. Its hypotheses are the structure `Schwarzschild.InteriorExit` (`Lorentz/InteriorCompact/`), and nothing else is assumed: `ExitChart` is
+proved to exist from it. A statement about an `InteriorExit` is a step of that proof only. An extension carries no time orientation; a chart of it does, and the two are compared on `TimeOrientation.agreeSet`.
+
 A warped product `g_B + r² h` is `WarpedProduct.warpedMetric` on `B × F` (`Lorentz/WarpedProduct/`), after `open scoped Lorentz.WarpedProduct`, which gives the product the charts of
 `E × E'`. Its causal facts are proved for `TimeOrientation.IsWarpedProductWith`, by the two projections; `IsProductWith` is its case `r = 1`, `F` Euclidean, and has the results on global
 hyperbolicity. For two vector spaces the product charts are not those of `E × E'` by definition: use the projections there. A homotopy of timelike curves of `B × Sⁿ` keeps the curve of `B` and moves the other part under a clock
