@@ -1897,3 +1897,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - a proof by hand for S = {y = 0} was found by the audit; it is now a target, T-loc-quasilinear-no-ughd-closed.
 - T-loc-born-infeld-solution: ERS Theorems 3.22, 3.35, Lemmas 3.23, 3.25, 3.27, 3.32, marked. ers-predictability: 16 of 32 closed.
 - T-tool-ledger-decl-files: ledger.py finds the file that defines a declaration.
+
+## 2026-12-23 · wave of 9 · T-loc-quasilinear-no-ughd, -closed, -flat, T-loc-born-infeld-causal, T-loc-born-infeld-ghds, T-loc-c0-extension, T-lor-second-bianchi, T-abs-gluing-pre-static, T-abs-gluing-pre-flat, T-tool-ladder-under-names
+- T-loc-quasilinear-no-ughd-flat (layer 3): the sentence of ERS Conjecture 4.81 on R^{d+1} for every d ≥ 1, with smooth data on the closed hyperplane {x⁰ = 0}; a GHD exists and none is a UGHD, connected domains or not. Two audits that recomputed the example. F ≠ 0; the data are not of compact support; for d > 1 the example is a product. The row is unmarked and waits on the author (OQ-192); nothing was sent outside.
+- by-product: the product of a globally hyperbolic Lorentzian manifold with a Euclidean space is globally hyperbolic, in general.
+- T-loc-born-infeld-causal, -ghds (layer 3): ERS Lemmas 3.29, 3.31, 3.39, Theorem 3.45 and the remark on smoothness, marked, nothing cited. The first audit of Theorem 3.45 was major: the connected domains the paper asks were not in the statement; they are now, and another agent read the change.
+- T-loc-c0-extension (layer 3): Sbierski 1507.00601 Def 2.15 and Lemma 2.17, marked, with no time orientation on the extension. Def 2.12 is in Lean and unmarked: OQ-114 asks about that row. New evidence for OQ-114: a smooth embedded hypersurface that is Def 2.12's and not ETT's.
+- T-lor-second-bianchi (layer 3): the second Bianchi identity, its contraction, and the evolution equations of the curvature in a frame, for the uniqueness half of Theorem 2.6.
+- T-abs-gluing-pre-static, -pre-flat (layer 1): step 1 of DEC-167 is complete. The audit lists no strict site without a gluing lemma, an exemption or a planned retirement; three theorems still to restate go to T-abs-gluing-witnesses.
+- closed statements: sbierski-mghd 12 of 19, sbierski-schwarzschild 11 of 30, ers-predictability 21 of 32
+- ladder: 474/474 pairs, 166 consequences. gates: lean-causal ✓ (21141), lean-lorentz strict ✓ (6677; its scaffold holds work in progress), ladder ✓, binder ✓, roadmaps ✓; hub: run before the push
+- asked of the author: OQ-192 first; OQ-114, 186, 188, 189, 190, 191; the graduation of the Geroch engine
+- next: T-loc-quasilinear-glued-restart (its last reading), T-loc-c0-cone-sandwich, T-loc-vacuum-reduced-system, T-abs-gluing-witnesses, all active
