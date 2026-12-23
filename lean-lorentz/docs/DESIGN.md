@@ -93,14 +93,17 @@ the equality of the two relations is not proved here.
 ## 5. The quasilinear setting (ERS)
 
 A metric field `g(u, du)` on an open subset `U` of `E = ℝ^{d+1}` is a `Metric E U`, with mathlib's
-manifold structure on `U : TopologicalSpace.Opens E`. A constructor from a function on `U` valued in
-bilinear forms is the first lemma that setting needs. ERS compares developments inside one ambient
+manifold structure on `U : TopologicalSpace.Opens E`. `Metric.ofFormOn` and
+`TimeOrientation.ofFieldOn` (`Lorentz/OpenFields.lean`) build it from a function on `U`, with exactly the
+function's regularity. ERS compares developments inside one ambient
 `ℝ^{d+1}`, so relations are read on open sets of one `M` wherever possible.
 
 ## 6. Geodesics and the exponential map
 
-T-lor-exp-convex: geodesics as integral curves of the geodesic spray (mathlib's integral curves of
-C¹ vector fields), `exp` a local diffeomorphism at 0 by the inverse function theorem, convex normal
+Geodesics are done (`Lorentz/Geodesic/`): integral curves of the spray **in a chart**, where
+`ODE.contDiffOn_flow` gives the joint regularity, glued by uniqueness on `M`. One chart suffices near
+the zero section, which is where the exponential map is first needed. What remains, T-lor-exp-local-diffeo
+to T-lor-exp-convex: `exp` a local diffeomorphism at 0 by the inverse function theorem, convex normal
 neighbourhoods, the Gauss lemma. It needs the Christoffel symbols in a chart, so `g.IsCkMetric 2`
 at least. It is likely more than one target; the planner splits it.
 

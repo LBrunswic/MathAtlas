@@ -1,0 +1,76 @@
+{
+ "target": "T-lor-geodesics",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "items": [
+  {
+   "item": "1 Koszul",
+   "ok": true,
+   "notes": "Scratch, from eq_christoffelIn_iff on a full Lorentz.Metric: g = -(1+x^2)dt^2+dx^2 gives Gamma^t_tx = x/(1+x^2), Gamma^x_tt = x, others 0, and the spray (v, (-2x/(1+x^2) v_t v_x, -x v_t^2)). From eq_christoffel_iff, for every differentiable f(t,x): e^{2f}(-dt^2+dx^2) gives df(w)v + df(v)w - eta(v,w)grad f. Both textbook."
+  },
+  {
+   "item": "2 spray",
+   "ok": true,
+   "notes": "(v, -Gamma(v,v)); metric C^n on C^{n+1}, Gamma and spray C^m for m+1<=n. Junk outside e.target disclosed; every statement carries y in e.target."
+  },
+  {
+   "item": "3 change of chart",
+   "ok": true,
+   "notes": "Dphi(Gamma(v,w)) = D^2phi(v,w) + Gamma'(Dphi v, Dphi w), phi = e' o e^-1; Gamma at y in e, Gamma' at phi(y) in e'. IsGeodesicOn is chart-independent for a C^1 metric on a C^2 manifold. Singletons are vacuous; every statement that reads a velocity asks for UniqueDiffOn, or treats an interval with the singleton case trivial. Consumers use [0,1] or open intervals."
+  },
+  {
+   "item": "4 flow",
+   "ok": true,
+   "notes": "T2Space used only in eqOn_tangent/eqOn, at the step where the base points differ. Joint C^m on the whole open domain, m finite or infinity, m != 0. Homogeneity includes c = 0."
+  },
+  {
+   "item": "5 causal character",
+   "ok": true,
+   "notes": "Null geodesics covered: IsCausalVector is v != 0 and g(v,v) <= 0; v != 0 propagates by v' = A(t)v with A locally bounded, valid for a C^1 metric; the sign of g(T,v) by the intermediate value theorem and val_field_ne_zero."
+  },
+  {
+   "item": "6 IsStrong",
+   "ok": true,
+   "notes": "IsInvertible = underlying map of a ContinuousLinearEquiv, so the inverse is continuous. signature implies injectivity (form_injective, proved). True instances in finite dimension and for R x F, F a complete inner product space."
+  },
+  {
+   "item": "7 consumers",
+   "ok": true,
+   "notes": "Scratch, no sorry: exp_e := (geodesicFlowIn e (1,.)).1 is C^1 at (x,0) and D exp_e (x,0)(u,w) = u + w, from geodesicFlowIn_smul and geodesicFlowIn_zero; the full derivative of the flow is also available from ODE.fderiv_flow_of_eq_zero; exp read in two charts agrees when the geodesic over [0,1] stays in both."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "method": "lake env lean -DwarningAsError=true on the five files; #print axioms on the 64 declarations of the REPORT"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-lor-geodesics/REPORT.json, items[3].hypotheses",
+   "what": "The list is inexact. It gives one line, 'C^2 metric on a C^3 manifold, g.IsStrong', for all of item 4. comp_affine and velocityOn_comp_affine need no regularity and no IsStrong, and IsGeodesicOn.contMDiffOn needs only C^1 on C^2. UniqueDiffOn R J is a hypothesis of IsGeodesicIn.eq_geodesicFlowIn, velocityOn_comp_affine and IsGeodesicOn.contMDiffOn (velocityOn_comp_affine also asks for unique differentiability of the preimage at the time) and is not listed. The Lean files and the checklist of Curve.lean do not overstate anything.",
+   "fix": "Add 'UniqueDiffOn R J for eq_geodesicFlowIn, velocityOn_comp_affine, contMDiffOn' and split off the declarations that need less. No Lean change."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Geodesic/Christoffel.lean:52 and Lorentz/MetricRegularity.lean:102",
+   "what": "The lemma and its proof duplicate the private Lorentz.contDiff_pull (disclosed in the REPORT). Not a name clash, so it does not block the build.",
+   "fix": "At graduation, in Lorentz/MetricRegularity.lean:102 delete 'private' and rename contDiff_pull to contDiff_bilinearComp_self, rename its one use at line 214; in Christoffel.lean delete the lemma and add 'import Lorentz.MetricRegularity'. The edited MetricRegularity was compiled in a scratch copy; the edited Christoffel.lean was not."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Geodesic/Spray.lean:37",
+   "what": "The docstring names the scaffold module; the REPORT's graduation note speaks of the imports only.",
+   "fix": "At graduation replace it by `Lorentz.Geodesic` too."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/Geodesic/CausalCharacter.lean:295",
+   "what": "The only instance in the files is flat (Gamma = 0), so nothing in the library would show a wrong sign or factor in Gamma. The audit checked two curved cases and they agree with the textbook.",
+   "fix": "Optional: keep one curved instance, for example christoffel of e^{2f} eta: Gamma(v,w) = df(w) v + df(v) w - eta(v,w) grad f (ten lines from eq_christoffel_iff)."
+  }
+ ]
+}

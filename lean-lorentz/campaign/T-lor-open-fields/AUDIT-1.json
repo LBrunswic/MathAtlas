@@ -1,0 +1,48 @@
+{
+ "target": "T-lor-open-fields",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "audited_md5": "3314facbbf67d067eaaec3dbbc5a63e1",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warnings": 0,
+  "import_gate": "ok",
+  "notes": "lake env lean -DwarningAsError=true on a copy of the file: no message. #print axioms on all 100 theorems, defs, abbrevs and structures, those of the REPORT included: none beyond propext, Classical.choice, Quot.sound. No lake build was run (dispatch)."
+ },
+ "checks": {
+  "1_functions": "True. (ofForm U G).form x = G x by rfl, and the velocity of a C1 curve of U in T_xU = E is the ordinary derivWithin of the curve in E (auditor probe), so no chart twist. The change of coordinates between preferred charts of U is the identity. Both iffs hold for every n in N-infinity-omega, ContDiffOn being on the open U. U : Opens E is IsManifold n for every n, and W : Opens M is when M is (inferInstance), so IsCkMetric and IsLocallyLipschitz are meant as defined.",
+  "2_restriction": "True. V : Opens W is compared with imageOpens V, both relations, including the reflexive part of <=. restrict_causality is an equality with (C.restrict W).toSubtype. A curve of M in V is lifted to W with a junk value off [0,1], which IsArc.congr allows.",
+  "3_cones": "The proof is right in every dimension: if v is g1-timelike and g2-null, v - eps*T2 stays g1-future-timelike and has g2-square -2*eps*g2(T2,v) + eps^2*g2(T2,T2) > 0 for small eps > 0. In dimension 1 there is no null vector and the case is empty; no dimension is assumed. CurveNestedOn C C' W is C's curves are C''s; curveNestedOn_of_cones has narrower tau1 first, as ers_lemma_4_72 asks. The strict case is true and has an instance: the cones of schwTime 1 are strictly inside Minkowski's (auditor probe).",
+  "4_instances": "Correct: signs, r > 0 and r > 2m, orientation by d/dt, (0,3) << (1,3), (0,3) and (1,5) unrelated in both directions, metric not constant and domain proper. kinkMetric is locally Lipschitz and not C1.",
+  "5_consumer": "The subluminal half of T-loc-quasilinear-nesting is provable from these lemmas (auditor probe, compiled): for G continuous on U in R x F with Lorentzian values, G-causal vectors Minkowski-causal and the orienting field Minkowski-future, CurveNestedOn (extension of the causality of U) (minkowskiTime F).causality U. It needs the bridge Causality on the manifold W -> LocalCausality W, which is indeed absent from the pin (Local.lean, Morphism.lean, GluingCausality.lean, GluingGeneric) and from the live lean-causal. InextensibleNestedOn and the integral curves of C_tau remain that target's own.",
+  "6_overlap": "No name clash with MetricCausality or MetricRegularity, which the file imports."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/OpenFields.lean:55-56",
+   "what": "The SCOPE sends the reader to Causal.LocalCausality.extend 'from a LocalCausality W' without saying that no declaration turns the causality of the manifold W into a LocalCausality W. The REPORT says it, but names only T-loc-quasilinear-causal-ladder; T-loc-quasilinear-nesting needs it too, since CurveNestedOn compares two causalities of one space.",
+   "fix": "Add the bridge and its round trip at graduation (better in lean-causal's Morphism.lean beside toSubtype at the next pin), or at least say in SCOPE that it is missing. Compiled by the auditor after the module, under its opens, with {M} a topological space:\ndef ofOpens {W : Opens M} (C : Causal.Causality W) : Causal.LocalCausality W where\n  le U x y := ∃ (hx : x ∈ W) (hy : y ∈ W),\n    C.le (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W))) U) ⟨x, hx⟩ ⟨y, hy⟩\n  lt U x y := ∃ (hx : x ∈ W) (hy : y ∈ W),\n    C.lt (Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W))) U) ⟨x, hx⟩ ⟨y, hy⟩\n  le_mem_left := fun _ ⟨_, _, h⟩ ↦ C.le_mem_left h\n  le_mem_right := fun _ ⟨_, _, h⟩ ↦ C.le_mem_right h\n  lt_mem_left := fun _ ⟨_, _, h⟩ ↦ C.lt_mem_left h\n  lt_mem_right := fun _ ⟨_, _, h⟩ ↦ C.lt_mem_right h\n  le_refl := fun hU hx ↦ ⟨hU hx, hU hx, C.le_refl hx⟩\n  le_trans := fun _ ⟨h1, _, h⟩ ⟨_, h3, h'⟩ ↦ ⟨h1, h3, C.le_trans h h'⟩\n  lt_trans := fun _ ⟨h1, _, h⟩ ⟨_, h3, h'⟩ ↦ ⟨h1, h3, C.lt_trans h h'⟩\n  le_mono := fun _ hV _ _ ⟨h1, h2, h⟩ ↦ ⟨h1, h2, C.le_mono (fun _ hz ↦ hV hz) h⟩\n  lt_mono := fun _ hV _ _ ⟨h1, h2, h⟩ ↦ ⟨h1, h2, C.lt_mono (fun _ hz ↦ hV hz) h⟩\n  le_of_lt := fun _ ⟨h1, h2, h⟩ ↦ ⟨h1, h2, C.le_of_lt h⟩\n  isOpen_lt_right U x _ := by\n    by_cases hx : x ∈ W\n    · convert W.isOpen.isOpenMap_subtype_val _ (C.isOpen_lt_right (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W))) U) ⟨x, hx⟩) using 1\n      ext y; constructor\n      · rintro ⟨_, hy, h⟩; exact ⟨⟨y, hy⟩, h, rfl⟩\n      · rintro ⟨z, h, rfl⟩; exact ⟨hx, z.2, h⟩\n    · convert isOpen_empty using 1\n      ext y; exact ⟨fun h ↦ hx h.1, fun h ↦ h.elim⟩\n  isOpen_lt_left U x _ := by\n    by_cases hx : x ∈ W\n    · convert W.isOpen.isOpenMap_subtype_val _ (C.isOpen_lt_left (Causal.preimageOpens\n        (continuous_subtype_val (p := (· ∈ W))) U) ⟨x, hx⟩) using 1\n      ext y; constructor\n      · rintro ⟨hy, _, h⟩; exact ⟨⟨y, hy⟩, h, rfl⟩\n      · rintro ⟨z, h, rfl⟩; exact ⟨z.2, hx, h⟩\n    · convert isOpen_empty using 1\n      ext y; exact ⟨fun h ↦ hx h.2.1, fun h ↦ h.elim⟩\n\n/-- round trip -/\ntheorem ofOpens_toSubtype {W : Opens M} (C : Causal.Causality W) : (ofOpens C).toSubtype = C := by\n  have hp : ∀ V : Opens W, Causal.preimageOpens (continuous_subtype_val (p := (· ∈ W)))\n      (Causal.imageOpens V) = V := by\n    intro V; ext z; exact Causal.val_mem_imageOpens\n  refine Causal.causality_eq_of_toPrecausality ?_\n  ext V x y\n  · change (∃ (hx : x.1 ∈ W) (hy : y.1 ∈ W), C.le _ _ _) ↔ _\n    rw [hp]; exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ ⟨x.2, y.2, h⟩⟩\n  · change (∃ (hx : x.1 ∈ W) (hy : y.1 ∈ W), C.lt _ _ _) ↔ _\n    rw [hp]; exact ⟨fun ⟨_, _, h⟩ ↦ h, fun h ↦ ⟨x.2, y.2, h⟩⟩"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/OpenFields.lean:618-626",
+   "what": "imageOpens_preimageOpens is reproved by hand; the pin has Causal.imageOpens_eq_inf (Causal/Morphism.lean:476). It and transGen_opens_iff (:580) concern no metric but sit in namespace Lorentz.TimeOrientation.",
+   "fix": "Proof: `Causal.imageOpens_eq_inf rfl` (compiled). Optionally move both out of the TimeOrientation namespace."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md:93-98; lean-lorentz/README.md:18-24; lean-lorentz/Lorentz.lean",
+   "what": "Graduation needs: DESIGN section 5 still says a constructor 'is the first lemma that setting needs'; the module table and the root do not list the module.",
+   "fix": "DESIGN section 5: name Metric.ofFormOn and TimeOrientation.ofFieldOn. Add the README row and `import Lorentz.OpenFields`."
+  }
+ ],
+ "notes": [
+  "Optional: MetricRegularity.isFutureCausal_of_val_field_neg is the case g1 = g2 of isFutureCausal_of_isCausalVector (compiled as a one-liner). The scaffold IsometricEmbedding.lean has near-duplicates (velocity_congr :369, trivializationAt_form :575) of steps in IsArc.congr and trivializationAt_form_apply: whichever graduates second should reuse the first.",
+  "REPORT note (b) stands: metrics on two open sets U1, U2 agreeing on W are not compared; FollowsSolution needs it. Not in this target's title."
+ ],
+ "scope": "The closer's files are the module and REPORT.json; other changes in git status belong to other targets."
+}

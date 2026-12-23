@@ -4,3 +4,7 @@ import Lorentz.Minkowski
 import Lorentz.MetricCausality
 import Lorentz.MetricRegularity
 import Lorentz.OdeDependence
+import Lorentz.ChronalNeighbours
+import Lorentz.OpenFields
+import Lorentz.IsometricEmbedding
+import Lorentz.Geodesic

@@ -21,6 +21,10 @@ protocol) before writing a file.
 | `Lorentz.MetricCausality` | `TimeOrientation.causality`: `≪` is open, the precausality glues, causally arc-connected, for a continuous metric; the light cone of Minkowski space |
 | `Lorentz.MetricRegularity` | locally Lipschitz does not depend on the chart on a C² manifold; C¹ implies Lipschitz; orientations with the same cones |
 | `Lorentz.OdeDependence.*` | pure analysis: the maximal flow of a C^n field on a Banach space is C^n jointly in time and initial point; variational equation (namespace `ODE`, stated as mathlib would) |
+| `Lorentz.ChronalNeighbours` | the ladder's `chronal_neighbours`, `has_chronal_neighbour`, `tarentin` and Z^± = M for any continuous metric; a C¹ timelike arc leaves any proper open set |
+| `Lorentz.OpenFields` | a function on an open set as a metric, with exactly its regularity; restriction to an open subset; nested cones give nested causalities; the (t, r) plane of the Schwarzschild exterior |
+| `Lorentz.IsometricEmbedding` | an injective isometric map of equal finite dimension preserving the time orientation is an open embedding and a causal isomorphism onto its image; `Causal.IsSpacetimeExtension`; the inverse function theorem on manifolds |
+| `Lorentz.Geodesic.*` | Christoffel map by the Koszul identity, spray in a chart, geodesics on `M` (independence of the chart, existence, uniqueness, joint regularity, homogeneity), conservation of `g(γ′, γ′)` and of the future direction; the conformal formula as a curved test |
 
 ## Conventions
 

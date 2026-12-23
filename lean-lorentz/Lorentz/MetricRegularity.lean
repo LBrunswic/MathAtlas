@@ -99,7 +99,7 @@ theorem locallyLipschitzOn_iff_of_isOpen {f : X → Y} {s : Set X} (hs : IsOpen 
   rw [hs.nhdsWithin_eq hx]
 
 /-- `B, L ↦ B(L ·, L ·)` is smooth. -/
-private theorem contDiff_pull {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ∞ω} :
+theorem contDiff_bilinearComp_self {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {n : ℕ∞ω} :
     ContDiff ℝ n (fun p : (E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E) ↦ p.1.bilinearComp p.2 p.2) := by
   have hflip : ContDiff ℝ n (fun B : E →L[ℝ] E →L[ℝ] ℝ ↦ B.flip) := by
     change ContDiff ℝ n (ContinuousLinearMap.flipₗᵢ ℝ E E ℝ)
@@ -211,7 +211,7 @@ theorem coordIn_lipschitz_transfer {e e' : OpenPartialHomeomorph M E}
       (IsManifold.maximalAtlas_subset_of_le h12 he') hz hz'
   · exact lip_comp
       (f := fun z ↦ (g.coordIn e' (e' (e.symm z)), fderiv ℝ (fun z ↦ e' (e.symm z)) z))
-      contDiff_pull.contDiffAt.exists_lipschitzOnWith
+      contDiff_bilinearComp_self.contDiffAt.exists_lipschitzOnWith
       (lip_prodMk (lip_comp h (hφ.of_le h12).exists_lipschitzOnWith) hφ'.exists_lipschitzOnWith)
 
 /-! ## Independence of the chart -/

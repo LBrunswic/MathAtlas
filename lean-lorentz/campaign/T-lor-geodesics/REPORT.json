@@ -1,0 +1,185 @@
+{
+ "target": "T-lor-geodesics",
+ "package": "T-lor-geodesics",
+ "files": [
+  "Lorentz/Geodesic.lean",
+  "Lorentz/Geodesic/Christoffel.lean",
+  "Lorentz/Geodesic/Spray.lean",
+  "Lorentz/Geodesic/Curve.lean",
+  "Lorentz/Geodesic/CausalCharacter.lean",
+  "Lorentz/Geodesic/Conformal.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "items": [
+  {
+   "item": "1. coefficients in a chart, Christoffel map by the Koszul identity, symmetric, C^{n-1}",
+   "status": "closed",
+   "decls": [
+    "Lorentz.christoffel",
+    "Lorentz.eq_christoffel_iff",
+    "Lorentz.fderiv_eq_christoffel",
+    "Lorentz.christoffel_pullback",
+    "Lorentz.Metric.IsStrong",
+    "Lorentz.Metric.isStrong_of_finiteDimensional",
+    "Lorentz.Metric.IsCkMetric.contDiffAt_coordIn",
+    "Lorentz.Metric.christoffelIn",
+    "Lorentz.Metric.christoffelIn_koszul",
+    "Lorentz.Metric.eq_christoffelIn_iff",
+    "Lorentz.Metric.christoffelIn_symm",
+    "Lorentz.Metric.contDiffOn_christoffelIn"
+   ],
+   "hypotheses": [
+    "g.IsStrong (the flat map is invertible at every point) instead of finite dimension; an instance in finite dimension",
+    "regularity: m + 1 <= n, n + 1 <= k, IsCkMetric n, IsManifold k",
+    "symmetry: C^1 metric on a C^2 manifold"
+   ]
+  },
+  {
+   "item": "2. the geodesic spray in a chart, C^{n-1} on e.target x E",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.sprayIn",
+    "Lorentz.Metric.sprayIn_apply",
+    "Lorentz.Metric.contDiffOn_sprayIn",
+    "Lorentz.Metric.isIntegralCurveOn_sprayIn_iff",
+    "Lorentz.Metric.IsGeodesicIn",
+    "Lorentz.Metric.isGeodesicIn_iff"
+   ],
+   "hypotheses": [
+    "as item 1"
+   ]
+  },
+  {
+   "item": "3. independence of the chart, IsGeodesicOn",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.christoffelIn_change",
+    "Lorentz.Metric.IsGeodesicIn.change",
+    "Lorentz.Metric.isGeodesicIn_iff_of_mapsTo",
+    "Lorentz.Metric.IsGeodesicOn",
+    "Lorentz.Metric.isGeodesicOn_iff_isGeodesicIn",
+    "Lorentz.Metric.isGeodesicOn_iff_forall_chart"
+   ],
+   "hypotheses": [
+    "C^1 metric, C^2 manifold, g.IsStrong",
+    "UniqueDiffOn R J for the two statements on IsGeodesicOn"
+   ]
+  },
+  {
+   "item": "4. existence, uniqueness, C^{n-1} dependence, homogeneity",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.exists_localGeodesicFlow",
+    "Lorentz.Metric.geodesicFlowIn",
+    "Lorentz.Metric.isOpen_geodesicFlowDomainIn",
+    "Lorentz.Metric.contDiffOn_geodesicFlowIn",
+    "Lorentz.Metric.geodesicFlowIn_smul",
+    "Lorentz.Metric.geodesicFlowIn_zero",
+    "Lorentz.Metric.geodesicFlowDomainIn_mem_nhds",
+    "Lorentz.Metric.isGeodesicIn_geodesicFlowIn",
+    "Lorentz.Metric.velocityIn_geodesicFlowIn",
+    "Lorentz.Metric.IsGeodesicIn.eq_geodesicFlowIn",
+    "Lorentz.Metric.exists_isGeodesicOn",
+    "Lorentz.Metric.IsGeodesicOn.eqOn_tangent",
+    "Lorentz.Metric.IsGeodesicOn.eqOn",
+    "Lorentz.Metric.IsGeodesicOn.comp_affine",
+    "Lorentz.Metric.velocityOn_comp_affine",
+    "Lorentz.Metric.IsGeodesicOn.contMDiffOn"
+   ],
+   "hypotheses": [
+    "C^2 metric on a C^3 manifold, g.IsStrong: isOpen_geodesicFlowDomainIn, geodesicFlowIn_smul, geodesicFlowIn_zero, geodesicFlowDomainIn_mem_nhds, isGeodesicIn_geodesicFlowIn, velocityIn_geodesicFlowIn, IsGeodesicIn.eq_geodesicFlowIn, exists_isGeodesicOn, IsGeodesicOn.eqOn_tangent, IsGeodesicOn.eqOn",
+    "IsCkMetric n on IsManifold k, m + 1 <= n, n + 1 <= k, m : N-infinity, m != 0, g.IsStrong: contDiffOn_geodesicFlowIn, exists_localGeodesicFlow",
+    "C^1 metric on a C^2 manifold, g.IsStrong: IsGeodesicOn.contMDiffOn",
+    "no regularity of the metric beyond Metric's own, no IsStrong: IsGeodesicOn.comp_affine, velocityOn_comp_affine",
+    "UniqueDiffOn R J: IsGeodesicIn.eq_geodesicFlowIn, velocityOn_comp_affine (which also asks for unique differentiability of the preimage of J at the time), IsGeodesicOn.contMDiffOn",
+    "J an interval: IsGeodesicIn.eq_geodesicFlowIn (0 in J), IsGeodesicOn.eqOn_tangent, IsGeodesicOn.eqOn; these two also T2Space M"
+   ]
+  },
+  {
+   "item": "5. g(v,v) constant, causal character, future-directed",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.IsGeodesicOn.val_velocityOn_eq",
+    "Lorentz.Metric.IsGeodesicOn.velocityOn_eq_zero_iff",
+    "Lorentz.Metric.IsGeodesicOn.isTimelike_iff",
+    "Lorentz.Metric.IsGeodesicOn.isCausalVector_iff",
+    "Lorentz.Metric.IsGeodesicOn.continuousOn_tangent",
+    "Lorentz.Metric.IsGeodesicOn.isFutureCausal",
+    "Lorentz.Metric.IsGeodesicOn.isFutureTimelike",
+    "Lorentz.Metric.IsGeodesicOn.causalStep",
+    "Lorentz.Metric.IsGeodesicOn.timelikeStep"
+   ],
+   "hypotheses": [
+    "C^1 metric on a C^2 manifold, g.IsStrong, J an interval"
+   ]
+  },
+  {
+   "item": "Instance: Minkowski",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.isGeodesicIn_iff_affine",
+    "Lorentz.minkowski_isGeodesicOn_iff",
+    "Lorentz.minkowski_geodesicFlowIn",
+    "Lorentz.minkowski_isStrong",
+    "Lorentz.minkowski_timelikeStep_add"
+   ],
+   "hypotheses": [
+    "F any inner product space for the geodesics and the flow; F complete for minkowski_isStrong and minkowski_timelikeStep_add"
+   ]
+  },
+  {
+   "item": "Curved test: e^{2f} eta (audit round 1)",
+   "status": "closed",
+   "decls": [
+    "Lorentz.christoffel_conformal",
+    "Lorentz.conformalMinkowski",
+    "Lorentz.conformalMinkowski_isCkMetric",
+    "Lorentz.conformalMinkowski_coordIn_refl",
+    "Lorentz.conformalMinkowski_christoffelIn",
+    "Lorentz.conformalMinkowski_christoffelIn_dt",
+    "Lorentz.conformalMinkowski_not_isGeodesicOn"
+   ],
+   "hypotheses": [
+    "christoffel_conformal: eta constant with invertible flat map, on any normed space, f differentiable at the point",
+    "conformalMinkowski_christoffelIn: F complete",
+    "the last two: e^{2x}(-dt^2 + dx^2) on R x R"
+   ]
+  }
+ ],
+ "design_choice": "The spray is defined chart by chart, on e.target x E, not as a section of T(TM). ODE.contDiffOn_flow lives on open subsets of a normed space; exp is needed near the zero section, where one chart is enough because the zero vectors are stationary (geodesicFlowDomainIn_mem_nhds): in the chart exp(x, v) = (geodesicFlowIn e (1, (x, v))).1. Global statements go through IsGeodesicOn and IsGeodesicOn.eqOn.",
+ "extra_decls": [
+  "Lorentz.eqOn_of_isIntegralCurveOn",
+  "Lorentz.eq_zero_of_norm_deriv_le",
+  "Lorentz.eq_of_hasDerivWithinAt_zero",
+  "Lorentz.subsingleton_or_uniqueDiffOn",
+  "Lorentz.Metric.form_injective",
+  "Lorentz.Metric.IsStrong.completeSpace",
+  "Lorentz.Metric.dchart",
+  "Lorentz.Metric.tangentBundle_ext",
+  "Lorentz.Metric.velocityOn",
+  "Lorentz.Metric.velocityIn",
+  "Lorentz.contMDiff_form"
+ ],
+ "findings": [
+  "No definition of Lorentz/ had to change.",
+  "Lorentz.velocity is for [0, 1] only; Metric.velocityOn generalises it to a set J and agrees with it by rfl (velocityOn_Icc).",
+  "contDiff_pull is private in Lorentz/MetricRegularity.lean, so Christoffel.lean proves it again (contDiff_bilinearComp_self); one public copy would do.",
+  "Independence of the chart and item 5 need only a C^1 metric on a C^2 manifold.",
+  "Lorentz.contMDiff_form (a C^n field of bilinear forms on a vector space is a C^n section) generalises Lorentz.contMDiff_const_form of Minkowski.lean."
+ ],
+ "questions": [],
+ "not_done": [
+  "The maximal geodesic and the global domain of exp in TM are not constructed; they are not in the dispatch. IsGeodesicOn.eqOn_tangent is the uniqueness they need.",
+  "C^{n-1} dependence is stated in a chart, near a point, as dispatched, not as a map on the tangent bundle."
+ ],
+ "kb_proposals": [
+  "lean-lorentz's lakefile does not set mathlib's maxSynthPendingDepth 3: without `set_option maxSynthPendingDepth 3` the norm of E ->L E ->L E ->L R is not found.",
+  "Compare tangent vectors through Metric.tangentBundle_ext and dchart/dsymm (endomorphisms of E), never by rewriting a base point.",
+  "IsPreconnected.induction2' turns a local statement about times into one on an interval.",
+  "Pre-state `have h := HasFDerivAt.comp_hasDerivWithinAt ..` before giving it an expected type: the composition does not unify otherwise."
+ ],
+ "notes": "Axioms of the main statements: propext, Classical.choice, Quot.sound. Uses of the graduated Lorentz.MetricRegularity, Lorentz.MetricCausality (through it) and Lorentz.OdeDependence. On graduation replace LorentzScaffold.Geodesic by Lorentz.Geodesic in the imports.",
+ "audit_round_1": "Done: curved test, item 4 hypotheses, docstring of Spray.lean. contDiff_bilinearComp_self left to the master, who merges it with contDiff_pull at graduation."
+}

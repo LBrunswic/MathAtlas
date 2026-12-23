@@ -1,0 +1,113 @@
+{
+ "target": "T-lor-open-fields",
+ "package": "lean-lorentz",
+ "files": [
+  "Lorentz/OpenFields.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (print axioms on the main declarations; the file elaborates with warningAsError)",
+ "provides": {},
+ "labels": [],
+ "items": [
+  {
+   "item": "1. metrics and time orientations from functions on an open U of E, and on E",
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsLorentzForm",
+    "Lorentz.Metric.ofForm",
+    "Lorentz.Metric.ofFormOn",
+    "Lorentz.Metric.ofFormSpace",
+    "Lorentz.Metric.eq_ofForm",
+    "Lorentz.Metric.ofForm_isCkMetric_iff",
+    "Lorentz.Metric.ofFormOn_isCkMetric_iff",
+    "Lorentz.Metric.ofFormSpace_isCkMetric_iff",
+    "Lorentz.Metric.ofForm_isLocallyLipschitz_iff",
+    "Lorentz.Metric.ofFormOn_isLocallyLipschitz_iff",
+    "Lorentz.Metric.ofFormSpace_isLocallyLipschitz_iff",
+    "Lorentz.Metric.isCkMetric_iff_contMDiff_form",
+    "Lorentz.Metric.isLocallyLipschitz_iff_form",
+    "Lorentz.TimeOrientation.ofField",
+    "Lorentz.TimeOrientation.ofFieldOn",
+    "Lorentz.TimeOrientation.ofFieldSpace",
+    "Lorentz.TimeOrientation.eq_ofField"
+   ],
+   "note": "n : any element of N-infinity-omega, analytic included. Converse also proved: every metric (time orientation) on U is given by a continuous function."
+  },
+  {
+   "item": "2. restriction to W : Opens M",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.restrict",
+    "Lorentz.Metric.IsCkMetric.restrict",
+    "Lorentz.Metric.IsLocallyLipschitz.restrict",
+    "Lorentz.Metric.restrict_isCkMetric_iff",
+    "Lorentz.Metric.restrict_isLocallyLipschitz_iff",
+    "Lorentz.Metric.ofFormSpace_restrict",
+    "Lorentz.TimeOrientation.restrict",
+    "Lorentz.TimeOrientation.restrict_precausality_le_iff",
+    "Lorentz.TimeOrientation.restrict_precausality_lt_iff",
+    "Lorentz.TimeOrientation.restrict_causality",
+    "Lorentz.TimeOrientation.restrict_gluedCausality",
+    "Lorentz.TimeOrientation.precausality_le_iff_restrict",
+    "Lorentz.TimeOrientation.precausality_lt_iff_restrict"
+   ],
+   "note": "stated against Causal.imageOpens, Causal.LocalCausality.toSubtype of Causality.restrict, and Causal.GluedCausality.onOpen"
+  },
+  {
+   "item": "3. nested cones give nested relations",
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.isFutureTimelike_of_forall_isFutureCausal",
+    "Lorentz.TimeOrientation.isFutureCausal_of_isCausalVector",
+    "Lorentz.TimeOrientation.precausality_le_of_cones",
+    "Lorentz.TimeOrientation.precausality_lt_of_cones",
+    "Lorentz.TimeOrientation.precausality_eq_or_lt_of_cones",
+    "Lorentz.TimeOrientation.curveNestedOn_of_cones",
+    "Lorentz.TimeOrientation.nested_of_cones",
+    "Lorentz.TimeOrientation.precausality_of_cones_opens"
+   ],
+   "note": "the hypothesis is asked only at the points of W, for relations on open U in W; one hypothesis (future causal vectors) gives both relations"
+  },
+  {
+   "item": "instances",
+   "status": "closed",
+   "decls": [
+    "Lorentz.schwMetric",
+    "Lorentz.schwTime",
+    "Lorentz.schwMetric_isCkMetric",
+    "Lorentz.schwTime_lt",
+    "Lorentz.schwTime_nested",
+    "Lorentz.schwTime_abs_le",
+    "Lorentz.schw_instance",
+    "Lorentz.kinkMetric",
+    "Lorentz.kinkMetric_isLocallyLipschitz_not_isCkMetric"
+   ],
+   "note": "Schwarzschild (t,r) plane, r > 2m; m = 1: (0,3) << (1,3), (0,3) and (1,5) unrelated. The kink metric -(1+|x|)dt^2+dx^2 is locally Lipschitz and not C1."
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "extra_decls": [
+  "Lorentz.coordChange_opens",
+  "Lorentz.trivializationAt_form_apply",
+  "Lorentz.trivializationAt_form_opens",
+  "Lorentz.contMDiffAt_formSection_opens",
+  "Lorentz.contMDiffAt_field_opens",
+  "Lorentz.contMDiffOn_opens_iff",
+  "Lorentz.velocity_opens",
+  "Lorentz.TimeOrientation.IsArc.congr",
+  "Lorentz.TimeOrientation.isArc_opens_iff",
+  "Lorentz.TimeOrientation.exists_isArc_opens",
+  "Lorentz.imageOpens_preimageOpens",
+  "Lorentz.diagForm",
+  "Lorentz.isLorentzForm_diagForm",
+  "Lorentz.transGen_opens_iff"
+ ],
+ "kb_proposals": [
+  "An open subset W of M: tangent spaces and coordinate changes of W are those of M (coordChange_opens); compare sections, velocities and arcs with contMDiffAt_formSection_opens, velocity_opens, isArc_opens_iff.",
+  "Norm or smoothness of a scalar multiple in E ->L E ->L R fails to synthesize IsBoundedSMul / NormSMulClass: use `set_option maxSynthPendingDepth 3 in` (mathlib's own setting, not inherited by this package)."
+ ],
+ "notes": "No definition of Lorentz/ was in the way. For the consumers: (a) lean-causal's ERS theorems take a causality of the ambient M, read on U only; a metric on U gives a Causality on the manifold U, and no strict declaration turns that into a LocalCausality U (the inverse of LocalCausality.toSubtype), after which LocalCausality.extend applies; T-loc-quasilinear-causal-ladder and T-loc-quasilinear-nesting need this bridge, which is being added to lean-causal as Causal.LocalCausality.ofOpens (disclosed in SCOPE). (b) Two metrics given on two different open sets U1, U2 that agree on W in both are not compared here (FollowsSolution needs it): restricting each to W as an open set of E goes through Opens.inclusion, not treated. (c) InextensibleNestedOn is not proved here. Round 2, after AUDIT-1: imageOpens_preimageOpens is proved by Causal.imageOpens_eq_inf; it (with W explicit, first) and transGen_opens_iff moved from Lorentz.TimeOrientation to Lorentz. The comparison of restrict with the pull-back by the inclusion is in LorentzScaffold.IsometricEmbedding (Metric.restrict_eq_pullback). At graduation: DESIGN section 5, README row, root import (AUDIT-1, finding 3).",
+ "round": 2
+}

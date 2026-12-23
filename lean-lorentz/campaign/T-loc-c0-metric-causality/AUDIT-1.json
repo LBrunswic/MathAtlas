@@ -1,0 +1,75 @@
+{
+ "target": "T-loc-c0-metric-causality",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "schwdef:extension",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, as it should be. isSpacetimeExtension proves the three fields of the pinned Causal.IsSpacetimeExtension (isOpenEmbedding, range_ne_univ, chartIso along that same embedding). Weakenings (C1, continuous metrics, injective instead of embedding, finrank equality) are real. The two strengthenings (M-tilde time-oriented, orientation preserved) are disclosed; the second is removed for connected N by isSpacetimeExtension_or_dual."
+  },
+  {
+   "label": "schwlem:ExtensionLemma",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unmarked, but absent from REPORT labels although exists_leaving is presented as this lemma. Narrower than the paper: M-tilde is time-oriented (the paper's proof only orients a small neighbourhood), and the curve is a ChronalCurveOn (continuous, locally increasing for <<), not a piecewise C1 timelike curve. See findings 1 and 2."
+  },
+  {
+   "label": "schwrem:course_question_extendibility_also",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not claimed. The double cover is disclosed as absent; the narrowing of OQ-115 is stated fairly."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on both files: exit 0, no output. No lake build (dispatch). #print axioms on 23 declarations: propext, Classical.choice, Quot.sound only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/IsometricEmbedding.lean:548-552 (also :37-38, :807-808; ChronalNeighbours.lean:116)",
+   "what": "The docstrings say 'a timelike curve'; the conclusion is a Causal ChronalCurveOn. In this package timelike curves are C1 arcs with timelike velocity, and a chronal curve need not be one, so 'Sbierski's Lemma 2.17 for the metric' overstates the conclusion.",
+   "fix": "Say 'chronal curve (Causal.Causality.ChronalCurveOn)' and disclose the reading in SCOPE; or add the true form: on a preconnected M, for O open, nonempty, not univ, there are sigma = tau or tau.reverse and a single C1 arc IsArc (sigma.IsFutureTimelike) top gamma x y with gamma t in O on [0,1) and gamma 1 not in O. The auditor proved it (about 60 lines, standard axioms): a step of the TransGen chain crosses O; cut its arc at the first exit time with IsArc.subarc; on the other side use TimelikeStep.reverse."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-c0-metric-causality/REPORT.json labels; scaffold/LorentzScaffold/IsometricEmbedding.lean:7-12, :62",
+   "what": "schwlem:ExtensionLemma has no labels entry, though exists_leaving is described as Lemma 2.17. SCOPE says N is non-empty in chartIso and isSpacetimeExtension; exists_leaving asks it too. The checklist says connectedness of M is used only in isSpacetimeExtension_or_dual; preserves_or_reverses uses it (preconnected).",
+   "fix": "Add the label as partial with its two readings (M-tilde time-oriented; chronal curve), cite Lemma 2.17 in the Source line, and complete the two lists."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/ChronalNeighbours.lean:56",
+   "what": "tarentin_of_chronalNeighbours duplicates Causal.Causality.ChronalNeighbours.tarentin of the pin: same hypothesis, same conclusion. The pin's module has no olean, but its source elaborates without error against this package.",
+   "fix": "At graduation build Causal.ChronalTarentin, import it, delete the copy, and use tau.causality_chronalNeighbours.tarentin. Drop the SCOPE item and the extra_decls entry."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/IsometricEmbedding.lean:575-598, :677, :711, :785; OpenFields.lean:102-120, :407, :552",
+   "what": "Two constructions of the metric on an open subset with no lemma relating them, and two proofs of the same trivialization formula.",
+   "fix": "Keep Metric.restrict / TimeOrientation.restrict for open subsets (definitional values, regularity lemmas) and Metric.pullback for general local diffeomorphisms. Import OpenFields in IsometricEmbedding and add g.restrict W = g.pullback Subtype.val _ ; it compiles, from the lemma mfderiv Subtype.val x v = v, as do (g.restrict W).IsIsometricMap g Subtype.val, PreservesTimeOrientation, equality of the two fields, and IsSpacetimeExtension for restrict. State opens_isSpacetimeExtension and the slab with restrict. Keep trivializationAt_form_apply and derive trivializationAt_form from it (compiles, by comparing TangentBundle.symmL_trivializationAt with symmL_trivializationAt_eq_core)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/IsometricEmbedding.lean:851-857",
+   "what": "The docstring lists 'a local diffeomorphism' and 'the pulled back Minkowski metric'; the statement is an existential that exposes neither. Both are true of the witness (expPlane_isLocalDiffeomorph, Metric.pullback).",
+   "fix": "Point the docstring to expPlane_isLocalDiffeomorph, or state the theorem for expPlane and (minkowski R).pullback."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/IsometricEmbedding.lean:37",
+   "what": "Line of more than 100 characters.",
+   "fix": "Rewrap."
+  }
+ ],
+ "graduation": [
+  "build Causal.ChronalTarentin in the pin",
+  "ChronalNeighbours",
+  "OpenFields (subject to its own audit)",
+  "IsometricEmbedding, importing Lorentz.ChronalNeighbours and Lorentz.OpenFields, with the identification lemma"
+ ]
+}

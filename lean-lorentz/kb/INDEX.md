@@ -13,3 +13,7 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0005](entries/0005-past-from-future.md) | pattern | The past is the future of the reversed orientation |
 | [0006](entries/0006-metric-name-clash.md) | pitfall | Inside namespace Lorentz, Metric means Lorentz.Metric |
 | [0007](entries/0007-ode-flow.md) | pattern | Smooth dependence of an ODE on the initial point: ODE.contDiffOn_flow |
+| [0008](entries/0008-inverse-function-theorem-on-manifolds.md) | pattern | The inverse function theorem on manifolds: Lorentz.isLocalDiffeomorphAt_of_mfderiv |
+| [0009](entries/0009-open-subset-of-a-manifold.md) | pattern | An open subset W of M has the tangent spaces and coordinate changes of M |
+| [0010](entries/0010-max-synth-pending-depth.md) | pitfall | Norms on E →L E →L ℝ: set_option maxSynthPendingDepth 3 |
+| [0011](entries/0011-geodesics-chart-by-chart.md) | pattern | Geodesics: work in a chart, glue by uniqueness; time statements by preconnectedness |
