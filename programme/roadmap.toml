@@ -3476,13 +3476,14 @@ kind = "localisation"
 model = "smooth-lorentz"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 4
 depends = ["T-lor-geodesics", "T-lor-ode-dependence"]
 evidence = "2026-12-23: part (ii) of T-lor-exp-convex. It combines the spray of T-lor-geodesics and the dependence on initial data of T-lor-ode-dependence with mathlib's inverse function theorem. Consumer of its own: Sbierski 1309.7591 Lemma 3.1 (T-loc-vacuum-rigid-germ), for which normal neighbourhoods suffice. 2026-12-23 (planning run after the wave of 6): ready; T-lor-geodesics and T-lor-ode-dependence are done (ce9ff158, 8991c919). The exponential map is not a section of T(TM): the title gives it in a chart, where the zero vectors are stationary (Lorentz.Metric.geodesicFlowDomainIn_mem_nhds). The auditor of T-lor-geodesics proved the derivative in a scratch file (campaign/T-lor-geodesics/AUDIT-1.json, item 7): from geodesicFlowIn_smul, exp_e(x, t v) = (geodesicFlowIn e (t, (x, v))).1, whose derivative at t = 0 is v; from geodesicFlowIn_zero, exp_e(x, 0) = x; ODE.fderiv_flow_of_eq_zero gives the whole derivative of the flow. Regularity: contDiffOn_geodesicFlowIn. Then ContDiffAt.toOpenPartialHomeomorph for (x, v) ↦ (x, exp_e(x, v)). Independence of the chart: isGeodesicIn_geodesicFlowIn, isGeodesicIn_iff_of_mapsTo, IsGeodesicOn.eqOn. An instance: Minkowski, exp(x, v) = x + v (minkowski_geodesicFlowIn). Consumers, all waiting on it: T-lor-convex-nbhds, T-lor-gauss-lemma, T-loc-vacuum-rigid."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after the wave of 2026-12-23)"
+commit = "af1a2fb5"
 
 [[target]]
 id = "T-lor-convex-nbhds"
@@ -3573,7 +3574,7 @@ kind = "localisation"
 model = "lipschitz"
 provides = ["locally_push_up", "push_up", "causally_open", "causally_plain"]
 package = "lean-lorentz"
-status = "active"
+status = "done"
 depends = ["T-pkg-smooth-lorentz", "T-lor-metric-causality", "T-lor-metric-regularity", "T-loc-c0-metric-causality"]
 owner = "closer"
 priority = 5
@@ -3581,6 +3582,7 @@ question = "Where do Lipschitz Lorentzian metrics live for this layer-3 lemma? (
 evidence = "DEC-168 (OQ-16, OQ-28): add targets to prove plainness for E_α, E_0 and Lipschitz metrics (layer 3). KB: references/sbierski/notes/chrusciel2012lorentzian.md (Th. 1.20: '(ii) C 0,1 metrics are causally plain'; C^{0,α} metrics bubble for α < 1). C&G's plainness is ∂Ǐ^±(p, U) = ∂J^±(p, U), which the closer matches to defi:causalement_plat, Int J^±_U(A) ⊂ closure I^±_U(A) (Causal.Causality.CausallyPlain). DEC-147 rules a package of SMOOTH time-oriented Lorentzian manifolds, so a non-smooth metric is beyond its ruled scope. Which representation carries Lipschitz metrics is a package question, hence needs-ruling. ETT's cor:K_lorentzien (OQ-28) carries plainness or push-up as a hypothesis of Causal.Causality.K_lorentzien, and a Lipschitz discharge would supply it. Once ruled, in reading (a) it depends on the package's causal curves (T-lor-metric-causality). 2026-11-23 (planning run after wave 31): T-loc-c0-metric-causality asks the same question for C⁰ metrics, Sbierski 1507.00601's extensions; one answer may serve both. 2026-12-22: ruled by DEC-310, reading (a): in the package Lorentz, on manifolds. Planned behind the package and its smooth causality. 2026-12-23: checked against lean-lorentz/docs/DESIGN.md § 4 (DEC-310). It starts from lean-causal's model, in the pin: Causal.LipschitzMetric.{causality, pushUp, causallyPlain} on ℝ^{1+n} (Causal/PlainnessModels). What remains is the passage to a manifold with E finite-dimensional. (1) Near a point, the coefficients of a locally Lipschitz g in a chart (T-lor-metric-regularity), composed with the nearest-point retraction onto a closed ball, are a LipschitzMetric that agrees with g on the ball. (2) On opens of the ball, ≤ of the package (C¹ arcs) is contained in the model's (Lipschitz paths) and ≪ is the same, so push-up passes down: x ≤ y ≪ z gives x ≪ z. This is locally_push_up. Causal.IsLipschitzLorentzian is not met as it stands, since its ChartIso asks the two ≤ to be equal, which is not proved. (3) push_up by Causal.Causality.CausallyArcConnected.pushUp_of_locallyPushUp, and causally_plain by PushUp.causallyPlain_of_chronalNeighbours, with the chronal neighbours of T-loc-c0-metric-causality. So push_up is provided too, for every C¹ or smooth metric as well, with no exponential map: this is why the priority rises. 2026-12-23 (planning run after the wave of 6): ready; its four dependencies are done. The `question` above is answered (DEC-310, reading (a)). OQ-180 (which ≤ is of record below C¹) does not block it: the statement is about the ≤ of the package, and what passes from the Lipschitz ≤ to the smaller C¹ one is the same argument in either answer. Step (1) with the tools that exist now: in a chart e at p, the coefficients on a ball B of e.target give a metric Lorentz.Metric.ofFormOn, locally Lipschitz (ofFormOn_isLocallyLipschitz_iff), and the chart, being isometric, is a causal isomorphism onto it (Lorentz.Metric.IsIsometricMap.chartIso, with Metric.pullback); a linear isomorphism E ≃ ℝ^{1+n} carries B to the model. Step (2) compares, on opens of B, the C¹ arcs with Causal.LipschitzMetric.IsCausalPath and IsTimelikePath of a LipschitzMetric that agrees with the coefficients on B. The model asks a global g and a global T: extend both by the retraction onto a smaller closed ball. causally_open follows from push_up and chronal_neighbours by the ladder. An instance that is not C¹: Lorentz.kinkMetric."
 added = "2026-11-22"
 proposed_by = "programme-planner (planning run on the author's rulings DEC-147–206, d1c40af)"
+commit = "af1a2fb5"
 
 [[target]]
 id = "T-loc-c0-globally-hyperbolic"
