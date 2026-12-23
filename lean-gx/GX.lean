@@ -3,6 +3,7 @@ import GX.Topology.Portly
 import GX.Topology.PortlyExamples
 import GX.Topology.AnnulusDisk
 import GX.Topology.EndsFrontier
+import GX.Topology.AnnulusFill
 import GX.Topology.UniversalCover
 import GX.Structure.Basic
 import GX.Structure.Developing
@@ -237,6 +238,7 @@ import GX.BBS.HSRegionFrontier
 import GX.BBS.HSPhotonSidesApex
 import GX.BBS.HSPhotonSides
 import GX.BBS.HSAnnulusSides
+import GX.BBS.HSAnnulusFill
 import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSPosposLeafPast
 import GX.BBS.HSPosposLeafCover

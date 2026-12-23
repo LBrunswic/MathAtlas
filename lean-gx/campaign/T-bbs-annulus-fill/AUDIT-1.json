@@ -1,0 +1,57 @@
+{
+ "target": "T-bbs-annulus-fill",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(none) part (1), topology",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "nonempty_plane_of_annulusEnd has the roadmap's hypotheses and no other (T2 X, IsCompact (closure U), x ∉ U, annulusEnd e b = {x}, x ∉ annulusEnd e (!b)); U is not assumed open; the topology on insert x U is the subspace one. nonempty_plane_iff is a true iff for U open, for any fixed parametrisation e. onePoint_not_plane: every hypothesis but the second one on the ends holds, both ends are {∞} for every e, and the conclusion fails. onePoint_complex_ends is concrete (ℂ ∖ {0} in OnePoint ℂ)."
+  },
+  {
+   "label": "(none) part (2), regions of a singular HS-surface",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "isOpenDisk_insert: the roadmap statement, weaker hypotheses (closure U compact, degree only at x). isHoleRegion_of_annulus: proved through Or.inr, x ∉ T, x extreme BTZ-like, IsOpenDisk (insert x T), as l.2184-2185; no degree, positivity or causality hypothesis. hypCompletion_isOpenDisk_iff: an iff with ∃! x, x ∈ closure H ∧ IsCuspidalAt A x, IsCuspidalAt being word for word the condition of hypCompletion (type .cuspidal b', either sign); only closure H is assumed compact. exists_extreme_fill b is concrete for both b and gives the region, its end at the photon, the hole region, and the hyperbolic statement with -p̄ as its one cuspidal point. hs2_insert_not_isOpenDisk is a correct negative instance. two_isolated_sphere: see two_isolated_sphere_decision."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Both files typecheck with lake env lean -DwarningAsError=true. #print axioms on 30 declarations, all 16 the REPORT lists among them: propext, Classical.choice, Quot.sound. No lake build was run, as dispatched."
+ },
+ "two_isolated_sphere_decision": {
+  "decision": "keep, with its disclosure",
+  "reason": "Not vacuous as mathematics (auditor's paper argument, not compiled). De Sitter example: p = (1,1,0), q = (-1,1,0), v = (0,1,1), Q = -t²+x²+y². B(p,q) = 2, B(p,v) = B(q,v) = 1, Q(v) = 2, Q(p) = Q(q) = 0, so Q(ap+bq+cv) = 2c²+4ab+2ac+2bc > 0 on the closed cone except on the rays of p and q: the triangle without p, q lies in dS². The side normals are space-like, so the sides are time-like. In its double the products of two side reflections are parabolic at p and q (trace 3, computed) and hyperbolic at v (trace 35). Punctured neighbourhoods of p̄ and q̄ are de Sitter, so both are extreme BTZ-like of degree 0; v̄ is a tachyon, in dsPart. The de Sitter region is the sphere minus {p̄, q̄}, an annulus with two isolated photons in its closure. It is case (4) with both singularities extreme (l.2191-2193). Hyperbolic example: the double of a hyperbolic triangle with two ideal vertices.",
+  "strict_library": "Not an instance of what is there: GX.DSTriangle requires Q(v i) = 1 and GX.HypTriangle requires Q(v i) = -1, so neither double has a photon vertex. The doubling of GX/Lorentz/DSTriangleDouble.lean is the model to adapt; links of type .extremeBTZ at the two photon vertices would have to be built."
+ },
+ "finding_l2221": "Fair. It claims no error in the paper, says which step is confirmed and that « closed disk » also needs the other end.",
+ "scope": "Clean for this target: only the two dispatched files and the campaign directory. No tracked file of lean-gx is modified. HSRegionGraph.lean, HSLeafNotTrapped.lean and their campaign directories belong to the other targets of the wave. AnnulusFill.lean imports only GX.Topology.EndsFrontier.",
+ "name_clashes": "None: GX has no namespace AnnulusFill or HSAnnulusFill, and no declaration with the names checked.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusFill.lean:33-35",
+   "what": "The bullet on two_isolated_sphere omits a hypothesis of the theorem: no singularity of degree ≥ 4 at x and at y (hhdx, hhdy).",
+   "fix": "* **Both ends at a point.** `two_isolated_sphere`: two different isolated photons in the closure of an annular region `U`, with no singularity of degree `≥ 4` at either: `closure U = insert y (insert x U)` is open and homeomorphic to `𝕊²`, and is the whole surface if that is connected."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HSAnnulusFill.lean:58-62",
+   "what": "SCOPE (b) is true but leaves open whether the statement is vacuous. An explicit candidate exists, and the strict doubles do not cover it.",
+   "fix": "* **(b)** `two_isolated_sphere` has **no instance here on an HS-surface**: no annular region with two isolated photons in its closure is constructed in this file. Its topological content has one, `GXScaffold.AnnulusFill.onePoint_complex_ends`. A candidate, not formalized: the double of the triangle with vertices the photons `(1, 1, 0)`, `(−1, 1, 0)` and the de Sitter point `(0, 1, 1)` (coordinates `(t, x, y)`), whose sides are time-like. `GX.DSTriangle` does not cover it: its vertices satisfy `Q = 1`. In `hypCompletion_isOpenDisk_iff` the case of two cuspidal points is excluded by the same argument."
+  }
+ ],
+ "master_text": {
+  "verdict": "true, three wording corrections",
+  "sentences": [
+   "« if no singularity at x has degree ≥ 4 »: true; the Lean assumes closure U compact rather than the surface compact.",
+   "« so an annular de Sitter region with an extreme BTZ-like point [...] »: « so » suggests that the degree hypothesis is inherited. isHoleRegion_of_annulus has none.",
+   "« exactly when its closure has one cuspidal point »: must read « exactly one »; « its » is ambiguous between H and H̄.",
+   "« The theorem is not proved. »: true."
+  ],
+  "should_read": "T-bbs-annulus-fill (2026-12-23): on a compact singular HS-surface, an open annulus region with an isolated photon x in its closure becomes an open disc once x is added, if x has no singularity of degree ≥ 4 (isOpenDisk_insert). At an extreme BTZ-like point no degree hypothesis is needed: an annular de Sitter region with such a point in its closure is a hole region in the second sense of l.2184–2185 (isHoleRegion_of_annulus). For an annular hyperbolic region H, H̄ is an open disc exactly when the closure of H contains exactly one cuspidal point (hypCompletion_isOpenDisk_iff) (GX/Topology/AnnulusFill.lean, GX/BBS/HSAnnulusFill.lean). The theorem is not proved."
+ }
+}
