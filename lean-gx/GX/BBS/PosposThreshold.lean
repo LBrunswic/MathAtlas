@@ -5,7 +5,7 @@ import GX.BBS.PosposReturnMap
 
 Research target `T-bbs-pospos-threshold` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 N57 § 2), a piece of (d) of T-bbs-pospos-surgery: the exact threshold of the return map behind
-the last sentence of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2167–2171), in pure
+the last sentence of `bbsrem:pospos` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2169–2171), in pure
 `SL(2,ℝ)` acting on `ℝP¹`. `GX.BBS.PosposReturnMap` proved destruction above `coth(ζ/4)` and
 survival below `tanh(ζ/4)`; this file closes the elliptic range and both parabolic values: the
 threshold is `tanh(ζ/4)`, sharp. No label is marked: `bbsrem:pospos` (unmarked) claims the

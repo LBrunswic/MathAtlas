@@ -67,7 +67,7 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
 | « positive » (l.1862, l.2058) | ✗ left out of `HyphypHyps`; `IsPositive ∧ ¬ IsPositiveGlue` in the conclusion of the theorem |
 | « a de Sitter component », « a hyperbolic region » | ✓ `T ∈ A.dsRegions`, `H ∈ A.hypRegions b`, either sign |
 | « adjacent [...] along a circle of photons $C$ » | ✓ DEC-314 (a): `GX.PosposBothAssembly.IsAdjacentAlong` |
-| « the completion $\bar{H}$ » (l.1941–1942) | ✓ DEC-314 (b): `hypCompletion`; that it is open is not proved in general |
+| « the completion $\bar{H}$ » (l.1941–1942) | ✓ DEC-314 (b): `hypCompletion`; that it is open is `GX.PhotonSides.isOpen_hypCompletion` (`GX.BBS.HSPhotonSides`) |
 | « not homeomorphic to the disk » | ✓ `¬ Nonempty (H̄ ≃ₜ EuclideanSpace ℝ (Fin 2))` (DEC-314 (c)); it implies `¬ IsOpenDisk H̄` |
 | « $T$ is a disk containing exactly one BTZ-like singularity » | ✓ `IsOpenDisk T ∧ ∃! x, x ∈ T ∧ A.IsBTZLikeAt x` |
 | « the boundary of $T$ in $\Sigma$ is the disjoint union of $C$ and one extreme BTZ-like singularity » | ✓ `∃ x ∉ C, A.IsExtremeBTZLikeAt x ∧ frontier T = insert x C`, either sign |

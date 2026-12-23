@@ -15,7 +15,7 @@ builds DEC-297's surface, its symmetry and its two surgered regions. 0 `sorry`, 
 > HS-surface made of one annular past hyperbolic region connected to one annular future hyperbolic
 > region by two de Sitter regions isometric to the region $T' = W/\langle\gamma_{0}\rangle$ appearing
 > in the proof of Proposition~\ref{pro.hyphyp}. [...] Cut along $L$, and glue back by a parabolic
-> isometry fixing $x$ and $y$. (l.2162–2166)
+> isometry fixing $x$ and $y$. (l.2162–2167)
 
 DEC-297 (delegated): « the surface of record is the regular HS-torus hsTorusQuotient with DEC-296's
 parabolic surgery made in each of its two de Sitter components, the second being the image of the

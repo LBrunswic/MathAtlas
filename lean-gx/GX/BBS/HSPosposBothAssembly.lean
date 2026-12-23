@@ -66,8 +66,13 @@ not here. 0 `sorry`, standard axioms only.
   `L` is the quotient by `δᵏ g` (l.896, for space-like circles) and is positive when `g x ≥ x`
   (l.915; l.919–921 for light-like ones): read with `g` in the holonomy of a lifted developing pair,
   this is `IsPositive`. The light-like surgery of l.1445–1447 is positive iff the gluing map sends
-  `L⁺` into its causal past, which supports the convention of record (DEC-232); l.1304–1305, in the
-  tachyon surgery, calls the gluing map « the inverse of the holonomy ». For `λ < −tanh(ζ/4)`, `S̄₂`
+  `L⁺` into its causal past, which supports the convention of record (DEC-232). So does the
+  tachyon surgery, by reading: the `γ` of l.1303–1305 glues the future copy into the past copy, so
+  « `γ` is the inverse of the holonomy » says that the holonomy is the gluing map of l.1286–1293. In
+  Lean, under that rule, the criterion of l.1307–1309 for a future-oriented ray holds for
+  `IsPositiveGlue` (`GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2`) and fails for `IsPositive`
+  (`GX.not_cuttachyon2_future_printed`); for the clause of l.1309–1310 (past-oriented ray) it is the
+  opposite (`GX.not_cuttachyon2_past_printed`). For `λ < −tanh(ζ/4)`, `S̄₂`
   is causal, is not positive in the convention of record, and is positive in the other. So the
   hypotheses « positive, causal » of `bbsprop:hyphyp` (l.2058) hold of it in one convention and not
   in the other: were its conclusion shown to fail on `S̄₂`, which is not done here, `S̄₂` would show

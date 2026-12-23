@@ -64,10 +64,11 @@ standard axioms only; imports the strict `GX.BBS.KStructureQuotient`, `GX.BBS.Ad
 
 * **(a) Not here** (roadmap « Not asked »): the fundamental domain `W̄ ∖ P₁`
   (`GX.BBS.AdSBTZFundamental`), the isometry of the regular part of `ℬ` with `E/⟨γ₀⟩`
-  (`GX.BBS.AdSBTZRegularPart`), the singular spacetime `ℬ`, a Causality on the quotient.
+  (`GX.BBS.AdSBTZRegularPart`), the singular spacetime `ℬ` (its space is
+  `GX.BBS.AdSBTZSpace`, its singular structure `GX.BBS.AdSBTZSingular`), a Causality on the quotient.
 * **(b) Not here** (`GX.BBS.AdSBTZTopology`): « homeomorphic to the product of the annulus by the real line »
   (l.1385–1386). The invariants `(x₀, y₁, φ)` identify `E` with `{x₀² − y₁² < 1} × ℝ` and the
-  quotient with `{x₀² − y₁² < 1} × S¹`; the homeomorphism is not built.
+  quotient with `{x₀² − y₁² < 1} × S¹`; the homeomorphism is not built here.
 * **(c) Normalisation.** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)).
 * **(d) The instance.** `AdSBTZDomain ζ` is a type synonym so that the `ℤ`-action, which depends on
   `ζ`, is an instance on a type of its own: it never meets `adsDeckMulAction` on `AdSCover d`.

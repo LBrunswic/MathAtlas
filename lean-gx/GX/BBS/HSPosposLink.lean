@@ -17,7 +17,7 @@ this piece. 0 `sorry`, standard axioms only.
 > point $y$ in the future boundary component. Cut along $L$, and glue back by a parabolic isometry
 > fixing $x$ and $y$. The main argument in the proof above is that if this surgery is performed in
 > the positive way, so that $x$ and $y$ become positive tachyons, then the resulting spacetime still
-> admits two CCC, leaves of the foliation $\cF_{2}$. (l.2165–2168)
+> admits two CCC, leaves of the foliation $\cF_{2}$. (l.2165–2169)
 
 ## Main declarations (namespace `GX.PosposLink`, all proved)
 
@@ -56,7 +56,7 @@ this piece. 0 `sorry`, standard axioms only.
 
 ## Hypothesis checklist
 
-| roadmap / N57 § 3 / l.2165–2168 | here |
+| roadmap / N57 § 3 / l.2165–2169 | here |
 |---|---|
 | `x` light-like, `HS.region x = bdPiece b` | ✓ `hx`, `hb` |
 | `γ ∈ Γ_x` (the vector stabiliser), `γ ≠ 1` | ✓ `hA` (for the flag: `γ = nullBoost s`, `s ≠ 0`, no loss: `exists_nullBoost_flag`) |
@@ -67,7 +67,7 @@ this piece. 0 `sorry`, standard axioms only.
 | `Δ` any developing data | ✓ every `Δ` |
 | (4) `u₀ = baseU`, `x = −u₀`, `γ = parab λ`, `λ ≠ 0` | ✓ (`suspSeg_cutDir` for every `u ∈ ∂ℍ²₊`) |
 | « glue back by a parabolic isometry fixing `x` and `y` » (l.2167) | ✓ `P_λ` fixes the vectors `±u₀`, so it is in `Γ_x` |
-| « positive way », « negative way » (l.2167–2168) | ⚠ not read: both signs are stated (SCOPE (b)) |
+| « positive way », « negative way » (l.2168–2169) | ⚠ not read: both signs are stated (SCOPE (b)) |
 
 ## SCOPE (disclosed)
 
@@ -75,18 +75,18 @@ this piece. 0 `sorry`, standard axioms only.
   neighbourhood of the meridian, T-bbs-pospos-complete); which side of the cut is glued by `P_λ`
   and hence whether the link's lifted holonomy is `δ² g` for the lift of `P_λ` or of `P_λ⁻¹` in
   `HSPosposGlue`'s convention (N57 § 4); the foliations and the return map.
-* **(b) Not decided.** Which flag is the printed « positive way » / « negative way » (l.2167–2168,
+* **(b) Not decided.** Which flag is the printed « positive way » / « negative way » (l.2168–2169,
   the author's). In the library's convention `.lightlike b true` is « library-positive », i.e.
   negative in the convention of record (DEC-232; lean-gx kb 0303,
   `GX.GammaLinkCircle.HasType.spacelike_true_not_isPositiveGlue`).
-* **(c) Terminology (imprecise, not refuted).** l.2167 says `x` and `y` « become positive
+* **(c) Terminology (imprecise, not refuted).** l.2168 says `x` and `y` « become positive
   tachyons »; the paper calls tachyons the space-like singularities of degree `2` (l.537, l.1370),
   while the link at the photon `x` is light-like of degree `2` and never space-like
   (`hasType_spacelike_absurd`). The reading taken: « tachyons » there means the light-like
   singularities of degree `2` (l.1407: « similar to that of space-like singularities of degree `2`
   (tachyons) »).
 * **(d)** `x` and `y` carry the same flag (`HasType.antipode` keeps the sign), consistent with
-  l.2167's one sign for both points.
+  l.2168's one sign for both points.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `IsOpenEmbedding.of_continuous_injective_isOpenMap`, `IsOpenEmbedding.toOpenPartialHomeomorph`,

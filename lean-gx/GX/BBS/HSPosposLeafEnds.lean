@@ -1,7 +1,7 @@
 import GX.BBS.HSPosposSurvival
 
 /-!
-# The pospos surgery for `λ < −tanh(ζ/4)`: every future `1`-leaf through the cut leaf returns finitely often, then runs to a photon of the future photon circle or to the end `B_ζ u₀` of the exit arc
+# The pospos surgery for `λ < −tanh(ζ/4)`: every future `1`-leaf through the cut leaf returns finitely often, then runs to a photon of `regPiece .bdPlus` or has the last twisted label the end `B_ζ u₀` of the exit arc
 
 Research target `T-bbs-pospos-leaf-future` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md`
 N60 § 3, N59 § 4): the future half, on the cut leaf, of the sentence of `bbsrem:pospos`

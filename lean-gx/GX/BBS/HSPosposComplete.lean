@@ -73,10 +73,10 @@ piece (c2) of T-bbs-pospos-surgery: the surgered surface of `bbsrem:pospos`
   the regular part `completed ∖ {x̄, ȳ}` and DEC-296's `GX.PosposGlue.Space`.
 * **(b) P versus P⁻¹: fixed.** The link of record is `ℝ/⟨δ² g⟩` with `g` the lift with a fixed
   point of `P_λ` (`GX.PosposLink.gammaPar λ`), in `HSPosposGlue`'s convention and with `θ` oriented.
-* **(c) Not decided.** Which sign of `λ` is the printed « positive way » (l.2167–2168, the author's;
+* **(c) Not decided.** Which sign of `λ` is the printed « positive way » (l.2168, the author's;
   N56 § 5 (c), N57 § 9); both signs are stated. The foliations, closed leaves and causality of the
-  completed surface (l.2167–2171) are not here (T-bbs-pospos-leaf-return, T-bbs-pospos-surgery).
-* **(d) Terminology** as in `GX.BBS.HSPosposLink` SCOPE (c): « positive tachyons » (l.2167) read as
+  completed surface (l.2168–2171) are not here (T-bbs-pospos-leaf-return, T-bbs-pospos-surgery).
+* **(d) Terminology** as in `GX.BBS.HSPosposLink` SCOPE (c): « positive tachyons » (l.2168) read as
   light-like singularities of degree `2`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;

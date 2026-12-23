@@ -1,0 +1,102 @@
+{
+ "target": "T-bbs-pospos-counterexample",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "bbsrem:pospos",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Nothing on the remark beyond exists_conclusionFails; unmarked. SCOPE (g) quotes l.2131-2146, l.2167-2171, l.1286-1293, l.1445-1447 and the literal definition with the right lines and signs, and says that it is a reading and not a decision."
+  },
+  {
+   "label": "bbsprop:hyphyp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked. hyphyp_statement_of_record re-read against l.1862, l.1941-1942 and l.2058-2062: faithful, « positive » left out and both readings stated. Assembled, IsAdjacentAlong, IsOpenAnnulus unfolded; SCOPE (g)'s three iffs are the fields isPositiveGlue_iff, isPositive_iff, isCausal_iff."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "taskset -c 0-11 lake env lean -DwarningAsError=true on each strict file: exit clean, no output. collectAxioms over every constant of the module (imported from GX): only propext, Classical.choice, Quot.sound. No lake build, as dispatched."
+ },
+ "previous_findings": [
+  "1 upward import: fixed (AnnulusDisk imports GX.Topology.PortlyExamples only; not_isOpenDisk_of_isOpenAnnulus and not_isOpenDisk_deSitter are in HSHyphypNonPositive, statements unchanged in content)",
+  "2 exists_extreme_hyphyp: fixed (T ∈ dsRegions, H ∈ hypRegions (!b) stated)",
+  "3 btz_hyphyp and extreme_hyphyp: fixed (hypRegions ε = {H}, hypRegions (!ε) = ∅, H an open annulus, H̄ = H, p̄ ∈ T its one BTZ-like point; dsRegions = {T}, hypRegions (!b) = {H}, hypRegions b = ∅, the cuspidal link at −p̄): each docstring claim is now in the statement",
+  "4 SCOPE (f) and the « oriented » row: fixed; l.1867-1868, l.1896, l.2074 right"
+ ],
+ "graduation": "git status shows no strict or scaffold file of lean-gx modified by this target. No GXScaffold left in the strict files; every fully qualified `GX.…` name of their docstrings resolves in the environment of `import GX` (namespaces and modules aside); GX.lean imports the module; no scaffold copy remains.",
+ "findings": [],
+ "master_text": {
+  "verdict": "major",
+  "findings": [
+   {
+    "severity": "major",
+    "where": "registers/DECISIONS.md:513 (OQ-179)",
+    "what": "The two sides are not stated fairly, and one piece of evidence is on the wrong side. After the literal reading the row adds « and l.1304-1305 calls the gluing map « the inverse of the holonomy » », as if against the convention of record. But the γ of l.1303-1305 glues the FUTURE copy of r into the PAST copy, whereas the gluing map of l.1286-1293 and l.1445-1447 takes a point reached from the past to the point from which the curve continues, i.e. past copy to future copy. The two are inverse to each other, so l.1304-1305 says that the holonomy is the gluing map of l.1286-1293: it supports the convention of record. The library proves it: GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2 (GX/BBS/HolonomyBridge.lean) gives the clause l.1307-1309 for a future-oriented r, under the printed rule, for IsPositiveGlue; for IsPositive that clause fails (GX.not_cuttachyon2_future_printed); and HSLinkRemarks.lean:176-177 says that l.1304's sentence « holds in the paper's convention ». The row also gives l.1445-1447 as the only support of the convention of record, and omits l.1229-1233, l.1286-1293, the sign step of the printed proof (l.2131-2146) and the remark's own l.2167-2171, which HSHyphypNonPositive SCOPE (g) and the bbsprop:hyphyp row do list. The author would decide on a misplaced and incomplete list.",
+    "fix": "Remove l.1304-1305 from the literal side and move it to the side of record with the direction of γ said. Add l.1229-1233, l.1286-1293, l.1308-1309, l.2131-2146 and l.2167-2171 to that side (reading, not formalized, except l.1308-1309), and note that the past-oriented clause l.1309-1310 fails there (GX.not_cuttachyon2_past_printed). Literal side: l.733-740, l.896-901, l.915, l.919-921. The same misplaced sentence is in GX/BBS/HSPosposBothAssembly.lean:69-70 (SCOPE (a))."
+   },
+   {
+    "severity": "minor",
+    "where": "registers/DECISIONS.md:513 (OQ-179)",
+    "what": "« once the conclusion of bbsprop:hyphyp is proved to fail on S̄₂ (T-bbs-pospos-counterexample) » is out of date: it is proved (GX.HyphypNonPositive.hyphyp_statement_of_record).",
+    "fix": "Say that it is proved, and cite the declaration."
+   },
+   {
+    "severity": "minor",
+    "where": "registers/DECISIONS.md:326 (DEC-315)",
+    "what": "« BBS § 3.6 » is wrong: « Geometric description of HS-singularities and AdS singular lines » (l.1135) is the seventh subsection of its section, § 3.7, as DEC-317 and the Lean files say; round 1 of T-bbs-ads-btz-space had noted it. The row also does not say in which space the closure of W is taken; « the two singular lines » implies ũAdS₃.",
+    "fix": "Correct to § 3.7 by the register's own procedure for an accepted row, and add « the closure of W in ũAdS₃ »."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml:273 (bbsprop:hyphyp, paper_findings)",
+    "what": "« in the second it has every printed hypothesis » does not say that « oriented » (l.949) is argued and not formalized. The Lean checklist and the bbsdef:Hcausal finding say it.",
+    "fix": "Append « Orientation (l.949) is argued, not formalized »."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml:175 (bbsrem:open_domain_intersection_future, paper_findings, l.1375-1376)",
+    "what": "The finding speaks of points of ℬ, but what is proved (adsBTZSpace_printed) is in ũAdS₃ before the gluing, with the time-like I± only; no causality is defined on ℬ. The J± half is true and immediate (a set lies in its own J±) but is no declaration.",
+    "fix": "Add « read in ũAdS₃ before the gluing; no causality is defined on ℬ; the J± half is argued »."
+   },
+   {
+    "severity": "minor",
+    "where": "papers/bbs/certificate/curation.toml:172 (same row, notes, T-bbs-ads-btz-space)",
+    "what": "« the complement of the lines is the glued W and E/⟨γ₀⟩ (adsBTZSpace_printed) »: the declaration gives homeomorphisms, compatible with the class maps, not an identification of structures.",
+    "fix": "Write « is homeomorphic to the glued W and to E/⟨γ₀⟩, compatibly with the class maps »."
+   },
+   {
+    "severity": "minor",
+    "where": "lean-gx/GX/BBS/AdSBTZQuotient.lean:67-70 (SCOPE (a), (b))",
+    "what": "(b) points to GX.BBS.AdSBTZTopology and still ends « the homeomorphism is not built », which contradicts the pointer. (a) lists « the singular spacetime ℬ » with no pointer, although its space is now GX.BBS.AdSBTZSpace.",
+    "fix": "(b): « the homeomorphism is not built here ». (a): « the singular spacetime ℬ (its space is GX.BBS.AdSBTZSpace) »."
+   },
+   {
+    "severity": "minor",
+    "where": "lean-gx/kb/entries/1027-to-map-into-adsbtzspace-go-through-adsbt.md",
+    "what": "« its fibres being the powers of γ₀ »: the fibres are the orbits of the powers of γ₀.",
+    "fix": "Write « its fibres being the ⟨γ₀⟩-orbits »."
+   },
+   {
+    "severity": "minor",
+    "where": "lean-gx/kb/entries/1017-a-map-out-of-a-glued-chart-structure-is.md",
+    "what": "The entry does not name the lemma the library already had, GX.SingularChartStructure.isIso_of_locally_eqOn (GX.BBS.CommonSubExtension), as round 1 of T-bbs-ads-btz-regular-part noted.",
+    "fix": "Name it: agreement on the whole source of the local isomorphism, κ-structures only."
+   }
+  ],
+  "checked_ok": [
+   "curation bbsdef:Hcausal: decls, extra files, the dated notes and the finding agree with the declarations; line numbers right",
+   "curation bbsprop:hyphyp: blocked_on (l.2104-2116), decls, notes and evidence lines right, but for the orientation finding",
+   "curation bbsrem:open_domain_intersection_future: blocked_on, decls and the regular-part and line-chart notes right",
+   "DEC-317: lines, extension of DEC-315, adsBTZSpaceRegularHomeo and N62 § 3 right",
+   "DEC-318: l.1941-1942, l.2036-2038, l.2217, the printed case (1) (l.2181-2182), N62 § 4 and OQ-176 right",
+   "HSCausal.lean: the « in other words » row and SCOPE (e) right; AdSTachyonGlue.lean: the pointer to AdSBTZRegularPart right",
+   "kb 1009-1011, 1018-1020, 1023, 1028-1032: true, and the declarations they name exist"
+  ]
+ },
+ "verdict_scope": "« clean » is the verdict on the target's two Lean files; the master's text has its own verdict under master_text."
+}
