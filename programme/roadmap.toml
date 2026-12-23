@@ -3202,13 +3202,14 @@ kind = "localisation"
 model = "smooth-vacuum"
 provides = ["absolutely_minimal", "causally_arc_connected", "push_up", "tarentin", "rigid"]
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 5
 depends = ["T-loc-smooth-causal-ladder", "T-loc-vacuum-rigid", "T-abs-hoist-cbg-geometry", "T-abs-cbg-glue-hausdorff", "T-abs-cbg-restart-field", "T-lor-second-countable", "T-lor-structure-glue", "T-loc-vacuum-restart"]
 evidence = "Sbierski 1309.7591 Thms 2.7, 2.8 (Maximal_GHD2.tex:411–420, proofs 723–840); lean-causal/docs/CBG-DESIGN.md §2 (Level A fields) and §4 (the flat instance as template: Causal.CBG.flatGeometry, flat_cbg). Binder papers/sbierski-mghd rows CommonExtension, MGHD. `provides` gains rigid, germ_extension, cauchy_slice 2026-11-21: the Level-A fields A1, A3, A4 of the instance, assembled from T-loc-vacuum-rigid-germ and T-loc-vacuum-slice. Refined 2026-11-21 (planning run after wave 21): the A2 field curvesExtend of the instance is the fact on its second countable carriers (fun _ _ => Causal.Causality.curvesExtend_of_t1_secondCountable _, the auditor's probe in lean-causal/campaign/T-abs-curves-extend-second-countable/AUDIT-1.json), or defaulted once T-loc-cbg-curves-default lands; the instance does not owe it. Rescoped 2026-11-22 (planning run on DEC-147–206): DEC-147 (a): written in the new Lorentzian package. DEC-197: the instance fills the A2 fields as T-abs-hoist-cbg-geometry restates them (hence `depends`); DEC-190: A2 no longer has a curvesExtend field. Planned. Re-read 2026-11-23 (planning run after wave 30): stays planned: it waits on T-pkg-smooth-lorentz, blocked on OQ-100 (OPEN), and on T-abs-hoist-cbg-geometry, blocked on OQ-97 (OPEN). 2026-12-23: the package exists (lean-lorentz, 763b1eea; DEC-307): OQ-100 no longer blocks, and lean-lorentz is the directory, not a placeholder. T-abs-hoist-cbg-geometry is done too (e8e0bdfd; DEC-311, so OQ-97 no longer blocks): the A2 fields are eight consumed facts on globally hyperbolic spacetimes, with no curvesExtend field, and T-loc-smooth-causal-ladder supplies them for sing = ∅. 2026-12-23 (planning run after the wave of 6): what the instance owes for initial data is listed in the header of Causal/CBG/InitialData.lean (T-abs-cbg-initial-data, d127de88). The vacuum equation goes in Geometry.Str, never in the class 𝒟, or ClosedUnderExtension fails. For the class of the (M, g, ι) with ι^*g = ḡ, ι^*k = k̄: 𝒟.Nonempty and DataLocalUniqueness (Thm 2.6, cited), ClosedUnderExtension, and SurfaceRigid at one member (T-loc-vacuum-rigid) for the unique morphism only. 2026-12-23 (planning run after wave 4): two pieces are missing from the package and are not targets yet: the Ricci tensor of a C² metric (mathlib has no curvature of a manifold), and the second fundamental form of a hypersurface, for ι^*k = k̄. Neither enters the proof, which uses only that being a vacuum metric is a local property kept by isometries. So the instance can be written first for any such property of metrics, with local well-posedness as its named hypothesis, and the vacuum equation given afterwards as one case. The next planning run splits it so when T-loc-vacuum-rigid-germ and T-loc-vacuum-slice are near. 2026-12-23 (audit of T-loc-vacuum-rigid): the field glue of Causal.CBG.Geometry is false for structures carrying a Lorentz.TimeOrientation, since it is asked for every glued space, Hausdorff or not, and a global continuous timelike field need not exist there. Two routes: (a) weaken the pin's field to [T2Space Z] [ConnectedSpace Z], which is what its two consumers have (Causal/CBG/Maximal.lean:896, Ppcm.lean:735) and makes CBG stronger; the instance then needs second countability (Geroch) and a partition of unity for the orientation; (b) a structure with cones given locally. The planner makes (a) a lean-causal target of its own, to be done between two exclusive gluing groups. The other fields are proved in lean-lorentz/campaign/T-loc-vacuum-rigid/Probe.lean, in the pinned form, at n = ∞. 2026-12-23 (planning run after wave 5): correction and rescope. The Probe does not prove all the other fields: it proves isMor_mono, isMor_of_locally, isMor_id, isMor_comp, isMor_congr, isEMorphismOn_of_isMor, absolutelyMinimalOn, isMor_inv, isMor_corestrict_iff (with restrict) and rigid. Field by field, for Str = smooth time-oriented metrics of a class 𝒱: sing = ∅ and isMor_sing are immediate; the eight A2 facts and timeFunction are Lorentz.TimeOrientation.causality_geometryFacts; the two compactness fields are T-loc-smooth-causal-ladder's; secondCountable_of_cauchy is T-lor-second-countable's; transport and glue T-lor-structure-glue's, glue being false as stated until T-abs-cbg-glue-hausdorff; germExt_* and slice_* leave the interface with T-abs-cbg-restart-field, germExt_* being false for smooth metrics with no equation and circular for vacuum, and the restart is T-loc-vacuum-restart's. So this is one closer's worth: the assembly, with 𝒱 in Str, and cbg. The part on initial data, with ḡ and k̄, is split off: T-loc-vacuum-initial-data. provides loses germ_extension and cauchy_slice. 2026-12-23: T-abs-cbg-glue-hausdorff is done. The field glue is provable for smooth time-oriented metrics (its audit, by hand): atlas and metric glue with no choice, Z is then second countable by Geroch (T-lor-second-countable), and a partition of unity gives the orientation (T-lor-structure-glue)."
 added = "2026-11-20"
 proposed_by = "programme-planner (binder sbierski-mghd)"
+commit = "d006ab80"
 
 [[target]]
 id = "T-loc-quasilinear-causal-ladder"
@@ -4674,6 +4675,23 @@ proposed_by = "programme-planner (planning run of 2026-12-23, after wave 5)"
 commit = "2028db20"
 
 [[target]]
+id = "T-lor-cauchy-notions"
+title = "For an embedded spacelike hypersurface S of a smooth Lorentzian manifold, in a globally hyperbolic open set W: S is met exactly once by every inextendible timelike curve of W if and only if it is a Cauchy surface of W in ETT's sense. More generally for a locally acausal S, C² metrics"
+stream = "localisation"
+kind = "localisation"
+model = "smooth-vacuum"
+provides = []
+package = "lean-lorentz"
+status = "done"
+owner = "closer"
+priority = 3
+depends = ["T-loc-smooth-causal-ladder", "T-lor-hypersurfaces"]
+evidence = "2026-12-23: The part of OQ-184 that was cited, not proved: the paper's developments (Sbierski 1309.7591) have spacelike Cauchy surfaces, and its proofs use timelike curves, while the fields of Causal.CBG.Geometry ask ETT's Cauchy surfaces. Written in Lean by the auditor of T-loc-vacuum-geometry (lean-lorentz/campaign/T-loc-vacuum-geometry/AUDIT-2-data.json, cauchy_sketch), to be audited by another agent. Spacelike is used only for the local acausality, and cannot be dropped (Lorentz.nullStep). The ruling on OQ-184 stays the author's."
+added = "2026-12-23"
+proposed_by = "auditor"
+commit = "d006ab80"
+
+[[target]]
 id = "T-lor-structure-glue"
 title = "Smooth time-oriented Lorentzian structures glue and transport: for the structures of lean-lorentz/campaign/T-loc-vacuum-rigid/Probe.lean, the fields transport, isMor_transport and glue of Causal.CBG.Geometry, the last for a Hausdorff, preconnected glued space"
 stream = "localisation"
@@ -4715,13 +4733,14 @@ kind = "localisation"
 model = "smooth-vacuum"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-lor-hypersurfaces", "T-lor-gauss-lemma"]
 evidence = "2026-12-23: Needed for the datum (M̄, ḡ, k̄) of Sbierski 1309.7591 (papers/sbierski-mghd/legacy/orig/Maximal_GHD2.tex; KB note references/sbierski/notes/sbierski2013existence.md), Def 2.1 (:360), and to translate Thm 2.6 (:403) into the 1-jet hypothesis of T-loc-vacuum-restart. By the unit normal of T-lor-hypersurfaces and the Christoffel map of Lorentz/Geodesic. The converse uses Gaussian coordinates, that is the normal exponential map. Not on the path to cbg over a spacetime."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after wave 5)"
+commit = "d006ab80"
 
 [[target]]
 id = "T-lor-ricci"
@@ -4731,13 +4750,14 @@ kind = "localisation"
 model = "smooth-vacuum"
 provides = []
 package = "lean-lorentz"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 7
 depends = ["T-lor-geodesics"]
 evidence = "2026-12-23: The vacuum equation itself, which mathlib does not have (no curvature of a manifold). It enters T-loc-vacuum-geometry only as one class of metrics that is local and isometry-invariant; that this class has local uniqueness stays cited (Choquet-Bruhat 1952). The exterior Schwarzschild metric would be the curved test. Not on the path to cbg for a class."
 added = "2026-12-23"
 proposed_by = "programme-planner (planning run of 2026-12-23, after wave 5)"
+commit = "d006ab80"
 
 [[target]]
 id = "T-loc-vacuum-initial-data"
@@ -4747,7 +4767,7 @@ kind = "localisation"
 model = "smooth-vacuum"
 provides = []
 package = "lean-lorentz"
-status = "planned"
+status = "active"
 owner = "closer"
 priority = 8
 depends = ["T-loc-vacuum-geometry", "T-lor-hypersurfaces", "T-lor-second-fundamental-form", "T-lor-ricci", "T-abs-cbg-initial-data"]
