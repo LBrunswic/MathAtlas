@@ -1,0 +1,308 @@
+{
+ "target": "T-loc-minkowski-timelike-diameter",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Definition 2.9 is stated as printed and can be marked. The theorems on Minkowski space and the instances are right. What was wrong is in descriptions: a false sentence on the curves of the example with d = ∞, a constant given without its norm, Examples.lean without checklist and SCOPE, a stale sentence in a strict module. No false finding on the paper, no question for the author.",
+ "labels": [
+  {
+   "label": "schwdef:lorentzian_distance_function",
+   "tex_lines": [
+    349,
+    359
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "mark",
+   "declaration": "Lorentz.TimeOrientation.lorentzDist, Lorentz.TimeOrientation.timelikeDiam",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+   "notes": [
+    "Metric E M is continuous, τ a time orientation: as printed.",
+    "d has values in ℝ≥0∞. The two cases are those of the display: 0 for q ∉ I⁺(p, M), with I⁺ of Def 2.2, and the supremum over σ : [0, 1] → M otherwise. « Future directed » is Def 2.2 (1), which is said of timelike curves only.",
+    "L(σ) is the integral over [0, 1] with the derivative within [0, 1]. It exists for piecewise C^n curves, n ≠ 0 (intervalIntegrable_speedOn), so the supremum has no default value of mathlib in it. At a corner the integrand is 0: finitely many points.",
+    "diam_t(M) is of a spacetime M, as printed. For the open subsets of l.540 it is that of (U, g|_U): timelikeDiam of τ.restrict U.",
+    "Index: n is a parameter; the paper's curves are piecewise smooth, n = ∞, and the mark says so. The statement at n = ∞ needs no comparison with other n. For a general metric d_n is not proved independent of n, only non-increasing in n (lorentzDist_anti, added). At n = 0 the definition has no meaning; the theorems exclude it."
+   ]
+  },
+  {
+   "label": "schwthm:MinkInex",
+   "tex_lines": [
+    475,
+    624
+   ],
+   "faithful": true,
+   "marked_correctly": true,
+   "recommend": "no mark: partial",
+   "declaration": "Lorentz.minkowski_tendsto_lorentzDist_atTop and others",
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Minkowski.lean",
+   "notes": [
+    "Only the sentence at l.570 and Step 2.2. « Unique » is proved among all timelike curves, up to the parameter: more than among geodesics."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the five files and Probe.lean: exit 0; 29 axiom lines, all [propext, Classical.choice, Quot.sound]. No sorry, axiom or native_decide. `import Lorentz` with the module: no name clash. The patched files compile too, with the scaffold import names."
+ },
+ "checks": {
+  "length": "Additive (lorentzLength_add), so it does not depend on a subdivision: it is one integral, not a sum over pieces. Independent of the parameter for a strictly increasing change of time, differentiable off a countable set.",
+  "step_2_2_by_hand": "(Timelike) gives −m(λ(s), λ(s)) ≥ −2m(λ(s), λ(1)) + m(λ(1), λ(1)); with λ(1) = (Δ, 0), −m(λ(s), λ(1)) = Δ λ₀(s) → ∞. The paper's proof is right. The Lean's: (T − X)(T + X) ≥ δ(λ₀(s) − λ₀(r)), δ = (T − X) at r > 0, since T − X does not decrease. (FutureInex) uses completeness.",
+  "counterexample_for_the_length": "λ' = (1 + e^{−2s}, (1 − e^{−2s}) e), −m(λ', λ') = 4e^{−2s}, length 2(1 − e^{−s}) < 2; −m(λ(s) − λ(0)) = 4 s a, a = (1 − e^{−2s})/2, so d = √(2s(1 − e^{−2s})) → ∞. λ(s) − (s, s e) = (a, −a e): maximum norm ≤ 1/2, Euclidean norm ≤ √2/2.",
+  "future_inextendible_on_half_line": "Not a question for the author. If b = ∞ is allowed in Def 2.10, a continuous extension to I ∪ {∞} is a limit as s → ∞. If not, the curve is first reparametrised, and futureExtendible_comp_iff gives the same condition. The curation of Def 2.10 already records the precision. Step 2 itself uses the curve over [-1, 0), where Def 2.10 applies as printed (second theorem).",
+  "instances": "d(0, (2, e)) = √(4 − 1) = √3. Null line: 0, no timelike curve. Slab: d ≤ difference of times < a, and vertical segments give a − 2δ. Funnel, −e^{2y}dt² + dy²: along c, e^{2y} = 1/q, q(±2) = 1, −g(c', c') = (4q − q'²)/(4q²) ≥ 3/(4q) since q'² ≤ q; q ≤ (5/4)t² for t ≥ ε, so the length is ≥ log(2/ε)/4 → ∞. The metric is smooth; d((−2, 0), (2, 0)) = ∞.",
+  "step_1_3_remark": "REPORT, not_proved: diam_t(I⁻(0) ∩ I⁺(−s₀)) = d(−s₀, 0) is right by hand, both inequalities.",
+  "duplicates": "No length or distance function elsewhere in Lorentz/ or in the pinned Causal. Lorentz.TimeSeparation.Length writes the same integral out for C¹ arcs, by definition equal (lorentzLength_eq_integral_velocity, added); a pointer is put there. sqrt_mul_sqrt_le_neg_minkowskiForm is close to Metric.val_le_neg_sqrt_mul_sqrt, but allows both vectors null: kept.",
+  "quotations": "Compared with the TeX, macros included (\\Mmink, \\diam): right.",
+  "scope": "git status: this target's files only; the other untracked files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean, funnel_lorentzDist_eq_top",
+   "what": "The docstring says that the curves go to large y and stay there. They come back to y = 0.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean, nullHug",
+   "what": "« at distance at most 1/2 from the null line » is true in the maximum norm of ℝ × F only.",
+   "fix": "edits, and REPORT.json."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "what": "No hypothesis checklist, no SCOPE.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/TimeSeparation/Length.lean",
+   "what": "« no notion of length is defined » becomes stale.",
+   "fix": "graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "what": "One line number, and a question that is not one.",
+   "fix": "edits."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Length.lean",
+   "old": "variable {g}\n\ntheorem speedOn_nonneg",
+   "new": "/-- For a C¹ arc over `[0, 1]` this is the integral that `Lorentz.TimeSeparation.Length` writes out. -/\ntheorem lorentzLength_eq_integral_velocity (γ : ℝ → M) : g.lorentzLength γ 0 1 =\n    ∫ t in (0 : ℝ)..1, √(-g.val (γ t) (velocity (E := E) γ t) (velocity (E := E) γ t)) := rfl\n\nvariable {g}\n\ntheorem speedOn_nonneg",
+   "why": "Written by the auditor. The strict module Lorentz.TimeSeparation.Length has the same integral with no name: this ties the two."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+   "old": "/-- Below `d(p, q)` there is a curve that is longer. -/",
+   "new": "/-- A larger class of curves gives a larger distance: `d` for the class C^n is at most `d` for the class C^m, `m ≤ n`. -/\ntheorem lorentzDist_anti {m : ℕ∞ω} (hm : m ≠ 0) (hmn : m ≤ n) (p q : M) : τ.lorentzDist n p q ≤ τ.lorentzDist m p q := by\n  have hn : n ≠ 0 := fun h ↦ hm (le_zero_iff.1 (h ▸ hmn))\n  refine lorentzDist_le fun σ hσ h0 h1 ↦ ?_\n  have h2 := (isFutureDirectedCurve_iff hn).1 hσ\n  have h3 := ofReal_lorentzLength_le hm zero_lt_one ((isFutureDirectedCurve_iff hm).2 ⟨h2.1, h2.2.of_le hmn⟩)\n  rwa [h0, h1] at h3\n\n/-- For every `C < d(p, q)` there is a curve longer than `C`. -/",
+   "why": "Written by the auditor: one half of the independence of the class of curves. The replaced docstring could be read as « a curve longer than d(p, q) »."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+   "old": "* That `d` is the same number for every class `n` is not proved for a general metric. It is in Minkowski space\n  (`Lorentz.minkowski_lorentzDist_eq`).\n",
+   "new": "* That `d` is the same number for every class `n` is not proved for a general metric, only that it does not increase with `n`\n  (`lorentzDist_anti`). In Minkowski space it is the same number (`Lorentz.minkowski_lorentzDist_eq`).\n",
+   "why": "SCOPE after the new lemma."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "old": "* `exists_bounded_length_tendsto_lorentzDist`: a future inextendible timelike curve `λ : [0, ∞) → ℝ × F` at distance at most `1/2`\n  from the null line `s ↦ (s, s e)`, with length less than `2`,",
+   "new": "* `exists_bounded_length_tendsto_lorentzDist`: a future inextendible timelike curve `λ : [0, ∞) → ℝ × F` with `λ(s)` at distance at\n  most `1/2` from `(s, s e)` on a null line, in the maximum norm of `ℝ × F`, with length less than `2`,",
+   "why": "The constant 1/2 is for the maximum norm; for the Euclidean one the bound is √2/2."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "old": "without a limit; it stays at distance at most `1/2` from the null line\n`s ↦ (s, s e)`;",
+   "new": "without a limit; `λ(s)` is at distance at most `1/2`, in the\nmaximum norm, from the point `(s, s e)` of a null line;",
+   "why": "Same."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "old": "for the smooth metric `-e^{2y} dt² + dy²` on `ℝ × ℝ`. The curves\ngo to large `y`, in less than the time available, and stay there. -/",
+   "new": "for the smooth metric `-e^{2y} dt² + dy²` on `ℝ × ℝ`. The curves\ngo up to `y = -log ε` at `t = 0` and come back to `y = 0` at `t = 2`; their length is at least `log(2/ε) / 4`. -/",
+   "why": "False description: the curves do not stay at large y, they come back."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "old": "  Definition 2.9 is taken at two points.\n\nProvenance",
+   "new": "  Definition 2.9 is taken at two points.\n\n## Hypothesis checklist\n\n| hypothesis tested | here |\n|---|---|\n| a continuous metric | ✓ Minkowski's, its restriction to a slab, `funnelMetric`; all three are smooth |\n| `λ` over `[0, ∞)`, future-directed, without a limit | ✓ `nullHug e`, `|e| = 1`, so `F ≠ 0` |\n\n## SCOPE (disclosed)\n\n* No example has a metric that is only continuous, or a curve with a corner.\n* `funnel_lorentzDist_eq_top` is for two given points; the other values of this distance are not computed.\n\nProvenance",
+   "why": "The docstring contract asks for a checklist and a SCOPE."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "old": "\":588 d(λ(0), λ(s)) = √(-m(λ(s), λ(s))) for λ(0) = 0\"",
+   "new": "\":589 d(λ(0), λ(s)) = √(-m(λ(s), λ(s))) for λ(0) = 0\"",
+   "why": "Line number."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "old": "within 1/2 of the null line (s, s e)",
+   "new": "λ(s) within 1/2 of (s, s e) in the maximum norm",
+   "why": "As in Examples.lean."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "old": "are for causal C¹ arcs in a convex set of a C² metric; no comparison is stated.",
+   "new": "are for causal C¹ arcs in a convex set of a C² metric; the integral is the same by definition (Metric.lorentzLength_eq_integral_velocity, auditor).",
+   "why": "After the new lemma."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "old": "\"For a general continuous metric: that d is the same number for every class C^n of curves (it is for Minkowski space, minkowski",
+   "new": "\"For a general continuous metric: that d is the same number for every class C^n of curves; only that it does not increase with n (TimeOrientation.lorentzDist_anti, auditor). It is the same for Minkowski space (minkowski",
+   "why": "After the new lemma."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-minkowski-timelike-diameter/REPORT.json",
+   "old": "\"questions\": [\n    \"Def 2.10 (:362) is for intervals",
+   "new": "\"questions\": [\n    \"No question for the author: with b = ∞ allowed in Def 2.10, « extends continuously to I ∪ {b} » is « has a limit as s → ∞ »; with real ends only, the change of time gives the same. Def 2.10 (:362) is for intervals",
+   "why": "The two ways to read the paper agree; the curation of Def 2.10 already records it."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0055-lengths-and-distance.md",
+   "content": "---\nid: 0055\ntitle: \"Lorentzian length, distance and timelike diameter of a continuous metric\"\nkind: pattern\ncreated: 2026-12-23\n---\n- `Metric.lorentzLength g c a b` is real; `TimeOrientation.lorentzDist τ n p q` and `timelikeDiam τ n` are in `ℝ≥0∞`. Sbierski's Definition 2.9 is `n = ∞`.\n- Bound d from below by `ofReal_lorentzLength_le`, over any `[a, b]`, and from above by `lorentzDist_le`. On an open U with `g|_U`: `restrict_lorentzDist_eq`, `restrict_lorentzDist_le`. Between classes of curves only `lorentzDist_anti` is known; do not swap `n` in a general metric.\n- To bound the length of a curve with corners: `intervalIntegral.integral_le_sub_of_hasDeriv_right_of_le`. Right derivatives exist everywhere and at a corner the integrand is 0, so no subdivision is needed (`minkowski_sqrt_mul_lorentzLength_le`).\n- Change of parameter without continuity of the integrand: `MeasureTheory.integral_image_eq_integral_abs_deriv_smul` on the interval minus a countable set (`lorentzLength_comp`).\n- Distance is not length: along a future inextendible timelike curve of Minkowski space `d(λ(0), λ(s)) → ∞`, but the length of λ can stay bounded (`nullHug`).\n- `d(p, q) = ∞` happens for a smooth metric: `funnelMetric`, `-e^{2y} dt² + dy²`.\n- Over `[0, ∞)`, future inextendible is « no limit as s → ∞ »; it is Def 2.10 after a change of time (`futureExtendible_comp_iff`).\n",
+   "why": "kb 0055."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Length\n",
+   "new": "import Lorentz.TimelikeDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Distance\n",
+   "new": "import Lorentz.TimelikeDiameter.Distance\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Minkowski\n",
+   "new": "import Lorentz.TimelikeDiameter.Minkowski\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Examples\n",
+   "new": "import Lorentz.TimelikeDiameter.Examples\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Length\n",
+   "new": "import Lorentz.TimelikeDiameter.Length\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Minkowski.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Distance\n",
+   "new": "import Lorentz.TimelikeDiameter.Distance\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean",
+   "old": "import LorentzScaffold.TimelikeDiameter.Minkowski\n",
+   "new": "import Lorentz.TimelikeDiameter.Minkowski\n",
+   "why": "Move to Lorentz/."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+   "old": "layer 3). No label is marked;\n`schwdef:lorentzian_distance_function` (Sbierski, arXiv 1507.00601, Definition 2.9,\n`papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:349–359`) is a candidate:\n",
+   "new": "layer 3). Certified:\n\n* **`schwdef:lorentzian_distance_function`** — Sbierski, arXiv 1507.00601, Definition 2.9,\n  `papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex:349–359`: `Lorentz.TimeOrientation.lorentzDist` and\n  `Lorentz.TimeOrientation.timelikeDiam`, at `n = ∞`, with `Lorentz.Metric.lorentzLength` for `L`.\n\nThe definition:\n",
+   "why": "The mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter/Length.lean",
+   "old": "layer 3). No label is marked. The length of\n`schwdef:lorentzian_distance_function` (Sbierski,",
+   "new": "layer 3). No label is marked here. The length of\n`schwdef:lorentzian_distance_function`, marked in `Lorentz.TimelikeDiameter.Distance` (Sbierski,",
+   "why": "Pointer to the mark."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/TimelikeDiameter.lean",
+   "old": "layer 3). No label is marked. The parts:",
+   "new": "layer 3). Marked: Definition 2.9, in\n`TimelikeDiameter.Distance`. The parts:",
+   "why": "The umbrella."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.C0ConeSandwich\n",
+   "new": "import Lorentz.C0ConeSandwich\nimport Lorentz.TimelikeDiameter\n",
+   "why": "Import."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/C0Curves.lean",
+   "old": "* Prop 2.8 and Def 2.9 are not here;",
+   "new": "* Prop 2.8 is not here; Def 2.9 is in `Lorentz.TimelikeDiameter.Distance`;",
+   "why": "Stale."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/TimeSeparation/Length.lean",
+   "old": "written out: no notion of length is defined.",
+   "new": "written out. It is `Metric.lorentzLength g γ 0 1` of `Lorentz.TimelikeDiameter.Length`\n(`Metric.lorentzLength_eq_integral_velocity`), which this module does not import.",
+   "why": "The sentence was true of the package before this target."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` | a function on",
+   "new": "| `Lorentz.TimelikeDiameter.*` | Sbierski 1507.00601, Definition 2.9, for a continuous metric: the Lorentzian length of a piecewise C^n curve (additive, independent of the parametrisation), the distance and the timelike diameter in `[0, ∞]`, the reverse triangle inequality, open subsets; in Minkowski space the straight line is the longest curve and `d(λ(0), λ(s)) → ∞` along a future inextendible timelike curve (Theorem 3.1, Step 2.2); a smooth metric with `d(p, q) = ∞` |\n| `Lorentz.OpenFields` | a function on",
+   "why": "Module table."
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "the box is oriented by `∂/∂x₀` (`IsChartOrientation`).\n",
+   "new": "the box is oriented by `∂/∂x₀` (`IsChartOrientation`).\n- **Lengths** are real integrals, `Metric.lorentzLength g c a b`; the distance and the timelike diameter have values in `ℝ≥0∞`\n  (`TimeOrientation.lorentzDist τ n`, `timelikeDiam τ n`). They are suprema over the piecewise C^n timelike curves; Sbierski's are\n  `n = ∞`. That they do not depend on `n ≠ 0` is proved for Minkowski space only (`Lorentz/TimelikeDiameter/`).\n",
+   "why": "§ 4."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |",
+   "new": "| [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |\n| [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |",
+   "why": "Index."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"schwdef:future_past_extendible\"\n",
+   "new": "[[row]]\nlabel = \"schwdef:lorentzian_distance_function\"\ndecls = [\"Lorentz.TimeOrientation.lorentzDist\", \"Lorentz.TimeOrientation.timelikeDiam\", \"Lorentz.Metric.lorentzLength\", \"Lorentz.TimeOrientation.lorentzDist_eq_iSup\", \"Lorentz.TimeOrientation.lorentzDist_pos_iff\", \"Lorentz.TimeOrientation.lorentzDist_add_le\", \"Lorentz.TimeOrientation.restrict_lorentzDist_eq\"]\nbucket = \"A\"\nnotes = \"Closed and marked in lean-lorentz (T-loc-minkowski-timelike-diameter, 2026-12-23; AUDIT-1): Lorentz.TimeOrientation.lorentzDist and timelikeDiam at n = ∞, clause by clause, for a continuous metric, with values in [0, ∞] and the piecewise smooth curves of Defs 2.1 and 2.2 over [0, 1]; L is Lorentz.Metric.lorentzLength, and its integral exists. The definitions take the class C^n of the curves as a parameter; that the distance does not depend on it is proved for Minkowski space only.\"\n\n[[row]]\nlabel = \"schwdef:future_past_extendible\"\n",
+   "why": "New row, marked."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/curation.toml",
+   "old": "Open: Step 1.3, the timelike diameter, and the assembly;",
+   "new": "The sentence at l.570 (the straight line is the longest curve, and the only one up to its parameter) and Step 2.2 are in Lean (Lorentz.minkowski_isGreatest_lorentzLength, Lorentz.minkowski_eq_line_of_lorentzLength_eq, Lorentz.minkowski_tendsto_lorentzDist_atTop, T-loc-minkowski-timelike-diameter). Open: Step 1.3, the bound of the timelike diameter in the chart, and the assembly;",
+   "why": "Row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "The definition itself is T-loc-minkowski-timelike-diameter's, in DEC-147's package.",
+   "new": "In Lean as printed since 2026-12-23, for every continuous metric: Lorentz.TimeOrientation.lorentzDist and Lorentz.TimeOrientation.timelikeDiam at n = ∞, with Lorentz.Metric.lorentzLength; marked (T-loc-minkowski-timelike-diameter).",
+   "why": "Row Def 2.9."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "model = \"minkowski\"\nproves = []\nby = [\"T-loc-minkowski-timelike-diameter\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"T-loc-c0-chart-diameter\"]",
+   "new": "model = \"minkowski\"\nproves = []\nby = [\"Lorentz.minkowski_lorentzDist_eq\", \"Lorentz.minkowski_timelikeDiam\"]\n[[bind.geometric]]\nmodel = \"C0\"\nproves = []\nby = [\"Lorentz.TimeOrientation.lorentzDist\", \"Lorentz.TimeOrientation.timelikeDiam\", \"T-loc-c0-chart-diameter\"]",
+   "why": "Row Def 2.9: the target is done; the definition is for the C0 model."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "\"Causal.minkowski_chronallyHomotopicOn_segment\", \"T-loc-minkowski-timelike-diameter\", \"T-loc-minkowski-c0-inextendible\"",
+   "new": "\"Causal.minkowski_chronallyHomotopicOn_segment\", \"Lorentz.minkowski_isGreatest_lorentzLength\", \"Lorentz.minkowski_tendsto_lorentzDist_of_futureInextendible\", \"T-loc-minkowski-c0-inextendible\"",
+   "why": "Row schwthm:MinkInex."
+  },
+  {
+   "file": "papers/sbierski-schwarzschild/certificate/binder.toml",
+   "old": "Step 2.2: d(λ(0), λ(s)) → ∞ (T-loc-minkowski-timelike-diameter). Step 3:",
+   "new": "Step 2.2: d(λ(0), λ(s)) → ∞, in Lean: Lorentz.minkowski_tendsto_lorentzDist_atTop over [0, ∞), Lorentz.minkowski_tendsto_lorentzDist_of_futureInextendible over [a, b), the form Step 2 uses (:606); the straight line is the longest curve (:570): Lorentz.minkowski_isGreatest_lorentzLength, Lorentz.minkowski_eq_line_of_lorentzLength_eq (T-loc-minkowski-timelike-diameter). Step 3:",
+   "why": "Row schwthm:MinkInex."
+  }
+ ],
+ "lean_written_by_the_auditor": "Two lemmas, in edits: Metric.lorentzLength_eq_integral_velocity (Length.lean, by rfl) and TimeOrientation.lorentzDist_anti (Distance.lean). Both compile, standard axioms. Somebody else should read their statements and the texts I wrote.",
+ "notes": "Apply edits, new_files, graduation in this order; each `old` occurs once at its turn (simulated), and the TOML files parse afterwards. Not run: make check, the binder, ledger, curation and restate tools, a build after the move."
+}

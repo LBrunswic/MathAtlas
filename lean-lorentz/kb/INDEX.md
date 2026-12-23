@@ -60,3 +60,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0052](entries/0052-manifolds-without-time-orientation.md) | pattern | Lorentzian manifolds without a time orientation, extensions, and Cauchy hypersurfaces as Sbierski defines them |
 | [0053](entries/0053-enlarging-a-development.md) | pattern | Enlarging a development, the union of two, and maximal developments |
 | [0054](entries/0054-near-minkowskian-charts.md) | pattern | Near-Minkowskian charts of a continuous metric, the cone sandwich, and extending a curve past its end |
+| [0055](entries/0055-lengths-and-distance.md) | pattern | Lorentzian length, distance and timelike diameter of a continuous metric |

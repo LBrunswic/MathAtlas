@@ -5,7 +5,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 # The time separation and the lengths of the causal arcs
 
 Target T-lor-time-separation. `V` is convex for the geodesics; the length of a C¹ arc `γ` over `[0, 1]` is
-`∫₀¹ √(-g(γ', γ'))`, written out: no notion of length is defined.
+`∫₀¹ √(-g(γ', γ'))`, written out. It is `Metric.lorentzLength g γ 0 1` of `Lorentz.TimelikeDiameter.Length`
+(`Metric.lorentzLength_eq_integral_velocity`), which this module does not import.
 
 * `Metric.IsConvexNormal.length_le_sub`: for a causal arc of `V` from `y` to `z ≤_V q`, the length is at most
   `τ_q(y) - τ_q(z)`. It is the reversed Cauchy–Schwarz inequality, integrated.

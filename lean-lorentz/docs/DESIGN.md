@@ -99,6 +99,9 @@ the equality of the two relations is not proved here.
 - **Charts of a continuous metric** are near-Minkowskian charts, `Metric.IsNearMinkowskiChart`: onto a box, components within
   `δ` of Minkowski's, no exponential map (`Lorentz/C0ConeSandwich/`). With `δ = coneDelta d`, in the box, `x + C⁺_{5/6} ⊆ I⁺(x)`
   and `J⁺(x) ⊆ {x} ∪ (x + C⁺_{5/8})`. For a metric with no time orientation the box is oriented by `∂/∂x₀` (`IsChartOrientation`).
+- **Lengths** are real integrals, `Metric.lorentzLength g c a b`; the distance and the timelike diameter have values in `ℝ≥0∞`
+  (`TimeOrientation.lorentzDist τ n`, `timelikeDiam τ n`). They are suprema over the piecewise C^n timelike curves; Sbierski's are
+  `n = ∞`. That they do not depend on `n ≠ 0` is proved for Minkowski space only (`Lorentz/TimelikeDiameter/`).
 - `≤` is the piecewise C¹ one. Sbierski's C⁰ paper never uses `≤`, so T-loc-c0-metric-causality is
   unaffected.
 - **T-loc-lipschitz-plain** has a model to start from. The pinned lean-causal proves push-up and

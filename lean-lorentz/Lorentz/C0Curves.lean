@@ -17,7 +17,7 @@ The parts:
 
 ## SCOPE (disclosed)
 
-* Prop 2.8 and Def 2.9 are not here; Lemma 2.4 is in `Lorentz.C0ConeSandwich.Chart`; Def 2.12 (OQ-114) is in `Lorentz.C0Extension.Cauchy`.
+* Prop 2.8 is not here; Def 2.9 is in `Lorentz.TimelikeDiameter.Distance`; Lemma 2.4 is in `Lorentz.C0ConeSandwich.Chart`; Def 2.12 (OQ-114) is in `Lorentz.C0Extension.Cauchy`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

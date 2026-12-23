@@ -1,0 +1,228 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-minkowski-timelike-diameter",
+ "files": [
+  "scaffold/LorentzScaffold/TimelikeDiameter.lean",
+  "scaffold/LorentzScaffold/TimelikeDiameter/Length.lean",
+  "scaffold/LorentzScaffold/TimelikeDiameter/Distance.lean",
+  "scaffold/LorentzScaffold/TimelikeDiameter/Minkowski.lean",
+  "scaffold/LorentzScaffold/TimelikeDiameter/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-minkowski-timelike-diameter/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": {
+  "result": "[propext, Classical.choice, Quot.sound] for every declaration listed (Probe.lean, #print axioms)",
+  "decls": [
+   "Metric.lorentzLength",
+   "Metric.intervalIntegrable_speedOn",
+   "Metric.lorentzLength_add",
+   "Metric.lorentzLength_pos",
+   "Metric.lorentzLength_comp",
+   "Metric.restrict_lorentzLength",
+   "TimeOrientation.lorentzDist",
+   "TimeOrientation.timelikeDiam",
+   "TimeOrientation.lorentzDist_eq_iSup",
+   "TimeOrientation.lorentzDist_pos_iff",
+   "TimeOrientation.ofReal_lorentzLength_le",
+   "TimeOrientation.lorentzDist_add_le",
+   "TimeOrientation.restrict_lorentzDist_eq",
+   "minkowski_isGreatest_lorentzLength",
+   "minkowski_eq_line_of_lorentzLength_eq",
+   "minkowski_lorentzDist_eq",
+   "minkowski_lorentzDist_sq",
+   "minkowski_exists_isFutureEnd_or_tendsto",
+   "minkowski_exists_forall_lt_lorentzDist",
+   "futureExtendible_comp_iff",
+   "minkowski_tendsto_lorentzDist_atTop",
+   "minkowski_tendsto_lorentzDist_of_futureInextendible",
+   "minkowski_timelikeDiam",
+   "exists_bounded_length_tendsto_lorentzDist",
+   "minkowski_lorentzDist_null",
+   "minkowski_lorentzDist_two_one",
+   "slab_timelikeDiam",
+   "funnelMetric_isCkMetric",
+   "funnel_lorentzDist_eq_top"
+  ]
+ },
+ "source": "papers/sbierski-schwarzschild/legacy/orig/InexSchwarzschild2.tex",
+ "labels": [
+  {
+   "label": "schwdef:lorentzian_distance_function",
+   "printed_name": "Definition 2.9",
+   "tex_lines": [
+    349,
+    359
+   ],
+   "status": "closed",
+   "marked": false,
+   "candidate_for_mark": true,
+   "depends_on_open_question": "no",
+   "decls": [
+    "Lorentz.TimeOrientation.lorentzDist",
+    "Lorentz.TimeOrientation.timelikeDiam",
+    "Lorentz.Metric.lorentzLength"
+   ],
+   "clauses": [
+    [
+     "(M, g) time-oriented, g continuous",
+     "τ : TimeOrientation g, g : Metric E M (continuous)"
+    ],
+    [
+     "d : M × M → [0, ∞]",
+     "values in ℝ≥0∞"
+    ],
+    [
+     "d(p, q) = 0 if q ∉ I⁺(p, M)",
+     "the `else` case, with I⁺ of Def 2.2 (timelikeFuture ∞ p); lorentzDist_eq_iSup: it is the supremum over no curve"
+    ],
+    [
+     "d(p, q) = sup over σ : [0,1] → M future directed, σ(0) = p, σ(1) = q, of ∫₀¹ √(-g(σ', σ')) ds",
+     "the `if` case: supremum over IsFutureDirectedCurve ∞ (Icc 0 1) σ (Defs 2.1, 2.2) of ENNReal.ofReal (lorentzLength σ 0 1); the integral exists (Metric.intervalIntegrable_speedOn), so it is not mathlib's default value"
+    ],
+    [
+     "L(σ) = ∫₀¹ √(-g(σ', σ')) ds",
+     "Metric.lorentzLength g σ 0 1; the derivative is one-sided at 0 and 1; at the finitely many corners the integrand is 0"
+    ],
+    [
+     "diam_t(M) = sup {d(p, q) | p, q ∈ M}",
+     "timelikeDiam"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "continuous metric",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "piecewise smooth curves",
+     "here": "weakened",
+     "note": "definitions for class C^n; the paper's is n = ∞; the theorems need n ≠ 0"
+    },
+    {
+     "paper": "Hausdorff, second countable, dimension d + 1 ≥ 2 (:228)",
+     "here": "weakened",
+     "note": "not asked"
+    }
+   ],
+   "theorems": [
+    "Lorentz.Metric.lorentzLength_add (additive)",
+    "Lorentz.Metric.lorentzLength_comp (change of time strictly increasing, continuous, differentiable off a countable set)",
+    "Lorentz.Metric.lorentzLength_pos",
+    "Lorentz.TimeOrientation.lorentzDist_pos_iff (d > 0 iff p ≪ q)",
+    "Lorentz.TimeOrientation.ofReal_lorentzLength_le (curves over any [a, b])",
+    "Lorentz.TimeOrientation.lorentzDist_add_le (reverse triangle inequality, p ≪ q ≪ r)",
+    "Lorentz.TimeOrientation.restrict_lorentzDist_eq, restrict_lorentzDist_le (open subset U with g|_U)"
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "« future directed » in the supremum is read as « future directed timelike curve », Def 2.2 (1). No other reading is possible from the text."
+   ]
+  },
+  {
+   "label": "schwthm:MinkInex",
+   "printed_name": "Theorem 3.1",
+   "tex_lines": [
+    475,
+    624
+   ],
+   "status": "partial",
+   "marked": false,
+   "candidate_for_mark": false,
+   "depends_on_open_question": "no",
+   "scope": "Only the sentence at :570 and Step 2.2 (:586–603) of the proof. Theorem 3.1 is not proved.",
+   "decls": [
+    "Lorentz.minkowski_isGreatest_lorentzLength",
+    "Lorentz.minkowski_eq_line_of_lorentzLength_eq",
+    "Lorentz.minkowski_lorentzDist_eq",
+    "Lorentz.minkowski_lorentzDist_sq",
+    "Lorentz.minkowski_exists_isFutureEnd_or_tendsto",
+    "Lorentz.minkowski_tendsto_lorentzDist_atTop",
+    "Lorentz.minkowski_tendsto_lorentzDist_of_futureInextendible",
+    "Lorentz.minkowski_exists_forall_lt_lorentzDist"
+   ],
+   "clauses": [
+    [
+     ":570 for p ≪ q the straight line is the length maximising geodesic, unique",
+     "isGreatest_lorentzLength: the greatest length is √(-m(q-p, q-p)) and the line has it; eq_line_of_lorentzLength_eq: a curve with this length is c(a) + θ(t)(c(b) - c(a)), θ continuous and strictly increasing from 0 to 1. Unique among all timelike curves, up to the parameter"
+    ],
+    [
+     ":589 d(λ(0), λ(s)) = √(-m(λ(s), λ(s))) for λ(0) = 0",
+     "minkowski_lorentzDist_eq, for any p ≪ q"
+    ],
+    [
+     ":590–593 (FutureInex) λ₀(s) → ∞",
+     "minkowski_exists_isFutureEnd_or_tendsto; uses that F is complete"
+    ],
+    [
+     ":586 Step 2.2, λ : [0, ∞) → M future directed, future inextendible: d(λ(0), λ(s)) → ∞",
+     "minkowski_tendsto_lorentzDist_atTop, limit in [0, ∞]"
+    ],
+    [
+     ":606 the use in Step 2, γ : [-1, 0) → M, s₁ ∈ (0, s₀) with d(γ(-s₀), γ(-s₁)) > C",
+     "minkowski_tendsto_lorentzDist_of_futureInextendible with Def 2.10 as printed; the sentence itself is derived in Probe.lean"
+    ]
+   ],
+   "hypotheses": [
+    {
+     "paper": "M = R^{d+1}, d ≥ 1",
+     "here": "weakened",
+     "note": "ℝ × F, F a real inner product space; complete in Step 2.2 (the paper's is). Read at F = EuclideanSpace ℝ (Fin d) in Probe.lean"
+    },
+    {
+     "paper": "λ future directed timelike, piecewise smooth",
+     "here": "weakened",
+     "note": "piecewise C^n, n ≠ 0"
+    },
+    {
+     "paper": "λ future inextendible",
+     "here": "carried",
+     "note": "over [0, ∞): λ(s) has no limit as s → ∞ (reading, see questions)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Step 2.2 is true as printed, and so is its proof. A future inextendible timelike curve can stay close to a null line and have bounded length; the distance between λ(0) and λ(s) still tends to ∞, because λ(1) - λ(0) is strictly inside the cone: -m(λ(s) - λ(0)) ≥ δ (λ₀(s) - λ₀(1)) with δ = the time difference minus the space distance between λ(0) and λ(1). The same statement for the length of λ|[0, s] is false: Lorentz.exists_bounded_length_tendsto_lorentzDist.",
+    ":589 writes γ(1) for λ(1): already recorded in the binder."
+   ],
+   "questions": [
+    "No question for the author: with b = ∞ allowed in Def 2.10, « extends continuously to I ∪ {b} » is « has a limit as s → ∞ »; with real ends only, the change of time gives the same. Def 2.10 (:362) is for intervals with real ends; Step 2.2 (:586) is over [0, ∞). Reading: future inextendible means that λ(s) has no limit as s → ∞. futureExtendible_comp_iff: this is Def 2.10 for t ↦ λ(t/(1-t)) over [0, 1). The version over [a, b) needs no reading."
+   ]
+  }
+ ],
+ "instances": [
+  "nullHug (exists_bounded_length_tendsto_lorentzDist): λ(s) = (s + (1 - e^{-2s})/2, (s - (1 - e^{-2s})/2) e), |e| = 1: timelike, no limit, λ(s) within 1/2 of (s, s e) in the maximum norm, length over [0, s] equal to 2(1 - e^{-s}) < 2, d(λ(0), λ(s)) = √(2s(1 - e^{-2s})) → ∞",
+  "minkowski_lorentzDist_null: d((0,0), (s, s e)) = 0 for every s",
+  "minkowski_lorentzDist_two_one: d((0,0), (2, e)) = √3",
+  "minkowski_timelikeDiam: diam_t = ∞; slab_timelikeDiam: diam_t of {0 < t < a} with g|_U is a",
+  "funnel_lorentzDist_eq_top: smooth metric -e^{2y} dt² + dy² on ℝ × ℝ, d((-2,0), (2,0)) = ∞: the value ∞ of Def 2.9 occurs at two points"
+ ],
+ "not_proved": [
+  "For a general continuous metric: that d is the same number for every class C^n of curves; only that it does not increase with n (TimeOrientation.lorentzDist_anti, auditor). It is the same for Minkowski space (minkowski_lorentzDist_eq holds for every n ≠ 0).",
+  "Step 2.1 (the timelike homotopy to the straight line). Lorentz.minkowski_isFutureOneConnected gives homotopies between any two timelike curves with the same ends, by another homotopy than the printed one.",
+  "Step 1.3 (:535–558), « Clearly diam_t(I⁻(0) ∩ I⁺(-s₀)) = d((-s₀, 0), 0) » and the bound: T-loc-c0-chart-diameter. The first is true by hand: ≤ by lorentzDist_add_le and restrict_lorentzDist_le, ≥ by shortening a curve at both ends.",
+  "Theorem 3.1."
+ ],
+ "extra_decls": [
+  "Lorentz.IsPiecewiseContMDiff.mono",
+  "Lorentz.IsPiecewiseContMDiff.exists_finite",
+  "Lorentz.TimeOrientation.IsPiecewiseTimelike.isPiecewiseContMDiff",
+  "Lorentz.TimeOrientation.restrict_isFutureDirectedCurve_iff",
+  "Lorentz.TimeOrientation.exists_unit_curve",
+  "Lorentz.sqrt_mul_sqrt_le_neg_minkowskiForm",
+  "Lorentz.eq_smul_add_of_sqrt_add_le",
+  "Lorentz.minkowski_curveLt_iff",
+  "Lorentz.isFutureEnd_Ici_iff"
+ ],
+ "kb_proposals": [
+  "Lengths and distance of a continuous metric: Metric.lorentzLength g c a b (real), TimeOrientation.lorentzDist and timelikeDiam (in ℝ≥0∞). Bound d from below by ofReal_lorentzLength_le, over any [a, b]; from above by lorentzDist_le; for an open U use restrict_lorentzDist_eq.",
+  "To bound the length of a piecewise C^1 curve use intervalIntegral.integral_le_sub_of_hasDeriv_right_of_le: right derivatives exist everywhere, and at a corner the integrand is 0; no subdivision is needed (minkowski_sqrt_mul_lorentzLength_le).",
+  "Change of variables without continuity of the integrand: MeasureTheory.integral_image_eq_integral_abs_deriv_smul on the interval minus a countable set (lorentzLength_comp).",
+  "In Minkowski space d(λ(0), λ(s)) → ∞ along a future inextendible timelike curve, its length need not: nullHug."
+ ],
+ "notes": "At graduation the imports LorentzScaffold.TimelikeDiameter.* become Lorentz.TimelikeDiameter.*. Distances and lengths of T-lor-time-separation are for causal C¹ arcs in a convex set of a C² metric; the integral is the same by definition (Metric.lorentzLength_eq_integral_velocity, auditor). Compiles with -DwarningAsError=true."
+}
