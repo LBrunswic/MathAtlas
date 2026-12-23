@@ -141,6 +141,37 @@ notes = "Closed and marked in lean-lorentz (T-loc-minkowski-c0-inextendible, 202
 paper_findings = ["Step 2.1 (:572–579): the printed homotopy Γ(t, s) = (σ_{λ(t)} * λ|[t,1])(s) splits at s = 1/2, so its slices at t = 0 and t = 1 are constant on half of [0, 1] and are not timelike (Defs 2.1, 2.13); the interior slices are. Fix: split at s = t, Γ(t, s) = σ_{λ(t)}(s/t) for s ≤ t and λ(s) for s ≥ t, Γ(0, ·) = λ (audit of T-abs-timelike-homotopy, journal 2026-11-23 06:01).", "Step 1.3 (l.551): 1/√(1 + |σ̇|) is a misprint for 1/√(1 + |σ̇|²), σ̇ the spatial velocity; the bound √39/5 of l.553 is the right one, for the square. Also l.545, « for all s ∈ [0, 1] »: [−s₀, 0] is meant (audit of T-loc-c0-cone-sandwich).", "Precision, not an error: Step 1.1 (l.504), δ = 7/(32(d + 1)) works, and depends on the dimension only; Step 1.2 (l.528), every s₀ ∈ (0, ε) works, not only some (T-loc-c0-cone-sandwich).", "Precision, not an error: Step 1.3 (l.538), « Clearly »: ≤ is the reverse triangle inequality; for ≥ the ends (−s₀, 0) and 0 are not in the diamond, so a curve between them is shortened at both ends and its length is a limit (Lorentz.TimeOrientation.timelikeDiam_timelikeDiamond).", "Precision, not an error: Step 3 (l.612–623) uses curves that start at the vertex (−s₀, 0), which is not in the diamond: it is the bound on d((−s₀, 0), 0) of (BoundDiam) that applies, not the one on diam_t alone; both are on that line (T-loc-c0-chart-diameter).", "Precision, not an error: Step 3 (l.621), « it also follows that I is closed », uses that the curves of ι∘Γ in Ũ are future directed for ∂/∂x₀. This is not said, and is immediate: they all start at γ̃(−s₀), where the two orientations agree (T-loc-minkowski-c0-inextendible).", "Precision, not an error: Step 2.2 (l.586) is stated from λ(0) and used (l.606) from γ(−s₀), s₀ given by the extension. This is correct, λ being any curve. It matters for the « analogous » proof of Theorem 4.10: in a general future one-connected spacetime, divergence from the first point of γ alone is not enough (Lorentz.funnelPast_counterexample); Prop 4.14 has to be applied to the restrictions of γ (T-loc-minkowski-c0-inextendible)."]
 
 [[row]]
+label = "schwdef:spacelike_diameter"
+decls = ["Lorentz.TimeOrientation.spacelikeDiam", "Lorentz.Metric.hypersurfaceDiam", "Lorentz.Metric.arcLength_inducedSpeed_eq", "Lorentz.TimeOrientation.IsCauchyHypersurface.val_mfderiv_nonneg"]
+extra_lean_files = ["../lean-lorentz/Lorentz/SpacelikeDiameter/Definition.lean", "../lean-lorentz/Lorentz/SpacelikeDiameter/Hypersurface.lean"]
+lean_proved_override = "partial"
+bucket = "B"
+blocked_on = "OQ-114 (the reading of Sbierski's Cauchy hypersurfaces against ETT's, DEC-14)"
+notes = "Unmarked: OQ-114 names this row. The printed definition is in Lean (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.TimeOrientation.spacelikeDiam, the supremum over the Cauchy hypersurfaces of Def 2.12, for a continuous metric, with the printed length; faithful, so a ruling for the verbatim notion marks the row without further work."
+paper_findings = ["Precision, not an error: a Cauchy hypersurface may have null tangent vectors, as l.1208 says, so diam Σ is for a pseudo-distance: two different points can be at distance 0 (Lorentz.pathEDist_smoothStep_eq_zero)."]
+
+[[row]]
+label = "schwdef:DefRegFlowChart"
+decls = ["Lorentz.Metric.IsRegularFlowChart", "Lorentz.Metric.IsFlowLineChart", "Lorentz.Metric.IsFlowLineChart.inextendible_of_bounded", "Lorentz.Metric.IsFlowLineChart.isRegularFlowChart_of_convex"]
+bucket = "A"
+notes = "Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.Metric.IsRegularFlowChart, clause by clause, for a continuous metric. The coordinate diameter of B is by the curves in B, as the proof of Thm 5.3 uses it. No condition depends on « globally hyperbolic », so not on OQ-114."
+paper_findings = ["Precision, not an error: Def 5.2 (2), l.1129. diam_e(B) is the diameter of B for the Riemannian metric e on B, that is by the lengths of the curves in B, as diam Σ is in Def 5.1. The paper uses it so: l.1211 (« the Euclidean metric on B_k »), l.1221–1223 (a curve in B_k of coordinate length at most diam_e(B_k) + 1), l.1974 (the diameter with respect to the metric η, compared with that of B_ℓ). The words « the diameter of B ⊆ ℝ^d with respect to the standard Euclidean metric », and l.164 in the introduction, can also be taken as sup |x − y|; with that meaning Theorem 5.3 would fail for d = 2, for a bounded strip that winds round a circle for ever (Lorentz.exists_subsetDiam_lt_top_spacelikeDiam_eq_top). For a convex B the two are equal. The words « for the curves in B » at l.1129 would settle it.", "Precision, not an error: Def 5.2 (3), l.1130, uses « inextendible » of Def 2.10, which is for intervals with real ends; I_x may be unbounded, ℝ in Minkowski space. Read: no limit in N at the ends of I_x.", "Misprint, introduction, l.164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}."]
+
+[[row]]
+label = "schwthm:DiamFinite"
+decls = ["Lorentz.sbierski_theorem_5_3", "Lorentz.exists_hypersurfaceDiam_le", "Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface"]
+bucket = "A"
+notes = "Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.sbierski_theorem_5_3, for a continuous metric, no hypothesis added. It holds for either answer to OQ-114: the bound is for every Cauchy hypersurface of Def 2.12 (Lorentz.exists_hypersurfaceDiam_le), so for ETT's Cauchy surfaces among the smooth embedded hypersurfaces (Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface), and « globally hyperbolic » is not used."
+paper_findings = ["Precision, not an error: Step 1, l.1158, uses that Σ is connected, which is not said to follow from N connected. It does, along the integral curves of a smooth timelike vector field, for a continuous metric too (Lorentz.TimeOrientation.IsCauchyHypersurface.preconnectedSpace).", "Precision, not an error: Step 1, l.1155, the order asks the V_k to be non-empty; V_k is empty only if U_k is, and such charts are left out first."]
+
+[[row]]
+label = "schwthm:connected_globally_hyperbolic_lorentzian"
+decls = ["Lorentz.sbierski_theorem_5_3", "Lorentz.exists_hypersurfaceDiam_le", "Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface"]
+bucket = "A"
+notes = "The introduction's theorem*, twin of schwthm:DiamFinite (ledger.toml twins). Closed and marked in lean-lorentz (T-loc-spacelike-diameter-finite, 2026-12-23; AUDIT-1): Lorentz.sbierski_theorem_5_3, for a continuous metric, no hypothesis added. It holds for either answer to OQ-114: the bound is for every Cauchy hypersurface of Def 2.12 (Lorentz.exists_hypersurfaceDiam_le), so for ETT's Cauchy surfaces among the smooth embedded hypersurfaces (Lorentz.exists_hypersurfaceDiam_le_of_isCauchySurface), and « globally hyperbolic » is not used."
+paper_findings = ["Misprint, introduction, l.164: « D ⊆ ℝ^{d=1} » for ℝ^{d+1}."]
+
+[[row]]
 label = "schwthm:MainThm"
 decls = ["Causal.Causality.exists_leaving_of_isOpenEmbedding", "Causal.Causality.exists_leaving_futureInextensible_of_isOpenEmbedding", "Causal.Causality.futureInextensible_of_leaving"]
 extra_lean_files = ["Causal/LocateExtension.lean", "Causal/SchwCausalLemmas.lean"]
