@@ -140,6 +140,9 @@ both domains; the comparison of cones is asked on `U₂` only.
 The Born–Infeld scalar of ERS § 3 (`Lorentz/BornInfeld/`) is this equation for `g = biForm c`, `F = 0`, on `ℝ × ℝ`, in the coordinates `(x⁰, x¹)`. `c` is a parameter,
 `c ≠ 0`, with `m = -c (dx⁰)² + c (dx¹)²` as in the paper: for `c < 0` the time of `m` is `x¹`, and `m` is not the package's `minkowskiForm`. The null coordinates
 `(ξ, η)` and `(ρ, σ)` are pairs of `ℝ × ℝ`; `inMink` reads a set of the `(ξ, η)` plane in `(x⁰, x¹)`. Nothing is cited.
+Its causality (`Lorentz/BornInfeldCausal/`) is that of the flat `(V, m̂)`, by the conformal diffeomorphism `Ψ`. Conformal invariance is proved for any two
+continuous metrics (`Metric.IsConformalTo`, `Metric.IsConformalMap`): use it instead of comparing cones by hand. « Stably causal » is `Metric.IsStablyCausal n g`: a
+metric of class C^n whose timelike cones contain the causal cones of `g` is causal.
 
 ## 6. Geodesics and the exponential map
 

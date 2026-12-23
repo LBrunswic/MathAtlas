@@ -32,6 +32,7 @@ import Lorentz.CauchyNotions
 import Lorentz.QuasilinearFrontier
 import Lorentz.QuasilinearEquation
 import Lorentz.BornInfeld
+import Lorentz.BornInfeldCausal
 import Lorentz.AchronalOverlap
 import Lorentz.WaveUniqueness
 import Lorentz.HyperbolicSystem
