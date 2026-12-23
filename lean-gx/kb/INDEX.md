@@ -1017,3 +1017,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1012](entries/1012-a-map-of-doubles-that-embeds-each-copy-i.md) | pattern | A map of τ-doubles that embeds each copy is an embedding: isIsoEmbedding_doubleMap |
 | [1013](entries/1013-separate-and-cover-a-double-with-one-ope.md) | pattern | Separate and cover a τ-double with one open U ⊇ K such that U ∩ τU = ∅ |
 | [1014](entries/1014-read-a-chart-structure-embedding-as-an-h.md) | pattern | Read a chart-structure embedding as an HS one by naming the implicit structures |
+| [1015](entries/1015-place-a-band-point-relative-to-the-cut-l.md) | pattern | Place a band point relative to the cut leaf by comparing its fixed label with the exit arc |
+| [1016](entries/1016-posposleafcover-dsband-is-posposcausal-r.md) | pattern | PosposLeafCover.dsBand is PosposCausal.region for any u₀ and P |

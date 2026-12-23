@@ -227,6 +227,7 @@ import GX.BBS.HSPosposBothComplete
 import GX.BBS.HSPosposBothRegions
 import GX.BBS.HSPosposLeafEnds
 import GX.BBS.HSPosposLeafPast
+import GX.BBS.HSPosposLeafCover
 import GX.BBS.HSTorusSwap
 import GX.BBS.HSPosposSurvival
 import GX.BBS.GerochRegular
