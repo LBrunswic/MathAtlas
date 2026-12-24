@@ -108,9 +108,9 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
   so the proposition's causalities make it a local isomorphism. At a branch point it is not, and
   nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms.
   `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`. The two
-  halves of the answer are in `Causal.Remarks.BranchedMorphisms`: for `E_{≥0}`-manifolds every a.e.
-  morphism, branch points included, is a weak morphism, and a strong one when it is open
-  (`remark_massA`, `remarkOpen_massA`); for other causalities of the same models satisfying (a), (b)
+  halves of the answer are in `Causal.Remarks.BranchedOpen` and `Causal.Remarks.BranchedMorphisms`:
+  for `E_{≥0}`-manifolds every a.e. morphism, branch points included, is a strong morphism
+  (`remarkStrong_massA`); for other causalities of the same models satisfying (a), (b)
   and (b′) a branched covering is not even a weak morphism (`not_remark_general`).
 * **Witness.** `singularGX_dec25_line` has `Sing = ∅`: it exercises the hypotheses and the
   uniqueness, not (b′) at a singular point. With singular points, every hypothesis is discharged

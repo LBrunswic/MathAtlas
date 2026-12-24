@@ -19,7 +19,7 @@ their usual causalities. For other causalities satisfying the hypotheses of the 
 * `locMonoAt`: and at every singular point of its source.
 * **`weakMorphism_of_isAEMorphism`**: **every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds with their
   natural causalities is a weak morphism of topological spacetimes**; if it is open, a strong one
-  (`strongMorphism_of_isAEMorphism_of_isOpenMap`). No separation, countability or connectedness.
+  (`strongMorphism_of_isAEMorphism_of_isOpenMap`); it always is (`Causal.Remarks.BranchedOpen`). No separation, countability or connectedness.
 * **`remark_massA`**, **`remarkOpen_massA`**: the remark for the causalities of the paper.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -16,7 +16,7 @@ import Causal.Remarks.BranchedMorphisms.Manifolds
   `DY` of causalities of the models (`RemarkFor DY`, `RemarkOpenFor DY`):
   1. holds for the causalities of the paper: every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch
      points included, is a weak morphism, and a strong one when it is open (`remark_massA`,
-     `remarkOpen_massA`);
+     `remarkOpen_massA`); it is always open, so always a strong one (`Causal.Remarks.BranchedOpen`);
   2. fails for some `DY` satisfying (a), (b) and (b′) (`not_remark_general`): the curves that avoid the
      singular locus. The witness is `E^{1,2} → E_{2π/n}`, `(t, r, θ) ↦ (t, r, θ mod 2π/n)`, `n ≥ 2`. These
      causalities are not the paper's: the proposition admits them, since (b) prescribes the causality of
@@ -41,9 +41,8 @@ import Causal.Remarks.BranchedMorphisms.Manifolds
 * 1 is proved for the family `E_κ`, `κ ≥ 0`, of the paper only: the argument uses a function read by the
   regular charts and invariant by the holonomy (`Gauge`), and that the singular line is a limit of causal
   lines of the regular part. No general condition on the models replacing (b′) is claimed necessary.
-* That every a.e. morphism between `E_{≥0}`-manifolds is open is not proved here. A branched covering is open
-  (gx, `cor:spread_connected_image`; `GX.spread_connected_image` in `lean-gx`), so for branched coverings
-  the hypothesis « open » of 1 adds nothing.
+* The hypothesis « open » of 1 adds nothing: every a.e. morphism between `E_{≥0}`-manifolds is open. It is proved
+  downstream (`Causal.BranchedOpen.isOpenMap_of_isAEMorphism`, `remarkStrong_massA`), from `remark_massA`.
 * In 2 each modified causality is a `Causality`, causally arc-connected, equal to the natural one on the
   regular part. It is not tarentin: a singular point `x` has `J⁺(x) = J⁻(x) = {x}` (not formalized). The
   proposition does not ask its models to be tarentin; the paper's are.

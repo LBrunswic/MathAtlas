@@ -354,6 +354,10 @@ import Causal.Remarks.BranchedMorphisms.Counterexample
 import Causal.Remarks.BranchedMorphisms.LocalForm
 import Causal.Remarks.BranchedMorphisms.Manifolds
 import Causal.Remarks.BranchedMorphisms
+import Causal.Remarks.BranchedOpen.Topology
+import Causal.Remarks.BranchedOpen.Models
+import Causal.Remarks.BranchedOpen.Fibres
+import Causal.Remarks.BranchedOpen
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular

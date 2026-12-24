@@ -13,7 +13,8 @@ locus, `f` reads in the charts of `Y` as an element of `G`, which changes by the
 a chart to the next. A quantity `ρ` of `Y` which the regular charts read as a function `F` of `X`
 invariant by that holonomy (`Gauge`) is therefore read by **one** `g ∈ G`:
 
-* **`Gauge.local_form`**: `ρ(ψ(f p)) = F(g • e p)` for all `p` near `x`, singular values included.
+* **`Gauge.local_form`**: `ρ(ψ(f p)) = F(g • e p)` for all `p` near `x`, singular values included;
+  `Gauge.local_form_on`: on any preconnected open set of the chart, with one `g`.
 
 No homotopy, no covering and no hypothesis on the size of the singular preimage: it uses that a portly
 set meets a connected open set in a connected set. Two gauges:
@@ -61,6 +62,72 @@ variable [ContinuousConstSMul G X] [LocallyConnectedSpace X] [IsRigidAction G X]
   {N : Type*} [TopologicalSpace N] [SingularGXStructure G X N]
   {Y : Type y} [TopologicalSpace Y] [SingularGXStructure G X Y] {B : Type z} [TopologicalSpace B]
 
+omit [LocallyConnectedSpace X] in
+/-- **The local form on a preconnected open set** `O` in a chart `e` of `M`, sent into an `X_A`-chart `ψ` of `N`:
+`ρ ∘ ψ ∘ f = F ∘ g ∘ e` on `O` for one `g ∈ G`. -/
+theorem Gauge.local_form_on [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)
+    {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}
+    (hψ : IsAEChart G X ψ) {O : Set M} (hOo : IsOpen O) (hOc : IsPreconnected O) (hOn : O.Nonempty)
+    (hOe : O ⊆ e.source) (hOψ : MapsTo f O ψ.source) :
+    ∃ g : G, ∀ p ∈ O, 𝒢.ρ (ψ (f p)) = 𝒢.F (g • e p) := by
+  have hfc : Continuous f := IsAEMorphismOf.continuous hf
+  set R := regLocus G X f
+  have hR : IsPortly R := IsAEMorphismOf.isPortly_regLocusOf hf
+  have hRreg : IsRegularOn G (aeAtlas G X M) (aeAtlas G X N) f R := isRegularOn_regLocusOf _ _ f
+  have hS : IsPreconnected (O ∩ R) := hR.isPreconnected_inter hOo hOc
+  let P : M → G → Prop := fun p g => ∃ k ∈ 𝒢.T, ψ (f p) ∈ k.source ∧
+    ∀ᶠ q in 𝓝 p, k (ψ (f q)) = g • e q
+  have hPex : ∀ p ∈ O ∩ R, ∃ g, P p g := by
+    rintro p ⟨hpO, hpR⟩
+    have hfpR : f p ∈ Reg G X N := hRreg.mapsTo hpR
+    obtain ⟨c, hc, hpc⟩ := mem_support.1 hfpR
+    obtain ⟨k, hk, hpk⟩ := 𝒢.cover _ ((hψ.mem_reg_iff (hOψ hpO)).1 hfpR)
+    obtain ⟨g₁, hg₁⟩ := hRreg.exists_smul_eq p hpR e he c hc (hOe hpO) hpc
+    obtain ⟨g₂, hg₂⟩ := hψ.regularOn.exists_smul_eq (f p) ⟨hOψ hpO, hfpR⟩ c hc k
+      (𝒢.subset_aeAtlas hk) hpc hpk
+    refine ⟨g₂ * g₁, k, hk, hpk, ?_⟩
+    filter_upwards [hg₁, hfc.continuousAt.eventually hg₂] with q h1 h2
+    rw [h2, h1, mul_smul]
+  have hψf : ∀ p ∈ O, ContinuousAt (fun q => ψ (f q)) p := fun p hp =>
+    (ψ.continuousAt (hOψ hp)).comp hfc.continuousAt
+  have hPnhds : ∀ p ∈ O, ∀ g, P p g → ∀ᶠ q in 𝓝 p, P q g := by
+    rintro p hp g ⟨k, hk, hpk, hg⟩
+    filter_upwards [hg.eventually_nhds, (hψf p hp).eventually (k.open_source.mem_nhds hpk)]
+      with q h1 h2 using ⟨k, hk, h2, h1⟩
+  have hPuniq : ∀ p ∈ O, ∀ g g', P p g → P p g' → ∀ v, 𝒢.F (g • v) = 𝒢.F (g' • v) := by
+    rintro p hp g g' ⟨k, hk, hpk, hg⟩ ⟨k', hk', hpk', hg'⟩ v
+    obtain ⟨h, hh, hF⟩ := 𝒢.trans k hk k' hk' _ hpk hpk'
+    obtain ⟨t, ht, hto, hpt⟩ := mem_nhds_iff.1 (((hg.and hg').and
+      ((hψf p hp).eventually hh)).and (e.open_source.mem_nhds (hOe hp)))
+    have key : ∀ v : X, g • v = (h * g') • v := by
+      refine IsRigidAction.smul_eq_of_eqOn (U := e '' t)
+        (e.isOpen_image_of_subset_source hto fun q hq => (ht hq).2) ⟨_, p, hpt, rfl⟩ ?_
+      rintro _ ⟨q, hq, rfl⟩
+      obtain ⟨⟨⟨h1, h2⟩, h3⟩, -⟩ := ht hq
+      show g • e q = (h * g') • e q
+      rw [← h1, h3, h2, mul_smul]
+    rw [key, mul_smul, hF]
+  obtain ⟨x₀, hx₀⟩ : (O ∩ R).Nonempty := hR.dense.inter_open_nonempty O hOo hOn
+  obtain ⟨c, hc⟩ := BPrimeEAlpha.exists_forall_of_isPreconnected hS
+    (Q := fun (c : X → B) p => ∃ g, P p g ∧ c = fun v => 𝒢.F (g • v))
+    (fun p hp => by
+      obtain ⟨g, hg⟩ := hPex p hp
+      exact ⟨fun v => 𝒢.F (g • v), (hPnhds p hp.1 g hg).mono fun q hq => ⟨g, hq, rfl⟩⟩)
+    (fun p hp c c' ⟨g, hg, h1⟩ ⟨g', hg', h2⟩ => by
+      rw [h1, h2]; exact funext (hPuniq p hp.1 g g' hg hg')) hx₀
+  obtain ⟨g₀, -, hg₀⟩ := hc x₀ hx₀
+  refine ⟨g₀, fun p hp => ?_⟩
+  have hon : EqOn (fun p => 𝒢.ρ (ψ (f p))) (fun p => 𝒢.F (g₀ • e p)) (O ∩ R) := fun p hp => by
+    obtain ⟨g, ⟨k, hk, hpk, hg⟩, hcg⟩ := hc p hp
+    show 𝒢.ρ (ψ (f p)) = 𝒢.F (g₀ • e p)
+    rw [𝒢.read k hk _ hpk, hg.self_of_nhds]
+    exact (congrFun hcg (e p)).symm.trans (congrFun hg₀ (e p))
+  have hcl : O ⊆ closure (O ∩ R) := fun q hq => hOo.inter_closure ⟨hq, hR.dense q⟩
+  exact Set.EqOn.of_subset_closure hon
+    (fun q hq => (𝒢.continuous_ρ.continuousAt.comp (hψf q hq)).continuousWithinAt)
+    (𝒢.continuous_F.comp_continuousOn ((e.continuousOn.mono hOe).const_smul g₀))
+    inter_subset_left hcl hp
+
 /-- **The local form.** Near a regular point `x`, `ρ ∘ ψ ∘ f` is `F ∘ g ∘ e` for one `g ∈ G`. -/
 theorem Gauge.local_form [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)
     {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}
@@ -74,64 +141,9 @@ theorem Gauge.local_form [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : 
   have hOo : IsOpen O := isOpen_connectedComponentIn_of_subset_source e hDo inter_subset_left x
   have hOD : O ⊆ D := connectedComponentIn_subset _ _
   have hxO : x ∈ O := mem_connectedComponentIn ⟨hx, hfx⟩
-  set R := regLocus G X f
-  have hR : IsPortly R := IsAEMorphismOf.isPortly_regLocusOf hf
-  have hRreg : IsRegularOn G (aeAtlas G X M) (aeAtlas G X N) f R := isRegularOn_regLocusOf _ _ f
-  have hS : IsPreconnected (O ∩ R) := hR.isPreconnected_inter hOo isPreconnected_connectedComponentIn
-  -- `f` reads near `p` as `g`, in a chart of the gauge
-  let P : M → G → Prop := fun p g => ∃ k ∈ 𝒢.T, ψ (f p) ∈ k.source ∧
-    ∀ᶠ q in 𝓝 p, k (ψ (f q)) = g • e q
-  have hPex : ∀ p ∈ O ∩ R, ∃ g, P p g := by
-    rintro p ⟨hpO, hpR⟩
-    have hpD := hOD hpO
-    have hfpR : f p ∈ Reg G X N := hRreg.mapsTo hpR
-    obtain ⟨c, hc, hpc⟩ := mem_support.1 hfpR
-    obtain ⟨k, hk, hpk⟩ := 𝒢.cover _ ((hψ.mem_reg_iff hpD.2).1 hfpR)
-    obtain ⟨g₁, hg₁⟩ := hRreg.exists_smul_eq p hpR e he c hc hpD.1 hpc
-    obtain ⟨g₂, hg₂⟩ := hψ.regularOn.exists_smul_eq (f p) ⟨hpD.2, hfpR⟩ c hc k
-      (𝒢.subset_aeAtlas hk) hpc hpk
-    refine ⟨g₂ * g₁, k, hk, hpk, ?_⟩
-    filter_upwards [hg₁, hfc.continuousAt.eventually hg₂] with q h1 h2
-    rw [h2, h1, mul_smul]
-  have hψf : ∀ p ∈ O, ContinuousAt (fun q => ψ (f q)) p := fun p hp =>
-    (ψ.continuousAt (hOD hp).2).comp hfc.continuousAt
-  have hPnhds : ∀ p ∈ O, ∀ g, P p g → ∀ᶠ q in 𝓝 p, P q g := by
-    rintro p hp g ⟨k, hk, hpk, hg⟩
-    filter_upwards [hg.eventually_nhds, (hψf p hp).eventually (k.open_source.mem_nhds hpk)]
-      with q h1 h2 using ⟨k, hk, h2, h1⟩
-  have hPuniq : ∀ p ∈ O, ∀ g g', P p g → P p g' → ∀ v, 𝒢.F (g • v) = 𝒢.F (g' • v) := by
-    rintro p hp g g' ⟨k, hk, hpk, hg⟩ ⟨k', hk', hpk', hg'⟩ v
-    obtain ⟨h, hh, hF⟩ := 𝒢.trans k hk k' hk' _ hpk hpk'
-    obtain ⟨t, ht, hto, hpt⟩ := mem_nhds_iff.1 (((hg.and hg').and
-      ((hψf p hp).eventually hh)).and (e.open_source.mem_nhds (hOD hp).1))
-    have key : ∀ v : X, g • v = (h * g') • v := by
-      refine IsRigidAction.smul_eq_of_eqOn (U := e '' t)
-        (e.isOpen_image_of_subset_source hto fun q hq => (ht hq).2) ⟨_, p, hpt, rfl⟩ ?_
-      rintro _ ⟨q, hq, rfl⟩
-      obtain ⟨⟨⟨h1, h2⟩, h3⟩, -⟩ := ht hq
-      show g • e q = (h * g') • e q
-      rw [← h1, h3, h2, mul_smul]
-    rw [key, mul_smul, hF]
-  obtain ⟨x₀, hx₀⟩ : (O ∩ R).Nonempty := hR.dense.inter_open_nonempty O hOo ⟨x, hxO⟩
-  obtain ⟨c, hc⟩ := BPrimeEAlpha.exists_forall_of_isPreconnected hS
-    (Q := fun (c : X → B) p => ∃ g, P p g ∧ c = fun v => 𝒢.F (g • v))
-    (fun p hp => by
-      obtain ⟨g, hg⟩ := hPex p hp
-      exact ⟨fun v => 𝒢.F (g • v), (hPnhds p hp.1 g hg).mono fun q hq => ⟨g, hq, rfl⟩⟩)
-    (fun p hp c c' ⟨g, hg, h1⟩ ⟨g', hg', h2⟩ => by
-      rw [h1, h2]; exact funext (hPuniq p hp.1 g g' hg hg')) hx₀
-  obtain ⟨g₀, -, hg₀⟩ := hc x₀ hx₀
-  refine ⟨⟨O, hOo⟩, hxO, fun p hp => hOD hp, g₀, fun p hp => ?_⟩
-  have hon : EqOn (fun p => 𝒢.ρ (ψ (f p))) (fun p => 𝒢.F (g₀ • e p)) (O ∩ R) := fun p hp => by
-    obtain ⟨g, ⟨k, hk, hpk, hg⟩, hcg⟩ := hc p hp
-    show 𝒢.ρ (ψ (f p)) = 𝒢.F (g₀ • e p)
-    rw [𝒢.read k hk _ hpk, hg.self_of_nhds]
-    exact (congrFun hcg (e p)).symm.trans (congrFun hg₀ (e p))
-  have hcl : O ⊆ closure (O ∩ R) := fun q hq => hOo.inter_closure ⟨hq, hR.dense q⟩
-  exact Set.EqOn.of_subset_closure hon
-    (fun q hq => (𝒢.continuous_ρ.continuousAt.comp (hψf q hq)).continuousWithinAt)
-    (𝒢.continuous_F.comp_continuousOn ((e.continuousOn.mono fun q hq => (hOD hq).1).const_smul g₀))
-    inter_subset_left hcl hp
+  obtain ⟨g, hg⟩ := 𝒢.local_form_on hf he hψ hOo isPreconnected_connectedComponentIn ⟨x, hxO⟩
+    (fun p hp => (hOD hp).1) fun p hp => (hOD hp).2
+  exact ⟨⟨O, hOo⟩, hxO, fun p hp => hOD hp, g, hg⟩
 
 end Gauge
 

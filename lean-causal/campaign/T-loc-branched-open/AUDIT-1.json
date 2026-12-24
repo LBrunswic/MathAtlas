@@ -1,0 +1,242 @@
+{
+ "target": "T-loc-branched-open",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorem is right, on paper and in Lean. Clean once `edits` are applied. No major finding. The row stays unmarked and partial until OQ-208 is ruled.",
+ "labels": [
+  {
+   "label": "rem:hypotheses_proposition_prop_gx",
+   "where": "ETT.tex:635-637",
+   "passes": true,
+   "faithful": true,
+   "marked_correctly": true,
+   "status": "partial",
+   "theorem": "Causal.BranchedOpen.remarkStrong_massA",
+   "notes": "On E≥0-manifolds with their natural causality the printed conclusion holds for strong morphisms, so for weak ones too, with nothing added. Two readings remain: « branched (G,X)-morphism » is an a.e. (G,X)-morphism (DEC-25), and the scope is E≥0-manifolds, which is what OQ-208 asks."
+  }
+ ],
+ "proof_checked_on_paper": {
+  "topological_lemma": "B is the preimage of a closed ball of a chart at x, F = χ∘f on B. F(B), F(B∩Z), F(B∖int B) are compact in ℝ × ℂ, and F(x) is not in the last. In a small product box U around F(x), U∖F(B∩Z) is connected and F(B)∩(U∖F(B∩Z)) is closed in it, open in it (a preimage q is in int B and off Z), and not empty (Zᶜ is dense, a thin set has empty interior). So F(B) contains U∖F(B∩Z), then U by closure.",
+  "dimension": "Source and target are of dimension 3 and the time slices of dimension 2: a disc minus one point is connected, the box minus a thin closed set is connected by following the slices. False in dimension 2 (a fold of the plane along a line is open off the line and not open).",
+  "regular_target": "Regular x, regular f(x): local homeomorphism. Singular x, regular f(x): Z = Sing M, the target chart is a flat chart and its time separates related points.",
+  "massive_target": "Regular x: x is alone in its fibre near x by the local form, Z = f⁻¹(Sing N), and the line meets a slice once. Singular x: Z = Sing M; near x its points are pairwise related, f is a weak morphism, so their images are pairwise related, hence equal if at the same time.",
+  "btz_target": "Never reached from a regular point (notMem_axis_of_mem_reg). From a singular point: same argument, with time τ. In E₀, a ≤ b and τ(a) = τ(b) give a = b; the axis meets {τ = c} once.",
+  "fibre": "Countability is enough, and is what is proved: the regular points of a fibre are isolated in it, so countable in a chart; the singular ones near x reduce to x.",
+  "piece_of_a_btz_axis": "The one place where causality is not enough, since the axis is not chronal. On a slit neighbourhood one isometry g reads f. If two points of the axis had the same image, the limits along the slit would give the same time (regular or massive image), or the same τ (BTZ image, from r and r² − 2τr), to two distinct points of a null line: impossible, since g sends related distinct points to such points.",
+  "angle_above_2pi": "No angle enters: a massive source point uses only that its line is chronal.",
+  "crossing_axes": "E_{4π} → E^{1,2} → E_π, a boost putting the second axis across the first at 0. An a.e. morphism, by composition (IsAEMorphismOf.comp). Over the image y of 0 the fibre is {0}. Regular points over the line of E_π: Z is there two lines. At 0: Z = the axis of E_{4π}, sent to a timelike curve, one point in each slice. Both cases are in the theorem. By hand; not written as a Lean instance.",
+  "non_hausdorff": "Nothing is separated in M or N: B lies in the source of one chart, f(B) in the source of χ, and the closed sets are taken in ℝ × ℂ. Z = Sing M and f⁻¹(Sing N) are closed in every case."
+ },
+ "checks": {
+  "lean_says_it": "isOpenMap_of_isAEMorphism assumes MassACovered M, MassACovered N and IsAEMorphism f, nothing else, and its statement has no causality; strongMorphism_of_isAEMorphism is for the natural causalities; both universe polymorphic.",
+  "circularity": "None. The proof uses the weak half (weakMorphism_of_isAEMorphism), which uses openness only at the points of the regular locus, a dense set, where f is a local homeomorphism (weakMorphism_of_locMonoAt). BranchedMorphisms does not import BranchedOpen.",
+  "printed_remark": "True on the paper's spacetimes with nothing added, « morphism » read as strong, the stronger of the two readings of def:category_topological_spacetimes (open map, both relations carried on every open set). The general hypotheses are still not enough (not_remark_general).",
+  "against_AUDIT-1_of_branched_morphisms": "The openness said there « by hand » is confirmed by an independent proof.",
+  "instances": "In Lean: strongMorphism_coverN, whose map is now covered without its isOpenMap_cover; the identity of every model. E_{4π} → E_π with crossing axes on paper.",
+  "duplication": "local_form_on repeats the proof of BranchedMorphisms.Gauge.local_form. In `graduation` it moves to BranchedMorphisms/LocalForm.lean as Gauge.local_form_on, and local_form is deduced from it, its statement unchanged.",
+  "layers": "layer 3, imports strict modules only; Topology.lean imports mathlib only.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build CausalScaffold.BranchedOpen as delivered (flock); then, in /tmp, at their final paths and with -DwarningAsError=true, the four files edited and graduated, BranchedMorphisms/LocalForm, Manifolds and the root rebuilt on it, and GXSingularDEC25; #print axioms before and after"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "BranchedOpen.lean, SCOPE",
+   "what": "« discreteness is proved »: it is not. At a singular point of M the fibre is proved countable near the point, and isolated among the singular points only",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "BranchedOpen.lean",
+   "what": "no hypothesis checklist (kb 0006), and the independence of the weak half from openness was not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "BranchedOpen/Models.lean:15, 135-215",
+   "what": "local_form_on duplicates 60 lines of Gauge.local_form; the docstring names it Gauge.local_form_on, which does not exist",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/BranchedMorphisms.lean, BranchedMorphisms/Manifolds.lean, GXSingularDEC25.lean",
+   "what": "docstrings made stale: « is not proved here », « a strong one when it is open »",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": "the deduction of Gauge.local_form from Gauge.local_form_on (3 lines)",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "* the fibre of `f x` is countable near `x` (`fibre_of_mem_reg`, `fibre_of_mem_sing`), so `x` has small\n  compact neighbourhoods `B` with `f x ∉ f(∂B)`;\n",
+   "new": "* the fibre of `f x` is countable near `x` (`fibre_of_mem_reg`, `fibre_of_mem_sing`), so `x` has small\n  compact neighbourhoods `B` with `f x ∉ f(∂B)`: a sphere of almost every radius, in a chart at `x`;\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "(`E_{4π} → E^{1,2} → E_π`) are covered.\n\n",
+   "new": "(`E_{4π} → E^{1,2} → E_π`) are covered. The weak half `weakMorphism_of_isAEMorphism`, used here, is proved without\nopenness: it uses that `f` is open at the points of a dense set only.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| \"the hypotheses of Proposition …\", any models | ⚠ strengthened: the paper's models `E_κ`, `κ ≥ 0`, with their usual causalities. For other causalities satisfying them the remark fails (`Causal.BranchedMorphisms.not_remark_general`) |\n| `E_{≥0}`-manifolds and their causality (DEC-25) | ✓ `SingularGXStructure`, `SFALocal.MassACovered`, `IsAtlasCausalityDEC25` |\n| \"branched `(G,X)`-morphism\" | ✓ read: every a.e. `(G,X)`-morphism (`IsAEMorphism`, DEC-25); not defined in the paper |\n| \"morphism of topological spacetimes\" | ✓ strong (`def:category_topological_spacetimes`), hence weak |\n| second countable, Hausdorff, connected | ⚠ weakened: not used |\n\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "* It is not claimed that `f` is a branched covering (discreteness is proved, completeness fails in general).\n",
+   "new": "* It is not claimed that `f` is a branched covering: an open inclusion is an a.e. morphism. Of the fibres it is\n  proved that they are countable near each point, not that they are discrete at the singular points of `M`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "* The models are the paper's `E_κ`, `κ ≥ 0`. The causality",
+   "new": "* The causality"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "import CausalScaffold.BranchedOpen.Topology\n",
+   "new": "import Causal.Remarks.BranchedOpen.Topology\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "old": "import CausalScaffold.BranchedOpen.Fibres\n",
+   "new": "import Causal.Remarks.BranchedOpen.Fibres\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Fibres.lean",
+   "old": "import CausalScaffold.BranchedOpen.Models\n",
+   "new": "import Causal.Remarks.BranchedOpen.Models\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/BranchedMorphisms/LocalForm.lean",
+   "old": "/-- **The local form.** Near a regular point `x`, `ρ ∘ ψ ∘ f` is `F ∘ g ∘ e` for one `g ∈ G`. -/\ntheorem Gauge.local_form [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)\n    {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}\n    (hψ : IsAEChart G X ψ) {x : M} (hx : x ∈ e.source) (hfx : f x ∈ ψ.source) :\n    ∃ W : Opens M, x ∈ W ∧ (∀ p ∈ W, p ∈ e.source ∧ f p ∈ ψ.source) ∧\n      ∃ g : G, ∀ p ∈ W, 𝒢.ρ (ψ (f p)) = 𝒢.F (g • e p) := by\n  have hfc : Continuous f := IsAEMorphismOf.continuous hf\n  set D := e.source ∩ f ⁻¹' ψ.source\n  have hDo : IsOpen D := e.open_source.inter (ψ.open_source.preimage hfc)\n  set O := connectedComponentIn D x\n  have hOo : IsOpen O := isOpen_connectedComponentIn_of_subset_source e hDo inter_subset_left x\n  have hOD : O ⊆ D := connectedComponentIn_subset _ _\n  have hxO : x ∈ O := mem_connectedComponentIn ⟨hx, hfx⟩\n  set R := regLocus G X f\n  have hR : IsPortly R := IsAEMorphismOf.isPortly_regLocusOf hf\n  have hRreg : IsRegularOn G (aeAtlas G X M) (aeAtlas G X N) f R := isRegularOn_regLocusOf _ _ f\n  have hS : IsPreconnected (O ∩ R) := hR.isPreconnected_inter hOo isPreconnected_connectedComponentIn\n  -- `f` reads near `p` as `g`, in a chart of the gauge\n  let P : M → G → Prop := fun p g => ∃ k ∈ 𝒢.T, ψ (f p) ∈ k.source ∧\n    ∀ᶠ q in 𝓝 p, k (ψ (f q)) = g • e q\n  have hPex : ∀ p ∈ O ∩ R, ∃ g, P p g := by\n    rintro p ⟨hpO, hpR⟩\n    have hpD := hOD hpO\n    have hfpR : f p ∈ Reg G X N := hRreg.mapsTo hpR\n    obtain ⟨c, hc, hpc⟩ := mem_support.1 hfpR\n    obtain ⟨k, hk, hpk⟩ := 𝒢.cover _ ((hψ.mem_reg_iff hpD.2).1 hfpR)\n    obtain ⟨g₁, hg₁⟩ := hRreg.exists_smul_eq p hpR e he c hc hpD.1 hpc\n    obtain ⟨g₂, hg₂⟩ := hψ.regularOn.exists_smul_eq (f p) ⟨hpD.2, hfpR⟩ c hc k\n      (𝒢.subset_aeAtlas hk) hpc hpk\n    refine ⟨g₂ * g₁, k, hk, hpk, ?_⟩\n    filter_upwards [hg₁, hfc.continuousAt.eventually hg₂] with q h1 h2\n    rw [h2, h1, mul_smul]\n  have hψf : ∀ p ∈ O, ContinuousAt (fun q => ψ (f q)) p := fun p hp =>\n    (ψ.continuousAt (hOD hp).2).comp hfc.continuousAt\n  have hPnhds : ∀ p ∈ O, ∀ g, P p g → ∀ᶠ q in 𝓝 p, P q g := by\n    rintro p hp g ⟨k, hk, hpk, hg⟩\n    filter_upwards [hg.eventually_nhds, (hψf p hp).eventually (k.open_source.mem_nhds hpk)]\n      with q h1 h2 using ⟨k, hk, h2, h1⟩\n  have hPuniq : ∀ p ∈ O, ∀ g g', P p g → P p g' → ∀ v, 𝒢.F (g • v) = 𝒢.F (g' • v) := by\n    rintro p hp g g' ⟨k, hk, hpk, hg⟩ ⟨k', hk', hpk', hg'⟩ v\n    obtain ⟨h, hh, hF⟩ := 𝒢.trans k hk k' hk' _ hpk hpk'\n    obtain ⟨t, ht, hto, hpt⟩ := mem_nhds_iff.1 (((hg.and hg').and\n      ((hψf p hp).eventually hh)).and (e.open_source.mem_nhds (hOD hp).1))\n    have key : ∀ v : X, g • v = (h * g') • v := by\n      refine IsRigidAction.smul_eq_of_eqOn (U := e '' t)\n        (e.isOpen_image_of_subset_source hto fun q hq => (ht hq).2) ⟨_, p, hpt, rfl⟩ ?_\n      rintro _ ⟨q, hq, rfl⟩\n      obtain ⟨⟨⟨h1, h2⟩, h3⟩, -⟩ := ht hq\n      show g • e q = (h * g') • e q\n      rw [← h1, h3, h2, mul_smul]\n    rw [key, mul_smul, hF]\n  obtain ⟨x₀, hx₀⟩ : (O ∩ R).Nonempty := hR.dense.inter_open_nonempty O hOo ⟨x, hxO⟩\n  obtain ⟨c, hc⟩ := BPrimeEAlpha.exists_forall_of_isPreconnected hS\n    (Q := fun (c : X → B) p => ∃ g, P p g ∧ c = fun v => 𝒢.F (g • v))\n    (fun p hp => by\n      obtain ⟨g, hg⟩ := hPex p hp\n      exact ⟨fun v => 𝒢.F (g • v), (hPnhds p hp.1 g hg).mono fun q hq => ⟨g, hq, rfl⟩⟩)\n    (fun p hp c c' ⟨g, hg, h1⟩ ⟨g', hg', h2⟩ => by\n      rw [h1, h2]; exact funext (hPuniq p hp.1 g g' hg hg')) hx₀\n  obtain ⟨g₀, -, hg₀⟩ := hc x₀ hx₀\n  refine ⟨⟨O, hOo⟩, hxO, fun p hp => hOD hp, g₀, fun p hp => ?_⟩\n  have hon : EqOn (fun p => 𝒢.ρ (ψ (f p))) (fun p => 𝒢.F (g₀ • e p)) (O ∩ R) := fun p hp => by\n    obtain ⟨g, ⟨k, hk, hpk, hg⟩, hcg⟩ := hc p hp\n    show 𝒢.ρ (ψ (f p)) = 𝒢.F (g₀ • e p)\n    rw [𝒢.read k hk _ hpk, hg.self_of_nhds]\n    exact (congrFun hcg (e p)).symm.trans (congrFun hg₀ (e p))\n  have hcl : O ⊆ closure (O ∩ R) := fun q hq => hOo.inter_closure ⟨hq, hR.dense q⟩\n  exact Set.EqOn.of_subset_closure hon\n    (fun q hq => (𝒢.continuous_ρ.continuousAt.comp (hψf q hq)).continuousWithinAt)\n    (𝒢.continuous_F.comp_continuousOn ((e.continuousOn.mono fun q hq => (hOD hq).1).const_smul g₀))\n    inter_subset_left hcl hp\n",
+   "new": "omit [LocallyConnectedSpace X] in\n/-- **The local form on a preconnected open set** `O` in a chart `e` of `M`, sent into an `X_A`-chart `ψ` of `N`:\n`ρ ∘ ψ ∘ f = F ∘ g ∘ e` on `O` for one `g ∈ G`. -/\ntheorem Gauge.local_form_on [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)\n    {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}\n    (hψ : IsAEChart G X ψ) {O : Set M} (hOo : IsOpen O) (hOc : IsPreconnected O) (hOn : O.Nonempty)\n    (hOe : O ⊆ e.source) (hOψ : MapsTo f O ψ.source) :\n    ∃ g : G, ∀ p ∈ O, 𝒢.ρ (ψ (f p)) = 𝒢.F (g • e p) := by\n  have hfc : Continuous f := IsAEMorphismOf.continuous hf\n  set R := regLocus G X f\n  have hR : IsPortly R := IsAEMorphismOf.isPortly_regLocusOf hf\n  have hRreg : IsRegularOn G (aeAtlas G X M) (aeAtlas G X N) f R := isRegularOn_regLocusOf _ _ f\n  have hS : IsPreconnected (O ∩ R) := hR.isPreconnected_inter hOo hOc\n  let P : M → G → Prop := fun p g => ∃ k ∈ 𝒢.T, ψ (f p) ∈ k.source ∧\n    ∀ᶠ q in 𝓝 p, k (ψ (f q)) = g • e q\n  have hPex : ∀ p ∈ O ∩ R, ∃ g, P p g := by\n    rintro p ⟨hpO, hpR⟩\n    have hfpR : f p ∈ Reg G X N := hRreg.mapsTo hpR\n    obtain ⟨c, hc, hpc⟩ := mem_support.1 hfpR\n    obtain ⟨k, hk, hpk⟩ := 𝒢.cover _ ((hψ.mem_reg_iff (hOψ hpO)).1 hfpR)\n    obtain ⟨g₁, hg₁⟩ := hRreg.exists_smul_eq p hpR e he c hc (hOe hpO) hpc\n    obtain ⟨g₂, hg₂⟩ := hψ.regularOn.exists_smul_eq (f p) ⟨hOψ hpO, hfpR⟩ c hc k\n      (𝒢.subset_aeAtlas hk) hpc hpk\n    refine ⟨g₂ * g₁, k, hk, hpk, ?_⟩\n    filter_upwards [hg₁, hfc.continuousAt.eventually hg₂] with q h1 h2\n    rw [h2, h1, mul_smul]\n  have hψf : ∀ p ∈ O, ContinuousAt (fun q => ψ (f q)) p := fun p hp =>\n    (ψ.continuousAt (hOψ hp)).comp hfc.continuousAt\n  have hPnhds : ∀ p ∈ O, ∀ g, P p g → ∀ᶠ q in 𝓝 p, P q g := by\n    rintro p hp g ⟨k, hk, hpk, hg⟩\n    filter_upwards [hg.eventually_nhds, (hψf p hp).eventually (k.open_source.mem_nhds hpk)]\n      with q h1 h2 using ⟨k, hk, h2, h1⟩\n  have hPuniq : ∀ p ∈ O, ∀ g g', P p g → P p g' → ∀ v, 𝒢.F (g • v) = 𝒢.F (g' • v) := by\n    rintro p hp g g' ⟨k, hk, hpk, hg⟩ ⟨k', hk', hpk', hg'⟩ v\n    obtain ⟨h, hh, hF⟩ := 𝒢.trans k hk k' hk' _ hpk hpk'\n    obtain ⟨t, ht, hto, hpt⟩ := mem_nhds_iff.1 (((hg.and hg').and\n      ((hψf p hp).eventually hh)).and (e.open_source.mem_nhds (hOe hp)))\n    have key : ∀ v : X, g • v = (h * g') • v := by\n      refine IsRigidAction.smul_eq_of_eqOn (U := e '' t)\n        (e.isOpen_image_of_subset_source hto fun q hq => (ht hq).2) ⟨_, p, hpt, rfl⟩ ?_\n      rintro _ ⟨q, hq, rfl⟩\n      obtain ⟨⟨⟨h1, h2⟩, h3⟩, -⟩ := ht hq\n      show g • e q = (h * g') • e q\n      rw [← h1, h3, h2, mul_smul]\n    rw [key, mul_smul, hF]\n  obtain ⟨x₀, hx₀⟩ : (O ∩ R).Nonempty := hR.dense.inter_open_nonempty O hOo hOn\n  obtain ⟨c, hc⟩ := BPrimeEAlpha.exists_forall_of_isPreconnected hS\n    (Q := fun (c : X → B) p => ∃ g, P p g ∧ c = fun v => 𝒢.F (g • v))\n    (fun p hp => by\n      obtain ⟨g, hg⟩ := hPex p hp\n      exact ⟨fun v => 𝒢.F (g • v), (hPnhds p hp.1 g hg).mono fun q hq => ⟨g, hq, rfl⟩⟩)\n    (fun p hp c c' ⟨g, hg, h1⟩ ⟨g', hg', h2⟩ => by\n      rw [h1, h2]; exact funext (hPuniq p hp.1 g g' hg hg')) hx₀\n  obtain ⟨g₀, -, hg₀⟩ := hc x₀ hx₀\n  refine ⟨g₀, fun p hp => ?_⟩\n  have hon : EqOn (fun p => 𝒢.ρ (ψ (f p))) (fun p => 𝒢.F (g₀ • e p)) (O ∩ R) := fun p hp => by\n    obtain ⟨g, ⟨k, hk, hpk, hg⟩, hcg⟩ := hc p hp\n    show 𝒢.ρ (ψ (f p)) = 𝒢.F (g₀ • e p)\n    rw [𝒢.read k hk _ hpk, hg.self_of_nhds]\n    exact (congrFun hcg (e p)).symm.trans (congrFun hg₀ (e p))\n  have hcl : O ⊆ closure (O ∩ R) := fun q hq => hOo.inter_closure ⟨hq, hR.dense q⟩\n  exact Set.EqOn.of_subset_closure hon\n    (fun q hq => (𝒢.continuous_ρ.continuousAt.comp (hψf q hq)).continuousWithinAt)\n    (𝒢.continuous_F.comp_continuousOn ((e.continuousOn.mono hOe).const_smul g₀))\n    inter_subset_left hcl hp\n\n/-- **The local form.** Near a regular point `x`, `ρ ∘ ψ ∘ f` is `F ∘ g ∘ e` for one `g ∈ G`. -/\ntheorem Gauge.local_form [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)\n    {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}\n    (hψ : IsAEChart G X ψ) {x : M} (hx : x ∈ e.source) (hfx : f x ∈ ψ.source) :\n    ∃ W : Opens M, x ∈ W ∧ (∀ p ∈ W, p ∈ e.source ∧ f p ∈ ψ.source) ∧\n      ∃ g : G, ∀ p ∈ W, 𝒢.ρ (ψ (f p)) = 𝒢.F (g • e p) := by\n  have hfc : Continuous f := IsAEMorphismOf.continuous hf\n  set D := e.source ∩ f ⁻¹' ψ.source\n  have hDo : IsOpen D := e.open_source.inter (ψ.open_source.preimage hfc)\n  set O := connectedComponentIn D x\n  have hOo : IsOpen O := isOpen_connectedComponentIn_of_subset_source e hDo inter_subset_left x\n  have hOD : O ⊆ D := connectedComponentIn_subset _ _\n  have hxO : x ∈ O := mem_connectedComponentIn ⟨hx, hfx⟩\n  obtain ⟨g, hg⟩ := 𝒢.local_form_on hf he hψ hOo isPreconnected_connectedComponentIn ⟨x, hxO⟩\n    (fun p hp => (hOD hp).1) fun p hp => (hOD hp).2\n  exact ⟨⟨O, hOo⟩, hxO, fun p hp => hOD hp, g, hg⟩\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/BranchedMorphisms/LocalForm.lean",
+   "old": "* **`Gauge.local_form`**: `ρ(ψ(f p)) = F(g • e p)` for all `p` near `x`, singular values included.\n",
+   "new": "* **`Gauge.local_form`**: `ρ(ψ(f p)) = F(g • e p)` for all `p` near `x`, singular values included;\n  `Gauge.local_form_on`: on any preconnected open set of the chart, with one `g`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Models.lean",
+   "old": "/-! ### The local form on a preconnected set -/\n\nsection LocalFormOn\n\nvariable {G : Type*} {X : Type*} [TopologicalSpace X] [Group G] [MulAction G X]\n  [ContinuousConstSMul G X] [IsRigidAction G X]\n  {M : Type*} [TopologicalSpace M] [SingularGXStructure G X M]\n  {N : Type*} [TopologicalSpace N] [SingularGXStructure G X N]\n  {Y : Type*} [TopologicalSpace Y] [SingularGXStructure G X Y] {B : Type*} [TopologicalSpace B]\n\n/-- **`Gauge.local_form` on a preconnected open set** `O` in a chart `e` of `M`, sent into an `X_A`-chart `ψ` of\n`N`: `ρ ∘ ψ ∘ f = F ∘ g ∘ e` on `O` for one `g ∈ G`. The argument is that of `Gauge.local_form`. -/\ntheorem local_form_on [T2Space B] (𝒢 : Gauge G X Y B) {f : M → N} (hf : IsAEMorphism G X f)\n    {e : OpenPartialHomeomorph M X} (he : e ∈ aeAtlas G X M) {ψ : OpenPartialHomeomorph N Y}\n    (hψ : IsAEChart G X ψ) {O : Set M} (hOo : IsOpen O) (hOc : IsPreconnected O) (hOn : O.Nonempty)\n    (hOe : O ⊆ e.source) (hOψ : MapsTo f O ψ.source) :\n    ∃ g : G, ∀ p ∈ O, 𝒢.ρ (ψ (f p)) = 𝒢.F (g • e p) := by\n  have hfc : Continuous f := IsAEMorphismOf.continuous hf\n  set R := regLocus G X f\n  have hR : IsPortly R := IsAEMorphismOf.isPortly_regLocusOf hf\n  have hRreg : IsRegularOn G (aeAtlas G X M) (aeAtlas G X N) f R := isRegularOn_regLocusOf _ _ f\n  have hS : IsPreconnected (O ∩ R) := hR.isPreconnected_inter hOo hOc\n  let P : M → G → Prop := fun p g => ∃ k ∈ 𝒢.T, ψ (f p) ∈ k.source ∧\n    ∀ᶠ q in 𝓝 p, k (ψ (f q)) = g • e q\n  have hPex : ∀ p ∈ O ∩ R, ∃ g, P p g := by\n    rintro p ⟨hpO, hpR⟩\n    have hfpR : f p ∈ Reg G X N := hRreg.mapsTo hpR\n    obtain ⟨c, hc, hpc⟩ := mem_support.1 hfpR\n    obtain ⟨k, hk, hpk⟩ := 𝒢.cover _ ((hψ.mem_reg_iff (hOψ hpO)).1 hfpR)\n    obtain ⟨g₁, hg₁⟩ := hRreg.exists_smul_eq p hpR e he c hc (hOe hpO) hpc\n    obtain ⟨g₂, hg₂⟩ := hψ.regularOn.exists_smul_eq (f p) ⟨hOψ hpO, hfpR⟩ c hc k\n      (𝒢.subset_aeAtlas hk) hpc hpk\n    refine ⟨g₂ * g₁, k, hk, hpk, ?_⟩\n    filter_upwards [hg₁, hfc.continuousAt.eventually hg₂] with q h1 h2\n    rw [h2, h1, mul_smul]\n  have hψf : ∀ p ∈ O, ContinuousAt (fun q => ψ (f q)) p := fun p hp =>\n    (ψ.continuousAt (hOψ hp)).comp hfc.continuousAt\n  have hPnhds : ∀ p ∈ O, ∀ g, P p g → ∀ᶠ q in 𝓝 p, P q g := by\n    rintro p hp g ⟨k, hk, hpk, hg⟩\n    filter_upwards [hg.eventually_nhds, (hψf p hp).eventually (k.open_source.mem_nhds hpk)]\n      with q h1 h2 using ⟨k, hk, h2, h1⟩\n  have hPuniq : ∀ p ∈ O, ∀ g g', P p g → P p g' → ∀ v, 𝒢.F (g • v) = 𝒢.F (g' • v) := by\n    rintro p hp g g' ⟨k, hk, hpk, hg⟩ ⟨k', hk', hpk', hg'⟩ v\n    obtain ⟨h, hh, hF⟩ := 𝒢.trans k hk k' hk' _ hpk hpk'\n    obtain ⟨t, ht, hto, hpt⟩ := mem_nhds_iff.1 (((hg.and hg').and\n      ((hψf p hp).eventually hh)).and (e.open_source.mem_nhds (hOe hp)))\n    have key : ∀ v : X, g • v = (h * g') • v := by\n      refine IsRigidAction.smul_eq_of_eqOn (U := e '' t)\n        (e.isOpen_image_of_subset_source hto fun q hq => (ht hq).2) ⟨_, p, hpt, rfl⟩ ?_\n      rintro _ ⟨q, hq, rfl⟩\n      obtain ⟨⟨⟨h1, h2⟩, h3⟩, -⟩ := ht hq\n      show g • e q = (h * g') • e q\n      rw [← h1, h3, h2, mul_smul]\n    rw [key, mul_smul, hF]\n  obtain ⟨x₀, hx₀⟩ : (O ∩ R).Nonempty := hR.dense.inter_open_nonempty O hOo hOn\n  obtain ⟨c, hc⟩ := BPrimeEAlpha.exists_forall_of_isPreconnected hS\n    (Q := fun (c : X → B) p => ∃ g, P p g ∧ c = fun v => 𝒢.F (g • v))\n    (fun p hp => by\n      obtain ⟨g, hg⟩ := hPex p hp\n      exact ⟨fun v => 𝒢.F (g • v), (hPnhds p hp.1 g hg).mono fun q hq => ⟨g, hq, rfl⟩⟩)\n    (fun p hp c c' ⟨g, hg, h1⟩ ⟨g', hg', h2⟩ => by\n      rw [h1, h2]; exact funext (hPuniq p hp.1 g g' hg hg')) hx₀\n  obtain ⟨g₀, -, hg₀⟩ := hc x₀ hx₀\n  refine ⟨g₀, fun p hp => ?_⟩\n  have hon : EqOn (fun p => 𝒢.ρ (ψ (f p))) (fun p => 𝒢.F (g₀ • e p)) (O ∩ R) := fun p hp => by\n    obtain ⟨g, ⟨k, hk, hpk, hg⟩, hcg⟩ := hc p hp\n    show 𝒢.ρ (ψ (f p)) = 𝒢.F (g₀ • e p)\n    rw [𝒢.read k hk _ hpk, hg.self_of_nhds]\n    exact (congrFun hcg (e p)).symm.trans (congrFun hg₀ (e p))\n  have hcl : O ⊆ closure (O ∩ R) := fun q hq => hOo.inter_closure ⟨hq, hR.dense q⟩\n  exact Set.EqOn.of_subset_closure hon\n    (fun q hq => (𝒢.continuous_ρ.continuousAt.comp (hψf q hq)).continuousWithinAt)\n    (𝒢.continuous_F.comp_continuousOn ((e.continuousOn.mono hOe).const_smul g₀))\n    inter_subset_left hcl hp\n\nend LocalFormOn\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Models.lean",
+   "old": "* **`Gauge.local_form_on`**: `Gauge.local_form` on any preconnected open set: one `g ∈ G` for all of it.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Models.lean",
+   "old": "* `e0Gauge₂`: the gauge `(r, r² − 2τr)` of `E₀`: `r` and the Lorentz norm of the development.\n",
+   "new": "* `e0Gauge₂`: the gauge `(r, r² − 2τr)` of `E₀`: `r` and the Lorentz norm of the development, for\n  `BranchedMorphisms.Gauge.local_form_on`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Fibres.lean",
+   "old": "local_form_on (Y := E0) e0Gauge₂ hf",
+   "new": "Gauge.local_form_on (Y := E0) e0Gauge₂ hf"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Fibres.lean",
+   "old": "local_form_on (Y := Massive κ) (massiveGauge κ hκ2) hf",
+   "new": "Gauge.local_form_on (Y := Massive κ) (massiveGauge κ hκ2) hf"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.BranchedMorphisms\n",
+   "new": "import Causal.Remarks.BranchedMorphisms\nimport Causal.Remarks.BranchedOpen.Topology\nimport Causal.Remarks.BranchedOpen.Models\nimport Causal.Remarks.BranchedOpen.Fibres\nimport Causal.Remarks.BranchedOpen\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.BranchedMorphisms`, `.BranchedMorphisms.Statement`, `.BranchedMorphisms.Abstract`, `.BranchedMorphisms.Covering`, `.BranchedMorphisms.Counterexample`, `.BranchedMorphisms.LocalForm`, `.BranchedMorphisms.Manifolds` | — | ETT programme, layer 3 (T-loc-branched-morphisms): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is a weak morphism of topological spacetimes, and a strong one when it is open (`remark_massA`, `remarkOpen_massA`); under (a), (b), (b′) alone it can fail: the models with the causality of the curves that avoid the singular locus, and `E^{1,2} → E_{2π/n}` (`not_remark_general`, `coverN_facts`); the local form of an a.e. morphism at a regular point sent to a singular one (`Gauge.local_form`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-23 |\n",
+   "new": "| `Causal.Remarks.BranchedMorphisms`, `.BranchedMorphisms.Statement`, `.BranchedMorphisms.Abstract`, `.BranchedMorphisms.Covering`, `.BranchedMorphisms.Counterexample`, `.BranchedMorphisms.LocalForm`, `.BranchedMorphisms.Manifolds` | — | ETT programme, layer 3 (T-loc-branched-morphisms): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is a weak morphism of topological spacetimes, and a strong one when it is open (`remark_massA`, `remarkOpen_massA`); under (a), (b), (b′) alone it can fail: the models with the causality of the curves that avoid the singular locus, and `E^{1,2} → E_{2π/n}` (`not_remark_general`, `coverN_facts`); the local form of an a.e. morphism at a regular point sent to a singular one (`Gauge.local_form`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-23 |\n| `Causal.Remarks.BranchedOpen`, `.BranchedOpen.Topology`, `.BranchedOpen.Models`, `.BranchedOpen.Fibres` | — | ETT programme, layer 3 (T-loc-branched-open): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is an open map (`isOpenMap_of_isAEMorphism`), hence a strong morphism of topological spacetimes, with no separation, countability or connectedness (`remarkStrong_massA`); a map open off a closed set with a thin image is open across it (`nhds_le_map_of_thin`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0398](entries/0398-a-conserved-radius-near-the-singular-lines.md) | pattern | A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation |\n",
+   "new": "| [0398](entries/0398-a-conserved-radius-near-the-singular-lines.md) | pattern | A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation |\n| [0399](entries/0399-a-map-open-off-a-thin-set-is-open.md) | pattern | A map open off a thin set is open across it: countable fibres and connectedness, with no degree and no covering |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/BranchedMorphisms.lean",
+   "old": "     points included, is a weak morphism, and a strong one when it is open (`remark_massA`,\n     `remarkOpen_massA`);\n",
+   "new": "     points included, is a weak morphism, and a strong one when it is open (`remark_massA`,\n     `remarkOpen_massA`); it is always open, so always a strong one (`Causal.Remarks.BranchedOpen`);\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/BranchedMorphisms.lean",
+   "old": "* That every a.e. morphism between `E_{≥0}`-manifolds is open is not proved here. A branched covering is open\n  (gx, `cor:spread_connected_image`; `GX.spread_connected_image` in `lean-gx`), so for branched coverings\n  the hypothesis « open » of 1 adds nothing.\n",
+   "new": "* The hypothesis « open » of 1 adds nothing: every a.e. morphism between `E_{≥0}`-manifolds is open. It is proved\n  downstream (`Causal.BranchedOpen.isOpenMap_of_isAEMorphism`, `remarkStrong_massA`), from `remark_massA`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/BranchedMorphisms/Manifolds.lean",
+   "old": "(`strongMorphism_of_isAEMorphism_of_isOpenMap`).",
+   "new": "(`strongMorphism_of_isAEMorphism_of_isOpenMap`); it always is (`Causal.Remarks.BranchedOpen`)."
+  },
+  {
+   "file": "lean-causal/Causal/GXSingularDEC25.lean",
+   "old": "  halves of the answer are in `Causal.Remarks.BranchedMorphisms`: for `E_{≥0}`-manifolds every a.e.\n  morphism, branch points included, is a weak morphism, and a strong one when it is open\n  (`remark_massA`, `remarkOpen_massA`); for other causalities",
+   "new": "  halves of the answer are in `Causal.Remarks.BranchedOpen` and `Causal.Remarks.BranchedMorphisms`:\n  for `E_{≥0}`-manifolds every a.e. morphism, branch points included, is a strong morphism\n  (`remarkStrong_massA`); for other causalities"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedOpen.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedOpen.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Topology.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedOpen/Topology.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Models.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedOpen/Models.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedOpen/Fibres.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedOpen/Fibres.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0399-a-map-open-off-a-thin-set-is-open.md",
+   "content": "---\nid: 0399\ntitle: \"A map open off a thin set is open across it: countable fibres and connectedness, with no degree and no covering\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.Remarks.BranchedOpen` (`isOpenMap_of_isAEMorphism`; `rem:hypotheses_proposition_prop_gx`, unmarked).\n\n**`nhds_le_map_of_thin`.** Let `f` be continuous, and open at the points near `x` off a closed set `Z` with dense\ncomplement. It is open at `x` if\n- the fibre of `f x` is countable near `x`: spheres of all radii but countably many avoid it, so `x` has small compact\n  neighbourhoods `B` with `f x ∉ f(∂B)` (`exists_compact_nhds_of_countable`; discreteness is not needed);\n- `f(Z)` meets each slice `{t} × ℂ` of a chart into `ℝ × ℂ` in at most one point: then it does not disconnect a box\n  (`isPreconnected_box_diff`), and off it `f(B)` is open and closed.\n\nIt is a fact of dimension 3: a line in a box of `ℝ × ℂ`. In `ℝ × ℝ` the complement is not connected.\n\n**Where the thinness comes from.** A weak morphism sends pairwise related points to pairwise related points, and related\npoints at the same time are equal: so `f(Sing M)` is thin without knowing `f` near `Sing M`. Crossing branch lines and\ncone angles above 2π need no care.\n\n**What causality does not give.** At a BTZ point nothing causal forbids `f` to be constant on a piece of the null axis:\nuse the developing map. One `g ∈ G` reads `f` on a slit neighbourhood (`Gauge.local_form_on`), and the values on the\naxis are limits along the slit (`fibre_of_btz`).\n\nNo separation of `M` or `N` is used: compact sets live in the source of one chart, their images in that of another.\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:hypotheses_proposition_prop_gx\"\nextra_lean_files = [\"Causal/GXSingular.lean\", \"Causal/GXSingularDEC25.lean\", \"Causal/Port/SingularAtlas.lean\", \"Causal/Port/Portly.lean\", \"Causal/Remarks/BranchedMorphisms.lean\", \"Causal/Remarks/BranchedMorphisms/Statement.lean\", \"Causal/Remarks/BranchedMorphisms/Manifolds.lean\", \"Causal/Remarks/BranchedMorphisms/Counterexample.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.BranchedMorphisms.remark_dichotomy\", \"Causal.BranchedMorphisms.remark_massA\", \"Causal.BranchedMorphisms.remarkOpen_massA\", \"Causal.BranchedMorphisms.not_remark_general\", \"Causal.BranchedMorphisms.coverN_facts\", \"Causal.BranchedMorphisms.offSing_hypotheses\", \"Causal.BranchedMorphisms.strongMorphism_coverN\", \"Causal.strongMorphism_of_gxMorphism\", \"Causal.strongMorphism_of_locally\", \"Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.isAEChart_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.ChartIso.rel_iff_of_trans\", \"Causal.ChartIso.local_rel_of_trans\", \"Causal.strongMorphism_of_isAEMorphism\", \"Causal.strongMorphism_of_isRegularOn_univ\", \"Causal.weakMorphism_local_of_isRegularOn\", \"Causal.weakMorphism_iff_of_isAEMorphism\"]\nbucket = \"C\"\nsize = \"S\"\nblocked_on = \"OQ-208 (the remark for E≥0-manifolds, where it is proved, or for all models, where it needs a hypothesis)\"\nnotes = \"No `sorry` beneath the strict part. Proved for unbranched maps at regular points only: a map reading in charts as an element of G is a strong morphism when the source causality is absolutely minimal. WP-8, audited twice. T-ett-gxsingular-dec25 (atlas-team, 2026-11-21), audit AUDIT-1 minor (wording: (b′) « not known to » follow from (a), (b); the iff qualified to the Lean's class; fixed at graduation): reconciled with DEC-25 over gx's a.e. atlases, ported verbatim (Causal.Port.SingularAtlas, Causal.Port.Portly; 281 constants' elaborated types matched against gx, independently re-checked by the auditor). Every a.e. (G,X)-morphism that is a local homeomorphism is a strong morphism; weakMorphism_iff_of_isAEMorphism reduces the remark to the points outside the morphism's regular locus. T-loc-branched-morphisms (2026-12-23, AUDIT-1 minor), Causal/Remarks/BranchedMorphisms.lean: branch points settled. On E≥0-manifolds with their natural causality, the paper's spacetimes, every a.e. (G,X)-morphism, branch points and BTZ points included, is a weak morphism (remark_massA), and a strong one when it is open (remarkOpen_massA); a branched covering is open (gx cor:spread_connected_image). For other causalities of the same models satisfying (a), (b) and (b′) the remark does not hold (not_remark_general). Unmarked: the printed remark is stated under the general hypotheses.\"\npaper_findings = [\"ETT.tex:635-637: the remark is true for the paper's spacetimes, the E≥0-manifolds, and does not follow from the hypotheses it is stated under. (1) On E≥0-manifolds with their natural causality, every a.e. (G,X)-morphism (DEC-25), branch points and BTZ points included, is a weak morphism of topological spacetimes (Causal.BranchedMorphisms.remark_massA), and a strong one if it is open (remarkOpen_massA), as every branched covering is. (2) Hypothesis (b) prescribes the causality of a model X_α on its regular part only. Give each E_κ, κ ≥ 0, the causality of the curves which avoid the singular locus: x ≤_U y iff x = y or x ≤ y in U minus Sing. Then (a), (b) and (b′) hold (offSing_hypotheses), but the covering E^{1,2} → E_{2π/n}, (t, r, θ) ↦ (t, r, θ mod 2π/n), n ≥ 2, sends the timelike line r = 0 to points no two of which are related, and is not a weak morphism (coverN_facts, not_remark_general). Smallest repair: state the remark for E≥0-manifolds. 'Branched (G,X)-morphism' is not defined in the paper, and the remark has no proof.\", \"ETT.tex:635-637: for any models satisfying (a), (b) and (b′), every a.e. (G,X)-morphism which is a local homeomorphism is a strong morphism, singular points included: near x, f is an a.e. isomorphism chart e, and e followed by a chart of N at f(x) is a chart of M at x (strongMorphism_of_isAEMorphism_of_isLocalHomeomorph).\"]\n",
+   "new": "[[row]]\nlabel = \"rem:hypotheses_proposition_prop_gx\"\nextra_lean_files = [\"Causal/GXSingular.lean\", \"Causal/GXSingularDEC25.lean\", \"Causal/Port/SingularAtlas.lean\", \"Causal/Port/Portly.lean\", \"Causal/Remarks/BranchedMorphisms.lean\", \"Causal/Remarks/BranchedMorphisms/Statement.lean\", \"Causal/Remarks/BranchedMorphisms/Manifolds.lean\", \"Causal/Remarks/BranchedMorphisms/Counterexample.lean\", \"Causal/Remarks/BranchedOpen.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.BranchedOpen.remarkStrong_massA\", \"Causal.BranchedOpen.isOpenMap_of_isAEMorphism\", \"Causal.BranchedOpen.strongMorphism_of_isAEMorphism\", \"Causal.BranchedMorphisms.remark_dichotomy\", \"Causal.BranchedMorphisms.remark_massA\", \"Causal.BranchedMorphisms.remarkOpen_massA\", \"Causal.BranchedMorphisms.not_remark_general\", \"Causal.BranchedMorphisms.coverN_facts\", \"Causal.BranchedMorphisms.offSing_hypotheses\", \"Causal.BranchedMorphisms.strongMorphism_coverN\", \"Causal.strongMorphism_of_gxMorphism\", \"Causal.strongMorphism_of_locally\", \"Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.isAEChart_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.ChartIso.rel_iff_of_trans\", \"Causal.ChartIso.local_rel_of_trans\", \"Causal.strongMorphism_of_isAEMorphism\", \"Causal.strongMorphism_of_isRegularOn_univ\", \"Causal.weakMorphism_local_of_isRegularOn\", \"Causal.weakMorphism_iff_of_isAEMorphism\"]\nbucket = \"C\"\nsize = \"S\"\nblocked_on = \"OQ-208 (the remark for E≥0-manifolds, where it is proved, or for all models, where it needs a hypothesis)\"\nnotes = \"No `sorry` beneath the strict part. Proved for unbranched maps at regular points only: a map reading in charts as an element of G is a strong morphism when the source causality is absolutely minimal. WP-8, audited twice. T-ett-gxsingular-dec25 (atlas-team, 2026-11-21), audit AUDIT-1 minor (wording: (b′) « not known to » follow from (a), (b); the iff qualified to the Lean's class; fixed at graduation): reconciled with DEC-25 over gx's a.e. atlases, ported verbatim (Causal.Port.SingularAtlas, Causal.Port.Portly; 281 constants' elaborated types matched against gx, independently re-checked by the auditor). Every a.e. (G,X)-morphism that is a local homeomorphism is a strong morphism; weakMorphism_iff_of_isAEMorphism reduces the remark to the points outside the morphism's regular locus. T-loc-branched-morphisms (2026-12-23, AUDIT-1 minor), Causal/Remarks/BranchedMorphisms.lean: branch points settled. On E≥0-manifolds with their natural causality, the paper's spacetimes, every a.e. (G,X)-morphism, branch points and BTZ points included, is a weak morphism (remark_massA), and a strong one when it is open (remarkOpen_massA). T-loc-branched-open (2026-12-24, AUDIT-1 minor), Causal/Remarks/BranchedOpen.lean: every such morphism is open (isOpenMap_of_isAEMorphism), hence a strong morphism, with nothing added (remarkStrong_massA). For other causalities of the same models satisfying (a), (b) and (b′) the remark does not hold (not_remark_general). Unmarked: the printed remark is stated under the general hypotheses.\"\npaper_findings = [\"ETT.tex:635-637: the remark is true for the paper's spacetimes, the E≥0-manifolds, and does not follow from the hypotheses it is stated under. (1) On E≥0-manifolds with their natural causality, every a.e. (G,X)-morphism (DEC-25), branch points and BTZ points included, is an open map (Causal.BranchedOpen.isOpenMap_of_isAEMorphism) and a strong morphism of topological spacetimes (remarkStrong_massA), so a weak one too. (2) Hypothesis (b) prescribes the causality of a model X_α on its regular part only. Give each E_κ, κ ≥ 0, the causality of the curves which avoid the singular locus: x ≤_U y iff x = y or x ≤ y in U minus Sing. Then (a), (b) and (b′) hold (offSing_hypotheses), but the covering E^{1,2} → E_{2π/n}, (t, r, θ) ↦ (t, r, θ mod 2π/n), n ≥ 2, sends the timelike line r = 0 to points no two of which are related, and is not a weak morphism (coverN_facts, not_remark_general). Smallest repair: « On E≥0-manifolds » in place of « Under the hypotheses of Proposition … ». 'Branched (G,X)-morphism' is not defined in the paper, and the remark has no proof.\", \"ETT.tex:635-637: for any models satisfying (a), (b) and (b′), every a.e. (G,X)-morphism which is a local homeomorphism is a strong morphism, singular points included: near x, f is an a.e. isomorphism chart e, and e followed by a chart of N at f(x) is a chart of M at x (strongMorphism_of_isAEMorphism_of_isLocalHomeomorph).\"]\n"
+  },
+  {
+   "file": "papers/ett/certificate/restatements.toml",
+   "old": "is a weak morphism of topological spacetimes (Causal.BranchedMorphisms.remark_massA), and a strong one if it is open (remarkOpen_massA), as every branched covering is. …",
+   "new": "is an open map (Causal.BranchedOpen.isOpenMap_of_isAEMorphism) and a strong morphism of topological spacetimes (remarkStrong_massA), so a weak one too. …"
+  }
+ ],
+ "oq_edits": [
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "every a.e. (G,X)-morphism (DEC-25) is a weak morphism, and a strong one if it is open, as a branched covering is (`Causal.BranchedMorphisms.remark_massA`, `remarkOpen_massA`). For all models",
+   "new": "every a.e. (G,X)-morphism (DEC-25) is an open map and a strong morphism, with nothing added (`Causal.BranchedOpen.isOpenMap_of_isAEMorphism`, `remarkStrong_massA`; T-loc-branched-open). For all models"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "(a) « On E≥0-manifolds, every branched (G,X)-morphism is a weak morphism of topological spacetimes, and a strong one if it is open »;",
+   "new": "(a) « On E≥0-manifolds, every branched (G,X)-morphism is a strong morphism of topological spacetimes », a branched (G,X)-morphism being an a.e. (G,X)-morphism;"
+  }
+ ],
+ "restatements": [
+  {
+   "label": "rem:hypotheses_proposition_prop_gx",
+   "action": "the finding of the entry is updated in ett_curation; run python3 tools/restate.py render ett after it. Status stays blocked on OQ-208",
+   "why": "its text said « a strong one if it is open »"
+  }
+ ],
+ "order": "edits, then graduation, then moves, then new_files, then oq_edits, then ett_curation. Graduation edits the strict BranchedMorphisms/LocalForm.lean (proof only): Counterexample is not touched, Manifolds and what follows rebuild.",
+ "simulation": "On a /tmp copy: ledger_curate applies and --check passes, ledger check, restate check (after render) and registers check pass; the append-only rule of registers.py, not exercised there, is on DEC rows only. The only row that changes is rem:hypotheses_proposition_prop_gx, still partial.",
+ "not_run": [
+  "no lake build of the package, no make check"
+ ]
+}
