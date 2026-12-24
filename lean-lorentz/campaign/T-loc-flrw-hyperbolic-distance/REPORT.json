@@ -1,0 +1,65 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-hyperbolic-distance",
+ "files": [
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Angle.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Examples.lean"
+ ],
+ "probes": [
+  "lean-lorentz/campaign/T-loc-flrw-hyperbolic-distance/Probe.lean",
+  "lean-lorentz/campaign/T-loc-flrw-hyperbolic-distance/probe.log"
+ ],
+ "builds": "flock /tmp/lean-lorentz.build.lock, taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicDistance: success, 3774 jobs, no warning in the new files",
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "marks": "none: 2312.07443 has no ledger",
+ "definitions": {
+  "Metric.spaceSpeed": "sqrt(g(v,v)) on the tangent vectors",
+  "WarpedProduct.hypDir": "the angular coordinate around p; hypDir 0 x = |x|^-1 x",
+  "WarpedProduct.hypSpeed": "the speed of hyperbolic space"
+ },
+ "statements": {
+  "WarpedProduct.sbierski_prop_3_13": "Prop 3.13: pathEDist in {t} x H minus J^-(q) between gamma_1(t), gamma_2(t) tends to infinity, any centre p",
+  "WarpedProduct.flrwHyp_length_integral_gt": "the form consumed by the assembly: K < integral of sqrt(g(c',c')) for every smooth c",
+  "WarpedProduct.flrwHyp_length_gt": "the same for piecewise smooth curves, any centre, length in [0, infinity]",
+  "WarpedProduct.ofReal_mul_enorm_hypDir_le_arcLength": "length >= a(t) R |omega(end) - omega(start)| if sinh r > R on the curve",
+  "WarpedProduct.exists_radius": "(3.16)",
+  "WarpedProduct.noParticleHorizons_of_growth": "a -> 0 and the growth hypothesis imply no particle horizons"
+ },
+ "hypotheses_on_a": "Used: continuous, positive, no particle horizons, a(t) exp(int_t^1 ds/a) -> infinity. Not used: C2, a -> 0. The no-horizon hypothesis makes sinh r comparable to cosh r, off J^-(q); with a bounded near 0 it follows from the growth.",
+ "against_the_print": [
+  "J^-(q) is used directly, through cosh d(x,y) <= 2 cosh d(p,x) cosh d(p,y); the print goes through a point (t_p, p) of J^-(q).",
+  "The chord of the sphere replaces its distance.",
+  "Not needed, and not asked: d >= 2, the curves timelike and past inextendible (printed form), lim u > -infinity, Im gamma_i off J^-(q). In the consumed form the curves are timelike, so that small T means small parameter; no past end point hypothesis and no T -> 0 are needed."
+ ],
+ "instances": [
+  "WarpedProduct.sq_instance: a(t) = t^2, d = 2, q = (1,0), r = 1/t + t, omega = +e0 and -e0: timelike, no past end, off J^-(q), distance finite for every t in ]0,1] (arc of circle) and tending to infinity"
+ ],
+ "findings": [
+  "In Theorem 1.6 (:153-157) and with the FLRW spacetimes of the paper, where a -> 0, « without particle horizons » is implied by a(t) exp(int_t^1 ds/a) -> infinity: a < 1 near 0 gives exp(int) -> infinity. Redundant, not wrong."
+ ],
+ "findings_note": "No error found in the proposition or its proof.",
+ "questions": [],
+ "not_proved": [
+  "existence of the limits of the angles (Prop 3.8, T-loc-flrw-hyperbolic-tifs)"
+ ],
+ "consumers_need": [
+  "Probe.lean derives the hypothesis H of the assembly for T = t from one statement on limits, « tifs », which T-loc-flrw-hyperbolic-tifs has to give"
+ ],
+ "changes_wanted_elsewhere": [],
+ "kb_proposals": [
+  {
+   "number": "0101",
+   "title": "Lower bounds for lengths in a slice: map the curve by a coordinate that shrinks speeds, and never touch the infimum",
+   "text": "To show that curves of {t} x F with a warped metric are long, (1) arcLength_slice: on a slice the length is a(t) times the length in F (the t-velocity is 0 because the t-component is locally constant); (2) apply arcLength_comp_le to a smooth map f from an open set of F to a normed space with |df(v)| <= R^-1 speed(v), then enorm_sub_le_arcLength (a straight line is shortest). For hyperbolic space f = x/|x| with R = sinh of the distance, from |x|^2 |d(x/|x|)(b)|^2 <= h_x(b,b). Corners, integrability and reparametrisation are inside these two lemmas. The statement for each curve gives the one on pathEDist by le_pathEDist, and the one with the integral over [0,1] by Metric.arcLength_spaceSpeed_eq. Before looking for a limit T(gamma(s)) -> 0, check that it is needed: for a lower bound at small t, monotonicity of T along the curve is enough."
+  }
+ ],
+ "notes": "The scoped notation « ω » of ContDiff makes ω unusable as a bound variable in fun; ω₁ is fine."
+}

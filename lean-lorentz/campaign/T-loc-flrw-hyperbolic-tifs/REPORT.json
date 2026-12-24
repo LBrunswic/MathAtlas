@@ -1,0 +1,102 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-hyperbolic-tifs",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwHyperbolicTifs.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicTifs/Limit.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicTifs/Prop.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicTifs/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-hyperbolic-tifs/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on all declarations of the modules, with the whole strict library imported: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/text/sbierski2023c.txt: Prop 3.8 at :749-793, proof :795-907, footnote 12 at :875-877",
+ "statements": [
+  {
+   "what": "Prop 3.8 as printed, a), b), c), around any centre p, with u = r + int_1^t dt/a; piecewise smooth curves over ]0,1] without a past end point, any parameter; and the remark after the statement, not proved in the paper: equal unions give equal (u, omega)",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwHyp_prop_3_8"
+   ]
+  },
+  {
+   "what": "for chronal curves, any open interval of times, a > 0 continuous, no particle horizons; c) as an equivalence: union1 in union2 iff omega1 = omega2 and u2 <= u1",
+   "decls": [
+    "Lorentz.WarpedProduct.prop_3_8_ab",
+    "Lorentz.WarpedProduct.prop_3_8_b",
+    "Lorentz.WarpedProduct.prop_3_8_c"
+   ]
+  },
+  {
+   "what": "the form of the assembly: the dichotomy with the direction |x|^{-1} x, the comparison for one omega, and the two together: unions not one in the other give omega1 != omega2",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwHyp_tif_dichotomy",
+    "Lorentz.WarpedProduct.flrwHyp_tif_comparable",
+    "Lorentz.WarpedProduct.flrwHyp_tif_exists_ne"
+   ]
+  },
+  {
+   "what": "t -> 0 along such a curve",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwHyp_tendsto_time"
+   ]
+  },
+  {
+   "what": "r and omega are the coordinates of (1.1) around p",
+   "decls": [
+    "Lorentz.WarpedProduct.polar_hypPolarMap",
+    "Lorentz.WarpedProduct.polarAngle_zero",
+    "Lorentz.WarpedProduct.exp_flrwU"
+   ]
+  },
+  {
+   "what": "the limit in Minkowski space",
+   "decls": [
+    "Lorentz.WarpedProduct.IsChronalPast.exists_isConeLimit",
+    "Lorentz.WarpedProduct.IsConeLimit.mem_futureUnion_iff",
+    "Lorentz.WarpedProduct.IsConeLimit.norm_eq",
+    "Lorentz.WarpedProduct.IsConeLimit.futureUnion_subset_iff",
+    "Lorentz.WarpedProduct.IsConeLimit.tendsto_of_ne",
+    "Lorentz.WarpedProduct.nullPoint_le_iff"
+   ]
+  }
+ ],
+ "hypotheses_on_a": "No particle horizons is needed: restCurve_horizon, a = sqrt t (smooth on ]0,oo[, a -> 0), where a) fails for the observer at rest; there u tends to a finite limit and r = 0. C^2, a -> 0 and d >= 2 are not used: a continuous, d finite. The condition a exp int -> oo of Theorem 1.6 is not a hypothesis of Prop 3.8 and is not used.",
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.restCurve_union",
+   "what": "first kind: the observer at rest, every a without particle horizons"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.nullEndCurve_facts",
+   "what": "second kind, a(t) = t: s -> (g, theta/g), g = sqrt(s^2+2s), in Minkowski space s -> (1+s, theta)"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.nullEndCurve_union",
+   "what": "its union, and a point outside"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.nullEndCurve_not_subset",
+   "what": "two directions: neither union in the other, so the hypotheses of flrwHyp_tif_exists_ne are satisfied for d >= 1"
+  }
+ ],
+ "findings": [
+  "page 12 (:778-782), c) 1) and 2): the unions are printed over s < 0; the curves are over ]0, 1], so 0 < s, as in b) and in the proof. A misprint (added by the audit)."
+ ],
+ "questions": [],
+ "readings": [
+  "« past inextendible »: no past end point, IsPastEnd, as in the assembly. The unions over 0 < s are over ]0,1], the domain of the curve."
+ ],
+ "not_proved": [
+  "that every (u0, omega0) is attained for a general a",
+  "curves of the second kind for a scale factor of Theorem 1.6, as an explicit instance",
+  "the case of particle horizons, beyond the counterexample"
+ ],
+ "kb_proposals": [
+  "---\nid: 0100\ntitle: \"Past-inextendible curves of K = -1 FLRW: take the limit in Minkowski space\"\nkind: pattern\ncreated: 2026-12-24\n---\n- A chronal curve over `]0, 1]` of `J x H` has a limit P in Minkowski space under `coneMap`, by monotonicity alone (`IsChronalPast.exists_isConeLimit`). The union of the futures of its points is the part of the spacetime in `I+(P)` (`IsConeLimit.mem_futureUnion_iff`). Every statement on TIFs is then one on two points of Minkowski space.\n- « No past end point » and « no particle horizons » give P on the light cone (`IsConeLimit.norm_eq`). With horizons P can be on the hyperboloid `|P| = inf rho`, and Prop 3.8 fails: the observer at rest for `a = sqrt t` (`restCurve_horizon`).\n- `e^u = Y_1 + |Y_2|` (`exp_flrwU`), Y the image after the boost of the centre p. P = 0 is `u -> -oo`; else P = (e^{u0}/2)(1, omega0), up to the boost.\n- In the chart of `hypMetric` the direction around the centre 0 is `|x|^{-1} x` (`polarAngle_zero`). Both -tifs and -distance use it.\n- A curve given by its coordinates: `posTime G` is a map to `posLine` positive by definition, `isPiecewiseTimelike_posTime` asks two derivatives and one inequality, `not_isPastEnd_of_tendsto_zero` gives the end.\n- `ω` alone is a token under `open scoped ContDiff`: write `θ`, or `ω₀`."
+ ],
+ "notes": "No ledger for this paper, no mark. No existing file changed. The Probe derives the -tifs half of the hypothesis H of `assembly` with the hypotheses copied from it."
+}

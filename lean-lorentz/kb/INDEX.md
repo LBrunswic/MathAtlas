@@ -105,3 +105,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0097](entries/0097-cauchy-slices-in-a-boundary-chart.md) | pattern | Cauchy slices near a past boundary: read the time function in the chart |
 | [0098](entries/0098-null-cones-of-open-sets.md) | pattern | The null hypothesis of `Causal.ChartReentry`, and null geodesics without cut points |
 | [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |
+| [0100](entries/0100-tifs-by-a-limit-in-minkowski-space.md) | pattern | Past-inextendible curves of FLRW with `K = -1`: take the limit in Minkowski space |
+| [0101](entries/0101-lower-bounds-for-lengths-in-a-slice.md) | pattern | Lower bounds for lengths in a slice: a coordinate that shrinks speeds, and one curve at a time |
+| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |

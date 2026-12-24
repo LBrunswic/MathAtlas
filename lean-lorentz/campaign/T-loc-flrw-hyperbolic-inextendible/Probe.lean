@@ -1,0 +1,16 @@
+import Lorentz.FlrwHyperbolicInextendible
+
+namespace Lorentz
+
+#print axioms pastBoundary_eq_empty_of_long_slices
+#print axioms WarpedProduct.flrwHyp_isPastCkInextendible
+#print axioms WarpedProduct.sbierski_theorem_1_6
+#print axioms WarpedProduct.sbierski_theorem_1_6_of_tendsto_zero
+#print axioms WarpedProduct.sbierski_theorem_1_6_instance
+#print axioms WarpedProduct.sbierski_theorem_1_6_sharp
+#print axioms WarpedProduct.milne_isExtensionOfClass
+#print axioms WarpedProduct.milne_not_isPastCkInextendible
+#check @WarpedProduct.sbierski_theorem_1_6
+#check @WarpedProduct.sbierski_theorem_1_6_sharp
+
+end Lorentz

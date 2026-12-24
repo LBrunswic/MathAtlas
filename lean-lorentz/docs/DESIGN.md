@@ -258,7 +258,8 @@ and not compared with `M_int`. The interior is globally hyperbolic (`intTime_glo
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
 So does it for the FLRW spacetimes `-dt² + a(t)² h` (`Lorentz/FlrwCausal/`), where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.
 Theorem 1.5 of Sbierski 2312.07443 is `sbierski_theorem_1_5` (`Lorentz/FlrwInextendible.lean`). It concludes `IsSettingManifold` and `IsCkMetric 2` beside `IsPastCkInextendible 2 0`, which would hold for no reason without them;
-a statement of past inextendibility for another spacetime has the same form.
+a statement of past inextendibility for another spacetime has the same form. Theorem 1.6, `K = -1`, is `sbierski_theorem_1_6` (`Lorentz/FlrwHyperbolicInextendible.lean`); `pastBoundary_eq_empty_of_long_slices` is its proof for any
+spacetime with a Cauchy time function, where the early slices are long between two curves whose futures are not comparable.
 Hyperbolic space is `hypMetric V` (`Lorentz/FlrwHyperbolicModel/`), the hyperboloid in its global chart `V`, not the ball nor the half-space. The FLRW spacetimes with `K = -1` are bands of the light cone of Minkowski space up to
 a conformal factor (`coneDiffeo`): prove there what depends on `≤` and `≪` only. The map is of class C^{m+1} for `a` of class C^m, so what asks piecewise smooth curves is proved on the spacetime itself.
 `HasLocalNullCones C` (`Lorentz/FlrwHyperbolicNull/`), « `x ≤_U y` and `x ≪ y` give `x ≪_U y` for every open `U` », is the hypothesis `hnull` of `Causal.ChartReentry`. It holds for Minkowski space and `K = -1`, and fails on

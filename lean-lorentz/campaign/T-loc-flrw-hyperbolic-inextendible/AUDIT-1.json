@@ -1,0 +1,191 @@
+{
+ "target": "T-loc-flrw-hyperbolic-inextendible",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicInextendible: success, 3872 jobs, up to date. Then, in /tmp, with the lists of -tifs, -distance and this one applied: the 11 files at their final module names with warningAsError, the root Lorentz.lean (no name clash), the edited Probe.lean (8 declarations, standard axioms), and check_lean below."
+ },
+ "checks": {
+  "print": "Theorem 1.6 read on page 3 of the PDF: d ≥ 2, no particle horizons, K = -1, a(t)·exp ∫_t^1 dt'/a(t') → ∞ for t → 0, past C⁰-inextendible. The class (page 2): ]0, ∞[ × ℝ^d, -dt² + a² g_K, a : ]0, ∞[ → ]0, ∞[, a → 0, a in C², ∂_t future. The integral is from t to 1 and the limit is +∞, as in the Lean. On [t, 1] a is continuous and positive, so the interval integral is the true one.",
+  "unfolded": "check_lean, compiled: from sbierski_theorem_1_6 the statement with IsExtensionOfClass, pastBoundary and IsPastCkInextendible written out: M smooth, Hausdorff, second countable, of dimension d + 1, any continuous gM, ι a smooth isometric embedding, no p in ∂ι(N) is the end of a smooth timelike curve over [-1, 0] whose part over [-1, 0[ is the image of a past-directed curve. The metric is -s² + a²(|b|² - (x·b)²/(1 + |x|²)) and the orienting field is (1, 0), both checked in Lean.",
+  "no hidden condition": "The extension has no time orientation, need not be connected, and is in any two universes u', v'; its model space is any normed space of dimension d + 1. IsSettingManifold asks dimension ≥ 2, Hausdorff and second countable, the usual meaning. The source hypotheses inside IsExtensionOfClass are proved in the same conjunction, so the statement is not empty because of them.",
+  "K = -1": "(1.1) around any point is hypForm_hypPolarMap_at, in the strict library. Curvature and completeness are not proved; the model discloses it, and (1.1) determines the metric.",
+  "hypotheses": "The full list is hd, haC, ha0, _hz, hH, hgrow: the printed ones and nothing else. H and hnull of pastBoundary_eq_empty_of_long_slices are discharged in flrwHyp_isPastCkInextendible, by flrwHyp_tif_exists_ne with flrwHyp_length_integral_gt and by flrw_hyp_hasLocalNullCones; the other four by lemmas of the strict library.",
+  "circularity": "None: no module of the chain imports this one, and #print axioms gives propext, Classical.choice, Quot.sound.",
+  "proof against the print": "Steps 1 to 3 of § 4.2 in the printed order: chart and two curves (Prop 2.5), futures not comparable, distinct directions (3.8), curves off J⁻(r) (4.9)-(4.10), the bound (4.13) against 3.13. The curves run to the future over ]0, 1], disclosed in ChartTwoEnds.",
+  "instance": "a = t², d = 3: C², positive, → 0, ∫₀¹ t⁻² = ∞, t² e^{1/t - 1} → ∞. All five are stated in the theorem. The print has t^{1+ε} as an example (:223).",
+  "sharp": "a = t: all the hypotheses but the last; t e^{-log t} = 1. The conclusion fails for flrwHyp of the same type and orientation, with 0 in Minkowski space reached by the observer at rest, d ≥ 1. « Cannot be dropped » is exact: check_lean refutes the theorem without hgrow, for d ≥ 2, in the universes 0. It is not « necessary », and the file says so; the wording is made more exact in the edits.",
+  "redundancy": "Right: a < 1 near 0 and a e^{∫} → ∞ give ∫ → ∞. Fair: a redundancy, as the paper uses the phrase to name a class. REPORT and docstrings call it « redundant » and « not an error ».",
+  "duplication": "isSettingManifold_flrwHyp is the twin of isSettingManifold_flrwSphere, for another fibre. The integral in milne_growth is conformalTime_id of FlrwHyperbolicNull/Examples; three lines, left. The first theorem of Assembly.lean is the text of AUDIT-2 of T-loc-c0-chart-two-ends, as said there."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean, quotation and checklist",
+   "what": "Line ranges too short: the theorem is at :153-159, (1.1) with its « around any point » ends at :112.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean, SCOPE",
+   "what": "« d = 1 » is listed as not here, but sbierski_theorem_1_6_sharp holds for d = 1. Galloway and Ling are quoted without ȧ → 1 (1.7). « Necessary » is not explained beside « cannot be dropped ».",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean, checklist, a of class C²",
+   "what": "« the inextendibility does not use it »: it uses the continuity of a.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/README.md",
+   "what": "Five rows say « not Theorem 1.6 », without the place where it is.",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "process 181725, child 184696 (pdftotext), started 01:19:45 by the closer",
+   "what": "Still waiting on stdin at the time of this audit. The next command of the same shell is a `cat >` onto scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean: if pdftotext ends and the shell goes on, the file comes back with the text before the edits, after the move as a second copy in the scaffold.",
+   "fix": "for_the_master"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "check_lean below: three examples and a refutation, not in the edits. In the edits and the graduation: docstrings, imports and Markdown only."
+ ],
+ "for_the_author": [
+  "2312.07443, Theorem 1.6, a remark and not a correction (also in AUDIT-1 of T-loc-flrw-hyperbolic-distance): with a → 0 the last hypothesis implies that there are no particle horizons."
+ ],
+ "for_the_master": [
+  "After the moves, and again before the commit, check that scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean does not exist (last finding). Nothing was killed.",
+  "Write probe.log again after the graduation.",
+  "kb/INDEX.md: 0100, 0101 and 0102 are all anchored on the row of 0099, so they come out in the reverse order of application; put the rows in order.",
+  "Lorentz/FlrwHyperbolicModel/Examples.lean:117 and FlrwHyperbolicDistance/Distance.lean also quote the theorem as :153-157; harmless, not in the edits.",
+  "OQ-204 is open: no label is marked, rightly."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "Then each such spacetime (M, g) is past C⁰-inextendible. (`:153–157`)",
+   "new": "Then each such spacetime (M, g) is past C⁰-inextendible. (`:153–159`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "around any point, and no other topology (`:83–110`, footnote 1 at `:134–138`)",
+   "new": "around any point, and no other topology (`:83–112`, footnote 1 at `:134–138`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "| `a(t) e^{∫_t^1 dt'/a} → ∞` (`:154–156`) |",
+   "new": "| `a(t) e^{∫_t^1 dt'/a} → ∞` (`:154–159`) |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "| carried; it gives `g ∈ C²`, and the inextendibility does not use it |",
+   "new": "| carried; it gives `g ∈ C²`, and the inextendibility uses only that `a` is continuous |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "for a limit in `]0, ∞[` (`:203–225`), are T-loc-flrw-milne-extendible. Whether the last hypothesis is\n  necessary is not decided here.",
+   "new": "for a limit in `]0, ∞[` and `ȧ → 1` (`:203–222`), are T-loc-flrw-milne-extendible. The last hypothesis cannot be dropped,\n  but whether it is necessary, that is, whether every past C⁰-inextendible spacetime of the class has it, is not decided here; the paper leaves open the bounded case without a limit (`:223–226`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "* Not here: `K = 0`, compact quotients of `ℍ^d`, `d = 1`.",
+   "new": "* Not here: `K = 0`, compact quotients of `ℍ^d`, and `d = 1` but for `a(t) = t`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "/-- **The last hypothesis cannot be dropped**: `a(t) = t` has all the others,",
+   "new": "/-- **The last hypothesis of Theorem 1.6 cannot be dropped**: `a(t) = t` has all the others,"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicInextendible.Assembly\nimport LorentzScaffold.FlrwHyperbolicInextendible.Milne\n",
+   "new": "import Lorentz.FlrwHyperbolicInextendible.Assembly\nimport Lorentz.FlrwHyperbolicInextendible.Milne\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible/Assembly.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicDistance\nimport LorentzScaffold.FlrwHyperbolicTifs\n",
+   "new": "import Lorentz.FlrwHyperbolicDistance\nimport Lorentz.FlrwHyperbolicTifs\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-inextendible/Probe.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicInextendible\n",
+   "new": "import Lorentz.FlrwHyperbolicInextendible\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwInextendible\n",
+   "new": "import Lorentz.FlrwInextendible\nimport Lorentz.FlrwHyperbolicInextendible\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "`K = 1` and `K = -1`. Not Theorem 1.6 |",
+   "new": "`K = 1` and `K = -1`. Theorem 1.6 is in `Lorentz.FlrwHyperbolicInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not `g̃ = m` at the point, and not Theorem 1.6 |",
+   "new": "Not `g̃ = m` at the point. Theorem 1.6 is in `Lorentz.FlrwHyperbolicInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not future inextendible, and not Theorem 1.6 (`K = -1`) |",
+   "new": "Not future inextendible. Theorem 1.6 (`K = -1`) is in `Lorentz.FlrwHyperbolicInextendible` |\n| `Lorentz.FlrwHyperbolicInextendible.*` | Sbierski 2312.07443, Theorem 1.6 as printed: `]0, ∞[ × ℍ^d` with `-dt² + a(t)² g_{-1}`, `d ≥ 2`, `a > 0` of class C², `a → 0`, `∫₀¹ dt/a = ∞`, `a(t) exp ∫_t^1 dt'/a → ∞`, is past C⁰-inextendible, in every universe, no time orientation asked of the extension (`sbierski_theorem_1_6`); `a` continuous without `a → 0` is enough (`flrwHyp_isPastCkInextendible`), and with `a → 0` the condition on `∫₀¹ dt/a` follows from the last one; the instance `a(t) = t²`; the last hypothesis cannot be dropped: for `a(t) = t` Minkowski space extends the spacetime, with a past boundary point (`sbierski_theorem_1_6_sharp`); the proof for any spacetime with a Cauchy time function whose early slices are long (`pastBoundary_eq_empty_of_long_slices`). Not future inextendible, and not that the last hypothesis is necessary |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not the curvature, not the completeness, and not Theorem 1.6 |",
+   "new": "Not the curvature, not the completeness. Theorem 1.6 is in `Lorentz.FlrwHyperbolicInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "False on a static closed cylinder. Not Theorem 1.6 |",
+   "new": "False on a static closed cylinder. Theorem 1.6 is in `Lorentz.FlrwHyperbolicInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "a statement of past inextendibility for another spacetime has the same form.\n",
+   "new": "a statement of past inextendibility for another spacetime has the same form. Theorem 1.6, `K = -1`, is `sbierski_theorem_1_6` (`Lorentz/FlrwHyperbolicInextendible.lean`); `pastBoundary_eq_empty_of_long_slices` is its proof for any\nspacetime with a Cauchy time function, where the early slices are long between two curves whose futures are not comparable.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |\n",
+   "new": "| [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |\n| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible/Assembly.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible/Assembly.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible/Milne.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible/Milne.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0102-an-inextendibility-theorem-and-its-hypotheses.md",
+   "content": "---\nid: 0102\ntitle: \"An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `IsPastCkInextendible` quantifies over the extensions, and `IsExtensionOfClass` contains hypotheses on the spacetime itself. So the theorem concludes a conjunction: `IsSettingManifold`, the dimension, `IsCkMetric 2`, the inextendibility (as in 0093).\n- Keep every printed hypothesis in the theorem of record, also one that the proof does not use: name it `_h` and say so in the docstring. The stronger form is a second theorem (`flrwHyp_isPastCkInextendible`).\n- Ask which hypotheses imply another. In Theorem 1.6 of 2312.07443 `a → 0` and `a(t) exp ∫_t^1 dt'/a → ∞` give « no particle horizons » (`noParticleHorizons_of_growth`). This is a redundancy, not an error.\n- For a hypothesis that cannot be dropped, give a spacetime of the same type and time orientation that has all the others and fails the conclusion: `a(t) = t`, the light cone of Minkowski space (`sbierski_theorem_1_6_sharp`). « Cannot be dropped » is not « necessary ».\n- To make such an extension: `milne_isIsometricMap` with `coneDiffeo` for the embedding, `exists_lift` and `mem_futureBoundary_of_isPiecewiseTimelikeCurve` for the boundary point (`Lorentz/FlrwHyperbolicInextendible/Milne.lean`).\n- For another spacetime with a Cauchy time function, `pastBoundary_eq_empty_of_long_slices` leaves one thing to prove: the curves of the early slices, off `J⁻(q)`, between two past-inextendible curves with futures not comparable, are long.\n"
+  }
+ ],
+ "order": "The lists of -tifs and -distance, in either order; then edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the lists are applied after those of -tifs and -distance, in both orders."
+ ],
+ "check_lean": "import Lorentz.FlrwHyperbolicInextendible\nopen Set Lorentz Topology Module Filter MeasureTheory Lorentz.WarpedProduct\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\nset_option maxSynthPendingDepth 3\nuniverse u' v'\n\n/-- Unfolded: Theorem 1.6 with the definitions of an extension and of its past boundary written out. -/\nexample {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (hz : Tendsto a (𝓝[>] 0) (𝓝 0))\n    (hH : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (1 / a t) = ⊤) (hgrow : Tendsto (fun t ↦ a t * Real.exp (∫ s in t..1, 1 / a s)) (𝓝[>] 0) atTop)\n    (E' : Type u') [NormedAddCommGroup E'] [NormedSpace ℝ E'] (M : Type v') [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') ∞ M] [IsManifold 𝓘(ℝ, E') 1 M]\n    [T2Space M] [SecondCountableTopology M] (gM : Metric E' M) (ι : posLine × EuclideanSpace ℝ (Fin d) → M)\n    (hdim : finrank ℝ E' = d + 1) (hs : ContMDiff 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ∞ ι) (he : IsEmbedding ι)\n    (hi : ∀ x v w, gM.val (ι x) (mfderiv 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ι x v) (mfderiv 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ι x w) =\n      (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).val x v w)\n    (p : M) (hp : p ∈ frontier (range ι)) (γ' : ℝ → M) (h1 : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E') ∞ γ' (Icc (-1) 0)) (h2 : gM.IsPiecewiseTimelikeCurve ∞ (Icc (-1) 0) γ') (h3 : γ' 0 = p)\n    (γ : ℝ → posLine × EuclideanSpace ℝ (Fin d)) (h4 : (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0).reverse.IsFutureDirectedCurve ∞ (Ico (-1) 0) γ)\n    (h5 : EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0)) : False := by\n  obtain ⟨s1, s2, s3, s4⟩ := sbierski_theorem_1_6.{u', v'} hd haC ha0 hz (by simpa using hH) (by simpa using hgrow)\n  have := s4 E' M gM ι ⟨s1, s3, ⟨inferInstance, inferInstance, inferInstance, by omega⟩, hs, he, hi, ⟨p, hp⟩, by rw [s2, hdim], gM.contMDiff_zero⟩\n  have k : p ∈ (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0).pastBoundary gM ι := ⟨hp, γ', h1, h2, h3, γ, h4, h5⟩\n  rw [this] at k; exact k\n\n/-- The metric is `-dt² + a² (|b|² - (x·b)²/(1+|x|²))`, and `∂_t` is future. -/\nexample {d : ℕ} {a : ℝ → ℝ} (ha : ContinuousOn a posLine) (ha0 : ∀ t ∈ posLine, 0 < a t) (x : posLine × EuclideanSpace ℝ (Fin d)) (s : ℝ) (b : EuclideanSpace ℝ (Fin d)) :\n    (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) ha ha0).val x ((s, b) : ℝ × EuclideanSpace ℝ (Fin d)) ((s, b) : ℝ × EuclideanSpace ℝ (Fin d)) =\n      -(s * s) + a x.1 ^ 2 * (inner ℝ b b - inner ℝ x.2 b * inner ℝ x.2 b / (1 + ‖x.2‖ ^ 2)) := by\n  rw [← hypForm_apply]; rfl\nexample {d : ℕ} {a : ℝ → ℝ} (ha : ContinuousOn a posLine) (ha0 : ∀ t ∈ posLine, 0 < a t) (x : posLine × EuclideanSpace ℝ (Fin d)) :\n    (flrwHyp (EuclideanSpace ℝ (Fin d)) ha ha0).field x = ((1, 0) : ℝ × EuclideanSpace ℝ (Fin d)) := rfl\n\n/-- The theorem without the growth is false, for d ≥ 2: the exact sense of « cannot be dropped ». -/\nexample : ¬ ∀ (d : ℕ) (_ : 2 ≤ d) (a : ℝ → ℝ) (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (_ : Tendsto a (𝓝[>] 0) (𝓝 0))\n    (_ : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (a t)⁻¹ = ⊤), TimeOrientation.IsPastCkInextendible.{0, 0, 0, 0} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := fun H ↦ by\n  obtain ⟨h1, h2, h3, h4, -, h6⟩ := sbierski_theorem_1_6_sharp (d := 2) (by norm_num)\n  exact h6 _ _ (H 2 le_rfl id h1 h2 h3 h4)\n\n#print axioms sbierski_theorem_1_6\n",
+ "scope": "The target has only its three files and its campaign directory. The other changed paths of git status (lean-causal, lean/docs, the two other targets) are of other work.",
+ "not_run": "make check of the package."
+}

@@ -1,0 +1,81 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-hyperbolic-inextendible",
+ "files": [
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible/Assembly.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicInextendible/Milne.lean"
+ ],
+ "probes": [
+  "lean-lorentz/campaign/T-loc-flrw-hyperbolic-inextendible/Probe.lean",
+  "lean-lorentz/campaign/T-loc-flrw-hyperbolic-inextendible/probe.log"
+ ],
+ "builds": "flock /tmp/lean-lorentz.build.lock, taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicInextendible: success, 3872 jobs, no warning in the new files",
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "marks": "none: 2312.07443 has no ledger (OQ-204)",
+ "definitions": {
+  "WarpedProduct.milneTime": "abbreviation: the K = -1 FLRW spacetime with a(t) = t, time-oriented by d/dt"
+ },
+ "statements": {
+  "WarpedProduct.sbierski_theorem_1_6": "Theorem 1.6 as printed, d >= 2, all printed hypotheses on a; conclusion: IsSettingManifold, dimension d + 1, IsCkMetric 2, IsPastCkInextendible 2 0 for the orientation by d/dt",
+  "WarpedProduct.sbierski_theorem_1_6_of_tendsto_zero": "the same without « no particle horizons »",
+  "WarpedProduct.flrwHyp_isPastCkInextendible": "a continuous, no a -> 0, extensions of any class C^k",
+  "pastBoundary_eq_empty_of_long_slices": "the proof for any spacetime with a Cauchy time function, long slices as a hypothesis; text of AUDIT-2 of T-loc-c0-chart-two-ends",
+  "WarpedProduct.milne_isExtensionOfClass": "Minkowski space extends the Milne spacetime, d >= 1",
+  "WarpedProduct.milne_not_isPastCkInextendible": "the origin is a past boundary point"
+ },
+ "hypotheses": {
+  "used": [
+   "d >= 2",
+   "a > 0",
+   "a continuous",
+   "no particle horizons",
+   "a(t) exp(int_t^1 ds/a) -> infinity"
+  ],
+  "not used by the inextendibility": [
+   "a -> 0 (in the printed form as _hz)",
+   "a of class C2 (gives g in C2)"
+  ],
+  "redundant": [
+   "no particle horizons, given a -> 0 and the last one"
+  ]
+ },
+ "against_the_print": [
+  "Statement as printed. The differences of the proof are in the reports of the parts."
+ ],
+ "instances": [
+  "WarpedProduct.sbierski_theorem_1_6_instance: a(t) = t^2, d = 3, every printed hypothesis",
+  "WarpedProduct.sbierski_theorem_1_6_sharp: a(t) = t has every hypothesis but the last, with a(t) exp(int_t^1 ds/a) = 1, and the spacetime is not past C0-inextendible, d >= 1"
+ ],
+ "findings": [
+  "« Without particle horizons » is redundant in Theorem 1.6 as printed, since a -> 0 is in the definition of the class (:115-116). Not an error."
+ ],
+ "findings_note": "No error found in the statement.",
+ "questions": [],
+ "not_proved": [
+  "nothing on the future boundary, nor « C0-inextendible »",
+  "that these spacetimes have a C0-extension at all",
+  "limits in ]0, infinity[ other than a(t) = t (Galloway-Ling): T-loc-flrw-milne-extendible",
+  "whether the last hypothesis is necessary; K = 0; quotients; d = 1"
+ ],
+ "consumers_need": [
+  "T-loc-flrw-milne-extendible can take milne_isExtensionOfClass and zero_mem_pastBoundary_milne as the model of its proof"
+ ],
+ "changes_wanted_elsewhere": [
+  "graduation: FlrwHyperbolicTifs and FlrwHyperbolicDistance first; the two LorentzScaffold imports of Assembly.lean and of the root module then change"
+ ],
+ "kb_proposals": [
+  {
+   "number": "0102",
+   "title": "State an inextendibility theorem with its setting, its strongest form apart, and the case where a hypothesis fails",
+   "text": "IsPastCkInextendible quantifies over extensions, and IsExtensionOfClass contains hypotheses on the spacetime itself (setting manifold, metric of class C^l): without them there is no extension and the statement is empty. So the printed theorem concludes a conjunction: IsSettingManifold, the dimension, IsCkMetric 2, and the inextendibility. Keep the printed hypotheses in the theorem of record, also those the proof does not use (named _h, said in the docstring), and put the stronger form in a second theorem. A redundant hypothesis is found by asking which others imply it (here a -> 0 and a exp(int 1/a) -> infinity give no particle horizons). For sharpness, a model that has all the hypotheses but one and is extendible: a = t, K = -1, the light cone of Minkowski space; milne_isIsometricMap with coneDiffeo gives the extension, mem_futureBoundary_of_isPiecewiseTimelikeCurve and exists_lift the boundary point."
+  }
+ ],
+ "notes": "One of my background shell commands (a pdftotext without a file argument, waiting on stdin) was left to its time limit, since kill is forbidden. If it went on it would rewrite FlrwHyperbolicInextendible.lean with the text that is there."
+}

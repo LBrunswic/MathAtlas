@@ -80,9 +80,12 @@ import Lorentz.InteriorOneConnected
 import Lorentz.FlrwOneConnected
 import Lorentz.FlrwHyperbolicModel
 import Lorentz.FlrwHyperbolicNull
+import Lorentz.FlrwHyperbolicDistance
+import Lorentz.FlrwHyperbolicTifs
 import Lorentz.TimelikeDiameter
 import Lorentz.ChronalPolygons
 import Lorentz.FlrwInextendible
+import Lorentz.FlrwHyperbolicInextendible
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible

@@ -1,0 +1,152 @@
+{
+ "target": "T-loc-flrw-hyperbolic-distance",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicDistance (3774 jobs); Probe.lean: 9 declarations, standard axioms, and its example compiles. After edits, graduation and moves, on a copy in /tmp: the four files at their final module names with warningAsError, the root Lorentz.lean (no name clash), the probe."
+ },
+ "checks": {
+  "distance": "pathEDist: the infimum of the lengths of the piecewise smooth curves on [0, 1] that stay in {t} × ℍ ∖ J⁻(q), with values in [0, ∞], ∞ if there is none. The curves are curves of the spacetime in the slice, the same as the piecewise smooth curves of Σ_t; on their tangent vectors √g is the norm of the induced metric. J⁻(q) is closed, so the set is an open part of Σ_t. It is the distance of (3.14).",
+  "centre": "p is any point. hypDir p is the coordinate ω of (1.1) around p, by hypDir_hypPolarMap and hypForm_hypPolarMap_at.",
+  "dropped": "Checked in the printed proof too. C² and a → 0: only the integral of 1/a and the growth are used. Time-like and past inextendible: only the limits of ω and that the points at a small t have a small parameter, immediate for the parameter t. lim u > -∞: the print needs it for the existence of q (footnote 14). Im γᵢ off J⁻(q): if an end point is in J⁻(q), no curve of the set starts there and the distance is ∞ by convention, which agrees with the limit. d ≥ 2: for d = 1 opposite directions are in different components; for d = 0 there are no two directions.",
+  "r off J⁻(q), on paper": "x = (t, x) not ≤ q, t ≤ t_q: cosh T < cosh d(x, x_q), T = ∫_t^{t_q} dt'/a. With X, Y the points seen from p, cosh d(x, x_q) = W_X W_Y - X·Y ≤ 2 W_X W_Y, so cosh r > cosh T/(2C) = 2R, C = cosh d(p, x_q), R = cosh T/(4C); if R ≥ 1, sinh² r > 4R² - 1 > R². And a(t) R > a(t) e^T/(8C) → ∞, as T and ∫_t^1 dt'/a differ by a constant. The bound is the print's (3.16) with another constant; no particle horizons gives R ≥ 1.",
+  "length": "On a slice the t-velocity is 0, so the length is a(t) times that in ℍ; |dω(b)|² sinh² r ≤ h(b, b); the image in the unit sphere is at least as long as the chord. (3.17) with the chord: |ω(end) - ω(start)| > |ω₁ - ω₂|/2 when both are within a quarter. Right.",
+  "form H": "flrwHyp_length_integral_gt followed by the limits is H of assembly_hyp (AUDIT-2 of T-loc-c0-chart-two-ends) word for word; compiled, not only compared. In the Probe T is written as a function; the same by reduction.",
+  "the statement on angles": "True without particle horizons, by Proposition 3.8, for every d, and it is what -tifs gives: WarpedProduct.flrwHyp_tif_exists_ne, in the scaffold, has this conclusion and the norms 1 besides. It is stated around the point 0, the same centre as here.",
+  "Theorem 1.6": "With the present scaffold of -tifs, not audited, assembly, assembly_hyp and the two results give the printed theorem: theorem_1_6 below, compiled, standard axioms. Its hypotheses are d ≥ 2, a > 0 of class C², no particle horizons, the growth; its conclusion has the four clauses of sbierski_theorem_1_5.",
+  "instance": "a = t², d = 2, q = (1, 0), r = 1/t + t, ω = ±e₀. By hand: a |r'| = |t² - 1| < 1, time-like; ∫_t^1 = 1/t - 1 < r, off J⁻(q); u = r + τ = 1 + t → 1, so of the second kind. a e^{1/t - 1} → ∞. The distance is finite for every t in ]0, 1] by the half circle, so the limit ∞ is not the convention for « no curve ». Concrete and good.",
+  "redundancy": "Right: a < 1 near 0 and a e^{∫} → ∞ give ∫ → ∞. The spacetimes of the paper have a → 0, so in Theorem 1.6 and Proposition 3.13 « without particle horizons » follows from the growth. A redundancy, not an error, and the words are not to be changed; the paper uses the phrase to name the class. Without a → 0 the implication fails, a = 1/t.",
+  "duplicates": "One, with work in progress: hypDir and hypTrans_zero_left are polarAngle and hypTrans_center_zero of FlrwHyperbolicTifs/Prop.lean, the same definition under two names (finding 1). In the strict library none; Metric.spaceSpeed is Metric.inducedSpeed for the identity, and the lemma on the integral is proved from it."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Angle.lean, hypDir, and FlrwHyperbolicTifs/Prop.lean, polarAngle",
+   "what": "The angle around p is defined twice, in two targets of one wave.",
+   "fix": "for_the_master: keep one. No edit here."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean and Distance.lean, line references",
+   "what": "(3.16) is :985-1016; the point (t_p, p) is at :960-961.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean, noParticleHorizons_of_growth",
+   "what": "The docstring does not say what follows for the theorem, nor that a → 0 is needed for the implication.",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "theorem_1_6 below, not in the edits. In the edits: docstrings only."
+ ],
+ "for_the_author": [
+  "2312.07443, Theorem 1.6 and Proposition 3.13, a remark and not a correction: for a → 0 the hypothesis a(t) e^{∫_t^1 dt'/a} → ∞ implies that there are no particle horizons."
+ ],
+ "for_the_master": [
+  "hypDir / polarAngle: if this target goes in first, let FlrwHyperbolicTifs/Prop.lean import Lorentz.FlrwHyperbolicDistance.Angle and use hypDir, hypDir_zero, hypTrans_zero_left; polarRadius stays there. If -tifs goes in first, the reverse. There is no name clash, so both can go in as they are and be merged later.",
+  "WarpedProduct.clock, ray, arc (Examples.lean) are short names for objects of one instance; to be renamed if they ever get in the way."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean",
+   "old": "The print replaces `J⁻(q)` by `J⁻((t_p, p)) ⊆ J⁻(q)` (`:959–961`)",
+   "new": "The print replaces `J⁻(q)` by `J⁻((t_p, p)) ⊆ J⁻(q)` (`:960–961`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean",
+   "old": "| no particle horizons | carried: `NoParticleHorizons`. With `a → 0` it follows from the next one |",
+   "new": "| no particle horizons | carried: `NoParticleHorizons`. With `a → 0` it follows from the next one (`noParticleHorizons_of_growth`); here `a → 0` is not asked, so it is kept |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+   "old": "instead (`:959–961`). -/",
+   "new": "instead (`:960–961`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+   "old": "/-- **(3.16)** (`:985–1000`): off",
+   "new": "/-- **(3.16)** (`:985–1016`): off"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+   "old": "only that `a` is bounded near `0` is used. -/",
+   "new": "only that `a` is bounded near `0` is used. So the words « without particle horizons »\ncould be left out of that theorem; they are not wrong. Without `a → 0` the implication fails: `a(t) = 1/t` has the growth and has particle horizons. -/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicDistance.Examples\n",
+   "new": "import Lorentz.FlrwHyperbolicDistance.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Examples.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicDistance.Distance\n",
+   "new": "import Lorentz.FlrwHyperbolicDistance.Distance\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicDistance.Angle\n",
+   "new": "import Lorentz.FlrwHyperbolicDistance.Angle\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-distance/Probe.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicDistance\n",
+   "new": "import Lorentz.FlrwHyperbolicDistance\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwHyperbolicNull\n",
+   "new": "import Lorentz.FlrwHyperbolicNull\nimport Lorentz.FlrwHyperbolicDistance\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.FlrwHyperbolicDistance.*` | Sbierski 2312.07443, Proposition 3.13: `K = -1`, no particle horizons, `a(t) exp ∫_t^1 dt'/a → ∞`; two curves whose angles around a point have different limits for `t → 0` are at a distance in `{t} × ℍ ∖ J⁻(q)` that tends to `∞` (`sbierski_prop_3_13`); the same as a bound for each curve, with the integral of `√g(ċ, ċ)` (`flrwHyp_length_integral_gt`), the form for Theorem 1.6; `a > 0` only continuous; the instance `a(t) = t²`, `d = 2`. That the angles have limits is Proposition 3.8, not here |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |\n",
+   "new": "| [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |\n| [0101](entries/0101-lower-bounds-for-lengths-in-a-slice.md) | pattern | Lower bounds for lengths in a slice: a coordinate that shrinks speeds, and one curve at a time |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicDistance.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Angle.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicDistance/Angle.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Distance.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicDistance/Distance.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicDistance/Examples.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicDistance/Examples.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0101-lower-bounds-for-lengths-in-a-slice.md",
+   "content": "---\nid: 0101\ntitle: \"Lower bounds for lengths in a slice: a coordinate that shrinks speeds, and one curve at a time\"\nkind: pattern\ncreated: 2026-12-24\n---\n- To show that the curves of `{t} × F` are long for `-dt² + a(t)² h`: `arcLength_slice` (`Lorentz/FlrwHyperbolicDistance/Angle.lean`), the length is `a(t)` times the length in `F`, `F` hyperbolic space. Then `arcLength_comp_le` for a smooth map `f` from an open set of `F` to a normed space with `|df(v)| ≤ R⁻¹ speed(v)`, and `enorm_sub_le_arcLength`: a straight line is shortest. Corners, integrability and changes of parameter are inside these two lemmas.\n- For hyperbolic space `f = hypDir p`, the angle around `p`, and `R` a lower bound of `sinh r`; the inequality is `|x|² |d(x/|x|)(b)|² ≤ h_x(b, b)` (`sq_norm_fderiv_dir_le`), moved to `p` by an isometry.\n- State the bound for each curve. `le_pathEDist` gives the one for the distance, `Metric.arcLength_spaceSpeed_eq` the one with the integral over `[0, 1]`.\n- Off `J⁻(q)` the distance to any centre is large: `cosh d(x, y) ≤ 2 cosh d(p, x) cosh d(p, y)` (`hypCosh_le`) and `flrw_hyp_le_iff`; no point of `J⁻(q)` over `p` has to be chosen.\n- Before proving that `t → 0` along a curve, check that it is needed: for a bound at small `t` it is enough that `t` increases along the curve.\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and still once when the lists are applied in order.",
+  "kb/INDEX.md: 0101 is anchored on the row of 0099. If 0100 is added with the same anchor, both still apply; then put the rows in order.",
+  "T-loc-c0-chart-two-ends was in when the lists were checked."
+ ],
+ "theorem_1_6_lean": "import Lorentz.ChartTwoEnds\nimport Lorentz.FlrwHyperbolicNull\nimport Lorentz.FlrwHyperbolicDistance\nimport LorentzScaffold.FlrwHyperbolicTifs\nopen Set Lorentz Topology Module\nopen scoped Manifold ContDiff\nset_option maxSynthPendingDepth 3\nnamespace Lorentz\nuniverse u u' v v'\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : Type v} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]\n  {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {M : Type v'} [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') 1 M]\n  {gN : Metric E N} {gM : Metric E' M} {ι : N → M} {l k : ℕ∞} {τ : TimeOrientation gN} {T : N → ℝ}\n\n/-- The assembly of Theorem 1.6 from what is missing: `H` is Prop 3.8 followed by Prop 3.13, in the form consumed; `hnull` is Prop 3.11. -/\ntheorem assembly (X : τ.IsExtensionOfClass gM l k ι) (hd2 : 3 ≤ finrank ℝ E) (hT : τ.IsCauchyTime T) (hfoc : τ.causality.FutureOneConnected) (hG : τ.causality.GloballyHyperbolic) (hpu : τ.causality.PushUp)\n    (hnull : ∀ (U : TopologicalSpace.Opens N) (x y : N), τ.causality.le U x y → τ.causality.lt ⊤ x y → τ.causality.lt U x y)\n    (H : ∀ (γ₁ γ₂ : ℝ → N) (q : N), τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →\n      (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t}) → (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t}) →\n      ∀ K : ℝ, ∃ t₀ > 0, ∀ t ∈ Ioo 0 t₀, ∀ c : ℝ → N, ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ c (Icc 0 1) → (∀ v ∈ Icc (0 : ℝ) 1, T (c v) = t ∧ c v ∉ τ.causality.Jminus ⊤ {q}) →\n        c 0 ∈ γ₁ '' Ioc 0 1 → c 1 ∈ γ₂ '' Ioc 0 1 → K < ∫ v in (0 : ℝ)..1, √(gN.val (c v) (Metric.velocityOn (E := E) c (Icc 0 1) v) (Metric.velocityOn (E := E) c (Icc 0 1) v))) :\n    τ.pastBoundary gM ι = ∅ := by\n  refine eq_empty_of_forall_notMem fun q hq ↦ ?_\n  haveI := X.setting.smooth\n  haveI := X.setting_source.t2\n  obtain ⟨d, hd⟩ : ∃ d, finrank ℝ E' = d + 1 := Nat.exists_eq_succ_of_ne_zero (by have := X.finrank_eq; omega)\n  have hd' : 2 ≤ d := by have := X.finrank_eq; omega\n  obtain ⟨p, f, ε₀, ε₁, ψ, h, σ, -, hσ, hr, ⟨e⟩⟩ := exists_chartTwoEnds X hd hd' (hT.preperfect 1 one_pos) (hT.isMetOnce 1 one_pos) hq (coneDelta_pos d) le_rfl Filter.univ_mem ⟨0, by omega⟩\n  obtain ⟨h1, h2⟩ := e.iUnion_Iplus_not_subset le_rfl hσ hfoc\n  obtain ⟨t₁, ht₁, h3⟩ := e.exists_short_curves_off le_rfl hσ hr hT (e.image_Jminus_inter_subset hσ hG hpu fun x ↦ hnull _ x _)\n  obtain ⟨t₀, ht₀, h4⟩ := H e.γ₁ e.γ₂ e.r e.timelike₁ e.timelike₂ e.noEnd₁ e.noEnd₂ h1 h2 (lengthBound (coneDelta d) ε₁)\n  have h5 : min t₀ t₁ / 2 ∈ Ioo 0 (min t₀ t₁) := ⟨half_pos (lt_min ht₀ ht₁), half_lt_self (lt_min ht₀ ht₁)⟩\n  obtain ⟨c, c1, c2, ⟨a, ha, c3⟩, ⟨b, hb, c4⟩, -, c5⟩ := h3 _ ⟨h5.1, h5.2.trans_le (min_le_right _ _)⟩\n  exact (h4 _ ⟨h5.1, h5.2.trans_le (min_le_left _ _)⟩ c c1 c2 ⟨a, ⟨ha.1, by linarith [ha.2]⟩, c3.symm⟩ ⟨b, ⟨hb.1, by linarith [hb.2]⟩, c4.symm⟩).not_ge c5\n\nopen WarpedProduct in\n/-- K = -1: only H is left. -/\ntheorem assembly_hyp {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t)\n    (H : let τ := flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0\n      ∀ (γ₁ γ₂ : ℝ → posLine × EuclideanSpace ℝ (Fin d)) (q : posLine × EuclideanSpace ℝ (Fin d)), τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →\n      (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t}) → (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t}) →\n      ∀ K : ℝ, ∃ t₀ > 0, ∀ t ∈ Ioo 0 t₀, ∀ c : ℝ → posLine × EuclideanSpace ℝ (Fin d), ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) ∞ c (Icc 0 1) → (∀ v ∈ Icc (0 : ℝ) 1, (c v).1.1 = t ∧ c v ∉ τ.causality.Jminus ⊤ {q}) →\n        c 0 ∈ γ₁ '' Ioc 0 1 → c 1 ∈ γ₂ '' Ioc 0 1 →\n          K < ∫ v in (0 : ℝ)..1, √((flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).val (c v) (Metric.velocityOn (E := ℝ × EuclideanSpace ℝ (Fin d)) c (Icc 0 1) v) (Metric.velocityOn (E := ℝ × EuclideanSpace ℝ (Fin d)) c (Icc 0 1) v))) :\n    IsSettingManifold (ℝ × EuclideanSpace ℝ (Fin d)) (posLine × EuclideanSpace ℝ (Fin d)) ∧ finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) = d + 1 ∧\n      (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).IsCkMetric 2 ∧\n      TimeOrientation.IsPastCkInextendible.{0, u', 0, v'} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := by\n  have hfr : finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) = d + 1 := by rw [finrank_prod, finrank_self, finrank_euclideanSpace_fin, add_comm]\n  refine ⟨⟨inferInstance, inferInstance, inferInstance, by omega⟩, hfr, flrwMetric_isCkMetric _ _ (isCkForm_hypMetric 2) haC, ?_⟩\n  intro E' _ _ M _ _ _ gM ι X\n  exact assembly X (by omega) (flrwHyp_isCauchyTime (by rw [finrank_euclideanSpace_fin]; omega) _ _) (flrw_hyp_futureOneConnected ordConnected_posLine)\n    (flrw_hyp_globallyHyperbolic ordConnected_posLine) (flrw_hyp_pushUp ordConnected_posLine) (flrw_hyp_hasLocalNullCones ordConnected_posLine) H\n\nopen WarpedProduct Filter in\ntheorem theorem_1_6 {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (hH : NoParticleHorizons a)\n    (hgrow : Tendsto (fun t ↦ a t * Real.exp (flrwConformalTime a t 1)) (𝓝[>] 0) atTop) :\n    IsSettingManifold (ℝ × EuclideanSpace ℝ (Fin d)) (posLine × EuclideanSpace ℝ (Fin d)) ∧ finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) = d + 1 ∧\n      (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).IsCkMetric 2 ∧\n      TimeOrientation.IsPastCkInextendible.{0, u', 0, v'} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := by\n  refine assembly_hyp hd haC ha0 ?_\n  intro τ γ₁ γ₂ q h1 h2 h3 h4 h5 h6 K\n  obtain ⟨ω₁, ω₂, -, -, hω, l1, l2⟩ := flrwHyp_tif_exists_ne hH h1 h3 h2 h4 h5 h6\n  exact flrwHyp_length_integral_gt hH hgrow h1 h2 l1 l2 hω q K\n#print axioms theorem_1_6\nend Lorentz\n",
+ "scope": "Only the four files and the campaign directory of the target. The other untracked paths belong to other targets.",
+ "not_run": "make check of the package."
+}
