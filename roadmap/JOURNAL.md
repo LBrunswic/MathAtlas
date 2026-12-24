@@ -3157,3 +3157,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ac8fddc1, ledgers 0a00dd62
 - wall time: 04:38–05:15; agents in parallel: 3
 - next: a planning run; second opinions on the two marks that wait on OQ-211
+
+## 2026-12-24 05:38 · plan (sixty-third of bbs) and second opinions on § 7.2
+- second opinions: hold on bbsrem:itemize_spacelike_slice_through and bbscor:hs_sphere_lemma_surgery_key_spacetime, even with the answer (a) to OQ-211: the Lean asks a Cauchy surface through p, the paper prints « a spacelike slice ». OQ-211 corrected (78d2d6ec).
+- roadmap-planner: N70 of papers/bbs/NOTES-3+1.md. bbsprop:extension2 compiled in a probe, without lean-causal's scaffold, so without OQ-202; bbsprop:ghtime with smooth levels and bbscor:splitting have routes by hand; sentence (2) of the remark of § 7.2 is false by hand for an acausal slice, true near S₀ if and only if S₀ → M is a homotopy equivalence.
+- estimate without the author: 44 almost surely, 46 of 68 if the two routes by hand hold.
+- next: wave of 3: T-bbs-s6-cauchy-reach, T-bbs-s7-acausal-slice, T-bbs-s6-time-step (active)

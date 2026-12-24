@@ -12683,3 +12683,160 @@ First wave: T-bbs-s7-cylindrical-general, T-bbs-s7-graph-replace, T-bbs-s7-radia
 - **§ 1:** the file and its audit; the probe already compiles. **§ 2:** the ruling; the example is not needed for it.
 - **§ 3:** `Ψ` with its clause on `d`, and one cone point `s`. *Refuted* if `e(V_s)` has no embedding in `𝒫_α` that sends `d` to `d`.
 - **§ 4:** one step `u ↦ M_η(u, w)` with the sides kept, compiled. *Refuted* by a rough point that no nucleus catches.
+
+## N70 (2026-12-24) — after `SurgeryCorollary` and `SmoothSlices`: `bbsprop:extension2` is compiled, by a descent in static charts that needs neither strong causality nor lean-causal's engine; `bbsprop:ghtime` with smooth levels and `bbscor:splitting` have routes that need no gradient, no flow and no metric; the slice of § 7.2 need only be acausal for the first sentence and the corollary, while the second sentence is false for an acausal slice even when `M ≃ S × ℝ`, by hand, and what it needs is that the slice be a homotopy equivalence; the 25 open rows, and what each question to the author costs and releases
+
+*The planner's entry (plan of 2026-12-24, BBS, sixty-third).
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` 2888dd52. **[r]** is argued by hand; **[c]** is conjectured; **[k]** was compiled by the planner outside the repository,
+0 `sorry`, standard axioms, `-DwarningAsError=true`, and is not audited. « dispatch » is one closer and its audit. No OQ row is decided. No earlier entry is edited; § 1 replaces N67 § 3, § 2 replaces what N68 § 4 (« Not a splitting ») and N69 § 6 say of `bbsprop:ghtime` and `bbscor:splitting`.*
+
+### § 1. One Cauchy surface gives compact diamonds: `bbsprop:extension2`
+
+**[k]** Text: `/tmp/bbsplan63/gh.lean`, 891 lines, sha256 `c737bb9e04fa68781bbcb9fd50bfb03c65c213e48f595463fa18df6e28cbe363`; its last theorem, `Probe.extension2`, is the statement of the row for DEC-279's class. `M` Hausdorff, second countable; of `C` it uses four properties (`Good`): causally arc-connected, push-up, locally static, pushable. A particle structure at `κ = −1` has them ([l]). « Cauchy » is « achronal, met exactly once by every inextensible causal curve », smooth or not.
+
+1. *Descent.* `S` Cauchy, `B` closed, `B ⊆ I⁺(S)`, `z ∈ B`. There are `q ∈ B`, `q ≤ z`, and an open `N ∋ q` such that no `y ∈ B`, `y ≠ q`, has `y ≤_N q`. Proof: if not, take countably many boxes of static charts that cover `M`, each returning for ever, as in N69 § 1; at each step go down in the box, inside `B`, to a point of least `t`, which exists by compactness. The curve so made has no limit: at a limit `w ∈ B` a point `y ∈ B` below `w` in the box would have been reached. So it is inextensible, and it meets `S` ([l] `GX.CylindricalRetract.reach`): absurd. Only the local relation `≤_N` is used, which is why strong causality is not needed.
+2. *Upper envelope.* The frontier of `I⁻(S) ∪ I⁻(S′)` is Cauchy.
+3. *Raising.* In a static chart, if the disc `{t = β, k d(y, a) ≤ τ − β}`, `0 < k < 1`, is in `I⁻(S)`, the frontier of `I⁻(S) ∪ {β < t < τ − k d(y, a)}` is Cauchy. Two and three rest on one criterion: the frontier of an open `P` is Cauchy as soon as `x ≤ y`, `y ∈ closure P` give `x = y` or `x ∈ P`, and every inextensible causal curve has a point in `P` and a point off `P`.
+4. *Above every point there is a Cauchy surface.* The points that are under one form an open past set `R`. If `q` has its strict local past in `R`, a compact disc below it is in `R`, hence under one surface by 2, which 3 raises above `q`. So the closed set `M ∖ R`, in `I⁺(S)`, has no point as in 1: it is empty. The same below.
+5. *Diamonds.* For an ultrafilter `f` on `J⁺(p) ∩ J⁻(q)` let `B` be the closed set of the `y` such that `J⁻(V) ∈ f` for every neighbourhood `V` of `y`. It contains `q` and is in `closure J⁺(p)`, which is in the future of a Cauchy surface by 4. At the point of `B` given by 1, either `f` converges in a box, or the causal curves cross its boundary at points with a limit in `B`, lower: excluded. With `f` the principal ultrafilter of `p` the same argument shows `J⁺(p)` closed. So the diamonds are compact.
+6. `C.GloballyHyperbolic` gives (K) ([l] `noCorrCausal_of_globallyHyperbolic`), and (K) gives the row ([l] `exists_isIso_of_isMax_of_cauchy`).
+
+*What this has to do with OQ-202.* The proof imports nothing from `CausalScaffold`, copies none of its lemmas, graduates nothing, and says nothing of `theo:geroch`, nor of its mark. The objection of N41 § 7 and N67 § 3, a duplicate of the engine, does not apply: the argument is another one. OQ-202 names T-bbs-s6-cauchy-sc-assembly and T-bbs-s6-cbg-causal-inputs among what it blocks; with this route they no longer wait on it. The master may correct that column; the question itself is unchanged.
+
+*Left for the closer:* the files, a header, an instance (`ℝ × HypPlaneCone θ` less a point is not globally hyperbolic, so it has no Cauchy surface), the row. The class is the one of record (DEC-279, DEC-286). *Would be refuted* by an auditor who finds that the statement of record is not the printed one; the mathematics is compiled.
+
+### § 2. `bbsprop:ghtime` and `bbscor:splitting`
+
+[p] l.2478–2484: « Let $M$ be a singular AdS spacetime without interaction and with singular set reduced to massive particles. Assume that $M$ is globally hyperbolic. Then $M$ admits a time function $T: M \to \RR$ such that every level $T^{-1}(t)$ is a Cauchy surface. » [p] l.2554–2557: « If $(M, g_0)$ is globally hyperbolic, there is a decomposition $M \approx S \times \RR$ where every level $S \times \{ \ast \}$ is a Cauchy surface, and very vertical line $\{ \ast \} \times \RR$ is a singular line or a time-like line. »
+
+*A locally finite sequence of disjoint surfaces does not give it by itself.* § 1 gives smooth disjoint Cauchy surfaces `(S_n)`, `n ∈ ℤ`, that exhaust `M`. Between `S_n` and `S_{n+1}` an interpolation by pushes may stall when `S` is not compact (N68 § 4), and an average of two functions is no answer. Two other constructions work.
+
+**[r]** *The time function.* § 1 and [l] `exists_cauchyTimeFunction` give a time function `T₀` whose levels are Cauchy, not smooth. That already is the statement of T-bbs-s6-ghtime, whose levels are the author's to accept. For smooth ones, no question is needed:
+- *Step functions.* For `z ∈ M` there is a continuous `τ : M → [0, 1]`, non-decreasing along the causal curves, `0` below a Cauchy surface `S₀`, `1` above a Cauchy surface `S`, `C^∞` off the lines with `dτ(v) ≥ 0` for `v` causal, and `dτ(v) > 0` for `v ≠ 0` causal at the regular points near `z`, `τ` strictly increasing near `z`. Take `S = T₀⁻¹(T₀(z) + η)`, `S₀ = T₀⁻¹(T₀(z) − η)`. A *cap under `S`* is `{t > w(y)} ∩ J⁻(S)`, `w = G(d(·, a))` flat at `a`, then of slope `c < 1`, above `S` at the edge of the chart: possible because `S` is a strict graph ([l] `GX.SmoothGraph.exists_cap`, in the reversed time). `f = g(t − w)`, `g` smooth, `0` for `t ≤ w`, increasing after, extended by `0`, is continuous on `J⁻(S)` and increases along the causal curves of `J⁻(S)`, which do not leave the cap upwards. Let `F` be a locally finite sum of such `f`, in caps above `S₀`, with `F ≥ 2` on `S`. Then `τ = ψ ∘ F` on `J⁻(S)`, `ψ` smooth, `ψ′ > 0` on `]0, 1[`, `ψ = 1` on `[1, ∞[`, and `τ = 1` above `S`: it is smooth across `S`, being `1` near it. The first cap is about the vertical of `z`, the others avoid `z`, and `g` is chosen so that `F(z) = 1/2`. The surface `S` may be rough.
+- *Sum.* Countably many `τ_k` whose strict regions cover `M`; `T = Σ c_k τ_k`, `c_k > 0` small enough for all the derivatives to converge on each compact set of a countable atlas of the regular part (mathlib `contDiff_tsum_of_eventually`, after a cut-off). `T` is strictly increasing along the causal curves. Along an inextensible one each `τ_k` goes from `0` to `1`, so `T` goes from `0` to `Σ c_k`: **every level is Cauchy, with no exhaustion and no properness**. Off the lines `dT(v) > 0` for `v` causal, so a level is, in a static chart, a `C^∞` graph of slope `< 1`; on the lines it has the clauses of l.2368. Compose with a diffeomorphism of `]0, Σ c_k[` on `ℝ`.
+So the levels are of record and `C^∞` off the lines (`IsSmoothCauchySurfaceFor`). OQ-202 is not used, and the question of T-bbs-s6-ghtime has no object if this is proved. *Would be refuted* by a cap that a causal curve of `J⁻(S)` leaves through its side; `c < 1` and `w > S` at the edge exclude it.
+
+**[r]** *The decomposition.* The raising of § 1.3 adds a *lens*, `{t < τ − k d(y, a)} ∖ I⁻(S)`, in one chart; its verticals `y` constant go from `S` to the new surface, continuously.
+- Finitely many raisings starting from a given `S₀` go above any compact set: § 1.4 again, with « reached from `S₀` by finitely many raisings »; two such surfaces have an envelope of the same kind, since a raising that is allowed over `S` is allowed over every surface above it.
+- So there are surfaces `Σ_n`, `n ∈ ℤ`, `Σ₀ = S₀`, each the raising of the one before, exhausting `M`; each compact set meets finitely many lenses. The verticals of the lenses, end to end, are chronological curves, one through each point, each inextensible. A box at a regular point has no singular point, a box at a singular point is centred on it, so a curve that has a singular point is a singular line.
+- `π : M → S₀`, the point of `S₀` on the curve, is a locally finite composition of vertical collapses, hence continuous. `(π, T) : M → S₀ × ℝ`, `T` the function above and `S₀ = T⁻¹(0)`, is a continuous bijection; the preimage of `K × [a, b]` is closed in `J^±(K) ∩ {a ≤ T ≤ b}`, compact by global hyperbolicity: a homeomorphism.
+No flow is integrated, no tangent vector is used. « `≈` » is then a homeomorphism, which is a reading: the proof of the text says « diffeomorphism » (l.2574) for the smooth atlas of l.2284 ff. *Would be refuted* by lenses that accumulate; the exhaustion excludes it.
+
+Five dispatches in all from § 1 to the two rows: step functions (now), the sum and the levels; lenses, the decomposition; perhaps one more for the sum **[c]**.
+
+### § 3. The slice of § 7.2: acausal, or Cauchy, or what
+
+The second opinions of T-bbs-s7-smooth-slices and T-bbs-s7-surgery-cor are right to hold the two rows. Agreed: the theorems for an acausal slice go first among the targets on § 7.2.
+
+**Sentence (1) and the corollary.** Compiled by the auditor for `S₀` `C^∞`, closed, space-like, acausal, achronal (probe). **[r]** Two extensions, for the same dispatch if short. (i) `S₀` rough: work in the open set `P ∪ S₀ ∪ F` of [l] `isSided_of_isAcausal`, where the sides fill; [l] `exists_smoothing` asks nothing else, « Cauchy » being used only by `exists_obstacle`. (ii) *The class of `M`.* If the points of `S₀` are regular or on particles, everything happens in `particleLocus`, between push-offs as near `S₀` as one likes, and a causal curve of `M` between two of them stays there. So (1) and the corollary should hold whatever the other lines of `M` are, off `S₀`: for them OQ-211 is only about the lines that the slice crosses.
+
+**Sentence (2) is false for an acausal slice, `M ≃ S × ℝ` included. [r]**
+- *`M`.* In a static chart `ℝ × D²` of ũAdS₃ (conformally `−dt² + g`; everything is small) let `R` be an open solid torus around a hole in the `(t, x)` plane: two vertical arms joined above and below. Each arm is `D × ]t₀, t₁[`, tall with respect to the diameter of the disc `D`. Remove from the left arm a closed chimney `D′ × [b, …[`, `D′` a closed disc inside `D`, from a height `b` in the upper part of the arm up to the outside of `R`, through the bend. `M = R ∖ chimney` is an open solid torus still, a closed ball attached to the exterior being removed: `M ≃ D² × S¹ ≃ annulus × ℝ`. It is regular and connected.
+- *`S₀`.* The left component of `{t = h} ∩ M`, `h > b` well above `b` and well below the top of the arm: `S₀ = (D ∖ D′) × {h}`, an annulus, closed in `M`, `C^∞`, space-like, acausal since `t` increases along the causal curves of `M`. So `S₀ ≃ S`, `M ≃ S × ℝ`, `S` the annulus.
+- *No slab.* `π₁(M) = ℤ` is generated by a loop around the hole. A space-like surface `S₊` of `M`, closed, that has a point in the middle of the lower part `Q` of the left arm, contains there a graph over the whole of `D`: along a segment of `D` the surface lifts, and `t` changes less than the length. Let `U ∋ p` be a small cylindrical neighbourhood, `S±` its slices. `S₊` passes near `p`. Go around the chimney along it: either it closes up after one turn, or it is a spiral, which goes down by turns of height less than the length of a turn, cannot accumulate, `S₊` being closed and embedded, and so arrives just below `b`, where it is a graph over `D` and closes up: absurd. So `S₊`, connected, is an annulus `(D ∖ D′) × {·}` up to a small variation of `t`, and so is `S₋`. A loop around the hole crosses each once, algebraically. An open `M′` of frontier `S₋ ∪ S₊` is a union of components of `M ∖ (S₋ ∪ S₊)`; no loop of `M′`, nor of its closure (push it off), generates `π₁(M)`. So neither `M′` nor its closure is a deformation retract of `M`.
+*Would be refuted* by a space-like annulus closed in `M`, near `p`, containing a loop around the hole; the graphs over `D` in `Q` exclude it.
+
+**What makes it true.** Let `i : S₀ → M` be the inclusion, `S₀` closed, acausal, `S±` push-offs near `S₀`, `M′` the slab, `closure M′ ≃ S₀ × [0, 1]`.
+> **[r]** `closure M′` is a strong deformation retract of `M`, and `M′` a weak one, **if and only if `i` is a homotopy equivalence.**
+
+*Only if:* `S₀ → closure M′ → M`. *If:* `closure M′ → M` is then a homotopy equivalence; `closure M′` has an open collar in `M`, a larger slab, so the pair has the homotopy extension property, and a homotopy equivalence with this property is the inclusion of a strong deformation retract. Nothing Lorentzian is left. When does `M ≃ S × ℝ`, `S₀ ≃ S` give it?
+- `S` the plane: always. `M` is contractible, `S₀` a closed plane, separates it (mod 2 intersection, `H₁(M) = 0`), van Kampen and Mayer–Vietoris make the two sides contractible, and Whitehead's theorem concludes. [r]
+- `S` closed of genus `≠ 1`: always. If `S₀` separates the two ends its projection to `S` has degree `±1`, hence is an isomorphism on `π₁` (surface groups are Hopfian). If not, it bounds a compact `B`; the time orientation gives on `B` a field without zero, transverse to `∂B` and inward everywhere, or outward everywhere, so `χ(B) = 0` and `χ(S₀) = 2χ(B) = 0`. [r] For the torus this does not exclude a `B`; not decided. **[c]**
+- `S` the annulus: no, above. `S` of infinite type: no, already for a globally hyperbolic `M` and its slice `S₋` of N69 § 2, whose image misses handles; there other slices through the same points do bound a slab, § 1 giving a Cauchy surface through them.
+- A Cauchy surface: always, [l]. Also when the homeomorphism `M ≃ S × ℝ` can be chosen with `S₀` as the level `S × {0}`.
+
+So « Cauchy » can leave sentence (1) and the corollary, and it cannot simply leave sentence (2). It can be replaced there by « the slice is a homotopy equivalence », which is necessary and sufficient, or by « `M` is homeomorphic to `S × ℝ`, the slice being `S × {0}` », nearer to the words of l.3020. Which of these l.3035 and l.3020 mean is for the author.
+
+*In a spacetime with closed time-like curves.* If `p ≪ y ≪ p` for every `y`, no neighbourhood of `p` is cylindrical: `S₊ = I⁺(p) ∩ S₊ = ∂U ∩ I⁺(p) = ∂U`, and `S₋ = ∂U`, though they are disjoint and not empty. A lemma of a few lines; an instance asks for the Causality of a quotient by a time translation.
+
+### § 4. The 25 open rows
+
+| row | what is left | who | do the new tools change it |
+|---|---|---|---|
+| `bbsrem:masspositive` | l.1171–1174, reports on Gott and others | the author: set them aside? | no |
+| `bbsrem:positive_negative` | nothing | OQ-179 (its finding: OQ-187) | no |
+| `bbsrem:cuttachyon2` | one of the two clauses of l.1307–1310 is false, whatever the convention | the author: which is corrected | no |
+| `bbsrem:kind_singularity_appears_several` | Matschull's spacetimes, l.1396–1402 | the author: set them aside? If not, 4 dispatches or more | no |
+| `bbsrem:positive_negative2` | nothing | OQ-179 | no |
+| `bbsrem:cheminsing` | nothing | OQ-179 | no |
+| `bbsdef:hs_surface_interaction_singular_line` | nothing | OQ-179 | no |
+| `bbsthm:converse` | polyhedra of `HS³`, their boundary; Theorem 1.3 of [cpt] | the author (cited theorems; OQ-179), then 4 or more | no |
+| `bbscor:de_sitter_region_homeomorphic` | nothing | OQ-179, or OQ-193 alone | no |
+| `bbscor:Lclosed` | nothing | OQ-179, or OQ-193 alone | no |
+| `bbsprop:hyphyp` | nothing | OQ-179 | no |
+| `bbsrem:pospos` | a general photon and `γ₀`, 3 dispatches | the author: « the positive way », l.2168; OQ-179 | no |
+| `bbsthm:thierry` | nothing | OQ-179 (wording of (4): OQ-176) | no |
+| `bbsrem:easy_construct_singular_hyperbolic` | nothing | OQ-179 | no |
+| `bbsthm:stabletime` | [beem]; its smooth clause is not stated | the author (cited theorems) | no, see below |
+| `bbsrem:stablecausal` | nothing for the half that is argued | OQ-175; it uses [beem] | no |
+| `bbslem:singstable` | the « if » half, by hand in N68 § 6, 2 or 3; the « Therefore » | mathematics, and OQ-175, and cited theorems | no |
+| `bbsprop:ghtime` | § 2, 2 or 3 dispatches | mathematics | **yes** |
+| `bbscor:splitting` | § 2, 2 more | mathematics; « `≈` » a reading | **yes** |
+| `bbsprop:extension2` | § 1, 1 dispatch | nothing, compiled | **yes** |
+| `bbsrem:uniqueness_maximal_globally_hyperbolic` | § 5, 4 or 5 | mathematics and the author | in part |
+| `bbsrem:itemize_spacelike_slice_through` | § 3 | OQ-211: class, slice, « retract » | yes, § 3 |
+| `bbscor:hs_sphere_lemma_surgery_key_spacetime` | § 3, 1 dispatch | mathematics; OQ-211 (class) | yes, § 3 |
+| `bbsprop:example` | the slab, 1 or 2 | the author: a slice through the interaction added? | no |
+| `bbsprop:pp` | `Ω`, its face `F`, its rays; the quotient; 4 or more | the author (cited theorems) | no |
+
+*Could the cited theorems be proved for particle structures?* **[r]**
+- [beem], `bbsthm:stabletime`: it is a theorem on every smooth Lorentzian manifold, so a proof for particle structures does not give the row. Stably causal ⇒ time function is Hawking's average over the metrics between `g` and `g′`; the converse, with « smooth », is of the size of Bernal and Sánchez. lean-gx has the two definitions ([l] `GX.MetricDomination`), not the causality of a metric. Eight dispatches or more **[c]**. The sums of § 2 give the smooth time function from Cauchy surfaces, that is for globally hyperbolic `M` only; a stably causal `M` need have none.
+- [cpt], `bbsthm:converse`: existence and uniqueness of a polyhedron with a given induced structure is a paper of its own. No.
+- [barbtz1, barbtz2, bks], `bbsprop:pp`: `Ω` is defined in the text, l.3203–3228, and is within reach without a citation: `π₁(S)` is free, the limit set comes from the equivariant map between the two boundary limit sets, `Ω` is the set of points whose dual plane avoids the hull. What must be proved is that `Λ` is acausal, that the action is free and proper, and that near a peripheral geodesic `∂₋K` has a face through it. Six dispatches or more besides the four **[c]**; convex geometry in `ℝP³`, none in the library. The cheaper way is the answer on cited theorems.
+
+### § 5. `bbsrem:uniqueness_maximal_globally_hyperbolic`
+
+[p] l.2767–2771: « The uniqueness of the maximal globally hyperbolic AdS extension is no longer true if we allow interactions. Indeed, in the next section we will see how, given some singular AdS spacetime without interaction, to define a surgery near a point in a singular line, introducing some collision or interaction at this point. »
+
+**[r]** *Exact statement.* `M₁` a particle structure of record with a Cauchy surface `S`, `p ∈ I⁺(S)` on a particle of angle `θ`; `Σ` as in the key lemma, the vertex of `e(Σ)` an interaction. Let `C`, `C₀` be the neighbourhoods of the corollary, `S± ` the slices of `C`, all above `S`; `N₀ = I⁻(S₋)`, `M₁′ = I⁻(S₊)`, and `M₂ = (M₁′ ∖ closed cones of p in C) ∪ C₀`, glued along the de Sitter parts, up to the interior. Then `S` is a Cauchy surface of `N₀`, of `M₁′` and of `M₂`, and **there is no Hausdorff singular AdS spacetime `M₃` with isometric embeddings `j₁ : M₁′ → M₃`, `j₂ : M₂ → M₃` that agree on `N₀`.**
+*No common extension, certain:* `M₁′` less the closed cones of `p` in `C` is an open set of both, connected to `N₀`, and its regular part is connected to that of `N₀`; `j₁ = j₂` there by the rigidity of `bbslem:coincide`. Points of `C ∖ I^±(p)` that tend to `p` tend to `p₀` on the other side; `M₃` being Hausdorff, `j₁(p) = j₂(p₀)`; one is on a particle, the other an interaction, and `j₁`, `j₂` are isomorphisms near them: absurd. The incoming line of `p` need not be the one of `p₀`, `Σ` having any past half.
+*`S` Cauchy in `M₂`: a definition first.* In the Causality of record a spacetime with a Cauchy surface of regular or particle points has no interaction ([l] `GX.CylindricalRetract.isInteraction_false`): curves are only continuous at an interaction. The curves of `M₂` must carry at `p₀` the clause of `e(Σ)` (DEC-331). With it: an excursion of a causal curve in `C₀` that avoids the cones is one of `C`; one that enters `J⁺(p₀)` leaves by the cap in `S₊`, the end of `M₂`; one in `J⁻(p₀)` comes from the cap in `S₋`. So a curve of `M₂` meets `S` because one of `M₁` does. The trap is not needed; the static charts are replaced at `p₀` by the model.
+*Dispatches:* the relation at an interaction, with its two excursions; the gluing forwards (as [l] `GX.SurgeryExample`, `C` and `C₀` exchanged); `S` Cauchy; no common extension; an instance and the row. Four or five **[c]**.
+*What it says.* Two maximal extensions of `N₀`, one above `M₁′`, one above `M₂`, are then not isomorphic over `N₀`, *if they exist*; with interactions no maximal extension is known to exist, `bbsprop:extension1` being for spacetimes without interaction. Whether the sentence is established by this is question 7 below. Not dispatched before the answer.
+
+### § 6. OQ-211, the cost of each answer
+
+With T-bbs-s7-acausal-slice done, and (1) and the corollary extended as in § 3 to the lines off the slice, what depends on the answer is mostly sentence (2).
+
+| answer | what is to be written | dispatches |
+|---|---|---|
+| (a), slice Cauchy, or a homotopy equivalence | nothing for « Cauchy »; T-bbs-s7-slice-homotopy (§ 3) for « homotopy equivalence » | 0, or 1 to 2 |
+| (b) tachyons off the slice | a push to the future and one to the past at a point of a tachyon ([l] `GX.CylindricalRetract.HasPush`): the null sectors, a field constant in each, a cut-off; then [l] `itemize_spacelike_slice_through_of_isPushable`. The `C^∞` slices in `particleLocus`, the corollary the same. An instance: a globally hyperbolic `M` with a tachyon and its Causality of record at a line that is not a particle, none in the library | 1 + 1 + 2 = 4, the instance the risk; with the homotopy statement the pushes are not needed, 3 |
+| (c) every line | *(1)* a slice through an extreme BTZ-like line: [l] `no_nhds_hasBasis_of_eq_empty` gives the failure at a point without future; left, the local model as an `M`, its disc, « space-like, closed, acausal » and `I⁺(p) = ∅`. *(2)* `−dτ² + sin²τ dφ² + cos²τ ds²` with the line `τ = 0`, a Causality of record there, `π₁` of the circle | 2 for (1), 3 for (2); 5, and the row closes as a correction |
+
+In (b), if the slice may cross tachyons, nothing is known and the estimate does not hold.
+
+### § 7. The targets
+
+| target | file | row | now? |
+|---|---|---|---|
+| T-bbs-s6-cauchy-reach | `GX/Lorentz/CauchyReach.lean`, `GX/Lorentz/CauchyGloballyHyperbolic.lean` | `bbsprop:extension2` | **yes**, compiled |
+| T-bbs-s7-acausal-slice | `GX/BBS/AcausalSlice.lean` | towards the two rows of § 7.2 | **yes**, core compiled |
+| T-bbs-s6-time-step | `GX/Lorentz/TimeStep.lean` | none | **yes** |
+| T-bbs-s6-ghtime-smooth | `GX/Lorentz/SmoothTimeFunction.lean` | `bbsprop:ghtime` | after the first and the third |
+| T-bbs-s6-lens-foliation | `GX/Lorentz/LensFoliation.lean` | none | after the first |
+| T-bbs-s6-splitting-lenses | `GX/Lorentz/ParticleSplitting.lean` | `bbscor:splitting` | after the two above |
+| T-bbs-s7-slice-homotopy | `GX/Topology/SlabRetract.lean`, `GX/BBS/SliceHomotopy.lean` | sentence (2) with the weaker hypothesis | after T-bbs-s7-acausal-slice |
+
+The files are new and distinct. First wave: the three « yes ». Second: T-bbs-s6-ghtime-smooth, T-bbs-s6-lens-foliation, T-bbs-s7-slice-homotopy. Third: T-bbs-s6-splitting-lenses. T-bbs-s6-cauchy-sc-assembly, T-bbs-s6-cauchy-strongly-causal, T-bbs-s6-cbg-causal-inputs and T-bbs-s6-extension2 have no work left once the first is done.
+
+**Closure without the author:** 43 now; 44 after one dispatch whose mathematics is compiled; 45 after two or three more; **46 of 68** after two more. The last two are by hand, the last with a reading of « `≈` ». A 47th, the corollary of § 7.2, needs only that its class be settled: if the extension (ii) of § 3 is proved, the lines of `M` off the slice no longer matter, and the master may then judge what is left of OQ-211 for this row. The other twenty-one rows need an answer.
+
+### § 8. Questions for the author, by what each releases
+
+1. **OQ-179.** Is a tachyon or a photon « positive » when it attracts, that is, `g` being the gluing map? *Yes / no.* Yes: nine rows, no dispatch (`bbsrem:positive_negative`, `bbsrem:positive_negative2`, `bbsrem:cheminsing`, `bbsdef:hs_surface_interaction_singular_line`, `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed`, `bbsprop:hyphyp`, `bbsthm:thierry`, `bbsrem:easy_construct_singular_hyperbolic`); OQ-176 (« exactly one » or « at least one », proved equivalent there) goes with it.
+2. **Cited theorems.** May a statement that the paper itself cites, or rests on a theorem that it cites, be certified with this theorem as a named hypothesis? *Yes / no.* Yes: `bbsthm:stabletime` after one dispatch; it opens `bbsprop:pp` and `bbsthm:converse`, four dispatches or more each; it is needed for `bbslem:singstable`, and to be said for `bbsrem:stablecausal`.
+3. **OQ-211.** In § 7.2, are the singular lines of `M` massive particles only? *Yes / no.* And is « a spacelike slice » a Cauchy surface? *Yes / no.* Twice yes: two rows, no dispatch besides T-bbs-s7-acausal-slice, which the corollary then does not even need. No to the second: the corollary closes with T-bbs-s7-acausal-slice, the remark with its sentence (2) corrected as in § 3.
+4. **Reports on the literature.** May l.1171–1174 and l.1394–1402 be set aside, as `bbsrem:photon` was? *Yes / no.* Yes: one row certified and one set aside, or two set aside, as he prefers.
+5. **OQ-175.** Does « is still valid » (l.2413) say only: stably causal ⇒ time function? *Yes / no.* Yes: `bbsrem:stablecausal`; and `bbslem:singstable` after two or three dispatches, with 2.
+6. **`bbsrem:cuttachyon2`.** In l.1307–1310, is the clause on a past-oriented ray the one to be corrected? *Yes / no.* One row. (Under the answer yes to 1 it is the one that fails.)
+7. **`bbsrem:uniqueness_maximal_globally_hyperbolic`.** Is the claim established by two globally hyperbolic extensions of one spacetime, one with an interaction, that have no common extension? *Yes / no.* One row, after four or five dispatches.
+8. **`bbsprop:example`.** May « a space-like slice passes through the interaction » be added to the hypotheses? *Yes / no.* One row, after one or two dispatches.
+9. **`bbsrem:pospos`.** Is « the positive way » (l.2168) the surgery after which `x` and `y` attract (`λ > 0` in the library)? *Yes / no.* One row, with 1, after three dispatches.
+10. **OQ-193.** Does « CCC » (l.2044) include a leaf that closes through a tachyon? *Yes / no.* Two of the nine rows of 1, if 1 is not answered.
+
+### What would settle this entry
+
+- **§ 1:** the file and its audit. **§ 2:** one cap function on `J⁻(S)`, monotone, compiled; for the decomposition, the finite raisings. *Refuted* by a globally hyperbolic particle structure one of whose points is under no surface got by finitely many raisings of `S₀`; § 1.4 excludes it.
+- **§ 3:** the example drawn and read by an auditor, the spiral above all; the equivalence compiled for `(M, closure M′)`.
+- **§ 5:** the relation at an interaction. *Refuted* by a causal curve of `C₀`, in the clause of `e(Σ)`, that leaves `J⁺(p₀)` by its side.
