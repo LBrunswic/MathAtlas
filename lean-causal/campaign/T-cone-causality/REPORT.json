@@ -1,0 +1,185 @@
+{
+ "package": "T-cone-causality",
+ "target": "T-cone-causality",
+ "files": [
+  "scaffold/CausalScaffold/ConeField.lean",
+  "scaffold/CausalScaffold/ConeField/Basic.lean",
+  "scaffold/CausalScaffold/ConeField/Curves.lean",
+  "scaffold/CausalScaffold/ConeField/Causality.lean",
+  "scaffold/CausalScaffold/ConeField/Pullback.lean",
+  "scaffold/CausalScaffold/ConeField/Limit.lean",
+  "scaffold/CausalScaffold/ConeField/Constant.lean",
+  "scaffold/CausalScaffold/ConeField/Interior.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "steps": [
+  {
+   "step": "a",
+   "status": "closed",
+   "decls": [
+    "Causal.IsCone",
+    "Causal.IsRegularCone",
+    "Causal.ClosedConeField",
+    "Causal.OpenConeField",
+    "Causal.ConePair",
+    "Causal.ClosedConeField.sInf",
+    "Causal.ClosedConeField.hull",
+    "Causal.ClosedConeField.subset_hull",
+    "Causal.ClosedConeField.hull_subset",
+    "Causal.ClosedConeField.fibre_eq_univ_of_mem_closure",
+    "Causal.ClosedConeField.hull_fibre_eq_univ",
+    "Causal.ClosedConeField.hull_fibre_eq_univ_of_halfSpace",
+    "Causal.LipAt",
+    "Causal.vel",
+    "Causal.IsLipCurve",
+    "Causal.IsTimeArc"
+   ]
+  },
+  {
+   "step": "b",
+   "status": "closed",
+   "decls": [
+    "Causal.ConePair.causality",
+    "Causal.ConePair.precausality_glues",
+    "Causal.ConePair.causality_causallyArcConnected",
+    "Causal.ConePair.reverse_causality",
+    "Causal.ConePair.pullback_causality",
+    "Causal.ConePair.onOpen_causality",
+    "Causal.isOpen_coneLt_right",
+    "Causal.isOpen_coneLt_left"
+   ]
+  },
+  {
+   "step": "c",
+   "status": "closed",
+   "decls": [
+    "Causal.ConePair.leNested_of_subset",
+    "Causal.ConePair.ltNested_of_subset",
+    "Causal.ConePair.Le.leNested",
+    "Causal.ConePair.Le.ltNested"
+   ]
+  },
+  {
+   "step": "d",
+   "status": "closed",
+   "decls": [
+    "Causal.constPair_causality_eq",
+    "Causal.slopePair_one_one_causality",
+    "Causal.slopePair_one_two_causality",
+    "Causal.slopePair_one_two_not_pushUp",
+    "Causal.slopePair_self_eq_ofOpen",
+    "Causal.lightlikePair_causality",
+    "Causal.timelikePair_causality"
+   ]
+  },
+  {
+   "step": "e",
+   "status": "closed",
+   "decls": [
+    "Causal.IsLipCurve.of_tendsto",
+    "Causal.IsLipCurve.of_tendsto_const",
+    "Causal.IsLipCurve.of_tendsto_of_equiLipschitz",
+    "Causal.IsLipCurve.of_tendsto_timelike"
+   ],
+   "note": "on a C1 manifold of finite dimension, not only in a chart. Curves over a compact [a, b]; the velocity of the n-th curve is asked in E_n almost everywhere (weaker than Bernard-Suhr's Clarke condition)."
+  },
+  {
+   "step": "point 3 (no open cone fits)",
+   "status": "question",
+   "decls": [
+    "Causal.Precausality.interiorChronology",
+    "Causal.Precausality.interiorChronology_openChronology",
+    "Causal.Causality.lt_iff_mem_interior_le",
+    "Causal.E0.lt_iff_mem_interior_le",
+    "Causal.E0.not_isOpen_interior_Jplus_left",
+    "Causal.lightlikeLine_mem_interior_iff",
+    "Causal.ConePair.startPrecausality",
+    "Causal.ConePair.startPrecausality_glues",
+    "Causal.ConePair.isOpen_startLt_right",
+    "Causal.ConePair.startCausality",
+    "Causal.halfLine_not_isOpen_start_left"
+   ]
+  }
+ ],
+ "design_choices": [
+  {
+   "choice": "M is a C1 manifold without boundary modelled on a normed space E; no Riemannian metric, no Hausdorff or countability hypothesis; finite dimension only in ConeField.Limit",
+   "excludes": "manifolds with boundary; locally Lipschitz manifolds"
+  },
+  {
+   "choice": "locally Lipschitz means Lipschitz near each parameter in the chart at that point (LipAt); LipAt.comp shows every C1 map preserves it, so the chart does not matter",
+   "excludes": "nothing; it is Bernard-Suhr's notion without the metric"
+  },
+  {
+   "choice": "<=_U is ONE locally Lipschitz curve over [a, b], a <= b, not a chain; differentiability is asked almost everywhere (automatic in finite dimension, IsLipCurve.of_lipAt)",
+   "excludes": "nothing in finite dimension; made for the closedness of <="
+  },
+  {
+   "choice": "<<_U is a non-empty chain of C1 arcs, two-sided C1 at the ends of each arc, velocity in the open cone everywhere",
+   "excludes": "Lipschitz timelike curves and one-sided C1 arcs are not shown to give the same << (Bernard-Suhr Lemma 2.11): argued, not proved"
+  },
+  {
+   "choice": "a cone may be empty; the closed cone is regular or the whole tangent space, as in Definition 1.1",
+   "excludes": "a closed half space as a causal cone; an open half space is allowed as timelike cone, its closed cone is then the whole space in dimension >= 2"
+  },
+  {
+   "choice": "the open field is only asked to lie in the closed one, not to have it as hull",
+   "excludes": "push-up as a theorem: it fails for the wide pair (slopePair_one_two_not_pushUp)"
+  },
+  {
+   "choice": "the base causality gives a point with empty open cone an empty chronological future and past",
+   "excludes": "I+(p) non-empty at a BTZ point; see the question"
+  }
+ ],
+ "findings": [
+  "Bernard-Suhr, after Definition 1.1: 'the closed hull of an open half space is the full space' fails in dimension 1, where an open half line is a closed cone. True in dimension >= 2 (hull_fibre_eq_univ_of_halfSpace).",
+  "The hull at x reads the cones at the points near x (closure in TM). For E_0 in the coordinates (tau, z), z = r e^{i theta}, metric -2 dtau dr + dr^2 + r^2 dtheta^2, the timelike cone at a regular point is |w|^2 < 2 tau' (w.e_r); on the line the hull is {|w| <= 2 tau'}, regular, not full, and the intersection of the open cones over e_r is empty: no open cone fits (on paper). This depends on the smooth structure chosen at the line."
+ ],
+ "questions": [
+  {
+   "id": "chronology where the open cone is empty",
+   "question": "At a point where no open cone fits, is << (A) the interior of <=, or (B) given by curves timelike except at their first point?",
+   "comparison": [
+    "(A) as y in Int J+_U(x): not a causality on E_0. For p = (0,0), q = (1,0) on the line, q is in Int J+(p), and only points of the line have q in their future (Lean: E0.not_isOpen_interior_Jplus_left).",
+    "(A) as (x,y) in the interior of <=_U in M x M: always transitive, open, inside <= (Lean), and on E_0 equal to the library's << on every open U (Lean: E0.lt_iff_mem_interior_le).",
+    "(B): glues, lies in <=, I+_U(x) open (Lean). On E_0 with the hull of the timelike cones it gives the library's << on every open U (on paper: from p on the line, gamma(s) << gamma(b) for s > a and p <= gamma(s), then push-up; conversely a short straight segment of the developing map from p is timelike except at p).",
+    "So on E_0 the product form of (A) and (B) agree.",
+    "They differ in general. On the lightlike line (cone v > 0, no timelike vector) (B) gives the empty <<, as ETT's item 2, and (A) gives x < y (Lean: lightlikePair_not_startLt, lightlikeLine_mem_interior_iff). For a non-integrable plane cone in dimension 3, no open cone fits anywhere, (B) is empty and (A) is not (on paper, by controllability).",
+    "Neither gives a causality for every pair. (B): on R with the cone v > 0 for x >= 0 and the empty cone for x < 0, 0 << 1 and no x < 0 is in the past of 1, so I-(1) is not open (Lean: halfLine_not_isOpen_start_left). (A): on R^2 with the ray e_1 for x_1 < 1 and |v_2| <= v_1 for x_1 >= 1, the pair ((0,0),(2,0)) is in the interior of <= but in no chain of small open sets, so it does not glue; taken on small open sets, (1,0) << (2,0) but not (1-eps,0) << (2,0), so I-(2,0) is not open (on paper)."
+   ],
+   "reading_taken": "none for the pair's causality: ConePair.causality keeps << to curves timelike everywhere, which is a causality for every pair.",
+   "recommendation": "(B), as a second constructor beside the base one, under the hypothesis that its chronological pasts are open (ConePair.startCausality), to be proved for each model (E_0 first). It keeps the open cones as data, agrees with ETT on E_0 and on the lightlike line, and glues for every pair; (A) discards the open cones. (B) is not symmetric under time reversal: the reversed E_0 needs 'except at the last point'. If one definition must serve both, allow the exception at both ends of each arc."
+  }
+ ],
+ "ladder_proposals": [
+  "none: a cone pair is a construction of causalities, not a causality property. Possible later edges: a cone pair gives causally_arc_connected (ConePair.causality_causallyArcConnected); push_up does not follow (slopePair_one_two_not_pushUp)."
+ ],
+ "kb_proposals": [
+  {
+   "number": "0401",
+   "title": "Cone field causality: the pair, its curves, and the point without open cone",
+   "text": "`ConePair` (open cone field inside a closed one, on a C1 manifold, no metric) has a `Causality` for every pair: `ConePair.causality`. `<=_U` is one locally Lipschitz curve (`IsLipCurve C.withZero`), `<<_U` a chain of C1 arcs (`IsTimeArc`). To identify it, compare on a basis: `constPair_causality_eq` on a normed space (convex opens), `ConePair.pullback_causality` along a local diffeomorphism, `ConePair.onOpen_causality` on an open set. Wider cones: `ConePair.Le.leNested`, `.ltNested`. Limits: `IsLipCurve.of_tendsto_const` asks `c n s -> gamma t` as `(n, s) -> (inf, t)` and gamma locally Lipschitz, or equi-Lipschitz curves. No push-up in general. A point with empty open cone has empty I+ and I-; the BTZ line needs `startPrecausality` (curves timelike except at the first point), whose pasts are not always open. In a causally arc-connected causality with push-up and Z+ = M in every open set, `<<_U` is the interior of `<=_U` in M x M (`Causality.lt_iff_mem_interior_le`); `y in Int J+(x)` is not the same (E_0). Tangent vectors: write the vector's type as the model space (`(p.2 : V) in K`), order and norm instances are not found on `TangentSpace`."
+  }
+ ],
+ "next_target": [
+  "Local closedness of <=: what remains is Arzela-Ascoli in a chart. Take a local form p positive on the cones near x (ClosedConeField.eventually_form_nonneg gives p >= 0 on nearby cones; one needs p(v) >= delta |v|, by the same compactness of the sphere) and parametrise causal curves by p, which makes them equi-Lipschitz. The reparametrisation of a Lipschitz curve by p, with the times of zero velocity collapsed, is not in mathlib and is the longest step. This works at regular points only: at a point where the closed cone is full there is no such p.",
+  "E_0 as a cone pair, with startCausality equal to E0.causality."
+ ],
+ "extra_decls": [
+  "Causal.monotoneOn_of_ae_deriv_nonneg",
+  "Causal.ae_mdifferentiableAt_of_lipAt",
+  "Causal.exists_form_neg",
+  "Causal.isLocalDiffeomorph_subtype_val",
+  "Causal.sub_mem_of_isLipCurve",
+  "Causal.Causality.lt_iff_mem_interior_le",
+  "Causal.Precausality.interiorChronology"
+ ],
+ "notes": "chartVec, continuousOn_chartVec and the end-point perturbation follow lean-lorentz (Lorentz.MetricCausality), which lean-causal cannot import; lean-lorentz could later take them from here. Nothing compares the cone causality of a Lorentzian metric with lean-lorentz's (<= there is piecewise C1). ConeField.Interior imports Causal.Port.E0SingularFlat, a model file: split it at graduation if the layer must not import models."
+}
