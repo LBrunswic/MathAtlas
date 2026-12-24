@@ -6,8 +6,8 @@ import GX.Lorentz.TimeAcrossLines
 
 Target `T-bbs-s6-time-smooth-lines` (`roadmap/roadmap.toml`, paper `bbs`; route `papers/bbs/NOTES-3+1.md` N71 § 2). It is
 the second sentence of `bbslem:singstable` (`colI_v1.tex` l.2422–2427), « smooth » being asked on `M` as printed;
-`GX.TimeAcrossLines` had it off the lines. No label is marked: the first sentence, on stable causality, is another target
-(`T-bbs-s6-stable`). `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only; no
+`GX.TimeAcrossLines` had it off the lines. No label is marked: the first sentence, on stable causality, and the mark are in
+`GX/Lorentz/RegularMetric.lean`. `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only; no
 cited theorem.
 
 > The singular metric `g₀` is stably causal if and only if its restriction to the regular part `M*` is stably causal.
@@ -74,7 +74,7 @@ one. The tubes are a locally finite family; one takes them one after the other.
 * **(d) The splitting.** `F` of `exists_splitting_isSmoothTimeFunctionOn` is a homeomorphism, `C^∞` off the lines. Its smoothness at
   the lines is not stated here; `GX.SplittingSmooth.exists_isSplitting_diffeomorph` gives, for such a `T`, an `F` which is a
   diffeomorphism.
-* **(e) Not here**: the first sentence of the lemma, stable causality (`GX/Lorentz/SingularDomination.lean`).
+* **(e) Not here**: the first sentence of the lemma, stable causality (`GX/Lorentz/RegularMetric.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin, through the
 strict imports (DEC-33).

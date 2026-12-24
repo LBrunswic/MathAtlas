@@ -99,7 +99,7 @@ proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
   assumes it**, the witness must be restricted (for example to the Causalities of smooth metrics
   dominating `g` tangentially), or an OQ ruled. The singular spacetimes of § 6 (whose Causality
   of record is `GX.SingularChartStructure.adsParticleCausality`) are not smooth:
-  `bbslem:singstable` and `bbsrem:stablecausal` are not here (`GX/Lorentz/SingularDomination.lean`).
+  `bbslem:singstable` and `bbsrem:stablecausal` are not here: `GX.RegularMetric`, `GX.SingularDomination`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
 through `GX.Lorentz.Bridge`.

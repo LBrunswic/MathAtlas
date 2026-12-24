@@ -72,6 +72,7 @@ Both as printed, on tangent vectors, in the readings of record DEC-336. Target `
   `GX/BBS/StableCausality.lean`, SCOPE (a)); that of the second is not claimed.
 * **(e) Not here.** The singular metric `g₀` of `bbsrem:stablecausal` (l.2402) and `bbslem:singstable`: it
   is not a `LorentzMetric`. Its domination and stable causality, on tangent vectors, are in `GX/Lorentz/SingularDomination.lean` (DEC-345).
+  On the regular part it is one: `GX.RegularMetric.restrictedMetric` (`GX/Lorentz/RegularMetric.lean`, DEC-346).
   `bbsthm:stabletime` is proved with the definitions of this file in `GX/Lorentz/MetricTimeSmooth.lean`
   (`GX.MetricDomination.LorentzMetric.bbsthm_stabletime`, DEC-342).
 * **(f)** `LorentzMetric` duplicates `Lorentz.Metric` of lean-lorentz (continuous, there), which lean-gx

@@ -6,7 +6,7 @@ import GX.BBS.AcausalSlice
 
 Target `T-bbs-s6-time-across-lines` (`roadmap/roadmap.toml`, paper `bbs`; route `papers/bbs/NOTES-3+1.md` N71 § 2). It is
 the second sentence of `bbslem:singstable` (`colI_v1.tex` l.2422–2427). No label is marked: the first sentence, on stable
-causality, is another target (`T-bbs-s6-stable`); the smoothness on the lines is in `GX.TimeSmoothLines`.
+causality, and the mark are in `GX/Lorentz/RegularMetric.lean`; the smoothness on the lines is in `GX.TimeSmoothLines`.
 `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**,
 standard axioms only; no cited theorem.
 
@@ -71,7 +71,7 @@ strict near `z`; the sum of countably many steps is the time function.
   is stated for a Cauchy surface `S` and uses only its two sides; those of `exists_sum_of_timeSteps` and
   `isTimeFunction_of_strict` are taken from `GX.SmoothTimeFunction`. The strict files are not changed.
 * **(e) Not here**: the first sentence of the lemma, stable causality, `bbsthm:stabletime`, `bbsrem:stablecausal`
-  (`GX/Lorentz/MetricTimeSmooth.lean`, `GX/Lorentz/SingularDomination.lean`).
+  (`GX/Lorentz/RegularMetric.lean`, `GX/Lorentz/MetricTimeSmooth.lean`, `GX/Lorentz/SingularDomination.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin, through the
 strict imports (DEC-33).

@@ -1,0 +1,200 @@
+{
+ "target": "T-bbs-s6-stable",
+ "auditor_round": 2,
+ "kind": "second opinion, independent; AUDIT-1 not read",
+ "verdict": "minor",
+ "recommendation": "A",
+ "conditions_for_A": [
+  "a DEC row that rules the readings (the draft in roadmap.toml, with (c) saying that « continuous » is not printed, and (d) replaced: « Therefore » is the theorem of E1)",
+  "edits E1-E5, then G1 with the mark"
+ ],
+ "further_round_needed": true,
+ "further_round_scope": "a check of the difference only: E1-E5 and G1 as given, and the text of the DEC row and of the curation row. No new mathematics.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean": "9e966f43fcd94ba08bdb26a5f3fdfae34c6eed5fd56ed9ddb60dd63f3d6862a9",
+  "the same with E1-E5 applied (compiled in scratch, -DwarningAsError=true, rc 0)": "7031f787d644dfee75578a15925faf7aaeee2f78167b0cf9715f3a5578b5b082",
+  "lean-gx/GX/Lorentz/SingularDomination.lean": "f9080be9a65a91c28e9424e8846f4972604f683fcdfffca7d9c6d08b228a0c6c",
+  "lean-gx/GX/Lorentz/ExponentAtlas.lean": "6819d11a6d37b2b3a7d9993c8c545d030cae20bf46a2ee8ddb25090974be6716",
+  "lean-gx/GX/Lorentz/MetricTimeSmooth.lean": "5aa80f196f219157e067137ceed077d50459127c21b28523f404b7b5479f7625",
+  "lean-gx/GX/Lorentz/MetricDomination.lean": "2382c16bbf9203dc653a043ae10797fc4c15ec1ce810a71ad2896e82a2b910a5",
+  "lean-gx/GX/Lorentz/TimeSmoothLines.lean": "f2425eee3c072eba58570b7d93415c9efad09f3cde91bc2b13516e2ae17d0d69"
+ },
+ "labels": [
+  {
+   "label": "bbslem:singstable",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the file, which is right before the ruling. Both sentences are proved with the printed notions, for every cone angle; ofRecord has no hypothesis on the angles, and for angles < 2 pi it is the printed exponent."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 6-11 lake env lean, with and without -DwarningAsError=true: rc 0, no message. #print axioms on 12 declarations, bbslem_singstable, bbslem_singstable_ofRecord, regMetric, isCausal_iff_isCausalVec, the four instances included: propext, Classical.choice, Quot.sound. No lake build (forbidden by the dispatch)."
+ },
+ "readings_tested": [
+  {
+   "question": "class of M",
+   "result": "ok",
+   "why": "IsParticleStructure, kappa = -1, any cone angle, no interaction (a theorem); T2 and second countable are « manifold », as in DEC-338 (a), DEC-345 (a). No completeness, no global hyperbolicity, M not assumed connected."
+  },
+  {
+   "question": "metrics that dominate g0 on M",
+   "result": "ok",
+   "why": "IsStablyCausalFor: g' a C-infinity LorentzMetric on all of M, lines included; every causal vector of g0 is time-like for g', on the lines the multiples of the velocity (l.2405-2412)."
+  },
+  {
+   "question": "metrics that dominate g0 on M*",
+   "result": "ok",
+   "why": "LorentzMetric.IsStablyCausal of a LorentzMetric on the subtype A.regOpens: g' is any C-infinity metric on M*, no condition near the lines. This is l.2389 with X = M*, and l.2432 « smooth chronological Lorentzian metric on M* ». To ask that g' extend to M would make the first sentence trivial; it is not what is stated."
+  },
+  {
+   "question": "is the metric on M* the restriction of g0",
+   "result": "ok",
+   "why": "regMetric_val gives the bilinear form in every chart of M, not only the cones; eq_adsMetric, uniqueness; isCausal_iff_isCausalVec links it to the cones used on M."
+  },
+  {
+   "question": "smooth structure",
+   "result": "ok",
+   "why": "the structure on M* is induced by that of M and does not depend on the exponent (adsMetric_indep). On M it is DEC-345."
+  },
+  {
+   "question": "curves",
+   "result": "ok",
+   "why": "periodic time-like curves are C1 (DEC-336 (d), equivalent to cornered and to C-infinity ones by theorems of record). Time functions of M* are strict along the continuous causal curves of M*, which is not a stronger hypothesis than along the C1 arcs (isTimeFunction_iff_arcs), and clause (3) identifies them with those of the metric."
+  },
+  {
+   "question": "time orientation of M*",
+   "result": "ok",
+   "why": "the charts of record preserve the future (isFutureCausal_dY). Clause (3) is for the fields future in the charts; they exist (compiled in scratch from exists_isFutureField), so it is not empty. E1 gives the second sentence for every time orientation of the metric, also when M* is not connected and the orientation is reversed on a component."
+  },
+  {
+   "question": "« smooth » on M",
+   "result": "ok",
+   "why": "ContMDiff infinity on M, the lines included, not off the lines."
+  },
+  {
+   "question": "« Therefore »",
+   "result": "lifted by E1",
+   "why": "SCOPE (a') says that it is not certified. It can be: 14 lines, compiled, with the first sentence as hypothesis and the two theorems of l.2394-2398 and l.2413 as the only other inputs."
+  },
+  {
+   "question": "vacuity",
+   "result": "ok",
+   "why": "instances with a line for every angle, both sides true; AdS3 for both sides false. In the second M* = M; there is no compiled instance with a line where both sides fail. Not needed."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:70",
+   "what": "« Therefore » is declared not certified, while the inference as the paper makes it is one step from theorems already in the library. A row « certified in full » should not leave a word of the statement out when a short theorem has it.",
+   "fix": "E1, E2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:68 and :1523",
+   "what": "« (1) needs beta > 1 » and « the condition on beta is needed » say more than is proved. The instance has beta(theta) = 2 pi/theta < 1. At beta = 1 nothing is proved, and at the angle 2 pi, where the structure is that of AdS3, g0 is smooth across the line and (1) is expected to hold.",
+   "fix": "E3, E4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:63",
+   "what": "« Continuous » is not printed at l.2375-2376 and is a hypothesis more in the « if » of the second sentence. It is ruled (DEC-340 (a)) and needed: I checked by hand the counterexample of the curation row (the constant null segment from (1, 0) to (3/2, -1/2)), and it is right. The checklist of this file does not say it.",
+   "fix": "E5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json, labels[0].findings[2]",
+   "what": "« the second sentence holds for every exponent, also where the first one fails; so it is not certified as a consequence of the first »: the fact is right (compiled in scratch without IsDegenerate), the « so » does not follow. Do not copy it to the curation row.",
+   "fix": "drop the sentence after « fails »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json, labels[0].findings[0]",
+   "what": "The report leaves the construction of l.2436-2441 « neither certified nor refuted ». One of its steps is wrong as written; see paper_findings_proposed.",
+   "fix": "add the finding to the curation row, as a finding on the proof, by hand"
+  }
+ ],
+ "paper_findings_proposed": [
+  "Proof, l.2436-2441 (by hand, not in Lean; the statement is true and is proved another way): « by reducing the tubular neighborhood U and modifying g'' therein, one can assume that g' dominates g'' on U », hence « g1 ≺ g' on M* », is not possible for every g'. The metric g' is given on M* only, and its cones may close up at the line as those of g0 do. Take ℝ × (cone of angle < 2π), g0 conformal to -dt² + (1-m)²|dζ|²/|ζ|^{2m}, m > 0, and g' = -4dt² + (1-m)²|dζ|²/|ζ|^{2m} on M*: g' is smooth, dominates g0, and is chronological since t increases along its time-like curves. A smooth metric g'' defined on the line and dominating g0 has ∂_t time-like there, so near a point of the line it has all the vectors ∂_t + u, |u| ≤ ε, time-like; those with |u| > 2|ζ|^m/(1-m) are not causal for g', and they exist as soon as |ζ| is small. So no such g'' is dominated by g' near the line, whatever U is. A repair is to go through time functions: (M*, g0) stably causal gives a time function on M*, then one on M, smooth, then a metric q - dT² that dominates g0 on M."
+ ],
+ "edits": [
+  {
+   "id": "E1",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "/-- **The lemma for the exponent of record**, without a condition on the cone angles. -/\n",
+   "new": "/-- **« Therefore »** (l.2425): the second sentence from the first one, for the same `β`. The first sentence is the hypothesis `h`; the\nrest is the theorem of l.2394–2398, on `M*` (`bbsthm_stabletime`) and on `M` (`isStablyCausalFor_iff`, l.2413). « `(M*, g₀)` admits a\ntime function » is said with the metric, for any of its time orientations `V`. -/\ntheorem bbslem_singstable_therefore [T2Space M] [SecondCountableTopology M] (β : Exponent) (hA : A.IsParticleStructure)\n    (hb : IsDegenerate β A) :\n    letI := smoothStructureB β hA\n    haveI := isManifoldB β hA\n    (SingularDomination.IsStablyCausalFor β hA ↔ (restrictedMetric β hA).IsStablyCausal) →\n      ∀ V : ∀ x : A.regOpens, TangentSpace 𝓜 x, (restrictedMetric β hA).IsTimeOrientation V →\n        ((∃ T : M → ℝ, IsTimeFunctionFor A T ∧ ContMDiff 𝓜 𝓘(ℝ, ℝ) ∞ T) ↔\n          ∃ T : A.regOpens → ℝ, (restrictedMetric β hA).IsTimeFunction V T) := by\n  letI := smoothStructureB β hA\n  haveI := isManifoldB β hA\n  intro h V hV\n  have h1 := SingularDomination.isStablyCausalFor_iff β hA hb\n  rw [← (LorentzMetric.bbsthm_stabletime hV).1, ← h, h1.1]\n  exact ⟨fun ⟨T, hT, _⟩ => ⟨T, hT⟩, fun hT => (h1.2 hT).imp fun S hS => ⟨hS.1.isTimeFunctionFor, hS.2.1⟩⟩\n\n/-- **The lemma for the exponent of record**, without a condition on the cone angles. -/\n",
+   "why": "« Therefore » becomes a theorem, and the second sentence holds for every time orientation of the metric on M*."
+  },
+  {
+   "id": "E2",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "* **(a′) « Therefore »** (l.2425) is not certified as an inference, nor the argument of l.2428–2445: both sides of (1) are compared\n  with the time functions, not by gluing metrics.\n",
+   "new": "* **(a′) The argument of l.2428–2445** is not followed: both sides of (1) are compared with the time functions, not by gluing metrics.\n  « Therefore » (l.2425), the second sentence from the first by the theorem of l.2394–2398, is `bbslem_singstable_therefore`.\n",
+   "why": "follows E1"
+  },
+  {
+   "id": "E3",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "* **(a) The structure at the lines.** (1) needs `β > 1` at the cone angles of `M`; with the exponent `2π/θ` of l.2299 and `θ > 2π` it is\n  false (`printed_exponent_instance`). (2), and the metric on `M*`, do not depend on `β`.\n",
+   "new": "* **(a) The structure at the lines.** (1) is proved for `β > 1` at the cone angles of `M`; with the exponent `2π/θ` of l.2299 and `θ > 2π`,\n  so `β < 1`, it is false for some `M` (`printed_exponent_instance`); for `β = 1` nothing is claimed. The proof of (2) does not use the condition.\n",
+   "why": "« needs β > 1 » is not proved: the instance has β < 1, and at β = 1 (AdS₃ structure at an angle 2π) (1) is expected to hold."
+  },
+  {
+   "id": "E4",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "/-- **The condition on `β` is needed**: for a cone angle",
+   "new": "/-- **The condition on `β` cannot be dropped**: for a cone angle",
+   "why": "same"
+  },
+  {
+   "id": "E5",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "| « admits a time function » (l.2426) | ✓ `IsTimeFunctionFor`, DEC-338 (b), or `LorentzMetric.IsTimeFunction`: equivalent |\n",
+   "new": "| « admits a time function » (l.2426) | ✓ `IsTimeFunctionFor`, DEC-338 (b), or `LorentzMetric.IsTimeFunction`: equivalent; ⚠ « continuous » is added, DEC-340 (a) |\n",
+   "why": "A hypothesis not printed at l.2375–2376, in the « if » of the second sentence."
+  }
+ ],
+ "edits_at_graduation": [
+  {
+   "id": "G1",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "The statement of `bbslem:singstable`, both sentences, every cone angle, is `bbslem_singstable`; the label is not marked, the readings of\nthe checklist being still to be ruled. **0 `sorry`**, standard axioms only.\n",
+   "new": "* **`bbslem:singstable`** — `colI_v1.tex:2422` — `bbslem_singstable`, both sentences, every cone angle, in the readings of record DEC-<n>.\n\n**0 `sorry`**, standard axioms only.\n",
+   "why": "Only with the DEC row; <n> is its number."
+  },
+  {
+   "id": "G2",
+   "file": "lean-gx/GX/Lorentz/SingularDomination.lean",
+   "old": "* **(c) Not proved**: that `g₀` on `M*` is a `LorentzMetric`; it is not constructed.",
+   "new": "* **(c) Not here**: that `g₀` on `M*` is a `LorentzMetric`; it is `GX.RegularMetric.regMetric` (`GX/Lorentz/RegularMetric.lean`).",
+   "why": "stale once the file is strict"
+  },
+  {
+   "id": "G3",
+   "file": "lean-gx/GX/Lorentz/TimeAcrossLines.lean",
+   "old": "causality, is another target (`T-bbs-s6-stable`); the smoothness",
+   "new": "causality, is in `GX/Lorentz/RegularMetric.lean`; the smoothness",
+   "why": "stale once the file is strict"
+  },
+  {
+   "id": "G4",
+   "file": "lean-gx/GX/Lorentz/TimeSmoothLines.lean",
+   "old": "the first sentence, on stable causality, is another target\n(`T-bbs-s6-stable`).",
+   "new": "the first sentence, on stable causality, is in\n`GX/Lorentz/RegularMetric.lean`.",
+   "why": "stale once the file is strict"
+  }
+ ],
+ "other_follow_ups": [
+  "papers/bbs/certificate/curation.toml, row bbslem:singstable: bucket, blocked_on, lean_proved_override, notes and decls are of the state before this file; so is « bbslem:singstable is open » in the row bbsdef:two_lorentzian_metrics_same (l.369).",
+  "lean-gx/GX/BBS/StableClass.lean:90 sends the « if » half to T-bbs-s6-stable; point it to GX/Lorentz/RegularMetric.lean."
+ ],
+ "scope": "git status: in lean-gx only the dispatched file and the campaign directory. The lean-causal entries (T-abs-singular-causal-criterion, SingularClosure) are of another target.",
+ "not_checked": [
+  "the first audit, by instruction",
+  "the build by lake build, by instruction",
+  "that beta = 1 gives (1): expected, by hand, not proved"
+ ]
+}

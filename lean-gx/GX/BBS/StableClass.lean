@@ -15,7 +15,7 @@ tangent vectors, in `GX/Lorentz/SingularDomination.lean` (DEC-345).
 `bbslem:singstable` — `colI_v1.tex:2422`, its « only if » half (l.2430–2431, « obvious ») proved,
 relationally (`GX.IsStablyCausal.restrict`) and in the class reading
 (`GX.IsStablyCausalIn.restrict`, `GX.IsStablyCausalIn.restrict_of_compat`); the « if » half and the
-« Therefore » are not here (`isStablyCausalFor_iff_reg` there, for `g₀` as a cone field); not marked.
+« Therefore » are not here; not marked here, but, on tangent vectors, in `GX/Lorentz/RegularMetric.lean` (DEC-346).
 
 > Theorem~\ref{thm.stabletime} is still valid in this more general context. Indeed, there is a
 > smooth Lorentzian metric $g$ such that $g_0 \prec g \prec g'$, which is stably causal since $g$ is
@@ -88,7 +88,7 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   which restriction maps the members and the dominations (`restrict_of_compat`); the paper's
   class on `M^\ast` (all smooth metrics of `M^\ast`) is of the second kind, not built.
 * **(d) Not here.** The « if » half of `bbslem:singstable` (l.2431–2444: the metric `g″` near the
-  singular lines, the partition of unity, the push-off) (T-bbs-s6-stable). Its « Therefore » sentence, « smooth » off the
+  singular lines, the partition of unity, the push-off); the lemma is proved another way in `GX/Lorentz/RegularMetric.lean`. Its « Therefore » sentence, « smooth » off the
   lines, is proved without a stable class in `GX/Lorentz/TimeAcrossLines.lean`. The other « smooth time function » clauses.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through

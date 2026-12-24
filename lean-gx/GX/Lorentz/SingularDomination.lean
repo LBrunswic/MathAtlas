@@ -69,7 +69,7 @@ the chords are in this cone, and the segments of the chart are time-like for `g�
   and only if all the angles are `< 2π`, and for an angle `> 2π` the equivalence fails as soon as `M` has a time function. See SCOPE (a), (b) of `GX.ExponentAtlas`, for the angle `2π` too.
 * **(b) The atlas** is `(t, ζ)`, `t` the static time: the coordinates of l.2295–2305, centred at all the points of a line, are not a
   differentiable atlas for angles `< 2π` (`GX.ParticleAtlas.printed_incompatible`).
-* **(c) Not proved**: that `g₀` on `M*` is a `LorentzMetric`; it is not constructed.
+* **(c) Not here**: that `g₀` on `M*` is a `LorentzMetric`, `GX.RegularMetric.regMetric`, and `bbslem:singstable`: `GX/Lorentz/RegularMetric.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin.
 -/

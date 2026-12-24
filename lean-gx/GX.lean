@@ -444,6 +444,7 @@ import GX.Lorentz.TimeAcrossLines
 import GX.Lorentz.TimeSmoothLines
 import GX.Lorentz.ExponentAtlas
 import GX.Lorentz.SingularDomination
+import GX.Lorentz.RegularMetric
 import GX.Lorentz.SplittingSmooth
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex

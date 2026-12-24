@@ -1317,3 +1317,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1312](entries/1312-to-state-a-lemma-on-tangent-vectors-of-a.md) | pattern | To state a lemma on tangent vectors of a spacetime with particles, take any ChartedSpace with atlas = smoothAtlasB β A |
 | [1313](entries/1313-to-change-the-modulus-of-a-chart-coordin.md) | pattern | To change the modulus of a chart coordinate, compose with ζ ↦ |ζ|^{s−1} ζ |
 | [1314](entries/1314-to-compile-a-graduated-copy-of-a-scaffol.md) | pattern | To compile a graduated copy of a scaffold file outside the package |
+| [1315](entries/1315-the-metric-g-of-a-spacetime-without-line.md) | pattern | The metric g₀ of a spacetime without line, and on M*, as a LorentzMetric: RegularMetric |
+| [1316](entries/1316-to-compare-causal-curves-of-record-with.md) | pattern | To compare causal curves of record with C¹ arcs of a metric, work with adsSphDist in a small box |
+| [1317](entries/1317-to-pull-back-a-metric-by-charts-whose-ch.md) | pattern | To pull back a metric by charts whose changes are linear in an ambient space, define the form in the ambient space |
+| [1318](entries/1318-a-metric-g-that-dominates-the-singular-g.md) | pattern | A metric g′ that dominates the singular g₀ on M* need not dominate any smooth metric across the lines |

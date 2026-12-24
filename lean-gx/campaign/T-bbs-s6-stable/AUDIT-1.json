@@ -1,0 +1,277 @@
+{
+ "target": "T-bbs-s6-stable",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "decision": "MARK",
+ "mark": {
+  "label": "bbslem:singstable",
+  "decl": "GX.RegularMetric.bbslem_singstable_ofRecord",
+  "under": "DEC-346 (draft in master_text; 345 is the last row on 2026-12-24)"
+ },
+ "decision_reason": "Both printed sentences are the two clauses of bbslem_singstable_ofRecord, for every cone angle, with T2, second countable and the particle structure as only hypotheses, all of record (DEC-345). M* is a spacetime of its own on both sides: metrics, closed curves and causal curves of M* only. The first sentence compares the notion certified in bbsrem:stablecausal with the one certified in bbsdef:lorentzian_metric_stably_causal, for a metric that is proved to be g0 on M*. No passage of the statement is corrected.",
+ "labels": [
+  {
+   "label": "bbslem:singstable",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked in the file as delivered; the mark is the first lean_edit. Statement of record: the exponent of record, no condition on the angles. bbslem_singstable is the same for every exponent > 1 at the cone angles, with clause (3) on the time functions of the metric."
+  }
+ ],
+ "tex_check": {
+  "sentence_1": "l.2424-2425: « The singular metric g_0 is stably causal if and only if its restriction to the regular part M^* is stably causal. » Left: l.2411-2412, a smooth chronological g' on M with g_0 ≺ g'. Right: a metric without singularity on the manifold M^*, so l.2387-2392.",
+  "sentence_2": "l.2425-2426: « Therefore, (M, g_0) admits a smooth time function if and only if (M^*, g_0) admits a time function. » « smooth » is on the side of M only. « Time function » is l.2375-2376.",
+  "class": "l.2276-2277, massive particles only, no interaction. L.2312-2313: the metric on the regular part is smooth.",
+  "proof": "l.2428-2445 argues the first sentence only, and ends with « It follows that (M, g_0) is stably causal »."
+ },
+ "checks": {
+  "definitions": "IsStablyCausalFor and LorentzMetric.IsStablyCausal for restrictedMetric unfold by Iff.rfl to the two printed forms (compiled); on the right g' is a C^∞ LorentzMetric of A.regOpens and the periodic curve a map ℝ → A.regOpens. isStablyCausal_iff is a theorem about these, not a definition.",
+  "metric": "adsForm recomputed by hand from (r cos θ, r sin θ, y), r = sqrt(1 + |y|²): |dy|² − <y,dy>²/r² − r² dθ². adsMetric_val holds in every chart to ũAdS3; eq_adsMetric gives uniqueness; isCausal_iff_isCausalVec gives the causal vectors of the singular g0 at the points of M*, at every one.",
+  "time_functions": "IsTimeFunctionFor on A.restrictOpens A.regOpens: the curves of record of M* alone, over any interval, with or without ends; continuous. On M: the same with A, and ContMDiff ∞ on the whole of M for the structure of the exponent, lines included.",
+  "orientation": "none is asked in (1). Clause (3) of bbslem_singstable is for every continuous V future in the charts; exists_isFutureField gives one, C^∞, so it is not vacuous.",
+  "hidden_hypotheses": "IsDegenerate β A in bbslem_singstable: visible, always true for ofRecord (isDegenerate_ofRecord), absent from the statement of record. IsAdsSmooth is a hypothesis of the general lemmas only and is proved for every smoothStructureB β.",
+  "instances": "punctured ℝ × HypPlaneCone θ, every θ > 0: T2, second countable, a line, M* non-empty, not globally hyperbolic (regMetric_instance), all sides true (bbslem_singstable_instance). adsQuadric_isStablyCausal_false: the right side can fail. printed_exponent_instance: θ > 2π with the exponent 2π/θ.",
+  "names": "no public name starts with not_; the namespace GX.RegularMetric is new. The file has no GXScaffold and no `open GX`, so the graduated copy is the file itself.",
+  "header": "6906 characters or so after the edits, below 8000."
+ },
+ "therefore": {
+  "recommendation": "The row certifies the two sentences and says that « Therefore » adds no assertion on M. Nothing is lost: the inference is right. With sentence 1 as a hypothesis, sentence 2 follows from isStablyCausalFor_iff (the remark, for M), bbsthm_stabletime (for the metric on M*) and clause (3). Compiled below, appended to the file.",
+  "source": "-- « Therefore »: (2) from (1), the remark for M, the theorem for (M*, g₀)\nexample [T2Space M] [SecondCountableTopology M] (β : Exponent) (hA : A.IsParticleStructure) (hb : IsDegenerate β A)\n    (h1 : letI := smoothStructureB β hA\n      haveI := isManifoldB β hA\n      SingularDomination.IsStablyCausalFor β hA ↔ (restrictedMetric β hA).IsStablyCausal) :\n    letI := smoothStructureB β hA\n    (∃ T : M → ℝ, IsTimeFunctionFor A T ∧ ContMDiff 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ) ∞ T) ↔\n        ∃ T : A.regOpens → ℝ, IsTimeFunctionFor (A.restrictOpens A.regOpens) T := by\n  letI := smoothStructureB β hA\n  haveI := isManifoldB β hA\n  have hs := isAdsSmooth_smoothStructureB β hA\n  have hr := SingularDomination.isStablyCausalFor_iff β hA hb\n  haveI : LocallyCompactSpace A.regOpens := ChartedSpace.locallyCompactSpace (ℝ × ℂ) A.regOpens\n  obtain ⟨V, hVs, hV⟩ := exists_isFutureField (hs.restrictOpens A.regOpens) (sing_regOpens A)\n  have hth := (LorentzMetric.bbsthm_stabletime (g := restrictedMetric β hA)\n    (hV.isTimeOrientation (hs := hs.restrictOpens A.regOpens) (h0 := sing_regOpens A) hVs.continuous)).1\n  have hm : (∃ T : M → ℝ, IsTimeFunctionFor A T ∧ ContMDiff 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ) ∞ T) ↔ ∃ T : M → ℝ, IsTimeFunctionFor A T :=\n    ⟨fun ⟨T, h, _⟩ => ⟨T, h⟩, fun h => by\n      obtain ⟨S, hS, h2, -⟩ := hr.2 h\n      exact ⟨S, hS.isTimeFunctionFor, h2⟩⟩\n  rw [hm, ← hr.1, h1, hth]\n  exact exists_congr fun T => ((bbslem_singstable β hA hb).2.2 V hV hVs.continuous T).symm\n"
+ },
+ "printed_proof": {
+  "only_if": "« obvious » (l.2430-2431): right. Restrict g' to M*; a periodic curve of M* is one of M.",
+  "lines_not_periodic": "l.2435-2436: right. Along a closed line, a curve of M* at a small distance, with a small drift of the angle to close up, is time-like for g0, so for g'.",
+  "g_dominates": "l.2436-2438, « by reducing the tubular neighborhood U and modyfing g'' therein, one can assume that g' dominates g'' on U »: cannot be had for every g'. Local model of l.2305, 0 < m < 1: g' = −4dt² + (1−m)²|dζ|²/|ζ|^{2m} is smooth on M*, dominates g0 and is chronological (dt ≠ 0 on its time-like vectors). If g'' is smooth on U, line included, and g0 ≺ g'', then ∂_t is time-like for g'' at the line, and so is ∂_t + δ∂_x, for some δ > 0, at all the points near it; for g' its square is −4 + (1−m)²δ²|ζ|^{−2m} → +∞. The pointwise fact is compiled below (step_domination, only the continuity of g'' at the point is used); that g' meets the hypotheses is by hand.",
+  "g1_lorentzian": "l.2439-2441: right when g'' ≺ g': a space-like plane of g' is space-like for g'', so a g'' + b g' is positive on it, and negative on the vectors causal for g0.",
+  "g1_dominated": "l.2442, g1 ≺ g' on M*: not where a = 0, g1 = g' there; only the inclusion of the time-like cones, which is enough.",
+  "perturbation": "l.2442-2443: a closed time-like curve of g1 can be moved off the lines, which are of codimension 2; right, but it uses g1-time-like ⇒ g'-time-like near the lines, the step above.",
+  "conclusion": "A step that fails for some g', in a proof of a true statement. A gap in the argument, not an error in the lemma.",
+  "source": "-- the step « g' dominates g'' » of l.2436–2438: g' = −4dt² + (1−m)²|ζ|^{−2m}|dζ|² on ζ ≠ 0\ntheorem step_domination {m : ℝ} (h0 : 0 < m) (h1 : m < 1) (G : ℝ × ℂ → (ℝ × ℂ →L[ℝ] ℝ × ℂ →L[ℝ] ℝ)) (hG : ContinuousAt G 0)\n    (ht : G 0 (1, 0) (1, 0) < 0) :\n    ¬ ∀ᶠ p in 𝓝 (0 : ℝ × ℂ), p.2 ≠ 0 → ∀ v : ℝ × ℂ, v ≠ 0 → G p v v ≤ 0 →\n      -4 * v.1 ^ 2 + (1 - m) ^ 2 * ‖p.2‖ ^ (-(2 * m)) * ‖v.2‖ ^ 2 < 0 := by\n  intro h\n  have hd : ∃ d : ℝ, 0 < d ∧ G 0 (1, (d : ℂ)) (1, (d : ℂ)) < 0 := by\n    have hc : Continuous fun d : ℝ => G 0 (1, (d : ℂ)) (1, (d : ℂ)) := by fun_prop\n    have h2 : ∀ᶠ d : ℝ in 𝓝 (0 : ℝ), G 0 (1, (d : ℂ)) (1, (d : ℂ)) < 0 := hc.continuousAt.eventually_lt_const (by simpa using ht)\n    obtain ⟨d, hd, hd'⟩ := ((h2.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Ioi (0 : ℝ)))).exists\n    exact ⟨d, hd', hd⟩\n  obtain ⟨d, hd, hd'⟩ := hd\n  have h3 : ∀ᶠ p in 𝓝 (0 : ℝ × ℂ), G p (1, (d : ℂ)) (1, (d : ℂ)) < 0 :=\n    ((hG.clm_apply continuousAt_const).clm_apply continuousAt_const).eventually_lt_const hd'\n  have hp : Tendsto (fun s : ℝ => ((0 : ℝ), (s : ℂ))) (𝓝[>] 0) (𝓝 (0 : ℝ × ℂ)) := by\n    have : Continuous fun s : ℝ => ((0 : ℝ), (s : ℂ)) := by fun_prop\n    exact (this.tendsto' 0 0 (by simp)).mono_left nhdsWithin_le_nhds\n  have h4 := hp.eventually (h.and h3)\n  have h5 : Tendsto (fun s : ℝ => s ^ (-(2 * m))) (𝓝[>] 0) atTop := tendsto_rpow_neg_nhdsGT_zero (by linarith)\n  have h6 : 0 < (1 - m) ^ 2 * d ^ 2 := by have : 0 < 1 - m := by linarith\n                                          positivity\n  obtain ⟨s, ⟨⟨k1, k2⟩, k3⟩, k4⟩ := ((h4.and (h5.eventually_gt_atTop (4 / ((1 - m) ^ 2 * d ^ 2)))).and self_mem_nhdsWithin).exists\n  have k4' : (0 : ℝ) < s := k4\n  have k5 := k1 (by simpa using k4'.ne') (1, (d : ℂ)) (by simp) k2.le\n  rw [div_lt_iff₀ h6] at k3\n  simp only [Complex.norm_real, Real.norm_eq_abs, abs_of_pos k4', abs_of_pos hd] at k5\n  nlinarith\n#print axioms step_domination\n",
+  "source_note": "compiled alone with import Mathlib, 0 sorry, standard axioms"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "commands": [
+   "taskset -c 0-5 lake env lean -DwarningAsError=true scaffold/GXScaffold/Lorentz/RegularMetric.lean: no message",
+   "the same on the graduated copy with the lean_edits, out of the package: no message",
+   "axioms of the 98 non-internal constants of GX.RegularMetric: propext, Classical.choice, Quot.sound only"
+  ],
+  "not_run": "lake build (AUDITRULES); no ledger command"
+ },
+ "scope_check": "git status: the closer's files are the Lean file and REPORT.json, both new. The two other untracked groups are of lean-causal and another target.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:11-12",
+   "what": "the label is not marked, for want of a ruling",
+   "fix": "lean_edits[0], after DEC-346"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:68-69",
+   "what": "SCOPE (a) says that (1) is false for θ > 2π with the exponent 2π/θ; it fails when M has a time function, which is what the instance shows",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean:70-71",
+   "what": "SCOPE (a′) leaves « Therefore » uncertified and is silent on the printed proof; the inference is right, and one step of the proof cannot be had for every g'",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, findings",
+   "what": "« not certified as a consequence of the first »: for an exponent > 1 it does follow, by the two rows certified before",
+   "fix": "report_edits[2], [3]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "Target `T-bbs-s6-stable` (`roadmap/roadmap.toml`, kind `close`, paper `bbs`). `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`.\nThe statement of `bbslem:singstable`, both sentences, every cone angle, is `bbslem_singstable`; the label is not marked, the readings of\nthe checklist being still to be ruled. **0 `sorry`**, standard axioms only.\n",
+   "new": "* **`bbslem:singstable`** — `colI_v1.tex:2422` — `bbslem_singstable_ofRecord`, both sentences, every cone angle, in the readings of\n  record DEC-336, DEC-340, DEC-342, DEC-345, DEC-346.\n\nTarget `T-bbs-s6-stable`, paper `bbs`. `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "* **`bbslem_singstable`**, `bbslem_singstable_ofRecord`: the lemma, `g₀` on `M*` being `restrictedMetric`; `isCausal_iff_isCausalVec`: this\n  metric is the restriction of the singular `g₀` of `GX.SingularDomination`.",
+   "new": "* **`bbslem_singstable_ofRecord`**: the lemma, `g₀` on `M*` being `restrictedMetric`; `bbslem_singstable`: for every exponent `β > 1` at\n  the cone angles, with the time functions of the metric. `isCausal_iff_isCausalVec`: the causal vectors of `restrictedMetric` are those of\n  the singular `g₀` of `GX.SingularDomination`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "| « `g₀` […] its restriction to the regular part `M*` » (l.2424–2425) | ✓ `regMetric`, on `A.regOpens`;",
+   "new": "| « `g₀` […] its restriction to the regular part `M*` » (l.2424–2425) | ✓ `regMetric`, on `A.regOpens`, DEC-346 (b);"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean",
+   "old": "* **(a) The structure at the lines.** (1) needs `β > 1` at the cone angles of `M`; with the exponent `2π/θ` of l.2299 and `θ > 2π` it is\n  false (`printed_exponent_instance`). (2), and the metric on `M*`, do not depend on `β`.\n* **(a′) « Therefore »** (l.2425) is not certified as an inference, nor the argument of l.2428–2445: both sides of (1) are compared\n  with the time functions, not by gluing metrics.",
+   "new": "* **(a) The structure at the lines.** (1) is proved for `β > 1` at the cone angles of `M`, which always holds for `ofRecord`. L.2295–2300 construct\n  `ζ` for `θ < 2π` only, with the exponent `2π/θ > 1`; for `θ > 2π` this exponent would be `< 1`, and (1) would fail as soon as `M` has a\n  time function (`printed_exponent_instance`). The proof of (2) does not use `β > 1`; the metric on `M*` does not depend on `β`.\n* **(a′) « Therefore »** (l.2425). Both sentences are proved. The second follows from the first by the remark l.2402–2419 for `M` and the\n  theorem l.2394–2398 for `M*`, both certified; it is proved here without them. The argument of l.2428–2445 is not followed: both sides of\n  (1) are compared with the time functions, not by gluing metrics. Its step « `g′` dominates `g″` on `U` » cannot be had for every `g′`:\n  near a line the cones of `g′` may close up as those of `g₀` do, and those of a smooth `g″` do not (by hand)."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json",
+   "old": "\"status\": \"closed\",\n   \"marked\": false,\n   \"status_note\": \"Both sentences, every cone angle, no sorry, no added hypothesis but those of DEC-345 (Hausdorff, second countable; the exponent). No bold mark in the file: the four readings under questions are not ruled for this row. If they are ruled as the draft of the roadmap block says, the row can be marked.\"",
+   "new": "\"status\": \"closed\",\n   \"marked\": true,\n   \"status_note\": \"Both sentences, every cone angle, no sorry, no added hypothesis but those of DEC-345 (Hausdorff, second countable; the exponent). Marked under DEC-346 by the audit AUDIT-1; the statement of record is GX.RegularMetric.bbslem_singstable_ofRecord.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json",
+   "old": "\"Proof, l.2428-2445: not followed. Both sides of the first sentence are proved equivalent to the existence of a time function on M; the construction of g1 = a g'' + b g' is neither certified nor refuted here.\"",
+   "new": "\"Proof, l.2428-2445: not followed. Both sides of the first sentence are proved equivalent to the existence of a time function on M. The step « g' dominates g'' on U » (l.2436-2438) does not hold for every g': AUDIT-1.json, key printed_proof.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json",
+   "old": "the second sentence holds for every exponent, also where the first one fails; so it is not certified as a consequence of the first.\"",
+   "new": "the second sentence holds for every exponent, also where the first one fails. For an exponent > 1 it follows from the first by the remark for M and the theorem for M*, both certified (compiled in the audit AUDIT-1).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json",
+   "old": "\"Is « Therefore » asserted as an inference? Taken: no, only the equivalence is proved.\"",
+   "new": "\"Is « Therefore » asserted as an inference? Taken: the row certifies the two sentences (DEC-346 (d)).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-stable/REPORT.json",
+   "old": "9e966f43fcd94ba08bdb26a5f3fdfae34c6eed5fd56ed9ddb60dd63f3d6862a9",
+   "new": "0c33c2621c27ba9855da25770d7f05949d045ead2b1b43eb8b2f0b98f31eb3a4"
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean": "9e966f43fcd94ba08bdb26a5f3fdfae34c6eed5fd56ed9ddb60dd63f3d6862a9",
+   "lean-gx/campaign/T-bbs-s6-stable/REPORT.json": "1e701b08d0993a5d80a67960ed23b82592383e711b5c3e543b4272678bbcea1c"
+  },
+  "after": {
+   "lean-gx/scaffold/GXScaffold/Lorentz/RegularMetric.lean": "0c33c2621c27ba9855da25770d7f05949d045ead2b1b43eb8b2f0b98f31eb3a4",
+   "lean-gx/campaign/T-bbs-s6-stable/REPORT.json": "6319649160257b02ea8972e01a36eb0e9331db93ede11a01d810b7aff8ea3170"
+  }
+ },
+ "master_text": {
+  "order": "lean_edits, report_edits; 1_dec_row (check that DEC-346 is free; else change the number everywhere, in the header too); graduation to GX/Lorentz/RegularMetric.lean; 3_import; 2_curation (row, then pairs); 4_strict_docstrings; 6_roadmap; 5_kb; ledger_curate.py --paper bbs; restate.py seed bbs.",
+  "1_dec_row": "| DEC-346 | 2026-12-24 | BBS § 6.3, bbslem:singstable (l.2422–2427), after T-bbs-s6-stable (GX/Lorentz/RegularMetric.lean); DEC-336 (a)–(e), DEC-338, DEC-340, DEC-342 and DEC-345 are kept; DEC-259 (c), DEC-270, DEC-272 (a) and DEC-336 (f) no longer give the notions of this row: (a) the lemma is about the M of § 6 (l.2276–2277), in the differentiable structure of l.2403–2407, and uses « stably causal » for the singular g₀ (l.2411–2412) and for a metric without singularity (l.2387–2392): facts, read in the text. The choice is that the class, the structure at the lines and the notions are those of DEC-345, for both sentences: a particle structure at κ = −1, of any cone angle, on a Hausdorff and second countable M, the exponent of ζ at the lines being that of DEC-345 (b); so the reservation of DEC-345 (b), if the author means l.2299 for α ≥ 1 too, holds for this row, its first sentence only; (b) l.2424–2425 print « its restriction to the regular part M* », and l.2312–2313 say that « the AdS metric on the regular part is smooth », without a formula: facts. The choice is the C^∞ Lorentzian metric on M* that is the metric of ũAdS₃ in the charts of the singular structure, for the C^∞ structure that M induces on its open set M* (GX.RegularMetric.restrictedMetric), and « stably causal » for it is l.2387–2392 as in DEC-336, with the metrics and the periodic curves of M* only, M* being a manifold of its own; (c) l.2425–2426 print « (M, g₀) admits a smooth time function » and « (M*, g₀) admits a time function »: facts. The choice is that both are continuous and strictly increasing along the causal curves of record, those of M* being the curves of M* alone (DEC-340 (a), DEC-338 (b)), and that « smooth », printed for M only, is C^∞ on M, the lines included, for the structure of (a); (d) « Therefore » (l.2425) presents the second sentence as a consequence of the first, and the printed proof ends with the first: facts. The choice is that the row certifies the two sentences; « Therefore » adds no assertion on M, and the printed proof is not certified. That the second sentence does follow from the first, by the remark l.2402–2419 for M and the theorem l.2394–2398 for M*, both certified, was compiled in the audit; (e) that g₀ on M* is a C^∞ Lorentzian metric, that it is the only one with these values in the charts, that it does not depend on the exponent, that its causal vectors are those of the singular g₀, that its time functions are those of the causal curves of record, and the two equivalences, are theorems and not part of this ruling. This ruling corrects no passage; the remark on the printed proof is in the findings, and the row does not rest on it. The statement of record is GX.RegularMetric.bbslem_singstable_ofRecord | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the notions already of record for § 6.3 and the usual sense of the restriction of a metric to an open set; no correction of the text; the author may reverse it by a later DEC row (session 2026-12-24) |",
+  "2_curation": {
+   "row": {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "[[row]]\nlabel = \"bbslem:singstable\"\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-bbs-s6-stable (ready): that g₀ on M* is a smooth Lorentzian metric, and its ruling. No question to the author, and not OQ-175\"\nnotes = \"First sentence, for every cone angle, in the smooth structure of DEC-345 (GX.SingularDomination.isStablyCausalFor_iff_reg, 2026-12-24): g₀ is stably causal on M if and only if it is on M*, g₀ being given on M* by its causal vectors; that these are the causal vectors of a smooth Lorentzian metric on M*, the metric of AdS₃ in the charts, is left, and then the printed stable causality of M* is this one (isSingStablyCausal_iff_metric). With the exponent of l.2299 the « if » would fail for a cone angle > 2π (GX.SingularDomination.largeAngle_instance and, for M*, isStablyCausalFor_iff; finding in the row bbsrem:stablecausal). Second sentence: proved for any cone angle (GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn_iff_reg). Earlier Lean, which does not serve the row: GX.Dominates, GX.IsStablyCausal, GX.IsStablyCausalIn, on causal relations (DEC-259 (c), DEC-270). Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT); bbsthm:stabletime was cited ([BEE96]); since 2026-12-24 it is proved, for smooth metrics (DEC-342); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); what is missing is the singular-spacetime vocabulary of L3b. T-bbs-s6-stablecausal (atlas-team, 2026-11-29): the « only if » half (l.2430–2431), stable causality restricts to every open W, relationally (IsStablyCausal.restrict) and in the class form (IsStablyCausalIn.restrict, restrict_of_compat); the « if » half and the « Therefore » are T-bbs-s6-stable; partial. Curated 2026-12-04 (atlas-team, thirteenth BBS plan): T-bbs-s6-stablecausal (6143c3a6), DEC-259 (c), DEC-270, DEC-272 (a): the « only if » half (l.2430–2431), relationally and in the class reading. Partial: the « if » half remains. T-bbs-s6-time-across-lines (2026-12-24): the second sentence, « smooth » off the lines (GX.TimeAcrossLines.exists_smoothTimeFunctionFor_iff_reg): for a particle structure at κ = −1, any cone angle, M Hausdorff and second countable, M has a time function that is C^∞ off the lines, with dT(v) > 0 for v ≠ 0 future causal, if and only if M*, with its own structure and causal curves, has a time function. No stable causality and no cited theorem. A time function is continuous and strictly increasing along every causal curve of record. T-bbs-s6-time-smooth-lines (2026-12-24, GX/Lorentz/TimeSmoothLines.lean): the second sentence with « smooth » on the whole of M, the lines included (exists_isSmoothTimeFunctionOn_iff_reg): T is C^∞ on M for the structure GX.ParticleAtlas.smoothStructure, dT ≠ 0 at every point, dT(v) > 0 for v ≠ 0 future causal at the regular points, and near each point of a line T is a C^∞ function of the static time alone, with positive derivative. The structure is a choice: the printed coordinates centred at all the points of a line are not a differentiable atlas for a cone angle < 2π (finding on l.2312–2313 in the row bbscor:splitting).\"\npaper_findings = [\"Imprecision, l.2375–2376 (by hand, not in Lean): « maps T : M → ℝ which are strictly increasing along any future oriented causal curve » does not say « continuous », and without it the second sentence of the lemma and Theorem thm.stabletime are false. Take (−dt² + dx² + dy²)/y², y > 0, t of period 4, less {t = 0, x ≤ 1} and {t = 2, x ≥ −1}: an AdS spacetime without singular line, so M* = M. It is strongly causal, so the volume of the past increases strictly along the causal curves; it has no continuous time function, since (t, x) = (1, −ε) is before (3, −ε), and (3, ε) before (1, ε), for every small ε > 0: it would be constant on the null segment from (1, 0) to (3/2, −1/2). « Continuous » is the usual convention.\"]\nextra_lean_files = [\"GX/Lorentz/SingularDomination.lean\", \"GX/BBS/StableClass.lean\", \"GX/Lorentz/TimeAcrossLines.lean\", \"GX/Lorentz/TimeSmoothLines.lean\"]\ndecls = [\"GX.SingularDomination.isStablyCausalFor_iff_reg\", \"GX.SingularDomination.isSingStablyCausal_iff_metric\", \"GX.SingularDomination.largeAngle_instance\", \"GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn_iff_reg\", \"GX.TimeSmoothLines.IsSmoothTimeFunctionOn\", \"GX.TimeSmoothLines.IsTimeAt\", \"GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn\", \"GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn_instance\", \"GX.TimeAcrossLines.exists_smoothTimeFunctionFor_iff_reg\", \"GX.TimeAcrossLines.timeFunction_tfae\", \"GX.TimeAcrossLines.IsTimeFunctionFor\", \"GX.TimeAcrossLines.IsSmoothTimeFunctionFor\", \"GX.TimeAcrossLines.exists_smoothTimeFunctionFor_instance\", \"GX.Dominates.restrict\", \"GX.IsChronological.restrict\", \"GX.IsStablyCausal.restrict\", \"GX.rel_sub_restrict\", \"GX.StableClass.restrict\", \"GX.StableClass.restrict_compat\", \"GX.IsStablyCausalIn.restrict_of_compat\", \"GX.IsStablyCausalIn.restrict\", \"GX.isTimeFunction_restrict\", \"GX.isStablyCausalIn_lightlikeLine_restrict\"]",
+    "new": "[[row]]\nlabel = \"bbslem:singstable\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-346, for every cone angle. M is a Hausdorff, second countable singular AdS manifold with massive particles only, with the C^∞ structure of DEC-345; g₀ on the regular part M* is the C^∞ Lorentzian metric which is that of AdS₃ in the charts. (1) g₀ is stably causal on M, the lines included, if and only if this metric is stably causal on M*. (2) (M, g₀) has a time function that is C^∞ on M, the lines included, if and only if (M*, g₀) has a continuous time function. (GX/Lorentz/RegularMetric.lean, bbslem_singstable_ofRecord.) « Stably causal » is the printed notion, on tangent vectors: for M* that of bbsdef:lorentzian_metric_stably_causal, with metrics and closed curves of M* only; for M its extension to the singular g₀, as in the row bbsrem:stablecausal. The time functions of M* increase strictly along the causal curves of M* alone; for the curves of the metric (DEC-340 (b)) they are the same functions. (1) holds for every exponent > 1 of ζ at the cone angles of M (bbslem_singstable). « Therefore »: the two sentences are proved; the second follows from the first by the remark bbsrem:stablecausal for M and the theorem bbsthm:stabletime for M*, both certified. The printed proof is not certified, see the findings: here both sides of (1) are proved equivalent to the existence of a time function on M. Proved besides: the metric on M* is the only one with these values in the charts (eq_adsMetric); its causal vectors are those of the singular g₀ (isCausal_iff_isCausalVec); the causal relations and curves of record of M* are those of the metric (isCausalityOf, isCausalCurveOver_iff). Instances: ℝ × (hyperbolic cone of angle θ) without one point of its particle, not globally hyperbolic, for every θ > 0, where all four sides are true; the quadric AdS₃, without line, where the metric is not stably causal. History (superseded by the lines above): until 2026-12-24 the row was partial; the « only if » half of the first sentence was proved on causal relations (DEC-259 (c), DEC-270; GX/BBS/StableClass.lean), then the second sentence (GX/Lorentz/TimeAcrossLines.lean, GX/Lorentz/TimeSmoothLines.lean), then the first with g₀ given on M* by its causal vectors (isStablyCausalFor_iff_reg). Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; layer L3b; wave W3.\"\npaper_findings = [\"Imprecision, l.2375–2376 (by hand, not in Lean): « maps T : M → ℝ which are strictly increasing along any future oriented causal curve » does not say « continuous », and without it the second sentence of the lemma and Theorem thm.stabletime are false. Take (−dt² + dx² + dy²)/y², y > 0, t of period 4, less {t = 0, x ≤ 1} and {t = 2, x ≥ −1}: an AdS spacetime without singular line, so M* = M. It is strongly causal, so the volume of the past increases strictly along the causal curves; it has no continuous time function, since (t, x) = (1, −ε) is before (3, −ε), and (3, ε) before (1, ε), for every small ε > 0: it would be constant on the null segment from (1, 0) to (3/2, −1/2). « Continuous » is the usual convention.\", \"Remark on the proof, l.2436–2438 (the pointwise fact compiled, the rest by hand; the lemma does not depend on it): « by reducing the tubular neighborhood U and modyfing g″ therein, one can assume that g′ dominates g″ on U » cannot be done for every g′. Take the local model of l.2305, 0 < m < 1, and g′ = −4dt² + (1−m)²|dζ|²/|ζ|^{2m} on M*: it is smooth, dominates g₀, and is chronological since dt ≠ 0 on its time-like vectors. Its cones |dζ| ≤ 2|ζ|^m dt/(1−m) close at the line. A smooth g″ on U with g₀ ≺ g″ has ∂_t time-like at the line, so for some δ > 0 the vectors ∂_t + δ∂_x are time-like for g″ at all the points near it, and they are space-like for g′ close to the line. So g₁ ≺ g′ (l.2442) cannot be had near the lines, and the perturbation of l.2442–2443 has no argument there. The lemma is true (bbslem_singstable_ofRecord), by another way: a time function of (M*, g₀) gives one of M that is C^∞ across the lines, S, and then q − dS², q a small positive definite form, dominates g₀ and is chronological.\", \"Detail, l.2442: « g₁ ≺ g′ on M* » does not hold where a = 0, since there g₁ = g′ and the light-like vectors of g′ are not time-like for it; that the cones of g₁ are in those of g′, enough for the argument, is meant.\"]\nextra_lean_files = [\"GX/Lorentz/RegularMetric.lean\", \"GX/Lorentz/SingularDomination.lean\", \"GX/Lorentz/ExponentAtlas.lean\", \"GX/Lorentz/TimeSmoothLines.lean\", \"GX/Lorentz/TimeAcrossLines.lean\", \"GX/Lorentz/MetricTimeSmooth.lean\"]\ndecls = [\"GX.RegularMetric.bbslem_singstable_ofRecord\", \"GX.RegularMetric.bbslem_singstable\", \"GX.RegularMetric.restrictedMetric\", \"GX.RegularMetric.regMetric\", \"GX.RegularMetric.regMetric_val\", \"GX.RegularMetric.isCausal_iff_isCausalVec\", \"GX.RegularMetric.adsMetric\", \"GX.RegularMetric.adsMetric_val\", \"GX.RegularMetric.eq_adsMetric\", \"GX.RegularMetric.adsMetric_indep\", \"GX.RegularMetric.IsAdsSmooth\", \"GX.RegularMetric.isAdsSmooth_smoothStructureB\", \"GX.RegularMetric.regMetric_isStablyCausal_iff\", \"GX.RegularMetric.isCausalityOf\", \"GX.RegularMetric.isCausalCurveOver_iff\", \"GX.RegularMetric.isTimeFunctionFor_iff\", \"GX.RegularMetric.exists_isFutureField\", \"GX.RegularMetric.bbslem_singstable_instance\", \"GX.RegularMetric.regMetric_instance\", \"GX.RegularMetric.adsQuadric_isStablyCausal_false\", \"GX.RegularMetric.printed_exponent_instance\", \"GX.SingularDomination.IsStablyCausalFor\", \"GX.SingularDomination.isStablyCausalFor_iff\", \"GX.SingularDomination.isStablyCausalFor_iff_reg\", \"GX.TimeSmoothLines.exists_isSmoothTimeFunctionOn_iff_reg\", \"GX.TimeAcrossLines.timeFunction_tfae\", \"GX.TimeAcrossLines.IsTimeFunctionFor\", \"GX.MetricDomination.LorentzMetric.IsStablyCausal\", \"GX.MetricDomination.LorentzMetric.bbsthm_stabletime\", \"GX.ExponentAtlas.ofRecord\", \"GX.ExponentAtlas.smoothStructureB\", \"GX.ExponentAtlas.isDegenerate_ofRecord\"]"
+   },
+   "pairs": [
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "also on tangent vectors; bbslem:singstable is open.",
+     "new": "also on tangent vectors; bbslem:singstable uses both, this one on M*, the extension on M (DEC-346)."
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "with the same chronological g′; bbslem:singstable is open.",
+     "new": "with the same chronological g′; bbslem:singstable compares the two, this one on M*, the extension on M (DEC-346)."
+    }
+   ]
+  },
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.SingularDomination\n",
+    "new": "import GX.Lorentz.SingularDomination\nimport GX.Lorentz.RegularMetric\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "« Therefore » are not here (`isStablyCausalFor_iff_reg` there, for `g₀` as a cone field); not marked.",
+    "new": "« Therefore » are not here; not marked here, but, on tangent vectors, in `GX/Lorentz/RegularMetric.lean` (DEC-346)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "singular lines, the partition of unity, the push-off) (T-bbs-s6-stable). Its",
+    "new": "singular lines, the partition of unity, the push-off); the lemma is proved another way in `GX/Lorentz/RegularMetric.lean`. Its"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "`bbslem:singstable` and `bbsrem:stablecausal` are not here (`GX/Lorentz/SingularDomination.lean`).",
+    "new": "`bbslem:singstable` and `bbsrem:stablecausal` are not here: `GX.RegularMetric`, `GX.SingularDomination`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/TimeAcrossLines.lean",
+    "old": "causality, is another target (`T-bbs-s6-stable`); the smoothness",
+    "new": "causality, and the mark are in `GX.RegularMetric`; the smoothness"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/TimeAcrossLines.lean",
+    "old": "  (`GX/Lorentz/MetricTimeSmooth.lean`, `GX/Lorentz/SingularDomination.lean`).",
+    "new": "  (`GX/Lorentz/RegularMetric.lean`, `GX/Lorentz/MetricTimeSmooth.lean`, `GX/Lorentz/SingularDomination.lean`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/TimeSmoothLines.lean",
+    "old": "No label is marked: the first sentence, on stable causality, is another target\n(`T-bbs-s6-stable`).",
+    "new": "No label is marked: the first sentence, on stable causality, and the mark are in\n`GX.RegularMetric`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/TimeSmoothLines.lean",
+    "old": "stable causality (`GX/Lorentz/SingularDomination.lean`).",
+    "new": "stable causality (`GX/Lorentz/RegularMetric.lean`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "are in `GX/Lorentz/SingularDomination.lean` (DEC-345).",
+    "new": "are in `GX/Lorentz/SingularDomination.lean` (DEC-345).\n  On the regular part it is one: `GX.RegularMetric.restrictedMetric` (`GX/Lorentz/RegularMetric.lean`, DEC-346)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricTimeSmooth.lean",
+    "old": "`bbslem:singstable`: `GX/Lorentz/SingularDomination.lean`.",
+    "new": "`bbslem:singstable`: `GX/Lorentz/SingularDomination.lean`, `GX/Lorentz/RegularMetric.lean`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/SingularDomination.lean",
+    "old": "* **(c) Not proved**: that `g₀` on `M*` is a `LorentzMetric`; it is not constructed.",
+    "new": "* **(c) Not here**: that `g₀` on `M*` is a `LorentzMetric`, and `bbslem:singstable`: `GX/Lorentz/RegularMetric.lean`."
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "The metric g₀ of a spacetime without line, and on M*, as a LorentzMetric: RegularMetric",
+    "body": "GX.RegularMetric.adsMetric A hs h0 (A.sing = ∅) and regMetric A hs (on A.regOpens); hs : IsAdsSmooth A holds for every smooth structure whose maximal atlas contains the charts to ũAdS₃ (isAdsSmooth_of_atlas; smoothStructureB β for every β) and restricts to open sets. Compute with adsMetric_val, regMetric_val, future_iff. isCausalityOf: its Causality is that of record; isCausalCurveOver_iff, isTimeFunctionFor_iff: the same causal curves and time functions, so GX.MetricDomination.LorentzMetric.bbsthm_stabletime applies to a structure without line (isStablyCausal_iff). exists_isFutureField gives the C^∞ time orientation."
+   },
+   {
+    "title": "To compare causal curves of record with C¹ arcs of a metric, work with adsSphDist in a small box",
+    "body": "In a box a ≤ b iff adsSphDist a b ≤ difference of the angles (GX.RegularMetric.exists_box). adsSphDist_le_of_velocity goes from future causal velocities to this inequality (image_le_of_liminf_slope_right_le_deriv_boundary); exists_velocity goes back, with adsFutCurve. For a curve that is only locally chronological for every wider metric, use g₀ − k g₀(V, ·)², whose cones have slope λ → 1 (cone_estimate), and let λ → 1."
+   },
+   {
+    "title": "To pull back a metric by charts whose changes are linear in an ambient space, define the form in the ambient space",
+    "body": "Compose the chart with the map to the ambient space and pull the ambient bilinear form back (GX.RegularMetric.amb, exists_amb_eq, pullback_amb_eq): independence of the chart is then the invariance of one form under the structure group, and smoothness is contMDiffAt_pullback. A statement that compares two ChartedSpace instances on one type does not elaborate, TangentSpace taking the last instance: state it for a homeomorphism to a second type (adsMetric_indep)."
+   },
+   {
+    "title": "A metric g′ that dominates the singular g₀ on M* need not dominate any smooth metric across the lines",
+    "body": "Its cones may close at a line as those of g₀ do, |dζ| ≤ C|ζ|^m dt, and a smooth metric with g₀ ≺ g″ has open cones there. So metrics cannot be glued across a line below a given g′. Go through a time function: GX.TimeAcrossLines.timeFunction_tfae, then q − dS² (GX.SingularDomination.isStablyCausalFor_of_isSmoothTimeFunctionOn)."
+   }
+  ],
+  "6_roadmap": {
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Rewritten 2026-12-24 (audit of T-bbs-s6-stablecausal-full) [r]. A closer is at work: ",
+     "new": "RESULT (audits, 2026-12-24): all of the title, GX/Lorentz/RegularMetric.lean, GX.RegularMetric.bbslem_singstable_ofRecord; row marked under DEC-346. (0) restrictedMetric, eq_adsMetric, isCausal_iff_isCausalVec; (1), (2) bbslem_singstable, for every exponent > 1 at the cone angles. The time functions of M* for the curves of record are those of the metric (clause (3)). The printed proof is not followed: its step « g′ dominates g″ on U » cannot be had for every g′ (finding of the row). With this row the five rows of § 6.3 (sub.singtime) are closed, and the routes to them, N68 § 6 and N71 § 2 of papers/bbs/NOTES-3+1.md, need no further target. Below, the text of before the result. Rewritten 2026-12-24 (audit of T-bbs-s6-stablecausal-full) [r]. A closer is at work: "
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "The umbrella keeps the 25 labels, as T-bbs-layer-home does.\"\nadded = \"2026-11-29\"",
+     "new": "The umbrella keeps the 25 labels, as T-bbs-layer-home does. 2026-12-24 (audit of T-bbs-s6-stable) [r]: the five rows of § 6.3 are closed (DEC-336, DEC-342, DEC-345, DEC-346), T-bbs-s6-stable and T-bbs-s6-cauchy are done; of the parts, T-bbs-s6-extension is left.\"\nadded = \"2026-11-29\""
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Row bbslem:singstable partial: its first sentence is T-bbs-s6-stable.",
+     "new": "Row bbslem:singstable partial: its first sentence is T-bbs-s6-stable (done 2026-12-24, row marked, DEC-346)."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "The row stays partial: its first sentence is T-bbs-s6-stable.",
+     "new": "The row stays partial: its first sentence is T-bbs-s6-stable (done 2026-12-24, row marked, DEC-346)."
+    }
+   ],
+   "status": "T-bbs-s6-stable: done (roadmap.py set, without --evidence). The title is true as it stands. T-bbs-s6-causal stays planned: T-bbs-s6-extension is left.",
+   "obsolete": "The second route of the block (exists_isAdsMetric, singstable_source), N68 § 6 and N71 § 2 as routes to § 6.3; GX.StableClass and the relational stable causality (DEC-259 (c), DEC-270) serve no row. No other target waits on T-bbs-s6-stable."
+  },
+  "checked": "every pair applied to copies of the hub files, each old string once; the two TOML files parse"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The lean_edits change docstrings only; the edited file was compiled. The parallel audit is the second reader."
+}
