@@ -2022,3 +2022,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (22109), lean-lorentz ✓ (11959), ladder ✓ (31 implications, 91 counterexamples, 170 consequences), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-202, 198, 209, 210 (the three Geroch theorems); 199, 208; 188 and 186, 114, 194; 204; 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
 - next: T-loc-branched-open, T-lad-cauchy-causal; little is left that needs no ruling
+
+## 2026-12-24 · wave of 3 · T-loc-branched-open, T-lad-cauchy-causal, T-lor-hyp-direction-merge
+- T-loc-branched-open (layer 3), strict audit: every branched (G,X)-morphism (DEC-25) between E≥0-manifolds is open, hence a strong morphism of topological spacetimes: ETT.tex:635-637 is true as printed on the paper's spacetimes. OQ-208 now asks for its scope only.
+- T-lad-cauchy-causal (ladder): four consequences on open sets; « no null cut » is to be a node of the causality sort, once lean-causal defines it (T-abs-no-null-cut, T-lad-no-null-cut-node).
+- T-lor-hyp-direction-merge: one definition of the direction in hyperbolic space.
+- closed statements: ett 96 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓, lean-lorentz ✓, ladder ✓ (174 consequences), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: unchanged; OQ-202, 210, 198, 209 for the three Geroch theorems, OQ-199, 208, 188; OQ-192 first
+- next: T-abs-no-null-cut
