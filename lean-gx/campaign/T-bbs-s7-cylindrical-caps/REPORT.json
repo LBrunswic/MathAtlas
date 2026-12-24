@@ -1,0 +1,78 @@
+{
+  "target": "T-bbs-s7-cylindrical-caps",
+  "package": "T-bbs-s7-cylindrical-caps",
+  "files": ["scaffold/GXScaffold/Lorentz/CylindricalCaps.lean"],
+  "sha256": {"lean-gx/scaffold/GXScaffold/Lorentz/CylindricalCaps.lean": "0ffafa96ecc740e2249a91eecbd59bb394b650149f20f9d7ceb1be98d8904d2c"},
+  "builds": true,
+  "build_note": "lake env lean -DwarningAsError=true: no message, on the file and on a copy renamed by the graduation rules. lake build GXScaffold.Lorentz.CylindricalCaps: completed, only this module built.",
+  "sorry_count": 0,
+  "axioms": "propext, Classical.choice, Quot.sound (checked on the seven main theorems of the renamed copy)",
+  "verdict": "The title is proved as stated, for p regular and for p on a particle, with no added hypothesis. No clause of it is false.",
+  "labels": [
+    {
+      "label": "bbsrem:itemize_spacelike_slice_through",
+      "tex_lines": [3031, 3040],
+      "status": "partial",
+      "marked": false,
+      "decls": [
+        "GX.CylindricalCaps.nhds_hasBasis_isCylindrical",
+        "GX.CylindricalCaps.exists_isCylindrical_pushOff",
+        "GX.CylindricalCaps.isCylindrical_chartTube",
+        "GX.CylindricalCaps.nhds_hasBasis_isCylindrical_of_slicePairs",
+        "GX.CylindricalCaps.nhds_hasBasis_isCylindrical_of_pushOffs"
+      ],
+      "hypotheses": [
+        {"paper": "A a Hausdorff particle structure at kappa = -1", "here": "carried", "note": "for given surfaces: any SingularKStructure kappa M"},
+        {"paper": "C its Causality of record", "here": "carried", "note": "a clause of IsCauchySurfaceFor; for given surfaces: C causally arc-connected and static in the chart (ChartIso)"},
+        {"paper": "S0 a compact Cauchy surface of record, homeomorphic to T", "here": "carried", "note": "for given surfaces: a set S containing p with two sides (IsSided), a strict graph near p; S-, S+ homeomorphic to T"},
+        {"paper": "p in S0, regular or on a particle", "here": "carried", "note": "one statement for both"},
+        {"paper": "given surfaces S-, S+: sides, graphs near p", "here": "carried", "note": "structure IsSlicePair: space-like of record, homeomorphic to T, disjoint, S- in I^-(S+), each with a past and a future side, graphs of f - eps and f + eps in one chart on one ball; asked for arbitrarily small eps only"},
+        {"paper": "given surfaces: their slab", "here": "weakened", "note": "not used, so not a hypothesis"},
+        {"paper": "strong causality", "here": "weakened", "note": "not used"},
+        {"paper": "(given surfaces) polar coordinates of the base of the chart about (e p).2", "here": "strengthened", "note": "IsPolarAt, a hypothesis of the theorems for given surfaces only; proved for the two charts of a particle structure, so absent from nhds_hasBasis_isCylindrical and nhds_hasBasis_isCylindrical_of_pushOffs"}
+      ],
+      "sorries": [],
+      "findings": [],
+      "questions": []
+    }
+  ],
+  "instance": {
+    "compact": "GX.CylindricalCaps.nhds_hasBasis_isCylindrical_instance: R x S, S the hyperbolic cone sphere with three cone points of angle pi/2, S0 = {0} x S, T = S, a point on a particle and a regular point: all the hypotheses at once, and the conclusion at both",
+    "not compact": "GX.CylindricalCaps.nhds_hasBasis_isCylindrical_of_slicePairs_instance: R x HypPlaneCone theta, S0 = {t = 0} (proved not compact), S+- = {t = +-eps}, p = (0, apex) on the particle: all the hypotheses of the theorem for given surfaces, and its conclusion"
+  },
+  "proved": [
+    "For S0 compact: the fundamental family; with its data, the tube U = {d(y,a) < r, |t - f(y)| < eps} in the static chart, S+- in any given open O containing S0, and I^+-(p) cap S+- = dU cap I^+-(p) equal to the caps of the chart, the futures being those of the whole of M.",
+    "For given surfaces: the same without compactness, for any kappa.",
+    "The star-shaped cap is a disc (nonempty_baseCap_homeomorph), the step announced as the riskiest: y -> phi(y) H(y)/|H(y)| with phi(y) = d(a,y) - (f(y) - f(a)); no bound L < 1 on the slope."
+  ],
+  "not_proved": [
+    "S0 not compact: the push-offs are T-bbs-s7-slice-pushoff-noncompact.",
+    "The second bullet of the remark (l.3037-3038).",
+    "That S- and S+ are Cauchy surfaces; IsCylindrical does not ask it."
+  ],
+  "what_the_consumers_need": {
+    "T-bbs-s7-slice-pushoff-noncompact": "To conclude with nhds_hasBasis_isCylindrical_of_pushOffs the push-offs must start from a GIVEN push box b0 at p, as exists_isPushOff does, with f and rho fixed before eps, and give the fields of IsSlicePair for arbitrarily small eps. A theorem that chooses the chart itself, like exists_slicePushOff, is not enough: its base has no polar coordinates.",
+    "T-bbs-s7-cylindrical-general": "First bullet: the line above, then nhds_hasBasis_isCylindrical_of_pushOffs. Second bullet: the slab for the same S+-, which the push-offs give (IsPushOff.slab) but IsSlicePair and exists_isCylindrical_pushOff do not keep, so use exists_isCylindrical_slab of CylindricalBasis.lean, written after this file; and the retraction, which is in neither.",
+    "mark of bbsrem:itemize_spacelike_slice_through": "Both bullets for every Cauchy surface of record S0 with countably many components, compact or not, with one pair S+- for the two bullets, and the ruling on the class (N68 section 7 (c))."
+  },
+  "findings": [
+    "Paper: none new. The printed remark (l.3035-3036) has no compactness; this file proves it for a compact slice only.",
+    "Roadmap title: « the slab » is not needed for the caps; the sides of S0, S- and S+ are."
+  ],
+  "questions": [
+    "N68 section 7 (c), still open: is « singular spacetime » of l.3020, in this remark, a Hausdorff particle structure at kappa = -1? Reading taken here: yes, as the title says.",
+    "The slices S-, S+ of l.3024 are read as space-like surfaces of record, not Cauchy surfaces: the reading already in the definition of record IsCylindrical."
+  ],
+  "extra_decls": [
+    "GX.CylindricalCaps.IsPolarAt", "GX.CylindricalCaps.isPolarAt_apex", "GX.CylindricalCaps.isPolarAt_adsHemi", "GX.CylindricalCaps.isPolarAt_hypApex",
+    "GX.CylindricalCaps.nonempty_baseCap_homeomorph", "GX.CylindricalCaps.nonempty_ball_homeomorph_of_polar",
+    "GX.CylindricalCaps.exists_pushBox_isPolarAt", "GX.CylindricalCaps.mem_chart_of_le", "GX.CylindricalCaps.future_cap",
+    "GX.CylindricalCaps.flipChart", "GX.CylindricalCaps.chartIso_flipChart", "GX.CylindricalCaps.isSlicePair_of_isPushOff"
+  ],
+  "kb_proposals": [
+    "To prove a past statement from a future one in a static chart, use CylindricalCaps.flipChart: the chart with its time reversed is static for C.dual (chartIso_flipChart), a graph f becomes -f (isGraphAt_flip), and IsSided.dual exchanges the sides. GX/Lorentz/CylindricalCaps.lean.",
+    "For a push box at p whose chart has polar coordinates use CylindricalCaps.exists_pushBox_isPolarAt, not SlicePush.exists_isPushBox, which hides the base. IsPolarAt a is a homeomorphism with C sending a to 0 and the distance additive along the rays; it holds at the apex of SphHemiCone and of HypPlaneCone and at every point of AdSHemi 2.",
+    "A causal curve from p that stays between a slice and its push-off by eps does not leave the chart: CylindricalCaps.mem_chart_of_le. It needs the sides of the two surfaces and eps less than d(a,y) - |f y - f a| on the wall, not strong causality."
+  ],
+  "notes": "Independent of SlicePushOffNoncompact.lean, not imported. Imports GX.Lorentz.SlicePushOff and GX.Lorentz.LocalCylinder only. Header ends before character 4600; no line « open GX »."
+}

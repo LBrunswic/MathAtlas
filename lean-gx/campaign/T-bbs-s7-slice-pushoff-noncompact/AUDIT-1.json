@@ -1,0 +1,184 @@
+{
+ "target": "T-bbs-s7-slice-pushoff-noncompact",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The title is proved in full, with the hypotheses of the title and no other; 0 sorry, standard axioms. No statement, definition or proof is to change. The only findings are one incomplete sentence, in a docstring and in the REPORT.",
+ "further_round_needed": false,
+ "further_round_reason": "For the target: the one lean_edit is in the header docstring, and I compiled the file with it, before and after renaming. The new file CylindricalBasis.lean is my own text: it needs an audit by another auditor before it graduates. It does not hold back this target.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOffNoncompact.lean": {
+   "before": "76e5bb0378d66379e2474430855bd48f75e74ed96b06f31021d22cb44019689b",
+   "after_lean_edits": "73457380bfe35288bc4627bb9a49f70661c40f2722f3d363fa900ceb304dabe4"
+  },
+  "lean-gx/campaign/T-bbs-s7-slice-pushoff-noncompact/REPORT.json": {
+   "before": "fb0defceb310c78347712a181c4f4d2891379109d4aa9900e840f450af5d910e",
+   "after_report_edits": "6097b96109553af376a6d526f948abc7449ffac307bacd77ee76083e02b20304"
+  }
+ },
+ "labels": [],
+ "labels_note": "No label is dispatched, certified or marked; the docstring carries no mark.",
+ "checks": {
+  "1_main_theorem": "exists_slicePushOff_of_countable_components against exists_slicePushOff, clause by clause: the same statement, with IsCompact S₀ replaced by Countable (ConnectedComponents S₀) and the clause that the closure of the slab is compact left out. Hypotheses: T2Space M, A.IsParticleStructure at κ = −1, A.IsCauchySurfaceFor C S₀ (which contains C.toPrecausality = A.precausality), O open, S₀ ⊆ O, p ∈ S₀. Second countability and local compactness of M are proved inside. Conclusions: S± space-like surfaces of record in O, homeomorphic to S₀, pairwise disjoint, S₋ ⊆ I⁻(S₀), S₀ ⊆ I⁻(S₊); graphs of f ± ε on one ball about e p, in a static chart with p in its source, p allowed on a particle; the three surfaces sided by I^±; M′ = I⁺(S₋) ∩ I⁻(S₊) open, contains S₀, closure in O, frontier exactly S₋ ∪ S₊, ≃ₜ S₀ × ℝ with S₀ at level 0; every causal curve of record on [0, 1] from S₀ to S₊ in the closed region and in the closure of M′. That the closure is not compact (title) is not stated in the file; it follows at once, S₀ being closed in it (compiled).",
+  "2_infinite_composition": "Read in full. Order of the data in exists_isPushOffSeq: b₀ given; then b, φ, f, ρ, ε₀; then ε; then δ; then the amplitudes and H, H′. Local finiteness: the boxes chosen over the shell m avoid E(m − 1), and only finitely many are chosen for each m; the unused indices have empty support. φ ≥ k on K_k, and push k changes φ by at most 2^(−k−1), for every time u in [0, r k] and every point. So the first n pushes change φ by less than 1, and a point z is off all the supports K_n, n ≥ φ z + 1. H and its inverse are both the finite composition on {φ + 1 ≤ n}, whose interiors cover M: H is a homeomorphism of M, so it is one of S onto H(S). No separate argument on the image is needed. The inverse is treated without the claim that it moves points little: z is off K_n for n ≥ φ z + 1 directly. The first push has ε, not a small δ: its bound 1/2 is put into ε₀. Correct.",
+  "2_sides": "The relation between two points is read in one finite chain, right at both; nothing is glued again. The equality of the sides with I^±(H(S)) uses crossing for the future and push-up for the past, both available for a particle structure. The union P ∪ S ∪ F is the same set for all the surfaces.",
+  "2_slab": "The tracks have explicit formulas, constant in n once n ≥ φ z + 1 at a point of S (the speed is then 0 by achronality of the stage). The slab map Θ on S × [−1, 1] is continuous and injective, and |φ(Θ(z, s)) − φ(z)| ≤ 1, so the preimage of a compact set is closed in {φ ≤ c + 1} × [−1, 1], S being closed: Θ is proper, hence a closed embedding. That gives the continuity of the inverse, the closure and the frontier. The future and past sides use the same boxes and the same φ.",
+  "2_record_near_each_point": "isSpacelikeSurface_of_local: the clauses of record are local and near each point H(S) is the image by a finite chain; closedness is that of H(S). Correct, at singular points too.",
+  "3_second_countable": "True, and the proof is right. A component of S₀ is connected, so it is in one component of M, whose regular part is second countable by the strict library; countably many of these cover the regular part of S₀. The punctures are closed in S₀ and have small neighbourhoods V with V ∖ {p} connected, from the graph in a static chart whose small balls are discs. countable_of_punctures: the compact boundary of a neighbourhood of p is in some E m; a second puncture p′ with the same m and the same dense point d would have V′ ∖ {p′} in the interior of Q, hence p′ ∈ Q and p′ = p. Then S₀ is second countable, and M by secondCountableTopology_of_isCauchySurface_of_t2Space. Being a Cauchy surface is not used for S₀ itself, as the docstring says.",
+  "4_instance": "ℝ × HypPlaneCone θ, every θ > 0, S₀ = {t = 0}, p = (0, apex) ∈ sing. One statement has T2Space, IsParticleStructure, IsCauchySurfaceFor for the static Causality, ConnectedSpace, Countable, not compact, p ∈ S₀. S₀ ≃ₜ ℂ is constructed, so « not compact » is a proof. I applied the main theorem to it for an arbitrary open O ⊇ S₀ (compiled).",
+  "5_build": "lean -DwarningAsError=true on the scaffold file: no message. Copy renamed by the graduation rules, compiled the same way against a link copy of the strict oleans; the header ends at character 5242, edit included. A file that imports GX with the three modules, all the namespaces open: no clash. #print axioms on the 32 declarations named in the REPORT: propext, Classical.choice, Quot.sound at most. The word sorry occurs once in the file, in « 0 sorry ».",
+  "6_prose": "True, but for the finding. The quotation of N68 § 4 is exact; it stops before the end of its sentence. The finding of the REPORT on the planned route is right: the theorem cited in the evidence asks for a second countable S₀. No finding concerns the paper.",
+  "7_optional_source": "Recompiled against renamed copies of both files (CylindricalCaps.lean at the sha256 below): 0 sorry, standard axioms. It is a complete proof of the first bullet for every Cauchy surface of record S₀ with countably many components, homeomorphic to T, of a Hausdorff particle structure at κ = −1, at every p ∈ S₀, regular or on a particle: a basis of neighbourhoods for the definition of record IsCylindrical. The steps I read in CylindricalCaps.lean, isCylindrical_chartTube and what it uses, use no compactness. It is not yet the whole of DEC-292's sentence: see 7_what_is_missing.",
+  "7_what_is_missing": [
+   "The class: « singular spacetime » read as a Hausdorff particle structure at κ = −1. This is N68 § 7 (c), proposed and not ruled.",
+   "« Slices homeomorphic to S » (l.3024) with M homeomorphic to S × ℝ (l.3020). The theorem has S₀ ≃ₜ T as a hypothesis. It does not follow from M ≃ₜ T × ℝ: a pair of pants times ℝ and a once-punctured torus times ℝ are both the interior of a handlebody of genus 2 (by hand). So S has to be read as the topological type of the slice through p, as the title of T-bbs-s7-cylindrical-general does without saying it. To be ruled with the class, before the mark.",
+   "Countably many components: no loss if S is second countable, as surfaces usually are. To be said in the same ruling.",
+   "The second bullet (l.3037–3038) is not touched: the slab is here, the retraction of M is not."
+  ]
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "scope": {
+  "ok": true,
+  "note": "git status: the dispatched file and its campaign directory. The other untracked paths belong to T-bbs-s7-cylindrical-caps (same scaffold directory) and to the ETT loop (lean-lorentz, lean-causal)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOffNoncompact.lean:51",
+   "what": "The row lists O ⊆ I⁻(S) ∪ S ∪ I⁺(S) and M σ-compact under « weakened ». They are two conditions that exists_isPushOffSeq asks for in addition. Both always hold in the case of the title, and the row does not say why.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-slice-pushoff-noncompact/REPORT.json: target_status.hypotheses",
+   "what": "The same.",
+   "fix": "report_edits 2"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOffNoncompact.lean",
+   "old": "space-like of record, acausal and achronal for `C`, `O ⊆ I⁻(S) ∪ S ∪ I⁺(S)`, `M` σ-compact |",
+   "new": "space-like of record, acausal and achronal for `C`; there `O ⊆ I⁻(S) ∪ S ∪ I⁺(S)`, which a smaller `O` always satisfies (`IsSided.isOpen_union`), and `M` σ-compact, which is a theorem for `S₀` (`secondCountableTopology_of_isCauchySurfaceFor`) |"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-pushoff-noncompact/REPORT.json",
+   "old": "76e5bb0378d66379e2474430855bd48f75e74ed96b06f31021d22cb44019689b",
+   "new": "73457380bfe35288bc4627bb9a49f70661c40f2722f3d363fa900ceb304dabe4"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-pushoff-noncompact/REPORT.json",
+   "old": "O open with S in O and O in I-(S) cup S cup I+(S), M sigma-compact\"",
+   "new": "O open with S in O. It asks besides that O be in I-(S) cup S cup I+(S), which an open neighbourhood of S can always be cut down to, and that M be sigma-compact, which secondCountableTopology_of_isCauchySurfaceFor gives for S0\""
+  }
+ ],
+ "new_file": {
+  "path": "lean-gx/scaffold/GXScaffold/Lorentz/CylindricalBasis.lean",
+  "sha256": "b4e733c546a68c1aaa797cefd53b71dcf5a7fad601d3bde7415f549a2f8c7493",
+  "status": "0 sorry, standard axioms, no message with -DwarningAsError=true, in the text below and in a copy renamed by the graduation rules. Header ends at character 2859 of the renamed copy.",
+  "compiled_against": {
+   "SlicePushOffNoncompact.lean": "73457380bfe35288bc4627bb9a49f70661c40f2722f3d363fa900ceb304dabe4",
+   "CylindricalCaps.lean": "97e916d5be2c279512c1627161bf2daaf0840dbe25bbe7de42f902e916dea50f"
+  },
+  "needs": "GX/Lorentz/SlicePushOffNoncompact.lean and GX/Lorentz/CylindricalCaps.lean graduated and built. Recompile it if the other audit changes CylindricalCaps.lean.",
+  "needs_audit": "Yes, by another auditor: I wrote it. It is short; the statements to read are exists_isCylindrical_slab and nhds_hasBasis_isCylindrical_of_countable_components.",
+  "content": "More than optional_source: the same basis, and exists_isCylindrical_slab, which gives a small cylindrical neighbourhood together with the slab M′ between its two slices, M′ ≃ₜ S₀ × ℝ, closure in any given open O ⊇ S₀. That is what T-bbs-s7-cylindrical-general needs before the retraction. With the non-compact instance.",
+  "lean": "import GX.Lorentz.SlicePushOffNoncompact\nimport GX.Lorentz.CylindricalCaps\n\n/-!\n# BBS § 7.2, research: the cylindrical neighbourhoods of a point of a slice form a fundamental family, for every Cauchy surface with countably many components, compact or not\n\nTargets `T-bbs-s7-slice-pushoff-noncompact` and `T-bbs-s7-cylindrical-caps` (`roadmap/roadmap.toml`,\nkind `research`, paper `bbs`; route `papers/bbs/NOTES-3+1.md` N68 § 4; DEC-292), put together. No\nledger label is marked: this is the first bullet only of `bbsrem:itemize_spacelike_slice_through`\n(`colI_v1.tex` l.3035–3036). **0 `sorry`**, standard axioms only.\n\n> If a spacelike slice through $p$ exists then cylindrical neighborhoods form a fundamental family of\n> neighborhoods. (`colI_v1.tex` l.3035–3036)\n\n## Main declarations\n\n* **`GXScaffold.CylindricalBasis.nhds_hasBasis_isCylindrical_of_countable_components`**: `S₀` a Cauchy\n  surface of record with countably many components, homeomorphic to `T`, `p ∈ S₀`, regular or on a\n  particle: `(𝓝 p).HasBasis (A.IsCylindrical C T p) id`.\n* **`GXScaffold.CylindricalBasis.exists_isCylindrical_slab`**, the same with its data: in any\n  neighbourhood `N` of `p` and any open `O ⊇ S₀`, a cylindrical `U ⊆ N` whose slices `S₋`, `S₊` bound an\n  open slab `M′ ∋ p`, `M′ ≃ₜ S₀ × ℝ`, of closure in `O`. It is the slab of the second bullet; the\n  retraction of `M` is not here.\n* `isSlicePair_of_isPushOffSeq`: the push-offs `GX.SlicePushOffSeq.IsPushOffSeq` are slices for\n  `GX.CylindricalCaps.IsSlicePair`.\n* Instance: `nhds_hasBasis_isCylindrical_of_countable_components_instance`, `ℝ × HypPlaneCone θ`, the\n  level `{t = 0}`, not compact, a point on the particle.\n\n## Hypothesis checklist\n\n| the paper, in the statement of record DEC-292 | here |\n|---|---|\n| `M` a singular spacetime | ⚠ strengthened: a Hausdorff particle structure at κ = −1 (N68 § 7 (c), not ruled) |\n| `M` homeomorphic to `S × ℝ` | ⚠ read: `S₀ ≃ₜ T`, `T` being the printed `S`; see SCOPE (b) |\n| a space-like slice through `p` | ✓ `IsCauchySurfaceFor C S₀`, `p ∈ S₀` (DEC-292) |\n| (not printed) | `Countable (ConnectedComponents S₀)`: true when `S` is second countable; `S₀` compact is not asked |\n| « form a fundamental family of neighborhoods » | ✓ `(𝓝 p).HasBasis (A.IsCylindrical C T p) id` |\n\n## SCOPE (disclosed)\n\n* **(a) The second bullet** (l.3037–3038) is not proved: the slab is here, not the retraction of `M`.\n* **(b) `S₀ ≃ₜ T` is a hypothesis.** It does not follow from `M ≃ₜ T × ℝ` in general: the\n  products with `ℝ` of a pair of pants and of a torus less a point are homeomorphic (by hand, not\n  compiled).\n* **(c) `S₋` and `S₊`** are space-like surfaces of record, as `IsCylindrical` asks; that they are Cauchy\n  surfaces is not claimed.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at\nlean-gx's pin, through the strict imports (DEC-33).\n-/\n\nnoncomputable section\n\nopen Set Filter Topology Metric\n\nnamespace GXScaffold.CylindricalBasis\n\nopen GX\nopen GX.SingularChartStructure GX.SlicePush GX.SlicePushOff GX.SlicePushOffSeq GX.CylindricalCaps\n\nvariable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M} {C : Causal.Causality M}\n  {T : Type*} [TopologicalSpace T] {p : M}\n\n/-- **The push-offs of `S`, not assumed compact, are slices** in the sense of the caps. -/\ntheorem isSlicePair_of_isPushOffSeq [T2Space M] (hA : A.IsParticleStructure)\n    (hC : C.toPrecausality = A.precausality) {S O : Set M} (hT : Nonempty (S ≃ₜ T))\n    {b : ℕ → PushBox A O} {r r' : ℕ → ℝ} {φ : M → ℝ} {H H' : M ≃ₜ M}\n    (h : IsPushOffSeq A C S b r r' φ H H') {X : Type} [MetricSpace X]\n    {e : OpenPartialHomeomorph M (ℝ × X)} {f : X → ℝ} {ρ ε : ℝ}\n    (hgr : ∀ q ∈ ball (e p) ρ, (e.symm q ∈ H '' S ↔ q.1 = f q.2 + ε) ∧\n      (e.symm q ∈ H' '' S ↔ q.1 = f q.2 - ε)) :\n    IsSlicePair A C T e p f ρ ε (H' '' S) (H '' S) := by\n  obtain ⟨t⟩ := hT\n  refine ⟨h.isSpacelikeSurface_bot, h.isSpacelikeSurface_top, ⟨(H'.image S).symm.trans t⟩,\n    ⟨(H.image S).symm.trans t⟩, h.disjoint.2.2, ?_, ⟨_, _, (h.sided_bot hA hC).1⟩,\n    ⟨_, _, (h.sided_top hA hC).1⟩, fun q hq => (hgr q hq).2, fun q hq => (hgr q hq).1⟩\n  rintro _ ⟨z, hz, rfl⟩\n  exact ⟨_, ⟨z, hz, rfl⟩, C.lt_trans (h.bot_lt hz) (h.lt_top hz)⟩\n\n/-- **A small cylindrical neighbourhood with its slab.** `M` Hausdorff, `A` a particle structure at\nκ = −1, `C` its Causality, `S₀` a Cauchy surface of record with countably many components,\nhomeomorphic to `T`, `p ∈ S₀`, regular or on a particle; `O` open, `S₀ ⊆ O`, and `N` a neighbourhood of\n`p`. There are a cylindrical `U ⊆ N` and slices `S₋`, `S₊` with the clauses of the definition of record:\nspace-like surfaces of record homeomorphic to `T`, disjoint, `S₋ ⊆ I⁻(S₊)`, `I^±(p) ∩ S± = ∂U ∩ I^±(p)`;\nand the slab `I⁺(S₋) ∩ I⁻(S₊)` is open, contains `S₀`, has its closure in `O` and frontier `S₋ ∪ S₊`, and\nis homeomorphic to `S₀ × ℝ`, `S₀` being the level `0` and the lines `{z} × ℝ` chronological. -/\ntheorem exists_isCylindrical_slab [T2Space M] (hA : A.IsParticleStructure) {S₀ : Set M}\n    (hS : A.IsCauchySurfaceFor C S₀) [Countable (ConnectedComponents S₀)]\n    (hT : Nonempty (S₀ ≃ₜ T)) (hp : p ∈ S₀) {O N : Set M} (hO : IsOpen O) (hSO : S₀ ⊆ O)\n    (hN : N ∈ 𝓝 p) :\n    ∃ U Sm Sp : Set M, U ⊆ N ∧ A.IsCylindrical C T p U ∧\n      (A.IsSpacelikeSurface Sm ∧ A.IsSpacelikeSurface Sp ∧ Disjoint Sm Sp ∧ Nonempty (Sm ≃ₜ T) ∧\n        Nonempty (Sp ≃ₜ T) ∧ Sm ⊆ C.Iminus ⊤ Sp ∧\n        C.Iplus ⊤ {p} ∩ Sp = frontier U ∩ C.Iplus ⊤ {p} ∧\n        C.Iminus ⊤ {p} ∩ Sm = frontier U ∩ C.Iminus ⊤ {p}) ∧\n      IsOpen (C.Iplus ⊤ Sm ∩ C.Iminus ⊤ Sp) ∧ S₀ ⊆ C.Iplus ⊤ Sm ∩ C.Iminus ⊤ Sp ∧\n      closure (C.Iplus ⊤ Sm ∩ C.Iminus ⊤ Sp) ⊆ O ∧\n      frontier (C.Iplus ⊤ Sm ∩ C.Iminus ⊤ Sp) = Sm ∪ Sp ∧\n      ∃ Ψ : S₀ × ℝ ≃ₜ (C.Iplus ⊤ Sm ∩ C.Iminus ⊤ Sp : Set M), ∀ z : S₀, (Ψ (z, 0) : M) = z ∧\n        ∀ s s', s < s' → C.lt ⊤ (Ψ (z, s) : M) (Ψ (z, s')) := by\n  haveI := secondCountableTopology_of_isCauchySurfaceFor hA hS\n  haveI := locallyCompactSpace_of_isParticleStructure hA\n  obtain ⟨hC, hSs, -, hac, hach, -⟩ := hS\n  have hs := isSided_of_isAcausal hA hC hSs hac hach\n  set O' : Set M := O ∩ (C.Iminus ⊤ S₀ ∪ S₀ ∪ C.Iplus ⊤ S₀) with hO'\n  have hO'o : IsOpen O' := hO.inter hs.isOpen_union\n  have hSO' : S₀ ⊆ O' := fun z hz => ⟨hSO hz, Or.inl (Or.inr hz)⟩\n  obtain ⟨b₀, hpV, hSK, hpol⟩ := exists_pushBox_isPolarAt hA hSs hp (hO'o.mem_nhds (hSO' hp))\n  obtain ⟨b, φ, f, ρ, ε₀, -, -, hε₀, -, hg, hall⟩ := exists_isPushOffSeq hA hC hSs hac hach hO'o\n    hSO' inter_subset_right b₀ hp hpV hSK\n  have H := b₀.isPushBox\n  have hpe := H.core_subset (H.nhd_subset hpV).1\n  haveI := hpol.locallyCompactSpace\n  obtain ⟨r, -, ε₁, hε₁, hsize⟩ := exists_chartTube_subset hpe hp hg hN\n  obtain ⟨hsz, hsub⟩ := hsize _ (lt_min hε₀ hε₁) (min_le_right _ _)\n  obtain ⟨s, s', J, J', -, -, -, hP, hgr⟩ := hall _ (lt_min hε₀ hε₁) (min_le_left _ _) (fun _ => 1)\n    fun _ => one_pos\n  have hSS : IsSlicePair A C T b₀.e p f ρ (min ε₀ ε₁) (J' '' S₀) (J '' S₀) :=\n    isSlicePair_of_isPushOffSeq hA hC hT hP hgr\n  obtain ⟨h1, h2, h3⟩ := isCylindrical_chartTube (causallyArcConnected hC)\n    (H.isStaticChart.iso C hC) hpe hpol hp hs hg hSS hsz\n  obtain ⟨hΨ, -, hfr⟩ := hP.slab hA hC\n  exact ⟨_, _, _, hsub, h1, ⟨hSS.spacelike_past, hSS.spacelike_future, hSS.disjoint, hSS.homeo_past,\n    hSS.homeo_future, hSS.past_subset, h2.1.trans h2.2.symm, h3.1.trans h3.2.symm⟩,\n    C.isOpen_Iplus.inter C.isOpen_Iminus,\n    fun z hz => ⟨hP.subset_Iplus_bot hz, hP.subset_Iminus_top hz⟩,\n    (hP.closure_slab_subset hA hC hSO').trans inter_subset_left, hfr, hΨ⟩\n\n/-- **Cylindrical neighbourhoods form a fundamental family** at every point `p`, regular or on a\nparticle, of a Cauchy surface of record `S₀ ≃ₜ T` with countably many components of a Hausdorff\nparticle structure at κ = −1 (BBS § 7.2, `bbsrem:itemize_spacelike_slice_through`, first bullet). For\n`S₀` compact this is `GX.CylindricalCaps.nhds_hasBasis_isCylindrical`. -/\ntheorem nhds_hasBasis_isCylindrical_of_countable_components [T2Space M] (hA : A.IsParticleStructure)\n    {S₀ : Set M} (hS : A.IsCauchySurfaceFor C S₀) [Countable (ConnectedComponents S₀)]\n    (hT : Nonempty (S₀ ≃ₜ T)) (hp : p ∈ S₀) : (𝓝 p).HasBasis (A.IsCylindrical C T p) id := by\n  refine ⟨fun N => ⟨fun hN => ?_, fun ⟨U, hU, hUN⟩ => mem_of_superset hU.mem_nhds hUN⟩⟩\n  obtain ⟨U, -, -, h1, h2, -⟩ :=\n    exists_isCylindrical_slab hA hS hT hp isOpen_univ (subset_univ _) hN\n  exact ⟨U, h2, h1⟩\n\n/-- **Instance, not compact**: `ℝ × HypPlaneCone θ`, any `θ > 0`, its Cauchy surface `{t = 0}` and the\npoint `(0, apex)` of the particle; the hypotheses are those of\n`GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components_instance`. -/\ntheorem nhds_hasBasis_isCylindrical_of_countable_components_instance (θ : ℝ) [Fact (0 < θ)] :\n    (𝓝 ((0 : ℝ), (HypPlaneCone.apex : HypPlaneCone θ))).HasBasis\n      ((HypPlaneCone.selfConeStructure θ).fuchsK.IsCylindrical\n        (Causal.staticCausality (HypPlaneCone θ)) {x : ℝ × HypPlaneCone θ | x.1 = 0}\n        (0, HypPlaneCone.apex)) id := by\n  obtain ⟨h1, h2, h3, -, h4, -, h5, -⟩ := exists_slicePushOff_of_countable_components_instance θ\n  haveI := h1\n  haveI := h4\n  exact nhds_hasBasis_isCylindrical_of_countable_components h2 h3 ⟨Homeomorph.refl _⟩ h5\n\nend GXScaffold.CylindricalBasis\n"
+ },
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub file as it is now. The pairs were applied to copies; the two TOML files parse and SlicePushOff.lean compiles.",
+  "order": "lean_edits and report_edits; graduation; import; strict docstrings; curation, then ledger_curate.py on the paper; kb; roadmap. Then, if wanted, new_file: scaffold, audit, graduation, and the section after_the_new_file.",
+  "1_decisions": [],
+  "1_note": "No DEC row for this target. The two readings of 7_what_is_missing are for the mark of bbsrem:itemize_spacelike_slice_through, with T-bbs-s7-cylindrical-general.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "which are proved when the slice is compact (GX.SlicePushOff.exists_slicePushOff, GX/Lorentz/SlicePushOff.lean, without a splitting) and planned otherwise (T-bbs-s7-slice-pushoff-noncompact)",
+    "new": "which are proved, without a splitting, for every Cauchy surface of record with countably many components, compact or not (GX.SlicePushOff.exists_slicePushOff, GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components)"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the push-offs of a compact slice are proved, GX.SlicePushOff.exists_slicePushOff;",
+    "new": "the push-offs of a slice are proved, compact or not, GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components;"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "left are those of a non-compact one and the caps",
+    "new": "left are the caps"
+   }
+  ],
+  "2_note": "No status, decls or extra_lean_files change. The second and third pairs are on the row of the corollary (bbscor:hs_sphere_lemma_surgery_key_spacetime). The other auditor may have a pair on the same sentence, about the caps: apply these first, or keep only the sense of both.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.SlicePushOff\n",
+    "new": "import GX.Lorentz.SlicePushOff\nimport GX.Lorentz.SlicePushOffNoncompact\n"
+   }
+  ],
+  "3_note": "The old line is kept, so an import of CylindricalCaps placed after the same line does not conflict.",
+  "3_mark": "None.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/SlicePushOff.lean",
+    "old": "| (B) countably many components | **not here** |",
+    "new": "| (B) countably many components | not here: `GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components` (`GX/Lorentz/SlicePushOffNoncompact.lean`) |"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/SlicePushOff.lean",
+    "old": "(B), the locally finite case, is left. For it: `IsSided`, `IsPushStep`,\n  `isSided_push`,",
+    "new": "(B), the locally finite case, is in `GX/Lorentz/SlicePushOffNoncompact.lean`.\n  `IsSided`, `IsPushStep`, `isSided_push`,"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "To compose infinitely many homeomorphisms with locally finite compact supports, fix one exhaustion function first: SlicePushOffSeq.exists_exhaustion",
+    "body": "GX/Lorentz/SlicePushOffNoncompact.lean. For a locally finite sequence of sets K_k in a σ-compact, locally compact Hausdorff space there is a continuous φ with compact sublevel sets and k ≤ φ on K_k (exists_continuous_forall_mem_convex_of_local_const). If the k-th map is the identity off K_k and changes φ by at most 2^(−k−1), a point z meets no support after the step φ z + 1; the composition and its inverse are finite on {φ + 1 ≤ n} (IsPushRoom.exists_limit). The same φ shows that a map which moves φ by at most 1 is proper (slab_homeomorph)."
+   },
+   {
+    "title": "A space-like surface of record with countably many components is second countable: SlicePushOffSeq.secondCountableTopology_of_countable_components",
+    "body": "GX/Lorentz/SlicePushOffNoncompact.lean, for a Hausdorff particle structure at κ = −1. If the surface is a Cauchy surface of record, M is second countable too (secondCountableTopology_of_isCauchySurfaceFor); secondCountableTopology_of_isCauchySurface_of_t2Space asks for the second countability of the surface. The topological step is countable_of_punctures: in a locally compact Hausdorff space, a closed T is countable if its complement is second countable and each p ∈ T has arbitrarily small open V with V ∩ T = {p} and V ∖ {p} connected."
+   },
+   {
+    "title": "exists_tracks and exists_slabMap of SlicePushOff hide their formulas; to pass to a limit use SlicePushOffSeq.tracks_chain, with trackLen and trackPos",
+    "body": "GX/Lorentz/SlicePushOffNoncompact.lean. The existential form of IsPushChain.exists_tracks says nothing of the tracks of a longer chain. With explicit formulas the tracks of two chains agree at a point that the later pushes do not move (IsPushRoom.trackLen_eq, trackPos_eq). SlicePushOffSeq.exists_slabMap is for any two homeomorphisms with tracks (HasTracks)."
+   }
+  ],
+  "5_kb_edits": [
+   {
+    "file": "lean-gx/kb/entries/1228-a-slab-between-a-surface-and-its-push-of.md",
+    "old": "Multiplying all the amplitudes by one parameter is not a substitute",
+    "new": "For S not compact use SlicePushOffSeq.slab_homeomorph (GX/Lorentz/SlicePushOffNoncompact.lean): in the place of the compactness it takes a continuous function with compact sublevel sets, changed by at most 1 along each track. Multiplying all the amplitudes by one parameter is not a substitute"
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the exhaustion, that no point is moved infinitely often.",
+    "new": "Riskiest step: the exhaustion, that no point is moved infinitely often. RESULT (audit AUDIT-1): true as titled, slab included: GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components; from a given box at p, hence in a chart of one's choice, exists_isPushOffSeq, where f and the ball are fixed before ε, for all 0 < ε ≤ ε₀. The route is simpler than planned: one continuous function φ with compact sublevel sets and k ≤ φ on K_k (exists_exhaustion), push k changing φ by at most 2^(−k−1), in the place of the conditions on C_m. The theorem named above for the second countability of M asks for a second countable S₀; that countably many components are enough is proved: secondCountableTopology_of_countable_components. S₋ and S₊ are not proved to be Cauchy surfaces."
+   }
+  ],
+  "6_note": "Set the target done with its commit. The depends of T-bbs-s7-cylindrical-general and T-bbs-s7-surgery-cor stay. For the texts left to the other auditor: T-bbs-s7-cylindrical-general can say that S₀ ≃ₜ T is a reading (7_what_is_missing), and that M second countable, which its retraction needs, is secondCountableTopology_of_isCauchySurfaceFor.",
+  "after_the_new_file": {
+   "import": "import GX.Lorentz.CylindricalBasis, after the imports of SlicePushOffNoncompact and CylindricalCaps",
+   "CylindricalCaps_docstring": [
+    {
+     "file": "lean-gx/scaffold/GXScaffold/Lorentz/CylindricalCaps.lean",
+     "old": "The\n  other case is `nhds_hasBasis_isCylindrical_of_pushOffs` once the push-offs of a non-compact slice\n  are proved (T-bbs-s7-slice-pushoff-noncompact).",
+     "new": "The\n  other case is in `GX/Lorentz/CylindricalBasis.lean`\n  (`nhds_hasBasis_isCylindrical_of_countable_components`), by the theorems for given surfaces."
+    }
+   ],
+   "CylindricalCaps_note": "Not a finding against that file. Its SCOPE (a) says « once the push-offs of a non-compact slice are proved ». To be applied on the graduated file (GX/Lorentz/CylindricalCaps.lean) if its text is still the same.",
+   "curation_row_remark": "blocked_on of bbsrem:itemize_spacelike_slice_through can then say: the first bullet is proved for every Cauchy surface of record with countably many components (GX.CylindricalBasis.nhds_hasBasis_isCylindrical_of_countable_components), and for small cylindrical neighbourhoods the slab between their slices (GX.CylindricalBasis.exists_isCylindrical_slab); left are the retraction of M on the slab, and the ruling on the class and on « homeomorphic to S ». The row stays partial.",
+   "curation_row_corollary": "« left are the caps » then goes: the cylindrical neighbourhoods of p in a general M are proved (GX.CylindricalBasis.nhds_hasBasis_isCylindrical_of_countable_components).",
+   "kb": {
+    "title": "Small cylindrical neighbourhoods of a point of a slice, compact or not, with the slab between their slices: CylindricalBasis.exists_isCylindrical_slab",
+    "body": "GX/Lorentz/CylindricalBasis.lean. For a Cauchy surface of record S₀ ≃ₜ T with countably many components, in a Hausdorff particle structure at κ = −1. S₀ ≃ₜ T is a hypothesis: it does not follow from M ≃ₜ T × ℝ."
+   }
+  }
+ }
+}

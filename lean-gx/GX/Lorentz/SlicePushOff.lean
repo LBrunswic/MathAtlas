@@ -48,7 +48,7 @@ Target `T-bbs-s7-slice-pushoff` (`roadmap/roadmap.toml`, kind `research`, paper 
 | `C` its Causality of record | ✓ any `C` with `C.toPrecausality = A.precausality`, a clause of `IsCauchySurfaceFor` |
 | `S₀` a Cauchy surface of record | ✓ `IsCauchySurfaceFor`; ⚠ weakened in `exists_isPushOff`: space-like of record, acausal and achronal for `C`; there `O ⊆ I⁻(S) ∪ S ∪ I⁺(S)`, which a smaller `O` always satisfies (`IsSided.isOpen_union`) |
 | (A) `S₀` compact | ✓ `IsCompact S₀` |
-| (B) countably many components | **not here** |
+| (B) countably many components | not here: `GX.SlicePushOffSeq.exists_slicePushOff_of_countable_components` (`GX/Lorentz/SlicePushOffNoncompact.lean`) |
 | `O` an open neighbourhood, `p ∈ S₀` | ✓ |
 | `S₋, S₊ ⊆ O` space-like of record, homeomorphic to `S₀`, pairwise disjoint | ✓ |
 | `S₋ ⊆ I⁻(S₀)`, `S₀ ⊆ I⁻(S₊)` | ✓ |
@@ -58,8 +58,8 @@ Target `T-bbs-s7-slice-pushoff` (`roadmap/roadmap.toml`, kind `research`, paper 
 
 ## SCOPE (disclosed)
 
-* **(a) Case (A) only.** (B), the locally finite case, is left. For it: `IsSided`, `IsPushStep`,
-  `isSided_push`, `exists_tracks` do not use the compactness of `S`; the chains are finite.
+* **(a) Case (A) only.** (B), the locally finite case, is in `GX/Lorentz/SlicePushOffNoncompact.lean`.
+  `IsSided`, `IsPushStep`, `isSided_push`, `exists_tracks` do not use the compactness of `S`; the chains are finite.
 * **(b) Not claimed**: that `S₋` and `S₊` are Cauchy surfaces of record. They are space-like of
   record, acausal and achronal; that every inextensible causal curve meets them is not proved.
   `GX.SingularChartStructure.IsCylindrical` asks of its slices `S₋`, `S₊` that they be space-like

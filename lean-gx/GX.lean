@@ -405,6 +405,9 @@ import GX.Lorentz.MetricDomination
 import GX.Lorentz.SlicePush
 import GX.Lorentz.PushBox
 import GX.Lorentz.SlicePushOff
+import GX.Lorentz.SlicePushOffNoncompact
+import GX.Lorentz.CylindricalCaps
+import GX.Lorentz.CylindricalBasis
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

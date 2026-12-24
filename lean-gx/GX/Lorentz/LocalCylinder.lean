@@ -14,7 +14,7 @@ DEC-290). No ledger label is marked: this is the local half of the general form 
 `bbsrem:itemize_spacelike_slice_through` (`colI_v1.tex` l.3031–3036) for the cylindrical
 neighbourhoods of `bbsdef:singular_spacetime_homeomorphic_neighborhood` (l.3019–3029), with the
 futures taken relative to a chart source; the global half (the slices `S±`) is
-T-bbs-s7-cylindrical-general. **0 `sorry`**, standard axioms only.
+`GX.CylindricalBasis.nhds_hasBasis_isCylindrical_of_countable_components`. **0 `sorry`**, standard axioms only.
 
 > Let $M$ be a singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$. A
 > neighborhood $U$ of $p$ is said to be {\bf cylindrical} if […] $U$ is topologically a ball;
@@ -81,7 +81,7 @@ T-bbs-s7-cylindrical-general. **0 `sorry`**, standard axioms only.
 ## SCOPE (disclosed)
 
 * The caps are discs for the futures relative to the chart source `V`, not for `C.Iplus ⊤ {x}`;
-  the global caps and the slices `S±` are the global half (T-bbs-s7-cylindrical-general).
+  the global caps and the slices `S±` are the global half (`GX/Lorentz/CylindricalBasis.lean`).
 * « spacelike » of the caps is not treated here (the caps lie in the chart preimages of the levels
   `{t = s₀ ± δ}`, as the cap equalities show).
 
