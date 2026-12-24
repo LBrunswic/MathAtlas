@@ -2031,3 +2031,11 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓, ladder ✓ (174 consequences), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: unchanged; OQ-202, 210, 198, 209 for the three Geroch theorems, OQ-199, 208, 188; OQ-192 first
 - next: T-abs-no-null-cut
+
+## 2026-12-24 · wave of 3 · T-abs-no-null-cut, T-lad-no-null-cut-node, T-pub-progress-december-24
+- T-abs-no-null-cut (layer 1) and its node: x ≤_W y and x ≪ y give x ≪_W y. 44 pairs, 42 refuted by five witnesses, 2 implied; future one-connected does not give it alone, and does on relatively compact diamonds of globally hyperbolic spacetimes with standard properties.
+- reports/programme/2026-12-24: 4 pages, the decisions on the first; the error of the report of 2026-12-23 on cexemple:misner_tarentin is corrected.
+- closed statements: ett 96 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (22217), lean-lorentz ✓, ladder ✓ (29 properties, 518 pairs, 4 open), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: page 1 of the report
+- next: what is left without a ruling is small; the loop waits for the author's answers
