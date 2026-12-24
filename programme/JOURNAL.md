@@ -2052,3 +2052,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (22645), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - next: T-cone-metric-instance, T-loc-singular-cone-hull
 - hub gate after this entry: red on one cause, papers/bbs/ledger (gate-tests runs the same gate): lean-gx/scaffold/GXScaffold/Lorentz/SplittingSmooth.lean, uncommitted work held by /atlas-team, checked in a copy. The rest is green. The verdict was read before the push.
+
+## 2026-12-24 · in session with the author, continued · T-cone-metric-instance, T-loc-singular-cone-hull, T-abs-singular-causal-criterion
+- T-cone-metric-instance: continuous Lorentzian metrics are cone fields. The Lipschitz ≤ and the C¹ ≤ agree for C² metrics and differ for a continuous one (Minkowski pulled back by a slow spiral, arcs of nowhere zero velocity). Evidence on OQ-180.
+- T-loc-singular-cone-hull, strict audit: the closed hull of the regular cones gives ETT's ≤ on every E≥0-manifold, in the cylindrical coordinates; as a test of singularities it depends on the smooth structure and reverses in others.
+- T-abs-singular-causal-criterion, strict audit and second reading: the author's closure criterion, topological. It determines ≤, and ≪ with causal arc-connectedness and push-up; every E≥0-manifold satisfies it and is tarentin; the Misner cone satisfies it and is not; slideCausality and the curves which avoid the line do not satisfy it. A question asks whether it is the definition of record.
+- closed statements: ett 97 of 136, the others unchanged
+- gates: lean-causal ✓, lean-lorentz ✓ (12123), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
