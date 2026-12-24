@@ -2263,7 +2263,7 @@ class DualRuleCoverage(unittest.TestCase):
                  for r in rev if r["sort"] == "pair"]
         got = [(k["id"], k["kind"], k["target"], sorted(r["name"] for r in k["rules"])) for k in self.keys]
         self.assertEqual(got, want)
-        self.assertEqual((len(self.keys), sum(len(k["rules"]) for k in self.keys)), (25, 47))
+        self.assertEqual((len(self.keys), sum(len(k["rules"]) for k in self.keys)), (26, 49))
         for k in self.keys:          # the patterned rule is the one into C.dual
             for r in k["rules"]:
                 self.assertEqual(r["dir"], "intro" if k["kind"] == "intro" else
@@ -2328,7 +2328,7 @@ class DualRuleCoverage(unittest.TestCase):
     def test_the_shipped_plan(self):
         runs = drc.plan(self.keys, self.dt, edges=self.edges, facts=self.facts)
         self.assertEqual([n for n, *_ in runs][:3], ["baseline", "is_causal", "strongly_causal"])
-        self.assertEqual(len(runs), 1 + 25 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+        self.assertEqual(len(runs), 1 + 26 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
         name, _, text, meta = next(r for r in runs if r[0] == "causally_open")
         bl = drc.blocks(text)
         roles = [b[0] for b in bl]
@@ -2356,7 +2356,7 @@ class DualRuleCoverage(unittest.TestCase):
         self.assertEqual(([b[0] for b in base].count("probe"), len(base)), (n, n))
         self.assertNotIn("erase_aesop_rules", runs[0][2])
         rules = drc.plan(self.keys, self.dt, per_rule=True, edges=self.edges, facts=self.facts)
-        self.assertEqual(len(rules), 1 + 47 + sum(len(self._by(k)["rules"]) * len(p)
+        self.assertEqual(len(rules), 1 + 49 + sum(len(self._by(k)["rules"]) * len(p)
                                                  for k, (_, p) in drc.EXCEPTIONS.items()))
         joint = [r for r in runs if r[3].get("joint")]
         self.assertEqual({(r[3]["key"], r[3]["joint"]) for r in joint},
@@ -2617,12 +2617,12 @@ class DualRuleCoverage(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             r = subprocess.run([sys.executable, "-B", script, "--plan", "--keep", tmp], capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-            self.assertIn("25 keys, 47 rules (Dual.lean); %d derived examples (DualTest.lean); 25 runs"
+            self.assertIn("26 keys, 49 rules (Dual.lean); %d derived examples (DualTest.lean); 26 runs"
                           % len(self.dt["examples"]), r.stdout)
             self.assertIn("nothing compiled", r.stdout)
             self.assertIn("freshness not checked (--plan compiles nothing and runs no lake)", r.stdout)
             files = sorted(os.listdir(tmp))
-            self.assertEqual(len(files), 1 + 25 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
+            self.assertEqual(len(files), 1 + 26 + sum(len(p) for _, p in drc.EXCEPTIONS.values()))
             self.assertIn("Baseline.lean", files)
         after = {n: os.stat(os.path.join(lad, n)).st_mtime_ns for n in os.listdir(lad)}
         self.assertEqual(after, before)
