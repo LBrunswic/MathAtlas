@@ -1976,3 +1976,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - asked of the author: OQ-192 first; OQ-198 and 202 (one row each, at once); 188 and 186, 114, 194; the wording of ETT, 195, 196, 197, 199, 200, 201, 203, 205, 206, 207; 204 (next paper); 115, 189, 190, 191
 - next: T-loc-c0-boundary-graph (under way), then T-loc-c0-past-boundary-chart and T-loc-flrw-c0-inextendible; T-abs-strongly-tarentin-conjoined, T-abs-cbg-corresponding-compact, T-lor-minkowski-comparison
 - hub gate after this entry: red on one cause, papers/bbs/ledger (gate-tests fails by running the same gate). Checked in a copy: the only difference is the scaffold file lean-gx/scaffold/GXScaffold/BBS/SurgeryKey.lean, uncommitted work held by /atlas-team. The rest of the gate is green. The verdict was read before the push.
+
+## 2026-12-24 · wave of 8 · T-loc-c0-boundary-graph, T-loc-c0-past-boundary-chart, T-loc-flrw-c0-inextendible, T-loc-smooth-geroch-splitting, T-loc-branched-morphisms, T-lor-minkowski-comparison, T-abs-cbg-corresponding-compact, T-abs-strongly-tarentin-conjoined
+- Sbierski 2312.07443 Theorem 1.5 (layer 3 and assembly), as printed, nothing cited: closed FLRW spacetimes of dimension d + 1 ≥ 3 without particle horizons are past C⁰-inextendible. The boundary of a globally hyperbolic spacetime in a C⁰-extension is locally a Lipschitz graph (1711.11380, Proposition 2.2), and its chart meets the hypotheses of the layer-1 theorem with two causalities. Two auditors compared the statement with the PDF. a → 0 is not used. With a = 1, which has particle horizons, a past extension exists. The paper is not ledgered (OQ-204), so no row is marked.
+- T-loc-smooth-geroch-splitting (layer 3): ETT theo:geroch_mr, (i) ⇒ (ii) and the splitting, for time-oriented manifolds; every Cauchy surface is a closed topological hypersurface, and two of them are homeomorphic. Not in the ledger of ett (OQ-198); (ii) ⇒ (i) waits on OQ-202.
+- T-loc-branched-morphisms (layer 3): the remark ETT.tex:635-637 is true on E≥0-manifolds, branch points and BTZ points included, and does not follow from the general hypotheses it is stated under. OQ-208 asks for the wording.
+- T-abs-cbg-corresponding-compact (layer 1): CGHD data keep corresponding points in a compact iff the set of corresponding boundary points is closed; false in general, on flat space. Recorded in the ladder.
+- T-lor-minkowski-comparison: the package's Minkowski space has the relations of lean-causal's on every open set, in every dimension. T-abs-strongly-tarentin-conjoined: four ladder entries cite theorems which state the node.
+- lean-lorentz is pinned at Causal 5acbfadb.
+- closed statements: ett 95 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (21297), lean-lorentz ✓ (10791), ladder ✓ (167 consequences), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-198, 202, 208; 188 and 186, 114, 194; 204 (next paper: its main theorem is proved); 195, 196, 197, 199, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
+- next: a planning run
