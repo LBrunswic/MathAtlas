@@ -3136,3 +3136,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 70eaee89, ledgers d2bf6fbc
 - wall time: 03:06–03:43; agents in parallel: 3
 - next: T-bbs-s6-cauchy-smooth, T-bbs-s7-slice-flat, T-bbs-s7-cone-slice
+
+## 2026-12-24 04:38 · wave of 3 · T-bbs-s6-cauchy-smooth, T-bbs-s7-slice-flat, T-bbs-s7-cone-slice
+- T-bbs-s6-cauchy-smooth: closed; bbsrem:defined_cauchy_surfaces_smooth is marked, bucket A, under DEC-337. Closure of bbs 43 of 68. Audits: the first proposed the mark with « smooth » read as C¹, the second held it (C¹ claims less than printed in a conclusion of existence); the hold was followed, the closer proved C^∞ off the lines, and both auditors then agreed (minor, minor).
+- T-bbs-s7-slice-flat, T-bbs-s7-cone-slice: closed, one dispatch each; audits minor (round 1); no row. Their slices are C¹ only, as those of the remark of § 7.2: OQ-211 says so now, and T-bbs-s7-smooth-slices (on M) and T-bbs-s7-cone-slice-smooth (in e(Σ)) are to make them C^∞.
+- ruling (delegated): DEC-337.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: b6abfd02, ledgers 9e7d8424
+- wall time: 03:44–04:38; agents in parallel: 3
+- next: T-bbs-s7-surgery-cor, T-bbs-s7-smooth-slices, T-bbs-s7-cone-slice-smooth
