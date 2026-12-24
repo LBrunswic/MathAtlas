@@ -12840,3 +12840,178 @@ The files are new and distinct. First wave: the three « yes ». Second: T-bbs-s
 - **§ 1:** the file and its audit. **§ 2:** one cap function on `J⁻(S)`, monotone, compiled; for the decomposition, the finite raisings. *Refuted* by a globally hyperbolic particle structure one of whose points is under no surface got by finitely many raisings of `S₀`; § 1.4 excludes it.
 - **§ 3:** the example drawn and read by an auditor, the spiral above all; the equivalence compiled for `(M, closure M′)`.
 - **§ 5:** the relation at an interaction. *Refuted* by a causal curve of `C₀`, in the clause of `e(Σ)`, that leaves `J⁺(p₀)` by its side.
+
+## N71 (2026-12-24) — after `SmoothTimeFunction`, `ParticleSplitting` and `SliceHomotopy`: the « Therefore » of `bbslem:singstable` is compiled, without the cited theorem and without OQ-175; the three rows of § 6.3 can be proved and need no answer; the cited input of § 6.3, as carried in the library, is false for smooth Lorentzian metrics, by hand; one « yes » on OQ-179 releases ten rows, and its texts are not written; `bbsprop:example` can be made to close on either answer; the 22 open rows
+
+*The planner's entry (plan of 2026-12-24, BBS, sixty-fourth).
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` 06fa488d. **[r]** is argued by hand; **[c]** is conjectured; **[k]** was compiled by the planner outside the repository,
+0 `sorry`, standard axioms, `-DwarningAsError=true`, and is not audited. « dispatch » is one closer and its audit. No OQ row is decided. No earlier entry is edited; § 1 replaces N70 § 4 for the rows still open, § 2 replaces what N70 § 4 says of [beem], § 6 replaces N70 § 8.*
+
+### § 1. The 22 open rows
+
+| row | what is left | who holds it | Lean that can be done now |
+|---|---|---|---|
+| `bbsrem:positive_negative` | nothing | author, OQ-179 | none; the texts, § 5 |
+| `bbsrem:positive_negative2` | nothing | author, OQ-179 | same |
+| `bbsrem:cheminsing` | nothing | author, OQ-179 | same |
+| `bbsdef:hs_surface_interaction_singular_line` | nothing | author, OQ-179 | same |
+| `bbscor:de_sitter_region_homeomorphic` | nothing | author, OQ-179 (or OQ-193 yes) | same |
+| `bbscor:Lclosed` | nothing | author, OQ-179 (or OQ-193 yes) | same |
+| `bbsprop:hyphyp` | nothing | author, OQ-179 | same |
+| `bbsthm:thierry` | nothing; OQ-176 changes words only | author, OQ-179 | same |
+| `bbsrem:easy_construct_singular_hyperbolic` | nothing | author, OQ-179 | same |
+| `bbsrem:cuttachyon2` | nothing; one printed clause is false in each convention | author, OQ-179, which says which clause | same |
+| `bbsrem:pospos` | every photon, every parabolic, every `γ₀`, either component | author, OQ-179, and mathematics | **yes**, 3 dispatches, in `λ`, so good for either answer |
+| `bbsrem:itemize_spacelike_slice_through` | nothing | author, OQ-211, two words | none; texts, § 5 |
+| `bbscor:hs_sphere_lemma_surgery_key_spacetime` | nothing | author, OQ-211, second word | none; texts, § 5 |
+| `bbsrem:masspositive` | nothing on the mathematics; l.1171–1174 report on the literature | author, § 6 question 3 | none |
+| `bbsrem:kind_singularity_appears_several` | Matschull's spacetimes | author, § 6 question 3; if he wants them, 4 dispatches or more | not before |
+| `bbsprop:example` | the slab, with a slice through the interaction | author, § 6 question 4 | **yes**, 2 or 3 dispatches; then either answer closes the row, § 3 |
+| `bbsrem:uniqueness_maximal_globally_hyperbolic` | N70 § 5, the whole construction | author, § 6 question 5, and mathematics, 4 or 5 | not before, § 3 |
+| `bbsprop:pp` | `Ω`, `F`, the rays, the quotient | author, § 6 question 6, or mathematics | not before, § 2 |
+| `bbsthm:converse` | [cpt] Theorem 1.3 | a cited theorem; author, § 6 question 7 | no |
+| `bbsthm:stabletime` | the theorem | **mathematics** | **yes**, 7, § 2 |
+| `bbsrem:stablecausal` | the smooth structure, the two halves | **mathematics** | **yes**, § 2 |
+| `bbslem:singstable` | the second sentence is compiled; the first | **mathematics** | **yes**, § 2 |
+
+Thirteen rows need no proof, only an answer. Six need an answer and proofs. Three need proofs only.
+
+### § 2. The cited theorems
+
+**[beem], `bbsthm:stabletime`: yes, it can be proved, in the form printed; seven dispatches [c].** N70 § 4 is too pessimistic: the tools of the night do more than give Cauchy levels.
+
+*Compiled.* `A` a particle structure at `κ = −1`, `M` Hausdorff, second countable, `C` its Causality of record. A *time function* is strictly increasing along the causal curves, [p] l.2375–2376: « maps $T: M \to \RR$ which are strictly increasing along any future oriented causal curve », here also continuous.
+- **[k]** `smooth_of_timeFunction`: if `M` has a time function it has one which is `C^∞` off the lines, `dT(v) > 0` for `v ≠ 0` future causal. No Cauchy surface. The proof of [l] `GX.TimeStep.exists_timeStep_of_isCap` works for every set with two sides that fill `M` (`GX.SlicePushOff.IsSided`), and the levels of a time function are such sets.
+- **[k]** `singstable_therefore`, **the second sentence of the lemma**, [p] l.2426–2427: « Therefore, $(M, g_0)$ admits a smooth time function if and only if $(M^\ast, g_0)$ admits a time function. » « Smooth » is off the lines, as in DEC-339 (a). Every cone angle. No cited theorem, no stable causality, so neither OQ-175 nor DEC-270 is used.
+  *Proof.* Let `T` be a time function of `M*`; at a point of a line it may have a jump. Put `F_a = {x | ∃ y regular, y ≪ x, T(y) > a}`, `P_a` dually, `S_a` the rest. On `M*` these are `{T > a}`, `{T < a}`, `{T = a}`, by the push-off ([l] `adsParticleCausality_lt_iff_regOpens`). The point is that `S_a` has two sides in `M`: if `x ∉ P_a`, `x ≤ y`, `x ≠ y`, then `y ∈ F_a`. The curve from `x` to `y` either runs a moment on the line, so `x ≪ y`; or it has a small regular piece `u ≤ v`, `u ≠ v`, with `T(u) ≥ a`, so `T(v) > a`, and `v ≤ y`. Then steps under `S_b`, `b` just above the jump, at each point, and a countable sum.
+- **[k]** `isStablyCausal_of_temporal`, for [l] `GX.MetricDomination.LorentzMetric`, any smooth manifold: if `T` is `C^∞` and `dT(v) ≠ 0` for every causal `v ≠ 0`, then `g` is stably causal in the printed sense. The witness is `g − dT²`: on `ker dT` it is `g`, positive; so it is Lorentzian, it dominates `g`, and `dT` has no zero on its time-like vectors.
+
+Texts: `/tmp/bbsplan64.Gp4V/A.lean`, 242 lines, sha256 `ff74e8a3…`; `B2.lean`, 456 lines, `84aa9035…` (it contains the needed part of A); `C.lean`, 89 lines, `17f7d216…`.
+
+**The input carried in the library is false. [r]** DEC-259 (c) reads « time function » as [l] `Causal.Causality.IsTimeFunction`, which asks strict increase along time-like curves only. On `ℝ × S¹` with `g = −du dv`, `v` periodic, both `u`, `v` increasing to the future, `u` is such a function: it does not decrease along the causal curves and increases along the time-like ones. The circles `u = cte` are closed light-like curves, so `g` is not stably causal ([l] `IsStablyCausal.no_periodic_causal`). So « stably causal if and only if there is a time function » fails there, and `GX.BEE96StableTimeIn 𝒦` is false on this manifold for the printed class. Hence:
+- `GX.bbsrem_stablecausal` rests, on such a manifold, on a false hypothesis, and its conclusion is weaker than l.2375. **The answer « one direction » to OQ-175 does not close `bbsrem:stablecausal`**, contrary to what the row and OQ-175 say.
+- The remedy is the printed notion, already of record in DEC-338 (b): strict along causal curves.
+*Would be refuted* by a reading of `IsTimeFunction` in which light-like curves count as strict; [l] `GX.StableTime.fibreCausality`, where `Prod.fst` is a time function and is constant along the causal curves, shows that they do not.
+[p] l.2375 does not print « continuous ». Without it the theorem is false: the volume of the past increases strictly in spacetimes that distinguish the pasts and are not stably causal. [r] Continuity is a reading, the usual one.
+
+*The rest of the proof.* **[r]**
+1. *Stably causal ⇒ time function*, by Hawking's average. `g ≺ g′`, `g′` chronological, `g_a = (1 − a)g + a g′`, which are Lorentzian and increasing for `≺`. `μ` a finite measure without atom, positive on the open sets. `T(p) = ∫₀¹ μ(I⁻_a(p)) da`. *Continuous:* if `a < b`, `U ∋ p`, then for `q` near `p`, `I⁻_a(q) ⊆ I⁻_b(p) ∪ U`: a curve for `g_a` that ends at `q` and starts out of `U` passes at a fixed distance of `p`, from where the wider cone reaches `p`. *Strict:* if `p < q` for `g`, the open set `I⁺_a(p) ∩ I⁻_a(q)` is not empty and is disjoint from `I⁻_a(p)`, since `g_a` has no closed time-like curve. No geodesic, no limit curve.
+2. *« Chronological » is printed with periodic curves*, `C¹` here (DEC-336 (d)). A closed curve with corners must give a `C¹` one: a round-off in a chart, since time cones are convex; argued in SCOPE (a) of [l] `MetricDomination`. One dispatch.
+3. *Time function ⇒ smooth one*, on a manifold. As in `TimeStep`, with one new thing: the cap. The cones vary, so a radial cap of slope near 1 in a chart may not be space-like. Let `F` be the graph of the boundary of the local future of `z`; it is achronal, so Lipschitz, and its differential is a.e. in the closed convex set of the covectors allowed by `g`; `(1 − δ)(F ∗ ρ_ε)`, `ε` small after `δ`, is `C^∞` and space-like, and near `F`, which is above the level of `z` away from `z`. Two dispatches **[c]**, the one step without a model in the library.
+4. *Smooth ⇒ stably causal:* compiled.
+
+**The two rows on `g₀`.** **[r]** *A smooth structure.* DEC-339's audits found that the coordinates of § 6.1, centred at different points of a line, are not a `C²` atlas. The charts into the model `𝒫_θ` ([l] `GX.ParticleChart.exists_particleChart`) are one: an isometry between two of them, near the axis, is a translation of `t` and a rotation, linear in `ζ = z^{1/α}`. In this atlas, for `θ < 2π`, « $g_0 \prec g$ », « $g_0$ is stably causal » (l.2408–2412) can be written with [l] `LorentzMetric` on `M`.
+*The smooth time function is smooth on the lines too:* the caps at the regular points avoid the lines, and those at the points of a line are flat near it, so near the line the sum is a function of `t` alone, with positive derivative.
+*From `T` to a metric:* the forms that are negative on the causal vectors of `g₀` and positive on `ker dT` are a convex set; `g₀ − dT²` off the lines, `|dζ|² − K dt²` near them, a partition of unity. So a time function gives a smooth chronological metric that dominates `g₀`.
+*Hence,* with 1 applied to `M` for a smooth `g`, `g₀ ≺ g ≺ g′`, and to the smooth manifold `M*`: stably causal ⇔ time function on `M` (**both** halves of `bbsrem:stablecausal`, so OQ-175 has no object), and `M*` stably causal ⇒ time function on `M*` ⇒ on `M` ⇒ `M` stably causal, the first sentence of `bbslem:singstable`. The printed proof, whose step « one can assume that $g'$ dominates $g''$ on $U$ » is not possible in general (N68 § 6), is not used; the gain argument of N68 § 6 is not needed.
+*Size:* the seven above, and six or seven more for the two rows: thirteen or fourteen for three rows **[c]**, each of the first five ready or compiled. *Would be refuted* by an isometry of `𝒫_θ` near its axis which is not a translation and a rotation; for `θ = 2π` there are others, but the line declared singular must be kept, and then there are none.
+
+**[cpt], `bbsthm:converse`: no.** Existence and uniqueness of a polyhedron with a given induced structure is a paper of its own. Its printed proof is one sentence, [p] l.1845: « This is a direct translation of \cite[Theorem 1.3]{cpt} ». With the theorem as a hypothesis, what is certified is a translation, nearly the hypothesis itself.
+
+**[barbtz1, barbtz2, bks], `bbsprop:pp`: yes in principle, ten dispatches or more [c]**, without anything in the library on convex sets of `ℝP³` or on limit sets (N70 § 4). Flows and smooth time functions do not shorten it. Not worth starting before the answer.
+
+### § 3. The rows where Lean can be put ahead of the answer
+
+**`bbsprop:example`.** Two readings of [p] l.3069–3070, « a subset of $M$ is obtained by a surgery on a spacetime without interaction »:
+- *without the slab:* [l] `GX.SurgeryExample.example_surgery` is the statement, for every `M̂`; no proof is left;
+- *with the slab* of l.3053–3059: a slice through `p₀` must be added, and the slab is to be proved.
+If the second is proved now, each answer closes the row the same day. **[r]** *Route, shorter than N69 § 5 and N70 § 4:* carry the slice, do not push it in `M̂`. A slice `S₀ ∋ p₀` has no other point in the closed cones of `p₀`; so it lies in `M′` off the cones and `Ψ` of `IsSurgery` carries it to `S₀⁰ ∋ p` in `M⁰`, which has particles only.
+  1. *`S₀⁰` is closed, edgeless and acausal in `M⁰`.* A causal curve of `M⁰` that leaves `S₀⁰` and enters a closed cone of `p` in `C` does not leave this cone in `M⁰`, the closed caps having been removed; one that avoids the cones is a curve of `M̂`. Then [l] `GX.AcausalSlice` applies to `M⁰` as it is: `C`, `S₋`, `S₊`, the slab `N⁰`, homeomorphic to `S × ℝ`.
+  2. *Back.* The corollary of § 7.2 ([l] `GX.AcausalSlice.surgery_corollary_of_isAcausal`, `GX.ConeSliceSmooth.cone_slice_smooth`) gives `C₀ ≅ C` off the cones, `C₀` cylindrical in `e(Σ)`. Put `M′ = (N⁰ ∖ cones) ∪ C₀ ⊆ M̂`: by [l] `GX.SurgeryExample.IsSurgery.unique` it is the surgery on `N⁰`. `M′ ≃ S × ℝ`: `C` and `C₀` are balls with the same sides, and `N⁰ ∖ C` is not changed. The retraction of `M̂` on `closure M′` asks that `S₀ → M̂` be a homotopy equivalence ([l] `GX.SliceHomotopy`, `IsNDR.isStrongDeformationRetract`), as for the remark.
+  Two dispatches, three if the homeomorphism `M′ ≃ S × ℝ` is long. *Riskiest:* the definition of a slice at an interaction, for which only « edgeless » at `p₀` needs a clause: every time-like curve of `e(Σ)` from a point of `I⁻(p₀)` near `p₀` to one of `I⁺(p₀)` meets `S₀`. *Would be refuted* by a causal curve of `M⁰` that leaves the closed cone of `p` inside `C`.
+  By the way, [p] l.3057: « a spacetime $\hat M$ homeomorphic to $\Sigma\times\mathbb R$ »; `Σ` is there the sphere of the lemma, and `S` is meant. A slip, to be added to the findings of § 7.2 if it is not there.
+
+**`bbsrem:pospos`.** [p] l.2167–2169: « if this surgery is performed in the positive way, so that $x$ and $y$ become positive tachyons ». The text defines « the positive way » by the sign of `x` and `y`, and [l] `Single.isPositiveGlue_iff` says that they are positive in the convention of record if and only if `λ > 0`, in the literal one if and only if `λ < 0`. **So N70's question 9 has no content of its own; OQ-179 decides it.** What is left is generality (« Pick up a photon $x$ », « one of these de Sitter components »), three dispatches, written in `λ`, hence independent of the answer. A ruling that these are symmetries, without proof, would mark a statement about one photon; the proofs are short.
+
+**`bbsrem:cuttachyon2`.** N70's question 6 has none either: in the convention of record the clause on a future-oriented ray holds and the other fails; in the literal one it is the reverse; both are compiled ([l] `IsCutGlueLink.bbsrem_cuttachyon2`, `IsCutGlueLink.bbsrem_cuttachyon2_reading`). OQ-179 decides which word is wrong.
+
+**`bbsrem:uniqueness_maximal_globally_hyperbolic`.** The statement of N70 § 5 stands. Existence and uniqueness of the maximal extension without interaction are now both in the library; this makes the contrast exact, and does not shorten the work: `S` Cauchy in the glued spacetime still asks for a relation at an interaction. *Safe whatever he answers:* only the gluing forwards, l.3053–3059, one dispatch, which no row states. Not proposed.
+
+### § 4. The targets, best first
+
+| target | file | what it does | now? |
+|---|---|---|---|
+| T-bbs-oq179-texts (master, no Lean) | — | rulings, rows, marks for « yes » on OQ-179: ten rows | **yes** |
+| T-bbs-s7-example-slice | `GX/BBS/SurgerySlice.lean` | § 3, step 1 | **yes** |
+| T-bbs-pospos-gamma-general | `GX/BBS/HSModelGamma.lean` | `bbsrem:pospos`, every `γ₀` | **yes** |
+| T-bbs-pospos-general | `GX/BBS/HSPosposGeneral.lean` | every photon, every parabolic | **yes** |
+| T-bbs-pospos-other-component | `GX/BBS/HSPosposOtherComponent.lean` | either component | **yes** |
+| T-bbs-s6-time-across-lines | `GX/Lorentz/TimeAcrossLines.lean` | second sentence of `bbslem:singstable` | **yes**, compiled |
+| T-bbs-s6-temporal-metric | `GX/Lorentz/TemporalMetric.lean` | § 2, 4, and the cylinder `−du dv` | **yes**, compiled in part |
+| T-bbs-s6-timelike-corners | `GX/Lorentz/TimelikeCorners.lean` | § 2, 2 | **yes** |
+| T-bbs-s6-particle-atlas | `GX/Lorentz/ParticleAtlas.lean` | the smooth structure on `M` | **yes** |
+| T-bbs-s7-example-slab | `GX/BBS/SurgerySlab.lean` | § 3, step 2; `bbsprop:example` | after the slice |
+| T-bbs-s6-wide-pasts | `GX/Lorentz/WidePasts.lean` | § 2, 1, the inclusion of pasts | after the corners |
+| T-bbs-s6-hawking-time | `GX/Lorentz/HawkingTime.lean` | § 2, 1 | after the pasts |
+| T-bbs-s6-metric-caps | `GX/Lorentz/MetricCaps.lean` | § 2, 3, the caps | after T-bbs-s6-temporal-metric |
+| T-bbs-s6-metric-time-smooth | `GX/Lorentz/MetricTimeSmooth.lean` | § 2, 3, the sum; `bbsthm:stabletime` | after the caps and Hawking |
+| T-bbs-s6-time-smooth-lines | `GX/Lorentz/TimeSmoothLines.lean` | smooth on the lines | after the atlas and T-bbs-s6-time-across-lines |
+| T-bbs-s6-singular-domination | `GX/Lorentz/SingularDomination.lean` | `g₀ ≺ g`; from `T` to a metric | after the line above |
+| T-bbs-s6-stablecausal-full | `GX/Lorentz/SingularStable.lean` | `bbsrem:stablecausal` | after Hawking and the domination |
+| T-bbs-s6-stable | `GX/Lorentz/SingularStableRegular.lean` | `bbslem:singstable` | last |
+
+The files are new and distinct. First wave: T-bbs-s7-example-slice, T-bbs-s6-time-across-lines, T-bbs-pospos-gamma-general, with T-bbs-oq179-texts beside. Second: the two other targets on `bbsrem:pospos`, T-bbs-s6-temporal-metric. Third: T-bbs-s7-example-slab, the corners, the atlas.
+
+**Is anything worth a dispatch without him?** Yes, of two kinds. Six dispatches put `bbsrem:pospos` and `bbsprop:example` where his answer closes them at once. Thirteen or fourteen prove § 6.3, three rows, with no answer at all: 46 becomes **49 of 68**, and no more can be had without him. If he answers soon, the second kind is still the only mathematics that no answer replaces.
+
+### § 5. The texts for the day of the answer
+
+*OQ-211.* Checked against the tree today: each passage to be replaced in a Lean file occurs exactly once.
+
+| piece | CAUCHY, YES | ACAUSAL, YES |
+|---|---|---|
+| ruling, remark | `T-bbs-s7-acausal-slice/AUDIT-1.json`, `if_answered.remark`, with the `text_edits` of `T-bbs-s7-slice-homotopy/AUDIT-1.json` | `T-bbs-s7-slice-homotopy/AUDIT-1.json`, `dec_row` |
+| row, remark | the same, `curation_notes_prefix`; the rest (`notes_edit`, `paper_findings_add`) in `T-bbs-s7-smooth-slices/AUDIT-1.json`, `if_oq211_a.curation` | the same file, `curation` |
+| mark, remark | `T-bbs-s7-smooth-slices/AUDIT-1.json`, `mark` and `strict_docstrings`, with the `text_edits` of its `AUDIT-2.json` | the same file, `mark` |
+| corollary: ruling, row, mark | `T-bbs-s7-acausal-slice/AUDIT-1.json`, `if_answered.corollary` | the same |
+
+(All under `lean-gx/campaign/`; `if_oq211_a` of `T-bbs-s7-surgery-cor` is superseded.) The mathematics is complete for both. The texts lack:
+1. *Both:* the numbers: DEC-338 and DEC-339 are taken; the next free one is DEC-340. `GX/Lorentz/CylindricalBasis.lean` l.33 still says « not ruled ». The corollary's `curation_new_row` must **replace** the row that now exists, not be added.
+2. *Both:* no `paper_findings` entry for the corollary says that l.3046 with « space-like » alone is not enough; it is in the ruling and in the notes only.
+3. *CAUCHY, YES:* `GX/Lorentz/SliceHomotopy.lean` l.7–8 says « not marked: what « a spacelike slice » is, is asked of the author »; no replacement is written. No finding on l.3035, that the slice is asked to be a Cauchy surface.
+4. *ACAUSAL, YES:* the headers of `GX/Lorentz/SmoothSlices.lean` (l.7–9) and of `GX/Lorentz/CylindricalRetract.lean` (l.10, l.47, SCOPE (a)) say that the row waits; the replacements written say that it is marked in `SmoothSlices`, which is right for CAUCHY only.
+None of these holds the mark; they are ten lines, to be written with it and reread.
+
+*OQ-179.* **Nothing is prepared.** No audit has an `if_answered` for it, though it holds ten rows. This is the cheapest useful thing to do now: T-bbs-oq179-texts.
+
+*Questions with no OQ row.* Questions 3 to 7 of § 6 are in N70 and here only. The register is the master's; the texts below can be copied.
+
+### § 6. One page for the author
+
+Each question takes one word. In order of what they release.
+
+1. **OQ-179. Is a tachyon, or a photon, called positive when it attracts light rays? YES / NO.**
+   In l.896–921 the circle `L` is the quotient of its cover by `δ^k g`, and « positive » is `gx ≥ x`. The holonomy as l.739 defines it, and the map by which one glues in § 3.7, are inverse to each other. YES: `g` is the gluing map.
+   *YES changes in the text:* a word at l.896–921 (and l.747–749), that `g` is the inverse of the factor of `ρ(γ₀)`; « past » becomes « future » at l.1310; `c₊` is positive, like `c`, at l.1235 and l.1429 (OQ-187). No theorem changes.
+   *Releases at once ten rows:* `bbsrem:positive_negative`, `bbsrem:positive_negative2`, `bbsrem:cheminsing`, `bbsdef:hs_surface_interaction_singular_line`, `bbscor:de_sitter_region_homeomorphic`, `bbscor:Lclosed`, `bbsprop:hyphyp`, `bbsthm:thierry`, `bbsrem:easy_construct_singular_hyperbolic`, `bbsrem:cuttachyon2` (with the word of l.1310 corrected); and `bbsrem:pospos` after three dispatches.
+   *Recommended:* YES, because with NO the proposition l.2056 and the theorem l.2175 are false as printed, by counterexamples, and with YES they are proved.
+   *NO releases nothing at once:* the definitions of record are reversed, and the passages where the text says « attracting » are the ones to correct.
+2. **OQ-211. In § 7.2: is « a spacelike slice » a Cauchy surface? CAUCHY / ACAUSAL. Are the singular lines there massive particles only? YES / NO.**
+   *Releases* `bbsrem:itemize_spacelike_slice_through` and `bbscor:hs_sphere_lemma_surgery_key_spacetime`, with either first word, if the second is YES.
+   *Recommended:* CAUCHY, YES, because the second sentence of the remark is then true as soon as « open retract » is read as an open slab, and it is not for an acausal slice.
+3. **May l.1171–1174 (Gott and others) and l.1394–1402 (Matschull) be left out, as reports on the literature? YES / NO.**
+   *Releases* `bbsrem:masspositive`, certified for its mathematics, and takes `bbsrem:kind_singularity_appears_several` out of the count.
+   *Recommended:* YES, because these lines report results of other papers, and no proof here uses them.
+4. **In the proposition l.3062, does « obtained by a surgery » include that `M′` is a slab `S × ℝ`? SLAB / LOCAL.**
+   *SLAB:* « a space-like slice passes through the interaction » is added to the hypotheses; some `M̂` have none. *LOCAL:* the statement stays as printed, and is proved for every `M̂`.
+   *Releases* `bbsprop:example`: LOCAL at once, SLAB after two or three dispatches, which are proposed now.
+   *Recommended:* SLAB, because l.3053–3059 define the surgery with it, and the proof l.3084 uses the retract.
+5. **Is « uniqueness is no longer true » (l.2767) established by two globally hyperbolic extensions of one spacetime, one with an interaction, that have no common extension? YES / NO.**
+   *Releases* `bbsrem:uniqueness_maximal_globally_hyperbolic` after four or five dispatches; NO leaves it open, since no maximal extension is known to exist when interactions are allowed.
+   *Recommended:* YES, because this is what the surgery of § 7 gives, and what the remark says it gives.
+6. **May the proposition l.3243 be certified with the theorems it cites on `Ω` ([barbtz1, barbtz2, bks]) as hypotheses, named? YES / NO.**
+   *Releases* nothing at once; `bbsprop:pp` after four dispatches or more, instead of ten or more.
+   *Recommended:* YES, because the text says « it is proved » of them, and what the paper adds is the singular lines.
+7. **May the theorem l.1832 be left out of the count, as a theorem of [cpt]? YES / NO.**
+   *Takes out* `bbsthm:converse`.
+   *Recommended:* YES, because its proof is « a direct translation » of a theorem that is not in Lean and is out of reach.
+
+*No longer to be asked.* OQ-175: both halves are to be proved, § 2. OQ-193: useful only if 1 is NO; YES to it would then release the two corollaries of § 5. OQ-176: with 1, wording only. N70's questions 2 (for `bbsthm:stabletime`), 6 and 9: § 2, § 3.
+
+With the recommended words: 46 now; **59** the same day (ten, two, one), of 66, once the texts of 1 are written; 61 after the six dispatches of § 3; 64 with § 6.3; `bbsrem:uniqueness_maximal_globally_hyperbolic` and `bbsprop:pp` last.
+
+### What would settle this entry
+
+- **§ 2:** the three compiled files audited; the null cylinder compiled; for the theorem on manifolds, one cap at one point of a metric whose cones vary. *Refuted* by a time function of `M*` for which `S_a` has a causal curve from a point of a line to itself or to another point of `S_a`; the compiled `key` excludes it.
+- **§ 3:** `S₀⁰` acausal in `M⁰`, compiled. *Refuted* as said there.
+- **§ 5:** the texts for OQ-179, written and reread by a second auditor.

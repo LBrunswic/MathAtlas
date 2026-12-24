@@ -3191,3 +3191,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 4eccef50, ledgers 457db1d2
 - wall time: 07:07–07:26; agents in parallel: 2
 - next: a planning run on the 22 rows left
+
+## 2026-12-24 07:43 · plan (sixty-fourth of bbs)
+- roadmap-planner: N71 of papers/bbs/NOTES-3+1.md. Of the 22 open rows, 13 wait on one word of the author with no proof left, 6 on a word and proofs, 3 (§ 6.3: bbsthm:stabletime, bbsrem:stablecausal, bbslem:singstable) on proofs only, thirteen or fourteen dispatches [c]. The second sentence of bbslem:singstable is compiled in a probe.
+- by hand, to be compiled (T-bbs-s6-temporal-metric): the cited input of § 6.3 is false with the time functions of DEC-259 (c), which may be constant along light-like curves; OQ-175 is to be corrected then.
+- questions of N71 § 6 registered: OQ-212 to OQ-216; with OQ-179 and OQ-211 they are the whole list for the author, one word each.
+- next: wave of 3: T-bbs-s7-example-slice, T-bbs-s6-time-across-lines, T-bbs-pospos-gamma-general, with T-bbs-oq179-texts (active)
