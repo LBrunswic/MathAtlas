@@ -2041,3 +2041,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - next: what is left without a ruling is small; the loop waits for the author's answers
 - hub gate after this entry: red once by this loop's own work, three counts in tests/test_programme.py which follow the size of the ladder (26 keys, 49 rules with no_null_cut); fixed in c904f64a, then green; pushed after the green verdict. For the next node: update those counts in the graduation commit.
 - the loop stops here: what is left waits on the author's answers (page 1 of reports/programme/2026-12-24) or on lean-gx. The one target that waits on neither, T-abs-inextensible-nested-mono, is research that no row needs.
+
+## 2026-12-24 · in session with the author · DEC-341, DEC-343; T-cone-causality, T-cone-local-closedness
+- DEC-341: OQ-208 (a); rem:hypotheses_proposition_prop_gx is marked, « On E≥0-manifolds, every branched (G,X)-morphism is a strong morphism of topological spacetimes ».
+- DEC-343: cone field causality is a layer of the hierarchy, between the topological spacetimes and the metrics, after the author's remark that the closure property is the one of Fathi-Siconolfi and Bernard-Suhr.
+- T-cone-causality: the causality of a pair of cone fields (open in closed), ≤ by locally Lipschitz curves; it glues; pullbacks, time reversal, monotonicity; Minkowski space is one; the limit of causal curves is causal. OQ-217: ≪ where no open cone fits (BTZ lines); recommended (B).
+- T-cone-local-closedness: without full cones the hypothesis of DEC-148 is automatic, in its reading by one open U; it fails with full cones. ≤_M itself need not be closed (irrational flow, by hand).
+- by hand, not in Lean: the closed hull of the regular cones is regular on the lines of E_kappa and E_0, and the whole space at a Misner point (T-loc-singular-cone-hull).
+- closed statements: ett 97 of 136, the others unchanged
+- gates: lean-causal ✓ (22645), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- next: T-cone-metric-instance, T-loc-singular-cone-hull
