@@ -3182,3 +3182,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 22a8f9c6, ledgers 153bd36c
 - wall time: 06:28–07:07; agents in parallel: 3
 - next: two audits of T-bbs-s6-lens-foliation, for the mark of bbscor:splitting
+
+## 2026-12-24 07:26 · wave of 1 · T-bbs-s6-lens-foliation
+- T-bbs-s6-lens-foliation: closed; bbscor:splitting is marked, bucket A, under DEC-339. Closure of bbs 46 of 68. Two independent audits (minor, minor), the second auditor read the Lean and the texts of the first (minor). With it T-bbs-s6-splitting-lenses and T-bbs-s6-cauchy.
+- findings, by hand, public with the row: the coordinates of § 6.1 centred at all the points of a line are not a C² atlas there (both auditors, explicit charts, recomputed by the master); minus the gradient of a time function; slips.
+- ruling (delegated): DEC-339.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 4eccef50, ledgers 457db1d2
+- wall time: 07:07–07:26; agents in parallel: 2
+- next: a planning run on the 22 rows left
