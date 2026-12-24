@@ -1,0 +1,178 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-singular-domination",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/SingularDomination.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/SingularDomination.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/SingularDomination.lean": "f1dca7e71abc985e6e105d909d4d7f28bb42495b218e2851d1b0f330774acc1e"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true: the file and a copy renamed by the graduation rules, no message",
+  "#print axioms on all 97 theorems, defs and structures: standard only",
+  "lake build GXScaffold.Lorentz.SingularDomination: ok"
+ ],
+ "target_status": {
+  "status": "closed",
+  "note": "definition and clauses (1), (2), (3) of the title, for all cone angles < 2 pi ((2) for any angles); and the statement of T-bbs-s6-stablecausal-full.",
+  "decls": {
+   "definition of g0 < g": [
+    "GX.SingularDomination.IsFutureVec",
+    "GX.SingularDomination.IsCausalVec",
+    "GX.SingularDomination.SingDominates"
+   ],
+   "g0 stably causal": [
+    "GX.SingularDomination.IsSingStablyCausal",
+    "GX.SingularDomination.IsStablyCausalFor"
+   ],
+   "(1)": "GX.SingularDomination.exists_metric_between",
+   "(2)": "GX.SingularDomination.exists_orientation_timeFunction",
+   "(3)": "GX.SingularDomination.isStablyCausalFor_of_isSmoothTimeFunctionOn"
+  }
+ },
+ "definition_checked": {
+  "words": "l.2408-2410 extend the definition of l.2382 (every causal tangent vector for g is time-like for g') to g0; l.2404-2405: the null cones of g0 degenerate along the singular lines to half-lines tangent to the line.",
+  "regular points": "v is future causal if it is so in the coordinates (t, y) of every chart of record to uAdS3 (TimeStep.IsFutureCausal); one chart is enough, isFutureVec_iff_ads.",
+  "points of the lines": "dt(v) >= 0 and dzeta(v) = 0 in every chart into a P_theta; one chart is enough, isFutureVec_iff_line; these are the multiples >= 0 of the velocity of the line, isFutureVec_iff_velocity.",
+  "ground": "for angles < 2 pi this is the closure in TM of the regular cones, isFutureVec_iff_mem_closure: the half-line is a theorem, not only a convention.",
+  "consumers": "T-bbs-s6-stablecausal-full: done to the end here. T-bbs-s6-stable: see consumers_need."
+ },
+ "labels": [
+  {
+   "label": "bbsrem:stablecausal",
+   "tex_lines": [
+    2402,
+    2419
+   ],
+   "status": "partial",
+   "marked": false,
+   "status_note": "statement proved in full for cone angles < 2 pi; partial until it is proved for every cone angle, T-bbs-s6-stablecausal-full. The theorem for these angles: GX.SingularDomination.isStablyCausalFor_iff (both implications and the C^infinity time function, DEC-340 (d)), with exists_metric_between (l.2414), isFutureVec_iff_mem_closure and isFutureVec_iff_velocity (l.2404-2405).",
+   "decls": [
+    "GX.SingularDomination.isStablyCausalFor_iff",
+    "GX.SingularDomination.IsStablyCausalFor",
+    "GX.SingularDomination.SingDominates",
+    "GX.SingularDomination.exists_metric_between",
+    "GX.SingularDomination.IsSingStablyCausal.exists_timeFunction",
+    "GX.SingularDomination.isFutureVec_iff_mem_closure",
+    "GX.SingularDomination.isFutureVec_iff_velocity",
+    "GX.SingularDomination.isStablyCausalFor_instance",
+    "GX.SingularDomination.largeAngle_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a singular AdS manifold, massive particles only, no interaction (l.2276-2277)",
+     "here": "IsMassiveParticleStructure, kappa = -1: cone angles < 2 pi",
+     "note": "for an angle > 2 pi the statement is false in this structure, largeAngle_instance"
+    },
+    {
+     "paper": "no separation or countability axiom printed",
+     "here": "T2Space M, SecondCountableTopology M",
+     "note": "as DEC-338 (a)"
+    },
+    {
+     "paper": "some differentiable atlas (l.2403)",
+     "here": "GX.ParticleAtlas.smoothStructure",
+     "note": "a choice of atlas, coordinates (t, zeta), t the static time"
+    },
+    {
+     "paper": "g a smooth regular metric; g' smooth, chronological",
+     "here": "same",
+     "note": "LorentzMetric on all of M, lines included; DEC-336"
+    },
+    {
+     "paper": "time function",
+     "here": "IsTimeFunctionFor, continuous",
+     "note": "DEC-338 (b), DEC-340 (a)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2405-2413: for a cone angle > 2 pi (negative mass, m < 0) the equivalence is false in the structure used here: no smooth metric dominates g0 (singDominates_false), although (M, g0) can have a time function (largeAngle_instance, compiled); the half argued in the text, stably causal => time function, is then empty. Section 6 (l.2276) says only massive particles, and l.535 calls massive every time-like line; section 6.1 (l.2295-2300) describes angles < 2 pi only. This depends on the smooth structure: with |zeta| = tan(sigma/2) in the place of tan(sigma/2)^(2 pi/theta) the equivalence holds for all angles, by hand. By hand, in the printed coordinates, where the cones are |dzeta| <= |zeta|^m dt/(1-m), l.2310, they do not degenerate either: they open to a half-space for m < 0 instead of degenerating.",
+    "l.2404-2405, by hand: for the cone angle 2 pi (m = 0) the cones do not degenerate at the line, g0 being a regular metric there.",
+    "l.2404-2405 is true for all angles < 2 pi: isFutureVec_iff_mem_closure."
+   ],
+   "questions": [
+    "Answered by the master: any cone angle; for an angle >= 2 pi the exponent of zeta is to be changed, T-bbs-s6-stablecausal-full.",
+    "Answered: a tan(sigma/2)^b with b > 1 at the cone angles of M serves; 2 pi/theta, the printed one, for theta < 2 pi."
+   ]
+  },
+  {
+   "label": "bbslem:singstable",
+   "tex_lines": [
+    2422,
+    2427
+   ],
+   "status": "partial",
+   "marked": false,
+   "status_note": "first sentence proved with g0 on M* given by its causal vectors, isStablyCausalFor_iff_reg; that g0 on M* is a LorentzMetric is not constructed.",
+   "decls": [
+    "GX.SingularDomination.isStablyCausalFor_iff_reg",
+    "GX.SingularDomination.isSingStablyCausal_iff_metric"
+   ],
+   "hypotheses": [
+    {
+     "paper": "as bbsrem:stablecausal",
+     "here": "cone angles < 2 pi",
+     "note": "for an angle > 2 pi the « if » is false in this structure: M* has a time function; the failure on M is compiled (largeAngle_instance), the stable causality of M* there is by isStablyCausalFor_iff applied to M*, which has no line, not stated as one theorem"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The same angle condition is needed for the « if » of the first sentence."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  {
+   "decl": "GX.SingularDomination.isStablyCausalFor_instance",
+   "what": "R x HypPlaneCone theta, 0 < theta < 2 pi, without one point of its particle: T2, second countable, a singular line, massive, not globally hyperbolic, g0 stably causal on M and on M*, metrics g0 < g < g' with g' chronological. All in one statement."
+  },
+  {
+   "decl": "GX.SingularDomination.adsQuadric_isStablyCausalFor_false",
+   "what": "AdS3, the quadric: hypotheses met, g0 not stably causal; both sides false"
+  },
+  {
+   "decl": "GX.SingularDomination.largeAngle_instance",
+   "what": "the same M with theta > 2 pi: a time function exists, g0 is not stably causal"
+  }
+ ],
+ "not_proved": [
+  "The cone angle 2 pi: not treated; the hypothesis is strict."
+ ],
+ "consumers_need": {
+  "T-bbs-s6-stablecausal-full": "every cone angle, with another exponent of zeta for the angles >= 2 pi; see its block in roadmap.toml.",
+  "T-bbs-s6-stable": "a LorentzMetric G on M* = A.regOpens, for smoothStructure of A.restrictOpens A.regOpens, with G.IsCausal v iff IsCausalVec v (pull back the form of uAdS3 by the charts; independence of the chart and smoothness). Then isSingStablyCausal_iff_metric and isStablyCausalFor_iff_reg give the first sentence in the printed notions; no time orientation of G is needed for it. Estimate 100 to 200 lines [c]."
+ },
+ "route_notes": "That of the block. exists_vertField is not used. isTimeFunctionFor_of_inc is copied from the unaudited source of T-bbs-s6-time-smooth-lines/AUDIT-1.json, with isTimeFunctionFor_of_reg, exists_first_step_in, exists_strict_of_inc; proofs unchanged, compiled here. contMDiffAt_pullback repeats the proof of GX.MetricDomination.contMDiff_pullback at one point.",
+ "extra_decls": [
+  "GX.SingularDomination.isTimeFunctionFor_of_inc",
+  "GX.SingularDomination.isTimeFunctionFor_of_reg",
+  "GX.SingularDomination.exists_small_form",
+  "GX.SingularDomination.exists_chart_closed",
+  "GX.SingularDomination.zeta_estimate",
+  "GX.SingularDomination.norm_fderiv_stereo",
+  "GX.SingularDomination.norm_fderiv_branch",
+  "GX.SingularDomination.contMDiffAt_pullback",
+  "GX.SingularDomination.exists_orientation",
+  "GX.SingularDomination.isIncAt_iff"
+ ],
+ "kb_proposals": [
+  "State lemmas on a spacetime with particles for any [ChartedSpace (R x C) M] with atlas = smoothAtlas A, and specialise with rfl: no letI in the proofs.",
+  "In namespace GX, IsFutureCausal is ambiguous with GX.IsFutureCausal (BTZ): write TimeStep.IsFutureCausal; the ambiguity shows as an isDefEq timeout.",
+  "Sections of the bundle of bilinear forms on TangentSpace need set_option maxSynthPendingDepth 3; without it type class synthesis times out.",
+  "Under open scoped ContDiff the letter omega is a token and cannot be a binder.",
+  "A smooth section of forms between two bounds on a closed cone field: exists_contMDiffSection_forall_mem_convex_of_local, with local existence by compactness of the sphere (SingularDomination.exists_small_form)."
+ ],
+ "notes": "The module was built once with lake build; the check for another build ran just before it but I did not wait on its result. No other file was touched."
+}

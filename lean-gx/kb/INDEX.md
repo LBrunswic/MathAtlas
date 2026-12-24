@@ -1309,3 +1309,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1304](entries/1304-regularity-of-achronal-causal-curves-wit.md) | pattern | Regularity of achronal causal curves without geodesics: the parallelogram law |
 | [1305](entries/1305-to-prove-that-a-function-with-a-corner-i.md) | pattern | To prove that a function with a corner is a time function when the cones vary |
 | [1306](entries/1306-to-make-a-time-function-smooth-or-of-a-g.md) | pattern | To make a time function smooth or of a given form near a locus, take the smooth maximum with a second one that wins there and loses at the edge |
+| [1307](entries/1307-a-flow-along-a-singular-locus-compute-it.md) | pattern | A flow along a singular locus: compute it in the chart, and propagate C^∞ from the diagonal |
+| [1308](entries/1308-to-move-a-statement-on-a-double-to-a-glu.md) | pattern | To move a statement on a double to a glued surface, prove one HS-isomorphism that is a homeomorphism; situation (4) of the classification then comes in one step |
+| [1309](entries/1309-at-a-point-p-of-ds-use-two-null-forms-an.md) | pattern | At a point p of dS² use two null forms and B(p, ·): the group Γ_p multiplies them by e^a and e^{−a}, and no orientation is needed |
+| [1310](entries/1310-a-smooth-metric-that-dominates-the-singu.md) | pattern | A smooth metric that dominates the singular g₀, and the converse: SingularDomination |
+| [1311](entries/1311-the-c-structures-of-a-spacetime-with-par.md) | pattern | The C^∞ structures of a spacetime with particles have an exponent: ExponentAtlas |
+| [1312](entries/1312-to-state-a-lemma-on-tangent-vectors-of-a.md) | pattern | To state a lemma on tangent vectors of a spacetime with particles, take any ChartedSpace with atlas = smoothAtlasB β A |
+| [1313](entries/1313-to-change-the-modulus-of-a-chart-coordin.md) | pattern | To change the modulus of a chart coordinate, compose with ζ ↦ |ζ|^{s−1} ζ |
+| [1314](entries/1314-to-compile-a-graduated-copy-of-a-scaffol.md) | pattern | To compile a graduated copy of a scaffold file outside the package |

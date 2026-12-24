@@ -105,8 +105,8 @@ white hole–black hole half (l.2233–2253) and the mark (DEC-294) are in `GX.L
 * **(c)** The second alternative of case (2) (a disc with an extreme BTZ-like point removed) is
   not realised here but in `GX.Lorentz.ThierryExtreme`. The Big Crunch side of case (3) is in `GX.Lorentz.ThierryCrunch`, case (4) in
   `GX.Lorentz.ThierryWhiteBlack`; neither is in this file.
-* **(d)** The identification of `𝔢(L)` with the paper's `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` is not
-  formalized (`GX.BBS.HSBTZSphere` SCOPE (a)); the paper's `U` contains `ℍ²₋`, which is the sign
+* **(d)** The identification of `𝔢(L)` with the paper's `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` is not in this
+  file: `GX.PrintedCut.sigma_eq` (`GX.BBS.WhiteBlackCut`) (`GX.BBS.HSBTZSphere` SCOPE (a)); the paper's `U` contains `ℍ²₋`, which is the sign
   `ε = false` (`.btzFuture`) here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at

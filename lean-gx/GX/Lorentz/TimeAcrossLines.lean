@@ -64,13 +64,14 @@ strict near `z`; the sum of countably many steps is the time function.
   increases strictly. A continuous `T` would be constant along the null segment from `(1, 0, y)` to `(3/2, −1/2, y)`.
 * **(b) On the lines** `T` is continuous and strictly increasing, and no smoothness of `T` is claimed there. The text asks
   more: l.2426 prints « a smooth time function » on `M`, and l.2404–2405 give `M` a differentiable structure, the lines
-  included. DEC-339 (a) reads an undefined « ≈ » and does not apply. It is proved in `GX.TimeSmoothLines`.
+  included. It is proved in `GX.TimeSmoothLines`.
 * **(c) « Time function »** is not `Causal.Causality.IsTimeFunction` alone, which asks a strict increase along the
   time-like curves only (DEC-259 (c)). The functions on `M` found here are both.
 * **(d) Repeated text.** The proof of `exists_timeStep_of_isSided` is that of `GX.TimeStep.exists_timeStep_of_isCap`, which
   is stated for a Cauchy surface `S` and uses only its two sides; those of `exists_sum_of_timeSteps` and
   `isTimeFunction_of_strict` are taken from `GX.SmoothTimeFunction`. The strict files are not changed.
-* **(e) Not here**: the first sentence of the lemma, stable causality, `bbsthm:stabletime`, `bbsrem:stablecausal`.
+* **(e) Not here**: the first sentence of the lemma, stable causality, `bbsthm:stabletime`, `bbsrem:stablecausal`
+  (`GX/Lorentz/MetricTimeSmooth.lean`, `GX/Lorentz/SingularDomination.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin, through the
 strict imports (DEC-33).

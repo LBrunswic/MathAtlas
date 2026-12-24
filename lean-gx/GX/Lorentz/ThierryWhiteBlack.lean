@@ -9,14 +9,14 @@ Target `T-bbs-wbh-realised` (`roadmap/roadmap.toml`; kind `research`, paper `bbs
 (`bbsrem:easy_construct_singular_hyperbolic`, second sentence on). Imports the strict
 `GX.Lorentz.DSTriangleApex` only (DEC-33). **0 `sorry`**, standard axioms only.
 
-`bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — partial, not marked: the
-construction in `Σ_m` (l.2234–2250) is not here. Proved, the remark's two existence claims (DEC-294): (i) singular hyperbolic spheres, the
+`bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — not marked here: the
+construction in `Σ_m` (l.2234–2250) is in `GX.BBS.WhiteBlackCut`. Proved, the remark's two existence claims (DEC-294): (i) singular hyperbolic spheres, the
 double of a hyperbolic triangle, a Big Bang (`GX.HypTriangle.double_thierryBigBang`, strict
 `GX.Lorentz.ThierryRealised`) and, through the antipode, a Big Crunch
 (`GX.HypTriangle.double_thierryBigCrunch`, strict `GX.Lorentz.ThierryCrunch`); (ii) here, a white hole
 with a BTZ black hole and a tachyon of positive mass (`IsPositiveGlue`: a convention, OQ-179 is
-open), the double of a de Sitter triangle. The identification of that double with the printed
-quotient of `Σ_m` (l.2234–2250) is not claimed (SCOPE (b)).
+open), the double of a de Sitter triangle. The printed surface is that double:
+`GX.PrintedCut.glued_isIso`.
 
 `bbsthm:thierry` is **not marked** (the classification is not proved here; `GX.BBS.HSThierryCases` SCOPE (a)). The case
 predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; case (4) is
@@ -78,7 +78,7 @@ predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; c
 | « a white hole corresponding to `q̄′` » (l.2251) | ✓ `IsPastBTZLikeAt (dsKite.vertex 2)` |
 | « a tachyon of positive mass corresponding to `q̄` » (l.2251) | ✓ `.spacelike false 2`, `IsPositiveGlue`; ⚠ library-negative |
 | « singular hyperbolic spheres, i.e. Big Bang or Big Crunch: … the double of a hyperbolic triangle » (l.2232–2233) | ✓ not in this file: `GX.HypTriangle.double_thierryBigBang` (`ThierryRealised`), `GX.HypTriangle.double_thierryBigCrunch` (`ThierryCrunch`), every hyperbolic triangle |
-| the cut-and-glue in `Σ_m` (l.2234–2250) | ✗ put aside by DEC-294: the double is the construction of record (SCOPE (b)) |
+| the cut-and-glue in `Σ_m` (l.2234–2250) | not in this file: `GX.BBS.WhiteBlackCut` (SCOPE (b)) |
 | the target: `dsRegions = {univ}`, the other cases excluded | ✓ `dsRegions_double`, `thierry_cases_pairwise_exclusive` |
 | the target: « no CCC: the time coordinate of `dsHat ∘ fold` strictly increases along future causal curves » | ✓ `fold_time_local`, `noCCC_double` |
 | the target: « no link of degree `≥ 4` » | ✓ `noHighDegreeAt_double` |
@@ -92,8 +92,7 @@ predicates are those of `GX.BBS.HSThierryCases`, read as ruled by **DEC-293**; c
   (`GX.SingularHSStructure.IsApexLink.linkType_eq`, `GX.BBS.HSApexDegreeZero`, not imported). This does
   not settle OQ-176.
 * **(b) The quadrilateral of the paper** (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing)
-  is not formalized; the double is its reading (N52 § 1 [r], `GX.Lorentz.DSTriangleDouble`
-  SCOPE (b)).
+  is in `GX.BBS.WhiteBlackCut`, HS-isomorphic to the double.
 * **(c) Positivity.** The library's `IsPositive` fails at the tachyon of every double
   (`noIsPositive_double`); the printed « tachyon of positive mass » holds in the paper's
   convention only (`IsPositiveGlue`, DEC-250 (b), `GX.BBS.HolonomyBridge`).

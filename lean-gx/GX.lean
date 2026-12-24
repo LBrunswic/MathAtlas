@@ -403,6 +403,7 @@ import GX.Lorentz.DSTriangleDouble
 import GX.Lorentz.DSTriangleCircles
 import GX.Lorentz.DSTriangleApex
 import GX.Lorentz.ThierryWhiteBlack
+import GX.BBS.WhiteBlackCut
 import GX.Lorentz.StaticDomainCauchy
 import GX.Lorentz.FuchsianPrinted
 import GX.Lorentz.MetricDomination
@@ -441,6 +442,9 @@ import GX.BBS.SurgerySlice
 import GX.Lorentz.SliceHomotopy
 import GX.Lorentz.TimeAcrossLines
 import GX.Lorentz.TimeSmoothLines
+import GX.Lorentz.ExponentAtlas
+import GX.Lorentz.SingularDomination
+import GX.Lorentz.SplittingSmooth
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

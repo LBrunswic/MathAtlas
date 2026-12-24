@@ -54,7 +54,7 @@ one. The tubes are a locally finite family; one takes them one after the other.
 | « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`: not printed, visible hypotheses, the class of DEC-338 (a) |
 | the regular part `(M*, g₀)` | ✓ `A.restrictOpens A.regOpens`, with its own causal curves |
 | « time function » (l.2375–2376) | ✓ as in `GX.TimeAcrossLines`, DEC-338 (b); ⚠ « continuous » is added, see (a) |
-| « smooth » (l.2426), on `M` | ⚠ `ContMDiff … ∞ T` on `M`, for `GX.ParticleAtlas.smoothStructure`: a choice of atlas, not ruled, see (b) |
+| « smooth » (l.2426), on `M` | ⚠ `ContMDiff … ∞ T` on `M`, for `GX.ParticleAtlas.smoothStructure`: a choice of atlas, not ruled for this row, see (b) |
 | « admits … if and only if … admits » | ✓ the two directions; nothing is asked of the time function of `M*` near the lines |
 | « Therefore », by stable causality and the cited theorem (l.2394–2399, l.2413) | ✓ neither is used |
 
@@ -65,14 +65,16 @@ one. The tubes are a locally finite family; one takes them one after the other.
 * **(b) The structure** is that of `GX.ParticleAtlas`, `(t, ζ)` about the lines, `t` the static time. It is a choice, to be
   ruled with the mark of the row: for `θ < 2π` the printed coordinates, centred at every point of a line, are not a
   differentiable atlas (l.2312–2313, l.2404), see below. Near the lines `T` is a function of `t` alone, so
-  another modulus of `ζ` changes nothing. In one printed chart, centred at a point of the line (l.2288–2305), the static
+  another modulus of `ζ` changes nothing (compiled: `IsSmoothTimeFunctionOn.contMDiffB`, `GX/Lorentz/ExponentAtlas.lean`). In one printed chart, centred at a point of the line (l.2288–2305), the static
   time is a function of `t` and `|ζ|^{θ/π}`, by hand, so `T` need not be `C^∞` there; these charts are not `C²` compatible
   with one another for `θ < 2π` (`GX.ParticleAtlas.printed_incompatible`).
-* **(c) At the points of the lines** « `dT(v) > 0` » is said of the vectors with `dt(v) > 0`; no cone is defined there in Lean.
+* **(c) At the points of the lines** « `dT(v) > 0` » is said of the vectors with `dt(v) > 0`; no cone is defined here; it is in
+  `GX/Lorentz/SingularDomination.lean`, `IsFutureVec`.
   The printed one is the half-line of `∂_t` (l.2404–2405), and `dT(∂_t) = c > 0`.
 * **(d) The splitting.** `F` of `exists_splitting_isSmoothTimeFunctionOn` is a homeomorphism, `C^∞` off the lines. Its smoothness at
-  the lines is not stated.
-* **(e) Not here**: the first sentence of the lemma, stable causality.
+  the lines is not stated here; `GX.SplittingSmooth.exists_isSplitting_diffeomorph` gives, for such a `T`, an `F` which is a
+  diffeomorphism.
+* **(e) Not here**: the first sentence of the lemma, stable causality (`GX/Lorentz/SingularDomination.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin, through the
 strict imports (DEC-33).
@@ -1004,7 +1006,7 @@ theorem exists_isSmoothTimeFunctionOn_of_isGloballyHyperbolicFor [T2Space M] [Se
   exists_isSmoothTimeFunctionOn_cauchy hA (hG.imp fun _ h => isTopCauchySurfaceFor_of_record h)
 
 /-- **Such a `T` is the time of a splitting `M ≈ T⁻¹(0) × ℝ`** of `GX.ParticleSplitting`. The smoothness of `F` is that of
-`IsSplitting`, off the lines. -/
+`IsSplitting`, off the lines; at the lines too: `GX.SplittingSmooth.exists_splitting_diffeomorph`. -/
 theorem exists_splitting_isSmoothTimeFunctionOn [T2Space M] [SecondCountableTopology M]
     (hA : A.IsParticleStructure) (hG : A.IsGloballyHyperbolicFor C) :
     ∃ (T : M → ℝ) (F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ), IsSmoothTimeFunctionOn hA T ∧ C.IsCauchyTimeFunction T ∧

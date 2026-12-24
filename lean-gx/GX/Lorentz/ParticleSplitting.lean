@@ -5,9 +5,11 @@ import GX.Lorentz.SmoothTimeFunction
 /-!
 # BBS § 6.4: a globally hyperbolic singular AdS spacetime with particles is `S × ℝ`, along singular or time-like lines
 
-* **`bbscor:splitting`** — `colI_v1.tex:2552` — `exists_splitting_of_isGloballyHyperbolicFor`.
+* `bbscor:splitting` — `colI_v1.tex:2552` — `exists_splitting_of_isGloballyHyperbolicFor`, « ≈ » being a homeomorphism, `C^∞`
+  off the lines. The statement of record is `GX.SplittingSmooth.exists_splitting_diffeomorph` (DEC-344): a diffeomorphism,
+  the points of the lines included.
 
-In the readings of record DEC-339. Target `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, paper `bbs`). `l.` is a
+In the readings DEC-339, of which (a) is replaced by DEC-344. Target `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, paper `bbs`). `l.` is a
 line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only.
 
 > If `(M, g₀)` is globally hyperbolic, there is a decomposition `M ≈ S × ℝ` where every level `S × {∗}` is a
@@ -65,9 +67,9 @@ used. The differential of the flow is the flow on the frames, whence `C^∞` by 
 
 ## SCOPE (disclosed)
 
-* **(a) `≈`** (DEC-339 (a)). The proof says « diffeomorphism » (l.2569). `F` is one off the lines. At the points of the
-  lines it is a homeomorphism, and no smoothness is claimed there, for the coordinates `(ζ, t)` of l.2302 or others:
-  `T` is only known to be continuous there, and a space-like surface has there the clauses of l.2368, none on smoothness.
+* **(a) `≈`**. The proof says « diffeomorphism » (l.2569). `F` is one off the lines. At the points of the lines it is a
+  homeomorphism, and no smoothness is claimed here: `T` is only known to be continuous there. For the `C^∞` structure of
+  `GX.ParticleAtlas` there are `T` and `F` for which `F` is a diffeomorphism, the lines included: `GX.SplittingSmooth`.
 * **(b) `S`** is not introduced in the statement. Here it is a level of `T`, a Cauchy surface of record, `C^∞` off the
   lines. For any other Cauchy surface, `IsSplitting.exists_homeomorph_onto`, a homeomorphism; smoothness is not stated.
 * **(c)** `exists_isLineChart` repeats the construction of `GX.SlicePush.exists_isStaticChart_singular`, for one more

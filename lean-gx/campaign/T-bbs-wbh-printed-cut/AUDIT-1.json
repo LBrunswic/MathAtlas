@@ -1,0 +1,361 @@
+{
+ "target": "T-bbs-wbh-printed-cut",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean construction is the printed one, clause by clause, with no hidden hypothesis; the counterexample is right. One hand claim of the report was too strong, a few printed clauses were missing and the situation (4) was said of the double only; all repaired here.",
+ "row_verdict": "With YES to OQ-179: A, the eleventh row, 47 to 58 of 68 (48 to 59 if bbsrem:stablecausal is marked first). Every sentence of l.2231-2251 is then in Lean, with l.2242-2243 corrected and l.2243-2249 read for the well-chosen q' of l.2249. With NO: partial; two corrections to be accepted by the author, « positive » at l.2251 and l.2242.",
+ "further_round_needed": true,
+ "further_round_reason": "lean_edits add about 400 lines of Lean written by this auditor (four_regions, circles_invariant, arcI_component, IsPair.exists_rays, example_three_of_homeo, and new statements of glued_example and printed_construction): another reader should check these statements, and FINAL-3.json. Nothing else is left.",
+ "labels": [
+  {
+   "label": "bbsrem:easy_construct_singular_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "not marked, status partial, disclosed. With YES to OQ-179: A, the eleventh row, 47 to 58 of 68 (48 to 59 if bbsrem:stablecausal is marked first). Every sentence of l.2231-2251 is then in Lean, with l.2242-2243 corrected and l.2243-2249 read for the well-chosen q' of l.2249. With NO: partial; two corrections to be accepted by the author, « positive » at l.2251 and l.2242."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 16-23 lake env lean -DwarningAsError=true, on the file as delivered (77 s), on the edited file, and on the edited file with the YES header; #print axioms on 22 declarations before and 17 after the edits. The graduation renaming changes nothing in the file. Header ends at character 6903 (6977 with YES). No public name starts with not_; no clash, GX.PrintedCut is new."
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean": {
+   "before": "b265256c5ba42db3f59e1223a4c2cd954a5c5e576c9456b040640ffdc83e3b57",
+   "after": "17edbac58dc4250475b3ff6cdafdf4edb177288269d9dd327c806c0ef0637bce"
+  },
+  "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json": {
+   "before": "09a813c3ce270b4a691ccfaa13751949fdb00a554efe639b404c50e398839173",
+   "after": "49dd002015baa660fd86e07e88751c32d7529b778716bf2d5049352b190ebd63"
+  }
+ },
+ "checks": [
+  "l.2235-2237: d1, d2 are the circles n^perp with n null through p; there are exactly two, each through p and -p and touching the closed hyperbolic planes at two opposite photons only (tangentCircles_spec). U is the component of the complement with H2_- (regU_component). « Four regions » was not in the file: four_regions, compiled.",
+  "l.2237-2239: gamma0 is any element of Gamma_p other than 1. U/<gamma0> is e(L) without its apices, for every L of type .btzFuture at p with holonomy generating <gamma0> and every developing data (sigma_eq); such an L exists with holonomy gamma0 (exists_circle), so sigma_eq is not vacuous. That gamma0 keeps -p, d1, d2: circles_invariant, compiled.",
+  "l.2239-2241: I_1 is the frontier of T_1 in U (arcI_eq); that it is a component of the boundary circle less x_1, x_2 was not said: arcI_component, compiled.",
+  "l.2242-2246: pastPhotons is the set of ends of past time-like rays from q (mem_pastPhotons_iff). exists_pair_tfae is an equivalence for every q of T_1; exists_covering gives q; kite_instance has all the hypotheses at once. The two printed rays were absent; for every pair they exist, end around J, and have q' as common point: IsPair.exists_rays, compiled, « first » by circle_spec.",
+  "l.2247-2249: circle_spec gives embedded arcs, common ends only, a circle, two components, p in one, all photons and the hyperbolic part in the other. cutDisc is the closure of the component of p, that is Sigma less the component removed.",
+  "l.2249-2251: IsPair.equal is the equality of proper times; the gluing isometry exists and is unique (existsUnique_glueMap). gluedStr is defined by its charts without the double. glued_isIso and glued_types hold for every pair. IsCausal, IsPositiveGlue, the sphere and the situation (4), with exactly one past and one future BTZ-like point, are transported to the glued surface: example_three_of_homeo and the new glued_example, compiled."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "REPORT.json, findings[1]",
+   "what": "« The two rays have to end at points strictly outside J » is too strong. Recomputed with rapidities: q at 0, gamma0 the translation by a > 0, the rays end at s1 < s2; [q, s2] and gamma0[q, s1] cross before the photons as soon as s2 - s1 > a, and share only their end if s2 - s1 = a. So the subinterval has to be larger than J; one end outside is enough.",
+   "fix": "report_edits, and the public words of 2_curation"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean, glued_example; SCOPE (c)",
+   "what": "the situation (4), causality and positivity were stated of the double only; the row says them of the glued surface",
+   "fix": "lean_edits: example_three_of_homeo, and glued_example on the glued surface itself"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean, § 2, § 9",
+   "what": "four printed clauses had no statement: four regions (l.2236), gamma0 keeps d1, d2, -p (l.2238-2239), I_1 a component (l.2239-2240), the two rays (l.2243-2247)",
+   "fix": "lean_edits, new § 15"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean, SCOPE (b)",
+   "what": "the narrowing was not said in full: l.2243-2249 come before « well-chosen », so they are printed for the first common point of any two such rays; the file has them for equal proper times only",
+   "fix": "lean_edits, SCOPE (b); choice (j) of the DEC row of a YES"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, the title, part (2)",
+   "what": "the clause « whose past contains in its closure […] and for every such q there is q' » is false (closure_reading_fails)",
+   "fix": "6_roadmap: the title corrected; the target can then be set done"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-oq179-texts/FINAL-2.json",
+   "what": "replaced by FINAL-3.json: eleven rows for YES, and counts from 47",
+   "fix": "done"
+  }
+ ],
+ "findings_of_the_paper_recomputed": [
+  {
+   "lines": "l.2242-2247",
+   "status": "right",
+   "severity": "false as printed in a limit case, not only imprecise",
+   "what": "Printed: « so that the past of q in T_1 has a closure in U containing a fundamental domain J […]. Then there are two time-like geodesic rays starting from q and accumulating at points in I_1 which are extremities of a subinterval containing J ». With q = (alpha, alpha, beta) in null coordinates, the past time-like rays end at the rapidities |s| < s*, cosh s* = beta/alpha. If s* = a/2, the closure is the closed arc [-a/2, a/2], a fundamental domain, and the two rays do not exist, nor q'. Such a q exists for every p and gamma0. For every other q with the printed property the construction works (s* > a/2 is the condition of exists_pair_tfae)."
+  },
+  {
+   "lines": "l.2243-2246",
+   "status": "right after correction",
+   "what": "see the first finding"
+  },
+  {
+   "lines": "l.2241",
+   "status": "right, wording",
+   "what": "p is not in U; it is in the closure of T_1"
+  },
+  {
+   "lines": "l.2237-2238",
+   "status": "added, wording",
+   "what": "the quotient of U is Sigma_m without its two singular points"
+  }
+ ],
+ "public_words": "negative in the library's IsPositive (DSTriangle.noIsPositive_double).\", \"l.2242–2247, false as printed in a limit case: « so that the past of q in T₁ has a closure in U containing a fundamental domain J ». If this closure ends on I₁ exactly at the two ends of J, the geodesic rays from q to these ends are light-like, no two time-like rays end around J, and no q̄′ exists: there is such a q for every p and every γ₀ (GX.PrintedCut.closure_reading_fails). What is needed, and is enough, is that J is in the open interval of I₁ where the past time-like rays from q end (GX.PrintedCut.exists_pair_tfae). Suggested: « Let q be a point of T₁ such that the past time-like geodesic rays starting from q end at the points of an open interval of I₁ containing a closed fundamental domain J for the action of γ₀ on I₁. Then there are two time-like geodesic rays starting from q and ending at the extremities of a subinterval of I₁ which contains J and is not equal to J. »\", \"l.2243–2246, by hand, in the same sentence: the subinterval has to be larger than J. If it is J itself, an interval whose ends are exchanged by γ₀ or its inverse, these ends are one point of the circle of photons of Σ_m, and l₁ and l₂ meet nowhere before it. One end strictly outside J is enough.\", \"l.2241, wording: « the de Sitter component T₁ of U containing p ». U does not contain p, which is on d₁ and d₂; p is in the closure of T₁ (GX.PrintedCut.regT_component). Suggested: « the de Sitter component T₁ of U whose closure contains p ».\", \"l.2237–2238, wording: « Then, Σ_m is the quotient of U by the group ». The quotient of U is Σ_m without its two singular points p̄ and −p̄ (GX.PrintedCut.sigma_eq), and l.2247 speaks of « the singular point p̄ ». Suggested: « Then, Σ_m without its two singular points is the quotient of U by the group ».\"]",
+ "questions_of_the_closer": [
+  {
+   "question": "(1) the past contains J",
+   "for_the_author": false,
+   "recommendation": "delegated: the condition of record is the necessary and sufficient one, the printed clause being a finding with corrected words"
+  },
+  {
+   "question": "(2) « first intersection point »",
+   "for_the_author": false,
+   "recommendation": "delegated: the sentences are read for the well-chosen q' of l.2249, the only one used; the rays and « first » are now proved for it"
+  },
+  {
+   "question": "(3) mark or not",
+   "for_the_author": "through OQ-179 only",
+   "recommendation": "no new question. Both readings are choice (j) of the DEC row of a YES (FINAL-3.json); the question OQ-179 says that l.2242 is corrected, so the author sees it when he answers"
+  }
+ ],
+ "scope": "git status shows no change outside the scaffold file and the campaign directory of the target, the other untracked files being those of other targets.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "  `ℍ²₋`; `regT_component`: `T₁` is the component of `U ∩ dS²` whose closure contains `p`; `arcI_eq`: `I₁` is its frontier in `U`.",
+   "new": "  `ℍ²₋`; `regT_component`: `T₁` is the component of `U ∩ dS²` whose closure contains `p`; `arcI_eq`: `I₁` is its frontier in `U`. (§ 15)\n  `four_regions`: `HS² ∖ (d₁ ∪ d₂)` has four components; `circles_invariant`: `Γ_p` keeps `p`, `−p`, `d₁`, `d₂`; `arcI_component`: `I₁` is a component\n  of `∂ℍ²₋ ∖ {x₁, x₂}`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "  hyperbolic part; the closure of the first is a closed disc.\n",
+   "new": "  hyperbolic part; the closure of the first is a closed disc. `IsPair.exists_rays` (§ 15): `q′` is on two time-like rays `l₁`, `l₂` from `q̄` to\n  photons of `I₁`, the ends of an interval that contains a closed fundamental domain in its interior.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "  `glued_example`: situation (4) of the classification, through `GX.Thierry.example_dsDouble`.",
+   "new": "  `glued_example`: the glued surface itself is a closed causal HS-sphere, positive in the sense of `IsPositiveGlue`, in the printed situation (4)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "(SCOPE (a)) |\n| « a first intersection point » | ⚠ the segments meet at their ends only (SCOPE (b)) |",
+   "new": "(SCOPE (a)) |\n| « These rays admit a first intersection point » | ⚠ read for the well-chosen `q̄′` (SCOPE (b)) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "* **(b) The rays.** `q′` is found directly, not as the first point where two chosen rays from `q̄` meet.\n* **(c) Transport.** Causality, positivity and the situation (4) are proved for the double and said of the glued surface through the HS-isomorphism; the\n  types of the three points are proved on the glued surface itself.\n",
+   "new": "* **(b) The rays.** l.2243–2249 speak of the first common point of `l₁` and `l₂` before it is « well-chosen » (l.2249). Here these sentences are proved for the\n  well-chosen `q̄′`, the only one that is used: the rays exist (`IsPair.exists_rays`), and up to `q̄′` they meet at `q̄` only (`circle_spec`). For two other rays,\n  whose segments up to their first common point have different proper times, nothing is said.\n* **(c) Transport.** `glued_example` comes from the double by `example_three_of_homeo`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "* **(e)** `cov` has a junk value off `U ∪ {p}`.",
+   "new": "* **(e)** `cov` has a junk value off `U ∪ {p}`. « `Σ_m` is the quotient of `U` » (l.2237–2238): `U` contains neither `p` nor `−p`, and its quotient is `Σ_m` without its singular points."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "/-! ## 14. The glued surface is the double of the triangle `(p, q, q′)` -/\n",
+   "new": "/-! ## 14. The glued surface is the double of the triangle `(p, q, q′)` -/\n\n/-- **Situation (4) passes through an HS-isomorphism**: if `B` has all the properties of `GX.Thierry.Example` for the printed situation (4) and no point\noutside its de Sitter part, a surface HS-isomorphic to it by a homeomorphism has these properties. -/\ntheorem example_three_of_homeo {M N : Type} [TopologicalSpace M] [TopologicalSpace N] {A : SingularHSStructure M}\n    {B : SingularHSStructure N} (Φ : M ≃ₜ N) (hI : A.IsIso B Φ.toOpenPartialHomeomorph) (h : Thierry.Example B 3) (hd : B.dsPart = univ) :\n    Thierry.Example A 3 := by\n  have hI' := SingularHSStructure.IsIso.symm hI\n  have src : ∀ x : M, x ∈ Φ.toOpenPartialHomeomorph.source := fun _ => trivial\n  have hs : ∀ x : M, Φ x ∈ B.sing ↔ x ∈ A.sing := fun x => hI.1 x (src x)\n  have up : ∀ {x : M} {L : Type} [TopologicalSpace L] {K : GammaLinkCircle L}, B.IsApexLink (Φ x) K → A.IsApexLink x K :=\n    fun {x} _ _ _ hK => SingularHSStructure.IsApexLink.of_isIso hI (src x) hK\n  have down : ∀ {x : M} {L : Type} [TopologicalSpace L] {K : GammaLinkCircle L}, A.IsApexLink x K → B.IsApexLink (Φ x) K :=\n    fun {x} _ _ _ hK => SingularHSStructure.IsApexLink.of_isIso hI' (x := Φ x) trivial (by\n      show A.IsApexLink (Φ.symm (Φ x)) _; rw [Φ.symm_apply_apply]; exact hK)\n  obtain ⟨hsurf, -, -, hC⟩ := h.surface\n  obtain ⟨eS⟩ := h.sphere\n  have hS : IsSingularHSSurface M A := by\n    refine ⟨hsurf.1.of_homeomorph Φ, ?_, fun x hx => ?_⟩\n    · haveI := hsurf.2.1\n      exact (Φ.subtype (p := (· ∈ A.sing)) (q := (· ∈ B.sing)) fun x => (hs x).symm).symm.discreteTopology\n    · obtain ⟨L, i, K, Δ, φ, h1, h2⟩ := hsurf.2.2 (Φ x) ((hs x).2 hx)\n      exact ⟨L, i, K, Δ, Φ.toOpenPartialHomeomorph.trans φ, ⟨trivial, h1⟩, hI.trans h2⟩\n  have hc : A.IsCausal := by\n    refine ⟨fun x hx ⟨L, i, K, hK, hd⟩ => hC.1 (Φ x) ((hs x).2 hx) ⟨L, i, K, down hK, hd⟩, fun ⟨c, hc⟩ => hC.2 ?_⟩\n    exact ⟨_, PosposSurvival.isClosedCausalCurve_comp_of_isIso hI rfl hc⟩\n  have h4 : ThierryAssembly.ThierryWhiteBlackOne B := h.situation\n  have hyp : ∀ b, B.hypPart b = ∅ := fun b => by\n    refine eq_empty_of_forall_notMem fun y hy => ?_\n    have : connectedComponentIn (B.hypPart b) y ∈ B.hypRegions b := ⟨y, hy, rfl⟩\n    cases b\n    · rw [h4.2.1] at this; exact this\n    · rw [h4.1] at this; exact this\n  have hypA : ∀ b, A.hypPart b = ∅ := fun b => eq_empty_of_forall_notMem fun x hx => by\n    have : Φ x ∈ B.hypPart b := by\n      rcases hx with hx | ⟨L, i, K, hK, hp⟩\n      · exact Or.inl (PosposLeafEnds.mem_regPiece_of_isIso hI (src x) hx)\n      · exact Or.inr ⟨L, i, K, down hK, hp⟩\n    rw [hyp b] at this; exact this\n  have regA : ∀ b, A.hypRegions b = ∅ := fun b => eq_empty_of_forall_notMem fun U ⟨x, hx, _⟩ => by\n    rw [hypA b] at hx; exact hx\n  obtain ⟨y, ⟨L, i, K, hK, hy⟩, hyu⟩ := h4.2.2.1\n  obtain ⟨z, ⟨L', i', K', hK', hz⟩, hzu⟩ := h4.2.2.2\n  refine ⟨Thierry.surface_of_sphere hS hc ⟨Φ.trans eS⟩, ⟨Φ.trans eS⟩, fun x hx => ?_, fun x hx => ?_, ?_, regA true, regA false, ?_, ?_⟩\n  · obtain ⟨L, i, K, hK, hp⟩ := h.positive (Φ x) ((hs x).2 hx)\n    exact ⟨L, i, K, up hK, hp⟩\n  · obtain ⟨L, i, K, hK, hp⟩ := hx\n    obtain ⟨L, i, K, hK, hp⟩ := h.holonomy (Φ x) ⟨L, i, K, down hK, hp⟩\n    exact ⟨L, i, K, up hK, hp⟩\n  · rintro Z ⟨x, hx, -⟩\n    refine absurd (Or.inr ?_ : x ∈ (A.hypPart true ∪ A.hypPart false) ∪ A.dsPart) hx.1\n    rcases (hd ▸ mem_univ (Φ x) : Φ x ∈ B.dsPart) with h | ⟨L, i, K, hK, hp⟩\n    · have := PosposLeafEnds.mem_regPiece_of_isIso (P := .deSitter) hI' (x := Φ x) trivial h\n      rw [show Φ.toOpenPartialHomeomorph.symm (Φ x) = x from Φ.symm_apply_apply x] at this\n      exact Or.inl this\n    · exact Or.inr ⟨L, i, K, up hK, hp⟩\n  · refine ⟨Φ.symm y, ⟨L, i, K, up (by rw [Φ.apply_symm_apply]; exact hK), hy⟩, fun x ⟨L, i, K, hK, h⟩ => ?_⟩\n    rw [← hyu (Φ x) ⟨L, i, K, down hK, h⟩, Φ.symm_apply_apply]\n  · refine ⟨Φ.symm z, ⟨L', i', K', up (by rw [Φ.apply_symm_apply]; exact hK'), hz⟩, fun x ⟨L, i, K, hK, h⟩ => ?_⟩\n    rw [← hzu (Φ x) ⟨L, i, K, down hK, h⟩, Φ.symm_apply_apply]\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "/-- **The glued surface is in the fourth case of the classification** (l.2192, l.2250–2251): it is HS-isomorphic to a surface with all the\nproperties of `GX.Thierry.example_dsDouble`: a closed causal singular HS-surface homeomorphic to the sphere, positive in the sense of\n`IsPositiveGlue`, in the printed situation (4), with a tachyon. -/\ntheorem glued_example (hC : C.HasType .btzFuture) (hγ : Subgroup.zpowers Δ.hol = Subgroup.zpowers γ) (P : IsPair γ q q')\n    (hh : IsGlueMap γ q q' h) : ∃ (t : DSTriangle) (Φ : Glued Δ γ q q' h ≃ₜ t.DSDouble),\n      (gluedStr hC hγ P hh).IsIso t.dsDoubleStructure Φ.toOpenPartialHomeomorph ∧ Nonempty (Glued Δ γ q q' h ≃ₜ Sph2) ∧\n      Thierry.Example t.dsDoubleStructure 3 := by\n  obtain ⟨A, t, T⟩ := P.exists_triangle (pt_mem hC) (hol_ne_one hC hγ)\n  obtain ⟨Φ, hI, -⟩ := glued_isIso hC hγ P hh T\n  exact ⟨t, Φ, hI, ⟨Φ.trans t.homeoSph2⟩, (Thierry.example_dsDouble t).1⟩\n\n",
+   "new": "/-- **The glued surface is a white hole with a black hole** (l.2192, l.2250–2251), itself: for every pair it is a closed causal singular HS-surface homeomorphic to\nthe sphere, positive in the sense of `IsPositiveGlue`, in the printed situation (4), with exactly one past and one future BTZ-like point. -/\ntheorem glued_example (hC : C.HasType .btzFuture) (hγ : Subgroup.zpowers Δ.hol = Subgroup.zpowers γ) (P : IsPair γ q q')\n    (hh : IsGlueMap γ q q' h) : Thierry.Example (gluedStr hC hγ P hh) 3 := by\n  obtain ⟨A, t, T⟩ := P.exists_triangle (pt_mem hC) (hol_ne_one hC hγ)\n  obtain ⟨Φ, hI, -⟩ := glued_isIso hC hγ P hh T\n  exact example_three_of_homeo Φ hI (Thierry.example_dsDouble t).1 t.double_thierryWhiteBlack.2.2.2.2.2.2.2.2.2.2.2.2.2.2\n\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "/-! ## 15. Every triangle occurs; the kite; the assembly -/\n",
+   "new": "/-! ## 15. The four regions, the arcs, and the two rays of the text -/\n\n/-- The quadrants of `HS² ∖ (d₁ ∪ d₂)` in null coordinates, `σ, τ = ±1`. -/\ntheorem NullFrame.quadrant (F : NullFrame p) {σ τ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hτ : τ = 1 ∨ τ = -1) {z : HS 2}\n    (hz : 0 < σ * F.P z ∧ 0 < τ * F.M z) :\n    connectedComponentIn (tangentCircles p)ᶜ z = {z : HS 2 | 0 < σ * F.P z ∧ 0 < τ * F.M z} := by\n  have hσ0 : σ ≠ 0 := by rcases hσ with h | h <;> rw [h] <;> norm_num\n  have hσσ : σ * σ = 1 := by rcases hσ with h | h <;> rw [h] <;> norm_num\n  have hττ : τ * τ = 1 := by rcases hτ with h | h <;> rw [h] <;> norm_num\n  have hc : IsPreconnected {z : HS 2 | 0 < σ * F.P z ∧ 0 < τ * F.M z} := by\n    have : {z : HS 2 | 0 < σ * F.P z ∧ 0 < τ * F.M z} =\n        (fun x : ℝ × ℝ × ℝ => ray (F.vec (σ * x.1) (τ * x.2.1) x.2.2)) '' (Ioi 0 ×ˢ (Ioi 0 ×ˢ univ)) := by\n      ext z\n      constructor\n      · rintro ⟨h1, h2⟩\n        refine ⟨(σ * F.P z, τ * F.M z, F.X z), ⟨h1, h2, trivial⟩, ?_⟩\n        simp only [← mul_assoc, hσσ, hττ, one_mul]\n        exact F.ray_eq_self z\n      · rintro ⟨⟨a, b, c⟩, ⟨h1, h2, -⟩, rfl⟩\n        have h1 : 0 < a := h1\n        have h2 : 0 < b := h2\n        obtain ⟨k, hk, e1, e2, -⟩ := F.ray_vec (b := τ * b) (c := c) (mul_ne_zero hσ0 h1.ne')\n        show 0 < σ * F.P (ray _) ∧ 0 < τ * F.M (ray _)\n        rw [e1, e2, show σ * (k * (σ * a)) = k * a by linear_combination k * a * hσσ,\n          show τ * (k * (τ * b)) = k * b by linear_combination k * b * hττ]\n        exact ⟨mul_pos hk h1, mul_pos hk h2⟩\n    rw [this]\n    exact F.isPreconnected_image (isPreconnected_Ioi.prod (isPreconnected_Ioi.prod isPreconnected_univ))\n      (continuous_const.mul continuous_fst) (continuous_const.mul (continuous_fst.comp continuous_snd))\n      (continuous_snd.comp continuous_snd) fun x hx => mul_ne_zero hσ0 (ne_of_gt hx.1)\n  have cP := (continuous_const (y := σ)).mul F.continuous_P'\n  have cM := (continuous_const (y := τ)).mul F.continuous_M'\n  refine component_eq (S := (tangentCircles p)ᶜ) (A := {z : HS 2 | 0 < σ * F.P z ∧ 0 < τ * F.M z}) (V := {z : HS 2 | σ * F.P z < 0} ∪ {z : HS 2 | τ * F.M z < 0}) hc\n    ((isOpen_lt continuous_const cP).inter (isOpen_lt continuous_const cM)) (fun z hz h => ?_)\n    ((isOpen_lt cP continuous_const).union (isOpen_lt cM continuous_const)) (Set.disjoint_left.2 fun z hz h => ?_) (fun z hz => ?_) hz\n  · obtain ⟨h1, h2⟩ := hz\n    rcases (F.mem_tangentCircles z).1 h with h | h\n    · rw [h, mul_zero] at h1; exact lt_irrefl _ h1\n    · rw [h, mul_zero] at h2; exact lt_irrefl _ h2\n  · rcases h with h | h\n    · exact lt_asymm hz.1 h\n    · exact lt_asymm hz.2 h\n  · have h : ¬ (F.P z = 0 ∨ F.M z = 0) := fun h => hz ((F.mem_tangentCircles z).2 h)\n    push Not at h\n    have hτ0 : τ ≠ 0 := by rintro rfl; norm_num at hττ\n    rcases lt_or_gt_of_ne (mul_ne_zero hσ0 h.1) with h1 | h1\n    · exact Or.inr (Or.inl h1)\n    · rcases lt_or_gt_of_ne (mul_ne_zero hτ0 h.2) with h2 | h2\n      · exact Or.inr (Or.inr h2)\n      · exact Or.inl ⟨h1, h2⟩\n\n/-- **« It decomposes `HS²` in four regions »** (l.2236): `HS² ∖ (d₁ ∪ d₂)` has exactly four connected components. -/\ntheorem four_regions (hp : p ∈ HS.piece 2 .deSitter) :\n    {W : Set (HS 2) | ∃ z ∈ (tangentCircles p)ᶜ, W = connectedComponentIn (tangentCircles p)ᶜ z}.ncard = 4 := by\n  obtain ⟨F⟩ := exists_nullFrame hp\n  let Q : ℝ → ℝ → Set (HS 2) := fun σ τ => {z : HS 2 | 0 < σ * F.P z ∧ 0 < τ * F.M z}\n  have hne : ∀ σ τ : ℝ, (σ = 1 ∨ σ = -1) → (τ = 1 ∨ τ = -1) → ray (F.vec σ τ 0) ∈ Q σ τ := fun σ τ hσ hτ => by\n    obtain ⟨k, hk, e1, e2, -⟩ := F.ray_vec (a := σ) (b := τ) (c := 0) (by rcases hσ with h | h <;> rw [h] <;> norm_num)\n    show 0 < σ * F.P (ray _) ∧ 0 < τ * F.M (ray _)\n    rw [e1, e2]\n    rcases hσ with rfl | rfl <;> rcases hτ with rfl | rfl <;> constructor <;> linarith\n  have hsub : ∀ σ τ : ℝ, Q σ τ ⊆ (tangentCircles p)ᶜ := fun σ τ z hz h => by\n    rcases (F.mem_tangentCircles z).1 h with h | h\n    · have := hz.1; rw [h, mul_zero] at this; exact lt_irrefl _ this\n    · have := hz.2; rw [h, mul_zero] at this; exact lt_irrefl _ this\n  have hS : {W : Set (HS 2) | ∃ z ∈ (tangentCircles p)ᶜ, W = connectedComponentIn (tangentCircles p)ᶜ z} =\n      {Q 1 1, Q 1 (-1), Q (-1) 1, Q (-1) (-1)} := by\n    ext W\n    simp only [mem_setOf_eq, mem_insert_iff, mem_singleton_iff]\n    constructor\n    · rintro ⟨z, hz, rfl⟩\n      have h : ¬ (F.P z = 0 ∨ F.M z = 0) := fun h => hz ((F.mem_tangentCircles z).2 h)\n      push Not at h\n      rcases lt_or_gt_of_ne h.1 with h1 | h1 <;> rcases lt_or_gt_of_ne h.2 with h2 | h2\n      · exact Or.inr (Or.inr (Or.inr (F.quadrant (Or.inr rfl) (Or.inr rfl) ⟨by linarith, by linarith⟩)))\n      · exact Or.inr (Or.inr (Or.inl (F.quadrant (Or.inr rfl) (Or.inl rfl) ⟨by linarith, by linarith⟩)))\n      · exact Or.inr (Or.inl (F.quadrant (Or.inl rfl) (Or.inr rfl) ⟨by linarith, by linarith⟩))\n      · exact Or.inl (F.quadrant (Or.inl rfl) (Or.inl rfl) ⟨by linarith, by linarith⟩)\n    · have key : ∀ σ τ : ℝ, (σ = 1 ∨ σ = -1) → (τ = 1 ∨ τ = -1) →\n          ∃ z ∈ (tangentCircles p)ᶜ, Q σ τ = connectedComponentIn (tangentCircles p)ᶜ z := fun σ τ hσ hτ =>\n        ⟨_, hsub σ τ (hne σ τ hσ hτ), (F.quadrant hσ hτ (hne σ τ hσ hτ)).symm⟩\n      rintro (rfl | rfl | rfl | rfl)\n      · exact key _ _ (Or.inl rfl) (Or.inl rfl)\n      · exact key _ _ (Or.inl rfl) (Or.inr rfl)\n      · exact key _ _ (Or.inr rfl) (Or.inl rfl)\n      · exact key _ _ (Or.inr rfl) (Or.inr rfl)\n  have hd : ∀ {σ τ σ' τ' : ℝ}, (σ = 1 ∨ σ = -1) → (τ = 1 ∨ τ = -1) → (σ' = -σ ∨ τ' = -τ) → Q σ τ ≠ Q σ' τ' :=\n    fun {σ τ σ' τ'} hσ hτ h he => by\n      have h1 := hne σ τ hσ hτ\n      have h2 : ray (F.vec σ τ 0) ∈ Q σ' τ' := he ▸ h1\n      rcases h with rfl | rfl\n      · linarith [h1.1, h2.1]\n      · linarith [h1.2, h2.2]\n  have o : (1 : ℝ) = 1 ∨ (1 : ℝ) = -1 := Or.inl rfl\n  have m : (-1 : ℝ) = 1 ∨ (-1 : ℝ) = -1 := Or.inr rfl\n  rw [hS, ncard_insert_of_notMem, ncard_insert_of_notMem, ncard_pair]\n  · exact hd m o (Or.inr rfl)\n  · simp only [mem_insert_iff, mem_singleton_iff, not_or]\n    exact ⟨hd o m (Or.inl rfl), hd o m (Or.inl rfl)⟩\n  · simp only [mem_insert_iff, mem_singleton_iff, not_or]\n    exact ⟨hd o o (Or.inr rfl), hd o o (Or.inl rfl), hd o o (Or.inl rfl)⟩\n\n/-- **`γ₀` keeps `p`, `−p`, `d₁` and `d₂`** (l.2238–2239): every element of `Γ_p` does, each of the two circles `n^⊥`. -/\ntheorem circles_invariant (hp : p ∈ HS.piece 2 .deSitter) (γ : GammaP p) :\n    (γ : Causal.Flat.lorentz 2) • p = p ∧ (γ : Causal.Flat.lorentz 2) • (-p) = -p ∧\n      ∀ n : 𝕄, 𝐐 n = 0 → 𝐁 n p = 0 → ∀ z : HS 2, 𝐁 n ((γ : Causal.Flat.lorentz 2) • z : HS 2) = 0 ↔ 𝐁 n z = 0 := by\n  obtain ⟨F⟩ := exists_nullFrame hp\n  obtain ⟨a, ha⟩ := F.gam γ\n  have h0 : lin γ (p : 𝕄) = p := γ.2\n  refine ⟨coe_smul_eq _ one_pos (by rw [one_smul]; exact h0.symm), coe_smul_eq _ one_pos ?_, fun n hq hn z => ?_⟩\n  · rw [one_smul]\n    show -(p : 𝕄) = lin γ (-(p : 𝕄))\n    rw [map_neg, h0]\n  have hX : F.X n = 0 := by\n    rw [Causal.Flat.minkB_comm, F.B_pt] at hn\n    exact (mul_eq_zero.1 hn).resolve_left F.X_pt.ne'\n  rw [F.Q_eq, hX] at hq\n  obtain ⟨c, hc, e⟩ := NullFrame.coe_smul_pos (γ : Causal.Flat.lorentz 2) z\n  obtain ⟨g1, g2, g3⟩ := ha z\n  rw [e, Causal.Flat.minkB_smul_right, F.form, F.form, g1, g2, g3, hX]\n  have h1 : F.P n * F.M n = 0 := by linarith\n  have e1 := Real.exp_pos a\n  have e2 := Real.exp_pos (-a)\n  rcases mul_eq_zero.1 h1 with h | h <;> rw [h] <;> simp [hc.ne', e1.ne', e2.ne']\n\n/-- **`I₁` is a connected component of `∂ℍ²₋ ∖ {x₁, x₂}`** (l.2239–2241), `x₁`, `x₂` the points of `d₁`, `d₂` on `∂ℍ²₋`. -/\ntheorem arcI_component (hp : p ∈ HS.piece 2 .deSitter) : ∀ z ∈ arcI p,\n    connectedComponentIn (HS.piece 2 .bdMinus \\ tangentCircles p) z = arcI p := by\n  obtain ⟨F⟩ := exists_nullFrame hp\n  intro z hz\n  have hsub : arcI p ⊆ HS.piece 2 .bdMinus \\ tangentCircles p := fun w hw => by\n    refine ⟨hw.2.1, fun h => ?_⟩\n    obtain ⟨h1, h2, -, -⟩ := (F.mem_arcI w).1 hw\n    rcases (F.mem_tangentCircles w).1 h with h | h\n    · exact h1.ne' h\n    · exact h2.ne' h\n  refine subset_antisymm ?_ ((arcI_eq hp).2.1.subset_connectedComponentIn hz hsub)\n  have hS : ∀ w ∈ HS.piece 2 .bdMinus \\ tangentCircles p, 0 < F.P w ∧ 0 < F.M w ∧ F.P w * F.M w = F.X w ^ 2 := by\n    rintro w ⟨⟨hw1, hw2⟩, hw⟩\n    have h : ¬ (F.P w = 0 ∨ F.M w = 0) := fun h => hw ((F.mem_tangentCircles w).2 h)\n    push Not at h\n    have hc := (F.causal (-(w : 𝕄))).1 ⟨by show 0 ≤ -(w : 𝕄).1; linarith, by rw [Causal.Flat.minkQ_neg]; exact hw1.le⟩\n    rw [map_neg, map_neg, map_neg] at hc\n    rw [F.Q_eq] at hw1\n    exact ⟨lt_of_le_of_ne (by linarith [hc.1]) h.1.symm, lt_of_le_of_ne (by linarith [hc.2.1]) h.2.symm, by linarith⟩\n  have hU := isPreconnected_connectedComponentIn (F := HS.piece 2 .bdMinus \\ tangentCircles p) (x := z)\n  have hz1 := ((F.mem_arcI z).1 hz).2.2.1\n  intro w hw\n  obtain ⟨h1, h2, h3⟩ := hS w (connectedComponentIn_subset _ _ hw)\n  refine (F.mem_arcI w).2 ⟨h1, h2, ?_, h3⟩\n  by_contra hX\n  obtain ⟨x, hx, h0⟩ := hU.intermediate_value hw (mem_connectedComponentIn (hsub hz)) F.continuous_X'.continuousOn ⟨not_lt.1 hX, hz1.le⟩\n  obtain ⟨g1, g2, g3⟩ := hS x (connectedComponentIn_subset _ _ hx)\n  have h0 : F.X x = 0 := h0\n  rw [h0] at g3\n  nlinarith [mul_pos g1 g2]\n\n/-- A point `k w + m u`, `u` on the ray of the photon of rapidity `S`, is on the ray from `w` towards this photon. -/\ntheorem NullFrame.ray_ph (F : NullFrame p) (w : 𝕄) (S : ℝ) {k m : ℝ} (hk : 0 < k) (hm : 0 < m)\n    (h0 : 0 < F.P w) : ∃ l : ℝ, 0 < l ∧\n      ray (k • w + m • F.vec (Real.exp S) (Real.exp (-S)) 1) = ray (w + l • (F.ph S : 𝕄)) := by\n  obtain ⟨r, hr, e⟩ := ray_spec (F.ne_zero_of_P (v := F.vec (Real.exp S) (Real.exp (-S)) 1) (by rw [F.P_vec]; exact (Real.exp_pos S).ne'))\n  have e' : (F.ph S : 𝕄) = r • F.vec (Real.exp S) (Real.exp (-S)) 1 := e\n  have hl : 0 < m / (r * k) := by positivity\n  refine ⟨m / (r * k), hl, ray_eq_of (F.ne_zero_of_P (ne_of_gt ?_)) hk ?_⟩\n  · rw [e', map_add, map_smul, map_smul, F.P_vec]\n    simp only [smul_eq_mul]\n    have := Real.exp_pos S\n    positivity\n  · rw [e', smul_add, smul_smul, smul_smul]\n    congr 2\n    field_simp\n\n/-- The rapidity `S` of the photon where `[q, q′]` ends: `S / a > 1 / 2`. -/\ntheorem ray_real {a μ c S : ℝ} (ha : a ≠ 0) (hc : 0 < c) (h : 0 < Real.exp (-(a / 2)) * μ - c)\n    (hS : Real.exp (2 * S) * (Real.exp (-(a / 2)) * μ - c) = Real.exp (a / 2) * μ - c) : 1 / 2 < S / a := by\n  have h6 : Real.exp a * Real.exp (-(a / 2)) = Real.exp (a / 2) := by rw [← Real.exp_add]; congr 1; ring\n  have h7 : (Real.exp (2 * S) - Real.exp a) * (Real.exp (-(a / 2)) * μ - c) = (Real.exp a - 1) * c := by\n    linear_combination hS - μ * h6\n  rcases lt_or_gt_of_ne ha with h0 | h0\n  · rw [lt_div_iff_of_neg h0]\n    have h1 : Real.exp a < 1 := Real.exp_lt_one_iff.2 h0\n    have h2 : Real.exp (2 * S) - Real.exp a < 0 := by\n      by_contra h3\n      have := mul_nonneg (not_lt.1 h3) h.le\n      rw [h7] at this\n      linarith [mul_pos (sub_pos.2 h1) hc]\n    linarith [Real.exp_lt_exp.1 (sub_neg.1 h2)]\n  · rw [lt_div_iff₀ h0]\n    have h1 : 0 < (Real.exp a - 1) * c := mul_pos (sub_pos.2 (Real.one_lt_exp_iff.2 h0)) hc\n    rw [← h7] at h1\n    linarith [Real.exp_lt_exp.1 (sub_pos.1 (pos_of_mul_pos_left h1 h.le))]\n\n/-- **The two rays of l.2243–2247, for every pair.** `c` runs over `I₁`, `γ` acts by `s ↦ s + 1`, and `J = c([−1/2, 1/2])` is a closed\nfundamental domain. There is `s > 1/2` such that the time-like rays `l₁`, `l₂` from `q` towards the photons `c (−s)`, `c s`, the ends of an interval\nthat contains `J` in its interior, have `q̄′` as a common point: `q′` is on the second, and on the image of the first by `γ`. By\n`GX.PrintedCut.circle_spec` the parts of `l₁` and `l₂` between `q̄` and `q̄′` have no other common point: `q̄′` is the first one. -/\ntheorem IsPair.exists_rays (hp : p ∈ HS.piece 2 .deSitter) {γ : GammaP p} (hγ : γ ≠ 1) {q q' : HS 2} (P : IsPair γ q q') :\n    ∃ c : ℝ → HS 2, Continuous c ∧ Function.Injective c ∧ range c = arcI p ∧ (∀ s, (γ : Causal.Flat.lorentz 2) • c s = c (s + 1)) ∧\n      IsClosedDomain γ (c '' Icc (-(1 / 2)) (1 / 2)) ∧ ∃ s : ℝ, 1 / 2 < s ∧ c s ∈ pastPhotons p q ∧ c (-s) ∈ pastPhotons p q ∧\n        (∃ l : ℝ, 0 < l ∧ q' = ray (dsHat q + l • (c s : 𝕄))) ∧\n        ∃ l : ℝ, 0 < l ∧ q' = (γ : Causal.Flat.lorentz 2) • ray (dsHat q + l • (c (-s) : 𝕄)) := by\n  obtain ⟨F, hF⟩ := exists_nullFrame_at hp P.mem\n  obtain ⟨a, ha⟩ := F.gam γ\n  have ha0 := F.gam_ne_zero hγ ha\n  obtain ⟨h1, -, h3, h4⟩ := F.dsHat_regT P.mem\n  obtain ⟨g1, g2, g3, g4⟩ := F.dsHat_regT (P.mem' hp)\n  obtain ⟨μ, hμ, m1, m2⟩ := P.coords hp hγ hF ha\n  obtain ⟨b1, b2, -⟩ := (F.below_iff _ _).1 P.below\n  have hb := P.below.one_lt (P.mem' hp).2.1 P.mem.2.1\n  rw [← hF] at b2 h4\n  have hB : 𝐁 (dsHat q) (dsHat q') = F.X (dsHat q) * F.X (dsHat q') - F.P (dsHat q) * (F.P (dsHat q') + F.M (dsHat q')) / 2 := by\n    rw [F.form, ← hF]; ring\n  set b := 𝐁 (dsHat q) (dsHat q')\n  set α := F.P (dsHat q)\n  set β := F.X (dsHat q)\n  set P' := F.P (dsHat q')\n  set M' := F.M (dsHat q')\n  set X' := F.X (dsHat q')\n  -- the light-like combination `q̂′ − k q̂`\n  obtain ⟨k, k0, k1, kq⟩ : ∃ k : ℝ, 0 < k ∧ k < 1 ∧ k ^ 2 - 2 * k * b + 1 = 0 := by\n    have hs := Real.sq_sqrt (show (0 : ℝ) ≤ b ^ 2 - 1 by nlinarith)\n    have hs0 := Real.sqrt_nonneg (b ^ 2 - 1)\n    set r := √(b ^ 2 - 1)\n    have hr1 : r < b := by nlinarith\n    have hr2 : b - 1 < r := by nlinarith\n    exact ⟨b - r, by linarith, by linarith, by nlinarith⟩\n  have p1 : 0 < P' - k * α := by nlinarith\n  have p2 : 0 < M' - k * α := by nlinarith\n  have p3 : (X' - k * β) ^ 2 = (P' - k * α) * (M' - k * α) := by\n    linear_combination g4 + k ^ 2 * h4 + kq + 2 * k * hB\n  have p4 : 0 < β * (X' - k * β) - α * ((P' - k * α) + (M' - k * α)) / 2 := by\n    have : β * (X' - k * β) - α * ((P' - k * α) + (M' - k * α)) / 2 = b - k := by linear_combination -hB - k * h4\n    rw [this]; linarith\n  have p5 : 0 < X' - k * β := by\n    have : 0 < β * (X' - k * β) := by nlinarith [mul_pos h1 p1, mul_pos h1 p2]\n    exact pos_of_mul_pos_right this h3.le\n  set S := Real.log ((P' - k * α) / (X' - k * β)) with hS\n  have e1 : Real.exp S = (P' - k * α) / (X' - k * β) := Real.exp_log (div_pos p1 p5)\n  have e2 : Real.exp (-S) = (M' - k * α) / (X' - k * β) := by\n    rw [Real.exp_neg, e1, inv_div, div_eq_div_iff p1.ne' p5.ne']; linarith\n  have hSa : 1 / 2 < S / a := by\n    refine ray_real ha0 (mul_pos k0 h1) (by rw [← m2]; exact p2) (S := S) ?_\n    have h5 : Real.exp (2 * S) * Real.exp (-S) = Real.exp S := by rw [← Real.exp_add]; congr 1; ring\n    rw [e1, e2, mul_div_assoc', div_left_inj' p5.ne'] at h5\n    rw [← m1, ← m2]; exact h5\n  have haS : a * (S / a) = S := mul_div_cancel₀ _ ha0\n  have hcosh : 0 < β - α * Real.cosh S := by\n    rw [Real.cosh_eq, e1, e2]\n    have d1 := div_mul_cancel₀ (P' - k * α) p5.ne'\n    have d2 := div_mul_cancel₀ (M' - k * α) p5.ne'\n    have : β - α * (((P' - k * α) / (X' - k * β) + (M' - k * α) / (X' - k * β)) / 2) =\n        (β * (X' - k * β) - α * ((P' - k * α) + (M' - k * α)) / 2) / (X' - k * β) := by\n      rw [eq_div_iff p5.ne']\n      linear_combination -(α / 2) * d1 - (α / 2) * d2\n    rw [this]; exact div_pos p4 p5\n  have hph : ∀ s, (s = S ∨ s = -S) → F.ph s ∈ pastPhotons p q := fun s hs => by\n    refine ⟨F.ph_mem s, ?_⟩\n    obtain ⟨r, hr, e⟩ := F.B_ph hF s\n    rw [e]\n    have : Real.cosh s = Real.cosh S := by rcases hs with rfl | rfl <;> simp\n    rw [this]; exact mul_pos hr hcosh\n  have hinj : Function.Injective F.ph := fun s s' h => by\n    have hc : ∀ s, F.P (F.ph s) = Real.exp s * F.X (F.ph s) := fun s => by\n      obtain ⟨r, -, e1, -, e3⟩ := F.ray_vec (b := Real.exp (-s)) (c := 1) (Real.exp_pos s).ne'\n      rw [NullFrame.ph, e1, e3]; ring\n    have h5 := hc s\n    rw [h, hc s'] at h5\n    exact (Real.exp_injective (mul_right_cancel₀ ((F.mem_arcI _).1 (F.ph_mem s')).2.2.1.ne' h5)).symm\n  refine ⟨fun s => F.ph (a * s), F.continuous_ph.comp (continuous_const.mul continuous_id),\n    fun s s' h => mul_left_cancel₀ ha0 (hinj h), ?_, fun s => ?_, ?_, S / a, hSa, ?_, ?_, ?_, ?_⟩\n  · ext u\n    constructor\n    · rintro ⟨s, rfl⟩; exact F.ph_mem _\n    · intro hu\n      obtain ⟨s, rfl⟩ := F.exists_ph hu\n      exact ⟨s / a, by show F.ph (a * (s / a)) = _; rw [mul_div_cancel₀ _ ha0]⟩\n  · have := F.smul_ph ha 1 (a * s)\n    rw [zpow_one] at this\n    rw [this]; congr 1; push_cast; ring\n  · convert F.isClosedDomain ha0 ha using 1\n    ext u\n    constructor\n    · rintro ⟨s, hs, rfl⟩\n      refine ⟨a * s, ?_, rfl⟩\n      show |a * s| ≤ _\n      rw [abs_mul]\n      have := abs_le.2 (show -(1 / 2 : ℝ) ≤ s ∧ s ≤ 1 / 2 from hs)\n      linarith [mul_le_mul_of_nonneg_left this (abs_nonneg a)]\n    · rintro ⟨s, hs, rfl⟩\n      have hs : |s| ≤ |a| / 2 := hs\n      refine ⟨s / a, ?_, by show F.ph (a * (s / a)) = _; rw [mul_div_cancel₀ _ ha0]⟩\n      have : |s / a| ≤ 1 / 2 := by rw [abs_div, div_le_iff₀ (abs_pos.2 ha0)]; linarith\n      exact abs_le.1 this\n  · show F.ph (a * (S / a)) ∈ _; rw [haS]; exact hph S (Or.inl rfl)\n  · show F.ph (a * -(S / a)) ∈ _; rw [mul_neg, haS]; exact hph (-S) (Or.inr rfl)\n  · obtain ⟨l, hl, e⟩ := F.ray_ph (dsHat q) S k0 p5 h1\n    refine ⟨l, hl, ?_⟩\n    show q' = ray (dsHat q + l • (F.ph (a * (S / a)) : 𝕄))\n    rw [haS, ← e, ← ray_dsHat (P.mem' hp).2.1]\n    congr 1\n    refine F.ext _ _ ?_ ?_ ?_\n    · rw [map_add, map_smul, map_smul, F.P_vec, e1, smul_eq_mul, smul_eq_mul, mul_div_cancel₀ _ p5.ne']\n      show P' = k * α + _; ring\n    · rw [map_add, map_smul, map_smul, F.M_vec, e2, smul_eq_mul, smul_eq_mul, mul_div_cancel₀ _ p5.ne', ← hF]\n      show M' = k * α + _; ring\n    · rw [map_add, map_smul, map_smul, F.X_vec, smul_eq_mul, smul_eq_mul]\n      show X' = k * β + _; ring\n  · obtain ⟨l, hl, e⟩ := F.ray_ph (dsHat q) (-S) k0 p5 h1\n    refine ⟨l, hl, ?_⟩\n    show q' = _ • ray (dsHat q + l • (F.ph (a * -(S / a)) : 𝕄))\n    rw [mul_neg, haS, ← e]\n    set v := k • dsHat q + (X' - k * β) • F.vec (Real.exp (-S)) (Real.exp (- -S)) 1 with hv\n    have v1 : F.P v = M' := by\n      rw [hv, map_add, map_smul, map_smul, F.P_vec, e2, smul_eq_mul, smul_eq_mul, mul_div_cancel₀ _ p5.ne']\n      show k * α + _ = _; ring\n    have v2 : F.M v = P' := by\n      rw [hv, map_add, map_smul, map_smul, F.M_vec, neg_neg, e1, smul_eq_mul, smul_eq_mul, mul_div_cancel₀ _ p5.ne', ← hF]\n      show k * α + _ = _; ring\n    have v3 : F.X v = X' := by\n      rw [hv, map_add, map_smul, map_smul, F.X_vec, smul_eq_mul, smul_eq_mul]\n      show k * β + _ = _; ring\n    obtain ⟨r, hr, er⟩ := ray_spec (F.ne_zero_of_P (v := v) (by rw [v1]; exact g2.ne'))\n    symm\n    have hq0 : 0 < Real.sqrt (𝐐 (q' : 𝕄)) := Real.sqrt_pos.2 (P.mem' hp).2.1\n    refine coe_smul_eq _ (k := Real.sqrt (𝐐 (q' : 𝕄)) * r⁻¹) (by positivity) ?_\n    have hE : Real.exp a * Real.exp (-(a / 2)) = Real.exp (a / 2) := by rw [← Real.exp_add]; congr 1; ring\n    have hE' : Real.exp (-a) * Real.exp (a / 2) = Real.exp (-(a / 2)) := by rw [← Real.exp_add]; congr 1; ring\n    have hg : lin γ v = dsHat q' := by\n      obtain ⟨w1, w2, w3⟩ := ha v\n      refine F.ext _ _ ?_ ?_ ?_\n      · rw [w1, v1, m2, ← mul_assoc, hE]; exact m1.symm\n      · rw [w2, v2, m1, ← mul_assoc, hE']; exact m2.symm\n      · rw [w3, v3]\n    show (q' : 𝕄) = _ • lin γ (ray v : 𝕄)\n    rw [er, map_smul, hg, smul_smul, inv_mul_cancel_right₀ hr.ne', ← eq_smul_dsHat (P.mem' hp).2.1]\n\n/-! ## 16. Every triangle occurs; the kite; the assembly -/\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "de Sitter triangle `t` with vertices `p`, `q`, `q′`, such that the glued surface is HS-isomorphic to the double of `t`. -/",
+   "new": "de Sitter triangle `t` with vertices `p`, `q`, `q′`, such that the glued surface is in the printed situation (4) and is HS-isomorphic to the double of `t`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "Δ.hol = γ ∧ IsTriangle A t p q q' ∧\n        (gluedStr hC hhol P hh).IsIso t.dsDoubleStructure Φ.toOpenPartialHomeomorph := by",
+   "new": "Δ.hol = γ ∧ IsTriangle A t p q q' ∧ Thierry.Example (gluedStr hC hhol P hh) 3 ∧\n        (gluedStr hC hhol P hh).IsIso t.dsDoubleStructure Φ.toOpenPartialHomeomorph := by"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/WhiteBlackCut.lean",
+   "old": "P, h, hh, A, t, Φ, hhol, T, hΦ⟩",
+   "new": "P, h, hh, A, t, Φ, hhol, T, glued_example hC hz P hh, hΦ⟩"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "\"sha256\": \"b265256c5ba42db3f59e1223a4c2cd954a5c5e576c9456b040640ffdc83e3b57\"",
+   "new": "\"sha256\": \"17edbac58dc4250475b3ff6cdafdf4edb177288269d9dd327c806c0ef0637bce\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "\"GX.PrintedCut.glued_types (on the glued surface), GX.PrintedCut.glued_example (through the isomorphism)\"",
+   "new": "\"GX.PrintedCut.glued_types, GX.PrintedCut.glued_example (both on the glued surface itself, the second by GX.PrintedCut.example_three_of_homeo)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "    \"GX.PrintedCut.kite_instance\"\n   ],",
+   "new": "    \"GX.PrintedCut.kite_instance\",\n    \"GX.PrintedCut.four_regions\",\n    \"GX.PrintedCut.circles_invariant\",\n    \"GX.PrintedCut.arcI_component\",\n    \"GX.PrintedCut.IsPair.exists_rays\",\n    \"GX.PrintedCut.example_three_of_homeo\"\n   ],"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "\"note\": \"q' in the past of q and of gamma q; the projected segments meet at their ends only\"",
+   "new": "\"note\": \"for the well-chosen q' of l.2249: it is on two time-like rays from q-bar to photons of I_1 (GX.PrintedCut.IsPair.exists_rays), and up to q-bar' these meet at q-bar only\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "the two rays have to end at points strictly outside J. If they end at the two ends of J, these are one photon of Sigma_m, and l_1, l_2 do not meet before it. « a subinterval containing J » should be « containing J in its interior ».",
+   "new": "the subinterval has to be larger than J. If the rays end at the two ends of J, these are one photon of Sigma_m, and l_1, l_2 do not meet before it. One end strictly outside J is enough. « a subinterval containing J » should be « which contains J and is not equal to J »."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "    \"« the past of q has a closure containing J » (l.2242): reading taken, the past contains J. Is that what is meant?\",\n    \"« These rays admit a first intersection point » (l.2246): reading taken, that of the title: q' is taken directly, and the two segments meet at their ends only. The two chosen rays l_1, l_2 and the word « first » are not formalized.\",\n    \"Row to be marked or not: with the corrected hypothesis all the sentences l.2234-2251 are in Lean except « of positive mass », which is OQ-179. Whether the corrected hypothesis is of record is for the author.\"",
+   "new": "    \"None for the author but OQ-179. The two readings (the past of q itself contains J, l.2242; l.2243-2249 said of the well-chosen q' of l.2249) are taken in the DEC row of a YES, the printed clause being a finding.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "  \"That the glued surface itself satisfies Thierry.Example, IsCausal, IsPositiveGlue: these are proved for the double, to which it is HS-isomorphic; the library has no transport of these predicates along an HS-isomorphism. The links at the three points and the homeomorphism with the sphere are proved on the glued surface.\",\n  \"The two rays l_1, l_2 and « first » (see questions).\",\n  \"A mark on the row: OQ-179 and the corrected hypothesis.\"",
+   "new": "  \"The first common point of two arbitrary rays l_1, l_2 whose segments up to it have different proper times, and the circle for it (l.2243-2249, before « well-chosen »).\",\n  \"A mark on the row: OQ-179.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-wbh-printed-cut/REPORT.json",
+   "old": "blocked_on no longer names a missing Lean; what is left is OQ-179 (« of positive mass ») and the correction of l.2242.",
+   "new": "blocked_on no longer names a missing Lean; what is left is OQ-179 (« of positive mass »)."
+  }
+ ],
+ "master_text": {
+  "order": "After T-bbs-s6-splitting-smooth (rehearsed on /tmp/atlas02f/chk47); independent of bbsrem:stablecausal. lean_edits, report_edits, graduation, 3_import, 4_strict_docstrings, 2_curation, 6_question, 6_roadmap (with the append and the atlas line), 5_kb; restate.py seed bbs in the same commit; then the target can be set done. No DEC row now: the readings are choice (j) of the DEC row of a YES. FINAL-3.json then replaces FINAL-2.json.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"T-bbs-wbh-printed-cut: the construction in Σ_m (l.2234–2250), whose result is by hand the double of a de Sitter triangle, is not in the Lean; or a ruling of the author that these lines are a proof of the existence claim, which has another one in Lean. The sign of the tachyon also waits (OQ-179).\"",
+    "new": "blocked_on = \"the author only (OQ-179): « a tachyon of positive mass » (l.2251) is proved if positive means attracting, and false in the other reading. No Lean is missing\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "notes = \"Partial. Two existence claims are proved, on the HS-surface (DEC-294): the double of every hyperbolic triangle is a Big Bang and, through the antipode, a Big Crunch; the double of every de Sitter triangle with time-like sides is a white hole with a black hole, exactly one of each (GX.Thierry.example_dsDouble), and contains a tachyon that is positive if « positive » means attracting (IsPositiveGlue) and not in the other reading, which is asked of the author (OQ-179, open). Not in the Lean, 17 of the 20 lines of the remark: the construction in Σ_m (l.2234–2250), and that its result is this double (by hand). History (dated",
+    "new": "notes = \"Partial, only because one word waits for the author. The double of every hyperbolic triangle is a Big Bang and, through the antipode, a Big Crunch. The construction in Σ_m (GX/BBS/WhiteBlackCut.lean), for every p in dS² and every γ₀: Σ_m without its two singular points is U/⟨γ₀⟩; q̄′ exists if and only if the past of q contains a closed fundamental domain of I₁; the segments l′₁, l′₂ are time-like, of one proper time, and their union is a circle that separates p̄ from the photons; the disc on the side of p̄, with l′₁ glued to l′₂ by the isometry, is a closed causal HS-sphere without hyperbolic region, with exactly one white hole, q̄′, and one black hole, p̄ (GX.PrintedCut.glued_example), and a tachyon at q̄. It is the double of the de Sitter triangle (p, q, q′). The tachyon is positive if « positive » means attracting (IsPositiveGlue) and not in the other reading; which one is meant is asked of the author (OQ-179, open). Readings: said of the HS-surface (DEC-294); l.2243–2249 are read for the well-chosen q̄′ of l.2249; l.2242–2243 are corrected, the past of q containing J, not only its closure. History (dated"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/Lorentz/HypTriangle.lean\", \"GX/Lorentz/HypTriangleDouble.lean\", \"GX/Lorentz/HypConeHS.lean\", \"GX/Lorentz/HypTriangleDoubleMetric.lean\"",
+    "new": "extra_lean_files = [\"GX/BBS/WhiteBlackCut.lean\", \"GX/Lorentz/HypTriangle.lean\", \"GX/Lorentz/HypTriangleDouble.lean\", \"GX/Lorentz/HypConeHS.lean\", \"GX/Lorentz/HypTriangleDoubleMetric.lean\"",
+    "note": "the row keeps lean_proved_override = \"partial\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "decls = [\"GX.HypTriangle\", \"GX.exists_hypTriangle_iff\", \"GX.hypGnOfLorentz\"",
+    "new": "decls = [\"GX.PrintedCut.printed_construction\", \"GX.PrintedCut.glued_example\", \"GX.PrintedCut.glued_types\", \"GX.PrintedCut.glued_isIso\", \"GX.PrintedCut.gluedStr\", \"GX.PrintedCut.sigma_eq\", \"GX.PrintedCut.exists_circle\", \"GX.PrintedCut.exists_pair_tfae\", \"GX.PrintedCut.exists_covering\", \"GX.PrintedCut.closure_reading_fails\", \"GX.PrintedCut.IsPair.exists_rays\", \"GX.PrintedCut.segments_spec\", \"GX.PrintedCut.circle_spec\", \"GX.PrintedCut.existsUnique_glueMap\", \"GX.PrintedCut.four_regions\", \"GX.PrintedCut.tangentCircles_spec\", \"GX.PrintedCut.regU_component\", \"GX.PrintedCut.regT_component\", \"GX.PrintedCut.arcI_component\", \"GX.PrintedCut.kite_instance\", \"GX.HypTriangle\", \"GX.exists_hypTriangle_iff\", \"GX.hypGnOfLorentz\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "negative in the library's IsPositive (DSTriangle.noIsPositive_double).\"]",
+    "new": "negative in the library's IsPositive (DSTriangle.noIsPositive_double).\", \"l.2242–2247, false as printed in a limit case: « so that the past of q in T₁ has a closure in U containing a fundamental domain J ». If this closure ends on I₁ exactly at the two ends of J, the geodesic rays from q to these ends are light-like, no two time-like rays end around J, and no q̄′ exists: there is such a q for every p and every γ₀ (GX.PrintedCut.closure_reading_fails). What is needed, and is enough, is that J is in the open interval of I₁ where the past time-like rays from q end (GX.PrintedCut.exists_pair_tfae). Suggested: « Let q be a point of T₁ such that the past time-like geodesic rays starting from q end at the points of an open interval of I₁ containing a closed fundamental domain J for the action of γ₀ on I₁. Then there are two time-like geodesic rays starting from q and ending at the extremities of a subinterval of I₁ which contains J and is not equal to J. »\", \"l.2243–2246, by hand, in the same sentence: the subinterval has to be larger than J. If it is J itself, an interval whose ends are exchanged by γ₀ or its inverse, these ends are one point of the circle of photons of Σ_m, and l₁ and l₂ meet nowhere before it. One end strictly outside J is enough.\", \"l.2241, wording: « the de Sitter component T₁ of U containing p ». U does not contain p, which is on d₁ and d₂; p is in the closure of T₁ (GX.PrintedCut.regT_component). Suggested: « the de Sitter component T₁ of U whose closure contains p ».\", \"l.2237–2238, wording: « Then, Σ_m is the quotient of U by the group ». The quotient of U is Σ_m without its two singular points p̄ and −p̄ (GX.PrintedCut.sigma_eq), and l.2247 speaks of « the singular point p̄ ». Suggested: « Then, Σ_m without its two singular points is the quotient of U by the group ».\"]",
+    "note": "F1 has « false as printed »: tools/restate.py proposes the row; seed it in the same commit and keep it, anchor GX.PrintedCut.exists_pair_tfae"
+   }
+  ],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "old": "import GX.Lorentz.ThierryWhiteBlack\n",
+   "new": "import GX.Lorentz.ThierryWhiteBlack\nimport GX.BBS.WhiteBlackCut\n",
+   "why": "the last of its five imports in the file"
+  },
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/ThierryWhiteBlack.lean",
+    "old": "`bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — partial, not marked: the\nconstruction in `Σ_m` (l.2234–2250) is not here.",
+    "new": "`bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — not marked here: the\nconstruction in `Σ_m` (l.2234–2250) is in `GX.BBS.WhiteBlackCut`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ThierryWhiteBlack.lean",
+    "old": "The identification of that double with the printed\nquotient of `Σ_m` (l.2234–2250) is not claimed (SCOPE (b)).",
+    "new": "The printed surface is that double:\n`GX.PrintedCut.glued_isIso`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ThierryWhiteBlack.lean",
+    "old": "✗ put aside by DEC-294: the double is the construction of record (SCOPE (b)) |",
+    "new": "not in this file: `GX.BBS.WhiteBlackCut` (SCOPE (b)) |"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ThierryWhiteBlack.lean",
+    "old": "  is not formalized; the double is its reading (N52 § 1 [r], `GX.Lorentz.DSTriangleDouble`\n  SCOPE (b)).",
+    "new": "  is in `GX.BBS.WhiteBlackCut`, HS-isomorphic to the double."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/DSTriangleDouble.lean",
+    "old": "two side pairings is the double of `T` » is N52 § 1 [r], not a Lean statement here; the paper's\n  construction (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing) is not formalized.",
+    "new": "two side pairings is the double of `T` » (N52 § 1) is not a Lean statement here; for the paper's\n  construction (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing) it is `GX.PrintedCut.glued_isIso`\n  (`GX.BBS.WhiteBlackCut`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSBTZSphere.lean",
+    "old": "`Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` (l.2234–2242) is not formalized; the target asks",
+    "new": "`Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` (l.2234–2242) is not in this file: `GX.PrintedCut.sigma_eq` (`GX.BBS.WhiteBlackCut`); the target asks"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ThierryRealised.lean",
+    "old": "* **(d)** The identification of `𝔢(L)` with the paper's `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` is not\n  formalized",
+    "new": "* **(d)** The identification of `𝔢(L)` with the paper's `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` is not in this\n  file: `GX.PrintedCut.sigma_eq` (`GX.BBS.WhiteBlackCut`)"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "To move a statement on a double to a glued surface, prove one HS-isomorphism that is a homeomorphism; situation (4) of the classification then comes in one step",
+    "body": "GX.PrintedCut.example_three_of_homeo (GX/BBS/WhiteBlackCut.lean): from a homeomorphism Φ : M ≃ₜ N with A.IsIso B Φ, B in GX.Thierry.Example B 3 and B.dsPart = univ, A is in GX.Thierry.Example A 3. The links go both ways by GX.SingularHSStructure.IsApexLink.of_isIso, applied to Φ and to its inverse (IsIso.symm); closed causal curves by GX.PosposSurvival.isClosedCausalCurve_comp_of_isIso; the pieces of the regular part by GX.PosposLeafEnds.mem_regPiece_of_isIso; the surface by IsTopologicalSurface.of_homeomorph. For the other situations the regions have to be carried too. To build Φ for a quotient: map one compact fundamental polygon onto both spaces, compare the fibres, and use Continuous.homeoOfEquivCompactToT2."
+   },
+   {
+    "title": "At a point p of dS² use two null forms and B(p, ·): the group Γ_p multiplies them by e^a and e^{−a}, and no orientation is needed",
+    "body": "GX.PrintedCut.NullFrame, GX.PrintedCut.exists_nullFrame (GX/BBS/WhiteBlackCut.lean): linear forms P, M that vanish at p and X = B(p̂, ·), with B = X X − (P M + M P)/2; past time-like vectors have P, M > 0. The rapidity is (log P − log M)/2, and γ ∈ Γ_p adds a constant to it. The four regions of HS² less the two circles through p tangent to ∂ℍ² are the four signs of (P, M); the photons with P, M, X > 0 are a line, parametrised by the rapidity (NullFrame.ph). GX.PrintedCut.exists_nullFrame_at normalises P = M at a given point. A closed set of 𝔢(L) that meets every meridian once is a circle that separates the two apices, and the side of p̄ is a closed disc: GX.PrintedCut.IsSection.separates."
+   }
+  ],
+  "6_question": {
+   "note": "the question OQ-179: eleven in place of ten; the total of the open rows is left out, it changes with every merge",
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "Ten of the 22 open statements are then certified: the definition l.1508, the remarks l.1240, l.1299, l.1474, l.1493 and l.2160,",
+     "new": "Eleven of the open statements are then certified: the definition l.1508, the remarks l.1240, l.1299, l.1474, l.1493, l.2160 and l.2231 (this one with « has a closure containing », l.2242, corrected to « contains »),"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "and of the ten only the definition l.1508 is certified that day",
+     "new": "and of the eleven only the definition l.1508 is certified that day"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "bbsthm:thierry, bbsrem:cuttachyon2; OQ-187 has the same answer",
+     "new": "bbsthm:thierry, bbsrem:cuttachyon2, bbsrem:easy_construct_singular_hyperbolic; OQ-187 has the same answer"
+    }
+   ]
+  },
+  "6_roadmap": {
+   "edits": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "(2) There are q ∈ T₁ whose past contains in its closure a closed fundamental domain of γ₀ on I₁, and for every such q there is q′",
+     "new": "(2) There are q ∈ T₁ whose past contains a closed fundamental domain of γ₀ on I₁ (« in its closure », as printed, is not enough), and for every such q there is q′",
+     "note": "T-bbs-wbh-printed-cut, the title; it can then be set done"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "evidence = \"Proposed by the texts for OQ-179, made precise by their second reading",
+     "new": "evidence = \"Result (2026-12-24): GX/BBS/WhiteBlackCut.lean, 0 sorry, the three parts of the title, for every p and γ₀: GX.PrintedCut.sigma_eq, exists_pair_tfae, segments_spec, circle_spec, glued_isIso; the glued surface itself is in the printed situation (4), with exactly one white hole and one black hole (glued_example), and a tachyon at q̄ (glued_types). The clause of l.2242 with the closure of the past fails (closure_reading_fails). The row waits on OQ-179 only: with YES it is A. Proposed by the texts for OQ-179, made precise by their second reading",
+     "note": "the result"
+    }
+   ],
+   "atlas": [
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "the rest of it is proved. Also open: the printed surgery of bbsrem:easy_construct_singular_hyperbolic, the parts",
+     "new": "the rest of it is proved. Also bbsrem:easy_construct_singular_hyperbolic is proved but for the word « positive ». Also open: the parts"
+    }
+   ],
+   "append": [
+    {
+     "file": "papers/bbs/NOTES-3+1.md",
+     "where": "at the end of the file",
+     "text": "\n### § 4 (2026-12-24, last). The count, after the printed construction of a white hole with a black hole\n\nThe construction of `bbsrem:easy_construct_singular_hyperbolic`, l.2234–2251, is compiled\n(`lean-gx/GX/BBS/WhiteBlackCut.lean`); N52 § 1, « the quadrilateral is a double », is now the theorem\n`GX.PrintedCut.glued_isIso`. § 1 and § 3 are out of date: YES closes eleven rows, the ten of § 3 and this one, with the\ncondition of l.2242 corrected and l.2243–2249 read for the well-chosen `q̄′` of l.2249. NO still closes one, the definition\nl.1508; the word « positive » of l.2251 is then to be corrected. None of the eleven lacks Lean. The number of rows closed\nbefore the answer is to be read in the ledger: it was 46 when § 1 and § 3 were written, and `bbsthm:stabletime` has been\nclosed since. The texts to apply are in `lean-gx/campaign/T-bbs-oq179-texts/FINAL-3.json`.\n"
+    }
+   ]
+  }
+ },
+ "oq179_texts": "lean-gx/campaign/T-bbs-oq179-texts/FINAL-3.json: complete replacement of on_yes (86 pairs) and on_no (41 pairs); rehearsal in the file."
+}

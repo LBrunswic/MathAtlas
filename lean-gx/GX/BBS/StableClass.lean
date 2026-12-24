@@ -10,11 +10,12 @@ only (through it lean-causal's `Causal.Morphism` and `Causal.Local`, DEC-33).
 
 `bbsrem:stablecausal` — `colI_v1.tex:2402`, its argued direction (l.2413–2418) proved in full in the
 class reading of record DEC-270 / DEC-272 (a) (`GX.bbsrem_stablecausal`); the converse half of
-« still valid » is not argued by the paper and not claimed (SCOPE (b)); not marked.
+« still valid » is not argued by the paper and not claimed (SCOPE (b)); not marked here, but, on
+tangent vectors, in `GX/Lorentz/SingularDomination.lean` (DEC-345).
 `bbslem:singstable` — `colI_v1.tex:2422`, its « only if » half (l.2430–2431, « obvious ») proved,
 relationally (`GX.IsStablyCausal.restrict`) and in the class reading
 (`GX.IsStablyCausalIn.restrict`, `GX.IsStablyCausalIn.restrict_of_compat`); the « if » half and the
-« Therefore » stay in T-bbs-s6-stable; not marked.
+« Therefore » are not here (`isStablyCausalFor_iff_reg` there, for `g₀` as a cone field); not marked.
 
 > Theorem~\ref{thm.stabletime} is still valid in this more general context. Indeed, there is a
 > smooth Lorentzian metric $g$ such that $g_0 \prec g \prec g'$, which is stably causal since $g$ is
@@ -63,7 +64,7 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   No smooth structure is in the vocabulary of this file. The class of the smooth Lorentzian metrics
   with tangent domination, `g₀` being smooth too, is built in `GX/Lorentz/TemporalMetric.lean`
   (`GX.MetricDomination.LorentzMetric.printedClass`), its axioms being theorems; for a singular `g₀` the
-  printed class (DEC-270) is not built. The class satisfies `dom_sub`
+  printed class (DEC-270) is not built, nor needed. The class satisfies `dom_sub`
   (`GX/BBS/StableCausality.lean`, SCOPE (a): a `g`-causal curve inside `U` is `g′`-time-like
   inside `U`), `dom_le`, and `interpose` (the paper's own l.2414–2415, a convex combination of
   cones). All this is formalized for smooth, time-oriented metrics on a manifold without boundary. No instance on a singular AdS spacetime is given.
@@ -73,7 +74,7 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   `GX.timelikeLine_dual_isTimeFunction_not_isStablyCausalIn` (the class `{timelikeLine}`
   satisfies `BEE96StableTimeIn`, and the reversed time-like line has the time function `-id`
   without being stably causal in it). It is no refutation of the paper (the printed class is
-  smooth metrics), and it is recorded open. The input `BEE96StableTimeIn 𝒦` assumes the full
+  smooth metrics), where the converse is now proved. The input `BEE96StableTimeIn 𝒦` assumes the full
   equivalence « stably causal ⇔ time function » for the members of `𝒦`, while
   `bbsrem_stablecausal` uses only its forward half (`.1`). The input is false on
   `ℝ × 𝕊¹` for every class that contains the Causality of `−du dv`, and so for the class of the smooth metrics
@@ -172,7 +173,7 @@ theorem StableClass.isTimeFunction_of_dom (𝒦 : StableClass M) {g₀ g : Causa
 
 /-! ### § 3. `bbsrem:stablecausal` -/
 
-/-- `bbsrem:stablecausal` (l.2413–2418), the direction the paper argues, in the class reading of
+/-- `bbsrem:stablecausal` (l.2413–2418; on tangent vectors: `GX/Lorentz/SingularDomination.lean`), the direction the paper argues, in the class reading of
 record (DEC-270, DEC-272 (a)): for every stable class `𝒦` satisfying the cited input
 `BEE96StableTimeIn 𝒦`, every Causality `g₀` (not assumed in `𝒦`) stably causal relative to `𝒦`
 has a time function. Interpose `g` between `g₀` and the witness `g′`; `g` is stably causal through

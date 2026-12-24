@@ -66,8 +66,9 @@ fold and no quotient. **0 `sorry`**, standard axioms only.
   T-bbs-wbh-apex; `IsSingularHSSurface` and case (4) of `bbsthm:thierry` are T-bbs-wbh-apex and
   T-bbs-wbh-realised.
 * **(b) The quadrilateral is not built.** The reading « the quadrilateral `Q = T ∪ sT` with its
-  two side pairings is the double of `T` » is N52 § 1 [r], not a Lean statement here; the paper's
-  construction (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing) is not formalized.
+  two side pairings is the double of `T` » (N52 § 1) is not a Lean statement here; for the paper's
+  construction (removing a component of `Σ_m ∖ (l′₁ ∪ l′₂)` and gluing) it is `GX.PrintedCut.glued_isIso`
+  (`GX.BBS.WhiteBlackCut`).
 * **(c) The atlas** is the three side charts, not a maximal atlas; their changes are germs of
   `SO₀(1,2)` (`gxGroupoid`), as `GX.SingularHSStructure` asks.
 

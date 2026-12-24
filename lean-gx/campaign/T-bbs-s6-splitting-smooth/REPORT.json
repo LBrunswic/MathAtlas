@@ -1,0 +1,154 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-splitting-smooth",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/SplittingSmooth.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/SplittingSmooth.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/SplittingSmooth.lean": "e9ca783a7787628d82729dceaa4dfbbab3ef528305c649d54b4ed723aaa9d2ce"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true: the file, and a copy renamed by the graduation rules, no message",
+  "axioms collected on every declaration of the namespace: standard only",
+  "lake build GXScaffold.Lorentz.SplittingSmooth",
+  "the statement written by the auditor (T-bbs-s6-time-smooth-lines/AUDIT-1.json, statement_splitting_smooth), with the two visible hypotheses T2Space and SecondCountableTopology and IsGloballyHyperbolicFor, compiles as a consequence of exists_splitting_diffeomorph: key audit_form"
+ ],
+ "target_status": {
+  "status": "closed",
+  "main": "GX.SplittingSmooth.exists_splitting_diffeomorph",
+  "note": "Every clause of the title: T C^∞ on M (IsSmoothTimeFunctionOn) with Cauchy levels of record; a C^∞ structure of surface on S = T⁻¹(0), and on every level, for which the inclusion is a C^∞ embedding in smoothStructure; F an IsSplitting, equal to a Diffeomorph M ≃ S × ℝ. The whole of M, the lines included."
+ },
+ "audit_form": "/-- audit form -/\ntheorem auditForm (M : Type) [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] (A : SingularKStructure (-1) M)\n    (C : Causal.Causality M) (hA : A.IsParticleStructure) (hG : A.IsGloballyHyperbolicFor C) :\n  ∃ (T : M → ℝ) (F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ) (cs : ChartedSpace ℂ (T ⁻¹' {0} : Set M)),\n      letI := smoothStructure hA\n      letI := cs\n      IsManifold 𝓘(ℝ, ℂ) ∞ (T ⁻¹' {0} : Set M) ∧\n      Manifold.IsSmoothEmbedding 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ × ℂ) ∞ (Subtype.val : (T ⁻¹' {0} : Set M) → M) ∧\n      (∃ Φ : M ≃ₘ^∞⟮𝓘(ℝ, ℝ × ℂ), 𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℝ)⟯ ((T ⁻¹' {0} : Set M) × ℝ), ∀ x, Φ x = F x) ∧\n      IsSmoothTimeFunctionOn hA T ∧ C.IsCauchyTimeFunction T ∧ IsSplitting A C T F ∧\n      ∀ t : ℝ, IsSmoothCauchySurfaceFor A C (T ⁻¹' {t}) := by\n  obtain ⟨T, hT, F, h1, h2, h3, h4, h5⟩ := exists_splitting_diffeomorph hA hG\n  exact ⟨T, F, levelSurface hT 0, (h4 0).1, (h4 0).2, h5, hT, h1, h2, h3⟩",
+ "route": "That of the roadmap for (1), (2), (3), (5). Differences. (3) is a statement on manifolds, contMDiff_of_diagonal: C^∞ at the points (x, T x) and W(W(x,s),t) = W(x,t) give C^∞ everywhere; no chart of the family is followed. (4) is done without the sign of ∂_t T, from dT ≠ 0 alone: the inverse function theorem gives charts (T − c, ζ) in the maximal atlas of M, and the charts of the level are their ζ. The embedding is then immediate and comes before F.",
+ "labels": [
+  {
+   "label": "bbscor:splitting",
+   "tex_lines": [
+    2552,
+    2570
+   ],
+   "status": "closed",
+   "marked": true,
+   "status_note": "Statement of record of the row under DEC-344; the mark was on GX.ParticleSplitting (DEC-339 (a)). Status here: every assertion of the corollary, with « ≈ » read as the diffeomorphism of l.2569.",
+   "decls": [
+    "GX.SplittingSmooth.exists_splitting_diffeomorph",
+    "GX.SplittingSmooth.exists_isSplitting_diffeomorph",
+    "GX.SplittingSmooth.levelSurface",
+    "GX.SplittingSmooth.levelStructure",
+    "GX.SplittingSmooth.levelAtlas",
+    "GX.SplittingSmooth.isManifold_level",
+    "GX.SplittingSmooth.isSmoothEmbedding_level",
+    "GX.SplittingSmooth.contMDiff_id_of_isSmoothEmbedding",
+    "GX.SplittingSmooth.exists_splitting_diffeomorph_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a singular AdS manifold, massive particles only, no interaction (l.2276-2277)",
+     "here": "weakened",
+     "note": "A.IsParticleStructure at κ = −1, any cone angle"
+    },
+    {
+     "paper": "M a manifold; no separation or countability axiom printed",
+     "here": "T2Space M, SecondCountableTopology M",
+     "note": "visible hypotheses, DEC-339 (c)"
+    },
+    {
+     "paper": "globally hyperbolic (l.2465)",
+     "here": "same",
+     "note": "A.IsGloballyHyperbolicFor C, the notion of record (DEC-269 (a)); the clause C.toPrecausality = A.precausality is inside it"
+    },
+    {
+     "paper": "the desired diffeomorphism (l.2569), M ≈ S × ℝ (l.2554)",
+     "here": "same, for a chosen C^∞ structure of M",
+     "note": "Diffeomorph of mathlib, class C^∞, for GX.ParticleAtlas.smoothStructure hA on M and the product of levelSurface and ℝ. The atlas is a choice: the printed coordinates centred at all the points of a line are not C²-compatible for a cone angle < 2π (finding already in the row)"
+    },
+    {
+     "paper": "S, not introduced in the statement",
+     "here": "T⁻¹(0)",
+     "note": "DEC-339 (b); its structure is the one induced by M, the only one for which the inclusion is a C^∞ embedding"
+    },
+    {
+     "paper": "every level is a Cauchy surface",
+     "here": "same",
+     "note": "IsSmoothCauchySurfaceFor for every t; also a C^∞ surface embedded in M"
+    },
+    {
+     "paper": "a vertical line is a singular line or a time-like line",
+     "here": "same",
+     "note": "IsSplitting, DEC-339 (d)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No new error in the text. The finding on l.2312-2313 already in the row stays, and gives its sense to « diffeomorphism » at the lines."
+   ],
+   "questions": [
+    "Settled by DEC-344: « diffeomorphism » (l.2569) is, at the points of the lines, for the atlas of GX.ParticleAtlas (static time t and ζ). The printed coordinates, centred at all the points of a line, are not a C² atlas for a cone angle < 2π."
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "GX.SplittingSmooth.exists_splitting_diffeomorph_instance",
+   "what": "ℝ × HypPlaneCone θ, any θ > 0, with its particle: T2, second countable, particle structure, globally hyperbolic, S not compact, with a singular point and a regular one, M diffeomorphic to S × ℝ. All in one statement."
+  }
+ ],
+ "certified_rows": {
+  "bbscor:splitting": {
+   "row_could_say": "« ≈ » is a C^∞ diffeomorphism from M onto S × ℝ, the points of the singular lines included, for the C^∞ structure GX.ParticleAtlas.smoothStructure of M; S is a level of a time function T which is C^∞ on M, with the structure of surface induced by M, for which the inclusion is a C^∞ embedding, and so is every level (GX/Lorentz/SplittingSmooth.lean, exists_splitting_diffeomorph). It replaces, in the notes, « Readings: « ≈ » is a homeomorphism, which is a C^∞ diffeomorphism off the lines; no smoothness is claimed at the points of the lines (…, not proved) ». The structure of M is a choice (finding on l.2312-2313).",
+   "dec_339_a_could_say": "« ≈ » is the diffeomorphism of l.2569: a C^∞ diffeomorphism from M onto S × ℝ, the points of the singular lines included, M with the atlas GX.ParticleAtlas.smoothStructure (static time t and ζ), S with the structure induced by M. That there is one is a theorem, GX.SplittingSmooth.exists_splitting_diffeomorph. What would be ruled is the atlas. The sentence « a diffeomorphism across the lines, for an atlas to be fixed, is neither proved nor refuted » is no longer true once the atlas is that one: it is proved.",
+   "if_nothing_is_ruled": "DEC-339 (a) stays right as a reading, and the row stays closed with its present anchor; the new theorem is stronger, since IsSplitting is one of its clauses.",
+   "statement_of_record_if_changed": [
+    "GX.SplittingSmooth.exists_splitting_diffeomorph",
+    "GX.ParticleSplitting.IsSplitting",
+    "GX.SplittingSmooth.levelSurface"
+   ],
+   "not_edited": "curation.toml and registers/DECISIONS.md are untouched"
+  }
+ },
+ "not_proved": [
+  "that every F with IsSplitting is a diffeomorphism: false in general, by hand and not compiled (SCOPE (c): verticals that turn about the line with the velocity log |ζ|)",
+  "smoothness of the homeomorphism of IsSplitting.exists_homeomorph_onto over another Cauchy surface S₀, smooth or not",
+  "anything on g₀ at the lines, or on the metric induced on S"
+ ],
+ "repeated_text": [
+  "exists_splitting_along repeats the proof of GX.ParticleSplitting.exists_splitting (about 60 lines) to keep the field in its conclusion; the latter follows from it by exists_vertField and IsVertField.normalise, and can be shortened when that file is next opened",
+  "exists_vertical_eq redoes the velocity computation of GX.ParticleSplitting.box_line for the explicit curve, the local flow of box_line being only given by an existence"
+ ],
+ "consumers": [
+  "T-bbs-s6-singular-domination and later targets on the C^∞ manifold M: contMDiff_flow gives the retraction of M on S along the lines as a C^∞ map; levelStructure is the surface of any level of a C^∞ function without critical point there"
+ ],
+ "master_text": [
+  "after graduation: GX/Lorentz/ParticleSplitting.lean, SCOPE (a), and GX/Lorentz/TimeSmoothLines.lean, docstring of exists_splitting_isSmoothTimeFunctionOn, can point to GX.SplittingSmooth",
+  "papers/bbs/certificate/curation.toml, row bbscor:splitting: the sentence under certified_rows; the parenthesis « that the homeomorphism is then a diffeomorphism there is T-bbs-s6-splitting-smooth, not proved » becomes false"
+ ],
+ "extra_decls": [
+  "GX.SplittingSmooth.contMDiffAt_iff_of_isSmoothEmbedding",
+  "GX.SplittingSmooth.mem_maximalAtlas_of_contMDiffOn",
+  "GX.SplittingSmooth.exists_straight",
+  "GX.SplittingSmooth.levelChart",
+  "GX.SplittingSmooth.contMDiffAt_of_charts",
+  "GX.SplittingSmooth.contMDiff_of_diagonal",
+  "GX.SplittingSmooth.exists_diffeomorph",
+  "GX.SplittingSmooth.exists_splitting_along",
+  "GX.SplittingSmooth.exists_vertical_eq",
+  "GX.SplittingSmooth.contMDiff_flow"
+ ],
+ "kb_proposals": [
+  "The regular level T⁻¹(c) of a C^∞ function on a manifold modelled on ℝ × ℂ is a ChartedSpace ℂ, embedded: GX.SplittingSmooth.levelStructure, isSmoothEmbedding_level (mathlib at this pin has no regular value theorem)",
+  "A map into a C^∞ embedded surface is C^∞ as soon as it is so into the ambient manifold: GX.SplittingSmooth.contMDiffAt_iff_of_isSmoothEmbedding",
+  "A local homeomorphism which is ContMDiffOn with its inverse is in the maximal atlas: GX.SplittingSmooth.mem_maximalAtlas_of_contMDiffOn",
+  "To propagate C^∞ along a flow use C^n for each finite n: ContDiffAt ∞ at a point gives no fixed neighbourhood, ContMDiffAt n is an open condition for n ≠ ∞ (contMDiffAt_iff_contMDiffAt_nhds)"
+ ],
+ "notes": "The file imports GX.Lorentz.TimeSmoothLines and two files of mathlib, Geometry.Manifold.SmoothEmbedding and Diffeomorph. No existing file was edited."
+}

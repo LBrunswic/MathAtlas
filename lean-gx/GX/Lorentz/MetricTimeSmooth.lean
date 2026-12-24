@@ -79,7 +79,7 @@ the derivatives in countably many charts.
   that is strict along the `C¹` causal arcs is a time function here, `isTimeFunction_iff_arcs`
   (`GX/Lorentz/MetricArcs.lean`). Not proved: that it is enough to be strict along the `C^∞` causal curves.
 * **(e) Dimension.** `dim X ≥ 1` if `X ≠ ∅`, since there is a metric; dimension `1` is allowed.
-* **(f) Not here**: the singular `g₀` of `bbsrem:stablecausal` and `bbslem:singstable`.
+* **(f) Not here**: the singular `g₀` of `bbsrem:stablecausal` and `bbslem:singstable`: `GX/Lorentz/SingularDomination.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin.
 -/

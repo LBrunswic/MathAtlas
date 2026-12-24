@@ -69,10 +69,12 @@ element of the group is followed around the line. Off the line `ζ` is a branch 
   two centres are not compatible if `θ < 2π`. It is the only one, up to a constant factor, for which `ζ^{θ/2π}` is conformal on the hemisphere, by
   hand. Another modulus may give another maximal atlas: by hand,
   `ζ′ = σ^{2π/θ} e^{2πiφ/θ}` has the same changes of charts, and `ζ′ = ζ F(|ζ|^{θ/π})`, `F` `C^∞`, `F′(0) ≠ 0`, is not a `C^∞`
-  function of `ζ` at `0` unless `θ ∈ 2πℤ`. The functions of `t` alone near the lines are `C^∞` for both. That the two
+  function of `ζ` at `0` unless `θ ∈ 2πℤ`. The functions of `t` alone near the lines are `C^∞` for both. The structures with the modulus `tan(σ/2)^b`, `b > 0`, are in
+  `GX/Lorentz/ExponentAtlas.lean`. That the two
   manifolds are diffeomorphic is not stated.
 * **(b) Not a mathlib submanifold**: the lines are straight in the charts; no `IsSmoothEmbedding` is stated.
-* **(c) The metric.** Nothing is said here on `g₀` at the lines, in the coordinates `ζ`, nor on « degenerate » (l.2404).
+* **(c) The metric.** Nothing is said here on `g₀` at the lines, in the coordinates `ζ`, nor on « degenerate » (l.2404):
+  `GX.SingularDomination.zeta_estimate`, `isFutureVec_iff_mem_closure` (`GX/Lorentz/SingularDomination.lean`).
   `tan(σ/2) e^{iφ}` is the conformal (stereographic) coordinate; only its formula is used.
 * **(d) Angle `2π`.** A singular point of cone angle `2π` is kept singular: it has the chart `(t, ζ)`, and no chart to `ũAdS₃`.
 * **(e) `printedChart`** has the domain `|t − a| + σ < π/2`, onto a part of the printed `D × ]−1, 1[`. For `θ ≥ 2π` nothing is

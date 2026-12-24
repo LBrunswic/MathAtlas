@@ -62,7 +62,7 @@ remain open there.
 ## SCOPE (disclosed)
 
 * **(a)** The identification of `𝔢(L)`, `L` of type `.btzFuture`, with the paper's
-  `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` (l.2234–2242) is not formalized; the target asks for « the BTZ-like
+  `Σ_m = U/⟨γ₀⟩ ∪ {p̄, −p̄}` (l.2234–2242) is not in this file: `GX.PrintedCut.sigma_eq` (`GX.BBS.WhiteBlackCut`); the target asks for « the BTZ-like
   HS-sphere ».
 * **(b)** `bbsthm:thierry` (2) is not stated (no de Sitter region of a singular HS-surface yet).
 * **(c)** The cuspidal and extreme BTZ-like types (light-like, degree `0`) are not shown to occur

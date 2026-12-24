@@ -80,7 +80,7 @@ part of `bbsthm:stabletime` (`colI_v1.tex` l.2394–2398) in the printed notions
   `r` far from `1`: `u` does not decrease to the future, and the circles `r = 1`, `u = cte` are light-like.
 * **(e) `printedClass`** has time-oriented metrics only, on manifolds without boundary: the others have no Causality here. In it
   `g₀ ≺ g` asks that `g₀` be the Causality of a smooth metric too. For the singular `g₀` of `bbsrem:stablecausal` a class
-  with more dominations is needed: it is not built here (`T-bbs-s6-singular-domination`).
+  with more dominations would be needed; `GX/Lorentz/SingularDomination.lean` proves the row without a class (DEC-345).
 * **(f) Gluing.** At the pin of lean-causal in this package a `Causality` has no gluing clause; `arcPrecausality_glues` is it.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin.
