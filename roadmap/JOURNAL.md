@@ -3109,3 +3109,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: d2f7e301, ledgers f77949fa
 - wall time: 01:26–02:00; agents in parallel: 2
 - next: a planning run (one ready target only): split T-bbs-s7-surgery-cor and T-bbs-s6-cauchy-smooth; then T-bbs-s7-cylindrical-general
+
+## 2026-12-24 02:16 · plan (sixty-second of bbs)
+- roadmap-planner: N69 of papers/bbs/NOTES-3+1.md. The second bullet of bbsrem:itemize_spacelike_slice_through compiles in a probe (unaudited). bbscor:hs_sphere_lemma_surgery_key_spacetime and bbsrem:defined_cauchy_surfaces_smooth are cut in closer-sized targets.
+- not taken by the master: the draft choice (a) of N69 § 2, « singular spacetime » read as « all singular lines are massive particles ». It narrows the printed statement, and l.2481 prints « singular set reduced to massive particles » where the text means it; it is the author's. An OQ row is to be written with the next merge. The three rows (the remark, the corollary, bbsrem:defined_cauchy_surfaces_smooth) stay partial until it is answered; their proofs go on.
+- so nothing is known to be certifiable without the author beyond 42 of 68; with « yes » to that one question, 45.
+- next: wave of 3: T-bbs-s7-cylindrical-general, T-bbs-s7-graph-replace, T-bbs-s7-radial-graph (active)

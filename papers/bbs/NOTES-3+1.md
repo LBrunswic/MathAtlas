@@ -12547,3 +12547,139 @@ Count without the author: 40 now; 43 after two dispatches; 45 after about seven 
 - **§ 3:** the file, and the ruling.
 - **§ 4:** one push compiled at a line point. *Refuted* by a space-like surface of record whose shift by a constant near the axis is not one.
 - **§ 5:** the collar compiled. **§ 6:** step (1) for one ball.
+
+## N69 (2026-12-24) — after `CylindricalBasis`: the retraction of `bbsrem:itemize_spacelike_slice_through` is compiled, by pushes that return for ever instead of a total push; what is false for the `S±` of the definition is a sentence on `S±`, not on `C`; `bbscor:hs_sphere_lemma_surgery_key_spacetime` and `bbsrem:defined_cauchy_surfaces_smooth` cut in closer-sized parts that share two tools, the replacement of a graph and radial graphs; the smoothing needs no convolution and no uniform slope, only a maximum of flat-topped caps
+
+*The planner's entry (plan of 2026-12-24, BBS, sixty-second). No target is set `ready` here.
+**[p]** quotes `papers/bbs/legacy/orig/colI_v1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` 85497426. **[r]** is argued by hand; **[c]** is conjectured; **[k]** was compiled by the planner outside the repository,
+0 `sorry`, standard axioms, `-DwarningAsError=true`. « dispatch » is one closer and its audit. No OQ row is decided. No earlier entry is edited; § 1 replaces « The retraction » of N68 § 4, § 3 replaces N68 § 5, § 4 replaces the first item of N68 § 6.*
+
+### § 1. The two systems of tracks exist
+
+What was left (audit of T-bbs-s7-cylindrical-caps): for a Cauchy surface of record `S₀`, a continuous `Ψ : ℝ × M → M`, `Ψ(0, z) = z`, `s ↦ Ψ(s, z)` causal for `s ≥ 0`, each `z` reaching `I⁺(S₀)`; and the same for the reversed Causality. The route planned one infinite composition `H` of pushes, then the iterates of `H`. Its riskiest step, the joint continuity of the infinite composition, can be avoided.
+
+**[k]** *Proof.*
+1. *One push, a map and not a homeomorphism.* `e` a static chart at `x`, `ρ > 0` with the closed ball of radius `ρ` about `e(x)` compact in the target, `ψ(q) = max(0, ρ − d(q, e(x)))`, and `g(u, ·)` equal to `(t, y) ↦ (t + λ(u) ψ(t, y), y)` in the chart, `λ(u) = max(0, min(1, u))`, to the identity elsewhere. The ball goes into itself, since a point moves by at most `ψ`; so `g` is continuous on `ℝ × M` ([l] `GX.SlicePush.continuous_conjFun`).
+   `u ↦ g(u, z)` is vertical, hence causal; `g(u, ·) = id` for `u ≤ 0`, `g(u, ·) = g(1, ·)` for `u ≥ 1`; `g(1, z) ≠ z` for `z` in the open ball `V`. No surface is used, which answers the remark that `IsPushBox` asks for one.
+2. *The pushes return for ever.* `M` is second countable ([l] `GX.SlicePushOffSeq.secondCountableTopology_of_isCauchySurfaceFor`), so countably many `V_i` cover it. Take a sequence `n ↦ i(n)` that takes each value infinitely often. During `[n, n + 1]` the push `i(n)` acts, on the point where the ones before have brought `z`. Up to a given time finitely many pushes have acted: `Ψ` is continuous **with no local finiteness, no exhaustion function, no small amplitude**.
+3. *No track has a limit.* If `Ψ(s, z) → w`, let `w ∈ V_i`. At the infinitely many `n` with `i(n) = i`, `g_i(1, Ψ(n, z)) = Ψ(n + 1, z)`; in the limit `g_i(1, w) = w`, which 1 excludes. No total map `H`, and no « `w ≪ w` ».
+4. *It meets `S₀`.* Do the same for the reversed Causality, `Φ`. The curve `s ↦ Φ(−s, z)` for `s ≤ 0`, `Ψ(s, z)` for `s ≥ 0`, is causal and has no limit at either end, so it is inextensible (lean-causal `Causal.LineDevelopment.inextensible_of_not_tendsto`) and meets `S₀`. If it does so at `s ≤ 0`, then `z` itself is on `S₀` or in `I⁺(S₀)`. After a time at which the track is on `S₀` it is on `S₀` at the same point or in `I⁺(S₀)`; the first for ever would be a limit.
+
+With the auditor's `slab_retracts`, `cover` and `both_bullets_of_clocks` the whole statement of record compiles, in one theorem: `A` a Hausdorff particle structure, `S₀` a Cauchy surface of record with countably many components, `S₀ ≃ₜ T`, `p ∈ S₀`: the cylindrical neighbourhoods of `p` form a fundamental family, and every neighbourhood of `p` contains one, with slices `S₋`, `S₊`, and an open `M′ ≃ₜ T × ℝ` of frontier `S₋ ∪ S₊ ⊇ ∂±C`,
+whose closure is a strong deformation retract of `M` and which is itself a weak one. Text: `/tmp/bbsplan.niHP/all.lean`, 675 lines, 340 of them the four steps above (`c.lean`); sha256 `d04a5152cadf662840eed5f22b732f35dcb68e865d9bd2972d921f940336d232`. It is a probe, not audited. *Left for the closer:* the file, its header, an instance on a non-compact slice with a point on a particle, the row.
+
+M = I⁻(S₀) ∪ S₀ ∪ I⁺(S₀) is the auditor's `cover`; it is also step 4 read at `s = 0`.
+
+### § 2. The readings, and an example
+
+**The example, in full.** The evidence of T-bbs-s7-cylindrical-general said that « for each cylindrical neighbourhood » is false. **[r]** What is false is this: *for each cylindrical `C` and each pair `S₋`, `S₊` as in the definition, `S±` bound a slab whose closure is a deformation retract of `M`.*
+- *`M`.* `S` is the cover of a closed hyperbolic surface of genus 2 with group `ℤ²`, from the map to `H₁` of one of its two handles: a plane with one handle in each unit square, one end, infinite genus. `M(S)`, `−dt² + cos²(t) g`, is `ℝ × S` with `−ds² + g` up to a factor; `M = {|s| < c}`. It is a regular AdS spacetime, homeomorphic to `S × ℝ`; `S` is complete, so along an inextensible causal curve `s` goes from `−c` to `c`: `S₀ = {s = 0}` is a Cauchy surface of record.
+- *`S±`.* `x : S → ℝ` smooth, `x(γz) = x(z) + m` for `γ = (m, n) ∈ ℤ²`; its gradient is bounded, by cocompactness. Place the handles in `{5/8 < x < 7/8}` modulo 1, with `x` a coordinate of the plane elsewhere. `S₊` is the graph of `f₊ = α₊(x)` over `{x < 1/2}`, `S₋` that of `f₋ = α₋(x)` over `{x < 1/4}`: `α₊ = c/2` for `x ≤ 0`, decreasing to `−c` as `x → 1/2`, `α₊ ≥ 0` for `x ≤ 1/4`; `α₋ = −c/2` for `x ≤ 0`, decreasing to `−c` as `x → 1/4`. The slopes of `α±` are `O(c)`, so `|∇f±| < 1` for `c` small.
+- *They are slices of the definition.* Closed in `M`, since `f± → −c` at the edge of their domains; smooth graphs of slope `< 1`, so space-like, locally acausal and edgeless; disjoint, `f₋ ≤ −c/2 < 0 ≤ f₊` on `{x < 1/4}`; `S₋ ⊆ I⁻(S₊)`, along vertical lines. `{x < 1/2}` and `{x < 1/4}` have one end and infinite genus, hence are homeomorphic to `S` (the classification of surfaces).
+- *`C`.* `p = (0, a)` with `x(a) ≤ −1`, `c` smaller than the injectivity radius and than the distance from `a` to `{x = 0}`, `C = {|s| < c/2, d(·, a) < R}`, `c/2 < R < c`. Over the ball of radius `c` about `a`, `S± = {s = ±c/2}`; so `C` is cylindrical, with these `S±`.
+- *No slab.* An open `M′` with frontier `S₋ ∪ S₊` is a union of components of `M ∖ (S₋ ∪ S₊)`, and connected if `M′ ≃ T × ℝ`; the only component with this frontier is `M′ = {x < 1/2, s < f₊, and s > f₋ where x < 1/4}`. It is homeomorphic to `S × ℝ`, but its closure projects into `{x < 1/2}`: a closed curve of a handle at `x ≈ 3/4`, which meets another closed curve once, is not homotopic in `M` to a curve of the closure. So the closure is not a deformation retract of `M`.
+
+This `C` is also cylindrical for the levels `{s = ±c/2}`, for which the slab is right. **[c]** So « for each cylindrical `C` there are slices `S±` *carrying its caps* and a slab » is neither refuted nor proved: the caps of a `C` that is not relatively compact may run to the end of `M`. The statement of § 1 says « arbitrarily small `C`, with their `S±` ». The remark prints no quantifier (l.3038: « There is an open retract $M'$ of $M$ whose boundary is $S_-\cup S_+$. »), so this is a choice, not a correction.
+
+**Draft ruling (for T-bbs-s7-cylindrical-general).**
+> BBS § 7.2, bbsrem:itemize_spacelike_slice_through (l.3031–3040), after T-bbs-s7-cylindrical-general; DEC-269, DEC-291, DEC-292 kept.
+> *Facts.* The definition (l.3019–3029) is printed for « a singular spacetime homeomorphic to `S × ℝ` » and `p ∈ M`; its slices are « closed spacelike slices `S₋`, `S₊` homeomorphic to `S` »; the remark is « If a spacelike slice through `p` exists then cylindrical neighborhoods form a fundamental family of neighborhoods. There is an open retract `M′` of `M` whose boundary is `S₋ ∪ S₊`. » Nothing is printed on the components of `S`, on its countability, or on which `S±` the second sentence speaks of. The section opens (l.2946) with « a spacetime with conical singularity ».
+> At a point of a line without future `I⁺(p)` is empty (l.538–546), so `∂₊C` is not a disc and no cylindrical neighbourhood exists. `S₀ ≃ T` does not follow from `M ≃ T × ℝ` (by hand: a pair of pants and a torus less a point have homeomorphic products with `ℝ`).
+> *Choices.* (a) « Singular spacetime » is here a Hausdorff particle structure at `κ = −1`: every singular point is on a time-like singular line, of any cone angle. An `M` with a line of another kind, or an interaction, away from the slice is not covered; the row says so. (b) « Homeomorphic to `S` » is said, of the slices, with `S` the topological type `T` of the slice through `p`; `M ≃ T × ℝ` is then not a hypothesis. (c) `S₀` has countably many components, which holds for every second countable `S`.
+> (d) The second sentence is said of arbitrarily small `C`, `S±` being chosen with `C`. It is false for every pair `S±` of the definition (by hand, papers/bbs/NOTES-3+1.md N69 § 2); that it holds for every `C`, `S±` being chosen after `C`, is not claimed. (e) « Open retract » is DEC-291's form.
+> *Mark:* bbsrem:itemize_spacelike_slice_through.
+
+(b), (c), (d) are choices of definition. (a) leaves cases out, and the master should weigh it: if DEC-213 does not cover it, it is question 1 of § 7.
+
+### § 3. The corollary, l.3042–3050
+
+[p] « Let $\Sigma$ be a HS-sphere as in Lemma \ref{surgery-key}. Given an $AdS$ spacetime $M$ homeomorphic to $S\times\mathbb R$ containing a particle of angle $\theta$, let us fix a point $p$ on it and suppose that a spacelike slice through $p$ exists. There is a cylindrical neighborhood $C$ of $p$ and a cylindrical neighborhood $C_0$ of the interaction point $p_0$ in $e(\Sigma)$ such that $C\setminus ( I^+(p)\cup I^-(p))$ is isometric to $C_0\setminus(I^+(p_0)\cup I^-(p_0))$. »
+
+**[r]** *Notation.* `𝒫_θ = ℝ × SphHemiCone θ`, `(t, σ, φ)`, `p = (0, apex)`, `I^±(p) = {±t > σ}`. The Lorentzian distance `d` to `p` in `I^±(p)` is `cos d = cos t / cos σ`; the direction of a point of `I⁺(p)` is at distance `η` from the axis in `ℍ²`, `tanh η = sin σ / sin t`.
+
+*The surface over `ℍ²₊(Σ)` is a radial graph everywhere.* The level `{d = c}` is `{t = a_c(σ)}`, `a_c(σ) = arccos(cos c · cos σ)`. Its slope is `cos c sin σ / √(1 − cos²c cos²σ) < 1`, since `cos c < 1`. This holds in every `𝒫_α`, so also near a cone point `s` of `ℍ²₊(Σ)`, where `e(V_s)` is embedded in `𝒫_α`, `α` the cone angle at `s`, vertex to vertex, `d` to `d`: **the cone points need no separate argument**, and log tan of N68 § 5 is not needed.
+Let `F` be a `C¹` minimum of `δ` and `a_c`: `F = a_c` for `σ ≤ σ₁`, `F = δ` for `σ ≥ σ₂`, `σ₂ < δ`, `|F′| < 1`. Since `a_c(σ) > σ`, also `F > σ` for `σ < δ`. The graphs of `a_c` and `δ` cross where `cos σ = cos δ / cos c`; as `c → 0` this tends to `σ = δ`, and `tanh η = sin σ / sin F → 1`. So for `c` small, `F ≠ a_c` only over `{η > η₀}`, for any `η₀` given before: only in the collar.
+
+*In `e(Σ)`.* `Ψ` the collar of [l] `GX.AnnulusCollar.surgery_key_collar`, on `{p₀} ∪ e(N)`. `S₊⁰ = Ψ⁻¹{t = F(σ)} ∪ {d = c, direction in ℍ²₊(Σ) ∖ N}`; on `I⁺(p₀) ∩ e(N)`, where `F = a_c`, the two agree. `S₋⁰` likewise. *What is needed is that `Ψ` keeps `d`.* **[r]** `Ψ` is `j ∘ [σ, r] ↦ [Θσ, ρ(σ) r]` in the proof of `exists_keyCollar`; the inner map is, near each point, one element of `SO₀(1,2)` on the developed vectors, so it keeps `Q` ([l] `GX.LiftedSingularHSStructure.valQ`), and `j` turns `Q` into `cos t / cos σ` (its formula is `GX.SurgeryKey.toParticle`). The collar is thus to be produced again with this clause; it does not follow from the statement of `IsKeyCollar` in one line.
+
+*`C₀`.* `C₀` is what is between `S₋⁰` and `S₊⁰` and, off `I^±(p₀)`, in `Ψ⁻¹{σ < r}`, `r > δ`. Each ray from `p₀` leaves it once, at `ρ₀(q) > 0`, `ρ₀` continuous on `Σ`: `t` and `σ` increase along the rays of `𝒫_θ`, `d` along those of `ℍ²₊(Σ)`. So `C₀ ≃ {r < 1} ≃ ℝ³` (`Σ ≃ S²`, [l] `GX.suspHomeoR3`). `∂₊C₀ = {ρ₀(q) q, q ∈ ℍ²₊(Σ)} ≃ ℍ²₊(Σ) ≃ ℂ` ([l] `RegularPicture.disc_future`).
+`S₊⁰ ≃ ℂ`: in the collar `S₊⁰` and `ℍ²₊(Σ)` are both annuli `[η₁, ·[ × (circle)`, and the same compact piece fills them; stretch the first on the second along `η`. So no Schoenflies theorem is used.
+
+*In `M`.* `C = {|t| < δ, σ < r}` in a chart `M → 𝒫_θ` which is an isometry of record at `p`, which asks for `S± = {t = ±δ}` there. The push-offs are graphs of `f ± ε`, so first `S₀` is made flat near `p`: a surface `S₀′`, equal to `S₀` off a small ball, equal to `{t = 0}` near `p`. **[r]** `f(0) = 0`, `|f(y)| < σ(y)`, strictly, so `m = max_{σ ≤ R} |f| < R` by compactness. Step up: `f₁ = max(f, g₁)`, `g₁ = δ′` on `{σ ≤ R}`, `m < δ′ < R`, then of slope `−c`, below `f` at the edge of the ball if `R` is small. Step down, over `{σ < R}` only, where `f₁ = δ′`: `f₂ = min(f₁, g₂)`, `g₂ = 0` on `{σ ≤ R₂}`, then of slope `c`, `R₂ + δ′/c < R`, so that `f₂ = f₁` near `σ = R`.
+Both with a `C¹` maximum or minimum. `S₀′` is acausal with sides, which is enough for [l] `GX.SlicePushOffSeq.exists_isPushOffSeq` and `GX.CylindricalCaps.isCylindrical_chartTube`; that it is Cauchy is not needed. Then `C ∩ I⁺(p) = {t > σ}` ([l] `GX.CylindricalCaps.mem_chart_of_le`), and `Ψ⁻¹` carries `C ∖ I^±(p)` on `C₀ ∖ I^±(p₀)`.
+
+**Parts.**
+
+| target | file | statement in short | now? |
+|---|---|---|---|
+| T-bbs-s7-graph-replace | `GX/Lorentz/GraphReplace.lean` | in a static chart, a sided surface that is the graph of `f` becomes that of `g`, `g = f` off a compact set, by a vertical homeomorphism of `M`; it keeps sides, and space-likeness if `g` has the clauses of record | yes |
+| T-bbs-s7-radial-graph | `GX/Lorentz/RadialGraph.lean` | slopes of `G ∘ rad`; the `C¹` maximum; `a_c` and `F` | yes |
+| T-bbs-s7-particle-chart | `GX/Lorentz/ParticleChart.lean` | the identity of `𝒫_θ` is a static chart; at a point of a particle of angle `θ`, `M` has a chart in `𝒫_θ` that is an isometry of record and a static chart | yes |
+| T-bbs-s7-cone-value | `GX/BBS/ConeValue.lean` | `e(V_s) → 𝒫_α` for `s ∈ ℍ²±(Σ)`, and the collar, both keeping `d` | yes |
+| T-bbs-s7-slice-flat | `GX/Lorentz/SliceFlat.lean` | `S₀′` | after the first two |
+| T-bbs-s7-cone-slice | `GX/BBS/ConeSlice.lean` | `S±⁰`, `C₀` in `e(Σ)` | after the second and the fourth |
+| T-bbs-s7-surgery-cor | `GX/BBS/SurgeryCorollary.lean` | the corollary | last, ruling below |
+
+None of the first four touches a file of T-bbs-s7-cylindrical-general (`GX/Lorentz/CylindricalRetract.lean`) or needs it. *Riskiest steps:* that `e(V_s)` embeds in `𝒫_α` by a map of the library's form (the lifts near a singular point), and `S₊⁰ ≃ ℂ`. *Would be refuted* by an `F` whose graph leaves `I⁺(p)` for `σ < δ`; `a_c(σ) > σ` excludes it.
+
+**Draft ruling (for T-bbs-s7-surgery-cor).**
+> BBS § 7.2, « cylindrical neighborhood of the interaction point `p₀` in `e(Σ)` » (l.3047–3048); DEC-331 kept.
+> *Facts.* The definition (l.3019–3029) is printed for « a singular spacetime homeomorphic to `S × ℝ` » and any point, with `I^±(p)`; the text gives no other for an interaction. `e(Σ)`, `Σ` a sphere, is homeomorphic to `ℝ³ = ℂ × ℝ`. In Lean `GX.SingularChartStructure.IsCylindrical` takes the relations of a Causality of `M`; the curves of record of an arbitrary `M` ask continuity only at an interaction, so that `p₀ ≪ p₀` and `I^±(p₀)` are not `e(ℍ²±(Σ))`; DEC-331 has the futures and pasts of the vertex, in a statement on `e(Σ)` itself, by own curves (`GX.LiftedSingularHSStructure.ownChronFuture`).
+> *Choice.* The definition is stated once, for a relation `≪` on `M`: `U` open, `p ∈ U`, `U ≃ ℝ³`, `∂U ∩ {y | p ≪ y}` and `∂U ∩ {y | y ≪ p}` discs, and `S₋`, `S₊`, space-like surfaces of record, disjoint, `≃ T`, every point of `S₋` being `≪` a point of `S₊`, with the two equalities on the caps. For `≪` the relation of a Causality it is `IsCylindrical`, a theorem. At `p₀` in `e(Σ)` the relation is that of the own time-like curves, and `T = ℂ`. « Isometric » is DEC-335 (a)'s, for a bijection of the two sets.
+> The class and the slice of `M` are those of the ruling on the remark; « a particle of angle `θ` » is a singular point whose link is time-like of cone angle `θ`. `θ` is the angle of `C₊`; `θ ≥ 2π` is allowed.
+> *Mark:* bbscor:hs_sphere_lemma_surgery_key_spacetime.
+
+### § 4. `bbsrem:defined_cauchy_surfaces_smooth`, l.2469–2474
+
+[p] « We defined Cauchy surfaces as smooth objects for further requirements in this paper, but this definition can be generalized for non-smooth locally achronal closed subsets. This more general definition leads to the same notion of globally hyperbolic spacetimes, i.e. singular spacetimes admitting a non-smooth Cauchy surface also admits a smooth one. »
+
+It can start now, by three parts, two of them § 3's. **[r]** `S` closed, locally achronal, acausal and achronal, met exactly once by every inextensible causal curve: IsCauchySurfaceFor with « closed, locally achronal » in the place of « space-like surface ». `M` second countable.
+
+*(1) Sides and graphs.* Every `z` is in `I⁻(S) ∪ S ∪ I⁺(S)`: extend a vertical segment through `z` to an inextensible causal curve; it meets `S` at some `s`, and if `s` is after `z` then `z ≪ v ≤ s` with `v` on the segment, or `s` is on it. So [l] `GX.SlicePushOff.future_clause` gives `IsSided C S I⁻(S) I⁺(S)`. In a static chart each short vertical line about a point of `S` goes from `I⁻(S)` to `I⁺(S)`, so meets `S`, once; two points of a small ball with `|u(y) − u(y′)| ≥ d(y, y′)` would be causally related. `S` is a strict graph. No lemma on closed `J^±(S)` and no causality of `M` is used.
+
+*(2) The trap.* `S` has a neighbourhood `O₀` such that a causal curve that is in `(S ∪ I⁺(S)) ∩ O₀` from some time on converges in the future. This is the argument in the text of T-bbs-s7-slice-pushoff-cauchy: `O₀` is covered by the tubes `{d(y, a) < ρ/8, |t − u| < η}` of a locally finite family of charts, less the compact sets `{d(y, a) ≤ ρ/2, η ≤ |t − u| ≤ ρ/4}`. To go from `ρ/8` to `ρ/2` in one chart, `t − u` must grow by `m = min (d(y, y′) − |u(y) − u(y′)|)`, over `d(y, y′) ≥ 3ρ/8`, and `m > η`. In one chart, `t` is monotone and bounded and `d ≤ Δt`, so the curve converges.
+A curve with a limit is continued beyond it by a vertical segment. So: **every surface `S′` with sides `P′`, `F′`, `P′ ∪ S′ ∪ F′ = M`, `S ⊆ S′ ∪ P′`, with `(S ∪ I⁺(S)) ∩ (S′ ∪ P′) ⊆ O₀`, is met by every inextensible causal curve.** For the push-offs `S±` it is the target as it was; for (3) it is what is needed, and `S` may be rough.
+
+*(3) The smoothing.* N68 § 6 made the slope uniform and then smoothed by convolution. Neither is needed. At `q ∈ S`, graph of `u` near `q = (u(a), a)`, take the *cap* `w = G(d(·, a))`: `G = u(a) + h` near 0, then of slope `−c`. By strictness and compactness `u(y) − u(a) + R > 0` on `d(y, a) = R`, so for `h` small and `c` near 1, `w < u` near the edge, `w > u` near `a`. `w` is `C¹` of slope `≤ c < 1`, and flat at its centre, which may be a line point. Take a locally finite sequence of caps `w_k` whose nuclei `{t < w_k}` cover `S`; only the cap centred on it contains a given singular point of `S`.
+Replace the surfaces one after the other: `u_{k+1} = M_{η_k}(u_k, w_k)` in chart `k`, `M_η` a `C¹` maximum, equal to the maximum where the two differ by `η` or more (§ 3's two tools). Let `R_k` be the points of `S_k` where the clauses of record fail ([l] `GX.SlicePush.ClausesAt`). Where `w_k > u_k + η_k` the new surface is that of `w_k`: good. Where `S_k` is good the new one is good. So a point of `R_{k+1}` comes from one of `R_k`, moved up by at most `η_k`; if `Σ η_k` is small near each compact set, it stays in the union of slightly smaller nuclei; and it is not in the nucleus `k`, which the new surface is above. At the end `R = ∅`.
+`S′ = H(S)`, `H` an infinite composition of vertical homeomorphisms with locally finite supports, controlled by an exhaustion function as in [l] `GX.SlicePushOffSeq.IsPushRoom`. Its sides pass to the limit, it is a space-like surface of record ([l] `isSpacelikeSurface_of_local`), in `O₀`, and Cauchy by (2). *Would be refuted* by a strict graph under no cap; the minimum over the sphere of radius `R` excludes it.
+
+| target | file | after |
+|---|---|---|
+| T-bbs-s7-slice-pushoff-cauchy, restated: (1) and (2) | `GX/Lorentz/CauchyTrap.lean` | nothing: now |
+| T-bbs-s6-cauchy-smooth: (3) and the row | `GX/Lorentz/CauchySmoothing.lean` | that one, T-bbs-s7-graph-replace, T-bbs-s7-radial-graph |
+
+*Riskiest step:* the bookkeeping of `R_k` in the infinite sequence; the closer may close `S` compact first and say so.
+
+**Draft ruling.**
+> BBS § 6.4, bbsrem:defined_cauchy_surfaces_smooth (l.2469–2474). *Facts.* The remark prints « non-smooth locally achronal closed subsets » and « singular spacetimes »; it repeats neither « acausal » nor « intersects every inextendible causal curve ». *Choices.* (a) A non-smooth Cauchy surface is, of record, IsCauchySurfaceFor (DEC-269 (a)) with « closed, locally achronal » in the place of « space-like surface », the other clauses kept. (b) The class is that of particle structures at `κ = −1`, Hausdorff and second countable. (c) « The same notion » is: one exists if and only if a Cauchy surface of record exists; the converse direction is immediate. *Mark:* the row.
+
+### § 5. T-bbs-s7-example-slab, T-bbs-s7-slice-pushoff-cauchy
+
+*T-bbs-s7-slice-pushoff-cauchy* is now useful: (1) and (2) of § 4 are its generalisation, and `bbsrem:defined_cauchy_surfaces_smooth` stops without it. It goes before T-bbs-s6-cauchy-smooth and can start now.
+
+*T-bbs-s7-example-slab* gives no row without the author: its hypothesis, a slice through the interaction, is not printed in the proposition (l.3063–3071). It stays planned, after T-bbs-s7-surgery-cor, whose `S±⁰` it uses; not to be dispatched before the answer to question 2.
+
+### § 6. The other open rows
+
+**[r]** Nothing else closes without the author.
+- *`bbsrem:uniqueness_maximal_globally_hyperbolic`* (l.2767–2771). The surgery forwards after T-bbs-s7-surgery-cor; that `S` is Cauchy in the result, where the trap (2) of § 4 helps, for the class with one interaction; two extensions without a common one. Three or four dispatches **[c]**. The printed sentence is on « the maximal globally hyperbolic AdS extension »; with interactions allowed no maximal one is proved to exist. Non-uniqueness of extensions with no common extension can be proved; that this is what the sentence says is question 3.
+- *`bbscor:splitting`.* § 1 gives continuous systems of causal tracks, not a flow: two tracks may meet, and a track rests at times. It does not give « every vertical line is a singular line or a time-like line ». With homeomorphisms in the place of the maps the tracks would be those of an isotopy, which depends on `s`; two of them still may meet. No change.
+- *`bbsprop:ghtime`, `bbsprop:extension2`.* Global hyperbolicity from a Cauchy surface is proved in lean-causal's scaffold (`T-abs-cauchy-closed-order`); its graduation is OQ-202, open. Then a port to a later pin, one or two dispatches for `bbsprop:extension2`; `bbsprop:ghtime` waits also on the reading of its levels. § 4 makes each level smoothable, one at a time, not the family. The route of N67 § 3, without the graduation, repeats lemmas that the author is being asked about; not proposed while OQ-202 is open.
+- *`bbslem:singstable`, `bbsrem:stablecausal`* : OQ-175. *`bbsthm:stabletime`, `bbsthm:converse`, `bbsprop:pp`* : they rest on cited theorems. *§§ 3 and 5* : OQ-179, OQ-176, OQ-193, and the questions of N67 and N68. No new tool bears on them.
+
+**Closure without the author:** 42 now; 43 after one dispatch, whose mathematics is compiled; 44 after four more, two of them the shared tools (T-bbs-s7-graph-replace, T-bbs-s7-radial-graph, T-bbs-s7-slice-pushoff-cauchy, T-bbs-s6-cauchy-smooth, the last perhaps two); 45 after five more for the corollary. **45 of 68**, in ten or eleven dispatches, if the master takes the rulings of §§ 2–4 under DEC-213. A 46th needs question 3. The remaining twenty-two or twenty-three rows need an answer.
+
+First wave: T-bbs-s7-cylindrical-general, T-bbs-s7-graph-replace, T-bbs-s7-radial-graph. Second: T-bbs-s7-slice-pushoff-cauchy, T-bbs-s7-particle-chart, T-bbs-s7-cone-value. Third: T-bbs-s6-cauchy-smooth, T-bbs-s7-slice-flat, T-bbs-s7-cone-slice. Fourth: T-bbs-s7-surgery-cor. All the files are new and distinct.
+
+### § 7. Questions for the author
+
+1. *(Only if the master does not take § 2 (a).)* May « singular spacetime » in § 7.2 be read as « spacetime whose singular lines are all massive particles »? Yes or no.
+2. `bbsprop:example` (l.3063–3071): may the hypothesis that a space-like slice passes through the interaction be added to the statement? (Without it there may be no cylindrical neighbourhood of the interaction, by hand, N68 § 1.) Yes or no.
+3. `bbsrem:uniqueness_maximal_globally_hyperbolic` (l.2767–2768): is the claim established by two globally hyperbolic extensions of one spacetime with a Cauchy surface, one of them with an interaction, that have no common extension, no maximal extension being constructed? Yes or no.
+
+### What would settle this entry
+
+- **§ 1:** the file and its audit; the probe already compiles. **§ 2:** the ruling; the example is not needed for it.
+- **§ 3:** `Ψ` with its clause on `d`, and one cone point `s`. *Refuted* if `e(V_s)` has no embedding in `𝒫_α` that sends `d` to `d`.
+- **§ 4:** one step `u ↦ M_η(u, w)` with the sides kept, compiled. *Refuted* by a rough point that no nucleus catches.
