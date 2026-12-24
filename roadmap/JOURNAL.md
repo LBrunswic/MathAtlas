@@ -3257,3 +3257,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ab30e0ff, ledgers 7ee60454
 - wall time: 11:34–13:01; agents in parallel: 3
 - next: T-bbs-s6-stable (active)
+
+## 2026-12-24 13:49 · T-bbs-s6-stable
+- T-bbs-s6-stable: closed; bbslem:singstable is marked, bucket A, under DEC-346, both sentences and every cone angle. Closure of bbs 49 of 68. Two independent audits, each auditor reading what the other had added (minor, minor, A, A). The five statements of § 6.3 are certified.
+- finding: a gap in the printed proof, l.2436-2441, not in the lemma; found by both auditors, recomputed by the master.
+- ruling (delegated): DEC-346.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: c323c9ea, ledgers 3c518a34
+- wall time: 13:01–13:49; agents in parallel: 3
+- next: a planning run on the 19 rows left
