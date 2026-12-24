@@ -3237,3 +3237,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 41a67333, ledgers 4fe05423
 - wall time: 09:58–10:48; agents in parallel: 3
 - next: T-bbs-s6-metric-time-smooth, T-bbs-s6-time-smooth-lines, T-bbs-wbh-printed-cut
+
+## 2026-12-24 11:33 · wave of 3 · T-bbs-s6-metric-time-smooth, T-bbs-s6-time-smooth-lines, T-bbs-wbh-printed-cut
+- T-bbs-s6-metric-time-smooth: closed; bbsthm:stabletime is marked, bucket A, under DEC-342. Closure of bbs 47 of 68. The theorem cited from [beem] is proved. Two independent audits: the second held the row (the hypothesis « time function » asked along a wider class of curves than C¹), the first proved the missing lemma (MetricArcs), the second read it and lifted the hold.
+- T-bbs-s6-time-smooth-lines: closed; audit minor, the header edits read by the master; no row. New target T-bbs-s6-splitting-smooth.
+- T-bbs-wbh-printed-cut: in progress.
+- ruling (delegated): DEC-342 (DEC-341 is of the ETT loop).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 13b3ab78, ledgers f2780bae
+- wall time: 10:49–11:33; agents in parallel: 3
+- next: T-bbs-s6-singular-domination, T-bbs-s6-splitting-smooth
