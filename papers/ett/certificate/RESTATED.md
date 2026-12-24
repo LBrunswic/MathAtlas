@@ -110,7 +110,7 @@ Printed at `ETT.tex:589-595`. [strong: FALSE, false as written] ETT.tex:592-594,
 
 ## `rem:hypotheses_proposition_prop_gx` — blocked
 
-Printed at `ETT.tex:635-637`. [strong: refuting declaration] ETT.tex:635-637: the remark is true for the paper's spacetimes, the E≥0-manifolds, and does not follow from the hypotheses it is stated under. (1) On E≥0-manifolds with their natural causality, every a.e. (G,X)-morphism (DEC-25), branch points and BTZ points included, is a weak morphism of topological spacetimes (Causal.BranchedMorphisms.remark_massA), and a strong one if it is open (remarkOpen_massA), as every branched covering is. …
+Printed at `ETT.tex:635-637`. [strong: refuting declaration] ETT.tex:635-637: the remark is true for the paper's spacetimes, the E≥0-manifolds, and does not follow from the hypotheses it is stated under. (1) On E≥0-manifolds with their natural causality, every a.e. (G,X)-morphism (DEC-25), branch points and BTZ points included, is an open map (Causal.BranchedOpen.isOpenMap_of_isAEMorphism) and a strong morphism of topological spacetimes (remarkStrong_massA), so a weak one too. …
 
 Refuted by: `Causal.BranchedMorphisms.not_remark_general`
 
