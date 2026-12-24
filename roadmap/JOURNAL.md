@@ -3163,3 +3163,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - roadmap-planner: N70 of papers/bbs/NOTES-3+1.md. bbsprop:extension2 compiled in a probe, without lean-causal's scaffold, so without OQ-202; bbsprop:ghtime with smooth levels and bbscor:splitting have routes by hand; sentence (2) of the remark of § 7.2 is false by hand for an acausal slice, true near S₀ if and only if S₀ → M is a homotopy equivalence.
 - estimate without the author: 44 almost surely, 46 of 68 if the two routes by hand hold.
 - next: wave of 3: T-bbs-s6-cauchy-reach, T-bbs-s7-acausal-slice, T-bbs-s6-time-step (active)
+
+## 2026-12-24 06:27 · wave of 3 · T-bbs-s6-cauchy-reach, T-bbs-s7-acausal-slice, T-bbs-s6-time-step
+- T-bbs-s6-cauchy-reach: closed; bbsprop:extension2 is marked, bucket A, no new ruling. Closure of bbs 44 of 68. Two independent auditors, each reading what the other had written (minor, minor, minor, A). It does not use lean-causal's Geroch engine: OQ-202 stays the author's, for ETT. Closed with it: T-bbs-s6-cbg-causal-inputs, T-bbs-s6-extension2, T-bbs-s6-cauchy-strongly-causal; dropped as superseded: T-bbs-s6-cauchy-sc-assembly.
+- T-bbs-s7-acausal-slice: closed; audit minor (round 1); no row. The first sentence of the remark of § 7.2 and the corollary for a slice closed, edgeless and acausal. OQ-211 is now two questions of one word (acausal or Cauchy; massive particles only, yes or no).
+- T-bbs-s6-time-step: closed; audit minor (round 1); no row. Its auditor compiled the whole of bbsprop:ghtime from it (not audited).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: cbdab944, ledgers 8f852afd
+- wall time: 05:15–06:27; agents in parallel: 3
+- next: T-bbs-s6-ghtime-smooth, T-bbs-s6-lens-foliation, T-bbs-s7-slice-homotopy
