@@ -3247,3 +3247,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 13b3ab78, ledgers f2780bae
 - wall time: 10:49–11:33; agents in parallel: 3
 - next: T-bbs-s6-singular-domination, T-bbs-s6-splitting-smooth
+
+## 2026-12-24 13:01 · wave of 4 · T-bbs-s6-stablecausal-full (with T-bbs-s6-singular-domination), T-bbs-s6-splitting-smooth, T-bbs-wbh-printed-cut
+- T-bbs-s6-stablecausal-full: closed; bbsrem:stablecausal is marked, bucket A, under DEC-345, for every cone angle. Closure of bbs 48 of 68. The first version, cone angles < 2π, was held by the second auditor (class narrower than « massive »; l.2416-2418 for continuous functions) and not taken; the generalisation was proved the same day; both auditors then agreed.
+- T-bbs-s6-splitting-smooth: closed; bbscor:splitting has a stronger statement of record, a diffeomorphism lines included, under DEC-344. The public finding on § 6.1 was too strong for 1/2 < α < 1 and is corrected.
+- T-bbs-wbh-printed-cut: closed, the printed construction; two auditors (minor, minor). l.2242-2247 fails as printed in a limit case; the correction is asked of the author in OQ-179, not ruled. YES certifies eleven rows (48 to 59), NO one. Texts: lean-gx/campaign/T-bbs-oq179-texts/FINAL-4.json.
+- rulings (delegated): DEC-344, DEC-345.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: ab30e0ff, ledgers 7ee60454
+- wall time: 11:34–13:01; agents in parallel: 3
+- next: T-bbs-s6-stable (active)
