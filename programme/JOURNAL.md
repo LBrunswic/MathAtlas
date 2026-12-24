@@ -2009,3 +2009,16 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (21971), lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-202 (theo:geroch and its mark, then theo:geroch_sing); OQ-198, 199, 208; 188 and 186, 114, 194; 204; the wording of ETT, 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
 - next: the FLRW spacetimes which extend; T-loc-branched-open; a planning run
+
+## 2026-12-24 · planning run, and a wave of 8 · T-abs-cauchy-closed-order, T-loc-singular-cauchy-causal, T-abs-strongly-causal-open-separation, T-loc-flrw-milne-extendible, -line-extendible, -future-divergence, -c0-inextendible-both; T-loc-branched-open under way
+- T-abs-cauchy-closed-order (layer 1), strict audit: a Cauchy surface makes ≤ closed; a causal spacetime with a Cauchy surface and ≤ locally closed is strongly causal and globally hyperbolic. So theo:geroch holds with « causal » in place of « locally causally convex ». In the scaffold with the files of OQ-202.
+- T-loc-singular-cauchy-causal (layer 3), strict audit: a singular flat spacetime with a Cauchy surface is causal, closed BTZ lines included. With the above, theo:geroch_sing compiles as printed, « Moreover » included, with no added hypothesis. DEC-18's example is in Lean: it is not causal and has no Cauchy surface.
+- theo:geroch_mr, both directions, compiles for a time-oriented smooth metric in dimension at least 2 (text in the audit of T-abs-cauchy-closed-order).
+- For /atlas-team: strong causality from a Cauchy surface is proved (Causal.Causality.IsCauchySurface.isClosed_le_of_isClosed, scaffold); T-bbs-s6-cauchy-sc-assembly has not to be written again.
+- T-abs-strongly-causal-open-separation (layer 1): refuted by arcs of the plane; globally hyperbolic and tarentin give the open form. The causality sort of the ladder has no open pair; 4 are left, of the geometry sort.
+- Sbierski 2312.07443: past C⁰-extendibility for K = -1 decided by the limit of a·exp∫dt/a when it is not 0; dimension 1 + 1 extendible; no C⁰-extension at all for the spacetimes of Theorems 1.5 and 1.6 when ∫^∞ a/√(1+a²) diverges. A remark of ours on the smoothness of its coordinates was withdrawn as unfair.
+- registers: OQ-202 reworded, OQ-209 (dimension at least 2 in theo:geroch_mr) and OQ-210 (theo:geroch_sing as printed, or under DEC-18) added.
+- closed statements: ett 96 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (22109), lean-lorentz ✓ (11959), ladder ✓ (31 implications, 91 counterexamples, 170 consequences), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-202, 198, 209, 210 (the three Geroch theorems); 199, 208; 188 and 186, 114, 194; 204; 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
+- next: T-loc-branched-open, T-lad-cauchy-causal; little is left that needs no ruling
