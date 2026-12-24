@@ -474,6 +474,8 @@ import Causal.ChartReentry
 import Causal.Model.ChartReentry
 import Causal.Model.ChartReentryCylinder
 import Causal.Model.ChartReentryWall
+import Causal.NoNullCut
+import Causal.Model.NoNullCut
 import Causal.CauchyCausal
 import Causal.CauchyCausal.Instances
 import Causal.Model.CauchyCausal

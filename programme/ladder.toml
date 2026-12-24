@@ -138,10 +138,11 @@
 #   density causality refuted. globally_hyperbolic, causally_compact and [globally_hyperbolic, tarentin] →
 #   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates). The pair is refuted
 #   again since, by a causality that glues (Causal.nullJumpPlane_separates, T-abs-minimal-not-arc-connected).
-# In all 474 of 474: 70 implied (66 causality-sort), 400 refuted (396 causality-sort), 4 [[open]], all of the
-# geometry sort, since T-abs-strongly-causal-open-separation (2026-12-24: strongly_causal →
-# strongly_causal_open, open → fails; no other pair moved). The dated paragraphs below give the counts of
-# their day.
+# In all 474 of 474 then: 70 implied (66 causality-sort), 400 refuted (396 causality-sort), 4 [[open]], all of
+# the geometry sort, since T-abs-strongly-causal-open-separation (2026-12-24: strongly_causal →
+# strongly_causal_open, open → fails; no other pair moved). With the node no_null_cut (T-lad-no-null-cut-node,
+# 2026-12-24) 518 of 518: 72 implied (68 causality-sort), 442 refuted (438 causality-sort), the same 4 [[open]]; no
+# old pair moved. The dated paragraphs below give the counts of their day.
 #
 # Classified pairs, within one sort since T-tool-ladder-py: 98 of 314 (92 of the 306 causality-sort
 # pairs) after T-lad-plain-separations; 312 of 314 after T-lad-classify-core, of which 131 implied or
@@ -1798,6 +1799,28 @@ id = "strongly_tarentin_future"
 lean = "Causal.Causality.StronglyTarentinFuture"
 what = "every point is strongly tarentin in the future, Z⁺(M) = M: I⁺(p) meets every neighbourhood of p, chronology taken in M (one-sided: a BTZ point, I⁻ = ∅, qualifies)"
 dual = { introduces = "tarentin", lemma = "Causal.Causality.StronglyTarentinFuture.tarentin" }
+
+# ---- no_null_cut (T-lad-no-null-cut-node, 2026-12-24; the definition by T-abs-no-null-cut, in
+# Causal/LadderLocal.lean, ETT layer, which imports no Causal.Ladder module). Causal.Causality.NoNullCut is
+# ∀ (W : Opens M) ⦃x y⦄, C.le W x y → C.lt ⊤ x y → C.lt W x y: the chronology of an open set is that of M on its causal
+# pairs (Causal.Causality.noNullCut_iff). It is, at every V and s, the hypothesis hnull of Causal/ChartReentry.lean,
+# and the same statement as Lorentz.HasLocalNullCones (lean-lorentz, Lorentz/FlrwHyperbolicNull/Open.lean). No label:
+# no sentence of ETT states it.
+# * Two-sided: Causal.Causality.dual_noNullCut. With ≪_U in place of ≪, for W ⊆ U:
+#   Causal.Causality.NoNullCut.lt_of_le_of_lt. It passes to open subsets (Causal.Causality.NoNullCut.toSubtype),
+#   holds where ≪ is empty (Causal.Causality.noNullCut_of_forall_not_lt), and with it x ≪ x gives x ≪_W x in every open
+#   W containing x (Causal.Causality.NoNullCut.lt_self).
+# * No node gives it and it gives none but the two [[fact]]s (its [[fails]] section, before the one off the
+#   ambient). future_one_connected with five others gives it on the pairs whose diamond has its closure in W (the
+#   consequence at future_one_connected).
+# Layer 3: ℝ × E with E a strictly convex normed space, so Minkowski space (Causal.static_noNullCut,
+# Causal.minkowski_noNullCut); in lean-lorentz, Minkowski space (Lorentz.minkowskiTime_hasLocalNullCones) and the FLRW
+# spacetimes with K = -1 (Lorentz.flrw_hyp_hasLocalNullCones).
+[[property]]
+id = "no_null_cut"
+lean = "Causal.Causality.NoNullCut"
+what = "for every open W, x ≤_W y and x ≪ y give x ≪_W y: a causal pair of W that is chronologically related in M is so in W"
+dual = "Causal.Causality.dual_noNullCut"
 
 # ------------------------------------------------------------------ properties of a geometry
 # Sort `geometry` (header): Sbierski 1309.7591's A1, A3, A4 in lean-causal's CBG interface, the field
@@ -4252,6 +4275,88 @@ to = "strongly_causal_open"
 witness = "Causal.laneCausality_separates"
 status = "checked"
 
+# ---- no_null_cut's separations (T-abs-no-null-cut, T-lad-no-null-cut-node, 2026-12-24;
+# Causal/NoNullCut.lean, ETT layer, and Causal/Model/NoNullCut.lean, a model file). Five conjoined witnesses, every
+# id of `from` and the negation of `to` a conjunct; each glues on every open set (the half-chronological line's
+# conjunct is at M). They refute 42 of the node's 44 pairs; the two others, no_null_cut → absolutely_minimal and →
+# curves_extend, are the [[fact]]s.
+# * The symmetric rational line, ≪ empty: no null cut and 17 nodes lacked, one entry each where no other entry
+#   gives it. ≪ being empty, no node is lacked because of a null cut.
+# * The half-chronological line, ≪ not empty (x ≪_U y iff -1 < x < y and [x, y] ⊆ U): no local push-up.
+# * ℝ^{1,1} less the origin, seen as a spacetime: not future one-connected (the curves of a chronal homotopy cross
+#   {t = 0} once each, off the origin, on one side or the other). It is not causally compact, not stated.
+# * The static closed cylinder ℝ × ℝ/4ℤ, cones ‖dx‖ ≤ dt: a null cut in a strip, and every other node but
+#   future_one_connected. Its entry refutes X → no_null_cut for every X but
+#   future_one_connected.
+# * Wide causal cones: ≤ of the cones ‖dx‖ ≤ 2 dt, ≪ of Minkowski space, on ℝ^{1,n}, n ≥ 1. Future one-connected, as
+#   Minkowski space is, since that reads ≪ only; in the complement of the wall {t = 1, ‖x‖ ≤ 1} a null cut from
+#   (0, 0) to (2, 0). It glues: each half does. No push-up, so not causally plain. It is no Lorentzian spacetime.
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "is_causal"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "causally_compact"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "locally_strongly_causal"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "causally_arc_connected"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "locally_causally_open_future"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "tarentin"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "curves_extend", "push_up", "locally_push_up", "future_one_connected"]
+to = "has_chronal_neighbour"
+witness = "Causal.symmRationalLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "causally_arc_connected", "globally_hyperbolic", "causally_compact", "is_causal", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "causally_open", "causally_open_future", "locally_causally_open_future", "locally_causally_open", "tarentin", "time_function", "curves_extend", "future_one_connected"]
+to = "locally_push_up"
+witness = "Causal.halfChronoLine_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["no_null_cut", "absolutely_minimal", "causally_arc_connected", "is_causal", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "time_function", "curves_extend", "push_up", "locally_push_up", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "causally_plain", "tarentin", "chronal_neighbours", "has_chronal_neighbour", "strongly_tarentin_future"]
+to = "future_one_connected"
+witness = "Causal.offOrigin_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["absolutely_minimal", "causally_arc_connected", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "time_function", "curves_extend", "push_up", "locally_push_up", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "causally_plain", "tarentin", "chronal_neighbours", "has_chronal_neighbour", "strongly_tarentin_future"]
+to = "no_null_cut"
+witness = "Causal.cylinder_separates_noNullCut"
+status = "checked"
+
+[[fails]]
+from = ["future_one_connected", "absolutely_minimal", "causally_arc_connected", "is_causal", "causally_compact", "globally_hyperbolic", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "time_function", "curves_extend", "causally_open", "causally_open_future", "locally_causally_open", "locally_causally_open_future", "tarentin", "chronal_neighbours", "has_chronal_neighbour", "strongly_tarentin_future"]
+to = "no_null_cut"
+witness = "Causal.wideMinkowski_separates_noNullCut"
+status = "checked"
+
 # ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of
 # ETT's spacetimes, each with a `space` key listing what its Lean witness states of the space. Since
 # T-tool-ladder-space (599b0b0) refuted() and `matrix` count a [[fails]] only when its space, closed
@@ -5821,20 +5926,10 @@ standing = ["T1", "second_countable"]
 status = "checked"
 
 # ---- no null cut (T-lad-cauchy-causal, part (2), 2026-12-24; Causal/ChartReentry.lean, ETT layer; the causal
-# core of Sbierski 2312.07443, Prop 2.6). « No null cut »: x ≤_W y and x ≪ y give x ≪_W y, for every open W
-# and all x, y. It is written in words: no definition of lean-causal states it. The only one is
-# Lorentz.HasLocalNullCones (lean-lorentz, Lorentz/FlrwHyperbolicNull/Open.lean), and a ladder name resolves in
-# lean-causal/Causal. So it is no id, and no [[open]] entry can name it.
-# * It is to be a node of sort causality, not an edge hypothesis: it reads C alone, as locally_push_up does.
-#   Read off the statement: it is its own time reversal; it gives the same with ≪_U in place of ≪, for
-#   W ⊆ U; it holds where ≪ is empty; and with it x ≪ x gives x ≪_W x in every open W containing x.
-# * None of the nodes the static closed cylinder has gives it. The cylinder ℝ × ℝ/4ℤ is globally hyperbolic,
-#   tarentin, causally arc-connected and has push-up, and « no null cut » fails there for a strip W
-#   (Causal.ChartReentryCylinder.reentry, last conjunct, at one point x of the strip). Its chronal neighbours
-#   are Causal.staticCausality.chronalNeighbours. By hand, not in Lean: the plane ℝ^{1,1} less
-#   a point has it and is not future_one_connected. Whether future_one_connected gives it is not known.
-# * Layer 3, in lean-lorentz: Minkowski space (Lorentz.minkowskiTime_hasLocalNullCones) and the FLRW
-#   spacetimes with K = -1 (Lorentz.flrw_hyp_hasLocalNullCones).
+# core of Sbierski 2312.07443, Prop 2.6). « No null cut », x ≤_W y and x ≪ y give x ≪_W y for every open W and all
+# x, y, is the node no_null_cut since T-lad-no-null-cut-node (2026-12-24). The two witnesses below that take it
+# ask it at one open V and one point s only (hnull), so the node is not in their `at`: the node gives hnull at
+# every V and s. Their other nodes do not give it: the closed cylinder (Causal.ChartReentryCylinder.reentry).
 # The witnesses take any open W in place of M, with the four properties on W; the entries are W = M
 # (Causal.Causality.globallyHyperbolicOn_top, tarentinOn_top, pushUpOn_top; causal arc-connectedness is
 # already the form at ⊤). They ask « no null cut » at one open V and one point s only.
@@ -5845,7 +5940,7 @@ status = "checked"
 at = "push_up"
 statement = "if s ≪ r, the null cone J⁺_V(s) ∖ I⁺_V(s) of s in an open V does not meet the null cone J⁺(r) ∖ I⁺(r) of r"
 witness = "Causal.Causality.disjoint_null_of_lt_imp"
-under = "V an open set of M; no null cut at V and s, in words (no node, no edge hypothesis): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
+under = "V an open set of M; no null cut at V and s only (no_null_cut, the ladder node, gives it at every V and s): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
 status = "checked"
 
 # [T2Space M] (hG : C.GloballyHyperbolicOn W) (hT : C.TarentinOn W) (hC : C.CausallyArcConnectedOn W)
@@ -5882,7 +5977,7 @@ status = "checked"
 at = ["globally_hyperbolic", "tarentin", "causally_arc_connected", "push_up"]
 statement = "Sbierski 2312.07443 Prop 2.6 for an open V, under no null cut: for s ≪ r, J⁺(r) ∩ J⁺_V(s) ∩ A ⊆ J⁺_V(r)"
 witness = "Causal.Causality.GloballyHyperbolicOn.Jplus_inter_subset_of_lt_imp"
-under = "V an open set of M; A a set of points z such that the closure of J_V(s, z) is in V (hcl); no null cut at V and s, in words (no node, no edge hypothesis): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
+under = "V an open set of M; A a set of points z such that the closure of J_V(s, z) is in V (hcl); no null cut at V and s only (no_null_cut, the ladder node, gives it at every V and s): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
 standing = ["T2"]
 status = "checked"
 
@@ -6543,6 +6638,21 @@ at = ["future_one_connected", "causally_arc_connected"]
 statement = "Sbierski 1507.00601 (1.2)'s ⊇ as printed: I⁺(x, W) ∩ I⁻(y, W) ⊆ I⁺(x, Ũ) ∩ I⁻(y, Ũ) when one chronal curve of W from x to y over [0, 1] lies in Ũ, y ≪_Ũ y' and closure (I⁺(x, Ũ) ∩ I⁻(y', Ũ)) ⊆ Ũ"
 witness = "Causal.Causality.Iplus_inter_Iminus_subset_of_futureOneConnectedOn_of_lt"
 under = "the nodes read at W = M (On form: W any open set causally arc-connected and future one-connected as a spacetime); γ a chronal curve of W over [0, 1] from x to y with γ([0, 1]) ⊆ Ũ; y ≪_Ũ y'; closure (I⁺(x, Ũ) ∩ I⁻(y', Ũ)) ⊆ Ũ, the closure taken in M"
+status = "checked"
+
+# What future one-connectedness says about null cuts (Causal/NoNullCut.lean, T-abs-no-null-cut, 2026-12-24):
+# [T2Space M] (hG : C.GloballyHyperbolic) (hT : C.Tarentin) (hC : C.CausallyArcConnected) (hP : C.PushUp)
+# (hN : C.ChronalFutureNeighbours) (hF : C.FutureOneConnected) (hxy : C.le W x y) (hlt : C.lt ⊤ x y)
+# (hcl : closure (C.diamond W x y) ⊆ W) ⊢ C.lt W x y. It asks chronal neighbours on the future side only; the entry
+# is at the two-sided node. Without hcl the proof stops, and whether the six nodes give no_null_cut is not known; without
+# push-up they do not (Causal.wideMinkowski_separates_noNullCut). The static closed cylinder has the five others and
+# a null cut with hcl, so it is not future one-connected. The hypotheses are met on Minkowski space.
+[[consequence]]
+at = ["future_one_connected", "globally_hyperbolic", "tarentin", "causally_arc_connected", "push_up", "chronal_neighbours"]
+statement = "no null cut on the diamonds that stay in the open set: x ≤_W y, x ≪ y and closure J_W(x, y) ⊆ W give x ≪_W y"
+witness = "Causal.Causality.GloballyHyperbolic.lt_of_le_of_futureOneConnected"
+under = "W an open set of M; the closure of J_W(x, y) in M is in W (hcl); of chronal_neighbours the future side only (Causal.Causality.ChronalFutureNeighbours); the conclusion is no_null_cut (ladder node) at such W, x, y only"
+standing = ["T2"]
 status = "checked"
 
 # ---- consequences at locally_strongly_causal (T-lad-c0-extension-nodes, 2026-11-27). Read from the

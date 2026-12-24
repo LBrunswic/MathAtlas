@@ -35,6 +35,9 @@ dual and its global ⇒ local lemma, and each witness is restated with it as pre
   `inextensibleNestedOn_top_of_noCausalEndpoint` (`Causal.NestedCausalities`).
 * **`T-abs-ladder-local-defs/one-sided-boundary`** — `OneSidedAt`, `OneSidedBoundary` (the
   topological content of ERS 1802.03020 (4.83)); `ers_theorem_4_82_of_oneSidedBoundary`.
+* **`T-abs-no-null-cut/1-definition`** — `NoNullCut` (no paper label: the hypothesis `hnull` of
+  `Causal.ChartReentry`, on every open set); `dual_noNullCut`, `NoNullCut.lt_of_le_of_lt` (`W ≤ U`),
+  `noNullCut_of_forall_not_lt` (`≪` empty), `NoNullCut.lt_self`. Witnesses: `Causal.NoNullCut`.
 * **`T-abs-ladder-local-defs/gh-causal`** — `GloballyHyperbolic.isCausal`,
   `GloballyHyperbolic.causallyCompact`, `globallyHyperbolic_iff`, `IsCausal.globallyHyperbolic`
   (`def:globally_hyperbolic`, `ETT.tex:995`; `def:causally_compact`, `ETT.tex:350`).
@@ -197,6 +200,12 @@ side first (`.1`) and the future side second (`.2`). A hypothesis of `theo:geroc
 (`GloballyHyperbolic.inextensibleNestedOn_top`). -/
 def NoCausalEndpoint : Prop := C.NoPastEndpoint ∧ C.NoFutureEndpoint
 
+/-- **No null cut** (ladder `no_null_cut`): in every open `W`, `x ≤_W y` and `x ≪ y` in `M` give
+`x ≪_W y`. The chronology of an open set is that of `M` on its causal pairs. The
+static closed cylinder lacks it: a null line of a strip `W`, longer than the other way round. -/
+def NoNullCut : Prop :=
+  ∀ (W : Opens M) ⦃x y : M⦄, C.le W x y → C.lt ⊤ x y → C.lt W x y
+
 end Defs
 
 /-- `U` is **one-sided at** `p`: every neighbourhood of `p` contains a neighbourhood `V` of `p`
@@ -217,6 +226,30 @@ def OneSidedBoundary (U : Opens M) (B : Set M) : Prop :=
   ∀ p ∈ frontier (U : Set M) \ B, OneSidedAt (U : Set M) p
 
 variable {C : Causality M} {W W' : Opens M} {x : M}
+
+/-! ## No null cut -/
+
+/-- No null cut is its own time reversal. -/
+theorem dual_noNullCut : C.dual.NoNullCut ↔ C.NoNullCut :=
+  ⟨fun h W _ _ h₁ h₂ => h W h₁ h₂, fun h W _ _ h₁ h₂ => h W h₁ h₂⟩
+
+/-- No null cut between two open sets `W ≤ U`: `x ≤_W y` and `x ≪_U y` give `x ≪_W y`. -/
+theorem NoNullCut.lt_of_le_of_lt (h : C.NoNullCut) (_ : W ≤ W') {x y : M} (h₁ : C.le W x y)
+    (h₂ : C.lt W' x y) : C.lt W x y := h W h₁ (C.lt_mono le_top h₂)
+
+/-- Under no null cut the chronology of `W` is the part of that of `M` on the causal pairs of `W`. -/
+theorem noNullCut_iff : C.NoNullCut ↔
+    ∀ (W : Opens M) (x y : M), C.lt W x y ↔ C.le W x y ∧ C.lt ⊤ x y :=
+  ⟨fun h W _ _ => ⟨fun h₁ => ⟨C.le_of_lt h₁, C.lt_mono le_top h₁⟩, fun h₁ => h W h₁.1 h₁.2⟩,
+    fun h W _ _ h₁ h₂ => (h W _ _).2 ⟨h₁, h₂⟩⟩
+
+/-- Where `≪` is empty there is no null cut. -/
+theorem noNullCut_of_forall_not_lt (h : ∀ x y : M, ¬ C.lt ⊤ x y) : C.NoNullCut :=
+  fun _ x y _ h₂ => (h x y h₂).elim
+
+/-- Under no null cut, `x ≪ x` holds in every open set that contains `x`, once it holds in `M`. -/
+theorem NoNullCut.lt_self (h : C.NoNullCut) (hx : x ∈ W) (h₁ : C.lt ⊤ x x) : C.lt W x x :=
+  h W (C.le_refl hx) h₁
 
 /-! ## Local push-up -/
 

@@ -402,3 +402,4 @@ rediscover. One fact per entry.
 | [0397](entries/0397-strongly-causal-without-an-open-basis.md) | pattern | Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it |
 | [0398](entries/0398-a-conserved-radius-near-the-singular-lines.md) | pattern | A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation |
 | [0399](entries/0399-a-map-open-off-a-thin-set-is-open.md) | pattern | A map open off a thin set is open across it: countable fibres and connectedness, with no degree and no covering |
+| [0400](entries/0400-no-null-cut-and-future-one-connectedness.md) | pattern | No null cut, and what future one-connectedness says about it |

@@ -21,7 +21,8 @@ metric, curve length or geodesic in a statement). No label is marked: 2312.07443
   set `A` stable by `≤_V`-pasts, with the closedness and the limit points as two hypotheses.
 * **`T-abs-chart-reentry/3-compactness`** — `Causality.GloballyHyperbolicOn.isCompact_diamond_of_closure_subset`: a
   diamond of any open `V ≤ W` whose closure stays in `V` is compact, `W` being globally hyperbolic. It gives the
-  two hypotheses, so that the relative compactness of the diamonds is all that is asked.
+  two hypotheses, so that the relative compactness of the diamonds is all that is asked. The step behind it:
+  `Causality.GloballyHyperbolicOn.closure_reachedIn_subset`, limits of causal curves of a compact set.
 * **`T-abs-chart-reentry/4-null-cones`** — `Causality.GloballyHyperbolicOn.Jplus_inter_subset_of_disjoint_null`:
   the hypothesis on null geodesics read as « the null cones `J⁺_V(s) ∖ I⁺_V(s)` and `J⁺(r) ∖ I⁺(r)` are disjoint ».
   `Causality.disjoint_null_of_lt_imp`: it follows from « `s ≤_V x` and `s ≪ x` give `s ≪_V x` ».
@@ -91,10 +92,15 @@ theorem GloballyHyperbolicOn.exists_diamond_subset [T2Space M] (hG : C.GloballyH
   · have hxW : x ∈ W := C.le_mem_right (mem_diamond.1 hx).1
     exact hsub (show (⟨x, hxW⟩ : W) ∈ _ from hpre ▸ hx)
 
+/-- `z` is reached from `s` along a causal curve of `W` that stays in `K`. -/
+def ReachedIn (C : Causality M) (W : Opens M) (K : Set M) (s z : M) : Prop :=
+  ∃ (c : ℝ → M) (a b : ℝ), a ≤ b ∧ C.CausalCurveOn W c a b ∧ c a = s ∧ c b = z ∧
+    ∀ t ∈ Icc a b, c t ∈ K
+
 /-- One step of the reachable set: from `T` one goes to the points related, inside one of the sets
 `D i`, to a point of `T`. -/
-private def reachStep (C : Causality M) (W : Opens M) (t : Finset M) (D : M → Set M) (T : Set M) :
-    Set M := T ∪ ⋃ i ∈ t, (C.Jplus W (T ∩ D i) ∩ D i)
+private def reachStep (C : Causality M) (W : Opens M) (t : Finset M) (D : M → Set M) (T : Set M) : Set M :=
+  T ∪ ⋃ i ∈ t, (C.Jplus W (T ∩ D i) ∩ D i)
 
 private theorem reachStep_iterate_mono (t : Finset M) (D : M → Set M) (T : Set M) :
     Monotone fun k => (reachStep C W t D)^[k] T :=
@@ -102,16 +108,15 @@ private theorem reachStep_iterate_mono (t : Finset M) (D : M → Set M) (T : Set
     rw [iterate_succ_apply']
     exact subset_union_left
 
-/-- **The chain along a curve**: a causal curve of `W` over `[a, 1]` covered by the closed sets `D i`,
-`i ∈ F`, and starting in the `k`-th reachable set, ends in the `(k + #F)`-th. Each `D i` is left at the
-last time the curve is in it, and not used again. -/
+/-- The chain along a curve covered by finitely many closed sets: each `D i` is left at the last time
+the curve is in it, and not used again. -/
 private theorem mem_reachStep_iterate {t : Finset M} {D : M → Set M} (hD : ∀ i ∈ t, IsClosed (D i))
-    {T : Set M} {c : ℝ → M} (hc : C.CausalCurveOn W c 0 1) :
-    ∀ (n : ℕ) (F : Finset M), F.card = n → F ⊆ t → ∀ (k : ℕ), ∀ a ∈ Icc (0 : ℝ) 1,
-      c a ∈ (reachStep C W t D)^[k] T → (∀ u ∈ Icc a 1, ∃ i ∈ F, c u ∈ D i) →
-      c 1 ∈ (reachStep C W t D)^[k + n] T := by
+    {T : Set M} {c : ℝ → M} {a₀ e : ℝ} (hc : C.CausalCurveOn W c a₀ e) :
+    ∀ (n : ℕ) (F : Finset M), F.card = n → F ⊆ t → ∀ (k : ℕ), ∀ a ∈ Icc a₀ e,
+      c a ∈ (reachStep C W t D)^[k] T → (∀ u ∈ Icc a e, ∃ i ∈ F, c u ∈ D i) →
+      c e ∈ (reachStep C W t D)^[k + n] T := by
   classical
-  have hcont : ContinuousOn c (Icc 0 1) := CurveOn.continuousOn C.isRelFamily_le hc
+  have hcont : ContinuousOn c (Icc a₀ e) := CurveOn.continuousOn C.isRelFamily_le hc
   intro n
   induction n with
   | zero =>
@@ -121,13 +126,12 @@ private theorem mem_reachStep_iterate {t : Finset M} {D : M → Set M} (hD : ∀
   | succ n ih =>
     intro F hF hFt k a ha hcak hcov
     obtain ⟨i, hi, hia⟩ := hcov a ⟨le_rfl, ha.2⟩
-    -- the last time in `D i`
-    have hsub : Icc a 1 ⊆ Icc (0 : ℝ) 1 := Icc_subset_Icc_left ha.1
-    have hB : IsClosed (Icc a 1 ∩ c ⁻¹' D i) :=
+    have hsub : Icc a e ⊆ Icc a₀ e := Icc_subset_Icc_left ha.1
+    have hB : IsClosed (Icc a e ∩ c ⁻¹' D i) :=
       (hcont.mono hsub).preimage_isClosed_of_isClosed isClosed_Icc (hD i (hFt hi))
-    have hBb : BddAbove (Icc a 1 ∩ c ⁻¹' D i) := ⟨1, fun u hu => hu.1.2⟩
+    have hBb : BddAbove (Icc a e ∩ c ⁻¹' D i) := ⟨e, fun u hu => hu.1.2⟩
     have hb := hB.csSup_mem ⟨a, ⟨le_rfl, ha.2⟩, hia⟩ hBb
-    set b := sSup (Icc a 1 ∩ c ⁻¹' D i)
+    set b := sSup (Icc a e ∩ c ⁻¹' D i)
     have hbk : c b ∈ (reachStep C W t D)^[k + 1] T := by
       rw [iterate_succ_apply']
       exact Or.inr (mem_iUnion₂.2 ⟨i, hFt hi,
@@ -135,9 +139,9 @@ private theorem mem_reachStep_iterate {t : Finset M} {D : M → Set M} (hD : ∀
     rcases hb.1.2.eq_or_lt with h1 | h1
     · rw [h1] at hbk
       exact reachStep_iterate_mono t D T (by omega) hbk
-    · have hafter : ∀ u ∈ Ioc b 1, c u ∈ ⋃ j ∈ F.erase i, D j := by
+    · have hafter : ∀ u ∈ Ioc b e, c u ∈ ⋃ j ∈ F.erase i, D j := by
         intro u hu
-        have hua : u ∈ Icc a 1 := ⟨hb.1.1.trans hu.1.le, hu.2⟩
+        have hua : u ∈ Icc a e := ⟨hb.1.1.trans hu.1.le, hu.2⟩
         obtain ⟨j, hj, hju⟩ := hcov u hua
         refine mem_iUnion₂.2 ⟨j, Finset.mem_erase.2 ⟨?_, hj⟩, hju⟩
         rintro rfl
@@ -145,7 +149,7 @@ private theorem mem_reachStep_iterate {t : Finset M} {D : M → Set M} (hD : ∀
       have hclF : IsClosed (⋃ j ∈ F.erase i, D j) :=
         (F.erase i).finite_toSet.isClosed_biUnion fun j hj => hD j (hFt (Finset.mem_of_mem_erase hj))
       have hbF : c b ∈ ⋃ j ∈ F.erase i, D j := by
-        have hcb : ContinuousWithinAt c (Ioc b 1) b :=
+        have hcb : ContinuousWithinAt c (Ioc b e) b :=
           (hcont b (hsub hb.1)).mono fun u hu => hsub ⟨hb.1.1.trans hu.1.le, hu.2⟩
         have := hcb.mem_closure (by rw [closure_Ioc h1.ne]; exact ⟨le_rfl, h1.le⟩) hafter
         rwa [hclF.closure_eq] at this
@@ -158,34 +162,30 @@ private theorem mem_reachStep_iterate {t : Finset M} {D : M → Set M} (hD : ∀
             exact ⟨j, hj, h'⟩
       rwa [show k + 1 + n = k + (n + 1) by omega] at this
 
-/-- **The closure of a diamond of an open subset `V` stays in `J⁺_V(s)`, when it stays in `V`.** `W` is
-globally hyperbolic, tarentin and causally arc-connected, `V ≤ W` is any open subset: neither causally convex
-nor globally hyperbolic. This replaces the limit of a sequence of causal curves.
+/-- **Limits of causal curves of a compact set.** `W` is globally hyperbolic and tarentin (T2), `K` is a compact
+subset of an open `V ≤ W`. A limit of points reached from `s` along causal curves of `W` that stay in `K` is in
+`J⁺_V(s)`. `V` is neither causally convex nor globally hyperbolic. This replaces the limit of a sequence of causal
+curves.
 
-Proof: `L`, the closure, is compact; finitely many diamonds `D i ⊆ V` of `W` cover it. A causal curve of
-`V` from `s` to a point of the diamond stays in `L`; cut at its last time in one `D i`, then in another, it
-is a chain of at most `#i` relations of `W`, each inside one `D i`, so a relation of `V`
-(`Precausality.le_of_diamond_subset`, by gluing). The set of the points reached by `k` such relations is
-compact, since `J⁺_W(K) ∩ J⁻_W(b)` is. -/
-theorem GloballyHyperbolicOn.closure_diamond_subset_Jplus [T2Space M]
-    (hG : C.GloballyHyperbolicOn W) (hT : C.TarentinOn W) (hC : C.CausallyArcConnectedOn W)
-    (hVW : V ≤ W) (hcl : closure (C.diamond V s z) ⊆ V) :
-    closure (C.diamond V s z) ⊆ C.Jplus V {s} := by
+Proof: finitely many diamonds `D i ⊆ V` of `W` cover `K`. A causal curve that stays in `K`, cut at its last time
+in one `D i`, then in another, is a chain of at most `#i` relations of `W`, each inside one `D i`, so a relation
+of `V` (`Precausality.le_of_diamond_subset`, by gluing). The set of the points reached by `k` such relations is
+compact, since `J⁺_W(K') ∩ J⁻_W(b)` is, for `K'` compact. -/
+theorem GloballyHyperbolicOn.closure_reachedIn_subset [T2Space M] (hG : C.GloballyHyperbolicOn W)
+    (hT : C.TarentinOn W) (hVW : V ≤ W) {K : Set M} (hK : IsCompact K) (hKV : K ⊆ V) (s : M) :
+    closure {z | C.ReachedIn W K s z} ⊆ C.Jplus V {s} := by
   classical
   by_cases hsV : s ∈ V
   swap
-  · have : C.diamond V s z = ∅ := eq_empty_of_forall_notMem fun x hx =>
-      hsV (C.le_mem_left (mem_diamond.1 hx).1)
+  · have : {z | C.ReachedIn W K s z} = ∅ := eq_empty_of_forall_notMem fun z hz => by
+      obtain ⟨c, a, b, hab, -, ha, -, hm⟩ := hz
+      exact hsV (hKV (ha ▸ hm a ⟨le_rfl, hab⟩))
     rw [this, closure_empty]; exact empty_subset _
-  have hWc : IsClosed (C.diamond W s z) := (hG.2 s z).isClosed
-  have hsubW : closure (C.diamond V s z) ⊆ C.diamond W s z := closure_minimal
-    (fun x hx => mem_diamond.2 ⟨C.le_mono hVW (mem_diamond.1 hx).1, C.le_mono hVW (mem_diamond.1 hx).2⟩) hWc
-  have hL : IsCompact (closure (C.diamond V s z)) := (hG.2 s z).of_isClosed_subset isClosed_closure hsubW
   -- the cover
-  have hcov : ∀ p ∈ closure (C.diamond V s z), ∃ a b, p ∈ C.openDiamond W a b ∧ C.diamond W a b ⊆ V :=
-    fun p hp => hG.exists_diamond_subset hT (hVW (hcl hp)) (V.isOpen.mem_nhds (hcl hp))
+  have hcov : ∀ p ∈ K, ∃ a b, p ∈ C.openDiamond W a b ∧ C.diamond W a b ⊆ V := fun p hp =>
+    hG.exists_diamond_subset hT (hVW (hKV hp)) (V.isOpen.mem_nhds (hKV hp))
   choose! a b hab habV using hcov
-  obtain ⟨t, htL, ht⟩ := hL.elim_nhds_subcover (fun p => C.openDiamond W (a p) (b p))
+  obtain ⟨t, htK, ht⟩ := hK.elim_nhds_subcover (fun p => C.openDiamond W (a p) (b p))
     fun p hp => isOpen_openDiamond.mem_nhds (hab p hp)
   set D : M → Set M := fun p => C.diamond W (a p) (b p)
   have hDc : ∀ i ∈ t, IsClosed (D i) := fun i _ => (hG.2 _ _).isClosed
@@ -200,7 +200,7 @@ theorem GloballyHyperbolicOn.closure_diamond_subset_Jplus [T2Space M]
       rw [iterate_succ_apply']
       refine ⟨ih.1.union (t.isCompact_biUnion fun i hi => ?_), union_subset ih.2 (iUnion₂_subset ?_)⟩
       · have h1 := GloballyHyperbolicOn.isCompact_Jplus_inter_Jminus hG hT
-          (ih.1.inter_right (hDc i hi)) (fun x hx => hVW (habV i (htL i hi) hx.2)) (b i)
+          (ih.1.inter_right (hDc i hi)) (fun x hx => hVW (habV i (htK i hi) hx.2)) (b i)
         have h2 : C.Jplus W ((reachStep C W t D)^[k] {s} ∩ D i) ∩ D i =
             C.Jplus W ((reachStep C W t D)^[k] {s} ∩ D i) ∩ C.Jminus W {b i} ∩ D i := by
           rw [inter_assoc, inter_eq_right.2 (diamond_subset_Jminus : D i ⊆ C.Jminus W {b i})]
@@ -210,20 +210,33 @@ theorem GloballyHyperbolicOn.closure_diamond_subset_Jplus [T2Space M]
         have hyV := Precausality.mem_Jplus_singleton.1 (ih.2 hyT)
         refine Precausality.mem_Jplus_singleton.2 (C.le_trans hyV ?_)
         exact Precausality.le_of_diamond_subset (P := C.toPrecausality) (C.absolutelyMinimalOn W)
-          (hG.2 y x).isClosed hVW hyx ((diamond_subset_diamond hyD hxD).trans (habV i (htL i hi)))
-  -- every point of the diamond is reached in `#t` steps
-  have hreach : C.diamond V s z ⊆ (reachStep C W t D)^[t.card] {s} := by
-    intro x hx
-    obtain ⟨hsx, hxz⟩ := mem_diamond.1 hx
-    obtain ⟨c, hc, h0, h1⟩ := (hC V hVW s x).1.1 hsx
-    have := mem_reachStep_iterate hDc (T := {s}) (CurveOn.mono_opens C.isRelFamily_le hc hVW)
-      t.card t rfl Subset.rfl 0 0 ⟨le_rfl, zero_le_one⟩ (by simpa using h0) fun u hu => by
-        have hu' : c u ∈ C.diamond V s z := mem_diamond.2
-          ⟨h0 ▸ hc.le_of_le le_rfl hu.1 hu.2, C.le_trans (hc.le_of_le hu.1 hu.2 le_rfl) (h1 ▸ hxz)⟩
-        obtain ⟨i, hi, h⟩ := mem_iUnion₂.1 (ht (subset_closure hu'))
+          (hG.2 y x).isClosed hVW hyx ((diamond_subset_diamond hyD hxD).trans (habV i (htK i hi)))
+  -- every point is reached in `#t` steps
+  have hreach : {z | C.ReachedIn W K s z} ⊆ (reachStep C W t D)^[t.card] {s} := by
+    rintro z ⟨c, a₀, e, hae, hc, ha, rfl, hm⟩
+    have := mem_reachStep_iterate hDc (T := {s}) hc t.card t rfl Subset.rfl 0 a₀ ⟨le_rfl, hae⟩
+      (by simpa using ha) fun u hu => by
+        obtain ⟨i, hi, h⟩ := mem_iUnion₂.1 (ht (hm u hu))
         exact ⟨i, hi, openDiamond_subset_diamond h⟩
-    rwa [h1, zero_add] at this
+    rwa [zero_add] at this
   exact (closure_minimal hreach (hT' _).1.isClosed).trans (hT' _).2
+
+/-- **The closure of a diamond of an open subset `V` stays in `J⁺_V(s)`, when it stays in `V`.** `W` is
+globally hyperbolic, tarentin and causally arc-connected, `V ≤ W` is any open subset: a causal curve of `V` from
+`s` to a point of the diamond stays in its closure, which is compact (`closure_reachedIn_subset`). -/
+theorem GloballyHyperbolicOn.closure_diamond_subset_Jplus [T2Space M]
+    (hG : C.GloballyHyperbolicOn W) (hT : C.TarentinOn W) (hC : C.CausallyArcConnectedOn W)
+    (hVW : V ≤ W) (hcl : closure (C.diamond V s z) ⊆ V) :
+    closure (C.diamond V s z) ⊆ C.Jplus V {s} := by
+  have hL : IsCompact (closure (C.diamond V s z)) := (hG.2 s z).of_isClosed_subset isClosed_closure
+    (closure_minimal (fun x hx => mem_diamond.2
+      ⟨C.le_mono hVW (mem_diamond.1 hx).1, C.le_mono hVW (mem_diamond.1 hx).2⟩) (hG.2 s z).isClosed)
+  refine (closure_mono fun x hx => ?_).trans (hG.closure_reachedIn_subset hT hVW hL hcl s)
+  obtain ⟨hsx, hxz⟩ := mem_diamond.1 hx
+  obtain ⟨c, hc, h0, h1⟩ := (hC V hVW s x).1.1 hsx
+  exact ⟨c, 0, 1, zero_le_one, CurveOn.mono_opens C.isRelFamily_le hc hVW, h0, h1, fun u hu =>
+    subset_closure (mem_diamond.2 ⟨h0 ▸ hc.le_of_le le_rfl hu.1 hu.2,
+      C.le_trans (hc.le_of_le hu.1 hu.2 le_rfl) (h1 ▸ hxz)⟩)⟩
 
 /-- **A diamond of an open subset `V` whose closure stays in `V` is compact**, under the same hypotheses. -/
 theorem GloballyHyperbolicOn.isCompact_diamond_of_closure_subset [T2Space M]
