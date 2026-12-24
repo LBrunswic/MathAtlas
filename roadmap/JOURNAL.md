@@ -3266,3 +3266,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: c323c9ea, ledgers 3c518a34
 - wall time: 13:01–13:49; agents in parallel: 3
 - next: a planning run on the 19 rows left
+
+## 2026-12-24 14:05 · plan (sixty-fifth of bbs)
+- roadmap-planner: N73 of papers/bbs/NOTES-3+1.md. The 19 open rows wait on the author's seven questions (OQ-179, OQ-211 to OQ-216), and two of them also on OQ-193, which one short proof may settle. Recommended answers: 60, 62, 63 of 67, 63 of 66, and 66 of 66 with the proofs begun now.
+- not taken by the master: the corollary of § 7.2 and bbsrem:masspositive by delegation, as N73 § 2 proposes: both questions are before the author, and the first is a reading of the printed class, the second leaves out printed sentences.
+- OQ-212, OQ-213, OQ-214 brought up to date (sizes; what NO would take). N70 § 5's gluing for bbsrem:uniqueness_maximal_globally_hyperbolic does not work and is replaced.
+- next: T-bbs-ext-leaf-ccc, T-bbs-s7-collared-disc, T-bbs-s7-hs-triangle-double, with the texts for the answers (active)
