@@ -110,3 +110,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |
 | [0103](entries/0103-to-extend-a-spacetime.md) | pattern | To extend a spacetime: a smooth embedding built on a smooth scale factor, one curve, and coefficients as functions of the time |
 | [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |
+| [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |

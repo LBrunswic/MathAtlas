@@ -1,0 +1,84 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-future-divergence",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwFutureDivergence.lean",
+  "scaffold/LorentzScaffold/FlrwFutureDivergence/Delay.lean",
+  "scaffold/LorentzScaffold/FlrwFutureDivergence/Theorem.lean",
+  "scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-future-divergence/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on all declarations of the modules: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/pdf/sbierski2023c.pdf, page 4, and text/sbierski2023c.txt:226-236 (the condition, quoted there from [14], Theorem 3.5); the statement on distances is the programme's",
+ "statements": [
+  {
+   "what": "d(gamma(r), gamma(s)) -> oo for every r, gamma future timelike over [-1,0[ without a future end point, int^oo a/sqrt(1+a^2) = oo, a > 0 continuous, fibre with IsBoundedEmbedding; curves piecewise C^k, every k != 0, k = oo included",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_tendsto_lorentzDist"
+   ]
+  },
+  {
+   "what": "K = 1, 0, -1",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_tendsto_lorentzDist",
+    "Lorentz.WarpedProduct.flrwFlat_tendsto_lorentzDist",
+    "Lorentz.WarpedProduct.flrwHyp_tendsto_lorentzDist"
+   ]
+  },
+  {
+   "what": "any fibre: the points of gamma with t large are far from any x << gamma(s1)",
+   "decls": [
+    "Lorentz.WarpedProduct.exists_forall_le_lorentzDist",
+    "Lorentz.WarpedProduct.delay_facts",
+    "Lorentz.WarpedProduct.exists_delay"
+   ]
+  },
+  {
+   "what": "t is unbounded along such a curve, complete fibre",
+   "decls": [
+    "Lorentz.WarpedProduct.exists_lt_time_of_not_isFutureEnd"
+   ]
+  },
+  {
+   "what": "consequence by the package's criterion: with future one-connectedness, no future boundary point in any extension",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_futureBoundary_eq_empty"
+   ]
+  },
+  {
+   "what": "the condition, as printed (PDF page 4; the text extraction breaks the integral), and a sufficient condition",
+   "decls": [
+    "Lorentz.WarpedProduct.FutureComplete",
+    "Lorentz.WarpedProduct.futureComplete_of_le"
+   ]
+  }
+ ],
+ "form_consumed": "hdist of Lorentz.not_extends_of_tendsto_lorentzDist and of TimeOrientation.IsCkExtension.not_extends_of_tendsto_lorentzDist (Lorentz/MinkowskiInextendible/General.lean): for every r in [-1,0[, Tendsto (fun s => tau.lorentzDist k (gamma r) (gamma s)) (nhdsWithin 0 (Iio 0)) (nhds top), k = oo.",
+ "check_of_the_hand_argument": "The argument of the block is right, as far as checked on paper, but its curve needs a minimising geodesic of the fibre and is of class C^3 for a of class C^2. The one used here keeps the curve of gamma in the fibre and changes the time only; the speed is explicit, u = l a^2/(1+a^2), and is built on a smooth function near a. So a continuous is enough, for smooth curves too.",
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.future_divergence_instances",
+   "what": "a = t over S^3, a = 1 over R^3, a = t^2 over H^3, with the observer at rest as the curve"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.futureRest_facts",
+   "what": "the observer at rest is a future timelike curve without a future end point"
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "not_proved": [
+  "that the condition is needed: the remark of the block on a = e^{-t} is not formalized",
+  "timelike geodesic completeness (Theorem 3.5 of [14])",
+  "no C^0-extension at all: T-loc-flrw-c0-inextendible-both"
+ ],
+ "kb_proposals": [
+  "---\nid: 0105\ntitle: \"A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor\"\nkind: pattern\ncreated: 2026-12-24\n---\n- To bound `lorentzDist` from below along a curve `(t, s)` of `-dt^2 + a^2 h`, keep the curve in the fibre and change the time only: `(F(t), s)`. The fibre plays no role (`delay_facts`), so the three FLRW fibres are one proof.\n- Gain first: `<<` is open, so `x << (t1 - delta, s(r1))` (`exists_forall_le_lorentzDist`). Then spend the gain: with speed `1 - u` in conformal time, the cost is `int u/a dt` and the length at least `int sqrt(u) dt`. `u = l a^2/(1 + a^2)` works exactly when `int a/sqrt(1 + a^2)` diverges.\n- `lorentzDist` with `k = oo` wants smooth curves. A change of time that solves an equation in `a` is only as smooth as `a` allows: solve it for a smooth `A` a little below `a`; the inequalities are strict and have room (`exists_delay`).\n- `IsPiecewiseTimelike.map_of_cones_at`: a map that keeps the cones at the points of one curve is enough; it need not be defined well elsewhere (`posTime`).\n- `t` unbounded along a curve without a future end point: `exists_lt_time_of_not_isFutureEnd`, for a fibre with `IsBoundedEmbedding`, by `exists_limit_of_cone` run backwards. No Cauchy surface, and `a` continuous.\n- `flrw_futureBoundary_eq_empty` joins it to `not_extends_of_tendsto_lorentzDist` and future one-connectedness."
+ ],
+ "notes": "No ledger for this paper, no mark. The files import Lorentz.FlrwExtendible.Curve, strict since commit b3dfd940. The Probe derives the empty future boundary for the types of Theorems 1.5 and 1.6 and for the flat ones."
+}

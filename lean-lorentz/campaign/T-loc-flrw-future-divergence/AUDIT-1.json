@@ -1,0 +1,161 @@
+{
+ "target": "T-loc-flrw-future-divergence",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwFutureDivergence: success, 3877 jobs. Then in /tmp, with the lists applied: the four files at their final module names and the root Lorentz.lean with warningAsError, no name clash; the edited probe, 33 declarations, standard axioms; check_lean."
+ },
+ "checks": {
+  "the change of time, on paper": "γ = (t, σ) timelike: a(t)² h(σ', σ') < t'². For (F(t), σ): -g = F'² t'² - a(F)² h ≥ (F'² - a(F)²/a(t)²) t'². With F' = B(F)/A(t), A ≤ a and a ≤ (1 - u/2) B: f = F' a(t) ≥ B(F), so f² - a(F)² ≥ (u - u²/4) f² ≥ (u/2) f² > 0. Hence it is timelike, and with u = l m², q² = l/2 the speed is at least q m(F) F' t', so the length is at least q ∫ m over [F(t₁), t₂], which contains [t₁, t₂].",
+  "the cost": "1/A - 1/B = u/A ≤ 2 l m, as m(α)² ≤ α m(α) and α ≤ a ≤ 2A. With I = ∫_{t₁}^{t₂} m and l = c/(4I) it is at most c/2, where c = ∫_{t₀}^{t₁} 1/(2a) ≤ ∫_{t₀}^{t₁} 1/B. So F(t₁) > t₀. The length is at least q I = √(c I/8) ≥ C for I ≥ 8C²/c. I → ∞ by the hypothesis, as m(α) ≥ m(a)/2.",
+  "the smooth functions": "α, A smooth near a by exists_smooth_near, a only continuous; B = A/(1 - u); F = ρ_B⁻¹ ∘ ρ_A is smooth, with F(t₂) = t₂. So the new curve is as smooth as γ, k = ∞ included.",
+  "the chain": "x ≪ (t₀, σ(s₁)) for some t₀ < t₁ since ≪ is open; (t₀, σ(s₁)) ≪ (F(t₁), σ(s₁)) along the fibre point; then the delayed curve ends at γ(s₂). The distance is at least its length. σ is the path of γ itself: no geodesic, no distance in the fibre.",
+  "t is unbounded": "If t ≤ T along γ, the conformal time is bounded, j ∘ σ is Cauchy in the complete space, its limit is in the closed image of j, and t has a positive limit: γ would have a future end point. This is the only use of the fibre.",
+  "against the criterion": "The conclusion is hdist of not_extends_of_tendsto_lorentzDist word for word, for the same k, every r in [-1, 0[, s → 0 from the left; it is passed without a change (Fibres.lean, check_lean). The interval [-1, 0[ is the criterion's own. « No future end point » is not: the criterion says that it does not use that γ is inextendible. It is a hypothesis of the divergence, and a needed one, since a curve that ends in the spacetime can have a finite distance to its end. In flrw_futureBoundary_eq_empty it is proved: ι(x) would be p, and p ∉ ι(N) as ι(N) is open.",
+  "flrw_futureBoundary_eq_empty": "It takes TimeOrientation.IsFutureOneConnected ∞, the notion of Sbierski (Definition 2.13 of 1507.00601), piecewise smooth curves, not the chronal one of ETT; this is what the criterion takes. The package has it for K = 1, d ≥ 2, and K = 0, -1, every d; the probe derives the three cases for the types of Theorems 1.5 and 1.6. The extension is any IsExtensionOfClass, no time orientation, not asked connected.",
+  "fibres": "K = 1: the round sphere of any dimension; K = 0: a complete inner product space; K = -1: finite dimension. IsBoundedEmbedding by isBoundedEmbedding_sphere, _flat, _hyp of the strict library.",
+  "instances": "a = t, 1, t² have the condition by futureComplete_of_le. The curves in the statement are the observers at rest only, and for these the divergence is that of the proper time, so the instance shows that the hypotheses are met, not the strength of the theorem. The condition is not empty: e^{-t} does not have it (check_lean).",
+  "the paper": "Page 4 of the PDF: « It is shown in Theorem 3.5 of [14] that for scale factors satisfying ∫₁^∞ a(t)/√(a(t)² + 1) dt = ∞ the FLRW spacetime is future timelike geodesically complete, which implies the future C⁰-inextendibility by [5]. » Quoted faithfully; the beginning, which names the source, was left out. [14] states the theorem for a complete Riemannian fibre, footnote 9 for every dimension, a smooth; [5], Theorem 3.6, asks g of class C² and global hyperbolicity, no future one-connectedness. So the paper's statement covers the circle, and the consequence here does not; for a only continuous the one here is new. No finding against the paper.",
+  "duplication": "map_of_cones_at is the local form of IsPiecewiseTimelike.map_of_cones, said in its docstring. satur, integrable_posLine, delay, futureRest are new. No second proof of anything in the strict library.",
+  "public names": "No name or statement is changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean, future_divergence_instances",
+   "what": "The docstring says that the distance diverges along every curve; the statement is for the observers at rest.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean, SCOPE",
+   "what": "Not said that future one-connectedness is not a hypothesis of the paper's route, and that the circle is left out.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean, quotation",
+   "what": "« It is shown in Theorem 3.5 of [14] that » is missing.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean, FutureComplete and flrw_futureBoundary_eq_empty",
+   "what": "The name reads as a property of the spacetime; and it is not said where « no future end point » comes from.",
+   "fix": "edits, docstrings only"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "check_lean: the criterion applied for K = -1, and not_futureComplete_exp_neg; not in the edits. Edits and graduation: docstrings, imports, Markdown."
+ ],
+ "for_the_author": [],
+ "for_the_master": [
+  "The files of LorentzScaffold/FlrwInextendibleBoth* import LorentzScaffold.FlrwFutureDivergence: this import changes at the graduation.",
+  "Write probe.log after the graduation; there is none.",
+  "The temporary directory /tmp/aud18.F99zNo can be removed; it holds copies and links only."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "> (`:228–236`) for scale factors satisfying",
+   "new": "> (`:228–236`) It is shown in Theorem 3.5 of [14] that for scale factors satisfying"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "* « No `C⁰`-extension at all » is T-loc-flrw-c0-inextendible-both.",
+   "new": "* The paper has the future `C⁰`-inextendibility from the completeness of the timelike geodesics, by a theorem of its [5], which asks global hyperbolicity and not that the spacetime is future one-connected. Here\n  `flrw_futureBoundary_eq_empty` asks it; the package has it for `K = 1` in dimension `d ≥ 2`, and for `K = 0, -1` in every dimension. So the circle, `K = 1` and `d = 1`, is not covered.\n* « No `C⁰`-extension at all » is T-loc-flrw-c0-inextendible-both."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "/-- **`∫^∞ a/√(1 + a²) dt = ∞`** (`:228–236`, from Theorem 3.5 of the paper's [14]). -/",
+   "new": "/-- **`∫^∞ a/√(1 + a²) dt = ∞`** (`:228–236`, from Theorem 3.5 of the paper's [14]). It is a condition on the function `a` only; the name is for what it gives there, the completeness of the timelike geodesics to the future, which\nis not proved here. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "The condition holds, and the distance diverges along every future timelike curve without a future end point,\nof which the observer at rest is one. -/",
+   "new": "The condition holds, and the distance diverges along the observers at rest, which are\nfuture timelike curves without a future end point (`futureRest_facts`); for the other curves use the theorems for the three fibres. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "has a future\nboundary point (Definition 1.3 of 2312.07443). -/",
+   "new": "has a future\nboundary point (Definition 1.3 of 2312.07443). `flrw_tendsto_lorentzDist` needs a curve without a future end point; the criterion does not, and here it is proved, since `p ∉ ι(N)`. -/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence.lean",
+   "old": "import LorentzScaffold.FlrwFutureDivergence.Fibres\n",
+   "new": "import Lorentz.FlrwFutureDivergence.Fibres\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "old": "import LorentzScaffold.FlrwFutureDivergence.Theorem\n",
+   "new": "import Lorentz.FlrwFutureDivergence.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Theorem.lean",
+   "old": "import LorentzScaffold.FlrwFutureDivergence.Delay\n",
+   "new": "import Lorentz.FlrwFutureDivergence.Delay\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-future-divergence/Probe.lean",
+   "old": "import LorentzScaffold.FlrwFutureDivergence\n",
+   "new": "import Lorentz.FlrwFutureDivergence\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-future-divergence/Probe.lean",
+   "old": "unless (`LorentzScaffold.FlrwFutureDivergence).isPrefixOf",
+   "new": "unless (`Lorentz.FlrwFutureDivergence).isPrefixOf"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwExtendible\n",
+   "new": "import Lorentz.FlrwExtendible\nimport Lorentz.FlrwFutureDivergence\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.FlrwOneConnected.*` |",
+   "new": "| `Lorentz.FlrwFutureDivergence.*` | FLRW spacetimes `-dt² + a(t)² h` on `]0, ∞[ × F`, `a > 0` continuous, with `∫^∞ a/√(1 + a²) dt = ∞` (`FutureComplete`, the condition of Sbierski 2312.07443, page 4): `d(γ(r), γ(s)) → ∞` for every `r`, along every future timelike curve `γ` over `[-1, 0[` without a future end point, for a complete fibre (`flrw_tendsto_lorentzDist`), so for `K = 1, 0, -1`; the form that `Lorentz.MinkowskiInextendible.General` asks for; no condition for `t → 0`; by a change of time along `γ`, no geodesic of the fibre; if the spacetime is also future one-connected, no extension has a future boundary point (`flrw_futureBoundary_eq_empty`). Not the completeness of the timelike geodesics, and not that the condition is necessary |\n| `Lorentz.FlrwOneConnected.*` |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |\n",
+   "new": "| [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |\n| [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence.lean",
+   "to": "lean-lorentz/Lorentz/FlrwFutureDivergence.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Delay.lean",
+   "to": "lean-lorentz/Lorentz/FlrwFutureDivergence/Delay.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/FlrwFutureDivergence/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwFutureDivergence/Fibres.lean",
+   "to": "lean-lorentz/Lorentz/FlrwFutureDivergence/Fibres.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0105-a-distance-made-large-by-a-change-of-time.md",
+   "content": "---\nid: 0105\ntitle: \"A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor\"\nkind: pattern\ncreated: 2026-12-24\n---\n- To bound `lorentzDist` from below along a curve `(t, σ)` of `-dt² + a² h`, keep the curve in the fibre and change the time only: `(F(t), σ)`. The fibre plays no role (`delay_facts`), so the three FLRW fibres are one proof.\n- Gain first: `≪` is open, so `x ≪ (t₁ - δ, σ(s₁))` (`exists_forall_le_lorentzDist`). Then spend the gain: with speed `1 - u` in the conformal time, the cost is `∫ u/a dt` and the length at least `∫ √u dt`. With `u = l a²/(1 + a²)` the length is of the order of `√(∫ a/√(1 + a²))`.\n- `lorentzDist` with `k = ∞` wants smooth curves. A change of time that solves an equation in `a` is only as smooth as `a` allows: solve it for a smooth `A` a little below `a`; the inequalities are strict and have room (`exists_delay`).\n- `IsPiecewiseTimelike.map_of_cones_at`: a map that keeps the cones at the points of one curve is enough; elsewhere it may be arbitrary (`posTime`).\n- `t` unbounded along a curve without a future end point: `exists_lt_time_of_not_isFutureEnd`, for a fibre with `IsBoundedEmbedding`, by `exists_limit_of_cone` run backwards. No Cauchy surface, and `a` only continuous.\n- `flrw_futureBoundary_eq_empty` joins it to `not_extends_of_tendsto_lorentzDist` and future one-connectedness. The criterion itself does not ask that the curve has no future end point; for a boundary point it is a consequence.\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the lists are applied in order."
+ ],
+ "check_lean": "import Lorentz.FlrwFutureDivergence\nopen Set Lorentz Topology Module Filter MeasureTheory Lorentz.WarpedProduct\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\nset_option maxSynthPendingDepth 3\n\n/-- The conclusion is `hdist` of the criterion as it stands: `K = -1`, a map into any Hausdorff manifold with a continuous metric, any curve without a future end point. -/\nexample {d : ℕ} {a : ℝ → ℝ} (ha : ContinuousOn a posLine) (ha0 : ∀ t ∈ posLine, 0 < a t) (hD : FutureComplete a) {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]\n    [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] [T2Space M] [IsManifold 𝓘(ℝ, E) (⊤ : ℕ∞) M] {g : Metric E M} {ι : posLine × EuclideanSpace ℝ (Fin d) → M}\n    (hι : (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) ha ha0).IsIsometricMap g ι) (hιk : ContMDiff 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E) (⊤ : ℕ∞) ι)\n    {γ : ℝ → posLine × EuclideanSpace ℝ (Fin d)} (hγ : (flrwHyp (EuclideanSpace ℝ (Fin d)) ha ha0).IsFutureDirectedCurve (⊤ : ℕ∞) (Ico (-1) 0) γ) (hend : ∀ x, ¬ IsFutureEnd (Ico (-1) 0) γ x) :\n    ¬ ∃ γ' : ℝ → M, g.IsPiecewiseTimelikeCurve (⊤ : ℕ∞) (Icc (-1) 0) γ' ∧ EqOn γ' (fun s ↦ ι (γ s)) (Ico (-1) 0) :=\n  not_extends_of_tendsto_lorentzDist (by simp) hι hιk (flrw_hyp_isFutureOneConnected ha ha0 (k := ⊤) (by simp) _) hγ\n    (flrwHyp_tendsto_lorentzDist hD (by simp) ((TimeOrientation.isFutureDirectedCurve_iff (by simp)).1 hγ).2 hend)\n\n/-- The condition is one: `a(t) = e^{-t}` does not have it. -/\ntheorem not_futureComplete_exp_neg : ¬ FutureComplete fun t ↦ Real.exp (-t) := fun h ↦ by\n  obtain ⟨T, h1, h2⟩ := ((h.eventually_gt_atTop 1).and (eventually_ge_atTop 1)).exists\n  have h3 : ∫ t in (1 : ℝ)..T, Real.exp (-t) / √(1 + Real.exp (-t) ^ 2) ≤ ∫ t in (1 : ℝ)..T, Real.exp (-t) := by\n    refine intervalIntegral.integral_mono_on h2 (Continuous.intervalIntegrable ?_ _ _) (Continuous.intervalIntegrable (by fun_prop) _ _) fun t _ ↦ div_le_self (Real.exp_pos _).le (Real.one_le_sqrt.2 (by nlinarith [sq_nonneg (Real.exp (-t))]))\n    exact Continuous.div (by fun_prop) (by fun_prop) fun t ↦ (Real.sqrt_pos.2 (by positivity)).ne'\n  have h4 : ∫ t in (1 : ℝ)..T, Real.exp (-t) = Real.exp (-1) - Real.exp (-T) := by\n    rw [intervalIntegral.integral_comp_neg (fun t ↦ Real.exp t), integral_exp]\n  have h5 : Real.exp (-1) < 1 := by rw [← Real.exp_zero]; exact Real.exp_lt_exp.2 (by norm_num)\n  linarith [Real.exp_pos (-T)]\n\n#print axioms not_futureComplete_exp_neg\n#print axioms flrwSphere_tendsto_lorentzDist\n#print axioms flrwFlat_tendsto_lorentzDist\n#print axioms flrwHyp_tendsto_lorentzDist\n",
+ "scope": "git status of lean-lorentz: only the four files and the campaign directory of the target.",
+ "not_run": "make check of the package."
+}
