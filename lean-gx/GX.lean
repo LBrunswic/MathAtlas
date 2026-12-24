@@ -371,6 +371,7 @@ import GX.BBS.HSAnnulusIso
 import GX.BBS.SurgeryKey
 import GX.BBS.ThierryLiteralSphere
 import GX.BBS.SurgeryExample
+import GX.BBS.AnnulusCollar
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle
@@ -402,6 +403,8 @@ import GX.Lorentz.StaticDomainCauchy
 import GX.Lorentz.FuchsianPrinted
 import GX.Lorentz.MetricDomination
 import GX.Lorentz.SlicePush
+import GX.Lorentz.PushBox
+import GX.Lorentz.SlicePushOff
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

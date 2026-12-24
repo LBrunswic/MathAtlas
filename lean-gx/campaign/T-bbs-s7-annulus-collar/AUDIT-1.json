@@ -1,0 +1,167 @@
+{
+ "target": "T-bbs-s7-annulus-collar",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Both halves of the title are proved, with exactly the hypotheses of iso_suspension and surgery_key, 0 sorry, standard axioms. No statement, definition or proof is to change. The findings are wording: one docstring claims more than is stated, one form of the map is only in a proof, one attribution in the REPORT is wrong.",
+ "further_round_needed": false,
+ "further_round_reason": "The four lean_edits are in docstrings and the two report_edits are wording and a hash; I applied them to scratch copies, and the edited file compiles before and after renaming. A change of a Lean statement would need another round, for that reason optional_source is not among the edits.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean": {
+   "before": "870f8bf0111939924e1357f07511a7963cbf935afba271c356e7e0e2248f41ea",
+   "after_lean_edits": "e7ee1157c0c758276d6c04d9632589daa4607cc0be6f85ad5bca46c07b514527"
+  },
+  "lean-gx/campaign/T-bbs-s7-annulus-collar/REPORT.json": {
+   "before": "db01487d2cce47fb8102abe7b624fb149c42f2c011f155c93afb839688a688c3",
+   "after_report_edits": "4465448b66c13e0395775feebb65905bdff2dd03e658d355a3cb059431dd9487"
+  }
+ },
+ "labels": [
+  {
+   "label": "bbscor:hs_sphere_lemma_surgery_key_spacetime",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not attempted, not marked, and said so (SCOPE (a)). faithful refers to the title of the target, not to the corollary."
+  }
+ ],
+ "checks": {
+  "hypotheses": "iso_suspension_collar has the hypotheses of GX.AnnulusIso.iso_suspension term for term (IsRegularSphere, RegularPicture, HasHolonomy of Cp, elliptic or central, angle f = θ; any L over a point of ℍ²₊ with cone angle θ). surgery_key_collar has those of GX.SurgeryKey.surgery_key and the same quantifiers over B, x, t₀; θ > 0 and the existence of B are conclusions. Nothing is added. The compactness and Hausdorff hypotheses of exists_annulus_extension follow from IsRegularSphere.",
+  "half_i": "Θ is an OpenPartialHomeomorph with SingularHSStructure.IsIso: its source and target are open, singular to singular, and one element of SO₀(1,2) near every regular point, in every pair of charts. The source has no singular point, so the last clause bears on every point, the photons included. Every φ of iso_suspension is covered, and the existence of one is a conclusion. extension_unique: equality on an open set that contains closure T, the right form of uniqueness.",
+  "embedding_of_record": "IsEmbeddingOn on {p₀} ∪ e(N) is not vacuous: N contains closure T, T is not empty, e(N) is open and has no singular point, so the chart clause holds with a full neighbourhood at each of its points. At p₀ it gives continuity in both directions, hence the behaviour at the vertex that the isomorphism Θ alone does not give. p₀ goes to the singular line, as IsEmbeddingOn.sing requires.",
+  "past_future": "The clauses future and past of IsKeyCollar are equivalences for every point of {p₀} ∪ e(N), with ownChronFuture and ownChronPast (DEC-331). A time-reversed or mixed map is excluded. On the side of 𝒫_θ the sets are {t − t₀ > σ} and {t₀ − t > σ}, the static futures; SCOPE (c) says that the curves of record of 𝒫_θ are not treated.",
+  "clause_2": "It holds for every GX.SurgeryExample.IsKeyEmbedding. That structure has a clause on the light cone which surgery_key does not have, so the docstring « those of surgery_key included » is not a statement of the file. It is true: the proof uses emb, vertex and range only, and I compiled the equivalence (optional_source).",
+  "definitions": "The only new definition is IsKeyCollar. It uses IsEmbeddingOn, particleCones, offFutures and particleStructure of the strict library, and is stronger than IsKeyEmbedding on e(Σ) ∖ (I⁺ ∪ I⁻): IsKeyCollar.isKeyEmbedding. No weaker notion replaces an existing one. The local gluing lemmas have no counterpart that I found in the strict library.",
+  "instance": "instance_collar gives one (S, B, T, …, f, x), for every θ > 0, with all the hypotheses of surgery_key_collar at once (A = B.toSingular), the circle L_θ of iso_suspension_collar, three distinct singular points, x an interaction and a collar at t₀ = 0. The third singular point is a regular one declared singular, as SCOPE (e) says.",
+  "repeated_proof": "exists_particle_embedding_sided repeats about twenty lines of GX.SurgeryKey.exists_particle_embedding and is stronger. It does not matter: no statement is duplicated, nothing conflicts, and the merge would change a strict file for no gain. Leave it.",
+  "clause_1_and_C0": "Clause (1) does not give C₀. It is step (ii) of N68 § 5: it gives the part of the slice of e(Σ) outside J⁺(p₀) and across the light cone. No uniform width of e(N) is needed for this, by hand: for a fixed δ the circle {t − t₀ = δ, σ = δ} is compact in the open target of Θ, and the constant of the C¹ minimum is chosen after δ. What is left is in the roadmap pair for T-bbs-s7-surgery-cor; the first point is a reading: IsCylindrical takes a Causality, and the curves behind A.precausality ask only continuity at an interaction."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 12-23 lake env lean -DwarningAsError=true: no output on the scaffold file, on the copy renamed by the graduation rules, and on both after lean_edits. #print axioms on 24 declarations, the main ones and the extra_decls: propext, Classical.choice, Quot.sound. The one word sorry is in the header (« 0 sorry »). The header ends at character 5754 before lean_edits, 6055 after them and renaming. The closer's lake build was not run again, as the dispatch asked."
+ },
+ "scope": "git status: for this target only AnnulusCollar.lean and its campaign directory. The other untracked files belong to other targets. Probes were in a temporary directory.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean:758",
+   "what": "« those of GX.SurgeryKey.surgery_key included »: no statement of the file says so, since IsKeyEmbedding has one clause more, on the light cone. True, but not stated.",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean:21 and :821",
+   "what": "« every embedding Φ of the key lemma » stands for every IsKeyEmbedding; the difference with surgery_key is not said.",
+   "fix": "lean_edits 1, 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean:45",
+   "what": "SCOPE (b) does not say that the form [σ, r] ↦ j [Θ σ, ρ(σ) r] of Ψ, given in « The proof », is absent from IsKeyCollar. The corollary will look for it.",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-annulus-collar/REPORT.json: findings, 1",
+   "what": "« The risk named in N68 § 5 (ii) »: N68 § 5 (ii) names none; the riskiest step is in the evidence of the target in roadmap/roadmap.toml.",
+   "fix": "report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-annulus-collar/REPORT.json: sha256",
+   "what": "It changes with lean_edits.",
+   "fix": "report_edits 1"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean",
+   "old": "(2) every embedding `Φ` of the key lemma extends in this way off `p₀`, to a neighbourhood which is not said to be conical (`exists_extension_of_keyEmbedding`).",
+   "new": "(2) every `Φ` as in `GX.SurgeryExample.IsKeyEmbedding`, which has one clause more than `GX.SurgeryKey.surgery_key`, on the light cone, extends in this way off `p₀`, to a neighbourhood which is not said to be conical (`exists_extension_of_keyEmbedding`; the proof does not use that clause)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean",
+   "old": "nor on continuity at `p₀` outside `e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀))`.",
+   "new": "nor on continuity at `p₀` outside `e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀))`. In (1) the form of `Ψ`, `[σ, r] ↦ j [Θ σ, ρ(σ) r]`, is in the proof only; it is stated for its two factors, `exists_cone_embedding` and `exists_particle_embedding_sided`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean",
+   "old": "`Φ` any embedding as in `bbslem:surgery_key` (`GX.SurgeryExample.IsKeyEmbedding`), those of `GX.SurgeryKey.surgery_key` included. Then",
+   "new": "`Φ` any embedding as in `GX.SurgeryExample.IsKeyEmbedding`: the clauses of `GX.SurgeryKey.surgery_key` and one on the light cone, which the proof does not use. Then"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AnnulusCollar.lean",
+   "old": "(2) every embedding `Φ` of the key lemma is, off `x`,",
+   "new": "(2) every embedding `Φ` as in `GX.SurgeryExample.IsKeyEmbedding` is, off `x`,"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-annulus-collar/REPORT.json",
+   "old": "\"scaffold/GXScaffold/BBS/AnnulusCollar.lean\": \"870f8bf0111939924e1357f07511a7963cbf935afba271c356e7e0e2248f41ea\"",
+   "new": "\"scaffold/GXScaffold/BBS/AnnulusCollar.lean\": \"e7ee1157c0c758276d6c04d9632589daa4607cc0be6f85ad5bca46c07b514527\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-annulus-collar/REPORT.json",
+   "old": "The risk named in N68 § 5 (ii) does not arise.",
+   "new": "The riskiest step named in the evidence of the target, gluing on a connected neighbourhood, does not arise."
+  }
+ ],
+ "optional_source": {
+  "note": "Not to be applied without another round. It replaces exists_extension_of_keyEmbedding by the form with the three clauses of surgery_key and proves that IsKeyEmbedding is equivalent to them. Compiled in place with -DwarningAsError=true, 0 sorry; the call in surgery_key_collar becomes exists_extension_of_embedding hΦ.emb hΦ.vertex hΦ.range hB hA hx.",
+  "lean": "/-- **Every embedding of the key lemma extends across the light cone.** `Φ` any embedding of `e(Σ) ∖ (I⁺(x) ∪ I⁻(x))` in `𝒫_θ` with the three clauses of `GX.SurgeryKey.surgery_key`: `IsEmbeddingOn`, `x ↦ p = (t₀, c)`, the image `{|t - t₀| ≤ σ}`. Then there is an isomorphism of record `Θ`, equal to `Φ` off the vertex, from an open neighbourhood of `e(Σ) ∖ (I⁺(x) ∪ I⁻(x))` less `x` onto an open neighbourhood of `{|t - t₀| ≤ σ}` less `p`;\nwhat is not in the first set does not go to the second. The neighbourhood is not said to be conical. -/\ntheorem exists_extension_of_embedding [Fact (0 < θ)] {t₀ : ℝ} {Φ : offFutures B x → ParticleSpace θ} (emb : IsEmbeddingOn (B.kSuspStructure (-1)) (offFutures B x) (particleStructure θ) Φ) (vertex : ∀ z : offFutures B x, (z : Susp S) = x → Φ z = (t₀, apex))\n    (hr : range Φ = (particleCones θ t₀)ᶜ) (hB : IsLiftedSingularHSSurface S B) (hA : IsRegularSphere B.toSingular) (hx : x ∈ (Susp.O : Set (Susp S))) :\n    ∃ Θ : OpenPartialHomeomorph (Susp S) (ParticleSpace θ), offFutures B x \\ {x} ⊆ Θ.source ∧ x ∉ Θ.source ∧ (particleCones θ t₀)ᶜ \\ {(t₀, apex)} ⊆ Θ.target ∧ (t₀, apex) ∉ Θ.target ∧ (∀ z : offFutures B x, (z : Susp S) ≠ x → Θ z = Φ z) ∧\n      (B.kSuspStructure (-1)).IsIso (particleStructure θ) Θ ∧ (∀ z ∈ Θ.source, z ∉ (B.kSuspStructure (-1)).sing) ∧ ∀ z ∈ Θ.source, Θ z ∈ (particleCones θ t₀)ᶜ ↔ z ∈ offFutures B x := by\n  obtain ⟨T, Hm, Hp, Cm, Cp, hP⟩ := id hA.exists_picture\n  have H := (hA.annulus hP).1\n  have hTo : IsOpen T := hA.surface.isOpen_of_mem_dsRegions H.region\n  have hoff := offFutures_eq hB hA hP hx\n  haveI : TopologicalSpace.MetrizableSpace (Susp S) := (suspHomeoR3 hA.sphere.some).isEmbedding.metrizableSpace\n  have hpar : ∀ (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] (O : Set X), ParacompactSpace O := fun X _ _ O => by\n    letI := TopologicalSpace.metrizableSpaceMetric O\n    infer_instance\n  haveI := hpar _ ({x}ᶜ : Set (Susp S))\n  haveI : ParacompactSpace ({(t₀, apex)}ᶜ : Set (ParticleSpace θ)) := inferInstance\n  have hinj := emb.embedding.injective\n  have hxo : x ∈ offFutures B x := vertex_mem_offFutures hB hx\n  have hxv : Φ ⟨x, hxo⟩ = (t₀, apex) := vertex _ rfl\n  have hsub : offFutures B x \\ {x} ⊆ offFutures B x := sdiff_subset\n  have hrange : range (Φ ∘ inclusion hsub) = (particleCones θ t₀)ᶜ \\ {(t₀, apex)} := by\n    ext w\n    constructor\n    · rintro ⟨z, rfl⟩\n      refine ⟨hr ▸ mem_range_self _, fun h1 => z.2.2 ?_⟩\n      exact congrArg Subtype.val (hinj (h1.trans hxv.symm))\n    · rintro ⟨h1, h2⟩\n      obtain ⟨z, rfl⟩ : w ∈ range Φ := hr ▸ h1\n      exact ⟨⟨z, z.2, fun h3 => h2 (vertex z h3)⟩, rfl⟩\n  let φ : (offFutures B x \\ {x} : Set (Susp S)) ≃ₜ ((particleCones θ t₀)ᶜ \\ {(t₀, apex)} : Set (ParticleSpace θ)) := (emb.embedding.comp (IsEmbedding.inclusion hsub)).toHomeomorph.trans (Homeomorph.setCongr hrange)\n  have hφ : ∀ z, (φ z : ParticleSpace θ) = Φ (inclusion hsub z) := fun _ => rfl\n  have hreg : ∀ z ∈ offFutures B x \\ {x}, z ∉ (B.kSuspStructure (-1)).sing := fun z hz h1 => hz.2 ((mem_sing_iff_eq_vertex hB hA hx hz.1).1 h1)\n  have hT : suspCone T ⊆ offFutures B x \\ {x} := fun z hz => ⟨hoff ▸ Or.inr (image_mono (Set.prod_mono subset_closure subset_rfl) hz), fun h1 => notMem_suspCone_of_mem_O hx T (h1 ▸ hz)⟩\n  have hTi : suspCone T ⊆ interior (offFutures B x \\ {x}) := interior_maximal hT (SurgeryKey.isOpen_suspCone hTo)\n  obtain ⟨Θ, h1, h2, h3, h4, h5, h6⟩ := exists_extension (A := B.kSuspStructure (-1)) (A' := particleStructure θ) (isOpen_compl_singleton (x := x)) (isOpen_compl_singleton (x := ((t₀, apex) : ParticleSpace θ))) (fun z hz => hz.2)\n    (by\n      have : ((↑) ⁻¹' (offFutures B x \\ {x}) : Set ({x}ᶜ : Set (Susp S))) = (↑) ⁻¹' offFutures B x := by ext z; exact ⟨fun h => h.1, fun h => ⟨h, z.2⟩⟩\n      rw [this]; exact (isClosed_offFutures hB hA hx).preimage continuous_subtype_val) (fun z hz => hz.2)\n    (by\n      have : ((↑) ⁻¹' ((particleCones θ t₀)ᶜ \\ {(t₀, apex)}) : Set ({(t₀, apex)}ᶜ : Set (ParticleSpace θ))) = (↑) ⁻¹' (particleCones θ t₀)ᶜ := by ext z; exact ⟨fun h => h.1, fun h => ⟨h, z.2⟩⟩\n      rw [this]; exact (isOpen_particleCones θ t₀).isClosed_compl.preimage continuous_subtype_val)\n    (by obtain ⟨p, hp, h7⟩ := H.region; exact ⟨_, hT ⟨(p, 1), ⟨h7 ▸ mem_connectedComponentIn hp, mem_Ioi.2 one_pos⟩, rfl⟩⟩)\n    (fun z hz => by\n      have hz1 := hz.1\n      rw [hoff] at hz1\n      obtain ⟨⟨q, r⟩, ⟨hq, hr⟩, rfl⟩ := hz1.resolve_left hz.2\n      refine closure_mono hTi ?_\n      exact image_closure_subset_closure_image (Susp.continuous_mk_left r) ⟨q, hq, rfl⟩ |> closure_mono (by rintro _ ⟨σ, hσ, rfl⟩; exact ⟨(σ, r), ⟨hσ, hr⟩, rfl⟩))\n    φ hreg (fun w hw => by\n      obtain ⟨z, rfl⟩ : w ∈ range (Φ ∘ inclusion hsub) := hrange ▸ hw\n      exact fun h7 => hreg z z.2 ((emb.sing _).1 h7))\n    (fun z e he hze e' he' hze' => by\n      obtain ⟨g, hg⟩ := emb.reads (inclusion hsub z) e he hze e' he' hze'\n      exact ⟨g, (continuous_inclusion hsub).continuousAt.eventually hg⟩)\n  have hval : ∀ z : offFutures B x, (z : Susp S) ≠ x → Θ z = Φ z := fun z hz => h4 ⟨z, z.2, hz⟩\n  refine ⟨Θ, h1, fun h7 => h2 h7 rfl, fun w hw => ?_, fun h7 => h3 h7 rfl, hval, h5, h6, fun z hz => ⟨fun h7 => ?_, fun h7 => ?_⟩⟩\n  · obtain ⟨z, rfl⟩ : w ∈ range (Φ ∘ inclusion hsub) := hrange ▸ hw\n    rw [show (Φ ∘ inclusion hsub) z = Θ z from (h4 z).symm]; exact Θ.map_source (h1 z.2)\n  · obtain ⟨z', hz'⟩ : Θ z ∈ range (Φ ∘ inclusion hsub) := hrange ▸ ⟨h7, fun h8 => h3 (Θ.map_source hz) h8⟩\n    rw [← Θ.injOn (h1 z'.2) hz ((h4 z').trans hz')]; exact z'.2.1\n  · rw [hval ⟨z, h7⟩ (fun h8 => h2 hz h8), ← hr]; exact mem_range_self _\n\n/-- The clause on the light cone in `GX.SurgeryExample.IsKeyEmbedding` follows from the others: **the embeddings with the clauses of `GX.SurgeryKey.surgery_key` are the `IsKeyEmbedding`**. -/\ntheorem isKeyEmbedding_iff [Fact (0 < θ)] {t₀ : ℝ} {Φ : offFutures B x → ParticleSpace θ} (hB : IsLiftedSingularHSSurface S B) (hA : IsRegularSphere B.toSingular) (hx : x ∈ (Susp.O : Set (Susp S))) :\n    IsKeyEmbedding B x t₀ Φ ↔ IsEmbeddingOn (B.kSuspStructure (-1)) (offFutures B x) (particleStructure θ) Φ ∧ (∀ z : offFutures B x, (z : Susp S) = x → Φ z = (t₀, apex)) ∧ range Φ = {w | |w.1 - t₀| ≤ rad w.2} := by\n  have h0 : (particleCones θ t₀)ᶜ = {w | |w.1 - t₀| ≤ rad w.2} := by ext w; show ¬ rad w.2 < |w.1 - t₀| ↔ |w.1 - t₀| ≤ rad w.2; exact not_lt\n  refine ⟨fun h => ⟨h.emb, h.vertex, h.range.trans h0⟩, fun ⟨h1, h2, h3⟩ => ⟨h1, h2, h3.trans h0.symm, fun z => ?_⟩⟩\n  by_cases hzx : (z : Susp S) = x\n  · rw [h2 z hzx]\n    refine iff_of_true ?_ (by rw [hzx]; exact mem_closedCones_of_eq_vertex hx)\n    show rad (apex : SphHemiCone θ) ≤ _\n    rw [show rad (apex : SphHemiCone θ) = 0 from dist_self _]; exact abs_nonneg _\n  obtain ⟨Θ, k1, -, -, -, k2, -, -, k3⟩ := exists_extension_of_embedding h1 h2 (h3.trans h0.symm) hB hA hx\n  have hz : (z : Susp S) ∈ Θ.source := k1 ⟨z.2, hzx⟩\n  rw [← k2 z hzx]\n  have key : (particleCones θ t₀)ᶜ ∈ 𝓝 (Θ z) ↔ offFutures B x ∈ 𝓝 (z : Susp S) := by\n    rw [← Θ.map_nhds_eq hz, Filter.mem_map]\n    refine Filter.congr_sets ?_\n    filter_upwards [Θ.open_source.mem_nhds hz] with y hy using k3 y hy\n  refine not_iff_not.1 ⟨fun h4 => ?_, fun h4 => ?_⟩\n  · rw [closedCones, notMem_compl_iff]\n    exact mem_suspCone_of_mem_nhds hB hA hx hzx (key.1 (mem_of_superset ((isClosed_closedParticleCones θ t₀).isOpen_compl.mem_nhds h4) (compl_subset_compl.2 (particleCones_subset θ t₀))))\n  · rw [closedCones, notMem_compl_iff] at h4\n    exact notMem_closedParticleCones_of_mem_nhds (key.2 (mem_of_superset ((SurgeryKey.isOpen_suspCone (isOpen_dsPart hA).1).mem_nhds h4) (suspCone_dsPart_subset hB hx)))\n"
+ },
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in its file. Two curation strings are also quoted in lean-gx/campaign/T-bbs-s7-surgery-key/AUDIT-1.json, and the import line is also in the scaffold file: edit only the file named.",
+  "order": "lean_edits and report_edits, the graduation with the import, the curation, the kb, then the roadmap. After the curation run ledger_curate.py --paper papers/bbs.",
+  "1_decisions": [],
+  "1_note": "No ruling: DEC-337 is not used. The reading of « cylindrical » at an interaction is to be ruled when T-bbs-s7-surgery-cor starts.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "those of p₀ in e(Σ), and that the embedding, which does not keep the radius, carries C₀ to C off I^±",
+    "new": "those of p₀ in e(Σ), and that C₀ and C correspond off I^±. The isometry is extended across the light cone, on a neighbourhood conical about p₀ (GX.AnnulusCollar.surgery_key_collar); C₀ also needs a space-like slice over the rest of ℍ²±(Σ), cone points included, and « cylindrical » a reading at an interaction"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Not stated: uniqueness of the embedding;",
+    "new": "The embedding extends to an isomorphism of record across the light cone, off p₀ (GX.AnnulusCollar.surgery_key_collar, GX/BBS/AnnulusCollar.lean). Not stated: uniqueness of the embedding;"
+   }
+  ],
+  "2_note": "No status, decls or extra_lean_files change. The file is not added to the corollary's row, which would then show as proved.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SurgeryExample\n",
+    "new": "import GX.BBS.SurgeryExample\nimport GX.BBS.AnnulusCollar\n"
+   }
+  ],
+  "3_mark": "None.",
+  "4_strict_docstrings": [],
+  "4_note": "No strict docstring becomes false. SurgeryKey.lean SCOPE (f), uniqueness of Φ and the corollary not stated, stays true.",
+  "5_kb": [
+   {
+    "title": "To extend an isomorphism of (G, X)-structures from a closed set to a neighbourhood: AnnulusCollar.exists_extension",
+    "body": "GX/BBS/AnnulusCollar.lean. K without singular point, K ⊆ closure (interior K), closed in an open set which is a paracompact Hausdorff space, the same for the image without the condition on the interior; φ : K ≃ₜ K′ one element of G in the charts near each point. Then φ is the restriction of an isomorphism of record between open neighbourhoods. The local extensions need only have the same germ at the points of K (exists_homeo_of_germs, no group there); connected overlaps, or discs that meet the interior, are not needed. The action must be IsAnalyticAction; for kGroup κ 2 on kModel κ 2 the instance is in GX/BBS/GerochRegular.lean."
+   },
+   {
+    "title": "To suspend an isomorphism of record between open sets of two HS-surfaces: AnnulusCollar.exists_cone_embedding",
+    "body": "GX/BBS/AnnulusCollar.lean, every κ, compact Hausdorff surfaces, no singular point in the source. [σ, r] ↦ [Θ σ, ρ(σ) r] is an embedding of {x} ∪ e(N) for a smaller open N around a given closed set, vertex included. It rests on AnnulusIso.IsAnnulusIso.exists_radius, which puts no condition on the two circles: with ∅ for them it applies to any isomorphism of record restricted to an open N of compact closure in its source."
+   }
+  ],
+  "5_note": "The third proposal of the REPORT, on the name timeShift, is a name clash found at once by Lean; no entry.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: gluing the local extensions on a connected neighbourhood. File GX/BBS/AnnulusCollar.lean.",
+    "new": "Riskiest step: gluing the local extensions on a connected neighbourhood. File GX/BBS/AnnulusCollar.lean. RESULT (audit AUDIT-1): true as titled, and more. GX.AnnulusCollar.iso_suspension_collar: every φ of iso_suspension extends, extension_unique near closure T. surgery_key_collar: (1) for every point p = (t₀, c), an open N ⊇ closure T without singular point and an embedding of record Ψ of {p₀} ∪ e(N) in 𝒫_θ, which extends a key embedding, the future of p₀ going to {t − t₀ > σ} and its past to {t₀ − t > σ}, an isomorphism of record off p₀ onto an open neighbourhood of {|t − t₀| ≤ σ} less p; (2) every Φ as in GX.SurgeryExample.IsKeyEmbedding extends off p₀, not said to be conically. Connected overlaps are not needed: germs that agree along a closed set glue near it (exists_homeo_of_germs)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the collar (T-bbs-s7-annulus-collar); in e(Σ) the slice Φ⁻¹{t = δ} outside J⁺(p₀), continued over ℍ²₊(Σ) by the C¹ minimum of log tan(r₀/2) and a constant, equal to the constant over the cone points; so C₀ is cylindrical with base ℂ. Two dispatches after its dependencies.",
+    "new": "the collar (T-bbs-s7-annulus-collar); in e(Σ) the slice Φ⁻¹{t = δ} outside J⁺(p₀), continued over ℍ²₊(Σ) by the C¹ minimum of log tan(r₀/2) and a constant, equal to the constant over the cone points; so C₀ is cylindrical with base ℂ. Two dispatches after its dependencies. After the collar (audit of T-bbs-s7-annulus-collar, 2026-12-24) [r]: GX.AnnulusCollar.surgery_key_collar (1) is step (ii) of N68 § 5 and gives the slice near the light cone, not C₀. No uniform width is needed: for each δ the circle {t − t₀ = δ, σ = δ} is compact in the open target, and the constant of the C¹ minimum is chosen after δ. LEFT. (a) A reading, to be ruled first: GX.SingularChartStructure.IsCylindrical takes a Causality; the curves of A.precausality ask only continuity at an interaction, so that p₀ ≪ p₀ there; at p₀ the I^± should be ownChronFuture and ownChronPast (DEC-331). (b) An isometry of record of a neighbourhood of p in M with one of (t₀, c) in 𝒫_θ: the local model at p, then GX.AnnulusCollar.exists_particle_embedding_sided, which also says where the future of the vertex goes; and that I^±(p) ∩ C is this local one (T-bbs-s7-cylindrical-caps). (c) The slice inside J⁺(p₀): its r is the Lorentzian distance d to p₀, cos d = cos(t − t₀)/cos σ in 𝒫_θ, a function of GX.LiftedSingularHSStructure.valQ in e(Σ), and not the coordinate r of Susp; that Ψ keeps d is not stated: one element of G₋₁ along each ray, which fixes the vertex by continuity. (d) The surface over all of ℍ²₊(Σ), IsSpacelikeSurface at the points of the singular lines included, homeomorphic to ℂ; dually in the past; then the ball C₀ and its caps. Take Φ as the restriction of the Ψ of (1). Riskiest step: (d), the C¹ minimum in the charts."
+   }
+  ],
+  "6_note": "Status and dates are left to the master. The depends lists do not change."
+ }
+}

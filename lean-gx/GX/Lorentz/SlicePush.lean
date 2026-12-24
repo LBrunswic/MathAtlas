@@ -70,9 +70,10 @@ l.3031–3040), `bbscor:hs_sphere_lemma_surgery_key_spacetime` (l.3042) and
   `ν < η` the graph is translated, so nothing is asked of the slope of `f` at the axis.
 * **(c) `h r` for `|r| > r₀`** is a homeomorphism, with no statement on `h r (S)`. The chart, `K`, `V`,
   `h` and `r₀` are chosen after `S`: nothing is said of `h r (S')` for another surface `S'`, so pushes
-  at several points cannot be composed from `GX.SlicePush.exists_isSlicePush` alone.
+  at several points cannot be composed from `GX.SlicePush.exists_isSlicePush` alone; for that see
+  `GX.SlicePush.exists_isPushBox` (`GX/Lorentz/PushBox.lean`).
 * **(d) Not here**: that `h r (S)` is acausal in `M`, or a Cauchy surface, when `S` is; the composition
-  of pushes and the push-offs (T-bbs-s7-slice-pushoff); that `S ∪ h r (S)` bounds a slab.
+  of pushes and the push-offs (for `S` compact, `GX.SlicePushOff.exists_slicePushOff`); that `S ∪ h r (S)` bounds a slab.
 * **(e) The base `X`** is existential; it is `SphHemiCone α` or `AdSHemi 2` in the proof.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at

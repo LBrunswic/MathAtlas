@@ -1,0 +1,217 @@
+{
+ "target": "T-bbs-s7-slice-pushoff",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Case (A) of the title is proved in full, with no hypothesis added in exists_slicePushOff; 0 sorry, standard axioms. No statement, definition or proof is to change. The findings are two omissions in a docstring and two in the REPORT.",
+ "further_round_needed": false,
+ "further_round_reason": "The two lean_edits are in the header docstring; I applied them to a scratch copy, which compiles before and after renaming. No statement changes.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/PushBox.lean": {
+   "before": "46b4672bcbaab14204d3b002c069a3e7cbfb5fd4ea230b5042b6f6d85563f1c6",
+   "after_lean_edits": "46b4672bcbaab14204d3b002c069a3e7cbfb5fd4ea230b5042b6f6d85563f1c6"
+  },
+  "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOff.lean": {
+   "before": "ca42d17d84a79c0650d17f4d62f9d6edc94b6288b9dd360d2144dcde53cc7827",
+   "after_lean_edits": "faa80644982a3ec57cf8580665ceac5444a3bd86d992af98047e15f4020b2306"
+  },
+  "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json": {
+   "before": "d51c570412a453f20e218bb2d005ffbb43fcdcf47ec084941d4fb00570d6b56f",
+   "after_report_edits": "3e043032915925989ef0018b2388ddcf2919595f78bb453ba36dd52c7ccb7738"
+  }
+ },
+ "labels": [],
+ "labels_note": "No ledger label is dispatched or marked, and none of the docstrings carries a mark.",
+ "checks": {
+  "1_exists_slicePushOff": "Hypotheses: T2Space M, A.IsParticleStructure at κ = −1, A.IsCauchySurfaceFor C S₀ (which contains C.toPrecausality = A.precausality), IsCompact S₀, IsOpen O, S₀ ⊆ O, p ∈ S₀. Nothing else, no second countability. Conclusions against the title: S₋, S₊ ⊆ O with IsSpacelikeSurface (closed, edgeless, locally acausal, C¹ off the lines); the three disjointness clauses; Nonempty (S₀ ≃ₜ S±); S₋ ⊆ I⁻(S₀) and S₀ ⊆ I⁻(S₊); M′ = I⁺(S₋) ∩ I⁻(S₊) open, contains S₀, closure compact and in O, frontier exactly S₋ ∪ S₊, ≃ₜ S₀ × ℝ with S₀ at level 0; every causal curve of record on [0, 1] from S₀ to S₊ is in the closed region between them and in the closure of M′; on one ball about e p the graphs of f + ε and f − ε. The chart is a static chart (IsStaticChart); p singular is allowed, and then the singular points of the chart are the line. All clauses present. M′ is a definite set, which is more than the title.",
+  "1_not_vacuous": "Compiled: the conclusion applied to the instance, with S₀ and the singular set not empty and the homeomorphism S₀ × ℝ ≃ₜ M′.",
+  "2_PushBox": "Read as new, statements and proofs. The amplitude is quantified over S inside the structure, after h, K, G, so the push is fixed before the surface. exists_amplitude: near a point of S ∩ K the clauses of record hold for (r, z′) near (0, z), and S ∩ K is compact; off K nothing moves. S ∩ K ⊆ G is used where it must be, the formula for h r being known on G only. The field graph holds for every space-like surface of record, at line points by exists_isGraphAt_singular_gen, at the others by exists_isGraphAt_regular. exists_isPushBox adds no hypothesis to those of exists_isSlicePush. PushBox bundles the same data; its base X is in Type, as in IsStaticChart. No field is contradictory: exists_isPushBox gives one at every point.",
+  "3_quantifiers": "In exists_isPushOff: n, the boxes, f, ρ, ε₀ first, then for every 0 < ε ≤ ε₀ and δ > 0 the amplitudes. Chart, f and ball do not depend on ε, so ε → 0 with the chart fixed is legitimate; S₋ and S₊ depend on ε, which the cylinders allow. In exists_slicePushOff the base of the chart is hidden, so the caps must start from exists_isPushOff in a chosen chart. I compiled that path at a line point (optional_source).",
+  "4_instance": "exists_slicePushOff_instance: one (S, A, C, S₀, p) with T2Space, IsParticleStructure, IsCauchySurfaceFor, compact, p ∈ S₀, p singular; O = everything. All the hypotheses at once.",
+  "5_build": "lean -DwarningAsError=true on both scaffold files: no message. Copies renamed (GXScaffold to GX, « open GX » lines removed), compiled in order against a link copy of the strict oleans; then a file that imports GX, GX.BBS.AnnulusCollar (renamed) and GX.Lorentz.SlicePushOff, all the namespaces open: no clash. After renaming, « open GX.SlicePush GX.SlicePush » in SlicePushOff.lean names one namespace twice, with no message. Headers end at characters 3888 and 5283 of the renamed files, edits included.",
+  "6_prose": "The docstrings are true but for the omissions in findings. The quotations of N68 § 4 are exact; the one in PushBox.lean stops in mid-sentence without a mark. The four findings of the REPORT are right; none concerns the paper."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "scope": {
+  "ok": true,
+  "note": "git status: the two dispatched files and the campaign directory. The other untracked or changed paths belong to T-bbs-s7-annulus-collar and to the ETT loop (lean-lorentz, programme)."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOff.lean:49",
+   "what": "The row says that exists_isPushOff weakens « Cauchy » and does not say that it asks O ⊆ I⁻(S) ∪ S ∪ I⁺(S). The docstring of the theorem says it. Harmless: any O can be cut down, as exists_slicePushOff does.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOff.lean:63",
+   "what": "SCOPE (b) leaves open whether the consumer needs S± to be Cauchy. It does not: the definition of record IsCylindrical asks for IsSpacelikeSurface.",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json: hypotheses",
+   "what": "The same omission as in the first finding.",
+   "fix": "report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json: for_the_consumers",
+   "what": "It does not say that exists_slicePushOff hides the base of the chart, nor in which open set the box must be taken.",
+   "fix": "report_edits 3"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOff.lean",
+   "old": "⚠ weakened in `exists_isPushOff`: space-like of record, acausal and achronal for `C` |",
+   "new": "⚠ weakened in `exists_isPushOff`: space-like of record, acausal and achronal for `C`; there `O ⊆ I⁻(S) ∪ S ∪ I⁺(S)`, which a smaller `O` always satisfies (`IsSided.isOpen_union`) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SlicePushOff.lean",
+   "old": "record, acausal and achronal; that every inextensible causal curve meets them is not proved.",
+   "new": "record, acausal and achronal; that every inextensible causal curve meets them is not proved.\n  `GX.SingularChartStructure.IsCylindrical` asks of its slices `S₋`, `S₊` that they be space-like\n  surfaces of record, not Cauchy ones."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json",
+   "old": "ca42d17d84a79c0650d17f4d62f9d6edc94b6288b9dd360d2144dcde53cc7827",
+   "new": "faa80644982a3ec57cf8580665ceac5444a3bd86d992af98047e15f4020b2306"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json",
+   "old": "used only: C.toPrecausality = A.precausality, S0 space-like of record, acausal and achronal for C",
+   "new": "used only: C.toPrecausality = A.precausality, S0 space-like of record, acausal and achronal for C; exists_isPushOff asks besides that O be in I-(S0) cup S0 cup I+(S0), which an open neighbourhood of S0 can always be cut down to"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-pushoff/REPORT.json",
+   "old": "for a chosen chart: exists_isPushBox_of_graph, then exists_isPushOff with this box as b0",
+   "new": "in exists_slicePushOff the base X of the chart is only a geodesic space; for the caps, which need polar coordinates, choose the chart: exists_isStaticChart_singular or exists_isStaticChart_regular, then exists_isPushBox_of_graph (with exists_isGraphAt_singular_gen at the singular points) in O cap (I-(S0) cup S0 cup I+(S0)), then exists_isPushOff with this box as b0"
+  }
+ ],
+ "what_next": {
+  "slices_cauchy": "No. DEC-292 reads « a spacelike slice through p », the hypothesis of l.3035, as a Cauchy surface; the slices S₋, S₊ of l.3024 are read in the definition of record IsCylindrical as closed space-like surfaces of record, and its docstring says so. The retraction does not need it either: it uses that S₀ is Cauchy and that S± have sides. With S± Cauchy the remark is stronger, so it is a target of its own, blocking nothing.",
+  "hand_route": "Right for O small enough. The sentence of the REPORT, that a curve that stays in the region stays in one chart, needs an argument: t − f(y) grows by at least m > 0 between two points at distance ≥ ρ/8, by strictness and compactness, so a thin region cannot be crossed sideways. Then t is monotone and bounded, d(y, y′) ≤ |t − t′|, the curve converges and is continued upwards. One point is not in lean-causal: the continuation at a limit point is there under strong causality of all of M. Written in the evidence of the new target. By hand; I did not compile it.",
+  "case_B": "Needed for the marks of both rows. § 7.2 prints M ≈ S × ℝ (l.3020, l.3044) with no compactness of S; the compact Cauchy surface of l.2578 is an assumption of § 6. If the author ruled S compact in § 7.2, (B) would have no consumer.",
+  "caps": "T-bbs-s7-cylindrical-caps can start now for S₀ compact. To be stated for given S± with sides and graphs near p, so that (B) serves without a new proof."
+ },
+ "optional_source": {
+  "note": "Compiled against the renamed files, 0 sorry, standard axioms; not to be added to the files. A start for T-bbs-s7-cylindrical-caps at a line point: the push-offs in the chart over SphHemiCone α.",
+  "lean": "import GX.Lorentz.SlicePushOff\nopen Set Filter Topology Metric GX.SingularChartStructure\nnamespace GX.SlicePushOff\nopen GX.SlicePush\n\n/-- The push-offs at a point of a line, in the chart over `SphHemiCone α`, for small `ε`, the chart,\n`f`, `ρ` fixed before `ε`: the form in which the caps can be computed. -/\ntheorem exists_isPushOff_singular {M : Type*} [TopologicalSpace M] [T2Space M]\n    {A : SingularKStructure (-1) M} {C : Causal.Causality M} (hA : A.IsParticleStructure)\n    {S₀ : Set M} (hS : A.IsCauchySurfaceFor C S₀) (hK : IsCompact S₀) {O : Set M} (hO : IsOpen O)\n    (hSO : S₀ ⊆ O) {p : M} (hp : p ∈ S₀) (hps : p ∈ A.sing) :\n    ∃ (α : ℝ) (_ : Fact (0 < α)) (e : OpenPartialHomeomorph M (ℝ × SphHemiCone α))\n      (f : SphHemiCone α → ℝ) (ρ ε₀ : ℝ), p ∈ e.source ∧ e p = (0, SphHemiCone.apex) ∧\n      IsGraphAt e S₀ p f ρ ∧ 0 < ε₀ ∧ ε₀ < ρ ∧\n      ∀ ε, 0 < ε → ε ≤ ε₀ → ∃ (O' : Set M) (n : ℕ) (b : ℕ → PushBox A O') (r r' : ℕ → ℝ),\n        O' ⊆ O ∧ S₀ ⊆ O' ∧ IsPushOff A C S₀ n b r r' ∧ ∀ q ∈ ball (e p) ρ,\n          (e.symm q ∈ IsPushOff.top S₀ n b r ↔ q.1 = f q.2 + ε) ∧\n          (e.symm q ∈ IsPushOff.bot S₀ n b r' ↔ q.1 = f q.2 - ε) := by\n  obtain ⟨hC, hSs, -, hac, hach, -⟩ := hS\n  have hs := isSided_of_isAcausal hA hC hSs hac hach\n  obtain ⟨α, hα, e, hxe, hex, hchart, hsing, hconv⟩ := exists_isStaticChart_singular hA hps\n  have ha : (e p).2 = SphHemiCone.apex := by rw [hex]\n  haveI := SphHemiCone.locallyCompactSpace (α := α)\n  set O' : Set M := O ∩ (C.Iminus ⊤ S₀ ∪ S₀ ∪ C.Iplus ⊤ S₀) with hO'\n  have hO'o : IsOpen O' := hO.inter hs.isOpen_union\n  have hSO' : S₀ ⊆ O' := fun z hz => ⟨hSO hz, Or.inl (Or.inr hz)⟩\n  obtain ⟨β, K, G, V, δ₀, h, H, hxV, hSK⟩ := exists_isPushBox_of_graph hA hSs\n    (hO'o.mem_nhds (hSO' hp)) hxe hp (by rw [ha]; exact hchart) fun S' hS' z hz hze hzs =>\n      exists_isGraphAt_singular_gen (b := (e z).1) hS' hz hze\n        (Prod.ext rfl ((hsing z hze).2 hzs)) hchart hsing hconv\n  let b₀ : PushBox A O' := ⟨_, e, _, _, _, β, K, G, V, δ₀, h, H⟩\n  obtain ⟨n, b, f, ρ, ε₀, -, -, hε₀, hε₀ρ, hg, hall⟩ := exists_isPushOff hA hC hSs hac hach hK hO'o\n    hSO' inter_subset_right b₀ hp hxV hSK\n  refine ⟨α, hα, e, f, ρ, ε₀, hxe, hex, hg, hε₀, hε₀ρ, fun ε hε hεle => ?_⟩\n  obtain ⟨r, r', -, -, -, hP, hgr⟩ := hall ε hε hεle 1 one_pos\n  exact ⟨O', n, b, r, r', inter_subset_left, hSO', hP, hgr⟩\n\nend GX.SlicePushOff\n"
+ },
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub file and once in /tmp/atlas02f/chk33, where the pairs of T-bbs-s7-annulus-collar are applied. The import line is also in the scaffold file: edit only the file named.",
+  "order": "lean_edits and report_edits; graduation, PushBox.lean first; import; strict docstrings; curation, then ledger_curate.py --paper papers/bbs; kb; roadmap. The new targets must be in the roadmap before the curation is checked.",
+  "1_decisions": [],
+  "1_note": "No ruling: DEC-337 is not used. The reading of S± as space-like surfaces of record is already that of the definition of record.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "its global half needs two push-offs of the slice, planned as compositions of vertical pushes in static charts, without a splitting (one push is proved, GX/Lorentz/SlicePush.lean)",
+    "new": "its global half needs two push-offs of the slice and the slab between them, which are proved when the slice is compact (GX.SlicePushOff.exists_slicePushOff, GX/Lorentz/SlicePushOff.lean, without a splitting) and planned otherwise (T-bbs-s7-slice-pushoff-noncompact); then the caps I^±(p) ∩ S± in the whole of M (T-bbs-s7-cylindrical-caps, planned) and the retraction of M on the slab"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "push-offs of the slice by vertical pushes, one push being proved in GX/Lorentz/SlicePush.lean",
+    "new": "the push-offs of a compact slice are proved, GX.SlicePushOff.exists_slicePushOff; left are those of a non-compact one and the caps"
+   }
+  ],
+  "2_note": "No status, decls or extra_lean_files change. The files are not added to the corollary's row, which would then show as proved.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.SlicePush\n",
+    "new": "import GX.Lorentz.SlicePush\nimport GX.Lorentz.PushBox\nimport GX.Lorentz.SlicePushOff\n"
+   }
+  ],
+  "3_mark": "None.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/SlicePush.lean",
+    "old": "so pushes\n  at several points cannot be composed from `GX.SlicePush.exists_isSlicePush` alone.",
+    "new": "so pushes\n  at several points cannot be composed from `GX.SlicePush.exists_isSlicePush` alone; for that see\n  `GX.SlicePush.exists_isPushBox` (`GX/Lorentz/PushBox.lean`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/SlicePush.lean",
+    "old": "of pushes and the push-offs (T-bbs-s7-slice-pushoff);",
+    "new": "of pushes and the push-offs (for `S` compact, `GX.SlicePushOff.exists_slicePushOff`);"
+   }
+  ],
+  "4_note": "Neither text is false today; both would send the reader to a finished target.",
+  "5_kb": [
+   {
+    "title": "To compose vertical pushes of a slice, fix the boxes first: SlicePush.exists_isPushBox, the bundled PushBox, then SlicePushOff.Admissible.exists_amplitude and exists_amplitudes",
+    "body": "GX/Lorentz/PushBox.lean, GX/Lorentz/SlicePushOff.lean. A box is one push h r with compact support K, given in a static chart by (t, y) ↦ (t + rβ(y), y) on its core G, and with an amplitude for EVERY space-like surface of record S such that S ∩ K ⊆ G; the amplitude depends on S. Admissible is that condition for the first n boxes at once, and every small push of one box keeps it, so the amplitudes are chosen one after the other. For a box in a chart of your choice: exists_isPushBox_of_graph; exists_isPushBox and exists_slicePushOff hide the base of the chart, known only as a geodesic space."
+   },
+   {
+    "title": "The two sides of a surface in a Causality: SlicePushOff.IsSided C S P F, stated by the causal relation, not by charts",
+    "body": "GX/Lorentz/SlicePushOff.lean. a ≤ b with a on or above S gives b = a or b ∈ F, and dually. To prove it look near each point only: the relation is glued from small open sets, CausallyArcConnectedOn.absolutelyMinimalOn (causallyArcConnected hC) (at lean-gx's pin Causal.Causality has no field for the gluing). IsSided.graph_iff then reads the sides in every static chart. isSided_of_isAcausal gives it, with I^∓(S), for an acausal and achronal space-like surface of record of a particle structure at κ = −1; neither Cauchy nor second countable is used."
+   },
+   {
+    "title": "A slab between a surface and its push-off, by accumulated displacement: SlicePushOff.IsPushChain.exists_tracks, exists_slabMap, slab_homeomorph",
+    "body": "GX/Lorentz/SlicePushOff.lean. For any Causality on a Hausdorff space and a finite chain of push steps (IsPushStep: a support, the sides, a speed, no chart), the closed region between S and the last surface is {(z, s) | z ∈ S, 0 ≤ s ≤ L z}. The past side is the same theorem for C.dual. S compact is used in slab_homeomorph only, for the inverse to be continuous and the closure to be the closed region. Multiplying all the amplitudes by one parameter is not a substitute: the pushes do not preserve the order."
+   }
+  ],
+  "5_kb_edits": [
+   {
+    "file": "lean-gx/kb/entries/1221-to-push-a-space-like-surface-of-record-v.md",
+    "old": "to compose pushes, fix them first and look for an amplitude for each surface, with hasSlopeLT_push.",
+    "new": "to compose pushes use SlicePush.exists_isPushBox (GX/Lorentz/PushBox.lean), where the push is fixed first and has an amplitude for each surface."
+   }
+  ],
+  "5_note": "The fourth proposal of the REPORT, on the pin of lean-causal, is entry 0207; the fact on the gluing is in the second entry above.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "BBS § 7.2, the two push-offs of a slice: A a Hausdorff particle structure at κ = −1, C its Causality of record, S₀ a Cauchy surface of record (IsCauchySurfaceFor), (A) compact, then (B) with countably many components, O an open neighbourhood of S₀.",
+    "new": "BBS § 7.2, the two push-offs of a compact slice: A a Hausdorff particle structure at κ = −1, C its Causality of record, S₀ a compact Cauchy surface of record (IsCauchySurfaceFor), O an open neighbourhood of S₀."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "After (A) the title is partial: say so, and leave (B) a target; T-bbs-s7-cylindrical-caps then holds for S₀ compact. Riskiest step: (4), that the global side of S_k agrees with the local one in every chart. File GX/Lorentz/SlicePushoff.lean.",
+    "new": "Riskiest step: (4), that the global side of S_k agrees with the local one in every chart. Files GX/Lorentz/PushBox.lean, GX/Lorentz/SlicePushOff.lean. RESULT (audit AUDIT-1): (A) is proved in full in one dispatch, slab included, and the title is now (A) only: GX.SlicePushOff.exists_slicePushOff; with the boxes and amplitudes, exists_isPushOff, where the chart at p, f and the ball are fixed before ε, for all 0 < ε ≤ ε₀. For (4) no two charts are compared: the sides are defined by the causal relation (IsSided), and IsSided.graph_iff reads them in every static chart. (B) is T-bbs-s7-slice-pushoff-noncompact. S₋ and S₊ are not proved to be Cauchy surfaces: T-bbs-s7-slice-pushoff-cauchy, which no row needs."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "[[target]]\nid = \"T-bbs-s7-example-slab\"\n",
+    "new": "[[target]]\nid = \"T-bbs-s7-slice-pushoff-noncompact\"\ntitle = \"BBS § 7.2, the two push-offs of a slice that is not compact: T-bbs-s7-slice-pushoff with its hypotheses and its conclusions, the Cauchy surface of record S₀ being any one with countably many components instead of a compact one (the closure of M′ is then in O but not compact)\"\nstream = \"bbs\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"planned\"\nowner = \"closer\"\npriority = 9\ndepends = [\"T-bbs-s7-slice-pushoff\"]\nevidence = \"Added 2026-12-24 (audit AUDIT-1 of T-bbs-s7-slice-pushoff), its case (B) [r]. Closes no row; the marks of bbsrem:itemize_spacelike_slice_through and bbscor:hs_sphere_lemma_surgery_key_spacetime need it, since § 7.2 prints M ≈ S × ℝ with no compactness of S. Already free of compactness in GX/Lorentz/SlicePushOff.lean: isSided_of_isAcausal, isSided_push, isPushStep_box and its dual, IsPushChain with all its lemmas but isCompact_region and slab_homeomorph, exists_tracks, exists_slabMap. Route, by hand. M is second countable (secondCountableTopology_of_components_of_isCauchySurface) and locally compact: a sequence of boxes, the box of p first, whose supports K_k are locally finite and whose nuclei cover S₀; the union of the sets K_k ∖ G_k is closed, so Admissible may bear on all k; a compact exhaustion C_m, and r_k so small that step k sends C_m into C_(m+1) up to 2^(−k) of the room, for the finitely many m with K_k meeting C_(m+1) and not inside C_m; exists_amplitudes with a bound δ_k instead of δ. Near each point the composition is then finite: a homeomorphism; IsSided is local by the gluing of the relation, so it passes to the limit surface; the slab map is that of a finite chain near each point, and its inverse is continuous by local finiteness instead of compactness. Riskiest step: the exhaustion, that no point is moved infinitely often.\"\nadded = \"2026-12-24\"\nproposed_by = \"target-auditor\"\n\n\n[[target]]\nid = \"T-bbs-s7-slice-pushoff-cauchy\"\ntitle = \"BBS § 7.2 and § 6.4, the push-offs of a compact Cauchy surface are Cauchy surfaces: A a Hausdorff particle structure at κ = −1, C its Causality of record, S₀ a compact Cauchy surface of record. S₀ has a neighbourhood O₀ such that the push-offs S₋, S₊ of T-bbs-s7-slice-pushoff in any open O, S₀ ⊆ O ⊆ O₀, are Cauchy surfaces of record (IsCauchySurfaceFor)\"\nstream = \"bbs\"\nkind = \"research\"\npaper = \"bbs\"\npackage = \"lean-gx\"\nstatus = \"planned\"\nowner = \"closer\"\npriority = 12\ndepends = [\"T-bbs-s7-slice-pushoff\"]\nevidence = \"Added 2026-12-24 (audit AUDIT-1 of T-bbs-s7-slice-pushoff) [r]. Closes no row and blocks none: GX.SingularChartStructure.IsCylindrical asks of S± that they be space-like surfaces of record, and DEC-292 reads as a Cauchy surface only the slice through p of the hypothesis. It gives the stronger form of the remark, with one reading of « slice » throughout. Route, by hand. S₊ is acausal, achronal and space-like already; left: an inextensible causal curve c meets it. c meets S₀ at c(s₀); if it does not meet S₊, then for s ≥ s₀ it stays in the closed region R between S₀ and S₊ (IsSided.le_mem; P ∪ S₊ ∪ F is the same open set for all the surfaces). O₀: cover S₀ by finitely many balls of radius ρ/8 of static charts where S₀ is the graph of f on a ball of radius ρ with compact closed balls; m > 0 is the minimum of d(y, y′) − |f(y) − f(y′)| over d(y, y′) ≥ ρ/8 in the closed ball of radius ρ/2; O₀ is the union of these balls less the compact sets {d(y, a) ≤ ρ/2, η ≤ |t − f(y)| ≤ ρ/4}, η < m/2. If c is in the ball ρ/8 of one chart at s₁ ≥ s₀ it never reaches d(y, a) = ρ/2: t − f(y) would grow by at least m > 2η. So c stays in one chart, where t is increasing and bounded and d(y, y′) ≤ |t − t′|; it converges to a point of R, and it is continued by a vertical segment, whose points are new: c is extensible. Lean-causal's Inextensible.not_tendsto_atTop_of_le asks for strong causality of all of M: redo causalCurveIn_insert_of_le with strong causality at the limit point only, which the chart gives, or continue the curve of record (GX.InextensibleCurves.inextensible_iff). The argument is local, so it also serves the non-compact case. Riskiest step: the continuation of the curve at its limit.\"\nadded = \"2026-12-24\"\nproposed_by = \"target-auditor\"\n\n\n[[target]]\nid = \"T-bbs-s7-example-slab\"\n"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "C its Causality of record, S₀ a Cauchy surface of record homeomorphic to T, p ∈ S₀. Then (𝓝 p).HasBasis (A.IsCylindrical C T p) id:",
+    "new": "C its Causality of record, S₀ a compact Cauchy surface of record homeomorphic to T, p ∈ S₀. Then (𝓝 p).HasBasis (A.IsCylindrical C T p) id:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the homeomorphism of the star-shaped cap with the plane, up to the axis.",
+    "new": "Riskiest step: the homeomorphism of the star-shaped cap with the plane, up to the axis. Refined 2026-12-24 (audit of T-bbs-s7-slice-pushoff) [r]: it can start, for S₀ compact. IsCylindrical asks of S± that they be space-like surfaces of record, not Cauchy ones. (1) Do not start from exists_slicePushOff: its chart has a base X known only as a geodesic space, and the caps need polar coordinates. Take the chart of exists_isStaticChart_singular (base SphHemiCone α) or exists_isStaticChart_regular (AdSHemi 2), then exists_isPushBox_of_graph and exists_isPushOff; compiled at a line point, optional_source of lean-gx/campaign/T-bbs-s7-slice-pushoff/AUDIT-1.json. (2) No bound L < 1 on the slope is needed: for ρ′ < ρ, m = min of d(a, y) − (f(y) − f(a)) over d(a, y) = ρ′ is > 0, by strictness of the graph and compactness; for ε < m a causal curve from p that stays between S₀ and S₊ (IsPushOff.sided_top, IsPushChain.mem_region_of_le) has d(a, y) ≤ t − f(a) ≤ f(y) − f(a) + ε, so it does not reach d(a, y) = ρ′. (3) U = {d(a, y) < ρ′, |t − f(y)| < ε}, with ρ′ and then ε small; its side wall does not meet I^±(p). State the theorem for given surfaces S± with their sides and their graphs near p, without compactness, so that T-bbs-s7-slice-pushoff-noncompact gives the general case at once."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-bbs-s7-local-cylinder\", \"T-bbs-s7-itemize-every\", \"T-bbs-s7-slice-pushoff\", \"T-bbs-s7-cylindrical-caps\"]",
+    "new": "depends = [\"T-bbs-s7-local-cylinder\", \"T-bbs-s7-itemize-every\", \"T-bbs-s7-slice-pushoff-noncompact\", \"T-bbs-s7-cylindrical-caps\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The class (particle structures) is N68 § 7 (c), to be ruled before the mark.",
+    "new": "The class (particle structures) is N68 § 7 (c), to be ruled before the mark. After the push-offs (audit of T-bbs-s7-slice-pushoff, 2026-12-24) [r]: the slab M′ for S₀ compact is GX.SlicePushOff.exists_slicePushOff; the mark is for every S₀, hence T-bbs-s7-slice-pushoff-noncompact. The retraction uses that S₀ is Cauchy and that S± have sides (IsSided, with P ∪ S ∪ F the same open set for the three surfaces), not that S± are Cauchy; it needs M = I⁻(S₀) ∪ S₀ ∪ I⁺(S₀), which is not in the file and follows from curves through each point being extended to inextensible ones, M being second countable."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-bbs-s7-surgery-key\", \"T-bbs-s7-cylindrical-caps\", \"T-bbs-s7-annulus-collar\"]",
+    "new": "depends = [\"T-bbs-s7-surgery-key\", \"T-bbs-s7-cylindrical-caps\", \"T-bbs-s7-annulus-collar\", \"T-bbs-s7-slice-pushoff-noncompact\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "which need two global push-offs of a slice (T-bbs-s7-slice-pushoff).",
+    "new": "which need two global push-offs of a slice (T-bbs-s7-slice-pushoff for a compact one, T-bbs-s7-slice-pushoff-noncompact for the others: the corollary prints no compactness of S, so the mark needs both; the work in e(Σ) needs neither)."
+   }
+  ],
+  "6_note": "Set T-bbs-s7-slice-pushoff done with its commit; T-bbs-s7-cylindrical-caps can then be ready. Status and dates are left to the master. T-bbs-s7-example-slab keeps its depends: it reaches the non-compact case through T-bbs-s7-cylindrical-general. T-bbs-s6-cauchy-smooth is unchanged."
+ }
+}
