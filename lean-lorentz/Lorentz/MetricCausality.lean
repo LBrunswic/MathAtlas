@@ -46,8 +46,8 @@ light cone: `x ≤ y` gives `‖y.2 - x.2‖ ≤ y.1 - x.1`, strictly for `≪`
 * Item 5 says "every Lorentzian manifold"; here a time orientation is given. Items 1–4 of
   `ex:causalities_lines` are not in this file.
 * `≤` and `≪` are those of piecewise C¹ curves, at every regularity (`Lorentz.Curves`, SCOPE;
-  `docs/DESIGN.md`, § 4). For a metric that is not smooth, `≤` is not compared with the relation of
-  locally Lipschitz causal curves.
+  `docs/DESIGN.md`, § 4). `≤` is compared with the relation of locally Lipschitz
+  causal curves in `Lorentz.MetricCone`: equal for a C² metric, not for every continuous one.
 * The curves of `Causal.CurveOn` realising `≤_U` are continuous and locally increasing; the converse
   proved is that such a curve gives the relation, not that it is piecewise C¹.
 * The comparison of `minkowskiTime.causality` with `Causal.minkowski` is not made here

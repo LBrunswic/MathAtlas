@@ -50,8 +50,11 @@ plane.
 
 * **Which `≤`** (OQ-180, open). `≤` is that of piecewise C¹ causal curves, as everywhere in this
   package. Chruściel–Grant take locally Lipschitz ones, whose `≤` contains this one. That the two are
-  equal is neither used nor proved, and the statements here are not claimed for the larger one on a
-  manifold (on `ℝ^{1+n}` they are lean-causal's).
+  equal is not used. It is proved for a C² metric (`TimeOrientation.causality_eq_coneCausality`), and for a
+  locally Lipschitz one it is equivalent to the local closedness of the C¹ `≤` on arbitrarily small open sets
+  (`causality_eq_coneCausality_iff`), both in `Lorentz.MetricCone`. Push-up, plainness and
+  `K^± = I^±` for the larger `≤` are there too (`coneCausality_pushUp`, `coneCausality_causallyPlain`,
+  `coneCausality_K_eq_I`).
 * Chruściel and Grant's Definition 1.16 is another one, local and about points: `(M, g)` is causally
   plain if every `p` has **some** cylindrical neighbourhood `U` with `∂Ǐ^±(p, U) = ∂J^±(p, U)`. There
   `Ǐ⁺(p, U)` is the set of the ends of the future-directed locally uniformly timelike curves of `U`

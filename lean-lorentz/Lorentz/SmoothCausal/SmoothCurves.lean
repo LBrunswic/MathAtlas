@@ -24,7 +24,7 @@ In a convex set two points in the relation `≤` or `≪` are joined by a geodes
 
 * A piecewise C^m causal curve is a chain of C^m arcs, `TransGen` of `CausalStepOfClass`, with one-sided velocities
   future-directed causal at the breaks.
-* Locally Lipschitz causal curves are not treated, nor metrics below C².
+* Metrics below C² are not treated. Locally Lipschitz causal curves are in `Lorentz.MetricCone`: the same `≤` for a C² metric.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

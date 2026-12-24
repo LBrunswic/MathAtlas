@@ -112,3 +112,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |
 | [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |
 | [0106](entries/0106-two-notions-of-inextendible.md) | pattern | Two notions of inextendible: prove the one with the class of the metric as a parameter, then transfer |
+| [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |

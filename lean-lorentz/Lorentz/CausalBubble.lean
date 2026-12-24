@@ -56,8 +56,9 @@ The plane `(u, x)` with `g = -(du + (1 - |u|^λ) dx)² + dx²`, time-oriented by
 
 * **The curves** (OQ-180, open). `≤` and `≪` are those of piecewise C¹ curves. The `J⁺` of the source, by locally Lipschitz causal curves,
   contains this one, so the bubble is in it. That no locally Lipschitz timelike curve goes from the origin to the bubble is stated by the
-  source, after (1.22), and not proved here (by hand the same function `wave` shows it). So the threshold and `K^±` are proved for the
-  piecewise C¹ relations only.
+  source, after (1.22), and not proved here (by hand the same function `wave` shows it). For `0 < a < 1` the `≤` of locally Lipschitz causal
+  curves is the one here, on every open set (`CausalBubble.causality_eq_coneCausality`, `Lorentz.MetricCone`), so the bubble, the failure of
+  push-up and `K^±` do not depend on the choice. `≪` is by C¹ timelike curves in both.
 * `bubble a p` is one causal bubble of `J⁺(p)`; it is not claimed to contain the others.
 * `I⁺(0)` and `J⁺(0)` are computed for `x ≥ 0` only. `K⁺(p) = I⁺(p)` has no such restriction.
 * The source's « causally bubbling » (Definition 1.16) is local and by other curves; the notions here are ETT's.

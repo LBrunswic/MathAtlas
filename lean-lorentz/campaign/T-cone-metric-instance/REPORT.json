@@ -1,0 +1,134 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-cone-metric-instance",
+ "files": [
+  "scaffold/LorentzScaffold/MetricCone.lean",
+  "scaffold/LorentzScaffold/MetricCone/Pair.lean",
+  "scaffold/LorentzScaffold/MetricCone/Lipschitz.lean",
+  "scaffold/LorentzScaffold/MetricCone/Bubble.lean",
+  "scaffold/LorentzScaffold/MetricCone/Spiral.lean"
+ ],
+ "probes": [
+  "campaign/T-cone-metric-instance/Probe.lean",
+  "campaign/T-cone-metric-instance/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (25 declarations, probe.log). The four module files compile with -DwarningAsError=true; `import Lorentz` with them elaborates. Built with lean-causal at d9f66411.",
+ "labels": [],
+ "items": {
+  "1 cone pair": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.conePair",
+    "Lorentz.TimeOrientation.conePair_isRegularCone",
+    "Lorentz.TimeOrientation.conePair_ne_univ",
+    "Lorentz.TimeOrientation.conePair_nonempty"
+   ]
+  },
+  "2 same ≪": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.coneCausality_lt_iff"
+   ],
+   "note": "every open set; the model space complete (automatic in finite dimension): one-sided C1 ends are extended by an integral"
+  },
+  "3 ≤ contained": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.leNested_coneCausality"
+   ]
+  },
+  "4 equality": {
+   "status": "partial",
+   "decls": [
+    "Lorentz.TimeOrientation.causality_eq_coneCausality",
+    "Lorentz.TimeOrientation.causality_eq_coneCausality_iff",
+    "Lorentz.CausalBubble.causality_eq_coneCausality",
+    "Lorentz.Spiral.spiral_causality_ne",
+    "Lorentz.Spiral.spiral_not_le",
+    "Lorentz.Spiral.spiral_coneLe"
+   ],
+   "answers": {
+    "C2 metric": "PROVED equal on every open set (Hausdorff C3 manifold, finite dimension)",
+    "locally Lipschitz metric": "PROVED: the two ≤_U have the same closure; equal if and only if the C1 ≤ is locally closed on arbitrarily small open sets. NOT DECIDED in dimension ≥ 3 without C2.",
+    "the bubbling Hölder metric": "PROVED equal on every open set, for every exponent 0 < a < 1",
+    "continuous metric": "REFUTED in dimension 3: an explicit continuous metric on ℝ × ℂ"
+   },
+   "where_it_stops": "Locally Lipschitz and not C2, or Hölder other than the bubbling metric, in dimension ≥ 3. What is missing: two points joined by a locally Lipschitz causal curve in a small open set are joined by a C1 one. Lange, Lytchak and Sämann, Lorentz meets Lipschitz (arXiv 2009.08834), announce in their abstract (references/sbierski/refs.jsonl) that maximal causal curves have a C^{1,1} parametrisation for a Lipschitz metric and a C^{1,α/4} one for an α-Hölder metric. With the existence of maximal curves in small sets this would give equality for all Hölder metrics. This is a plan by hand: only the abstract was read, and nothing in Lean rests on it. It agrees with the counterexample, whose metric is not Hölder at the axis (by hand)."
+  },
+  "5 local closedness": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.coneCausality_exists_closed",
+    "Lorentz.TimeOrientation.coneCausality_isLocallyClosedLE",
+    "Lorentz.TimeOrientation.coneCausality_isLocallyClosedLEBasis",
+    "Lorentz.Spiral.spiral_not_isLocallyClosedLE",
+    "Lorentz.Spiral.spiral_not_closed"
+   ],
+   "note": "The cones' ≤ satisfies Lorentz.IsLocallyClosedLE for every continuous metric in finite dimension. The C1 ≤ does for C2 metrics (Lorentz.isLocallyClosedLE_causality, already there) and for the bubbling metric, and does NOT for the spiral metric. IsLocallyClosedLE asks one open set about each point, which may be large; the form with arbitrarily small ones, IsLocallyClosedLEBasis, is new and is what the criterion of (4) needs. The two forms are not compared in Lean."
+  },
+  "6 two metrics": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.coneCausality_le_of_cones",
+    "Lorentz.TimeOrientation.coneCausality_nested"
+   ],
+   "note": "the hypothesis is that of the package's precausality_le_of_cones, on an open W"
+  },
+  "besides": {
+   "decls": [
+    "Lorentz.TimeOrientation.coneCausality_pushUp",
+    "Lorentz.TimeOrientation.coneCausality_causallyPlain",
+    "Lorentz.TimeOrientation.coneCausality_K_eq_I",
+    "Lorentz.TimeOrientation.Jplus_eq_of_isClosed",
+    "Lorentz.TimeOrientation.restrict_coneCausality"
+   ]
+  }
+ },
+ "counterexample": "g = -dt² + |A_z dz|² on ℝ × ℂ, A_z v = v + κ⟨z,v⟩ i z, κ = 2θ'(|z|²), θ(q) = log log(2 + 1/q). Off z = 0 it is Minkowski's metric pulled back by z ↦ z e^{iθ(|z|²)}; A_z → 1 at z = 0, so g is continuous. The straight null line through the axis becomes a spiral without tangent at the axis. It is Lipschitz and causal; it is the only causal curve between its ends (that is what the proof shows for C1 chains), and no C1 arc can follow it.",
+ "OQ-180": {
+  "ruled": false,
+  "what_the_choice_changes": [
+   "Nothing for ≪: I^±, Z^±, tarentin are the same, for every continuous metric.",
+   "Nothing at all for C2 metrics, so for every smooth spacetime of the hub; nothing for the bubbling metric: the bubble, the failure of push-up and K^± hold with both ≤.",
+   "Locally Lipschitz metrics: push-up, causal plainness and K^± = I^± hold with both. J^±_U(x) can differ only by points of the closure of I^±_U(x), and not at all where the C1 J^±_U(x) is closed. Whether they ever differ is not decided here.",
+   "Continuous metrics: the choice is real. With (b) ≤ is locally closed for every continuous metric, so the theorems that ask it (DEC-148, limit curves) apply with no hypothesis. With (a) this is false in general (the spiral metric)."
+  ],
+  "possible_note_for_the_author": "The open part of OQ-180 is reduced to one question for Lipschitz metrics (is the C1 ≤ locally closed?) and one fact for C0 metrics (the two differ)."
+ },
+ "proposed_text": {
+  "DESIGN.md § 4": "The ≤ of piecewise C¹ curves and that of locally Lipschitz ones (`TimeOrientation.coneCausality`) are equal for a C² metric (`causality_eq_coneCausality`), and differ for some continuous metric (`Spiral.spiral_causality_ne`). OQ-180 stays open.",
+  "Lorentz.LipschitzPushUp, SCOPE, « Which ≤ »": "« That the two are equal is neither used nor proved » → add: for a C² metric it is `TimeOrientation.causality_eq_coneCausality`; for a locally Lipschitz one see `causality_eq_coneCausality_iff`.",
+  "Lorentz.CausalBubble, SCOPE, « The curves »": "add: the ≤ of locally Lipschitz causal curves is the same (`CausalBubble.causality_eq_coneCausality`), so the bubble and K^± do not depend on the choice. The locally Lipschitz timelike curves of the source are still not treated."
+ },
+ "kb_entry": {
+  "id": "0107",
+  "title": "A metric as a cone field: which ≤, and a continuous metric for which it matters",
+  "kind": "pattern",
+  "created": "2026-12-24",
+  "text": [
+   "`τ.conePair` is the cone pair of a time orientation, `τ.coneCausality` its causality (`≤` by one locally Lipschitz curve). `≪` is the package's (`coneCausality_lt_iff`); `≤` contains the package's (`leNested_coneCausality`).",
+   "Equal for C² metrics: `causality_eq_coneCausality`. To prove equality elsewhere: `causality_eq_of_basis`, small open sets are enough. For a locally Lipschitz metric it is the local closedness of the C¹ `≤` (`causality_eq_coneCausality_iff`).",
+   "Need `≤` locally closed below C²? Use `coneCausality`: it holds for every continuous metric (`coneCausality_isLocallyClosedLE`). The C¹ `≤` can fail it: `Spiral.spiral_not_isLocallyClosedLE`.",
+   "The spiral metric (`Lorentz.Spiral.spiralTime`) is the test for a claim on C⁰ metrics that uses C¹ causal curves: a null line through the axis has no tangent there. Recipe: pull a flat metric back by `z ↦ z e^{iθ(|z|²)}` with `q θ'(q) → 0` and `θ → ∞`.",
+   "To bound a curve where a map is not differentiable: `image_le_of_liminf_slope_right_le_deriv_boundary`, with the bound of the slopes proved separately at the bad points (`Spiral.arc_norm_le`).",
+   "Monotone functions along a locally Lipschitz causal curve: `CausalBubble.monotoneOn_comp` (a C¹ function with non-negative derivative on the cones).",
+   "One-sided C¹ arcs into two-sided ones: `exists_contDiff_extension`, `vel_eq_velocity`."
+  ]
+ },
+ "questions": [
+  "None for the paper. OQ-180 is the author's; see above for what it changes."
+ ],
+ "extra_decls": [
+  "Lorentz.exists_contDiff_extension",
+  "Lorentz.vel_eq_velocity",
+  "Lorentz.lipAt_of_contMDiffOn",
+  "Lorentz.TimeOrientation.IsFutureCausal.add",
+  "Lorentz.TimeOrientation.causality_eq_of_basis",
+  "Lorentz.TimeOrientation.mem_closure_Iplus_of_coneCausality_le",
+  "Lorentz.IsLocallyClosedLEBasis",
+  "Lorentz.CausalBubble.monotoneOn_comp"
+ ],
+ "notes": "At graduation rename LorentzScaffold to Lorentz in the imports. By hand only: that the spiral metric is not Hölder at the axis. No tracked file was changed."
+}

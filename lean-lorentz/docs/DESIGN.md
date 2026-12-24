@@ -83,10 +83,15 @@ continuous metric:
 ## 4. Which causal curves, below smooth regularity
 
 For a smooth metric, piecewise C¹ causal curves and piecewise smooth ones give the same `≤` and the same `≪`
-(`Lorentz/SmoothCausal/SmoothCurves.lean`: piecewise C^m curves for a C^n metric, `m + 1 ≤ n`). That locally
-Lipschitz ones give the same `≤` too is cited, not proved. For a
-metric that is only continuous or Lipschitz, Chruściel and Grant use locally Lipschitz curves, and
-the equality of the two relations is not proved here.
+(`Lorentz/SmoothCausal/SmoothCurves.lean`: piecewise C^m curves for a C^n metric, `m + 1 ≤ n`). Locally Lipschitz
+ones give `τ.coneCausality`, the causality of the cones of the metric (`Lorentz/MetricCone/`; `Causal.ConePair`, DEC-343), with
+the same `≪` for every continuous metric. Its `≤` contains the piecewise C¹ one. The two are equal, on every open set, for a C² metric
+(`TimeOrientation.causality_eq_coneCausality`) and for the bubbling metric (`CausalBubble.causality_eq_coneCausality`). For a locally
+Lipschitz metric they have the same closure, and are equal if and only if the C¹ `≤` is locally closed on arbitrarily small open sets
+(`causality_eq_coneCausality_iff`); whether it always is, is not decided here. They differ for a continuous metric on `ℝ × ℂ`, where the C¹ `≤` is not
+locally closed (`Spiral.spiral_causality_ne`, `Spiral.spiral_not_isLocallyClosedLE`); the other one is, for every continuous metric in finite
+dimension (`coneCausality_isLocallyClosedLE`). Which `≤` is of record below smooth regularity is OQ-180, open; Chruściel and Grant
+use locally Lipschitz curves.
 
 - `≪` is defined with piecewise C¹ timelike curves at every regularity. Sbierski's Definitions 2.1
   and 2.2 take piecewise smooth ones; he remarks that smoothing gives the same `≪`, and that the
