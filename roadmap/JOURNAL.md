@@ -3208,3 +3208,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: ed2da432, ledgers 9c98c172
 - wall time: 07:27–08:42; agents in parallel: 4
 - next: T-bbs-s6-temporal-metric, T-bbs-cuttachyon2-disk, T-bbs-wbh-printed-cut
+
+## 2026-12-24 09:37 · wave of 3 · T-bbs-s6-temporal-metric, T-bbs-s6-timelike-corners, T-bbs-cuttachyon2-disk
+- T-bbs-s6-temporal-metric: closed; audit minor. Our hypothesis GX.BEE96StableTimeIn is false for the smooth metrics (compiled); the notions of § 6.3 are corrected by DEC-340; OQ-175 is ruled by delegation, the row asking for both halves. T-bbs-s6-wide-pasts merged into T-bbs-s6-hawking-time.
+- T-bbs-s6-timelike-corners: closed; audit minor.
+- T-bbs-cuttachyon2-disk: closed by the closer, being audited; not in this merge.
+- ruling (delegated): DEC-340.
+- closure of bbs: 46 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: a75ce397, ledgers 167a187b
+- wall time: 08:42–09:37; agents in parallel: 3
+- next: T-bbs-s6-hawking-time, T-bbs-s6-metric-caps, T-bbs-s6-particle-atlas
