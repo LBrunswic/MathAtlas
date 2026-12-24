@@ -5,6 +5,8 @@ import CausalScaffold.SubExtension
 import CausalScaffold.CompactCauchy
 import CausalScaffold.LemmaKSCOpen
 import CausalScaffold.GerochCauchy
+import CausalScaffold.GerochClosedOnly.Chains
+import CausalScaffold.GerochClosedOnly
 import CausalScaffold.CompactSlabsCounterexample
 import CausalScaffold.SingularRowsGerochEquiv
 import CausalScaffold.SingularLocallyClosed.Engine

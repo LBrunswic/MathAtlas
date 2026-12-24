@@ -1,0 +1,69 @@
+{
+ "target": "T-abs-geroch-closed-only",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/GerochClosedOnly.lean",
+  "scaffold/CausalScaffold/GerochClosedOnly/Chains.lean",
+  "campaign/T-abs-geroch-closed-only/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "answer": "A theorem. theo:geroch, (iii) ⇒ (i), holds under DEC-148 alone. The one open sorry of the ruled form (geroch_iii_imp_i_of_locallyCausallyClosed, GerochEquiv.lean:758) is proved, with neither J^±(open) open nor J^±(S) closed as a hypothesis, and without the measures and J^±(p) ≠ {p} in this step.",
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "tex_lines": [1256, 1306],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.geroch_of_locallyClosedLe",
+    "Causal.Causality.geroch_of_forall_exists_closedOn",
+    "Causal.Causality.geroch_tfae_locallyClosedLe",
+    "Causal.Causality.IsCauchySurface.globallyHyperbolic_of_locallyClosedLe"
+   ],
+   "hypotheses": [
+    {"paper": "—", "here": "strengthened", "note": "local causal closedness, the hypothesis DEC-148 adds; the only addition. Partial and unmarked for this reason only: whether the ruled form is the formalization of record is the author's decision"},
+    {"paper": "locally causally convex", "here": "carried", "note": "StronglyCausal (DEC-7)"},
+    {"paper": "(ii) Cauchy time function", "here": "carried", "note": "strictly increasing along ≤ (DEC-15)"},
+    {"paper": "J^±(p) ≠ {p}, the measures", "here": "carried", "note": "used in (i)⇒(ii)⇒(iii) only, not in (iii)⇒(i)"}
+   ],
+   "sorries": [],
+   "findings": [
+    "ETT.tex:1303-1305: the paper says O'Neill's proof carries over under metrizability and local compactness. With ≤ closed near every point, which O'Neill's convex neighbourhoods have, the step (iii)⇒(i) is true in the paper's setting, chronological cones empty or not. No further hypothesis is needed. The proof here uses no quasi-limits.",
+    "New, for the paper if wanted: in a tarentin, causally arc-connected, causal spacetime (Hausdorff, second countable) every Cauchy surface S is closed, and so are J^±(S) (IsCauchySurface.isClosed_of_tarentin, isClosed_Jplus_of_tarentin, isClosed_Jminus_of_tarentin)."
+   ],
+   "questions": [
+    "None new. OQ-130 (a) is answered: no hypothesis to add beyond DEC-148. OQ-130 (b): the equivalence is proved in both readings of DEC-148, so the choice no longer affects the theorem; the literal reading (≤_M closed near every point) is the weaker hypothesis, under strong causality and causal arc-connectedness."
+   ]
+  }
+ ],
+ "proof": "One fact: a strictly decreasing chain in J⁺(S) converges, to a point of J⁺(S). A curve through the chain meets S at one point w; a term z ≤ w of the chain is above some σ ∈ S, σ = w by acausality, so z = w, and two successive terms cannot both be w. So w is below the chain, and the chain converges along the curve. (1) J⁺(S) closed: at x in the closure, tarentin gives a strictly decreasing sequence r_k → x with J⁻(r_k) a neighbourhood of x, so r_k ∈ J⁺(S). (2) J⁻(q) ∩ J⁺(S) bounded: otherwise the engine's step gives a strictly decreasing chain without limit whose terms are in J⁺(S). The engine kept only that they are past-unbounded, and used openness to carry this up to the point of S.",
+ "why_no_counterexample": "On paper, J⁻(W) can fail to be open for W open with every other hypothesis (a plane whose right half can be entered from the line x = 0 and not left; by hand, not in Lean). There a point z of the line can have an unbounded past only in its neighbourhoods on the right, as the planner expected. Placing S so that its right part runs down along the line fails: a curve from z into the right half then never meets S. This is the fact above.",
+ "extra_decls": [
+  "Causal.Causality.LocallyClosedLe",
+  "Causal.Causality.locallyClosedLe_of_forall_exists_closedOn",
+  "Causal.Causality.GloballyHyperbolic.locallyClosedLe",
+  "Causal.Causality.IsCauchySurface.isClosed_Jplus_of_forall_exists_mem_nhds",
+  "Causal.Causality.IsCauchySurface.isClosed_Jplus_of_tarentin",
+  "Causal.Causality.IsCauchySurface.isClosed_Jminus_of_tarentin",
+  "Causal.Causality.IsCauchySurface.isClosed_of_tarentin",
+  "Causal.Causality.IsCauchySurface.exists_isCompact_Jminus_inter_Jplus",
+  "Causal.Causality.IsCauchySurface.isClosed_Jplus_singleton",
+  "Causal.GerochClosedOnly.exists_tendsto_of_chain_mem_Jplus",
+  "Causal.GerochClosedOnly.exists_inextensible_through_chain",
+  "Causal.timelikeLine_geroch_of_locallyClosedLe"
+ ],
+ "not_settled": [
+  "Whether (iii)⇒(i) needs tarentin: it is used only for the closedness of J^±(S)."
+ ],
+ "kb_proposals": [
+  "0395 | pattern | A strictly decreasing chain above a Cauchy surface converges: theo:geroch (iii)⇒(i) needs neither open J^± nor closed J^±(S). `Causal.GerochClosedOnly.exists_tendsto_of_chain_mem_Jplus` (T1, second countable, causally arc-connected, causal): a strictly decreasing chain of points of J⁺(S) has a limit, in J⁺(S). To bound a set above S, or to close one, build a strictly decreasing chain in J⁺(S): with no limit it is a contradiction. With tarentin it gives J^±(S) and S closed (`IsCauchySurface.isClosed_Jplus_of_tarentin`, `isClosed_of_tarentin`), and with `≤` closed near every point, global hyperbolicity (`IsCauchySurface.globallyHyperbolic_of_locallyClosedLe`). Before adding openness to a proof that follows a curve to S, keep in the chain's invariant that its terms are in J⁺(S). Without tarentin J^±(S) need not be closed (kb/0393)."
+ ],
+ "ladder_proposals": [
+  "tarentin ∧ causally_arc_connected ∧ strongly_causal ∧ (≤ closed near every point) ∧ (a Cauchy surface) ⇒ globally_hyperbolic. There is no node for the last two hypotheses. causal_ladder was tried on J⁺(S) closed and on global hyperbolicity (without the closedness of ≤): it fails on both."
+ ],
+ "curation_proposals": [
+  "theo:geroch: decls gains the four above, first; blocked_on (OQ-130) goes once the author has seen the answer; the notes' « rests on one sorry » is out of date."
+ ],
+ "notes": "Layer 1: 43 Causal modules in the import closure, none in MODEL_LAYER; Causal.Splitting is not among them. Six lemmas of the engine section of GerochEquiv are repeated in Chains.lean, proofs unchanged, in the namespace Causal.GerochClosedOnly, since GerochEquiv may be read and not imported (OQ-202). All the files' declarations were typechecked in one environment with CausalScaffold.GerochEquiv (stdin, no file written): no name clash, and the statement of its sorry, verbatim, follows with the standard axioms. This theorem contains the engine of OQ-202 with two hypotheses fewer: if OQ-202 is answered yes, these two files are the ones to graduate, and GerochEquiv's sorry can be discharged from them."
+}

@@ -824,8 +824,9 @@ variable {M : Type*} [TopologicalSpace M] [MetrizableSpace M] [LocallyCompactSpa
 /-- **Conjecture: the analogue, under these hypotheses, of O'Neill's compactness lemma**
 (classical for Lorentzian manifolds: O'Neill 14.40ff, Hawking–Ellis §6.6, as
 `Causal.Flat.CBGCompact` cites them): with the causal relation closed, `J^-(q) ∩ J^+(S)` is
-compact for a Cauchy surface `S`. **Not known to hold in this topological generality**; more
-closedness may be needed. -/
+compact for a Cauchy surface `S`. With `M` second countable, as `ETT.tex:255` asks, it holds:
+`IsCauchySurface.exists_isCompact_Jminus_inter_Jplus` and `.isClosed_Jplus_of_tarentin` of
+`GerochClosedOnly`. Without second countability, which is not a hypothesis here, it is open. -/
 theorem isCompact_Jminus_inter_Jplus_of_isCauchySurface (hT : C.Tarentin)
     (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})
     (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) (hμp : C.AdmissibleFuture μp)

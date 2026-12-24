@@ -1,0 +1,382 @@
+{
+ "target": "T-abs-geroch-closed-only",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorem is right and is the one the author ruled: ETT theo:geroch, (i) ⇔ (ii) ⇔ (iii), holds with the printed hypotheses and local causal closedness (DEC-148), and nothing else. The open sorry of GerochEquiv.lean:758 follows verbatim. No major finding. The minor ones are wording, one missing lemma, and the scaffold root; clean once `edits` are applied.",
+ "mark_allowed_after_OQ_202": true,
+ "mark_argument": {
+  "for": [
+   "DEC-148 rules the repair itself, and the question it answers, OQ-32, names « theo:geroch mark » as what it blocks. A hypothesis added by a ruling is the statement of record, not a weakening chosen by a closer.",
+   "Precedent in the same paper: rem:singular_flat_spacetime_therefore is marked with DEC-18's strong causality added, and its checklist already reads « locally causally convex » as StronglyCausal (Causal/Remarks/SingularSmooth.lean, l.68).",
+   "« Locally causally convex » is not defined in the paper. One causally convex neighbourhood per point says nothing (M is one), so a basis of them is the only reading with content; l.1216 uses the words so, and DEC-7 rules the neighbourhoods.",
+   "Nothing of the statement is narrowed: second countability and Hausdorff are in « topological spacetime » (l.255), (ii) is DEC-15, (iii) DEC-14, and DEC-148 is taken in its weaker, literal reading."
+  ],
+  "against": [
+   "OQ-202 as it is written today says « theo:geroch staying partial and unmarked »: a yes to that text does not allow the mark.",
+   "OQ-130 is still OPEN and lists the mark of theo:geroch. Its (a) is answered by a theorem and (b) no longer changes it, but only the author closes the row.",
+   "DEC-148 does not say « marked », as DEC-98 or DEC-101 do for other false statements, and no DEC names « locally causally convex »."
+  ],
+  "conclusion": "Allowed, on one condition: that OQ-202 is put to the author in the words of `oq_edits`, which ask for the graduation and for the mark together and name the readings. A yes to the present text of OQ-202 gives the graduation only. No other question is left for this row."
+ },
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial, as it must be today. geroch_of_locallyClosedLe is the theorem as ruled."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock, lake build CausalScaffold.GerochClosedOnly (with GerochIIIImpI, GerochCauchy, SingularLocallyClosed.Engine): exit 0, no warning in the two files, no sorry in them. #print axioms on 14 declarations: propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "proof_on_paper": {
+   "chain": "z_{k+1} ≤ z_k, distinct, all in J⁺(S). Causal arc-connectedness puts them on one causal curve, extended to an inextensible one G (T1 and second countable, a theorem of the library). G meets S at one point w = G(s). If z_j ≤ w, some σ ∈ S has σ ≤ z_j ≤ w; S is acausal (same extension theorem), so σ = w, and z_j = w by antisymmetry. If the parameter t_k of z_k were ≤ s, both z_k and z_{k+1} would be w. So s < t_k for all k, inf t_k ≥ s is a parameter of G, and z_k → G(inf t_k) ≥ w. No gap.",
+   "closed": "x in the closure of J⁺(S), not in it. A q with J⁻(q) a neighbourhood of x is in J⁺(S), so q ≠ x. Tarentin gives such q in every neighbourhood of x; choosing each in the interior of the past of the one before and distinct from it gives a strictly decreasing chain that tends to x, so x ∈ J⁺(S). First countability is used, and comes from second countability.",
+   "bounded": "If J⁻(V) ∩ J⁺(S) is in no compact set for every V ∋ q, the step gives such points of J⁺(S) on the frontier of every small compact neighbourhood where ≤ is closed; iterated on balls of half the largest admissible radius of an auxiliary metric, a strictly decreasing chain with no limit, against the first fact. No openness.",
+   "last_step": "The same iteration in closure J⁺(p) ∖ J⁺(p), now in a compact set, has a cluster point, a limit by strong causality: J⁺(p) is closed. Diamonds are closed in a compact set.",
+   "edge_cases": "S empty forces M empty (a constant curve extends to an inextensible one). M compact: the bound is trivial and the chain argument unchanged. Dimension 1: the lines are instances. J⁺(p) = {p}: not used in (iii)⇒(i). Empty chronological cones: the lightlike line. Metrizable, locally compact and second countable are instance arguments, all printed (l.255, l.1257).",
+   "openness_really_absent": "By hand, not in Lean: the plane with the cones |dx| ≤ dt for x ≤ 0 and 0 ≤ dx ≤ dt for x > 0. The cones are closed, convex and upper semicontinuous, so ≤ is closed; it is tarentin and has the Cauchy surface {t = 0}; a point of {x = 0} is in J⁻(W) for W open in x < 0 above it, and the points just to its right are not. So J⁻ of an open set need not be open, and the theorem applies where the first engine did not."
+  },
+  "statement": {
+   "kept": [
+    "metrizable, locally compact",
+    "second countable and Hausdorff (def:category_topological_spacetimes, l.255)",
+    "tarentin",
+    "causally arc-connected",
+    "J^±(p) ≠ {p}",
+    "the pair of admissible measures, future and past"
+   ],
+   "read": [
+    "locally causally convex: StronglyCausal (DEC-7)",
+    "(ii) a Cauchy time function, strictly increasing along ≤ (DEC-10, DEC-15)",
+    "(iii) met exactly once by every inextensible causal curve (DEC-14)"
+   ],
+   "added": [
+    "local causal closedness (DEC-148), the only one"
+   ],
+   "weakened": [
+    "(iii)⇒(i) uses neither the measures nor J^±(p) ≠ {p}"
+   ],
+   "conclusion": "List.TFAE of (i), (ii), (iii): the printed equivalence. A Causality glues (DEC-167).",
+   "dec148": "LocallyClosedLe: every p has a neighbourhood W with closure(≤_M) ∩ W × W ⊆ ≤_M, the literal words of DEC-148. The other reading (one open U ∋ p, ≤_U closed in U × U) implies it under strong causality and causal arc-connectedness, and geroch_of_forall_exists_closedOn is the theorem in that reading. Both readings of OQ-130 (b) are covered."
+  },
+  "open_sorry": "Compiled: the statement of Causal.Causality.geroch_iii_imp_i_of_locallyCausallyClosed, with LocallyCausallyClosed by name, proved from this file; the two terms are identified by rfl, so the types agree. Standard axioms.",
+  "counterexamples": [
+   {
+    "what": "chronological Minkowski space (OQ-32; refutes geroch_iii_imp_i, geroch, not_geroch_sing_of_stronglyCausal)",
+    "lacks": "local causal closedness only. Compiled: ¬ (chronoMinkowski n).LocallyClosedLe for n ≥ 1, deduced from the new theorem and chronoMinkowski_counterexample."
+   },
+   {
+    "what": "the timelike circle with S a point (theo:geroch_mr)",
+    "lacks": "causality, so strong causality"
+   },
+   {
+    "what": "the plane with vertical lightlike lines (kb/0393)",
+    "lacks": "tarentin; it is globally hyperbolic, and only the closedness of J^±(S) fails"
+   },
+   {
+    "what": "E₀ minus a point of its axis",
+    "lacks": "a Cauchy surface; it is strongly causal, locally causally closed and not globally hyperbolic"
+   }
+  ],
+  "instances": [
+   {
+    "what": "Minkowski space, every dimension, S = {t = 0}",
+    "chronological_cones": "non-empty",
+    "note": "compiled, every hypothesis; closedness from the formula for ≤, only the measures through global hyperbolicity"
+   },
+   {
+    "what": "the lightlike line",
+    "chronological_cones": "empty",
+    "note": "compiled, every hypothesis, ≪ empty"
+   },
+   {
+    "what": "every strongly causal, Hausdorff, second countable E≥0-manifold with a Cauchy surface, BTZ points included",
+    "note": "compiled: the equivalence of theo:geroch_sing (when_ruled.after)"
+   }
+  ],
+  "layer": "43 Causal modules in the import closure, none in MODEL_LAYER of tools/ladder.py. No metric notion in a statement; one auxiliary compatible metric inside the proof of exists_antitone_chain.",
+  "duplication": "The six lemmas named in Chains.lean are those of GerochEquiv.lean, compared as text up to the two renamed names: identical. Two more are the halves of exists_inextensible_above_chain, as said.",
+  "causal_ladder": "Tried on J⁺(S) closed and on (iii)⇒(i): it fails on both, as the SCOPE says.",
+  "scope": "git status: nothing of the closer's outside the two scaffold files and the campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-geroch-closed-only/REPORT.json, notes",
+   "what": "« This theorem contains the engine of OQ-202 with two hypotheses fewer » is not exact: it drops openness and the closedness of J^±(S) but adds tarentin, which the engine does not ask. The proof gives the stronger statement and the file does not state it.",
+   "fix": "edits: IsCauchySurface.globallyHyperbolic_of_isClosed, the last step without tarentin; the theorem becomes its corollary. Then the sentence is true, and one graduation is enough."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold.lean",
+   "what": "the root imports neither file, so scripts/AxiomSweep.lean does not see them",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GerochClosedOnly.lean:7-9",
+   "what": "« The author decides whether this is the formalization of record »: DEC-148 has decided it; what waits is OQ-202",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GerochClosedOnly.lean:347",
+   "what": "the only witness is one-dimensional and takes strong causality and closedness from global hyperbolicity, the conclusion; not said",
+   "fix": "edits say it; when_ruled.new_files has Minkowski space and the lightlike line"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/GerochCauchy.lean:800-804",
+   "what": "« Not known to hold in this topological generality; more closedness may be needed »: false for a second countable M, the paper's case, where the new file proves it (compiled)",
+   "fix": "edits, docstring only"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "theorem is proved with the hypothesis DEC-148 adds, local causal closedness, and with no other. The\nauthor decides whether this is the formalization of record.",
+   "new": "theorem is proved with the hypothesis DEC-148 adds, local causal closedness, and with no other; the\nfile stays in the scaffold until the author answers OQ-202.",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "* `IsCauchySurface.isClosed_Jplus_of_tarentin`, its dual,",
+   "new": "* `IsCauchySurface.globallyHyperbolic_of_isClosed`: the same without tarentin, when `J^±(S)` are\n  closed. It is the engine of `CausalScaffold.GerochEquiv` without its two openness hypotheses.\n* `IsCauchySurface.isClosed_Jplus_of_tarentin`, its dual,"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "* Tarentin is used, in this step, only through the points `q` near `x` with `J⁻(q)` a neighbourhood\n  of `x`, and the dual. Without it `J^±(S)` need not be closed: the plane with vertical lightlike\n  lines (kb/0393). Whether (iii)⇒(i) needs it otherwise is not studied.\n",
+   "new": "* Tarentin is used in (iii)⇒(i) only for the closedness of `J^±(S)`, and there only through the points\n  `q` near `x` with `J⁻(q)` a neighbourhood of `x`, and the dual. Without it `J^±(S)` need not be\n  closed: the plane with vertical lightlike lines (kb/0393), which is globally hyperbolic. Whether\n  (iii)⇒(i) itself can fail without tarentin is not studied.\n* The witness, `timelikeLine_geroch_of_locallyClosedLe`, takes strong causality and local causal\n  closedness from global hyperbolicity: it shows that the hypotheses hold together, no more.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "/-- **`theo:geroch`, (iii)⇒(i)**: a second countable, locally compact, metrizable spacetime, tarentin,\ncausally arc-connected, strongly causal, with `≤` closed near every point (DEC-148), is globally\nhyperbolic as soon as it has a Cauchy surface. -/\ntheorem IsCauchySurface.globallyHyperbolic_of_locallyClosedLe (hS : C.IsCauchySurface S)\n    (hT : C.Tarentin) (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal)\n    (hL : C.LocallyClosedLe) : C.GloballyHyperbolic := by\n  have hcaus := hSC.isCausal\n  have hSp := hS.isClosed_Jplus_of_tarentin hT hC hcaus\n  have hSm := hS.isClosed_Jminus_of_tarentin hT hC hcaus\n",
+   "new": "/-- **(iii)⇒(i) when `J^±(S)` are closed**, without tarentin: a second countable, locally compact,\nmetrizable spacetime, causally arc-connected, strongly causal, with `≤` closed near every point, is\nglobally hyperbolic as soon as it has a Cauchy surface `S` with `J^±(S)` closed. -/\ntheorem IsCauchySurface.globallyHyperbolic_of_isClosed (hS : C.IsCauchySurface S)\n    (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal) (hL : C.LocallyClosedLe)\n    (hSp : IsClosed (C.Jplus ⊤ S)) (hSm : IsClosed (C.Jminus ⊤ S)) : C.GloballyHyperbolic := by\n  have hcaus := hSC.isCausal\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "  · exact Or.inr (hK₂sub ⟨hx.2, h⟩)\n\nend Engine\n",
+   "new": "  · exact Or.inr (hK₂sub ⟨hx.2, h⟩)\n\n/-- **`theo:geroch`, (iii)⇒(i)**: a second countable, locally compact, metrizable spacetime, tarentin,\ncausally arc-connected, strongly causal, with `≤` closed near every point (DEC-148), is globally\nhyperbolic as soon as it has a Cauchy surface. -/\ntheorem IsCauchySurface.globallyHyperbolic_of_locallyClosedLe (hS : C.IsCauchySurface S)\n    (hT : C.Tarentin) (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal)\n    (hL : C.LocallyClosedLe) : C.GloballyHyperbolic :=\n  hS.globallyHyperbolic_of_isClosed hC hSC hL (hS.isClosed_Jplus_of_tarentin hT hC hSC.isCausal)\n    (hS.isClosed_Jminus_of_tarentin hT hC hSC.isCausal)\n\nend Engine\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold.lean",
+   "old": "import CausalScaffold.GerochCauchy\n",
+   "new": "import CausalScaffold.GerochCauchy\nimport CausalScaffold.GerochClosedOnly.Chains\nimport CausalScaffold.GerochClosedOnly\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochCauchy.lean",
+   "old": "compact for a Cauchy surface `S`. **Not known to hold in this topological generality**; more\nclosedness may be needed. -/",
+   "new": "compact for a Cauchy surface `S`. With `M` second countable, as `ETT.tex:255` asks, it holds:\n`IsCauchySurface.exists_isCompact_Jminus_inter_Jplus` and `.isClosed_Jplus_of_tarentin` of\n`GerochClosedOnly`. Without second countability, which is not a hypothesis here, it is open. -/"
+  }
+ ],
+ "edits_note": "Applicable now, in order. Compiled with them: GerochClosedOnly with -DwarningAsError=true, GerochCauchy as before (its one sorry).",
+ "curation_now": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "they are not anchors. Partial, unmarked.\"\npaper_findings = [\"ETT.tex:1300 (ii)⇒(iii)",
+   "new": "they are not anchors. Partial, unmarked. T-abs-geroch-closed-only (ett-programme, 2026-12-24), AUDIT-1: (iii)⇒(i) holds under DEC-148 alone, so OQ-130 (a) is answered and no hypothesis is to be added; it is proved with no sorry in the scaffold (Causal.Causality.geroch_of_locallyClosedLe, CausalScaffold.GerochClosedOnly), where it waits on OQ-202.\"\npaper_findings = [\"ETT.tex:1300 (ii)⇒(iii)",
+   "note": "The one-sentence evidence edit. Status and mark unchanged."
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "blocked_on = \"OQ-130 (a): does (iii)⇒(i) hold under DEC-148 alone, or should theo:geroch also assume causal openness; (b) the reading of DEC-148\"",
+   "new": "blocked_on = \"OQ-202: the proof of (iii)⇒(i) under DEC-148 alone is in the scaffold (CausalScaffold.GerochClosedOnly, no sorry), and its graduation is the author's; OQ-130 (a) is answered and (b) no longer matters to the theorem\"",
+   "note": "Recommended with it: the present text asks a question that is answered."
+  }
+ ],
+ "oq_edits": [
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "| OQ-130 | 2026-11-25 | ett `theo:geroch` (ETT.tex l.1256 ff.) and `theo:geroch_sing` (l.1771 ff.), repaired under DEC-148 and DEC-149 (T-ett-geroch-iii-i, round 2). (a) Does (iii)⇒(i) hold under DEC-148 alone (the paper's hypotheses plus local causal closedness)? It is the one sorry of the ruled form (`Causal.Causality.geroch_iii_imp_i_of_locallyCausallyClosed`); neither a proof nor a counterexample is known. The engine (`globallyHyperbolic_of_isCauchySurface_of_isOpen`, sorry-free) proves it once J^∓ of every open set is open and J^±(S) is closed for the Cauchy surface; with causal openness and nonempty chronal cones it is sorry-free (`geroch_of_locallyCausallyClosed_of_causallyOpen`). Should theo:geroch also assume causal openness and nonempty chronal cones (or J^±(S) closed)? (b) Reading of DEC-148: one open U ∋ p with ≤_U closed in U × U; under strong causality and causal arc-connectedness it implies the literal « ≤_M closed near every point », which is all the engine uses; the converse is not shown. (c) DEC-149 « in charts » read as local causal closedness on the whole space, a hypothesis beside SingularFlatAxioms (`SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed`, sorry-free); at E≥0-manifolds the input left is the model lemma that the models' causal relations are closed on small causally convex charts (lem:densite_modele). Findings, not questions: local causal closedness is necessary, not only sufficient (chronological Minkowski space has every other hypothesis and is not globally hyperbolic: `Causal.chronoMinkowski_not_locallyCausallyClosed`, `chronoMinkowski_engine_hypotheses`); quasi-limits are not needed (ETT.tex:1301–1306); OQ-32's compactness holds under the engine's terms; ETT.tex:255's second countability is carried. | the marks of theo:geroch and theo:geroch_sing | OPEN |",
+   "new": "| OQ-130 | 2026-11-25 | ett `theo:geroch` (ETT.tex:1256) and `theo:geroch_sing` (ETT.tex:1771) under DEC-148 and DEC-149. Nothing in it is left to rule except through OQ-202 (2026-12-24, T-abs-geroch-closed-only, AUDIT-1). (a) « Does (iii)⇒(i) hold under DEC-148 alone? » Yes, proved in Lean with no sorry (`Causal.Causality.geroch_of_locallyClosedLe`): neither causal openness, nor non-empty chronological cones, nor J^±(S) closed is to be added; J^±(S) closed is a consequence. (b) The reading of DEC-148, « ≤_M closed near every point » or « one open U ∋ p with ≤_U closed in U × U »: the theorem is proved in both, and under its other hypotheses the second implies the first, so the choice does not change it. (c) DEC-149 « in charts »: local causal closedness is proved at every E≥0-manifold (`Causal.SingularLocallyClosed.exists_opens_closure_le`), so it is no longer a hypothesis there. Local causal closedness cannot be dropped: chronological Minkowski space has every other hypothesis. A yes to OQ-202 closes this row. | the marks of theo:geroch and theo:geroch_sing | OPEN |",
+   "id": "OQ-130",
+   "note": "`old` and `new` are the whole row; only the question cell changes, the status stays OPEN"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "| OQ-202 | 2026-12-23 | The Geroch engine. May the sorry-free part of `CausalScaffold.GerochEquiv` (a Cauchy surface makes a strongly causal, locally causally closed spacetime globally hyperbolic, when J^± of open sets are open and J^±(S) is closed) graduate to lean-causal as `Causal/GerochEngine.lean`, by /ett-programme, theo:geroch staying partial and unmarked? It is written and audited (minor). Recommended: yes. It answers T-abs-geroch-engine and T-ett-geroch-engine-strict; OQ-130 stays open for theo:geroch. | theo:geroch_sing, theo:geroch_mr, T-bbs-s6-cauchy-sc-assembly, T-bbs-s6-cbg-causal-inputs | OPEN |",
+   "new": "| OQ-202 | 2026-12-23 | The Geroch theorem in the strict library, and its mark. (iii)⇒(i) of `theo:geroch` is proved under DEC-148 alone, with no sorry, in the scaffold (`CausalScaffold.GerochClosedOnly`, audited, AUDIT-1 of T-abs-geroch-closed-only). This replaces the engine this row first asked about: it does not need J^± of open sets open, and it proves J^±(S) closed. May these two files graduate to lean-causal as `Causal/GerochClosedOnly.lean` and `Causal/GerochClosedOnly/Chains.lean`, and may `theo:geroch` be marked in the form you ruled: the printed hypotheses, local causal closedness (DEC-148), (ii) strictly increasing (DEC-15), (iii) met by inextensible curves (DEC-14), « locally causally convex » read as strongly causal (DEC-7)? Recommended: yes. One yes closes `theo:geroch` and OQ-130, answers T-abs-geroch-engine and T-ett-geroch-engine-strict, and leaves `theo:geroch_sing` one assembly with no question (T-loc-singular-geroch, already compiled by the audit). It does not close `theo:geroch_mr`, which also needs OQ-198 and strong causality from a Cauchy surface. | theo:geroch, theo:geroch_sing, theo:geroch_mr, T-bbs-s6-cauchy-sc-assembly, T-bbs-s6-cbg-causal-inputs | OPEN |",
+   "id": "OQ-202",
+   "note": "same; theo:geroch is added to the cell of what it blocks"
+  }
+ ],
+ "when_ruled": {
+  "condition": "Only on the author's yes to OQ-202, after `edits` and `curation_now`. With a yes to OQ-202 in its present words: the same lists, but the header keeps « Not marked », and the row keeps lean_proved_override = \"partial\" and bucket D.",
+  "order": "moves, graduation, new_files, one build under the flock, then ett_curation and tools/ledger_curate.py --paper papers/ett, then tools/restate.py seed ett. strict_docstrings in the same build, since the two modules are rebuilt by it.",
+  "moves": [
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly/Chains.lean",
+    "to": "lean-causal/Causal/GerochClosedOnly/Chains.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+    "to": "lean-causal/Causal/GerochClosedOnly.lean"
+   }
+  ],
+  "graduation": [
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly/Chains.lean",
+    "old": "`CausalScaffold.GerochClosedOnly`.\n",
+    "new": "`Causal.GerochClosedOnly`.\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly/Chains.lean",
+    "old": "`CausalScaffold.GerochEquiv`, which may be read and not imported (OQ-202).",
+    "new": "`CausalScaffold.GerochEquiv`."
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+    "old": "import CausalScaffold.GerochClosedOnly.Chains\n",
+    "new": "import Causal.GerochClosedOnly.Chains\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+    "old": "`theo:geroch` — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306). **Not marked**: the\ntheorem is proved with the hypothesis DEC-148 adds, local causal closedness, and with no other; the\nfile stays in the scaffold until the author answers OQ-202.",
+    "new": "**`theo:geroch`** — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306), as ruled: with the\nhypothesis DEC-148 adds, local causal closedness, and with no other. The printed form, without it, is\nfalse (`Causal.not_gerochIIIImpIAsPrinted`, `CausalScaffold.GerochCauchy`)."
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.CompactSlabsBase\n",
+    "new": "import Causal.CompactSlabsBase\nimport Causal.GerochClosedOnly.Chains\nimport Causal.GerochClosedOnly\n"
+   },
+   {
+    "file": "lean-causal/Causal.lean",
+    "old": "import Causal.Model.CompactSlabs\n",
+    "new": "import Causal.Model.CompactSlabs\nimport Causal.Model.GerochClosedOnly\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold.lean",
+    "old": "import CausalScaffold.GerochClosedOnly.Chains\nimport CausalScaffold.GerochClosedOnly\n",
+    "new": ""
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "import Causal.Geroch\nimport Causal.CauchySeparation\n",
+    "new": "import Causal.Geroch\nimport Causal.CauchySeparation\nimport Causal.GerochClosedOnly\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "  sorry -- SORRY(theo:geroch): open; globallyHyperbolic_of_isCauchySurface_of_isOpen (sorry-free, this file) proves it once J^∓ of every open set is open and J^±(S) is closed for the Cauchy surface S, and geroch_iii_imp_i_of_causallyOpen once M is causally open with nonempty chronal cones; neither J^∓(W) open nor J^±(S) closed is a hypothesis of theo:geroch or is derived from them here (the library closes J^±(S) only from chronology at every point, IsCauchySurface.sigma_separe_of_nonemptyChronalCones, or from SingularFlatAxioms); the openness enters the engine only through PastUnboundedAt.of_le and its time reversal",
+    "new": "  obtain ⟨_, hS⟩ := h\n  exact hS.globallyHyperbolic_of_locallyClosedLe hT hC hSC\n    (locallyClosedLe_of_forall_exists_closedOn hC hSC hL)"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "second countability of `def:category_topological_spacetimes`) and local causal closedness. Rests\non one `sorry`: `globallyHyperbolic_of_isCauchySurface_of_isOpen` proves it once `J^∓` of open sets\nare open and `J^±(S)` closed, which these hypotheses are not known to give. -/",
+    "new": "second countability of `def:category_topological_spacetimes`) and local causal closedness. It is\n`IsCauchySurface.globallyHyperbolic_of_locallyClosedLe` (`Causal.GerochClosedOnly`). -/"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "closedness, (i) ⇔ (ii) ⇔ (iii). (i)⇒(ii)⇒(iii) are proved (`Causal.Geroch`); (iii)⇒(i) is\n`geroch_iii_imp_i_of_locallyCausallyClosed`, one `sorry`. -/",
+    "new": "closedness, (i) ⇔ (ii) ⇔ (iii). (i)⇒(ii)⇒(iii) are `Causal.Geroch`; (iii)⇒(i) is\n`geroch_iii_imp_i_of_locallyCausallyClosed`. No `sorry`. -/"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "**Not marked**:\nthe repaired (iii)⇒(i) is proved sorry-free only under two hypotheses the paper does not have\n(causal openness, chronal cones); in the form the author ruled (DEC-148) it rests on one `sorry`\n(SCOPE).",
+    "new": "**Not marked\nhere**: the form the author ruled (DEC-148) is certified in `Causal.GerochClosedOnly`, from which this\nfile takes its (iii)⇒(i); the printed form, kept below, is false."
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "  with local causal closedness; (iii)⇒(i) (`geroch_iii_imp_i_of_locallyCausallyClosed`) is its\n  one `sorry`.",
+    "new": "  with local causal closedness; its (iii)⇒(i), `geroch_iii_imp_i_of_locallyCausallyClosed`, is\n  `Causal.GerochClosedOnly`'s."
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/GerochEquiv.lean",
+    "old": "* **Two `sorry`s.** The repaired one is `geroch_iii_imp_i_of_locallyCausallyClosed` (the other is\n  the printed form's, below). The engine gives it as soon\n  as `J^∓(W)` is open for open `W` and `J^±(S)` is closed. The first enters only through\n  `PastUnboundedAt.of_le` and its time reversal (the past-unbounded points form a future set).\n  The second the\n  library derives only from chronology at every point (`sigma_separe_of_nonemptyChronalCones`)\n  or from `SingularFlatAxioms`. Neither is a hypothesis of `theo:geroch`; whether (iii)⇒(i) holds\n  with local causal closedness alone is open.\n",
+    "new": "* **One `sorry`**, the printed form's, below, which is false. The engine asks that `J^∓(W)` be open for\n  open `W` and `J^±(S)` closed; `Causal.GerochClosedOnly` needs neither for `theo:geroch`.\n"
+   },
+   {
+    "file": "lean-causal/README.md",
+    "old": "| `CausalScaffold.GerochEquiv` | — | `theo:geroch`, the equivalence; one `sorry`, the cited (iii)⇒(i) |",
+    "new": "| `Causal.GerochClosedOnly`, `.GerochClosedOnly.Chains`, `Causal.Model.GerochClosedOnly` | `theo:geroch` | ETT programme, layer 1 (T-abs-geroch-closed-only), and its instances on Minkowski space and the lightlike line (layer 3): (i) ⇔ (ii) ⇔ (iii) as ruled, with local causal closedness (DEC-148, `LocallyClosedLe`) and nothing else (`geroch_of_locallyClosedLe`); a strictly decreasing chain in `J⁺(S)` converges; `S` and `J^±(S)` closed for every Cauchy surface of a tarentin, causally arc-connected, causal spacetime; (iii)⇒(i) without tarentin when `J^±(S)` are closed (`IsCauchySurface.globallyHyperbolic_of_isClosed`); 2026-12-24 |\n| `CausalScaffold.GerochEquiv` | — | `theo:geroch`: the first engine, with `J^±` of open sets open, and the printed form, which is false and keeps its one `sorry` |"
+   },
+   {
+    "file": "lean-causal/kb/INDEX.md",
+    "old": "| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |",
+    "new": "| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |\n| [0395](entries/0395-a-chain-above-a-cauchy-surface-converges.md) | pattern | A strictly decreasing chain above a Cauchy surface converges: `theo:geroch` (iii)⇒(i) needs neither open `J^±` nor closed `J^±(S)` as hypotheses |"
+   }
+  ],
+  "graduation_note": "`file` is the path before the moves, `old` the text after `edits`. The third edit after the import lines carries the mark. GerochEquiv.lean keeps the printed form and its sorry, which is false and cannot be discharged; its ruled form becomes sorry-free, with linter warnings on the hypotheses it does not use.",
+  "strict_docstrings": [
+   {
+    "file": "lean-causal/Causal/Geroch.lean",
+    "old": "(`geroch_i_imp_ii`, `geroch_ii_imp_iii`). The label is not marked because it is an equivalence\nwhose third implication, (iii)⇒(i), is cited by the paper (`CausalScaffold.GerochEquiv`). The",
+    "new": "(`geroch_i_imp_ii`, `geroch_ii_imp_iii`). The label is not marked here because it is an equivalence\nwhose third implication, (iii)⇒(i), is in `Causal.GerochClosedOnly`, which marks it. The"
+   },
+   {
+    "file": "lean-causal/Causal/Remarks/SingularSmooth.lean",
+    "old": "✓ those printed and DEC-148's; OQ-130 asks whether `theo:geroch` needs more |",
+    "new": "✓ those printed and DEC-148's; `theo:geroch` needs no other (`Causal.GerochClosedOnly`) |"
+   }
+  ],
+  "new_files": [
+   {
+    "file": "lean-causal/kb/entries/0395-a-chain-above-a-cauchy-surface-converges.md",
+    "content": "---\nid: 0395\ntitle: \"A strictly decreasing chain above a Cauchy surface converges: theo:geroch (iii)⇒(i) needs neither open J^± nor closed J^±(S) as hypotheses\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.GerochClosedOnly` (`theo:geroch`, marked as ruled), `Causal.GerochClosedOnly.Chains`; T-abs-geroch-closed-only.\n\n**The fact.** `GerochClosedOnly.exists_tendsto_of_chain_mem_Jplus` (T1, second countable, causally arc-connected, causal): a\nstrictly decreasing chain of points of `J⁺(S)`, `S` a Cauchy surface, has a limit, in `J⁺(S)`. The inextensible curve through the\nchain meets `S` at `w`. A term `z ≤ w` is above some `σ ∈ S`; `σ = w` by acausality, so `z = w`, which two successive terms\ncannot both satisfy. So `w` is below the chain, which converges along the curve.\n\n**How to use it.** To bound a set above `S`, or to close one, build a strictly decreasing chain in `J⁺(S)`; with no limit it is a\ncontradiction. With tarentin: `S` and `J^±(S)` are closed (`IsCauchySurface.isClosed_of_tarentin`, `isClosed_Jplus_of_tarentin`).\nWith `≤` closed near every point too, `M` is globally hyperbolic (`IsCauchySurface.globallyHyperbolic_of_locallyClosedLe`; from\nclosed `J^±(S)` and without tarentin, `globallyHyperbolic_of_isClosed`).\n\n**The lesson.** The first engine (kb/0280) kept of its chain only that the pasts of its terms are unbounded, and needed `J⁻` of\nopen sets open to carry this up to `S`. Before adding openness to a proof that follows a curve to `S`, keep in the invariant of the\nchain that its terms are in `J⁺(S)`.\n\n**What cannot be dropped.** Local causal closedness: `chronoMinkowski`. Tarentin, for the closedness of `J^±(S)`: the plane with\nvertical lightlike lines (kb/0393).\n",
+    "note": "take the next free number if 0395 is used, in the entry, its name and the INDEX row"
+   },
+   {
+    "file": "lean-causal/Causal/Model/GerochClosedOnly.lean",
+    "content": "import Causal.GerochClosedOnly\nimport Causal.Splitting\nimport Causal.Flat.GerochFlat\nimport Causal.Remarks.Tarentin\n\n/-!\n# Instances of the generalised Geroch theorem: Minkowski space and the lightlike line\n\nProgramme target T-abs-geroch-closed-only: `Causal.Causality.geroch_of_locallyClosedLe` applied twice.\nA model module: no module of the ETT layer may import it. **No label is marked.**\n\n* `minkowski_geroch_of_locallyClosedLe`: `𝐌^{1,d}`, every `d`, with the Cauchy surface `{t = 0}`.\n* `lightlikeLine_geroch_of_locallyClosedLe`: the lightlike line, where `≪` is empty, so that no\n  hypothesis on chronological cones is hidden in the theorem.\n\n## SCOPE (disclosed)\n\n* Both spacetimes are known to be globally hyperbolic by a direct proof: what is checked is that the\n  hypotheses hold together. In both, local causal closedness comes from the formula for `≤_M`. The\n  strong causality of the lightlike line, and the measures on Minkowski space, are taken from global\n  hyperbolicity.\n* No `sorry`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nopen Set Topology TopologicalSpace MeasureTheory Causality\n\ntheorem minkowski_locallyClosedLe {d : ℕ} : (minkowski d).LocallyClosedLe := by\n  refine locallyClosedLe_of_isClosed_le ?_\n  simp only [minkowski_le_top_iff]\n  exact isClosed_le (by fun_prop) (by fun_prop)\n\n/-- **Minkowski space has every hypothesis of `theo:geroch`**, and a Cauchy surface. -/\ntheorem minkowski_geroch_of_locallyClosedLe {d : ℕ} :\n    (minkowski d).IsCauchySurface (minkowskiSlice d 0) ∧\n    List.TFAE [(minkowski d).GloballyHyperbolic,\n      ∃ T : Minkowski d → ℝ, (minkowski d).IsCauchyTimeFunction T ∧\n        ∀ x y, (minkowski d).le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set (Minkowski d), (minkowski d).IsCauchySurface S] := by\n  obtain ⟨μ, hm, hp⟩ := Flat.minkowski_admissible_pair d\n  exact ⟨minkowski_isCauchySurface_slice 0,\n    geroch_of_locallyClosedLe minkowski_tarentin minkowski_causallyArcConnected\n      minkowski_stronglyCausal (fun _ => staticCausality.Jminus_ne_singleton _)\n      (fun _ => staticCausality.Jplus_ne_singleton _) hp hm minkowski_locallyClosedLe⟩\n\ntheorem lightlikeLine_locallyClosedLe : lightlikeLine.LocallyClosedLe := by\n  refine locallyClosedLe_of_isClosed_le ?_\n  simp only [lightlikeLine_le_top]\n  exact isClosed_le continuous_fst continuous_snd\n\n/-- **The lightlike line has every hypothesis of `theo:geroch`**, a Cauchy surface, and `≪` empty. -/\ntheorem lightlikeLine_geroch_of_locallyClosedLe :\n    (∀ x y, ¬ lightlikeLine.lt ⊤ x y) ∧ (∃ S : Set ℝ, lightlikeLine.IsCauchySurface S) ∧\n    List.TFAE [lightlikeLine.GloballyHyperbolic,\n      ∃ T : ℝ → ℝ, lightlikeLine.IsCauchyTimeFunction T ∧\n        ∀ x y, lightlikeLine.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set ℝ, lightlikeLine.IsCauchySurface S] := by\n  have h := geroch_of_locallyClosedLe lightlikeLine_tarentin lightlikeLine_causallyArcConnected\n    (lightlikeLine_globallyHyperbolic.stronglyCausal lightlikeLine_tarentin)\n    (fun p h => by\n      have : p - 1 ∈ lightlikeLine.Jminus ⊤ {p} := by rw [lightlikeLine_Jminus_top]; simp\n      rw [h] at this; simp at this)\n    (fun p h => by\n      have : p + 1 ∈ lightlikeLine.Jplus ⊤ {p} := by rw [lightlikeLine_Jplus_top]; simp\n      rw [h] at this; simp at this)\n    lightlikeLine_admissible_past_and_future.2 lightlikeLine_admissible_past_and_future.1\n    lightlikeLine_locallyClosedLe\n  exact ⟨fun x y h => by simp at h, (h.out 0 2).1 lightlikeLine_globallyHyperbolic, h⟩\n\nend Causal\n",
+    "note": "compiled with -DwarningAsError=true. Written by the auditor: whoever graduates should have its statements read once."
+   }
+  ],
+  "ett_curation": [
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "extra_lean_files = [\"scaffold/CausalScaffold/GerochEquiv.lean\", \"Causal/Geroch.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"]\nlean_proved_override = \"partial\"\n",
+    "new": "extra_lean_files = [\"Causal/GerochClosedOnly.lean\", \"Causal/Geroch.lean\", \"Causal/GerochClosedOnly/Chains.lean\", \"Causal/Model/GerochClosedOnly.lean\"]\n",
+    "note": "The override goes: the mark in a strict file and no sorry close the row."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "decls = [\"Causal.Causality.geroch_of_locallyCausallyClosed\", \"Causal.Causality.geroch_of_locallyCausallyClosed_of_causallyOpen\", \"Causal.Causality.globallyHyperbolic_of_isCauchySurface_of_isOpen\", \"Causal.Causality.geroch_tfae_locallyCausallyClosed\", \"Causal.Causality.LocallyCausallyClosed\", \"Causal.chronoMinkowski_not_locallyCausallyClosed\", \"Causal.Causality.geroch\", \"Causal.Causality.geroch_i_imp_ii\", \"Causal.Causality.GloballyHyperbolic.isCauchyTimeFunction_gerochTime\", \"Causal.Causality.gerochTime\", \"Causal.Causality.isTimeFunction_gerochTime\", \"Causal.Causality.isOpenMap_gerochTime\", \"Causal.Causality.continuous_gerochTime\", \"Causal.Causality.gerochTime_lt\", \"Causal.Causality.gerochTime_le\", \"Causal.Causality.gerochTime_dual\", \"Causal.Causality.exists_le_of_bddBelow\", \"Causal.Causality.tendsto_atBot_gerochTime\", \"Causal.Causality.tendsto_atTop_gerochTime\", \"Causal.Causality.extensible_of_forall_le\", \"Causal.Causality.extensible_of_forall_ge\", \"Causal.Causality.IsCauchyTimeFunction.exists_mem_zero\", \"Causal.Causality.IsCauchyTimeFunction.isCauchySurface\", \"Causal.Causality.geroch_ii_imp_iii\", \"Causal.Causality.geroch_i_imp_iii\", \"Causal.Causality.geroch_iii_imp_i\", \"Causal.Causality.geroch_tfae_strict\", \"Causal.timelikeLine_admissible_past_and_future\", \"Causal.timelikeLine_exists_strict_isCauchyTimeFunction\", \"Causal.timelikeLine_geroch_tfae\", \"Causal.Causality.pastExtensible_of_forall_le\", \"Causal.Causality.futureExtensible_of_forall_ge\", \"Causal.Causality.tendsto_atBot_gerochTime_of_pastInextensible\", \"Causal.Causality.tendsto_atTop_gerochTime_of_futureInextensible\"]",
+    "new": "decls = [\"Causal.Causality.geroch_of_locallyClosedLe\", \"Causal.Causality.geroch_of_forall_exists_closedOn\", \"Causal.Causality.geroch_tfae_locallyClosedLe\", \"Causal.Causality.LocallyClosedLe\", \"Causal.Causality.locallyClosedLe_of_forall_exists_closedOn\", \"Causal.Causality.IsCauchySurface.globallyHyperbolic_of_locallyClosedLe\", \"Causal.Causality.IsCauchySurface.globallyHyperbolic_of_isClosed\", \"Causal.Causality.IsCauchySurface.isClosed_Jplus_of_tarentin\", \"Causal.Causality.IsCauchySurface.isClosed_Jminus_of_tarentin\", \"Causal.Causality.IsCauchySurface.isClosed_of_tarentin\", \"Causal.minkowski_geroch_of_locallyClosedLe\", \"Causal.lightlikeLine_geroch_of_locallyClosedLe\", \"Causal.timelikeLine_geroch_of_locallyClosedLe\", \"Causal.Causality.geroch_i_imp_ii\", \"Causal.Causality.GloballyHyperbolic.isCauchyTimeFunction_gerochTime\", \"Causal.Causality.gerochTime\", \"Causal.Causality.isTimeFunction_gerochTime\", \"Causal.Causality.isOpenMap_gerochTime\", \"Causal.Causality.continuous_gerochTime\", \"Causal.Causality.gerochTime_lt\", \"Causal.Causality.gerochTime_le\", \"Causal.Causality.gerochTime_dual\", \"Causal.Causality.exists_le_of_bddBelow\", \"Causal.Causality.tendsto_atBot_gerochTime\", \"Causal.Causality.tendsto_atTop_gerochTime\", \"Causal.Causality.extensible_of_forall_le\", \"Causal.Causality.extensible_of_forall_ge\", \"Causal.Causality.IsCauchyTimeFunction.exists_mem_zero\", \"Causal.Causality.IsCauchyTimeFunction.isCauchySurface\", \"Causal.Causality.geroch_ii_imp_iii\", \"Causal.Causality.geroch_i_imp_iii\", \"Causal.timelikeLine_admissible_past_and_future\", \"Causal.timelikeLine_exists_strict_isCauchyTimeFunction\", \"Causal.Causality.pastExtensible_of_forall_le\", \"Causal.Causality.futureExtensible_of_forall_ge\", \"Causal.Causality.tendsto_atBot_gerochTime_of_pastInextensible\", \"Causal.Causality.tendsto_atTop_gerochTime_of_futureInextensible\"]",
+    "note": "Ten scaffold names go: five of the first engine, chronoMinkowski's, and the four that state or use the printed, false form. The refutations stay in paper_findings."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "bucket = \"D\"\nsize = \"L\"\nblocked_on = \"OQ-202: the proof of (iii)⇒(i) under DEC-148 alone is in the scaffold (CausalScaffold.GerochClosedOnly, no sorry), and its graduation is the author's; OQ-130 (a) is answered and (b) no longer matters to the theorem\"\n",
+    "new": "bucket = \"A\"\nsize = \"L\"\n",
+    "note": "`old` is the text after curation_now."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "where it waits on OQ-202.\"\npaper_findings = [\"ETT.tex:1300 (ii)⇒(iii)",
+    "new": "where it waited on OQ-202. Graduated on the author's yes to OQ-202 (Causal/GerochClosedOnly.lean) and marked as ruled: the hypotheses are the printed ones and DEC-148's, « locally causally convex » is StronglyCausal (DEC-7), (ii) is DEC-15's, (iii) DEC-14's.\"\npaper_findings = [\"ETT.tex:1256-1267: the hypothesis to add is local causal closedness, and it is the only one: every point has a neighbourhood W such that ≤ is closed in W × W (DEC-148). (iii)⇒(i) then holds with chronological cones empty or not, and uses neither the measures nor J^±(p) ≠ {p}.\", \"ETT.tex:1301-1306: no quasi-limit is needed. A strictly decreasing chain of points of J⁺(S) converges, because the curve through it meets S below the whole chain. It follows that S and J^±(S) are closed for every Cauchy surface S of a tarentin, causally arc-connected, causal spacetime (Causal.Causality.IsCauchySurface.isClosed_of_tarentin), which the paper does not state.\", \"ETT.tex:1300 (ii)⇒(iii)",
+    "note": "`old` is the text after curation_now."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "blocked_on = \"OQ-202 only (T-abs-geroch-engine, then the assembly T-loc-singular-geroch): (iii)⇒(i) at a strongly causal E≥0-manifold is proved in the scaffold, sorry-free (Causal.SingularLocallyClosed.globallyHyperbolic_of_isCauchySurface), because the engine is there\"",
+    "new": "blocked_on = \"The assembly T-loc-singular-geroch only: theo:geroch is strict since the yes to OQ-202, and with Causal/Remarks/SingularLocallyClosed.lean it gives (iii)⇒(i) at every strongly causal E≥0-manifold; no question is left\"",
+    "note": "Row theo:geroch_sing; its status and mark move with T-loc-singular-geroch, not here."
+   }
+  ],
+  "delete": [
+   "lean-causal/campaign/T-abs-geroch-closed-only/Probe.lean (it imports the scaffold module)"
+  ],
+  "superseded": "The new_files and edits of lean-causal/campaign/T-abs-geroch-engine/AUDIT-1.json are not to be applied: globallyHyperbolic_of_isClosed has the engine's hypotheses without openness. T-abs-geroch-engine (programme) and T-ett-geroch-engine-strict (roadmap) are answered by the same yes. What they offered beyond it: gh_of_cauchy, on named ladder properties, follows with IsCauchySurface.sigma_separe_of_nonemptyChronalCones for the closedness.",
+  "later": "The Engine section of GerochEquiv.lean (about 480 lines) then repeats strict lemmas; it can become a corollary of globallyHyperbolic_of_isClosed under its old name, which GerochIIIImpI.lean uses. Not needed for the graduation.",
+  "after": {
+   "theo:geroch_sing": {
+    "closes": "by T-loc-singular-geroch, with no question left (DEC-14, 15, 18, 25, 149)",
+    "what": "One strict module, layer 3, importing Causal.GerochClosedOnly, Causal.Remarks.SingularFlow and Causal.Remarks.SingularLocallyClosed: the equivalence below, the « Moreover » and the forms for the natural causality (SFALocal.of_isAtlasCausalityDEC25). Connected is not used. Then an audit, the mark, and the scaffold's SingularRowsGerochEquiv.lean, whose sorry it discharges, goes.",
+    "lean": "-- compiled by the audit against the strict modules and GerochClosedOnly; standard axioms\ntheorem geroch_sing {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)\n    (hSC : C.StronglyCausal) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] := by\n  have h := SFAManifolds.singularFlatAxioms hmin hC\n  haveI := h.metrizable\n  haveI := h.locallyCompact\n  tfae_have 1 → 2 := SingularRowsGeroch.geroch_sing_i_imp_ii hmin hC\n  tfae_have 2 → 3 := SingularRowsGeroch.geroch_sing_ii_imp_iii hmin hC hSC\n  tfae_have 3 → 1 := fun ⟨_, hS⟩ => hS.globallyHyperbolic_of_locallyClosedLe h.tarentin\n    h.causallyArcConnected hSC (locallyClosedLe_of_forall_exists_closedOn h.causallyArcConnected hSC\n      fun p => let ⟨U, hp, _, hU⟩ := SingularLocallyClosed.exists_opens_closure_le hC p Filter.univ_mem\n        ⟨U, hp, hU⟩)\n  tfae_finish\n-- « Moreover »: SingularSmooth.nonempty_homeomorph hC hSC.isCausal hS : Nonempty (S × ℝ ≃ₜ M)\n"
+   },
+   "theo:geroch_mr": {
+    "closes": "not by this yes",
+    "what": "(ii)⇒(i) needs strong causality from causality and a Cauchy surface (T-bbs-s6-cauchy-sc-assembly), then this theorem, for a C² metric where local closedness is known, after a pin bump of lean-lorentz (T-loc-smooth-cauchy-gh). The row also needs OQ-198 (papers/ett reading lean-lorentz) and dimension at least 2, a finding against the printed statement. What is new for it: J^±(S) is closed with no strong causality (isClosed_Jplus_of_tarentin), an input of that assembly."
+   }
+  }
+ },
+ "simulation": "Every `old` occurs exactly once, in sequence, on the files of commit 505d9236 with the closer's files. Compiled in /tmp under the final module names: Causal.GerochClosedOnly.Chains, Causal.GerochClosedOnly and Causal.Model.GerochClosedOnly with -DwarningAsError=true; the edited GerochEquiv (one sorry left, the printed form) and GerochCauchy, then GerochIIIImpI, SingularGeroch, SingularLocallyClosed.Engine against them: exit 0. geroch_of_locallyCausallyClosed, the scaffold's ruled form, then has the standard axioms. Not compiled: the root Causal.lean, CompactSlabsCounterexample, the two strict_docstrings (comments only). On a copy of the repository: with curation_now, tools/ledger_curate.py changes only notes and blocked_on of theo:geroch; with ett_curation, theo:geroch becomes closed, strict, and theo:geroch_sing changes only in blocked_on; ledger.py check, restate.py check ett, ladder.py check and registers.py check (with oq_edits) pass.",
+ "not_settled": [
+  "Whether (iii)⇒(i) can fail without tarentin. Not needed: the paper assumes it.",
+  "Whether second countability can be dropped. Not needed: l.255 has it."
+ ]
+}
