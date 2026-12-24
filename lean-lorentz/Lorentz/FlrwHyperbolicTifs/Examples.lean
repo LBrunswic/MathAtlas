@@ -193,7 +193,7 @@ theorem nullEndCurve_not_subset [FiniteDimensional ℝ V] {θ₁ θ₂ : V} (h�
   obtain ⟨l1, l2, l3⟩ := nullEndCurve_facts h₂
   obtain ⟨u₁, hu₁⟩ := key θ₁ h₁
   obtain ⟨u₂, hu₂⟩ := key θ₂ h₂
-  simp only [← polarAngle_zero] at k3 l3
+  simp only [← hypDir_zero] at k3 l3
   exact hne ((prop_3_8_c ordConnected_posLine one_mem_posLine hH 0 (isChronalPast_of_isPiecewiseTimelike (by simp) k1) k2 (isChronalPast_of_isPiecewiseTimelike (by simp) l1) l2 hu₁ hu₂ k3 l3).1 hsub).1
 
 /-! ### With particle horizons -/

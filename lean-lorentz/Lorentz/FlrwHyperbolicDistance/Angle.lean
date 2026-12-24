@@ -7,7 +7,7 @@ import Lorentz.SpacelikeDiameter
 Programme target T-loc-flrw-hyperbolic-distance (`programme/roadmap.toml`; layer 3, model `flrw`). **No label is marked**: the paper has no ledger. Source: Sbierski, arXiv 2312.07443, `:959–1035` of
 `references/sbierski/text/sbierski2023c.txt`, a text extraction.
 
-* `hypDir p x`: the angular coordinate `ω` of `x` in the polar normal coordinates of `ℍ` centred at `p`, a unit vector of `V` (`hypDir_hypPolarMap`); `hypDir 0 x = ‖x‖⁻¹ • x`.
+* `hypDir p x`: the angular coordinate `ω` of `x` in the polar normal coordinates of `ℍ` centred at `p`, a unit vector of `V`; it is defined in `FlrwHyperbolicModel.Geometry`.
 * `sq_norm_fderiv_dir_le`: `|x|² |dω(b)|² ≤ h_x(b, b)`, (3.15) without the `dr²` part.
 * **`ofReal_mul_enorm_hypDir_le_arcLength`**: a piecewise smooth curve of the slice `{t} × ℍ` that stays at `sinh r > R` from `p` has length at least `a(t) R |ω(end) - ω(start)|`, for the chord of the unit sphere.
 
@@ -45,18 +45,6 @@ namespace WarpedProduct
 variable {V : Type w} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The angular coordinate -/
-
-/-- **The angle `ω` of `x` around `p`**: `x = T_p(sinh(r) ω)`, `T_p = hypTrans p`. It is `0` for `x = p`. -/
-def hypDir (p x : V) : V := ‖hypTrans (-p) x‖⁻¹ • hypTrans (-p) x
-
-@[simp] theorem hypTrans_zero_left (x : V) : hypTrans 0 x = x := by simp [hypTrans, boost_apply, hypPoint]
-
-@[simp] theorem hypDir_zero (x : V) : hypDir 0 x = ‖x‖⁻¹ • x := by rw [hypDir, neg_zero, hypTrans_zero_left]
-
-/-- It is the coordinate `ω` of `hypPolarMap` around `p`. -/
-theorem hypDir_hypPolarMap (p : V) (z : posLine × Metric.sphere (0 : V) 1) : hypDir p (hypTrans p (hypPolarMap z)) = z.2 := by
-  have h1 : 0 < Real.sinh z.1 := Real.sinh_pos_iff.2 z.1.2
-  rw [hypDir, hypTrans_neg_hypTrans, hypPolarMap, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_of_nonneg h1.le, inv_smul_smul₀ h1.ne']
 
 /-- `cosh r = √(1 + |T_p⁻¹ x|²)`, `r` the distance from `p`. -/
 theorem hypCosh_eq_hypW (p x : V) : hypCosh p x = hypW (hypTrans (-p) x) := by

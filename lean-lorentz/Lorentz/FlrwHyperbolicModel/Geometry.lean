@@ -12,6 +12,7 @@ lines of `references/sbierski/text/sbierski2023c.txt`, a text extraction.
 * **`hypForm_hypPolarMap_at`**: the same around any point `p`, by the isometry `hypTrans p`.
 * `hypTransDiffeo p`, **`hypForm_hypTrans`**: `x ↦ x + (√(1 + |x|²) + p·x/(1 + √(1 + |p|²))) p` is an analytic isometry that takes `0` to `p`. It is the Lorentz map `boost p` read on the hyperboloid (`boost_hypPoint`), and keeps
   `hypCosh` (`hypCosh_hypTrans`).
+* `hypDir p x`: the coordinate `ω` of `x` around `p` (`hypDir_hypPolarMap`); `hypDir 0 x = ‖x‖⁻¹ • x`.
 * `hypCosh_hypPolarMap`: `C(p, q) = cosh r`, `r` the radial coordinate of `q` around `p`.
 
 ## Hypothesis checklist
@@ -222,6 +223,20 @@ theorem hypCosh_hypPolarMap (p : V) (z : posLine × Metric.sphere (0 : V) 1) : h
   rw [h, hypCosh_zero_left, hypW, hypPolarMap, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_eq_abs, sq_abs, add_comm, ← Real.cosh_sq, Real.sqrt_sq (Real.cosh_pos _).le]
 
 end Polar
+
+/-! ### The direction from a point -/
+
+/-- **The angle `ω` of `x` around `p`**: `x = T_p(sinh(r) ω)`, `T_p = hypTrans p`. It is `0` for `x = p`. -/
+def hypDir (p x : V) : V := ‖hypTrans (-p) x‖⁻¹ • hypTrans (-p) x
+
+@[simp] theorem hypTrans_zero_left (x : V) : hypTrans 0 x = x := by simp [hypTrans, boost_apply, hypPoint]
+
+@[simp] theorem hypDir_zero (x : V) : hypDir 0 x = ‖x‖⁻¹ • x := by rw [hypDir, neg_zero, hypTrans_zero_left]
+
+/-- It is the coordinate `ω` of `hypPolarMap` around `p`. -/
+theorem hypDir_hypPolarMap (p : V) (z : posLine × Metric.sphere (0 : V) 1) : hypDir p (hypTrans p (hypPolarMap z)) = z.2 := by
+  have h1 : 0 < Real.sinh z.1 := Real.sinh_pos_iff.2 z.1.2
+  rw [hypDir, hypTrans_neg_hypTrans, hypPolarMap, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_of_nonneg h1.le, inv_smul_smul₀ h1.ne']
 
 end WarpedProduct
 

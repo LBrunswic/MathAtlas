@@ -9,7 +9,7 @@ quoted by the lines of `references/sbierski/text/sbierski2023c.txt`, a text extr
 > (`:749–785`) Consider […] K = −1 and without particle horizons. […] spherical normal coordinates centred at p […] u := r + τ. a) […] either i) lim u(γ(s)) = −∞ or ii) lim u(γ(s)) = u₀ > −∞ and lim r(γ(s)) = ∞ and
 > lim ω(γ(s)) = ω₀ ∈ S^{d−1}. b) In the case i) we have ⋃ I⁺(γ(s), M) = M. c) […] 1) If ω₁ = ω₂ and u₁ = u₂, then ⋃ I⁺(γ₁(s), M) = ⋃ I⁺(γ₂(s), M). 2) If ω₁ = ω₂ and u₁ < u₂, then ⋃ I⁺(γ₁(s), M) ⊇ ⋃ I⁺(γ₂(s), M).
 
-* `polarRadius p`, `polarAngle p`: `r` and `ω` around `p`; they invert the coordinates of (1.1) (`polar_hypPolarMap`). `flrwU a t₀ p = r + ∫_{t₀}^t dt'/a`; `exp_flrwU`: `e^u = Y₁ + |Y₂|`, `Y` the image point after the
+* `polarRadius p`, `hypDir p`: `r` and `ω` around `p`; they invert the coordinates of (1.1) (`polar_hypPolarMap`). `flrwU a t₀ p = r + ∫_{t₀}^t dt'/a`; `exp_flrwU`: `e^u = Y₁ + |Y₂|`, `Y` the image point after the
   boost that takes `p` to `0`.
 * **`flrwHyp_prop_3_8`**: the Proposition as printed, around any `p`, and the remark that follows it (`:787–793`), which the paper does not prove: two curves with the same union have the same `u₀` and `ω₀`.
 * `prop_3_8_ab`, `prop_3_8_b`, **`prop_3_8_c`**: the same for chronal curves, an open interval of times and `a` continuous; `⋃ I⁺(γ₁) ⊆ ⋃ I⁺(γ₂)` if and only if `ω₁ = ω₂` and `u₂ ≤ u₁`.
@@ -59,17 +59,12 @@ variable {V : Type w} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 /-- **The coordinate `r`** of the polar normal coordinates around `p`. -/
 def polarRadius (p x : V) : ℝ := Real.arsinh ‖hypTrans (-p) x‖
 
-/-- **The coordinate `ω`** of the polar normal coordinates around `p`, for `x ≠ p`. -/
-def polarAngle (p x : V) : V := ‖hypTrans (-p) x‖⁻¹ • hypTrans (-p) x
-
-theorem polarAngle_zero (x : V) : polarAngle 0 x = ‖x‖⁻¹ • x := by simp [polarAngle]
-
 /-- They are the coordinates `(r, ω)` in which the metric is `dr² + sinh²(r) g_{S^{d-1}}` (`hypForm_hypPolarMap_at`). -/
 theorem polar_hypPolarMap (p : V) (z : posLine × Metric.sphere (0 : V) 1) :
-    polarRadius p (hypTrans p (hypPolarMap z)) = z.1 ∧ polarAngle p (hypTrans p (hypPolarMap z)) = z.2 := by
+    polarRadius p (hypTrans p (hypPolarMap z)) = z.1 ∧ hypDir p (hypTrans p (hypPolarMap z)) = z.2 := by
   have h1 : 0 < Real.sinh z.1 := Real.sinh_pos_iff.2 z.1.2
   have h2 : ‖hypPolarMap z‖ = Real.sinh z.1 := by rw [hypPolarMap, norm_smul, norm_eq_of_mem_sphere, mul_one, Real.norm_of_nonneg h1.le]
-  rw [polarRadius, polarAngle, hypTrans_neg_hypTrans, h2, Real.arsinh_sinh]
+  rw [polarRadius, hypDir, hypTrans_neg_hypTrans, h2, Real.arsinh_sinh]
   exact ⟨rfl, by rw [hypPolarMap, inv_smul_smul₀ h1.ne']⟩
 
 /-! ### The boosts and the cones -/
@@ -135,11 +130,11 @@ theorem exp_flrwU (p : V) (z : J × V) : Real.exp (flrwU a t₀ p z) = (boost (-
   change (_ + _) * flrwRadius a t₀ z.1 = flrwRadius a t₀ z.1 * hypW _ + ‖flrwRadius a t₀ z.1 • hypTrans (-p) z.2‖
   rw [norm_smul, Real.norm_of_nonneg hρ.le, hypW]; ring
 
-theorem polarAngle_eq (a : ℝ → ℝ) (t₀ : ℝ) (p : V) (z : J × V) : polarAngle p z.2 = ‖(boost (-p) (coneMap a t₀ z)).2‖⁻¹ • (boost (-p) (coneMap a t₀ z)).2 := by
+theorem hypDir_eq (a : ℝ → ℝ) (t₀ : ℝ) (p : V) (z : J × V) : hypDir p z.2 = ‖(boost (-p) (coneMap a t₀ z)).2‖⁻¹ • (boost (-p) (coneMap a t₀ z)).2 := by
   have hρ := flrwRadius_pos (a := a) (t₀ := t₀) z.1
   rw [boost_coneMap]
   change _ = ‖flrwRadius a t₀ z.1 • hypTrans (-p) z.2‖⁻¹ • (flrwRadius a t₀ z.1 • hypTrans (-p) z.2)
-  rw [norm_smul, Real.norm_of_nonneg hρ.le, smul_smul, mul_inv, mul_right_comm, inv_mul_cancel₀ hρ.ne', one_mul, polarAngle]
+  rw [norm_smul, Real.norm_of_nonneg hρ.le, smul_smul, mul_inv, mul_right_comm, inv_mul_cancel₀ hρ.ne', one_mul, hypDir]
 
 variable {γ : ℝ → J × V} {P : ℝ × V} (p : V)
 
@@ -154,7 +149,7 @@ theorem IsConeLimit.tendsto_atBot (h : IsConeLimit a t₀ γ P) (h0 : P = 0) : T
 
 /-- **The second case**: the limit is a point `(e^{u₀}/2) (1, ω₀)` of the light cone, up to the boost of `p`. -/
 theorem IsConeLimit.tendsto_of_ne (h : IsConeLimit a t₀ γ P) (hP : ‖P.2‖ = P.1) (h0 : P ≠ 0) : ∃ (u₀ : ℝ) (ω₀ : V), ‖ω₀‖ = 1 ∧ P = boost p (nullPoint u₀ ω₀) ∧
-    Tendsto (fun s ↦ flrwU a t₀ p (γ s)) (𝓝[>] 0) (𝓝 u₀) ∧ Tendsto (fun s ↦ polarRadius p (γ s).2) (𝓝[>] 0) atTop ∧ Tendsto (fun s ↦ polarAngle p (γ s).2) (𝓝[>] 0) (𝓝 ω₀) := by
+    Tendsto (fun s ↦ flrwU a t₀ p (γ s)) (𝓝[>] 0) (𝓝 u₀) ∧ Tendsto (fun s ↦ polarRadius p (γ s).2) (𝓝[>] 0) atTop ∧ Tendsto (fun s ↦ hypDir p (γ s).2) (𝓝[>] 0) (𝓝 ω₀) := by
   set Q := boost (-p) P with hQ
   have hPQ : boost p Q = P := by have := boost_neg_boost (-p) P; rwa [neg_neg] at this
   have hQ0 : ‖Q.2‖ = Q.1 := norm_boost_eq (-p) hP
@@ -188,12 +183,12 @@ theorem IsConeLimit.tendsto_of_ne (h : IsConeLimit a t₀ γ P) (hP : ‖P.2‖ 
     refine (hu.add_atTop (tendsto_neg_atBot_atTop.comp h4)).congr fun s ↦ ?_
     change flrwU a t₀ p (γ s) + -flrwConformalTime a t₀ (γ s).1 = _
     rw [flrwU]; ring
-  · simp only [polarAngle_eq a t₀]
+  · simp only [hypDir_eq a t₀]
     exact (hs.norm.inv₀ hpos.ne').smul hs
 
 /-- The limits of `u` and `ω` give the limit in Minkowski space. -/
 theorem IsConeLimit.eq_nullPoint (h : IsConeLimit a t₀ γ P) (hP : ‖P.2‖ = P.1) {u₀ : ℝ} {ω₀ : V} (hu : Tendsto (fun s ↦ flrwU a t₀ p (γ s)) (𝓝[>] 0) (𝓝 u₀))
-    (hω : Tendsto (fun s ↦ polarAngle p (γ s).2) (𝓝[>] 0) (𝓝 ω₀)) : ‖ω₀‖ = 1 ∧ P = boost p (nullPoint u₀ ω₀) := by
+    (hω : Tendsto (fun s ↦ hypDir p (γ s).2) (𝓝[>] 0) (𝓝 ω₀)) : ‖ω₀‖ = 1 ∧ P = boost p (nullPoint u₀ ω₀) := by
   have h0 : P ≠ 0 := fun h0 ↦ not_tendsto_nhds_of_tendsto_atBot (h.tendsto_atBot p h0) _ hu
   obtain ⟨u₁, ω₁, h1, h2, h3, -, h4⟩ := h.tendsto_of_ne p hP h0
   rw [tendsto_nhds_unique hu h3, tendsto_nhds_unique hω h4]
@@ -269,7 +264,7 @@ include hJ h₀ hH
 theorem prop_3_8_ab (hc : IsChronalPast ha ha0 γ) (hend : ∀ x, ¬ IsPastEnd (Ioc 0 1) γ x) :
     (Tendsto (fun s ↦ flrwU a t₀ p (γ s)) (𝓝[>] 0) atBot ∧ futureUnion ha ha0 γ = univ) ∨
     ∃ (u₀ : ℝ) (ω₀ : V), ‖ω₀‖ = 1 ∧ Tendsto (fun s ↦ flrwU a t₀ p (γ s)) (𝓝[>] 0) (𝓝 u₀) ∧ Tendsto (fun s ↦ polarRadius p (γ s).2) (𝓝[>] 0) atTop ∧
-      Tendsto (fun s ↦ polarAngle p (γ s).2) (𝓝[>] 0) (𝓝 ω₀) := by
+      Tendsto (fun s ↦ hypDir p (γ s).2) (𝓝[>] 0) (𝓝 ω₀) := by
   haveI : CompleteSpace V := FiniteDimensional.complete ℝ V
   obtain ⟨P, h⟩ := hc.exists_isConeLimit hJ h₀
   by_cases h0 : P = 0
@@ -286,7 +281,7 @@ theorem prop_3_8_b (hc : IsChronalPast ha ha0 γ) (hend : ∀ x, ¬ IsPastEnd (I
 /-- **c), with its converse**: for two curves of the second kind, `⋃ I⁺(γ₁) ⊆ ⋃ I⁺(γ₂)` if and only if `ω₁ = ω₂` and `u₂ ≤ u₁`. -/
 theorem prop_3_8_c (hc₁ : IsChronalPast ha ha0 γ₁) (hend₁ : ∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) (hc₂ : IsChronalPast ha ha0 γ₂) (hend₂ : ∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x)
     {u₁ u₂ : ℝ} {ω₁ ω₂ : V} (hu₁ : Tendsto (fun s ↦ flrwU a t₀ p (γ₁ s)) (𝓝[>] 0) (𝓝 u₁)) (hu₂ : Tendsto (fun s ↦ flrwU a t₀ p (γ₂ s)) (𝓝[>] 0) (𝓝 u₂))
-    (hω₁ : Tendsto (fun s ↦ polarAngle p (γ₁ s).2) (𝓝[>] 0) (𝓝 ω₁)) (hω₂ : Tendsto (fun s ↦ polarAngle p (γ₂ s).2) (𝓝[>] 0) (𝓝 ω₂)) :
+    (hω₁ : Tendsto (fun s ↦ hypDir p (γ₁ s).2) (𝓝[>] 0) (𝓝 ω₁)) (hω₂ : Tendsto (fun s ↦ hypDir p (γ₂ s).2) (𝓝[>] 0) (𝓝 ω₂)) :
     futureUnion ha ha0 γ₁ ⊆ futureUnion ha ha0 γ₂ ↔ ω₁ = ω₂ ∧ u₂ ≤ u₁ := by
   haveI : CompleteSpace V := FiniteDimensional.complete ℝ V
   obtain ⟨P₁, h₁⟩ := hc₁.exists_isConeLimit hJ h₀
@@ -325,13 +320,13 @@ theorem flrwHyp_prop_3_8 (p : V) :
     (∀ γ, (flrwHyp V ha ha0).IsPiecewiseTimelike ∞ (Ioc 0 1) γ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ x) →
       -- a)
       (Tendsto (fun s ↦ flrwU a 1 p (γ s)) (𝓝[>] 0) atBot ∨ ∃ (u₀ : ℝ) (ω₀ : V), ‖ω₀‖ = 1 ∧ Tendsto (fun s ↦ flrwU a 1 p (γ s)) (𝓝[>] 0) (𝓝 u₀) ∧
-        Tendsto (fun s ↦ polarRadius p (γ s).2) (𝓝[>] 0) atTop ∧ Tendsto (fun s ↦ polarAngle p (γ s).2) (𝓝[>] 0) (𝓝 ω₀)) ∧
+        Tendsto (fun s ↦ polarRadius p (γ s).2) (𝓝[>] 0) atTop ∧ Tendsto (fun s ↦ hypDir p (γ s).2) (𝓝[>] 0) (𝓝 ω₀)) ∧
       -- b)
       (Tendsto (fun s ↦ flrwU a 1 p (γ s)) (𝓝[>] 0) atBot → ⋃ s ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ s} = univ)) ∧
     -- c)
     ∀ γ₁ γ₂, (flrwHyp V ha ha0).IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (flrwHyp V ha ha0).IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →
       ∀ (u₁ u₂ : ℝ) (ω₁ ω₂ : V), Tendsto (fun s ↦ flrwU a 1 p (γ₁ s)) (𝓝[>] 0) (𝓝 u₁) → Tendsto (fun s ↦ flrwU a 1 p (γ₂ s)) (𝓝[>] 0) (𝓝 u₂) →
-        Tendsto (fun s ↦ polarAngle p (γ₁ s).2) (𝓝[>] 0) (𝓝 ω₁) → Tendsto (fun s ↦ polarAngle p (γ₂ s).2) (𝓝[>] 0) (𝓝 ω₂) →
+        Tendsto (fun s ↦ hypDir p (γ₁ s).2) (𝓝[>] 0) (𝓝 ω₁) → Tendsto (fun s ↦ hypDir p (γ₂ s).2) (𝓝[>] 0) (𝓝 ω₂) →
         (ω₁ = ω₂ → u₁ = u₂ → ⋃ s ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₁ s} = ⋃ s ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₂ s}) ∧
         (ω₁ = ω₂ → u₁ < u₂ → ⋃ s ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₂ s} ⊆ ⋃ s ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₁ s}) ∧
         -- the remark after the statement
@@ -353,7 +348,7 @@ theorem flrwHyp_prop_3_8 (p : V) :
 /-- **The form that the proof of Theorem 1.6 uses, one curve**: the futures of its points cover the spacetime, or the direction of its space part has a limit `ω`. -/
 theorem flrwHyp_tif_dichotomy (hγ : (flrwHyp V ha ha0).IsPiecewiseTimelike ∞ (Ioc 0 1) γ) (hend : ∀ x, ¬ IsPastEnd (Ioc 0 1) γ x) :
     ⋃ t ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ t} = univ ∨ ∃ ω₀ : V, ‖ω₀‖ = 1 ∧ Tendsto (fun s ↦ ‖(γ s).2‖⁻¹ • (γ s).2) (𝓝[>] 0) (𝓝 ω₀) := by
-  simp only [← polarAngle_zero]
+  simp only [← hypDir_zero]
   exact (prop_3_8_ab ordConnected_posLine one_mem_posLine ((hasNoHorizon_iff ha ha0).2 hH) 0 (isChronalPast_of_isPiecewiseTimelike (by simp) hγ) hend).imp And.right
     fun ⟨_, ω₀, h1, _, _, h2⟩ ↦ ⟨ω₀, h1, h2⟩
 
@@ -363,7 +358,7 @@ theorem flrwHyp_tif_comparable (hγ₁ : (flrwHyp V ha ha0).IsPiecewiseTimelike 
     (h₁ : Tendsto (fun s ↦ ‖(γ₁ s).2‖⁻¹ • (γ₁ s).2) (𝓝[>] 0) (𝓝 ω₀)) (h₂ : Tendsto (fun s ↦ ‖(γ₂ s).2‖⁻¹ • (γ₂ s).2) (𝓝[>] 0) (𝓝 ω₀)) :
     ⋃ t ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₂ t} ∨
       ⋃ t ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, (flrwHyp V ha ha0).causality.Iplus ⊤ {γ₁ t} := by
-  simp only [← polarAngle_zero] at h₁ h₂
+  simp only [← hypDir_zero] at h₁ h₂
   have hH' := (hasNoHorizon_iff ha ha0).2 hH
   have hJ := ordConnected_posLine
   have h1 := one_mem_posLine
