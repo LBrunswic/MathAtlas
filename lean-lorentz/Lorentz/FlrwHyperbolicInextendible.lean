@@ -36,8 +36,8 @@ Programme target T-loc-flrw-hyperbolic-inextendible (`programme/roadmap.toml`; l
 ## SCOPE (disclosed)
 
 * Nothing is said about the future: `IsPastCkInextendible` is about `∂⁻ι(M)` only, for the time orientation by `∂_t`. Neither « `C⁰`-inextendible » (Definition 1.2) nor « future `C⁰`-inextendible » is stated here, and the paper does not
-  claim them in this theorem.
-* That the spacetimes of the theorem have a `C⁰`-extension at all is not shown.
+  claim them in this theorem. If `∫^∞ a/√(1 + a²) dt = ∞` there is no `C⁰`-extension at all: `flrw_hyp_inextendible`, in `Lorentz.FlrwInextendibleBoth`.
+* Without this condition, whether the spacetimes of the theorem have a `C⁰`-extension is not decided.
 * The last hypothesis cannot be dropped. For a limit in `]0, ∞[` (Galloway and Ling, `:203–222`) the spacetime is past `C⁰`-extendible: this is `Lorentz.FlrwExtendible`, so among the scale factors for which `a(t) e^{∫_t^1 dt'/a}` has a limit
   in `]0, ∞]` the last hypothesis is also necessary (`flrwHyp_isPastCkInextendible_iff`). When the limit is `0`, or there is none, nothing is decided; the paper names the bounded case without a limit as open (`:223–226`).
 * Not here: `K = 0`, compact quotients of `ℍ^d`; for `d = 1` see `Lorentz.FlrwLineExtendible`.

@@ -24,7 +24,7 @@ Programme target T-loc-flrw-future-divergence (`programme/roadmap.toml`; layer 3
 * Completeness of the timelike geodesics is not proved.
 * The paper has the future `C⁰`-inextendibility from the completeness of the timelike geodesics, by a theorem of its [5], which asks global hyperbolicity and not that the spacetime is future one-connected. Here
   `flrw_futureBoundary_eq_empty` asks it; the package has it for `K = 1` in dimension `d ≥ 2`, and for `K = 0, -1` in every dimension. So the circle, `K = 1` and `d = 1`, is not covered.
-* « No `C⁰`-extension at all » is T-loc-flrw-c0-inextendible-both.
+* « Future `C⁰`-inextendible » as a definition, and « no `C⁰`-extension at all », are in `Lorentz.FlrwInextendibleBoth`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

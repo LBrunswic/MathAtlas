@@ -36,8 +36,8 @@ Programme target T-loc-flrw-c0-inextendible (`programme/roadmap.toml`; layer 3, 
 ## SCOPE (disclosed)
 
 * Nothing is said about the future: `IsPastCkInextendible` is about `∂⁻ι(M)` only, for the time orientation by `∂_t`. The paper claims no more, and neither « `C⁰`-inextendible » (Definition 1.2) nor « future
-  `C⁰`-inextendible » is stated here. Whether these spacetimes have a `C⁰`-extension with a future boundary is not decided.
-* That the spacetimes of the theorem have a `C⁰`-extension at all is not shown. By Lemma 1.8 of the paper, not used here, one would have a future boundary point.
+  `C⁰`-inextendible » is stated here. If `∫^∞ a/√(1 + a²) dt = ∞` they have no `C⁰`-extension at all: `flrw_sphere_inextendible`, in `Lorentz.FlrwInextendibleBoth`.
+* Without this condition, whether they have a `C⁰`-extension is not decided. By Lemma 1.8 of the paper (`TimeOrientation.IsExtensionOfClass.boundary_nonempty`, not used here) one would have a future boundary point.
 * Not here: `K = -1` (Theorem 1.6, `Lorentz.FlrwHyperbolicInextendible`), and the extensions for `d = 1` (`:171–202`, `Lorentz.FlrwLineExtendible`). Other compact space forms are outside the theorem as printed; its proof needs a future one-connected spacetime.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

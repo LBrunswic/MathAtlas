@@ -1,0 +1,89 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-c0-inextendible-both",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwInextendibleBoth.lean",
+  "scaffold/LorentzScaffold/FlrwInextendibleBoth/Lemma.lean",
+  "scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-c0-inextendible-both/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on all declarations of the modules: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/pdf/sbierski2023c.pdf, page 4, and text/sbierski2023c.txt:226-240 (Lemma 1.8 and the sentences before it), :126-150 (Definitions 1.2-1.4)",
+ "statements": [
+  {
+   "what": "Lemma 1.8: an extension (Definition 1.2) has a future or a past boundary point; every class C^k, no connectedness",
+   "decls": [
+    "Lorentz.TimeOrientation.IsExtensionOfClass.boundary_nonempty"
+   ]
+  },
+  {
+   "what": "Definitions 1.2 and 1.4: C^k-inextendible, future C^k-inextendible",
+   "decls": [
+    "Lorentz.TimeOrientation.IsInextendibleOfClass",
+    "Lorentz.TimeOrientation.IsFutureCkInextendible"
+   ]
+  },
+  {
+   "what": "the sentence before Lemma 1.8: future and past inextendible, then inextendible; with the converse; and the notion of 1507.00601 for a smooth metric",
+   "decls": [
+    "Lorentz.TimeOrientation.IsFutureCkInextendible.isInextendibleOfClass",
+    "Lorentz.TimeOrientation.isInextendibleOfClass_iff",
+    "Lorentz.TimeOrientation.IsInextendibleOfClass.isCkInextendible"
+   ]
+  },
+  {
+   "what": "future C^0-inextendible, a > 0 continuous, int^oo a/sqrt(a^2+1) = oo, no hypothesis at t -> 0: K = 1 (d >= 2), K = 0, K = -1 (every dimension)",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_isFutureCkInextendible",
+    "Lorentz.WarpedProduct.flrwFlat_isFutureCkInextendible",
+    "Lorentz.WarpedProduct.flrwHyp_isFutureCkInextendible"
+   ]
+  },
+  {
+   "what": "no C^0-extension at all (Definition 1.2), a of class C^2, d >= 2: hypotheses of Theorem 1.5 (K = 1) or 1.6 (K = -1), and the integral condition",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_sphere_inextendible",
+    "Lorentz.WarpedProduct.flrw_hyp_inextendible"
+   ]
+  },
+  {
+   "what": "the same in the package's notion (IsCkInextendible 0, Definition 2.15 of 1507.00601, as for Minkowski and Schwarzschild), a smooth",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_sphere_isCkInextendible",
+    "Lorentz.WarpedProduct.flrw_hyp_isCkInextendible"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.flrw_sphere_inextendible_instance",
+   "what": "K = 1, d = 3, a = t: every hypothesis, both notions"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.flrw_hyp_inextendible_instance",
+   "what": "K = -1, d = 3, a = t^2: every hypothesis, both notions. The integral diverges: the integrand t^2/sqrt(t^4+1) tends to 1 and is >= 1/sqrt 2 for t >= 1 (futureComplete_sq)"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.milne_future_only",
+   "what": "a = t over H^3: future C^0-inextendible, and not C^0-inextendible"
+  }
+ ],
+ "findings": [],
+ "comparison_with_page_4": "The paper prints no corollary on FLRW spacetimes. It prints (1) that the integral condition gives future timelike geodesic completeness (Theorem 3.5 of [14]), hence future C^0-inextendibility by [5]; (2) that future and past C^0-inextendible give C^0-inextendible; (3) Lemma 1.8. (2) and (3) are stated as printed. Of (1), the conclusion is stated for K = 1 (d >= 2), 0, -1, and the completeness is not. The paper's sentence opens with « It is shown in Theorem 3.5 of [14] that »: its route, completeness and then [5], needs no future one-connectedness; ours does, so the circle (K = 1, d = 1), which the sentence includes, is not covered. The two FLRW theorems combine (1), (2) and Theorems 1.5, 1.6.",
+ "questions": [],
+ "not_proved": [
+  "the exact criterion in dimension 1 + 1 for bounded a (optional in the dispatch): dropped",
+  "future timelike geodesic completeness",
+  "K = 0 in both directions: no theorem on the past",
+  "future C^0-inextendibility for the circle (K = 1, d = 1): the proof needs future one-connectedness"
+ ],
+ "kb_proposals": [
+  "---\nid: 0106\ntitle: \"Two notions of inextendible: conclude the weaker-hypothesis one first, then transfer\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `IsCkInextendible` (1507.00601, Definition 2.15) needs a smooth metric and connected manifolds. For a metric of class C^2 it holds for no reason. `IsInextendibleOfClass l k` (2312.07443, Definition 1.2) has the class `l` as a parameter: prove that one, with the setting and `IsCkMetric l` as conjuncts, and get the other with `l = top` by `IsInextendibleOfClass.isCkInextendible`.\n- An extension in the sense of Definition 1.2 need not be connected. To use `exists_timelikeCurve_leaving_of_isOpen`, restrict to the connected component of a boundary point: open, and it meets `range iota`.\n- `IsFutureCkInextendible.isInextendibleOfClass` closes « no extension at all » from one theorem for each time direction.\n"
+ ],
+ "notes": "No ledger for this paper, no mark. Theorem.lean imports Lorentz.FlrwFutureDivergence (strict). Universes: the extensions are quantified over Type u', Type v' in IsInextendibleOfClass; in IsCkInextendible they are in the universe of the spacetime, as before."
+}

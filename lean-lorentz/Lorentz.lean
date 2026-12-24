@@ -89,6 +89,7 @@ import Lorentz.FlrwHyperbolicInextendible
 import Lorentz.FlrwLineExtendible
 import Lorentz.FlrwExtendible
 import Lorentz.FlrwFutureDivergence
+import Lorentz.FlrwInextendibleBoth
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible

@@ -1,0 +1,186 @@
+{
+ "target": "T-loc-flrw-c0-inextendible-both",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwInextendibleBoth: success, 3880 jobs. Then in /tmp, with the lists applied: the three files at their final module names, the root Lorentz.lean (no name clash) and the three strict files whose docstrings change, all with warningAsError; the edited probe, 27 declarations, standard axioms; check_lean."
+ },
+ "checks": {
+  "Lemma 1.8": "PDF page 4: (M, g) time-oriented, ι a C⁰-extension, then ∂⁺ι(M) ∪ ∂⁻ι(M) ≠ ∅. boundary_nonempty is this, for IsExtensionOfClass (Definition 1.2) of any class, with the two sets of Definition 1.3. The proof takes the component of a point of ∂ι(M): it is open and meets ι(M), so Metric.exists_timelikeCurve_leaving_of_isOpen applies in it; the part of the curve in ι(M) lifts and is future or past directed.",
+  "against Lemma 2.17": "IsCkExtension.exists_timelikeCurve_leaving of the strict library is for connected manifolds and a smooth metric and gives a curve, not a boundary point. Both rest on the same exists_timelikeCurve_leaving_of_isOpen; nothing is proved twice. An IsCkExtension is an IsExtensionOfClass with l = ⊤, so the new lemma covers it.",
+  "future and past, then inextendible": "As printed (:235-236), for every class C^k and in any two universes for the extensions; the converse is trivial and is there.",
+  "flrw_sphere_inextendible, flrw_hyp_inextendible": "d ≥ 2, a > 0 of class C², no particle horizons, for K = -1 the growth, and the integral condition in the printed form, written out and not behind FutureComplete. The a → 0 of the class of Theorems 1.5 and 1.6 is left out in both: a weaker hypothesis, so a stronger theorem. Beside the conclusion: IsSettingManifold, dimension d + 1, IsCkMetric 2. So it does not hold for want of a setting. The extension is in any two universes u', v'. check_lean has the K = -1 statement with Definition 1.2 written out.",
+  "IsCkInextendible 0": "Definition 2.15 of 1507.00601, with a smooth, the setting, connectedness and IsCkMetric ∞ beside it. Obtained with l = ⊤, for which the two directions are proved again from the general theorems, not from the case l = 2: right, since the class l is a hypothesis on the metric. Its extensions are in the universe of the spacetime, which the strict library shows to be no restriction.",
+  "the future": "K = 1 for n ≥ 2, K = 0 for a complete space, K = -1 for finite dimension; a continuous; no condition for t → 0. Definition 1.4 is stated with the sentence that it is empty when the metric is not of class C^l.",
+  "instances": "a = t over S³ and a = t² over ℍ³, every hypothesis a conjunct, a → 0 too, both notions. t²/√(t⁴ + 1) ≥ 1/√2 for t ≥ 1.",
+  "milne_future_only": "a = t over ℍ³ is future inextendible and is not inextendible; the extension is Minkowski space, with the origin as a past boundary point. It has a → 0 and no particle horizons, so it is the growth that cannot be dropped (check_lean).",
+  "the circle": "The paper's sentence: the integral condition gives completeness (Theorem 3.5 of [14], for any complete fibre, dimension ≥ 1 by its footnote 9), then future C⁰-inextendibility by [5]. It includes K = 1, d = 1. The proof here needs future one-connectedness, which the cylinder does not have. Said in the SCOPE, fairly: the limit is ours, not the paper's.",
+  "no corollary in the paper": "True: page 4 has the two sentences and Lemma 1.8, and no statement on FLRW spacetimes in both directions. The file says that its theorems are the conjunction.",
+  "duplication": "connectedSpace_posLine and connectedSpace_unitSphere are not in the strict library. IsInextendibleOfClass is not IsCkInextendible under another name: another class of metrics, no connectedness; the relation is proved."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean, checklist",
+   "what": "« a → 0 » is listed for K = -1 only; it is in the class of both theorems and is dropped in both. It is a weaker hypothesis, marked ✓.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean, checklist, « the future alone »",
+   "what": "« ⚠ weakened » for d ≥ 2, K = 1: the statement is narrower than the paper's sentence, not weaker in its hypotheses.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean, milne_future_only in the header",
+   "what": "« the hypotheses for t → 0 cannot be dropped »: the example shows it for the growth only.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean, SCOPE",
+   "what": "The future statements are empty too for a fibre that is a point, and for K = 0 in infinite dimension.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz/FlrwInextendible.lean, Lorentz/FlrwHyperbolicInextendible.lean, Lorentz/FlrwFutureDivergence/Fibres.lean, README.md",
+   "what": "They leave the future, or « no extension at all », open.",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "check_lean: two examples; not in the edits. Edits and graduation: docstrings, imports, Markdown."
+ ],
+ "for_the_author": [],
+ "for_the_master": [
+  "Write probe.log after the graduation; there is none.",
+  "The temporary directory /tmp/aud19.vdNEfT can be removed; it holds copies and links only."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "So the hypotheses for `t → 0` cannot be dropped for `K = -1`.",
+   "new": "It has `a → 0` and no particle horizons; so for `K = -1` the growth\n  `a(t) exp ∫_t^1 dt'/a → ∞` cannot be dropped from `flrw_hyp_inextendible`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "| `K = -1`: `a → 0` (Theorem 1.6) | ✓ not used, so not asked |",
+   "new": "| `a → 0` (`:115–116`, in the class of both theorems) | ⚠ weakened: not used, so not asked |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "| the future alone, no restriction on `d` | ⚠ weakened: `d ≥ 2` for `K = 1`; every dimension for `K = 0, -1` |",
+   "new": "| the future alone, no restriction on `d` | ⚠ narrower than the paper's sentence: `d ≥ 2` for `K = 1`; every `d ≥ 1` for `K = 0, -1` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "`IsFutureCkInextendible l k` holds for no reason. The theorems in both directions give it as conjuncts.",
+   "new": "`IsFutureCkInextendible l k` holds for no reason, and so it does for a fibre that\n  is a point or, for `K = 0`, of infinite dimension. The theorems in both directions give the setting as conjuncts."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "/-- **`K = 1`: no `C⁰`-extension at all.** `d ≥ 2`; `a : ]0, ∞[ → ]0, ∞[` of class C², `∫₀¹ dt/a = ∞` (Theorem 1.5) and",
+   "new": "/-- **`K = 1`: no `C⁰`-extension at all.** `d ≥ 2`; `a : ]0, ∞[ → ]0, ∞[` of class C², `∫₀¹ dt/a = ∞` (Theorem 1.5; the `a → 0` of its class is not used) and"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth.lean",
+   "old": "import LorentzScaffold.FlrwInextendibleBoth.Theorem\n",
+   "new": "import Lorentz.FlrwInextendibleBoth.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "old": "import LorentzScaffold.FlrwInextendibleBoth.Lemma\n",
+   "new": "import Lorentz.FlrwInextendibleBoth.Lemma\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible-both/Probe.lean",
+   "old": "import LorentzScaffold.FlrwInextendibleBoth\n",
+   "new": "import Lorentz.FlrwInextendibleBoth\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible-both/Probe.lean",
+   "old": "unless (`LorentzScaffold.FlrwInextendibleBoth).isPrefixOf",
+   "new": "unless (`Lorentz.FlrwInextendibleBoth).isPrefixOf"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwFutureDivergence\n",
+   "new": "import Lorentz.FlrwFutureDivergence\nimport Lorentz.FlrwInextendibleBoth\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwInextendible.lean",
+   "old": "is stated here. Whether these spacetimes have a `C⁰`-extension with a future boundary is not decided.\n* That the spacetimes of the theorem have a `C⁰`-extension at all is not shown. By Lemma 1.8 of the paper, not used here, one would have a future boundary point.",
+   "new": "is stated here. If `∫^∞ a/√(1 + a²) dt = ∞` they have no `C⁰`-extension at all: `flrw_sphere_inextendible`, in `Lorentz.FlrwInextendibleBoth`.\n* Without this condition, whether they have a `C⁰`-extension is not decided. By Lemma 1.8 of the paper (`TimeOrientation.IsExtensionOfClass.boundary_nonempty`, not used here) one would have a future boundary point."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible.lean",
+   "old": "claim them in this theorem.\n* That the spacetimes of the theorem have a `C⁰`-extension at all is not shown.",
+   "new": "claim them in this theorem. If `∫^∞ a/√(1 + a²) dt = ∞` there is no `C⁰`-extension at all: `flrw_hyp_inextendible`, in `Lorentz.FlrwInextendibleBoth`.\n* Without this condition, whether the spacetimes of the theorem have a `C⁰`-extension is not decided."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwFutureDivergence/Fibres.lean",
+   "old": "* « No `C⁰`-extension at all » is T-loc-flrw-c0-inextendible-both.",
+   "new": "* « Future `C⁰`-inextendible » as a definition, and « no `C⁰`-extension at all », are in `Lorentz.FlrwInextendibleBoth`."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not future inextendible. False for `d = 1`",
+   "new": "Nothing on the future: see `Lorentz.FlrwInextendibleBoth`. False for `d = 1`"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not future inextendible. For a limit in `]0, ∞[` see",
+   "new": "Nothing on the future: see `Lorentz.FlrwInextendibleBoth`. For a limit in `]0, ∞[` see"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.FlrwOneConnected.*` |",
+   "new": "| `Lorentz.FlrwInextendibleBoth.*` | Sbierski 2312.07443, Lemma 1.8: an extension has a future or a past boundary point (`IsExtensionOfClass.boundary_nonempty`), no connectedness; so future and past `C^k`-inextendible give `C^k`-inextendible (`IsFutureCkInextendible.isInextendibleOfClass`), and, for a smooth metric, the notion of 1507.00601. FLRW spacetimes with `∫^∞ a/√(1 + a²) dt = ∞`: future `C⁰`-inextendible for `K = 1`, `d ≥ 2`, and `K = 0, -1`, with no condition for `t → 0`; with the hypotheses of Theorem 1.5 or 1.6, no `C⁰`-extension at all (`flrw_sphere_inextendible`, `flrw_hyp_inextendible`); instances `a(t) = t` over `S³`, `a(t) = t²` over `ℍ³`; `a(t) = t` over `ℍ³` is inextendible to the future only. Not the circle, and nothing on the past for `K = 0` |\n| `Lorentz.FlrwOneConnected.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "when the natural coordinates are not smooth, build them on a smooth scale factor near the given one.\n",
+   "new": "when the natural coordinates are not smooth, build them on a smooth scale factor near the given one.\nThere are two notions of « no extension »: `IsInextendibleOfClass l k` (2312.07443, Definition 1.2), for a metric of class C^l and with no connectedness, and `IsCkInextendible k` (1507.00601, Definition 2.15), for a smooth metric. Prove the\nfirst, from one theorem for each direction of time (`IsFutureCkInextendible.isInextendibleOfClass`, `Lorentz/FlrwInextendibleBoth/Lemma.lean`); it gives the second by `IsInextendibleOfClass.isCkInextendible`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |\n",
+   "new": "| [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |\n| [0106](entries/0106-two-notions-of-inextendible.md) | pattern | Two notions of inextendible: prove the one with the class of the metric as a parameter, then transfer |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth.lean",
+   "to": "lean-lorentz/Lorentz/FlrwInextendibleBoth.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Lemma.lean",
+   "to": "lean-lorentz/Lorentz/FlrwInextendibleBoth/Lemma.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendibleBoth/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/FlrwInextendibleBoth/Theorem.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0106-two-notions-of-inextendible.md",
+   "content": "---\nid: 0106\ntitle: \"Two notions of inextendible: prove the one with the class of the metric as a parameter, then transfer\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `IsCkInextendible` (1507.00601, Definition 2.15) is about extensions of a smooth metric, on connected manifolds. For a metric that is only of class C² it holds for no reason. `IsInextendibleOfClass l k` (2312.07443, Definition 1.2) has the class `l` as a parameter: prove that one, with the setting and `IsCkMetric l` as conjuncts, and get the other with `l = ⊤` by `IsInextendibleOfClass.isCkInextendible`.\n- An extension in the sense of Definition 1.2 need not be connected. To use `exists_timelikeCurve_leaving_of_isOpen`, restrict to the connected component of a boundary point: it is open and meets `range ι`.\n- `IsFutureCkInextendible.isInextendibleOfClass` gives « no extension at all » from one theorem for each direction of time; `isInextendibleOfClass_iff` is the converse too.\n- An example that is inextendible in one direction only shows which hypotheses belong to which direction: `milne_future_only`.\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the lists are applied in order."
+ ],
+ "check_lean": "import Lorentz.FlrwInextendibleBoth\nopen Set Lorentz Topology Module Filter MeasureTheory Lorentz.WarpedProduct\nopen scoped Manifold ContDiff Lorentz.WarpedProduct\nset_option maxSynthPendingDepth 3\nuniverse u' v'\n\n/-- `flrw_hyp_inextendible` with Definition 1.2 written out: there is no smooth isometric embedding with a non-empty boundary in a manifold of the same dimension with a continuous metric. -/\nexample {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (hH : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (a t)⁻¹ = ⊤)\n    (hgrow : Tendsto (fun t ↦ a t * Real.exp (∫ s in t..1, (a s)⁻¹)) (𝓝[>] 0) atTop) (hD : Tendsto (fun T ↦ ∫ t in (1 : ℝ)..T, a t / √(a t ^ 2 + 1)) atTop atTop)\n    (E' : Type u') [NormedAddCommGroup E'] [NormedSpace ℝ E'] (M : Type v') [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') ∞ M] [IsManifold 𝓘(ℝ, E') 1 M]\n    [T2Space M] [SecondCountableTopology M] (gM : Metric E' M) (ι : posLine × EuclideanSpace ℝ (Fin d) → M)\n    (hdim : finrank ℝ E' = d + 1) (hs : ContMDiff 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ∞ ι) (he : IsEmbedding ι)\n    (hi : ∀ x v w, gM.val (ι x) (mfderiv 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ι x v) (mfderiv 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) 𝓘(ℝ, E') ι x w) =\n      (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).val x v w) : frontier (range ι) = ∅ := by\n  obtain ⟨s1, s2, s3, s4⟩ := flrw_hyp_inextendible.{u', v'} hd haC ha0 hH hgrow (by simpa only [add_comm] using hD)\n  by_contra hne\n  exact s4 E' M gM ι ⟨s1, s3, ⟨inferInstance, inferInstance, inferInstance, by omega⟩, hs, he, hi, nonempty_iff_ne_empty.2 hne, by rw [s2, hdim], gM.contMDiff_zero⟩\n\n/-- Without the growth `flrw_hyp_inextendible` is false. -/\nexample : ¬ ∀ (d : ℕ) (_ : 2 ≤ d) (a : ℝ → ℝ) (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (_ : Tendsto a (𝓝[>] 0) (𝓝 0)) (_ : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (a t)⁻¹ = ⊤)\n    (_ : FutureComplete a), TimeOrientation.IsInextendibleOfClass.{0, 0, 0, 0} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := fun H ↦\n  milne_future_only.2 (H 3 (by norm_num) id contDiffOn_id (fun _ ht ↦ ht) (tendsto_id.mono_left nhdsWithin_le_nhds) noParticleHorizons_id futureComplete_id)\n\n#print axioms flrw_sphere_isCkInextendible\n#print axioms flrw_hyp_isCkInextendible\n#print axioms milne_future_only\n",
+ "scope": "git status of lean-lorentz: only the three files and the campaign directory of the target.",
+ "not_run": "make check of the package."
+}
