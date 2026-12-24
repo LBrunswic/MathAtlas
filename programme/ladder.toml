@@ -1272,7 +1272,7 @@ dual = "Causal.Causality.dual_stronglyCausal"
 id = "strongly_causal_open"
 lean = "Causal.Causality.StronglyCausalOpen"
 label = "def:strongly_causal_spacetime"
-what = "every neighbourhood of every point contains an OPEN neighbourhood causally convex in M (the literal reading through defi:convexite_causale; auxiliary since DEC-7)"
+what = "every neighbourhood of every point contains an open neighbourhood causally convex in M (the literal reading through defi:convexite_causale; auxiliary since DEC-7)"
 dual = "Causal.Causality.dual_stronglyCausalOpen"
 
 [[property]]
@@ -1971,6 +1971,9 @@ dual = "Causal.Causality.dual_inextensibleNestedOn_iff"
 # developments of one datum over a geometry. It reads no single causality, and it is no property of the
 # geometry (over one geometry some classes have it and others do not), so it fits no sort. DEC-162 made
 # its fixed-background counterpart, local_uniqueness, an edge hypothesis too.
+# The last two, avoids_loop_points and chronal_detour (T-abs-cauchy-causal, 2026-12-24), read an open set W, and
+# the second a point, besides the causality. At W = M avoids_loop_points reads C alone, and it is still kept out
+# of the nodes: where it is used, with a Cauchy surface, it is is_causal. Their block, below, has the rest.
 
 [[edge_hypothesis]]
 id = "slice_restart"
@@ -5817,6 +5820,72 @@ under = "S a Cauchy surface of M (DEC-14; Causal.Causality.IsCauchySurface, coun
 standing = ["T1", "second_countable"]
 status = "checked"
 
+# ---- no null cut (T-lad-cauchy-causal, part (2), 2026-12-24; Causal/ChartReentry.lean, ETT layer; the causal
+# core of Sbierski 2312.07443, Prop 2.6). « No null cut »: x ≤_W y and x ≪ y give x ≪_W y, for every open W
+# and all x, y. It is written in words: no definition of lean-causal states it. The only one is
+# Lorentz.HasLocalNullCones (lean-lorentz, Lorentz/FlrwHyperbolicNull/Open.lean), and a ladder name resolves in
+# lean-causal/Causal. So it is no id, and no [[open]] entry can name it.
+# * It is to be a node of sort causality, not an edge hypothesis: it reads C alone, as locally_push_up does.
+#   Read off the statement: it is its own time reversal; it gives the same with ≪_U in place of ≪, for
+#   W ⊆ U; it holds where ≪ is empty; and with it x ≪ x gives x ≪_W x in every open W containing x.
+# * None of the nodes the static closed cylinder has gives it. The cylinder ℝ × ℝ/4ℤ is globally hyperbolic,
+#   tarentin, causally arc-connected and has push-up, and « no null cut » fails there for a strip W
+#   (Causal.ChartReentryCylinder.reentry, last conjunct, at one point x of the strip). Its chronal neighbours
+#   are Causal.staticCausality.chronalNeighbours. By hand, not in Lean: the plane ℝ^{1,1} less
+#   a point has it and is not future_one_connected. Whether future_one_connected gives it is not known.
+# * Layer 3, in lean-lorentz: Minkowski space (Lorentz.minkowskiTime_hasLocalNullCones) and the FLRW
+#   spacetimes with K = -1 (Lorentz.flrw_hyp_hasLocalNullCones).
+# The witnesses take any open W in place of M, with the four properties on W; the entries are W = M
+# (Causal.Causality.globallyHyperbolicOn_top, tarentinOn_top, pushUpOn_top; causal arc-connectedness is
+# already the form at ⊤). They ask « no null cut » at one open V and one point s only.
+#
+# (hpu : C.PushUpOn W) (hsr : C.lt W s r) (hnull : ∀ x, C.le V s x → C.lt W s x → C.lt V s x) ⊢
+# Disjoint (C.Jplus V {s} \ C.Iplus V {s}) (C.Jplus W {r} \ C.Iplus W {r}). No instance.
+[[consequence]]
+at = "push_up"
+statement = "if s ≪ r, the null cone J⁺_V(s) ∖ I⁺_V(s) of s in an open V does not meet the null cone J⁺(r) ∖ I⁺(r) of r"
+witness = "Causal.Causality.disjoint_null_of_lt_imp"
+under = "V an open set of M; no null cut at V and s, in words (no node, no edge hypothesis): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
+status = "checked"
+
+# [T2Space M] (hG : C.GloballyHyperbolicOn W) (hT : C.TarentinOn W) (hC : C.CausallyArcConnectedOn W)
+# (hVW : V ≤ W) (hcl : closure (C.diamond V s z) ⊆ V) ⊢ IsCompact (C.diamond V s z). V is any open set,
+# neither causally convex nor globally hyperbolic. The next two entries use the lemma
+# behind it, Causal.Causality.GloballyHyperbolicOn.closure_diamond_subset_Jplus.
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin", "causally_arc_connected"]
+statement = "a diamond J_V(s, z) of an open V whose closure in M stays in V is compact"
+witness = "Causal.Causality.GloballyHyperbolicOn.isCompact_diamond_of_closure_subset"
+under = "V an open set of M; the closure of J_V(s, z) is in V (hcl)"
+standing = ["T2"]
+status = "checked"
+
+# [T2Space M] (hG) (hT) (hC) (hpu : C.PushUpOn W) (hVW : V ≤ W) (hsr : C.le W s r) {A : Set M}
+# (hcl : ∀ z ∈ A, closure (C.diamond V s z) ⊆ V) (hnull : the two null cones are disjoint) ⊢
+# C.Jplus W {r} ∩ C.Jplus V {s} ∩ A ⊆ C.Jplus V {r}. Sharp in hnull: the closed cylinder, where the rest holds
+# (Causal.ChartReentryCylinder.reentry).
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin", "causally_arc_connected", "push_up"]
+statement = "Sbierski 2312.07443 Prop 2.6 for an open V, on the null cones: for s ≤ r, J⁺(r) ∩ J⁺_V(s) ∩ A ⊆ J⁺_V(r), i.e. the future of r does not leave V and come back in J⁺_V(s) ∩ A"
+witness = "Causal.Causality.GloballyHyperbolicOn.Jplus_inter_subset_of_disjoint_null"
+under = "V an open set of M; A a set of points z such that the closure of J_V(s, z) is in V (hcl); the null cones J⁺_V(s) ∖ I⁺_V(s) and J⁺(r) ∖ I⁺(r) do not meet (hnull), which for s ≪ r no null cut gives (the entry at push_up)"
+standing = ["T2"]
+status = "checked"
+
+# The same with (hsr : C.lt W s r) and (hnull : ∀ x, C.le V s x → C.lt W s x → C.lt V s x). Sharp in hnull (the
+# closed cylinder) and in hcl: in the plane ℝ^{1,1} less a half-line, every other hypothesis holds and the
+# conclusion fails (Causal.ChartReentryWall.reentry). The forms for a chart of an extension, for both
+# boundaries, are Causal.image_Jplus_inter_subset_of_lt_imp and Causal.image_Jminus_inter_subset_of_lt_imp, no
+# entry; their hypotheses hold together on a half-space of Minkowski space
+# (Causal.ChartReentryMinkowski.instance_pastBoundaryChart).
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin", "causally_arc_connected", "push_up"]
+statement = "Sbierski 2312.07443 Prop 2.6 for an open V, under no null cut: for s ≪ r, J⁺(r) ∩ J⁺_V(s) ∩ A ⊆ J⁺_V(r)"
+witness = "Causal.Causality.GloballyHyperbolicOn.Jplus_inter_subset_of_lt_imp"
+under = "V an open set of M; A a set of points z such that the closure of J_V(s, z) is in V (hcl); no null cut at V and s, in words (no node, no edge hypothesis): s ≤_V x and s ≪ x give s ≪_V x, for every x (hnull)"
+standing = ["T2"]
+status = "checked"
+
 # ---- Sbierski 2312.07443's (2.4) in ETT: a past-inextensible causal curve through J⁺(Σ) meets the
 # Cauchy surface Σ (T-lad-record-past-inextensible-meets-cauchy, 2026-11-28). The source is
 # Causal/PastInextensibleMeetsCauchy.lean (T-abs-past-inextensible-meets-cauchy, graduated 770e92f7;
@@ -6357,7 +6426,7 @@ status = "checked"
 # openness, at U = M only: chronology is taken in M. The node is on the future side and opens J⁻, as
 # push_up with chronal past neighbours gives causally_open_future.
 [[consequence]]
-at = ["push_up", "strongly_tarentin_future"]
+at = ["strongly_tarentin_future", "push_up"]
 statement = "J⁻(W) is open for every open W"
 witness = "Causal.Causality.isOpen_Jminus_of_pushUp"
 under = "W open in M"
