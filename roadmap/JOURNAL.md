@@ -3197,3 +3197,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - by hand, to be compiled (T-bbs-s6-temporal-metric): the cited input of § 6.3 is false with the time functions of DEC-259 (c), which may be constant along light-like curves; OQ-175 is to be corrected then.
 - questions of N71 § 6 registered: OQ-212 to OQ-216; with OQ-179 and OQ-211 they are the whole list for the author, one word each.
 - next: wave of 3: T-bbs-s7-example-slice, T-bbs-s6-time-across-lines, T-bbs-pospos-gamma-general, with T-bbs-oq179-texts (active)
+
+## 2026-12-24 08:42 · wave of 6 · T-bbs-oq179-texts, T-bbs-oq179-bridges, T-bbs-pospos-gamma-general (with -general, -other-component, -surgery), T-bbs-s7-example-slice, T-bbs-s6-time-across-lines
+- OQ-179 rewritten to be answered alone. YES certifies nine rows (46 to 55), NO one; no proof is left for either. The texts, two auditors, are in lean-gx/campaign/T-bbs-oq179-texts/FINAL.json, on_yes and on_no, rehearsed. N71's count of ten was wrong: bbsrem:cuttachyon2 and bbsrem:easy_construct_singular_hyperbolic lack Lean (T-bbs-cuttachyon2-disk, T-bbs-wbh-printed-cut); the second was called closed in the ledger, wrongly, and was not counted.
+- T-bbs-pospos-*: the four closed by one file; audit minor. T-bbs-oq179-bridges: closed; audit minor.
+- T-bbs-s7-example-slice: closed; audit minor. OQ-213: SLAB adds two hypotheses, not one.
+- T-bbs-s6-time-across-lines: closed, smooth off the lines only; audit minor, the lemma and the example added by the auditor read by the master. The cited input GX.BEE96StableTimeIn is false for its class, by hand (a transcription of ours): T-bbs-s6-temporal-metric.
+- closure of bbs: 46 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: ed2da432, ledgers 9c98c172
+- wall time: 07:27–08:42; agents in parallel: 4
+- next: T-bbs-s6-temporal-metric, T-bbs-cuttachyon2-disk, T-bbs-wbh-printed-cut
