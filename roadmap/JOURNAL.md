@@ -3172,3 +3172,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: cbdab944, ledgers 8f852afd
 - wall time: 05:15–06:27; agents in parallel: 3
 - next: T-bbs-s6-ghtime-smooth, T-bbs-s6-lens-foliation, T-bbs-s7-slice-homotopy
+
+## 2026-12-24 07:07 · wave of 3 · T-bbs-s6-ghtime-smooth, T-bbs-s7-slice-homotopy, T-bbs-s6-lens-foliation
+- T-bbs-s6-ghtime-smooth: closed; bbsprop:ghtime is marked, bucket A, under DEC-338. Closure of bbs 45 of 68. Two independent audits (minor, minor), the second auditor read the final texts. Four remarks on the printed proof are public, all by hand; the statement is true. T-bbs-s6-ghtime dropped: its question on the levels has no object.
+- T-bbs-s7-slice-homotopy: closed; audit minor (round 1); no row. OQ-211: « ACAUSAL, YES » closes both rows of § 7.2 too, the remark with its second sentence corrected.
+- T-bbs-s6-lens-foliation: the closer left the lens route (its vertical lines have corners) for the flow of the printed proof, and proved the whole of bbscor:splitting; not audited, still active. Its file is in the scaffold in the same commit, by a slip of a filter in the merge script.
+- ruling (delegated): DEC-338.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 22a8f9c6, ledgers 153bd36c
+- wall time: 06:28–07:07; agents in parallel: 3
+- next: two audits of T-bbs-s6-lens-foliation, for the mark of bbscor:splitting
