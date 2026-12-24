@@ -1,0 +1,120 @@
+{
+ "target": "T-abs-cauchy-closed-order",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/CauchyClosedOrder.lean",
+  "scaffold/CausalScaffold/CauchyClosedOrder/Step.lean",
+  "campaign/T-abs-cauchy-closed-order/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "answer": "The planner's statement is true and proved. On a metrizable, locally compact, second countable M, with C causal, causally arc-connected and tarentin, and ≤ locally closed, a Cauchy surface makes ≤_M closed, so C is strongly causal and globally hyperbolic. In theo:geroch, « locally causally convex » weakens to « causal ».",
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "tex_lines": [
+    1256,
+    1306
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.geroch_of_isCausal",
+    "Causal.Causality.IsCauchySurface.globallyHyperbolic_of_localLimitsLe",
+    "Causal.Causality.IsCauchySurface.isClosed_le_of_tarentin"
+   ],
+   "hypotheses": [
+    {
+     "paper": "locally causally convex",
+     "here": "weakened",
+     "note": "causal, written in condition (iii). (i) contains it, and (ii), strictly increasing (DEC-15), implies it"
+    },
+    {
+     "paper": "—",
+     "here": "strengthened",
+     "note": "local causal closedness, DEC-148, in a form weaker than both readings (LocalLimitsLe)"
+    },
+    {
+     "paper": "the others",
+     "here": "carried",
+     "note": "as in geroch_of_locallyClosedLe"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "ETT.tex:1256-1258: with local causal closedness (DEC-148), « locally causally convex » can be replaced by « causal » in (iii) and dropped from (i) and (ii). Not an error of the paper: a weaker hypothesis suffices."
+   ],
+   "questions": [
+    "None. Whether the paper should state the weaker hypothesis is the author's choice; theo:geroch as ruled does not depend on it."
+   ]
+  }
+ ],
+ "readings_of_DEC_148": {
+  "needed": "Either one, or less: every point in an open U such that a limit in U × U of pairs related in U is related in M (LocalLimitsLe). Both readings imply it with no other hypothesis.",
+  "equivalence": "IsCauchySurface.tfae_closed_near: under the hypotheses of the theorem but strong causality, LocalLimitsLe, « ≤_M closed near every point », « one open U ∋ p with ≤_U closed in U × U » and « ≤_M closed » are equivalent. So in the presence of a Cauchy surface the choice of the reading does not matter, strongly causal or not.",
+  "correction": "The block says that the step needs the closedness of ≤_U and not of ≤_M. The step works with either.",
+  "without_the_theorem": "They do differ in general: on the irrational torus below the second holds and the first fails at every point. Whether the first implies the second in general was not studied."
+ },
+ "paper_check": {
+  "planner_argument": "Correct, steps (1) to (4). In (1) one must also exclude that the limit z has x ≤ z: then x ≤ z ≤ w, excluded. In (3) the neighbourhood of w is in J⁻(S) because J⁺(S) is closed and J⁺(S) ∪ J⁻(S) = M.",
+  "counterexamples_sought": [
+   {
+    "what": "the 2-torus foliated by lines of irrational slope, ≤ the order of each line, ≪ empty, S one point on each line",
+    "outcome": "By hand, not in Lean. Causal, not strongly causal, with a Cauchy surface, ≤_U closed for small flow boxes, ≤ not closed. It is not tarentin and J^±(S) are not closed: it shows that one of these is needed for the conclusion « ≤ closed, strongly causal ». It is globally hyperbolic (its diamonds are segments), so it does not refute (iii) ⇒ (i) without tarentin."
+   },
+   {
+    "what": "the plane without the origin, vertical lines lightlike",
+    "outcome": "By hand: a Cauchy surface, strongly causal, globally hyperbolic, ≤ not closed. Not tarentin."
+   },
+   {
+    "what": "the timelike circle, S a point",
+    "outcome": "By hand: every hypothesis but causality. Causal cannot be dropped."
+   },
+   {
+    "what": "chronological Minkowski space",
+    "outcome": "In Lean (CausalScaffold.GerochCauchy): every hypothesis of theo:geroch, not globally hyperbolic. Local closedness cannot be dropped."
+   }
+  ]
+ },
+ "extra_decls": [
+  "Causal.Causality.LocalLimitsLe",
+  "Causal.Causality.localLimitsLe_of_forall_exists_closedOn",
+  "Causal.Causality.LocallyClosedLe.localLimitsLe",
+  "Causal.Causality.IsCauchySurface.isClosed_le_of_isClosed",
+  "Causal.Causality.IsCauchySurface.globallyHyperbolic_of_isClosed_of_isCausal",
+  "Causal.Causality.IsCauchySurface.stronglyCausal_of_localLimitsLe",
+  "Causal.Causality.IsCauchySurface.tfae_closed_near",
+  "Causal.Causality.IsCauchyTimeFunction.isCausal_and_isCauchySurface",
+  "Causal.CauchyClosedOrder.exists_exit",
+  "Causal.CauchyClosedOrder.exists_frontier_of_mem_closure",
+  "Causal.CauchyClosedOrder.exists_antitone_chain_of_hereditary",
+  "Causal.timelikeLine_cauchyClosedOrder"
+ ],
+ "instances": [
+  {
+   "what": "the timelike line, S = {0}",
+   "where": "timelikeLine_cauchyClosedOrder",
+   "note": "≤ closed from its formula. The library's proof that {0} is a Cauchy surface uses strong causality, itself from global hyperbolicity"
+  },
+  {
+   "what": "Minkowski space, every dimension, S = {t = 0}",
+   "where": "Probe.lean, probe_minkowski",
+   "note": "strong causality enters only in the library's proof that the slice is a Cauchy surface"
+  },
+  {
+   "what": "every causal, Hausdorff, second countable E≥0-manifold with a Cauchy surface",
+   "where": "Probe.lean, probe_singular",
+   "note": "strongly causal and globally hyperbolic, BTZ points allowed; strong causality is not assumed. So DEC-18's strong causality can be weakened to causal in theo:geroch_sing, (iii) ⇒ (i)"
+  }
+ ],
+ "not_settled": [
+  "Whether (iii) ⇒ (i) can fail without tarentin and without J^±(S) closed."
+ ],
+ "kb_proposals": [
+  "0396 | pattern | A Cauchy surface closes the causal relation, and makes a causal spacetime strongly causal. `Causal.Causality.IsCauchySurface.isClosed_le_of_tarentin` (`CausalScaffold.CauchyClosedOrder`): metrizable, locally compact, second countable, causal, causally arc-connected, tarentin, `≤` locally closed. Without tarentin, `isClosed_le_of_isClosed` asks J^±(S) closed. To prove ≤ closed: take a limit (x, w) of related pairs with x ≰ w; the last exits from a small compact N ∋ w give z ≤ w on ∂N with the same property, hence a strictly decreasing chain without limit, which leaves J⁺(S) (kb/0395); then the dual chain from x stays in J⁻(S), a contradiction. Then `stronglyCausal_of_isClosed_le`. Do not assume strong causality beside a Cauchy surface: prove local closedness, in the weakest form `LocalLimitsLe`, where U is any small open set and need not be causally convex. The two readings of DEC-148 are equivalent there (`tfae_closed_near`). Without tarentin all this fails: irrational lines on the torus, S one point on each (by hand). For a chain inside sets with a property that passes to subsets: `CauchyClosedOrder.exists_antitone_chain_of_hereditary`."
+ ],
+ "ladder_proposals": [
+  "is_causal ∧ causally_arc_connected ∧ tarentin ∧ (a Cauchy surface) ∧ (local closedness) ⇒ strongly_causal, globally_hyperbolic. No node for the last two hypotheses; causal_ladder was not run on these goals."
+ ],
+ "notes": "Layer 1: 44 strict modules in the import closure, none in MODEL_LAYER. It imports CausalScaffold.GerochClosedOnly and .Chains, so it waits on OQ-202. exists_antitone_chain_of_hereditary is exists_antitone_chain with « R is closed on N » replaced by any hereditary property, same proof: at graduation the old lemma can become a corollary. IsCauchyTimeFunction.isCausal_and_isCauchySurface is Causal.Geroch's (ii) ⇒ (iii) with the same proof: there strong causality is a hypothesis used only through causality, and could be weakened in place. For /atlas-team, T-bbs-s6-cauchy-sc-assembly: its item (3) follows from globallyHyperbolic_of_isClosed_of_isCausal's companion isClosed_le_of_isClosed with fewer hypotheses (no open J^±, no strong causality on the small opens). Probe.lean imports model modules; no gate builds it."
+}
