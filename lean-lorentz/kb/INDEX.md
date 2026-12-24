@@ -96,3 +96,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0088](entries/0088-from-timelike-to-chronal-curves.md) | pattern | From timelike curves to chronal curves, up to homotopy |
 | [0089](entries/0089-two-causalities-on-one-space.md) | pattern | Two causalities on one space: compare them on a basis |
 | [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |
+| [0091](entries/0091-one-chart-of-an-extension.md) | pattern | One chart of an extension: its cones when the image is not a cube, and its causality |
+| [0092](entries/0092-from-a-time-orientation-to-a-complete-flow.md) | pattern | From a time orientation to a complete timelike flow, and Cauchy surfaces as graphs over it |
+| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |

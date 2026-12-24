@@ -80,6 +80,7 @@ import Lorentz.InteriorOneConnected
 import Lorentz.FlrwOneConnected
 import Lorentz.TimelikeDiameter
 import Lorentz.ChronalPolygons
+import Lorentz.FlrwInextendible
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible
@@ -94,4 +95,6 @@ import Lorentz.InteriorChart
 import Lorentz.InteriorInextendible
 import Lorentz.MinkowskiInextendible
 import Lorentz.BoundaryGraph
+import Lorentz.PastBoundaryChart
 import Lorentz.AdmissibleMeasures
+import Lorentz.SmoothGeroch

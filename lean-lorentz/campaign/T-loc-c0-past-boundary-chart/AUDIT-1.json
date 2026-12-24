@@ -1,0 +1,224 @@
+{
+ "target": "T-loc-c0-past-boundary-chart",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.PastBoundaryChart; each of the four files with -DwarningAsError=true; Probe.lean reproduces probe.log (14 declarations). The edited files, at their final module names, were compiled in /tmp with warningAsError, then the edited probe (same output) and the edited root Lorentz.lean, so no name clashes with the strict library."
+ },
+ "checks": {
+  "fields": "D is a term of Causal.Causality.PastBoundaryChartData, the structure of the pinned lean-causal, for W = ι(N), so no field can be a variant. Read one by one: inside = {x₀ > f(x)}, in ι(N) by (2.2); futureClosed by stays_above; the curve t ↦ (t ε₀/2, 0), from p, in the inside after 0; s₀ = min(1/2, ε₁/(2ε₀)), the diamond in the ball of radius (8/5) s₀ε₀/2 ≤ (2/5) ε₁, compact in the chart; avoid for every compact K of the chart, d ≥ 1 used to leave its projection.",
+  "clauses": "The three middle clauses are hagree, hfr and hclosed of the two theorems for an open embedding. Checked by applying both: pastBoundary_eq_empty uses the one with the frontier, the auditor's probe the other, with no rewriting.",
+  "hypotheses": "Preperfect S and IsMetOnce for piecewise smooth curves, not more; a Cauchy hypersurface gives both. No regularity of g, no global hyperbolicity in ETT's sense, no Cauchy hypersurface. The other hypotheses are the fields of IsExtensionOfClass. d ≥ 1 comes from dim ≥ 2.",
+  "C'": "The causality of (Ũ, g̃) with ∂/∂x₀ future-directed, carried to M: the choice of the print (:348-349). The orientation of Ũ is constructed, for the chart only. The existential C' is not free to be a wrong one: the clause of agreement ties it to N on the inside, and the data are read for it on Ũ. No time orientation of M appears in the statements or in IsExtensionOfClass; the agreement over the graph is proved from the field orientation of IsPastBoundaryChart, which is about ∂/∂x₀ and dι(field).",
+  "pastBoundary_eq_empty": "(A) and (B) are the text of the abstract theorems and of flrwSphere_condA, flrwSphere_condB, that is, Proposition 3.6 (the futures along a past-inextendible timelike curve cover M; the past of a point contains a Cauchy surface). For chronal curves, which are more than the piecewise smooth ones: a stronger hypothesis than the print's, proved for FLRW.",
+  "not vacuous": "An instance with an extension: N the half {t < 0} of ℝ × S^d, d ≥ 2, with its own time orientation, M the whole cylinder. All the hypotheses hold and the future boundary is not empty. Written and compiled by the auditor (half_pastBoundary_eq_empty, in edits). The closer's half has the time reversed, and is an instance of the other theorem only.",
+  "probe example": "It compiles; its hypotheses are n ≥ 2, a > 0 of class C², NoParticleHorizons a. It rests on six theorems of Lorentz.FlrwCausal, Lorentz.FlrwOneConnected and Lorentz.ChronalPolygons, all strict; none of these files imports the boundary chart, so nothing is circular. Given a name, it has the axioms propext, Classical.choice, Quot.sound.",
+  "half_pastBoundaryChartData": "Real: (0, q₀) is proved to be a boundary point, S = {t = -1}, the conclusion is the target's without O and without the curve.",
+  "(4.1)": "The segment from (ε₀/2, 0) to (b, y₀), b > 19/20 ε₀, |y₀| ≤ 297/1000 ε₀ = 33/50 · 9/20 ε₀: in the cone C⁺_{5/6}. The print's slab for g̃_n is not proved, and is disclosed; the abstract field needs the one point.",
+  "duplication": "ConvexChart uses the vector lemmas of C0ConeSandwich through translates and does not prove them again. What it repeats is the proof of exists_isChartOrientation (about fifteen lines) and the passage from vectors to curves. The lemmas for a cube are for class C^n, those here for C^∞, so neither replaces the other. Not worth a change in the strict library; now said in its docstring, with the lemma that links the two notions of chart. The import of Lorentz.InteriorCompact is not used. It stays in PastBoundaryChart.",
+  "scope": "git status shows nothing outside the dispatched files but the files of T-loc-smooth-geroch-splitting, FlrwInextendible and the branched morphisms of lean-causal, of other agents."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "what": "No instance of pastBoundary_eq_empty with an extension: the file shows an instance of the other theorem only, and says that this half cannot serve, without saying that it is so for the reversed time. The Probe's example is about all extensions and does not show that one exists.",
+   "fix": "edits: half_pastBoundary_eq_empty, proved and compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean, hypothesis checklist",
+   "what": "It does not say that S has no isolated point, nor what the hypotheses of pastBoundary_eq_empty are in the print; the SCOPE does not say how ETT's one-connectedness differs from Sbierski's.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "what": "An import that is not used (Lorentz.InteriorCompact), no SCOPE, and nothing on what is repeated from C0ConeSandwich or on the restriction to class C^∞.",
+   "fix": "edits, with Metric.IsNearMinkowskiChart.isNearChart"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/docs/DESIGN.md, the item on the boundary of a spacetime",
+   "what": "Not the closer's: the graduation of T-loc-c0-boundary-graph was inserted in the middle of the item on lengths, whose last two lines (« To make a distance large, … ») are now at the end of the item on the boundary.",
+   "fix": "graduation: the two lines go back to their item"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.hasNoHorizon_negLine",
+  "Lorentz.WarpedProduct.half_pastBoundary_eq_empty",
+  "Lorentz.Metric.IsNearMinkowskiChart.isNearChart"
+ ],
+ "for_the_author": [],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "import Lorentz.C0ConeSandwich\nimport Lorentz.InteriorCompact\n",
+   "new": "import Lorentz.C0ConeSandwich\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "* `IsNearChart g ψ`: `ψ` smooth with `|g_{μν} - m_{μν}| < 7/(32(d+1))` on its image. `IsNearChart.exists_translate`:",
+   "new": "* `IsNearChart g ψ`: `ψ` smooth with `|g_{μν} - m_{μν}| < 7/(32(d+1))` on its image; the smooth charts of `C0ConeSandwich` are of this kind (`Metric.IsNearMinkowskiChart.isNearChart`). `IsNearChart.exists_translate`:"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "* **`exists_segment`**: a segment of the image with direction in `C⁺_{5/6}` is a smooth future timelike curve.\n",
+   "new": "* **`exists_segment`**: a segment of the image with direction in `C⁺_{5/6}` is a smooth future timelike curve.\n\n## SCOPE (disclosed)\n\n* Charts of class C^∞ only; `C0ConeSandwich` has its cones for charts of class C^n, `n ≠ 0`, onto a cube. The proof of `exists_isChartOrientation` is the one of that file, which does not use the cube.\n* The outer cone is for `≪`, not for `≤`.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "namespace IsNearChart\n\nsection Translate\n",
+   "new": "/-- The charts of `Lorentz.C0ConeSandwich`, onto a cube, when they are smooth. -/\ntheorem Metric.IsNearMinkowskiChart.isNearChart {ε : ℝ} (h : g.IsNearMinkowskiChart ∞ (coneDelta d) ε ψ) : IsNearChart g ψ :=\n  ⟨h.contMDiffOn, h.contMDiffOn_symm, fun x hx ↦ h.near x (h.mem_target.1 hx)⟩\n\nnamespace IsNearChart\n\nsection Translate\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+   "old": "a set `S` met once by every inextendible timelike curve; the regularity of `g` is not used |",
+   "new": "a set `S` without isolated points, met exactly once by every inextendible timelike curve, piecewise smooth; a Cauchy hypersurface is one. The regularity of `g` is not used |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+   "old": "`C'` is its causality; none of `M` is asked |",
+   "new": "`C'` is its causality; none of `M` is asked |\n| Theorem 1.5: Proposition 3.1, future one-connected; Proposition 3.6, (A) and (B) | hypotheses of `pastBoundary_eq_empty`, on `N` only; with them, `N` causal |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+   "old": "* Future one-connectedness is a hypothesis of `pastBoundary_eq_empty`, in ETT's sense. No FLRW spacetime is here.",
+   "new": "* Future one-connectedness is a hypothesis of `pastBoundary_eq_empty`, in ETT's sense, for chronal curves; Sbierski's is for piecewise smooth timelike curves (`Lorentz.ChronalPolygons` compares them). No FLRW spacetime is here."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart.Data\n",
+   "new": "import LorentzScaffold.PastBoundaryChart.Data\nimport Lorentz.ChronalPolygons\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "# An instance: the half `{t < 0}` of the static cylinder `ℝ × S^d`, with the time reversed",
+   "new": "# Two instances: the half `{t < 0}` of the static cylinder `ℝ × S^d`, with the time reversed and not"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "* **`WarpedProduct.half_pastBoundaryChartData`**: all the hypotheses",
+   "new": "* **`WarpedProduct.half_pastBoundaryChartData`**, the time reversed: all the hypotheses"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "boundary point `(0, q₀)`; so do its conclusions.\n",
+   "new": "boundary point `(0, q₀)`; so do its conclusions.\n* **`WarpedProduct.half_pastBoundary_eq_empty`**, the time not reversed, `d ≥ 2`: all the hypotheses of `pastBoundary_eq_empty` hold, and the extension is not trivial: the future boundary is not empty.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "* The half does not satisfy (A) and (B), and it cannot: `pastBoundary_eq_empty` would leave it no past boundary point.",
+   "new": "* No spacetime can serve for both theorems with one extension: with the time reversed the half has a past boundary point, so it does not satisfy all the hypotheses of `pastBoundary_eq_empty`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "  exact ⟨X.congr _, Ũ, C', D, h1, h2, h3⟩\n",
+   "new": "  exact ⟨X.congr _, Ũ, C', D, h1, h2, h3⟩\n\n/-! ### An instance of `pastBoundary_eq_empty`: the same half, with its own time orientation -/\n\n/-- `]-∞, 0[` with `a = 1` has no particle horizons: its past is infinite. -/\ntheorem hasNoHorizon_negLine : HasNoHorizon negLine fun _ ↦ 1 := fun s hs L ↦ by\n  have hs : s < 0 := hs\n  refine ⟨s - (|L| + 1), show s - (|L| + 1) < 0 by linarith [abs_nonneg L], by linarith [abs_nonneg L], ?_⟩\n  simp only [flrwConformalTime, inv_one, intervalIntegral.integral_const, smul_eq_mul, mul_one]\n  linarith [le_abs_self L]\n\n/-- **An instance of every hypothesis of `pastBoundary_eq_empty`**: the half `{t < 0}` of `ℝ × S^d`, `d ≥ 2`, extended by the whole cylinder. It has no past boundary point, and the extension is a real one: `(0, q₀)` is a\nfuture boundary point. -/\ntheorem half_pastBoundary_eq_empty {d : ℕ} (hd : 2 ≤ d) (q₀ : unitSph d) :\n    (halfCylTime d).pastBoundary (wholeMetric d) (halfIncl d) = ∅ ∧ ((0 : ℝ), q₀) ∈ (halfCylTime d).futureBoundary (wholeMetric d) (halfIncl d) := by\n  have hd1 : 1 ≤ d := by omega\n  have X := half_isExtensionOfClass d hd1 q₀\n  have hj := isBoundedEmbedding_sphere (V := EuclideanSpace ℝ (Fin (d + 1))) (n := d)\n  have hJ : (negLine : Set ℝ).OrdConnected := ordConnected_Iio\n  have haC : ContDiffOn ℝ 2 (fun _ : ℝ ↦ (1 : ℝ)) negLine := contDiffOn_const\n  have hh : IsCkForm (roundSph d).inner 2 := isCkForm_roundMetric 2\n  have hF := joinedWithSpeed_sphere (V := EuclideanSpace ℝ (Fin (d + 1))) hd1\n  have hS := flrwTime_isCauchyHypersurface (ha := continuousOn_const) (ha0 := fun _ _ ↦ one_pos) hj hJ haC hh (by rwa [finrank_euclideanSpace_fin]) ⟨-1, by change (-1 : ℝ) < 0; norm_num⟩\n  exact ⟨pastBoundary_eq_empty X (hS.isEmbeddedHypersurface.preperfect X.setting_source.two_le_finrank) hS.isMetOnce (flrw_sphere_futureOneConnected haC (fun _ _ ↦ one_pos) hd _)\n    (flrwTime_globallyHyperbolic hj hJ haC hh).1 (fun _ _ h _ ↦ flrwTime_iUnion_future hJ Real.pi_pos.le hF hasNoHorizon_negLine hj haC hh h)\n    (flrwTime_exists_isCauchySurface_subset_past hJ Real.pi_pos.le hF hasNoHorizon_negLine hj haC hh), zero_mem_futureBoundary_half d hd1 q₀⟩\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart.lean",
+   "old": "`PastBoundaryChart.Examples`: an instance.",
+   "new": "`PastBoundaryChart.Examples`: an instance of each."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart.Examples\n",
+   "new": "import Lorentz.PastBoundaryChart.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Geometry.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart.ConvexChart\n",
+   "new": "import Lorentz.PastBoundaryChart.ConvexChart\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart.Geometry\n",
+   "new": "import Lorentz.PastBoundaryChart.Geometry\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart.Data\n",
+   "new": "import Lorentz.PastBoundaryChart.Data\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-past-boundary-chart/Probe.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart\n",
+   "new": "import Lorentz.PastBoundaryChart\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-past-boundary-chart/REPORT.json",
+   "old": "every hypothesis and the conclusion.\"\n",
+   "new": "every hypothesis and the conclusion.\",\n  \"Lorentz.WarpedProduct.half_pastBoundary_eq_empty (added by the audit): the same half with its own time orientation, d ≥ 2, every hypothesis of pastBoundary_eq_empty; its future boundary is not empty.\"\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-past-boundary-chart/REPORT.json",
+   "old": "IsNearChart (ConvexChart.lean) could go to Lorentz/C0ConeSandwich when this graduates: it does not depend on the boundary.",
+   "new": "IsNearChart (ConvexChart.lean) does not depend on the boundary, and needs Lorentz.C0ConeSandwich only; it stays in PastBoundaryChart, its one use, and is for charts of class C^∞."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.BoundaryGraph\n",
+   "new": "import Lorentz.BoundaryGraph\nimport Lorentz.PastBoundaryChart\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.BoundaryGraph.*` |",
+   "new": "| `Lorentz.PastBoundaryChart.*` | Every past boundary point of a globally hyperbolic spacetime in a C⁰-extension has ETT's past boundary chart (`Causal.Causality.PastBoundaryChartData`), in the form of `Causal.FlrwTwoCausalities`, with no time orientation of the extension (`exists_pastBoundaryChartData`; Sbierski 2312.07443, Proposition 2.1 and (4.1)); so the past boundary is empty for a causal, future one-connected spacetime with (A) the futures along a past-inextensible chronal curve cover it and (B) the past of every point contains a Cauchy surface (`pastBoundary_eq_empty`), the argument of Theorem 1.5; cones of a near-Minkowskian chart whose image is not a cube |\n| `Lorentz.BoundaryGraph.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "  `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n",
+   "new": "  `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).\n  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine\n  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "not a cube; `ε₁` can be made small with `ε₀` fixed.\n  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine\n  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.\n",
+   "new": "not a cube; `ε₁` can be made small with `ε₀` fixed.\n  To apply a theorem of lean-causal there, take for `C'` the causality of the chart's domain, oriented by `∂/∂x₀`, carried to `M̃` (`TimeOrientation.ambientCausality`), and prove that `≪` agrees\n  with that of `N` on one side of the graph (`IsPastBoundaryChart.lt_iff`, `Lorentz/PastBoundaryChart/`). The cones of a chart whose image is not a cube are those of `IsNearChart`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |\n",
+   "new": "| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |\n| [0091](entries/0091-one-chart-of-an-extension.md) | pattern | One chart of an extension: its cones when the image is not a cube, and its causality |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0091-one-chart-of-an-extension.md",
+   "content": "---\nid: 0091\ntitle: \"One chart of an extension: its cones when the image is not a cube, and its causality\"\nkind: pattern\ncreated: 2026-12-23\n---\n- The cone lemmas of `Lorentz/C0ConeSandwich/` are pointwise in the image of the chart, but stated for a cube centred at `0`. For another image take, about each point `x₀`, the translate `y ↦ ψ⁻¹(x₀ + y)` on a small cube (`IsNearChart.exists_translate`, `Lorentz/PastBoundaryChart/ConvexChart.lean`): its coordinate vectors at `y` are those of `ψ` at `x₀ + y`, so the statements on vectors pass at once.\n- The statements on curves follow from those on vectors. The outer cone comes by integration and needs no convexity (`IsNearChart.sub_mem_conePlus_of_lt`); the inner cone comes from the segment, which only has to be in the image (`IsNearChart.exists_segment`).\n- An extension has no time orientation, one chart of it has: orient its domain by `∂/∂x₀` (`IsNearChart.exists_isChartOrientation`) and carry its causality to the manifold by `TimeOrientation.ambientCausality`. On the open sets of the domain it is the causality of the domain (`ambient_lt_iff`).\n- An isometric embedding that preserves the time orientation on an open set gives the agreement of `≪` on all the open subsets, by `Metric.IsIsometricMap.rel_iff` for the map between the open sets, `opensMap` (`IsPastBoundaryChart.lt_iff`).\n- To show that hypotheses on `N` and on its extension can hold together: the half `{t < 0}` of `ℝ × S^d` in the whole, `d ≥ 2`. Its past is infinite, so it has no particle horizons, and its future boundary is not empty (`WarpedProduct.half_pastBoundary_eq_empty`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart.lean",
+   "to": "lean-lorentz/Lorentz/PastBoundaryChart.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "to": "lean-lorentz/Lorentz/PastBoundaryChart/ConvexChart.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Geometry.lean",
+   "to": "lean-lorentz/Lorentz/PastBoundaryChart/Geometry.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+   "to": "lean-lorentz/Lorentz/PastBoundaryChart/Data.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean",
+   "to": "lean-lorentz/Lorentz/PastBoundaryChart/Examples.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, build, then probe.log (its text does not change).",
+  "scaffold/LorentzScaffold/FlrwInextendible.lean imports LorentzScaffold.PastBoundaryChart: after the move its import must be Lorentz.PastBoundaryChart. It is not in these lists, since its agent is writing it. No public name is changed.",
+  "kb INDEX.md: the row 0091 is anchored on the row 0090; a row 0092 with the same anchor still applies, then put the rows in order."
+ ]
+}

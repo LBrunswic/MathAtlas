@@ -1,0 +1,109 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-smooth-geroch-splitting",
+ "files": [
+  "scaffold/LorentzScaffold/SmoothGeroch.lean",
+  "scaffold/LorentzScaffold/SmoothGeroch/Flow.lean",
+  "scaffold/LorentzScaffold/SmoothGeroch/Hypersurface.lean",
+  "scaffold/LorentzScaffold/SmoothGeroch/Theorem.lean",
+  "scaffold/LorentzScaffold/SmoothGeroch/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-smooth-geroch-splitting/Probe.lean",
+  "campaign/T-loc-smooth-geroch-splitting/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (13 declarations, probe.log). The four files compile with -DwarningAsError=true; `import Lorentz` with them elaborates.",
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "tex_lines": [
+    1002,
+    1008
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.TimeOrientation.geroch_mr_i_imp_ii",
+    "Lorentz.TimeOrientation.geroch_mr_i_imp_ii_of_connected",
+    "Lorentz.TimeOrientation.geroch_mr_of_isLocallyLipschitz",
+    "Lorentz.TimeOrientation.exists_isCauchyTimeFunction",
+    "Lorentz.TimeOrientation.exists_isCauchySurface",
+    "Lorentz.TimeOrientation.exists_isCauchySplitting",
+    "Lorentz.TimeOrientation.exists_chart_isCauchySurface"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a Lorentzian manifold (l.166-168; second countable Hausdorff, l.255)",
+     "here": "carried",
+     "note": "smooth, finite-dimensional, Hausdorff, second countable, smooth metric. General form: smooth manifold, locally Lipschitz metric; existence alone: C^2 manifold, locally Lipschitz metric. Second countability is dropped for M connected. Orientable (l.166) is not used."
+    },
+    {
+     "paper": "time orientation (not in the statement)",
+     "here": "carried",
+     "note": "needed for J^± to be defined"
+    },
+    {
+     "paper": "(i) globally hyperbolic (l.995-997)",
+     "here": "carried",
+     "note": "Causal.Causality.GloballyHyperbolic; the splitting, the chart and closedness ask only a causal spacetime with a continuous metric"
+    }
+   ],
+   "conclusions": [
+    {
+     "paper": "(i) => (ii): a Cauchy hypersurface",
+     "covered": true,
+     "note": "IsCauchySurface (DEC-14); besides, every such S is proved closed, acausal and a locally flat topological hypersurface; also a Cauchy time function strictly increasing along <="
+    },
+    {
+     "paper": "(ii) => (i)",
+     "covered": false,
+     "note": "target T-loc-smooth-cauchy-gh"
+    },
+    {
+     "paper": "M homeomorphic to Sigma x R",
+     "covered": true,
+     "note": "for every Cauchy surface Sigma, under (i)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "ETT.tex:1007, wording: Σ is not introduced in the statement. « for every Cauchy surface Σ of M » is what is proved, and what theo:geroch_sing says (l.1778).",
+    "ETT.tex:1002, a precision, not an error: M must be time-oriented, or J^± and causal curves from p to q have no meaning. « Time orientable » is defined at l.176-177, but neither l.166-168 nor the statement asks it. Already asked in OQ-198.",
+    "Withdrawn by the audit. « hypersurface » (l.1005) is explained by the paper: l.1311-1312 say that every Cauchy surface is a C^0-surface. exists_chart_isCauchySurface proves that sentence, and exists_isCauchySplitting the other one of l.1310-1312.",
+    "ETT.tex:1000: DEC-14, on the row of def:cauchy_surface; nothing new here."
+   ],
+   "questions": [
+    "« Cauchy hypersurface » is read as ETT's Cauchy surface (DEC-14), the reading of the roadmap block. The surfaces met once by inextendible timelike curves only are not covered.",
+    "« Lorentzian manifold » is read as time-oriented."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "Lorentz.TimeOrientation.exists_complete_flow",
+  "Lorentz.TimeOrientation.causality_hasChronalCausalFlow",
+  "Lorentz.TimeOrientation.isClosed_of_isCauchySurface",
+  "Lorentz.TimeOrientation.nonempty_homeomorph_isCauchySurface",
+  "Lorentz.graphShear",
+  "Lorentz.sigmaCompactSpace_of_secondCountable"
+ ],
+ "instances": [
+  "Lorentz.minkowskiTime_homeomorph_of_isCauchySurface: R x F; the slice t = 0 is a Cauchy surface, every Cauchy surface is homeomorphic to F",
+  "Lorentz.flrwSphere_homeomorph_of_isCauchySurface: ]0,oo[ x S^3 with -dt^2 + t^2 g; every Cauchy surface is homeomorphic to S^3"
+ ],
+ "proposals": {
+  "roadmap": "T-loc-smooth-geroch-splitting: done after audit and graduation. Hypothesis IsCausalFlow of lean-causal's splitting is discharged for every continuous metric (causality_hasChronalCausalFlow).",
+  "readme_row": "| `Lorentz.SmoothGeroch.*` | ETT, `theo:geroch_mr` (`ETT.tex:1002`, unmarked), (i) ⇒ (ii) and the splitting: a globally hyperbolic time-oriented manifold with a locally Lipschitz metric has a Cauchy time function and a Cauchy surface, and is homeomorphic to `Σ × ℝ` for every Cauchy surface `Σ`; for a continuous metric, a complete timelike flow, and in a causal spacetime every Cauchy surface is a closed, locally flat topological hypersurface, unique up to homeomorphism. Not (ii) ⇒ (i) |",
+  "curation_ett_theo_geroch_mr": {
+   "when": "only if OQ-198 is ruled yes; until then no mark, and the row must not read a file of lean-lorentz",
+   "lean_proved_override": "partial",
+   "blocked_on": "OQ-198 (the ett ledger does not read lean-lorentz); (ii) => (i), T-loc-smooth-cauchy-gh",
+   "notes": "T-loc-smooth-geroch-splitting (2026-12-23). In lean-lorentz, no sorry, partial, unmarked: Lorentz.TimeOrientation.geroch_mr_i_imp_ii proves (i) => (ii) and the last sentence for a smooth time-oriented Lorentzian manifold: a Cauchy surface exists (DEC-14) and M is homeomorphic to Sigma x R for every Cauchy surface Sigma. geroch_mr_of_isLocallyLipschitz: the same for a locally Lipschitz metric, with a Cauchy time function, and Sigma a closed locally flat topological hypersurface. Not proved: (ii) => (i)."
+  }
+ },
+ "kb_proposals": [
+  "0092 (pattern) From a time orientation to a complete timelike flow: `TimeOrientation.exists_complete_flow` gives a smooth complete future timelike field and its `Flow ℝ M`, for a continuous metric and no causality condition; `causality_hasChronalCausalFlow` is the hypothesis of lean-causal's splitting theorems, and no closedness of J^±(S) is then needed. For a statement on an arbitrary Cauchy surface S use `IsCausalFlow.hitTime`, which is continuous; in a flow chart it writes S as a graph. Of the whole theorem only the admissible measure asks a locally Lipschitz metric."
+ ],
+ "notes": "The scaffold imports of Hypersurface, Theorem and Examples (`LorentzScaffold.SmoothGeroch.*`) are to be renamed at graduation. Not done: the slices of the splitting are not shown to be Cauchy surfaces; nothing smooth is claimed on Sigma or on the homeomorphism. CausalScaffold is not used."
+}

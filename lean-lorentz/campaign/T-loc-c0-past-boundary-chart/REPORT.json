@@ -1,0 +1,88 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-past-boundary-chart",
+ "files": [
+  "scaffold/LorentzScaffold/PastBoundaryChart.lean",
+  "scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+  "scaffold/LorentzScaffold/PastBoundaryChart/Geometry.lean",
+  "scaffold/LorentzScaffold/PastBoundaryChart/Data.lean",
+  "scaffold/LorentzScaffold/PastBoundaryChart/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-past-boundary-chart/Probe.lean",
+  "campaign/T-loc-c0-past-boundary-chart/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 14 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None: the paper has no ledger.",
+ "statements": [
+  {
+   "what": "the target",
+   "decls": [
+    "Lorentz.exists_pastBoundaryChartData",
+    "Lorentz.IsPastBoundaryChart.data"
+   ],
+   "lean": "X : τ.IsExtensionOfClass gM l k ι → Preperfect S → τ.IsMetOnce ∞ S → p ∈ τ.pastBoundary gM ι → O ∈ 𝓝 p → ∃ Ũ C' (D : C'.PastBoundaryChartData ⟨range ι, _⟩ Ũ p), Ũ ⊆ O ∧ hagree ∧ hfr ∧ hclosed ∧ (the curve of D over ]0, 1] is ι ∘ γ, γ a smooth future timelike curve of N). hagree, hfr, hclosed have the text of the two theorems of Causal.FlrwTwoCausalities for an open embedding."
+  },
+  {
+   "what": "its use",
+   "decls": [
+    "Lorentz.pastBoundary_eq_empty"
+   ],
+   "lean": "with FutureOneConnected, IsCausal, (A), (B) for τ.causality: τ.pastBoundary gM ι = ∅"
+  },
+  {
+   "what": "the geometric facts",
+   "decls": [
+    "Lorentz.IsPastBoundaryChart.exists_vertical",
+    "Lorentz.IsPastBoundaryChart.lt_aboveGraph",
+    "Lorentz.IsPastBoundaryChart.isCompact_closure_diamond",
+    "Lorentz.IsPastBoundaryChart.exists_avoiding",
+    "Lorentz.IsPastBoundaryChart.mem_agreeSet",
+    "Lorentz.IsPastBoundaryChart.lt_iff",
+    "Lorentz.IsPastBoundaryChart.notMem_frontier"
+   ]
+  },
+  {
+   "what": "the cones for a chart whose image is not a cube",
+   "decls": [
+    "Lorentz.IsNearChart.exists_translate",
+    "Lorentz.IsNearChart.exists_isChartOrientation",
+    "Lorentz.IsNearChart.sub_mem_conePlus_of_lt",
+    "Lorentz.IsNearChart.exists_segment"
+   ]
+  }
+ ],
+ "choices": "C' is σ.ambientCausality, σ the time orientation of Ũ = ψ.source by ∂/∂x₀: the causality of (Ũ, g̃) carried to M. The inside is {x₀ > f(x)}. The curve is t ↦ (t ε₀/2, 0). s₀ = min(1/2, ε₁/(2ε₀)). The avoiding curve is the vertical line over a point y₀ off the projection of K, from (f(y₀), y₀) to a height above 19/20 ε₀ and above f(y₀). The base is in the ball of radius (297/1000) ε₀.",
+ "fields_checked": "No field of PastBoundaryChartData is false for the chart of the print.",
+ "against_the_print": "(4.1), :1062-1072, is printed for a slab with the metric g̃_n; the one point that is used is proved, with the cone C⁺_{5/6}. The diamond of :1077 is that of J for g̃_w; the field asks that of I for g̃, smaller. The regularity of g is not used.",
+ "instances": [
+  "Lorentz.WarpedProduct.half_pastBoundaryChartData: the half {t < 0} of ℝ × S^d with the time reversed, every hypothesis and the conclusion.",
+  "Lorentz.WarpedProduct.half_pastBoundary_eq_empty (added by the audit): the same half with its own time orientation, d ≥ 2, every hypothesis of pastBoundary_eq_empty; its future boundary is not empty."
+ ],
+ "findings": [],
+ "questions": [],
+ "not_proved": [
+  "Nothing of the target. Theorem 1.5 is T-loc-flrw-c0-inextendible."
+ ],
+ "consumers_need": {
+  "T-loc-flrw-c0-inextendible": "The Probe contains an example that proves (flrwSphere V n ha ha0).IsPastCkInextendible 2 0 for n ≥ 2, a > 0 of class C² on ]0, ∞[ and NoParticleHorizons a, in ten lines, from pastBoundary_eq_empty, flrwSphere_isCauchyHypersurface, flrwTime_futureOneConnected, flrw_sphere_isFutureOneConnected, flrwSphere_globallyHyperbolic, flrwSphere_condA and flrwSphere_condB, all in the strict library. It is a test of the fit; the theorem, its docstring and its comparison with the print belong to that target. The restated layer-1 theorem with Sbierski's one-connectedness (AUDIT-1 of T-loc-flrw-causal) is not needed on this road."
+ },
+ "changes_wanted_elsewhere": [
+  "None in BoundaryGraph. IsNearChart (ConvexChart.lean) does not depend on the boundary, and needs Lorentz.C0ConeSandwich only; it stays in PastBoundaryChart, its one use, and is for charts of class C^∞."
+ ],
+ "kb_proposals": [
+  {
+   "number": "0091",
+   "title": "Cones of a chart whose image is not a cube",
+   "text": "The cone lemmas of C0ConeSandwich are pointwise in the image of the chart, but stated for a cube centred at 0. For another image take, about each point x₀, the translate y ↦ ψ⁻¹(x₀ + y) on a small cube (IsNearChart.exists_translate): its coordinate vectors at y are those of ψ at x₀ + y, so the statements on vectors pass at once. The statements on curves follow from those on vectors: the outer cone by integration, which needs no convexity; the inner cone by the segment, which only has to be in the image."
+  },
+  {
+   "title": "A causality for one chart of a manifold without time orientation",
+   "text": "Orient the domain of the chart by ∂/∂x₀ and carry its causality to the manifold by TimeOrientation.ambientCausality. On the open sets of the domain it is the causality of the domain (ambient_lt_iff), and an isometric embedding that preserves the orientation on an open set gives the agreement of ≪ on all its open sets by Metric.IsIsometricMap.rel_iff, for the map between the open sets (opensMap)."
+  }
+ ],
+ "notes": "No named hypothesis. No file outside the dispatch was changed. Imports Lorentz.BoundaryGraph (strict) and Causal.FlrwTwoCausalities (pin 5acbfadb)."
+}

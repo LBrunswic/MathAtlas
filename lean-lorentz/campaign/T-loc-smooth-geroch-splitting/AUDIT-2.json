@@ -1,0 +1,52 @@
+{
+ "target": "T-loc-smooth-geroch-splitting",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed; unchanged since round 1."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.SmoothGeroch; the four files with -DwarningAsError=true; #print axioms on eight theorems; Probe.lean reproduces probe.log. Hypersurface.lean with `edits` compiled in /tmp with warningAsError."
+ },
+ "checks": {
+  "isClosed_of_isCauchySurface": "The statement is the old one without finite dimension: causal, Hausdorff, second countable, smooth manifold, continuous metric. The four hypotheses of lean-causal's lemma are discharged by theorems on the metric: causally arc-connected, no past end point (from causal, by Jplus_Jminus_ne_singleton), non-empty chronological cones; the last conjunct is IsClosed S. No circle: the lemma is in the pinned lean-causal, and Causal.CauchySeparation is a strict module.",
+  "quotation": "Word for word that of ETT.tex, but its lines are 1310-1312, and the sentence on C⁰-surfaces is on 1311-1312. The paper says these two facts are missing from theo:geroch for Lorentzian manifolds: said so. « Both are proved here »: right, exists_isCauchySplitting and exists_chart_isCauchySurface.",
+  "other docstrings": "The comparison with Definition 2.12 has the hypotheses of isCauchyHypersurface_iff_isCauchySurface: smooth globally hyperbolic metric, dimension at least two, spacelike. theo:geroch_sing says « if Σ is a Cauchy surface » at :1778. ha and ha0 in Examples.lean: right."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothGeroch/Hypersurface.lean, module docstring",
+   "what": "Two line numbers of ETT.tex are one too high: 1310-1313 for 1310-1312, and 1312-1313 for 1311-1312.",
+   "fix": "edits; the REPORT text written by the graduation of AUDIT-1.json has the same slip: after_graduation"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothGeroch/Hypersurface.lean",
+   "old": "> (`:1310–1313`, on what",
+   "new": "> (`:1310–1312`, on what"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothGeroch/Hypersurface.lean",
+   "old": "is a $\\CC^0$-surface is said at `:1312–1313`.",
+   "new": "is a $\\CC^0$-surface is said at `:1311–1312`."
+  }
+ ],
+ "after_graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-smooth-geroch-splitting/REPORT.json",
+   "old": "l.1311-1313 say that",
+   "new": "l.1311-1312 say that"
+  }
+ ],
+ "graduation": "The list of AUDIT-1.json stays in force: every old occurs exactly once, applied after the lists of T-loc-c0-past-boundary-chart and T-loc-flrw-c0-inextendible. In its when_ruled, read « l.1311-1312 » for « l.1312-1313 »."
+}

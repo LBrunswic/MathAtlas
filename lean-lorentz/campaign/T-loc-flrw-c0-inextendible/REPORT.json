@@ -1,0 +1,84 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-c0-inextendible",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwInextendible.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-c0-inextendible/Probe.lean",
+  "campaign/T-loc-flrw-c0-inextendible/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 7 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None: the paper has no ledger.",
+ "statements": [
+  {
+   "what": "Theorem 1.5 as printed",
+   "decls": [
+    "Lorentz.WarpedProduct.sbierski_theorem_1_5"
+   ],
+   "lean": "2 ≤ d → a of class C² on ]0, ∞[ → a > 0 there → ∫⁻ t in Ioc 0 1, ENNReal.ofReal (a t)⁻¹ = ⊤ → IsSettingManifold (]0, ∞[ × S^d) ∧ dim = d + 1 ∧ the metric -dt² + a² g_{S^d} is C² ∧ (flrwTime …).IsPastCkInextendible 2 0"
+  },
+  {
+   "what": "every class of extension, any model of the sphere",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwSphere_isPastCkInextendible",
+    "Lorentz.WarpedProduct.isSettingManifold_flrwSphere"
+   ]
+  },
+  {
+   "what": "a(t) = t",
+   "decls": [
+    "Lorentz.WarpedProduct.sbierski_theorem_1_5_instance"
+   ]
+  },
+  {
+   "what": "a(t) = t^(2/3) has particle horizons",
+   "decls": [
+    "Lorentz.WarpedProduct.dustScale_particleHorizons"
+   ]
+  },
+  {
+   "what": "a = 1, with particle horizons and without a → 0: the conclusion fails (added by the audit)",
+   "decls": [
+    "Lorentz.WarpedProduct.constScale_particleHorizons",
+    "Lorentz.WarpedProduct.not_isPastCkInextendible_constScale"
+   ]
+  }
+ ],
+ "against_the_print": {
+  "read on the PDF, pages 2 and 3": true,
+  "not used": [
+   "a(t) → 0 for t → 0. It is not in the statement, so the Lean is stronger there."
+  ],
+  "used": [
+   "d ≥ 2: future one-connectedness",
+   "a ∈ C²: the metric is C², the Cauchy slices, the passage from timelike to chronal curves",
+   "no particle horizons: (A) and (B)",
+   "K = +1: the round sphere, compact, of diameter π"
+  ],
+  "topology and time": "The print takes the simply connected geometry only, « we only consider these topologies » (footnote 1), and M = (0, ∞) × M_K. No quotient of S^d and no other interval is in the theorem; nothing is left out.",
+  "extensions": "Def 1.2 to 1.4: M̃ smooth, Hausdorff, second countable, g̃ continuous, no time orientation and no connectedness asked. The universes of M̃ and of its model are parameters.",
+  "what is not claimed": "The statement is about ∂⁻ only, for the orientation by ∂_t. It does not say « C⁰-inextendible » nor « future C⁰-inextendible », as in the paper. Whether a C⁰-extension with a future boundary exists is not decided."
+ },
+ "instances": [
+  "Lorentz.WarpedProduct.sbierski_theorem_1_5_instance: ]0, ∞[ × S³ with a(t) = t, all the printed hypotheses, a → 0 included."
+ ],
+ "findings": [],
+ "questions": [],
+ "not_proved": [
+  "Nothing of the target.",
+  "Outside it: that these spacetimes have a C⁰-extension at all; Theorem 1.6; the extensions for d = 1."
+ ],
+ "consumers_need": {},
+ "kb_proposals": [
+  {
+   "number": "0093",
+   "title": "Theorem 1.5 of 2312.07443: where each hypothesis goes",
+   "text": "Closed FLRW, a ∈ C², a > 0, ∫₀ dt/a = ∞, d ≥ 2. The road: FlrwCausal (Cauchy slices, (A), (B); C² and the horizons), FlrwOneConnected and ChronalPolygons (one-connectedness for chronal curves; d ≥ 2 and C²), BoundaryGraph and PastBoundaryChart (the chart at a past boundary point; any continuous metric), Causal.FlrwTwoCausalities (the contradiction). pastBoundary_eq_empty joins them: for another spacetime only (A), (B), causality, one-connectedness and a set met once by the timelike curves have to be given. a → 0 is never used. An inextendibility defined by « every extension … » holds for no reason when the spacetime itself fails a hypothesis of the definition of an extension: conclude also that it is a manifold of the setting with a metric of the class."
+  }
+ ],
+ "notes": "No named hypothesis. Imports LorentzScaffold.PastBoundaryChart, which is in audit: re-point it to Lorentz.PastBoundaryChart when that graduates."
+}

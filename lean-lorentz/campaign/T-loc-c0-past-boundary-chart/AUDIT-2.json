@@ -1,0 +1,39 @@
+{
+ "target": "T-loc-c0-past-boundary-chart",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.PastBoundaryChart; the four files with -DwarningAsError=true; #print axioms on the three added theorems, half_pastBoundaryChartData and pastBoundary_eq_empty; Probe.lean reproduces probe.log. ConvexChart.lean with `edits` compiled in /tmp with warningAsError."
+ },
+ "checks": {
+  "half_pastBoundary_eq_empty": "The proof applies pastBoundary_eq_empty to {t < 0} in ℝ × S^d, d ≥ 2, ∂_t future-directed, every hypothesis discharged: Σ = {t = -1} by flrwTime_isCauchyHypersurface, one-connectedness by flrw_sphere_futureOneConnected, (A) and (B) by the theorems of FlrwCausal on an infinite past. The second clause, that (0, q₀) is a future boundary point, shows that the extension is a real one. True on paper too: a timelike curve of the cylinder that stays in t < 0 and ends on t = 0 is future-directed.",
+  "hasNoHorizon_negLine": "∫ du over [t, s] = s - t > L for t = s - |L| - 1. Right; it is on ]-∞, 0[ and does not conflict with constScale_particleHorizons on ]0, ∞[.",
+  "isNearChart": "Right: the bound of IsNearMinkowskiChart is on the cube, which is the image. It is for δ = coneDelta d; for a smaller δ go through of_le.",
+  "docstrings": "Data.lean: the hypotheses on S and the place of Propositions 3.1 and 3.6 are right. Examples.lean, SCOPE: right, the general reason is pastBoundary_eq_empty itself."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean, module docstring and docstring of isNearChart",
+   "what": "« the smooth charts of C0ConeSandwich are of this kind » leaves out δ ≤ coneDelta d; IsNearMinkowskiChart has any δ.",
+   "fix": "edits"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "the smooth charts of `C0ConeSandwich` are of this kind (`Metric.IsNearMinkowskiChart.isNearChart`)",
+   "new": "the smooth charts of `C0ConeSandwich` with `δ = coneDelta d` are of this kind (`Metric.IsNearMinkowskiChart.isNearChart`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/PastBoundaryChart/ConvexChart.lean",
+   "old": "/-- The charts of `Lorentz.C0ConeSandwich`, onto a cube, when they are smooth. -/",
+   "new": "/-- The charts of `Lorentz.C0ConeSandwich`, onto a cube, when they are smooth and `δ = coneDelta d`; for a smaller `δ` use `Metric.IsNearMinkowskiChart.of_le` first. -/"
+  }
+ ],
+ "graduation": "The list of AUDIT-1.json stays in force: every old occurs exactly once."
+}

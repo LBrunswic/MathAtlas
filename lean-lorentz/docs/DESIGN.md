@@ -109,11 +109,13 @@ the equality of the two relations is not proved here.
   `M̃` with values in `U` there, and `Metric.IsIsometricMap.isPiecewiseTimelikeCurve_comp` brings the curves of `M` to `M̃`;
   `Metric.IsIsometricMap.exists_lift` brings back those of `M̃` in `ι(M)`. A C⁰-inextendibility by lengths starts from
   `exists_lorentzDist_le_of_extends` (`Lorentz/MinkowskiInextendible/`).
+  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine
+  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.
 - **The boundary of a spacetime in an extension** (`Lorentz/BoundaryGraph/`): `TimeOrientation.IsExtensionOfClass gM l k ι` is an extension of a C^l metric by a C^k one, connectedness not asked;
   `IsCkExtension`, for a smooth metric, gives it. `futureBoundary gM ι`, `pastBoundary gM ι` are the ends of smooth timelike curves; no time orientation of `M̃`. `IsPastBoundaryChart` is a chart onto a box
   `]-ε₀, ε₀[ × ]-ε₁, ε₁[^d`, not a cube; `ε₁` can be made small with `ε₀` fixed.
-  To make a distance large, write a curve: for a static metric, gain `δ` in `t` because `≪` is open, then replace `t` along the given curve by an affine
-  function of `t` (`Schwarzschild.exists_stretch`, `Lorentz/SchwarzschildDivergence/`). No Riemannian distance is needed.
+  To apply a theorem of lean-causal there, take for `C'` the causality of the chart's domain, oriented by `∂/∂x₀`, carried to `M̃` (`TimeOrientation.ambientCausality`), and prove that `≪` agrees
+  with that of `N` on one side of the graph (`IsPastBoundaryChart.lt_iff`, `Lorentz/PastBoundaryChart/`). The cones of a chart whose image is not a cube are those of `IsNearChart`.
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;
   no metric in it. The timelike curves between its orbits are asked inside its domain (`HasTimelikeConnectedOrbits`).
   The flow itself, on the whole manifold and with its domain, is `IsMaximalFlow T I Φ` (`Lorentz/PrecompactDiameter/Flow.lean`): `I p` is the interval of `p`, and `Φ s p` has no meaning for `s ∉ I p`.
@@ -252,6 +254,8 @@ extension (`Lorentz/Kruskal/`) is the warped product over the open set `H` of th
 and not compared with `M_int`. The interior is globally hyperbolic (`intTime_globallyHyperbolic`, `Lorentz/InteriorReach/`): it lies over the line of the time function `-r`, and
 `(t, θ)` moves along `≤` by at most a function of `r`, so `HasBoundedFibres` applies as for a product with a Euclidean space.
 So does it for the FLRW spacetimes `-dt² + a(t)² h` (`Lorentz/FlrwCausal/`), where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.
+Theorem 1.5 of Sbierski 2312.07443 is `sbierski_theorem_1_5` (`Lorentz/FlrwInextendible.lean`). It concludes `IsSettingManifold` and `IsCkMetric 2` beside `IsPastCkInextendible 2 0`, which would hold for no reason without them;
+a statement of past inextendibility for another spacetime has the same form.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.

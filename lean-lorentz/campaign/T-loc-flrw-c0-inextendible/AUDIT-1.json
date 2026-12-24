@@ -1,0 +1,147 @@
+{
+ "target": "T-loc-flrw-c0-inextendible",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwInextendible; the file with -DwarningAsError=true; Probe.lean reproduces probe.log word for word. The file with `edits` applied was compiled in /tmp with warningAsError, and #print axioms of the two added theorems is standard. The modules under their final names (Lorentz.PastBoundaryChart, Lorentz.FlrwInextendible) were not compiled: the first is not in the strict library yet."
+ },
+ "checks": {
+  "metric": "flrwMetric unfolds to warpedMetric (lineMetric restricted to ]0, ∞[) h a: val x v w = -(v.1 w.1) + a(t)² h(v.2, w.2). roundMetric is the inner product of ℝ^{d+1} pulled back by the inclusion of the unit sphere: curvature +1, radius 1. This is -dt² + a(t)² g_{S^d} on ]0, ∞[ × S^d, as printed (page 2).",
+  "time orientation": "flrwTime is the field (1, 0) = ∂_t; a vector is future-directed when g(∂_t, v) < 0, so dt(v) > 0. As printed.",
+  "Definition 1.2": "IsExtensionOfClass: ι smooth, embedding, isometric, equal dimensions, non-empty frontier, g̃ of class C^k; for k = 0 this is only the continuity that every Metric has. M̃ is smooth, Hausdorff, second countable; this is what a manifold is in the paper. dim ≥ 2 follows from the equal dimensions. No connectedness, no orientation, no time orientation, any atlas, any normed space of dimension d + 1 as model: nothing hidden.",
+  "Definition 1.3": "p in the frontier, a curve smooth on [-1, 0], timelike with one-sided derivatives at the ends, inside ι(N) before 0, ι⁻¹∘γ̃ future-directed; pastBoundary is the same for the opposite orientation, so ι⁻¹∘γ̃ is past-directed and t decreases towards the boundary point. The right way round; the example a = 1 below confirms it.",
+  "Definition 1.4": "IsPastCkInextendible 2 0: every C⁰-extension has an empty past boundary. The universes u', v' of the model and of M̃ are parameters of the theorem.",
+  "class of the source": "IsExtensionOfClass asks g of class C²; it is proved in the third clause, so no extension is lost.",
+  "no particle horizons": "∫⁻ over ]0, 1] of 1/a, equal to ∞: for a > 0 continuous this is the printed ∫₀¹ dt/a = ∞.",
+  "scale factor": "a > 0 and C² on ]0, ∞[, on the open half-line only; the values elsewhere play no role. a → 0 is printed and not asked: the Lean is stronger.",
+  "vacuity": "half_instance has a future boundary, so its reverse a past one; but no Lean theorem refuted IsPastCkInextendible. The auditor wrote one, compiled: not_isPastCkInextendible_constScale, for the same type ]0, ∞[ × S^d, the same flrwTime, a = 1, every d ≥ 1.",
+  "instances": "a(t) = t: all the printed hypotheses, a → 0 included. t^{2/3}: C², positive, → 0 (probe), and the horizon integral is finite; only that hypothesis excludes it.",
+  "PastBoundaryChart": "pastBoundary_eq_empty was taken as given. Its hypotheses are the ones supplied here, its axioms are standard and there is no sorry in its files; nothing else to report.",
+  "scope": "git status: the file of the target and its campaign directory. The other untracked files belong to other targets; no tracked file is changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean, whole file",
+   "what": "No Lean statement shows that IsPastCkInextendible can fail for a spacetime of the same type, so the reader cannot see that the conclusion is not empty.",
+   "fix": "edits: constScale_particleHorizons and not_isPastCkInextendible_constScale, proved and compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean, module docstring, line 15",
+   "what": "« The first three clauses are there because … would hold for no reason »: the clause on the dimension is not needed for that.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean, SCOPE",
+   "what": "REPORT.json says that no C⁰-extension of these spacetimes is known to exist here; the docstring does not.",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.constScale_particleHorizons",
+  "Lorentz.WarpedProduct.not_isPastCkInextendible_constScale"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "old": "The first three clauses are there because `IsPastCkInextendible` would hold for no reason without them.",
+   "new": "The first and the third clause are there because `IsPastCkInextendible` would hold for no reason\n  without them; the second gives the dimension."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "old": "* `WarpedProduct.dustScale_particleHorizons`: `a(t) = t^{2/3}` has particle horizons, so the theorem says nothing about it.\n",
+   "new": "* `WarpedProduct.dustScale_particleHorizons`: `a(t) = t^{2/3}` has particle horizons, so the theorem says nothing about it.\n* `WarpedProduct.not_isPastCkInextendible_constScale`: for `a = 1`, which has particle horizons and does not tend to `0`, `]0, ∞[ × S^d` has a past boundary point in the static cylinder. So the conclusion is not empty.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "old": "* Not here: `K = -1` (Theorem 1.6),",
+   "new": "* That the spacetimes of the theorem have a `C⁰`-extension at all is not shown. By Lemma 1.8 of the paper, not used here, one would have a future boundary point.\n* Not here: `K = -1` (Theorem 1.6),"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "old": "using Real.rpow_nonneg ht.1.le _)).1 h1.2).ne\n",
+   "new": "using Real.rpow_nonneg ht.1.le _)).1 h1.2).ne\n\n/-- The scale factor `1` has particle horizons. -/\ntheorem constScale_particleHorizons : ¬ NoParticleHorizons fun _ : ℝ ↦ 1 := by simp [NoParticleHorizons]\n\n/-- **Not every closed spacetime of this form is past C⁰-inextendible**: for `a = 1`, which has particle horizons, the static cylinder `ℝ × S^d` extends `]0, ∞[ × S^d`, and `(0, q)` is a past boundary point, reached by the\nobserver at rest at `q`. So `IsPastCkInextendible` can fail for a metric of the setting, and Theorem 1.5 as it is stated here, without `a → 0`, is false without `NoParticleHorizons`. The scale factor `1` does not tend to `0`: this\nis not an FLRW spacetime of the paper. -/\ntheorem not_isPastCkInextendible_constScale {d : ℕ} (hd : 1 ≤ d) (l : ℕ∞) :\n    ¬ TimeOrientation.IsPastCkInextendible.{0, 0, 0, 0} (flrwTime posLine (roundMetric (EuclideanSpace ℝ (Fin (d + 1))) d) (a := fun _ ↦ 1) continuousOn_const fun _ _ ↦ one_pos) l 0 := by\n  intro H\n  have hn : (∞ : ℕ∞ω) ≠ 0 := by simp\n  obtain ⟨q₀⟩ : Nonempty (unitSph d) := (NormedSpace.sphere_nonempty (E := EuclideanSpace ℝ (Fin (d + 1))) (x := 0) (r := 1)).2 zero_le_one |>.to_subtype\n  let ι : posLine × unitSph d → ℝ × unitSph d := Prod.map Subtype.val id\n  have hr : range ι = {x | 0 < x.1} := by\n    ext x\n    exact ⟨by rintro ⟨y, rfl⟩; exact y.1.2, fun hx ↦ ⟨(⟨x.1, hx⟩, x.2), rfl⟩⟩\n  have hfr : ((0 : ℝ), q₀) ∈ frontier (range ι) := by\n    have ho : IsOpen (range ι) := by rw [hr]; exact isOpen_lt continuous_const continuous_fst\n    rw [ho.frontier_eq, hr]\n    refine ⟨?_, fun h ↦ lt_irrefl (0 : ℝ) h⟩\n    have h2 : Tendsto (fun s : ℝ ↦ (s, q₀)) (𝓝[>] 0) (𝓝 (0, q₀)) := ((by fun_prop : Continuous fun s : ℝ ↦ (s, q₀)).tendsto 0).mono_left nhdsWithin_le_nhds\n    exact mem_closure_of_tendsto h2 (by filter_upwards [self_mem_nhdsWithin] with s hs using hs)\n  have hiso : (flrwMetric posLine (roundSph d) (a := fun _ ↦ 1) continuousOn_const fun _ _ ↦ one_pos).IsIsometricMap (wholeMetric d) ι :=\n    isIsometricMap_prodMap_of_base (lineMetric.restrict_isIsometricMap posLine) (fun _ ↦ rfl) contMDiff_id fun q v w ↦ by rw [mfderiv_id]; rfl\n  have hf : 2 ≤ finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) := by rw [finrank_prod, finrank_self, finrank_euclideanSpace_fin]; omega\n  have X : (flrwTime posLine (roundSph d) (a := fun _ ↦ 1) continuousOn_const fun _ _ ↦ one_pos).IsExtensionOfClass (wholeMetric d) l 0 ι :=\n    ⟨⟨inferInstance, inferInstance, inferInstance, hf⟩, flrwMetric_isCkMetric _ _ (isCkForm_roundMetric _) contDiffOn_const, ⟨inferInstance, inferInstance, inferInstance, hf⟩,\n      contMDiff_prodMk (contMDiff_subtype_val.comp contMDiff_fst) contMDiff_snd, IsEmbedding.subtypeVal.prodMap .id, hiso.val_mfderiv, ⟨_, hfr⟩, rfl, staticMetric_isCkMetric (isCkForm_roundMetric _)⟩\n  -- the observer at rest at `q₀`, run backwards\n  have hid : lineTime.reverse.IsPiecewiseTimelike ∞ (Icc (-1) 0) (fun s : ℝ ↦ -s) := by\n    have hseg : ∀ x y : ℝ, x < y → lineTime.reverse.IsTimelikeSegment ∞ (fun s : ℝ ↦ -s) x y := fun x y hxy ↦ by\n      refine ⟨contMDiffOn_iff_contDiffOn.2 contDiff_neg.contDiffOn, fun t ht ↦ ?_⟩\n      have h1 : (Metric.velocityOn (E := ℝ) (fun s : ℝ ↦ -s) (Icc x y) t : ℝ) = derivWithin (fun s : ℝ ↦ -s) (Icc x y) t := velocityOn_eq_derivWithin _ _ _\n      rw [h1, show derivWithin (fun s : ℝ ↦ -s) (Icc x y) t = -1 from (hasDerivWithinAt_id t _).neg.derivWithin (uniqueDiffOn_Icc hxy t ht)]\n      change -((-1 : ℝ) * -1) < 0 ∧ -(-(1 : ℝ) * -1) < 0\n      norm_num\n    exact ⟨ordConnected_Icc, fun t _ r _ hrt ↦ ⟨r, ⟨le_rfl, hrt⟩, hseg r t hrt⟩, fun t _ r _ hrt ↦ ⟨r, ⟨hrt, le_rfl⟩, hseg t r hrt⟩⟩\n  let σ : TimeOrientation (wholeMetric d) := warpedTime (roundSph d) _ _ lineTime.reverse\n  have h1 : σ.IsPiecewiseTimelike ∞ (Icc (-1) 0) (fun s : ℝ ↦ (-s, q₀)) := (isPiecewiseTimelike_slice_iff (h := roundSph d) (τ := lineTime.reverse) q₀ hn).2 hid\n  have hT : ∀ {I : Set ℝ}, I ⊆ Icc (-1) 0 → I.OrdConnected → I.Nontrivial → (wholeMetric d).IsPiecewiseTimelikeCurve ∞ I (fun s : ℝ ↦ (-s, q₀)) := fun hI ho hne ↦\n    (Metric.isPiecewiseTimelikeCurve_iff σ hn).2 ⟨hne, .inl (h1.mono hI ho)⟩\n  have hne : (Ico (-1 : ℝ) 0).Nontrivial := ⟨-1, by norm_num, -1 / 2, by norm_num, by norm_num⟩\n  obtain ⟨γ, hγ, he⟩ := X.isIsometricMap.exists_lift rfl X.isEmbedding.injective hn X.contMDiff (hT Ico_subset_Icc_self ordConnected_Ico hne) fun s hs ↦ by\n    rw [hr]; exact neg_pos.2 hs.2\n  have hγt : ∀ s ∈ Ico (-1 : ℝ) 0, (γ s).1.1 = -s := fun s hs ↦ (congrArg Prod.fst (he hs)).symm\n  have hp : ((0 : ℝ), q₀) ∈ (flrwTime posLine (roundSph d) (a := fun _ ↦ 1) continuousOn_const fun _ _ ↦ one_pos).pastBoundary (wholeMetric d) ι := by\n    refine TimeOrientation.mem_futureBoundary_of_isPiecewiseTimelikeCurve hfr (hT subset_rfl ordConnected_Icc ⟨-1, by norm_num, 0, by norm_num, by norm_num⟩) (by simp)\n      ((TimeOrientation.isFutureDirectedCurve_iff hn).2 ⟨hne, ((Metric.isPiecewiseTimelikeCurve_iff _ hn).1 hγ).2.resolve_left fun h2 ↦ ?_⟩) he\n    have h4 := flrwTime_lt_of_lt (h2.lt_of_lt hn (W := ⊤) (fun _ _ ↦ trivial) (show (-1 : ℝ) ∈ Ico (-1 : ℝ) 0 by norm_num) (show (-1 / 2 : ℝ) ∈ Ico (-1 : ℝ) 0 by norm_num) (by norm_num))\n    rw [hγt _ (by norm_num), hγt _ (by norm_num)] at h4\n    norm_num at h4\n  rw [H _ _ _ _ X] at hp\n  exact hp\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "old": "import LorentzScaffold.PastBoundaryChart\n",
+   "new": "import Lorentz.PastBoundaryChart\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible/Probe.lean",
+   "old": "import LorentzScaffold.FlrwInextendible\n",
+   "new": "import Lorentz.FlrwInextendible\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible/Probe.lean",
+   "old": "#print axioms dustScale_particleHorizons\n",
+   "new": "#print axioms dustScale_particleHorizons\n#print axioms constScale_particleHorizons\n#print axioms not_isPastCkInextendible_constScale\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible/REPORT.json",
+   "old": "\"#print axioms on 5 declarations: propext, Classical.choice, Quot.sound\"",
+   "new": "\"#print axioms on 7 declarations: propext, Classical.choice, Quot.sound\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-c0-inextendible/REPORT.json",
+   "old": "    \"Lorentz.WarpedProduct.dustScale_particleHorizons\"\n   ]\n  }\n",
+   "new": "    \"Lorentz.WarpedProduct.dustScale_particleHorizons\"\n   ]\n  },\n  {\n   \"what\": \"a = 1, with particle horizons and without a → 0: the conclusion fails (added by the audit)\",\n   \"decls\": [\n    \"Lorentz.WarpedProduct.constScale_particleHorizons\",\n    \"Lorentz.WarpedProduct.not_isPastCkInextendible_constScale\"\n   ]\n  }\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.ChronalPolygons\n",
+   "new": "import Lorentz.ChronalPolygons\nimport Lorentz.FlrwInextendible\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.FlrwOneConnected.*` |",
+   "new": "| `Lorentz.FlrwInextendible` | Sbierski 2312.07443, Theorem 1.5 as printed: `]0, ∞[ × S^d` with `-dt² + a(t)² g_{S^d}`, `d ≥ 2`, `a > 0` of class C², `∫₀¹ dt/a = ∞`, is past C⁰-inextendible, in every universe, no time orientation asked of the extension; `a → 0` is not needed; the instance `a(t) = t`; for `a = 1`, which has particle horizons, it is false. Not future inextendible, and not Theorem 1.6 (`K = -1`) |\n| `Lorentz.FlrwOneConnected.*` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "it fails with particle horizons. Not Theorem 1.5 |",
+   "new": "it fails with particle horizons. Theorem 1.5 is in `Lorentz.FlrwInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "(2.4) for timelike curves, not for causal ones. Not Theorem 1.5 |",
+   "new": "(2.4) for timelike curves, not for causal ones. Theorem 1.5 is in `Lorentz.FlrwInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.\n",
+   "new": "where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.\nTheorem 1.5 of Sbierski 2312.07443 is `sbierski_theorem_1_5` (`Lorentz/FlrwInextendible.lean`). It concludes `IsSettingManifold` and `IsCkMetric 2` beside `IsPastCkInextendible 2 0`, which would hold for no reason without them;\na statement of past inextendibility for another spacetime has the same form.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |\n",
+   "new": "| [0090](entries/0090-a-past-set-from-its-vertical-lines.md) | pattern | A past set for a cone from its vertical lines, and boundary statements for the two directions of time |\n| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0093-past-inextendibility-of-closed-flrw.md",
+   "content": "---\nid: 0093\ntitle: \"Theorem 1.5 of 2312.07443: where each hypothesis goes\"\nkind: pattern\ncreated: 2026-12-23\n---\n- Closed FLRW, `a ∈ C²`, `a > 0`, `∫₀¹ dt/a = ∞`, `d ≥ 2`. The road: `FlrwCausal` (Cauchy slices, (A), (B); C² and the horizons), `FlrwOneConnected` and `ChronalPolygons` (one-connectedness for chronal curves; `d ≥ 2` and C²), `BoundaryGraph` and `PastBoundaryChart` (the chart at a past boundary point; any continuous metric), `Causal.FlrwTwoCausalities` (the contradiction).\n- `pastBoundary_eq_empty` joins them. For another spacetime only these have to be given: (A), (B), causality, one-connectedness, and a set without isolated points met once by every inextendible timelike curve.\n- `a → 0` is never used. Without it « no particle horizons » cannot be dropped: `a = 1` has a past boundary point in the static cylinder (`not_isPastCkInextendible_constScale`).\n- An inextendibility defined by « every extension … » holds for no reason when the spacetime itself fails a hypothesis of the definition of an extension: conclude also that it is a manifold of the setting with a metric of the class. Prove also, for one spacetime of the same type, that the conclusion fails.\n- A curve run backwards on a warped product: use the orientation `warpedTime h _ _ lineTime.reverse`, not the reverse of `staticTime`; `Metric.isPiecewiseTimelikeCurve_iff` takes any time orientation.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwInextendible.lean",
+   "to": "lean-lorentz/Lorentz/FlrwInextendible.lean"
+  }
+ ],
+ "notes": [
+  "Order: T-loc-c0-past-boundary-chart graduates first; then edits, graduation, new_files, moves, build, and probe.log again (two more lines of axioms).",
+  "The two replacements of « Not Theorem 1.5 » in README.md touch rows of other targets. If the audit of T-loc-c0-past-boundary-chart changes the row of BoundaryGraph first, check that `old` still occurs once.",
+  "INDEX.md: 0093 is anchored on the row of 0090. If 0091 and 0092 are there already, put the rows in order.",
+  "No mark, no ledger, no binder: the paper is not ledgered (T-pkg-sbierski-flrw)."
+ ]
+}
