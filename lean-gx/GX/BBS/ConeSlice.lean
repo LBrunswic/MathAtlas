@@ -52,7 +52,7 @@ Research target `T-bbs-s7-cone-slice` (`roadmap/roadmap.toml`; `papers/bbs/NOTES
 * **(b) `S±⁰`, `C₀` depend on `δ`, `R`** and on a choice of `F`; no uniqueness, no monotonicity in `δ` is stated.
 * **(c) No causal property of `S±⁰` in the large** is stated: neither acausal nor Cauchy, only the local clauses of record.
 * **(d) `d`** is the formula of `GX.ConeValue.coneDist`, not a supremum of lengths.
-* **(e) `C¹`.** « Space-like surface of record » is `C¹` off the lines (DEC-257 (d)). `S±⁰` are not claimed `C^∞`, and those built here are not `C²`: `F` is a `C¹` minimum, whose second derivative jumps where `a_c = δ ± η`.
+* **(e) `C¹`.** « Space-like surface of record » is `C¹` off the lines (DEC-257 (d)). `S±⁰` are not claimed `C^∞`, and those built here are not `C²`: `F` is a `C¹` minimum, whose second derivative jumps where `a_c = δ ± η`. With a `C^∞` profile: `GX/BBS/ConeSliceSmooth.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. The proof of `isOwnCurve_concat` is the probe of `campaign/T-bbs-vertex-own-futures/AUDIT-1.json`.
 -/

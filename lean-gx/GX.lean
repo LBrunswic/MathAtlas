@@ -417,7 +417,10 @@ import GX.Lorentz.RadialGraph
 import GX.Lorentz.SliceFlat
 import GX.BBS.ConeSlice
 import GX.Lorentz.SmoothGraph
+import GX.BBS.ConeSliceSmooth
 import GX.Lorentz.CauchySmoothing
+import GX.Lorentz.SmoothSlices
+import GX.BBS.SurgeryCorollary
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

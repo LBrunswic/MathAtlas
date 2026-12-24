@@ -1263,3 +1263,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1258](entries/1258-to-keep-infinitely-many-open-conditions.md) | pattern | To keep infinitely many open conditions along an infinite composition: functions 1 on what must stay, 0 off where it must stay |
 | [1259](entries/1259-c-space-like-surfaces-and-graphs-of-slop.md) | pattern | C^∞ space-like surfaces and graphs of slope < 1: GX.SmoothGraph, beside the C¹ notions of record |
 | [1260](entries/1260-contdiffat-at-a-point-does-not-give-it-n.md) | pattern | ContDiffAt ℝ ∞ at a point does not give it near the point |
+| [1261](entries/1261-c-slices-about-the-vertex-of-e-and-radia.md) | pattern | C^∞ slices about the vertex of e(Σ), and radial graphs without a Causality: ConeSliceSmooth |
+| [1262](entries/1262-c-slices-through-a-given-point-and-a-cha.md) | pattern | C^∞ slices through a given point, and a change in a compact ball keeps a Cauchy surface: SmoothSlices |
+| [1263](entries/1263-cylindrical-neighbourhoods-for-any-class.md) | pattern | Cylindrical neighbourhoods for any class of slices and any relation, and the corollary of BBS § 7.2 from two cylinders of one size: SurgeryCorollary |

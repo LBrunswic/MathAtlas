@@ -1,0 +1,156 @@
+{
+ "target": "T-bbs-s7-cone-slice-smooth",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The statements are right, complete and non-vacuous; nothing in the Lean code changes. One sentence of SCOPE names the wrong function at the singular lines, and a hand claim of the REPORT is now compiled.",
+ "further_round_needed": false,
+ "further_round_reason": "The only Lean edit is one sentence of the header, given word for word and compiled in place. No Lean code written by the auditor goes in the file: the probe stays in this JSON.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ConeSliceSmooth.lean": {
+   "before": "368e19e16294ab26e0a7efc0ac8ec860f32dc78040a075ba3e0b0e3cbb77fe27",
+   "after": "1afb9c0d996d124ca5aed0b25f664123d530a6813393904849d38e504d863477"
+  },
+  "lean-gx/campaign/T-bbs-s7-cone-slice-smooth/REPORT.json": {
+   "before": "72c4a1bf6c757ecef0f1593cc9f82380f85f9ab83b80f2bacdb5463b3f5678a1",
+   "after": "4aa8369a4c36db413302f09d1e07b3da5e7cdf8232f56b90e98b65257edfa679"
+  }
+ },
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "checks": [
+  "By script: the texts of exists_isSmoothConeSlice, cone_slice_smooth, instance_cone_slice_smooth are those of GX.ConeSlice.exists_isConeSlice, cone_slice, instance_cone_slice, character for character, up to the name and IsSmoothConeSlice for IsConeSlice. isSmoothConeSlice_of_cut has one more hypothesis, ContDiff ℝ ∞ F, and the same three sets; exists_isCut_smooth has one more conclusion, the same.",
+  "IsSmoothConeSlice extends IsConeSlice, so no clause is dropped; its two new fields are the strict IsSmoothSpacelikeSurface of e(Σ) with B.kSuspStructure (-1), no new notion.",
+  "« Off the lines » is S ∩ singᶜ, sing being the set of the structure e(Σ): the vertex (always, kSuspStructure_sing, GX/BBS/SingularAdS.lean) and the rays over B.sing. So the C^∞ clause is on the regular part of l.2368-2369, in every chart of the atlas. At singular points only the clauses of record, closed, edgeless, locally acausal, hold, as in the definition printed. The vertex is on neither slice (notMem_slices).",
+  "Compiled: each slice has a regular point, for any IsConeSlice of a key collar with 0 < δ < π/2, and on the instance (probe, exists_regular, instance_regular). Compiled too: a singular line over ℍ²₊(Σ) that leaves C₀ meets S₊⁰ at a singular point (exists_singular), so « off the lines » does leave points out.",
+  "Profile, second reading: smoothCapFun is capFun with smin for cmin; the nine fields of IsCut are checked: profile (its eight fields, C¹ from C^∞), 0 < c < δ, 0 < σ₁ = δ/2 < σ₂ = δ − 2η < δ < R < π/2, and far, T < sin σ / sin F(σ) on [σ₁, π/2], with sin F > 0 there. T < 1 is the only condition on T. c < c₀ is kept.",
+  "exists_isSpacelikeSmooth_radial: Θ any isomorphism of record into 𝒫_α, α > 0 any; hX on the whole source; z regular, so not over the apex; no Causality, no Hausdorff hypothesis. The conclusion is that of IsSpacelikeSmooth.of_local for S = X ∩ singᶜ. The two charts of isSmoothSpacelikeSurface_slice cover the slice: q ∈ N, or q ∉ K.",
+  "The hypothesis hrec of isSmoothSpacelikeSurface_slice is disclosed in its docstring and discharged in isSmoothConeSlice_of_cut from the strict isConeSlice_of_cut; no hypothesis is left in the main theorems.",
+  "Build with -DwarningAsError=true: the file, the copy renamed by the graduation rules, and both with the edit: no message. #print axioms on the 13 declarations of the renamed copy: propext, Classical.choice, Quot.sound. 0 sorry (the word is once in the header). Header ends at character 4673. No clash of names in GX, no name starting with not_.",
+  "Quotation l.2368-2369 read in colI_v1.tex: exact. No label is marked, rightly."
+ ],
+ "scope": "git status: the file, its campaign directory, and the files of the two closers at work (BBS/SurgeryCorollary.lean, Lorentz/). No strict file is changed.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ConeSliceSmooth.lean:41, SCOPE (b)",
+   "what": "« The function F is C^∞ up to the axis » says nothing of the slices at the singular lines: F is used only over N, which has no singular direction (IsKeyCollar.regular). At a singular line the slice is the graph of a_c in the chart of the cone.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-cone-slice-smooth/REPORT.json, instances",
+   "what": "The non-vacuity of the C^∞ clause is given by hand; true, and now compiled.",
+   "fix": "report_edits 1; report_edits 2 is the new sha256"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-bbs-s7-surgery-cor, THE MARK",
+   "what": "The text makes the C^∞ mark wait on T-bbs-s7-smooth-slices (4), a point that the split of 2026-12-24 moved into T-bbs-s7-surgery-cor itself.",
+   "fix": "6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeSliceSmooth.lean",
+   "old": "The function `F` is `C^∞` up to the axis, which is not stated of the surfaces.",
+   "new": "Near a singular line `S±⁰` is the graph of `a_c(σ)`, `σ` the distance to the axis, in the chart of `GX.ConeValue.exists_cone_chart`, and `a_c` is even and `C^∞`; this is not stated of the surfaces."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-slice-smooth/REPORT.json",
+   "old": "By hand, not compiled: the C^infinity clause is not vacuous there, since S+-0 contain the points of Psi^-1{t = t0 +- delta} with delta <= sigma, which are off the axis, so regular",
+   "new": "The C^infinity clause is not vacuous there: S+-0 contain the points of Psi^-1{t = t0 +- delta} with delta <= sigma, which are over N, so regular (compiled by the auditor, AUDIT-1.json, probe, exists_regular and instance_regular; not in the file)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-slice-smooth/REPORT.json",
+   "old": "368e19e16294ab26e0a7efc0ac8ec860f32dc78040a075ba3e0b0e3cbb77fe27",
+   "new": "1afb9c0d996d124ca5aed0b25f664123d530a6813393904849d38e504d863477"
+  }
+ ],
+ "consumer": {
+  "target": "T-bbs-s7-surgery-cor",
+  "serves": true,
+  "note": "The hypothesis hV of exists_isSmoothSurgeryPair_of, in the draft BBS/SurgeryCorollary.lean as read during this audit, follows from exists_isSmoothConeSlice for every key collar that is a cone map: compiled (probe, consumer). hM, the side of M, is T-bbs-s7-smooth-slices (1), (2)."
+ },
+ "probe": {
+  "note": "Compiled against the olean of GXScaffold.BBS.ConeSliceSmooth, standard axioms. Not for graduation as it is.",
+  "source": "import GXScaffold.BBS.ConeSliceSmooth\nnoncomputable section\nopen GX GXScaffold.ConeSliceSmooth\nopen Set Filter Topology Metric\nopen scoped NNReal\nopen GX.AnnulusIso GX.DeSitterSide GX.EndsProjective GX.SurgeryKey GX.SurgeryExample GX.SphHemiCone GX.AnnulusCollar GX.ConeValue\nopen GX.RadialGraph GX.SlicePush GX.SingularChartStructure GX.SmoothGraph GX.ConeSlice\nnamespace AuditProbe\nvariable {S : Type*} [TopologicalSpace S] {B : LiftedSingularHSStructure S} {x : Susp S} {θ : ℝ} [hθ0 : Fact (0 < θ)] {t₀ : ℝ} {N : Set S} {Ψ : (insert x (suspCone N) : Set (Susp S)) → ParticleSpace θ}\n\n/-- Each slice has a regular point, for every `δ < π/2`. -/\ntheorem exists_regular {δ R : ℝ} {Sm Sp C₀ : Set (Susp S)} (h : IsConeSlice B x t₀ N Ψ δ R Sm Sp C₀) (hc : IsKeyCollar B x t₀ N Ψ) (hδ : 0 < δ) (hδ' : δ < Real.pi / 2) :\n    (Sm ∩ (B.kSuspStructure (-1)).singᶜ).Nonempty ∧ (Sp ∩ (B.kSuspStructure (-1)).singᶜ).Nonempty := by\n  obtain ⟨w, hw⟩ : ∃ w : SphHemiCone θ, rad w = δ := by\n    refine ⟨polarHomeo.symm ((Real.tan δ : ℝ) : ℂ), ?_⟩\n    have h1 := norm_polarHomeo (polarHomeo.symm ((Real.tan δ : ℝ) : ℂ) : SphHemiCone θ)\n    rw [Homeomorph.apply_symm_apply, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.tan_pos_of_pos_of_lt_pi_div_two hδ hδ')] at h1\n    exact Real.injOn_tan ⟨by linarith [rad_nonneg (polarHomeo.symm ((Real.tan δ : ℝ) : ℂ) : SphHemiCone θ), Real.pi_pos], rad_lt _⟩ ⟨by linarith, hδ'⟩ h1.symm\n  have key : ∀ t : ℝ, |t - t₀| = δ → ∃ z : (insert x (suspCone N) : Set (Susp S)), (Ψ z).1 = t ∧ (z : Susp S) ∉ B.ownChronFuture (-1) x ∪ B.ownChronPast (-1) x ∧ (z : Susp S) ∉ (B.kSuspStructure (-1)).sing := by\n    intro t ht\n    obtain ⟨z, hz⟩ := hc.range (show ((t, w) : ParticleSpace θ) ∈ (particleCones θ t₀)ᶜ by\n      rw [mem_compl_iff]; show ¬ rad w < |t - t₀|; rw [hw, ht]; exact lt_irrefl _)\n    have hzx : (z : Susp S) ≠ x := fun e => by\n      have := congrArg Prod.fst (hz.symm.trans (hc.vertex z e))\n      simp only at this\n      rw [this, sub_self, abs_zero] at ht; linarith\n    refine ⟨z, by rw [hz], ?_, ?_⟩\n    · rintro (h1 | h1)\n      · have := (hc.future z).2 h1\n        rw [hz] at this; simp only [hw] at this; linarith [le_abs_self (t - t₀)]\n      · have := (hc.past z).2 h1\n        rw [hz] at this; simp only [hw] at this; linarith [neg_abs_le (t - t₀)]\n    · obtain ⟨⟨q, r⟩, ⟨hq, hr⟩, e⟩ := z.2.resolve_left hzx\n      rw [← e]\n      exact B.mk_notMem_kSuspSing (-1) hr (hc.regular q hq)\n  obtain ⟨z, h1, h2, h3⟩ := key (t₀ - δ) (by rw [abs_of_neg (by linarith)]; ring)\n  obtain ⟨z', h1', h2', h3'⟩ := key (t₀ + δ) (by rw [abs_of_pos (by linarith)]; ring)\n  exact ⟨⟨z, (h.past_diff.symm.subset ⟨⟨z, h1, rfl⟩, h2⟩).1, h3⟩, ⟨z', (h.future_diff.symm.subset ⟨⟨z', h1', rfl⟩, h2'⟩).1, h3'⟩⟩\n\n/-- A singular line over `ℍ²₊(Σ)` which leaves `C₀` meets `S₊⁰`: the slice has singular points. -/\ntheorem exists_singular {δ R : ℝ} {Sm Sp C₀ : Set (Susp S)} (h : IsConeSlice B x t₀ N Ψ δ R Sm Sp C₀) (hB : IsLiftedSingularHSSurface S B) (hx : x ∈ (Susp.O : Set (Susp S))) {q : S} (hq : q ∈ B.toSingular.hypPart true) (hqs : q ∈ B.sing) {r₁ : ℝ≥0} (hr₁ : Susp.mk (q, r₁) ∉ C₀) :\n    (Sp ∩ (B.kSuspStructure (-1)).sing).Nonempty := by\n  have hf : Continuous fun r : ℝ≥0 => Susp.mk (q, r) := Susp.continuous_mk.comp (by fun_prop)\n  have h0 : Susp.mk (q, 0) ∈ C₀ := by\n    rw [Susp.eq_of_mem_O (show Susp.mk (q, 0) ∈ (Susp.O : Set (Susp S)) from rfl) hx]; exact h.mem\n  obtain ⟨r, hr⟩ : ∃ r : ℝ≥0, Susp.mk (q, r) ∈ frontier C₀ := by\n    have h1 : (frontier ((fun r : ℝ≥0 => Susp.mk (q, r)) ⁻¹' C₀)).Nonempty := by\n      rw [nonempty_frontier_iff]; exact ⟨⟨0, h0⟩, fun e => hr₁ (show r₁ ∈ (fun r : ℝ≥0 => Susp.mk (q, r)) ⁻¹' C₀ from e ▸ trivial)⟩\n    obtain ⟨r, hr⟩ := h1\n    exact ⟨r, hf.frontier_preimage_subset _ hr⟩\n  have hpos : 0 < r := pos_iff_ne_zero.2 fun e => by\n    subst e\n    rw [h.isOpen.frontier_eq] at hr; exact hr.2 h0\n  have hF : Susp.mk (q, r) ∈ B.ownChronFuture (-1) x := by\n    rw [LiftedSingularHSStructure.ownChronFuture_vertex hB hx]; exact ⟨(q, r), ⟨hq, hpos⟩, rfl⟩\n  exact ⟨_, (h.cap_future.symm.subset ⟨hr, hF⟩).2, B.mk_mem_kSuspSing (-1) hqs r⟩\n\n/-- The hypothesis `hV` of `exists_isSmoothSurgeryPair_of` in `BBS/SurgeryCorollary.lean`. -/\ntheorem consumer {T' Hm Hp Cm Cp : Set S} (hB : IsLiftedSingularHSSurface S B) (hA : IsRegularSphere B.toSingular) (hP : Thierry.RegularPicture B.toSingular T' Hm Hp Cm Cp) (hx : x ∈ (Susp.O : Set (Susp S))) (hN : closure T' ⊆ N) (hcol : IsKeyCollar B x t₀ N Ψ) (hm : IsConeMap B x t₀ N Ψ) :\n    ∀ O₀ ∈ 𝓝 x, ∃ r₀, 0 < r₀ ∧ ∀ δ r, 0 < δ → δ < r → r ≤ r₀ →\n      ∃ Sm Sp C₀ : Set (Susp S), IsConeSlice B x t₀ N Ψ δ r Sm Sp C₀ ∧ closure C₀ ⊆ O₀ ∧ IsSmoothSpacelikeSurface (B.kSuspStructure (-1)) Sm ∧ IsSmoothSpacelikeSurface (B.kSuspStructure (-1)) Sp := fun O hO =>\n  let ⟨r₀, h1, _, h2⟩ := (exists_isSmoothConeSlice hB hA hP hx hN hcol hm).2 O hO\n  ⟨r₀, h1, fun δ r a b c => let ⟨Sm, Sp, C₀, h, k⟩ := h2 δ r a b c; ⟨Sm, Sp, C₀, h.toIsConeSlice, k, h.smooth_past, h.smooth_future⟩⟩\n\n/-- On the instance: both slices have regular points. -/\ntheorem instance_regular {θ : ℝ} (hθ : 0 < θ) : haveI : Fact (0 < θ) := ⟨hθ⟩\n    ∃ (S : Type) (_ : TopologicalSpace S) (B : LiftedSingularHSStructure S) (x : Susp S) (N : Set S) (Ψ : (insert x (suspCone N) : Set (Susp S)) → ParticleSpace θ) (Sm Sp C₀ : Set (Susp S)),\n      (B.kSuspStructure (-1)).IsInteraction x ∧ IsSmoothConeSlice B x 0 N Ψ (1 / 2) 1 Sm Sp C₀ ∧\n        (Sm ∩ (B.kSuspStructure (-1)).singᶜ).Nonempty ∧ (Sp ∩ (B.kSuspStructure (-1)).singᶜ).Nonempty := by\n  haveI : Fact (0 < θ) := ⟨hθ⟩\n  obtain ⟨S, _, B, T, Hm, Hp, Cm, Cp, x, N, Ψ, Sm, Sp, C₀, hB, hA, hP, hx, hI, h3, k1, k2, k3, h⟩ := instance_cone_slice_smooth hθ\n  exact ⟨S, inferInstance, B, x, N, Ψ, Sm, Sp, C₀, hI, h, exists_regular h.toIsConeSlice k2 (by norm_num) (by linarith [Real.pi_gt_three])⟩\n#print axioms exists_regular\n#print axioms exists_singular\n#print axioms consumer\n#print axioms instance_regular\nend AuditProbe\n"
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "label": "bbscor:hs_sphere_lemma_surgery_key_spacetime",
+    "old": "and on « smooth », the slices being C¹ (T-bbs-s7-smooth-slices)",
+    "new": "and on « smooth »: the slices of C₀ are proved C^∞ off the lines (GX.ConeSliceSmooth.cone_slice_smooth), those of C only C¹ (T-bbs-s7-smooth-slices)"
+   }
+  ],
+  "2_curation_note": "blocked_on text only; the row stays open, no file and no mark added.",
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.Lorentz.SmoothGraph",
+   "line": "import GX.BBS.ConeSliceSmooth",
+   "note": "GX.BBS.ConeSlice is the line before GX.Lorentz.SmoothGraph, so both imports of the file come first."
+  },
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/ConeSlice.lean",
+    "optional": true,
+    "old": "whose second derivative jumps where `a_c = δ ± η`.",
+    "new": "whose second derivative jumps where `a_c = δ ± η`. With a `C^∞` profile: `GX/BBS/ConeSliceSmooth.lean`.",
+    "note": "A pointer; the present text is not false. It makes ConeSlice and its importers rebuild: do it in the merge of this target or not at all."
+   }
+  ],
+  "5_kb": {
+   "title": "C^∞ slices about the vertex of e(Σ), and radial graphs without a Causality: ConeSliceSmooth",
+   "body": "GX/BBS/ConeSliceSmooth.lean. IsSmoothConeSlice is GX.ConeSlice.IsConeSlice with slices C^∞ off the lines; h.toIsConeSlice gives back every field. e(Σ) has no Causality of record at its vertex, and none is needed for the C^∞ clause, which is local and on charts: exists_isSpacelikeSmooth_radial takes any isomorphism of record into 𝒫_α, a graph t = G(σ), G C^∞, |G′| < 1, and a regular point, and gives the hypothesis of GX.SmoothGraph.IsSpacelikeSmooth.of_local. The other clauses come from the C¹ theorem by isSmoothSpacelikeSurface_iff. A C^∞ cap profile: exists_isCut_smooth, eventually_exists_isCapProfile_smooth. Trap: open scoped ContDiff makes ω a token; in a file with a variable ω, use a local notation for ((⊤ : ℕ∞) : WithTop ℕ∞)."
+  },
+  "6_roadmap": {
+   "T-bbs-s7-cone-slice-smooth": {
+    "title": "unchanged, true as it is",
+    "edits": [
+     {
+      "file": "roadmap/roadmap.toml",
+      "old": "hasSmoothSlope_radial_singular. Closes no row.",
+      "new": "hasSmoothSlope_radial_singular. Closes no row. RESULT (audit AUDIT-1, 2026-12-24): true as titled, GX/BBS/ConeSliceSmooth.lean. IsSmoothConeSlice is IsConeSlice with S±⁰ in GX.SmoothGraph.IsSmoothSpacelikeSurface; exists_isSmoothConeSlice and cone_slice_smooth have word for word the hypotheses and quantifiers of GX.ConeSlice.exists_isConeSlice and cone_slice. exists_isSpacelikeSmooth_radial: a C^∞ radial graph of slope < 1, in any chart into 𝒫_α of any singular structure at κ = −1, no Causality. Off the lines only: no condition on the tangent planes at the singular lines."
+     }
+    ]
+   },
+   "T-bbs-s7-cone-slice": {
+    "edits": [
+     {
+      "file": "roadmap/roadmap.toml",
+      "old": "S±⁰ are C¹ off the lines and not C² (T-bbs-s7-smooth-slices).",
+      "new": "S±⁰ are C¹ off the lines and not C²; C^∞ ones, with every clause: GX.ConeSliceSmooth.cone_slice_smooth (T-bbs-s7-cone-slice-smooth)."
+     }
+    ]
+   },
+   "T-bbs-s7-smooth-slices": {
+    "edits": [
+     {
+      "file": "roadmap/roadmap.toml",
+      "old": "its point (3) is T-bbs-s7-cone-slice-smooth,",
+      "new": "its point (3) is T-bbs-s7-cone-slice-smooth, proved (GX.ConeSliceSmooth.exists_isSmoothConeSlice),"
+     }
+    ],
+    "note": "Its route text on (3) stays as history. (1) and (2) are left."
+   },
+   "T-bbs-s7-surgery-cor": {
+    "edits": [
+     {
+      "file": "roadmap/roadmap.toml",
+      "old": "the mark waits on T-bbs-s7-smooth-slices (4);",
+      "new": "the side of e(Σ) is proved, GX.ConeSliceSmooth.exists_isSmoothConeSlice (IsSmoothConeSlice, every clause of IsConeSlice and S±⁰ C^∞ off the lines; one r₀ for all δ < r ≤ r₀, closure C₀ in the given neighbourhood), and the mark waits on T-bbs-s7-smooth-slices (1), (2), the side of M, then on the assembly with IsSmoothSpacelikeSurface, here;"
+     }
+    ],
+    "note": "« (4) » was moved into this target by the split of 2026-12-24, so the old text made the target wait on itself. Title true as it is. depends is not changed: the C¹ file does not import ConeSliceSmooth; add T-bbs-s7-cone-slice-smooth when the smooth assembly is written here."
+   }
+  },
+  "dec": "No row needed."
+ }
+}

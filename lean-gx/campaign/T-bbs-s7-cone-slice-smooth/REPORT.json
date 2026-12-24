@@ -1,0 +1,102 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-cone-slice-smooth",
+ "files": [
+  "scaffold/GXScaffold/BBS/ConeSliceSmooth.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/ConeSliceSmooth.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ConeSliceSmooth.lean": "1afb9c0d996d124ca5aed0b25f664123d530a6813393904849d38e504d863477"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true on the file: no message",
+  "copy renamed by the graduation rules, in a mktemp -d: compiled with -DwarningAsError=true; #print axioms on cone_slice_smooth, exists_isSmoothConeSlice, instance_cone_slice_smooth, notMem_slices",
+  "lake build GXScaffold.BBS.ConeSliceSmooth, after the rebuild of the strict library (commit 55acbd5f): completed, only this module was built; then lake env lean -DwarningAsError=true again: no message"
+ ],
+ "labels": [],
+ "target_status": {
+  "status": "closed",
+  "marked": false,
+  "note": "Kind research, no ledger label; closes no row.",
+  "decls": {
+   "main": [
+    "GXScaffold.ConeSliceSmooth.IsSmoothConeSlice",
+    "GXScaffold.ConeSliceSmooth.exists_isSmoothConeSlice",
+    "GXScaffold.ConeSliceSmooth.cone_slice_smooth"
+   ],
+   "slices": [
+    "GXScaffold.ConeSliceSmooth.exists_isSpacelikeSmooth_radial",
+    "GXScaffold.ConeSliceSmooth.isSmoothSpacelikeSurface_slice",
+    "GXScaffold.ConeSliceSmooth.isSmoothConeSlice_of_cut",
+    "GXScaffold.ConeSliceSmooth.notMem_slices"
+   ],
+   "profile": [
+    "GXScaffold.ConeSliceSmooth.contDiff_levelAngle_infty",
+    "GXScaffold.ConeSliceSmooth.smoothCapFun",
+    "GXScaffold.ConeSliceSmooth.isCapProfile_smoothCapFun",
+    "GXScaffold.ConeSliceSmooth.eventually_exists_isCapProfile_smooth",
+    "GXScaffold.ConeSliceSmooth.exists_isCut_smooth"
+   ],
+   "instance": [
+    "GXScaffold.ConeSliceSmooth.instance_cone_slice_smooth"
+   ]
+  },
+  "hypotheses": [
+   {
+    "target": "the statements of GX.ConeSlice.cone_slice and exists_isConeSlice, same quantifiers",
+    "here": "carried",
+    "note": "the same text with IsSmoothConeSlice in the place of IsConeSlice: one N, one Psi, one r0"
+   },
+   {
+    "target": "every clause kept",
+    "here": "carried",
+    "note": "IsSmoothConeSlice extends IsConeSlice"
+   },
+   {
+    "target": "S-0, S+0 smooth space-like surfaces of e(Sigma)",
+    "here": "carried",
+    "note": "fields smooth_past, smooth_future: GX.SmoothGraph.IsSmoothSpacelikeSurface (B.kSuspStructure (-1))"
+   },
+   {
+    "target": "e(Sigma) has no Causality of record at p0",
+    "here": "not needed",
+    "note": "the C^infinity clause is on charts and local: proved in e(Sigma) itself with sector charts (exists_isSpacelikeSmooth_radial, no Causality, any singular structure at kappa = -1). The clauses closed, edgeless, locally acausal are taken from GX.ConeSlice.isSpacelikeSurface_slice, proved off p0. notMem_slices: p0 is on neither slice, for any IsConeSlice with delta > 0"
+   }
+  ]
+ },
+ "instances": [
+  {
+   "decl": "GXScaffold.ConeSliceSmooth.instance_cone_slice_smooth",
+   "note": "every theta > 0; three singular points, the vertex an interaction, all hypotheses of exists_isSmoothConeSlice at once, delta = 1/2, R = 1. The C^infinity clause is not vacuous there: S+-0 contain the points of Psi^-1{t = t0 +- delta} with delta <= sigma, which are over N, so regular (compiled by the auditor, AUDIT-1.json, probe, exists_regular and instance_regular; not in the file)"
+  }
+ ],
+ "not_proved": [
+  "the corollary l.3042-3050: nothing on M",
+  "any condition on the tangent planes at the singular lines: the definition has none",
+  "what SCOPE (b), (c) of GX/BBS/ConeSlice.lean leaves out: no uniqueness, no causal property of the slices in the large"
+ ],
+ "consumers": {
+  "T-bbs-s7-surgery-cor / T-bbs-s7-smooth-slices (4)": [
+   "use cone_slice_smooth or exists_isSmoothConeSlice in the place of cone_slice; h.toIsConeSlice gives every field used before, h.smooth_past and h.smooth_future the smooth clauses",
+   "still needed: the smooth slices on the side of M, points (1) and (2) of T-bbs-s7-smooth-slices"
+  ]
+ },
+ "findings": [
+  "No finding on the paper."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "A radial graph over the spherical cone is a C^infinity space-like surface near its regular points in any singular structure, with no Causality: ConeSliceSmooth.exists_isSpacelikeSmooth_radial, to be fed to IsSpacelikeSmooth.of_local",
+  "`open scoped ContDiff` takes the letter ω as a token: in a file with a variable ω, use a local notation for ∞"
+ ],
+ "notes": "The section on the profile is the probe smooth_cap of campaign/T-bbs-s7-cone-slice/AUDIT-1.json, with smoothPos, smin of the strict GX/Lorentz/SmoothGraph.lean instead of its own copies. The charts of isSmoothSpacelikeSurface_slice are copied from GX.ConeSlice.isSpacelikeSurface_slice. contDiff_levelAngle_infty, smoothCapFun and the two theorems after it could move to RadialGraph/SmoothGraph; no strict file was edited."
+}
