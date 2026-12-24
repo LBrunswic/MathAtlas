@@ -2000,3 +2000,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓, lean-lorentz ✓, ladder ✓ (169 consequences), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-198, 202, 199, 208; 188 and 186, 114, 194; 204; the wording of ETT, 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
 - next: T-loc-flrw-hyperbolic-tifs, -distance, then Theorem 1.6; T-abs-causal-flow-module, T-abs-geroch-closed-only
+
+## 2026-12-24 · wave of 7 · T-abs-geroch-closed-only, T-loc-flrw-hyperbolic-tifs, -distance, -inextendible, T-loc-c0-chart-two-ends, T-abs-causal-flow-module; T-loc-flrw-milne-extendible, -line-extendible under way
+- T-abs-geroch-closed-only (layer 1), strict audit: ETT theo:geroch, (iii) ⇒ (i), holds under DEC-148 alone: local causal closedness and the printed hypotheses. Neither open J^±, nor non-empty chronological cones, nor J^±(S) closed is needed; the last is a consequence. The step of ETT.tex:1303-1305 is true in the paper's generality. OQ-130 (a) is answered and (b) no longer matters. The files contain the engine of OQ-202, so they stay in the scaffold; OQ-202 is reworded: graduation and mark, one answer.
+- Sbierski 2312.07443 Theorem 1.6 (K = -1), as printed, nothing cited, with Propositions 3.8 and 3.13: strict. Both inextendibility theorems of the paper are in Lean. a(t) = t meets every hypothesis on a but the growth condition, and extends. « Without particle horizons » follows from the two other conditions: a redundancy.
+- T-abs-causal-flow-module: the causal flows and the splitting are in the ETT layer; no public name or type changes.
+- closed statements: ett 96 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (21971), lean-lorentz ✓, ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-202 (theo:geroch and its mark, then theo:geroch_sing); OQ-198, 199, 208; 188 and 186, 114, 194; 204; the wording of ETT, 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
+- next: the FLRW spacetimes which extend; T-loc-branched-open; a planning run
