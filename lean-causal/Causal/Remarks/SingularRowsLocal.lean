@@ -204,7 +204,8 @@ end Manifold
 /-- **`rem:tarentin_exemples`, assembled at `E_{≥0}`-manifolds** (unmarked): Minkowski space
 (every dimension) and `E_α`, `α > 0`, are tarentin; every `E_{≥0}`-manifold is tarentin (in place
 of the field `tarentin` of `SingularFlatAxioms` in `Causal.tarentin_exemples`); and the mechanism
-of `cexemple:misner_tarentin`. -/
+of `cexemple:misner_tarentin`, which is proved for the Misner singularity in
+`Causal.Remarks.MisnerCone`. -/
 theorem tarentin_exemples_local :
     (∀ n : ℕ, (minkowski n).Tarentin) ∧ (∀ (α : ℝ) [Fact (0 < α)], (massive α).Tarentin) ∧
     (∀ {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M]

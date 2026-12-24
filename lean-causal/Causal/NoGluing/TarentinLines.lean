@@ -253,8 +253,9 @@ theorem radialLine_tarentin : radialLine.Tarentin := by
         · rw [hq]; nlinarith
       exact mem_interior_iff_mem_nhds.2 (mem_of_superset (hO.mem_nhds hxmem) hsub)
 
-/-- **Finding on `cexemple:misner_tarentin`, for precausalities**: a point with no past does not by
-itself refute tarentin. The radial line has an open chronology, is causal and tarentin, its origin has
+/-- **On `cexemple:misner_tarentin`, for precausalities**: one point with no past does not by itself
+refute tarentin. This is no objection to the text, where the points with no past form a line
+(`Causality.not_tarentin_of_no_past_accumulating`). The radial line has an open chronology, is causal and tarentin, its origin has
 `J^-(0) = {0}`, and (as `Precausality.not_tarentin_of_no_past` requires it not to be) `J^+(0)` is a
 neighbourhood of `0`. It is tarentin at `0` only because it does not glue: its relation crosses the
 origin. For causalities see the planar argument of the SCOPE of `Causal.Remarks.Tarentin`

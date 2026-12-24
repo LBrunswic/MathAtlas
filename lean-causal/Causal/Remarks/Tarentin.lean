@@ -13,9 +13,9 @@ under the same full names unless said: `sourceLine`, `sourceLine_le_top`, `sourc
 `Causal.NoGluing.TarentinLines`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-Target `T-ett-unanchored` (2026-11-20). No label is marked (SCOPE): Lorentzian manifolds and the
-Misner singularity are not in the library; the `E₀` model is (`Causal.E0`), read under OQ-34 and
-OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
+Target `T-ett-unanchored` (2026-11-20). No label is marked (SCOPE): Lorentzian manifolds are not in
+the library; the `E₀` model is (`Causal.E0`), read under OQ-34 and OQ-35. The Misner singularity is in
+`Causal.Remarks.MisnerCone`, where `cexemple:misner_tarentin` is marked. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
 `cexemple:misner_tarentin` — `ETT.tex:1368`, `cor:K_lorentzien` — `ETT.tex:884`,
 `rem:manifolds_specialises_brunswic_cauchy` — `ETT.tex:898`, `rem:proof_uses_neither_causal` —
 `ETT.tex:1171`, `rem:recursion_these` — `ETT.tex:1140`.
@@ -57,9 +57,10 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
 
 * `cexemple:misner_tarentin`, the mechanism: `not_tarentin_of_no_past` (a point with no past near
   it whose causal future is not a neighbourhood of it), `not_tarentin_of_Jminus_eq`, its hypotheses
-  witnessed on a precausality (`sourceLine_no_past`). **Finding**: "no past" alone does not exclude
+  witnessed on a precausality (`sourceLine_no_past`). One point with no past does not exclude
   tarentin — proved in Lean for precausalities that do not glue only (`no_past_not_enough`, on
-  `radialLine`); for causalities by a planar argument, unproved here (SCOPE).
+  `radialLine`); for causalities by a planar argument, unproved here (SCOPE). The text speaks
+  of every singular point, a line of them, and its inference holds (`Causal.Remarks.MisnerCone`).
 * `rem:tarentin_exemples`: assembly `tarentin_exemples` (Minkowski, `E_α`, the structure, and the
   mechanism above).
 * `cor:K_lorentzien`: `K_lorentzien` (absolutely minimal T1, `I^±(p) ≠ ∅`, **causally plain**),
@@ -77,32 +78,33 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
 |---|---|
 | Lorentzian manifold (`cor:K_lorentzien`) | ⚠ strengthened: absolutely minimal, T1, first countable, `I^±(p) ≠ ∅` everywhere, and **causally plain** (the proof's `prop:tarentin_fort_K` asks it; the proof does not mention it) or push-up; instance `minkowski n` |
 | — tarentin (the proof) | ⚠ weakened: not used |
-| Misner singularity (`cexemple:misner_tarentin`) | ⚠ strengthened: a point `x` with no past near it **and** `J^+(x)` not a neighbourhood of `x` (the construction of the thesis is not in the library) |
+| Misner singularity (`cexemple:misner_tarentin`) | ⚠ strengthened: a point `x` with no past near it **and** `J^+(x)` not a neighbourhood of `x`; both are proved for the construction of the thesis in `Causal.Remarks.MisnerCone` |
 | `E_{≥0}`-manifold | ⚠ strengthened: `SingularFlatAxioms C sing` (named model facts, kb/0012) |
 | `rem:manifolds_specialises…`: injectivity | ✓ under strong causality, as in `prop:FZenon_injectif` |
 | `rem:recursion_these`: `A ⊂ U₅`, `A ∩ (U₁ ∪ ⋯ ∪ U₄) = ∅` | ⚠ weakened: `A ∩ U₁ = ∅` suffices (`thesisRecursion_eq_empty`); the printed form is `recursion_these` |
 
 ## SCOPE (disclosed)
 
-* `cexemple:misner_tarentin`. The Misner singularity of the thesis is not constructed. What is
-  proved is the mechanism the counter-example names, with the hypothesis it needs: tarentin at
+* `cexemple:misner_tarentin`. The Misner singularity of the thesis is constructed in
+  `Causal.Remarks.MisnerCone`. What is proved here is the mechanism at one point: tarentin at
   `x` gives `p ≤ x ≤ q` in any neighbourhood with `x ∈ Int J(p,q)`; if `x` has no past near it,
   `p = x`, so `J^+(x)` is a neighbourhood of `x`. The hypotheses of `not_tarentin_of_Jminus_eq`
   are satisfiable (`sourceLine_no_past`, `ℝ` with `y ≤ z ↔ y = z ∨ 0 ≤ y < z`, non-local).
-  **Finding:** "a singular point has no past. Hence `M` is not tarentin" (`ETT.tex:1370–1371`) is
-  not a valid inference by itself. *In Lean, for precausalities that do not glue only* (kb/0014, kb/0019):
+  "A singular point has no past. Hence `M` is not tarentin" (`ETT.tex:1370–1371`) is a valid
+  inference for the singular points of the text, which form a line: a singular point `x' ≠ x` is not in
+  `J^+(x)`, since `x` would be in its past (`Causality.not_tarentin_of_no_past_accumulating`). For one
+  isolated point with no past it is not. *In Lean, for precausalities that do not glue only* (kb/0014, kb/0019):
   `radialLine` (on `ℝ`, `y ≤ z ↔ y = z ∨ |y| < |z|`, `y ≪ z ↔ |y| < |z|`, built with
   `Precausality.ofRelation`) is causal and tarentin with `J^-(0) = {0}` (`no_past_not_enough`). It is
   tarentin at `0` *because* it is non-local: its relation `-s ≤ t`, `|s| < |t|`, crosses the
   origin, which no curve of `ℝ` does; the local line with the same time `|·|` is not tarentin at
-  `0`. *For the paper's local causalities* the finding rests on a planar argument (the auditor's,
+  `0`. *For local causalities* this rests on a planar argument (the auditor's,
   by hand, not formalized): on `ℝ²` let `x ≤_U y` iff `x = y` or a curve in `U` along which `|·|`
   strictly increases joins them, and `x ≪_U y` iff such a curve does. It is causally
   arc-connected, hence absolutely minimal (`cor:causalement_connexe_minimal`), causal, and
   tarentin — at `0` take `p = 0`, `|q| = ε/2`, so that `J(0,q)` contains the open disc of radius
-  `ε/2`; at `x ≠ 0` take `p = (1-t)x`, `q = (1+t)x` — with `J^-(0) = {0}` and `J^+(0) = ℝ²`. What
-  the counter-example is missing is that the causal future of a Misner singular point is not a
-  neighbourhood of it.
+  `ε/2`; at `x ≠ 0` take `p = (1-t)x`, `q = (1+t)x` — with `J^-(0) = {0}` and `J^+(0) = ℝ²`; there
+  `0` is the only point with no past.
 * `cor:K_lorentzien`. Lorentzian manifolds are not in the library (`def:maximal_chain`'s
   curation). The proof's chain is formalized abstractly; **finding**: the proof (`ETT.tex:889–891`)
   checks tarentin and absolute minimality, which `prop:tarentin_fort_K` assumes but does not need,
@@ -117,7 +119,8 @@ OQ-35. Cited, unmarked: `rem:tarentin_exemples` — `ETT.tex:688`,
   ones by the planar argument above (unproved here).
 * `rem:tarentin_exemples`. "Lorentzian manifolds are tarentin": instance `minkowski_tarentin`;
   "every `E_{≥0}`-manifold": the field `tarentin` of `SingularFlatAxioms` (`rem:sing_tarentin`,
-  partial); the Misner clause: the mechanism above.
+  partial); the Misner clause: the mechanism above, and `Misner.IsMisnerPoint.not_tarentin`
+  (`Causal.Remarks.MisnerCone`) for every singular flat manifold containing a Misner singularity.
 * `rem:manifolds_specialises_brunswic_cauchy` is curated `informal`; its assertion is checked
   anyway: under the structure `Z^+ = M`, `Z^- = M ∖ sing_0` (fields), and `prop:FZenon_injectif`
   gives the two injectivities. Prop. 1.10 of the cited paper is not read here.
