@@ -1,0 +1,114 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-metric-caps",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/MetricCaps.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/MetricCaps.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/MetricCaps.lean": "736c390301f04bf66d4751f1099198cc1e4797a37f7328f3e74d729e274c0c30"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on exists_isMetricCap, exists_capFun, plane_exists_isMetricCap)",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true: no message",
+  "lake_build": "lake build GXScaffold.Lorentz.MetricCaps: success",
+  "graduated_copy": "copy in mktemp -d renamed by the graduation rules, the import of HawkingTime left as GXScaffold.Lorentz.HawkingTime since it is not graduated: compiles with -DwarningAsError=true",
+  "docstring": "module docstring ends before character 5500"
+ },
+ "labels": [
+  {
+   "label": "T-bbs-s6-metric-caps",
+   "towards": "bbsthm:stabletime",
+   "tex_lines": [
+    2394,
+    2398
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.MetricDomination.LorentzMetric.IsMetricCap",
+    "GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_isMetricCap"
+   ],
+   "supporting_decls": [
+    "GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_isMetricCap_of_dominates",
+    "GX.MetricDomination.LorentzMetric.IsMetricCap.exists_capFun",
+    "GX.MetricDomination.LorentzMetric.IsCapChart",
+    "GX.MetricDomination.LorentzMetric.exists_isCapChart",
+    "GX.MetricDomination.LorentzMetric.IsCapChart.exists_causalCurve_of_tendsto",
+    "GX.MetricDomination.LorentzMetric.IsCapChart.exists_margin",
+    "GX.MetricDomination.LorentzMetric.IsCapChart.exists_cone_margin",
+    "GX.MetricDomination.LorentzMetric.IsCapChart.exists_levelCurve",
+    "GX.MetricDomination.LorentzMetric.exists_mix_inCone",
+    "GX.MetricDomination.LorentzMetric.exists_lipschitz_boundary",
+    "GX.MetricDomination.LorentzMetric.exists_contDiff_approx",
+    "GX.MetricDomination.LorentzMetric.increment_le"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(g, V) a time-oriented Lorentzian metric",
+     "here": "same",
+     "note": "LorentzMetric (C^infinity), V continuous time-like"
+    },
+    {
+     "paper": "X Hausdorff, second countable, no boundary, finite dimension",
+     "here": "weakened",
+     "note": "T2Space, SigmaCompactSpace, BoundarylessManifold, FiniteDimensional; with one g' wider than g given, T2 and sigma-compactness are not used (exists_isMetricCap_of_dominates)"
+    },
+    {
+     "paper": "T a time function",
+     "here": "same",
+     "note": "LorentzMetric.IsTimeFunction, DEC-340 (a), (b), of g alone; stable causality is not assumed"
+    },
+    {
+     "paper": "z in X, any neighbourhood of z",
+     "here": "same",
+     "note": "N in nhds z, psi.source ⊆ N"
+    },
+    {
+     "paper": "dimension",
+     "here": "finrank E = n + 1, n ≥ 0",
+     "note": "dimension 1 (n = 0) included: no edge, the ceiling clause stays; dimension 0 has no metric on a non-empty X; boundary: nothing claimed"
+    }
+   ],
+   "instances": [
+    "GX.MetricDomination.plane_isTimeFunction_corner",
+    "GX.MetricDomination.plane_exists_isMetricCap"
+   ],
+   "instance_note": "the plane x^2 - t^2 with T = t + |x|/2, whose levels have a corner on x = 0: all the hypotheses hold at once and T is not differentiable. The cones of this instance do not vary; varying cones are covered by the theorem only. The audit compiled the theorem for dx^2 - dt^2 - (dt + cos(x) dx/2)^2, whose cones depend on x (AUDIT-1.json, optional_source, wave_exists_isMetricCap).",
+   "sorries": [],
+   "findings": [
+    "The title is true as stated, for a rough continuous T and variable cones; no refutation. The level of T is never used as a graph: only T > T(z) on the causal future of z, away from z.",
+    "The translates t = w(y) + s of the graph are space-like for |s| ≤ kappa only, not in the whole box: the cones vary with t, and kappa is chosen after the margin. This is no defect of the title, but the function g(t − w) of GX/Lorentz/TimeStep.lean, with g' > 0 on the whole region, cannot be used as it is; exists_capFun uses one that is constant from t − w = kappa on.",
+    "Route changed. The planned one (F the boundary of the local future for g itself, Rademacher, the convex set K_y of covectors, the factor 1 − delta) is replaced by: F the boundary of the local future of z for (1 − a) g + a g', a small. The limit argument gives the margin of T at the edge for some a > 0; then g ≺ g_a gives the room, and the increments of F ∗ rho_eps are bounded under the integral. No differentiability a.e., no convex set of covectors, no Arzelà–Ascoli theorem (an ultrafilter limit of equi-Lipschitz curves).",
+    "Shorter routes compared. (1) Convolution of T itself in charts needs a time function of a wider metric, so stable causality: it does not serve « time function ⇒ stably causal » (as the coordinator notes on IsStablyCausal.exists_dominates_isTimeFunction). By hand, it also needs a lower bound on dT to glue with a partition of unity. (2) A cone with constant coefficients in the chart: by hand, the margin of T at the edge has no rate as the ball shrinks, so it fails."
+   ],
+   "questions": []
+  }
+ ],
+ "not_proved": [
+  "the sum of the functions of caps, the C^infinity time function, bbsthm:stabletime",
+  "anything at a boundary"
+ ],
+ "consumers": {
+  "T-bbs-s6-metric-time-smooth": "exists_capFun is meant to replace the caps of TimeStep. By hand: given z, take the cap function f0 at z, with its eta0; choose c with T(z) < c < T(z) + eta0; at the points z_i of the level {T = c} take cap functions f_i in neighbourhoods N_i that avoid z, locally finite, the sets {f_i > 0} covering the level; Phi = f0 + sum k_i f_i, ≥ 2 on the level, Phi(z) = f0(z) < 1; the sets {f_i > 0} are shrunk to closed sets that still cover the level, and k_i comes from the minimum of f_i on each, a compact set; tau = smoothTransition ∘ Phi on {T < c}, 1 elsewhere. It is C^infinity, d tau(v) ≥ 0 on the future causal vectors, > 0 at z. Then a countable sum on a manifold (GX.SmoothTimeFunction.exists_smooth_sum is for particle structures: to be redone in the charts of X), then isStablyCausal_of_temporal. No lower level S0 is needed: use tau − (constant) or weights in the sum. No dual cap (above z) is needed. No clause of the title of the consumer changes. The clause « zero where T ≤ T(z) − ε » of exists_capFun is not used. The whole consumer is compiled in AUDIT-1.json, optional_source."
+ },
+ "extra_decls": [
+  "GX.MetricDomination.LorentzMetric.continuousAt_toE_ofE",
+  "GX.MetricDomination.LorentzMetric.continuousOn_val_ofE",
+  "GX.MetricDomination.LorentzMetric.continuousOn_val_field",
+  "GX.MetricDomination.LorentzMetric.Dominates.inCone",
+  "GX.MetricDomination.LorentzMetric.exists_mix_inCone",
+  "GX.MetricDomination.LorentzMetric.exists_contDiff_approx",
+  "GX.MetricDomination.LorentzMetric.exists_lipschitz_boundary"
+ ],
+ "kb_proposals": [
+  "To smooth the boundary of a future set for a metric with variable cones, take the future for (1 − a) g + a g′: g ≺ g_a gives a margin uniform on compact sets, and the bound on the increments passes under the convolution integral; no Rademacher.",
+  "A limit of equi-Lipschitz curves is had pointwise along an ultrafilter (IsCompact.ultrafilter_le_nhds'); equi-Lipschitz gives the joint convergence that isCausalCurveOn_of_tendsto asks, without Arzelà–Ascoli.",
+  "A cap for a variable metric is space-like only near its graph: compose t − w with a function constant beyond a thickness."
+ ],
+ "notes": "Imports GXScaffold.Lorentz.HawkingTime (dominates_mix, mix_dominates_right, Dominates.chron): graduate the two together, HawkingTime first. Also imports GX.Lorentz.TimeStep, for deriv_smoothTransition_pos only."
+}

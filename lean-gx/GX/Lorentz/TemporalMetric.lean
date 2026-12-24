@@ -69,7 +69,8 @@ part of `bbsthm:stabletime` (`colI_v1.tex` l.2394–2398) in the printed notions
   `exists_dominates` excludes it for `X` of finite dimension, Hausdorff and σ-compact, `exists_dominates_val` for a `C^∞` field `V`.
 * **(b) Continuous.** Without it the theorem is false, by hand: `GX/Lorentz/TimeAcrossLines.lean`, SCOPE (a).
 * **(c)** A `C^∞` time function may have `dT(v) = 0` somewhere (`t³` on the line), so « time function, `C^∞` ⇒ stably causal »
-  is not proved here; nor is « stably causal ⇒ time function », nor the existence of a smooth one.
+  is not proved here; nor is the existence of a smooth one. « Stably causal ⇒ time function » is proved in
+  `GX/Lorentz/HawkingTime.lean` (`IsStablyCausal.exists_isTimeFunction`).
 * **(d) `GX.bbsrem_stablecausal`** uses « stably causal ⇒ time function » alone, which is not refuted, but assumes the
   equivalence. So it says nothing for a class with the Causality of the null cylinder; and its conclusion is weaker than
   l.2375. By hand, it says nothing either on `S × ℝ`, `S` any surface, for a class with all the smooth metrics: in a disc
@@ -1478,7 +1479,8 @@ def printedClass [BoundarylessManifold I X] : GX.StableClass X where
 Lorentzian metric is stably causal if and only if it has a time function, strictly increasing along every causal curve.
 This is the right input, in the place of `GX.BEE96StableTimeIn`; a `def`, not proved here and never an axiom. To be used for
 `X` Hausdorff, second countable, without boundary, of finite dimension; nothing is claimed for the others. One half is
-`isStablyCausal_of_temporal` when the time function is `C^∞` with `dT > 0` on the future causal vectors. -/
+`isStablyCausal_of_temporal` when the time function is `C^∞` with `dT > 0` on the future causal vectors; the other, for
+these `X`, is `IsStablyCausal.exists_isTimeFunction` (`GX/Lorentz/HawkingTime.lean`). -/
 def StableTimeTheorem : Prop :=
   ∀ (g : LorentzMetric I X) (V : ∀ x : X, TangentSpace I x), g.IsTimeOrientation V →
     (g.IsStablyCausal ↔ ∃ T : X → ℝ, g.IsTimeFunction V T)

@@ -200,7 +200,8 @@ metrics dominating `g` tangentially), or an OQ ruled (SCOPE (d)). It fails for g
 Causalities in both directions (`GX.StableTime.not_bee96StableTime_point`,
 `GX.StableTime.not_bee96StableTime_fibre`). The printed « Moreover, when a time function exists,
 then there is a smooth time function » is part of the cited input and is not stated: the
-vocabulary carries no smooth structure (the smooth atlas of sub.localcoord is not built). -/
+vocabulary carries no smooth structure (a smooth atlas on a spacetime with particles, in the place of the coordinates of
+sub.localcoord, is `GX.ParticleAtlas.smoothAtlas`, `GX/Lorentz/ParticleAtlas.lean`). -/
 def BEE96StableTime (g : Causal.Causality M) : Prop :=
   IsStablyCausal g ↔ ∃ T : M → ℝ, g.IsTimeFunction T
 

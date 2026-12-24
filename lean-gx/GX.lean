@@ -422,6 +422,8 @@ import GX.BBS.ConeSlice
 import GX.Lorentz.SmoothGraph
 import GX.Lorentz.TimelikeCorners
 import GX.Lorentz.TemporalMetric
+import GX.Lorentz.HawkingTime
+import GX.Lorentz.MetricCaps
 import GX.BBS.ConeSliceSmooth
 import GX.Lorentz.CauchySmoothing
 import GX.Lorentz.TimeStep
@@ -430,6 +432,7 @@ import GX.Lorentz.CauchyReach
 import GX.Lorentz.CauchyGloballyHyperbolic
 import GX.Lorentz.SmoothTimeFunction
 import GX.Lorentz.ParticleSplitting
+import GX.Lorentz.ParticleAtlas
 import GX.BBS.SurgeryCorollary
 import GX.BBS.AcausalSlice
 import GX.BBS.SurgerySlice

@@ -1295,3 +1295,12 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1290](entries/1290-the-causality-of-a-smooth-time-oriented.md) | pattern | The Causality of a smooth time-oriented Lorentzian metric |
 | [1291](entries/1291-an-open-star-shaped-set-of-a-finite-dime.md) | pattern | An open star-shaped set of a finite-dimensional normed space is homeomorphic to the space, by z ↦ z / δ(z) |
 | [1292](entries/1292-to-show-that-a-glued-quotient-is-an-open.md) | pattern | To show that a glued quotient is an open subset of a known space, parametrize both by one compact strip |
+| [1293](entries/1293-a-time-function-for-a-stably-causal-lore.md) | pattern | A time function for a stably causal LorentzMetric: HawkingTime |
+| [1294](entries/1294-an-average-over-a-monotone-parameter-is.md) | pattern | An average over a monotone parameter is continuous by dominated convergence |
+| [1295](entries/1295-the-target-of-extchartat-is-open-only-wi.md) | pattern | The target of extChartAt is open only with I.Boundaryless |
+| [1296](entries/1296-the-change-of-two-particle-charts-at-a-p.md) | pattern | The change of two particle charts at a point of the line is a translation of the time and a rotation |
+| [1297](entries/1297-the-smooth-structure-on-a-spacetime-with.md) | pattern | The smooth structure on a spacetime with particles is a reducible def, not an instance |
+| [1298](entries/1298-inside-namespace-gx-bare-dirof-is-gx-dir.md) | pattern | Inside namespace GX.*, bare dirOf is GX.dirOf |
+| [1299](entries/1299-a-smooth-space-like-cap-for-a-metric-wit.md) | pattern | A smooth space-like cap for a metric with variable cones: MetricCaps |
+| [1300](entries/1300-to-smooth-the-boundary-of-a-future-set-f.md) | pattern | To smooth the boundary of a future set for variable cones, take the future for a slightly wider metric |
+| [1301](entries/1301-a-limit-of-equi-lipschitz-curves-without.md) | pattern | A limit of equi-Lipschitz curves without Arzelà–Ascoli |

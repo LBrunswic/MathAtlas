@@ -1,0 +1,128 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-hawking-time",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/HawkingTime.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/HawkingTime.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/HawkingTime.lean": "3248fc24c8004abc55b6e6496d2567c8ea3461d562c1d29d4487984f49ca4593"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on eight main declarations)",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true: no message",
+  "graduated_copy": "copy in a mktemp directory, renamed by the graduation rules: compiles with -DwarningAsError=true",
+  "lake_build": "lake build GXScaffold.Lorentz.HawkingTime: success, no other lake build running",
+  "names": "no clash in GX or in the scaffold as it was on disk; the files of the two other closers were not there yet"
+ },
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "tex_lines": [
+    2394,
+    2398
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.MetricDomination.LorentzMetric.exists_nhds_past_subset",
+    "GX.MetricDomination.LorentzMetric.hawkingTime",
+    "GX.MetricDomination.LorentzMetric.continuous_hawkingTime",
+    "GX.MetricDomination.LorentzMetric.isTimeFunction_hawkingTime",
+    "GX.MetricDomination.LorentzMetric.IsStablyCausal.exists_isTimeFunction",
+    "GX.MetricDomination.LorentzMetric.IsStablyCausal.exists_dominates_isTimeFunction",
+    "GX.MetricDomination.LorentzMetric.IsStablyCausal.exists_isStrictTime",
+    "GX.MetricDomination.plane_hawkingTime",
+    "GX.MetricDomination.plane_exists_isTimeFunction",
+    "GX.MetricDomination.plane_pasts"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Lorentzian manifold",
+     "here": "carried",
+     "note": "LorentzMetric I X, C^∞; X Hausdorff, no boundary, finite dimension, as in the title"
+    },
+    {
+     "paper": "(not printed) second countable",
+     "here": "strengthened",
+     "note": "for the existence theorem only, as in the title; not used for the comparison of the pasts; the average with a given μ asks first countable, which holds on every manifold modelled on a normed space"
+    },
+    {
+     "paper": "stably causal",
+     "here": "carried",
+     "note": "IsStablyCausal as printed"
+    },
+    {
+     "paper": "time function",
+     "here": "reading of record",
+     "note": "DEC-340 (a), (b): continuous, strict along IsCausalCurveOn"
+    },
+    {
+     "paper": "future oriented",
+     "here": "carried",
+     "note": "V a time orientation"
+    },
+    {
+     "paper": "dimension ≥ 2",
+     "here": "not assumed",
+     "note": "dimension 1 allowed; dimension 0 has no LorentzMetric on a non-empty X; X empty allowed"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No error found in l.2394-2398 in this direction. « Hausdorff, second countable, without boundary » is not printed; it is the usual convention for a manifold."
+   ],
+   "questions": [
+    "Second countability: asked here. By hand (SCOPE (a)) it can be left out for a time-oriented metric on a Hausdorff manifold, component by component. Reading taken: it is part of « manifold ». DEC-338 (a) has it for the particle structures of § 6.4 only: for T-bbs-s6-metric-time-smooth, to be put in the ruling of the row."
+   ]
+  }
+ ],
+ "proved": [
+  "(1) of the title in full, X not asked to be second countable",
+  "(2) of the title in full",
+  "more: the same for a stably causal m with g ≺ m; the relational form IsStrictTime for the Causality of (g, V); continuity of the average without a causality condition"
+ ],
+ "not_proved": [
+  "time function ⇒ stably causal",
+  "a smooth time function; the average is not claimed differentiable",
+  "second countability not removed"
+ ],
+ "route": "Differs from the block in one step: no shift of a. For p fixed a ↦ μ(I⁻_a(p)) is monotone, so continuous off a countable set; there the comparison of the pasts, used with q = p or q' = p, gives continuity in p, then dominated convergence. The uniform form in (q, q') is proved, as the title asks, but the theorem needs only the two halves. The auditor's text pasts.lean was reread and kept, its conclusion put as an inclusion of sets I⁻_g(q) ⊆ I⁻_{g'}(q') ∪ U.",
+ "instances": [
+  "plane_hawkingTime: the plane x² − t², V = ∂_t, g' = x² − 2t², a finite atomless measure positive on the open sets: all hypotheses of the average at once",
+  "plane_exists_isTimeFunction: all hypotheses of the theorem",
+  "plane_pasts: all hypotheses of (1)",
+  "sharpness, already strict: nullCylinder_no_isTimeFunction, a time-oriented metric, not stably causal, without time function"
+ ],
+ "consumers": {
+  "T-bbs-s6-metric-time-smooth": "IsStablyCausal.exists_isTimeFunction is one implication of StableTimeTheorem. For the other, « time function ⇒ stably causal », only a time function of g itself is given, so the smoothing must start from that: exists_dominates_isTimeFunction, which has room, serves only « stably causal ⇒ smooth time function »",
+  "T-bbs-s6-singular-domination, T-bbs-s6-time-across-lines, T-bbs-s6-stablecausal-full": "for g₀ ≺ g ≺ g' apply IsStablyCausal.exists_isTimeFunction to g; it asks for a time orientation V of g, a continuous field on the manifold, which these targets must build; that the curves of the singular g₀ are IsCausalCurveOn for g, or ≪ for every metric wider than g, is theirs to prove; hawkingTime_lt takes the relational form"
+ },
+ "extra_decls": [
+  "GX.MetricDomination.LorentzMetric.Chron.exists_between",
+  "GX.MetricDomination.LorentzMetric.Chron.eventually_prod",
+  "GX.MetricDomination.LorentzMetric.IsTimelikeArc.last_entry",
+  "GX.MetricDomination.LorentzMetric.dominates_mix",
+  "GX.MetricDomination.LorentzMetric.mix_dominates_right",
+  "GX.MetricDomination.LorentzMetric.mix_isTimeOrientation",
+  "GX.MetricDomination.LorentzMetric.Dominates.chron",
+  "GX.MetricDomination.LorentzMetric.mixPast",
+  "GX.MetricDomination.LorentzMetric.mixPast_of_mem",
+  "GX.MetricDomination.LorentzMetric.isOpen_mixPast",
+  "GX.MetricDomination.LorentzMetric.mixPast_mono",
+  "GX.MetricDomination.LorentzMetric.exists_finite_noAtoms_measure",
+  "GX.MetricDomination.LorentzMetric.monotone_measure_mixPast",
+  "GX.MetricDomination.LorentzMetric.continuousAt_measure_mixPast",
+  "GX.MetricDomination.LorentzMetric.measure_mixPast_lt",
+  "GX.MetricDomination.LorentzMetric.hawkingTime_lt"
+ ],
+ "kb_proposals": [
+  "An average over a monotone parameter is continuous by dominated convergence: at fixed p, Monotone.countable_not_continuousAt gives continuity in the parameter almost everywhere, so no uniform shift is needed.",
+  "isOpen_extChartAt_target asks I.Boundaryless; with BoundarylessManifold only, use interior (extChartAt I x).target and I.isInteriorPoint_iff."
+ ],
+ "notes": "Imports GX.Lorentz.TemporalMetric and GX.Lorentz.TimelikeCorners. If MetricCaps.lean or ParticleAtlas.lean copied pasts.lean too, its lemmas (Chron.exists_between, Chron.eventually_prod, IsTimelikeArc.last_entry, dominates_mix) would clash: keep one copy."
+}

@@ -1,0 +1,133 @@
+{
+ "target": "T-bbs-s6-particle-atlas",
+ "package": "T-bbs-s6-particle-atlas",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/ParticleAtlas.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/ParticleAtlas.lean": "e7602e6b59a0477a313df06b429cd2244a909f86fe2f7af38348a3e93a979953"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "(none: research target)",
+   "tex_lines": [
+    2284,
+    2313
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.ParticleAtlas.smoothAtlas",
+    "GX.ParticleAtlas.contDiffAt_change",
+    "GX.ParticleAtlas.smoothStructure",
+    "GX.ParticleAtlas.isManifold",
+    "GX.ParticleAtlas.contMDiffAt_iff",
+    "GX.ParticleAtlas.isSmoothAt_iff",
+    "GX.ParticleAtlas.isSmoothOffLines_iff",
+    "GX.ParticleAtlas.contMDiffAt_of_isIso",
+    "GX.ParticleAtlas.snd_eq_zero_iff",
+    "GX.ParticleAtlas.contMDiffAt_line_iff",
+    "GX.ParticleAtlas.contMDiffAt_of_time",
+    "GX.ParticleAtlas.contMDiffAt_of_lineTime",
+    "GX.ParticleAtlas.contMDiffAt_lineCurve",
+    "GX.ParticleAtlas.exists_time_rad",
+    "GX.ParticleAtlas.exists_dir",
+    "GX.ParticleAtlas.exists_translation_rotation",
+    "GX.ParticleAtlas.exists_affine",
+    "GX.ParticleAtlas.exists_rot_of_time",
+    "GX.ParticleAtlas.zetaMap",
+    "GX.ParticleAtlas.zetaPH",
+    "GX.ParticleAtlas.zetaChart",
+    "GX.ParticleAtlas.contDiffAt_zeta_sector",
+    "GX.ParticleAtlas.printedMap",
+    "GX.ParticleAtlas.printedChart",
+    "GX.ParticleAtlas.flatMap_conformal",
+    "GX.ParticleAtlas.printedMap_eq_flatMap",
+    "GX.ParticleAtlas.printedMap_slice",
+    "GX.ParticleAtlas.printed_incompatible",
+    "GX.ParticleAtlas.printed_incompatible_of_isIso",
+    "GX.ParticleAtlas.contMDiff_time",
+    "GX.ParticleAtlas.exists_smoothStructure_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "A a particle structure at kappa = -1",
+     "here": "same",
+     "note": "any cone angles, mixed in one M; M any topological space, Hausdorff and second countable not used"
+    },
+    {
+     "paper": "charts to the universal cover of AdS3 in (theta, y)",
+     "here": "all isometries of record",
+     "note": "y in R^2 read in C"
+    },
+    {
+     "paper": "charts of record into P_theta at the points of the lines (exists_particleChart)",
+     "here": "widened: all isometries of record into every P_theta, also around regular points",
+     "note": "theta is the cone angle at a singular point, proved"
+    },
+    {
+     "paper": "zeta = rho^{2 pi/theta} e^{2 pi i phi/theta}, rho e^{i phi} conformal polar coordinate of the hemisphere",
+     "here": "rho = tan(sigma/2)",
+     "note": "stereographic; its conformality is by hand. It is the printed modulus on the slice through the centre of the printed coordinates: printedMap_slice. The title leaves no choice: up to a constant factor it is the only conformal polar coordinate; so there is no question to the author"
+    },
+    {
+     "paper": "pairwise C^infinity compatible; manifold modelled on R x C",
+     "here": "contDiffAt_change, isManifold: IsManifold I(R, R x C) infinity M for the ChartedSpace smoothStructure hA",
+     "note": "a reducible def, not an instance: use letI"
+    },
+    {
+     "paper": "the lines are embedded smooth curves",
+     "here": "read: {zeta = 0} in every chart into P_theta (snd_eq_zero_iff) and s -> g.symm (s, apex) is C^infinity",
+     "note": "no mathlib IsSmoothEmbedding"
+    },
+    {
+     "paper": "smooth off the lines iff IsSmoothOffLines",
+     "here": "isSmoothOffLines_iff (ContMDiffOn on the complement of sing), isSmoothAt_iff pointwise",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2312-2313 and l.2403-2404, now in Lean (was by hand on the row bbscor:splitting): the coordinates of l.2288-2305 centred at two different points (a, apex), (b, apex), 0 < |a - b| < pi/2, of the line of a particle of cone angle theta < 2 pi are both charts at the first point, and their change is not C^2 there; it is not even differentiable there if theta <= pi, that is alpha <= 1/2 (printed_incompatible; printed_incompatible_of_isIso in any M). The finding says « not C^1 if alpha <= 1/2 »; not differentiable is stronger. That these coordinates are the printed ones is flatMap_conformal (AdS metric = (1+x0)^2 (-dt^2+|dz|^2)) with printedMap_eq_flatMap (zeta = z^{1/alpha}).",
+    "The statement of l.2404 « perfectly smooth for the selected differentiable atlas » is true for the atlas built here: the lines are C^infinity curves, straight in the charts."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  "GX.ParticleAtlas.exists_smoothStructure_instance: a Hausdorff Fuchsian spacetime with a Cauchy surface, x on a particle of cone angle pi/2, g x = (0, apex): manifold, time C^infinity across the line, the two printed charts centred at times 0 and 1 not C^2 compatible",
+  "GX.ParticleAtlas.contMDiff_time: P_theta, every theta > 0"
+ ],
+ "not_proved": [
+  "nothing on g_0 at the lines in the coordinate zeta (its form, its degeneracy, domination)",
+  "that another modulus of zeta may give another maximal atlas (sigma^{2 pi/theta} in the place of tan(sigma/2)^{2 pi/theta}, theta not in 2 pi Z): by hand; whether the two manifolds are diffeomorphic: not treated",
+  "no IsSmoothEmbedding for the lines",
+  "that an isometry that is a homeomorphism is a mathlib Diffeomorph (only ContMDiffAt of phi and, by symm, of its inverse)"
+ ],
+ "consumers": {
+  "T-bbs-s6-time-smooth-lines": "served: contMDiffAt_of_time (T = u(t) near x in a chart g into P_theta gives ContMDiffAt, differential u'(t) dt), contMDiffAt_of_lineTime (any IsLineChart), isSmoothAt_iff at the regular points, exists_time_rad (times of two charts differ by a constant). Caution: TimeStep.exists_isRadialCap only returns IsStaticChart, which does not carry the time on the line. Take instead the chart g of ParticleChart.exists_particleChart, with ParticleChart.isStaticChart_of_isIso and isCapCentre_apex, in TimeStep.exists_isRadialCap_of_chart. Still to do there: caps near the lines as functions of t, constants bounding the derivatives in charts at the lines.",
+  "T-bbs-s6-singular-domination": "LorentzMetric applies with I = modelWithCornersSelf R (R x C) after letI := smoothStructure hA; haveI := isManifold hA. Still needed: the form of g_0 in (t, zeta) near the lines."
+ },
+ "extra_decls": [
+  "GX.ParticleAtlas.linear_eq_zero",
+  "GX.ParticleAtlas.continuousWithinAt_mod",
+  "GX.ParticleAtlas.branch_spec",
+  "GX.ParticleAtlas.contDiffAt_two_false",
+  "GX.ParticleAtlas.differentiableAt_false",
+  "GX.ParticleAtlas.exists_isLineChart_of_isIso",
+  "GX.ParticleAtlas.notMem_sing_of_ads"
+ ],
+ "kb_proposals": [
+  "The change of two isometries of record into P_theta at a point of the line is t+k, sigma, phi+b (GX.ParticleAtlas.exists_translation_rotation). One regular point is enough to know the group element, since the time is known by causality (line_time): no element has to be followed around the line.",
+  "M with particles is a manifold through a reducible def: letI := smoothStructure hA; haveI := isManifold hA. To test smoothness use contMDiffAt_iff with any chart of smoothAtlas A.",
+  "Inside namespace GX.*, bare dirOf is GX.dirOf (HS surfaces); write SphHemiCone.dirOf for the cone."
+ ],
+ "notes": "Typechecks clean under -DwarningAsError=true, as does a copy under the graduation rules (GXScaffold -> GX, open lines). Module docstring under 7000 characters. No label marked. The first paper finding of the row bbscor:splitting said « by hand […] not in Lean »; AUDIT-1.json, master_text, brings it up to date."
+}
