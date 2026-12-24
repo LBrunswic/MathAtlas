@@ -73,7 +73,7 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
 | « positive » | ✓ both forms: l.915 (`IsPositive`) and l.908–913 (`IsSpacelikePositiveRep`) |
 | « `γ y` lies in the future / past of `y` » | ✓ the causal order of `dS²` (`GX.CutGlue.IsCausalPast`, the definition of `GX.DSLe`) |
 | the two clauses (future- and past-oriented `r`) | ⚠ not both true under one side-of-line rule (SCOPE (c)); in the library's convention the future-oriented clause fails under the rule l.1303–1304 (`GX.not_cuttachyon2_future_printed`), in the convention of the paper's worked examples the past-oriented one does |
-| « homeomorphic to the disk » | ✗ not stated (SCOPE (b)) |
+| « homeomorphic to the disk » | not here (SCOPE (b)): `GX.CutDatum.surface` |
 | « BTZ-like singularities, extreme or not » | ✓ the types `btzPast`, `btzFuture`, `extremeBTZ` of `GX.LinkType` (and every degree-`0` circle) |
 | « no positive/negative dichotomy » | ⚠ read (SCOPE (d)) |
 
@@ -87,9 +87,10 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
   the cut from the glued copy into the other one the developing map is composed with `γ⁻¹`, so
   `h = γ⁻¹` if the positive sense of `ℓ(x)` crosses the cut from the glued copy, `γ` otherwise
   (`GX.cutGlueHol`, `GX.SourceFirst`). The identification of the surgered surface with an open set
-  of `𝔢(L)` is argued, not formalized; the AdS derivation of l.1287–1297 is not claimed.
-* **(b) Not stated:** « one cannot match one side on the other, but the resulting space is still
-  homeomorphic to the disk ».
+  of `𝔢(L)` is argued here and proved in `GX.BBS.CutTachyonDisk`
+  (`GX.GammaLinkCircle.IsCutGlueLink.exists_isIso`); the AdS derivation of l.1287–1297 is not claimed.
+* **(b) Not stated here:** « one cannot match one side on the other, but the resulting space is still
+  homeomorphic to the disk »: see `GX.BBS.CutTachyonDisk` (`GX.image_ray_ne`, `GX.CutDatum.surface`).
 * **(c) Finding (the sign), convention-free form.** For any single side-of-line gluing rule,
   positivity of the surgery link does not depend on the orientation of `r`: it depends only on the
   rule and on the direction in which `γ` pushes `r` (`…isPositive_iff_past`,
@@ -174,7 +175,8 @@ open Classical in
 /-- **The holonomy of the positive loop** around the cut-and-glued point: `γ⁻¹` if the positive
 sense crosses the cut from the glued copy into the other one, `γ` otherwise, in the library's
 convention (`D(s+1) = f(D s)`: the holonomy is the gluing map⁻¹). It replaces l.1304's « `γ` is
-the inverse of the holonomy », which holds in the paper's convention (OQ-144); a reading, not a
+the inverse of the holonomy », which, the holonomy being the gluing map of the positive loop (OQ-144),
+holds for the two directions `w` on one side of `x` only (`GX.CutGlue.sourceFirst_iff`); a reading, not a
 proof of that sentence. -/
 def cutGlueHol (x : HS 2) (w : 𝕄) (γ : GammaP x) (src : Bool) : GammaP x :=
   if SourceFirst x w src then γ⁻¹ else γ

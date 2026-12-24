@@ -1,0 +1,77 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-cuttachyon2-disk",
+ "files": ["scaffold/GXScaffold/BBS/CutTachyonDisk.lean"],
+ "sha256": "c3be54f066eeacdd3302ee9d834ee69af0b9d2de5a323e6d4daaffb5ed08c1f0",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (12 principal declarations printed)",
+ "checks": "Compiled with -DwarningAsError=true in place and as a copy renamed by the graduation rules (GXScaffold to GX) in mktemp -d; lake build of the module alone. After the renamed copy was compiled, one docstring sentence was removed (GX.image_ray_ne).",
+ "title_clauses": {
+  "every neighbourhood of x contains an open U, a disc, with r = {0 < s < s0}": "GX.bbsrem_cuttachyon2_disk (GX.exists_isStarNhd, GX.IsStarNhd.nonempty_homeomorph)",
+  "(1) gamma r != r": "GX.image_ray_ne, in GX.bbsrem_cuttachyon2_disk",
+  "(2) S, unmatched points left out, Hausdorff and a disc": "GX.CutDatum.Glued, GX.CutPts, GX.CutDatum.ray_mem_cutPts_iff, GX.CutDatum.isOpenEmbedding_cutIncl, GX.CutDatum.surface; for every star-shaped U and both rules",
+  "(3) S is an open neighbourhood of the apex of e(L)": "GX.GammaLinkCircle.IsCutGlueLink.exists_isIso: every link L of the surgery over x, every developing data; GX.CutDatum.hsStructure is defined without L",
+  "(3) the remark is said of S": "GX.GammaLinkCircle.IsCutGlueLink.isApexLink, GX.CutDatum.apex_link (every link of x), GX.CutDatum.positive_iff (IsPositiveGlueAt and IsPositiveAt, both rules)",
+  "(4) every circle of degree 2 with non-trivial holonomy is such an L": "GX.GammaLinkCircle.exists_isCutGlueLink_of_degree_two, GX.GammaLinkCircle.exists_surgered_disc"
+ },
+ "labels": [
+  {
+   "label": "bbsrem:cuttachyon2",
+   "tex_lines": [1299, 1311],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.bbsrem_cuttachyon2_disk", "GX.CutDatum.apex_link", "GX.CutDatum.positive_iff",
+    "GX.GammaLinkCircle.exists_surgered_disc", "GX.CutDatum.surface",
+    "GX.GammaLinkCircle.IsCutGlueLink.exists_isIso", "GX.GammaLinkCircle.IsCutGlueLink.isApexLink",
+    "GX.GammaLinkCircle.exists_isCutGlueLink_of_degree_two", "GX.CutDatum.isOpenEmbedding_cutIncl",
+    "GX.CutDatum.ray_mem_cutPts_iff", "GX.image_ray_ne", "GX.exists_isStarNhd",
+    "GX.IsStarNhd.nonempty_homeomorph", "GX.exists_isStarNhd_image_ray_eq", "GX.cuttachyon2_disk_instance"
+   ],
+   "hypotheses": [
+    {"paper": "a small disk U in dS^2 and a point x in U", "here": "reading", "note": "U open, star-shaped about x, in the open half-sphere of x (GX.IsStarNhd); such U inside dS^2 exist in every neighbourhood of x and are discs. Not every disc: the trace of the ray on another disc need not be a segment"},
+    {"paper": "r a light-like geodesic ray contained in U issued from x", "here": "same", "note": "r = U ∩ {[x + s w] : s > 0} = {[x + s w] : 0 < s < s0}, every non-zero null w tangent at x"},
+    {"paper": "a hyperbolic dS^2-isometry gamma", "here": "reading", "note": "gamma in Gamma_x, gamma != 1, as in GX.BBS.HSLinkRemarks"},
+    {"paper": "the future copy of r glued into the past copy", "here": "same", "note": "src = true; the other rule is proved too"},
+    {"paper": "homeomorphic to the disk", "here": "reading", "note": "the unmatched points of the two copies of r are left out"},
+    {"paper": "positive", "here": "reading", "note": "both readings proved side by side; OQ-179 open"}
+   ],
+   "sorries": [],
+   "findings": [
+    "l.1306, an addition, not an error: « one cannot match one side on the other » uses that U is « small », as printed (l.1301). It holds as soon as the ray leaves U (GX.image_ray_ne); if U contains the whole light-like half-line of dS^2 issued from x, every gamma in Gamma_x carries r onto itself (GX.exists_isStarNhd_image_ray_eq, a star-shaped open U in dS^2).",
+    "l.1306-1307 « the resulting space » is a disc once the points of r that are glued to nothing are left out; a precision, the paper does not say so.",
+    "l.1307-1310, not new, now said of the point x of S: with the rule of l.1303-1304, for both orientations of r, IsPositiveGlueAt holds iff gamma y is in the future of y on r, IsPositiveAt iff it is in the past. So l.1309-1310 fails when the holonomy is the gluing map, l.1307-1309 when it is its inverse (GX.CutDatum.positive_iff)."
+   ],
+   "questions": [
+    "« the resulting space » (l.1306): reading taken, the unmatched points of the two copies of r are left out. Kept, they would give S a boundary arc, and at the first of them S would not be first countable (argued, not formalized).",
+    "« a small disk U »: reading taken, a star-shaped open neighbourhood in the affine chart of x that the ray leaves."
+   ]
+  }
+ ],
+ "instances": ["GX.cuttachyon2_disk_instance: x = [(1/2, 1, 0)], w = e0 + j, future-oriented, src = true, some gamma != 1, U inside any given neighbourhood N: all the hypotheses at once; S is a disc, gamma r != r, IsPositiveGlueAt holds and IsPositiveAt fails."],
+ "not_proved": [
+  "That S with the unmatched points kept has a boundary arc.",
+  "Discs U that are not star-shaped about x.",
+  "The AdS sentences l.1286-1297 and the figure.",
+  "A mark on the row: one of the two clauses l.1307-1310 is false under either answer to OQ-179; which one is to be corrected waits for the answer."
+ ],
+ "consumers": [
+  "papers/bbs/certificate/curation.toml, bbsrem:cuttachyon2: the disc is no longer missing; what is left is the answer to OQ-179 and the corresponding correction of one clause.",
+  "GX/BBS/HSLinkRemarks.lean: SCOPE (a) (« argued, not formalized »), SCOPE (b) (« not stated ») and the row « homeomorphic to the disk » of its checklist are out of date once this file graduates. In GX/BBS/HolonomyBridge.lean, GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2 can point to GX.CutDatum.positive_iff."
+ ],
+ "extra_decls": [
+  "GX.StarOpen.nonempty_homeomorph (an open star-shaped set of a finite-dimensional real normed space is homeomorphic to the space; no boundedness)",
+  "GX.SuspDisc.nonempty_homeomorph_of_starShaped (an open set of the suspension of a circle, star-shaped about one apex, is a disc)",
+  "GX.GammaLinkCircle.exists_devData_eq (developing data with given covering, developing map and holonomy)",
+  "GX.CutGlue.eq_one_of_fix_two (an element of SO_0(1,2) fixing two points of a light-like line of dS^2 is 1)",
+  "GX.CutGlue.sign_vol3",
+  "GX.exists_ray_factor"
+ ],
+ "kb_proposals": [
+  "An open star-shaped set of a finite-dimensional normed space is homeomorphic to the space: GX.StarOpen.nonempty_homeomorph, by z / dist([0, z], complement). No integral and no boundedness are needed: that distance is continuous and does not increase along a ray.",
+  "To show that a glued quotient is an open subset of a suspension, parametrize both by a compact strip and use IsClosedMap.eventually_nhds_fiber: a property near every parameter over a point holds near the point; no inverse of the covering and no angle function is needed.",
+  "A chart condition on a glued surface can be stated on each side separately, without asking anything along the seam: two readings agree there because an element of SO_0(1,2) fixing two points of a light-like line of dS^2 is 1 (GX.CutGlue.eq_one_of_fix_two)."
+ ],
+ "notes": "The route differs from the block in one point: z / δ(z), δ(z) the distance from the segment [0, z] to the complement, replaces the integral. All four parts of the title are closed; a second dispatch is not needed for them. GX.GammaLinkCircle.exists_devData_eq repeats the proof of GX.GammaLinkCircle.nonempty_devData, which could be deduced from it."
+}

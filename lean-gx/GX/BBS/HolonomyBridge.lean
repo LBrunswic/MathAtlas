@@ -26,7 +26,8 @@ Target `T-bbs-holonomy-bridge` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx)
   negative); (i) `GX.rp1Iso_of_zpowers_eq` and (ii) `GX.conj_inv_swaps_timelike_spacelike` are
   convention-free.
 * `bbsrem:cuttachyon2` — `colI_v1.tex:1299` — partial (unmarked: the past-oriented clause fails in
-  the paper's convention under the printed rule, a finding): positive iff `γ` pushes `r` into its
+  the paper's convention under the printed rule, a finding; the surgered disc itself is in
+  `GX.BBS.CutTachyonDisk`): positive iff `γ` pushes `r` into its
   future, whatever the orientation of `r`, `GX.GammaLinkCircle.IsCutGlueLink.isPositiveGlue_iff_future`;
   the future-oriented clause as printed and the true form of the past-oriented one
   `GX.GammaLinkCircle.IsCutGlueLink.bbsrem_cuttachyon2`; the counterexample to the printed

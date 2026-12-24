@@ -1293,3 +1293,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1288](entries/1288-causal-curves-that-are-only-continuous-f.md) | pattern | Causal curves that are only continuous, for a smooth metric |
 | [1289](entries/1289-to-compare-the-relation-of-g-and-of-a-wi.md) | pattern | To compare the relation ≪ of g and of a wider g′ near a point |
 | [1290](entries/1290-the-causality-of-a-smooth-time-oriented.md) | pattern | The Causality of a smooth time-oriented Lorentzian metric |
+| [1291](entries/1291-an-open-star-shaped-set-of-a-finite-dime.md) | pattern | An open star-shaped set of a finite-dimensional normed space is homeomorphic to the space, by z ↦ z / δ(z) |
+| [1292](entries/1292-to-show-that-a-glued-quotient-is-an-open.md) | pattern | To show that a glued quotient is an open subset of a known space, parametrize both by one compact strip |
