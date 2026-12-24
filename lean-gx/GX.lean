@@ -139,6 +139,7 @@ import GX.BBS.FutPastConverse
 import GX.BBS.LinkTypeMoved
 import GX.BBS.SingularLinesTypeSemisimple
 import GX.BBS.AdSGeodesics
+import GX.BBS.PositiveBridges
 import GX.BBS.TimelikeCausality
 import GX.BBS.VertexGermRigidityAll
 import GX.BBS.SingularLinesTypeOpen
@@ -279,6 +280,7 @@ import GX.BBS.HSHypComplete
 import GX.BBS.HSLeafNotTrapped
 import GX.BBS.HSLeafEndsRegular
 import GX.BBS.HSTorusSwap
+import GX.BBS.HSModelGamma
 import GX.BBS.HSPosposSurvival
 import GX.BBS.GerochRegular
 import GX.BBS.ExtensionChain
@@ -427,7 +429,9 @@ import GX.Lorentz.SmoothTimeFunction
 import GX.Lorentz.ParticleSplitting
 import GX.BBS.SurgeryCorollary
 import GX.BBS.AcausalSlice
+import GX.BBS.SurgerySlice
 import GX.Lorentz.SliceHomotopy
+import GX.Lorentz.TimeAcrossLines
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

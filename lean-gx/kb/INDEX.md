@@ -1281,3 +1281,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1276](entries/1276-to-make-a-flow-complete-parametrise-it-b.md) | pattern | To make a flow complete, parametrise it by a Cauchy time function |
 | [1277](entries/1277-the-static-vertical-field-near-a-particl.md) | pattern | The static vertical field near a particle does not depend on the static chart |
 | [1278](entries/1278-the-coordinates-t-of-bbs-6-1-are-not-all.md) | pattern | The coordinates (ζ, t) of BBS § 6.1 are not, all together, a C² atlas along a particle |
+| [1279](entries/1279-a-time-function-defined-off-a-closed-set.md) | pattern | A time function defined off a closed set is carried across it by its two-sided values, not by extension |
+| [1280](entries/1280-a-space-like-slice-at-an-interaction-use.md) | pattern | A space-like slice at an interaction: use the own curves of e(Σ) there, and carry it by the surgery |
+| [1281](entries/1281-is-an-open-disc-in-the-library-that-its.md) | pattern | ℍ²±(Σ) is an open disc in the library; that its closure is a closed disc is not there |
+| [1282](entries/1282-to-treat-every-variant-of-a-cut-and-past.md) | pattern | To treat every variant of a cut and paste at once, state it as a property of the glued surface and prove uniqueness |
+| [1283](entries/1283-a-family-that-glues-by-h-or-h-hides-a-po.md) | pattern | A family that glues by « h or h⁻¹ » hides a possible jump: decide the orientation of the wedge |

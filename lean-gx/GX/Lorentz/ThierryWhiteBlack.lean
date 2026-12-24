@@ -9,8 +9,8 @@ Target `T-bbs-wbh-realised` (`roadmap/roadmap.toml`; kind `research`, paper `bbs
 (`bbsrem:easy_construct_singular_hyperbolic`, second sentence on). Imports the strict
 `GX.Lorentz.DSTriangleApex` only (DEC-33). **0 `sorry`**, standard axioms only.
 
-**`bbsrem:easy_construct_singular_hyperbolic`** — `colI_v1.tex:2231` — marked under **DEC-294**,
-whose statement of record is the remark's two existence claims: (i) singular hyperbolic spheres, the
+`bbsrem:easy_construct_singular_hyperbolic` — `colI_v1.tex:2231` — partial, not marked: the
+construction in `Σ_m` (l.2234–2250) is not here. Proved, the remark's two existence claims (DEC-294): (i) singular hyperbolic spheres, the
 double of a hyperbolic triangle, a Big Bang (`GX.HypTriangle.double_thierryBigBang`, strict
 `GX.Lorentz.ThierryRealised`) and, through the antipode, a Big Crunch
 (`GX.HypTriangle.double_thierryBigCrunch`, strict `GX.Lorentz.ThierryCrunch`); (ii) here, a white hole

@@ -81,7 +81,8 @@ Signs: `i = true` is `X > 0` (`D_I = dsReg ζ true`), `i = false` is `X < 0` (`D
   interval of `ℝP¹` without fixed point of `γ₀` (l.2099–2100). Here `γ₀` is the boost `B_ζ`, `ζ >
   0`, and `I` the arc between its two fixed points which contains `[1 : 0]`; `D_J` is `W` over the
   other arc, and is isometric to the same `T′` by `GX.TorusSwap.isIso_swapRegion`. That a
-  hyperbolic element of `SO₀(1,2)` is conjugate to some `B_ζ` is not stated;
+  hyperbolic element of `SO₀(1,2)` is conjugate to some `B_ζ` is not stated here; every
+  hyperbolic `γ₀` and both intervals are treated in `GX.BBS.HSModelGamma` (`GX.ModelGamma.model_gamma`);
   `GX.PSL2.IsHyperbolic.exists_conj_slDiag` is the normal form in `PSL(2,ℝ)`.
 * **(b) Readings.** As `GX.BBS.HSTorusModel` SCOPE (a): `𝓕₁` is the foliation whose leaves are the
   fibres of `ι₁` (`GX.leafOver 1`), those which « accumulate[…] at a unique point in $C$ »

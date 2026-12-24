@@ -80,9 +80,10 @@ boundary circle of `Φ (region)`, which contain `x̄`, resp. `ȳ`. The leaf of `
 * **(c) At `(u, P)`** the completed surface is the one built at `[1 : 0]` and `parab λ`, reached through `Θ⁻¹`,
   as in `GX.PosposNormalisation` SCOPE (c); `circS` is its pair of circles, the frontier of the image of
   `dsBand`. The other clauses of `Single` (the regions and their adjacency along these circles, the
-  positivity, the compact leaves) are not restated at `(u, P)`: T-bbs-pospos-general.
+  positivity, the compact leaves) are not restated here at `(u, P)`: they are in `GX.BBS.HSModelGamma`
+  (`GX.PosposRule.surgered_completed`).
 * **(d) Not here.** For which `λ` other than `−coth(ζ/2)` some leaf is exceptional on both sides; the leaves
-  of the other de Sitter region; the surgery made in `D_J`; that the closed arcs vary continuously with
+  of the other de Sitter region; the surgery made in `D_J` (`GX.BBS.HSModelGamma`); that the closed arcs vary continuously with
   the leaf, or that `Φ (region)` is an annulus; the doubly surgered surface.
 * **(e) Not decided.** Which sign of `λ` is the printed « negative way » (l.2169). Nothing printed is
   refuted.

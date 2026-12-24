@@ -75,15 +75,17 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   without being stably causal in it). It is no refutation of the paper (the printed class is
   smooth metrics), and it is recorded open. The input `BEE96StableTimeIn 𝒦` assumes the full
   equivalence « stably causal ⇔ time function » for the members of `𝒦`, while
-  `bbsrem_stablecausal` uses only its forward half (`.1`).
+  `bbsrem_stablecausal` uses only its forward half (`.1`). By hand, for the printed class the input is false on
+  `ℝ × 𝕊¹`: for `−du dv`, `v` periodic, `u` is an `IsTimeFunction`, and the circles `u = cte` are closed light-like
+  curves. The printed notion, strict along every causal curve, excludes this `u`.
 * **(c) Restriction.** The restriction is lean-causal's `(g.restrict W).toSubtype`, a Causality
   on the subspace `↥W` (kb/0325, the paper's « $(M^\ast, g_0)$ » as a spacetime of its own). The
   class form takes either the class of restrictions `𝒦.restrict W` or any class on `↥W` into
   which restriction maps the members and the dominations (`restrict_of_compat`); the paper's
   class on `M^\ast` (all smooth metrics of `M^\ast`) is of the second kind, not built.
 * **(d) Not here.** The « if » half of `bbslem:singstable` (l.2431–2444: the metric `g″` near the
-  singular lines, the partition of unity, the push-off) and its « Therefore » sentence
-  (T-bbs-s6-stable); the « smooth time function » clauses.
+  singular lines, the partition of unity, the push-off) (T-bbs-s6-stable). Its « Therefore » sentence, « smooth » off the
+  lines, is proved without a stable class in `GX/Lorentz/TimeAcrossLines.lean`. The other « smooth time function » clauses.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through
 `GX.BBS.StableCausality`.

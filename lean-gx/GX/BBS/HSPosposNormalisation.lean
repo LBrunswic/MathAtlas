@@ -80,7 +80,8 @@ the past boundary of the component `D_I` and every parabolic fixing it.
 * **(b) The other component.** The photons over `X < 0` are not treated: `PosposGlue.Space` is
   defined for `X(u) > 0` only. `GX.TorusSwap.swap_spec` gives the involution of the torus exchanging
   `D_I` and `D_J` and carrying the closed leaf over `u` to the one over `R_π u`; that a surgery in
-  `D_J` is the image of one in `D_I` is not stated here. As `R_π` negates `F`, the image has its
+  `D_J` is the image of one in `D_I` is not stated here, but in
+  `GX.BBS.HSModelGamma` (`GX.PosposRule.IsSurgery.swap`, `.iso_of_record`). As `R_π` negates `F`, the image has its
   parabolic on the side `F < F(R_π u)`.
 * **(c) The completed surface** of `JoinsOnCompletion` is the one the strict files build at `baseU` and
   `parab λ`; it is a completion of the surgered surface at `(u, P)` through the composite of `Θ⁻¹` with

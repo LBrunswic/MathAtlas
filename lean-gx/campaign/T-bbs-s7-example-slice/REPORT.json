@@ -1,0 +1,128 @@
+{
+ "target": "T-bbs-s7-example-slice",
+ "package": "T-bbs-s7-example-slice",
+ "files": [
+  "scaffold/GXScaffold/BBS/SurgerySlice.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/SurgerySlice.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "8f3270c47d2e429da4a7e4ab5fc81b766c2dd1ad0cd9b2e452cbbef5a38f2fbb",
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean",
+  "a copy renamed by the graduation rules, in a mktemp -d, compiles with -DwarningAsError=true",
+  "#print axioms on every theorem, def and structure: propext, Classical.choice, Quot.sound",
+  "module docstring, header to SCOPE, under 8000 characters",
+  "lake build GXScaffold.BBS.SurgerySlice: ok"
+ ],
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "tex_lines": [
+    3062,
+    3071
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SurgerySlice.example_slice",
+    "GX.SurgerySlice.IsInteractionSlice",
+    "GX.SurgerySlice.IsCarriedSlice",
+    "GX.SurgerySlice.isCarriedSlice_carried",
+    "GX.SurgerySlice.exists_matched",
+    "GX.SurgerySlice.instance_slice"
+   ],
+   "proved": "The statement of the target. For M̂, p₀, φ, Σ, θ of example_surgery, M̂ second countable, and a slice S₀ through p₀ (IsInteractionSlice): (1) for every C₀ ⊆ M′ of example_surgery with S₀ ⊆ M′ and S₀ in the closed cones of C₀ at p₀ only, and every V matched to C₀ by Φ, M′ is obtained by the surgery from an M⁰ without interaction in which Ψ(S₀) is closed, edgeless, acausal, through p, homeomorphic to S₀; and for every open O ⊇ Ψ(S₀), every neighbourhood Q of p and all 0 < δ < r small, the tube {|t − t₀| < δ, σ < r} of ψ is in Q, cylindrical at p, with slices S₋, S₊ ≃ₜ S₀, C^∞ off the lines, and is contained in an open N₀ ≃ₜ S₀ × ℝ, of frontier S₋ ∪ S₊, closure N₀ ⊆ O. (2) Such C₀, M′ exist in every neighbourhood of p₀, M′ being M̂ less the two closed caps.",
+   "not_proved": "Nothing comes back to M̂: no slab of M̂, no M′ ≃ₜ S × ℝ, no retraction (T-bbs-s7-example-slab).",
+   "hypotheses": [
+    {
+     "paper": "M̂, p₀, Σ, φ (l.3064-3069)",
+     "here": "same",
+     "note": "those of GX.SurgeryExample.example_surgery"
+    },
+    {
+     "paper": "(not printed)",
+     "here": "added",
+     "note": "a slice through p₀, IsInteractionSlice"
+    },
+    {
+     "paper": "(not printed)",
+     "here": "added",
+     "note": "SecondCountableTopology M̂, asked by GX.AcausalSlice in M⁰; M⁰ is then second countable (secondCountableTopology_of_isSurgery)"
+    },
+    {
+     "paper": "M̂ homeomorphic to S × ℝ",
+     "here": "not used",
+     "note": "the S of the conclusion is the type of S₀ (DEC-292)"
+    },
+    {
+     "paper": "target: no point of S₀ reached from the closed cones of p₀ by a causal curve of M̂ ∖ {p₀}",
+     "here": "dropped",
+     "note": "not used: the closed caps are not in M′, so in M⁰ no curve leaves a closed cone. By hand it follows from acausal and crossing, see hand_proofs"
+    },
+    {
+     "paper": "target: no point of S₀ but p₀ in the closed cones of p₀",
+     "here": "weakened",
+     "note": "near p₀ only; by hand it follows from the other clauses, see hand_proofs"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "What is a space-like slice through an interaction (l.3035 defines none, p₀ having no chart)? Reading taken: IsInteractionSlice. Off p₀, closed, edgeless, acausal for the curves of record; at p₀, the own curves of e(Σ) of DEC-331: near p₀ only p₀ in J⁺(p₀) ∪ J⁻(p₀), and every own time-like curve from I⁻(p₀) to I⁺(p₀) meets it. The proposition prints no slice: whether one may be added is N71 § 6, question 4."
+   ]
+  }
+ ],
+ "refutation_looked_for": "S₀⁰ is acausal in M⁰, in Lean (isAcausal_carried). A causal curve of M⁰ that leaves a closed cone of p inside C would be a counterexample; there is none, future_trap and past_trap: the two closed cones of p in C are closed in M⁰ (IsSurgery.closed) and locally trapping for the static causality. With C₀, M′ whose closed cones are not closed in M′ there is no IsSurgery to start from.",
+ "hand_proofs": {
+  "cones is redundant (not compiled)": "Let y ∈ S₀ be near p₀. (i) y = [σ, r] ∈ I⁺(p₀). Take y′ = [σ, r′], r′ < r, so y′ ≪ y along the ray, off p₀. From y′ go back in e(ℍ²₊(Σ)) along a path of directions from σ to a point near the circle of photons C₊, the radius decreasing fast enough for the curve to be time-like, then in the collar of C₊, along a vertical line of 𝒫_θ, through the light cone and e(dS²) to a point of I⁻(p₀). All of it is near p₀ if r′ is small, and avoids p₀. By crossing it meets S₀ at some s, and s to y′ to y is a non-trivial causal curve off p₀ between two points of S₀, against acausal. (ii) y on the future light cone, y ≠ p₀. Take z on its generator, between p₀ and y; z is not in S₀, by acausal. A time-like curve goes from I⁻(p₀) to a point just before z, then to a point of I⁺(p₀) near z, off S₀; by crossing it meets S₀, not in I⁺(p₀) by (i), so before z: again a non-trivial causal curve off p₀ to y. The past is the same. What is missing in Lean is the path in ℍ²₊(Σ) with cone points of (i). The clause is therefore kept as a hypothesis.",
+  "S₀ is acausal through p₀ too, and is not reached from the cones (audit, not compiled)": "Let a causal curve of M̂, own at p₀, go from p₀ to y ∈ S₀, not constant after p₀. Just after p₀ it has a point z ≠ p₀ of the closed future cone, as close to p₀ as one likes. If z is in I⁺(p₀), the curve of (i) above, from I⁻(p₀) to z, meets S₀ at some w, off p₀; w ≪ z, then z to y, joins two points of S₀ off p₀, against acausal. If z is on the light cone, the vertical line of the collar through z goes from I⁻(p₀) to I⁺(p₀); it meets S₀ at w, and w is before z since by cones w is not in the closed future cone; the same conclusion. Dually for a curve that arrives at p₀. So with the own curves at p₀ the definition is: closed, edgeless, acausal, at p₀ as elsewhere."
+ },
+ "instances": [
+  {
+   "decl": "GX.SurgerySlice.instance_slice",
+   "note": "all the hypotheses of example_slice at once, every θ > 0: M̂ = e(Σ) ≃ₜ ℂ × ℝ, Σ with three singular points (GX.SurgeryExample.instance_three_lines), the vertex an interaction, φ the identity, S₀ ≃ₜ ℂ the part over {t = 0}. In it all the lines of M̂ pass through p₀, and M̂ is e(Σ) itself."
+  },
+  {
+   "decl": "GX.SurgerySlice.isInteractionSlice_levelSlice",
+   "note": "every Σ as in the key lemma, every t₀ and Φ"
+  }
+ ],
+ "consumers": {
+  "T-bbs-s7-example-slab": [
+   "The route is in the roadmap block of T-bbs-s7-example-slab, rewritten by AUDIT-1 of this target. Φ from exists_matched, C₀ and M′ from example_slice (2), N and Ψ from (1), the flat tube and the slab in N.",
+   "IsCarriedSlice.slab does not say two things that the slab needs, both true in the proof and in the strict GX.SliceFlat.IsFlatCylinder and GX.AcausalSlice.exists_flat_slab_of_isSided: N₀ = I⁺(S₋) ∩ I⁻(S₊), which with future_trap gives that N₀ has no point of the closed cones of p in C but those of the tube; and S± = {t = t₀ ± δ} near p, beyond the light cone.",
+   "exists_matched does not say that C₀ is star-shaped, nor what its slices are in the collar: GX.ConeSlice.exists_core_radius, IsConeSlice.past_diff and future_diff.",
+   "That M″ ≃ₜ S₀ × ℝ is not only « two balls with the same sides »: it uses that the closure of ℍ²±(Σ) is a closed disc, which the library does not have.",
+   "N₀ is about a smooth surface close to Ψ(S₀) and is not said to contain Ψ(S₀): for the retraction the surface in the middle of N₀, not S₀, is what enters."
+  ]
+ },
+ "extra_decls": [
+  "GX.SurgerySlice.isCurve_iff_of_isEmbeddingOn",
+  "GX.SurgerySlice.dist_le_of_isCurve",
+  "GX.SurgerySlice.dist_le_of_isCurve_sub",
+  "GX.SurgerySlice.future_trap",
+  "GX.SurgerySlice.past_trap",
+  "GX.SurgerySlice.exists_between",
+  "GX.SurgerySlice.bdPart_subset_closure",
+  "GX.SurgerySlice.bdPart_subset_photonPart",
+  "GX.SurgerySlice.isClosed_causHull",
+  "GX.SurgerySlice.exists_sign",
+  "GX.SurgerySlice.exists_ownCurve",
+  "GX.SurgerySlice.exists_between_cones",
+  "GX.SurgerySlice.mem_closedCones_iff",
+  "GX.SurgerySlice.IsInteractionSlice.restrict",
+  "GX.SurgerySlice.secondCountableTopology_of_isSurgery",
+  "GX.SurgerySlice.exists_flat_isSlabFor",
+  "GX.SurgerySlice.isKeyEmbedding_of_isKeyCollar",
+  "GX.SurgerySlice.level_facts"
+ ],
+ "kb_proposals": [
+  "To move a curve of record along an embedding of a subset that is not open (light cones included), use GX.SurgerySlice.isCurve_iff_of_isEmbeddingOn; IsIso.isCurve needs an open source.",
+  "To turn a causal curve that avoids a closed set into a time-like one, work in the open complement: a point ≪ the start there, then push-up in the restricted structure (pushUp_particle); no perturbation in charts.",
+  "On a sphere of the key lemma causHull b is closed and e(ℍ²±) open: GX.SurgerySlice.isClosed_causHull."
+ ],
+ "notes": "The file imports GX.BBS.AcausalSlice only. exists_flat_isSlabFor repeats the proof of GX.AcausalSlice.exists_flat_isSlabFor_of_isAcausal with the chart given instead of chosen; the latter could be made a case of it. Marks no row."
+}

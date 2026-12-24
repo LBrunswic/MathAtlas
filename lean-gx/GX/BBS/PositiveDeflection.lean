@@ -65,7 +65,8 @@ paper's holonomy is `g⁻¹` for the factor `g` of the library's lifted holonomy
 * **(a) Readings of record (DEC-258, delegated).** « `ℓ′` closer to `L₂` » and « attract lightrays »
   are read on the link as above (DEC-258 (a), under DEC-250 (a)), and « a wedge turning `k` times »
   as the kept domain `[b, a + 2k]` (DEC-258 (b)); the AdS geodesics `ℓ`, `ℓ′` and the
-  planes `P₁`, `Q₁`, `Q₂` are not built. « Positive mass » of a tachyon (l.1248) is positivity
+  half-planes `P₁`, `P₂` are not in this file: the statements on them, on the quadric, are in
+  `GX.BBS.PositiveBridges` (`…IsWedgeLink.attracting`, `…IsLiftedDev.positive_iff_deflect_geodesics`). « Positive mass » of a tachyon (l.1248) is positivity
   (as `GX.BBS.HSCheminsing` SCOPE (b)); the physics sentences are informal.
 * **(b) The base of the cover.** The degree-`2` link covered by the `k`-turn wedge link is the wedge
   `[a₁, b] ⊆ [a, b]` turning once glued by `ρ₁`, `ρ₁ᵏ = h`, not by `h` itself (the `k`-fold cover of

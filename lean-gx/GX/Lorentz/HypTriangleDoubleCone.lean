@@ -70,7 +70,7 @@ double (the first, the distance itself, is `GX.Lorentz.HypTriangleDoubleMetric`)
 * **(a) The row is not marked here.** `bbsrem:easy_construct_singular_hyperbolic` has a second sentence
   (l.2233–2253, the interaction of a white hole with a black hole), not treated in this file, and
   « Big Bang or Big Crunch » is read on HS-surfaces in `GX.Lorentz.ThierryRealised` and
-  `GX.Lorentz.ThierryCrunch`; the mark (DEC-294) is in `GX.Lorentz.ThierryWhiteBlack`.
+  `GX.Lorentz.ThierryCrunch`; the row is partial, see `GX.Lorentz.ThierryWhiteBlack` (DEC-294).
 * **(b) The neighbourhoods are not explicit balls.** The target suggests balls of radius a third
   (off the vertices) or a half (at `v_i`) of the distance to the other sides; here the neighbourhoods
   come from finitely many strict inequalities holding at the point (`GX.HypTriangle.exists_nhds_forall_pair`),

@@ -76,6 +76,7 @@ other claims (SCOPE (e)). 0 `sorry`, standard axioms only.
 * **(c) The photon.** `u₀ = [1 : 0]` and `P = parab λ`. The reduction of any photon `x` of the past
   boundary of `D_I` and any parabolic fixing it to this case is T-bbs-pospos-normalisation
   (`GX.BBS.HSPosposNormalisation`), on the surgered surface; `Single` is not restated there.
+  Its clauses at every `(u, P)` are `GX.PosposRule.IsSurgery.conclusion` (`GX.BBS.HSModelGamma`).
 * **(d) Readings.** Adjacency is DEC-314 (a); the boundary of a region is its frontier; « closed
   leaf » (l.2170) is read « compact leaf », and `𝓕₂` is the `1`-isotropic foliation, as in
   `GX.BBS.HSPosposClosedLeaves` SCOPE (a). A leaf is `isoFolLeaf 1` on the completed surface, which
@@ -85,7 +86,8 @@ other claims (SCOPE (e)). 0 `sorry`, standard axioms only.
   (`GX.PosposSurvival.hasCCC_otherComponent`, on the surgered surface). The two families of
   `JoinsCircles` are not shown continuous; that the two half-leaves have continuous parametrisations with
   one limit each, on the two circles, and that the closure of the leaf is the leaf and its two ends, a
-  closed arc, is `GX.PosposLeafClosure.leaf_closure`. The surgery made in `D_J`. That `Φ (D′)` is an annulus. The causality
+  closed arc, is `GX.PosposLeafClosure.leaf_closure`. The surgery made in `D_J`
+  (`GX.BBS.HSModelGamma`). That `Φ (D′)` is an annulus. The causality
   of the completed surface as a whole. Two cut charts are not compared.
 * **(f) Nothing printed is asserted or refuted.**
 

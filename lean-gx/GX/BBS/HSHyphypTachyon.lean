@@ -50,7 +50,7 @@ Tachyons are allowed in `T`, any number, and light-like points on `C`. This cont
 from the de Sitter side is onto (`GX.TurnTachyon.turn_tachyon`); the singular points of `C` being positive of record, so is the one from the hyperbolic side (`GX.SideLocal.Hyps.surjective_of_positiveGlue`); and `H` is a disc (`GX.HypDegreeZero.isOpenDisk_of_surjective`, cone angles `≤ 2π`). That the singular points of `T` are BTZ-like or in `S₂` comes from causality
 (`GX.MisnerNear.sing_of_isCausal`); that there is no closed continued leaf, from the sign and the non-trivial holonomies (`GX.TachyonCycle.noClosedExtLeafIn_surface`), and this is the only use of the holonomies.
 
-This is not the printed proof: the regularization (l.2074–2096), the model `T′ = W/⟨γ₀⟩` (l.2097–2116) and the return maps (l.2131–2148) are neither used nor formalized. No error of the printed proof is claimed here.
+This is not the printed proof: the regularization (l.2074–2096), the model `T′ = W/⟨γ₀⟩` (l.2097–2116) and the return maps (l.2131–2148) are not used. Of the three only the model is in the library, for every hyperbolic `γ₀` (`GX.ModelGamma.model_gamma`). No error of the printed proof is claimed here.
 
 ## Hypothesis checklist
 
