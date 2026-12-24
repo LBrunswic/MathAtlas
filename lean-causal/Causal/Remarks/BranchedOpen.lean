@@ -5,7 +5,7 @@ import Causal.Remarks.EModelsBPrime
 /-!
 # Every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds is open
 
-`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, not marked (OQ-208): this file removes « if it is open » from
+`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, marked in the form of DEC-341 (on `E_{≥0}`-manifolds): this file removes « if it is open » from
 the positive half proved in `Causal.Remarks.BranchedMorphisms`.
 
 > Under the hypotheses of Proposition \ref{prop:GX_sing_espace_temps_topo}, every branched
