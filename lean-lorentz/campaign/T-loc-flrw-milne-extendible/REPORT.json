@@ -1,0 +1,85 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-milne-extendible",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwExtendible.lean",
+  "scaffold/LorentzScaffold/FlrwExtendible/Curve.lean",
+  "scaffold/LorentzScaffold/FlrwExtendible/Scale.lean",
+  "scaffold/LorentzScaffold/FlrwExtendible/Cone.lean",
+  "scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-milne-extendible/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on all declarations of the modules, with the whole strict library imported: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/text/sbierski2023c.txt:203-226, (1.7); the paper of Galloway and Ling is not in the repository",
+ "statements": [
+  {
+   "what": "d >= 1, a > 0 continuous (of class C^l, any l), no particle horizons, a(t) exp int_t^1 dt/a -> c in ]0, oo[: flrwHyp is not past C^0-inextendible",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwHyp_not_isPastCkInextendible"
+   ]
+  },
+  {
+   "what": "in the setting of Theorem 1.6: a of class C^2, a -> 0; no particle horizons is derived",
+   "decls": [
+    "Lorentz.WarpedProduct.milneLike_not_isPastCkInextendible",
+    "Lorentz.WarpedProduct.hasNoHorizon_of_growth_nhds"
+   ]
+  },
+  {
+   "what": "the criterion: d >= 2, a of class C^2, a -> 0, the quantity has a limit L in ]0, oo]: past C^0-inextendible iff L = oo",
+   "decls": [
+    "Lorentz.WarpedProduct.flrwHyp_isPastCkInextendible_iff"
+   ]
+  },
+  {
+   "what": "general: an isometric map and one timelike curve prove past extendibility",
+   "decls": [
+    "Lorentz.not_isPastCkInextendible_of_curve",
+    "Lorentz.Metric.isPiecewiseTimelikeCurve_of_contMDiffOn"
+   ]
+  },
+  {
+   "what": "a smooth function near a continuous one on ]0, oo[; the smooth scale factor",
+   "decls": [
+    "Lorentz.WarpedProduct.exists_smooth_near",
+    "Lorentz.WarpedProduct.exists_smooth_scale"
+   ]
+  }
+ ],
+ "regularity": "The block asks a smooth, for the embedding to be smooth. Not needed: the coordinates are built on a smooth b near a, and the metric has an additional term ((a^2 - b^2)/rho^4) m(X,.)^2 that tends to 0. So the criterion is for the class C^2 of the paper, and the extendible half for a continuous.",
+ "compared_with_the_print": "(1.7) has two conditions. The one on the quantity is used; a' -> 1 is not needed: wavyScale_milneLike has the first, not the second, and is extendible. d >= 2 is not needed either.",
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.quadratic_milneLike",
+   "what": "a = t + t^2, the paper's example with epsilon = 1; limit 1/2; d = 3"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.wavyScale_milneLike",
+   "what": "a = t + (t^2/2) sin(1/t), smooth, a' has no limit 1; d = 3"
+  },
+  {
+   "decl": "Lorentz.WarpedProduct.double_growth_zero",
+   "what": "a = 2t: no particle horizons, limit 0; no conclusion"
+  }
+ ],
+ "findings": [
+  "A remark, not an error: 2312.07443:223-226 names the scale factors for which the quantity is bounded but does not converge as a regime left open, and does not say that it is the only one. Not covered either are the limit 0, a(t) = 2t (double_growth_zero), and the unbounded quantities without a limit.",
+  "A strengthening, not an error: in the criterion quoted at 2312.07443:203-215, (1.7), the condition a' -> 1 can be dropped for the past C^0-extendibility. The paper quotes a sufficient condition and does not say that it is necessary."
+ ],
+ "questions": [],
+ "not_proved": [
+  "the case of the limit 0, and of no limit",
+  "that the whole light cone is in the past boundary",
+  "more regularity of the extended metric than continuity",
+  "the statement of Galloway and Ling in their own words"
+ ],
+ "kb_proposals": [
+  "---\nid: 0103\ntitle: \"To extend a spacetime: a smooth embedding built on a smooth scale factor, one curve, and coefficients as functions of the time\"\nkind: pattern\ncreated: 2026-12-24\n---\n- An extension (`IsExtensionOfClass`) is a smooth embedding. Coordinates that integrate `a` are of class C^{l+1} only. Do not ask `a` smooth: build the coordinates on a smooth `b` near `a` (`exists_smooth_near`), with an error as small as one wants near the boundary. The metric has then an additional term that tends to 0.\n- `not_isPastCkInextendible_of_curve`: give a smooth injective isometric map and one smooth timelike curve over `[-1, 0]` that leaves the image at `0`. The embedding, the frontier and the lift are proved in it. No time orientation of the extension is needed.\n- A coefficient `F(t)` with a limit at the boundary, as a continuous function of the coordinate across the boundary: `exists_profile`, `exists_line_profile`.\n- `a(t) exp(int_t^1 1/a) = a/rho`, rho the radius in the light cone (`growth_eq`). For K = -1 the metric is `(a/rho)^2 m` in the cone, so the limit c in ]0, oo[ gives the extension by `c^2 m`.\n- When the radius is bounded above, take for the extension an open set of the vector space without the points of the cone of too large a norm (`radiusSet`): the image need not be the whole cone."
+ ],
+ "notes": "No ledger for this paper, no mark. IsPastCkInextendible is negated with extensions in the universe of the spacetime, as in milne_not_isPastCkInextendible; in the iff the two directions use these universes. The SCOPE of Lorentz/FlrwHyperbolicInextendible.lean and the docstring of its Milne.lean name this target as missing: to be updated on graduation. FlrwLineExtendible imports FlrwExtendible.Curve: graduate this one first."
+}

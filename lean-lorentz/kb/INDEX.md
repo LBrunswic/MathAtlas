@@ -108,3 +108,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0100](entries/0100-tifs-by-a-limit-in-minkowski-space.md) | pattern | Past-inextendible curves of FLRW with `K = -1`: take the limit in Minkowski space |
 | [0101](entries/0101-lower-bounds-for-lengths-in-a-slice.md) | pattern | Lower bounds for lengths in a slice: a coordinate that shrinks speeds, and one curve at a time |
 | [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |
+| [0103](entries/0103-to-extend-a-spacetime.md) | pattern | To extend a spacetime: a smooth embedding built on a smooth scale factor, one curve, and coefficients as functions of the time |
+| [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |

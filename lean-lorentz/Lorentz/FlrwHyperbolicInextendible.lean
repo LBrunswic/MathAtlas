@@ -22,7 +22,7 @@ Programme target T-loc-flrw-hyperbolic-inextendible (`programme/roadmap.toml`; l
 
 | paper | here |
 |---|---|
-| `d ≥ 2` (`:153`) | carried; used for Proposition 2.5. For `d = 1` the paper gives past `C⁰`-extensions (`:171–202`) |
+| `d ≥ 2` (`:153`) | carried; used for Proposition 2.5. For `d = 1` the theorem is false (`:171–202`): `sbierski_theorem_1_6_dim`, in `Lorentz.FlrwLineExtendible` |
 | `K = -1`: `M_{-1} = ℝ^d` with `dr² + sinh²(r) g_{S^{d-1}}` around any point, and no other topology (`:83–112`, footnote 1 at `:134–138`) | carried: `hypMetric`, with (1.1) in `hypForm_hypPolarMap_at` |
 | `M = ]0, ∞[ × ℝ^d`, `g = -dt² + a(t)² g_K` (`:113–114`) | carried: `flrwMetric posLine (hypMetric …)` |
 | `a : ]0, ∞[ → ]0, ∞[` (`:115`) | carried |
@@ -38,9 +38,9 @@ Programme target T-loc-flrw-hyperbolic-inextendible (`programme/roadmap.toml`; l
 * Nothing is said about the future: `IsPastCkInextendible` is about `∂⁻ι(M)` only, for the time orientation by `∂_t`. Neither « `C⁰`-inextendible » (Definition 1.2) nor « future `C⁰`-inextendible » is stated here, and the paper does not
   claim them in this theorem.
 * That the spacetimes of the theorem have a `C⁰`-extension at all is not shown.
-* Nothing is said when `a(t) e^{∫_t^1 dt'/a}` has no limit, or, but for `a(t) = t`, a finite one: the extensions of Galloway and Ling, for a limit in `]0, ∞[` and `ȧ → 1` (`:203–222`), are T-loc-flrw-milne-extendible. The last hypothesis cannot be dropped,
-  but whether it is necessary, that is, whether every past C⁰-inextendible spacetime of the class has it, is not decided here; the paper leaves open the bounded case without a limit (`:223–226`).
-* Not here: `K = 0`, compact quotients of `ℍ^d`, and `d = 1` but for `a(t) = t`.
+* The last hypothesis cannot be dropped. For a limit in `]0, ∞[` (Galloway and Ling, `:203–222`) the spacetime is past `C⁰`-extendible: this is `Lorentz.FlrwExtendible`, so among the scale factors for which `a(t) e^{∫_t^1 dt'/a}` has a limit
+  in `]0, ∞]` the last hypothesis is also necessary (`flrwHyp_isPastCkInextendible_iff`). When the limit is `0`, or there is none, nothing is decided; the paper names the bounded case without a limit as open (`:223–226`).
+* Not here: `K = 0`, compact quotients of `ℍ^d`; for `d = 1` see `Lorentz.FlrwLineExtendible`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

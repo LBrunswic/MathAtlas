@@ -12,7 +12,7 @@ isometric embedding in Minkowski space.
 * **`milne_not_isPastCkInextendible`**: the origin is a past boundary point, reached by the observer at rest; so this spacetime is not past `C⁰`-inextendible.
 * `milne_growth`: `a(t) exp ∫_t^1 dt'/a = 1` for `a(t) = t`: the last hypothesis of Theorem 1.6 is the only one that fails.
 
-The extendibility for `a(t) exp ∫_t^1 dt'/a → c ∈ ]0, ∞[` in general (Galloway and Ling) is T-loc-flrw-milne-extendible, not here.
+The extendibility for `a(t) exp ∫_t^1 dt'/a → c ∈ ]0, ∞[` in general (Galloway and Ling) is in `Lorentz.FlrwExtendible`; there the metric of the extension is only continuous, here it is smooth.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

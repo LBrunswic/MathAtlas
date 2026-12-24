@@ -23,7 +23,7 @@ Programme target T-loc-flrw-c0-inextendible (`programme/roadmap.toml`; layer 3, 
 
 | paper | here |
 |---|---|
-| `d ≥ 2` (`:151`) | carried; used for the future one-connectedness. For `d = 1` the paper gives past `C⁰`-extensions (`:171–202`) |
+| `d ≥ 2` (`:151`) | carried; used for the future one-connectedness. For `d = 1` the theorem is false (`:171–202`): `sbierski_theorem_1_5_dim`, in `Lorentz.FlrwLineExtendible` |
 | `K = +1`: the simply connected complete geometry of curvature `1`, `M_K = S^d`, and no other topology (`:83–84`, footnote 1 at `:134–138`) | carried: the round unit sphere. No quotient of `S^d` is in the print, and none is here |
 | `M = ]0, ∞[ × S^d`, `g = -dt² + a(t)² g_K` (`:113–114`) | carried: `flrwMetric posLine (roundMetric …)`. No other time interval is in the print |
 | `a : ]0, ∞[ → ]0, ∞[` (`:115`) | carried |
@@ -38,7 +38,7 @@ Programme target T-loc-flrw-c0-inextendible (`programme/roadmap.toml`; layer 3, 
 * Nothing is said about the future: `IsPastCkInextendible` is about `∂⁻ι(M)` only, for the time orientation by `∂_t`. The paper claims no more, and neither « `C⁰`-inextendible » (Definition 1.2) nor « future
   `C⁰`-inextendible » is stated here. Whether these spacetimes have a `C⁰`-extension with a future boundary is not decided.
 * That the spacetimes of the theorem have a `C⁰`-extension at all is not shown. By Lemma 1.8 of the paper, not used here, one would have a future boundary point.
-* Not here: `K = -1` (Theorem 1.6), and the extensions for `d = 1` (`:171–202`). Other compact space forms are outside the theorem as printed; its proof needs a future one-connected spacetime.
+* Not here: `K = -1` (Theorem 1.6, `Lorentz.FlrwHyperbolicInextendible`), and the extensions for `d = 1` (`:171–202`, `Lorentz.FlrwLineExtendible`). Other compact space forms are outside the theorem as printed; its proof needs a future one-connected spacetime.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -1,0 +1,168 @@
+{
+ "target": "T-loc-flrw-line-extendible",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_note": "Major for one remark on the paper in REPORT.json only, removed by the edits. No major finding on the Lean.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwExtendible LorentzScaffold.FlrwLineExtendible: success, 3881 jobs. Then in /tmp, both lists applied in order: the nine files at their final module names and the root Lorentz.lean with warningAsError, no name clash; both edited probes, 59 and 102 declarations, standard axioms; check_lean."
+ },
+ "checks": {
+  "statement": "flrw_dim_two_not_isPastCkInextendible: a > 0 of class C², a → 0, with or without particle horizons; the line with the flat metric, ℍ¹ with hypMetric, the unit circle with roundMetric, each with ∂_t future. The terms are those of Theorems 1.5 and 1.6 with d = 1. It is « in dimension d = 1 all FLRW spacetimes are past C⁰-extendible » (page 3), and more, as ℍ¹ and ℝ are the same geometry in two charts.",
+  "the extension, on paper": "T = ∫₀^t b, v = x - ∫_t^1 dt'/b: dt = dT/b, dx = dv - dT/b². -dt² + a² dx² = a² dv² - (a²/b²)(dT dv + dv dT) + ((a² - b²)/b⁴) dT². At T = 0 it is -(dT dv + dv dT), and it stays so for T ≤ 0. Lorentzian: AC < B² is (a² - b²)/b² < a²/b². For a = b it is the printed form. |b - a| < min(a/2, t a³) gives (a² - b²)/b⁴ ≤ 48 t. a → 0 is used for T and for the coefficient of dv².",
+  "circle": "(T, q) ↦ e^T R_σ q on the punctured plane, v the angle, so « u and v modulo 2π » of the print. The metric of the fibre is the one induced by the plane (check_lean).",
+  "boundary point": "The curve T = v = -ru on [-1, 0], smooth, timelike for the extended metric up to T = 0 for r small; T increases with t, so it is run towards the past.",
+  "d ≥ 2": "sbierski_theorem_1_5_dim (a = t, circle) and sbierski_theorem_1_6_dim (a = t², ℍ¹) have every other printed hypothesis. So « d ≥ 2 cannot be dropped » is exact; check_lean refutes Theorem 1.6 with 1 ≤ d. The print says « crucial », and is right. Nothing is said for d ≥ 2.",
+  "duplication": "exists_line_profile and exists_smooth_scale_line are the twins of exists_profile and exists_smooth_scale, for another coordinate and other rates; left. Plane, rot, quarter, spiral are general names in Lorentz.WarpedProduct, without a clash."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "what": "The remark on C³ coordinates is withdrawn. Its clauses are true, but the paper answers it on the same page: « the manifolds themselves are always assumed to be smooth, see also Remark 2.2 in [14] » (page 2, :124-125), and Remark 2.2 of 2007.12049 (text, :507-526) shows that a C¹ isometric embedding in a C¹ manifold becomes smooth after a change of the smooth structure of the extension. The paper does not say that a is smooth there; it need not. So no imprecision, and nothing for the author. Lean and theorems are not affected.",
+   "fix": "edits: out of REPORT.json; the docstring says that the device is a need of this proof, not of the print",
+   "where": "lean-lorentz/campaign/T-loc-flrw-line-extendible/REPORT.json, the only entry of findings"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Fibres.lean, checklist",
+   "what": "M_K = ℝ^d for K = 0, -1 is at :84, not :113-119.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz/FlrwInextendible.lean and Lorentz/FlrwHyperbolicInextendible.lean, checklist and SCOPE",
+   "what": "They name d = 1 as missing.",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "check_lean, in the audit of T-loc-flrw-milne-extendible; not in the edits. Edits and graduation: docstrings, imports, Markdown, JSON."
+ ],
+ "for_the_author": [],
+ "for_the_master": [
+  "Write probe.log after the graduation; there is none.",
+  "kb/INDEX.md: 0103 and 0104 are both anchored on the row of 0102 and come out as 0102, 0104, 0103; put them in order."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Model.lean",
+   "old": "extension is by a smooth embedding; here they are those of `b`.\n",
+   "new": "extension is by a smooth embedding; here they are those of `b`. This is a matter of this proof, not a gap in the print: the paper takes the manifolds smooth\n  with a reference to Remark 2.2 of its [14] (`:124–125`), by which the smooth structure of an extension can be chosen so that such an embedding is smooth. That theorem is not in Lean here.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Fibres.lean",
+   "old": "| `M_K = ℝ` for `K = 0, -1` (`:113–119`) |",
+   "new": "| `M_K = ℝ` for `K = 0, -1` (`:84`) |"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-line-extendible/REPORT.json",
+   "old": "\n  \"2312.07443:179-200: the printed coordinates (tau, v) are of class C^3 for a of class C^2, and Definition 1.2 (:126-132) asks a smooth embedding. The claim holds, with other coordinates.\"\n ",
+   "new": ""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible.lean",
+   "old": "import LorentzScaffold.FlrwLineExtendible.Theorem\n",
+   "new": "import Lorentz.FlrwLineExtendible.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Theorem.lean",
+   "old": "import LorentzScaffold.FlrwLineExtendible.Fibres\n",
+   "new": "import Lorentz.FlrwLineExtendible.Fibres\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Fibres.lean",
+   "old": "import LorentzScaffold.FlrwLineExtendible.Model\n",
+   "new": "import Lorentz.FlrwLineExtendible.Model\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Model.lean",
+   "old": "import LorentzScaffold.FlrwExtendible.Curve\n",
+   "new": "import Lorentz.FlrwExtendible.Curve\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-line-extendible/Probe.lean",
+   "old": "import Lorentz\nimport LorentzScaffold.FlrwLineExtendible\n",
+   "new": "import Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-line-extendible/Probe.lean",
+   "old": "unless (`LorentzScaffold.FlrwLineExtendible).isPrefixOf",
+   "new": "unless (`Lorentz.FlrwLineExtendible).isPrefixOf"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwHyperbolicInextendible\n",
+   "new": "import Lorentz.FlrwHyperbolicInextendible\nimport Lorentz.FlrwLineExtendible\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible.lean",
+   "old": "carried; used for Proposition 2.5. For `d = 1` the paper gives past `C⁰`-extensions (`:171–202`) |",
+   "new": "carried; used for Proposition 2.5. For `d = 1` the theorem is false (`:171–202`): `sbierski_theorem_1_6_dim`, in `Lorentz.FlrwLineExtendible` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible.lean",
+   "old": "* Not here: `K = 0`, compact quotients of `ℍ^d`, and `d = 1` but for `a(t) = t`.",
+   "new": "* Not here: `K = 0`, compact quotients of `ℍ^d`; for `d = 1` see `Lorentz.FlrwLineExtendible`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwInextendible.lean",
+   "old": "carried; used for the future one-connectedness. For `d = 1` the paper gives past `C⁰`-extensions (`:171–202`) |",
+   "new": "carried; used for the future one-connectedness. For `d = 1` the theorem is false (`:171–202`): `sbierski_theorem_1_5_dim`, in `Lorentz.FlrwLineExtendible` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwInextendible.lean",
+   "old": "* Not here: `K = -1` (Theorem 1.6), and the extensions for `d = 1` (`:171–202`).",
+   "new": "* Not here: `K = -1` (Theorem 1.6, `Lorentz.FlrwHyperbolicInextendible`), and the extensions for `d = 1` (`:171–202`, `Lorentz.FlrwLineExtendible`)."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not future inextendible. Theorem 1.6 (`K = -1`) is in `Lorentz.FlrwHyperbolicInextendible` |",
+   "new": "Not future inextendible. False for `d = 1` (`Lorentz.FlrwLineExtendible`). Theorem 1.6 (`K = -1`) is in `Lorentz.FlrwHyperbolicInextendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.FlrwOneConnected.*` |",
+   "new": "| `Lorentz.FlrwLineExtendible.*` | Sbierski 2312.07443, § 1.2, `d = 1`: every FLRW spacetime of dimension `1 + 1` with `a → 0` is past `C⁰`-extendible, with or without particle horizons, over the line (`K = 0`), `ℍ¹` and the unit circle, `a > 0` continuous (`flrw_dim_two_not_isPastCkInextendible`); by null coordinates `(T, v)`, on the plane or the punctured plane (`IsNullModel`); so `d ≥ 2` cannot be dropped in Theorems 1.5 and 1.6 (`sbierski_theorem_1_5_dim`, `sbierski_theorem_1_6_dim`). One of the two extensions of the paper; not circles of other lengths |\n| `Lorentz.FlrwOneConnected.*` |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |\n",
+   "new": "| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |\n| [0104](entries/0104-null-coordinates-in-dimension-two.md) | pattern | Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible.lean",
+   "to": "lean-lorentz/Lorentz/FlrwLineExtendible.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Model.lean",
+   "to": "lean-lorentz/Lorentz/FlrwLineExtendible/Model.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Fibres.lean",
+   "to": "lean-lorentz/Lorentz/FlrwLineExtendible/Fibres.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwLineExtendible/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/FlrwLineExtendible/Theorem.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0104-null-coordinates-in-dimension-two.md",
+   "content": "---\nid: 0104\ntitle: \"Dimension `1 + 1`: null coordinates for a fibre of dimension one; the circle in the punctured plane\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `IsNullModel`: give functions `T` and `v` on an open set of a vector space of dimension two, by their differentials, and the fibre moved by an angle. `IsNullModel.not_isPastCkInextendible` does the rest for every `a → 0`.\n- `ℝ × S¹` is the punctured plane by `(T, q) ↦ e^T q`: the metric of the extension is then a function on an open set of a vector space (`Metric.ofFormOn`), and no bundle is needed. `T = log |X|`, `dRadius`, `dAngle`.\n- Compute in `EuclideanSpace ℝ (Fin (1 + 1))` in the coordinates (`inner_plane`, `inner_quarter`), and derive a map of several variables along a line, by `HasDerivAt.unique`, rather than its Fréchet derivative.\n- A form `A dv² - B (dT dv + dv dT) + C dT²` is Lorentzian when `A C < B²` and `A > 0`, or for `(0, 1, 0)` (`isLorentzForm_nullForm`).\n- `Plane`, `rot`, `quarter`, `spiral`, `nullForm` are names in `Lorentz.WarpedProduct`; `Schwarzschild` has a `nullForm` of its own.\n"
+  }
+ ],
+ "order": "T-loc-flrw-milne-extendible: edits, graduation, moves, new_files; then the same for T-loc-flrw-line-extendible; one build. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the two lists are applied in order, T-loc-flrw-milne-extendible first."
+ ],
+ "scope": "git status: the two targets have only their files and campaign directories; the untracked lean-gx paths are of other work.",
+ "not_run": "make check of the package."
+}

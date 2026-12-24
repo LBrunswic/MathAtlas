@@ -86,6 +86,8 @@ import Lorentz.TimelikeDiameter
 import Lorentz.ChronalPolygons
 import Lorentz.FlrwInextendible
 import Lorentz.FlrwHyperbolicInextendible
+import Lorentz.FlrwLineExtendible
+import Lorentz.FlrwExtendible
 import Lorentz.ChartDiameter
 import Lorentz.SchwarzschildDivergence
 import Lorentz.ExteriorInextendible

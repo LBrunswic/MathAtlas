@@ -1,0 +1,209 @@
+{
+ "target": "T-loc-flrw-milne-extendible",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_note": "Major for one remark on the paper in REPORT.json only, removed by the edits. No major finding on the Lean.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwExtendible LorentzScaffold.FlrwLineExtendible: success, 3881 jobs. Then in /tmp, both lists applied in order: the nine files at their final module names and the root Lorentz.lean with warningAsError, no name clash; both edited probes, 59 and 102 declarations, standard axioms; check_lean."
+ },
+ "checks": {
+  "flrwHyp_not_isPastCkInextendible": "Hypotheses: d ≥ 1, a > 0 continuous (C^l, l = 0 allowed), no particle horizons, a e^{∫} → c > 0. The term is flrwHyp, that of Theorem 1.6; check_lean derives False from the two theorems with the limits c and ∞ together. The negation gives an extension by Definition 1.2 with a past boundary point (extension_of_not).",
+  "the extension, on paper": "X = ρ(t) n(x), ρ' = ρ/b. m(dX, dX) = -ρ² dt²/b² + ρ² h and m(X, dX) = -ρ² dt/b. So (a/ρ)² m + κ m(X, ·)² with κ = (a² - b²)/ρ⁴ is -(a²/b²) dt² + a² h + ((a² - b²)/b²) dt² = -dt² + a² h. On X: β + κ m(X, X) = b²/ρ² > 0, and β > 0 on the orthogonal space, so it is Lorentzian. At the light cone β → c'², κ → 0 and X is bounded, so it is continuous there; outside it is c'² m. The points of the cone with ρ too large are left out. The curve (-s, 0) is timelike up to the origin, included.",
+  "the smooth b": "|b - a| < min(a/2, a²/2, tρ_a⁴/(3a)) gives |1/b - 1/a| ≤ 1, so ρ_a/ρ_b has a limit e^D, and |a² - b²| ≤ tρ_a⁴. It exists by a partition of unity on ]0, ∞[.",
+  "criterion": "d ≥ 2, a of class C², a → 0, L ∈ ]0, ∞]. No particle horizons is derived in both cases. For L = ∞ it is Theorem 1.6, for L < ∞ the extension. The iff is in the universes 0; the direction L = ∞ gives inextendible is Theorem 1.6, known for extensions in every universe. The limit is taken in [0, ∞] by ofReal of a positive quantity, which loses nothing.",
+  "instances": "t + t²: (1 + t)²/2 → 1/2, the paper's example with ε = 1. t + (t²/2) sin(1/t): a ≥ t/2; ȧ = 1 + t sin(1/t) - cos(1/t)/2 is 1/2 at t = 1/(2πn); the limit is e^D > 0. 2t: 2t·t^{-1/2} = 2√t → 0, no particle horizons.",
+  "remark 1, limit 0": "Page 4 has: « it leaves open the regime of scale factors for which a(t) exp(…) is bounded but does not converge ». It names one open regime and does not say that it is the only one. No convention there excludes the limit 0, and (1.7) asks ]0, ∞[. The unbounded quantities without a limit are not named either; they exist: for any g > 0 with ∫₀ 1/g < ∞, a = g ∫₀^t 1/g has the quantity proportional to g; take g = 1 + log(1/t) sin²(1/t) near 0, a → 0. So: an omission in a passing sentence, no error. Kept as a remark, reworded. Whether it is an oversight cannot be read from the text.",
+  "remark 2, ȧ → 1": "True and proved. The paper quotes a sufficient condition of Galloway and Ling and does not say that it is necessary; it also says that it does not look for the most general results (page 5). A strengthening, not a finding against the print. Their paper is not in the repository, so what they use ȧ → 1 for is not checked.",
+  "duplication": "not_isPastCkInextendible_of_curve is the general form of what zero_mem_pastBoundary_milne and not_isPastCkInextendible_constScale do by hand; these could be shortened later. Milne.lean is not made redundant: its extension is smooth, for every C^k. Nothing else is repeated."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "what": "The remark on C³ coordinates is withdrawn. Its clauses are true, but the paper answers it on the same page: « the manifolds themselves are always assumed to be smooth, see also Remark 2.2 in [14] » (page 2, :124-125), and Remark 2.2 of 2007.12049 (text, :507-526) shows that a C¹ isometric embedding in a C¹ manifold becomes smooth after a change of the smooth structure of the extension. The paper does not say that a is smooth there; it need not. So no imprecision, and nothing for the author. Lean and theorems are not affected.",
+   "fix": "edits: out of REPORT.json; the docstring says that the device is a need of this proof, not of the print",
+   "where": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/REPORT.json, findings 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/REPORT.json, findings 1 and 2",
+   "what": "They read as errors of the paper; they are a remark and a strengthening.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Cone.lean, header",
+   "what": "« outside it is c² m »: the constant is c'², the limit of a/ρ_b, which Scale.lean says is not c.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean, double_growth_zero and wavyScale_milneLike",
+   "what": "Not said that the paper does not claim the open cases to be the only ones, nor ȧ → 1 to be necessary.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz/FlrwHyperbolicInextendible.lean, SCOPE; its Milne.lean; README",
+   "what": "They name this target as missing.",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "check_lean, not in the edits. Edits and graduation: docstrings, imports, Markdown, JSON."
+ ],
+ "for_the_author": [
+  "Nothing that must be corrected. If a remark is wanted: 2312.07443, page 4, the limit 0 (a(t) = 2t) is not covered either; and ȧ → 1 is not needed in (1.7) for past C⁰-extendibility."
+ ],
+ "for_the_master": [
+  "The evidence lines of both targets in programme/roadmap.toml ask a of class C^∞ for the embedding to be smooth; it is not needed.",
+  "Write probe.log for both targets after the graduation; there is none."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Scale.lean",
+   "old": "So the map is built on a smooth `b` near `a`.\n",
+   "new": "So the map is built on a smooth `b` near `a`. This is a matter of this proof, not a gap in the print: the paper takes the manifolds smooth\nwith a reference to Remark 2.2 of its [14] (`:124–125`), by which the smooth structure of an extension can be chosen so that such an embedding is smooth. That theorem is not in Lean here.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Cone.lean",
+   "old": "  on the light cone; outside it is `c² m`.",
+   "new": "  on the light cone; outside it is `c'² m`, `c'` the limit of `a/ρ`, which is not `c` in general."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean",
+   "old": "* `double_growth_zero`: `a(t) = 2t`: the limit is `0`, which neither theorem covers.",
+   "new": "* `double_growth_zero`: `a(t) = 2t`: the limit is `0`, which neither theorem covers. Whether this spacetime is past `C⁰`-extendible is not decided."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean",
+   "old": "/-- **`ȧ → 1` is not needed in the criterion of Galloway and Ling**:",
+   "new": "/-- **`ȧ → 1` is not needed in the criterion of Galloway and Ling, as (1.7) quotes it** (the paper does not say that it is):"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean",
+   "old": "does\nnot converge » (`:223–226`); this one converges, to a value that (1.7) excludes. -/",
+   "new": "does\nnot converge » (`:223–226`), and does not say that these are the only ones; this one converges, to a value that (1.7) excludes. -/"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/REPORT.json",
+   "old": "\"2312.07443:223-226 says that the two results leave open the scale factors for which the quantity is bounded but does not converge. The limit 0 is left open too: a(t) = 2t has it (double_growth_zero), it converges, and (1.7) asks a limit in ]0, oo[.\"",
+   "new": "\"A remark, not an error: 2312.07443:223-226 names the scale factors for which the quantity is bounded but does not converge as a regime left open, and does not say that it is the only one. Not covered either are the limit 0, a(t) = 2t (double_growth_zero), and the unbounded quantities without a limit.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/REPORT.json",
+   "old": "\"2312.07443:208-215, (1.7): the condition a' -> 1 can be dropped.\"",
+   "new": "\"A strengthening, not an error: in the criterion quoted at 2312.07443:203-215, (1.7), the condition a' -> 1 can be dropped for the past C^0-extendibility. The paper quotes a sufficient condition and does not say that it is necessary.\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/REPORT.json",
+   "old": ",\n  \"The coordinates that give the extension are of class C^3 for a of class C^2 (:116), while Definition 1.2 asks a smooth embedding; the statement holds, with other coordinates.\"\n",
+   "new": "\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible.lean",
+   "old": "import LorentzScaffold.FlrwExtendible.Criterion\n",
+   "new": "import Lorentz.FlrwExtendible.Criterion\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean",
+   "old": "import LorentzScaffold.FlrwExtendible.Cone\n",
+   "new": "import Lorentz.FlrwExtendible.Cone\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Cone.lean",
+   "old": "import LorentzScaffold.FlrwExtendible.Scale\n",
+   "new": "import Lorentz.FlrwExtendible.Scale\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Scale.lean",
+   "old": "import LorentzScaffold.FlrwExtendible.Curve\n",
+   "new": "import Lorentz.FlrwExtendible.Curve\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/Probe.lean",
+   "old": "import Lorentz\nimport LorentzScaffold.FlrwExtendible\n",
+   "new": "import Lorentz\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-milne-extendible/Probe.lean",
+   "old": "unless (`LorentzScaffold.FlrwExtendible).isPrefixOf",
+   "new": "unless (`Lorentz.FlrwExtendible).isPrefixOf"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwHyperbolicInextendible\n",
+   "new": "import Lorentz.FlrwHyperbolicInextendible\nimport Lorentz.FlrwExtendible\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible.lean",
+   "old": "* Nothing is said when `a(t) e^{∫_t^1 dt'/a}` has no limit, or, but for `a(t) = t`, a finite one: the extensions of Galloway and Ling, for a limit in `]0, ∞[` and `ȧ → 1` (`:203–222`), are T-loc-flrw-milne-extendible. The last hypothesis cannot be dropped,\n  but whether it is necessary, that is, whether every past C⁰-inextendible spacetime of the class has it, is not decided here; the paper leaves open the bounded case without a limit (`:223–226`).",
+   "new": "* The last hypothesis cannot be dropped. For a limit in `]0, ∞[` (Galloway and Ling, `:203–222`) the spacetime is past `C⁰`-extendible: this is `Lorentz.FlrwExtendible`, so among the scale factors for which `a(t) e^{∫_t^1 dt'/a}` has a limit\n  in `]0, ∞]` the last hypothesis is also necessary (`flrwHyp_isPastCkInextendible_iff`). When the limit is `0`, or there is none, nothing is decided; the paper names the bounded case without a limit as open (`:223–226`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwHyperbolicInextendible/Milne.lean",
+   "old": "in general (Galloway and Ling) is T-loc-flrw-milne-extendible, not here.",
+   "new": "in general (Galloway and Ling) is in `Lorentz.FlrwExtendible`; there the metric of the extension is only continuous, here it is smooth."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Not future inextendible, and not that the last hypothesis is necessary |",
+   "new": "Not future inextendible. For a limit in `]0, ∞[` see `Lorentz.FlrwExtendible` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.FlrwOneConnected.*` |",
+   "new": "| `Lorentz.FlrwExtendible.*` | Milne-like spacetimes (Galloway and Ling, quoted by Sbierski 2312.07443, (1.7)): `]0, ∞[ × ℍ^d`, `d ≥ 1`, `a > 0` continuous, no particle horizons, `a(t) exp ∫_t^1 dt'/a → c ∈ ]0, ∞[`, is past `C⁰`-extendible, by a smooth embedding in an open set of `ℝ × ℝ^d` with a continuous metric (`flrwHyp_not_isPastCkInextendible`); `ȧ → 1` is not needed (`wavyScale_milneLike`); with Theorem 1.6, for `d ≥ 2`, `a` of class C², `a → 0` and a limit `L ∈ ]0, ∞]`: past `C⁰`-inextendible if and only if `L = ∞` (`flrwHyp_isPastCkInextendible_iff`); instance `a(t) = t + t²`; an isometric map and one timelike curve prove past extendibility (`not_isPastCkInextendible_of_curve`); smooth functions near a continuous one. Nothing for the limit `0`, as for `a(t) = 2t`, nor without a limit |\n| `Lorentz.FlrwOneConnected.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "spacetime with a Cauchy time function, where the early slices are long between two curves whose futures are not comparable.\n",
+   "new": "spacetime with a Cauchy time function, where the early slices are long between two curves whose futures are not comparable. The other direction, a spacetime that is past extendible, is proved by `not_isPastCkInextendible_of_curve`\n(`Lorentz/FlrwExtendible/Curve.lean`), from a smooth isometric map and one timelike curve; when the natural coordinates are not smooth, build them on a smooth scale factor near the given one.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |\n",
+   "new": "| [0102](entries/0102-an-inextendibility-theorem-and-its-hypotheses.md) | pattern | An inextendibility theorem: its setting, its strongest form apart, and a case where a hypothesis fails |\n| [0103](entries/0103-to-extend-a-spacetime.md) | pattern | To extend a spacetime: a smooth embedding built on a smooth scale factor, one curve, and coefficients as functions of the time |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible.lean",
+   "to": "lean-lorentz/Lorentz/FlrwExtendible.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Curve.lean",
+   "to": "lean-lorentz/Lorentz/FlrwExtendible/Curve.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Scale.lean",
+   "to": "lean-lorentz/Lorentz/FlrwExtendible/Scale.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Cone.lean",
+   "to": "lean-lorentz/Lorentz/FlrwExtendible/Cone.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwExtendible/Criterion.lean",
+   "to": "lean-lorentz/Lorentz/FlrwExtendible/Criterion.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0103-to-extend-a-spacetime.md",
+   "content": "---\nid: 0103\ntitle: \"To extend a spacetime: a smooth embedding built on a smooth scale factor, one curve, and coefficients as functions of the time\"\nkind: pattern\ncreated: 2026-12-24\n---\n- An extension (`IsExtensionOfClass`) is a smooth embedding. Coordinates that integrate `a` are only of class C^{l+1} for `a` of class C^l. Do not ask `a` smooth: build the coordinates on a smooth `b` near `a` (`exists_smooth_near`), with an error as small as one wants near the boundary. The metric has then an additional term that tends to `0`.\n- This is not a gap in the papers. Sbierski's manifolds are smooth by convention, and Remark 2.2 of 2007.12049 changes the smooth structure of the extension so that a C¹ isometric embedding becomes smooth. That theorem is not in Lean here. Look for such a convention before reporting a regularity.\n- `not_isPastCkInextendible_of_curve`: give a smooth injective isometric map and one smooth timelike curve over `[-1, 0]` that leaves the image at `0`, run towards the past. The embedding, the frontier and the lift are proved in it. No time orientation of the extension is needed.\n- A coefficient `F(t)` with a limit at the boundary, as a continuous function of the coordinate across the boundary: `exists_profile`, `exists_line_profile`.\n- `a(t) exp ∫_t^1 dt'/a = a/ρ`, `ρ` the radius in the light cone (`growth_eq`). For `K = -1` and `a` smooth the metric is `(a/ρ)² m` in the cone, so a limit `c ∈ ]0, ∞[` gives the extension by `c² m`.\n- When the radius is bounded above, take for the extension an open set of the vector space without the points of the cone of too large a norm (`radiusSet`): the image need not be the whole cone.\n"
+  }
+ ],
+ "order": "T-loc-flrw-milne-extendible: edits, graduation, moves, new_files; then the same for T-loc-flrw-line-extendible; one build. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the two lists are applied in order, T-loc-flrw-milne-extendible first."
+ ],
+ "check_lean": "import Lorentz.FlrwExtendible\nimport Lorentz.FlrwLineExtendible\nopen Set Lorentz Topology Module Filter MeasureTheory Lorentz.WarpedProduct\nopen scoped Manifold ContDiff ENNReal Lorentz.WarpedProduct\nset_option maxSynthPendingDepth 3\n\n/-- What the negation gives: a real extension in the sense of Definition 1.2, with a past boundary point. -/\ntheorem extension_of_not {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : Type} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N] {g : Metric E N} {τ : TimeOrientation g} {l k : ℕ∞}\n    (h : ¬ TimeOrientation.IsPastCkInextendible.{0, 0, 0, 0} τ l k) : ∃ (E' : Type) (_ : NormedAddCommGroup E') (_ : NormedSpace ℝ E') (M : Type) (_ : TopologicalSpace M) (_ : ChartedSpace E' M) (_ : IsManifold 𝓘(ℝ, E') 1 M)\n      (gM : Metric E' M) (ι : N → M), IsSettingManifold E' M ∧ ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E') ∞ ι ∧ IsEmbedding ι ∧ gM.IsCkMetric k ∧ (τ.pastBoundary gM ι).Nonempty := by\n  by_contra H\n  refine h fun E' _ _ M _ _ _ gM ι X ↦ ?_\n  by_contra h1\n  exact H ⟨E', _, _, M, _, _, _, gM, ι, X.setting, X.contMDiff, X.isEmbedding, X.isCkMetric, nonempty_iff_ne_empty.2 h1⟩\n\n/-- The extendible half and Theorem 1.6 are about one and the same term. -/\nexample {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (hz : Tendsto a (𝓝[>] 0) (𝓝 0)) {c : ℝ} (hc : 0 < c)\n    (h : Tendsto (fun t ↦ a t * Real.exp (∫ s in t..1, (a s)⁻¹)) (𝓝[>] 0) (𝓝 c)) (h' : Tendsto (fun t ↦ a t * Real.exp (∫ s in t..1, (a s)⁻¹)) (𝓝[>] 0) atTop) : False :=\n  milneLike_not_isPastCkInextendible (by omega) haC ha0 hz hc h (sbierski_theorem_1_6_of_tendsto_zero hd haC ha0 hz h').2.2.2\n\n/-- Theorem 1.6 without `2 ≤ d` is false, all its other hypotheses kept. -/\nexample : ¬ ∀ (d : ℕ) (_ : 1 ≤ d) (a : ℝ → ℝ) (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t) (_ : Tendsto a (𝓝[>] 0) (𝓝 0)) (_ : ∫⁻ t in Ioc 0 1, ENNReal.ofReal (a t)⁻¹ = ⊤)\n    (_ : Tendsto (fun t ↦ a t * Real.exp (∫ s in t..1, (a s)⁻¹)) (𝓝[>] 0) atTop), TimeOrientation.IsPastCkInextendible.{0, 0, 0, 0} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := fun H ↦ by\n  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := sbierski_theorem_1_6_dim\n  exact h6 _ _ (H 1 le_rfl _ h1 h2 h3 h4 h5)\n\nattribute [local instance] fact_finrank_succ in\n/-- The metric of the circle is the one induced by the plane. -/\nexample (q : _root_.Metric.sphere (0 : Plane) 1) (b b' : EuclideanSpace ℝ (Fin 1)) : formAt (roundMetric Plane 1).inner q b b' =\n    inner ℝ (diffAt Plane (EuclideanSpace ℝ (Fin 1)) (Subtype.val : _root_.Metric.sphere (0 : Plane) 1 → Plane) q b) (diffAt Plane (EuclideanSpace ℝ (Fin 1)) (Subtype.val : _root_.Metric.sphere (0 : Plane) 1 → Plane) q b') :=\n  roundMetric_inner ..\n\n#print axioms flrwHyp_isPastCkInextendible_iff\n#print axioms flrw_dim_two_not_isPastCkInextendible\n#print axioms double_growth_zero\n",
+ "scope": "git status: the two targets have only their files and campaign directories; the untracked lean-gx paths are of other work.",
+ "not_run": "make check of the package."
+}
