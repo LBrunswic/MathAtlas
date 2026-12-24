@@ -1,0 +1,186 @@
+{
+ "package": "T-bbs-s6-lens-foliation",
+ "target": "T-bbs-s6-lens-foliation",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/LensFoliation.lean"
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean": "bd9074a2eda6f66ba33850a3f256112860ccafc3ae9f5baf01fc3a3198eee41e"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "imports": [
+  "GX.Lorentz.LineAtlasBridge",
+  "GX.Lorentz.CauchyReach",
+  "GXScaffold.Lorentz.SmoothTimeFunction (sha256 0234b8a94888..., as audited in T-bbs-s6-ghtime-smooth/AUDIT-3.json; must graduate first)"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:splitting",
+   "tex_lines": [
+    2552,
+    2571
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "note": "Row of the consumer T-bbs-s6-splitting-lenses. Its whole statement is proved here (exists_splitting_of_isGloballyHyperbolicFor), not marked, since the mark is the consumer's.",
+   "decls": [
+    "GX.LensFoliation.exists_splitting_of_isGloballyHyperbolicFor",
+    "GX.LensFoliation.IsSplitting",
+    "GX.LensFoliation.exists_splitting",
+    "GX.LensFoliation.exists_splitting_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a singular AdS manifold with only massive particles, no interaction (l.2276-2277)",
+     "here": "weakened",
+     "note": "A.IsParticleStructure at kappa = -1, any cone angle"
+    },
+    {
+     "paper": "manifold",
+     "here": "visible",
+     "note": "T2Space M, SecondCountableTopology M"
+    },
+    {
+     "paper": "globally hyperbolic (l.2465)",
+     "here": "same",
+     "note": "A.IsGloballyHyperbolicFor C"
+    },
+    {
+     "paper": "M ~ S x R",
+     "here": "homeomorphism F; with its inverse C^infinity off the lines (IsSplitting.smooth)",
+     "note": "see questions"
+    },
+    {
+     "paper": "every level S x {*} is a Cauchy surface",
+     "here": "stronger",
+     "note": "for every t, IsSmoothCauchySurfaceFor A C {x | (F x).2 = t}: of record and C^infinity off the lines"
+    },
+    {
+     "paper": "every vertical line is a singular line or a time-like line",
+     "here": "stronger",
+     "note": "inextensible, chronological; if singular, equal to a connected component of A.sing; if not, contained in the regular part, C^infinity, velocity time-like in every chart to the cover of AdS3"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "« ~ » in M ~ S x R (l.2554), « the desired diffeomorphism » (l.2569). Reading taken: a homeomorphism of M, which is a C^infinity diffeomorphism off the singular lines. At the points of the lines nothing is claimed in the coordinates (zeta, t) of l.2284 ff., because the time function of bbsprop:ghtime is only continuous there. If a diffeomorphism across the lines is meant, one also needs a time function that is C^infinity in those coordinates."
+   ]
+  }
+ ],
+ "target_title": {
+  "status": "The route of the title was replaced. Its second half is proved, in a stronger form; its first half is not in the file.",
+  "clauses": [
+   {
+    "clause": "Cauchy surfaces Sigma_n, Sigma_0 = S_0, each the raising of the one before by a cone of a static chart",
+    "status": "NOT PROVED, not needed. Not shown false either."
+   },
+   {
+    "clause": "every compact set is under Sigma_n and above Sigma_-n for n large",
+    "status": "proved for the levels {T = n}: IsSplitting.exists_slab"
+   },
+   {
+    "clause": "a continuous pi : M -> S_0, the identity on S_0, S_0 any Cauchy surface, smooth or not, whose fibres are chronological inextensible curves, each in the singular set or in the regular part",
+    "status": "proved: IsSplitting.exists_retraction; the curves are C^infinity off the lines, without corners"
+   }
+  ]
+ },
+ "comparison_of_routes": {
+  "lenses": "Worked out by hand to the end of the consumer: it holds. pi is continuous (finitely many collapses act near a point), (pi, T) is a homeomorphism by compact diamonds, the fibres are chronological curves, a point of Sigma_n is handled once if the lenses are taken half open. But the fibres have corners on the Sigma_n. The printed lines are orbits of the flow of a smooth field (l.2562-2566), so « time-like line » would be weaker than printed in a conclusion: a chronological curve, no velocity at the corners, and F would not be smooth off the lines. The row would have carried a second reading.",
+  "flow": "Taken. A time-like field, vertical near the lines, C^infinity off them; its flow. The curves are smooth, F is C^infinity off the lines with its inverse, no compactness and no locally finite sequence of surfaces is used. It is the printed proof (l.2560-2569) with one change: the field near the lines is the vertical one of the static charts, and the gradient of T is not used.",
+  "what_the_flow_needed": [
+   "the vertical of a static chart about a line does not depend on the chart (vel_eq): not in the library, and not said in the text, which chooses any Y on a tubular neighbourhood",
+   "local flows continuous in the point (mathlib), C^infinity in the point (not in mathlib: IsLocFlow.contDiffAt)",
+   "a C^1 time-like path is a causal curve of C (exists_dist_lt)",
+   "completeness: with dT(Z) = 1 an end at the time b would give an inextensible curve that misses the level b"
+  ]
+ },
+ "declarations": {
+  "main": [
+   "GX.LensFoliation.IsSplitting",
+   "GX.LensFoliation.exists_splitting",
+   "GX.LensFoliation.exists_splitting_of_isGloballyHyperbolicFor",
+   "GX.LensFoliation.IsSplitting.exists_retraction",
+   "GX.LensFoliation.IsSplitting.exists_slab",
+   "GX.LensFoliation.exists_splitting_instance"
+  ],
+  "tools": [
+   "GX.LensFoliation.IsCurveField",
+   "GX.LensFoliation.IsCurveField.exists_global",
+   "GX.LensFoliation.IsCurveField.exists_homeomorph",
+   "GX.LensFoliation.IsLineChart",
+   "GX.LensFoliation.exists_isLineChart",
+   "GX.LensFoliation.line_time",
+   "GX.LensFoliation.IsFutureTimelike",
+   "GX.LensFoliation.IsFutureTimelike.map",
+   "GX.LensFoliation.map_vertical",
+   "GX.LensFoliation.trans_spec",
+   "GX.LensFoliation.trans_timelike",
+   "GX.LensFoliation.vel",
+   "GX.LensFoliation.vel_spec",
+   "GX.LensFoliation.contDiffAt_vel",
+   "GX.LensFoliation.vel_eq",
+   "GX.LensFoliation.VertBox.exists_bump",
+   "GX.LensFoliation.IsVertField",
+   "GX.LensFoliation.exists_vertField",
+   "GX.LensFoliation.IsVertField.normalise",
+   "GX.LensFoliation.IsCurveAt",
+   "GX.LensFoliation.exists_dist_lt",
+   "GX.LensFoliation.IsCurveAt.lt",
+   "GX.LensFoliation.chronalCurveOn",
+   "GX.LensFoliation.IsCurveAt.unique",
+   "GX.LensFoliation.box_regular",
+   "GX.LensFoliation.exists_inverse",
+   "GX.LensFoliation.box_line",
+   "GX.LensFoliation.exists_mem_future",
+   "GX.LensFoliation.exists_limit",
+   "GX.LensFoliation.isCurveField",
+   "GX.LensFoliation.IsCurveAt.contDiffAt",
+   "GX.LensFoliation.hasFDerivAt_flow_aux",
+   "GX.LensFoliation.IsLocFlow",
+   "GX.LensFoliation.exists_isLocFlow",
+   "GX.LensFoliation.IsLocFlow.unique",
+   "GX.LensFoliation.IsLocFlow.hasFDerivAt",
+   "GX.LensFoliation.IsLocFlow.contDiffAt",
+   "GX.LensFoliation.contDiffAt_splitting"
+  ]
+ },
+ "instances": [
+  {
+   "decl": "GX.LensFoliation.exists_splitting_instance",
+   "what": "R x HypPlaneCone theta, any theta > 0: T2, second countable, particle structure, globally hyperbolic, all at once; Cauchy surfaces not compact; a splitting with a singular vertical and a regular one. The structures IsVertField, IsCurveField, IsLineChart are met there, being used in the proof."
+  }
+ ],
+ "consumers_still_need": [
+  "T-bbs-s6-splitting-lenses: only its file, header, mark and the ruling on « ~ »; the theorem is exists_splitting_of_isGloballyHyperbolicFor. The master may instead mark the row in this file.",
+  "T-bbs-s6-lens-foliation, title and evidence: to be rewritten for the flow, or the sequence Sigma_n dropped"
+ ],
+ "extra_decls": [
+  "GX.LensFoliation.IsLocFlow.contDiffAt",
+  "GX.LensFoliation.IsCurveField.exists_homeomorph",
+  "GX.LensFoliation.exists_inverse",
+  "GX.LensFoliation.exists_limit",
+  "GX.LensFoliation.exists_dist_lt"
+ ],
+ "kb_proposals": [
+  "Smooth dependence of a flow on the initial point is not in mathlib fabf563a (only Lipschitz and continuous). GX.LensFoliation.IsLocFlow.contDiffAt gives it: the differential is the flow on the frames (f, Df o A), induction on the order over all Banach spaces of one universe; the derivative itself by Gronwall, and hasStrictFDerivAt_uncurry_coprod for the joint one.",
+  "To make a flow complete, parametrise it by a Cauchy time function (dT(Z) = 1): then the flow is global and x -> (point at time 0, T x) is a homeomorphism with an explicit inverse. No proper map argument.",
+  "ContDiffAt at order infinity is not an open condition in mathlib: run open-closed arguments at each finite order, then contDiffAt_infty.",
+  "Near a particle the static verticals are canonical (GX.LensFoliation.vel_eq); near a regular point they are not. Averages of verticals keep the lines only because of it."
+ ],
+ "findings": [],
+ "notes": [
+  "Graduate after SmoothTimeFunction.lean; the renaming GXScaffold -> GX applies to the import. Until then the renamed copy was compiled with this one import kept.",
+  "exists_isLineChart repeats the construction in GX.SlicePush.exists_isStaticChart_singular for one more clause (the time on the line is the coordinate of a TimelikeLineChart). The strict theorem could export it; then about 100 lines go.",
+  "The docstring of GX.TimeStep.of_chart and exists_transition: trans_spec here is the same change of charts in a closed form."
+ ],
+ "questions": [
+  "Same as under the label: homeomorphism, C^infinity off the lines, for « ~ »."
+ ]
+}

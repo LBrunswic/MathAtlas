@@ -6,8 +6,8 @@ import Causal.Geroch
 
 Target `T-bbs-s6-ghtime-geroch` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`; route
 `papers/bbs/NOTES-3+1.md` N43 § 3, with N42 and N43 § 2; DEC-213, DEC-214, DEC-286, DEC-287). No
-ledger label of its own: **nothing is marked**. `bbsprop:ghtime` itself is T-bbs-s6-ghtime
-(needs-ruling: whether lean-causal levels, not smooth space-like ones, are of record). Imports the
+ledger label of its own: **nothing is marked**. `bbsprop:ghtime` itself, with levels
+that are `C^∞` off the lines, is in `GX/Lorentz/SmoothTimeFunction.lean`, which uses this file. Imports the
 strict `GX.Lorentz.ParticleMeasures`, and lean-causal's `Causal.Geroch` directly (DEC-33: a
 `Lorentz` module).
 
@@ -49,8 +49,8 @@ metric (DEC-262 (b)). Here Geroch's theorem is applied to `g₀`'s Causality of 
 
 * **(a) The levels are lean-causal Cauchy surfaces** (`Causality.IsCauchySurface`: met exactly once
   by every inextensible causal curve of record), not smooth space-like surfaces as l.2451 defines
-  Cauchy surfaces. Whether this form is of record for `bbsprop:ghtime` is the author's
-  (T-bbs-s6-ghtime, needs-ruling); `bbsprop:ghtime` is not marked.
+  Cauchy surfaces. So `bbsprop:ghtime` is not marked here; with smooth space-like levels it is
+  `GX.SmoothTimeFunction.bbsprop_ghtime`.
 * **(b) Global hyperbolicity is lean-causal's** (`Causality.GloballyHyperbolic`). Its derivation
   from the record's (BBS's Cauchy-surface definition) is
   `IsParticleStructure.globallyHyperbolic_of_isCauchySurface` (`GX.Lorentz.CauchyGloballyHyperbolic`).

@@ -1272,3 +1272,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1267](entries/1267-a-lowest-point-of-a-closed-set-in-the-fu.md) | pattern | A lowest point of a closed set in the future of a Cauchy surface: GX.CauchyReach.exists_local_min |
 | [1268](entries/1268-a-causality-of-record-is-a-hypothesis-on.md) | pattern | A Causality of record is a hypothesis on the singular lines |
 | [1269](entries/1269-c-functions-off-the-lines-and-step-funct.md) | pattern | C^∞ functions off the lines, and step functions under a rough Cauchy surface: TimeStep |
+| [1270](entries/1270-a-countable-sum-of-functions-c-off-the-l.md) | pattern | A countable sum of functions C^∞ off the lines, with no local finiteness: SmoothTimeFunction.exists_smooth_sum |
+| [1271](entries/1271-a-cauchy-surface-that-is-c-off-the-lines.md) | pattern | A Cauchy surface that is C¹ off the lines is of record: nothing to check on the lines |
+| [1272](entries/1272-to-state-a-6-theorem-in-the-printed-word.md) | pattern | To state a § 6 theorem in the printed words, with no Causality |
+| [1273](entries/1273-a-closed-set-with-an-open-collar-is-a-st.md) | pattern | A closed set with an open collar is a strong deformation retract iff its inclusion is a homotopy equivalence: SliceHomotopy |
+| [1274](entries/1274-m-homeomorphic-to-s-with-a-closed-acausa.md) | pattern | M homeomorphic to S × ℝ with a closed acausal slice homeomorphic to S: the slice need not be a homotopy equivalence |

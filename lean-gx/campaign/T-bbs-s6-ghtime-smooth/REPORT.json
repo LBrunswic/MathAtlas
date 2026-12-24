@@ -1,0 +1,200 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-ghtime-smooth",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/SmoothTimeFunction.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/SmoothTimeFunction.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/SmoothTimeFunction.lean": "0234b8a94888b5757488a7ecfa3b3e75a1f53833015baf6058338081251d3004"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true: no message",
+  "#print axioms on bbsprop_ghtime, ghtime_of_curves, exists_smoothTimeFunction, isCauchyTimeFunction_of_strict, lt_along_curve and the two instances: standard only",
+  "a copy renamed by the graduation rules, compiled with -DwarningAsError=true: no message",
+  "lake build GXScaffold.Lorentz.SmoothTimeFunction: success",
+  "module docstring ends before character 8000; one bold label, bbsprop:ghtime, in its first lines (DEC-338); no public name starting with not_ or containing Cex"
+ ],
+ "source": {
+  "from": "/tmp/atlas02f/keep/ghtime/text.lean, sha256 7cd1e7bd98e7b68eef384e1fd74dc9f10a637ed9a43851efaf43548b26553dcd (auditor of T-bbs-s6-time-step), copied, not edited in place",
+  "kept_unchanged": "every definition and proof of sections 1 to 4 up to exists_smoothTimeFunction; only docstrings and line breaks there",
+  "changed": [
+   "header, checklist, SCOPE written; bold labels and #print lines removed; the imports are the strict files, plus GX.BBS.InextensibleCurves and GX.Lorentz.HypTriangleDoubleCone",
+   "bbsprop_ghtime has one clause more, the printed one on curves: C.CausalCurveIn ⊤ I γ, r, r' in I, γ not constant on [r, r'] gives T(γ r) < T(γ r')",
+   "lt_along_curve was stated for γ r ≠ γ r'; it is now for γ not constant on [r, r'], which is the non-trivial curve of DEC-257 (b); strictMonoOn_along_curve is new",
+   "ghtime_of_curves is new: the printed words with no Causality",
+   "the non-compact instance now proves that no level of T is compact (noncompact_of_isCauchySurface); before, « not compact » was only in the docstring",
+   "exists_smoothTimeFunction_instance_compact is new"
+  ]
+ },
+ "target_status": {
+  "status": "closed",
+  "main": "GX.SmoothTimeFunction.bbsprop_ghtime",
+  "note": "The title as stated, and more. Marked under DEC-338."
+ },
+ "labels": [
+  {
+   "label": "bbsprop:ghtime",
+   "tex_lines": [
+    2476,
+    2484
+   ],
+   "status": "closed",
+   "marked": true,
+   "status_note": "closed, marked under DEC-338, which makes the two choices of ruling_needed",
+   "decls": [
+    "GX.SmoothTimeFunction.bbsprop_ghtime",
+    "GX.SmoothTimeFunction.ghtime_of_curves",
+    "GX.SmoothTimeFunction.exists_smoothTimeFunction",
+    "GX.SmoothTimeFunction.lt_along_curve",
+    "GX.SmoothTimeFunction.strictMonoOn_along_curve",
+    "GX.SmoothTimeFunction.isCauchyTimeFunction_of_strict",
+    "GX.SmoothTimeFunction.exists_smoothTimeFunction_instance",
+    "GX.SmoothTimeFunction.exists_smoothTimeFunction_instance_compact"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a singular AdS spacetime, no interaction, singular set reduced to massive particles (l.2479-2481, l.2276-2277)",
+     "here": "weakened",
+     "note": "A.IsParticleStructure at κ = −1, any cone angle; a massive structure is one (IsMassiveParticleStructure.isParticleStructure)"
+    },
+    {
+     "paper": "M a manifold; no separation or countability axiom printed",
+     "here": "T2Space M, SecondCountableTopology M",
+     "note": "visible hypotheses; choice (a) of the ruling"
+    },
+    {
+     "paper": "M is globally hyperbolic: it admits a Cauchy surface (l.2465)",
+     "here": "same",
+     "note": "A.IsGloballyHyperbolicFor C, C with C.toPrecausality = A.precausality, a clause of the definition; such a C is unique (causality_eq_of_toPrecausality_eq) and exists for a particle structure (adsParticleCausality), so naming C is not a hypothesis more. exists_smoothTimeFunction: the surface need not be smooth"
+    },
+    {
+     "paper": "a time function T : M → ℝ, strictly increasing along any future oriented causal curve (l.2375-2376)",
+     "here": "same",
+     "note": "every causal curve over any interval, between two parameters where it is not constant; choice (b). In ghtime_of_curves for the causal curves of record of A. Stronger: continuous, C.IsCauchyTimeFunction T"
+    },
+    {
+     "paper": "every level T⁻¹(t)",
+     "here": "same",
+     "note": "every t ∈ ℝ, not only those in the range; T is onto if M is not empty"
+    },
+    {
+     "paper": "is a Cauchy surface (l.2451): closed, edgeless, locally acausal, smooth embedded space-like in the regular part (l.2368-2369), acausal, meets every inextendible causal curve",
+     "here": "same or stronger",
+     "note": "IsSmoothCauchySurfaceFor: IsCauchySurfaceFor of record and C^∞ off the lines; met exactly once"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "Imprecision in the printed proof, not in the statement (by hand, not in Lean), l.2517–2518: « For every x in I^+(S_-) and every past oriented g_0-causal tangent vector v, the past oriented geodesic tangent to (x,v) intersects S ». This fails for x in I^+(S_-) ∩ I^-(S), a non-empty set if S is not empty, since S_- ⊂ I^-(S) (l.2505): if a past causal curve from x met S at y, there would be s in S with y ≤ x ≪ s, against S acausal. It is to be said of the points x of I^+(S), as l.2543 does. L.2519–2521, « every inextendible past oriented g'_1-causal curve attains S », stands if « inextendible » is taken at both ends; a past oriented curve that starts in I^+(S_-) ∩ I^-(S) does not attain S. The property is used for the curves that start in I^+(S), as l.2543 says.",
+    "Slip in the printed proof, not in the statement (by hand, not in Lean), l.2545: « Using g'_2 for points in I^+(S_-) ». The points that remain after l.2543–2544 are those of I^-(S), as M = I^-(S) ∪ S ∪ I^+(S); g'_2 is defined in the past of S_+ (l.2527), which contains I^-(S), and not the points of I^+(S_-) that are after S_+. The sentence works with I^-(S) in the place of I^+(S_-).",
+    "Gap in the printed proof, not in the statement (by hand, not in Lean), l.2546–2550: the levels of T are Cauchy surfaces in the sense of l.2451 only if they are, off the singular lines, smooth embedded space-like surfaces (l.2368–2369). The proof takes T from Geroch's theorem, which, as usually stated, gives a continuous T whose levels are topological surfaces, and says nothing on their smoothness. The remark l.2469–2474 gives one smooth Cauchy surface, not smooth levels for one function. If Cauchy surfaces are allowed to be non-smooth, as in l.2471, the step stands. The proposition is proved, with C^∞ levels off the lines, by another route.",
+    "Wording in the printed proof (by hand, not in Lean), l.2493–2494: « since S is achronal, l cannot be periodic ». Here l is a causal curve, and « achronal » alone does not exclude a closed light ray that meets S; « acausal » does, and l.2451 gives it. The conclusion of the sentence is right."
+   ],
+   "questions": [
+    "(a) and (b) of ruling_needed; no other reading was taken"
+   ]
+  }
+ ],
+ "proposed_mark": {
+  "line": "* **`bbsprop:ghtime`** — `colI_v1.tex:2476` — `bbsprop_ghtime`.",
+  "where": "module docstring of GX/Lorentz/SmoothTimeFunction.lean, in the place of the two sentences « The row is … a ruling on SCOPE (a) and (b). », followed by « In the readings of record DEC-NNN. »; and in SCOPE (a), (b) add « (DEC-NNN) »",
+  "when": "done, by the lean_edits of AUDIT-1; valid with DEC-338"
+ },
+ "ruling_needed": {
+  "facts": [
+   "l.2479-2481 and l.2276-2277: massive particles only, no interaction; no separation or countability axiom is printed",
+   "l.2375-2376: a time function is a map to ℝ strictly increasing along any future oriented causal curve; no continuity is printed",
+   "l.2482-2483: T : M → ℝ, every level T⁻¹(t)",
+   "l.2451 and l.2368-2369: a Cauchy surface is acausal, meets every inextendible causal curve, and is smooth in the regular part; at the points of the lines only closed, edgeless, locally acausal"
+  ],
+  "choices": [
+   "(a) the class: a particle structure at κ = −1 of any cone angle on a Hausdorff, second countable M, that of DEC-337 (c), which was ruled for bbsrem:defined_cauchy_surfaces_smooth only",
+   "(b) « strictly increasing along a causal curve » is T(γ r) < T(γ r') for r < r' when γ is not constant on [r, r'], because a causal curve of record may stay at a point. This is « non-trivial » as DEC-257 (b) has it. The draft says « between two different points of the curve »: the two are equivalent for every map T: if γ s ≠ γ r with r ≤ s ≤ r', then either γ r' = γ s ≠ γ r, or T(γ r) < T(γ s) < T(γ r')"
+  ],
+  "theorems_not_choices": [
+   "every t ∈ ℝ; T onto ℝ if M is not empty",
+   "the levels are of record and C^∞ off the lines",
+   "T continuous, C^∞ off the lines, dT(v) > 0 for v ≠ 0 future causal",
+   "T a Cauchy time function (DEC-259 (c))",
+   "the statement does not depend on C, nor on the use of a Causality: ghtime_of_curves"
+  ],
+  "already_ruled": [
+   "DEC-269 (a): Cauchy surface, inextendible, globally hyperbolic",
+   "DEC-257 (b), (d)",
+   "DEC-259 (b), (c)",
+   "DEC-337 (d): clauses at the points of the lines"
+  ],
+  "draft": "AUDIT-1.json of T-bbs-s6-time-step, draft_ruling_ghtime.dec_row, can be used; proposed change in (b): « asked between two parameters r < r' of a causal curve which is not constant on [r, r'] (DEC-257 (b)) »"
+ },
+ "instances": [
+  {
+   "decl": "GX.SmoothTimeFunction.exists_smoothTimeFunction_instance",
+   "note": "ℝ × HypPlaneCone θ, any θ > 0: Hausdorff, second countable, particle structure, a singular point, globally hyperbolic of record, all at once; T exists and no level of it is compact"
+  },
+  {
+   "decl": "GX.SmoothTimeFunction.exists_smoothTimeFunction_instance_compact",
+   "note": "ℝ × S, S the hyperbolic cone sphere with three cone points of angle π/2: the same, massive, with a compact Cauchy surface. That the levels of T are compact is not stated"
+  }
+ ],
+ "reading_as_first_reader": {
+  "definitions_reread": [
+   "IsSmoothAt, IsIncAt: for every isomorphism of an open set of M onto one of ũAdS₃; at a regular point there is one (exists_isIso_adsCover), so they are not empty where the theorem uses them; ContDiffAt ℝ ∞ is C^∞, not analytic",
+   "IsTimeStep, IsTopCauchySurfaceFor, IsSmoothCauchySurfaceFor, IsCauchySurfaceFor, IsGloballyHyperbolicFor, IsSpacelikeSmooth, IsSpacelikeC1, IsCauchyTimeFunction, IsCausalCurveOver, IsMaximalCausalCurve, IsCauchySurfaceOfCurves"
+  ],
+  "statements_reread": [
+   "exists_smooth_sum: the constants depend on the f_k only; no hypothesis beyond C^∞ off the lines",
+   "exists_bounded: T₀ is not asked to be smooth; its levels are Cauchy surfaces of C",
+   "isCauchySurfaceFor_of_isSpacelikeC1: from a Cauchy surface C¹ off the lines; nothing is asked on the lines",
+   "exists_smoothTimeFunction: M empty is included, the levels are then empty and are Cauchy surfaces"
+  ],
+  "error_found": "none in a statement; two docstring claims without a proof (« not compact » in the instance; « the printed form » of lt_along_curve, stated for γ r ≠ γ r' only) are now proved"
+ },
+ "not_proved": [
+  "smoothness of T on the lines, for the atlas of § 6.1",
+  "a tangent cone of the levels at the lines",
+  "that « second countable » follows from the other hypotheses",
+  "achronal, non acausal Cauchy surfaces as hypothesis (DEC-337 (a))"
+ ],
+ "consumers": [
+  {
+   "label": "bbscor:splitting (l.2552-2575)",
+   "has": "T onto ℝ, every level a Cauchy surface of record, T C^∞ off the lines with dT(v) > 0, so its gradient is time-like on the regular part (l.2561-2562)",
+   "needs": "a time-like field near the lines, tangent to them, the partition of unity, the flow, and that each orbit is inextensible; none of it is here"
+  },
+  {
+   "label": "T-bbs-s6-ghtime",
+   "has": "its question (do levels that are not smooth count?) has no object",
+   "needs": "to be dropped after the ruling"
+  }
+ ],
+ "extra_decls": [
+  "GX.SmoothTimeFunction.exists_constants",
+  "GX.SmoothTimeFunction.contDiff_sum",
+  "GX.SmoothTimeFunction.exists_smooth_sum",
+  "GX.SmoothTimeFunction.exists_implicit",
+  "GX.SmoothTimeFunction.exists_implicit_nhds",
+  "GX.SmoothTimeFunction.slopeLT_of_eq_zero",
+  "GX.SmoothTimeFunction.isSpacelikeSmooth_level",
+  "GX.SmoothTimeFunction.isCauchySurfaceFor_of_isSpacelikeC1",
+  "GX.SmoothTimeFunction.timeStep_lt",
+  "GX.SmoothTimeFunction.image_mem_nhdsGE",
+  "GX.SmoothTimeFunction.exists_bounded",
+  "GX.SmoothTimeFunction.noncompact_of_isCauchySurface"
+ ],
+ "kb_proposals": [
+  "A countable sum of functions C^∞ off the lines, with no local finiteness: GX.SmoothTimeFunction.exists_smooth_sum gives the constants c_k and the sum of the derivatives; the constants are fixed once for countably many charts by a diagonal bound.",
+  "To state a § 6 theorem in the printed words, with no Causality: GX.InextensibleCurves (causalCurveIn_iff, inextensible_iff, isGloballyHyperbolic_iff_curves) and isSmoothCauchySurfaceFor_iff_printed; the passage is a few lines (ghtime_of_curves).",
+  "A Cauchy surface which is C¹ off the lines is of record, nothing to check on the lines: GX.SmoothTimeFunction.isCauchySurfaceFor_of_isSpacelikeC1."
+ ],
+ "notes": "The curation text is that of AUDIT-1.json, master_text, with the replacements of AUDIT-3.json; it takes the place of when_ghtime_closes in AUDIT-1.json of T-bbs-s6-time-step. Nothing outside the file and this directory was written, apart from the .olean of the module."
+}

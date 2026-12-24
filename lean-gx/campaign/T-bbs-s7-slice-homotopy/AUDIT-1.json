@@ -1,0 +1,274 @@
+{
+ "target": "T-bbs-s7-slice-homotopy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The theorems say what the title asks, with the definitions of record, and are not vacuous; the counterexample meets every hypothesis at once and the hand step for the other slices is sound. Four remarks of wording, no Lean code changed.",
+ "further_round_needed": false,
+ "further_round_reason": "Only docstrings and REPORT are edited; the edited file compiles. The texts of if_answered are to be reread on the day they are applied.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/SliceHomotopy.lean": {
+   "before": "f774ba605ead3c06f19862b5345b28a9667f5797cf57f1c0b2a178c8dc81fa09",
+   "after_edits": "9e8053549772a658d3e6f066daf27cc3519ab56af765ec90424ba42da562652e"
+  },
+  "lean-gx/campaign/T-bbs-s7-slice-homotopy/REPORT.json": {
+   "before": "59b5e30f3f53cbbaea1a4370d6044f002bd7fbff2cd80e1e68d3c3bb25a5b128",
+   "after_edits": "44153860b86773f99636d793a6507ead9b8a7f675c382e4cfa0368fb9edc058d"
+  }
+ },
+ "labels": [
+  {
+   "label": "bbsrem:itemize_spacelike_slice_through",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked, disclosed. Second sentence only, in the form of DEC-291, « spacelike slice » read as acausal. Added hypothesis: the inclusion of the slice is a homotopy equivalence, disclosed as not printed."
+  }
+ ],
+ "points_pressed": {
+  "topological_lemma": "True as stated. HasOpenCollar asks an embedding of ∂W × [0, 1[, e(f, 0) = f, e(p) ∈ W only at 0, W ∪ range e open; X normal and W closed. IsNDR is the usual definition, with {u < 1} sent into W at time 1. IsHEquivInclusion: some homotopy equivalence of mathlib whose map is the inclusion. Not vacuous: ]−∞, 0] in ℝ, compiled (probes.collar_source), and every closed slab through isNDR_slab.",
+  "deformation_retracts": "GX.IsStrongDeformationRetract (GX/Lorentz/StaticCylinder.lean:94) and GX.IsWeakDeformationRetract (GX/Lorentz/Cylindrical.lean:133), those of DEC-291. None is redefined; HasOpenCollar, IsNDR and IsHEquivInclusion have no counterpart in the library.",
+  "slab_iff_of_isPushOffSeq": "For every S, every C of record, every particle structure on a normal Hausdorff M and every pair H'(S), H(S) given by GX.SlicePushOffSeq.IsPushOffSeq; the slab is I⁺(H'(S)) ∩ I⁻(H(S)), futures in M. All pairs, not only small ones. The larger slab is proved, not assumed. It is not about an M with other lines.",
+  "itemize_spacelike_slice_through_iff": "M T3, second countable; any A at κ = −1 with C of record; S₀ C^∞ off the lines, C.IsAcausal, its points regular or on particles; p ∈ S₀; O ⊇ S₀ open; N a neighbourhood of p. It gives one U ⊆ N with one slab M′, S₀ ⊆ M′, closure M′ ⊆ O, and the two equivalences for this M′. It does not speak of all slabs, nor name S₋, S₊ as push-offs. Enough for the row: existence for small U when S₀ → M is a homotopy equivalence; failure for all push-offs is the preceding theorem.",
+  "well_instance": "Every θ > 0 and b off the apex. In Lean, at once: M connected, T3, second countable, a particle structure, C of record, M ≃ₜ S₀ × ℝ, S₀ ≃ₜ ℂ ∖ {0}, S₀ closed, C^∞, space-like, acausal, p ∈ S₀ on a time-like line of cone angle θ. Refuted in Lean: every subset of O = {above the wire}, O an open neighbourhood of S₀; every pair of push-offs of S₀. So no M′ with closure near S₀ (probes.near_source). Not in Lean: a slab with closure outside O. The last clause, « there are U, M′ that fail », is weaker than the two before it, and serves as the instance of the theorem.",
+  "cut_retract_instance": "Right: S₀ = {t = 0}, no Cauchy surface, M ≃ₜ ℝ × HypPlaneCone θ, both retractions in every neighbourhood. With well_instance, both sides of the equivalence occur.",
+  "printed_sentence": "l.3038 under « acausal », (2) being said of arbitrarily small neighbourhoods. In Lean: false for the slabs near the slice and for all those between push-offs of it, even with M ≃ S × ℝ and the slice ≃ S. By hand: false for every slab, whatever S₋, S₊, once U is in N; so there is no M′ at all for small U. Not said: a large U; another slice through p."
+ },
+ "hand_claims": {
+  "other_slices": "SOUND. Recomputed: (0) paths of X lift to S₊, heights change by at most the length, only chimney or wire stop a lift; local acausality, closed and edgeless are enough. (1) t₀ ≥ h − 1/4, d(x₀, b) ≤ d₀ + 1/4, so heights ≥ 2 + d₀ − 1/4 − d₀ − 1/4 = 3/2 on the way to γ. (2) The return map m keeps the order and moves by ≤ L; strictly decreasing from t₁ ≥ 3/2 > 2L it cannot accumulate at a height ≥ L, so some t_n ∈ ]L, 2L]; there the disc lifts at heights in ]L − 2ε, 2L + 2ε[ ⊂ ]0, 1[, as 6ε < L < 1/4: m(t_n) = t_n, contradiction. (3) 3/2 − L − 2ε > 7/6; along a minimal geodesic from b the height is > 7/6 − d(x, b) > −2 d(x, b). For θ < 2π two geodesics end on the opposite ray, at angle θ/2 < π, and the two values agree there by connectedness from the apex. (4) The graph is open and closed in S₊, which is connected; the order f₋ < f₊ is right, a time-like curve above S₊ meeting only the chimney over b. (5) Three components; connected and frontier S₋ ∪ S₊ leave the middle one, whose closure is above the wire, where Lean concludes. One precision missing: ε is to be chosen after x₀, less than d₀ and d(x₀, b), possible since x₀ ≠ b, the height being > 1 (report_edits). Only « S connected » is used of the annulus.",
+  "connected_needed": "Right: the two outer parts together are open, of frontier S₋ ∪ S₊, of closure M. IsSlabFor asks M′ ≃ₜ T × ℝ.",
+  "not_a_retract": "Right: π₁(closure M′) = ℤ has zero image in π₁(M).",
+  "level_of_a_product": "Right: S₀ = S × {0} in M ≃ S × ℝ is a strong deformation retract."
+ },
+ "probes": {
+  "note": "Compiled over the renamed file, standard axioms; not for the library.",
+  "collar_source": "open Set Topology in\ntheorem probe_collar : GX.SliceHomotopy.HasOpenCollar (Iic (0:ℝ)) := by\n  have hf : ∀ f : frontier (Iic (0:ℝ)), (f:ℝ) = 0 := fun f => by\n    exact (Set.ext_iff.1 (frontier_Iic (a := (0:ℝ))) f).1 f.2\n  refine ⟨fun p => p.2, ?_, fun f => (hf f).symm, fun p hp => le_antisymm hp p.2.2.1, ?_⟩\n  · haveI : Unique (frontier (Iic (0:ℝ))) := ⟨⟨⟨0, by rw [frontier_Iic]; rfl⟩⟩, fun f => Subtype.ext (hf f)⟩\n    exact IsEmbedding.subtypeVal.comp (Homeomorph.uniqueProd (frontier (Iic (0:ℝ))) (Ico (0:ℝ) 1)).isEmbedding\n  · have : Iic (0:ℝ) ∪ range (fun p : frontier (Iic (0:ℝ)) × Ico (0:ℝ) 1 => (p.2:ℝ)) = Iio 1 := by\n      ext x; constructor\n      · rintro (h | ⟨p, rfl⟩)\n        · exact lt_of_le_of_lt (mem_Iic.1 h) one_pos\n        · exact p.2.2.2\n      · intro h\n        rcases le_or_gt x 0 with h0 | h0\n        · exact Or.inl h0\n        · exact Or.inr ⟨(⟨0, by rw [frontier_Iic]; rfl⟩, ⟨x, h0.le, h⟩), rfl⟩\n    rw [this]; exact isOpen_Iio\nopen GX GX.SliceHomotopy in\ntheorem probe_iff : IsStrongDeformationRetract (Set.Iic (0:ℝ)) := by\n  haveI : ContractibleSpace (Set.Iic (0:ℝ)) := (convex_Iic (0:ℝ)).contractibleSpace ⟨0, Set.mem_Iic.2 le_rfl⟩\n  exact (probe_collar.isStrongDeformationRetract_iff isClosed_Iic).2 isHEquivInclusion_of_contractible\n",
+  "near_source": "/-- well: no slab for the record inside a neighbourhood above the wire -/\ntheorem probe_near (θ : ℝ) [Fact (0 < θ)] (b : GX.HypPlaneCone θ) (hb : b ≠ GX.HypPlaneCone.apex) :\n    ∃ O : Set (GX.SliceHomotopy.wellOpens b), IsOpen O ∧\n      GX.SliceHomotopy.wellSlice b (2 + dist (GX.HypPlaneCone.apex : GX.HypPlaneCone θ) b) ⊆ O ∧\n      ∀ M', closure M' ⊆ O → ¬ GX.IsStrongDeformationRetract (closure M') ∧ ¬ GX.IsWeakDeformationRetract M' := by\n  obtain ⟨-, -, h1, h2, h3, -⟩ := GX.SliceHomotopy.well_instance θ b hb\n  exact ⟨_, h1, h2, fun M' h => ⟨(h3 _ h).2, (h3 _ (subset_closure.trans h)).1⟩⟩\n",
+  "push_source": "open GX GX.SliceHomotopy GX.CylindricalRetract GX.SmoothGraph GX.SingularChartStructure Topology Set in\ntheorem probe_push {M : Type*} [TopologicalSpace M] {A : GX.SingularKStructure (-1) M} {C : Causal.Causality M} {S₀ : Set M}\n    [T3Space M] [SecondCountableTopology M] (hS : A.IsCauchySurfaceFor C S₀) (hreg : ∀ x ∈ S₀, IsRegularOrParticle A x)\n    (hpush : IsPushable C) : IsStrongDeformationRetract S₀ := by\n  obtain ⟨-, h0, u0⟩ := isSided_of_regularOrParticle hS hreg\n  obtain ⟨⟨Ψ, k0⟩, Φ, k0'⟩ := exists_clocks hpush h0 hS.2.2.2.2.2\n  obtain ⟨K, cK, K0, K1, Kf, -, -⟩ := exists_retraction h0 u0 k0\n  obtain ⟨L, cL, L0, L1, Lf, -, Ls⟩ := exists_retraction h0.dual\n    (by rw [← u0]; ext; simp only [mem_union]; tauto) k0'\n  refine ⟨fun q => L (q.1, K q), cL.comp (continuous_fst.prodMk cK), fun z => by\n    simp only [K0, L0], fun z => ?_, fun u z hz => by simp only [Kf u z (Or.inl hz), Lf u z (Or.inl hz)]⟩\n  by_cases h : K (1, z) ∈ S₀ ∪ C.Jminus ⊤ S₀ \\ S₀\n  · simp only [Lf 1 _ h]\n    exact h0.mem_inter (K1 z) h\n  · have h' : K (1, z) ∈ C.Jplus ⊤ S₀ \\ S₀ ∪ S₀ := by rw [union_comm]; exact K1 z\n    have := Ls 1 _ h'\n    exact h0.mem_inter (by rwa [union_comm] at this) (L1 _)\n"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "checked": "53 declarations; the scaffold file, the renamed copy with the edits, and the marked copy, each with -DwarningAsError=true. No name clash in the graduated namespace, no name in not_."
+ },
+ "scope": "git status shows the file of this target, its campaign directory, and the files of two other targets (SmoothTimeFunction.lean, LensFoliation.lean). Nothing else.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SliceHomotopy.lean:1350",
+   "what": "« so none of the slabs between two push-offs is »: that does not follow from « nothing above the wire »; the proof is that S₀ → M is not a homotopy equivalence.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "SliceHomotopy.lean:66",
+   "what": "« another slice through p may bound a good slab » is by hand and does not say so.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "SliceHomotopy.lean:67; REPORT.json labels[0].findings",
+   "what": "What Lean refutes is undersold: O is a neighbourhood of S₀, so every M′ with closure near the slice fails, not only push-offs.",
+   "fix": "lean_edits[2], report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json hand_proof, step 1",
+   "what": "ε must be less than d₀ and d(x₀, b); not said, and x₀ can be close to b when d₀ < 1/4.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, the block of the target",
+   "what": "It names two files, GX/Topology/SlabRetract.lean and GX/BBS/SliceHomotopy.lean; there is one, GX/Lorentz/SliceHomotopy.lean.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SliceHomotopy.lean",
+   "old": "`C^∞`, acausal; and `S₀ → M` is not a homotopy equivalence. No set above the wire is a deformation retract of `M`, even\nin the weak sense; so none of the slabs between two push-offs of `S₀` is, nor its closure. -/",
+   "new": "`C^∞`, acausal; and `S₀ → M` is not a homotopy equivalence, so no slab between two push-offs of `S₀` is a deformation\nretract of `M`, even in the weak sense, nor is its closure. No set above the wire is one either; so no `M'` whose closure\nis in the neighbourhood `O` of `S₀` is as in the remark. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SliceHomotopy.lean",
+   "old": "  another slice through `p` may bound a good slab.",
+   "new": "  another slice through `p` may bound a good slab (by hand, N70 § 3)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SliceHomotopy.lean",
+   "old": "* (d) `well_instance` says « no slab between push-offs of `S₀` » and « nothing above the wire ». That for a small `U` every\n  connected `M'` of frontier `S₋ ∪ S₊`, `S₋`, `S₊` any slices as in the definition, is above the wire is by hand, in\n  `campaign/T-bbs-s7-slice-homotopy/REPORT.json`. « Connected » is needed: the union of what is above `S₊` and of what is\n  below `S₋` has closure `M`.",
+   "new": "* (d) `well_instance` says « no slab between push-offs of `S₀` » and « nothing above the wire », so no `M'` whose closure is\n  near `S₀`. That for a small `U` every connected `M'` of frontier `S₋ ∪ S₊`, `S₋`, `S₊` any slices as in the definition,\n  is above the wire is by hand, in `campaign/T-bbs-s7-slice-homotopy/REPORT.json`. « Connected » is needed: the union of\n  what is above `S₊` and of what is below `S₋` has closure `M`."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-homotopy/REPORT.json",
+   "old": "Let ε be small, γ the circle of centre b and radius ε,",
+   "new": "Let ε be small, less than d₀ and than d(x₀, b), which is not 0 since the points of M over b have heights < 1; let γ be the circle of centre b and radius ε,"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-slice-homotopy/REPORT.json",
+   "old": "In Lean for every slab between two push-offs of the slice and for every set above the wire;",
+   "new": "In Lean for every slab between two push-offs of the slice and for every set above the wire, so for every M′ whose closure is near the slice;"
+  }
+ ],
+ "master_text": {
+  "order": "lean_edits, report_edits, graduation, 3_import, 2_curation, 1_registers, 6_roadmap with the status, 5_kb. Checked after the dry run /tmp/atlas02f/chk40 and on the hub of this audit: each old string occurs once, both TOML files parse.",
+  "1_registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "(2) is false, by hand, even with M homeomorphic to S × ℝ and the slice to S; for the slabs around the slice it holds, by hand, exactly when the inclusion of the slice in M is a homotopy equivalence.",
+    "new": "(2) is false, even with M homeomorphic to S × ℝ and the slice to S, S an annulus (`GX.SliceHomotopy.well_instance`: proved for the slabs near the slice, by hand for all those of small neighbourhoods); for the slabs around a C^∞ slice it holds exactly when the inclusion of the slice in M is a homotopy equivalence (proved), as it is for a Cauchy surface."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "For (2) it matters everywhere: by hand, (2) holds with tachyons off the slice and fails for some M with a BTZ-like line off it.",
+    "new": "The same for (2) if the slice is a homotopy equivalence. For (2) with a Cauchy surface it matters everywhere: by hand, (2) holds with tachyons off the slice and fails for some M with a BTZ-like line off it."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "ACAUSAL and YES: the corollary, no proof left; the remark after one more proof, with (2) corrected as above.",
+    "new": "ACAUSAL and YES: both rows, no proof left, the remark with (2) corrected: « the inclusion of the slice in M is a homotopy equivalence » is added to it."
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "By hand, the second bullet can fail for an acausal slice, even with M ≃ S × ℝ and S₀ ≃ S. The mark waits on OQ-211.",
+    "new": "T-bbs-s7-slice-homotopy (atlas-team, 2026-12-24; GX/Lorentz/SliceHomotopy.lean), partial: the second bullet, in the form of DEC-291, for a slice S₀ acausal and C^∞ off the lines, its points regular or on particles: for the slabs about S₀, arbitrarily small, it holds exactly when the inclusion of S₀ in M is a homotopy equivalence, as that of a Cauchy surface is. This is one more hypothesis: there is an M homeomorphic to S₀ × ℝ, S₀ an annulus through a point of a particle, where no slab near S₀ is a deformation retract (GX.SliceHomotopy.well_instance); by hand, no slab of a small enough cylindrical neighbourhood is, whatever its slices. The mark waits on OQ-211."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "with slices C^∞ off the lines (GX.SmoothSlices.itemize_spacelike_slice_through_smooth). The refutation",
+    "new": "with slices C^∞ off the lines (GX.SmoothSlices.itemize_spacelike_slice_through_smooth). For an acausal slice, C^∞ off the lines, nothing either, once « the inclusion of the slice in M is a homotopy equivalence » is added to the second bullet (GX/Lorentz/SliceHomotopy.lean). The refutation"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/Lorentz/SmoothSlices.lean\", \"GX/BBS/AcausalSlice.lean\"]",
+    "new": "\"GX/Lorentz/SmoothSlices.lean\", \"GX/BBS/AcausalSlice.lean\", \"GX/Lorentz/SliceHomotopy.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.AcausalSlice.adsQuadric_instance\", \"GX.AcausalSlice.cut_instance\"]",
+    "new": "\"GX.AcausalSlice.adsQuadric_instance\", \"GX.AcausalSlice.cut_instance\", \"GX.SliceHomotopy.itemize_spacelike_slice_through_iff\", \"GX.SliceHomotopy.itemize_spacelike_slice_through_iff_of_isParticleStructure\", \"GX.SliceHomotopy.isStrongDeformationRetract_of_isCauchySurface\", \"GX.SliceHomotopy.well_instance\", \"GX.SliceHomotopy.cut_retract_instance\"]"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AcausalSlice\n",
+    "new": "import GX.BBS.AcausalSlice\nimport GX.Lorentz.SliceHomotopy\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "title": "A closed set with an open collar is a strong deformation retract iff its inclusion is a homotopy equivalence: SliceHomotopy",
+    "kind": "pattern",
+    "body": "GX/Lorentz/SliceHomotopy.lean. mathlib at fabf563a has no homotopy extension property for topological spaces. IsHEquivInclusion W says that W → X is a homotopy equivalence; IsNDR W is the usual neighbourhood deformation retract pair. IsNDR.isStrongDeformationRetract_iff needs no separation axiom, isNDR_of_nhds and HasOpenCollar.isStrongDeformationRetract_iff need X normal. No extension theorem is used: if u is the function of the pair, E its homotopy, r a retraction and H a homotopy from id to r, then H(s u(x), x), H(u(x), E(s, x)), H((1 − s) u(x), r(E(1, x))), one after the other, is a homotopy at rest on W. For a slab between two push-offs H'(S), H(S) of a slice the collar is free: beyond H(S) take the image by H of the coordinates between S and H(S) (exists_larger_slab). slab_iff gives the closed slab in the strong sense and the open one in the weak sense."
+   },
+   {
+    "title": "M homeomorphic to S × ℝ with a closed acausal slice homeomorphic to S: the slice need not be a homotopy equivalence",
+    "kind": "pattern",
+    "body": "GX.SliceHomotopy.well_instance: ℝ × HypPlaneCone θ less a vertical half-line over b (the chimney) and less a line that passes under it (the wire) is homeomorphic to (ℂ ∖ {0}) × ℝ; a level above the foot of the chimney is a punctured plane whose loop contracts under the chimney, above the wire. So « M ≃ S × ℝ » never replaces « Cauchy » in a statement on retractions. The homeomorphism that removes the half-line is v = ρ − d/ρ, d the distance to b, of inverse (v + √(v² + 4d))/2. ℂ ∖ {0} is not contractible: punctured_contractible_false, by the covering exp. Trap: a statement « no open M′ of frontier S₋ ∪ S₊ » must ask M′ connected, or M′ ≃ₜ T × ℝ, since the union of the two outer parts has closure M."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "W closed in M with an open collar, W → M a homotopy equivalence; then W is a strong deformation retract\"",
+    "new": "W closed in M normal, with an open collar; W is a strong deformation retract if and only if W → M is a homotopy equivalence. M homeomorphic to S₀ × ℝ is not enough: an instance with S₀ an annulus and p on a particle\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Needed for a row only if the author answers ACAUSAL to OQ-211; with CAUCHY it is a generalisation.",
+    "new": "RESULT (GX/Lorentz/SliceHomotopy.lean; audit AUDIT-1 minor): true as titled, 0 sorry, by HasOpenCollar.isStrongDeformationRetract_iff, slab_iff_of_isPushOffSeq (every two push-offs, M a particle structure; the larger slab is a theorem, exists_larger_slab), itemize_spacelike_slice_through_iff (other lines off S₀ allowed), well_instance; cut_retract_instance has both retractions without a Cauchy surface. By hand, sound: in well_instance no slab of a small cylindrical neighbourhood of p is a deformation retract, whatever its slices (hand_proof of REPORT.json). Marks no row; OQ-211 is brought up to date. Needed for a row only if the author answers ACAUSAL to OQ-211; with CAUCHY it is a generalisation."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "FILES, new: GX/Topology/SlabRetract.lean (homotopy extension from a collar, the retraction, the homotopy rel W; mathlib's ContinuousMap.HomotopyEquiv), GX/BBS/SliceHomotopy.lean. That M ≃ S × ℝ and S₀ ≃ S are not enough is by hand: a solid torus with a chimney removed, S the annulus. One or two dispatches. Riskiest step: the homotopy relative to W.",
+    "new": "FILE: GX/Lorentz/SliceHomotopy.lean, one file, the topological part in its §§ 1 to 3; it imports GX.BBS.AcausalSlice."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the second one waits on T-bbs-s7-slice-homotopy and is marked as a correction.",
+    "new": "and the second one too, for a slice C^∞ off the lines, once corrected: the inclusion of the slice in M is a homotopy equivalence (GX.SliceHomotopy.itemize_spacelike_slice_through_iff_of_isParticleStructure). No proof is left; the ruling, the row and the mark are in lean-gx/campaign/T-bbs-s7-slice-homotopy/AUDIT-1.json, if_answered."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "for the C^∞ ones the slab is GX.AcausalSlice.exists_isSlabFor_of_isAcausal, and the retraction is to be joined to it;",
+    "new": "for the C^∞ ones GX.SliceHomotopy.itemize_spacelike_slice_through_iff gives slab and retraction for a C^∞ S₀, its hypothesis IsHEquivInclusion S₀ following from the pushes: S₀ is a strong deformation retract of M, by the proof of isStrongDeformationRetract_of_isCauchySurface with isSided_of_regularOrParticle (compiled by the auditor, probes.push_source of lean-gx/campaign/T-bbs-s7-slice-homotopy/AUDIT-1.json);"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the second sentence is false, by hand, for an acausal slice that is not Cauchy, even with M ≃ S × ℝ and S₀ ≃ S; the hypothesis that makes it true is that the slice be a homotopy equivalence (T-bbs-s7-slice-homotopy).",
+    "new": "the second sentence is false for some acausal slices that are not Cauchy, even with M ≃ S × ℝ and S₀ ≃ S; the hypothesis that makes it true is that the slice be a homotopy equivalence (both proved, GX/Lorentz/SliceHomotopy.lean; the counterexample for slabs far from the slice is by hand)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(a) none, or that target;",
+    "new": "(a) none, with either word;"
+   }
+  ],
+  "no_dec_row": "None needed; DEC-339 stays free."
+ },
+ "if_answered": {
+  "note": "For the day of the answer. DEC-NNN: the next free number, DEC-339 if none is taken before. DATE: the day. To be reread by an auditor when applied. The corollary: if_answered.corollary of lean-gx/campaign/T-bbs-s7-acausal-slice/AUDIT-1.json, unchanged for either word.",
+  "ACAUSAL and YES": {
+   "anything_missing": "No proof. (1) and the corrected (2) are theorems; replaces the entry « ACAUSAL and YES » of lean-gx/campaign/T-bbs-s7-acausal-slice/AUDIT-1.json.",
+   "corrected_second_sentence": "If moreover the inclusion of the slice in M is a homotopy equivalence, then for arbitrarily small cylindrical neighbourhoods of p there is an open slab M′ of M whose boundary is S₋ ∪ S₊, homeomorphic to S × ℝ, whose closure is a strong deformation retract of M.",
+   "dec_row": "| DEC-NNN | DATE | OQ-211, answers ACAUSAL and YES: BBS § 7.2, bbsrem:itemize_spacelike_slice_through (l.3031–3040), after T-bbs-s7-acausal-slice (GX/BBS/AcausalSlice.lean) and T-bbs-s7-slice-homotopy (GX/Lorentz/SliceHomotopy.lean); DEC-257, DEC-269 (a), DEC-291 and DEC-337 are kept; DEC-292 is kept but for the slice, which it read as a Cauchy surface. (a) l.3020 prints « Let M be a singular spacetime homeomorphic to S × ℝ »; l.534–545 list the singular lines of AdS spacetimes; l.2946 speaks, for § 7.2, of « a spacetime with conical singularity ». These are facts. The author's answer is that the singular lines are massive particles only. The form given to it is a choice of this row: a Hausdorff, second countable particle structure at κ = −1, of any cone angle, 2π and more included. That the same holds with other lines off the slice, when M has a Causality of record, is a theorem; (b) l.3025 has slices « homeomorphic to S »: a fact. That the slice through p is homeomorphic to S does not follow, by hand. The choice is that S is the topological type of the slice S₀ through p; M homeomorphic to S × ℝ is neither a hypothesis nor a conclusion; (c) l.3035 prints « a spacelike slice through p », and l.2368–2369 have a space-like surface closed, edgeless, locally acausal and smooth: facts. By the author's answer the slice is acausal in M, more than locally, and not asked to be a Cauchy surface. With a slice only closed and space-like the first sentence fails in AdS₃ (a theorem, GX.AcausalSlice.adsQuadric_instance). « Smooth » is C^∞ off the lines, with the clauses of l.2368 only at the points of the lines (DEC-337 (d)), for S₀ in the second sentence and for S₋, S₊ in both; the first sentence needs no smoothness of S₀; (d) l.3038 prints « There is an open retract M′ of M whose boundary is S₋ ∪ S₊ », without saying for which cylindrical neighbourhood, nor for which S₋, S₊: a fact. The choice is that it is said of arbitrarily small neighbourhoods, S₋ and S₊ being given with each of them; « open retract » is the form of DEC-291; (e) with (a)–(d) the second sentence does not hold as it stands: GX.SliceHomotopy.well_instance has M homeomorphic to S₀ × ℝ, S₀ an annulus through a point of a particle, where no slab near S₀ is a deformation retract (a theorem), and by hand no slab of a small cylindrical neighbourhood is. The statement of record is the corrected one, with one more hypothesis for the second sentence, that the inclusion of S₀ in M is a homotopy equivalence. OQ-211 had this correction in its text when the author answered. For the slabs about S₀ the hypothesis is necessary and sufficient, and a Cauchy surface satisfies it (theorems); that S₀ is a level S × {0} of a homeomorphism of M on S × ℝ is a case, by hand; (f) the statement of record is GX.AcausalSlice.nhds_hasBasis_isSmoothCylindrical_of_isParticleStructure for the first sentence and GX.SliceHomotopy.itemize_spacelike_slice_through_iff_of_isParticleStructure, from right to left, for the second. That S₀ is in the slab, and the slab in any neighbourhood of S₀, are theorems and not part of this ruling. Nothing is said here of the corollary l.3042–3050, but that its M is in the class of (a) | AUTHOR | answers « ACAUSAL », « YES » to OQ-211 (session DATE) for the slice, the class of (a) and the correction (e); the rest delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row |",
+   "curation": {
+    "label": "bbsrem:itemize_spacelike_slice_through",
+    "set": {
+     "bucket": "A"
+    },
+    "remove": [
+     "lean_proved_override",
+     "blocked_on"
+    ],
+    "notes_prefix": "Closed, marked under DEC-291 and DEC-NNN (GX/Lorentz/SliceHomotopy.lean). The second sentence is certified in a corrected form: M′ is an open slab, its closure a strong deformation retract of M, since a retract is closed; and the slice S₀ through p is asked to be a homotopy equivalence into M, which is more than is printed and is needed. M is a Hausdorff, second countable singular AdS spacetime, its singular lines only particles, any cone angle; S₀ is closed, edgeless and acausal, not asked to be a Cauchy surface. (1) The cylindrical neighbourhoods of p form a fundamental family. (2) If S₀ is C^∞ off the lines and its inclusion in M is a homotopy equivalence, arbitrarily small ones have slices S₋, S₊ that bound such a slab, homeomorphic to S × ℝ, S being the topological type of S₀, and itself a weak deformation retract; for these slabs the condition is also necessary. A Cauchy surface satisfies it. In both, S₋ and S₊ are C^∞ off the lines. Readings: M homeomorphic to S × ℝ is not asked, and does not give the condition (GX.SliceHomotopy.well_instance). Other lines of M off the slice are allowed when M has a Causality of record. Instance, without Cauchy surface: ℝ × HypPlaneCone θ, any θ > 0, less a half-line. History (dated entries, superseded by the lines above): ",
+    "notes_edit": {
+     "old": " The mark waits on OQ-211.\"",
+     "new": "\""
+    },
+    "paper_findings_add": [
+     "l.3038: a non-empty open M′, whose boundary S₋ ∪ S₊ is not empty, is a retract of no Hausdorff space, since a retract is closed there (GX/Lorentz/StaticCylinder.lean). What is meant can be: M′ is the open slab between S₋ and S₊, and its closure is a strong deformation retract of M (DEC-291).",
+     "l.3038, with l.3035: for a slice that is acausal and not a Cauchy surface one more hypothesis is needed, even when M is homeomorphic to S × ℝ and the slice to S: that the inclusion of the slice in M is a homotopy equivalence. Without it: GX.SliceHomotopy.well_instance, S an annulus. With it: GX.SliceHomotopy.itemize_spacelike_slice_through_iff_of_isParticleStructure."
+    ],
+    "note": "No strong signal of tools/restate.py in these texts, and no declaration named not_. The files and decls are those of 2_curation."
+   },
+   "mark": [
+    {
+     "file": "lean-gx/GX/Lorentz/SliceHomotopy.lean",
+     "old": "0 `sorry`, standard axioms only. Towards `bbsrem:itemize_spacelike_slice_through`\n(l.3031), its second sentence; not marked: what « a spacelike slice » is, is asked of the author (OQ-211).",
+     "new": "0 `sorry`, standard axioms only.\n\n* **`bbsrem:itemize_spacelike_slice_through`** — `colI_v1.tex:3031` — first sentence\n  `GX.AcausalSlice.nhds_hasBasis_isSmoothCylindrical_of_isParticleStructure`, second sentence, corrected,\n  `itemize_spacelike_slice_through_iff_of_isParticleStructure`; in the readings of DEC-291, DEC-NNN."
+    },
+    {
+     "file": "lean-gx/GX/Lorentz/SliceHomotopy.lean",
+     "old": "| (not printed) | ⚠ `S₀ → M` is a homotopy equivalence: necessary and sufficient |",
+     "new": "| (not printed) | ⚠ added to the second sentence (DEC-NNN (e)): `S₀ → M` is a homotopy equivalence; necessary and sufficient |"
+    },
+    {
+     "file": "lean-gx/GX/Lorentz/SliceHomotopy.lean",
+     "old": "⚠ read: a smooth space-like surface of record, acausal; not a Cauchy surface",
+     "new": "⚠ read (DEC-NNN (c)): a smooth space-like surface of record, acausal; not a Cauchy surface"
+    }
+   ],
+   "oq_status": "OPEN → RULED (DEC-NNN)",
+   "roadmap": "T-bbs-s7-cylindrical-mark done."
+  },
+  "CAUCHY and YES": {
+   "anything_missing": "No proof. The texts of lean-gx/campaign/T-bbs-s7-acausal-slice/AUDIT-1.json, if_answered.remark, hold, with one change, since the failure of (2) for an acausal slice is now a theorem near the slice. The mark stays in GX/Lorentz/SmoothSlices.lean.",
+   "text_edits": [
+    {
+     "file": "lean-gx/campaign/T-bbs-s7-acausal-slice/AUDIT-1.json",
+     "old": "for a slice acausal it holds (a theorem), and the second one can fail (by hand).",
+     "new": "for a slice acausal it holds (a theorem), and the second one can fail (a theorem for the slabs near the slice, GX.SliceHomotopy.well_instance; by hand for the others).",
+     "note": "apply to the copied text of dec_row, not to the file, a record"
+    }
+   ]
+  },
+  "NO": "Neither row, as before. What changes: (2) with the homotopy hypothesis is proved whatever the lines off the slice, when M has a Causality of record (itemize_spacelike_slice_through_iff). Left: a slice that crosses a photon or a tachyon."
+ }
+}
