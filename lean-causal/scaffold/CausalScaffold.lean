@@ -3,6 +3,7 @@ import CausalScaffold.GerochIIIImpI
 import CausalScaffold.SingularGeroch
 import CausalScaffold.SubExtension
 import CausalScaffold.CompactCauchy
+import CausalScaffold.ConeStart
 import CausalScaffold.LemmaKSCOpen
 import CausalScaffold.GerochCauchy
 import CausalScaffold.GerochClosedOnly.Chains
