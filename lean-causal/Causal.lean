@@ -497,6 +497,11 @@ import Causal.Remarks.SingularCone.Time
 import Causal.Remarks.SingularCone.Misner
 import Causal.Remarks.SingularCone.Manifold
 import Causal.Remarks.SingularCone
+import Causal.SingularClosure
+import Causal.SingularClosure.Chronology
+import Causal.Remarks.SingularClosure.Manifolds
+import Causal.Remarks.SingularClosure.Misner
+import Causal.Remarks.SingularClosure
 import Causal.CauchyCausal
 import Causal.CauchyCausal.Instances
 import Causal.Model.CauchyCausal

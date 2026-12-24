@@ -1,0 +1,137 @@
+{
+ "target": "T-abs-singular-causal-criterion",
+ "auditor_round": 2,
+ "reader": "the closer of the target; wrote neither Chronology.lean nor eq_of_isClosureAlong_sing_of_lt",
+ "scope": "new_files[0], the corollary of edits[3], the docstrings and texts of the lists, question.for_the_author",
+ "verdict": "minor",
+ "verdict_note": "Every new theorem is right on paper and as stated in Lean, not vacuous, with no missing or hidden hypothesis. The corrections are to texts only: three summaries of weakMorphism_of_limit leave out hypotheses, one docstring says « push-up cannot be dropped » without the reason that makes it true, and the question has two clauses to state more exactly. Once replace_in_audit1 is applied, the statements can be cited.",
+ "theorems": [
+  {
+   "decl": "Causal.Causality.dense_compl_of_isDenseAlong",
+   "verdict": "right",
+   "paper": "x ≤ x at x in S must be a limit of pairs of U minus S, for U as small as wanted."
+  },
+  {
+   "decl": "Causal.Causality.lt_iff_through_away",
+   "verdict": "right",
+   "paper": "(⇒) a chronal curve from x to y gives a point of I⁺_U(x) ∩ I⁻_U(y), open, so a point w off S in it; a chronal curve from x to w is off S near w, whence s < 1 with a = d(s) ≪ w in U minus S, x ≤_U a, w ≤_U y. (⇐) push-up on both sides.",
+   "open_set": "« a ≪ b off S » is ≪ of away hS U = U ∩ (M minus S), the same U; not of M minus S. The Lean says so.",
+   "btz_line": "x on the line: x ≤ a ≪ b, with a, b off the line, holds as it should. y on the line: ≪_U y is empty; on the right b ≤_U y puts b on the line, against b off S: both sides are false.",
+   "time_reversal": "PushUp contains both halves and arc-connectedness reverses (dual_pushUp, dual_causallyArcConnectedOn, strict). The statement is its own reversal; the proof takes the regular end near y only, which loses nothing."
+  },
+  {
+   "decl": "Causal.Causality.eq_of_isClosureAlong_of_lt",
+   "verdict": "right",
+   "paper": "≤ agrees by le_iff_of_isClosureAlong, ≪ by the preceding theorem in both causalities.",
+   "hypotheses": "≪ off S is given; arc-connectedness and push-up are asked of both causalities. No chronal futures.",
+   "hollow": "fails push-up and nothing else: arc-connectedness passes to it (compiled, hollow_cac), and push-up fails as soon as C has a chronal relation with an end in S (compiled, hollow_not_pushUp; both hold at E_0)."
+  },
+  {
+   "decl": "Causal.SingularClosure.eq_of_isClosureAlong_sing_of_lt",
+   "verdict": "right",
+   "paper": "the instance on E≥0-manifolds; arc-connectedness and push-up of C are theorems there, BTZ points included."
+  },
+  {
+   "decl": "Causal.Causality.lt_map_of_limit",
+   "verdict": "right",
+   "paper": "p ≪ q off Z is carried by gluing, then push-up in the target. hle is asked for every open U, and is what le_map_of_limit gives."
+  },
+  {
+   "decl": "Causal.Causality.weakMorphism_of_limit",
+   "verdict": "right",
+   "paper": "the open set f⁻¹(U) serves at each point. It asks: respect of both relations near each point off Z, limits near Z (IsDenseAlong), local closedness of the target at f(Z), arc-connectedness of the source, push-up on both sides. The theorem's own docstring refers to them; the summaries did not."
+  },
+  {
+   "decl": "Causal.Causality.chartImage_symm_of_le, chartImage_le_symm, le_chartImage_of_isClosureAlong",
+   "verdict": "right"
+  },
+  {
+   "decl": "Causal.Causality.chartIso_of_isClosureAlong",
+   "verdict": "right",
+   "paper": "≤ in each direction by gluing, density on one side and closedness on the other; then ≪ by lt_iff_through_away on both sides, the image of U minus S being the image of U minus S'.",
+   "b_prime": "It gives (b′) of DEC-173 at the singular points for an a.e. isomorphism which is an isomorphism off the singular loci; hSe is IsAEChart.mem_reg_iff. Compiled for all pairs of models E_κ, κ ≥ 0, that hypothesis being kept. SCOPE says that this hypothesis is not proved: right."
+  }
+ ],
+ "vacuity": "All the hypotheses hold together at E_0, whose line is not empty, and at its time reversal, for eq_of_isClosureAlong_of_lt; at E_0 for lt_iff_through_away and for weakMorphism_of_limit (the identity, Z the BTZ line).",
+ "question_clauses": [
+  {
+   "clause": "definition",
+   "status": "IsClosureAlong and Causality.Tarentin, word for word"
+  },
+  {
+   "clause": "the first condition determines ≤",
+   "status": "proved: le_iff_of_isClosureAlong"
+  },
+  {
+   "clause": "and ≪ with arc-connectedness and push-up",
+   "status": "proved: eq_of_isClosureAlong_of_lt; both causalities must have them, so the text now says « among the extensions which are »"
+  },
+  {
+   "clause": "such an extension need not exist",
+   "status": "proved: timelikeLine_no_closure, no extension with the criterion"
+  },
+  {
+   "clause": "every E≥0-manifold satisfies both",
+   "status": "proved: isClosureAlong_and_tarentin"
+  },
+  {
+   "clause": "a Misner point only the first",
+   "status": "proved on the Misner cone (criterion_separates), by hand for a Misner point of another space; the text now says « the Misner cone »"
+  },
+  {
+   "clause": "the time reversal of E_0 satisfies both, and is not E≥0",
+   "status": "was by hand and the text did not say so; now compiled outside the library (rev, rev_not): for no singular structure on the space E_0 is it the causality of an E≥0-manifold"
+  },
+  {
+   "clause": "branched morphisms outside E≥0",
+   "status": "« one must still assume » says more than is known: the theorem with the hypothesis is proved, its necessity is not. Reworded."
+  }
+ ],
+ "replace_in_audit1": [
+  {
+   "where": "new_files[0].content",
+   "old": "* `Causality.lt_map_of_limit`, `Causality.weakMorphism_of_limit`: with `Causality.le_map_of_limit`, a continuous map which respects both relations near each point off `Z` is a weak morphism.\n",
+   "new": "* `Causality.lt_map_of_limit`, `Causality.weakMorphism_of_limit`: with `Causality.le_map_of_limit`, a continuous map which respects both relations near each point off `Z` is a weak morphism, if near `Z` the relations of the\n  source are limits of relations off `Z`, the target is locally causally closed at the image of `Z`, the source is causally arc-connected, and both have push-up.\n"
+  },
+  {
+   "where": "new_files[0].content",
+   "old": "* Push-up cannot be dropped: `Causality.hollow` has the same `≤`, the same `≪` off `S`, the criterion, and another `≪`.\n",
+   "new": "* Push-up cannot be dropped: `Causality.hollow` has the same `≤`, the same `≪` off `S` and the criterion (`Causality.hollow_spec`), and it is causally arc-connected when `C` is (by hand); its `≪` is another one as soon as\n  `C` has a chronal relation with an end in `S`.\n"
+  },
+  {
+   "where": "edits[6].new",
+   "old": "if the relations of the source are limits of relations off the bad set, and with push-up |",
+   "new": "if the relations of the source are limits of relations off the bad set, the target is locally causally closed at its image, the source is causally arc-connected and both have push-up |"
+  },
+  {
+   "where": "graduation[4].new",
+   "old": "an isomorphism off the singular sets is one (`Causality.chartIso_of_isClosureAlong`), a map which respects the relations off a thin closed set is a weak morphism (`Causality.weakMorphism_of_limit`)",
+   "new": "under the same hypotheses an isomorphism off the singular sets is one (`Causality.chartIso_of_isClosureAlong`); a map which respects the relations off a closed set is a weak morphism if the relations of the source are limits of relations off that set, with local causal closedness of the target, causal arc-connectedness and push-up (`Causality.weakMorphism_of_limit`)"
+  },
+  {
+   "where": "ett_curation[1].new",
+   "old": "under that criterion a map which respects the relations off a closed set Z is a weak morphism if, moreover, the relations of the source are limits of relations off Z (Causal.Causality.weakMorphism_of_limit)",
+   "new": "a map which respects the relations off a closed set Z is a weak morphism if the relations of the source are limits of relations off Z, the target is locally causally closed at the image of Z, the source is causally arc-connected and both have push-up (Causal.Causality.weakMorphism_of_limit)"
+  },
+  {
+   "where": "question.for_the_author",
+   "old": "the first condition determines ≤, and ≪ too if M is causally arc-connected with push-up, but such an extension need not exist; every E≥0-manifold satisfies both conditions and a Misner point only the first, yet other singularities may satisfy both, as the time reversal of E_0 does; and for branched morphisms outside E≥0 one must still assume that the causal relations of the source are limits of relations which avoid the points where the map is not regular.",
+   "new": "the first condition determines ≤, and ≪ too among the extensions which are causally arc-connected with push-up, but such an extension need not exist; every E≥0-manifold satisfies both conditions and the Misner cone only the first, yet other singularities satisfy both, as the time reversal of E_0 does; and for branched morphisms outside E≥0 we still assume that the causal relations of the source are limits of relations which avoid the points where the map is not regular, and do not know whether this is automatic. All this is proved in Lean, except that the statement on the time reversal of E_0 was checked in Lean outside the library."
+  }
+ ],
+ "optional": "The files keep « (by hand) » for the time reversal of E_0 and for the arc-connectedness of hollow, which is honest. If they are wanted in the library, the Lean is in second_reader_lean; it would need another reader.",
+ "second_reader_lean": "import Causal.Remarks.SingularClosure\nimport Causal.Model.E0ChronalNeighbour\n\nopen Causal Causal.Causality Causal.SingularClosure Causal.MassAModelsInstance Set TopologicalSpace Topology Filter\nopen scoped Real\n\nuniverse u v\n\nsection Abs\nvariable {M : Type u} [TopologicalSpace M] {S : Set M} {hS : IsClosed S} {C : Causality M}\n\n/-- `hollow` is causally arc-connected. -/\ntheorem hollow_cac (hC : C.CausallyArcConnected) : (C.hollow hS).CausallyArcConnected := by\n  refine Causality.causallyArcConnectedOn_iff.2 fun U _ p q ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩\n  · obtain ⟨c, hc, h0, h1⟩ := (hC U le_top p q).1.1 h\n    exact ⟨c, Causality.curveOn_of_rel_imp (fun K hK x y hxy ↦ hxy) hc, h0, h1⟩\n  · obtain ⟨c, hc, h0, h1⟩ := (hC (away hS U) le_top p q).2.1 h\n    refine ⟨c, CurveOn.mono_opens (C.hollow hS).isRelFamily_lt (Causality.curveOn_of_rel_imp (fun K hK x y hxy ↦ ?_) hc) away_le, h0, h1⟩\n    change C.lt (away hS K) x y\n    rwa [away_eq_self (hK.trans away_le_top)]\n\n/-- and has no push-up, as soon as `C` has the hypotheses and a chronal relation at `S`. -/\ntheorem hollow_not_pushUp (hC : C.CausallyArcConnected) (hP : C.PushUp) (hd : Dense Sᶜ) {U : Opens M} {x y : M} (hx : x ∈ S ∨ y ∈ S)\n    (h : C.lt U x y) : ¬ (C.hollow hS).PushUp := by\n  intro hp\n  obtain ⟨a, b, h1, h2, h3⟩ := (lt_iff_through_away (hS := hS) hd hC hP).1 h\n  have h4 : (C.hollow hS).lt U x y := hp.lt_of_lt_of_le (hp.lt_of_le_of_lt h1 h2) h3\n  exact hx.elim (C.lt_mem_left h4).2 (C.lt_mem_right h4).2\n\n/-- the criterion passes to the time reversal. -/\ntheorem dual_crit (h : C.IsClosureAlong hS) : C.dual.IsClosureAlong hS := by\n  intro x hx N hN\n  obtain ⟨U, h1, h2, h3⟩ := h x hx N hN\n  refine ⟨U, h1, h2, fun a b ↦ (h3 b a).trans ?_⟩\n  have hs : ∀ {D : Causality M} {a b : M}, D.IsRegularLimit hS U a b → D.dual.IsRegularLimit hS U b a := fun ⟨ha, hb, hc⟩ ↦\n    ⟨hb, ha, continuous_swap.continuousWithinAt.mem_closure (f := Prod.swap) hc fun _ hp ↦ hp⟩\n  exact ⟨hs, hs⟩\n\ntheorem dual_tar (h : C.Tarentin) : C.dual.Tarentin := fun x U hU ↦ by\n  obtain ⟨p, hp, q, hq, h1⟩ := h x U hU\n  refine ⟨q, hq, p, hp, interior_mono ?_ h1⟩\n  rintro z ⟨h2, h3⟩; exact ⟨h3, h2⟩\n\n/-- the restriction to a smaller open set, for the basis -/\nexample (h : C.IsClosureAlong hS) (W : Opens M) : ∀ x ∈ S, x ∈ W → ∀ N ∈ 𝓝 x, ∃ U : Opens M, U ≤ W ∧ x ∈ U ∧ (U : Set M) ⊆ N ∧\n    ∀ a b, C.le U a b ↔ C.IsRegularLimit hS U a b := fun x hx hW N hN ↦ by\n  obtain ⟨U, h1, h2, h3⟩ := h x hx _ (inter_mem hN (W.isOpen.mem_nhds hW))\n  exact ⟨U, fun z hz ↦ (h2 hz).2, h1, fun z hz ↦ (h2 hz).1, h3⟩\nend Abs\n\ndef oBTZ : Option {κ : ℝ // 0 < κ} := none\n\ntheorem sing_BTZ : (SingularSmooth.modelCoord oBTZ).symm (0, 0) ∈ Sing (Flat.isom 2) (Minkowski 2) (MassAModel oBTZ) :=\n  (SingularSmooth.mem_sing_model_iff oBTZ _).2 ⟨by simp [oBTZ], by rw [Homeomorph.apply_symm_apply]⟩\n\nabbrev E := MassAModel oBTZ\nnoncomputable abbrev CE : Causality E := massAModelCausality oBTZ\ntheorem hE : IsoChartsCoverDEC25 (Flat.isom 2) CE (minkowski 2) massAModelCausality := isoChartsCoverDEC25_model oBTZ\ntheorem cacE : CE.CausallyArcConnected := SFALocal.causallyArcConnected CE.absolutelyMinimal hE\ntheorem puE : CE.PushUp := SFALocal.pushUp CE.absolutelyMinimal hE\n\n/-- The time reversal of `E₀` has both clauses, arc-connectedness and push-up. -/\ntheorem rev : CE.dual.IsClosureAlong (isClosed_sing' (M := E)) ∧ CE.dual.Tarentin ∧ CE.dual.CausallyArcConnected ∧ CE.dual.PushUp :=\n  ⟨dual_crit (isClosureAlong_sing hE), dual_tar (SFALocal.tarentin hE), Causality.dual_causallyArcConnectedOn.2 cacE, Causality.dual_pushUp.2 puE⟩\n\n/-- and is no `E_{≥0}`-manifold, for any singular structure. -/\ntheorem rev_not (i : SingularGXStructure (Flat.isom 2) (Minkowski 2) E) :\n    ¬ (letI := i; IsoChartsCoverDEC25 (Flat.isom 2) CE.dual (minkowski 2) massAModelCausality) := by\n  letI := i\n  intro h\n  have h0 : ¬ (E0.causality.Iminus ⊤ {((0, 0) : E0)}).Nonempty := fun h ↦ ((E0.Iminus_nonempty_iff _).1 h) rfl\n  obtain ⟨z, -, hz⟩ := SFALocal.locZplus h ⊤ ((0, 0) : E0) trivial univ univ_mem\n  exact h0 ⟨z, Precausality.mem_Iminus_singleton.2 hz⟩\n\n-- the four hypotheses hold together, at a BTZ line, and reversed\nexample : CE = CE := eq_of_isClosureAlong_sing_of_lt hE (fun _ _ _ _ ↦ ⟨Iff.rfl, Iff.rfl⟩) (isClosureAlong_sing hE) cacE puE\nexample : CE.dual = CE.dual := eq_of_isClosureAlong_of_lt (fun _ _ _ _ ↦ ⟨Iff.rfl, Iff.rfl⟩) rev.1 rev.1 rev.2.2.1 rev.2.2.1 rev.2.2.2 rev.2.2.2\nexample (U : Opens E) (x y : E) := lt_iff_through_away (hS := isClosed_sing' (M := E)) (U := U) (x := x) (y := y) dense_reg cacE puE\n-- `hollow` at `E₀`: only push-up fails\nexample : (CE.hollow (isClosed_sing' (M := E))).CausallyArcConnected ∧ ¬ (CE.hollow (isClosed_sing' (M := E))).PushUp := by\n  obtain ⟨z, -, hz⟩ := SFALocal.locZplus hE ⊤ _ trivial univ univ_mem\n  exact ⟨hollow_cac cacE, hollow_not_pushUp cacE puE dense_reg (Or.inl sing_BTZ) hz⟩\n-- weak morphism: the hypotheses hold for the identity\nexample : WeakMorphism CE CE id := weakMorphism_of_limit (hZ := isClosed_sing' (M := E)) continuous_id\n  (fun x _ U hU ↦ ⟨U, hU, fun _ _ h ↦ h, fun _ _ h ↦ h⟩) (isClosureAlong_sing hE).dense\n  (fun x _ _ hO ↦ SingularLocallyClosed.exists_opens_closure_le hE x hO) cacE puE puE\n-- (b′) between models: an a.e. isomorphism which is one off the singular loci\nexample (o o' : Option {κ : ℝ // 0 < κ}) (ψ : OpenPartialHomeomorph (MassAModel o) (MassAModel o')) (hψ : IsAEChart (Flat.isom 2) (Minkowski 2) ψ)\n    (hoff : ∀ W ≤ chartSource ψ, W ≤ away (isClosed_sing' (M := MassAModel o)) ⊤ → ∀ a ∈ W, ∀ b ∈ W,\n      ((massAModelCausality o).le W a b ↔ (massAModelCausality o').le (chartImage ψ W) (ψ a) (ψ b)) ∧\n      ((massAModelCausality o).lt W a b ↔ (massAModelCausality o').lt (chartImage ψ W) (ψ a) (ψ b))) :\n    ChartIso (massAModelCausality o) (massAModelCausality o') ψ :=\n  chartIso_of_isClosureAlong (fun z hz ↦ not_congr (hψ.mem_reg_iff hz)) hoff (isClosureAlong_sing (isoChartsCoverDEC25_model o)) (isClosureAlong_sing (isoChartsCoverDEC25_model o'))\n    (SFALocal.causallyArcConnected (Causality.absolutelyMinimal _) (isoChartsCoverDEC25_model o)) (SFALocal.causallyArcConnected (Causality.absolutelyMinimal _) (isoChartsCoverDEC25_model o'))\n    (SFALocal.pushUp (Causality.absolutelyMinimal _) (isoChartsCoverDEC25_model o)) (SFALocal.pushUp (Causality.absolutelyMinimal _) (isoChartsCoverDEC25_model o'))\n#print axioms lt_iff_through_away\n#print axioms eq_of_isClosureAlong_of_lt\n#print axioms weakMorphism_of_limit\n#print axioms chartIso_of_isClosureAlong\n#print axioms Causal.SingularClosure.eq_of_isClosureAlong_sing_of_lt\n#print axioms rev\n#print axioms rev_not\n#print axioms hollow_cac\n",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "how": "copy in /tmp/sc-aud2: edits, graduation, moves, new_files, ett_curation in this order, every old found once, curation.toml parses; the five modules and Causal.lean at their final paths with -DwarningAsError=true, before and after replace_in_audit1; second_reader_lean on top. No file of the repository edited but this one."
+ },
+ "not_run": [
+  "no lake build of the package after graduation, no make check, no ledger rebuild"
+ ]
+}

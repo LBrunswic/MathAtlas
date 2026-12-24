@@ -1,0 +1,140 @@
+{
+ "package": "T-abs-singular-causal-criterion",
+ "target": "T-abs-singular-causal-criterion",
+ "files": [
+  "scaffold/CausalScaffold/SingularClosure.lean",
+  "scaffold/CausalScaffold/SingularClosure/Abstract.lean",
+  "scaffold/CausalScaffold/SingularClosure/Manifolds.lean",
+  "scaffold/CausalScaffold/SingularClosure/Misner.lean",
+  "campaign/T-abs-singular-causal-criterion/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "proposed_definition": "A causality on M extends consistently to a closed set S with dense complement if each point of S has a basis of open neighbourhoods U on which ≤_U is the closure, in U × U, of the relation ≤ of U ∖ S. S consists of conical singularities if, in addition, the causality is tarentin (and causally arc-connected with push-up and chronal futures at every point, which then determine ≪).",
+ "labels": [
+  {
+   "label": "prop:GX_sing_espace_temps_topo, rem:hypotheses_proposition_prop_gx, defi:causal_Ealpha, defi:causal_E0, cexemple:misner_tarentin (cited, not certified)",
+   "tex_lines": [
+    635,
+    1336,
+    1347,
+    1368
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.le_iff_of_isClosureAlong",
+    "Causal.Causality.eq_of_isClosureAlong",
+    "Causal.Causality.exists_isClosureAlong_iff",
+    "Causal.SingularClosure.isClosureAlong_and_tarentin",
+    "Causal.SingularClosure.criterion_separates",
+    "Causal.SingularClosure.not_isClosureAlong_offSing"
+   ],
+   "hypotheses": [
+    {
+     "paper": "E≥0-manifold and its causality",
+     "here": "carried",
+     "note": "IsoChartsCoverDEC25, as ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167); no causality, Hausdorff or countability condition"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The candidate's clause « ≪_U is the interior of ≤_U » is not part of the criterion: the criterion on ≤ does not determine ≪ (hollow_spec). ≪ is determined if both causalities are causally arc-connected, have push-up and chronal futures at every point (eq_of_isClosureAlong).",
+    "Closure alone does not separate E≥0 from Misner, and tarentin alone does not separate ETT's causality from slideCausality; the two together do (criterion_separates, isClosureAlong_and_tarentin).",
+    "Existence can fail: on the timelike line with S = {0} no causality has the criterion (timelikeLine_no_closure). S with dense complement is not enough; here S separates the line."
+   ],
+   "questions": [
+    "Does the author take the proposed definition? The reading taken: the condition bears on ≤ only; tarentin is a separate clause.",
+    "Should chronal futures at every point (E0LM.LocZplus) be a clause? It holds on E≥0-manifolds; it fails on a lightlike line (by hand), which is OQ-217. Not decided here."
+   ]
+  }
+ ],
+ "target_statements": [
+  {
+   "part": "(1) definition",
+   "status": "stated",
+   "decl": "Causal.Causality.IsClosureAlong",
+   "note": "halves IsDenseAlong and IsClosedAlong; ≪ is kept apart"
+  },
+  {
+   "part": "(2) uniqueness",
+   "status": "proved for ≤, for every open set; the two bases may differ",
+   "decl": "Causal.Causality.le_iff_of_isClosureAlong",
+   "note": "≪: false in general (hollow_spec), proved under three conditions (eq_of_isClosureAlong)"
+  },
+  {
+   "part": "(2) existence",
+   "status": "proved, an exact condition, and it can fail",
+   "decl": "Causal.Causality.exists_isClosureAlong_iff, Causal.timelikeLine_no_closure",
+   "note": "for some basis along S: limits of regular relations are transitive, and each is a chain of smaller pieces for every cover. The condition is a reformulation on the regular part, not an easy test; whether the extension is causally arc-connected is not addressed"
+  },
+  {
+   "part": "(3) E_κ, κ > 0, E_0, E≥0-manifolds",
+   "status": "proved",
+   "decl": "Causal.SingularClosure.isClosureAlong_sing",
+   "note": "density holds on every open set, not only on a basis: isRegularLimit_sing. Key step massive_le_away: a turn near the line, or a geodesic that misses the apex"
+  },
+  {
+   "part": "(4) Misner and slideCausality",
+   "status": "proved, for every β > 0",
+   "decl": "Causal.SingularClosure.criterion_separates",
+   "note": "misner_isClosed_le: ≤ is closed on the whole Misner cone"
+  },
+  {
+   "part": "(5) curves avoiding Σ",
+   "status": "proved, as soon as Σ is not empty",
+   "decl": "Causal.SingularClosure.not_isClosureAlong_offSing",
+   "note": "stated for BranchedMorphisms.offSing on every E≥0-manifold; for E_π and E_0 instantiated in the probe. not_remark_general itself is an existence statement whose witness is offModel = offSing on the models"
+  },
+  {
+   "part": "(6) morphisms",
+   "status": "proved, under the stated hypothesis on the source",
+   "decl": "Causal.Causality.le_map_of_limit, Causal.SingularClosure.le_map_sing, Causal.SingularClosure.le_map_of_reg",
+   "note": "≤ only. The hypothesis on limits holds for an E≥0 source with Z its singular locus. For the other points where a branched morphism is not regular it stays a hypothesis; that « almost everywhere regular » implies it is not proved"
+  }
+ ],
+ "extra_decls": [
+  "Causal.Causality.away",
+  "Causal.Causality.IsRegularLimit",
+  "Causal.Causality.le_imp_of_dense_closed",
+  "Causal.Causality.hollow",
+  "Causal.Causality.Piece",
+  "Causal.Causality.AvoidsChronally",
+  "Causal.Causality.avoidsChronally_of_top",
+  "Causal.Causality.avoidsChronally_of_past",
+  "Causal.Causality.AvoidsChronally.isRegularLimit_of_le",
+  "Causal.Causality.isRegularLimit_of_no_past",
+  "Causal.Causality.avoidsChronally_of_chartIso'",
+  "Causal.Causality.not_isClosureAlong_relativeTo",
+  "Causal.SingularClosure.massive_le_away",
+  "Causal.SingularClosure.avoidsChronally_model",
+  "Causal.SingularClosure.isRegularLimit_sing",
+  "Causal.SingularClosure.le_iff_of_isClosureAlong_sing",
+  "Causal.SingularClosure.eq_of_isClosureAlong_sing",
+  "Causal.SingularClosure.misner_isClosed_le",
+  "Causal.SingularClosure.isClosureAlong_axis",
+  "Causal.SingularClosure.not_isClosureAlong_slide"
+ ],
+ "not_claimed": [
+  "the relation with closed cone fields: that the relational criterion follows from a regular closed hull is not proved",
+  "no sufficient condition for existence simpler than the exact one",
+  "a morphism statement for ≪",
+  "that the slide or offSing causalities are the only other extensions"
+ ],
+ "kb_proposals": [
+  "0404 | pattern | A closure criterion for the causality along a closed set S. **State it on ≤ only**, near each point of S, for a basis: a ≤_U b iff (a,b) is in the closure of ≤ of U ∖ S. Split it: relations are limits of regular ones (density), limits are relations (closedness); uniqueness uses density of one causality and closedness of the other, so the bases need not agree; it follows by gluing. **≪ is not determined** (`hollow`: remove from ≪ all pairs that need S); it is the interior of ≤ under arc-connectedness, push-up and chronal futures. **Density**: do not approximate the curve. If x ≤ y, take y' ≫ y near y; x is in the open set I⁻(y'), so a regular x' near x is ≪ y'; it is then enough to join two chronally related regular points off S (`AvoidsChronally`), and this can be checked at the top level in a model when it is strongly causal, then carried by charts. **On a cone**: either the time allows the way through the apex with something to spare, and one turns close to the apex in the spare time, or the geodesic does not meet the apex. If S has no past outside itself (BTZ, Misner), avoidance is free. **Transitivity of the limits is the real condition for existence**: it fails when S separates (timelike line, S = {0}). **Closure and tarentin are independent**: Misner has the first only, slideCausality the second only. **Pitfall**: `MassAModel none` does not find its `SingularGXStructure` instance; name the parameter (`def oBTZ := none`)."
+ ],
+ "ladder_proposals": [
+  "none"
+ ],
+ "curation_proposals": [
+  "cexemple:misner_tarentin, notes, after graduation: « the causality of the text is the only one, for ≤, which has the relations of the regular part and the closure criterion along the line (Causal.SingularClosure.isClosureAlong_axis); slideCausality fails it »",
+  "rem:hypotheses_proposition_prop_gx, notes, after graduation: « the counterexample to the general remark, the curves that avoid the singular locus, is excluded by the closure criterion (Causal.SingularClosure.not_isClosureAlong_offSing) ». Statuses unchanged."
+ ],
+ "notes": "Layers: Abstract.lean imports Causal.CurveComponents, GluingCausality, GXStructure, Lines, InteriorChronology only (checked in the probe); timelikeLine is the only example in it. Manifolds.lean and Misner.lean are model layer. No other CausalScaffold module is in the closure."
+}

@@ -406,3 +406,4 @@ rediscover. One fact per entry.
 | [0401](entries/0401-cone-field-causality.md) | pattern | Cone field causality: the pair, its curves, how to identify it, and the point without open cone |
 | [0402](entries/0402-cone-fields-are-locally-closed.md) | pattern | Cone fields are locally closed off the singular points: a double cone that keeps causal curves, and a common Lipschitz constant |
 | [0403](entries/0403-a-conical-singularity-as-a-cone-field.md) | pattern | A conical singularity as a closed cone field: the hull in a chart, the order without the velocity on the line, and what depends on the smooth structure |
+| [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |
