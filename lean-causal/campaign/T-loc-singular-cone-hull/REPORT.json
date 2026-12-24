@@ -1,0 +1,120 @@
+{
+ "package": "T-loc-singular-cone-hull",
+ "target": "T-loc-singular-cone-hull",
+ "files": [
+  "scaffold/CausalScaffold/SingularCone.lean",
+  "scaffold/CausalScaffold/SingularCone/Chart.lean",
+  "scaffold/CausalScaffold/SingularCone/Model.lean",
+  "scaffold/CausalScaffold/SingularCone/Flat.lean",
+  "scaffold/CausalScaffold/SingularCone/Order.lean",
+  "scaffold/CausalScaffold/SingularCone/Time.lean",
+  "scaffold/CausalScaffold/SingularCone/Misner.lean",
+  "scaffold/CausalScaffold/SingularCone/Manifold.lean",
+  "campaign/T-loc-singular-cone-hull/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "defi:causal_Ealpha, defi:causal_E0 (cited, not certified)",
+   "tex_lines": [
+    1336,
+    1347
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.SingularCone.modelField_le_iff",
+    "Causal.SingularCone.massivePair_causality",
+    "Causal.SingularCone.hull_le_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "E≥0-manifold and its causality",
+     "here": "carried",
+     "note": "as ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167); no causality, Hausdorff or countability condition"
+    },
+    {
+     "paper": "smooth structure",
+     "here": "chosen",
+     "note": "AxisChange.refl of Causal.Remarks.SingularSmooth"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "target_statements": [
+  {
+   "part": "(1) the hull on the singular line, regular at every point",
+   "status": "proved; the hand values are right",
+   "decl": "Causal.SingularCone.hull_modelVec, Causal.SingularCone.modelField_isRegular, Causal.SingularCone.mem_modelCone_iff_flat",
+   "note": "|w| ≤ max(1, 2π/κ) dt on E_κ, |w| ≤ 2 dτ on E_0. The formulas are proved to be the cones of the flat charts. No convex envelope is needed: each vector of the hull is causal in some direction."
+  },
+  {
+   "part": "(2) ≤ of its curves is ETT's, on every open set",
+   "status": "proved, for every κ > 0 and for E_0",
+   "decl": "Causal.SingularCone.modelField_le_iff",
+   "note": "The hand argument is not the one used: neither the velocity along the line at almost every time nor the monotonicity of r is needed. Outside its first and last point on the line the curve is a causal curve of the model; J^± of a point is closed; between the two, only dt ≥ 0 counts."
+  },
+  {
+   "part": "(3) ≪ on E_κ",
+   "status": "proved, for every κ > 0: whole causality, ≤ and ≪",
+   "decl": "Causal.SingularCone.massivePair_causality",
+   "note": "The timelike cones of the regular part with |w| < min(1, 2π/κ) dt on the line form an open cone field, for every κ."
+  },
+  {
+   "part": "(3) ≪ on E_0",
+   "status": "proved, what holds under both readings of OQ-217",
+   "decl": "Causal.SingularCone.e0_openConeField_eq_empty, Causal.SingularCone.e0Pair_lt_iff",
+   "note": "an open cone field inside the hull is empty on the BTZ line; from a point off the line the chains of timelike arcs give ETT's ≪ on every open set"
+  },
+  {
+   "part": "(4) Misner point",
+   "status": "proved, for every β > 0",
+   "decl": "Causal.SingularCone.hull_misner_eq_univ",
+   "note": "in the coordinates (x, T e^{2πiφ/β}) of Causal.Remarks.MisnerCone"
+  },
+  {
+   "part": "(5) globalisation",
+   "status": "proved for the hull and ≤",
+   "decl": "Causal.SingularCone.hull_isRegular, Causal.SingularCone.mem_hull_iff_of_modelChart, Causal.SingularCone.hull_le_iff",
+   "note": "≪ is not globalised: for manifolds with no BTZ point it would need the open field of massiveOpen glued by the screw motions; with BTZ points it waits on OQ-217"
+  }
+ ],
+ "extra_decls": [
+  "Causal.IsC1Chart",
+  "Causal.Matches",
+  "Causal.hull_iff_of_matches",
+  "Causal.coneLe_iff_of_matches",
+  "Causal.coneLt_iff_of_matches",
+  "Causal.le_imp_of_local",
+  "Causal.ClosedConeField.pullChart",
+  "Causal.Causality.causalCurveOn_of_le_top",
+  "Causal.SingularCone.modelLocal",
+  "Causal.SingularCone.lt_in_of_causallyConvexIn",
+  "Causal.SingularCone.coneLt_line"
+ ],
+ "not_claimed": [
+  "no theorem of Bernard-Suhr is used or cited; the smooth Cauchy temporal function of the roadmap's evidence is not here",
+  "the smooth structure AxisChange.shear has other tangent spaces on the line and is not treated",
+  "for the author, on OQ-217: with (2), E0.lt_iff_mem_interior_le (strict) says that on E_0 ETT's ≪_U is the interior of the ≤_U of the cones; the comparison of reading (B) with ETT's ≪ at a point of the line is still by hand"
+ ],
+ "kb_proposals": [
+  "0403 | pattern | A conical singularity as a closed cone field: compute the hull in a chart, and compare the order without looking at the velocity on the singular line. **The hull is local**: `hull_iff_of_matches` (a C¹ chart with a C¹ inverse, vectors that correspond over its source); the extension by the full cone outside the source is a closed cone field (`ClosedConeField.pullChart`), which is why. **Write the cones of all points as one closed condition**, `‖A_z v‖ ≤ dt ‖z‖` with A_z linear in v, together with the slope of the hull: at z = 0 the first is void, so closedness and convexity are immediate (`modelField`). To identify the hull, show that each vector on the line is causal in one direction (`exists_direction`). **The order**: do not discuss the velocity on the singular set. Take the first and the last parameter there; before and after use the flat charts and the closedness of J^±(x); between them use only a time function (`le_top_of_isLipCurve`). Conversely replace a causal curve near the line by two segments and a piece of the line. **An open cone field on a line of angle κ** is |w| < min(1, 2π/κ) dt: a timelike arc must slow down before it reaches the line (`coneLt_line`). **Pitfalls**: with `none` given, `modelOpen none` unfolds and `isDefEq` times out: define the field for every `o` first; `g • v` on `Minkowski 2` may need `synthInstance.maxHeartbeats 200000`."
+ ],
+ "ladder_proposals": [
+  "none"
+ ],
+ "curation_proposals": [
+  "defi:causal_Ealpha and defi:causal_E0, after graduation, in the notes only (status unchanged): « In the smooth structure of Causal.Remarks.SingularSmooth the order ≤ of an E≥0-manifold is that of a closed cone field, the closed hull of the causal cones of its regular part, regular at every point: Causal.SingularCone.hull_le_iff (T-loc-singular-cone-hull, DEC-343). On E_κ, κ > 0, a cone pair gives ≪ as well (massivePair_causality). »",
+  "cexemple:misner_tarentin, notes: « at a point of the line the closed hull of the causal cones is the whole tangent space (hull_misner_eq_univ) »"
+ ],
+ "notes": "Layers: Chart.lean imports only Causal.Cone.* and belongs beside it; the other files are model layer. Causal.Causality.causalCurveOn_of_le_top (Order.lean) is model-free and could go to the ETT layer. lt_in_of_causallyConvexIn repeats lt_of_causallyConvexIn_of_arc of Causal/Flat/Cla/SmoothCap.lean, to avoid that import. No CausalScaffold import but this target's modules; CausalScaffold.ConeStart was read, not imported."
+}

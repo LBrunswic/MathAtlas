@@ -6,6 +6,7 @@ import Causal.Cone.Limit
 import Causal.Cone.Reparam
 import Causal.Cone.Local
 import Causal.Cone.Timelike
+import Causal.Cone.Chart
 
 /-!
 # Cone field causality
@@ -24,10 +25,12 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Reparam` | near a regular point: a common Lipschitz constant for the causal curves |
 | `Cone.Local` | `≤_U` is closed in `U × U` for a basis of open `U` at every point which is not singular |
 | `Cone.Timelike` | open cones nowhere empty: tarentin, `J^±(x) ≠ {x}` |
+| `Cone.Chart` | the closed hull and the relations of the curves are computed in a chart |
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
 `Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;
-`Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails.
+`Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails;
+`Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone.
 
 ## SCOPE (disclosed)
 
