@@ -24,7 +24,7 @@ from hypotheses about `C`, and conversely. `Derived`: every single-property pair
 examples), each conjunctive rule used on `C.dual` with its two-sided premises given on `C` (7),
 each introduction of a two-sided node from a one-sided one and its past form, of `C` and of
 `C.dual` (6), and each pair node both ways (6). `Not derived`: the pairs across time reversal
-that a counterexample of the ladder, or its time reversal, refutes (512 examples: every
+that a counterexample of the ladder, or its time reversal, refutes (513 examples: every
 `P(C) ⇏ Q(C.dual)`, and every `P(C.dual) ⇏ Q(C)` with a one-sided end). A refuted pair stays
 underived however the ladder grows; a derived one goes with a withdrawn rule, and emit-lean
 writes this file again. The first command fails if a model module is imported, directly or
@@ -431,6 +431,10 @@ example (_h0 : Causal.Causality.IsCausal C.dual) : True := by
 -- is_causal(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.isolatedLine_separates)
 example (_h0 : Causal.Causality.IsCausal C.dual) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
+  trivial
+-- strongly_causal(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.laneCausality_separates)
+example (_h0 : Causal.Causality.StronglyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausalOpen C.dual := by causal_ladder
   trivial
 -- strongly_causal(C) ⇏ globally_hyperbolic(C.dual) (refuted: Causal.halfPlane_separates)
 example (_h0 : Causal.Causality.StronglyCausal C) : True := by

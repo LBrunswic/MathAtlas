@@ -268,6 +268,8 @@ import Causal.MaximalZorn
 import Causal.OneWayMembraneChronal
 import Causal.GHWithoutTarentin
 import Causal.StrongCausalityHull
+import Causal.StronglyCausalOpen
+import Causal.StronglyCausalOpen.Lanes
 import Causal.SCOpenWithoutTarentin
 import Causal.CurvesFreeCauchy.CompactCauchy
 import Causal.CurvesFreeCauchy.CausalConvex

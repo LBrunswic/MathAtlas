@@ -138,8 +138,10 @@
 #   density causality refuted. globally_hyperbolic, causally_compact and [globally_hyperbolic, tarentin] →
 #   causally_arc_connected keep a refutation (Causal.puncturedChronology_separates). The pair is refuted
 #   again since, by a causality that glues (Causal.nullJumpPlane_separates, T-abs-minimal-not-arc-connected).
-# In all 474 of 474: 70 implied (66 causality-sort), 399 refuted (395 causality-sort), 5 [[open]] (1
-# causality-sort, 4 geometry-sort). The dated paragraphs below give the counts of their day.
+# In all 474 of 474: 70 implied (66 causality-sort), 400 refuted (396 causality-sort), 4 [[open]], all of the
+# geometry sort, since T-abs-strongly-causal-open-separation (2026-12-24: strongly_causal →
+# strongly_causal_open, open → fails; no other pair moved). The dated paragraphs below give the counts of
+# their day.
 #
 # Classified pairs, within one sort since T-tool-ladder-py: 98 of 314 (92 of the 306 causality-sort
 # pairs) after T-lad-plain-separations; 312 of 314 after T-lad-classify-core, of which 131 implied or
@@ -2170,8 +2172,9 @@ status = "checked"
 # and not causally open, the hull of the interior of a causally convex neighbourhood of (0, 1) is not
 # open (Causal.oneWayMembrane_hull_not_isOpen). The membrane is strongly causal in the open form all
 # the same (Causal.oneWayMembrane_stronglyCausalOpen), so this refutes the argument, not
-# strongly_causal ∧ causally_open_future ⇒ strongly_causal_open, which is not known (the [[open]]
-# strongly_causal → strongly_causal_open). Models without tarentin on which the edge applies: the
+# strongly_causal ∧ causally_open_future ⇒ strongly_causal_open, which is not known (the lanes, which
+# refute strongly_causal ⇒ strongly_causal_open, Causal.laneCausality_separates, are not causally open in
+# the future). Models without tarentin on which the edge applies: the
 # spacelike line (Causal.spacelikeLine_scOpen_without_tarentin) and the isolated line
 # (Causal.isolatedLine_scOpen_without_tarentin, its open form new to the library; its entries below).
 [[implies]]
@@ -2211,6 +2214,21 @@ status = "checked"
 from = ["globally_hyperbolic", "tarentin"]
 to = "strongly_causal"
 witness = "Causal.Causality.GloballyHyperbolic.stronglyCausal"
+standing = ["T2"]
+status = "checked"
+
+# The same in the open form (T-abs-strongly-causal-open-separation, 2026-12-24; Causal/StronglyCausalOpen.lean,
+# ETT layer, which imports no Causal.Ladder module): [T2Space M] (hG : C.GloballyHyperbolic) (hT : C.Tarentin),
+# with no causal openness. ≤_M is closed (prop:GH_Jferme) and M is locally compact (from the two), and a
+# strongly causal causality with ≤_M closed on a locally compact Hausdorff space has the open form (the
+# consequence at strongly_causal below). It uses the edge above, and with strongly_causal_open ⇒
+# strongly_causal it implies it. The edge above stays: its witness is prop:GH_fortement_causal's. Sharp in
+# tarentin: the lanes (globally hyperbolic, strongly causal, not in the open form; the [[fails]] entry
+# below) and the loop fan.
+[[implies]]
+from = ["globally_hyperbolic", "tarentin"]
+to = "strongly_causal_open"
+witness = "Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin"
 standing = ["T2"]
 status = "checked"
 
@@ -4215,6 +4233,22 @@ to = "causally_arc_connected"
 witness = "Causal.puncturedChronology_separates"
 status = "checked"
 
+# ---- the lanes (Causal/StronglyCausalOpen/Lanes.lean; ETT layer; T-abs-strongly-causal-open-separation,
+# 2026-12-24): Causal.laneCausality, a causality of arcs on the plane ℝ² (Hausdorff, second countable,
+# locally compact, connected), ≪ empty. With ρ = 2⁻ⁿ, the arc (n, j, i) runs along y = ρ to x = (j+1)ρ, rises
+# to the landing ((j+1)ρ, 5ρ/4) and comes back to (jρ, (5+1/(i+1))ρ/4), near the previous landing. An open
+# causally convex set that contains (jρ, ρ) and (jρ, 5ρ/4) contains the same two points at j + 1, so one that
+# contains 0 reaches x = 1; the causally convex neighbourhoods that are not open leave out the ends of the
+# arcs. Causal.laneCausality_separates states every node of the causality sort: `from`, and the negations of
+# strongly_causal_open, causally_open, causally_open_future, their local forms, causally_plain, tarentin,
+# chronal_neighbours, has_chronal_neighbour and strongly_tarentin_future; and that ≤_M is not closed. One
+# entry: the other pairs were refuted before. It glues (a conjunct, on every open set).
+[[fails]]
+from = ["strongly_causal", "globally_hyperbolic", "is_causal", "causally_compact", "time_function", "curves_extend", "causally_arc_connected", "absolutely_minimal", "push_up", "locally_push_up", "future_one_connected", "locally_strongly_causal"]
+to = "strongly_causal_open"
+witness = "Causal.laneCausality_separates"
+status = "checked"
+
 # ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of
 # ETT's spacetimes, each with a `space` key listing what its Lean witness states of the space. Since
 # T-tool-ladder-space (599b0b0) refuted() and `matrix` count a [[fails]] only when its space, closed
@@ -5423,6 +5457,19 @@ at = "strongly_causal"
 statement = "x ↦ I⁺(x) is injective on Z⁺(M)"
 witness = "Causal.Causality.Iplus_injOn_Zplus"
 under = "M Hausdorff"
+status = "checked"
+
+# The open form of strong causality where ≤_M is closed (T-abs-strongly-causal-open-separation, 2026-12-24;
+# Causal/StronglyCausalOpen.lean): [LocallyCompactSpace M] [T2Space M] (h : C.StronglyCausal)
+# (hle : IsClosed {z | C.le ⊤ z.1 z.2}) ⊢ C.StronglyCausalOpen. The closedness is needed: the lanes. Whether
+# local compactness is needed is not settled. From is_causal and causally_arc_connected in place of
+# strongly_causal: Causal.Causality.IsCausal.stronglyCausalOpen_of_isClosed_le.
+[[consequence]]
+at = "strongly_causal"
+statement = "if ≤_M is closed in M × M, every point has a basis of open neighbourhoods causally convex in M (strongly_causal_open)"
+witness = "Causal.Causality.StronglyCausal.stronglyCausalOpen_of_isClosed_le"
+under = "≤_M closed in M × M (no node); the conclusion is strongly_causal_open (ladder node)"
+standing = ["T2", "locally_compact"]
 status = "checked"
 
 # prop:tarentin_topological_spacetime_causality, (i)⇒(ii). No causal openness in either form (the
@@ -7829,8 +7876,9 @@ note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_l
 # geometry-sort ones above, and none of the pair sort. T-lad-gluing-reading (2026-12-23) removed
 # causally_plain → locally_push_up, implied, and added causally_plain → causally_arc_connected,
 # reopened: still 6, 2 of them causality-sort. T-abs-minimal-not-arc-connected (2026-12-23) removed it,
-# refuted by the null-jump plane: 5 are left, strongly_causal → strongly_causal_open here and the 4
-# geometry-sort ones above.
+# refuted by the null-jump plane: 5 were left, strongly_causal → strongly_causal_open here and the 4
+# geometry-sort ones above. T-abs-strongly-causal-open-separation (2026-12-24) removed the first, refuted by
+# the lanes: the 4 geometry-sort ones are left.
 
 # → absolutely_minimal: none, and none can come: the [[fact]] absolutely_minimal implies every one
 # (T-lad-gluing-reading, 2026-12-23).
@@ -7858,11 +7906,14 @@ note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_l
 # rational jumps at constant time, is Causal.galileoJump, and is right (Causal.galileoJump_separates).
 
 
-# → strongly_causal_open
-[[open]]
-from = "strongly_causal"
-to = "strongly_causal_open"
-note = "Open: with causally_open it holds, no tarentin asked (the edge, Causal.Causality.StronglyCausal.stronglyCausalOpen_of_causallyOpen, T-lad-record-sc-open-edge); no Lean model is strongly causal without an open causally convex basis (the fork is strongly causal in both forms, the loop fan in neither: Causal.fork_separates, Causal.loopFan_separates). A counterexample is not causally open, not even at M: J⁺_M(O) or J⁻_M(O) is not open for some open O (Causal.Causality.StronglyCausal.not_causallyOpen_of_not_stronglyCausalOpen). More, it has a point p and a neighbourhood N of p such that some open O ∋ p has its hull J⁺_M(O) ∩ J⁻_M(O) inside N, the hull of every such O is not open, and no open W ∋ p inside N contains its own hull (Causal.Causality.StronglyCausal.exists_not_isOpen_hull). The future half alone does not open the hull: the one-way membrane, causally open in the future, strongly causal and not causally open, has a neighbourhood of (0, 1) causally convex in M whose interior has a hull that is not open (Causal.oneWayMembrane_hull_not_isOpen); it is strongly causal in the open form all the same (Causal.oneWayMembrane_stronglyCausalOpen), so this refutes the hull argument, not the pair, and whether strongly_causal ∧ causally_open_future ⇒ strongly_causal_open holds is open as well (a counterexample to it would settle this pair). Among the Lean models without two-sided causal openness, the notched plane and its time reversal (not tarentin either) and the one-way membrane and its reversal are strongly causal in both forms (Causal.notchedCausality_separates, Causal.notchedCausality_dual_separates, Causal.oneWayMembrane_separates, Causal.oneWayMembrane_dual_separates). A counterexample glues, as every causality"
+# → strongly_causal_open: none. strongly_causal → strongly_causal_open, which stood here, is refuted by the
+# lanes, Causal.laneCausality_separates (T-abs-strongly-causal-open-separation, 2026-12-24; its [[fails]]
+# entry before the section off the ambient). What its note said a counterexample must look like is in Lean
+# (Causal.Causality.StronglyCausal.exists_not_isOpen_hull,
+# Causal.Causality.StronglyCausal.not_causallyOpen_of_not_stronglyCausalOpen). Still not known, and no pair of
+# the matrix: whether strongly_causal ∧ causally_open_future ⇒ strongly_causal_open. The lanes are not
+# causally open in the future, and the one-way membrane, which is, has the open form
+# (Causal.oneWayMembrane_stronglyCausalOpen).
 
 
 # ---- future_one_connected (T-lad-future-one-connected-node, 2026-11-27): its 37 pairs were [[open]]

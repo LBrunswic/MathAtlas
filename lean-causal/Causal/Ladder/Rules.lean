@@ -17,6 +17,7 @@ import Causal.Properties
 import Causal.PushUpOfMinimalLocal
 import Causal.StrongCausality
 import Causal.StrongCausalityHull
+import Causal.StronglyCausalOpen
 import Causal.StronglyTarentin
 
 /-!
@@ -56,6 +57,8 @@ attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.St
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.StronglyCausalOpen.stronglyCausal
 -- globally_hyperbolic ∧ tarentin ⇒ strongly_causal (standing: T2)
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.GloballyHyperbolic.stronglyCausal
+-- globally_hyperbolic ∧ tarentin ⇒ strongly_causal_open (standing: T2)
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin
 -- causally_arc_connected ⇒ absolutely_minimal
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.CausallyArcConnected.absolutelyMinimal
 -- causally_arc_connected ∧ locally_push_up ⇒ push_up

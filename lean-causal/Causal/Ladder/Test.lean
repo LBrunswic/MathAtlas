@@ -18,9 +18,9 @@ For `C` a causality on a topological space, `causal_ladder` derives every implic
 the transitive closure of the rules of `Causal.Ladder.Rules` (the emitted edges and facts of
 `programme/ladder.toml`), from each property, from the premises of each conjunctive rule and,
 when a fact is a rule, from nothing (`⊤`), and each fact of `C.dual` too
-(113 examples, `Derived`). It fails on every other ordered pair of the properties of the
+(114 examples, `Derived`). It fails on every other ordered pair of the properties of the
 sort `causality` written here, and on each conjunctive rule with one premise dropped
-(447 examples, `Not derived`). A pair derived only through a rule with `standing` hypotheses
+(450 examples, `Not derived`). A pair derived only through a rule with `standing` hypotheses
 is derived with exactly the instances its derivation needs among its binders, and is not
 derived without them (`standing dropped`); a rule with two standing words or more is not
 derived from its premises with any one of them dropped: so Lean checks each rule's `standing`
@@ -211,6 +211,8 @@ example (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Ta
 example [T2Space M] (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : Causal.Causality.LocallyStronglyCausal C := by causal_ladder
 -- globally_hyperbolic ∧ tarentin ⇒ strongly_causal (standing: T2)
 example [T2Space M] (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : Causal.Causality.StronglyCausal C := by causal_ladder
+-- globally_hyperbolic ∧ tarentin ⇒ strongly_causal_open (standing: T2)
+example [T2Space M] (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : Causal.Causality.StronglyCausalOpen C := by causal_ladder
 -- globally_hyperbolic ∧ tarentin ⇒ time_function (standing: T2, second_countable)
 example [T2Space M] [SecondCountableTopology M] (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : Causal.Causality.HasTimeFunction C := by causal_ladder
 -- causally_arc_connected ∧ locally_push_up ⇒ absolutely_minimal
@@ -356,7 +358,7 @@ example (_h0 : Causal.Causality.IsCausal C) : True := by
 example (_h0 : Causal.Causality.IsCausal C) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
   trivial
--- strongly_causal ⇏ strongly_causal_open (matrix: an open pair)
+-- strongly_causal ⇏ strongly_causal_open (matrix: refuted by a counterexample)
 example (_h0 : Causal.Causality.StronglyCausal C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausalOpen C := by causal_ladder
   trivial
@@ -1984,6 +1986,10 @@ example (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Ta
 example (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausal C := by causal_ladder
   trivial
+-- globally_hyperbolic ∧ tarentin ⇏ strongly_causal_open (standing dropped: T2)
+example (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausalOpen C := by causal_ladder
+  trivial
 -- globally_hyperbolic ∧ tarentin ⇏ time_function (standing dropped: T2, second_countable)
 example (_h0 : Causal.Causality.GloballyHyperbolic C) (_h1 : Causal.Causality.Tarentin C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C := by causal_ladder
@@ -2055,6 +2061,14 @@ example [T2Space M] (_h0 : Causal.Causality.Tarentin C) : True := by
 -- globally_hyperbolic ⇏ strongly_causal (tarentin dropped from Causal.Causality.GloballyHyperbolic.stronglyCausal)
 example [T2Space M] (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
   fail_if_success have : Causal.Causality.StronglyCausal C := by causal_ladder
+  trivial
+-- tarentin ⇏ strongly_causal_open (globally_hyperbolic dropped from Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin)
+example [T2Space M] (_h0 : Causal.Causality.Tarentin C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausalOpen C := by causal_ladder
+  trivial
+-- globally_hyperbolic ⇏ strongly_causal_open (tarentin dropped from Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin)
+example [T2Space M] (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausalOpen C := by causal_ladder
   trivial
 -- absolutely_minimal ⇏ push_up (locally_push_up dropped from Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp)
 example [T1Space M] (_h0 : Causal.Precausality.AbsolutelyMinimal C.toPrecausality) : True := by

@@ -1,0 +1,218 @@
+{
+ "target": "T-abs-strongly-causal-open-separation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The counterexample and the converse are right, and the ladder takes them with no contradiction. The findings are wording and stale sentences elsewhere. Clean once the lists are applied. No major finding.",
+ "labels": [
+  {
+   "label": "T-abs-strongly-causal-open-separation/counterexample",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "laneCausality_separates: StronglyCausal and not StronglyCausalOpen, on ℝ² (Hausdorff, second countable, locally compact, connected). It glues: arcCausality carries arcPrecausality_glues, and AbsolutelyMinimalOn W for every W is a conjunct. The 22 nodes of the causality sort are all stated, 12 held and 10 lacked, each on the ladder's own `lean` name."
+  },
+  {
+   "label": "T-abs-strongly-causal-open-separation/converse",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsCausal.stronglyCausalOpen_of_isClosed_le is the target's statement. StronglyCausal.stronglyCausalOpen_of_isClosed_le asks less (no arc-connectedness). GloballyHyperbolic.stronglyCausalOpen_of_tarentin asks Hausdorff only."
+  }
+ ],
+ "checks": {
+  "strong_causality_by_hand": "At q with y(q) > 0, box of radius r with 13r ≤ y(q). If an arc of scale ρ meets the box twice and rises by ρ/4 or more in between, then ρ ≤ 8r, so its ordinates are at most 12r, but they exceed y(q) - r ≥ 12r. So it rises by less, and its abscissa between the two points lies between theirs. At q with y(q) ≤ 0: ρ < r, and the arc exceeds the later abscissa by at most ρ. In both cases the diamond lies in the box of radius 2r.",
+  "compact_diamonds_by_hand": "The strips [ρ, 3ρ/2] of two scales are disjoint, and in a strip two arcs through one point agree up to it. So a chain of steps lies on one arc, and a diamond is a point or the image of a segment.",
+  "open_form_by_hand": "The ends (jρ, (5+ε_i)ρ/4) tend to the landing (jρ, 5ρ/4). An open W that contains the landing contains one of them; with (jρ, ρ) in W and W convex, W contains ((j+1)ρ, ρ) and ((j+1)ρ, 5ρ/4). From a ball about 0 and n large, 2^n steps reach x = 1.",
+  "converse_by_hand": "G₁ and G₂ exist because a point of H ∖ interior H is not p, so by antisymmetry it is not both after and before p. The set interior H ∖ (J⁻(G₁) ∪ J⁺(G₂)) is open since J^±(compact) is closed. A point z between two of its points is in H and in neither J⁻(G₁) nor J⁺(G₂); if it were not interior to H it would be in G₁ or G₂, so in one of the two.",
+  "circularity": "None. The tarentin form uses GloballyHyperbolic.stronglyCausal, isClosed_le and locallyCompactSpace_of_globallyHyperbolic; none of the three uses the open form.",
+  "ladder_consistency": "No contradiction: tools/ladder.py check reads every [[fails]] entry forwards and backwards, and passes with the new [[implies]]. The globally hyperbolic witnesses that lack the open form (the loop fan, the loop fan at every scale, the lanes) are not tarentin; the fork has the open form and is not tarentin.",
+  "redundant_in_the_strict_library": "Causal.Causality.GloballyHyperbolic.stronglyCausalOpen (GlobalHyperbolicity.lean) and Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_isOpen_Jplus_Jminus (StrongCausalityHull.lean) are special cases of stronglyCausalOpen_of_tarentin. No proof uses either. StronglyCausal.stronglyCausalOpen_of_causallyOpen is not redundant: it asks neither closedness nor local compactness. The two are kept: the first is named in papers/ett's curation, and removing it would rebuild 452 modules.",
+  "layer": "No Causal.Minkowski, Static, Flat, Model, Port or SingularFlat among the transitive imports of the two modules (27 and 84). No metric notion in a statement; the time function uses |x| on ℝ² in a proof.",
+  "duplication": "None in lean-causal, lean-gx or lean-lorentz.",
+  "scope": "git status shows nothing of the closer's outside the two Lean files and the campaign directory"
+ },
+ "emit_lean": {
+  "rules": "Causal/Ladder/Rules.lean gains `import Causal.StronglyCausalOpen` and one safe forward rule, Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin (standing T2). The generator writes the import by itself.",
+  "tests": "Test.lean: one example derived (114) and three not derived (450), and the comment of strongly_causal ⇏ strongly_causal_open changes from open to refuted. DualTest.lean: one more negative example (513). Dual.lean unchanged.",
+  "no_cycle": "Causal.StronglyCausalOpen imports GlobalHyperbolicity, LevinTimeFunction and StrongCausalityCriteria, and its closure contains no Causal.Ladder module. Causal.StronglyCausalOpen.Lanes imports Causal.Ladder.Rules, and Rules does not import it: the witness of a [[fails]] entry is never imported. The implication must therefore stay in the first module.",
+  "compiled": "The regenerated modules and every strict module after them compile."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "As delivered: lake build of the two modules and lake env lean Probe.lean, under the flock. As edited: on a /tmp copy with every list applied and emit-lean run, `lake build Causal`, the whole strict library, 146 modules rebuilt, no error and no warning; #print axioms on the four theorems; causal_ladder proves globally hyperbolic and tarentin ⇒ the open form."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Causal/StrongCausalityHull.lean, « Which causal openness » and the list of results",
+   "what": "calls the pair strongly_causal → strongly_causal_open [[open]], and presents the form with causal openness at M without saying that none is needed; both are stale once this graduates",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "Lanes.lean, module docstring, « Strongly causal »",
+   "what": "« an arc overshoots by at most ρ_n, and only after a rise » does not say what is overshot",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Lanes.lean, laneCausality_separates",
+   "what": "« the last open pair of the causality sort of the ladder » is out of date as soon as the ladder records it",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ett/certificate/curation.toml, prop:GH_fortement_causal",
+   "what": "the notes and the finding say that an open V needs causal openness; it exists under the paper's own hypotheses",
+   "fix": "ett_curation; the finding about the proof (the open diamond) stays"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports the scaffold module and asserts that causal_ladder does not derive the new implication, so it fails after graduation",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "not_settled": [
+  "strongly_causal and causally_open_future ⇒ strongly_causal_open",
+  "local compactness in the converse"
+ ],
+ "not_changed": [
+  "Causal/GlobalHyperbolicity.lean: its two sentences on the open form stay true (they describe the theorem that asks CausallyOpen)"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+   "old": "* **Strongly causal** (`laneCausality_stronglyCausal`): an arc overshoots by at most `ρ_n`, and only\n  after a rise of `ρ_n/4`.\n",
+   "new": "* **Strongly causal** (`laneCausality_stronglyCausal`): between two of its points an arc exceeds both\n  their abscissas by at most `ρ_n`, and only if it rises by at least `ρ_n/4` from one to the other.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+   "old": "* Causally open in the future it is not; whether `strongly_causal ∧ causally_open_future` gives\n  `strongly_causal_open` is not settled here.\n",
+   "new": "* The lanes are not causally open in the future. Whether `strongly_causal ∧ causally_open_future` gives\n  `strongly_causal_open` is not settled here.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+   "old": "/-- **Strong causality does not give the open form** (the last open pair of the causality sort of the\nladder): the lanes,",
+   "new": "/-- **Strong causality does not give the open form** (the pair `strongly_causal → strongly_causal_open`\nof the causality ladder): the lanes,"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen.lean",
+   "old": "(`StronglyCausalOpen.Lanes`), on `ℝ²`",
+   "new": "(`Causal.StronglyCausalOpen.Lanes`), on `ℝ²`"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+   "old": "import CausalScaffold.StronglyCausalOpen\n",
+   "new": "import Causal.StronglyCausalOpen\n"
+  },
+  {
+   "file": "lean-causal/Causal/StrongCausalityHull.lean",
+   "old": "whether `strongly_causal ∧ causally_open_future ⇒ strongly_causal_open` holds is **open**, and a\ncounterexample to it would separate the [[open]] pair `strongly_causal → strongly_causal_open`.\n",
+   "new": "whether `strongly_causal ∧ causally_open_future ⇒ strongly_causal_open` holds is **open**. Strong\ncausality alone does not give the open form (`Causal.laneCausality_separates`,\n`Causal.StronglyCausalOpen.Lanes`), but that counterexample is not causally open in the future.\n"
+  },
+  {
+   "file": "lean-causal/Causal/StrongCausalityHull.lean",
+   "old": "  `prop:GH_fortement_causal` with causal openness at `M` only (the library's form asks\n  `CausallyOpen`).\n",
+   "new": "  `prop:GH_fortement_causal` with causal openness at `M` only (the library's form asks\n  `CausallyOpen`). No causal openness is needed:\n  `GloballyHyperbolic.stronglyCausalOpen_of_tarentin` (`Causal.StronglyCausalOpen`).\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.StrongCausalityHull\n",
+   "new": "import Causal.StrongCausalityHull\nimport Causal.StronglyCausalOpen\nimport Causal.StronglyCausalOpen.Lanes\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.StrongCausalityHull` | — | ETT programme, layer 1 (T-abs-sc-open-hoist): the model-free half of `Causal.SCOpenWithoutTarentin`, moved byte for byte with the same full names: the causal hull `J⁺_M(A) ∩ J⁻_M(A)` (`causallyConvexIn_Jplus_top_inter_Jminus_top`, `exists_opens_causallyConvexIn_of_isOpen_hull`), strong causality's open form (`StronglyCausal.stronglyCausalOpen_of_causallyOpen`, the ladder's rule, and its weaker forms), the shape of a counterexample to strongly_causal → strongly_causal_open; imports `Causal.GlobalHyperbolicity` only, so Rules no longer pulls in SCOpenWithoutTarentin, NestedTransfer and OneWayMembrane (its closure 55 → 52); graduated 2026-11-28 |\n",
+   "new": "| `Causal.StrongCausalityHull` | — | ETT programme, layer 1 (T-abs-sc-open-hoist): the model-free half of `Causal.SCOpenWithoutTarentin`, moved byte for byte with the same full names: the causal hull `J⁺_M(A) ∩ J⁻_M(A)` (`causallyConvexIn_Jplus_top_inter_Jminus_top`, `exists_opens_causallyConvexIn_of_isOpen_hull`), strong causality's open form (`StronglyCausal.stronglyCausalOpen_of_causallyOpen`, the ladder's rule, and its weaker forms), the shape of a counterexample to strongly_causal → strongly_causal_open; imports `Causal.GlobalHyperbolicity` only, so Rules no longer pulls in SCOpenWithoutTarentin, NestedTransfer and OneWayMembrane (its closure 55 → 52); graduated 2026-11-28 |\n| `Causal.StronglyCausalOpen`, `Causal.StronglyCausalOpen.Lanes` | — | ETT programme, layer 1 (T-abs-strongly-causal-open-separation): strong causality in the open form. It holds for a strongly causal causality on a locally compact Hausdorff space with `≤_M` closed (`StronglyCausal.stronglyCausalOpen_of_isClosed_le`), so for every globally hyperbolic tarentin causality on a Hausdorff space, with no causal openness (`GloballyHyperbolic.stronglyCausalOpen_of_tarentin`, a rule of `causal_ladder`); it does not follow from strong causality alone: the lanes, a causality of arcs on `ℝ²`, globally hyperbolic with a time function (`laneCausality_separates`); nothing marked; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |\n",
+   "new": "| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |\n| [0397](entries/0397-strongly-causal-without-an-open-basis.md) | pattern | Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen.lean",
+   "to": "lean-causal/Causal/StronglyCausalOpen.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+   "to": "lean-causal/Causal/StronglyCausalOpen/Lanes.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0397-strongly-causal-without-an-open-basis.md",
+   "content": "---\nid: 0397\ntitle: \"Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.StronglyCausalOpen`, `Causal.StronglyCausalOpen.Lanes`.\n\n**When the open form holds.** `StronglyCausal.stronglyCausalOpen_of_isClosed_le`: strongly causal, `≤_M` closed, `M` locally compact\nand Hausdorff. Take a compact causally convex neighbourhood `H` of `p`; cut the compact set `H ∖ interior H` into `G₁` (no point after\n`p`) and `G₂` (no point before `p`); `interior H ∖ (J⁻(G₁) ∪ J⁺(G₂))` is open and causally convex. So globally hyperbolic and\ntarentin give it on a Hausdorff space (`GloballyHyperbolic.stronglyCausalOpen_of_tarentin`), and `causal_ladder` knows it. Do not ask\n`CausallyOpen` for it (`GloballyHyperbolic.stronglyCausalOpen` does).\n\n**When it fails.** `laneCausality`, arcs on the whole plane: globally hyperbolic, with a time function, strongly causal, not in the open\nform. The arc through the next point of a lane ends arbitrarily near the landing over the previous one, so an open convex set that\ncontains one step contains the next (`laneCausality_step`). A convex neighbourhood that is not open leaves out the ends of the arcs.\n\n**For a counterexample with arcs**: points on no arc are related to themselves only, so take the whole plane and no subspace; make the\narcs a tree (`ArcCoherent`). Causality and compact diamonds then follow, and a time function has to increase along each arc only.\n\nNot settled: strongly causal and causally open in the future; the closed case without local compactness.\n"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "# In all 474 of 474: 70 implied (66 causality-sort), 399 refuted (395 causality-sort), 5 [[open]] (1\n# causality-sort, 4 geometry-sort). The dated paragraphs below give the counts of their day.\n",
+   "new": "# In all 474 of 474: 70 implied (66 causality-sort), 400 refuted (396 causality-sort), 4 [[open]], all of the\n# geometry sort, since T-abs-strongly-causal-open-separation (2026-12-24: strongly_causal →\n# strongly_causal_open, open → fails; no other pair moved). The dated paragraphs below give the counts of\n# their day.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# strongly_causal ∧ causally_open_future ⇒ strongly_causal_open, which is not known (the [[open]]\n# strongly_causal → strongly_causal_open). Models without tarentin on which the edge applies: the\n",
+   "new": "# strongly_causal ∧ causally_open_future ⇒ strongly_causal_open, which is not known (the lanes, which\n# refute strongly_causal ⇒ strongly_causal_open, Causal.laneCausality_separates, are not causally open in\n# the future). Models without tarentin on which the edge applies: the\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "to = \"strongly_causal\"\nwitness = \"Causal.Causality.GloballyHyperbolic.stronglyCausal\"\nstanding = [\"T2\"]\nstatus = \"checked\"\n",
+   "new": "to = \"strongly_causal\"\nwitness = \"Causal.Causality.GloballyHyperbolic.stronglyCausal\"\nstanding = [\"T2\"]\nstatus = \"checked\"\n\n# The same in the open form (T-abs-strongly-causal-open-separation, 2026-12-24; Causal/StronglyCausalOpen.lean,\n# ETT layer, which imports no Causal.Ladder module): [T2Space M] (hG : C.GloballyHyperbolic) (hT : C.Tarentin),\n# with no causal openness. ≤_M is closed (prop:GH_Jferme) and M is locally compact (from the two), and a\n# strongly causal causality with ≤_M closed on a locally compact Hausdorff space has the open form (the\n# consequence at strongly_causal below). It uses the edge above, and with strongly_causal_open ⇒\n# strongly_causal it implies it. The edge above stays: its witness is prop:GH_fortement_causal's. Sharp in\n# tarentin: the lanes (globally hyperbolic, strongly causal, not in the open form; the [[fails]] entry\n# below) and the loop fan.\n[[implies]]\nfrom = [\"globally_hyperbolic\", \"tarentin\"]\nto = \"strongly_causal_open\"\nwitness = \"Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin\"\nstanding = [\"T2\"]\nstatus = \"checked\"\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of\n",
+   "new": "# ---- the lanes (Causal/StronglyCausalOpen/Lanes.lean; ETT layer; T-abs-strongly-causal-open-separation,\n# 2026-12-24): Causal.laneCausality, a causality of arcs on the plane ℝ² (Hausdorff, second countable,\n# locally compact, connected), ≪ empty. With ρ = 2⁻ⁿ, the arc (n, j, i) runs along y = ρ to x = (j+1)ρ, rises\n# to the landing ((j+1)ρ, 5ρ/4) and comes back to (jρ, (5+1/(i+1))ρ/4), near the previous landing. An open\n# causally convex set that contains (jρ, ρ) and (jρ, 5ρ/4) contains the same two points at j + 1, so one that\n# contains 0 reaches x = 1; the causally convex neighbourhoods that are not open leave out the ends of the\n# arcs. Causal.laneCausality_separates states every node of the causality sort: `from`, and the negations of\n# strongly_causal_open, causally_open, causally_open_future, their local forms, causally_plain, tarentin,\n# chronal_neighbours, has_chronal_neighbour and strongly_tarentin_future; and that ≤_M is not closed. One\n# entry: the other pairs were refuted before. It glues (a conjunct, on every open set).\n[[fails]]\nfrom = [\"strongly_causal\", \"globally_hyperbolic\", \"is_causal\", \"causally_compact\", \"time_function\", \"curves_extend\", \"causally_arc_connected\", \"absolutely_minimal\", \"push_up\", \"locally_push_up\", \"future_one_connected\", \"locally_strongly_causal\"]\nto = \"strongly_causal_open\"\nwitness = \"Causal.laneCausality_separates\"\nstatus = \"checked\"\n\n# ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# prop:tarentin_topological_spacetime_causality, (i)⇒(ii). No causal openness in either form (the\n",
+   "new": "# The open form of strong causality where ≤_M is closed (T-abs-strongly-causal-open-separation, 2026-12-24;\n# Causal/StronglyCausalOpen.lean): [LocallyCompactSpace M] [T2Space M] (h : C.StronglyCausal)\n# (hle : IsClosed {z | C.le ⊤ z.1 z.2}) ⊢ C.StronglyCausalOpen. The closedness is needed: the lanes. Whether\n# local compactness is needed is not settled. From is_causal and causally_arc_connected in place of\n# strongly_causal: Causal.Causality.IsCausal.stronglyCausalOpen_of_isClosed_le.\n[[consequence]]\nat = \"strongly_causal\"\nstatement = \"if ≤_M is closed in M × M, every point has a basis of open neighbourhoods causally convex in M (strongly_causal_open)\"\nwitness = \"Causal.Causality.StronglyCausal.stronglyCausalOpen_of_isClosed_le\"\nunder = \"≤_M closed in M × M (no node); the conclusion is strongly_causal_open (ladder node)\"\nstanding = [\"T2\", \"locally_compact\"]\nstatus = \"checked\"\n\n# prop:tarentin_topological_spacetime_causality, (i)⇒(ii). No causal openness in either form (the\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# refuted by the null-jump plane: 5 are left, strongly_causal → strongly_causal_open here and the 4\n# geometry-sort ones above.\n",
+   "new": "# refuted by the null-jump plane: 5 were left, strongly_causal → strongly_causal_open here and the 4\n# geometry-sort ones above. T-abs-strongly-causal-open-separation (2026-12-24) removed the first, refuted by\n# the lanes: the 4 geometry-sort ones are left.\n"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "# → strongly_causal_open\n[[open]]\nfrom = \"strongly_causal\"\nto = \"strongly_causal_open\"\nnote = \"Open: with causally_open it holds, no tarentin asked (the edge, Causal.Causality.StronglyCausal.stronglyCausalOpen_of_causallyOpen, T-lad-record-sc-open-edge); no Lean model is strongly causal without an open causally convex basis (the fork is strongly causal in both forms, the loop fan in neither: Causal.fork_separates, Causal.loopFan_separates). A counterexample is not causally open, not even at M: J⁺_M(O) or J⁻_M(O) is not open for some open O (Causal.Causality.StronglyCausal.not_causallyOpen_of_not_stronglyCausalOpen). More, it has a point p and a neighbourhood N of p such that some open O ∋ p has its hull J⁺_M(O) ∩ J⁻_M(O) inside N, the hull of every such O is not open, and no open W ∋ p inside N contains its own hull (Causal.Causality.StronglyCausal.exists_not_isOpen_hull). The future half alone does not open the hull: the one-way membrane, causally open in the future, strongly causal and not causally open, has a neighbourhood of (0, 1) causally convex in M whose interior has a hull that is not open (Causal.oneWayMembrane_hull_not_isOpen); it is strongly causal in the open form all the same (Causal.oneWayMembrane_stronglyCausalOpen), so this refutes the hull argument, not the pair, and whether strongly_causal ∧ causally_open_future ⇒ strongly_causal_open holds is open as well (a counterexample to it would settle this pair). Among the Lean models without two-sided causal openness, the notched plane and its time reversal (not tarentin either) and the one-way membrane and its reversal are strongly causal in both forms (Causal.notchedCausality_separates, Causal.notchedCausality_dual_separates, Causal.oneWayMembrane_separates, Causal.oneWayMembrane_dual_separates). A counterexample glues, as every causality\"\n",
+   "new": "# → strongly_causal_open: none. strongly_causal → strongly_causal_open, which stood here, is refuted by the\n# lanes, Causal.laneCausality_separates (T-abs-strongly-causal-open-separation, 2026-12-24; its [[fails]]\n# entry before the section off the ambient). What its note said a counterexample must look like is in Lean\n# (Causal.Causality.StronglyCausal.exists_not_isOpen_hull,\n# Causal.Causality.StronglyCausal.not_causallyOpen_of_not_stronglyCausalOpen). Still not known, and no pair of\n# the matrix: whether strongly_causal ∧ causally_open_future ⇒ strongly_causal_open. The lanes are not\n# causally open in the future, and the one-way membrane, which is, has the open form\n# (Causal.oneWayMembrane_stronglyCausalOpen).\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "extra_lean_files = [\"Causal/GlobalHyperbolicity.lean\"]\ndecls = [\"Causal.Causality.GloballyHyperbolic.exists_diamond_subset\", \"Causal.Causality.GloballyHyperbolic.stronglyCausal\", \"Causal.Causality.GloballyHyperbolic.stronglyCausalOpen\"]\n",
+   "new": "extra_lean_files = [\"Causal/GlobalHyperbolicity.lean\", \"Causal/StronglyCausalOpen.lean\"]\ndecls = [\"Causal.Causality.GloballyHyperbolic.exists_diamond_subset\", \"Causal.Causality.GloballyHyperbolic.stronglyCausal\", \"Causal.Causality.GloballyHyperbolic.stronglyCausalOpen\", \"Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin\"]\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "and is not strongly causal at its apex (Causal.loopFan_separates).\"\npaper_findings",
+   "new": "and is not strongly causal at its apex (Causal.loopFan_separates). An open neighbourhood V is obtained under the paper's own hypotheses too, by another proof (/ett-programme, T-abs-strongly-causal-open-separation, 2026-12-24; Causal/StronglyCausalOpen.lean: Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin), so the row holds in both readings of def:strongly_causal_spacetime.\"\npaper_findings"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "need not be open; an open V is obtained under two-sided causal openness.\"]",
+   "new": "need not be open. An open V exists under the same hypotheses, by another argument, in which causal relations are closed (Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin); the open diamond itself is causally convex under two-sided causal openness.\"]"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "the strict module carries the mark (Causal/Properties.lean:13).\"\n\n[[row]]\nlabel = \"def:causally_open_spacetime_open\"",
+   "new": "the strict module carries the mark (Causal/Properties.lean:13). The two forms differ: the lanes, a globally hyperbolic causality on the plane with a time function, have the first and not the second (Causal.laneCausality_separates, T-abs-strongly-causal-open-separation, 2026-12-24); they agree when ≤ is closed on a locally compact Hausdorff space (Causal.Causality.StronglyCausal.stronglyCausalOpen_of_isClosed_le).\"\n\n[[row]]\nlabel = \"def:causally_open_spacetime_open\""
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, ladder_edits, then python3 tools/ladder.py check and emit-lean, then ett_curation and tools/ledger_curate.py --paper papers/ett, then the build. The kb row is anchored on the last row at HEAD d24807b0, 0394.",
+ "simulation": "On the /tmp copy: tools/ladder.py check passes (31 implications, 91 counterexamples, 170 consequences, 474 of 474 pairs); the matrix changes in one line, strongly_causal → strongly_causal_open, open → fails; 4 open pairs are left, all of the geometry sort. ledger_curate changes def:strongly_causal_spacetime and prop:GH_fortement_causal only, both still closed. restate.py check ett passes. The library was built at HEAD 77ab8fe8. At d24807b0 (T-abs-cauchy-closed-order graduated in between) every list was applied again and tools/ladder.py check passes; the new modules of that commit were not compiled with the new rule.",
+ "not_run": [
+  "make check",
+  "the scaffold library after the change of the rules"
+ ]
+}

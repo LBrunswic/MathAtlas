@@ -1,0 +1,103 @@
+{
+ "package": "T-abs-strongly-causal-open-separation",
+ "target": "T-abs-strongly-causal-open-separation",
+ "files": [
+  "scaffold/CausalScaffold/StronglyCausalOpen.lean",
+  "scaffold/CausalScaffold/StronglyCausalOpen/Lanes.lean",
+  "campaign/T-abs-strongly-causal-open-separation/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "target_statements": [
+  {
+   "part": "counterexample: strongly causal, not strongly causal in the open form, a causality that glues",
+   "status": "proved",
+   "decl": "Causal.laneCausality_separates"
+  },
+  {
+   "part": "converse: causal, causally arc-connected, locally compact T2, <= closed give the open form",
+   "status": "proved",
+   "decl": "Causal.Causality.IsCausal.stronglyCausalOpen_of_isClosed_le"
+  },
+  {
+   "part": "the same from strong causality alone, with no arc-connectedness",
+   "status": "proved",
+   "decl": "Causal.Causality.StronglyCausal.stronglyCausalOpen_of_isClosed_le"
+  },
+  {
+   "part": "globally_hyperbolic and tarentin give the open form on a T2 space, without causal openness; local compactness is derived",
+   "status": "proved",
+   "decl": "Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin"
+  }
+ ],
+ "hand_argument_checked": [
+  "Counterexample: the idea of the evidence is right. The construction was changed so that the arcs form a tree in each stage (ArcCoherent): the points a_i are replaced by w(n,j) itself, and w'(n,j+1) follows w(n,j+1) on the arc that ends at b_i. The space is the whole plane, the lanes are infinite. The two points marked 'to check' (limit segments, chaining across stages) are covered by laneCausality_stronglyCausal and laneArc_coherent.",
+  "Converse: the evidence's argument is right; the compact set F is H minus its interior."
+ ],
+ "extra_decls": [
+  "Causal.laneArc_coherent",
+  "Causal.laneCausality_stronglyCausal",
+  "Causal.laneCausality_not_stronglyCausalOpen",
+  "Causal.laneCausality_hasTimeFunction",
+  "Causal.laneCausality_not_causallyOpenFuture",
+  "Causal.laneCausality_not_tarentin",
+  "Causal.clampUnit_nonneg",
+  "Causal.clampUnit_le_one",
+  "Causal.combEps_injective"
+ ],
+ "ladder_proposals": [
+  {
+   "table": "fails",
+   "from": [
+    "strongly_causal",
+    "globally_hyperbolic",
+    "is_causal",
+    "causally_compact",
+    "time_function",
+    "curves_extend",
+    "causally_arc_connected",
+    "absolutely_minimal",
+    "push_up",
+    "locally_push_up",
+    "future_one_connected",
+    "locally_strongly_causal"
+   ],
+   "to": "strongly_causal_open",
+   "witness": "Causal.laneCausality_separates",
+   "note": "replaces the [[open]] entry strongly_causal -> strongly_causal_open; the space is the plane (T2, second_countable, locally compact, connected)"
+  },
+  {
+   "table": "implies",
+   "from": [
+    "globally_hyperbolic",
+    "tarentin"
+   ],
+   "to": "strongly_causal_open",
+   "standing": [
+    "T2"
+   ],
+   "witness": "Causal.Causality.GloballyHyperbolic.stronglyCausalOpen_of_tarentin",
+   "note": "not derived by causal_ladder today (Probe.lean)"
+  },
+  {
+   "table": "consequence",
+   "at": "strongly_causal",
+   "statement": "on a locally compact Hausdorff space with <=_M closed, strongly causal in the open form",
+   "witness": "Causal.Causality.StronglyCausal.stronglyCausalOpen_of_isClosed_le"
+  }
+ ],
+ "not_settled": [
+  "strongly_causal and causally_open_future => strongly_causal_open (noted in the old [[open]] entry): the lanes are not causally open in the future.",
+  "whether local compactness is needed in the converse"
+ ],
+ "kb_proposals": [
+  "0397 | pattern | Strongly causal without an open causally convex basis: the lanes. laneCausality, arcs on the whole plane (points on no arc are related to themselves only, so no subspace is needed): globally hyperbolic, with a time function, strongly causal, not in the open form. An open convex set is forced along a lane because the arc through the next point ends arbitrarily near the previous landing. Make the arcs a tree (ArcCoherent): causality, compact diamonds and the time function criterion are then free. Conversely, <=_M closed on a locally compact Hausdorff space gives the open form (StronglyCausal.stronglyCausalOpen_of_isClosed_le); so globally_hyperbolic and tarentin give it with no causal openness."
+ ],
+ "notes": "Both modules are ETT layer. GloballyHyperbolic.stronglyCausalOpen (Causal/GlobalHyperbolicity.lean), which asks CausallyOpen, is now a special case of stronglyCausalOpen_of_tarentin."
+}

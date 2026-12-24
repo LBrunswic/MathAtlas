@@ -46,7 +46,8 @@ causally convex in `M` (transitivity of `≤_M`), and `H` is open as soon as `J^
   `def:strongly_causal_spacetime` agree on causally open spacetimes.
 * `Causality.GloballyHyperbolic.stronglyCausalOpen_of_isOpen_Jplus_Jminus` — the open form of
   `prop:GH_fortement_causal` with causal openness at `M` only (the library's form asks
-  `CausallyOpen`).
+  `CausallyOpen`). No causal openness is needed:
+  `GloballyHyperbolic.stronglyCausalOpen_of_tarentin` (`Causal.StronglyCausalOpen`).
 * `Causality.StronglyCausal.exists_not_isOpen_hull` — what a counterexample to
   `strongly_causal → strongly_causal_open` must look like: a point `p` and a neighbourhood `N` such
   that no open `W ∋ p` inside `N` is its own hull, and the hull of **every** open `O ∋ p` whose hull
@@ -67,8 +68,9 @@ hull `H` built from a causally convex neighbourhood `V` of `(0, 1)` is not open
 (`oneWayMembrane_hull_not_isOpen`, which stays with the witnesses in
 `Causal.SCOpenWithoutTarentin`). The membrane is strongly causal in the open form all the same
 (`oneWayMembrane_stronglyCausalOpen`, by balls), so this refutes the argument, not the statement:
-whether `strongly_causal ∧ causally_open_future ⇒ strongly_causal_open` holds is **open**, and a
-counterexample to it would separate the [[open]] pair `strongly_causal → strongly_causal_open`.
+whether `strongly_causal ∧ causally_open_future ⇒ strongly_causal_open` holds is **open**. Strong
+causality alone does not give the open form (`Causal.laneCausality_separates`,
+`Causal.StronglyCausalOpen.Lanes`), but that counterexample is not causally open in the future.
 
 ## Hypothesis checklist
 
