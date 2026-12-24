@@ -1,0 +1,343 @@
+% report.tex -- build with `make` (latexmk -lualatex; see the Makefile).
+% Every count, commit id and date in this file is a macro of generated/numbers.tex or a row of a
+% generated/*.tex table, written by reports/programme/numbers.py from one commit (REV in the
+% Makefile). The numbers of theorems, rulings and questions are names. numbers.py also checks at
+% REV the Lean names, ledger rows, questions and rulings this text cites (see its header).
+\input{preamble}
+\input{generated/numbers}
+\edef\progTrailerId{[<\progPdfId> <\progPdfId>]}
+\pdfvariable trailerid \expandafter{\progTrailerId}
+\newcommand{\gen}[1]{\csname @@input\endcsname generated/#1 }
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\HH}{\mathbb H}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+
+\newcommand{\progPrevDay}{\progPrevDate}
+\makeatletter
+\@beginparpenalty=10000 % no page break between a line and the list it opens
+\renewcommand{\@makefntext}[1]{\noindent\raggedright\@makefnmark\,#1}
+\makeatother
+\hypersetup{pdftitle={The ETT programme: decisions and progress}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE The ETT programme: decisions and progress}\\[3pt]
+\progRevDate{}, at commit \texttt{\progRev}
+\end{center}
+
+%======================================================================
+\section{Decisions}\label{sec:decisions}
+%======================================================================
+
+Most of what is proved and not yet recorded waits on short answers from you. The four
+questions after \oq{OQ-192} cover the three Geroch theorems of ETT and
+\ettlbl{prop:mesure_dieckmann_Lorentz}. To \emph{mark} a statement is to record, in the table of
+statements of its paper (the ledger), that Lean proves it. The full questions are in
+\file{registers/DECISIONS.md}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{1.25cm}L{8.1cm}L{2.9cm}L{3.45cm}@{}}
+\toprule
+question & what is asked & recommended & what the answer closes\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\oq{OQ-192} & Conjecture 4.81 of Eperon, Reall and Sbierski (ERS). \textbf{Read first the private note}
+  \texttt{\char`\~/Dropbox/\allowbreak\mbox{ERS-conjecture-4.81-private}/note.pdf}. How is this work recorded, and what may be said
+  of it outside? & Read the note, then answer in the register. & The state of that row. Until then nothing is
+  sent outside and \texttt{make mirror} is not run.\\ \addlinespace[2pt]
+\oq{OQ-202} & The proof of \ettlbl{theo:geroch} is complete, in the working part of the library. May it
+  move to the main part, and the theorem be marked with the hypothesis you added ($\le$ closed near every
+  point, \dec{DEC-148})? & Yes & \ettlbl{theo:geroch}, and \oq{OQ-130}. The next two Geroch theorems need
+  it.\\ \addlinespace[2pt]
+\oq{OQ-210} & \ettlbl{theo:geroch_sing} is now proved without the strong causality you had added
+  (\dec{DEC-18}). Is it marked as printed, or with that hypothesis? & As printed & \ettlbl{theo:geroch_sing},
+  with \oq{OQ-202}.\\ \addlinespace[2pt]
+\oq{OQ-198} & Lorentzian manifolds are in a Lean library of their own. May the ledger of ETT cite it, saying
+  « time-oriented » each time? & Yes & \ettlbl{prop:mesure_dieckmann_Lorentz} now;
+  \ettlbl{rem:lorentz_tarentin} and \ettlbl{rem:tarentin_exemples} after an audit.\\ \addlinespace[2pt]
+\oq{OQ-209} & Is « of dimension at least 2 » added to \ettlbl{theo:geroch_mr}? In dimension 1 the circle with
+  $-dt^2$ is an exception, if « exactly once » counts points and not parameters. & Yes, as a precision &
+  \ettlbl{theo:geroch_mr}, with \oq{OQ-202} and \oq{OQ-198}.\\ \addlinespace[2pt]
+\oq{OQ-199} & Four remarks are false or too strong as printed. Are these the statements of record?
+  \ettlbl{rem:pas_plat}: $\EE_{\ge0}$-manifolds are causally plain. \ettlbl{rem:K_borelien}: $K^\pm(p)$ is Borel when
+  $J^\pm(p)$ is. \ettlbl{rem:mesure_unilaterale_ptr}: with $K^+(p)\subset I^+(p)$ added, automatic on
+  $\EE_{\ge0}$-manifolds. \ettlbl{rem:pushup}: the end points are joined by a chronological curve, not always
+  the concatenated one. & Yes to the four & These four rows, after an audit.\\ \addlinespace[2pt]
+\oq{OQ-208} & « Every branched $(G,X)$-morphism is a morphism » (\ettlbl{rem:hypotheses_proposition_prop_gx}) is
+  true on $\EE_{\ge0}$-manifolds, not under the general hypotheses it is stated under. Is it stated for
+  $\EE_{\ge0}$-manifolds? & Yes & That remark.\\ \addlinespace[2pt]
+\oq{OQ-188}, \oq{OQ-186} & May a theorem be marked when its one unprinted hypothesis is a local existence
+  theorem that its authors take from the literature? (Quasilinear waves for ERS; Choquet-Bruhat for
+  Sbierski.) \dec{DEC-162} accepts such hypotheses once « provided »: does a citation count? & Yes, the
+  hypothesis being named & ERS Theorems 4.75, 4.77, 4.79, 4.80; Sbierski 1309.7591, Theorem 2.8.\\ \addlinespace[2pt]
+\oq{OQ-114} & Sbierski's Cauchy hypersurfaces are met once by every \emph{timelike} curve, ETT's by every
+  \emph{causal} curve. They differ when the surface has null pieces. Which one for the rows of
+  1507.00601? & His own, for his paper; no new proof & Definitions 2.12 and 5.1 of that
+  paper.\\ \addlinespace[2pt]
+\oq{OQ-194} & ERS Remark 4.78 on the unique maximal development. Proved: it exists if and only if there is a
+  development and the domains of any two have a connected intersection. Is this the form of record? & Yes, as a
+  precision & That remark.\\ \addlinespace[2pt]
+\oq{OQ-204} & Is Sbierski 2312.07443 (FLRW spacetimes) the next outside paper, and the whole of it? & Yes, the
+  whole paper & Opens its ledger. Its Theorems 1.5 and 1.6 are proved (Section~\ref{sec:flrw}).\\
+\end{longtable}
+\addtocounter{table}{-1}
+\endgroup
+
+\clearpage
+\noindent\textbf{The other open questions} are less pressing (\numOqOpen{} are open in all). The first rows are about the text of ETT.
+A dash means that the register recommends nothing.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{3.1cm}L{8.8cm}L{4.1cm}@{}}
+\toprule
+question & subject & recommended\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\oq{OQ-195} & \ettlbl{rem:deux_pushup}: causal plainness implies push-up, and not conversely & say so\\
+\oq{OQ-196}, \oq{OQ-206} & \ettlbl{cexemple:point_transparent} and \ettlbl{rem:minimalite_non_hereditaire}, on
+  absolute minimality of open subsets & say « precausality »; ask $M$ Hausdorff and locally path-connected\\
+\oq{OQ-197} & \ettlbl{defi:causalite}: the list (a), (b), (c) is weaker than the sheaf form & add a condition (d)\\
+\oq{OQ-200}, \oq{OQ-201}, \oq{OQ-205} & \ettlbl{def:causal_chain}; three remarks on a proof or a word;
+  \ettlbl{rem:K_plongement_hypotheses} & written in the register for each\\
+\oq{OQ-203}, \oq{OQ-207} & § 4 of ETT: which spacetimes and which morphisms its theorems are about & all
+  $\EE_{\ge0}$-manifolds; the printed definitions\\
+\oq{OQ-94}, \oq{OQ-181} & \ettlbl{lem:C_ext_connexe}: may the form for second countable spaces stand? & ---\\
+\oq{OQ-108}, \oq{OQ-155} & Galileo's spacetime: the printed relations do not glue for $n\ge1$ & ---\\
+\oq{OQ-136} & \ettlbl{cor:K_lorentzien}: what a Lorentzian manifold is there & ---\\
+\oq{OQ-185} & \ettlbl{rem:causal_completeness_slightly_weaker} (closed): drop two hypotheses not needed & ---\\
+\addlinespace[3pt]
+\oq{OQ-115}, \oq{OQ-189}, \oq{OQ-190}, \oq{OQ-191} & One row each: Sbierski 1507.00601, Remark 2.16; 1309.7591,
+  Theorem 2.6 and Remark 2.5; ERS, Remark 4.74 & ---\\
+\addlinespace[3pt]
+\oq{OQ-98}, \oq{OQ-154}, \oq{OQ-156}, \oq{OQ-157}, \oq{OQ-159}, \oq{OQ-161}, \oq{OQ-180}, \oq{OQ-183}, \oq{OQ-184} &
+  Choices of definition inside the library & no proof waits on them\\
+\oq{OQ-130}, \oq{OQ-134} & Nothing left to choose: the first closes with \oq{OQ-202}, the second is settled by
+  \dec{DEC-308} & close them\\
+\end{longtable}
+\addtocounter{table}{-1}
+\endgroup
+
+%======================================================================
+\section{The three Geroch theorems of ETT}
+%======================================================================
+
+Three words are used below. A result is \emph{strict} when it is in the main library, where Lean accepts no
+gap. It is \emph{marked} when an audit found that it is the statement of the paper and the ledger records the
+row as closed. The \emph{scaffold} is the working part of the library; the files cited from it here have
+no gap either, and what they lack is your agreement to move them. The audits are made by agents, not by a
+mathematician.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{2.9cm}L{5.3cm}L{5.1cm}L{2.4cm}@{}}
+\toprule
+statement & what is proved, against the printed form & where it is today & waits on\\
+\midrule
+\notclosed{theo:geroch} & (i), (ii), (iii) equivalent under the printed hypotheses and one more, which you
+  ruled: $\le$ is closed near every point. & In the scaffold, not marked. & \oq{OQ-202}\\ \addlinespace[3pt]
+\notclosed{theo:geroch_sing} & As printed, « Moreover » included, with no added hypothesis. & In pieces. Strict:
+  (i)$\Rightarrow$(ii)$\Rightarrow$(iii); a Cauchy surface makes $M$ causal, and $M\simeq\Sigma\times\RR$.
+  Scaffold: the last step. Not marked. & \oq{OQ-202}, \oq{OQ-210}\\ \addlinespace[3pt]
+\notclosed{theo:geroch_mr} & As printed, for a time-oriented smooth metric in dimension at least 2. & In pieces. Strict:
+  (i)$\Rightarrow$(ii); $M\simeq\Sigma\times\RR$ for every Cauchy surface; (ii) makes $M$ causal. Scaffold: the
+  last step. Not marked. & \oq{OQ-202}, \oq{OQ-198}, \oq{OQ-209}\\ \addlinespace[3pt]
+\notclosed{prop:mesure_dieckmann_Lorentz} & As printed, for a time-oriented metric. & Strict, not marked. &
+  \oq{OQ-198}\\
+\bottomrule
+\end{tabular}
+\caption{The Geroch theorems. In all of them a Cauchy surface is met once by every \emph{inextensible} causal
+curve (\dec{DEC-14}), and the time function of (ii) is strictly increasing (\dec{DEC-15}).}
+\label{tab:geroch}
+\end{table}
+
+For the second and third theorems the complete statement was put together and checked by Lean during an
+audit. That text is not yet a file of the library; it will be when you have answered.%
+\footnote{Scaffold: \scaff{Causal.Causality.geroch_of_locallyClosedLe} (as ruled) and
+\scaff{Causal.Causality.geroch_of_isCausal} (causal in place of strongly causal). Strict:
+\lean{Causal.SingularCauchyCausal.isCausal_of_isCauchySurface},
+\lean{Lorentz.TimeOrientation.geroch_mr_i_imp_ii},
+\lean{Lorentz.TimeOrientation.isCausal_of_isCauchySurface},
+\lean{Lorentz.TimeOrientation.mesure_dieckmann_Lorentz}.}
+
+\medskip
+\noindent\textbf{The idea of the proof.} The hard step is (iii)$\Rightarrow$(i), for which ETT refers to O'Neill.
+It rests on one fact: \emph{a strictly decreasing sequence of points above a Cauchy surface $S$ converges.} Put
+this chain on one causal curve and extend it to an inextensible one. This curve meets $S$ at a single point $w$.
+A point $z$ of the chain with $z\le w$ would also be above a point of $S$; two points of $S$ are never causally
+related, so $z=w$, and then the next point of the chain gives a contradiction. The whole chain is therefore
+after $w$ on the curve, and it converges there. It follows that $J^+(S)$ is closed. It also follows that
+$J^-(q)\cap J^+(S)$ lies in a compact set, since otherwise one builds, by stepping out of small compact
+neighbourhoods, an infinite strictly decreasing chain above $S$ with no limit. The same argument in the closure of
+$J^+(p)$ shows that $J^+(p)$ is closed, and the diamonds are compact.
+
+\medskip
+\noindent\textbf{What this changes for the text.}
+\begin{itemize}
+\item The hypothesis of \dec{DEC-148} is enough: nothing else has to be added to \ettlbl{theo:geroch}. It cannot be
+  dropped: the counter-example is Minkowski space with $\le$ reduced to $\ll$ or equality.
+\item « Causal » is enough in place of « locally causally convex » (read as strongly causal). The printed
+  hypothesis is not an error; less suffices.
+\item A singular flat spacetime with a Cauchy surface is causal, closed BTZ lines included. The example behind
+  \dec{DEC-18}, $\EE_\alpha$ modulo a translation along its line, has no Cauchy surface: (i), (ii) and (iii) all
+  fail there. \dec{DEC-18} is still needed for \closed{rem:singular_flat_spacetime_therefore}.
+\end{itemize}
+
+%======================================================================
+\section{Other results on ETT}
+%======================================================================
+
+\begin{itemize}
+\item \textbf{Misner's example} (\closed{cexemple:misner_tarentin}): strict and marked, as printed, on the spacetime
+  of your thesis. The causality extends to the singular line, a singular point has no past, and the spacetime is
+  not tarentin.\footnote{\lean{Causal.Misner.thesis_misner}.}
+\item \textbf{Branched morphisms} (\notclosed{rem:hypotheses_proposition_prop_gx}): strict, not marked (\oq{OQ-208}).
+  Between $\EE_{\ge0}$-manifolds every branched $(G,X)$-morphism is an open map and a morphism of topological
+  spacetimes, at branch points and BTZ points too. For models with other causalities, allowed by the general
+  hypotheses, there is a counter-example: the double cover of $\EE_\pi$ by Minkowski space.%
+  \footnote{\lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism},
+  \lean{Causal.BranchedMorphisms.not_remark_general}.}
+\item \textbf{Cauchy surfaces on singular flat spacetimes}: strict, not marked, since ETT has no such statement. In a
+  causal one, every Cauchy surface is a closed topological surface, at its singular points too, and two
+  Cauchy surfaces are homeomorphic by a map that preserves the singular points and their
+  angles.\footnote{\lean{Causal.SingularCauchySurfaces.isClosed_and_exists_chart_isCauchySurface},
+  \lean{Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface}.} ETT makes the first remark for
+  Lorentzian manifolds, after \ettlbl{theo:geroch}; it is proved there as well.
+\item \textbf{The Hölder bubble} of Chruściel and Grant: strict, not marked. Their metric on the plane, Hölder of exponent
+  $\lambda$, is causally plain if and only if $\lambda\ge1$. So causal plainness cannot be dropped
+  from \ettlbl{prop:tarentin_fort_K}, as \notclosed{rem:K_neq_I} says. The next sentence of that remark, that a bubble of
+  $J^+(p)$ always meets $K^+(p)$, is too general: it fails at the origin of this plane and holds below the
+  axis. You have already replaced it (\dec{DEC-189}).%
+  \footnote{\lean{Lorentz.CausalBubble.causallyPlain_iff}, \lean{Lorentz.CausalBubble.bubble_at_origin}. The
+  causal curves are piecewise $C^1$ there.}
+\item \textbf{Also marked since \progPrevDate}: \closed{def:singular_spacetime}, \closed{lem:vecteur},
+  \closed{lem:Sigma_separe}, \closed{prop:GX_sing_dec}, and \closed{rem:singular_flat_spacetime_therefore} in the form
+  of \dec{DEC-18}.
+\end{itemize}
+
+%======================================================================
+\section{A correction, and remarks withdrawn}
+%======================================================================
+
+\textbf{The report of \progPrevDate{} was wrong on \ettlbl{cexemple:misner_tarentin}.} Its table of false statements
+said that « no past, hence not tarentin » is not a valid step. It is valid, and the paper keeps its sentence. The
+absence of a past is said of \emph{every} singular point, and the singular points form a line. A singular point near
+$x$ and different from $x$ is then not in $J^+(x)$, so $J^+(x)$ is not a neighbourhood of $x$, which
+is what tarentin would require. Our rewritten statement is withdrawn, and \oq{OQ-199} asks for four
+restatements instead of five.
+
+\medskip
+\noindent Other remarks withdrawn or reduced in your favour:
+\begin{itemize}
+\item The sentence on covers in \notclosed{rem:minimalite_non_hereditaire} is right for every Hausdorff space; we had said
+  otherwise. Only the last sentence needs a hypothesis (\oq{OQ-206}).
+\item « Hypersurface » in \notclosed{theo:geroch_mr} is not unexplained: ETT says after \ettlbl{theo:geroch} that every
+  Cauchy surface is a $C^0$-surface.
+\item \notclosed{theo:geroch_sing} was listed as needing strong causality. It does not.
+\end{itemize}
+Withdrawn in favour of the other authors:
+\begin{itemize}
+\item \emph{1309.7591}: Sbierski does say that an open subset of a vacuum spacetime is one.
+\item \emph{1507.00601}: a remark on Lemma 2.4 came from our misreading of a macro of the source; Theorem 5.3 was
+  called false in one reading, but the proof fixes the reading.
+\item \emph{2312.07443}: a remark on the smoothness of the coordinates is answered on the same page of the paper.
+\item \emph{ERS}: a remark on § 4 was unfair to the authors, and was dropped.
+\end{itemize}
+
+%======================================================================
+\section{Sbierski 2312.07443: FLRW spacetimes}\label{sec:flrw}
+%======================================================================
+
+The spacetimes are $]0,\infty[\,\times M_K$ with the metric $-dt^2+a(t)^2g_K$, of dimension $d+1$, where $g_K$ is the
+complete simply connected geometry of curvature $K$, $a>0$ is of class $C^2$ and $a\to0$ at $t=0$. They have no particle
+horizons when $\int_0^1dt/a=\infty$. Past $C^0$-inextendible means that no extension with a continuous metric
+can be reached by a timelike curve going to the past. Everything in this section is strict and cites no theorem as a
+hypothesis. Nothing is marked, because the paper has no ledger (\oq{OQ-204}).
+
+\medskip
+\noindent\textbf{The two theorems, as printed}, for $d\ge2$ and no particle horizons:
+\begin{itemize}
+\item \textbf{Theorem 1.5.} For $K=1$ the spacetime is past $C^0$-inextendible.
+\item \textbf{Theorem 1.6.} For $K=-1$ it is, if moreover $a(t)\exp\int_t^1 dt'/a(t')\to\infty$ as $t\to0$.%
+  \footnote{\lean{Lorentz.WarpedProduct.sbierski_theorem_1_5}, \lean{Lorentz.WarpedProduct.sbierski_theorem_1_6}. The second
+  hypothesis of Theorem 1.6 implies the absence of particle horizons, since $a\to0$.}
+\end{itemize}
+
+\noindent\textbf{What was added:}
+\begin{itemize}
+\item \textbf{A criterion for $K=-1$}, $d\ge2$. Suppose that $a(t)\exp\int_t^1 dt'/a(t')$ has a limit
+  $L\in\,]0,\infty]$. The spacetime is past $C^0$-inextendible if and only if $L=\infty$. For $L<\infty$ this
+  extends a result of Galloway and Ling that the paper quotes, without their condition $a'\to1$. The case $L=0$, and
+  that of no limit, are not decided.
+\item \textbf{Dimension $1+1$.} All these spacetimes are past $C^0$-extendible, over the line and over the circle, with or
+  without particle horizons, as the paper says. So $d\ge2$ cannot be dropped.
+\item \textbf{No extension at all.} If also $\int_1^\infty a/\sqrt{1+a^2}\,dt=\infty$, the spacetimes of Theorems 1.5
+  and 1.6 have no $C^0$-extension, to the past or to the future. The paper has the future half from theorems
+  it cites; here it has a direct proof.\footnote{\lean{Lorentz.WarpedProduct.flrwHyp_isPastCkInextendible_iff},
+  \lean{Lorentz.WarpedProduct.flrw_dim_two_not_isPastCkInextendible},
+  \lean{Lorentz.WarpedProduct.flrw_sphere_inextendible}, \lean{Lorentz.WarpedProduct.flrw_hyp_inextendible}.}
+\end{itemize}
+
+%======================================================================
+\section{State, and what comes next}
+%======================================================================
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{minipage}[t]{0.56\textwidth}\centering
+\begin{tabular}[t]{@{}lrrrr@{}}
+\toprule
+ & state- & \multicolumn{2}{c}{closed} & not\\
+paper & ments & \progPrevDay & now & closed\\
+\midrule
+\gen{ledgers}
+\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\centering
+\begin{tabular}[t]{@{}lrr@{}}
+\toprule
+ladder & \progPrevDay & now\\
+\midrule
+\gen{ladder}
+\bottomrule
+\end{tabular}
+\end{minipage}
+\caption{Left: statements closed, that is strict and marked. Right: the ladder, the table of implications between
+the causality properties. The last report was at commit \texttt{\progPrevRev}.}
+\label{tab:state}
+\end{table}
+
+\noindent The report of \progPrevDate{} gives the theorems of ERS and of Sbierski's two earlier papers one by one. Since then
+ETT gained \the\numexpr\numLedgerEttClosed-\numLedgerEttClosedBefore\relax{} rows and ERS
+\the\numexpr\numLedgerErsPredictabilityClosed-\numLedgerErsPredictabilityClosedBefore\relax{}, Remarks 3.56
+and 3.57 (\closed{ersrem:note_two_ghds_constructed}, \closed{ersrem:initial_data_constructed_proof}). In the ladder every pair is now
+implied or refuted, except \numLadderOpen{} pairs about the gluing of developments.
+
+The strict library of ETT contains \numDeclarationsCausalStrict{} theorems and definitions
+(\numDeclarationsCausalStrictBefore{} in the last report), its scaffold \numDeclarationsCausalScaffold{}
+(\numDeclarationsCausalScaffoldBefore), and the strict library of Lorentzian manifolds
+\numDeclarationsLorentzStrict{} (\numDeclarationsLorentzStrictBefore), counted in the source files.
+
+\medskip
+\noindent\textbf{What comes next, with your answers.} \oq{OQ-202}, \oq{OQ-210}, \oq{OQ-198} and \oq{OQ-209} give the three
+Geroch theorems and \ettlbl{prop:mesure_dieckmann_Lorentz}: the files are moved, the two assemblies written, and a last
+audit made before each mark. \oq{OQ-199} and \oq{OQ-208} give five remarks after an audit. \oq{OQ-188} with \oq{OQ-186} gives
+five theorems of ERS and Sbierski. \oq{OQ-204} opens the ledger of the FLRW paper.
+
+\medskip
+\noindent\textbf{What needs no answer.} Little is left: the topology of the maximal branched covers of the BTZ and
+massive models, compared with the one their causality defines; one common definition of « $\le$ closed near every
+point » for the two libraries, and its place in the ladder; a technical question on inextensible curves in smaller
+open sets.
+
+\medskip
+\noindent{\footnotesize\textbf{How this report was made.} The figures come from commit \texttt{\progRev}, read by a script that also
+checks that the Lean names, rows, questions and rulings cited exist there. No Lean was built for this report.}
+
+\end{document}

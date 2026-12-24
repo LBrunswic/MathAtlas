@@ -51,6 +51,10 @@ settled here, at REV, and the generation fails otherwise:
   \\dec{DEC-n}                         a row of registers/DECISIONS.md
   \\tgt{status}{T-id}                  a target of programme/roadmap.toml with that status
 
+A text that uses \\rst has to name every live entry of the register of restatements; a text that does
+not use it is not asked to. A text that uses \\numDeclarations... gets the declarations written in the
+two libraries, strict and scaffold, counted in the sources (comments removed) at REV and at PREV.
+
 The --prose check reads tools/no_legacy_prose.py's normalise() and shingles() from the working
 tree, and every papers/*/legacy/orig/**/*.tex: the gate's own reading, applied to this report.
 """
@@ -642,6 +646,44 @@ def declared(snap):
     return got
 
 
+DECLARATION = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|scoped|local)\s+)*"
+                         r"(?:theorem|lemma|def|abbrev|structure|class|inductive|instance)\b", re.M)
+LIBRARIES = (("Causal strict", "lean-causal/Causal"), ("Causal scaffold", "lean-causal/scaffold/CausalScaffold"),
+             ("Lorentz strict", "lean-lorentz/Lorentz"))
+
+
+def without_comments(src):
+    """Lean source without its comments (block comments nest)."""
+    out, depth, pos = [], 0, 0
+    for m in re.finditer(r"/-|-/|--[^\n]*", src):
+        if m.start() < pos:
+            continue
+        if depth == 0:
+            out.append(src[pos:m.start()])
+        # inside a block comment `--` hides nothing, a closing `-/` on its line included
+        if m[0].startswith("--") and depth:
+            close = m[0].count("-/")
+            depth = max(0, depth + m[0].count("/-") - close)
+        elif m[0] == "/-":
+            depth += 1
+        elif m[0] == "-/":
+            depth = max(0, depth - 1)
+        pos = m.end()
+    if depth == 0:
+        out.append(src[pos:])
+    return "".join(out)
+
+
+def declarations_since(sha, psha, macros):
+    for suffix, rev in (("", sha), (" before", psha)):
+        with tempfile.TemporaryDirectory(prefix="progdecl.") as d:
+            extract(rev, [root for _, root in LIBRARIES], d)
+            for name, root in LIBRARIES:
+                macros[macro_name("declarations", name + suffix)] = sum(
+                    len(DECLARATION.findall(without_comments(open(f, encoding="utf-8").read())))
+                    for f in glob.glob(os.path.join(d, root, "**", "*.lean"), recursive=True))
+
+
 def check_text(snap, text, targets, decs):
     import tomllib
     bad = []
@@ -665,7 +707,7 @@ def check_text(snap, text, targets, decs):
         snap, "papers", "ett", "certificate", "restatements.toml"), "rb"))["entry"]}
     used = re.findall(r"\\rst\{([^}]*)\}\{([^}]*)\}", text)
     bad += ["restatement %s is %s, not %s" % (l, rst.get(l), s) for s, l in used if rst.get(l) != s]
-    missing = {l for l, s in rst.items() if s != "dismissed"} - {l for _, l in used}
+    missing = {l for l, s in rst.items() if s != "dismissed"} - {l for _, l in used} if used else ()
     bad += ["restatement not in the text: " + l for l in sorted(missing)]
     bad += ["target %s is %s, not %s" % (i, targets.get(i), s)
             for s, i in re.findall(r"\\tgt\{([^}]*)\}\{([^}]*)\}", text) if targets.get(i) != s]
@@ -700,6 +742,8 @@ def generate_since(outdir, rev, prev, texfile):
         macros[macro_name("restatements live")] = sum(v for k, v in rst.items() if k != "dismissed")
         macros[macro_name("lorentz modules")] = len(glob.glob(
             os.path.join(snap, "lean-lorentz", "Lorentz", "**", "*.lean"), recursive=True))
+    if "\\numDeclarations" in text:
+        declarations_since(sha, psha, macros)
     gen = write(outdir, macros, tables)
     print("numbers: %d macros, %d tables from %s (%s UTC), since %s -> %s" % (
         len(macros), len(tables), sha[:7], utc(t), psha[:7], os.path.relpath(gen)))
