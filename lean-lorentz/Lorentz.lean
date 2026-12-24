@@ -96,5 +96,6 @@ import Lorentz.InteriorInextendible
 import Lorentz.MinkowskiInextendible
 import Lorentz.BoundaryGraph
 import Lorentz.PastBoundaryChart
+import Lorentz.BoundaryDifferentiable
 import Lorentz.AdmissibleMeasures
 import Lorentz.SmoothGeroch

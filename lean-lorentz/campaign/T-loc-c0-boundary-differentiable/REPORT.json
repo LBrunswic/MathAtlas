@@ -1,0 +1,77 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-boundary-differentiable",
+ "files": [
+  "scaffold/LorentzScaffold/BoundaryDifferentiable.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-boundary-differentiable/Probe.lean",
+  "campaign/T-loc-c0-boundary-differentiable/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "#print axioms on 7 declarations: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "marks": "None: the paper has no ledger.",
+ "statements": [
+  {
+   "what": "Proposition 2.5",
+   "decls": [
+    "Lorentz.exists_isFutureBoundaryChart_differentiableAt"
+   ]
+  },
+  {
+   "what": "its time reversal, for Theorem 1.6",
+   "decls": [
+    "Lorentz.exists_isPastBoundaryChart_differentiableAt"
+   ],
+   "lean": "IsExtensionOfClass gM l k ι → dim = d + 1 → 2 ≤ d → Preperfect S → τ.IsMetOnce ∞ S → q ∈ ∂⁻ → 0 < δ → O ∈ 𝓝 q → ∀ i : Fin d, ∃ p ∈ O ∩ ∂⁻, ∃ f, f differentiable at 0, fderiv f 0 (e_i) = 0, ∃ ε₀ > 0, ∃ r > 0, ∀ ε₁ ∈ Ioc 0 r, ∃ ψ, IsPastBoundaryChart gM ι τ S δ ε₀ ε₁ f ψ p ∧ ψ.source ⊆ O"
+  },
+  {
+   "what": "a boundary chart about another point of its graph, space coordinates rotated",
+   "decls": [
+    "Lorentz.IsFutureBoundaryChart.recenter",
+    "Lorentz.abs_form_spaceRot_sub_lt"
+   ]
+  },
+  {
+   "what": "Rademacher and the rotation; the bound (4.5)",
+   "decls": [
+    "Lorentz.exists_differentiableAt_rotation",
+    "Lorentz.exists_abs_le_of_fderiv_eq_zero"
+   ]
+  }
+ ],
+ "proof_against_the_print": "The block of the roadmap foresaw an affine change by an orthonormal basis, a restatement of Prop 2.1 for a given chart, and an implicit function argument. None is needed. Let ψ be a boundary chart with graph function h, y₀ a point of its base where h is differentiable, R a rotation of ℝ^d with R e_i in ker dh(y₀), which is not 0 since d ≥ 2. The coordinates x with ψ = (h(y₀) + x₀, y₀ + R x') give again a boundary chart, about the graph point over y₀, with f(x) = h(y₀ + R x) - h(y₀): each field is the old one read at another point. m is invariant by R, whose matrix has entries at most 1, so |g̃ - m| is multiplied by (d + 1)² at most; the first chart is taken with δ/(d + 1)². The first coordinate vector does not change, so the orientation, the order of x₀ and the vertical lines are the same.",
+ "against_the_print": "The statement does not say that g̃ = m at p̃, and the Lean does not give it; the proof in print has it by its choice of basis. S is a set met once by every inextendible timelike curve, as in BoundaryGraph; g ∈ C² is not used. Stronger: p̃ near any given boundary point, any direction e_i, the same f and ε₀ for all small ε₁.",
+ "instances": [
+  "Lorentz.WarpedProduct.half_instance_differentiableAt, for every d ≥ 2 and δ > 0."
+ ],
+ "findings": [
+  {
+   "at": ":1178, (4.5), in the proof of Theorem 1.6",
+   "kind": "misprint",
+   "text": "« |f(x₁, 0, …, 0)| < |x₁|/10 for all |x₁| < μ » fails at x₁ = 0, where both sides are 0: read ≤, or x₁ ≠ 0. The Probe proves the second form. Without consequence: the strict bound is used at x₁ = -β, for r̃ ∈ Ũ_>, and at x₁ = 0 one has f(0) = 0."
+  }
+ ],
+ "findings_note": "Nothing wrong in Proposition 2.5 and its proof (:366-403). The appendix (:1385-1560) is not used here.",
+ "questions": [],
+ "not_proved": [
+  "That d ≥ 2 is needed (:363-365)."
+ ],
+ "consumers_need": {
+  "T-loc-c0-chart-two-ends": [
+   "Its chart is the output of exists_isPastBoundaryChart_differentiableAt with i = 0 (d ≥ 2 gives the element), δ as small as wanted. (4.4): ε₁ is free, ε₀ fixed. (4.5): exists_abs_le_of_fderiv_eq_zero with the field zero.",
+   "The cones of this chart are in Lorentz.PastBoundaryChart.ConvexChart (IsNearChart: outer cone 5/8, inner cone 5/6), and hold for its orientation. (4.6) to (4.8) are stated in print with the slopes of g̃_n and g̃_w, 1/√2 and √2; they have to be checked again with those cones, or with cones for a smaller δ: β/10 and the constant 1/10 of (4.5) leave room, but the outer cone 5/8 has slope √39/5 ≈ 1.249 and the inner one √11/5 ≈ 0.663.",
+   "g̃ = m at p̃ is not available."
+  ]
+ },
+ "kb_proposals": [
+  {
+   "number": "0096",
+   "title": "Move a boundary chart instead of proving it again",
+   "text": "A property of a chart that is a list of statements about points and curves (IsFutureBoundaryChart) passes to the chart composed with x ↦ c + (x₀, R x'), R a rotation of the space coordinates: every field is the old one at another point, and only |g̃ - m| has to be estimated (abs_form_spaceRot_sub_lt, a factor (d + 1)²). So a refinement at a well chosen point of the graph, differentiability by Rademacher and a direction in the kernel of the differential, needs neither the proof of the chart again nor the tangent cones."
+  }
+ ],
+ "notes": "No named hypothesis. No file outside the dispatch was changed."
+}

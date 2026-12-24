@@ -114,6 +114,7 @@ the equality of the two relations is not proved here.
 - **The boundary of a spacetime in an extension** (`Lorentz/BoundaryGraph/`): `TimeOrientation.IsExtensionOfClass gM l k ι` is an extension of a C^l metric by a C^k one, connectedness not asked;
   `IsCkExtension`, for a smooth metric, gives it. `futureBoundary gM ι`, `pastBoundary gM ι` are the ends of smooth timelike curves; no time orientation of `M̃`. `IsPastBoundaryChart` is a chart onto a box
   `]-ε₀, ε₀[ × ]-ε₁, ε₁[^d`, not a cube; `ε₁` can be made small with `ε₀` fixed.
+  For a chart about a better point of the graph, move the one there is: `IsFutureBoundaryChart.recenter` (`Lorentz/BoundaryDifferentiable.lean`).
   To apply a theorem of lean-causal there, take for `C'` the causality of the chart's domain, oriented by `∂/∂x₀`, carried to `M̃` (`TimeOrientation.ambientCausality`), and prove that `≪` agrees
   with that of `N` on one side of the graph (`IsPastBoundaryChart.lt_iff`, `Lorentz/PastBoundaryChart/`). The cones of a chart whose image is not a cube are those of `IsNearChart`.
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;

@@ -1,0 +1,136 @@
+{
+ "target": "T-loc-c0-boundary-differentiable",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.BoundaryDifferentiable; the file with -DwarningAsError=true; Probe.lean reproduces probe.log (7 declarations). The edited file at its final module name was compiled in /tmp with warningAsError, then the edited probe (same output) and the edited root Lorentz.lean: no name clashes."
+ },
+ "checks": {
+  "print": "Proposition 2.5, page 6 of the PDF, and its proof, pages 6-7: d ≥ 2, ∂⁺ι(M) ≠ ∅; there are p̃ in ∂⁺ι(M) and a future boundary chart around p̃ as in Proposition 2.1 with f differentiable at 0 and df(0)(∂₁) = 0.",
+  "statement": "Faithful, and stronger. The hypothesis is a boundary point q; p̃ is found in any neighbourhood of q, so such points are dense in the boundary. δ > 0 is any, as in Proposition 2.1. The direction e_i is any, chosen before p̃. f and ε₀ are chosen before ε₁, and serve for every ε₁ ≤ r; the chart is restricted. f is a function on ℝ^d of which only the values on the cube matter; differentiability at 0 is local, so nothing is hidden there. IsFutureBoundaryChart has f(0) = 0 and all the fields of Proposition 2.1.",
+  "past form": "The future one for the opposite orientation, with x₀ reversed and -f: differentiable, with the same zero derivative. It is what Step 1 of the proof of Theorem 1.6 asks (:1158-1163).",
+  "g̃ = m at p̃": "So it is: the proof takes an orthonormal basis at p̃, so the components of g̃ there are m; the statement says « as in Proposition 2.1 » only. The proof of Theorem 1.6 was read for this, pages 15-18: it uses g̃_n ≺ g̃ ≺ g̃_w for (4.4), (4.6)-(4.8), (4.12), (4.14), |g̃_{μν}| ≤ 1 + δ for the length, and ∂₁f(0) = 0 for (4.5). The value at p̃ is never used. Nothing is missing for the consumer.",
+  "recentring": "The new coordinates are x with ψ = (f(y₀) + x₀, y₀ + R x'). e₀ = ε₀ - |f(y₀)| and a cube with |x| < min(ρ, e₀/(K + 1)) keep the new box in the old one and |f(y₀ + Rx) - f(y₀)| < e₀. Each field was compared: (2.2), (2.3), orientation, achronal and stays_below are the old ones, since x₀ changes by a constant, ∂/∂x₀ does not change and the new graph is the old one.",
+  "δ/(d+1)²": "The columns of (1, R) are unit vectors, so their entries are at most 1, and m is invariant by R: |Σ X_α Y_β (g̃ - m)_{αβ}| < (d + 1)² δ, strictly, there being at least one term. The first chart is taken with δ/(d + 1)². Right; not the best factor, which does not matter.",
+  "Rademacher": "LipschitzOnWith.ae_differentiableWithinAt_of_mem on the open cube; the cube has positive measure, so there is a point of it, and there differentiability within the cube is differentiability. The kernel of a linear form on ℝ^d is not 0 for d ≥ 2. R is a rotation of determinant 1 (exists_rotation) that takes e_i to a unit vector of it. The chain rule at 0. Right.",
+  "instance": "half_instance_differentiableAt: every d ≥ 2 and every δ, both theorems applied to {t < 0} in ℝ × S^d with Σ = {t = -1}, whose boundary is not empty. All the hypotheses are met. The boundary is the slice t = 0, smooth, so Rademacher is not needed there; it is an instance of the hypotheses, and says no more.",
+  "remark on (4.5)": "Right: page 16 has < for all |x₁| < μ, and both sides are 0 at x₁ = 0. Fair as a misprint without consequence: the strict bound is used at x₁ = -β, for r̃ ∈ Ũ_>, and at x₁ = 0 one has f(0) = 0. The text of the REPORT did not say this.",
+  "duplication": "None in the strict library: no lemma moves a chart by an isometry. exists_translate of ConvexChart.lean translates a chart onto a cube and is about IsNearMinkowskiChart. Mathlib's Rademacher and the rotation of Schwarzschild/Isometries.lean are used, not proved again."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean, hypothesis checklist",
+   "what": "It leaves out that S has no isolated point, which is a hypothesis of the theorems.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean, SCOPE",
+   "what": "It says that g̃ = m at p̃ is not given, and not whether the proof of Theorem 1.6 needs it.",
+   "fix": "edits: it does not"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean, module docstring and exists_abs_le_of_fderiv_eq_zero",
+   "what": "« the bound (4.5) »: the Lean has ≤, the print <.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean, IsFutureBoundaryChart.recenter",
+   "what": "The docstring does not say that δ becomes (d + 1)² δ, nor that R may be a reflection.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-c0-boundary-differentiable/REPORT.json, the remark on (4.5)",
+   "what": "It does not say that the slip has no consequence.",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_auditor": [],
+ "for_the_author": [
+  "2312.07443, page 16, (4.5): < fails at x₁ = 0; read ≤, or x₁ ≠ 0. Without consequence."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "old": "⚠ weakened: a set `S` met exactly once by every inextendible timelike curve; the class of `g` is not used |",
+   "new": "⚠ weakened: a set `S` without isolated points, met exactly once by every inextendible timelike curve; a Cauchy hypersurface is one. The class of `g` is not used |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "old": "the statement does not, and `|g̃ - m| < δ` holds at every point.",
+   "new": "the statement does not, and `|g̃ - m| < δ` holds at every point. The proof of\n  Theorem 1.6 (`:1154–1384`) uses the cones of `g̃_n`, `g̃_w` and `|g̃_{μν}| ≤ 1 + δ`, not the value at `p̃`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "old": "* `exists_abs_le_of_fderiv_eq_zero`: the bound (4.5), for any constant.",
+   "new": "* `exists_abs_le_of_fderiv_eq_zero`: the bound (4.5) with `≤`, for any constant. The print has `<`, which is for `x₁ ≠ 0`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "old": "/-- The bound (4.5) that the proof of Theorem 1.6 takes from `∂₁f(0) = 0`: `|f(s e_i)| ≤ η |s|` for small `s`. -/",
+   "new": "/-- The bound (4.5) (`:1169–1178`) that the proof of Theorem 1.6 takes from `∂₁f(0) = 0`: `|f(s e_i)| ≤ η |s|` for small `s`. With `η < 1/10` it gives the printed strict bound for `s ≠ 0`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "old": "the graph function is\n`x ↦ f(y₀ + R x) - f(y₀)`. -/",
+   "new": "the graph function is\n`x ↦ f(y₀ + R x) - f(y₀)`. The bound `δ` on the metric becomes `(d + 1)² δ`. `R` is any linear isometry, a reflection too. -/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-boundary-differentiable/Probe.lean",
+   "old": "import LorentzScaffold.BoundaryDifferentiable\n",
+   "new": "import Lorentz.BoundaryDifferentiable\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-boundary-differentiable/REPORT.json",
+   "old": "fails at x₁ = 0, where both sides are 0: read ≤, or x₁ ≠ 0. The Probe proves the second form.",
+   "new": "fails at x₁ = 0, where both sides are 0: read ≤, or x₁ ≠ 0. The Probe proves the second form. Without consequence: the strict bound is used at x₁ = -β, for r̃ ∈ Ũ_>, and at x₁ = 0 one has f(0) = 0."
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.PastBoundaryChart\n",
+   "new": "import Lorentz.PastBoundaryChart\nimport Lorentz.BoundaryDifferentiable\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.BoundaryGraph.*` |",
+   "new": "| `Lorentz.BoundaryDifferentiable` | Sbierski 2312.07443, Proposition 2.5, for the future and the past boundary: in dimension `d + 1 ≥ 3`, near any boundary point there is a boundary point with a boundary chart whose graph function is differentiable at `0`, with a zero derivative in a given direction (`exists_isPastBoundaryChart_differentiableAt`); a boundary chart moved to another point of its graph, with its space coordinates rotated (`IsFutureBoundaryChart.recenter`). Not `g̃ = m` at the point, and not Theorem 1.6 |\n| `Lorentz.BoundaryGraph.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "not a cube; `ε₁` can be made small with `ε₀` fixed.\n",
+   "new": "not a cube; `ε₁` can be made small with `ε₀` fixed.\n  For a chart about a better point of the graph, move the one there is: `IsFutureBoundaryChart.recenter` (`Lorentz/BoundaryDifferentiable.lean`).\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n",
+   "new": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0096-move-a-boundary-chart.md",
+   "content": "---\nid: 0096\ntitle: \"Move a boundary chart instead of proving it again\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `IsFutureBoundaryChart` is a list of statements on points and curves. It passes to the coordinates `x` with `ψ = c + (x₀, R x')`, `c` a point of the graph and `R` a linear isometry of the space coordinates (`IsFutureBoundaryChart.recenter`, `Lorentz/BoundaryDifferentiable.lean`): every field is the old one at another point. `∂/∂x₀` and the order of `x₀` do not change. Only `|g̃ - m|` has to be estimated: a factor `(d + 1)²` (`abs_form_spaceRot_sub_lt`), so start with `δ/(d + 1)²`.\n- So a refinement at a well chosen point of the graph needs neither the proof of the chart again nor tangent cones. Differentiability: Rademacher on the open base, which has positive measure (`exists_differentiableAt_rotation`). A direction with zero derivative: the kernel of a linear form on `ℝ^d`, `d ≥ 2`, and `Schwarzschild.exists_rotation`.\n- For the past boundary: the future one for `τ.reverse`, then `IsFutureBoundaryChart.flip`; the graph function changes its sign.\n- What this does not give is `g̃ = m` at the centre: that needs an orthonormal basis, which moves `∂/∂x₀` too, and then the graph has to be found again.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/BoundaryDifferentiable.lean",
+   "to": "lean-lorentz/Lorentz/BoundaryDifferentiable.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, build, then probe.log (its text does not change).",
+  "kb INDEX.md: the row 0096 is anchored on the row of 0093. If 0094 or 0095 is added with the same anchor, both still apply; then put the rows in order.",
+  "No mark, no ledger, no binder: the paper is not ledgered."
+ ]
+}
