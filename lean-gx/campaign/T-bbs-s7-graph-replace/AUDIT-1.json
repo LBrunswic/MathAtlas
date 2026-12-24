@@ -1,0 +1,288 @@
+{
+ "target": "T-bbs-s7-graph-replace",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The theorem is the title, clause by clause, with S rough allowed, no hidden hypothesis and nothing vacuous; the last clause of the first title is false and its correction (the closure of {g != f}) is right. 0 sorry, standard axioms. Findings: inexact sentences in docstrings and REPORT; and two steps of the roadmap text of T-bbs-s6-cauchy-smooth that do not work as written, corrected here.",
+ "further_round_needed": false,
+ "further_round_reason": "lean_edits change docstrings and the header only, no statement and no proof; the file after them, and its renamed copy, were compiled. optional_source is new Lean that nobody else has read: if it is taken, that file needs its own short reading; the graduation of GraphReplace.lean does not wait for it.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean": {
+   "before": "62383874fcbfe780bc7fa9994434dd3bd4a9ba5dd10ca3082ad30278a0c45e50",
+   "after_lean_edits": "5458f02bc333fd1f6862e4775760125d0a15b9a2e52971f6ceddeaeb76a00fe9"
+  },
+  "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json": {
+   "before": "525ff45c7b9cc0ab42b4b0759a3bf7805564afe42f5ec91107f60a06b2bcd270",
+   "after_report_edits": "1a2e0759e13e164a7ca52f47bb507cdcbfa51628b9243d4d5a3e3591aee44f0b"
+  }
+ },
+ "labels": [],
+ "labels_note": "Kind research: no ledger label, no mark in the file. Right.",
+ "checks": {
+  "1_title": "exists_graph_replace, unfolded: K compact, in the source over the ball and over N; h the identity off K, vertical in e; displacement <= |g - f| at the base point, and <= every bound eps of |g - f| over N, so <= the maximum; singular set kept (iff); graph of g on the whole ball; sides h(P), h(F); P u S u F unchanged; last clause over the closure of {g != f} in the base ball, which is inside N. Hypotheses: those of the title, with T2Space M in the place of a Hausdorff particle structure, and any centre c. Of S only IsSided and the graph are used; f and g are strict only. IsReplacement has instances, so it is not vacuous.",
+  "1_lemmas": "clausesAt_image_iff: iff off the part of the support over the closure, for any S. mem_image_cases: the two cases cover h(S). clausesAt_of_strict: the acausal and edge clauses from strictness; the hypothesis left is exactly the third clause of ClausesAt, void at a singular point.",
+  "2_counterexample": "Confirmed. From exists_corner_replacement the negation of the first wording was compiled, with every hypothesis of the title written out: no homeomorphism with the graph clause satisfies the last clause with {g != f}. adsCoverStructure is a particle structure (adsCoverStructure_isParticleStructure) and a Causality of record exists, so the class of the title is met. The corner is at |w| = 1, sigma = pi/4, radial derivative -1/8 inside and 0 outside.",
+  "3_composition": "isPushRoom gives IsPushRoom with r = 1, so exists_limit and IsPushSeq.sided apply with S rough, and IsPushSeq.lt_limit gives S in the past of the limit surface where g > f. Three things the consumer must supply were not said, or were wrong in the roadmap: see findings 1 to 3. For T-bbs-s7-slice-flat, one step up then one down, exists_graph_replace is enough: the first use returns the hypotheses of the second on the same ball.",
+  "4_instances": "exists_graph_replace_instance has every hypothesis at once, the clauses over the closure included, and h p != p at a point of the particle. exists_isPushRoom_instance: one real step, then steps with empty N, as said. Neither has a rough S. The hypotheses hold for a rough S as well: exists_rough_instance in optional_source, the graph of the corner replaced by the slice.",
+  "5_graduation": "Renamed copy (GXScaffold -> GX, the line `open GX` removed) compiled; the header ends at character 5224; the namespace GX.GraphReplace is used nowhere in lean-gx/GX."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "note": "lake env lean -DwarningAsError=true on the file, on the renamed copy, and on both after lean_edits: no message. #print axioms on fourteen theorems: propext, Classical.choice, Quot.sound."
+ },
+ "scope": {
+  "ok": true,
+  "note": "git status: the dispatched file and the campaign directory. RadialGraph.lean and its directory belong to another target; the lean-causal, lean-lorentz and programme paths to other loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml (T-bbs-s6-cauchy-smooth)",
+   "what": "The text uses isSpacelikeSurface_of_local for the limit. That theorem asks every intermediate surface to be space-like of record; here they are rough.",
+   "fix": "6_roadmap; isSpacelikeSurface_limit in optional_source."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml (T-bbs-s6-cauchy-smooth); REPORT.json, for_the_consumers",
+   "what": "One cap for each step does not fit isPushRoom: the supports and the exhaustion function come before the amplitudes, and the bound of exists_room is on the whole of |g - f|, the height of the cap included. Lower caps have smaller nuclei, so the supports would have to change.",
+   "fix": "One step for each chart, with finitely many caps chosen at that step: 6_roadmap (b); report_edits. By hand, not compiled as a whole."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, not_proved 1; GraphReplace.lean:68",
+   "what": "The graph of a further surface in the next chart is said to come from T-bbs-s7-slice-pushoff-cauchy (1) or exists_isGraphAt. Both give a ball that depends on the surface; isPushRoom asks for the ball fixed before the sequence.",
+   "fix": "lean_edits, report_edits; exists_graph_of_isSided in optional_source gives it from the sides."
+  },
+  {
+   "severity": "minor",
+   "where": "GraphReplace.lean:38, 1250, 1285; REPORT.json, instances 3",
+   "what": "« The hypotheses hold at every point of every space-like surface of record »: the sides are not among what is proved, and such a surface may have none (IsSided makes it acausal).",
+   "fix": "lean_edits, report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "GraphReplace.lean:66",
+   "what": "« All downwards by isPushStep_dual »: only the step is there, no chain and no room for C.dual.",
+   "fix": "lean_edits, report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "GraphReplace.lean:562",
+   "what": "The docstring of mem_image_iff says « off the closure of {g != f} »; the statement is off {g != f}.",
+   "fix": "lean_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "GraphReplace.lean:28, 58, 62, 1792; REPORT.json, target_status, hypotheses, findings 1, questions",
+   "what": "The texts compare with the first title, and the REPORT puts a planner's wording as a question.",
+   "fix": "lean_edits, report_edits, title in 6_roadmap."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "  - `isSpacelikeSurface_image`: the last clause, corrected (see (a) below).\n",
+   "new": "  - `isSpacelikeSurface_image`: the last clause, over the closure of `{g ≠ f}` (see (a) below).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "* `GX.GraphReplace.exists_isReplacement_bump`: at every point of every space-like surface of record, line\n  points included, the hypotheses hold with `g = f + rβ`, `r` small, of either sign.\n",
+   "new": "* `GX.GraphReplace.exists_isReplacement_bump`: at every point of every space-like surface of record, line\n  points included, the hypotheses on the chart, `f` and `g` hold with `g = f + rβ`, `r` small, of either\n  sign (not the sides, which such a surface need not have).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "| if `S` is a space-like surface of record and `h(S)` has the clauses of record where `g ≠ f`, `h(S)` is one | ⚠ strengthened: the clauses are asked over the closure of `{g ≠ f}` |",
+   "new": "| if `S` is a space-like surface of record and `h(S)` has the clauses of record over the closure of `{g ≠ f}`, `h(S)` is one | ✓ the closure is needed, see (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "* **(a) The last clause of the title is false as written.** `g` may have a corner along the edge of\n  `{g ≠ f}`, where `g = f` and nothing was asked: `exists_corner_replacement`,",
+   "new": "* **(a) The closure in the last clause.** With the clauses asked only where `g ≠ f` it is false: `g` may\n  have a corner along the edge of `{g ≠ f}`, where `g = f`: `exists_corner_replacement`,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "all the other hypotheses true. With the closure it is true. At the\n  points of the closure only",
+   "new": "all the other hypotheses true. At the\n  points of the closure only"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "The compositions, finite or infinite,\n  are given for replacements all upwards; all downwards by `isPushStep_dual`.",
+   "new": "The compositions, finite or infinite,\n  are given for replacements all upwards; of those downwards only the step, `isPushStep_dual`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "* **(c) Not here**: that a further surface is a strict graph in the next chart; that a limit is",
+   "new": "* **(c) Not here**: that a further surface is a strict graph on the ball of the next chart, which\n  `isPushRoom` asks for a ball fixed beforehand (`IsGraphAt` gives one that depends on the surface; for a\n  single replacement on the same ball it is `graph_image`); that a limit is"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "/-- A set is unchanged off the support, and off the closure of `{g ≠ f}`. -/",
+   "new": "/-- The image of a set and the set have the same points off the part of the support over `{g ≠ f}`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "/-! ## 8. The hypotheses hold at every point of every space-like surface of record -/",
+   "new": "/-! ## 8. A chart, `f` and `g` at every point of every space-like surface of record -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "hypotheses of `exists_graph_replace` hold with `g = f + rβ`, `β` a bump with `β = 1` at `x`, for all\nsmall `r` of either sign;",
+   "new": "hypotheses of `exists_graph_replace` on the chart, `f` and `g` hold with `g = f + rβ`, `β` a bump with\n`β = 1` at `x`, for all small `r` of either sign (the sides are not claimed);"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplace.lean",
+   "old": "/-- **The last clause of the title fails if the clauses of record are asked only where `g ≠ f`.** In",
+   "new": "/-- **The last clause of `exists_graph_replace` fails if the clauses are asked only where `g ≠ f`.** In"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "62383874fcbfe780bc7fa9994434dd3bd4a9ba5dd10ca3082ad30278a0c45e50",
+   "new": "5458f02bc333fd1f6862e4775760125d0a15b9a2e52971f6ceddeaeb76a00fe9"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "\"status\": \"partial\",\n  \"marked\": false,",
+   "new": "\"status\": \"closed\",\n  \"marked\": false,"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "Every clause of the title is proved except the last one, which is false as printed (finding 1): it is proved with the clauses of record asked over the closure of {g != f}, and the printed form is refuted by exists_corner_replacement.",
+   "new": "Every clause of the title is proved. The title is the one amended after the audit: the clauses of record are asked over the closure of {g != f}. The first wording, with {g != f}, is refuted by exists_corner_replacement (finding 1)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "S space-like of record and h(S) with the clauses of record where g != f give h(S) space-like of record",
+   "new": "S space-like of record and h(S) with the clauses of record over the closure of {g != f} give h(S) space-like of record"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "\"here\": \"strengthened\",\n   \"note\": \"the clauses are asked over the closure of {g != f}; false otherwise\"",
+   "new": "\"here\": \"carried\",\n   \"note\": \"the closure is needed: exists_corner_replacement\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "the hypotheses at every point of every space-like surface of record, g = f + r beta, r small of either sign",
+   "new": "the hypotheses on the chart, f and g, not the sides, at every point of every space-like surface of record, g = f + r beta, r small of either sign"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "that a further surface is a strict graph in the next chart (the consumer supplies it: T-bbs-s7-slice-pushoff-cauchy (1) for a rough one, exists_isGraphAt for a space-like one)",
+   "new": "that a further surface is a strict graph on the ball of the next chart. isPushRoom asks for it on a ball fixed before the sequence; T-bbs-s7-slice-pushoff-cauchy (1) and exists_isGraphAt give a ball that depends on the surface, so they are not enough. It follows from the sides, by hand: the vertical lines of the ball go from the past side to the future one"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "all downwards, isPushStep_dual with C.dual;",
+   "new": "for those downwards only the step is given, isPushStep_dual with C.dual;"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "exists_room gives eta_k from the exhaustion function, a, b, N being fixed before g.",
+   "new": "exists_room gives eta_k from the exhaustion function, a, b, N being fixed before g; it bounds the whole of |g - f|, the height of the cap included, not only the rounding eta of the C1 maximum. isSpacelikeSurface_of_local does not serve for the limit, since it asks every intermediate surface to be space-like: use clausesAt_congr and IsPushSeq.mem_image_iff at each point, then isSpacelikeSurface_of_clausesAt."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "The last clause of the title is false as printed. If the clauses",
+   "new": "The last clause of the first title of the target, a planner's text and not the paper's, was false. If the clauses"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-graph-replace/REPORT.json",
+   "old": "\"questions\": [\n  \"May the clauses of record in the last clause of the target be asked over the closure of {g != f} in place of {g != f}? This is the reading taken; the title would be amended to it.\"\n ]",
+   "new": "\"questions\": []"
+  }
+ ],
+ "optional_source": {
+  "note": "Compiled by this auditor, -DwarningAsError=true, standard axioms; not read by anyone else. Not needed for this target. It is what T-bbs-s6-cauchy-smooth needs beyond this file: give it to its closer, or make it a file of its own with a header and a reading.",
+  "graph_replace_more": {
+   "suggested_file": "lean-gx/scaffold/GXScaffold/Lorentz/GraphReplaceMore.lean",
+   "decls": [
+    "exists_graph_of_isSided",
+    "clausesAt_limit_iff",
+    "isSpacelikeSurface_limit",
+    "exists_rough_instance"
+   ],
+   "source": "import GXScaffold.Lorentz.GraphReplace\n\nnoncomputable section\n\nopen Set Filter Topology Metric\nopen GX\nopen GX.SingularChartStructure GX.SlicePush GX.SlicePushOff GXScaffold.GraphReplace GXScaffold\n\nnamespace GXScaffold.GraphReplaceMore\n\nlocal notation \"𝔼\" => EuclideanSpace ℝ (Fin 2)\n\nsection Graph\n\nvariable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M} {C : Causal.Causality M}\n  {X : Type} [MetricSpace X] [Causal.GeodesicSpace X] {e : OpenPartialHomeomorph M (ℝ × X)}\n  {a₀ : X} {ν : X → ℝ} {w₀ : 𝔼} {c : ℝ × X} {S P F : Set M}\n\n/-- **A sided surface is a strict graph on a ball fixed before the surface.** The ball of radius `3r`\nabout `c` is in the target, that of radius `r` in `P ∪ S ∪ F`, and over each point `y` of the base ball\nthe point `(lo y, y)` of the ball is in `P` and `(hi y, y)` in `F`. Nothing else is asked of `S`: it may\nbe rough, and it need not meet the centre. -/\ntheorem exists_graph_of_isSided (hs : IsSided C S P F) (hchart : IsStaticChart A e a₀ ν w₀)\n    (hC : C.toPrecausality = A.precausality) {r : ℝ} (ht : ball c (3 * r) ⊆ e.target)\n    (hU : ∀ p ∈ ball c r, e.symm p ∈ P ∪ S ∪ F) {lo hi : X → ℝ}\n    (hlo : ∀ y ∈ ball c.2 r, c.1 - r < lo y ∧ e.symm (lo y, y) ∈ P)\n    (hhi : ∀ y ∈ ball c.2 r, hi y < c.1 + r ∧ e.symm (hi y, y) ∈ F)\n    (hlt : ∀ y ∈ ball c.2 r, lo y < hi y) :\n    ∃ f : X → ℝ, (∀ p ∈ ball c r, e.symm p ∈ S ↔ p.1 = f p.2) ∧\n      (∀ y ∈ ball c.2 r, f y ∈ Ioo (lo y) (hi y)) ∧\n      ∀ y ∈ ball c.2 r, ∀ y' ∈ ball c.2 r, y ≠ y' → |f y - f y'| < dist y y' := by\n  have hmem : ∀ y ∈ ball c.2 r, ∀ t, c.1 - r < t → t < c.1 + r → (t, y) ∈ ball c r :=\n    fun y hy t h1 h2 => mem_ball_iff.2 ⟨by\n      rw [mem_ball, Real.dist_eq, abs_lt]; exact ⟨by linarith, by linarith⟩, hy⟩\n  have hsub : ball c r ⊆ e.target := fun p hp => ht (by\n    have hr : 0 < r := pos_of_mem_ball hp\n    exact ball_subset_ball (by linarith) hp)\n  have huniq : ∀ p ∈ ball c r, ∀ q ∈ ball c r, p.2 = q.2 → e.symm p ∈ S → e.symm q ∈ S →\n      p.1 = q.1 := by\n    have key : ∀ y t t', (t, y) ∈ ball c r → (t', y) ∈ ball c r → e.symm (t, y) ∈ S →\n        e.symm (t', y) ∈ S → ¬ t < t' := fun y t t' h1 h2 h3 h4 h => hs.isAchronal _ h3 _ h4\n      (lt_of_vertical hchart hC y h fun τ hτ => hsub (mem_ball_of_between h1 h2 hτ))\n    rintro ⟨t, y⟩ hp ⟨t', y'⟩ hq h hpS hqS\n    obtain rfl : y = y' := h\n    exact le_antisymm (not_lt.1 (key y t' t hq hp hqS hpS)) (not_lt.1 (key y t t' hp hq hpS hqS))\n  have hex : ∀ y ∈ ball c.2 r, ∃ t ∈ Ioo (lo y) (hi y), e.symm (t, y) ∈ S := by\n    intro y hy\n    have hb : ∀ t ∈ Icc (lo y) (hi y), (t, y) ∈ ball c r := fun t ht' =>\n      hmem y hy t ((hlo y hy).1.trans_le ht'.1) (ht'.2.trans_lt (hhi y hy).1)\n    have hc : ContinuousOn (fun t => e.symm (t, y)) (Icc (lo y) (hi y)) :=\n      e.continuousOn_symm.comp (by fun_prop) fun t h => hsub (hb t h)\n    by_contra hno\n    push Not at hno\n    have hle := (hlt y hy).le\n    obtain ⟨_, ⟨t, -, rfl⟩, h1, h2⟩ := (isPreconnected_Icc.image _ hc) P F hs.isOpen_past\n      hs.isOpen_future (by\n        rintro _ ⟨t, h, rfl⟩\n        rcases hU _ (hb t h) with (h' | h') | h'\n        · exact Or.inl h'\n        · refine absurd h' (hno t ⟨h.1.lt_of_ne ?_, h.2.lt_of_ne ?_⟩)\n          · rintro rfl; exact disjoint_left.1 hs.disjoint_past (hlo y hy).2 h'\n          · rintro rfl; exact disjoint_left.1 hs.disjoint_future h' (hhi y hy).2\n        · exact Or.inr h')\n      ⟨_, ⟨_, ⟨le_rfl, hle⟩, rfl⟩, (hlo y hy).2⟩ ⟨_, ⟨_, ⟨hle, le_rfl⟩, rfl⟩, (hhi y hy).2⟩\n    exact disjoint_left.1 hs.disjoint h1 h2\n  choose! f hf hfS using hex\n  have hfb : ∀ y ∈ ball c.2 r, (f y, y) ∈ ball c r := fun y hy =>\n    hmem y hy _ ((hlo y hy).1.trans (hf y hy).1) ((hf y hy).2.trans (hhi y hy).1)\n  refine ⟨f, fun p hp => ⟨fun h => huniq p hp (f p.2, p.2) (hfb _ (mem_ball_iff.1 hp).2) rfl h\n    (hfS _ (mem_ball_iff.1 hp).2), fun h => ?_⟩, hf, ?_⟩\n  · have := hfS _ (mem_ball_iff.1 hp).2\n    rwa [← h] at this\n  have key : ∀ y ∈ ball c.2 r, ∀ y' ∈ ball c.2 r, y ≠ y' → f y' - f y < dist y y' := by\n    intro y hy y' hy' hne\n    by_contra hcon\n    push Not at hcon\n    have h1 := hfb y hy\n    have h2 := hfb y' hy'\n    have hx := e.map_target (hsub h1)\n    have hx' := e.map_target (hsub h2)\n    have hst : Causal.staticLe (e '' (e.source ∩ (Causal.chartSource e : Set M))) (f y, y)\n        (f y', y') := by\n      refine Causal.staticLe_of_ball (ρ := 2 * r) (fun z hz => ?_)\n        (by simp only; linarith [dist_nonneg (x := y) (y := y')]) hcon ?_\n      · have hzt : z ∈ e.target := ht (by\n          have := dist_triangle z (f y, y) c\n          rw [mem_ball] at h1 ⊢; linarith)\n        exact ⟨e.symm z, ⟨e.map_target hzt, e.map_target hzt⟩, e.right_inv hzt⟩\n      · have k1 := (mem_ball_iff.1 h1).1\n        have k2 := (mem_ball_iff.1 h2).1\n        rw [mem_ball, Real.dist_eq, abs_lt] at k1 k2\n        simp only at k1 k2 ⊢; linarith [k1.1, k2.2]\n    have hle : C.le (Causal.chartSource e) (e.symm (f y, y)) (e.symm (f y', y')) := by\n      refine (hchart.iso C hC _ le_rfl _ hx _ hx').1.2 ?_\n      rw [e.right_inv (hsub h1), e.right_inv (hsub h2)]\n      exact hst\n    have := congrArg e (hs.isAcausal _ (hfS y hy) _ (hfS y' hy') (C.le_mono le_top hle))\n    rw [e.right_inv (hsub h1), e.right_inv (hsub h2)] at this\n    exact hne (congrArg Prod.snd this)\n  intro y hy y' hy' hne\n  rw [abs_lt]\n  have h1 := key y hy y' hy' hne\n  have h2 := key y' hy' y hy hne.symm\n  rw [dist_comm] at h2\n  exact ⟨by linarith, h2⟩\n\nend Graph\n\nsection Limit\n\nvariable {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M} {C : Causal.Causality M}\n  {S P F : Set M} {K : ℕ → Set M} {r : ℕ → ℝ} {g : ℕ → ℝ → M ≃ₜ M} {ℓ : ℕ → M → ℝ} {φ : M → ℝ}\n  {H : M ≃ₜ M}\n\n/-- **The clauses of record of the limit surface at a point are those of a finite chain**, the finite\nsurfaces being rough or not. -/\ntheorem clausesAt_limit_iff (h : SlicePushOffSeq.IsPushSeq C S P F K r g ℓ φ H) {n : ℕ} {z : M}\n    (hn : φ z + 1 < n) : ClausesAt A (H '' S) z ↔ ClausesAt A (stack g r n '' S) z := by\n  have hO : IsOpen {w | φ w + 1 < n} :=\n    isOpen_lt (h.continuous_exh.add continuous_const) continuous_const\n  have key : ∀ w ∈ {w | φ w + 1 < n}, w ∈ H '' S ↔ w ∈ stack g r n '' S := fun w hw =>\n    h.mem_image_iff S (le_of_lt hw)\n  exact ⟨SlicePushOffSeq.clausesAt_congr hO hn fun w hw => (key w hw).symm,\n    SlicePushOffSeq.clausesAt_congr hO hn key⟩\n\n/-- **The limit of rough surfaces is a space-like surface of record** if each point of the limit has the\nclauses of record on some finite surface after which nothing changes near it. -/\ntheorem isSpacelikeSurface_limit (h : SlicePushOffSeq.IsPushSeq C S P F K r g ℓ φ H)\n    (hS : IsClosed S) (hcl : ∀ z ∈ H '' S, ∃ n : ℕ, φ z + 1 < n ∧\n      ClausesAt A (stack g r n '' S) z) : A.IsSpacelikeSurface (H '' S) :=\n  isSpacelikeSurface_of_clausesAt (H.isClosed_image.2 hS) fun z hz => by\n    obtain ⟨n, hn, hc⟩ := hcl z hz\n    exact (clausesAt_limit_iff h hn).2 hc\n\nend Limit\n\n/-- **Instance on a rough surface**: in `ũAdS₃` with its global static chart, the graph `S` of a\nfunction with a corner has sides and is not a space-like surface of record; every hypothesis of\n`exists_graph_replace` holds with `g = 0`, and the replaced surface is a space-like surface of record. -/\ntheorem exists_rough_instance :\n    ∃ (C : Causal.Causality (AdSCover 2)) (S P F : Set (AdSCover 2)) (f : AdSHemi 2 → ℝ)\n      (N : Set (AdSHemi 2)) (a b : ℝ),\n      C.toPrecausality = adsCoverStructure.precausality ∧\n      IsStaticChart adsCoverStructure adsChart (AdSHemi.of 0) (fun y => ‖y.coord - 0‖) 0 ∧\n      IsSided C S P F ∧ ¬ adsCoverStructure.IsSpacelikeSurface S ∧\n      (∀ p ∈ ball ((0, AdSHemi.of 0) : ℝ × AdSHemi 2) 4, adsChart.symm p ∈ S ↔ p.1 = f p.2) ∧\n      ∃ H : IsReplacement adsChart f (fun _ => 0) (0, AdSHemi.of 0) 4 a b N,\n        adsCoverStructure.IsSpacelikeSurface (H.homeo '' S) := by\n  obtain ⟨g, N, a, b, hchart, H, hSs, hs, hS, hcor⟩ := exists_corner_replacement\n  have hC := adsCoverStructure.adsParticleCausality_toPrecausality adsCoverStructure_isParticleStructure\n  have hS' : ∀ p ∈ ball ((0, AdSHemi.of 0) : ℝ × AdSHemi 2) 4,\n      adsChart.symm p ∈ adsSlice 0 ↔ p.1 = (fun _ => (0 : ℝ)) p.2 := hS\n  have hg := H.graph_image hS'\n  refine ⟨_, H.homeo '' adsSlice 0, _, _, g, N, a, b, hC, hchart,\n    H.isSided_image (hs _ hC) hchart hC hS', (hcor H.homeo hg).2, hg, H.symm, ?_⟩\n  rw [← H.homeo_symm, image_image]\n  simpa using hSs\n\nend GXScaffold.GraphReplaceMore\n"
+  },
+  "radial_off_centre": {
+   "note": "For the namespace GX.RadialGraph, after hasSlopeLT_radial_centre_of_sector, with the variables of that section (A, e, ν, w₀, Γ, U, i).",
+   "decls": [
+    "hasSlopeLT_radial_off_centre"
+   ],
+   "source": "/-- **A radial graph about any point `b` of a sector has slope `< 1`**, `b` being the centre of the chart\nor not: at `y ≠ b` where `G` is `C¹` with `|G′| < 1`, and at `b` if `G` is `C¹` at `0` with `G′(0) = 0`. -/\ntheorem hasSlopeLT_radial_off_centre (hsec : IsSector A e ν w₀ Γ U i) {b y : X} (hb : b ∈ U)\n    (hy : y ∈ U) {G : ℝ → ℝ} (hG : ContDiffAt ℝ 1 G (dist y b))\n    (hG' : y ≠ b → |deriv G (dist y b)| < 1) (hG0 : y = b → deriv G 0 = 0) :\n    HasSlopeLT A e ν w₀ (fun x => G (dist x b)) y := by\n  have ha : ∀ x ∈ U, dist x b = hemiDist (i b).coord (i x).coord := fun x hx =>\n    (hsec.dist_eq x hx b hb).symm\n  have hev : (fun x => G (dist x b)) =ᶠ[𝓝 y] fun x => G (hemiDist (i b).coord (i x).coord) := by\n    filter_upwards [hsec.isOpen.mem_nhds hy] with x hx\n    rw [ha x hx]\n  by_cases hyb : y = b\n  · subst hyb\n    rw [dist_self] at hG\n    obtain ⟨h1, h2⟩ := contDiffAt_comp_hemiDist_centre (i y).coord hG (hG0 rfl)\n    exact hasSlopeLT_of_sector hsec hy (u := fun w => G (hemiDist (i y).coord w)) h1 h2 hev\n  · have hG'' := hG' hyb\n    have hne : (i y).coord ≠ (i b).coord := fun h => hyb (by\n      rw [← dist_eq_zero, ha y hy, h, hemiDist_self])\n    rw [ha y hy] at hG hG''\n    obtain ⟨h1, h2⟩ := contDiffAt_comp_hemiDist hne hG hG''\n    exact hasSlopeLT_of_sector hsec hy (u := fun w => G (hemiDist (i b).coord w)) h1 h2 hev\n"
+  }
+ },
+ "master_text": {
+  "root": "/home/maxbrain/Dropbox/LeanArticles/",
+  "order": "lean_edits, report_edits; graduation; import; roadmap, the pairs of T-bbs-s7-radial-graph first; kb.",
+  "1_decisions": [],
+  "1_note": "No ruling needed.",
+  "2_curation": [],
+  "2_note": "None: no row changes, and the file is attached to none.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.CylindricalBasis\n",
+    "new": "import GX.Lorentz.CylindricalBasis\nimport GX.Lorentz.GraphReplace\n"
+   }
+  ],
+  "3_note": "The old line is kept, so the pair of T-bbs-s7-radial-graph on the same line applies before or after.",
+  "3_mark": "None.",
+  "4_strict_docstrings": [],
+  "4_note": "None is made false.",
+  "5_kb": [
+   {
+    "title": "To replace the graph of a sided surface by another one in a static chart: GraphReplace.exists_graph_replace, data GraphReplace.IsReplacement",
+    "body": "GX/Lorentz/GraphReplace.lean. f, g strict on the base ball, equal off a compact N, both graphs over N in the ball; no sign on g − f. The surface may be rough: only IsSided and the graph are used, and the ball need not be centred on it. The vertical map is piecewise linear in t (bend a b u v), with inverse bend a b v u, so the inverse is the replacement of g by f (IsReplacement.homeo_symm)."
+   },
+   {
+    "title": "Gluing a graph: ask the clauses of record over the closure of the changed set, not over the set",
+    "body": "GX/Lorentz/GraphReplace.lean, exists_corner_replacement: a corner along the edge of {g ≠ f} is invisible where g ≠ f. IsReplacement.moved is the closure. On a strict graph only the C¹ clause at the regular points is left (clausesAt_of_strict); a slope < 1 gives all the clauses (clausesAt_of_hasSlopeLT)."
+   },
+   {
+    "title": "To compose replacements of graphs upwards, finitely or infinitely many: GraphReplace.IsRaising, isPushChain, isPushRoom",
+    "body": "GX/Lorentz/GraphReplace.lean. Each replacement is a push step of amplitude 1 (isPushStep; isPushStep_dual downwards, for C.dual, the step only). Order of the choices: charts, balls, N, [a, b]; then the exhaustion function; then the bound of exists_room on the whole of |g − f|; then g. Two traps when the surfaces are rough: SlicePushOffSeq.isSpacelikeSurface_of_local asks every intermediate surface to be space-like, so compare the clauses at one point with clausesAt_congr; and SlicePush.IsGraphAt gives a ball that depends on the surface, while isPushRoom asks for one fixed beforehand."
+   },
+   {
+    "title": "The global static chart of the universal cover of AdS₃: GraphReplace.adsChart, isStaticChart_adsChart, isSector_adsChart",
+    "body": "GX/Lorentz/GraphReplace.lean. For explicit examples: adsSlice 0 is the graph of 0, and a function of the gnomonic coordinate gives a graph, whose slope is read by SlicePush.SlopeLT."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(GX.SlicePush.ClausesAt) where g ≠ f, h(S) is one.",
+    "new": "(GX.SlicePush.ClausesAt) over the closure of {g ≠ f}, h(S) is one."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the sides at the points where S is rough, IsSided.graph_iff being the only input there.",
+    "new": "Riskiest step: the sides at the points where S is rough, IsSided.graph_iff being the only input there. RESULT (audit AUDIT-1): true as titled, S rough or not, no sign on g − f: GX.GraphReplace.exists_graph_replace. The title first asked the clauses of record only where g ≠ f; that is false, g may have a corner along the edge of {g ≠ f} (exists_corner_replacement, in the universal cover of AdS₃), so the title now has the closure. On a strict graph only the C¹ clause at the regular points is left to check (clausesAt_of_strict); a slope < 1 gives all the clauses (clausesAt_of_hasSlopeLT). A replacement is a push step (IsReplacement.isPushStep, isPushStep_dual); an infinite sequence upwards: isPushRoom, exists_room."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "so m = max over {σ ≤ R} of |f| is < R.",
+    "new": "so m = max over {σ ≤ R} of |f| is < R. Two uses of GX.GraphReplace.exists_graph_replace on one ball e⁻¹(B) ⊆ O: the first leaves the sides and the graph of f₁ on B, which are the hypotheses of the second; the sides of S are GX.SlicePushOff.isSided_of_isAcausal, those of S′ give it acausal and achronal; the clauses over the closure of {g ≠ f} are clausesAt_of_hasSlopeLT at the regular points, clausesAt_of_strict on the line."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "u_{k+1} = M_{η_k}(u_k, w_k) in chart k.",
+    "new": "u_{k+1} = M_{η_k}(u_k, w_k) in chart k (one step for each chart, not for each cap: see CORRECTED below)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Infinite composition as in GX.SlicePushOffSeq.IsPushRoom, isSpacelikeSurface_of_local.",
+    "new": "Infinite composition: GX.GraphReplace.isPushRoom, then GX.SlicePushOffSeq.IsPushRoom.exists_limit and IsPushSeq.sided. CORRECTED (audit of T-bbs-s7-graph-replace, 2026-12-24) [r]. (a) isSpacelikeSurface_of_local asks every intermediate surface to be space-like, and here they are rough: compare the clauses of the limit at one point with those of a finite chain (clausesAt_congr, IsPushSeq.mem_image_iff), then isSpacelikeSurface_of_clausesAt. (b) Order of the choices. The supports K_k and φ come before the amplitudes, and exists_room bounds the whole of |g − f|, the height of the caps included, not only η_k. With one cap for each step this is circular: lower caps have smaller nuclei, so more caps are needed, so other supports. Instead one step for each chart of a locally finite family: chart, ball, N_k, [a_k, b_k], then φ, then the room; at step k, u_k being known, finitely many small caps over u_k whose nuclei cover the compact part N′_k of the base, g the iterated C¹ maximum. The centres of the caps are then not the centre of the chart. (c) isPushRoom asks S_k to be a graph on the ball of chart k, fixed beforehand; IsGraphAt gives a ball that depends on the surface. It follows from the sides. (d) Rough points: a point of S_k with the clauses of record keeps them at every later step, so it is enough that each z ∈ S be over N′_k at step k for one k; exists_room is for any continuous function, so apply it also to functions χ_k with compact supports, locally finite, equal to 1 on sets that cover S and to 0 off e_k⁻¹ of the part over N′_k, step j changing each by at most 2^(−j−2). Compiled by the auditor (lean-gx/campaign/T-bbs-s7-graph-replace/AUDIT-1.json, optional_source): (a) isSpacelikeSurface_limit, (c) exists_graph_of_isSided, the caps of (b) hasSlopeLT_radial_off_centre."
+   }
+  ],
+  "6_roadmap_after_the_other_audit": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "its chart is to be centred at a.",
+    "new": "its chart is to be centred at a, or else one sector of the chart contains the cap (hasSlopeLT_radial_off_centre, lean-gx/campaign/T-bbs-s7-graph-replace/AUDIT-1.json, optional_source)."
+   }
+  ],
+  "6_note": "Tried on a copy: the six pairs of lean-gx/campaign/T-bbs-s7-radial-graph/AUDIT-1.json, then mine, then the last one, whose old string exists only after hers. Each old string occurs once when it is applied, the file parses, and her six and my five give the same text in either order. With the title corrected the target can be set done; the status is the master's."
+ }
+}

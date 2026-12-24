@@ -20,7 +20,7 @@ ledger label is marked: this is the first bullet only of `bbsrem:itemize_spaceli
 * **`GX.CylindricalBasis.exists_isCylindrical_slab`**, the same with its data: in any
   neighbourhood `N` of `p` and any open `O ⊇ S₀`, a cylindrical `U ⊆ N` whose slices `S₋`, `S₊` bound an
   open slab `M′ ∋ p`, `M′ ≃ₜ S₀ × ℝ`, of closure in `O`. It is the slab of the second bullet; the
-  retraction of `M` is not here.
+  retraction of `M` is in `GX/Lorentz/CylindricalRetract.lean`.
 * `isSlicePair_of_isPushOffSeq`: the push-offs `GX.SlicePushOffSeq.IsPushOffSeq` are slices for
   `GX.CylindricalCaps.IsSlicePair`.
 * Instance: `nhds_hasBasis_isCylindrical_of_countable_components_instance`, `ℝ × HypPlaneCone θ`, the
@@ -38,7 +38,8 @@ ledger label is marked: this is the first bullet only of `bbsrem:itemize_spaceli
 
 ## SCOPE (disclosed)
 
-* **(a) The second bullet** (l.3037–3038) is not proved: the slab is here, not the retraction of `M`.
+* **(a) The second bullet** (l.3037–3038) is not proved here: the slab is, not the retraction
+  of `M`, for which see `GX.CylindricalRetract.itemize_spacelike_slice_through`.
 * **(b) `S₀ ≃ₜ T` is a hypothesis.** It does not follow from `M ≃ₜ T × ℝ` in general: the
   products with `ℝ` of a pair of pants and of a torus less a point are homeomorphic (by hand, not
   compiled).

@@ -11,7 +11,8 @@ DEC-292).
 `bbsrem:itemize_spacelike_slice_through` — `colI_v1.tex:3031` (not marked: by DEC-292 the
 statement of record is the paper's general one, for a singular spacetime homeomorphic to
 `S × ℝ` in which a space-like slice through `p` exists; the `M(S)` form proved here is an
-instance of it and does not mark the row; the general form is T-bbs-s7-cylindrical-general).
+instance of it and does not mark the row; for every particle structure see
+`GX.CylindricalRetract.itemize_spacelike_slice_through`).
 
 > Let $M$ be a singular spacetime homeomorphic to $S\times\mathbb R$ and let $p\in M$.
 > (`colI_v1.tex` l.3020–3021)
@@ -60,8 +61,8 @@ In namespace `GX.HypConeStructure`, for `[MetricSpace S] [Causal.GeodesicSpace S
 
 ## SCOPE (disclosed)
 
-* `M(S)` only. The paper's general singular spacetime (DEC-292, statement of record) is
-  T-bbs-s7-cylindrical-general; this file does not mark the row.
+* `M(S)` only. For the paper's general singular spacetime (DEC-292, statement of record) see
+  `GX/Lorentz/CylindricalRetract.lean`; this file does not mark the row.
 * The cylinders produced are the static cylinders `staticCyl p δ`; nothing is claimed of other
   cylindrical neighbourhoods.
 

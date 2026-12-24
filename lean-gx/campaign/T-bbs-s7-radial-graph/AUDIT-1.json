@@ -1,0 +1,224 @@
+{
+ "target": "T-bbs-s7-radial-graph",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The four parts of the title are proved, no hidden hypothesis, nothing vacuous, 0 sorry, standard axioms; no existing statement or proof is to change. Findings: two inexact sentences of the header, one of them naming a lemma that is not there; and three short lemmas that the consumers need to use M_η with a rough function, or with the function of a given surface.",
+ "further_round_needed": true,
+ "further_round_reason": "lean_edits add six short theorems written and compiled by this auditor, which nobody else has read. A short round: read those six statements and the changed lines of the header, rebuild. Nothing else is open. If the master declines the additions, edit 'cmin' in the header and SCOPE (b) must still be corrected.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean": {
+   "before": "f75d363e610f834af7d8e1d7110ae5011106b0294d8a64440efdbadf1022954f",
+   "after_lean_edits": "73bd8931b2d8c6568dc36a00cf606e10e7ea17c12119cd6924b336cc4cdf23e0"
+  },
+  "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json": {
+   "before": "45db9097c309c04eb6c94d73856b4dd4d3847d79a18edeef8a9b1e2634f9753f",
+   "after_report_edits": "370fa876ba03961aa35cd05748b8db13f21cba4cbc2eaf37d75fe8d93fb5868b"
+  }
+ },
+ "labels": [],
+ "labels_note": "Kind research: no ledger label, no mark in the file. Right.",
+ "checks": {
+  "1_part_1": "Unfolded: HasSlopeLT A e ν w₀ g y gives a sector chart whose base U contains y, and on U a C¹ function u of slope < 1 in the gnomonic coordinate with g = u ∘ i. Regular: hypotheses are a static chart about a and one regular point over a; the ball is chosen before G; G is asked C¹ and |G′| < 1 at the value d(y, a) only. The centre a must be the centre of the chart: enough, exists_isStaticChart_regular centres a chart at any regular point. Singular: every y ≠ apex under the domain. The base-ball form is not empty: the instance has a point other than the apex. deriv of a function that is not differentiable is 0 in Lean; this does not enter, ContDiffAt being a hypothesis beside |deriv| < 1.",
+  "1_part_2": "cmax η s t = t + softPos η (s − t), C¹ on ℝ², partial derivatives a and 1 − a with a in [0, 1], = max for |s − t| ≥ η, between max and max + η. Strictness for each pair of points. HasSlopeLT.cmax asks z in the domain of the chart and nothing more.",
+  "1_part_3": "Derivative, slope and a_c(σ) > σ checked against N69 § 3, the formula included. level_iff: 0 ≤ t ≤ π, |σ| < π/2. c needs no bound there.",
+  "1_part_4": "exists_capProfile is the title, with 0 < σ₁ said. The clauses F = a_c (all σ ≤ σ₁, negative σ included), F = δ, F > σ (all σ < δ) and |F′| < 1 (all of ℝ) are unrestricted.",
+  "1_precisions": "True: two sheets (level_iff_abs, level_past_sheet); no slope clause at a singular centre (now a lemma, not_hasSlopeLT_of_mem_sing); slope kept over the domain of the chart only, which costs the consumers nothing.",
+  "2_rough_u": "M_η(u, w), u only strict, w a cap. Strict: abs_cmax_sub_lt, singular centre included. Where w > u + η it equals w near the point, so the slope clause holds: true, but it was in no lemma (added: HasSlopeLT.congr, HasSlopeLT.cmax_of_lt). Where w ≤ u + η it exceeds u by at most η, as N69 § 4 uses; the file gave only max + η, that is u + 2η (added: cmax_le_add). M_η ≥ w, so the surface is above the nucleus: cmax_mem. Where u is good the clause is wanted for u as a function, while the consumer has a surface: the converse of HasSlopeLT.isGraphAt was inside the proof of HasSlopeLT.read only (added: hasSlopeLT_of_graph; checked by compiling that IsSpacelikeSurface gives its hypothesis).",
+  "2_profile": "Order: δ, σ₁, T, then c, then σ₂ and F. T = tanh η₀ is fixed before c, and the bound holds on all of [σ₁, π/2], where F can differ from a_c; at σ₁ alone, as in the title, it would need the monotonicity of the ratio. This is the order of T-bbs-s7-cone-slice. The formula tanh η = sin σ / sin t was checked by hand.",
+  "2_consumers": "T-bbs-s7-slice-flat: serves; the condition on ρ must leave room for η (roadmap pair). T-bbs-s7-cone-slice: serves; the level is to be taken in the future sheet, S₋⁰ is the graph of −F. T-bbs-s6-cauchy-smooth: serves with the added lemmas. The flat-topped caps are h − c · softPos η (σ − R); compiled: C¹, |slope| < 1 for 0 ≤ c < 1, = h for σ ≤ R − η, = h − c(σ − R) for σ ≥ R + η, derivative 0 at 0 for η < R.",
+  "3_instances": "exists_capProfile_instance: δ = 1, σ₁ = 1/2, T = tanh 5; by hand c = 0.004, η = 10⁻⁶ satisfy the three inequalities of isCapProfile_capFun and the bound. Regular: ũAdS₃, the centre included. Singular: a line point of cone angle π, with another point in the ball. Both have the maximum with a constant.",
+  "4_build": "lake env lean -DwarningAsError=true: scaffold file, no message; copy renamed by the graduation rules, no message; the same two with the lean_edits, no message. #print axioms on all 94 theorems and definitions, and on all 100 after the edits: propext, Classical.choice, Quot.sound. The one « sorry » of the file is in the header, « 0 sorry ». Header ends at character 4421, at 4792 after the edits. No other file of GX or lean-causal has a namespace RadialGraph.",
+  "5_prose": "The quotation of N69 § 3 is exact. The other docstrings and the REPORT are true but for the findings."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "scope": {
+  "ok": true,
+  "note": "git status: the dispatched file and the campaign directory. GraphReplace.lean and its campaign directory belong to another closer; the lean-causal and lean-lorentz paths to other loops."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean:30",
+   "what": "« the same names with `cmin` » is false for cmax_mono: there is no cmin_mono; and cmax_eq_max corresponds to cmin_eq_min.",
+   "fix": "cmin_mono added, the sentence corrected (lean_edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean:66",
+   "what": "« HasSlopeLT at a singular centre is not defined »: it is defined, and false for every function. The reason given, that no sector contains the point, was not stated as a lemma.",
+   "fix": "not_hasSlopeLT_of_mem_sing added, SCOPE (b) corrected (lean_edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean:787",
+   "what": "The slope clause of M_η is given only when both functions have it. T-bbs-s6-cauchy-smooth applies M_η to a rough u, and needs it where the cap wins; and a bound u + η, not u + 2η, where it does not.",
+   "fix": "HasSlopeLT.congr, HasSlopeLT.cmax_of_lt, cmax_le_add added (lean_edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean:405",
+   "what": "No lemma gives HasSlopeLT for the function f of a surface that is the graph of f, although T-bbs-s7-slice-flat and T-bbs-s6-cauchy-smooth apply HasSlopeLT.cmax to such an f.",
+   "fix": "hasSlopeLT_of_graph added (lean_edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json (kb_proposals 3)",
+   "what": "« The error is at most eta on the side away from the two functions » cannot be understood; the inequalities after it say the thing.",
+   "fix": "report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml (T-bbs-s7-radial-graph, T-bbs-s7-slice-flat)",
+   "what": "Title part (3) omits t ≥ 0 and σ < π/2; the condition ρ + δ′/c < R of slice-flat leaves no room for η.",
+   "fix": "master_text 6_roadmap."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "/-- **Slope `< 1` is read in any given sector chart**: `HasSlopeLT` says « in some sector »; over a\n",
+   "new": "/-- `HasSlopeLT` depends on the function near the point only. -/\ntheorem HasSlopeLT.congr {f g : X → ℝ} {y : X} (h : HasSlopeLT A e ν w₀ f y) (hfg : g =ᶠ[𝓝 y] f) :\n    HasSlopeLT A e ν w₀ g y := by\n  obtain ⟨Γ, U, i, hsec, hy, u, N, hN, hu, hf⟩ := h\n  obtain ⟨h1, h2⟩ := hu _ (hf _ hy).1\n  refine hasSlopeLT_of_sector hsec hy h1 h2 ?_\n  filter_upwards [hfg, hsec.isOpen.mem_nhds hy] with x hx hxU\n  rw [hx, (hf x hxU).2]\n\n/-- **At a singular foot `HasSlopeLT` is false**, for every function: no sector contains the foot. -/\ntheorem not_hasSlopeLT_of_mem_sing {g : X → ℝ} {z : M} (hz : z ∈ e.source) (hzs : z ∈ A.sing) :\n    ¬ HasSlopeLT A e ν w₀ g (e z).2 := by\n  rintro ⟨Γ, U, i, hsec, hzU, -⟩\n  exact hsec.notMem_sing hz hzU hzs\n\n/-- **The function of a `C¹` space-like graph has slope `< 1`**, at a regular point: the converse of\n`GX.SlicePush.HasSlopeLT.isGraphAt`. The hypothesis on `S` is the `C¹` clause of a space-like surface of\nrecord at `z`. -/\ntheorem hasSlopeLT_of_graph [Causal.GeodesicSpace X] {a : X} (hchart : IsStaticChart A e a ν w₀)\n    {S : Set M} {z : M} (hz : z ∈ e.source) (hzs : z ∉ A.sing) (hzS : z ∈ S)\n    (hS : ∃ Q : Set M, IsOpen Q ∧ z ∈ Q ∧ ∃ T : Set M, A.IsSpacelikeC1 T ∧\n      (S ∩ A.singᶜ) ∩ Q ⊆ T ∧ T ∩ Q ⊆ S ∩ A.singᶜ) {g : X → ℝ} {W : Set (ℝ × X)} (hW : W ∈ 𝓝 (e z))\n    (hg : ∀ p ∈ W, e.symm p ∈ S ↔ p.1 = g p.2) : HasSlopeLT A e ν w₀ g (e z).2 := by\n  obtain ⟨Q, hQ, hzQ, T, hT, h1, h2⟩ := hS\n  obtain ⟨Γ, U, i, hsec, hzU⟩ := hchart.sector z hz hzs\n  have h3 : A.IsSpacelikeC1 ((S ∩ Q) ∩ A.singᶜ) := IsSpacelikeC1.of_local fun w hw =>\n    ⟨Q, hQ, hw.1.2, T, hT, fun v hv => h1 ⟨⟨hv.1.1.1, hv.1.2⟩, hv.2⟩,\n      fun v hv => ⟨⟨(h2 hv).1, hv.2⟩, (h2 hv).2⟩⟩\n  obtain ⟨u, N, P, -, hu, hP, hzP, -, hPS⟩ := exists_sector_graph hsec h3 hz hzU ⟨hzS, hzQ⟩\n  obtain ⟨-, hzN, hzi⟩ := hPS _ hzP\n  have hz1 := hzi.1 (by rw [e.left_inv hz]; exact ⟨hzS, hzQ⟩)\n  obtain ⟨u1, u2⟩ := hu _ hzN\n  refine hasSlopeLT_of_sector hsec hzU u1 u2 ?_\n  have hc : ContinuousAt (fun x => ((u (i x).coord, x) : ℝ × X)) (e z).2 :=\n    (ContinuousAt.comp (f := fun x => (i x).coord) u1.continuousAt\n      (hsec.continuousOn.continuousAt (hsec.isOpen.mem_nhds hzU))).prodMk continuousAt_id\n  have he : ((u (i (e z).2).coord, (e z).2) : ℝ × X) = e z := Prod.ext hz1.symm rfl\n  have hPW : P ∩ W ∈ 𝓝 ((u (i (e z).2).coord, (e z).2) : ℝ × X) := by\n    rw [he]; exact inter_mem (hP.mem_nhds hzP) hW\n  filter_upwards [hc hPW] with x hx\n  exact ((hg _ hx.2).1 ((hPS _ hx.1).2.2.2 rfl).1).symm\n\n/-- **Slope `< 1` is read in any given sector chart**: `HasSlopeLT` says « in some sector »; over a\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "theorem cmax_add (η s t r : ℝ)",
+   "new": "theorem cmin_mono (hη : 0 < η) {s s' t t' : ℝ} (hs : s ≤ s') (ht : t ≤ t') :\n    cmin η s t ≤ cmin η s' t' :=\n  neg_le_neg (cmax_mono hη (neg_le_neg hs) (neg_le_neg ht))\n\n/-- Where `t` exceeds `s` by at most `η`, `M_η` exceeds `s` by at most `η`. -/\ntheorem cmax_le_add (hη : 0 < η) {s t : ℝ} (h : t ≤ s + η) : cmax η s t ≤ s + η := by\n  refine (cmax_mono hη le_rfl h).trans_eq ?_\n  rw [cmax_eq_max hη (by rw [sub_add_cancel_left, abs_neg, abs_of_pos hη]), max_eq_right (by linarith)]\n\ntheorem cmax_add (η s t r : ℝ)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "/-- **`m_η` keeps `HasSlopeLT`.** -/",
+   "new": "/-- **Where the second function wins by more than `η`, `M_η` has its slope clause**, whatever the first\none, which may be rough: there `M_η(f, g) = g`. -/\ntheorem HasSlopeLT.cmax_of_lt (hη : 0 < η) {f g : X → ℝ} {y : X} (hf : ContinuousAt f y)\n    (hg : HasSlopeLT A e ν w₀ g y) (hgc : ContinuousAt g y) (h : f y + η < g y) :\n    HasSlopeLT A e ν w₀ (fun x => RadialGraph.cmax η (f x) (g x)) y := by\n  refine HasSlopeLT.congr hg ?_\n  filter_upwards [(hf.add continuousAt_const).eventually_lt hgc h] with x hx\n  have hx : f x + η < g x := hx\n  rw [cmax_eq_max hη (by rw [abs_of_nonpos (by linarith)]; linarith), max_eq_right (by linarith)]\n\n/-- **`m_η` keeps `HasSlopeLT`.** -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "  `cmax_mono`, `abs_cmax_sub_lt` (strictness); the same names with `cmin`.\n",
+   "new": "  `cmax_mono`, `abs_cmax_sub_lt` (strictness); the same with `cmin` (`cmin_eq_min` for\n  `cmax_eq_max`). `cmax_le_add`: `M_η(s, t) ≤ s + η` if `t ≤ s + η`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "* **`GX.RadialGraph.HasSlopeLT.cmax`**, **`GX.RadialGraph.HasSlopeLT.cmin`**: slope `< 1` is kept.\n",
+   "new": "* **`GX.RadialGraph.HasSlopeLT.cmax`**, **`GX.RadialGraph.HasSlopeLT.cmin`**: slope `< 1` is kept.\n  `GX.RadialGraph.HasSlopeLT.cmax_of_lt`: one function rough, the other of slope `< 1` and larger by\n  more than `η`.\n* `GX.RadialGraph.hasSlopeLT_of_graph`: the function of a `C¹` space-like graph has slope `< 1`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "`GX.RadialGraph.HasSlopeLT.neg`; `GX.RadialGraph.hasSlopeLT_of_sector`.\n",
+   "new": "`GX.RadialGraph.HasSlopeLT.neg`, `….congr`;\n  `GX.RadialGraph.hasSlopeLT_of_sector`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/RadialGraph.lean",
+   "old": "* **(b) `HasSlopeLT` at a singular centre** is not defined (no sector contains it): there the statement\n  is strictness, `GX.RadialGraph.abs_comp_dist_sub_lt`.\n",
+   "new": "* **(b) `HasSlopeLT` at a singular centre** is false for every function, no sector containing it\n  (`GX.RadialGraph.not_hasSlopeLT_of_mem_sing`): there the statement is strictness,\n  `GX.RadialGraph.abs_comp_dist_sub_lt`.\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "f75d363e610f834af7d8e1d7110ae5011106b0294d8a64440efdbadf1022954f",
+   "new": "73bd8931b2d8c6568dc36a00cf606e10e7ea17c12119cd6924b336cc4cdf23e0"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "    \"GXScaffold.RadialGraph.abs_comp_dist_sub_lt\",\n",
+   "new": "    \"GXScaffold.RadialGraph.abs_comp_dist_sub_lt\",\n    \"GXScaffold.RadialGraph.not_hasSlopeLT_of_mem_sing\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "    \"GXScaffold.RadialGraph.cmax_mono\",\n",
+   "new": "    \"GXScaffold.RadialGraph.cmax_mono\",\n    \"GXScaffold.RadialGraph.cmin_mono\",\n    \"GXScaffold.RadialGraph.cmax_le_add\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "    \"GXScaffold.RadialGraph.HasSlopeLT.read\",\n",
+   "new": "    \"GXScaffold.RadialGraph.HasSlopeLT.cmax_of_lt\",\n    \"GXScaffold.RadialGraph.hasSlopeLT_of_graph\",\n    \"GXScaffold.RadialGraph.HasSlopeLT.congr\",\n    \"GXScaffold.RadialGraph.HasSlopeLT.read\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "since a sector contains no singular foot; the statement",
+   "new": "since a sector contains no singular foot (not_hasSlopeLT_of_mem_sing); the statement"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "HasSlopeLT over other points of the base says nothing about M.\"",
+   "new": "HasSlopeLT over other points of the base says nothing about M. When one function is only strict (T-bbs-s6-cauchy-smooth), M_eta has the slope clause where the other one is larger by more than eta (HasSlopeLT.cmax_of_lt), and it exceeds the rough one by at most eta where the other one does (cmax_le_add; cmax_mem alone gives 2 eta).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-radial-graph/REPORT.json",
+   "old": "they keep strictness and HasSlopeLT. The error is at most eta on the side away from the two functions: max <= cmax <= max + eta, min - eta <= cmin <= min.",
+   "new": "they keep strictness and HasSlopeLT, and max <= cmax <= max + eta, min - eta <= cmin <= min."
+  }
+ ],
+ "master_text": {
+  "root": "/home/maxbrain/Dropbox/LeanArticles/",
+  "order": "lean_edits, report_edits, the short second round, then graduation, import, roadmap, kb.",
+  "1_decisions": [],
+  "1_note": "No ruling needed.",
+  "2_curation": [],
+  "2_note": "None: no row changes status, and the file is attached to none.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.CylindricalBasis\n",
+    "new": "import GX.Lorentz.CylindricalBasis\nimport GX.Lorentz.RadialGraph\n"
+   }
+  ],
+  "3_note": "T-bbs-s7-cylindrical-general and T-bbs-s7-graph-replace may use the same anchor; the order of the imports is free. RadialGraph imports GX.Lorentz.SlicePush only.",
+  "3_mark": "None.",
+  "4_strict_docstrings": [],
+  "4_note": "None: no strict docstring is made false or announces this target.",
+  "5_kb": [
+   {
+    "title": "Two functions of slope < 1 in a static chart: read both in one sector, RadialGraph.HasSlopeLT.read; prove HasSlopeLT at one point, RadialGraph.hasSlopeLT_of_sector",
+    "body": "GX/Lorentz/RadialGraph.lean. SlicePush.HasSlopeLT says « in some sector ». HasSlopeLT.read gives the C¹ function in any sector that contains the foot of a point of the chart. To prove HasSlopeLT, one point of one sector is enough (hasSlopeLT_of_sector): the condition is open. From a surface: hasSlopeLT_of_graph, the converse of SlicePush.HasSlopeLT.isGraphAt, asks only the C¹ clause at the point. At a singular foot HasSlopeLT is false for every function (not_hasSlopeLT_of_mem_sing); there use strictness. These lemmas are in the namespace GX.RadialGraph.HasSlopeLT, so dot notation on a hypothesis does not find them: write the full name."
+   },
+   {
+    "title": "A radial graph G(d(x, a)) in a static chart has slope < 1 where |G′| < 1: RadialGraph.exists_ball_hasSlopeLT_radial_regular, hasSlopeLT_radial_singular",
+    "body": "GX/Lorentz/RadialGraph.lean. The centre a is the centre of the chart. If a point over a is regular: a ball chosen before G, any base, a included if G′(0) = 0. Over SphHemiCone α, a the apex: every y ≠ apex under the domain, no ball. Strictness, a included, singular or not, in any metric space: abs_comp_dist_sub_lt."
+   },
+   {
+    "title": "The C¹ maximum and minimum: RadialGraph.cmax, cmin; a flat-topped cap is h − c · softPos η (σ − R)",
+    "body": "GX/Lorentz/RadialGraph.lean. Explicit, through max(0, x)². cmax = max where the arguments differ by η or more; max ≤ cmax ≤ max + η, min − η ≤ cmin ≤ min. They keep strictness (abs_cmax_sub_lt) and HasSlopeLT (HasSlopeLT.cmax). With one function rough: slope where the other is larger by more than η (HasSlopeLT.cmax_of_lt), and cmax ≤ s + η where t ≤ s + η (cmax_le_add; cmax_mem would give 2η). softPos η is 0 before −η and the identity after η, with derivative softWeight η in [0, 1]."
+   },
+   {
+    "title": "The profile of a cap, a level of the Lorentzian distance near the axis then t = δ: RadialGraph.eventually_exists_isCapProfile",
+    "body": "GX/Lorentz/RadialGraph.lean. levelAngle c σ = arccos(cos c cos σ). σ₁ in ]0, δ[ and T < 1 are chosen first, then any small c, then σ₂ and F; sin σ / sin F(σ) > T on all of [σ₁, π/2], so F differs from the level only far from the axis. The equation cos t / cos σ = cos c is the graph of levelAngle c for 0 ≤ t ≤ π only; without the sign it has a past sheet (level_iff_abs)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(3) a_c(σ) = arccos(cos c · cos σ), 0 < c < π/2: slope in [0, 1[, a_c(σ) > σ, and the graph t = a_c(σ) is {cos t / cos σ = cos c};",
+    "new": "(3) a_c(σ) = arccos(cos c · cos σ), 0 < c < π/2: slope in [0, 1[ for 0 ≤ σ ≤ π, a_c(σ) > σ for σ < π/2, and the graph t = a_c(σ) is {cos t / cos σ = cos c, 0 ≤ t ≤ π} for |σ| < π/2;"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "If (1) at a general centre is heavy, a chart centred at a is enough for the consumers.\"",
+    "new": "If (1) at a general centre is heavy, a chart centred at a is enough for the consumers. RESULT (audit AUDIT-1): the four parts are proved, GX/Lorentz/RadialGraph.lean. (1) GX.RadialGraph.exists_ball_hasSlopeLT_radial_regular (a chart about a, a under a regular point, any base) and hasSlopeLT_radial_singular (every y ≠ apex under the domain, no ball); at a singular centre HasSlopeLT is false for every function and the statement is strictness, abs_comp_dist_sub_lt. (2) cmax, cmin: HasSlopeLT.cmax, HasSlopeLT.cmin at the foot of a point of the chart; HasSlopeLT.cmax_of_lt when one function is rough; hasSlopeLT_of_graph gives the slope clause of the function of a C¹ space-like graph. (3) levelAngle; without t ≥ 0 the level {cos t / cos σ = cos c} has two sheets (level_iff_abs). (4) eventually_exists_isCapProfile: σ₁ ∈ ]0, δ[ and T < 1 first, then every small c > 0, then σ₂ and F, with sin σ / sin F(σ) > T on all of [σ₁, π/2].\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "down, over {σ < R} where f₁ = δ′: f₂ the C¹ minimum of f₁ and g₂, g₂ = 0 on {σ ≤ ρ}, then of slope c, ρ + δ′/c < R.",
+    "new": "down, over {σ < R} where f₁ = δ′: f₂ the C¹ minimum m_η of f₁ and g₂, g₂ = 0 on {σ ≤ ρ}, then of slope c, g₂ ≥ δ′ + η before σ = R (ρ + (δ′ + η)/c < R, with room for the rounding of g₂)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the edge first, then c with c R′ > max |f| there, then R.\"",
+    "new": "the edge first, then c with c R′ > max |f| there, then R. After T-bbs-s7-radial-graph (its audit, 2026-12-24) [r]: GX.RadialGraph.cmax and cmin are the two operations; they are exactly the maximum and the minimum where the arguments differ by η, so g₁ ≤ f − η near the edge. The rounded profiles are h ∓ c · softPos η (σ − R), flat for σ ≤ R − η, of slope ∓c for σ ≥ R + η (compiled by the auditor: C¹, |slope| ≤ c). The slope clause of f itself at the regular points is hasSlopeLT_of_graph; then HasSlopeLT.cmax, HasSlopeLT.cmin. At the points of the line only strictness is asked: abs_comp_dist_sub_lt, abs_cmax_sub_lt, abs_cmin_sub_lt.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "no Schoenflies theorem. The definition « cylindrical for a relation » is of T-bbs-s7-surgery-cor, whose ruling is not needed to prove this. May take two dispatches (the surfaces; the ball). Riskiest step: S₊⁰ ≃ₜ ℂ.\"",
+    "new": "no Schoenflies theorem. The definition « cylindrical for a relation » is of T-bbs-s7-surgery-cor, whose ruling is not needed to prove this. May take two dispatches (the surfaces; the ball). Riskiest step: S₊⁰ ≃ₜ ℂ. After T-bbs-s7-radial-graph (its audit, 2026-12-24) [r]: F is from GX.RadialGraph.eventually_exists_isCapProfile. Order of the choices: η₀ from the collar, T = tanh η₀, σ₁ ∈ ]0, δ[, then any small c, then σ₂ and F; for every σ in [σ₁, π/2], not at σ₁ only, sin σ / sin F(σ) > T, so F ≠ a_c only over {η > η₀}. The level is the graph of a_c for 0 ≤ t ≤ π only (level_iff): say « in I⁺(p₀) », the equation cos t / cos σ = cos c alone has a second sheet; S₋⁰ is the graph of −F (HasSlopeLT.neg). Slope at y ≠ apex: hasSlopeLT_radial_singular, any cone angle, 2π included; at a ray over a cone point only strictness, abs_comp_dist_sub_lt; at a regular ray exists_ball_hasSlopeLT_radial_regular with deriv_levelAngle_zero.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: the bookkeeping of the rough points in the infinite sequence.\"",
+    "new": "Riskiest step: the bookkeeping of the rough points in the infinite sequence. After T-bbs-s7-radial-graph (its audit, 2026-12-24) [r]: one step is there. M_η = GX.RadialGraph.cmax, strict if u_k and w_k are (abs_cmax_sub_lt). Slope clause of u_{k+1}: where w_k > u_k + η_k, u_k rough or not, HasSlopeLT.cmax_of_lt; where u_k is good, hasSlopeLT_of_graph (its hypothesis is the C¹ clause of GX.SlicePush.ClausesAt) and HasSlopeLT.cmax. Where w_k ≤ u_k + η_k, u_{k+1} ≤ u_k + η_k: cmax_le_add; max ≤ M_η ≤ max + η alone gives 2 η_k. u_{k+1} ≥ w_k by cmax_mem. The cap is h − c · softPos η (σ − R), flat for σ ≤ R − η; its chart is to be centred at a.\""
+   }
+  ],
+  "6_note": "Texts only; the statuses are the master's. T-bbs-s7-surgery-cor needs no change. NOTES-3+1.md N69 needs no edit: there the level is taken in I⁺(p)."
+ }
+}

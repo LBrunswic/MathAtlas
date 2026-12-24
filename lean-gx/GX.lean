@@ -408,6 +408,9 @@ import GX.Lorentz.SlicePushOff
 import GX.Lorentz.SlicePushOffNoncompact
 import GX.Lorentz.CylindricalCaps
 import GX.Lorentz.CylindricalBasis
+import GX.Lorentz.CylindricalRetract
+import GX.Lorentz.GraphReplace
+import GX.Lorentz.RadialGraph
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

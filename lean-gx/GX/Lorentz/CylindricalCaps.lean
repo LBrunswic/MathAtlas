@@ -56,7 +56,8 @@ DEC-292). No ledger label is marked: this is the first bullet of
   (`nhds_hasBasis_isCylindrical_of_countable_components`), by the theorems for given surfaces.
 * **(b) The second bullet** of the remark (l.3037–3038, the retract) is not here. `IsSlicePair`, and so
   `exists_isCylindrical_pushOff`, keeps neither the slab nor `S₋ ⊆ I⁻(S₀)`, `S₀ ⊆ I⁻(S₊)`: with them, for
-  the same `S±`, see `exists_isCylindrical_slab` in `GX/Lorentz/CylindricalBasis.lean`.
+  the same `S±`, see `exists_isCylindrical_slab` in `GX/Lorentz/CylindricalBasis.lean`; for the retraction,
+  `GX/Lorentz/CylindricalRetract.lean`.
 * **(c) `S₋` and `S₊`** are space-like surfaces of record, as `IsCylindrical` asks; that they are Cauchy
   surfaces is not claimed.
 * **(d) Polar coordinates** are a hypothesis for given surfaces. A static chart whose base is known only
