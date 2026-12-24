@@ -6,7 +6,7 @@ import GX.BBS.AcausalSlice
 
 Target `T-bbs-s6-time-across-lines` (`roadmap/roadmap.toml`, paper `bbs`; route `papers/bbs/NOTES-3+1.md` N71 § 2). It is
 the second sentence of `bbslem:singstable` (`colI_v1.tex` l.2422–2427). No label is marked: the first sentence, on stable
-causality, is another target (`T-bbs-s6-stable`); so is the smoothness on the lines (`T-bbs-s6-time-smooth-lines`).
+causality, is another target (`T-bbs-s6-stable`); the smoothness on the lines is in `GX.TimeSmoothLines`.
 `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**,
 standard axioms only; no cited theorem.
 
@@ -64,7 +64,7 @@ strict near `z`; the sum of countably many steps is the time function.
   increases strictly. A continuous `T` would be constant along the null segment from `(1, 0, y)` to `(3/2, −1/2, y)`.
 * **(b) On the lines** `T` is continuous and strictly increasing, and no smoothness of `T` is claimed there. The text asks
   more: l.2426 prints « a smooth time function » on `M`, and l.2404–2405 give `M` a differentiable structure, the lines
-  included. DEC-339 (a) reads an undefined « ≈ » and does not apply. What is left is `T-bbs-s6-time-smooth-lines`.
+  included. DEC-339 (a) reads an undefined « ≈ » and does not apply. It is proved in `GX.TimeSmoothLines`.
 * **(c) « Time function »** is not `Causal.Causality.IsTimeFunction` alone, which asks a strict increase along the
   time-like curves only (DEC-259 (c)). The functions on `M` found here are both.
 * **(d) Repeated text.** The proof of `exists_timeStep_of_isSided` is that of `GX.TimeStep.exists_timeStep_of_isCap`, which

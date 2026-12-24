@@ -1,0 +1,143 @@
+{
+ "target": "T-bbs-s6-metric-time-smooth",
+ "auditor_round": 2,
+ "independent_of": "AUDIT-1 (not read)",
+ "verdict": "major",
+ "decision": "HOLD",
+ "verdict_scope": "The major finding is against bucket A and against status « closed » in REPORT.json. The Lean file is correct, and can graduate as it is, unmarked, with the row partial.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean": "184a27dc87720b14d3ce6d3875c9922277ee8e2fb934d75077e1c16dea4d151e"
+ },
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Stably causal => time function, and the smoothness of S: at least the paper, in every usual class of curves. Time function => stably causal, and time function => smooth one: the time function assumed is strict along IsCausalCurveOn, a class that contains the C^1 causal curves and is not proved equivalent to them, nor to the class of [beem]. No mark is in the file, rightly."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 4-7 lake env lean, also with -DwarningAsError=true: no message. #print axioms on the thirteen declarations of the REPORT, on a copy in mktemp -d with the edits below applied: propext, Classical.choice, Quot.sound. lake build was not run, by instruction."
+ },
+ "tex_reading": {
+  "asserts": [
+   "(A) time function => stably causal",
+   "(B) stably causal => time function",
+   "(C) time function => smooth time function (l.2395-2398)"
+  ],
+  "readings": [
+   {
+    "word": "Lorentzian manifold",
+    "text": "no regularity, separation, countability, dimension or boundary printed",
+    "lean": "C^∞, Hausdorff, second countable, finite dimension, no boundary",
+    "verdict": "usual sense; a sentence in the ruling is enough"
+   },
+   {
+    "word": "time orientation",
+    "text": "printed at l.497 for spacetimes, not in the theorem; needed by « future oriented », l.2376",
+    "lean": "V, a continuous time-like field",
+    "verdict": "a sentence is enough. Checked by hand: the quotient of dx² − dt² by (t, x) ↦ (−t, x + 1) is stably causal, with witness dx² − 2dt², and has no time orientation"
+   },
+   {
+    "word": "time function",
+    "text": "« maps », strictly increasing; « continuous » is not printed",
+    "lean": "Continuous T",
+    "verdict": "ruled, DEC-340 (a). Checked by hand: the example of TimeAcrossLines.lean, SCOPE (a), is right, so (A) and (C) are false for discontinuous T. This belongs in the paper findings of this row"
+   },
+   {
+    "word": "causal curve",
+    "text": "l.2376 « any future oriented causal curve », no class; l.1027 « as usually »; l.2266 « usual notions »",
+    "lean": "IsCausalCurveOn: continuous, locally chronological for every wider metric, stops allowed",
+    "verdict": "stronger than the C^1 reading in (B) and in the conclusion of (C); a stronger hypothesis in (A) and (C). Not lifted by a compiled theorem"
+   },
+   {
+    "word": "stably causal",
+    "text": "l.2389-2391",
+    "lean": "C^∞ witness g', no periodic C^1 time-like curve",
+    "verdict": "faithful; the C^1 class is proved equivalent to the piecewise C^1 and C^∞ ones in TimelikeCorners.lean"
+   },
+   {
+    "word": "smooth",
+    "text": "not defined",
+    "lean": "C^∞ on all of X, and dS(v) > 0 on the future causal v",
+    "verdict": "faithful, more than printed"
+   }
+  ],
+  "source": "[beem] is not in the repository, and I did not consult it. From memory, to be checked: it uses continuous time functions and continuous causal curves, two near points being joined by a smooth causal curve in a convex neighbourhood. That class too is contained in IsCausalCurveOn, and the converse is not compiled, so the same gap is there."
+ },
+ "vacuity": {
+  "ok": true,
+  "notes": "wave_corner_stabletime has all the hypotheses, cones that vary (wave_cones_vary) and a time function not differentiable on x = 0. nullCylinder_stabletime: hypotheses true, both sides false. IsCausalCurveOn is not made empty of content by a lack of wider metrics: exists_dominates."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean:391-395 (hypothesis from GX/Lorentz/TemporalMetric.lean:509-520)",
+   "what": "In « time function => stably causal » and « when a time function exists, there is a smooth one », the hypothesis is strictness along every curve of IsCausalCurveOn. A referee who reads causal curves as C^1 or piecewise C^1, or as in [beem], gets a formally weaker theorem in these two of the three assertions. That the two hypotheses are the same is stated « by hand » in DEC-340 (b), in SCOPE (d) and in the REPORT, choice (4). It is a mathematical claim, not a choice of definition, so a ruling cannot supply it. The hypothesis is really used: MetricCaps.lean:761 applies it to a limit curve, of which only continuity and the wider cones are known.",
+   "fix": "Mathematics: prove isTimeFunction_of_arcs (key « lift »). It is the only missing lemma."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json, labels[0].status",
+   "what": "« closed », while its own not_proved lists the equivalence of the two hypotheses.",
+   "fix": "« partial » until the lemma is compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean:59-62, 75-78, 389",
+   "what": "The checklist ticks « causal curve » and « when a time function exists » without the warning that SCOPE (d) carries, and the docstring says « in the printed notions ». « This needs convex neighbourhoods » is too strong: see lift.proof.",
+   "fix": "The edits below, if the file graduates before the lemma is proved. If the lemma is proved, SCOPE (d) should cite it instead."
+  },
+  {
+   "severity": "minor",
+   "where": "curation of bbsthm:stabletime (not written by the closer)",
+   "what": "The finding on « continuous » (l.2375-2376 with l.2395-2398) must be on this row, as the REPORT says.",
+   "fix": "Copy it from the row bbslem:singstable."
+  }
+ ],
+ "lift": {
+  "kind": "mathematics, then a sentence",
+  "missing_lemma": "theorem isTimeFunction_of_arcs [FiniteDimensional ℝ E] [BoundarylessManifold I X] [T2Space X] [SigmaCompactSpace X]\n    (hV : g.IsTimeOrientation V) {T : X → ℝ} (hT : Continuous T)\n    (h : ∀ (c : ℝ → X) (y z : X), g.IsCausalArc V univ c y z → T y < T z) : g.IsTimeFunction V T",
+  "consequence": "theorem stabletime_arcs [FiniteDimensional ℝ E] [BoundarylessManifold I X] [T2Space X] [SecondCountableTopology X]\n    (hV : g.IsTimeOrientation V) : g.IsStablyCausal ↔ ∃ T : X → ℝ, Continuous T ∧\n      ∀ (c : ℝ → X) (y z : X), g.IsCausalArc V univ c y z → T y < T z := by\n  haveI : LocallyCompactSpace X := Manifold.locallyCompact_of_finiteDimensional I\n  exact ⟨fun h => ((bbsthm_stabletime hV).1.1 h).imp fun _ hT => ⟨hT.1, fun _ _ _ hc => hT.lt_of_arc hV hc⟩,\n    fun ⟨_, h1, h2⟩ => (bbsthm_stabletime hV).1.2 ⟨_, isTimeFunction_of_arcs hV h1 h2⟩⟩",
+  "consequence_checked": "Both typecheck after the file; stabletime_arcs follows from the lemma, which was left as sorry in the scratch copy. isTimeFunction_of_arcs with IsTimeFunction.exists_smooth gives the smooth function as well. A class of curves between the C^1 arcs and IsCausalCurveOn is then covered in both directions.",
+  "proof": [
+   "By hand, not compiled. No geodesics or convex neighbourhoods. Work in one chart near p, constants C local, V = e_0 at p, curves parametrised by t.",
+   "0. For a curve c of IsCausalCurveOn, the chords c(t) - c(s) lie, for every g' > g, in the cones of g' (IsCausalCurveOn.eq_or_chron, Chron.chord_mem); letting g' tend to g, a chord inside a ball of radius r about p lies in the closed cone of g_p widened by C r. So c, parametrised by t, is Lipschitz.",
+   "1. T does not decrease along c. Cut [s, t] in N equal pieces and replace each chord w_i by w_i + eps_i e_0, with eps_i = C(1/N + D_i), D_i the displacement already made. The segments are future time-like for g, and D_N = O(1/N) by Gronwall. So T(c s) < T(q_N), q_N -> c(t), and T is continuous.",
+   "2. If T(c s) = T(c t) for some s < t with c(s) != c(t), T is constant on c([s, t]), so no point of c([s, t]) is joined to a later one by a chain of future time-like arcs of g.",
+   "3. Then c is C^1. Let u1, u2 be the mean velocities (1, y1), (1, y2) of c on [s - r, s] and [s, s + r]. They are in the cone widened by C r, and |(y1 + y2)/2|^2 = (|y1|^2 + |y2|^2)/2 - |y1 - y2|^2/4 for g_p = |dy|^2 - dt^2. If |y1 - y2|^2 > C' r, the straight segment from c(s - r) to c(s + r) is time-like for g, against 2. So |u1 - u2| <= C'' sqrt(r); summing over r, r/2, r/4, ... the mean velocities converge uniformly, and c is C^{1,1/2}, with a causal future velocity.",
+   "4. So c is a C^1 causal arc from c(s) to c(t), and T(c s) < T(c t) by hypothesis: contradiction. From local to global by a finite chain; stops are removed by the parameter t."
+  ],
+  "then_ruling": "After the lemma, a ruling on these conventions is enough for A: manifold = Hausdorff, second countable, finite dimension, no boundary; a time orientation is part of the data; smooth = C^∞; continuous, DEC-340 (a).",
+  "without_the_lemma": "A sentence alone would only allow A « in the reading DEC-340 (b) », with (A) and (C) not certified for C^1 curves said on the public row. I do not recommend it for « certified in full »."
+ },
+ "edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "| « when a time function exists » | ✓ nothing more is asked: not that `g` is stably causal |",
+   "new": "| « when a time function exists » | ⚠ not asked: that `g` is stably causal; but the time function is strict along the wide class `IsCausalCurveOn`, a hypothesis more in form than along the `C¹` curves, see (d) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "| « causal curve » | ✓ `IsCausalCurveOn`, the reading DEC-340 (b), see (d) |",
+   "new": "| « causal curve » | ⚠ `IsCausalCurveOn`, the reading DEC-340 (b): wider in form than the `C¹` curves, so more in the conclusion and a hypothesis more in « time function ⇒ », see (d) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "  arcs is a time function here. This needs convex neighbourhoods and is not proved.",
+   "new": "  arcs is a time function here. This is not proved, so « time function ⇒ stably causal » and « time function ⇒ smooth one »\n  are not claimed for a `T` that is only known to be strict along the `C¹` curves."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "/-- **The theorem of l.2394–2398** (`bbsthm:stabletime`), in the printed notions: `g` is stably causal if and only if it has a\ntime function;",
+   "new": "/-- **The theorem of l.2394–2398** (`bbsthm:stabletime`), in the readings DEC-336 and DEC-340: `g` is stably causal if and only if it has a\ntime function;"
+  }
+ ],
+ "edits_checked": "Each old text occurs once; with all of them applied the file compiles.",
+ "scope_check": "git status --short shows only the campaign directory and scaffold/GXScaffold/Lorentz/.",
+ "further_round_needed": true,
+ "further_round": "After isTimeFunction_of_arcs: its statement, its axioms, and the texts. The present theorem and its proof need no new reading if the file's Lean is unchanged."
+}

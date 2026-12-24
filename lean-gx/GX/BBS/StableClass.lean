@@ -134,7 +134,8 @@ def IsStablyCausalIn (𝒦 : StableClass M) (g : Causal.Causality M) : Prop :=
 /-- DEC-270: the cited theorem [BEE96] (`bbsthm:stabletime`), asked of the members of `𝒦` only, as a
 **named hypothesis** (a `def`, never an axiom). **Do not assume it for smooth metrics: it is false on `ℝ × 𝕊¹`**, since
 `IsTimeFunction` may be constant along light-like curves (SCOPE (b)). The input of record is
-`GX.MetricDomination.StableTimeStrictIn 𝒦` (`GX/Lorentz/TemporalMetric.lean`, DEC-340). -/
+`GX.MetricDomination.StableTimeStrictIn 𝒦` (`GX/Lorentz/TemporalMetric.lean`, DEC-340). For the smooth metrics of a manifold,
+not for a class, the theorem is proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342). -/
 def BEE96StableTimeIn (𝒦 : StableClass M) : Prop :=
   ∀ g : Causal.Causality M, 𝒦.mem g → (IsStablyCausalIn 𝒦 g ↔ ∃ T : M → ℝ, g.IsTimeFunction T)
 

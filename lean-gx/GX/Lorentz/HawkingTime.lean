@@ -67,7 +67,7 @@ No geodesic and no limit curve.
   `g + k V♭²`, with a continuous `k`, is a continuous Riemannian metric, so each component of `X` is metrizable, connected
   and locally compact, so second countable, and a time function is made component by component. Not proved here.
 * (b) Not here: « time function ⇒ stably causal » and « there is a smooth time function » (l.2395–2398), so
-  `StableTimeTheorem` is not proved. For a smooth function with `dT ≠ 0` on the causal vectors see
+  `StableTimeTheorem` is not proved here; it is in `GX/Lorentz/MetricTimeSmooth.lean`. For a smooth function with `dT ≠ 0` on the causal vectors see
   `isStablyCausal_of_temporal`.
 * (c) « Stably causal » cannot be left out: on `ℝ × 𝕊¹`, `−du dv` has no time function
   (`GX.MetricDomination.nullCylinder_no_isTimeFunction`).

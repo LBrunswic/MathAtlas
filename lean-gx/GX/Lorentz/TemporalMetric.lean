@@ -65,11 +65,13 @@ part of `bbsthm:stabletime` (`colI_v1.tex` l.2394–2398) in the printed notions
 * **(a) The class of the curves.** [beem] asks, near each point, `c s ≤ c t` by a causal curve in a convex neighbourhood. By
   hand: the same class, but for the stops, on a Hausdorff, second countable manifold of finite dimension without boundary,
   a limit of the relations `≪` of the `g′ ≻ g` in a convex neighbourhood being `≤`. This needs geodesics and is not
-  proved. Proved: the arcs, their limits, the velocities. If `g` had no wider metric the condition would be empty;
+  proved. For the time functions it is not needed: strictly increasing along the `C¹` arcs or along this class is the same,
+  `isTimeFunction_iff_arcs` (`GX/Lorentz/MetricArcs.lean`). Proved: the arcs, their limits, the velocities. If `g` had no wider metric the condition would be empty;
   `exists_dominates` excludes it for `X` of finite dimension, Hausdorff and σ-compact, `exists_dominates_val` for a `C^∞` field `V`.
 * **(b) Continuous.** Without it the theorem is false, by hand: `GX/Lorentz/TimeAcrossLines.lean`, SCOPE (a).
 * **(c)** A `C^∞` time function may have `dT(v) = 0` somewhere (`t³` on the line), so « time function, `C^∞` ⇒ stably causal »
-  is not proved here; nor is the existence of a smooth one. « Stably causal ⇒ time function » is proved in
+  is not proved here; nor is the existence of a smooth one, which is `IsTimeFunction.exists_smooth`
+  (`GX/Lorentz/MetricTimeSmooth.lean`). « Stably causal ⇒ time function » is proved in
   `GX/Lorentz/HawkingTime.lean` (`IsStablyCausal.exists_isTimeFunction`).
 * **(d) `GX.bbsrem_stablecausal`** uses « stably causal ⇒ time function » alone, which is not refuted, but assumes the
   equivalence. So it says nothing for a class with the Causality of the null cylinder; and its conclusion is weaker than
@@ -1477,7 +1479,8 @@ def printedClass [BoundarylessManifold I X] : GX.StableClass X where
 
 /-- **The cited theorem in the printed notions** (l.2394–2396), its first sentence, for the manifold `X`: a time-oriented
 Lorentzian metric is stably causal if and only if it has a time function, strictly increasing along every causal curve.
-This is the right input, in the place of `GX.BEE96StableTimeIn`; a `def`, not proved here and never an axiom. To be used for
+This is the right input, in the place of `GX.BEE96StableTimeIn`; a `def`, proved in `GX/Lorentz/MetricTimeSmooth.lean`
+(`stableTimeTheorem`). To be used for
 `X` Hausdorff, second countable, without boundary, of finite dimension; nothing is claimed for the others. One half is
 `isStablyCausal_of_temporal` when the time function is `C^∞` with `dT > 0` on the future causal vectors; the other, for
 these `X`, is `IsStablyCausal.exists_isTimeFunction` (`GX/Lorentz/HawkingTime.lean`). -/

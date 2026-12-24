@@ -424,6 +424,8 @@ import GX.Lorentz.TimelikeCorners
 import GX.Lorentz.TemporalMetric
 import GX.Lorentz.HawkingTime
 import GX.Lorentz.MetricCaps
+import GX.Lorentz.MetricTimeSmooth
+import GX.Lorentz.MetricArcs
 import GX.BBS.ConeSliceSmooth
 import GX.Lorentz.CauchySmoothing
 import GX.Lorentz.TimeStep
@@ -438,6 +440,7 @@ import GX.BBS.AcausalSlice
 import GX.BBS.SurgerySlice
 import GX.Lorentz.SliceHomotopy
 import GX.Lorentz.TimeAcrossLines
+import GX.Lorentz.TimeSmoothLines
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

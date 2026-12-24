@@ -1,0 +1,199 @@
+{
+ "target": "T-bbs-s6-metric-time-smooth",
+ "auditor_round": 3,
+ "verdict": "minor",
+ "decision": "A",
+ "decision_reason": "The major finding of AUDIT-2 is lifted: isTimeFunction_of_arcs is proved, with the statement asked for. The remaining findings are on prose. A holds once the edits, DEC-342 and the replacements below are applied, both files graduating together.",
+ "mark": {
+  "on": "GX.MetricDomination.LorentzMetric.bbsthm_stabletime",
+  "why": "It uses the notion of record (DEC-340) and has the stronger conclusion, dS(v) > 0 included. isTimeFunction_iff_arcs makes it the same theorem as bbsthm_stabletime_arcs. One mark is enough: bbsthm_stabletime_arcs stays unmarked and is among the decls of the row, as the check of the reading. MetricTimeSmooth.lean must not graduate without MetricArcs.lean, which its header cites."
+ },
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "In the readings DEC-336, DEC-340, DEC-342. The mark is already in the file on disk; DEC-342 is not yet in the register."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "taskset -c 4-7 lake env lean -DwarningAsError=true: both files as on disk, and copies of both with the edits below: no message. MetricArcs was compiled against the scaffold olean of MetricTimeSmooth of 10:52, older than the last header edits; the Lean code is the same. #print axioms on ten declarations, the theorem, its arc form, the lemmas and the instances: propext, Classical.choice, Quot.sound. All the decls of the row exist. No lake build."
+ },
+ "reading_of_MetricArcs": {
+  "class_of_arcs": "IsCausalArc: c is C^1 on [0, 1], one-sided at the ends, its velocity is never zero, causal and future at every point. IsArcTimeFunction: T continuous, T ∘ c strictly increasing on [0, 1] for all such c.",
+  "theorem": "isTimeFunction_iff_arcs is a true equivalence, for one and the same T; no stable causality and no smoothness of T is assumed. bbsthm_stabletime_arcs is the equivalence for the C^1 arcs, with « continuous », and the C^∞ function; it leaves out only dS(v) > 0.",
+  "hypotheses": "Hausdorff, σ-compact, finite dimension, no boundary, V a time orientation; second countable in the theorem. Nothing hidden; σ-compact and Hausdorff serve exists_dominates only, as the header says.",
+  "what_a_referee_may_mean": [
+   {
+    "reading": "C^1 regular curves",
+    "covered": "proved: isTimeFunction_iff_arcs"
+   },
+   {
+    "reading": "piecewise C^1",
+    "covered": "yes: the class contains the C^1 arcs, and lies in IsCausalCurveOn by isCausalCurveOn_of_locally"
+   },
+   {
+    "reading": "Lipschitz curves with causal velocity almost everywhere; the continuous curves of [beem]",
+    "covered": "between the two classes by hand, so the same time functions; the inclusions are not compiled. [beem] was not consulted"
+   },
+   {
+    "reading": "C^∞ curves only, as hypothesis on T",
+    "covered": "not proved. This class is smaller than the C^1 one, so the lemma does not reach it. By hand it is the same: time-like chords are smooth in the chart, and the C^1 arc of the proof is a light-like geodesic. For the conclusion on S it is covered. To be disclosed, not a reason to hold: the reading of record is the ruled one, C^1 is the class of DEC-336 (d), and the paper prints no class"
+   }
+  ],
+  "proof": "Read in outline, since the kernel checks it: contraction in the chart for the monotony, then the parallelogram law for the C^1 regularity. The header describes it rightly, but for the two summaries corrected below.",
+  "instances": "plane_isArcTimeFunction is checked on the arcs directly, plane_isTimeFunction_of_arcs is then the lemma at work; nullCylinder_no_isArcTimeFunction is the negative case. Varying cones and a corner are in MetricTimeSmooth (wave_corner_stabletime), and pass to the arcs by the equivalence."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "MetricArcs.lean:918, SCOPE (b); DEC row (d); curation row",
+   "what": "« The class of the curves does not matter » is true from the C^1 arcs up to IsCausalCurveOn, not for the C^∞ curves alone, which are fewer.",
+   "fix": "lean_edits; replacements"
+  },
+  {
+   "severity": "minor",
+   "where": "MetricArcs.lean:23-24, 69, 627-628",
+   "what": "Two summaries say more than the statements: exists_deriv_of_second_diff gives C^1 on the left half of the interval only; curve_const_false is stated with a function T constant on the curve, not as « contains a C^1 arc ».",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "MetricTimeSmooth.lean, docstring of bbsthm_stabletime",
+   "what": "« in the printed notions »: « continuous » and the class of curves are readings.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json: files, sha256, marked, status_note, notes",
+   "what": "Out of date: one file only, the old sha256, « unmarked ».",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1 master_text, curation row",
+   "what": "The first 600 characters did not say « continuous », the one word that the text lacks and the theorem needs. In the first finding, « reaches after it has crossed t = 0 » left out the points of t = 0.",
+   "fix": "replacements"
+  }
+ ],
+ "master_text_read": {
+  "dec_number": "DEC-341 is the last row of the register today, so DEC-342 is free. Check again before writing it.",
+  "paper_findings": "Both are right, checked by hand. Continuous: the function described is strict along the future causal curves, since none crosses t = 0 and then t = 2, and a wider metric closes a time-like loop through (0, 1 + ε) and (2, −1 − ε). Time orientation: the quotient by (t, x) ↦ (−t, x + 1) is stably causal and has no continuous time-like field.",
+  "pairs": "Every old string of 2_curation.pairs, 3_import, 4_strict_docstrings and 6_roadmap occurs exactly once on disk. With the replacements all of them were applied in memory: the two TOML files parse, the row has no blocked_on and no override. Not run: ledger_curate and the gates.",
+  "unchanged": [
+   "order",
+   "2_curation.pairs",
+   "3_import",
+   "4_strict_docstrings, but one entry",
+   "5_kb",
+   "6_roadmap, second entry",
+   "other_rows"
+  ]
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "(`bbsthm:stabletime`), in the printed notions: `g` is stably causal if and only if it has a\ntime function;",
+   "new": "(`bbsthm:stabletime`), in the readings of record DEC-336, DEC-340, DEC-342: `g` is stably causal\nif and only if it has a time function;"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+   "old": "that is strict along the `C¹` causal arcs is a time function here, `isTimeFunction_iff_arcs`\n  (`GX/Lorentz/MetricArcs.lean`).",
+   "new": "that is strict along the `C¹` causal arcs is a time function here, `isTimeFunction_iff_arcs`\n  (`GX/Lorentz/MetricArcs.lean`). Not proved: that it is enough to be strict along the `C^∞` causal curves."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean",
+   "old": "  causal arc. `exists_deriv_of_second_diff`: second differences `≤ M h^{3/2}` make a function `C¹`.",
+   "new": "  causal arc; it is stated with a `T` that increases along the arcs and is constant on the curve, which is impossible.\n  `exists_deriv_of_second_diff`: a function whose second differences are `≤ M h^{3/2}` on `[a, b]` is `C¹` on the left half."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean",
+   "old": "/-- **A function whose second differences are at most `M h^{3/2}` is `C¹`.** -/",
+   "new": "/-- **A function whose second differences are at most `M h^{3/2}` is `C¹`**: here on the left half of the interval. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean",
+   "old": "/-- **A causal curve of the box, not constant, on which no point is `≪` another, contains a `C¹` causal arc.** So a function\nthat increases along the `C¹` arcs is not constant on it. -/",
+   "new": "/-- **A function that increases along the `C¹` arcs is not constant on a causal curve of the box that is not a point.** The proof:\nif it were, no point of the curve would be `≪` another, and such a curve contains a `C¹` causal arc. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean",
+   "old": "  curves are between the two classes, so they give the same time functions.",
+   "new": "  curves are between the two classes, so they give the same time functions. Not proved: that it is enough to be strict along\n  the `C^∞` causal curves. By hand it is, the `C¹` arc of the proof being a light-like geodesic."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean",
+   "old": "/-- **The class of the curves does not matter**: strictly increasing along the `C¹` future causal arcs, or along all the causal\ncurves of `IsCausalCurveOn`, is the same for a continuous function. -/",
+   "new": "/-- **From the `C¹` arcs to `IsCausalCurveOn` the class of the curves does not matter**: strictly increasing along the `C¹` future\ncausal arcs, or along all the causal curves of `IsCausalCurveOn`, is the same for a continuous function. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json",
+   "old": "\"scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean\"\n ],\n \"graduate_to\": [\n  \"GX/Lorentz/MetricTimeSmooth.lean\"\n ],",
+   "new": "\"scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean\",\n  \"scaffold/GXScaffold/Lorentz/MetricArcs.lean\"\n ],\n \"graduate_to\": [\n  \"GX/Lorentz/MetricTimeSmooth.lean\",\n  \"GX/Lorentz/MetricArcs.lean\"\n ],"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json",
+   "old": "\"scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean\": \"184a27dc87720b14d3ce6d3875c9922277ee8e2fb934d75077e1c16dea4d151e\"",
+   "new": "\"scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean\": \"8598a05d573d9a6fc98c9f2b48e4fca5275434962499a45f80595d20de857807\",\n  \"scaffold/GXScaffold/Lorentz/MetricArcs.lean\": \"8bda1f6f25e48bca2a07c090a774c44c72a8a93245dfbb7b89d76a50cbef0830\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json",
+   "old": "\"marked\": false,\n   \"status_note\": \"Closed in the readings of record DEC-336 and DEC-340, once the ruling below is made. Unmarked in the file until then; without the ruling the row is partial.\"",
+   "new": "\"marked\": true,\n   \"status_note\": \"Closed in the readings of record DEC-336, DEC-340 and DEC-342. The mark is in the file; DEC-342 must be entered before the file graduates.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json",
+   "old": "\"notes\": \"Imports GX.Lorentz.SmoothTimeFunction and GX.Lorentz.MetricCaps. No other file was changed.\"",
+   "new": "\"notes\": \"MetricTimeSmooth imports GX.Lorentz.SmoothTimeFunction and GX.Lorentz.MetricCaps. MetricArcs, which imports MetricTimeSmooth, was written by the auditor of AUDIT-1 and read by the auditor of AUDIT-3.\""
+  }
+ ],
+ "replacements": [
+  {
+   "replaces": "AUDIT-1.json master_text.1_dec_row",
+   "change": "clause (d): the C^∞ curves",
+   "new": "| DEC-342 | 2026-12-24 | BBS § 6.3, bbsthm:stabletime (l.2394–2398), after T-bbs-s6-metric-time-smooth (GX/Lorentz/MetricTimeSmooth.lean, GX/Lorentz/MetricArcs.lean); DEC-336 and DEC-340 are kept, but for the clause of DEC-336 (f) that this row uses the relational notions, already changed by DEC-340 (c): (a) l.2395 prints « a Lorentzian manifold (M, g) », without separation, countability, dimension or boundary: a fact. The choice is a C^∞ manifold, Hausdorff, second countable, of finite dimension, without boundary, and a C^∞ metric (DEC-336 (b)); DEC-338 (a) has the first two words for the particle structures of § 6.4; (b) l.497 prints « we require spacetimes to be oriented and time oriented », and l.2375–2376 define time functions by « future oriented » curves: facts. The choice is that a time orientation, a continuous time-like field V, is part of the data of the theorem; that M be oriented is not asked. DEC-336 (e), which asks none in the definition of stable causality, is unchanged; (c) « smooth time function » (l.2397–2398) is not defined: a fact. The choice is a time function in the sense of DEC-340 (a), (b) that is C^∞ on M; (d) the choice is that DEC-340 (a), (b) are the notion of time function on both sides, also where it is a hypothesis (« time function ⇒ stably causal », « when a time function exists »). « Continuous » is needed there, by hand. The large class of curves of DEC-340 (b) is no hypothesis more: a continuous function strictly increasing along the C¹ future causal arcs is a time function (a theorem, GX.MetricDomination.LorentzMetric.isTimeFunction_iff_arcs), so with C¹ or piecewise C¹ curves the row says the same (bbsthm_stabletime_arcs). For a function known to increase along the C^∞ causal curves only, this is argued by hand, not compiled, and the row does not claim it; (e) that such a metric is stably causal if and only if it has a time function, that it then has a smooth one S, and that S can be taken with dS(v) > 0 for every future causal v, are theorems and not part of this ruling: the theorem that the paper cites from [beem] is proved. The statement of record is GX.MetricDomination.LorentzMetric.bbsthm_stabletime | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the usual sense of « manifold » and the printed text; the author may reverse it by a later DEC row (session 2026-12-24) |"
+  },
+  {
+   "replaces": "AUDIT-1.json master_text.2_curation.row.new",
+   "change": "the first sentences; the class of curves; the function in the first finding",
+   "new": "[[row]]\nlabel = \"bbsthm:stabletime\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-342 (GX/Lorentz/MetricTimeSmooth.lean): a time-oriented C^∞ Lorentzian metric, on a Hausdorff, second countable C^∞ manifold of finite dimension without boundary, is stably causal if and only if it has a continuous time function, and then it has a C^∞ one. The paper cites [beem]; here the theorem is proved. Readings: « continuous » is not printed (l.2375–2376) and is needed, see the findings; the conditions on the manifold are not printed; the time orientation is printed for the spacetimes of the paper (l.497), not in the theorem; a time function increases strictly along every causal curve that is not constant (DEC-340); « stably causal » and « dominates » are those of the two definitions of the paper (DEC-336). The causal curves are continuous ones (IsCausalCurveOn); with C¹ or piecewise C¹ curves the theorem is the same, since a continuous function strictly increasing along the C¹ causal arcs is a time function (isTimeFunction_iff_arcs, GX/Lorentz/MetricArcs.lean; the theorem in this form is bbsthm_stabletime_arcs). Not proved: that the C^∞ causal curves are enough. Proved besides: the smooth time function S has dS(v) > 0 for every future causal v; a time function of g alone is enough, with no hypothesis of stable causality. The proof: Hawking's average of the volumes of the pasts (GX/Lorentz/HawkingTime.lean); smooth space-like caps above the levels of a time function (GX/Lorentz/MetricCaps.lean); a countable sum of smooth steps; and the metric g − dS² (GX/Lorentz/TemporalMetric.lean). Instances: a metric of the plane whose cones vary, with a time function t + |x|/3 that is not differentiable (wave_corner_stabletime); the null cylinder, where both sides fail (nullCylinder_stabletime). History (superseded by the lines above): until 2026-12-24 the cited theorem was carried as named inputs on causal relations, GX.BEE96StableTime and GX.BEE96StableTimeIn (DEC-259 (c), DEC-270); the second does not hold on ℝ × 𝕊¹ for a class that contains the Causality of −du dv (GX.MetricDomination.nullCylinder_bee96StableTimeIn_false), an error of our transcription, not of the text. No row is marked on them. For a stable class the form of record is GX.MetricDomination.StableTimeStrictIn 𝒦 (DEC-340 (c)).\"\npaper_findings = [\"Imprecision, l.2375–2376 with l.2395–2398 (by hand, not in Lean): « continuous » is not printed for the time functions, and the theorem needs it. On (−dt² + dx² + dy²)/y², y > 0, t of period 4, less {t = 0, x ≤ 1} and {t = 2, x ≥ −1}, no causal curve crosses t = 0 and t = 2 one after the other; so t, taken in [0, 4), with 4 added at the points 0 ≤ t < 2 that are on t = 0 or that a future causal curve reaches from t = 0, is a function strictly increasing along the causal curves, not continuous; and every wider metric has a closed time-like curve. « Continuous » is the usual convention (DEC-340 (a)). The same remark is at bbslem:singstable.\", \"Imprecision, l.2395 (by hand, not in Lean): the statement does not repeat « time oriented » (l.497), and « future oriented » (l.2376) needs it: the quotient of dx² − dt² by (t, x) ↦ (−t, x + 1) is stably causal, dx² − 2dt² being chronological there, and has no continuous time-like field.\"]\nextra_lean_files = [\"GX/Lorentz/MetricTimeSmooth.lean\", \"GX/Lorentz/MetricArcs.lean\", \"GX/Lorentz/MetricCaps.lean\", \"GX/Lorentz/HawkingTime.lean\", \"GX/Lorentz/TemporalMetric.lean\"]\ndecls = [\"GX.MetricDomination.LorentzMetric.bbsthm_stabletime\", \"GX.MetricDomination.LorentzMetric.stableTimeTheorem\", \"GX.MetricDomination.LorentzMetric.bbsthm_stabletime_arcs\", \"GX.MetricDomination.LorentzMetric.isTimeFunction_iff_arcs\", \"GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_smooth\", \"GX.MetricDomination.LorentzMetric.IsTimeFunction.isStablyCausal\", \"GX.MetricDomination.LorentzMetric.IsStablyCausal.exists_isTimeFunction\", \"GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_isMetricCap\", \"GX.MetricDomination.LorentzMetric.isStablyCausal_of_temporal\", \"GX.MetricDomination.LorentzMetric.IsTimeFunction\", \"GX.MetricDomination.LorentzMetric.IsArcTimeFunction\", \"GX.MetricDomination.LorentzMetric.IsCausalCurveOn\", \"GX.MetricDomination.LorentzMetric.IsCausalArc\", \"GX.MetricDomination.wave_corner_stabletime\", \"GX.MetricDomination.wave_isTimeFunction_corner\", \"GX.MetricDomination.corner_mdifferentiableAt_false\", \"GX.MetricDomination.wave_cones_vary\", \"GX.MetricDomination.plane_corner_exists_smooth\", \"GX.MetricDomination.nullCylinder_stabletime\", \"GX.MetricDomination.nullCylinder_bee96StableTimeIn_false\"]\n"
+  },
+  {
+   "replaces": "AUDIT-1.json master_text.4_strict_docstrings, the entry of TemporalMetric.lean whose old string begins « This needs geodesics »",
+   "new": {
+    "file": "lean-gx/GX/Lorentz/TemporalMetric.lean",
+    "old": "This needs geodesics and is not\n  proved.",
+    "new": "This needs geodesics and is not\n  proved. For the time functions it is not needed: strictly increasing along the `C¹` arcs or along this class is the same,\n  `isTimeFunction_iff_arcs` (`GX/Lorentz/MetricArcs.lean`)."
+   }
+  },
+  {
+   "replaces": "AUDIT-1.json master_text.6_roadmap, first entry",
+   "new": {
+    "file": "roadmap/roadmap.toml",
+    "old": "CAN START NOW, one short dispatch: the whole file is COMPILED, 0 sorry, standard axioms, not audited: lean-gx/campaign/T-bbs-s6-metric-caps/AUDIT-1.json, key optional_source.text.",
+    "new": "RESULT (audit, 2026-12-24): true as titled, GX/Lorentz/MetricTimeSmooth.lean, GX.MetricDomination.LorentzMetric.bbsthm_stabletime; the row bbsthm:stabletime is marked (DEC-342). Besides, GX/Lorentz/MetricArcs.lean, written by the audit: a continuous T strictly increasing along the C¹ future causal arcs is a time function (isTimeFunction_iff_arcs), without geodesics, so the theorem is the same with C¹ or piecewise C¹ curves (bbsthm_stabletime_arcs). exists_contMDiff_sum is general: countably many C^∞ functions on a σ-compact manifold. Not proved: the theorem without second countability; that strict along the C^∞ causal curves is enough. The plan was: one short dispatch, the file of lean-gx/campaign/T-bbs-s6-metric-caps/AUDIT-1.json, key optional_source.text."
+   }
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean": "d63e35e6ac28a2fae0adf369d06bd5e9a7125575ade8dcae345e63c1e2e405b3",
+   "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean": "d6a79ea440fe3e4a8d1a867def337036a10a4d01be6c23ec405203bf89dc1af3",
+   "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json": "034675b989dc4f6e819df6fef22d2645be23305f0f32be42fbcfe1e64894149d"
+  },
+  "after_lean_edits_and_report_edits": {
+   "lean-gx/scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean": "8598a05d573d9a6fc98c9f2b48e4fca5275434962499a45f80595d20de857807",
+   "lean-gx/scaffold/GXScaffold/Lorentz/MetricArcs.lean": "8bda1f6f25e48bca2a07c090a774c44c72a8a93245dfbb7b89d76a50cbef0830",
+   "lean-gx/campaign/T-bbs-s6-metric-time-smooth/REPORT.json": "9d261cf444eae3e5da4d147bdca26d0fb3cc88f86e68e9dc09962250901faf96"
+  }
+ },
+ "order": "lean_edits and report_edits; DEC-342; graduation of both files together; then the order of AUDIT-1 with the replacements.",
+ "scope_check": "git status: this target's files, and those of T-bbs-s6-time-smooth-lines.",
+ "further_round_needed": false,
+ "further_round_reason": "The edits touch comments and JSON only, and the edited copies were compiled. Another reader is needed only if Lean code changes."
+}

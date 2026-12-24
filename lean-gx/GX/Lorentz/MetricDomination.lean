@@ -72,8 +72,8 @@ Both as printed, on tangent vectors, in the readings of record DEC-336. Target `
   `GX/BBS/StableCausality.lean`, SCOPE (a)); that of the second is not claimed.
 * **(e) Not here.** The singular metric `g₀` of `bbsrem:stablecausal` (l.2402) and `bbslem:singstable`: it
   is not a `LorentzMetric`. The Lean of those rows has the relational notions (DEC-259 (c), DEC-270, DEC-336 (f)).
-  `bbsthm:stabletime` is stated with the definitions of this file, not proved, in `GX/Lorentz/TemporalMetric.lean`
-  (`GX.MetricDomination.LorentzMetric.StableTimeTheorem`, DEC-340).
+  `bbsthm:stabletime` is proved with the definitions of this file in `GX/Lorentz/MetricTimeSmooth.lean`
+  (`GX.MetricDomination.LorentzMetric.bbsthm_stabletime`, DEC-342).
 * **(f)** `LorentzMetric` duplicates `Lorentz.Metric` of lean-lorentz (continuous, there), which lean-gx
   does not import; to be removed when the packages merge (DEC-158).
 

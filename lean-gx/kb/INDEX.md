@@ -1304,3 +1304,8 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1299](entries/1299-a-smooth-space-like-cap-for-a-metric-wit.md) | pattern | A smooth space-like cap for a metric with variable cones: MetricCaps |
 | [1300](entries/1300-to-smooth-the-boundary-of-a-future-set-f.md) | pattern | To smooth the boundary of a future set for variable cones, take the future for a slightly wider metric |
 | [1301](entries/1301-a-limit-of-equi-lipschitz-curves-without.md) | pattern | A limit of equi-Lipschitz curves without Arzelà–Ascoli |
+| [1302](entries/1302-stably-causal-iff-time-function-with-a-s.md) | pattern | Stably causal iff time function, with a smooth one: MetricTimeSmooth |
+| [1303](entries/1303-to-check-a-time-function-the-c-causal-ar.md) | pattern | To check a time function, the C¹ causal arcs are enough: MetricArcs |
+| [1304](entries/1304-regularity-of-achronal-causal-curves-wit.md) | pattern | Regularity of achronal causal curves without geodesics: the parallelogram law |
+| [1305](entries/1305-to-prove-that-a-function-with-a-corner-i.md) | pattern | To prove that a function with a corner is a time function when the cones vary |
+| [1306](entries/1306-to-make-a-time-function-smooth-or-of-a-g.md) | pattern | To make a time function smooth or of a given form near a locus, take the smooth maximum with a second one that wins there and loses at the edge |

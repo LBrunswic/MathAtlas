@@ -12,8 +12,9 @@ strict `GX.Lorentz.Bridge` only (through it the strict lean-causal `Causal.Lines
 `bbsdef:lorentzian_metric_stably_causal` — `colI_v1.tex:2387`, in the relational reading DEC-259 (c),
 which is not the printed one; not marked here. The printed definitions, on tangent vectors, are in
 `GX/Lorentz/MetricDomination.lean` (DEC-336); the relational ones serve the singular `g₀`.
-`bbsthm:stabletime` — `colI_v1.tex:2394`, a cited theorem ([BEE96]), carried as the named
-hypothesis `GX.BEE96StableTime` (a `def`, never an axiom); not marked.
+`bbsthm:stabletime` — `colI_v1.tex:2394`, cited ([BEE96]), carried here as the named
+hypothesis `GX.BEE96StableTime` (a `def`, never an axiom); not marked. In the printed notions it is
+proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
 
 > Let $g$, $g'$ be two Lorentzian metrics on the same manifold $X$. Then, $g'$ dominates $g$ if
 > every causal tangent vector for $g$ is time-like for $g'$. We denote this relation by

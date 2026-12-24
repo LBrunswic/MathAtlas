@@ -8,7 +8,8 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 
 Target `T-bbs-s6-metric-caps` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`; route `papers/bbs/NOTES-3+1.md`
 N71 § 2). A tool for the second sentence of `bbsthm:stabletime` (`colI_v1.tex` l.2397–2398: « when a time function exists,
-then there is a smooth time function »). No label is marked: that sentence is not proved here. **0 `sorry`**, standard
+then there is a smooth time function »). No label is marked: that sentence is proved in
+`GX/Lorentz/MetricTimeSmooth.lean`, not here. **0 `sorry`**, standard
 axioms only.
 
 > `(g, V)` a time-oriented Lorentzian metric on `X`, `T` a time function, `z ∈ X`; in every neighbourhood of `z` there is a

@@ -1,0 +1,186 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-metric-time-smooth",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean",
+  "scaffold/GXScaffold/Lorentz/MetricArcs.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/MetricTimeSmooth.lean",
+  "GX/Lorentz/MetricArcs.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/MetricTimeSmooth.lean": "8598a05d573d9a6fc98c9f2b48e4fca5275434962499a45f80595d20de857807",
+  "scaffold/GXScaffold/Lorentz/MetricArcs.lean": "8bda1f6f25e48bca2a07c090a774c44c72a8a93245dfbb7b89d76a50cbef0830"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound (#print axioms on eight declarations, the theorem and the instances)",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true: no message",
+  "graduated_copy": "copy in a mktemp directory, renamed by the graduation rules: compiles with -DwarningAsError=true; also with import GX added: no name clash",
+  "lake_build": "lake build GXScaffold.Lorentz.MetricTimeSmooth: success"
+ },
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "tex_lines": [
+    2394,
+    2398
+   ],
+   "status": "closed",
+   "marked": true,
+   "status_note": "Closed in the readings of record DEC-336, DEC-340 and DEC-342. The mark is in the file; DEC-342 must be entered before the file graduates.",
+   "decls": [
+    "GX.MetricDomination.LorentzMetric.bbsthm_stabletime",
+    "GX.MetricDomination.LorentzMetric.stableTimeTheorem",
+    "GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_smooth",
+    "GX.MetricDomination.LorentzMetric.IsTimeFunction.isStablyCausal",
+    "GX.MetricDomination.LorentzMetric.IsTimeFunction.exists_step",
+    "GX.MetricDomination.LorentzMetric.exists_contMDiff_sum",
+    "GX.MetricDomination.wave_corner_stabletime",
+    "GX.MetricDomination.wave_isTimeFunction_corner",
+    "GX.MetricDomination.corner_mdifferentiableAt_false",
+    "GX.MetricDomination.wave_cones_vary",
+    "GX.MetricDomination.wave_stabletime",
+    "GX.MetricDomination.plane_corner_exists_smooth",
+    "GX.MetricDomination.nullCylinder_stabletime"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Lorentzian manifold (M, g), l.2395",
+     "here": "carried",
+     "note": "LorentzMetric I X: X a C^∞ manifold, g a C^∞ section of forms of signature (−, +, …, +), DEC-336 (b)"
+    },
+    {
+     "paper": "(not printed) Hausdorff",
+     "here": "added",
+     "note": "T2Space X"
+    },
+    {
+     "paper": "(not printed) second countable",
+     "here": "added",
+     "note": "SecondCountableTopology X; by hand not needed, component by component"
+    },
+    {
+     "paper": "(not printed) finite dimension",
+     "here": "added",
+     "note": "FiniteDimensional ℝ E; dimension 1 allowed"
+    },
+    {
+     "paper": "(not printed) no boundary",
+     "here": "added",
+     "note": "BoundarylessManifold I X"
+    },
+    {
+     "paper": "time oriented, l.497; future oriented, l.2376",
+     "here": "carried",
+     "note": "V a continuous time-like field; printed for the spacetimes of the paper, not in the theorem"
+    },
+    {
+     "paper": "oriented, l.497",
+     "here": "not used",
+     "note": ""
+    },
+    {
+     "paper": "stably causal, l.2389-2391",
+     "here": "carried",
+     "note": "IsStablyCausal, DEC-336: a C^∞ metric g′ with g ≺ g′ on tangent vectors, without periodic C¹ time-like curve"
+    },
+    {
+     "paper": "time function, l.2375-2376",
+     "here": "reading of record",
+     "note": "DEC-340 (a): « continuous » added; strict along every causal curve that is not constant between the two parameters"
+    },
+    {
+     "paper": "causal curve",
+     "here": "reading of record",
+     "note": "DEC-340 (b), IsCausalCurveOn"
+    },
+    {
+     "paper": "if and only if",
+     "here": "carried",
+     "note": "both implications; « time function ⇒ stably causal » from a time function of g alone"
+    },
+    {
+     "paper": "when a time function exists, there is a smooth time function",
+     "here": "carried",
+     "note": "S is a time function in the same sense, C^∞ on all of X; more: dS(v) > 0 for every future causal v"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2375-2376 with l.2395-2396: « continuous » is not printed for the time functions, and without it « time function ⇒ stably causal » and the second sentence are false, by hand, not in Lean: the AdS example of GX/Lorentz/TimeAcrossLines.lean, SCOPE (a), recomputed here. « Continuous » is the usual convention, and is of record (DEC-340 (a)). The finding is in the curation of bbslem:singstable, not in that of this row: it belongs to both.",
+    "l.2395: the statement does not repeat « time oriented » (l.497). By hand it is needed for « future oriented »: the quotient of dx² − dt² by (t, x) ↦ (−t, x + 1) is stably causal, dx² − 2dt² being chronological there, and has no continuous time-like field."
+   ],
+   "questions": [
+    "« Manifold »: Hausdorff, second countable, finite dimension, no boundary. Reading taken: the usual sense. Not covered by DEC-336 (b), which puts no hypothesis on X for the two definitions, nor by DEC-338 (a), which is about § 6.4.",
+    "Time orientation as a datum of the theorem. Reading taken: yes, from l.497 and l.2375.",
+    "« Smooth ». Reading taken: C^∞ on all of X.",
+    "The class of the causal curves (DEC-340 (b)) is larger than the piecewise C¹ class. For the conclusion this is stronger. In « time function ⇒ » it makes the hypothesis stronger; it is the same hypothesis: a continuous T strict along the C¹ causal arcs is a time function, proved by the audit in GX/Lorentz/MetricArcs.lean (isTimeFunction_iff_arcs), without geodesics. Reading taken: DEC-340 (b)."
+   ]
+  }
+ ],
+ "proposed_mark": {
+  "mark": "mark bbsthm:stabletime on GX.MetricDomination.LorentzMetric.bbsthm_stabletime, bucket A, after the audit and the ruling",
+  "facts": [
+   "l.2395 prints « a Lorentzian manifold (M, g) », without separation, countability, dimension or boundary",
+   "l.497 prints « we require spacetimes to be oriented and time oriented »; the theorem does not repeat it; l.2375-2376 define time functions by future oriented causal curves",
+   "l.2375-2376 do not print « continuous », nor a class for the curves; both are ruled, DEC-340 (a), (b)",
+   "l.2397-2398 print « a smooth time function », without definition of « smooth »",
+   "the paper cites [beem] for the theorem; here it is proved, with no cited hypothesis"
+  ],
+  "choices_for_the_ruling": [
+   "(1) « manifold » is Hausdorff, second countable, of finite dimension, without boundary, for this row",
+   "(2) a time orientation V is part of the data of the theorem; that M be oriented is not asked",
+   "(3) a smooth time function is a time function in the sense of DEC-340 (a), (b) that is C^∞ on all of M",
+   "(4) DEC-340 (a), (b) are kept as the notion of time function on the two sides of the equivalence, also where it is a hypothesis (« time function ⇒ stably causal », « when a time function exists »): there « continuous » is needed, and the wide class of curves is a hypothesis more in form, not in fact (GX/Lorentz/MetricArcs.lean)"
+  ],
+  "theorems_not_part_of_the_ruling": [
+   "the equivalence",
+   "the existence of S",
+   "dS(v) > 0 for every future causal v"
+  ],
+  "draft": "lean-gx/campaign/T-bbs-s6-metric-caps/AUDIT-1.json, draft_ruling_stabletime, can be used: its header line is kept word for word in the file. Changes proposed: add choice (4), which it does not have; in the curation row add to decls GX.MetricDomination.wave_corner_stabletime, wave_isTimeFunction_corner, corner_mdifferentiableAt_false, nullCylinder_stabletime, and as an instance the metric with varying cones and its time function t + |x|/3; add the first finding above to paper_findings. The DEC number is to be checked."
+ },
+ "instances": [
+  "wave_corner_stabletime: all the hypotheses at once, cones that vary (wave_cones_vary) and a time function t + |x|/3 (wave_isTimeFunction_corner) not differentiable at the points of x = 0 (corner_mdifferentiableAt_false); the theorem gives stable causality and a C^∞ time function",
+  "wave_stabletime: the same metric, from stable causality",
+  "plane_corner_exists_smooth: dx² − dt², t + |x|/2",
+  "nullCylinder_stabletime: ℝ × 𝕊¹, −du dv, all the hypotheses, both sides false"
+ ],
+ "proved": [
+  "the title in full"
+ ],
+ "not_proved": [
+  "the theorem without second countability",
+  "in this file: that a continuous function strict along the C¹ causal arcs only is a time function in the sense of DEC-340 (b); it is in GX/Lorentz/MetricArcs.lean, written by the audit",
+  "the two by-hand examples (no time orientation; a discontinuous time function)"
+ ],
+ "changes_from_the_auditor_text": [
+  "import GX.Lorentz.MetricCaps, now strict",
+  "§§ 1-4 reread, proofs unchanged; the bold label in the docstring of the theorem removed",
+  "§ 5: added corner_mdifferentiableAt_false, wave_dominates, wave_isTimeFunction_corner, wave_corner_stabletime, nullCylinder_stabletime; plane_corner_exists_smooth now says that S is a time function, no longer the sign of dS",
+  "header: checklist by printed / added / more; SCOPE (c) continuous and (d) class of curves are new"
+ ],
+ "consumers": {
+  "T-bbs-s6-stablecausal-full, T-bbs-s6-singular-domination": "apply bbsthm_stabletime to a smooth g with g₀ ≺ g; it needs a continuous time orientation V of g on the whole manifold; for g₀ singular nothing is given here",
+  "T-bbs-s6-time-smooth-lines": "exists_contMDiff_sum is general: charts to an inner product space of finite dimension, no metric"
+ },
+ "extra_decls": [
+  "GX.MetricDomination.LorentzMetric.dreal_add",
+  "GX.MetricDomination.LorentzMetric.dreal_congr",
+  "GX.MetricDomination.LorentzMetric.dreal_comp_real",
+  "GX.MetricDomination.LorentzMetric.dreal_comp_chart",
+  "GX.MetricDomination.LorentzMetric.hasMFDerivAt_dreal",
+  "GX.MetricDomination.LorentzMetric.IsNondecAt",
+  "GX.MetricDomination.LorentzMetric.exists_contMDiff_sum",
+  "GX.MetricDomination.wave",
+  "GX.MetricDomination.wave_dominates"
+ ],
+ "kb_proposals": [
+  "A countable sum of C^∞ functions on a σ-compact manifold with small constants, C^∞ and differentiated term by term: GX.MetricDomination.LorentzMetric.exists_contMDiff_sum.",
+  "To prove that a function with a corner is a time function of a metric with varying cones, dominate it by a flat plane dx² − b dt², treat the linear pieces there (Chron.lt), and come back with IsTimeFunction.of_dominates."
+ ],
+ "notes": "MetricTimeSmooth imports GX.Lorentz.SmoothTimeFunction and GX.Lorentz.MetricCaps. MetricArcs, which imports MetricTimeSmooth, was written by the auditor of AUDIT-1 and read by the auditor of AUDIT-3."
+}
