@@ -344,6 +344,13 @@ import Causal.Remarks.SingularRowsDiamondPast
 import Causal.Remarks.SingularRowsCauchyExt
 import Causal.Remarks.SingularRowsSecondCountable
 import Causal.Remarks.SingularGeneral
+import Causal.Remarks.BranchedMorphisms.Statement
+import Causal.Remarks.BranchedMorphisms.Abstract
+import Causal.Remarks.BranchedMorphisms.Covering
+import Causal.Remarks.BranchedMorphisms.Counterexample
+import Causal.Remarks.BranchedMorphisms.LocalForm
+import Causal.Remarks.BranchedMorphisms.Manifolds
+import Causal.Remarks.BranchedMorphisms
 import Causal.Model.LemmaKModels
 import Causal.CauchySeparation
 import Causal.TimelikeHomotopy

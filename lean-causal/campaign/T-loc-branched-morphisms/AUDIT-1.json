@@ -1,0 +1,267 @@
+{
+ "target": "T-loc-branched-morphisms",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Both halves are proved. Clean once `edits` are applied. No major finding. The row stays unmarked and partial until the author rules on `question`.",
+ "labels": [
+  {
+   "label": "rem:hypotheses_proposition_prop_gx",
+   "where": "ETT.tex:635-637",
+   "passes": true,
+   "faithful": true,
+   "marked_correctly": true,
+   "status": "partial",
+   "theorem": "Causal.BranchedMorphisms.remark_dichotomy",
+   "notes": "The remark is stated under the general hypotheses, and refuted there; it is proved for E≥0-manifolds, weak for every a.e. morphism, strong for the open ones. Not marked, rightly."
+  }
+ ],
+ "fairness": {
+  "scope_of_the_printed_remark": "General. It says « Under the hypotheses of Proposition … », in the subsection on arbitrary (G,X,X_A), presented as « the bridge between the general theory and every locally homogeneous application »; the singular flat models come only in the next sentence, as one case where the hypotheses are verified. So the general reading is the literal one and the counterexample answers it.",
+  "is_the_causality_admissible": "Yes. (b) asks a causally arc-connected topological spacetime whose causality extends that of the regular part, and nothing at the singular points. The modified causality glues (DEC-167, DEC-308) and satisfies (b′) (DEC-173). It is artificial: it is not tarentin at the singular points, while the paper's models are. The author will probably say that he meant his own models, where the remark is true.",
+  "wording_to_use": "« true for the paper's spacetimes (E≥0-manifolds), false for the general hypotheses ». REPORT.json's « false as printed at branch points », alone, is not to be sent. The curation row and the question below use the right wording."
+ },
+ "checks": {
+  "hypotheses_a_b_bprime": "offSing_hypotheses gives, in order, every hypothesis of existsUnique_causality_singularGX_dec25: (a) with X Baire; (b), arc-connected and hreg; (b′) for every pair of models, E₀ included; plus Hausdorff and second countable. The causality on each manifold is the one of the proposition (isAtlas_offModel, IsAtlasCausalityDEC25).",
+  "the_map": "coverN is IsAEMorphism (DEC-25), open, surjective, not a local homeomorphism; by its formula n-to-one off the line and one-to-one on it, a branched covering in the usual sense.",
+  "the_failure": "Neither weak nor strong. The source E_{2π} has no singular point, so it carries the usual causality of E^{1,2}; two points of its axis are chronologically related in every neighbourhood, their images are unrelated in every open set (line_relations).",
+  "not_through_a_pathology": "RemarkFor quantifies over all M, N, not only Hausdorff ones; the witness is Hausdorff and second countable, now said in the docstring.",
+  "positive_half": "remark_massA and remarkOpen_massA hold for all M, N with MassACovered, every κ ≥ 0, universe polymorphic. A regular point sent to a BTZ point is excluded by proof (notMem_axis_of_mem_reg); a BTZ point of the source is covered by axisApprox_e0. Instance with branch points: strongMorphism_coverN.",
+  "where_open_is_used": "For strong only, and only because a strong morphism is open by definition (def:category_topological_spacetimes). WeakMorphism.strongMorphism_of_isOpenMap adds nothing else.",
+  "is_a_branched_morphism_open": "A branched covering in the author's sense (gx def:branched_covering) is open: gx cor:spread_connected_image, proved as GX.spread_connected_image (lean-gx/GX/Branched/Basic.lean). For branched coverings the remark therefore holds on the paper's spacetimes, for strong morphisms, with nothing added. The assembly is not in Lean: lean-causal does not depend on lean-gx (DEC-23), and the lemma rests on the theory of complete spreads, so it is not a short port.",
+  "is_every_ae_morphism_open": "Yes by hand, between E≥0-manifolds; not in Lean, and not short. Near a regular point sent to a massive line, and near a massive source point of angle 2πm (through its developing map), the function (t, r) of the target is read by one isometry g (Gauge.local_form, continued to the universal cover of the punctured neighbourhood). The preimage of a small circle {t, r constant} is compact and f maps it by an open map into that circle, hence onto it. For a source angle not in 2πℤ the holonomy forces the axis on the axis, and f is a standard covering. A BTZ point goes only to a BTZ point, by a standard covering, and a massive one never does (holonomies). Worth a target of low priority: it would remove « if it is open » from answer (a).",
+  "by_hand_claim_of_the_report": "E_{4π} → E^{1,2} → E_π with crossing axes: right. Four half-lines over the second axis, and the first axis, meet at one point.",
+  "scope": "git status shows nothing of this target outside the dispatched files; lean-gx and lean-lorentz files are other loops'."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build CausalScaffold.BranchedMorphisms as delivered (flock); then the seven files edited, graduated and at their final paths, and the edited GXSingularDEC25, compiled with -DwarningAsError=true in /tmp; #print axioms on the ten declarations of Probe.lean before, on the five main ones after"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/BranchedMorphisms.lean:7; REPORT.json findings[0], curation_proposal",
+   "what": "« false as printed » comes first, without saying that the causalities of the counterexample are not the paper's",
+   "fix": "edits; ett_curation"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean:131-140",
+   "what": "hiso_usual duplicates Causal.EModelsBPrime.hiso_massAModel",
+   "fix": "edits: removed, the library theorem used"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/BranchedMorphisms.lean:56-59",
+   "what": "isAtlas_usual duplicates Causal.EModelsBPrime.isAtlasCausalityDEC25_model",
+   "fix": "edits: removed, the library theorem used"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/BranchedMorphisms.lean, SCOPE",
+   "what": "the openness of branched coverings (gx cor:spread_connected_image) was not cited, so « open » looked like an added hypothesis; Hausdorff and second countable missing from the checklist",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_the_auditor": "none but the two replacements of duplicates",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, **not marked**: false as printed, true for the paper's\nmodels. Target `T-loc-branched-morphisms`.\n",
+   "new": "`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, **not marked**: true for the paper's spacetimes, the\n`E_{≥0}`-manifolds, and false for the general hypotheses it is stated under. Target `T-loc-branched-morphisms`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "     singular locus. The witness is `E^{1,2} → E_{2π/n}`, `(t, r, θ) ↦ (t, r, θ mod 2π/n)`, `n ≥ 2`.\n",
+   "new": "     singular locus. The witness is `E^{1,2} → E_{2π/n}`, `(t, r, θ) ↦ (t, r, θ mod 2π/n)`, `n ≥ 2`. These\n     causalities are not the paper's: the proposition admits them, since (b) prescribes the causality of\n     `X_α` on its regular part only.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "| \"morphism of topological spacetimes\" | ⚠ read: weak for every map, strong for open maps; the counterexample fails both |\n",
+   "new": "| \"morphism of topological spacetimes\" | ⚠ read: weak for every map, strong for open maps (a strong morphism is open by definition); the counterexample fails both |\n| second countable, Hausdorff (`def:category_topological_spacetimes`) | ⚠ weakened: not used in 1; both manifolds of the witness in 2 have it (`offSing_hypotheses`) |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "* Whether every a.e. morphism between `E_{≥0}`-manifolds is open is not proved.\n",
+   "new": "* That every a.e. morphism between `E_{≥0}`-manifolds is open is not proved here. A branched covering is open\n  (gx, `cor:spread_connected_image`; `GX.spread_connected_image` in `lean-gx`), so for branched coverings\n  the hypothesis « open » of 1 adds nothing.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "* In 2 the modified causalities are not causally wild: each is a `Causality`, causally arc-connected, equal\n  to the natural one on the regular part. They are not tarentin at the singular points (not formalized).\n",
+   "new": "* In 2 each modified causality is a `Causality`, causally arc-connected, equal to the natural one on the\n  regular part. It is not tarentin: a singular point `x` has `J⁺(x) = J⁻(x) = {x}` (not formalized). The\n  proposition does not ask its models to be tarentin; the paper's are.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "/-- Each model `E_κ`, `κ ≥ 0`, with its usual causality, is an `E_{≥0}`-manifold with its natural causality. -/\ntheorem isAtlas_usual (o : Option {κ : ℝ // 0 < κ}) :\n    IsAtlasCausalityDEC25 (Flat.isom 2) (massAModelCausality o) (minkowski 2) massAModelCausality :=\n  ⟨hreg_massAModel o, fun o' e he => hiso_usual o o' e he, (massAModelCausality o).absolutelyMinimal⟩\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "_ _ (isAtlas_usual (some twoPi))\n    (isAtlas_usual (some (nth n hn))) _",
+   "new": "_ _\n    (EModelsBPrime.isAtlasCausalityDEC25_model (some twoPi))\n    (EModelsBPrime.isAtlasCausalityDEC25_model (some (nth n hn))) _"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "import Causal.Remarks.MassAModelsInstance\n",
+   "new": "import Causal.Remarks.EModelsBPrime\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "/-- (b′) for the models `E_κ`, `κ ≥ 0`, with their usual causalities. -/\ntheorem hiso_usual : ∀ o o' (ψ : OpenPartialHomeomorph (MassAModel o) (MassAModel o')),\n    IsAEChart (Flat.isom 2) (Minkowski 2) ψ →\n      ChartIso (massAModelCausality o) (massAModelCausality o') ψ :=\n  hiso_massAModel_of_sing fun o o' ψ hψ ho ho' _ => by\n    rcases o with _ | κ\n    · exact absurd rfl ho\n    rcases o' with _ | κ'\n    · exact absurd rfl ho'\n    exact BPrimeEAlpha.hiso_family κ κ' ψ hψ\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "chartIso_offSing hψ (hiso_usual o o' ψ hψ)",
+   "new": "chartIso_offSing hψ (EModelsBPrime.hiso_massAModel o o' ψ hψ)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, not marked: this file refutes the general reading.\n",
+   "new": "`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, not marked: this file refutes the general reading only.\nFor the causalities of the paper the remark is true (`Causal.Remarks.BranchedMorphisms.Manifolds`). Checklist\nand SCOPE: `Causal.Remarks.BranchedMorphisms`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "/-- **`rem:hypotheses_proposition_prop_gx` is false at branch points under the general hypotheses.** For\nthe paper's singular structure there are causalities of the models `E_κ`, `κ ≥ 0` satisfying (a), (b)\nand (b′) of the proposition for which the remark fails, for weak morphisms and for open maps and\nstrong morphisms alike. -/\n",
+   "new": "/-- **`rem:hypotheses_proposition_prop_gx` is false at branch points under the general hypotheses.** For\nthe paper's singular structure there are causalities of the models `E_κ`, `κ ≥ 0` satisfying (a), (b)\nand (b′) of the proposition for which the remark fails, for weak morphisms and for open maps and\nstrong morphisms alike. They are not the causalities of the paper, for which it holds (`remark_massA`,\n`remarkOpen_massA`). Both manifolds of the witness (`coverN_facts`) are Hausdorff and second countable\n(`offSing_hypotheses`). -/\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Manifolds.lean",
+   "old": "their usual causalities; the printed remark, for all causalities satisfying the hypotheses of the\nproposition, is false (`CausalScaffold.BranchedMorphisms.Counterexample`).\n",
+   "new": "their usual causalities. For other causalities satisfying the hypotheses of the proposition it can fail\n(`Causal.Remarks.BranchedMorphisms.Counterexample`). Checklist and SCOPE: `Causal.Remarks.BranchedMorphisms`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Counterexample\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Counterexample\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Manifolds\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Manifolds\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Covering\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Covering\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Statement\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Statement\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/LocalForm.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Abstract\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Abstract\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Manifolds.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.LocalForm\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.LocalForm\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Manifolds.lean",
+   "old": "import CausalScaffold.BranchedMorphisms.Statement\n",
+   "new": "import Causal.Remarks.BranchedMorphisms.Statement\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularGeneral\n",
+   "new": "import Causal.Remarks.SingularGeneral\nimport Causal.Remarks.BranchedMorphisms.Statement\nimport Causal.Remarks.BranchedMorphisms.Abstract\nimport Causal.Remarks.BranchedMorphisms.Covering\nimport Causal.Remarks.BranchedMorphisms.Counterexample\nimport Causal.Remarks.BranchedMorphisms.LocalForm\nimport Causal.Remarks.BranchedMorphisms.Manifolds\nimport Causal.Remarks.BranchedMorphisms\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularGeneral` | `def:singular_spacetime` | ETT programme, layer 3 (T-loc-singular-spacetime-general): the definition for every `A` (`IsMassSpacetime`), its causality clause literal and proved to be the natural causality (`isMassSpacetime_iff`), which exists and is unique (`existsUnique_isMassSpacetime`); `A = ℝ₊` is the library's notion (`isMassSpacetime_Ici_iff`); instances `E_α`, connected open subsets, every flat manifold, and one that is not causal, `E^{1,2}` modulo a timelike translation; 2026-12-23 |\n",
+   "new": "| `Causal.Remarks.SingularGeneral` | `def:singular_spacetime` | ETT programme, layer 3 (T-loc-singular-spacetime-general): the definition for every `A` (`IsMassSpacetime`), its causality clause literal and proved to be the natural causality (`isMassSpacetime_iff`), which exists and is unique (`existsUnique_isMassSpacetime`); `A = ℝ₊` is the library's notion (`isMassSpacetime_Ici_iff`); instances `E_α`, connected open subsets, every flat manifold, and one that is not causal, `E^{1,2}` modulo a timelike translation; 2026-12-23 |\n| `Causal.Remarks.BranchedMorphisms`, `.BranchedMorphisms.Statement`, `.BranchedMorphisms.Abstract`, `.BranchedMorphisms.Covering`, `.BranchedMorphisms.Counterexample`, `.BranchedMorphisms.LocalForm`, `.BranchedMorphisms.Manifolds` | — | ETT programme, layer 3 (T-loc-branched-morphisms): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is a weak morphism of topological spacetimes, and a strong one when it is open (`remark_massA`, `remarkOpen_massA`); under (a), (b), (b′) alone it can fail: the models with the causality of the curves that avoid the singular locus, and `E^{1,2} → E_{2π/n}` (`not_remark_general`, `coverN_facts`); the local form of an a.e. morphism at a regular point sent to a singular one (`Gauge.local_form`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-23 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0388](entries/0388-cghd-data-and-corresponding-compact.md) | fact | CGHD data give CorrespondingCompact exactly when the corresponding set is closed; not in general |\n",
+   "new": "| [0388](entries/0388-cghd-data-and-corresponding-compact.md) | fact | CGHD data give CorrespondingCompact exactly when the corresponding set is closed; not in general |\n| [0389](entries/0389-monotone-maps-across-a-closed-set.md) | pattern | A continuous map locally monotone off a closed set is so on it: relations of the set as limits; and `offSing`, the test of a claim made under (a), (b), (b′) |\n"
+  },
+  {
+   "file": "lean-causal/Causal/GXSingularDEC25.lean",
+   "old": "is a local homeomorphism, singular points included; at branch points it is open.\n",
+   "new": "is a local homeomorphism, singular points included; branch points are in\n`Causal.Remarks.BranchedMorphisms`: true for `E_{≥0}`-manifolds, false under (a), (b), (b′) alone.\n"
+  },
+  {
+   "file": "lean-causal/Causal/GXSingularDEC25.lean",
+   "old": "`f` a local homeomorphism (unbranched; singular points allowed); branch points open |",
+   "new": "`f` a local homeomorphism (unbranched; singular points allowed); branch points: `Causal.Remarks.BranchedMorphisms` |"
+  },
+  {
+   "file": "lean-causal/Causal/GXSingularDEC25.lean",
+   "old": "nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms. The printed remark\n  (every a.e. morphism, branch points included) is neither proved nor refuted;\n  `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`.\n",
+   "new": "nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms.\n  `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`. The two\n  halves of the answer are in `Causal.Remarks.BranchedMorphisms`: for `E_{≥0}`-manifolds every a.e.\n  morphism, branch points included, is a weak morphism, and a strong one when it is open\n  (`remark_massA`, `remarkOpen_massA`); for other causalities of the same models satisfying (a), (b)\n  and (b′) a branched covering is not even a weak morphism (`not_remark_general`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/GXSingularDEC25.lean",
+   "old": "branch points (where `f` is not a local homeomorphism) are left (SCOPE). -/",
+   "new": "branch points (where `f` is not a local homeomorphism) are left (SCOPE;\n`Causal.Remarks.BranchedMorphisms`). -/"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Statement.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/Statement.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Abstract.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/Abstract.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Covering.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/Covering.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Counterexample.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/Counterexample.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/LocalForm.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/LocalForm.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/BranchedMorphisms/Manifolds.lean",
+   "to": "lean-causal/Causal/Remarks/BranchedMorphisms/Manifolds.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0389-monotone-maps-across-a-closed-set.md",
+   "content": "---\nid: 0389\ntitle: \"A continuous map locally monotone off a closed set is so on it: relations of the set as limits; and offSing, the test of a claim made under (a), (b), (b′)\"\nkind: pattern\ncreated: 2026-12-23\n---\n`Causal.Remarks.BranchedMorphisms` (`rem:hypotheses_proposition_prop_gx`, unmarked).\n\n**Across a closed set `Z`.** Let `f` be continuous and locally monotone for `≤` off `Z`. It is so at a point of `Z`\n(`locMonoAt_of_axisApprox`) when the source is causally arc-connected and\n- `≤` of the target is locally closed there (`SingularLocallyClosed.exists_opens_le_of_mem_closure`, 0380);\n- a relation between two points of `Z` is a limit of relations off `Z` (`AxisApprox`; it passes through a `ChartIso`).\n\nCut a causal curve at its first and last hits of `Z`; nothing is asked of the hits between. The `≪` half is then free\nif the target is causally plain with push-up and `f` is open at the points of a dense set (`weakMorphism_of_locMonoAt`).\n\n**The shape of `f⁻¹(Sing)`** for an a.e. `(G,X)`-morphism `f`. Do not classify coverings. Take a function of the model\nthat the regular charts read as one function `F` of `X`, invariant by the holonomy: `(t, r)` on `E_κ`, `r` on `E₀`. Near a\nregular point one `g ∈ G` reads it (`Gauge.local_form`), since a portly set meets a connected open set in a connected\nset. At a singular point of the source the preimage may be several half-lines meeting there: do not assume a standard\ncovering.\n\n**Before proving a claim made « under (a), (b), (b′) »**, try it on `offSing D`, the causality of the curves which avoid\nthe singular locus: it satisfies all three, and it glues. (b) prescribes the causality of a model on its regular part only.\nA claim that fails there needs something of the paper's own causalities, and is to be stated for `E_{≥0}`-manifolds.\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:hypotheses_proposition_prop_gx\"\nextra_lean_files = [\"Causal/GXSingular.lean\", \"Causal/GXSingularDEC25.lean\", \"Causal/Port/SingularAtlas.lean\", \"Causal/Port/Portly.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.strongMorphism_of_gxMorphism\", \"Causal.strongMorphism_of_locally\", \"Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.isAEChart_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.ChartIso.rel_iff_of_trans\", \"Causal.ChartIso.local_rel_of_trans\", \"Causal.strongMorphism_of_isAEMorphism\", \"Causal.strongMorphism_of_isRegularOn_univ\", \"Causal.weakMorphism_local_of_isRegularOn\", \"Causal.weakMorphism_iff_of_isAEMorphism\"]\nbucket = \"C\"\nsize = \"S\"\nblocked_on = \"OQ-64 (strong or weak morphisms; branch points)\"\nnotes = \"No `sorry` beneath the strict part. Proved for unbranched maps at regular points only: a map reading in charts as an element of G is a strong morphism when the source causality is absolutely minimal. WP-8, audited twice. T-ett-gxsingular-dec25 (atlas-team, 2026-11-21), audit AUDIT-1 minor (wording: (b′) « not known to » follow from (a), (b); the iff qualified to the Lean's class; fixed at graduation): reconciled with DEC-25 over gx's a.e. atlases, ported verbatim (Causal.Port.SingularAtlas, Causal.Port.Portly; 281 constants' elaborated types matched against gx, independently re-checked by the auditor). Every a.e. (G,X)-morphism that is a local homeomorphism is a strong morphism; weakMorphism_iff_of_isAEMorphism reduces the remark to the points outside the morphism's regular locus; branch points open.\"\npaper_findings = [\"'Branched (G,X)-morphism' is not defined in the paper and the remark gives no proof. Proved for unbranched maps at regular points only: an open continuous map which reads, near every point, in charts into X, as an element of G is a strong morphism when the source causality is absolutely minimal (strongMorphism_of_gxMorphism; general form strongMorphism_of_locally). At singular and branch points the argument says nothing.\", \"ETT.tex:635-637: the remark gives no proof. Under DEC-25 it holds for every a.e. (G,X)-morphism which is a local homeomorphism, singular points included: near x, f is an a.e. isomorphism chart e, and e followed by a chart of N at f(x) (of the maximal atlas if f(x) is regular, an X_A-chart if not) is a chart of M at x, so the proposition's causalities make f a local isomorphism (strongMorphism_of_isAEMorphism_of_isLocalHomeomorph). At a branch point f is not a local homeomorphism, does not read in charts as an isomorphism of model spaces, and nothing in (a), (b) or (b') constrains it; weakMorphism_iff_of_isAEMorphism reduces the remark exactly to the points outside Reg(f) = Reg(M) cap f^-1(Reg(N)) (lem:regf1). The printed remark, branch points included, is neither proved nor refuted; it would follow from a condition on the models like (b') for branched maps (every a.e. morphism between open subsets of model spaces is a morphism of topological spacetimes), which the paper does not state.\"]\n",
+   "new": "[[row]]\nlabel = \"rem:hypotheses_proposition_prop_gx\"\nextra_lean_files = [\"Causal/GXSingular.lean\", \"Causal/GXSingularDEC25.lean\", \"Causal/Port/SingularAtlas.lean\", \"Causal/Port/Portly.lean\", \"Causal/Remarks/BranchedMorphisms.lean\", \"Causal/Remarks/BranchedMorphisms/Statement.lean\", \"Causal/Remarks/BranchedMorphisms/Manifolds.lean\", \"Causal/Remarks/BranchedMorphisms/Counterexample.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.BranchedMorphisms.remark_dichotomy\", \"Causal.BranchedMorphisms.remark_massA\", \"Causal.BranchedMorphisms.remarkOpen_massA\", \"Causal.BranchedMorphisms.not_remark_general\", \"Causal.BranchedMorphisms.coverN_facts\", \"Causal.BranchedMorphisms.offSing_hypotheses\", \"Causal.BranchedMorphisms.strongMorphism_coverN\", \"Causal.strongMorphism_of_gxMorphism\", \"Causal.strongMorphism_of_locally\", \"Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.isAEChart_of_isAEMorphism_of_isLocalHomeomorph\", \"Causal.ChartIso.rel_iff_of_trans\", \"Causal.ChartIso.local_rel_of_trans\", \"Causal.strongMorphism_of_isAEMorphism\", \"Causal.strongMorphism_of_isRegularOn_univ\", \"Causal.weakMorphism_local_of_isRegularOn\", \"Causal.weakMorphism_iff_of_isAEMorphism\"]\nbucket = \"C\"\nsize = \"S\"\nblocked_on = \"OQ-208 (the remark for E≥0-manifolds, where it is proved, or for all models, where it needs a hypothesis)\"\nnotes = \"No `sorry` beneath the strict part. Proved for unbranched maps at regular points only: a map reading in charts as an element of G is a strong morphism when the source causality is absolutely minimal. WP-8, audited twice. T-ett-gxsingular-dec25 (atlas-team, 2026-11-21), audit AUDIT-1 minor (wording: (b′) « not known to » follow from (a), (b); the iff qualified to the Lean's class; fixed at graduation): reconciled with DEC-25 over gx's a.e. atlases, ported verbatim (Causal.Port.SingularAtlas, Causal.Port.Portly; 281 constants' elaborated types matched against gx, independently re-checked by the auditor). Every a.e. (G,X)-morphism that is a local homeomorphism is a strong morphism; weakMorphism_iff_of_isAEMorphism reduces the remark to the points outside the morphism's regular locus. T-loc-branched-morphisms (2026-12-23, AUDIT-1 minor), Causal/Remarks/BranchedMorphisms.lean: branch points settled. On E≥0-manifolds with their natural causality, the paper's spacetimes, every a.e. (G,X)-morphism, branch points and BTZ points included, is a weak morphism (remark_massA), and a strong one when it is open (remarkOpen_massA); a branched covering is open (gx cor:spread_connected_image). For other causalities of the same models satisfying (a), (b) and (b′) the remark does not hold (not_remark_general). Unmarked: the printed remark is stated under the general hypotheses.\"\npaper_findings = [\"ETT.tex:635-637: the remark is true for the paper's spacetimes, the E≥0-manifolds, and does not follow from the hypotheses it is stated under. (1) On E≥0-manifolds with their natural causality, every a.e. (G,X)-morphism (DEC-25), branch points and BTZ points included, is a weak morphism of topological spacetimes (Causal.BranchedMorphisms.remark_massA), and a strong one if it is open (remarkOpen_massA), as every branched covering is. (2) Hypothesis (b) prescribes the causality of a model X_α on its regular part only. Give each E_κ, κ ≥ 0, the causality of the curves which avoid the singular locus: x ≤_U y iff x = y or x ≤ y in U minus Sing. Then (a), (b) and (b′) hold (offSing_hypotheses), but the covering E^{1,2} → E_{2π/n}, (t, r, θ) ↦ (t, r, θ mod 2π/n), n ≥ 2, sends the timelike line r = 0 to points no two of which are related, and is not a weak morphism (coverN_facts, not_remark_general). Smallest repair: state the remark for E≥0-manifolds. 'Branched (G,X)-morphism' is not defined in the paper, and the remark has no proof.\", \"ETT.tex:635-637: for any models satisfying (a), (b) and (b′), every a.e. (G,X)-morphism which is a local homeomorphism is a strong morphism, singular points included: near x, f is an a.e. isomorphism chart e, and e followed by a chart of N at f(x) is a chart of M at x (strongMorphism_of_isAEMorphism_of_isLocalHomeomorph).\"]\n"
+  }
+ ],
+ "question": {
+  "id": "OQ-208, the next free number on 2026-12-23; if another is given, change it in blocked_on of the curation row",
+  "text": "ETT rem:hypotheses_proposition_prop_gx (ETT.tex:635-637; T-loc-branched-morphisms): « Under the hypotheses of Proposition prop:GX_sing_espace_temps_topo, every branched (G,X)-morphism is a morphism of topological spacetimes ». On E≥0-manifolds it is true, branch points and BTZ points included: every a.e. (G,X)-morphism (DEC-25) is a weak morphism, and a strong one if it is open, as a branched covering is (`Causal.BranchedMorphisms.remark_massA`, `remarkOpen_massA`). For all models satisfying (a), (b) and (b′) it is not: (b) says nothing of the causality at the singular points, and if each E_α carries the causality of the curves which avoid its singular line, the double covering of E_π by E^{1,2} sends the timelike axis to points which are not related (`Causal.BranchedMorphisms.not_remark_general`). Which wording is of record: (a) « On E≥0-manifolds, every branched (G,X)-morphism is a weak morphism of topological spacetimes, and a strong one if it is open »; (b) the general remark, for morphisms which are local homeomorphisms (`Causal.strongMorphism_of_isAEMorphism_of_isLocalHomeomorph`); (c) the general remark, with the hypothesis that every a.e. morphism between open subsets of models is a morphism? Recommended: (a), which is proved and is the case the paper uses; the row then closes.",
+  "blocks": "rem:hypotheses_proposition_prop_gx: its mark and its restatement"
+ },
+ "restatements": [
+  {
+   "label": "rem:hypotheses_proposition_prop_gx",
+   "action": "python3 tools/restate.py seed ett after the ledger is rebuilt: not_remark_general makes the row a strong candidate; then status blocked on the question",
+   "why": "imprecise: true for E≥0-manifolds, stated for more"
+  }
+ ],
+ "order": "edits, then graduation, then moves, then new_files, then the question's row in registers/DECISIONS.md, then ett_curation.",
+ "simulation": "On a /tmp copy: ledger_curate applies and --check passes, ledger check passes; the only row that changes is rem:hypotheses_proposition_prop_gx, still partial; restate detect names it as a new strong candidate (see restatements).",
+ "not_run": [
+  "no lake build of the package, no make check"
+ ]
+}

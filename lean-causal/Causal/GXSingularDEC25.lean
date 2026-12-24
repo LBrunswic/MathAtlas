@@ -10,7 +10,8 @@ The proposition carries (b′) below, which the paper does not print and which D
 to be part of the notion of an analytic singular structure; it is shown to be exactly what the
 conclusion needs. Its uniqueness is outright: every `Causality` glues (DEC-167), hence is absolutely
 minimal (`Causality.absolutelyMinimal`). The remark is proved for every a.e. morphism which
-is a local homeomorphism, singular points included; at branch points it is open.
+is a local homeomorphism, singular points included; branch points are in
+`Causal.Remarks.BranchedMorphisms`: true for `E_{≥0}`-manifolds, false under (a), (b), (b′) alone.
 
 Target `T-ett-gxsingular-dec25`: the reconciliation of `Causal.GXSingular` (abstracted atlas)
 with DEC-25, which rules OQ-19 by gx's definitions: "a singular (G,X)-manifold carries a maximal
@@ -79,7 +80,7 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
 | uniqueness, as written | ✓ outright: the premise `C'.AbsolutelyMinimal` holds for every `Causality` (DEC-167, `Causality.absolutelyMinimal`), and one isomorphic chart at each point suffices |
 | topological spacetimes second countable, Hausdorff | ⚠ weakened: not used |
 | remark: "branched `(G,X)`-morphism" | ✓ read (DEC-25): an a.e. `(G,X)`-morphism (`IsAEMorphism`) |
-| remark: every branched morphism | ⚠ strengthened: `f` a local homeomorphism (unbranched; singular points allowed); branch points open |
+| remark: every branched morphism | ⚠ strengthened: `f` a local homeomorphism (unbranched; singular points allowed); branch points: `Causal.Remarks.BranchedMorphisms` |
 | remark: "morphism of topological spacetimes" | ⚠ reading: strong (DEC-10/12) where proved, weak in the reduction |
 
 ## SCOPE (disclosed)
@@ -105,9 +106,12 @@ the verbatim port of gx's a.e. atlases, `Causal.Port.SingularAtlas` (on
   suffices.
 * **The remark.** Where `f` is a local homeomorphism it reads in `X_A`-charts as an `X_A`-chart,
   so the proposition's causalities make it a local isomorphism. At a branch point it is not, and
-  nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms. The printed remark
-  (every a.e. morphism, branch points included) is neither proved nor refuted;
-  `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`.
+  nothing in (a), (b), (b′) constrains it there: (b′) is about isomorphisms.
+  `weakMorphism_iff_of_isAEMorphism` is the exact reduction to the points outside `Reg(f)`. The two
+  halves of the answer are in `Causal.Remarks.BranchedMorphisms`: for `E_{≥0}`-manifolds every a.e.
+  morphism, branch points included, is a weak morphism, and a strong one when it is open
+  (`remark_massA`, `remarkOpen_massA`); for other causalities of the same models satisfying (a), (b)
+  and (b′) a branched covering is not even a weak morphism (`not_remark_general`).
 * **Witness.** `singularGX_dec25_line` has `Sing = ∅`: it exercises the hypotheses and the
   uniqueness, not (b′) at a singular point. With singular points, every hypothesis is discharged
   for the family `E_κ`, `κ ≥ 0`, downstream: `Causal.EModelsBPrime.massA_singular_model`
@@ -901,7 +905,8 @@ one absolutely minimal), every a.e. `(G,X)`-morphism `f : M → N` which is a lo
 a strong morphism of topological spacetimes. Near a point `x`, `f` is an `IsAEChart` `e`, and `e`
 followed by a chart `φ` of `N` at `f x` (of the maximal atlas if `f x` is regular, an
 `X_A`-chart if not) is a chart of `M` at `x`: of its maximal atlas, or an `X_A`-chart. Only the
-branch points (where `f` is not a local homeomorphism) are left (SCOPE). -/
+branch points (where `f` is not a local homeomorphism) are left (SCOPE;
+`Causal.Remarks.BranchedMorphisms`). -/
 theorem strongMorphism_of_isAEMorphism_of_isLocalHomeomorph [LocallyConnectedSpace X]
     [T2Space X] [IsRigidAction G X] {A : Type z} {Xα : A → Type y}
     [∀ a, TopologicalSpace (Xα a)] [∀ a, SingularGXStructure G X (Xα a)] {DX : Causality X}
