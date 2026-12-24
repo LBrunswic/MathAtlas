@@ -26,7 +26,7 @@ condition `a(t)² |x′|² < t′²` is convex in `x′`.
 
 | paper hypothesis | here |
 |---|---|
-| `K ∈ {-1, 0, 1}` | ⚠ `K = 1` and `K = 0` only; `K = -1` is missing |
+| `K ∈ {-1, 0, 1}` | `K = 1` and `K = 0` here; `K = -1` is `sbierski_prop_3_1_hyperbolic` (`Lorentz.FlrwHyperbolicModel`) |
 | `a : (0, ∞) → (0, ∞)` twice continuously differentiable (`:115–117`) | ⚠ weakened: continuous |
 | `a(t) → 0` for `t → 0` | ⚠ weakened: not used |
 | with or without particle horizons (`:479–480`) | ✓ no condition on `∫ dt/a` |
@@ -37,7 +37,7 @@ condition `a(t)² |x′|² < t′²` is convex in `x′`.
 
 ## SCOPE (disclosed)
 
-* **The Proposition is not proved for `K = -1`**, hyperbolic space: the package has no hyperbolic space as a Riemannian manifold.
+* The case `K = -1`, hyperbolic space, is not in this file but in `Lorentz.FlrwHyperbolicModel.OneConnected`.
 * That `d ≥ 2` is needed for `K = 1` is not proved.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -20,7 +20,7 @@ of signature `(-, +, …, +)` on a manifold `M` modelled on `E`. Regularity is a
 | class | hypothesis | used by |
 |---|---|---|
 | C⁰ | none | Sbierski's extensions; the openness of `≪` |
-| C^{0,1} | `g.IsLocallyLipschitz`, on a C² manifold | causal plainness (Chruściel–Grant, Th. 1.20) |
+| C^{0,1} | `g.IsLocallyLipschitz`, on a C² manifold | causal plainness (Chruściel–Grant, Th. 1.20); it fails for each Hölder exponent below 1 (`Lorentz.CausalBubble`) |
 | C^n | `g.IsCkMetric n` on a C^{n+1} manifold | geodesics (n ≥ 2 suffices for uniqueness) |
 | smooth | `g.IsCkMetric ∞` | exponential map, ERS, vacuum developments |
 
@@ -257,6 +257,8 @@ and not compared with `M_int`. The interior is globally hyperbolic (`intTime_glo
 So does it for the FLRW spacetimes `-dt² + a(t)² h` (`Lorentz/FlrwCausal/`), where the bound comes from a map to Minkowski space in the conformal time and not from an integral of speeds.
 Theorem 1.5 of Sbierski 2312.07443 is `sbierski_theorem_1_5` (`Lorentz/FlrwInextendible.lean`). It concludes `IsSettingManifold` and `IsCkMetric 2` beside `IsPastCkInextendible 2 0`, which would hold for no reason without them;
 a statement of past inextendibility for another spacetime has the same form.
+Hyperbolic space is `hypMetric V` (`Lorentz/FlrwHyperbolicModel/`), the hyperboloid in its global chart `V`, not the ball nor the half-space. The FLRW spacetimes with `K = -1` are bands of the light cone of Minkowski space up to
+a conformal factor (`coneDiffeo`): prove there what depends on `≤` and `≪` only. The map is of class C^{m+1} for `a` of class C^m, so what asks piecewise smooth curves is proved on the spacetime itself.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.
@@ -274,7 +276,7 @@ hyperbolicity. For two vector spaces the product charts are not those of `E × E
 To compare two timelike curves up to homotopy, give them a common component by a change of time (`TimeOrientation.timelikeHomotopic_comp_time`, `exists_inverse_time`), then
 take convex combinations of the others in coordinates where the cone is convex (`Lorentz/ExteriorOneConnected/`). No geodesic, no curvature.
 `Lorentz/CommonClock.lean` does the first step for a function that increases on all future timelike vectors, and reduces the second to common timelike segments; the FLRW spacetimes with `K = 1`, `0`
-(`Lorentz/FlrwOneConnected/`) and the Schwarzschild interior are instances.
+(`Lorentz/FlrwOneConnected/`), `-1` (`Lorentz/FlrwHyperbolicModel/`) and the Schwarzschild interior are instances.
 
 Two notions of future one-connected are in use: `TimeOrientation.IsFutureOneConnected n`, Sbierski's, with piecewise C^n timelike curves, and `Causal.Causality.FutureOneConnected`, ETT's, with chronal curves, which are
 only continuous. Prove the first: for a C² metric it gives the second (`Lorentz/ChronalPolygons/`). The converse is not proved.

@@ -99,4 +99,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0091](entries/0091-one-chart-of-an-extension.md) | pattern | One chart of an extension: its cones when the image is not a cube, and its causality |
 | [0092](entries/0092-from-a-time-orientation-to-a-complete-flow.md) | pattern | From a time orientation to a complete timelike flow, and Cauchy surfaces as graphs over it |
 | [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |
+| [0094](entries/0094-causal-bubbles-of-a-holder-metric.md) | pattern | Causal bubbles of a Hölder metric: where K = I and where it is not |
+| [0095](entries/0095-flrw-with-negative-curvature.md) | pattern | FLRW with `K = -1`: the hyperboloid chart, the light cone, and where the regularity of `a` goes |
 | [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |

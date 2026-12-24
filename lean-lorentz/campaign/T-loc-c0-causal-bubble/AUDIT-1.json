@@ -1,0 +1,259 @@
+{
+ "target": "T-loc-c0-causal-bubble",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "rem:pas_plat",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed. Item (i) for the metric of its first citation: « a non-empty open subset of J⁺(p) disjoint from I⁺(p) » is IsCausalBubble ⊤ {p}, and causallyPlain_iff gives the violation of defi:causalement_plat and the threshold in this family. Not covered: Sämann, the survey, « light cones cease to be hypersurfaces ». Item (ii) not touched."
+  },
+  {
+   "label": "rem:K_neq_I",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed. First sentence true, with a metric as witness, for K⁻ (the printed proposition) and K⁺. The bubble sentence, read as an implication for every B and p, fails at the origin of the cited example and holds for the bubble at u(p) < 0. The BTZ sentence is not touched."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.CausalBubble (3405 jobs), then Probe.lean: identical to probe.log, 23 declarations. After edits, graduation and moves, on a copy in /tmp: the five files at their final names with warningAsError, the root Lorentz.lean with the new import, and the probe (same output, and the new lemma, standard axioms)."
+ },
+ "checks": {
+  "metric": "holderField_apply is the first printed line of (1.19), bubbleForm_apply' the second; det = -1. Points are (u, x). ∂_u has g = -1; future causal is |x'| ≤ u' + (1 - |u|^a) x', so the null curves with x' = 1 are u' = |u|^a, (1.20) with ε = 1. The source does not name its orientation; it is this one, by (1.22).",
+  "regularity": "Locally Hölder of exponent a for 0 < a ≤ 1, of no r > a, not locally Lipschitz for a < 1, locally Lipschitz for a ≥ 1, smooth off u = 0. λ = 1 is on the Lipschitz side: plain, with push-up, as in the source (C^{0,1}, uniqueness for λ ≥ 1, Theorem 1.20 (ii)). The source writes C^{0,λ}(ℝ²); locally is the right reading.",
+  "bubble": "bubble a 0 = {x > 0, 0 < u < ((1-a)x)^{1/(1-a)}}, which is {f₋ < u < f₊} of (1.18) and (1.22) for x > 0. For every a in (0,1) and every p with u(p) ≤ 0; J⁺(p) has some bubble iff u(p) ≤ 0. The definition is ETT's, l.293.",
+  "push-up": "Causal.Causality.PushUp is defi:pushup, four inclusions in every open U. The failure shown is 0 ≤ q ≪ r and not 0 ≪ r, the one of the source after (1.22). By hand the other composition fails too: from p below the axis, p ≪ (0, y) ≤ r with wave r < wave p.",
+  "K, by hand": "Independent of the Lean. u(p) ≥ 0: take pₙ = p + (1/n, 0). J⁺(pₙ) stays in u > 0, where the metric is smooth, and p ≪ (point just below pₙ) ≪ pₙ ≤ y gives p ≪ y by push-up there; so K⁺(p) ⊆ I⁺(p), and I⁺ ⊆ K⁺ because ≪ is open. u(p) < 0: for y with u(y) > 0 and wave(y) < c < wave(p), each p' near p has u(p') < 0 and wave(p') > c; the null curve of p' meets the axis at x = -wave(p'), follows it to x = -wave(w) and climbs to w, for each w near y. So the bubble is in K⁺(p), and K⁺(p) ≠ I⁺(p). K⁻ by (u, x) ↦ (-u, -x), which reverses time. The two iff are right.",
+  "Lipschitz curves": "Disclosed (OQ-180). By hand nothing changes: for a locally Lipschitz curve timelike almost everywhere, u' > 0 almost everywhere where |u| < 1, so u = 0 is crossed once, and wave is locally Lipschitz off the axis with positive derivative. The source states it (« regardless of differentiability »).",
+  "fair to the author": "The closer's statement is right. « Causal plainness cannot be dropped » is true, and the cited example shows it. « If B is a causal bubble of J⁺(p) … then B meets K⁺(p) » is a general implication, and it fails at the point p₀ = 0 of the example. The planner's « fails in the very example it cites » must not go out without the other half. Same finding as Causal.not_bubbleKplusNeAsPrinted. Both wordings of the REPORT are correct.",
+  "duplicates": "One, finding 1. IsLocallyHolder, isArc_of_hasDerivAt, oddPow, mem_Kplus_of_isCausalIso are in neither library nor mathlib."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean, TimeOrientation.Iplus_subset_Kplus",
+   "what": "Proved again, while Causal.Causality.Iplus_subset_Kplus (Causal.LinesReachable) has it as soon as ≪ is open in M × M.",
+   "fix": "edits: that openness as a lemma, TimeOrientation.isOpen_setOf_prod_lt, and an application. Same statement; compiled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean and lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean, causallyPlain_cannot_be_dropped",
+   "what": "prop:tarentin_fort_K is printed for K⁻ and p ∈ Z⁻ (l.850-853). The K⁻ clause is proved, but the docstrings do not say that it is the one about the printed proposition.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "what": "The false implication is given without the true one, which is in lean-causal (inter_Kplus_nonempty_iff); push-up is not defined; the SCOPE leaves out that the source itself states the Lipschitz case of I⁺(0), and that the threshold and K^± are for piecewise C¹ curves.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean, disjoint_Kplus_of_isCausalBubble",
+   "what": "The docstring says « on the axis », the hypothesis is 0 ≤ u(p); above the axis there is no bubble.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, kb_entry",
+   "what": "« causal » is said for every a > 0; it is proved for a < 1. The K statements lack 0 < a < 1.",
+   "fix": "new_files: corrected"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.TimeOrientation.isOpen_setOf_prod_lt, and a one-line proof of Lorentz.TimeOrientation.Iplus_subset_Kplus; statement unchanged"
+ ],
+ "for_the_author": {
+  "where": "ETT.tex:872-875",
+  "wording": "Causal plainness cannot be dropped from Proposition \\ref{prop:tarentin_fort_K}. Below Lipschitz regularity $J^+(p)$ may have a causal bubble $B$, a non-empty open set contained in $J^+(p)$ and disjoint from $I^+(p)$ \\cite{MR2949547,MR3500220,samann2024nonregular}. If moreover some non-empty open part of $B$ is contained in $J^+(p')$ for every $p'$ in a neighbourhood of $p$, then $B$ meets $K^+(p)$, so $K^+(p)\\neq I^+(p)$. In \\cite[Example 1.11]{MR2949547} this happens at every point $p$ with $u(p)<0$. It does not at the origin, where $J^+(p)$ has a causal bubble and $K^+(p)=I^+(p)$.",
+  "note": "The condition is also necessary when p is strongly tarentin in the future and M is first countable (Causality.inter_Kplus_nonempty_iff, with exists_seq_inter_Kplus_nonempty_iff). The bubble sentence is the finding already recorded on the row, with a second witness; not to be sent as a new one."
+ },
+ "hoist": "mem_Kplus_of_isCausalIso has no metric: a candidate for Causal.CausalIsoInvariance. Not for this graduation.",
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "import Causal.BubbleK\n",
+   "new": "import Causal.BubbleK\nimport Causal.LinesReachable\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "/-- `I⁺(p) ⊆ K⁺(p)` for every continuous metric. -/\ntheorem _root_.Lorentz.TimeOrientation.Iplus_subset_Kplus {E M : Type*} [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {g : Metric E M}\n    (τ : TimeOrientation g) (p : M) : τ.causality.Iplus ⊤ {p} ⊆ τ.causality.Kplus ⊤ {p} := by\n  intro y hy\n  have hpy : τ.causality.lt ⊤ p y := by simpa using hy\n  -- a point `z` with `p ≪ z ≪ y`\n  have hp : p ∈ τ.causality.Zplus := by rw [τ.causality_Zplus]; trivial\n  obtain ⟨z, hz, hzy⟩ := hp (τ.causality.Iminus ⊤ {y})\n    (Causal.Causality.isOpen_Iminus.mem_nhds (by simpa using hpy))\n  have hpz : τ.causality.lt ⊤ p z := by simpa using hz\n  have hzy : τ.causality.lt ⊤ z y := by simpa using hzy\n  refine Causal.Causality.mem_Kplus_singleton.2 fun u hu ↦ ?_\n  obtain ⟨N, hN⟩ := eventually_atTop.1 (hu.eventually\n    ((Causal.Causality.isOpen_Iminus (C := τ.causality) (U := ⊤) (A := {z})).mem_nhds (by simpa using hpz)))\n  refine ⟨N, Causal.mem_interiorWithin_of_mem_nhds\n    (by simpa using τ.causality.le_of_lt hpy) (mem_of_superset\n      (Causal.Causality.isOpen_Iplus.mem_nhds (by simpa using hzy : y ∈ τ.causality.Iplus ⊤ {z})) ?_)⟩\n  intro w hw\n  have hw : τ.causality.lt ⊤ z w := by simpa using hw\n  refine ⟨by simpa using τ.causality.le_of_lt (τ.causality.lt_trans hpz hw), ?_⟩\n  simp only [mem_iInter]\n  intro n hn\n  have h1 : τ.causality.lt ⊤ (u n) z := by simpa using hN n hn\n  simpa using τ.causality.le_of_lt (τ.causality.lt_trans h1 hw)\n\n",
+   "new": "/-- `≪` is open in `M × M`, for every continuous metric. -/\ntheorem _root_.Lorentz.TimeOrientation.isOpen_setOf_prod_lt {E M : Type*} [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {g : Metric E M}\n    (τ : TimeOrientation g) : IsOpen {z : M × M | τ.causality.lt ⊤ z.1 z.2} := by\n  refine isOpen_iff_mem_nhds.2 fun ⟨p, y⟩ hpy ↦ ?_\n  have hpy : τ.causality.lt ⊤ p y := hpy\n  -- a point `z` with `p ≪ z ≪ y`\n  have hp : p ∈ τ.causality.Zplus := by rw [τ.causality_Zplus]; trivial\n  obtain ⟨z, hz, hzy⟩ := hp (τ.causality.Iminus ⊤ {y})\n    (Causal.Causality.isOpen_Iminus.mem_nhds (by simpa using hpy))\n  refine mem_of_superset (prod_mem_nhds\n    ((Causal.Causality.isOpen_Iminus (C := τ.causality) (U := ⊤) (A := {z})).mem_nhds (by simpa using hz))\n    ((Causal.Causality.isOpen_Iplus (C := τ.causality) (U := ⊤) (A := {z})).mem_nhds (by simpa using hzy)))\n    fun w hw ↦ ?_\n  exact τ.causality.lt_trans (by simpa using hw.1) (by simpa using hw.2)\n\n/-- `I⁺(p) ⊆ K⁺(p)` for every continuous metric: lean-causal's `Causality.Iplus_subset_Kplus`. -/\ntheorem _root_.Lorentz.TimeOrientation.Iplus_subset_Kplus {E M : Type*} [NormedAddCommGroup E]\n    [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] {g : Metric E M}\n    (τ : TimeOrientation g) (p : M) : τ.causality.Iplus ⊤ {p} ⊆ τ.causality.Kplus ⊤ {p} :=\n  Causal.Causality.Iplus_subset_Kplus τ.isOpen_setOf_prod_lt\n\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "/-- **No causal bubble of `J⁺(p)`, for `p` on the axis, meets `K⁺(p)`**, whatever the bubble. -/",
+   "new": "/-- **No causal bubble of `J⁺(p)`, for `p` on the axis, meets `K⁺(p)`**, whatever the bubble. For `p`\nstrictly above the axis `J⁺(p)` has no causal bubble (`exists_isCausalBubble_iff`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "causal bubble of `J⁺(p)` contained in `K⁺(p)`; `K⁻(p) ≠ I⁻(p)` at every `p` strictly above it. -/",
+   "new": "causal bubble of `J⁺(p)` contained in `K⁺(p)`; `K⁻(p) ≠ I⁻(p)` at every `p` strictly above it. The\nproposition is printed for `K⁻` and `p ∈ Z⁻`, which is the last clause; the remark speaks of `K⁺`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "old": "* `causallyPlain_iff`, `pushUp_iff`: for `a > 0`, the spacetime is causally plain, and has push-up, **if and only if `a ≥ 1`**.",
+   "new": "* `causallyPlain_iff`, `pushUp_iff`: for `a > 0`, the spacetime is causally plain (`defi:causalement_plat`), and has push-up\n  (`defi:pushup`: in every open set `x ≤ y ≪ z` or `x ≪ y ≤ z` gives `x ≪ z`), **if and only if `a ≥ 1`**. The first is Theorem 1.20 (i) and,\n  for `a ≥ 1`, a case of (ii). At the origin `0 ≤ q ≪ r` and not `0 ≪ r` for two points of the bubble (`pushUp_fails`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "old": "  of the remark is the right one: the bubble of `p` moves continuously with `p`.",
+   "new": "  of the remark is the right one: the bubble of `p` moves continuously with `p`. The proposition is printed for `K⁻` and `p ∈ Z⁻`:\n  `K⁻(p) ≠ I⁻(p)` at every `p` strictly above the axis."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "old": "  The implication was already refuted by a causality that is not that of a metric (`Causal.not_bubbleKplusNeAsPrinted`).",
+   "new": "  The implication was already refuted by a causality that is not that of a metric (`Causal.not_bubbleKplusNeAsPrinted`).\n* **What is true**: a bubble `B` of `J⁺(p)` meets `K⁺(p)` if and only if a non-empty open part of `B` is in `J⁺(pₙ)` for all large `n`, for one\n  sequence `pₙ → p` with `p` in the interior of each `J⁻(pₙ)` (`Causal.Causality.inter_Kplus_nonempty_iff`); then `K⁺(p) ≠ I⁺(p)`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "old": "contains this one, so the bubble is in it. That no locally Lipschitz timelike curve of the source goes from the origin to the bubble is\n  not proved here (by hand the same function `wave` shows it).",
+   "new": "contains this one, so the bubble is in it. That no locally Lipschitz timelike curve goes from the origin to the bubble is stated by the\n  source, after (1.22), and not proved here (by hand the same function `wave` shows it). So the threshold and `K^±` are proved for the\n  piecewise C¹ relations only."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0094-causal-bubbles-of-a-holder-metric.md",
+   "content": "---\nid: 0094\ntitle: \"Causal bubbles of a Hölder metric: where K = I and where it is not\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `Lorentz.CausalBubble.holderTime ha` is Chruściel–Grant's Example 1.11, `-(du + (1 - |u|^a) dx)² + dx²`, for `a > 0`: a C⁰ spacetime of dimension 2, with push-up and causal plainness iff `a ≥ 1`, and causal for `a < 1`. Try on it any statement that claims a Lipschitz result for C⁰ metrics.\n- For `0 < a < 1`, `J⁺(p)` has a causal bubble iff `u(p) ≤ 0`, but `K⁺(p) ≠ I⁺(p)` iff `u(p) < 0`. On the axis the bubble is lost by moving `p` up; below it, the bubble moves with `p`. A bubble alone decides nothing about `K` (lean-causal kb 0192).\n- `≪` is open in `M × M` for every continuous metric (`TimeOrientation.isOpen_setOf_prod_lt`), so `I⁺(p) ⊆ K⁺(p)` (`TimeOrientation.Iplus_subset_Kplus`). For the other inclusion at one point, push-up on a future set that contains the points just above `p` is enough (`Kplus_eq_Iplus`).\n- To bound cones by a function `wave` that is not differentiable on a line, split the curve at its zeros. A timelike curve crosses `u = 0` once, upwards (`IsTimeCurve.pos`); a causal one may stay on it, and there `wave` decreases, which is the bubble.\n- A curve that keeps `u ≥ m` when `u' ≥ 0` is known only near `u = m`: `IsClosed.Icc_subset_of_forall_exists_gt` (`IsConeCurve.le_of_le`); no strict inequality and no Lipschitz field.\n- Past from future when the spacetime has a time-reversing isometry `e`: `Causal.IsCausalIso C C.dual e` (`isCausalIso_neg`), then `mem_Kplus_of_isCausalIso`.\n- Push-up on an open set where the metric is smoother: `rw [Causal.Causality.pushUpOn_iff_toSubtype, ← TimeOrientation.restrict_causality]`, then `causality_pushUp` of the restriction (`pushUpOn_offAxis`).\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "to": "lean-lorentz/Lorentz/CausalBubble.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Metric.lean",
+   "to": "lean-lorentz/Lorentz/CausalBubble/Metric.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Curves.lean",
+   "to": "lean-lorentz/Lorentz/CausalBubble/Curves.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Relations.lean",
+   "to": "lean-lorentz/Lorentz/CausalBubble/Relations.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "to": "lean-lorentz/Lorentz/CausalBubble/Theorems.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble.lean",
+   "old": "import LorentzScaffold.CausalBubble.Theorems\n",
+   "new": "import Lorentz.CausalBubble.Theorems\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "import LorentzScaffold.CausalBubble.Relations\n",
+   "new": "import Lorentz.CausalBubble.Relations\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Relations.lean",
+   "old": "import LorentzScaffold.CausalBubble.Metric\n",
+   "new": "import Lorentz.CausalBubble.Metric\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Relations.lean",
+   "old": "import LorentzScaffold.CausalBubble.Curves\n",
+   "new": "import Lorentz.CausalBubble.Curves\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/CausalBubble/Theorems.lean",
+   "old": "The statements are listed in `LorentzScaffold.CausalBubble`.",
+   "new": "The statements are listed in `Lorentz.CausalBubble`."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-causal-bubble/Probe.lean",
+   "old": "import LorentzScaffold.CausalBubble\n",
+   "new": "import Lorentz.CausalBubble\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SmoothGeroch\n",
+   "new": "import Lorentz.SmoothGeroch\nimport Lorentz.CausalBubble\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.ConvexNbhd.*` |",
+   "new": "| `Lorentz.CausalBubble`, `.*` | Chruściel–Grant 1110.0400, Example 1.11: `-(du + (1 - \\|u\\|^a) dx)² + dx²` on `ℝ²`, Hölder of exponent `a` and of no larger one for `0 < a ≤ 1`; for `a > 0` causally plain, and with push-up, iff `a ≥ 1`. For `0 < a < 1`: the causal bubble of `J⁺(0)` as printed; `J⁺(p)` has a causal bubble iff `u(p) ≤ 0`; `K⁺(p) = I⁺(p)` iff `u(p) ≥ 0`. For ETT `rem:pas_plat` (i) and `rem:K_neq_I` (`ETT.tex:293`, `:872`), unmarked: causal plainness cannot be dropped from `prop:tarentin_fort_K`, but a causal bubble of `J⁺(p)` may miss `K⁺(p)`. Piecewise C¹ curves (OQ-180) |\n| `Lorentz.ConvexNbhd.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "causal plainness (Chruściel–Grant, Th. 1.20) |",
+   "new": "causal plainness (Chruściel–Grant, Th. 1.20); it fails for each Hölder exponent below 1 (`Lorentz.CausalBubble`) |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n",
+   "new": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n| [0094](entries/0094-causal-bubbles-of-a-holder-metric.md) | pattern | Causal bubbles of a Hölder metric: where K = I and where it is not |\n"
+  }
+ ],
+ "when_ruled": {
+  "condition": "OQ-198 answered yes. Written on the state after moves and graduation. Both rows stay partial and unmarked.",
+  "root_if_absent": [
+   {
+    "file": "papers/ett/ledger/ledger.toml",
+    "old": "scope = [\"*\"]\n",
+    "new": "scope = [\"*\"]\n\n[[lean.extra]]\nroot = \"../../../lean-lorentz\"\nstrict = [\"Lorentz\"]\nscaffold = [\"scaffold/LorentzScaffold\"]\n"
+   }
+  ],
+  "edits": [
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "label = \"rem:pas_plat\"\nextra_lean_files = [\"Causal/Remarks/BTZPoints.lean\", \"Causal/Remarks/SingularRowsLocal.lean\"]",
+    "new": "label = \"rem:pas_plat\"\nextra_lean_files = [\"Causal/Remarks/BTZPoints.lean\", \"Causal/Remarks/SingularRowsLocal.lean\", \"../lean-lorentz/Lorentz/CausalBubble/Theorems.lean\", \"../lean-lorentz/Lorentz/CausalBubble/Metric.lean\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"Causal.SingularRowsLocal.btz_causallyPlain_past\", \"Causal.SingularRowsLocal.causallyPlain\"]",
+    "new": "\"Causal.SingularRowsLocal.btz_causallyPlain_past\", \"Causal.SingularRowsLocal.causallyPlain\", \"Lorentz.CausalBubble.isCausalBubble\", \"Lorentz.CausalBubble.bubble_zero\", \"Lorentz.CausalBubble.isCausalBubble_past\", \"Lorentz.CausalBubble.exists_isCausalBubble_iff\", \"Lorentz.CausalBubble.causallyPlain_iff\", \"Lorentz.CausalBubble.pushUp_iff\", \"Lorentz.CausalBubble.pushUp_fails\", \"Lorentz.CausalBubble.holderMetric_isLocallyHolder\", \"Lorentz.CausalBubble.holderMetric_not_isLocallyHolder\", \"Lorentz.CausalBubble.holderMetric_not_isLocallyLipschitz\", \"Lorentz.CausalBubble.holderMetric_isLocallyLipschitz\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "the C⁰ causal bubbles of Chruściel–Grant and Sämann are not built ((i)); ",
+    "new": "(i) is built for Chruściel–Grant's metric (lean-lorentz, Lorentz.CausalBubble); the checked restatement waits on OQ-199; "
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "The bubbles of the cited C⁰ metrics are not built.",
+    "new": "The bubble of Chruściel–Grant's Example 1.11 is built, see T-loc-c0-causal-bubble below."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "Unmarked: (i) is not built; readings OQ-18, OQ-34, OQ-35, OQ-82; the half-line needs M causal.",
+    "new": "T-loc-c0-causal-bubble (ett-programme, 2026-12-24), audit AUDIT-1 minor, in lean-lorentz (Lorentz/CausalBubble), no sorry: (i) for the metric it cites, Chruściel–Grant's Example 1.11, g = -(du + (1 - |u|^λ) dx)² + dx² on ℝ², time-oriented by ∂_u. For 0 < λ < 1, {x > 0, 0 < u < ((1-λ)x)^{1/(1-λ)}} is a causal bubble of J⁺(0) (isCausalBubble, bubble_zero), and J⁺(p) has a causal bubble iff u(p) ≤ 0. For λ > 0 the spacetime is causally plain iff λ ≥ 1, and the same for push-up (causallyPlain_iff, pushUp_iff). For λ ≤ 1 the metric is locally Hölder of exponent λ and of no larger one. So in this family Lipschitz regularity is the threshold. The curves are piecewise C¹ (OQ-180), those of the source locally Lipschitz. The examples of Sämann and of the survey are not built. Unmarked: OQ-199; readings OQ-18, OQ-34, OQ-35, OQ-82; the half-line needs M causal."
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"Causal/BubbleK.lean\", \"Causal/NoGluing/PointedLine.lean\"]",
+    "new": "\"Causal/BubbleK.lean\", \"Causal/NoGluing/PointedLine.lean\", \"../lean-lorentz/Lorentz/CausalBubble/Theorems.lean\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"Causal.halfChronoLine_bubble_inter_Kminus\"]",
+    "new": "\"Causal.halfChronoLine_bubble_inter_Kminus\", \"Lorentz.CausalBubble.causallyPlain_cannot_be_dropped\", \"Lorentz.CausalBubble.bubble_at_origin\", \"Lorentz.CausalBubble.Kplus_eq_Iplus_iff\", \"Lorentz.CausalBubble.Kminus_eq_Iminus_iff\", \"Lorentz.CausalBubble.bubble_subset_Kplus\", \"Lorentz.CausalBubble.disjoint_Kplus_of_isCausalBubble\", \"Lorentz.CausalBubble.mem_Kplus_zero_iff\", \"Lorentz.CausalBubble.not_bubbleKplusNeAsPrinted\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "(Causal.BubbleK, Minkowski space with one spoke) and the other witnesses are causalities.\"",
+    "new": "(Causal.BubbleK, Minkowski space with one spoke) and the other witnesses are causalities. T-loc-c0-causal-bubble (ett-programme, 2026-12-24), audit AUDIT-1 minor, in lean-lorentz (Lorentz/CausalBubble), no sorry, unmarked: the metric of Chruściel–Grant's Example 1.11, 0 < λ < 1, which the remark cites. K⁺(p) = I⁺(p) iff u(p) ≥ 0, and K⁻(p) = I⁻(p) iff u(p) ≤ 0 (Kplus_eq_Iplus_iff, Kminus_eq_Iminus_iff). So the first sentence, causal plainness cannot be dropped, holds with a Lorentzian metric as witness: the spacetime is causal, tarentin, absolutely minimal, with Z^± = M; where u(p) < 0 a causal bubble of J⁺(p) lies in K⁺(p), and where u(p) > 0, K⁻(p) ≠ I⁻(p) (causallyPlain_cannot_be_dropped). The implication « a bubble meets K⁺(p) » fails at each point of the axis u = 0, where the source takes its point p₀ (bubble_at_origin): a second witness of the finding of T-ett-bubble-kplus, not a new finding. Piecewise C¹ curves (OQ-180).\""
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "(Causality.inter_Kplus_nonempty_iff.)\"",
+    "new": "(Causality.inter_Kplus_nonempty_iff.) The cited example shows both (Lorentz.CausalBubble, Chruściel–Grant, Example 1.11): it supports the first sentence, and the bubble sentence at the points with u(p) < 0; at its origin J⁺(0) has a causal bubble and K⁺(0) = I⁺(0).\""
+   }
+  ],
+  "note": "root_if_absent is the edit of T-loc-smooth-geroch-splitting/AUDIT-1.json: apply it once, and not if the root is there. Then ledger_curate and restate check. The restatements are for the restate loop: rem:pas_plat says in its changes that the bubbles of the cited metrics are not built, and rem:K_neq_I may take this metric as witness. If OQ-198 is not ruled yes, papers/ett is not touched."
+ },
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves. when_ruled only on a yes to OQ-198.",
+ "simulation": "Every old occurs exactly once at its turn. After edits, graduation and moves, on a copy in /tmp: the five files at their final names with warningAsError, the root Lorentz.lean with the new import, and the probe (same output, and the new lemma, standard axioms). Ruled edits: curation.toml and ledger.toml parse, and only the rows rem:pas_plat and rem:K_neq_I change.",
+ "not_run": "make check of the package, with its axiom sweep; the papers/ett gates on the ruled edits."
+}

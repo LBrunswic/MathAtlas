@@ -78,6 +78,7 @@ import Lorentz.FlrwCausal
 import Lorentz.CommonClock
 import Lorentz.InteriorOneConnected
 import Lorentz.FlrwOneConnected
+import Lorentz.FlrwHyperbolicModel
 import Lorentz.TimelikeDiameter
 import Lorentz.ChronalPolygons
 import Lorentz.FlrwInextendible
@@ -99,3 +100,4 @@ import Lorentz.PastBoundaryChart
 import Lorentz.BoundaryDifferentiable
 import Lorentz.AdmissibleMeasures
 import Lorentz.SmoothGeroch
+import Lorentz.CausalBubble

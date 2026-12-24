@@ -1,0 +1,314 @@
+{
+ "target": "T-loc-flrw-hyperbolic-model",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicModel (3770 jobs), then Probe.lean: 294 declarations, propext, Classical.choice, Quot.sound only. After edits, graduation and moves, on a copy in /tmp: the seven files at their final module names with warningAsError, the root Lorentz.lean (no name clash), the probe (295 declarations, same axioms), and the three strict files whose docstrings change."
+ },
+ "checks": {
+  "hypMetric": "It is hyperbolic space as printed. V = ℝ^d with the form induced on the hyperboloid; hypForm_hypPolarMap_at is (1.1) around every point p, with the round metric of the package. hypPolar is a diffeomorphism of ]0,∞[ × S^{d-1} onto ℝ^d minus 0, and hypTransDiffeo p, an analytic isometry with 0 ↦ p, moves it to p; the composite is not stated as one diffeomorphism. Every d ≥ 1 (n = d - 1, S⁰ included). The centre: the metric is analytic on all of V, and continuity with (1.1) off the centre determines it there. Curvature and completeness are not proved, disclosed.",
+  "manifold": "flrwHyp is flrwTime on posLine × EuclideanSpace ℝ (Fin d), that is ]0,∞[ × ℝ^d, with -dt² + a(t)² h (read off by rfl in minkowskiForm_mfderiv_coneMap), oriented by ∂_t.",
+  "flrwHyp_model": "Dimension d + 1; metric of class C² from a of class C²; d ≥ 1 asked, d ≥ 2 printed. a → 0 not used, disclosed. coneDiffeo is of class C^{m+1} for a of class C^m, so C³ for the a of the paper, and preserves the time orientation. No hypothesis is hidden, and all are met by a(t) = t and t².",
+  "relations": "≤_U and ≪_U are those of Minkowski space in the image of U, for every open U, not for the whole spacetime only; exists_opens_image gives the open image. For the whole spacetime the band is causally convex. The global formula was checked by hand: s ι(y) - r ι(x), r < s, is future timelike iff 2 r s C < r² + s², and s/r = e^T gives C < cosh T; s < t excludes the past cone.",
+  "global hyperbolicity and slices": "GloballyHyperbolic is causal with compact diamonds. A slice is a Cauchy surface for the continuous causal curves, and for d ≥ 1 a Cauchy hypersurface of 1507.00601, Definition 2.12. The same two definitions as for K = 1.",
+  "Proposition 3.1": "sbierski_prop_3_1_hyperbolic has the form of sbierski_prop_3_1_flat: IsFutureOneConnected ∞, piecewise smooth curves and homotopies, a continuous, every d. The proof does not use the conformal map, so nothing is lost for a of class C² only.",
+  "what Theorem 1.6 uses": "For -null and -tifs the relations on open sets, for -distance (1.1) around any point: all there. The Riemannian distance is not identified with arcosh of hypCosh; disclosed in Space.lean, and by the edits in Causal.lean too.",
+  "roadmap corrections": "Right, all three. Convexity, on paper: for X, Y in the band, |bX + cY| ≥ b|X| + c|Y| ≥ min(|X|, |Y|), so the band is convex if sup ρ(J) = ∞. If sup ρ(J) = c < ∞ and d ≥ 1, the midpoint of r ι(x) and r ι(-x) is (r √(1+|x|²), 0), of norm > c for |x| = c/r: not convex. So convex iff ∫^∞ dt/a = ∞; particle horizons concern inf ρ(J). The block has the wrong end: a = t^{2/3} has particle horizons and a convex image. The general lemma on conformal maps was in the package. The route of the block gives piecewise C³ homotopies only.",
+  "instances": "Concrete, no hypothesis left: a = t (isometry onto I⁺(0); two different timelike curves, homotopic; the explicit future of (1, 0)); a = t² (every hypothesis of Theorem 1.6; image and non-convexity).",
+  "duplicates": "No main theorem is proved twice. Metric.IsConformalMap.isCausalIso, HasBoundedFibres and isFutureOneConnected_of_clock are used. lean-causal has, for ℝ^d and its own Minkowski space, Causal.Flat.hyperboloid (= hypW), graph_hyperboloid, the reverse triangle inequality and rem22_cone (the whole cone is globally hyperbolic, the hyperboloid is Cauchy); here V is any inner product space and the bands are new. The plane boost is Lorentz.boost. The edits cite them."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean and Space.lean, headers",
+   "what": "« |X| = √(X₀² - |X|²) » and « X₀² = 1 + |X|² » use X for the point and for its space part.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean, convexity",
+   "what": "« otherwise not in general »: for d ≥ 1 it is never convex when ρ(J) is bounded above.",
+   "fix": "edits: not_convex_coneBand, compiled; not_convex_range_coneMap_sq becomes an application of it, same statement."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean, flrw_hyp_le_iff, flrw_hyp_lt_iff and SCOPE",
+   "what": "The docstrings write cosh d(p, q), while the statements have hypCosh; that it is cosh of the distance is not proved, which only Space.lean says. d ≥ 1 for the Cauchy hypersurface is not in the checklist.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Space.lean, Causal.lean, Geometry.lean",
+   "what": "The neighbours in the libraries are not named: Causal.Flat.hyperboloid, rem22_cone, Lorentz.boost.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Geometry.lean, SCOPE",
+   "what": "« rotations » is not enough for all isometries: reflections too.",
+   "fix": "edits: linear isometries of V"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean, checklist",
+   "what": "« Definition 2.12 » is of 1507.00601, not of the paper of the file; the time orientation is missing.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/FlrwOneConnected.lean, FlrwOneConnected/Theorem.lean, ChronalPolygons/Consequences.lean, README.md, docs/DESIGN.md, kb 0085",
+   "what": "They say, or imply, that K = -1 is missing.",
+   "fix": "graduation. FlrwInextendible.lean stays: Theorem 1.6 is still missing."
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.WarpedProduct.not_convex_coneBand (new, in Cone.lean)",
+  "a new proof, two lines, of Lorentz.WarpedProduct.not_convex_range_coneMap_sq; statement unchanged"
+ ],
+ "for_the_master": [
+  "programme/roadmap.toml, evidence of T-loc-flrw-hyperbolic-model: « The image is not convex when there are particle horizons » should read « The image is convex exactly when ∫^∞ dt/a = ∞ (d ≥ 1) ».",
+  "IsLocallyClosedLE.of_isCausalIso has no metric: it could move beside IsLocallyClosedLE (Lorentz/NoUGHDFlat/Bounded.lean). Not for this graduation."
+ ],
+ "for_the_author": [],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Space.lean",
+   "old": "The model is the **hyperboloid** `{X₀² = 1 + |X|², X₀ > 0}` of Minkowski space `ℝ × V`, read in its one global chart `x ↦ (√(1 + |x|²), x)`.",
+   "new": "The model is the **hyperboloid** `{(X₀, x) : X₀² = 1 + |x|², X₀ > 0}` of Minkowski space `ℝ × V`, read in its one global chart `x ↦ (√(1 + |x|²), x)`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Space.lean",
+   "old": "* That the sectional curvature is `-1` and that the metric is complete is not proved; the paper defines `g_K` by (1.1), which is proved.",
+   "new": "* That the sectional curvature is `-1` and that the metric is complete is not proved. (1.1) is proved around every point, and it determines the metric: the polar coordinates cover all points but one, and the metric is continuous."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Space.lean",
+   "old": "/-- The height `√(1 + |x|²)` of the hyperboloid over `x`. -/",
+   "new": "/-- The height `√(1 + |x|²)` of the hyperboloid over `x`. For `V = ℝ^d` it is `Causal.Flat.hyperboloid d x` of lean-causal (`Causal.Flat.Achronal`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "old": "`|X| = √(X₀² - |X|²)` the Lorentzian norm (`coneNorm`).",
+   "new": "`|X| = √(X₀² - |x|²)` the Lorentzian norm of `X = (X₀, x)` (`coneNorm`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "old": "`convex_coneBand`: it is convex when `ρ(J)` is not bounded above; otherwise not in general\n  (`not_convex_range_coneMap_sq`). Particle horizons do not matter for this.",
+   "new": "`convex_coneBand`: it is convex when `ρ(J)` is not bounded above;\n  `not_convex_coneBand`: when `ρ(J)` is bounded above it is not, if `d ≥ 1`. Particle horizons do not matter for this: they concern the lower end of `ρ(J)`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "old": "when `K` is an interval, though it is not convex in general. -/",
+   "new": "when `K` is an interval, though it need not be convex (`not_convex_coneBand`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "old": "/-! ### The radius `e^{τ(t)}` -/\n",
+   "new": "/-- **The band is not convex when `K` is bounded above**, `d ≥ 1`: the midpoint of `r (√(1 + |x|²), x)` and `r (√(1 + |x|²), -x)` is `(r √(1 + |x|²), 0)`, whose Lorentzian norm is as large as one wants. -/\ntheorem not_convex_coneBand [Nontrivial V] {K : Opens ℝ} {r c : ℝ} (hr : 0 < r) (hrK : r ∈ K) (hK : ∀ s ∈ K, s ≤ c) : ¬ Convex ℝ (coneBand V K : Set (ℝ × V)) := by\n  intro hc\n  obtain ⟨x, hx⟩ := exists_norm_eq V (div_nonneg (hr.le.trans (hK r hrK)) hr.le)\n  have h1 : ∀ y : V, r • hypPoint y ∈ (coneBand V K : Set (ℝ × V)) := fun y ↦ ⟨smul_hypPoint_mem_cone hr y, by rwa [coneNorm_smul_hypPoint hr]⟩\n  have h2 := hK _ (hc (h1 x) (h1 (-x)) (a := 1 / 2) (b := 1 / 2) (by norm_num) (by norm_num) (by norm_num)).2\n  have h3 : (1 / 2 : ℝ) • r • hypPoint x + (1 / 2 : ℝ) • r • hypPoint (-x) = (r * hypW x, 0) := by\n    refine Prod.ext ?_ ?_\n    · change (1 / 2 : ℝ) * (r * hypW x) + 1 / 2 * (r * hypW (-x)) = r * hypW x\n      rw [hypW_neg]; ring\n    · change (1 / 2 : ℝ) • r • x + (1 / 2 : ℝ) • r • (-x) = 0\n      module\n  have h4 : coneNorm ((r * hypW x, 0) : ℝ × V) = r * hypW x := by simp [coneNorm, Real.sqrt_sq (mul_pos hr (hypW_pos x)).le]\n  rw [h3, h4] at h2\n  have h5 := mul_lt_mul_of_pos_left (norm_lt_hypW x) hr\n  rw [hx, mul_div_cancel₀ _ hr.ne'] at h5\n  linarith\n\n/-! ### The radius `e^{τ(t)}` -/\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "| dimension `d` | ✓ finite, for global hyperbolicity, the slices and ETT's one-connectedness; any for the relations |",
+   "new": "| dimension `d ≥ 2` | ⚠ weakened: finite, for global hyperbolicity, the slices and ETT's one-connectedness, and `d ≥ 1` for `flrw_hyp_isCauchyHypersurface`; any for the relations |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "* `J` is an interval. `flrw_hyp_futureOneConnected_of_c2` is for any open set of times, `a` of class C².",
+   "new": "* `J` is an interval. `flrw_hyp_futureOneConnected_of_c2` is for any open set of times, `a` of class C².\n* The relations are proved with `hypCosh`. That it is `cosh` of the Riemannian distance `d` is not proved; around any point it is `cosh r`, `r` the radial coordinate (`hypCosh_hypPolarMap`).\n* For the whole light cone of `ℝ^{1+d}`, `d ≥ 1`, lean-causal has the global hyperbolicity and the hyperboloid as a Cauchy surface: `Causal.Flat.rem22_cone`. The bands are not there."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "**`(s, p) ≤ (t, q)` if and only if `s ≤ t` and `cosh d(p, q) ≤ cosh ∫_s^t dt'/a`.** -/",
+   "new": "**`(s, p) ≤ (t, q)` if and only if `s ≤ t` and `C(p, q) ≤ cosh ∫_s^t dt'/a`**, `C = hypCosh`, the `cosh` of the distance. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "if and only if `s < t` and `cosh d(p, q) < cosh ∫_s^t dt'/a`**: `d(p, q) < ∫_s^t dt'/a`. -/",
+   "new": "if and only if `s < t` and `C(p, q) < cosh ∫_s^t dt'/a`**, `C = hypCosh`: the distance of `p` and `q` is less than `∫_s^t dt'/a`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Geometry.lean",
+   "old": "* `hypTrans p` generate with the rotations all the isometries; this is not proved.",
+   "new": "* The maps `hypTrans p` and the linear isometries of `V` generate all the isometries; this is not proved."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Geometry.lean",
+   "old": "/-- The Lorentz boost of `ℝ × V` that takes `(1, 0)` to `(√(1 + |p|²), p)`. -/",
+   "new": "/-- The Lorentz boost of `ℝ × V` that takes `(1, 0)` to `(√(1 + |p|²), p)`. For `V = ℝ` it is `Lorentz.boost (√(1 + p²)) p` (`Lorentz.IsometryRigid.Examples`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "old": "⚠ weakened: `d ≥ 1` in `flrwHyp_model`, for Definition 2.12 only |",
+   "new": "⚠ weakened: `d ≥ 1` in `flrwHyp_model`, for Definition 2.12 of 1507.00601 only; every `d` in `sbierski_prop_3_1_hyperbolic` |\n| `∂_t` future-directed (`:117`) | ✓ `flrwTime` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "old": "  rw [range_coneMap_sq]\n  intro hc\n  obtain ⟨x, hx⟩ := exists_norm_eq V (Real.exp_pos 1).le\n  have h1 : ∀ y : V, hypPoint y ∈ {X : ℝ × V | ‖X.2‖ < X.1 ∧ coneNorm X < Real.exp 1} := fun y ↦ by\n    have h2 := coneNorm_smul_hypPoint one_pos y\n    rw [one_smul] at h2\n    exact ⟨norm_lt_hypW y, by rw [h2]; exact Real.one_lt_exp_iff.2 one_pos⟩\n  have h3 := (hc (h1 x) (h1 (-x)) (a := 1 / 2) (b := 1 / 2) (by norm_num) (by norm_num) (by norm_num)).2\n  have h4 : (1 / 2 : ℝ) • hypPoint x + (1 / 2 : ℝ) • hypPoint (-x) = (hypW x, 0) := by\n    refine Prod.ext ?_ ?_\n    · change (1 / 2 : ℝ) * hypW x + 1 / 2 * hypW (-x) = hypW x\n      rw [hypW_neg]; ring\n    · change (1 / 2 : ℝ) • x + (1 / 2 : ℝ) • (-x) = 0\n      module\n  rw [h4] at h3\n  have h5 : coneNorm ((hypW x, 0) : ℝ × V) = hypW x := by simp [coneNorm, Real.sqrt_sq (hypW_pos x).le]\n  rw [h5] at h3\n  linarith [norm_lt_hypW x]\n\n",
+   "new": "  rw [range_coneMap_sq]\n  exact not_convex_coneBand (K := ⟨Iio (Real.exp 1), isOpen_Iio⟩) one_pos (Real.one_lt_exp_iff.2 one_pos) fun _ hs ↦ (mem_Iio.1 hs).le\n\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "old": "/-- **This image is not convex**, `d ≥ 1`: the points `±x` of a hyperboloid `{|X| = 1}` with `√(1 + |x|²) ≥ e` have their midpoint outside. -/",
+   "new": "/-- **This image is not convex**, `d ≥ 1`. -/"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Examples\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Causal\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Causal\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Geometry\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Geometry\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Cone\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Cone\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.OneConnected\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.OneConnected\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Space\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Space\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Geometry.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Space\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Space\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/OneConnected.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel.Space\n",
+   "new": "import Lorentz.FlrwHyperbolicModel.Space\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-model/Probe.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicModel\n",
+   "new": "import Lorentz.FlrwHyperbolicModel\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-model/Probe.lean",
+   "old": "(`LorentzScaffold.FlrwHyperbolicModel)",
+   "new": "(`Lorentz.FlrwHyperbolicModel)"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-model/REPORT.json",
+   "old": "it is not convex (not_convex_range_coneMap_sq).\"",
+   "new": "it is not convex (not_convex_range_coneMap_sq). For d >= 1 the condition is also necessary (not_convex_coneBand, added by the audit).\""
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwOneConnected\n",
+   "new": "import Lorentz.FlrwOneConnected\nimport Lorentz.FlrwHyperbolicModel\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "Proposition 3.1 for `K = 1` and `K = 0`, not for `K = -1`: `-dt²",
+   "new": "Proposition 3.1 for `K = 1` and `K = 0` (`K = -1` is in `Lorentz.FlrwHyperbolicModel`): `-dt²"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.FlrwHyperbolicModel.*` | FLRW spacetimes with `K = -1` (Sbierski 2312.07443): hyperbolic space as `ℝ^d` with `\\|dx\\|² - (x·dx)²/(1 + \\|x\\|²)`, which is `dr² + sinh²(r) g_{S^{d-1}}` around any point, (1.1); `(t, x) ↦ ρ(t) (√(1 + \\|x\\|²), x)`, `ρ = exp ∫ dt/a`, is a conformal diffeomorphism onto the band `{\\|X\\| ∈ ρ(J)}` of the light cone of Minkowski space, so `≤` and `≪` are Minkowski's, on every open set; explicitly, `s < t` and `hypCosh p q < cosh ∫_s^t dt/a`; globally hyperbolic, the slices are Cauchy surfaces in both senses; Proposition 3.1 for `K = -1`, and future one-connected in ETT's sense; `a > 0` only continuous. Instances `a(t) = t`, the light cone, and `a(t) = t²`. Not the curvature, not the completeness, and not Theorem 1.6 |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "a statement of past inextendibility for another spacetime has the same form.\n",
+   "new": "a statement of past inextendibility for another spacetime has the same form.\nHyperbolic space is `hypMetric V` (`Lorentz/FlrwHyperbolicModel/`), the hyperboloid in its global chart `V`, not the ball nor the half-space. The FLRW spacetimes with `K = -1` are bands of the light cone of Minkowski space up to\na conformal factor (`coneDiffeo`): prove there what depends on `≤` and `≪` only. The map is of class C^{m+1} for `a` of class C^m, so what asks piecewise smooth curves is proved on the spacetime itself.\n"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "the FLRW spacetimes with `K = 1`, `0`\n(`Lorentz/FlrwOneConnected/`) and the Schwarzschild interior are instances.",
+   "new": "the FLRW spacetimes with `K = 1`, `0`\n(`Lorentz/FlrwOneConnected/`), `-1` (`Lorentz/FlrwHyperbolicModel/`) and the Schwarzschild interior are instances."
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n",
+   "new": "| [0093](entries/0093-past-inextendibility-of-closed-flrw.md) | pattern | Theorem 1.5 of 2312.07443: where each hypothesis goes |\n| [0095](entries/0095-flrw-with-negative-curvature.md) | pattern | FLRW with `K = -1`: the hyperboloid chart, the light cone, and where the regularity of `a` goes |\n"
+  },
+  {
+   "file": "lean-lorentz/kb/entries/0085-future-one-connected-by-a-common-clock.md",
+   "old": "- `K = -1` is missing in `Lorentz.FlrwOneConnected`: there is no hyperbolic space as a Riemannian manifold in the package.",
+   "new": "- `K = -1` is in `Lorentz.FlrwHyperbolicModel` (entry 0095): the same clock, then the geodesics of hyperbolic space instead of convex combinations (`timelikeHomotopic_of_fst_eq_hyp`)."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwOneConnected.lean",
+   "old": "whose case `K = -1` is not here.",
+   "new": "whose case `K = -1` is in `Lorentz.FlrwHyperbolicModel`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwOneConnected/Theorem.lean",
+   "old": "| ⚠ `K = 1` and `K = 0` only; `K = -1` is missing |",
+   "new": "| `K = 1` and `K = 0` here; `K = -1` is `sbierski_prop_3_1_hyperbolic` (`Lorentz.FlrwHyperbolicModel`) |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/FlrwOneConnected/Theorem.lean",
+   "old": "* **The Proposition is not proved for `K = -1`**, hyperbolic space: the package has no hyperbolic space as a Riemannian manifold.",
+   "new": "* The case `K = -1`, hyperbolic space, is not in this file but in `Lorentz.FlrwHyperbolicModel.OneConnected`."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ChronalPolygons/Consequences.lean",
+   "old": "`K = -1` is not here.",
+   "new": "`K = -1` is in `Lorentz.FlrwHyperbolicModel.Causal`."
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Space.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/Space.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/OneConnected.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/OneConnected.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Cone.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/Cone.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Causal.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/Causal.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Geometry.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/Geometry.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicModel/Examples.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicModel/Examples.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0095-flrw-with-negative-curvature.md",
+   "content": "---\nid: 0095\ntitle: \"FLRW with `K = -1`: the hyperboloid chart, the light cone, and where the regularity of `a` goes\"\nkind: pattern\ncreated: 2026-12-24\n---\n- Hyperbolic space is `hypMetric V` (`Lorentz/FlrwHyperbolicModel/Space.lean`): the vector space `V` with `|b|² - (x·b)²/(1 + |x|²)`, the hyperboloid in the chart `x ↦ (√(1 + |x|²), x)`. Polar coordinates, (1.1) of 2312.07443 around any point: `hypForm_hypPolarMap_at`; transitive isometries: `hypTransDiffeo`, `hypForm_hypTrans`.\n- Compute in Minkowski space (`hypForm_eq_minkowskiForm`, `hypCosh_eq`), not with distances: `hypCosh p q` is `cosh r` in the polar coordinates around `p` (`hypCosh_hypPolarMap`). For a triangle inequality use `hypRoot x`, linear with `|hypRoot x b|² = h_x(b, b)`.\n- The relations are explicit: `flrw_hyp_lt_iff`, `(s, p) ≪ (t, q)` if and only if `s < t` and `hypCosh p q < cosh ∫_s^t dt/a`; in Minkowski space, `flrw_hyp_lt_iff_minkowski`; in an open set `U`, `flrw_hyp_lt_iff_image`, with `exists_opens_image` for the image of `U`.\n- Sbierski's one-connectedness (piecewise smooth curves) must not go through the conformal map, which is of class C^{m+1} for `a` of class C^m, so C³ in the paper. Join two curves with the same clock `t` by the points `hypMix u x y` between theirs; the speed is at most the greater of the two (`norm_hypRoot_derivWithin_hypMix_le`). A continuous `a` is enough.\n- Global hyperbolicity, the slices and ETT's one-connectedness do go through the map, and so ask only a continuous `a`: compare with the scale factor `t` on the interval `ρ(J)`, smooth, by the same band of the light cone. `IsLocallyClosedLE.of_isCausalIso` replaces `isLocallyClosedLE_causality` when the metric is not C².\n- The band is causally convex always (`coneBand_causallyConvexIn`), and for `d ≥ 1` convex exactly when `ρ(J)` is not bounded above (`convex_coneBand`, `not_convex_coneBand`). Particle horizons concern `inf ρ(J)` and do not matter for this.\n- A conformal diffeomorphism that keeps the time orientation is a causal isomorphism: `Metric.IsConformalMap.isCausalIso` (`Lorentz/BornInfeldCausal/Conformal.lean`).\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and still once when the lists are applied in order.",
+  "kb/INDEX.md: 0095 is anchored on the row of 0093, as is 0094 of T-loc-c0-causal-bubble. Both apply in either order; then put the rows in order."
+ ],
+ "scope": "Only the seven files and the campaign directory of the target. The other changed paths belong to other targets.",
+ "not_run": "make check of the package."
+}

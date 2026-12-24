@@ -9,4 +9,4 @@ created: 2026-12-23
 - If the clock increases along the two curves only (the angle, in the Schwarzschild exterior), the first lemma does not apply: use `exists_inverse_time`, then the second.
 - A fibre that is a vector space: `WarpedProduct.timelikeHomotopic_of_fst_eq_flat`, any base. A sphere `S^n`, `n ≥ 2`: `WarpedProduct.isFutureOneConnected_of_line` first; no conformal change of the metric is needed.
 - The derivative of a coordinate of `W × F`, `W` open in a vector space: compose `hasMFDerivAt_fst`, the inclusion, and conclude with `mfderiv_opens_val`.
-- `K = -1` is missing in `Lorentz.FlrwOneConnected`: there is no hyperbolic space as a Riemannian manifold in the package.
+- `K = -1` is in `Lorentz.FlrwHyperbolicModel` (entry 0095): the same clock, then the geodesics of hyperbolic space instead of convex combinations (`timelikeHomotopic_of_fst_eq_hyp`).

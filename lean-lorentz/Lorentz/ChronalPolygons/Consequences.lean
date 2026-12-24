@@ -19,7 +19,7 @@ Each statement is `Causal.Causality.FutureOneConnected`, the definition of the l
 
 ## SCOPE (disclosed)
 
-* The scale factor is of class C², as in 2312.07443; `Lorentz.FlrwOneConnected` asks only that it is continuous. `K = -1` is not here.
+* The scale factor is of class C², as in 2312.07443; `Lorentz.FlrwOneConnected` asks only that it is continuous. `K = -1` is in `Lorentz.FlrwHyperbolicModel.Causal`.
 * The marks of Propositions 4.12 and 6.5 are on the statements with Sbierski's curves, not on these.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
