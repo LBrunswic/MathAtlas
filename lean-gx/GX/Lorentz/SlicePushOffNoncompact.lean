@@ -61,7 +61,7 @@ composition is a finite one, and what `GX/Lorentz/SlicePushOff.lean` proves of f
 ## SCOPE (disclosed)
 
 * **(a) Not claimed**: that `S₋` and `S₊` are Cauchy surfaces of record. They are space-like of record,
-  acausal and achronal (T-bbs-s7-slice-pushoff-cauchy).
+  acausal and achronal. That they can be taken Cauchy: `GX.CauchyTrap.exists_slicePushOff_isCauchySurfaceFor`.
 * **(b) `H` and `H'` depend on `ε`**, and so do `S₊` and `S₋`; the boxes and `φ` do not.
 * **(c) The slab** is not a family of pushed surfaces: its levels `S₀ × {s}`, `s ≠ 0`, are not claimed
   space-like. The lines `{z} × ℝ` are strictly chronological.

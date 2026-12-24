@@ -61,7 +61,8 @@ Target `T-bbs-s7-slice-pushoff` (`roadmap/roadmap.toml`, kind `research`, paper 
 * **(a) Case (A) only.** (B), the locally finite case, is in `GX/Lorentz/SlicePushOffNoncompact.lean`.
   `IsSided`, `IsPushStep`, `isSided_push`, `exists_tracks` do not use the compactness of `S`; the chains are finite.
 * **(b) Not claimed**: that `S₋` and `S₊` are Cauchy surfaces of record. They are space-like of
-  record, acausal and achronal; that every inextensible causal curve meets them is not proved.
+  record, acausal and achronal; that every inextensible causal curve meets them, if they are close to
+  `S₀`, is in `GX/Lorentz/CauchyTrap.lean`.
   `GX.SingularChartStructure.IsCylindrical` asks of its slices `S₋`, `S₊` that they be space-like
   surfaces of record, not Cauchy ones.
 * **(c) `M = I⁻(S₀) ∪ S₀ ∪ I⁺(S₀)`** is neither proved nor used: the union is open

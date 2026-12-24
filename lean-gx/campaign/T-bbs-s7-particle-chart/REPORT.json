@@ -1,0 +1,122 @@
+{
+ "target": "T-bbs-s7-particle-chart",
+ "package": "T-bbs-s7-particle-chart",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/ParticleChart.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "ee22f6d3496c08ced26aaaa8233dca70b979296a706f34c15ed561d91e749fef",
+ "checks": "lake env lean -DwarningAsError=true: clean; lake build GXScaffold.Lorentz.ParticleChart: ok; the copy renamed GXScaffold -> GX compiles; axioms propext, Classical.choice, Quot.sound",
+ "labels": [
+  {
+   "label": "(research; closes no row; a step towards bbscor:hs_sphere_lemma_surgery_key_spacetime)",
+   "tex_lines": [
+    3042,
+    3050
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.ParticleChart.isStaticChart_particle",
+    "GX.ParticleChart.eq_staticCausality_iff",
+    "GX.ParticleChart.future_particle",
+    "GX.ParticleChart.isCurve_particleGraph",
+    "GX.ParticleChart.isStaticChart_of_isIso",
+    "GX.ParticleChart.exists_isGraphAt_of_isIso",
+    "GX.ParticleChart.isCurve_symm_graph_of_isIso",
+    "GX.ParticleChart.rel_iff_of_isIso",
+    "GX.ParticleChart.future_iff_of_isIso",
+    "GX.ParticleChart.exists_future_iff_of_isIso",
+    "GX.ParticleChart.coneAngle_eq_of_isIso",
+    "GX.ParticleChart.isEmbeddingOn_of_isIso",
+    "GX.ParticleChart.isEmbeddingOn_comp_isIso",
+    "GX.ParticleChart.exists_isIso_particle",
+    "GX.ParticleChart.exists_particleChart",
+    "GX.ParticleChart.exists_isPushBox_of_isIso",
+    "GX.ParticleChart.exists_particleChart_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "the identity of P_theta is a static chart of particleStructure theta about its line",
+     "here": "same",
+     "note": "isStaticChart_particle, every theta > 0; radius function tan sigma, gnomonic centre 0"
+    },
+    {
+     "paper": "M a Hausdorff particle structure at kappa = -1",
+     "here": "weakened",
+     "note": "Hausdorff only for the push boxes; most clauses hold for any IsIso into P_theta of any singular structure"
+    },
+    {
+     "paper": "p a singular point of cone angle theta",
+     "here": "same",
+     "note": "a vertex reading of p (IsSingLinePointVia) with minkQ < 0 and coneAngle = theta; over H2+ or H2-, either orientation; theta is unique (coneAngle_eq_of_isIso)"
+    },
+    {
+     "paper": "g p = (0, apex)",
+     "here": "stronger",
+     "note": "(t0, apex) for every t0; source in any given neighbourhood of p"
+    },
+    {
+     "paper": "sends the futures of record of a Causality to {t - t' > d}",
+     "here": "reading",
+     "note": "for the relations inside V = g^-1(static diamond), every Causality of record, both <= and <<; on all of P_theta it is true globally (future_particle)"
+    },
+    {
+     "paper": "static chart about the line",
+     "here": "same",
+     "note": "isStaticChart_of_isIso"
+    },
+    {
+     "paper": "every space-like surface of record is a strict graph at its points, the line included",
+     "here": "same",
+     "note": "at the points of S in the source; no closedness, acausality in M or Cauchy hypothesis beyond IsSpacelikeSurface"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No finding on the paper. On the title: read in all of M, « the futures of record go to {t - t' > d} » is false. By hand: in the quotient of P_theta by a time translation every point is in its own future, so I+(p) meets the chart outside {t - t0 > sigma}. The true statement is inside a static diamond of the chart, or between two slices (GX.CylindricalCaps.mem_chart_of_le). The counterexample is argued, not compiled."
+   ],
+   "questions": [
+    "Answered by the auditor (AUDIT-1), the title being the planner's: yes, the futures are those of V, V the preimage of a static diamond; in all of M the clause is false. The title is corrected. For the futures in M, T-bbs-s7-surgery-cor has mem_chart_of_le: compiled by the auditor for the whole tube."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.ParticleChart.exists_particleChart_instance: the Fuchsian spacetime of the double of the hyperbolic triangle (pi/4, pi/4, pi/4), T2, a particle structure, C its Causality of record, S = {t = 0} a Cauchy surface of record, x in S on a particle of cone angle pi/2: chart into P_{pi/2}, static chart, graph of S at x, push box in the chart; all at once.",
+  "rel_iff_of_isIso and future_iff_of_isIso: their hypotheses on the diamond are met at every line point of every chart (exists_future_iff_of_isIso, r > 0 and x in V); the last one takes g of the instance."
+ ],
+ "proved": "The title, in the reading of the futures above.",
+ "not_proved": [
+  "the corollary l.3042-3050",
+  "a size of the source or of the image",
+  "the counterexample on the futures of M"
+ ],
+ "consumers": {
+  "T-bbs-s7-surgery-cor": "g of exists_isIso_particle, then CylindricalCaps.isCylindrical_chartTube with (isStaticChart_of_isIso h).iso, isPolarAt_apex and the graph of S0'. The bijection g.symm o Psi: IsEmbeddingOn by isEmbeddingOn_comp_isIso (h.symm); the other way needs the inverse of an IsEmbeddingOn on its image, compiled by the auditor (AUDIT-1.json, compiled_for_consumers), not in this file. Still needs slice-flat, cone-slice and the ruling on « cylindrical ». theta is to be the angle of C+.",
+  "T-bbs-s7-slice-flat": "the static chart e about the line in which S is a strict graph at p: isStaticChart_of_isIso and exists_isGraphAt_of_isIso; nothing else asked of this file.",
+  "T-bbs-s7-cone-slice": "the static chart P_theta of the collar and P_alpha about a ray: isStaticChart_particle, isCurve_particleGraph, exists_isGraphAt_of_isIso (A.IsIso from the record isomorphism e(V) -> P_alpha, off the vertex), future_particle."
+ },
+ "extra_decls": [
+  "GX.ParticleChart.isCurve_of_local",
+  "GX.ParticleChart.isCurve_adsGraph",
+  "GX.ParticleChart.isIso_particleChart",
+  "GX.ParticleChart.particleChart_eq_mk",
+  "GX.ParticleChart.isIso_lineStaticChart",
+  "GX.ParticleChart.isIso_timeShift",
+  "GX.ParticleChart.chartIso_timeShift",
+  "GX.ParticleChart.isoNear_refl_of_chartIso",
+  "GX.ParticleChart.chartIso_symm",
+  "GX.ParticleChart.isStaticChart_trans",
+  "GX.ParticleChart.chartIso_refl_particle",
+  "GX.ParticleChart.isSector_particle",
+  "GX.ParticleChart.mem_sing_iff_of_isIso"
+ ],
+ "kb_proposals": [
+  "A chart into P_theta: prove only A.IsIso (particleStructure theta) g; ParticleChart.isStaticChart_of_isIso, exists_isGraphAt_of_isIso, isCurve_symm_graph_of_isIso, exists_isPushBox_of_isIso give the static chart, the graphs, the Lipschitz curves and the push boxes.",
+  "The static chart lineStaticChart of the vertex of e(e(L)) is itself an isometry of record into P_alpha (ParticleChart.isIso_lineStaticChart): regChart and particleChart are one formula. No case on H2+ / H2- and no orientation of the angle.",
+  "The Causality of record of P_theta is Causal.staticCausality (SphHemiCone theta) and no other: ParticleChart.eq_staticCausality_iff; its futures: future_particle.",
+  "To prove IsCurve locally in the parameter: ParticleChart.isCurve_of_local (from regClause_transfer and lineClauseS_transfer)."
+ ],
+ "notes": "The route of the roadmap (exists_particle_embedding_sided, the link at the other apex) is not used; its riskiest step disappears. The file imports GX.BBS.SurgeryKey and GX.Lorentz.CylindricalCaps, not AnnulusCollar. future_particle gives, for the curves of record, what SCOPE (c) of GX/BBS/AnnulusCollar.lean says is not stated."
+}

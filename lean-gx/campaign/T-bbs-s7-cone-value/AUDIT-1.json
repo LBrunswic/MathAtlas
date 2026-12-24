@@ -1,0 +1,218 @@
+{
+ "target": "T-bbs-s7-cone-value",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Both parts of the title are proved, no hidden hypothesis, nothing vacuous, 0 sorry, standard axioms. One gap for the consumer: the statements do not say how t and σ move along a ray, which T-bbs-s7-cone-slice uses for C₀; j is existential, so it could not be recovered from its formula. The proof had the data; a clause and two lemmas are added.",
+ "further_round_needed": true,
+ "further_round_reason": "lean_edits add a field to IsConeMap (ray), a clause to exists_particle_embedding_value, one definition (IsRayPt) and four theorems (adsConeLift_ray, IsRayPt.sin_eq, kStrM_mul_lt, IsRayPt.lt), written and compiled by this auditor, which nobody else has read. Read those statements and the changed docstrings, rebuild. Nothing else is open.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean": {
+   "before": "59fbbdcb81fd0e5e19b79238cb36d36ea43f635fabe08fee34b9fdc3767dddd3",
+   "after_lean_edits": "76bd37c6b57bfa9c36e64ef586d2353ab0841644f9671ddcb84679b5764b266c"
+  },
+  "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json": {
+   "before": "c47e32b4e096e4e9ac7356729746047ab1cca9f0efa793c811fcb6051b32787f",
+   "after_report_edits": "342f5ec3475b0c0ca6a550f89a127b5748330609e8fe9ec8efa5799d8711b541"
+  }
+ },
+ "labels": [],
+ "labels_note": "Kind research: no ledger label, no mark in the file. Right.",
+ "checks": {
+  "1_cone_chart": "Hypotheses: Σ compact lifted singular HS-surface, x the vertex, s ∈ hypPart b. α is chosen before t₀ and W. Singular s: the lifted local model, composed with the flip if its base point is over ℍ²₋, ρ = 1; α is the angle of every link at the apex. Regular s: α = 2π, the ray goes off the axis; the clause on links is then empty, as said by the first one. A singular s of cone angle 2π goes to the axis: Θ matches the singular sets. Target in {σ < ±(t − t₀)}: future for b = true (leafSign true = 1), past for false.",
+  "2_collar": "The text of surgery_key_collar_value, « ∧ IsConeMap B x t₀ N Ψ » removed, is equal character by character to that of GX.AnnulusCollar.surgery_key_collar (compared by script). IsConeMap is for the same Ψ and N.",
+  "3_value": "minkQ < 0 on time-like vectors, so −Q ≥ 0 over ℍ²± and X(−Q) = (4 + Q)/(4 − Q) = cos(2 arctan(√(−Q)/2)): recomputed by hand. Q > 0: X = √(1 + Q) ≥ 1, no distance; the value clause holds there too, arccos_eq asks Q ≤ 0. Independence of ω: valQ_eq_valQ. The clause is asked of every ω, and one exists (exists_isRayDir; in the instance). coneDist increases strictly on each ray over ℍ²±: Q is homogeneous of degree 2 and negative. The second sheet of cos t / cos σ = cos c is excluded by the sign of t − t₀ and strip.",
+  "4_question": "The formula is enough. Both consumers use only the levels {d = c}: that they are the same set in the collar and in the charts, and graphs of a_c there. No length of curves is used.",
+  "5_rays": "N69 § 3 uses that t and σ increase along the rays of 𝒫_θ. By hand: tan σ = m(y r²) r b, tan (t − t₀) = m(y r²) r a / X(y r²), y = a² − b²; σ increases up to |t − t₀| = π/2 only, and decreases after it on a time-like ray off the axis. True where it is used, δ, r < π/2. In Lean now: IsRayPt.lt.",
+  "6_instance": "The sphere with three singular points, every θ > 0: compact, all hypotheses of (2) and of (1) at once, an ω exists, all singular points and some regular ones are in the parts hypPart b. It also has the new field.",
+  "7_build": "lake env lean -DwarningAsError=true: scaffold file, no message; file with the lean_edits, no message; its copy renamed by the graduation rules, no message. #print axioms on the 42 theorems, definitions and structures of the edited copy: propext, Classical.choice, Quot.sound. The one « sorry » of the file is in the header, « 0 sorry ». The header ends at character 4824, 5021 after the edits. No name begins with not_; no namespace ConeValue in GX."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "scope": {
+  "ok": true,
+  "note": "The dispatched file and the campaign directory. The files of scaffold/GXScaffold/Lorentz belong to two other closers, reports/programme to another loop."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean:430 (IsConeMap)",
+   "what": "The motion of t and σ along a ray is in no statement. T-bbs-s7-cone-slice needs it: each ray leaves C₀ once, and the direction is constant along it. form gives Ψ [q, r] = j [Θ q, ρ(q) r] with j any isometric embedding with the listed clauses, value gives only the quotient cos t / cos σ.",
+   "fix": "lean_edits: IsRayPt, the field IsConeMap.ray, IsRayPt.sin_eq, IsRayPt.lt."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean:20 and :428",
+   "what": "« j the embedding of e(𝔢(L)) in 𝒫_θ »: j is an embedding with the listed clauses, none being singled out.",
+   "fix": "lean_edits: « an embedding »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json (questions)",
+   "what": "The question on « Lorentzian distance » is answered: the formula is enough.",
+   "fix": "report_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml (T-bbs-s7-cone-slice, T-bbs-s7-surgery-cor)",
+   "what": "The second says that Ψ keeping d is not stated; the first sends a regular ray to a regular chart, which is not needed. N69 § 3 states the growth of σ along rays without the bound |t| ≤ π/2.",
+   "fix": "master_text 6_roadmap."
+  }
+ ],
+ "lean_edits_note": "To be applied in the order given: each old string also occurs once in the file as it is.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "/-- `GX.AnnulusCollar.exists_particle_embedding_sided` with the value: `cos (t - t₀) / cos σ = X(-Q)` along the embedding `j` of `e(𝔢(L))` in `𝒫_θ`. -/\n",
+   "new": "/-- The point of `ũAdS₃` over `r v`: its time and its distance to the line `c`. -/\ntheorem adsConeLift_ray (r : ℝ≥0) (v : 𝕄) :\n    Real.cos (adsConeLift 1 ((r : ℝ) • v)).angle = Real.cos (Real.arctan ‖(adsConeLift 1 ((r : ℝ) • v)).space‖) * kStrX ((v.1 ^ 2 - ‖v.2‖ ^ 2) * (r : ℝ) ^ 2) ∧\n      Real.sin (adsConeLift 1 ((r : ℝ) • v)).angle = Real.cos (Real.arctan ‖(adsConeLift 1 ((r : ℝ) • v)).space‖) * (kStrM ((v.1 ^ 2 - ‖v.2‖ ^ 2) * (r : ℝ) ^ 2) * r * v.1) ∧\n      Real.tan (Real.arctan ‖(adsConeLift 1 ((r : ℝ) • v)).space‖) = kStrM ((v.1 ^ 2 - ‖v.2‖ ^ 2) * (r : ℝ) ^ 2) * r * ‖v.2‖ := by\n  have hQ : -1 * Causal.Flat.minkQ ((r : ℝ) • v) = (v.1 ^ 2 - ‖v.2‖ ^ 2) * (r : ℝ) ^ 2 := by\n    rw [Causal.Flat.minkQ_smul, Causal.Flat.minkQ]; ring\n  have hcov := adsCoverMap_adsConeLift (η := 1) (Or.inl rfl) ((r : ℝ) • v)\n  rw [one_smul] at hcov\n  have h1 : adsRad (adsConeLift 1 ((r : ℝ) • v)).space * Real.cos (adsConeLift 1 ((r : ℝ) • v)).angle = kStrX (-1 * Causal.Flat.minkQ ((r : ℝ) • v)) := congrArg Prod.fst hcov\n  have h2 : adsRad (adsConeLift 1 ((r : ℝ) • v)).space * Real.sin (adsConeLift 1 ((r : ℝ) • v)).angle = kStrM (-1 * Causal.Flat.minkQ ((r : ℝ) • v)) * ((r : ℝ) * v.1) := congrArg (fun q : KAmb 2 => q.2.1) hcov\n  have h3 : ‖(adsConeLift 1 ((r : ℝ) • v)).space‖ = kStrM (-1 * Causal.Flat.minkQ ((r : ℝ) • v)) * ((r : ℝ) * ‖v.2‖) := by\n    rw [adsConeLift_space, norm_smul, Real.norm_of_nonneg (kStrM_pos _).le]\n    show _ * ‖(r : ℝ) • v.2‖ = _\n    rw [norm_smul, Real.norm_of_nonneg (NNReal.coe_nonneg r)]\n  have h4 : Real.cos (Real.arctan ‖(adsConeLift 1 ((r : ℝ) • v)).space‖) * adsRad (adsConeLift 1 ((r : ℝ) • v)).space = 1 := by\n    rw [Real.cos_arctan]; exact one_div_mul_cancel (adsRad_pos _).ne'\n  rw [hQ] at h1 h2 h3\n  refine ⟨?_, ?_, ?_⟩\n  · rw [← h1, ← mul_assoc, h4, one_mul]\n  · rw [mul_assoc (kStrM _), ← h2, ← mul_assoc, h4, one_mul]\n  · rw [Real.tan_arctan, h3, mul_assoc]\n\n/-- **The motion along a ray** of `𝒫_θ` from `(t₀, c)`: `w = (t, σ, φ)` is the point of parameter `r` of the ray of time part `a`, space part `b`, angle `φ`. With `y = (a² - b²) r²`, `X = GX.kStrX`, `m = GX.kStrM`: `cos (t - t₀) = X(y) cos σ`, `sin (t - t₀) = m(y) r a cos σ`, `tan σ = m(y) r b`. -/\ndef IsRayPt {θ : ℝ} (t₀ a b : ℝ) (φ : AddCircle θ) (r : ℝ) (w : ParticleSpace θ) : Prop :=\n  Real.cos (w.1 - t₀) = Real.cos (rad w.2) * kStrX ((a ^ 2 - b ^ 2) * r ^ 2) ∧ Real.sin (w.1 - t₀) = Real.cos (rad w.2) * (kStrM ((a ^ 2 - b ^ 2) * r ^ 2) * r * a) ∧\n    Real.tan (rad w.2) = kStrM ((a ^ 2 - b ^ 2) * r ^ 2) * r * b ∧ ∃ h h', w.2 = SphHemiCone.mk ⟨rad w.2, φ, h, h'⟩\n\n/-- `GX.AnnulusCollar.exists_particle_embedding_sided` with the value: `cos (t - t₀) / cos σ = X(-Q)` along the embedding `j` of `e(𝔢(L))` in `𝒫_θ`; and with the motion along each ray (`IsRayPt`). -/\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "      ∀ ω, Δ.liftedSusp.IsRayDir ω → ∀ z, Real.cos ((j z).1 - t₀) / Real.cos (rad (j z).2) = kStrX (-(Δ.liftedSusp.valQ ω z)) := by\n",
+   "new": "      (∀ ω, Δ.liftedSusp.IsRayDir ω → ∀ z, Real.cos ((j z).1 - t₀) / Real.cos (rad (j z).2) = kStrX (-(Δ.liftedSusp.valQ ω z))) ∧\n      ∀ y : BiSusp L, ∃ (a b : ℝ) (φ : AddCircle θ), 0 ≤ b ∧ ∀ r : ℝ≥0, IsRayPt t₀ a b φ r (j (Susp.mk (y, r))) := by\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "fun b z => ?_, fun ω hω z => ?_⟩\n  · obtain ⟨q, rfl⟩ := surjective_suspPt Δ x",
+   "new": "fun b z => ?_, fun ω hω z => ?_, fun y => ?_⟩\n  · obtain ⟨q, rfl⟩ := surjective_suspPt Δ x"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "    show Real.cos (adsConeLift 1 (frameVec Δ F q)).angle / Real.cos (rad (SphHemiCone.mk _)) = _\n    rw [rad_mk]; rfl\n",
+   "new": "    show Real.cos (adsConeLift 1 (frameVec Δ F q)).angle / Real.cos (rad (SphHemiCone.mk _)) = _\n    rw [rad_mk]; rfl\n  · obtain ⟨⟨⟨s, τ⟩, r₁⟩, hq⟩ := surjective_suspPt Δ (Susp.mk (y, 1))\n    have hr₁ : r₁ = 1 := congrArg Susp.r hq\n    subst hr₁\n    have hy : BiSusp.mk (Δ.E s) τ = y := by\n      have h4 := congrArg Susp.dir hq\n      rwa [show Δ.suspPt ((s, τ), 1) = Susp.mk (BiSusp.mk (Δ.E s) τ, 1) from rfl, Susp.dir_mk_of_pos one_pos, Susp.dir_mk_of_pos one_pos] at h4\n    subst hy\n    refine ⟨(frameVec Δ F ((s, τ), 1)).1, ‖(frameVec Δ F ((s, τ), 1)).2‖, (Φ s : AddCircle θ), norm_nonneg _, fun r => ?_⟩\n    have h4 : frameVec Δ F ((s, τ), r) = (r : ℝ) • frameVec Δ F ((s, τ), 1) := by\n      have h5 : Δ.suspDev ((s, τ), r) = (r : ℝ) • Δ.suspDev ((s, τ), 1) := by simp [GammaLinkCircle.DevData.suspDev]\n      rw [frameVec, h5]; exact map_smul ((F.A⁻¹ : Causal.Flat.lorentz 2) : 𝕄 ≃ₗ[ℝ] 𝕄) _ _\n    have h6 : (j (Susp.mk (BiSusp.mk (Δ.E s) τ, r))) = toParticle Δ F Φ θ ((s, τ), r) := h3 ((s, τ), r)\n    rw [Function.comp_apply, SurgeryKey.timeShift_apply, h6, IsRayPt]\n    have h7 := adsConeLift_ray r (frameVec Δ F ((s, τ), 1))\n    rw [← h4] at h7\n    show Real.cos ((adsConeLift 1 (frameVec Δ F ((s, τ), r))).angle + t₀ - t₀) = Real.cos (rad (SphHemiCone.mk _)) * _ ∧ Real.sin ((adsConeLift 1 (frameVec Δ F ((s, τ), r))).angle + t₀ - t₀) = Real.cos (rad (SphHemiCone.mk _)) * _ ∧ Real.tan (rad (SphHemiCone.mk _)) = _ ∧ _\n    rw [add_sub_cancel_right, rad_mk]\n    refine ⟨h7.1, h7.2.1, h7.2.2, rad_nonneg _, rad_lt _, ?_⟩\n    show SphHemiCone.mk _ = SphHemiCone.mk _\n    congr 2\n    show rayDist Δ F _ = rad (SphHemiCone.mk _)\n    rw [rad_mk]\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "`strip`: `|t - t₀| < π`. -/\nstructure",
+   "new": "`strip`: `|t - t₀| < π`; `ray`: the motion along each ray (`IsRayPt`), which `form` alone does not give, `j` being any embedding with its clauses. -/\nstructure"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "  value : ∀ ω, B.IsRayDir ω → ∀ z, Real.cos ((Ψ z).1 - t₀) / Real.cos (rad (Ψ z).2) = kStrX (-(B.valQ ω z))\n",
+   "new": "  value : ∀ ω, B.IsRayDir ω → ∀ z, Real.cos ((Ψ z).1 - t₀) / Real.cos (rad (Ψ z).2) = kStrX (-(B.valQ ω z))\n  ray : ∀ q ∈ N, ∃ (a b : ℝ) (φ : AddCircle θ), 0 ≤ b ∧ ∀ (r : ℝ≥0) (z : (insert x (suspCone N) : Set (Susp S))), (z : Susp S) = Susp.mk (q, r) → IsRayPt t₀ a b φ r (Ψ z)\n\nomit [Fact (0 < θ)] in\n/-- **The direction is constant along a ray**: `b sin (t - t₀) = a sin σ`; so `sin σ / sin (t - t₀)`, the `tanh` of the distance of the direction to the axis, does not depend on `r`. -/\ntheorem IsRayPt.sin_eq {a b r : ℝ} {φ : AddCircle θ} {w : ParticleSpace θ} (h : IsRayPt t₀ a b φ r w) : b * Real.sin (w.1 - t₀) = a * Real.sin (rad w.2) := by\n  have hc : 0 < Real.cos (rad w.2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [rad_nonneg w.2, Real.pi_pos], rad_lt w.2⟩\n  have h1 := h.2.2.1\n  rw [Real.tan_eq_sin_div_cos, div_eq_iff hc.ne'] at h1\n  rw [h1, h.2.1]; ring\n\n/-- The parameter `m(y r²) r` increases with `r` as long as `X(y r²) ≥ 0`, and `X` stays `≥ 0` before. -/\ntheorem kStrM_mul_lt {y r r' : ℝ} (hr : 0 ≤ r) (h : r < r') (hX : 0 ≤ kStrX (y * r' ^ 2)) : kStrM (y * r ^ 2) * r < kStrM (y * r' ^ 2) * r' ∧ 0 ≤ kStrX (y * r ^ 2) := by\n  have h2 : r ^ 2 < r' ^ 2 := pow_lt_pow_left₀ h hr two_ne_zero\n  rcases le_or_gt y 0 with hy | hy\n  · have k : ∀ u : ℝ, y * u ^ 2 ≤ 0 := fun u => mul_nonpos_of_nonpos_of_nonneg hy (sq_nonneg u)\n    rw [kStrM_of_nonpos (k r), kStrM_of_nonpos (k r'), kStrX_of_nonpos (k r)]\n    exact ⟨by linarith, Real.sqrt_nonneg _⟩\n  · have k : ∀ u : ℝ, 0 ≤ y * u ^ 2 := fun u => mul_nonneg hy.le (sq_nonneg u)\n    have k2 : y * r ^ 2 < y * r' ^ 2 := mul_lt_mul_of_pos_left h2 hy\n    rw [kStrX_of_nonneg (k r'), div_nonneg_iff] at hX\n    have k3 : y * r' ^ 2 ≤ 4 := by rcases hX with h | h <;> linarith [h.1, h.2, k r']\n    rw [kStrM_of_nonneg (k r), kStrM_of_nonneg (k r'), kStrX_of_nonneg (k r)]\n    refine ⟨?_, div_nonneg (by linarith) (by linarith [k r])⟩\n    rw [div_mul_eq_mul_div, div_mul_eq_mul_div, div_lt_div_iff₀ (by linarith [k r]) (by linarith [k r'])]\n    have k4 : y * (r * r') < 4 := by nlinarith [mul_pos hy (show 0 < r' by linarith)]\n    nlinarith [mul_pos (show 0 < r' - r by linarith) (show 0 < 4 - y * (r * r') by linarith)]\n\nomit [Fact (0 < θ)] in\n/-- **Up to `|t - t₀| = π/2` the distance `σ` and the time increase along a ray** `r ↦ w r`: if `r < r'` and `|t' - t₀| ≤ π/2`, then `σ < σ'` off the axis (`b > 0`), and `t < t'` on a ray with `a > 0`, `t' < t` on one with `a < 0`. Beyond, `σ` decreases on the time-like rays. -/\ntheorem IsRayPt.lt {a b r r' : ℝ} {φ : AddCircle θ} {w w' : ParticleSpace θ} (h : IsRayPt t₀ a b φ r w) (h' : IsRayPt t₀ a b φ r' w') (hr : 0 ≤ r) (hrr : r < r') (hw : |w.1 - t₀| < Real.pi) (hw' : |w'.1 - t₀| ≤ Real.pi / 2) :\n    (0 < b → rad w.2 < rad w'.2) ∧ (0 < a → w.1 < w'.1) ∧ (a < 0 → w'.1 < w.1) := by\n  have hc : ∀ w : ParticleSpace θ, 0 < Real.cos (rad w.2) := fun w => Real.cos_pos_of_mem_Ioo ⟨by linarith [rad_nonneg w.2, Real.pi_pos], rad_lt w.2⟩\n  have hX : 0 ≤ kStrX ((a ^ 2 - b ^ 2) * r' ^ 2) := by\n    have := Real.cos_nonneg_of_mem_Icc (abs_le.1 hw')\n    rw [h'.1] at this; exact (mul_nonneg_iff_of_pos_left (hc w')).1 this\n  obtain ⟨h1, h2⟩ := kStrM_mul_lt hr hrr hX\n  have h0 : 0 ≤ kStrM ((a ^ 2 - b ^ 2) * r ^ 2) * r := mul_nonneg (kStrM_pos _).le hr\n  have hwc : |w.1 - t₀| ≤ Real.pi / 2 := by\n    by_contra h3\n    have h4 := Real.cos_neg_of_pi_div_two_lt_of_lt (not_le.1 h3) (by linarith [Real.pi_pos])\n    rw [Real.cos_abs, h.1] at h4\n    exact absurd h4 (not_lt.2 (mul_nonneg (hc w).le h2))\n  obtain ⟨-, a2, a3, -⟩ := h\n  obtain ⟨-, b2, b3, -⟩ := h'\n  generalize kStrM ((a ^ 2 - b ^ 2) * r ^ 2) * r = s at *\n  generalize kStrM ((a ^ 2 - b ^ 2) * r' ^ 2) * r' = s' at *\n  -- `sin (t - t₀) = a s / √(1 + b² s²)`, increasing in `s`\n  have key : ∀ (w : ParticleSpace θ) (s : ℝ), Real.tan (rad w.2) = s * b → Real.cos (rad w.2) = 1 / √(1 + (s * b) ^ 2) := fun w s h3 => by\n    rw [← h3, ← Real.cos_arctan, Real.arctan_tan (by linarith [rad_nonneg w.2, Real.pi_pos]) (rad_lt w.2)]\n  have hmono : 1 / √(1 + (s * b) ^ 2) * s < 1 / √(1 + (s' * b) ^ 2) * s' := by\n    rw [one_div_mul_eq_div, one_div_mul_eq_div, div_lt_div_iff₀ (by positivity) (by positivity)]\n    refine lt_of_pow_lt_pow_left₀ 2 (mul_nonneg (h0.trans h1.le) (Real.sqrt_nonneg _)) ?_\n    rw [mul_pow s √(1 + (s' * b) ^ 2), mul_pow s' √(1 + (s * b) ^ 2), Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]\n    nlinarith [pow_lt_pow_left₀ h1 h0 two_ne_zero]\n  rw [key w s a3] at a2\n  rw [key w' s' b3] at b2\n  have hsin := Real.strictMonoOn_sin.lt_iff_lt (abs_le.1 hwc) (abs_le.1 hw')\n  have hsin' := Real.strictMonoOn_sin.lt_iff_lt (abs_le.1 hw') (abs_le.1 hwc)\n  refine ⟨fun hb => ?_, fun ha => ?_, fun ha => ?_⟩\n  · by_contra h3\n    have h4 := Real.strictMonoOn_tan.monotoneOn ⟨by linarith [rad_nonneg w'.2, Real.pi_pos], rad_lt w'.2⟩ ⟨by linarith [rad_nonneg w.2, Real.pi_pos], rad_lt w.2⟩ (not_lt.1 h3)\n    rw [a3, b3] at h4\n    nlinarith\n  · have := hsin.1 (by rw [a2, b2]; nlinarith)\n    linarith\n  · have := hsin'.1 (by rw [a2, b2]; nlinarith)\n    linarith\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "    (j5 : ∀ ω, Δ.liftedSusp.IsRayDir ω → ∀ z, Real.cos ((j z).1 - t₀) / Real.cos (rad (j z).2) = kStrX (-(Δ.liftedSusp.valQ ω z))) : IsConeMap B x t₀ N (j ∘ Φ) := by\n",
+   "new": "    (j5 : ∀ ω, Δ.liftedSusp.IsRayDir ω → ∀ z, Real.cos ((j z).1 - t₀) / Real.cos (rad (j z).2) = kStrX (-(Δ.liftedSusp.valQ ω z)))\n    (j6 : ∀ y : BiSusp L, ∃ (a b : ℝ) (φ : AddCircle θ), 0 ≤ b ∧ ∀ r : ℝ≥0, IsRayPt t₀ a b φ r (j (Susp.mk (y, r)))) : IsConeMap B x t₀ N (j ∘ Φ) := by\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "j1, j2, j4, fun _ => rfl⟩, fun z => ?_, fun ω hω z => ?_⟩",
+   "new": "j1, j2, j4, fun _ => rfl⟩, fun z => ?_, fun ω hω z => ?_, fun q hq => ?_⟩"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "    rw [Function.comp_apply, j5 ω' hω', h.value ω hω ω' hω']\n",
+   "new": "    rw [Function.comp_apply, j5 ω' hω', h.value ω hω ω' hω']\n  · -- the ray of `q` goes to that of `Θ q`, `r` to `ρ(q) r`\n    obtain ⟨a, b, φ, hb, h6⟩ := j6 (Θ q)\n    refine ⟨a * ρ ⟨q, hq⟩, b * ρ ⟨q, hq⟩, φ, mul_nonneg hb (ρ ⟨q, hq⟩).2, fun r z hz => ?_⟩\n    rw [Function.comp_apply, h.form ⟨q, hq⟩ r z hz]\n    obtain ⟨c1, c2, c3, c4⟩ := h6 (ρ ⟨q, hq⟩ * r)\n    have hy : (a ^ 2 - b ^ 2) * ((ρ ⟨q, hq⟩ * r : ℝ≥0) : ℝ) ^ 2 = ((a * ρ ⟨q, hq⟩) ^ 2 - (b * ρ ⟨q, hq⟩) ^ 2) * (r : ℝ) ^ 2 := by push_cast; ring\n    rw [hy] at c1 c2 c3\n    exact ⟨c1, by rw [c2]; push_cast; ring, by rw [c3]; push_cast; ring, c4⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "hΦ.isConeMap hp rfl hx' j1 j2 j3 j4 j5",
+   "new": "hΦ.isConeMap hp rfl hx' j1 j2 j3 j4 j5 j6"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "hΦ.isConeMap hp hC hx' j1 j2 j3 j4 j5",
+   "new": "hΦ.isConeMap hp hC hx' j1 j2 j3 j4 j5 j6"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "obtain ⟨j, j1, j2, j3, j4, j5⟩ := exists_particle_embedding_value Δ hp rfl t₀",
+   "new": "obtain ⟨j, j1, j2, j3, j4, j5, j6⟩ := exists_particle_embedding_value Δ hp rfl t₀"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "obtain ⟨j, j1, j2, j3, j4, j5⟩ := exists_particle_embedding_value Δ hp hC t₀",
+   "new": "obtain ⟨j, j1, j2, j3, j4, j5, j6⟩ := exists_particle_embedding_value Δ hp hC t₀"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "`j` the embedding of `e(𝔢(L))` in `𝒫_θ`. `IsConeMap.arccos_eq`: `d` is kept.\n",
+   "new": "`j` an embedding of `e(𝔢(L))` in `𝒫_θ`; and the motion along each ray, in formulas (`IsRayPt`). `IsConeMap.arccos_eq`: `d` is kept. `IsRayPt.sin_eq`: `sin σ / sin (t - t₀)` is constant along a ray; `IsRayPt.lt`: `σ` and `|t - t₀|` increase along it up to `|t - t₀| = π/2`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "constants, and `j` the embedding of",
+   "new": "constants, and `j` an embedding of"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/ConeValue.lean",
+   "old": "those of `GX.AnnulusCollar`, with the new clause.",
+   "new": "those of `GX.AnnulusCollar`, with the new clauses."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "59fbbdcb81fd0e5e19b79238cb36d36ea43f635fabe08fee34b9fdc3767dddd3",
+   "new": "76bd37c6b57bfa9c36e64ef586d2353ab0841644f9671ddcb84679b5764b266c"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "\"GXScaffold.ConeValue.IsConeMap.exists_form\"\n",
+   "new": "\"GXScaffold.ConeValue.IsConeMap.exists_form\",\n    \"GXScaffold.ConeValue.IsRayPt\",\n    \"GXScaffold.ConeValue.IsRayPt.sin_eq\",\n    \"GXScaffold.ConeValue.IsRayPt.lt\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "\"GXScaffold.ConeValue.dense_compl_sing\"\n   ],\n   \"instances\"",
+   "new": "\"GXScaffold.ConeValue.dense_compl_sing\",\n    \"GXScaffold.ConeValue.adsConeLift_ray\",\n    \"GXScaffold.ConeValue.kStrM_mul_lt\"\n   ],\n   \"instances\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "\"still open there: the surfaces, C₀, S₊⁰ ≃ ℂ\"",
+   "new": "\"the motion along each ray of e(N) and e(V) is IsConeMap.ray (added by AUDIT-1): the direction is constant (IsRayPt.sin_eq), σ and |t − t₀| increase up to |t − t₀| = π/2 (IsRayPt.lt); this is what says that a ray leaves C₀ once\",\n   \"still open there: the surfaces, C₀, S₊⁰ ≃ ℂ\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "as in N69 § 3; no statement on lengths of curves.\"",
+   "new": "as in N69 § 3; no statement on lengths of curves. Answered by the auditor (AUDIT-1): the formula is enough. T-bbs-s7-cone-slice uses the levels {d = c} only, and T-bbs-s7-surgery-cor uses d only through it.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "\"GXScaffold.ConeValue.valQ_suspPt\"\n ],\n \"kb_proposals\"",
+   "new": "\"GXScaffold.ConeValue.valQ_suspPt\",\n  \"GXScaffold.ConeValue.IsRayPt\",\n  \"GXScaffold.ConeValue.IsRayPt.sin_eq\",\n  \"GXScaffold.ConeValue.IsRayPt.lt\",\n  \"GXScaffold.ConeValue.adsConeLift_ray\",\n  \"GXScaffold.ConeValue.kStrM_mul_lt\"\n ],\n \"kb_proposals\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-cone-value/REPORT.json",
+   "old": "(exists_cone_embedding, exists_particle_embedding_sided, exists_keyCollar, surgery_key_collar) with the new clause",
+   "new": "(exists_cone_embedding, exists_particle_embedding_sided, exists_keyCollar, surgery_key_collar) with the new clauses"
+  }
+ ],
+ "master_text": {
+  "2_curation": [],
+  "2_curation_note": "No row becomes false.",
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BBS.AnnulusCollar",
+   "line": "import GX.BBS.ConeValue"
+  },
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "Conical embeddings of e(V) in 𝒫_α that keep the Lorentzian distance to the vertex: ConeValue.IsConeMap",
+   "body": "GX/BBS/ConeValue.lean. coneDist Q = 2 arctan(√(−Q)/2), Q = valQ ω, has cos = kStrX(−Q) = cos (t − t₀) / cos σ. IsKeyCollar does not give it, nor the motion along a ray, since its map is any embedding: take the map from surgery_key_collar_value, or from exists_cone_chart about a ray over ℍ²±(Σ), whose IsConeMap has both. To show that a map between suspensions keeps Q at the singular rays, prove it at the regular points and conclude by density (dense_compl_sing) and LiftedSingularHSStructure.continuousAt_valQ: the choices ω of the two sides need not be compared. A regular point goes to 𝔢(L), L of cone angle 2π, only off the poles, which are singular of record. Along a ray sin σ / sin (t − t₀) is constant, and σ increases only up to |t − t₀| = π/2. Name trap: with « open GX.AnnulusCollar » a scaffold file resolves rayNormalize_mem_hypPiece_iff to the one of GX.AnnulusCollar, its graduated copy, in namespace GX, to the one of HSFutPast: write the full name."
+  },
+  "6_roadmap": {
+   "T-bbs-s7-cone-value": {
+    "title": "unchanged: it is proved as it is, and more ((1) for any compact lifted singular HS-surface).",
+    "result": "Done 2026-12-24: GX/BBS/ConeValue.lean. (1) exists_cone_chart, (2) surgery_key_collar_value, every clause of surgery_key_collar kept; the common clause is IsConeMap: cos (t − t₀) / cos σ = kStrX(−valQ), the form Ψ [q, r] = j [Θ q, ρ(q) r], and the motion along each ray. The distance is the formula coneDist Q = 2 arctan(√(−Q)/2); that it is a supremum of lengths of curves is not stated and not needed. Instance: the sphere with three lines, every θ > 0."
+   },
+   "consumers": [
+    {
+     "target": "T-bbs-s7-cone-slice",
+     "file": "roadmap/roadmap.toml",
+     "old": "Riskiest step: S₊⁰ ≃ₜ ℂ. After",
+     "new": "Riskiest step: S₊⁰ ≃ₜ ℂ. After T-bbs-s7-cone-value (its audit, 2026-12-24) [r]: GX.ConeValue.surgery_key_collar_value gives Ψ and N, GX.ConeValue.exists_cone_chart a chart about each ray over ℍ²±(Σ), in any neighbourhood of it; the level is {coneDist (valQ ω z) = c} in both, by IsConeMap.arccos_eq. A regular ray goes off the axis of 𝒫_{2π}, a singular one to the axis of 𝒫_α, so hasSlopeLT_radial_singular serves at every regular point and exists_ball_hasSlopeLT_radial_regular is not needed. The motion along a ray is IsConeMap.ray: sin σ / sin (t − t₀) is constant (IsRayPt.sin_eq), and σ, |t − t₀| increase up to |t − t₀| = π/2 only (IsRayPt.lt): enough for δ, r < π/2, but N69 § 3 says it without the bound, and σ decreases after π/2 on a time-like ray. After"
+    },
+    {
+     "target": "T-bbs-s7-surgery-cor",
+     "file": "roadmap/roadmap.toml",
+     "old": "that Ψ keeps d is not stated: one element of G₋₁ along each ray, which fixes the vertex by continuity",
+     "new": "that Ψ keeps d is now stated, GX.ConeValue.surgery_key_collar_value; d is the formula, which is enough here, no length of curves being used"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-slice-pushoff-cauchy",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/CauchyTrap.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/CauchyTrap.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/CauchyTrap.lean": "f2b17b772afb624a079d2e19878008e7321f17b7e3e7bce7ffdd313d35ca2da3"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lean -DwarningAsError=true on the file: no message",
+  "a copy renamed by the graduation rules, in a mktemp -d, compiled with -DwarningAsError=true: no message; #print axioms on six main theorems: standard only; run again by the auditor on the final text",
+  "lake build GXScaffold.Lorentz.CauchyTrap: success"
+ ],
+ "labels": [],
+ "target_status": {
+  "status": "closed",
+  "marked": false,
+  "note": "kind research; no ledger label. Parts (1), (2), (3) of the title are proved.",
+  "decls": [
+   "GXScaffold.CauchyTrap.sides_and_graph",
+   "GXScaffold.CauchyTrap.exists_nhds_isCauchySurface_particle",
+   "GXScaffold.CauchyTrap.exists_slicePushOff_isCauchySurfaceFor",
+   "GXScaffold.CauchyTrap.exists_nhds_slab",
+   "GXScaffold.CauchyTrap.exists_rough_instance",
+   "GXScaffold.CauchyTrap.rough_graph",
+   "GXScaffold.CauchyTrap.exists_slicePushOff_isCauchySurfaceFor_instance"
+  ]
+ },
+ "hypotheses": [
+  {
+   "title": "A a Hausdorff particle structure at kappa = -1",
+   "here": "carried",
+   "note": "T2Space M, A.IsParticleStructure. The general theorems ask less: a Causality that is locally static (IsLocStatic), causally arc-connected, and with push-up for the sides"
+  },
+  {
+   "title": "second countable",
+   "here": "carried, visible",
+   "note": "SecondCountableTopology M in (1) and (2); in (3) Countable (ConnectedComponents S0), as in the push-off theorem, from which second countability of M follows"
+  },
+  {
+   "title": "C its Causality of record",
+   "here": "carried",
+   "note": "any C with C.toPrecausality = A.precausality"
+  },
+  {
+   "title": "S closed",
+   "here": "weakened",
+   "note": "not assumed; a conclusion of sides_and_graph"
+  },
+  {
+   "title": "S acausal",
+   "here": "weakened",
+   "note": "not assumed; a conclusion of sides_and_graph, through IsCauchySurface.isAcausal_of_t1_secondCountable"
+  },
+  {
+   "title": "S achronal",
+   "here": "carried",
+   "note": "C.IsAchronal S"
+  },
+  {
+   "title": "met exactly once by every inextensible causal curve",
+   "here": "carried",
+   "note": "C.IsCauchySurface S (DEC-14): exactly one point of S is on the curve"
+  },
+  {
+   "title": "S not assumed space-like",
+   "here": "carried",
+   "note": "no smoothness of S in (1), of S or S' in (2)"
+  },
+  {
+   "title": "(1) M = I-(S) u S u I+(S); IsSided C S I-(S) I+(S); IsGraphAt at each point of S in every static chart",
+   "here": "proved",
+   "note": "every e with IsStaticChart A e a nu w0"
+  },
+  {
+   "title": "(2) O0, S' with sides P', F' that fill M, S in P' u S', (S u I+(S)) n (P' u S') in O0; dually",
+   "here": "proved",
+   "note": "one O0 for both sides"
+  },
+  {
+   "title": "(3) the push-offs, taken in O0, are Cauchy surfaces of record",
+   "here": "proved",
+   "note": "exists_slicePushOff_isCauchySurfaceFor is the statement of exists_slicePushOff_of_countable_components, in any open O, with the clause that Sm and Sp are Cauchy surfaces of record added; for every eps <= eps0"
+  }
+ ],
+ "instances": [
+  "exists_rough_instance: R x HypPlaneCone theta, any theta > 0, S the graph of min(d(., b), 1)/2, b off the apex. All the hypotheses of (1) and (2) on M, A, C, S at once; S is not compact, contains a point of the particle, and is proved not to be a space-like surface of record (cone point at (0, b), rough_graph). In every open O0 containing S an S' != S on or above S with all the hypotheses of (2) on S', and S' is a Cauchy surface",
+  "exists_slicePushOff_isCauchySurfaceFor_instance: (3) for the level t = 0 of the same spacetime, in every open O containing it"
+ ],
+ "not_proved": [
+  "surfaces S' that cross S",
+  "any uniformity of O0 for a non-compact S",
+  "no instance is given for the dual half of (2) with a rough S; (3) uses that half for Sm",
+  "that a smooth S' exists in O0: T-bbs-s6-cauchy-smooth",
+  "that S is achronal: a hypothesis, as in the title"
+ ],
+ "for_the_consumers": {
+  "T-bbs-s6-cauchy-smooth": "with its S: sides_and_graph gives the sides, that they fill M, and the strict graphs, so exists_graph_replace applies; exists_nhds_isCauchySurface_particle gives O0. Do the smoothing in O n O0 upwards; the limit homeomorphism H of the push sequence gives S' = H(S) with sides H(P), H(F) whose union is unchanged, so M; S in P' u S' is IsPushSeq.subset_past. The whole region between the two surfaces, not only S', has to be in O n O0: it is so if the closed set of the points of S u I+(S) off O n O0, which is in I+(S), stays in the future side of every surface of the sequence (AUDIT-1.json, optional_source, exists_obstacle and marks_subset). Then isCauchySurfaceFor_of_isSided turns S' space-like of record into IsCauchySurfaceFor. The ball of IsGraphAt depends on the surface: for the ball fixed beforehand of isPushRoom use exists_graph_of_isSided (T-bbs-s7-graph-replace, AUDIT-1.json, optional_source), which is not copied here.",
+  "T-bbs-s7-cylindrical-general and surgery": "exists_nhds_slab applies to any slab with the listed clauses and closure in O0, however built"
+ },
+ "findings": [
+  "No finding about the paper. On the plan: strong causality of the chart at the limit point is not needed to continue the curve; it is enough that in each small open N the end of the curve is before the limit in N, which d <= dt gives in the chart (extensible_of_le_future).",
+  "The title's hypotheses « S closed » and « acausal » follow from the others."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "GXScaffold.CauchyTrap.IsLocStatic",
+  "GXScaffold.CauchyTrap.IsLocStatic.dual",
+  "GXScaffold.CauchyTrap.isLocStatic_particle",
+  "GXScaffold.CauchyTrap.union_eq_univ",
+  "GXScaffold.CauchyTrap.isSided",
+  "GXScaffold.CauchyTrap.isCausal_of_isSided",
+  "GXScaffold.CauchyTrap.exists_isGraphAt_of_isSided",
+  "GXScaffold.CauchyTrap.IsTrap",
+  "GXScaffold.CauchyTrap.exists_isTrap",
+  "GXScaffold.CauchyTrap.exists_trap_nhds",
+  "GXScaffold.CauchyTrap.exists_nhds_future",
+  "GXScaffold.CauchyTrap.exists_nhds_isCauchySurface",
+  "GXScaffold.CauchyTrap.isCauchySurface_of_meets",
+  "GXScaffold.CauchyTrap.isCauchySurfaceFor_of_isSided",
+  "GXScaffold.CauchyTrap.union_eq_univ_of_slab",
+  "GXScaffold.CauchyTrap.extensible_of_le_past",
+  "GXScaffold.CauchyTrap.extensible_of_le_future",
+  "GXScaffold.CauchyTrap.extensible_of_mem_closedBall",
+  "GXScaffold.CauchyTrap.rel_of_ball",
+  "GXScaffold.CauchyTrap.exists_room",
+  "GXScaffold.CauchyTrap.tendsto_vertical",
+  "GXScaffold.CauchyTrap.isSided_graph",
+  "GXScaffold.CauchyTrap.isCauchySurface_graph",
+  "GXScaffold.CauchyTrap.exists_graph_push",
+  "GXScaffold.CauchyTrap.kMetric_normalEvol_sub"
+ ],
+ "kb_proposals": [
+  {
+   "title": "To prove that a surface near a Cauchy surface is Cauchy: CauchyTrap.exists_nhds_isCauchySurface",
+   "body": "GX/Lorentz/CauchyTrap.lean. Needs sides that fill M (IsSided, P u S u F = univ) for both surfaces and the region between them in O0; no smoothness, no compactness. For a slab: exists_nhds_slab."
+  },
+  {
+   "title": "A causal curve with a limit is extensible without strong causality: extensible_of_le_future",
+   "body": "GX/Lorentz/CauchyTrap.lean. Ask, for each open N containing p, that the end of the curve be <=_N p. lean-causal's not_tendsto_atTop_of_le asks strong causality of all of M."
+  },
+  {
+   "title": "To refute space-like of record at a cone point of a graph over a level: rough_graph",
+   "body": "GX/Lorentz/CauchyTrap.lean. In an atlas chart of fuchsK the time tanh s is a linear coordinate; a C1 parametrisation has differential 0 on it at the minimum, and kMetric of the chord is O(time^2), so the differential would be degenerate."
+  }
+ ],
+ "notes": "Imports GX.Lorentz.CylindricalRetract and GX.BBS.CauchyImageClosed, both strict. No file outside the dispatch was touched."
+}

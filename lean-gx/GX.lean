@@ -372,6 +372,7 @@ import GX.BBS.SurgeryKey
 import GX.BBS.ThierryLiteralSphere
 import GX.BBS.SurgeryExample
 import GX.BBS.AnnulusCollar
+import GX.BBS.ConeValue
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
 import GX.Lorentz.FuchsianParticle
@@ -409,7 +410,9 @@ import GX.Lorentz.SlicePushOffNoncompact
 import GX.Lorentz.CylindricalCaps
 import GX.Lorentz.CylindricalBasis
 import GX.Lorentz.CylindricalRetract
+import GX.Lorentz.ParticleChart
 import GX.Lorentz.GraphReplace
+import GX.Lorentz.CauchyTrap
 import GX.Lorentz.RadialGraph
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex

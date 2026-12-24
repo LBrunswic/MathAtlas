@@ -1251,3 +1251,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1246](entries/1246-a-radial-graph-g-d-x-a-in-a-static-chart.md) | pattern | A radial graph G(d(x, a)) in a static chart has slope < 1 where |G′| < 1: RadialGraph.exists_ball_hasSlopeLT_radial_regular, hasSlopeLT_radial_singular |
 | [1247](entries/1247-the-c-maximum-and-minimum-radialgraph-cm.md) | pattern | The C¹ maximum and minimum: RadialGraph.cmax, cmin; a flat-topped cap is h − c · softPos η (σ − R) |
 | [1248](entries/1248-the-profile-of-a-cap-a-level-of-the-lore.md) | pattern | The profile of a cap, a level of the Lorentzian distance near the axis then t = δ: RadialGraph.eventually_exists_isCapProfile |
+| [1249](entries/1249-conical-embeddings-of-e-v-in-that-keep-t.md) | pattern | Conical embeddings of e(V) in 𝒫_α that keep the Lorentzian distance to the vertex: ConeValue.IsConeMap |
+| [1250](entries/1250-a-chart-of-m-into-at-a-point-of-a-partic.md) | pattern | A chart of M into 𝒫_θ at a point of a particle: prove IsIso only |
+| [1251](entries/1251-to-prove-that-a-surface-near-a-cauchy-su.md) | pattern | To prove that a surface near a Cauchy surface is Cauchy: CauchyTrap.exists_nhds_isCauchySurface |
+| [1252](entries/1252-a-causal-curve-with-a-limit-is-extensibl.md) | pattern | A causal curve with a limit is extensible without strong causality: CauchyTrap.extensible_of_le_future |
+| [1253](entries/1253-to-refute-space-like-of-record-at-a-cone.md) | pattern | To refute « space-like of record » at a cone point of a graph over a level: CauchyTrap.rough_graph |
+| [1254](entries/1254-to-keep-a-closed-set-on-one-side-of-all.md) | pattern | To keep a closed set on one side of all the surfaces of a push sequence: one Urysohn function |

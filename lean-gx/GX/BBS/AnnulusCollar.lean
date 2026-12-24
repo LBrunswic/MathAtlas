@@ -43,7 +43,7 @@ For (ii), `GX.AnnulusIso.IsAnnulusIso.exists_radius`, applied to an open `N` wit
 
 * **(a) The corollary l.3042–3050 is not proved**: no cylindrical neighbourhood, slice or spacetime `M` is here.
 * **(b) `N` is not explicit**, and no width is given. In (2) nothing is said on the domain of `Θ` near `p₀`, nor on continuity at `p₀` outside `e(Σ) ∖ (I⁺(p₀) ∪ I⁻(p₀))`. In (1) the form of `Ψ`, `[σ, r] ↦ j [Θ σ, ρ(σ) r]`, is in the proof only; it is stated for its two factors, `exists_cone_embedding` and `exists_particle_embedding_sided`.
-* **(c) `I^±(p₀)`** are those of the curves of record of `e(Σ)` itself (DEC-331 (a)); `{|t − t₀| > σ}` is the future and past of `p` for the static causality of `𝒫_θ` (`GX.SurgeryKey.static_offFutures`), not stated for the curves of record.
+* **(c) `I^±(p₀)`** are those of the curves of record of `e(Σ)` itself (DEC-331 (a)); `{|t − t₀| > σ}` is the future and past of `p` for the static causality of `𝒫_θ` (`GX.SurgeryKey.static_offFutures`), and for the curves of record of `𝒫_θ` by `GX.ParticleChart.future_particle`, not used here.
 * **(d) « Isometric »** is in the charts: one element of `G₋₁`, or of `SO₀(1,2)`; no metric is written.
 * **(e) The instance** has two lines of cone angle `θ` and one of angle `2π` (DEC-252 (d)).
 
