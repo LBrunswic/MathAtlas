@@ -1266,3 +1266,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1261](entries/1261-c-slices-about-the-vertex-of-e-and-radia.md) | pattern | C^∞ slices about the vertex of e(Σ), and radial graphs without a Causality: ConeSliceSmooth |
 | [1262](entries/1262-c-slices-through-a-given-point-and-a-cha.md) | pattern | C^∞ slices through a given point, and a change in a compact ball keeps a Cauchy surface: SmoothSlices |
 | [1263](entries/1263-cylindrical-neighbourhoods-for-any-class.md) | pattern | Cylindrical neighbourhoods for any class of slices and any relation, and the corollary of BBS § 7.2 from two cylinders of one size: SurgeryCorollary |
+| [1264](entries/1264-one-cauchy-surface-smooth-or-not-gives-g.md) | pattern | One Cauchy surface, smooth or not, gives global hyperbolicity of a particle structure at κ = −1: CauchyGloballyHyperbolic |
+| [1265](entries/1265-to-work-with-singular-ads-spacetimes-as.md) | pattern | To work with singular AdS spacetimes as printed, drop « second countable » and « causal »: they follow from a second countable Cauchy surface |
+| [1266](entries/1266-a-cauchy-extension-of-a-massive-spacetim.md) | pattern | A Cauchy extension of a massive spacetime is massive: IsMassiveParticleStructure.of_isCauchyEmbeddingFor |
+| [1267](entries/1267-a-lowest-point-of-a-closed-set-in-the-fu.md) | pattern | A lowest point of a closed set in the future of a Cauchy surface: GX.CauchyReach.exists_local_min |
+| [1268](entries/1268-a-causality-of-record-is-a-hypothesis-on.md) | pattern | A Causality of record is a hypothesis on the singular lines |
+| [1269](entries/1269-c-functions-off-the-lines-and-step-funct.md) | pattern | C^∞ functions off the lines, and step functions under a rough Cauchy surface: TimeStep |

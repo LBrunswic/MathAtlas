@@ -6,9 +6,9 @@ import GX.BBS.RestrictCauchy
 
 Target `T-bbs-s6-common-sub` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N35 § 2; DEC-213, DEC-214, DEC-273 (b), DEC-277, DEC-279). No ledger
-label of its own: nothing is marked; `bbsprop:extension2` (`colI_v1.tex` l.2686–2688) stays open
-(the gluing is T-bbs-s6-extension-glue, the Hausdorffness T-bbs-s6-glue-hausdorff, the assembly
-T-bbs-s6-extension2). Source `papers/bbs/legacy/labeled/colI_v1.tex` l.2691–2704, the first step of
+label of its own: nothing is marked; `bbsprop:extension2` (`colI_v1.tex` l.2686–2688) is proved
+and marked in `GX.Lorentz.CauchyGloballyHyperbolic` (the gluing is `GX.Lorentz.ExtensionGlue`, the
+Hausdorffness `GX.Lorentz.NoCorresponding`). Source `papers/bbs/legacy/labeled/colI_v1.tex` l.2691–2704, the first step of
 the proof of `bbsprop:extension2`. Imports the strict `GX.BBS.ExtensionSeq` and
 `GX.BBS.RestrictCauchy` only (lean-causal through them, DEC-33). 0 `sorry`, standard axioms only.
 

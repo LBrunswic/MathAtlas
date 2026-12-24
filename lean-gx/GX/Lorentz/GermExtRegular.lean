@@ -8,7 +8,8 @@ import Causal.CBG.FromModel
 
 Target `T-bbs-s6-germ-ext-regular` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N36 §§ 2–3 (b), N35, N28; DEC-213, DEC-214, DEC-283). No ledger label of
-its own: nothing is marked. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays open: this file
+its own: nothing is marked. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) is marked in
+`GX.Lorentz.CauchyGloballyHyperbolic`: this file
 is the regular case of the step « it is an open subset, hence φ extends » of its Hausdorffness
 argument (l.2716–2718), in the route of record of DEC-283 (Sbierski's Thm 3.13). Line points are
 T-bbs-s6-germ-ext-line. This file lives under `GX/Lorentz`, so it imports

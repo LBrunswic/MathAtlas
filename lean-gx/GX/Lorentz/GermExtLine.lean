@@ -9,7 +9,7 @@ import GX.BBS.LineAtlas
 Target `T-bbs-s6-germ-ext-line` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N37 §§ 2–3, N38 § 4; DEC-213 (widened: definitional choices), DEC-214,
 DEC-279, DEC-283). No ledger label of its own: **nothing is marked**. `bbsprop:extension2`
-(`colI_v1.tex` l.2686–2765) stays open: this file is the line case of the step « it is an open
+(`colI_v1.tex` l.2686–2765) is marked in `GX.Lorentz.CauchyGloballyHyperbolic`: this file is the line case of the step « it is an open
 subset, hence φ extends » of its Hausdorffness argument (l.2716–2718), in the route of record of
 DEC-283 (Sbierski's Thm 3.13); the regular case is `GX.Lorentz.GermExtRegular`. Lives under
 `GX/Lorentz` (DEC-33): imports the strict `GX.Lorentz.NoCorresponding`, `GX.BBS.LineGermModel`,

@@ -7,9 +7,10 @@ import GX.Lorentz.ExtensionGlue
 
 Target `T-bbs-s6-no-corresponding` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N36 § 4, N37 § 1; DEC-213, DEC-214, DEC-279, DEC-283). No ledger label
-of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays open: it
-is proved here **over the interface** `NoCorrInterface`, whose fields are not all proved for
-DEC-279's class (SCOPE (a)); DEC-283 marks it only when every field holds for that class. Lives
+of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) is proved here
+**over the interface** `NoCorrInterface`, whose fields are not proved in this file (SCOPE (a)). They
+are proved later, on the class of DEC-286, the last of them, (K), in
+`GX.Lorentz.CauchyGloballyHyperbolic`, which marks it. Lives
 under `GX/Lorentz/` (DEC-33): imports the strict `GX.Lorentz.CommonSubEnlarge`,
 `GX.Lorentz.CorrTypeAgree`, `GX.Lorentz.ExtensionGlue` (lean-causal through them).
 **0 `sorry`**, standard axioms only.
@@ -72,7 +73,8 @@ under `GX/Lorentz/` (DEC-33): imports the strict `GX.Lorentz.CommonSubEnlarge`,
 * **(a) The interface is carried, not proved, for DEC-279's class.** (K) at κ = −1 is Geroch's
   (iii)⇒(i) (N36 § 6, T-bbs-s6-cbg-causal-inputs); the germ at a pair of line points is
   T-bbs-s6-germ-ext-line; the cone slice at a line point is T-bbs-s6-cone-slice-line. Hence
-  `bbsprop:extension2` is not marked (DEC-283).
+  `bbsprop:extension2` is not marked here (DEC-283); all three were proved later, (K) on the members
+  with a Cauchy surface (DEC-286; `GX.Lorentz.CauchyGloballyHyperbolic`).
 * **(b) The instance.** `noSingTargets` carries (K) in its definition, so the instance shows the
   regular discharge and the line fields' vacuity, not (K). Here the only member proved is the
   empty space (`noSingTargets_pEmpty`), a degenerate one; the static domain of ũAdS₃ is a

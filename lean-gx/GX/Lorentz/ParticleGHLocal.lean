@@ -72,7 +72,7 @@ stated here verbatim, unfolded.
   definitions; the statements here are their bodies, verbatim. Once the engine is strict
   (T-ett-geroch-engine-strict) and pinned (T-gx-causal-pin-bump-geroch), each is the definition
   by `Iff.rfl`.
-* **(b) Not here**: strong causality (global; T-bbs-s6-cauchy-strongly-causal), push-up and
+* **(b) Not here**: strong causality (global; from a Cauchy surface, `GX.Lorentz.CauchyGloballyHyperbolic`), push-up and
   Tarentin (T-bbs-s6-pushup), the Cauchy class (T-bbs-s6-k-cauchy-class).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at

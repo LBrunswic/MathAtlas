@@ -63,7 +63,7 @@ as in `ParticleGHLocal`.
   built at the pin) and `IsCausallyClosedOn` (lean-causal scaffold) are stated by their bodies;
   once `Causal.DiamondConfinement` is built at lean-gx's pin each is the definition by `Iff.rfl`.
 * **(b) Not here**: the escape (T-bbs-sc-escape), the Cauchy step (T-bbs-sc-cauchy-step) and the
-  assembly of N41 § 5 (T-bbs-s6-cauchy-sc-assembly).
+  assembly of N41 § 5 (dropped: `GX.Lorentz.CauchyGloballyHyperbolic` proves it otherwise).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at
 lean-gx's pin, through the strict imports.

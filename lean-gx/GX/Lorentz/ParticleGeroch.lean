@@ -38,7 +38,7 @@ metric (DEC-262 (b)). Here Geroch's theorem is applied to `g₀`'s Causality of 
 |---|---|
 | `A.IsParticleStructure` at κ = −1, `C` of record (`C.toPrecausality = A.precausality`) | ✓ verbatim |
 | `M` T2, second countable | ✓ carried; first countability, Lindelöf and `R1` follow by instance |
-| `C.GloballyHyperbolic` (lean-causal) | ✓ carried: the engine (T-bbs-s6-cbg-causal-inputs) is not here |
+| `C.GloballyHyperbolic` (lean-causal) | ✓ carried; from a Cauchy surface it is `GX.Lorentz.CauchyGloballyHyperbolic` |
 | the measures (`T-bbs-s6-particle-measures`), strong causality from `GloballyHyperbolic.stronglyCausal` and `tarentin_particle` | ✓ `IsParticleStructure.exists_admissible_past_future` with `M`'s Borel σ-algebra chosen inside the proof (no measurable structure in the statement) |
 | `causallyArcConnected` | ✓ `SingularChartStructure.causallyArcConnected` |
 | `J^±(p) ≠ {p}` (roadmap: the line at a singular point, a time-like curve of `ũAdS₃` at a regular one) | ✓ by another route: `Z^±` at every point (`mem_Zminus_inter_Zplus`) and no isolated point (`IsParticleStructure.noIsolatedPoint`, T2) — uniform in the point, no case split |
@@ -52,7 +52,8 @@ metric (DEC-262 (b)). Here Geroch's theorem is applied to `g₀`'s Causality of 
   Cauchy surfaces. Whether this form is of record for `bbsprop:ghtime` is the author's
   (T-bbs-s6-ghtime, needs-ruling); `bbsprop:ghtime` is not marked.
 * **(b) Global hyperbolicity is lean-causal's** (`Causality.GloballyHyperbolic`). Its derivation
-  from the record's (BBS's Cauchy-surface definition) is T-bbs-s6-cbg-causal-inputs.
+  from the record's (BBS's Cauchy-surface definition) is
+  `IsParticleStructure.globallyHyperbolic_of_isCauchySurface` (`GX.Lorentz.CauchyGloballyHyperbolic`).
 * **(c) The time function** is lean-causal's `IsTimeFunction` (continuous, monotone along `≤`),
   here moreover strictly increasing along `≤` off the diagonal. No smoothness is claimed.
 

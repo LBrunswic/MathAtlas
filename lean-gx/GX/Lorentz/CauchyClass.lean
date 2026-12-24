@@ -7,9 +7,9 @@ import GX.Lorentz.StaticDomainMember
 
 Target `T-bbs-s6-k-cauchy-class` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N40 § 2; DEC-213, DEC-214, DEC-279, DEC-283, **DEC-286**). No ledger
-label of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays
-open: it is proved here from (K) on the Cauchy class alone, and (K) there is global
-hyperbolicity of each member (N40 § 3), not proved at the pin. Lives under `GX/Lorentz/` once
+label of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) is
+proved here from (K) on the Cauchy class alone; (K) there is global hyperbolicity of each member,
+proved in `GX.Lorentz.CauchyGloballyHyperbolic`, which marks it. Lives under `GX/Lorentz/` once
 graduated (DEC-33): imports the strict `GX.Lorentz.GermExtLine`, `GX.Lorentz.VertexStaticChart`,
 `GX.Lorentz.StaticDomainMember` (lean-causal through them). **0 `sorry`**, standard axioms only.
 
@@ -60,9 +60,9 @@ N40 § 2, paraphrased; DEC-286).
 * **(a) Universe.** The refutation is of `NoCorrCausal causalExtensionTargets.{0}`: `AdSCover 2`
   lives in `Type`. At another universe it needs a `ULift` and the transport of a singular
   κ-structure along a homeomorphism, which the library does not have.
-* **(b) Not here.** (K) on the Cauchy class, i.e. global hyperbolicity of its members (N40 § 3:
-  strong causality, lean-causal's engine, the local inputs); hence `bbsprop:extension2` is not
-  marked (DEC-283, DEC-286).
+* **(b) Not here.** (K) on the Cauchy class, i.e. global hyperbolicity of its members
+  (`noCorrCausal_cauchyExtensionTargets`, `GX.Lorentz.CauchyGloballyHyperbolic`); hence `bbsprop:extension2` is not
+  marked here (DEC-283, DEC-286).
 * **(c) Route.** `NoCorrInterface.exists_mor_t2Space` (behind `exists_isIso_of_isMax`) needs its class closed under restriction,
   which the Cauchy class is not (an open subset of a member need carry no Cauchy surface). The
   route here uses the interface only for the Hausdorffness of the gluing along a maximal common

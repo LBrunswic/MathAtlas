@@ -6,8 +6,8 @@ import GX.Lorentz.CauchySlabs
 Target `T-bbs-sc-cauchy-step` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N41 §§ 3–5). No ledger label of its own: **nothing is marked**. The
 escape data of `T-bbs-sc-escape` (N41 § 2) are taken as explicit hypotheses, so this file does
-not import `StrongCausalEscape`; the assembly (N41 § 5, `T-bbs-s6-cauchy-sc-assembly`) composes
-the two. Model-free. Lives under `GX/Lorentz/` once graduated (DEC-33): imports the strict
+not import `StrongCausalEscape`; the assembly planned in N41 § 5 would compose
+the two; it was dropped, strong causality being proved otherwise (`GX.Lorentz.CauchyGloballyHyperbolic`). Model-free. Lives under `GX/Lorentz/` once graduated (DEC-33): imports the strict
 `GX.Lorentz.CauchySlabs` (lean-causal through it). **0 `sorry`**, standard axioms only.
 
 > Let $l$ be an inextendible causal curve in $M$. It intersects the Cauchy surface $S$,

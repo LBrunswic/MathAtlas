@@ -12,8 +12,8 @@ import Causal.CBG.CausalConvex
 
 Target `T-bbs-s6-common-sub-enlarge` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N37 §§ 1–2, N36 § 4; DEC-213, DEC-214, DEC-279, DEC-283). No ledger
-label of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays
-open; this file is the enlargement step of its Hausdorff argument (l.2716–2747), along the route
+label of its own: **nothing is marked**. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) is
+marked in `GX.Lorentz.CauchyGloballyHyperbolic`; this file is the enlargement step of its Hausdorff argument (l.2716–2747), along the route
 of record of DEC-283 (Sbierski's Thm 3.13: Lemma 3.9 gives the corner, Lemma 3.8 the germ,
 Thm 3.6 the slice and the enlargement). Lives under `GX/Lorentz/` (DEC-33):
 imports the strict `GX.Lorentz.CommonSubCorrespond`, `GX.Lorentz.GermExtRegular`,

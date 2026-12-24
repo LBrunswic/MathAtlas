@@ -419,8 +419,12 @@ import GX.BBS.ConeSlice
 import GX.Lorentz.SmoothGraph
 import GX.BBS.ConeSliceSmooth
 import GX.Lorentz.CauchySmoothing
+import GX.Lorentz.TimeStep
 import GX.Lorentz.SmoothSlices
+import GX.Lorentz.CauchyReach
+import GX.Lorentz.CauchyGloballyHyperbolic
 import GX.BBS.SurgeryCorollary
+import GX.BBS.AcausalSlice
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere

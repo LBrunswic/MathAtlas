@@ -1,0 +1,175 @@
+{
+ "target": "T-bbs-s6-cauchy-reach",
+ "auditor_round": 2,
+ "independent_of": "AUDIT-1 not read",
+ "verdict": "minor",
+ "bucket": "A",
+ "bucket_condition": "A once E1, E3 and E7 are applied. As the files stand the printed statement with « smooth » = C^infinity is not an instance of any theorem in them, only of a sentence of SCOPE (c). The missing step is short; it is proved in E1 and compiled. No mathematics is left.",
+ "labels": [
+  {
+   "label": "bbsprop:extension2",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the file, which is correct at this stage. After E1 cite maximal_extension_unique_smooth beside maximal_extension_unique_of_isCompact."
+  }
+ ],
+ "printed_statement": {
+  "quantifiers": "For every singular AdS spacetime M of § 6 (only massive particles, no interaction, l.2276-2277) with a compact Cauchy surface S (l.2578), and any two maximal extensions of (M, S), i.e. Cauchy embeddings i_k into maximal globally hyperbolic singular AdS spacetimes without interaction (l.2655-2656): there is an isometry between them. Existence is bbsprop:extension1, not this row.",
+  "readings": [
+   {
+    "reading": "isometry only, or over M and carrying one surface to the other",
+    "covered": "yes, the stronger one is proved"
+   },
+   {
+    "reading": "« maximal » against spacetimes without interaction (standing hypothesis)",
+    "covered": "yes, IsMaximalCauchy"
+   },
+   {
+    "reading": "« maximal » against every singular AdS spacetime, interactions included (l.2651 literally)",
+    "covered": "yes: a stronger hypothesis on N1 and N2, IsMaximalFor.mono (compiled in scratch)"
+   },
+   {
+    "reading": "massive = any cone angle, or < 2 pi",
+    "covered": "yes, equivalence proved; both directions read, of_isCauchyEmbeddingFor uses that each line meets i(S) and that the angle is constant along it"
+   },
+   {
+    "reading": "targets second countable and causal, or not asked",
+    "covered": "yes, equivalence proved for S second countable, so for S compact"
+   },
+   {
+    "reading": "spacetimes connected",
+    "covered": "not in the file; true, proved in E1"
+   },
+   {
+    "reading": "smooth = C^1 or C^infinity",
+    "covered": "C^1 only in the file; C^infinity proved in E1"
+   },
+   {
+    "reading": "isometries which reverse an orientation",
+    "covered": "excluded by the paper, l.497-498"
+   }
+  ]
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on both files, no message; no lake build, as instructed. #print axioms on every declaration the REPORT names. The import closure has two modules with « Scaffold » in the name, the two audited files; none from CausalScaffold.",
+  "edited_copy": "the second file with E1-E8 applied compiles in scratch with -DwarningAsError=true, standard axioms"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean:63-64 (SCOPE (c)) and REPORT.json, not_proved",
+   "what": "« Smooth » is C^1 in the hypotheses and in « maximal ». If the paper's smooth is C^infinity, its « maximal » is tested against fewer embeddings, so on paper it is a weaker hypothesis, and the theorem does not apply as it is. That the two agree is argued in a sentence. It is true: S is C^infinity, so its images by isometric embeddings are.",
+   "fix": "E1, E3, E7. This is not the case of the earlier rows, where C^1 was in the conclusion and claimed less."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean:59-61 (SCOPE (a))",
+   "what": "« Nothing is said here » is too modest for one reading: if interactions are allowed only in the spacetimes against which N1 and N2 are maximal, the theorem applies. Connectedness is not mentioned.",
+   "fix": "E4; the equivalence for connected spacetimes is in E1."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean, maximal_extension_instance",
+   "what": "No instance has S compact and M not maximal: the compact one does not say that the extension is larger (REPORT says so), the static one has S not compact.",
+   "fix": "E2: the slab {|t| < 1} of the same spacetime, no maximal extension of which is onto."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean:62, 65-66 (SCOPE (b), (d))",
+   "what": "The universe restriction and the orientation convention are given without the reason why they cost nothing.",
+   "fix": "E5, E6."
+  }
+ ],
+ "searched_and_not_found": [
+  "A stronger hypothesis: M is not even asked to be a particle structure, it follows from the embedding (isParticleStructure_of_isIsometricEmbedding).",
+  "A Causality that restricts the class: it is determined by the structure and exists for every particle structure (adsParticleCausality).",
+  "Existence confused with uniqueness: separate theorems.",
+  "A carried interface field: none, the axioms are standard and no hypothesis of NoCorrInterface remains.",
+  "Hidden narrowing in IsSingularAdSSpacetime (lifted suspensions): for particles it follows from Hausdorff, isSingularAdSSpacetime."
+ ],
+ "on_the_singular_lines": "The isometry is a homeomorphism that sends lines to lines and is an element of G in charts off them. This is the marked definition of isometric embedding (DEC-273 (b)) and what « AdS-isomorphic » can mean in l.957-961. Not a reason to hold; it must stay in the row's notes.",
+ "scope": "git status shows, besides the campaign directory, scaffold/GXScaffold/Lorentz/ (the two files and TimeStep.lean) and scaffold/GXScaffold/BBS/AcausalSlice.lean. The last two are not in this REPORT and I did not read them; I take them for other targets in progress. No tracked file is modified.",
+ "edits": [
+  {
+   "id": "E1",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "end Uniqueness\n\nend GX.SingularChartStructure\n",
+   "new": "end Uniqueness\n\n/-! ## 6b. « Smooth » read `C^∞`, and « spacetime » read connected -/\n\nsection Readings\n\nvariable {M : Type u} [TopologicalSpace M] {A : SingularKStructure (-1) M} {C : Causal.Causality M} {S : Set M}\n\n/-- An isometric embedding carries a `C^∞` Cauchy surface to a `C^∞` one, if the image is a Cauchy surface. -/\ntheorem IsIsometricEmbedding.isSmoothCauchySurfaceFor_image {N : Type*} [TopologicalSpace N]\n    {B : SingularKStructure (-1) N} {D : Causal.Causality N} {i : M → N} (hi : A.IsIsometricEmbedding B i)\n    (hS : GX.CauchySmoothing.IsSmoothCauchySurfaceFor A C S) (h : B.IsCauchySurfaceFor D (i '' S)) :\n    GX.CauchySmoothing.IsSmoothCauchySurfaceFor B D (i '' S) := by\n  refine ⟨h, ?_⟩\n  obtain ⟨ψ, hs, rfl, hψ⟩ := hi\n  have e : ψ '' S ∩ B.singᶜ = ψ '' (S ∩ A.singᶜ) := by\n    ext y\n    constructor\n    · rintro ⟨⟨x, hx, rfl⟩, hy⟩\n      exact ⟨x, ⟨hx, fun h' => hy ((hψ.1 x (hs ▸ mem_univ x)).2 h')⟩, rfl⟩\n    · rintro ⟨x, ⟨hx, hx'⟩, rfl⟩\n      exact ⟨⟨x, hx, rfl⟩, fun h' => hx' ((hψ.1 x (hs ▸ mem_univ x)).1 h')⟩\n  rw [e]\n  exact GX.SmoothGraph.isSpacelikeSmooth_image hψ (fun x _ => hs ▸ mem_univ x) (fun _ h => h.2) hS.2\n\n/-- « Maximal » (l.2651) with the Cauchy surfaces `C^∞` off the lines (l.2369), on both sides of the embedding. -/\ndef IsMaximalSmoothCauchy (A : SingularKStructure (-1) M) (C : Causal.Causality M) (S : Set M) : Prop :=\n  ∀ (N : Type u) [TopologicalSpace N] (B : SingularKStructure (-1) N) (D : Causal.Causality N) (i : M → N),\n    IsSingularAdSSpacetime N B → B.IsParticleStructure → A.IsIsometricEmbedding B i →\n    GX.CauchySmoothing.IsSmoothCauchySurfaceFor A C S → GX.CauchySmoothing.IsSmoothCauchySurfaceFor B D (i '' S) →\n    Function.Surjective i\n\n/-- **For a `C^∞` Cauchy surface the two readings of « maximal », `C¹` and `C^∞`, agree.** -/\ntheorem isMaximalSmoothCauchy_iff (hS : GX.CauchySmoothing.IsSmoothCauchySurfaceFor A C S) :\n    A.IsMaximalSmoothCauchy C S ↔ A.IsMaximalCauchy C S :=\n  ⟨fun h N _ B D i hP hi => h N B D i hP.1 hP.2 hi.1 hS (hi.1.isSmoothCauchySurfaceFor_image hS hi.2.2),\n    fun h N _ B D i h1 h2 h3 h4 h5 => h N B D i ⟨h1, h2⟩ ⟨h3, h4.1, h5.1⟩⟩\n\n/-- **The maximal extension of `(M, S)` is unique up to isometry, « smooth » read `C^∞`** (l.2686–2688, l.2369,\nl.2578): `S` compact, every Cauchy surface `C^∞` off the lines, in « maximal » too. -/\ntheorem maximal_extension_unique_smooth (hK : IsCompact S) (hS : GX.CauchySmoothing.IsSmoothCauchySurfaceFor A C S)\n    {N₁ N₂ : Type u} [TopologicalSpace N₁] [TopologicalSpace N₂] {B₁ : SingularKStructure (-1) N₁}\n    {B₂ : SingularKStructure (-1) N₂} {D₁ : Causal.Causality N₁} {D₂ : Causal.Causality N₂}\n    {i₁ : M → N₁} {i₂ : M → N₂}\n    (hN₁ : IsSingularAdSSpacetime N₁ B₁) (hB₁ : B₁.IsParticleStructure)\n    (hN₂ : IsSingularAdSSpacetime N₂ B₂) (hB₂ : B₂.IsParticleStructure)\n    (h₁ : A.IsIsometricEmbedding B₁ i₁) (h₂ : A.IsIsometricEmbedding B₂ i₂)\n    (hS₁ : GX.CauchySmoothing.IsSmoothCauchySurfaceFor B₁ D₁ (i₁ '' S))\n    (hS₂ : GX.CauchySmoothing.IsSmoothCauchySurfaceFor B₂ D₂ (i₂ '' S))\n    (hm₁ : B₁.IsMaximalSmoothCauchy D₁ (i₁ '' S)) (hm₂ : B₂.IsMaximalSmoothCauchy D₂ (i₂ '' S)) :\n    ∃ φ : N₁ ≃ₜ N₂, B₁.IsIso B₂ φ.toOpenPartialHomeomorph ∧ φ ∘ i₁ = i₂ ∧ φ '' (i₁ '' S) = i₂ '' S :=\n  maximal_extension_unique_of_isCompact hK hN₁ hB₁ hN₂ hB₂ ⟨h₁, hS.1, hS₁.1⟩ ⟨h₂, hS.1, hS₂.1⟩\n    ((isMaximalSmoothCauchy_iff hS₁).1 hm₁) ((isMaximalSmoothCauchy_iff hS₂).1 hm₂)\n\n/-- A particle spacetime with a Cauchy surface inside a connected set is connected. -/\ntheorem IsParticleStructure.preconnectedSpace_of_isCauchySurfaceFor [T2Space M] [SecondCountableTopology M]\n    (hA : A.IsParticleStructure) (hS : A.IsCauchySurfaceFor C S) {R : Set M} (hR : IsPreconnected R)\n    (hSR : S ⊆ R) : PreconnectedSpace M := by\n  have G := hA.localInputs hS.1\n  obtain ⟨hu, -⟩ := GX.CauchyReach.sides G ⟨hS.2.2.2.2.1, hS.2.2.2.2.2⟩\n  have key : ∀ x y, C.le ⊤ x y → ∃ K : Set M, IsPreconnected K ∧ x ∈ K ∧ y ∈ K := fun x y h => by\n    obtain ⟨γ, hγ, g0, g1⟩ := (G.arc ⊤ le_rfl x y).1.1 h\n    exact ⟨γ '' Icc 0 1, isPreconnected_Icc.image γ (Causal.CurveOn.continuousOn C.isRelFamily_le hγ),\n      ⟨0, ⟨le_rfl, zero_le_one⟩, g0⟩, ⟨1, ⟨zero_le_one, le_rfl⟩, g1⟩⟩\n  have : ∀ x : M, ∃ s ∈ S, ∃ K : Set M, IsPreconnected K ∧ x ∈ K ∧ s ∈ K := fun x => by\n    have hx := mem_univ x\n    rw [← hu] at hx\n    rcases hx with (⟨s, hs, h⟩ | hx) | ⟨s, hs, h⟩\n    · exact ⟨s, hs, key x s (C.le_of_lt h)⟩\n    · exact ⟨x, hx, {x}, isPreconnected_singleton, rfl, rfl⟩\n    · obtain ⟨K, a, b, c⟩ := key s x (C.le_of_lt h)\n      exact ⟨s, hs, K, a, c, b⟩\n  refine ⟨isPreconnected_of_forall_pair fun x _ y _ => ?_⟩\n  obtain ⟨s, hs, K, a, b, c⟩ := this x\n  obtain ⟨s', hs', K', a', b', c'⟩ := this y\n  exact ⟨K ∪ (R ∪ K'), subset_univ _, Or.inl b, Or.inr (Or.inr b'),\n    a.union s c (Or.inl (hSR hs)) (hR.union s' (hSR hs') c' a')⟩\n\n/-- **If « spacetime » means connected, « maximal » is the same**: for a connected `M`, against all the targets of\n§ 6 or the connected ones only. -/\ntheorem isMaximalCauchy_iff_isMaximalFor_connected [PreconnectedSpace M] [SecondCountableTopology S] :\n    A.IsMaximalCauchy C S ↔\n      IsMaximalFor (fun N _ B D => particleTargets N B D ∧ PreconnectedSpace N) A C S := by\n  refine ⟨IsMaximalFor.mono fun _ _ _ _ h => h.1, fun h N _ B D i hP hi => h N B D i ⟨hP, ?_⟩ hi⟩\n  haveI := particleTargets_t2Space hP\n  haveI : SecondCountableTopology (i '' S) :=\n    (hi.1.isOpenEmbedding.isEmbedding.homeomorphImage S).symm.secondCountableTopology\n  haveI := (hP.2.causalExtensionTargets_of_isCauchySurfaceFor hi.2.2).1.2.1\n  exact hP.2.preconnectedSpace_of_isCauchySurfaceFor hi.2.2\n    (isPreconnected_range hi.1.isOpenEmbedding.continuous) (image_subset_range i S)\n\nend Readings\n\nend GX.SingularChartStructure\n",
+   "why": "REQUIRED before the mark. The printed statement with C^infinity Cauchy surfaces, and with connected spacetimes, as theorems."
+  },
+  {
+   "id": "E2",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "/-- **Two maximal extensions found from different extensions",
+   "new": "/-- **`S` compact, three massive particles, and every maximal extension strictly larger than `M`.** `M` is the slab\n`{|t| < 1}` of `ℝ × D`, `D` the double of the hyperbolic triangle of angles `π/4`. -/\ntheorem maximal_extension_slab_instance :\n    ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularKStructure (-1) M) (C : Causal.Causality M) (S : Set M),\n      IsSingularAdSSpacetime M A ∧ A.IsMassiveParticleStructure ∧ A.sing.Nonempty ∧\n      A.IsCauchySurfaceFor C S ∧ IsCompact S ∧\n      (∃ (N : Type) (_ : TopologicalSpace N) (B : SingularKStructure (-1) N) (D : Causal.Causality N) (i : M → N),\n        IsSingularAdSSpacetime N B ∧ B.IsMassiveParticleStructure ∧ A.IsCauchyEmbeddingFor B C D i S ∧\n        B.IsMaximalCauchy D (i '' S)) ∧\n      ∀ (N : Type) [TopologicalSpace N] (B : SingularKStructure (-1) N) (D : Causal.Causality N) (i : M → N),\n        A.IsCauchyEmbeddingFor B C D i S → B.IsMaximalCauchy D (i '' S) → ¬ Function.Surjective i := by\n  obtain ⟨t, -⟩ := exists_hypTriangle_pi_div_four\n  obtain ⟨-, hAdS, hmass, hsing, -, ⟨-, S', hS'⟩, -, hC⟩ := t.fuchsK_cauchyClass\n  obtain ⟨-, -, -, hl, -⟩ := hC _ hS'.1\n  obtain ⟨hcs, hK, -⟩ := hl 0\n  haveI := hAdS.1.t2Space\n  let W : Opens (ℝ × t.HypDouble) := staticDomain (fun _ => 1) (fun _ => 1) continuous_const continuous_const\n  have hW : ∀ p : ℝ × t.HypDouble, p ∈ W ↔ -1 < p.1 ∧ p.1 < 1 := fun p => Iff.rfl\n  have hSW : {x : ℝ × t.HypDouble | x.1 = 0} ⊆ W := fun p hp => by\n    rw [SetLike.mem_coe, hW, show p.1 = 0 from hp]; norm_num\n  have hcW : (Causal.staticCausality t.HypDouble).IsCauchySurfaceOn W {x | x.1 = 0} :=\n    isCauchySurfaceOn_staticDomain_self (f := fun _ => 1) (LipschitzWith.const' 1) fun c _ =>\n      (isClosed_le continuous_const continuous_const).isComplete\n  haveI : Nonempty W := ⟨⟨(0, t.vertex 0), hSW rfl⟩⟩\n  have hS := hcs.restrictOpens hSW hcW\n  have hinc := t.coneStructure.fuchsK.isIsometricEmbedding_restrictOpens (U := W)\n  have himg : (Subtype.val : W → _) '' (Subtype.val ⁻¹' {x : ℝ × t.HypDouble | x.1 = 0}) = {x | x.1 = 0} := by\n    rw [image_preimage_eq_inter_range, Subtype.range_coe, inter_eq_left.2 hSW]\n  have hk : (t.coneStructure.fuchsK.restrictOpens W).IsCauchyEmbeddingFor t.coneStructure.fuchsK\n      (((Causal.staticCausality t.HypDouble).restrict W).toSubtype) (Causal.staticCausality t.HypDouble)\n      Subtype.val (Subtype.val ⁻¹' {x : ℝ × t.HypDouble | x.1 = 0}) := ⟨hinc, hS, by rw [himg]; exact hcs⟩\n  have hKW : IsCompact (Subtype.val ⁻¹' {x : ℝ × t.HypDouble | x.1 = 0} : Set W) := by\n    rw [Topology.IsEmbedding.subtypeVal.isCompact_iff, himg]; exact hK\n  have hm := hmass.restrictOpens (U := W)\n  have hM := hm.isParticleStructure.isSingularAdSSpacetime\n  obtain ⟨N, _, B, D, i, ⟨h1, -, -, -⟩, h4, h5, h6, -⟩ :=\n    exists_maximal_extension_unique hM hm.isParticleStructure hS hKW\n  refine ⟨W, inferInstance, _, _, _, hM, hm, ⟨⟨(0, t.vertex 0), hSW rfl⟩, ?_⟩, hS, hKW,\n    ⟨N, inferInstance, B, D, i, h1, h4 hm, h5, h6⟩, fun N _ B D i hi hmax hsurj => ?_⟩\n  · rw [restrictOpens_sing, mem_preimage, hsing]\n    exact ⟨trivial, 0, rfl⟩\n  · obtain ⟨φ, hφ, hφI⟩ := hi.1.surjective_iff.1 hsurj\n    have h7 : φ.symm '' (i '' (Subtype.val ⁻¹' {x : ℝ × t.HypDouble | x.1 = 0})) =\n        Subtype.val ⁻¹' {x : ℝ × t.HypDouble | x.1 = 0} := by\n      rw [← hφ, ← image_comp]; simp\n    have h8 := hmax _ _ _ (Subtype.val ∘ φ.symm) ⟨hAdS, hmass.isParticleStructure⟩\n      ⟨hinc.comp (isIsometricEmbedding_homeomorph_symm φ hφI), hi.2.2, by\n        rw [image_comp, h7, himg]; exact hcs⟩\n    obtain ⟨n, hn⟩ := h8 (2, t.vertex 0)\n    have h9 := (hW _).1 (φ.symm n).2\n    rw [show ((φ.symm n : W) : ℝ × t.HypDouble) = (2, t.vertex 0) from hn] at h9\n    norm_num at h9\n\n/-- **Two maximal extensions found from different extensions",
+   "why": "Recommended. Non-vacuity with S compact and M not maximal."
+  },
+  {
+   "id": "E3",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "* **(c) « Smooth »** (l.2369) is `C¹` off the lines in the definition of record (DEC-257 (d)). For an `S` that is\n  `C^∞` the images `i(S)` are too, the embeddings being isometric, so the extensions are the same; not stated in Lean.\n",
+   "new": "* **(c) « Smooth »** (l.2369) is `C¹` off the lines in the definition of record (DEC-257 (d)). With `C^∞` in its place\n  everywhere, in « maximal » too, the proposition is `maximal_extension_unique_smooth`: for an `S` that is `C^∞` the\n  images `i(S)` are too, so the two readings of « maximal » agree (`isMaximalSmoothCauchy_iff`).\n",
+   "why": "REQUIRED with E1: the sentence « not stated in Lean » is no longer true."
+  },
+  {
+   "id": "E4",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "  hypothesis of § 6 has it. With interactions allowed the uniqueness is no longer claimed by the paper\n  (l.2767–2768), and nothing is said here.\n",
+   "new": "  hypothesis of § 6 has it. If interactions are allowed only in the spacetimes against which `N₁`, `N₂` are maximal,\n  « maximal » is stronger (`IsMaximalFor.mono`) and the uniqueness holds. If they are allowed in `N₁`, `N₂`, the paper\n  no longer claims it (l.2767–2768), and nothing is said here. No connectedness is asked; for a connected `M`,\n  « maximal » against connected spacetimes only is the same (`isMaximalCauchy_iff_isMaximalFor_connected`).\n",
+   "why": "Recommended. l.2651 prints « into a singular AdS spacetime » without « without interaction »; the reader should see that this reading is covered."
+  },
+  {
+   "id": "E5",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "* **(b) Universe.** `N₁`, `N₂` and the targets of « maximal » are in the universe of `M`.\n",
+   "new": "* **(b) Universe.** `N₁`, `N₂` and the targets of « maximal » are in the universe of `M`. This leaves out no\n  spacetime up to isometry when `S` is second countable: the extensions are second countable and Hausdorff, so they\n  have at most the cardinality of `ℝ`; argued, not stated in Lean.\n",
+   "why": "Recommended."
+  },
+  {
+   "id": "E6",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "  no metric tensor is described there.\n",
+   "new": "  no metric tensor is described there. Isometries preserve the orientation and the time orientation, the spacetimes\n  of the paper being `(Isom₀(AdS₃), AdS₃)`-manifolds (l.497–498).\n",
+   "why": "Recommended: kGroup has determinant 1 and keeps the time orientation; the choice is the paper's."
+  },
+  {
+   "id": "E7",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "* `isMaximalCauchy_iff_isMaximalFor_causal`: the printed",
+   "new": "* **`maximal_extension_unique_smooth`**: the same, `S` compact, with every Cauchy surface `C^∞` off the lines.\n* `isMaximalCauchy_iff_isMaximalFor_causal`: the printed",
+   "why": "REQUIRED with E1."
+  },
+  {
+   "id": "E8",
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean",
+   "old": "* Instances: `maximal_extension_instance` (`S` compact, three massive particles, every hypothesis at once),\n",
+   "new": "* Instances: `maximal_extension_instance` (`S` compact, three massive particles, every hypothesis at once),\n  `maximal_extension_slab_instance` (the same, with an `M` strictly smaller than each of its maximal extensions),\n",
+   "why": "With E2."
+  }
+ ],
+ "after_edits": "REPORT.json: remove « the C^infinity form of SCOPE (c), argued » from not_proved. Row: remove lean_proved_override and blocked_on.",
+ "sha256": {
+  "papers/bbs/legacy/labeled/colI_v1.tex": "b7acb5c5a1fd55fd358f33a8b22f1f7101c1d8534956b91215e4f49af6631316",
+  "lean-gx/scaffold/GXScaffold/Lorentz/CauchyGloballyHyperbolic.lean": "1eeddd778439ce8b31fcd72004cbb9fcf06ba2afde38f789d3d61bab7288b004",
+  "lean-gx/scaffold/GXScaffold/Lorentz/CauchyReach.lean": "89ff4855d95ec58f2ac44b59db0a1a09feb0c9c240a918885efb58d700cd5096",
+  "lean-gx/campaign/T-bbs-s6-cauchy-reach/REPORT.json": "099b8f48ce15894877a7165cc9c04d348960230953d8c44b01da4a8a77989cf2",
+  "lean-gx/GX/BBS/SingularAdS.lean": "c80eedb88e36a18087ba5f45c059b693eae3eaa882d0b0499b8145d654e6a0b1",
+  "lean-gx/GX/BBS/ParticleStructure.lean": "683b2f97d01703b91cb8f298884d67bc871588a091977c05ce4a3ce12b1ab2d4",
+  "lean-gx/GX/BBS/CauchySurface.lean": "1567c246932b76d6a5a52e7b9fac978a9a357b5377848fcc1e585ca70a56fa72",
+  "lean-gx/GX/BBS/Achronal.lean": "1b8f3b756dd4312bd7761f2419425cd92b576c9084d6c2f7c15e424c79a4b2a2",
+  "lean-gx/GX/BBS/CauchyEmbedding.lean": "155912a2402b9ff086640c6987b0070ad512294fa557723ff02da5f51687ab27",
+  "lean-gx/GX/BBS/ExtensionOrder.lean": "dcb4d4b01fb1daad77a72911238b6a97e903870ab21d4d79668179c228adee9b",
+  "lean-gx/GX/BBS/ExtensionSeq.lean": "bd0b770fa2f78ef6613e8b2e2ddbbf3c9e47dd29c7258445560990937ed65cee",
+  "lean-gx/GX/BBS/CauchyPrinted.lean": "aba728badbe50a56234792f8df52c14b8a77b62bd3271287441e4edf1a61fc81",
+  "lean-gx/GX/BBS/KappaModel.lean": "79f27d7a342b6b3dc59ca4ab2cbaf81f3d388545adf467c46787ffef6c85e982",
+  "lean-gx/GX/Lorentz/CauchyClass.lean": "1335efc9fb70cec36796f574652dc3975170e8963454b7c5c926e1cf9abbdb2c",
+  "lean-gx/GX/Lorentz/ParticleCausalLocal.lean": "f5b9947256bf028e176c14d76eae4637353be55fee54a2fd5ba703349cdb0580",
+  "lean-gx/GX/Lorentz/SmoothGraph.lean": "f1b18b9c4ec9ca9f1a016372d95e8e85e7d58d887bf33a353a7ccd9ee68b70a4",
+  "lean-gx/GX/Lorentz/CauchySmoothing.lean": "713830e1f39836ee6cd09c464b0c597ccaad8abc1353d8a6d6281174f648222c"
+ },
+ "further_round_needed": false,
+ "further_round_note": "False if E1-E8 are applied as given: they were compiled as given. True if E1 is reworded."
+}

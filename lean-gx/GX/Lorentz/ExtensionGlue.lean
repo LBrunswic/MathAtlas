@@ -7,9 +7,9 @@ import Causal.CBG.Ppcm
 
 Target `T-bbs-s6-extension-glue` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N35 § 3, N28 § 1; DEC-213, DEC-214, DEC-279). No ledger label of its
-own: nothing is marked. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) stays open: the
-Hausdorffness of the gluing by maximality (l.2708–2750) is T-bbs-s6-glue-hausdorff, and is a
-hypothesis here (`T2Space (Causal.Gluing j₁ j₂)`), exactly as the roadmap states the step.
+own: nothing is marked. `bbsprop:extension2` (`colI_v1.tex` l.2686–2765) is marked in
+`GX.Lorentz.CauchyGloballyHyperbolic`: the Hausdorffness of the gluing by maximality (l.2708–2750)
+is `GX.Lorentz.NoCorresponding`, over an interface, and is a hypothesis here (`T2Space (Causal.Gluing j₁ j₂)`), exactly as the roadmap states the step.
 Source `papers/bbs/legacy/labeled/colI_v1.tex`. Imports the strict `GX.BBS.ExtensionSeq`,
 `GX.BBS.CauchyConvex` and lean-causal's `Causal.CBG.Ppcm` (for `Causal.Causality.TwoPiece`,
 DEC-33: this file lives under `GX/Lorentz`).
@@ -82,7 +82,7 @@ Setting: a class `P` of targets inside DEC-279's `causalExtensionTargets` (hypot
 
 ## SCOPE (disclosed)
 
-* `bbsprop:extension2` is not marked: the Hausdorffness of the gluing along the maximal common
+* `bbsprop:extension2` is not marked here: the Hausdorffness of the gluing along the maximal common
   sub-extension (l.2708–2750) is a hypothesis here (T-bbs-s6-glue-hausdorff), and the maximal
   common sub-extension itself is T-bbs-s6-common-sub.
 * Finding on the proof (not the statement), l.2758–2759: the paper confines a causal curve

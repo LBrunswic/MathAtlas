@@ -1,0 +1,146 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-time-step",
+ "files": [
+  "scaffold/GXScaffold/Lorentz/TimeStep.lean"
+ ],
+ "graduate_to": [
+  "GX/Lorentz/TimeStep.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/Lorentz/TimeStep.lean": "08389ba9886e0054481440623543ac24fb523e26c42f0d656665ef534406b014"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true: no message",
+  "a copy renamed by the graduation rules, compiled with -DwarningAsError=true: no message",
+  "#print axioms on exists_timeStep, exists_countable_timeSteps, the two instances, exists_transition: standard only",
+  "lake build GXScaffold.Lorentz.TimeStep: success"
+ ],
+ "target_status": {
+  "status": "closed",
+  "main": "GX.TimeStep.exists_timeStep",
+  "note": "the title as stated, and more: the hypothesis on z is derived (exists_timeStep_near, exists_timeStep_of_timeFunction), and countably many steps cover M (exists_countable_timeSteps). No ledger label is closed."
+ },
+ "labels": [
+  {
+   "label": "bbsprop:ghtime",
+   "tex_lines": [
+    2476,
+    2484
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [
+    "GX.TimeStep.exists_timeStep",
+    "GX.TimeStep.exists_timeStep_near",
+    "GX.TimeStep.exists_timeStep_of_timeFunction",
+    "GX.TimeStep.exists_countable_timeSteps"
+   ],
+   "hypotheses": [
+    {
+     "paper": "A Hausdorff, second countable particle structure at kappa = -1, C its Causality of record",
+     "here": "same",
+     "note": "T2Space, SecondCountableTopology, A.IsParticleStructure, C.toPrecausality = A.precausality (first clause of IsTopCauchySurfaceFor)"
+    },
+    {
+     "paper": "S0, S Cauchy surfaces, smooth or not, S0 in I^-(S)",
+     "here": "same",
+     "note": "GX.CauchySmoothing.IsTopCauchySurfaceFor; exists_timeStep_of_isCap asks only achronal and met exactly once"
+    },
+    {
+     "paper": "z in I^+(S0) and I^-(S), near S: a radial cap w = G(d(.,a)), G flat near 0, |G'| < 1, w(a) < t(z), w above S at the edge",
+     "here": "same, the box made explicit",
+     "note": "IsRadialCap: a is the foot of z; the chart contains {w <= t <= beta} over a compact ball, the ceiling t = beta is in I^+(S) and above z; `centre`: the radial graphs about a are C^infinity off the lines over the ball. exists_isRadialCap proves that such caps exist at every point of every Cauchy surface."
+    },
+    {
+     "paper": "x <= y gives tau x <= tau y",
+     "here": "same",
+     "note": "C.le on the whole of M"
+    },
+    {
+     "paper": "tau = 0 on J^-(S0), 1 on J^+(S)",
+     "here": "same",
+     "note": ""
+    },
+    {
+     "paper": "C^infinity at the regular points in the charts to uAdS3",
+     "here": "same",
+     "note": "IsSmoothAt: in every isomorphism of an open set of M onto an open set of uAdS3; of_chart: one is enough"
+    },
+    {
+     "paper": "d tau(v) >= 0 for v causal",
+     "here": "v future causal",
+     "note": "IsFutureCausal, shown to be the future causal vectors of the kappa-model (isFutureCausal_iff)"
+    },
+    {
+     "paper": "near z strictly increasing, d tau(v) > 0",
+     "here": "same",
+     "note": "one open U containing z, singular points of U included for the strict increase"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "instances": [
+  {
+   "decl": "GX.TimeStep.exists_timeStep_instance",
+   "note": "R x HypPlaneCone theta: every hypothesis of exists_timeStep at once, S rough (not of record), not compact, z on the particle, S0 = {t = -1}"
+  },
+  {
+   "decl": "GX.TimeStep.exists_countable_timeSteps_instance",
+   "note": "the same spacetime, T = t: the hypotheses of exists_timeStep_of_timeFunction and exists_countable_timeSteps"
+  }
+ ],
+ "proved": [
+  "exists_transition: a change of charts to uAdS3 is C^infinity and sends the non-zero future causal vectors to such vectors",
+  "IsCap.le_region, IsCap.height_lt: a causal curve of J^-(S) that enters the region of a cap stays there, and t - w increases strictly",
+  "IsCap.capFun_smooth, IsRising.finsum, exists_rising: the sum of caps, >= 2 on S",
+  "IsRadialCap.exists_isCap: raising a radial cap above S0",
+  "isTopCauchySurfaceFor_level: I^+ and I^- of the levels of a time function"
+ ],
+ "not_proved": [
+  "the sum of the steps, its levels, the row bbsprop:ghtime"
+ ],
+ "findings": [
+  "The title does not ask that the cap w be above S0. As the route is written (f = g(t - w), caps « above S0 ») this would be needed: a cap that dips under S0 gives f > 0 on a part of J^-(S0). The title is true all the same: w is replaced by its C^infinity maximum with a cone of slope near 1 whose vertex is just under z (IsRadialCap.exists_isCap)."
+ ],
+ "plan_corrections": [
+  "Hypothesis checked to the end of the consumer by hand: no clause of the step has to change, and nothing more is asked of tau on the lines (continuous, strictly increasing near z).",
+  "T-bbs-s6-ghtime-smooth does not have to provide the hypothesis on z: exists_countable_timeSteps takes the output of GX.SingularChartStructure.IsParticleStructure.exists_cauchyTimeFunction as it is (continuous, strictly increasing, Cauchy levels).",
+  "The factor k_i of each cap on S needs a shrinking of the locally finite cover: the sum of the caps is positive on S, not bounded below when S is not compact."
+ ],
+ "consumer_needs": [
+  "T = sum over D of c_z tau_z: IsSmoothAt for a countable sum, in countably many charts covering the regular part, c_z chosen from bounds of the derivatives on compact sets; the derivative of the sum is the sum of the derivatives, so IsNondecAt for each term and IsIncAt for one give IsIncAt A T x at every regular x",
+  "the range: along an inextensible causal curve each tau_z is 0 before S0_z and 1 after S_z, so T goes from 0 to the sum of the c_z; 0 < T < sum on M, by strict increase",
+  "off the lines: IsIncAt gives a level as the graph of a C^infinity implicit function u with SlopeLT (if v = (u'(w), w), w != 0, were causal, dT(v) = 0 would contradict IsIncAt), then GX.SmoothGraph.isSpacelikeSmooth_iff_graph; on the lines, GX.SlicePush clauses of a strict graph, from sides_and_graph",
+  "T-bbs-s6-cauchy-reach for global hyperbolicity"
+ ],
+ "questions": [
+  "« C^infinity off the lines » for a function is read: C^infinity in the coordinates (theta, y) of every chart to uAdS3 at every regular point, nothing on the lines. It is the reading used for surfaces (GX.SmoothGraph, DEC-337 (d)); the row of the consumer will rest on it."
+ ],
+ "extra_decls": [
+  "GX.TimeStep.exists_transition",
+  "GX.TimeStep.of_chart",
+  "GX.TimeStep.IsSmoothAt.comp",
+  "GX.TimeStep.isSmoothAt_sum",
+  "GX.TimeStep.deriv_expNegInvGlue_pos",
+  "GX.TimeStep.deriv_smoothTransition_pos",
+  "GX.TimeStep.smoothTransition_strictMonoOn",
+  "GX.TimeStep.isTopCauchySurfaceFor_level"
+ ],
+ "kb_proposals": [
+  "Extend a function given in a box by 0 on the whole manifold, and ask for its properties only at the points of J^-(S): near such a point it is the formula or 0, in a full neighbourhood, so continuity and smoothness need no relative topology.",
+  "A clause « dT(v) > 0 for v causal » is transported between charts through GX.TimeStep.exists_transition; the group G_kappa keeps the time orientation (last clause of kGroup).",
+  "refinement_of_locallyCompact_sigmaCompact_of_nhds_basis_set gives a locally finite cover whose members come with data, when the sets with data are a basis at each point of a closed set."
+ ],
+ "notes": "Only TimeStep.lean and this directory were written. It imports GX.Lorentz.CauchySmoothing only; it uses none of the files in use by the other closers."
+}
