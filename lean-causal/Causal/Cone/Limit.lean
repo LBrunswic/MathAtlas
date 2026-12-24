@@ -38,7 +38,7 @@ Here `E_n` is a sequence of open cone fields strictly decreasing to `C` (Lemma 2
 
 ## SCOPE (disclosed)
 
-* The existence of a convergent subsequence (Arzelà–Ascoli) and the local closedness of `≤` are not here.
+* The existence of a convergent subsequence (Arzelà–Ascoli) and the local closedness of `≤` are in `Causal.Cone.Local`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

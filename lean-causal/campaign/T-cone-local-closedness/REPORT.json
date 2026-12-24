@@ -1,0 +1,106 @@
+{
+ "package": "T-cone-local-closedness",
+ "target": "T-cone-local-closedness",
+ "files": [
+  "scaffold/CausalScaffold/ConeClosed.lean",
+  "scaffold/CausalScaffold/ConeClosed/Reparam.lean",
+  "scaffold/CausalScaffold/ConeClosed/Local.lean",
+  "scaffold/CausalScaffold/ConeClosed/Timelike.lean",
+  "scaffold/CausalScaffold/ConeClosed/Examples.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "tex_lines": [
+    1256
+   ],
+   "status": "not-attempted",
+   "marked": false,
+   "decls": [],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "None on the paper. For a cone pair with nowhere empty open cones and no singular point, on a metrizable, second countable C1 manifold of finite dimension, its hypotheses « tarentin », « causally arc-connected », « J^±(p) ≠ {p} » and DEC-148's local causal closedness hold by themselves. There remain the two admissible measures and, for (iii) => (i), « causal ». Compiled in Probe.lean (probe_geroch) over CausalScaffold.CauchyClosedOrder, which waits on OQ-202."
+   ],
+   "questions": []
+  }
+ ],
+ "main": [
+  {
+   "decl": "Causal.ConePair.exists_opens_closure_le",
+   "says": "finite dimension; at a point x0 whose closed cone is regular (or empty), every neighbourhood contains open U ∋ x0 and V ⊇ U with <=_U closed in U x U, <=_V equal to <=_U on U, and <=_V antisymmetric"
+  },
+  {
+   "decl": "Causal.ConePair.exists_closedOn",
+   "says": "no singular point: every point has an open U with <=_U closed in U x U (second reading of DEC-148)"
+  },
+  {
+   "decl": "Causal.ConePair.localLimits_le",
+   "says": "no singular point: LocalLimitsLe, written out; Probe.lean checks that it is LocalLimitsLe by definition"
+  },
+  {
+   "decl": "Causal.ConePair.tarentin",
+   "says": "open cone nowhere empty: tarentin. Singular points allowed, any dimension of the model"
+  },
+  {
+   "decl": "Causal.ConePair.Jminus_ne_singleton / Jplus_ne_singleton",
+   "says": "J^±(x) ≠ {x} at a point with a timelike vector, not singular"
+  },
+  {
+   "decl": "Causal.jumpPair_localLimits, jumpPair_not_continuous",
+   "says": "instance with discontinuous cones: slope 1 for t < 0, slope 2 for t >= 0"
+  },
+  {
+   "decl": "Causal.edgePair_localLimits",
+   "says": "instance with degenerate points: empty cones for t < 0"
+  },
+  {
+   "decl": "Causal.not_localLimits_fullOn_wiggle",
+   "says": "the hypothesis « no singular point » cannot be dropped: full cones on the curve y = x cos(pi/x), x >= 0, empty elsewhere; LocalLimitsLe fails at the origin"
+  }
+ ],
+ "what_it_needs": {
+  "tarentin": "not used for local closedness. It is a consequence when the open cone is nowhere empty. The library's tarentin reads <= only, so it can hold with empty open cones; the converse is not claimed.",
+  "regularity": "none on the cones beyond closedness (upper semicontinuity); C1 on M; finite dimension (compact sphere, Arzela-Ascoli). Not used: Hausdorff, second countable, the open field, push-up, causality.",
+  "degenerate_points": "allowed: near such a point the closed cones are empty and <=_U is equality. Tarentin excludes them in dimension >= 1 (by hand).",
+  "singular_points": "excluded at the point considered only; the counterexample is in Lean"
+ },
+ "not_claimed": [
+  "The first reading of DEC-148, <=_M closed near every point: false in general, by hand (the half lines of an irrational flow on the torus).",
+  "Strong causality or global closedness without a Cauchy surface.",
+  "Existence of admissible measures."
+ ],
+ "findings": [
+  "The roadmap title says theo:geroch holds « from causality and tarentin »: tarentin is automatic when the open cones are nowhere empty, and is a hypothesis only for pairs with empty open cones."
+ ],
+ "questions": [],
+ "method": "As the audit advised: the parameter p(gamma t) + t, rescaled to [0, 1], is strictly increasing and Lipschitz with Lipschitz inverse, so times of rest need no treatment; almost everywhere is carried by « a Lipschitz image of a null set is null ». U is cut out by delta |q - q0| < r + p(q - q0) and delta |q - q0| < r - p(q - q0): the first is preserved forwards, the second backwards along causal curves, which gives closedness in U x U and not only in M.",
+ "kb_proposals": [
+  {
+   "number": "0402",
+   "title": "Cone fields are locally closed off the singular points, and the double cone that keeps causal curves",
+   "text": "`ConePair.exists_opens_closure_le`: at a point where the closed cone is regular (or empty), a basis of open `U` has `<=_U` closed in `U x U`. No Hausdorff, no causality, no open cone; finite dimension. So DEC-148's hypothesis is automatic for a cone pair without singular point (`ConePair.localLimits_le`). It fails at singular points: `not_localLimits_fullOn_wiggle`, a curve of infinite length. Two tools to reuse. (1) A form `p` with `delta |w| <= p w` on the near cones (`ClosedConeField.exists_norm_le_form`) gives `U = {delta |q - q0| < r ± p(q - q0)}`, which every causal curve with ends in it does not leave. (2) To bound the Lipschitz constant of causal curves, take the parameter `p(gamma t) + t` (`IsLipCurve.exists_reparam`), never `p(gamma t)`: rests need not be collapsed. Then `exists_subseq_of_lipschitzOnWith` and `IsLipCurve.of_tendsto_const`. Also `ConePair.tarentin`: an open cone nowhere empty gives tarentin."
+  }
+ ],
+ "ladder_proposals": [
+  "None as a node. If the ladder keeps a node for local causal closedness: cone pair without singular point => it; and cone pair with nowhere empty open cones => tarentin."
+ ],
+ "extra_decls": [
+  "Causal.exists_subseq_of_lipschitzOnWith",
+  "Causal.volume_image_eq_zero",
+  "Causal.vel_comp_param",
+  "Causal.IsLipCurve.comp_param",
+  "Causal.ClosedConeField.exists_norm_le_form",
+  "Causal.ClosedConeField.enlargeOn",
+  "Causal.exists_chartVec_eq",
+  "Causal.mem_of_isLipCurve_fullOn"
+ ],
+ "notes": "ConeClosed.Reparam, Local and Timelike import strict modules and mathlib only (besides each other), no model: they can enter Causal/Cone. ConeClosed.Examples imports Causal.Model.ConeFieldConstant: it belongs in Causal/Model. Probe.lean alone imports CausalScaffold.CauchyClosedOrder."
+}

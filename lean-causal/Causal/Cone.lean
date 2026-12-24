@@ -3,11 +3,14 @@ import Causal.Cone.Curves
 import Causal.Cone.Causality
 import Causal.Cone.Pullback
 import Causal.Cone.Limit
+import Causal.Cone.Reparam
+import Causal.Cone.Local
+import Causal.Cone.Timelike
 
 /-!
 # Cone field causality
 
-Target `T-cone-causality`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
+Targets `T-cone-causality`, `T-cone-local-closedness`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
 pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, Definition 1.2) on a `C¹` manifold has a
 `Causal.Causality`. No Lorentzian metric. No label of ETT is certified.
 
@@ -18,9 +21,13 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Causality` | `ConePair.causality`, causally arc-connected; reversal; monotonicity in the cones |
 | `Cone.Pullback` | local diffeomorphisms, open submanifolds |
 | `Cone.Limit` | a limit of causal curves is causal (Bernard–Suhr, Lemma 2.12) |
+| `Cone.Reparam` | near a regular point: a common Lipschitz constant for the causal curves |
+| `Cone.Local` | `≤_U` is closed in `U × U` for a basis of open `U` at every point which is not singular |
+| `Cone.Timelike` | open cones nowhere empty: tarentin, `J^±(x) ≠ {x}` |
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
-`Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`.
+`Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;
+`Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails.
 
 ## SCOPE (disclosed)
 

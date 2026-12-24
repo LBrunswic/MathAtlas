@@ -1,0 +1,226 @@
+{
+ "target": "T-cone-local-closedness",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorem is right, on paper and in Lean, with the hypotheses stated. Clean once `edits` are applied: they are docstrings only. No major finding.",
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "where": "ETT.tex:1256",
+   "faithful": true,
+   "marked_correctly": true,
+   "status": "not claimed",
+   "notes": "Cited, unmarked, not proved in these files. Its form for cone pairs compiles in Probe.lean only, on files that wait for OQ-202."
+  }
+ ],
+ "for_the_author": "For the causality of a cone field on a C¹ manifold of finite dimension, with ≤ by locally Lipschitz curves, the local causal closedness you added to the Geroch theorem (DEC-148) always holds, provided that at no point the causal cone is the whole tangent space; so there it is no longer a hypothesis to assume.",
+ "proof_checked_on_paper": {
+  "form": "In a chart at x₀, take p positive on the closed cone, and w₀ on the unit sphere. If p(w₀) > 0, then p > p(w₀)/2 near w₀. If not, (q₀, w₀) is off the closed set C ∪ 0, and so are its neighbours: no near cone contains a vector near w₀. By compactness δ·norm(w) ≤ p(w) on all near cones. Only the closedness of the field is used, so cones may jump; if the cone at x₀ is empty any p will do.",
+  "double_cone": "Along a causal curve near q₀, δ·norm(Δ) ≤ p(Δ): p - δg is non-decreasing for every g of norm at most 1. So δ·norm(q - q₀) - p(q - q₀) does not increase and δ·norm(q - q₀) + p(q - q₀) does not decrease. U = {both < r} is open; a curve of V with both ends in U stays in U, the first condition coming from its start and the second from its end. Antisymmetry of ≤_V: p(Δ) and p(-Δ) are both ≥ δ·norm(Δ).",
+  "reparametrisation": "ψ(t) = (p(γ t) - p(γ 0) + t)/L, L = p(Δ) + 1: a bijection of [0, 1], Lipschitz, with ψ(t) - ψ(s) ≥ (t - s)/L. The curve in the parameter ψ is Λ/δ-Lipschitz, with Λ = 2r + 1 the same for all curves of U. Bad times form a null set, ψ sends it to a null set; the derivative of the inverse is ≥ 0, and the velocities allowed are stable by non-negative multiples.",
+  "limit": "The curves stay in the compact ball of radius r/δ of the chart, contained in the ball where all the above holds. Arzelà–Ascoli and IsLipCurve.of_tendsto_const give a causal curve of V from x to y, with both ends in U, hence in U.",
+  "hypotheses_enough": "Yes. C¹ is used for the velocities in charts, finite dimension for the compact sphere, for Arzelà–Ascoli and for Rademacher. No separation: sequences, compact sets and limits are all in E, in one chart; x and y are in its source. The open cones, push-up and causality do not enter."
+ },
+ "checks": {
+  "readings": "localLimits_le is LocalLimitsLe unfolded (accepted by definition in Probe.lean). exists_closedOn is the second reading of DEC-148 as OQ-130 (b) writes it.",
+  "first_reading_false": "By hand, right. On the torus with the constant field (1, a), a irrational, and the open half line it directs as closed cone (regular), y ≥_M x iff y is on the forward half orbit of x. Half orbits are dense, so in every W × W the relation ≤_M is dense and it is not everything: closed near no point. exists_closedOn holds there, with flow boxes.",
+  "first_reading_strongly_causal": "By hand, right. Take U of LocalLimitsLe at p, and a causally convex neighbourhood W ⊆ U. For x, y in W with x ≤_M y, causal arc-connectedness gives a curve, which stays in W, so x ≤_U y; limits in W × W are related in M.",
+  "first_reading_cauchy_surface": "Read in the scaffold (tfae_closed_near, no sorry): with a Cauchy surface, on a causal, tarentin, causally arc-connected spacetime, metrizable, locally compact and second countable, both readings, LocalLimitsLe and « ≤_M closed » are equivalent.",
+  "counterexample": "Right. The field is closed: full cones on a closed set, empty elsewhere (enlargeOn). A causal curve from the origin cannot leave the set, since off it the velocity is 0. It would cross every height (-1)^(n+1)/(n+1) at abscissa 1/(n+1), so its length is at least a harmonic sum: impossible for a Lipschitz curve. From (s, wiggle s), s > 0, the arc is C¹, so the pairs are related in U and their limit is not related, even in the whole plane. It is stated for every open U about the origin, so LocalLimitsLe fails.",
+  "counterexample_strengthened": "The field in Lean has no timelike vector, so it does not say whether « no singular point » is needed when the open cones are nowhere empty, the case of theo:geroch. It is, by hand: ℝ × ℝ² with Minkowski's cones, the closed cone being made full at the points (0, z), z in the same set. Time is non-decreasing along causal curves (almost everywhere on {t = 0} its derivative is 0); a curve from and to t = 0 has t = 0, hence moves only in the set. Added to SCOPE.",
+  "tarentin": "Right for every pair with a timelike vector at each point, singular points and infinite dimension allowed: x is inside a small timelike arc from a to b, and I⁺(a) ∩ I⁻(b) is open, about x, in J⁺(a) ∩ J⁻(b). J^±(x) ≠ {x}: else {x} = I^∓(x) would be open; that x is not singular is used only to have dimension at least 1.",
+  "geroch_exactly": {
+   "automatic": [
+    "locally compact",
+    "tarentin",
+    "causally arc-connected (every pair)",
+    "J^±(p) ≠ {p}",
+    "local causal closedness (DEC-148)"
+   ],
+   "for": "a cone pair with a timelike vector at every point and no singular point, finite dimension",
+   "stays": [
+    "metrizable and second countable: on M",
+    "the two admissible measures; their existence is not claimed, and property 4 (null J⁺(A) ∖ K⁺(A)) is not automatic to our knowledge",
+    "« causal », in (iii) only; it replaces « locally causally convex » through geroch_of_isCausal"
+   ],
+   "note": "The REPORT's finding omits metrizable and second countable in its « there remain », although it lists them as hypotheses. The sentence of the roadmap's title, « from causality and tarentin », should read « tarentin is automatic; metrizable, second countable, the measures and causality remain »."
+  },
+  "scope_of_the_result": "It is about ≤ by locally Lipschitz curves (DEC-343 (1)). It says nothing on the ≤ of the package Lorentz, by piecewise C¹ curves (OQ-180). Added to SCOPE.",
+  "layers": "Reparam, Local and Timelike import strict modules and mathlib, no model and no scaffold file. Examples imports Causal.Model.ConeFieldConstant: to Causal/Model.",
+  "duplication": "No Arzelà–Ascoli helper in the strict library or in lean-lorentz. volume_image_eq_zero: mathlib's addHaar_image_eq_zero_of_differentiableOn_of_addHaar_eq_zero asks for differentiability on the set, so the lemma stays. No name clash: the strict root compiles with the new modules.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeClosed and Probe.lean as delivered. Then in /tmp, on an overlay of the built library: Cone/Limit, the four modules, Causal.Cone and Causal.lean at their final paths, with -DwarningAsError=true; Probe.lean again, with its import changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeClosed/Timelike.lean, docstring",
+   "what": "« What remains to assume is on the topology of M, the measures and causality » does not say what; no table; line of def:tarentin_spacetime missing",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeClosed/Examples.lean, SCOPE",
+   "what": "the singular field has no timelike vector: not said. « the closed curve » reads as a loop",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeClosed/Local.lean, SCOPE",
+   "what": "when the two readings of DEC-148 agree was not said, nor that the relation is the Lipschitz one",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Cone/Limit.lean:41",
+   "what": "stale once these files are strict",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-local-closedness/REPORT.json, theo:geroch",
+   "what": "« there remain » omits metrizable and second countable",
+   "fix": "checks.geroch_exactly; nothing in Lean"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-local-closedness/Probe.lean",
+   "what": "imports CausalScaffold.ConeClosed, which disappears",
+   "fix": "replace that line by `import Causal.Cone` and `import Causal.Model.ConeFieldClosed` (compiled so), or delete the file"
+  }
+ ],
+ "lean_written_by_the_auditor": "None: docstrings and import lines only.",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Local.lean",
+   "old": "  come back, and an irrational flow on the torus, with its half lines as cones, does not satisfy it.\n",
+   "new": "  come back. By hand, the torus with, as cones, the half lines of an irrational flow has every other property here, and `≤_M` closed\n  near no point. The two readings agree on a strongly causal spacetime (by hand), and in the presence of a Cauchy surface on a\n  causal, tarentin one (`CausalScaffold.CauchyClosedOrder`, `tfae_closed_near`).\n* The `≤` is that of locally Lipschitz curves. Nothing is said of the smaller relation of the piecewise `C¹` causal curves.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Timelike.lean",
+   "old": "`def:tarentin_spacetime` and `theo:geroch` —\n`ETT.tex:1256`,",
+   "new": "`def:tarentin_spacetime` — `ETT.tex:677`, and `theo:geroch` —\n`ETT.tex:1256`,"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Timelike.lean",
+   "old": "(`ConePair.localLimits_le`) all hold. What remains to assume is on the topology of `M`, the measures and causality.\n",
+   "new": "(`ConePair.localLimits_le`) all hold. The rest stays to assume:\n\n| `theo:geroch`, with DEC-148 | for such a cone pair |\n|---|---|\n| metrizable, second countable (`ETT.tex:255`) | to assume; locally compact is automatic |\n| tarentin | automatic: `ConePair.tarentin` |\n| causally arc-connected | automatic: `ConePair.causality_causallyArcConnected`, for every pair |\n| `J^±(p) ≠ {p}` | automatic: `Jminus_ne_singleton`, `Jplus_ne_singleton` |\n| local causal closedness (DEC-148) | automatic: `ConePair.localLimits_le` |\n| locally causally convex | not automatic; « causal », in (iii) only, is enough (`CausalScaffold.CauchyClosedOrder`, which awaits OQ-202) |\n| the pair of admissible measures | to assume |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Examples.lean",
+   "old": "the full cone at the points of the closed curve\n  `{(x, x cos (π / x)) : x ≥ 0}` and the empty cone elsewhere",
+   "new": "the full cone at the points of the closed set\n  `{(x, x cos (π / x)) : x ≥ 0}`, a curve, and the empty cone elsewhere"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Examples.lean",
+   "old": "* The failure is shown at one singular point of one field. Closedness may hold at other singular points.\n",
+   "new": "* The failure is shown at one singular point of one field. Closedness may hold at other singular points.\n* That field has no timelike vector. Open cones nowhere empty do not help, by hand: on `ℝ × ℝ²` take Minkowski's cones, with the full\n  closed cone at the points `(0, z)`, `z` in the same set. The time is non-decreasing along causal curves, so one that starts and ends at\n  time `0` stays in the set.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Local.lean",
+   "old": "import CausalScaffold.ConeClosed.Reparam\n",
+   "new": "import Causal.Cone.Reparam\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Timelike.lean",
+   "old": "import CausalScaffold.ConeClosed.Local\n",
+   "new": "import Causal.Cone.Local\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Examples.lean",
+   "old": "import CausalScaffold.ConeClosed.Local\n",
+   "new": "import Causal.Cone.Local\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed/Local.lean",
+   "old": "(`ConeClosed.Examples`)",
+   "new": "(`Causal.Model.ConeFieldClosed`)"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Limit\n",
+   "new": "import Causal.Cone.Limit\nimport Causal.Cone.Reparam\nimport Causal.Cone.Local\nimport Causal.Cone.Timelike\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "Target `T-cone-causality`: the layer",
+   "new": "Targets `T-cone-causality`, `T-cone-local-closedness`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Limit` | a limit of causal curves is causal (Bernard–Suhr, Lemma 2.12) |\n",
+   "new": "| `Cone.Limit` | a limit of causal curves is causal (Bernard–Suhr, Lemma 2.12) |\n| `Cone.Reparam` | near a regular point: a common Lipschitz constant for the causal curves |\n| `Cone.Local` | `≤_U` is closed in `U × U` for a basis of open `U` at every point which is not singular |\n| `Cone.Timelike` | open cones nowhere empty: tarentin, `J^±(x) ≠ {x}` |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "the timelike and the lightlike lines, and `E₀`.\n",
+   "new": "the timelike and the lightlike lines, and `E₀`;\n`Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Limit.lean",
+   "old": "and the local closedness of `≤` are not here.\n",
+   "new": "and the local closedness of `≤` are in `Causal.Cone.Local`.\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Limit\n",
+   "new": "import Causal.Cone.Limit\nimport Causal.Cone.Reparam\nimport Causal.Cone.Local\nimport Causal.Cone.Timelike\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.ConeFieldInterior\n",
+   "new": "import Causal.Model.ConeFieldInterior\nimport Causal.Model.ConeFieldClosed\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.InteriorChronology`, `Causal.Model.ConeFieldConstant`, `Causal.Model.ConeFieldInterior` | — | ETT programme, layers 1 and 3 (T-cone-causality): `≪_U` is the interior of `≤_U` in `M × M` in a causally arc-connected causality with push-up and chronal futures at every point (`Causality.lt_iff_mem_interior_le`), so on `E₀`, but not on the lightlike line; the cone pairs whose causality is `minkowski n`, `wideMinkowski n`, the timelike and the lightlike lines; nothing marked; 2026-12-24 |\n",
+   "new": "| `Causal.InteriorChronology`, `Causal.Model.ConeFieldConstant`, `Causal.Model.ConeFieldInterior` | — | ETT programme, layers 1 and 3 (T-cone-causality): `≪_U` is the interior of `≤_U` in `M × M` in a causally arc-connected causality with push-up and chronal futures at every point (`Causality.lt_iff_mem_interior_le`), so on `E₀`, but not on the lightlike line; the cone pairs whose causality is `minkowski n`, `wideMinkowski n`, the timelike and the lightlike lines; nothing marked; 2026-12-24 |\n| `Causal.Cone.Reparam`, `.Cone.Local`, `.Cone.Timelike`, `Causal.Model.ConeFieldClosed` | — | ETT programme, the layer of cone field causality (T-cone-local-closedness): on a `C¹` manifold of finite dimension, near a point whose closed cone is not the whole tangent space, `≤_U` is closed in `U × U` for a basis of open `U` (`ConePair.exists_opens_closure_le`), so the hypothesis of DEC-148 is automatic for a cone pair without singular point (`ConePair.localLimits_le`), with no separation, causality or open cone; it can fail at a singular point (`not_localLimits_fullOn_wiggle`); open cones nowhere empty give tarentin (`ConePair.tarentin`); cites, unmarked: `theo:geroch`, `def:tarentin_spacetime`; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0401](entries/0401-cone-field-causality.md) | pattern | Cone field causality: the pair, its curves, how to identify it, and the point without open cone |\n",
+   "new": "| [0401](entries/0401-cone-field-causality.md) | pattern | Cone field causality: the pair, its curves, how to identify it, and the point without open cone |\n| [0402](entries/0402-cone-fields-are-locally-closed.md) | pattern | Cone fields are locally closed off the singular points: a double cone that keeps causal curves, and a common Lipschitz constant |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeClosed/Reparam.lean",
+   "to": "lean-causal/Causal/Cone/Reparam.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeClosed/Local.lean",
+   "to": "lean-causal/Causal/Cone/Local.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeClosed/Timelike.lean",
+   "to": "lean-causal/Causal/Cone/Timelike.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeClosed/Examples.lean",
+   "to": "lean-causal/Causal/Model/ConeFieldClosed.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0402-cone-fields-are-locally-closed.md",
+   "content": "---\nid: 0402\ntitle: \"Cone fields are locally closed off the singular points: a double cone that keeps causal curves, and a common Lipschitz constant\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.Cone.Reparam`, `Causal.Cone.Local`, `Causal.Cone.Timelike`, `Causal.Model.ConeFieldClosed`.\n\n**The fact** (`ConePair.exists_opens_closure_le`). Finite dimension. At a point whose closed cone is regular or empty, a basis of open `U` has `≤_U`\nclosed in `U × U`. No Hausdorff, no causality, no open cone, no continuity of the cones. So the hypothesis of DEC-148 is automatic for a cone\npair without singular point (`ConePair.localLimits_le`, which is `LocalLimitsLe` unfolded). « `≤_M` closed near every point » is not: irrational\nflow on the torus.\n\n**Two tools.**\n1. A form `p` with `δ‖w‖ ≤ p w` on the near cones (`ClosedConeField.exists_norm_le_form`) gives `U = {δ‖q - q₀‖ < r ± p (q - q₀)}`: a causal curve\n   near `q₀` with both ends in `U` stays in `U`. One inequality passes to the future, the other to the past.\n2. For a common Lipschitz constant take the parameter `p (γ t) + t` (`IsLipCurve.exists_reparam`), never `p (γ t)`: rests need not be\n   collapsed. Then `exists_subseq_of_lipschitzOnWith` (Arzelà–Ascoli over `[0, 1]`) and `IsLipCurve.of_tendsto_const`.\n\n**Where it fails.** At a point with the full cone: `not_localLimits_fullOn_wiggle`, a curve of infinite length made of singular points.\n\n**Open cones nowhere empty** give tarentin (`ConePair.tarentin`) and, off the singular points, `J^±(x) ≠ {x}`. Of the hypotheses of `theo:geroch`\nthere remain metrizable and second countable, the two admissible measures, and « causal ».\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeClosed.lean",
+   "why": "a list of modules; its content goes to Causal/Cone.lean"
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes. Every `old` was checked to occur exactly once, in this order, on the present files. No graduated file imports CausalScaffold; two docstrings name CausalScaffold.CauchyClosedOrder and are to be updated when OQ-202 is answered.",
+ "not_run": [
+  "no lake build of the package after graduation, no make check"
+ ]
+}

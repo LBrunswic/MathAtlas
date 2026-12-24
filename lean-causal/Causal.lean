@@ -481,10 +481,14 @@ import Causal.Cone.Curves
 import Causal.Cone.Causality
 import Causal.Cone.Pullback
 import Causal.Cone.Limit
+import Causal.Cone.Reparam
+import Causal.Cone.Local
+import Causal.Cone.Timelike
 import Causal.Cone
 import Causal.InteriorChronology
 import Causal.Model.ConeFieldConstant
 import Causal.Model.ConeFieldInterior
+import Causal.Model.ConeFieldClosed
 import Causal.CauchyCausal
 import Causal.CauchyCausal.Instances
 import Causal.Model.CauchyCausal
