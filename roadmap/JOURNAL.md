@@ -3080,3 +3080,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - rulings proposed in N68 § 7, to be recorded with the targets that need them, after their audits.
 - questions for the author, new ones among them: may a row that rests on a cited theorem be certified with it as a named hypothesis (three rows); may the reports on the physics literature be set aside (two rows).
 - next: wave of 3: T-bbs-s7-example-surgery, T-bbs-metric-domination, T-bbs-s7-slice-push (active)
+
+## 2026-12-24 00:40 · wave of 3 · T-bbs-metric-domination, T-bbs-s7-example-surgery, T-bbs-s7-slice-push
+- T-bbs-metric-domination: closed; two independent audits (minor, minor, exact pairs applied). bbsdef:two_lorentzian_metrics_same and bbsdef:lorentzian_metric_stably_causal are marked, bucket A. Closure of bbs 42 of 68. The rows bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable keep the relational notion and say so.
+- T-bbs-s7-example-surgery: partial; audit minor (round 1, exact pairs applied). The gluing, its Hausdorff property and « no interaction » are proved; the slab, the cylinders and the product S × ℝ of the printed definition of a surgery are not, so bbsprop:example is not marked. New target T-bbs-s7-example-slab; the slice through the interaction is not printed in the proposition, so its mark will need the author.
+- T-bbs-s7-slice-push: closed; audit minor (round 1, exact pairs applied); no row. Its composition as planned did not work; the auditor compiled the missing lemma exists_isPushBox (717 lines), to be audited in T-bbs-s7-slice-pushoff, whose route is rewritten (three dispatches).
+- ruling (delegated): DEC-336.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: a7da0685, ledgers 0d0370ae
+- wall time: 23:51–00:40; agents in parallel: 3
+- next: T-bbs-s7-slice-pushoff, T-bbs-s7-annulus-collar
