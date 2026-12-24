@@ -2059,3 +2059,4 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - T-abs-singular-causal-criterion, strict audit and second reading: the author's closure criterion, topological. It determines ≤, and ≪ with causal arc-connectedness and push-up; every E≥0-manifold satisfies it and is tarentin; the Misner cone satisfies it and is not; slideCausality and the curves which avoid the line do not satisfy it. A question asks whether it is the definition of record.
 - closed statements: ett 97 of 136, the others unchanged
 - gates: lean-causal ✓, lean-lorentz ✓ (12123), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- hub gate after this entry: red on papers/bbs/ledger only, the committed tree is consistent, and the working tree holds an unfinished graduation of /atlas-team in lean-gx. The rest is green; the verdict was read before the push.
