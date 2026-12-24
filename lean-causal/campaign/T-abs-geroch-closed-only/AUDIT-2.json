@@ -1,0 +1,119 @@
+{
+ "target": "T-abs-geroch-closed-only",
+ "auditor_round": 2,
+ "auditor": "the closer of the target, reading the Lean written by the auditor of round 1. I did not write the three pieces read; I wrote the rest of GerochClosedOnly.lean, and two of the findings are on my own witness. The replacement texts proposed here are mine and have been compiled, but nobody else has read them.",
+ "verdict": "minor",
+ "verdict_note": "The three statements are right, and no hypothesis is missing or hidden. Two witnesses took their Cauchy surface from the theorem they illustrate, without saying so, and the assembly of theo:geroch_sing leaves the « Moreover » in a comment. Clean once `edits` and `edits_when_ruled` are applied.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on files in /tmp, no build: (2) and (3) as written in AUDIT-1, (2) and (3) as proposed here, and GerochClosedOnly.lean with `edits`; all exit 0. `Causal.GerochClosedOnly` was replaced by `CausalScaffold.GerochClosedOnly` in the import lines, since the file has not moved."
+ },
+ "checks": {
+  "globallyHyperbolic_of_isClosed": {
+   "verdict": "right",
+   "statement": "Cauchy surface S, causally arc-connected, strongly causal, ≤ closed near every point, J^±(S) closed, on a metrizable, locally compact, second countable M; conclusion GloballyHyperbolic. No tarentin. The closedness of J^±(S) is a hypothesis on S, not on every point, and is not the conclusion.",
+   "docstring": "True. « The engine of GerochEquiv without its two openness hypotheses »: compiled, the first engine's statement verbatim follows with its two openness hypotheses unused (its closedness implies LocallyClosedLe).",
+   "not_empty": "By hand: the plane with vertical lightlike lines and S = {t = 0} satisfies it and is not tarentin. Also every instance of (2)."
+  },
+  "instances": {
+   "verdict": "statements right; one witness to change",
+   "minkowski": "Every d, d = 0 included. Tarentin, arc-connectedness, strong causality, J^±(p) ≠ {p} and the slice {t = 0} have proofs that do not use global hyperbolicity; ≤ closed is read from its formula. Only the measures use it (Flat.minkowski_admissible_pair), as the SCOPE says.",
+   "lightlike_line": "≪ is empty, as claimed. Strong causality was taken from global hyperbolicity (disclosed). « ∃ S, IsCauchySurface S » was taken from global hyperbolicity by the theorem itself, (h.out 0 2).1 (not disclosed). The library has the direct fact, lightlikeLine_isCauchySurface_zero; a direct proof of strong causality takes six lines.",
+   "docstrings": "True except the SCOPE's list of what comes from global hyperbolicity, which omits the Cauchy surface."
+  },
+  "geroch_sing": {
+   "verdict": "right, incomplete as a text",
+   "printed": "ETT.tex:1771-1779. (i) ⇔ (ii) ⇔ (iii), and M homeomorphic to Σ × ℝ for a Cauchy surface Σ.",
+   "DEC-14": "(iii) is IsCauchySurface: met exactly once by every inextensible causal curve",
+   "DEC-15": "(ii) is IsCauchyTimeFunction (DEC-10) and strictly increasing along ≤",
+   "DEC-18": "StronglyCausal is a hypothesis",
+   "DEC-149": "local causal closedness is proved from the charts (SingularLocallyClosed.exists_opens_closure_le), so it is not a hypothesis",
+   "singular_flat_spacetime": "DEC-25: a SingularGXStructure with an isomorphic chart at each point, for models of every angle κ ≥ 0. The natural causality of def:singular_spacetime is a case (of_isAtlasCausalityDEC25). Hausdorff and second countable are in the definition (l.255). Connected is dropped: more general.",
+   "missing": "The « Moreover » is only a comment, and the form for the natural causality is only announced. hmin is redundant: every Causality is absolutely minimal (Causality.absolutelyMinimal). The proposed text has the whole printed statement in one theorem, without hmin, and the natural form.",
+   "not_empty": "Compiled at E₀, whose BTZ line is not empty: hypotheses met, « Moreover » obtained. There strong causality and the existence of a Cauchy surface come from global hyperbolicity (SingularRowsGeroch.nonvacuous_e0_geroch), so this shows only that the hypotheses hold together."
+  }
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, when_ruled.new_files, Causal/Model/GerochClosedOnly.lean, lightlikeLine_geroch_of_locallyClosedLe",
+   "what": "the Cauchy surface is obtained from global hyperbolicity by the theorem illustrated, and the SCOPE does not say it",
+   "fix": "edits_when_ruled: {0}, from lightlikeLine_isCauchySurface_zero; strong causality proved directly; SCOPE"
+  },
+  {
+   "severity": "minor",
+   "where": "GerochClosedOnly.lean, timelikeLine_geroch_of_locallyClosedLe (mine)",
+   "what": "the same, and the docstring says « {0} is a Cauchy surface » where the statement says « ∃ S »",
+   "fix": "edits: the statement names {0}, from timelikeLine_isCauchySurface_zero; SCOPE"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, when_ruled.after, theo:geroch_sing",
+   "what": "the theorem is the equivalence only; the « Moreover » is a comment, hmin is redundant",
+   "fix": "edits_when_ruled: the whole statement, and the natural form"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "* The witness, `timelikeLine_geroch_of_locallyClosedLe`, takes strong causality and local causal\n  closedness from global hyperbolicity: it shows that the hypotheses hold together, no more.\n",
+   "new": "* The witness, `timelikeLine_geroch_of_locallyClosedLe`, takes strong causality, which its Cauchy\n  surface `{0}` also uses, and local causal closedness from global hyperbolicity: it shows that the\n  hypotheses hold together, no more.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "timelikeLine.LocallyClosedLe ∧ (∃ S : Set ℝ, timelikeLine.IsCauchySurface S) ∧",
+   "new": "timelikeLine.LocallyClosedLe ∧ timelikeLine.IsCauchySurface ({0} : Set ℝ) ∧"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochClosedOnly.lean",
+   "old": "exact ⟨hL, (h.out 0 2).1 timelikeLine_globallyHyperbolic, h⟩",
+   "new": "exact ⟨hL, timelikeLine_isCauchySurface_zero, h⟩"
+  }
+ ],
+ "edits_note": "Each `old` occurs once in the file at commit 72b3763b. No edit touches a string that AUDIT-1's `when_ruled` searches for. The name of the witness is unchanged.",
+ "edits_when_ruled": [
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.new_files, content of lean-causal/Causal/Model/GerochClosedOnly.lean",
+   "old": "  hypotheses hold together. In both, local causal closedness comes from the formula for `≤_M`. The\n  strong causality of the lightlike line, and the measures on Minkowski space, are taken from global\n  hyperbolicity.\n",
+   "new": "  hypotheses hold together. In both, local causal closedness comes from the formula for `≤_M`, strong\n  causality from small diamonds, and the Cauchy surface (`{t = 0}`, `{0}`) is given, not taken from the\n  theorem. Global hyperbolicity is still used in two inputs: the measures on Minkowski space\n  (`Flat.minkowski_admissible_pair`), and the proof that `{0}` is a Cauchy surface, through the strong\n  causality of the timelike line (`timelikeLine_stronglyCausal`).\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.new_files, content of lean-causal/Causal/Model/GerochClosedOnly.lean",
+   "old": "/-- **The lightlike line has every hypothesis of `theo:geroch`**, a Cauchy surface, and `≪` empty. -/\n",
+   "new": "/-- The lightlike line is strongly causal: the diamonds `[x - ε, x + ε]`. -/\ntheorem lightlikeLine_stronglyCausal : lightlikeLine.StronglyCausal := by\n  intro x N hN\n  obtain ⟨ε, hε, hball⟩ := Metric.nhds_basis_closedBall.mem_iff.1 hN\n  rw [Real.closedBall_eq_Icc] at hball\n  have hd : lightlikeLine.diamond ⊤ (x - ε) (x + ε) = Icc (x - ε) (x + ε) := by\n    rw [diamond, lightlikeLine_Jminus_top, lightlikeLine_Jplus_top, inter_comm, Ici_inter_Iic]\n  exact ⟨_, hd ▸ Icc_mem_nhds (by linarith) (by linarith), hd.trans_subset hball,\n    causallyConvexIn_diamond⟩\n\n/-- **The lightlike line has every hypothesis of `theo:geroch`**, the Cauchy surface `{0}`, and `≪`\nempty. -/\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.new_files, content of lean-causal/Causal/Model/GerochClosedOnly.lean",
+   "old": "(∃ S : Set ℝ, lightlikeLine.IsCauchySurface S) ∧\n    List",
+   "new": "lightlikeLine.IsCauchySurface ({0} : Set ℝ) ∧\n    List"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.new_files, content of lean-causal/Causal/Model/GerochClosedOnly.lean",
+   "old": "    (lightlikeLine_globallyHyperbolic.stronglyCausal lightlikeLine_tarentin)\n",
+   "new": "    lightlikeLine_stronglyCausal\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.new_files, content of lean-causal/Causal/Model/GerochClosedOnly.lean",
+   "old": "(h.out 0 2).1 lightlikeLine_globallyHyperbolic, h⟩",
+   "new": "lightlikeLine_isCauchySurface_zero, h⟩"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-geroch-closed-only/AUDIT-1.json",
+   "where": "when_ruled.after.theo:geroch_sing.lean, the whole value",
+   "old": "-- compiled by the audit against the strict modules and GerochClosedOnly; standard axioms\ntheorem geroch_sing {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M] (hmin : C.AbsolutelyMinimal)\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)\n    (hSC : C.StronglyCausal) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] := by\n  have h := SFAManifolds.singularFlatAxioms hmin hC\n  haveI := h.metrizable\n  haveI := h.locallyCompact\n  tfae_have 1 → 2 := SingularRowsGeroch.geroch_sing_i_imp_ii hmin hC\n  tfae_have 2 → 3 := SingularRowsGeroch.geroch_sing_ii_imp_iii hmin hC hSC\n  tfae_have 3 → 1 := fun ⟨_, hS⟩ => hS.globallyHyperbolic_of_locallyClosedLe h.tarentin\n    h.causallyArcConnected hSC (locallyClosedLe_of_forall_exists_closedOn h.causallyArcConnected hSC\n      fun p => let ⟨U, hp, _, hU⟩ := SingularLocallyClosed.exists_opens_closure_le hC p Filter.univ_mem\n        ⟨U, hp, hU⟩)\n  tfae_finish\n-- « Moreover »: SingularSmooth.nonempty_homeomorph hC hSC.isCausal hS : Nonempty (S × ℝ ≃ₜ M)\n",
+   "new": "/-- **`theo:geroch_sing`**, the whole statement, at a strongly causal (DEC-18), Hausdorff, second\ncountable `E_{≥0}`-manifold with a causality that has an isomorphic chart at each point: (i) ⇔ (ii) ⇔\n(iii), (ii) strictly increasing (DEC-15), (iii) by inextensible curves (DEC-14); and `M` is\nhomeomorphic to `S × ℝ` for every Cauchy surface `S`. Connectedness is not used; local causal\nclosedness (DEC-149) is proved, not assumed. -/\ntheorem geroch_sing {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M]\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)\n    (hSC : C.StronglyCausal) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) := by\n  have hmin := C.absolutelyMinimal\n  have h := SFAManifolds.singularFlatAxioms hmin hC\n  haveI := h.metrizable\n  haveI := h.locallyCompact\n  refine ⟨?_, fun _ hS => SingularSmooth.nonempty_homeomorph hC hSC.isCausal hS⟩\n  tfae_have 1 → 2 := SingularRowsGeroch.geroch_sing_i_imp_ii hmin hC\n  tfae_have 2 → 3 := SingularRowsGeroch.geroch_sing_ii_imp_iii hmin hC hSC\n  tfae_have 3 → 1 := fun ⟨_, hS⟩ => hS.globallyHyperbolic_of_locallyClosedLe h.tarentin\n    h.causallyArcConnected hSC (locallyClosedLe_of_forall_exists_closedOn h.causallyArcConnected hSC\n      fun p => let ⟨U, hp, _, hU⟩ := SingularLocallyClosed.exists_opens_closure_le hC p Filter.univ_mem\n        ⟨U, hp, hU⟩)\n  tfae_finish\n\n/-- **`theo:geroch_sing` for the natural causality**, the one of `def:singular_spacetime`: generated by\nthe charts of the atlas (DEC-25). -/\ntheorem geroch_sing_of_isAtlasCausalityDEC25 {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M] (hcov : SFALocal.MassACovered M)\n    (hC : IsAtlasCausalityDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)\n    (hSC : C.StronglyCausal) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) :=\n  geroch_sing (SFALocal.of_isAtlasCausalityDEC25 hcov hC).2 hSC\n"
+  }
+ ],
+ "edits_when_ruled_note": "`old` and `new` are the decoded strings of the JSON values, not their escaped form. In a module, the last text goes in a namespace of its own: SingularRowsGerochEquiv.lean (scaffold) has the names geroch_sing and geroch_sing_of_isAtlasCausalityDEC25 in Causal.SingularRowsGeroch. It was compiled with `open Set TopologicalSpace Topology Filter MeasureTheory Causality`, the three imports AUDIT-1 names, and universe u. Its docstring marks theo:geroch_sing: keep the mark only if the audit of T-loc-singular-geroch allows it.",
+ "not_checked": [
+  "The curation, README, register and kb texts of AUDIT-1's when_ruled, outside this request.",
+  "The moves themselves: nothing was built under the final module names."
+ ]
+}

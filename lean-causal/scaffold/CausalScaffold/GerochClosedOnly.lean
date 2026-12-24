@@ -67,8 +67,9 @@ is below the chain. Then:
   `q` near `x` with `J⁻(q)` a neighbourhood of `x`, and the dual. Without it `J^±(S)` need not be
   closed: the plane with vertical lightlike lines (kb/0393), which is globally hyperbolic. Whether
   (iii)⇒(i) itself can fail without tarentin is not studied.
-* The witness, `timelikeLine_geroch_of_locallyClosedLe`, takes strong causality and local causal
-  closedness from global hyperbolicity: it shows that the hypotheses hold together, no more.
+* The witness, `timelikeLine_geroch_of_locallyClosedLe`, takes strong causality, which its Cauchy
+  surface `{0}` also uses, and local causal closedness from global hyperbolicity: it shows that the
+  hypotheses hold together, no more.
 * `causal_ladder` proves neither the closedness of `J^±(S)` nor (iii)⇒(i): the ladder has no node
   for them.
 
@@ -359,7 +360,7 @@ end Causality
 /-- **The hypotheses are met together**: the timelike line has them all, and `{0}` is a Cauchy
 surface. -/
 theorem timelikeLine_geroch_of_locallyClosedLe :
-    timelikeLine.LocallyClosedLe ∧ (∃ S : Set ℝ, timelikeLine.IsCauchySurface S) ∧
+    timelikeLine.LocallyClosedLe ∧ timelikeLine.IsCauchySurface ({0} : Set ℝ) ∧
     List.TFAE [timelikeLine.GloballyHyperbolic,
       ∃ T : ℝ → ℝ, timelikeLine.IsCauchyTimeFunction T ∧
         ∀ x y, timelikeLine.le ⊤ x y → x ≠ y → T x < T y,
@@ -370,6 +371,6 @@ theorem timelikeLine_geroch_of_locallyClosedLe :
   have h := Causality.geroch_of_locallyClosedLe timelikeLine_tarentin timelikeLine_causallyArcConnected
     timelikeLine_stronglyCausal timelikeLine_Jminus_ne timelikeLine_Jplus_ne
     timelikeLine_admissible_past_and_future.2 timelikeLine_admissible_past_and_future.1 hL
-  exact ⟨hL, (h.out 0 2).1 timelikeLine_globallyHyperbolic, h⟩
+  exact ⟨hL, timelikeLine_isCauchySurface_zero, h⟩
 
 end Causal
