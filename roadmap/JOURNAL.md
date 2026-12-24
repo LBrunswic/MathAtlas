@@ -3227,3 +3227,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: e619e51e, ledgers 637f0e95
 - wall time: 09:37–09:57; agents in parallel: 1
 - next: T-bbs-s6-hawking-time, T-bbs-s6-metric-caps, T-bbs-s6-particle-atlas
+
+## 2026-12-24 10:48 · wave of 3 · T-bbs-s6-hawking-time, T-bbs-s6-metric-caps, T-bbs-s6-particle-atlas
+- T-bbs-s6-hawking-time: closed; audit minor.
+- T-bbs-s6-metric-caps: closed, by a shorter route than N71's; audit minor. Its auditor compiled the whole of bbsthm:stabletime (not audited): T-bbs-s6-metric-time-smooth is one short dispatch.
+- T-bbs-s6-particle-atlas: closed; audit minor, the lemma added by the auditor read by the master. The public finding on the coordinates of § 6.1 is now compiled.
+- closure of bbs: 46 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 41a67333, ledgers 4fe05423
+- wall time: 09:58–10:48; agents in parallel: 3
+- next: T-bbs-s6-metric-time-smooth, T-bbs-s6-time-smooth-lines, T-bbs-wbh-printed-cut
