@@ -3126,3 +3126,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 9f3cced5, ledgers 972b4528
 - wall time: 02:17–03:05; agents in parallel: 3
 - next: T-bbs-s7-slice-pushoff-cauchy, T-bbs-s7-particle-chart, T-bbs-s7-cone-value
+
+## 2026-12-24 03:43 · wave of 3 · T-bbs-s7-slice-pushoff-cauchy, T-bbs-s7-particle-chart, T-bbs-s7-cone-value
+- T-bbs-s7-slice-pushoff-cauchy: closed; audit minor (round 1, exact pairs applied); no row. Its auditor rewrote the route of T-bbs-s6-cauchy-smooth, compiled its step in one chart, and drafted the ruling for bbsrem:defined_cauchy_surfaces_smooth, to be taken with the mark.
+- T-bbs-s7-particle-chart: closed, its title corrected (futures in a static diamond; read in M the clause is false, by hand); audit minor (round 1); no row.
+- T-bbs-s7-cone-value: closed; audits minor, minor (lemmas added by the first auditor, read by the second); no row.
+- closure of bbs: 42 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 70eaee89, ledgers d2bf6fbc
+- wall time: 03:06–03:43; agents in parallel: 3
+- next: T-bbs-s6-cauchy-smooth, T-bbs-s7-slice-flat, T-bbs-s7-cone-slice
