@@ -1,0 +1,221 @@
+{
+ "target": "T-abs-chart-reentry",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The statements are right, the hypotheses are named and satisfiable, the counterexamples are right. Clean once `edits` are applied: six are wording, two complete the checklist. No major finding.",
+ "labels": [
+  {
+   "label": "(none: 2312.07443 is not ledgered) Proposition 2.6",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, as the REPORT says; nothing is marked. Weaker than printed: C⁰-extension (an open embedding); the boundary chart (only (2.3)); r in I⁺(s, Ũ) (s ≤ r in N); compactness (closure in Ũ, any C' containing ≤_V). Not used: t in I⁺(s, Ũ), (2.4), the graph. Same: N globally hyperbolic, with tarentin, causal arc-connectedness and push-up, which are layer 3 for a C² metric. The one replaced hypothesis is the null one. Conclusion: the printed one, with J⁺(·, Ũ_<) read as that of N in ι⁻¹(V)."
+  }
+ ],
+ "checks": {
+  "layer": "Import closure of ChartReentry.lean: 93 Causal modules, none in Causal.Minkowski, Static, Flat, Model, Port or SingularFlat. Statements name no metric, length or geodesic. The hypotheses are the ladder properties globally_hyperbolic, tarentin, causally_arc_connected, push_up, and the localisation hypotheses hfr (2.3), hnest, hcl, hnull, hagree, each in the docstrings.",
+  "null_hypothesis": "On paper, the printed hypothesis implies the disjointness for a C² metric. Let x be in both null cones. A point of J⁺ ∖ I⁺ other than the origin is on a null geodesic from the origin, inside V for s and inside N for r. If x is neither s nor r the two geodesics meet. x = s would give r ≤ s, against s ≪ r and causality. x = r is excluded: r is in I⁺(s, Ũ) and in Ũ_<, so by (2.4) s ≪_V r. The converse fails: null geodesics may meet after they have left the null cones. An edit adds the two origins to SCOPE (a).",
+  "printed_proof": "Sound (:417-435): the closer's « no error found » holds.",
+  "isCompact_diamond_of_closure_subset": "No strict duplicate. GloballyHyperbolic.exists_diamond_subset (Causal/GlobalHyperbolicity.lean:159) is the case W = ⊤ of exists_diamond_subset and is used; GluedArcs.exists_diamond_subset is about chains; DiamondConfinement gives small diamonds in a strongly causal set; NestedCausalities:179 takes the closedness as a hypothesis; TwistedProduct's are flat. The hypotheses hold on every globally hyperbolic Lorentzian spacetime with W = ⊤, and the closure hypothesis is met in the Minkowski and cylinder instances. The closure hypothesis is needed: off the wall it fails and so does the conclusion it serves.",
+  "instances": "By hand. Minkowski: diamond of (2/5, 0), (11/20, 0) has radius at most 3/40 < 1/10; (9/20, 0) is in the left-hand side; (1/4, 1/5) is in the past of r and off the chart. Cylinder: from r the way round has length 3/2 < 9/4, the way in the strip 5/2 > 9/4; the diamond stays in angles [-1/8, 21/8]. Wall: from s the gap x > 3/4 at t = 1 is reached, from r at t = 1/2 it is not. The Minkowski conclusion is easy, V being convex, and C' = C₀ there: both disclosed.",
+  "marks": "none, none claimed",
+  "scope": "git status shows nothing of the closer's outside the four Lean files and the campaign directory"
+ },
+ "k_minus_one": {
+  "question": "Does image_Jminus_inter_subset_of_pastBoundaryChartData give (4.10) for K = -1?",
+  "answer": "Yes, and no hypothesis looks false there. N is the FLRW spacetime, M the extension, s, r, t the points of Step 1.",
+  "to_supply": [
+   {
+    "hypothesis": "hι, T2Space N",
+    "from": "IsExtensionOfClass"
+   },
+   {
+    "hypothesis": "hG",
+    "from": "T-loc-flrw-hyperbolic-model"
+   },
+   {
+    "hypothesis": "hT, hC, hpu",
+    "from": "lean-lorentz, for the causality of a C² metric (causality_causallyArcConnected, causality_pushUp)"
+   },
+   {
+    "hypothesis": "d, hagree, hfr",
+    "from": "IsPastBoundaryChart.data, .lt_iff, .notMem_frontier, applied to the chart of exists_isPastBoundaryChart_differentiableAt (Prop 2.5). exists_pastBoundaryChartData chooses its own chart by Prop 2.1, so it cannot be cited as it is"
+   },
+   {
+    "hypothesis": "hr, hrs",
+    "from": "T-loc-c0-chart-two-ends, (4.6)"
+   },
+   {
+    "hypothesis": "hnest",
+    "from": "T-loc-c0-chart-two-ends. Its title does not list it. With C' = C₀ it is the agreement of ≤ inside the chart, then le_mono; that closer's unfinished ChartTwoEnds/Cones.lean has it (le_iff)"
+   },
+   {
+    "hypothesis": "hcl",
+    "from": "T-loc-c0-chart-two-ends. Not in its title either. With C' = C₀ the outer cone for ≤ (slope 5/4) puts the diamond of (-α, 0), (α, 0) in a compact box of the chart for α small; M Hausdorff"
+   },
+   {
+    "hypothesis": "hnull",
+    "from": "T-loc-flrw-hyperbolic-null. True: if x ≤_V s and not x ≪_V s, the curve in V is a null geodesic; in Minkowski space it is a null segment, so not x ≪ s; the conformal map carries it to K = -1"
+   }
+  ],
+  "wide_cones": "A separate g̃_w is not needed. C' = C₀ is allowed; then (4.9) asks that the two curves and the strip above the graph be in J⁺_{C₀}(t̃), which holds for β small against α by the inner cones. The constants of the package (5/6, 5/8) replace the paper's.",
+  "hardest": "hnull; then hcl, a computation with cones. Nothing doubtful."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Under the flock. As delivered: lake build of the four modules, lake env lean -DwarningAsError=true on each file (no output), Probe.lean. As edited: the four files at their final module names, compiled under /tmp with -DwarningAsError=true; then a file importing the root Causal and the four modules (no name clash) with #print axioms. Also: Causal.ChartReentry, edited, compiles at lean-lorentz's pin of Causal, and there the types of Lorentz.exists_pastBoundaryChartData and of image_Jminus_inter_subset_of_pastBoundaryChartData were compared: d, hagree and hfr have the same form."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ChartReentry/Cylinder.lean:6, ChartReentry/Wall.lean:5 and the docstrings of the two `reentry`",
+   "what": "say that Prop 2.6 of the paper is false without a hypothesis; the examples are for an open V that is not a boundary chart, as their own SCOPE says",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ChartReentry.lean:52, SCOPE (a)",
+   "what": "the implication from the printed null hypothesis leaves out the case where the common point is s or r",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ChartReentry.lean:46, checklist",
+   "what": "closure in Ũ is weaker than compact in Ũ when M is Hausdorff, which the theorem does not assume and the row does not say",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ChartReentry.lean:48, checklist",
+   "what": "the row of the conclusion does not say that J⁺(·, Ũ_<) is read in N",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ChartReentry.lean:28",
+   "what": "« as printed » for a theorem whose null hypothesis is a reading",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports the scaffold modules, so it no longer compiles after the moves",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "for_the_master": [
+  "T-loc-c0-chart-two-ends (active): add hnest and hcl of image_Jminus_inter_subset_of_pastBoundaryChartData, with C' = C₀, to its scope, for the chart of Prop 2.5.",
+  "T-loc-flrw-hyperbolic-null: the form to prove is hnull, on the past side: x ≤_V s and x ≪ s give x ≪_V s.",
+  "Several rows may be anchored on the row 0389 of kb/INDEX.md: each insertion keeps the anchor, only the order of the rows changes."
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "old": "`image_Jplus_inter_subset_of_disjoint_null` (as printed, future boundary),",
+   "new": "`image_Jplus_inter_subset_of_disjoint_null` (future boundary, the printed orientation),"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "old": "| ⚠ weakened: its closure in `Ũ`, for any `C'` whose `≤_Ũ` contains `≤_V` of `N` |",
+   "new": "| ⚠ weakened, for `M` Hausdorff: its closure in `Ũ`, for any `C'` whose `≤_Ũ` contains `≤_V` of `N` |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "old": "| conclusion | ✓ |",
+   "new": "| conclusion | ✓ `J⁺(·, Ũ_<)` is that of `N` in `ι⁻¹(V)`: the metrics and the time orientations agree there |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "old": "  geodesic from the origin: with it the printed hypothesis gives the disjointness; (b)",
+   "new": "  geodesic from the origin: with it the printed hypothesis gives the disjointness (the origins are not common\n  points: `r ≤ s` is excluded by causality, and `s ≪_V r` by (2.4)); (b)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Cylinder.lean",
+   "old": "# Prop 2.6 of Sbierski 2312.07443 is false without its null hypothesis: the static closed cylinder",
+   "new": "# The abstract form of Sbierski 2312.07443, Prop 2.6, is false without the null hypothesis: the closed cylinder"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Cylinder.lean",
+   "old": "/-- **Without the null hypothesis the proposition is false.** On",
+   "new": "/-- **Without the null hypothesis the statement for an open `V` is false.** On"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Wall.lean",
+   "old": "# Prop 2.6 of Sbierski 2312.07443 is false without its compactness hypothesis: the plane off a wall",
+   "new": "# The abstract form of Sbierski 2312.07443, Prop 2.6, is false without the compactness: the plane off a wall"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Wall.lean",
+   "old": "/-- **Without the relative compactness the proposition is false.** In",
+   "new": "/-- **Without the relative compactness the statement for an open `V` is false.** In"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "old": "Instances in other files: `ChartReentry.Examples` (all the hypotheses, in Minkowski space), `ChartReentry.Cylinder`\n(false without the null hypothesis), `ChartReentry.Wall` (false without the relative compactness).",
+   "new": "Instances in other files: `Causal.Model.ChartReentry` (all the hypotheses, in Minkowski space); and, for an open `V`\nthat is not a boundary chart, `Causal.Model.ChartReentryCylinder` (false without the null hypothesis) and\n`Causal.Model.ChartReentryWall` (false without the relative compactness)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Examples.lean",
+   "old": "import CausalScaffold.ChartReentry\n",
+   "new": "import Causal.ChartReentry\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Cylinder.lean",
+   "old": "import CausalScaffold.ChartReentry\n",
+   "new": "import Causal.ChartReentry\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ChartReentry/Wall.lean",
+   "old": "import CausalScaffold.ChartReentry\n",
+   "new": "import Causal.ChartReentry\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.StrongCausalityCriteria\n",
+   "new": "import Causal.StrongCausalityCriteria\nimport Causal.ChartReentry\nimport Causal.Model.ChartReentry\nimport Causal.Model.ChartReentryCylinder\nimport Causal.Model.ChartReentryWall\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Model.MinkowskiPastBoundaryChart` | — |",
+   "new": "| `Causal.ChartReentry`, `Causal.Model.ChartReentry`, `.Model.ChartReentryCylinder`, `.Model.ChartReentryWall` | — | ETT programme, layer 1 (T-abs-chart-reentry), and its models: Sbierski 2312.07443 Prop 2.6 causally: the future of `r` in `N` does not leave a boundary chart and come back in the future of `s` (`image_Jplus_inter_subset_of_disjoint_null`; past boundary `image_Jminus_inter_subset_of_disjoint_null`; under « `s ≤_V x`, `s ≪ x` give `s ≪_V x` », `…_of_lt_imp`; (4.10) for the data of `Causal.FlrwType`, `image_Jminus_inter_subset_of_pastBoundaryChartData`). « No null geodesic from `s` meets one from `r` » is read as the disjointness of the null cones `J⁺ ∖ I⁺`; that the printed form implies it is layer 3. `Causality.GloballyHyperbolicOn.isCompact_diamond_of_closure_subset`: in a globally hyperbolic `W`, a diamond of any open `V ≤ W` whose closure stays in `V` is compact. An instance of all the hypotheses in Minkowski space; for an open `V` that is not a boundary chart, false without the null hypothesis (closed cylinder) and without the relative compactness (plane off a wall); nothing marked; 2026-12-24 |\n| `Causal.Model.MinkowskiPastBoundaryChart` | — |"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0389](entries/0389-monotone-maps-across-a-closed-set.md) | pattern | A continuous map locally monotone off a closed set is so on it: relations of the set as limits; and `offSing`, the test of a claim made under (a), (b), (b′) |",
+   "new": "| [0389](entries/0389-monotone-maps-across-a-closed-set.md) | pattern | A continuous map locally monotone off a closed set is so on it: relations of the set as limits; and `offSing`, the test of a claim made under (a), (b), (b′) |\n| [0392](entries/0392-a-diamond-relatively-compact-in-an-open-set.md) | pattern | Limits of causal curves without a limit curve theorem: a diamond of an open V whose closure stays in V is compact |"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ChartReentry.lean",
+   "to": "lean-causal/Causal/ChartReentry.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ChartReentry/Examples.lean",
+   "to": "lean-causal/Causal/Model/ChartReentry.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ChartReentry/Cylinder.lean",
+   "to": "lean-causal/Causal/Model/ChartReentryCylinder.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ChartReentry/Wall.lean",
+   "to": "lean-causal/Causal/Model/ChartReentryWall.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0392-a-diamond-relatively-compact-in-an-open-set.md",
+   "content": "---\nid: 0392\ntitle: \"Limits of causal curves without a limit curve theorem: a diamond of an open V whose closure stays in V is compact\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.Causality.GloballyHyperbolicOn.isCompact_diamond_of_closure_subset` (`Causal.ChartReentry`). `W` globally hyperbolic,\ntarentin, causally arc-connected, `V ≤ W` any open set, neither causally convex nor globally hyperbolic: if\n`closure (C.diamond V s z) ⊆ V`, the diamond is compact. So `J⁺_V(s)` is closed where it is needed, inside a chart, with no\nsequence of curves.\n\n**Proof to reuse.** Cover the closure by finitely many diamonds `D i ⊆ V` of `W` (`GloballyHyperbolicOn.exists_diamond_subset`).\nCut a curve of `V` at its last time in one `D i`, then in another: a chain of at most `#i` relations of `W`, each inside one\n`D i`, hence a relation of `V` by `Precausality.le_of_diamond_subset`. The points reached in `k` such steps form a compact set\n(`GloballyHyperbolicOn.isCompact_Jplus_inter_Jminus`).\n\n**Following a curve back in a chart**: `Causality.le_of_le_of_forall_lt` (closed at the infimum, open since `I⁺_V(s)` is).\n\n**No null geodesic from `s` meets one from `r`** is read as `Disjoint (J⁺_V(s) ∖ I⁺_V(s)) (J⁺(r) ∖ I⁺(r))`. This asks less, and\na first-entry argument (`Causality.lt_of_forall_null`) uses it with no geodesic.\n\n**A chart hypothesis** is best stated on `N`, with `ι` an open embedding and `preimageOpens`: the extension then needs no\ncausality related to that of `N`. In `image_Jminus_inter_subset_of_pastBoundaryChartData` the causality `C'` of the compactness\nmay be the one `C₀` of the chart, when `≤` of `N` and of `C₀` agree in the inside: a second, wider cone is not needed.\n"
+  }
+ ],
+ "ladder_edits": [],
+ "ladder_note": "No statement concludes a ladder property. The property « x ≤_V y and x ≪ y give x ≪_V y » is for T-lad-cauchy-causal.",
+ "order": "edits, graduation, moves and new_files",
+ "not_run": [
+  "lake build of the whole package, make check"
+ ]
+}

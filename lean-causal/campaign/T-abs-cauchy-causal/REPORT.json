@@ -1,0 +1,124 @@
+{
+ "package": "T-abs-cauchy-causal",
+ "target": "T-abs-cauchy-causal",
+ "files": [
+  "scaffold/CausalScaffold/CauchyCausal.lean",
+  "scaffold/CausalScaffold/CauchyCausal/Instances.lean",
+  "scaffold/CausalScaffold/CauchyCausal/Models.lean",
+  "campaign/T-abs-cauchy-causal/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "tex_lines": [
+    1002,
+    1009
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.Causality.IsCauchySurfaceOn.exists_forced_point",
+    "Causal.Causality.IsCauchySurface.isCausal_iff_avoidsLoopPoints",
+    "Causal.Causality.IsCauchySurface.isCausal_of_chronalDetour",
+    "Causal.Causality.IsCauchySurface.isCausal_of_not_lt_self",
+    "Causal.flatCausality_isCausal_of_isCauchySurface",
+    "Causal.timelikeCircle_cauchy_not_isCausal"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a Lorentzian manifold",
+     "here": "abstract",
+     "note": "T1, second countable, causally arc-connected causality; then avoidance, or push-up + NonemptyChronalCones + a chronal detour at each s << s"
+    },
+    {
+     "paper": "Cauchy hypersurface",
+     "here": "carried",
+     "note": "IsCauchySurface (DEC-14), on M and on every open W"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "theo:geroch_mr, (ii) => (i), ETT.tex:1002-1009, puts no condition on the dimension, and ETT.tex:166-167 allows dimension n in N*, so n = 1. If « exactly once » in def:cauchy_surface is counted on the image, as ETT.tex:1878 counts and as IsCauchySurface does, the timelike circle (R/Z, -dt^2) has the Cauchy surface {0} and is not causal, so not globally hyperbolic by ETT.tex:995-997; nor is it homeomorphic to {0} x R. If the parameters are counted, the curve t -> t mod 1 meets {0} infinitely often and {0} is not a Cauchy surface: then a Cauchy surface excludes loops in every dimension. So either the dimension is at least 2, or def:cauchy_surface says how it counts. Proved, for the count on the image: Causal.timelikeCircle_cauchy_not_isCausal, on the causality of arcs of R/Z; its identification with the causality of the Lorentzian manifold in lean-lorentz is not proved."
+   ],
+   "questions": []
+  }
+ ],
+ "target_statements": [
+  {
+   "part": "first theorem (a point s of S on each loop, through which every inextensible causal curve meeting its class passes)",
+   "status": "proved",
+   "decl": "Causal.Causality.IsCauchySurfaceOn.exists_forced_point"
+  },
+  {
+   "part": "causal under avoidance",
+   "status": "proved, with the converse",
+   "decl": "Causal.Causality.IsCauchySurface.isCausal_iff_avoidsLoopPoints"
+  },
+  {
+   "part": "form with chronal curves",
+   "status": "proved, hypotheses changed from the roadmap's",
+   "decl": "Causal.Causality.IsCauchySurface.isCausal_of_chronalDetour",
+   "note": "non-empty I^+(x), I^-(x) replace 'a chronal inextensible curve through q'; the detour concludes <= instead of <<, only at s << s, but for all a, b != s of one neighbourhood N with a <<_N s <<_N b, not for the points of one curve"
+  },
+  {
+   "part": "counterexample to dropping avoidance: circle with a point",
+   "status": "proved",
+   "decl": "Causal.timelikeCircle_cauchy_not_isCausal"
+  },
+  {
+   "part": "instances of avoidance with non-trivial classes",
+   "status": "proved",
+   "decl": "Causal.timeCylinder_avoids (d >= 1), Causal.pathRelated_plane_avoids"
+  },
+  {
+   "part": "instance of all hypotheses of the chronal form together, Cauchy surface included",
+   "status": "proved",
+   "decl": "Causal.minkowski_chronalForm_hypotheses (n >= 1)"
+  },
+  {
+   "part": "cones cannot be dropped from the chronal form",
+   "status": "proved",
+   "decl": "Causal.rayCircle_cauchy_not_isCausal"
+  },
+  {
+   "part": "push-up cannot be dropped from the chronal form",
+   "status": "not settled"
+  }
+ ],
+ "extra_decls": [
+  "Causal.CurveOn.comp_fract",
+  "Causal.not_tendsto_atTop_of_periodic",
+  "Causal.not_tendsto_atBot_of_periodic",
+  "Causal.Causality.exists_inextensible_loop",
+  "Causal.Causality.IsCauchySurfaceOn.exists_eq_of_mem_class",
+  "Causal.Causality.AvoidsLoopPointsOn",
+  "Causal.Causality.HasChronalDetourAt",
+  "Causal.Causality.avoidsLoopPointsOn_of_chronalDetour",
+  "Causal.Causality.IsCauchySurface.exists_lt_self_of_not_isCausal",
+  "Causal.timelikeCircle",
+  "Causal.timelikeCircle_isCauchySurface",
+  "Causal.static_hasChronalDetourAt",
+  "Causal.ChartIso.hasChronalDetourAt",
+  "Causal.flatCausality_hasChronalDetourAt",
+  "Causal.flatCausality_isCausal_of_isCauchySurface"
+ ],
+ "kb_proposals": [
+  "0390 | pattern | A Cauchy surface makes a spacetime causal unless a loop is caught at its point of S. With p <= q <= p, p != q, exists_inextensible_loop gives an inextensible causal curve over R in the class of p (a periodic non-constant curve has no limit), and exists_forced_point the s in S through which every inextensible causal curve meeting the class passes. To prove is_causal from a Cauchy surface: push-up, NonemptyChronalCones and HasChronalDetourAt at each s << s (isCausal_of_chronalDetour); the detour is local and passes through charts (ChartIso.hasChronalDetourAt), and holds in dimension at least 2. False in dimension 1: timelikeCircle, with {0} as Cauchy surface."
+ ],
+ "ladder_proposals": [
+  "edge_hypothesis avoids_loop_points: Causal.Causality.AvoidsLoopPoints. On a spacetime with a Cauchy surface it is equivalent to is_causal; is_causal implies it with no other hypothesis (avoidsLoopPointsOn_of_antisymm). The converse fails: pathRelated_plane_avoids (ETT layer), timeCylinder_avoids.",
+  "edge_hypothesis chronal_detour: Causal.Causality.HasChronalDetourAt (pointwise, local).",
+  "consequence: Cauchy surface + causally_arc_connected + push_up + NonemptyChronalCones + chronal_detour at each s << s give is_causal (T1, second_countable), witness Causal.Causality.IsCauchySurface.isCausal_of_chronalDetour."
+ ],
+ "curation_proposals": [
+  "theo:geroch_mr: stays partial and unmarked; add the finding above (dimension at least 2)."
+ ],
+ "notes": "Instances.lean is ETT-layer; Models.lean imports Causal.Model.FlatTimeCylinder and Causal.Model.StaticCauchy, so it must graduate to a model-layer module. causal_ladder was tried on is_causal from causally_arc_connected, push_up, causally_open: it fails, as expected (Probe.lean); nothing else in the proofs is a ladder goal. flatCausality_isCausal_of_isCauchySurface is beyond the target and for M : Type (the universe of CBG.flat_singularFlatAxioms). For T-loc-smooth-cauchy-causal: only the detour in a chart and non-empty cones are needed besides push-up and arc-connectedness; no complete timelike flow."
+}

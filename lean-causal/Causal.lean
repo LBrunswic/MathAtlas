@@ -452,6 +452,13 @@ import Causal.CBG.A2Facts
 import Causal.CBG.CorrespondingCompact
 import Causal.Flat.CBGCorrespondingCompact
 import Causal.StrongCausalityCriteria
+import Causal.ChartReentry
+import Causal.Model.ChartReentry
+import Causal.Model.ChartReentryCylinder
+import Causal.Model.ChartReentryWall
+import Causal.CauchyCausal
+import Causal.CauchyCausal.Instances
+import Causal.Model.CauchyCausal
 
 /-!
 # Causal — topological spacetimes
