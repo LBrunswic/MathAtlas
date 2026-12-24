@@ -3099,3 +3099,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 44787107, ledgers d11d886a
 - wall time: 00:41–01:25; agents in parallel: 2
 - next: T-bbs-s7-cylindrical-caps, T-bbs-s7-slice-pushoff-noncompact
+
+## 2026-12-24 02:00 · wave of 2 · T-bbs-s7-cylindrical-caps, T-bbs-s7-slice-pushoff-noncompact
+- T-bbs-s7-cylindrical-caps: closed in one dispatch; audit minor (round 1, exact pairs applied); no row.
+- T-bbs-s7-slice-pushoff-noncompact: closed in one dispatch, for a slice with countably many components; audit minor (round 1, exact pairs applied); no row. Its auditor joined the two in GX/Lorentz/CylindricalBasis.lean, read by the other auditor: the first bullet of bbsrem:itemize_spacelike_slice_through is proved for these slices.
+- the row stays partial: left are the retraction (second bullet), reduced by an auditor's compiled proof to the existence of two continuous systems of causal tracks, and the ruling on the readings. « For each cylindrical neighbourhood » is false by hand for S± only space-like; the target now says arbitrarily small ones.
+- closure of bbs: 42 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: d2f7e301, ledgers f77949fa
+- wall time: 01:26–02:00; agents in parallel: 2
+- next: a planning run (one ready target only): split T-bbs-s7-surgery-cor and T-bbs-s6-cauchy-smooth; then T-bbs-s7-cylindrical-general
