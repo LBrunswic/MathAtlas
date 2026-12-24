@@ -1134,7 +1134,8 @@ def emptyBox (b : PushBox A O) : PushBox A O :=
         bump_le_one := b.isPushBox.bump_le_one
         bump_eq_one := fun _ hz => absurd hz (notMem_empty _)
         amplitude := fun S hS _ => ⟨b.δ₀, b.isPushBox.pos, le_rfl, fun _ _ => by
-          rw [show ((Homeomorph.refl M : M ≃ₜ M) '' S) = S from image_id S]; exact hS⟩ } }
+          rw [show ((Homeomorph.refl M : M ≃ₜ M) '' S) = S from image_id S]; exact hS⟩
+        bump_eq := b.isPushBox.bump_eq } }
 
 /-- **The boxes, all fixed before any amplitude**: `S` a space-like surface of record, not assumed
 compact, in a σ-compact `M`. A locally finite sequence of boxes in `O`, the first one `b₀`, whose

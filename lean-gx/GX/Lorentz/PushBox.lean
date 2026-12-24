@@ -550,7 +550,8 @@ points (`graph`); a compact support `K ⊆ O`, an open core `G ⊆ e.source`, an
 `K`, keeping the singular set; `r ↦ h r z` is constant or a future time-like curve of record on
 `[−δ₀, δ₀]`; for `|r| ≤ δ₀`, `h r` is `(t, y) ↦ (t + r β(y), y)` on `G` (`core`), `0 ≤ β ≤ 1`
 continuous, `β = 1` over `V`; and every space-like surface of record `S` with `S ∩ K ⊆ G` has an
-amplitude `r₀ > 0` with `h r (S)` a space-like surface of record for `|r| ≤ r₀` (`amplitude`). -/
+amplitude `r₀ > 0` with `h r (S)` a space-like surface of record for `|r| ≤ r₀` (`amplitude`); `β` is
+the bump `baseBump ν η` for some `η > 0`, which is `C^∞` in each sector (`bump_eq`). -/
 structure IsPushBox (A : SingularKStructure (-1) M) (O : Set M) {X : Type} [MetricSpace X]
     [Causal.GeodesicSpace X] (e : OpenPartialHomeomorph M (ℝ × X)) (a : X) (ν : X → ℝ) (w₀ : 𝔼)
     (β : X → ℝ) (K G V : Set M) (δ₀ : ℝ) (h : ℝ → M ≃ₜ M) : Prop where
@@ -577,6 +578,7 @@ structure IsPushBox (A : SingularKStructure (-1) M) (O : Set M) {X : Type} [Metr
   bump_eq_one : ∀ z ∈ V, β (e z).2 = 1
   amplitude : ∀ S, A.IsSpacelikeSurface S → S ∩ K ⊆ G →
     ∃ r₀ > 0, r₀ ≤ δ₀ ∧ ∀ r, |r| ≤ r₀ → A.IsSpacelikeSurface (h r '' S)
+  bump_eq : ∃ η > 0, β = baseBump ν η
 
 /-- **The push box in a given static chart** at a point `x` of a space-like surface of record `S`,
 provided every space-like surface of record is a strict graph in the chart at its singular points
@@ -730,7 +732,7 @@ theorem exists_isPushBox_of_graph [T2Space M] (hA : A.IsParticleStructure) {S O 
     refine ⟨(hhe r z hz).1, ?_⟩
     rw [(hhe r z hz).2, SlicePush.pushFun, timeBump_eq_one hc0 h1'.le, clampAmp_eq hr, one_mul]
   refine ⟨β, K, G, V, r₀, h, ⟨hchart, hall, hKcpt, ?_, hr₀0, hGo, fun z hz => hz.1, hVo, ?_, hz0, hcont, hself,
-    ?_, ?_, hcore, hβ, hβ0, hβ1, fun z hz => baseBump_eq_one hη0 hz.2.2.le, fun S' hS' hSG => ?_⟩,
+    ?_, ?_, hcore, hβ, hβ0, hβ1, fun z hz => baseBump_eq_one hη0 hz.2.2.le, fun S' hS' hSG => ?_, ⟨η, hη0, hβdef⟩⟩,
     ⟨hxe, by show |(e x).1 - t₀| < c; rw [← ht₀, sub_self, abs_zero]; exact hc0, hνa⟩, ?_⟩
   · rintro _ ⟨p, hp, rfl⟩
     exact hOb (ball_subset_ball hρ₂b (hWb (hK₀W hp)))
