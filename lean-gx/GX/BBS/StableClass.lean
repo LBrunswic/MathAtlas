@@ -60,13 +60,13 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
 ## SCOPE (disclosed)
 
 * **(a) The class of record.** `StableClass` is DEC-270's abstraction, amended by DEC-272 (a).
-  The printed class (smooth Lorentzian metrics, tangent domination) is named, not built
-  (DEC-270): no smooth structure is in the vocabulary of this file. The metrics and the tangent
-  domination are in `GX/Lorentz/MetricDomination.lean`, without a `StableClass`. The class satisfies `dom_sub`
+  No smooth structure is in the vocabulary of this file. The class of the smooth Lorentzian metrics
+  with tangent domination, `g₀` being smooth too, is built in `GX/Lorentz/TemporalMetric.lean`
+  (`GX.MetricDomination.LorentzMetric.printedClass`), its axioms being theorems; for a singular `g₀` the
+  printed class (DEC-270) is not built. The class satisfies `dom_sub`
   (`GX/BBS/StableCausality.lean`, SCOPE (a): a `g`-causal curve inside `U` is `g′`-time-like
   inside `U`), `dom_le`, and `interpose` (the paper's own l.2414–2415, a convex combination of
-  cones). Of that only `dom_le` is formalized, for a time-oriented `g` and given Causalities of the
-  two metrics (`GX.MetricDomination.LorentzMetric.Dominates.relational`). No instance on a singular AdS spacetime is given.
+  cones). All this is formalized for smooth, time-oriented metrics on a manifold without boundary. No instance on a singular AdS spacetime is given.
 * **(b) The converse.** « Theorem~\ref{thm.stabletime} is still valid » reads as an equivalence
   for `g₀`; l.2413–2418 argue only « stably causal ⇒ time function », which is what is proved.
   The converse is not a consequence of the class axioms and the input:
@@ -75,9 +75,12 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
   without being stably causal in it). It is no refutation of the paper (the printed class is
   smooth metrics), and it is recorded open. The input `BEE96StableTimeIn 𝒦` assumes the full
   equivalence « stably causal ⇔ time function » for the members of `𝒦`, while
-  `bbsrem_stablecausal` uses only its forward half (`.1`). By hand, for the printed class the input is false on
-  `ℝ × 𝕊¹`: for `−du dv`, `v` periodic, `u` is an `IsTimeFunction`, and the circles `u = cte` are closed light-like
-  curves. The printed notion, strict along every causal curve, excludes this `u`.
+  `bbsrem_stablecausal` uses only its forward half (`.1`). The input is false on
+  `ℝ × 𝕊¹` for every class that contains the Causality of `−du dv`, and so for the class of the smooth metrics
+  (`GX.MetricDomination.nullCylinder_bee96StableTimeIn_false`, `bee96StableTimeIn_printedClass_false`): for `−du dv`, `v` periodic, `u` is an `IsTimeFunction`, and the circles `u = cte` are closed light-like
+  curves. The printed notion, strict along every causal curve, excludes this `u`. The input of record
+  is `GX.MetricDomination.StableTimeStrictIn 𝒦` (DEC-340), with strict time functions; the argument of § 3 with it is
+  `GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn`.
 * **(c) Restriction.** The restriction is lean-causal's `(g.restrict W).toSubtype`, a Causality
   on the subspace `↥W` (kb/0325, the paper's « $(M^\ast, g_0)$ » as a spacetime of its own). The
   class form takes either the class of restrictions `𝒦.restrict W` or any class on `↥W` into
@@ -129,7 +132,9 @@ def IsStablyCausalIn (𝒦 : StableClass M) (g : Causal.Causality M) : Prop :=
   ∃ g' : Causal.Causality M, 𝒦.mem g' ∧ 𝒦.dom g g' ∧ IsChronological g'
 
 /-- DEC-270: the cited theorem [BEE96] (`bbsthm:stabletime`), asked of the members of `𝒦` only, as a
-**named hypothesis** (a `def`, never an axiom). -/
+**named hypothesis** (a `def`, never an axiom). **Do not assume it for smooth metrics: it is false on `ℝ × 𝕊¹`**, since
+`IsTimeFunction` may be constant along light-like curves (SCOPE (b)). The input of record is
+`GX.MetricDomination.StableTimeStrictIn 𝒦` (`GX/Lorentz/TemporalMetric.lean`, DEC-340). -/
 def BEE96StableTimeIn (𝒦 : StableClass M) : Prop :=
   ∀ g : Causal.Causality M, 𝒦.mem g → (IsStablyCausalIn 𝒦 g ↔ ∃ T : M → ℝ, g.IsTimeFunction T)
 
@@ -170,7 +175,9 @@ theorem StableClass.isTimeFunction_of_dom (𝒦 : StableClass M) {g₀ g : Causa
 record (DEC-270, DEC-272 (a)): for every stable class `𝒦` satisfying the cited input
 `BEE96StableTimeIn 𝒦`, every Causality `g₀` (not assumed in `𝒦`) stably causal relative to `𝒦`
 has a time function. Interpose `g` between `g₀` and the witness `g′`; `g` is stably causal through
-`g′`; the input gives a time function of `g`; the transfer makes it one of `g₀`. -/
+`g′`; the input gives a time function of `g`; the transfer makes it one of `g₀`. **Warning**: the hypothesis `hB` is
+false for some classes of smooth metrics, and the function found may be constant along light-like curves (SCOPE (b)). The
+form of record is `GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn` (DEC-340). -/
 theorem bbsrem_stablecausal {𝒦 : StableClass M} (hB : BEE96StableTimeIn 𝒦)
     {g₀ : Causal.Causality M} (h : IsStablyCausalIn 𝒦 g₀) :
     ∃ T : M → ℝ, g₀.IsTimeFunction T := by

@@ -1,0 +1,194 @@
+{
+ "target": "T-bbs-s6-timelike-corners",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean proves the title and more: C^∞, future directed, in the open set of the arcs, without Hausdorff and without finite dimension. Four phrases of docstrings are corrected; no statement changes.",
+ "further_round_needed": false,
+ "further_round_reason": "The auditor wrote no Lean in the hub, only docstrings; the examples used as checks were compiled in a scratch directory.",
+ "labels": [
+  {
+   "label": "T-bbs-s6-timelike-corners",
+   "towards": "bbsthm:stabletime",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No row is marked, and bbsthm:stabletime stays open. The title, clause by clause: IsManifold I ∞ X; BoundarylessManifold I X; g.IsTimeOrientation V (V continuous, time-like); TransGen of ∃ c, IsTimelikeArc V U c a b, from x to x (finite, not empty; each arc C¹ on [0, 1], velocity time-like and g(V, c′) < 0, ends included, one-sided there); conclusion IsPeriodicTimelikeCurve, the definition of record, unfolded (C¹ on ℝ, T > 0, velocity time-like at every s), with ContMDiff ∞, c s ∈ U, g(V, c′) < 0."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the file and on the copy renamed by the graduation rules, before and after lean_edits; #print axioms on the 56 declarations; the renamed copy imported beside import GX: no clash; no public name begins with not_"
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean": {
+   "before": "29e2698572609df1a3aaa6e3f01050aeb90b1ccf5cb7292510d04480fbd67750",
+   "after": "bf8dd16346dfd898df38eeed54ac69bbb1bad48858ab28edf5d96d8d44d92d5e"
+  },
+  "lean-gx/campaign/T-bbs-s6-timelike-corners/REPORT.json": {
+   "before": "a18030f66130bd8055a9844eef1020450e9b96359bfe40cab8d20d8eb8cb3cee",
+   "after": "5bd56a0b28421f2ed31790dade068fbd40174bc5703cba6a32fde474166c561c"
+  }
+ },
+ "checks": [
+  "Infinite dimension, X not Hausdorff: true there. The signature clause of LorentzMetric gives that a vector orthogonal to a time-like one is space-like, in any dimension, and this is all that is used of it (pairing_trans, future_or_past). X appears only near one point at a time, in one chart; compactness and the Lebesgue number are used in ℝ. Not vacuous: hypotheses met at once by cylinder_polygon; such metrics exist in infinite dimension too, −t² + |x|² on ℝ × a Hilbert space (by hand).",
+  "BoundarylessManifold is the only hypothesis beyond the title's data, and it is the title's « without boundary »; it says that every point is interior.",
+  "isChronological_iff_chain: the left side is the printed notion, ¬ ∃ c, IsPeriodicTimelikeCurve c; the right side has U = univ. For ⇐ the periodic curve, or its reverse, is one arc from γ(0) to itself.",
+  "isChronological_iff_corneredLoop: IsCorneredLoop has n > 0, arcs C¹ on [0, 1], and at every k, the closing one included, g(c_k′(1), c_{k+1}′(0)) < 0. For two time-like vectors this says exactly « in one time cone »: they are never orthogonal. n = 1 is allowed, one corner.",
+  "isChronological_iff_smooth: C^∞ periodic curves against C¹ ones; no time orientation.",
+  "no_closed_causal_chain: stably causal in the printed sense, light-like arcs included; the witness g′ has the same V by Dominates.isTimeOrientation.",
+  "isChronological_iff_relational, isStablyCausal_relational: GX.IsChronological γ is ∀ x, ¬ γ.lt ⊤ x x and GX.IsStablyCausal γ is ∃ γ′, GX.Dominates γ γ′ ∧ GX.IsChronological γ′, the notions of DEC-259 (c). The Causalities are data, as in DEC-336 (g), and SCOPE (d) says so. DEC-270 is not touched: these are the notions without a stable class. All the hypotheses hold at once on the time line (timeLine, Causal.timelikeLine): compiled by the auditor in scratch.",
+  "Compiled in scratch with a copy of §§ 1–7 of the TemporalMetric.lean in progress: Chron V U y z is the TransGen of this file by Iff.rfl; part (4) of T-bbs-s6-wide-pasts in one line; part (3) for one arc in one line, without p ≠ q; with its isCausalityOf_causality, a stably causal g has GX.IsStablyCausal for its own Causality with nothing given.",
+  "The instance: velocities (π, 1), (π, −1), 1 < π²; (2π, 0) and (0, 0) have the same image; two true corners, at x = 1 and at x = 0.",
+  "SCOPE (c), opposite velocities: right by hand. A time-like segment run forwards and back is closed in every manifold, the plane included, which is chronological; there g(u, −u) > 0.",
+  "bbsdef:two_lorentzian_metrics_same needs no change: its « by hand » is about the converse of Dominates.relational, which is still not compiled.",
+  "DEC-336 (d) says « argued by hand, not compiled ». It is a recorded ruling, not edited; no new DEC row is needed, the choice of the class C¹ being unchanged.",
+  "The closer touched its file and its report only."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean:13–15",
+   "what": "« closed curves with corners (piecewise C¹) … give the same notion » without the condition at the corners is false (SCOPE (c) of the same file).",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean:46",
+   "what": "« any set for chronology »: the criterion is stated for univ only, and the theorem asks U open.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean:58–59",
+   "what": "« that they exist is not proved »: not proved here; TemporalMetric.lean, in progress, has it.",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean:83–87",
+   "what": "The docstring of exists_rounding does not say that the curve is given on an interval (−η′, η′) only.",
+   "fix": "lean_edits[3]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean",
+   "old": "closed curves with corners (piecewise `C¹`), `C¹` periodic curves and `C^∞` periodic curves give the same\nnotion",
+   "new": "closed curves with corners (piecewise `C¹`, the two velocities at each corner in one time cone), `C¹`\nperiodic curves and `C^∞` periodic curves give the same notion"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean",
+   "old": "✓ any set for chronology (`U = univ` in the criterion); `U` open to keep the periodic curve in `U` |",
+   "new": "✓ `U` open, and the periodic curve stays in `U`. A chain in any set is one in `univ`, which is open: this is the form of `isChronological_iff_chain` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean",
+   "old": "that they exist is\n  not proved. The converse",
+   "new": "that they exist is\n  not proved here. The converse"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TimelikeCorners.lean",
+   "old": "for every `z` of the segment between the two velocities at the corner. Then there is a curve `e` of\nclass `C^r`, whose points",
+   "new": "for every `z` of the segment between the two velocities at the corner. Then there is, on an interval\n`(−η′, η′)`, a curve `e` of class `C^r`, whose points"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-timelike-corners/REPORT.json",
+   "old": "29e2698572609df1a3aaa6e3f01050aeb90b1ccf5cb7292510d04480fbd67750",
+   "new": "bf8dd16346dfd898df38eeed54ac69bbb1bad48858ab28edf5d96d8d44d92d5e"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-timelike-corners/REPORT.json",
+   "old": "module docstring ends before character 4200",
+   "new": "module docstring ends before character 4500"
+  }
+ ],
+ "master_text": {
+  "order": "lean_edits, report_edits, graduation, 3_import, 4_strict_docstrings, 2_curation, 6_roadmap, 5_kb; then the target can be set done.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "piecewise C¹ curves give the same notion, by hand;",
+    "new": "on a manifold without boundary, piecewise C¹ curves, with the two velocities at each corner in one time cone, and C^∞ curves give the same notion (proved, GX/Lorentz/TimelikeCorners.lean: GX.TimelikeCorners.isChronological_iff_corneredLoop, isChronological_iff_smooth), and for a time-oriented g the printed notion implies GX.IsStablyCausal when g and g′ have a Causality (isStablyCausal_relational);"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.SmoothGraph\n",
+    "new": "import GX.Lorentz.SmoothGraph\nimport GX.Lorentz.TimelikeCorners\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "* **(a) `C¹` against piecewise `C¹`.** Argued, not formalized: on a Hausdorff manifold of finite\n  dimension without boundary, `(X, g)`",
+    "new": "* **(a) `C¹` against piecewise `C¹`.** Proved in `GX/Lorentz/TimelikeCorners.lean`: on a manifold without\n  boundary, Hausdorff or not, of any dimension, `(X, g)`"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "lie in one time cone. At a corner, in a chart, replace `c`\n  on `[−ε, ε]` by the curve with the same ends and end velocities whose velocity runs from `u` to a\n  value `m` and then to `w`, `m` chosen to give the right displacement; `m` tends to `(u + w)/2`, so\n  all these velocities are near the segment `[u, w]`, which lies in the open convex cone. A `C¹`\n  periodic curve is also a `C¹`-limit of `C^∞` ones, so `C^∞` curves give the same notion (argued).",
+    "new": "lie in one time cone (`GX.TimelikeCorners.isChronological_iff_corneredLoop`), and iff it has a `C^∞` one\n  (`GX.TimelikeCorners.isChronological_iff_smooth`). With a time orientation: iff a finite nonempty chain\n  of future time-like arcs goes from a point to itself (`GX.TimelikeCorners.isChronological_iff_chain`).\n  With a boundary nothing is claimed."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "Argued: with (a),\n  if the witness `g'` has such a `γ'`, `g` stably causal ⇒ `GX.IsStablyCausal γ`.",
+    "new": "Proved, without boundary:\n  if the witness `g'` has such a `γ'`, `g` stably causal ⇒ `GX.IsStablyCausal γ` (`GX.TimelikeCorners.isStablyCausal_relational`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "* **(b) Chronology.** For a Causality whose `≪_M` is generated by time-like curves, « no periodic\n  time-like curve » is « no `x ≪_M x` »; for",
+    "new": "* **(b) Chronology.** For the Causality of a time-oriented smooth metric on a manifold without boundary,\n  « no periodic time-like curve » is « no `x ≪_M x` »\n  (`GX.TimelikeCorners.isChronological_iff_relational`); for"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "To round a corner of a C¹ curve in a normed space without extending the two arcs",
+    "body": "A on [−η, 0], B on [0, η], A(0) = B(0) = e₀, ψ = GX.SmoothGraph.smoothPos ε t the C^∞ positive part: take e(t) = A(t − ψ) + B(ψ) − e₀. It is A before −ε and B after ε, and e′ = (1 − ψ′)A′ + ψ′B′, so the velocity stays near the segment between the two velocities at the corner: any open convex condition on it is kept. GX.TimelikeCorners.exists_rounding; in a manifold, exists_corner."
+   },
+   {
+    "title": "Chronological, for a LorentzMetric: which form to use",
+    "body": "The definition of record is by C¹ periodic curves (DEC-336 (d)). To use it on chains of future time-like arcs, take GX.TimelikeCorners.isChronological_iff_chain (time-oriented, no boundary); to refute it with a curve with corners, isChronological_iff_corneredLoop, where each corner needs g(u, w) < 0; for smooth curves, isChronological_iff_smooth."
+   },
+   {
+    "title": "To glue closed curves: index the arcs by ℤ modulo n",
+    "body": "Near the integer k let the curve be one function on (k − 1, k + 1), chosen as a function of the two arcs c (k − 1), c k; then γ(s) = d (round s) (s − round s), periodicity is a rewriting, and two neighbours agree off the corners. GX.TimelikeCorners.IsCorneredLoop.exists_periodic."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "on a Hausdorff C^∞ manifold X without boundary, of finite dimension, with a time-oriented LorentzMetric (g, V), if a finite",
+    "new": "on a C^∞ manifold X without boundary, Hausdorff or not, of any dimension, with a time-oriented LorentzMetric (g, V), if a finite"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "then g is not chronological in the printed sense: there is a C¹ periodic curve with time-like velocity",
+    "new": "then g is not chronological in the printed sense: there is a C^∞ periodic curve with future time-like velocity, in U if the arcs are in the open set U"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "CAN START NOW. New file lean-gx/GX/Lorentz/TimelikeCorners.lean.",
+    "new": "RESULT (audit, 2026-12-24): true as titled, GX/Lorentz/TimelikeCorners.lean, GX.TimelikeCorners.exists_isPeriodicTimelikeCurve; the fallback is not used. Besides: chronological ⇔ no closed chain of future time-like arcs (isChronological_iff_chain) ⇔ no closed curve with corners, without a time orientation (isChronological_iff_corneredLoop) ⇔ no C^∞ periodic time-like curve (isChronological_iff_smooth); no closed chain of causal arcs if g is stably causal (no_closed_causal_chain); against the relational notions, the Causalities being given: isChronological_iff_relational, isStablyCausal_relational. Nothing on manifolds with boundary. The plan was:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-bbs-s6-timelike-corners\"]",
+    "new": "depends = [\"T-bbs-s6-timelike-corners\", \"T-bbs-s6-temporal-metric\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Planned: after T-bbs-s6-timelike-corners, for (4).",
+    "new": "Planned: after T-bbs-s6-temporal-metric. (4) is proved: GX.TimelikeCorners.isChronological_iff_chain applied to g′, with h.isTimeOrientation hV. ONE NOTION OF ARCS: GX.MetricDomination.LorentzMetric.IsTimelikeArc and IsCausalArc; q ∈ I⁺_g(p) is a chain, TransGen (fun a b ↦ ∃ c, g.IsTimelikeArc V univ c a b) p q, as in IsCausalityOf. The relation Chron of TemporalMetric.lean (in progress, not audited, on 2026-12-24) is this one by definition: no bridge is needed, take Chron. Do not state anything here with GoodAt, IsTimelikeOn or IsCorneredLoop of TimelikeCorners.lean, which have no time orientation."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Only (4) needs the corners: (1), (2), (3), (5) can be written beside T-bbs-s6-timelike-corners. State (3) also",
+    "new": "(3) for one arc is LorentzMetric.Dominates.isTimelikeArc, and p ≠ q is not needed. (1) and (5) are in the TemporalMetric.lean in progress (isOpen_chron_right, isOpen_chron_left; mix, mix_dominates): do not prove them twice; if they stay there, (2) is what is left. State (3) also"
+   }
+  ]
+ },
+ "rehearsal": "All the pairs applied to copies, each old string found once; the two TOML files parse; the three Lean files with edited docstrings compile with -DwarningAsError=true. No gate and no ledger command was run."
+}

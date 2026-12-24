@@ -52,13 +52,12 @@ Both as printed, on tangent vectors, in the readings of record DEC-336. Target `
 
 ## SCOPE (disclosed)
 
-* **(a) `C¹` against piecewise `C¹`.** Argued, not formalized: on a Hausdorff manifold of finite
-  dimension without boundary, `(X, g)` has a `C¹` periodic time-like curve iff it has a piecewise `C¹`
-  one whose two velocities `u`, `w` at each corner lie in one time cone. At a corner, in a chart, replace `c`
-  on `[−ε, ε]` by the curve with the same ends and end velocities whose velocity runs from `u` to a
-  value `m` and then to `w`, `m` chosen to give the right displacement; `m` tends to `(u + w)/2`, so
-  all these velocities are near the segment `[u, w]`, which lies in the open convex cone. A `C¹`
-  periodic curve is also a `C¹`-limit of `C^∞` ones, so `C^∞` curves give the same notion (argued).
+* **(a) `C¹` against piecewise `C¹`.** Proved in `GX/Lorentz/TimelikeCorners.lean`: on a manifold without
+  boundary, Hausdorff or not, of any dimension, `(X, g)` has a `C¹` periodic time-like curve iff it has a piecewise `C¹`
+  one whose two velocities `u`, `w` at each corner lie in one time cone (`GX.TimelikeCorners.isChronological_iff_corneredLoop`), and iff it has a `C^∞` one
+  (`GX.TimelikeCorners.isChronological_iff_smooth`). With a time orientation: iff a finite nonempty chain
+  of future time-like arcs goes from a point to itself (`GX.TimelikeCorners.isChronological_iff_chain`).
+  With a boundary nothing is claimed.
 * **(b) Dimension.** On the empty manifold every metric is stably causal
   (`LorentzMetric.isStablyCausal_of_isEmpty`); in dimension `0` only the empty manifold has a metric;
   in dimension `1` every nonzero vector is time-like, and `g ≺ g`.
@@ -67,12 +66,14 @@ Both as printed, on tangent vectors, in the readings of record DEC-336. Target `
   with `g ≺ g'` (`Dominates.isTimeOrientation`): for a time-oriented `g`, asking it of `g'` changes nothing.
 * **(d) The relational notions** (DEC-259 (c)). Proved: if `g ≺ g'`, `V` time-orients `g`, and `γ`, `γ'`
   are the Causalities of `(g, V)`, `(g', V)` (`IsCausalityOf`), then `GX.Dominates γ γ'`. That such a `γ`
-  exists is not proved in general here; it is on `(ℝ, −dt²)`, of dimension `1` (`timeLine_isCausalityOf`). Argued: with (a),
-  if the witness `g'` has such a `γ'`, `g` stably causal ⇒ `GX.IsStablyCausal γ`. The converse of the first is false (argued,
+  exists is proved on every manifold without boundary in `GX/Lorentz/TemporalMetric.lean`
+  (`GX.MetricDomination.LorentzMetric.isCausalityOf_causality`); here on `(ℝ, −dt²)`, of dimension `1` (`timeLine_isCausalityOf`). Proved, without boundary:
+  if the witness `g'` has such a `γ'`, `g` stably causal ⇒ `GX.IsStablyCausal γ` (`GX.TimelikeCorners.isStablyCausal_relational`). The converse of the first is false (argued,
   `GX/BBS/StableCausality.lean`, SCOPE (a)); that of the second is not claimed.
 * **(e) Not here.** The singular metric `g₀` of `bbsrem:stablecausal` (l.2402) and `bbslem:singstable`: it
-  is not a `LorentzMetric`. Those rows, and the cited input for `bbsthm:stabletime`, keep the relational
-  notions (DEC-259 (c), DEC-270, DEC-336 (f)); they do not use the definitions of this file.
+  is not a `LorentzMetric`. The Lean of those rows has the relational notions (DEC-259 (c), DEC-270, DEC-336 (f)).
+  `bbsthm:stabletime` is stated with the definitions of this file, not proved, in `GX/Lorentz/TemporalMetric.lean`
+  (`GX.MetricDomination.LorentzMetric.StableTimeTheorem`, DEC-340).
 * **(f)** `LorentzMetric` duplicates `Lorentz.Metric` of lean-lorentz (continuous, there), which lean-gx
   does not import; to be removed when the packages merge (DEC-158).
 

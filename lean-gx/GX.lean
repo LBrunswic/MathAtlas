@@ -419,6 +419,8 @@ import GX.Lorentz.RadialGraph
 import GX.Lorentz.SliceFlat
 import GX.BBS.ConeSlice
 import GX.Lorentz.SmoothGraph
+import GX.Lorentz.TimelikeCorners
+import GX.Lorentz.TemporalMetric
 import GX.BBS.ConeSliceSmooth
 import GX.Lorentz.CauchySmoothing
 import GX.Lorentz.TimeStep

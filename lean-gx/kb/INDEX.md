@@ -1286,3 +1286,10 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1281](entries/1281-is-an-open-disc-in-the-library-that-its.md) | pattern | ℍ²±(Σ) is an open disc in the library; that its closure is a closed disc is not there |
 | [1282](entries/1282-to-treat-every-variant-of-a-cut-and-past.md) | pattern | To treat every variant of a cut and paste at once, state it as a property of the glued surface and prove uniqueness |
 | [1283](entries/1283-a-family-that-glues-by-h-or-h-hides-a-po.md) | pattern | A family that glues by « h or h⁻¹ » hides a possible jump: decide the orientation of the wedge |
+| [1284](entries/1284-to-round-a-corner-of-a-c-curve-in-a-norm.md) | pattern | To round a corner of a C¹ curve in a normed space without extending the two arcs |
+| [1285](entries/1285-chronological-for-a-lorentzmetric-which.md) | pattern | Chronological, for a LorentzMetric: which form to use |
+| [1286](entries/1286-to-glue-closed-curves-index-the-arcs-by.md) | pattern | To glue closed curves: index the arcs by ℤ modulo n |
+| [1287](entries/1287-a-time-function-must-be-strict-along-the.md) | pattern | A time function must be strict along the causal curves, not only the time-like ones |
+| [1288](entries/1288-causal-curves-that-are-only-continuous-f.md) | pattern | Causal curves that are only continuous, for a smooth metric |
+| [1289](entries/1289-to-compare-the-relation-of-g-and-of-a-wi.md) | pattern | To compare the relation ≪ of g and of a wider g′ near a point |
+| [1290](entries/1290-the-causality-of-a-smooth-time-oriented.md) | pattern | The Causality of a smooth time-oriented Lorentzian metric |

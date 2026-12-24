@@ -1,0 +1,418 @@
+{
+ "target": "T-bbs-s6-temporal-metric",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean proves the title and more, the definitions are right for the text and for the consumers, and the refutation of GX.BEE96StableTimeIn is a theorem. Docstrings are corrected: the title line said more than is proved, and printedClass is not the class of bbsrem:stablecausal, whose g₀ is singular. No statement changes.",
+ "further_round_needed": false,
+ "further_round_reason": "The edits are docstrings. The Lean under scratch_lean is not for this merge: it goes to the closer of T-bbs-s6-hawking-time, and is read in that audit.",
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked; partial, disclosed. StableTimeTheorem is the first sentence in the printed notions, stated and not proved; « Moreover, … a smooth time function » is not stated, SCOPE (c) says it is not proved."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean -DwarningAsError=true on the file and on the copy after lean_edits (no occurrence of GXScaffold in the file: the renamed copy is the file); collectAxioms on its 153 declarations, imported beside import GX: no clash of names; no public name begins with not_; the header ends before character 8000 after the edits. lake build was not rerun, as the rules ask."
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean": {
+   "before": "65ee85821d86b34d94f7d36db5b3007b46a56157a1d74ad3a08bf7317f86eb78",
+   "after": "aa1f8712ec8f6588803a666cd6a9e34d3428e8e323866f2b50d2581b6b0ffa5f"
+  },
+  "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json": {
+   "before": "66d9a220f699415468e6232437043f9e0bef50ee6d9a89519e4ec412df070a47",
+   "after": "ea021fd4c6c84ccca44a640d1c91feb4c61f76c7372f1f4c62d54a08374539d5"
+  }
+ },
+ "checks": [
+  "IsCausalCurveOn against [beem]: a continuous causal curve there has, near each parameter, c s ≤ c t in a convex neighbourhood. Same class by hand, stops apart. The neighbourhood N depends on g′; this does no harm, eq_or_chron passes to every open U that contains c on [s, t], so one convex U serves for all g′.",
+  "Not empty of content: exists_dominates gives a wider metric on a Hausdorff, σ-compact manifold of finite dimension with a time orientation. Where no wider metric exists every continuous curve is causal, so there is no time function (a curve run to and fro), and g is not stably causal either: the equivalence is not broken by the vacuous case (by hand).",
+  "IsTimeFunction: continuous; T(c r) < T(c r′) if c is not constant on [r, r′], which forces r < r′. It is word for word IsTimeFunctionFor of TimeAcrossLines, DEC-338 (b). V is not asked to be a time orientation in the definition; every theorem that needs it asks it.",
+  "isCausalCurveOn_of_tendsto: one interval J for all the members, any index and any filter l ≠ ⊥; c n s → c₀ s₀ as n → l and s → s₀ in J, for each s₀ in J, which for a continuous c₀ is uniform convergence on the compact subsets of J; one metric g for all the members. No reparametrisation, no subsequence, no limit of metrics.",
+  "isStablyCausal_of_temporal: every model I and every X, boundary and infinite dimension included; dT(v) ≠ 0 on the causal v, which are not zero by definition; the witness g − dT² is a LorentzMetric, C^∞, dominates g, and is chronological by the criterion of record. No time orientation, no choice of sign.",
+  "printedClass: the four axioms of GX.StableClass are proved. By its definition a dominated Causality is that of a smooth metric: compiled in scratch, IsStablyCausalIn printedClass γ implies printedClass.mem γ. DEC-270 needs a class whose g₀ is singular. The refutation does not depend on this: nullCylinder_bee96StableTimeIn_false is for every class that contains the Causality of the null cylinder.",
+  "The refutation is of our input with DEC-259 (c)'s IsTimeFunction, and only of « time function ⇒ stably causal ». Compiled in scratch: the unrestricted GX.BEE96StableTime is false for this Causality too.",
+  "StableTimeStrictIn printedClass is, by hand, StableTimeTheorem, for X Hausdorff, second countable, without boundary, of finite dimension: a pair p < q joined by a continuous causal curve is joined by a chain of smooth arcs, and « chronological » is the same in the two senses (GX.TimelikeCorners.isChronological_iff_relational). StableTimeTheorem is the theorem of [beem] there; the def is for every X, and nothing is claimed for the others.",
+  "The null cylinder: −du dv read in the covering (nullCylinder_covering), signature, orientation ∂_u + ∂_v, u non-decreasing, strict on the time-like arcs, the circles closed light-like curves. All the hypotheses are met at once by its own Causality (isCausalityOf_causality).",
+  "By hand, stronger than SCOPE (d) said: on S × ℝ, S any surface, −du² + dr² + ε r² dθ² − 2κ r² du dθ in a disc of S. The determinant on (u, θ) is −ε r² − κ² r⁴ < 0; g(du, du) ≤ 0, so u does not decrease to the future and increases along the time-like curves; at r = 1 the circles u = cte are light-like. So the input is false on the topological types used in § 6.4 and § 6.5.",
+  "Compiled in scratch: the limit theorem on the plane; a wider metric for the null cylinder; a non-constant causal curve on it.",
+  "Consumer test: the point (2) of T-bbs-s6-wide-pasts follows from exists_local_cone, isOpen_chron_left/right, IsTimelikeArc.piece and Dominates.isTimelikeArc, 120 lines, 0 sorry, -DwarningAsError=true (scratch_lean). The definitions serve as they are.",
+  "The closer touched its file and its report only. It ran one lake build while another ran, and says so."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean:7, 23",
+   "what": "« a C^∞ time function makes g stably causal », « Smooth ⇒ stably causal »: not what is proved, and SCOPE (c) says so; dT ≠ 0 on the causal vectors is a hypothesis.",
+   "fix": "lean_edits[0], [1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean:43, 75, 1450, 1845",
+   "what": "printedClass is given as the class of DEC-270 for the row. Its dominated g₀ is smooth; the g₀ of bbsrem:stablecausal is singular and is never stably causal relative to it, unless its Causality is that of a smooth metric.",
+   "fix": "lean_edits[3], [6], [9], [11]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean:72",
+   "what": "« the only if of its input » is ambiguous: at l.2395 « only if » is the refuted half.",
+   "fix": "lean_edits[5]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean:26–28, 67–68, 1280",
+   "what": "The limits are over one interval and locally uniform; exists_dominates asks finite dimension; « stops apart » should be « zeros of the velocity apart ».",
+   "fix": "lean_edits[2], [4], [8]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean:200, 1471",
+   "what": "The two inputs are defined for every X and every 𝒦; for which ones the cited theorem is meant was only in the report.",
+   "fix": "lean_edits[7], [10]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json",
+   "what": "« consistent as printed » against its own finding that « continuous » is needed.",
+   "fix": "report_edits[1]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "a `C^∞` time function makes `g` stably causal; on the null",
+   "new": "a `C^∞` function with `dT ≠ 0` on the causal vectors makes `g` stably causal; on the null"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "* **Smooth ⇒ stably causal.**",
+   "new": "* **`dT ≠ 0` on the causal vectors ⇒ stably causal.**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "(`isCausalCurveOn_of_locally`), and the limits of its members (`isCausalCurveOn_of_tendsto`).",
+   "new": "(`isCausalCurveOn_of_locally`), and the locally uniform limits of its members over one interval\n  (`isCausalCurveOn_of_tendsto`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "for `𝒦 = printedClass`, the smooth metrics with domination on tangent vectors;",
+   "new": "for `𝒦 = printedClass`, the smooth metrics with domination on tangent vectors, see (e);"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "`exists_dominates` excludes it for `X` Hausdorff and σ-compact,",
+   "new": "`exists_dominates` excludes it for `X` of finite dimension, Hausdorff and σ-compact,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "uses the « only if » of its input alone, which is not refuted. The input as a whole is\n  false on `ℝ × 𝕊¹`, so there the theorem says nothing; and its conclusion is weaker than l.2375.",
+   "new": "uses « stably causal ⇒ time function » alone, which is not refuted, but assumes the\n  equivalence. So it says nothing for a class with the Causality of the null cylinder; and its conclusion is weaker than\n  l.2375. By hand, it says nothing either on `S × ℝ`, `S` any surface, for a class with all the smooth metrics: in a disc\n  of `S` take `−du² + dr² + ε r² dθ² − 2κ r² du dθ`, `ε(r) ≥ 0`, zero at `r = 1` only, `κ(1) = 1`, and `ε = 1`, `κ = 0` for\n  `r` far from `1`: `u` does not decrease to the future, and the circles `r = 1`, `u = cte` are light-like."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "has time-oriented metrics only, on manifolds without boundary: the others have no Causality here.",
+   "new": "has time-oriented metrics only, on manifolds without boundary: the others have no Causality here. In it\n  `g₀ ≺ g` asks that `g₀` be the Causality of a smooth metric too. For the singular `g₀` of `bbsrem:stablecausal` a class\n  with more dominations is needed: it is not built here (`T-bbs-s6-singular-domination`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "/-- **The input that should replace `GX.BEE96StableTimeIn 𝒦`**: the cited theorem for the members of `𝒦`, with strict time\nfunctions. A `def`, not proved here and never an axiom. -/",
+   "new": "/-- **The input that should replace `GX.BEE96StableTimeIn 𝒦`**: the cited theorem for the members of `𝒦`, with strict time\nfunctions. A `def`, not proved here and never an axiom; nothing is said here of the `𝒦` for which it is true. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "directed. So the class has no more `C¹` curves than the usual one, stops apart. -/",
+   "new": "directed. So the class has no more `C¹` curves than the usual one, the zeros of the velocity apart. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "/-- **The printed class** of DEC-270, « named, not built » until now: on a manifold without boundary, the members are the\nCausalities",
+   "new": "/-- **The class of the smooth metrics**, the printed class of DEC-270 as far as `g₀` is smooth too (SCOPE (e)): on a\nmanifold without boundary, the members are the Causalities"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "This is the right input, in the place of `GX.BEE96StableTimeIn`; a `def`, not proved here and never an axiom. One half is",
+   "new": "This is the right input, in the place of `GX.BEE96StableTimeIn`; a `def`, not proved here and never an axiom. To be used for\n`X` Hausdorff, second countable, without boundary, of finite dimension; nothing is claimed for the others. One half is"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/TemporalMetric.lean",
+   "old": "smooth Lorentzian metrics with domination on tangent vectors, the class it was written for (DEC-270). -/",
+   "new": "smooth Lorentzian metrics with domination on tangent vectors; so also, by the theorem above, for every class with more\ndominations, as DEC-270 needs for a singular `g₀`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json",
+   "old": "65ee85821d86b34d94f7d36db5b3007b46a56157a1d74ad3a08bf7317f86eb78",
+   "new": "aa1f8712ec8f6588803a666cd6a9e34d3428e8e323866f2b50d2581b6b0ffa5f"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json",
+   "old": "L.2375–2376 and l.2394–2398 are consistent as printed; the error is in our transcription.",
+   "new": "L.2375–2376 and l.2394–2398 are consistent, « continuous » being understood; the error refuted here is in our transcription."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json",
+   "old": "on ℝ × 𝕊¹ with the printed class it says nothing. Its conclusion",
+   "new": "on ℝ × 𝕊¹ with a class that has the smooth metrics it says nothing; by hand, nor on S × ℝ, S any surface. Its conclusion"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-temporal-metric/REPORT.json",
+   "old": "for printedClass, which is built as a GX.StableClass with all its axioms proved.",
+   "new": "for printedClass, which is built as a GX.StableClass with all its axioms proved; in it a dominated g₀ is a smooth metric too, so it is not yet the class of bbsrem:stablecausal, whose g₀ is singular."
+  }
+ ],
+ "master_text": {
+  "order": "T-bbs-s6-timelike-corners first, with all the pairs of its AUDIT-1.json. Then: lean_edits, report_edits, graduation, 3_import, 1_decisions, 4_strict_docstrings, 2_curation, 6_roadmap, 5_kb. 1_decisions goes in with the docstrings and rows, which cite DEC-340. The strict docstrings can go in one build with those of T-bbs-s6-timelike-corners.",
+  "0_recommendations": {
+   "a": "Do not change GX.BEE96StableTimeIn nor GX.bbsrem_stablecausal: a docstring warning on each now (4_strict_docstrings). The strict statement beside the old one is already in the file: exists_isStrictTime_of_isStablyCausalIn, from StableTimeStrictIn. It cannot be in StableClass.lean without moving it, since TemporalMetric.lean imports that file, and nothing would be gained: T-bbs-s6-stablecausal-full uses no StableClass. DEC-340 is needed: DEC-259 (c) and DEC-270 fix the false form as the one of record.",
+   "b": "OQ-175: RULED (DEC-340), by the master, by delegation. The ruling does not say what the author meant; it asks the row for the strongest meaning, and the other is a corollary. The old answer « one direction » would have closed nothing. If the author prefers that he be asked, leave out (d) of DEC-340 and the second pair of 1_decisions, and put OPEN in their place; the mathematics does not wait on it.",
+   "c": "Four rows: bbsthm:stabletime, bbsrem:stablecausal, and one sentence in each of the two definitions. bbslem:singstable: no change, its texts stay true. No status of a row changes.",
+   "d": "T-bbs-s6-wide-pasts: (1), (3), (4), (5) are done and (2) is compiled. Merge it into T-bbs-s6-hawking-time, one dispatch: its status is « dropped » with the reason « merged », nothing being abandoned.",
+   "chain": [
+    "1. T-bbs-s6-hawking-time, with (2) of the pasts: one dispatch, ready.",
+    "2. T-bbs-s6-metric-caps: one or two, ready, beside 1; the hard one (Arzelà–Ascoli, then the smoothing of a Lipschitz graph).",
+    "3. T-bbs-s6-particle-atlas: one or two, ready, beside 1 and 2.",
+    "4. T-bbs-s6-metric-time-smooth: one, after 1 and 2; closes bbsthm:stabletime.",
+    "5. T-bbs-s6-time-smooth-lines: one, after 3.",
+    "6. T-bbs-s6-singular-domination: one or two, after 5.",
+    "7. T-bbs-s6-stablecausal-full: one, after 1 and 6; closes bbsrem:stablecausal.",
+    "8. T-bbs-s6-stable: one, after 1 and 6; closes bbslem:singstable.",
+    "In all eight to eleven dispatches, sizes by hand; 2 and 4 are on no other row's path, so bbsrem:stablecausal and bbslem:singstable need neither the caps nor bbsthm:stabletime."
+   ]
+  },
+  "1_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "The statement of record is GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor, with GX.ParticleSplitting.IsSplitting | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the printed definitions of § 6 and those already of record; the author may reverse it by a later DEC row (session 2026-12-24) |\n",
+    "new": "The statement of record is GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor, with GX.ParticleSplitting.IsSplitting | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the printed definitions of § 6 and those already of record; the author may reverse it by a later DEC row (session 2026-12-24) |\n| DEC-340 | 2026-12-24 | BBS § 6.3, the time functions (l.2375–2376), bbsthm:stabletime (l.2394–2398) and bbsrem:stablecausal (l.2402–2419), after T-bbs-s6-temporal-metric (GX/Lorentz/TemporalMetric.lean); it changes, for § 6.3 only, the clauses « a time function as Causality.IsTimeFunction » and « BEE96StableTime » of DEC-259 (c), the clause of DEC-270 on the form of the cited input, and the last sentence of DEC-336 (f) on these two points; the stable classes of DEC-270 and DEC-272 (a), DEC-336 and DEC-338 are kept: (a) l.2375–2376 print « maps T : M → ℝ which are strictly increasing along any future oriented causal curve »; no continuity is printed; DEC-259 (c) had Causal.Causality.IsTimeFunction, strict along the time-like curves only, and with it « stably causal if and only if there is a time function » is false for the smooth metric −du dv of ℝ × 𝕊¹ (a theorem). These are facts. The choice is that a time function is continuous, and strictly increasing along every future causal curve as soon as the curve is not constant between the two parameters, as DEC-338 (b) has for § 6.4: for a time-oriented smooth metric, GX.MetricDomination.LorentzMetric.IsTimeFunction; for a singular structure, GX.TimeAcrossLines.IsTimeFunctionFor; for a Causality given alone, GX.MetricDomination.IsStrictTime, that is T x < T y for x ≤ y, x ≠ y; (b) the text gives no class for the causal curves of a smooth metric: a fact. The choice is GX.MetricDomination.LorentzMetric.IsCausalCurveOn: continuous curves which are, for every metric wider than g, locally chronological; they may stop. By hand, on a Hausdorff and second countable manifold of finite dimension without boundary, these are the continuous causal curves of [beem], stops apart. This does not change the curves of record of the singular structures (DEC-255 (a)), nor the C¹ periodic curves of DEC-336 (d); (c) the choice is that the cited theorem is, of record, GX.MetricDomination.LorentzMetric.StableTimeTheorem for the smooth metrics of a manifold, and GX.MetricDomination.StableTimeStrictIn 𝒦 for a stable class 𝒦. GX.BEE96StableTime, GX.BEE96StableTimeIn and GX.bbsrem_stablecausal stay in the library with a warning; no row is marked on them; (d) l.2413 prints « still valid in this more general context », and l.2413–2418 argue « stably causal ⇒ time function »: facts. The choice is that the row bbsrem:stablecausal asks for the most that these words can mean, the two halves of the equivalence and the smooth time function; the half argued is a corollary. This ruling does not say that the text claims the converse. OQ-175, which asked the author to choose, needs no answer; if the converse is found false, or out of reach, the question is asked again; (e) that a C^∞ T with dT(v) ≠ 0 on the causal vectors makes g stably causal, that the null cylinder has no time function in the sense of (a), and the counterexample, are theorems and not part of this ruling | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional and generalisation grounds, the printed text for (a) and the most inclusive reading for (d); the author may reverse it by a later DEC row (session 2026-12-24) |\n"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Reading taken (T-bbs-s6-stablecausal): the argued direction, proved as GX.bbsrem_stablecausal, label left unmarked. Does the remark claim only that direction (then the row can be marked), or the equivalence (then the converse is an unargued claim)? | the mark of bbsrem:stablecausal | OPEN |",
+    "new": "First reading taken: the argued direction, proved as GX.bbsrem_stablecausal. Corrected 2026-12-24: that theorem closes the row on neither answer, its hypothesis GX.BEE96StableTimeIn 𝒦 being false for some classes of smooth metrics (GX.MetricDomination.nullCylinder_bee96StableTimeIn_false) and its time function weaker than the printed one. The question was: does the remark claim only that direction, or the equivalence? No answer is needed: the row asks for both halves (DEC-340 (d)), T-bbs-s6-stablecausal-full, which does not use the cited theorem. | none | RULED (DEC-340) |"
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the first is about a smooth metric, but is carried only as a cited input on causal relations. For a time-oriented g the printed domination implies it when both metrics have a Causality (Dominates.relational);",
+    "new": "the first is about a smooth metric, and is also stated in this notion, not proved (GX/Lorentz/TemporalMetric.lean, StableTimeTheorem). For a time-oriented g the printed domination implies it when both metrics have a Causality (Dominates.relational), as they always have on a manifold without boundary (isCausalityOf_causality);"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the first is about a smooth metric, but is carried only as a cited input on causal relations. History",
+    "new": "the first is about a smooth metric, and is also stated in this notion, not proved (GX/Lorentz/TemporalMetric.lean, StableTimeTheorem). Proved besides: a C^∞ function T with dT(v) ≠ 0 for every causal v makes g stably causal, with the witness g − dT² (isStablyCausal_of_temporal). History"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"cited ([BEE96]): carried as the named input BEE96StableTimeIn 𝒦 (DEC-270), not proved in the hub; the smooth-time-function clause is not stated\"",
+    "new": "blocked_on = \"T-bbs-s6-metric-time-smooth (planned): the theorem in the printed notions, with the smooth time function. It is stated (GX.MetricDomination.LorentzMetric.StableTimeTheorem, its first sentence), not proved; no question to the author\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bbsdef:lorentzian_metric_stably_causal: the theorem is not stated for GX.MetricDomination.LorentzMetric. Triage",
+    "new": "bbsdef:lorentzian_metric_stably_causal, for GX.BEE96StableTime and GX.BEE96StableTimeIn. T-bbs-s6-temporal-metric (2026-12-24, GX/Lorentz/TemporalMetric.lean, DEC-340): for a time-oriented GX.MetricDomination.LorentzMetric (g, V), a time function as printed (l.2375–2376) is continuous and strictly increasing along every causal curve, the curves being continuous only (IsTimeFunction, IsCausalCurveOn); the first sentence of the theorem is stated in the printed notions (StableTimeTheorem), not proved. Proved: a C^∞ T with dT(v) ≠ 0 for every causal v makes g stably causal, with the witness g − dT² (isStablyCausal_of_temporal), and with dT(v) > 0 for v future causal it is a time function (isTimeFunction_of_temporal). GX.BEE96StableTimeIn 𝒦, with the time functions of DEC-259 (c), is not the theorem: it is false on ℝ × 𝕊¹ for every class 𝒦 that contains the Causality of −du dv (nullCylinder_bee96StableTimeIn_false, bee96StableTimeIn_printedClass_false), since u is such a function and the circles u = cte are closed light-like curves. This is an error of our transcription, not of the text. The form of record for a class is GX.MetricDomination.StableTimeStrictIn 𝒦. Triage"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/StableCausality.lean\", \"GX/BBS/StableClass.lean\"]\ndecls = [\"GX.BEE96StableTime\", ",
+    "new": "extra_lean_files = [\"GX/Lorentz/TemporalMetric.lean\", \"GX/BBS/StableCausality.lean\", \"GX/BBS/StableClass.lean\"]\ndecls = [\"GX.MetricDomination.LorentzMetric.StableTimeTheorem\", \"GX.MetricDomination.LorentzMetric.IsTimeFunction\", \"GX.MetricDomination.LorentzMetric.IsCausalCurveOn\", \"GX.MetricDomination.LorentzMetric.isStablyCausal_of_temporal\", \"GX.MetricDomination.LorentzMetric.isTimeFunction_of_temporal\", \"GX.MetricDomination.StableTimeStrictIn\", \"GX.MetricDomination.bee96StableTimeIn_printedClass_false\", \"GX.MetricDomination.nullCylinder_bee96StableTimeIn_false\", \"GX.BEE96StableTime\", "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "both halves in the printed notions. OQ-175 (OPEN) does not close the row: by hand, the input BEE96StableTimeIn 𝒦 is false for the printed class on ℝ × 𝕊¹ with −du dv, and the time function concluded may be constant along light-like curves\"",
+    "new": "both halves in the printed notions, « still valid » being read as the equivalence (DEC-340 (d)). No question to the author\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "whether the remark means only the forward direction is the author's reading.\"",
+    "new": "the row asks for both (DEC-340 (d)). GX.bbsrem_stablecausal does not serve the row: its input BEE96StableTimeIn 𝒦 is false for every class that contains the Causality of −du dv on ℝ × 𝕊¹ (GX/Lorentz/TemporalMetric.lean, nullCylinder_bee96StableTimeIn_false), and by hand on S × ℝ for the class of all the smooth metrics, S any surface; and the function that it gives may be constant along light-like curves. With the input of record StableTimeStrictIn 𝒦 the same argument gives a function strictly increasing for ≤, as printed (GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn).\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/StableClass.lean\"]\ndecls = [\"GX.StableClass\", \"GX.IsStablyCausalIn\", ",
+    "new": "extra_lean_files = [\"GX/BBS/StableClass.lean\", \"GX/Lorentz/TemporalMetric.lean\"]\ndecls = [\"GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn\", \"GX.MetricDomination.StableTimeStrictIn\", \"GX.MetricDomination.IsStrictTime\", \"GX.StableClass\", \"GX.IsStablyCausalIn\", "
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.TimelikeCorners\n",
+    "new": "import GX.Lorentz.TimelikeCorners\nimport GX.Lorentz.TemporalMetric\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "The printed class (smooth Lorentzian metrics, tangent domination) is named, not built\n  (DEC-270): no smooth structure is in the vocabulary of this file. The metrics and the tangent\n  domination are in `GX/Lorentz/MetricDomination.lean`, without a `StableClass`. The class satisfies",
+    "new": "No smooth structure is in the vocabulary of this file. The class of the smooth Lorentzian metrics\n  with tangent domination, `g₀` being smooth too, is built in `GX/Lorentz/TemporalMetric.lean`\n  (`GX.MetricDomination.LorentzMetric.printedClass`), its axioms being theorems; for a singular `g₀` the\n  printed class (DEC-270) is not built. The class satisfies"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "Of that only `dom_le` is formalized, for a time-oriented `g` and given Causalities of the\n  two metrics (`GX.MetricDomination.LorentzMetric.Dominates.relational`). No instance",
+    "new": "All this is formalized for smooth, time-oriented metrics on a manifold without boundary. No instance"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "By hand, for the printed class the input is false on\n  `ℝ × 𝕊¹`: for `−du dv`,",
+    "new": "The input is false on\n  `ℝ × 𝕊¹` for every class that contains the Causality of `−du dv`, and so for the class of the smooth metrics\n  (`GX.MetricDomination.nullCylinder_bee96StableTimeIn_false`, `bee96StableTimeIn_printedClass_false`): for `−du dv`,"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "The printed notion, strict along every causal curve, excludes this `u`.",
+    "new": "The printed notion, strict along every causal curve, excludes this `u`. The input of record\n  is `GX.MetricDomination.StableTimeStrictIn 𝒦` (DEC-340), with strict time functions; the argument of § 3 with it is\n  `GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "**named hypothesis** (a `def`, never an axiom). -/",
+    "new": "**named hypothesis** (a `def`, never an axiom). **Do not assume it for smooth metrics: it is false on `ℝ × 𝕊¹`**, since\n`IsTimeFunction` may be constant along light-like curves (SCOPE (b)). The input of record is\n`GX.MetricDomination.StableTimeStrictIn 𝒦` (`GX/Lorentz/TemporalMetric.lean`, DEC-340). -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "through\n`g′`; the input gives a time function of `g`; the transfer makes it one of `g₀`. -/",
+    "new": "through\n`g′`; the input gives a time function of `g`; the transfer makes it one of `g₀`. **Warning**: the hypothesis `hB` is\nfalse for some classes of smooth metrics, and the function found may be constant along light-like curves (SCOPE (b)). The\nform of record is `GX.MetricDomination.exists_isStrictTime_of_isStablyCausalIn` (DEC-340). -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "* **(c) Time functions.** ETT's time function (DEC-10) is the one of record; the paper's\n  « strictly increasing along any future oriented causal curve » (l.2375–2376) is recorded beside\n  it (",
+    "new": "* **(c) Time functions.** The time function of this file is ETT's (DEC-10), strict along time-like curves\n  only. For § 6.3 the one of record is « strictly increasing along any future oriented causal curve »\n  (l.2375–2376): DEC-340, `GX/Lorentz/TemporalMetric.lean` ("
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "`BEE96StableTime g` may be false for a smooth causal metric `g` that is not stably causal in the\n  printed sense.",
+    "new": "`BEE96StableTime g` may be false for a smooth causal metric `g` that is not stably causal in the\n  printed sense. The other one is false for `−du dv` on `ℝ × 𝕊¹`\n  (`GX/Lorentz/TemporalMetric.lean`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "exists is not proved in general here; it is on `(ℝ, −dt²)`, of dimension `1` (`timeLine_isCausalityOf`).",
+    "new": "exists is proved on every manifold without boundary in `GX/Lorentz/TemporalMetric.lean`\n  (`GX.MetricDomination.LorentzMetric.isCausalityOf_causality`); here on `(ℝ, −dt²)`, of dimension `1` (`timeLine_isCausalityOf`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/MetricDomination.lean",
+    "old": "is not a `LorentzMetric`. Those rows, and the cited input for `bbsthm:stabletime`, keep the relational\n  notions (DEC-259 (c), DEC-270, DEC-336 (f)); they do not use the definitions of this file.",
+    "new": "is not a `LorentzMetric`. The Lean of those rows has the relational notions (DEC-259 (c), DEC-270, DEC-336 (f)).\n  `bbsthm:stabletime` is stated with the definitions of this file, not proved, in `GX/Lorentz/TemporalMetric.lean`\n  (`GX.MetricDomination.LorentzMetric.StableTimeTheorem`, DEC-340)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/TimelikeCorners.lean",
+    "old": "that they exist is\n  not proved here. The converse",
+    "new": "that they exist is\n  proved in `GX/Lorentz/TemporalMetric.lean` (`LorentzMetric.isCausalityOf_causality`). The converse"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "A time function must be strict along the causal curves, not only the time-like ones",
+    "body": "Causal.Causality.IsTimeFunction asks T x < T y for x ≪ y and T x ≤ T y for x ≤ y. With it « stably causal if and only if there is a time function » is false: on (ℝ × 𝕊¹, −du dv) the function u is one, and the circles u = cte are closed light-like curves (GX.MetricDomination.nullCylinder_fst_isTimeFunction, nullCylinder_bee96StableTimeIn_false). For a smooth metric use GX.MetricDomination.LorentzMetric.IsTimeFunction, for a singular structure GX.TimeAcrossLines.IsTimeFunctionFor, for a Causality alone GX.MetricDomination.IsStrictTime (DEC-340). Before a cited theorem is carried as a hypothesis, test it on one degenerate example, light-like curves included."
+   },
+   {
+    "title": "Causal curves that are only continuous, for a smooth metric",
+    "body": "GX.MetricDomination.LorentzMetric.IsCausalCurveOn g V J c: c is continuous on J and locally chronological for every wider metric. Enter by isCausalCurveOn_of_locally (locally chains of C¹ arcs) or IsCausalArc.isCausalCurveOn; take limits over one interval J by isCausalCurveOn_of_tendsto; leave by IsCausalCurveOn.chron, c s ≪ c t for every g′ with g ≺ g′ when c is not constant on [s, t]. No geodesic is used."
+   },
+   {
+    "title": "To compare the relation ≪ of g and of a wider g′ near a point",
+    "body": "GX.MetricDomination.LorentzMetric.exists_local_cone: near p there are an open W and a closed set K of vectors, in the chart at p, such that a ≪ b in W for g puts the chord in K, and a chord in K with a ≠ b gives a ≪ b in W for g′. As K is closed and ≪ is open, a compactness argument in the two points then needs no estimate. The chords are bounded by the dual cone (form_dual), not by the convexity of the cone."
+   },
+   {
+    "title": "The Causality of a smooth time-oriented Lorentzian metric",
+    "body": "GX.MetricDomination.LorentzMetric.causality, isCausalityOf_causality: on a manifold without boundary, of any dimension, chains of C¹ arcs in each open set. At lean-gx's pin a Causality has no gluing field; arcPrecausality_glues proves the clause, for the day the pin moves."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"BBS § 6.3, one half of bbsthm:stabletime in the printed notions (l.2394–2398), for",
+    "new": "title = \"BBS § 6.3, a part of bbsthm:stabletime in the printed notions (l.2394–2398), for"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "CAN START NOW. (1) is compiled: /tmp/bbsplan64.Gp4V/C.lean,",
+    "new": "RESULT (audit, 2026-12-24): true as titled, GX/Lorentz/TemporalMetric.lean, GX.MetricDomination.LorentzMetric.isStablyCausal_of_temporal, IsCausalCurveOn, IsTimeFunction, isTimeFunction_of_temporal, IsTimeFunction.of_dominates, GX.MetricDomination.nullCylinder_fst_isTimeFunction, nullCylinder_isStablyCausal_false. Besides: GX.BEE96StableTimeIn 𝒦 is false for every class that contains the Causality of the null cylinder (nullCylinder_bee96StableTimeIn_false), and the inputs of record are StableTimeTheorem and StableTimeStrictIn (DEC-340); locally uniform limits over one interval (isCausalCurveOn_of_tendsto), curves that are locally chains of arcs (isCausalCurveOn_of_locally); the Causality of (g, V) on a manifold without boundary (isCausalityOf_causality); wider metrics (exists_dominates); (1), (3), (5) of T-bbs-s6-wide-pasts. Not proved: that a C^∞ time function, with dT(v) = 0 somewhere, makes g stably causal. The plan was: (1) is compiled: /tmp/bbsplan64.Gp4V/C.lean,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"BBS § 6.3, towards bbsthm:stabletime: g ≺ g′ two LorentzMetrics on a Hausdorff C^∞ manifold X without boundary of finite dimension, V a time orientation of g, I^±_g the sets reached by chains of future time-like arcs: (1) I^±_g(p) is open; (2) for every p and every neighbourhood U of p there is a neighbourhood W of p with I⁻_g(q) ⊆ I⁻_{g′}(p) ∪ U for q ∈ W; (3) if p ≠ q and a future causal arc of g goes from p to q, then q ∈ I⁺_{g′}(p); (4) if g′ is chronological, no p is in I⁺_{g′}(p); (5) g_a = (1 − a) g + a g′ is a LorentzMetric for a ∈ [0, 1], and g_a ≺ g_b for a < b\"",
+    "new": "title = \"BBS § 6.3, towards bbsthm:stabletime, merged into T-bbs-s6-hawking-time: g ≺ g′ two LorentzMetrics on a Hausdorff C^∞ manifold X without boundary of finite dimension, V a time orientation of g; for every p and every neighbourhood U of p there is a neighbourhood W of p with I⁻_g(q) ⊆ I⁻_{g′}(q′) ∪ U for all q, q′ ∈ W\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "status = \"planned\"\nowner = \"closer\"\npriority = 9\ndepends = [\"T-bbs-s6-timelike-corners\", \"T-bbs-s6-temporal-metric\"]",
+    "new": "status = \"dropped\"\nowner = \"closer\"\npriority = 9\ndepends = [\"T-bbs-s6-timelike-corners\", \"T-bbs-s6-temporal-metric\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Planned: after T-bbs-s6-temporal-metric. (4) is proved:",
+    "new": "Nothing is abandoned: MERGED into T-bbs-s6-hawking-time by the audit of T-bbs-s6-temporal-metric (2026-12-24), four of its five points being proved and the fifth compiled. (1) isOpen_chron_right, isOpen_chron_left; (3) Dominates.isTimelikeArc for the arcs, IsCausalCurveOn.chron for the curves; (5) mix, mix_dominates; all in GX.MetricDomination.LorentzMetric. (2), in the form of the title, with q and q′ near p: text in lean-gx/campaign/T-bbs-s6-temporal-metric/AUDIT-1.json, key scratch_lean. (4) is proved:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "stably causal ⇒ time function: X a Hausdorff, second countable C^∞ manifold without boundary of finite dimension ≥ 2, (g, V) a time-oriented LorentzMetric, stably causal as printed; then (X, g, V) has a time function, in the sense of T-bbs-s6-temporal-metric (2)\"",
+    "new": "stably causal ⇒ time function. X a Hausdorff C^∞ manifold without boundary, of finite dimension, V a time orientation. (1) g ≺ g′; for every p and every neighbourhood U of p there is a neighbourhood W of p with I⁻_g(q) ⊆ I⁻_{g′}(q′) ∪ U for all q, q′ ∈ W, I⁻ the sets of GX.MetricDomination.LorentzMetric.Chron. (2) If X is second countable and (g, V) is stably causal as printed, then (X, g, V) has a time function, GX.MetricDomination.LorentzMetric.IsTimeFunction\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "status = \"planned\"\nowner = \"closer\"\npriority = 9\ndepends = [\"T-bbs-s6-wide-pasts\", \"T-bbs-s6-temporal-metric\"]",
+    "new": "status = \"ready\"\nowner = \"closer\"\npriority = 7\ndepends = [\"T-bbs-s6-timelike-corners\", \"T-bbs-s6-temporal-metric\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Planned: after T-bbs-s6-wide-pasts and the definition of a time function in T-bbs-s6-temporal-metric. New file lean-gx/GX/Lorentz/HawkingTime.lean. Route by hand: g ≺ g′ chronological, g_a as in T-bbs-s6-wide-pasts,",
+    "new": "CAN START NOW, one dispatch; T-bbs-s6-wide-pasts is merged here (audit of T-bbs-s6-temporal-metric, 2026-12-24). New file lean-gx/GX/Lorentz/HawkingTime.lean. (1) is COMPILED, 0 sorry, not audited: exists_nhds_past_subset, 120 lines with its lemmas, in lean-gx/campaign/T-bbs-s6-temporal-metric/AUDIT-1.json, key scratch_lean, with Chron.exists_between, Chron.eventually_prod and dominates_mix (g ≺ g_a for a > 0). For (2), all in GX.MetricDomination.LorentzMetric: g_a is mix; increasing, mix_dominates; I^± open, isOpen_chron_right, isOpen_chron_left; no closed chain for g_a, GX.TimelikeCorners.isChronological_iff_chain; the curves, IsCausalCurveOn.chron. mix takes a proof of a ∈ [0, 1]: integrate over the subtype, or use projIcc. Route by hand: g ≺ g′ chronological, g_a as above,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Continuous by (2) and the shift of a; strict because",
+    "new": "Continuous by (1) and the shift of a: take a_i = i/n and one W for the pairs g_{a_i} ≺ g_{a_{i+1}}, U with μ(U) small; since q and q′ are both near p, this gives |T(q) − T(q′)| ≤ 2 μ(X)/n + μ(U). With q′ = p only, as it was first planned, one half of the continuity was missing. Strict because"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Dimension 1 is not covered by the title; DEC-336 (b) puts no condition on the dimension, so treat it apart or say it at the mark.",
+    "new": "No step uses « dimension ≥ 2 », by hand: it is taken out of the title."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Planned: after T-bbs-s6-temporal-metric; the one step of § 6.3 without a model in the library.",
+    "new": "CAN START after T-bbs-s6-temporal-metric, beside T-bbs-s6-hawking-time; the one step of § 6.3 without a model in the library."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "this is why T-bbs-s6-temporal-metric (2) takes a class closed under limits.",
+    "new": "this is why T-bbs-s6-temporal-metric (2) takes a class closed under limits: isCausalCurveOn_of_tendsto, for curves over one interval J and a limit uniform near each point of J. What is left is Arzelà–Ascoli: exists_local_cone puts the chords of the chains near z in one closed cone, so in a linear time coordinate of the chart they are Lipschitz with one constant."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "status = \"planned\"\nowner = \"closer\"\npriority = 9\ndepends = [\"T-bbs-s6-temporal-metric\"]",
+    "new": "status = \"ready\"\nowner = \"closer\"\npriority = 8\ndepends = [\"T-bbs-s6-temporal-metric\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(l.2394–2398) in full, in the printed notions: X a Hausdorff, second countable C^∞ manifold without boundary of finite dimension ≥ 2,",
+    "new": "(l.2394–2398) in full, in the printed notions: X a Hausdorff, second countable C^∞ manifold without boundary of finite dimension,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "readings to rule by delegation: Hausdorff, second countable, no boundary, « time function » continuous and strict along the causal curves (N71 § 2: without « continuous », or with IsTimeFunction, the statement is false).",
+    "new": "readings to rule by delegation: Hausdorff, second countable, no boundary. « Time function » is ruled, DEC-340. The first sentence of the title is GX.MetricDomination.LorentzMetric.StableTimeTheorem: prove it under this name."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "use only their relation ≤, and local comparison.",
+    "new": "use only their relation ≤, and local comparison: GX.MetricDomination.LorentzMetric.isCausalCurveOn_of_locally asks that near each parameter, c s and c t be joined in a given neighbourhood by a chain of C¹ causal arcs of g (ArcLe); then IsTimeFunction g gives the strict increase. GX.MetricDomination.LorentzMetric.printedClass does not contain this domination, its g₀ being smooth; no StableClass is needed here."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "With both halves OQ-175 has no object. Before this the answer « one direction » to OQ-175 does not close the row: GX.bbsrem_stablecausal rests on GX.BEE96StableTimeIn 𝒦, false on some manifolds for the printed class, and concludes with a function that may be constant along light-like curves (N71 § 2, by hand).",
+    "new": "The row asks for both halves (DEC-340 (d)); OQ-175 is ruled. GX.bbsrem_stablecausal does not serve: it rests on GX.BEE96StableTimeIn 𝒦, false for every class with the Causality of the null cylinder (GX.MetricDomination.nullCylinder_bee96StableTimeIn_false), and concludes with a function that may be constant along light-like curves."
+   }
+  ],
+  "not_changed": "The headers of six files GX/BBS/HS*.lean say « the open questions OQ-175, … are not touched »: still true of what they do. papers/bbs/NOTES-3+1.md N71 § 2 has the argument by hand: dated, left."
+ },
+ "scratch_lean": {
+  "for": "T-bbs-s6-hawking-time (1); compiled by the auditor against this file, 0 sorry, standard axioms, not audited",
+  "text": "import GX.Lorentz.TemporalMetric\n\nopen Bundle Set TopologicalSpace Relation Filter Topology\nopen scoped Manifold ContDiff\n\nset_option maxSynthPendingDepth 3\n\nnamespace GX.MetricDomination.LorentzMetric\n\nuniverse u v w\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type v} [TopologicalSpace H]\n  {I : ModelWithCorners ℝ E H} {X : Type w} [TopologicalSpace X] [ChartedSpace H X] [IsManifold I ∞ X]\n  {g g' : LorentzMetric I X} {V : ∀ x : X, TangentSpace I x}\n\nopen scoped LorentzMetric\n\n/-- Between two points `y ≪ z` there is a third one. -/\ntheorem Chron.exists_between {U : Set X} {y z : X} (h : g.Chron V U y z) :\n    ∃ w, g.Chron V U y w ∧ g.Chron V U w z := by\n  obtain ⟨b, hb, c, hc⟩ := TransGen.tail'_iff.1 h\n  have h1 : (1 / 2 : ℝ) ∈ Icc (0 : ℝ) 1 := by constructor <;> norm_num\n  have e1 := hc.piece (U' := U) (r := 0) (r' := 1 / 2) (by simp) h1 (by norm_num)\n    (hc.1.mapsTo.mono_left (Icc_subset_Icc_right h1.2))\n  have e2 := hc.piece (U' := U) (r := 1 / 2) (r' := 1) h1 (by simp) (by norm_num)\n    (hc.1.mapsTo.mono_left (Icc_subset_Icc_left h1.1))\n  rw [hc.1.left] at e1\n  rw [hc.1.right] at e2\n  exact ⟨_, TransGen.tail' hb ⟨_, e1⟩, .single ⟨_, e2⟩⟩\n\n/-- The relation `≪` is open in the two points together. -/\ntheorem Chron.eventually_prod [BoundarylessManifold I X] (hV : g.IsTimeOrientation V) {U : Set X} (hU : IsOpen U)\n    {y z : X} (h : g.Chron V U y z) : ∀ᶠ q : X × X in 𝓝 (y, z), g.Chron V U q.1 q.2 := by\n  obtain ⟨w, h1, h2⟩ := h.exists_between\n  exact Filter.mem_of_superset (prod_mem_nhds ((isOpen_chron_left hV hU w).mem_nhds h1)\n    ((isOpen_chron_right hV hU w).mem_nhds h2)) fun q hq => TransGen.trans hq.1 hq.2\n\n/-- The last entry of an arc in the open set `B`. -/\ntheorem IsTimelikeArc.last_entry {B C W : Set X} (hB : IsOpen B) (hC : IsClosed C) (hBC : B ⊆ C) (hCW : C ⊆ W)\n    {c : ℝ → X} {x b : X} (hc : g.IsTimelikeArc V univ c x b) (hb : b ∈ B) :\n    (x ∈ B ∧ g.Chron V W x b) ∨ ∃ y ∈ C \\ B, (x = y ∨ g.Chron V univ x y) ∧ g.Chron V W y b := by\n  have hcc := hc.1.contMDiffOn.continuousOn\n  by_cases hall : MapsTo c (Icc 0 1) B\n  · refine .inl ⟨hc.1.left ▸ hall (by simp), ?_⟩\n    have := hc.piece (U' := W) (r := 0) (r' := 1) (by simp) (by simp) one_pos (hall.mono_right (hBC.trans hCW))\n    rw [hc.1.left, hc.1.right] at this\n    exact .single ⟨_, this⟩\n  · have hcl : IsClosed (Icc (0 : ℝ) 1 ∩ c ⁻¹' Bᶜ) := hcc.preimage_isClosed_of_isClosed isClosed_Icc hB.isClosed_compl\n    have hne : (Icc (0 : ℝ) 1 ∩ c ⁻¹' Bᶜ).Nonempty := by\n      simp only [MapsTo, not_forall] at hall\n      obtain ⟨s, hs, h⟩ := hall\n      exact ⟨s, hs, h⟩\n    obtain ⟨s₀, ⟨hs₀, hsB⟩, hmax⟩ := (isCompact_Icc.of_isClosed_subset hcl inter_subset_left).exists_isGreatest hne\n    have hs1 : s₀ < 1 := lt_of_le_of_ne hs₀.2 fun h => hsB (by rw [h, hc.1.right]; exact hb)\n    have hin : ∀ s ∈ Ioc s₀ 1, c s ∈ B := fun s hs => by\n      by_contra hn\n      exact absurd (hmax ⟨⟨hs₀.1.trans hs.1.le, hs.2⟩, hn⟩) (not_le.2 hs.1)\n    have hyC : c s₀ ∈ C := by\n      have h1 : Tendsto c (𝓝[Ioc s₀ 1] s₀) (𝓝 (c s₀)) :=\n        (hcc s₀ hs₀).mono_left (nhdsWithin_mono _ fun s hs => ⟨hs₀.1.trans hs.1.le, hs.2⟩)\n      haveI : (𝓝[Ioc s₀ 1] s₀).NeBot := by\n        rw [nhdsWithin_Ioc_eq_nhdsGT hs1]; infer_instance\n      exact hC.mem_of_tendsto h1 (eventually_mem_nhdsWithin.mono fun s hs => hBC (hin s hs))\n    refine .inr ⟨c s₀, ⟨hyC, hsB⟩, ?_, ?_⟩\n    · rcases hs₀.1.eq_or_lt with h | h\n      · rw [← h, hc.1.left]; exact .inl rfl\n      · have := hc.piece (U' := univ) (r := 0) (r' := s₀) (by simp) hs₀ h (mapsTo_univ _ _)\n        rw [hc.1.left] at this\n        exact .inr (.single ⟨_, this⟩)\n    · have := hc.piece (U' := W) (r := s₀) (r' := 1) hs₀ (by simp) hs1 fun s hs => by\n        rcases hs.1.eq_or_lt with h | h\n        · rw [← h]; exact hCW hyC\n        · exact hCW (hBC (hin s ⟨h, hs.2⟩))\n      rw [hc.1.right] at this\n      exact .single ⟨_, this⟩\n\n/-- **The pasts for `g` are, off a neighbourhood of `p`, in those for a wider metric**, uniformly near `p`. -/\ntheorem exists_nhds_past_subset [FiniteDimensional ℝ E] [BoundarylessManifold I X] [T2Space X]\n    (hV : g.IsTimeOrientation V) (h : g ≺ g') (p : X) {U : Set X} (hU : U ∈ 𝓝 p) :\n    ∃ N ∈ 𝓝 p, ∀ q ∈ N, ∀ q' ∈ N, ∀ x, g.Chron V univ x q → x ∈ U ∨ g'.Chron V univ x q' := by\n  haveI : LocallyCompactSpace X := Manifold.locallyCompact_of_finiteDimensional I\n  obtain ⟨W, K, hW, hpW, hWU, hWs, hK, -, hchord, hback⟩ := exists_local_cone hV h p hU\n  obtain ⟨C, hC, hpC, hCW⟩ := exists_compact_subset hW hpW\n  have hV' := h.isTimeOrientation hV\n  have hcont : ∀ x ∈ W, ContinuousAt (extChartAt I p) x := fun x hx => continuousAt_extChartAt' (hWs hx)\n  have key : ∀ᶠ q : X × X in 𝓝 (p, p), ∀ y ∈ C \\ interior C, extChartAt I p q.1 - extChartAt I p y ∈ K →\n      g'.Chron V univ y q.2 := by\n    refine (hC.diff isOpen_interior).eventually_forall_of_forall_eventually fun y hy => ?_\n    by_cases hyK : extChartAt I p p - extChartAt I p y ∈ K\n    · have h1 : g'.Chron V univ y p := (hback y (hCW hy.1) p hpW hyK fun h => hy.2 (h ▸ hpC)).mono (subset_univ _)\n      have t : Tendsto (fun z : (X × X) × X => (z.2, z.1.2)) (𝓝 ((p, p), y)) (𝓝 (y, p)) :=\n        Continuous.tendsto (by fun_prop) _\n      exact (t.eventually (h1.eventually_prod hV' isOpen_univ)).mono fun _ hz _ => hz\n    · have t : Tendsto (fun z : (X × X) × X => extChartAt I p z.1.1 - extChartAt I p z.2) (𝓝 ((p, p), y))\n          (𝓝 (extChartAt I p p - extChartAt I p y)) :=\n        ((hcont p hpW).tendsto.comp (Continuous.tendsto (f := fun z : (X × X) × X => z.1.1) (by fun_prop) _)).sub\n          ((hcont y (hCW hy.1)).tendsto.comp (Continuous.tendsto (f := fun z : (X × X) × X => z.2) (by fun_prop) _))\n      exact (t.eventually (hK.isOpen_compl.mem_nhds hyK)).mono fun _ hz hz' => absurd hz' hz\n  obtain ⟨P, hP, Q, hQ, hPQ⟩ := Filter.eventually_prod_iff.1 (by simpa only [nhds_prod_eq] using key)\n  refine ⟨{q | P q ∧ Q q} ∩ interior C, inter_mem (hP.and hQ) (isOpen_interior.mem_nhds hpC), fun q hq q' hq' x hx => ?_⟩\n  have hexit : (x ∈ interior C ∧ g.Chron V W x q) ∨\n      ∃ y ∈ C \\ interior C, (x = y ∨ g.Chron V univ x y) ∧ g.Chron V W y q := by\n    induction hx using TransGen.head_induction_on with\n    | single h => obtain ⟨c, hc⟩ := h; exact hc.last_entry isOpen_interior hC.isClosed interior_subset hCW hq.2\n    | head h' _ ih =>\n      obtain ⟨c, hc⟩ := h'\n      rcases ih with ⟨hb, hbq⟩ | ⟨y, hy, hby, hyq⟩\n      · rcases hc.last_entry isOpen_interior hC.isClosed interior_subset hCW hb with ⟨h1, h2⟩ | ⟨y, hy, h1, h2⟩\n        · exact .inl ⟨h1, h2.trans hbq⟩\n        · exact .inr ⟨y, hy, h1, h2.trans hbq⟩\n      · refine .inr ⟨y, hy, .inr ?_, hyq⟩\n        rcases hby with rfl | hby\n        · exact .single ⟨c, hc⟩\n        · exact TransGen.head ⟨c, hc⟩ hby\n  rcases hexit with ⟨h1, -⟩ | ⟨y, hy, hxy, hyq⟩\n  · exact .inl (hWU (hCW (interior_subset h1)))\n  · have h2 := hPQ hq.1.1 hq'.1.2 y hy (hchord _ _ hyq)\n    refine .inr ?_\n    rcases hxy with rfl | hxy\n    · exact h2\n    · exact (TransGen.mono (fun _ _ ⟨c, hc⟩ => ⟨c, h.isTimelikeArc hV hc.1⟩) hxy).trans h2\n\n/-- `g ≺ (1 − a) g + a g′` for `0 < a`. -/\ntheorem dominates_mix (h : g ≺ g') {a : ℝ} (ha : a ∈ Icc (0 : ℝ) 1) (h0 : 0 < a) : g ≺ mix h a ha := fun x v hv =>\n  mix_dominates h (a := 0) (by simp) ha h0 x v ⟨hv.1, by rw [mix_val]; simpa using hv.2⟩\n\nend GX.MetricDomination.LorentzMetric\n"
+ },
+ "rehearsal": "All the pairs of the two audits applied to copies in the order above, each old string found once; the two TOML files and the JSON parse; tools/roadmap.py check (the two targets being set done) and tools/registers.py check pass on a copy; the four strict files and the new file, edited, compile with -DwarningAsError=true. No gate and no ledger command was run in the hub."
+}
