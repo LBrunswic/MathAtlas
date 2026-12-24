@@ -3115,3 +3115,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - not taken by the master: the draft choice (a) of N69 § 2, « singular spacetime » read as « all singular lines are massive particles ». It narrows the printed statement, and l.2481 prints « singular set reduced to massive particles » where the text means it; it is the author's. An OQ row is to be written with the next merge. The three rows (the remark, the corollary, bbsrem:defined_cauchy_surfaces_smooth) stay partial until it is answered; their proofs go on.
 - so nothing is known to be certifiable without the author beyond 42 of 68; with « yes » to that one question, 45.
 - next: wave of 3: T-bbs-s7-cylindrical-general, T-bbs-s7-graph-replace, T-bbs-s7-radial-graph (active)
+
+## 2026-12-24 03:05 · wave of 3 · T-bbs-s7-cylindrical-general, T-bbs-s7-graph-replace, T-bbs-s7-radial-graph
+- T-bbs-s7-cylindrical-general: closed for particle structures, both bullets of bbsrem:itemize_spacelike_slice_through; audits major (hand claims on BTZ-like lines, the Lean right), then minor; exact pairs applied. The row stays partial: OQ-211, the author's (which singular lines l.3020 allows). With « massive particles only » T-bbs-s7-cylindrical-mark certifies it without more Lean.
+- T-bbs-s7-graph-replace: closed, its title corrected (clauses of record over the closure of the changed set; counterexample compiled); audit minor (round 1, exact pairs applied).
+- T-bbs-s7-radial-graph: closed; audits minor, clean.
+- correction to the plan entry above: for bbsrem:defined_cauchy_surfaces_smooth the class is printed (l.2276-2277, « only massive particules and no interaction »), so that row does not wait on the author: 43 of 68 is within reach without an answer.
+- closure of bbs: 42 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 9f3cced5, ledgers 972b4528
+- wall time: 02:17–03:05; agents in parallel: 3
+- next: T-bbs-s7-slice-pushoff-cauchy, T-bbs-s7-particle-chart, T-bbs-s7-cone-value
