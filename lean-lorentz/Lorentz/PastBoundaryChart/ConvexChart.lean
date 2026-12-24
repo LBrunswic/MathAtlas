@@ -17,7 +17,7 @@ chart on small cubes.
 ## SCOPE (disclosed)
 
 * Charts of class C^∞ only; `C0ConeSandwich` has its cones for charts of class C^n, `n ≠ 0`, onto a cube. The proof of `exists_isChartOrientation` is the one of that file, which does not use the cube.
-* The outer cone is for `≪`, not for `≤`.
+* The outer cone is for `≪`; for `≤` it is `IsNearChart.eq_or_sub_mem_conePlus_of_le` (`Lorentz/ChartTwoEnds/Cones.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

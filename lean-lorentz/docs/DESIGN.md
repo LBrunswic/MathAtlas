@@ -115,6 +115,8 @@ the equality of the two relations is not proved here.
   `IsCkExtension`, for a smooth metric, gives it. `futureBoundary gM ι`, `pastBoundary gM ι` are the ends of smooth timelike curves; no time orientation of `M̃`. `IsPastBoundaryChart` is a chart onto a box
   `]-ε₀, ε₀[ × ]-ε₁, ε₁[^d`, not a cube; `ε₁` can be made small with `ε₀` fixed.
   For a chart about a better point of the graph, move the one there is: `IsFutureBoundaryChart.recenter` (`Lorentz/BoundaryDifferentiable.lean`).
+  The slices of a spacetime near its past boundary are those of a time function, `TimeOrientation.IsCauchyTime` (`Lorentz/ChartTwoEnds/Slices.lean`): smooth, positive, every level Cauchy. In the chart they are graphs. The length of
+  a curve of a slice is the real integral of `√g(ċ, ċ)`, with `ċ` shown space-like, since the square root of a negative number is `0`.
   To apply a theorem of lean-causal there, take for `C'` the causality of the chart's domain, oriented by `∂/∂x₀`, carried to `M̃` (`TimeOrientation.ambientCausality`), and prove that `≪` agrees
   with that of `N` on one side of the graph (`IsPastBoundaryChart.lt_iff`, `Lorentz/PastBoundaryChart/`). The cones of a chart whose image is not a cube are those of `IsNearChart`.
 - **Flow charts** (`Lorentz/FlowChart/`): `IsFlowChart T n Δ ε p φ` is a chart onto `(-Δ, Δ) × (-ε, ε)^d`, centred at `p`, with `T = ∂/∂x₀`;

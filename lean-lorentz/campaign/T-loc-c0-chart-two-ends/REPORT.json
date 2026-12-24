@@ -1,0 +1,81 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-chart-two-ends",
+ "files": [
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Cones.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Points.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/ShortCurves.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Slices.lean"
+ ],
+ "probes": [
+  "lean-lorentz/campaign/T-loc-c0-chart-two-ends/Probe.lean",
+  "lean-lorentz/campaign/T-loc-c0-chart-two-ends/probe.log"
+ ],
+ "builds": "flock /tmp/lean-lorentz.build.lock, taskset -c 0-11 lake build LorentzScaffold.ChartTwoEnds: success, 3841 jobs, no warning in the new files",
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "marks": "none: 2312.07443 has no ledger",
+ "definitions": {
+  "IsPastBoundaryChart.TwoEnds": "structure (data): the set-up of Step 1 in a given past boundary chart: alpha, beta, s, r, the curves gamma_1, gamma_2 of N, two PastBoundaryChartData in the same chart at p and at q~ with inside aboveGraph and second vertex iota s, and (4.5)-(4.8)",
+  "TimeOrientation.IsCauchyTime": "T smooth, positive, dT > 0 on the future causal vectors, every level {T = t}, t > 0, without isolated point and met once by every inextendible timelike curve",
+  "IsPastBoundaryChart.dataAt": "PastBoundaryChartData in one chart at any graph point from which (alpha, 0) is in the inner cone",
+  "lengthBound": "eps1 (1 + sqrt 2) sqrt(1 + delta); equal to the printed C (lengthBound_eq)"
+ },
+ "statements": {
+  "IsPastBoundaryChart.exists_twoEnds": "Step 1: TwoEnds exists in the chart of Prop 2.5, delta <= 7/(32(d+1))",
+  "IsPastBoundaryChart.exists_slices": "Step 3: for 0 < t < t1 the level {T = t} over the graph of f is the graph of a smooth u t with |D(u t)(y) v| < sqrt 2 |v|, strictly increasing in t, tending to f uniformly on compacts",
+  "IsPastBoundaryChart.TwoEnds.exists_short_curves": "(4.13) without « off J^-(r) »: smooth curve in {T = t} from gamma_1 to gamma_2, in the strip of (4.9), velocity spacelike, length <= C",
+  "IsPastBoundaryChart.TwoEnds.notMem_Jminus": "(4.9) from (4.10)",
+  "IsPastBoundaryChart.TwoEnds.exists_short_curves_off": "(4.13) from (4.10)",
+  "exists_chartTwoEnds": "chart of Prop 2.5 and TwoEnds from an extension with a past boundary point, d >= 2",
+  "IsPastBoundaryChart.le_ambient_of_le": "hnest of Causal.image_Jminus_inter_subset_of_pastBoundaryChartData, C' the causality of the chart; hcl is the field TwoEnds.closure_subset"
+ },
+ "against_the_print": [
+  "The slopes 0.66 (inner) and 1.25 (outer) of ConvexChart are enough for (4.6)-(4.8) with the printed 1/10; beta <= alpha/4.",
+  "(4.14) holds with the printed sqrt 2 for this delta: a vector with 39|x'|^2 <= 25 x0^2 is timelike, and 39/25 < 2.",
+  "g~ = m at p~ is not used.",
+  "g~_w is replaced by g~ itself in the chart; (4.4) and (4.12) are used inside and not stated.",
+  "Curves run to the future over ]0,1], through s at 1/2."
+ ],
+ "instances": [
+  "WarpedProduct.half_instance_twoEnds: half static cylinder, time-reversed, T = -t: chart, TwoEnds, short curves",
+  "WarpedProduct.flrwSphere_isCauchyTime: T = t on the closed FLRW spacetimes",
+  "No instance of the hypothesis (4.10) of notMem_Jminus and exists_short_curves_off is given in Lean."
+ ],
+ "findings": [
+  "(4.8) (:1217-1219) says that J^-(r~, U_>) « does not contain the set » {x0 > f, 0 <= x1 <= beta}. The second part of (4.9) uses that it is disjoint from it: non-containment would leave part of the strip in J^-(r~, U_>). The disjointness is true and proved (TwoEnds.not_le_r).",
+  "(4.5) (:1174-1178) is printed for all |x1| < mu with a strict inequality; at x1 = 0 it reads 0 < 0. It holds for x1 != 0, and nothing changes.",
+  "« By Dini's Theorem, the convergence is indeed uniform » (:1380) is said on the open cube, which is not compact. Dini gives it on compact subsets, and the segment [0, beta] e_1 is what is used. The conclusion is true on the open cube too: by (4.14) the h_{t0} have a common Lipschitz constant, f is Lipschitz, and the cube is totally bounded. A reason to add, not an error."
+ ],
+ "findings_note": "All three are matters of wording; no step of the proof fails.",
+ "questions": [],
+ "not_proved": [
+  "(4.10) without hypotheses on N: TwoEnds.image_Jminus_inter_subset (audit) reduces it to Prop 3.11 in its causal form, the hypothesis hnull",
+  "Step 2 (TIFs, angles, (4.11))",
+  "(done by the audit: flrwHyp_isCauchyTime, t is a Cauchy time function for K = -1)"
+ ],
+ "consumers_need": [
+  "T-loc-flrw-hyperbolic-inextendible: exists_chartTwoEnds with S a level of t; D1, D2 for the two applications of Iplus_inter_Iminus_subset_of_agreesOn; notMem_Jminus; exists_short_curves_off",
+  "a pin bump of lean-causal to have Causal.ChartReentry; the term below was checked against a private copy of its source, and proves (4.10) for the set-up from hnull:\n/-- (4.10) for the set-up, from T-abs-chart-reentry, with `IsPastBoundaryChart.data`. -/\ntheorem fit [IsManifold 𝓘(ℝ, E') ∞ M] [T2Space M] [T2Space N] (hδ : δ ≤ coneDelta d) (hσ : TimeOrientation.IsChartOrientation ψ σ) (hd : 0 < d) (hr : ∀ y ∈ spaceCube d ε₁, ‖y‖ ≤ 297 / 1000 * ε₀)\n    (hG : τ.causality.GloballyHyperbolic) (hT : τ.causality.Tarentin) (hC : τ.causality.CausallyArcConnected) (hpu : τ.causality.PushUp)\n    (hnull : ∀ x, τ.causality.le (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) x e.s → τ.causality.lt ⊤ x e.s → τ.causality.lt (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) x e.s) :\n    ι '' τ.causality.Jminus ⊤ {e.r} ∩ ι '' τ.causality.Jminus (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) {e.s} ∩\n      σ.ambientCausality.Jplus (chartDomain ψ) {ψ.symm (flowPoint (-e.α) (0 : EuclideanSpace ℝ (Fin d)))} ⊆\n        ι '' τ.causality.Jminus (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) {e.r} :=\n  Causal.image_Jminus_inter_subset_of_pastBoundaryChartData X.isOpenEmbedding hG hT hC hpu (h.data hδ hσ hd X hr)\n    (fun U hU x y ↦ h.lt_iff hσ X hU x y) (fun x hx ↦ h.notMem_frontier X x hx) (h.le_ambient_of_le hσ X) e.r_mem\n    (σ.ambientCausality.lt_mono h.aboveGraph_le e.r_lt_s) e.closure_subset hnull\n",
+  "T-loc-flrw-hyperbolic-distance: the length here is the integral over [0,1] of sqrt(g(velocityOn c (Icc 0 1) v, same))"
+ ],
+ "changes_wanted_elsewhere": [
+  "docstring of Lorentz/PastBoundaryChart/ConvexChart.lean, « The outer cone is for ≪, not for ≤ »: the form for ≤ is now IsNearChart.eq_or_sub_mem_conePlus_of_le"
+ ],
+ "kb_proposals": [
+  {
+   "number": "0097",
+   "title": "To follow the Cauchy slices of a spacetime up to a past boundary graph, take the time function in the chart, not the slices",
+   "text": "Let F be the time function read in a past boundary chart, over the graph of f. (1) dF(e_0) > 0, because e_0 is future timelike there, so x -> (F(x), x') is a local diffeomorphism, injective because F increases on the vertical lines; contMDiffAt_of_leftInvOn gives at once that the slice is the graph of a smooth u_t. (2) A vector in the kernel of dF is not causal, so |x_0| < sqrt 2 |x'|, already with the cones of coneDelta (39 |x'|^2 <= 25 x_0^2 is timelike): the printed freedom in delta is not needed. (3) Each vertical line, read in N, has no past end point, so it takes every value of T below T(eps0/20, 0): one threshold t_1 for all lines. (4) u_t -> f only needs T > 0 and monotonicity; the uniformity on compacts is IsCompact.induction_on. Lengths: prove a pointwise bound on g(c', c'), then intervalIntegral.norm_integral_le_of_norm_le_const, which asks no integrability. A curve bounded through sqrt(g(c', c')) must also be shown spacelike, since sqrt of a negative number is 0."
+  }
+ ],
+ "notes": "Lean: simp rewrites flowPoint s ((0 : EuclideanSpace _ _)) to flowPoint s 0 and then spacePart_flowPoint does not fire; use rw, or a local simp lemma spacePart (flowPoint s y) = WithLp.toLp 2 y."
+}

@@ -1,0 +1,294 @@
+{
+ "target": "T-loc-c0-chart-two-ends",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.ChartTwoEnds; the seven files with -DwarningAsError=true; Probe.lean reproduces probe.log (15 declarations). The edited files, at their final module names, were compiled in /tmp with warningAsError, then the edited probe (18 declarations, standard axioms) and the edited root Lorentz.lean: no name clashes. Not run: make check."
+ },
+ "checks": {
+  "Step 1, quantifiers": "δ is any in ]0, 7/(32(d+1))], chosen first; then the chart of Proposition 2.5, ε₀, and ε₁ so small that |y| ≤ 0.297 ε₀ on the base, which is the form (4.4) takes; then α ≤ min(ε₀/10, ε₁/5); then β ≤ α/4 and below the μ of (4.5). The order of the print. p̃ is in a given neighbourhood of any past boundary point.",
+  "constants": "With slopes 0.66 inside and 1.25 outside, |f| ≤ |b|/20 on the segment: (4.6) needs β < 0.66(α - β/20) and β ≤ 0.66(α - β/10), true for α ≥ 4β. (4.7): a relation would give β < 1.25 · 0.15 β, false. (4.8): β + b < 1.25(β/10 + b/20), false. The strip of height β/10 is between t̃ and s̃. (4.14): a vector with 39|x'|² ≤ 25 x₀² is time-like, so |∂h| < √(39/25) < √2. All survive. The docstring's « slopes as near to 1 as wanted » for the print is wrong: they are 1/√2 and √2 (finding 1).",
+  "TwoEnds": "(4.5) for 0 < |b| ≤ β; (4.6); (4.7) as two non-inclusions, which give non-emptiness; (4.8) as disjointness; the closure of J⁺(t̃) ∩ J⁻(s̃) compact and in the chart, for g̃ itself: smaller than the print's for g̃_w, and what the re-entry theorem asks. Both curves pass through s at 1/2 and end at p̃, q̃; read in N they have no past end point, because the ends are off ι(N). Two PastBoundaryChartData in one chart, at p̃ and at q̃. No field is vacuous: half_instance_twoEnds.",
+  "(4.9)": "Both curves from the boundary up to s included, and the strip with ε = β/10. As printed.",
+  "(4.10)": "The hypothesis hre is word for word the conclusion of Causal.image_Jminus_inter_subset_of_pastBoundaryChartData with C' the causality of the chart. Compiled at the present pin: TwoEnds.image_Jminus_inter_subset, from D₁, IsPastBoundaryChart.lt_iff, notMem_frontier, le_ambient_of_le, closure_subset. It is now in the edits, so (4.9) and (4.13) are conditional on N only: globally hyperbolic, push-up, and hnull. IsPastBoundaryChart.data serves as well as D₁.",
+  "Step 3": "exists_slices: over the graph, {T = t} is the graph of a smooth u t for all t below one threshold; the point of N with T = t on each vertical line is unique; (4.14) in every direction; strictly increasing in t; the limit. exists_short_curves: c smooth on [0, 1], T(c) = t, from a point of the first curve to a point of the second, both before s, in the strip. The length is ∫√g(ċ, ċ) for g of N; it is computed with g̃ through the isometry. ċ is shown space-like, so the square root is not a junk 0. C = ε₁(1 + √2)√(1 + δ) does not depend on t, T or β, and lengthBound_eq gives the printed form.",
+  "IsCauchyTime": "Smooth, positive, dT > 0 on the future causal vectors, every level t > 0 met once and without isolated point. Yes for K = -1: flrw_hyp_isCauchyHypersurface of Lorentz.FlrwHyperbolicModel gives it by flrwTime_isCauchyTime; compiled as flrwHyp_isCauchyTime, for a continuous and d ≥ 1, in the edits.",
+  "instance": "half_instance_twoEnds: {t < 0} in ℝ × S^d, time-reversed, T = -t, d ≥ 2; every hypothesis proved, conclusions without (4.10). Real. No instance of (4.10): disclosed.",
+  "finding on (4.8)": "Right and fair. Page 16 says « does not contain the set »; the second part of (4.9) needs that no point of the strip is in J⁻(r̃, Ũ_>). « does not intersect » is meant and is true.",
+  "finding on (4.5)": "Right; the same as in the audit of T-loc-c0-boundary-differentiable. To be sent once.",
+  "finding on Dini": "Right that Dini's theorem needs a compact set, but as written unfair: the uniform convergence on the open cube is true. By (4.14) the h_{t₀} have a common Lipschitz constant, f is Lipschitz, the cube is bounded: pointwise convergence is then uniform. A reason to add, not an error. Reworded.",
+  "duplication": "dataAt and exists_lift_above repeat parts of IsPastBoundaryChart.data and of exists_pastBoundaryChartData, for a general point of the graph; the old ones are the case y = 0 with another vertex. Not worth a change of the strict library. TimeOrientation.lt_of_lt_of_mfderiv_pos is used, not proved again.",
+  "scope": "git status: the dispatched files and the campaign directory. The other untracked files belong to T-loc-flrw-hyperbolic-null and T-loc-smooth-cauchy-causal."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean, « The slopes »",
+   "what": "The cones g̃_n, g̃_w of the print have slopes 1/√2 and √2, not « as near to 1 as wanted ».",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "what": "« not at the pin of this package » is no longer true, and (4.10) can be proved here from hypotheses on N.",
+   "fix": "edits: import Causal.ChartReentry, TwoEnds.image_Jminus_inter_subset"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "what": "What Step 2 takes from (4.7), that the futures of the two curves in N are not comparable, was left to the assembly, though it needs only TwoEnds and one-connectedness.",
+   "fix": "edits: TwoEnds.iUnion_Iplus_not_subset"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "what": "IsCauchyTime for K = -1, the case of Theorem 1.6, was missing; Lorentz.FlrwHyperbolicModel gives it.",
+   "fix": "edits: flrwHyp_isCauchyTime"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Slices.lean, exists_slices, and REPORT.json, third finding",
+   "what": "They do not say that the uniform convergence on the open cube is true.",
+   "fix": "edits, graduation"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.IsPastBoundaryChart.TwoEnds.image_Jminus_inter_subset",
+  "Lorentz.IsPastBoundaryChart.TwoEnds.mem_iUnion_iff (private)",
+  "Lorentz.IsPastBoundaryChart.TwoEnds.iUnion_Iplus_not_subset",
+  "Lorentz.WarpedProduct.flrwHyp_isCauchyTime",
+  "Lorentz.assembly (below, not in the edits)"
+ ],
+ "what_the_assembly_needs": {
+  "status": "The assembly of Theorem 1.6 was written and compiled with the edited files (standard axioms): theorem `assembly` below, for any N. Its text can go to T-loc-flrw-hyperbolic-inextendible.",
+  "already there for K = -1": [
+   "IsCauchyTime: flrwHyp_isCauchyTime",
+   "one-connected for ETT: flrw_hyp_futureOneConnected",
+   "globally hyperbolic: flrw_hyp_globallyHyperbolic",
+   "the setting and g ∈ C², to be concluded beside IsPastCkInextendible as in sbierski_theorem_1_5: flrwHyp_model"
+  ],
+  "from T-loc-flrw-hyperbolic-null": [
+   "PushUp: flrw_hyp_pushUp (or Metric.IsCkMetric.causality_pushUp, a of class C²)",
+   "hnull: flrw_hyp_hasLocalNullCones, which has exactly this form"
+  ],
+  "from -tifs and -distance together": "the hypothesis H of `assembly`, for T = t. Nothing else is missing.",
+  "T-loc-flrw-hyperbolic-tifs, form consumed": "For γ with IsPiecewiseTimelike ∞ (Ioc 0 1) γ and ∀ x, ¬ IsPastEnd (Ioc 0 1) γ x (not parametrised by t; the end is at 0): either ⋃ t ∈ Ioc 0 1, I⁺(γ t) = univ, or the direction ‖x‖⁻¹ • x of the space part of γ tends to a unit vector ω as s → 0+. And for two such curves of the second kind with the same ω, one of the two unions is contained in the other. So: two unions, neither contained in the other, give limits ω₁ ≠ ω₂. The unions are over Ioc 0 1, as in TwoEnds.iUnion_Iplus_not_subset. The limits of u and r are in the print; the assembly does not use them.",
+  "T-loc-flrw-hyperbolic-distance, form consumed": "For two such curves with limits ω₁ ≠ ω₂ and any point q: ∀ K, ∃ t₀ > 0, ∀ t ∈ ]0, t₀[, for every c smooth on Icc 0 1 with T(c v) = t and c v ∉ J⁻(q) on it, c 0 ∈ γ₁ '' Ioc 0 1, c 1 ∈ γ₂ '' Ioc 0 1: K < ∫₀¹ √(g(ċ, ċ)), ċ = Metric.velocityOn c (Icc 0 1). The centre of the angles must be the same as in -tifs (the point 0 of the chart of ℍ^d; q is arbitrary, and J⁻(q) contains J⁻((t_p, 0)) for some t_p). It is a lower bound for each curve, not a statement on an infimum: if pathEDist of Lorentz.SpacelikeDiameter is preferred, a bridge to this integral is needed. That the γᵢ avoid J⁻(q) is not needed: c does, ends included.",
+  "order": "T(γ s) → 0 as s → 0+ along such a curve is needed inside -distance, to pass from the limit in s to small t; IsCauchyTime.exists_eq gives it with monotonicity."
+ },
+ "assembly_lean": "import Lorentz.ChartTwoEnds\nopen Set Lorentz Topology Module\nopen scoped Manifold ContDiff\nset_option maxSynthPendingDepth 3\nnamespace Lorentz\nuniverse u u' v v'\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : Type v} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]\n  {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {M : Type v'} [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') 1 M]\n  {gN : Metric E N} {gM : Metric E' M} {ι : N → M} {l k : ℕ∞} {τ : TimeOrientation gN} {T : N → ℝ}\n\n/-- The assembly of Theorem 1.6 from what is missing: `H` is Prop 3.8 followed by Prop 3.13, in the form consumed; `hnull` is Prop 3.11. -/\ntheorem assembly (X : τ.IsExtensionOfClass gM l k ι) (hd2 : 3 ≤ finrank ℝ E) (hT : τ.IsCauchyTime T) (hfoc : τ.causality.FutureOneConnected) (hG : τ.causality.GloballyHyperbolic) (hpu : τ.causality.PushUp)\n    (hnull : ∀ (U : TopologicalSpace.Opens N) (x y : N), τ.causality.le U x y → τ.causality.lt ⊤ x y → τ.causality.lt U x y)\n    (H : ∀ (γ₁ γ₂ : ℝ → N) (q : N), τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →\n      (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t}) → (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t}) →\n      ∀ K : ℝ, ∃ t₀ > 0, ∀ t ∈ Ioo 0 t₀, ∀ c : ℝ → N, ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ c (Icc 0 1) → (∀ v ∈ Icc (0 : ℝ) 1, T (c v) = t ∧ c v ∉ τ.causality.Jminus ⊤ {q}) →\n        c 0 ∈ γ₁ '' Ioc 0 1 → c 1 ∈ γ₂ '' Ioc 0 1 → K < ∫ v in (0 : ℝ)..1, √(gN.val (c v) (Metric.velocityOn (E := E) c (Icc 0 1) v) (Metric.velocityOn (E := E) c (Icc 0 1) v))) :\n    τ.pastBoundary gM ι = ∅ := by\n  refine eq_empty_of_forall_notMem fun q hq ↦ ?_\n  haveI := X.setting.smooth\n  haveI := X.setting_source.t2\n  obtain ⟨d, hd⟩ : ∃ d, finrank ℝ E' = d + 1 := Nat.exists_eq_succ_of_ne_zero (by have := X.finrank_eq; omega)\n  have hd' : 2 ≤ d := by have := X.finrank_eq; omega\n  obtain ⟨p, f, ε₀, ε₁, ψ, h, σ, -, hσ, hr, ⟨e⟩⟩ := exists_chartTwoEnds X hd hd' (hT.preperfect 1 one_pos) (hT.isMetOnce 1 one_pos) hq (coneDelta_pos d) le_rfl Filter.univ_mem ⟨0, by omega⟩\n  obtain ⟨h1, h2⟩ := e.iUnion_Iplus_not_subset le_rfl hσ hfoc\n  obtain ⟨t₁, ht₁, h3⟩ := e.exists_short_curves_off le_rfl hσ hr hT (e.image_Jminus_inter_subset hσ hG τ.causality_tarentin τ.causality_causallyArcConnected hpu fun x ↦ hnull _ x _)\n  obtain ⟨t₀, ht₀, h4⟩ := H e.γ₁ e.γ₂ e.r e.timelike₁ e.timelike₂ e.noEnd₁ e.noEnd₂ h1 h2 (lengthBound (coneDelta d) ε₁)\n  have h5 : min t₀ t₁ / 2 ∈ Ioo 0 (min t₀ t₁) := ⟨half_pos (lt_min ht₀ ht₁), half_lt_self (lt_min ht₀ ht₁)⟩\n  obtain ⟨c, c1, c2, ⟨a, ha, c3⟩, ⟨b, hb, c4⟩, -, c5⟩ := h3 _ ⟨h5.1, h5.2.trans_le (min_le_right _ _)⟩\n  exact (h4 _ ⟨h5.1, h5.2.trans_le (min_le_left _ _)⟩ c c1 c2 ⟨a, ⟨ha.1, by linarith [ha.2]⟩, c3.symm⟩ ⟨b, ⟨hb.1, by linarith [hb.2]⟩, c4.symm⟩).not_ge c5\n#print axioms assembly\nend Lorentz\n",
+ "for_the_author": [
+  "2312.07443, page 16, (4.8): « does not contain the set » should be « does not intersect the set »; (4.9) uses the second.",
+  "2312.07443, page 18: « By Dini's Theorem » is on the open cube, which is not compact; the conclusion holds there by the common Lipschitz bound (4.14). A precision."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Points\n",
+   "new": "import LorentzScaffold.ChartTwoEnds.Points\nimport Causal.ChartReentry\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "# (4.9) from (4.10), and the hypotheses of the re-entry proposition (Sbierski 2312.07443, § 4.2)",
+   "new": "# (4.10), (4.9), and the futures of the two curves (Sbierski 2312.07443, § 4.2)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "of the strict module `Causal.ChartReentry` (T-abs-chart-reentry; not at the pin of this package), which needs more on `N` than\nglobal hyperbolicity.",
+   "new": "of `Causal.ChartReentry`, which needs more on `N` than\nglobal hyperbolicity."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "* **`TwoEnds.notMem_Jminus`**: if (4.10) holds,",
+   "new": "* **`TwoEnds.image_Jminus_inter_subset`**: (4.10) for the set-up. What is asked of `N` is global hyperbolicity, `Tarentin`, `CausallyArcConnected`, `PushUp`, and that a point `x ≤ s` of `Ũ_>` with `x ≪ s` in `N` has `x ≪ s` in `Ũ_>`.\n* **`TwoEnds.iUnion_Iplus_not_subset`**: the beginning of Step 2 (`:1231–1248`): for `N` future one-connected, of the futures of the two curves in `N` neither is contained in the other.\n* **`TwoEnds.notMem_Jminus`**: if (4.10) holds,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "variable [IsManifold 𝓘(ℝ, E') ∞ M] (hδ : δ ≤ coneDelta d) (hσ : TimeOrientation.IsChartOrientation ψ σ)\ninclude hδ hσ\n",
+   "new": "/-- **(4.10) for the set-up** (`:1276–1286`), from `Causal.image_Jminus_inter_subset_of_pastBoundaryChartData`: `N` is globally hyperbolic, tarentin, causally arc-connected, with push-up, and `≪` of `N` and of `Ũ_>` agree on\nthe pairs of `≤` of `Ũ_>` that end at `s` (`hnull`; the print has Proposition 3.11). -/\ntheorem image_Jminus_inter_subset (hσ : TimeOrientation.IsChartOrientation ψ σ) (hG : τ.causality.GloballyHyperbolic) (hT : τ.causality.Tarentin) (hC : τ.causality.CausallyArcConnected) (hpu : τ.causality.PushUp)\n    (hnull : ∀ x, τ.causality.le (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) x e.s → τ.causality.lt ⊤ x e.s → τ.causality.lt (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) x e.s) :\n    ι '' τ.causality.Jminus ⊤ {e.r} ∩ ι '' τ.causality.Jminus (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) {e.s} ∩\n      σ.ambientCausality.Jplus (chartDomain ψ) {ψ.symm (flowPoint (-e.α) (0 : EuclideanSpace ℝ (Fin d)))} ⊆\n        ι '' τ.causality.Jminus (Causal.preimageOpens X.isOpenEmbedding.continuous h.aboveGraph) {e.r} := by\n  haveI := X.setting_source.t2\n  have key : ∀ V : Opens M, V = h.aboveGraph → e.D₁.inside = V → _ := fun V hV hD ↦\n    Causal.image_Jminus_inter_subset_of_pastBoundaryChartData (C' := σ.ambientCausality) (r := e.r) (s := e.s) (t := ψ.symm (flowPoint (-e.α) (0 : EuclideanSpace ℝ (Fin d)))) X.isOpenEmbedding hG hT hC hpu e.D₁\n      (fun U hU x y ↦ h.lt_iff hσ X (hU.trans (hD.trans hV).le) x y) (fun x hx ↦ by rw [hD, hV]; exact h.notMem_frontier X x hx)\n      (fun x y hxy ↦ h.le_ambient_of_le hσ X x y (by rwa [hD, hV] at hxy)) (by rw [hD, hV]; exact e.r_mem) (σ.ambientCausality.lt_mono h.aboveGraph_le e.r_lt_s) e.closure_subset\n      (by rw [hD, hV]; exact hnull)\n  have h1 := key _ rfl e.inside₁\n  rwa [e.inside₁] at h1\n\n/-- A point of the chart in the future of `z` and in the past of `s̃` is in `ι(N)`, in the future of a point of the curve; and conversely, for `N` future one-connected. -/\nprivate theorem mem_iUnion_iff [IsManifold 𝓘(ℝ, E') ∞ M] (hδ : δ ≤ coneDelta d) (hσ : TimeOrientation.IsChartOrientation ψ σ) (hfoc : τ.causality.FutureOneConnected) {z : M}\n    (D : σ.ambientCausality.PastBoundaryChartData X.rangeOpens (chartDomain ψ) z) (hD : D.inside = h.aboveGraph) (hs₀ : D.s₀ = 1 / 2) (hDs : D.curve (1 / 2) = ι e.s) {γ : ℝ → N}\n    (hγ : ∀ t ∈ Ioc (0 : ℝ) 1, ι (γ t) = D.curve t) :\n    (∀ m, σ.ambientCausality.lt (chartDomain ψ) z m → σ.ambientCausality.lt (chartDomain ψ) m (ι e.s) → ∃ n, ι n = m ∧ n ∈ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ t}) ∧\n      ∀ n, n ∈ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ t} → τ.causality.lt ⊤ n e.s → σ.ambientCausality.lt (chartDomain ψ) z (ι n) := by\n  haveI := X.setting.t2\n  have hC := τ.causality_causallyArcConnected\n  have hcurve : ∀ a ∈ Ioc (0 : ℝ) 1, ∀ b ∈ Ioc (0 : ℝ) 1, a < b → τ.causality.lt ⊤ (γ a) (γ b) := fun a ha b hb hab ↦ by\n    have h1 := D.chronalCurveOn.lt_of_lt ha.1.le hab hb.2\n    refine τ.causality.lt_mono le_top ((h.lt_iff hσ X le_rfl _ _).2 ?_)\n    rw [hγ a ha, hγ b hb]\n    exact h.lt_aboveGraph hδ hσ (hD ▸ D.curve_mem a ha) h1\n  constructor\n  · intro m hzm _\n    -- a point of the curve near `z` is in the past of `m`\n    have hc := (Causal.CurveOn.continuousOn σ.ambientCausality.isRelFamily_lt D.chronalCurveOn) 0 (by simp)\n    have h1 : ∀ᶠ t in 𝓝[Icc 0 1] (0 : ℝ), σ.ambientCausality.lt (chartDomain ψ) (D.curve t) m :=\n      hc ((σ.ambientCausality.isOpen_lt_left (chartDomain ψ) m).mem_nhds (by rw [D.curve_zero]; exact hzm))\n    have h2 : ∀ᶠ t in 𝓝[>] (0 : ℝ), t ∈ Ioc (0 : ℝ) 1 := Ioc_mem_nhdsGT zero_lt_one\n    obtain ⟨t, h3, ht⟩ := ((h1.filter_mono (nhdsWithin_le_of_mem (mem_of_superset (Ioc_mem_nhdsGT zero_lt_one) Ioc_subset_Icc_self))).and h2).exists\n    have h4 := h.lt_aboveGraph hδ hσ (hD ▸ D.curve_mem t ht) h3\n    obtain ⟨n, rfl⟩ := h.aboveGraph_subset_range (σ.ambientCausality.lt_mem_right h4)\n    refine ⟨n, rfl, mem_iUnion₂.2 ⟨t, ht, Causal.Precausality.mem_Iplus_singleton.2 (τ.causality.lt_mono le_top ((h.lt_iff hσ X le_rfl _ _).2 (by rw [hγ t ht]; exact h4)))⟩⟩\n  · intro n hn hns\n    obtain ⟨t, ht, h1⟩ := mem_iUnion₂.1 hn\n    have h1 := Causal.Precausality.mem_Iplus_singleton.1 h1\n    -- an earlier point of the curve\n    set a := min (t / 2) (1 / 4) with ha\n    have ha0 : 0 < a := lt_min (half_pos ht.1) (by norm_num)\n    have ha1 : a < t := (min_le_left _ _).trans_lt (half_lt_self ht.1)\n    have ha2 : a < 1 / 2 := (min_le_right _ _).trans_lt (by norm_num)\n    have haI : a ∈ Ioc (0 : ℝ) 1 := ⟨ha0, by linarith⟩\n    have h2 := τ.causality.lt_trans (hcurve a haI t ht ha1) h1\n    have hne : range ι ≠ univ := fun h0 ↦ D.not_mem (show z ∈ range ι from h0 ▸ mem_univ z)\n    haveI : Nonempty N := ⟨n⟩\n    have hext := Causal.isSpacetimeExtension_pushLocal (CN := τ.causality) X.isOpenEmbedding hne\n    have hag := Causal.pushLocal_extend_chronologyAgreesOn (CN := τ.causality) X.isOpenEmbedding (D.inside_le.trans inf_le_left) fun U hU x y ↦ h.lt_iff hσ X (hU.trans hD.le) x y\n    have hW : ∀ x y : N, τ.causality.lt ⊤ x y → ((τ.causality.pushLocal X.isOpenEmbedding).extend).lt X.rangeOpens (ι x) (ι y) := fun x y hxy ↦ by\n      refine (Causal.LocalCausality.extend_lt_iff (L := τ.causality.pushLocal X.isOpenEmbedding) le_rfl).2 ⟨x, y, rfl, rfl, ?_⟩\n      convert hxy\n      ext x; simp [Causal.preimageOpens]\n    have h3 := D.Iplus_inter_Iminus_subset_of_agreesOn (hext.causallyArcConnectedOn hC) (hext.futureOneConnectedOn hfoc) hag\n      (hag.Iplus_subset_inside (hext.causallyArcConnectedOn hC) (A := D.inside) (fun w hw ↦ by\n        by_contra h0\n        obtain ⟨x, rfl⟩ := hw.1.2\n        refine h.notMem_frontier X x hw.2 (hD ▸ ?_)\n        exact ⟨hw.1.1, by rwa [D.inside.isOpen.interior_eq]⟩) fun x hx ↦ (D.futureClosed x hx).trans Causal.Precausality.Iplus_subset_carrier) (s := a) ⟨ha0, by rw [hs₀]; exact ha2⟩\n      (a := ι n) ⟨Causal.Precausality.mem_Iplus_singleton.2 (by rw [← hγ a haI]; exact hW _ _ h2), Causal.Precausality.mem_Iminus_singleton.2 (by rw [hs₀, hDs]; exact hW _ _ hns)⟩\n    exact Causal.Precausality.mem_Iplus_singleton.1 h3.1\n\n/-- **The first conclusion of Step 2** (`:1231–1248`): if `N` is future one-connected, of the futures `⋃ I⁺(γᵢ(t), N)` of the two curves neither is contained in the other. -/\ntheorem iUnion_Iplus_not_subset [IsManifold 𝓘(ℝ, E') ∞ M] (hδ : δ ≤ coneDelta d) (hσ : TimeOrientation.IsChartOrientation ψ σ) (hfoc : τ.causality.FutureOneConnected) :\n    ¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {e.γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {e.γ₂ t} ∧\n      ¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {e.γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {e.γ₁ t} := by\n  obtain ⟨a1, a2⟩ := e.mem_iUnion_iff hδ hσ hfoc e.D₁ e.inside₁ e.s₀₁ e.top₁ e.lift₁\n  obtain ⟨b1, b2⟩ := e.mem_iUnion_iff hδ hσ hfoc e.D₂ e.inside₂ e.s₀₂ e.top₂ e.lift₂\n  have hback : ∀ n, σ.ambientCausality.lt (chartDomain ψ) (ι n) (ι e.s) → ι n ∈ h.aboveGraph → τ.causality.lt ⊤ n e.s := fun n hn hV ↦\n    τ.causality.lt_mono le_top ((h.lt_iff hσ X le_rfl _ _).2 (h.lt_aboveGraph hδ hσ hV hn))\n  have hV : ∀ {z : M} (D : σ.ambientCausality.PastBoundaryChartData X.rangeOpens (chartDomain ψ) z), D.inside = h.aboveGraph → ∀ m, σ.ambientCausality.lt (chartDomain ψ) z m → m ∈ h.aboveGraph := fun {z} D hD m hm ↦ by\n    have hc := (Causal.CurveOn.continuousOn σ.ambientCausality.isRelFamily_lt D.chronalCurveOn) 0 (by simp)\n    have h1 : ∀ᶠ t in 𝓝[Icc 0 1] (0 : ℝ), σ.ambientCausality.lt (chartDomain ψ) (D.curve t) m :=\n      hc ((σ.ambientCausality.isOpen_lt_left (chartDomain ψ) m).mem_nhds (by rw [D.curve_zero]; exact hm))\n    obtain ⟨t, h3, ht⟩ := ((h1.filter_mono (nhdsWithin_le_of_mem (mem_of_superset (Ioc_mem_nhdsGT zero_lt_one) Ioc_subset_Icc_self))).and (Ioc_mem_nhdsGT zero_lt_one)).exists\n    exact σ.ambientCausality.lt_mem_right (h.lt_aboveGraph hδ hσ (hD ▸ D.curve_mem t ht) h3)\n  constructor\n  · intro hsub\n    refine e.not_subset₁ fun m hm ↦ ⟨Causal.Precausality.mem_Iplus_singleton.2 ?_, hm.2⟩\n    have h1 := Causal.Precausality.mem_Iplus_singleton.1 hm.1\n    have h2 := Causal.Precausality.mem_Iminus_singleton.1 hm.2\n    obtain ⟨n, rfl, hn⟩ := a1 m h1 h2\n    exact b2 n (hsub hn) (hback n h2 (hV _ e.inside₁ _ h1))\n  · intro hsub\n    refine e.not_subset₂ fun m hm ↦ ⟨Causal.Precausality.mem_Iplus_singleton.2 ?_, hm.2⟩\n    have h1 := Causal.Precausality.mem_Iplus_singleton.1 hm.1\n    have h2 := Causal.Precausality.mem_Iminus_singleton.1 hm.2\n    obtain ⟨n, rfl, hn⟩ := b1 m h1 h2\n    exact a2 n (hsub hn) (hback n h2 (hV _ e.inside₂ _ h1))\n\nvariable [IsManifold 𝓘(ℝ, E') ∞ M] (hδ : δ ≤ coneDelta d) (hσ : TimeOrientation.IsChartOrientation ψ σ)\ninclude hδ hσ\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "It is not proved here: it needs\nthe hypotheses of that theorem on `N`. -/",
+   "new": "`image_Jminus_inter_subset`\ngives it, with the hypotheses of that theorem on `N`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/ShortCurves.lean",
+   "old": "(see `TwoEnds.notMem_Jminus`): the curves",
+   "new": "(see `TwoEnds.image_Jminus_inter_subset`): the curves"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Slices.lean",
+   "old": "The print has « By Dini's Theorem, the convergence is indeed uniform », on the open cube; the compact form is what it uses. -/",
+   "new": "The print has « By Dini's Theorem, the convergence is indeed uniform », on the open cube. That is true too, by\n   (4.14): the `u t` and `f` have a common Lipschitz constant and the cube is totally bounded; Dini's theorem alone gives the compact subsets, and a segment is what is used. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "and the print's have slopes as near to 1 as wanted. (4.6)–(4.8) hold with these,",
+   "new": "and the print's `g̃_n`, `g̃_w` have `1/√2` and `√2`. (4.6)–(4.8) hold with the first two,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "* Step 2 is not here: nothing on TIFs, on limit angles or on Prop 3.13. (4.10) is a hypothesis of `TwoEnds.notMem_Jminus` and of `exists_short_curves_off`, and of no other statement; it is the conclusion of\n  `Causal.image_Jminus_inter_subset_of_pastBoundaryChartData`.",
+   "new": "* Of Step 2 only its beginning is here, `TwoEnds.iUnion_Iplus_not_subset`: nothing on limit angles or on Prop 3.13. (4.10) is a hypothesis of `TwoEnds.notMem_Jminus` and of `exists_short_curves_off`, and of no other\n  statement; `TwoEnds.image_Jminus_inter_subset` proves it from hypotheses on `N`, one of which, on the null cones, is Proposition 3.11 for `K = -1` and is not proved here."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "* The uniform convergence is on the compact subsets of the base, not on the open cube.",
+   "new": "* The uniform convergence is stated on the compact subsets of the base, not on the open cube, where it holds too."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "`ChartTwoEnds.Reentry`: (4.9) from (4.10).",
+   "new": "`ChartTwoEnds.Reentry`: (4.10), (4.9), and the futures of the two curves in `N`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "old": "import Lorentz.FlrwInextendible\n",
+   "new": "import Lorentz.FlrwInextendible\nimport Lorentz.FlrwHyperbolicModel\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "old": "`flrwSphere_isCauchyTime`: it is so for the sphere.",
+   "new": "`flrwSphere_isCauchyTime`: it is so for the sphere.\n  `flrwHyp_isCauchyTime`: and for `K = -1`, the spacetimes of Theorem 1.6."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "old": "private theorem fact_dim (d : ℕ)",
+   "new": "/-- **The FLRW spacetimes with `K = -1` have a Cauchy time function**, `T = t`: those of Theorem 1.6, `d ≥ 1`, `a > 0` continuous. -/\ntheorem flrwHyp_isCauchyTime {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (hd : 1 ≤ finrank ℝ V) {a : ℝ → ℝ} (ha : ContinuousOn a posLine) (ha0 : ∀ t ∈ posLine, 0 < a t) :\n    (flrwHyp V ha ha0).IsCauchyTime fun x : posLine × V ↦ x.1.1 :=\n  flrwTime_isCauchyTime (by rw [finrank_prod, finrank_self]; omega) fun t₀ ↦ flrw_hyp_isCauchyHypersurface ordConnected_posLine hd t₀\n\nprivate theorem fact_dim (d : ℕ)"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Examples\n",
+   "new": "import Lorentz.ChartTwoEnds.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Points.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Cones\n",
+   "new": "import Lorentz.ChartTwoEnds.Cones\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Points\n",
+   "new": "import Lorentz.ChartTwoEnds.Points\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Slices.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Reentry\n",
+   "new": "import Lorentz.ChartTwoEnds.Reentry\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/ShortCurves.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.Slices\n",
+   "new": "import Lorentz.ChartTwoEnds.Slices\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds.ShortCurves\n",
+   "new": "import Lorentz.ChartTwoEnds.ShortCurves\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/Probe.lean",
+   "old": "import LorentzScaffold.ChartTwoEnds\n",
+   "new": "import Lorentz.ChartTwoEnds\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/Probe.lean",
+   "old": "#print axioms IsPastBoundaryChart.TwoEnds.notMem_Jminus\n",
+   "new": "#print axioms IsPastBoundaryChart.TwoEnds.image_Jminus_inter_subset\n#print axioms IsPastBoundaryChart.TwoEnds.iUnion_Iplus_not_subset\n#print axioms IsPastBoundaryChart.TwoEnds.notMem_Jminus\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/Probe.lean",
+   "old": "#print axioms WarpedProduct.flrwSphere_isCauchyTime\n",
+   "new": "#print axioms WarpedProduct.flrwSphere_isCauchyTime\n#print axioms WarpedProduct.flrwHyp_isCauchyTime\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/REPORT.json",
+   "old": "Dini gives it on compact subsets, and the segment [0, beta] e_1 is what is used.",
+   "new": "Dini gives it on compact subsets, and the segment [0, beta] e_1 is what is used. The conclusion is true on the open cube too: by (4.14) the h_{t0} have a common Lipschitz constant, f is Lipschitz, and the cube is totally bounded. A reason to add, not an error."
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/REPORT.json",
+   "old": "\"(4.10) itself: hypothesis of two corollaries, conclusion of the strict lean-causal theorem, not at this package's pin\"",
+   "new": "\"(4.10) without hypotheses on N: TwoEnds.image_Jminus_inter_subset (audit) reduces it to Prop 3.11 in its causal form, the hypothesis hnull\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-chart-two-ends/REPORT.json",
+   "old": "\"that t is a Cauchy time function for the K = -1 model: flrwTime_isCauchyTime reduces it to its slices being Cauchy hypersurfaces\"",
+   "new": "\"(done by the audit: flrwHyp_isCauchyTime, t is a Cauchy time function for K = -1)\""
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.BoundaryDifferentiable\n",
+   "new": "import Lorentz.BoundaryDifferentiable\nimport Lorentz.ChartTwoEnds\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/PastBoundaryChart/ConvexChart.lean",
+   "old": "* The outer cone is for `≪`, not for `≤`.\n",
+   "new": "* The outer cone is for `≪`; for `≤` it is `IsNearChart.eq_or_sub_mem_conePlus_of_le` (`Lorentz/ChartTwoEnds/Cones.lean`).\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.BoundaryDifferentiable` |",
+   "new": "| `Lorentz.ChartTwoEnds.*` | the chart geometry of the proof of Theorem 1.6 of Sbierski 2312.07443 (§ 4.2, Steps 1 and 3), for any extension with a past boundary point, dimension `d + 1 ≥ 3`: two boundary points in one chart whose futures are not comparable, in the chart and, for a future one-connected spacetime, in the spacetime (`exists_chartTwoEnds`, `TwoEnds.iUnion_Iplus_not_subset`); the slices of a Cauchy time function are graphs of slope less than `√2` that tend to the boundary (`exists_slices`); the two curves are joined in the slices by curves of bounded length, off `J⁻(r)` if (4.10) holds (`exists_short_curves`, `exists_short_curves_off`); (4.10) from a hypothesis on null cones; `t` is a Cauchy time function of FLRW spacetimes, `K = 1` and `K = -1`. Not Theorem 1.6 |\n| `Lorentz.BoundaryDifferentiable` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "move the one there is: `IsFutureBoundaryChart.recenter` (`Lorentz/BoundaryDifferentiable.lean`).\n",
+   "new": "move the one there is: `IsFutureBoundaryChart.recenter` (`Lorentz/BoundaryDifferentiable.lean`).\n  The slices of a spacetime near its past boundary are those of a time function, `TimeOrientation.IsCauchyTime` (`Lorentz/ChartTwoEnds/Slices.lean`): smooth, positive, every level Cauchy. In the chart they are graphs. The length of\n  a curve of a slice is the real integral of `√g(ċ, ċ)`, with `ċ` shown space-like, since the square root of a negative number is `0`.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n",
+   "new": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n| [0097](entries/0097-cauchy-slices-in-a-boundary-chart.md) | pattern | Cauchy slices near a past boundary: read the time function in the chart |\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0097-cauchy-slices-in-a-boundary-chart.md",
+   "content": "---\nid: 0097\ntitle: \"Cauchy slices near a past boundary: read the time function in the chart\"\nkind: pattern\ncreated: 2026-12-24\n---\n- Take the time function `F = T ∘ ι⁻¹ ∘ ψ⁻¹` over the graph of `f`, not the slices (`IsPastBoundaryChart.exists_time`, `Lorentz/ChartTwoEnds/Slices.lean`). `dF(e₀) > 0`, so `x ↦ (F(x), x')` has a smooth inverse (`contMDiffAt_of_leftInvOn`) and the slice is the graph of a smooth `u t`.\n- A vector of the kernel of `dF` is not causal, so `|x₀| < √2 |x'|`: the cones of `coneDelta` are enough (`39 |x'|² ≤ 25 x₀²` is time-like).\n- A vertical line, read in `N`, has no past end point, so it takes every value of `T` below `T(ε₀/20, 0)`: one threshold for all lines.\n- `u t → f` needs `T > 0` and monotonicity only. On compact sets: `IsCompact.induction_on`.\n- Lengths: bound `g(ċ, ċ)` pointwise, then `intervalIntegral.norm_integral_le_of_norm_le_const`, which asks no integrability. Show also that `ċ` is space-like: the square root of a negative number is `0`.\n- Two boundary points of one chart have two `PastBoundaryChartData` in it (`exists_dataAt`). To compare the futures in `N` of two curves that end there, compare the chronological diamonds in the chart and use `PastBoundaryChartData.Iplus_inter_Iminus_subset_of_agreesOn` with the causality of `N` carried by `pushLocal` (`TwoEnds.iUnion_Iplus_not_subset`).\n- `simp` rewrites `flowPoint s (0 : EuclideanSpace _ _)` to `flowPoint s 0`, and `spacePart_flowPoint` does not apply any more: use `rw`, or a local `simp` lemma for `spacePart d (flowPoint s y)` with `y` a function.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Cones.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/Cones.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Points.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/Points.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/Reentry.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Slices.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/Slices.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/ShortCurves.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/ShortCurves.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Examples.lean",
+   "to": "lean-lorentz/Lorentz/ChartTwoEnds/Examples.lean"
+  }
+ ],
+ "notes": [
+  "Order: edits, graduation, new_files, moves, build, then probe.log again: three more axiom lines.",
+  "graduation changes one line of docstring in Lorentz/PastBoundaryChart/ConvexChart.lean, which rebuilds the modules above it. It can be left out; its sentence is not false.",
+  "kb INDEX.md: the row 0097 is anchored on the row of 0096.",
+  "T-loc-flrw-hyperbolic-null has flrw_hyp_reentry, the same application for K = -1 and general data; no clash of names. Its instance a(t) = t, in Minkowski space, would also be an instance of (4.10) for TwoEnds: optional."
+ ]
+}

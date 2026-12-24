@@ -102,5 +102,6 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0094](entries/0094-causal-bubbles-of-a-holder-metric.md) | pattern | Causal bubbles of a Hölder metric: where K = I and where it is not |
 | [0095](entries/0095-flrw-with-negative-curvature.md) | pattern | FLRW with `K = -1`: the hyperboloid chart, the light cone, and where the regularity of `a` goes |
 | [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |
+| [0097](entries/0097-cauchy-slices-in-a-boundary-chart.md) | pattern | Cauchy slices near a past boundary: read the time function in the chart |
 | [0098](entries/0098-null-cones-of-open-sets.md) | pattern | The null hypothesis of `Causal.ChartReentry`, and null geodesics without cut points |
 | [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |

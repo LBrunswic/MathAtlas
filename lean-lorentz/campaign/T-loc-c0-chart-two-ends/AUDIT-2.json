@@ -1,0 +1,115 @@
+{
+ "target": "T-loc-c0-chart-two-ends",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [],
+ "subject": "Second reading of the Lean written by the auditor of round 1 and applied in the scaffold; assembly_lean of AUDIT-1 as a plan for Theorem 1.6. The rest of the target was not audited again.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.ChartTwoEnds (3849 jobs); Probe.lean: 15 declarations, standard axioms. With the edits below, on a copy in /tmp: the seven files with warningAsError, then assembly and assembly_hyp (below): propext, Classical.choice, Quot.sound."
+ },
+ "checks": {
+  "image_Jminus_inter_subset": "The application is right: V = h.aboveGraph = D₁.inside, C₀ = C' = the causality of g̃ in the chart, t = t̃ = (-α, 0). The chart hypotheses d, hagree, hfr, hnest, hr, hrs, hcl are all discharged. Left on N: hG, hT, hC, hpu, hnull; hT and hC hold for every time orientation (causality_tarentin, causality_causallyArcConnected), so they need not be asked (finding 1). hnull is asked at s only and in Ũ_> only, as in ChartReentry. J⁺(t̃) is for g̃, not g̃_w: a weaker (4.10) than the print, sufficient, because both curves and the strip are in J⁺(t̃) for g̃ (fields t_lt_p, t_lt_q, strip).",
+  "iUnion_Iplus_not_subset": "Right. It is « neither ⋃ I⁺(γ₁(τ), M) is contained in ⋃ I⁺(γ₂(τ), M), nor the other way around » (page 17). The union over ]0, 1] instead of the part up to s (]0, 1/2]) is the same set, earlier points having larger futures. The proof is the print's: the equality of the TIF cut by I⁻(s) with the diamond of the chart, by one-connectedness, then (4.7). mem_iUnion_iff proves the two inclusions; the converse uses an earlier point of the curve, so that n is in the open future of γ(a), a < 1/2.",
+  "not vacuous": "TwoEnds has an instance, half_instance_twoEnds. Its spacetime is ]-∞,0[ × S^d with a = 1, reversed, future one-connected for d ≥ 2 by flrw_sphere_futureOneConnected (any open set of times; the notion does not depend on the direction of time): the hypotheses of iUnion_Iplus_not_subset are met there. For image_Jminus_inter_subset no Lean instance; on paper a(t) = t, K = -1, in Minkowski space: a past boundary point exists, exists_chartTwoEnds gives e, and the three hypotheses on N are theorems.",
+  "flrwHyp_isCauchyTime": "Right: T = t on ]0,∞[ × V, d ≥ 1, a continuous; smooth, positive, dT > 0 on the causal vectors, levels met once and without isolated point (the dimension is at least 2).",
+  "docstrings": "True, with the changes of the edits; two line references were off.",
+  "the assembly": "Yes. With H, assembly gives ∂⁻ι(M) = ∅ for every extension of every class, that is IsPastCkInextendible 2 0, and 3 ≤ finrank E is d ≥ 2. Checked by compiling assembly_hyp: for K = -1, d ≥ 2, a > 0 of class C², every other hypothesis is a theorem of the package, and the conclusion has the four clauses of sbierski_theorem_1_5, in every universe. So the printed theorem is H for flrwHyp under NoParticleHorizons a and a(t) e^{∫_t^1 dt'/a} → ∞; a → 0 is not used. These two enter through H only.",
+  "H is the right hypothesis": "It is true under the hypotheses of Theorem 1.6, on paper. The two non-inclusions exclude case a) i), by b); equal directions are excluded by c), 1) and 2), the values uᵢ being comparable. Then Proposition 3.13. H does not ask Im γᵢ ⊆ M ∖ J⁻(q), which 3.13 prints: its proof does not use it, and the bound is on curves c that avoid J⁻(q), ends included. c 0 is the point of γ₁ at time t, which is unique. A smooth curve on [0, 1] in {T = t} is a case of the curves whose lengths have dist as infimum, and ∫√g(ċ,ċ) is its length. The curves are not parametrised by t; that is a change of parameter in -distance.",
+  "H as a pair of targets": "The forms given in AUDIT-1 for -tifs and -distance add up to H if both take directions from the same centre; the point 0 of the chart of ℍ^d is allowed, since Propositions 3.8 and 3.13 are for any p."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean, TwoEnds.image_Jminus_inter_subset",
+   "what": "hT and hC are asked of N and are theorems for every time orientation.",
+   "fix": "edits: removed, compiled"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean, TwoEnds.image_Jminus_inter_subset",
+   "what": "The docstring does not say that J⁺(t̃) is that of g̃, so that the statement is weaker than the printed (4.10).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean, mem_iUnion_iff",
+   "what": "« conversely » does not say what the converse is.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean, line references",
+   "what": "Step 2 up to the non-inclusion is :1229-1258, and (4.10) is :1283-1289.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean, SCOPE, and Reentry.lean, header",
+   "what": "The null hypothesis for K = -1 « is not proved here »: it is now in Lorentz.FlrwHyperbolicNull.",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "TwoEnds.image_Jminus_inter_subset without the hypotheses hT, hC",
+  "assembly with that change, and assembly_hyp, K = -1 with H as the only hypothesis left (assembly_lean below, not in the edits)"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "What is asked of `N` is global hyperbolicity, `Tarentin`, `CausallyArcConnected`, `PushUp`, and that a point `x ≤ s` of `Ũ_>` with `x ≪ s` in `N` has `x ≪ s` in `Ũ_>`.",
+   "new": "What is asked of `N` is global hyperbolicity, `PushUp`, and that a point `x ≤ s` of `Ũ_>` (`≤` in `Ũ_>`) with `x ≪ s` in `N` has `x ≪ s` in `Ũ_>`; the last holds for `K = -1`,\n  `WarpedProduct.flrw_hyp_hasLocalNullCones` (`Lorentz.FlrwHyperbolicNull`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "`N` is globally hyperbolic, tarentin, causally arc-connected, with push-up, and `≪` of `N` and of `Ũ_>` agree on\nthe pairs of `≤` of `Ũ_>` that end at `s` (`hnull`; the print has Proposition 3.11). -/",
+   "new": "`N` is globally hyperbolic, with push-up, and `≪` of `N` and of `Ũ_>` agree on\nthe pairs of `≤` of `Ũ_>` that end at `s` (`hnull`; the print has Proposition 3.11). `J⁺(t̃, Ũ)` is that of `g̃`, not of the wider `g̃_w`: less than the print, and enough for (4.9). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "(hG : τ.causality.GloballyHyperbolic) (hT : τ.causality.Tarentin) (hC : τ.causality.CausallyArcConnected) (hpu : τ.causality.PushUp)",
+   "new": "(hG : τ.causality.GloballyHyperbolic) (hpu : τ.causality.PushUp)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "X.isOpenEmbedding hG hT hC hpu e.D₁",
+   "new": "X.isOpenEmbedding hG τ.causality_tarentin τ.causality_causallyArcConnected hpu e.D₁"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "/-- A point of the chart in the future of `z` and in the past of `s̃` is in `ι(N)`, in the future of a point of the curve; and conversely, for `N` future one-connected. -/",
+   "new": "/-- A point of the chart in the future of `z` and in the past of `s̃` is in `ι(N)`, in the future in `N` of a point of the curve; and conversely, for `N` future one-connected, a point of `N` in the future of the curve and in\nthe past of `s` is in the future of `z` in the chart. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds.lean",
+   "old": "proves it from hypotheses on `N`, one of which, on the null cones, is Proposition 3.11 for `K = -1` and is not proved here.",
+   "new": "proves it for `N` globally hyperbolic, with push-up and a hypothesis on null cones, the causal form of Proposition 3.11; for `K = -1` the three are proved in\n  `Lorentz.FlrwHyperbolicModel` and `Lorentz.FlrwHyperbolicNull`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "the beginning of Step 2 (`:1231–1248`)",
+   "new": "the beginning of Step 2 (`:1229–1258`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "**The first conclusion of Step 2** (`:1231–1248`)",
+   "new": "**The first conclusion of Step 2** (`:1229–1258`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ChartTwoEnds/Reentry.lean",
+   "old": "**(4.10) for the set-up** (`:1276–1286`)",
+   "new": "**(4.10) for the set-up** (`:1283–1289`)"
+  }
+ ],
+ "graduation_of_AUDIT_1": {
+  "matches": true,
+  "detail": "All 17 old strings occur exactly once in the present files, after T-loc-flrw-hyperbolic-null and T-loc-smooth-cauchy-causal went in, and also after the edits above. The moves and the new file have free targets. The row 0097 falls between 0096 and 0098. The edits of AUDIT-1 are applied: do not apply them again, some old strings still occur.",
+  "optional": "REPORT.json, graduation 10: hnull is proved for K = -1, flrw_hyp_hasLocalNullCones."
+ },
+ "order": "edits of AUDIT-2, then graduation, new_files and moves of AUDIT-1.",
+ "assembly_lean": "import Lorentz.ChartTwoEnds\nimport Lorentz.FlrwHyperbolicNull\nopen Set Lorentz Topology Module\nopen scoped Manifold ContDiff\nset_option maxSynthPendingDepth 3\nnamespace Lorentz\nuniverse u u' v v'\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {N : Type v} [TopologicalSpace N] [ChartedSpace E N] [IsManifold 𝓘(ℝ, E) 1 N]\n  {E' : Type u'} [NormedAddCommGroup E'] [NormedSpace ℝ E'] {M : Type v'} [TopologicalSpace M] [ChartedSpace E' M] [IsManifold 𝓘(ℝ, E') 1 M]\n  {gN : Metric E N} {gM : Metric E' M} {ι : N → M} {l k : ℕ∞} {τ : TimeOrientation gN} {T : N → ℝ}\n\n/-- The assembly of Theorem 1.6 from what is missing: `H` is Prop 3.8 followed by Prop 3.13, in the form consumed; `hnull` is Prop 3.11. -/\ntheorem assembly (X : τ.IsExtensionOfClass gM l k ι) (hd2 : 3 ≤ finrank ℝ E) (hT : τ.IsCauchyTime T) (hfoc : τ.causality.FutureOneConnected) (hG : τ.causality.GloballyHyperbolic) (hpu : τ.causality.PushUp)\n    (hnull : ∀ (U : TopologicalSpace.Opens N) (x y : N), τ.causality.le U x y → τ.causality.lt ⊤ x y → τ.causality.lt U x y)\n    (H : ∀ (γ₁ γ₂ : ℝ → N) (q : N), τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →\n      (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t}) → (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t}) →\n      ∀ K : ℝ, ∃ t₀ > 0, ∀ t ∈ Ioo 0 t₀, ∀ c : ℝ → N, ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) ∞ c (Icc 0 1) → (∀ v ∈ Icc (0 : ℝ) 1, T (c v) = t ∧ c v ∉ τ.causality.Jminus ⊤ {q}) →\n        c 0 ∈ γ₁ '' Ioc 0 1 → c 1 ∈ γ₂ '' Ioc 0 1 → K < ∫ v in (0 : ℝ)..1, √(gN.val (c v) (Metric.velocityOn (E := E) c (Icc 0 1) v) (Metric.velocityOn (E := E) c (Icc 0 1) v))) :\n    τ.pastBoundary gM ι = ∅ := by\n  refine eq_empty_of_forall_notMem fun q hq ↦ ?_\n  haveI := X.setting.smooth\n  haveI := X.setting_source.t2\n  obtain ⟨d, hd⟩ : ∃ d, finrank ℝ E' = d + 1 := Nat.exists_eq_succ_of_ne_zero (by have := X.finrank_eq; omega)\n  have hd' : 2 ≤ d := by have := X.finrank_eq; omega\n  obtain ⟨p, f, ε₀, ε₁, ψ, h, σ, -, hσ, hr, ⟨e⟩⟩ := exists_chartTwoEnds X hd hd' (hT.preperfect 1 one_pos) (hT.isMetOnce 1 one_pos) hq (coneDelta_pos d) le_rfl Filter.univ_mem ⟨0, by omega⟩\n  obtain ⟨h1, h2⟩ := e.iUnion_Iplus_not_subset le_rfl hσ hfoc\n  obtain ⟨t₁, ht₁, h3⟩ := e.exists_short_curves_off le_rfl hσ hr hT (e.image_Jminus_inter_subset hσ hG hpu fun x ↦ hnull _ x _)\n  obtain ⟨t₀, ht₀, h4⟩ := H e.γ₁ e.γ₂ e.r e.timelike₁ e.timelike₂ e.noEnd₁ e.noEnd₂ h1 h2 (lengthBound (coneDelta d) ε₁)\n  have h5 : min t₀ t₁ / 2 ∈ Ioo 0 (min t₀ t₁) := ⟨half_pos (lt_min ht₀ ht₁), half_lt_self (lt_min ht₀ ht₁)⟩\n  obtain ⟨c, c1, c2, ⟨a, ha, c3⟩, ⟨b, hb, c4⟩, -, c5⟩ := h3 _ ⟨h5.1, h5.2.trans_le (min_le_right _ _)⟩\n  exact (h4 _ ⟨h5.1, h5.2.trans_le (min_le_left _ _)⟩ c c1 c2 ⟨a, ⟨ha.1, by linarith [ha.2]⟩, c3.symm⟩ ⟨b, ⟨hb.1, by linarith [hb.2]⟩, c4.symm⟩).not_ge c5\n\nopen WarpedProduct in\n/-- K = -1: only H is left. -/\ntheorem assembly_hyp {d : ℕ} (hd : 2 ≤ d) {a : ℝ → ℝ} (haC : ContDiffOn ℝ 2 a (Ioi 0)) (ha0 : ∀ t ∈ Ioi (0 : ℝ), 0 < a t)\n    (H : let τ := flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0\n      ∀ (γ₁ γ₂ : ℝ → posLine × EuclideanSpace ℝ (Fin d)) (q : posLine × EuclideanSpace ℝ (Fin d)), τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₁ → τ.IsPiecewiseTimelike ∞ (Ioc 0 1) γ₂ → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₁ x) → (∀ x, ¬ IsPastEnd (Ioc 0 1) γ₂ x) →\n      (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t}) → (¬ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₂ t} ⊆ ⋃ t ∈ Ioc (0 : ℝ) 1, τ.causality.Iplus ⊤ {γ₁ t}) →\n      ∀ K : ℝ, ∃ t₀ > 0, ∀ t ∈ Ioo 0 t₀, ∀ c : ℝ → posLine × EuclideanSpace ℝ (Fin d), ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × EuclideanSpace ℝ (Fin d)) ∞ c (Icc 0 1) → (∀ v ∈ Icc (0 : ℝ) 1, (c v).1.1 = t ∧ c v ∉ τ.causality.Jminus ⊤ {q}) →\n        c 0 ∈ γ₁ '' Ioc 0 1 → c 1 ∈ γ₂ '' Ioc 0 1 →\n          K < ∫ v in (0 : ℝ)..1, √((flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).val (c v) (Metric.velocityOn (E := ℝ × EuclideanSpace ℝ (Fin d)) c (Icc 0 1) v) (Metric.velocityOn (E := ℝ × EuclideanSpace ℝ (Fin d)) c (Icc 0 1) v))) :\n    IsSettingManifold (ℝ × EuclideanSpace ℝ (Fin d)) (posLine × EuclideanSpace ℝ (Fin d)) ∧ finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) = d + 1 ∧\n      (flrwMetric posLine (hypMetric (EuclideanSpace ℝ (Fin d))) (a := a) haC.continuousOn ha0).IsCkMetric 2 ∧\n      TimeOrientation.IsPastCkInextendible.{0, u', 0, v'} (flrwHyp (EuclideanSpace ℝ (Fin d)) (a := a) haC.continuousOn ha0) 2 0 := by\n  have hfr : finrank ℝ (ℝ × EuclideanSpace ℝ (Fin d)) = d + 1 := by rw [finrank_prod, finrank_self, finrank_euclideanSpace_fin, add_comm]\n  refine ⟨⟨inferInstance, inferInstance, inferInstance, by omega⟩, hfr, flrwMetric_isCkMetric _ _ (isCkForm_hypMetric 2) haC, ?_⟩\n  intro E' _ _ M _ _ _ gM ι X\n  exact assembly X (by omega) (flrwHyp_isCauchyTime (by rw [finrank_euclideanSpace_fin]; omega) _ _) (flrw_hyp_futureOneConnected ordConnected_posLine)\n    (flrw_hyp_globallyHyperbolic ordConnected_posLine) (flrw_hyp_pushUp ordConnected_posLine) (flrw_hyp_hasLocalNullCones ordConnected_posLine) H\n#print axioms assembly\n#print axioms assembly_hyp\nend Lorentz\n",
+ "scope": "Only the ChartTwoEnds files and the campaign directory. The other untracked paths belong to other targets.",
+ "not_run": "make check; the build at the final module names after these edits (AUDIT-1 did it before them)."
+}

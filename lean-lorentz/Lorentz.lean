@@ -99,6 +99,7 @@ import Lorentz.MinkowskiInextendible
 import Lorentz.BoundaryGraph
 import Lorentz.PastBoundaryChart
 import Lorentz.BoundaryDifferentiable
+import Lorentz.ChartTwoEnds
 import Lorentz.AdmissibleMeasures
 import Lorentz.SmoothGeroch
 import Lorentz.SmoothCauchyCausal
