@@ -2051,3 +2051,4 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed statements: ett 97 of 136, the others unchanged
 - gates: lean-causal ✓ (22645), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - next: T-cone-metric-instance, T-loc-singular-cone-hull
+- hub gate after this entry: red on one cause, papers/bbs/ledger (gate-tests runs the same gate): lean-gx/scaffold/GXScaffold/Lorentz/SplittingSmooth.lean, uncommitted work held by /atlas-team, checked in a copy. The rest is green. The verdict was read before the push.
