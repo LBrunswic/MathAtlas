@@ -3,20 +3,18 @@ import GX.Lorentz.CauchyReach
 import GX.Lorentz.SmoothTimeFunction
 
 /-!
-# BBS § 6.4: a globally hyperbolic particle spacetime is `S × ℝ` along smooth time-like lines
+# BBS § 6.4: a globally hyperbolic singular AdS spacetime with particles is `S × ℝ`, along singular or time-like lines
 
-Target `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`), for its consumer
-`T-bbs-s6-splitting-lenses`, the row `bbscor:splitting`. No ledger label is marked here. **0 `sorry`**, standard
-axioms only. `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`.
+* **`bbscor:splitting`** — `colI_v1.tex:2552` — `exists_splitting_of_isGloballyHyperbolicFor`.
+
+In the readings of record DEC-339. Target `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, paper `bbs`). `l.` is a
+line of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only.
 
 > If `(M, g₀)` is globally hyperbolic, there is a decomposition `M ≈ S × ℝ` where every level `S × {∗}` is a
 > Cauchy surface, and very vertical line `{∗} × ℝ` is a singular line or a time-like line. (l.2554–2556)
 
-**The route is not the one of the title.** The title cuts `M` in lenses between Cauchy surfaces and puts the
-verticals of the charts end to end: such curves have corners, and the printed lines are orbits of a flow (l.2562–2566).
-Here the printed proof is followed: a time-like field `Z`, tangent to the lines, and its flow. The curves are
-`C^∞`, and what the title says of `π : M → S₀` follows, for every Cauchy surface `S₀` (`IsSplitting.exists_retraction`).
-The surfaces `Σ_n`, each the raising of the one before, are not constructed: the levels `T = n` replace them.
+The proof is the printed one (l.2560–2570): a time-like field `Z`, tangent to the lines, and its flow. The field is
+another one: near the lines it is vertical in the static charts, and the gradient of `T` is not used.
 
 ## Main declarations
 
@@ -28,6 +26,8 @@ The surfaces `Σ_n`, each the raising of the one before, are not constructed: th
   Cauchy levels, `C^∞` off the lines with `dT(v) > 0` for `v ≠ 0` future causal.
 * **`exists_splitting_of_isGloballyHyperbolicFor`**: from « globally hyperbolic » (l.2465), by
   `GX.SmoothTimeFunction.exists_smoothTimeFunction`; the levels are Cauchy surfaces of record, `C^∞` off the lines.
+* **`IsSplitting.exists_homeomorph_onto`**: for every Cauchy surface `S₀`, smooth or not, a homeomorphism `M ≃ₜ S₀ × ℝ`
+  with the same levels and the same vertical lines.
 * **`IsSplitting.exists_retraction`**: a continuous retraction of `M` on any Cauchy surface, smooth or not, whose
   fibres are inextensible chronological curves, each in the singular set or in the regular part.
   `IsSplitting.exists_slab`: a compact set is between two levels.
@@ -55,9 +55,9 @@ used. The differential of the flow is the flow on the frames, whence `C^∞` by 
 | the paper | here |
 |---|---|
 | `M` a singular AdS manifold with only massive particles, no interaction (l.2276–2277) | ⚠ weakened: `A.IsParticleStructure` at κ = −1, any cone angle |
-| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`, visible hypotheses |
+| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`: not printed, visible hypotheses, DEC-339 (c) |
 | globally hyperbolic (l.2465) | ✓ `A.IsGloballyHyperbolicFor C` |
-| `M ≈ S × ℝ` | ✓ a homeomorphism, `C^∞` with its inverse off the lines, see (a) |
+| `M ≈ S × ℝ` | ✓ a homeomorphism, a `C^∞` diffeomorphism off the lines, see (a); `S = T⁻¹(0)`, see (b) |
 | every level is a Cauchy surface | ✓ `IsSmoothCauchySurfaceFor`, every `t ∈ ℝ` |
 | a vertical line is a singular line | ✓ a connected component of `A.sing` |
 | or a time-like line | ✓ regular, `C^∞`, time-like velocity, inextensible |
@@ -65,9 +65,11 @@ used. The differential of the flow is the flow on the frames, whence `C^∞` by 
 
 ## SCOPE (disclosed)
 
-* **(a) « Diffeomorphism » (l.2569).** At the points of the lines `F` is a homeomorphism; nothing is said there in the
-  coordinates `(z, t)` of l.2284 ff.: `T` is only continuous on the lines. Near a line `F⁻¹` sends verticals to verticals.
-* **(b) Of the title** the sequence `Σ_n` of raisings is not here; the rest is, without corners.
+* **(a) `≈`** (DEC-339 (a)). The proof says « diffeomorphism » (l.2569). `F` is one off the lines. At the points of the
+  lines it is a homeomorphism, and no smoothness is claimed there, for the coordinates `(ζ, t)` of l.2302 or others:
+  `T` is only known to be continuous there, and a space-like surface has there the clauses of l.2368, none on smoothness.
+* **(b) `S`** is not introduced in the statement. Here it is a level of `T`, a Cauchy surface of record, `C^∞` off the
+  lines. For any other Cauchy surface, `IsSplitting.exists_homeomorph_onto`, a homeomorphism; smoothness is not stated.
 * **(c)** `exists_isLineChart` repeats the construction of `GX.SlicePush.exists_isStaticChart_singular`, for one more
   clause, the time on the line; one of the two goes when that file is next opened.
 
@@ -82,7 +84,7 @@ open scoped ContDiff NNReal
 open GX.SingularChartStructure GX.SlicePush GX.SlicePushOff GX.RadialGraph GX.AdSCover GX.GraphReplace
 open GX.SmoothGraph GX.CauchySmoothing GX.CauchyTrap GX.TimeStep
 
-namespace GX.LensFoliation
+namespace GX.ParticleSplitting
 
 local notation "𝔼" => EuclideanSpace ℝ (Fin 2)
 
@@ -2564,14 +2566,11 @@ theorem exists_splitting_of_isGloballyHyperbolicFor [T2Space M] [SecondCountable
   have : {x | (F x).2 = t} = T ⁻¹' {t} := by ext x; simp [hF.time]
   rw [this]; exact h6 t
 
-/-- **The retraction on any Cauchy surface `S₀`**, smooth or not, along the lines of a splitting: `π : M → M`
-continuous, onto `S₀`, the identity on `S₀`, each fibre the image of an inextensible chronological curve, which is in
-the singular set or in the regular part. -/
-theorem IsSplitting.exists_retraction [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)
+/-- **Any Cauchy surface `S₀`, smooth or not, is a continuous graph** in a splitting: it meets each vertical line
+once, at a height which is a continuous function. -/
+theorem IsSplitting.exists_height [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)
     {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :
-    ∃ π : M → M, Continuous π ∧ (∀ x, π x ∈ S₀) ∧ (∀ x ∈ S₀, π x = x) ∧
-      ∀ x ∈ S₀, ∃ c : ℝ → M, C.Inextensible ⊤ univ c ∧ (∀ a b, C.ChronalCurveOn ⊤ c a b) ∧ π ⁻¹' {x} = range c ∧
-        (range c ⊆ A.sing ∨ range c ⊆ A.singᶜ) := by
+    ∃ g : (T ⁻¹' {0} : Set M) → ℝ, Continuous g ∧ ∀ σ t, F.symm (σ, t) ∈ S₀ ↔ t = g σ := by
   obtain ⟨hu, hs, -⟩ := sides_and_graph hA hS₀.1 hS₀.2.2.2.2.1 hS₀.2.2.2.2.2
   have hex : ∀ σ : (T ⁻¹' {0} : Set M), ∃ t, F.symm (σ, t) ∈ S₀ := fun σ => by
     obtain ⟨_, ⟨⟨t, -, rfl⟩, ht⟩, -⟩ := hS₀.2.2.2.2.2 univ _ (hF.inextensible σ)
@@ -2602,12 +2601,42 @@ theorem IsSplitting.exists_retraction [T2Space M] [SecondCountableTopology M] (h
     · have hc : Continuous fun τ => F.symm (τ, l) := F.symm.continuous.comp (by fun_prop)
       filter_upwards [hc.continuousAt.eventually (hs.isOpen_future.mem_nhds ⟨_, hg σ, hlt σ _ _ hl⟩)] with τ hτ
         using hfut τ l hτ
+  exact ⟨g, hgc, fun σ t => ⟨hguniq σ t, fun h => h ▸ hg σ⟩⟩
+
+/-- **The splitting over any Cauchy surface `S₀`**, smooth or not: `M ≃ₜ S₀ × ℝ`, with the levels and the vertical lines
+of the given splitting. -/
+theorem IsSplitting.exists_homeomorph_onto [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)
+    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :
+    ∃ G : M ≃ₜ S₀ × ℝ, (∀ x, (G x).2 = T x) ∧ ∀ (σ : S₀) t, G.symm (σ, t) = F.symm ((F σ).1, t) := by
+  obtain ⟨g, hgc, hg⟩ := hF.exists_height hA hS₀
   have hF1 : Continuous fun x => (F x).1 := continuous_fst.comp F.continuous
   have hfix : ∀ x ∈ S₀, F.symm ((F x).1, g (F x).1) = x := fun x hx => by
     have h1 : F.symm ((F x).1, (F x).2) = x := F.symm_apply_apply x
-    rw [← hguniq (F x).1 (F x).2 (by rw [h1]; exact hx)]; exact h1
+    rw [← (hg (F x).1 (F x).2).1 (by rw [h1]; exact hx)]; exact h1
+  let e : (T ⁻¹' {0} : Set M) ≃ₜ S₀ :=
+    { toFun := fun σ => ⟨F.symm (σ, g σ), (hg σ _).2 rfl⟩
+      invFun := fun x => (F x).1
+      left_inv := fun σ => by simp only [F.apply_symm_apply]
+      right_inv := fun x => Subtype.ext (hfix x x.2)
+      continuous_toFun := (F.symm.continuous.comp (continuous_id.prodMk hgc)).subtype_mk _
+      continuous_invFun := hF1.comp continuous_subtype_val }
+  exact ⟨F.trans (e.prodCongr (Homeomorph.refl ℝ)), fun x => hF.time x, fun σ t => rfl⟩
+
+/-- **The retraction on any Cauchy surface `S₀`**, smooth or not, along the lines of a splitting: `π : M → M`
+continuous, onto `S₀`, the identity on `S₀`, each fibre the image of an inextensible chronological curve, which is in
+the singular set or in the regular part. -/
+theorem IsSplitting.exists_retraction [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)
+    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :
+    ∃ π : M → M, Continuous π ∧ (∀ x, π x ∈ S₀) ∧ (∀ x ∈ S₀, π x = x) ∧
+      ∀ x ∈ S₀, ∃ c : ℝ → M, C.Inextensible ⊤ univ c ∧ (∀ a b, C.ChronalCurveOn ⊤ c a b) ∧ π ⁻¹' {x} = range c ∧
+        (range c ⊆ A.sing ∨ range c ⊆ A.singᶜ) := by
+  obtain ⟨g, hgc, hg⟩ := hF.exists_height hA hS₀
+  have hF1 : Continuous fun x => (F x).1 := continuous_fst.comp F.continuous
+  have hfix : ∀ x ∈ S₀, F.symm ((F x).1, g (F x).1) = x := fun x hx => by
+    have h1 : F.symm ((F x).1, (F x).2) = x := F.symm_apply_apply x
+    rw [← (hg (F x).1 (F x).2).1 (by rw [h1]; exact hx)]; exact h1
   refine ⟨fun x => F.symm ((F x).1, g (F x).1), F.symm.continuous.comp (hF1.prodMk (hgc.comp hF1)),
-    fun x => hg _, hfix, fun x hx => ⟨fun t => F.symm ((F x).1, t), hF.inextensible _, hF.chronal _, ?_, ?_⟩⟩
+    fun x => (hg _ _).2 rfl, hfix, fun x hx => ⟨fun t => F.symm ((F x).1, t), hF.inextensible _, hF.chronal _, ?_, ?_⟩⟩
   · ext y
     simp only [mem_preimage, mem_singleton_iff, mem_range]
     refine ⟨fun h => ⟨(F y).2, ?_⟩, ?_⟩
@@ -2659,4 +2688,4 @@ theorem exists_splitting_instance (θ : ℝ) [Fact (0 < θ)] :
 
 end Final
 
-end GX.LensFoliation
+end GX.ParticleSplitting

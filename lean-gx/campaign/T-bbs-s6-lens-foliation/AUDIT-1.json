@@ -1,0 +1,273 @@
+{
+ "target": "T-bbs-s6-lens-foliation",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "row_verdict": "MARK",
+ "verdict_reason": "The theorem is the printed corollary, with no added hypothesis but Hausdorff and second countable, already of record for this section. No major finding. Minor: header, name of the module, REPORT, and one lemma added for the reading of S.",
+ "mark_reason": "The only place where the printed text may say more is smoothness at the points of the singular lines. The statement prints « ≈ », undefined; the proof prints « diffeomorphism ». By the printed definitions the factor S has no smooth structure at its singular points (l.2368–2369), and the coordinates of l.2286–2302, all taken, are not a C² atlas along a particle. So the printed definitions fix nothing stronger at the lines than what is proved: homeomorphism, C^∞ diffeomorphism off the lines. The reading is a choice and is put in DEC-339 (a). To lift it: fix an atlas at the lines (static time τ, and ζ) and prove a Cauchy time function that is C^∞ for it with ∂_τ T > 0; F is then a diffeomorphism across the lines, by hand, the field being vertical there.",
+ "further_round_needed": true,
+ "further_round_reason": "IsSplitting.exists_height, IsSplitting.exists_homeomorph_onto and the changed first lines of IsSplitting.exists_retraction are Lean of this auditor: they, the new header and DEC-339 need another reader. The theorem of the row and its proof are unchanged by the edits.",
+ "other_audits": "AUDIT-2.json was in the directory at the end of this audit; it was not read. Its edits may overlap with these.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean": {
+   "now": "b97447b8cefc878e4a3b4e3d3997ee7392d0f2a2e99dced7d887ccb5470cc017",
+   "after_lean_edits": "f7068a8e80cb58e2807ecd4fbab4ca04181ffd47de0d7a139e0dd03e0fcb0bc0",
+   "graduated": "b8a67f0572442ffdd325a4e89bf452e6488e61c16744288a9d565b93d3ed4d67"
+  },
+  "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json": {
+   "now": "0536d08d4942a699741942f7ba9816374eca988ddd888232773fdbc3a8f2ec56",
+   "after_report_edits": "54aa6d1c89d17230df2c77f6e59869a2a1930574298bfc1d69118afb7b4ff700"
+  }
+ },
+ "from_the_tex_alone": [
+  "l.2554: M globally hyperbolic, that is (l.2465) with a Cauchy surface; M of l.2276–2277",
+  "« M ≈ S × ℝ »: undefined sign, S not introduced; the proof has F(x) = (p(x), T(x)), « the desired diffeomorphism » (l.2569)",
+  "« every level S × {∗} is a Cauchy surface »: l.2451 with l.2368–2369, for every value",
+  "« very [every] vertical line {∗} × ℝ is a singular line or a time-like line »: in the proof, an orbit of the flow of a smooth time-like field tangent to the singular lines"
+ ],
+ "labels": [
+  {
+   "label": "bbscor:splitting",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked by the closer; the mark is the first of the lean_edits. Hypotheses: IsParticleStructure (weaker than massive), IsGloballyHyperbolicFor C, T2, second countable. Conclusion: C^∞ off the lines T with Cauchy levels; F a homeomorphism; IsSplitting; every t ∈ ℝ a level IsSmoothCauchySurfaceFor."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true on the file, on the edited file and on the renamed copy GX.ParticleSplitting; #print axioms on the main declarations. Header ends at character 5874. No public name starts with not_; no clash found."
+ },
+ "checks": [
+  "IsSplitting, field by field. time, base: F = (p, T), p the identity on S. inextensible: C.Inextensible ⊤ univ, the notion of record. chronal: on every [a, b]. sing_iff and line: a vertical with a singular point is the whole connected component of A.sing. timelike: at every regular point, in every chart IsIso to ũAdS₃ (one exists, exists_isIso_adsCover), C^∞ with velocity in the open cone; the cone is |dy|² − ⟨y,dy⟩²/(1+|y|²) < (1+|y|²)dθ², dθ > 0, recomputed from the embedding of AdS₃. smooth: (x, t) ↦ F⁻¹(pr₁F(x), t) is C^∞ off the lines, in all charts.",
+  "« C^∞ diffeomorphism off the lines » follows from the field smooth with IsSmoothOffLines T: at t = 0 the projection on S off the lines, on x ∈ S the inverse; S off the lines is an embedded C^∞ surface.",
+  "Hidden hypotheses: none. Completeness is proved (exists_limit, from the levels being Cauchy), the uniqueness of the curves on the lines comes from T injective there, the smoothness in the initial point is proved in § 8. exists_splitting has only hypotheses that exists_smoothTimeFunction gives.",
+  "At the lines: F is a homeomorphism that sends the line on {σ} × ℝ. That F is a diffeomorphism there is not proved and not refuted.",
+  "S: some level in the theorem; for any given Cauchy surface, by the added lemma.",
+  "Instance: every hypothesis at once, with a singular vertical and a regular one, any θ > 0, so massive particles too.",
+  "Hand claims: vel_eq's reasons (t ± d, cones and dt) hold; mathlib's ODE files have no smoothness in the initial point; the non-smooth change of the coordinates of § 6.1 was checked numerically: the coefficient of r² in t′ tends to −0.211 at t = 0 for centres 0.4 apart.",
+  "Scope: git shows nothing outside the target's files."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "LensFoliation.lean:6-19",
+   "what": "The header speaks of the route of a title that is being rewritten, and says that no label is marked.",
+   "fix": "lean_edits 1 and 2."
+  },
+  {
+   "severity": "minor",
+   "where": "LensFoliation.lean:85, file name",
+   "what": "« LensFoliation » describes nothing in the file: there is no lens.",
+   "fix": "GX/Lorentz/ParticleSplitting.lean, namespace GX.ParticleSplitting (master_text 0_graduation)."
+  },
+  {
+   "severity": "minor",
+   "where": "LensFoliation.lean:2554",
+   "what": "S is a level of T; the statement of the text does not say which surface S is, and for a given one only a retraction was stated.",
+   "fix": "IsSplitting.exists_homeomorph_onto, for every Cauchy surface (lean_edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "LensFoliation.lean:68-69",
+   "what": "SCOPE (a) names coordinates (z, t); at a singular line those of the text are (ζ, t), l.2302. « T is only continuous on the lines » is « only known to be ».",
+   "fix": "lean_edits."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json",
+   "what": "Row « not-attempted », sha256 and imports of before the change of import.",
+   "fix": "report_edits."
+  }
+ ],
+ "paper_findings": [
+  "Imprecision in § 6.1, not in the corollary (by hand and a numerical check, not in Lean), l.2308–2311 and l.2404: « all these local coordinates define a differentiable atlas ». At a point of a particle of mass m, α = 1 − m, 0 < α < 1, two systems (ζ, t), (ζ′, t′) of l.2295–2305 about the same line, centred at different points, are related by a conformal map which keeps the axis: with r = |z| = |ζ|^α, t′ ± r′ = h(t ± r), h a homography. So t′ = h(t) + h″(t) r²/2 + …, where r² = |ζ|^(2α). For h not affine, as between the static coordinates centred at two times, this is not C² at ζ = 0, and not C¹ if α ≤ 1/2. The coordinates (ζ, τ), τ the time of the static AdS metric about the line, do give a C^∞ atlas: there τ changes by a constant and ζ by a rotation; the metric is then conformal to −dτ² plus a metric of the disk, not to the printed form. « Diffeomorphism » (l.2569) has a meaning at the points of the lines only after such a choice.",
+  "Gap in the printed proof, not in the statement (by hand, not in Lean), l.2560–2562: « minus the gradient of T » is said to be a future oriented time-like vector field on M*. The proposition gives a time function, that is a map strictly increasing along the causal curves; it says neither that T is differentiable, nor, if it is, that dT vanishes nowhere. In the Minkowski space, T = t³ is smooth, is a time function with Cauchy levels, and its gradient is zero on t = 0. It is enough to take a T with dT(v) > 0 for v ≠ 0 future causal off the lines, which exists (GX.SmoothTimeFunction.bbsprop_ghtime), or a field that does not come from T, as in the Lean proof.",
+  "Slip, l.2555: « and very vertical line », for « every ». L.2566–2567: « each of these orbits intersect », for « intersects ». The letter S of l.2554 is not introduced in the corollary; in the proof (l.2568) it is a Cauchy surface that each orbit meets once."
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "# BBS § 6.4: a globally hyperbolic particle spacetime is `S × ℝ` along smooth time-like lines\n\nTarget `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`), for its consumer\n`T-bbs-s6-splitting-lenses`, the row `bbscor:splitting`. No ledger label is marked here. **0 `sorry`**, standard\naxioms only. `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`.\n",
+   "new": "# BBS § 6.4: a globally hyperbolic singular AdS spacetime with particles is `S × ℝ`, along singular or time-like lines\n\n* **`bbscor:splitting`** — `colI_v1.tex:2552` — `exists_splitting_of_isGloballyHyperbolicFor`.\n\nIn the readings of record DEC-339. Target `T-bbs-s6-lens-foliation` (`roadmap/roadmap.toml`, paper `bbs`). `l.` is a\nline of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "**The route is not the one of the title.** The title cuts `M` in lenses between Cauchy surfaces and puts the\nverticals of the charts end to end: such curves have corners, and the printed lines are orbits of a flow (l.2562–2566).\nHere the printed proof is followed: a time-like field `Z`, tangent to the lines, and its flow. The curves are\n`C^∞`, and what the title says of `π : M → S₀` follows, for every Cauchy surface `S₀` (`IsSplitting.exists_retraction`).\nThe surfaces `Σ_n`, each the raising of the one before, are not constructed: the levels `T = n` replace them.\n",
+   "new": "The proof is the printed one (l.2560–2570): a time-like field `Z`, tangent to the lines, and its flow. The field is\nanother one: near the lines it is vertical in the static charts, and the gradient of `T` is not used.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "* **`IsSplitting.exists_retraction`**: a continuous retraction",
+   "new": "* **`IsSplitting.exists_homeomorph_onto`**: for every Cauchy surface `S₀`, smooth or not, a homeomorphism `M ≃ₜ S₀ × ℝ`\n  with the same levels and the same vertical lines.\n* **`IsSplitting.exists_retraction`**: a continuous retraction"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "| `M ≈ S × ℝ` | ✓ a homeomorphism, `C^∞` with its inverse off the lines, see (a) |",
+   "new": "| `M ≈ S × ℝ` | ✓ a homeomorphism, a `C^∞` diffeomorphism off the lines, see (a); `S = T⁻¹(0)`, see (b) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "* **(a) « Diffeomorphism » (l.2569).** At the points of the lines `F` is a homeomorphism; nothing is said there in the\n  coordinates `(z, t)` of l.2284 ff.: `T` is only continuous on the lines. Near a line `F⁻¹` sends verticals to verticals.\n* **(b) Of the title** the sequence `Σ_n` of raisings is not here; the rest is, without corners.\n* **(c)** `exists_isLineChart`",
+   "new": "* **(a) `≈`** (DEC-339 (a)). The proof says « diffeomorphism » (l.2569). `F` is one off the lines. At the points of the\n  lines it is a homeomorphism, and no smoothness is claimed there, for the coordinates `(ζ, t)` of l.2302 or others:\n  `T` is only known to be continuous there, and a space-like surface has there the clauses of l.2368, none on smoothness.\n* **(b) `S`** is not introduced in the statement. Here it is a level of `T`, a Cauchy surface of record, `C^∞` off the\n  lines. For any other Cauchy surface, `IsSplitting.exists_homeomorph_onto`, a homeomorphism; smoothness is not stated.\n* **(c)** `exists_isLineChart`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`, visible hypotheses |",
+   "new": "| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`: not printed, visible hypotheses, DEC-339 (c) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "/-- **The retraction on any Cauchy surface `S₀`**, smooth or not, along the lines of a splitting: `π : M → M`\ncontinuous, onto `S₀`, the identity on `S₀`, each fibre the image of an inextensible chronological curve, which is in\nthe singular set or in the regular part. -/\ntheorem IsSplitting.exists_retraction [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)\n    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :\n    ∃ π : M → M, Continuous π ∧ (∀ x, π x ∈ S₀) ∧ (∀ x ∈ S₀, π x = x) ∧\n      ∀ x ∈ S₀, ∃ c : ℝ → M, C.Inextensible ⊤ univ c ∧ (∀ a b, C.ChronalCurveOn ⊤ c a b) ∧ π ⁻¹' {x} = range c ∧\n        (range c ⊆ A.sing ∨ range c ⊆ A.singᶜ) := by\n",
+   "new": "/-- **Any Cauchy surface `S₀`, smooth or not, is a continuous graph** in a splitting: it meets each vertical line\nonce, at a height which is a continuous function. -/\ntheorem IsSplitting.exists_height [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)\n    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :\n    ∃ g : (T ⁻¹' {0} : Set M) → ℝ, Continuous g ∧ ∀ σ t, F.symm (σ, t) ∈ S₀ ↔ t = g σ := by\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "        using hfut τ l hτ\n  have hF1",
+   "new": "        using hfut τ l hτ\n  exact ⟨g, hgc, fun σ t => ⟨hguniq σ t, fun h => h ▸ hg σ⟩⟩\n\n/-- **The splitting over any Cauchy surface `S₀`**, smooth or not: `M ≃ₜ S₀ × ℝ`, with the levels and the vertical lines\nof the given splitting. -/\ntheorem IsSplitting.exists_homeomorph_onto [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)\n    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :\n    ∃ G : M ≃ₜ S₀ × ℝ, (∀ x, (G x).2 = T x) ∧ ∀ (σ : S₀) t, G.symm (σ, t) = F.symm ((F σ).1, t) := by\n  obtain ⟨g, hgc, hg⟩ := hF.exists_height hA hS₀\n  have hF1 : Continuous fun x => (F x).1 := continuous_fst.comp F.continuous\n  have hfix : ∀ x ∈ S₀, F.symm ((F x).1, g (F x).1) = x := fun x hx => by\n    have h1 : F.symm ((F x).1, (F x).2) = x := F.symm_apply_apply x\n    rw [← (hg (F x).1 (F x).2).1 (by rw [h1]; exact hx)]; exact h1\n  let e : (T ⁻¹' {0} : Set M) ≃ₜ S₀ :=\n    { toFun := fun σ => ⟨F.symm (σ, g σ), (hg σ _).2 rfl⟩\n      invFun := fun x => (F x).1\n      left_inv := fun σ => by simp only [F.apply_symm_apply]\n      right_inv := fun x => Subtype.ext (hfix x x.2)\n      continuous_toFun := (F.symm.continuous.comp (continuous_id.prodMk hgc)).subtype_mk _\n      continuous_invFun := hF1.comp continuous_subtype_val }\n  exact ⟨F.trans (e.prodCongr (Homeomorph.refl ℝ)), fun x => hF.time x, fun σ t => rfl⟩\n\n/-- **The retraction on any Cauchy surface `S₀`**, smooth or not, along the lines of a splitting: `π : M → M`\ncontinuous, onto `S₀`, the identity on `S₀`, each fibre the image of an inextensible chronological curve, which is in\nthe singular set or in the regular part. -/\ntheorem IsSplitting.exists_retraction [T2Space M] [SecondCountableTopology M] (hA : A.IsParticleStructure)\n    {F : M ≃ₜ (T ⁻¹' {0} : Set M) × ℝ} (hF : IsSplitting A C T F) {S₀ : Set M} (hS₀ : IsTopCauchySurfaceFor A C S₀) :\n    ∃ π : M → M, Continuous π ∧ (∀ x, π x ∈ S₀) ∧ (∀ x ∈ S₀, π x = x) ∧\n      ∀ x ∈ S₀, ∃ c : ℝ → M, C.Inextensible ⊤ univ c ∧ (∀ a b, C.ChronalCurveOn ⊤ c a b) ∧ π ⁻¹' {x} = range c ∧\n        (range c ⊆ A.sing ∨ range c ⊆ A.singᶜ) := by\n  obtain ⟨g, hgc, hg⟩ := hF.exists_height hA hS₀\n  have hF1"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "    rw [← hguniq (F x).1 (F x).2 (by rw [h1]; exact hx)]; exact h1\n",
+   "new": "    rw [← (hg (F x).1 (F x).2).1 (by rw [h1]; exact hx)]; exact h1\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "    fun x => hg _, hfix, fun x hx",
+   "new": "    fun x => (hg _ _).2 rfl, hfix, fun x hx"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "old": "\"bd9074a2eda6f66ba33850a3f256112860ccafc3ae9f5baf01fc3a3198eee41e\"",
+   "new": "\"f7068a8e80cb58e2807ecd4fbab4ca04181ffd47de0d7a139e0dd03e0fcb0bc0\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "old": "\"GXScaffold.Lorentz.SmoothTimeFunction (sha256 0234b8a94888..., as audited in T-bbs-s6-ghtime-smooth/AUDIT-3.json; must graduate first)\"",
+   "new": "\"GX.Lorentz.SmoothTimeFunction\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "old": "\"status\": \"not-attempted\",\n   \"marked\": false,\n   \"note\": \"Row of the consumer T-bbs-s6-splitting-lenses. Its whole statement is proved here (exists_splitting_of_isGloballyHyperbolicFor), not marked, since the mark is the consumer's.\"",
+   "new": "\"status\": \"closed\",\n   \"marked\": true,\n   \"note\": \"exists_splitting_of_isGloballyHyperbolicFor. Marked at the audit, in the readings of DEC-339; the consumer T-bbs-s6-splitting-lenses has nothing left.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "old": "If a diffeomorphism across the lines is meant, one also needs a time function that is C^infinity in those coordinates.\"",
+   "new": "If a diffeomorphism across the lines is meant, one also needs a differentiable atlas there and a time function that is C^infinity for it: the coordinates of l.2286-2302, all taken together, do not make a C^2 atlas along a particle (AUDIT-1.json, paper_findings).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "old": "\"Graduate after SmoothTimeFunction.lean; the renaming GXScaffold -> GX applies to the import. Until then the renamed copy was compiled with this one import kept.\"",
+   "new": "\"IsSplitting.exists_height and IsSplitting.exists_homeomorph_onto were added by the auditor of round 1; exists_retraction uses the first. On graduation the file is GX/Lorentz/ParticleSplitting.lean, namespace GX.ParticleSplitting.\""
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub of this audit.",
+  "order": "DEC-339 first, then lean_edits and report_edits, the graduation, the import, the strict docstring, the curation (ledger_curate.py --paper papers/bbs, before the ledger build), the roadmap, the kb.",
+  "condition": "The mark needs AUDIT-2 as well, which was not read here. If it finds against the mark, none of 1_registers, 2_curation, 4_strict_docstrings and 6_roadmap applies as it is.",
+  "0_graduation": {
+   "from": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "to": "lean-gx/GX/Lorentz/ParticleSplitting.lean",
+   "namespace": "GX.ParticleSplitting",
+   "rename": "after lean_edits, replace every LensFoliation by ParticleSplitting (namespace, end); there is no GXScaffold left in the file. The target id lens-foliation in the header stays.",
+   "why_not_GX.Splitting": "lean-causal has several splittings and gx § 4 one; ParticleSplitting is also the file name already planned for T-bbs-s6-splitting-lenses.",
+   "sha256": "b8a67f0572442ffdd325a4e89bf452e6488e61c16744288a9d565b93d3ed4d67"
+  },
+  "1_registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-339 | 2026-12-24 | BBS § 6.4, bbscor:splitting (l.2552–2557), after T-bbs-s6-lens-foliation (GX/Lorentz/ParticleSplitting.lean); DEC-257, DEC-269 (a), DEC-337 and DEC-338 are kept: (a) l.2554 prints « a decomposition M ≈ S × ℝ » and does not define « ≈ »; l.2569 prints « the desired diffeomorphism ». L.2308–2311 speak of a differentiable atlas on M; l.2368–2369 ask of a space-like surface to be smooth in the regular part only. These are facts, read in the text. The choice is that « ≈ » is a homeomorphism F from M to S × ℝ which is, off the singular lines, a C^∞ diffeomorphism, and that nothing is asked on smoothness at the points of the lines. This ruling does not say that the text asks no more there; a diffeomorphism across the lines, for an atlas to be fixed, is neither proved nor refuted; (b) l.2554–2556 do not introduce S, and l.2567–2568 use a Cauchy surface and the levels of T: facts. The choice is that the corollary claims the decomposition for some S; the S given is a level of T. That there is one, with the same levels and vertical lines, for every Cauchy surface, smooth or not, is a theorem; (c) M is in the class of DEC-338 (a), and « globally hyperbolic », « Cauchy surface » are those of DEC-269 (a), as for bbsprop:ghtime: no new choice is made; (d) l.2555–2556 print « a singular line or a time-like line », without a definition of « line »: a fact. The choice is that a singular line is a connected component of the singular set, and that a time-like line is an inextensible curve, in the regular part, C^∞ with time-like velocity. That every vertical line, singular or not, is an inextensible chronological curve of record is a theorem; (e) that every level, for every t ∈ ℝ, is a Cauchy surface of record and C^∞ off the lines, and that T is C^∞ off the lines, are theorems and not part of this ruling. The statement of record is GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor, with GX.ParticleSplitting.IsSplitting | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the printed definitions of § 6 and those already of record; the author may reverse it by a later DEC row (session 2026-12-24) |\n\n## Open questions\n"
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbscor:splitting\"\nbucket = \"D\"\nblocked_on = \"T-bbs-s6-lens-foliation, then T-bbs-s6-splitting-lenses: a continuous map from M onto a Cauchy surface whose fibres are inextensible time-like curves, each in a singular line or in the regular part; no flow is used. The time function with Cauchy levels is proved (GX/Lorentz/SmoothTimeFunction.lean); papers/bbs/NOTES-3+1.md N70 § 2\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); what is missing is in blocked_on.\"",
+    "new": "label = \"bbscor:splitting\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-339 (GX/Lorentz/ParticleSplitting.lean): a Hausdorff, second countable singular AdS manifold whose singularities are particles, of any cone angle, with a Cauchy surface, is homeomorphic to S × ℝ; every level is a Cauchy surface, C^∞ off the singular lines; every vertical line is a whole singular line, or stays off them and is C^∞ with time-like velocity, inextensible in both cases. Readings: « ≈ » is a homeomorphism, which is a C^∞ diffeomorphism off the lines; no smoothness is claimed at the points of the lines. S is a level of a time function. Proved besides: for every Cauchy surface S₀, smooth or not, M ≃ₜ S₀ × ℝ with the same levels and vertical lines, and a continuous retraction of M on S₀ along them; the same from any Cauchy time function that is C^∞ off the lines with dT(v) > 0 for v ≠ 0 future causal. The proof is the printed one, the flow of a time-like field tangent to the lines, with another field: near a line it is the vertical field of the static charts, which does not depend on the chart, and the gradient of T is not used. Instance: ℝ × HypPlaneCone θ, any θ > 0, S not compact, with a singular vertical line and a regular one. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A).\"\npaper_findings = [\"Imprecision in § 6.1, not in the corollary (by hand and a numerical check, not in Lean), l.2308–2311 and l.2404: « all these local coordinates define a differentiable atlas ». At a point of a particle of mass m, α = 1 − m, 0 < α < 1, two systems (ζ, t), (ζ′, t′) of l.2295–2305 about the same line, centred at different points, are related by a conformal map which keeps the axis: with r = |z| = |ζ|^α, t′ ± r′ = h(t ± r), h a homography. So t′ = h(t) + h″(t) r²/2 + …, where r² = |ζ|^(2α). For h not affine, as between the static coordinates centred at two times, this is not C² at ζ = 0, and not C¹ if α ≤ 1/2. The coordinates (ζ, τ), τ the time of the static AdS metric about the line, do give a C^∞ atlas: there τ changes by a constant and ζ by a rotation; the metric is then conformal to −dτ² plus a metric of the disk, not to the printed form. « Diffeomorphism » (l.2569) has a meaning at the points of the lines only after such a choice.\", \"Gap in the printed proof, not in the statement (by hand, not in Lean), l.2560–2562: « minus the gradient of T » is said to be a future oriented time-like vector field on M*. The proposition gives a time function, that is a map strictly increasing along the causal curves; it says neither that T is differentiable, nor, if it is, that dT vanishes nowhere. In the Minkowski space, T = t³ is smooth, is a time function with Cauchy levels, and its gradient is zero on t = 0. It is enough to take a T with dT(v) > 0 for v ≠ 0 future causal off the lines, which exists (GX.SmoothTimeFunction.bbsprop_ghtime), or a field that does not come from T, as in the Lean proof.\", \"Slip, l.2555: « and very vertical line », for « every ». L.2566–2567: « each of these orbits intersect », for « intersects ». The letter S of l.2554 is not introduced in the corollary; in the proof (l.2568) it is a Cauchy surface that each orbit meets once.\"]\nextra_lean_files = [\"GX/Lorentz/ParticleSplitting.lean\", \"GX/Lorentz/SmoothTimeFunction.lean\"]\ndecls = [\"GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor\", \"GX.ParticleSplitting.IsSplitting\", \"GX.ParticleSplitting.exists_splitting\", \"GX.ParticleSplitting.IsSplitting.exists_homeomorph_onto\", \"GX.ParticleSplitting.IsSplitting.exists_height\", \"GX.ParticleSplitting.IsSplitting.exists_retraction\", \"GX.ParticleSplitting.IsSplitting.exists_slab\", \"GX.ParticleSplitting.exists_splitting_instance\", \"GX.ParticleSplitting.exists_vertField\", \"GX.ParticleSplitting.vel_eq\", \"GX.ParticleSplitting.isCurveField\", \"GX.ParticleSplitting.IsCurveField.exists_homeomorph\", \"GX.ParticleSplitting.IsLocFlow.contDiffAt\"]"
+   }
+  ],
+  "2_note": "No other row names the splitting or these targets in blocked_on, and none becomes false.",
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.Lorentz.SmoothTimeFunction",
+   "line": "import GX.Lorentz.ParticleSplitting",
+   "note": "Its imports LineAtlasBridge, CauchyReach and SmoothTimeFunction are all before."
+  },
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/SmoothTimeFunction.lean",
+    "old": "* **(d) Not here**: the decomposition `M ≈ S × ℝ` (`bbscor:splitting`), and the printed proof;",
+    "new": "* **(d) Not here**: the decomposition `M ≈ S × ℝ`, in `GX/Lorentz/ParticleSplitting.lean`, and the printed proof;"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "Smooth dependence of a flow on the initial point: ParticleSplitting.IsLocFlow.contDiffAt",
+    "body": "Mathlib fabf563a has the local flow continuous in the initial point (Picard–Lindelöf), not C^∞. GX.ParticleSplitting.IsLocFlow.contDiffAt (GX/Lorentz/ParticleSplitting.lean) gives C^n for every finite n, for a C^∞ field on a Banach space in Type. The derivative is by Gronwall (hasFDerivAt_flow_aux); then the differential of the flow is the flow of the frame field (f, Df ∘ A), and the order is raised by induction over all the spaces. ContDiffAt at order ∞ is not an open condition in mathlib: make an open-closed argument at each finite n, then contDiffAt_infty."
+   },
+   {
+    "title": "To make a flow complete, parametrise it by a Cauchy time function",
+    "body": "With dT(Z) = 1 a curve of the field that ended at the time b would be an inextensible causal curve that misses the level b. So the flow is global and x ↦ (the point at time 0, T x) is a homeomorphism with the inverse (σ, t) ↦ Θ(σ, t); no proper map, no compactness. The topological half is GX.ParticleSplitting.IsCurveField.exists_homeomorph, for any predicate « the curve follows the field »."
+   },
+   {
+    "title": "The static vertical field near a particle does not depend on the static chart",
+    "body": "GX.ParticleSplitting.vel_eq (GX/Lorentz/ParticleSplitting.lean): two static charts about the same time-like line have, near it, the same time up to a constant (line_time) and the same vertical velocity. Near a regular point they do not. So a locally finite average of static verticals, with charts at regular points that avoid the lines, is a time-like field that keeps the lines (exists_vertField)."
+   },
+   {
+    "title": "The coordinates (ζ, t) of BBS § 6.1 are not a C² atlas along a particle",
+    "body": "By hand. Conformally flat times about one axis change by t′ ± r′ = h(t ± r), h a homography, so t′ has a term in r² = |ζ|^(2α), α = 1 − m, not C² at ζ = 0 for 0 < α < 1 (not C¹ for α ≤ 1/2). For a differentiable structure at the lines take the time τ of the static AdS metric with ζ: the changes are τ + k and a rotation. No statement of record claims smoothness at the points of the lines (DEC-337 (d), DEC-338, DEC-339 (a))."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "BBS § 6.4, research, M cut in lenses: A, C as in T-bbs-s6-cauchy-reach, S₀ a Cauchy surface, smooth or not. There are Cauchy surfaces Σ_n, n ∈ ℤ, Σ₀ = S₀, Σ_{n+1} the raising of Σ_n by a cone of one static chart (or equal to it), such that every compact set is under Σ_n and above Σ_{−n} for n large. The verticals of the charts in the regions between Σ_n and Σ_{n+1}, end to end, give a continuous π : M → S₀, the identity on S₀, whose fibres are chronological inextensible curves, each contained in the singular set or in the regular part",
+    "new": "BBS § 6.4, bbscor:splitting (l.2552–2557), the row, marked under DEC-339: A a Hausdorff, second countable particle structure at κ = −1, of any cone angle, C its Causality of record, A.IsGloballyHyperbolicFor C. There are a time function T, C^∞ off the lines, every level of which is a Cauchy surface of record, C^∞ off the lines, and a homeomorphism F : M ≃ₜ T⁻¹(0) × ℝ with second coordinate T, a C^∞ diffeomorphism off the lines, whose vertical lines are inextensible chronological curves, each a whole singular line, or in the regular part, C^∞, with time-like velocity. For every Cauchy surface S₀, smooth or not: M ≃ₜ S₀ × ℝ with the same levels and vertical lines, and a continuous retraction of M on S₀ along them"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Added 2026-12-24 (planner, sixty-third BBS plan; papers/bbs/NOTES-3+1.md N70 § 2) [r]. Closes no row. FILE, new: GX/Lorentz/LensFoliation.lean. ROUTE: the raising",
+    "new": "Added 2026-12-24 (planner, sixty-third BBS plan; papers/bbs/NOTES-3+1.md N70 § 2) [r]. RESULT (audits, 2026-12-24): true as titled, GX/Lorentz/ParticleSplitting.lean, GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor, IsSplitting.exists_homeomorph_onto, IsSplitting.exists_retraction; bbscor:splitting is marked under DEC-339. The route is not the planned one: a time-like field, vertical in the static charts near the lines, normalised by dT(Z) = 1, and its flow, as in the printed proof; the lenses would give vertical lines with corners. Not proved: anything on the smoothness of F at the points of the lines; it would follow, by hand, from a T that is C^∞ there in the static coordinates (τ, ζ), with ∂_τ T > 0. PLANNED ROUTE, not used (lenses): the raising"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"BBS § 6.4, bbscor:splitting (l.2552–2558): A, C as in",
+    "new": "title = \"BBS § 6.4, bbscor:splitting (l.2552–2557), the assembly: A, C as in"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Added 2026-12-24 (planner, sixty-third BBS plan; papers/bbs/NOTES-3+1.md N70 § 2) [r]. FILE, new: GX/Lorentz/ParticleSplitting.lean. ROUTE: F = (π, T)",
+    "new": "Added 2026-12-24 (planner, sixty-third BBS plan; papers/bbs/NOTES-3+1.md N70 § 2) [r]. RESULT (2026-12-24): true as titled, with no dispatch of its own: T-bbs-s6-lens-foliation proved the whole row, GX/Lorentz/ParticleSplitting.lean, marked under DEC-339, by the flow of a time-like field. PLANNED ROUTE, not used: F = (π, T)"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the proof of the text says diffeomorphism (l.2574) for the smooth atlas of its § 6.1. If that is judged weaker than printed, the row stays partial and the author is asked.",
+    "new": "the proof of the text says diffeomorphism (l.2569). Settled by DEC-339 (a): a homeomorphism, which is a C^∞ diffeomorphism off the lines."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "of the six rows bbscor:splitting alone is open.",
+    "new": "of the six rows bbscor:splitting alone is open. Later the same day bbscor:splitting is closed too (DEC-339): the six rows are closed and marked."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "which waits on the Geroch engine. Still planned.\"\nadded = \"2026-12-04\"",
+    "new": "which waits on the Geroch engine. Still planned. Refined 2026-12-24: bbscor:splitting is proved (GX/Lorentz/ParticleSplitting.lean). For a target N with Cauchy surface i(S), IsSplitting.exists_homeomorph_onto gives N ≃ₜ i(S) × ℝ, so with S ≃ₜ ℍ² N is simply connected (by hand): this input of step (2) is no longer missing. Left in step (2): the developing map of a simply connected regular κ-structure into ũAdS₃, injective on N, and onto the domain. Closes no row.\"\nadded = \"2026-12-04\""
+   }
+  ],
+  "6_status": [
+   "T-bbs-s6-lens-foliation: done, with the commit of the merge",
+   "T-bbs-s6-splitting-lenses: done, same commit (its label is closed by this file; done rather than dropped)",
+   "T-bbs-s6-cauchy: done, same commit: its six rows are marked and all its dependencies are done",
+   "T-bbs-s6-static-maximal: stays planned, one input less; closes no row",
+   "T-bbs-s6-extension: stays planned, bbsrem:uniqueness_maximal_globally_hyperbolic is left"
+  ],
+  "6_note": "Set statuses with tools/roadmap.py set, without --evidence. No open row of bbs waits on the splitting: nothing else can be closed from it. T-bbs-s7-example-slab has an interaction in its spacetime, so the theorem does not apply to it."
+ },
+ "rehearsal": "All pairs were applied to copies: each old string occurs once, REPORT.json, roadmap.toml and curation.toml parse, every name in decls exists. No hub gate and no ledger command was run."
+}

@@ -1,0 +1,152 @@
+{
+ "target": "T-bbs-s6-lens-foliation",
+ "auditor_round": 2,
+ "role": "independent second opinion, in parallel with AUDIT-1, which was not read",
+ "verdict": "minor",
+ "recommendation": "A",
+ "recommendation_conditions": [
+  "a DEC row that fixes the reading of « ≈ » (l.2554), text in proposed_ruling",
+  "that reading and its limit at the lines written in SCOPE (a) of the file and in the notes of the row",
+  "without both: HOLD"
+ ],
+ "what_would_lift_a_hold": "A sentence (the ruling), for the reading « homeomorphism of M, C^∞ diffeomorphism off the lines ». Mathematics, if the author reads « diffeomorphism for the atlas of § 6.1 at the points of the lines too »: see diffeomorphism_at_the_lines.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean": "b97447b8cefc878e4a3b4e3d3997ee7392d0f2a2e99dced7d887ccb5470cc017"
+ },
+ "labels": [
+  {
+   "label": "bbscor:splitting",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the file; the docstring says so. All printed clauses are proved; the only word with a stronger possible reading is « ≈ », at the points of the lines."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy of the file plus #print axioms on 8 declarations, `taskset -c 12-23 lake env lean`, 27 s, no warning; propext, Classical.choice, Quot.sound only. No lake build, as dispatched."
+ },
+ "tex_word_by_word": [
+  {
+   "words": "If (M, g_0) is globally hyperbolic (l.2554)",
+   "reading": "M of l.2276–2277, with a Cauchy surface (l.2465)",
+   "lean": "A.IsParticleStructure, any cone angle (weaker); A.IsGloballyHyperbolicFor C, of record. T2 and second countable are added and not printed: DEC-338 (a) ruled them for bbsprop:ghtime, the ruling for this row must repeat it."
+  },
+  {
+   "words": "there is a decomposition M ≈ S × ℝ (l.2554)",
+   "reading": "(i) homeomorphic; (ii) (i), and diffeomorphic off the lines; (iii) diffeomorphic for the atlas of l.2301–2313, lines included. « Decomposition » asks for one S, not for every S.",
+   "lean": "(ii). S = T⁻¹(0), itself a Cauchy surface C^∞ off the lines. For a given S₀, smooth or not, IsSplitting.exists_retraction."
+  },
+  {
+   "words": "every level S × {*} is a Cauchy surface (l.2555)",
+   "reading": "every t ∈ ℝ, l.2451",
+   "lean": "every t, IsSmoothCauchySurfaceFor: of record and C^∞ off the lines. As strong as printed."
+  },
+  {
+   "words": "very vertical line {*} × ℝ (l.2555)",
+   "reading": "« every »; the whole line, for every point of S",
+   "lean": "every σ : S, the whole of ℝ, inextensible"
+  },
+  {
+   "words": "is a singular line (l.2556)",
+   "reading": "a whole line of the singular set, not a part of one",
+   "lean": "equal to the connected component of A.sing. Conversely every singular line is a vertical (all_lines, probe)."
+  },
+  {
+   "words": "or a time-like line (l.2556)",
+   "reading": "a time-like curve; the proof says « time-like curves », orbits of Z (l.2565–2566). Not a geodesic: the proof does not give one.",
+   "lean": "in the regular part, C^∞, dθ > 0 and the ũAdS₃ form negative on the velocity in every chart, a chronological curve, inextensible, parametrised by T"
+  }
+ ],
+ "lean_unfolded": {
+  "structure_fields": "No field says less than its name. `smooth` with t = 0 gives a smooth projection on S off the lines, S there being an embedded C^∞ surface; on S × ℝ it gives the smooth inverse; T smooth off the lines is IsSmoothOffLines in the conclusion. So F is a C^∞ diffeomorphism from M ∖ sing onto (S ∖ sing) × ℝ. `timelike` and `smooth` are quantified over charts Γ to ũAdS₃; there is one at each regular point (exists_isIso_adsCover), so they are not empty. At a singular point there is none and they say nothing; `chronal`, `inextensible`, `sing_iff`, `line` do.",
+  "vacuity": "exists_splitting_instance: ℝ × HypPlaneCone θ, all hypotheses at once, a singular vertical and a regular one.",
+  "probes": [
+   "printed: from A.IsGloballyHyperbolic (some C), S a smooth Cauchy surface, F : M ≃ₜ S × ℝ, F⁻¹(S × {t}) of record for every t, each F⁻¹({σ} × ℝ) inextensible and either a component of the singular set or in the regular part with time-like velocity. Compiles, standard axioms.",
+   "all_lines: for x singular, the component of x in A.sing is the vertical through x. Compiles, standard axioms."
+  ]
+ },
+ "diffeomorphism_at_the_lines": {
+  "claimed_by_the_lean": false,
+  "possible_with_this_construction_as_it_stands": "Not derivable from the statements. F(x) = (p(x), T(x)), and T is proved only continuous at the lines.",
+  "impossible": "No obstruction found. By hand, not in Lean: take (ζ, t) with t the time of a static chart, so that changes of charts about one line are rotations and translations. The caps of GX.TimeStep are centred on the line and flat there (IsRadialCap.flat, IsCapCentre, G' flat in exists_isCap), so each step is, near a line, a smooth function of t alone; the field is k ∂_t there (vel_eq, IsVertField.vertical). What is not controlled is the countable sum: exists_smooth_sum chooses the constants c_k with charts at the regular points only.",
+  "what_it_would_take": "A notion of C^∞ at a singular point read in IsLineChart coordinates; the steps smooth there; exists_smooth_sum with these charts added to the countable cover, and dT(∂_t) > 0 on the lines; box_line C^∞. Mathematics, no known obstacle, a new version of the time function first.",
+  "can_it_be_asked_of_the_printed_proof": "Not as printed. (1) S is smooth on the regular part only (l.2368–2369), so S × ℝ, the target of F, has no differentiable structure at the points of the lines. (2) The T of bbsprop:ghtime comes from Geroch's theorem (l.2546–2548) and is printed as a time function, strictly increasing (l.2375), with no smoothness; F(x) = (p(x), T(x)) is a diffeomorphism nowhere without it. (3) The atlas itself is not C^∞ at the lines as described (first of paper_findings). In its favour: l.2404–2407 and l.2426 do speak of smooth objects across the lines, and l.2569 says « diffeomorphism ». So the word must be disclosed, not passed over."
+ },
+ "why_not_hold": "The label's sentence says « ≈ », not « diffeomorphic »; the products M ≅ S × ℝ used later are topological (« homeomorphic to S × ℝ », l.2932, l.3020, l.3044). The Lean gives the strongest form that the definitions of the text define: homeomorphism everywhere, diffeomorphism where S is a manifold with a smooth structure. The precedent is DEC-338 (d): smoothness of T at the lines not claimed, row certified.",
+ "proposed_ruling": "BBS § 6.4, bbscor:splitting (l.2552–2557). Facts: l.2554 prints « M ≈ S × ℝ » and does not say in which category; l.2569 calls F « the desired diffeomorphism »; l.2368–2369 ask a space-like surface to be smooth on the regular part only, and describe no differentiable structure on S at the points of the singular lines; l.2312–2313 give M a differentiable atlas that includes the lines. The choice is: « ≈ » is a homeomorphism of M on S × ℝ which is a C^∞ diffeomorphism from the regular part of M onto (S minus the lines) × ℝ. Differentiability at the points of the lines is not claimed, is not shown false, and this ruling does not say that the text excludes it. The class of M is that of DEC-338 (a), Hausdorff and second countable, not printed. « Time-like line » is a time-like curve, as l.2565–2566, not a geodesic. The author may reverse it; the row would then be partial.",
+ "proposed_row_sentence": "« ≈ » is read as a homeomorphism of M, C^∞ with its inverse off the singular lines. Not claimed: that it is a diffeomorphism at the points of the lines, for the coordinates of § 6.1; the proof in the paper says « diffeomorphism » (l.2569).",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean: SCOPE (a)",
+   "what": "« ≈ » needs a ruling of record before the mark. SCOPE (a) cites the coordinates (z, t) where the atlas at a line is in (ζ, t) (l.2301–2302); it says T « is only continuous », which reads as a fact about T, where only a proof of more is missing; its last sentence, on verticals near a line, is in no field of IsSplitting.",
+   "fix": "edit 1, and the DEC row"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean: hypothesis checklist, « manifold »",
+   "what": "Hausdorff and second countable are ticked without saying that they are not printed.",
+   "fix": "edit 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean: header, « The curves are C^∞ »",
+   "what": "True off the lines only.",
+   "fix": "edit 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-lens-foliation/REPORT.json",
+   "what": "Stale: its sha256 (bd9074a2…) and its import GXScaffold.Lorentz.SmoothTimeFunction are not those of the file read.",
+   "fix": "refresh sha256 and imports"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "* **(a) « Diffeomorphism » (l.2569).** At the points of the lines `F` is a homeomorphism; nothing is said there in the\n  coordinates `(z, t)` of l.2284 ff.: `T` is only continuous on the lines. Near a line `F⁻¹` sends verticals to verticals.",
+   "new": "* **(a) « `≈` » (l.2554) and « diffeomorphism » (l.2569).** `F` is a homeomorphism of `M`, and a `C^∞` diffeomorphism\n  off the lines. At the points of the lines no differentiability is claimed in the coordinates `(ζ, t)` of l.2301–2302:\n  `T` is proved continuous there, no more. The text asks a space-like surface to be smooth on the regular part only\n  (l.2368–2369), so its `S × ℝ` has no differentiable structure there. That a `T` smooth across the lines exists is\n  not proved here, and not shown false."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`, visible hypotheses |",
+   "new": "| « manifold » | ✓ `T2Space M`, `SecondCountableTopology M`: not printed, visible hypotheses, as in DEC-338 (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean",
+   "old": "Here the printed proof is followed: a time-like field `Z`, tangent to the lines, and its flow. The curves are\n`C^∞`, and what",
+   "new": "Here the printed proof is followed: a time-like field `Z`, tangent to the lines, and its flow. The curves are\n`C^∞` off the lines, and what"
+  }
+ ],
+ "edits_note": "Docstring only. When the mark is set, the sentence « No ledger label is marked here » and the target lines of the header go too, with the number of the DEC row.",
+ "paper_findings_proposed": [
+  {
+   "where": "l.2301–2302 with l.2312–2313",
+   "kind": "error in a remark of § 6.1, not in the corollary; by hand, with a numerical check, not in Lean",
+   "what": "« All these local coordinates define a differentiable atlas » fails at the singular lines if the coordinates about every point of a line are admitted. On the disc, two coordinate systems (z, t) with the metric conformal to −dt² + |dz|² and the line as axis can differ by the conformal map t ± r ↦ (t ± r + a)/(1 − a(t ± r)), a translation of AdS along the line. At t = 0 the new time is a + a(1 + a²)r² + O(r⁴), and r² = |ζ|^{2α}, 0 < α < 1: not C² at ζ = 0, and not C¹ if α ≤ 1/2. It is repaired by taking for t the static time, the metric being then conformal to −dt² plus a metric on the disc: the changes are rotations and translations. On the regular part nothing changes."
+  },
+  {
+   "where": "l.2560–2562",
+   "kind": "gap in the printed proof, not in the statement; by hand",
+   "what": "T is a time function in the sense of l.2375, strictly increasing along causal curves, so minus its gradient need not exist, nor be time-like if it does: with T, T³ is a time function with the same Cauchy levels, and its gradient is 0 on T = 0. A T smooth off the lines with dT(v) > 0 on the future causal vectors is needed; GX.SmoothTimeFunction.exists_smoothTimeFunction gives it."
+  },
+  {
+   "where": "l.2569",
+   "kind": "imprecision, by hand",
+   "what": "« diffeomorphism » has no meaning at the points of the lines with the definition of S in l.2368–2369, and needs a T smooth across the lines."
+  },
+  {
+   "where": "l.2555",
+   "kind": "slip",
+   "what": "« very vertical line », for « every vertical line »."
+  }
+ ],
+ "scope": {
+  "git_status_short": "empty at the start and before this file was written",
+  "edits_outside": false
+ },
+ "further_round_needed": true,
+ "further_round_scope": "Short: the diff of the docstring, the DEC row, the notes and marks of the row. No new reading of the Lean if the code is unchanged."
+}

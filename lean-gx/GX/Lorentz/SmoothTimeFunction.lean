@@ -70,7 +70,7 @@ levels of `T₀` have strict sets that cover `M` (`GX.TimeStep.exists_countable_
 * **(c) On the lines** `T` is continuous and strictly increasing; no smoothness of `T` is claimed there, for the atlas
   of § 6.1. At the points of the lines a level has the clauses of l.2368, closed, edgeless, locally acausal, and no
   tangent cone is described (DEC-337 (d)).
-* **(d) Not here**: the decomposition `M ≈ S × ℝ` (`bbscor:splitting`), and the printed proof; the remarks on it are with
+* **(d) Not here**: the decomposition `M ≈ S × ℝ`, in `GX/Lorentz/ParticleSplitting.lean`, and the printed proof; the remarks on it are with
   the row, in the ledger.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin, through the

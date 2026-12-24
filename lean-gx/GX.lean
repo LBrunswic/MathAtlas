@@ -424,6 +424,7 @@ import GX.Lorentz.SmoothSlices
 import GX.Lorentz.CauchyReach
 import GX.Lorentz.CauchyGloballyHyperbolic
 import GX.Lorentz.SmoothTimeFunction
+import GX.Lorentz.ParticleSplitting
 import GX.BBS.SurgeryCorollary
 import GX.BBS.AcausalSlice
 import GX.Lorentz.SliceHomotopy

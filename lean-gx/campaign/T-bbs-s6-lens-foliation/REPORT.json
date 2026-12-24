@@ -2,10 +2,10 @@
  "package": "T-bbs-s6-lens-foliation",
  "target": "T-bbs-s6-lens-foliation",
  "files": [
-  "scaffold/GXScaffold/Lorentz/LensFoliation.lean"
+  "scaffold/GXScaffold/Lorentz/ParticleSplitting.lean"
  ],
  "sha256": {
-  "lean-gx/scaffold/GXScaffold/Lorentz/LensFoliation.lean": "bd9074a2eda6f66ba33850a3f256112860ccafc3ae9f5baf01fc3a3198eee41e"
+  "lean-gx/scaffold/GXScaffold/Lorentz/ParticleSplitting.lean": "b8a67f0572442ffdd325a4e89bf452e6488e61c16744288a9d565b93d3ed4d67"
  },
  "builds": true,
  "sorry_count": 0,
@@ -17,7 +17,7 @@
  "imports": [
   "GX.Lorentz.LineAtlasBridge",
   "GX.Lorentz.CauchyReach",
-  "GXScaffold.Lorentz.SmoothTimeFunction (sha256 0234b8a94888..., as audited in T-bbs-s6-ghtime-smooth/AUDIT-3.json; must graduate first)"
+  "GX.Lorentz.SmoothTimeFunction"
  ],
  "labels": [
   {
@@ -26,14 +26,14 @@
     2552,
     2571
    ],
-   "status": "not-attempted",
-   "marked": false,
-   "note": "Row of the consumer T-bbs-s6-splitting-lenses. Its whole statement is proved here (exists_splitting_of_isGloballyHyperbolicFor), not marked, since the mark is the consumer's.",
+   "status": "closed",
+   "marked": true,
+   "note": "exists_splitting_of_isGloballyHyperbolicFor. Marked at the audit, in the readings of DEC-339; the consumer T-bbs-s6-splitting-lenses has nothing left.",
    "decls": [
-    "GX.LensFoliation.exists_splitting_of_isGloballyHyperbolicFor",
-    "GX.LensFoliation.IsSplitting",
-    "GX.LensFoliation.exists_splitting",
-    "GX.LensFoliation.exists_splitting_instance"
+    "GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor",
+    "GX.ParticleSplitting.IsSplitting",
+    "GX.ParticleSplitting.exists_splitting",
+    "GX.ParticleSplitting.exists_splitting_instance"
    ],
    "hypotheses": [
     {
@@ -70,7 +70,7 @@
    "sorries": [],
    "findings": [],
    "questions": [
-    "« ~ » in M ~ S x R (l.2554), « the desired diffeomorphism » (l.2569). Reading taken: a homeomorphism of M, which is a C^infinity diffeomorphism off the singular lines. At the points of the lines nothing is claimed in the coordinates (zeta, t) of l.2284 ff., because the time function of bbsprop:ghtime is only continuous there. If a diffeomorphism across the lines is meant, one also needs a time function that is C^infinity in those coordinates."
+    "« ~ » in M ~ S x R (l.2554), « the desired diffeomorphism » (l.2569). Reading taken: a homeomorphism of M, which is a C^infinity diffeomorphism off the singular lines. At the points of the lines nothing is claimed in the coordinates (zeta, t) of l.2301-2302, because the time function of bbsprop:ghtime is only proved continuous there. If a diffeomorphism across the lines is meant, one also needs a differentiable atlas there and a time function that is C^infinity for it: the coordinates of l.2286-2302, all taken together, do not make a C^2 atlas along a particle (AUDIT-3.json, master_text_replacements). Settled by DEC-339 (a)."
    ]
   }
  ],
@@ -103,84 +103,86 @@
  },
  "declarations": {
   "main": [
-   "GX.LensFoliation.IsSplitting",
-   "GX.LensFoliation.exists_splitting",
-   "GX.LensFoliation.exists_splitting_of_isGloballyHyperbolicFor",
-   "GX.LensFoliation.IsSplitting.exists_retraction",
-   "GX.LensFoliation.IsSplitting.exists_slab",
-   "GX.LensFoliation.exists_splitting_instance"
+   "GX.ParticleSplitting.IsSplitting",
+   "GX.ParticleSplitting.exists_splitting",
+   "GX.ParticleSplitting.exists_splitting_of_isGloballyHyperbolicFor",
+   "GX.ParticleSplitting.IsSplitting.exists_height",
+   "GX.ParticleSplitting.IsSplitting.exists_homeomorph_onto",
+   "GX.ParticleSplitting.IsSplitting.exists_retraction",
+   "GX.ParticleSplitting.IsSplitting.exists_slab",
+   "GX.ParticleSplitting.exists_splitting_instance"
   ],
   "tools": [
-   "GX.LensFoliation.IsCurveField",
-   "GX.LensFoliation.IsCurveField.exists_global",
-   "GX.LensFoliation.IsCurveField.exists_homeomorph",
-   "GX.LensFoliation.IsLineChart",
-   "GX.LensFoliation.exists_isLineChart",
-   "GX.LensFoliation.line_time",
-   "GX.LensFoliation.IsFutureTimelike",
-   "GX.LensFoliation.IsFutureTimelike.map",
-   "GX.LensFoliation.map_vertical",
-   "GX.LensFoliation.trans_spec",
-   "GX.LensFoliation.trans_timelike",
-   "GX.LensFoliation.vel",
-   "GX.LensFoliation.vel_spec",
-   "GX.LensFoliation.contDiffAt_vel",
-   "GX.LensFoliation.vel_eq",
-   "GX.LensFoliation.VertBox.exists_bump",
-   "GX.LensFoliation.IsVertField",
-   "GX.LensFoliation.exists_vertField",
-   "GX.LensFoliation.IsVertField.normalise",
-   "GX.LensFoliation.IsCurveAt",
-   "GX.LensFoliation.exists_dist_lt",
-   "GX.LensFoliation.IsCurveAt.lt",
-   "GX.LensFoliation.chronalCurveOn",
-   "GX.LensFoliation.IsCurveAt.unique",
-   "GX.LensFoliation.box_regular",
-   "GX.LensFoliation.exists_inverse",
-   "GX.LensFoliation.box_line",
-   "GX.LensFoliation.exists_mem_future",
-   "GX.LensFoliation.exists_limit",
-   "GX.LensFoliation.isCurveField",
-   "GX.LensFoliation.IsCurveAt.contDiffAt",
-   "GX.LensFoliation.hasFDerivAt_flow_aux",
-   "GX.LensFoliation.IsLocFlow",
-   "GX.LensFoliation.exists_isLocFlow",
-   "GX.LensFoliation.IsLocFlow.unique",
-   "GX.LensFoliation.IsLocFlow.hasFDerivAt",
-   "GX.LensFoliation.IsLocFlow.contDiffAt",
-   "GX.LensFoliation.contDiffAt_splitting"
+   "GX.ParticleSplitting.IsCurveField",
+   "GX.ParticleSplitting.IsCurveField.exists_global",
+   "GX.ParticleSplitting.IsCurveField.exists_homeomorph",
+   "GX.ParticleSplitting.IsLineChart",
+   "GX.ParticleSplitting.exists_isLineChart",
+   "GX.ParticleSplitting.line_time",
+   "GX.ParticleSplitting.IsFutureTimelike",
+   "GX.ParticleSplitting.IsFutureTimelike.map",
+   "GX.ParticleSplitting.map_vertical",
+   "GX.ParticleSplitting.trans_spec",
+   "GX.ParticleSplitting.trans_timelike",
+   "GX.ParticleSplitting.vel",
+   "GX.ParticleSplitting.vel_spec",
+   "GX.ParticleSplitting.contDiffAt_vel",
+   "GX.ParticleSplitting.vel_eq",
+   "GX.ParticleSplitting.VertBox.exists_bump",
+   "GX.ParticleSplitting.IsVertField",
+   "GX.ParticleSplitting.exists_vertField",
+   "GX.ParticleSplitting.IsVertField.normalise",
+   "GX.ParticleSplitting.IsCurveAt",
+   "GX.ParticleSplitting.exists_dist_lt",
+   "GX.ParticleSplitting.IsCurveAt.lt",
+   "GX.ParticleSplitting.chronalCurveOn",
+   "GX.ParticleSplitting.IsCurveAt.unique",
+   "GX.ParticleSplitting.box_regular",
+   "GX.ParticleSplitting.exists_inverse",
+   "GX.ParticleSplitting.box_line",
+   "GX.ParticleSplitting.exists_mem_future",
+   "GX.ParticleSplitting.exists_limit",
+   "GX.ParticleSplitting.isCurveField",
+   "GX.ParticleSplitting.IsCurveAt.contDiffAt",
+   "GX.ParticleSplitting.hasFDerivAt_flow_aux",
+   "GX.ParticleSplitting.IsLocFlow",
+   "GX.ParticleSplitting.exists_isLocFlow",
+   "GX.ParticleSplitting.IsLocFlow.unique",
+   "GX.ParticleSplitting.IsLocFlow.hasFDerivAt",
+   "GX.ParticleSplitting.IsLocFlow.contDiffAt",
+   "GX.ParticleSplitting.contDiffAt_splitting"
   ]
  },
  "instances": [
   {
-   "decl": "GX.LensFoliation.exists_splitting_instance",
+   "decl": "GX.ParticleSplitting.exists_splitting_instance",
    "what": "R x HypPlaneCone theta, any theta > 0: T2, second countable, particle structure, globally hyperbolic, all at once; Cauchy surfaces not compact; a splitting with a singular vertical and a regular one. The structures IsVertField, IsCurveField, IsLineChart are met there, being used in the proof."
   }
  ],
  "consumers_still_need": [
-  "T-bbs-s6-splitting-lenses: only its file, header, mark and the ruling on « ~ »; the theorem is exists_splitting_of_isGloballyHyperbolicFor. The master may instead mark the row in this file.",
-  "T-bbs-s6-lens-foliation, title and evidence: to be rewritten for the flow, or the sequence Sigma_n dropped"
+  "T-bbs-s6-splitting-lenses: nothing. The row is marked in this file, under DEC-339.",
+  "T-bbs-s6-lens-foliation, title and evidence: rewritten for the flow, texts in AUDIT-1.json (6_roadmap)"
  ],
  "extra_decls": [
-  "GX.LensFoliation.IsLocFlow.contDiffAt",
-  "GX.LensFoliation.IsCurveField.exists_homeomorph",
-  "GX.LensFoliation.exists_inverse",
-  "GX.LensFoliation.exists_limit",
-  "GX.LensFoliation.exists_dist_lt"
+  "GX.ParticleSplitting.IsLocFlow.contDiffAt",
+  "GX.ParticleSplitting.IsCurveField.exists_homeomorph",
+  "GX.ParticleSplitting.exists_inverse",
+  "GX.ParticleSplitting.exists_limit",
+  "GX.ParticleSplitting.exists_dist_lt"
  ],
  "kb_proposals": [
-  "Smooth dependence of a flow on the initial point is not in mathlib fabf563a (only Lipschitz and continuous). GX.LensFoliation.IsLocFlow.contDiffAt gives it: the differential is the flow on the frames (f, Df o A), induction on the order over all Banach spaces of one universe; the derivative itself by Gronwall, and hasStrictFDerivAt_uncurry_coprod for the joint one.",
+  "Smooth dependence of a flow on the initial point is not in mathlib fabf563a (only Lipschitz and continuous). GX.ParticleSplitting.IsLocFlow.contDiffAt gives it: the differential is the flow on the frames (f, Df o A), induction on the order over all Banach spaces of one universe; the derivative itself by Gronwall, and hasStrictFDerivAt_uncurry_coprod for the joint one.",
   "To make a flow complete, parametrise it by a Cauchy time function (dT(Z) = 1): then the flow is global and x -> (point at time 0, T x) is a homeomorphism with an explicit inverse. No proper map argument.",
   "ContDiffAt at order infinity is not an open condition in mathlib: run open-closed arguments at each finite order, then contDiffAt_infty.",
-  "Near a particle the static verticals are canonical (GX.LensFoliation.vel_eq); near a regular point they are not. Averages of verticals keep the lines only because of it."
+  "Near a particle the static verticals are canonical (GX.ParticleSplitting.vel_eq); near a regular point they are not. Averages of verticals keep the lines only because of it."
  ],
  "findings": [],
  "notes": [
-  "Graduate after SmoothTimeFunction.lean; the renaming GXScaffold -> GX applies to the import. Until then the renamed copy was compiled with this one import kept.",
+  "IsSplitting.exists_height and IsSplitting.exists_homeomorph_onto were added by the auditor of round 1; exists_retraction uses the first. The file was LensFoliation.lean until the audits; on graduation it is GX/Lorentz/ParticleSplitting.lean, unchanged.",
   "exists_isLineChart repeats the construction in GX.SlicePush.exists_isStaticChart_singular for one more clause (the time on the line is the coordinate of a TimelikeLineChart). The strict theorem could export it; then about 100 lines go.",
   "The docstring of GX.TimeStep.of_chart and exists_transition: trans_spec here is the same change of charts in a closed form."
  ],
  "questions": [
-  "Same as under the label: homeomorphism, C^infinity off the lines, for « ~ »."
+  "Same as under the label, settled by DEC-339 (a)."
  ]
 }

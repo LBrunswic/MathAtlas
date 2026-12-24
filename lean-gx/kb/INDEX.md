@@ -1277,3 +1277,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1272](entries/1272-to-state-a-6-theorem-in-the-printed-word.md) | pattern | To state a § 6 theorem in the printed words, with no Causality |
 | [1273](entries/1273-a-closed-set-with-an-open-collar-is-a-st.md) | pattern | A closed set with an open collar is a strong deformation retract iff its inclusion is a homotopy equivalence: SliceHomotopy |
 | [1274](entries/1274-m-homeomorphic-to-s-with-a-closed-acausa.md) | pattern | M homeomorphic to S × ℝ with a closed acausal slice homeomorphic to S: the slice need not be a homotopy equivalence |
+| [1275](entries/1275-smooth-dependence-of-a-flow-on-the-initi.md) | pattern | Smooth dependence of a flow on the initial point: ParticleSplitting.IsLocFlow.contDiffAt |
+| [1276](entries/1276-to-make-a-flow-complete-parametrise-it-b.md) | pattern | To make a flow complete, parametrise it by a Cauchy time function |
+| [1277](entries/1277-the-static-vertical-field-near-a-particl.md) | pattern | The static vertical field near a particle does not depend on the static chart |
+| [1278](entries/1278-the-coordinates-t-of-bbs-6-1-are-not-all.md) | pattern | The coordinates (ζ, t) of BBS § 6.1 are not, all together, a C² atlas along a particle |
