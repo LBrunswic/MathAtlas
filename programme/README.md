@@ -15,6 +15,12 @@ known theorems. Every result handled here is factored into four layers:
    sub- or superluminal nesting, connected overlaps, corner extensions, push-up, singular line
    kept or removed.
 
+**Cone field causality** (DEC-343, 2026-12-24) is a layer of the hierarchy between 1 and 3. A closed cone field on a
+manifold (Bernard-Suhr, `references/sbierski/notes/bernard2018lyapounov.md`) gives a causality by its curves,
+with no metric. Lorentzian metrics of any regularity are cone fields, and singular flat spacetimes should be, by
+the closed hull of the cones of their regular part. What holds at this level is proved once for all of them.
+Targets: `T-cone-*` and `T-loc-singular-cone-hull` in `roadmap.toml`. The definition is in DEC-343.
+
 The programme's objects are:
 
 | file | what | kept by |

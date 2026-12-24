@@ -6335,10 +6335,58 @@ kind = "localisation"
 model = "E_ge0"
 provides = []
 package = "lean-causal"
-status = "ready"
+status = "planned"
 owner = "closer"
 priority = 5
-depends = []
+depends = ["T-cone-causality"]
 evidence = "2026-12-24, from the author's remark on Fathi-Siconolfi and Bernard-Suhr (T-abs-singular-causal-criterion). By hand, not compiled, in the smooth structure of Causal.Remarks.SingularSmooth. E_kappa in (t, z): over the axis the hull is |v| ≤ max(1, 2π/κ) dt. E_0 in (τ, z), metric -2dτdr + dr² + r²dθ²: the cone at angle e is the disc of centre dτ·e and radius dτ, the union over e is |v| ≤ 2dτ. Both are regular. The hull is wider than the model's cone on the line, but a Lipschitz curve has velocity along the line at almost every time it spends there, and r is non-decreasing along causal curves off the BTZ line, so the causal curves should be ETT's: to prove. Misner cone, z = τ·exp(2πiφ/β), metric -dτ² + τ²dφ² + dx²: the union over e is all of R³, a singular cone. Consequence, citing Theorem 3 and Corollary 1.8 of Bernard-Suhr: a globally hyperbolic singular flat spacetime has a smooth Cauchy temporal function, without critical point, and splits smoothly; their (GH2), compact J(K, K'), is to be taken from the strict library, since Prop 1.6 asks an open cone field inside the hull and there is none on a BTZ line. As a citation this is an unmarked hypothesis; ETT does not state it."
 added = "2026-12-24"
 proposed_by = "the author's remark, written out by the master"
+
+[[target]]
+id = "T-cone-causality"
+title = "Cone field causality: closed cone fields on a C¹ manifold (Bernard-Suhr, Def 1.2), their closed hull (Def 1.3), and the Causal.Causality they give: ≤ by locally Lipschitz curves with velocity in the closed cones almost everywhere, ≪ from an open cone field inside; it glues"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = ["causally_arc_connected"]
+package = "lean-causal"
+status = "ready"
+owner = "closer"
+priority = 4
+depends = []
+evidence = "2026-12-24, DEC-343. In lean-causal, since the singular models live there and lean-lorentz depends on it; a module of its own, Causal/Cone, that imports mathlib's manifolds and no metric. Accepted by the author: (1) locally Lipschitz curves for ≤, as Bernard-Suhr; (2) ≪ on a BTZ line: no open cone field inside the hull is non-empty there, yet E_0 has points in the chronological future of the line, so timelike curves must be allowed to start on it, or ≪ be the interior of ≤ on small open sets: compare the two, and report if they differ; (3) causal and chronological cones may be unrelated but for the inclusion (Causal wideMinkowski: wide closed cones, narrow open ones), so the datum is a pair."
+added = "2026-12-24"
+proposed_by = "the author (DEC-343), written out by the master"
+
+[[target]]
+id = "T-cone-local-closedness"
+title = "The causality of a closed cone field with no singular point is locally causally closed (LocalLimitsLe), by the limit curve lemma (Bernard-Suhr, Lemma 2.12): so the hypothesis of DEC-148 is automatic at this level, and theo:geroch holds there from causality and tarentin"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-causal"
+status = "planned"
+owner = "closer"
+priority = 4
+depends = ["T-cone-causality"]
+evidence = "2026-12-24, DEC-343. By hand. LocalLimitsLe is in the scaffold (CausalScaffold.CauchyClosedOrder), so the use for theo:geroch waits on OQ-202. Not to be expected at this level: push-up and causal plainness, which fail for a continuous Lorentzian metric (Lorentz.CausalBubble, Hölder exponent below 1)."
+added = "2026-12-24"
+proposed_by = "the author (DEC-343), written out by the master"
+
+[[target]]
+id = "T-cone-metric-instance"
+title = "A continuous time-oriented Lorentzian metric is a closed cone field, and the causality of the package Lorentz compared with that of its cones: ≪ equal, ≤ of the package included in the Lipschitz one, equal for a locally Lipschitz metric or not"
+stream = "localisation"
+kind = "localisation"
+model = "C0"
+provides = []
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 5
+depends = ["T-cone-causality"]
+evidence = "2026-12-24, DEC-343. Bernard-Suhr, p. 4: the future causal vectors of a time-oriented continuous Lorentzian metric are a closed cone field. Bears on OQ-180. Nesting of two metrics (le_nested, the cone sandwich of Sbierski) becomes inclusion of cones. Needs a bump of the pin."
+added = "2026-12-24"
+proposed_by = "the author (DEC-343), written out by the master"
