@@ -2039,3 +2039,5 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (22217), lean-lorentz ✓, ladder ✓ (29 properties, 518 pairs, 4 open), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: page 1 of the report
 - next: what is left without a ruling is small; the loop waits for the author's answers
+- hub gate after this entry: red once by this loop's own work, three counts in tests/test_programme.py which follow the size of the ladder (26 keys, 49 rules with no_null_cut); fixed in c904f64a, then green; pushed after the green verdict. For the next node: update those counts in the graduation commit.
+- the loop stops here: what is left waits on the author's answers (page 1 of reports/programme/2026-12-24) or on lean-gx. The one target that waits on neither, T-abs-inextensible-nested-mono, is research that no row needs.
