@@ -478,6 +478,12 @@ import Causal.Remarks.SingularCauchySurfaces.Homeo
 import Causal.OrbitChart
 import Causal.Remarks.SingularCauchySurfaces.TauLevel
 import Causal.Remarks.SingularCauchySurfaces
+import Causal.TimeChart
+import Causal.GXSingularGlue
+import Causal.Remarks.SingularCauchyCausal.Radius
+import Causal.Remarks.SingularCauchyCausal.ClosedLine
+import Causal.Remarks.SingularCauchyCausal.ClosedLineModel
+import Causal.Remarks.SingularCauchyCausal
 
 /-!
 # Causal — topological spacetimes

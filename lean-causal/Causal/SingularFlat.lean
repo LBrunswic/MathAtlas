@@ -77,7 +77,8 @@ l.1344–1356), `line`
 * **`lem:past_BTZ` (a), the closed embedding, is asked only when `M` is causal.** It is used only
   there (`Jminus_eq_image`, `isClosed_Jminus`). Under DEC-6 a causal curve need not be injective,
   so a non-causal singular flat spacetime may have a compact singular component (`E_α` or `E_0`
-  modulo a translation along its singular line: the component is a circle); the conditional
+  modulo a translation along its singular line, `Causal.SingularCauchyCausal.exists_closedModel`: the
+  component is a circle); the conditional
   form no longer excludes it by the embedding. In a causal `M` the closed embedding remains
   stronger than the paper's "inextensible causal curve".
 * **⚠ re-scoped, DEC-64: the field `Iplus_eq` is replaced by `Iplus_of_lt`.** The former field

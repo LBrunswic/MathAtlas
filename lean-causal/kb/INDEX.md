@@ -400,3 +400,4 @@ rediscover. One fact per entry.
 | [0393](entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md) | pattern | Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; `S × ℝ ≃ₜ S' × ℝ` is not enough, and closed `J^±` are needed |
 | [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |
 | [0397](entries/0397-strongly-causal-without-an-open-basis.md) | pattern | Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it |
+| [0398](entries/0398-a-conserved-radius-near-the-singular-lines.md) | pattern | A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation |

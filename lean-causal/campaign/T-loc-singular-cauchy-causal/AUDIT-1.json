@@ -1,0 +1,337 @@
+{
+ "target": "T-loc-singular-cauchy-causal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The claim is true, proved on paper by the audit and proved in Lean as claimed: a Hausdorff, second countable E≥0-manifold with a Cauchy surface is causal, closed BTZ lines included. The findings are wording, one repeated proof and stale docstrings. Clean once `edits` are applied. No major finding.",
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial and unmarked. (iii) ⇒ causal, which is one half of (iii) ⇒ (i), and the « Moreover » with no causality assumed. The compact diamonds are not claimed."
+  }
+ ],
+ "checks": {
+  "proof_on_paper": {
+   "start": "p ≤ q ≤ p, p ≠ q. exists_forced_point gives s ∈ S and q' ≠ s, s ≤ q' ≤ s, such that every inextensible causal curve which meets the class of s passes through s. No causality is used there.",
+   "s_chronal_to_itself": "s ≪ s: a chronal detour at s, inside a time chart, gives such a curve avoiding s. s is then no BTZ point, since I⁻ of a BTZ point is empty. This case holds the closed massive lines and the loops through regular points.",
+   "not_chronal_q_not_BTZ": "I^±(q') are not empty; a chronal curve through q' that met s would give s ≪ q' or q' ≪ s, hence s ≪ s by push-up. So it avoids s.",
+   "q_BTZ": "The past of a BTZ point contains only BTZ points, and lies on its orbit. So the class contains only BTZ points and is a closed BTZ line L = orbit of s. A loop which meets a BTZ point without being on a closed BTZ line does not exist.",
+   "closed_line": "(1) J⁺(s) is a neighbourhood of L: each z ∈ L has a ≤ z with J⁺(a) ∋ z in its interior (tarentin), and a ≤ z ≤ s puts a on L. (2) K compact, L ⊂ int K, K ⊂ J⁺(s) ∩ O, with no singular point off L. R ≥ m > 0 on the frontier of K. (3) x ∈ int K regular, 0 < R(x) < m. While its orbit is in K ⊂ O, R is constant on it, so it cannot reach the frontier: {t : φ_t(x) ∈ K and R = R(x)} is open and closed, hence ℝ. (4) The orbit is inextensible although it stays in K: an extension would give the orbit a limit at one end, and a limit of an orbit is a fixed point of the flow, which has none. (5) So it meets S at some y ∈ K ⊂ J⁺(s). S is acausal, with no causality assumed (eq_of_le_of_t1_secondCountable), so y = s; but R(s) = 0 ≠ R(x).",
+   "radius": "At a singular point two model charts differ by a screw (t, z) ↦ (t + a, ζz), |ζ| = 1, so |z|² is one germ there. With a partition of unity, near a singular p only the terms whose tsupport contains p count, and each is |z|² near p: R = |z|² near p. R need not be |z|² of a given chart far from the line; the proof does not use it.",
+   "flow_keeps_R": "« dR(X) = 0 on closure O » and « future causal, parallel to the lines » are both convex conditions, and the vertical field of a model chart meets both where R = |z|² in that chart. closure O lies in the union of such places. The positive rescaling which makes the flow complete keeps dR(X) = 0.",
+   "holonomy": "No condition. No curve is followed around L from chart to chart; the screws are absorbed by R and by the choice of the field. A holonomy with a rotation part only makes the orbit near L not close up, which is not used.",
+   "gap": "none"
+  },
+  "lean": "Read step by step against the above: exists_flow_radius, exists_flow_eq_of_le, eq_of_le_of_le_of_mem_sing_zero, isCausal_of_isCauchySurface. The statement has no hypothesis but [T2Space M] [SecondCountableTopology M], isomorphic DEC-25 charts at every point, and a Cauchy surface (DEC-14, a subset, counted on the image). Hausdorff and second countable are in the paper's « topological spacetime » (ETT.tex:255).",
+  "instances": "E₀ with {τ = a}, through a BTZ point, and E_π with {t = a}, through a massive one: the Cauchy surfaces are proved, and causality comes out of the theorem.",
+  "quotient": "exists_closedModel is DEC-18's example, « E_α modulo a translation along its singular line », for a translation of length 1, every α ≥ 0, α ≠ 2π. Singular locus the circle {z = 0}, a causal loop. It refutes « a singular flat spacetime is causal, or strongly causal », so rem:singular_flat_spacetime_therefore as printed. It does not refute theo:geroch_sing: (i), (ii) and (iii) all fail there (compiled, `printed_theorem`). That it is totally vicious and carries no admissible measure stays by hand.",
+  "layer": "TimeChart.lean: ETT layer. Glue.lean names no model but imports Causal.GXSingularDEC25, hence Causal.Port.SingularAtlas, which tools/ladder.py counts as a model; it goes beside GXSingularDEC25 in Causal/. The others go to Causal/Remarks.",
+  "duplication": "exists_vertical_section repeated 20 lines of SingularSmooth.exists_section_isFutureParallel. Edits put it once, in Causal/Remarks/SingularVecteur.lean (namespace SingularSmooth), and derive that theorem from it; no statement changes. exists_flow_radius still repeats the assembly of exists_vecteur_isCausalFlow, for one more condition; disclosed by an edit. IsTimeChart.hasChronalDetourAt covers the static detour in ℝ × E of Causal.Model.CauchyCausal, by the same argument, in more generality.",
+  "scope": "git status shows nothing of the closer's outside the six Lean files and the campaign directory."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "As delivered: lake build of the target's modules and lake env lean Probe.lean (15 #print axioms). As edited: see `simulation`. All under the flock."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCauchyCausal.lean, « The argument »",
+   "what": "« curves turn around the line for ever, at a fixed distance »: they follow the line, at a constant radius",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCauchyCausal.lean",
+   "what": "does not say what the quotient refutes and does not refute, nor what is missing for (iii) ⇒ (i)",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ClosedLine.lean, « The argument »",
+   "what": "does not say why the orbit is inextensible inside a compact set, nor why the holonomy plays no part",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "TimeChart, Radius, ClosedLine, Glue, ClosedLineModel",
+   "what": "no SCOPE",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Radius.lean, exists_vertical_section",
+   "what": "a proof of the strict library repeated",
+   "fix": "edits, with SingularVecteur.lean"
+  },
+  {
+   "severity": "minor",
+   "where": "strict and scaffold docstrings: SingularGeroch (two), SFALine, SingularRowsLocal, SingularFlat",
+   "what": "say « by hand, not formalized » of the quotient, and that theo:geroch_sing's proof needs strong causality, without saying that the theorem does not",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports scaffold modules, so it no longer compiles after the moves",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "printed_theorem": {
+  "result": "theo:geroch_sing holds with no hypothesis added to the printed ones, « Moreover » included. Compiled, standard axioms: for every Hausdorff, second countable E≥0-manifold (connected or not), for the natural causality, and for every spacetime of def:singular_spacetime, whatever the set A of angles.",
+  "readings": "The definitions are read as ruled: (ii) a Cauchy time function strictly increasing (DEC-15), (iii) a Cauchy surface met by the inextensible curves (DEC-14), E≥0-manifolds as DEC-25, DEC-150 to DEC-152, DEC-167. « As printed » means: with the printed hypotheses.",
+  "uses": "CausalScaffold.CauchyClosedOrder, sorry-free and audited, which waits on OQ-202. So the mark waits on OQ-202 under either answer.",
+  "dec_18_form": "It follows at once (geroch_sing_ruled).",
+  "remark": "rem:singular_flat_spacetime_therefore still needs DEC-18: the quotient is not strongly causal, so it does not satisfy « locally causally convex ». What ETT.tex:1781 calls « a direct consequence » of theo:geroch is a gap of the proof for (ii) ⇒ (iii) and (iii) ⇒ (i), filled by this target; it is not an error of the statement.",
+  "past_BTZ": "The finding on lem:past_BTZ (ETT.tex:1529-1530, « parametrisable by ℝ ») has its example in Lean: in exists_closedModel the singular component is a circle, for α = 0 and for α > 0, α ≠ 2π. The statement of (a) survives with a periodic parametrisation, as before. With a Cauchy surface there is no such component.",
+  "lean": "import CausalScaffold.CauchyClosedOrder\nimport CausalScaffold.SingularCauchyCausal\nimport Causal.Remarks.SingularLocallyClosed\nimport Causal.Remarks.SingularRowsGeroch\nimport Causal.Remarks.SingularGeneral\n\nopen Causal Set TopologicalSpace Causality\nuniverse u\n\n/-- `theo:geroch_sing` with no added hypothesis -/\ntheorem geroch_sing_printed {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M]\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) := by\n  have h := SFAManifolds.singularFlatAxioms C.absolutelyMinimal hC\n  haveI := h.metrizable\n  haveI := h.locallyCompact\n  have hL : C.LocalLimitsLe := localLimitsLe_of_forall_exists_closedOn fun p =>\n    let ⟨U, hp, _, hU⟩ := SingularLocallyClosed.exists_opens_closure_le hC p Filter.univ_mem\n    ⟨U, hp, hU⟩\n  have hc : ∀ S : Set M, C.IsCauchySurface S → C.IsCausal := fun _ hS =>\n    SingularCauchyCausal.isCausal_of_isCauchySurface hC hS\n  refine ⟨?_, fun S hS => SingularSmooth.nonempty_homeomorph hC (hc S hS) hS⟩\n  tfae_have 1 → 2 := SingularRowsGeroch.geroch_sing_i_imp_ii C.absolutelyMinimal hC\n  tfae_have 2 → 3 := fun ⟨_, hT', hs⟩ =>\n    ⟨_, (hT'.isCausal_and_isCauchySurface h.causallyArcConnected h.Jminus_ne_singleton\n      h.Jplus_ne_singleton hs).2⟩\n  tfae_have 3 → 1 := fun ⟨S, hS⟩ =>\n    hS.globallyHyperbolic_of_localLimitsLe h.tarentin h.causallyArcConnected (hc S hS) hL\n  tfae_finish\n\n/-- the same for the natural causality -/\ntheorem geroch_sing_printed_natural {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M] (hcov : SFALocal.MassACovered M)\n    (hC : IsAtlasCausalityDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) :=\n  geroch_sing_printed (SFALocal.of_isAtlasCausalityDEC25 hcov hC).2\n\n/-- for a singular flat spacetime of def:singular_spacetime (any set A of angles) -/\ntheorem geroch_sing_def {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M} {A : Set ℝ}\n    (h : SingularGeneral.IsMassSpacetime A C) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) :=\n  haveI := h.t2\n  haveI := h.secondCountable\n  geroch_sing_printed h.isoChartsCover\n\n#print axioms geroch_sing_def\n\n/-- the form ruled by DEC-18 -/\ntheorem geroch_sing_ruled {M : Type u} [TopologicalSpace M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    [T2Space M] [SecondCountableTopology M]\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)\n    (_ : C.StronglyCausal) :\n    List.TFAE [C.GloballyHyperbolic,\n      ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y,\n      ∃ S : Set M, C.IsCauchySurface S] ∧\n    ∀ S : Set M, C.IsCauchySurface S → Nonempty (S × ℝ ≃ₜ M) := geroch_sing_printed hC\n\n/-- on the quotient all three fail, and it is not strongly causal: the printed remark is refuted -/\ntheorem quotient_all_fail {o : Option {κ : ℝ // 0 < κ}} (ho : o ≠ some MassAModelsInstance.twoPi) :\n    ∃ S : SingularGXStructure (Flat.isom 2) (Minkowski 2) SingularCauchyCausal.ClosedModel, letI := S;\n      ∃ C : Causality SingularCauchyCausal.ClosedModel,\n        IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality ∧\n        (Sing (Flat.isom 2) (Minkowski 2) SingularCauchyCausal.ClosedModel).Nonempty ∧\n        ¬ C.StronglyCausal ∧ ¬ C.GloballyHyperbolic ∧ (¬ ∃ T, C.IsCauchySurface T) ∧\n        ¬ ∃ T : SingularCauchyCausal.ClosedModel → ℝ, C.IsCauchyTimeFunction T ∧\n          ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y := by\n  obtain ⟨h1, h2, -, S, C, hC, -, h5, -, -, h8, h9⟩ :=\n    SingularCauchyCausal.closedModel_not_isCausal_and_no_cauchySurface ho\n  letI := S\n  haveI := h1\n  haveI := h2\n  have ht := (geroch_sing_printed hC).1\n  have hG : ¬ C.GloballyHyperbolic := fun h => h9 ((ht.out 0 2).1 h)\n  exact ⟨S, C, hC, ⟨(0, 0), (h5 _).2 rfl⟩, fun h => h8 h.isCausal, hG, h9, fun h => h9 ((ht.out 1 2).1 h)⟩\n\n#print axioms geroch_sing_printed_natural\n#print axioms geroch_sing_ruled\n#print axioms quotient_all_fail\n"
+ },
+ "question": {
+  "for": "registers/DECISIONS.md, a new OQ row; not written by the audit",
+  "text": "ETT theo:geroch_sing (ETT.tex:1771-1779): is DEC-18 still wanted there? DEC-18 says that the theorem assumes M strongly causal. It is now proved without it: a singular flat spacetime with a Cauchy surface is causal (`Causal.SingularCauchyCausal.isCausal_of_isCauchySurface`, no sorry), and with the files of OQ-202 the three equivalences and the « Moreover » compile with the printed hypotheses alone. The example behind DEC-18, E_α modulo a translation along its line, is no counterexample: (i), (ii) and (iii) all fail there. (a) Mark the theorem as printed, with no added hypothesis; or (b) mark it under DEC-18, strongly causal, as ruled. Recommended: (a); the form (b) follows from it. Either way DEC-14 and DEC-15 still read (iii) and (ii), the mark waits on OQ-202, and DEC-18 stays for rem:singular_flat_spacetime_therefore, which is false without it.",
+  "blocks": "the mark of theo:geroch_sing (T-loc-singular-geroch), with OQ-202"
+ },
+ "not_settled": [
+  "Whether (ii) with a Cauchy time function not strictly increasing (DEC-10 without DEC-15) still implies (iii) on a singular flat spacetime: not looked at."
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Radius.lean",
+   "old": "omit [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] [T2Space M] [SecondCountableTopology M] in\n/-- The vertical field of a chart of the atlas. -/\ntheorem exists_vertical_section [ChartedSpace (ℝ × ℂ) M] [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M] (x₀ : M) :\n    haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n    ∃ V : (x : M) → TangentSpace 𝓘(ℝ, ℝ × ℂ) x,\n      ContMDiffOn 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ).tangent ∞\n        (fun x => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, ℝ × ℂ) M)) (chartAt (ℝ × ℂ) x₀).source ∧\n      ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,\n        (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ) (chartAt (ℝ × ℂ) x₀) y (V y) : ℝ × ℂ) = (1, 0) := by\n  haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n  refine ⟨fun y => tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ), ?_, ?_⟩\n  · intro y₀ hy₀\n    rw [(trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀).contMDiffWithinAt_section\n      _ (by simpa using hy₀)]\n    have key : ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,\n        (trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀\n          ⟨y, tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)⟩).2 = ((1, 0) : ℝ × ℂ) := by\n      intro y hy\n      rw [TangentBundle.trivializationAt_apply]\n      show tangentCoordChange 𝓘(ℝ, ℝ × ℂ) y x₀ y\n        (tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)) = _\n      have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n      have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n      rw [tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩, tangentCoordChange_self hy']\n    exact (contMDiffWithinAt_const (c := ((1, 0) : ℝ × ℂ))).congr key (key y₀ hy₀)\n  · intro y hy\n    rw [mfderiv_chartAt_eq_tangentCoordChange hy]\n    have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n    have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n    exact (tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩).trans (tangentCoordChange_self hy')\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularVecteur.lean",
+   "old": "/-- **The gluing**: a smooth field",
+   "new": "omit [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] in\n/-- The vertical field of a chart of the atlas. -/\ntheorem exists_vertical_section [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M] (x₀ : M) :\n    haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n    ∃ V : (x : M) → TangentSpace 𝓘(ℝ, ℝ × ℂ) x,\n      ContMDiffOn 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ).tangent ∞\n        (fun x => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, ℝ × ℂ) M)) (chartAt (ℝ × ℂ) x₀).source ∧\n      ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,\n        (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ) (chartAt (ℝ × ℂ) x₀) y (V y) : ℝ × ℂ) = (1, 0) := by\n  haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n  refine ⟨fun y => tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ), ?_, ?_⟩\n  · intro y₀ hy₀\n    rw [(trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀).contMDiffWithinAt_section\n      _ (by simpa using hy₀)]\n    have key : ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,\n        (trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀\n          ⟨y, tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)⟩).2 = ((1, 0) : ℝ × ℂ) := by\n      intro y hy\n      rw [TangentBundle.trivializationAt_apply]\n      show tangentCoordChange 𝓘(ℝ, ℝ × ℂ) y x₀ y\n        (tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)) = _\n      have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n      have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n      rw [tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩, tangentCoordChange_self hy']\n    exact (contMDiffWithinAt_const (c := ((1, 0) : ℝ × ℂ))).congr key (key y₀ hy₀)\n  · intro y hy\n    rw [mfderiv_chartAt_eq_tangentCoordChange hy]\n    have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n    have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n    exact (tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩).trans (tangentCoordChange_self hy')\n\n/-- **The gluing**: a smooth field"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularVecteur.lean",
+   "old": "  refine ⟨(chartAt (ℝ × ℂ) x₀).source, (chartAt (ℝ × ℂ) x₀).open_source.mem_nhds\n    (mem_chart_source _ x₀), fun y => tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ), ?_, ?_⟩\n  · intro y₀ hy₀\n    rw [(trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀).contMDiffWithinAt_section\n      _ (by simpa using hy₀)]\n    have key : ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,\n        (trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀\n          ⟨y, tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)⟩).2 = ((1, 0) : ℝ × ℂ) := by\n      intro y hy\n      rw [TangentBundle.trivializationAt_apply]\n      show tangentCoordChange 𝓘(ℝ, ℝ × ℂ) y x₀ y\n        (tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ)) = _\n      have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n      have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n      rw [tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩, tangentCoordChange_self hy']\n    exact (contMDiffWithinAt_const (c := ((1, 0) : ℝ × ℂ))).congr key (key y₀ hy₀)\n  · intro y hy\n    refine isFutureParallel_of_mfderiv hat (chart_mem_atlas _ x₀) hy ?_\n    rw [mfderiv_chartAt_eq_tangentCoordChange hy]\n    have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]\n    have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y\n    exact (tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩).trans (tangentCoordChange_self hy')\n\n",
+   "new": "  obtain ⟨V, hV, hV1⟩ := exists_vertical_section x₀\n  exact ⟨(chartAt (ℝ × ℂ) x₀).source, (chartAt (ℝ × ℂ) x₀).open_source.mem_nhds\n    (mem_chart_source _ x₀), V, hV, fun y hy =>\n      isFutureParallel_of_mfderiv hat (chart_mem_atlas _ x₀) hy (hV1 y hy)⟩\n\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal.lean",
+   "old": "What is contradicted there is the Cauchy property itself:\n  curves turn around the line for ever, at a fixed distance `r > 0`, in `J⁺(s)`, which `S` meets only\n  at `s` (`eq_of_le_of_le_of_mem_sing_zero`).",
+   "new": "What is contradicted there is the Cauchy property itself:\n  near the line there are inextensible causal curves which follow it for ever at a constant radius\n  `r > 0`, in `J⁺(s)`; `S` meets `J⁺(s)` only at `s`, which is not on them\n  (`eq_of_le_of_le_of_mem_sing_zero`).\n\nA class which contains a BTZ point contains only BTZ points, since the past of a BTZ point does: no loop\nmeets a BTZ point without being on a closed BTZ line."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal.lean",
+   "old": "`α ≠ 2π`, is not causal, and has no Cauchy surface.\n",
+   "new": "`α ≠ 2π`, is not causal, and has no Cauchy surface. It refutes `rem:singular_flat_spacetime_therefore` as\n  printed (« satisfies all the hypotheses of Geroch's Theorem »), and not `theo:geroch_sing`: (i) contains\n  causality, (ii) with a strictly increasing time function (DEC-15) implies it, and (iii) fails.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal.lean",
+   "old": "* Causality only. That the diamonds are compact, so (iii) ⇒ (i) in full, is not here; nor is strong\n  causality.\n",
+   "new": "* Causality only. That the diamonds are compact, so (iii) ⇒ (i) in full, is not here; nor is strong\n  causality. Both follow from causality and a Cauchy surface by `CausalScaffold.CauchyClosedOrder`, which\n  waits on OQ-202.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLine.lean",
+   "old": "The flow keeps `R`, so\nthe orbit of `x` never leaves `K`. It is an inextensible causal curve, so it meets `S`: at `s`.",
+   "new": "The flow keeps `R`, so\nthe orbit of `x` never leaves `K`: to leave it, it would cross the frontier, where `R` is larger. It is a\ncausal curve over `ℝ`, and inextensible although it stays in a compact set, because a limit of an orbit is\na fixed point and the flow has none (`Causality.inextensible_of_flow`). So it meets `S`: at `s`, since it is\nin `J⁺(s)`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLine.lean",
+   "old": "The contradiction is with a curve which does not meet `L`.\n",
+   "new": "The contradiction is with\na curve which does not meet `L`. No curve is followed around `L` from chart to chart, so the holonomy of `L`\ndoes not appear: two charts at a singular point differ by a screw, which keeps `|z|²` (`Radius`).\n\n## SCOPE (disclosed)\n\n* Closed massive lines are not treated here: their points satisfy `s ≪ s`, and the main module meets them by\n  a chronal detour.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/TimeChart.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n",
+   "new": "## SCOPE (disclosed)\n\n* The time chart is a hypothesis; the models give it. A point is by-passed inside one chart: nothing is said\n  of the loops of `M`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Radius.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n",
+   "new": "## SCOPE (disclosed)\n\n* `R` is `|z|²` near the singular points only. Nothing is claimed of it elsewhere, not even its sign, and the\n  flow keeps it only while the orbit stays in `O`.\n* `exists_flow_radius` repeats the construction of the flow in `SingularSmooth.exists_vecteur_isCausalFlow`,\n  for a field with one more condition.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Glue.lean",
+   "old": "model of `E_{≥0}` modulo a translation along its line. no model is used, but the atlases are those of\n`Causal.Port.SingularAtlas`.",
+   "new": "model of `E_{≥0}` modulo a translation along its line. No model is used, but the atlases are those of\n`Causal.Port.SingularAtlas`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Glue.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n",
+   "new": "## SCOPE (disclosed)\n\n* Existence only; the structure is not said to be the only one.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLineModel.lean",
+   "old": "For `α = 0` it is a closed BTZ line. Until now it was by hand\n(`Causal.SingularGeroch`, SCOPE; `Causal.Port.SFALine`, SCOPE).\n",
+   "new": "For `α = 0` it is a closed BTZ line.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLineModel.lean",
+   "old": "Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n",
+   "new": "## SCOPE (disclosed)\n\n* The translation has length 1. `α = 2π` is excluded: `E_{2π}` has no singular point, and its quotient is the\n  flat cylinder `Causal.Flat.timeCylinder`.\n* By hand, not in Lean: the quotient is totally vicious for `α > 0`, and carries no measure admissible in\n  the past.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLine.lean",
+   "old": "import CausalScaffold.SingularCauchyCausal.Radius\nimport CausalScaffold.SingularCauchyCausal.TimeChart\n",
+   "new": "import Causal.Remarks.SingularCauchyCausal.Radius\nimport Causal.TimeChart\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLineModel.lean",
+   "old": "import CausalScaffold.SingularCauchyCausal.Glue\n",
+   "new": "import Causal.GXSingularGlue\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal.lean",
+   "old": "import CausalScaffold.SingularCauchyCausal.ClosedLine\nimport CausalScaffold.SingularCauchyCausal.ClosedLineModel\n",
+   "new": "import Causal.Remarks.SingularCauchyCausal.ClosedLine\nimport Causal.Remarks.SingularCauchyCausal.ClosedLineModel\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularCauchySurfaces\n",
+   "new": "import Causal.Remarks.SingularCauchySurfaces\nimport Causal.TimeChart\nimport Causal.GXSingularGlue\nimport Causal.Remarks.SingularCauchyCausal.Radius\nimport Causal.Remarks.SingularCauchyCausal.ClosedLine\nimport Causal.Remarks.SingularCauchyCausal.ClosedLineModel\nimport Causal.Remarks.SingularCauchyCausal\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.OrbitChart`, `Causal.Remarks.SingularCauchySurfaces`, `Causal.Remarks.SingularCauchySurfaces.TauLevel` | — | ETT programme, layer 1 (`Causal.OrbitChart`) and layer 3 (T-loc-singular-cauchy-surfaces): a section of a flow with a continuous hitting time is locally flat where a chart has a first coordinate increasing along the orbits (`IsFlowSection.exists_adapted_chart`; `Causality.IsTimeChart`); every Cauchy surface of a causal, Hausdorff, second countable `E_{≥0}`-manifold is a closed, locally flat topological surface, at the singular points too (`isClosed_and_exists_chart_isCauchySurface`, `exists_flow_adapted_charts`); the planes `{τ = a}` of `E₀` and the cones `{t = a}` of `E_π` (`instance_e0`, `instance_epi`); `τ` is a Cauchy time function of `E₀` (`isCauchyTimeFunction_tau`); cites, unmarked: the paragraph after `theo:geroch`, `theo:geroch_sing`; 2026-12-24 |\n",
+   "new": "| `Causal.OrbitChart`, `Causal.Remarks.SingularCauchySurfaces`, `Causal.Remarks.SingularCauchySurfaces.TauLevel` | — | ETT programme, layer 1 (`Causal.OrbitChart`) and layer 3 (T-loc-singular-cauchy-surfaces): a section of a flow with a continuous hitting time is locally flat where a chart has a first coordinate increasing along the orbits (`IsFlowSection.exists_adapted_chart`; `Causality.IsTimeChart`); every Cauchy surface of a causal, Hausdorff, second countable `E_{≥0}`-manifold is a closed, locally flat topological surface, at the singular points too (`isClosed_and_exists_chart_isCauchySurface`, `exists_flow_adapted_charts`); the planes `{τ = a}` of `E₀` and the cones `{t = a}` of `E_π` (`instance_e0`, `instance_epi`); `τ` is a Cauchy time function of `E₀` (`isCauchyTimeFunction_tau`); cites, unmarked: the paragraph after `theo:geroch`, `theo:geroch_sing`; 2026-12-24 |\n| `Causal.TimeChart`, `Causal.GXSingularGlue`, `Causal.Remarks.SingularCauchyCausal`, `.Radius`, `.ClosedLine`, `.ClosedLineModel` | — | ETT programme, layer 1 (`Causal.TimeChart`), a tool on singular atlases (`Causal.GXSingularGlue`) and layer 3 (T-loc-singular-cauchy-causal): a Hausdorff, second countable `E_{≥0}`-manifold with a Cauchy surface is causal, closed BTZ lines included (`SingularCauchyCausal.isCausal_of_isCauchySurface`), so the « Moreover » of `theo:geroch_sing` holds with no causality assumed (`exists_splitting_of_isCauchySurface`); a chronal detour at every point of a time chart (`IsTimeChart.hasChronalDetourAt`); a causal flow which keeps the radius near the singular lines (`exists_flow_radius`); a singular structure from charts into a singular manifold (`exists_singularGXStructure_of_charts`); `E_α` modulo a translation along its line, not causal and with no Cauchy surface (`exists_closedModel`, `closedModel_not_isCausal_and_no_cauchySurface`); cites, unmarked: `theo:geroch_sing`; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0397](entries/0397-strongly-causal-without-an-open-basis.md) | pattern | Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it |\n",
+   "new": "| [0397](entries/0397-strongly-causal-without-an-open-basis.md) | pattern | Strongly causal without an open causally convex basis: the lanes; and why a closed causal relation excludes it |\n| [0398](entries/0398-a-conserved-radius-near-the-singular-lines.md) | pattern | A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation |\n"
+  },
+  {
+   "file": "lean-causal/Causal/SingularGeroch.lean",
+   "old": "By hand (not formalized: the library has no quotient structure for `E_α` modulo a translation): for `α > 0`,\n  `E_α` modulo a translation along its (timelike) singular line is a connected singular flat\n  spacetime with a non-empty singular locus, so it does not depend on whether `A = ℝ₊` allows an\n  empty one; its singular line closes into a closed timelike curve, it is totally vicious\n  (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past (property 3.\n  fails).",
+   "new": "For `α ≥ 0`, `α ≠ 2π`,\n  `E_α` modulo a translation along its singular line is a connected singular flat\n  spacetime with a non-empty singular locus, so it does not depend on whether `A = ℝ₊` allows an\n  empty one; its singular line closes into a causal loop, so it is not causal\n  (`Causal.SingularCauchyCausal.exists_closedModel`). By hand, not formalized: for `α > 0` it is totally\n  vicious (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past (property 3.\n  fails)."
+  },
+  {
+   "file": "lean-causal/Causal/SingularGeroch.lean",
+   "old": "So the remark, read without strong causality, overclaims, and the proof of\n  `theo:geroch_sing` (l.1781–1785) needs it for (ii)⇒(iii) and (iii)⇒(i).",
+   "new": "So the remark, read without strong causality, overclaims, and the proof of\n  `theo:geroch_sing` (l.1781–1785) uses it for (ii)⇒(iii) and (iii)⇒(i). The theorem itself is not refuted:\n  the quotient has no Cauchy surface, and a Cauchy surface makes a singular flat spacetime causal\n  (`Causal.SingularCauchyCausal.isCausal_of_isCauchySurface`)."
+  },
+  {
+   "file": "lean-causal/Causal/SingularGeroch.lean",
+   "old": "(`E_α` modulo a translation along its singular line, `CausalScaffold.SingularGeroch`, SCOPE). -/",
+   "new": "(`E_α` modulo a translation along its singular line, `Causal.SingularCauchyCausal.exists_closedModel`). -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeroch.lean",
+   "old": "By hand\n  (not formalized: the library has no `E_α`): for `α > 0`, `E_α` modulo a translation along its\n  (timelike) singular line is a connected singular flat spacetime with a non-empty singular\n  locus; its singular line closes into a closed timelike curve, it is totally vicious\n  (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past.",
+   "new": "For `α ≥ 0`,\n  `α ≠ 2π`, `E_α` modulo a translation along its singular line is a connected singular flat spacetime\n  with a non-empty singular locus, and it is not causal\n  (`Causal.SingularCauchyCausal.exists_closedModel`). By hand: for `α > 0` it is totally vicious\n  (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularGeroch.lean",
+   "old": "The proof of\n  `theo:geroch_sing` (l.1781–1785) needs strong causality for (ii)⇒(iii) and (iii)⇒(i).",
+   "new": "The proof of\n  `theo:geroch_sing` (l.1781–1785) uses strong causality for (ii)⇒(iii) and (iii)⇒(i)."
+  },
+  {
+   "file": "lean-causal/Causal/Port/SFALine.lean",
+   "old": "When `C` is not causal a component may be compact (by hand,\n  not formalized: `E₀` modulo a translation along the axis);",
+   "new": "When `C` is not causal a component may be compact (`E₀`\n  modulo a translation along the axis, `Causal.SingularCauchyCausal.exists_closedModel`);"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRowsLocal.lean",
+   "old": "may be compact (by hand, not formalized: `E₀` modulo a translation along the axis),\n",
+   "new": "may be compact (`E₀` modulo a translation along the axis,\n  `Causal.SingularCauchyCausal.exists_closedModel`),\n"
+  },
+  {
+   "file": "lean-causal/Causal/SingularFlat.lean",
+   "old": "modulo a translation along its singular line: the component is a circle); the conditional\n",
+   "new": "modulo a translation along its singular line, `Causal.SingularCauchyCausal.exists_closedModel`: the\n  component is a circle); the conditional\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/TimeChart.lean",
+   "to": "lean-causal/Causal/TimeChart.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Glue.lean",
+   "to": "lean-causal/Causal/GXSingularGlue.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/Radius.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchyCausal/Radius.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLine.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchyCausal/ClosedLine.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal/ClosedLineModel.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchyCausal/ClosedLineModel.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchyCausal.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchyCausal.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0398-a-conserved-radius-near-the-singular-lines.md",
+   "content": "---\nid: 0398\ntitle: \"A conserved radius near the singular lines: curves which follow a closed line for ever, whatever the holonomy; and a singular model modulo a translation\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.Remarks.SingularCauchyCausal` and its modules, `Causal.TimeChart`, `Causal.GXSingularGlue` (`theo:geroch_sing`, unmarked).\n\n**Follow a singular line without developing it.** At a singular point two model charts differ by a screw, so `|z|²` and the vertical\nfield agree near that point, and only there. Glue germs by a partition of unity: near a singular `p` only charts whose `tsupport`\ncontains `p` count, so the sum is `|z|²` near `p` (`exists_radius`). Then choose the field of `lem:vecteur` with `dR(X) = 0` on a closed\nneighbourhood of `Sing(M)`, a convex condition (`exists_flow_radius`). An orbit near a compact singular component, with `R` smaller than\non the frontier of a compact neighbourhood, stays there for ever. It is still inextensible: a limit of an orbit would be a fixed point.\n\n**A Cauchy surface makes a singular flat spacetime causal** (`isCausal_of_isCauchySurface`): do not assume `IsCausal` beside a Cauchy\nsurface on an `E_{≥0}`-manifold. Avoidance (kb/0390) fails at a closed BTZ line, so the proof there uses curves that miss the line.\n\n**With no causality assumed**: a time chart increases along every causal flow (`IsTimeChart.increasesAlong_of_isCausalFlow`); the past of a\nBTZ point is the part of its orbit before it (`exists_flow_eq_of_le`); a time chart gives a chronal detour at each of its points, singular\nones included (`IsTimeChart.hasChronalDetourAt`).\n\n**A quotient to test claims on**: `exists_closedModel`, `E_α` modulo `t ↦ t + 1`, `α ≥ 0`, `α ≠ 2π`: Hausdorff, second countable,\nconnected, not causal, no Cauchy surface. It is built by `exists_singularGXStructure_of_charts` (charts into a singular manifold whose\nchanges are a.e. isomorphism charts).\n"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "(Lorentz.TimeOrientation.causality_hasChronalDetourAt). It fails at 0 on the timelike circle",
+   "new": "(Lorentz.TimeOrientation.causality_hasChronalDetourAt); and at every point of a time chart in ℝ × F, F without isolated points, on a causally arc-connected T1 space (Causal.Causality.IsTimeChart.hasChronalDetourAt), hence at every point of an E≥0-manifold, singular points included (Causal.SingularCauchyCausal.hasChronalDetourAt). It fails at 0 on the timelike circle"
+  },
+  {
+   "file": "programme/ladder.toml",
+   "old": "which have a Cauchy surface and are not causal (Causal.timelikeCircle_cauchy_not_isCausal, Causal.rayCircle_cauchy_not_isCausal).\"\n",
+   "new": "which have a Cauchy surface and are not causal (Causal.timelikeCircle_cauchy_not_isCausal, Causal.rayCircle_cauchy_not_isCausal); and, by hand, at a closed BTZ line of an E≥0-manifold. Such a manifold is causal all the same when it has a Cauchy surface, by another argument (Causal.SingularCauchyCausal.isCausal_of_isCauchySurface).\"\n"
+  }
+ ],
+ "ladder_note": "Notes of two edge hypotheses only. The closer also proposes a consequence for the model E≥0 (a Cauchy surface gives is_causal) and an edge hypothesis time_chart; both are left to the ladder-keeper.",
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularCauchySurfaces/TauLevel.lean\", ",
+   "new": "\"Causal/Remarks/SingularCauchySurfaces/TauLevel.lean\", \"Causal/Remarks/SingularCauchyCausal.lean\", \"Causal/Remarks/SingularCauchyCausal/ClosedLine.lean\", \"Causal/Remarks/SingularCauchyCausal/ClosedLineModel.lean\", "
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal.SingularCauchySurfaces.exists_flow_adapted_charts\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\"",
+   "new": "\"Causal.SingularCauchySurfaces.exists_flow_adapted_charts\", \"Causal.SingularCauchyCausal.isCausal_of_isCauchySurface\", \"Causal.SingularCauchyCausal.exists_splitting_of_isCauchySurface\", \"Causal.SingularCauchyCausal.exists_closedModel\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "The equivalence is untouched by both.\"\n",
+   "new": "The equivalence is untouched by both. T-loc-singular-cauchy-causal (ett-programme, 2026-12-24), AUDIT-1: a Hausdorff, second countable E≥0-manifold with a Cauchy surface is causal, closed BTZ lines included (Causal.SingularCauchyCausal.isCausal_of_isCauchySurface). So the « Moreover » holds with no causality assumed (exists_splitting_of_isCauchySurface). With the scaffold theorem of T-abs-cauchy-closed-order the audit compiled the whole statement with no hypothesis added to the printed ones, for every spacetime of def:singular_spacetime, (ii) read by DEC-15 and (iii) by DEC-14: DEC-18 is then a hypothesis the theorem does not need. The mark waits on OQ-202.\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "needs strong causality, which, without DEC-18, is available only in direction (i)=>(ii)/(iii). The E_alpha-modulo-a-translation example is the reason for DEC-18. The former paper-form geroch_sing and its tagged sorry stronglyCausal_of_ii_or_iii are removed; no form without strong causality is stated.\"",
+   "new": "needs strong causality, which the paper does not give in direction (ii)/(iii)=>(i). It is a gap of the proof, not an error of the statement: a Cauchy surface makes a singular flat spacetime causal (Causal.SingularCauchyCausal.isCausal_of_isCauchySurface), and causality with a Cauchy surface gives the rest (CausalScaffold.CauchyClosedOrder, OQ-202). The E_alpha-modulo-a-translation example, the reason for DEC-18, does not refute the theorem: none of (i)-(iii) holds there (Causal.SingularCauchyCausal.closedModel_not_isCausal_and_no_cauchySurface).\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "By hand, not formalized (no E_alpha in the library): for alpha > 0, E_alpha modulo a translation along its timelike singular line is a connected singular flat spacetime with a non-empty singular locus (so the example does not depend on whether A = R_+ allows an empty one); its singular line closes into a closed timelike curve, it is totally vicious (J^-(q) = M for every q), and it carries no measure admissible in the past (property 3 fails). E^{1,2} modulo a timelike translation is a simpler example, now in Lean:",
+   "new": "In Lean: for alpha >= 0, alpha != 2pi, E_alpha modulo a translation along its singular line is a connected singular flat spacetime with a non-empty singular locus (so the example does not depend on whether A = R_+ allows an empty one); its singular line is a causal loop, so it is not causal, hence not strongly causal (Causal.SingularCauchyCausal.exists_closedModel). By hand: for alpha > 0 it is totally vicious (J^-(q) = M for every q), and it carries no measure admissible in the past (property 3 fails). E^{1,2} modulo a timelike translation is a simpler example, in Lean too:"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "so theo:geroch_sing without strong causality is not refuted, but its proof (l.1781-1785) needs strong causality for (ii)=>(iii) and (iii)=>(i).",
+   "new": "so theo:geroch_sing without strong causality is not refuted. Its proof (l.1781-1785) uses strong causality for (ii)=>(iii) and (iii)=>(i), and the theorem does not need it (see theo:geroch_sing); this remark does."
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "def:singular_spacetime allows it, e.g. E₀ or E_κ modulo a translation along the singular line (by hand, not formalized).",
+   "new": "def:singular_spacetime allows it: E₀ or E_κ, κ ≠ 2π, modulo a translation along the singular line, whose singular locus is a circle (Causal.SingularCauchyCausal.exists_closedModel). A Cauchy surface excludes it."
+  }
+ ],
+ "stale_elsewhere": [
+  "papers/ett/certificate/restatements.toml, rem:singular_flat_spacetime_therefore, refutation_note: « By hand, not formalized »; non-causality is now Causal.SingularCauchyCausal.exists_closedModel. The rewrite itself does not change. For the restate loop.",
+  "registers/DECISIONS.md, OQ-202: « leaves theo:geroch_sing one assembly with no question »; the question above is new."
+ ],
+ "order": "edits, graduation, moves, new_files, the build, ladder_edits (they name declarations that exist only after the moves), ett_curation, tools/ledger_curate.py --paper papers/ett. No engine is used, so nothing waits on OQ-202. SingularVecteur.lean and three modules low in the library change, so the build is long.",
+ "simulation": "Every `old` occurs exactly once, applied in this order to a copy in /tmp. At their final names the six modules, SingularVecteur, SingularFlow, the four modules with a changed docstring and the root Causal.lean compile with -DwarningAsError=true against the built library; the 15 #print axioms of the probe and the 4 of `printed_theorem`, run on them, give the standard axioms. On a copy of the repository: the ledger changes only evidence fields of theo:geroch_sing, rem:singular_flat_spacetime_therefore and lem:past_BTZ, and no status or mark; tools/restate.py check ett and tools/ladder.py check pass, and restate.py seed adds nothing.",
+ "not_run": [
+  "lake build of the whole package, of lean-lorentz",
+  "make check",
+  "scaffold/CausalScaffold/SingularGeroch.lean with its changed docstring"
+ ]
+}

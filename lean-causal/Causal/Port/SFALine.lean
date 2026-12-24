@@ -78,8 +78,8 @@ with its natural causality.
 * **The orientation of the line.** `γ` is future-directed: the time coordinate `τ` of the charts
   into `E₀` increases along it. This is the reading of « lightlike » (l.1331, l.1345) that
   `Causal.E0` carries (OQ-35), not a choice made here.
-* **Periodic parametrisations** (DEC-6). When `C` is not causal a component may be compact (by hand,
-  not formalized: `E₀` modulo a translation along the axis); `γ` is then periodic and no closed
+* **Periodic parametrisations** (DEC-6). When `C` is not causal a component may be compact (`E₀`
+  modulo a translation along the axis, `Causal.SingularCauchyCausal.exists_closedModel`); `γ` is then periodic and no closed
   embedding. The field asks the closed embedding only when `C` is causal, and that is what is
   proved; `Jminus_eq_image` asks `C` causal for the half-line shape: on the circle the set equation
   `J⁻(p) = γ(]−∞, 0])` would still hold (`γ` periodic, so `J⁻(p)` is the whole component), but `γ`

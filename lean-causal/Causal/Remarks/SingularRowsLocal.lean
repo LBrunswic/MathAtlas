@@ -87,7 +87,8 @@ no field `massive_line`, no second countability.
   `Causal.lorentz_tarentin`); `rem:pas_plat` (i) speaks of the `C⁰` causal bubbles of
   Chruściel–Grant and Sämann, not built.
 * `rem:pas_plat` (ii) **needs `M` causal** for the half-line: in a non-causal `M` a component of
-  `sing₀(M)` may be compact (by hand, not formalized: `E₀` modulo a translation along the axis),
+  `sing₀(M)` may be compact (`E₀` modulo a translation along the axis,
+  `Causal.SingularCauchyCausal.exists_closedModel`),
   and `J⁻(p)` is then the whole circle. `btz_past_bounds` is what holds with no causality (that
   the set equation `J⁻(p) = γ(]-∞, 0])` holds there too, the circle included, is argued by hand
   from the chart time along the line and not proved here). The remark's « causal past without chronological past » is no failure of causal plainness: `M` is

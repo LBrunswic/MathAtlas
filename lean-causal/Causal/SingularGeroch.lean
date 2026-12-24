@@ -69,14 +69,17 @@ declarations left in the scaffold remainder, which imports this module and
   `M` locally causally convex (read as strong causality, DEC-7) and a pair of admissible measures;
   `prop:mesure_admissible` gives the measures only for strongly causal `M`, and nothing in
   Section 3 makes a singular flat spacetime strongly causal (l.1216 reads "locally causally
-  convex ⇒ strongly causal"). By hand (not formalized: the library has no quotient structure for `E_α` modulo a translation): for `α > 0`,
-  `E_α` modulo a translation along its (timelike) singular line is a connected singular flat
+  convex ⇒ strongly causal"). For `α ≥ 0`, `α ≠ 2π`,
+  `E_α` modulo a translation along its singular line is a connected singular flat
   spacetime with a non-empty singular locus, so it does not depend on whether `A = ℝ₊` allows an
-  empty one; its singular line closes into a closed timelike curve, it is totally vicious
-  (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past (property 3.
+  empty one; its singular line closes into a causal loop, so it is not causal
+  (`Causal.SingularCauchyCausal.exists_closedModel`). By hand, not formalized: for `α > 0` it is totally
+  vicious (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past (property 3.
   fails). `E^{1,2}` modulo a timelike translation is the same example if an empty singular locus
   is allowed. So the remark, read without strong causality, overclaims, and the proof of
-  `theo:geroch_sing` (l.1781–1785) needs it for (ii)⇒(iii) and (iii)⇒(i). Under DEC-18 the
+  `theo:geroch_sing` (l.1781–1785) uses it for (ii)⇒(iii) and (iii)⇒(i). The theorem itself is not refuted:
+  the quotient has no Cauchy surface, and a Cauchy surface makes a singular flat spacetime causal
+  (`Causal.SingularCauchyCausal.isCausal_of_isCauchySurface`). Under DEC-18 the
   remark is `geroch_hypotheses`, here, and the theorem is `geroch_sing_of_stronglyCausal`, in the
   scaffold remainder. (i)⇒(ii) and (i)⇒(iii) do not need the hypothesis, global hyperbolicity
   giving strong causality (`prop:GH_fortement_causal`). The form without strong causality is not
@@ -161,7 +164,7 @@ structure VecteurFlow (C : Causality M) where
   /-- On a causal `M`, no orbit returns to any point (each `flow x` is injective): `X` is
   non-singular, so an orbit with `flow x s = flow x t`, `s ≠ t`, is a closed causal curve, which
   causality excludes. Nothing here concerns `Σ`; without causality the property may fail
-  (`E_α` modulo a translation along its singular line, `CausalScaffold.SingularGeroch`, SCOPE). -/
+  (`E_α` modulo a translation along its singular line, `Causal.SingularCauchyCausal.exists_closedModel`). -/
   injective : C.IsCausal → ∀ x, Function.Injective (flow x)
   /-- "Since `X` is non-singular, `ψ` is a local diffeomorphism", for a Cauchy surface `Σ`: its
   `C⁰` content used, `ψ : Σ × ℝ → M` open. -/

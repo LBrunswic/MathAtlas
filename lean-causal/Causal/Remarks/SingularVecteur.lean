@@ -428,17 +428,17 @@ theorem isFutureParallel_of_mfderiv [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M]
       exact hLw _ _ (modelChart_velocity ha' hf hx hxf hxs)
     rw [h2]; exact ⟨one_pos, rfl⟩
 
-/-- **The gluing**: a smooth field of future causal vectors, parallel to the singular lines. -/
-theorem exists_section_isFutureParallel [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M] [T2Space M] [SigmaCompactSpace M]
-    (hat : atlas (ℝ × ℂ) M = smoothAtlas M h) :
-    ∃ X : Cₛ^∞⟮𝓘(ℝ, ℝ × ℂ); ℝ × ℂ, (TangentSpace 𝓘(ℝ, ℝ × ℂ) : M → Type _)⟯,
-      ∀ x : M, IsFutureParallel h x (X x) := by
+omit [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] in
+/-- The vertical field of a chart of the atlas. -/
+theorem exists_vertical_section [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M] (x₀ : M) :
+    haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)
+    ∃ V : (x : M) → TangentSpace 𝓘(ℝ, ℝ × ℂ) x,
+      ContMDiffOn 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ).tangent ∞
+        (fun x => (⟨x, V x⟩ : TangentBundle 𝓘(ℝ, ℝ × ℂ) M)) (chartAt (ℝ × ℂ) x₀).source ∧
+      ∀ y ∈ (chartAt (ℝ × ℂ) x₀).source,
+        (mfderiv 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ) (chartAt (ℝ × ℂ) x₀) y (V y) : ℝ × ℂ) = (1, 0) := by
   haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)
-  refine exists_contMDiffSection_forall_mem_convex_of_local 𝓘(ℝ, ℝ × ℂ) (n := ⊤)
-    (F_fiber := ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ) : M → Type _)
-    (fun x => {v | IsFutureParallel h x v}) (convex_isFutureParallel h) fun x₀ => ?_
-  refine ⟨(chartAt (ℝ × ℂ) x₀).source, (chartAt (ℝ × ℂ) x₀).open_source.mem_nhds
-    (mem_chart_source _ x₀), fun y => tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ), ?_, ?_⟩
+  refine ⟨fun y => tangentCoordChange 𝓘(ℝ, ℝ × ℂ) x₀ y y ((1, 0) : ℝ × ℂ), ?_, ?_⟩
   · intro y₀ hy₀
     rw [(trivializationAt (ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ)) x₀).contMDiffWithinAt_section
       _ (by simpa using hy₀)]
@@ -454,11 +454,24 @@ theorem exists_section_isFutureParallel [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M]
       rw [tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩, tangentCoordChange_self hy']
     exact (contMDiffWithinAt_const (c := ((1, 0) : ℝ × ℂ))).congr key (key y₀ hy₀)
   · intro y hy
-    refine isFutureParallel_of_mfderiv hat (chart_mem_atlas _ x₀) hy ?_
     rw [mfderiv_chartAt_eq_tangentCoordChange hy]
     have hy' : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) x₀).source := by rwa [extChartAt_source]
     have hyy : y ∈ (extChartAt 𝓘(ℝ, ℝ × ℂ) y).source := mem_extChartAt_source y
     exact (tangentCoordChange_comp ⟨⟨hy', hyy⟩, hy'⟩).trans (tangentCoordChange_self hy')
+
+/-- **The gluing**: a smooth field of future causal vectors, parallel to the singular lines. -/
+theorem exists_section_isFutureParallel [IsManifold 𝓘(ℝ, ℝ × ℂ) ∞ M] [T2Space M] [SigmaCompactSpace M]
+    (hat : atlas (ℝ × ℂ) M = smoothAtlas M h) :
+    ∃ X : Cₛ^∞⟮𝓘(ℝ, ℝ × ℂ); ℝ × ℂ, (TangentSpace 𝓘(ℝ, ℝ × ℂ) : M → Type _)⟯,
+      ∀ x : M, IsFutureParallel h x (X x) := by
+  haveI : IsManifold 𝓘(ℝ, ℝ × ℂ) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)
+  refine exists_contMDiffSection_forall_mem_convex_of_local 𝓘(ℝ, ℝ × ℂ) (n := ⊤)
+    (F_fiber := ℝ × ℂ) (TangentSpace 𝓘(ℝ, ℝ × ℂ) : M → Type _)
+    (fun x => {v | IsFutureParallel h x v}) (convex_isFutureParallel h) fun x₀ => ?_
+  obtain ⟨V, hV, hV1⟩ := exists_vertical_section x₀
+  exact ⟨(chartAt (ℝ × ℂ) x₀).source, (chartAt (ℝ × ℂ) x₀).open_source.mem_nhds
+    (mem_chart_source _ x₀), V, hV, fun y hy =>
+      isFutureParallel_of_mfderiv hat (chart_mem_atlas _ x₀) hy (hV1 y hy)⟩
 
 /-- Such a vector is not zero. -/
 theorem IsFutureParallel.ne_zero {x : M} {v : TangentSpace 𝓘(ℝ, ℝ × ℂ) x}
