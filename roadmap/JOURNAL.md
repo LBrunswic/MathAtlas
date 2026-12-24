@@ -3095,7 +3095,7 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - T-bbs-s7-annulus-collar: closed in one dispatch; audit minor (round 1, exact pairs applied); no row. The reading of « cylindrical » at an interaction is to be ruled with T-bbs-s7-surgery-cor.
 - T-bbs-s7-slice-pushoff: closed for S₀ compact, its title now says so, slab included, in one dispatch of the three planned; audit minor (round 1, exact pairs applied); no row. New targets: T-bbs-s7-slice-pushoff-noncompact (needed for the marks of the two rows of § 7.2) and T-bbs-s7-slice-pushoff-cauchy (blocks nothing).
 - closure of bbs: 42 of 68.
-- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: NEW RED papers-check;roadmap: NEW RED papers-check: papers/barbot;roadmap: hub gate adds 2 failure(s);
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: NEW RED papers-check;roadmap: NEW RED papers-check: papers/barbot;roadmap: hub gate adds 2 failure(s); the red is papers/barbot/ledger/ledger.json not what build would write, lean-causal being edited by /ett-programme during the gate; no commit of this wave touches papers/barbot or lean-causal
 - commits: 44787107, ledgers d11d886a
 - wall time: 00:41–01:25; agents in parallel: 2
 - next: T-bbs-s7-cylindrical-caps, T-bbs-s7-slice-pushoff-noncompact
