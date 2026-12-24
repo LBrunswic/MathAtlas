@@ -1988,3 +1988,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (21297), lean-lorentz ✓ (10791), ladder ✓ (167 consequences), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-198, 202, 208; 188 and 186, 114, 194; 204 (next paper: its main theorem is proved); 195, 196, 197, 199, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
 - next: a planning run
+
+## 2026-12-24 · planning run, and a wave of 11 · T-loc-misner-cone, T-abs-cauchy-causal, T-loc-smooth-cauchy-causal, T-abs-cauchy-surfaces-homeomorphic, T-loc-singular-cauchy-surfaces, T-loc-c0-causal-bubble; T-loc-c0-boundary-differentiable, T-abs-chart-reentry, T-loc-flrw-hyperbolic-model, T-loc-flrw-hyperbolic-null; T-loc-c0-chart-two-ends under a second reading
+- planning: 19 targets added; K = -1 of Sbierski 2312.07443, and what of ETT needs no ruling.
+- T-loc-misner-cone (layer 3), strict audit: ETT cexemple:misner_tarentin is marked as printed, on the spacetime of the thesis (DEC-170). A finding of ours is withdrawn: « a singular point has no past. Hence M is not tarentin » is a sound inference, for it is said of every singular point and they form a line. Our rewrite of the statement is withdrawn, and OQ-199 asks for four restatements, not five. reports/programme/2026-12-23 still carries the finding; the next report is to correct it.
+- T-abs-cauchy-causal, T-loc-smooth-cauchy-causal: a Lorentzian manifold of dimension at least 2 with a Cauchy surface is causal, hence homeomorphic to Σ × ℝ: a step of theo:geroch_mr, (ii) ⇒ (i). In dimension 1 the circle is an exception if « exactly once » counts points of the image.
+- T-abs-cauchy-surfaces-homeomorphic, T-loc-singular-cauchy-surfaces: on singular flat spacetimes Cauchy surfaces are topological surfaces, at singular points too, and two of them are homeomorphic. Evidence for theo:geroch_sing, which waits on OQ-202.
+- T-loc-c0-causal-bubble: Chruściel-Grant's Hölder metric; causally plain iff the exponent is at least 1. The claim of rem:K_neq_I holds; « then B meets K⁺(p) » is too general.
+- Sbierski 2312.07443: Propositions 2.5, 2.6 (causal core), 3.1 for K = -1, 3.11, and Steps 1 and 3 of § 4.2. An auditor compiled the assembly of Theorem 1.6 from one hypothesis, Propositions 3.8 and 3.13, which are under way.
+- closed statements: ett 96 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓, lean-lorentz ✓, ladder ✓ (169 consequences), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-198, 202, 199, 208; 188 and 186, 114, 194; 204; the wording of ETT, 195, 196, 197, 200, 201, 203, 205, 206, 207; 115, 189, 190, 191
+- next: T-loc-flrw-hyperbolic-tifs, -distance, then Theorem 1.6; T-abs-causal-flow-module, T-abs-geroch-closed-only
