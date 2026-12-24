@@ -259,6 +259,8 @@ Theorem 1.5 of Sbierski 2312.07443 is `sbierski_theorem_1_5` (`Lorentz/FlrwInext
 a statement of past inextendibility for another spacetime has the same form.
 Hyperbolic space is `hypMetric V` (`Lorentz/FlrwHyperbolicModel/`), the hyperboloid in its global chart `V`, not the ball nor the half-space. The FLRW spacetimes with `K = -1` are bands of the light cone of Minkowski space up to
 a conformal factor (`coneDiffeo`): prove there what depends on `≤` and `≪` only. The map is of class C^{m+1} for `a` of class C^m, so what asks piecewise smooth curves is proved on the spacetime itself.
+`HasLocalNullCones C` (`Lorentz/FlrwHyperbolicNull/`), « `x ≤_U y` and `x ≪ y` give `x ≪_U y` for every open `U` », is the hypothesis `hnull` of `Causal.ChartReentry`. It holds for Minkowski space and `K = -1`, and fails on
+the static closed cylinder (`Causal.Model.ChartReentryCylinder`): do not state it for a general globally hyperbolic spacetime.
 Its future one-connectedness (`Lorentz/InteriorOneConnected.lean`) takes `r` as the parameter of both curves, then convex combinations of `t` and `φ`.
 In the coordinates `(t, r^*_int)` the cones of the plane are those of Minkowski, so a graph `{r = f(t)}` is spacelike when the slope of `r^*_int ∘ f` is less than 1
 (`StepData.IsProfile`, `Lorentz/InteriorDiameter/`), and a region bounded by null lines is causally convex, so globally hyperbolic with the interior.

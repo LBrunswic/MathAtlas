@@ -1,0 +1,86 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-flrw-hyperbolic-null",
+ "files": [
+  "scaffold/LorentzScaffold/FlrwHyperbolicNull.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+  "scaffold/LorentzScaffold/FlrwHyperbolicNull/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-flrw-hyperbolic-null/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "collectAxioms on all declarations of the modules, with the whole strict library imported: propext, Classical.choice, Quot.sound",
+ "labels": [],
+ "source": "references/sbierski/text/sbierski2023c.txt: Prop 3.11 at :911-930, (4.10) at :1284-1300; lean-causal Causal.ChartReentry at the pin 76f9d033",
+ "generality": "every open subset U of the spacetime (not connected, not causally convex, not a chart), every finite d (0 included), J an open interval, a > 0 continuous, both time orientations. The statement is true in this generality; it is false on the static closed cylinder, so it is not one for all globally hyperbolic spacetimes.",
+ "statements": [
+  {
+   "what": "x <=_U y and x << y give x <<_U y, every open U: Minkowski space of finite dimension",
+   "decls": [
+    "Lorentz.HasLocalNullCones",
+    "Lorentz.minkowskiTime_hasLocalNullCones"
+   ]
+  },
+  {
+   "what": "the same for K = -1: hnull of image_Jminus_inter_subset_of_pastBoundaryChartData and of its future form; the disjoint-null form in both orientations",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_hyp_hasLocalNullCones",
+    "Lorentz.HasLocalNullCones.dual",
+    "Lorentz.HasLocalNullCones.disjoint_null",
+    "Lorentz.HasLocalNullCones.disjoint_null_past"
+   ]
+  },
+  {
+   "what": "push-up on every open set, a continuous",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_hyp_pushUp"
+   ]
+  },
+  {
+   "what": "(4.10) for J x H^d: the abstract theorem with hG, hT, hC, hpu, hnull proved; hagree, hfr, hnest, hcl and r << s in the chart remain hypotheses",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_hyp_reentry"
+   ]
+  },
+  {
+   "what": "a null geodesic does not enter the chronological future of its origin: any C^2 metric with HasLocalNullCones and NullLinesOverlap; K = -1, a of class C^2, future and past",
+   "decls": [
+    "Lorentz.TimeOrientation.IsNullGeodesicOn.not_lt",
+    "Lorentz.TimeOrientation.IsNullGeodesicOn.causalCurveOn",
+    "Lorentz.minkowskiTime_nullLinesOverlap",
+    "Lorentz.WarpedProduct.flrw_hyp_nullLinesOverlap",
+    "Lorentz.WarpedProduct.flrw_hyp_null_not_lt",
+    "Lorentz.WarpedProduct.flrw_hyp_null_not_lt_past"
+   ]
+  },
+  {
+   "what": "Prop 3.11: r << s, a past directed null geodesic from r and one from s do not meet",
+   "decls": [
+    "Lorentz.WarpedProduct.flrw_hyp_prop_3_11"
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "Lorentz.WarpedProduct.milne_null_instance",
+   "what": "a(t) = t, d >= 1: x = (1,0), z = (e, sinh(1) e1), y = (e^2,0), U = the spacetime without (e,0), which is on the line from x to y; x <=_U z <=_U y, neither step <<, and x <<_U y; and a null geodesic from x to z with no point in I+(x)"
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "readings": [
+  "Prop 3.11: « null geodesic emanating from r » is gamma on [0,b], gamma(0) = r, null and future directed for the reversed orientation, b arbitrary. Two maximal ones that meet do so at finite parameters, so this is the printed statement."
+ ],
+ "not_proved": [
+  "hagree, hfr, hnest, hcl for the boundary chart of an extension (IsPastBoundaryChart, T-loc-c0-chart-two-ends)",
+  "that the null geodesics are the curves (3.12)",
+  "infinite dimension"
+ ],
+ "kb_proposals": [
+  "---\nid: 0098\ntitle: \"The null hypothesis of ChartReentry, and null geodesics without cut points\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `HasLocalNullCones C` (`Lorentz/FlrwHyperbolicNull/Open.lean`): for every open `U`, `x <=_U y` and `x << y` give `x <<_U y`. It is `hnull` of `Causal.ChartReentry` for all `U`, `s`; it is self-dual, so one proof serves both boundaries.\n- Proof in Minkowski space: if not `x <<_U y`, `exists_isNullGeodesicOn_of_le_of_not_lt` puts the segment from x to y in U; it is timelike, so `minkowskiTime_lt_of_norm_lt` gives `x <<_U y`. No velocity is computed.\n- To carry it to a conformal image M of a part of Minkowski space three facts are enough: `<=_U` and `<<_U` are those of the image of U, `<<` of M is Minkowski's `<<`, images of open sets are open.\n- It fails where a null geodesic has a cut point: the static closed cylinder (`Causal.Model.ChartReentryCylinder`). Do not state it for a general globally hyperbolic spacetime.\n- From it, « a null geodesic from x never enters I+(x) » follows by continuous induction, with `NullLinesOverlap` (two null segments with a common part make one): `TimeOrientation.IsNullGeodesicOn.not_lt`. Neither the geodesic equation nor the conformal invariance of null geodesics is needed.\n- Past directed null geodesics are `tau.reverse.IsNullGeodesicOn`; use `reverse_causality` and the `dual` of the two properties."
+ ],
+ "notes": "No ledger for this paper, no mark. No existing file changed. Lake built Causal.ChartReentry once: the pin was moved to 76f9d033 and its olean did not exist; nothing else of Causal or mathlib was rebuilt by my commands. flrw_hyp_reentry has the shape that IsPastBoundaryChart.TwoEnds.notMem_Jminus (scaffold ChartTwoEnds/Reentry) takes as hre; the two were not joined, that file being another agent's work in progress."
+}

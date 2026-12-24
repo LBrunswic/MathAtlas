@@ -1,0 +1,206 @@
+{
+ "target": "T-loc-smooth-cauchy-causal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Partial, unmarked, disclosed. Of (ii) ⇒ (i): « M is causal », in dimension at least 2. The last sentence under (ii) alone, in dimension at least 2. Strong causality and compact diamonds are not here."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.SmoothCauchyCausal; the four files with -DwarningAsError=true; Probe.lean reproduces probe.log (11 declarations). After edits, graduation and moves, on a copy in /tmp: the five files at their final names with warningAsError, the root Lorentz.lean, and the probe (same output)."
+ },
+ "checks": {
+  "isCausal_of_isCauchySurface": "Hypotheses: M C², finite-dimensional, T1, second countable, not asked connected; g locally Lipschitz; time-oriented; 2 ≤ dim. The regularity table of the REPORT is what the statements ask. IsCauchySurface counts the points of the image, the weaker reading, so the theorem holds for both counts.",
+  "where each hypothesis goes": "C² and locally Lipschitz: push-up only (causality_pushUp). T1 and second countable: the acausality of S and the extension of curves in lean-causal. Dimension: the detour only. Non-empty cones and causal arc-connectedness: any continuous metric. None mentions S.",
+  "detour": "Right for a continuous metric. In the near-Minkowskian chart x₀ increases strictly between distinct points of ≤_N. I⁺_N(a) ∩ I⁻_N(b) is open and contains s, so it contains s + r e₁ for a small r ≠ 0, at the same x₀; that is the one use of a second dimension. A causal curve of N through that point is at x₀(s) there only, so it avoids s. The chart directed to the past is treated by reversing time.",
+  "splitting_of_isCauchySurface": "Not circular: causality comes from the first theorem, and exists_isCauchySplitting asks a causal spacetime and a continuous metric, not global hyperbolicity. Against ETT.tex:1007, « if these properties hold »: it is the sentence under (ii), for the given S, without passing by (ii) ⇒ (i). It needs dimension at least 2: the circle is not homeomorphic to {0} × ℝ.",
+  "circle": "The atlas is that of the local inverses of ℝ → ℝ/ℤ, smooth; the projection is a local isometry from (ℝ, -dt²) that preserves the orientation, which determines the metric and the cones. circleTime_causality is an equality of causalities, ≤_U and ≪_U on every open U, with Causal.timelikeCircle; compared on arcs of length at most 1/2, where the projection is injective, then by gluing. So the dimension-1 example is one in the sense of this package.",
+  "exactly once": "Fair. l.1000 does not say what is counted; l.1878 writes #(c ∩ Σ), the image. The module says that with the parameters counted {0} is no Cauchy surface of the circle and there is no example, and that nothing is an error of the paper. Not a new finding: it is on the row already.",
+  "instances": "ℝ/ℤ × S^n, n ≥ 1, and Minkowski ℝ × F, dim F ≥ 1, S = {t = 0}: no hypothesis left. The first is a use of the theorem by contraposition, the second meets all its hypotheses.",
+  "duplicates": "None in lean-lorentz, lean-causal or mathlib: mathlib has no manifold structure on AddCircle at this pin. The flat case is Causal.flatCausality_isCausal_of_isCauchySurface, layer 3 of lean-causal, for flat spacetimes only."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean, header, splitting_of_isCauchySurface",
+   "what": "« a manifold with a Cauchy surface S is causal and homeomorphic to S × ℝ » leaves out the dimension and the regularity, which are only in the table below.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean, docstring of isCausal_of_isCauchySurface",
+   "what": "« In dimension 1 this is false » without the condition that the points of the image are counted, which Circle.lean gives.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Detour.lean, SCOPE",
+   "what": "Refers to SmoothCauchyCausal.Circle for the failure of the detour, where it is not stated; it is in Causal.timelikeCircle_cauchy_not_isCausal.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Examples.lean, header",
+   "what": "« any non-empty Riemannian manifold » : the theorem asks it second countable, C², with a locally Lipschitz metric.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-loc-smooth-geroch-splitting/AUDIT-1.json, when_ruled",
+   "what": "Its edit of the row theo:geroch_mr no longer applies: T-abs-cauchy-causal has changed the row since.",
+   "fix": "when_ruled here replaces it; see combination"
+  }
+ ],
+ "lean_written_by_auditor": [],
+ "for_the_author": [],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean",
+   "old": "the last sentence of the theorem under (ii) alone: a manifold with a Cauchy surface `S` is causal and homeomorphic to `S × ℝ`, no global hyperbolicity assumed.",
+   "new": "the last sentence of the theorem under (ii) alone: in dimension at least 2, for a locally Lipschitz metric, a manifold with a Cauchy surface `S` is\n  causal and homeomorphic to `S × ℝ`, no global hyperbolicity assumed. The circle, of dimension 1, is not homeomorphic to `{0} × ℝ`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean",
+   "old": "In dimension 1 this is false (`exists_circle_isCauchySurface_not_isCausal`). -/",
+   "new": "In dimension 1 this is false, the points of the image\nbeing counted (`exists_circle_isCauchySurface_not_isCausal`). -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Detour.lean",
+   "old": "* In dimension 1 the statement is false: see `SmoothCauchyCausal.Circle`.",
+   "new": "* In dimension 1 the statement is false: there is no chronal detour at `0` on `Causal.timelikeCircle` (`Causal.timelikeCircle_cauchy_not_isCausal`), which is the causality of `(ℝ/ℤ, -dt²)`\n  (`circleTime_causality`, `SmoothCauchyCausal.Circle`)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Examples.lean",
+   "old": "`(F, h)` any non-empty Riemannian manifold of dimension at least 1: it has",
+   "new": "`(F, h)` any non-empty, second countable, smooth Riemannian manifold of dimension at least 1: it has"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0099-a-quotient-by-a-local-homeomorphism.md",
+   "content": "---\nid: 0099\ntitle: \"The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface\"\nkind: pattern\ncreated: 2026-12-24\n---\n- Charts of a quotient: `IsLocalHomeomorph.localInverseAt`. The changes of charts are lifts of the identity, so locally deck transformations (`contDiffOn_of_toCircle_eq`, for `ℝ → ℝ/ℤ`).\n- Metric and time orientation: `exists_metric_of_metricsAgree` and `exists_timeOrientation_of_orientationsAgree` with one piece, `ι = Unit`. The pieces need not be embedded.\n- Its causality: compare on the images of short intervals with `Causal.Causality.eq_of_agree_on_basis`; there `le_iff_of_isLocalDiffeomorph` applies (`circleTime_causality`).\n- A product with closed timelike curves: `warpedMetric circleMetric h 1`; lift the arcs with `isArc_timelike_slice_iff`.\n- To use the circle write `attribute [local instance] circleChartedSpace circle_isManifold circle_isManifold_one`: they are not global instances.\n- `IsCausal` need not be assumed beside a Cauchy surface: `TimeOrientation.isCausal_of_isCauchySurface`, for a locally Lipschitz metric in dimension at least 2. It feeds the theorems of `Lorentz.SmoothGeroch` that ask a causal spacetime. In dimension 1 it fails on the circle, because `IsCauchySurface` counts the points of the image and not the parameters.\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyCausal.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Detour.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyCausal/Detour.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyCausal/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Circle.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyCausal/Circle.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Examples.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyCausal/Examples.lean"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Detour\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Detour\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Theorem\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Circle\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Circle\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Examples\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Theorem.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Detour\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Detour\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Examples.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Theorem\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyCausal/Examples.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal.Circle\n",
+   "new": "import Lorentz.SmoothCauchyCausal.Circle\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-smooth-cauchy-causal/Probe.lean",
+   "old": "import LorentzScaffold.SmoothCauchyCausal\n",
+   "new": "import Lorentz.SmoothCauchyCausal\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.SmoothGeroch\n",
+   "new": "import Lorentz.SmoothGeroch\nimport Lorentz.SmoothCauchyCausal\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.CausalBubble`, `.*` |",
+   "new": "| `Lorentz.SmoothCauchyCausal.*` | ETT, `theo:geroch_mr` (`ETT.tex:1002`, unmarked), the first step of (ii) ⇒ (i): a time-oriented manifold of dimension at least 2, with a locally Lipschitz metric, which has a Cauchy surface `S` is causal, `TimeOrientation.isCausal_of_isCauchySurface`, and so homeomorphic to `S × ℝ`; a chronal detour around every point, for a continuous metric; `(ℝ/ℤ, -dt²)` as a Lorentzian manifold, whose causality is `Causal.timelikeCircle`: `{0}` is a Cauchy surface, the points of the image being counted, and it is not causal; `(ℝ/ℤ × F, -dt² + h)`, `dim F ≥ 1`, has no Cauchy surface. Not strong causality, not compact diamonds |\n| `Lorentz.CausalBubble`, `.*` |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n",
+   "new": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n| [0099](entries/0099-a-quotient-by-a-local-homeomorphism.md) | pattern | The quotient of a Lorentzian manifold by a local homeomorphism, and its causality; causality from a Cauchy surface |\n"
+  }
+ ],
+ "when_ruled": {
+  "condition": "OQ-198 answered yes, both targets graduated. The row stays partial and unmarked.",
+  "combination": "This list replaces the `edits` of when_ruled in T-loc-smooth-geroch-splitting/AUDIT-1.json; do not apply those. Their `old` no longer occurs: T-abs-cauchy-causal has since added a note and a finding to the row. The one edit here goes from the present row to the final one. It holds all of the SmoothGeroch text (files, declarations, notes, two findings), except « Not proved: (ii) ⇒ (i) » and « not started », which are brought up to date; it keeps the note and the finding of T-abs-cauchy-causal; it adds the present target. `root_if_absent` is the same edit as there and in T-loc-smooth-admissible-measures: apply it once.",
+  "root_if_absent": [
+   {
+    "file": "papers/ett/ledger/ledger.toml",
+    "old": "scope = [\"*\"]\n",
+    "new": "scope = [\"*\"]\n\n[[lean.extra]]\nroot = \"../../../lean-lorentz\"\nstrict = [\"Lorentz\"]\nscaffold = [\"scaffold/LorentzScaffold\"]\n"
+   }
+  ],
+  "edits": [
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "label = \"theo:geroch_mr\"\nbucket = \"D\"\nblocked_on = \"smooth Lorentzian manifolds (metric, time orientation, Cauchy hypersurfaces) are not in the library\"\nnotes = \"T-ett-unanchored (atlas-team, 2026-11-20), audit AUDIT-1 minor (fixed in round 1). Not attempted. Not attempted: a cited theorem about smooth Lorentzian manifolds (Geroch 1970) with no abstract core beyond what theo:geroch (Causal.Geroch, CausalScaffold.GerochEquiv) already carries. Missing infrastructure: smooth Lorentzian manifolds (metric, time orientation, metric causal curves), Cauchy hypersurfaces as topological hypersurfaces, and Geroch's volume-function / limit-curve argument. A Minkowski instance would be narrower than the paper and is not an anchor; none is written (no GerochMR.lean). Its topological analogues anchor other rows: theo:geroch (Causal.Geroch, CausalScaffold.GerochEquiv) and, for the splitting clause, geroch_sing_split under VecteurFlow (Causal.SingularGeroch). T-abs-cauchy-causal (ett-programme, 2026-12-24), audit AUDIT-1: the first step of (ii) ⇒ (i), a Cauchy surface makes the spacetime causal, is proved for abstract causalities (Causal.Causality.IsCauchySurface.isCausal_of_chronalDetour: push-up, non-empty I^±(x), and a local detour around each s ≪ s) and for connected Hausdorff flat spacetimes of dimension at least 2 (Causal.flatCausality_isCausal_of_isCauchySurface). Compact diamonds and curved metrics are not treated; the row stays open and unmarked.\"\npaper_findings = [\"ETT.tex:1002-1009: the theorem puts no condition on the dimension, and l.166-167 allows n = 1. What (ii) ⇒ (i) says there depends on how « meets S exactly once » (l.1000) is counted. Counted on the image, as l.1878 does with #(c ∩ Σ), the timelike circle (ℝ/ℤ, -dt²) has the Cauchy surface {0} and is not causal (Causal.timelikeCircle_cauchy_not_isCausal, on the causality of the arcs of the circle), nor is it homeomorphic to {0} × ℝ. Counted on the parameters, t ↦ t mod 1 meets {0} infinitely often, so {0} is not a Cauchy surface and no such example exists. To add: dimension at least 2 in the theorem, or in def:cauchy_surface that the parameters are counted, a pause at a point counting once.\"]\n",
+    "new": "label = \"theo:geroch_mr\"\nlean_proved_override = \"partial\"\nextra_lean_files = [\"../lean-lorentz/Lorentz/SmoothGeroch/Theorem.lean\", \"../lean-lorentz/Lorentz/SmoothGeroch/Hypersurface.lean\", \"../lean-lorentz/Lorentz/SmoothGeroch/Flow.lean\", \"../lean-lorentz/Lorentz/SmoothGeroch/Examples.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyCausal/Theorem.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyCausal/Detour.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyCausal/Circle.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyCausal/Examples.lean\"]\ndecls = [\"Lorentz.TimeOrientation.geroch_mr_i_imp_ii\", \"Lorentz.TimeOrientation.geroch_mr_i_imp_ii_of_connected\", \"Lorentz.TimeOrientation.geroch_mr_of_isLocallyLipschitz\", \"Lorentz.TimeOrientation.exists_isCauchyTimeFunction\", \"Lorentz.TimeOrientation.exists_isCauchySurface\", \"Lorentz.TimeOrientation.exists_isCauchySplitting\", \"Lorentz.TimeOrientation.exists_chart_isCauchySurface\", \"Lorentz.TimeOrientation.isClosed_of_isCauchySurface\", \"Lorentz.TimeOrientation.nonempty_homeomorph_isCauchySurface\", \"Lorentz.TimeOrientation.exists_complete_flow\", \"Lorentz.minkowskiTime_homeomorph_of_isCauchySurface\", \"Lorentz.flrwSphere_homeomorph_of_isCauchySurface\", \"Lorentz.TimeOrientation.isCausal_of_isCauchySurface\", \"Lorentz.TimeOrientation.isCausal_of_isCauchySurface_of_pushUp\", \"Lorentz.TimeOrientation.splitting_of_isCauchySurface\", \"Lorentz.TimeOrientation.causality_hasChronalDetourAt\", \"Lorentz.circleTime_causality\", \"Lorentz.exists_circle_isCauchySurface_not_isCausal\", \"Lorentz.circleProduct_not_isCauchySurface\", \"Lorentz.circleSphere_not_isCauchySurface\", \"Lorentz.minkowskiTime_splitting\"]\nbucket = \"D\"\nblocked_on = \"(ii) ⇒ (i), T-loc-smooth-cauchy-gh (programme/roadmap.toml): strong causality from a Cauchy surface, and the Geroch engine (OQ-202)\"\nnotes = \"T-loc-smooth-geroch-splitting (2026-12-23), audit AUDIT-1, in lean-lorentz (Lorentz/SmoothGeroch), no sorry; partial, unmarked. Proved: (i) ⇒ (ii) and the last sentence. A smooth, Hausdorff, second countable, time-oriented Lorentzian manifold that is globally hyperbolic has a Cauchy surface (DEC-14) and is homeomorphic to Σ × ℝ for every Cauchy surface Σ (Lorentz.TimeOrientation.geroch_mr_i_imp_ii); for M connected second countability is not asked; for a locally Lipschitz metric, with a Cauchy time function strictly increasing along ≤ (geroch_mr_of_isLocallyLipschitz). Every Cauchy surface of a causal spacetime with a continuous metric is a closed, locally flat topological hypersurface (exists_chart_isCauchySurface), as said at l.1311-1312, and any two are homeomorphic. Nothing smooth is claimed on Σ or on the homeomorphism. Instances: Minkowski space, and ]0,∞[ × S³ with -dt² + t² g. « Lorentzian manifold » is read as time-oriented (OQ-198). The abstract analogues are on the rows theo:geroch and theo:geroch_sing. T-abs-cauchy-causal (ett-programme, 2026-12-24), audit AUDIT-1: the first step of (ii) ⇒ (i), a Cauchy surface makes the spacetime causal, is proved for abstract causalities (Causal.Causality.IsCauchySurface.isCausal_of_chronalDetour: push-up, non-empty I^±(x), and a local detour around each s ≪ s) and for connected Hausdorff flat spacetimes of dimension at least 2 (Causal.flatCausality_isCausal_of_isCauchySurface). T-loc-smooth-cauchy-causal (2026-12-24), audit AUDIT-1, in lean-lorentz (Lorentz/SmoothCauchyCausal), no sorry: the same step for curved metrics. A time-oriented Lorentzian manifold of dimension at least 2, with a locally Lipschitz metric, which has a Cauchy surface S is causal (Lorentz.TimeOrientation.isCausal_of_isCauchySurface), and M is homeomorphic to S × ℝ with no global hyperbolicity assumed (splitting_of_isCauchySurface). Of (ii) ⇒ (i) there remain strong causality and the compact diamonds. The row stays partial and unmarked.\"\npaper_findings = [\"ETT.tex:1002-1009: the theorem puts no condition on the dimension, and l.166-167 allows n = 1. What (ii) ⇒ (i) says there depends on how « meets S exactly once » (l.1000) is counted. Counted on the image, as l.1878 does with #(c ∩ Σ), the timelike circle (ℝ/ℤ, -dt²) has the Cauchy surface {0} and is not causal (Causal.timelikeCircle_cauchy_not_isCausal, on the causality of the arcs of the circle, which is that of the smooth Lorentzian manifold (ℝ/ℤ, -dt²), Lorentz.circleTime_causality), nor is it homeomorphic to {0} × ℝ. Counted on the parameters, t ↦ t mod 1 meets {0} infinitely often, so {0} is not a Cauchy surface and no such example exists. To add: dimension at least 2 in the theorem, or in def:cauchy_surface that the parameters are counted, a pause at a point counting once.\", \"ETT.tex:1007, wording: Σ is not introduced in the statement. « for every Cauchy surface Σ of M » is what is proved, and what theo:geroch_sing says (l.1778).\", \"ETT.tex:1002, a precision: « time-oriented » is to be said. Time orientable is defined at l.176-177 but not asked, and J^± needs a time orientation (OQ-198).\"]\n"
+   }
+  ],
+  "note": "Then ledger_curate and restate check. If the row is changed before the ruling, rebuild `old` from it. If OQ-198 is not ruled yes, papers/ett is not touched."
+ },
+ "later_lean_causal": [
+  {
+   "file": "lean-causal/Causal/CauchyCausal/Instances.lean",
+   "old": "* `timelikeCircle` is defined by arcs. That it is the causality of the Lorentzian manifold\n  `(ℝ/ℤ, -dt²)` in the sense of `lean-lorentz`, or the flat time cylinder `Causal.Flat.timeCylinder 0`\n  (a model), is not proved here.",
+   "new": "* `timelikeCircle` is defined by arcs. That it is the causality of the smooth Lorentzian manifold\n  `(ℝ/ℤ, -dt²)` is proved in `lean-lorentz` (`Lorentz.circleTime_causality`,\n  `Lorentz.SmoothCauchyCausal.Circle`). That it is the flat time cylinder `Causal.Flat.timeCylinder 0`\n  (a model) is not proved here."
+  }
+ ],
+ "later_ladder": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "locally Lipschitz metrics are T-loc-smooth-cauchy-causal.",
+   "new": "and for every continuous Lorentzian metric in dimension at least 2, in lean-lorentz (Lorentz.TimeOrientation.causality_hasChronalDetourAt)."
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves. later_lean_causal and later_ladder after the graduation; the first is a docstring of another package and needs no new pin. when_ruled only on a yes to OQ-198.",
+ "simulation": "On copies: every old occurs once; import gate and sorry count pass; tools/ladder.py check passes with later_ladder. Ruled: only the row theo:geroch_mr changes, from none to partial, stated strict; ledger check passes, restate check ett passes. If kb rows 0097 and 0098 are added first, put 0099 after them.",
+ "not_run": "make check of the package, with its axiom sweep; a build of lean-causal with later_lean_causal, which changes a docstring only."
+}

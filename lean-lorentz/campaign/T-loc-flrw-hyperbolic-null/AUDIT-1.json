@@ -1,0 +1,199 @@
+{
+ "target": "T-loc-flrw-hyperbolic-null",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.FlrwHyperbolicNull (3784 jobs), then Probe.lean: 27 declarations, propext, Classical.choice, Quot.sound only. After edits, graduation and moves, on a copy in /tmp: the four files at their final module names with warningAsError, the root Lorentz.lean (no name clash), the probe (28 declarations, same axioms)."
+ },
+ "checks": {
+  "every open U, on paper": "Let x ≤_U y, x ≪ y in Minkowski space, and not x ≪_U y. x ≠ y. The causal curve c of U from x to y is cut into pieces in small convex sets of U. If a piece is not a null segment up to its parameter, its ends are ≪_U; if two consecutive null segments make a corner, a short cut near the corner, inside U, gives ≪_U; push-up in U then gives x ≪_U y. So c runs on one straight null segment, and y - x is null, against x ≪ y. Convexity of U is never used, only convex sets around the points of c. A piecewise C¹ causal curve is a special case of the continuous ones. The Lean uses the same theorem and then that the segment is in U and timelike, which is the same contradiction.",
+  "transfer to K = -1": "exists_opens_image, flrw_hyp_le_iff_image, flrw_hyp_lt_iff_image for U and its open image W, flrw_hyp_lt_iff_minkowski for ≪ of the whole spacetime. The last one needs J to be an interval, which is asked. a is only continuous there.",
+  "hnull": "Exact: ∀ x, CN.le (preimageOpens V) x s → CN.lt ⊤ x s → CN.lt (preimageOpens V) x s is the property at U = preimageOpens V, y = s; Probe.lean has it as an example, and flrw_hyp_reentry passes it without conversion. The future form of ChartReentry takes s ≤_V x, s ≪ x: U, x := s.",
+  "flrw_hyp_reentry": "Compared with image_Jminus_inter_subset_of_pastBoundaryChartData: Hausdorff, hG, hT, hC, hpu, hnull are proved; left are d, hagree, hfr, hnest, ι r ∈ d.inside, C₀.lt Ũ (ι r) (ι s), hcl, all on the chart and its points. Conclusion unchanged. They can hold together, on paper: a(t) = t, ι the isometry onto I⁺(0) in Minkowski space, a past boundary chart at a point of the light cone, C₀ = C' Minkowski's, r ≪ s and t close to each other in it. That case is excluded from Theorem 1.6 by its last hypothesis, not from this statement. The form is the hypothesis hre of ChartTwoEnds/Reentry.lean, with C' = σ.ambientCausality.",
+  "Proposition 3.11": "Printed: d ≥ 1, K = -1, no particle horizons, r ∈ I⁻(s, M). Proved: r ≪ s, every finite d, no condition on horizons, a of class C². A null geodesic emanating from r is a geodesic for the affine parameter with a null, past directed velocity on [0, b], γ(0) = r. Two inextendible ones on [0, B[, [0, B'[ that met would meet at finite parameters, so b, c arbitrary is the printed statement; another parameter does not change the images, which are what is disjoint. The ends r and s are included, which is stronger. The definition is the package's TimeOrientation.IsNullGeodesicOn, for the reversed orientation.",
+  "proof of 3.11": "Meeting point z: z ≤ r ≪ s, so z ≪ s by push-up, against flrw_hyp_null_not_lt_past. This is the printed argument, with « no null cut points » instead of (3.12). The induction along [0, b] was read: the set where γ(0) ≪ γ(t) fails is closed, and NullLinesOverlap carries it past each t.",
+  "NullLinesOverlap": "In Minkowski space: x → m and p → q null, p ≠ m, so p - x, m - p, q - m are on one ray. Right, also when x = p or m = q.",
+  "no loop": "The hypothesis hirr of IsNullGeodesicOn.not_lt follows from HasLocalNullCones: x ≪ x would give x ≪_W x in a convex W. Removed by the edits.",
+  "instance": "milne_null_instance is concrete: (1,0), (e, sinh(1) e₁), (e²,0) with U the complement of (e,0); both null legs checked by hand (cosh 1 = cosh 1). U is not the whole space and the straight line from x to y is not in it. It tests the property and flrw_hyp_null_not_lt. Proposition 3.11 itself has no separate instance; its hypotheses are met on paper by r = (e,0), s = (e²,0) and any two past null rays.",
+  "duplicates": "None that matters. The theorem on null geodesics, minkowskiTime_pushUp, causality_le_of_forall_mem and disjoint_null_of_lt_imp are used. Causal.Model.ChartReentry has the null hypothesis for a convex V only. No lemma of the package gives a causal curve from a null geodesic."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean, title and HasLocalNullCones",
+   "what": "« the null cones are those of the whole spacetime »: only J⁺_U(x) ∖ I⁺_U(x) ⊆ J⁺(x) ∖ I⁺(x) is stated, and the equality in U is false, a null segment can leave U.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean, IsNullGeodesicOn.not_lt",
+   "what": "hirr, no x ≪ x, is a hypothesis that the docstrings do not mention, and it follows from HasLocalNullCones.",
+   "fix": "edits: HasLocalNullCones.not_lt_self, compiled; hirr removed, and the two applications shortened."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean, checklist",
+   "what": "The printed causal curves are piecewise C¹, those of ETT continuous; not said.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean, SCOPE",
+   "what": "It does not say that flrw_hyp_reentry has no instance with a chart.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean, checklist",
+   "what": "The definition of null geodesic and r ∈ I⁻(s, M) are missing.",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.HasLocalNullCones.not_lt_self (new, in Geodesic.lean)",
+  "Lorentz.TimeOrientation.IsNullGeodesicOn.not_lt without the hypothesis hirr; flrw_hyp_null_not_lt and flrw_hyp_null_not_lt_past adapted, statements unchanged"
+ ],
+ "for_the_author": [],
+ "for_the_master": [
+  "HasLocalNullCones and NullLinesOverlap have no metric: candidates for lean-causal, beside Causal.ChartReentry. Not for this graduation."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+   "old": "# The null cones of an open set are those of the spacetime: Minkowski space, FLRW with `K = -1`",
+   "new": "# The null cones of an open set lie in those of the spacetime: Minkowski space, FLRW with `K = -1`"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+   "old": "/-- **On every open set the null cones are those of the whole spacetime**: `x ≤_U y` and `x ≪ y` give `x ≪_U y`. -/",
+   "new": "/-- **The null cones of every open set lie in those of the whole spacetime**: `x ≤_U y` and `x ≪ y` give `x ≪_U y`; that is, `J⁺_U(x) ∖ I⁺_U(x) ⊆ J⁺(x) ∖ I⁺(x)`. The two are not equal in `U` in general: a null segment\nfrom `x` to `y` can leave `U`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+   "old": "| `x ≤_V s`, `x ≪ s` | ✓ and `s ≤_V x`, `s ≪ x` |",
+   "new": "| `x ≤_V s`, `x ≪ s` | ✓ and `s ≤_V x`, `s ≪ x` |\n| causal curves piecewise C¹, timelike curves piecewise smooth (`:311–314`) | `≤_U` is ETT's, by continuous causal curves, which include the printed ones; `≪_U` is the same for both (`Lorentz.C0Curves`) |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+   "old": "are facts of a past boundary chart, not proved here (`Lorentz.PastBoundaryChart`, T-loc-c0-chart-two-ends).",
+   "new": "are facts of a past boundary chart, not proved here (`Lorentz.PastBoundaryChart`, T-loc-c0-chart-two-ends).\n  No instance of all of them is given for `K = -1`; `Causal.Model.ChartReentry` has one for a half-space of Minkowski space."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "* **`TimeOrientation.IsNullGeodesicOn.not_lt`**: any spacetime with a C² metric,",
+   "new": "* `HasLocalNullCones.not_lt_self`: for a C² metric, `HasLocalNullCones` excludes `x ≪ x`.\n* **`TimeOrientation.IsNullGeodesicOn.not_lt`**: any spacetime with a C² metric,"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "/-- **A null geodesic does not enter the chronological future of its origin**, in",
+   "new": "/-- For a C² metric `HasLocalNullCones` excludes `x ≪ x`: it would give `x ≪_W x` in a convex set `W`. -/\ntheorem _root_.Lorentz.HasLocalNullCones.not_lt_self (hloc : HasLocalNullCones τ.causality) (hg : g.IsCkMetric 2) (x : M) : ¬ τ.causality.lt ⊤ x x := fun h ↦ by\n  haveI : IsManifold 𝓘(ℝ, E) 2 M := .of_le (n := 3) (by norm_num)\n  obtain ⟨W, -, hxW, -, w, hw⟩ := Metric.exists_isConvexNormal (m := 1) one_ne_zero (n := 2) (k := 3) (by norm_num) (by norm_num) hg (x₀ := x) Filter.univ_mem\n  have hxO : x ∈ (⟨W, hw.isOpen⟩ : Opens M) := hxW\n  have h1 := (Metric.IsConvexNormal.lt_iff (V := ⟨W, hw.isOpen⟩) one_ne_zero hw hg hxO hxO).1 (hloc _ x x (τ.causality.le_refl hxO) h)\n  rw [hw.self hxW] at h1\n  have h2 : g.val x 0 0 < 0 := h1.1\n  simp at h2\n\n/-- **A null geodesic does not enter the chronological future of its origin**, in"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "(hov : NullLinesOverlap τ.causality) (hirr : ∀ x, ¬ τ.causality.lt ⊤ x x)\n",
+   "new": "(hov : NullLinesOverlap τ.causality)\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "?_ (hirr _) fun t ⟨ht0, ht⟩ y hy",
+   "new": "?_ (hloc.not_lt_self hg _) fun t ⟨ht0, ht⟩ y hy"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "(flrw_hyp_nullLinesOverlap hJ) (fun _ hx ↦ lt_irrefl _ (flrwTime_lt_of_lt hx)) ht",
+   "new": "(flrw_hyp_nullLinesOverlap hJ) ht"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "(flrw_hyp_nullLinesOverlap hJ).dual) (fun _ hx ↦ by\n      rw [TimeOrientation.reverse_causality] at hx; exact lt_irrefl _ (flrwTime_lt_of_lt hx)) ht",
+   "new": "(flrw_hyp_nullLinesOverlap hJ).dual) ht"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "| past directed null geodesics from `r` and `s` | ✓ of any length, on `[0, b]` and `[0, c]`; a point where two maximal ones meet is at finite parameters |",
+   "new": "| past directed null geodesics from `r` and `s` | ✓ `IsNullGeodesicOn` for the reversed time orientation, on `[0, b]` and `[0, c]`, of any length, ends included; a point where two maximal ones meet is at finite parameters |\n| `r ∈ I⁻(s, M)` | ✓ `r ≪ s` |"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicNull.Examples\n",
+   "new": "import Lorentz.FlrwHyperbolicNull.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Examples.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicNull.Geodesic\n",
+   "new": "import Lorentz.FlrwHyperbolicNull.Geodesic\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicNull.Open\n",
+   "new": "import Lorentz.FlrwHyperbolicNull.Open\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-null/Probe.lean",
+   "old": "import LorentzScaffold.FlrwHyperbolicNull\n",
+   "new": "import Lorentz.FlrwHyperbolicNull\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-flrw-hyperbolic-null/Probe.lean",
+   "old": "(`LorentzScaffold.FlrwHyperbolicNull)",
+   "new": "(`Lorentz.FlrwHyperbolicNull)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.FlrwHyperbolicModel\n",
+   "new": "import Lorentz.FlrwHyperbolicModel\nimport Lorentz.FlrwHyperbolicNull\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.OpenFields` |",
+   "new": "| `Lorentz.FlrwHyperbolicNull.*` | Null cones in the FLRW spacetimes with `K = -1` and in Minkowski space, finite dimension: for every open `U`, `x ≤_U y` and `x ≪ y` give `x ≪_U y` (`HasLocalNullCones`, `flrw_hyp_hasLocalNullCones`), the null hypothesis of `Causal.ChartReentry`; so (4.10) of Sbierski 2312.07443 is left with hypotheses on the chart only (`flrw_hyp_reentry`); a null geodesic does not enter the chronological future of its origin; Proposition 3.11 as printed (`flrw_hyp_prop_3_11`), `a` of class C². An instance with `a(t) = t`. False on a static closed cylinder. Not Theorem 1.6 |\n| `Lorentz.OpenFields` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "so what asks piecewise smooth curves is proved on the spacetime itself.\n",
+   "new": "so what asks piecewise smooth curves is proved on the spacetime itself.\n`HasLocalNullCones C` (`Lorentz/FlrwHyperbolicNull/`), « `x ≤_U y` and `x ≪ y` give `x ≪_U y` for every open `U` », is the hypothesis `hnull` of `Causal.ChartReentry`. It holds for Minkowski space and `K = -1`, and fails on\nthe static closed cylinder (`Causal.Model.ChartReentryCylinder`): do not state it for a general globally hyperbolic spacetime.\n"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n",
+   "new": "| [0096](entries/0096-move-a-boundary-chart.md) | pattern | Move a boundary chart instead of proving it again |\n| [0098](entries/0098-null-cones-of-open-sets.md) | pattern | The null hypothesis of `Causal.ChartReentry`, and null geodesics without cut points |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicNull.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Open.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicNull/Open.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Geodesic.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicNull/Geodesic.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/FlrwHyperbolicNull/Examples.lean",
+   "to": "lean-lorentz/Lorentz/FlrwHyperbolicNull/Examples.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0098-null-cones-of-open-sets.md",
+   "content": "---\nid: 0098\ntitle: \"The null hypothesis of `Causal.ChartReentry`, and null geodesics without cut points\"\nkind: pattern\ncreated: 2026-12-24\n---\n- `HasLocalNullCones C` (`Lorentz/FlrwHyperbolicNull/Open.lean`): for every open `U`, `x ≤_U y` and `x ≪ y` give `x ≪_U y`. It is `hnull` of `Causal.ChartReentry` for all `U` and `s`. Its dual is the same statement (`HasLocalNullCones.dual`), so one proof serves both boundaries.\n- Proof in Minkowski space: if not `x ≪_U y`, `exists_isNullGeodesicOn_of_le_of_not_lt` puts the segment from `x` to `y` in `U`; as `x ≪ y` it is timelike, so `minkowskiTime_lt_of_norm_lt` gives `x ≪_U y`. No velocity is computed. `U` need not be convex.\n- To carry it to a conformal image of a part of Minkowski space three facts are enough: `≤_U` and `≪_U` are Minkowski's in the image of `U`, `≪` is Minkowski's `≪`, images of open sets are open.\n- It fails on the static closed cylinder (`Causal.Model.ChartReentryCylinder`). Do not state it for a general globally hyperbolic spacetime.\n- From it, « a null geodesic from `x` never enters `I⁺(x)` » follows by continuous induction, with `NullLinesOverlap` (two null segments with a common part make one): `TimeOrientation.IsNullGeodesicOn.not_lt`. Neither the geodesic equation nor the conformal invariance of null geodesics is needed. That `≪` has no loop is not a hypothesis: `HasLocalNullCones.not_lt_self`.\n- Past directed null geodesics are `τ.reverse.IsNullGeodesicOn`; use `reverse_causality` and the `dual` of the two properties.\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and still once when the lists are applied in order.",
+  "kb/INDEX.md: 0098 is anchored on the row of 0096. If 0097 or 0099 is added with the same anchor, all still apply; then put the rows in order."
+ ],
+ "scope": "Only the four files and the campaign directory of the target. The other untracked paths belong to other targets.",
+ "not_run": "make check of the package."
+}
