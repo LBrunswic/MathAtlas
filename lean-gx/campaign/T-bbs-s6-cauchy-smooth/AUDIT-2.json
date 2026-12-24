@@ -1,0 +1,128 @@
+{
+ "target": "T-bbs-s6-cauchy-smooth",
+ "auditor_round": 2,
+ "role": "independent second opinion; no other audit of this target was read",
+ "verdict": "major",
+ "row": "HOLD",
+ "row_reason": "The remark's one claim is that a smooth Cauchy surface exists. The Lean gives a C¹ one. For an existence claim C¹ is narrower than the printed « smooth », and the REPORT discloses it but proposes « closed ». The mathematics of the file is sound and can graduate as an unmarked, partial result.",
+ "files_read": [
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "sha256": "e1f7358a1599ebf74356de01cf99202bee024ec12fdf25881f8983b2f4776e01"
+  }
+ ],
+ "labels": [
+  {
+   "label": "bbsrem:defined_cauchy_surfaces_smooth",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "No mark in the file, which is right. Faithful in the class of M, in « closed », « locally achronal », « acausal », « inextendible causal curve » and in « the same notion »; narrower in « smooth ». Under DEC-257 (d) applied to the conclusion it would be faithful."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 8-15 lake env lean -DwarningAsError=true, exit code 0, no message; #print axioms on nine theorems (main, exists_isCauchySurfaceFor, both existence equivalences, both iff of the definition, secondCountable_iff, exists_smoothing, the instance): propext, Classical.choice, Quot.sound. lake build was not run, as instructed."
+ },
+ "readings_of_the_remark": [
+  {
+   "reading": "R1. In l.2451 put « locally achronal closed subset » for « space-like surface » and keep the rest, « acausal » included.",
+   "status": "proved, with a C¹ conclusion. It is the literal substitution."
+  },
+  {
+   "reading": "R2. The same with « achronal » for « acausal »: the surface may contain pieces of light rays. In its favour: under « acausal », the word « locally achronal » does nothing (isTopCauchySurfaceFor_iff drops it); achronal is the clause of the textbook definitions; l.2493 says « since S is achronal ».",
+   "status": "open in Lean. By hand true for regular spacetimes (textbook); not checked here with particles. The class is strictly larger than R1's: compiled, see probe."
+  },
+  {
+   "reading": "R3. Only what is printed in the remark, plus « meets every inextendible causal curve »: neither acausal nor achronal.",
+   "status": "false, by hand. M = (ℝ × HypPlaneCone θ) / (t ~ t + T), S = {t = 0}: closed, locally achronal, met by every inextensible causal curve. All points of M are causally related both ways, so an acausal set has at most one point and a vertical circle elsewhere misses it: M has no Cauchy surface. So some global clause has to be kept."
+  },
+  {
+   "reading": "R4. « Smooth » is C^∞, as for « smooth embedded space-like surface » (l.2369).",
+   "status": "not proved. C¹ only."
+  },
+  {
+   "reading": "R5. « Singular spacetimes » with interactions or other singular lines.",
+   "status": "not the reading: l.2276–2277 fix massive particles and no interaction for all of § 6."
+  }
+ ],
+ "checks": {
+  "class": "IsParticleStructure has no condition on the cone angle, so it contains the printed angles (0, 2π). M may be disconnected (countably many components, by second countability), non-compact, or empty. T2 and second countable are the usual meaning of « manifold », DEC-274 (a).",
+  "causality": "C exists for every particle structure (adsParticleCausality) and is unique; C.Inextensible is the maximal curves of record (inextensible_iff). No existence hypothesis is hidden.",
+  "locally_achronal": "A.IsLocallyAchronal is l.2322–2324 word for word, time-like curves inside U.",
+  "definition": "IsTopCauchySurfaceFor carries redundant clauses; isTopCauchySurfaceFor_iff_printed proves them from closed, locally achronal, acausal, met.",
+  "non_vacuity": "exists_smoothing_instance: every hypothesis at once, for every θ > 0, so for massive angles too; S not compact, through the particle, and not of record because it is not a space-like surface. So the class is strictly larger than the smooth one. S has its corner off the particle, as disclosed.",
+  "scope": "git status shows this file and its campaign directory; the other new files (SliceFlat, ConeSlice, T-bbs-s7-slice-flat) belong to other active targets."
+ },
+ "can_R2_be_proved_from_the_file": "No. sides_and_graph gives a strict graph only because each curve meets S once; exists_cap and exists_good_over need |f y − f y'| < d(y, y'). Along a light ray in S, f(y) = f(b) − d(y, b), and no cap of slope < 1 above f at b falls below f at the edge. The trap of CauchyTrap uses the same strictness. A different argument is needed: for instance global hyperbolicity from an achronal Cauchy surface, then a level of a time function, then this file.",
+ "findings": [
+  {
+   "severity": "major",
+   "where": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean:64",
+   "what": "« also admits a smooth one » is proved with C¹ only (IsSpacelikeC1, ContDiffOn ℝ 1). DEC-257 (d) fixed C¹ for the definition; its checklist justifies it by « C^∞ implies it », which holds for a hypothesis and is reversed for an existence claim. Here smoothness is the whole content. DEC-336 (b), of the same day, reads « smooth » as C^∞ for the metrics of § 6.3 (l.2408–2441). The REPORT lists this clause as « stronger » and the row as « closed ».",
+   "fix": "Prove: under the same hypotheses, H(S) is moreover C^∞ off the lines (IsSpacelikeC1 with ContDiffOn ℝ ∞). By hand the same route works: replace softPos by a C^∞ one with the same bounds (0 below −η, x above η, derivative in [0, 1]), hence cmax and the caps, which are already constant near their centre and radial elsewhere; carry the order in HasSlopeLT, ClausesAt and IsSpacelikeC1. Otherwise, an explicit answer of the author that C¹ is enough in this conclusion; then the public note must say « C¹ »."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean:68",
+   "what": "The reason given for keeping « acausal » does not bear on R2. Two disjoint levels exclude dropping the clause, not replacing it by « achronal »; and they do not make the remark false, since that spacetime has a Cauchy surface. R3's quotient does. The draft ruling's « the text does not ask for it » is too strong.",
+   "fix": "Edit 2 below. In the ruling, state R2 as a wider reading left open, not as one the text excludes. This is a choice of definition and does not block the row by itself."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean:26",
+   "what": "« every clause in one statement » overstates, given SCOPE (a) and (c).",
+   "fix": "Edits 4 and 5."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "what": "status « closed » and « stronger » for « also admits a smooth one ».",
+   "fix": "status « partial » until C^∞ is proved or C¹ is accepted for this conclusion."
+  }
+ ],
+ "edits": [
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "line": 64,
+   "old": "| « also admits a smooth one » | ✓ a Cauchy surface of record, `C¹` off the lines, see (c); stronger: in every `O ⊇ S`, `H(S)` |",
+   "new": "| « also admits a smooth one » | ⚠ weaker in one respect: a Cauchy surface of record, `C¹` off the lines, not `C^∞`, see (c); stronger in another: in every `O ⊇ S`, `H(S)` |"
+  },
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "line": 68,
+   "old": "* **(a) « Acausal » is kept.** The remark does not repeat it. Without it two disjoint levels of a static\n  spacetime would together be a Cauchy surface. A surface that is only achronal, and may contain pieces of\n  light rays, is not treated.",
+   "new": "* **(a) « Acausal » is kept.** The remark does not repeat it. Without any such clause two disjoint levels of a\n  static spacetime would together be a Cauchy surface. With « achronal » in its place the notion is strictly\n  wider: a surface may contain pieces of light rays, as the graph of `min(d(·, a), r)` does. That case is not\n  treated: the graphs here are strict, `|f y − f y'| < d(y, y')`."
+  },
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "line": 74,
+   "old": "  edgeless at the points of the lines. A `C^∞` surface is not claimed.",
+   "new": "  edgeless at the points of the lines. A `C^∞` surface is not claimed. This `C¹` is in the conclusion, where it\n  asks less than « smooth » (l.2369, l.2473) read as `C^∞`; the caps and the maximum used are `C¹` only."
+  },
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "line": 26,
+   "old": "* **`GX.CauchySmoothing.defined_cauchy_surfaces_smooth`**: the remark, every clause in one statement.",
+   "new": "* **`GX.CauchySmoothing.defined_cauchy_surfaces_smooth`**: the remark, in the readings of SCOPE (a)–(c)."
+  },
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "line": 1196,
+   "old": "/-- **The remark of l.2469–2474**, every clause in one statement. `M` Hausdorff",
+   "new": "/-- **The remark of l.2469–2474**, « acausal » kept and « smooth » being `C¹`. `M` Hausdorff"
+  }
+ ],
+ "edits_checked": "each old string occurs once; the file with all the edits compiles with -DwarningAsError=true",
+ "probe": {
+  "what": "compiled after the file, 0 sorry, standard axioms: on ℝ × HypPlaneCone θ, every θ > 0, a closed, locally achronal, achronal S met by every inextensible causal curve, which is not IsTopCauchySurfaceFor (S contains a segment of light ray). M is globally hyperbolic there, so this is no counterexample to R2.",
+  "source": "namespace GX.AuditProbe\nopen HypPlaneCone in\n/-- an achronal, not acausal surface met by every inextensible causal curve -/\ntheorem achronal_only (θ : ℝ) [Fact (0 < θ)] :\n    let A := (selfConeStructure θ).fuchsK\n    let C := Causal.staticCausality (HypPlaneCone θ)\n    ∃ S : Set (ℝ × HypPlaneCone θ), A.IsParticleStructure ∧ C.toPrecausality = A.precausality ∧\n      IsClosed S ∧ A.IsLocallyAchronal S ∧ C.IsAchronal S ∧\n      (∀ (I : Set ℝ) (c : ℝ → ℝ × HypPlaneCone θ), C.Inextensible ⊤ I c → (c '' I ∩ S).Nonempty) ∧\n      ¬ GX.CauchySmoothing.IsTopCauchySurfaceFor A C S ∧ A.IsGloballyHyperbolicFor C := by\n  intro A C\n  have hM := isConeMetric_self θ\n  have hA : A.IsParticleStructure := (selfConeStructure θ).fuchsK_isParticleStructure\n  have hC : C.toPrecausality = A.precausality :=\n    (selfConeStructure θ).toPrecausality_staticCausality hM\n  obtain ⟨b, hb⟩ : ∃ b : HypPlaneCone θ, b ≠ apex := by\n    refine ⟨polarHomeo.symm 1, fun h => ?_⟩\n    have := congrArg polarHomeo h\n    rw [Homeomorph.apply_symm_apply, polarHomeo_apex] at this\n    exact one_ne_zero this\n  set r := dist b (apex : HypPlaneCone θ) with hr\n  have hr0 : 0 < r := dist_pos.2 hb\n  set f : HypPlaneCone θ → ℝ := fun y => min (dist y apex) r with hf\n  have hfc : Continuous f := by fun_prop\n  have hL : ∀ x y, |f x - f y| ≤ dist x y := fun x y => by\n    have h1 := abs_min_sub_min_le_max (dist x apex) r (dist y apex) r\n    rw [sub_self, abs_zero, max_eq_left (abs_nonneg _)] at h1\n    exact h1.trans (abs_dist_sub_le x y apex)\n  have hach : C.IsAchronal {p | p.1 = f p.2} := fun p hp q hq h => by\n    have h1 := Causal.staticCausality.lt_top_iff.1 h\n    have hp : p.1 = f p.2 := hp\n    have hq : q.1 = f q.2 := hq\n    have h2 := (abs_le.1 (hL p.2 q.2)).1\n    linarith\n  have hlac : A.IsLocallyAchronal {p | p.1 = f p.2} := by\n    refine IsAchronal.isLocallyAchronal fun γ hγ _ h0 h1 => ?_\n    exfalso\n    refine hach _ h0 _ h1 ?_\n    rw [show C.lt = A.precausality.lt by rw [← hC]]\n    exact Relation.TransGen.single ⟨γ, hγ, fun _ _ => trivial, rfl, rfl⟩\n  refine ⟨{p | p.1 = f p.2}, hA, hC, isClosed_eq continuous_fst (hfc.comp continuous_snd), hlac, hach,\n    fun I c hc => ?_, fun h => ?_, ?_⟩\n  · obtain ⟨_, ⟨⟨s, hs, rfl⟩, h0⟩, -⟩ := staticCausality_isCauchySurface_level (X := HypPlaneCone θ) 0 I c hc\n    obtain ⟨_, ⟨⟨s', hs', rfl⟩, h1⟩, -⟩ := staticCausality_isCauchySurface_level (X := HypPlaneCone θ) r I c hc\n    have h0 : (c s).1 = 0 := h0\n    have h1 : (c s').1 = r := h1\n    have hle : s ≤ s' := by\n      by_contra hn\n      have h := Causal.staticLe.dist_le (hc.1.le_of_le hs' hs (not_le.1 hn).le)\n      have := dist_nonneg (x := (c s').2) (y := (c s).2)\n      linarith\n    have hcont : ContinuousOn c (Icc s s') := hc.1.continuousOn_Icc hs hs'\n    have hg : ContinuousOn (fun u => (c u).1 - f (c u).2) (Icc s s') :=\n      (continuous_fst.comp_continuousOn hcont).sub\n        ((hfc.comp continuous_snd).comp_continuousOn hcont)\n    obtain ⟨u, hu, hu0⟩ := intermediate_value_Icc hle hg (show (0 : ℝ) ∈ _ from ⟨by\n      have : 0 ≤ f (c s).2 := le_min dist_nonneg hr0.le\n      linarith, by\n      have : f (c s').2 ≤ r := min_le_right _ _\n      linarith⟩)\n    exact ⟨c u, ⟨u, hc.1.ordConnected.out hs hs' hu, rfl⟩, sub_eq_zero.1 hu0⟩\n  · have hac := h.2.2.2.1\n    have hle : C.le ⊤ ((0 : ℝ), (apex : HypPlaneCone θ)) (r, b) :=\n      Causal.staticCausality.le_top_iff.2 (by simp [hr, dist_comm])\n    have := hac _ (show (0 : ℝ) = f apex by simp [hf, hr0.le]) _ (show r = f b by simp [hf, hr]) hle\n    exact hb (congrArg Prod.snd this).symm\n  · obtain ⟨S, h1, h2, h3, h4, h5, -⟩ := GX.CauchySmoothing.exists_smoothing_instance θ\n    exact (GX.CauchySmoothing.exists_isTopCauchySurfaceFor_iff hA hC).1 ⟨S, h5⟩\nend GX.AuditProbe\n#print axioms GX.AuditProbe.achronal_only"
+ },
+ "to_lift_the_hold": [
+  "either the C^∞ statement above, audited",
+  "or the author's explicit acceptance of C¹ in the conclusion of this remark, stated in the public note",
+  "in both cases the ruling says that « acausal » is kept and that the achronal case is open"
+ ],
+ "further_round_needed": true
+}

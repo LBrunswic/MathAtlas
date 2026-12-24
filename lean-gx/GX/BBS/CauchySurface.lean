@@ -75,7 +75,8 @@ non-instance: the slice with the point `(1, 0)` added, `GX.sheetStructure_not_is
   on a singular line concatenate (`GX.CauchyPrinted.isCurve_concat`). At an interaction `x ≪ x`
   (`GX.CauchyPrinted.isCurve_klt_const_iff`), so no Cauchy surface of record contains one.
   The relational form is what the sentence l.2454 uses.
-* **Not here**: `bbsrem:ghnongh` (T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`;
+* **Not here**: `bbsrem:ghnongh` (T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`
+  (`GX.CauchySmoothing.defined_cauchy_surfaces_smooth`);
   a globally hyperbolic singular AdS spacetime with a particle
   (`GX.exists_staticParticleCauchy_instance`, `GX.Lorentz`).
 

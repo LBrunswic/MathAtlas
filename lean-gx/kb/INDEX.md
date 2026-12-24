@@ -1257,3 +1257,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1252](entries/1252-a-causal-curve-with-a-limit-is-extensibl.md) | pattern | A causal curve with a limit is extensible without strong causality: CauchyTrap.extensible_of_le_future |
 | [1253](entries/1253-to-refute-space-like-of-record-at-a-cone.md) | pattern | To refute « space-like of record » at a cone point of a graph over a level: CauchyTrap.rough_graph |
 | [1254](entries/1254-to-keep-a-closed-set-on-one-side-of-all.md) | pattern | To keep a closed set on one side of all the surfaces of a push sequence: one Urysohn function |
+| [1255](entries/1255-to-flatten-a-strict-graph-at-a-point-and.md) | pattern | To flatten a strict graph at a point, and get cylinders in the chart into 𝒫_θ: SliceFlat |
+| [1256](entries/1256-star-shaped-sets-of-e-and-surfaces-descr.md) | pattern | Star-shaped sets of e(Σ), and surfaces described by two open sets of directions: ConeSlice |
+| [1257](entries/1257-a-recursion-whose-steps-live-in-charts-w.md) | pattern | A recursion whose steps live in charts with different base spaces: CauchySmoothing.Box and exists_steps |
+| [1258](entries/1258-to-keep-infinitely-many-open-conditions.md) | pattern | To keep infinitely many open conditions along an infinite composition: functions 1 on what must stay, 0 off where it must stay |
+| [1259](entries/1259-c-space-like-surfaces-and-graphs-of-slop.md) | pattern | C^∞ space-like surfaces and graphs of slope < 1: GX.SmoothGraph, beside the C¹ notions of record |
+| [1260](entries/1260-contdiffat-at-a-point-does-not-give-it-n.md) | pattern | ContDiffAt ℝ ∞ at a point does not give it near the point |

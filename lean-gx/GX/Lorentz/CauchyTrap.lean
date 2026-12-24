@@ -63,7 +63,7 @@ Target `T-bbs-s7-slice-pushoff-cauchy` (`roadmap/roadmap.toml`, kind `research`,
 * **(b) `O₀` is not uniform**: for a non-compact `S` it may become thin at infinity.
 * **(c) The ball of `IsGraphAt`** depends on the surface. A strict graph on a ball fixed before the surface
   is not here.
-* **(d) Not here**: that a smooth `S'` exists in `O₀` (T-bbs-s6-cauchy-smooth), and the row.
+* **(d) Not here**: that a smooth `S'` exists in `O₀`, and the row: `GX/Lorentz/CauchySmoothing.lean`.
 * **(e) `S` achronal is a hypothesis**: only « closed » and « acausal » are derived from « met exactly once ».
 * **(f) Instances**: with a rough `S`, only for the surfaces above `S`.
 

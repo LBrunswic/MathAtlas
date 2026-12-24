@@ -1,0 +1,232 @@
+{
+ "target": "T-bbs-s6-cauchy-smooth",
+ "auditor_round": 4,
+ "verdict": "minor",
+ "row_verdict": "A: MARK bbsrem:defined_cauchy_surfaces_smooth, under DEC-337 as rewritten in master_text.",
+ "verdict_reason": "The conclusion is now C^∞ off the singular lines, with the printed definition of a smooth Cauchy surface; the notion does not depend on the chart, and this is proved. No hidden hypothesis, 0 sorry, standard axioms. Left: one wrong docstring sentence, one counterexample by hand in the REPORT that is not in the class of the paper, one sentence of SCOPE.",
+ "other_audits": "AUDIT-1 (mine) and AUDIT-2 were read. AUDIT-3 was not read.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean code is changed: the lean_edits are docstrings, and both files were compiled after them. The texts of DEC-337 and of the curation row are mine and nobody else has read them. If AUDIT-3 has a major finding, it decides.",
+ "correction_of_AUDIT_1": "AUDIT-1 proposed the mark with « smooth » read C¹ in the conclusion. That reading is withdrawn: for an existence claim C¹ is weaker than the printed word may mean. Its master_text is replaced entirely by this one.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/SmoothGraph.lean": {
+   "before": "d5850a6897de93299337b0fbab302e5d48cd9889a62ac4927c0250aa277b4304",
+   "after_lean_edits": "f1b18b9c4ec9ca9f1a016372d95e8e85e7d58d887bf33a353a7ccd9ee68b70a4"
+  },
+  "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean": {
+   "before": "431a594d171db20eabf945a1ccb3c304c4227763db4355e0e998bc4a25af9ffd",
+   "after_lean_edits": "1c8df2ddd17fb75c57722de79c7c46bc16438030b4b448c069a9f7628a2de76d"
+  },
+  "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json": {
+   "before": "be9d35c1da99183d1d435b8996946e64381a15a415aacfb09efb6c7a9c550ae0",
+   "after_report_edits": "4e25e53c5931e686bf9150437355d2ee7cbbf3acac2b3cd7d97080396addeb5d"
+  }
+ },
+ "labels": [
+  {
+   "label": "bbsrem:defined_cauchy_surfaces_smooth",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark in the files as delivered, as they say; the first lean_edit on CauchySmoothing.lean puts it. « Also admits a smooth one » is IsSmoothCauchySurfaceFor, equal to l.2451 with the space-like surfaces of l.2368–2369 and « smooth » C^∞ (isSmoothCauchySurfaceFor_iff_printed). « The same notion » is an equivalence with the C^∞ surfaces and with those of record. The rest as in AUDIT-1."
+  }
+ ],
+ "the_notion_of_smooth": [
+  "SmoothAtIn is word for word IsSpacelikeC1 of record with ContDiffOn ℝ ∞: a topological embedding of an open D ⊆ ℝ², C^∞ on D into ℝ⁴, onto e(T ∩ V), with differential positive definite for the form of the model, hence injective. ∞ is C^∞, not analytic.",
+  "Chart: IsSpacelikeSmooth asks every chart of the structure; isSpacelikeSmooth_of_exists_chart shows that one at each point is enough, for a set of regular points. The hypothesis T ⊆ A.singᶜ holds where it is used, S ∩ A.singᶜ. The proof uses that a chart change is, near the point, one element of G_κ, a linear map which keeps the form.",
+  "Geometric form: isSpacelikeSmooth_iff_graph, near each point a C^∞ graph θ = u(y) in an isometry onto an open set of ũAdS₃; SlopeLT is the space-like condition for the metric written there, recomputed by hand.",
+  "Sector: HasSmoothSlope asks one sector; HasSmoothSlope.read gives the function in any sector containing the point, C^∞ near the point and of slope < 1 at it. This is for one static chart e; the passage to M is through smoothClausesAt_of_hasSmoothSlope and hasSmoothSlope_of_graph.",
+  "C^∞ near the point and not at the point only: HasSmoothSlope has an open N, the clause « ∀ᶠ » is asked in hasSmoothSlope_of_sector, and the inverse function theorem is applied at each parameter near the centre.",
+  "The caps are constant near their centre, so C^∞ at a regular centre. At an apex nothing is asked at the centre: IsCapCentre speaks of regular feet only.",
+  "On the lines: closed, edgeless, locally acausal, the clauses of l.2368, no more; disclosed, and DEC-337 (d)."
+ ],
+ "names": "exists_isCauchySurfaceFor, clausesAt_limit_iff and isSpacelikeSurface_limit are gone, replaced by exists_isSmoothCauchySurfaceFor, smoothClausesAt_limit_iff and isSmoothSpacelikeSurface_limit. No strict file and no text of the hub uses the old names; the drafts of AUDIT-1 did, and are replaced. exists_cap is now in GX.SmoothGraph.",
+ "instance": "exists_smoothing_instance meets every hypothesis at once, for every θ > 0; S is not of record, not compact, and goes through the particle; the conclusion is a C^∞ surface H(S) ≠ S in every open O ⊇ S.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "cores": "16-23",
+  "runs": [
+   "both files as delivered, lean -DwarningAsError=true",
+   "both copies renamed by the graduation rules, SmoothGraph compiled to an olean in a scratch copy of the strict tree and CauchySmoothing over it",
+   "the same two copies after lean_edits, with #print axioms on 18 theorems"
+  ],
+  "headers": "SmoothGraph ends at character 3750, CauchySmoothing at 6745 after the edits; the label is at 344",
+  "name_clash": "none: the namespaces GX.SmoothGraph and GX.CauchySmoothing are in no strict file; no public name starts with not_"
+ },
+ "compiled_probes": [
+  "AUDIT-2, probe.source, again on the new files: an achronal, not acausal surface met by every inextensible causal curve, which is not IsTopCauchySurfaceFor. So the class with « achronal » is strictly wider, as DEC-337 (a) says.",
+  "For T-bbs-s6-ghtime: the levels of exists_cauchyTimeFunction are IsTopCauchySurfaceFor, and C.GloballyHyperbolic gives A.IsGloballyHyperbolicFor C. Standard axioms."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json, labels[0].findings[0]",
+   "what": "« Without a global clause the remark is false », with the quotient (ℝ × HypPlaneCone θ)/(t ~ t + T) of AUDIT-2, R3: the example is not shown to be in the class of l.2276–2277. The structure fuchsK reads (s, x) at time coordinate tanh s in the model (normalEvol_t), so a translation of s is conformal and not an isometry, and fuchsK does not descend to the quotient. By hand, no other AdS metric that is periodic in t is in this conformal class: a factor periodic in t comes from a vector p of ℝ^{1,2}, and AdS needs p space-like, for which the factor vanishes on a plane. So the conclusion « false » is not established. It is not in the Lean files. It must not reach the author. That some global clause has to be read is still right, by the two levels.",
+   "fix": "report_edits 2. The curation row and DEC-337 do not use the quotient."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/SmoothGraph.lean:847",
+   "what": "Docstring of smax: « t + (s − t + η)²/4η for |s − t| ≤ η » is the formula of the C¹ maximum cmax; smax is the integral of a smooth transition there.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean:82",
+   "what": "SCOPE (c): « C^∞ at the regular points, as l.2369 asks ». l.2369 prints « smooth » without a class.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/SmoothGraph.lean",
+   "old": "/-- **The `C^∞` maximum** `M_η(s, t)`: `t`, `s`, or `t + (s − t + η)²/4η` for `|s − t| ≤ η`. -/",
+   "new": "/-- **The `C^∞` maximum** `M_η(s, t)`: `t` for `s ≤ t − η`, `s` for `s ≥ t + η`, and between `max` and `max + η`\nin all cases (`smax_eq_max`, `smax_mem`). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "old": "by a homeomorphism of the spacetime\n\nTarget `T-bbs-s6-cauchy-smooth` (`roadmap/roadmap.toml`, paper `bbs`; route `papers/bbs/NOTES-3+1.md`\nN69 § 4, rewritten by the audit of `T-bbs-s7-slice-pushoff-cauchy`). Ledger row\n`bbsrem:defined_cauchy_surfaces_smooth`, `colI_v1.tex` l.2469–2474; no mark is set here, the row waits for\nan audit and a ruling. **0 `sorry`**, standard axioms only.\n",
+   "new": "by a homeomorphism of the spacetime\n\n* **`bbsrem:defined_cauchy_surfaces_smooth`** — `colI_v1.tex:2469` — `defined_cauchy_surfaces_smooth`.\n\nIn the readings of record DEC-337. Target `T-bbs-s6-cauchy-smooth` (`roadmap/roadmap.toml`, paper `bbs`; route\n`papers/bbs/NOTES-3+1.md` N69 § 4, rewritten by the audit of `T-bbs-s7-slice-pushoff-cauchy`); `l.` is a\nline of `papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms only.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "old": "visible hypotheses, see (b) |",
+   "new": "visible hypotheses, see (b); DEC-337 (c) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "old": "in the general definition: a choice, see (a) |",
+   "new": "in the general definition: a choice, DEC-337 (a), see (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "old": "with the smooth surfaces and with those of record |",
+   "new": "with the smooth surfaces and with those of record; DEC-337 (b) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "old": "* **(c) « Smooth »** is `C^∞` at the regular points, as l.2369 asks. At the points of the lines the surface is\n  acausal and edgeless, the clauses of record; no tangent cone is described there.",
+   "new": "* **(c) « Smooth »** (l.2369, no class printed) is `C^∞` at the regular points. At the points of the lines the\n  surface has the clauses of l.2368 only, locally acausal and edgeless; no tangent cone is described there\n  (DEC-337 (d))."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "old": "\"marked\": false,\n   \"mark_proposed\": \"bbsrem:defined_cauchy_surfaces_smooth, on GX.CauchySmoothing.defined_cauchy_surfaces_smooth, after a new audit of both files and the ruling. « closed » is under the readings (a)-(c) below; no mark and no bold label in the files\"",
+   "new": "\"marked\": true,\n   \"mark_note\": \"by AUDIT-4, under DEC-337, whose (a)-(c) are the questions (a)-(c) below\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "old": "some global clause (« acausal », l.2451, or « achronal ») and « intersects every inextendible causal curve » have to be kept. Without a global clause the remark is false, by hand (AUDIT-2, R3): in (R x HypPlaneCone theta)/(t ~ t + T) the level t = 0 is closed, locally achronal and met by every inextensible causal curve, and there is no Cauchy surface.",
+   "new": "« acausal » and « intersects every inextendible causal curve » (l.2451) have to be read with it. Without a global clause (« acausal », or « achronal ») two disjoint levels of a static spacetime, each a Cauchy surface, would together be one. Whether the remark is false for sets with no global clause is not settled: the quotient (R x HypPlaneCone theta)/(t ~ t + T) of AUDIT-2, R3, is not known to be a singular AdS manifold, the translation of t being conformal and not an isometry of fuchsK (AUDIT-4)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "old": "No mark and no bold label in the files. The names",
+   "new": "The mark is set in CauchySmoothing.lean by AUDIT-4 (lean_edits). The names"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "old": "d5850a6897de93299337b0fbab302e5d48cd9889a62ac4927c0250aa277b4304",
+   "new": "f1b18b9c4ec9ca9f1a016372d95e8e85e7d58d887bf33a353a7ccd9ee68b70a4"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-cauchy-smooth/REPORT.json",
+   "old": "431a594d171db20eabf945a1ccb3c304c4227763db4355e0e998bc4a25af9ffd",
+   "new": "1c8df2ddd17fb75c57722de79c7c46bc16438030b4b448c069a9f7628a2de76d"
+  }
+ ],
+ "master_text": {
+  "replaces": "master_text of AUDIT-1, entirely.",
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub of this audit.",
+  "order": "DEC-337, then lean_edits and report_edits, the graduation of SmoothGraph and then CauchySmoothing, the imports, the strict docstrings, the curation (ledger_curate.py --paper papers/bbs), the roadmap.",
+  "1_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-337 | 2026-12-24 | BBS § 6.4, bbsrem:defined_cauchy_surfaces_smooth (l.2469–2474), after T-bbs-s6-cauchy-smooth (GX/Lorentz/SmoothGraph.lean, GX/Lorentz/CauchySmoothing.lean); DEC-14, DEC-257, DEC-269 (a) and DEC-274 (a) are kept: (a) l.2471 prints that the definition of Cauchy surfaces « can be generalized for non-smooth locally achronal closed subsets ». The definition is l.2451, « A space-like surface S is a Cauchy surface if it is acausal and intersects every inextendible causal curve in M », and l.2368 has a space-like surface closed, edgeless and locally acausal. The remark repeats neither « edgeless », nor « acausal », nor « intersects every inextendible causal curve ». These are facts, read in the text. The choice is that a Cauchy surface, smooth or not, is, of record, GX.CauchySmoothing.IsTopCauchySurfaceFor: IsCauchySurfaceFor (DEC-269 (a)) with « closed, locally achronal » in the place of « space-like surface », and the two other clauses of l.2451 kept, « acausal » among them; « edgeless » is not asked. With « achronal » in the place of « acausal » the notion is strictly wider, a surface may then contain pieces of light rays. For such surfaces the remark is not proved, and this ruling does not say that the text excludes them; (b) l.2472–2473 print « the same notion of globally hyperbolic spacetimes, i.e. singular spacetimes admitting a non-smooth Cauchy surface also admits a smooth one »: a fact. The choice is that « the same notion » is an equivalence of existence: for the Causality C of M, a Cauchy surface in the sense of (a) exists if and only if a smooth one exists. That this is also equivalent to IsGloballyHyperbolicFor, and that a smooth one is found in every neighbourhood of S, as the image of S by a homeomorphism of M that keeps the singular set, are theorems; (c) l.2276–2277 fix, for all of § 6, M « a singular AdS manifold admitting as singularities only massive particules and no interaction », with no separation or countability axiom. This is a fact. The choice is a particle structure at κ = −1, of any cone angle, on a Hausdorff and second countable M, as DEC-274 (a) and DEC-278 have for other statements of § 6. For an M with a set S met exactly once by every inextensible causal curve, « M second countable » is equivalent to « S second countable » (a theorem); that it follows from the other hypotheses when M is connected is not claimed; (d) l.2368–2369 ask that the intersection with the regular part be « a smooth embedded space-like surface », and at the points of the singular lines only « closed edgeless locally acausal »; no class of differentiability is printed. These are facts. The choice is that a smooth Cauchy surface has, at the points of the lines, these clauses and nothing more: no tangent cone, no angle with the line. Off the lines no choice is made in the conclusion: the surface given is C^∞, and the notion does not depend on the chart; these are theorems (GX.CauchySmoothing.IsSmoothCauchySurfaceFor, GX.SmoothGraph.isSpacelikeSmooth_of_exists_chart). The definitions of record, C¹ off the lines (DEC-257 (d)), are unchanged | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the definitions already of record for § 6; the author may reverse it by a later DEC row (session 2026-12-24) |\n\n## Open questions\n"
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsrem:defined_cauchy_surfaces_smooth\"\nbucket = \"D\"\nblocked_on = \"T-bbs-s6-cauchy-smooth: the smoothing itself, by finitely many caps in each chart of a locally finite family. That a surface close to a Cauchy surface is one, the first rough or not, is proved (GX/Lorentz/CauchyTrap.lean)\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); what is missing is in blocked_on.\"\n",
+    "new": "label = \"bbsrem:defined_cauchy_surfaces_smooth\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-337 (GX/Lorentz/CauchySmoothing.lean): on a Hausdorff, second countable singular AdS manifold whose singularities are particles, of any cone angle, if there is a Cauchy surface, smooth or not, there is one which is C^∞ off the singular lines. « Smooth or not » means: a closed, locally achronal set, acausal and met by every inextensible causal curve. Readings: « acausal » is kept from l.2451; sets that are only achronal are not treated. At the points of the lines a smooth surface is asked to be locally acausal and edgeless, no more. Proved besides: the smooth one can be taken in any neighbourhood of the given S, as its image by a homeomorphism of M that keeps the singular set, with S in its chronological past; S compact or not. So the notion of globally hyperbolic is the same with the general surfaces, with the C^∞ ones and with those of record, C¹ (DEC-257 (d)). Closed, locally achronal and acausal follow from achronal and met exactly once. For an M with such an S, « M second countable » is « S second countable ». The C^∞ clause does not depend on the chart (GX/Lorentz/SmoothGraph.lean). Instance: ℝ × HypPlaneCone θ, any θ > 0, a surface with a corner, not compact, through the particle. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 46; flat (ETT); layer L3b, through lean-causal; wave W3.\"\npaper_findings = [\"Imprecision, no error (l.2470–2473): the general definition is described by « non-smooth locally achronal closed subsets » only. The clauses « acausal » and « intersects every inextendible causal curve » of l.2451 have to be read with it: with no such global clause, two disjoint levels of a static spacetime whose levels are Cauchy surfaces would together be one (by hand, not in Lean). Slip, l.2473: « singular spacetimes … also admits », for « admit ».\"]\nextra_lean_files = [\"GX/Lorentz/CauchySmoothing.lean\", \"GX/Lorentz/SmoothGraph.lean\"]\ndecls = [\"GX.CauchySmoothing.defined_cauchy_surfaces_smooth\", \"GX.CauchySmoothing.IsTopCauchySurfaceFor\", \"GX.CauchySmoothing.isTopCauchySurfaceFor_iff_printed\", \"GX.CauchySmoothing.isTopCauchySurfaceFor_iff\", \"GX.CauchySmoothing.IsSmoothCauchySurfaceFor\", \"GX.CauchySmoothing.isSmoothCauchySurfaceFor_iff_printed\", \"GX.CauchySmoothing.exists_isSmoothCauchySurfaceFor\", \"GX.CauchySmoothing.exists_isTopCauchySurfaceFor_iff_smooth\", \"GX.CauchySmoothing.isGloballyHyperbolicFor_iff_smooth\", \"GX.CauchySmoothing.exists_isTopCauchySurfaceFor_iff\", \"GX.CauchySmoothing.exists_isTopCauchySurfaceFor_iff_isGloballyHyperbolic\", \"GX.CauchySmoothing.secondCountable_iff\", \"GX.CauchySmoothing.exists_smoothing_instance\", \"GX.SmoothGraph.IsSpacelikeSmooth\", \"GX.SmoothGraph.IsSmoothSpacelikeSurface\", \"GX.SmoothGraph.isSmoothSpacelikeSurface_iff\", \"GX.SmoothGraph.isSpacelikeSmooth_of_exists_chart\", \"GX.SmoothGraph.isSpacelikeSmooth_iff_graph\"]\n"
+   }
+  ],
+  "2_note": "No other row has T-bbs-s6-cauchy-smooth in blocked_on. bbsprop:ghtime is unchanged.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.Lorentz.SliceFlat",
+    "line": "import GX.Lorentz.SmoothGraph"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.Lorentz.SmoothGraph",
+    "line": "import GX.Lorentz.CauchySmoothing"
+   }
+  ],
+  "3_note": "SliceFlat itself graduates in the same merge, after RadialGraph; neither file imports it.",
+  "3_mark": "The bold mark is the first of the lean_edits on CauchySmoothing.lean. SmoothGraph.lean has none; no other mark moves.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/Lorentz/CauchyTrap.lean",
+    "old": "that a smooth `S'` exists in `O₀` (T-bbs-s6-cauchy-smooth), and the row.",
+    "new": "that a smooth `S'` exists in `O₀`, and the row: `GX/Lorentz/CauchySmoothing.lean`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CauchySurface.lean",
+    "old": "(T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`;",
+    "new": "(T-bbs-s6-ghnongh) and `bbsrem:defined_cauchy_surfaces_smooth`\n  (`GX.CauchySmoothing.defined_cauchy_surfaces_smooth`);"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "A recursion whose steps live in charts with different base spaces: CauchySmoothing.Box and exists_steps",
+    "body": "GX/Lorentz/CauchySmoothing.lean. Put each step in a structure on M (support, marks, and one clause « for every surface with sides that respects the marks there is a next homeomorphism ») that hides the base space of the chart; then run the recursion on the homeomorphism already built. exists_steps gives the sequence from « from each h with Inv k h there is a next step »."
+   },
+   {
+    "title": "To keep infinitely many open conditions along an infinite composition: functions 1 on what must stay, 0 off where it must stay",
+    "body": "GX/Lorentz/CauchySmoothing.lean, exists_smoothing. Take the functions continuous by Urysohn on a locally finite family fixed before the recursion, and ask the step k to change each by at most 2^(−k−2). The total change stays under 1/2, so no marked point leaves. A step sees only the finitely many functions whose support meets its own, so finitely many bounds are asked."
+   },
+   {
+    "title": "C^∞ space-like surfaces and graphs of slope < 1: GX.SmoothGraph, beside the C¹ notions of record",
+    "body": "GX/Lorentz/SmoothGraph.lean. IsSpacelikeSmooth is IsSpacelikeC1 with C^∞; one chart at each point is enough (isSpacelikeSmooth_of_exists_chart), and at κ = −1 it is « locally a C^∞ graph θ = u(y) in ũAdS₃ » (isSpacelikeSmooth_iff_graph). HasSmoothSlope, smax, smin, hasSmoothSlope_radial, exists_cap have the bounds of HasSlopeLT, cmax, cmin and softPos. A radial graph must be constant near its centre, or the centre an apex."
+   },
+   {
+    "title": "ContDiffAt ℝ ∞ at a point does not give it near the point",
+    "body": "GX/Lorentz/SmoothGraph.lean, exists_graph_of_isSpacelikeSmooth. ContDiffAt.eventually asks n ≠ ∞. State the local lemmas with « ∀ᶠ w, ContDiffAt ℝ ∞ u w » or on an open set, and apply OpenPartialHomeomorph.contDiffAt_symm at every parameter where the differential is invertible, not at the centre only."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "every open O ⊇ S contains a Cauchy surface of record S′ = H(S), H a homeomorphism of M that keeps the singular set, S ⊆ I⁻(S′).",
+    "new": "every open O ⊇ S contains a Cauchy surface of record S′ = H(S), C^∞ off the singular lines, H a homeomorphism of M that keeps the singular set, S ⊆ I⁻(S′)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "that is A.IsGloballyHyperbolicFor C. File GX/Lorentz/CauchySmoothing.lean. Marks the row",
+    "new": "that is A.IsGloballyHyperbolicFor C. Files GX/Lorentz/SmoothGraph.lean, GX/Lorentz/CauchySmoothing.lean. Marks the row"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "If it is not finished, close (1) for S compact and say so: the same proof with a finite sequence.",
+    "new": "If it is not finished, close (1) for S compact and say so: the same proof with a finite sequence. RESULT 2026-12-24 (audits AUDIT-1 to AUDIT-4): (1) and (2) are true, S compact or not, and S′ is C^∞ off the singular lines, not C¹ only: GX.CauchySmoothing.defined_cauchy_surfaces_smooth and exists_isSmoothCauchySurfaceFor, GX/Lorentz/CauchySmoothing.lean. The tools are in GX/Lorentz/SmoothGraph.lean: IsSpacelikeSmooth (independent of the chart), HasSmoothSlope (independent of the sector), the maximum smax and the minimum smin, the caps (exists_cap). Marked under DEC-337. The boxes are fixed before any step (exists_boxes), each with its step for every later surface (Box.step); the recursion is on homeomorphisms of M (exists_steps). Not proved: the remark for sets that are only achronal; second countable from the rest."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the row is then one dispatch from the author's answer.\"\nadded = \"2026-12-05\"",
+    "new": "the row is then one dispatch from the author's answer. After T-bbs-s6-cauchy-smooth (its audits, 2026-12-24): each level of the time function of IsParticleStructure.exists_cauchyTimeFunction is a Cauchy surface, smooth or not, in the sense of DEC-337 (a) (GX.CauchySmoothing.isTopCauchySurfaceFor_iff), and has in each of its neighbourhoods a Cauchy surface which is C^∞ off the lines (exists_isSmoothCauchySurfaceFor); so lean-causal global hyperbolicity of a Hausdorff, second countable particle structure at κ = −1 gives A.IsGloballyHyperbolicFor C. That these smooth surfaces are the levels of one time function is not proved: the question stays.\"\nadded = \"2026-12-05\""
+   }
+  ],
+  "6_note": "Set the target done with the commit of the merge."
+ },
+ "rehearsal": {
+  "where": "a scratch copy of the hub with its own git; no ledger command was run in the hub",
+  "done": "All pairs applied, each old string found once in the hub; both files graduated, three imports added; ledger_curate.py on the copy: the row becomes strict / closed / A with its 18 declarations, no other row changes; registers.py check: all rules hold; roadmap.py check: only « done without an existing commit », from the empty history of the copy; restate.py: no violation for bbs, the row is no candidate.",
+  "not_done": "The full gate; the build of the two edited strict docstrings."
+ }
+}

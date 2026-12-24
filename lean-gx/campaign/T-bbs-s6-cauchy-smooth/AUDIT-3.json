@@ -1,0 +1,73 @@
+{
+ "target": "T-bbs-s6-cauchy-smooth",
+ "auditor_round": 3,
+ "role": "independent second opinion, after the fix of AUDIT-2; AUDIT-1 not read",
+ "verdict": "minor",
+ "row": "A",
+ "row_condition": "After the one docstring edit below and a ruling that states the three readings listed in ruling_must_say. No mathematical objection is left.",
+ "further_round_needed": false,
+ "further_round_note": "False if the edit is applied verbatim (expected sha256 below) and nothing else changes except the graduation renames.",
+ "files_read": [
+  {
+   "file": "scaffold/GXScaffold/Lorentz/SmoothGraph.lean",
+   "sha256": "d5850a6897de93299337b0fbab302e5d48cd9889a62ac4927c0250aa277b4304"
+  },
+  {
+   "file": "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean",
+   "sha256": "431a594d171db20eabf945a1ccb3c304c4227763db4355e0e998bc4a25af9ffd"
+  }
+ ],
+ "sha256_after_edit": {
+  "scaffold/GXScaffold/Lorentz/SmoothGraph.lean": "7280d7b814d9d38c3040f54921549aeb6553ab26ba5a563f00fb11102af64fea",
+  "scaffold/GXScaffold/Lorentz/CauchySmoothing.lean": "431a594d171db20eabf945a1ccb3c304c4227763db4355e0e998bc4a25af9ffd"
+ },
+ "labels": [
+  {
+   "label": "bbsrem:defined_cauchy_surfaces_smooth",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked yet, as it should be before the ruling. The conclusion is now C^∞ off the lines, which was the reason for the HOLD."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 8-15 lake env lean -DwarningAsError=true on each file: exit code 0, no message. #print axioms on 13 theorems of the two files: propext, Classical.choice, Quot.sound. No lake build was run by the auditor."
+ },
+ "checks": {
+  "1_notion": "IsSpacelikeSmooth is IsSpacelikeC1 of record with ContDiffOn ℝ ∞ (∞, not analytic). Embedded: a topological embedding of an open D ⊆ ℝ² onto e(T ∩ V), with injective differential since the form is positive definite on it. Every chart of the atlas; one chart is enough (isSpacelikeSmooth_of_exists_chart), the changes being restrictions of linear maps of G_κ. Independent of the sector: HasSmoothSlope.read. Not vacuous: every regular point has a chart (SingularChartStructure.exists_chart). It holds for the slices of ũAdS₃ (isSpacelikeSmooth_adsSlice) and for the surfaces H(S) of the instance. It is strictly stronger than the clause of record: compiled, see probe. isSpacelikeSmooth_iff_graph gives it as « locally a C^∞ graph θ = u(y) with space-like tangent planes ».",
+  "1_at_the_lines": "l.2368–2369 ask « smooth embedded » only of the intersection with the regular part; at a point of a line they ask closed, edgeless and locally acausal. IsSmoothSpacelikeSurface is these four clauses and no more. Nothing printed is missing; that no tangent cone is described is disclosed.",
+  "2_main_theorem": "First clause: the general definition unfolded in the printed words, and smooth = general + smooth space-like surface. Then general ⇔ smooth, general ⇔ record, so the three notions of globally hyperbolic agree. Last clause: in every open O ⊇ S, H(S) is smooth and Cauchy, above S, H keeping the lines. isSmoothCauchySurfaceFor_iff_printed is l.2451 with l.2368–2369.",
+  "3_proof": "The hypotheses of the main theorem are T2, second countable, IsParticleStructure and the precausality equation, nothing else. The inverse function theorem is applied at every parameter, with injectivity from positive definiteness; C^∞ on a neighbourhood is carried explicitly (∀ᶠ), since C^∞ at a point does not give it nearby. exists_step has local hypotheses on a chart; exists_box_of_chart discharges them, hcap by exists_isCapCentre_regular off the lines and isCapCentre_apex on them. Each regular point of S is treated once by its box, then its clause is kept, and only finitely many steps act near it.",
+  "4_instance": "All hypotheses at once for every θ > 0, S not of record, not compact, through the particle; the conclusion is now C^∞.",
+  "5_acausal": "Stated as a choice; the file says that achronal surfaces are not treated and that the text is not claimed to exclude them. The REPORT gives the quotient that makes the remark false with no global clause. This is accurate.",
+  "scope": "The two files and the campaign directory only; the other new files belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/Lorentz/SmoothGraph.lean:847",
+   "what": "The docstring of smax gives the formula t + (s − t + η)²/4η of the C¹ cmax. It is false for the C^∞ smax, whose middle part is an integral of smoothTransition.",
+   "fix": "The edit below."
+  }
+ ],
+ "edits": [
+  {
+   "file": "scaffold/GXScaffold/Lorentz/SmoothGraph.lean",
+   "line": 847,
+   "old": "/-- **The `C^∞` maximum** `M_η(s, t)`: `t`, `s`, or `t + (s − t + η)²/4η` for `|s − t| ≤ η`. -/",
+   "new": "/-- **The `C^∞` maximum** `M_η(s, t) = t + smoothPos η (s − t)`: `t` for `s ≤ t − η`, `s` for `s ≥ t + η`. -/"
+  }
+ ],
+ "edits_checked": "the old string occurs once; the edited file compiles with -DwarningAsError=true",
+ "ruling_must_say": [
+  "« Acausal » (l.2451) is kept in the general definition: a choice. Surfaces that are only achronal, which may contain pieces of light rays, form a strictly wider class (compiled, AUDIT-2) and are left open; the public note says so.",
+  "« Manifold » is Hausdorff and second countable, DEC-274 (a).",
+  "« Smooth » is C^∞ off the lines in this row. DEC-257 (d), C¹, is kept for the definitions; by the theorem the two give the same globally hyperbolic spacetimes."
+ ],
+ "probe": {
+  "what": "compiled, 0 sorry, standard axioms: in ũAdS₃ the graph of max(0, y₀)² near 0 is IsSpacelikeC1 and not IsSpacelikeSmooth",
+  "source": "import GXScaffold.Lorentz.CauchySmoothing\nopen Set Filter Topology GX.SlicePush GX.AdSCover GX.RadialGraph\nopen scoped ContDiff\nnamespace GX.AuditProbe\nlocal notation \"𝔼\" => EuclideanSpace ℝ (Fin 2)\n\n/-- `C¹` of record, not `C^∞`: the graph of `max(0, y₀)²` near `0` in `ũAdS₃`. -/\ntheorem c1_not_smooth : ∃ T : Set (AdSCover 2),\n    adsCoverStructure.IsSpacelikeC1 T ∧ ¬ GX.SmoothGraph.IsSpacelikeSmooth adsCoverStructure T := by\n  let u : 𝔼 → ℝ := fun y => max 0 (y 0) ^ 2\n  have hm : ContDiff ℝ 1 fun x : ℝ => max 0 x ^ 2 := by\n    rw [contDiff_one_iff_deriv]\n    refine ⟨fun x => (hasDerivAt_max_sq x).differentiableAt, ?_⟩\n    rw [show deriv (fun x : ℝ => max 0 x ^ 2) = fun x => 2 * max 0 x from\n      funext fun x => (hasDerivAt_max_sq x).deriv]\n    fun_prop\n  let p : 𝔼 →L[ℝ] ℝ := EuclideanSpace.proj 0\n  have hu : ContDiff ℝ 1 u := hm.comp p.contDiff\n  have h0 : fderiv ℝ u 0 = 0 := by\n    have h1 : HasFDerivAt u ((2 * max 0 (p 0)) • p) 0 :=\n      (hasDerivAt_max_sq (p 0)).comp_hasFDerivAt (0 : 𝔼) p.hasFDerivAt\n    rw [h1.fderiv]; simp\n  have hs : ∀ᶠ y in 𝓝 (0 : 𝔼), SlopeLT y (fderiv ℝ u y) :=\n    (continuous_id.prodMk (hu.continuous_fderiv one_ne_zero)).continuousAt\n      (isOpen_slopeLT.mem_nhds (by show SlopeLT (0 : 𝔼) (fderiv ℝ u 0); rw [h0]; exact slopeLT_zero 0))\n  obtain ⟨N, hN, hNo, h0N⟩ := _root_.eventually_nhds_iff.1 hs\n  refine ⟨_, isSpacelikeC1_graph hNo fun y hy => ⟨hu.contDiffAt, hN y hy⟩, fun h => ?_⟩\n  have hz : (mk (u 0) 0 : AdSCover 2) ∈ {w : AdSCover 2 | w.space ∈ N ∧ w.angle = u w.space} := ⟨h0N, rfl⟩\n  obtain ⟨v, N', W, hN', h0N', hW, hzW, hv, hv0, hgr⟩ := GX.SmoothGraph.exists_graph_of_isSpacelikeSmooth h hz\n  have hc : ContinuousAt (fun y : 𝔼 => (mk (u y) y : AdSCover 2)) 0 :=\n    (continuous_mk.comp (hu.continuous.prodMk continuous_id)).continuousAt\n  have hev : v =ᶠ[𝓝 0] u := by\n    filter_upwards [hc (hW.mem_nhds hzW), hNo.mem_nhds h0N] with y hy hyN\n    exact ((hgr _ hy).2.1 ⟨hyN, rfl⟩).symm\n  have huS : ContDiffAt ℝ 2 u 0 := ContDiffAt.congr_of_eventuallyEq (by exact_mod_cast contDiffAt_infty.1 (hv _ h0N').1 2) hev.symm\n  let l : ℝ →L[ℝ] 𝔼 := ContinuousLinearMap.toSpanSingleton ℝ (EuclideanSpace.single 0 1)\n  have hl : ∀ t, p (l t) = t := fun t => by simp [p, l]\n  have hq : ContDiffAt ℝ 2 (fun t : ℝ => max 0 t ^ 2) 0 := by\n    have : ContDiffAt ℝ 2 (fun t => u (l t)) 0 :=\n      ContDiffAt.comp (g := u) 0 (by simpa using huS) l.contDiff.contDiffAt\n    refine this.congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)\n    show max 0 t ^ 2 = max 0 (p (l t)) ^ 2\n    rw [hl]\n  have hd : DifferentiableAt ℝ (fun t : ℝ => 2 * max 0 t) 0 := by\n    have h1 := (hq.fderiv_right (m := 1) (by norm_num)).clm_apply (contDiffAt_const (c := (1 : ℝ)))\n    have h2 : ContDiffAt ℝ 1 (deriv fun t : ℝ => max 0 t ^ 2) 0 := h1\n    rw [show deriv (fun x : ℝ => max 0 x ^ 2) = fun x => 2 * max 0 x from\n      funext fun x => (hasDerivAt_max_sq x).deriv] at h2\n    exact h2.differentiableAt one_ne_zero\n  have ha : DifferentiableAt ℝ (fun t : ℝ => |t|) 0 := by\n    refine (hd.sub differentiableAt_id).congr_of_eventuallyEq (Eventually.of_forall fun t => ?_)\n    show |t| = 2 * max 0 t - t\n    rcases le_total 0 t with h | h\n    · rw [abs_of_nonneg h, max_eq_right h]; ring\n    · rw [abs_of_nonpos h, max_eq_left h]; ring\n  exact not_differentiableAt_abs_zero ha\nend GX.AuditProbe\n#print axioms GX.AuditProbe.c1_not_smooth"
+ }
+}

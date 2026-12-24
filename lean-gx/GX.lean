@@ -414,6 +414,10 @@ import GX.Lorentz.ParticleChart
 import GX.Lorentz.GraphReplace
 import GX.Lorentz.CauchyTrap
 import GX.Lorentz.RadialGraph
+import GX.Lorentz.SliceFlat
+import GX.BBS.ConeSlice
+import GX.Lorentz.SmoothGraph
+import GX.Lorentz.CauchySmoothing
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere
