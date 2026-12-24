@@ -33,9 +33,10 @@ The instances of `Causal.CauchyCausal` that need no model. **No label is marked*
 
 ## SCOPE (disclosed)
 
-* `timelikeCircle` is defined by arcs. That it is the causality of the Lorentzian manifold
-  `(ℝ/ℤ, -dt²)` in the sense of `lean-lorentz`, or the flat time cylinder `Causal.Flat.timeCylinder 0`
-  (a model), is not proved here.
+* `timelikeCircle` is defined by arcs. That it is the causality of the smooth Lorentzian manifold
+  `(ℝ/ℤ, -dt²)` is proved in `lean-lorentz` (`Lorentz.circleTime_causality`,
+  `Lorentz.SmoothCauchyCausal.Circle`). That it is the flat time cylinder `Causal.Flat.timeCylinder 0`
+  (a model) is not proved here.
 * `{0}` is a Cauchy surface of the circle because « exactly once » is counted on the image
   (`IsCauchySurface`): the curve `t ↦ t mod 1` passes through `0` at every integer.
 * The plane with all paths is a causality with constant chronal curves; the flat time cylinder

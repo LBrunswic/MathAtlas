@@ -1,5 +1,5 @@
 import Causal.CauchySeparation
-import Mathlib.Dynamics.Flow
+import Causal.CausalFlow
 
 /-!
 # Two Cauchy surfaces of a causal spacetime with a complete causal flow are homeomorphic
@@ -16,8 +16,8 @@ flow itself: `x ∈ S` goes to the point where its orbit meets `S'`.
 
 `M` is a topological space with a causality `C`, causal, and `φ` a continuous action of `ℝ` on `M`
 (mathlib's `Flow ℝ M`) whose orbits are inextensible causal curves (`hin`), none constant (`hns`).
-`hin` and `hns` are the two fields of `Causality.IsCausalFlow`, written out because its module
-`Causal.Splitting` imports Minkowski space. A Cauchy surface is a subset met exactly once by each
+`hin` and `hns` are the two fields of `Causality.IsCausalFlow` (`Causal.CausalFlow`), written out: for
+`hφ : C.IsCausalFlow φ` pass `hφ.inextensible` and `hφ.nonstationary`. A Cauchy surface is a subset met exactly once by each
 inextensible causal curve (`def:cauchy_surface`, DEC-14).
 
 ## What is proved (no `sorry` in this file)
@@ -34,7 +34,8 @@ inextensible causal curve (`def:cauchy_surface`, DEC-14).
   (`slide_apply_mem_iff`).
 * `Causality.IsCauchySurface.isFlowSection`: a Cauchy surface is a section;
   `Causality.IsCauchySurface.continuous_hitTime_iff`: if it is acausal, its hitting time is continuous
-  **iff** `J^±(S)` are closed.
+  **iff** `J^±(S)` are closed. `Causality.IsCauchySurface.isCausalFlow_of_isFlowSection`: with
+  inextensible causal orbits, a flow with a section is a causal flow.
 
 ## Hypothesis checklist
 
@@ -49,11 +50,10 @@ inextensible causal curve (`def:cauchy_surface`, DEC-14).
 
 * The argument is that of `lean-lorentz/Lorentz/SmoothGeroch/Hypersurface.lean`, which uses the
   metric only through its flow (T-loc-smooth-geroch-splitting, audit AUDIT-1, `hoist`).
-* The section « Cauchy surfaces are sections of causal flows » re-proves, for the two fields `hin` and
-  `hns`, results of `Causal.Splitting`, which a layer-1 module cannot import: `IsCausalFlow.injective`,
-  `.existsUnique_apply_mem`, `.apply_mem_Jplus_iff`, `.apply_mem_Jminus_iff`, `.continuous_hitTime`,
-  `.isClosed_Jplus`, `.isClosed_Jminus`. New there: the converse in `continuous_hitTime_iff`, for the
-  hitting time.
+* The section « Cauchy surfaces are sections of causal flows » rests on `Causal.CausalFlow`.
+  `continuous_hitTime_iff` and `isClosed_of_chronalFlow` have their own proofs, because they are more
+  general than `IsCausalFlow.continuous_hitTime`, `.isClosed_Jplus` and `.isClosed_Jminus`: `S` is an
+  acausal section of the flow, not a Cauchy surface.
 * The closedness of `J^±(S')` cannot be dropped for a flow whose orbits are not chronal. Example, not in
   this library: the plane `{(t, x)}` with `p ≤_U q` when the vertical segment from `p` up to `q` lies
   in `U`, and `≪` empty. The graph `{t = f(x)}` of every function `f`, continuous or not, is a Cauchy
@@ -173,30 +173,8 @@ variable {C : Causality M}
 /-- In a causal spacetime an orbit which is a causal curve and is not constant is injective. -/
 theorem injective_of_flow (hcaus : C.IsCausal)
     (hin : ∀ x, C.Inextensible ⊤ univ fun t => φ t x) (hns : ∀ x, ∃ t, φ t x ≠ x) (x : M) :
-    Injective fun t => φ t x := by
-  have hle : ∀ (y : M) {s t : ℝ}, s ≤ t → C.le ⊤ (φ s y) (φ t y) := fun y s t hst =>
-    (hin y).1.le_of_le trivial trivial hst
-  -- a point of period `T > 0` is fixed by every `φ t`
-  have key : ∀ (y : M) (T : ℝ), 0 < T → φ T y ≠ y := by
-    intro y T hT hTy
-    obtain ⟨t, ht⟩ := hns y
-    have hper : Periodic (fun s => φ s y) T := fun s => by
-      show φ (s + T) y = φ s y
-      rw [Flow.map_add, hTy]
-    obtain ⟨s, hs, hst⟩ := hper.exists_mem_Ico₀ hT t
-    have h1 := hle y hs.1
-    have h2 := hle y hs.2.le
-    rw [Flow.map_zero_apply] at h1
-    rw [hTy] at h2
-    exact ht (hst.trans (hcaus h2 h1))
-  intro s t hst
-  simp only at hst
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with h | h
-  · refine key (φ s x) (t - s) (sub_pos.2 h) ?_
-    rw [← Flow.map_add, sub_add_cancel, hst]
-  · refine key (φ t x) (s - t) (sub_pos.2 h) ?_
-    rw [← Flow.map_add, sub_add_cancel, hst]
+    Injective fun t => φ t x :=
+  (IsCausalFlow.mk hin hns).injective hcaus x
 
 namespace IsCauchySurface
 
@@ -204,10 +182,18 @@ namespace IsCauchySurface
 constant, in a causal spacetime. -/
 theorem isFlowSection (hS : C.IsCauchySurface S) (hcaus : C.IsCausal)
     (hin : ∀ x, C.Inextensible ⊤ univ fun t => φ t x) (hns : ∀ x, ∃ t, φ t x ≠ x) :
-    IsFlowSection φ S := by
-  intro p
-  obtain ⟨_, ⟨⟨t, -, rfl⟩, ht⟩, huniq⟩ := hS univ _ (hin p)
-  exact ⟨t, ht, fun s hs => injective_of_flow hcaus hin hns p (huniq _ ⟨⟨s, trivial, rfl⟩, hs⟩)⟩
+    IsFlowSection φ S :=
+  (IsCausalFlow.mk hin hns).existsUnique_apply_mem hcaus hS
+
+/-- A flow with a section has no stationary point: with inextensible causal orbits it is a causal
+flow. -/
+theorem isCausalFlow_of_isFlowSection (hin : ∀ x, C.Inextensible ⊤ univ fun t => φ t x)
+    (h : IsFlowSection φ S) : C.IsCausalFlow φ := by
+  refine ⟨hin, fun x => ?_⟩
+  by_contra hx
+  push Not at hx
+  have hxS : x ∈ S := by simpa only [hx] using h.apply_hitTime_mem x
+  exact zero_ne_one ((h x).unique (by simpa only [hx] using hxS) (by simpa only [hx] using hxS))
 
 section Causal
 
@@ -218,41 +204,15 @@ include hcaus hin in
 /-- The causal future of an acausal section is where the hitting time is `≤ 0`. -/
 theorem mem_Jplus_iff_hitTime (hac : C.IsAcausal S) (p : M) :
     p ∈ C.Jplus ⊤ S ↔ h.hitTime p ≤ 0 := by
-  have hle : ∀ {s t : ℝ}, s ≤ t → C.le ⊤ (φ s p) (φ t p) := fun hst =>
-    (hin p).1.le_of_le trivial trivial hst
-  constructor
-  · rintro ⟨z, hz, hzp⟩
-    by_contra hlt
-    push Not at hlt
-    have h1 := hle hlt.le
-    rw [Flow.map_zero_apply] at h1
-    have h2 : z = φ (h.hitTime p) p := hac z hz _ (h.apply_hitTime_mem p) (C.le_trans hzp h1)
-    rw [← h2] at h1
-    exact hlt.ne' (h.hitTime_eq_zero_iff.2 (hcaus h1 hzp ▸ hz))
-  · intro h0
-    have h1 := hle h0
-    rw [Flow.map_zero_apply] at h1
-    exact ⟨_, h.apply_hitTime_mem p, h1⟩
+  simpa [Flow.map_zero_apply] using
+    (isCausalFlow_of_isFlowSection hin h).apply_mem_Jplus_iff hcaus hac (h.apply_hitTime_mem p) 0
 
 include hcaus hin in
 /-- The causal past of an acausal section is where the hitting time is `≥ 0`. -/
 theorem mem_Jminus_iff_hitTime (hac : C.IsAcausal S) (p : M) :
     p ∈ C.Jminus ⊤ S ↔ 0 ≤ h.hitTime p := by
-  have hle : ∀ {s t : ℝ}, s ≤ t → C.le ⊤ (φ s p) (φ t p) := fun hst =>
-    (hin p).1.le_of_le trivial trivial hst
-  constructor
-  · rintro ⟨z, hz, hpz⟩
-    by_contra hlt
-    push Not at hlt
-    have h1 := hle hlt.le
-    rw [Flow.map_zero_apply] at h1
-    have h2 : φ (h.hitTime p) p = z := hac _ (h.apply_hitTime_mem p) z hz (C.le_trans h1 hpz)
-    rw [h2] at h1
-    exact hlt.ne (h.hitTime_eq_zero_iff.2 (hcaus h1 hpz ▸ hz))
-  · intro h0
-    have h1 := hle h0
-    rw [Flow.map_zero_apply] at h1
-    exact ⟨_, h.apply_hitTime_mem p, h1⟩
+  simpa [Flow.map_zero_apply] using
+    (isCausalFlow_of_isFlowSection hin h).apply_mem_Jminus_iff hcaus hac (h.apply_hitTime_mem p) 0
 
 include hcaus hin in
 /-- **The hitting time of an acausal section is continuous iff `J^±(S)` are closed.** -/
@@ -279,33 +239,19 @@ include hcaus hin h in
 /-- **When the orbits are chronal curves, `J^±(S)` are closed**, `S` an acausal section. -/
 theorem isClosed_of_chronalFlow (hch : ∀ x a b, C.ChronalCurveOn ⊤ (fun t => φ t x) a b)
     (hac : C.IsAcausal S) : IsClosed (C.Jplus ⊤ S) ∧ IsClosed (C.Jminus ⊤ S) := by
-  have hlt : ∀ (p : M) {s t : ℝ}, s < t → C.lt ⊤ (φ s p) (φ t p) := fun p s t hst =>
-    (hch p s t).lt_of_lt le_rfl hst le_rfl
+  have hlt : ∀ (p : M) {s t : ℝ}, s < t → C.lt ⊤ (φ s p) (φ t p) := IsChronalFlow.lt hch
+  -- the point of the orbit half way to `S` is on the same side of `S` as `p`
   constructor
-  · refine isClosed_of_closure_subset fun p hp => ?_
-    by_contra hpJ
-    rw [mem_Jplus_iff_hitTime hcaus hin h hac, not_le] at hpJ
-    have h1 := hlt p (half_pos hpJ)
-    rw [Flow.map_zero_apply] at h1
-    obtain ⟨q, hq, z, hz, hzq⟩ := mem_closure_iff_nhds.1 hp _
-      ((isOpen_Iminus (C := C) (U := ⊤) (A := {φ (h.hitTime p / 2) p})).mem_nhds (by simpa using h1))
-    have hq' : C.lt ⊤ q (φ (h.hitTime p / 2) p) := by simpa using hq
-    have h2 := (mem_Jplus_iff_hitTime hcaus hin h hac (φ (h.hitTime p / 2) p)).1
-      ⟨z, hz, C.le_trans hzq (C.le_of_lt hq')⟩
-    rw [h.hitTime_apply] at h2
-    linarith
-  · refine isClosed_of_closure_subset fun p hp => ?_
-    by_contra hpJ
-    rw [mem_Jminus_iff_hitTime hcaus hin h hac, not_le] at hpJ
-    have h1 := hlt p (show h.hitTime p / 2 < 0 by linarith)
-    rw [Flow.map_zero_apply] at h1
-    obtain ⟨q, hq, z, hz, hqz⟩ := mem_closure_iff_nhds.1 hp _
-      ((isOpen_Iplus (C := C) (U := ⊤) (A := {φ (h.hitTime p / 2) p})).mem_nhds (by simpa using h1))
-    have hq' : C.lt ⊤ (φ (h.hitTime p / 2) p) q := by simpa using hq
-    have h2 := (mem_Jminus_iff_hitTime hcaus hin h hac (φ (h.hitTime p / 2) p)).1
-      ⟨z, hz, C.le_trans (C.le_of_lt hq') hqz⟩
-    rw [h.hitTime_apply] at h2
-    linarith
+  · refine isClosed_Jplus_of_forall_exists_lt fun p hp => ⟨φ (h.hitTime p / 2) p, ?_, ?_⟩ <;>
+      rw [mem_Jplus_iff_hitTime hcaus hin h hac, not_le] at hp
+    · rw [mem_Jplus_iff_hitTime hcaus hin h hac, h.hitTime_apply]
+      linarith
+    · simpa [Flow.map_zero_apply] using hlt p (half_pos hp)
+  · refine isClosed_Jminus_of_forall_exists_lt fun p hp => ⟨φ (h.hitTime p / 2) p, ?_, ?_⟩ <;>
+      rw [mem_Jminus_iff_hitTime hcaus hin h hac, not_le] at hp
+    · rw [mem_Jminus_iff_hitTime hcaus hin h hac, h.hitTime_apply]
+      linarith
+    · simpa [Flow.map_zero_apply] using hlt p (show h.hitTime p / 2 < 0 by linarith)
 
 end Causal
 

@@ -45,7 +45,8 @@ a homeomorphism near `p`: `S` is locally homeomorphic to `F`. With `M ≃ₜ S �
 ## SCOPE (disclosed)
 
 * The charts are homeomorphisms; no smoothness, and no Lipschitz bound.
-* `IsFlowSection.splitting` is `IsCausalFlow.splitting` (`Causal.Splitting`, not layer 1) for a section.
+* `IsFlowSection.splitting` is the map of `IsCausalFlow.splitting` (`Causal.CausalFlow`), for a section of
+  any flow, with no causality.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

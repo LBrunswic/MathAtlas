@@ -55,6 +55,7 @@ import Causal.Flat.AchronalDomains
 import Causal.Flat.Cosmological
 import Causal.Flat.Developing
 import Causal.Flat.FlatSpacetime
+import Causal.CausalFlow
 import Causal.Splitting
 import Causal.Flat.Externals
 import Causal.Flat.Geroch.ChartNull
