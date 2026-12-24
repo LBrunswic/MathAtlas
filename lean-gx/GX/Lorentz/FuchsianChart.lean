@@ -69,8 +69,8 @@ T-bbs-s7-fuchsian-spacetime. **0 `sorry`**, standard axioms only.
   `HypPlaneCone (2π)` (`GX.kPolar_hypPlanePt`: `−⟨x, y⟩ = cosh d`); it is not composed here with
   `GX.hypPlaneConeTwoPiIso` (which reads `ℍ²` in the upper half-plane). Surjectivity onto `S` is
   not stated.
-* The pull-back of the metric (`h = cos² t (−ds² + μ)`, l.2818–2819) is not formalized (the
-  library has no Lorentzian metric); the causal structure is the formal content.
+* The pull-back of the metric (`h = cos² t (−ds² + μ)`, l.2818–2819) is not formalized (no
+  Lorentzian metric is defined on `S` or `M(S)`); the causal structure is the formal content.
 * The general transfer `GX.chartIso_staticCausality_of_dist` is model-free (a candidate for
   lean-causal).
 

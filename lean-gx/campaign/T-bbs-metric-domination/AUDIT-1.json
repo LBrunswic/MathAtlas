@@ -1,0 +1,345 @@
+{
+ "target": "T-bbs-metric-domination",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "No definition, statement or proof is to change. The findings are wordings of docstrings, of REPORT.json, of strict docstrings that become out of date, and a clause of the target's title that is false in dimension 1.",
+ "row_verdict": {
+  "bbsdef:two_lorentzian_metrics_same": "bucket A, after DEC-336 is written. The definition unfolds to: for every x and every v ≠ 0 in T_xX with g(v,v) ≤ 0, g'(v,v) < 0, for C^∞ sections of forms of signature (−,+,…,+). Every word of l.2380-2383 is carried.",
+  "bbsdef:lorentzian_metric_stably_causal": "bucket A, after DEC-336 is written. It unfolds to: some LorentzMetric g' on the same X with g ≺ g' and no C¹ periodic c : ℝ → X, of a period T > 0, with g'(c',c') < 0 everywhere. Every word of l.2389-2391 is carried; the class of the curve is the only thing the text leaves open, and the usual classes agree (by hand)."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "Every pair is wording and none touches a declaration's type or proof. The edited scaffold file, its graduated copy and the four strict files with new docstrings were compiled. A change of any Lean statement would need a round.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean": {
+   "before": "2fabe486bc48056b2ab51f3405c7c1cafcd09394812bbb4e1140744d42b519f6",
+   "after_lean_edits": "204823cbb35cb7970cca3348c5f609d27d6b80bf55cd5ee522bbe91fce9d0a0f"
+  },
+  "lean-gx/campaign/T-bbs-metric-domination/REPORT.json": {
+   "before": "39a7f7c4f6e7604fbdc0f42ae94c798a3dd774c70366690235e86524de0c8b1a",
+   "after_report_edits": "d6348bd5099067ba8afc148dbce012acdec46cdeda7bb8df7a611c1f5be116a6"
+  }
+ },
+ "from_the_tex_alone": [
+  "Written before the Lean file was opened.",
+  "l.2380-2383: X a manifold, g and g' Lorentzian metrics on it; g' dominates g, g ≺ g', if every tangent vector that is causal for g is time-like for g'. Causal is time-like or light-like; the zero vector cannot be meant, since it is never time-like. The relation is pointwise and has no time orientation.",
+  "l.2389-2391: g is stably causal if some metric g' on X has g ≺ g' and (X, g') has no periodic time-like curve. The class of the curve is not printed; time-like is for the velocity, at every parameter.",
+  "Use, l.2404-2418: the definition is extended to « the more general case » of the singular g₀ and « a smooth regular metric » g; g' and the interposed g are « smooth Lorentzian metrics »; what is used of g₀ ≺ g is that causal curves of g₀ are causal curves of g. l.2441 again a smooth g₁, dominating g₀. So the definition itself is about smooth regular metrics.",
+  "l.2375-2376 speaks of « future oriented » causal curves for time functions, and l.497 has spacetimes time oriented; the two definitions need neither."
+ ],
+ "labels": [
+  {
+   "label": "bbsdef:two_lorentzian_metrics_same",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the audited file, as it should be before the ruling. The bold mark is now in lean-gx/GX/BBS/StableCausality.lean l.11, in the relational reading; lean_edits 1 puts it in the new file and strict docstrings 1 takes it off the old one."
+  },
+  {
+   "label": "bbsdef:lorentzian_metric_stably_causal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the audited file, as it should be before the ruling. The bold mark is now in lean-gx/GX/BBS/StableCausality.lean l.12, in the relational reading; lean_edits 1 puts it in the new file and strict docstrings 1 takes it off the old one."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true, no message: the scaffold file, its copy renamed by the rules of grad32.py (script not run), both again after lean_edits, and StableCausality, StableClass, FuchsianChart, FuchsianStructure with their new docstrings (each against the oleans of the present library). #print axioms on the 68 declarations of the file: propext, Classical.choice, Quot.sound. The word sorry occurs once, in the header. No lake build was run by this audit."
+ },
+ "checks": {
+  "a_definitions": "LorentzMetric: some t with g(t,t) < 0 and g > 0 on the non-zero vectors orthogonal to t. A Riemannian form has no such t; a vector v of the kernel is orthogonal to t with g(v,v) = 0, so v = 0 (probe compiled). In finite dimension this is one minus sign and n − 1 plus signs (signature_iff, both directions, through mathlib's sigNeg and sigPos). In infinite dimension, allowed and disclosed, it is a definition and not the paper's case. Smooth: ContMDiff at ∞ (not analytic) of the section of the bundle Hom(TX, Hom(TX, ℝ)), the form used by mathlib's ContMDiffRiemannianMetric; probe compiled: on a vector space it gives ContDiff ℝ ∞ of x ↦ g_x. IsStablyCausal on a vector space was unfolded, in a compiled probe, to the printed sentence with ContDiff ℝ 1 and deriv. T > 0 is asked; a constant map has velocity 0 and is excluded (probe).",
+  "b_readings": "Zero vector: conventional, but the text does not define « causal vector », so the ruling states it. Smoothness: not printed at l.2380; l.2408-2412 make it the natural reading; ruled. Class of the curve: C¹, a choice between classes that agree; ruled, SCOPE (a). Time orientation: none printed, none asked; Dominates.isTimeOrientation shows that asking it of g' when g has one changes nothing; ruled.",
+  "c_theorems": "dominates_iff, trans, irrefl (X non-empty, 1 < finrank, so finite dimension at least 2), dominates_of_finrank_eq_one (every pair, so g ≺ g), plane_dominates_iff (a, b > 0; g ≺ g' iff a < b, tested on the light-like vector (1, √a)), plane_isStablyCausal (witness a + 1, Rolle on t): right, and as their docstrings say, but for the word « finite » (finding 2). Cylinder: Circle × ℝ with mathlib's product structure (𝓡 1).prod 𝓘(ℝ,ℝ), a real smooth manifold; the metric is the pull-back of dx² − a |dz|² by the inclusion in ℂ × ℝ; cylinder_covering computes it on the image of the derivative of (θ, x) ↦ (e^{iθ}, x) as dx² − a dθ². Its time circle is C^∞, 2π-periodic, of square −a. relational: hypotheses g ≺ g', V a time orientation of g, γ and γ' the Causalities of (g,V), (g',V), defined by chains of C¹ arcs. They are satisfied on (ℝ, −dt²), the only compiled instance, of dimension 1, where domination is automatic; the rows do not rest on this theorem.",
+  "d_corners": "The argument is right. With c'(−ε) near u, c'(ε) near w, a velocity going affinely from c'(−ε) to m and from m to c'(ε) on the two halves has integral ε(m + (c'(−ε) + c'(ε))/2); the displacement is ε(u + w) + o(ε), so m → (u + w)/2 and all the velocities stay near the segment [u, w], a compact part of the open convex cone, which is time-like at nearby points too. The hypotheses given (Hausdorff, finite dimension, no boundary) are enough, and « in one time cone » is needed: without it a loop reversing the cone would count. It is marked as argued.",
+  "e_other_rows": "bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable have GX.Dominates, GX.IsStablyCausal, GX.IsStablyCausalIn in their statements. They no longer use the notions of the two definition rows, so the ledger must say both: a sentence is put first in each of the three notes, and in the notes of the two rows. Their status does not change (partial, D). No other row uses the two notions as a statement; GX.IsChronological is used in GX/BBS/AdSCoverCausality.lean, relationally, and stays.",
+  "f_forms": "Header: 5689 characters, 6060 after the edits, SCOPE included, under 8000; the marks are in the first 4000 characters, which tools/ledger.py scans. No public name starts with not_. The tex citations of the file were checked line by line and are right; those of StableCausality.lean for the second definition were one line early (strict docstrings 4 to 7).",
+  "scope_files": "git status: for this target, the Lean file and its campaign directory only. SurgeryExample.lean, SlicePush.lean and T-bbs-s7-example-surgery belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean:10",
+   "what": "The header is to carry the two marks and the ruling.",
+   "fix": "lean_edits 1, 3 to 6"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean:27",
+   "what": "« irreflexive if dim X ≥ 2 », and l.292, 318, 326: the theorems ask 1 < Module.finrank, which is 0 in infinite dimension, while the file allows infinite dimension.",
+   "fix": "lean_edits 2, 9, 10, 11"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean:67",
+   "what": "The only instance of IsCausalityOf is of dimension 1, where g ≺ g' always holds; SCOPE (d) does not say so.",
+   "fix": "lean_edits 7"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean:70",
+   "what": "SCOPE (e) names two of the three rows that keep the relational notions; bbsthm:stabletime is missing.",
+   "fix": "lean_edits 8"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json:20",
+   "what": "The module docstring ends at character 5689, not 5690, and has the marks after the edits.",
+   "fix": "report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json:75",
+   "what": "« Dimension at least 2 » for « finite dimension at least 2 », three times; and the note on the missing DEC row.",
+   "fix": "report_edits 2 to 5"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml:10517",
+   "what": "The title says « never reflexive in positive dimension », which is false in dimension 1; the closer's correction is right.",
+   "fix": "master_text 6_roadmap 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/StableCausality.lean:11",
+   "what": "The two marks move; the sentence on the missing metric object, and citations one line early for the second definition.",
+   "fix": "master_text 5_strict_docstrings 1 to 7"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/StableClass.lean:64",
+   "what": "« No smooth structure is in the vocabulary » needs the new file beside it, and « none of that is formalized » becomes untrue for dom_le.",
+   "fix": "master_text 5_strict_docstrings 8, 9"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/Lorentz/FuchsianChart.lean:73",
+   "what": "« The library has no Lorentzian metric » becomes untrue; also in FuchsianStructure.lean l.65. Not in the REPORT.",
+   "fix": "master_text 5_strict_docstrings 10, 11"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "Target `T-bbs-metric-domination` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N68 § 3). Source\n`papers/bbs/legacy/labeled/colI_v1.tex`. Two definitions, as printed: `bbsdef:two_lorentzian_metrics_same`\n(l.2379) and `bbsdef:lorentzian_metric_stably_causal` (l.2387). **0 `sorry`**, standard axioms.\n",
+   "new": "* **`bbsdef:two_lorentzian_metrics_same`** — `colI_v1.tex:2379` — `LorentzMetric.Dominates`.\n* **`bbsdef:lorentzian_metric_stably_causal`** — `colI_v1.tex:2387` — `LorentzMetric.IsStablyCausal`.\n\nBoth as printed, on tangent vectors, in the readings of record DEC-336. Target `T-bbs-metric-domination`\n(`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N68 § 3); `l.` is a line of\n`papers/bbs/legacy/labeled/colI_v1.tex`. **0 `sorry`**, standard axioms.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "* § 3: `≺` is transitive (`Dominates.trans`), irreflexive if `X ≠ ∅` and `dim X ≥ 2`",
+   "new": "* § 3: `≺` is transitive (`Dominates.trans`), irreflexive if `X ≠ ∅` and `2 ≤ dim X < ∞`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "Smoothness is not printed in the definition; « smooth Lorentzian metric » is at l.2411, 2414, 2441 |",
+   "new": "Smoothness is not printed in the definition; « smooth regular metric » is at l.2409–2410, « smooth Lorentzian metric » at l.2411, 2414, 2441 (DEC-336 (b)) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "The zero vector is excluded: it is never time-like |",
+   "new": "The zero vector is excluded: it is never time-like (DEC-336 (c)) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "The class is not printed: SCOPE (a) |",
+   "new": "The class is not printed: DEC-336 (d), SCOPE (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "  definitions do not mention it, and neither do these.",
+   "new": "  definitions do not mention it, and neither do these (DEC-336 (e))."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "exists is not proved in general here; it is on `(ℝ, −dt²)` (`timeLine_isCausalityOf`).",
+   "new": "exists is not proved in general here; it is on `(ℝ, −dt²)`, of dimension `1` (`timeLine_isCausalityOf`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "* **(e) Not here.** The singular metric `g₀` of `bbsrem:stablecausal` (l.2402) and `bbslem:singstable`: it\n  is not a `LorentzMetric`, and those rows keep the relational notions (DEC-259 (c), DEC-270).\n",
+   "new": "* **(e) Not here.** The singular metric `g₀` of `bbsrem:stablecausal` (l.2402) and `bbslem:singstable`: it\n  is not a `LorentzMetric`. Those rows, and the cited input for `bbsthm:stabletime`, keep the relational\n  notions (DEC-259 (c), DEC-270, DEC-336 (f)); they do not use the definitions of this file.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "/-- In dimension at least `2` there is a light-like vector at every point. -/",
+   "new": "/-- In finite dimension at least `2` there is a light-like vector at every point. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "/-- `≺` is irreflexive on a nonempty manifold of dimension at least `2`. -/",
+   "new": "/-- `≺` is irreflexive on a nonempty manifold of finite dimension at least `2`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/MetricDomination.lean",
+   "old": "/-- `≺` is asymmetric on a nonempty manifold of dimension at least `2`. -/",
+   "new": "/-- `≺` is asymmetric on a nonempty manifold of finite dimension at least `2`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json",
+   "old": "module docstring ends at character 5690 of the file, SCOPE at 3424; no bold label;",
+   "new": "module docstring, SCOPE included, ends before character 8000 of the file; the two labels are bold after the edits of AUDIT-1, within the first 4000 characters;"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json",
+   "old": "Transitive; irreflexive on a nonempty manifold of dimension at least 2 (in dimension 1 every g ≺ g).",
+   "new": "Transitive; irreflexive on a nonempty manifold of finite dimension at least 2 (in dimension 1 every g ≺ g)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json",
+   "old": "Proved instead: irreflexive on a nonempty manifold of dimension at least 2 (Dominates.irrefl).",
+   "new": "Proved instead: irreflexive on a nonempty manifold of finite dimension at least 2 (Dominates.irrefl)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json",
+   "old": "irreflexivity needs a light-like vector, that is dimension at least 2 (exists_lightlike, Dominates.irrefl).",
+   "new": "irreflexivity needs a light-like vector; there is one in finite dimension at least 2 (exists_lightlike, Dominates.irrefl)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-metric-domination/REPORT.json",
+   "old": "No DEC row for the ruling (b) of N68 § 7 was found in registers/DECISIONS.md (searched for N68 and for the target id): the two marks need it, DEC-259 (c) being the reading of record until then.",
+   "new": "When this report was written there was no DEC row for the ruling (b) of N68 § 7; the text of DEC-336 is in AUDIT-1, and the two marks go with it."
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub of this audit.",
+  "order": "DEC-336 first, then lean_edits and report_edits, the graduation, the strict docstrings, the curation, the roadmap. lean_edits are to be applied before the file is renamed to GX.",
+  "1_decisions": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "\n\n## Open questions\n",
+    "new": "\n| DEC-336 | 2026-12-24 | BBS § 6.3, bbsdef:two_lorentzian_metrics_same (l.2379–2384) and bbsdef:lorentzian_metric_stably_causal (l.2387–2392), after T-bbs-metric-domination (GX/Lorentz/MetricDomination.lean); DEC-259 (c), itself delegated, is changed for these two rows only; DEC-270 and DEC-272 (a) are kept: (a) l.2380–2383 define domination by the tangent vectors of two metrics, l.2389–2391 define stable causality by a metric g′ and its periodic time-like curves; DEC-259 (c) has the two rows on the relations of two Causalities, a notion that the strict library calls strictly weaker (by hand). These are facts, read in the texts. The choice is that the reading of record of the two rows is now the printed one, on tangent vectors: GX.MetricDomination.LorentzMetric.Dominates and GX.MetricDomination.LorentzMetric.IsStablyCausal; (b) l.2380 prints « Lorentzian metrics » and « manifold », without a regularity; l.2408–2410 call « more general » the case where g₀ is singular and g is « a smooth regular metric », and l.2411, 2414 and 2441 print « smooth Lorentzian metric ». These are facts. The choice is that a metric is, of record, GX.MetricDomination.LorentzMetric: a C^∞ section of symmetric bilinear forms on the tangent spaces of a C^∞ manifold, with one minus sign and no zero sign at each point, g′ included. No hypothesis is put on the dimension, the boundary or the separation of X; (c) the text does not define « causal tangent vector »: a fact. The choice, the usual one, is v ≠ 0 and g(v, v) ≤ 0, light-like vectors included. With the zero vector no metric on a non-empty manifold would dominate another; (d) l.2390–2391 print « periodic time-like curve » without a class, and l.1027 says « as usually » of time-like curves: facts. The choice is a map c from ℝ to X of class C¹, with c(s + T) = c(s) for some T > 0 and g′(c′(s), c′(s)) < 0 for every s. That piecewise C¹ curves, with the two velocities at each corner in one time cone, give the same notion on a Hausdorff manifold of finite dimension without boundary is argued by hand, not compiled. The time-like curves of record of the singular structures (DEC-255 (a)) are unchanged; (e) l.497 requires spacetimes to be oriented and time oriented; l.2379–2392 mention no orientation. These are facts. The choice is that none is asked, of g or of g′; (f) the choice is also that the relational GX.Dominates, GX.IsChronological and GX.IsStablyCausal of DEC-259 (c), and the stable classes of DEC-270 and DEC-272 (a), stay in use everywhere else, in particular for the cited input of bbsthm:stabletime, which serves the two next rows, and for bbsrem:stablecausal and bbslem:singstable, whose g₀ is singular and is not a GX.MetricDomination.LorentzMetric. These three rows thus do not use the notions of the two definitions, and the ledger says so. The other clauses of DEC-259 (c) (g₀ as a Causality, time functions, the named input) are unchanged; (g) that domination is transitive, irreflexive on a non-empty manifold of finite dimension at least 2 and always true in dimension 1, that a time orientation of g is one of g′, that for a time-oriented g the printed domination implies GX.Dominates when the two metrics have a Causality, that the plane is stably causal and the flat cylinder with circular time is not, are theorems and not part of this ruling (papers/bbs/NOTES-3+1.md N68 § 7 (b)) | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the printed text; the author may reverse it by a later DEC row (session 2026-12-24) |\n\n## Open questions\n"
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsdef:two_lorentzian_metrics_same\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-259 (c) (GX/BBS/StableCausality.lean) in a relational reading: domination is asked of the causal relations, on a basis of neighbourhoods, not of the tangent vectors. It is strictly weaker than the printed notion even for smooth metrics (argued), and no Lorentzian metric is built. History (dated entries, superseded by the lines above): ",
+    "new": "label = \"bbsdef:two_lorentzian_metrics_same\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-336 (GX/Lorentz/MetricDomination.lean), as printed, on tangent vectors: for two smooth Lorentzian metrics g, g′ on one smooth manifold X, g ≺ g′ if and only if g′(v, v) < 0 for every x and every v ≠ 0 in T_xX with g(v, v) ≤ 0. A metric is a C^∞ section of symmetric bilinear forms with one minus sign and no zero sign at each point. Readings: « smooth » is not printed in the definition, it is at l.2409–2414; a causal vector is not zero. Proved besides: ≺ is transitive; irreflexive if X is not empty and of finite dimension at least 2; in dimension 1 every metric dominates every other; dx² − a dt² ≺ dx² − b dt² if and only if a < b. The rows bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable do not use this notion: they have GX.Dominates, on causal relations (DEC-259 (c), DEC-270), because g₀ is singular. For a time-oriented g the printed domination implies it when both metrics have a Causality (Dominates.relational); the converse is false, by hand. History (dated entries, superseded by the lines above): until 2026-12-24 the row was marked under DEC-259 (c) (GX/BBS/StableCausality.lean) in a relational reading and was not counted: domination was asked of the causal relations, on a basis of neighbourhoods, not of the tangent vectors. "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/StableCausality.lean\"]\ndecls = [\"GX.Dominates\", \"GX.Dominates.of_forall\", \"GX.Dominates.mono\"]",
+    "new": "extra_lean_files = [\"GX/Lorentz/MetricDomination.lean\"]\ndecls = [\"GX.MetricDomination.LorentzMetric\", \"GX.MetricDomination.LorentzMetric.IsTimelike\", \"GX.MetricDomination.LorentzMetric.IsCausal\", \"GX.MetricDomination.LorentzMetric.Dominates\", \"GX.MetricDomination.LorentzMetric.dominates_iff\", \"GX.MetricDomination.signature_iff\", \"GX.MetricDomination.LorentzMetric.sigNeg_eq_one\", \"GX.MetricDomination.LorentzMetric.Dominates.trans\", \"GX.MetricDomination.LorentzMetric.Dominates.irrefl\", \"GX.MetricDomination.LorentzMetric.dominates_of_finrank_eq_one\", \"GX.MetricDomination.LorentzMetric.Dominates.relational\", \"GX.MetricDomination.plane_dominates_iff\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsdef:lorentzian_metric_stably_causal\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-259 (c) (GX/BBS/StableCausality.lean) in a relational reading, built on the relational domination GX.Dominates: a priori weaker than the printed notion even for smooth metrics, since g′ is any Causality; no Lorentzian metric is built. History (dated entries, superseded by the lines above): ",
+    "new": "label = \"bbsdef:lorentzian_metric_stably_causal\"\nbucket = \"A\"\nnotes = \"Closed, marked under DEC-336 (GX/Lorentz/MetricDomination.lean), as printed: a smooth Lorentzian metric g on X is stably causal if and only if there is a smooth Lorentzian metric g′ on X with g ≺ g′ (every g-causal tangent vector is g′-time-like) and without periodic time-like curve, that is without C¹ map c : ℝ → X with c(s + T) = c(s) for some T > 0 and g′(c′(s), c′(s)) < 0 for every s. Readings: the class of the curves is not printed; piecewise C¹ curves give the same notion, by hand; no time orientation is asked, and one of g is one of g′ (proved). Instances: the plane dx² − a dt² is stably causal, the flat cylinder dx² − a dθ² with θ circular is not. The rows bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable do not use this notion: they have GX.IsStablyCausal and GX.IsStablyCausalIn, on causal relations (DEC-259 (c), DEC-270), because g₀ is singular. History (dated entries, superseded by the lines above): until 2026-12-24 the row was marked under DEC-259 (c) (GX/BBS/StableCausality.lean) in a relational reading and was not counted: g′ was any Causality. "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/StableCausality.lean\"]\ndecls = [\"GX.IsChronological\", \"GX.IsStablyCausal\", \"GX.IsChronological.mono\", \"GX.IsStablyCausal.mono\", \"GX.IsStablyCausal.locally_antisymm\", \"GX.isChronological_of_isTimeFunction\"]",
+    "new": "extra_lean_files = [\"GX/Lorentz/MetricDomination.lean\"]\ndecls = [\"GX.MetricDomination.LorentzMetric.IsStablyCausal\", \"GX.MetricDomination.LorentzMetric.IsChronological\", \"GX.MetricDomination.LorentzMetric.IsPeriodicTimelikeCurve\", \"GX.MetricDomination.LorentzMetric.IsStablyCausal.isChronological\", \"GX.MetricDomination.LorentzMetric.Dominates.isStablyCausal\", \"GX.MetricDomination.LorentzMetric.IsStablyCausal.no_periodic_causal\", \"GX.MetricDomination.LorentzMetric.isChronological_of_mfderiv_ne_zero\", \"GX.MetricDomination.LorentzMetric.Dominates.isTimeOrientation\", \"GX.MetricDomination.plane_isStablyCausal\", \"GX.MetricDomination.cylinder\", \"GX.MetricDomination.cylinder_covering\", \"GX.MetricDomination.cylinder_periodic\", \"GX.MetricDomination.cylinder_isStablyCausal_false\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "not proved in the hub; the smooth-time-function clause needs a smooth atlas, not built\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);",
+    "new": "not proved in the hub; the smooth-time-function clause is not stated\"\nnotes = \"The domination and the stable causality of this row are the relational ones (GX.Dominates, GX.IsStablyCausal, GX.IsStablyCausalIn; DEC-259 (c), DEC-270, DEC-336 (f)), not the printed ones certified in bbsdef:two_lorentzian_metrics_same and bbsdef:lorentzian_metric_stably_causal: the theorem is not stated for GX.MetricDomination.LorentzMetric. Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(then the row is marked) or the equivalence\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);",
+    "new": "(then the row is marked) or the equivalence\"\nnotes = \"The domination and the stable causality of this row are the relational ones (GX.Dominates, GX.IsStablyCausal, GX.IsStablyCausalIn; DEC-259 (c), DEC-270, DEC-336 (f)), not the printed ones certified in bbsdef:two_lorentzian_metrics_same and bbsdef:lorentzian_metric_stably_causal, since g₀ is singular. Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "whose reading is OQ-175 (OPEN)\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);",
+    "new": "whose reading is OQ-175 (OPEN)\"\nnotes = \"The domination and the stable causality of this row are the relational ones (GX.Dominates, GX.IsStablyCausal, GX.IsStablyCausalIn; DEC-259 (c), DEC-270, DEC-336 (f)), not the printed ones certified in bbsdef:two_lorentzian_metrics_same and bbsdef:lorentzian_metric_stably_causal, since g₀ is singular. Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 45; flat (ETT);"
+   }
+  ],
+  "3_mark": "lean_edits 1 puts the two marks in the new file, at characters 330 to 520; 5_strict_docstrings 1 takes them off GX/BBS/StableCausality.lean. No other mark moves.",
+  "3_graduation": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.FuchsianPrinted\n",
+    "new": "import GX.Lorentz.FuchsianPrinted\nimport GX.Lorentz.MetricDomination\n"
+   }
+  ],
+  "4_kb": [
+   {
+    "title": "A smooth Lorentzian metric in lean-gx: MetricDomination.LorentzMetric; build one as a pull-back with contMDiff_pullback",
+    "kind": "pattern",
+    "body": "GX/Lorentz/MetricDomination.lean. LorentzMetric I X takes any model with corners, so Circle × ℝ with its mathlib structure (𝓡 1).prod 𝓘(ℝ, ℝ) is allowed. The smooth clause of a metric induced by a smooth map φ : X → F from a constant form B on a vector space F is contMDiff_pullback B hφ, with val := pullbackForm B φ and pullbackForm_apply (by rfl); on F itself it is contMDiff_const_form B. The signature clause is, in finite dimension, one minus sign and no zero sign (signature_iff). For a product target ℂ × ℝ, HasMFDerivAt.prodMk needs rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod] first."
+   },
+   {
+    "title": "To show that a Lorentzian metric has no periodic time-like curve, give a function with nonzero differential on time-like vectors: LorentzMetric.isChronological_of_mfderiv_ne_zero",
+    "kind": "pattern",
+    "body": "GX/Lorentz/MetricDomination.lean. f : X → ℝ differentiable with df(v) ≠ 0 for every time-like v: no C¹ periodic time-like curve, by Rolle's theorem along the curve; no time orientation is needed. For domination, irreflexivity is Dominates.irrefl, with X nonempty and 1 < Module.finrank ℝ E: in dimension 1 every nonzero vector is time-like and g ≺ g' for all g, g' (dominates_of_finrank_eq_one)."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "**`bbsdef:two_lorentzian_metrics_same`** — `colI_v1.tex:2379`, in the reading of record DEC-259 (c).\n**`bbsdef:lorentzian_metric_stably_causal`** — `colI_v1.tex:2387`, in the reading of record\nDEC-259 (c).\n",
+    "new": "`bbsdef:two_lorentzian_metrics_same` — `colI_v1.tex:2379`, and\n`bbsdef:lorentzian_metric_stably_causal` — `colI_v1.tex:2387`, in the relational reading DEC-259 (c),\nwhich is not the printed one; not marked here. The printed definitions, on tangent vectors, are in\n`GX/Lorentz/MetricDomination.lean` (DEC-336); the relational ones serve the singular `g₀`.\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "tangentially. No\n  Lorentzian metric object is built (DEC-259 (c), DEC-262 (b)), so neither the implication nor the\n  counterexample is formalized here.",
+    "new": "tangentially. No\n  Lorentzian metric object is built here (DEC-259 (c), DEC-262 (b)); it is in\n  `GX/Lorentz/MetricDomination.lean`, where the implication is proved for a time-oriented `g`, the\n  Causalities of the two metrics being given (`GX.MetricDomination.LorentzMetric.Dominates.relational`).\n  The counterexample is not formalized."
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "/-- `bbsdef:two_lorentzian_metrics_same` (l.2380–2383), in the reading of record DEC-259 (c):",
+    "new": "/-- `bbsdef:two_lorentzian_metrics_same` (l.2380–2383), in the relational reading DEC-259 (c); the\nprinted one is `GX.MetricDomination.LorentzMetric.Dominates` (DEC-336):"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "/-- « chronological, i.e. admits no periodic time-like curve » (l.2389–2390), in the reading of\nrecord DEC-259 (c): no point",
+    "new": "/-- « chronological, i.e. admits no periodic time-like curve » (l.2390–2391), in the relational\nreading DEC-259 (c): no point"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "/-- `bbsdef:lorentzian_metric_stably_causal` (l.2388–2390), in the reading of record DEC-259 (c):",
+    "new": "/-- `bbsdef:lorentzian_metric_stably_causal` (l.2389–2391), in the relational reading DEC-259 (c); the\nprinted one is `GX.MetricDomination.LorentzMetric.IsStablyCausal` (DEC-336):"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "periodic time-like curve. (l.2388–2390)",
+    "new": "periodic time-like curve. (l.2389–2391)"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableCausality.lean",
+    "old": "admits no periodic time-like curve » (l.2389–2390) | ⚠",
+    "new": "admits no periodic time-like curve » (l.2390–2391) | ⚠"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "  (DEC-270): no smooth structure is in the vocabulary. It satisfies",
+    "new": "  (DEC-270): no smooth structure is in the vocabulary of this file. The metrics and the tangent\n  domination are in `GX/Lorentz/MetricDomination.lean`, without a `StableClass`. The class satisfies"
+   },
+   {
+    "file": "lean-gx/GX/BBS/StableClass.lean",
+    "old": "  cones); none of that is formalized.",
+    "new": "  cones). Of that only `dom_le` is formalized, for a time-oriented `g` and given Causalities of the\n  two metrics (`GX.MetricDomination.LorentzMetric.Dominates.relational`)."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianChart.lean",
+    "old": "is not formalized (the\n  library has no Lorentzian metric); the causal",
+    "new": "is not formalized (no\n  Lorentzian metric is defined on `S` or `M(S)`); the causal"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/FuchsianStructure.lean",
+    "old": "l.2818–2819: the library has no Lorentzian\n  metric, DEC-262 (b)).",
+    "new": "l.2818–2819: no Lorentzian metric is defined\n  on `S` or `M(S)`, DEC-262 (b))."
+   }
+  ],
+  "5_note": "The numbers of findings count these pairs in order. Other strict files say that no Lorentzian metric is on their own space (AdSCover, AdSCoverStatic, AdSBTZRegularPart, IPmRulings, ParticleStructure, FuchsianPrinted); this stays true.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "With ≺ transitive, never reflexive in positive dimension, and the relation",
+    "new": "With ≺ transitive, irreflexive on a non-empty manifold of finite dimension at least 2 (in dimension 1, g ≺ g for every g), and the relation"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Riskiest step: « no periodic time-like curve » with C¹ against piecewise C¹ curves: choose the printed word, disclose the other.",
+    "new": "Riskiest step: « no periodic time-like curve » with C¹ against piecewise C¹ curves: choose the printed word, disclose the other. Result (2026-12-24), GX/Lorentz/MetricDomination.lean: the two definitions as printed, GX.MetricDomination.LorentzMetric.Dominates and IsStablyCausal, for C^∞ metrics on any mathlib C^∞ manifold; the title's « never reflexive in positive dimension » was false in dimension 1 and is corrected. The plane is stably causal; the cylinder Circle × ℝ, whose metric is dx² − a dθ² (cylinder_covering), is not. The printed domination implies GX.Dominates for a time-oriented g, the Causalities of the two metrics being given. By hand only: C¹ against piecewise C¹ curves, and printed stable causality ⇒ the relational one. Marked under DEC-336; the relational notions stay for bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable."
+   }
+  ],
+  "6_note": "Status and commit of the target by roadmap.py set, without --evidence."
+ },
+ "rehearsal": "On a scratch copy of the hub (without .lake, .git and reports) with all the pairs and the graduated file: registers check passes; ledger_curate, ledger check and restate check pass; the two rows are strict, closed, A, with the new file alone; the only other rows that change are bbsthm:stabletime, bbsrem:stablecausal and bbslem:singstable, in their notes, SCOPE extracts and one blocked_on; rows in A and closed go from 40 to 42. roadmap.py check reports only the commits, absent from a copy without history. The double DAG and the atlas were not rebuilt: the Lean-only edges from the three rows to the two definitions will go, since their declarations are no longer anchors of these labels."
+}

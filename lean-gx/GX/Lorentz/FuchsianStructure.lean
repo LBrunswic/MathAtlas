@@ -62,8 +62,8 @@ the structures of record by inheritance. **0 `sorry`**, standard axioms only.
 * **Not here.** That `M(S)` is a particle structure along the cone lines with cone angle `θ`
   (T-bbs-s7-fuchsian-particle: needs the line static chart and a time-like circle of every angle),
   its causality (T-bbs-s7-fuchsian-causality), the levels (T-bbs-s7-fuchsian-levels), and the
-  pull-back of the metric (`h = cos² t (−ds² + μ)`, l.2818–2819: the library has no Lorentzian
-  metric, DEC-262 (b)).
+  pull-back of the metric (`h = cos² t (−ds² + μ)`, l.2818–2819: no Lorentzian metric is defined
+  on `S` or `M(S)`, DEC-262 (b)).
 * **Both sheets.** `S_n` has two sheets and `F` is defined on both; the image `{|P_t| < 1}` is
   likewise two-sheeted in `x₀`. The charts of an unoriented hyperbolic cone structure may land in
   either sheet; those of a structure of record land in the upper one (DEC-290).

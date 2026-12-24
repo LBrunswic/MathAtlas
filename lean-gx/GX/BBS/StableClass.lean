@@ -61,10 +61,12 @@ relationally (`GX.IsStablyCausal.restrict`) and in the class reading
 
 * **(a) The class of record.** `StableClass` is DEC-270's abstraction, amended by DEC-272 (a).
   The printed class (smooth Lorentzian metrics, tangent domination) is named, not built
-  (DEC-270): no smooth structure is in the vocabulary. It satisfies `dom_sub`
+  (DEC-270): no smooth structure is in the vocabulary of this file. The metrics and the tangent
+  domination are in `GX/Lorentz/MetricDomination.lean`, without a `StableClass`. The class satisfies `dom_sub`
   (`GX/BBS/StableCausality.lean`, SCOPE (a): a `g`-causal curve inside `U` is `g′`-time-like
   inside `U`), `dom_le`, and `interpose` (the paper's own l.2414–2415, a convex combination of
-  cones); none of that is formalized. No instance on a singular AdS spacetime is given.
+  cones). Of that only `dom_le` is formalized, for a time-oriented `g` and given Causalities of the
+  two metrics (`GX.MetricDomination.LorentzMetric.Dominates.relational`). No instance on a singular AdS spacetime is given.
 * **(b) The converse.** « Theorem~\ref{thm.stabletime} is still valid » reads as an equivalence
   for `g₀`; l.2413–2418 argue only « stably causal ⇒ time function », which is what is proved.
   The converse is not a consequence of the class axioms and the input:

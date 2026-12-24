@@ -1,0 +1,290 @@
+{
+ "target": "T-bbs-s7-example-surgery",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The theorem, its proof and its instance are right, and the label is unmarked. The conclusion is narrower than the printed one; the file and the REPORT disclose it, but the REPORT gives the row the status closed. All corrections are wordings.",
+ "row_verdict": "PARTIAL: lean_proved_override = \"partial\", no mark. The paper itself defines « obtained by a surgery » (l.3053-3059), and the definition contains an open deformation retract M′ with space-like boundary, cylindrical C and C₀ (l.3019-3029) and a result homeomorphic to a surface × ℝ. Dropping them is the loss of printed clauses of the conclusion, not a choice on an undefined word: DEC-213 covers a more general statement that gives back the printed one, and here the printed one does not follow, even when the retract is given. Missing: the slab for M′ and M⁰ and the cylinders, under the hypothesis of a space-like slice through p₀, target T-bbs-s7-example-slab.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean statement, definition or proof changes. A change of any of them, or a mark, would need a round.",
+ "wording_pairs_verbatim_without_another_round": true,
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean": {
+   "before": "f86a4fe775bbf1d49d93469da67d3d5adcbe507324605a16c6560f7cc19aa7bd",
+   "after_edits": "f664874bf9a4ce9b803fff9fb7c33111a6ab1c90fe6e1baef4037a5079e855d4"
+  },
+  "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json": {
+   "before": "36446f3639def72769dbb7a1aadce4c371ab341e17493ed26aae445e29eeccef",
+   "after_edits": "0182c765eb63ec2c1aa7d9f5488d5b3b6cf861672794342ad17f5dcfcf599d66"
+  }
+ },
+ "from_the_tex_alone": {
+  "order": "Written before the audited file was opened.",
+  "definition": "M is an AdS spacetime ≅ S × ℝ with a particle of angle θ, p on it, a space-like slice through p (l.3042-3046). C and C₀ are cylindrical: balls, the caps ∂±C space-like discs that lie on two disjoint closed space-like slices S± ≅ S (l.3019-3029); C ∖ I^±(p) ≅ C₀ ∖ I^±(p₀). M′ ⊂ M is an open deformation retract with space-like boundary that contains ∂±C. M′ ∖ (I⁺(p) ∪ I⁻(p)) and C₀ are glued by that isometry; the result M̂ is homeomorphic to « Σ × ℝ » (S × ℝ is meant). « M̂ is obtained by a surgery on M′. »",
+  "proposition": "M̂ has conical singularities, is ≅ S × ℝ, has one interaction, modelled on e(Σ). Then a subset of M (M̂) is obtained by a surgery on a spacetime without interaction.",
+  "proof": "M′ is the retract of M̂ whose boundary contains ∂±C₀; M⁰ = (M′ ∖ I^±(p₀)) glued with C, C a cylindrical neighbourhood in 𝒫_θ.",
+  "minimum_for_a_fair_reader": "M⁰ and the result are spacetimes S × ℝ, since the definition speaks of no others; what is replaced is inside C; the rest is unchanged; the boundary of the slab is space-like. The shape of C and C₀ matters less but is printed. Expected before reading: partial, unless the slab is delivered or shown to be a case."
+ },
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Hypotheses as printed or weaker (S × ℝ not used). Conclusion narrower: no slab, no retract, no space-like boundary, no cylinder. Disclosed; to be partial."
+  }
+ ],
+ "checks": {
+  "a_clauses": "Hypotheses: IsOneInteractionSpacetime, IsLiftedSingularHSSurface, IsKeySphere, IsIso φ, p₀ in its source. Nothing hidden: Fact (0 < θ) is discharged by a proved θ > 0, read again in the #check of the compiled copy. (1) is for every C₀, M′ with ConesClosed, every Φ and every open V that corresponds to C₀; that one V exists is a conclusion. No interaction and IsParticleStructure are both conclusions on M⁰.",
+  "b_relation": "IsSurgery says: C and C₀ isometric to open parts of 𝒫_θ and e(Σ) around p and the vertex; the closed cones closed on both sides; one embedding, onto, off the open cones, read by Φ on C₀. It does hold for pairs that no geometer would call a surgery: M′ = C₀ a small ball (compiled in a probe: ConesClosed φ B C₀ C₀ always holds); C₀ a small ball and M⁰ containing the whole of I^±(p) of 𝒫_θ, by the V of exists_open_piece; C₀ and C with other pieces in the cones, not connected to the point. It does refuse M⁰ and M′ unrelated away from C: they are isometric there. So (1) alone may be local; (2) makes the content global, M′ being all of M̂ outside N, and this is more than a statement on a neighbourhood. It is not enough for the printed notion: by hand, M′ = M̂ less two discs has two more ends than M̂, so it is not a surface × ℝ when M̂ is one, and the only M′ whose existence is proved is not one the text would allow.",
+  "c_retract": "conesClosed_of_caps: with closure C₀ ⊆ φ.source and the closed caps in ∂M′, ConesClosed holds. The text puts the open caps ∂C₀ ∩ I^±(p₀) in ∂M′; conesClosed_of_printed_caps needs them dense in the closed ones, disclosed in SCOPE (c). So a printed retract is a case for a small C₀ with this density, and then M⁰ exists, but nothing says that M⁰ is S × ℝ or that C is cylindrical in it. That some M̂ have no slice: right by hand, but the example of N68 § 1, an open part of an M(S), has no interaction and is not an M̂ of the proposition. It becomes one on the result of a surgery on a compact slab: keep {a < t < b} with (y, b(y)) in the past of (x, a(x)) away from the cones; a slice S± of the retract separates the ends, so it is above the first height at x and below the second at y, and a future time-like curve would start and end on it. The finding is on the proof, and is fair once the example is corrected.",
+  "d_principle": "See row_verdict. For the full printed form under « a slice through p₀ exists »: the push-offs of the slice in M̂. T-bbs-s7-slice-pushoff and T-bbs-s7-cylindrical-caps are for particle structures, and M̂ is not one at p₀, so they do not apply as stated; near p₀ the slices of e(Σ) of N68 § 5 (iii) are needed; then M′ and M⁰ ≅ S × ℝ and the retraction. What a space-like slice is at an interaction is not defined yet. The slice is a hypothesis that the proposition does not print: the final mark needs the author.",
+  "e_gluing": "M′ less the closed cones and V glued along C₀ ∩ φ⁻¹(e(D)), open. Hausdorff by graph_closed, from the closed image of Φ, which is an embedding: read, right. No interaction by isInteraction_false from IsParticleStructure. The cones are those of e(Σ) and of 𝒫_θ in C₀ and C; that they are the futures and pasts in M′ and M⁰, since the closed cones are closed there, is argued by the closer, not stated, disclosed in SCOPE (b).",
+  "f_instance": "instance_three_lines has every hypothesis of example_surgery; the vertex is an interaction of record (not a line point), by isInteraction_vertex_of_three. A probe, compiled, applies the theorem to it for every θ > 0 with C₀ ≠ M′ from (2) and gets M⁰. The third line is regular declared singular, disclosed.",
+  "g_findings": "Three are fair as they are. The fourth quotes an example that does not satisfy the hypotheses; corrected.",
+  "h_docstrings": "Each cited declaration states what is claimed of it, with the exceptions in the findings. No bold label; no public name starts with not_ (notMem_ only); checklist, SCOPE and provenance present; the docstring ends before character 8000, before and after the edits."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "taskset -c 0-11 lake env lean -DwarningAsError=true clean on the scaffold file, on the copy renamed by the rules of grad32.py, on both after lean_edits, and on SurgeryKey.lean with its new docstring. #print axioms on 14 declarations, example_surgery and instance_three_lines included: propext, Classical.choice, Quot.sound. The renamed files SurgeryExample and MetricDomination imported together: no clash. No lake build."
+ },
+ "scope": "git status: for this target only the Lean file and its campaign directory. GXScaffold/Lorentz/ and the directories T-bbs-metric-domination, T-bbs-s7-slice-push belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json: labels[0].status, status_note, proposed_row, left",
+   "what": "The status is closed and « every printed clause is proved », while clauses of the printed definition l.3053-3059 are missing from the conclusion. They are disclosed in the same file under questions and left.",
+   "fix": "report_edits 1, 2, 3, 6, 7, 8, 9"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json: labels[0].findings[3]",
+   "what": "The example given for « some M̂ has no slice » has no interaction, so it is not an M̂ of the proposition.",
+   "fix": "report_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean:7, :9, :20, :21, :44",
+   "what": "The title, the main bullets and the checklist say « is obtained by a surgery » without saying that the printed clauses are dropped; line 9 waits on a ruling that is not given.",
+   "fix": "lean_edits 1-7"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean:49",
+   "what": "SCOPE (a) does not say that the slab is part of the printed definition, that it is missing even if a slice exists, nor that the M′ of exists_place is not a surface × ℝ.",
+   "fix": "lean_edits 9; report_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean:39",
+   "what": "« Homeomorphic to S × ℝ » is a dropped hypothesis: the docstring contract writes it ⚠ weakened, not ✓.",
+   "fix": "lean_edits 8"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean:51, :738",
+   "what": "The caps ∂±C := ∂U ∩ I^±(p) are defined at l.3024, not l.3026.",
+   "fix": "lean_edits 10, 11"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean:242, :1071, :1074",
+   "what": "The docstrings of IsSurgery and example_surgery do not say that the slab is not there; (3) speaks of the closed caps where l.3084-3085 has the open ones.",
+   "fix": "lean_edits 12-14"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "# The surgery backwards (BBS § 7.2): a spacetime with one interaction is obtained by a surgery on a spacetime without interaction",
+   "new": "# The surgery backwards (BBS § 7.2): off the cones of the interaction, an open part of a spacetime with one interaction is isometric to a spacetime without interaction off the cones of a particle"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "The label is not marked here: the readings below wait on a ruling. 0 `sorry`",
+   "new": "The row is partial and the label is not marked: the relation `IsSurgery` leaves out the slab `S × ℝ` of the printed definition (SCOPE (a)). 0 `sorry`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "* **The statement** `example_surgery`, for",
+   "new": "* **The theorem** `example_surgery`, for"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "`M'` is obtained by a surgery on a singular AdS spacetime of record, a particle structure, without interaction.",
+   "new": "`M'` is obtained, in the sense of `IsSurgery`, from a singular AdS spacetime of record, a particle structure, without interaction."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "(3) `M'` may be the retract of l.3084–3085.",
+   "new": "(3) The condition of (1) holds if the closed caps of `C₀` are in the frontier of `M'`, as l.3084–3085 has it for the open caps (SCOPE (c))."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "* **« Obtained by a surgery »** `IsSurgery`:",
+   "new": "* **The relation** `IsSurgery`, « obtained by a surgery » without the clauses of SCOPE (a):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "| « is obtained by a surgery » (l.3069–3070) | ⚠ `IsSurgery` |",
+   "new": "| « is obtained by a surgery » (l.3069–3070) | ⚠ less than l.3019–3029 and l.3053–3059: `IsSurgery`, SCOPE (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "| « homeomorphic to `S × ℝ` » (l.3064–3065) | ✓ not asked, not used |",
+   "new": "| « homeomorphic to `S × ℝ` » (l.3064–3065) | ⚠ weakened: not asked, not used |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "* **(a) Cylindrical neighbourhoods and slices** (l.3019–3031, l.3076–3080) are not used: `C₀` and `C` are open sets, not balls, and `M'` and `M⁰` are not said to be `S × ℝ`, nor connected. `C` is any open set that corresponds to `C₀`; outside the image of `Φ` it is free.",
+   "new": "* **(a) The slab is missing.** In l.3053–3059 `M'` is an open deformation retract with space-like boundary, the result is homeomorphic to a surface `× ℝ` as `M` is (l.3043–3044), and `C`, `C₀` are cylindrical (l.3019–3029). None of this is in the conclusion, not even if a space-like slice through `p₀` exists: `C₀` and `C` are open sets, not balls, and `M'` and `M⁰` are not said to be `S × ℝ`, nor connected. By hand, the `M'` of `exists_place` is not a surface `× ℝ` if `M̂` is one: it has two more ends. `C` is any open set that corresponds to `C₀`; outside the image of `Φ` it is free, so `M⁰` may contain the whole of `I^±(p)`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "With the open caps `∂C₀ ∩ I^±(p₀)` of l.3026:",
+   "new": "With the open caps `∂C₀ ∩ I^±(p₀)` of l.3024:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "/-- The caps as they are printed, `∂±C₀ = ∂C₀ ∩ I^±(p₀)` (l.3026)",
+   "new": "/-- The caps as they are printed, `∂±C₀ = ∂C₀ ∩ I^±(p₀)` (l.3024)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "the surgery that replaces `C` by `C₀`** (l.3053–3059, l.3086–3088). `C = ψ.source`",
+   "new": "the surgery that replaces `C` by `C₀`** (l.3053–3059, l.3086–3088), without the slab of the text: nothing here says that `M'` or `N` is `S × ℝ`, nor that `C` and `C₀` are cylindrical. `C = ψ.source`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "/-- **The converse of the surgery** (l.3062–3071). `M̂` is",
+   "new": "/-- **The converse of the surgery** (l.3062–3071), for the relation `IsSurgery`; the slab `S × ℝ` of the printed definition (l.3053–3059) is not in the conclusion. `M̂` is"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryExample.lean",
+   "old": "are in the frontier of `M'` (l.3084–3085), then the condition of (1) holds. -/",
+   "new": "are in the frontier of `M'` (l.3084–3085, where they are the open caps), then the condition of (1) holds. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "\"status\": \"closed\",",
+   "new": "\"status\": \"partial\","
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "Every printed clause is proved, with no added hypothesis and no sorry, in the readings under questions. Not marked: the mark waits on the ruling on « a subset of M » and « obtained by a surgery » (NOTES-3+1 N68 § 7 (a)) and on the audit.",
+   "new": "Partial. The gluing is proved, with no added hypothesis and no sorry. The slab of the printed definition of a surgery (l.3019-3029, l.3053-3059) is not in the conclusion: M' an open deformation retract with space-like boundary, homeomorphic to a surface × ℝ, C and C₀ cylindrical. Not marked."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "C isometric to an open part of 𝒫_θ, C₀ to one of e(Σ); the closed cones closed on both sides",
+   "new": "C isometric to an open part of 𝒫_θ, C₀ to one of e(Σ); the closed cones closed on both sides. Less than printed: no retract, no S × ℝ, no space-like boundary, no cylinder"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "N68 § 1 argues by hand that an open part of an M(S), homeomorphic to S × ℝ, may contain no slice; nothing of this is compiled.",
+   "new": "By hand, nothing compiled: there are M̂ with no such slices, so that the printed proof does not cover every M̂. The example of N68 § 1, an open part {a < t < b} of an M(S), has no interaction and does not satisfy the hypotheses; do the same on the result of a surgery (l.3053-3059) on an M(S) with S compact: keep a < t < b with b(y) < a(x) at two points x, y away from the cones and (y, b(y)) in the past of (x, a(x)). A boundary slice S± separates the two ends, so it passes above (x, a(x)) and below (y, b(y)), and a future time-like curve would start and end on it, which a space-like surface that separates the ends does not allow. The statement is not refuted by this: it prints « a subset », and no slice."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "(2) says that some M' contains everything outside a given neighbourhood of p₀, and (3) that the condition holds if the closed caps of C₀ are in ∂M'.",
+   "new": "(2) says that some M' contains everything outside a given neighbourhood of p₀ (that M' is not a surface × ℝ if M̂ is one, by hand: it has two more ends), and (3) that the condition holds if the closed caps of C₀ are in ∂M'."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "If the author means a slab S × ℝ with space-like boundary, the row needs besides the retract of l.3084, hence a slice.",
+   "new": "The definition l.3053-3059 prints them, so the row needs besides the retract of l.3084, hence a slice through p₀, which the proposition does not print."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "\"if_ruled_as_N68_7a\": \"bucket A, extra_lean_files",
+   "new": "\"not_retained_N68_7a\": \"bucket A, extra_lean_files"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "\"until_then\": \"lean_proved_override",
+   "new": "\"retained\": \"lean_proved_override"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-surgery/REPORT.json",
+   "old": "\"left\": \"Nothing of the statement in these readings. Not here: a retract",
+   "new": "\"left\": \"The slab of the printed definition, also when a slice through p₀ exists: a retract"
+  }
+ ],
+ "master_text": {
+  "root": "Paths are relative to the hub. Each old string occurs once in the hub of this audit.",
+  "order": "lean_edits and report_edits, the graduation, the strict docstring, the curation, then the roadmap.",
+  "1_decisions": [],
+  "1_note": "No ruling; DEC-337 is not used. N68 § 7 (a) is not taken, and IsSurgery is not made « obtained by a surgery » of record. Nothing has to be ruled for a partial row.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsprop:example\"\nbucket = \"D\"\nblocked_on = \"after bbscor:hs_sphere_lemma_surgery_key_spacetime (T-bbs-s7-surgery-cor, planned); bbslem:surgery_key is proved (GX.SurgeryKey.surgery_key). Left besides: the retract M′ and the gluing of l.3084–3087 along a set that is not open; « a subset of M » (l.3069) is to be made precise. No target of its own\"\nnotes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 48 (§7); AdS global examples and surgery; layer §7 (AdS); wave none. REVIEW §A read §7 as out of the flat scope; DEC-284 puts it in the programme's scope.\"",
+    "new": "label = \"bbsprop:example\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"T-bbs-s7-example-slab (planned): the slab of the printed definition of a surgery (l.3019–3029, l.3053–3059), when a space-like slice through p₀ exists: M′ and M⁰ homeomorphic to S × ℝ, M′ a retract of M̂ with space-like boundary, C and C₀ cylindrical. The proposition does not print that slice, and by hand some M̂ have none; adding it to the statement is the author's\"\nextra_lean_files = [\"GX/BBS/SurgeryExample.lean\", \"GX/BBS/SurgeryKey.lean\"]\ndecls = [\"GX.SurgeryExample.example_surgery\", \"GX.SurgeryExample.IsSurgery\", \"GX.SurgeryExample.IsKeyEmbedding\", \"GX.SurgeryExample.IsKeyEmbedding.exists_isIso\", \"GX.SurgeryExample.IsOneInteractionSpacetime\", \"GX.SurgeryExample.IsKeySphere\", \"GX.SurgeryExample.ConesClosed\", \"GX.SurgeryExample.closedCones\", \"GX.SurgeryExample.offCones\", \"GX.SurgeryExample.exists_surgery\", \"GX.SurgeryExample.exists_isSurgery\", \"GX.SurgeryExample.exists_place\", \"GX.SurgeryExample.isClosed_cones_iff\", \"GX.SurgeryExample.conesClosed_of_caps\", \"GX.SurgeryExample.conesClosed_of_printed_caps\", \"GX.SurgeryExample.IsSurgery.exists_isIso\", \"GX.SurgeryExample.IsSurgery.mem_sing\", \"GX.SurgeryExample.IsSurgery.eq_of_isInteraction\", \"GX.SurgeryExample.IsSurgery.unique\", \"GX.SurgeryExample.instance_three_lines\"]\nnotes = \"Partial. Proved (GX/BBS/SurgeryExample.lean, example_surgery, κ = −1): M̂, with one interaction p₀ modelled on e(Σ), has open parts M′ ∋ p₀, containing all of M̂ outside any given neighbourhood of p₀, that are glued backwards: M′ less the future and past cones of p₀ is isometric to M⁰ less those of p, M⁰ a spacetime without interaction, p on a singular line, near p isometric to 𝒫_θ. Not proved: the slab of the printed surgery (l.3053–3059): that M′ and M⁰ are homeomorphic to S × ℝ, M′ a retract of M̂ with space-like boundary, the neighbourhoods of p and p₀ cylindrical. In full. Hypotheses: M̂ is a singular AdS spacetime of record; every singular point but p₀ is on a time-like singular line, other lines and any cone angle being allowed; Σ is as in bbslem:surgery_key; « homeomorphic to S × ℝ » is not used. For every open C₀ ⊆ M′ around p₀ in which the closed cones of p₀ are closed, and every open C ⊆ 𝒫_θ that corresponds to C₀ by an embedding of the key lemma, M⁰ is M′ less the closed cones glued with C along the de Sitter part, Hausdorff, a particle structure; the isometry includes the light cones (IsSurgery). Such M′ exist (exists_place): M̂ less two closed discs; by hand, this M′ has two more ends than M̂ and is not a surface × ℝ if M̂ is one. The closed cones are closed as soon as the closed caps of C₀ are in the frontier of M′ (conesClosed_of_caps), as in l.3084–3085. The relation determines M′ up to isometry from M⁰, C and the part of e(Σ) (IsSurgery.unique), and M′ then has no interaction but p₀. The cones are those of e(Σ) and of 𝒫_θ read in C₀ and in C; that they are the futures and pasts in M′ and in M⁰ is argued, not proved. No cited input. Instance: three singular lines through p₀, one of them a regular line declared singular, every θ > 0 (instance_three_lines). History: Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 48 (§7); AdS global examples and surgery; layer §7 (AdS); wave none. REVIEW §A read §7 as out of the flat scope; DEC-284 puts it in the programme's scope. T-bbs-s7-example-surgery (atlas-team, 2026-12-24), audit AUDIT-1 minor (wordings); the row stays partial.\"\npaper_findings = [\"l.3069: « a subset of $M$ »; the proposition introduces only $\\\\hat M$ (l.3064). By l.3084–3088, where M′ is a retract of $\\\\hat M$, it is $\\\\hat M$ that is meant.\", \"l.3057: « homeomorphic to $\\\\Sigma\\\\times\\\\mathbb R$ », Σ being the HS-sphere of l.3043; by l.3043–3044 and l.3064–3065, S × ℝ is meant.\", \"l.3087: « a spacetime $M^0$ with only one singular line ». The proposition does not exclude singular lines of $\\\\hat M$ that do not pass through p₀; those that meet M′ stay in M⁰. What the statement needs is « without interaction », which is proved.\", \"l.3074–3085, in the proof: a cylindrical neighbourhood of p₀, and the retract M′, need closed space-like slices, and l.3035 and l.3046 assume a space-like slice through the point; the proposition assumes none. By hand, not in Lean: some $\\\\hat M$, open parts of a spacetime obtained by a surgery, have no such slice, and the printed proof does not cover them. The hypothesis of l.3046, a space-like slice through the point, is the one l.3035 needs. The gluing itself does not need it (GX.SurgeryExample.example_surgery).\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "In the instance one particle passes through p₀; a Σ with three singular points, a true interaction, is not built.",
+    "new": "In the instance one particle passes through p₀; one with three lines, one a regular line declared singular, is GX.SurgeryExample.instance_three_lines."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "which is not in Lean (T-bbs-s7-surgery-cor, planned; only the key lemma bbslem:surgery_key is in Lean, GX.SurgeryKey.surgery_key)",
+    "new": "which is not in Lean in the direction of the text (T-bbs-s7-surgery-cor, planned; in Lean: the key lemma bbslem:surgery_key, GX.SurgeryKey.surgery_key, and the gluing of the converse, without the slab, GX.SurgeryExample.example_surgery)"
+   }
+  ],
+  "2_note": "The note says what is proved and what is not in its first 576 characters. bbscor:hs_sphere_lemma_surgery_key_spacetime needs no change. After the edit run ledger_curate.py --paper papers/bbs.",
+  "3_mark": "None. The label stays without the bold mark.",
+  "3_graduation": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SurgeryKey\n",
+    "new": "import GX.BBS.SurgeryKey\nimport GX.BBS.SurgeryExample\n"
+   }
+  ],
+  "4_kb": [
+   {
+    "title": "A Hausdorff gluing of two singular κ-spacetimes is one: SurgeryExample.isSingularKSpacetime_glue",
+    "kind": "pattern",
+    "body": "GX/BBS/SurgeryExample.lean, for GX.SingularChartStructure.glue, every κ. isIsoEmbedding_restrict turns an IsIso F with W ⊆ F.source and F(W) ⊆ V into the IsIsoEmbedding of restrictOpens W in restrictOpens V that glue asks for. graph_closed gives the closed graph when the identification extends to an embedding, with closed image, of a larger subset; use it with Causal.Gluing.t2Space_iff. exists_isSurgery extends an isomorphism off the closed cones of a vertex to its light cone, when a map such as the key embedding reads it."
+   },
+   {
+    "title": "To make the vertex of e(Σ) an interaction, have three singular points: SurgeryExample.isInteraction_vertex_of_three",
+    "kind": "pattern",
+    "body": "GX/BBS/SurgeryExample.lean, every κ, any lifted structure with three singular points. If the vertex were on a singular line, two of the three rays would be on the same side of the line of e(𝔢(L)) and would meet, by the intermediate value theorem for pageA. IsKeySphere.declareAt declares a regular point of the hyperbolic part singular on a causally regular sphere and keeps the holonomy of the circles, so that instance_three_lines has three lines for every θ > 0."
+   }
+  ],
+  "5_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/SurgeryKey.lean",
+    "old": "No surface with three singular points and all the hypotheses is built; the text describes some (l.2844–2848).",
+    "new": "No surface with three singular points and all the hypotheses is built here; for every `θ > 0` one is in `GX.SurgeryExample.instance_three_lines`, its third singular point being a regular point declared singular. The text describes others (l.2844–2848)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the retract of l.3084–3085, is one. Marks the row under a ruling\"",
+    "new": "the retract of l.3084–3085, is one. Leaves the row partial: the slab S × ℝ of the printed surgery is T-bbs-s7-example-slab\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "if none with three singular points is available, say so (SurgeryKey SCOPE (e)). File GX/BBS/SurgeryExample.lean.\"",
+    "new": "if none with three singular points is available, say so (SurgeryKey SCOPE (e)). File GX/BBS/SurgeryExample.lean. Result (2026-12-24): GX.SurgeryExample.example_surgery, the title for every such C₀ and M′, with an instance with three singular lines; audit AUDIT-1 minor. The row stays partial: l.3053–3059 define « obtained by a surgery » with a retract M′ with space-like boundary, homeomorphic to a surface × ℝ, and cylindrical neighbourhoods, and N68 § 7 (a), which drops them, is not taken. The rest is T-bbs-s7-example-slab.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "bbsprop:example does not wait on this: T-bbs-s7-example-surgery; the gluing there is along the open set e(D), the cones being in one piece.",
+    "new": "The gluing of bbsprop:example does not wait on this (T-bbs-s7-example-surgery: it is along the open set e(D), the cones being in one piece); its slab does (T-bbs-s7-example-slab)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "[[target]]\nid = \"T-bbs-s7-cylindrical-caps\"\n",
+    "new": "[[target]]\nid = \"T-bbs-s7-example-slab\"\ntitle = \"BBS § 7.2, bbsprop:example (l.3062–3071), the slab of the printed definition of a surgery (l.3019–3029, l.3053–3059), which GX.SurgeryExample.example_surgery leaves out: M̂ as there, homeomorphic to S × ℝ, with a closed space-like slice S₀ ≃ₜ S through the interaction p₀. Then C₀, M′, C and M⁰ of example_surgery may be chosen with M′ and M⁰ ≃ₜ S × ℝ; the frontier of M′ is S₋ ∪ S₊, two disjoint closed space-like surfaces ≃ₜ S that carry the caps of C₀; M̂ retracts by deformation on the closure of M′ (as in DEC-291); C₀ is cylindrical about p₀, C about p\"\nstream = \"bbs\"\nkind = \"close\"\npaper = \"bbs\"\nlabels = [\"bbsprop:example\"]\npackage = \"lean-gx\"\nstatus = \"planned\"\nowner = \"closer\"\npriority = 11\ndepends = [\"T-bbs-s7-example-surgery\", \"T-bbs-s7-slice-pushoff\", \"T-bbs-s7-cylindrical-caps\", \"T-bbs-s7-cylindrical-general\", \"T-bbs-s7-surgery-cor\"]\nevidence = \"Added 2026-12-24 (audit AUDIT-1 of T-bbs-s7-example-surgery) [r]. The gluing is proved for every M′ in which the closed cones of p₀ in C₀ are closed; GX.SurgeryExample.conesClosed_of_caps gives this for the slab. Left: the slab itself, and the topology of M⁰. T-bbs-s7-slice-pushoff and T-bbs-s7-cylindrical-caps are for particle structures and M̂ is not one at p₀: use them on M̂ ∖ {p₀} and, near p₀, the slices of e(Σ) of papers/bbs/NOTES-3+1.md N68 § 5 (iii), built for T-bbs-s7-surgery-cor. To define first: a space-like slice at an interaction. The slice is not printed in the proposition, and by hand some M̂ have none, so the result is the statement with a hypothesis added: the mark needs the author.\"\nadded = \"2026-12-24\"\nproposed_by = \"target-auditor\"\n\n\n[[target]]\nid = \"T-bbs-s7-cylindrical-caps\"\n"
+   }
+  ],
+  "6_note": "Status and commit of T-bbs-s7-example-surgery by roadmap.py set, without --evidence. The new target T-bbs-s7-example-slab is planned."
+ },
+ "rehearsal": "On a scratch copy of the hub with all the pairs and the graduated file: the TOML files parse; ledger_curate, ledger build and ledger check pass; the row is strict, partial, D. The other rows changed by the pairs are the notes of bbslem:surgery_key and the blocked_on of bbsrem:uniqueness_maximal_globally_hyperbolic. roadmap.py check on the copy reports only commits it cannot find, the copy having no git history; the hub's own check is green."
+}
