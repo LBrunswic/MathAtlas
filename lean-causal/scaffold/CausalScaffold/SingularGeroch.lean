@@ -47,13 +47,13 @@ statement changed.
   (it is also the finding behind `rem:singular_flat_spacetime_therefore`, `Causal.SingularGeroch`,
   SCOPE). `theo:geroch` asks `M` locally causally convex (read as strong causality, DEC-7) and a
   pair of admissible measures; `prop:mesure_admissible` gives the measures only for strongly
-  causal `M`, and nothing in Section 3 makes a singular flat spacetime strongly causal. By hand
-  (not formalized: the library has no `E_α`): for `α > 0`, `E_α` modulo a translation along its
-  (timelike) singular line is a connected singular flat spacetime with a non-empty singular
-  locus; its singular line closes into a closed timelike curve, it is totally vicious
+  causal `M`, and nothing in Section 3 makes a singular flat spacetime strongly causal. For `α ≥ 0`,
+  `α ≠ 2π`, `E_α` modulo a translation along its singular line is a connected singular flat spacetime
+  with a non-empty singular locus, and it is not causal
+  (`Causal.SingularCauchyCausal.exists_closedModel`). By hand: for `α > 0` it is totally vicious
   (`J^-(q) = M` for every `q`), and it carries no measure admissible in the past. `E^{1,2}` modulo
   a timelike translation is the same example if an empty singular locus is allowed. The proof of
-  `theo:geroch_sing` (l.1781–1785) needs strong causality for (ii)⇒(iii) and (iii)⇒(i). Under
+  `theo:geroch_sing` (l.1781–1785) uses strong causality for (ii)⇒(iii) and (iii)⇒(i). Under
   DEC-18 the statement is `geroch_sing_of_stronglyCausal`; the form without strong causality is
   not stated.
 * **Satisfiability.** The timelike line instantiates `geroch_sing_of_stronglyCausal`
