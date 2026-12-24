@@ -8285,13 +8285,14 @@ kind = "close"
 paper = "bbs"
 labels = ["bbscor:hs_sphere_lemma_surgery_key_spacetime"]
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s7-surgery-key", "T-bbs-s7-cylindrical-caps", "T-bbs-s7-annulus-collar", "T-bbs-s7-slice-pushoff-noncompact", "T-bbs-s7-slice-flat", "T-bbs-s7-particle-chart", "T-bbs-s7-cone-slice", "T-bbs-s7-cone-slice-smooth", "T-bbs-s7-smooth-slices"]
 evidence = "Added 2026-12-05; rewritten 2026-12-24, twice (audits AUDIT-1 of T-bbs-s7-cone-slice and of this target) [r]; earlier texts in git, routes in papers/bbs/NOTES-3+1.md N67 § 1, N68 § 5, N69 § 3. RESULT (audit AUDIT-1, 2026-12-24): true as titled, GX/BBS/SurgeryCorollary.lean. GX.SurgeryCorollary.surgery_corollary_smooth is the theorem; the slices of U are smooth Cauchy surfaces, and the statement is for every lifted structure B of Σ. surgery_corollary: the case of a Cauchy surface of record with countably many components, slices of record. isSurgeryPair_of, exists_isSurgeryPair_of: the assembly for any classes of slices, from a GX.SliceFlat.IsFlatCylinder and a GX.ConeSlice.IsConeSlice of one t₀, δ, r. « M second countable » is « S₀ second countable » (GX.CauchySmoothing.secondCountable_iff). Instance: every θ > 0, Σ with three singular points, p₀ an interaction. For a glueing: IsSurgeryPair does not say that the isometry is read by the chart g and by the embedding of the key lemma, nor that light cone goes to light cone; GX.SurgeryExample.IsSurgery needs both, so take the two cylinders of one size (GX.SmoothSlices.exists_smooth_flat_cylinders_of_isTopCauchySurfaceFor, GX.ConeSliceSmooth.cone_slice_smooth) and not the pair."
 added = "2026-12-05"
 proposed_by = "roadmap-planner"
+commit = "ac8fddc1"
 
 [[target]]
 id = "T-bbs-s7-surgery-cor-mark"
@@ -10816,13 +10817,14 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-cauchy-smooth", "T-bbs-s7-cylindrical-general", "T-bbs-s7-slice-flat"]
 evidence = "Split 2026-12-24 by the master: its point (3) is T-bbs-s7-cone-slice-smooth, proved (GX.ConeSliceSmooth.exists_isSmoothConeSlice), its point (4) goes to T-bbs-s7-surgery-cor. Added 2026-12-24 (audit AUDIT-1 of T-bbs-s7-cone-slice) [r]. Space-like of record is C¹ (DEC-257 (d)). The paper has the slice of the hypothesis and the slices of the conclusion smooth; the Lean has both C¹, which does not give the smooth statement. Closes no row by itself; needed for the marks of bbsrem:itemize_spacelike_slice_through and bbscor:hs_sphere_lemma_surgery_key_spacetime if « smooth » is C^∞ in a conclusion. After T-bbs-s6-cauchy-smooth, whose file on C^∞ graphs (GX/Lorentz/SmoothGraph.lean, being written, not audited on 2026-12-24) has the definitions and the tools: IsSpacelikeSmooth, HasSmoothSlope, smoothPos, smax, smin, hasSmoothSlope_radial_singular, SmoothClausesAt. WHAT IS C¹ ONLY: GX.RadialGraph.softPos, piecewise quadratic, not C² (compiled), hence cmax, cmin, the profile of eventually_exists_isCapProfile (F″ jumps where a_c = δ ± η), so S±⁰; and the barriers of GX.SliceFlat.flatFun, so S₀′ and S±. WHAT IS C^∞ and only stated C¹: a_c (compiled), the distance off the centre, the bump baseBump of the push boxes, smooth in the gnomonic coordinate; the time cut-off is only Lipschitz but is 1 on the core. ROUTE. (3) first, short: a C^∞ profile with every clause of GX.ConeSlice.IsCut is COMPILED (lean-gx/campaign/T-bbs-s7-cone-slice/AUDIT-1.json, compiled_for_consumers.smooth_cap); GX.ConeSlice.isConeSlice_of_cut takes any such profile, unchanged; left: the C^∞ clause of slice at the regular points, the charts of isSpacelikeSurface_slice with hasSmoothSlope_radial_singular in the place of hasSlopeLT_radial_singular (a regular ray is never on the axis). (1): GX.SlicePush.IsPushBox forgets its bump; add to GX/Lorentz/PushBox.lean one last field, bump_eq : ∃ η > 0, β = baseBump ν η, given in exists_isPushBox_of_graph by ⟨η, hη0, hβdef⟩ (this file with the field compiled by the auditor; it is the only place that builds one). For S C^∞ and |r| ≤ δ₀, h r (S) is f + rβ on the core: C^∞ in each sector, its slope < 1 being known from the C¹ clause. In GX.SlicePushOffSeq.exists_isPushOffSeq the boxes come before the bounds δ k: take δ k ≤ (b k).δ₀ and ε ≤ (b 0).δ₀; induction on the stacks by IsPushOffSeq.admissible, then the limit as in isSpacelikeSurface_of_local. IsCylSlab and exists_isSlabFor choose their amplitudes inside: redo that choice. (2): flatFun with smax, smin in the place of cmax, cmin and smoothPos in lid; same bounds, so the same proof; the image is C^∞ on the ball by the slope, off the support because S₀ is; then (1). (4): the assembly of T-bbs-s7-surgery-cor again. Definition: IsCylindricalFor with IsSmoothSpacelikeSurface in the place of IsSpacelikeSurface; it implies the one of record. INSTANCES: the level {t = 0} of ℝ × HypPlaneCone θ is C^∞; GX.AnnulusCollar.instance_collar. Two dispatches: (3); then (1), (2), (4). PushBox.lean is strict: the field is an edit of the master, with a rebuild of what imports it. Riskiest step: (1) in exists_isSlabFor, whose surfaces are images from the open set particleLocus. RESULT (audit AUDIT-1, 2026-12-24): (1) and (2) true as titled, GX/Lorentz/SmoothSlices.lean. GX.SmoothSlices.itemize_spacelike_slice_through_smooth has word for word the hypotheses of GX.CylindricalRetract.itemize_spacelike_slice_through, S₀ of record, C¹; S₋ and S₊ are smooth Cauchy surfaces. More than the title: through each point of a Cauchy surface, rough or not, there is a smooth one, in any open set that contains the first (exists_isSmoothCauchySurfaceFor_through, M second countable); a surface with sides changed inside a compact ball of a static chart stays Cauchy, even if it crosses the first one (isCauchySurface_of_change). Particle structures only: the C^∞ form of nhds_hasBasis_isCylindrical_of_regularOrParticle and of itemize_spacelike_slice_through_of_isPushable is not proved."
 added = "2026-12-24"
 proposed_by = "target-auditor"
+commit = "ac8fddc1"
 
 [[target]]
 id = "T-bbs-s7-cone-slice-smooth"
@@ -10831,10 +10833,11 @@ stream = "bbs"
 kind = "research"
 paper = "bbs"
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 10
 depends = ["T-bbs-s6-cauchy-smooth", "T-bbs-s7-cone-slice"]
 evidence = "Added 2026-12-24 (master, point (3) of T-bbs-s7-smooth-slices as the audit AUDIT-1 of T-bbs-s7-cone-slice proposed it) [r]. A C^∞ profile with every clause of GX.ConeSlice.IsCut is compiled there (compiled_for_consumers.smooth_cap); GX.ConeSlice.isConeSlice_of_cut takes any such profile. Left: the C^∞ clause of slice at the regular points, by the charts of isSpacelikeSurface_slice with hasSmoothSlope_radial_singular. Closes no row. RESULT (audit AUDIT-1, 2026-12-24): true as titled, GX/BBS/ConeSliceSmooth.lean. IsSmoothConeSlice is IsConeSlice with S±⁰ in GX.SmoothGraph.IsSmoothSpacelikeSurface; exists_isSmoothConeSlice and cone_slice_smooth have word for word the hypotheses and quantifiers of GX.ConeSlice.exists_isConeSlice and cone_slice. exists_isSpacelikeSmooth_radial: a C^∞ radial graph of slope < 1, in any chart into 𝒫_α of any singular structure at κ = −1, no Causality. Off the lines only: no condition on the tangent planes at the singular lines."
 added = "2026-12-24"
 proposed_by = "target-auditor"
+commit = "ac8fddc1"

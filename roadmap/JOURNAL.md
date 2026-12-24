@@ -3145,3 +3145,15 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: b6abfd02, ledgers 9e7d8424
 - wall time: 03:44–04:38; agents in parallel: 3
 - next: T-bbs-s7-surgery-cor, T-bbs-s7-smooth-slices, T-bbs-s7-cone-slice-smooth
+
+## 2026-12-24 05:15 · wave of 3 · T-bbs-s7-surgery-cor, T-bbs-s7-smooth-slices, T-bbs-s7-cone-slice-smooth
+- T-bbs-s7-smooth-slices: closed; audit minor (round 1, exact pairs applied). Both sentences of bbsrem:itemize_spacelike_slice_through with C^∞ slices, for spacetimes with particles only, from any Cauchy surface through p, smooth or not.
+- T-bbs-s7-cone-slice-smooth: closed; audit minor (round 1).
+- T-bbs-s7-surgery-cor: closed for spacetimes with particles only, C^∞ slices on both sides; audit minor (round 1). « Cylindrical » at the interaction is a reading, to be ruled with the mark.
+- both rows stay partial: OQ-211 (which singular lines l.3020 allows), the author's, brought up to date. With the answer (a) no proof is left; the texts of the two marks are drafted (if_oq211_a in the AUDIT-1.json of the two targets) and want a second audit.
+- in the course of the wave: IsPushBox.bump_eq added to the strict library (55acbd5f). Its first rebuild failed (a second constructor), and the closers had been dispatched before the log was read; they were told to wait and nothing broken was committed.
+- closure of bbs: 43 of 68.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: ac8fddc1, ledgers 0a00dd62
+- wall time: 04:38–05:15; agents in parallel: 3
+- next: a planning run; second opinions on the two marks that wait on OQ-211
