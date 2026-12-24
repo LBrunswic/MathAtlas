@@ -396,3 +396,5 @@ rediscover. One fact per entry.
 | [0389](entries/0389-monotone-maps-across-a-closed-set.md) | pattern | A continuous map locally monotone off a closed set is so on it: relations of the set as limits; and `offSing`, the test of a claim made under (a), (b), (b′) |
 | [0390](entries/0390-a-cauchy-surface-makes-a-spacetime-causal.md) | pattern | A Cauchy surface makes a spacetime causal once points can be avoided: the chronal detour, and the count on the image |
 | [0392](entries/0392-a-diamond-relatively-compact-in-an-open-set.md) | pattern | Limits of causal curves without a limit curve theorem: a diamond of an open V whose closure stays in V is compact |
+| [0393](entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md) | pattern | Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; `S × ℝ ≃ₜ S' × ℝ` is not enough, and closed `J^±` are needed |
+| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |

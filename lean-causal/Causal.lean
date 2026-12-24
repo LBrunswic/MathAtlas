@@ -459,6 +459,11 @@ import Causal.Model.ChartReentryWall
 import Causal.CauchyCausal
 import Causal.CauchyCausal.Instances
 import Causal.Model.CauchyCausal
+import Causal.CauchySurfacesHomeo
+import Causal.Remarks.SingularCauchySurfaces.Homeo
+import Causal.OrbitChart
+import Causal.Remarks.SingularCauchySurfaces.TauLevel
+import Causal.Remarks.SingularCauchySurfaces
 
 /-!
 # Causal — topological spacetimes

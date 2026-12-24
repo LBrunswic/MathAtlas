@@ -1,0 +1,101 @@
+{
+ "package": "T-abs-cauchy-surfaces-homeomorphic",
+ "target": "T-abs-cauchy-surfaces-homeomorphic",
+ "files": [
+  "scaffold/CausalScaffold/CauchySurfacesHomeo.lean",
+  "scaffold/CausalScaffold/SingularCauchySurfaces/Homeo.lean",
+  "campaign/T-abs-cauchy-surfaces-homeomorphic/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "tex_lines": [
+    1771,
+    1779
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface",
+    "Causal.SingularCauchySurfaces.nonempty_homeomorph_isCauchySurface"
+   ],
+   "hypotheses": [
+    {
+     "paper": "singular flat spacetime",
+     "here": "carried",
+     "note": "as ruled; connected not used"
+    },
+    {
+     "paper": "strongly causal (DEC-18), globally hyperbolic",
+     "here": "weakened",
+     "note": "causal"
+    },
+    {
+     "paper": "Hausdorff, second countable",
+     "here": "carried",
+     "note": ""
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "target_statements": [
+  {
+   "part": "S ≃ₜ S' when J^±(S), J^±(S') are closed",
+   "status": "proved, with S and S' acausal as a further named hypothesis",
+   "decl": "Causal.Causality.IsCauchySurface.nonempty_homeomorph_of_flow",
+   "note": "acausality is derived on a T1, second countable, causally arc-connected spacetime: nonempty_homeomorph_of_flow_of_t1_secondCountable"
+  },
+  {
+   "part": "chronal causal flow: no closedness",
+   "status": "proved, same remark on acausality",
+   "decl": "Causal.Causality.IsCauchySurface.nonempty_homeomorph_of_chronalFlow, nonempty_homeomorph_of_chronalFlow_of_t1_secondCountable"
+  },
+  {
+   "part": "every causal, Hausdorff, second countable E≥0-manifold",
+   "status": "proved, stronger: every sing_α(M) preserved, each point causally related to its image",
+   "decl": "Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface"
+  },
+  {
+   "part": "a flat spacetime",
+   "status": "Minkowski space only, any d (Probe.lean); no statement for a general flat spacetime",
+   "decl": "example in Probe.lean"
+  }
+ ],
+ "extra_decls": [
+  "Causal.IsFlowSection",
+  "Causal.IsFlowSection.slide",
+  "Causal.IsFlowSection.slide_self",
+  "Causal.IsFlowSection.slide_trans",
+  "Causal.IsFlowSection.slide_symm",
+  "Causal.IsFlowSection.slide_apply_mem_iff",
+  "Causal.Causality.injective_of_flow",
+  "Causal.Causality.IsCauchySurface.isFlowSection",
+  "Causal.Causality.IsCauchySurface.continuous_hitTime_iff",
+  "Causal.Causality.IsCauchySurface.isClosed_of_chronalFlow",
+  "Causal.SingularCauchySurfaces.apply_mem_sing",
+  "Causal.SingularCauchySurfaces.continuous_hitTime"
+ ],
+ "not_settled": [
+  "(settled by AUDIT-1: it cannot be dropped; the plane with vertical lightlike lines, and the graph of a discontinuous function)"
+ ],
+ "kb_proposals": [
+  "0393 | pattern | Two Cauchy surfaces are homeomorphic by the flow; sections of a flow in the ETT layer. `Causal.IsFlowSection φ S` (each orbit meets S at exactly one time), `hitTime`, `slide : S ≃ₜ S'` need no causality; `IsCauchySurface.isFlowSection` and `continuous_hitTime_iff` (acausal S: the hitting time is continuous iff J^±(S) are closed) make a Cauchy surface one. Causal.Splitting has IsCausalFlow but imports Minkowski space, so a layer-1 statement writes out its two fields: hin (orbits inextensible over ℝ), hns (none constant); a user passes hφ.inextensible, hφ.nonstationary. slide_apply_mem_iff carries any flow-invariant set (Sing(M), sing_α(M)). S × ℝ ≃ₜ S' × ℝ from the two splittings is not used to get S ≃ₜ S'."
+ ],
+ "ladder_proposals": [
+  "none: a causal flow is data, not a property of the ladder. causal_ladder was tried on acausality of S and on J^+(S) closed: it fails on both (Probe.lean)."
+ ],
+ "curation_proposals": [
+  "theo:geroch_sing, after graduation: extra_lean_files gains the two modules, decls gains Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface; status unchanged (partial, OQ-202). Text: « The Σ of the Moreover is unique up to homeomorphism: any two Cauchy surfaces of a causal, Hausdorff, second countable E≥0-manifold are homeomorphic, by the complete causal flow, with their singular points and cone angles preserved. »"
+ ],
+ "notes": "The module Causal.Splitting, where IsCausalFlow is defined, imports Causal.Flat.IsomCausal, hence Minkowski space, so the layer-1 file cannot import it. The flow is therefore given by its two fields, and about 60 lines on the hitting time are proved again (SCOPE). A cleaner state: move the first half of Causal.Splitting (IsCausalFlow to the chronal flow) to an ETT-layer module; then the statements can take IsCausalFlow. Checked by a scan of the imports: no module of ladder.py's MODEL_LAYER is above CauchySurfacesHomeo. Homeo.lean must graduate to the model layer (beside Causal/Remarks/SingularFlow.lean)."
+}

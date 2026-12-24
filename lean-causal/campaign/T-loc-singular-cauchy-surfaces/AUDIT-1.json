@@ -1,0 +1,228 @@
+{
+ "target": "T-loc-singular-cauchy-surfaces",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorems are right, and the charts are charts of M, at massive and BTZ points too. The minor findings are a lemma already in the library and some wording. Clean once `edits` are applied. No major finding.",
+ "labels": [
+  {
+   "label": "theo:geroch",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The paragraph ETT.tex:1310-1317 after its proof; not a labelled statement, nothing marked. The printed sentence is about Lorentzian manifolds, and the file says that this is another class."
+  },
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Served, not proved; unmarked, status unchanged."
+  }
+ ],
+ "checks": {
+  "layer": "OrbitChart.lean: 43 other Causal modules in its import closure, none in MODEL_LAYER. No metric notion: IsTimeChart reads the causality and a chart in ℝ × F, F any topological space. The other files are layer 3.",
+  "charts": "E is an OpenPartialHomeomorph M (ℝ × ℝ²), for every p ∈ M, on S or not, regular, massive or BTZ. S = {E₁ = 0} in its domain, so S is locally flat. exists_flow_adapted_charts adds that the singular points of the domain are those of {E₂ = 0}, or that there is none, for one flow that serves every S and every p.",
+  "surface": "nonempty_chartedSpace_isCauchySurface: S has charts in ℝ² at every point and is Hausdorff and second countable, so it is a topological 2-manifold. Closedness is in isClosed_and_exists_chart_isCauchySurface.",
+  "comparison": "Fair. « Two elements are missing » is about globally hyperbolic Lorentzian manifolds; the docstring says « Not the printed sentence » and names Lorentz.TimeOrientation.exists_chart_isCauchySurface. It left out the paper's next remark, that the point only makes sense on a C⁰ manifold (l.1316); an edit adds it. Causal in place of globally hyperbolic is a weaker hypothesis.",
+  "instances": "{τ = a} in E₀ and {t = a} in E_π are Cauchy surfaces in DEC-14's sense, by isCauchySurface_tau (a level of a Cauchy time function strictly increasing along ≤) and massive_isCauchySurface_slice. Both are proved, not assumed, and instance_e0 and instance_epi show that the point of the singular line is in sing_0, or sing_π.",
+  "no_engine": "The M-level theorems assume neither global hyperbolicity nor a measure.",
+  "duplication": "norm_sub_le_of_le (constant 2) repeats E0.Le.norm_sub_le of Causal/Port/E0Strong.lean:635 (constant 3), which is enough; edits remove it. IsFlowSection.splitting repeats IsCausalFlow.splitting for a section; an edit discloses it."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "As delivered: lake build CausalScaffold.SingularCauchySurfaces, and lake env lean Probe.lean (15 #print axioms). As edited: see `simulation`. All under the flock."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces/TauLevel.lean, norm_sub_le_of_le",
+   "what": "a lemma of the library proved again with a better constant that is not used",
+   "fix": "edits: E0.Le.norm_sub_le, with ε / 3 for ε / 2"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces.lean, SCOPE",
+   "what": "« not in the smooth structures in general » is a claim with no proof",
+   "fix": "edits: nothing is said of them"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces.lean, « What is proved », instance_e0, instance_epi",
+   "what": "the local model of the triple holds near singular points only; a chart sends the part of S in its domain, not S, into {0} × ℝ²",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces.lean, source",
+   "what": "omits that the paper restricts the second point to C⁰ manifolds",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces/OrbitChart.lean, SCOPE",
+   "what": "the repetition of IsCausalFlow.splitting is in REPORT.json only",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports scaffold modules, so it no longer compiles after the moves",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "not_settled": [],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "/-- **A causal pair of `E₀` is Lipschitz over `τ`**: `|z(y) - z(x)| ≤ 2 (τ(y) - τ(x))`. -/\ntheorem norm_sub_le_of_le {x y : E0} (h : E0.Le x y) : ‖y.2 - x.2‖ ≤ 2 * (y.1 - x.1) := by\n  obtain ⟨θ₁, θ₂, h₁, h₂, hτ, hr, hq⟩ := le_iff_closed.1 h\n  have hx := rad_nonneg x\n  have hy := rad_nonneg y\n  -- the law of cosines\n  have hcos : ‖y.2 - x.2‖ ^ 2 =\n      (rad y - rad x) ^ 2 + 2 * (rad x * rad y) * (1 - Real.cos (θ₂ - θ₁)) := by\n    rw [h₁, h₂, ← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Real.cos_sub]\n    simp only [Complex.sub_re, Complex.sub_im, Complex.mul_re, Complex.mul_im, Complex.ofReal_re,\n      Complex.ofReal_im, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im, zero_mul,\n      sub_zero, add_zero]\n    linear_combination (rad y) ^ 2 * Real.sin_sq_add_cos_sq θ₂ +\n      (rad x) ^ 2 * Real.sin_sq_add_cos_sq θ₁\n  have h1 : 1 - Real.cos (θ₂ - θ₁) ≤ (θ₂ - θ₁) ^ 2 / 2 := by\n    linarith [Real.one_sub_sq_div_two_le_cos (x := θ₂ - θ₁)]\n  have h2 : 2 * (rad x * rad y) * (1 - Real.cos (θ₂ - θ₁)) ≤ rad x * rad y * (θ₂ - θ₁) ^ 2 := by\n    have := mul_le_mul_of_nonneg_left h1 (mul_nonneg hx hy)\n    linarith\n  have h3 : ‖y.2 - x.2‖ ^ 2 ≤ 2 * (rad y - rad x) * (y.1 - x.1) := by\n    rw [hcos]; nlinarith\n  have h4 : rad y - rad x ≤ ‖y.2 - x.2‖ := norm_sub_norm_le _ _\n  have h5 : 0 ≤ y.1 - x.1 := sub_nonneg.2 hτ\n  have h6 : ‖y.2 - x.2‖ ^ 2 ≤ 2 * ‖y.2 - x.2‖ * (y.1 - x.1) :=\n    h3.trans (by nlinarith [mul_le_mul_of_nonneg_right h4 h5])\n  rcases (norm_nonneg (y.2 - x.2)).eq_or_lt with h0 | h0\n  · rw [← h0]; linarith\n  · nlinarith\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "none was explicit. For `x ≤ y` in `E₀`, `|z(y) - z(x)| ≤ 2 (τ(y) - τ(x))` (`norm_sub_le_of_le`): a causal\ncurve is Lipschitz over `τ`.",
+   "new": "none was explicit. For `x ≤ y` in `E₀`, `|z(y) - z(x)| ≤ 3 (τ(y) - τ(x))` (`E0.Le.norm_sub_le`,\n`Causal.Port.E0Strong`): a causal curve is Lipschitz over `τ`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "* `norm_sub_le_of_le`, `fst_lt_of_le`; **`isCauchyTimeFunction_tau`**;\n",
+   "new": "* `fst_lt_of_le`; **`isCauchyTimeFunction_tau`**;\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "  have h1 := norm_sub_le_of_le h\n",
+   "new": "  have h1 := h.norm_sub_le\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "      (show (⨆ s, (c s).1) - ε / 2 < ⨆ s, (c s).1 by linarith)\n",
+   "new": "      (show (⨆ s, (c s).1) - ε / 3 < ⨆ s, (c s).1 by linarith)\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "    have h1 := norm_sub_le_of_le (hle hn)\n",
+   "new": "    have h1 := (hle hn).norm_sub_le\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "      (show (⨅ s, (c (-s)).1) < (⨅ s, (c (-s)).1) + ε / 2 by linarith)\n",
+   "new": "      (show (⨅ s, (c (-s)).1) < (⨅ s, (c (-s)).1) + ε / 3 by linarith)\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "old": "    have h1 := norm_sub_le_of_le (hle (neg_le_neg hn))\n",
+   "new": "    have h1 := (hle (neg_le_neg hn)).norm_sub_le\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "The sentence is about Lorentzian manifolds. This file proves its second element for the **singular flat\nspacetimes**:",
+   "new": "The sentence is about Lorentzian manifolds; the text adds that its second point « only makes sense if `M`\nis a manifold of class at least `𝒞⁰` » (`ETT.tex:1316`). A singular flat spacetime is not a Lorentzian\nmanifold at its singular points, but it is a topological 3-manifold, so the second point makes sense for\nit. This file proves it for the **singular flat spacetimes**:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "So the triple `(M, S, Sing(M))` is locally `(ℝ × ℝ², {0} × ℝ², ℝ × {0})`.",
+   "new": "So near a singular point `(M, S, Sing(M))` is, up to a\n  homeomorphism onto an open set, `(ℝ × ℝ², {0} × ℝ², ℝ × {0})`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "* The charts `E` are homeomorphisms; they are not in the smooth structures of\n  `Causal.Remarks.SingularSmooth` in general.",
+   "new": "* The charts `E` are homeomorphisms; nothing is said of the smooth structures of\n  `Causal.Remarks.SingularSmooth`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "It is a Cauchy surface,\nand around that point a chart of `E₀` sends it to `{0} × ℝ²` and the singular line to\n`ℝ × {0}`. -/",
+   "new": "It is a Cauchy surface,\nand around that point there is a chart of `E₀` in `ℝ × ℝ²` in whose domain it is `{E₁ = 0}` and the\nsingular line is `{E₂ = 0}`. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "It is a\nCauchy surface, and around that point a chart of `E_π` sends it to `{0} × ℝ²` and the singular line to\n`ℝ × {0}`. -/",
+   "new": "It is a\nCauchy surface, and around that point there is a chart of `E_π` in `ℝ × ℝ²` in whose domain it is\n`{E₁ = 0}` and the singular line is `{E₂ = 0}`. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/OrbitChart.lean",
+   "old": "* The charts are homeomorphisms; no smoothness, and no Lipschitz bound.\n",
+   "new": "* The charts are homeomorphisms; no smoothness, and no Lipschitz bound.\n* `IsFlowSection.splitting` is `IsCausalFlow.splitting` (`Causal.Splitting`, not layer 1) for a section.\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cauchy-surfaces/REPORT.json",
+   "old": "  \"Causal.SingularCauchySurfaces.norm_sub_le_of_le\",\n",
+   "new": ""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/OrbitChart.lean",
+   "old": "import CausalScaffold.CauchySurfacesHomeo\n",
+   "new": "import Causal.CauchySurfacesHomeo\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "import CausalScaffold.SingularCauchySurfaces.Homeo\nimport CausalScaffold.SingularCauchySurfaces.OrbitChart\nimport CausalScaffold.SingularCauchySurfaces.TauLevel\n",
+   "new": "import Causal.OrbitChart\nimport Causal.Remarks.SingularCauchySurfaces.Homeo\nimport Causal.Remarks.SingularCauchySurfaces.TauLevel\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "old": "(`CausalScaffold.SingularCauchySurfaces.OrbitChart`)",
+   "new": "(`Causal.OrbitChart`)"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularCauchySurfaces.Homeo\n",
+   "new": "import Causal.Remarks.SingularCauchySurfaces.Homeo\nimport Causal.OrbitChart\nimport Causal.Remarks.SingularCauchySurfaces.TauLevel\nimport Causal.Remarks.SingularCauchySurfaces\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CauchySurfacesHomeo`, `Causal.Remarks.SingularCauchySurfaces.Homeo` | — | ETT programme, layer 1 (T-abs-cauchy-surfaces-homeomorphic), and its instance on `E_{≥0}`-manifolds (layer 3): sections of a flow, `IsFlowSection`, with `hitTime` and the homeomorphism `slide` between two of them; two acausal Cauchy surfaces of a causal spacetime with a causal flow are homeomorphic when `J^±(S)`, `J^±(S')` are closed (`IsCauchySurface.nonempty_homeomorph_of_flow`), and with no closedness when the orbits are chronal (`…_of_chronalFlow`); any two Cauchy surfaces of a causal, Hausdorff, second countable `E_{≥0}`-manifold are homeomorphic, singular points and cone angles preserved (`SingularCauchySurfaces.exists_homeomorph_isCauchySurface`); cites, unmarked: `theo:geroch_mr`, `theo:geroch_sing`; 2026-12-24 |\n",
+   "new": "| `Causal.CauchySurfacesHomeo`, `Causal.Remarks.SingularCauchySurfaces.Homeo` | — | ETT programme, layer 1 (T-abs-cauchy-surfaces-homeomorphic), and its instance on `E_{≥0}`-manifolds (layer 3): sections of a flow, `IsFlowSection`, with `hitTime` and the homeomorphism `slide` between two of them; two acausal Cauchy surfaces of a causal spacetime with a causal flow are homeomorphic when `J^±(S)`, `J^±(S')` are closed (`IsCauchySurface.nonempty_homeomorph_of_flow`), and with no closedness when the orbits are chronal (`…_of_chronalFlow`); any two Cauchy surfaces of a causal, Hausdorff, second countable `E_{≥0}`-manifold are homeomorphic, singular points and cone angles preserved (`SingularCauchySurfaces.exists_homeomorph_isCauchySurface`); cites, unmarked: `theo:geroch_mr`, `theo:geroch_sing`; 2026-12-24 |\n| `Causal.OrbitChart`, `Causal.Remarks.SingularCauchySurfaces`, `Causal.Remarks.SingularCauchySurfaces.TauLevel` | — | ETT programme, layer 1 (`Causal.OrbitChart`) and layer 3 (T-loc-singular-cauchy-surfaces): a section of a flow with a continuous hitting time is locally flat where a chart has a first coordinate increasing along the orbits (`IsFlowSection.exists_adapted_chart`; `Causality.IsTimeChart`); every Cauchy surface of a causal, Hausdorff, second countable `E_{≥0}`-manifold is a closed, locally flat topological surface, at the singular points too (`isClosed_and_exists_chart_isCauchySurface`, `exists_flow_adapted_charts`); the planes `{τ = a}` of `E₀` and the cones `{t = a}` of `E_π` (`instance_e0`, `instance_epi`); `τ` is a Cauchy time function of `E₀` (`isCauchyTimeFunction_tau`); cites, unmarked: the paragraph after `theo:geroch`, `theo:geroch_sing`; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0393](entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md) | pattern | Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; `S × ℝ ≃ₜ S' × ℝ` is not enough, and closed `J^±` are needed |\n",
+   "new": "| [0393](entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md) | pattern | Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; `S × ℝ ≃ₜ S' × ℝ` is not enough, and closed `J^±` are needed |\n| [0394](entries/0394-local-flatness-from-a-time-chart.md) | pattern | Local flatness of a Cauchy surface from a time chart, with no straightening of the field; `{τ = a}` in `E₀` |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/OrbitChart.lean",
+   "to": "lean-causal/Causal/OrbitChart.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/TauLevel.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchySurfaces/TauLevel.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchySurfaces.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0394-local-flatness-from-a-time-chart.md",
+   "content": "---\nid: 0394\ntitle: \"Local flatness of a Cauchy surface from a time chart, with no straightening of the field; {τ = a} in E₀\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.OrbitChart` (layer 1), `Causal.Remarks.SingularCauchySurfaces` and `.TauLevel` (`theo:geroch_sing`, unmarked).\n\n**A time chart is enough.** `Causality.IsTimeChart C e`: a chart `e` of `M` in `ℝ × F`, `F` any topological space, whose first\ncoordinate increases strictly along `≤` in its domain. Each orbit then crosses the level of `p` once, at a time continuous near `p`\n(`exists_crossing`: strict monotonicity and the intermediate value theorem). So `S` is locally homeomorphic to `F`\n(`IsFlowSection.exists_chart_section`), and `IsFlowSection.exists_adapted_chart` gives a chart `E` of `M` with `S = {E₁ = 0}` and\nvertical orbits. No derivative, no smooth structure.\n\n**On an `E_{≥0}`-manifold** the time charts are `t` of `E^{1,2}`, `t` of `E_κ`, `τ` of `E₀` (`exists_isTimeChart`).\n\n**An explicit Cauchy surface of `E₀` through a BTZ point**: `{τ = a}` (`isCauchySurface_tau`), because `τ` is a Cauchy time\nfunction (`isCauchyTimeFunction_tau`). Use it for a witness instead of the time function that `E0.geroch_sing_i_imp_ii` only\nsays exists. The estimate is the library's `E0.Le.norm_sub_le` (`Causal.Port.E0Strong`): look there before you prove a bound on\nthe relation of `E₀`.\n"
+  }
+ ],
+ "ladder_edits": [],
+ "ladder_note": "None here. The closer proposes an edge hypothesis time_chart (Causal.Causality.IsTimeChart). It fits the ladder's kind, since it reads a chart besides the causality; it is left to the ladder-keeper.",
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularFlow.lean\", \"Causal/CauchySurfacesHomeo.lean\", \"Causal/Remarks/SingularCauchySurfaces/Homeo.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"",
+   "new": "\"Causal/Remarks/SingularFlow.lean\", \"Causal/CauchySurfacesHomeo.lean\", \"Causal/Remarks/SingularCauchySurfaces/Homeo.lean\", \"Causal/OrbitChart.lean\", \"Causal/Remarks/SingularCauchySurfaces.lean\", \"Causal/Remarks/SingularCauchySurfaces/TauLevel.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.SingularSmooth.exists_isCausalFlow\", \"Causal.SingularSmooth.exists_vecteur_splitting\", \"Causal.SingularSmooth.nonempty_homeomorph\", \"Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\"",
+   "new": "decls = [\"Causal.SingularSmooth.exists_isCausalFlow\", \"Causal.SingularSmooth.exists_vecteur_splitting\", \"Causal.SingularSmooth.nonempty_homeomorph\", \"Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface\", \"Causal.SingularCauchySurfaces.isClosed_and_exists_chart_isCauchySurface\", \"Causal.SingularCauchySurfaces.exists_flow_adapted_charts\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "The paper does not state it.\"\n",
+   "new": "The paper does not state it. T-loc-singular-cauchy-surfaces (ett-programme, 2026-12-24), AUDIT-1: every Cauchy surface of such a manifold is a closed, locally flat topological surface, at the singular points too (Causal.SingularCauchySurfaces.isClosed_and_exists_chart_isCauchySurface, exists_flow_adapted_charts). It is, for singular flat spacetimes, the second of the two missing elements of l.1310-1312, a sentence about Lorentzian manifolds. The equivalence is untouched by both.\"\n"
+  }
+ ],
+ "order": "After T-abs-cauchy-surfaces-homeomorphic/AUDIT-1.json: graduation and ett_curation are anchored on text which that file adds. Then: edits, graduation, moves, new_files, ett_curation, the build, and tools/ledger_curate.py --paper papers/ett. SingularCauchySurfaces/Homeo.lean is moved by the first target.",
+ "simulation": "Both files applied in order to a copy in /tmp: every `old` occurs exactly once. The five Lean files at their final module names and the root Causal.lean compile with -DwarningAsError=true against the built library; the 26 #print axioms of the two probes, run on them, give the standard axioms. On a copy of the repository with every list applied: tools/ledger_curate.py changes only extra_lean_files, lean_files, decls and notes of theo:geroch_sing, whose status and mark stay as they are; tools/restate.py check ett and tools/ladder.py check pass.",
+ "not_run": [
+  "lake build of the whole package",
+  "make check"
+ ]
+}

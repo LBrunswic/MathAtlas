@@ -1,0 +1,180 @@
+{
+ "target": "T-abs-cauchy-surfaces-homeomorphic",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorems are right and their hypotheses are met together, with a chronal flow (Minkowski) and without (E₀). Four minor findings, all of wording or disclosure. Clean once `edits` are applied. No major finding.",
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, as REPORT.json says. The uniqueness of Σ up to homeomorphism is an addition to the « Moreover », not a sentence of the paper; the files say so."
+  }
+ ],
+ "checks": {
+  "layer": "CauchySurfacesHomeo.lean: 42 other Causal modules in its import closure, none in MODEL_LAYER of tools/ladder.py. No metric notion in a statement: a causality, a flow with hin and hns, a Cauchy surface, acausality, closed J^±, causal arc-connectedness. Homeo.lean is layer 3.",
+  "hypotheses": "Acausality and closedness are hypotheses of nonempty_homeomorph_of_flow and are named in the checklist. Acausality is derived when M is T1, second countable and causally arc-connected; closedness when the orbits are chronal. hin and hns are exactly the fields of IsCausalFlow (Probe.lean applies the theorem to one).",
+  "manifold_statement": "exists_homeomorph_isCauchySurface: any two Cauchy surfaces, M Hausdorff, second countable, causal, with isomorphic DEC-25 charts at every point. No strong causality, connectedness or global hyperbolicity. h x ∈ sing_α(M) iff x ∈ sing_α(M), for every α, so the cone angles are preserved. Each point is causally related to its image.",
+  "cauchy_surface": "IsCauchySurface of the library: every inextensible causal curve meets S at exactly one point (DEC-14).",
+  "closedness_needed": "The closer left open whether closed J^±(S) can be dropped for a causal flow. It cannot: `counterexample` below, compiled, standard axioms. All the other hypotheses hold, J^±(S) closed for one of the two surfaces included.",
+  "duplication": "The section on causal flows repeats seven results of Causal/Splitting.lean, more than the two that SCOPE names; an edit names them. `splitting_module` answers the question on splitting that module: it is simple.",
+  "scope": "git status shows nothing of the closer's outside the dispatched files. MisnerCone*, lean-gx and lean-lorentz entries belong to other agents."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "As delivered: lake build CausalScaffold.CauchySurfacesHomeo CausalScaffold.SingularCauchySurfaces, and lake env lean Probe.lean (11 #print axioms). As edited: see `simulation`. All under the flock."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCauchySurfaces/Homeo.lean, « What is proved »",
+   "what": "names apply_mem_sing_iff, which does not exist (it is apply_mem_sing); and says that the flow is not chronal, which is known only when M has a BTZ point",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "CauchySurfacesHomeo.lean, SCOPE",
+   "what": "« not settled » for the closedness: it is settled, the hypothesis is needed",
+   "fix": "edits, with the example"
+  },
+  {
+   "severity": "minor",
+   "where": "CauchySurfacesHomeo.lean, SCOPE",
+   "what": "names two of the seven results repeated from Causal.Splitting",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports scaffold modules, so it no longer compiles after the moves",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "not_settled": [],
+ "counterexample": {
+  "what": "LeafEx.closed_needed: Cauchy surfaces S, S' of the plane with vertical lightlike lines, every hypothesis of nonempty_homeomorph_of_flow but J^±(S') closed, and S, S' not homeomorphic. Compiled in /tmp against the library; not proposed as a library file, since nobody has audited it.",
+  "lean": "import Causal.Splitting\nimport Causal.CauchySurfacesHomeo\nimport Causal.GluingCurves\nimport Causal.ExtensibleAlongCurve\n\nopen Causal Set TopologicalSpace Topology Filter\n\nnamespace LeafEx\n\n/-- vertical lines of the plane, lightlike -/\ndef leafPre : Precausality (ℝ × ℝ) where\n  le U p q := p.2 = q.2 ∧ p.1 ≤ q.1 ∧ ∀ r ∈ Icc p.1 q.1, (r, p.2) ∈ U\n  lt _ _ _ := False\n  le_mem_left h := h.2.2 _ (left_mem_Icc.2 h.2.1)\n  le_mem_right {U x y} h := by have := h.2.2 _ (right_mem_Icc.2 h.2.1); rwa [h.1] at this\n  lt_mem_left h := h.elim\n  lt_mem_right h := h.elim\n  le_refl {U x} hx := ⟨rfl, le_rfl, fun r hr => by\n    have : r = x.1 := le_antisymm hr.2 hr.1\n    rw [this]; exact hx⟩\n  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, h₁.2.1.trans h₂.2.1, fun r hr => by\n    rcases le_total r _ with h | h\n    · exact h₁.2.2 r ⟨hr.1, h⟩\n    · rw [h₁.1]; exact h₂.2.2 r ⟨h, hr.2⟩⟩\n  lt_trans h _ := h\n  le_mono h _ _ h' := ⟨h'.1, h'.2.1, fun r hr => h (h'.2.2 r hr)⟩\n  lt_mono _ _ _ h' := h'\n\n/-- a monotone continuous motion along a line is a curve -/\ntheorem curve_of_monotone {U : Opens (ℝ × ℝ)} {f : ℝ → ℝ} {x a b : ℝ} (hf : MonotoneOn f (Icc a b))\n    (hc : ContinuousOn f (Icc a b)) (hU : ∀ t ∈ Icc a b, (f t, x) ∈ U) :\n    CurveOn leafPre.le U (fun t => (f t, x)) a b := by\n  refine ⟨hU, fun t ht N _ hN => ?_⟩\n  obtain ⟨δ, hδ, hball⟩ := Metric.isOpen_iff.1 (N.isOpen.preimage (Continuous.prodMk_left x)) (f t) hN\n  obtain ⟨ε, hε, h⟩ := Metric.continuousOn_iff.1 hc t ht δ hδ\n  refine ⟨t - ε, t + ε, by linarith, by linarith, fun s hs s' hs' h1 h2 h3 =>\n    ⟨rfl, hf hs hs' h2.le, fun r hr => ?_⟩⟩\n  have e1 := h s hs (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)\n  have e2 := h s' hs' (by rw [Real.dist_eq, abs_lt]; constructor <;> linarith)\n  rw [Real.dist_eq, abs_lt] at e1 e2\n  refine hball ?_\n  rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n  have h4 : f s ≤ r := hr.1\n  have h5 : r ≤ f s' := hr.2\n  constructor <;> linarith [e1.1, e2.2]\n\ntheorem leafPre_glues : leafPre.Glues := by\n  refine leafPre.glues_of_curves (fun U p q h => ?_) fun _ _ _ h => h.elim\n  obtain ⟨p1, p2⟩ := p\n  obtain ⟨q1, q2⟩ := q\n  obtain ⟨h1, h2, h3⟩ := h\n  simp only at h1 h2 h3\n  subst h1\n  refine ⟨fun t => (p1 + t * (q1 - p1), p2), curve_of_monotone ?_ (by fun_prop) ?_, by simp, by simp⟩\n  · intro s _ t _ hst\n    have := mul_le_mul_of_nonneg_right hst (sub_nonneg.2 h2)\n    simpa using this\n  · intro t ht\n    refine h3 _ ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩\n\ndef leaf : Causality (ℝ × ℝ) where\n  toPrecausality := leafPre\n  le_of_lt h := h.elim\n  isOpen_lt_right _ _ := isOpen_empty\n  isOpen_lt_left _ _ := isOpen_empty\n  glues := leafPre_glues\n\ntheorem leaf_isCausal : leaf.IsCausal := fun _ _ h h' =>\n  Prod.ext (le_antisymm h.2.1 h'.2.1) h.1\n\ntheorem leaf_arc : leaf.CausallyArcConnected := by\n  rw [Causality.CausallyArcConnected, Causality.causallyArcConnectedOn_iff]\n  intro U _ p q\n  refine ⟨fun h => ?_, fun h => False.elim h⟩\n  obtain ⟨p1, p2⟩ := p\n  obtain ⟨q1, q2⟩ := q\n  obtain ⟨h1, h2, h3⟩ := h\n  simp only at h1 h2 h3\n  subst h1\n  refine ⟨fun t => (p1 + t * (q1 - p1), p2), curve_of_monotone ?_ (by fun_prop) ?_, by simp, by simp⟩\n  · intro s _ t _ hst\n    have := mul_le_mul_of_nonneg_right hst (sub_nonneg.2 h2)\n    simpa using this\n  · intro t ht\n    refine h3 _ ⟨by nlinarith [ht.1], by nlinarith [ht.2]⟩\n\ndef up : Flow ℝ (ℝ × ℝ) where\n  toFun t p := (p.1 + t, p.2)\n  cont' := by fun_prop\n  map_add' s t p := Prod.ext (by simp only; ring) rfl\n  map_zero' p := Prod.ext (by simp only [add_zero]) rfl\n\ntheorem up_apply (t : ℝ) (p : ℝ × ℝ) : up t p = (p.1 + t, p.2) := rfl\n\ntheorem up_ns (p : ℝ × ℝ) : ∃ t, up t p ≠ p :=\n  ⟨1, fun h => by have := congrArg Prod.fst h; simp [up_apply] at this⟩\n\ntheorem up_in : ∀ p, leaf.Inextensible ⊤ univ fun t => up t p :=\n  Causality.inextensible_of_flow (fun p => ⟨⟨0, trivial⟩, ordConnected_univ, fun a _ b _ =>\n    curve_of_monotone (f := fun t => p.1 + t) (fun _ _ _ _ h => by simpa using h) (by fun_prop)\n      fun _ _ => trivial⟩) up_ns\n\n/-- the graph of any function is a Cauchy surface -/\ntheorem graph_cauchy (f : ℝ → ℝ) : leaf.IsCauchySurface {p : ℝ × ℝ | p.1 = f p.2} := by\n  intro I c hc\n  obtain ⟨t₀, ht₀⟩ := hc.1.nonempty\n  have hx : ∀ t ∈ I, (c t).2 = (c t₀).2 := fun t ht => by\n    rcases le_total t t₀ with h | h\n    · exact (hc.1.le_of_le ht ht₀ h).1\n    · exact (hc.1.le_of_le ht₀ ht h).1.symm\n  set x := (c t₀).2\n  have hmono : MonotoneOn (fun t => (c t).1) I := fun s hs t ht h => (hc.1.le_of_le hs ht h).2.1\n  have hinj : ∀ y ∈ c '' I ∩ {p : ℝ × ℝ | p.1 = f p.2}, y = (f x, x) := by\n    rintro _ ⟨⟨t, ht, rfl⟩, hy⟩\n    have hy' : (c t).1 = f (c t).2 := hy\n    exact Prod.ext (by rw [hy', hx t ht]) (hx t ht)\n  suffices h : ∃ t ∈ I, (c t).1 = f x by\n    obtain ⟨t, ht, h⟩ := h\n    refine ⟨c t, ⟨⟨t, ht, rfl⟩, ?_⟩, fun y hy => (hinj y hy).trans (hinj _ ⟨⟨t, ht, rfl⟩, ?_⟩).symm⟩ <;>\n    · show (c t).1 = f (c t).2\n      rw [h, hx t ht]\n  by_contra hno\n  push Not at hno\n  have hcont : ContinuousOn (fun t => (c t).1) I :=\n    continuous_fst.comp_continuousOn hc.1.continuousOn_interval\n  have hline : ∀ J : Set ℝ, J.Nonempty → J.OrdConnected →\n      leaf.CausalCurveIn ⊤ J fun s => (s, x) := fun J hJ hJ' => ⟨hJ, hJ', fun a _ b _ =>\n    curve_of_monotone (f := fun t => t) (fun _ _ _ _ h => h) continuousOn_id fun _ _ => trivial⟩\n  have hside : (∀ t ∈ I, (c t).1 < f x) ∨ ∀ t ∈ I, f x < (c t).1 := by\n    by_contra h\n    push Not at h\n    obtain ⟨⟨s, hs, h1⟩, t, ht, h2⟩ := h\n    obtain ⟨r, hr, h3⟩ := hc.1.ordConnected.isPreconnected.intermediate_value ht hs hcont ⟨h2, h1⟩\n    exact hno r hr h3\n  rcases hside with h | h\n  · exact hc.2 (Causality.extensible_of_eq_comp_monotoneOn (hline univ ⟨0, trivial⟩ ordConnected_univ)\n      hc.1 hmono hcont (fun _ _ => trivial) (fun t ht => Prod.ext rfl (hx t ht).symm)\n      (t' := f x) trivial (fun t ht => (h t ht).le)\n      fun t ht he => (h t ht).ne (congrArg Prod.fst he).symm)\n  · have hd := hc.dual_reverse\n    have hγ : leaf.dual.CausalCurveIn ⊤ univ fun s : ℝ => ((-s, x) : ℝ × ℝ) := by\n      have := (hline univ ⟨0, trivial⟩ ordConnected_univ).reverse\n      simpa using this\n    refine hd.2 (Causality.extensible_of_eq_comp_monotoneOn (h := fun t => -(c (-t)).1) hγ\n      hd.1 (fun s hs t ht hst => neg_le_neg (hmono ht hs (neg_le_neg hst)))\n      ((hcont.comp continuous_neg.continuousOn fun t ht => ht).neg) (fun _ _ => trivial)\n      (fun t ht => Prod.ext (by simp) (hx (-t) ht).symm) (t' := -f x) trivial\n      (fun t ht => neg_le_neg (h (-t) ht).le) fun t ht he => ?_)\n    have := congrArg Prod.fst he\n    simp only [neg_neg] at this\n    exact (h (-t) ht).ne this\n\n/-- **Closedness of `J^±(S')` cannot be dropped**: every other hypothesis of\n`nonempty_homeomorph_of_flow_of_t1_secondCountable`, `J^±(S)` closed included, and no homeomorphism. -/\ntheorem closed_needed : ∃ S S' : Set (ℝ × ℝ), leaf.IsCauchySurface S ∧ leaf.IsCauchySurface S' ∧\n    leaf.CausallyArcConnected ∧ leaf.IsCausal ∧ (∀ x, leaf.Inextensible ⊤ univ fun t => up t x) ∧\n    (∀ x, ∃ t, up t x ≠ x) ∧ leaf.IsAcausal S ∧ leaf.IsAcausal S' ∧\n    IsClosed (leaf.Jplus ⊤ S) ∧ IsClosed (leaf.Jminus ⊤ S) ∧ ¬ Nonempty (S ≃ₜ S') := by\n  let f : ℝ → ℝ := fun x => if x = 0 then 1 else 0\n  have hS := graph_cauchy fun _ => 0\n  have hS' := graph_cauchy f\n  have hac := hS.isAcausal_of_t1_secondCountable leaf_arc\n  have hsec := hS.isFlowSection leaf_isCausal up_in up_ns\n  have hhit : hsec.hitTime = fun p => -p.1 := funext fun p => hsec.hitTime_eq (by\n    show p.1 + -p.1 = 0\n    ring)\n  have hcl := (Causality.IsCauchySurface.continuous_hitTime_iff leaf_isCausal up_in hsec hac).1\n    (by rw [hhit]; fun_prop)\n  refine ⟨_, _, hS, hS', leaf_arc, leaf_isCausal, up_in, up_ns, hac,\n    hS'.isAcausal_of_t1_secondCountable leaf_arc, hcl.1, hcl.2, ?_⟩\n  rintro ⟨h⟩\n  -- `S` is a line; the first coordinate takes the values 0 and 1 only on `S'`\n  let g : ℝ → ℝ := fun y => (h ⟨(0, y), rfl⟩ : ℝ × ℝ).1\n  have hg : Continuous g := continuous_fst.comp (continuous_subtype_val.comp (h.continuous.comp\n    ((Continuous.prodMk_right (0 : ℝ)).subtype_mk _)))\n  have hsurj : ∀ q : {p : ℝ × ℝ | p.1 = f p.2}, ∃ y, g y = (q : ℝ × ℝ).1 := fun q => by\n    refine ⟨((h.symm q : _) : ℝ × ℝ).2, ?_⟩\n    have : (⟨(0, ((h.symm q : _) : ℝ × ℝ).2), rfl⟩ : {p : ℝ × ℝ | p.1 = 0}) = h.symm q :=\n      Subtype.ext (Prod.ext (h.symm q).2.symm rfl)\n    show (h _ : ℝ × ℝ).1 = _\n    rw [this, h.apply_symm_apply]\n  obtain ⟨a, ha⟩ := hsurj ⟨(0, 1), by simp [f]⟩\n  obtain ⟨b, hb⟩ := hsurj ⟨(1, 0), by simp [f]⟩\n  obtain ⟨y, hy⟩ := mem_range_of_exists_le_of_exists_ge hg ⟨a, by rw [ha]; norm_num⟩\n    ⟨b, show (1 / 2 : ℝ) ≤ g b by rw [hb]; norm_num⟩\n  have h1 : g y = f _ := (h ⟨(0, y), rfl⟩).2\n  rw [hy] at h1\n  simp only [f] at h1\n  split_ifs at h1 <;> norm_num at h1\n\nend LeafEx\n#print axioms LeafEx.closed_needed\n"
+ },
+ "splitting_module": {
+  "simple": true,
+  "status": "proposal for a target of its own; not in edits. Both halves compiled on a copy in /tmp, with no change to a statement or a proof.",
+  "importers_of_Causal.Splitting": {
+   "lean-causal/Causal": [
+    "SingularSplitting",
+    "Remarks.SingularVecteur",
+    "Model.CauchySliceCausal",
+    "Model.InjectiveMinkowski",
+    "Flat.SplittingFull",
+    "Flat.CauchyComplete"
+   ],
+   "root": "Causal.lean",
+   "lean-lorentz": [
+    "Lorentz.SmoothGeroch.Flow (at its pin)"
+   ]
+  },
+  "what_moves": "To a new Causal/CausalFlow.lean, verbatim: lines 115-710 of Causal/Splitting.lean (namespace Causality: IsCausalFlow to HasChronalCausalFlow.nonempty_isCauchySplitting; targets 1 to 3) and lines 938-1149 (section Lines, on timelikeLine and lightlikeLine; section FlowInextensible, flow_fixed_of_tendsto and inextensible_of_flow). Its imports: Causal.CauchyDiamond, Causal.CauchyDual, Mathlib.Dynamics.Flow. None of the 25 Causal modules in their import closure is a model.",
+  "what_stays": "Causal/Splitting.lean imports Causal.CausalFlow, keeps Causal.Flat.IsomCausal and its mathlib imports other than Mathlib.Dynamics.Flow, and keeps lines 712-936 (Minkowski) and from `universe uN` to the end (ODE, Flat.FlowField, flat spacetimes), with the header `open`, `universe u`, `variable {M}`.",
+  "names": "All full names are unchanged and Causal.Splitting imports the new module, so no importer changes, in lean-causal or in lean-lorentz.",
+  "text_to_change": [
+   "the docstring of Causal/Splitting.lean: targets 1 to 3, their checklist rows and their SCOPE bullets go to the new module",
+   "Causal.lean and README.md: one import and one row",
+   "kb/0206: it describes the present state",
+   "papers/barbot/certificate/curation.toml, row bprop:splitting: extra_lean_files gains Causal/CausalFlow.lean",
+   "papers/bbs/certificate/curation.toml, blocked_on of bbscor:splitting, and papers/bbs/NOTES-3+1.md: the file of IsCausalFlow"
+  ],
+  "gain": "CauchySurfacesHomeo can import Causal.CausalFlow and take hφ : C.IsCausalFlow φ in place of hin, hns. Compiled on a copy: the part on Cauchy surfaces before the homeomorphism (139 lines) and the two main theorems together become 42 lines, taken from existsUnique_apply_mem, hitTime_eq, apply_mem_Jplus_iff, apply_mem_Jminus_iff, continuous_hitTime, isClosed_Jplus and isClosed_Jminus. The callers in OrbitChart and SingularCauchySurfaces then pass hφ. Not compiled: OrbitChart and the singular files in that form.",
+  "limit": "Causal.SingularSplitting stays out of the ETT layer: it reaches Causal.SingularFlat by another import (kb/0206)."
+ },
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/Homeo.lean",
+   "old": "* `apply_mem_sing_iff`: a flow which keeps `Sing(M)` keeps each `sing_α(M)`.\n",
+   "new": "* `apply_mem_sing`: a flow which keeps `Sing(M)` keeps each `sing_α(M)`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/Homeo.lean",
+   "old": "the flow is\ncausal and not chronal (no flow is chronal at a BTZ point), and `J^±(Σ)` are closed by\n`lem:Sigma_separe`.",
+   "new": "the flow is\ncausal, and is not chronal as soon as `M` has a BTZ point (no flow is), and `J^±(Σ)` are closed by\n`lem:Sigma_separe`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CauchySurfacesHomeo.lean",
+   "old": "* `isFlowSection` and `continuous_hitTime_iff` re-prove `IsCausalFlow.existsUnique_apply_mem` and\n  `IsCausalFlow.continuous_hitTime` of `Causal.Splitting`, which a layer-1 module cannot import.\n",
+   "new": "* The section « Cauchy surfaces are sections of causal flows » re-proves, for the two fields `hin` and\n  `hns`, results of `Causal.Splitting`, which a layer-1 module cannot import: `IsCausalFlow.injective`,\n  `.existsUnique_apply_mem`, `.apply_mem_Jplus_iff`, `.apply_mem_Jminus_iff`, `.continuous_hitTime`,\n  `.isClosed_Jplus`, `.isClosed_Jminus`. New there: the converse in `continuous_hitTime_iff`, for the\n  hitting time.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/CauchySurfacesHomeo.lean",
+   "old": "* Whether `J^±(S)` closed can be dropped for a flow whose orbits are not chronal is not settled.\n",
+   "new": "* The closedness of `J^±(S')` cannot be dropped for a flow whose orbits are not chronal. Example, not in\n  this library: the plane `{(t, x)}` with `p ≤_U q` when the vertical segment from `p` up to `q` lies\n  in `U`, and `≪` empty. The graph `{t = f(x)}` of every function `f`, continuous or not, is a Cauchy\n  surface, and the vertical translation is a causal flow. For `f = 0` the graph is a line; for `f(0) = 1`\n  and `f = 0` elsewhere it is not connected.\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-abs-cauchy-surfaces-homeomorphic/REPORT.json",
+   "old": "  \"whether J^±(S) closed can be dropped when the flow is causal and not chronal\"\n",
+   "new": "  \"(settled by AUDIT-1: it cannot be dropped; the plane with vertical lightlike lines, and the graph of a discontinuous function)\"\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/Homeo.lean",
+   "old": "import CausalScaffold.CauchySurfacesHomeo\n",
+   "new": "import Causal.CauchySurfacesHomeo\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.CauchyCausal\n",
+   "new": "import Causal.Model.CauchyCausal\nimport Causal.CauchySurfacesHomeo\nimport Causal.Remarks.SingularCauchySurfaces.Homeo\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CauchyCausal`, `.CauchyCausal.Instances`, `Causal.Model.CauchyCausal` | — | ETT programme, layer 1 (T-abs-cauchy-causal), and its flat instances (layer 3): the class of a causal loop contains a point `s` of each Cauchy surface through which every inextensible causal curve meeting the class passes (`IsCauchySurfaceOn.exists_forced_point`); with a Cauchy surface, causal iff `AvoidsLoopPoints`; causal from push-up, non-empty `I^±(x)` and a local chronal detour at each `s ≪ s` (`IsCauchySurface.isCausal_of_chronalDetour`), so every connected Hausdorff flat spacetime of dimension at least 2 with a Cauchy surface is causal; the timelike circle and the ray glued to a circle have a Cauchy surface and are not causal; cites, unmarked: `theo:geroch_mr`; 2026-12-24 |\n",
+   "new": "| `Causal.CauchyCausal`, `.CauchyCausal.Instances`, `Causal.Model.CauchyCausal` | — | ETT programme, layer 1 (T-abs-cauchy-causal), and its flat instances (layer 3): the class of a causal loop contains a point `s` of each Cauchy surface through which every inextensible causal curve meeting the class passes (`IsCauchySurfaceOn.exists_forced_point`); with a Cauchy surface, causal iff `AvoidsLoopPoints`; causal from push-up, non-empty `I^±(x)` and a local chronal detour at each `s ≪ s` (`IsCauchySurface.isCausal_of_chronalDetour`), so every connected Hausdorff flat spacetime of dimension at least 2 with a Cauchy surface is causal; the timelike circle and the ray glued to a circle have a Cauchy surface and are not causal; cites, unmarked: `theo:geroch_mr`; 2026-12-24 |\n| `Causal.CauchySurfacesHomeo`, `Causal.Remarks.SingularCauchySurfaces.Homeo` | — | ETT programme, layer 1 (T-abs-cauchy-surfaces-homeomorphic), and its instance on `E_{≥0}`-manifolds (layer 3): sections of a flow, `IsFlowSection`, with `hitTime` and the homeomorphism `slide` between two of them; two acausal Cauchy surfaces of a causal spacetime with a causal flow are homeomorphic when `J^±(S)`, `J^±(S')` are closed (`IsCauchySurface.nonempty_homeomorph_of_flow`), and with no closedness when the orbits are chronal (`…_of_chronalFlow`); any two Cauchy surfaces of a causal, Hausdorff, second countable `E_{≥0}`-manifold are homeomorphic, singular points and cone angles preserved (`SingularCauchySurfaces.exists_homeomorph_isCauchySurface`); cites, unmarked: `theo:geroch_mr`, `theo:geroch_sing`; 2026-12-24 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0392](entries/0392-a-diamond-relatively-compact-in-an-open-set.md) | pattern | Limits of causal curves without a limit curve theorem: a diamond of an open V whose closure stays in V is compact |\n",
+   "new": "| [0392](entries/0392-a-diamond-relatively-compact-in-an-open-set.md) | pattern | Limits of causal curves without a limit curve theorem: a diamond of an open V whose closure stays in V is compact |\n| [0393](entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md) | pattern | Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; `S × ℝ ≃ₜ S' × ℝ` is not enough, and closed `J^±` are needed |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/CauchySurfacesHomeo.lean",
+   "to": "lean-causal/Causal/CauchySurfacesHomeo.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCauchySurfaces/Homeo.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCauchySurfaces/Homeo.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0393-two-cauchy-surfaces-are-homeomorphic-by-the-flow.md",
+   "content": "---\nid: 0393\ntitle: \"Two Cauchy surfaces are homeomorphic by the flow: sections of a flow; S × ℝ ≃ₜ S' × ℝ is not enough, and closed J^± are needed\"\nkind: pattern\ncreated: 2026-12-24\n---\n`Causal.CauchySurfacesHomeo` (layer 1), `Causal.Remarks.SingularCauchySurfaces.Homeo` (`theo:geroch_sing`, unmarked).\n\n**The topology first.** `IsFlowSection φ S`: each orbit meets `S` at exactly one time. `hitTime` and `slide : S ≃ₜ S'` need no\ncausality, only that each hitting time is continuous on the other section. `slide_apply_mem_iff` carries `S ∩ A` onto `S' ∩ A` for\nevery `A` invariant under the flow; with `apply_mem_sing` this gives the singular points and their angles. The two splittings\n`S × ℝ ≃ₜ M ≃ₜ S' × ℝ` do not by themselves give `S ≃ₜ S'`.\n\n**Then the causality.** `IsCauchySurface.isFlowSection`; and for `S` acausal the hitting time is continuous iff `J^±(S)` are closed\n(`continuous_hitTime_iff`). With chronal orbits they are closed. On an `E_{≥0}`-manifold with a BTZ point no flow is chronal:\ntake `SingularRowsCauchy.sigma_separe_of_isCausal`, or directly `SingularCauchySurfaces.continuous_hitTime`.\n\n**Closedness cannot be dropped.** Plane `{(t, x)}`, `p ≤_U q` when the vertical segment from `p` up to `q` lies in `U`, `≪` empty:\ncausal, causally arc-connected, with the vertical translation as causal flow. The graph `{t = f(x)}` of every function is a\nCauchy surface, connected or not. (Compiled by the audit, T-abs-cauchy-surfaces-homeomorphic, AUDIT-1.json, `counterexample`.)\n\n**Statement form.** `IsCausalFlow` lives in `Causal.Splitting`, which imports Minkowski space (kb/0206), so the layer-1 statements\nwrite out its two fields; pass `hφ.inextensible` and `hφ.nonstationary`.\n"
+  }
+ ],
+ "ladder_edits": [],
+ "ladder_note": "None: a causal flow is data, not a property of the ladder.",
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularFlow.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"",
+   "new": "\"Causal/Remarks/SingularFlow.lean\", \"Causal/CauchySurfacesHomeo.lean\", \"Causal/Remarks/SingularCauchySurfaces/Homeo.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.SingularSmooth.exists_isCausalFlow\", \"Causal.SingularSmooth.exists_vecteur_splitting\", \"Causal.SingularSmooth.nonempty_homeomorph\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\"",
+   "new": "decls = [\"Causal.SingularSmooth.exists_isCausalFlow\", \"Causal.SingularSmooth.exists_vecteur_splitting\", \"Causal.SingularSmooth.nonempty_homeomorph\", \"Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface\", \"Causal.Causality.SingularFlatAxioms.geroch_sing_of_locallyCausallyClosed\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "in AUDIT-1.json).\"\npaper_findings = [\"See rem:singular_flat_spacetime_therefore: the proof's",
+   "new": "in AUDIT-1.json). T-abs-cauchy-surfaces-homeomorphic (ett-programme, 2026-12-24), AUDIT-1: the Σ of the « Moreover » is unique up to homeomorphism. Any two Cauchy surfaces of a causal, Hausdorff, second countable E≥0-manifold are homeomorphic along the complete causal flow, with their singular points and cone angles preserved (Causal.SingularCauchySurfaces.exists_homeomorph_isCauchySurface). The paper does not state it.\"\npaper_findings = [\"See rem:singular_flat_spacetime_therefore: the proof's"
+  }
+ ],
+ "order": "This file first, then T-loc-singular-cauchy-surfaces/AUDIT-1.json, in one build. In each: edits, graduation, moves, new_files, ett_curation. Build only after both: between the two, the scaffold files of the second target still import CausalScaffold.CauchySurfacesHomeo. Then tools/ledger_curate.py --paper papers/ett.",
+ "simulation": "Both files applied in order to a copy in /tmp: every `old` occurs exactly once. The five Lean files at their final module names and the root Causal.lean compile with -DwarningAsError=true against the built library; the 26 #print axioms of the two probes, run on them, give the standard axioms. On a copy of the repository with every list applied: tools/ledger_curate.py changes only extra_lean_files, lean_files, decls and notes of theo:geroch_sing, whose status and mark stay as they are; tools/restate.py check ett and tools/ladder.py check pass.",
+ "not_run": [
+  "lake build of the whole package",
+  "make check"
+ ]
+}
