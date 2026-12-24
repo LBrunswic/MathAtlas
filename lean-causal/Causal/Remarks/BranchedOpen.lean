@@ -5,8 +5,9 @@ import Causal.Remarks.EModelsBPrime
 /-!
 # Every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds is open
 
-`rem:hypotheses_proposition_prop_gx` — `ETT.tex:635`, marked in the form of DEC-341 (on `E_{≥0}`-manifolds): this file removes « if it is open » from
-the positive half proved in `Causal.Remarks.BranchedMorphisms`.
+**`rem:hypotheses_proposition_prop_gx`** — `ETT.tex:635`, by `remarkStrong_massA`, in the form of DEC-341:
+« On `E_{≥0}`-manifolds, every branched `(G,X)`-morphism is a strong morphism of topological spacetimes ». This
+file removes « if it is open » from the positive half proved in `Causal.Remarks.BranchedMorphisms`.
 
 > Under the hypotheses of Proposition \ref{prop:GX_sing_espace_temps_topo}, every branched
 > $(G,X)$-morphism is a morphism of topological spacetimes.
