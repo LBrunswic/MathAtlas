@@ -1,0 +1,236 @@
+{
+ "target": "T-bbs-s7-pp-surface",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "independence": "AUDIT-1.json not read; REPORT.json read after the Lean file, the paper block and the search for a counterexample",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, reported partial, rightly: the theorem has GX.HyperbolicHolonomyInput as a hypothesis, and S compact and one orientation are added, all disclosed. The conclusion is the printed (1) and (2) for all boundary components of S, and at least one."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy compiled with lake env lean -DwarningAsError=true, cores 3-5, no error; #print axioms on exists_singularSpacetime, exists_holonomy_singularSpacetime, exists_singularSpacetime_pants, pantsSurfacePair, exists_length_pos, IsHolonomy.trSq_eq; again with `import GX` added: no name clash; the copy with the lean_edits below compiles too. The renamed graduation copy was not rebuilt here. The word sorry occurs once in the file, in the header."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfacePair.lean:71",
+   "what": "SCOPE (f), « What SingularSpacetime does not say is in GX.BBS.DualDomainEnds: M strongly causal, M ≅ S × ℝ » reads as if they were proved there. They are proved nowhere: DualDomainEnds lists them under « Not here ».",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfacePair.lean:1527",
+   "what": "the docstring of the main theorem omits two of the added hypotheses, Hausdorff and one orientation",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-surface/REPORT.json, input.can_be_smaller",
+   "what": "true but too modest: hyperbolic and nonelementary follow from Theorem 3.5.2 and compactness as well, by hand",
+   "fix": "report_edits 1"
+  }
+ ],
+ "refutation": {
+  "result": "no counterexample found; by hand every clause is true of every object quantified over",
+  "cases": {
+   "S not compact, incomplete, with a cusp or a funnel": "excluded by CompactSpace. A compact S with these charts is complete: one ε serves for all points. With a cusp hyperbolic is false, without completeness discrete may be: compactness is needed.",
+   "no boundary": "allowed; genus ≥ 2 only. side and eq_of_homotopic are empty, the four others are true. SurfacePair never uses this case (bdry_nonempty).",
+   "a boundary component that is not compact, or that accumulates": "impossible: bdry is closed and locally an arc open in it, so in a compact S the components are finitely many circles (IsBoundaryComponent.nonempty_homeomorph).",
+   "corners": "impossible: charts are onto relatively open sets of {Re z ≥ 0}, no quadrant; an element of PSL(2, ℝ) that changes charts at a boundary point keeps the line and the side (mem_bdry_iff). A hexagon is not such a surface.",
+   "disc, annulus, sphere, torus": "no structure, by Gauss-Bonnet, or by the maximum argument of nonelementary below",
+   "S not Hausdorff or not connected": "excluded by T2Space and ConnectedSpace; second countability follows from compactness",
+   "non-orientable S": "no structure, the changes of charts being in PSL(2, ℝ)",
+   "base point on the boundary": "harmless: UniversalCover and IsBoundaryLoop use paths of S; a change of base point conjugates",
+   "h and h' conjugated separately": "harmless: PSL(2, ℝ) keeps the sign of cyclicDet, and cyclicDet does not see the scale or sign of the vectors",
+   "direction of the boundary loop, choice of the path": "harmless: c⁻¹ exchanges p and q, both factors of side change sign; a path conjugates c",
+   "c a proper power": "excluded: the curve is injective on [0, 1[; with a power side would fail for the root",
+   "γ, γ' = 1 or in ⟨c⟩, coinciding attracting points": "1 has no attracting vector; ⟨c⟩ is excluded in side; in cyclicOrder a coincidence gives 0 on both sides",
+   "opposite orientations": "excluded by SameOrientation; the clause would then be false (order reversed, seen numerically)",
+   "boundary lengths different for A and B": "allowed in cyclicOrder, and the clause is still true"
+  },
+  "numerical": "20 pairs of random pairs of pants (even words of length ≤ 6 in the reflections of three disjoint lines), boundary lengths not equal, 60 digits: 5040 elements all hyperbolic; 387036 triples, one cyclic order; 60 boundary loops with 7200 checks of side, no failure; the 387035 triples against a surface of opposite orientation all reversed. A first run in double precision showed one failure of side: the determinant, 1.4e-16, was under its threshold for zero, and the same surfaces pass at 60 digits.",
+  "references": "read on the arXiv: [M] Def. 3.5.1, Thm 3.5.2, Cor. 4.1.14, 4.2.3, Prop. 4.2.9, 4.2.19, 4.2.20, 6.2.13 and [LM] Prop. 2.1.2 with the remark on the cyclic ordering say what the docstrings say. The proof of Theorem 3.5.2 in [M] leaves the joining geodesic as an exercise. [BIW]: the passage on finite area read, the exact page not checked."
+ },
+ "clauses_by_hand": [
+  {
+   "clause": "discrete",
+   "depth": "elementary after Theorem 3.5.2"
+  },
+  {
+   "clause": "hyperbolic",
+   "depth": "elementary after Theorem 3.5.2, with compactness"
+  },
+  {
+   "clause": "nonelementary",
+   "depth": "elementary, given hyperbolic; Gauss-Bonnet is not needed"
+  },
+  {
+   "clause": "side",
+   "depth": "elementary after Theorem 3.5.2, with hyperbolic"
+  },
+  {
+   "clause": "eq_of_homotopic",
+   "depth": "elementary after Theorem 3.5.2"
+  },
+  {
+   "clause": "cyclicOrder",
+   "depth": "the deep one in the textbooks (extension to the circle at infinity); on attracting points alone it has an elementary proof by hand"
+  }
+ ],
+ "removal_plan": {
+  "answer": "The input can be removed altogether, by hand [r]; nothing of this plan is compiled. In all 2000 to 2700 lines, three to five dispatches [c]. It would also remove, for this row, the question OQ-150 (c).",
+  "step_1_theorem_3_5_2": {
+   "lines": "450 to 650 [c]",
+   "proof": [
+    "E the universal cover, D a developing map. By compactness one ε > 0: every x ∈ E has a neighbourhood N_x that D maps homeomorphically onto closedBall(Dx, ε) ∩ H_x, H_x a closed half-plane with Dx in it (off the boundary too, as every chart is in {Re ≥ 0}); N_x embeds in S.",
+    "Claim: for x₀, y ∈ E the geodesic segment [Dx₀, Dy] lifts from x₀ to a path that ends at y. The set of such y is closed: lift in steps ≤ ε, the limits staying in the closed pieces. It is open: a lift that touches the boundary at an inner time is in one boundary line, and the nearby segments are on the good side of it; otherwise it is off the boundary at all inner times and near its ends the pieces are convex. E is connected.",
+    "Injective: if Dy = Dy' the constant segment lifts from y to y'. Convex: x₀ is arbitrary. Closed embedding: a point of D(E) at distance < ε of Dy is in D(N_y), by lifting the segment. One side: at a point of a boundary line D(E) is locally a half-disc, so by convexity D(E) does not cross the line."
+   ],
+   "doubling": "not advised. The double has to be built (a pushout, charts unfolded by reflections, so in HypIsom and not in PSL(2, ℝ)); the library's IsCompleteHyperbolic.exists_homeomorph asks for a covering, that is for the completeness itself, or for a complete length metric (IsHyperbolicMetric.isCompleteHyperbolic); E has then to be lifted into the cover of the double, by the fold DS → S, and the convexity of its image is still to be proved. Longer than the direct proof."
+  },
+  "step_2_five_clauses": {
+   "lines": "700 to 950 [c]",
+   "discrete": "100 to 150. h is injective as D is. If infinitely many h(γ) are bounded, the h(γ)Dx₀ are in a compact part of D(E), so the γx₀ are in a compact part of E: against the covering, S being Hausdorff.",
+   "hyperbolic": "200 to 300. dist(Dx, h(γ)Dx) ≥ ε for all x and γ ≠ 1: if less, the segment lifts in N_x, which embeds in S. Parabolic, z ↦ z + s: the midpoints of [Dx, h(γ)ⁿDx] are in D(E) and their height tends to ∞, their displacement to 0. Elliptic: the midpoint of [z, gz] is nearer to the centre by the factor |cos α| < 1 in tanh, so the centre is in D(E), closed: displacement 0. Normal forms: GX/BBS/PSL2NormalForms.lean.",
+   "nonelementary": "150 to 200, after hyperbolic. If no three attracting points are distinct, all h(γ) keep one geodesic L, and |σ|, σ = sinh of the signed distance to L (Re z / Im z for L = {Re z = 0}), descends to S and has a maximum. If it is 0, D(E) ⊂ L, against the half-discs. If not, through the point goes a geodesic with an open part in D(E), the boundary line if it is on the boundary; along it σ = a eᵗ + b e⁻ᵗ, σ'' = σ ≠ 0 of the sign of σ: no maximum.",
+   "side": "200 to 250. An attracting point is a limit of points of D(E), on one side of the line of c: the weak inequality. If it is an end of the axis, γ and c commute (HolonomyFamily.commute_of_common, to be restated in PSL(2, ℝ), about 30 lines), so γ keeps the line; D being injective and the lift w of the boundary onto the line, γ w(0) = w(t), t is an integer, γ ∈ ⟨c⟩.",
+   "eq_of_homotopic": "about 60. h(g) takes the line of c on that of c'; D injective: the lifts have a common point after g, so C meets C'."
+  },
+  "step_3_cyclic_order": {
+   "lines": "800 to 1100 [c]",
+   "path_of_metrics": "what HolonomyFamily.cyclic would need: a connected space T of metrics on S that joins the two; for each a holonomy, chosen continuous in t for every γ; lifts to SL(2, ℝ), which π₁(S) free allows when ∂S ≠ ∅ but not at once for a closed S; and hyperbolic for every t. The equal boundary lengths are not needed along the path. The connected space is that of Teichmüller, by Fenchel-Nielsen coordinates (pants decomposition by geodesics, isotopies) or by (1 − t)μ_l + tμ_r and the equation of prescribed curvature. Neither is in the library, and a straight path of matrices or of developing maps need not be hyperbolic. Not advised.",
+   "direct_proof": [
+    "φ = D_B ∘ D_A⁻¹ : D_A(E) → D_B(E) is an equivariant homeomorphism, with positive Jacobian at inner points by SameOrientation. Take x inner, D_A(x) the centre of the disc.",
+    "The ray r_i of A from x to ξ_i = x⁺(h γ_i) is in D_A(E), closed and convex. γ_i⁻ⁿ brings its points back in one compact set, so φ(r_i(t)) = h'(γ_i)ⁿ(a point of a compact set) → η_i. No quasi-geodesic and no lemma of Morse. In particular ξ_i = ξ_j iff η_i = η_j, the two rays being the same.",
+    "So c_i = φ ∘ r_i, i = 1, 2, 3, are three arcs of the closed disc from p = φ(x), disjoint off p, inside the open disc but for their ends η_i on the circle, with initial directions d_i in the cyclic order of the ξ_i.",
+    "Planar lemma: the η_i are then in the cyclic order of the d_i. For i ≠ j, v(s, t) = c_j(t) − c_i(s) is not 0 off (0, 0); divided by s + t it extends to the blown-up corner, by d_j t − d_i s. Lift its argument (IsCoveringMapOn.existsUnique_continuousMap_lifts for exp, mathlib). Near the corner it turns inside the convex cone of d_j and −d_i; far, η_j − c_i(s) is in the half-plane ⟨·, η_j⟩ > 0 and c_j(t) − η_i in ⟨·, −η_i⟩ > 0, as for straight chords. So if θ_i, θ_j are the arguments of c_i − p, c_j − p, then θ_j − θ_i ∈ ]0, 2π[ at the start iff at the end."
+   ],
+   "split": "rays and limits 200 to 300; planar lemma 400 to 500, needs nothing of the surface; assembly with cyclicDet 200 to 300. Risk: the planar lemma."
+  },
+  "order": "step 1 first, or the planar lemma beside it. After steps 1 and 2 the input is one clause, cyclicOrder. HolonomyPair, DualDomainEnds and the statement for S do not change: only the argument hI goes."
+ },
+ "statement_word_by_word": [
+  {
+   "text": "« Let us fix a surface S with some boundary component and negative Euler characteristic »",
+   "lean": "S with the charts, bdry_nonempty; χ < 0 follows. Compact, connected, Hausdorff added, disclosed. Compact is what l.3206 needs, x⁺(h(γ)) for all γ."
+  },
+  {
+   "text": "« two hyperbolic metrics μ_l and μ_r with geodesic boundary »",
+   "lean": "left, right; the atlas determines the metric and the orientation. One smooth structure and one orientation: disclosed. SameOrientation is not too weak: at a boundary point the half-plane determines the differential of F."
+  },
+  {
+   "text": "« each boundary component has the same length with respect to those metrics »",
+   "lean": "length_eq for all C, on the length of C once around, which exists and is unique (hasLength_iff); no convention for sInf ∅ enters"
+  },
+  {
+   "text": "« Let h_l, h_r be the corresponding holonomy representations »",
+   "lean": "every pair of holonomies, hl and hr given; existence proved; D.hl = hl, D.hr = hr"
+  },
+  {
+   "text": "« There exists a manifold with singularities M̂ »",
+   "lean": "Space, str, IsSingularAdSSpacetime, T2Space"
+  },
+  {
+   "text": "« (1) The regular part of M̂ is M »",
+   "lean": "incl an isometric embedding of toDual.Space = Ω/Γ with range the complement of the singular set. Ω is given by Λ, tied to the text by lift, null, exists_mem, eq_closure."
+  },
+  {
+   "text": "« (2) a future BTZ-type singularity and a past BTZ-type singularity for each boundary component of M »",
+   "lean": "line C true of class {btzFuture}, line C false of class {btzPast}, for C in ALL the components of ∂S; non-empty (IsSingularLine), disjoint, no other. « of M » read « of S », as l.3254-3255 do."
+  },
+  {
+   "text": "« There exists » and the loops",
+   "lean": "∃ D: one choice of loops. Any other works, by SurfacePair.holonomyPair and nonempty_singularSpacetime. No change needed."
+  }
+ ],
+ "instance": "pantsSurfacePair meets all hypotheses at once but the input, which is true by hand. Recomputed: each glued side is orthogonal to the two free sides that it meets, the opposite ones do not meet; (1, 9, √740) is on the surface. Two hexagons along three alternate sides: a pair of pants, three boundary circles, by hand as said. μ_l = μ_r, disclosed.",
+ "scope_check": "git status: roadmap/roadmap.toml is modified by the loops; nothing outside the dispatched file and its campaign directory is attributed to this closer",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfacePair.lean",
+   "old": "* **(f)** What `SingularSpacetime` does not say is in `GX.BBS.DualDomainEnds`: `M` strongly causal, `M ≅ S × ℝ`; the vertices of the rays.",
+   "new": "* **(f)** Not proved, here or in `GX.BBS.DualDomainEnds`: `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition\n  does not state. The rays are open, without the vertex that l.3266 gives them."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfacePair.lean",
+   "old": "`S` is a compact\nconnected surface with a boundary, `μ_l`, `μ_r` are two hyperbolic metrics with geodesic boundary and equal boundary lengths,\n`h_l`, `h_r` their holonomies.",
+   "new": "`S` is a compact\nconnected Hausdorff surface with a boundary, `μ_l`, `μ_r` are two hyperbolic metrics with geodesic boundary and equal boundary\nlengths, for one orientation of `S`, `h_l`, `h_r` their holonomies."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-surface/REPORT.json",
+   "old": "discrete, side and eq_of_homotopic follow from one clause, Theorem 3.5.2 of [M] (every developing map is a closed embedding with convex image), by about 300 lines [c]; the input would be this clause, hyperbolic, nonelementary, cyclicOrder. Not done.",
+   "new": "the first five clauses, hyperbolic and nonelementary included, follow by hand from one, Theorem 3.5.2 of [M] (every developing map is a closed embedding with convex image), and S compact, without the double and without Gauss-Bonnet (AUDIT-2, removal_plan); the input would be this clause and cyclicOrder. Theorem 3.5.2 and cyclicOrder have elementary proofs by hand too (same place). Not done."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SurfacePair.lean": {
+   "before": "db97df726d822b8436a5f82ea0710448d7109d68843176ae770b70c21ec81e87",
+   "after": "4905824aa7e031188c8bb3ea8996624d47ede8fe6b61926f94239baeb13b9040"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-surface/REPORT.json": {
+   "before": "034e84d2ef056edc971c305fe750e27c0be73ff34ea5aae0d716731363f31f42",
+   "after": "598804fab9aa527269a82c86746ae32996d6cebc6888d32282882c9d32299639"
+  }
+ },
+ "edits_note": "docstrings and one sentence of the report only; computed on the files as they are now: if AUDIT-1's edits are applied first, the old strings are to be searched again and the sha256 will differ",
+ "master_text": {
+  "2_curation": [],
+  "3_import": "import GX.BBS.SurfacePair (after import GX.BBS.DualDomainEnds)",
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "title": "A compact surface with geodesic boundary: do not double it",
+    "body": "To prove that a developing map of a compact hyperbolic surface with geodesic boundary is injective with closed convex image, lift geodesic segments: the set of the ends of lifted segments from a point is open and closed. By hand; the double needs a gluing, orientation-reversing charts and the convexity all the same. Discreteness, no parabolic, not elementary, one side of a boundary axis follow; Gauss-Bonnet is not needed."
+   }
+  ],
+  "6_roadmap": {
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "GX.pslEquivLorentz. New file GX/BBS/SurfacePair.lean, scaffold first. The input must be true (by hand, with a textbook reference for each part), not empty, and no stronger than the textbook. SIZE: one or two dispatches [c].",
+     "new": "GX.pslEquivLorentz. New file GX/BBS/SurfacePair.lean, scaffold first. The input must be true (by hand, with a textbook reference for each part), not empty, and no stronger than the textbook. SIZE: one or two dispatches [c]. INPUT (AUDIT-2, 2026-12-28) [r]: no counterexample to GX.HyperbolicHolonomyInput; its six clauses have elementary proofs by hand, without doubling and without a path of metrics: T-bbs-s7-pp-convex, T-bbs-s7-pp-clauses, T-bbs-s7-pp-cyclic."
+    }
+   ],
+   "new_targets": [
+    {
+     "id": "T-bbs-s7-pp-convex",
+     "title": "Martelli, Theorem 3.5.2 in dimension 2, for GX.GeodesicBoundaryStructure on S compact, Hausdorff, connected: every developing map UniversalCover S s₀ → ℍ is a closed embedding, its image is geodesically convex, and the image is on one side of each line over a boundary component",
+     "depends": [
+      "T-bbs-s7-pp-surface"
+     ],
+     "size": "450 to 650 lines [c], one dispatch",
+     "new_file": "GX/BBS/SurfaceConvex.lean"
+    },
+    {
+     "id": "T-bbs-s7-pp-clauses",
+     "title": "The clauses discrete, hyperbolic, nonelementary, side, eq_of_homotopic of GX.HyperbolicHolonomyInput, proved from T-bbs-s7-pp-convex",
+     "depends": [
+      "T-bbs-s7-pp-convex"
+     ],
+     "size": "700 to 950 lines [c], one dispatch, perhaps two",
+     "new_file": "GX/BBS/SurfaceHolonomy.lean"
+    },
+    {
+     "id": "T-bbs-s7-pp-cyclic",
+     "title": "The clause cyclicOrder of GX.HyperbolicHolonomyInput, proved: two metrics on one compact oriented surface give the attracting points one cyclic order; then GX.SurfacePair.exists_singularSpacetime without the input",
+     "depends": [
+      "T-bbs-s7-pp-convex"
+     ],
+     "size": "800 to 1100 lines [c], one or two dispatches; its planar lemma (step 3) needs no surface and can start now",
+     "new_file": "GX/BBS/SurfaceCyclic.lean"
+    }
+   ]
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "no new Lean; the edits are docstrings, compiled"
+}

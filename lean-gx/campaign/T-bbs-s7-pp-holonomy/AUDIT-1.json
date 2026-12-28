@@ -1,0 +1,282 @@
+{
+ "target": "T-bbs-s7-pp-holonomy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, status partial, right. The row waits on T-bbs-s7-pp and on OQ-215; (H1)–(H4) are hypotheses and are disclosed as such."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Both files as they are, and copies with GXScaffold → GX and the edits below, compiled with -DwarningAsError=true, no warning. The copies were then imported together with all of GX: no name clash. collectAxioms run on every constant of the two modules: only propext, Classical.choice, Quot.sound. No public name starts with not_. The headers end at character 5201 and 1950, with the edits."
+ },
+ "scope": "In git status the closer's files are the two scaffold files and the campaign directory. The change of roadmap/roadmap.toml was there before the audit; DualDomainEnds.lean is another agent's.",
+ "clauses_of_the_title": {
+  "hypotheses": "finite_bounded = (H1); hyperbolic_left/right and exists_three = (H2), the three points asked on the left only, weaker; cyclic = (H3) for all triples, coincidences included; side, eq_of_conj, c_ne_one, length_eq = (H4). « ⟨c_i⟩ the stabiliser » and « axes distinct » are not hypotheses, they are proved (mem_zpowers_of_fix, conj_not_mem).",
+  "ρ lifts (h_l, h_r) up to sign": "QuadricData.lift, ρ a homomorphism into kGroup (−1) 2 of record.",
+  "Λ compact, null, over the closure of the pairs": "isCompact, null, norm_eq_one, exists_mem (every pair is under Λ), eq_closure (Λ is the closure of its vectors over pairs). With Λ compact and without 0 its image in ℝP¹ × ℝP¹ is exactly the closure of l.3205–3206.",
+  "hypotheses of T-bbs-s7-pp-domain": "toDualDomainData, field by field, no addition.",
+  "two fixed null vectors in Λ, bounds": "IsEnd.attr, attr_inv, dichotomy, beside: 0 < m ≤ u/v ≤ M, u = εy₁ + x₀, v = εy₁ − x₀; from kNull_coord this quotient is the u/v of N74.",
+  "B(a, a′) > 1": "QuadricData.one_lt_axes, for ρ γ and ρ γ′ on the axes of i, k, unless i = k and γ⁻¹γ′ ∈ ⟨c_i⟩.",
+  "rays": "IsEnd.rays: B > 0 on every vector of Λ off the axis for e^{2s} < m, and for the opposite point when M < e^{2s}; 0 on the two others. s runs over an open half-line in each case, so neither ray is empty."
+ },
+ "fields_against_a_surface": {
+  "by_hand": {
+   "finite_bounded": "true, for h_l alone (discrete, faithful)",
+   "hyperbolic": "true, S compact; it would fail for a surface with cusps",
+   "exists_three": "true, χ(S) < 0",
+   "cyclic": "true when μ_l and μ_r are taken for one orientation; two attracting points coincide on one side iff the elements have a common power, so on both",
+   "side": "true with either orientation of c_i, which exchanges p and q and changes both factors; S is orientable, so the Möbius band of the docstring is excluded twice",
+   "eq_of_conj": "true, S not an annulus; I is a set of components, not a list with repetitions",
+   "length_eq": "l.3186"
+  },
+  "numerical": "All 4372 reduced words of length ≤ 7; 300000 random triples for (H3) in each case. (1) One-holed tori, tr A = 4, tr B = 5 and tr A = 6.5, tr B = 3.7, tr [A,B] = −7, not conjugate: 0 violations of (H3), one side for c and for c⁻¹ on both factors, max/min of u/v = 1.883. (2) The same with μ_r reversed: (H3) fails. (3) Commutators of traces −7 and −30: (H3) and the side hold, u/v spreads by a factor 10⁴ already, so length_eq is what bounds it. (4) pantsPair: a, b and ab⁻¹ (traces 6, 6, −14) have the other points on one side, both orientations; ab (trace 50) has not, so side does detect a boundary loop. (5) Two pairs of pants with traces 6, 6 and third traces −14, −30, I = the first two loops: not conjugate, no violation, max/min of u/v = 1.61. So I a part of the boundary is meaningful."
+ },
+ "instance": "GX.Pants.pantsPair meets every hypothesis at once. By hand: the axes (0, ∞) and (1, 3) are disjoint and the four intervals of the ping-pong are in the order 0, 1, 3, ∞, those of each generator being neighbours; so the quotient is a pair of pants, χ = −1, a and b are boundary loops and the third is ab⁻¹. The file does not list the third and says so. h_l = h_r: a pair that is not conjugate is left to T-bbs-s7-pp-instance.",
+ "paper_findings": [
+  {
+   "where": "l.3182–3194",
+   "verdict": "true, to be reworded",
+   "why": "« compact » is missing. « Oriented » is not quite missing: holonomies in PSL(2, ℝ) imply an orientation, and l.497 asks spacetimes to be oriented. What is not said is that both metrics have the same one, and that is needed (test 2)."
+  },
+  {
+   "where": "l.3186",
+   "verdict": "true, but a remark",
+   "why": "The text states the hypothesis and uses it at l.3258–3260. It is not to be sent as a defect."
+  },
+  {
+   "where": "l.3206, printed in the report as l.3207",
+   "verdict": "true",
+   "why": "γ ≠ 1 is to be read, and the formula has five opening and four closing parentheses."
+  },
+  {
+   "where": "l.3271–3285",
+   "verdict": "not a finding on the text",
+   "why": "It compares the proof with the note N74. It is correct: min over the axis of B(a, w)² is t² − y₂² = 1 + y₁² − x₀²."
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean:16, 19, 84, 181, 671, 1170, 1650, 1664, 1743; lean-gx/scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean:9, 13, 505",
+   "what": "Line numbers of the source off by one to five: the formula of Λ is l.3205–3206, not 3207; l₂ is l.3260, not 3255; l₂ ⊂ Ω is l.3261, not 3259; the stabiliser is l.3275–3276, not 3274, and there it is that of U(c); the action is l.3190–3194.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean:57",
+   "what": "« the text says neither » is too strong for the orientation.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean:67–68",
+   "what": "The third loop of the instance is not listed, and which one it is is not said.",
+   "fix": "lean_edits: ab⁻¹, trace −14"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json, labels[0].findings",
+   "what": "One finding unfair on the orientation, one remark and one note on N74 given as findings on the paper, one wrong line.",
+   "fix": "report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "$\\pi_1(S)$ on $AdS_3$. (l.3190–3193)",
+   "new": "$\\pi_1(S)$ on $AdS_3$. (l.3190–3194)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "for $\\gamma\\in\\pi_1(S)$. (l.3205–3207)",
+   "new": "for $\\gamma\\in\\pi_1(S)$. (l.3205–3206)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "| in (H1)–(H4); the text says neither |",
+   "new": "| in (H1)–(H4); « compact » is not in the text; an orientation is implied by holonomies in `PSL(2, ℝ)`, that `μ_l` and `μ_r` have the same one is not said |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "The third loop is not listed, and `h_l = h_r`.",
+   "new": "The third loop is not listed: it is\n  `a b⁻¹`, up to conjugation and orientation, of trace `−14`, for `a = gen true`, `b = gen false`. And `h_l = h_r`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "/-- **Two holonomies of one surface** (l.3182–3191):",
+   "new": "/-- **Two holonomies of one surface** (l.3182–3194):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "`(x⁺(h_l γ), x⁺(h_r γ))` of l.3207.",
+   "new": "`(x⁺(h_l γ), x⁺(h_r γ))` of l.3206."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "is the stabiliser of the axis of `h_l c_i`** (l.3274):",
+   "new": "is the stabiliser of the axis of `h_l c_i`** (l.3275–3276 for `U(c)`):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "the geodesic `l₂` of l.3255 -/",
+   "new": "the geodesic `l₂` of l.3260 -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "the isometric action of l.3189–3191 -/",
+   "new": "the isometric action of l.3190–3194 -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "closure of these pairs (l.3206–3207) -/",
+   "new": "closure of these pairs (l.3205–3206) -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+   "old": "is in `Ω`** (l.3259). -/",
+   "new": "is in `Ω`** (l.3261). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean",
+   "old": "l.3189–3207. No ledger label is",
+   "new": "l.3189–3206. No ledger label is"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean",
+   "old": "$\\pi_1(S)$ on $AdS_3$. (l.3190–3193)",
+   "new": "$\\pi_1(S)$ on $AdS_3$. (l.3190–3194)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean",
+   "old": "the isometric action of l.3189–3191. -/",
+   "new": "the isometric action of l.3190–3194. -/"
+  }
+ ],
+ "lean_edits_note": "Docstrings only; no statement and no proof changes, so DualDomainEnds.lean is not affected except by a rebuild. The copies with these edits compile.",
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "l.3182-3191: the text does not say that S is compact and oriented, nor that h_l and h_r are taken for one orientation. (H3) needs it: with the opposite orientation for mu_r the cyclic order is reversed. By hand.",
+   "new": "l.3182-3194: two words are missing. That S is compact is not said: if S had a cusp, the loop around it would be parabolic, against (H2). An orientation of S is implied, h_l and h_r having values in PSL(2,R), but not that mu_l and mu_r are taken for the same one: with the opposite one for mu_r the cyclic order is reversed and no choice of signs gives B >= 0 on Lambda. A precision, not an error. By hand; checked on two one-holed tori."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "l.3186: 'the same length' is what keeps the rays from being empty: with different lengths",
+   "new": "REMARK, not an error, the text asks for it (l.3186) and uses it (l.3258-3260): l.3186: 'the same length' is also what keeps the rays from being empty: with different lengths"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "l.3207: 'for gamma in pi_1(S)' is to be read gamma != 1;",
+   "new": "l.3206: 'for gamma in pi_1(S)' is to be read gamma != 1;"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "l.3271-3285: the unlinked axes",
+   "new": "NOT ON THE TEXT, on the note N74 (the text has nothing on it, l.3271-3285 uses the normal evolution): the unlinked axes"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "the third boundary loop of the instance\"",
+   "new": "the third boundary loop of the instance, a b^-1 of trace -14 by hand\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "7fd56e5f4868d9cbac8b00ea097b4105ae93b784c4cbff6825843e1377ffbd7c",
+   "new": "4a8d2875d825a040678aa4e88000edb7f14818902d5344e482d9de4d07007751"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json",
+   "old": "18f2ba0fa936ee83f9446851582b708d502975bdd9cd957d491b950344815feb",
+   "new": "18fae4b795870d8ea0b23826a419f79a113cd8200d9c0c1d42458a36819c2ab6"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean": {
+   "before": "7fd56e5f4868d9cbac8b00ea097b4105ae93b784c4cbff6825843e1377ffbd7c",
+   "after": "4a8d2875d825a040678aa4e88000edb7f14818902d5344e482d9de4d07007751"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean": {
+   "before": "18f2ba0fa936ee83f9446851582b708d502975bdd9cd957d491b950344815feb",
+   "after": "18fae4b795870d8ea0b23826a419f79a113cd8200d9c0c1d42458a36819c2ab6"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-holonomy/REPORT.json": {
+   "before": "e87bf05165084d205712297995937a3c5f2f8882cd996195d48352ca73265cba",
+   "after": "adb7b85866c092821ff63bf2a79c1f70ae6306fd4edfec5e081c3bb4b906961d"
+  }
+ },
+ "master_text": {
+  "2_curation": [],
+  "2_curation_note": "None. bbsprop:pp stays open and unmarked; the findings go to the row with T-bbs-s7-pp, see 6_roadmap.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.DualDomain\n",
+    "new": "import GX.BBS.DualDomain\nimport GX.BBS.HolonomyPairMatrix\nimport GX.BBS.HolonomyPair\n"
+   }
+  ],
+  "4_strict_docstrings": "None. GX/BBS/DualDomain.lean, SCOPE (b), stays true.",
+  "5_kb": [
+   {
+    "title": "Time orientation of AdS in 2 × 2 matrices: v at p is future iff det(p z, v z) ≥ 0 for every z",
+    "kind": "pattern",
+    "body": "GX/BBS/HolonomyPairMatrix.lean, GX.kTime_nonneg_iff, for p in X₋₁ = {det = 1} and a causal tangent vector v. The condition is invariant under x ↦ A x B⁻¹, so SL(2, ℝ) × SL(2, ℝ) acts in kGroup (−1) 2 (GX.adsLR_mem_kGroup, GX.adsLRHom) without a path to the identity and without generators. The null vector over a pair of points of ℝP¹ is GX.kNull ξ η, with GX.kPolar_kNull and GX.adsLR_kNull."
+   },
+   {
+    "title": "The cyclic order of ℝP¹ without projective points: the sign of det(x, y) det(y, z) det(z, x)",
+    "kind": "pattern",
+    "body": "GX.cyclicDet in GX/BBS/HolonomyPairMatrix.lean: on vectors of ℝ², each occurs twice, so the sign does not depend on the representatives; 0 iff two points are equal; invariant under SL(2, ℝ). « x is on one side of the axis p, q » is the sign of cyclicDet p x q. An equality of orders written « 0 < … ↔ 0 < … » for all triples gives the negative and the zero cases, by exchanging two entries (GX.HolonomyPair.Attr.cyclic)."
+   },
+   {
+    "title": "Discreteness and hyperbolicity of a concrete free group in SL(2, ℝ): generators in an order of a division quaternion algebra",
+    "kind": "pattern",
+    "body": "GX.Pants in GX/BBS/HolonomyPair.lean. With the entries given by integers in the order of (2, 3) over ℚ, a bound on the matrices leaves finitely many elements, and |tr| ≤ 2 forces 2x² + 3y² = 6z², so ± the identity, by descent modulo 3 (GX.Pants.descent, GX.Pants.four_lt). Ping-pong (GX.Pants.word) is needed only for freeness and for the side of the axes. The three boundary loops of the pair of pants are a, b, ab⁻¹, not ab: check the sign, tr a · tr b · tr(third) < 0."
+   }
+  ],
+  "6_roadmap": {
+   "title": "No correction: the title of T-bbs-s7-pp-holonomy is what is proved; it can be set done after the edits.",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "steps 1, 2 and 5) [r]. CAN START NOW, beside the two others;",
+     "new": "steps 1, 2 and 5) [r]. RESULT (2026-12-28, audit AUDIT-1): true as titled, GX/BBS/HolonomyPairMatrix.lean and GX/BBS/HolonomyPair.lean: GX.HolonomyPair Γ I is (H1)–(H4), GX.HolonomyPair.nonempty_quadricData the theorem, GX.HolonomyPair.QuadricData its conclusion, with .toDualDomainData, .nonempty_Omega (I = ∅ allowed), .axis_mem_Omega, .one_lt_axes; GX.HolonomyPair.IsEnd.rays: neither ray is empty. The stabiliser of the axis and the different axes are proved from « one side » and « c_i not conjugate to c_k, c_k⁻¹ ». Instance: GX.Pants.pantsPair, a pair of pants, h_l = h_r, two of its three boundary loops. Each field was checked by hand on compact surfaces and numerically on two one-holed tori that are not conjugate and on pairs of pants, the loops with both orientations; it is not proved that surfaces have them (OQ-215). No label is certified. What follows is the text before the proof. CAN START NOW, beside the two others;"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "T-bbs-s7-pp-holonomy allows I = ∅.",
+     "new": "T-bbs-s7-pp-holonomy allows I = ∅, and GX.HolonomyPair.QuadricData.nonempty_Omega gives Ω̂ ≠ ∅ in every case. FINDINGS OF THAT TARGET for the row: that S is compact, and that μ_l, μ_r are taken for one orientation of S, is not said (l.3182–3194) and is used; l.3206 is for γ ≠ 1, and a parenthesis is missing there."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "the hypotheses are the output of T-bbs-s7-pp-holonomy, not imported.",
+     "new": "the hypotheses are the output of T-bbs-s7-pp-holonomy, GX.HolonomyPair.QuadricData and GX.HolonomyPair.IsEnd of GX/BBS/HolonomyPair.lean, to be imported."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "a free group of rank 2 in SL(2, ℝ), of a pair of pants or of a one-holed torus, h_l = h_r at least, two representations that are not conjugate if possible",
+     "new": "with two representations that are not conjugate, of the free group of rank 2 as the group of a one-holed torus, c the commutator"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "The hypotheses of T-bbs-s7-pp have to be seen on a surface with χ(S) < 0.",
+     "new": "NARROWED 2026-12-28 (AUDIT-1 of T-bbs-s7-pp-holonomy): the case h_l = h_r is done, GX.Pants.pantsPair, a pair of pants with two of its three boundary loops, and T-bbs-s7-pp can take its instance there; what is left is a pair that is not conjugate, not needed for the row. A third loop for pantsPair would be a b⁻¹, a = gen true, b = gen false, of trace −14. A pair of pants whose metrics have the same three lengths has h_l conjugate to h_r, so the one-holed torus is the surface to take. GX.Pants.word (ping-pong) is for the intervals of pantsPair. The hypotheses of T-bbs-s7-pp have to be seen on a surface with χ(S) < 0."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "\"T-bbs-s7-pp-holonomy\", \"T-bbs-s7-pp-ends\", \"T-bbs-s7-pp-instance\"]",
+     "new": "\"T-bbs-s7-pp-holonomy\", \"T-bbs-s7-pp-ends\"]"
+    }
+   ],
+   "note": "The fourth pair changes the title of T-bbs-s7-pp-instance, the sixth takes it out of the depends of T-bbs-s7-pp, pantsPair being an instance for the assembly. If the master keeps it as a dependency, leave out the sixth. The first part of its old title, « h_l = h_r at least », is met here."
+  },
+  "decision": "None. OQ-215 as written says what the fields say."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean: the edits are in docstrings and in the report. AUDIT-2 is the second reading."
+}

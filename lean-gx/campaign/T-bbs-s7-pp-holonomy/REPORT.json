@@ -1,0 +1,148 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-pp-holonomy",
+ "files": [
+  "scaffold/GXScaffold/BBS/HolonomyPairMatrix.lean",
+  "scaffold/GXScaffold/BBS/HolonomyPair.lean"
+ ],
+ "sha256": {
+  "HolonomyPairMatrix.lean": "18fae4b795870d8ea0b23826a419f79a113cd8200d9c0c1d42458a36819c2ab6",
+  "HolonomyPair.lean": "4a8d2875d825a040678aa4e88000edb7f14818902d5344e482d9de4d07007751"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "graduation_copy": "compiled with GXScaffold -> GX under -DwarningAsError=true, then imported together with all of GX: no name clash, no warning",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "tex_lines": [
+    3182,
+    3214
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.HolonomyPair",
+    "GX.HolonomyPair.nonempty_quadricData",
+    "GX.HolonomyPair.QuadricData",
+    "GX.HolonomyPair.IsEnd",
+    "GX.HolonomyPair.IsBeside",
+    "GX.HolonomyPair.QuadricData.toDualDomainData",
+    "GX.HolonomyPair.QuadricData.nonempty_Omega",
+    "GX.HolonomyPair.QuadricData.axis_mem_Omega",
+    "GX.HolonomyPair.QuadricData.one_lt_axes",
+    "GX.HolonomyPair.IsEnd.one_lt_axes",
+    "GX.HolonomyPair.IsEnd.mem_zpowers_of_axis",
+    "GX.HolonomyPair.mem_zpowers_of_fix",
+    "GX.HolonomyPair.conj_not_mem",
+    "GX.HolonomyPair.IsEnd.rays",
+    "GX.Pants.pantsPair",
+    "GX.Pants.nonempty_quadricData_pantsPair"
+   ],
+   "hypotheses": [
+    {
+     "paper": "S with two hyperbolic metrics with geodesic boundary (l.3182-3187)",
+     "here": "replaced",
+     "note": "fields (H1)-(H4) of GX.HolonomyPair, on h_l and h_r alone; OQ-215"
+    },
+    {
+     "paper": "(H1) discrete",
+     "here": "weaker",
+     "note": "finite_bounded: for every C finitely many gamma with BOTH lifts of entries <= C; for a surface it holds for h_l alone"
+    },
+    {
+     "paper": "(H2) hyperbolic off 1, three distinct attracting points on both sides",
+     "here": "weaker",
+     "note": "the three points are asked on the left only; the right follows by (H3)"
+    },
+    {
+     "paper": "(H3) one cyclic order",
+     "here": "same",
+     "note": "for all three gammas the triple is positively ordered on the left iff on the right; coincidences on one side are then coincidences on the other"
+    },
+    {
+     "paper": "(H4) other attracting points strictly on one side of the axis of c_i",
+     "here": "same",
+     "note": "side, for h_l, for every gamma outside <c_i>; for h_r it follows by (H3)"
+    },
+    {
+     "paper": "(H4) <c_i> the stabiliser of the axis",
+     "here": "derived",
+     "note": "mem_zpowers_of_fix, from side"
+    },
+    {
+     "paper": "(H4) axes of g c_i g^-1 and c_k distinct, i != k",
+     "here": "derived",
+     "note": "conj_not_mem, from eq_of_conj: c_i and c_k^(+-1) are not conjugate"
+    },
+    {
+     "paper": "equal lengths (l.3186)",
+     "here": "same",
+     "note": "length_eq: tr^2 of h_l c_i and h_r c_i equal"
+    },
+    {
+     "paper": "boundary loop not contractible",
+     "here": "explicit",
+     "note": "c_ne_one"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.3182-3194: two words are missing. That S is compact is not said: if S had a cusp, the loop around it would be parabolic, against (H2). An orientation of S is implied, h_l and h_r having values in PSL(2,R), but not that mu_l and mu_r are taken for the same one: with the opposite one for mu_r the cyclic order is reversed and no choice of signs gives B >= 0 on Lambda. A precision, not an error. By hand; checked on two one-holed tori.",
+    "REMARK, not an error, the text asks for it (l.3186) and uses it (l.3258-3260): l.3186: 'the same length' is also what keeps the rays from being empty: with different lengths c_i multiplies u/v by L_l/L_r != 1, so u/v has infimum 0 and supremum infinity on the limit set and both rays of l_1 are empty. By hand; the converse is proved (IsEnd.rays).",
+    "l.3206: 'for gamma in pi_1(S)' is to be read gamma != 1; the identity has no attracting point. A parenthesis is missing in the formula.",
+    "NOT ON THE TEXT, on the note N74 (the text has nothing on it, l.3271-3285 uses the normal evolution): the unlinked axes have B(a,a') > 1 by a shorter argument than the relation of Ptolemy of N74 section 1, step 5: a point w of the second axis has y_1 +- x_0 of one strict sign in the frame of the first, so B(a,w)^2 >= t^2 - y_2^2 = 1 + y_1^2 - x_0^2 > 1."
+   ],
+   "questions": [
+    "OQ-215 stays: may (H1)-(H4) stand for the surface and its two metrics? Reading taken: yes, as the fields of a structure, each with the textbook fact it is. Nothing here decides it."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.Pants.pantsPair : HolonomyPair (FreeGroup Bool) Bool meets all hypotheses at once: generators diag(3+2s,3-2s) and [[3+4s,-6s],[2s,3-4s]], s = sqrt 2, axes (0,infinity) and (1,3), h_l = h_r, I = two boundary loops, so also eq_of_conj and one_lt_axes are not vacuous. (H4) by ping-pong on reduced words; (H1), (H2) because the matrices are in an order of the quaternion algebra (2,3) over Q, a division algebra (descent)."
+ ],
+ "hypotheses_tested_by_hand": {
+  "true_of_surfaces": "Yes, each. For a pair of pants with its three loops: the universal cover is on one side of each boundary line, the limit set is in the closed arc on that side, and gamma outside <c_i> shares no fixed point with c_i (discrete, c_i primitive). Different boundary components are not freely homotopic, S not being an annulus. I may be a part of the boundary, or empty (closed S).",
+  "enough": "Yes, proved.",
+  "empty_ray": "No pair with (H1)-(H4) has one: IsEnd.rays, 0 < m <= u/v <= M."
+ },
+ "proved": [
+  "the whole title, and: Omega not empty, l_2 in Omega, both rays not empty, the conclusion as a GX.DualDomainData, an instance with chi < 0"
+ ],
+ "not_proved": [
+  "that holonomies of hyperbolic metrics have (H1)-(H4)",
+  "that the quotient by the instance is a pair of pants and its two loops boundary components (by hand)",
+  "the third boundary loop of the instance, a b^-1 of trace -14 by hand",
+  "an instance with h_l, h_r not conjugate"
+ ],
+ "for_consumers": {
+  "T-bbs-s7-pp-ends": "Take Q : D.QuadricData. Q.toDualDomainData gives Omega/Gamma. (Q.isEnd i) has rho_c = g gamma_zeta g^-1 with zeta > 0, epsilon = +-1, 0 < m; in the frame g^-1 the vectors of Lambda are r(0,(1,+-e2)) or beside the axis (IsBeside). The two open rays in this frame are (cosh s, eps sinh s e1) for e^(2s) < m and the opposites for M < e^(2s); m, M are bounds, not the exact inf and sup of u/v, so the rays are open sub-rays of l_1 inside the dual condition. Conversion to the parameter m in ]-1,1[ of adsBTZWedge is left. Disjointness input: Q.one_lt_axes.",
+  "T-bbs-s7-pp-instance": "the case h_l = h_r is done here with two boundary loops; left, if wanted: a pair that is not conjugate, (H3) by comparing words; GX.Pants.word (ping-pong) is reusable for another pair of generators with the same intervals."
+ },
+ "extra_decls": [
+  "GX.adsLRHom",
+  "GX.adsLR_mem_kGroup",
+  "GX.kTime_nonneg_iff",
+  "GX.kMat",
+  "GX.det_kMat",
+  "GX.kNull",
+  "GX.kPolar_kNull",
+  "GX.adsLR_kNull",
+  "GX.adsLR_slDiag",
+  "GX.exists_eq_kNull",
+  "GX.isAttracting_or_of_eigen",
+  "GX.exists_isAttracting",
+  "GX.eq_or_eq_neg_of_pslMk_eq"
+ ],
+ "kb_proposals": [
+  "Time orientation of AdS in matrices: a causal tangent vector v at p in {det = 1} is future iff det(p z, v z) >= 0 for all z in R^2; so x -> a x b^-1 preserves it with no path or generators (GX.kTime_nonneg_iff).",
+  "Cyclic order on RP^1 without projective points: the sign of det(x,y)det(y,z)det(z,x) on vectors.",
+  "Hyperbolicity and discreteness of a concrete free group in SL(2,R): put the generators in an order of a division quaternion algebra; |tr| <= 2 is then excluded by parity and descent, and ping-pong is only needed for the side of the axes."
+ ],
+ "notes": "No label marked. HolonomyPair.lean imports GX.BBS.DualDomain and HolonomyPairMatrix: graduate the two files together, Matrix first."
+}

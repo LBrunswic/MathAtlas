@@ -1,0 +1,163 @@
+{
+ "target": "T-bbs-s7-pp-instance",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not certified, not marked, status partial in the REPORT: right. The file gives instances of GX.HolonomyPair (hypotheses unchanged, imported) and nothing new on the statement."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "graduation copy of HolonomyPairMatrix, HolonomyPair, DualDomainEnds, HolonomyPairTorus in this order (GXScaffold → GX) over a link copy of the built GX, -DwarningAsError=true, cores 6-11: no message, 1 min; again with every docstring edit below. collectAxioms on the 168 constants of the module: propext, Classical.choice, Quot.sound. Header 5465 characters before the edits; no other GX.Torus or GX.HolonomyFamily in the package; no name starting with not_."
+ },
+ "scope": "The closer wrote HolonomyPairTorus.lean and the REPORT only. The other changed files of the tree belong to other targets.",
+ "checks": {
+  "fields": "torusPair p q has only the hypothesis bd p = bd q beside Params. finite_bounded from h_l alone (stronger than the field); hyperbolic_left/right for every γ ≠ 1; exists_three by A, A⁻¹, B; cyclic for all triples; c = commutator, c_ne_one; side for all γ, γ′ off ⟨c⟩, for h_l as the field asks; eq_of_conj void, one loop; length_eq by trace_loop. No field is met by an empty premise except eq_of_conj, disclosed.",
+  "trace": "Recomputed: tr[A, B] = 2 − (t − 1/t)²(s − 1/s)²/4. (3, 7): (8/3)(48/7) = 128/7; (15/7, 11): (176/105)(120/11) = 128/7; trace 2 − 4096/49 = −3998/49. (t − 1)(s − 1) = 12 and 80/7. Traces of the first generator 10/3 and 274/105.",
+  "numerical": "All reduced words of length ≤ 7 for (3, 7), (15/7, 11), (7, 3): |tr| ≥ 2.6 (≥ 3.33 for the first), all attracting points off the axis of the loop on one side of it, 198386 random triples of words of length ≤ 5 in one cyclic order for the pair of examplePair: none reversed.",
+  "parameters": "(t − 1)(s − 1) > 2 iff (t − 1/t)(s − 1/s) > 4, since (t² − 1)(s² − 1) − 4ts = (ts − t − s − 1)(ts + t + s − 1) (compiled): so Params has every one-holed torus with a pair of generators with perpendicular axes, and for each p a one-parameter family of q.",
+  "not_conjugate": "torusPair_ne_conj is for g in PSL(2, ℝ). An orientation-reversing g is excluded too: trSq_ne, and conjugation by GL(2, ℝ) keeps tr²; compiled in a probe for every P of GL(2, ℝ), up to sign, 12 lines. The header says « and by trSq in PGL(2, ℝ) », true, not a Lean statement; made explicit.",
+  "nonempty_singularSpacetime_torusPair": "For all p, q with bd p = bd q, p = q included. It is HolonomyPair.nonempty_singularSpacetime with the two lines not empty and disjoint; the classes future and past are fields of SingularSpacetime.",
+  "cyclic": "HolonomyFamily.cyclic: any group, T preconnected, each γ continuous, (H2) at every parameter; nothing hidden, not vacuous (Torus.cyclic uses it on Params, convex). The proof idea of the header is right: attrMat = 2τ(M − λ⁻¹); a common fixed point gives a commutator with eigenvalue 1, so 1 by (H2); for commuting elements « one attracting point » and « attracting point of the inverse » are two closed conditions, exactly one of which holds.",
+  "by_hand": "One-holed torus: the axes 0, ∞ and −1, 1 cross, ⟨A, B⟩ is free and discrete with four disjoint intervals in the order A, B, A⁻¹, B⁻¹, whose gaps make one cycle: one end, genus 1. The loop is primitive and generates the stabiliser of its axis (planeDet_loop_neg), with the whole limit set on one side: it is the whole boundary. True. SCOPE (d), a pair of pants with its three loops: true, three lengths and the orientation determine h up to conjugation, and (H3) fixes the orientation."
+ },
+ "H3_for_surfaces": "Could HolonomyFamily.cyclic prove (H3) for actual surfaces? Yes in principle [r]. For two metrics A, B on S with one orientation one needs: (1) a connected family of GeodesicBoundaryStructure on S from A to B; the boundary lengths may vary along it; (2) holonomies chosen continuously in it, for each loop: conjugation is harmless, PSL(2, ℝ) being connected and cyclicDet invariant; (3) (H2) at each parameter, which is the clause hyperbolic of GX.HyperbolicHolonomyInput; (4) a lift to SL(2, ℝ), or the theorem for PSL(2, ℝ): attrMat(−M) = attrMat(M), so its proof needs no lift. Only (1) with (2) is new: the connectedness of the Teichmüller space of S with geodesic boundary, by Fenchel–Nielsen or, better here, shear coordinates (a convex set of parameters, each element a product of non-negative matrices, hence hyperbolic). A straight path between the two metric tensors is not hyperbolic, so uniformisation would be needed to use it. Nothing of this is in the library or in mathlib. For T-bbs-s7-pp-surface: keep the clause cyclicOrder as a cited theorem; to replace it by « connected » would be another citation, no cheaper; to prove it, this is the shortest way seen, three dispatches or more [c].",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean:46-48",
+   "what": "The proof of (H4) says that four steps give c⁻¹ξ on the first arc. That is for ξ in the interval of A; from the interval of B they give c ξ (gap_nonpos_of_lim treats both).",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean:39",
+   "what": "The intervals are said to be the isometric circles of A, A⁻¹, B, B⁻¹. A has no isometric circle in the half-plane model; it is for the norm of ℝ² (disc model at i), and the interval of A is bounded by that of A⁻¹.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean:67-70",
+   "what": "What excludes an orientation-reversing conjugation is said in five words, and SCOPE (b), (c) can say how large the family is and which tori are isometric.",
+   "fix": "lean_edits[2], lean_edits[3]; optional"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean",
+   "old": "the isometric circles of `A`, `A⁻¹`, `B`, `B⁻¹`; disjoint iff\n`(t − 1)(s − 1) > 2` (used: if).",
+   "new": "bounded by the isometric circles of `A⁻¹`, `A`,\n`B⁻¹`, `B` for the norm of `ℝ²`; disjoint iff `(t − 1)(s − 1) > 2` (used: if)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean",
+   "old": "after four steps `c⁻¹ξ` is on the first arc again, with norm divided by\n`√κ` at least. But `det(ξ, c ξ)` does not change:",
+   "new": "after four steps `c⁻¹ξ` is on the first arc again, with norm divided by\n`√κ` at least (this is for `ξ` in the interval of `A`; from that of `B` the four steps give `c ξ`). But `det(ξ, c ξ)` does not change:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean",
+   "old": "in `PSL(2, ℝ)` (and by `trSq` in `PGL(2, ℝ)`). That the two\n  tori are not isometric by a map that changes the marking is not proved. For `q = (s, t)`, `p = (t, s)` they are isometric.",
+   "new": "in `PSL(2, ℝ)`. An element of determinant\n  `−1` does not conjugate them either: it keeps `tr²`, so `trSq_ne` excludes it (not stated). That the two tori are not\n  isometric by a map that changes the marking is not proved. For `q = (s, t)`, `p = (t, s)` they are isometric; by hand, for\n  no other `q ≠ p`: the shortest simple closed geodesic off the boundary has the eigenvalue `min(t, s)`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean",
+   "old": "Only pairs of generators with perpendicular axes: a family with two parameters,",
+   "new": "Only pairs of generators with perpendicular axes (all of them: `(t − 1)(s − 1) > 2` iff `bd p > 4`, that is, iff the\n  trace of `loop` is `< −2`, by hand): a family with two parameters,"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-instance/REPORT.json",
+   "old": "fdcf7c9c62fa768ee0cb8a95991bc70aa8a1fc43fd4f801c5dfb67d99bcc583c",
+   "new": "d8309bf20c3fcb03ca6933c9192dd5fae2b09add7e0cf806ef886706e25a7ba7"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-instance/REPORT.json",
+   "old": "the two tori are not isometric by a map that changes the marking (for q = (s, t) they are isometric)",
+   "new": "the two tori are not isometric by a map that changes the marking (for q = (s, t) they are isometric; by hand, for no other q ≠ p)"
+  }
+ ],
+ "edits_note": "Docstrings only; compiled with them, as a graduation copy. The report edit 0 is the sha256 of the edited file: apply all four lean_edits or recompute it.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HolonomyPairTorus.lean": {
+   "before": "fdcf7c9c62fa768ee0cb8a95991bc70aa8a1fc43fd4f801c5dfb67d99bcc583c",
+   "after": "d8309bf20c3fcb03ca6933c9192dd5fae2b09add7e0cf806ef886706e25a7ba7"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-instance/REPORT.json": {
+   "before": "056a6d0eedb4775975056f917ce15260b3e394eedb04cc924413f73bc861af9d",
+   "after": "7a8b89ed2a84ab2d26e8a458d4a510c95d1c0483a3f96b8cd52d880038a7bde2"
+  }
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"T-bbs-s7-pp (planned): the BTZ construction over a convex core (§ 7.3), not the surgery of § 7.2. The convex domain Ω and the face F (l.3196–3199, l.3262–3263) would be named cited inputs, not recorded yet; the quotient Ω/π₁(S) and the isometry with M(γ₁, γ₂) near its rays (l.3287–3293) are not in Lean. The last step is, for any AdS spacetime without singular point and any family of such isometries, under two conditions of separation still to be proved for Ω/π₁(S) (GX/BBS/AdjoinLines.lean); the neighbourhoods of an open half of a line in the model, and the isometry that a local isomorphism of the wedge U(c) induces on them, are in GX/BBS/AdSBTZRay.lean; a model of this kind is too, ℬ of § 3.7 with the charts along its two lines (GX/BBS/AdSBTZLineChart.lean, GX/BBS/AdSBTZSingular.lean)\"\nnotes = \"",
+    "new": "lean_proved_override = \"partial\"\nblocked_on = \"OQ-215, the author: may S and its two metrics enter the statement by their holonomies, with (H1)–(H4) as hypotheses? No other proof is missing for the statement in h_l, h_r (GX.HolonomyPair.nonempty_singularSpacetime)\"\nextra_lean_files = [\"GX/BBS/DualDomainEnds.lean\", \"GX/BBS/HolonomyPairTorus.lean\", \"GX/BBS/HolonomyPair.lean\", \"GX/BBS/HolonomyPairMatrix.lean\", \"GX/BBS/DualDomain.lean\", \"GX/BBS/AdSBTZRay.lean\", \"GX/BBS/AdjoinLines.lean\"]\ndecls = [\"GX.HolonomyPair.nonempty_singularSpacetime\", \"GX.HolonomyPair\", \"GX.HolonomyPair.SingularSpacetime\", \"GX.HolonomyPair.nonempty_quadricData\", \"GX.HolonomyPair.QuadricData.printed\", \"GX.HolonomyPair.QuadricData.adjoin\", \"GX.HolonomyPair.QuadricData.isSeparated\", \"GX.HolonomyPair.QuadricData.translates\", \"GX.HolonomyPair.QuadricData.dual_nonneg_iff\", \"GX.HolonomyPair.QuadricData.rayBound_mem\", \"GX.HolonomyPair.QuadricData.smul_halfLine_mem_frontier\", \"GX.HolonomyPair.QuadricData.tendsto_rayPt\", \"GX.DualDomainData.printed\", \"GX.AdjoinLinesData.printed\", \"GX.adsBTZRay_printed\", \"GX.Torus.nonempty_singularSpacetime_torusPair\", \"GX.Torus.torusPair\", \"GX.Torus.torusPair_ne_conj\", \"GX.HolonomyFamily.cyclic\", \"GX.Pants.nonempty_singularSpacetime_pantsPair\"]\npaper_findings = [\"l.3266–3267, 3287–3292: the ray r(c) is given with its vertex p, the dual point of the face F. The rays to adjoin are the open ones: beyond p the points of l₁ are not in Ω ∪ r(c), so l.3291–3292 does not hold at p. If μ_l = μ_r, all the rays have the same vertex in AdS_{3,+}, a fixed point of π₁(S). By hand; proved: the closed ray is exactly the set of the points of its half of l₁ dual to support planes along l₂, and it has a vertex (dual_nonneg_iff, rayBound_mem). The statement is not touched.\", \"l.3287–3293: that M̂ is Hausdorff is not discussed. It needs two conditions, and both hold (isSeparated).\", \"l.3281–3285: U(c) ∩ U(d) = ∅ is said for the future rays, from the injectivity of the normal evolution. That U(c) does not meet the analogous set of a past ray, of the same loop or of another, is needed too and is not said; it is true (translates).\", \"l.3227–3231: the map Φ is said to be injective for t ∈ [0, π/2]. At t = π/2 it is v for every x of a face, at t = 0 it is x for every support plane at x; the proof uses ]0, π/2[ only. By hand; what [bb_wick] prints was not checked.\", \"l.3247–3248, « each boundary component of M »: M = Ω/π₁(S) has no boundary; the boundary components are those of S, as in l.3254–3255.\", \"l.3273 and l.3292: Ω(γ₁, γ₂) and M(γ₁, γ₂) are not defined; l.3141–3158 define Ω₀, M₀(γ₁, γ₂), M̂₀(γ₁, γ₂), and l₁ is in the last one; for r₋(c) the past version of them is to be read.\", \"l.3196, « convex », not used by the proposition: Ω as l.3217 defines it is not convex when there is a boundary component: x ∈ Ω near a point of r(c) and x′ ∈ Ω near one of r₋(c) have −⟨x, x′⟩ < −1, and neither projective segment between them stays in Ω. By hand.\"]\nnotes = \"Partial. PROVED (T-bbs-s7-pp-domain, -model, -adjoin, -holonomy, -ends, -instance, 2026-12-28; GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime), without any of the theorems cited on Ω: for homomorphisms h_l, h_r : Γ → PSL(2, ℝ) and loops c_i, i ∈ I, with the properties (H1)–(H4) of the holonomies of two hyperbolic metrics with geodesic boundary and equal boundary lengths (the fields of GX.HolonomyPair), Λ, Ω ≠ ∅ and M = Ω/Γ are defined as in l.3205–3217, and there is a Hausdorff singular AdS spacetime M̂, M embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each i, every singular line is a connected part of one of these, and there is no interaction. LEFT: S, μ_l, μ_r are not in the statement, and that their holonomies have (H1)–(H4) is textbook matter, neither proved nor stated in Lean (OQ-215). READINGS: « boundary component of M » is one of S, and I is to be all of them (the theorem allows any part, or none); Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT COVERED: M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCES: pairs h_l, h_r of one-holed tori that are not conjugate, with one boundary length, a family with two parameters for h_l and one more for h_r, I the one boundary loop, one future and one past line (GX/BBS/HolonomyPairTorus.lean, GX.Torus.nonempty_singularSpacetime_torusPair; that the quotients are one-holed tori and the loop their whole boundary is said by hand); a pair of pants, h_l = h_r, two of its three boundary loops, four singular lines. "
+   }
+  ],
+  "2_note": "INSTEAD of the pair of T-bbs-s7-pp-ends/AUDIT-1.json, same old string: that text with this file, four declarations and the instances added. Still lean_proved_override = \"partial\". If T-bbs-s7-pp-surface graduates in the same pass, its audit has the last word on blocked_on and on LEFT.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.DualDomain\n",
+    "new": "import GX.BBS.DualDomain\nimport GX.BBS.HolonomyPairMatrix\nimport GX.BBS.HolonomyPair\nimport GX.BBS.DualDomainEnds\nimport GX.BBS.HolonomyPairTorus\n"
+   }
+  ],
+  "3_note": "The four modules together; INSTEAD of the pairs of the two other targets, which have the same old string.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainEnds.lean",
+    "old": "which part of `∂Ω` is `∂₊Ω`; an instance with `h_l`, `h_r` not conjugate.",
+    "new": "which part of `∂Ω` is `∂₊Ω`. An instance with `h_l`, `h_r`\n  not conjugate, `I` the whole boundary of a one-holed torus: `GX.BBS.HolonomyPairTorus`."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/HolonomyPair.lean",
+    "old": "for `a = gen true`, `b = gen false`. And `h_l = h_r`.",
+    "new": "for `a = gen true`, `b = gen false`. And `h_l = h_r`; pairs that are\n  not conjugate, with the whole boundary, are in `GX.BBS.HolonomyPairTorus`."
+   }
+  ],
+  "4_note": "On the scaffold files, before they are moved; compiled. sha256 after: DualDomainEnds 5c97c0c18e2f3845a4ed5c624039b76ff74cf924a6963d0ca84091b078b19d1d, HolonomyPair 26cc183e659695991920624e15a7128b182ccef81bdb276140cf5a8cbf4ad917.",
+  "5_kb": [
+   {
+    "title": "One cyclic order of attracting points for two representations: join them by a connected family",
+    "body": "If h_p : Γ → SL(2, ℝ), p in a connected space, is continuous in p for each γ, and every γ ≠ 1 is hyperbolic for every p, then the attracting points of any two members have the same cyclic order (GX.HolonomyFamily.cyclic). No comparison of words and no intervals. The attracting point enters by 2τ(M − λ⁻¹), τ the trace, λ the large eigenvalue (attrMat): it is continuous in M and the same for M and −M, so the theorem would hold for families in PSL(2, ℝ) without a lift."
+   },
+   {
+    "title": "A matrix of SL(2, ℝ) that takes a closed interval of the circle in its interior is hyperbolic: read the signs in the basis of the ends",
+    "body": "GX.Torus.four_lt_of_interval. In the basis of the two ends of the interval the four entries have one sign, so a d = 1 + b c > 1 and |a + d| > 2. No eigenvector, no limit. With ping-pong it gives that every cyclically reduced word is hyperbolic (GX.Torus.four_lt)."
+   },
+   {
+    "title": "Ping-pong with reduced words of a free group: ask that L ++ [z] is reduced",
+    "body": "GX.Torus.word: if L ++ [z] is reduced, L takes the closed interval of z in that of the first letter of L ++ [z]. One hypothesis for the last letter, the empty word, and cyclically reduced words (z the first letter; FreeGroup.IsCyclicallyReduced). For a point ξ off the open intervals, start with z · ξ."
+   },
+   {
+    "title": "One-holed tori with two parameters in SL(2, ℝ): generators with perpendicular axes",
+    "body": "A = diag(t, 1/t), B of axis −1, 1 and eigenvalue s: tr [A, B] = 2 − (t − 1/t)²(s − 1/s)²/4 (GX.Torus.trace_loop). The four intervals of ping-pong are disjoint iff (t − 1)(s − 1) > 2, iff the trace is < −2; the condition is convex (convex_adm), so the family is connected. Rational examples with one boundary length: (3, 7) and (15/7, 11)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "New file GX/BBS/HolonomyPairInstance.lean.",
+    "new": "RESULT (2026-12-28, audit AUDIT-1): proved, GX/BBS/HolonomyPairTorus.lean: GX.Torus.torusPair p q, for p = (t, s) and q with t, s > 1, (t − 1)(s − 1) > 2 and (t − 1/t)(s − 1/s) the same for both: the two generators of the free group go to diag(t, 1/t) and to B of axis −1, 1 and eigenvalue s; I = one loop, the commutator, of trace 2 − (t − 1/t)²(s − 1/s)²/4. For p ≠ q, h_l and h_r are not conjugate (torusPair_ne_conj; by tr² no element of determinant −1 conjugates them either). M̂ exists for each (nonempty_singularSpacetime_torusPair). In numbers (examplePair): (3, 7) and (15/7, 11), trace −3998/49. By hand: the quotient is a one-holed torus and the loop its whole boundary. (H3) is a theorem without ping-pong, GX.HolonomyFamily.cyclic: two members of a connected continuous family of representations in SL(2, ℝ), all of whose non-trivial elements are hyperbolic, have one cyclic order. Ping-pong for every topological type is not done; not needed for the row. No label is certified. The file name was to be GX/BBS/HolonomyPairInstance.lean."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The input must be true (by hand, with a textbook reference for each part), not empty, and no stronger than the textbook.",
+    "new": "The input must be true (by hand, with a textbook reference for each part), not empty, and no stronger than the textbook. (H3) BY A PATH OF METRICS (AUDIT-1 of T-bbs-s7-pp-instance) [r]: GX.HolonomyFamily.cyclic (GX/BBS/HolonomyPairTorus.lean) gives the clause on the cyclic order from the clause on hyperbolic elements and one fact more: the hyperbolic metrics with geodesic boundary on S, for one orientation, their boundary lengths free, are connected by families whose holonomies are continuous on each loop. That fact is the connectedness of the Teichmüller space of S (Fenchel–Nielsen or shear coordinates), in no library here: it is no cheaper than the clause as cited, which is to be kept; to prove the clause it is the shortest way seen, three dispatches or more [c]."
+   }
+  ],
+  "6_status": "T-bbs-s7-pp-instance: done after graduation, never with --evidence. Its title: take the pair of T-bbs-s7-pp-holonomy/AUDIT-1.json (« with two representations that are not conjugate … »), which is what is proved; the old title is met too. Both pairs here were applied in a copy after all the pairs of the audits of -holonomy and -ends: each old string occurs once, before and after them, and the TOML is valid. T-bbs-s7-pp needs nothing more from here.",
+  "7_register": [],
+  "7_note": "No DEC row; OQ-215 is not touched."
+ },
+ "graduation": "HolonomyPairMatrix, HolonomyPair, DualDomainEnds, HolonomyPairTorus together, in this order.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean written: docstring and report edits only, compiled."
+}

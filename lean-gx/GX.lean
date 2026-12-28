@@ -201,6 +201,11 @@ import GX.BBS.AdSBTZSingular
 import GX.BBS.AdjoinLines
 import GX.BBS.AdSBTZRay
 import GX.BBS.DualDomain
+import GX.BBS.HolonomyPairMatrix
+import GX.BBS.HolonomyPair
+import GX.BBS.DualDomainEnds
+import GX.BBS.HolonomyPairTorus
+import GX.BBS.SurfacePair
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf

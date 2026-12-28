@@ -1355,3 +1355,19 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1350](entries/1350-the-domain-dual-to-a-limit-set-need-not.md) | pattern | The domain dual to a limit set need not be convex, and may be empty |
 | [1351](entries/1351-the-type-of-the-bound-variable-in-q-for.md) | pattern | The type of the bound variable in {q | …} for a set of points of kModel |
 | [1352](entries/1352-to-embed-a-neighbourhood-of-a-ray-of-les.md) | pattern | To embed a neighbourhood of a ray of ℬ, less the line, in a quotient of a domain of AdS₃, use GX.existsUnique_isIsometricEmbedding_of_wedge |
+| [1353](entries/1353-time-orientation-of-ads-in-2-2-matrices.md) | pattern | Time orientation of AdS in 2 × 2 matrices: v at p is future iff det(p z, v z) ≥ 0 for every z |
+| [1354](entries/1354-the-cyclic-order-of-p-without-projective.md) | pattern | The cyclic order of ℝP¹ without projective points: the sign of det(x, y) det(y, z) det(z, x) |
+| [1355](entries/1355-discreteness-and-hyperbolicity-of-a-conc.md) | pattern | Discreteness and hyperbolicity of a concrete free group in SL(2, ℝ): generators in an order of a division quaternion algebra |
+| [1356](entries/1356-a-structure-of-facts-about-two-homomorph.md) | pattern | A structure of facts about two homomorphisms is not a named cited input |
+| [1357](entries/1357-unions-of-time-like-segments-from-space.md) | pattern | Unions of time-like segments from space-like lines to their dual lines are disjoint once B(a, a′) > 1 between the lines |
+| [1358](entries/1358-an-open-ray-cut-out-by-a-compact-set-of.md) | pattern | An open ray cut out by a compact set of null vectors: take its end as the sInf of the ratios |
+| [1359](entries/1359-to-compile-a-graduation-copy-of-scaffold.md) | pattern | To compile a graduation copy of scaffold files that import each other |
+| [1360](entries/1360-one-cyclic-order-of-attracting-points-fo.md) | pattern | One cyclic order of attracting points for two representations: join them by a connected family |
+| [1361](entries/1361-a-matrix-of-sl-2-that-takes-a-closed-int.md) | pattern | A matrix of SL(2, ℝ) that takes a closed interval of the circle in its interior is hyperbolic: read the signs in the basis of the ends |
+| [1362](entries/1362-ping-pong-with-reduced-words-of-a-free-g.md) | pattern | Ping-pong with reduced words of a free group: ask that L ++ [z] is reduced |
+| [1363](entries/1363-one-holed-tori-with-two-parameters-in-sl.md) | pattern | One-holed tori with two parameters in SL(2, ℝ): generators with perpendicular axes |
+| [1364](entries/1364-developing-maps-of-a-space-with-boundary.md) | pattern | Developing maps of a space with boundary: GX.LocalMaps asks for rigid local maps, not for open ones |
+| [1365](entries/1365-psl-2-acts-on-upperhalfplane-by-an-insta.md) | pattern | PSL(2, ℝ) acts on UpperHalfPlane by an instance of GX/BBS/SurfacePair.lean |
+| [1366](entries/1366-a-hyperbolic-surface-without-a-quotient.md) | pattern | A hyperbolic surface without a quotient by a group: glue two copies of a right-angled polygon in the coordinates (Re z, |z|²) |
+| [1367](entries/1367-a-cited-theorem-on-the-objects-of-the-te.md) | pattern | A cited theorem on the objects of the text: one Prop that quantifies over all of them, with what can be proved left out of it |
+| [1368](entries/1368-a-compact-surface-with-geodesic-boundary.md) | pattern | A compact surface with geodesic boundary: do not double it |
