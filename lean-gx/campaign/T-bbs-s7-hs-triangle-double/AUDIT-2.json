@@ -1,0 +1,106 @@
+{
+ "target": "T-bbs-s7-hs-triangle-double",
+ "also": "T-bbs-s7-hs-triangle-sphere",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "grade": "A",
+ "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+ "sha256": "4de5ae60fc6e170a8568d6b73a3653822e77ed40306f36739e87e16691259b42",
+ "labels": [
+  {
+   "label": "(research; l.2844-2848, l.2934; no label in the paper)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both titles are proved in full as the file stands. Nothing is marked, nothing is to be certified."
+  }
+ ],
+ "new_statements": {
+  "fold_map": "(t.map g).fold y = g • t.fold y, every SideTriangle, every g in SO0(1,2). No hypothesis.",
+  "exists_iso_fold": "Only the triangle T is assumed. One g and one psi for all clauses: those of exists_iso; foldC (psi y) = g • fold y on psi.source; target complement = {x : foldC x is on a ray of g(cone(-v0, v1, v2))}, an equivalence. foldC is two-to-one onto the lune except over its two sides, so the inverse image is the triangle doubled along its two sides through -v0, as the text says. Not vacuous: triangles exist for every angle in ]0, pi[, and the set left out is infinite (compiled).",
+  "mem_side_iff": "bary y 0 = 0 iff foldV y = b1 v1 + b2 v2 with b1, b2 >= 0; foldV y is never 0, so this is the geodesic arc. No hypothesis.",
+  "isSingLinePointVia_particle": "Every theta > 0, every t0. IsSingLinePointVia is the definition of record (an isomorphism near the point onto a part of e(Sigma), the point to the vertex); its Sigma is liftedSusp of coneApexDevData theta, whose HS-structure is the suspStructure of exists_iso (GX.GammaLinkCircle.DevData.toSingular_liftedSusp, checked). So it is the same Sigma_theta."
+ },
+ "collision_glue": "Serves T-bbs-s6-collision-glue. Compiled: for every continuous f on HS², f(foldC (psi y)) extends to a continuous function on all of Sigma, by f(g • fold y); and cos(ht x) is a function of foldC x, so every continuous function of the angle from the pole crosses the side [v1, v2]. For the static time t, which depends also on rho, the same formula is used at each rho. Still to do there, as REPORT.json says: e(psi) in the kappa-structures, the formula of the tube, Hausdorff.",
+ "second_title": [
+  {
+   "clause": "three elliptic apices of cone angles 2γ, 2(π − α₁), 2(π − α₂)",
+   "by": "HSTriangle.isApexLink, coneAngle_ellLink, angle_ofHyp, exists_angles_iff",
+   "ok": true
+  },
+  {
+   "clause": "none a regular point",
+   "by": "HSTriangle.link_not_isRegular",
+   "ok": true
+  },
+  {
+   "clause": "HS-sphere as in the key lemma, IsKeySphere",
+   "by": "HSTriangle.isRegularSphere, isKeySphere (angle 2γ)",
+   "ok": true
+  },
+  {
+   "clause": "Σ less [v₁, v₂] isomorphic to Σ_θ less a compact disc of ℍ²₋",
+   "by": "exists_iso, mem_side_iff, side_subset_hypPart",
+   "ok": true
+  },
+  {
+   "clause": "Σ_θ the link sphere of 𝒫_θ",
+   "by": "isSingLinePointVia_particle",
+   "ok": true
+  },
+  {
+   "clause": "the disc is the triangle (−v₀, v₁, v₂) doubled along the two sides through −v₀",
+   "by": "exists_iso_fold",
+   "ok": true
+  },
+  {
+   "clause": "instances of the key lemma, the corollary and bbsprop:example, with a true interaction",
+   "by": "interaction, instance_slice_triangle, surgery_corollary_triangle",
+   "ok": true
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "scaffold file with -DwarningAsError=true: no output. Copy renamed by the graduation rules: identical text, compiles without warning. collectAxioms on its 442 constants: propext, Classical.choice, Quot.sound. Header ends at character 6321; no public name beginning with not_; GX.HSTri is a new namespace in GX."
+ },
+ "scope": "git status in lean-gx: for this target, only the file and its campaign directory.",
+ "prose": "Header, docstring pairs, curation pairs, import, kb entries and roadmap pairs of AUDIT-1 checked against the statements: true and without overclaim, except the two wordings below. Every old string occurs once in the hub today; the two toml files parse with the pairs applied.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, master_text, 6_roadmap, third pair (T-bbs-s6-collision-glue)",
+   "what": "« ρ₀ depends only on the height of the folded ray … and so does t »: t([q, ρ]) depends on ρ too. Wording of a master text; the Lean file is not concerned.",
+   "fix": "master_text.6_roadmap_replace below"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, master_text, 5_kb, second entry",
+   "what": "« Put a time-like vertex at the pole (exists_isPolar) »: exists_isPolar asks for a future vertex; for a past one the file goes through neg.",
+   "fix": "master_text.5_kb_replace below"
+  }
+ ],
+ "lean_edits": [],
+ "report_edits": [],
+ "master_text": {
+  "note": "Use the master_text of AUDIT-1.json, with these two texts in place of its own.",
+  "6_roadmap_replace": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ρ₀ continuous across the fold because the tube is invariant by the reflection of the double;",
+    "new": "ρ₀ continuous across the fold because the tube is invariant by the rotations and reflections about its line: ρ₀ depends only on the height of the folded ray, foldC (ψ y) = g • fold y with fold continuous on all of Σ (GX.HSTri.HSTriangle.exists_iso_fold), and t only on this height and on ρ;"
+   }
+  ],
+  "5_kb_replace": [
+   {
+    "entry": "The double of any triangle of HS² with sides on time-like planes: GX.HSTri.SideTriangle.double, on one fixed 𝕊²",
+    "old": "Put a time-like vertex at the pole (exists_isPolar):",
+    "new": "Put a future vertex at the pole (exists_isPolar; for a past one take the antipodal triangle, neg):"
+   }
+  ]
+ },
+ "further_round_needed": {
+  "needed": false,
+  "reason": "No change to the Lean file. Both targets can be set done; the two corrections are prose of the master texts, given exactly."
+ }
+}

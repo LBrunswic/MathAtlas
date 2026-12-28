@@ -1321,3 +1321,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1316](entries/1316-to-compare-causal-curves-of-record-with.md) | pattern | To compare causal curves of record with C¹ arcs of a metric, work with adsSphDist in a small box |
 | [1317](entries/1317-to-pull-back-a-metric-by-charts-whose-ch.md) | pattern | To pull back a metric by charts whose changes are linear in an ambient space, define the form in the ambient space |
 | [1318](entries/1318-a-metric-g-that-dominates-the-singular-g.md) | pattern | A metric g′ that dominates the singular g₀ on M* need not dominate any smooth metric across the lines |
+| [1319](entries/1319-a-compact-hausdorff-space-with-a-collare.md) | pattern | A compact Hausdorff space with a collared circle, the rest of which is homeomorphic to ℂ, is a closed disc |
+| [1320](entries/1320-to-collapse-a-cellular-compact-iterate-c.md) | pattern | To collapse a cellular compact, iterate collars, not maps D → D |
+| [1321](entries/1321-to-extend-a-homeomorphism-of-an-open-pie.md) | pattern | To extend a homeomorphism of an open piece, the identity off a compact set, by the identity |
+| [1322](entries/1322-to-lift-a-curve-of-ds-to-e-use-the-radiu.md) | pattern | To lift a curve of dS²(Σ) to e(Σ), use the radius 1/√liftQ |
+| [1323](entries/1323-a-lifted-local-model-with-the-singular-p.md) | pattern | A lifted local model with the singular point at p̄ |
+| [1324](entries/1324-in-l-the-two-notions-of-closed-causal-cu.md) | pattern | In 𝔢(L) the two notions of closed causal curve agree; in general a closed curve through a tachyon is one more thing |
+| [1325](entries/1325-a-closed-leaf-through-a-tachyon-and-no-c.md) | pattern | A closed leaf through a tachyon and no closed causal curve beside it: test the return map on both sides |
+| [1326](entries/1326-to-adjoin-singular-points-or-lines-to-a.md) | pattern | To adjoin singular points or lines to a spacetime, use GX.Adjoin, or GX.AdjoinLinesData for lines of ℬ |
+| [1327](entries/1327-the-sphere-of-bbs-l-2844-2848-one-future.md) | pattern | The sphere Σ of BBS l.2844–2848, one future and two past particles, is GX.HSTri.HSTriangle |
+| [1328](entries/1328-the-double-of-any-triangle-of-hs-with-si.md) | pattern | The double of any triangle of HS² with sides on time-like planes: GX.HSTri.SideTriangle.double, on one fixed 𝕊² |
+| [1329](entries/1329-to-get-thierryregular-for-a-causal-posit.md) | pattern | To get ThierryRegular for a causal positive sphere with hyperbolic regions of both signs, use GX.Thierry.thierry |

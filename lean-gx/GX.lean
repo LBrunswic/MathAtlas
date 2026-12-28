@@ -198,6 +198,7 @@ import GX.BBS.AdSBTZRegularPart
 import GX.BBS.AdSBTZSpace
 import GX.BBS.AdSBTZLineChart
 import GX.BBS.AdSBTZSingular
+import GX.BBS.AdjoinLines
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
@@ -295,6 +296,7 @@ import GX.Lorentz.LineAtlasBridge
 import GX.BBS.ParticleComponents
 import GX.Topology.ComponentCount
 import GX.Topology.CompactOneManifold
+import GX.Topology.CollaredDisc
 import GX.Lorentz.LineInextensible
 import GX.Lorentz.GerochLines
 import GX.Lorentz.CauchyComponents
@@ -362,6 +364,7 @@ import GX.BBS.AdSPhotonLine
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
+import GX.BBS.ExtLeafCCC
 import GX.BBS.PhotonTurns
 import GX.BBS.HSEndsProjective
 import GX.BBS.VertexOwnFutures
@@ -375,6 +378,7 @@ import GX.BBS.SurgeryKey
 import GX.BBS.ThierryLiteralSphere
 import GX.BBS.SurgeryExample
 import GX.BBS.AnnulusCollar
+import GX.BBS.ClosedDiscs
 import GX.BBS.ConeValue
 import GX.Lorentz.HypConeSurface
 import GX.Lorentz.FuchsianStructure
@@ -449,5 +453,6 @@ import GX.Lorentz.SplittingSmooth
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere
+import GX.Lorentz.HSTriangle
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

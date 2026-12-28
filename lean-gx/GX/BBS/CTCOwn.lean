@@ -80,7 +80,8 @@ DEC-275 (a), DEC-331, DEC-333; `papers/bbs/NOTES-3+1.md` N67 § 5). 0 `sorry`, s
   projection to a hypersurface is used.
 * **(d) `κ = −1`** in the second clause; the first holds for every `κ` (`exists_isClosedOwnCurve_iff`).
 * **(e) Instances.** The closed curve given for the Misner instance is that of `GX.exists_misner_own`, which
-  meets no ray over `𝒮`; no closed own causal curve which meets such a ray is built.
+  meets no ray over `𝒮`; one which meets such a ray
+  comes from `GX.ExtLeafCCC.parabolic_instance` (`GX.BBS.ExtLeafCCC`), over a regular point declared singular.
 * **(f) Not here.** What « CCC » means at l.1116 and l.2044 (OQ-193); the metric of l.1080–1081.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through

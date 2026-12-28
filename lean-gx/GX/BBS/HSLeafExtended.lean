@@ -107,7 +107,8 @@ through a point of `S₂`. The past form is the future one for the antipodal str
   non-trivial holonomy: the link of `x₀` is the regular one, and before `x₀` is declared singular the closed
   leaf is a closed causal curve (`Parabolic.exists_ccc_range_eq_closedLeaf`). In the sense of the paper
   `x₀` is a regular point and the surface is not causal. So the instance says nothing on `bbscor:Lclosed`,
-  nor on what « CCC » means at l.2044. `first_alternative` is the compact leaf of
+  nor on what « CCC » means at l.2044. A closed continued leaf is a closed causal curve in the
+  sense of `bbslem:CTC`: `GX.ExtLeafCCC.hasExtCCC_of_hasClosedExtLeafIn` (`GX.BBS.ExtLeafCCC`). `first_alternative` is the compact leaf of
   `GX.LeafNotTrapped.compact_stable_one_instance`, where `S₂ = ∅`: there the theorem is the one of
   `GX.BBS.HSLeafNotTrapped`. `closure_extHalfLeaf_meets_instance` is `HS²` with one point of `dS²` declared
   singular, again a trivial link. The first two are for `ε = 1`.

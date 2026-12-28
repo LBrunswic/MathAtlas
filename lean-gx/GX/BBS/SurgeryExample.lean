@@ -51,7 +51,7 @@ import GX.Lorentz.ExtensionGlue
 * **(c) (3)** has the closed caps, light cone included, in the frontier of `M'`; that a retract as in l.3053–3054 exists is not claimed. With the open caps `∂C₀ ∩ I^±(p₀)` of l.3024: `conesClosed_of_printed_caps`, if they are dense in the closed ones. `exists_place` gives both.
 * **(d) `M⁰` may have other singular lines**, those of `M'` that are not in the cones; l.3087 says « only one singular line ».
 * **(e) At `p₀`**, which has no chart, the isometry is continuity in both directions, and singular to singular.
-* **(f) The instance**: two of its three lines have the cone angle `θ`, any `θ > 0`; the third is a point of cone angle `2π` declared singular (DEC-252 (d)). The double of a triangle of l.2844–2848 is not built.
+* **(f) The instance**: two of its three lines have the cone angle `θ`, any `θ > 0`; the third is a point of cone angle `2π` declared singular (DEC-252 (d)). With the double of a triangle of l.2844–2848, three genuine particles, `0 < θ < 2π`: `GX.HSTri.instance_slice_triangle` (GX/Lorentz/HSTriangle.lean).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`. `graph_closed` starts from a source compiled in N68.
 -/

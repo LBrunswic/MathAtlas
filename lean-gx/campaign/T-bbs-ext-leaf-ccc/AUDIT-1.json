@@ -1,0 +1,349 @@
+{
+ "target": "T-bbs-ext-leaf-ccc",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "The Lean is right and needs no edit. One point of the REPORT on the ruling is wrong (way (1) does not reach the first corollary), one field is misfilled, and three strict docstrings become false at graduation.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean was written by this audit in the package. The probe below is evidence for the ruling, not proposed for graduation; if it is wanted in the library it needs its own reader.",
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked. corollaries, first clause: DSShapesPrinted has every word of l.2036–2038 (annulus, disc or sphere; at most two BTZ-like points; two gives a sphere; exactly one gives a disc). Hypotheses: compact, connected, no singularity of degree ≥ 4, no curve (E) for one lifted B. « Positive » is dropped. With (N) at l.1116 the hypothesis is stronger than printed, which the file says."
+  },
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked. corollaries, last clause: both foliations, every point of T that is not BTZ-like (so also the points of S₂), α and ω; empty in T or one BTZ-like point of the right sign; the one-point end on a photon component contained in the frontier and in ∂ℍ²± of the right sign, a circle or an extreme BTZ-like point. Leaves and limit sets of DEC-323 (c), DEC-325. Same remark on the hypothesis."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard"
+ },
+ "checks": [
+  "sha256 of the file 017fb3e2…5bcfe, as reported, on 2026-12-24 and 2026-12-28.",
+  "lake env lean -DwarningAsError=true on a copy renamed by the graduation rules: exit 0, no warning. 12 #print axioms: propext, Classical.choice, Quot.sound. No lake build was run.",
+  "Title: hasExtCCC_of_hasClosedExtLeafIn has the hypotheses IsLiftedSingularHSSurface, κ ≤ 0, ε² = 1, HasClosedExtLeafIn, and nothing else; the conclusion is B.HasExtCCC κ. HasClosedExtLeafIn is the definition of GX/BBS/HSLeafExtended.lean and HasExtCCC that of GX/BBS/CTCSingular.lean (DEC-272 (c), DEC-275 (a)), the right-hand side of IsSingularHSSurface.bbslem_CTC at κ = −1. The only new notion, HasExtCCCIn, is HasExtCCC with values in T, tied to it by hasExtCCC_iff_region.",
+  "Instances: corollaries_instance_tachyons gives all hypotheses of corollaries at once, on a sphere not positive of record with S₂ of two points of non-trivial holonomy; I applied corollaries to it, it compiles. parabolic_instance gives all those of the theorem and separates (E) from (N).",
+  "corollaries takes « for some B without curve (E) », the weakest form of the hypothesis; that the choice of B does not matter is disclosed as not proved.",
+  "Header ends at character 5995. No public name starts with not_. No name clash: the namespace GX.ExtLeafCCC is new.",
+  "Scope: the closer's writes are the file and the campaign directory; the other untracked files belong to other targets.",
+  "Probe, compiled by me outside the package, standard axioms: probe_iff. For A with IsClosedCausalHSSurface (causal in the sense (N)), the whole conclusion of bbscor:Lclosed holds if and only if no de Sitter region has a closed continued leaf. Text in `probe`."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-bbs-ext-leaf-ccc/REPORT.json, notion_for_the_ruling.ways_to_rule[0]",
+   "what": "Way (1), the word (E) at l.2044 only, is given with the hypotheses of both corollaries. L.2044 is printed after the first corollary (l.2035–2039), whose paragraph (l.2025–2033) uses « causal » for the degrees only. So way (1) serves bbscor:Lclosed alone.",
+   "fix": "report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, package",
+   "what": "The field holds the target id.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "GX/BBS/CTCSingular.lean, SCOPE (c); GX/BBS/CTCOwn.lean, SCOPE (e)",
+   "what": "« none is built », « the branch may be vacuous », « no closed own causal curve which meets such a ray is built » become false with parabolic_instance.",
+   "fix": "master_text.4_strict_docstrings"
+  }
+ ],
+ "probe": {
+  "sha256": "09205774cd6a91f1f0c3d81c3c486ab0022994e88270a5b693bd95022636bfb8",
+  "text": "import GX.BBS.HSThierryFull\nopen Set Filter Topology GX GX.LeafExtended GX.Thierry\nnamespace GX\nopen GX.HyphypNonPositive\nvariable {M : Type*} [TopologicalSpace M] {A : SingularHSStructure M} {ε : ℝ}\ntheorem probe_dir [T2Space M] (hε : ε ^ 2 = 1) {K T : Set M} {b : Bool} (h : HasClosedExtLeafIn A ε K) :\n    ∃ p ∈ K, p ∈ A.regDeSitter ∧ ¬ LimitPrinted A T b (LeafEndsRegular.limitSet (ExtRel A ε) p) := by\n  obtain ⟨y, hyK, hy, x, hx, h₁, h₂⟩ := h\n  refine ⟨y, hyK, hy, fun hL => ?_⟩\n  have hyx : y ≠ x := by\n    rintro rfl\n    obtain ⟨L, _, C, hC, -⟩ := hx; exact LeafSink.notMem_regDeSitter_of_isApexLink hC hy\n  have mem : ∀ z, ExtRel A ε x z → z ∈ LeafEndsRegular.limitSet (ExtRel A ε) y := fun z hz V hV w hw =>\n    ⟨z, mem_of_mem_nhds hV, (LeafEndsGeneral.back_of_closed hε (sTwo_box hε) hx (h₂.trans h₁) (h₂.trans hw)).trans hz⟩\n  have m1 := mem x (h₂.trans h₁)\n  have m2 := mem y h₂\n  obtain ⟨z, hz⟩ : ∃ z, LeafEndsRegular.limitSet (ExtRel A ε) y = {z} := by\n    rcases hL with ⟨z, -, h, -⟩ | ⟨-, z, -, h, -⟩ <;> exact ⟨z, h⟩\n  rw [hz] at m1 m2\n  exact hyx (m2.trans m1.symm)\ntheorem probe_iff (hS : IsClosedCausalHSSurface A) :\n    (∀ T ∈ A.dsRegions, ∀ ε : ℝ, ε ^ 2 = 1 → ∀ p ∈ T, ¬ A.IsBTZLikeAt p →\n      LimitPrinted A T true (LeafEndsRegular.limitSet (ExtRel A ε) p) ∧\n      LimitPrinted A T false (LeafEndsRegular.limitSet (fun x y => ExtRel A ε y x) p)) ↔\n    ∀ T ∈ A.dsRegions, ∀ ε : ℝ, ε ^ 2 = 1 → ¬ HasClosedExtLeafIn A ε T := by\n  haveI := hS.isSingularHSSurface.1.t2Space\n  refine ⟨fun h T hT ε hε hc => ?_, leaves_limitSets_of_noClosedExtLeaf hS⟩\n  obtain ⟨p, hp, hr, hn⟩ := probe_dir (T := T) (b := true) hε hc\n  refine hn (h T hT ε hε p hp ?_).1\n  rintro ⟨L, _, C, hC, -⟩\n  exact LeafSink.notMem_regDeSitter_of_isApexLink hC hr\n#print axioms probe_iff\nend GX\n"
+ },
+ "lean_edits": [],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ext-leaf-ccc/REPORT.json",
+   "old": "\"package\": \"T-bbs-ext-leaf-ccc\"",
+   "new": "\"package\": \"lean-gx\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ext-leaf-ccc/REPORT.json",
+   "old": "Then « By assumption » (l.2044) is not a consequence of « causal » of record: an assumption is added to l.1862, l.1116.",
+   "new": "Then « By assumption » (l.2044) is not a consequence of « causal » of record: an assumption is added to l.1862, l.1116. And l.2044 is printed after bbscor:de_sitter_region_homeomorphic (l.2035–2039), so this way gives bbscor:Lclosed only."
+  }
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ExtLeafCCC.lean": {
+   "before": "017fb3e2c0576885c8ec00d57996c9687f69c1c7e6d34dced261986ce945bcfe",
+   "after": "017fb3e2c0576885c8ec00d57996c9687f69c1c7e6d34dced261986ce945bcfe"
+  },
+  "REPORT.json": {
+   "before": "11a5b7c7f002de490acdd7a938714ba83a47587f82221a1a23af5beb6af27135",
+   "after": "1afa717610d9ba52bd20b712db29ab13621986d896732dccbc5aa7aef0b0c202"
+  }
+ },
+ "oq193": {
+  "conclusion": {
+   "(1) (E) at l.2044 only": "AUTHOR",
+   "(2) (E) at l.1116 and at l.2044": "DELEGABLE",
+   "(3) (N) at both": "AUTHOR"
+  },
+  "is_E_a_stronger_hypothesis": "Yes: no curve (E) implies no curve (N). So if the authors meant (N), GX.ExtLeafCCC.corollaries is narrower than the print on the surfaces that have a curve (E) and none (N), and marking it would be Lean < paper. Two facts limit this. Compiled: for a closed connected surface causal in the sense (N), the second corollary holds iff no leaf closes up through tachyons; so on the surfaces lost by (E) because of such a leaf the corollary is false, and nothing true is lost. By hand: on a causal surface a curve (E) exists iff a curve (N) or a closed continued leaf does, since a closed staircase of causal arcs that is not one leaf can be moved off the tachyons in their flow boxes. If so, (E) is exactly the class where the second corollary holds, and it contains the surfaces causal (N), positive of record and without trivial holonomy, which are the case already proved.",
+  "do_the_readings_differ": {
+   "of_record": "No smooth closed causal surface with a curve (E) is in the library. The compiled example, parabolic_instance, is not compact and its point of S₂ is a regular point declared singular.",
+   "by_hand": "Yes, there is one. P parabolic, z ↦ z + 1; W the points (x₁, x₂) of dS² with x₁ ≠ ∞; W/⟨P⟩ is an annulus whose only closed isotropic leaf is x₂ = ∞. Put one tachyon on this leaf at x₁ = 1: cut along the future half of the leaf x₁ = 1 and glue by the boost of multiplier m > 1 that pushes to the future. The return map on x₁ = 1 is z ↦ z + 1 in the past of the tachyon and z ↦ 1 + z/m, up to conjugacy, in its future; its fixed points as a projective map are ∞ and m/(m − 1) > 1, which is not in the future part; so every other point moves to the future and no closed causal curve is left in the regular part. The past circle of photons has holonomy P and is filled by a disc of ℍ²₋/⟨P⟩ with its cuspidal point; the future one has a hyperbolic holonomy and is filled by a hyperbolic annulus closed by a one-holed torus. N64 § 2 has another construction; I found its return map right for m ≥ e^ζ.",
+   "consequence_for_Lclosed": "Under (N), bbscor:Lclosed is FALSE on it (by hand for the surface, compiled for the implication), if « positive » is read literally: the tachyon is then positive (GX.TachyonCycle.exists_nonpositive_of_cycle). Under (N) and positive of record it is true and proved.",
+   "consequence_for_the_shapes": "Under (N) without sign the first corollary is open in Lean, and by hand it is TRUE: the index formula of l.2031 leaves the sphere, the disc, the annulus and the torus, and a torus would be a closed surface without boundary all of whose points are regular or of degree 2, which has a closed time-like curve that can be moved off the tachyons. So this row needs neither OQ-179 nor OQ-193, only a proof; see for_the_planner."
+  },
+  "the_text": [
+   "l.1027–1034: causal curves are first defined « at least outside singular points », then extended, « allowing them to cross an interaction or a space-like singular line ». This is for a singular AdS spacetime M, not for Σ.",
+   "l.1068–1069: « closed causal curves (CCC in short) »; e(Σ) contains some iff the de Sitter region of Σ does. With curves extended in e(Σ) and not in Σ the lemma is false on the surface above. So at l.1069 the sense is (E), as DEC-331 (d) has it.",
+   "The proof of the lemma (l.1088–1100) projects a CCC of e(Σ) on Σ and says nothing of singular points; it applies to the curves that cross singular rays as to the others.",
+   "l.1110–1112 and l.1116 follow at once, « HS-surfaces without CCC », with no other definition of the word.",
+   "l.566: a causal HS-surface is one of « singular points admitting a neighborhood containing no closed causal curve »; l.291–294 say that the absence of closed causal curves near p can be read on the link. This is the lemma with (E), and is false with (N) on the surface above.",
+   "l.2026–2028 and l.2044: the foliations are extended to the tachyons and the reason given for the limit sets is « T contains no CCC » and Poincaré–Bendixson, without the sign. This is a proof with (E) and is not one with (N).",
+   "Against: no line defines a causal curve of Σ; no CCC of the text passes through a tachyon; those of l.2128 and l.2169 are compact leaves of the regular part; l.2022–2024 call positivity « essential in our study »."
+  ],
+  "the_other_side": "Four reasons to leave (2) to the author. (i) It certifies two rows by taking the stronger hypothesis, so the ground is not generality. (ii) L.1116 already has a sense of record, the other one, taken by the same delegation (DEC-231 (a)); four rulings since (DEC-323, 325, 331, 333) say expressly that they do not decide the word. (iii) The word is printed, and what a printed text says is his. (iv) The question was put to him (N70 § 8, question 10), then taken off the page as useful only with NO to OQ-179, never answered.",
+  "why_2_is_delegable": "On (iii): the text does not define the word for Σ; it defines it one page earlier for e(Σ) and transports it by a lemma that is certified with (E). Taking the same sense for the same word gives the text nothing that it does not say; the present state, two senses for « CCC » at l.1069 and l.1116, is the one that needs a reason. On (ii): a delegated ruling amended by a delegated ruling, on a ground DEC-213 names, two inequivalent notions both defined, one named of record, their relation stated; the four others say « not decided here », not « his ». On (i): the hypothesis is stronger, but in the second corollary it is what the conclusion needs, and what is lost is disclosed. On (iv): that he was asked does not reserve the question, and he can reverse. My confidence is moderate, not complete: a second opinion that says AUTHOR on (iii) would be reasonable, and then nothing should be marked.",
+  "conditions_for_2": [
+   "the ruling changes l.1116 too, and says that it amends DEC-231 (a); the row bbsdef:Hcausal and the docstring of GX/BBS/HSCausal.lean change the same day",
+   "the two rows say what is not certified: the reading (N) with the literal sign, where the second corollary fails by hand",
+   "a statement whose conclusion is « causal » is to be read again in the sense (E) before it is marked; among the certified rows I found none about a surface",
+   "OQ-193 goes on the page of the author as information"
+  ],
+  "why_1_is_the_authors": "L.1862 and l.1116 are the only source of « By assumption ». If « causal » keeps (N), the ruling adds a hypothesis to a printed corollary: a correction. It serves one row of the two.",
+  "why_3_is_the_authors": "It would say that l.2044 uses a word in another sense than l.1069, that the printed reason does not prove the corollary, and, if OQ-179 is answered NO, that the corollary is false as printed. Leaving the question open needs no ruling and is what the pairs of the first part do."
+ },
+ "for_the_planner": "bbscor:de_sitter_region_homeomorphic may close with no ruling, neither OQ-179 nor OQ-193, by proving DSShapesPrinted for every closed connected causal surface in the sense (N) [r]. The library lacks the case where both foliations have a leaf closed through tachyons (GX.RegionShapesTachyon.dsShape needs one foliation without). Route: the index argument, or cut T along such a leaf. The torus is excluded by a closed time-like curve on a compact Σ without photon, moved off S₂ by GX.ApexFlowBox.IsFlowBox.pass_beside. Not sized.",
+ "master_text": {
+  "note": "No label is certified by keys 2 to 6. Every old string was found once in the files of today. All these pairs were applied to copies and the TOML files parse. After them, every old string of FINAL-4 of T-bbs-oq179-texts is still found once, for YES and for NO; the blocked_on of the two rows and « (OQ-193, not decided) » in GX/BBS/HSThierryFull.lean are left as they are for this reason.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/HSRegionShapesTachyon.lean\", \"GX/BBS/HSThierry.lean\", \"GX/BBS/HSThierryFull.lean\"]",
+    "new": "\"GX/BBS/HSRegionShapesTachyon.lean\", \"GX/BBS/HSThierry.lean\", \"GX/BBS/HSThierryFull.lean\", \"GX/BBS/ExtLeafCCC.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/HSTachyonCycle.lean\", \"GX/BBS/HSMisnerNear.lean\", \"GX/BBS/HSThierry.lean\", \"GX/BBS/HSThierryFull.lean\"]",
+    "new": "\"GX/BBS/HSTachyonCycle.lean\", \"GX/BBS/HSMisnerNear.lean\", \"GX/BBS/HSThierry.lean\", \"GX/BBS/HSThierryFull.lean\", \"GX/BBS/ExtLeafCCC.lean\"]"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.HSThierryFull\n",
+    "new": "import GX.BBS.HSThierryFull\nimport GX.BBS.ExtLeafCCC\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/CTCSingular.lean",
+    "old": "an instance of an extended *closed* causal curve through `𝒮` (none is built; the\n  instance through `𝒮` is a non-closed extended causal curve). The singular branch of the « only\n  if » (`isExtClosedCausalCurve_dir_of_meets_ray`, and that case of `hasExtCCC_of_isClosedCurve`)\n  has no witness: the library builds no closed causal curve of `e(Σ)` entering a ray over `𝒮`\n  (its singular curves stay inside one ray, its closed ones lie in the regular part), so the\n  branch may be vacuous. Follow-up: build such a curve, or prove that none exists off the vertex.",
+    "new": "an instance of an extended *closed* causal curve through `𝒮`: `GX.ExtLeafCCC.parabolic_instance`\n  (`GX.BBS.ExtLeafCCC`, every `κ ≤ 0`), so the singular branch of the « only if »\n  (`isExtClosedCausalCurve_dir_of_meets_ray`, and that case of `hasExtCCC_of_isClosedCurve`) is not vacuous. There\n  the point of `𝒮` is a regular point declared singular; no closed curve through a point of non-trivial holonomy is built."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCOwn.lean",
+    "old": "no closed own causal curve which meets such a ray is built.",
+    "new": "one which meets such a ray\n  comes from `GX.ExtLeafCCC.parabolic_instance` (`GX.BBS.ExtLeafCCC`), over a regular point declared singular."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafExtended.lean",
+    "old": "nor on what « CCC » means at l.2044. `first_alternative`",
+    "new": "nor on what « CCC » means at l.2044. A closed continued leaf is a closed causal curve in the\n  sense of `bbslem:CTC`: `GX.ExtLeafCCC.hasExtCCC_of_hasClosedExtLeafIn` (`GX.BBS.ExtLeafCCC`). `first_alternative`"
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "To lift a curve of dS²(Σ) to e(Σ), use the radius 1/√liftQ",
+    "body": "The curve then lies over {Q = 1}, where a null chord is KLe κ after straightening whatever its length, κ ≤ 0 (GX.ExtLeafCCC.kle_of_null); the radius depends on the point alone, so a closed curve keeps a closed radius, and it extends to a point of S₂ with the value 1/√Q(p) (exists_apex_joined). Join the pieces, at singular points too, by GX.CauchyPrinted.isCurve_concat."
+   },
+   {
+    "title": "A lifted local model with the singular point at p̄",
+    "body": "GX.ExtLeafCCC.exists_model_north: IsLiftedSingularHSSurface gives a model with the point at either pole; compose with BiSusp.flip (ConeValue.isLiftedIso_trans, Δ.isLiftedIso_flip) and take C.antipode."
+   },
+   {
+    "title": "In 𝔢(L) the two notions of closed causal curve agree; in general a closed curve through a tachyon is one more thing",
+    "body": "GX.ExtLeafCCC.susp_hasExtCCC_iff: HasExtCCC κ iff HasCCC, every L and κ (the causal future of ±p traps). On a causal Σ a curve of HasExtCCC meets 𝒮 in S₂ only (mem_sTwo_of_ext), and there is none if S₂ = ∅ (no_extCCC_of_sTwo_eq_empty). They differ on GX.LeafExtended.Parabolic.surf (parabolic_instance)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2026-12-24 (planner, sixty-fifth BBS plan; papers/bbs/NOTES-3+1.md N73 § 2.3) [r]. CAN START NOW; it depends on no answer. New file GX/BBS/ExtLeafCCC.lean",
+    "new": "evidence = \"Result (2026-12-28): GX/BBS/ExtLeafCCC.lean, 0 sorry, the title for every κ ≤ 0: hasExtCCC_of_hasClosedExtLeafIn, exists_extCCC_through, on one de Sitter region hasExtCCCIn_of_hasClosedExtLeafIn; the two corollaries dsRegions_shapes, leaves_limitSets, corollaries; the two notions of closed causal curve agree in 𝔢(L) (susp_hasExtCCC_iff) and when S₂ is empty (no_extCCC_of_sTwo_eq_empty). No label is marked: OQ-193. Added 2026-12-24 (planner, sixty-fifth BBS plan; papers/bbs/NOTES-3+1.md N73 § 2.3) [r]. CAN START NOW; it depends on no answer. New file GX/BBS/ExtLeafCCC.lean"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "with that sense at l.2044 (OQ-193) this target has no object for the rows.",
+    "new": "with that sense at l.1116 (OQ-193) this target has no object for the rows. Since T-bbs-ext-leaf-ccc (audit 1) [r], a shorter surface: P parabolic, z ↦ z + 1, W the points (x₁, x₂) of dS² with x₁ ≠ ∞; W/⟨P⟩ is an annulus whose only closed isotropic leaf is x₂ = ∞. Put one tachyon on it, cutting along the future half of its leaf x₁ = 1 and gluing by the boost of multiplier m > 1 that pushes to the future; the return map moves every other point to the future, so no closed causal curve is left in the regular part. Beyond the past circle, whose holonomy is P: a disc of ℍ²₋/⟨P⟩ with its cuspidal point; beyond the future one, whose holonomy is hyperbolic: a hyperbolic annulus closed by a one-holed torus. The tachyon is then positive in the literal reading (GX.TachyonCycle.exists_nonpositive_of_cycle)."
+   }
+  ],
+  "7_registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "compactOneManifoldInput, DEC-327) | the marks of bbscor:Lclosed and",
+    "new": "compactOneManifoldInput, DEC-327). Since T-bbs-ext-leaf-ccc: a leaf that closes up through space-like singularities is a closed causal curve in the sense of the row bbslem:CTC, l.1068–1069 (GX.ExtLeafCCC.hasExtCCC_of_hasClosedExtLeafIn), so with that sense at l.1116 the two corollaries hold without any sign (GX.ExtLeafCCC.corollaries). For bbscor:Lclosed the question is not only one of proof: on a closed connected surface without closed causal curve in the regular part, its conclusion holds if and only if no leaf closes up in this way (compiled in the audit of that target, not in the library). By hand, such a surface with such a leaf exists, with one tachyon that is positive in the literal reading. | the marks of bbscor:Lclosed and"
+   }
+  ],
+  "8_status": "T-bbs-ext-leaf-ccc can be set done; use set without --evidence, the result sentence is in 6_roadmap."
+ },
+ "if_oq193_E": {
+  "note": "Only after a ruling (2), whoever takes it; if it is the author, replace the last cell but one of the DEC row. Apply after the pairs of master_text and after the graduation (the pairs on GX/BBS/ExtLeafCCC.lean are on the strict file), in this order. DEC-NNN and DATE are to be replaced. Rehearsed on copies: each old string is found once, the TOML files parse, both rows go to bucket A with no blocked_on. The restate gate was not run. The count becomes two rows more than before.",
+  "pairs": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": " a metric to an open set; no correction of the text; the author may reverse it by a later DEC row (session 2026-12-24) |\n",
+    "new": " a metric to an open set; no correction of the text; the author may reverse it by a later DEC row (session 2026-12-24) |\n| DEC-NNN | DATE | BBS § 3.6 and § 5.2, the closed causal curves of a singular HS-surface, OQ-193, after T-bbs-ext-leaf-ccc (GX/BBS/ExtLeafCCC.lean); DEC-272 (c), DEC-275 (a), DEC-331 and DEC-333 are kept; DEC-231 (a) is amended by (b), and DEC-323 (b) by (c): (a) l.1032–1034 extend the causal curves of a singular spacetime, « allowing them to cross […] a space-like singular line »; l.1068–1069 introduce « closed causal curves (CCC in short) » and say that e(Σ) contains some if and only if the de Sitter region of Σ does; l.566 calls a causal HS-surface « singular points admitting a neighborhood containing no closed causal curve »; l.1110–1112 and l.1116 use « CCC » for Σ after the lemma, without another definition; no line defines a causal curve of Σ. These are facts, read in the text. (b) The choice is that « no CCC », in « causal » (l.1116) and wherever « causal » is said of a singular HS-surface, l.1862 and l.2044 included, excludes the closed causal curves of DEC-331 (d), those that may pass through the singular points: of record, there is a lifted structure B over A, with GX.IsLiftedSingularHSSurface, such that B.HasExtCCC (−1) is false (on a paracompact space there are such B, GX.IsSingularHSSurface.exists_lifted). The notion of the regular part, A.HasCCC, and A.IsCausal are kept beside: a surface causal in the sense of (b) is causal in the other (GX.ExtLeafCCC.surface_of_ext), and the converse is not claimed. For singular lines (l.1117) the two are the same (GX.ExtLeafCCC.susp_hasExtCCC_iff). (c) The statement of record of bbscor:de_sitter_region_homeomorphic (l.2035–2039) and of bbscor:Lclosed (l.2046–2053) is GX.ExtLeafCCC.corollaries, with the leaves of DEC-323 (c) and the limit sets of DEC-325; no sign is used, and no condition on trivial holonomies. The forms with the narrower sense and the sign of record (GX.Thierry.dsRegions_shapes, leaves_limitSets) are kept beside. What the marks do not say: with « CCC » read in the regular part only and l.906–921 read literally, these forms are not proved, and by hand the second corollary fails then (one tachyon, on a leaf that closes up). (d) The theorems whose hypothesis is A.IsCausal hold a fortiori. A statement whose conclusion is that a surface is causal is to be read in the sense of (b) before it is marked; if no space-like point of degree 2 is on the surface there is nothing to do (GX.ExtLeafCCC.no_extCCC_of_sTwo_eq_empty). (e) That a leaf closed through tachyons is such a curve, and that on a closed connected surface the second corollary fails as soon as there is one, are not part of this ruling. That the notion does not depend on B is not proved. OQ-179 is untouched, but these two rows no longer wait on it. This ruling corrects no passage | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds and on a conceptual distinction, two notions of the library with their relation; the author may reverse it by a later DEC row (session DATE) |\n"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "| the marks of bbscor:Lclosed and bbscor:de_sitter_region_homeomorphic | OPEN |",
+    "new": "| the marks of bbscor:Lclosed and bbscor:de_sitter_region_homeomorphic | RULED (DEC-NNN) |"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Triage",
+    "new": "the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Closed, marked under DEC-NNN (GX/BBS/ExtLeafCCC.lean, GX.ExtLeafCCC.corollaries, first clause); nothing is cited. Σ closed, connected, causal. No sign is used, neither convention of l.906–921 is chosen, and points of trivial holonomy are allowed. « Causal » (l.1116) excludes the closed causal curves that may pass through the singular points, as in bbslem:CTC; with those of the regular part only, the corollary is proved for surfaces positive in the convention of record and without point of dS²(Σ) of trivial holonomy declared singular (GX/BBS/HSThierryFull.lean); without that sign it is open then. History: Triage"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bucket = \"D\"\nblocked_on = \"S₂ is the set of the points whose link is based at a point of dS² and has degree 2, space-like or of trivial holonomy; the row is about surfaces without a point of trivial holonomy in S₂ (DEC-323). In the convention of record for positivity, everything at l.2036–2038 is proved: GX.RegionShapesTachyon.dsShapes_of_positive (GX/BBS/HSRegionShapesTachyon.lean), whose hypothesis CompactOneManifoldInput is the theorem GX.CompactOneManifold.compactOneManifoldInput (GX/BBS/HSPhotonCircles.lean, DEC-327) and whose hypothesis on the singular points of dS²(Σ) is GX.MisnerNear.sing_of_isCausal (GX/BBS/HSMisnerNear.lean); for Σ closed, connected and causal the whole is GX.Thierry.dsRegions_shapes (GX/BBS/HSThierryFull.lean), nothing being cited. Left: the convention of positivity only (OQ-179); the corollary inherits positivity from l.1862 and l.2022–2024. In the proof it serves only to exclude the closed leaves continued through a point of S₂: without it the corollary is proved under one more condition, that each de Sitter region contains, for one of the two foliations, no such leaf (GX.RegionShapesTachyon.dsShapes). If the « CCC » that causality excludes (l.1116) includes such a leaf, this condition is printed, and positivity is not used (OQ-193). If it does not, and l.906–921 are read literally, the statement is open; whether such a leaf exists on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned), and whether the shapes could then fail is not known.\"\nlean_proved_override = \"partial\"\n",
+    "new": "bucket = \"A\"\n"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "no closed causal curve in T and the Poincare-Bendixson theorem\"\nnotes = \"Triage",
+    "new": "no closed causal curve in T and the Poincare-Bendixson theorem\"\nnotes = \"Closed, marked under DEC-NNN (GX/BBS/ExtLeafCCC.lean, GX.ExtLeafCCC.corollaries, last clause); nothing is cited. Σ closed, connected, causal; both foliations, the leaves being continued through the space-like points of degree 2 (DEC-323 (c)), the limit sets being those of DEC-325. No sign is used, neither convention of l.906–921 is chosen, and points of trivial holonomy are allowed. « Causal » (l.1116) excludes the closed causal curves that may pass through the singular points, as in bbslem:CTC; with those of the regular part only, the corollary is proved for surfaces positive in the convention of record and without point of dS²(Σ) of trivial holonomy declared singular (GX/BBS/HSThierryFull.lean); without that sign it fails then as soon as a leaf closes up through a tachyon, and by hand there is such a surface. History: Triage"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bucket = \"D\"\nblocked_on = \"S₂ is the set of the points whose link is based at a point of dS² and has degree 2, space-like or of trivial holonomy; the row is about surfaces without a point of trivial holonomy in S₂ (DEC-323). In the convention of record for positivity, everything at l.2048–2052 is proved (for Σ closed, connected and causal, in one statement, nothing being cited, GX.Thierry.leaves_limitSets, GX/BBS/HSThierryFull.lean), for both foliations, the leaves being continued through S₂ (GX.MisnerNear.limitSets_of_isCausal, GX/BBS/HSMisnerNear.lean; that the component of the photons is a circle, through GX.CompactOneManifold.compactOneManifoldInput, GX/BBS/HSPhotonCircles.lean, DEC-327). Left: the convention of positivity (OQ-179); the corollary inherits positivity from l.1862 and l.2022–2024. If l.906–921 are read literally, the ends of the leaves are proved under one more condition, that T contains no closed continued leaf, of the foliation considered, through a point of S₂ (GX/BBS/HSLeafEndsGeneral.lean). If « CCC » at l.2044 includes a leaf closed through a space-like singularity, this condition is printed there, and positivity is not used (GX.Thierry.leaves_limitSets_of_noClosedExtLeaf, the condition for both foliations); this is not decided (OQ-193). If it does not, whether the condition fails on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned). The limit sets of l.2042–2043 are read as in DEC-325.\"\nlean_proved_override = \"partial\"\n",
+    "new": "bucket = \"A\"\n"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.Thierry.dsRegions_shapes\", \"GX.Thierry.dsRegions_shapes_of_noClosedExtLeaf\"]",
+    "new": "\"GX.Thierry.dsRegions_shapes\", \"GX.Thierry.dsRegions_shapes_of_noClosedExtLeaf\", \"GX.ExtLeafCCC.corollaries\", \"GX.ExtLeafCCC.dsRegions_shapes\", \"GX.ExtLeafCCC.hasExtCCCIn_of_hasClosedExtLeafIn\", \"GX.ExtLeafCCC.corollaries_instance_tachyons\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.Thierry.leaves_limitSets\", \"GX.Thierry.leaves_limitSets_of_noClosedExtLeaf\"]",
+    "new": "\"GX.Thierry.leaves_limitSets\", \"GX.Thierry.leaves_limitSets_of_noClosedExtLeaf\", \"GX.ExtLeafCCC.corollaries\", \"GX.ExtLeafCCC.leaves_limitSets\", \"GX.ExtLeafCCC.hasExtCCC_of_hasClosedExtLeafIn\", \"GX.ExtLeafCCC.corollaries_instance_tachyons\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/Lorentz/HSTorusPillowSphere.lean\", \"GX/BBS/HSMisnerNear.lean\"]\ndecls = [\"GX.SingularHSStructure.IsCausal\", ",
+    "new": "\"GX/Lorentz/HSTorusPillowSphere.lean\", \"GX/BBS/HSMisnerNear.lean\", \"GX/BBS/CTCSingular.lean\", \"GX/BBS/ExtLeafCCC.lean\"]\ndecls = [\"GX.LiftedSingularHSStructure.HasExtCCC\", \"GX.ExtLeafCCC.surface_of_ext\", \"GX.ExtLeafCCC.susp_hasExtCCC_iff\", \"GX.SingularHSStructure.IsCausal\", "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "notes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 22;",
+    "new": "notes = \"« CCC » (l.1116) is, of record, a closed causal curve that may pass through the singular points, as in bbslem:CTC (DEC-NNN): Σ is causal if it has no singularity of degree ≥ 4 and, for a lifted structure B over it, no curve of B.HasExtCCC (−1). GX.SingularHSStructure.IsCausal is the wider class where only the curves of the regular part are excluded (DEC-231 (a)); surface_of_ext compares them for closed connected surfaces; for singular lines (l.1117) they agree (susp_hasExtCCC_iff), and so does the « in other words » (isCausalLine_iff). The refutations below hold for both, a closed causal curve of the regular part being one of the other kind. Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 22;"
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "**No label is marked**: SCOPE (a). 0 `sorry`, standard axioms only.",
+    "new": "0 `sorry`, standard axioms only. The marks are for « causal » read with (E) (DEC-NNN).\n\n* **`bbscor:de_sitter_region_homeomorphic`** — `colI_v1.tex:2035` — `GX.ExtLeafCCC.corollaries`, first clause.\n* **`bbscor:Lclosed`** — `colI_v1.tex:2046` — `GX.ExtLeafCCC.corollaries`, last clause; the leaves of DEC-323 (c), the limit sets of DEC-325."
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "* **(N)**, `A.HasCCC` (DEC-231 (a)), the notion of record for `bbsdef:Hcausal`: a curve of the regular part.",
+    "new": "* **(N)**, `A.HasCCC` (DEC-231 (a)): a curve of the regular part. It was the notion of record for `bbsdef:Hcausal` before DEC-NNN."
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "the one of record for `bbslem:CTC` (DEC-333 (c), `κ = −1`): `σ` closed, not",
+    "new": "the one of record for `bbslem:CTC` (DEC-333 (c), `κ = −1`) and for `bbsdef:Hcausal` (DEC-NNN): `σ` closed, not"
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "⚠ **a reading**: (E) (OQ-193 open) |",
+    "new": "⚠ **a reading**: (E) (DEC-NNN) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "* **(a) Which notion l.2044 means is not decided here** (OQ-193). With (N)",
+    "new": "* **(a) The notion.** « CCC » is read with (E) at l.1116 and l.2044 (OQ-193, DEC-NNN). With (N)"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSCausal.lean",
+    "old": "* **`bbsdef:Hcausal`** — `colI_v1.tex:1114` — closed in the readings of record (DEC-231:",
+    "new": "* **`bbsdef:Hcausal`** — `colI_v1.tex:1114` — « no CCC » in the first sentence is, of record, `¬ B.HasExtCCC (−1)` for a lifted `B` over\n  `Σ` (DEC-NNN; `GX.BBS.CTCSingular`), the curves passing through `𝒮` or not; `IsCausal` below excludes those of the regular part only, and\n  the two agree for singular lines (`GX.ExtLeafCCC.susp_hasExtCCC_iff`). Otherwise closed in the readings of record (DEC-231:"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSThierryFull.lean",
+    "old": "continued through `S₂` (OQ-193, not decided).",
+    "new": "continued through `S₂`; with « CCC » read as in DEC-NNN (OQ-193) this follows from « causal » (`GX.BBS.ExtLeafCCC`, where the two marks are)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSThierry.lean",
+    "old": "* **(d) OQ-193.** Closed causal curves are those of the regular part. A wider meaning of « CCC » would only add to the hypotheses.",
+    "new": "* **(d) OQ-193.** Closed causal curves are those of the regular part, here. « CCC » has a wider meaning of record (DEC-NNN), which only adds to the hypotheses."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CTCOwn.lean",
+    "old": "* **(f) Not here.** What « CCC » means at l.1116 and l.2044 (OQ-193); the metric of l.1080–1081.",
+    "new": "* **(f) Not here.** « CCC » at l.1116 and l.2044, which is this notion on `Σ` by DEC-NNN (OQ-193); the metric of l.1080–1081."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionShapesTachyon.lean",
+    "old": "(whether the « CCC » of the text includes them is OQ-193: if it does, `dsShapes` needs no positivity)",
+    "new": "(the « CCC » of the text includes them, OQ-193, DEC-NNN, so `dsShapes` needs no positivity: `GX.BBS.ExtLeafCCC`)"
+   },
+   {
+    "file": "reports/atlas/hub.toml",
+    "old": "The classification theorem bbsthm:thierry, its two corollaries, bbsprop:hyphyp",
+    "new": "The classification theorem bbsthm:thierry, bbsprop:hyphyp"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Eleven of the open statements are then certified:",
+    "new": "Nine of the open statements are then certified:"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "l.2160 and l.2231, the corollaries l.2035 and l.2046, the proposition",
+    "new": "l.2160 and l.2231, the proposition"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "The corollaries, the proposition and the theorem are proved in Lean for surfaces",
+    "new": "The proposition and the theorem are proved in Lean for surfaces"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "and of the eleven only the definition",
+    "new": "and of the nine only the definition"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "bbsrem:cheminsing, bbscor:de_sitter_region_homeomorphic, bbscor:Lclosed, bbsprop:hyphyp,",
+    "new": "bbsrem:cheminsing, bbsprop:hyphyp,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "with that sense at l.1116 (OQ-193) this target has no object for the rows.",
+    "new": "with that sense at l.1116, which DEC-NNN takes (OQ-193), no row waits on this target; it would show that the sense matters."
+   }
+  ],
+  "FINAL-4": {
+   "what": "The texts of T-bbs-oq179-texts must be cut again: these pairs no longer find their old string.",
+   "on_yes": [
+    14,
+    15,
+    16,
+    17,
+    45,
+    59,
+    79
+   ],
+   "on_no": [
+    4,
+    5,
+    37
+   ],
+   "also": "on_yes 42 and 46 still apply but would mark the two corollaries a second time in GX/BBS/HSThierryFull.lean; drop these marks. The DEC text of FINAL-4 speaks of the two corollaries and « eleven » becomes nine."
+  }
+ }
+}

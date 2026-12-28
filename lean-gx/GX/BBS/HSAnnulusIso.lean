@@ -65,7 +65,7 @@ pair is run backwards if `c < 0`. Nothing distinguishes `θ < 2π`, `θ = 2π`, 
 * **(e) The senses.** An element of `G̃` increases; so a pair with `D` increasing and one with `D'` decreasing never have conjugate holonomies (`same_sense`). Run one of them backwards (`isSidePair_reverse`). `D` increasing is the canonical orientation of l.729–737.
 * **(f) The same sign `b`** on both sides. An isomorphism that exchanges the future and the past circles is not considered.
 * **(g) « Isometric »** (l.2965) is in the charts: `G` is an isometry of `dS²`; no metric is written.
-* **(h) Not stated:** that conversely isomorphic annuli have conjugate holonomies; the uniqueness of `φ`; a double of a triangle with one future and two past vertices (l.2844–2848) as an instance, which was not found in the library.
+* **(h) Not stated:** that conversely isomorphic annuli have conjugate holonomies; the uniqueness of `φ`. The double of a triangle with one future and two past vertices (l.2844–2848) is an instance: `GX.HSTri.HSTriangle.isRegularSphere` (GX/Lorentz/HSTriangle.lean).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSAnnulusNormalForm`; the proof of `exists_iso_of_form` starts from a source compiled in the audit of T-bbs-ds-annulus-normal-form.
 -/

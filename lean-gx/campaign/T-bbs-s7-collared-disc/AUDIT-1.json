@@ -1,0 +1,242 @@
+{
+ "target": "T-bbs-s7-collared-disc",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_reason": "Both sentences of the title are proved as stated, with no hidden hypothesis. No Lean statement or proof has to change. Minor: one false clause in REPORT.consumers, two docstring sentences that can say more, and the cut into two files.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean statement or proof is changed by this audit; the cut moves code verbatim and both halves were compiled. New are only the two module headers and one clause of one docstring. If the rule of a clean last audit is applied, those are what is to be read.",
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked and partial, as it must be: nothing of the proposition is proved here. No row is added to the ledger by this target."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true on the file: rc 0, no message. #print axioms on the six main theorems and on exists_extend, exists_slide, exists_squeeze_small, IsCollar.step, IsCollar.exists_limit: propext, Classical.choice, Quot.sound. The one occurrence of the word sorry is in the docstring. Header ends at character 4718. No public name begins with not_. The namespace GX.CollaredDisc is new."
+ },
+ "checks": {
+  "exists_homeo_closedBall": "Hypotheses, unfolded: [TopologicalSpace D] [CompactSpace D] [T2Space D], IsOpenEmbedding c for c : Circle × Ico 0 1 → D, Nonempty of a homeomorphism of the complement of range (u ↦ c (u, o)) with ℂ, 0 ≤ t < 1; o is ⟨0, _⟩. IsCollar is a structure of the proof and is built in it, not a hypothesis. The title as written, with c '' {p | p.2 = 0}, was derived from it in a probe, standard axioms. The conclusion is stronger than the title (control for x ≤ t, and which points go to the unit circle).",
+  "instance_general": "Compiled in a probe, standard axioms: D the closed unit disc, c (u, x) = (1 - x) u (GX.CollaredDisc.polar) is an open embedding and D less its circle is homeomorphic to ℂ. All hypotheses hold at once.",
+  "interior_needed": "Compiled in a probe: on D = closed disc ⊔ one point, compact Hausdorff, the same c is an open embedding, and D is not homeomorphic to the closed disc. A connected example, by hand: Circle × [0, 1].",
+  "collar_needed": "By hand: D = the wedge of a sphere and a circle, Z the circle. D is compact Hausdorff, D less Z is the sphere less a point, homeomorphic to ℂ; one point disconnects D and none disconnects the closed disc. Also the projective plane and one of its lines. So the clause « Z is a circle with complement ≅ ℂ » does not suffice.",
+  "closure_hypPart": "closure (A.hypPart b) is the closure in S of the set of record GX.SingularHSStructure.hypPart b, regular and singular points, b = true for the future. Both signs are covered. The boundary circle is frontier (A.hypPart b); closure_discs gives Cp for Hp and Cm for Hm by the fields frontier_future and frontier_past, for every RegularPicture, and one exists by IsKeySphere.angle. The homeomorphism extends every ψ given on the circle, and only the circle goes to the unit circle.",
+  "IsKeySphere": "IsRegularSphere A (singular HS-surface, causal, homeomorphic to the sphere, Thierry regular, every singular point elliptic) and a RegularPicture whose C₊ has a holonomy f elliptic or trivial in PSL, of angle θ: word for word the hypotheses of GX.SurgeryKey.surgery_key. The proof uses the angle, through iso_suspension_collar.",
+  "instance_closure_discs": "Meets IsKeySphere A θ for every θ > 0, through GX.SurgeryExample.instance_three_lines: the conclusion contains IsKeySphere A θ itself, a RegularPicture and three distinct singular points. The third point is a regular point declared singular, of cone angle 2π; the docstring did not say it (finding 3).",
+  "steps_2_to_6": "Only step 5 uses step 1. There H is Ψ off the open cones and the coned F on each closed cone. These are closed sets that meet in the light cones, the cones on C±, so H and its inverse are continuous as soon as F agrees with Φ on the circle: closure_discs with ψ the coordinate given by Φ is what is needed, and no agreement on a collar. The change of the parameter along the rays extends from C± to all of the closure of ℍ²±(Σ) with the weight |h(q)|, 0 at the centre. The rays of the light cone go to rays, by the field ray of GX.ConeValue.IsConeMap. Steps 2, 3, 4 and 6 do not use the closed discs.",
+  "prose": "The proof paragraph was read against IsCollar.step, exists_limit, exists_collar: right. The paper lines quoted, l.3053–3057, are right.",
+  "scope_git": "git status shows for this target its file and its campaign directory only. The other untracked files, BBS/ExtLeafCCC.lean and Lorentz/, are those of the other closers."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-collared-disc/REPORT.json (consumers)",
+   "what": "« a collar read from Φ »: Φ (GX.SurgeryExample.IsKeyEmbedding) is defined on offFutures = the cone on closure T, so it gives no collar inside ℍ²±(Σ). Only its extension Ψ (IsKeyCollar) would. The clause is also moot: agreement on the circle is enough.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean:43",
+   "what": "SCOPE (c) says that whether a circle without a collar has the property is not discussed. It fails, by a two-line example, and the roadmap block says so.",
+   "fix": "in the new header of GX/Topology/CollaredDisc.lean (cut)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean:19, :785",
+   "what": "« three singular points »: the third is a regular point declared singular, of cone angle 2π; to be said, as instance_three_lines does.",
+   "fix": "in the new header and docstring of GX/BBS/ClosedDiscs.lean (cut)"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml (T-bbs-s7-example-slab)",
+   "what": "The block still presents step 1 as open and the riskiest, and says to stop if it is not closed.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": {
+  "what": "The cut at « /-! ## 5. », which also applies findings 2 and 3. Apply A_pairs to the whole scaffold file, each old string once; A is the result up to the marker, followed by the closing line. B is B_header, then the ORIGINAL scaffold text from the marker to the end, with B_pairs. Then the scaffold file is deleted.",
+  "source": {
+   "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+   "sha256": "f20742a91bc2abcd8d390e7fd49a515d6677b53efec242211c4911852eaba442"
+  },
+  "marker": "/-! ## 5.",
+  "A": {
+   "file": "lean-gx/GX/Topology/CollaredDisc.lean",
+   "closing": "end GX.CollaredDisc\n",
+   "sha256_after": "41772691caf88e94a60215854a1c8d4d4e7df532384a4f21108caa1a3af415a4"
+  },
+  "A_pairs": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "import GX.BBS.AnnulusCollar\n",
+    "new": "import Mathlib\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "Research target `T-bbs-s7-collared-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N73 § 3); `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. A step towards the slab of `bbsprop:example`; no label is marked (SCOPE (a)). 0 `sorry`, standard axioms only.\n",
+    "new": "Research target `T-bbs-s7-collared-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N73 § 3), the general theorem; `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. A step towards the slab of `bbsprop:example`; no label is marked (SCOPE (a)). 0 `sorry`, standard axioms only. The application to the closed hyperbolic parts of a HS-sphere is `GX/BBS/ClosedDiscs.lean`.\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "* **The application** `closure_hypPart`: for `Σ` as in `bbslem:surgery_key` (`GX.SurgeryExample.IsKeySphere`) and both signs `b`, the frontier of `ℍ²_b(Σ)` is a circle, and every homeomorphism of it onto the unit circle extends to one of the closure of `ℍ²_b(Σ)` onto the closed unit disc. `closure_discs`: the same for `Hp`, `Cp` and `Hm`, `Cm` of any `GX.Thierry.RegularPicture` of `Σ`.\n",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "* **Instance** `instance_closure_discs`: every `θ > 0`, a `Σ` with three singular points.\n",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": " `exists_collar`: the collar of a circle of photons in the closure of a hyperbolic part.",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "*The application.* `GX.AnnulusCollar.iso_suspension_collar` gives an isomorphism `Θ` from a neighbourhood of the closed de Sitter region of `Σ` onto one in the suspension of an elliptic circle, where the parts are the bands `{t < π/4}`, `{π/4 < t < 3π/4}`, `{t > 3π/4}` up to a homeomorphism (`GX.EndsProjective.exists_timelike_parts`). The half-band beside `C_±`, taken back by `Θ`, is the collar; `ℍ²_±(Σ)` is an open disc by the picture.\n",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "| « for `Σ` as in `bbslem:surgery_key`, the closures of `ℍ²₊(Σ)` and of `ℍ²₋(Σ)` in `Σ` are closed discs » | ✓ `closure_hypPart`, `closure_discs`, `IsKeySphere A θ`: the hypotheses of `GX.SurgeryKey.surgery_key` |\n",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "* **(b) `h` is a homeomorphism only**: nothing is said on smoothness, nor on the cone points of `Σ`, whose images are not controlled.\n",
+    "new": "* **(b) `h` is a homeomorphism only**: nothing is said on smoothness.\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "* **(c) A collar is a hypothesis** of the general theorem. Whether a circle without one has the same property is not discussed.\n",
+    "new": "* **(c) A collar is a hypothesis, and cannot be left out**: the wedge of a sphere and a circle is compact Hausdorff, and less its circle it is homeomorphic to `ℂ`; it is not a closed disc, being disconnected by one point (by hand).\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/Topology/CollaredDisc.lean",
+    "old": "* **(d) The collar of `exists_collar`** is not explicit; only its circle is given. `closure_hypPart` controls `h` on the frontier, not near it.\n",
+    "new": "* **(d) `exists_homeo_extending` controls `h` on the circle only**, not near it; for a control near the circle use `exists_homeo_closedBall` with `t > 0`.\n"
+   }
+  ],
+  "B": {
+   "file": "lean-gx/GX/BBS/ClosedDiscs.lean",
+   "sha256_after": "96363a704b5eb802d669db9c60d0028db713eb6a987b6702d193c762f177e1b4"
+  },
+  "B_header": "import GX.BBS.AnnulusCollar\nimport GX.Topology.CollaredDisc\n\n/-!\n# The closed hyperbolic parts of a HS-sphere as in the key lemma of the surgery are closed discs (BBS § 7.2)\n\nResearch target `T-bbs-s7-collared-disc` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N73 § 3), the application; `l.` is a line of `papers/bbs/legacy/labeled/colI_v1.tex`. A step towards the slab of `bbsprop:example`; no label is marked (SCOPE (a)). 0 `sorry`, standard axioms only. The general theorem on a collared circle is `GX/Topology/CollaredDisc.lean`; the namespace is the same.\n\n> Take an open deformation retract $M'\\subset M$ with spacelike boundary such that\n> $\\partial_\\pm C\\subset\\partial M'$. […] we get a spacetime $\\hat M$ homeomorphic to\n> $\\Sigma\\times\\mathbb R$ (l.3053–3057)\n\n`o` is the end `0` of `[0, 1[`; the closed unit disc is `Metric.closedBall (0 : ℂ) 1`.\n\n## Main declarations\n\n* **The application** `closure_hypPart`: for `Σ` as in `bbslem:surgery_key` (`GX.SurgeryExample.IsKeySphere`) and both signs `b`, the frontier of `ℍ²_b(Σ)` is a circle, and every homeomorphism of it onto the unit circle extends to one of the closure of `ℍ²_b(Σ)` onto the closed unit disc. `closure_discs`: the same for `Hp`, `Cp` and `Hm`, `Cm` of any `GX.Thierry.RegularPicture` of `Σ`.\n* `exists_collar`: the collar of a circle of photons in the closure of a hyperbolic part.\n* **Instance** `instance_closure_discs`: every `θ > 0`, a `Σ` with three singular points, the third a regular point declared singular, of cone angle `2π` (`GX.SurgeryExample.instance_three_lines`).\n\n## The proof\n\n`GX.AnnulusCollar.iso_suspension_collar` gives an isomorphism `Θ` from a neighbourhood of the closed de Sitter region of `Σ` onto one in the suspension of an elliptic circle, where the parts are the bands `{t < π/4}`, `{π/4 < t < 3π/4}`, `{t > 3π/4}` up to a homeomorphism (`GX.EndsProjective.exists_timelike_parts`). The half-band beside `C_±`, taken back by `Θ`, is the collar; `ℍ²_±(Σ)` is an open disc by the picture.\n\n## Hypothesis checklist\n\n| the target | here |\n|---|---|\n| « for `Σ` as in `bbslem:surgery_key`, the closures of `ℍ²₊(Σ)` and of `ℍ²₋(Σ)` in `Σ` are closed discs » | ✓ `closure_hypPart`, `closure_discs`, `IsKeySphere A θ`: the hypotheses of `GX.SurgeryKey.surgery_key` |\n\n## SCOPE (disclosed)\n\n* **(a) Nothing on `bbsprop:example` itself**: no slab, no `M' ≃ₜ S × ℝ`. This is the first step of `T-bbs-s7-example-slab`.\n* **(b) `h` is a homeomorphism only**: nothing is said on smoothness, nor on the cone points of `Σ`, whose images are not controlled.\n* **(c) The collar of `exists_collar`** is not explicit; only its circle is given. `closure_hypPart` controls `h` on the frontier, not near it.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnoncomputable section\n\nopen Set Filter Topology Metric\n\nnamespace GX.CollaredDisc\n\n",
+  "B_pairs": [
+   {
+    "file": "lean-gx/GX/BBS/ClosedDiscs.lean",
+    "old": "a `Σ` as in the key lemma with three singular points, of picture",
+    "new": "a `Σ` as in the key lemma with three singular points, the third a regular point declared singular (cone angle `2π`), of picture"
+   },
+   {
+    "file": "lean-gx/GX/BBS/ClosedDiscs.lean",
+    "old": "/-! ## 5. The closed",
+    "new": "/-! ## The closed"
+   }
+  ],
+  "imports": {
+   "A": [
+    "Mathlib"
+   ],
+   "B": [
+    "GX.BBS.AnnulusCollar",
+    "GX.Topology.CollaredDisc"
+   ]
+  },
+  "namespace": "GX.CollaredDisc in both files, so that no declaration changes its name and B needs no other open; isOpen_lt, polar and factor of A are short names, better not opened elsewhere without need.",
+  "verified": "The two files were built from this JSON alone and have the sha256 above. In a mktemp -d, as modules GX.Topology.CollaredDisc and GX.BBS.ClosedDiscs over the library of record, with -DwarningAsError=true: both compile, no message; a third file importing GX.BBS.ClosedDiscs and GX.BBS.SurgerySlice loads without a name clash, standard axioms. Headers end at characters 3647 and 2780."
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-collared-disc/REPORT.json",
+   "old": "If the slab needs h to agree with Φ in a collar and not only on the circle, use exists_homeo_closedBall with t > 0 and a collar read from Φ; exists_collar says only what the circle of its collar is.",
+   "new": "Agreement on the circle is enough: the closed cones and the complement of the open cones are closed sets that meet in the light cone. Φ is defined on the cone on closure T only, so it gives no collar inside ℍ²±(Σ); one would have to be read from the extension Ψ (GX.AnnulusCollar.IsKeyCollar), with exists_homeo_closedBall, t > 0."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-collared-disc/REPORT.json",
+   "old": "section 5 can be GX/BBS/ClosedHypDisc.lean.",
+   "new": "section 5 can be GX/BBS/ClosedDiscs.lean, in the same namespace."
+  }
+ ],
+ "sha256": {
+  "scaffold_before": "f20742a91bc2abcd8d390e7fd49a515d6677b53efec242211c4911852eaba442",
+  "A_after": "41772691caf88e94a60215854a1c8d4d4e7df532384a4f21108caa1a3af415a4",
+  "B_after": "96363a704b5eb802d669db9c60d0028db713eb6a987b6702d193c762f177e1b4",
+  "report_before": "91d6b5c7271e939d6e7abd8d628a7f739f478f18c1899911a7909256da03fac1",
+  "report_after": "a6409595b4ef2abe8603ad9ae1b72fc84e50c1dafc53dfcddaebaa7754e861a6"
+ },
+ "master_text": {
+  "2_curation": [],
+  "2_curation_note": "Nothing. No sentence of curation.toml becomes false; the row bbsprop:example does not speak of closed discs of Σ, and no file is to be added to it.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Topology.CompactOneManifold\n",
+    "new": "import GX.Topology.CompactOneManifold\nimport GX.Topology.CollaredDisc\n"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AnnulusCollar\n",
+    "new": "import GX.BBS.AnnulusCollar\nimport GX.BBS.ClosedDiscs\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "title": "A compact Hausdorff space with a collared circle, the rest of which is homeomorphic to ℂ, is a closed disc",
+    "body": "GX.CollaredDisc.exists_homeo_closedBall (h(c(u, x)) = (1 − x)u for x ≤ t, any t < 1); with a prescribed coordinate on the circle, exists_homeo_extending. No Schoenflies or annulus theorem. The collar cannot be left out: a sphere and a circle with one common point. For a HS-sphere as in the key lemma of the surgery, the closures of ℍ²±(Σ) are closed discs, with any coordinate on C±: GX.CollaredDisc.closure_discs, closure_hypPart (GX/BBS/ClosedDiscs.lean)."
+   },
+   {
+    "title": "To collapse a cellular compact, iterate collars, not maps D → D",
+    "body": "Collars that agree on {x ≤ t_n}, t_n → 1, have an open embedding as limit; compactness gives the one missing point. No uniform limit, no quotient D/K, no metric on D: smallness is read in the open disc. GX.CollaredDisc.IsCollar.step, IsCollar.exists_limit."
+   },
+   {
+    "title": "To extend a homeomorphism of an open piece, the identity off a compact set, by the identity",
+    "body": "GX.CollaredDisc.exists_extend, for an open embedding in a Hausdorff space: continuity by IsOpenEmbedding.continuousAt_iff on the piece, and eventual equality to id off it. Radial homeomorphisms of a normed space with support in a ball: GX.CollaredDisc.squeeze, x ↦ a x / (1 − ρ + aρ), ρ = min (‖x‖/R) 1; the parameters multiply, so the inverse is that of a⁻¹."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "FILES: GX/Topology/CollaredDisc.lean (step 1) and GX/BBS/SurgerySlab.lean, scaffold first.",
+    "new": "FILES: GX/BBS/SurgerySlab.lean, scaffold first; step 1 is strict, GX/Topology/CollaredDisc.lean and GX/BBS/ClosedDiscs.lean."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "STEP 1, the riskiest, topology only: D compact",
+    "new": "STEP 1, DONE (GX.CollaredDisc.exists_homeo_closedBall; for Σ, closure_discs and closure_hypPart; the route of this paragraph was replaced by a shorter one, limits of collars): D compact"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "which extends by step 1 and coning the map given by Φ on the circle of photons,",
+    "new": "which extends by coning the map given by Φ on the circle of photons (GX.CollaredDisc.closure_discs, ψ being the coordinate that Φ gives on C₊, on C₋ for the past; agreement on the circle is enough, since the closed cones and the complement of the open cones are two closed sets that meet in the light cone, so no control of F near C± is asked),"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "If step 1 is not closed, stop there and report: nothing else in the target replaces it. ",
+    "new": ""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "SIZE: two dispatches, step 1 alone may take one; three if the homotopy of step 6 is long.",
+    "new": "SIZE: two dispatches, for steps 2 to 6; three if the homotopy of step 6 is long."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "step 1 is a target of its own, T-bbs-s7-collared-disc, checked by hand; this target starts at step 2 and depends on it.",
+    "new": "step 1 is a target of its own, T-bbs-s7-collared-disc, now proved; this target starts at step 2."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "REFUTED BY nothing found; without the collar the statement is false.\"",
+    "new": "REFUTED BY nothing found; without the collar the statement is false. RESULT (2026-12-24, AUDIT-1): done, both sentences of the title. GX/Topology/CollaredDisc.lean, import Mathlib only: exists_homeo_closedBall, for every t < 1 a homeomorphism h of D onto the closed unit disc with h(c(u, x)) = (1 − x)u for x ≤ t; exists_homeo_extending, h extends any homeomorphism of the circle of D onto the unit circle. GX/BBS/ClosedDiscs.lean: closure_hypPart and closure_discs, for GX.SurgeryExample.IsKeySphere and both signs, the closure of ℍ²±(Σ) is a closed disc of boundary C±, with any coordinate on C±; instance for every θ > 0. Route shorter than the one above: the collars are iterated and have an open embedding as limit, so D/K, uniform limits and a metric on D are not used. No label: bbsprop:example is unchanged.\""
+   }
+  ],
+  "6_roadmap_note": "The title of T-bbs-s7-collared-disc is true as it stands and the target can be set done. The last pair adds the result sentence to its evidence; do not pass --evidence to roadmap.py, which replaces the text.",
+  "dec_row": null
+ }
+}

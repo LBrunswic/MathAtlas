@@ -1,0 +1,154 @@
+{
+ "target": "T-bbs-s7-pp-adjoin",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_notes": "The Lean is clean and proves the title in full; no Lean edit. The only defects are two sentences of REPORT.json on the paper that say more than is known. They are minor because no register or row carries them yet, and because the main sentence (the text does not say that M̂ is Hausdorff) is right.",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "certified": false,
+   "notes": "Not marked, partial, waits for OQ-215. What is proved is the step l.3287-3293, for an abstract M."
+  }
+ ],
+ "title_clauses": {
+  "M Hausdorff AdS, no singular point": "spacetime, sing_eq. IsSingularAdSSpacetime includes Hausdorff and the charts; nothing more (no second countability, no connectedness).",
+  "V_i": "AdSBTZPiece: conn and disj are the printed conditions; φ₁ is free. « V not empty » follows. Nothing hidden in AdjoinLinesData: its fields are the hypotheses of the title and no more, and IsSeparated is outside the structure, an explicit hypothesis of printed.",
+  "j_i": "IsIsometricEmbedding of record on regOpens = V_i less r_i (mem_regOpens_iff); so j_i is injective and open, as « embedding » says.",
+  "nets": "isSeparated_iff_filter is a true equivalence of the whole condition: from sequences to filters by first countability of M and of V_i (manifolds), from filters to sequences by map s atTop. Filters with NeBot and nets are the same thing for this statement.",
+  "Hausdorff singular AdS spacetime": "clause 1, also centred (isSingularKSpacetimeCentred).",
+  "regular part is M": "clause 2; M is dense as well.",
+  "singular lines are the r_i": "clauses 4 and 5. bbsdef:singline (l.971) defines a singular line as a connected subset, not a maximal one, and IsSingularLine is that definition; so the reading is the right one and the literal title is short by « connected parts ». The maximal reading is equivalent here: compiled in a scratch copy, (exists i, S = D.line i) iff Maximal D.str.IsSingularLine S, from isSingularLine_iff, disjoint_line, isSingularLine_line. The definition of record is not to be changed.",
+  "future, past": "clause 6: class of record {btzFuture} / {btzPast} and type of every link; local_futures gives the causal meaning (l.538-539).",
+  "no interaction": "clause 7.",
+  "Nonempty M": "automatic when I is not empty: compiled, (D.P i).nonempty_regOpens.map (D.j i). If I is empty and M is empty there is nothing to say."
+ },
+ "instances_checked": {
+  "adsBTZAdjoinTwo_instance": "all hypotheses at once for every φ₁ and ζ > 0: the data are a term of AdjoinLinesData with M not empty, IsSeparated is the first conjunct, one piece for each line, both r_i are the whole lines. The isomorphism with ℬ is the inclusion on the pieces.",
+  "adsBTZAdjoin_doubled": "every field holds, the first condition is stated and proved, M̂ is not Hausdorff; by t2Space_iff the second condition is the one that fails."
+ },
+ "findings_on_paper": [
+  {
+   "claim": "l.3287-3293, the proof does not say that M̂ is Hausdorff",
+   "check": "True: « Hausdorff » occurs in colI_v1.tex only at l.2709 and l.2751, where the surgery proof does check it. It is a step left out, not an error, and it can be supplied at least for the first condition. By hand [r]: let x_n in U(c) tend to a point of r(c) in ℬ and g_n x_n -> y in Ω. Write x_n = cos t_n a_n + sin t_n v_n, a_n in l_2, v_n in l_1, t_n -> π/2. Then <g_n a_n, g_n x_n> = -cos t_n -> 0, g_n a_n is in K; K is the convex hull of the compact Λ in an affine chart, so compact in RP^3, and a vector with <a,a> = -1 has Euclidean norm at least 1; a limit of the g_n a_n is a point of K in the dual plane of y, against the definition of Ω (l.3217). So « nothing printed bears on the first one » is wrong. For the second condition U(c) and U(d) disjoint serves two future lines; future against past is not covered by the text."
+  },
+  {
+   "claim": "r(c) without its vertex",
+   "check": "True that U(c) gives no neighbourhood of p. « is to be read as » is stronger than what is shown; reworded."
+  },
+  {
+   "claim": "l.3291-3292, only the part r(c) of l_1",
+   "check": "True, wording only."
+  },
+  {
+   "claim": "the first condition is needed (Misner extension) [r]",
+   "check": "Recomputed: on {u > 0}, γ_0 multiplies u by e^ζ, so it acts freely and properly and the quotient is Hausdorff; its points with v > 0 near the line are those of ℬ; x_n = (a e^{-nζ}, e^{-nζ}) tends to the line in ℬ, since uv -> 0, and γ_0^n x_n = (a, e^{-2nζ}) -> (a, 0), a point of M. Right, and rightly marked as not formalized."
+  },
+  {
+   "claim": "recording",
+   "check": "While OQ-215 is open: evidence of T-bbs-s7-pp only, not paper_findings and not the notes of bbsprop:pp. The paper_findings go to the author as facts, and the row's proof is not made. When the row is written, the first and the third finding become one sentence: « that M̂ is Hausdorff is not checked in the text; it holds, for the reason … »."
+  }
+ ],
+ "consumer": "Serves T-bbs-s7-pp as it is: M in any universe, any I, φ₁ and ζ_i by piece, one piece for each ray, clause 3 is « a neighborhood of r(c) is isometric … », clause 6 the two types, clause 2 « the regular part is M ». Left to the consumer: the data for Ω/π₁(S) and both conditions of separation; its text is completed in master_text.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "nice taskset -c 6-9 lake env lean -DwarningAsError=true on a copy in mktemp -d; the graduation rules change nothing (no GXScaffold, no open GX)",
+  "declarations_checked": 24,
+  "with_import_GX": "the same copy after import GX: rc 0, no name or instance clash",
+  "header_end_character": 5729,
+  "names_not_": 0
+ },
+ "scope": {
+  "ok": true,
+  "notes": "Of the closer: AdjoinLines.lean and its campaign directory only. The other untracked paths and the change of roadmap.toml belong to other targets and to the master."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-adjoin/REPORT.json: labels[0].findings[2]",
+   "what": "« nothing printed bears on the first one » is wrong: the definition of Ω gives the first condition by a short argument. The disjointness of U(c) and U(d) covers two future lines only, which is not said.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-adjoin/REPORT.json: labels[0].findings[3]",
+   "what": "« is to be read as the ray without its vertex » says more than is shown.",
+   "fix": "report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of the target",
+   "what": "With the definition of record the singular lines are the r_i and their connected non-empty parts.",
+   "fix": "master_text.6_roadmap[0]"
+  }
+ ],
+ "lean_edits": [],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-adjoin/REPORT.json",
+   "old": "L.3287-3293: the printed proof does not say that the adjoined space is Hausdorff. For Omega/pi_1(S) the two conditions are to be proved. The property quoted at l.3283-3286 (U(c) and U(d) disjoint) bears on the second one; nothing printed bears on the first one.",
+   "new": "L.3287-3293: the printed proof does not say that the adjoined space is Hausdorff; the word used is « manifold with singularities ». For Omega/pi_1(S) the two conditions are to be proved. This is a step left out, not an error found. The property quoted at l.3282-3285 (U(c) and U(d) disjoint) gives the second one for two future lines, or for two past lines with U_-; the text says nothing of a future line against a past line. The first one is not discussed; by hand [r] it follows from the definition of Omega (l.3217), see AUDIT-1."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-adjoin/REPORT.json",
+   "old": "V meets the line of B in an open part of it, so r(c) is to be read as the ray without its vertex p; no neighbourhood of p has been given in the text.",
+   "new": "V meets the line of B in an open part of it, so the argument by U(c) covers the ray r(c) without its vertex p; the text gives no neighbourhood of p."
+  }
+ ],
+ "sha256": {
+  "lean_before": "44b4e89d217dc63475dac129858e312eb17b2c920a1637828df226986215b8b0",
+  "lean_after": "44b4e89d217dc63475dac129858e312eb17b2c920a1637828df226986215b8b0",
+  "report_before": "4b17da45b0d5505f1811f7c5bbf413eb076ba0fd176f2cefa412073fb6a39eda",
+  "report_after": "ba0779fa3517479b315841aad3b8bb8625851bc9deb3a47c310c3ade114b7e17"
+ },
+ "master_text": {
+  "note": "No label certified; no DEC row. Every old string occurs once and both TOML files parse after the edits, checked in memory.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the quotient with its rays adjoined, and the isometry near them with M(γ₁, γ₂) (l.3287–3293), are not in Lean; a model of this kind is,",
+    "new": "the quotient Ω/π₁(S) and the isometry with M(γ₁, γ₂) near its rays (l.3287–3293) are not in Lean. The last step is, for any AdS spacetime without singular point and any family of such isometries, under two conditions of separation still to be proved for Ω/π₁(S) (GX/BBS/AdjoinLines.lean); a model of this kind is too,"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdSBTZSingular\n",
+    "new": "import GX.BBS.AdSBTZSingular\nimport GX.BBS.AdjoinLines\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "To adjoin singular points or lines to a spacetime, use GX.Adjoin, or GX.AdjoinLinesData for lines of ℬ",
+   "kind": "pattern",
+   "body": "GX/BBS/AdjoinLines.lean. Give M, the pieces N i and embeddings j i of their regular parts in M: GX.Adjoin builds the space for any (G, X), with sing_eq, t2Space_iff (an equivalence: what is left to prove is exactly that) and exists_homeomorph to recognise the result. For lines of ℬ, GX.AdjoinLinesData.printed gives everything from IsSeparated. Pieces that all map to one space are glued by GX.OverBase.glueData: the relation « equal, or same image » gives the cocycle with no case on the indices. FamilyGlueData wants its pieces in one universe: lift the small ones by GX.SingularChartStructure.ulift."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "its singular lines are the r_i, future BTZ-like",
+    "new": "its singular lines are the r_i (and, a singular line of record being any connected set of singular-line points, their connected non-empty parts), future BTZ-like"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "If the family glue is heavy for V_i ∩ V_k, define the topology on M ⊕ Σ r_i directly.",
+    "new": "If the family glue is heavy for V_i ∩ V_k, define the topology on M ⊕ Σ r_i directly. RESULT (audit AUDIT-1): proved in full, GX/BBS/AdjoinLines.lean, GX.AdjoinLinesData.printed, any set I, any φ₁ and ζ_i > 0; M̂ is Hausdorff if and only if the two conditions of separation hold (t2Space_iff), and the first one is the same for sequences and for nets (isSeparated_iff_filter). Instance: adsBTZAdjoinTwo_instance, M̂ isomorphic to ℬ. Without the second condition M̂ need not be Hausdorff (adsBTZAdjoin_doubled). No label is certified."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "is split off, T-bbs-s7-pp-adjoin (ready).",
+    "new": "is split off, T-bbs-s7-pp-adjoin: proved, GX.AdjoinLinesData.printed (GX/BBS/AdjoinLines.lean)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the sets U(c)/⟨c⟩ as open parts of ℬ; the assembly.",
+    "new": "the sets U(c)/⟨c⟩ as open parts of ℬ; the assembly: an AdjoinLinesData on I = boundary components × Bool, one piece for r(c) (fut = true) and one for r_-(c) (fut = false), each ray without its vertex, then its two conditions of separation (IsSeparated), which the printed proof does not mention. First condition, by hand [r] (AUDIT-1): if x_n ∈ U(c) tends to a point of r(c) and g_n x_n → y ∈ Ω, write x_n = cos t_n a_n + sin t_n v_n with a_n ∈ l₂ ⊂ K, t_n → π/2; then ⟨g_n a_n, g_n x_n⟩ → 0 with g_n a_n ∈ K, K compact in ℝP³, so the dual plane of y meets K, against the definition of Ω (l.3217). Second condition: U(c) ∩ U(d) = ∅ (l.3282) gives it for two future lines, and likewise for two past ones; a future line against a past one is not in the text and is to be proved."
+   }
+  ]
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean is changed or added. The two report edits and the hub texts are prose; the argument for the first condition is by hand and marked [r], to be proved by the consumer."
+}

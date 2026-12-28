@@ -1,0 +1,220 @@
+{
+ "target": "T-bbs-s7-hs-triangle-double",
+ "also": "T-bbs-s7-hs-triangle-sphere",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+ "sha256_before": "f2d13dae5d849fa76138f4d4f293e691a7ad797f0ed3db6a6755475b13ae8644",
+ "sha256_after": "4de5ae60fc6e170a8568d6b73a3653822e77ed40306f36739e87e16691259b42",
+ "report_sha256_before": "68f17687ec7283f2f578f80dfae10a437256e538c9c4b8a81c855e017b45c81a",
+ "report_sha256_after": "d007a2780f4c13fe38a2edbb1377afda6b65f54ae7f1a468ed313cbd9a290eed",
+ "labels": [
+  {
+   "label": "(research; l.2844-2848, l.2934; no label in the paper)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "First title proved in full by the closer. Second title: two clauses were disclosed as not stated (SCOPE (a), (b)); they are proved in lean_edits. Nothing is marked and nothing is to be certified."
+  }
+ ],
+ "checks": {
+  "triangle": "HSTriangle: v0 future unit time-like, v1 and v2 past; normals unit space-like, <n_j, v_i> = 0 for j != i, <n_i, v_i> > 0. This is the printed triangle, every non-degenerate one (existsUnique_of_vertices: any independent triple, once). Degenerate triples (three vertices on one geodesic) are excluded, as they should be.",
+  "angles": "exists_angles_iff is an equivalence, both directions proved; beta_i > 0 is not listed because it follows (beta_1 > gamma + pi - beta_2 > gamma). Numerical test, v0 = (1,0,0), -v1 and -v2 at distances 0.7 and 1.3 from v0 in directions 0 and 1 rad: angles (1.0000, 1.8066, 2.6923), those of the hyperbolic triangle (1.0000, 1.3350, 0.4493), so (gamma, pi - alpha_1, pi - alpha_2) as claimed; gamma + pi = 4.1416 < 4.4989; trace of sigma_l sigma_k at each vertex = 1 + 2 cos(2 angle).",
+  "double": "double is the SingularHSStructure of record; sing = the three vertices, ncard 3; isSingularHSSurface is the definition of record. Cone angles by isApexLink with ellLink (coneAngle 2 angle_i), the first over H2+, the others over H2-; none regular.",
+  "causally_regular": "IsRegularSphere = IsSingularHSSurface, IsCausal, homeomorphic to S2, ThierryRegular (l.2181-2182, the paper's Causally regular case), all singular points time-like. Definitions of record, unfolded; nothing new or weaker.",
+  "exists_iso": "Source {0 < bary y 0}, all of the double less the side; onto the complement of a compact set, in H2-(Sigma_theta), with the past apex, homeomorphic to the closed disc. Correct, but psi was given without any value, and collision-glue needs one to extend rho_0 and t across the side: exists_iso_fold added.",
+  "interaction": "For every lifted structure of the double: B.sing = the three vertices; each half-line is a line of cone angle 2 angle_i over a time-like point, not regular; (v0, r) in I+(x), (v1, r) and (v2, r) in I-(x), own curves of e(Sigma); x is an interaction and IsOneInteractionSpacetime says every other singular point is on a time-like line, so it is the only one. Not vacuous: lifted structures exist (first clause).",
+  "concrete": "instance_slice_triangle and surgery_corollary_triangle compiled at theta = pi; exists_angles_iff at (pi/2, 5pi/6, 5pi/6).",
+  "import_level": "GX/Lorentz/HSTriangle.lean importing GX.BBS files: many files of GX/Lorentz do so already (ParticleChart imports GX.BBS.SurgeryKey). No cycle: nothing of GX/BBS imports it and the consumers are above. Keep the place; no split is worth its cost.",
+  "rows": "l.2844-2848 and l.2934 carry no label, so no row of the ledger is touched and none becomes certified. bbsrem:uniqueness_maximal_globally_hyperbolic stays open (OQ-214)."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "original file with -DwarningAsError=true: clean. File after lean_edits, renamed for graduation: clean with -DwarningAsError=true; collectAxioms on the 442 constants of the file: propext, Classical.choice, Quot.sound. Header 6321 characters. No name beginning with not_, no clash: the namespace GX.HSTri is new."
+ },
+ "scope": "The closer wrote only the file and its campaign directory.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "HSTriangle.lean, exists_iso, SCOPE (a) and (b)",
+   "what": "Two clauses of the second title were not stated, though disclosed: Σ_θ is the link sphere of 𝒫_θ; the disc is the triangle (−v₀, v₁, v₂) doubled along the two sides through −v₀.",
+   "fix": "lean_edits: isSingLinePointVia_particle, exists_iso_fold, mem_side_iff, fold_map. Both titles are then proved in full."
+  },
+  {
+   "severity": "minor",
+   "where": "HSTriangle.lean, exists_iso",
+   "what": "The isomorphism ψ is given with no value but ψ(v₀), so T-bbs-s6-collision-glue could not extend ρ₀ and t across the side [v₁, v₂].",
+   "fix": "exists_iso_fold: foldC (ψ y) = g • fold y on the source."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers_still_need",
+   "what": "« exists_isIso_particle is local at a point of the line, off the vertex » is wrong: it applies at the vertex of e(Σ_θ), a point of its line (the proof of isSingLinePointVia_particle does it). Nor is the reflection of the double needed.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GX/BBS/SurgeryExample.lean, SCOPE (f)",
+   "what": "« The double of a triangle of l.2844–2848 is not built » becomes false at graduation; the REPORT names only the two other files.",
+   "fix": "master_text, 4_strict_docstrings; report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "  the closed disc, that contains the past apex; `v₀` to the future apex. The side is in `ℍ²₋(Σ)`\n  (`side_subset_hypPart`).\n",
+   "new": "  the closed disc, that contains the past apex; `v₀` to the future apex. The side is in `ℍ²₋(Σ)`\n  (`side_subset_hypPart`), and is the geodesic arc from `v₁` to `v₂` (`mem_side_iff`).\n  **`HSTriangle.exists_iso_fold`**: the same isomorphism `ψ` covers the folds, `foldC (ψ y) = g • fold y`\n  for one `g ∈ SO₀(1,2)`, and the set left out is the inverse image by the fold `foldC` of the\n  hyperbolic triangle `(−v₀, v₁, v₂)` moved by `g`: this triangle doubled along its sides through `−v₀`.\n  **`isSingLinePointVia_particle`**: `Σ_θ` is the link of every point `(t₀, apex)` of the line of `𝒫_θ`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "* **(a) `Σ_θ`** is the suspension of `GX.coneApexCircle θ`; that it is the link of a point of the line\n  of `𝒫_θ` is not restated: a singular line of cone angle `θ` is read in `𝒫_θ` by\n  `GX.ParticleChart.exists_isIso_particle`.\n* **(b) The disc and the side.** The disc is given as a compact subset of `ℍ²₋(Σ_θ)` homeomorphic to the\n  closed disc, and the side as `{y | bary y 0 = 0}`; that the first is an isometric double of the\n  hyperbolic triangle `(−v₀, v₁, v₂)` along two sides, and the second a geodesic arc, is in the\n  construction, not in a statement.\n",
+   "new": "* **(a) `Σ_θ`** is the suspension of `GX.coneApexCircle θ`, and `𝒫_θ` is\n  `GX.SurgeryKey.particleStructure θ`; the link is read by `IsSingLinePointVia`, near the point.\n* **(b) `Σ ∖ [v₁, v₂]`.** `ψ` is an isomorphism of HS-structures; no metric is written, so « isometric »\n  and « geodesic » are said by the group and by the vectors of `ℝ^{1,2}`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "| `Σ` less `[v₁, v₂]` is `Σ_θ` less a compact disc of `ℍ²₋` (target) | ✓ `exists_iso` |",
+   "new": "| `Σ` less `[v₁, v₂]` is `Σ_θ` less a compact disc of `ℍ²₋`, a doubled triangle (target) | ✓ `exists_iso`, `exists_iso_fold` |\n| `Σ_θ` is « the link sphere of `𝒫_θ` » (target) | ✓ `isSingLinePointVia_particle` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "/-- **Moving the triangle does not change the double**: the identity is an HS-isomorphism. -/\n",
+   "new": "/-- The fold of the triangle moved by `g`. -/\ntheorem fold_map (g : Causal.Flat.lorentz 2) (y : Dbl) :\n    (t.map g).fold y = g • t.fold y := by\n  rw [fold, fold, foldV_map, hs_smul_def,\n    DSTriangle.linRaySmul_ray _ (t.foldV_ne_zero y)]\n\n/-- **Moving the triangle does not change the double**: the identity is an HS-isomorphism. -/\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "/-- **`Σ` less the side `[v₁, v₂]` is a part of `Σ_θ`**, `θ` twice the angle at `v₀`: an\nHS-isomorphism from `Σ ∖ [v₁, v₂]` onto an open subset of the suspension of the elliptic circle of\ncone angle `θ`, `v₀` to the future apex; what is left of the suspension is a compact disc of `ℍ²₋`, the hyperbolic\ntriangle `(−v₀, v₁, v₂)` doubled along the two sides through `−v₀`, the past apex. -/\ntheorem exists_iso : ∃ ψ : OpenPartialHomeomorph Dbl (BiSusp (AddCircle (2 * T.angle 0))),\n    ψ.source = {y | 0 < bary y 0} ∧\n      T.double.IsIso (coneApexDevData (2 * T.angle 0)).suspStructure ψ ∧\n      ψ (vertex 0) = BiSusp.north (AddCircle (2 * T.angle 0)) ∧ IsCompact ψ.targetᶜ ∧\n      ψ.targetᶜ ⊆ (coneApexDevData (2 * T.angle 0)).suspStructure.hypPart false ∧\n      BiSusp.south (AddCircle (2 * T.angle 0)) ∈ ψ.targetᶜ ∧\n      Nonempty ((ψ.targetᶜ : Set (BiSusp (AddCircle (2 * T.angle 0)))) ≃ₜ Metric.closedBall (0 : ℂ) 1) := by\n  obtain ⟨g, j, j', H⟩ := T.toSideTriangle.exists_isPolar (T.v_unit 0) T.future\n  haveI : CompactSpace (BiSusp (AddCircle (2 * T.angle 0))) := Quotient.compactSpace\n  have hsouth : foldC (BiSusp.south (AddCircle (2 * T.angle 0))) = -HS.pole 2 := polarPt_pi _\n  have hD : ∀ x : BiSusp (AddCircle (2 * T.angle 0)), (T.toSideTriangle.map g).μ 0 (foldC x) ≤ 0 →\n      IsFutureTimelike (-(foldC x : 𝕄)) := fun x hx =>\n    (T.map g).past_of_μ hx (H.lune_nonneg x 1 (by decide)) (H.lune_nonneg x 2 (by decide))\n      (raySphere_ne_zero _)\n  refine ⟨(OpenPartialHomeomorph.refl Dbl).trans H.polarPH.symm, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩\n  · rw [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.symm_source, H.polarPH_target]\n  · exact (T.toSideTriangle.isIso_map g).trans H.isIso_polar.symm\n  · show H.polarPH.symm (vertex 0) = _\n    rw [← H.polar_north]\n    exact H.polarPH.left_inv H.north_mem\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact H.polarPH.open_source.isClosed_compl.isCompact\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact fun x hx => mem_hypPart_false_of_foldC (hD x (not_lt.1 hx))\n  · rw [OpenPartialHomeomorph.refl_trans]\n    intro h\n    have h' : 0 < (T.toSideTriangle.map g).μ 0 (foldC (BiSusp.south (AddCircle (2 * T.angle 0)))) := h\n    rw [hsouth, H.μ_neg_pole] at h'\n    linarith\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact H.compl_homeo_closedBall hD\n\n",
+   "new": "/-- **The isomorphism of `exists_iso` with its values**: besides what `exists_iso` says, `ψ` covers the\nfolds up to one `g ∈ SO₀(1,2)`, so that `foldC ∘ ψ` extends to the continuous map `y ↦ g • fold y` of\nall of `Σ`; and the set left out is the inverse image by the fold `foldC` of the triangle\n`(−v₀, v₁, v₂)` moved by `g`, i.e. that triangle doubled along its two sides through `−v₀`. -/\ntheorem exists_iso_fold : ∃ (g : Causal.Flat.lorentz 2)\n    (ψ : OpenPartialHomeomorph Dbl (BiSusp (AddCircle (2 * T.angle 0)))),\n    (ψ.source = {y | 0 < bary y 0} ∧\n      T.double.IsIso (coneApexDevData (2 * T.angle 0)).suspStructure ψ ∧\n      ψ (vertex 0) = BiSusp.north (AddCircle (2 * T.angle 0)) ∧ IsCompact ψ.targetᶜ ∧\n      ψ.targetᶜ ⊆ (coneApexDevData (2 * T.angle 0)).suspStructure.hypPart false ∧\n      BiSusp.south (AddCircle (2 * T.angle 0)) ∈ ψ.targetᶜ ∧\n      Nonempty ((ψ.targetᶜ : Set (BiSusp (AddCircle (2 * T.angle 0)))) ≃ₜ Metric.closedBall (0 : ℂ) 1)) ∧\n    (∀ y ∈ ψ.source, foldC (ψ y) = g • T.fold y) ∧\n    ∀ x, x ∈ ψ.targetᶜ ↔ ∃ a : Fin 3 → ℝ, (∀ i, 0 ≤ a i) ∧\n      (foldC x : 𝕄) = (g : 𝕄 ≃ₗ[ℝ] 𝕄) (a 0 • (-T.v 0) + a 1 • T.v 1 + a 2 • T.v 2) := by\n  obtain ⟨g, j, j', H⟩ := T.toSideTriangle.exists_isPolar (T.v_unit 0) T.future\n  haveI : CompactSpace (BiSusp (AddCircle (2 * T.angle 0))) := Quotient.compactSpace\n  have hsouth : foldC (BiSusp.south (AddCircle (2 * T.angle 0))) = -HS.pole 2 := polarPt_pi _\n  have hD : ∀ x : BiSusp (AddCircle (2 * T.angle 0)), (T.toSideTriangle.map g).μ 0 (foldC x) ≤ 0 →\n      IsFutureTimelike (-(foldC x : 𝕄)) := fun x hx =>\n    (T.map g).past_of_μ hx (H.lune_nonneg x 1 (by decide)) (H.lune_nonneg x 2 (by decide))\n      (raySphere_ne_zero _)\n  refine ⟨g, (OpenPartialHomeomorph.refl Dbl).trans H.polarPH.symm, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩\n  · rw [OpenPartialHomeomorph.refl_trans, OpenPartialHomeomorph.symm_source, H.polarPH_target]\n  · exact (T.toSideTriangle.isIso_map g).trans H.isIso_polar.symm\n  · show H.polarPH.symm (vertex 0) = _\n    rw [← H.polar_north]\n    exact H.polarPH.left_inv H.north_mem\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact H.polarPH.open_source.isClosed_compl.isCompact\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact fun x hx => mem_hypPart_false_of_foldC (hD x (not_lt.1 hx))\n  · rw [OpenPartialHomeomorph.refl_trans]\n    intro h\n    have h' : 0 < (T.toSideTriangle.map g).μ 0 (foldC (BiSusp.south (AddCircle (2 * T.angle 0)))) := h\n    rw [hsouth, H.μ_neg_pole] at h'\n    linarith\n  · rw [OpenPartialHomeomorph.refl_trans]\n    exact H.compl_homeo_closedBall hD\n  · rw [OpenPartialHomeomorph.refl_trans]\n    intro y hy\n    have hx := H.polarPH.map_target hy\n    have h1 := H.fold_polar (SideTriangle.IsPolar.Pv_subset hx)\n    have h2 : (T.toSideTriangle.map g).polar (T.angle 0) (H.polarPH.symm y) = y :=\n      H.polarPH.right_inv hy\n    rw [h2, SideTriangle.fold_map] at h1\n    exact h1.symm\n  · rw [OpenPartialHomeomorph.refl_trans]\n    intro x\n    set t := T.toSideTriangle.map g with ht\n    have e : ∀ a : Fin 3 → ℝ, (g : 𝕄 ≃ₗ[ℝ] 𝕄) (a 0 • (-T.v 0) + a 1 • T.v 1 + a 2 • T.v 2) =\n        ∑ i, (![-a 0, a 1, a 2] : Fin 3 → ℝ) i • t.v i := fun a => by\n      rw [Fin.sum_univ_three, map_add, map_add, map_smul, map_smul, map_smul, map_neg, smul_neg,\n        ← neg_smul]\n      rfl\n    constructor\n    · intro hx\n      have hx' : t.μ 0 (foldC x) ≤ 0 := not_lt.1 hx\n      refine ⟨![-t.μ 0 (foldC x), t.μ 1 (foldC x), t.μ 2 (foldC x)], fun i => ?_, ?_⟩\n      · fin_cases i\n        · exact neg_nonneg.2 hx'\n        · exact H.lune_nonneg x 1 (by decide)\n        · exact H.lune_nonneg x 2 (by decide)\n      · rw [e, Fin.sum_univ_three]\n        conv_lhs => rw [t.eq_sum (foldC x), Fin.sum_univ_three]\n        simp\n    · rintro ⟨a, ha, h⟩ (h' : 0 < t.μ 0 (foldC x))\n      rw [h, e, t.μ_sum] at h'\n      have := ha 0\n      simp at h'\n      linarith\n\n/-- **`Σ` less the side `[v₁, v₂]` is a part of `Σ_θ`**, `θ` twice the angle at `v₀`: an\nHS-isomorphism from `Σ ∖ [v₁, v₂]` onto an open subset of the suspension of the elliptic circle of\ncone angle `θ`, `v₀` to the future apex; what is left of the suspension is a compact disc of `ℍ²₋`, the hyperbolic\ntriangle `(−v₀, v₁, v₂)` doubled along the two sides through `−v₀`, the past apex. -/\ntheorem exists_iso : ∃ ψ : OpenPartialHomeomorph Dbl (BiSusp (AddCircle (2 * T.angle 0))),\n    ψ.source = {y | 0 < bary y 0} ∧\n      T.double.IsIso (coneApexDevData (2 * T.angle 0)).suspStructure ψ ∧\n      ψ (vertex 0) = BiSusp.north (AddCircle (2 * T.angle 0)) ∧ IsCompact ψ.targetᶜ ∧\n      ψ.targetᶜ ⊆ (coneApexDevData (2 * T.angle 0)).suspStructure.hypPart false ∧\n      BiSusp.south (AddCircle (2 * T.angle 0)) ∈ ψ.targetᶜ ∧\n      Nonempty ((ψ.targetᶜ : Set (BiSusp (AddCircle (2 * T.angle 0)))) ≃ₜ Metric.closedBall (0 : ℂ) 1) := by\n  obtain ⟨_, ψ, h, -⟩ := T.exists_iso_fold\n  exact ⟨ψ, h⟩\n\n/-- **The side `[v₁, v₂]`** is the set of the points over the rays of `b₁ v₁ + b₂ v₂`, `b₁, b₂ ≥ 0`: the\ngeodesic arc from `v₁` to `v₂`. -/\ntheorem mem_side_iff (y : Dbl) : bary y 0 = 0 ↔ ∃ b₁ b₂ : ℝ, 0 ≤ b₁ ∧ 0 ≤ b₂ ∧\n    T.foldV y = b₁ • T.v 1 + b₂ • T.v 2 := by\n  constructor\n  · intro h\n    exact ⟨_, _, bary_nonneg y 1, bary_nonneg y 2, by\n      rw [SideTriangle.foldV, Fin.sum_univ_three, h, zero_smul, zero_add]⟩\n  · rintro ⟨b₁, b₂, -, -, h⟩\n    have := T.μ_foldV y 0\n    rw [h, show b₁ • T.v 1 + b₂ • T.v 2 = ∑ i, (![0, b₁, b₂] : Fin 3 → ℝ) i • T.v i by\n      simp [Fin.sum_univ_three], T.μ_sum] at this\n    exact this.symm\n\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Lorentz/HSTriangle.lean",
+   "old": "/-! ## 8. The holonomy of the circles",
+   "new": "/-- **`Σ_θ` is the link of every point of the line of `𝒫_θ`**, every `θ > 0`. -/\ntheorem isSingLinePointVia_particle {θ : ℝ} [Fact (0 < θ)] (t₀ : ℝ) :\n    (SurgeryKey.particleStructure θ).IsSingLinePointVia (t₀, SphHemiCone.apex) (coneApexDevData θ) := by\n  have hv : ((coneApexDevData θ).liftedSusp.kSuspStructure (-1)).IsSingLinePointVia\n      (Susp.mk (BiSusp.north (AddCircle θ), 0)) (coneApexDevData θ) :=\n    ⟨OpenPartialHomeomorph.refl _, trivial, rfl, SingularChartStructure.isIso_refl _⟩\n  obtain ⟨g, h1, -, h2, h3⟩ := ParticleChart.exists_isIso_particle hv\n    (minkQ_lt_zero_of_mem_hypPiece (b := true) coneApexCircle_pt_mem) coneAngle_coneApexCircle univ_mem t₀\n  exact ⟨g.symm, h2 ▸ g.map_source h1, by rw [← h2, g.left_inv h1]; rfl, h3.symm⟩\n\n/-! ## 8. The holonomy of the circles"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "f2d13dae5d849fa76138f4d4f293e691a7ad797f0ed3db6a6755475b13ae8644",
+   "new": "4de5ae60fc6e170a8568d6b73a3653822e77ed40306f36739e87e16691259b42"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "axioms of the 370 declarations under GX.HSTri:",
+   "new": "axioms of all the declarations of the file (442 constants, auxiliary ones included):"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "One file, 3006 lines",
+   "new": "One file, 3088 lines"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "   \"not_proved\": [\n    \"that the disc left out is an isometric double of the hyperbolic triangle (-v0, v1, v2) along two sides, and that the side {bary y 0 = 0} is a geodesic arc: true by the construction, not stated (SCOPE (b))\",\n    \"that the suspension of coneApexCircle theta is the link of a point of the line of P_theta as such (SCOPE (a))\"\n   ],\n",
+   "new": "   \"not_proved\": [\n    \"no metric is written: « isometric » and « geodesic » are said by the group SO0(1,2) and by the vectors of R^{1,2} (SCOPE (b))\"\n   ],\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "homeomorphic to the closed disc, contained in its past hyperbolic part and containing its past apex;",
+   "new": "homeomorphic to the closed disc, contained in its past hyperbolic part and containing its past apex; this set is the inverse image by the fold of the triangle (-v0, v1, v2) moved by one g, and the isomorphism covers the folds up to g (exists_iso_fold); that suspension is the link of every point of the line of P_theta (isSingLinePointVia_particle);"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "    \"GX.HSTri.HSTriangle.side_subset_hypPart\",\n",
+   "new": "    \"GX.HSTri.HSTriangle.exists_iso_fold\",\n    \"GX.HSTri.HSTriangle.mem_side_iff\",\n    \"GX.HSTri.isSingLinePointVia_particle\",\n    \"GX.HSTri.HSTriangle.side_subset_hypPart\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "exists_iso gives psi, source {0 < bary y 0}, and the compact set left out. Still to do: pass from Sigma_theta to the static tube of P_theta (e(psi), GX.ParticleChart.exists_isIso_particle is local at a point of the line, off the vertex); the function rho_0 on Sigma and its continuity across the side bary y 0 = 0: the reflection of the double is mkD (pt y) (-height y), not defined here as a homeomorphism; Hausdorff.",
+   "new": "exists_iso_fold gives psi, source {0 < bary y 0}, the compact set left out, and foldC (psi y) = g • fold y. So a function of the distance to the vertex and of the angle from the pole only, as rho_0 and the static time t, read on Sigma through psi, is a function of g • fold y and extends continuously to the side bary y 0 = 0; the reflection of the double is not needed. GX.ParticleChart.exists_isIso_particle and isIso_lineStaticChart apply at the vertex of e(Sigma_theta), a point of its line. Still to do: e(psi) in the kappa-structures; the formula of the tube in Susp coordinates; Hausdorff."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-hs-triangle-double/REPORT.json",
+   "old": "SCOPE (h) of GX/BBS/HSAnnulusIso.lean and SCOPE (e) of GX/BBS/SurgeryKey.lean say that no such double was found in the library:",
+   "new": "SCOPE (h) of GX/BBS/HSAnnulusIso.lean, SCOPE (e) of GX/BBS/SurgeryKey.lean and SCOPE (f) of GX/BBS/SurgeryExample.lean say that no such double is in the library:"
+  }
+ ],
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bbsprop:extension2, the uniqueness without interactions, is proved; the second paragraph",
+    "new": "bbsprop:extension2, the uniqueness without interactions, is proved; the surface Σ of l.2844–2848, with its collision, that the construction of papers/bbs/NOTES-3+1.md N73 § 3 uses is in Lean (GX/Lorentz/HSTriangle.lean, GX.HSTri.HSTriangle.exists_iso_fold, GX.HSTri.HSTriangle.interaction); the second paragraph"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "every θ > 0 (instance_three_lines).",
+    "new": "every θ > 0 (instance_three_lines); with three genuine particles, for 0 < θ < 2π, the double of the triangle of l.2844–2848 (GX.HSTri.instance_slice_triangle, GX/Lorentz/HSTriangle.lean)."
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.Lorentz.HSTorusPillowSphere\n",
+    "new": "import GX.Lorentz.HSTorusPillowSphere\nimport GX.Lorentz.HSTriangle\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSAnnulusIso.lean",
+    "old": "the uniqueness of `φ`; a double of a triangle with one future and two past vertices (l.2844–2848) as an instance, which was not found in the library.",
+    "new": "the uniqueness of `φ`. The double of a triangle with one future and two past vertices (l.2844–2848) is an instance: `GX.HSTri.HSTriangle.isRegularSphere` (GX/Lorentz/HSTriangle.lean)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurgeryKey.lean",
+    "old": "its third singular point being a regular point declared singular. The text describes others (l.2844–2848).",
+    "new": "its third singular point being a regular point declared singular. The one of the text (l.2844–2848), with three genuine particles, is `GX.HSTri.HSTriangle` (GX/Lorentz/HSTriangle.lean), for every `θ ∈ ]0, 2π[`: `HSTriangle.isKeySphere`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurgeryExample.lean",
+    "old": "The double of a triangle of l.2844–2848 is not built.",
+    "new": "With the double of a triangle of l.2844–2848, three genuine particles, `0 < θ < 2π`: `GX.HSTri.instance_slice_triangle` (GX/Lorentz/HSTriangle.lean)."
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "The sphere Σ of BBS l.2844–2848, one future and two past particles, is GX.HSTri.HSTriangle",
+    "kind": "pattern",
+    "body": "GX/Lorentz/HSTriangle.lean. For an interaction with three genuine particles take HSTriangle.isKeySphere and HSTriangle.interaction, not a regular point declared singular (that one is needed only for θ ≥ 2π, since here θ = 2γ < 2π). The angles that occur are exactly 0 < γ, β₁, β₂ < π, γ + π < β₁ + β₂ (exists_angles_iff). To carry a function from the cone sphere Σ_θ to Σ use exists_iso_fold: ψ covers the folds, foldC (ψ y) = g • fold y, so a function that depends on the folded point only extends continuously across the side [v₁, v₂], where ψ is not defined. The link of a point of the line of 𝒫_θ is isSingLinePointVia_particle."
+   },
+   {
+    "title": "The double of any triangle of HS² with sides on time-like planes: GX.HSTri.SideTriangle.double, on one fixed 𝕊²",
+    "kind": "pattern",
+    "body": "GX/Lorentz/HSTriangle.lean. The space Dbl = 𝕊² carries barycentric coordinates that do not depend on the triangle, so no affine chart is chosen, and moving or negating the triangle is the identity map of the space (isIso_map, isIso_neg). Put a time-like vertex at the pole (exists_isPolar): the whole double less the opposite side is then an open part of the suspension of coneApexCircle (2γ) (IsPolar.isIso_polar), which gives the apex link and the global comparison at once."
+   },
+   {
+    "title": "To get ThierryRegular for a causal positive sphere with hyperbolic regions of both signs, use GX.Thierry.thierry",
+    "kind": "pattern",
+    "body": "Cases (2), (3) and (4) of the classification have no future or no past hyperbolic region. So one point in ℍ²₊(Σ) and one in ℍ²₋(Σ), with IsCausal, IsPositiveGlue and sTwo = ∅ (no singular point of degree 2 over dS²), leave case (1). Pattern: GX.HSTri.HSTriangle.isRegularSphere, GX/Lorentz/HSTriangle.lean. That there is no closed causal curve comes by HSTri.isFutureCausalCurve_comp from an isomorphism whose source contains the de Sitter part."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "FOLLOWED BY T-bbs-s7-hs-triangle-sphere.\"",
+    "new": "FOLLOWED BY T-bbs-s7-hs-triangle-sphere. RESULT (audit AUDIT-1): true as titled, GX/Lorentz/HSTriangle.lean: GX.HSTri.HSTriangle, exists_angle, SideTriangle.double, ncard_sing, HSTriangle.isSingularHSSurface. The angles that occur are exactly 0 < γ, β₁, β₂ < π, γ + π < β₁ + β₂ (exists_angles_iff). Marks no row: l.2844–2848 have no label.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "it carries the whole of the uniqueness remark (OQ-214).\"",
+    "new": "it carries the whole of the uniqueness remark (OQ-214). RESULT (AUDIT-1 of T-bbs-s7-hs-triangle-double): true as titled, in the same file GX/Lorentz/HSTriangle.lean: HSTriangle.isApexLink, link_not_isRegular, isKeySphere; exists_iso and exists_iso_fold (the disc is the triangle (−v₀, v₁, v₂) doubled along two sides); isSingLinePointVia_particle (Σ_θ is the link in 𝒫_θ); HSTriangle.interaction, instance_slice_triangle, surgery_corollary_triangle, for every θ ∈ ]0, 2π[. Marks no row.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ρ₀ continuous across the fold because the tube is invariant by the reflection of the double;",
+    "new": "ρ₀ continuous across the fold because the tube is invariant by the rotations and reflections about its line: ρ₀ depends only on the height of the folded ray, foldC (ψ y) = g • fold y with fold continuous on all of Σ (GX.HSTri.HSTriangle.exists_iso_fold), and so does t;"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "T-bbs-s7-hs-triangle-double (ready), T-bbs-s7-hs-triangle-sphere, T-bbs-s6-collision-glue,",
+    "new": "T-bbs-s7-hs-triangle-double and T-bbs-s7-hs-triangle-sphere (both proved, GX/Lorentz/HSTriangle.lean), T-bbs-s6-collision-glue,"
+   }
+  ],
+  "notes": "Set T-bbs-s7-hs-triangle-double and T-bbs-s7-hs-triangle-sphere done once the second reader has passed the new Lean. Pass no --evidence when changing the status. No DEC row, no mark, no extra_lean_file. Editing the three strict docstrings rebuilds what lies above HSAnnulusIso: do it in the same build as the import. T-bbs-s6-collision-cauchy: its text needs no change."
+ },
+ "further_round_needed": {
+  "needed": true,
+  "reason": "lean_edits contains Lean written by the auditor (fold_map, exists_iso_fold, mem_side_iff, isSingLinePointVia_particle; exists_iso is now a corollary, its statement unchanged). Another reader should check these statements; the rest needs no second reading."
+ },
+ "rehearsal": "lean_edits and report_edits applied in order to copies: each old string occurs once, the shas are those above, REPORT.json parses. Each master_text pair occurs once in the hub file today; roadmap.toml and curation.toml parse with them. No hub gate, no lake build, no ledger command."
+}

@@ -1,0 +1,94 @@
+{
+ "target": "T-bbs-s7-collared-disc",
+ "package": "T-bbs-s7-collared-disc",
+ "files": [
+  "scaffold/GXScaffold/Topology/CollaredDisc.lean"
+ ],
+ "graduate_to": [
+  "GX/Topology/CollaredDisc.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "f20742a91bc2abcd8d390e7fd49a515d6677b53efec242211c4911852eaba442",
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean",
+  "a copy renamed by the graduation rules, in a mktemp -d, compiles; the rules change nothing in this file",
+  "#print axioms on the six main theorems (exists_homeo_closedBall, exists_homeo_extending, exists_collar, closure_hypPart, closure_discs, instance_closure_discs): propext, Classical.choice, Quot.sound",
+  "the statement of the target, with c '' {p | p.2 = 0} written out, derived from exists_homeo_closedBall in a probe",
+  "module docstring under 8000 characters",
+  "lake build GXScaffold.Topology.CollaredDisc: ok"
+ ],
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "tex_lines": [
+    3062,
+    3071
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.CollaredDisc.exists_homeo_closedBall",
+    "GX.CollaredDisc.exists_homeo_extending",
+    "GX.CollaredDisc.exists_collar",
+    "GX.CollaredDisc.closure_hypPart",
+    "GX.CollaredDisc.closure_discs",
+    "GX.CollaredDisc.instance_closure_discs"
+   ],
+   "proved": "The title of the target, both parts. (1) D compact Hausdorff, c : Circle × [0, 1[ → D an open embedding, D less {c (u, 0)} ≃ₜ ℂ: for every t < 1 a homeomorphism h of D onto the closed unit disc, h (c (u, x)) = (1 - x) u for x ≤ t, so h (c (u, 0)) = u, and ‖h x‖ = 1 only on the circle; and one extending any homeomorphism of the circle onto the unit circle. (2) For Σ with IsKeySphere A θ and both signs b: the frontier of ℍ²_b(Σ) is a circle, and every homeomorphism of it onto the unit circle extends to one of the closure of ℍ²_b(Σ) onto the closed unit disc; also in the words of any RegularPicture (Hp, Cp), (Hm, Cm).",
+   "not_proved": "Nothing on the slab, on M' ≃ₜ S × ℝ, or on the retraction: they are steps 2 to 6 of T-bbs-s7-example-slab.",
+   "hypotheses": [
+    {
+     "paper": "D compact Hausdorff",
+     "here": "same",
+     "note": ""
+    },
+    {
+     "paper": "c : Circle × [0, 1[ → D an open embedding",
+     "here": "same",
+     "note": "Ico (0 : ℝ) 1 as a subtype"
+    },
+    {
+     "paper": "D less c(Circle × {0}) homeomorphic to ℂ",
+     "here": "same",
+     "note": "the circle is range fun u => c (u, o), o = 0; metrisability of D is not assumed and not used"
+    },
+    {
+     "paper": "Σ as in bbslem:surgery_key",
+     "here": "same",
+     "note": "GX.SurgeryExample.IsKeySphere A θ; closure_discs takes any RegularPicture of A, which is not a restriction"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "instances": [
+  "instance_closure_discs, every θ > 0: a Σ with IsKeySphere, three distinct singular points and a RegularPicture. In the proof of closure_hypPart the closures of its two hyperbolic parts, with the collar of exists_collar, meet all the hypotheses of exists_homeo_extending, hence of exists_homeo_closedBall."
+ ],
+ "route": "Changed from the roadmap block, and shorter. Steps (i), (ii) are kept: slide a ball along the collar, squeeze in it. (iii), (iv) are replaced: instead of a uniform limit D → D and the quotient D/K, the collars g_n ∘ … ∘ g_1 ∘ c are iterated; c_(n+1) = c_n on {x ≤ t_n}, t_n → 1, so they have a limit C, an open embedding onto D less one point; smallness is measured in ℂ through the open disc, so no metric on D is needed. Then (u, x) ↦ (1 - x) u and x₀ ↦ 0 is a continuous bijection from D compact. No annulus theorem and no Schoenflies theorem.",
+ "consumers": {
+  "T-bbs-s7-example-slab": "Step 1 is done. For step 5, the map F : closure ℍ²₊(Σ) → closed disc of directions extending the map given by Φ on the circle of photons is closure_discs, first part, with ψ the coordinate that Φ gives on Cp; second part for the past. h is not controlled near the circle there. Agreement on the circle is enough: the closed cones and the complement of the open cones are closed sets that meet in the light cone. Φ is defined on the cone on closure T only, so it gives no collar inside ℍ²±(Σ); one would have to be read from the extension Ψ (GX.AnnulusCollar.IsKeyCollar), with exists_homeo_closedBall, t > 0."
+ },
+ "extra_decls": [
+  "GX.CollaredDisc.squeeze",
+  "GX.CollaredDisc.exists_squeeze_small",
+  "GX.CollaredDisc.exists_slide",
+  "GX.CollaredDisc.exists_extend",
+  "GX.CollaredDisc.IsCollar.step",
+  "GX.CollaredDisc.IsCollar.exists_limit",
+  "GX.CollaredDisc.mem_hypPart_iff_regPiece",
+  "GX.CollaredDisc.mem_dsPart_iff_regPiece"
+ ],
+ "findings": [],
+ "questions": [],
+ "kb_proposals": [
+  "A compact Hausdorff space with a collared circle and the rest homeomorphic to ℂ is a closed disc: GX.CollaredDisc.exists_homeo_closedBall; with a prescribed coordinate on the circle, exists_homeo_extending. No Schoenflies, no annulus theorem.",
+  "To collapse a cellular compact, iterate collars and not maps D → D: collars that agree on {x ≤ t_n}, t_n → 1, have an open embedding as limit, and compactness gives the missing point. No uniform limit, no quotient.",
+  "To extend a homeomorphism of an open piece, the identity off a compact set, by the identity: GX.CollaredDisc.exists_extend; continuity by IsOpenEmbedding.continuousAt_iff on the piece and eventual equality to id off it.",
+  "A radial homeomorphism of a normed space supported in a ball: x ↦ a x / (1 - ρ + a ρ), ρ = min (‖x‖/R) 1. The parameters multiply under composition, so the inverse is a⁻¹ (GX.CollaredDisc.squeeze).",
+  "The closures of ℍ²₊(Σ), ℍ²₋(Σ) for a key sphere are closed discs, with any coordinate on the circle of photons: GX.CollaredDisc.closure_discs, closure_hypPart."
+ ],
+ "notes": "One file, as dispatched. A file of GX/Topology then imports GX.BBS.AnnulusCollar, for section 5 only. If the master prefers the layering, cut at the line « /-! ## 5. »: sections 1 to 4 compile with import Mathlib alone (checked), and section 5 can be GX/BBS/ClosedDiscs.lean, in the same namespace. bbsprop:example stays unmarked and waits for OQ-213."
+}
