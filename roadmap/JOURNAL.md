@@ -3309,3 +3309,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - bbsrem:masspositive can close without an answer once Gott's example is a theorem (T-bbs-flat-half-cone, T-bbs-gott-pair). No other of the 18 open rows can.
 - T-bbs-s7-example-slab is proved, two audits in progress.
 - next: T-bbs-s7-pp-domain, T-bbs-s7-pp-model, T-bbs-s7-pp-holonomy (active)
+
+## 2026-12-28 20:29 · wave of 3 · T-bbs-s7-example-slab, T-bbs-s7-pp-domain, T-bbs-s7-pp-model
+- T-bbs-s7-example-slab: closed, first dispatch. Two audits found, apart, the same missing clause (the slab a retract of the spacetime without interaction), proved by both; reconciled, then read by the other auditor, who found a wrong example of N68 § 1 in a finding of the row, replaced. OQ-213 rewritten: the row closes at once with either word.
+- T-bbs-s7-pp-domain, T-bbs-s7-pp-model: closed, audits minor.
+- closure of bbs 50 of 68, unchanged; all as recommended would give 65 of 66 at once, bbsprop:pp left.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: NEW RED gate-tests;roadmap: NEW RED papers-check;roadmap: NEW RED papers-check: papers/ett;roadmap: hub gate adds 3 failure(s);
+- the hub red is not of this wave: the ledger of papers/ett is stale since 2a393cce (/ett-programme, 20:04), and gate-tests fails with it; that session is told.
+- commits: baa65500, ledgers 658fd9ed
+- wall time: 19:35–20:29; agents in parallel: 5
+- next: the audits of T-bbs-s7-pp-holonomy (proved), T-bbs-s7-pp-ends
