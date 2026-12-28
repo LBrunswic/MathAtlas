@@ -18,6 +18,7 @@ import Causal.Cone.Step.FutureSet
 import Causal.Cone.Step.Compact
 import Causal.Cone.Step.Strict
 import Causal.Cone.Hyperbolic
+import Causal.Cone.Ladder
 
 /-!
 # Cone field causality
@@ -48,12 +49,14 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Step.Compact` | the piece of a Cauchy time function: `0` on `K`, strict on `L`, both compact |
 | `Cone.Step.Strict` | `df > 0` on the cones: `f` increases strictly along `≤`; `df ≥ |dρ|`: `f` controls `ρ` |
 | `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |
+| `Cone.Ladder` | which of the 23 causality properties of the ladder a cone pair has, and under which condition; matching cones |
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
 `Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;
 `Causal.Model.ConeFieldNested`, slow cones in Minkowski space;
 `Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails;
 `Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;
+`Causal.Model.ConeFieldLadder`, the counterexamples of `Cone.Ladder`: matching cones without push-up, matching cones not causal;
 `Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone.
 
 ## SCOPE (disclosed)

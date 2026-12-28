@@ -1,0 +1,170 @@
+{
+ "target": "T-cone-ladder-table",
+ "with": "T-lad-cone-layer",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The table is right and complete: 23 nodes, 8 that follow from a condition on the cones, 15 with a counterexample made of matching cones. The findings are wording. Clean once the lists are applied. No major finding.",
+ "labels": [],
+ "for_the_author": [
+  "A cone field is a field of closed cones, with a field of open cones inside it. The question was which of the 23 causality properties of ETT follow from this alone.",
+  "Always: the relations glue, related points are joined by causal curves, and causal curves extend to inextensible ones.",
+  "If every point has an open cone: every point has points just before and just after it, and the spacetime is tarentin.",
+  "If no cone is the whole tangent space: small open sets are strongly causal.",
+  "The 15 other properties can fail, even for continuous cones where the closed cone is the closure of the open one.",
+  "Push-up can fail in a globally hyperbolic example: the cones 2√|u| dx ≤ du ≤ (2√|u| + 1) dx of the plane, a causal bubble as in Chruściel and Grant. With push-up go causal openness, plainness and the absence of null cuts.",
+  "Causality can fail, cones that turn around a missing point, and with it strong causality, global hyperbolicity and time functions. Being hyperbolic, with an open cone at every point, gives all of these.",
+  "Not known: a condition on the cones that gives push-up. One expects Lipschitz cones; it is proved for metrics."
+ ],
+ "checks": {
+  "nodes": "The 23 nodes of the causality sort of programme/ladder.toml are all in the table, each on the ladder's `lean` name. 8 hold: absolutely_minimal, causally_arc_connected, curves_extend (T1, second countable); chronal_neighbours, has_chronal_neighbour, tarentin, strongly_tarentin_future (an open cone at every point); locally_strongly_causal (no full cone, finite dimension). 15 fail: 8 by bubblePair, 6 by turningPair, 1 by offOriginPair. The two conditions on the cones are needed: horizontalPair and fullPair.",
+  "IsMatched": "It says, in each fibre, that the open cone is not empty and that causal + timelike is timelike. It implies that the closed field is the hull of the open one (eq_ofOpen) and that the open field is the interior of the closed one in T M (interior_causal). It is not equivalent to these two: an open field narrow for x ≤ 0 and wide for x > 0, with its hull, has both, since the vectors of the wide cone at x = 0 are limits of vectors outside the narrow cones; at x = 0 it does not match. So IsMatched is stronger, which makes the counterexamples stronger. The docstring did not say this; an edit does.",
+  "bubble_by_hand": "Lower slope 2√|u|, upper slope 2√|u| + 1, root cut at |u| = 1. Matching: strict inequalities are kept by the sum. Globally hyperbolic: the slopes are at most 3, so the closed cones lie in those of slope 3 and have no full cone (Causal.Cone.Nested). (1, 0) ∈ J⁺(0) along u = 0. In {u < 0} one has d(√(-u) + x) ≤ 0 along a causal curve, and u does not decrease; from a point with |x| < 1/4 and |u| < 1/4 the sum is at most 3/4, and at (1, -δ) it is more than 1: so J⁺ of this neighbourhood is not a neighbourhood of (1, 0). Not causally open in the future; with chronal neighbours, push-up would give it. Null cut: a timelike curve from 0 has √u - x strictly increasing, so u > x², and meets the wall {x = 1/4, u ≥ 1/16}; a causal curve passes below along u = 0, then follows (1/4 + t, t + t²), whose slope 1 + 2t is between the two; in the plane u = x² + x/4 is timelike.",
+  "turning_by_hand": "At z ≠ 0 the vectors within 45° of the direction of rotation. The circles are timelike: not causal. The spirals of slope ±1/2 go from (1, 0) to (e^{nπ}, 0) and back: J((1, 0), (1, 0)) is not bounded.",
+  "others": "offOriginPair has the causality of the strict offOriginCausality. horizontalPair: ≪ empty and diamonds on horizontal lines. fullPair: in a small ball any two points are related both ways, so no small set is causally convex.",
+  "conditional": "ladder_of_isHyperbolic: Bernard and Suhr's hyperbolic (no full cone, causal, J(K, K') compact), open cones nowhere empty, T2, second countable; met by bubblePair (Probe.lean). ladder_of_pushUp: met by Minkowski's cones. No circularity.",
+  "duplication": "None in lean-causal. wideMinkowski fails push-up with cones that do not match and stays causally open; the bubble pair matches and is not causally open. The mechanism is that of lean-lorentz's CausalBubble (holderTime, pushUp_iff: push-up iff 1 ≤ a), which lean-causal cannot import: an edit cites its theorem.",
+  "layer": "ConeLadder.lean: no Causal.Minkowski, Static, Flat, Model, Port or SingularFlat among its transitive imports (101 modules). The other file is a model file.",
+  "scope": "git status shows nothing of the closer's outside the two Lean files and the campaign directory"
+ },
+ "layer_table": {
+  "answer": "No new [[layer]] table.",
+  "why": [
+   "The table would have one row of 23 lines, for one layer. The other layers (E_{≥0}-manifolds, Lorentzian metrics) are not asked for, and lean-lorentz's theorems do not resolve in the ladder.",
+   "A check could verify only that each node has a line and that the names exist. Lean already checks the content: Causal/Cone/Ladder.lean and Causal/Model/ConeFieldLadder.lean state each line as a theorem.",
+   "It would need a schema, a check, fixtures and tests in tools/ladder.py, and matrix, emit-lean and binder.py would ignore it."
+  ],
+  "what_is_written_instead": "One comment block with the whole table and the Lean names, and one [[fails]] entry for a conjunction the ladder did not have: globally hyperbolic with chronal neighbours and not causally open in the future. The three theorems on what holds cannot be [[consequence]] entries: `at` names a premise, and these have no node as premise.",
+  "when_to_reopen": "when a second layer has its own table, or when the binders need to read what a layer provides"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "As delivered: lake build of the two modules and lake env lean Probe.lean (12 declarations), under the flock. As edited: on a /tmp copy with every list applied, `lake build Causal`, the whole strict library, no error and no warning, and #print axioms on three theorems."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeLadder.lean, « Matching cones »",
+   "what": "« the strongest matching asked in this layer » does not say how it compares with « hull and interior »: it is strictly stronger",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeLadder.lean, SCOPE",
+   "what": "does not say that « fails » means « can fail »",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeLadder/Models.lean, bubblePair",
+   "what": "cites the module Lorentz.CausalBubble without saying what it proves, and does not say what the bubble adds to wideMinkowski",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "imports a scaffold module",
+   "fix": "delete it at graduation; no gate builds it"
+  }
+ ],
+ "not_settled": [
+  "a condition on the cones that gives push-up",
+  "local strong causality in infinite dimension"
+ ],
+ "tests": "tests/test_programme.py: no count moves, 161 tests pass on the copy. The counterexamples go from 102 to 103.",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLadder.lean",
+   "old": "of the closed one in `T M` (`IsMatched.interior_causal`), so the cones are continuous in that sense. It is the strongest\nmatching asked in this layer.\n",
+   "new": "of the closed one in `T M` (`IsMatched.interior_causal`). Matching asks more than these two facts, because it is asked in each\nfibre: an open field that is narrow for `x ≤ 0` and wide for `x > 0`, with its hull, has both (by hand), and does not match\nat `x = 0`, where the hull is wide. So matching cones do not jump.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLadder.lean",
+   "old": "* `ofOpen Ω` with `Ω` nowhere empty need not match; the counterexamples here match, so they serve for it too.\n",
+   "new": "* `ofOpen Ω` with `Ω` nowhere empty need not match (the jump above); the counterexamples here match, so they serve for it too.\n* Each failure is a counterexample, not a statement about every cone pair: Minkowski's cones have all 23 properties.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLadder/Models.lean",
+   "old": "  `(1, -δ)` is in the future of the points near `0`), not causally plain, with a null cut. It has the mechanism of the causal bubbles of\n  Chruściel and Grant (`Lorentz.CausalBubble` in `lean-lorentz`), with no metric.\n",
+   "new": "  `(1, -δ)` is in the future of the points near `0`), not causally plain, with a null cut. It has the mechanism of the causal bubbles of\n  Chruściel and Grant, with no metric. For their metrics, Hölder of exponent `a`, `lean-lorentz` proves that push-up holds iff\n  `1 ≤ a` (module `Lorentz.CausalBubble`). `Causal.wideMinkowski` has no push-up for another reason: its closed cones are wider than its\n  open ones, which do not match them, and it is causally open.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLadder.lean",
+   "old": "(`CausalScaffold.ConeLadder.Models`)",
+   "new": "(`Causal.Model.ConeFieldLadder`)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLadder/Models.lean",
+   "old": "import CausalScaffold.ConeLadder\n",
+   "new": "import Causal.Cone.Ladder\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Hyperbolic\n",
+   "new": "import Causal.Cone.Hyperbolic\nimport Causal.Cone.Ladder\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |\n",
+   "new": "| `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |\n| `Cone.Ladder` | which of the 23 causality properties of the ladder a cone pair has, and under which condition; matching cones |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;\n",
+   "new": "`Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;\n`Causal.Model.ConeFieldLadder`, the counterexamples of `Cone.Ladder`: matching cones without push-up, matching cones not causal;\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Hyperbolic\n",
+   "new": "import Causal.Cone.Hyperbolic\nimport Causal.Cone.Ladder\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.ConeFieldHyperbolic\n",
+   "new": "import Causal.Model.ConeFieldHyperbolic\nimport Causal.Model.ConeFieldLadder\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CompactJ`, `Causal.Cone.Hyperbolic`, `Causal.Model.ConeFieldHyperbolic`, `Causal.Remarks.SingularConeHyperbolic` | — | ETT programme, layer 1 and the layer of cone field causality (T-cone-hyperbolic): `J(K, K')` compact for compact `K`, `K'` (`Causality.CompactJ`) closes `≤` with no causality and no tarentin, and follows from compact diamonds on a tarentin Hausdorff spacetime (`Causality.CausallyCompact.compactJ`); an exhaustion with `J(K_i, K_i)` inside `K_{i+1}`, and the limit of a chain in a compact set; hyperbolic closed cone fields (Bernard–Suhr, arXiv 1512.08410, § 1.1, `ClosedConeField.IsHyperbolic`), the same as no full cone and globally hyperbolic when the open cones are nowhere empty (`ConePair.isHyperbolic_iff`) and on every Hausdorff `E_{≥0}`-manifold, BTZ points included (`SingularCone.singularField_isHyperbolic_iff`); not without tarentin (`originless_globallyHyperbolic_not_isHyperbolic`); cites, unmarked: `def:globally_hyperbolic`, `prop:GH_Jferme`, `defi:causal_E0`; 2026-12-28 |\n",
+   "new": "| `Causal.CompactJ`, `Causal.Cone.Hyperbolic`, `Causal.Model.ConeFieldHyperbolic`, `Causal.Remarks.SingularConeHyperbolic` | — | ETT programme, layer 1 and the layer of cone field causality (T-cone-hyperbolic): `J(K, K')` compact for compact `K`, `K'` (`Causality.CompactJ`) closes `≤` with no causality and no tarentin, and follows from compact diamonds on a tarentin Hausdorff spacetime (`Causality.CausallyCompact.compactJ`); an exhaustion with `J(K_i, K_i)` inside `K_{i+1}`, and the limit of a chain in a compact set; hyperbolic closed cone fields (Bernard–Suhr, arXiv 1512.08410, § 1.1, `ClosedConeField.IsHyperbolic`), the same as no full cone and globally hyperbolic when the open cones are nowhere empty (`ConePair.isHyperbolic_iff`) and on every Hausdorff `E_{≥0}`-manifold, BTZ points included (`SingularCone.singularField_isHyperbolic_iff`); not without tarentin (`originless_globallyHyperbolic_not_isHyperbolic`); cites, unmarked: `def:globally_hyperbolic`, `prop:GH_Jferme`, `defi:causal_E0`; 2026-12-28 |\n| `Causal.Cone.Ladder`, `Causal.Model.ConeFieldLadder` | — | ETT programme, the layer of cone field causality (T-cone-ladder-table, DEC-343): which of the 23 causality properties of the ladder the causality of a cone pair has. Always: absolutely minimal, causally arc-connected, curves extend (T1, second countable). With an open cone at every point: chronal neighbours, tarentin, strongly tarentin in the future (`ConePair.ladder_of_nonempty`). Without full cone, in finite dimension: locally strongly causal. The 15 others can fail, even for matching cones without full cone (`ConePair.IsMatched`): push-up, plainness, causal openness and no null cut for `bubblePair`, which is globally hyperbolic; causality and what implies it, and causal compactness, for `turningPair`; future one-connectedness for Minkowski's cones less a point; nothing marked; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |\n",
+   "new": "| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |\n| [0411](entries/0411-the-ladder-of-a-cone-pair.md) | fact | The ladder of a cone pair: 8 properties from the cones alone, 15 that can fail for matching cones |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeLadder.lean",
+   "to": "lean-causal/Causal/Cone/Ladder.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeLadder/Models.lean",
+   "to": "lean-causal/Causal/Model/ConeFieldLadder.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0411-the-ladder-of-a-cone-pair.md",
+   "content": "---\nid: 0411\ntitle: \"The ladder of a cone pair: 8 properties from the cones alone, 15 that can fail for matching cones\"\nkind: fact\ncreated: 2026-12-28\n---\n`Causal.Cone.Ladder`, `Causal.Model.ConeFieldLadder` (DEC-343). `P.causality` for a cone pair `P`.\n\n**From the cones alone.** Every pair: absolutely minimal, causally arc-connected; curves extend on a T1, second countable manifold\n(`ConePair.ladder_always`). An open cone at every point: chronal neighbours, a chronal neighbour at every point, tarentin, strongly tarentin in the\nfuture (`ladder_of_nonempty`; full cones allowed). No full cone, finite dimension: locally strongly causal (`ConePair.locallyStronglyCausal`; empty\ncones allowed).\n\n**The 15 others can fail**, even for matching cones (`ConePair.IsMatched`: in each fibre causal + timelike is timelike) without full cone.\n- `bubblePair`: no push-up, not plain, not causally open, a null cut. It is globally hyperbolic. So global hyperbolicity does not repair push-up.\n- `turningPair`: not causal, hence not strongly causal, not globally hyperbolic, no time function; and not causally compact.\n- `offOriginPair`: not future one-connected.\n\n**In groups.** Hyperbolic with an open cone at every point gives the causal ones (`ladder_of_isHyperbolic`). Push-up with an open cone at every point gives\nplainness and causal openness (`ladder_of_pushUp`).\n\n**Matching is more than « hull and interior ».** `IsMatched` gives `P = ofOpen P.timelike` and `interior P.causal = P.timelike`; an open field that\njumps, with its hull, has both and does not match at the jump.\n\n**To refute a relation of a cone field**, find a function monotone along its curves: `IsLipCurve.monotoneOn_comp`, `IsTimeArc.strictMonoOn_comp`. For the\nbubble, `√u - x` where `u > 0` and `√(-u) + x` where `u < 0`. To refute push-up, refute causal openness in the future, and let `causal_ladder`\nconclude from the chronal neighbours.\n"
+  }
+ ],
+ "ladder_edits": [
+  {
+   "file": "programme/ladder.toml",
+   "old": "# ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of\n",
+   "new": "# ---- cone field causality (T-cone-ladder-table, T-lad-cone-layer, 2026-12-28; DEC-343): the causality of a cone pair,\n# Causal.ConePair.causality (an open cone field inside a closed one, on a C¹ manifold). A cone pair is a datum, not a\n# property of a causality, so the layer is no node. What it gives (Causal/Cone/Ladder.lean, no model):\n# * every pair: absolutely_minimal, causally_arc_connected, and curves_extend on a T1, second countable manifold\n#   (Causal.ConePair.ladder_always);\n# * an open cone at every point: chronal_neighbours, has_chronal_neighbour, tarentin, strongly_tarentin_future\n#   (Causal.ConePair.ladder_of_nonempty);\n# * no full cone, finite dimension: locally_strongly_causal (Causal.ConePair.locallyStronglyCausal);\n# * the 15 other nodes can fail for matching cones without full cone (Causal/Model/ConeFieldLadder.lean, a model file;\n#   Causal.ConePair.IsMatched): push_up, locally_push_up, causally_plain, causal openness in its four forms and no_null_cut\n#   for Causal.bubblePair (Causal.bubblePair_separates); is_causal, strongly_causal, strongly_causal_open,\n#   globally_hyperbolic, causally_compact and time_function for Causal.turningPair (Causal.turningPair_separates);\n#   future_one_connected for Minkowski's cones less a point (Causal.offOriginPair_not_futureOneConnected);\n# * hyperbolic (Bernard-Suhr) with an open cone at every point: the six of turningPair\n#   (Causal.ConePair.ladder_of_isHyperbolic); push_up with an open cone at every point: locally_push_up, causally_plain and\n#   the four forms of causal openness (Causal.ConePair.ladder_of_pushUp).\n# One entry, for a conjunction the ladder did not have: a globally hyperbolic causality with chronal neighbours which is not\n# causally open in the future; read backwards it lacks push_up and causally_plain too, conjuncts besides. The bubble cones\n# are 2√|u| dx ≤ du ≤ (2√|u| + 1) dx on the plane, the root cut at |u| = 1. It moves no pair: each single premise was\n# refuted before. Causal.wideMinkowski_separates_noNullCut has the same premises and is causally open.\n[[fails]]\nfrom = [\"globally_hyperbolic\", \"causally_compact\", \"is_causal\", \"strongly_causal\", \"strongly_causal_open\", \"locally_strongly_causal\", \"time_function\", \"curves_extend\", \"absolutely_minimal\", \"causally_arc_connected\", \"tarentin\", \"chronal_neighbours\", \"has_chronal_neighbour\", \"strongly_tarentin_future\"]\nto = \"causally_open_future\"\nwitness = \"Causal.bubblePair_separates\"\nstatus = \"checked\"\n\n# ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of\n"
+  }
+ ],
+ "ett_curation": [],
+ "order": "edits, graduation, moves, new_files, ladder_edits, then tools/ladder.py check, then the build. T-lad-cone-layer can close with it: the consequences of T-abs-nested-local-closedness are in the ladder, and local closedness as an edge hypothesis waits on OQ-202. The kb row is anchored on the row of 0408; put it after 0409 and 0410 if they come first.",
+ "simulation": "On the /tmp copy: tools/ladder.py check passes, 518 of 518 pairs; the matrix and the files of emit-lean are identical.",
+ "not_run": [
+  "make check",
+  "the scaffold library"
+ ]
+}

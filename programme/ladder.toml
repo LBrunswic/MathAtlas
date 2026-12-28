@@ -4357,6 +4357,32 @@ to = "no_null_cut"
 witness = "Causal.wideMinkowski_separates_noNullCut"
 status = "checked"
 
+# ---- cone field causality (T-cone-ladder-table, T-lad-cone-layer, 2026-12-28; DEC-343): the causality of a cone pair,
+# Causal.ConePair.causality (an open cone field inside a closed one, on a C¹ manifold). A cone pair is a datum, not a
+# property of a causality, so the layer is no node. What it gives (Causal/Cone/Ladder.lean, no model):
+# * every pair: absolutely_minimal, causally_arc_connected, and curves_extend on a T1, second countable manifold
+#   (Causal.ConePair.ladder_always);
+# * an open cone at every point: chronal_neighbours, has_chronal_neighbour, tarentin, strongly_tarentin_future
+#   (Causal.ConePair.ladder_of_nonempty);
+# * no full cone, finite dimension: locally_strongly_causal (Causal.ConePair.locallyStronglyCausal);
+# * the 15 other nodes can fail for matching cones without full cone (Causal/Model/ConeFieldLadder.lean, a model file;
+#   Causal.ConePair.IsMatched): push_up, locally_push_up, causally_plain, causal openness in its four forms and no_null_cut
+#   for Causal.bubblePair (Causal.bubblePair_separates); is_causal, strongly_causal, strongly_causal_open,
+#   globally_hyperbolic, causally_compact and time_function for Causal.turningPair (Causal.turningPair_separates);
+#   future_one_connected for Minkowski's cones less a point (Causal.offOriginPair_not_futureOneConnected);
+# * hyperbolic (Bernard-Suhr) with an open cone at every point: the six of turningPair
+#   (Causal.ConePair.ladder_of_isHyperbolic); push_up with an open cone at every point: locally_push_up, causally_plain and
+#   the four forms of causal openness (Causal.ConePair.ladder_of_pushUp).
+# One entry, for a conjunction the ladder did not have: a globally hyperbolic causality with chronal neighbours which is not
+# causally open in the future; read backwards it lacks push_up and causally_plain too, conjuncts besides. The bubble cones
+# are 2√|u| dx ≤ du ≤ (2√|u| + 1) dx on the plane, the root cut at |u| = 1. It moves no pair: each single premise was
+# refuted before. Causal.wideMinkowski_separates_noNullCut has the same premises and is causally open.
+[[fails]]
+from = ["globally_hyperbolic", "causally_compact", "is_causal", "strongly_causal", "strongly_causal_open", "locally_strongly_causal", "time_function", "curves_extend", "absolutely_minimal", "causally_arc_connected", "tarentin", "chronal_neighbours", "has_chronal_neighbour", "strongly_tarentin_future"]
+to = "causally_open_future"
+witness = "Causal.bubblePair_separates"
+status = "checked"
+
 # ---- off the ambient (T-lad-record-dual-vee, 2026-11-21): counterexamples whose space is not one of
 # ETT's spacetimes, each with a `space` key listing what its Lean witness states of the space. Since
 # T-tool-ladder-space (599b0b0) refuted() and `matrix` count a [[fails]] only when its space, closed
