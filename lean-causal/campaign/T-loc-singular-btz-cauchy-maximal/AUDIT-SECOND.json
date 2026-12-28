@@ -1,0 +1,99 @@
+{
+ "target": "T-loc-singular-btz-cauchy-maximal",
+ "reader": "second reader, statement only",
+ "verdict": "same statement, with four differences of form; none is a gap in the mathematics known to me",
+ "method": "`conjectured` was fixed from the text before the Lean was opened. Then SingularBTZMaximal.lean and SingularBTZMaximal/Extension.lean. Rays, Chains, Example and the strict BTZTower were not read. Of REPORT.json only the first lines. No build. The other auditor's file was not read.",
+ "sources": {
+  "arxiv": "papers/gx/sources/1605.05530/src/BTZ_HAL_1.tex:1455-1461, environment `conjecture`: « Let M_0 be a globally hyperbolic singular manifold, M_1 its maximal Cauchy-extension, M_2 the maximal BTZ-extension of M_1, M_3 the maximal Cauchy-extension of M_2. Then M_3 is both Cauchy-maximal and BTZ-maximal. »",
+  "thesis": "papers/gx/sources/thesis/these.tex:8477-8482, environment `question`, not `conjecture`: the same sentence, ending « M_3 est-il à la fois Cauchy-maximal et BTZ-maximal? »",
+  "published": "arXiv 2108.12631 (papers/btz): the statement is not there, neither as a conjecture nor as a question. For M_3 Cauchy-compact its prop:cauchy_abs_max already gives it: Cauchy-maximal implies maximal among all globally hyperbolic E_A-manifolds."
+ },
+ "conjectured": {
+  "class_of_manifolds": "E_A-manifolds, A a set of angles in R_+ which contains 0 (l.1250): Hausdorff, second countable, with charts in open sets of the models E_alpha, alpha in A, whose changes send regular points to regular points and are there restrictions of isometries that keep orientation and time orientation (l.741-756). Angles above 2 pi are allowed. Connected is not written.",
+  "globally_hyperbolic": "There is a Cauchy surface: a topological surface met exactly once by every inextensible causal curve (l.864-870). By a cited theorem (l.885), the same as causal with compact intervals.",
+  "morphism": "A continuous map whose restriction to the regular parts is an E^{1,2}-morphism (l.785).",
+  "cauchy_extension": "An injective morphism between globally hyperbolic E_A-manifolds that sends a Cauchy surface onto a Cauchy surface (l.937-945). Cauchy-maximal: every Cauchy extension is trivial (l.946). M_1 is the one of theo:cauchy_max_ext, among the E_A-manifolds, unique.",
+  "btz_extension": "An injective morphism between globally hyperbolic E_A-manifolds, the complement of the image being « a union (possibly empty) of BTZ lines » (l.1251-1256). In the published version: the complement has only singular points of type 0.",
+  "btz_maximal": "Every BTZ-extension is surjective (l.1301). M_2 is the one of the theorem at l.1297: it exists and is unique.",
+  "statement": "For every globally hyperbolic E_A-manifold M_0: every Cauchy extension of M_3 is onto, which is its definition, and every BTZ-extension of M_3 is onto, which is the content."
+ },
+ "lean_says": {
+  "cauchy_btz_cauchy": "M_0 a connected singular flat spacetime. E_1 a maximal Cauchy extension of it, in the sense of theo:CBG. E_2 a BTZ-extension of E_1 of which every BTZ-extension is onto. E_3 a maximal Cauchy extension of E_2. Then every Cauchy extension of E_3 and every BTZ-extension of E_3 is onto, in any universe. All angles alpha >= 0 allowed.",
+  "cauchy_btz_cauchy_in": "The same with every extension and every maximality among the E_A-manifolds, for any set A. cauchy_btz_cauchy_of_zero_mem: if 0 is in A, the conclusion is then among all angles. With 0 in A it is the setting of the paper.",
+  "definitions": "Globally hyperbolic: causal with compact intervals. BTZ-extension: an injective a.e. morphism between globally hyperbolic manifolds whose image misses points of type 0 only; Hausdorff and second countable asked, connected proved. Any E_1, E_2, E_3 with the properties, not chosen ones."
+ },
+ "difference": [
+  {
+   "point": "Existence of M_2",
+   "compare": "conditional",
+   "what": "The paper takes M_2 from its theorem of l.1297. The Lean takes it as given. For an M_1 without a maximal BTZ-extension the Lean says nothing; nor does the paper's sentence, but the paper says there is no such M_1. The existence of M_1 and M_3 is a theorem in Lean (theo:CBG). BTZExtension.forall_bijective_iff_isBTZMaximalIn shows that « maximal over M_1 » and « BTZ-maximal » are the same."
+  },
+  {
+   "point": "Connected",
+   "compare": "narrower in the letter",
+   "what": "The paper does not write « connected » in the definition of E_A-manifold; the Lean asks it of M_0. By hand the general case follows, component by component: a component of a Cauchy extension meets the Cauchy surface in a connected surface, so in that of one component; the image in a BTZ-extension is dense and its complement is a closed 1-submanifold, so it cuts no component. Not in Lean. The paper's uniqueness itself uses connected manifolds (l.797)."
+  },
+  {
+   "point": "Globally hyperbolic",
+   "compare": "same, by a theorem that is half in Lean",
+   "what": "The definition of the Lean gives that of the paper (strict). The converse, a Cauchy surface gives compact intervals, is the theorem cited at l.885 and is not in the strict library. If it failed for some singular manifold, that manifold would be in the paper's class and not in the Lean's. Expected true by the usual limit-curve argument; the paper says « the usual arguments apply ». SCOPE says it."
+  },
+  {
+   "point": "« A union of BTZ lines »",
+   "compare": "the Lean takes the right reading",
+   "what": "If « line » were a whole component of the BTZ locus, the class of BTZ-extensions would be smaller. That reading breaks the paper's own uniqueness theorem. Take M_1 = Reg(E_0), Cauchy-maximal, and X = E_0 without the half-line {r = 0, tau <= 0}. X is globally hyperbolic: J+ of a point off the axis has no point of the axis, and J+ of an axis point of X stays in X. Both E_0 and X are BTZ-extensions of M_1 by whole lines, and X has no larger extension by whole lines, E_0 adding half a line to it. So there would be two maximal ones. The lemma of l.1276 and the proof of l.1341-1408 also deal with parts of lines. For M_3, which is Cauchy-maximal, the two readings give the same BTZ-maximality, by hand: if some lines were completed in part only, the Cauchy surface of M_3 would still be one after the completion."
+  },
+  {
+   "point": "A",
+   "compare": "wider",
+   "what": "Any A in Lean; 0 in A in the paper. Without 0 the BTZ half is empty (isBTZMaximalIn_of_notMem)."
+  }
+ ],
+ "spacetimes_tried": [
+  "Two disjoint copies of the half tube {tau < 0, r > 0}: in the paper's class as written, not in the Lean's. True there, by components.",
+  "M_1 = Reg(E_0) with M_2 = X, E_0 without half its axis: M_2 would be allowed if « lines » were whole components; not BTZ-maximal in the published reading, so not in the hypotheses of the Lean. There M_3 = E_0, and the conclusion holds.",
+  "A manifold with a Cauchy surface and a non-compact interval: none known; excluded by the cited theorem.",
+  "A massive line in M_0, angles above 2 pi, A with one positive angle and 0: covered, all angles are allowed at each stage.",
+  "No spacetime found for which the sentence, with the definitions of the paper and its theorems, says more than the Lean, the disconnected ones apart."
+ ],
+ "angles_by_hand": {
+  "cauchy_extension": "Right. Let N be a Cauchy extension of M and L a component of sing_alpha(N). L is a closed 1-submanifold, causal (timelike for alpha > 0, lightlike for alpha = 0), so an inextensible causal curve; it meets the Cauchy surface phi(S), which lies in phi(M). phi is open and near a point is an isomorphism of charts, so that point is in sing_alpha(M). So alpha is an angle of M. The Lean proof is this one, with the two kinds of lines treated apart.",
+  "btz_extension": "Right. A point of the image has the type it had in M; a point outside has type 0 by definition, and a point has one type only (l.763). So the angles of the extension are those of M, and 0. If 0 is in A it is an E_A-manifold.",
+  "consequence": "« Maximal among the E_A-manifolds » and « maximal among all angles » are the same for an E_A-spacetime, for Cauchy extensions with any A, for BTZ-extensions with 0 in A. Right."
+ },
+ "may_be_told": {
+  "answer": "Yes, with two reservations said in the same breath.",
+  "text": "The conjecture at the end of the section on BTZ-extensions of your arXiv 1605.05530 (« Cauchy, then BTZ, then Cauchy »), which is a question in your thesis and is not in the published version, is proved in Lean, for every connected globally hyperbolic singular flat spacetime, all angles allowed: if M_2 is a maximal BTZ-extension of the maximal Cauchy extension M_1 of M_0, then the maximal Cauchy extension M_3 of M_2 has no BTZ-extension but itself. The existence of M_2, your theorem, is used as a hypothesis and is not proved there in this generality. « Globally hyperbolic » means causal with compact intervals; that a Cauchy surface gives this is taken from the literature, as in your paper.",
+  "do_not_say": [
+   "« your conjecture is fully formalized », without the existence of M_2",
+   "« a conjecture of the published paper »",
+   "that M_3 is maximal among all globally hyperbolic extensions: a mixed extension, neither Cauchy nor BTZ, is not treated"
+  ]
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximal.lean, docstring",
+   "what": "« The statement of the author's arXiv »: it does not say that it is a conjecture there, a question in the thesis (these.tex:8477), and absent from the published version.",
+   "fix": "Say it, with the two references."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximal.lean, checklist, row M_0",
+   "what": "« ✓ ... connected (def:singular_spacetime) »: the definition cited is that of ETT. The paper compared (l.741) does not write « connected ».",
+   "fix": "« connected: asked, not written in the paper; the general case is by components, by hand »."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximal/Extension.lean, reading of « a union of BTZ lines »",
+   "what": "The choice is right but its reason is only the later version.",
+   "fix": "Add the reason: with whole lines, uniqueness fails at Reg(E_0) (E_0, and E_0 without {r = 0, tau <= 0})."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximal.lean, SCOPE",
+   "what": "The Cauchy-compact case follows from the published paper: Cauchy-maximal implies maximal there (BTZ_1.tex, prop:cauchy_abs_max). The new content is the case that is not Cauchy-compact.",
+   "fix": "One sentence."
+  }
+ ]
+}

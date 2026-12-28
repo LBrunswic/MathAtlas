@@ -52,7 +52,7 @@ globally hyperbolic, and `N ∖ M₃ ⊆ C.noPast`, the points without chronolog
 * **The conjecture is not claimed here.** The extensions are open sets of one `N`, not embeddings of manifolds, and the
   maximalities are asked among the open sets of `N`. For singular flat spacetimes there remain: the BTZ-embeddings, the
   identification of `C.noPast` with the BTZ points, that `Ω` and `W` are extensions of `M₁` and `M₂` in the sense of the paper
-  (globally hyperbolic means there: with a Cauchy surface). It is T-loc-singular-btz-cauchy-maximal.
+  (globally hyperbolic means there: with a Cauchy surface). That is the matter of `Causal.Remarks.SingularBTZMaximal`.
 * If « a union of BTZ lines » meant whole lines, `W` would not do, as it may add a half line. By hand, `M₂ ∪ (N ∖ M₃)` serves instead for
   singular flat spacetimes, and the conclusion is the same.
 * `M₃` Cauchy-maximal is part of its definition.

@@ -19,5 +19,6 @@ given by the general theorems when points have no past.
 
 **To test a theorem on maximality**, exhibit its hypotheses true together, and each one alone with the conclusion false.
 
-**A conjecture of the author is behind this** (arXiv 1605.05530, `BTZ_HAL_1.tex:1455`). These files give its causal part. Do not write that it is
-proved before T-loc-singular-btz-cauchy-maximal is audited and the author is told.
+**A conjecture of the author is behind this** (arXiv 1605.05530, `BTZ_HAL_1.tex:1455`). These files give its causal part; `Causal.Remarks.SingularBTZMaximal`
+states it for singular flat spacetimes (entry 0424). Do not write that the conjecture is proved before the author is told, nor without its two
+conditions: `M₂` is given, and « globally hyperbolic » means « causal, with compact diamonds ».

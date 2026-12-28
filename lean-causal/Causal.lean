@@ -387,6 +387,11 @@ import Causal.Remarks.SingularTwoLines.Structure
 import Causal.Remarks.SingularTwoLines
 import Causal.Remarks.BrunswicCauchySpecialised
 import Causal.Remarks.BTZCauchyMaximal
+import Causal.Remarks.SingularBTZMaximal.Extension
+import Causal.Remarks.SingularBTZMaximal
+import Causal.Remarks.SingularBTZMaximal.Rays
+import Causal.Remarks.SingularBTZMaximal.Chains
+import Causal.Remarks.SingularBTZMaximal.Example
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
