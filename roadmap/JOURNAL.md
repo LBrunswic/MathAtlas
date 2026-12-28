@@ -3294,3 +3294,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 1aa312cc, ledgers a68a0355
 - wall time: 17:01–18:40; agents in parallel: 6
 - next: T-bbs-s6-collision-cauchy (active)
+
+## 2026-12-28 19:34 · T-bbs-s6-collision-cauchy
+- closed, first dispatch, with the assembly of T-bbs-s6-uniqueness-remark: two globally hyperbolic extensions of one spacetime, one with an interaction, a common Cauchy surface, no common extension. Two audits, minor; both find that OQ-214 did not name the second paragraph of the remark (l.2773-2779), which is not proved: the question is rewritten. With YES the row closes at once; T-bbs-s6-uniqueness-remark waits on OQ-214.
+- closure of bbs 50 of 68, unchanged. T-bbs-s7-example-slab is in progress.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: NEW RED gate-tests;roadmap: NEW RED papers-check;roadmap: NEW RED papers-check: papers/ett;roadmap: hub gate adds 3 failure(s);
+- the hub red is not of this wave: the ledger of papers/ett was stale during the gate, after a commit of /ett-programme in lean-causal (9e855d07, 19:29); gate-tests fails for the same reason. Left to that loop.
+- commits: f96fb4c7, ledgers 2b119c9f
+- wall time: 18:41–19:34; agents in parallel: 3
+- next: T-bbs-s7-example-slab (active)
