@@ -489,11 +489,17 @@ import Causal.Cone.Enlarge.Local
 import Causal.Cone.Enlarge.Between
 import Causal.Cone.Enlarge.Sequence
 import Causal.Cone.Enlarge.Patch
+import Causal.Cone.Step.Slope
+import Causal.Cone.Step.Cap
+import Causal.Cone.Step.FutureSet
+import Causal.Cone.Step.Compact
+import Causal.Cone.Step.Strict
 import Causal.Cone
 import Causal.InteriorChronology
 import Causal.Model.ConeFieldConstant
 import Causal.Model.ConeFieldInterior
 import Causal.Model.ConeFieldClosed
+import Causal.Model.ConeFieldStep
 import Causal.Remarks.SingularCone.Model
 import Causal.Remarks.SingularCone.Flat
 import Causal.Remarks.SingularCone.Order

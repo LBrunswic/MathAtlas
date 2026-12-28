@@ -1,0 +1,76 @@
+{
+ "package": "T-cone-step-function",
+ "target": "T-cone-step-function",
+ "files": [
+  "scaffold/CausalScaffold/ConeStep.lean",
+  "scaffold/CausalScaffold/ConeStep/Slope.lean",
+  "scaffold/CausalScaffold/ConeStep/Cap.lean",
+  "scaffold/CausalScaffold/ConeStep/Step.lean",
+  "scaffold/CausalScaffold/ConeStep/Compact.lean",
+  "scaffold/CausalScaffold/ConeStep/Minkowski.lean"
+ ],
+ "imports_from_other_targets": [
+  "Causal.Cone.Enlarge.Local (T-cone-enlargements, graduated): chartVec_chartCoord, ClosedConeField.inChart_isRegular. exists_forms is not used."
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "main": [
+  {
+   "decl": "Causal.IsFutureSet.exists_step",
+   "says": "C closed, Omega open cone field, I+_Omega(A) in A, C in Omega at the points of the boundary of A, N open containing that boundary: F : M -> [0,1] of class C^n, F = 1 on closure A, F = 0 off A ∪ N, dF >= 0 on C at every point"
+  },
+  {
+   "decl": "Causal.exists_step_strict",
+   "says": "x regular for C, C(x) in Omega(x), O a neighbourhood of x: there is a neighbourhood V of x such that for every future set A with V ∩ closure A nonempty, x not in closure A, and every open N containing O and the boundary of A, the F above has moreover dF > 0 on C(x)"
+  },
+  {
+   "decl": "Causal.exists_rising_off_hull",
+   "says": "consumer form: C inside the open field of a pair Q with <= closed and antisymmetric; K, L compact, L disjoint from J+(K) ∩ J-(K); Q nonempty and regular on L: T : M -> R of class C^n, dT >= 0 on C everywhere, T = 0 on K, dT > 0 on C(x) for x in L"
+  },
+  {
+   "decl": "Causal.exists_step_off_past / exists_step_off_future",
+   "says": "the one-point forms, values in [0,1] and [-1,0]"
+  },
+  {
+   "decl": "Causal.exists_mul_of_incAt_compact",
+   "says": "f, rho C^1, df > 0 on C over a compact L: |d rho(v)| <= a df(v) over L for every a >= a0"
+  },
+  {
+   "decl": "Causal.isOpen_setOf_incAt",
+   "says": "for f C^1, the points where df > 0 on C are an open set"
+  },
+  {
+   "decl": "Causal.le_of_coneLe",
+   "says": "df >= 0 on C over U: f does not decrease along <=_U"
+  },
+  {
+   "decl": "Causal.exists_not_strict_step",
+   "says": "the block's last sentence fails for some neighbourhood of closure A"
+  },
+  {
+   "decl": "Causal.slope_one_step, slope_one_rising, slope_one_rising_point",
+   "says": "instances: Minkowski's closed cones of slope 1 inside slope 2, on R x F"
+  }
+ ],
+ "smooth_class": "M carries IsManifold 𝓘(R,E) 1 M (for Causal.Cone) and IsManifold 𝓘(R,E) n M, 1 <= n <= ∞; F is C^n. With IsManifold ∞ the first instance is inferred (Probe.lean). Finite dimension, Hausdorff, paracompact; sigma-compact gives paracompact after « haveI := ChartedSpace.locallyCompactSpace E M ».",
+ "findings": [
+  "programme/roadmap.toml, T-cone-step-function, last sentence: false with « a given neighbourhood of the closure of A », since the neighbourhood may avoid x, however near q is to x (exists_not_strict_step). Corrected by asking N to contain a neighbourhood O of x fixed before V and A.",
+  "Hypotheses of the block that are not needed: C without singular point (only at x for the strict form), Omega nowhere empty, A open, q in I+_Omega(x), C in Omega off the boundary of A.",
+  "Not proved, and not asked by the block: regular values of F in ]0,1[ (Bernard-Suhr, Proposition 5.1). F may have critical points there."
+ ],
+ "questions": [],
+ "consumers": {
+  "T-cone-smooth-cauchy-time": "take Q = ConePair.ofOpen E, K = K_{i-2}, L = K_i less the interior of K_{i-1}, in exists_rising_off_hull; a_i from exists_mul_of_incAt_compact. Its hypotheses: <= of the hull closed and causal, E nonempty and its hull regular on L.",
+  "T-cone-hyperbolic-stable": "by its block it does not use a step function; it supplies Q."
+ },
+ "notes_on_duplicates": "exists_forms_margin is near ClosedConeField.exists_forms of T-cone-enlargements but not a consequence as stated: it has the margin l w >= -1 and asks C in Omega at x only. deriv_expNegInvGlue_pos and deriv_smoothTransition_pos are also in lean-gx (GX.TimeStep), from which the method of caps is copied; ConePair.not_lt_self repeats the isolated-point argument of ConePair.exists_ne_ne.",
+ "kb_proposals": [
+  "---\nid: 0405\ntitle: \"Step functions of a cone field: exponential sums of linear forms, and which neighbourhood is chosen first\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone` step files (`T-cone-step-function`): `IsFutureSet.exists_step`, `exists_step_strict`, `exists_rising_off_hull`.\n\n**The cap.** Forms `l_1..l_N`, positive on `C(x)`, with « unit `w`, all `l w >= -1` » inside the wide cone. In the chart\n`w(y) = N + 1 - sum exp(-k l(y - q))` has `w(q) = 1`, `dw > 0` on `C`, and `w(y) > 0` far from `q` forces `y - q` into the wide cone, so `y` into the\nfuture set. Multiply `expNegInvGlue (w)` by a bump function: outside the future set the bump is constant or the factor is zero with its derivative.\nSo the product is `C^inf` on `M` with `df >= 0` on `C` at every point outside `A`. No Clarke differential, no de Rham smoothing, no collar.\n\n**State the sign outside `A` only**, pointwise. `F = smoothTransition(sum of caps)` outside `A`, `1` on `A`: smooth because the sum is `> 1` near the\nboundary. `A` need not be open, `C` may have singular points, the wide field may be empty somewhere.\n\n**Quantifiers.** « `F = 0` off a given neighbourhood `N` of the closure of `A`, strict at `x` near `A` » is false if `N` may avoid `x`\n(`exists_not_strict_step`). Choose a neighbourhood `O` of `x` first, then `V`, then `A` meeting `V`, then `N` containing `O`.\n\n**For a time function** use `exists_rising_off_hull` (`0` on `K`, strict on `L`, both compact, `L` off `J+(K) ∩ J-(K)`), and\n`exists_mul_of_incAt_compact` for the coefficients (`a df >= |d rho|` over `L`).\n\n**Pitfall.** `mfderiv f x v` has type `TangentSpace` over the reals, without order: use `dAt f p : R`. `ContMDiff.mul` on the reals needs\n`Mathlib.Geometry.Manifold.Algebra.Structures`.\n"
+ ]
+}

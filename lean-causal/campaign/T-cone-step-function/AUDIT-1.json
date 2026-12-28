@@ -1,0 +1,219 @@
+{
+ "target": "T-cone-step-function",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorems are right, on paper and in Lean, and exists_rising_off_hull is the right piece for the smooth Cauchy theorem, redone on paper with it. Clean once `edits` are applied: docstrings only. The audit adds a short module, the strict increase along ≤, which that theorem needs and nobody had listed.",
+ "labels": [],
+ "checked_on_paper": {
+  "forms": "exists_forms_margin: by compactness of the unit vectors off Ω(x) and Hahn–Banach, forms positive on C(x), scaled so that a unit w with all l w ≥ -1 is in Ω(x). Right.",
+  "cap": "w(y) = N + 1 - Σ exp(-k l(y - q)), N the number of forms. w(q) = 1; dw(v) = Σ k exp(…) l(v) > 0 on C near x. If w(y) > 0, each l(y - q) > -log(N+1)/k ≥ -r/4; for y at distance between r/2 and r from x and q within r/4, |y - q| ≥ r/4, so the unit direction has all l ≥ -1, the segment from q is timelike, and y is in A since q is in its closure. So off A, on the shell where the bump χ varies, expNegInvGlue(w) and its derivative are 0; inside r/2, χ = 1 and the derivative is that of a rising function; outside r, f = 0. Hence df ≥ 0 on C at every point off A, on all of M. Strict at x: w(x) > 0 by the choice of V.",
+  "order_of_choices": "Right: x, O, then r, k, V (which depend on x, O, C, Ω only), then A and q ∈ V ∩ closure A, then N ⊇ O. exists_cap states it so.",
+  "exists_step": "h, a locally finite sum of caps at the points of ∂A, is > 1 on ∂A; F = ψ(h) off A, 1 on A, is 1 near every point of closure A, so smooth. At a point of ∂A singular for C, Ω contains 0, so the point is interior to A: no such point. N ⊇ ∂A is enough.",
+  "exists_step_strict": "The caps of ∂A are kept off x (N less x), and c·f with c·f(x) = 1/2 is added: ψ' > 0 at 1/2.",
+  "refutation": "exists_not_strict_step is right: N may be the complement of a compact neighbourhood of x, and F = 0 near x. So the last sentence of the block, read with « a given neighbourhood of the closure of A », is false, and the correction N ⊇ O is the right one.",
+  "off_a_compact_set": "x ∉ J⁻(K): O is the complement of J⁻(K), open since ≤ is closed and K compact; q ∈ V with x ≪ q; A = I⁺(q). closure A is in J⁺(q), so it misses K, and misses x by antisymmetry; N, the complement of K, contains O. Right. x ∉ J⁺(K): reversed cones, and minus the function. A point off J⁺(K) ∩ J⁻(K) is in one case. The strict set is open, so finitely many functions do for L.",
+  "empty_cones": "Allowed for C everywhere. For exists_rising_off_hull Ω must have a vector at the points of L: enough to take the points of L where C is not empty, a closed set, since df > 0 on C(x) says nothing when C(x) is empty."
+ },
+ "smooth_cauchy_time_with_it": {
+  "setting": "C hyperbolic, Ω ⊇ C with hull Ω hyperbolic (T-cone-hyperbolic-stable), Q = ConePair.ofOpen Ω. K_i a compact exhaustion with J_Q(K_i, K_i) in int K_{i+1}; K_{-1} and K_{-2} empty; L_i = K_i less int K_{i-1}, compact. The L_i cover M.",
+  "the_pieces": "L_i misses J_Q(K_{i-2}, K_{i-2}), which is in int K_{i-1}. exists_rising_off_hull gives T_i of class C^n: dT_i ≥ 0 on C on all of M, T_i = 0 on K_{i-2}, dT_i > 0 on C over L_i. For i = 0, 1 K is empty: allowed.",
+  "the_sum": "On int K_m only T_0, …, T_{m+1} are not 0: T = Σ a_i T_i is locally finite, so C^n, and its derivative is the finite sum. At x in L_i, dT ≥ a_i dT_i > 0 on C, the other terms being ≥ 0.",
+  "properness": "Not from the T_i, which are bounded on compact sets and say nothing at infinity: one may have T bounded. It comes from the coefficients: fix first a proper function ρ ≥ 0, and take a_i with a_i dT_i ≥ |dρ| on C over L_i (exists_mul_of_incAt_compact). Then dT ≥ |dρ| on C everywhere, and |ρ(y) - ρ(x)| ≤ T(y) - T(x) for x ≤ y (abs_sub_le_of_coneLe).",
+  "both_ends": "An inextensible causal curve leaves every compact set after and before each time (Causal.StrongCausalityCriteria, from global hyperbolicity), so ρ is unbounded along both ends; T is monotone along it and T(c(t)) - T(c(0)) ≥ ρ(c(t)) - ρ(c(0)) for t > 0, T(c(0)) - T(c(t)) ≥ ρ(c(t)) - ρ(c(0)) for t < 0. So T tends to +∞ and to -∞. Only the relation ≤ along the curve is used, not its velocity.",
+  "strictly_increasing": "x ≤ y, x ≠ y give T(x) < T(y): lt_of_coneLe_of_incAt, added. It was the one analytic step missing.",
+  "still_missing": [
+   "a proper C^n function on a σ-compact manifold: not in the pinned mathlib's Geometry.Manifold; short, a locally finite sum Σ i·χ_i of bump functions",
+   "the exhaustion with J_Q(K_i, K_i) in int K_{i+1}: from compactness of J",
+   "hull Ω hyperbolic: T-cone-hyperbolic-stable",
+   "the converse"
+  ],
+  "nowhere_empty": "Not needed for T with dT > 0 on C and dT ≥ |dρ|: use L_i ∩ {C ≠ ∅}, closed since C is. Needed for « Cauchy time function » in the sense of the library, where a point without future or past is a difficulty (J^±(p) ≠ {p})."
+ },
+ "checks": {
+  "class": "M of class C^n and C¹, 1 ≤ n ≤ ∞, F of class C^n. Not analytic, rightly: ψ is not. On a C^∞ manifold the instances are found (Probe.lean).",
+  "exists_forms_margin_against_exists_forms": "Not worth merging now. Each follows from the same compactness argument; the margin could be had from exists_forms by compactness and scaling, but that one asks C ⊆ Ω everywhere (it uses it at the point only), and gives a neighbourhood and a form p₀ that the cap does not need. A merge would touch a module just graduated, to save about forty lines. If exists_forms is reopened, ask the inclusion at y only.",
+  "credit": "Fair: Cap.lean and the REPORT name GX.TimeStep for the method of caps; the exponential sums in place of the radial graphs are new here. deriv_expNegInvGlue_pos and deriv_smoothTransition_pos are in both; at its next bump lean-gx may take them from Causal, and must beware of the two names where both namespaces are open.",
+  "against_the_source": "Propositions 4.1 and 5.1 are quoted word for word, and not claimed: no regular values in ]0, 1[, said in SCOPE. « Lyapounov function » in the source asks more than NondecAt, and its definition is 1.4, in § 1, not in § 1.2.",
+  "layer": "No model but in Minkowski.lean: to Causal/Model. Slope.lean imports Causal.Cone: once listed there this is a cycle; replaced in `graduation` by the modules it uses. Causal.Cone.Enlarge.Local is already imported by the closer.",
+  "duplication": "ConePair.not_lt_self repeats the isolated-point argument of ConePair.exists_ne_ne, some ten lines: left. No name clash with the strict library.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeStep and Probe.lean as delivered. Then in /tmp, on an overlay of the built library: the six modules, Causal.Cone and Causal.lean at their final paths, with -DwarningAsError=true; Probe.lean again, with its import changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeStep/Compact.lean, SCOPE",
+   "what": "nothing said of what the Cauchy theorem still needs: properness does not come from the pieces",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeStep/Slope.lean, docstring",
+   "what": "wrong place of the definition in the source, and NondecAt is only half of it",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeStep/Slope.lean, import",
+   "what": "Causal.Cone would be a cycle",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeStep/Compact.lean",
+   "what": "how to use it when C has empty cones was not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-step-function/Probe.lean",
+   "what": "imports CausalScaffold.ConeStep, which disappears",
+   "fix": "replace that line by `import Causal.Cone` and `import Causal.Model.ConeFieldStep` (compiled so), or delete the file"
+  }
+ ],
+ "lean_written_by_the_auditor": {
+  "file": "lean-causal/Causal/Cone/Step/Strict.lean",
+  "theorems": [
+   "Causal.abs_sub_le_of_coneLe",
+   "Causal.exists_contMDiff_separating",
+   "Causal.lt_of_coneLe_of_incAt"
+  ],
+  "status": "no sorry, standard axioms, compiled with warningAsError; read by nobody else."
+ },
+ "roadmap_notes": [
+  {
+   "target": "T-cone-step-function",
+   "note": "2026-12-28 (AUDIT-1): the last sentence of the title is false when the given neighbourhood avoids x (exists_not_strict_step); it holds if the neighbourhood contains one of x, chosen first (exists_step_strict)."
+  },
+  {
+   "target": "T-cone-smooth-cauchy-time",
+   "note": "2026-12-28 (audit of T-cone-step-function): T_i is exists_rising_off_hull with K = K_{i-2}, empty for i < 2, and L = K_i less the interior of K_{i-1}, the wide pair being ConePair.ofOpen of the stable enlargement; choose a proper C^∞ function ρ first, to be made, since the pieces give nothing at infinity, then a_i by exists_mul_of_incAt_compact; T is strictly increasing by lt_of_coneLe_of_incAt and unbounded at both ends by abs_sub_le_of_coneLe; « nowhere empty » is needed for the Cauchy time function, not for T with dT ≥ |dρ|, L being cut to the points where C is not empty."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Slope.lean",
+   "old": "Source of the notion: Bernard–Suhr,\narXiv 1512.08410, § 1.2, « Lyapounov functions ».\n",
+   "new": "Source of the notion: Bernard–Suhr,\narXiv 1512.08410, § 1, Definition 1.4, « Lyapounov functions »: `df ≥ 0` on `C`, and `df > 0` on `C(x)` at each `x` where `df ≠ 0`. The second half\nis not in `NondecAt`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Compact.lean",
+   "old": "At the points considered `Q` is asked not to be singular, to have a timelike vector, and `≤` to be antisymmetric.\n",
+   "new": "At the points considered `Q` is asked not to be singular, to have a timelike vector, and `≤` to be antisymmetric. When `C` has empty cones, take for `L` its points where\n`C` is not empty: `Q` has a timelike vector there, and nothing is asked of `dT` elsewhere.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Compact.lean",
+   "old": "* `≤` closed is a hypothesis: it follows from hyperbolicity (`T-cone-hyperbolic`), not from this file.\n",
+   "new": "* `≤` closed is a hypothesis: it follows from hyperbolicity (`T-cone-hyperbolic`), not from this file.\n* The Cauchy time function is not here. By hand: `K i` a compact exhaustion with `J⁺(K i) ∩ J⁻(K i)` in the interior of `K (i+1)`, `T i` for `K = K (i-2)`, empty if `i < 2`, and `L = K i` less the interior of `K (i-1)`,\n  `T = Σ a i · T i`, locally finite since `T i = 0` on `K (i-2)`. `T` is unbounded along the inextensible curves because the `a i` are chosen, by `exists_mul_of_incAt_compact`, so that `dT ≥ |dρ|` on `C`, `ρ` a proper\n  function given beforehand; `T i` alone gives no such thing. `ρ` is still to be made.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Cap.lean",
+   "old": "import CausalScaffold.ConeStep.Slope\n",
+   "new": "import Causal.Cone.Step.Slope\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Step.lean",
+   "old": "import CausalScaffold.ConeStep.Cap\n",
+   "new": "import Causal.Cone.Step.Cap\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Compact.lean",
+   "old": "import CausalScaffold.ConeStep.Step\n",
+   "new": "import Causal.Cone.Step.FutureSet\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Minkowski.lean",
+   "old": "import CausalScaffold.ConeStep.Compact\n",
+   "new": "import Causal.Cone.Step.Compact\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep/Slope.lean",
+   "old": "import Causal.Cone\nimport Causal.Cone.Enlarge.Local\n",
+   "new": "import Causal.Cone.Timelike\nimport Causal.Cone.Enlarge.Local\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Enlarge.Patch\n",
+   "new": "import Causal.Cone.Enlarge.Patch\nimport Causal.Cone.Step.Slope\nimport Causal.Cone.Step.Cap\nimport Causal.Cone.Step.FutureSet\nimport Causal.Cone.Step.Compact\nimport Causal.Cone.Step.Strict\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`T-cone-enlargements`: the layer",
+   "new": "`T-cone-enlargements`, `T-cone-step-function`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Enlarge.Patch` | one enlargement which is the `j`-th off the interior of `K j`, for a compact exhaustion `K` |\n",
+   "new": "| `Cone.Enlarge.Patch` | one enlargement which is the `j`-th off the interior of `K j`, for a compact exhaustion `K` |\n| `Cone.Step.Slope` | the sign of `df` on the cones; `df > 0` is an open condition; `df ≥ 0` and `≤` |\n| `Cone.Step.Cap` | future sets of an open cone field; the local function |\n| `Cone.Step.FutureSet` | a smooth step function at a future set of a wider cone field, strict at a given point near it |\n| `Cone.Step.Compact` | the piece of a Cauchy time function: `0` on `K`, strict on `L`, both compact |\n| `Cone.Step.Strict` | `df > 0` on the cones: `f` increases strictly along `≤`; `df ≥ |dρ|`: `f` controls `ρ` |\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Enlarge.Patch\n",
+   "new": "import Causal.Cone.Enlarge.Patch\nimport Causal.Cone.Step.Slope\nimport Causal.Cone.Step.Cap\nimport Causal.Cone.Step.FutureSet\nimport Causal.Cone.Step.Compact\nimport Causal.Cone.Step.Strict\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.ConeFieldClosed\n",
+   "new": "import Causal.Model.ConeFieldClosed\nimport Causal.Model.ConeFieldStep\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Enlarge.Local`, `.Enlarge.Between`, `.Enlarge.Sequence`, `.Enlarge.Patch` | — | ETT programme, the layer of cone field causality (T-cone-enlargements), with no metric and no model, on a Hausdorff `C¹` manifold of finite dimension: between a closed cone field and an open one around it there is an open one with its hull (paracompact; Bernard–Suhr, arXiv 1512.08410, Lemma 2.8, `ClosedConeField.exists_open_between`); a closed cone field is the intersection of open ones, each containing the hull of the next, which on a compact set enter any given one (σ-compact; Lemma 2.9, `IsEnlarging`, `ClosedConeField.exists_isEnlarging`, `IsEnlarging.eventually_hull_subset`); one enlargement inside the `j`-th off the interior of `K j`, for a compact exhaustion (`ClosedConeField.exists_patched_enlargement`); without full cone in the field, none in the hulls; empty cones allowed; nothing marked; 2026-12-28 |\n",
+   "new": "| `Causal.Cone.Enlarge.Local`, `.Enlarge.Between`, `.Enlarge.Sequence`, `.Enlarge.Patch` | — | ETT programme, the layer of cone field causality (T-cone-enlargements), with no metric and no model, on a Hausdorff `C¹` manifold of finite dimension: between a closed cone field and an open one around it there is an open one with its hull (paracompact; Bernard–Suhr, arXiv 1512.08410, Lemma 2.8, `ClosedConeField.exists_open_between`); a closed cone field is the intersection of open ones, each containing the hull of the next, which on a compact set enter any given one (σ-compact; Lemma 2.9, `IsEnlarging`, `ClosedConeField.exists_isEnlarging`, `IsEnlarging.eventually_hull_subset`); one enlargement inside the `j`-th off the interior of `K j`, for a compact exhaustion (`ClosedConeField.exists_patched_enlargement`); without full cone in the field, none in the hulls; empty cones allowed; nothing marked; 2026-12-28 |\n| `Causal.Cone.Step.Slope`, `.Step.Cap`, `.Step.FutureSet`, `.Step.Compact`, `.Step.Strict`, `Causal.Model.ConeFieldStep` | — | ETT programme, the layer of cone field causality (T-cone-step-function), on a Hausdorff, paracompact manifold of finite dimension and class `C^n`, `1 ≤ n ≤ ∞`: `C` a closed cone field inside an open one, `A` a set which contains its chronological future for the open one; a `C^n` function to `[0, 1]`, `1` on `A`, `0` off a neighbourhood of its boundary, with `df ≥ 0` on `C` (`IsFutureSet.exists_step`), strict at a point near `A` (`exists_step_strict`; not possible for every neighbourhood, `exists_not_strict_step`); a `C^n` function with `df ≥ 0` on `C`, `0` on a compact `K`, strict on a compact `L` off `J⁺(K) ∩ J⁻(K)` (`exists_rising_off_hull`), the piece of a Cauchy time function; `df > 0` on `C` gives a strict increase along `≤` (`lt_of_coneLe_of_incAt`); in place of Bernard–Suhr, arXiv 1512.08410, Propositions 4.1 and 5.1, by the method of `GX.TimeStep` (lean-gx); instance: Minkowski's cones; nothing marked; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |\n",
+   "new": "| [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |\n| [0405](entries/0405-step-functions-of-a-cone-field.md) | pattern | Step functions of a cone field: exponential sums of linear forms, and which neighbourhood is chosen first |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStep/Slope.lean",
+   "to": "lean-causal/Causal/Cone/Step/Slope.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStep/Cap.lean",
+   "to": "lean-causal/Causal/Cone/Step/Cap.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStep/Step.lean",
+   "to": "lean-causal/Causal/Cone/Step/FutureSet.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStep/Compact.lean",
+   "to": "lean-causal/Causal/Cone/Step/Compact.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStep/Minkowski.lean",
+   "to": "lean-causal/Causal/Model/ConeFieldStep.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/Cone/Step/Strict.lean",
+   "content": "import Causal.Cone.Step.Cap\n\n/-!\n# A function that increases along the cones increases strictly along `≤`\n\nTarget `T-cone-step-function`, written by its audit for `T-cone-smooth-cauchy-time`. No label of ETT is certified. Compare the remark of Bernard–Suhr,\narXiv 1512.08410, § 1, that a Lyapounov function without critical point is a temporal function.\n\n`f : M → ℝ` is `C¹` with `df(v) > 0` for every `v` of `C`, at every point.\n\n* `abs_sub_le_of_coneLe`: `df(v) ≥ |dρ(v)|` on `C` over `U` gives `|ρ y - ρ x| ≤ f y - f x` when `x ≤_U y`. So `f` is unbounded along a causal curve where `ρ` is.\n* **`lt_of_coneLe_of_incAt`**: `x ≤_U y` and `x ≠ y` give `f x < f y`. On the compact image of a causal curve from `x` to `y`, a multiple of `f` is steep for a bump function `ρ` with\n  `ρ x = 1`, `ρ y = 0` (`exists_mul_of_incAt_compact`).\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology Bundle Filter\nopen scoped Manifold ContDiff\n\nnoncomputable section\n\nnamespace Causal\n\nuniverse u v\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n  {C : ClosedConeField E M} {f ρ : M → ℝ} {U : Set M} {x y : M}\n\n/-- **A function steep for `ρ` controls `ρ` along `≤`.** -/\ntheorem abs_sub_le_of_coneLe (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 f) (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 ρ)\n    (h : ∀ z ∈ U, ∀ v ∈ coneAt C.carrier z, |dAt ρ ⟨z, v⟩| ≤ dAt f ⟨z, v⟩) (hxy : ConeLe C.withZero U x y) :\n    |ρ y - ρ x| ≤ f y - f x := by\n  have hdf : ∀ z, MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f z := fun z ↦ (hf z).mdifferentiableAt one_ne_zero\n  have hdρ : ∀ z, MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ z := fun z ↦ (hρ z).mdifferentiableAt one_ne_zero\n  have hρ' : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 fun z ↦ -ρ z := hρ.neg\n  have h1 := le_of_coneLe (C := C) (hf.add hρ) (fun z hz v hv ↦ by\n    have := h z hz v hv\n    change 0 ≤ dAt (fun z ↦ f z + ρ z) ⟨z, v⟩\n    rw [dAt_add (hdf z) (hdρ z)]\n    linarith [neg_abs_le (dAt ρ ⟨z, v⟩)]) hxy\n  have h2 := le_of_coneLe (C := C) (hf.add hρ') (fun z hz v hv ↦ by\n    have := h z hz v hv\n    change 0 ≤ dAt (fun z ↦ f z + -ρ z) ⟨z, v⟩\n    rw [dAt_add (hdf z) ((hρ' z).mdifferentiableAt one_ne_zero), dAt_neg (hdρ z)]\n    linarith [le_abs_self (dAt ρ ⟨z, v⟩)]) hxy\n  simp only [Pi.add_apply] at h1 h2\n  exact abs_le.2 ⟨by linarith, by linarith⟩\n\nvariable [FiniteDimensional ℝ E] [T2Space M]\n\nomit [IsManifold 𝓘(ℝ, E) 1 M] in\n/-- Two points are separated by a `C¹` function. -/\ntheorem exists_contMDiff_separating [IsManifold 𝓘(ℝ, E) 1 M] (hxy : x ≠ y) :\n    ∃ ρ : M → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 ρ ∧ ρ x = 1 ∧ ρ y = 0 := by\n  set e := chartAt E x with he\n  have hxs : x ∈ e.source := mem_chart_source E x\n  have hq : e x ∈ e.target := e.map_source hxs\n  have hN : e.target ∩ e.symm ⁻¹' {y}ᶜ ∈ 𝓝 (e x) := inter_mem (e.open_target.mem_nhds hq)\n    ((e.continuousAt_symm hq).preimage_mem_nhds (isOpen_compl_singleton.mem_nhds (by\n      rw [e.left_inv hxs]; exact hxy)))\n  obtain ⟨r, hr, hball⟩ := Metric.nhds_basis_closedBall.mem_iff.1 hN\n  let χ : ContDiffBump (e x) := ⟨r / 2, r, by positivity, by linarith⟩\n  have h0 : ∀ q, q ∉ Metric.closedBall (e x) r → χ q = 0 := fun q hq ↦ χ.zero_of_le_dist (not_le.1 fun h ↦ hq h).le\n  refine ⟨ofChart x χ, contMDiff_ofChart (isCompact_closedBall _ _) (fun q hq ↦ (hball hq).1) h0 χ.contDiff, ?_, ?_⟩\n  · rw [ofChart_of_mem hxs]\n    exact χ.one_of_mem_closedBall (Metric.mem_closedBall_self (by positivity))\n  · by_cases hys : y ∈ e.source\n    · rw [ofChart_of_mem hys]\n      exact h0 _ fun h ↦ (hball h).2 (e.left_inv hys)\n    · exact ofChart_of_notMem hys\n\n/-- **A `C¹` function which increases along the cones over `U` increases strictly along `≤_U`.** -/\ntheorem lt_of_coneLe_of_incAt (hf : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) 1 f) (h : ∀ z ∈ U, IncAt C f z)\n    (hxy : ConeLe C.withZero U x y) (hne : x ≠ y) : f x < f y := by\n  obtain ⟨ρ, hρ, h1, h2⟩ := exists_contMDiff_separating (E := E) hne\n  obtain ⟨γ, a, b, hγ, rfl, rfl⟩ := hxy\n  have hL : IsCompact (γ '' Icc a b) := isCompact_Icc.image_of_continuousOn hγ.continuousOn\n  have hLU : γ '' Icc a b ⊆ U := by rintro _ ⟨t, ht, rfl⟩; exact hγ.mem t ht\n  obtain ⟨a₀, h0, ha⟩ := exists_mul_of_incAt_compact C hf hρ hL fun z hz ↦ h z (hLU hz)\n  have hd : ∀ z, MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f z := fun z ↦ (hf z).mdifferentiableAt one_ne_zero\n  have h3 := abs_sub_le_of_coneLe (C := C) (U := γ '' Icc a b) (f := fun z ↦ a₀ * f z) (contMDiff_const.mul hf) hρ\n    (fun z hz v hv ↦ by rw [dAt_mul_left a₀ (hd z)]; exact ha a₀ le_rfl z hz v hv)\n    ⟨γ, a, b, hγ.subarc le_rfl hγ.le le_rfl fun t ht ↦ mem_image_of_mem γ ht, rfl, rfl⟩\n  rw [h1, h2] at h3\n  norm_num at h3\n  nlinarith\n\nend Causal\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0405-step-functions-of-a-cone-field.md",
+   "content": "---\nid: 0405\ntitle: \"Step functions of a cone field: exponential sums of linear forms, and which neighbourhood is chosen first\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone.Step.*`: `IsFutureSet.exists_step`, `exists_step_strict`, `exists_rising_off_hull`, `lt_of_coneLe_of_incAt`.\n\n**The cap.** Take forms `l_1, …, l_N`, positive on `C(x)`, with « unit `w`, all `l w ≥ -1` » inside the wide cone. In the chart `w(y) = N + 1 - Σ exp(-k l(y - q))` has `w(q) = 1`, `dw > 0` on `C`, and `w(y) > 0` far from `q`\nforces `y - q` into the wide cone, so `y` into the future set. Multiply `expNegInvGlue ∘ w` by a bump function: outside the future set the bump is constant, or the other factor is zero with its derivative. So the product is smooth on `M`,\nwith `df ≥ 0` on `C` at every point outside `A`. No Clarke differential, no de Rham smoothing, no collar.\n\n**State the sign outside `A` only.** `F = smoothTransition (sum of caps)` outside `A`, `1` on `A`, is smooth because the sum is `> 1` near the boundary. `A` need not be open, `C` may have singular points, the wide field may be empty\nsomewhere.\n\n**Quantifiers.** « `F = 0` off a given neighbourhood `N` of the closure of `A`, strict at `x` near `A` » is false if `N` may avoid `x` (`exists_not_strict_step`). Choose a neighbourhood `O` of `x` first, then `V`, then `A` whose closure\nmeets `V`, then `N` which contains `O`.\n\n**For a time function** use `exists_rising_off_hull`. The pieces are bounded on compact sets and say nothing at infinity: take a proper `ρ` first, and coefficients with `a df ≥ |dρ|` over each compact piece (`exists_mul_of_incAt_compact`).\nThen `|ρ y - ρ x| ≤ T y - T x` along `≤` (`abs_sub_le_of_coneLe`).\n\n**Strict increase for free.** `df > 0` on `C` gives `f x < f y` for `x ≤ y`, `x ≠ y`: on the compact image of the curve a multiple of `f` is steep for a bump function which separates `x` and `y`.\n\n**Pitfalls.** `mfderiv f x v` has a tangent space of `ℝ` as type, without order: use `dAt f p : ℝ`. `ContMDiff.mul` on the reals needs `Mathlib.Geometry.Manifold.Algebra.Structures`. A module listed in `Causal.Cone` must not import\n`Causal.Cone`.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStep.lean",
+   "why": "a list of modules, absorbed by Causal/Cone.lean"
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes. Every `old` was checked to occur exactly once, in this order, on the present files, after the graduation of T-cone-enlargements. Step.lean becomes Causal/Cone/Step/FutureSet.lean. The row 0405 goes between 0404 and 0406.",
+ "not_run": [
+  "no lake build of the package after graduation, no make check"
+ ]
+}
