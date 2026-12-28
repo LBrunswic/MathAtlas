@@ -10,7 +10,7 @@ Target `T-ett-cbg-anchor` (2026-11-20). Bridges the sorry-free CBG development (
 `M₀`, a common sub-extension `N` (`CommonSubDev`, `j₁ = b`, `j₂ = c`), `f = j₂ ∘ j₁⁻¹`, and the
 **literal** `C` (pairs with non-separated images in `(M₁ ⊔ M₂)/N`, `Gluing.C b c`). **No label is
 marked**: everything holds over an abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one
-(`Causal.SingularRestart.massStr_geometry`); the rows are not stated on it here (T-loc-singular-cbg-rows), so each row is partial. Cited, unmarked:
+(`Causal.SingularRestart.massStr_geometry`); the rows are stated on them, and marked, in `Causal.Remarks.SingularCBG` and `Causal.Remarks.SingularCBGRows`. Cited, unmarked:
 `theo:CBG` — `ETT.tex:1884`, `rem:CBG_analytique` — `ETT.tex:1903`, `prop:ppcm_Cauchy` —
 `ETT.tex:1994`, `lem:corresponding_K` — `ETT.tex:2100`, `cor:ext_continue` — `ETT.tex:2144`,
 `cor:model_corresponding` — `ETT.tex:2158`, `prop:Cauchy_non_max` — `ETT.tex:2178`,

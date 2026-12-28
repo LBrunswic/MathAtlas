@@ -7,7 +7,7 @@ Target `T-ett-subextension` (2026-11-20). Anchors the two rows of ETT §4.3 (com
 sub-extensions) to the sorry-free CBG development (`Causal.CBG.*`, DEC-60), as `T-ett-cbg-anchor`
 did for ten §4 rows (`Causal.CBG.ETTSection4`). **No label is marked**: everything holds over an
 abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one (`Causal.SingularRestart.massStr_geometry`); the rows are
-not stated on it here (T-loc-singular-cbg-rows), so each row is partial. Cited, unmarked: `lem:C_ext_connexe` — `ETT.tex:1932`,
+stated on them, and marked, in `Causal.Remarks.SingularCBGRows.Sub`. Cited, unmarked: `lem:C_ext_connexe` — `ETT.tex:1932`,
 `prop:Cauchy_pgcd` — `ETT.tex:1945`, `def:common_sub_extension` — `ETT.tex:1914`.
 
 > Let $M$ be a connected globally hyperbolic singular flat spacetime and let
@@ -61,8 +61,8 @@ not stated on it here (T-loc-singular-cbg-rows), so each row is partial. Cited, 
   structure laws (`isMor_*`, `restrict`, `isMor_corestrict_iff`, `absolutelyMinimalOn`) are used;
   no restart (`restart_*`), hence none of gx's BTZ obligations of
   `Geometry.ofLocalModelOfBTZ`. The flat geometry (`flatGeometry d`) inhabits every hypothesis
-  (`flat_c_ext_connexe_hypotheses`, `flat_cauchy_pgcd`); the rows stay partial until
-  they are stated for the `E_{≥0}`-manifolds (T-loc-singular-cbg-rows).
+  (`flat_c_ext_connexe_hypotheses`, `flat_cauchy_pgcd`); the rows are
+  stated for the `E_{≥0}`-manifolds in `Causal.Remarks.SingularCBGRows.Sub`.
 * **`lem:C_ext_connexe` is proved by another route than the paper's.** The middle sentence
   ("`φ(Σ)` is a Cauchy surface of `A ∩ B`", `ETT.tex:1940–1941`) is **not** proved: only its
   uniqueness half (`ett_c_ext_connexe_curves`, second conjunct). The connectedness uses

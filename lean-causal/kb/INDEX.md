@@ -422,3 +422,4 @@ rediscover. One fact per entry.
 | [0417](entries/0417-gluing-singular-structures-through-the-pieces.md) | pattern | Glue singular (G,X)-structures through charts into the pieces; and a structure given with its missing fields as hypotheses |
 | [0418](entries/0418-extend-a-morphism-past-a-boundary-point-on-one-line.md) | pattern | Extend a morphism past a boundary point: read it on one vertical line |
 | [0419](entries/0419-from-an-abstract-geometry-to-a-printed-theorem.md) | pattern | From an abstract geometry to a printed theorem: state the weakest words, prove the rest; universes by a copy |
+| [0420](entries/0420-rows-of-a-paper-over-a-bundled-dictionary.md) | pattern | Rows of a paper over a bundled dictionary: printed objects, two maps that are inverse by `rfl`, one line per row |

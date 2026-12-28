@@ -1,0 +1,118 @@
+{
+ "target": "T-loc-singular-cbg-rows",
+ "reader": "second reader, statements only",
+ "verdict": "minor",
+ "method": "should_be was fixed from ETT.tex and DEC-153, DEC-155, DEC-156 before the Lean was opened. Lean read: SingularCBGRows/Setting.lean and Corresponding.lean, with the definitions they use (Gluing.C, Gluing.Cdist, SFALocal.sing, CauchyExtension, IsMassCauchyEmbedding, Kminus). Axioms of the main theorems of the six rows checked against the closer's compiled files: propext, Classical.choice, Quot.sound. No build of mine.",
+ "setting": {
+  "same": "yes",
+  "notes": "N is any common sub-extension, Sigma_0 any Cauchy surface of M_0, Sigma_i its image, f = j_2 after the inverse of j_1. C is the printed set: the images in the quotient have no disjoint neighbourhoods. Cdist adds that the images are different, which is DEC-153. The singular type is SFALocal.sing, regular points in none, which is DEC-155; every angle alpha >= 0. DEC-156 is not used by these six rows. Carriers of M_0, M_1, M_2, N in one universe: disclosed, no restriction for the paper."
+ },
+ "rows": [
+  {
+   "label": "lem:corresponding_K",
+   "tex": "ETT.tex:2100",
+   "should_be": "For every common sub-extension N and Cauchy surface Sigma_0, p in the boundary of j_1(N) and in J+(Sigma_1), q in the boundary of j_2(N) and in J+(Sigma_2): (p,q) is in C if and only if K-(p) with J+(Sigma_1) lies in j_1(N), where f is defined, and f maps it bijectively onto K-(q) with J+(Sigma_2). At a boundary p the printed C and the C of DEC-153 agree. Future only, as printed.",
+   "lean_says": "Exactly that (corresponding_K), for Gluing.C. The inclusion in j_1(N) is said in (ii). Points p, q of every type.",
+   "same": "yes",
+   "mark": "yes",
+   "findings": [
+    "corresponding_K_causal is wider in the morphisms and not needed for the mark."
+   ]
+  },
+  {
+   "label": "cor:ext_continue",
+   "tex": "ETT.tex:2144",
+   "should_be": "For every (p,q) in C, with p on either side of Sigma_1 or a graph pair, the map equal to f on j_1(N) and to q at p is continuous at p on j_1(N) with p added.",
+   "lean_says": "Exactly that, for the printed C (ext_continue). It contains the C of DEC-153. No hypothesis on the side of Sigma_1. ext_germ gives more: near p, f is the restriction of a morphism.",
+   "same": "yes; stronger by ext_germ",
+   "mark": "yes",
+   "findings": [
+    "The printed proof goes through lem:corresponding_K, which is for p in J+(Sigma_1) only. The Lean covers the points below Sigma_1 by another route."
+   ]
+  },
+  {
+   "label": "cor:model_corresponding",
+   "tex": "ETT.tex:2158",
+   "should_be": "A boundary point p of j_1(N) has at most one q in M_2 with (p,q) in C. For (p,q) in C and every alpha >= 0, p in sing_alpha(M_1) gives q in sing_alpha(M_2); sing_alpha has no regular point (DEC-155).",
+   "lean_says": "Both, with an equivalence in the second half, for every pair of the printed C, graph pairs included. alpha = 0 (BTZ) included. So p is regular if and only if q is.",
+   "same": "yes, stronger",
+   "mark": "yes",
+   "findings": []
+  },
+  {
+   "label": "prop:Cauchy_non_max",
+   "tex": "ETT.tex:2178",
+   "should_be": "With C read as DEC-153: if some (p,q) in Cdist has J+(Sigma_1) with J-(p), p taken off, inside j_1(N), then N is not maximal, that is, some morphism of common sub-extensions from N is not bijective. With the printed C it should be false.",
+   "lean_says": "cauchy_non_max: any pair of Cdist gives that N is not maximal; the condition on J(Sigma_1,p) is not asked. not_cauchy_non_max_printed: for every M_0, M_1, M_2 and Sigma_0 there are a maximal N and a pair of the printed C with the printed condition.",
+   "same": "stronger than the ruled form; the printed form is refuted",
+   "mark": "yes, in the form of DEC-153, with « false as printed » on the row; the restatement register has it as `found`",
+   "refutation_by_hand": "Let N be the greatest common sub-extension, maximal by prop:Cauchy_pgcd, and x in N (M_0 is connected, so not empty). p = j_1(x) and q = j_2(x) have the same image in the quotient, so no disjoint neighbourhoods: (p,q) is in C as defined at ETT.tex:2011. A point y with sigma <= y <= j_1(x), sigma in Sigma_1, is in j_1(N), since j_1(N) is causally convex (lem:image_diamant for x above Sigma). So the hypothesis holds and N is maximal. Correct.",
+   "text_or_reading": "The text. rem:non_separe_cas (ETT.tex:2016-2022), just after the definition, lists the pairs p = j_1(x), q = j_2(x) among those with non-separated images. The same remark then calls the boundary pairs « the case C not empty », which contradicts the definition: the author had the boundary pairs in mind. So what is wrong is the definition of C, not the idea of the proposition.",
+   "findings": [
+    "For the author: correct the definition at ETT.tex:2011 (« distinct and not separated »), once. This repairs prop:Cauchy_non_max, prop:Cauchy_point_min, the last sentence of rem:non_separe_cas and the use of C = empty in the proof of prop:ppcm_Cauchy. The closer's proposal, « p not in j_1(N) » in this proposition, is equivalent here (mem_Cdist_iff) and repairs this one only."
+   ]
+  },
+  {
+   "label": "prop:C_connexe",
+   "tex": "ETT.tex:2240",
+   "should_be": "C_1, the boundary points of j_1(N) with a corresponding q, is open in the boundary of j_1(N). C, restricted to pairs of boundary points, is closed in the product of the two boundaries. The same for both C.",
+   "lean_says": "Both, for the printed C, in the subspace topologies; and C is closed in M_1 x M_2. isClosed_Cdist gives the same for DEC-153: same fibres over the boundary, closed in M_1 x M_2.",
+   "same": "yes, stronger",
+   "mark": "yes",
+   "findings": []
+  },
+  {
+   "label": "prop:Cauchy_point_min",
+   "tex": "ETT.tex:2270",
+   "should_be": "With C read as DEC-153: if Cdist is not empty, some (p',q') in Cdist has J+(Sigma_1) with J-(p'), p' taken off, inside j_1(N). To say something it must keep the side of time: from a pair above Sigma_1 a pair above Sigma_1, and the dual below.",
+   "lean_says": "cauchy_point_min: the ruled form word for word. cauchy_point_min_symm: some pair is above Sigma_1 with the printed condition, or below with the reversed one. cauchy_point_min_printed: the printed C is never empty and the conclusion holds for a graph pair.",
+   "same": "yes for the ruled form; the side of the given pair is not kept",
+   "printed_statement_empty": "Yes: true and without content. Its hypothesis always holds, and every graph pair satisfies its conclusion. It is not false.",
+   "ruled_statement_half_empty": "At a pair strictly below Sigma_1 the set J+(Sigma_1) with J-(p) is empty, so the ruled form is trivial as soon as Cdist has such a pair. It has content only when all pairs are above Sigma_1. cauchy_point_min_symm has content on both sides.",
+   "mark": "yes, on cauchy_point_min together with cauchy_point_min_symm. The row should say that the printed text is true and empty, that C is the one of DEC-153, and that symm carries the content. Do not present cauchy_point_min_printed as the certified form.",
+   "findings": [
+    "Minor. Neither form says that a pair above Sigma_1 gives a pair above Sigma_1, which is what the printed construction does (it goes down from p and stays above Sigma_1). `proposed_lean` proves it.",
+    "For the author, ETT.tex:2280: step (B) of the procedure has its condition reversed. It says to follow a geodesic when J(Sigma_1,P) minus P is in j_1(N); it must be when it is not, as ETT.tex:2291-2295 and step (C) show."
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCBGRows/Corresponding.lean, cauchy_point_min_symm",
+   "what": "The side of time of the given pair is not kept.",
+   "fix": "Add cauchy_point_min_future (proposed_lean); the past form is the same with exists_spacelike_corresponding_past."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCBGRows/Corresponding.lean, table, row prop:Cauchy_point_min",
+   "what": "« as printed, true and empty » does not say that the ruled form is itself trivial at a pair below Sigma_1; this is said only further down, at cauchy_point_min_symm.",
+   "fix": "Say it in the table or in a SCOPE section; the module has none (kb 0006)."
+  },
+  {
+   "severity": "minor",
+   "where": "ETT.tex:2280",
+   "what": "Reversed condition in step (B).",
+   "fix": "« not contained in ». To paper_findings of prop:Cauchy_point_min if it is not there."
+  },
+  {
+   "severity": "minor",
+   "where": "ETT.tex:2011 and 2021",
+   "what": "The definition of C and « the case C not empty » contradict each other.",
+   "fix": "Correct the definition; one change repairs four places."
+  }
+ ],
+ "proposed_lean": {
+  "place": "CausalScaffold/SingularCBGRows/Corresponding.lean, after cauchy_point_min_symm",
+  "written_by": "the second reader",
+  "compiled": "yes, in a probe under /tmp importing the closer's module; standard axioms",
+  "code": "theorem cauchy_point_min_future (X : CommonSubExtension E₁ E₂) (h₀ : IsMassSpacetime (Ici 0) C₀) {S : Set M₀} (hS : C₀.IsCauchySurface S)\n    {p₀ : E₁.carrier} {q₀ : E₂.carrier} (h : (p₀, q₀) ∈ Gluing.Cdist X.j₁ X.j₂) (hp₀ : p₀ ∈ E₁.causality.Jplus ⊤ (E₁.emb '' S)) :\n    ∃ p q, (p, q) ∈ Gluing.Cdist X.j₁ X.j₂ ∧ p ∈ E₁.causality.Jplus ⊤ (E₁.emb '' S) ∧\n      (E₁.causality.Jplus ⊤ (E₁.emb '' S) ∩ E₁.causality.Jminus ⊤ {p}) \\ {p} ⊆ range X.j₁ := by\n  haveI := h₀.connected\n  let Y := X.toSub h₀\n  have hd := Y.cghdData (S := S) (by rw [← causality_baseStr h₀] at hS; exact hS)\n  obtain ⟨p, hp, e⟩ := hd.exists_spacelike_corresponding (Y.mem_correspondingSet_of_mem_Cdist h) (by\n    show p₀ ∈ (SingularRestart.massStr_geometry.causality (E₁.toDev h₀).str).Jplus ⊤ _\n    rw [E₁.causality_toDev h₀]; exact hp₀)\n  have kM := CBG.kSide_future _ hd.gh hd.cauchy\n  have e2 := (Causality.spacelike_iff hd.causallyConvexIn hd.subset (kM.dense p) kM.separates hp.1).1 e.subset\n  have e3 := (e.symm.subset (mem_singleton p)).2\n  obtain ⟨q, hq⟩ := Y.mem_Cdist_of_mem_correspondingSet hp\n  have hr : (Y.U : Set (E₁.toDev h₀).carrier) = range X.j₁ := Y.coe_U\n  change p ∈ (SingularRestart.massStr_geometry.causality (E₁.toDev h₀).str).Jplus ⊤ (E₁.emb '' S) at e3\n  change ((SingularRestart.massStr_geometry.causality (E₁.toDev h₀).str).Jplus ⊤ (E₁.emb '' S) ∩ (SingularRestart.massStr_geometry.causality (E₁.toDev h₀).str).Jminus ⊤ {p}) \\ {p} ⊆ (Y.U : Set (E₁.toDev h₀).carrier) at e2\n  rw [E₁.causality_toDev h₀] at e2 e3\n  exact ⟨p, q, hq, e3, hr ▸ e2⟩\n"
+ },
+ "waits": [
+  "None of the six marks waits. OQ-207 is about the three definitions; DEC-60 rules the morphisms of the theorems of § 4, and theo:CBG is marked with the same ones. If OQ-207 were ruled (a), these rows would stay theorems of DEC-60's morphisms, and only lem:corresponding_K is proved for DEC-17's in this module.",
+  "OQ-203 is still OPEN in the register. These statements satisfy its stricter reading (b), all E>=0-manifolds, so they satisfy (a)."
+ ],
+ "not_done": [
+  "The other rows (Sub.lean, Over.lean, Remarks.lean), builds and lists: the other auditor."
+ ]
+}

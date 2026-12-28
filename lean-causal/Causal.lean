@@ -22,6 +22,7 @@ import Causal.MeasureRemarks
 import Causal.MeasureSum
 import Causal.MeasureLocal
 import Causal.Pushout
+import Causal.PushoutPairs
 import Causal.Morphism
 import Causal.PushoutCausal
 import Causal.Chains
@@ -372,6 +373,12 @@ import Causal.Remarks.SingularRestart.Example
 import Causal.Remarks.SingularCBG.Extension
 import Causal.Remarks.SingularCBG
 import Causal.Remarks.SingularCBG.Examples
+import Causal.Remarks.SingularCBGRows.Setting
+import Causal.Remarks.SingularCBGRows.Sub
+import Causal.Remarks.SingularCBGRows.Corresponding
+import Causal.Remarks.SingularCBGRows.Over
+import Causal.Remarks.SingularCBGRows.Remarks
+import Causal.Remarks.SingularCBGRows
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
@@ -462,6 +469,7 @@ import Causal.NoGluing.TopEnlargeE0
 import Causal.NoGluing.TopEnlargeMassADEC25
 import Causal.GluedArcs
 import Causal.GluedPgcd
+import Causal.CauchyEmbeddingOrder
 import Causal.LongRayPgcd
 import Causal.PuncturedChronology
 import Causal.PuncturedChronologyClaims
