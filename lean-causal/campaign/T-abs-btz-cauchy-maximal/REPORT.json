@@ -1,0 +1,145 @@
+{
+ "target": "T-abs-btz-cauchy-maximal",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/BTZCauchyMaximal.lean",
+  "scaffold/CausalScaffold/BTZCauchyMaximal/Descent.lean",
+  "scaffold/CausalScaffold/BTZCauchyMaximal/Example.lean",
+  "campaign/T-abs-btz-cauchy-maximal/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "answer": "The hand proof stands, and a simpler one is formalized. In one globally hyperbolic N with push-up, arcs and I+(x) non-empty: if M1 has no larger Cauchy development in M3 and M2 no larger BTZ-extension in N, then M3 = N. The descent of BTZ points is derived, not assumed. This is the layer-1 statement; the conjecture for singular flat spacetimes is not proved by it alone.",
+ "assertions": [
+  {
+   "part": "descent, from global hyperbolicity of the smaller open set",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.mem_of_le_of_globallyHyperbolicOn"
+   ],
+   "note": "lem:descente_BTZ (l.1275) for any two points, as causal topology"
+  },
+  {
+   "part": "descent, from a Cauchy surface of it",
+   "status": "proved, not asked",
+   "decls": [
+    "Causal.Causality.mem_of_le_of_isCauchySurfaceOn"
+   ],
+   "note": "used by the main theorem, so M1 and M3 are not asked to be globally hyperbolic"
+  },
+  {
+   "part": "(a) the Cauchy enlargement of M1",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.BTZTower.exists_cauchy_enlargement"
+   ]
+  },
+  {
+   "part": "(b) a point outside M3 is chronologically below S2; J+(S2) closed",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.BTZTower.exists_lt",
+    "Causal.Causality.BTZTower.isClosed_Jplus"
+   ]
+  },
+  {
+   "part": "(c) the BTZ enlargement of M2",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.BTZTower.exists_btz_enlargement"
+   ],
+   "note": "W is M2 ∪ J-(S2)"
+  },
+  {
+   "part": "the title, and its contrapositive",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.BTZTower.enlarges",
+    "Causal.Causality.BTZTower.eq_top_of_maximal"
+   ],
+   "note": "both enlargements preconnected if M1, M2 are; so maximality is needed among connected extensions only"
+  },
+  {
+   "part": "acceptance",
+   "status": "proved",
+   "decls": [
+    "Causal.BTZCauchyMaximalExample.e0_maximal",
+    "Causal.BTZCauchyMaximalExample.e0_not_maximal",
+    "Causal.BTZCauchyMaximalExample.e0_cauchy_needed"
+   ],
+   "note": "E0. The example of l.1434 satisfies every hypothesis, both maximalities included, with M1 < M2 < M3 = E0. The other two have M3 ≠ E0 with exactly one maximality: neither can be dropped"
+  }
+ ],
+ "paper_check": {
+  "what_is_conjectured": "l.1455: M3 Cauchy-maximal and BTZ-maximal, for the order Cauchy, BTZ, Cauchy. The first half is the definition of M3. The l.1434 example says that the order Cauchy, BTZ alone is not enough.",
+  "attacks": {
+   "M2 not causally convex": "cannot happen: S2 is a Cauchy surface of M2 and of M3 (causallyConvexIn_of_isCauchySurfaceOn), and M3 is a future set in N",
+   "BTZ points on S2": "harmless: a point of J-(S2) with a chronological past is below a point of S2 with one, which is in M1; BTZ points of S2 are in M2",
+   "S1 and S2 unrelated": "no relation is needed; an inextensible curve of Ω meets M1, then S1 by its component in M1",
+   "the set of points without past not closed": "it is closed: its complement is a union of sets I+(y), open by definition of a causality"
+  },
+  "places_the_hand_proof_was_short": [
+   "(b) uses that M3 is a future set in N, the descent for M3 ⊆ N; the block names it only for M1 ⊆ M2",
+   "W is open at a point of J-(S2) only if J+(S2) is closed. The strict theorem gives J+(S) closed on the whole space; here S2 is Cauchy in M3 only, and the points outside M3 are treated apart. J-(S2) closed is not needed, and is not available from the strict theorem, BTZ points having no past",
+   "the Cauchy property of Ω: an inextensible curve that does not meet M1 is excluded by extending it to S2"
+  ]
+ },
+ "hypotheses": [
+  {
+   "name": "Hausdorff, second countable",
+   "role": "curves extend, limits; Cauchy surfaces"
+  },
+  {
+   "name": "causally arc-connected",
+   "role": "every step with a curve"
+  },
+  {
+   "name": "push-up",
+   "role": "the points without past form a past set; descent; exists_lt"
+  },
+  {
+   "name": "I+(x) non-empty",
+   "role": "descent; exists_lt; J+(S2) closed"
+  },
+  {
+   "name": "N globally hyperbolic",
+   "role": "antisymmetry, J+(S2) closed, and the global hyperbolicity of Ω and W"
+  },
+  {
+   "name": "the two maximalities",
+   "role": "needed, by counterexamples in E0"
+  }
+ ],
+ "hypotheses_note": "Each standing hypothesis is used at the step given. Counterexamples are given for the two maximalities only; the necessity of the others was not examined.",
+ "findings": [],
+ "questions": [
+  "« the complement of its image is a union of BTZ lines » (l.1254). Read: a set of points without chronological past. For whole lines the extension of E0 without {τ ≤ 0} on the axis by E0 is not one, and W might add a half line only. By hand, not compiled: with whole lines, M2 ∪ (N ∖ M3) serves instead of W for singular flat spacetimes. Layer 3 has to state its reading."
+ ],
+ "not_settled": [
+  "the conjecture for singular flat spacetimes (T-loc-singular-btz-cauchy-maximal)",
+  "the first extension of the paper's example, from M0 = {τ < 0, r > 0} to M1"
+ ],
+ "for_layer_3": [
+  "read M1, M2, M3 as open images in N; the Cauchy surfaces go through the embeddings (IsEMorphismOn.isCauchySurfaceOn_image_iff)",
+  "noPast = sing0: SingularRowsGeroch.Iminus_eq_empty_iff",
+  "Ω and W with the induced structure (massRestrict) are a Cauchy extension of M1 and a BTZ-extension of M2, connected, globally hyperbolic: maximality then gives Ω = M1, W = M2",
+  "the lemma of descent is not to be redone"
+ ],
+ "ladder_proposals": [],
+ "curation_proposals": [
+  "none"
+ ],
+ "kb_proposals": [
+  "0421 | pattern | Points without chronological past are only added below: if A ≤ B are open, B ∖ A ⊆ C.noPast and A is globally hyperbolic, or only has a Cauchy surface, then A is a future set in B (`mem_of_le_of_globallyHyperbolicOn`, `mem_of_le_of_isCauchySurfaceOn`). So a BTZ-extension is causally convex, and its relations are those of the larger space. Method: the first exit z of a curve (`exists_first_exit`), a chronal curve after z, which is outside noPast, and a compact diamond or the acausality of the surface. `exists_mem_of_leave`: a causal curve that enters W at its first point is below a Cauchy surface of W. To enlarge a development, use J⁻(S) ∖ noPast or J⁻(S) and prove only J⁺(S) closed: J⁻(S) closed is not to be expected when points have no past. To test a maximality theorem, exhibit both hypotheses true at once, and each one alone with the conclusion false."
+ ],
+ "notes": [
+  "No model, metric or label in the two layer-1 files, transitive imports included; Example.lean imports E0.",
+  "Before any text says that the conjecture is proved, the author is told (evidence of T-loc-singular-btz-cauchy-maximal)."
+ ]
+}

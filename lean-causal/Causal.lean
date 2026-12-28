@@ -380,6 +380,7 @@ import Causal.Remarks.SingularCBGRows.Over
 import Causal.Remarks.SingularCBGRows.Remarks
 import Causal.Remarks.SingularCBGRows
 import Causal.Remarks.BrunswicCauchySpecialised
+import Causal.Remarks.BTZCauchyMaximal
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
@@ -483,6 +484,8 @@ import Causal.CompactSlabsBase
 import Causal.CompactSlabs
 import Causal.CauchySliceCausal
 import Causal.CauchySliceOrder
+import Causal.BTZCauchyMaximal.Descent
+import Causal.BTZCauchyMaximal
 import Causal.VerticalBox
 import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal

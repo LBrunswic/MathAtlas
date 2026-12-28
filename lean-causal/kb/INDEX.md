@@ -423,3 +423,4 @@ rediscover. One fact per entry.
 | [0418](entries/0418-extend-a-morphism-past-a-boundary-point-on-one-line.md) | pattern | Extend a morphism past a boundary point: read it on one vertical line |
 | [0419](entries/0419-from-an-abstract-geometry-to-a-printed-theorem.md) | pattern | From an abstract geometry to a printed theorem: state the weakest words, prove the rest; universes by a copy |
 | [0420](entries/0420-rows-of-a-paper-over-a-bundled-dictionary.md) | pattern | Rows of a paper over a bundled dictionary: printed objects, two maps that are inverse by `rfl`, one line per row |
+| [0421](entries/0421-points-without-chronological-past-are-added-below.md) | pattern | Points without chronological past are only added below: descent, and how to enlarge a development by them |
