@@ -583,7 +583,11 @@ import Causal.OdeDependence.Volterra
 import Causal.OdeDependence.Flow
 import Causal.SmoothSplit.Flow
 import Causal.SmoothSplit.Level
+import Causal.SmoothSplit.Transverse
 import Causal.Remarks.SingularSplit
+import Causal.Remarks.SingularSmooth.Morphism
+import Causal.Remarks.SingularCBGSmooth
+import Causal.Remarks.SingularCBGSmooth.Example
 import Causal.SingularClosure
 import Causal.SingularClosure.Chronology
 import Causal.Remarks.SingularClosure.Manifolds

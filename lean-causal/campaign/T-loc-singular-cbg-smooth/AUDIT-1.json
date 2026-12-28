@@ -1,0 +1,207 @@
+{
+ "target": "T-loc-singular-cbg-smooth",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The statements are right and say what the target asks. No error in the Lean. The findings are placement, one proof repeated in a strict module, a missing instance of a strict extension, and docstrings.",
+ "labels": [
+  {
+   "label": "theo:CBG",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Cited, not marked here: right. It is an addition to the theorem, not its statement. The docstring did not name the label."
+  }
+ ],
+ "checks": {
+  "local_form": "Right, for every angle. A morphism that is a local homeomorphism is near a singular point an isometry of the regular parts that extends to the line. It carries a generator of the holonomy around the line to a generator, with orientation and time orientation kept. For kappa > 0 the holonomy is a rotation (or trivial, for kappa a multiple of 2 pi, where the angle itself forces the line to go to the line), so the map is a rotation and a translation along the line: (t,z) -> (t+s, zeta z) in z = r exp(2 pi i theta/kappa). For kappa = 0 the holonomy is parabolic: its centraliser is the parabolics around the same lightlike line and the translations along it, so (tau,z) -> (tau+s, zeta z). For kappa = 2 pi the line is regular and the charts there are the flat ones.",
+  "analytic": "The structures of SingularSmooth are C^omega: isManifold_smoothStructure at omega. An AxisChange is analytic off the axis and commutes with the screw motions, so it conjugates each of them to itself, at the axis too, where nothing else is asked of it. So the morphism is analytic for every h.",
+  "same_h": "Said in the Lean docstring (« the same on both sides »), not why. It is needed: by exists_two_smooth_structures two choices can give different structures, and the identity is then a morphism and no diffeomorphism. Added.",
+  "counterexample": "Right. E_{2 beta} -> E_beta is a local isometry off the lines and continuous, so an a.e. morphism (isAEMorphism_cover, strict). In the coordinates the angle theta gives 2 pi theta/(2 beta) above and 2 pi theta/beta below, so z -> z^2/|z|. Read through any h it is even in z and keeps |z|, since h commutes with the rotations: z^2/|z| is z turned by the unit z/|z|. An even map has derivative 0 at 0; keeping |z| forbids it. The angles 2 pi are excluded, and it is said.",
+  "exists_diffeomorph_base": "Right. The flow of M is future causal, parallel to the singular lines, complete, and meets the image of Sigma_0 once on each orbit, by the Cauchy property: this gives the homeomorphism. Transversality: near the image of Sigma_0 the inverse of the embedding is an isomorphism chart, it carries Y to a vector of the cones of M_0, on which dT_0 > 0. At a singular line Y is a positive multiple of d_t, and dT_0 is positive on it by the cone field there. So the implicit function theorem applies at the lines as elsewhere: in the cylindrical coordinates the line is an ordinary smooth line. psi(x,0) is the image of x.",
+  "exists_diffeomorph_base_carrier": "Right: the splitting of M_0 along the same level, inverted, then that of M.",
+  "M0_and_M_diffeomorphic": "Not surprising: the topological form is already in ETT (both are Sigma x R by the splitting), and it is so for all globally hyperbolic Lorentzian manifolds: ]0,1[ and R are diffeomorphic. It does not contradict a strict extension: the diffeomorphism is the embedding on Sigma_0 only, and is not a morphism if the embedding is not onto, by rigidity. The instance added by the auditor shows both at once.",
+  "exists_maximal_smooth": "Clause by clause: (a) E is maximal and a singular flat spacetime. (b) For every h: the embedding is an analytic local diffeomorphism and an open embedding; for every maximal E' in any universe w, exactly one analytic diffeomorphism that is a morphism over M_0 with its inverse. (c) A smooth Cauchy time function of E with every level Cauchy, cylindrical structure. (d) One T_0 on M_0, smooth, Cauchy, and for every level s: the level and its image are Cauchy surfaces, psi with psi(x,0) = image of x and inextensible causal lines, Psi equal to the embedding on the level. Universes: E in that of M_0; E' in w; maximality tested in z. That T_0 increases on the causal cones is not in (d); it is in the hypotheses of the two theorems.",
+  "hypotheses_on_Sigma0": "A level of a smooth T_0 which increases on the cones and has this level Cauchy; for the second theorem all levels. Such T_0 exist (SingularSmoothTime.exists_smooth_cauchyTimeFunction). A smooth spacelike Cauchy surface given alone is not covered; now said.",
+  "duplication": "SmoothSplit.exists_diffeomorph asks a function on all of M that grows at unit speed, and gives the homeomorphism; the new theorem asks the homeomorphism and transversality only. Neither contains the other as stated. coneCoord_coverCone generalises a computation of the strict Causal/Remarks/SingularTwoLines/Cover.lean: that proof is replaced by one line.",
+  "layers": "Transverse: no model, no causality, so Causal/SmoothSplit/. Morphism does not need the extensions: with three light imports it compiles as Causal/Remarks/SingularSmooth/Morphism.lean, before SingularCBG."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Closer: lake build CausalScaffold.SingularCBGSmooth under the flock, 0 sorry; Probe. Graduated form: the five modules changed or created compile at their final paths with warnings as errors on a copy of the oleans under /tmp, then Causal.lean, then the edited Probe, 9 declarations: propext, Classical.choice, Quot.sound only. SingularTwoLines/Structure and what follows were not rebuilt: the statement of planeCoord_dev is unchanged."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCBGSmooth.lean",
+   "what": "No instance where the extension is strict; the Probe applies the theorem to a spacetime whose maximal extension is not known to be larger. So « M_0 is diffeomorphic to M » is not shown at a strict extension.",
+   "fix": "Causal/Remarks/SingularCBGSmooth/Example.lean: TwoLines.exists_diffeomorph_proper_open, with a massive line and BTZ lines."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCBGSmooth.lean:1",
+   "what": "« M_0 and M are diffeomorphic » without a word on the strict extensions; the label theo:CBG not named; the reason of the same h not given.",
+   "fix": "Docstrings."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCBGSmooth/Morphism.lean, coneCoord_coverCone",
+   "what": "Repeats the proof of TwoLines.Dbl.planeCoord_dev in a more general form.",
+   "fix": "The strict proof uses it."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCBGSmooth/{Morphism,Transverse}.lean",
+   "what": "Modules more general than their directory.",
+   "fix": "moves."
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "TwoLines.exists_diffeomorph_proper_open (Causal/Remarks/SingularCBGSmooth/Example.lean)",
+  "the end of the proof of TwoLines.Dbl.planeCoord_dev"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Transverse.lean",
+   "old": "* The homeomorphism is a hypothesis: transversality does not give it.\n",
+   "new": "* The homeomorphism is a hypothesis: transversality does not give it.\n* `Causal.SmoothSplit.exists_diffeomorph` is not derived from this one: there the time function gives the homeomorphism too.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Morphism.lean",
+   "old": "import Causal.Remarks.SingularCBG\nimport Causal.Remarks.SingularVecteur\nimport Causal.Remarks.BranchedMorphisms.Covering\n",
+   "new": "import Causal.Remarks.SingularSmooth\nimport Causal.Remarks.SingularSmooth.Coordinates\nimport Causal.Remarks.SingularGeneral\nimport Causal.Remarks.BranchedMorphisms.Covering\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Morphism.lean",
+   "old": "open SingularRigid SingularGeneral\n",
+   "new": "open SingularGeneral\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Morphism.lean",
+   "old": "  model coordinates (`SingularSmooth.trans_mem_maxAtlas`). `diffeomorphOfIsAEMorphism`: an isomorphism is a diffeomorphism.\n",
+   "new": "  model coordinates (`SingularSmooth.trans_mem_maxAtlas`), and an `AxisChange` commutes with these. `diffeomorphOfIsAEMorphism`: an isomorphism is a diffeomorphism.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Morphism.lean",
+   "old": "* The counterexample asks",
+   "new": "* « The same `h` on both sides » is needed: for two choices the structures can differ (`exists_two_smooth_structures`), and then the identity, which is a morphism, is no diffeomorphism.\n* « Analytic » is for these structures: their changes of charts are analytic (`isManifold_smoothStructure`), at the lines too.\n* The counterexample asks"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth.lean",
+   "old": "import CausalScaffold.SingularCBGSmooth.Morphism\nimport CausalScaffold.SingularCBGSmooth.Transverse\nimport Causal.Remarks.SingularSplit\n",
+   "new": "import Causal.Remarks.SingularSmooth.Morphism\nimport Causal.SmoothSplit.Transverse\nimport Causal.Remarks.SingularCBG\nimport Causal.Remarks.SingularSplit\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth.lean",
+   "old": "No label of ETT is certified. Read: the existence of a maximal Cauchy extension, `ETT.tex:1884`, and the smooth splitting, `Causal.Remarks.SingularSplit`.",
+   "new": "No label of ETT is certified; cited: `theo:CBG` — `ETT.tex:1884`. The smooth splitting is that of `Causal.Remarks.SingularSplit`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth.lean",
+   "old": "the flow is transverse to the image of `Σ₀`. The time at which an orbit meets it is then smooth, by the implicit function theorem (`SingularCBGSmooth.Transverse`).",
+   "new": "the flow is transverse to the image of `Σ₀`. The time at which an orbit meets it is then smooth, by the implicit function theorem (`Causal.SmoothSplit.Transverse`). That each orbit meets it once is the Cauchy property.\n\n**`M₀` and `M` are diffeomorphic, and `M` is larger.** There is no contradiction: both are `Σ₀ × ℝ`, as `]0, 1[` and `ℝ` are diffeomorphic. The diffeomorphism is not an `E_{≥0}`-morphism when `M₀ → M` is not onto, by rigidity (by hand), and nothing is\nsaid of the causal orders. An instance, with massive and BTZ lines: `Causal.Remarks.SingularCBGSmooth.Example`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth.lean",
+   "old": "* The diffeomorphism `M₀ → M` is not the embedding, unless this is onto: it moves the points off `Σ₀`.\n",
+   "new": "* The diffeomorphism `M₀ → M` is not the embedding, unless this is onto. Nothing is said of the singular lines under it: the splittings used keep them (`SingularSplit`), but the statement does not say it.\n* `Σ₀` is a level of a smooth function which increases on the causal cones. A smooth spacelike Cauchy surface given alone is not treated.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularTwoLines/Cover.lean",
+   "old": "  change coneCoord (coverCone four_pi y.2) = _\n  obtain ⟨p, hp⟩ := Cone.mk_surjective y.2\n  obtain ⟨s, hs⟩ := QuotientAddGroup.mk_surjective p.θ\n  rw [← hp, coverCone_mk, coneCoord_mk, coneCoord_mk, norm_mul, Circle.norm_coe, mul_one, norm_real, Real.norm_of_nonneg p.r_nonneg]\n  change (p.r : ℂ) * (AddCircle.toCircle (angMap four_pi p.θ) : ℂ) = _\n  rw [← hs]\n  change (p.r : ℂ) * (AddCircle.toCircle ((s : ℝ) : AddCircle (2 * π)) : ℂ) = (_ * (AddCircle.toCircle ((s : ℝ) : AddCircle (4 * π)) : ℂ)) ^ 2 / _\n  rw [toCircle_coe, toCircle_coe, mul_pow, ← Complex.exp_nat_mul]\n  rcases eq_or_ne p.r 0 with h | h\n  · simp [h]\n  · have h' : (p.r : ℂ) ≠ 0 := ofReal_ne_zero.2 h\n    have h2 : (2 * π / (2 * π) * s : ℝ) * I = ((2 : ℕ) : ℂ) * ((2 * π / (4 * π) * s : ℝ) * I) := by\n      have : (2 * π / (2 * π) * s : ℝ) = 2 * (2 * π / (4 * π) * s) := by field_simp; ring\n      rw [this]; push_cast; ring\n    rw [h2]; field_simp\n\n",
+   "new": "  exact coneCoord_coverCone four_pi y.2\n\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularTwoLines/Cover.lean",
+   "old": "import Causal.Remarks.SingularSmooth.Coordinates\n",
+   "new": "import Causal.Remarks.SingularSmooth.Morphism\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cbg-smooth/Probe.lean",
+   "old": "import CausalScaffold.SingularCBGSmooth\nimport Causal.Remarks.SingularTwoLines\n",
+   "new": "import Causal.Remarks.SingularCBGSmooth.Example\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cbg-smooth/Probe.lean",
+   "old": "#print axioms SmoothSplit.exists_diffeomorph_of_transverse\n",
+   "new": "#print axioms SmoothSplit.exists_diffeomorph_of_transverse\n#print axioms TwoLines.exists_diffeomorph_proper_open\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cbg-smooth/Probe.lean",
+   "old": "n.getRoot == `CausalScaffold && !(`CausalScaffold.SingularCBGSmooth).isPrefixOf n",
+   "new": "n.getRoot == `CausalScaffold"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.SmoothSplit.Level\n",
+   "new": "import Causal.SmoothSplit.Level\nimport Causal.SmoothSplit.Transverse\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularSplit\n",
+   "new": "import Causal.Remarks.SingularSplit\nimport Causal.Remarks.SingularSmooth.Morphism\nimport Causal.Remarks.SingularCBGSmooth\nimport Causal.Remarks.SingularCBGSmooth.Example\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularTwoLines`, `.SingularTwoLines.Cover`, `.SingularTwoLines.Structure`, `Causal.FiniteProperMap` | — | ETT programme, layers 1 and 3 (T-loc-singular-two-lines): a connected, globally hyperbolic singular flat spacetime with one massive line, of angle `4π`, and two BTZ lines (`TwoLines.exists_two_lines`, `Dbl.sing_four_pi_eq`, `Dbl.sing_zero_eq`): the double cover of `E₀ ∩ {τ > 0}` branched along a timelike geodesic; it is an `E_A`-spacetime if and only if `0` and `4π` are in `A`; an open part of it has a maximal Cauchy extension that is not onto (`TwoLines.exists_not_surjective_two_lines`); model-free: global hyperbolicity passes to the source of a finite proper order-preserving map (`Causality.GloballyHyperbolic.of_finite_proper`); cites, unmarked: `theo:CBG`, `def:singular_spacetime`; 2026-12-28 |\n",
+   "new": "| `Causal.Remarks.SingularTwoLines`, `.SingularTwoLines.Cover`, `.SingularTwoLines.Structure`, `Causal.FiniteProperMap` | — | ETT programme, layers 1 and 3 (T-loc-singular-two-lines): a connected, globally hyperbolic singular flat spacetime with one massive line, of angle `4π`, and two BTZ lines (`TwoLines.exists_two_lines`, `Dbl.sing_four_pi_eq`, `Dbl.sing_zero_eq`): the double cover of `E₀ ∩ {τ > 0}` branched along a timelike geodesic; it is an `E_A`-spacetime if and only if `0` and `4π` are in `A`; an open part of it has a maximal Cauchy extension that is not onto (`TwoLines.exists_not_surjective_two_lines`); model-free: global hyperbolicity passes to the source of a finite proper order-preserving map (`Causality.GloballyHyperbolic.of_finite_proper`); cites, unmarked: `theo:CBG`, `def:singular_spacetime`; 2026-12-28 |\n| `Causal.Remarks.SingularCBGSmooth`, `.SingularCBGSmooth.Example`, `Causal.Remarks.SingularSmooth.Morphism`, `Causal.SmoothSplit.Transverse` | — | ETT programme, layer 3 and a tool without model nor causality (T-loc-singular-cbg-smooth): an `E_{≥0}`-morphism that is a local homeomorphism is an analytic local diffeomorphism for the smooth structures of `Causal.Remarks.SingularSmooth`, singular lines included, the same choice at the lines on both sides (`isLocalDiffeomorph_of_isAEMorphism`); false for branched morphisms (`not_mdifferentiableAt_cover`); the maximal Cauchy extension `M` of `M₀` is unique up to one analytic diffeomorphism over `M₀`, and, for the cylindrical structure, `M₀` and `M` are both diffeomorphic to `Σ₀ × ℝ`, `Σ₀` a level of a smooth Cauchy time function of `M₀` (`exists_maximal_smooth`); a smooth flow transverse to a level (`SmoothSplit.exists_diffeomorph_of_transverse`); cites, unmarked: `theo:CBG`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |\n",
+   "new": "| [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |\n| [0426](entries/0426-a-splitting-along-a-surface-of-an-open-part.md) | technique | Smoothness of a splitting along a surface that lives in an open part; and which singular morphisms are smooth |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Transverse.lean",
+   "to": "lean-causal/Causal/SmoothSplit/Transverse.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth/Morphism.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmooth/Morphism.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGSmooth.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCBGSmooth.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0426-a-splitting-along-a-surface-of-an-open-part.md",
+   "content": "---\nid: 0426\ntitle: \"Smoothness of a splitting along a surface that lives in an open part; and which singular morphisms are smooth\"\nkind: technique\ncreated: 2026-12-28\n---\n`Causal.SmoothSplit.Transverse`, `Causal.Remarks.SingularSmooth.Morphism`, `Causal.Remarks.SingularCBGSmooth` (`theo:CBG`, unmarked).\n\n**Setting.** `N` is an open part of `M`, `Σ` a smooth level of a function `T` on `N`, `φ` a complete smooth flow of `M` transverse to `Σ`, and\n`(x, t) ↦ φ_t x` is already a homeomorphism `Σ × ℝ → M`, by the Cauchy property.\n\n**Do not differentiate the homeomorphism.** The hitting time `θ` is continuous and solves `G(y, θ y) = s`, with `G(y, t) = T(σ(φ_{-t} y))`. One\nderivative, in `t`, not zero by transversality; `ContDiffAt.eventually_apply_eq_iff_implicitFunction` identifies `θ` with the implicit\nfunction. The foot is `σ(φ_{-θ y} y)`.\n\n**Transversality** comes from carrying cone vectors by the morphism (`isFutureParallel_mfderiv`). State it for charts: the chart pulled back is\na chart.\n\n**Is a morphism smooth at a singular line?** Yes for a local homeomorphism: it is a screw motion. No for a branched one: a map even in\n`z` with `|f z| = |z|` is not differentiable at `0`, and this survives every change of coordinates that commutes with the rotations.\nThe choice of the coordinates at the line has to be the same on both sides.\n\n**`M₀` and its maximal extension are diffeomorphic.** This is no contradiction with a strict extension: both are `Σ × ℝ`. The diffeomorphism\nis not a morphism.\n\n**Pitfalls.** `?_` inside the arguments of an `obtain` gives the goals in an order one does not expect: prove the hypothesis first.\nGive `g` and `f` to `mfderiv_comp` by name when the composite is a `.trans`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularCBGSmooth/Example.lean",
+   "content": "import Causal.Remarks.SingularCBGSmooth\nimport Causal.Remarks.SingularTwoLines\n\n/-!\n# A spacetime diffeomorphic to a strictly larger Cauchy extension, with massive and BTZ lines\n\nInstance of `Causal.Remarks.SingularCBGSmooth` (T-loc-singular-cbg-smooth), layer 3. No label of ETT is certified; cited: `theo:CBG` — `ETT.tex:1884`.\n\n* **`TwoLines.exists_diffeomorph_proper_open`**: in the spacetime `Dbl` with one massive line and two BTZ lines, a proper open part `W`, with points of both kinds, of which `Dbl` is a Cauchy extension, and a diffeomorphism `W → Dbl` which is the inclusion on a\n  Cauchy surface of both.\n\n## SCOPE (disclosed)\n\n* The smooth structures are the cylindrical ones. The massive line has the angle `4π`.\n* The extension is `Dbl`, not shown maximal.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set Topology Filter TopologicalSpace\nopen scoped Manifold ContDiff Real\n\nnamespace Causal\n\nnamespace TwoLines\n\nopen SingularCBG SingularRigid SingularGeneral SingularSmooth\n\n/-- **`W` is a proper part of `Dbl`, and is diffeomorphic to `Dbl`**, by a map which is the inclusion on a Cauchy surface. -/\ntheorem exists_diffeomorph_proper_open : ∃ (W : Opens Dbl) (hW : IsMassSpacetime (Ici 0) (GluedCausality.onOpen Dbl.causality W)), W ≠ ⊤ ∧\n    (SFALocal.sing W 0).Nonempty ∧ (SFALocal.sing W (4 * π)).Nonempty ∧\n    letI := smoothBase hW AxisChange.refl; letI := smoothBase Dbl.isMassSpacetime AxisChange.refl\n    ∃ S : Set W, (GluedCausality.onOpen Dbl.causality W).IsCauchySurface S ∧ Dbl.causality.IsCauchySurface (Subtype.val '' S) ∧\n      ∃ Ψ : Diffeomorph 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, ℝ × ℂ) W Dbl ∞, ∀ x ∈ S, Ψ x = x := by\n  obtain ⟨W, hne, hW, hG, h0, h4, he, -⟩ := exists_not_surjective_two_lines\n  let F : CauchyExtension.{0, 0} (GluedCausality.onOpen Dbl.causality W) :=\n    { carrier := Dbl, covered := Dbl.isMassSpacetime.covered, causality := Dbl.causality, causality_eq := Dbl.isMassSpacetime.causality_eq, emb := Subtype.val, isCauchy := he }\n  haveI := hW.t2; haveI := hW.secondCountable\n  obtain ⟨T₀, h1, h2, -, -, h3, h5⟩ := SingularSmoothTime.exists_smooth_cauchyTimeFunction hW.isoChartsCover hG\n  exact ⟨W, hW, hne, h0, h4, T₀ ⁻¹' {0}, h5 0, (F.exists_diffeomorph_base hW T₀ h1 h2 0 (h5 0)).1, F.exists_diffeomorph_base_carrier hW T₀ h1 h2 h3 h5 0⟩\n\nend TwoLines\n\nend Causal\n"
+  }
+ ],
+ "deletes": [],
+ "ett_curation": [],
+ "ett_curation_note": "The evidence of theo:CBG does not change.",
+ "ladder_edits": [],
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-cbg-smooth",
+   "note": "Done at graduation. Causal.SingularCBG.exists_maximal_smooth; SingularSmooth.isLocalDiffeomorph_of_isAEMorphism for every choice at the lines; the splittings for the cylindrical choice only."
+  },
+  {
+   "target": "(new, optional)",
+   "note": "A smooth Cauchy time function of M of which the image of Sigma_0 is a level: the extension problem of Bernal and Sanchez, at the singular lines. Not needed for the sentence of the paper."
+  }
+ ],
+ "for_the_author": [
+  "For the smooth structures given by the cylindrical coordinates at the singular lines, the embedding of M_0 in its maximal Cauchy extension is a diffeomorphism onto an open set, and two maximal extensions are related by a unique isomorphism over M_0, which is a diffeomorphism.",
+  "M_0 and its maximal Cauchy extension are both diffeomorphic to Sigma_0 x R, where Sigma_0 is a smooth Cauchy surface of M_0; this diffeomorphism is not an isometry when the extension is strict."
+ ],
+ "order": [
+  "edits on the scaffold paths first, then moves; edits on strict files, new_files, graduation. Each old occurs once in the tree as audited, in this order.",
+  "kb 0426 is anchored on the last row present, 0424. If 0425 is added first, put 0426 after it.",
+  "Then the build and the gate: SingularTwoLines/Cover is rebuilt with what depends on it."
+ ],
+ "not_run": [
+  "make -C lean-causal check and the full build after the edits"
+ ]
+}

@@ -1,5 +1,5 @@
 import Causal.Remarks.BranchedMorphisms.Covering
-import Causal.Remarks.SingularSmooth.Coordinates
+import Causal.Remarks.SingularSmooth.Morphism
 import Causal.Port.BPrimeE0
 
 /-!
@@ -240,21 +240,7 @@ theorem continuous_dev : Continuous dev := by
 theorem planeCoord_dev (y : Massive (4 * π)) : planeCoord (dev y) = (y.1, coneCoord y.2 ^ 2 / ‖coneCoord y.2‖) := by
   rw [dev, ← massiveCoord_two_pi, massiveCoord_apply]
   refine Prod.ext rfl ?_
-  change coneCoord (coverCone four_pi y.2) = _
-  obtain ⟨p, hp⟩ := Cone.mk_surjective y.2
-  obtain ⟨s, hs⟩ := QuotientAddGroup.mk_surjective p.θ
-  rw [← hp, coverCone_mk, coneCoord_mk, coneCoord_mk, norm_mul, Circle.norm_coe, mul_one, norm_real, Real.norm_of_nonneg p.r_nonneg]
-  change (p.r : ℂ) * (AddCircle.toCircle (angMap four_pi p.θ) : ℂ) = _
-  rw [← hs]
-  change (p.r : ℂ) * (AddCircle.toCircle ((s : ℝ) : AddCircle (2 * π)) : ℂ) = (_ * (AddCircle.toCircle ((s : ℝ) : AddCircle (4 * π)) : ℂ)) ^ 2 / _
-  rw [toCircle_coe, toCircle_coe, mul_pow, ← Complex.exp_nat_mul]
-  rcases eq_or_ne p.r 0 with h | h
-  · simp [h]
-  · have h' : (p.r : ℂ) ≠ 0 := ofReal_ne_zero.2 h
-    have h2 : (2 * π / (2 * π) * s : ℝ) * I = ((2 : ℕ) : ℂ) * ((2 * π / (4 * π) * s : ℝ) * I) := by
-      have : (2 * π / (2 * π) * s : ℝ) = 2 * (2 * π / (4 * π) * s) := by field_simp; ring
-      rw [this]; push_cast; ring
-    rw [h2]; field_simp
+  exact coneCoord_coverCone four_pi y.2
 
 theorem mem_c₀_source {p : E0} (h : 0 < p.2.re) : p ∈ c₀.source := mem_sector_y₀.2 (mem_slitPlane_iff.2 (Or.inl h))
 

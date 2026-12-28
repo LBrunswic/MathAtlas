@@ -427,3 +427,4 @@ rediscover. One fact per entry.
 | [0422](entries/0422-two-kinds-of-singular-points-by-a-branched-cover.md) | technique | An example with two kinds of singular points: a branched cover, not a gluing |
 | [0423](entries/0423-the-inductive-limit-of-a-directed-family-of-extensions.md) | pattern | The inductive limit of a directed family of extensions, by hand: what directedness gives, and in which order |
 | [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |
+| [0426](entries/0426-a-splitting-along-a-surface-of-an-open-part.md) | technique | Smoothness of a splitting along a surface that lives in an open part; and which singular morphisms are smooth |
