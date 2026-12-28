@@ -13167,3 +13167,104 @@ With the recommended words: 63 of 66 the same day, once the texts of § 4 are wr
 - **§ 2:** a second opinion on 2.1 and 2.2; T-bbs-ext-leaf-ccc audited, then a second opinion on 2.3. *Refuted*, 2.3, by a closed continued leaf that is no curve of record at a tachyon.
 - **§ 3:** the collared disc compiled; the double of the HS-triangle compiled, with the isomorphism off the segment, which carries the whole of the uniqueness remark.
 - **§ 4:** the two files of texts, rehearsed.
+
+## N74 (2026-12-28) — `bbsprop:pp` needs none of the theorems it cites on Ω: the quotient, the rays, the disjointness and the two separations are short computations in ℝ^{2,2}, the main ones compiled; what is left to accept is how a hyperbolic surface enters the statement; the printed `M̂` keeps the vertices of the rays and must lose them; the other 17 open rows: one more, `bbsrem:masspositive`, can be closed without the author
+
+*The planner's entry (plan of 2026-12-28, BBS, sixty-sixth).
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` 031c4fca. **[r]** is argued by hand; **[c]** is conjectured; **[k]** was compiled by the planner outside the repository, 0 `sorry`, standard axioms, and is not audited (`/tmp/tmp.57LIkTBOdz/P1.lean`, 207 lines, mathlib only, sha256 `5fb72512…`); **[n]** was checked numerically. No OQ row is decided here. No earlier entry is edited; § 1 replaces what N67 § 1, N71 § 2 and N73 § 3 say of `bbsprop:pp`, § 5 replaces N73 § 5.*
+
+### § 1. `bbsprop:pp` without citation
+
+**The frame.** `B = −⟨ , ⟩` on ℝ^{2,2}, so `X₋₁ = {B(x,x) = 1}` ([l] `kModel (−1) 2`, `B = kPolar (−1)`). In 2 × 2 matrices `B(x,x) = det x`, and `(a, b)` acts by `x ↦ a x b⁻¹`. A pair `(ξ, η)` of the boundary is the null matrix `λ` of image `ξ` and kernel `η`, and **[k]** (`BB_lam`)
+`B(λ(ξ,η), λ(ξ′,η′)) = ½ det(ξ,ξ′) det(η,η′)`.
+`x(γ)` is the pair of the attracting fixed points of `h_l(γ)` and `h_r(γ)`, `Λ` the closure of all of them (l.3206), `Λ̂` a compact set of null vectors over `Λ` with `B ≥ 0` between any two, and
+`Ω̂ = {x ∈ X₋₁ : B(x, λ) > 0 for every λ ∈ Λ̂}`.
+A point is in `Ω̂` or its opposite is iff its dual plane misses `K`, `K` being connected; so `Ω̂` is the printed `Ω` (l.3217), read in the quadric, on which `Ω̂ → AdS_{3,+}` is injective. No universal cover is used.
+
+**What is assumed of S, μ_l, μ_r.** `Γ = π₁(S)`; for `h_l`, `h_r : Γ → PSL(2, ℝ)`:
+- (H1) for every `C` only finitely many `γ` have `‖h_l γ‖ ≤ C` and `‖h_r γ‖ ≤ C`;
+- (H2) `h_l γ` and `h_r γ` are hyperbolic for every `γ ≠ 1`, and three `γ` have distinct attracting points on both sides;
+- (H3) the attracting points of the `h_l γ` and those of the `h_r γ` are in the same cyclic order;
+- (H4) for each boundary component `i`, a loop `c_i`: all the other attracting points are strictly on one side of the axis of `h_l c_i`; `⟨c_i⟩` is the stabiliser of the axis; the axes of `g c_i g⁻¹` and `c_k`, `i ≠ k`, differ; the lengths of `h_l c_i` and `h_r c_i` are equal (l.3186).
+
+For a compact `S`, `χ(S) < 0`, oriented, these are textbook facts on hyperbolic surfaces with geodesic boundary: (H1), (H2) the holonomy is discrete and without parabolic, (H3) the two metrics have one marked surface, one orientation. They are properties of `h_l`, `h_r`, **not theorems on Ω**. The text says of `h_l`, `h_r` only « the corresponding holonomy representations » (l.3189).
+
+**The seven steps** [r].
+1. *Λ̂.* Coordinates `u`, `v` on the two circles with `c = c_i` acting by `u ↦ Lu`, `v ↦ Lv`, `L = e^ℓ > 1`, the same `L` by (H4); `x(c) = (∞,∞)`, `x(c⁻¹) = (0,0)`. The other `x(γ)` have `u, v > 0`, and `u ↦ v` is increasing (H3), so `B ≥ 0`. If `L^n u₀ ≤ u ≤ L^{n+1} u₀` then `v` is between `L^n v₀` and `L^{n+1} v₀`, so
+`u₀/(L v₀) ≤ u/v ≤ L u₀/v₀` on `Λ` less the two fixed points: **[k]** (`ratio_bound`). No continuity of the boundary map is needed. This also excludes `(0, v)`, `(u, ∞)` from the closure.
+2. *The sign.* `γ` takes `Λ̂` to `±` positive multiples of itself, one sign for all `λ` because `B ≥ 0` is preserved and three elements have `B > 0` with each other. Multiply `(h_l γ, h_r γ)` by it: `ρ : Γ → G₋₁`, `−id ∈ G₋₁` ([l] `neg_mem_kGroup`). So lifts to `SL(2, ℝ)` are not to be chosen.
+3. *The action on Ω̂ is free and properly discontinuous.* **[k]** (`uniform_pos`, `no_return`): if `x_n → x`, `g_n x_n → y ∈ Ω̂`, then for `z` near `y`, `B(z, μ) ≥ δ‖μ‖` on the cone over `Λ̂`, hence `δ‖g_n λ‖ ≤ B(g_n x_n, g_n λ) = B(x_n, λ)` is bounded. A bound on `g_n λ` for three `λ` with distinct images and distinct kernels bounds `‖a_n‖‖b_n‖` (at most one of the three is bad for `a_n`, one for `b_n`); (H1) ends. This gives [l] `GX.IsProperlyDiscontinuous` with sequences, and freeness by (H2). So `M = Ω̂/Γ` is a Hausdorff AdS spacetime without singular point ([l] `SingularChartStructure.quotient`, `IsQuotientAction.t2Space`, `GX.AcausalSlice.adsQuadricStructure`).
+4. *The rays.* `l₁` is `±diag(e^s, e^{−s})`. **[k]** (`ray_iff`): `B(diag(e^s, e^{−s}), λ(u,v)) > 0` iff `e^{2s} < u/v`; for the opposite point, iff `e^{2s} > u/v`. So the points of `l₁` whose dual plane does not cut `K` beyond `l₂` are two open rays, `e^{2s} < inf u/v` and `e^{2s} > sup u/v`, one on `c`, one on `c₊`, not empty by step 1. **The face `F` ([bks], [bb_hand]) is not used**; its dual point is only the end of the ray.
+5. *Disjointness.* `U = {cos t a + sin t v : a ∈ l₂, v ∈ r or r₋, 0 < t < π/2} ⊂ Ω̂`. **[k]** (`wedges_disjoint`): if `cos t a + sin t v = cos t′ a′ + sin t′ v′`, pair with `a`: `cos t = cos t′ B(a,a′) + sin t′ B(v′,a) > cos t′` when `B(a,a′) > 1`, since `B(v′,a) ≥ 0`; and the same with the roles exchanged: absurd. The same three lines serve a future ray against a future one **and against a past one**, which the text leaves out. **The injectivity of the normal evolution ([bb_wick]) is not used.** For `a`, `a′` on the axes of two different conjugates of the `c_i`, `B(a,a′) > 1` is the relation of Ptolemy on each circle: **[k]** (`dd_ptolemy`, `axes_gt_one`). On one axis `B(a,a′) ≥ 1` gives `t = t′`, `a = a′`, `v = v′`. So `gU_i ∩ U_k ≠ ∅` implies `i = k`, the same ray, and `g ∈ ⟨c_i⟩`.
+6. *Separation.* The second condition of [l] `AdjoinLinesData.IsSeparated` is step 5. The first is **[k]** (`first_condition`), the argument of the audit of T-bbs-s7-pp-adjoin: `B(g_n x_n, g_n a_n) = B(x_n, a_n) = cos t_n → 0`, while it is `≥ δ‖g_n a_n‖ ≥ δ/√‖B‖`, `g_n a_n` being in the cone over `Λ̂` with `B(a_n, a_n) = 1`.
+7. *The pieces.* `ρ(c_i)` fixes `l₁` pointwise, so it is conjugate to `γ₀`, `ζ > 0` ([l] `GX.exists_conj_of_fix`), and `E ≅ {q ∈ X₋₁ : |y₂| < t}` ([l] `mem_adsGeodDomain_iff_time`). The piece of the future ray is `V = {z ∈ ℬ : |y₁| < −x₀, εy₁ < −m x₀}`, `−1 < m < 1`, `ε = ±1`, for the functions `x₀`, `y₁` of [l] `AdSBTZSpace.x₀`, `.y₁`; that of the past ray has `x₀` for `−x₀`. It meets one line, in an open ray, and not the other. Then [l] `AdjoinLinesData.printed`.
+
+**[n]** Two one-holed tori, not conjugate, tr c = −7 for both, 4370 words of length ≤ 7: one side, increasing, `0.534 ≤ u/v ≤ 1.006`, `B(a,a′) ≥ 4.05` between the axis of `c` and 400 conjugates.
+*Would be refuted* by a `λ ∈ Λ` other than the two fixed points with `u = 0` or `v = ∞`: excluded by the ratio in step 1, which uses « the same length » (l.3186) and nothing else.
+
+**Dispatches.** T-bbs-s7-pp-domain (step 3, for abstract `Λ̂`), T-bbs-s7-pp-model (step 7), T-bbs-s7-pp-holonomy (steps 1, 2, and what 4 and 5 want of `Λ̂`): **the three can start now, in parallel, whatever the answers.** Then T-bbs-s7-pp-ends (steps 4 to 6, the theorem for abstract `Λ̂`), T-bbs-s7-pp-instance (a group with all the hypotheses), T-bbs-s7-pp (assembly, the row). Five and the assembly; six and it if the instance takes two **[c]**.
+
+**Not in it:** that `M` is strongly causal and homeomorphic to `S × ℝ` (l.3198–3199). The proposition prints neither; the row is to say so. Of `S` one keeps `Γ` and its boundary loops.
+
+### § 2. What the printed proof has wrong or leaves out
+
+[r], for the findings of the row; none touches the statement.
+1. **The rays must be open.** [p] l.3266–3267: « Thus there is a ray $r=r(c)$ in $l_1$ with vertex at $p$ contained in $\partial_+\Omega$ », and l.3287–3292 adjoin `r(c)` and say that « a neighborhood of $r(c)$ in $\hat M$ is isometric to a neighborhood of $l_1$ in $M(\gamma_1,\gamma_2)$ ». At `p` this is false: beyond `p` the points of `l₁` are not in `Ω ∪ r(c)`, while a neighbourhood of `p` in `M(γ₁,γ₂)` contains some. When `μ_l = μ_r`, which l.3184–3187 allow, `K` is in a plane, `p` is the point dual to it, **[k]** (`fuchsian_vertex`), it is one point for all the `c`, for `r(c)` and for `r₋(c)`, fixed by all of `π₁(S)`; adjoined, it is not on a BTZ-type line. With the rays less their vertices everything holds.
+2. *Hausdorff* is not said, and « future against past » is not said (l.3271–3285): both hold, § 1, steps 5 and 6.
+3. **Property (4) is false at the ends of its interval.** [p] l.3227–3231: « $\mathcal A$ be the set of triples $(x,v,t)$, where $t\in[0,\pi/2]$ […] In \cite{bb_wick} the map $\Phi$ is shown to be injective. » `Φ(x, v, π/2) = v` for every `x` of a face, and `Φ(x, v, 0) = x` for every support plane at a point `x` of a `c_γ`. It is to be read on `]0, π/2[`, where the proof uses it. What [bb_wick] prints was not checked.
+4. When `μ_l = μ_r`, « $\partial\Omega$ has two components » (l.3222) fails in `AdS_{3,+}`: the past and the future boundary have `p` in common. It holds in the double cover.
+5. l.3198, `π₁(Σ)` for `π₁(S)`.
+
+### § 3. OQ-215 today
+
+- *The question as it stands is without object:* it asks whether theorems on Ω may be hypotheses, and none is used. YES and NO cost the same.
+- *What is left to accept* is (H1)–(H4) in the place of « a surface S with two hyperbolic metrics with geodesic boundary ». It is a named input of a theory that the hub does not cover, which is the ground « factorised proofs » of DEC-213; the theorem is more general than the text, its hypotheses being asked of `h_l`, `h_r` alone. The planner holds it **delegable**, a second opinion first. If the master does not take it, the pair of § 5 asks the author.
+- *To prove (H1)–(H4) for actual surfaces* is what a refusal would cost: the developing map of a hyperbolic surface with geodesic boundary, its image between geodesics, and (H3), an equivariant homeomorphism of the two universal covers that keeps the order at infinity. Four dispatches or more **[c]**; [l] `GX/Hyperbolic` has complete surfaces with cusps, not boundary.
+
+### § 4. The other 17 rows: provable or certifiable without an answer?
+
+| row | verdict | cost |
+|---|---|---|
+| `bbsrem:masspositive` | **yes**: T-bbs-flat-half-cone, T-bbs-gott-pair make its last sentence a theorem; what is left out is then what is said of the literature and of physics, as DEC-334 (a) did, by delegation, for another remark | 2 dispatches, a second opinion, a ruling |
+| `bbsdef:hs_surface_interaction_singular_line` | possible, relative to « positive » (N73 § 2.4), the sign certified nowhere | 1 small; the prepared texts to rewrite; not worth it |
+| `bbsrem:positive_negative` | only in part: that `c` attracts the light rays (l.1242–1248) holds for both signs and is proved; « This is the reason why we call $c$ a positive singular line » (l.1249) is false with NO. To leave out the sentence that the remark is for is not advised | 0 proofs |
+| `bbsrem:positive_negative2`, `bbsrem:cheminsing`, `bbsrem:pospos` | no: the sign is the assertion | — |
+| `bbsprop:hyphyp`, `bbsthm:thierry` | no: false for the literal sign ([l] `isPositive_not_enough`, `literal_reading_fails`), so no theorem covers both | — |
+| `bbscor:Lclosed` | no: false for NO to OQ-179 with NO to OQ-193 ([l] `GX.LclosedCycle.lclosed_fails`); true in the three other cases | — |
+| `bbsrem:cuttachyon2`, `bbsrem:easy_construct_singular_hyperbolic` | no: a word is to be corrected in each | — |
+| `bbscor:hs_sphere_lemma_surgery_key_spacetime` | the first word of OQ-211 does not matter, one theorem covers both. The second stays: a slice that crosses a photon or a tachyon has no printed definition (l.2368 is for § 6) and no proof. N73 § 2.1 stands, the master did not take it | 0 proofs with a ruling; a theorem for all lines, 4 or more [c] |
+| `bbsrem:itemize_spacelike_slice_through` | no: one theorem has both readings, an acausal slice whose inclusion is a homotopy equivalence, as is every Cauchy surface ([l] `itemize_spacelike_slice_through_iff`, `isStrongDeformationRetract_of_isCauchySurface`); but (2) as printed is false for the reading ACAUSAL, so to certify it is to choose | — |
+| `bbsprop:example` | no, for the same reason: with T-bbs-s7-example-slab the row can carry the printed statement in the reading LOCAL, for every `M̂`, and the slab where there is a slice; in the reading SLAB the printed statement fails for some `M̂`, by hand | — |
+| `bbsrem:uniqueness_maximal_globally_hyperbolic` | no: its second paragraph is deferred to [colII], and maximal extensions with interactions are to be built | about 4, and the word |
+| `bbsrem:kind_singularity_appears_several` | no: Matschull's spacetimes, with a third, BTZ-like, line; for the pair of light-like lines « positive » is OQ-179 again. The Gott pair at `κ = −1` would give l.1400–1402 only | 4 or more [c] |
+| `bbsthm:converse` | no | out of reach |
+
+So without a word of the author: **51** with `bbsprop:pp`, **52** with `bbsrem:masspositive`, 53 with the definition.
+
+### § 5. The page for the author, and the register
+
+**50 of 68** today. In this order the counts add up:
+
+1. OQ-179, YES: **60**; NO: 51.
+2. OQ-211, YES to the second question, either word to the first: **62**.
+3. OQ-212, YES: **63 of 67**.
+4. OQ-216, YES: **63 of 66**.
+5. OQ-213, either word, at once if the audit of T-bbs-s7-example-slab passes: **64**.
+6. OQ-214, YES: **65**, at once.
+7. `bbsprop:pp`, after the proofs of § 1: **66 of 66**. No word is needed if the master takes § 3.
+
+Exact pairs for `registers/DECISIONS.md`, each old string found once.
+
+- **OQ-215**, if § 3 is not taken by delegation:
+  old: « may it be certified with the theorems that it cites on Ω ([barbtz1], [barbtz2], [bks]) as named hypotheses, said so in the row? YES or NO. YES: the row closes after four proofs or more. NO: these theorems are to be proved first, ten proofs or more. Recommended: YES; the text cites them as proved, and what the paper adds is the singular lines (N71 § 6, 6). »
+  new: « (rewritten 2026-12-28) may the surface S and its two hyperbolic metrics enter the statement by their holonomies h_l, h_r alone? YES or NO. The theorems that the text cites on Ω are not needed any more: what the proposition uses of them is proved directly (N74 § 1). What is asked of h_l and h_r is what a textbook proves for a compact surface with geodesic boundary: they are discrete; every element other than 1 is hyperbolic for both; the attracting fixed points have the same cyclic order for both; those of the other elements are on one side of the axis of a boundary loop, which generates the stabiliser of its axis; different boundary components have different axes; and, as l.3186 says, a boundary loop has the same length for both. YES: the row closes after five proofs and the assembly, and says that these properties are hypotheses, and that M strongly causal and homeomorphic to S × ℝ (l.3198–3199) is not covered. NO: they are to be proved for surfaces first, four more proofs or more. Recommended: YES. »
+- **OQ-215**, if § 3 is taken: the status becomes that of a ruled row, with the number of the DEC row; the old text is without object.
+- **OQ-213**, when the audit of T-bbs-s7-example-slab has passed, not before:
+  old: « The row closes after three or four more proofs. » new: « The row closes at once. »
+- OQ-179, OQ-193, OQ-211, OQ-212, OQ-214, OQ-216: nothing to change.
+
+### What would settle this entry
+
+- **§ 1:** T-bbs-s7-pp-holonomy compiled: it carries (H3) and « the same length », all that ties the group to Ω. *Refuted* by a pair `h_l`, `h_r` with (H1)–(H4) and a ray that is empty.
+- **§ 3:** a second opinion, on whether (H1)–(H4) are a cited input or a reading.
+- **§ 4:** T-bbs-gott-pair compiled, then a second opinion on DEC-334 (a) for `bbsrem:masspositive`.

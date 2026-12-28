@@ -3303,3 +3303,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: f96fb4c7, ledgers 2b119c9f
 - wall time: 18:41–19:34; agents in parallel: 3
 - next: T-bbs-s7-example-slab (active)
+
+## 2026-12-28 19:54 · plan (sixty-sixth of bbs)
+- roadmap-planner: N74 of papers/bbs/NOTES-3+1.md. bbsprop:pp needs none of the theorems that the text cites on Ω: everything is done in the quadric; five targets and the assembly. OQ-215 as it stood had no object and is rewritten: may S and its two metrics enter by their holonomies, with four textbook properties as hypotheses? The planner holds this delegable, as a cited input; the master decides after the proofs, with a second opinion.
+- bbsrem:masspositive can close without an answer once Gott's example is a theorem (T-bbs-flat-half-cone, T-bbs-gott-pair). No other of the 18 open rows can.
+- T-bbs-s7-example-slab is proved, two audits in progress.
+- next: T-bbs-s7-pp-domain, T-bbs-s7-pp-model, T-bbs-s7-pp-holonomy (active)
