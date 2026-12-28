@@ -2071,3 +2071,4 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (23652), lean-lorentz ✓, ladder ✓ (179 consequences), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-202, 210, 198, 209; 199; 188, 186, 114, 194; 218, 180, 217; 204; the others unchanged
 - next: T-lor-ode-dependence-move; a planning run
+- hub gate after this entry: red on papers/bbs/ledger only (gate-tests runs the same gate): an unfinished graduation of /atlas-team in lean-gx; in a clean export of the gated commit that ledger is consistent. The rest is green. The verdict was read before the push of d5a0497c.
