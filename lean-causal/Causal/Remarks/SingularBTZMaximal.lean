@@ -6,7 +6,7 @@ import Causal.BTZCauchyMaximal
 
 Programme target `T-loc-singular-btz-cauchy-maximal` (layer 3). No label is marked. The sentence below is a conjecture in the author's arXiv
 1605.05530 (`BTZ_HAL_1.tex:1455`), a question in his thesis (`these.tex:8477`), and is not in the published version (arXiv 2108.12631). It is
-stated here for the singular flat spacetimes of the library, `M₂` being given; SCOPE says what separates it from the letter of the paper.
+stated here for the singular flat spacetimes of the library, for any `M₂` that is BTZ-maximal; there is one, `Causal.Remarks.SingularBTZExists`. SCOPE says what separates it from the letter of the paper.
 
 > Let `M₀` be a globally hyperbolic singular manifold, `M₁` its maximal Cauchy-extension, `M₂` the maximal BTZ-extension of
 > `M₁`, `M₃` the maximal Cauchy-extension of `M₂`. Then `M₃` is both Cauchy-maximal and BTZ-maximal.
@@ -33,15 +33,15 @@ not.
 |---|---|
 | `M₀` a globally hyperbolic singular manifold | ⚠ strengthened: connected, as in `def:singular_spacetime` of ETT; l.741 does not write it. ⚠ reading: `GloballyHyperbolic` is « causal, with compact diamonds » (SCOPE) |
 | `M₁` its maximal Cauchy-extension | ✓ a Cauchy extension, Cauchy-maximal |
-| `M₂` the maximal BTZ-extension of `M₁` | ✓ any BTZ-extension that is BTZ-maximal, so its uniqueness is not used; given, its existence (l.1297) is not claimed |
+| `M₂` the maximal BTZ-extension of `M₁` | ✓ any BTZ-extension that is BTZ-maximal, so its uniqueness is not used; its existence (l.1297) is `exists_maximal_btzExtension` (`Causal.Remarks.SingularBTZExists`) |
 | `M₃` the maximal Cauchy-extension of `M₂` | ✓ a Cauchy extension, Cauchy-maximal |
 | `M₃` Cauchy-maximal and BTZ-maximal | ✓ every Cauchy extension, every BTZ-extension of `M₃`, in any universe, is onto |
 | the set `A` of angles | ✓ any; `0 ∈ A` in the paper (l.1250), not asked |
 
 ## SCOPE (disclosed)
 
-* The existence of `M₂` (`BTZ_HAL_1.tex:1297`) is not claimed: for an `M₁` without a maximal BTZ-extension the theorems say nothing. In `lean-gx`, `GX.BTZMax.btz_ext` has it for `E₀`-manifolds, under a named
-  hypothesis (`RichardsInput`).
+* `M₂` is a hypothesis of these theorems. It exists for every connected globally hyperbolic `M₁`, all angles allowed (`Causal.Remarks.SingularBTZExists`): the form with the existence of the three extensions is
+  `exists_cauchy_btz_cauchy`, and `exists_cauchy_btz_cauchy_in` among the `E_A`-manifolds.
 * « Globally hyperbolic » is « causal, with compact diamonds » for `M₀`, `M₁`, `M₂`, `M₃` and for every competitor; for the paper it is « has a
   Cauchy surface » (l.869). See SCOPE of `Causal.Remarks.SingularBTZMaximal.Extension`. The form with the definition of the paper is in the
   scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202.
@@ -50,7 +50,7 @@ not.
 * If `M₃` is Cauchy-compact, more is known: it is maximal among all globally hyperbolic `E_A`-manifolds in which it embeds (arXiv 2108.12631,
   `prop:cauchy_abs_max`). What is new is the other case.
 * Instance: `Causal.Remarks.SingularBTZMaximal.Example`, the example of `BTZ_HAL_1.tex:1434`, with every maximality. There the angles are
-  `{0}`; no instance with a massive line.
+  `{0}`. With a massive line: a maximal BTZ-extension that is not onto, `two_lines_not_surjective` (`Causal.Remarks.SingularBTZExists.Example`).
 * A mixed extension of `M₃`, neither Cauchy nor BTZ, is not spoken of, here or in the paper.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

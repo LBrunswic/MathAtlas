@@ -31,7 +31,8 @@ Programme target `T-loc-singular-btz-cauchy-maximal` (layer 3). No label is mark
   a Cauchy surface » (l.869), and the two are equivalent by a theorem it cites (l.885). The first gives the second
   (`SingularRowsGeroch.geroch_sing_i_imp_iii`); the converse is not in the strict library, and is proved in the scaffold, on files that wait on
   OQ-202 (`CausalScaffold.SingularBTZMaximalPaper`).
-* Second countable is asked of a BTZ-extension because the paper asks it of every `E_A`-manifold (l.742). Whether it follows is not settled.
+* Second countable is asked of a BTZ-extension because the paper asks it of every `E_A`-manifold (l.742). It follows from the rest:
+  `IsMassBTZEmbedding.secondCountable` (`Causal.Remarks.SingularBTZExists`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

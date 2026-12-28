@@ -1,0 +1,167 @@
+{
+ "target": "T-loc-singular-btz-extension-exists",
+ "reader": "second reader: statement, proof on paper, the lemma, lean-gx",
+ "verdict": "minor",
+ "verdict_note": "The theorem is the authors' existence and uniqueness theorem and more, for connected spacetimes. The proof was read in Lean and redone by hand; every attempt to break it failed. No build and no axiom check here; the other auditor's file was not seen.",
+ "statement": {
+  "exists_maximal_btzExtension": "M_0 connected, Hausdorff, second countable, E_{>=0}-manifold with its causality, causal with compact diamonds. There is a BTZ-extension X of M_0 (Hausdorff, second countable, causal with compact diamonds, the points missed of type E_0) such that: every BTZ-extension of X is onto; every BTZ-extension E of M_0, in any universe, has one and only one morphism over M_0 to X, and it is a BTZ-embedding; every BTZ-maximal E is isomorphic to X over M_0, by a unique isomorphism.",
+  "against": [
+   {
+    "source": "BTZ_HAL_1.tex:1297",
+    "compare": "stronger, with two restrictions",
+    "what": "There: existence, uniqueness « up to isometry », any A. Here also: universal, isomorphic over M_0, the isomorphism unique. Restrictions: M_0 connected (not written there); « globally hyperbolic » is causal with compact diamonds (there l.869, a Cauchy surface), closed by OQ-202."
+   },
+   {
+    "source": "btzthm:BTZ_ext, BTZ_1.tex:1528 (also l.1269, l.331)",
+    "compare": "the same class, stronger conclusion",
+    "what": "All E_{>=0}, « maximal among the globally hyperbolic BTZ-extensions », « unique up to equivalence ». This is the statement as printed, all angles, connected added. The Lean of the row (GX.BTZMax.btz_ext) is E_0 only and conditional: this one is wider on both counts."
+   },
+   {
+    "source": "among the E_A-manifolds",
+    "compare": "existence only is stated",
+    "what": "exists_maximal_btzExtension_in does not state uniqueness or universality. They follow: if 0 is in A by isBTZMaximalIn_iff and the theorem for all angles; if 0 is not in A a BTZ-extension that is an E_A-manifold misses no point."
+   }
+  ],
+  "exists_cauchy_btz_cauchy": "For A = [0, oo): M_1, M_2, M_3 exist, and M_3 is Cauchy-maximal and BTZ-maximal. With cauchy_btz_cauchy the conclusion holds for every choice of the three, not only for the ones exhibited.",
+  "what_remains_to_l_1455": [
+   "« globally hyperbolic » is « has a Cauchy surface » (l.869): OQ-202 only. After a yes, the existence of M_2 in the words of the paper is this theorem and gh_iff of SingularBTZMaximalPaper: a competitor in the sense of PaperBTZMax is a BTZExtension by PaperGH.gh. The implication IsBTZMaximalIn → PaperBTZMax, converse of btzMax_in, is to be written, and the same for Cauchy.",
+   "M_0 connected. By hand the general case is by components: a second countable manifold has countably many, a BTZ-extension joins none, a missed point is a limit of M_0.",
+   "The form for a set A containing 0 is not written; it follows from cauchy_btz_cauchy_of_zero_mem, CauchyExtension.massCovered, BTZExtension.massCovered and the theorem with _in.",
+   "The reading of « a union of BTZ lines » as BTZ points: the published one.",
+   "No mathematics remains but the connected case, which is routine."
+  ]
+ },
+ "proof": {
+  "verdict": "Right.",
+  "redone": "x in E is given by fut x = I+(x), a subset of M_0, because a point with a chronological past is not a BTZ point. x <= y iff fut y ⊆ fut x: y is a limit of points of fut y, and <= is closed; so fut is injective, E being causal. If u_n → x then fut x = int(∪∩ fut u_n), a formula in M_0 alone: Hausdorff follows, and counterparts pass to the limit. Union: each piece is a future set, so a causal curve, a causal loop and a diamond from p stay in one piece that contains p.",
+  "attempts": [
+   {
+    "attack": "Two BTZ points with the same I+ in two extensions with different structures near them",
+    "result": "Impossible. (a) The angle is 0 at both, being missed points, or the point is in M_0 in both. (b) If fut x = fut y, on the open set U ⊆ J+(x) around the line just after x the identification is defined, continuous (the other extension traps the sequence in the compact diamond from y to a point of fut x), injective and the identity on the regular points: a morphism, line included. In charts it is one rotation-translation along the line. It gives one chart χ at x, sent to y by the limit; χ is the identity of M_0 near these points, so on the whole regular part of a ball, by rigidity. So a neighbourhood of x, the points before x included, is the same in both. Geometrically: the regular part of a tube has parabolic holonomy, which fixes one null line only, so a tube has only one filling."
+   },
+   {
+    "attack": "A line added in part in one extension, and further in another",
+    "result": "Works. A part added is stable towards the future (the descent), so each extension adds a final part of the line. If E_1 adds tau > a and E_2 adds tau > b with a < b, the common part on this line is tau > b, which is open; the union contains tau > a. If E_1 adds tau >= a it is not open: excluded."
+   },
+   {
+    "attack": "E_1 adds one part of a would-be line and E_2 a disjoint later part, nothing between",
+    "result": "Excluded by compact diamonds: if p in E_1 is on the line and the tube goes on, the diamond from p to a regular point beside the later part is not compact unless the points between are in E_1. This is exists_fut_eq_of_le."
+   },
+   {
+    "attack": "The common part is not open at its lowest point x",
+    "result": "This is the one delicate step, and exists_nhd_of_notMem_range does it: the information comes from after x and the chart χ carries it to before x. It uses that <= is closed in E_1 (U ⊆ J+(x) for the points of the line) and, at the other end, that θ(x) is itself a missed point (hyr). Both are proved."
+   },
+   {
+    "attack": "A causal curve of the union that goes back and forth between pieces",
+    "result": "Impossible: a piece is a future set, and the past of a point p is met only through a piece that contains the earlier point. Causality needs no common over-extension: p <= q <= p lies in a piece that contains p."
+   },
+   {
+    "attack": "Size: « all extensions » is not a set",
+    "result": "The points are subsets of M_0, and the pieces are extensions in the universe of M_0; the others are copied into it (exists_copy)."
+   },
+   {
+    "attack": "The topology of the union is not that of the pieces",
+    "result": "A set is open iff its trace on every piece is open; a piece is then open because the common part is open and the counterpart is continuous there."
+   },
+   {
+    "attack": "A point of M_0 in one extension identified with a missed point of another",
+    "result": "No: fut of a point m of M_0 is I+(m) of M_0 in every extension (fut_emb), and fut is injective."
+   }
+  ],
+  "against_the_papers": "The largest common sub-extension, the gluing of two and the inductive limit are not needed. The only cited fact of the papers (Richards at BTZ_1.tex:1542, Geroch at BTZ_HAL_1.tex:1426) is replaced by the lemma below."
+ },
+ "lemma": {
+  "statement": "Z Hausdorff, locally compact, with a causality: <= closed and antisymmetric, <= and ≪ witnessed by curves, every z a limit of I+(z). V open, dense, second countable. Then Z is second countable.",
+  "proof": "Right, redone. Countable subbasis: I-(d), d in a countable dense set of V, and the complements of J-(K), K in a countable family of compact sets of V. For z in O open relatively compact: a frontier point b <= z has I+(b) ⊄ J+(z), or z <= b and b = z; so K_b ⊆ I+(b) ∖ J+(z) and k_b in it. Finitely many I-(k_b) cover ∂O ∩ J-(z). The rest R is compact, J+(R) is closed and does not contain z, so d in I+(z) ∩ O outside J+(R). A point z' ≪ d outside O and outside every J-(K_b): its curve to d meets ∂O, not in R, so in some I-(k_b), and z' is in J-(K_b). Contradiction. V enters only by the density of D and of the K's.",
+  "hypotheses_tested_by_hand": [
+   {
+    "drop": "dense",
+    "counterexample": "uncountably many disjoint copies of Minkowski space"
+   },
+   {
+    "drop": "each z a limit of I+(z)",
+    "counterexample": "a separable connected surface that is not second countable (the Moore form of the Prüfer surface), <= the equality, ≪ empty"
+   },
+   {
+    "drop": "antisymmetric",
+    "counterexample": "the same surface, every two points joined by an arc related for <= and ≪"
+   },
+   {
+    "drop": "<= closed",
+    "counterexample": "S × R, S the same surface, x ≪ y iff t(x) < t(y), <= its union with the equality: causal, with curves, I± open, dense open H × R second countable. <= is not closed: (s,t), (s',t + 1/n)"
+   },
+   {
+    "drop": "curves",
+    "counterexample": "the finite binary words and the infinite ones, a word isolated, an infinite one having its tails of prefixes as neighbourhoods; x <= y iff y is a prefix of x, x ≪ y the same for y finite. Hausdorff, locally compact, the finite words countable, open and dense, <= closed and antisymmetric, I± open, x in the closure of I+(x); not second countable, the infinite words being uncountable and discrete"
+   },
+   {
+    "drop": "Hausdorff",
+    "counterexample": "none possible: a closed antisymmetric <= makes the diagonal closed. The hypothesis is redundant, harmless"
+   },
+   {
+    "drop": "locally compact",
+    "counterexample": "not settled"
+   }
+  ],
+  "conclusion": "True, and the four order hypotheses are each needed. They are proved at the call: closed from compact diamonds and tarentin, causal, arcs and Z+ from the charts, none of which uses second countability of the union. No circularity.",
+  "consequence": "The missed lines are countably many: true and not stated in Lean. It is the sentence of BTZ_1.tex:1542."
+ },
+ "lean_gx": {
+  "answer": "Yes, by hand: the lemma proves RichardsInput M for every second countable M, so the hypothesis goes from GX.BTZMax.btz_ext with no other change. RichardsInput is then a theorem, and so is CountableLinesInput, by GX.BTZLine.richardsInput_iff_countableLines.",
+  "obstacle": "Not the lemma but one trap: globallyHyperbolic_of_iCover, mem_range_of_le and cor_GH_causal_e0 go through E0AbsMax.e0_sfa_of_globalBTZ, which asks [SecondCountableTopology]. They cannot be used on the union before the lemma. The facts needed are available without it, in GX.BTZ.LocalModel.",
+  "to_write": [
+   "0. The pin. lean-gx requires Causal at 51cbb004, which has Causal.ArcConnected and Causal.GlobalHyperbolicity (isClosed_le, isClosed_Jminus_of_isCompact) but neither Causality.secondCountable_of_dense nor Causal.BTZCauchyMaximal.Descent. Either bump `rev` to the commit that graduates Countable.lean (then `lake update Causal`, and a full build of lean-gx), or port the two theorems with their origin cited.",
+   "1. theorem richardsInput (M : Type) [TopologicalSpace M] [ChartedSpace E0Y M] [SecondCountableTopology M] : GX.BTZMax.RichardsInput M. HasGroupoid M e0Groupoid may be added if a lemma asks it; btz_ext has it. Given C, ι, hι, hU of the definition:",
+   "1a. LocallyCompactSpace C: ChartedSpace.locallyCompactSpace E0Y C.",
+   "1b. For CE C, with no second countability: arcs E0LM.e0_causallyArcConnected; tarentin E0LM.e0_tarentin; push-up E0LM.charted_pushUp with E0.causalityYBTZ_causallyArcConnected and yb_pushUp; Z+ E0LM.charted_mem_Zplus with yb_locZplus; I-(p) = ∅ on S0 C E0LM.charted_Iminus_eq_empty with e0_sing_mem and yb_locNoPast. All with E0.chartIso_mem_e0Groupoid and E0.absolutelyMinimalOn_YBTZ, as in e0_singularFlatAxioms_of.",
+   "1c. Each U of hU is a future set: Causal.Causality.mem_of_le_of_globallyHyperbolicOn with A := U, B := ⊤. Its points outside are in (range ι)ᶜ ⊆ S0 C (hι.compl_range_subset), so in noPast by 1b.",
+   "1d. (CE C).GloballyHyperbolic: for p, q take U of hU p q. A curve from p stays in U, so <=_C from p is <=_U and the diamond of C is that of U: causal and compact from the hypothesis on U (E0AbsMax.diamond_eq_of_subset, as in globallyHyperbolic_of_iCover). It is that proof with 1c in place of its two lemmas.",
+   "1e. <= closed: GloballyHyperbolic.isClosed_le at the present pin; Causality.CausallyCompact.isClosed_le after a bump.",
+   "1f. V := hι.rangeOpens; second countable by hι.isOpenEmbedding.isEmbedding.toHomeomorph.symm.secondCountableTopology; dense by hι.dense_range, which asks no second countability.",
+   "1g. secondCountable_of_dense gives SecondCountableTopology C, and S0 C is Lindelöf as a subset of a second countable space (HereditarilyLindelofSpace.isLindelof).",
+   "2. btz_ext without hR: a corollary, btz_ext hG (richardsInput M). No definition or earlier proof has to change; the forms with an input can be kept or deleted.",
+   "3. Texts and curation, by that loop: the checklists of GX.BTZ.MaxExtension, LineStructure, RichardsSplit, CommonReg; blocked_on of btzthm:BTZ_ext, btzthm:maximal_btz_extension, btzthm:globally_hyperbolic_manifolds_exists in papers/btz/certificate/curation.toml loses its first item. T-btz-scope, connected and OQ-150 remain."
+  ],
+  "alternative": "For the three rows the theorem of lean-causal is already the statement for all angles, which also answers what T-btz-scope lacks on them. Whether a row of papers/btz (Lean root lean-gx) may cite lean-causal is for that loop and the author.",
+  "not_checked": "The implicit arguments and the universe of the ported lemmas; nothing compiled."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists.lean, checklist, row « M a globally hyperbolic E_A-manifold »",
+   "what": "« ✓ ... connected »: the paper does not write it. « Globally hyperbolic » is a reading (SCOPE says it).",
+   "fix": "⚠ strengthened: connected; ⚠ reading: causal with compact diamonds. The same marks as in Causal.Remarks.SingularBTZMaximal."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists.lean, exists_maximal_btzExtension_in",
+   "what": "Existence only, where the paper has existence and uniqueness for each A.",
+   "fix": "Add uniqueness, two cases on 0 ∈ A, or say in the docstring that uniqueness is stated for all angles only."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists.lean, exists_cauchy_btz_cauchy",
+   "what": "Docstring « the statement of BTZ_HAL_1.tex:1455 with no hypothesis on M₂ » (module) : A = [0, ∞), M₀ connected, diamonds.",
+   "fix": "Say so in SCOPE; the sentence is a conjecture there, a question in the thesis, absent from 2108.12631."
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/SingularBTZMaximal.lean SCOPE and checklist, README row, kb 0421 and 0424, scaffold SingularBTZMaximalPaper.lean",
+   "what": "They say that the existence of M₂ is not claimed. False by omission once this graduates.",
+   "fix": "Point to the new module at graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists/Countable.lean",
+   "what": "The docstring gives no reason for the hypotheses. T2Space is redundant.",
+   "fix": "One sentence: closed, antisymmetric, arcs and « x is a limit of I⁺(x) » cannot be dropped (examples in `lemma`), by hand."
+  }
+ ],
+ "may_be_told": "In Lean, every connected globally hyperbolic singular flat spacetime, of any angles, has a maximal BTZ-extension, universal and unique up to one isomorphism over it, with no appeal to Richards or Geroch; so « Cauchy, BTZ, Cauchy » of l.1455 holds with no assumption on M₂, « globally hyperbolic » meaning « causal, with compact diamonds » until the answer to OQ-202.",
+ "may_not_be_told": "That l.1455 is proved to the letter before OQ-202 is answered, nor that lean-gx's btzthm:BTZ_ext is unconditional before that loop writes it, nor that the published proof is wrong: its step on Richards was cited, not refuted.",
+ "not_run": [
+  "any build",
+  "#print axioms",
+  "the example file beyond its statements"
+ ]
+}

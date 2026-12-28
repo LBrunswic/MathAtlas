@@ -1,0 +1,115 @@
+{
+ "target": "T-loc-singular-btz-extension-exists",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/SingularBTZExists.lean",
+  "scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+  "scaffold/CausalScaffold/SingularBTZExists/Future.lean",
+  "scaffold/CausalScaffold/SingularBTZExists/Overlap.lean",
+  "scaffold/CausalScaffold/SingularBTZExists/Example.lean",
+  "campaign/T-loc-singular-btz-extension-exists/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "answer": "A theorem in Lean, all angles allowed, pending the audit. A connected, globally hyperbolic singular flat spacetime has a BTZ-maximal BTZ-extension; it is universal, and unique up to a unique isomorphism over the base. No cited theorem is used or assumed. So the statement of BTZ_HAL_1.tex:1455 has no hypothesis on M2 left; the reading of « globally hyperbolic » (OQ-202) is as before.",
+ "assertions": [
+  {
+   "part": "existence, universality, uniqueness",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularCBG.exists_maximal_btzExtension"
+   ],
+   "note": "the test extensions in any universe; the morphism to the maximal one is a BTZ-embedding"
+  },
+  {
+   "part": "among the E_A-manifolds, every A",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularCBG.exists_maximal_btzExtension_in"
+   ]
+  },
+  {
+   "part": "Cauchy, BTZ, Cauchy with existence",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularCBG.exists_cauchy_btz_cauchy"
+   ]
+  },
+  {
+   "part": "second countability from a dense open set, causal topology only",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.secondCountable_of_dense"
+   ]
+  },
+  {
+   "part": "the common part of two extensions is open, the identification a morphism",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularCBG.BTZExtension.isOpen_common",
+    "Causal.SingularCBG.BTZExtension.isMorOn_counterpart"
+   ]
+  },
+  {
+   "part": "instances",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularCBG.exists_not_surjective_btz",
+    "Causal.SingularCBG.two_lines_not_surjective",
+    "Causal.SingularCBG.exM₁_maximal"
+   ],
+   "note": "one with a massive line of angle 4 pi, the maximal BTZ-extension not onto; and M2 of l.1434 is the maximal BTZ-extension of M1"
+  }
+ ],
+ "paper_check": {
+  "proof_of_the_papers": "Largest common sub-extension of two extensions, their gluing (Hausdorff, globally hyperbolic), direct limit, second countability by Richards' theorem on the ends of a surface (BTZ_1.tex:1542), or « the arguments of Geroch » (BTZ_HAL_1.tex, end of the proof).",
+  "where_RichardsInput_enters": "only for « countably many missed lines », hence second countability of the limit. A Cauchy surface of M1 does not help: it is not one of the extension.",
+  "what_replaces_it": "M1 is dense and second countable in the limit, which is Hausdorff, locally compact, with a closed antisymmetric causal order, causal arcs, and each point a limit of its chronological future. This is enough (Countable.lean). That the missed lines are countably many is a consequence, not stated.",
+  "proof_here": "A point x of an extension E is given by I+(x), an open subset of M1. The maximal extension is the set of all these subsets, for all extensions at once. No pairwise over-extension, no direct limit, no skeleton.",
+  "dangerous_points": {
+   "Hausdorff": "I+ of a limit is given by the sequence (cup_cap_sing), so a common limit of two pieces has one value.",
+   "globally hyperbolic": "each piece is a future set by the descent of T-abs-btz-cauchy-maximal, so a diamond lies in one piece.",
+   "open pieces": "the one local step. On J+(x) the identification is defined and continuous by global hyperbolicity of the other extension; along the BTZ line after x it is one rotation-translation (SingularRestart.exists_chart_of_sing); its chart at x gives counterparts to the points before x too.",
+   "massive line": "changes nothing: the points added are BTZ points, and only charts at these are used."
+  },
+  "errors_found": "none that changes a statement. In BTZ_1.tex the inductive limit is taken over « the BTZ-extensions of M », a family that is a set only up to isomorphism; the text says so for the cardinality."
+ },
+ "hypotheses": [
+  {
+   "name": "connected",
+   "role": "M1 not empty, and the definition of a singular flat spacetime"
+  },
+  {
+   "name": "globally hyperbolic: causal, compact diamonds",
+   "role": "for M1 and for the competitors; the maximal extension has it"
+  }
+ ],
+ "findings": [],
+ "questions": [],
+ "not_settled": [
+  "a competitor with a Cauchy surface only (OQ-202)",
+  "whether « globally hyperbolic » can be dropped for the competitors"
+ ],
+ "for_the_loop": [
+  "Causal.Remarks.SingularBTZMaximal says in SCOPE that the existence of M2 is not claimed: to update at graduation",
+  "lean-gx: GX.BTZMax.btz_ext could lose RichardsInput by the same lemma on second countability; not done, not checked in Lean",
+  "Countable.lean belongs to the causal layer: no model, no metric"
+ ],
+ "ladder_proposals": [],
+ "curation_proposals": [
+  "none"
+ ],
+ "kb_proposals": [
+  "0425 | pattern | Glue all the extensions at once: if a point of an extension is determined by a set of the base (here I⁺(x) ⊆ M₀, `BTZExtension.fut`), the maximal extension is the set of all these sets, for all extensions. No pairwise gluing, no directed system, no skeleton, no cocycle. To check: the common part of two extensions is open (`isOpen_common`); Hausdorff, since the set of a limit is computed from the sequence; the rest is read in one piece. For `exists_massGlue` choose one extension for each point, to keep the index in the universe. Second countability without a Cauchy surface: `Causality.secondCountable_of_dense`, from a dense second countable open set, `≤` closed and antisymmetric, arcs, and x ∈ closure I⁺(x). A continuous map on a subset that is a morphism on the regular points is one: pass to the open set as a space (`isMorOn_of_subset_Jplus`)."
+ ],
+ "notes": [
+  "The author is told before any text says that the statement of l.1455 is proved.",
+  "The loop's scaffold file on « has a Cauchy surface » was not touched."
+ ]
+}

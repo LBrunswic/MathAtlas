@@ -392,6 +392,10 @@ import Causal.Remarks.SingularBTZMaximal
 import Causal.Remarks.SingularBTZMaximal.Rays
 import Causal.Remarks.SingularBTZMaximal.Chains
 import Causal.Remarks.SingularBTZMaximal.Example
+import Causal.Remarks.SingularBTZExists.Future
+import Causal.Remarks.SingularBTZExists.Overlap
+import Causal.Remarks.SingularBTZExists
+import Causal.Remarks.SingularBTZExists.Example
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
@@ -539,6 +543,7 @@ import Causal.Cone.Step.FutureSet
 import Causal.Cone.Step.Compact
 import Causal.Cone.Step.Strict
 import Causal.CompactJ
+import Causal.SecondCountableOfDense
 import Causal.Cone.Hyperbolic
 import Causal.Cone.Viability
 import Causal.Cone.Time.Proper

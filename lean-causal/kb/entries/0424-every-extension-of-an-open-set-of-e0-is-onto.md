@@ -19,6 +19,8 @@ The two criteria are `Dev.surjective_of_btz` and `Dev.surjective_of_cauchy`.
 extension has no new angle. A BTZ-extension adds the angle `0` only. So state a theorem on maximality for every set `A` of angles, and compare the
 classes by a lemma (`isCauchyMaximalIn_iff`, `isBTZMaximalIn_iff`).
 
+**`M₂` exists** (entry 0425), so the theorem applies to every connected globally hyperbolic `M₀`.
+
 **An open set of `N` as an extension**, with the induced structure: `openCauchyExtension`, `openBTZExtension`.
 
 **« Globally hyperbolic ».** For the paper it is « has a Cauchy surface »; in `CauchyExtension` and `BTZExtension` it is « causal, with compact

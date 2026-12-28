@@ -1,0 +1,345 @@
+{
+ "target": "T-loc-singular-btz-extension-exists",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "No major finding. The proof was redone on paper and every attack failed. The theorem is the authors' existence and uniqueness theorem for connected spacetimes, all angles, with no cited input. Judged before AUDIT-SECOND.json was opened; comparison in `second_reading`.",
+ "statement_unfolded": {
+  "BTZ_extension": "A manifold of the class E_{≥0} (every point has a chart in some E_α, α ≥ 0), Hausdorff, second countable, with the causality of its atlas, causal with compact diamonds, and an injective a.e. morphism from M₀, itself causal with compact diamonds, whose image misses points of type E₀ only. Connected is not asked: proved (BTZExtension.connected). Second countable is asked, of the competitors too; it is now proved to follow (IsMassBTZEmbedding.secondCountable), so it is no restriction.",
+  "exists_maximal_btzExtension": "M₀ connected, Hausdorff, second countable, E_{≥0}, its causality, globally hyperbolic. There is a BTZ-extension X, carrier in the universe of M₀, itself a singular flat spacetime, such that every BTZ-extension of X, in any universe, is onto; every BTZ-extension of M₀, in any universe, has a morphism over M₀ to X, which is a BTZ-embedding and the only morphism over M₀; every BTZ-extension of M₀ that is BTZ-maximal has exactly one isomorphism over M₀ to X.",
+  "_in": "For any set A, M₀ an E_A-spacetime: X is an E_A-spacetime and BTZ-maximal among the E_A-manifolds. Uniqueness was not stated; added. If 0 ∉ A, no point of type E₀ is allowed, so X = M₀ and every BTZ-extension that is an E_A-manifold is M₀: true and empty, as the docstring says.",
+  "exists_cauchy_btz_cauchy": "M₁, M₂, M₃ exist, with the maximalities, and every Cauchy extension and every BTZ-extension of M₃ is onto. A = [0, ∞). For a set A: exists_cauchy_btz_cauchy_in, added."
+ },
+ "against_l1455": {
+  "reservations": [
+   "« globally hyperbolic » is « has a Cauchy surface » (l.869): closed in Lean on scaffold files with no sorry, which wait on OQ-202 (a decision, not mathematics)",
+   "M₀ connected, which l.741 does not write: by hand by components, not in Lean",
+   "« a union of BTZ lines » read as « points of type E₀ », the published definition and the only one for which l.1297 is true"
+  ],
+  "author_definition": "Compiled from the scaffold, no sorry, standard axioms: exists_cauchy_btz_cauchy_paper (l.1455 with « has a Cauchy surface » everywhere, any A, no hypothesis on M₂) and btz_ext_paper (l.1297, existence and uniqueness). They need the converses of cauchyMax_in and btzMax_in, short: paperCauchyMax_of_in, paperBTZMax_of_in."
+ },
+ "proof_by_hand": [
+  "fut: a point outside M₀ is of type E₀, so has no chronological past; so I⁺(x) ⊆ M₀. x is a limit of I⁺(x) and ≤ is closed, so fut y ⊆ fut x iff x ≤ y; causal, so injective. BTZ points included.",
+  "Size: the points are subsets of M₀, a type in the universe of M₀; the extensions quantified over are in that universe, and the others are copied (exists_copy).",
+  "Open common part, the delicate step. x missed in E₁, y in E₂, fut x = fut y; y is missed too, or x would be in M₀. In a chart, {f > f(x)} near x is in J⁺(x), regular points first, then by closure; it contains the line just after x. There the identification is defined (a decreasing sequence of M₀ above y converges in a compact diamond of E₂), continuous (the same), injective, and is the identity on the regular points: a morphism. Along the line it is one isometry of the model. Its chart χ at x agrees with the identity of M₀ on an open set, so on the regular part of a ball, connected; by limits χ sends every point of the ball to a point with the same fut. So the points before x are common too. Correct.",
+  "Topology: open iff open on every extension; the extensions are open in it by the last point. Hausdorff: a common limit of two pieces has one fut, by the formula for I⁺ of a limit.",
+  "Globally hyperbolic: a piece misses points of type E₀ only and is globally hyperbolic, so is a future set; a relation from p, a loop at p and a diamond from p lie in the piece of p. The descent is used without second countability of the whole: checked in its hypotheses.",
+  "Universal, maximal: an extension of the union is an extension of M₀, so has a point for each of its points."
+ ],
+ "secondCountable_of_dense": {
+  "verdict": "right, redone line by line",
+  "proof": "Sub-basis: I⁻(d), d in a countable dense D ⊆ V, and Z ∖ J⁻(K), K in a countable family of compact sets of V, one in each open set. z ∈ O open, relatively compact. A frontier point b ≤ z has I⁺(b) ⊄ J⁺(z): or b, limit of I⁺(b), is above z, and b = z ∈ O. So some K_b ⊆ I⁺(b) ∖ J⁺(z) and k_b ∈ K_b with b ≪ k_b. Finitely many I⁻(k_b) cover ∂O ∩ J⁻(z); the rest R of ∂O is compact, J⁺(R) closed, z not in it; so there is d ∈ D ∩ O, z ≪ d, d ∉ J⁺(R). Then I⁻(d) ∖ ∪ J⁻(K_b) contains z and is in O: an arc from a point z' outside O to d meets ∂O, not in R as d ∉ J⁺(R), so in some I⁻(k_b), and z' ∈ J⁻(K_b).",
+  "attacks": [
+   "A BTZ line of length ω₁: its points p_α have futures strictly decreasing, open in V. A second countable space has no strictly decreasing family of ω₁ open sets. Excluded.",
+   "Uncountably many BTZ lines, each with its own thin tube, as the boundary components of the Prüfer surface: V is dense and second countable, the union Hausdorff and separable, not second countable. Then ≤ is not closed or a point is no limit of its future; with compact diamonds ≤ is closed. Excluded by the lemma, and the second reader's examples show which hypothesis fails.",
+   "Non-separable: excluded by « dense » alone.",
+   "Circularity: at the call, « ≤ closed », causal, arcs and Z⁺ come from the charts and from the compact diamonds; none assumes the union second countable. The instances used are T2Space, LocallyCompactSpace and that of V. Checked."
+  ],
+  "redundant": "Hausdorff follows from « closed » and « antisymmetric »; dropped in the edits, nothing breaks.",
+  "replaces_richards": "Yes: Richards enters the paper only for « countably many lines », to get second countability."
+ },
+ "second_reading": {
+  "agreement": "Same verdict, same reading of the statements, same delicate step, same reservations. No difference on the mathematics.",
+  "differences": [
+   "He notes that _in lacks uniqueness and that the form with a set A is not written: I had written both before opening his file.",
+   "He does not see that « second countable », asked of every competitor, is now a consequence; the strict file said « not settled ». Added.",
+   "He asks for the converse of btzMax_in; written, with the two theorems in the words of the paper.",
+   "He gives examples for each hypothesis of the lemma; I had only the first two attacks. His examples are quoted in the SCOPE as by hand; I read them, and checked in detail those for « closed » and « antisymmetric ».",
+   "« Hausdorff is redundant »: his remark, right, and applied."
+  ]
+ },
+ "examples": "exists_not_surjective_btz: N with a BTZ point is a BTZ-extension, not onto, of N without its BTZ points, which is connected and globally hyperbolic: right. two_lines_not_surjective: an instance with a massive line of angle 4π. exM₁_maximal: M₂ of l.1434 is the maximal one, by uniqueness. The rows are not empty.",
+ "layer": "Countable.lean imports ArcConnected and CompactJ only: causal layer. It goes to Causal/SecondCountableOfDense.lean.",
+ "duplication": "BTZExtension.IsHom, .unique, .comp, .exists_homeomorph repeat those of CauchyExtension, about 25 lines; globallyHyperbolicOn_range and rel_range_iff are near DirectedSystem.le_piece_iff. No merge proposed.",
+ "may_be_told": "In Lean, every connected globally hyperbolic singular flat spacetime, of any angles, has a maximal BTZ-extension, universal and unique up to one isomorphism over it, with no appeal to Richards or Geroch; so the sentence « Cauchy, then BTZ, then Cauchy » of your arXiv 1605.05530, l.1455, holds for connected spacetimes with no assumption on M₂, « globally hyperbolic » meaning « causal, with compact diamonds », and the same with your definition « has a Cauchy surface » is compiled on files that wait only on your answer to OQ-202.",
+ "may_not_be_told": "Not that the conjecture is proved to the letter (M₀ is connected, and the form with « has a Cauchy surface » is not in the main library before OQ-202), nor that M₃ is maximal among all globally hyperbolic extensions, nor that the published proof is wrong (its step on Richards is cited, not refuted), nor that btzthm:BTZ_ext is closed in lean-gx.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build CausalScaffold.SingularBTZExists.Example, CausalScaffold.SingularBTZMaximalPaper; the probe"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists.lean, exists_maximal_btzExtension_in",
+   "what": "Existence only, where the paper has uniqueness, and the checklist says « ✓ any A ».",
+   "fix": "Uniqueness added (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists.lean, header and checklist",
+   "what": "« The statement of BTZ_HAL_1.tex:1455 with no hypothesis on M₂ » does not say that it is a conjecture there, nor for A = [0, ∞) only; « ✓ connected » and « globally hyperbolic » are restrictions, not ticks.",
+   "fix": "edits; and exists_cauchy_btz_cauchy_in for every A."
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/SingularBTZMaximal/Extension.lean, SCOPE",
+   "what": "« Whether second countable follows is not settled »: it follows from this target.",
+   "fix": "IsMassBTZEmbedding.secondCountable, and the sentence (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/SingularBTZMaximal.lean, README, kb 0421 and 0424, CausalScaffold/SingularBTZMaximalPaper.lean",
+   "what": "They treat M₂ as given.",
+   "fix": "edits, graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZExists/Countable.lean",
+   "what": "Hausdorff is redundant; no word on why the other hypotheses are there.",
+   "fix": "edits."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+   "old": "theorem secondCountable_of_dense [T2Space Z] [LocallyCompactSpace Z] (hle",
+   "new": "theorem secondCountable_of_dense [LocallyCompactSpace Z] (hle",
+   "note": "Hausdorff follows from « closed » and « antisymmetric »"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+   "old": "  obtain ⟨𝒦, h𝒦c, h𝒦, h𝒦W⟩ := exists_countable_compacts hV\n",
+   "new": "  haveI : T2Space Z := t2_iff_isClosed_diagonal.2 (by\n    convert hle.inter (hle.preimage continuous_swap) using 1\n    ext ⟨x, y⟩\n    exact ⟨fun h => by obtain rfl : x = y := h; exact ⟨C.le_refl trivial, C.le_refl trivial⟩, fun h => hcaus h.1 h.2⟩)\n  obtain ⟨𝒦, h𝒦c, h𝒦, h𝒦W⟩ := exists_countable_compacts hV\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+   "old": "let `≤` be closed and antisymmetric on a Hausdorff, locally compact space `Z`, causally\narc-connected, where each point is a limit of its chronological future.",
+   "new": "let `≤` be closed and antisymmetric on a locally compact space `Z`, causally\narc-connected, where each point is a limit of its chronological future. `Z` is then Hausdorff."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+   "old": "\nProvenance:",
+   "new": "\n## SCOPE (disclosed)\n\n* By hand, none of these can be dropped: « dense », « closed », « antisymmetric », « each point is a limit of its chronological future », the\n  curves. The first four fail with a separable surface that is not second countable (Prüfer), or with uncountably many copies of a space. Whether\n  « locally compact » is needed is not settled.\n* A line of BTZ points longer than `ℝ`, or uncountably many such lines, cannot be added to a second countable spacetime: this is the content.\n\nProvenance:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "/-- **Among the `E_A`-manifolds**, for each set `A` of angles. -/\ntheorem exists_maximal_btzExtension_in {A : Set ℝ} (h₀ : IsMassSpacetime A C₀) (hG : C₀.GloballyHyperbolic) :\n    ∃ X : BTZExtension.{u, u} C₀, IsMassSpacetime A X.causality ∧ IsBTZMaximalIn.{u, z} A X.causality := by\n  have h₀' := (isMassSpacetime_iff_sing.1 h₀).1\n  by_cases h0 : (0 : ℝ) ∈ A\n  · obtain ⟨X, hX, hmax, -, -⟩ := exists_maximal_btzExtension.{u, u, u, z, u} h₀' hG\n    have hc := X.massCovered h₀.covered h0\n    exact ⟨X, isMassSpacetime_iff_sing.2 ⟨hX, (massCovered_iff.1 hc).2⟩, (isBTZMaximalIn_iff hc h0).2 hmax⟩\n  · exact ⟨BTZExtension.self h₀' hG, h₀, isBTZMaximalIn_of_notMem h0⟩\n",
+   "new": "/-- **Among the `E_A`-manifolds**, for each set `A` of angles: existence, and uniqueness up to a unique isomorphism over `M₀`. -/\ntheorem exists_maximal_btzExtension_in {A : Set ℝ} (h₀ : IsMassSpacetime A C₀) (hG : C₀.GloballyHyperbolic) :\n    ∃ X : BTZExtension.{u, u} C₀, IsMassSpacetime A X.causality ∧ IsBTZMaximalIn.{u, z} A X.causality ∧\n      ∀ E : BTZExtension.{u, w} C₀, MassCovered E.carrier A → IsBTZMaximalIn.{w, z₁} A E.causality →\n        ∃! e : E.carrier ≃ₜ X.carrier, E.IsHom X e ∧ X.IsHom E e.symm := by\n  have h₀' := (isMassSpacetime_iff_sing.1 h₀).1\n  by_cases h0 : (0 : ℝ) ∈ A\n  · obtain ⟨X, hX, hmax, -, huniq⟩ := exists_maximal_btzExtension.{u, u, w, z, z₁} h₀' hG\n    have hc := X.massCovered h₀.covered h0\n    exact ⟨X, isMassSpacetime_iff_sing.2 ⟨hX, (massCovered_iff.1 hc).2⟩, (isBTZMaximalIn_iff hc h0).2 hmax,\n      fun E hE hEm ↦ huniq E ((isBTZMaximalIn_iff hE h0).1 hEm)⟩\n  · refine ⟨BTZExtension.self h₀' hG, h₀, isBTZMaximalIn_of_notMem h0, fun E hE _ ↦ ?_⟩\n    have hs : Surjective E.emb := fun y ↦ by\n      by_contra hy; exact h0 ((massCovered_iff.1 hE).2 0 ⟨y, E.isBTZ.5 hy⟩)\n    have hh : (BTZExtension.self h₀' hG).IsHom E E.emb := ⟨E.isBTZ.3, rfl⟩\n    obtain ⟨e, he, he'⟩ := hh.exists_homeomorph ⟨E.isBTZ.4, hs⟩\n    exact ⟨e.symm, ⟨he', by rw [Homeomorph.symm_symm, he]; exact hh⟩, fun k hk ↦ Homeomorph.ext fun x ↦ congrFun (hk.1.unique he') x⟩\n",
+   "note": "uniqueness added (short, both cases)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "/-! ### The maximal extension -/",
+   "new": "/-! ### Second countable is a consequence -/\n\n/-- **A BTZ-extension need not be asked second countable**: a Hausdorff `E_{≥0}`-manifold, globally hyperbolic, in which a second countable\none embeds and misses BTZ points only, is second countable. -/\ntheorem IsMassBTZEmbedding.secondCountable {N : Type v} [TopologicalSpace N] [T2Space N] [SingularGXStructure (Flat.isom 2) (Minkowski 2) N]\n    {D : Causality N} {φ : M₀ → N} [SecondCountableTopology M₀] (h₀ : MassCovered M₀ (Ici 0)) (hN : MassCovered N (Ici 0)) (hD : D = atlasCausality hN)\n    (h : IsMassBTZEmbedding C₀ D φ) : SecondCountableTopology N := by\n  have hiso := (eq_atlasCausality_iff_isoChartsCover hN).1 hD\n  haveI := SFALocal.locallyCompactSpace (massCovered_Ici.1 hN)\n  have ho := isOpenEmbedding_of_injective h₀ hN h.3 h.4\n  let V : Opens N := ⟨range φ, ho.isOpen_range⟩\n  haveI : SecondCountableTopology V := ho.isEmbedding.toHomeomorph.symm.secondCountableTopology\n  have hV : Dense (V : Set N) := (isPortly_reg (Flat.isom 2) (Minkowski 2) N).dense.mono fun x hx ↦ by\n    by_contra hr; exact SFALocal.sing_subset 0 (h.5 hr) hx\n  exact Causality.secondCountable_of_dense (Causality.CausallyCompact.isClosed_le (SFALocal.tarentin hiso) h.2.2) h.2.1\n    (SFALocal.causallyArcConnected D.absolutelyMinimal hiso) (SFALocal.mem_Zplus hiso) hV\n\n/-! ### The maximal extension -/",
+   "note": "written by the auditor"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "  exact ⟨E₁, E₂, E₃, h₁, h₂, h₃, h4, h5⟩\n",
+   "new": "  exact ⟨E₁, E₂, E₃, h₁, h₂, h₃, h4, h5⟩\n\n/-- **Cauchy, BTZ, Cauchy, with existence, among the `E_A`-manifolds**, for each set `A` of angles: the sentence of `BTZ_HAL_1.tex:1455`. -/\ntheorem exists_cauchy_btz_cauchy_in {A : Set ℝ} (h₀ : IsMassSpacetime A C₀) (hG : C₀.GloballyHyperbolic) :\n    ∃ (E₁ : CauchyExtension.{u, u} C₀) (E₂ : BTZExtension.{u, u} E₁.causality) (E₃ : CauchyExtension.{u, u} E₂.causality),\n      IsMassSpacetime A E₁.causality ∧ IsMassSpacetime A E₂.causality ∧ IsMassSpacetime A E₃.causality ∧\n        IsCauchyMaximalIn.{u, z₁} A E₁.causality ∧ IsBTZMaximalIn.{u, z₂} A E₂.causality ∧\n          IsCauchyMaximalIn.{u, w} A E₃.causality ∧ IsBTZMaximalIn.{u, w} A E₃.causality := by\n  have h₀' := (isMassSpacetime_iff_sing.1 h₀).1\n  have key : ∀ {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n      (hM : IsMassSpacetime A C) (E : CauchyExtension.{u, u} C), IsMassSpacetime A E.causality := fun hM E ↦\n    isMassSpacetime_iff_sing.2 ⟨E.isMassSpacetime (isMassSpacetime_iff_sing.1 hM).1, (massCovered_iff.1 (E.massCovered hM)).2⟩\n  obtain ⟨E₁, h₁, -, -⟩ := CauchyExtension.exists_maximal_cauchyExtension.{u, u, z₁} h₀' hG\n  have hM₁ := key h₀ E₁\n  obtain ⟨E₂, hM₂, h₂, -⟩ := exists_maximal_btzExtension_in.{u, u, z₂, u} hM₁ E₁.isCauchy.2\n  have hM₂' := (isMassSpacetime_iff_sing.1 hM₂).1\n  obtain ⟨E₃, h₃, -, -⟩ := CauchyExtension.exists_maximal_cauchyExtension.{u, u, u} hM₂' E₂.isBTZ.2\n  have g₁ := (isCauchyMaximalIn_iff hM₁).2 ((E₁.isMaximal_iff_isCauchyMaximalIn h₀').1 h₁)\n  have g₃ := (isCauchyMaximalIn_iff (key hM₂ E₃)).2 ((E₃.isMaximal_iff_isCauchyMaximalIn hM₂').1 h₃)\n  exact ⟨E₁, E₂, E₃, hM₁, hM₂, key hM₂ E₃, g₁, h₂, cauchy_btz_cauchy_in h₀ E₁ g₁ E₂ h₂ E₃ g₃⟩\n",
+   "note": "written by the auditor: the sentence for every set of angles, no hypothesis on M₂"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "isomorphic to it over `M₀`, by a unique isomorphism. `exists_maximal_btzExtension_in`: among the `E_A`-manifolds, for each `A`.",
+   "new": "isomorphic to it over `M₀`, by a unique isomorphism. `exists_maximal_btzExtension_in`: existence and uniqueness among the `E_A`-manifolds, for each `A`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "* **`exists_cauchy_btz_cauchy`**: with `cauchy_btz_cauchy`, the statement of `BTZ_HAL_1.tex:1455` with no hypothesis on `M₂`: the three\n  extensions exist, and the last one is Cauchy-maximal and BTZ-maximal.",
+   "new": "* **`exists_cauchy_btz_cauchy`**, and `exists_cauchy_btz_cauchy_in` among the `E_A`-manifolds: the sentence of `BTZ_HAL_1.tex:1455`, a conjecture there, a question in the thesis, absent from\n  the published version, with no hypothesis on `M₂`: the three extensions exist, and the last one is Cauchy-maximal and BTZ-maximal. For any choice of the three,\n  `cauchy_btz_cauchy`. SCOPE says what separates it from the letter.\n* `IsMassBTZEmbedding.secondCountable`: second countable, asked of a BTZ-extension because the paper asks it of every manifold (l.742), follows from the rest."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "| `M` a globally hyperbolic `E_A`-manifold | ✓ `IsMassSpacetime A C₀`, connected (as ETT defines a singular flat spacetime), `GloballyHyperbolic` |",
+   "new": "| `M` a globally hyperbolic `E_A`-manifold | `IsMassSpacetime A C₀`. ⚠ strengthened: connected, which the paper does not write. ⚠ reading: `GloballyHyperbolic` is « causal, with compact diamonds » |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "* « Globally hyperbolic » is causal with compact diamonds; see SCOPE of `Causal.Remarks.SingularBTZMaximal.Extension`.",
+   "new": "* « Globally hyperbolic » is causal with compact diamonds, for `M₀` and for every extension and competitor; for the paper it is « has a Cauchy surface » (l.869). The two theorems with the\n  definition of the paper are in the scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "* Connected is asked of `M₀`: it makes `M₀` not empty.",
+   "new": "* Connected is asked of `M₀`; it is part of `IsMassSpacetime`. By hand the general case is by components.\n* An extension that is neither Cauchy nor BTZ is not spoken of."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Future.lean",
+   "old": "Provenance:",
+   "new": "## SCOPE (disclosed)\n\n* `E₁` and `E₂` are globally hyperbolic (`BTZExtension`): the order and the limits of `E.fut` use it.\n\nProvenance:"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Overlap.lean",
+   "old": "Provenance:",
+   "new": "## SCOPE (disclosed)\n\n* `θ` has no meaning off `E₁.common E₂`.\n\nProvenance:"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularBTZMaximal.lean",
+   "old": "It is\nstated here for the singular flat spacetimes of the library, `M₂` being given; SCOPE says what separates it from the letter of the paper.",
+   "new": "It is\nstated here for the singular flat spacetimes of the library, for any `M₂` that is BTZ-maximal; there is one, `Causal.Remarks.SingularBTZExists`. SCOPE says what separates it from the letter of the paper."
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularBTZMaximal.lean",
+   "old": "so its uniqueness is not used; given, its existence (l.1297) is not claimed |",
+   "new": "so its uniqueness is not used; its existence (l.1297) is `exists_maximal_btzExtension` (`Causal.Remarks.SingularBTZExists`) |"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularBTZMaximal.lean",
+   "old": "* The existence of `M₂` (`BTZ_HAL_1.tex:1297`) is not claimed: for an `M₁` without a maximal BTZ-extension the theorems say nothing. In `lean-gx`, `GX.BTZMax.btz_ext` has it for `E₀`-manifolds, under a named\n  hypothesis (`RichardsInput`).",
+   "new": "* `M₂` is a hypothesis of these theorems. It exists for every connected globally hyperbolic `M₁`, all angles allowed (`Causal.Remarks.SingularBTZExists`): the form with the existence of the three extensions is\n  `exists_cauchy_btz_cauchy`, and `exists_cauchy_btz_cauchy_in` among the `E_A`-manifolds."
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularBTZMaximal.lean",
+   "old": "There the angles are\n  `{0}`; no instance with a massive line.",
+   "new": "There the angles are\n  `{0}`. With a massive line: a maximal BTZ-extension that is not onto, `two_lines_not_surjective` (`Causal.Remarks.SingularBTZExists.Example`)."
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularBTZMaximal/Extension.lean",
+   "old": "Whether it follows is not settled.",
+   "new": "It follows from the rest:\n  `IsMassBTZEmbedding.secondCountable` (`Causal.Remarks.SingularBTZExists`)."
+  },
+  {
+   "file": "lean-causal/kb/entries/0421-points-without-chronological-past-are-added-below.md",
+   "old": "nor without its two\nconditions: `M₂` is given, and « globally hyperbolic » means « causal, with compact diamonds ».",
+   "new": "nor without its\ncondition: « globally hyperbolic » means « causal, with compact diamonds », until OQ-202 is answered. `M₂` is no longer a hypothesis (entry 0425)."
+  },
+  {
+   "file": "lean-causal/kb/entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md",
+   "old": "**An open set of `N` as an extension**",
+   "new": "**`M₂` exists** (entry 0425), so the theorem applies to every connected globally hyperbolic `M₀`.\n\n**An open set of `N` as an extension**"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "import Causal.Remarks.SingularBTZMaximal\n",
+   "new": "import Causal.Remarks.SingularBTZMaximal\nimport Causal.Remarks.SingularBTZExists\n",
+   "note": "stays in the scaffold (OQ-202)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "* **`cauchy_btz_cauchy_paper`**: the sentence of l.1455 in these words, for every set `A` of angles.",
+   "new": "* **`cauchy_btz_cauchy_paper`**: the sentence of l.1455 in these words, for every set `A` of angles and every choice of the three extensions.\n* **`exists_cauchy_btz_cauchy_paper`**: the three extensions exist, so there is no hypothesis on `M₂`.\n* **`btz_ext_paper`**: the maximal BTZ-extension theorem (l.1297) in these words, existence and uniqueness."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "| `M₂` the maximal BTZ-extension of `M₁` (l.1297) | ✓ given; its existence is not claimed |",
+   "new": "| `M₂` the maximal BTZ-extension of `M₁` (l.1297) | ✓ exists: `btz_ext_paper` |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "* `M₀`, `M₁`, `M₃` are asked connected; `M₂` is then connected.",
+   "new": "* `M₀`, `M₁`, `M₃` are asked connected in `cauchy_btz_cauchy_paper`; `M₂` is then connected. In the two theorems on existence only `M₀`, or `M`, is asked connected.\n* In the theorems on existence the extensions are given as `CauchyExtension` and `BTZExtension`; that they have a Cauchy surface, and are maximal in the words of the paper, is in the conclusion."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "\nend SingularBTZMaximalPaper\n",
+   "new": "\n/-! ### Existence -/\n\nsection Converse\nvariable {A : Set ℝ} {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n\n/-- A globally hyperbolic `E_A`-spacetime, in the words of the paper. -/\ntheorem paperGH_of_gh (h : IsMassSpacetime A C) (hG : C.GloballyHyperbolic) : PaperGH A C :=\n  have h' := (isMassSpacetime_iff_sing.1 h).1\n  haveI := h.t2; haveI := h.secondCountable\n  ⟨h.t2, h.secondCountable, h.covered, h'.covered, h'.causality_eq,\n    SingularRowsGeroch.geroch_sing_i_imp_iii C.absolutelyMinimal h'.isoChartsCover hG⟩\n\ntheorem paperCauchyMax_of_in (hM : PaperGH A C) (h : IsCauchyMaximalIn.{u, w} A C) : PaperCauchyMax.{u, w} A C := fun N _ _ _ D φ hN hφ ↦ by\n  haveI := hN.t2\n  exact h { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ, isCauchy := ⟨hM.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ } hN.covA\n\ntheorem paperBTZMax_of_in (hM : PaperGH A C) (h : IsBTZMaximalIn.{u, w} A C) : PaperBTZMax.{u, w} A C := fun N _ _ D φ hN hφ ↦ by\n  haveI := hN.t2; haveI := hN.sc\n  exact h { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ, isBTZ := ⟨hM.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ } hN.covA\nend Converse\n\n/-- **The maximal BTZ-extension theorem of the paper** (`BTZ_HAL_1.tex:1297`), « globally hyperbolic » being « has a Cauchy surface »: a connected globally hyperbolic\n`E_A`-manifold has a BTZ-extension that is BTZ-maximal, and any two are isomorphic over `M`. -/\ntheorem btz_ext_paper {A : Set ℝ} {M : Type u} [TopologicalSpace M] [ConnectedSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    (g : PaperGH A C) : ∃ X : BTZExtension.{u, u} C, PaperGH A X.causality ∧ PaperBTZ X.emb ∧ PaperBTZMax.{u, w} A X.causality ∧\n      ∀ (N : Type u) [TopologicalSpace N] [SingularGXStructure (Flat.isom 2) (Minkowski 2) N] (D : Causality N) (φ : M → N), PaperGH A D → PaperBTZ φ →\n        PaperBTZMax.{u, w} A D → ∃! e : N ≃ₜ X.carrier, IsAEMorphism (Flat.isom 2) (Minkowski 2) e ∧ IsAEMorphism (Flat.isom 2) (Minkowski 2) e.symm ∧ e ∘ φ = X.emb := by\n  have hA : IsMassSpacetime A C := isMassSpacetime_iff_sing.2 ⟨g.space, (massCovered_iff.1 g.covA).2⟩\n  obtain ⟨X, hX, hmax, huniq⟩ := exists_maximal_btzExtension_in.{u, u, w, w} hA g.gh\n  have gX := paperGH_of_gh hX X.isBTZ.2\n  refine ⟨X, gX, ⟨X.isBTZ.3, X.isBTZ.4, X.isBTZ.5⟩, paperBTZMax_of_in gX hmax, fun N _ _ D φ hN hφ hm ↦ ?_⟩\n  haveI := hN.t2; haveI := hN.sc\n  let E : BTZExtension.{u, u} C := { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ\n                                     isBTZ := ⟨g.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ }\n  obtain ⟨e, ⟨h1, h2⟩, h3⟩ := huniq E hN.covA (btzMax_in hm)\n  refine ⟨e, ⟨h1.1, h2.1, h1.2⟩, fun k hk ↦ h3 k ⟨⟨hk.1, hk.2.2⟩, hk.2.1, funext fun m ↦ ?_⟩⟩\n  exact (Homeomorph.symm_apply_eq k).2 (congrFun hk.2.2 m).symm\n\n/-- **The sentence of `BTZ_HAL_1.tex:1455` in the words of the paper, with no hypothesis on `M₂`**: a connected `E_A`-manifold `M₀` with a Cauchy surface has a maximal\nCauchy-extension `M₁`, which has a maximal BTZ-extension `M₂`, which has a maximal Cauchy-extension `M₃`, all with Cauchy surfaces; and `M₃` is Cauchy-maximal and\nBTZ-maximal. For any other choice, `cauchy_btz_cauchy_paper`. -/\ntheorem exists_cauchy_btz_cauchy_paper {A : Set ℝ} {M₀ : Type u} [TopologicalSpace M₀] [ConnectedSpace M₀] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M₀]\n    {C₀ : Causality M₀} (g₀ : PaperGH A C₀) :\n    ∃ (E₁ : CauchyExtension.{u, u} C₀) (E₂ : BTZExtension.{u, u} E₁.causality) (E₃ : CauchyExtension.{u, u} E₂.causality),\n      (PaperGH A E₁.causality ∧ PaperCauchy C₀ E₁.causality E₁.emb ∧ PaperCauchyMax.{u, w} A E₁.causality) ∧\n        (PaperGH A E₂.causality ∧ PaperBTZ E₂.emb ∧ PaperBTZMax.{u, w} A E₂.causality) ∧\n          (PaperGH A E₃.causality ∧ PaperCauchy E₂.causality E₃.causality E₃.emb) ∧\n            PaperCauchyMax.{u, w} A E₃.causality ∧ PaperBTZMax.{u, w} A E₃.causality := by\n  have hA : IsMassSpacetime A C₀ := isMassSpacetime_iff_sing.2 ⟨g₀.space, (massCovered_iff.1 g₀.covA).2⟩\n  obtain ⟨E₁, E₂, E₃, hM₁, hM₂, hM₃, h₁, h₂, h₃, h₃'⟩ := exists_cauchy_btz_cauchy_in.{u, w, w, w} hA g₀.gh\n  have g₁ := paperGH_of_gh hM₁ E₁.isCauchy.2\n  have g₂ := paperGH_of_gh hM₂ E₂.isBTZ.2\n  have g₃ := paperGH_of_gh hM₃ E₃.isCauchy.2\n  exact ⟨E₁, E₂, E₃, ⟨g₁, ⟨E₁.isCauchy.3, E₁.isCauchy.4, E₁.isCauchy.5⟩, paperCauchyMax_of_in g₁ h₁⟩,\n    ⟨g₂, ⟨E₂.isBTZ.3, E₂.isBTZ.4, E₂.isBTZ.5⟩, paperBTZMax_of_in g₂ h₂⟩, ⟨g₃, ⟨E₃.isCauchy.3, E₃.isCauchy.4, E₃.isCauchy.5⟩⟩,\n    paperCauchyMax_of_in g₃ h₃, paperBTZMax_of_in g₃ h₃'⟩\n\nend SingularBTZMaximalPaper\n",
+   "note": "written by the auditor"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "old": "import CausalScaffold.SingularBTZExists.Countable\nimport CausalScaffold.SingularBTZExists.Overlap\n",
+   "new": "import Causal.SecondCountableOfDense\nimport Causal.Remarks.SingularBTZExists.Overlap\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Overlap.lean",
+   "old": "import CausalScaffold.SingularBTZExists.Future\n",
+   "new": "import Causal.Remarks.SingularBTZExists.Future\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Example.lean",
+   "old": "import CausalScaffold.SingularBTZExists\n",
+   "new": "import Causal.Remarks.SingularBTZExists\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularBTZMaximal.Example\n",
+   "new": "import Causal.Remarks.SingularBTZMaximal.Example\nimport Causal.Remarks.SingularBTZExists.Future\nimport Causal.Remarks.SingularBTZExists.Overlap\nimport Causal.Remarks.SingularBTZExists\nimport Causal.Remarks.SingularBTZExists.Example\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.CompactJ\n",
+   "new": "import Causal.CompactJ\nimport Causal.SecondCountableOfDense\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularBTZMaximal`, `.SingularBTZMaximal.Extension`, `.Rays`, `.Chains`, `.Example` | — | ETT programme, layer 3 (T-loc-singular-btz-cauchy-maximal): for connected singular flat spacetimes, all angles, `M₁` the maximal Cauchy extension of `M₀`, `M₂` a given BTZ-maximal BTZ-extension of `M₁`, `M₃` the maximal Cauchy extension of `M₂`: every Cauchy extension and every BTZ-extension of `M₃` is onto (`cauchy_btz_cauchy`; among the `E_A`-manifolds, `cauchy_btz_cauchy_in`). The sentence is a conjecture in arXiv 1605.05530 (`BTZ_HAL_1.tex:1455`) and is not in the published version; the existence of `M₂` is not claimed, and « globally hyperbolic » is « causal, with compact diamonds », not « has a Cauchy surface ». BTZ-extensions (`BTZExtension`); an extension of an `E_A`-spacetime has no new angle, but `0` for a BTZ-extension (`CauchyExtension.massCovered`, `BTZExtension.massCovered`); the example of l.1434 in `E₀` in full, with maximalities among all extensions (`e0_example`); nothing marked; 2026-12-28 |\n",
+   "new": "| `Causal.Remarks.SingularBTZMaximal`, `.SingularBTZMaximal.Extension`, `.Rays`, `.Chains`, `.Example` | — | ETT programme, layer 3 (T-loc-singular-btz-cauchy-maximal): for connected singular flat spacetimes, all angles, `M₁` the maximal Cauchy extension of `M₀`, `M₂` a given BTZ-maximal BTZ-extension of `M₁`, `M₃` the maximal Cauchy extension of `M₂`: every Cauchy extension and every BTZ-extension of `M₃` is onto (`cauchy_btz_cauchy`; among the `E_A`-manifolds, `cauchy_btz_cauchy_in`). The sentence is a conjecture in arXiv 1605.05530 (`BTZ_HAL_1.tex:1455`) and is not in the published version; the existence of `M₂` is `Causal.Remarks.SingularBTZExists`, and « globally hyperbolic » is « causal, with compact diamonds », not « has a Cauchy surface ». BTZ-extensions (`BTZExtension`); an extension of an `E_A`-spacetime has no new angle, but `0` for a BTZ-extension (`CauchyExtension.massCovered`, `BTZExtension.massCovered`); the example of l.1434 in `E₀` in full, with maximalities among all extensions (`e0_example`); nothing marked; 2026-12-28 |\n| `Causal.Remarks.SingularBTZExists`, `.SingularBTZExists.Future`, `.Overlap`, `.Example`, `Causal.SecondCountableOfDense` | — | ETT programme, layers 1 and 3 (T-loc-singular-btz-extension-exists): every connected, globally hyperbolic (causal, with compact diamonds) singular flat spacetime, all angles, has a maximal BTZ-extension, universal and unique up to one isomorphism over it (`exists_maximal_btzExtension`; among the `E_A`-manifolds, `exists_maximal_btzExtension_in`), the theorem of arXiv 1605.05530, l.1297 and 2108.12631, l.1528, with no cited input; so Cauchy, BTZ, Cauchy with no hypothesis on `M₂` (`exists_cauchy_btz_cauchy`, `exists_cauchy_btz_cauchy_in`); a BTZ-extension is second countable, not only asked so (`IsMassBTZEmbedding.secondCountable`); model-free: a causality with `≤` closed and antisymmetric, arcs, and each point a limit of its chronological future, on a locally compact space with a dense second countable open set, has a second countable space (`Causality.secondCountable_of_dense`); instance with a massive line; nothing marked; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |\n",
+   "new": "| [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |\n| [0425](entries/0425-glue-all-the-extensions-at-once.md) | pattern | Glue all the extensions at once: a point of an extension as a subset of the base; second countability from a dense open set |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularBTZExists.lean",
+   "to": "lean-causal/Causal/Remarks/SingularBTZExists.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Future.lean",
+   "to": "lean-causal/Causal/Remarks/SingularBTZExists/Future.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Overlap.lean",
+   "to": "lean-causal/Causal/Remarks/SingularBTZExists/Overlap.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Example.lean",
+   "to": "lean-causal/Causal/Remarks/SingularBTZExists/Example.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularBTZExists/Countable.lean",
+   "to": "lean-causal/Causal/SecondCountableOfDense.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0425-glue-all-the-extensions-at-once.md",
+   "content": "---\nid: 0425\ntitle: \"Glue all the extensions at once: a point of an extension as a subset of the base; second countability from a dense open set\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Remarks.SingularBTZExists` and its `.Future`, `.Overlap`, `.Example`; `Causal.SecondCountableOfDense`; T-loc-singular-btz-extension-exists.\n\n**When a point of an extension is determined by a set of the base** (here `I⁺(x) ⊆ M₀`, `BTZExtension.fut`), the maximal extension is the set of all\nthese sets, for all extensions: a type in the universe of the base. No gluing of two, no directed system, no skeleton, no cocycle. To check:\n* the common part of two extensions is open (`isOpen_common`): the one local step, and the place to attack;\n* Hausdorff: the set of a limit is computed from the sequence (`fut_eq_interior`);\n* the rest is read in one piece, each piece being a future set (entry 0421).\nFor `exists_massGlue` choose one extension for each point: the index stays in the universe.\n\n**The local step.** On `J⁺(x)` the identification is continuous, the other extension trapping sequences in a compact diamond. It reads as one\nisometry along the line after `x`; the chart that this gives at `x` carries it to the points before `x`.\n\n**Second countability without a Cauchy surface**: `Causality.secondCountable_of_dense`. It needs a dense second countable open set, `≤` closed and\nantisymmetric, arcs, and `x ∈ closure I⁺(x)`. It replaces the theorem of Richards on the ends of surfaces. Use on the space only facts that do not\nassume it second countable (`SFALocal.*`, not `SFAManifolds.singularFlatAxioms`).\n\n**A continuous injective map that is a morphism on the regular points is one**: pass to the open set as a space (`isMorOn_of_subset_Jplus`).\n\n**After a theorem of existence, look for the hypotheses that it makes useless**: second countable was asked of every competitor\n(`IsMassBTZEmbedding.secondCountable`).\n\n**What may be said**: « globally hyperbolic » is « causal, with compact diamonds » in these files; with « has a Cauchy surface » the statements are in\n`CausalScaffold.SingularBTZMaximalPaper`, until OQ-202 is answered.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/campaign/T-loc-singular-btz-extension-exists/Probe.lean",
+   "why": "imports the scaffold"
+  }
+ ],
+ "ladder_edits": [],
+ "ladder_note": "secondCountable_of_dense gives no arrow between properties of the ladder: its hypothesis is a dense second countable open set, which is not one of them.",
+ "ett_curation": [],
+ "oq_notes": {
+  "OQ-202": "2026-12-28: one more use. With the four files (GerochClosedOnly and its Chains, CauchyClosedOrder and its Step) in the strict library, two theorems of arXiv 1605.05530 are there with the author's own definition of « globally hyperbolic », « has a Cauchy surface » (l.869), for connected manifolds and every set of angles: the maximal BTZ-extension (l.1297), existence and uniqueness, and « Cauchy, then BTZ, then Cauchy » (l.1455), now with no hypothesis on M₂. They are compiled in the scaffold with no sorry (CausalScaffold.SingularBTZMaximalPaper). The question is unchanged."
+ },
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-btz-extension-exists",
+   "note": "Done after graduation. The answer is yes, for all angles, with no cited theorem. Left for l.1455: OQ-202, and M₀ not connected (by hand by components)."
+  },
+  {
+   "target": "T-loc-singular-btz-cauchy-maximal",
+   "note": "Its « left: the existence of M₂ » is done by this target; the title « M₂ a given maximal BTZ-extension » stays true of its theorem."
+  },
+  {
+   "target": "T-loc-singular-geroch",
+   "note": "On a yes to OQ-202, SingularBTZMaximalPaper graduates with it, now with btz_ext_paper and exists_cauchy_btz_cauchy_paper."
+  },
+  {
+   "target": "reports/programme/2026-12-28/report.tex, section « Cauchy, then BTZ, then Cauchy »",
+   "note": "It says that the existence of M₂ is a hypothesis, one of three reservations. To update with `may_be_told` when the author is told: « connected », OQ-202 and « neither Cauchy nor BTZ » remain."
+  },
+  {
+   "target": "new, for /atlas-team: lean-gx, RichardsInput",
+   "note": "By hand, by the second reader and not compiled: Causality.secondCountable_of_dense proves GX.BTZMax.RichardsInput M for every second countable M, so the hypothesis goes from GX.BTZMax.btz_ext. The steps are in `lean_gx.to_write` of AUDIT-SECOND.json: the pin of Causal in lean-gx first, then the facts on the union that do not assume it second countable. The rows btzthm:BTZ_ext, btzthm:maximal_btz_extension and btzthm:globally_hyperbolic_manifolds_exists of papers/btz lose one blocker; T-btz-scope, connected and OQ-150 remain. Not an edit of this audit."
+  },
+  {
+   "target": "new, optional",
+   "note": "M₀ not connected: the maximal Cauchy extension and the maximal BTZ-extension by components. It would remove one reservation on l.1455."
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes, in sequence. The scaffold does not build between edits and moves.",
+ "not_settled": [
+  "M₀ not connected, in Lean",
+  "whether « locally compact » is needed in the lemma",
+  "whether « globally hyperbolic » can be dropped for the competitors"
+ ],
+ "simulation": "On a copy, with an overlay of the oleans: every old text found once; the five modules, the two edited strict modules, the root Causal and the scaffold file SingularBTZMaximalPaper compile with warnings as errors; axioms standard.",
+ "not_run": [
+  "the gates on the tree",
+  "a full rebuild of what imports the two edited strict modules (comments only)"
+ ]
+}
