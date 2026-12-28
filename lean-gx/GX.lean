@@ -467,5 +467,7 @@ import GX.BBS.CollisionGlue
 import GX.BBS.SurgeryCylindrical
 import GX.BBS.CollisionCauchy
 import GX.BBS.SurgerySlab
+import GX.BBS.FlatHalfCone
+import GX.BBS.GottPair
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

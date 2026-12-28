@@ -9,9 +9,10 @@ layer L2 in lean-gx, DEC-192).
 through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, `HSAntipodal`,
 `HSClassification`, `HSRemarkReadings`).
 
-* **`bbsrem:masspositive`** (marked under DEC-233) — `colI_v1.tex:1166` — the singular line read
-  through its HS link and `θ` the cone angle `GX.GammaLinkCircle.coneAngle` (DEC-233; the physics
-  sentences are informal): the mass `GX.GammaLinkCircle.mass` (`m = 1 − θ/2π`), negative iff
+* **`bbsrem:masspositive`** (marked under DEC-233, DEC-348) — `colI_v1.tex:1166` — what it says of the singular lines;
+  its last sentence, l.1174, is `GX.GottPair.gott_pair` (`GX.BBS.GottPair`), and its reports on the physics literature are
+  not certified (SCOPE (c)). The singular line is read through its HS link, `θ` being the cone angle
+  `GX.GammaLinkCircle.coneAngle` (DEC-233): the mass `GX.GammaLinkCircle.mass` (`m = 1 − θ/2π`), negative iff
   `θ > 2π` `GX.GammaLinkCircle.mass_neg_iff`, positive iff `θ < 2π` `…mass_pos_iff`, a non-regular
   time-like singularity is positive iff its mass is `GX.GammaLinkCircle.isPositive_iff_mass_pos`,
   a negative mass `GX.HSCheminsing.exists_mass_neg` (`θ = 3π`), regular points have mass `0`.
@@ -76,7 +77,8 @@ through it the sorry-free scaffold `HSSingularities`, `HSPositive`, `HSDegree`, 
   sense of l.906–915 (l.1291 says « positive mass » of a tachyon; the tachyon mass of l.1328 is
   commented out). The surgered surface is identified with a neighbourhood of the apex of `𝔢(L)`
   on its link only, as in `GX.BBS.HSLinkRemarks` (argued, not formalized).
-* **(c) Not formalized:** the physics sentences of `bbsrem:masspositive` (Gott, Carlip); cone
+* **(c) Not formalized:** the sentences of `bbsrem:masspositive` that report on the physics literature, l.1168–1173,
+  left out by DEC-348; cone
   angles other than `3π` beyond `2π`; `γ_x` elliptic / parabolic / hyperbolic by region (only its
   link's type is used).
 

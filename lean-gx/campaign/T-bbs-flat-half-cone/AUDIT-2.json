@@ -1,0 +1,276 @@
+{
+ "target": "T-bbs-flat-half-cone",
+ "also": "T-bbs-gott-pair",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:masspositive",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked by the two files. With them and HSCheminsing every mathematical assertion of the remark is proved; what is left is said of the literature and of physics."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lean -DwarningAsError=true on each file, FlatHalfCone 11 s, GottPair 24 s; again after lean_edits. The one occurrence of the word sorry in each file is in the header, « 0 `sorry` »."
+ },
+ "attempts_to_break_gott_pair": {
+  "hausdorff": "Holds. Γ moves y by 2ka (τ_k) or reflects it in ka (σ_k), so for compact K, L only finitely many k matter: proper on all of ℝ^{1,2}, the lines included, for every η. T2Space is inside IsSingularKSpacetime (IsTopologicalManifold 3) and is extracted in the probe.",
+  "only_two_lines": "Holds. Fixed points of σ_k are exactly ℓ_k; no τ_k, k ≠ 0, fixes a point; τ_j ℓ_k = ℓ_{k+2j}, so two orbits, separated by cos(πy/a) = 1 and −1. A.sing is an equality of sets, and cone angle π ≠ 2π at each of its points, so none is a regular point declared singular.",
+  "angle": "Holds: the stabiliser of a point of ℓ_k is {1, σ_k}, σ_k a half-turn; link ℝ/πℤ, coneAngle = π, mass = 1/2, at every singular point (centred, to the vertex).",
+  "curve": "Holds: IsClosedCurve (KLt 0): future time-like for all pairs of parameters in a window, γ 0 = γ 1, not constant, no singular point. By hand, vector (4a cosh η, 4a sinh η, 2a), square −12a². The curve has a corner at the closing point, future time-like on both sides, since τ₁ keeps the time orientation (kGroup does too).",
+  "class_for_no_ccc": "HasCCC uses KLe 0, continuous curves related pairwise by the closed cone, no smoothness, segments of rest and passage or stay on the lines allowed (LineClause compares every developed value of the pairs with a point on the line). There is no interaction, so IsCurve and IsCurveV are the same class. No wider class is defined in the library. A past-directed closed curve is a future one reversed.",
+  "gott_criterion_by_hand": "Two lines of deficit δ and relative rapidity ρ have a hyperbolic holonomy, a boost, iff sin(δ/2) cosh(ρ/2) > 1. For δ = π this is cosh(ρ/2) > 1: every ρ ≠ 0. So the example is a Gott pair, of space-like total momentum, at the end δ = π of the family, where the bound on the speed is 0. The deficit of the pair at rest is 2π: space is then a flat half-cylinder at infinity, not a cone."
+ },
+ "probe": {
+  "what": "compiled, standard axioms, 0 sorry",
+  "instances": [
+   "gott_pair at a = 1, η = 1/100: T2Space, IsSingularKSpacetime 0, massive, two disjoint lines, HasCCC, a closed time-like curve off the lines",
+   "a = 3, sinh η = 3/4, cosh η = 5/4: the segment goes from (0, 8, −3/2) to (15, 17, 9/2), which is σ₁σ₀ of the first point; square of the difference −108 = −12a²"
+  ],
+  "local_absence": "PROVED in the probe, from the statement gott_pair alone with noCCC lemmas of the file: for η ≠ 0, in the same spacetime, every point, on a line or not, has an open neighbourhood U with no closed causal curve (¬ (A.restrictOpens U).HasCCC). So « at large scale » is true of the example in the strict sense too. Optional corollary; the Lean is in optional_lean.",
+  "optional_lean": "/-- Minkowski space has no closed causal curve. -/\ntheorem noCCC_sheet : ¬ sheetStructure.HasCCC := by\n  refine noCCC_of_before (τ := fun u : 𝕄 => u.1) fun γ hγ => ?_\n  refine before_zero_one fun s hs => pointed_of_pairs hs ?_\n  obtain ⟨ε, hε, hw⟩ := sheet_window hγ hs\n  exact ⟨ε, hε, fun s₁ h₁ s₂ h₂ h12 => before_of_kle (hw s₁ h₁ s₂ h₂ h12)⟩\n\n/-- A point sent by an isomorphism into a structure without closed causal curve has an open neighbourhood without. -/\ntheorem exists_opens_noCCC {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] {A : SingularKStructure 0 M}\n    {B : SingularKStructure 0 N} {φ : OpenPartialHomeomorph M N} (hφ : A.IsIso B φ) (hB : ¬ B.HasCCC) {x : M}\n    (hx : x ∈ φ.source) : ∃ U : TopologicalSpace.Opens M, x ∈ U ∧ ¬ (A.restrictOpens U).HasCCC := by\n  refine ⟨⟨φ.source, φ.open_source⟩, hx, ?_⟩\n  rintro ⟨γ, hγ, h01, s₁, hs₁, s₂, hs₂, hne⟩\n  exact hB ⟨φ ∘ (Subtype.val ∘ γ), hφ.isCurve (isKInvariant_kle 0)\n    ((SingularChartStructure.isCurve_restrictOpens_iff (isKInvariant_kle 0)).1 hγ) fun s _ => (γ s).2,\n    congrArg (fun z => φ (Subtype.val z)) h01, s₁, hs₁, s₂, hs₂,\n    fun e => hne (Subtype.ext (φ.injOn (γ s₁).2 (γ s₂).2 e))⟩\n\n/-- **« At large scale »**: in the spacetime of `gott_pair` every point has an open neighbourhood without closed causal curve. -/\ntheorem gott_pair_local {a : ℝ} (ha : 0 < a) (η : ℝ) (hη : η ≠ 0) :\n    ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularKStructure 0 M),\n      IsSingularKSpacetime 0 M A ∧ A.IsMassiveParticleStructure ∧\n      (∃ l₀ l₁ : Set M, A.IsSingularLine l₀ ∧ A.IsSingularLine l₁ ∧ Disjoint l₀ l₁ ∧ A.sing = l₀ ∪ l₁) ∧\n      (∃ γ, A.IsClosedCurve (KLt 0) γ) ∧\n      ∀ x : M, ∃ U : TopologicalSpace.Opens M, x ∈ U ∧ ¬ (A.restrictOpens U).HasCCC := by\n  obtain ⟨M, tM, A, p, h1, h2, h3, h4, h5, -⟩ := gott_pair ha η\n  refine ⟨M, tM, A, h1.1, h2.1, ⟨_, _, h3.2.2.1, h3.2.2.2.1, h3.2.2.2.2.1, h3.2.2.2.2.2⟩,\n    (h5 hη).imp fun _ h => h.1, fun x => ?_⟩\n  by_cases hx : x ∈ A.sing\n  · obtain ⟨φ, k1, -, k3⟩ := (h2.2.2 x hx).1\n    exact exists_opens_noCCC k3 (noCCC_of_before fun _ hδ => before_particle\n      (SingularChartStructure.IsIso.isCurve_model_all particle.isIso_refl (isKInvariant_kle 0) hδ fun _ _ => mem_univ _)) k1\n  · obtain ⟨u, rfl⟩ := h4.2.2.1 x\n    obtain ⟨ψ, k1, k2, k3⟩ := h4.2.2.2 u hx\n    exact exists_opens_noCCC k3.symm noCCC_sheet (by rw [← k2 u k1]; exact ψ.map_source k1)\n"
+ },
+ "remark_sentence_by_sentence": [
+  {
+   "lines": "1168-1169",
+   "text": "There is an important litterature in physics involving such singularities [...] called wordlines, or cosmic strings",
+   "kind": "report on the literature and its names",
+   "certified": false
+  },
+  {
+   "lines": "1169-1170",
+   "text": "describing a massive particle in motion, with mass m := 1 − θ/2π",
+   "kind": "definition (the mass); « describing » is physics",
+   "certified": "the definition, GX.GammaLinkCircle.mass"
+  },
+  {
+   "lines": "1170-1171",
+   "text": "Hence θ > 2π corresponds to particles with negative mass",
+   "kind": "mathematics",
+   "certified": "GX.GammaLinkCircle.mass_neg_iff"
+  },
+  {
+   "lines": "1171-1172",
+   "text": "but they are usually not considered in physics. See for example [carlip]",
+   "kind": "report on physics",
+   "certified": false
+  },
+  {
+   "lines": "1172-1174",
+   "text": "a famous example by R. Gott in [gott], followed by several papers [...] where it is shown that",
+   "kind": "attribution",
+   "certified": false
+  },
+  {
+   "lines": "1174",
+   "text": "a (flat) spacetime containing two such singular lines may present some causal pathology at large scale",
+   "kind": "mathematics, an existence",
+   "certified": "GX.GottPair.gott_pair, with this file"
+  }
+ ],
+ "fair_rendering": {
+  "answer": "yes",
+  "such": "« such singular lines » are « such singularities » of l.1168: the time-like singular lines of the preceding paragraphs, of angle θ, here in the Minkowski background. Neither the angle nor the size of the mass is restricted. Two lines of angle π and mass 1/2 are such lines in every reading except « of negative mass », which the clause « usually not considered in physics » and Gott's strings exclude.",
+  "why": "The sentence is an existence, « may present »; one spacetime proves it, and the iff in η shows that the motion is the cause, as in Gott's example. What is lost: the small deficit, for which a high speed is needed; the example hides the threshold, and must say so."
+ },
+ "delegation": {
+  "answer": "DELEGABLE",
+  "grade": "A",
+  "when": "once both files are strict; not before. A in the ledger as written in master_text, HOLD until then.",
+  "why": [
+   "OQ-212 asks if l.1171–1174 may be left out. Its two answers close this row now: YES by its terms, NO because it says « the first closes once a flat spacetime with two particles and a closed causal curve is built », which is done. His answer no longer decides anything here; it still decides bbsrem:kind_singularity_appears_several.",
+   "No result is dropped (SKILL.md, « Still the author's »): the mathematical content of the lines is proved, not set aside. This is stronger than DEC-334 (a), which left an assertion unproved. The part set aside is attribution and opinion, the same ground.",
+   "DEC-334 says that it does not decide for this row, not that the ground is another."
+  ],
+  "strongest_argument_against": "The author has been asked about these very lines and has not answered. DEC-334 excluded this row on purpose, and the second opinion of T-bbs-terminal-texts was « Not before the answer ». The sentence reports what [gott] shows, small deficits and a high speed; to certify it by a spacetime of deficit π, where any motion is enough, is to say that the printed sentence means something weaker than its source, and that is reserved to him: « any claim that the printed text says something it does not ». A NO could mean: then Gott's spacetime.",
+  "answer_to_it": "That opinion was given when nothing was built, and its reason was that this part could be proved. The text says « a (flat) spacetime containing two such singular lines », not « the spacetime of [gott] », and OQ-212 itself, in the words put to him, fixed what NO requires. The row, the ruling and the rewritten question say that it is not Gott's; he may reverse it.",
+  "public_note_must_disclose": [
+   "cone angles π only, masses 1/2; not Gott's spacetime, where the speed has to be large against the deficits; here every speed other than 0 is enough",
+   "no closed causal curve at rest, nor for one particle alone",
+   "« pathology » is read as a closed causal curve, « at large scale » as due to neither line alone",
+   "not certified: the existence and names of the literature, « usually not considered in physics », [carlip], that the example is Gott's, famous, and shown in the papers cited",
+   "closed by delegation, reversible"
+  ]
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "GottPair.lean:9,14,41,44,113; FlatHalfCone.lean:15,17; REPORT.json word_by_word",
+   "what": "Line numbers of colI_v1.tex are off: Gott's sentence is l.1172–1174, the mass l.1169–1170, the gluing l.1149–1155.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GottPair.lean:51",
+   "what": "« [gott] has two particles of small mass and high speed »: a statement on a paper that is not in the archive, and not its condition, which is a speed large against the deficit. That δ = π is the end of the family, with bound 0, is not said.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GottPair.lean:44",
+   "what": "« such » is said to mean « of positive mass »; the text defines the mass for every θ, and the clause just before is on negative mass.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json labels[0].findings[0]",
+   "what": "« Gott's example needs positive masses » is not proved and would go to the author as a fact. Kept as a remark on wording.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "GottPair.lean:47",
+   "what": "No defect: « at large scale » is tabled as a reading; the strict sense, no closed causal curve near any point, also holds (probe). Optional.",
+   "fix": "none required"
+  }
+ ],
+ "sha256_before": {
+  "lean-gx/scaffold/GXScaffold/BBS/FlatHalfCone.lean": "1a2d8889d2efcf51ab1e14c6b67766c9261c43b4b22154c4cc6ce3930686cb5b",
+  "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean": "0ee88bb9d5d0fab1ab366709ec16afb012eabae6d8fd8a0da3e275b4ba5696c5"
+ },
+ "sha256_after": {
+  "lean-gx/scaffold/GXScaffold/BBS/FlatHalfCone.lean": "a6aaaccaf82fd035e0806126788f51f040bf0ca336754cadfa8e5401e743ed22",
+  "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean": "eebce2a29b35bc468c10dde9becfbcda290df020dff87135b24e5c8cfa27fe6c"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatHalfCone.lean",
+   "old": "singularity with some cone angle $\\theta$. (l.1146–1152)",
+   "new": "singularity with some cone angle $\\theta$. (l.1149–1155)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/FlatHalfCone.lean",
+   "old": "with mass $m := 1 - \\theta/2\\pi$ (l.1168–1169)",
+   "new": "with mass $m := 1 - \\theta/2\\pi$ (l.1169–1170)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "`papers/bbs/legacy/labeled/colI_v1.tex`, l.1171–1174, in",
+   "new": "`papers/bbs/legacy/labeled/colI_v1.tex`, l.1172–1174, in"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "present some causal pathology at large scale. (l.1171–1174)",
+   "new": "present some causal pathology at large scale. (l.1172–1174)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "| l.1171–1174 | here |",
+   "new": "| l.1172–1174 | here |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "« such »: time-like, of positive mass `m = 1 − θ/2π` (l.1168–1169), here `θ = π`, `m = 1/2` |",
+   "new": "« such »: the time-like singular lines of l.1168–1170, « a massive particle in motion, with mass `m := 1 − θ/2π` »; here `θ = π`, `m = 1/2 > 0` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "[gott] has two particles of small mass and high speed. Here each cone angle is `π`; the holonomy\n  around the pair",
+   "new": "In [gott] the speed has to be large against the angle deficits of the two\n  lines. Here each deficit is `π`, the case where the bound on the speed is `0` (by hand), and `2π` for the pair at rest; the holonomy\n  around the pair"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/GottPair.lean",
+   "old": "spacetime with two particles and a closed time-like curve** (`bbsrem:masspositive`, l.1171–1174:",
+   "new": "spacetime with two particles and a closed time-like curve** (`bbsrem:masspositive`, l.1172–1174:"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1168-1174, no error. « such singular lines » follows the clause on negative mass (l.1169-1170), but Gott's example needs positive masses: the angles are < 2 pi. The example of the file has mass 1/2 each; no negative mass is used. The text does not say it, and « two such singular lines » could be read as lines of negative mass; « two such singular lines, of positive mass » would remove the doubt. For the author to judge.",
+   "new": "l.1168-1174, no error. « such singular lines » are the time-like singular lines of the remark (l.1168-1170), whatever their angle. The example of the file has mass 1/2 each. A wording, for the author to judge: the clause just before is on negative mass (l.1170-1171), and « two such singular lines, of positive mass » would say which are meant."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1168: « wordlines » for « worldlines », « litterature » for « literature ».",
+   "new": "l.1168: « litterature » for « literature »; l.1169: « wordlines » for « worldlines »."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1168-1169 « a massive particle",
+   "new": "l.1169-1170 « a massive particle"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1173-1174 « a (flat) spacetime",
+   "new": "l.1174 « a (flat) spacetime"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1166-1168 « There is an important",
+   "new": "l.1168-1169 « There is an important"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1170 « they are usually not considered in physics » and the reference to carlip",
+   "new": "l.1171 « they are usually not considered in physics » and l.1172, the reference to carlip"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "l.1171-1172 « a famous example",
+   "new": "l.1172-1173 « a famous example"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-flat-half-cone/REPORT.json",
+   "old": "where [gott] has small masses and high speed)",
+   "new": "where in [gott] the speed has to be large against the angle deficits)"
+  }
+ ],
+ "master_text": {
+  "condition": "2, 4 and the register only with the ruling and after graduation; DEC-NNN and DATE to be filled in",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsrem:masspositive\"\nnotes = \"Not yet counted as done, for the reason given below. Marked under DEC-233 (GX/BBS/HSCheminsing.lean): the mass m = 1 − θ/2π, θ the cone angle, and its sign. The sentences on physics and on the example of Gott are not formalized, and no ruling puts them aside. ",
+    "new": "label = \"bbsrem:masspositive\"\nbucket = \"A\"\nnotes = \"Closed under DEC-233 and DEC-NNN (delegated; the author may reverse it), for the two mathematical assertions of the remark. (1) L.1170–1171: the mass m = 1 − θ/2π, θ the cone angle of the line read through its link, is negative if and only if θ > 2π (GX/BBS/HSCheminsing.lean). (2) L.1172–1174, that a flat spacetime with two such singular lines may present a causal pathology at large scale: for every distance a > 0 and every relative rapidity η there is a singular flat spacetime (κ = 0, Hausdorff), the quotient of ℝ^{1,2} by the group of two half-turns, whose singular set is two disjoint time-like lines of cone angle π, mass 1/2; it has a closed causal curve if and only if η ≠ 0, and then a closed time-like one that meets no line; one such particle alone has none (GX/BBS/GottPair.lean). This is an example of what the sentence says, not the spacetime of [gott]: there the speed has to be large against the angle deficits, here the deficits are π and every speed other than 0 is enough; no other angle is treated. « Pathology » is read as a closed causal curve, « at large scale » as due to neither line alone. NOT CERTIFIED, being said of the literature and of physics: that these lines are studied there and how they are called (l.1168–1169), that negative masses « are usually not considered in physics » (l.1171), the reference to [carlip], and that the example is due to Gott, is famous and is shown in [gott], [grant], [carroll], [steif] (l.1172–1173). "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/HSCheminsing.lean\"]\ndecls = [\"GX.GammaLinkCircle.mass\", \"GX.GammaLinkCircle.mass_neg_iff\",",
+    "new": "extra_lean_files = [\"GX/BBS/HSCheminsing.lean\", \"GX/BBS/GottPair.lean\", \"GX/BBS/FlatHalfCone.lean\"]\ndecls = [\"GX.GottPair.gott_pair\", \"GX.GottPair.noCCC_particle\", \"GX.FlatHalfCone.flat_half_cone\", \"GX.GammaLinkCircle.mass\", \"GX.GammaLinkCircle.mass_neg_iff\","
+   }
+  ],
+  "3_import": [
+   "import GX.BBS.FlatHalfCone",
+   "import GX.BBS.GottPair"
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/HSCheminsing.lean",
+    "old": "* **`bbsrem:masspositive`** (marked under DEC-233) — `colI_v1.tex:1166` — the singular line read\n  through its HS link and `θ` the cone angle `GX.GammaLinkCircle.coneAngle` (DEC-233; the physics\n  sentences are informal): the mass",
+    "new": "* **`bbsrem:masspositive`** (marked under DEC-233, DEC-NNN) — `colI_v1.tex:1166` — here l.1170–1171; the assertion of\n  l.1172–1174 is `GX.GottPair.gott_pair` (`GX/BBS/GottPair.lean`); what is said of the physics literature is not certified\n  (SCOPE (c)). The singular line is read through its HS link, `θ` the cone angle `GX.GammaLinkCircle.coneAngle` (DEC-233): the mass"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSCheminsing.lean",
+    "old": "* **(c) Not formalized:** the physics sentences of `bbsrem:masspositive` (Gott, Carlip); cone\n  angles",
+    "new": "* **(c) Not formalized:** what `bbsrem:masspositive` says of the physics literature (l.1168–1169, l.1171, the references\n  l.1172–1173 and that the example is Gott's; DEC-NNN); cone\n  angles"
+   },
+   {
+    "file": "lean-gx/GX/BBS/GottPair.lean (at graduation; GXScaffold file today)",
+    "old": "`bbsrem:masspositive`. No label is marked. 0 `sorry`, standard axioms only.",
+    "new": "`bbsrem:masspositive`, whose mark is in `GX/BBS/HSCheminsing.lean` (DEC-NNN): this file has the last sentence. 0 `sorry`, standard axioms only.",
+    "when": "only with the ruling"
+   }
+  ],
+  "registers": {
+   "dec_row": "| DEC-NNN | DATE | BBS § 3, bbsrem:masspositive (l.1166–1175), after T-bbs-gott-pair (GX/BBS/GottPair.lean); DEC-214, DEC-233 and DEC-334 are kept. FACTS, read in the text. (a) the remark asserts two things of its own objects: that m := 1 − θ/2π is negative for θ > 2π (l.1170–1171), and that « a (flat) spacetime containing two such singular lines may present some causal pathology at large scale » (l.1174). The rest is said of the literature and of physics: that there is one and how the lines are called (l.1168–1169), that negative masses « are usually not considered in physics » (l.1171), [carlip], and that the example is Gott's, is famous and is shown in [gott] and three other papers (l.1172–1173). (b) OQ-212 asked whether l.1171–1174 may be left out, and said that with NO the row closes once a flat spacetime with two particles and a closed causal curve is built; with YES it closes too. It is built, so the row does not depend on the answer. CHOICES, delegated. (c) the statement of record of the remark is these two assertions, both proved; no mathematical assertion is set aside, and the row says that the others are not certified. (d) « a (flat) spacetime » is IsSingularKSpacetime 0 (DEC-214); « such singular lines » are time-like lines of the remark, of positive mass in the example, 1/2 each; « causal pathology » is a closed causal curve, here a time-like one; « at large scale » is that one of the two particles alone has none. The sentence says « may », so one spacetime proves it. (e) the spacetime is not the one of [gott]: its cone angles are π, and every relative speed other than 0 is enough; the row says so. OQ-212 keeps its part on bbsrem:kind_singularity_appears_several, on which nothing is decided. (f) the statements of record are GX.GammaLinkCircle.mass_neg_iff and GX.GottPair.gott_pair | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on a conceptual distinction, what is asserted of defined objects and what is reported of the literature, and on generality, the angle and the speed being those for which the proof holds; the author may reverse it by a later DEC row (session DATE) |",
+   "oq212": {
+    "file": "registers/DECISIONS.md",
+    "old": "| OQ-212 | 2026-12-24 | BBS, the passages that report on the literature: l.1171–1174 (Gott and others, in bbsrem:masspositive) and l.1394–1402 (Matschull, bbsrem:kind_singularity_appears_several). May they be left out of what is certified, as reports on other papers? (L.1399–1402 say it in the terms of the paper: a singular spacetime whose lines are all causal may have a big CCC. This is not proved here.) YES or NO. YES: bbsrem:masspositive is certified for its mathematics, its row saying that l.1171–1174, and what l.1168–1170 say of the physics literature, are not covered, and bbsrem:kind_singularity_appears_several leaves the count. NO: the first closes once a flat spacetime with two particles and a closed causal curve is built, two proofs (N73 § 2.2); the second stays open. Recommended: YES; no proof of the paper uses these lines (papers/bbs/NOTES-3+1.md N71 § 6, 3). | bbsrem:masspositive, bbsrem:kind_singularity_appears_several | OPEN |",
+    "new": "| OQ-212 | 2026-12-24 | BBS, bbsrem:kind_singularity_appears_several, l.1394–1402, which report on [matschull]. May the remark be left out of what is certified, as a report on another paper? (L.1399–1402 say it in the terms of the paper: a singular spacetime whose lines are all causal may have a big CCC. This is not proved here.) YES or NO. YES: it leaves the count. NO: it stays open. Recommended: YES; no proof of the paper uses these lines (papers/bbs/NOTES-3+1.md N71 § 6, 3). (Rewritten 2026-12-28. The question was also asked of l.1171–1174, on Gott, in bbsrem:masspositive, and that row closed with either answer once a flat spacetime with two particles and a closed causal curve was built. It is built, and the row is closed by DEC-NNN; the spacetime is not Gott's own.) | bbsrem:kind_singularity_appears_several | OPEN |"
+   }
+  },
+  "5_kb": {
+   "title": "A question to the author stops binding a row when both of its answers close it",
+   "body": "OQ-212 asked if a reported example may be left out, and said what NO would need. Once that is proved, the row closes with either answer, and a delegated ruling may say so. The ruling keeps the question for the rows where the answers still differ, and says what the proved example is not."
+  },
+  "6_roadmap": "T-bbs-gott-pair: two particles of cone angle π at distance a and relative rapidity η, the quotient of ℝ^{1,2} by two half-turns; a closed causal curve if and only if η ≠ 0; none for one particle alone. The OQ-212 texts on bbsrem:masspositive in lean-gx/campaign/T-bbs-oq211-texts/FINAL-2.json are superseded; those on bbsrem:kind_singularity_appears_several stand."
+ },
+ "scope": "git status: in lean-gx/scaffold only the two files of this target; the other untracked files belong to other targets. Nothing else touched.",
+ "not_checked": "[gott], [grant], [carroll], [steif], [carlip] were not read: the first is not in papers/bbs/references. No copy renamed for graduation was compiled in this round.",
+ "further_round_needed": "No, if only lean_edits (docstrings) are applied. Yes if optional_lean is added: it is new Lean written by this auditor."
+}

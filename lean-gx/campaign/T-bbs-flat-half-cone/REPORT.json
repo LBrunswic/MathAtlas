@@ -1,0 +1,153 @@
+{
+ "target": "T-bbs-flat-half-cone",
+ "also_closes": "T-bbs-gott-pair",
+ "package": "T-bbs-flat-half-cone",
+ "files": [
+  "scaffold/GXScaffold/BBS/FlatHalfCone.lean",
+  "scaffold/GXScaffold/BBS/GottPair.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/FlatHalfCone.lean": "a6aaaccaf82fd035e0806126788f51f040bf0ca336754cadfa8e5401e743ed22",
+  "scaffold/GXScaffold/BBS/GottPair.lean": "8414dffa14a5012d19fe9e186519b0563b7b77b490c2baf1183ba45619a62a3f"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checked": [
+  "-DwarningAsError=true on both files",
+  "#print axioms on gott_pair, noCCC_particle, flat_half_cone",
+  "copies renamed by the graduation rules compile with warnings as errors",
+  "lake build GXScaffold.BBS.GottPair (with FlatHalfCone)"
+ ],
+ "labels": [
+  {
+   "label": "bbsrem:masspositive",
+   "tex_lines": [
+    1166,
+    1174
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.GottPair.gott_pair",
+    "GX.GottPair.noCCC_particle",
+    "GX.FlatHalfCone.flat_half_cone"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a (flat) spacetime",
+     "here": "same",
+     "note": "IsSingularKSpacetime 0, the definition of record; connected, second countable, Hausdorff"
+    },
+    {
+     "paper": "containing two such singular lines",
+     "here": "stronger",
+     "note": "the singular set is exactly two disjoint lines, closed embeddings of R; time-like, cone angle pi, mass 1/2 > 0, no interaction"
+    },
+    {
+     "paper": "may present some causal pathology",
+     "here": "reading",
+     "note": "a closed future time-like curve of record; it exists iff the relative rapidity is not 0"
+    },
+    {
+     "paper": "at large scale",
+     "here": "reading",
+     "note": "one particle alone, or any open part of it, has no closed causal curve (noCCC_particle)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.1168-1174, no error. « such singular lines » follows the clause on negative mass (l.1170-1171), but the masses of Gott's example are positive: its angles are < 2 pi. The example of the file has mass 1/2 each; no negative mass is used. The text does not say it, and « two such singular lines » could be read as lines of negative mass; « two such singular lines, of positive mass » would remove the doubt. For the author to judge.",
+    "l.1168-1169: « wordlines » for « worldlines », « litterature » for « literature »."
+   ],
+   "word_by_word": {
+    "proved": [
+     "l.1169-1170 « a massive particle in motion, with mass m := 1 - theta/2 pi »: the definition, already in the library; used here with m = 1/2",
+     "l.1174 « a (flat) spacetime containing two such singular lines may present some causal pathology at large scale »"
+    ],
+    "report_only": [
+     "l.1168-1169 « There is an important litterature in physics [...] called wordlines, or cosmic strings »",
+     "l.1171-1172 « they are usually not considered in physics » and the reference to carlip",
+     "l.1172-1174 « a famous example by R. Gott in [gott], followed by several papers », and that the statement « is shown » there",
+     "that the spacetime of [gott] is the one proved: it is not, see SCOPE (a) of GottPair"
+    ]
+   },
+   "questions": [
+    "Is the last sentence certified by one example that is not Gott's own (cone angles pi and any relative speed, where in [gott] the speed has to be large against the angle deficits)? Reading taken: yes, the sentence asserts that such a spacetime may have a pathology, and only the attribution is a report. Not decided here; it is the second opinion that the block of T-bbs-gott-pair asks for.",
+    "« Causal pathology »: read as a closed time-like curve. « At large scale »: read as not due to one particle alone."
+   ]
+  }
+ ],
+ "targets": [
+  {
+   "id": "T-bbs-flat-half-cone",
+   "status": "closed",
+   "decl": "GX.FlatHalfCone.flat_half_cone",
+   "checklist": [
+    "coneAngle = pi for L = R/piZ, explicit",
+    "isometric chart of {y > 0} into e(L) at kappa = 0, extended continuously by fold to R^{1,2}, the axis onto the line",
+    "image of {y >= c} closed, c > 0; U_c contains the line; massive particle structure, link of every singular point",
+    "future time-like curve of record of U_c from (0,X,d) to (tau,-X,d), X != 0, 0 < d < c, tau > 2d, regular, through the edge of the chart"
+   ],
+   "reading": "« goes around the line »: at the middle parameter it is on the edge {y = 0}, at (tau/2, X, 0) = (tau/2, -X, 0), which is not in the chart",
+   "instance": "c = 2, d = 1, X = 5, tau = 3: here (3, -10, 0) is space-like, so no causal curve of R^{1,2} joins the ends in the chart (by hand)"
+  },
+  {
+   "id": "T-bbs-gott-pair",
+   "status": "closed",
+   "decl": "GX.GottPair.gott_pair",
+   "checklist": [
+    "kappa = 0, Hausdorff, singular set exactly two lines",
+    "cone angle pi at every singular point, IsMassiveParticleStructure",
+    "closed time-like curve of record for eta != 0",
+    "no closed causal curve for eta = 0, nor for one particle alone: more than the title asks"
+   ],
+   "deviation": "the spacetime is not glued from two cut particles U_c along a strip (KStructureGlue): it is the quotient of R^{1,2} by the group generated by the two half-turns (GX.SingularChartStructure.quotient). Same title, shorter, and no cut. The part of T-bbs-flat-half-cone used is the folding map.",
+   "instance": "a = 1, eta = 1; every a > 0 and every real eta satisfy the hypotheses"
+  }
+ ],
+ "by_hand": {
+  "particle": "e(L), theta = pi, is R^{1,2}/{1,R}, R(t,x,y) = (t,-x,-y).",
+  "group": "lines l_k = {y = ka, x = t tanh(k eta)}, sigma_k the half-turn about l_k, tau_k = boost of rapidity 2k eta in (t,x) with y -> y + 2ka; sigma_j sigma_k = tau_{j-k}. tau and sigma move y by 2ka, hence a properly discontinuous action on the whole space, for every eta.",
+  "curve": "X = 2a/sinh(eta), from (0,X,-a/2) to tau_1 of it: vector (4a cosh, 4a sinh, 2a), square -12 a^2. On it x^2 - t^2 = 4a^2/sinh^2 + 16 a^2 s(1-s) > 0, so it misses the lines.",
+  "at rest": "eta = 0: t is invariant under the group and increases along the causal curves, the lines included."
+ },
+ "proved_not_proved": {
+  "not_proved": [
+   "Gott's own spacetime, and any cone angle other than pi",
+   "the isometric embedding of two copies of U_{a/2} in the pair",
+   "that every circle of cone angle pi is isomorphic to R/piZ",
+   "any clause on Cauchy surfaces or on where the closed curves are"
+  ]
+ },
+ "consumers": [
+  "bbsrem:masspositive: once strict, the second opinion on the mark (DEC-334 (a)); the ledger row keeps lean_proved_override = \"partial\" until then",
+  "OQ-212: with NO, the « two proofs » it asks for are here; the option YES is not affected",
+  "at kappa = -1 the same quotient does not apply as written: half-turns about two time-like lines of uAdS_3 generate another group, not examined"
+ ],
+ "extra_decls": [
+  "GX.FlatHalfCone.isCurve_comp_of_reads",
+  "GX.FlatHalfCone.isCurve_congr (already in GX.CollisionCauchy and GX.SlicePush, whose imports are heavier)",
+  "GX.GottPair.exists_descend",
+  "GX.GottPair.exists_smul_flatPt",
+  "GX.GottPair.before_zero_one",
+  "GX.GottPair.noCCC_of_before"
+ ],
+ "findings": [
+  "The construction planned in N73 § 2.2 needs relative speed v and distance with v X large; at angle pi every relative speed other than 0 works, since the holonomy around the pair at rest is a translation."
+ ],
+ "questions": [
+  "see labels[0].questions"
+ ],
+ "kb_proposals": [
+  "The flat particle of cone angle pi is R^{1,2} modulo a half-turn: GX.FlatHalfCone.fold (continuous, open, two to one, local isometry off the axis). To get two particles of angle pi, quotient R^{1,2} by the group of the two half-turns instead of cutting and gluing: GX.GottPair.",
+  "To identify a quotient with a local model e(L) near a fixed line, take two continuous open maps out of the cover with the same fibres on an open set: GX.GottPair.exists_descend.",
+  "To exclude closed causal curves of a particle structure at kappa = 0 with a time function, compare each parameter s with its neighbours only (GX.GottPair.before_zero_one): the clause at a singular point says nothing of two regular points near it.",
+  "GX.pagePt and GX.pageLift are the coordinates of e(L) to define maps out of and into it; GX.kConeChart_pagePt gives their value in every cone chart."
+ ],
+ "notes": "Graduation order: FlatHalfCone, then GottPair. FlatHalfCone imports GX.Lorentz.HypConeHSApex (as GX/BBS/CollisionGlue.lean imports GX.Lorentz modules); no direct Causal import in either."
+}

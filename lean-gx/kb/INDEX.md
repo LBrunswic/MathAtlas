@@ -1371,3 +1371,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1366](entries/1366-a-hyperbolic-surface-without-a-quotient.md) | pattern | A hyperbolic surface without a quotient by a group: glue two copies of a right-angled polygon in the coordinates (Re z, |z|²) |
 | [1367](entries/1367-a-cited-theorem-on-the-objects-of-the-te.md) | pattern | A cited theorem on the objects of the text: one Prop that quantifies over all of them, with what can be proved left out of it |
 | [1368](entries/1368-a-compact-surface-with-geodesic-boundary.md) | pattern | A compact surface with geodesic boundary: do not double it |
+| [1369](entries/1369-two-flat-particles-of-cone-angle-take-th.md) | pattern | Two flat particles of cone angle π: take the quotient of ℝ^{1,2} by two half-turns, do not glue |
+| [1370](entries/1370-no-closed-causal-curve-through-singular.md) | pattern | No closed causal curve through singular lines at κ = 0: compare each parameter with its neighbours only |
