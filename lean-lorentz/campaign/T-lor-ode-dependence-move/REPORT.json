@@ -1,0 +1,59 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-ode-dependence-move",
+ "labels": [],
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "pin": {
+  "from": "20b822a523734b7100252ab7e007914e1aa1aaf7",
+  "to": "b3f729582238ccfed4f1cd862422c338a9f71be9",
+  "manifest": "only rev and inputRev of the Causal entry changed"
+ },
+ "deleted": [
+  "lean-lorentz/Lorentz/OdeDependence/Nemytskii.lean",
+  "lean-lorentz/Lorentz/OdeDependence/Volterra.lean",
+  "lean-lorentz/Lorentz/OdeDependence/Flow.lean"
+ ],
+ "added": [
+  "lean-lorentz/Lorentz/OdeDependence/Names.lean"
+ ],
+ "edited": [
+  "lean-lorentz/lakefile.toml",
+  "lean-lorentz/lake-manifest.json",
+  "lean-lorentz/README.md",
+  "lean-lorentz/Lorentz/OdeDependence.lean",
+  "lean-lorentz/Lorentz/OdeDependence/Variational.lean",
+  "lean-lorentz/Lorentz/VacuumReduced/Frame.lean"
+ ],
+ "not_edited": "Lorentz.lean imports Lorentz.OdeDependence, which is still there; the users of ODE.* (Geodesic, Exp, GaussLemma, TimelikeLines, AchronalOverlap, FlowChart) compile unchanged.",
+ "mechanism": "Names.lean: export Causal.ODE (...), Causal.ODE.IsUnitCurve, Causal.ContinuousMap, Causal.ContDiffOn (exists_localFlow) into the namespaces without Causal. 62 names, all the public ones but the auxiliary congr_simp, casesOn, recOn, rec. They are aliases: the constants are now Causal.ODE.*; #check still prints the short names, #print axioms the full ones. hf.exists_localFlow still works.",
+ "comparison": {
+  "tool": "lean-lorentz/campaign/T-lor-ode-dependence-move/Dump.lean",
+  "method": "name, kind, hash of the type, hash of the value for definitions, universe parameters and module of every declaration of Lorentz.* and of the three moved modules, before and after, the prefix Causal removed for the declarations of the moved modules",
+  "before": 8057,
+  "after": 8057,
+  "differences": 0,
+  "sha256": "29e0c4c9e4d032a7b914d5926f8b4ac0408a4f94290047a0b10254a0f3a4bdaa (both)",
+  "not_compared": "the proof terms of theorems, and the private and automatic declarations: 8057 are the names that are not internal, out of 12228 constants. The audit compared the 12228, proof terms included: no difference"
+ },
+ "probes": [
+  "lean-lorentz/campaign/T-lor-ode-dependence-move/Probe.lean",
+  "lean-lorentz/campaign/T-lor-ode-dependence-move/probe.log"
+ ],
+ "builds": "flock /tmp/lean-lorentz.build.lock make -C lean-lorentz build audit: exit 0; 4113 jobs, no warning; import gate ok, 0 sorry, 12115 declarations within the three standard axioms",
+ "exists_diffeomorph_of_flow": "not derived from Causal.SmoothSplit.exists_diffeomorph, it is not direct: that theorem is for a manifold charted on R x F and gives the level its own atlas (levelStructure), in the order Sigma x R; ours is for any model E, for the Carrier of a Lorentz.RegularLevel, in the order R x N. To derive it one would change the charts of M and identify two smooth structures of the level, more than the twenty lines of proof it would replace. The audit of T-loc-singular-smooth-splitting had said to keep it.",
+ "to_re_point": {
+  "binders and papers/*/certificate": "nothing: no binder, curation or register names the deleted files",
+  "programme/roadmap.toml": "history only (evidence of finished targets, lines 3303, 3609, 5345, 6580); T-cone-smooth-splitting's « not in lean-causal » is out of date",
+  "lean-causal (docstrings)": "the « Provenance of this file » paragraphs of Causal/OdeDependence/{Nemytskii,Volterra,Flow}.lean say that lean-lorentz will drop its copy at the next bump: done",
+  "lean-lorentz/kb, docs": "entry 0007 and docs/DESIGN.md:212 cite ODE.* names, not files: nothing",
+  "reports/blueprint/index.html": "generated, holds the text of the roadmap"
+ },
+ "findings": [],
+ "questions": [],
+ "kb_proposals": []
+}

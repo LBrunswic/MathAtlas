@@ -11,6 +11,8 @@ Programme target T-cone-smooth-splitting (`programme/roadmap.toml`; DEC-343), pa
 * `RegularLevel.contMDiff_of_val`: a map to a regular level is smooth if it is smooth as a map to `M`. (The level as a smooth manifold is `Lorentz.RegularLevel`; the pinned mathlib has no regular value theorem.)
 * `zeroLevel`: `T⁻¹(0)` for a smooth `T` without critical point.
 * **`exists_diffeomorph_of_flow`**: `M` is diffeomorphic to `ℝ × T⁻¹(0)` by `x ↦ (T(x), Φ_{-T(x)}(x))`.
+  `Causal.SmoothSplit.exists_diffeomorph` (lean-causal) is the same step for a manifold modelled on `ℝ × F`, with the level as a subset and the factors in the other order; here the model is any `E` and the level a `RegularLevel`, so
+  neither is a case of the other.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

@@ -1,11 +1,11 @@
-import Lorentz.OdeDependence.Flow
+import Lorentz.OdeDependence.Names
 import Mathlib.Analysis.SpecialFunctions.Exponential
 
 /-!
 # The variational equation, stationary points, linear fields
 
 `f` is a vector field of class `C¹` on an open subset `U` of a real Banach space, and `flow f U` its
-maximal flow (`ODE.flow`, module `OdeDependence.Flow`).
+maximal flow (`ODE.flow`, module `Causal.OdeDependence.Flow`).
 
 ## Main results
 

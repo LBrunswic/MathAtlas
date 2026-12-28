@@ -1,0 +1,128 @@
+{
+ "target": "T-lor-ode-dependence-move",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock: lake build Lorentz (4113 jobs) and make audit: import gate ok on 511 files, 0 sorry in 508 files, 12115 declarations in 509 modules within propext, Classical.choice, Quot.sound. The two Lean edits were compiled in /var/tmp with warningAsError, with Variational.lean on the edited Names. Not run: make check as one command."
+ },
+ "checks": {
+  "nothing lost": "Redone without the closer's dumps. The state of git HEAD was built outside the hub: the 469 modules that are, or import, the three deleted ones were compiled from the sources of HEAD, the 42 others taken from the present build. Then every constant of every module of Lorentz.* and of the moved modules, internal and private ones included: name, kind, hash and depth of the type, hash of the value (proof terms too), number of universe parameters, instance or not; the component Causal dropped for the moved modules. 12228 constants before (511 modules), 12228 after (509 modules of Lorentz and 3 of Causal); the two files are equal.",
+  "8057 against 12228": "Same set of modules: the whole package. The closer keeps the names that are not internal (Name.isInternalDetail), which leaves out the auxiliary constants (proof_, match_, eq_, …) and the private declarations, 4168 of them, and goes through env.constants, which has one entry for a name found in several modules. The sweep counted 12228 before the move and counts 12115 now: the 113 constants of the three modules are in lean-causal, 67 public by the same criterion.",
+  "the three files": "Equal to those of lean-causal at b3f72958 but for the imports, the provenance paragraph, `namespace Causal` … `end Causal`, and `open ContinuousMap` repeated in Flow.",
+  "pin": "lake-manifest.json: rev and inputRev of Causal only; mathlib and the seven others unchanged, mathlib checked out at fabf563a. b3f72958 is an ancestor of main, « T-loc-singular-smooth-splitting: … ». Between 20b822a5 and b3f72958 lean-causal/Causal has ten new files and two changed ones, Cone.lean (two imports, docstring) and Cone/Time/Theorem.lean (docstring): no statement used here changes. b3f72958 is the first commit that has Causal/OdeDependence.",
+  "export": "62 names, and the 67 public ones less casesOn, rec, recOn of IsUnitCurve and two automatic congr_simp. No ambiguity: compiled with open Causal; open ODE; open Causal ODE; all of Causal.ODE, ODE, ContinuousMap, Causal.ContinuousMap, ContDiffOn together; and inside namespace Causal, where ContDiffOn.continuousOn is still mathlib's. An alias and its constant are one declaration, so there is nothing to choose. mathlib's namespace ODE has none of the names. simp with the exported lemmas, rw, unfold, cases, the anonymous constructor, hf.exists_localFlow, and h.init, h.continuousOn, h.flow_eq, h.toContinuousMap work. One limit: a new lemma ODE.IsUnitCurve.foo is not found by h.foo (finding 1); no file of the package has one.",
+  "exists_diffeomorph_of_flow": "The reason is right. Causal.SmoothSplit.exists_diffeomorph asks ChartedSpace (ℝ × F) M, puts levelStructure on the subset T⁻¹(s), and has the order Σ × ℝ; ours has any finite-dimensional E, the Carrier of a RegularLevel, the order ℝ × N, and the flow as an IsMaximalFlow. One would have to change the model of M and show that two smooth structures of the level agree. The proof kept has twenty lines, not ten. The previous audit advised to keep both and to cite: the citation was missing (finding 2).",
+  "references": "In the tree outside .lake and .git: no binder, certificate, ledger configuration, register, hub.toml or script names the deleted files. Lorentz.lean and three modules import Lorentz.OdeDependence, which stays. kb 0007 and DESIGN.md name ODE.* only. README row: right. History, to be left: the campaign files of older targets, the evidence lines of finished targets in programme/roadmap.toml, reports/blueprint/index.html (generated). To be changed: the three provenance paragraphs in lean-causal."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/OdeDependence/Names.lean",
+   "what": "« All the public declarations are listed »: casesOn, rec and recOn of IsUnitCurve are not, though they can be; and the docstring does not say that a new lemma on IsUnitCurve needs the prefix Causal for dot notation.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/Lorentz/ConeSplitting/Level.lean",
+   "what": "It does not cite Causal.SmoothSplit.exists_diffeomorph, the same step, and why both are kept.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/campaign/T-lor-ode-dependence-move/REPORT.json",
+   "what": "It does not say that the 8057 are part of 12228 constants; « ten lines » are twenty.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/OdeDependence/*.lean",
+   "what": "They still announce that lean-lorentz will drop its copy.",
+   "fix": "edits_lean_causal"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "three names in an export; docstrings"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/Lorentz/OdeDependence/Names.lean",
+   "old": "All the public declarations of the three modules are listed.\n",
+   "new": "All the public declarations of the three modules are listed, but the two\nautomatic `congr_simp`.\n\nThe names are aliases: the constants are `Causal.ODE.*`, and it is these that `#print axioms` shows. Dot notation on a term of type `ODE.IsUnitCurve` looks in `Causal.ODE.IsUnitCurve`: a new lemma `foo` for `h.foo` must be\ndeclared as `Causal.ODE.IsUnitCurve.foo`.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/OdeDependence/Names.lean",
+   "old": "  init mem mk rescale toContinuousMap)",
+   "new": "  init mem mk rescale toContinuousMap casesOn rec recOn)"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ConeSplitting/Level.lean",
+   "old": "by `x ↦ (T(x), Φ_{-T(x)}(x))`.\n",
+   "new": "by `x ↦ (T(x), Φ_{-T(x)}(x))`.\n  `Causal.SmoothSplit.exists_diffeomorph` (lean-causal) is the same step for a manifold modelled on `ℝ × F`, with the level as a subset and the factors in the other order; here the model is any `E` and the level a `RegularLevel`, so\n  neither is a case of the other.\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ode-dependence-move/REPORT.json",
+   "old": "\"not_compared\": \"the proof terms of theorems\"",
+   "new": "\"not_compared\": \"the proof terms of theorems, and the private and automatic declarations: 8057 are the names that are not internal, out of 12228 constants. The audit compared the 12228, proof terms included: no difference\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-lor-ode-dependence-move/REPORT.json",
+   "old": "more than the ten lines it would replace",
+   "new": "more than the twenty lines of proof it would replace"
+  }
+ ],
+ "edits_lean_causal": [
+  {
+   "file": "lean-causal/Causal/OdeDependence/Nemytskii.lean",
+   "old": "Copy of `Lorentz.OdeDependence.Nemytskii` of `lean-lorentz` (target T-lor-ode-dependence), proofs unchanged, inside the namespace `Causal`: `lean-lorentz` depends on this package, so it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.",
+   "new": "Written as `Lorentz.OdeDependence.Nemytskii` of `lean-lorentz` (target T-lor-ode-dependence) and moved here, proofs unchanged, inside the namespace `Causal` (T-lor-ode-dependence-move): `lean-lorentz` depends on this package\nand imports this file; its `Lorentz.OdeDependence.Names` keeps the names without the prefix."
+  },
+  {
+   "file": "lean-causal/Causal/OdeDependence/Volterra.lean",
+   "old": "Copy of `Lorentz.OdeDependence.Volterra` of `lean-lorentz` (target T-lor-ode-dependence), proofs unchanged, inside the namespace `Causal`: `lean-lorentz` depends on this package, so it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.",
+   "new": "Written as `Lorentz.OdeDependence.Volterra` of `lean-lorentz` (target T-lor-ode-dependence) and moved here, proofs unchanged, inside the namespace `Causal` (T-lor-ode-dependence-move): `lean-lorentz` depends on this package\nand imports this file; its `Lorentz.OdeDependence.Names` keeps the names without the prefix."
+  },
+  {
+   "file": "lean-causal/Causal/OdeDependence/Flow.lean",
+   "old": "Copy of `Lorentz.OdeDependence.Flow` of `lean-lorentz` (target T-lor-ode-dependence), proofs unchanged, inside the namespace `Causal`: `lean-lorentz` depends on this package, so it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.",
+   "new": "Written as `Lorentz.OdeDependence.Flow` of `lean-lorentz` (target T-lor-ode-dependence) and moved here, proofs unchanged, inside the namespace `Causal` (T-lor-ode-dependence-move): `lean-lorentz` depends on this package\nand imports this file; its `Lorentz.OdeDependence.Names` keeps the names without the prefix."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0109](entries/0109-a-smooth-product-from-a-time-function.md) | pattern | A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function |\n",
+   "new": "| [0109](entries/0109-a-smooth-product-from-a-time-function.md) | pattern | A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function |\n| [0110](entries/0110-moving-modules-to-lean-causal.md) | pattern | Moving modules to lean-causal: keep the names by `export`, and compare all the constants |\n"
+  }
+ ],
+ "moves": [],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0110-moving-modules-to-lean-causal.md",
+   "content": "---\nid: 0110\ntitle: \"Moving modules to lean-causal: keep the names by `export`, and compare all the constants\"\nkind: pattern\ncreated: 2026-12-28\n---\n- In lean-causal the text goes inside `namespace Causal`. Here one module without proofs keeps the old names: `namespace ODE; export Causal.ODE (flow …); end ODE` (`Lorentz/OdeDependence/Names.lean`). Add `casesOn rec recOn` for each structure. Delete the old modules and bump the pin in one commit: two copies and `open Causal` give ambiguous names.\n- An exported name is an alias, not a constant. `simp`, `rw`, `unfold`, `cases` and `open Causal ODE` work with it, and `hf.exists_localFlow` finds an alias in the namespace of the type of `hf`. But dot notation on a term of a moved structure looks in the namespace of the constant: a new `h.foo` must be declared as `Causal.ODE.IsUnitCurve.foo`.\n- To compare: go through `env.header.moduleData`, not `env.constants`, and keep the internal and private names: 12228 constants here, of which 8060 are not internal (counted by module; `mem_maximalAtlas_of_contMDiffOn` is in two). Drop the component `Causal` from the constants of the moved modules, in types and values.\n- The state before, when its `.olean` files are gone: `git archive HEAD` in a directory outside the hub, and `lean -o` module by module with that directory first in `LEAN_PATH`. About twenty minutes for 469 modules on twelve cores. No worktree, and `.lake` is only read.\n- Lake does not delete the `.olean` of a deleted module: an import of it still works under `lake env lean`, but the source is gone and `lake build` cannot build it. Remove the files by hand.\n"
+  }
+ ],
+ "roadmap_notes": [
+  {
+   "target": "T-lor-ode-dependence-move",
+   "note": "2026-12-28 (audit 1, minor, edits given): done after the edits, for its first half. The second half of the title, exists_diffeomorph_of_flow from Causal.SmoothSplit, is not done and should be dropped: the hypotheses do not match (M charted on ℝ × F, the level as a subset with its own atlas, against any E and a RegularLevel). Lorentz/ConeSplitting/Level.lean now cites the other one."
+  },
+  {
+   "target": "T-cone-smooth-splitting",
+   "note": "Its evidence says that the smooth dependence of flows is not in lean-causal: true when written, no longer. It is in Causal.OdeDependence."
+  },
+  {
+   "target": null,
+   "note": "Not of this target: Lorentz.mem_maximalAtlas_of_contMDiffOn is proved twice, with the same statement, in C0ConeSandwich/Chart.lean and VacuumRestart/Flat.lean. Lean accepts it. One could go at the next touch of VacuumRestart."
+  }
+ ],
+ "notes": [
+  "Nothing is to be moved: the change is in the strict library already. Order: edits, graduation, new_files, build, make audit. Then commit in one commit lakefile.toml, lake-manifest.json, README.md, kb, Lorentz/OdeDependence.lean, Lorentz/OdeDependence/{Names,Variational}.lean, the three deletions, Lorentz/VacuumReduced/Frame.lean, Lorentz/ConeSplitting/Level.lean and the campaign directory.",
+  "probe.log does not change with the edits; add #check @ODE.IsUnitCurve.casesOn to Probe.lean if wanted.",
+  "The .olean, .ilean and .trace of the three deleted modules are still in .lake/build/lib/lean/Lorentz/OdeDependence (23 December). An import of them still passes with lake env lean. Remove them.",
+  "edits_lean_causal changes docstrings only; it needs no bump of the pin here, and rebuilds Causal.OdeDependence.* and what imports them there."
+ ]
+}

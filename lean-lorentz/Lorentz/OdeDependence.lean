@@ -1,4 +1,4 @@
-import Lorentz.OdeDependence.Flow
+import Lorentz.OdeDependence.Names
 import Lorentz.OdeDependence.Variational
 
 /-!
@@ -6,9 +6,9 @@ import Lorentz.OdeDependence.Variational
 
 The local flow of a `C^n` vector field, `n : ℕ∞`, `n ≠ 0`, on an open subset of a real Banach space
 is `C^n` jointly in the time and the initial point: `ContDiffOn.exists_localFlow`, in
-`OdeDependence/Flow.lean`, with the maximal flow. `OdeDependence/Variational.lean` has the
-variational equation, the derivative at a stationary point, and the linear fields.
-`OdeDependence/Nemytskii.lean` and `OdeDependence/Volterra.lean` are the two analytic inputs.
+`Causal.OdeDependence.Flow` of lean-causal, with the maximal flow; `OdeDependence/Names.lean` keeps its names
+without the prefix `Causal`. `OdeDependence/Variational.lean` has the variational equation, the derivative at a
+stationary point, and the linear fields. `Causal.OdeDependence.Nemytskii` and `.Volterra` are the two analytic inputs.
 
 ## SCOPE (disclosed)
 

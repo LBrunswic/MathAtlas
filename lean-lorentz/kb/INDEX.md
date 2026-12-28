@@ -115,3 +115,4 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |
 | [0108](entries/0108-smooth-cauchy-time-functions-of-a-metric.md) | pattern | Smooth Cauchy time functions of a metric, and which causal curves |
 | [0109](entries/0109-a-smooth-product-from-a-time-function.md) | pattern | A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function |
+| [0110](entries/0110-moving-modules-to-lean-causal.md) | pattern | Moving modules to lean-causal: keep the names by `export`, and compare all the constants |

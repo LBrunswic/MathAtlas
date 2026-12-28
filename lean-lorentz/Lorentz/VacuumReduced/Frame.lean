@@ -1,6 +1,6 @@
 import Lorentz.SecondBianchi.Frame
 import Lorentz.HyperbolicSystem.Maxwell
-import Lorentz.OdeDependence.Flow
+import Lorentz.OdeDependence.Names
 
 /-!
 # The frame parallel along `∂_t`
