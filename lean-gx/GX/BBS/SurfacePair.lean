@@ -6,8 +6,8 @@ import GX.Topology.CompactOneManifold
 /-!
 # A compact surface with two hyperbolic metrics with geodesic boundary and equal boundary lengths (BBS § 7.3): its holonomies, and the spacetime `M̂` of `bbsprop:pp` from six facts on them, `GX.HyperbolicHolonomyInput`, which `GX.BBS.SurfaceCyclic` proves
 
-Target `T-bbs-s7-pp-surface` (`roadmap/roadmap.toml`, kind `research`; OQ-215, DEC-295). Source
-`papers/bbs/legacy/labeled/colI_v1.tex`, l.3182–3194 and l.3243–3262, for `bbsprop:pp`. No ledger label is marked. 0 `sorry`,
+Target `T-bbs-s7-pp-surface` (`roadmap/roadmap.toml`, kind `research`; DEC-295, DEC-349). Source
+`papers/bbs/legacy/labeled/colI_v1.tex`, l.3182–3194 and l.3243–3262, for `bbsprop:pp`, marked in `GX.BBS.SurfaceComplete`. 0 `sorry`,
 standard axioms only. The main theorem has a hypothesis, `GX.HyperbolicHolonomyInput`; it is a theorem, `GX.hyperbolicHolonomyInput`, and
 `GX.SurfacePair.exists_spacetime` is the main theorem without it, both in `GX.BBS.SurfaceCyclic`.
 
@@ -69,7 +69,7 @@ glued sides, and a chart around a glued side unfolds the sheet `s < 0` by the re
 * **(b)** The input has no exception to make: a disc and an annulus have no such metric (Gauss–Bonnet), and a closed surface,
   allowed in the input, has the clauses on the boundary empty.
 * **(c)** Cusps and infinite ends are excluded by « compact »; with a cusp `hyperbolic` is false. For a complete `S` of finite type with
-  funnels and without cusp, (H1)–(H4) hold too (by hand), and `GX.HolonomyPair` applies; that case is not stated here.
+  funnels and without cusp, (H1)–(H4) hold too, and the proposition: `GX.CompleteSurfacePair.exists_spacetime`, in `GX.BBS.SurfaceComplete`.
 * **(d)** « Metric » is an atlas with isometric changes of charts, not a Riemannian tensor; the smooth structure is that of the atlas.
 * **(e)** The instance has `μ_l = μ_r`. That it is a pair of pants (three boundary components) is said by hand.
 * **(f)** Not proved, here or in `GX.BBS.DualDomainEnds`: `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition

@@ -7,7 +7,7 @@ import GX.Topology.ThreeArcs
 Target `T-bbs-s7-pp-cyclic` (`roadmap/roadmap.toml`, kind `research`), step 3 of `removal_plan` in
 `campaign/T-bbs-s7-pp-surface/AUDIT-2.json`. It proves the last clause, `cyclicOrder`, of `GX.HyperbolicHolonomyInput`, which was a
 hypothesis of the theorems of `GX.BBS.SurfacePair`. Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.3182–3300. No ledger label is
-marked. 0 `sorry`, standard axioms only, no hypothesis that stands for a theorem of a textbook.
+marked here; `bbsprop:pp` is marked in `GX.BBS.SurfaceComplete`. 0 `sorry`, standard axioms only, no hypothesis that stands for a theorem of a textbook.
 
 > Let us fix a surface $S$ with some boundary component and negative Euler characteristic. Consider on $S$ two
 > hyperbolic metrics $\mu_l$ and $\mu_r$ with geodesic boundary such that each boundary component has the same length with
@@ -49,7 +49,7 @@ the same statement with `A` and `B` exchanged. Then `GX.ThreeArcs.cyclicDet_pos_
 |---|---|
 | `S` with some boundary component | ✓ `GX.SurfacePair.bdry_nonempty`; not needed for `cyclicOrder` |
 | « negative Euler characteristic » | not a hypothesis; what is used of it is proved, `IsHolonomy.exists_three` |
-| `S` compact, connected, Hausdorff; one orientation for `μ_l`, `μ_r` | (!) added: the text does not say them (OQ-215) |
+| `S` compact, connected, Hausdorff; one orientation for `μ_l`, `μ_r` | (!) added: the text does not say them; without « compact » see `GX.BBS.SurfaceComplete` (DEC-349) |
 | « geodesic boundary », « the same length » | ✓ `GX.GeodesicBoundaryStructure`, `length_eq`; not needed for `cyclicOrder` |
 | `h_l`, `h_r` the holonomies | ✓ any, `IsHolonomy` |
 | `Ω`, `M = Ω/π₁(S)` | ⚠ reading: `Ω` of l.3217 in the quadric, SCOPE (e) |
@@ -58,7 +58,7 @@ the same statement with `A` and `B` exchanged. Then `GX.ThreeArcs.cyclicDet_pos_
 ## SCOPE (disclosed)
 
 * **(a)** `S` compact: with a cusp `x⁺(h(c))` is not defined. For a complete `S` with ends of infinite area, the lengths being
-  compared on the boundary components only, the theorem holds too, by hand; it is not stated here. For opposite orientations the cyclic order is reversed (by hand).
+  compared on the boundary components only, the proposition is `GX.CompleteSurfacePair.exists_spacetime`, in `GX.BBS.SurfaceComplete`. For opposite orientations the cyclic order is reversed (by hand).
 * **(b)** The extension of `b ∘ a⁻¹` is given at the attracting points only, not as a homeomorphism of the limit sets.
 * **(c)** The instance has `μ_l = μ_r`. For pairs that are not conjugate see `GX.BBS.HolonomyPairTorus`, at the level of the group.
 * **(d)** `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition does not state, are not proved.

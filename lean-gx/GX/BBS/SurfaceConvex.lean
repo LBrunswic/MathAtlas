@@ -60,7 +60,7 @@ of `x`. *Boundary lines*: the points of the line in the image are open and close
 
 ## SCOPE (disclosed)
 
-* **(a)** `S` complete and not compact is not treated: the uniform `ε` is by compactness. `GX.HypSeg.lifts` asks only for the pieces.
+* **(a)** `S` complete and not compact is in `GX.BBS.SurfaceComplete`; here the uniform `ε` is by compactness. `GX.HypSeg.lifts` asks only for the pieces.
 * **(b)** No use of the double of `S`, nor of a length metric on the universal cover.
 * **(c)** The parameter of `segPt` is that of the affine model, not the arc length.
 

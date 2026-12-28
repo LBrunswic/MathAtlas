@@ -51,7 +51,7 @@ line, and `Y` contains half-balls.
 
 * **(a)** The clause `cyclicOrder` is not proved here; it is the hypothesis of `hyperbolicHolonomyInput_of_cyclicOrder`, and it is
   proved in `GX.BBS.SurfaceCyclic`.
-* **(b)** `S` compact: with a cusp `hyperbolic` is false.
+* **(b)** `S` compact: with a cusp `hyperbolic` is false. For `S` complete without cusp see `GX.BBS.SurfaceComplete`.
 * **(c)** The formula of Gauss–Bonnet is not proved and not used.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

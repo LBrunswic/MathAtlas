@@ -8,7 +8,7 @@ import GX.BBS.RestrictOpen
 
 Target `T-bbs-s7-pp-adjoin` (`roadmap/roadmap.toml`, kind `research`; route
 `papers/bbs/NOTES-3+1.md` N73 § 3). Source `papers/bbs/legacy/labeled/colI_v1.tex`, the last display of
-the proof of `bbsprop:pp` (l.3243–3297). No label is marked: `bbsprop:pp` waits for OQ-215, and this
+the proof of `bbsprop:pp` (l.3243–3297). No label is marked here: `bbsprop:pp` is marked in `GX.BBS.SurfaceComplete`, and this
 file has neither `Ω` nor the rays (SCOPE). 0 `sorry`, standard axioms only.
 
 > So if we put $\hat M=(\Omega\cup\bigcup r(c)\cup\bigcup r_-(c))/\pi_1(S)$ then a neighborhood of

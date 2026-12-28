@@ -209,6 +209,7 @@ import GX.BBS.SurfacePair
 import GX.BBS.SurfaceConvex
 import GX.BBS.SurfaceHolonomy
 import GX.BBS.SurfaceCyclic
+import GX.BBS.SurfaceComplete
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
