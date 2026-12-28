@@ -1,0 +1,291 @@
+{
+ "target": "T-loc-singular-cbg-limit",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The claim holds: a complete proof of theo:CBG from the existence of common over-extensions, by the limit of the text, independent of Causal.CBG.cbg. No major finding.",
+ "clauses": [
+  [
+   "any two admit a common over-extension, so directed",
+   "hasOverExtensions; skeletonSystem",
+   "yes. HasOverExtensions C₀: for all E₁, E₂ : CauchyExtension.{u, u} C₀, a CommonOverExtension, the printed definition (Cauchy embeddings of both, the square commutes). It is the existence half of prop:ppcm_Cauchy, less than the proposition; nothing on minimality or uniqueness. Universe u of M₀ only, enough since every extension has a copy there; the conclusion is for every universe"
+  ],
+  [
+   "it admits an inductive limit in the category of Hausdorff spaces with an E≥0-structure",
+   "existsUnique_desc, t2Space, str, isAEMorphism_desc",
+   "yes. Continuous maps to any space, not only Hausdorff ones; and a.e. morphisms. The two were not in one statement: existsUnique_desc_isAEMorphism added. The diagram has all injective morphisms over M₀ as arrows; every morphism over M₀ is injective, so nothing is left out"
+  ],
+  [
+   "the limit is maximal and unique up to equivalence",
+   "isMaximal, unique_of_isMaximal, isUniversal",
+   "yes, IsMaximal as in the marked theorem"
+  ],
+  [
+   "M₀ → M̄₀ is a Cauchy embedding",
+   "isCauchySurface, limitExt",
+   "yes, global hyperbolicity included, which the text omits"
+  ]
+ ],
+ "independence": "Walked by my own function (types, and values of theorems, definitions and opaques; checked on proofs that do use cbg). CBG_of_hasOverExtensions: 60856 constants, none in Causal.CBG.Maximal, Causal.CBG.Ppcm or Causal.CBG.Pgcd, no massStr_geometry. exists_maximal_cauchyExtension_limit: 61772 constants, none in Causal.CBG.Maximal or FamilyGluing, no SmallDev; of Causal.Remarks.SingularCBG, only the definitions IsMaximal, IsUniversal and congr_causality. It uses ppcmOver, massStr_geometry and so the restart, as the first proof uses the gluing and the restart. nonempty_commonOverExtension, of the graduated rows, does use cbg: the closer was right to prove hasOverExtensions again. « The printed route » is honest from prop:ppcm_Cauchy on, and the SCOPE says it; the docstrings now name what the two proofs share.",
+ "by_hand": [
+  "Hausdorff: z ≠ z' lie in one member, open in the limit and Hausdorff. Correct.",
+  "Global hyperbolicity: p ≤ r ≤ q in the limit holds in some member N'; an extension N with p, q has an arrow to a member N'' above N and N'; the image of N is convex in N'' as that of a Cauchy embedding; so r ∈ N and the diamond is that of N, compact. Antisymmetry in one member. Correct, and it is ETT's definition (causal, compact diamonds).",
+  "Cauchy surface: acausal, two of its points in relation lying in one member; and an inextensible curve meets it, through a member it enters. Correct.",
+  "Second countability: from the second countable Cauchy surface, through Reg(M) (DEC-49) and the singular lines. It is applied after global hyperbolicity and the Cauchy surface; no circle.",
+  "Skeleton: carriers are the subsets of Set ℕ lifted to Type u, structures on them; a type in Type u. Every extension is second countable and T0, so has a copy.",
+  "Uniqueness of morphisms: gives transitivity of the relation and the commutation of all arrows. No cocycle is left out."
+ ],
+ "duplication": "Skeleton repeats Causal.CBG.SmallDev (Bound.lean) for CauchyExtension, and hasOverExtensions repeats nonempty_commonOverExtension. Both are justified: the first avoids the geometry, the second avoids cbg. globallyHyperbolic, isCauchySurface and Hausdorff are other proofs than ManyPiece and maxGlueData, and shorter. No merge proposed.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build CausalScaffold.SingularCBGLimit; the probe imports no other scaffold module"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularCBGLimit/Structure.lean, isAEMorphism_desc",
+   "what": "The universal property in the category of the text is in two pieces, the second with « continuous » and « a morphism on each member » as hypotheses.",
+   "fix": "existsUnique_desc_isAEMorphism (edits)."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularCBGLimit.lean, header",
+   "what": "« Given prop:ppcm_Cauchy »: only its existence part is used. What the two proofs share is not said.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-singular-cbg-limit/paragraph.tex",
+   "what": "« Every causal segment lies in one extension » is by hand; « hence … it carries a structure » does not follow from the sentence before; why a Cauchy surface stays one, and why there are countably many lines, is not said; that the limit is causal is not said. « rem:CBG_manquant can then go » is the author's choice (OQ-219).",
+   "fix": "`paragraph`, with `paragraph_check`."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ett/certificate/curation.toml, theo:CBG, first finding",
+   "what": "Says that the limit « is not argued » and that the library replaces it.",
+   "fix": "ett_curation."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+   "old": "/-! ### The causality -/",
+   "new": "/-- **The limit in the category of the text**: morphisms from the members to a space with an `E_{≥0}`-structure, compatible with the arrows, come from exactly one morphism of the limit. -/\ntheorem existsUnique_desc_isAEMorphism {Y : Type y} [TopologicalSpace Y] [SingularGXStructure (Flat.isom 2) (Minkowski 2) Y] (φ : ∀ j, (𝒟.D j).carrier → Y)\n    (hφ : ∀ j, IsAEMorphism (Flat.isom 2) (Minkowski 2) (φ j)) (hc : ∀ i j f, (𝒟.D i).Arrow (𝒟.D j) f → φ j ∘ f = φ i) :\n    ∃! Φ : 𝒟.Limit → Y, IsAEMorphism (Flat.isom 2) (Minkowski 2) Φ ∧ ∀ j, Φ ∘ 𝒟.ι j = φ j := by\n  obtain ⟨Φ, ⟨h1, h2⟩, h3⟩ := existsUnique_desc φ (fun j ↦ (hφ j).continuous) hc\n  exact ⟨Φ, ⟨isAEMorphism_desc h1 fun j ↦ by rw [h2 j]; exact hφ j, h2⟩, fun Ψ hΨ ↦ h3 Ψ ⟨hΨ.1.continuous, hΨ.2⟩⟩\n\n/-! ### The causality -/",
+   "note": "written by the auditor: one statement for the category of the text"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "/-- **The hypothesis holds** (`prop:ppcm_Cauchy`), by the gluing",
+   "new": "/-- **Every Cauchy extension embeds in the limit of the skeleton over `M₀`**, and has no other morphism to it. -/\ntheorem exists_embedding_limit (h₀ : IsMassSpacetime (Ici 0) C₀) (hG : C₀.GloballyHyperbolic) (hO : HasOverExtensions C₀) (E : CauchyExtension.{u, z} C₀) :\n    ∃ f, E.IsHom (skeletonSystem h₀ hG hO).limitExt f ∧ Injective f ∧ ∀ g, E.IsHom (skeletonSystem h₀ hG hO).limitExt g → g = f := by\n  obtain ⟨s, e, he, -⟩ := exists_skeleton h₀ E\n  have h1 := (DirectedSystem.isHom_ι (𝒟 := skeletonSystem h₀ hG hO) s).comp he\n  exact ⟨_, h1, (DirectedSystem.ι_injective (𝒟 := skeletonSystem h₀ hG hO) s).comp e.injective, fun g hg ↦ hg.unique h₀ h1⟩\n\n/-- **The hypothesis holds** (`prop:ppcm_Cauchy`), by the gluing",
+   "note": "written by the auditor: the paragraph says « embeds »"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "by the gluing along the largest common sub-extension; proved without `theo:CBG`. -/",
+   "new": "by the gluing along the largest common sub-extension. `nonempty_commonOverExtension` says the same, but its proof goes through `IsHom.injective`, which\nuses `theo:CBG`; here the injectivity comes with the gluing. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "| with an `E_{≥0}`-structure, in that category | `DirectedSystem.str`, `covered`, `isAEMorphism_desc`: the map out of the limit is an a.e. morphism if it is one on each member |",
+   "new": "| with an `E_{≥0}`-structure, in that category | `DirectedSystem.str`, `covered`; `DirectedSystem.existsUnique_desc_isAEMorphism`: compatible morphisms from the members to a space with such a structure come from exactly one morphism of the limit |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "| maximal | `DirectedSystem.isMaximal`; and `isUniversal` |",
+   "new": "| maximal | `DirectedSystem.isMaximal`; and `isUniversal`, `exists_embedding_limit` |"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "* **`CBG_of_hasOverExtensions`**: the printed proof stands on its own, given `prop:ppcm_Cauchy`: everything above from the hypothesis `HasOverExtensions C₀` only.\n* **`exists_maximal_cauchyExtension_limit`**: `theo:CBG` by the limit. This proof does not use the library's (`Causal.CBG.cbg`, by gluing), nor anything derived from it (checked in the probe of the target).",
+   "new": "* **`CBG_of_hasOverExtensions`**: the printed proof, given that any two Cauchy extensions have a common over-extension (`HasOverExtensions C₀`): of `prop:ppcm_Cauchy` it uses the existence, not « minimal » nor « unique ».\n* **`exists_maximal_cauchyExtension_limit`**: `theo:CBG` by the limit. It uses no declaration of `Causal.CBG.Maximal`, where the library's proof is (`Causal.CBG.cbg`: all extensions glued along their pairwise largest common\n  sub-extensions, with a cocycle), nor anything derived from it (the constants were walked, twice). The two proofs share what comes before: the largest common sub-extension of two extensions, their gluing (`Causal.CBG.Ppcm`), the restart. No\n  cocycle is needed here: there is at most one morphism over `M₀` between two extensions, so the arrows commute."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "* `hasOverExtensions` rests on the restart at a corresponding point (`Causal.Remarks.SingularRestart`), not on the printed proof of `prop:ppcm_Cauchy` (`ETT.tex:2274–2330`).",
+   "new": "* The printed route is followed from `prop:ppcm_Cauchy` on. `prop:ppcm_Cauchy` itself (`hasOverExtensions`) rests on the restart at a corresponding point (`Causal.Remarks.SingularRestart`), not on its printed proof\n  (`ETT.tex:2274–2330`)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "* Each member of the skeleton is a subset of `Set ℕ`;",
+   "new": "* `HasOverExtensions` is asked of extensions with carriers in the universe of `M₀`; the conclusion is for extensions in every universe.\n* Each member of the skeleton is a subset of `Set ℕ` (as in `Causal.CBG.SmallDev`, here without a geometry);"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "a second proof, which does not use the first. -/",
+   "new": "a second proof; the two share `prop:ppcm_Cauchy`, and nothing after it. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Space.lean",
+   "old": "* `CauchyExtension.Arrow`: an injective",
+   "new": "> It admits an inductive limit $\\overline{M_0}$ in the category of Hausdorff spaces endowed with a $\\mass{\\geq0}$-structure (`ETT.tex:2337–2338`)\n\n* `CauchyExtension.Arrow`: an injective"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+   "old": "* `str`, `covered`: the",
+   "new": "> It admits an inductive limit $\\overline{M_0}$ in the category of Hausdorff spaces endowed with a $\\mass{\\geq0}$-structure (`ETT.tex:2337–2338`)\n\n* `str`, `covered`: the"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+   "old": "`isAEMorphism_desc`: the universal property for a.e. morphisms.",
+   "new": "`isAEMorphism_desc`, **`existsUnique_desc_isAEMorphism`**: the universal property for a.e. morphisms."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "old": "import CausalScaffold.SingularCBGLimit.Structure\n",
+   "new": "import Causal.Remarks.SingularCBGLimit.Structure\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+   "old": "import CausalScaffold.SingularCBGLimit.Space\n",
+   "new": "import Causal.Remarks.SingularCBGLimit.Space\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularCBGRows\n",
+   "new": "import Causal.Remarks.SingularCBGRows\nimport Causal.Remarks.SingularCBGLimit.Space\nimport Causal.Remarks.SingularCBGLimit.Structure\nimport Causal.Remarks.SingularCBGLimit\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.SingularCBGRows`, `.SingularCBGRows.Setting`, `.Sub`, `.Corresponding`, `.Over`, `.Remarks`, `Causal.CauchyEmbeddingOrder`, `Causal.PushoutPairs` | `lem:C_ext_connexe`, `prop:Cauchy_pgcd`, `prop:ppcm_Cauchy`, `lem:corresponding_K`, `cor:ext_continue`, `cor:model_corresponding`, `prop:Cauchy_non_max`, `prop:C_connexe`, `prop:Cauchy_point_min` | ETT programme, layer 3 (T-loc-singular-cbg-rows): the statements of ETT § 4 for every singular flat spacetime, massive and BTZ lines together, with the printed objects (`CommonSubExtension`, `CommonOverExtension`) and a.e. morphisms; `prop:Cauchy_non_max` and `prop:Cauchy_point_min` with `C` as DEC-153 rules, the first false as printed (`not_cauchy_non_max_printed`), the second empty as printed; `ppcm` is the glued space itself, along any maximal common sub-extension; model-free: a Cauchy embedding matches the two orders (`IsCauchyEmbedding.rel_iff`), two gluings along the same pairs are homeomorphic (`exists_gluing_homeomorph`); cites, unmarked: `rem:CBG_analytique`, `rem:CBG_manquant`, `def:common_sub_extension`, `def:common_over_extension` (OQ-207); 2026-12-28 |\n",
+   "new": "| `Causal.Remarks.SingularCBGRows`, `.SingularCBGRows.Setting`, `.Sub`, `.Corresponding`, `.Over`, `.Remarks`, `Causal.CauchyEmbeddingOrder`, `Causal.PushoutPairs` | `lem:C_ext_connexe`, `prop:Cauchy_pgcd`, `prop:ppcm_Cauchy`, `lem:corresponding_K`, `cor:ext_continue`, `cor:model_corresponding`, `prop:Cauchy_non_max`, `prop:C_connexe`, `prop:Cauchy_point_min` | ETT programme, layer 3 (T-loc-singular-cbg-rows): the statements of ETT § 4 for every singular flat spacetime, massive and BTZ lines together, with the printed objects (`CommonSubExtension`, `CommonOverExtension`) and a.e. morphisms; `prop:Cauchy_non_max` and `prop:Cauchy_point_min` with `C` as DEC-153 rules, the first false as printed (`not_cauchy_non_max_printed`), the second empty as printed; `ppcm` is the glued space itself, along any maximal common sub-extension; model-free: a Cauchy embedding matches the two orders (`IsCauchyEmbedding.rel_iff`), two gluings along the same pairs are homeomorphic (`exists_gluing_homeomorph`); cites, unmarked: `rem:CBG_analytique`, `rem:CBG_manquant`, `def:common_sub_extension`, `def:common_over_extension` (OQ-207); 2026-12-28 |\n| `Causal.Remarks.SingularCBGLimit`, `.SingularCBGLimit.Space`, `.SingularCBGLimit.Structure` | — | ETT programme, layer 3 (T-loc-singular-cbg-limit): the last proof of ETT § 4 as printed: the Cauchy extensions of a globally hyperbolic singular flat spacetime form a set up to isomorphism (`exists_skeleton`) and a directed system; its inductive limit is Hausdorff, has the universal property (`DirectedSystem.existsUnique_desc`, `existsUnique_desc_isAEMorphism`), is globally hyperbolic and second countable, and is the maximal extension; from the existence of common over-extensions alone (`CBG_of_hasOverExtensions`), so a second proof of `theo:CBG` which uses nothing of `Causal.CBG.Maximal`; cites, unmarked: `theo:CBG`, `prop:ppcm_Cauchy`, `rem:CBG_manquant`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0422](entries/0422-two-kinds-of-singular-points-by-a-branched-cover.md) | technique | An example with two kinds of singular points: a branched cover, not a gluing |\n",
+   "new": "| [0422](entries/0422-two-kinds-of-singular-points-by-a-branched-cover.md) | technique | An example with two kinds of singular points: a branched cover, not a gluing |\n| [0423](entries/0423-the-inductive-limit-of-a-directed-family-of-extensions.md) | pattern | The inductive limit of a directed family of extensions, by hand: what directedness gives, and in which order |\n",
+   "note": "the row that T-loc-singular-two-lines adds; it is not in the file before that commit"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCBGLimit.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Space.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCBGLimit/Space.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+   "to": "lean-causal/Causal/Remarks/SingularCBGLimit/Structure.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0423-the-inductive-limit-of-a-directed-family-of-extensions.md",
+   "content": "---\nid: 0423\ntitle: \"The inductive limit of a directed family of extensions, by hand: what directedness gives, and in which order\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Remarks.SingularCBGLimit` (`CBG_of_hasOverExtensions`, `DirectedSystem`); T-loc-singular-cbg-limit.\n\n**The system.** Arrows are injective morphisms over `M₀`, unique by rigidity. Store only « any two members have arrows to a third »: no functor, no order on the index. Identify `(i, x)` and `(j, y)` when they agree in some `k`; the uniqueness of the\narrows gives transitivity, no cocycle, and lets the relation be read in any common `k` (`Rel.eq`).\n\n**What directedness gives for nothing.** Hausdorff: two points lie in one open piece. The structure: the change between two members is read in a third (`exists_massStr_of_charts`). `≤`: a chain is finite (`Causality.transGen_of_le_iSup`). The\ndiamonds: a member is causally convex in a larger one. The Cauchy surface: `isCauchySurfaceOn_iSup_of_isAcausalOn`.\n\n**Order.** The Cauchy surface first, second countability from it. Use convexity in a member, which is second countable, never in the limit.\n\n**Smallness.** Index by structures on subsets of `Set ℕ`, a type in the universe of `M₀`.\n\n**« Does proof A use theorem B? »** Walk the constants of A (types and values of theorems, definitions and opaques), and list those of the module where B is proved; imports say nothing. Check the walk on a proof which does use B. Here\n`CauchyExtension.IsHom.injective` uses `theo:CBG`, and so does `nonempty_commonOverExtension`: ask injectivity in the arrows.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cbg-limit/Probe.lean",
+   "why": "imports the scaffold"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-cbg-limit/paragraph.tex",
+   "why": "replaced by `paragraph` of this file, to go where the programme keeps the texts to insert"
+  }
+ ],
+ "ladder_edits": [],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularRowsSecondCountable.lean\"]\ndecls = [\"Causal.SingularCBG.CauchyExtension.exists_maximal_cauchyExtension\"",
+   "new": "\"Causal/Remarks/SingularRowsSecondCountable.lean\", \"Causal/Remarks/SingularCBGLimit.lean\", \"Causal/Remarks/SingularCBGLimit/Structure.lean\", \"Causal/Remarks/SingularCBGLimit/Space.lean\"]\ndecls = [\"Causal.SingularCBG.CauchyExtension.exists_maximal_cauchyExtension\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy_of_isAtlasCausalityDEC25\"]\nbucket = \"A\"\nsize = \"M\"\nnotes = \"T-ett-cbg-anchor",
+   "new": "\"Causal.SingularRowsSecondCountable.secondCountable_of_cauchy_of_isAtlasCausalityDEC25\", \"Causal.SingularCBG.CBG_of_hasOverExtensions\", \"Causal.SingularCBG.exists_maximal_cauchyExtension_limit\", \"Causal.SingularCBG.HasOverExtensions\", \"Causal.SingularCBG.hasOverExtensions\", \"Causal.SingularCBG.exists_skeleton\", \"Causal.SingularCBG.exists_embedding_limit\", \"Causal.SingularCBG.DirectedSystem.existsUnique_desc\", \"Causal.SingularCBG.DirectedSystem.existsUnique_desc_isAEMorphism\", \"Causal.SingularCBG.DirectedSystem.t2Space\", \"Causal.SingularCBG.DirectedSystem.globallyHyperbolic\", \"Causal.SingularCBG.DirectedSystem.isCauchySurface\", \"Causal.SingularCBG.DirectedSystem.secondCountable\"]\nbucket = \"A\"\nsize = \"M\"\nnotes = \"T-ett-cbg-anchor"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "y DEC-60, so OQ-207, on the marks of the three definitions, does not bear on it; the instance covers all E≥0-manifolds, which is the stricter option of OQ-203.\"",
+   "new": "y DEC-60, so OQ-207, on the marks of the three definitions, does not bear on it; the instance covers all E≥0-manifolds, which is the stricter option of OQ-203. T-loc-singular-cbg-limit (ett-programme, 2026-12-28), AUDIT-1, no change of status: the last proof of § 4 (l.2335-2341) as printed, Causal/Remarks/SingularCBGLimit.lean. Given that any two Cauchy extensions have a common over-extension (of prop:ppcm_Cauchy, the existence only), the extensions form a directed system on a small skeleton, and its inductive limit is Hausdorff, globally hyperbolic, second countable, with its universal property, and is the maximal extension (CBG_of_hasOverExtensions). With hasOverExtensions this is a second proof of the theorem (exists_maximal_cauchyExtension_limit): it uses no declaration of Causal.CBG.Maximal; the two proofs share prop:ppcm_Cauchy, which rests on the restart.\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"ETT.tex:2336-2340 (proof of theo:CBG): 'the family of Cauchy extensions is directed, hence admits an inductive limit in the category of Hausdorff spaces endowed with a 𝕄≥0-structure; the limit is maximal' is not argued: a directed colimit of Hausdorff spaces need not be Hausdorff, the family is a proper class (rem:CBG_manquant (ii)), and the compatibility (cocycle) of the pairwise common over-extensions is not shown. The library replaces it by Sbierski's gluing of all small developments along their pairwise MCGHDs (maxGlueData, mcghd_cocycle, maxSpace_t2 from pairs, maxStr_globallyHyperbolic) — consistent with CBG-DESIGN §1 'ETT gaps filled'.\"",
+   "new": "\"ETT.tex:2336-2340 (proof of theo:CBG): the proof is right, and complete given prop:ppcm_Cauchy once five points are written (Causal.SingularCBG.CBG_of_hasOverExtensions). (1) There is at most one morphism over M₀ between two extensions, by rigidity: this makes the family a directed system, with no cocycle to check. (2) Up to isomorphism the extensions form a set (rem:CBG_manquant (ii)). (3) The maps are open embeddings, and two points of the limit lie in one extension: hence Hausdorff, which a directed limit of Hausdorff spaces is not in general. (4) The limit is globally hyperbolic: the text does not say it, and « Cauchy embedding » (l.1858) asks it; an extension is causally convex in a larger one, so its diamonds are those of the limit. (5) It is second countable (rem:CBG_manquant (i)). A text is proposed in lean-causal/campaign/T-loc-singular-cbg-limit/AUDIT-1.json (`paragraph`). The library has also another proof, by Sbierski's gluing of all small extensions along their largest common sub-extensions (maxGlueData, mcghd_cocycle).\"",
+   "note": "the first finding said that the limit « is not argued » and that the library replaces it; it is now proved as printed"
+  }
+ ],
+ "paragraph": "\\begin{proof}[Proof of Theorem \\ref{theo:CBG}]\nThe Cauchy extensions of $M_0$ are second countable, so up to isomorphism they form a set. By rigidity (Remark \\ref{rem:CBG_analytique}) there is at most one morphism between two of them that commutes with the embeddings of $M_0$; and by\nProposition \\ref{prop:ppcm_Cauchy} any two of them admit a common over-extension. They therefore form a directed system, whose maps are Cauchy embeddings, hence open. Let $\\overline{M_0}$ be its inductive limit. It is the union of the\nextensions, each of which is open in it.\n\nTwo points of $\\overline{M_0}$ lie in one extension, so $\\overline{M_0}$ is Hausdorff; it is connected, and it carries the $\\mass{\\geq0}$-structure of the extensions. A compact causal curve of $\\overline{M_0}$ also lies in one extension. The image of\na Cauchy embedding is causally convex, so an extension containing $p$ and $q$ contains $J_{\\overline{M_0}}(p,q)$, which is therefore compact; and $\\overline{M_0}$ is causal, as the extensions are. Thus $\\overline{M_0}$ is globally hyperbolic. Let\n$\\Sigma_0$ be a Cauchy surface of $M_0$. An inextensible causal curve of $\\overline{M_0}$ meets an extension, when it meets it, along an inextensible causal curve of that extension, so it meets the image of $\\Sigma_0$ exactly once:\n$M_0\\rightarrow \\overline{M_0}$ is a Cauchy embedding.\n\nMoreover $\\overline{M_0}$ is second countable. Its regular part is a connected flat manifold, hence is second countable; each connected component of its singular locus is a line, which meets the image of $\\Sigma_0$ in exactly one point, and these\npoints form a discrete subset of a second countable space, so there are countably many of these lines.\n\nFinally every Cauchy extension of $M_0$ embeds in $\\overline{M_0}$ by a unique morphism commuting with the embeddings of $M_0$. By uniqueness, such a morphism from $\\overline{M_0}$ to a Cauchy extension is an isomorphism: $\\overline{M_0}$ is\nmaximal, and every maximal Cauchy extension is equivalent to it.\n\\end{proof}\n",
+ "paragraph_check": [
+  {
+   "sentence": "second countable, so a set",
+   "by": "exists_skeleton, CauchyExtension.secondCountable",
+   "status": "Lean"
+  },
+  {
+   "sentence": "at most one morphism; directed; the maps are open",
+   "by": "CauchyExtension.IsHom.unique, skeletonSystem, Arrow.isOpenEmbedding, Arrow.isMassCauchyEmbedding",
+   "status": "Lean"
+  },
+  {
+   "sentence": "union of open extensions",
+   "by": "DirectedSystem.exists_ι, isOpenEmbedding_ι",
+   "status": "Lean"
+  },
+  {
+   "sentence": "Hausdorff, connected, structure",
+   "by": "t2Space, connectedSpace, str, covered",
+   "status": "Lean"
+  },
+  {
+   "sentence": "a compact causal curve lies in one extension",
+   "by": "by hand: a compact set in a directed union of open sets. In Lean a relation of the limit is one of a member (exists_le), which is what is used",
+   "status": "by hand"
+  },
+  {
+   "sentence": "causally convex, diamonds, causal, globally hyperbolic",
+   "by": "rel_iff_arrow, diamond_ι, globallyHyperbolic",
+   "status": "Lean"
+  },
+  {
+   "sentence": "an inextensible causal curve meets an extension along an inextensible one",
+   "by": "by hand: by causal convexity the trace is an interval of the curve; an end point of it in the extension would be interior to the trace, or an end point of the whole curve. The curve meets some extension, so it meets the image of Σ₀, which is in all of them. In Lean the conclusion is isCauchySurface",
+   "status": "by hand; the conclusion in Lean"
+  },
+  {
+   "sentence": "regular part, singular lines, second countable",
+   "by": "SingularRowsSecondCountable (secondCountableTopology_reg, existsUnique_mem_component_inter, countable_sing_inter, countable_components), DirectedSystem.secondCountable",
+   "status": "Lean"
+  },
+  {
+   "sentence": "embeds by a unique morphism",
+   "by": "exists_embedding_limit",
+   "status": "Lean"
+  },
+  {
+   "sentence": "maximal, unique up to equivalence",
+   "by": "DirectedSystem.isMaximal, unique_of_isMaximal",
+   "status": "Lean"
+  }
+ ],
+ "oq_notes": {
+  "OQ-219": "2026-12-28, on (1): the last proof of § 4 is now in Lean as printed, by the inductive limit (Causal.SingularCBG.CBG_of_hasOverExtensions), with the second countability and the small skeleton in it. A text for this proof is proposed, four short paragraphs, which contains both points. If the author takes it, rem:CBG_manquant has no point left and can be left out; if he keeps the short proof, the remark is to be rewritten as recommended. The choice is the author's. Part (2) is not changed by this."
+ },
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-cbg-limit",
+   "note": "Done after graduation. More than was asked: the planner expected a consequence of the theorem; it is a second proof, from the existence of common over-extensions. No row changes status."
+  },
+  {
+   "target": "T-pub-ett-insertions",
+   "note": "Add `paragraph` of this audit to the texts to insert; the author chooses with OQ-219 (1)."
+  },
+  {
+   "target": "new, optional",
+   "note": "DirectedSystem uses of the model only rigidity, open injective morphisms, the gluing of structures and second countability from a Cauchy surface: it could be stated over Causal.CBG.Geometry. No use for it today."
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes, ett_curation, in sequence. To be applied after the commit of T-loc-singular-two-lines, which was not in git log when this was written: one anchor, the kb row 0422, is a line that it adds. The others are found once before and after it. The two-lines commit puts row 0422 before row 0421 in the index; the order of the rows is cosmetic.",
+ "simulation": "On a copy where the lists of T-loc-singular-two-lines (its AUDIT-1.json) were applied first: every old text found once. On the tree of today, with an overlay of the oleans: the three modules and the root Causal compile with warnings as errors; ledger check and restate check ett pass; no row changes status, theo:CBG stays closed in bucket A.",
+ "not_run": [
+  "the gates on the tree"
+ ]
+}

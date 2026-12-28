@@ -1,0 +1,118 @@
+{
+ "package": "T-loc-singular-cbg-limit",
+ "target": "T-loc-singular-cbg-limit",
+ "files": [
+  "scaffold/CausalScaffold/SingularCBGLimit.lean",
+  "scaffold/CausalScaffold/SingularCBGLimit/Space.lean",
+  "scaffold/CausalScaffold/SingularCBGLimit/Structure.lean",
+  "campaign/T-loc-singular-cbg-limit/Probe.lean",
+  "campaign/T-loc-singular-cbg-limit/paragraph.tex"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:CBG",
+   "tex_lines": [
+    1884,
+    1888
+   ],
+   "status": "already marked; a second, independent proof, by the printed route of ETT.tex:2335-2341",
+   "marked": false,
+   "decls": [
+    "Causal.SingularCBG.CBG_of_hasOverExtensions",
+    "Causal.SingularCBG.exists_maximal_cauchyExtension_limit"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": []
+  }
+ ],
+ "target_statements": [
+  {
+   "clause": "any two Cauchy extensions admit a common over-extension",
+   "decl": "Causal.SingularCBG.hasOverExtensions",
+   "status": "proved"
+  },
+  {
+   "clause": "the family is directed, and is a set (small skeleton)",
+   "decl": "Causal.SingularCBG.skeletonSystem, Causal.SingularCBG.exists_skeleton",
+   "status": "proved"
+  },
+  {
+   "clause": "inductive limit as a topological space, universal property for maps to any space",
+   "decl": "Causal.SingularCBG.DirectedSystem.existsUnique_desc",
+   "status": "proved"
+  },
+  {
+   "clause": "Hausdorff",
+   "decl": "Causal.SingularCBG.DirectedSystem.t2Space",
+   "status": "proved, directly from directedness"
+  },
+  {
+   "clause": "carries the structure; universal property for a.e. morphisms",
+   "decl": "Causal.SingularCBG.DirectedSystem.covered, Causal.SingularCBG.DirectedSystem.isAEMorphism_desc",
+   "status": "proved, directly"
+  },
+  {
+   "clause": "globally hyperbolic (not said in the text)",
+   "decl": "Causal.SingularCBG.DirectedSystem.globallyHyperbolic",
+   "status": "proved, directly"
+  },
+  {
+   "clause": "the natural map is a Cauchy embedding",
+   "decl": "Causal.SingularCBG.DirectedSystem.isCauchySurface, Causal.SingularCBG.DirectedSystem.limitExt",
+   "status": "proved, directly"
+  },
+  {
+   "clause": "second countable",
+   "decl": "Causal.SingularCBG.DirectedSystem.secondCountable",
+   "status": "proved, from the Cauchy surface of M₀"
+  },
+  {
+   "clause": "maximal; unique up to equivalence",
+   "decl": "Causal.SingularCBG.DirectedSystem.isMaximal, Causal.SingularCBG.DirectedSystem.unique_of_isMaximal, Causal.SingularCBG.DirectedSystem.isUniversal",
+   "status": "proved"
+  }
+ ],
+ "independence": "Checked in the environment (Probe.lean): CBG_of_hasOverExtensions uses neither Causal.CBG.cbg nor ppcmOver; exists_maximal_cauchyExtension_limit uses ppcmOver and not cbg, nor IsHom.injective.",
+ "what_the_text_must_add": [
+  "at most one morphism over M₀ between two extensions (rigidity), and they are open embeddings: without it « directed » does not make the family a directed system",
+  "the extensions form a set up to isomorphism (from second countability of each)",
+  "finitely many points, and a causal segment, lie in one extension",
+  "an extension is causally convex in a larger one: hence global hyperbolicity, which the printed proof does not mention, and the Cauchy surface",
+  "second countability, from the Cauchy surface of M₀"
+ ],
+ "findings": [
+  "ETT.tex:2335-2341 is right, and complete given prop:ppcm_Cauchy once the five points above are written. It does not say that the limit is globally hyperbolic, which « Cauchy embedding » (ETT.tex:1858) asks."
+ ],
+ "questions": [],
+ "not_claimed": [
+  "the printed proof of prop:ppcm_Cauchy (ETT.tex:2274-2330): hasOverExtensions rests on the restart at a corresponding point",
+  "« every compact subset of the limit lies in one member »: true by hand; Lean uses finite chains of relations instead",
+  "a category, or mathlib's colimit API"
+ ],
+ "extra_decls": [
+  "Causal.SingularCBG.CauchyExtension.Arrow.isMassCauchyEmbedding",
+  "Causal.SingularCBG.DirectedSystem.diamond_ι",
+  "Causal.SingularCBG.DirectedSystem.exists_le",
+  "Causal.SingularCBG.CauchyExtension.IsHom.symm_homeomorph"
+ ],
+ "kb_proposals": [
+  "0423 | technique | The inductive limit of a directed family of extensions, by hand. **The system**: arrows are injective morphisms over M₀, unique by rigidity; store only « any two have arrows to a third ». No functor, no order on the index: identify (i,x) and (j,y) when they agree in some k; uniqueness of arrows gives transitivity, and that the relation is read in any common k (`Rel.eq`). **What directedness gives for nothing**: Hausdorff (two points in one piece), the structure (`exists_massStr_of_charts`, changes read in a third), `≤` (a chain is finite: `transGen_of_le_iSup`), diamonds, the Cauchy surface (`isCauchySurfaceOn_iSup_of_isAcausalOn`). **Order**: Cauchy surface first, second countability after it; do convexity in a member, which is second countable, never in the limit. **Smallness**: index by structures on subsets of `Set ℕ`, a type in the universe of M₀, and not by all the extensions. **« Does proof A use theorem B? »**: walk `getUsedConstantsAsSet` from A in the probe; imports say nothing. `IsHom.injective` of this library uses `theo:CBG`, so ask injectivity in the arrows."
+ ],
+ "ladder_proposals": [
+  "none"
+ ],
+ "curation_proposals": [
+  "theo:CBG: add exists_maximal_cauchyExtension_limit to its decls, as the printed route",
+  "rem:CBG_manquant: with paragraph.tex in the paper the remark is without object"
+ ],
+ "notes": "Layer 3. The space (Space.lean) uses of the model only rigidity and that injective morphisms are open."
+}

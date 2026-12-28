@@ -425,3 +425,4 @@ rediscover. One fact per entry.
 | [0420](entries/0420-rows-of-a-paper-over-a-bundled-dictionary.md) | pattern | Rows of a paper over a bundled dictionary: printed objects, two maps that are inverse by `rfl`, one line per row |
 | [0421](entries/0421-points-without-chronological-past-are-added-below.md) | pattern | Points without chronological past are only added below: descent, and how to enlarge a development by them |
 | [0422](entries/0422-two-kinds-of-singular-points-by-a-branched-cover.md) | technique | An example with two kinds of singular points: a branched cover, not a gluing |
+| [0423](entries/0423-the-inductive-limit-of-a-directed-family-of-extensions.md) | pattern | The inductive limit of a directed family of extensions, by hand: what directedness gives, and in which order |
