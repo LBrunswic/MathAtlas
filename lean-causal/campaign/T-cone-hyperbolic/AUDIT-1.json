@@ -1,0 +1,209 @@
+{
+ "target": "T-cone-hyperbolic",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Faithful to Bernard-Suhr, § 1.1, and the comparison with ETT's global hyperbolicity is right in both directions, with the right hypothesis and a right counterexample. Clean once `edits` are applied: docstrings only. The closer's plan for T-cone-limit-enlargements is right on paper, and better than the roadmap's; two precisions make it serve the stability.",
+ "labels": [],
+ "against_the_source": {
+  "IsHyperbolic": "(GH1): causal and no singular point; (GH2): J(K, K') compact. The three fields say this. « Causal » is antisymmetry of ≤, and isCausal_iff proves that it is « every closed causal curve is constant », the paper's words. Empty cones allowed, as there; « globally hyperbolic » of the paper adds (GH0), nowhere empty: said in SCOPE. The open cones play no part.",
+  "proposition_1_6": "compactJ_of_causallyCompact: (GH3) gives (GH2) when the open cones are nowhere empty, full cones allowed and causality not asked, as in the paper; by a cover with diamonds and not by a flow. More: tarentin is enough.",
+  "lemma_5_11": "The paper closes each J(x). CompactJ.isClosed_le closes ≤ in M × M: x is in the closure of J(K, K'), for K, K' compact near x and y, hence related to a point of K'; then J⁺(x) is closed. Checked by hand. Locally compact Hausdorff, nothing else.",
+  "remark_after_theorem_3": "The paper's example is recurrence. The closer's is simpler and right: horizontal half lines on the plane less the origin. J(p, q) is a segment or empty, so compact; between the segments {-1} × [-1, 1] and {1} × [-1, 1], J is the square less its horizontal axis, not closed. No empty cone and no full cone. So tarentin cannot be dropped."
+ },
+ "checks": {
+  "equivalences": "isHyperbolic_iff_globallyHyperbolic asks a tarentin D with the same ≤ on M (HasOrder), its ≪ free. One way needs nothing. ConePair.isHyperbolic_iff: nowhere empty open cones give tarentin. Right.",
+  "E_ge0": "singularField_isHyperbolic_iff: M Hausdorff, no countability, BTZ points and massive lines included, for C the causality of record. It uses hull_le_iff (same ≤), hull_isRegular, and tarentin of C with its own ≪, not an open cone inside the hull: there is none on a BTZ line. In the cylindrical smooth structure, as said; in another the hull may have full cones.",
+  "exists_exhaustion": "Right, and K_0 is empty: convenient for T-cone-hyperbolic-stable, whose patched field then needs no care on K_0, and for the pieces of the time function.",
+  "exists_tendsto_of_chain": "Right: every term is below every limit point, so two limit points are related both ways, hence equal; in a compact set the sequence converges.",
+  "isHyperbolic_of_exhaustion": "Right, and it is the end of T-cone-hyperbolic-stable: ≤ closed, and J(K_i, K_i) in a compact set for each i.",
+  "layer": "Order reads a causality and mathlib only: ETT layer. Field: the cone layer. Example: a model. Singular: layer 3. No scaffold import but among themselves.",
+  "duplication": "CausallyCompact.isClosed_Jplus_singleton repeats a strict proof without « causal »: the strict theorem could be deduced from it later, not now, since it would rebuild most of the library. The case S closed, one point, is in CompactSlabsBase, another statement. Said in SCOPE. No name clash: the strict root compiles.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "plan_for_limit_enlargements": {
+  "judgment": "Right on paper, each part checked, and it replaces the arc length, the complete limit curve and Proposition 2.14 of the paper.",
+  "part_1": "Right. If for each n (a, b) is a limit of pairs joined by a step of D_n in chart i, choose one such pair near (a, b) for each n; the curves have a common Lipschitz constant (exists_reparam, with the one form and δ), a subsequence converges in the compact K ∩ closed B_i(2r), and the limit is a curve of C. « Full », ends at distance at least r, passes to the limit.",
+  "part_2": "Right. A failure gives, for each k, a curve of D_{n_k}, n_k ≥ k, with more than k steps. Along an ultrafilter the cutting points converge, with a constant chart for each index; for each n almost all k have n_k ≥ n, so each pair of consecutive limits is a limit of steps of every D_n: a full step of C. The limits form a chain of C in K, which converges; a chart used infinitely often has two consecutive points at distance at least r and both near the limit. Contradiction. Hyperbolicity is used only by ≤ closed and antisymmetric.",
+  "part_3": "Right. (ii): a closed curve which is not constant is not in one chart ball, where p increases strictly, so its first step is full; the limit gives x_0 ≤ x_1 ≤ x_0 with x_0 ≠ x_1. (iii): cut the curve at a point off int K_{i+1}, and take the limit of both halves.",
+  "does_the_bound_serve_the_stability": "Yes. The note of the audit of T-cone-enlargements spoke of « its bound » without saying which; a number of steps is what is needed. For the patched field D: a curve of D in K_{i+1} is at most 2(i+2) pieces, each in the compact F_j = K_{j+1} less int K_{j-1}, where D is in hull (E_{j-1}), so of at most N_j steps. A step of D in F_j is closed by part 1 for the constant sequence D. A chain of at most N closed relations in a compact set is a closed relation: ≤ of D is closed on K_i × K_i, hence on M × M, a limit pair being in some int K_i × int K_i.",
+  "what_to_change": [
+   "Ask the bound δ|w| ≤ l(w) over K only, not on the whole ball: D is in hull (E_{j-1}) off int K_{j-1} only, so the closed ball may meet points where it is not.",
+   "State part 1 for any sequence of closed fields decreasing to a closed field D, constant ones included, and any compact K. The closer says it for the constant case; the domain is what is missing.",
+   "The form for hull (Ω n), n ≥ n₀, needs no new version of eventually_form_nonneg: exists_norm_le_form for the one field hull (Ω n₀), n₀ from eventually_hull_subset with the open field « l > 0 near the point » (kb 0406).",
+   "The radius r depends on the chart: finitely many, take the r of each."
+  ],
+  "split": "As he says: (a) steps and part 1, (b) the bound, (c) the consequences."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeHyperbolic and Probe.lean as delivered. Then in /tmp, on an overlay of the built library: the four modules, Causal.Cone and Causal.lean at their final paths, with -DwarningAsError=true; Probe.lean again, with its import changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeHyperbolic/Field.lean, quotation of (GH1)",
+   "what": "« and that C does not have » is misquoted",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeHyperbolic/Order.lean",
+   "what": "no SCOPE; two near duplicates of strict statements not said; lines of ETT missing, in Field.lean and Singular.lean too",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeHyperbolic/Singular.lean, SCOPE",
+   "what": "what changes in another smooth structure was not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-hyperbolic/Probe.lean",
+   "what": "imports CausalScaffold.ConeHyperbolic, which disappears",
+   "fix": "replace that line by `import Causal.Model.ConeFieldHyperbolic` and `import Causal.Remarks.SingularConeHyperbolic` (compiled so), or delete the file"
+  }
+ ],
+ "lean_written_by_the_auditor": "None: docstrings and import lines only.",
+ "roadmap_notes": [
+  {
+   "target": "T-cone-limit-enlargements",
+   "words": 118,
+   "note": "2026-12-28 (audit of T-cone-hyperbolic), the plan: cover K by finitely many chart balls, a form each, δ|w| ≤ l(w) on the cones of hull (Ω n) over K, n ≥ n₀; a step is a curve in K and in one closed ball of radius 2r. (1) A limit of steps of closed fields decreasing to D is a step of D; state it for any compact K and such sequence, constant ones included, the bound asked over K only. (2) For n large a curve of hull (Ω n) in K has at most N steps: otherwise the limits form an endless chain, against IsHyperbolic.exists_tendsto_of_chain. (3) Hence limits of joined pairs, no closed curve, J(K_i, K_i) kept."
+  },
+  {
+   "target": "T-cone-hyperbolic-stable",
+   "note": "2026-12-28 (audit of T-cone-hyperbolic): the bound needed is a number of steps, not a length: the curves of the patched field D in K_{i+1} are cut into at most 2(i+2) pieces, each in F_j = K_{j+1} less the interior of K_{j-1}, where D is inside hull (E_{j-1}), so with at most N_j steps there; part (1) of T-cone-limit-enlargements for the constant sequence D and the compact F_j closes each step, and a composition of boundedly many closed relations in a compact set is closed; end with IsHyperbolic.exists_exhaustion (K_0 empty) and isHyperbolic_of_exhaustion."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Order.lean",
+   "old": "`def:globally_hyperbolic`, `prop:GH_Jferme`. Source",
+   "new": "`def:globally_hyperbolic` — `ETT.tex:995`, `prop:GH_Jferme` — `ETT.tex:1178`. Source"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Order.lean",
+   "old": "* `IsCausal.exists_tendsto_of_chain`: when `≤` is closed and antisymmetric, a chain `x_n ≤ x_{n+1}` in a compact set converges.\n",
+   "new": "* `IsCausal.exists_tendsto_of_chain`: when `≤` is closed and antisymmetric, a chain `x_n ≤ x_{n+1}` in a compact set converges.\n\n## SCOPE (disclosed)\n\n* The exhaustion made here starts with the empty set.\n* `CausallyCompact.isClosed_Jplus_singleton` is `GloballyHyperbolic.isClosed_Jplus_singleton`, whose proof does not use « causal »; both are kept.\n* On a tarentin globally hyperbolic Hausdorff spacetime, `CBG.isCompact_Jplus_inter_Jminus_of_isCompact` treats `J⁺(S) ∩ J⁻(p)` for a closed `S`; here both sides are compact.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Field.lean",
+   "old": "No label of ETT is certified; cited: `def:globally_hyperbolic`. Source",
+   "new": "No label of ETT is certified; cited: `def:globally_hyperbolic` — `ETT.tex:995`. Source"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Field.lean",
+   "old": "are constant, and C does not have singular points.\n",
+   "new": "are constant, and that C does not have\n> singular points.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Singular.lean",
+   "old": "cited: `def:globally_hyperbolic`, `defi:causal_E0`",
+   "new": "cited: `def:globally_hyperbolic` — `ETT.tex:995`, `defi:causal_E0`"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Singular.lean",
+   "old": "* The smooth structure is the cylindrical one, as in `Causal.Remarks.SingularCone`.\n",
+   "new": "* The smooth structure is the cylindrical one, as in `Causal.Remarks.SingularCone`. In others the hull may have full cones on the lines, and is not hyperbolic then; global hyperbolicity does not\n  depend on it.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Field.lean",
+   "old": "import CausalScaffold.ConeHyperbolic.Order\n",
+   "new": "import Causal.CompactJ\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Example.lean",
+   "old": "import CausalScaffold.ConeHyperbolic.Field\n",
+   "new": "import Causal.Cone.Hyperbolic\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Singular.lean",
+   "old": "import CausalScaffold.ConeHyperbolic.Field\n",
+   "new": "import Causal.Cone.Hyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Step.Strict\n",
+   "new": "import Causal.Cone.Step.Strict\nimport Causal.Cone.Hyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`T-cone-step-function`: the layer",
+   "new": "`T-cone-step-function`, `T-cone-hyperbolic`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Step.Strict` | `df > 0` on the cones: `f` increases strictly along `≤`; `df ≥ |dρ|`: `f` controls `ρ` |\n",
+   "new": "| `Cone.Step.Strict` | `df > 0` on the cones: `f` increases strictly along `≤`; `df ≥ |dρ|`: `f` controls `ρ` |\n| `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "cones that jump, and a singular field where local closedness fails;\n",
+   "new": "cones that jump, and a singular field where local closedness fails;\n`Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Step.Strict\n",
+   "new": "import Causal.Cone.Step.Strict\nimport Causal.CompactJ\nimport Causal.Cone.Hyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.ConeFieldStep\n",
+   "new": "import Causal.Model.ConeFieldStep\nimport Causal.Model.ConeFieldHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularCone\n",
+   "new": "import Causal.Remarks.SingularCone\nimport Causal.Remarks.SingularConeHyperbolic\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Step.Slope`, `.Step.Cap`, `.Step.FutureSet`, `.Step.Compact`, `.Step.Strict`, `Causal.Model.ConeFieldStep` | — | ETT programme, the layer of cone field causality (T-cone-step-function), on a Hausdorff, paracompact manifold of finite dimension and class `C^n`, `1 ≤ n ≤ ∞`: `C` a closed cone field inside an open one, `A` a set which contains its chronological future for the open one; a `C^n` function to `[0, 1]`, `1` on `A`, `0` off a neighbourhood of its boundary, with `df ≥ 0` on `C` (`IsFutureSet.exists_step`), strict at a point near `A` (`exists_step_strict`; not possible for every neighbourhood, `exists_not_strict_step`); a `C^n` function with `df ≥ 0` on `C`, `0` on a compact `K`, strict on a compact `L` off `J⁺(K) ∩ J⁻(K)` (`exists_rising_off_hull`), the piece of a Cauchy time function; `df > 0` on `C` gives a strict increase along `≤` (`lt_of_coneLe_of_incAt`); in place of Bernard–Suhr, arXiv 1512.08410, Propositions 4.1 and 5.1, by the method of `GX.TimeStep` (lean-gx); instance: Minkowski's cones; nothing marked; 2026-12-28 |\n",
+   "new": "| `Causal.Cone.Step.Slope`, `.Step.Cap`, `.Step.FutureSet`, `.Step.Compact`, `.Step.Strict`, `Causal.Model.ConeFieldStep` | — | ETT programme, the layer of cone field causality (T-cone-step-function), on a Hausdorff, paracompact manifold of finite dimension and class `C^n`, `1 ≤ n ≤ ∞`: `C` a closed cone field inside an open one, `A` a set which contains its chronological future for the open one; a `C^n` function to `[0, 1]`, `1` on `A`, `0` off a neighbourhood of its boundary, with `df ≥ 0` on `C` (`IsFutureSet.exists_step`), strict at a point near `A` (`exists_step_strict`; not possible for every neighbourhood, `exists_not_strict_step`); a `C^n` function with `df ≥ 0` on `C`, `0` on a compact `K`, strict on a compact `L` off `J⁺(K) ∩ J⁻(K)` (`exists_rising_off_hull`), the piece of a Cauchy time function; `df > 0` on `C` gives a strict increase along `≤` (`lt_of_coneLe_of_incAt`); in place of Bernard–Suhr, arXiv 1512.08410, Propositions 4.1 and 5.1, by the method of `GX.TimeStep` (lean-gx); instance: Minkowski's cones; nothing marked; 2026-12-28 |\n| `Causal.CompactJ`, `Causal.Cone.Hyperbolic`, `Causal.Model.ConeFieldHyperbolic`, `Causal.Remarks.SingularConeHyperbolic` | — | ETT programme, layer 1 and the layer of cone field causality (T-cone-hyperbolic): `J(K, K')` compact for compact `K`, `K'` (`Causality.CompactJ`) closes `≤` with no causality and no tarentin, and follows from compact diamonds on a tarentin Hausdorff spacetime (`Causality.CausallyCompact.compactJ`); an exhaustion with `J(K_i, K_i)` inside `K_{i+1}`, and the limit of a chain in a compact set; hyperbolic closed cone fields (Bernard–Suhr, arXiv 1512.08410, § 1.1, `ClosedConeField.IsHyperbolic`), the same as no full cone and globally hyperbolic when the open cones are nowhere empty (`ConePair.isHyperbolic_iff`) and on every Hausdorff `E_{≥0}`-manifold, BTZ points included (`SingularCone.singularField_isHyperbolic_iff`); not without tarentin (`originless_globallyHyperbolic_not_isHyperbolic`); cites, unmarked: `def:globally_hyperbolic`, `prop:GH_Jferme`, `defi:causal_E0`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0406](entries/0406-enlargements-of-a-cone-field.md) | pattern | Enlargements of a closed cone field: intersect, do not add; and patch over an exhaustion |\n",
+   "new": "| [0406](entries/0406-enlargements-of-a-cone-field.md) | pattern | Enlargements of a closed cone field: intersect, do not add; and patch over an exhaustion |\n| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Order.lean",
+   "to": "lean-causal/Causal/CompactJ.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Field.lean",
+   "to": "lean-causal/Causal/Cone/Hyperbolic.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Example.lean",
+   "to": "lean-causal/Causal/Model/ConeFieldHyperbolic.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic/Singular.lean",
+   "to": "lean-causal/Causal/Remarks/SingularConeHyperbolic.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0408-hyperbolic-cone-fields.md",
+   "content": "---\nid: 0408\ntitle: \"Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.CompactJ` (layer 1), `Causal.Cone.Hyperbolic`, `Causal.Remarks.SingularConeHyperbolic`. `ClosedConeField.IsHyperbolic` (Bernard–Suhr, § 1.1): no full cone, causal, `J(K, K')` compact (`Causality.CompactJ`). It reads the closed\ncones only, and empty cones are allowed.\n\n**Against ETT's global hyperbolicity** (causal, `J(p, q)` compact). Hyperbolic gives it for any causality with the same `≤` (`HasOrder`, whatever its `≪`). The converse asks for tarentin (`isHyperbolic_iff_globallyHyperbolic`), which holds\nwhen the open cones are nowhere empty and on every `E_{≥0}`-manifold, BTZ line included. Without it, it fails: the horizontal half lines on the plane less the origin.\n\n**`CompactJ` closes `≤`** on a locally compact Hausdorff space, with no causality and no tarentin (`CompactJ.isClosed_le`). To prove `CompactJ`: `≤` closed, and `J(K_i, K_i)` in a compact set for an exhaustion\n(`isHyperbolic_of_exhaustion`).\n\n**A chain in place of a long curve.** With `≤` closed and antisymmetric, `x_n ≤ x_{n+1}` in a compact set converges (`IsCausal.exists_tendsto_of_chain`). So a chain with steps of a fixed size cannot be endless: this bounds the number of\nsteps of the causal curves of a compact set, with no arc length and no complete limit curve.\n\n**Pitfall.** Causal and no closed curve are not enough for such a bound: an irrational flow on the torus is causal, and its `≤` is not closed.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeHyperbolic.lean",
+   "why": "a list of modules; Field is listed in Causal/Cone.lean, the others are elsewhere"
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes. Every `old` was checked to occur exactly once, in this order, on the present files. The row 0408 is anchored on 0406, the last one present: if 0407 is added first, put 0408 after it.",
+ "not_run": [
+  "no lake build of the package after graduation, no make check"
+ ]
+}

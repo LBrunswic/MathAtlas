@@ -494,12 +494,15 @@ import Causal.Cone.Step.Cap
 import Causal.Cone.Step.FutureSet
 import Causal.Cone.Step.Compact
 import Causal.Cone.Step.Strict
+import Causal.CompactJ
+import Causal.Cone.Hyperbolic
 import Causal.Cone
 import Causal.InteriorChronology
 import Causal.Model.ConeFieldConstant
 import Causal.Model.ConeFieldInterior
 import Causal.Model.ConeFieldClosed
 import Causal.Model.ConeFieldStep
+import Causal.Model.ConeFieldHyperbolic
 import Causal.Remarks.SingularCone.Model
 import Causal.Remarks.SingularCone.Flat
 import Causal.Remarks.SingularCone.Order
@@ -507,6 +510,7 @@ import Causal.Remarks.SingularCone.Time
 import Causal.Remarks.SingularCone.Misner
 import Causal.Remarks.SingularCone.Manifold
 import Causal.Remarks.SingularCone
+import Causal.Remarks.SingularConeHyperbolic
 import Causal.SingularClosure
 import Causal.SingularClosure.Chronology
 import Causal.Remarks.SingularClosure.Manifolds

@@ -1,0 +1,94 @@
+{
+ "package": "T-cone-hyperbolic",
+ "target": "T-cone-hyperbolic",
+ "files": [
+  "scaffold/CausalScaffold/ConeHyperbolic.lean",
+  "scaffold/CausalScaffold/ConeHyperbolic/Order.lean",
+  "scaffold/CausalScaffold/ConeHyperbolic/Field.lean",
+  "scaffold/CausalScaffold/ConeHyperbolic/Example.lean",
+  "scaffold/CausalScaffold/ConeHyperbolic/Singular.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "main": [
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic",
+   "says": "no full cone; <= of the causal curves antisymmetric; J(K, K') compact for compact K, K'. No open cone in the definition"
+  },
+  {
+   "decl": "Causal.ClosedConeField.isCausal_iff",
+   "says": "antisymmetric iff every closed causal curve is constant, the words of the paper"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.globallyHyperbolic",
+   "says": "hyperbolic gives ETT's GloballyHyperbolic for every causality with the order of C (HasOrder)"
+  },
+  {
+   "decl": "Causal.ClosedConeField.isHyperbolic_iff_globallyHyperbolic",
+   "says": "M Hausdorff, D a tarentin causality with the order of C: hyperbolic iff no full cone and D globally hyperbolic"
+  },
+  {
+   "decl": "Causal.ConePair.compactJ_of_causallyCompact",
+   "says": "Bernard-Suhr Proposition 1.6: open cones nowhere empty, J(p, q) compact gives J(K, K') compact; no causality, full cones allowed, no flow"
+  },
+  {
+   "decl": "Causal.ConePair.isHyperbolic_iff",
+   "says": "open cones nowhere empty: hyperbolic iff no full cone and globally hyperbolic"
+  },
+  {
+   "decl": "Causal.Causality.CompactJ.isClosed_le",
+   "says": "J(K, K') compact closes <= in M x M, M Hausdorff and locally compact (the paper, Lemma 5.11, closes each J(x))"
+  },
+  {
+   "decl": "Causal.originless_globallyHyperbolic_not_isHyperbolic",
+   "says": "globally hyperbolic and not hyperbolic: the horizontal half lines on the plane less the origin"
+  },
+  {
+   "decl": "Causal.SingularCone.singularField_isHyperbolic_iff",
+   "says": "Hausdorff E>=0-manifold, BTZ points included: the hull field is hyperbolic iff the spacetime is globally hyperbolic"
+  },
+  {
+   "decl": "Causal.SingularCone.modelField_isHyperbolic",
+   "says": "the field of every model E_kappa, kappa >= 0, is hyperbolic"
+  }
+ ],
+ "for_the_next_targets": {
+  "exists_exhaustion": "a CompactExhaustion with J(K_i, K_i) inside int K_{i+1} (T-cone-hyperbolic-stable, T-cone-smooth-cauchy-time)",
+  "exists_tendsto_of_chain": "a chain x_n <= x_{n+1} in a compact set converges: the order step of the bound in T-cone-limit-enlargements",
+  "isHyperbolic_of_exhaustion / isHyperbolic_iff": "criterion for the end of T-cone-hyperbolic-stable: no full cone, causal, <= closed, J(K_i, K_i) in a compact set",
+  "reverse": "time reversal"
+ },
+ "btz": "Covered. The definition reads the closed cones only; the comparison asks for a tarentin causality with the same <=, not for an open cone field inside the hull, and E>=0-manifolds are tarentin with their own <<. The hull has no empty cone, so its enlargements are nowhere empty, on the BTZ line too.",
+ "findings": [
+  "The roadmap names the irrational flow of the torus for the failure of (GH3) => (GH2); the plane less the origin with horizontal half lines is simpler and needs no recurrence. The paper says that any field with non trivial recurrence does; it does not say that recurrence is needed."
+ ],
+ "questions": [],
+ "view_of_T-cone-limit-enlargements": {
+  "status": "by hand, nothing compiled",
+  "idea": "Count steps, do not follow long curves. No arc length, no complete curve, no diagonal extraction.",
+  "setting": "C hyperbolic, D_n = hull (Ω n), K compact. Finitely many charts i with forms l_i: delta |w| <= l_i(w) on the cones of D_n, n >= n_0, over a ball B_i(2r) of the chart; the B_i(r) cover K. The norm bound for D_n and n large is exists_norm_le_form with a sequence: a small extension of eventually_form_nonneg.",
+  "step": "a STEP of D in chart i is a D-curve in K and in the closed B_i(2r); it is FULL if its ends are at distance >= r in the chart. A curve in K is cut greedily: start in some B_i(r), stop at the first exit from B_i(2r). All steps but the last are full.",
+  "part_1_one_step_limit": "if for every n the pair (a, b) is in the closure of the pairs joined by a step of D_n in chart i, then a step of C in chart i joins a to b. This is the proof of exists_opens_closure_coneLe with D_n in place of C (exists_reparam, exists_subseq_of_lipschitzOnWith, of_tendsto_of_equiLipschitz). Stated with closures, it asks no sequence of its users.",
+  "part_2_bound": "there are N and n_0 such that every D_n-curve in K, n >= n_0, is cut into at most N steps. Otherwise there are curves of D_{n_k}, n_k -> infinity, with at least k full steps; along an ultrafilter their cutting points x^k_j converge to x_j for every j, the charts being constant for each j. By part 1, x_j <= x_{j+1} in C, at distance >= r in a chart. IsHyperbolic.exists_tendsto_of_chain makes x_j converge; one chart occurs infinitely often, and there two consecutive points stay r apart: contradiction. This is where hyperbolic is used, and only through that lemma: <= closed and antisymmetric.",
+  "part_3_consequences": "(i) limits of pairs joined in K by D_n-curves are joined in K by a C-curve (at most N steps, each by part 1). (ii) For n large no non-constant closed D_n-curve in K: it has a full step, and the limit would be a closed C-chain with x_0 ≠ x_1. (iii) What stability uses: J_C(K_i, K_i) in the interior of L gives the same for the D_n-curves of K, n large, from (i) applied to both halves of a curve.",
+  "split": "(a) steps and part 1, 300 lines; (b) part 2, 250 lines; (c) part 3, 150 lines. (a) can start now; state it for a sequence D_n decreasing to C, the constant sequence included: T-cone-hyperbolic-stable needs the constant case for the patched field, whose curves are made of boundedly many steps.",
+  "statement_for_stability": "Give the bound as a relation, not as a length: « joined by a D_n-curve in K » implies « joined by a chain of at most N steps of D_n »; the converse is concatenation."
+ },
+ "kb_proposals": [
+  {
+   "number": "0408",
+   "title": "Hyperbolic cone fields and global hyperbolicity",
+   "text": "`ClosedConeField.IsHyperbolic` (Bernard-Suhr): no full cone, causal, `J(K, K')` compact (`Causality.CompactJ`). It reads the closed cones only. It gives ETT's `GloballyHyperbolic`, for any causality with the same `<=` (`HasOrder`). The converse asks for tarentin (`isHyperbolic_iff_globallyHyperbolic`), which holds when the open cones are nowhere empty (`ConePair.isHyperbolic_iff`) and on every E>=0-manifold, BTZ line included (`SingularCone.singularField_isHyperbolic_iff`). Without it, it fails: horizontal half lines on the plane less the origin (`originless_globallyHyperbolic_not_isHyperbolic`). `CompactJ` closes `<=` with no causality and no tarentin, on a Hausdorff, locally compact space. In a compact set a chain converges (`IsHyperbolic.exists_tendsto_of_chain`): use it in place of a limit of longer and longer curves."
+  }
+ ],
+ "ladder_proposals": [
+  "None as a node. Two edges, if CompactJ is wanted there: CompactJ and causal => globally_hyperbolic; globally_hyperbolic and tarentin => CompactJ (Hausdorff)."
+ ],
+ "notes": "Order imports Causal.GlobalHyperbolicity and mathlib only: layer 1. Field belongs in Causal/Cone, Example in Causal/Model, Singular in Causal/Remarks. The library has another Causality.CompactSlabs, about a Cauchy surface; hence the name CompactJ."
+}

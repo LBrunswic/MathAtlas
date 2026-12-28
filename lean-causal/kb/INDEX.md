@@ -409,3 +409,4 @@ rediscover. One fact per entry.
 | [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |
 | [0405](entries/0405-step-functions-of-a-cone-field.md) | pattern | Step functions of a cone field: exponential sums of linear forms, and which neighbourhood is chosen first |
 | [0406](entries/0406-enlargements-of-a-cone-field.md) | pattern | Enlargements of a closed cone field: intersect, do not add; and patch over an exhaustion |
+| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |
