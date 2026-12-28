@@ -3362,3 +3362,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - OQ-214 now says that the spacetime is not built by the surgery of § 7.
 - closure of bbs 52 of 68; no proof is left for the answers recommended.
 - next: a planning run
+
+## 2026-12-28 23:57 · plan (sixty-seventh of bbs)
+- roadmap-planner: N75 of papers/bbs/NOTES-3+1.md. No proof of the BBS paper waits, but three targets serve it whatever the answers: T-3p1-g0-not-onto (a space-like total momentum forms a black hole, compiled by the planner), T-bbs-s6-max-glue (towards the second paragraph of the uniqueness remark, l.2773-2779, a short route by hand), T-bbs-s7-pp-strongly-causal (« strongly causal » l.3198 proved, « convex » l.3196 refuted). btz: two rows are proved in general form in the library (T-btz-curation-general), three more by T-btz-isom-family. benzecri: eight rows proved and ruled since 2026-11-29 wait on their curation only (T-restate-held-curation): 140 to 148.
+- outside BBS, the author's answers that would release the most: OQ-93 (yamabe), T-btz-scope (btz), T-gfn-appendix-scope (gfnbounds), OQ-188 (ers).
+- next: (active) those three closers, and T-restate-held-curation by the master

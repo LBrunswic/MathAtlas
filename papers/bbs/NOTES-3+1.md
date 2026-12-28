@@ -13273,3 +13273,79 @@ Exact pairs for `registers/DECISIONS.md`, each old string found once.
 
 - **N68 § 1, first fact, is wrong** for « slice » closed, edgeless and acausal: `{t = t₀}` cuts an open part of a surgered spacetime in one. That some `M̂` have no slice through `p₀` stays true by hand, with the example of lean-gx/campaign/T-bbs-s7-example-slab/AUDIT-3.json (closed time-like curves near `p₀`).
 - T-bbs-s7-example-slab, T-bbs-s7-pp-domain and T-bbs-s7-pp-model are audited. « Convex » (l.3196) is false by hand for a surface with a boundary component; `bbsprop:pp` does not use it (T-bbs-s7-pp-domain, AUDIT-1).
+
+## N75 (2026-12-28) — with nothing left to prove for the answers recommended: a de Sitter region adjacent to a photon circle whose hyperbolic side does not develop onto `ℝP̃¹` ends in a black or white hole, compiled, which is the outcome column of Theorem G, hyperbolic and parabolic rows, tachyons allowed; the second paragraph of the uniqueness remark, l.2773–2779, has a short route without Zorn; « strongly causal », l.3198, is a computation of limits; what else would strengthen BBS, and what would not
+
+*The planner's entry (plan of 2026-12-28, sixty-seventh of BBS).
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` 3d897681. **[r]** is argued by hand; **[c]** is conjectured, sizes included; **[k]** was compiled by the planner outside the repository, 0 `sorry`, standard axioms, and is not audited (`/tmp/tmp.jrp4eThGlA/G0.lean`, 61 lines, sha256 `c6514b5d…`; `P2b.lean`, 28 lines, `af845ed7…`). No OQ row is decided here. No earlier entry is edited; § 1 replaces, in N9 § 7, « The outcome in T for this row needs G0 re-run with a parabolic degree-0 C […] That is not done here. »*
+
+### § 1. Theorem G, the outcome column
+
+N5 states G0 for « `C` hyperbolic of degree 0 from the hyperbolic side » and leaves its proof to that of `bbsprop:hyphyp`. The roadmap has kept Theorem G planned since because « wave W4 » was not built. It is built now, in the convention of record, and G0 falls out of it.
+
+**G0′ [k]** (`concl_of_not_surjective`, `black_hole`). `Σ` closed, connected, causal, `IsPositiveGlue`; `T` a de Sitter region, `H` a hyperbolic region of either sign, adjacent along a circle of photons `C`; the points of `T` of degree 2 over `dS²` have non-trivial holonomy (DEC-323). *If the developing map `D` of `C` from the side of `H` is not onto, then `T` is an open disc with exactly one BTZ-like point, or `∂T` is `C` and one extreme BTZ-like point.* Nothing is asked of `H`: it may be a disc.
+
+*Proof.* That of [l] `GX.HyphypTachyon.disc_or_concl`, stopped before its last line: if `T` has another end that is a circle, `D_S`, from the de Sitter side, is onto ([l] `TurnTachyon.turn_tachyon`), so `D` is ([l] `SideLocal.Hyps.surjective_of_positiveGlue`).
+
+**[k]** (`not_surjective_of_fixed`): `D (s + 1) = f (D s)`, `D` injective; if the lifted holonomy `f` has a fixed point, `D` is not onto. So one condition on the holonomy covers three cases: **hyperbolic of degree 0, parabolic of degree 0, and trivial of degree 0** (which does not occur on a circle).
+
+Consequences **[r]**.
+1. *The hyperbolic and the parabolic row of N5 have the same outcome*: a black hole, or an extreme one. With (F2), (F3) of N9, [scaffold] `TheoremGData.end_hyperbolic`, `end_parabolic`, the lifted holonomy of `C₋` has degree 0, hence a fixed point, as soon as `P_in` is not elliptic, `D₋` being a disc.
+2. *Tachyons in `T` do not matter for this.* N5 states the outcome « absent tachyons and photons in the adjacent T »; only the relation between the holonomies of the two ends (Theorem M) needs that.
+3. *Conjecture G of N4* is the contrapositive: if `T` reaches another hyperbolic region, `C₋` develops onto `ℝP̃¹`, its lifted holonomy has no fixed point; with (N), `P_in` is elliptic.
+4. (N) is used only to pass from `P_in` in `PSL(2, ℝ)` to the lift. G0′ itself does not use it.
+
+**An example that shows it** **[r]**, and is the simplest answer to « what do two particles do when their total momentum is space-like ? »: the double of the triangle of `HS²` with vertices `v₀ = (0, 1, 0)` in `dS²` and `v_± = (−cosh s, 0, ± sinh s)` in `ℍ²₋`, `s > 0`. The angles at `v_±` are `π/2`, so two particles of cone angle `π`; their half-turns have product a translation of length `4s`, hyperbolic; at `v₀` every direction in the triangle is past time-like, so `v₀` is one future BTZ-like point; there is no future hyperbolic region. It is a Gott pair, alone, in a causal positive sphere: **it forms a black hole**. In general every `v₀ ∈ dS²`, `v₁, v₂ ∈ ℍ²₋` independent will do, the planes through `v₀` and `v_i` being time-like. [l] `GX.HSTri.SideTriangle.double` is written for every such triangle, not only for that of l.2844.
+
+*Would be refuted* by a surface as in G0′ with `T` between two circles and `C` of degree 0 from the hyperbolic side. The torus of l.2162 is one, and has closed causal curves.
+
+### § 2. The second paragraph of the uniqueness remark
+
+[p] l.2773–2779: « the uniqueness of the maximal globally hyperbolic extension holds in the case of interactions, if one stipulates than no new interactions can be introduced. The point is to consider the maximal extension in the future of a Cauchy surface in the future of all interactions, and the maximal extension in the past of a Cauchy surface contained in the past of all interactions. »
+
+The hub has the maximal extension without interaction, with existence and uniqueness ([l] `exists_maximal_extension_unique`), and Cauchy surfaces with interactions ([l] `GX.CollisionCauchy.IsCauchySurfaceV`). The text's own indication then gives existence and uniqueness at once, **without Zorn, without countability, without an order on extensions with interactions** **[r]**.
+
+*Data.* `M` with interactions, Hausdorff; `S` a Cauchy surface of `M`; `U ⊇ S` open, a future set (no causal curve leaves it), without interaction, `S` Cauchy in `U`; `J⁺(S)` closed in `M`. Let `f : U → N` be the maximal extension of `(U, S)`.
+*The space.* `X = M ∪_U N⁺`, `N⁺ = f(U) ∪ I⁺_N(f S)`, open in `N`.
+- *Hausdorff.* Let `u_n ∈ U`, `u_n → x ∈ M ∖ U`, `f(u_n) → y ∈ N⁺ ∖ f(U)`. Then `y ∈ I⁺_N(f S)`, open, so `f(u_n)` is in it for large `n`; the curve from `f S` to `f(u_n)` stays in `f(U)`, causally convex ([l] `IsCauchyEmbeddingFor.mem_range_of_isCurve`); so `u_n ∈ J⁺(S)`, closed, and `x ∈ J⁺(S) ⊆ U`: absurd.
+- *`N⁺ ∖ f(U)` is a future set*: if `s < y ≤ z`, `s ∈ f S`, `z ∈ f(U)`, then `y ∈ f(U)` by convexity. So a causal curve of `X` is in `M` first, then in `N⁺` and does not come back; `S` is acausal in `X`.
+- *`S` meets every inextendible curve `c`.* If `c` is once in `M`, its part in `M` is inextendible in `M`. If not, `c ⊆ I⁺_N(f S)`; without a past end in `N`, it meets `f S` in the past, in `f(U)`; with one, the end is in `J⁺(f S) ⊆ N⁺`, and `c` is extendible in `X`.
+*The other side* is the same with the order reversed, from a Cauchy surface before the interactions.
+*Greatest.* Let `Y ⊇ M` be globally hyperbolic with the same Cauchy surfaces and no new interaction. `f_Y(U) ∪ I⁺_Y(S)` has no interaction, and `S` as a Cauchy surface; it embeds in `N`, `N` being above every extension; its future part goes in `N⁺`. So `Y` embeds in `X` over `M`. Hence `X` is maximal, and the only one.
+
+So with both surfaces, which the text presupposes, **the paragraph is a theorem**. It is left out today of what OQ-214 proposes to certify, point (2). With it, point (1) changes too: `M₁` has a maximal extension without interaction, `M₂` one without *new* interaction; both are maximal for « no new interaction », and not isometric over `N₀`, by [l] `no_common_extension`. What stays unproved is a maximal extension among *all*, where a `M̂₁` that stops at the light cone of a collision may be extended: Zorn, about four more proofs [c], and not needed for the remark.
+
+*To be found for the instance:* a Cauchy surface of the `M₂` of [l] `GX.BBS.CollisionGlue` before `p₀`. There the static time is common to the tube and to `C₀` ([l] `IsCollision.time_eq`), so for `M₁ = ℝ × HypPlaneCone θ` its level `−ε` should do. `J⁺(S)` is closed there: `K.target` is a neighbourhood of what is not in `N₀`, and does not meet `{τ ≥ 1}` ([l] `IsCollisionChart.low`).
+*Would be refuted* by `u_n` as above with `J⁺(S)` closed; without this hypothesis nothing is claimed.
+
+### § 3. « Strongly causal » (l.3198)
+
+[p] l.3196–3199: « there exists a convex domain Ω in AdS_{3,+} invariant under the action of π₁(S) and the quotient M=Ω/π₁(Σ) is a strongly causal manifold homeomorphic to S×ℝ ». The row `bbsprop:pp` leaves these words out.
+- *Convex: false* as soon as there is a boundary component, by hand (audit of T-bbs-s7-pp-domain). Two points near `v = (cosh a, 0, (sinh a, 0))` and `−v′`, `v′ = (cosh b, …)`, `a ≠ b`, on the two rays, have `B = −cosh(a − b) < −1`: one projective segment leaves `AdS`, the other joins `Ω` to `−Ω`. Short; worth a theorem, since it says that a printed sentence is false.
+- *Strongly causal: true*, by two facts **[r]**.
+ (i) If `x ≤ z` in `Ω` then `B(x, z) ≤ 1`. In `ũAdS₃`, `B(x, λ) > 0` is `|θ_x − θ_λ| < e(x)`, `e(x)` the angle on the hemisphere between `Y_x` and the boundary point of `λ`. So `d(x, z) ≤ Δθ < e(x) + e(z) ≤ 2π − d(x, z)`, the perimeter of a triangle of the sphere, **[k]** (`perim`); hence `cos Δθ ≤ cos d(x, z)`, **[k]**, which is `B ≤ 1` by [l] `kPolar_adsCover_le_one_iff`.
+ (ii) If `γ_n` are distinct, `x_n → x`, `z_n → z` in `Ω`, then `B(x_n, γ_n z_n) → +∞`. `h_l` and `h_r` are each discrete ([l] `IsComplete.finite_bounded`), so `A_n/‖A_n‖`, `B_n⁻¹/‖B_n‖` tend, along a subsequence, to matrices of determinant 0, and `ρ(γ_n)/(‖A_n‖‖B_n‖)` to `v ↦ B(μ, v) ν`, `μ`, `ν` null and not 0, both in the cone over `Λ` up to one sign, because `ρ(γ_n)` and `ρ(γ_n)⁻¹` keep this cone and `Λ` spans; so `B(μ, z) B(x, ν) > 0`, **[k]** (`key`).
+ Then a curve of `M` that comes back near `[x]` lifts from near `x` to near `γ x`; by (i), (ii) finitely many `γ` are possible; if `γ ≠ 1` occurs in every neighbourhood, `x ≤ γ x` in the limit, so `x ≤ γⁿ x` for every `n ≥ 1`, against (ii). `γ = 1` is the strong causality of `ũAdS₃`.
+- *Globally hyperbolic: no.* `E/⟨γ₀⟩` has a time-like infinity. The text does not say it.
+- *Homeomorphic to `S × ℝ`:* no Cauchy surface to split along; no route of one dispatch. Three or more [c]. Not advised.
+
+*Would be refuted* by a surface with (H1) for the pair and not for each side; for complete metrics there is none.
+
+### § 4. The other candidates
+
+| candidate | verdict | size [c] |
+|---|---|---|
+| « continuous » is needed in l.2375–2376 (findings of `bbsthm:stabletime`, certified, and `bbslem:singstable`) | **yes**: the ground of DEC-340 (a), by hand today. The function is explicit: on `(−dt² + dx² + dy²)/y²`, `y > 0`, `t` of period 4, less `{t = 0, x ≤ 1}` and `{t = 2, x ≥ −1}`, `F = t`, `+4` on `{0 ≤ t < 2, x > 1 − t}` | 1 |
+| orientation « argued » in the examples behind NO to OQ-179 | no: the chart changes are in `SO₀(1,2)`, which preserves an orientation of `HS²`, and the singular set is discrete. One sentence says it; a theorem would first have to define an orientation | — |
+| the two rays that do not exist, l.2242 | no: [l] `PrintedCut.closure_reading_fails` proves what the finding needs | — |
+| the notes of the proof of `bbsprop:ghtime`, the count of fixed points, Misner's links | no: remarks on a proof, or slips; nobody will contest them | — |
+| `bbsprop:pp` with cusps | later: (H2) becomes « hyperbolic, or parabolic on both sides ». `Λ`, the action, the rays and the separation do not change by hand; [l] `HolonomyPair`, 2391 lines, is written for attracting points of hyperbolic elements. The text defines `x⁺` for these only | 2 or 3 |
+| Gott's pair at `κ = −1`, for `bbsrem:kind_singularity_appears_several` | no: not the third line of Matschull's; § 1 gives a better example, local, of a black hole made by two particles | 2 |
+| `bbsthm:converse` | no: no convex polyhedron of `HS³` in the hub, and the theorem of [cpt] | out of reach |
+| [l] `SurfaceConvex`, `SurfaceHolonomy`, `SurfaceCyclic` as special cases of `SurfaceComplete` | yes, last: sections 5 to 7 of `SurfaceComplete` repeat about 25 lemmas « with complete for compact ». A thousand lines or more to save, no theorem gained, and a certified row to audit again | 1, exclusive |
+
+### What would settle this entry
+
+- **§ 1:** T-3p1-g0-not-onto, then T-3p1-gott-black-hole.
+- **§ 2:** T-bbs-s6-max-glue. *If the closed `J⁺(S)` cannot be had in the instance*, the paragraph stays a theorem with a hypothesis that the text does not print.
+- **§ 3:** T-bbs-s7-pp-strongly-causal.
