@@ -419,3 +419,4 @@ rediscover. One fact per entry.
 | [0414](entries/0414-enlarge-a-cauchy-sub-development-by-the-order.md) | pattern | Enlarge a Cauchy sub-development by a condition on `J⁻(x)`, not by `I⁻(q) ∩ I⁺(S)`: BTZ points are allowed |
 | [0415](entries/0415-morphisms-of-singular-manifolds-on-an-open-set.md) | pattern | Morphisms of singular (G,X)-manifolds on an open set: `IsMorOn`, its sheaf laws, and rigidity from the regular part |
 | [0416](entries/0416-the-causal-order-from-smooth-time-functions.md) | pattern | The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions |
+| [0417](entries/0417-gluing-singular-structures-through-the-pieces.md) | pattern | Glue singular (G,X)-structures through charts into the pieces; and a structure given with its missing fields as hypotheses |

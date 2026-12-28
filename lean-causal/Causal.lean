@@ -363,6 +363,7 @@ import Causal.Remarks.BranchedOpen.Fibres
 import Causal.Remarks.BranchedOpen
 import Causal.Remarks.SingularRigid.Morphism
 import Causal.Remarks.SingularRigid
+import Causal.Remarks.SingularPreGeometry
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular

@@ -38,9 +38,8 @@ The morphisms on an open `W` are `IsMorOn` (`SingularRigid.Morphism`): near each
 
 * The first sentence of the remark, that the glued space is Hausdorff by rigidity, is not here: the proof also needs the
   restart (`Causal.CBG.Geometry.restart_future`, `restart_past`).
-* The fields `restrict`, `transport`, `glue` and the A2 facts are not here (T-loc-singular-pregeometry, T-loc-singular-cbg);
-  `isMorOn_corestrict_iff` is stated for the structure induced on an open subset, not yet read in
-  `massPreGeometry`.
+* The fields `restrict`, `transport`, `glue` and the A2 facts are in `Causal.Remarks.SingularPreGeometry`; the restarts
+  are not proved.
 * « Morphism » excludes the branched maps, which are not local isomorphisms. Two a.e. `(G,X)`-morphisms, branched or
   not, are equal too as soon as they agree on a non-empty open set (`IsAEMorphism.eq_of_eqOn`).
 
