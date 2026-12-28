@@ -2084,3 +2084,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (23879), lean-lorentz ✓ (12115), ladder ✓ (181 consequences, 2 open), binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: unchanged; OQ-192 first; OQ-202, 210, 198, 209; 207
 - next: T-loc-singular-cbg, proved, its strict audit is running; then T-loc-singular-cbg-rows
+
+## 2026-12-28 · T-loc-singular-cbg · theo:CBG
+- theo:CBG is marked, as printed, for every singular flat spacetime, massive and BTZ lines together: a maximal Cauchy extension, universal, unique up to a unique isomorphism over M₀. Strict audit, no major finding; the rulings are DEC-14, 25, 59, 60, 150-152, 167. The mark does not wait on OQ-207 (three definitions) nor OQ-203 (this is the instance its option (b) asks for).
+- the proof is Sbierski's gluing (Causal.CBG.cbg over massStr_geometry), not the inductive limit of the text, whose Hausdorff property is not proved. rem:CBG_manquant (i), the second countability left open in the thesis, is proved; (ii) in substance.
+- instances: around a BTZ point of E_0 and a massive point of E_π, the maximal extension strictly larger; none with both lines in one spacetime.
+- hub gate before this target: green, no exception; the gated commit 23379c12 is on origin.
+- closed statements: ett 98 of 136, the others unchanged
+- gates: lean-causal ✓ (23966), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- next: T-loc-singular-cbg-rows, the eleven other rows of § 4
