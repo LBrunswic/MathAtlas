@@ -1,0 +1,415 @@
+{
+ "target": "T-bbs-s6-collision-cauchy",
+ "also": "T-bbs-s6-uniqueness-remark (assembly)",
+ "package": "lean-gx",
+ "auditor_round": 1,
+ "date": "2026-12-28",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:uniqueness_maximal_globally_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No label is marked, rightly. For the first paragraph exists_two_extensions is what OQ-214 asks about; whether it is enough is the author's."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true: exit 0, silent. collectAxioms on the 127 constants of the module: propext, Classical.choice, Quot.sound only. The copy by the graduation rules is the same text. Module docstring ends at character 6261; no public name starts with not_; the namespace is new. No lake build was run: a closer is elaborating SurgerySlab.lean."
+ },
+ "statements": [
+  {
+   "what": "IsCauchySurfaceV is l.2451",
+   "verdict": "yes",
+   "why": "space-like surface of record (closed, edgeless, locally acausal, C¹ off the lines), acausal for IsCurveV, met by every inextendible curve of IsCurveV. « Inextendible » is DEC-269 (a), curves over any interval, a singleton included. Nothing vacuous: the clauses are unconditional in A, S."
+  },
+  {
+   "what": "IsGloballyHyperbolicV is l.2465",
+   "verdict": "yes",
+   "why": "some S. Agreement: isCauchySurfaceV_iff (κ ≤ 0, no interaction, C with C.toPrecausality = A.precausality, which record itself asks); isGloballyHyperbolicV_iff for particle structures at κ = −1, no other hypothesis."
+  },
+  {
+   "what": "IsCollisionChart.isCauchySurfaceV",
+   "verdict": "yes",
+   "why": "S = E(τ⁻¹(1)). IsCollisionChart is discharged field by field in exists_two_extensions from the collision target; the three critical cases (ends at p₀, stays in the past cone, accumulates on the cone over [v₁, v₂]) are in extensible_of_past. Only the future half is needed there: an extension at one end is enough."
+  },
+  {
+   "what": "isCauchySurfaceFor_common",
+   "verdict": "yes",
+   "why": "of record, for (C.restrict N₀).toSubtype"
+  },
+  {
+   "what": "exists_two_extensions",
+   "verdict": "yes",
+   "why": "every Hausdorff, second countable, globally hyperbolic particle structure (DEC-338 (a)), every point of a time-like line of cone angle < 2π. AreTwoExtensions says S ⊂ N₀, the three Cauchy clauses and the two isometric embeddings; p ∉ N₀, p₀ ∉ e(N₀)."
+  },
+  {
+   "what": "« no common extension »",
+   "verdict": "what the remark needs",
+   "why": "M₃ is any Hausdorff singular structure at κ = −1 in any universe, not asked to be globally hyperbolic nor S to be Cauchy in it, so it covers every reading of « extension ». The embeddings must agree on N₀: without this nothing would be said of extensions of N₀. Consequence compiled here (maximal_not_isometric, probes): extensions X₁ of M₁ and X₂ of M₂, maximal or not, are never isometric over N₀."
+  },
+  {
+   "what": "causality_false",
+   "verdict": "right",
+   "why": "at a non-isolated interaction the constant curve is time-like, so p₀ ≪ p₀, and I⁺(p₀) ∩ I⁻(p₀), open, holds z ≠ p₀ with z ≤ p₀ ≤ z. It uses the openness of the chronology and the causality of ≤, proved for M₂ (isCausal). Hence IsCauchySurfaceFor and IsGloballyHyperbolic are false in M₂: a definition is needed, not a convenience."
+  },
+  {
+   "what": "instances",
+   "verdict": "true ones",
+   "why": "instance_two_extensions: θ from SurgeryCorollary's instance, a7 time-like, a8 the angle, hypotheses met at once. instance_two_extensions_compact: every singular point of ℝ × Q, S compact, sing non-empty."
+  }
+ ],
+ "pin_note": {
+  "blocks_now": false,
+  "why": "lean-gx pins lean-causal at 51cbb004, whose Causality has no field `glues`. leCausality is one more strict construction site for the later bump (T-gx-causal-gluing-bump, already about nine sites). The field holds: for ≤ it is compiled below, every κ (glues_le: a curve is cut by a Lebesgue subdivision); for the empty ≪ it is vacuous.",
+  "roadmap": "a sentence is added to T-gx-causal-gluing-bump (6_roadmap)"
+ },
+ "probes": {
+  "axioms": "standard",
+  "text": "import GX.BBS.CollisionGlue\nimport GX.BBS.InextensibleCurves\nimport GX.BBS.ExtensionOrder\nopen Set Filter Topology TopologicalSpace Relation\nopen GX GX.SingularChartStructure GX.InextensibleCurves\n\n/-- Over any extensions: maximal ones, if any, are not isometric over `N₀`. -/\ntheorem maximal_not_isometric {κ : ℝ} {N₀ M₁ M₂ : Type} [TopologicalSpace N₀] [TopologicalSpace M₁] [TopologicalSpace M₂]\n    {A₁ : GX.SingularKStructure κ M₁} {A₂ : GX.SingularKStructure κ M₂} {i₁ : N₀ → M₁} {i₂ : N₀ → M₂}\n    (hno : ∀ (M₃ : Type) (_ : TopologicalSpace M₃) (_ : T2Space M₃) (A₃ : GX.SingularKStructure κ M₃),\n      ¬ ∃ (j₁ : M₁ → M₃) (j₂ : M₂ → M₃), A₁.IsIsometricEmbedding A₃ j₁ ∧ A₂.IsIsometricEmbedding A₃ j₂ ∧ j₁ ∘ i₁ = j₂ ∘ i₂)\n    {X₁ X₂ : Type} [TopologicalSpace X₁] [TopologicalSpace X₂] [T2Space X₂] {B₁ : GX.SingularKStructure κ X₁} {B₂ : GX.SingularKStructure κ X₂}\n    {k₁ : M₁ → X₁} {k₂ : M₂ → X₂} (h1 : A₁.IsIsometricEmbedding B₁ k₁) (h2 : A₂.IsIsometricEmbedding B₂ k₂)\n    {f : X₁ → X₂} (hf : B₁.IsIsometricEmbedding B₂ f) : f ∘ (k₁ ∘ i₁) ≠ k₂ ∘ i₂ :=\n  fun e => hno X₂ _ inferInstance B₂ ⟨f ∘ k₁, k₂, hf.comp h1, h2, e⟩\n\n/-- The gluing field of the later `Causal.Causality`, for the causal chains of `A`, every κ. -/\ntheorem glues_le {κ : ℝ} {M : Type*} [TopologicalSpace M] {A : GX.SingularKStructure κ M} (S : Set (Opens M)) (W : Opens M) (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O)\n    (V : Opens M) (hV : V ≤ W) (x y : M) (h : A.precausality.le V x y) : TransGen (fun a b => ∃ O ∈ S, A.precausality.le (V ⊓ O) a b) x y := by\n  have key : ∀ a b, CurveJoin (A.IsCurve (GX.KLe κ)) V a b → TransGen (fun a b => ∃ O ∈ S, A.precausality.le (V ⊓ O) a b) a b := by\n    rintro a b ⟨γ, hγ, hU, rfl, rfl⟩\n    have hc : Continuous fun s : unitInterval => γ s := continuousOn_iff_continuous_restrict.1 hγ.1\n    obtain ⟨t, t0, tm, ⟨n, tn⟩, ht⟩ := exists_monotone_Icc_subset_open_cover_unitInterval (c := fun O : S => (fun s : unitInterval => γ s) ⁻¹' (O.1 : Set M))\n      (fun O => O.1.isOpen.preimage hc) (fun s _ => by\n        obtain ⟨O, hO, hs⟩ := hS _ (hV (hU s s.2)); exact mem_iUnion.2 ⟨⟨O, hO⟩, hs⟩)\n    have step : ∀ m, ∃ O ∈ S, A.precausality.le (V ⊓ O) (γ (t m)) (γ (t (m + 1))) := fun m => by\n      obtain ⟨O, hO⟩ := ht m\n      refine ⟨O.1, O.2, ?_⟩\n      rcases (tm (Nat.le_succ m)).eq_or_lt with e | e\n      · rw [← Nat.succ_eq_add_one, ← e]\n        exact A.precausality.le_refl ⟨hU _ (t m).2, hO ⟨le_rfl, tm (Nat.le_succ m)⟩⟩\n      · have e' : (t m : ℝ) < t (m + 1) := e\n        refine .single ⟨_, hγ.comp_affine (t m).2.1 e' (t (m + 1)).2.2, fun u hu => ?_, ?_, ?_⟩\n        · have h1 : (t m : ℝ) + (t (m + 1) - t m) * u ∈ Icc (t m : ℝ) (t (m + 1)) := ⟨by nlinarith [hu.1], by nlinarith [hu.2]⟩\n          have h2 : (t m : ℝ) + (t (m + 1) - t m) * u ∈ Icc (0 : ℝ) 1 := ⟨(t m).2.1.trans h1.1, h1.2.trans (t (m + 1)).2.2⟩\n          exact ⟨hU _ h2, hO (a := ⟨_, h2⟩) ⟨h1.1, h1.2⟩⟩\n        · show γ _ = _; rw [mul_zero, add_zero]\n        · show γ _ = _; rw [mul_one, add_sub_cancel]\n    have all : ∀ m, TransGen (fun a b => ∃ O ∈ S, A.precausality.le (V ⊓ O) a b) (γ (t 0)) (γ (t (m + 1))) := fun m => by\n      induction m with\n      | zero => exact .single (step 0)\n      | succ m ih => exact ih.tail (step (m + 1))\n    have := all n\n    rw [t0, tn (n + 1) (Nat.le_succ n)] at this\n    simpa using this\n  have h' : TransGen (CurveJoin (A.IsCurve (GX.KLe κ)) V) x y := h\n  clear h\n  induction h' with\n  | single h1 => exact key _ _ h1\n  | tail _ h1 ih => exact ih.trans (key _ _ h1)\n#print axioms glues_le\n#print axioms maximal_not_isometric\n"
+ },
+ "the_row": {
+  "proved": "l.2767–2768 read as: some spacetime with a Cauchy surface has two globally hyperbolic extensions, one with an interaction, with no common one. l.2768–2771: at every point of a particle of cone angle < 2π, for every M₁ of the class; « introducing some collision or interaction at this point » is p₀ in the place of p.",
+  "claimed": "« the uniqueness of the maximal globally hyperbolic extension is no longer true ». Word by word this has two maximal extensions, which presuppose that they exist; the text proves existence without interaction only (l.2655–2656). The only argument printed is the surgery at an arbitrary place, and that is what is proved. Three things are not: existence of maximal extensions; cone angles ≥ 2π; and that two maximal extensions are not isometric by some map that moves N₀ (bbsprop:extension2 is certified with an isometry over M, so this is the matching notion).",
+  "not_the_surgery_of_l.3053": "The construction changes only the past cone of p. DEC-284 says « built by that surgery »; the ruling has to say so, and (e) does.",
+  "second_paragraph": "l.2773–2779 assert a theorem (« the uniqueness […] holds in the case of interactions, if one stipulates than no new interactions can be introduced »), with a sketch, and defer to [colII]. It is mathematics in the paper's own voice, not a report as in DEC-334, so leaving it out is not for the master alone, although DEC-284 (delegated) says « recorded ». Treatment: not certified, said so in the row, no judgement on its truth, and the author is asked in the same question. The present wording of OQ-214 does not mention it: 7_question adds it.",
+  "definition_delegable": "Yes, DEC-213: the printed definition is given in a section that excludes interactions (l.2276–2277), so its extension is a definitional choice; it is the same words with the curves of DEC-269 (c), it agrees with record where both make sense (theorems), and in M₂ nothing depends on the clause at p₀ (isCurveV_iff). It is in dec_row of both answers.",
+  "if_yes": "A, on three conditions: the file is strict; 7_question is in the register before he answers; the dec_row has (a) with the three points left out. If he answers the present wording: HOLD, and ask him the second paragraph.",
+  "if_no": "By hand four dispatches [c], not fewer: (1) Cauchy embeddings for IsCauchySurfaceV, their order, and coincide with interactions in source and target; (2) the union of an increasing sequence, with S Cauchy for IsCurveV; (3) countable cofinality: second countability with countably many interactions, over GerochRegular and GerochLines; (4) Zorn and the conclusion, formal from exists_two_extensions. What exists is written for particle structures with a Causality of record, which M₂ has not; Zorn itself (Causal.AbstractDev) is generic. The maximal extension above M₁ may itself contain interactions; nothing in the conclusion minds."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:46, 1448, 1580; REPORT.json",
+   "what": "The standing hypothesis « admitting a compact Cauchy surface » is at l.2578, not l.2572 (a blank line).",
+   "fix": "lean_edits 1–3, report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:83, 102",
+   "what": "IsMaximalFor (inextendible curve) has the last name of GX.SingularChartStructure.IsMaximalFor (maximal Cauchy embedding, bbsdef:maximal_cauchy_embedding_singular). The namespace opened here is that one, and the next proofs on this remark use both: the short name would be ambiguous, and « maximal » misleads.",
+   "fix": "rename to IsInextendibleFor, isInextendibleFor_iff: lean_edits 4–10, report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json notes",
+   "what": "The gluing field for leCausality is said to be « not checked ».",
+   "fix": "compiled, pin_note; report_edits 3"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": " `S` compact (l.2572) |",
+   "new": " `S` compact (l.2578) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "as in all of § 6.5 (l.2572), `S` is compact.",
+   "new": "as in all of § 6.5 (l.2578), `S` is compact."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "the standing hypothesis of § 6.5 (l.2572):",
+   "new": "the standing hypothesis of § 6.5 (l.2578):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "no causal curve extends it by a new point (`IsMaximalFor`)",
+   "new": "no causal curve extends it by a new point (`IsInextendibleFor`)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "`GX.InextensibleCurves.IsMaximalCausalCurve` (`isMaximalFor_iff`)",
+   "new": "`GX.InextensibleCurves.IsMaximalCausalCurve` (`isInextendibleFor_iff`)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "def IsMaximalFor {M",
+   "new": "def IsInextendibleFor {M"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "(c : ℝ → M), IsMaximalFor (A.IsCurveV (KLe κ)) I c → (c",
+   "new": "(c : ℝ → M), IsInextendibleFor (A.IsCurveV (KLe κ)) I c → (c"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "theorem isMaximalFor_iff {I : Set ℝ} {c : ℝ → M} : IsMaximalFor (A",
+   "new": "theorem isInextendibleFor_iff {I : Set ℝ} {c : ℝ → M} : IsInextendibleFor (A"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "simp only [isMaximalFor_iff]",
+   "new": "simp only [isInextendibleFor_iff]"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "(hc : IsMaximalFor (A.IsCurveV",
+   "new": "(hc : IsInextendibleFor (A.IsCurveV"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-cauchy/REPORT.json",
+   "old": "section 6.5, l.2572",
+   "new": "section 6.5, l.2578"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-cauchy/REPORT.json",
+   "old": "\"GX.CollisionCauchy.IsMaximalFor\"",
+   "new": "\"GX.CollisionCauchy.IsInextendibleFor\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-cauchy/REPORT.json",
+   "old": "(they are chains of curves, so it is expected to hold; not checked)",
+   "new": "(it holds, every kappa: compiled in AUDIT-1.json, pin_note)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-cauchy/REPORT.json",
+   "old": "6b7b38efa0ee997c3d4b408d95e3a3d4e109caf3a882550438e451535fdf375e",
+   "new": "7a2175e0b90e1b7089c21aabda0adb7bef1b420c586cb39688e5ea0ac0d91738"
+  }
+ ],
+ "sha256": {
+  "CollisionCauchy.lean": {
+   "before": "6b7b38efa0ee997c3d4b408d95e3a3d4e109caf3a882550438e451535fdf375e",
+   "after_lean_edits": "7a2175e0b90e1b7089c21aabda0adb7bef1b420c586cb39688e5ea0ac0d91738"
+  },
+  "REPORT.json": {
+   "before": "4a72b6264f2dae9ba948d90a1834d17eb75265589d9a539a6f689f89ee01f79d",
+   "after_report_edits": "0ae029b231b41a3d39209865555e1dfe0ead794ae9dcb06ec61537f4ca7ac2b4"
+  }
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsrem:uniqueness_maximal_globally_hyperbolic\"\nbucket = \"D\"\nblocked_on = \"T-bbs-s6-uniqueness-remark (planned): the first claim (l.2767–2768) is to be formalised as a non-uniqueness built by the surgery of § 7 (DEC-284), which is not in Lean in the direction of the text (in Lean: the corollary of the key lemma, two isometric cylindrical neighbourhoods, GX.SurgeryCorollary.surgery_corollary_smooth, not yet the glueing of l.3053–3059; the key lemma bbslem:surgery_key, GX.SurgeryKey.surgery_key, and the gluing of the converse, without the slab, GX.SurgeryExample.example_surgery), and it needs either two maximal extensions shown non-isomorphic, or, if the author accepts it as establishing the claim, two extensions shown without a common one (papers/bbs/NOTES-3+1.md N70 § 5 and § 8, question 7); bbsprop:extension2, the uniqueness without interactions, is proved; the surface Σ of l.2844–2848, with its collision, that the construction of papers/bbs/NOTES-3+1.md N73 § 3 uses is in Lean (GX/Lorentz/HSTriangle.lean, GX.HSTri.HSTriangle.exists_iso_fold, GX.HSTri.HSTriangle.interaction), and so is the spacetime with one interaction made from a globally hyperbolic one with particles only, by a change of the past cone of a point of a particle (GX/BBS/CollisionGlue.lean, GX.CollisionGlue.exists_collision_of_globallyHyperbolic; not yet that it has a Cauchy surface); the second paragraph, deferred to [colII], is only recorded\"\n",
+    "new": "label = \"bbsrem:uniqueness_maximal_globally_hyperbolic\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"OQ-214, asked of the author (T-bbs-s6-uniqueness-remark): whether the first paragraph is established by what is proved, two globally hyperbolic extensions of one spacetime that no spacetime contains together, no maximal extension being built; and whether the second paragraph (l.2773–2779), which the text defers to [colII], may be left out\"\n"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "notes = \"Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 47 (§6.5); flat (ETT / CBG); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); what is missing is in blocked_on.\"\n",
+    "new": "notes = \"Partial. Proved: Take a globally hyperbolic spacetime M₁ whose singular lines are particles, and any point p on a particle of cone angle < 2π. There are an open part N₀ of M₁ with a smooth Cauchy surface S, and a second globally hyperbolic spacetime M₂, with one interaction, in which N₀ embeds isometrically; S is a Cauchy surface of N₀, of M₁ and of M₂, and is compact if M₁ has a compact one. No Hausdorff singular AdS spacetime, with or without interactions, contains M₁ and M₂ by isometric embeddings that agree on N₀ (GX.CollisionCauchy.exists_two_extensions, κ = −1). So, if M₁ and M₂ have maximal extensions, these are not isometric by an isometry that is the identity on N₀ (compiled in the audit, three lines). M₂ is M₁, less what is not in the future of a slice below p, with the past cone of p replaced: this is not the surgery of l.3053–3059, which changes both cones. « Cauchy surface » in M₂ is l.2451 word for word for the causal curves of record at an interaction (GX.CollisionCauchy.IsCauchySurfaceV); without interaction it is the definition of record. Instances: the hyperbolic plane with one cone point times ℝ, every angle < 2π; a sphere with three cone points of angle π/2 times ℝ, S compact. No maximal extension is built. Not proved either: the second paragraph (l.2773–2779), that uniqueness holds when no new interaction may be introduced; the case of a particle of cone angle ≥ 2π. History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 47 (§6.5); flat (ETT / CBG); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); the rest was built since: T-bbs-s7-hs-triangle-double, T-bbs-s6-collision-glue, T-bbs-s6-collision-cauchy (atlas-team, 2026-12-28), audited.\"\nextra_lean_files = [\"GX/BBS/CollisionCauchy.lean\", \"GX/BBS/CollisionGlue.lean\", \"GX/Lorentz/HSTriangle.lean\"]\ndecls = [\"GX.CollisionCauchy.exists_two_extensions\", \"GX.CollisionCauchy.AreTwoExtensions\", \"GX.CollisionCauchy.no_common_extension\", \"GX.CollisionCauchy.instance_two_extensions\", \"GX.CollisionCauchy.instance_two_extensions_compact\", \"GX.CollisionCauchy.IsCauchySurfaceV\", \"GX.CollisionCauchy.IsGloballyHyperbolicV\", \"GX.CollisionCauchy.isCauchySurfaceV_iff\", \"GX.CollisionCauchy.isGloballyHyperbolicV_iff\", \"GX.CollisionCauchy.IsCauchySurfaceV.existsUnique\", \"GX.CollisionCauchy.IsCollisionChart.isCauchySurfaceV\", \"GX.CollisionCauchy.IsCollisionChart.isCurveV_iff\", \"GX.CollisionCauchy.IsCollisionChart.isCausal\", \"GX.CollisionCauchy.IsCollisionChart.causality_false\", \"GX.CollisionCauchy.isCauchySurfaceFor_common\", \"GX.CollisionCauchy.isCompact_of_isCauchySurfaceFor\", \"GX.CollisionGlue.exists_collision_of_globallyHyperbolic\", \"GX.HSTri.HSTriangle.interaction\"]\npaper_findings = [\"l.2767–2768: « the maximal globally hyperbolic AdS extension […] if we allow interactions ». Cauchy surfaces and global hyperbolicity (l.2451, l.2465) are defined in a section on spacetimes without interaction (l.2276–2277), and the existence of a maximal extension is stated without interaction only (l.2655–2656). With interactions the text neither says what a Cauchy surface is nor that a maximal extension exists.\"]\n"
+   }
+  ],
+  "2_curation_note": "The open row: bucket D, lean_proved_override = \"partial\", files and declarations added. It is not certified. No other row changes at graduation.",
+  "3_import": "import GX.BBS.CollisionCauchy",
+  "3_import_pair": {
+   "file": "lean-gx/GX.lean",
+   "old": "import GX.BBS.SurgeryCylindrical\n",
+   "new": "import GX.BBS.SurgeryCylindrical\nimport GX.BBS.CollisionCauchy\n"
+  },
+  "4_strict_docstrings": "None. GX/BBS/CollisionGlue.lean SCOPE (a) and GX/Lorentz/HSTriangle.lean SCOPE (c) name the targets of what is not in those files; this stays true.",
+  "5_kb": [
+   {
+    "title": "To speak of Cauchy surfaces or inextendible curves in a spacetime with an interaction, use GX.CollisionCauchy.IsCauchySurfaceV and leCausality",
+    "body": "IsCauchySurfaceFor asks a Causality of record; in a causal, Hausdorff spacetime with a non-isolated interaction there is none, because the constant curve at the interaction is time-like (IsCollisionChart.causality_false). IsCauchySurfaceV is l.2451 with the curves IsCurveV, and is IsCauchySurfaceFor without interaction, κ ≤ 0 (isCauchySurfaceV_iff). For proofs, leCausality A has the causal relation of A and an empty chronology: it is a Causality, causally arc-connected, and its inextensible curves are the maximal causal curves of A (inextensible_iff), so the lemmas of GX.CauchyTrap apply."
+   },
+   {
+    "title": "No imprisonment in a compact set from a time function: GX.CollisionCauchy.extensible_of_compact",
+    "body": "For a causally arc-connected, causal, locally static Causality and a continuous f strictly increasing along ≤, a causal curve that stays in a compact set from a time on is extensible. No uniform estimate over the compact set is needed: compare only with the cluster point z, on a small sphere of a static chart about z, where the points with f ≤ f z are at a positive distance from the future cone of z."
+   },
+   {
+    "title": "To carry a Cauchy surface of M₁ to a spacetime that contains only a future part of M₁, use GX.CollisionCauchy.IsFuturePart",
+    "body": "extensible_of_low and extensible_of_high: a causal curve that stays in the common part on one side of the level τ = 1 lies on a curve of M₁ parametrised by the Cauchy time function τ (IsCauchyTime.exists_curve), which goes on; so it is extensible. What remains is the part of the other spacetime that is not in M₁."
+   },
+   {
+    "title": "A causal curve that ends at an interaction is extended with GX.CollisionCauchy.le_of_tendsto_interaction",
+    "body": "At an interaction IsCurve asks only the continuity, so a causal curve that tends to p₀ is before p₀ in every open set in which it stays; with one curve from p₀ (exists_curve_of_vertex) GX.CauchyTrap.extensible_of_le_future applies. In e(Σ), Σ the double of an HSTriangle, the clause of IsCurveV at the vertex holds for every causal curve (kle_of_vertex): the curve comes from the closed past cone and goes to the closed future cone."
+   }
+  ],
+  "6_roadmap": {
+   "title": "No correction: the title is what is proved.",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "SIZE: one dispatch [c]. Nothing useful without a yes to OQ-214, but NO needs it too.",
+     "new": "SIZE: one dispatch [c]. RESULT: true as titled, GX/BBS/CollisionCauchy.lean. GX.CollisionCauchy.IsCauchySurfaceV and IsGloballyHyperbolicV: l.2451 and l.2465 for the curves of record IsCurveV; without interaction they are the definitions of record (isCauchySurfaceV_iff, isGloballyHyperbolicV_iff). S = τ⁻¹(1) is a Cauchy surface of M₂ (IsCollisionChart.isCauchySurfaceV) and of N₀ (isCauchySurfaceFor_common). In M₂ the clause at p₀ is automatic (isCurveV_iff), and no Causality of record exists (causality_false), so the definition by a Causality cannot be used there. The assembly of T-bbs-s6-uniqueness-remark is here too: exists_two_extensions, with two instances, one with S compact."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "If NO: the existence of maximal extensions when interactions are allowed, four dispatches or more [c].",
+     "new": "If NO: the existence of maximal extensions when interactions are allowed, four dispatches or more [c]. Refined after T-bbs-s6-collision-cauchy (2026-12-28): the assembly is proved, GX.CollisionCauchy.exists_two_extensions. No proof is left if OQ-214 is answered YES (texts: if_oq214_yes of lean-gx/campaign/T-bbs-s6-collision-cauchy/AUDIT-1.json). If NO, by hand four dispatches [c], on IsCauchySurfaceV: Cauchy embeddings, their order, and uniqueness from the values on S (bbslem:coincide) for sources and targets with interactions; the union of an increasing sequence, S staying a Cauchy surface for IsCurveV; countable cofinality of chains, the interactions being countably many; Zorn and the conclusion, two maximal extensions of N₀ not isometric over N₀, which is formal from exists_two_extensions. GX/BBS/ExtensionZorn.lean is generic in the class but asks a Causality of record, which a causal spacetime with a non-isolated interaction has not (causality_false)."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"planned\"\n",
+     "new": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"blocked\"\noq = \"OQ-214\"\n"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "or from causal arc-connectedness.",
+     "new": "or from causal arc-connectedness. One more strict site since 2026-12-28: GX.CollisionCauchy.leCausality (GX/BBS/CollisionCauchy.lean), empty chronology; the field for its causal chains, every κ, is compiled in lean-gx/campaign/T-bbs-s6-collision-cauchy/AUDIT-1.json (pin_note)."
+    }
+   ],
+   "roadmap_set": [
+    {
+     "id": "T-bbs-s6-collision-cauchy",
+     "status": "done",
+     "commit": "<the commit of the file>"
+    }
+   ],
+   "note": "T-bbs-s6-uniqueness-remark becomes blocked on OQ-214 (third pair)."
+  },
+  "7_question": {
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "| OQ-214 | 2026-12-24 | BBS § 6.5, bbsrem:uniqueness_maximal_globally_hyperbolic (l.2767–2771): is « uniqueness is no longer true » established by two globally hyperbolic extensions of one spacetime with a Cauchy surface, one of them with an interaction, that have no common extension, no maximal extension being constructed? YES or NO. YES: the row closes after two more proofs. NO: it stays open until maximal extensions are shown to exist when interactions are allowed, by hand four more proofs or more (N73 § 3). Recommended: YES; it is what the surgery of § 7 gives (N73 § 3). | bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | OPEN |",
+     "new": "| OQ-214 | 2026-12-24 | BBS § 6.5, bbsrem:uniqueness_maximal_globally_hyperbolic (l.2766–2780) (rewritten 2026-12-28). The remark says that the maximal globally hyperbolic extension is no longer unique if interactions are allowed. May it be certified for what is now proved, and nothing more? YES or NO. PROVED (GX.CollisionCauchy.exists_two_extensions): let M₁ be any globally hyperbolic spacetime with particles and no interaction, and p any point on a particle of angle less than 2π. An open part N₀ of M₁ has a Cauchy surface S, and N₀ is also a part of another globally hyperbolic spacetime M₂, which has one interaction. S is a Cauchy surface of N₀, of M₁ and of M₂; it is compact if M₁ has a compact one. No spacetime, with or without interactions, contains both M₁ and M₂ in a way that agrees on N₀. So N₀ has no largest globally hyperbolic extension. LEFT OUT, and the row would say so: (1) no maximal extension is built. The text proves that one exists only without interactions. If M₁ and M₂ have maximal extensions, they are not isometric by an isometry that is the identity on N₀. (2) The second paragraph (l.2773–2779), that uniqueness holds when no new interaction may be introduced, which the text leaves to [colII]. (3) Particles of angle 2π or more. YES: the row is certified at once, for the first paragraph, with these three points left out. NO: the row stays open until maximal extensions are shown to exist when interactions are allowed, by hand about four more proofs; (2) is then asked again. Recommended: YES. The first paragraph gives no more than this: a surgery that puts an interaction at any chosen point of a particle. | bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | OPEN |"
+    }
+   ],
+   "note": "The whole OQ-214 row. With it « YES » covers what is left out."
+  },
+  "dec_row": "none at graduation",
+  "if_oq214_yes": {
+   "verdict": "A",
+   "order": "Replace DEC-NNN by the next free number (348 today) and DATE by the day, in dec_row and in every `new`. Append dec_row after the last DEC row, then the pairs in order, each old string once in its file; the pair with once = true is skipped if its `new` is there. Build the edited Lean file (comments only), ledger_curate, ledger build, restate seed (adds nothing), gate, commit; then roadmap_set, never with --evidence. To be applied after graduation and master_text. Same `once` pair as FINAL-2.json.",
+   "dec_row": "| DEC-NNN | DATE | OQ-214, answer YES: BBS § 6.5, bbsrem:uniqueness_maximal_globally_hyperbolic (l.2766–2780), after T-bbs-s6-collision-cauchy (GX/BBS/CollisionCauchy.lean); DEC-257, DEC-269, DEC-277, DEC-279 and DEC-338 are kept, DEC-284 is changed in (e). THE AUTHOR'S ANSWER. (a) the first paragraph (l.2767–2771) is established by two globally hyperbolic extensions of one spacetime with a Cauchy surface, one without interaction and one with, that have no common extension. The question said what is left out: no maximal extension is built, and the text proves the existence of one without interactions only; the second paragraph (l.2773–2779), that uniqueness holds when no new interaction may be introduced, deferred to [colII], is not certified; nor are particles of cone angle ≥ 2π. FACTS, read in the text or proved. (b) l.2276–2277 have all of § 6 without interaction, so l.2451 and l.2465 are printed for that case, and l.2767 uses them with interactions; l.2769–2771 say that the surgery is near a point in a singular line and that its place is arbitrary. In the theorem M₁ is any spacetime of the class of DEC-338 (a) that is globally hyperbolic, and p any point of a particle of cone angle < 2π; the class of the common extension is every Hausdorff singular AdS spacetime, globally hyperbolic or not. CHOICES, delegated. (c) « Cauchy surface » in a singular AdS spacetime that may have interactions is, of record, GX.CollisionCauchy.IsCauchySurfaceV: l.2451 word for word, « causal curve » being that of DEC-269 (c), with its clause at an interaction, « inextendible » that no causal curve extends it by a new point (DEC-269 (a)), and « space-like surface » the notion of record, whose local clauses use the curves with no clause at an interaction; this last point matters only for a surface through an interaction, and is not tested here. « Globally hyperbolic » (l.2465) is that one exists. DEC-269 (a) is kept without interaction, where the two are the same (theorems, GX.CollisionCauchy.isCauchySurfaceV_iff, isGloballyHyperbolicV_iff). Its form with a Causality has no instance in the spacetime M₂ of the theorem (GX.CollisionCauchy.IsCollisionChart.causality_false); (d) « unique » is said of extensions of N₀, up to an isometry that is the identity on N₀, as bbsprop:extension2 is proved; two maximal extensions, one above M₁ and one above M₂, if they exist, are not isometric in this sense, which follows at once from the theorem. That no other isometry exists between them is not said; (e) DEC-284 wanted the claim « built by that surgery », that of l.3053–3059. The construction of record is GX.CollisionGlue.exists_collision_of_globallyHyperbolic: only the past cone of p is replaced, by that of the interaction of e(Σ), Σ the double of a triangle of l.2844–2848, so that the future of S is common to M₁ and M₂. The surgery of § 7 is in the rows of § 7; (f) the statement of record is GX.CollisionCauchy.exists_two_extensions, for the first paragraph only, and the row says what (a) leaves out. It is not said here whether the second paragraph is true | AUTHOR | answer « YES » to OQ-214 (session DATE) for (a); (c)–(f) delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds and generality, the notions extending those of record; the author may reverse it by a later DEC row |",
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "| bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | OPEN |",
+     "new": "| bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | RULED (DEC-NNN) |"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "label = \"bbsrem:uniqueness_maximal_globally_hyperbolic\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"OQ-214, asked of the author (T-bbs-s6-uniqueness-remark): whether the first paragraph is established by what is proved, two globally hyperbolic extensions of one spacetime that no spacetime contains together, no maximal extension being built; and whether the second paragraph (l.2773–2779), which the text defers to [colII], may be left out\"\n",
+     "new": "label = \"bbsrem:uniqueness_maximal_globally_hyperbolic\"\nbucket = \"A\"\n"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "notes = \"Partial. Proved: Take a globally hyperbolic spacetime M₁ whose",
+     "new": "notes = \"Closed, marked under DEC-NNN (GX/BBS/CollisionCauchy.lean) for the first paragraph, l.2767–2771, by the author (OQ-214). Not certified: that a maximal extension exists when interactions are allowed; the second paragraph (l.2773–2779), that uniqueness holds when no new interaction may be introduced, deferred to [colII]; particles of cone angle ≥ 2π. Proved: Take a globally hyperbolic spacetime M₁ whose"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": " No maximal extension is built. Not proved either: the second paragraph (l.2773–2779), that uniqueness holds when no new interaction may be introduced; the case of a particle of cone angle ≥ 2π. History (dated",
+     "new": " History (dated"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "With interactions the text neither says what a Cauchy surface is nor that a maximal extension exists.\"]",
+     "new": "With interactions the text neither says what a Cauchy surface is nor that a maximal extension exists. By the author (OQ-214, DEC-NNN) what is meant is that two globally hyperbolic extensions need not have a common one. Suggested: « If we allow interactions, a globally hyperbolic AdS spacetime may have two globally hyperbolic extensions which are not contained in a common one. »\"]"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "in the causal curves of record alone (isCauchySurfaceFor_iff, GX/BBS/InextensibleCurves.lean).",
+     "new": "in the causal curves of record alone (isCauchySurfaceFor_iff, GX/BBS/InextensibleCurves.lean). With interactions, a case that § 6 excludes, the notion of record is GX.CollisionCauchy.IsCauchySurfaceV (GX/BBS/CollisionCauchy.lean, DEC-NNN): the same words, for the causal curves with their clause at an interaction."
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "it is the usual notion, causal with compact diamonds (isGloballyHyperbolicFor_iff, GX/Lorentz/CauchyGloballyHyperbolic.lean).",
+     "new": "it is the usual notion, causal with compact diamonds (isGloballyHyperbolicFor_iff, GX/Lorentz/CauchyGloballyHyperbolic.lean). With interactions, a case that § 6 excludes: some Cauchy surface exists in the sense of GX.CollisionCauchy.IsCauchySurfaceV (DEC-NNN)."
+    },
+    {
+     "file": "lean-gx/GX/BBS/CollisionCauchy.lean",
+     "old": "towards `bbsrem:uniqueness_maximal_globally_hyperbolic` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2766–2771). No label is marked. `l.` is a line of that file.",
+     "new": "`papers/bbs/legacy/labeled/colI_v1.tex`; `l.` is a line of that file.\n\n* **`bbsrem:uniqueness_maximal_globally_hyperbolic`** — `colI_v1.tex:2766` — `exists_two_extensions`, for the first paragraph, l.2767–2771; marked under DEC-NNN, the author's answer to OQ-214. Not certified: the existence of maximal extensions, the second paragraph (l.2773–2779), particles of angle `≥ 2π` (SCOPE (a)).\n\n"
+    },
+    {
+     "file": "lean-gx/GX/BBS/CollisionCauchy.lean",
+     "old": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here.",
+     "new": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; by the author's answer to OQ-214 (DEC-NNN) `exists_two_extensions` is what l.2767–2768 claim. The second paragraph (l.2773–2779), uniqueness when no new interaction may be introduced, is not proved; nor is the case of a particle of cone angle `≥ 2π`."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"blocked\"\noq = \"OQ-214\"\n",
+     "new": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"planned\"\noq = \"OQ-214\"\n",
+     "note": "a target may not stay blocked on a ruled question; roadmap_set follows"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Refined after T-bbs-s6-collision-cauchy (2026-12-28): the assembly is proved, GX.CollisionCauchy.exists_two_extensions.",
+     "new": "OQ-214 is answered YES and the row is closed (DEC-NNN). The rest is history. Refined after T-bbs-s6-collision-cauchy (2026-12-28): the assembly is proved, GX.CollisionCauchy.exists_two_extensions."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Refined 2026-12-24: bbsprop:extension2 is done and marked (T-bbs-s6-cauchy-reach). Left: bbsrem:uniqueness_maximal_globally_hyperbolic.",
+     "new": "Refined 2026-12-24: bbsprop:extension2 is done and marked (T-bbs-s6-cauchy-reach). Left: bbsrem:uniqueness_maximal_globally_hyperbolic. It is closed since the author's answer YES to OQ-214 (DEC-NNN): the ten rows are done."
+    },
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "Also open: the parts of § 6 and § 7 whose rows are partial, and the other questions asked of the author (OQ-211 to OQ-216).",
+     "new": "Also open: the parts of § 6 and § 7 whose rows are partial, and those of the questions OQ-211 to OQ-216 that are OPEN in registers/DECISIONS.md.",
+     "once": true
+    }
+   ],
+   "roadmap_set": [
+    {
+     "id": "T-bbs-s6-uniqueness-remark",
+     "status": "done",
+     "commit": "<the commit of the row>"
+    },
+    {
+     "id": "T-bbs-s6-extension",
+     "status": "done",
+     "commit": "<the commit of the row>"
+    }
+   ],
+   "closes": "one row; bucket A 50 to 51 from today's tree. The mark is in the first 4000 characters of the file."
+  },
+  "if_oq214_no": {
+   "order": "Replace DEC-NNN by the next free number (348 today) and DATE by the day, in dec_row and in every `new`. Append dec_row after the last DEC row, then the pairs in order, each old string once in its file; the pair with once = true is skipped if its `new` is there. Build the edited Lean file (comments only), ledger_curate, ledger build, restate seed (adds nothing), gate, commit; then roadmap_set, never with --evidence. To be applied after graduation and master_text. Same `once` pair as FINAL-2.json.",
+   "dec_row": "| DEC-NNN | DATE | OQ-214, answer NO: BBS § 6.5, bbsrem:uniqueness_maximal_globally_hyperbolic (l.2766–2780), after T-bbs-s6-collision-cauchy (GX/BBS/CollisionCauchy.lean); DEC-257, DEC-269, DEC-284 and DEC-338 are kept. THE AUTHOR'S ANSWER. (a) « uniqueness is no longer true » (l.2767) is not established by two globally hyperbolic extensions without a common one: maximal extensions are asked. CONSEQUENCES. (b) the row stays open until maximal extensions of N₀ are shown to exist when interactions are allowed, one above M₁ and one above M₂; that these are not isometric by an isometry that is the identity on N₀ follows at once from GX.CollisionCauchy.exists_two_extensions. (c) nothing is decided on the second paragraph (l.2773–2779): it is asked again when (b) is proved. CHOICE, delegated, needed by (b). (d) « Cauchy surface » in a singular AdS spacetime that may have interactions is, of record, GX.CollisionCauchy.IsCauchySurfaceV: l.2451 word for word, « causal curve » being that of DEC-269 (c), with its clause at an interaction, « inextendible » that no causal curve extends it by a new point (DEC-269 (a)), and « space-like surface » the notion of record, whose local clauses use the curves with no clause at an interaction; this last point matters only for a surface through an interaction, and is not tested here. « Globally hyperbolic » (l.2465) is that one exists. DEC-269 (a) is kept without interaction, where the two are the same (theorems, GX.CollisionCauchy.isCauchySurfaceV_iff, isGloballyHyperbolicV_iff). Its form with a Causality has no instance in the spacetime M₂ of the theorem (GX.CollisionCauchy.IsCollisionChart.causality_false). The extensions of (b) are those for which S is a Cauchy surface in this sense | AUTHOR | answer « NO » to OQ-214 (session DATE) for (a); (d) delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the notion extending the one of record; the author may reverse it by a later DEC row |",
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "| bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | OPEN |",
+     "new": "| bbsrem:uniqueness_maximal_globally_hyperbolic (T-bbs-s6-uniqueness-remark) | RULED (DEC-NNN) |"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "blocked_on = \"OQ-214, asked of the author (T-bbs-s6-uniqueness-remark): whether the first paragraph is established by what is proved, two globally hyperbolic extensions of one spacetime that no spacetime contains together, no maximal extension being built; and whether the second paragraph (l.2773–2779), which the text defers to [colII], may be left out\"\n",
+     "new": "blocked_on = \"T-bbs-s6-uniqueness-remark (planned): maximal extensions of N₀ when interactions are allowed, one above M₁ and one above M₂, asked by the author (OQ-214, DEC-NNN); that they are not isometric over N₀ is then formal. The second paragraph (l.2773–2779), deferred to [colII], is to be asked again after that\"\n"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "in the causal curves of record alone (isCauchySurfaceFor_iff, GX/BBS/InextensibleCurves.lean).",
+     "new": "in the causal curves of record alone (isCauchySurfaceFor_iff, GX/BBS/InextensibleCurves.lean). With interactions, a case that § 6 excludes, the notion of record is GX.CollisionCauchy.IsCauchySurfaceV (GX/BBS/CollisionCauchy.lean, DEC-NNN): the same words, for the causal curves with their clause at an interaction."
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "it is the usual notion, causal with compact diamonds (isGloballyHyperbolicFor_iff, GX/Lorentz/CauchyGloballyHyperbolic.lean).",
+     "new": "it is the usual notion, causal with compact diamonds (isGloballyHyperbolicFor_iff, GX/Lorentz/CauchyGloballyHyperbolic.lean). With interactions, a case that § 6 excludes: some Cauchy surface exists in the sense of GX.CollisionCauchy.IsCauchySurfaceV (DEC-NNN)."
+    },
+    {
+     "file": "lean-gx/GX/BBS/CollisionCauchy.lean",
+     "old": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here.",
+     "new": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; by the author's answer to OQ-214 (DEC-NNN) l.2767–2768 claim more than `exists_two_extensions`: maximal extensions are to be shown to exist."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"blocked\"\noq = \"OQ-214\"\n",
+     "new": "labels = [\"bbsrem:uniqueness_maximal_globally_hyperbolic\"]\npackage = \"lean-gx\"\nstatus = \"planned\"\noq = \"OQ-214\"\n",
+     "note": "a target may not stay blocked on a ruled question; the planner then splits it"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Refined after T-bbs-s6-collision-cauchy (2026-12-28): the assembly is proved, GX.CollisionCauchy.exists_two_extensions.",
+     "new": "OQ-214 is answered NO (DEC-NNN): the row waits for the four dispatches named below, to be split by the planner. Refined after T-bbs-s6-collision-cauchy (2026-12-28): the assembly is proved, GX.CollisionCauchy.exists_two_extensions."
+    },
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "Also open: the parts of § 6 and § 7 whose rows are partial, and the other questions asked of the author (OQ-211 to OQ-216).",
+     "new": "Also open: the parts of § 6 and § 7 whose rows are partial, and those of the questions OQ-211 to OQ-216 that are OPEN in registers/DECISIONS.md.",
+     "once": true
+    }
+   ],
+   "roadmap_set": [],
+   "closes": "no row",
+   "then": "a planning run splits T-bbs-s6-uniqueness-remark into the four dispatches."
+  }
+ },
+ "rehearsal": "On a copy of the hub in /tmp with its git history: lean_edits, graduation, master_text, then YES, and the same then NO, DEC-348. Every old string once. ledger_curate, ledger build and check, registers.py check, roadmap.py check (before and after roadmap_set), restate.py seed (0 added) and check: all pass. The two edited Lean files compile with -DwarningAsError=true. With the other prepared answers (FINAL-5 on_yes, on_no; FINAL-2 oq211, oq212, oq213.slab, oq216; if_local): the 22 ordered-both-ways pairs and 400 random combinations apply and give the same text in every order tried; the toml files parse. Not run: lake build, make check, the atlas.",
+ "scope_check": {
+  "ok": true,
+  "detail": "In lean-gx, papers, registers, reports: untracked are this file, its campaign directory and SurgerySlab.lean of another closer; roadmap.toml is modified by the loop. The other changes in the tree are in lean-causal, lean-lorentz and programme, of other loops."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are line numbers and a mechanical rename; comparing the edited file with sha256.after_lean_edits is enough. If the other audit edits the header lines quoted in if_oq214_*, the old strings there must be brought up to date. The probes are not in the file."
+}

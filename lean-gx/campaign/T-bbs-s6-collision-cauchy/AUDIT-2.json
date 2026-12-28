@@ -1,0 +1,176 @@
+{
+ "target": "T-bbs-s6-collision-cauchy",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The statements are true, faithful and not vacuous; no major finding. The findings are three docstring sentences and one name. No Lean statement or proof has to change. AUDIT-1.json was not read.",
+ "labels": [
+  {
+   "label": "bbsrem:uniqueness_maximal_globally_hyperbolic (l.2767-2771; research, not marked)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Nothing is marked and nothing should be before OQ-214 is answered. exists_two_extensions is what OQ-214 describes, for every p on a massive particle. It is not l.2767 literally (no maximal extension), and l.2773-2779 is not covered."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy with GXScaffold -> GX in a mktemp directory, lake env lean -DwarningAsError=true, cores 6-11, 43 s, clean; the copy with the lean_edits compiles too; #print axioms on 9 principal declarations: propext, Classical.choice, Quot.sound. The one occurrence of the word sorry is in the docstring. Header ends at character 6262, 6594 after the edits. No file outside the target was touched by the closer; BBS/SurgerySlab.lean is another target's."
+ },
+ "paper_reading": "l.2767-2771: with interactions allowed, one marked globally hyperbolic spacetime no longer has a unique maximal globally hyperbolic extension; the reason given is a surgery at an arbitrary point of a singular line, which introduces an interaction. l.2773-2779: uniqueness holds if no new interaction may be introduced; an idea is given and the matter is sent to [colII]. By l.2651 (M, S) is maximal if every Cauchy embedding in a singular AdS spacetime is onto.",
+ "attempts_to_refute": [
+  {
+   "try": "a curve ending at p0, or constant at p0",
+   "result": "fails: exists_curve_of_vertex continues it by a radial time-like curve; proved for the class with continuity only at p0, and isCurveV_iff gives equality with the class of record, so the result cannot depend on the choice"
+  },
+  {
+   "try": "a curve that stays in the closed past cone of p0",
+   "result": "fails: t < 0 increases, the curve stays in a compact set, off p0 if t does not tend to 0, where t is a strict time function: it has an end point"
+  },
+  {
+   "try": "accumulation on the cone over [v1, v2], or along the two particles over v1, v2",
+   "result": "fails: same argument; these points are regular or on particles of e(Sigma) less the vertex, a particle structure (hpart), and time_strict covers the fold"
+  },
+  {
+   "try": "a curve that starts at the lower edge of M2, near S-",
+   "result": "meets S: extensible_of_low / extensible_of_high put it on a curve of M1 parametrised by tau over all of R; N0 is a future set and contains {tau >= 1}"
+  },
+  {
+   "try": "S met twice, or a constant piece on S",
+   "result": "IsAchronalFor forbids every non-constant curve between two points of S; existsUnique gives one point, not one parameter"
+  },
+  {
+   "try": "« inextendible » weaker or stronger than the usual one",
+   "result": "a curve without end point is maximal here: phi(I) is an interval, so phi is continuous and an extension by a new point would give an end point. So the theorem covers at least all curves without end point"
+  },
+  {
+   "try": "a common extension excluded only by a definition",
+   "result": "embeddings are IsIso on open sets: they carry the singular set on the singular set in both directions, so singular points are not forgotten; near p the singular set is one line, near p0 three rays, so the obstruction is not an effect of a point declared singular. M3 is any Hausdorff structure at kappa = -1, not even asked to be a singular AdS spacetime. Without Hausdorff the gluing M1 u M2 along N0 is a common extension, but it is no spacetime of the paper (l.2747-2751). Agreement on N0 is the diagram of l.2696 and cannot be dropped: M1 and M2 must extend the same (N0, S)"
+  },
+  {
+   "try": "hypotheses without instance",
+   "result": "instance_two_extensions_compact: compact S, all hypotheses at once, for each point of three particles; S is not empty (compiled)"
+  }
+ ],
+ "application": {
+  "result": "compiles, axioms standard",
+  "says": "In the compact instance: S compact, its trace on N0 not empty; N0, M1, M2 globally hyperbolic (IsGloballyHyperbolicV); S is C-infinity off the lines in M2 too; no isometry of M1 onto M2; and for all Hausdorff X1 that contains M1 and X2 that contains M2, no isometric embedding X1 -> X2, in particular no isometry, is compatible with N0. So two maximal extensions of N0, one over M1 and one over M2, are never isometric over N0; what l.2767 needs beyond this is only that they exist.",
+  "lean": "import G\nopen Set Filter Topology TopologicalSpace\nopen GX GX.SingularChartStructure GX.CollisionCauchy GX.CauchySmoothing\nuniverse u v\n\n/-- composition -/\ntheorem emb_comp {κ : ℝ} {M N P : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace P] {A : SingularKStructure κ M}\n    {B : SingularKStructure κ N} {D : SingularKStructure κ P} {i : M → N} {j : N → P} (hi : A.IsIsometricEmbedding B i) (hj : B.IsIsometricEmbedding D j) :\n    A.IsIsometricEmbedding D (j ∘ i) := by\n  obtain ⟨φ, a1, rfl, a3⟩ := hi\n  obtain ⟨ψ, b1, rfl, b3⟩ := hj\n  exact ⟨φ.trans ψ, by rw [OpenPartialHomeomorph.trans_source, a1, b1, preimage_univ, inter_univ], rfl, a3.trans b3⟩\n\n/-- Whatever Hausdorff spacetimes contain `M₁` and `M₂` (maximal extensions, if there are any), they are not isometric over `N₀`; not even one embeds in the other over `N₀`.\n`M₁` and `M₂` are not isometric at all. `S` is smooth in `M₂`. All in one compact instance. -/\ntheorem application : ∃ (Q : Type) (_ : TopologicalSpace Q) (A₁ : SingularKStructure (-1) (ℝ × Q)) (S : Set (ℝ × Q)) (N₀ : Opens (ℝ × Q)) (M₂ : Type) (_ : TopologicalSpace M₂)\n    (A₂ : SingularKStructure (-1) M₂) (e : N₀ → M₂),\n    IsCompact S ∧ (Subtype.val ⁻¹' S : Set N₀).Nonempty ∧ IsGloballyHyperbolicV (A₁.restrictOpens N₀) ∧ IsGloballyHyperbolicV A₁ ∧ IsGloballyHyperbolicV A₂ ∧\n    IsCauchySurfaceV A₁ S ∧ IsCauchySurfaceV A₂ (e '' (Subtype.val ⁻¹' S)) ∧\n    GX.SmoothGraph.IsSpacelikeSmooth A₂ (e '' (Subtype.val ⁻¹' S) ∩ A₂.singᶜ) ∧\n    (¬ ∃ f : ℝ × Q → M₂, A₁.IsIsometricEmbedding A₂ f ∧ Function.Surjective f) ∧\n    ∀ (X₁ X₂ : Type) (_ : TopologicalSpace X₁) (_ : TopologicalSpace X₂) (_ : T2Space X₁) (_ : T2Space X₂) (B₁ : SingularKStructure (-1) X₁) (B₂ : SingularKStructure (-1) X₂)\n      (j₁ : ℝ × Q → X₁) (j₂ : M₂ → X₂), A₁.IsIsometricEmbedding B₁ j₁ → A₂.IsIsometricEmbedding B₂ j₂ →\n      ¬ ∃ f : X₁ → X₂, B₁.IsIsometricEmbedding B₂ f ∧ f ∘ j₁ ∘ Subtype.val = j₂ ∘ e := by\n  obtain ⟨Q, _, A₁, C, h1, h2, h3, h4, ⟨p, hp⟩, h⟩ := instance_two_extensions_compact.{0}\n  obtain ⟨S, N₀, M₂, _, A₂, e, p₀, k1, k2, k3, k4, k5⟩ := h p hp\n  haveI := h1\n  refine ⟨Q, _, A₁, S, N₀, M₂, _, A₂, e, k1, ?_, ⟨_, k4.common⟩, ⟨_, k4.first⟩, ⟨_, k4.second⟩, k4.first, k4.second, ?_, ?_, ?_⟩\n  · -- S is not empty: the constant curve at p extends to an inextendible one\n    by_contra hn\n    rw [not_nonempty_iff_eq_empty] at hn\n    have hS : S = ∅ := by\n      ext x; constructor\n      · intro hx; exact absurd (show (⟨x, k4.subset hx⟩ : N₀) ∈ (Subtype.val ⁻¹' S : Set N₀) from hx) (hn ▸ notMem_empty _)\n      · exact fun h => h.elim\n    have hC := k4.first_record.1\n    haveI := h2\n    have hcc : C.CausalCurveIn ⊤ (Icc (0:ℝ) 0) (fun _ => p) := Causal.Causality.CausalCurveOn.causalCurveIn_Icc\n      (Causal.Causality.causalCurveOn_const (a := 0) (b := 0) (show p ∈ (⊤ : Opens (ℝ × Q)) from trivial)) le_rfl\n    obtain ⟨T₀, t1, t2, -, -, -, -, t7⟩ := GX.SmoothTimeFunction.bbsprop_ghtime (hA := (fun x hx => by\n      obtain ⟨L, i, Γ, Δ, a, b, -⟩ := h3 x hx; exact ⟨L, i, Γ, Δ, a, b⟩ : A₁.IsParticleStructure)) h4\n    obtain ⟨J, γ, hγ, -, -⟩ := Causal.Causality.exists_inextensible_of_timeFunction t1.1.continuous t2 hcc\n    obtain ⟨x, hx, -⟩ := hC.2.2.2.2.2 J γ hγ\n    rw [hS] at hx; exact hx.2\n  · obtain ⟨ψ, hs, he, hψ⟩ := k4.second_emb\n    subst he\n    have hsm : GX.SmoothGraph.IsSpacelikeSmooth (A₁.restrictOpens N₀) (Subtype.val ⁻¹' S ∩ (A₁.restrictOpens N₀).singᶜ) := by\n      obtain ⟨χ, c1, c2, c3⟩ := k4.first_emb\n      have hT : χ.target = N₀ := by rw [← χ.image_source_eq_target, c1, c2, image_univ]; exact Subtype.range_coe\n      have hSm := k4.first_record.2\n      have hsub : S ∩ A₁.singᶜ ⊆ χ.symm.source := fun x hx => by rw [OpenPartialHomeomorph.symm_source, hT]; exact k4.subset hx.1\n      have hinv : ∀ x : N₀, χ.symm (x : ℝ × Q) = x := fun x => by rw [← c2]; exact χ.left_inv (c1 ▸ mem_univ x)\n      have := GX.SmoothGraph.isSpacelikeSmooth_image c3.symm hsub (fun _ h => h.2) hSm\n      convert this using 1\n      ext x\n      constructor\n      · rintro ⟨a, b⟩\n        exact ⟨x, ⟨a, b⟩, hinv x⟩\n      · rintro ⟨y, ⟨a, b⟩, rfl⟩\n        rw [← show ((⟨y, k4.subset a⟩ : N₀) : ℝ × Q) = y from rfl, hinv]\n        exact ⟨a, b⟩\n    have e' : ψ '' (Subtype.val ⁻¹' S) ∩ A₂.singᶜ = ψ '' (Subtype.val ⁻¹' S ∩ (A₁.restrictOpens N₀).singᶜ) := by\n      ext y\n      constructor\n      · rintro ⟨⟨x, hx, rfl⟩, hy⟩\n        exact ⟨x, ⟨hx, fun h' => hy ((hψ.1 x (hs ▸ mem_univ x)).2 h')⟩, rfl⟩\n      · rintro ⟨x, ⟨hx, hx'⟩, rfl⟩\n        exact ⟨⟨x, hx, rfl⟩, fun h' => hx' ((hψ.1 x (hs ▸ mem_univ x)).1 h')⟩\n    rw [e']\n    exact GX.SmoothGraph.isSpacelikeSmooth_image hψ (fun x _ => hs ▸ mem_univ x) (fun _ h => h.2) hsm\n  · rintro ⟨f, hf, hsurj⟩\n    obtain ⟨x, hx⟩ := hsurj p₀\n    have hi := (isInteraction_iff_of_embedding hf x).2 (hx ▸ k4.second_spacetime.interaction)\n    obtain ⟨L, _, Γ, Δ, m1, -, -⟩ := h3 x (isInteraction_iff.1 hi).1\n    exact (isInteraction_iff.1 hi).2 ⟨(isInteraction_iff.1 hi).1, L, _, Γ, Δ, m1⟩\n  · rintro X₁ X₂ _ _ _ _ B₁ B₂ j₁ j₂ a1 a2 ⟨f, b1, b2⟩\n    exact k5 X₂ _ inferInstance B₂ ⟨f ∘ j₁, j₂, emb_comp a1 b1, a2, b2⟩\n#print axioms application\n"
+ },
+ "definition_of_cauchy_surface": "Yes, the author would recognise l.2451. IsCauchySurfaceV is its three clauses in its order, with the causal curves of l.1032-1033, and isCauchySurfaceV_iff gives the definition of record when there is no interaction. Two points to know: the paper prints no condition on the passage through an interaction (DEC-269 (c) is a choice, without effect in M2); « space-like surface » keeps clauses made with the curves that have no condition at an interaction, which could matter only for a surface through an interaction. A DEC row should make IsCauchySurfaceV and IsGloballyHyperbolicV of record.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:19",
+   "what": "« in M1, the past cone of p is replaced »: M2 does not contain all of M1, only the part I+(S-) after a slice before p. A reader would take M2 for M1 modified near p.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:50",
+   "what": "SCOPE does not say that the second paragraph of the remark, l.2773-2779, is not treated, nor that the gluing is not the one printed in § 7 (l.2921-2928, l.3053-3059).",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:51",
+   "what": "The surface is smooth in the paper (l.2470). AreTwoExtensions states C-infinity off the lines in M1 only; in M2 the clause of record gives C1. True in M2 too (application), but not stated.",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean:83",
+   "what": "GX.CollisionCauchy.IsMaximalFor has the last name of GX.SingularChartStructure.IsMaximalFor (GX/BBS/CauchyEmbedding.lean:623), « maximal extension », another notion. No clash of full names, but a consumer on maximal extensions that opens both gets an ambiguous name.",
+   "fix": "lean_rename"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "`M₂` is the spacetime of `GX.CollisionGlue`: in a globally hyperbolic particle structure `M₁`, the past cone",
+   "new": "`M₂` is the spacetime of `GX.CollisionGlue`: in the part `I⁺(S₋)` of a globally hyperbolic particle structure `M₁`, `S₋` a slice before `p`, the past cone"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here.",
+   "new": "* **(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here. The second paragraph of the remark (l.2773–2779) is not treated. `Σ` is that of l.2844–2848 and, as in l.2934, two particles collide and one goes out; the gluing is not that of l.2921–2928 or l.3053–3059."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+   "old": "whose local clauses use the curves with no clause at the interactions; `S` contains no interaction.",
+   "new": "whose local clauses use the curves with no clause at the interactions; `S` contains no interaction. It asks `C¹` off the lines; that `S` is `C^∞` there is stated in `M₁` only."
+  }
+ ],
+ "lean_rename": {
+  "recommended": true,
+  "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionCauchy.lean",
+  "replace_all": [
+   [
+    "isMaximalFor_iff",
+    "isInextendibleFor_iff"
+   ],
+   [
+    "IsMaximalFor",
+    "IsInextendibleFor"
+   ]
+  ],
+  "counts_before": [
+   3,
+   5
+  ],
+  "note": "after lean_edits, in this order; compiled. In REPORT.json change GX.CollisionCauchy.IsMaximalFor in the same way."
+ },
+ "sha256": {
+  "before": "6b7b38efa0ee997c3d4b408d95e3a3d4e109caf3a882550438e451535fdf375e",
+  "after_lean_edits": "86fc48a529a9d07b6d3e91b335fdb63970f03344314745a3cacc116a56509a49",
+  "after_lean_edits_and_rename": "d4733990d9948dfd990f8a3e1c2eb83817193b69d72af926f2614f966f47441e"
+ },
+ "report_edits": [],
+ "if_OQ_214_is_YES": {
+  "row": "A with the disclosure below, once the question is reworded as in master_text.register and answered YES. HOLD if YES is given to the present wording: it speaks of l.2767-2771 only and says that « the row closes », while the row has also l.2773-2779, a claim that is not proved. DEC-284 has it « recorded », but that is a delegated choice; the author should be told in the question itself.",
+  "also_needed": [
+   "graduation of the file",
+   "a DEC row for IsCauchySurfaceV / IsGloballyHyperbolicV as the definitions of record with interactions, and for the answer",
+   "the mark in the docstring with « first paragraph, OQ-214 » beside it"
+  ],
+  "recommendation_YES_still_right": "Yes, and it is stronger now: every extension of N0 over M1 and every one over M2 are non-isometric over N0, so if maximal extensions exist there are two, and only existence is missing. The printed reason is right with § 7.1 (« Surgery to add a collision », l.2844-2937: same surface, two particles colliding into one). For the general surgery of l.3053-3059, which changes both cones of p, N73 § 3 explains why no Cauchy surface can be common.",
+  "public_note": "Closed under OQ-214 (YES), for the first paragraph (l.2767–2771) only. Proved (GX/BBS/CollisionCauchy.lean, exists_two_extensions): let M₁ be a globally hyperbolic AdS spacetime, κ = −1, with particles only, Hausdorff and second countable, and p any point of a particle of cone angle < 2π (massive). There are an open part N₀ of M₁, without p, a smooth surface S in N₀, and a Hausdorff AdS spacetime M₂ with exactly one interaction p₀, where two particles collide and one goes out, such that N₀ embeds isometrically in M₂ and S is a Cauchy surface of N₀, of M₁ and of M₂. No Hausdorff singular AdS spacetime, with interactions or not, globally hyperbolic or not, contains both M₁ and M₂ in a way that agrees on N₀. S is compact if M₁ has a compact Cauchy surface. What is not proved: no maximal extension is built, and that one exists when interactions are allowed is not known here; the claim is read, by the author's answer to OQ-214, as the existence of two globally hyperbolic extensions with no common one. If N₀ has a maximal extension that contains M₁ and one that contains M₂, they are not isometric over N₀. The second paragraph (l.2773–2779), uniqueness when no new interaction may be introduced, is not proved and not certified; the text refers to [colII] for it. Readings: a Cauchy surface of a spacetime with interactions is l.2451 word for word, a causal curve through an interaction being that of DEC-269 (c); in M₂ this is the same as asking continuity only at p₀. « Globally hyperbolic » is l.2465, the existence of a Cauchy surface. The surface Σ around p₀ is that of l.2844–2848, the double of a triangle; the gluing is not that of l.2921–2928 or l.3053–3059: in the part of M₁ after a slice before p, only a cone in the past of p is replaced, so that a Cauchy surface can be common. Instances: ℝ × (hyperbolic plane with one cone point), every angle in ]0, 2π[; ℝ × (hyperbolic sphere with three cone points of angle π/2), S compact, every p. No cited input."
+ },
+ "master_text": {
+  "register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "is « uniqueness is no longer true » established by two globally hyperbolic extensions of one spacetime with a Cauchy surface, one of them with an interaction, that have no common extension, no maximal extension being constructed? YES or NO. YES: the row closes after two more proofs.",
+    "new": "is « uniqueness is no longer true » established by two globally hyperbolic extensions of one spacetime with a Cauchy surface, one of them with an interaction, that have no common extension, no maximal extension being constructed? This is proved. And may the row then be certified with the second paragraph (l.2773–2779, uniqueness if no new interaction is introduced, for which the text refers to [colII]) said to be not proved? YES or NO, to both. YES: the row closes."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Recommended: YES; it is what the surgery of § 7 gives (N73 § 3).",
+    "new": "Recommended: YES; two maximal extensions that contain them, if they exist, are not isometric over the common part, and the collision is that of § 7.1 (l.2844–2937)."
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "GX.CollisionGlue.exists_collision_of_globallyHyperbolic; not yet that it has a Cauchy surface)",
+    "new": "GX.CollisionGlue.exists_collision_of_globallyHyperbolic), and the two globally hyperbolic extensions of one spacetime, with one Cauchy surface for the three and no common extension (GX/BBS/CollisionCauchy.lean, GX.CollisionCauchy.exists_two_extensions): what is missing is the author's answer to OQ-214"
+   }
+  ],
+  "2_curation_condition": "the pair is true once the file is graduated; the row stays bucket D and gets no extra_lean_files before the answer",
+  "3_import": "import GX.BBS.CollisionCauchy",
+  "4_strict_docstrings": [],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Nothing useful without a yes to OQ-214, but NO needs it too.\"",
+    "new": "Nothing useful without a yes to OQ-214, but NO needs it too. RESULT: proved, with the assembly (GX/BBS/CollisionCauchy.lean, exists_two_extensions, isCauchySurfaceV, isCauchySurfaceFor_common; compact instance).\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not dispatched before OQ-214 is answered; its first two dependencies are worth it whatever the answer.",
+    "new": "Not dispatched before OQ-214 is answered. The Lean is done, assembly included: GX.CollisionCauchy.exists_two_extensions; if YES, only the row, its note (T-bbs-s6-collision-cauchy, AUDIT-2.json) and the mark are left."
+   }
+  ]
+ },
+ "further_round_needed": "No new Lean of mine enters the file. The three docstring edits and the rename are compiled; a reader should check the applied text against after_lean_edits_and_rename, or a short round if the closing rule asks for a clean last audit."
+}

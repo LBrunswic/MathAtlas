@@ -1343,3 +1343,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1338](entries/1338-a-closed-hs-surface-from-an-explicit-dev.md) | pattern | A closed HS-surface from an explicit development: take all the charts that read as the given map |
 | [1339](entries/1339-to-show-that-a-singular-point-has-the-li.md) | pattern | To show that a singular point has the link of GX.CutDatum, build the isomorphism with CutDatum.Glued |
 | [1340](entries/1340-to-compare-the-two-ends-of-an-isofutarc.md) | pattern | To compare the two ends of an IsoFutArc by a relation, use rel_of_local_Icc |
+| [1341](entries/1341-to-speak-of-cauchy-surfaces-or-inextendi.md) | pattern | To speak of Cauchy surfaces or inextendible curves in a spacetime with an interaction, use GX.CollisionCauchy.IsCauchySurfaceV and leCausality |
+| [1342](entries/1342-no-imprisonment-in-a-compact-set-from-a.md) | pattern | No imprisonment in a compact set from a time function: GX.CollisionCauchy.extensible_of_compact |
+| [1343](entries/1343-to-carry-a-cauchy-surface-of-m-to-a-spac.md) | pattern | To carry a Cauchy surface of M₁ to a spacetime that contains only a future part of M₁, use GX.CollisionCauchy.IsFuturePart |
+| [1344](entries/1344-a-causal-curve-that-ends-at-an-interacti.md) | pattern | A causal curve that ends at an interaction is extended with GX.CollisionCauchy.le_of_tendsto_interaction |

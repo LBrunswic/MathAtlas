@@ -458,5 +458,6 @@ import GX.Lorentz.HSTorusPillowSphere
 import GX.Lorentz.HSTriangle
 import GX.BBS.CollisionGlue
 import GX.BBS.SurgeryCylindrical
+import GX.BBS.CollisionCauchy
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
