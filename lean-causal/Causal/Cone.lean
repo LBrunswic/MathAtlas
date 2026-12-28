@@ -23,6 +23,7 @@ import Causal.Cone.Time.Proper
 import Causal.Cone.Time.Steep
 import Causal.Cone.Time.Converse
 import Causal.Cone.Time.Cauchy
+import Causal.Cone.Time.Theorem
 import Causal.Cone.Count.Step
 import Causal.Cone.Count.Bound
 import Causal.Cone.Count.Limit
