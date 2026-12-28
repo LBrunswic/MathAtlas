@@ -1,4 +1,5 @@
 import Causal.Remarks.SingularBTZMaximal
+import Causal.Remarks.SingularBTZExists
 import Causal.Remarks.SingularCauchyCausal
 import Causal.Remarks.SingularLocallyClosed
 import CausalScaffold.CauchyClosedOrder
@@ -14,7 +15,9 @@ Programme target `T-loc-singular-btz-cauchy-maximal` (layer 3). No label is mark
 * **`gh_iff`**: for a Hausdorff, second countable `E_{≥0}`-manifold, « causal, with compact diamonds » is « has a Cauchy surface ».
 * `PaperGH`, `PaperCauchy`, `PaperBTZ`, `PaperCauchyMax`, `PaperBTZMax`: the words of the paper (l.742, 869, 937, 946, 1252, 1301), with
   « globally hyperbolic » in the sense of l.869 everywhere.
-* **`cauchy_btz_cauchy_paper`**: the sentence of l.1455 in these words, for every set `A` of angles.
+* **`cauchy_btz_cauchy_paper`**: the sentence of l.1455 in these words, for every set `A` of angles and every choice of the three extensions.
+* **`exists_cauchy_btz_cauchy_paper`**: the three extensions exist, so there is no hypothesis on `M₂`.
+* **`btz_ext_paper`**: the maximal BTZ-extension theorem (l.1297) in these words, existence and uniqueness.
 
 ## Hypothesis checklist
 
@@ -24,11 +27,12 @@ Programme target `T-loc-singular-btz-cauchy-maximal` (layer 3). No label is mark
 | globally hyperbolic: has a Cauchy surface (l.869) | ✓ no causal, nor strongly causal, hypothesis |
 | Cauchy-embedding (l.937), Cauchy-maximal (l.946) | ✓; the competitors connected |
 | BTZ-embedding (l.1252), BTZ-maximal (l.1301) | ⚠ reading: the complement is a set of BTZ points (`Causal.Remarks.SingularBTZMaximal.Extension`) |
-| `M₂` the maximal BTZ-extension of `M₁` (l.1297) | ✓ given; its existence is not claimed |
+| `M₂` the maximal BTZ-extension of `M₁` (l.1297) | ✓ exists: `btz_ext_paper` |
 
 ## SCOPE (disclosed)
 
-* `M₀`, `M₁`, `M₃` are asked connected; `M₂` is then connected.
+* `M₀`, `M₁`, `M₃` are asked connected in `cauchy_btz_cauchy_paper`; `M₂` is then connected. In the two theorems on existence only `M₀`, or `M`, is asked connected.
+* In the theorems on existence the extensions are given as `CauchyExtension` and `BTZExtension`; that they have a Cauchy surface, and are maximal in the words of the paper, is in the conclusion.
 * All competitors are in one universe `w`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -133,6 +137,63 @@ theorem cauchy_btz_cauchy_paper {A : Set ℝ}
   let F : BTZExtension E₃.causality := { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ
                                          isBTZ := ⟨g₃.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ }
   exact (cauchy_btz_cauchy_in hA E₁ (cauchyMax_in g₁ m₁) E₂ (btzMax_in m₂) E₃ (cauchyMax_in g₃ m₃)).2 F hN.covA
+
+/-! ### Existence -/
+
+section Converse
+variable {A : Set ℝ} {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}
+
+/-- A globally hyperbolic `E_A`-spacetime, in the words of the paper. -/
+theorem paperGH_of_gh (h : IsMassSpacetime A C) (hG : C.GloballyHyperbolic) : PaperGH A C :=
+  have h' := (isMassSpacetime_iff_sing.1 h).1
+  haveI := h.t2; haveI := h.secondCountable
+  ⟨h.t2, h.secondCountable, h.covered, h'.covered, h'.causality_eq,
+    SingularRowsGeroch.geroch_sing_i_imp_iii C.absolutelyMinimal h'.isoChartsCover hG⟩
+
+theorem paperCauchyMax_of_in (hM : PaperGH A C) (h : IsCauchyMaximalIn.{u, w} A C) : PaperCauchyMax.{u, w} A C := fun N _ _ _ D φ hN hφ ↦ by
+  haveI := hN.t2
+  exact h { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ, isCauchy := ⟨hM.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ } hN.covA
+
+theorem paperBTZMax_of_in (hM : PaperGH A C) (h : IsBTZMaximalIn.{u, w} A C) : PaperBTZMax.{u, w} A C := fun N _ _ D φ hN hφ ↦ by
+  haveI := hN.t2; haveI := hN.sc
+  exact h { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ, isBTZ := ⟨hM.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ } hN.covA
+end Converse
+
+/-- **The maximal BTZ-extension theorem of the paper** (`BTZ_HAL_1.tex:1297`), « globally hyperbolic » being « has a Cauchy surface »: a connected globally hyperbolic
+`E_A`-manifold has a BTZ-extension that is BTZ-maximal, and any two are isomorphic over `M`. -/
+theorem btz_ext_paper {A : Set ℝ} {M : Type u} [TopologicalSpace M] [ConnectedSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}
+    (g : PaperGH A C) : ∃ X : BTZExtension.{u, u} C, PaperGH A X.causality ∧ PaperBTZ X.emb ∧ PaperBTZMax.{u, w} A X.causality ∧
+      ∀ (N : Type u) [TopologicalSpace N] [SingularGXStructure (Flat.isom 2) (Minkowski 2) N] (D : Causality N) (φ : M → N), PaperGH A D → PaperBTZ φ →
+        PaperBTZMax.{u, w} A D → ∃! e : N ≃ₜ X.carrier, IsAEMorphism (Flat.isom 2) (Minkowski 2) e ∧ IsAEMorphism (Flat.isom 2) (Minkowski 2) e.symm ∧ e ∘ φ = X.emb := by
+  have hA : IsMassSpacetime A C := isMassSpacetime_iff_sing.2 ⟨g.space, (massCovered_iff.1 g.covA).2⟩
+  obtain ⟨X, hX, hmax, huniq⟩ := exists_maximal_btzExtension_in.{u, u, w, w} hA g.gh
+  have gX := paperGH_of_gh hX X.isBTZ.2
+  refine ⟨X, gX, ⟨X.isBTZ.3, X.isBTZ.4, X.isBTZ.5⟩, paperBTZMax_of_in gX hmax, fun N _ _ D φ hN hφ hm ↦ ?_⟩
+  haveI := hN.t2; haveI := hN.sc
+  let E : BTZExtension.{u, u} C := { carrier := N, covered := hN.cov, causality := D, causality_eq := hN.eq, emb := φ
+                                     isBTZ := ⟨g.gh, hN.gh, hφ.1, hφ.2, hφ.3⟩ }
+  obtain ⟨e, ⟨h1, h2⟩, h3⟩ := huniq E hN.covA (btzMax_in hm)
+  refine ⟨e, ⟨h1.1, h2.1, h1.2⟩, fun k hk ↦ h3 k ⟨⟨hk.1, hk.2.2⟩, hk.2.1, funext fun m ↦ ?_⟩⟩
+  exact (Homeomorph.symm_apply_eq k).2 (congrFun hk.2.2 m).symm
+
+/-- **The sentence of `BTZ_HAL_1.tex:1455` in the words of the paper, with no hypothesis on `M₂`**: a connected `E_A`-manifold `M₀` with a Cauchy surface has a maximal
+Cauchy-extension `M₁`, which has a maximal BTZ-extension `M₂`, which has a maximal Cauchy-extension `M₃`, all with Cauchy surfaces; and `M₃` is Cauchy-maximal and
+BTZ-maximal. For any other choice, `cauchy_btz_cauchy_paper`. -/
+theorem exists_cauchy_btz_cauchy_paper {A : Set ℝ} {M₀ : Type u} [TopologicalSpace M₀] [ConnectedSpace M₀] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M₀]
+    {C₀ : Causality M₀} (g₀ : PaperGH A C₀) :
+    ∃ (E₁ : CauchyExtension.{u, u} C₀) (E₂ : BTZExtension.{u, u} E₁.causality) (E₃ : CauchyExtension.{u, u} E₂.causality),
+      (PaperGH A E₁.causality ∧ PaperCauchy C₀ E₁.causality E₁.emb ∧ PaperCauchyMax.{u, w} A E₁.causality) ∧
+        (PaperGH A E₂.causality ∧ PaperBTZ E₂.emb ∧ PaperBTZMax.{u, w} A E₂.causality) ∧
+          (PaperGH A E₃.causality ∧ PaperCauchy E₂.causality E₃.causality E₃.emb) ∧
+            PaperCauchyMax.{u, w} A E₃.causality ∧ PaperBTZMax.{u, w} A E₃.causality := by
+  have hA : IsMassSpacetime A C₀ := isMassSpacetime_iff_sing.2 ⟨g₀.space, (massCovered_iff.1 g₀.covA).2⟩
+  obtain ⟨E₁, E₂, E₃, hM₁, hM₂, hM₃, h₁, h₂, h₃, h₃'⟩ := exists_cauchy_btz_cauchy_in.{u, w, w, w} hA g₀.gh
+  have g₁ := paperGH_of_gh hM₁ E₁.isCauchy.2
+  have g₂ := paperGH_of_gh hM₂ E₂.isBTZ.2
+  have g₃ := paperGH_of_gh hM₃ E₃.isCauchy.2
+  exact ⟨E₁, E₂, E₃, ⟨g₁, ⟨E₁.isCauchy.3, E₁.isCauchy.4, E₁.isCauchy.5⟩, paperCauchyMax_of_in g₁ h₁⟩,
+    ⟨g₂, ⟨E₂.isBTZ.3, E₂.isBTZ.4, E₂.isBTZ.5⟩, paperBTZMax_of_in g₂ h₂⟩, ⟨g₃, ⟨E₃.isCauchy.3, E₃.isCauchy.4, E₃.isCauchy.5⟩⟩,
+    paperCauchyMax_of_in g₃ h₃, paperBTZMax_of_in g₃ h₃'⟩
 
 end SingularBTZMaximalPaper
 end Causal
