@@ -1,0 +1,118 @@
+{
+ "package": "T-loc-singular-smooth-splitting",
+ "target": "T-loc-singular-smooth-splitting",
+ "files": [
+  "scaffold/CausalScaffold/SingularSplit.lean",
+  "scaffold/CausalScaffold/SingularSplit/Ode/Nemytskii.lean",
+  "scaffold/CausalScaffold/SingularSplit/Ode/Volterra.lean",
+  "scaffold/CausalScaffold/SingularSplit/Ode/Flow.lean",
+  "scaffold/CausalScaffold/SingularSplit/Flow.lean",
+  "scaffold/CausalScaffold/SingularSplit/Level.lean",
+  "scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+  "campaign/T-loc-singular-smooth-splitting/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "theo:geroch_sing, « Moreover » (cited, not certified)",
+   "tex_lines": [
+    1778,
+    1796
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.SingularSplit.exists_smooth_splitting",
+    "Causal.SingularSplit.exists_smooth_splitting_along"
+   ],
+   "hypotheses": [
+    {
+     "paper": "singular flat spacetime",
+     "here": "carried",
+     "note": "as ruled; Hausdorff, second countable; connected not used"
+    },
+    {
+     "paper": "Σ a Cauchy surface",
+     "here": "strengthened",
+     "note": "a level of a C^∞ Cauchy time function increasing on the hull; every globally hyperbolic M has some"
+    },
+    {
+     "paper": "homeomorphic",
+     "here": "strengthened conclusion",
+     "note": "C^∞ diffeomorphic"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "ETT.tex:1792: « Since X is non-singular, ψ is a local diffeomorphism ». The printed argument works for a Σ which is a C^∞ surface transverse to X, and a level of a smooth Cauchy time function is one, X being in the cones. Two things are left out: Σ smooth, without which the phrase has no meaning, and X not tangent to Σ, which « non-singular » does not give. The statement printed, a homeomorphism for every Cauchy surface, is true and proved by another way (Causal.SingularSmooth.exists_splitting): the gap is in the proof only."
+   ],
+   "questions": []
+  }
+ ],
+ "target_statements": [
+  {
+   "part": "M diffeomorphic to Σ × ℝ by the flow",
+   "status": "proved",
+   "decl": "Causal.SingularSplit.exists_smooth_splitting",
+   "note": "Diffeomorph of class C^∞, every level s, T(ψ(x,t)) = s + t. Order Σ × ℝ, as in ETT."
+  },
+  {
+   "part": "completeness of the flow of Y = X / dT(X)",
+   "status": "proved, by the shorter way",
+   "decl": "Causal.SmoothSplit.exists_isMIntegralCurve_reparam",
+   "note": "the complete flow of f • X is already strict and its orbits are inextensible, so T goes from -∞ to +∞ along them; a change of time gives the curves of Y. Global hyperbolicity enters through T only."
+  },
+  {
+   "part": "Σ a manifold",
+   "status": "done, IsManifold on the level",
+   "decl": "Causal.SmoothSplit.levelStructure, Causal.SmoothSplit.isManifold_level, Causal.SmoothSplit.contMDiff_val, Causal.SmoothSplit.contMDiffAt_of_val",
+   "note": "the charts are the second coordinates of the slice charts, for any model ℝ × F; the structure is the induced one. Not only smoothness in slice charts."
+  },
+  {
+   "part": "the lines are causal, the singular lines among them",
+   "status": "proved",
+   "decl": "Causal.SingularSplit.exists_smooth_splitting",
+   "note": "IsCausalFlow: inextensible causal orbits. ψ(x,t) is singular iff x is. J^±(Σ) = ψ(Σ × ℝ_±)."
+  },
+  {
+   "part": "instances",
+   "status": "compiled in the probe",
+   "decl": "model_splitting",
+   "note": "E_0 and E_π, with a singular line of the splitting"
+  }
+ ],
+ "extra_decls": [
+  "Causal.ContDiffOn.exists_localFlow",
+  "Causal.SmoothSplit.exists_contMDiffOn_of_isMIntegralCurve",
+  "Causal.SmoothSplit.contMDiff_uncurry_of_isMIntegralCurve",
+  "Causal.SmoothSplit.contMDiff_dT",
+  "Causal.SmoothSplit.hasDerivAt_comp_integralCurve",
+  "Causal.SmoothSplit.levelChart",
+  "Causal.SmoothSplit.HasSlices",
+  "Causal.SmoothSplit.exists_diffeomorph",
+  "Causal.SingularSplit.mem_singularField_of_isFutureParallel"
+ ],
+ "not_claimed": [
+  "a diffeomorphism for another smooth Cauchy surface transverse to Y",
+  "anything for the flow of another multiple of X, though ETT's argument gives it",
+  "timelike lines: with a BTZ line no flow is chronal",
+  "another smooth structure at the lines"
+ ],
+ "duplicates": "SingularSplit/Ode/* is a copy of lean-lorentz/Lorentz/OdeDependence/{Nemytskii,Volterra,Flow}.lean, proofs unchanged, inside the namespace Causal. The smooth dependence of a flow on the initial point is needed, is not in the pinned mathlib nor in this package, and lean-lorentz depends on this package. Proposed at graduation: move the originals here and let lean-lorentz import them after its next bump. Causal.SmoothSplit.levelStructure repeats, for any F, GX.SplittingSmooth.levelStructure of lean-gx (F = ℂ), which also depends on this package and could use it.",
+ "kb_proposals": [
+  "0413 | pattern | A smooth splitting along a time function. **Normalise the field**: Y = X / dT(X). Then T(Φ_t x) = T(x) + t, and the inverse of ψ(x, t) = Φ_t x is written down, y ↦ (Φ_{s - T(y)} y, T(y) - s): no implicit function theorem, no « local diffeomorphism and bijective ». **Completeness without a metric**: take any multiple f • X with a complete causal flow; T is a homeomorphism from each orbit to ℝ since T is Cauchy; change the time by its inverse (`exists_isMIntegralCurve_reparam`). **Smoothness of the flow**: it is enough to have global integral curves one by one (`contMDiff_uncurry_of_isMIntegralCurve`): the uniqueness of integral curves identifies them near time 0 with the smooth local flow of the chart, and the good times are open and closed. **The level as a manifold**: charts are the second coordinates of the charts (T - s, z); prove that the inclusion is smooth and that a continuous map to the level is smooth when it is so in M, and never open a chart again. **Pitfall**: `mfderiv … v` for a real function has type `TangentSpace 𝓘(ℝ, ℝ) _`, with no order nor product found; use `dAt T ⟨x, v⟩ : ℝ`."
+ ],
+ "ladder_proposals": [
+  "none"
+ ],
+ "curation_proposals": [
+  "theo:geroch_sing, notes, after graduation, status unchanged: « « Moreover », smooth form: M is diffeomorphic to Σ × ℝ for Σ a level of a smooth Cauchy time function, by the flow of a smooth causal field tangent to the singular lines (Causal.SingularSplit.exists_smooth_splitting). The printed proof (l.1792) is right for such a Σ, smooth and transverse to X, and does not apply to a Cauchy surface which is only a closed set »"
+ ],
+ "notes": "Layers: Ode/* is analysis; Flow.lean and Level.lean are differential topology, no causality and no model (Flow imports Causal.Splitting for ODEFlow and Causal.Cone.Step.Slope for dAt); Manifold.lean is layer 3."
+}

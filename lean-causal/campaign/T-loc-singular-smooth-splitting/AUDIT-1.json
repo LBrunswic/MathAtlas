@@ -1,0 +1,244 @@
+{
+ "target": "T-loc-singular-smooth-splitting",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorem is right: a globally hyperbolic singular flat spacetime is C^∞ diffeomorphic to Σ × ℝ, Σ any level of a smooth Cauchy time function, by the flow of a smooth causal field tangent to the singular lines. Clean once `edits` are applied: docstrings only. The remark on ETT's proof is right, but it is already a finding of the row (T-ett-geroch-split-flow): reworded in two sentences as a precision, and no new finding. The target can be set done after graduation.",
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cited, not marked, row stays partial. « Moreover » is for every Cauchy surface; here Σ is a level of a smooth Cauchy time function: disclosed. The printed statement is Causal.SingularSmooth.exists_splitting."
+  }
+ ],
+ "checks": {
+  "level_as_a_manifold": "levelStructure has all the second coordinates of the charts (T - s, z) of the maximal atlas: no choice but in chartAt. isManifold_level is the IsManifold of class C^∞. It is the submanifold structure: the inclusion is smooth, and a map to Σ is smooth when it is so in M; these two determine it. In the charts the inclusion is z ↦ (0, z), an immersion. The topology is that of a subset, so Hausdorff and second countable: instances found by Lean (checked in a throwaway probe). Now said.",
+  "diffeomorphism": "Diffeomorph of class C^∞ from (T⁻¹(s)) × ℝ, product model, to M. ψ is the flow restricted, the inverse y ↦ (Φ_{s-T(y)} y, T(y) - s), smooth by contMDiffAt_of_val. T(ψ(x, t)) = s + t since dT(Y) = 1. Checked by hand.",
+  "completeness": "Right, and not circular: f • X has a complete flow with inextensible causal orbits (strict, exists_vecteur_isCausalFlow). T is a Cauchy time function, so T goes from -∞ to +∞ along each; its derivative there is f dT(X) > 0, so its inverse is a change of time after which the velocity is X / dT(X). No metric. X is in the closed hull, on the lines too (mem_singularField_of_isFutureParallel), so dT(X) > 0.",
+  "smooth_flow": "From integral curves given one by one: near time 0 they are the smooth local flow in a chart, by uniqueness; the set of good times is open and closed. Zeros of the field allowed.",
+  "lines": "Inextensible causal curves (IsCausalFlow) for ETT's causality; an orbit is singular iff its first point is, by forall_mem_sing both ways, so the singular lines are lines of the splitting, one for each point of Σ ∩ Sing. Not timelike in general, said.",
+  "J": "J^±(Σ) = ψ(Σ × ℝ_±): the strict sigma_separe_of_flow.",
+  "hypotheses": "C with IsoChartsCoverDEC25, Hausdorff, second countable, globally hyperbolic. exists_smooth_splitting_along asks C causal and every level a Cauchy surface: both would follow from T, harmless.",
+  "ode_copy": "The three files compared by diff with lean-lorentz/Lorentz/OdeDependence: the only differences are the imports, the provenance paragraph, `namespace Causal` … `end Causal`, and `open ContinuousMap` in Flow. No statement or proof changed.",
+  "ode_plan": "Agreed: a package that lean-lorentz depends on is the right home, and the copy is needed until the bump. Keep the namespace Causal: with the root names ODE.* and ContDiffOn.exists_localFlow the two copies would clash in any file that imports both, which can happen in lean-gx, whose workspace has one version of lean-causal and one of lean-lorentz. The cost is in lean-lorentz: about a dozen modules use the names ODE.*, two use exists_localFlow by dot notation. An `export` keeps the short names alive, so few of them change (mechanism checked on a toy example, not in lean-lorentz). Entry in roadmap_notes.",
+  "remark_on_l1792": "Right. For a smooth Cauchy surface too, X causal and not zero may be tangent to Σ at a point: in the plane, Σ the graph t = f(x), f bounded, |f'| < 1 but at 0 where f'(0) = 1, X = ∂_t + ∂_x near by; there dψ is not invertible and ψ is a homeomorphism which is not a diffeomorphism (by hand; in kb 0413). Fair as a precision: the statement printed is a homeomorphism, true, proved for every Σ. The wording « has no meaning » and « not enough by itself » is replaced. The row has had this finding since T-ett-geroch-split-flow, so nothing is added to paper_findings.",
+  "smooth_structure": "AxisChange.refl for M; what depends on it is now said.",
+  "instances": "E₀ and E_π in the probe, with a line of the splitting which is the singular line.",
+  "layers": "OdeDependence is analysis, SmoothSplit is differential topology (it imports Causal.Splitting for the flow and Causal.Cone.Step.Slope for dAt): to Causal/OdeDependence and Causal/SmoothSplit. The theorem: Causal/Remarks/SingularSplit.lean. No other scaffold module in the closure.",
+  "duplication": "levelStructure: GX.SplittingSmooth (F = ℂ), cited; Lorentz.Hypersurface.LevelSet, now cited. T-cone-smooth-splitting, in progress in lean-lorentz, writes the same final step for its own levels and maximal flows (exists_diffeomorph_of_flow): see roadmap_notes. hasDerivAt_of_comp_smulRight' differs from that of SingularFlow by its model space: kept.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.SingularSplit and Probe.lean as delivered (24 declarations). Then in /tmp, on an overlay of the built library: the six files at their final paths and Causal.lean, with -DwarningAsError=true, and Probe.lean with its import changed. After that, five words were added to a docstring of Flow.lean."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularSplit/Manifold.lean:14-16; REPORT.json, findings",
+   "what": "the remark on l.1792 repeats a finding of the row, in too strong words",
+   "fix": "edits: two sentences"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSplit/Manifold.lean:41",
+   "what": "« ⚠ strengthened conclusion »: the sign means that the theorem assumes more",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSplit/Manifold.lean:45-46",
+   "what": "the topology of Σ, the immersion, and what depends on the smooth structure are not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSplit/Flow.lean; SingularSplit/Level.lean",
+   "what": "no SCOPE; the versions of lean-lorentz not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSplit/Ode/*.lean",
+   "what": "« to be replaced by a move »: after graduation this copy is the one to keep",
+   "fix": "edits"
+  }
+ ],
+ "lean_written_by_the_auditor": "None: docstrings and import lines.",
+ "for_the_author": {
+  "theorem": "A globally hyperbolic singular flat spacetime is C^∞ diffeomorphic to Σ × ℝ, where Σ is any level of a smooth Cauchy time function T. The lines {x} × ℝ are causal curves along which T grows at unit speed, and the singular lines, massive or BTZ, are among them.",
+  "precision_on_the_proof": "At ETT.tex:1792 « local diffeomorphism » uses that Σ is a smooth surface to which X is nowhere tangent, which holds for a level of a smooth Cauchy time function. For an arbitrary Cauchy surface ψ is still a homeomorphism, as the theorem states.",
+  "smooth_structure": "« C^∞ » is for the cylindrical coordinates of the models."
+ },
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-smooth-splitting",
+   "note": "2026-12-28 (audit 1, minor, edits given): done after graduation."
+  },
+  {
+   "target": null,
+   "id_proposed": "T-lor-ode-dependence-from-causal",
+   "title": "lean-lorentz uses Causal.OdeDependence and drops its own Nemytskii, Volterra and Flow",
+   "package": "lean-lorentz",
+   "kind": "tidy",
+   "depends": [
+    "T-loc-singular-smooth-splitting"
+   ],
+   "note": "In the same commit as the next bump of the pin past the graduation of T-loc-singular-smooth-splitting: delete Lorentz/OdeDependence/{Nemytskii,Volterra,Flow}.lean, identical to Causal/OdeDependence but for the namespace Causal, and import the latter in Lorentz.lean, OdeDependence.lean, OdeDependence/Variational, FlowChart/Straighten, VacuumReduced/Frame, Geodesic/Spray and TimelikeLines/IntegralCurves. About a dozen modules (Geodesic, Exp, GaussLemma, TimelikeLines, AchronalOverlap, FlowChart) use ODE.flow, ODE.flowDomain and their lemmas: keep these names by one small module with `namespace ODE; export Causal.ODE (flow flowDomain …); end ODE`, imported by all, or rename. hf.exists_localFlow (Geodesic/Spray, VacuumReduced/Frame) becomes Causal.ContDiffOn.exists_localFlow hf. A file that sees both copies with `open Causal` has ambiguous names: hence one commit. Variational may stay. Update the README rows and kb entries that name the files. No statement changes. Size S to M."
+  },
+  {
+   "target": "T-cone-smooth-splitting",
+   "note": "2026-12-28 (audit of T-loc-singular-smooth-splitting): Causal.SmoothSplit.exists_diffeomorph gives the diffeomorphism Σ × ℝ → M from T, a smooth field with dT(V) = 1 and its global integral curves, for a model ℝ × F. The scaffold LorentzScaffold.ConeSplitting.Level proves the same step for Lorentz.RegularLevel and any model; keep it, that generality is needed there, and cite this one. Its order is ℝ × N, here Σ × ℝ, as in ETT."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "old": "**The printed argument is right for a `Σ` which is a surface of class `C^∞` transverse to `X`**, and a level `Σ` of a smooth Cauchy time function `T` is one: `X` is in the cones, and `dT > 0` on the cones.\nThe reason printed, « since `X` is non-singular », is not enough by itself: `X` must also not be tangent to `Σ`. For any Cauchy surface, which is\nclosed and locally flat only, « local diffeomorphism » has no meaning; the statement printed, a homeomorphism, is `Causal.SingularSmooth.exists_splitting`.\n",
+   "new": "**A precision on this proof.** « Local diffeomorphism » uses that `Σ` is a smooth surface to which `X` is nowhere tangent, as a level of a smooth Cauchy time function is (`X` is in the cones, and `dT > 0` on them). For an arbitrary\nCauchy surface `ψ` is still a homeomorphism, as the theorem says: `Causal.SingularSmooth.exists_splitting`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "old": "| homeomorphic | ⚠ strengthened conclusion: diffeomorphic, `C^∞` |\n",
+   "new": "| homeomorphic | ✓; more than the paper: diffeomorphic, `C^∞` |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "old": "is `C^∞` if and only if it is so in `M` (`contMDiff_val`, `contMDiffAt_of_val`).\n",
+   "new": "is `C^∞` if and only if it is so in `M` (`contMDiff_val`, `contMDiffAt_of_val`).\n  Its topology is that of a subset of `M`, so `Σ` is Hausdorff and second countable. In a chart `(T - s, z)` the inclusion is `z ↦ (0, z)`: it is an immersion, not stated in mathlib's terms.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "old": "(`AxisChange.refl`), a choice.\n",
+   "new": "(`AxisChange.refl`), a choice: the regular part does not determine it.\n  « Diffeomorphism » at the singular lines is for it, as the smoothness of `T` is (`Causal.Remarks.SingularSmoothTime`, SCOPE); that `ψ` is a homeomorphism, with causal lines and the equalities on `J^±(Σ)`, does not depend on it.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Flow.lean",
+   "old": "* `contMDiff_dT`: `x ↦ dT(X x)` is `C^∞`.\n",
+   "new": "* `contMDiff_dT`: `x ↦ dT(X x)` is `C^∞`.\n\n## SCOPE (disclosed)\n\n* Class `C^∞` only, and complete flows only. A maximal flow, smooth on its domain for a field without zeros, is in lean-lorentz (`Lorentz.PrecompactDiameter.Flow`), which depends on this package.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Level.lean",
+   "old": "  `y ↦ (Φ (s - T y) y, T y - s)`.\n",
+   "new": "  `y ↦ (Φ (s - T y) y, T y - s)`.\n\n## SCOPE (disclosed)\n\n* The level has the topology of a subset of `M`. The inclusion is `z ↦ (0, z)` in the charts, so an immersion; `Manifold.IsSmoothEmbedding` is not stated here (it is in `GX.SplittingSmooth`).\n* lean-lorentz has regular levels too (`Lorentz.Hypersurface.LevelSet`), for a finite-dimensional model given with its dimension. Both packages are downstream.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Nemytskii.lean",
+   "old": "it cannot be\nimported here. To be replaced by a move of the original to this package.\n",
+   "new": "it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Volterra.lean",
+   "old": "it cannot be\nimported here. To be replaced by a move of the original to this package.\n",
+   "new": "it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Flow.lean",
+   "old": "it cannot be\nimported here. To be replaced by a move of the original to this package.\n",
+   "new": "it cannot be\nimported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Flow.lean",
+   "old": "import CausalScaffold.SingularSplit.Ode.Nemytskii\nimport CausalScaffold.SingularSplit.Ode.Volterra\n",
+   "new": "import Causal.OdeDependence.Nemytskii\nimport Causal.OdeDependence.Volterra\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Flow.lean",
+   "old": "import CausalScaffold.SingularSplit.Ode.Flow\n",
+   "new": "import Causal.OdeDependence.Flow\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Level.lean",
+   "old": "import CausalScaffold.SingularSplit.Flow\n",
+   "new": "import Causal.SmoothSplit.Flow\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "old": "import CausalScaffold.SingularSplit.Level\n",
+   "new": "import Causal.SmoothSplit.Level\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-smooth-splitting/Probe.lean",
+   "old": "import CausalScaffold.SingularSplit\n",
+   "new": "import Causal.Remarks.SingularSplit\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularSmoothTime.Models\n",
+   "new": "import Causal.Remarks.SingularSmoothTime.Models\nimport Causal.OdeDependence.Nemytskii\nimport Causal.OdeDependence.Volterra\nimport Causal.OdeDependence.Flow\nimport Causal.SmoothSplit.Flow\nimport Causal.SmoothSplit.Level\nimport Causal.Remarks.SingularSplit\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`, `.SingularSmoothTime.Models` | — | ETT programme, the layer of cone field causality and layer 3 (T-loc-singular-smooth-cauchy-time): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold, no other hypothesis) has a Cauchy time function of class `C^∞` in the smooth structure of `Causal.Remarks.SingularSmooth`, massive and BTZ lines included, without critical point, strictly increasing along `≤` (`exists_smooth_cauchyTimeFunction`); its levels are Cauchy surfaces, and closed surfaces of class `C^∞` transverse to the singular lines (`isClosedSurface_level`); globally hyperbolic iff there are a proper `ρ` and a `T` steep for it (`globallyHyperbolic_iff_exists_isSteep`). It strengthens (i) ⇒ (ii), (iii) of `theo:geroch_sing`, not « Moreover »; smooth at the lines for the cylindrical coordinates, a choice. The transfer: a causality with the `≤` of a hyperbolic cone field on every open set, whatever its `≪` (`ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction`); a chart whose first coordinate is a given function (`exists_chart_fst_eq`); instances: `E₀` and every `E_κ`; cites, unmarked: `theo:geroch_sing`, `def:cauchy_time_function`, `def:cauchy_surface`; 2026-12-28 |\n",
+   "new": "| `Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`, `.SingularSmoothTime.Models` | — | ETT programme, the layer of cone field causality and layer 3 (T-loc-singular-smooth-cauchy-time): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold, no other hypothesis) has a Cauchy time function of class `C^∞` in the smooth structure of `Causal.Remarks.SingularSmooth`, massive and BTZ lines included, without critical point, strictly increasing along `≤` (`exists_smooth_cauchyTimeFunction`); its levels are Cauchy surfaces, and closed surfaces of class `C^∞` transverse to the singular lines (`isClosedSurface_level`); globally hyperbolic iff there are a proper `ρ` and a `T` steep for it (`globallyHyperbolic_iff_exists_isSteep`). It strengthens (i) ⇒ (ii), (iii) of `theo:geroch_sing`, not « Moreover »; smooth at the lines for the cylindrical coordinates, a choice. The transfer: a causality with the `≤` of a hyperbolic cone field on every open set, whatever its `≪` (`ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction`); a chart whose first coordinate is a given function (`exists_chart_fst_eq`); instances: `E₀` and every `E_κ`; cites, unmarked: `theo:geroch_sing`, `def:cauchy_time_function`, `def:cauchy_surface`; 2026-12-28 |\n| `Causal.SmoothSplit.Flow`, `.SmoothSplit.Level`, `Causal.Remarks.SingularSplit`, `Causal.OdeDependence.Nemytskii`, `.OdeDependence.Volterra`, `.OdeDependence.Flow` | — | ETT programme, layer 3 on tools without model nor causality (T-loc-singular-smooth-splitting): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold) is `C^∞` diffeomorphic to `Σ × ℝ`, for `Σ` any level of a smooth Cauchy time function `T`, by the flow of a smooth future causal field tangent to the singular lines, along which `T` grows at unit speed (`SingularSplit.exists_smooth_splitting`, `_along` for a given `T`); the lines `{x} × ℝ` are inextensible causal curves, the singular lines among them, and `J^±(Σ) = ψ(Σ × ℝ_±)`. The smooth form of « Moreover » in `theo:geroch_sing` for such a `Σ`, in the cylindrical structure; the topological form, for every Cauchy surface, is `Causal.Remarks.SingularFlow`. Tools: a level as a manifold with the induced structure (`SmoothSplit.levelStructure`); a complete flow of a smooth field is smooth (`SmoothSplit.contMDiff_uncurry_of_isMIntegralCurve`); the diffeomorphism along a field of unit speed (`SmoothSplit.exists_diffeomorph`); the flow of a `C^n` field on an open set of a Banach space is `C^n` (`Causal.ContDiffOn.exists_localFlow`), a copy of `Lorentz.OdeDependence`, which lean-lorentz is to drop for this one; cites, unmarked: `theo:geroch_sing`, `lem:vecteur`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0412](entries/0412-smooth-time-function-through-the-causal-order.md) | pattern | A smooth Cauchy time function where no open cone gives `≪`: transfer it through `≤`, and make it a coordinate |\n",
+   "new": "| [0412](entries/0412-smooth-time-function-through-the-causal-order.md) | pattern | A smooth Cauchy time function where no open cone gives `≪`: transfer it through `≤`, and make it a coordinate |\n| [0413](entries/0413-smooth-splitting-along-a-time-function.md) | pattern | A smooth splitting along a time function: normalise the field, and write the inverse down |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Nemytskii.lean",
+   "to": "lean-causal/Causal/OdeDependence/Nemytskii.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Volterra.lean",
+   "to": "lean-causal/Causal/OdeDependence/Volterra.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Ode/Flow.lean",
+   "to": "lean-causal/Causal/OdeDependence/Flow.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Flow.lean",
+   "to": "lean-causal/Causal/SmoothSplit/Flow.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Level.lean",
+   "to": "lean-causal/Causal/SmoothSplit/Level.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSplit/Manifold.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSplit.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0413-smooth-splitting-along-a-time-function.md",
+   "content": "---\nid: 0413\ntitle: \"A smooth splitting along a time function: normalise the field, and write the inverse down\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.SmoothSplit.Flow`, `Causal.SmoothSplit.Level`, `Causal.Remarks.SingularSplit`, `Causal.OdeDependence.*`.\n\n**Normalise the field.** `Y = X / dT(X)`: then `T(Φ_t x) = T(x) + t`, and the inverse of `ψ(x, t) = Φ_t x` on `Σ = T⁻¹(s)` is `y ↦ (Φ_{s - T y} y, T y - s)`. No implicit function theorem, no « local diffeomorphism and bijective »\n(`exists_diffeomorph`).\n\n**Completeness without a metric.** Take any multiple `f • X`, `f > 0`, with a complete flow whose orbits are inextensible causal curves. `T` is Cauchy, so it is a homeomorphism from each orbit to `ℝ`; change the time by its inverse\n(`exists_isMIntegralCurve_reparam`).\n\n**Smoothness of the flow.** Global integral curves given one by one are enough (`contMDiff_uncurry_of_isMIntegralCurve`): by uniqueness they are, near time 0, the smooth local flow of a chart (`Causal.ContDiffOn.exists_localFlow`), and the\ngood times are open and closed. The pinned mathlib has a flow Lipschitz in the initial point, no more.\n\n**The level as a manifold.** Charts: the second coordinates of the charts `(T - s, z)`. Prove that the inclusion is smooth (`contMDiff_val`) and that a map to the level is smooth if it is so in `M` (`contMDiffAt_of_val`), and open no chart again.\n\n**`ψ` for another surface.** `X` causal and not zero is not enough for « local diffeomorphism », even for a smooth Cauchy surface: in the plane with `-dt² + dx²`, take `Σ` the graph `t = f(x)` of a smooth bounded `f` with `|f'| < 1` but at 0, `f'(0) = 1`, and\n`X = ∂_t + ∂_x` near `(f(0), 0)`. There `ψ` is a homeomorphism whose inverse is not smooth. `dT(X) > 0`, `Σ` a level of `T`, excludes it.\n\n**Pitfall.** `mfderiv … v` for a real function has type `TangentSpace 𝓘(ℝ, ℝ) _`, where no order nor product is found: use `dAt T ⟨x, v⟩ : ℝ`.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSplit.lean",
+   "why": "a list of modules; nothing but the probe imports it"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "Smooth at the lines is for that structure, which the regular part does not determine. The status of the row is unchanged.\"\n",
+   "new": "Smooth at the lines is for that structure, which the regular part does not determine. The status of the row is unchanged. T-loc-singular-smooth-splitting (ett-programme, 2026-12-28), AUDIT-1: « Moreover » in class C^∞ for Σ a level of a smooth Cauchy time function: a globally hyperbolic, Hausdorff, second countable E≥0-manifold is diffeomorphic to Σ × ℝ by the flow of a smooth field as in lem:vecteur, the lines being inextensible causal curves and the singular lines being among them (Causal.SingularSplit.exists_smooth_splitting). For such a Σ the printed proof is right as it stands, Σ being smooth and X nowhere tangent to it; the finding on l.1792 below is about the other Cauchy surfaces, for which the homeomorphism is proved in Causal.SingularSmooth.exists_splitting. The status of the row is unchanged.\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularSmoothTime.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\"",
+   "new": "\"Causal/Remarks/SingularSmoothTime.lean\", \"Causal/Remarks/SingularSplit.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\""
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "decls = [\"Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction\", ",
+   "new": "decls = [\"Causal.SingularSplit.exists_smooth_splitting\", \"Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction\", "
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes, ett_curation. Every `old` was checked to occur exactly once, on the present files and in this order. kb row 0413 is anchored on 0412, the last one present. Causal/Cone.lean is not touched: no file goes there.",
+ "not_run": [
+  "no lake build of the package after graduation, no ledger build, no make check"
+ ]
+}
