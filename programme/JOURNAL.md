@@ -2103,3 +2103,15 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (24129), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: OQ-192 first; OQ-202, 210, 198, 209; 207; 219; 203 and 94 can be closed; 199; the others unchanged
 - next: a planning run on the 29 rows left; T-pub-ett-insertions
+
+## 2026-12-28 · planning run, and a wave of 6 · T-cur-ett-ruled-leftovers, T-cur-ett-stale-blockers, T-pub-ett-insertions, T-abs-btz-cauchy-maximal, T-loc-singular-two-lines, T-loc-singular-cbg-limit
+- planning run: each of the 28 open rows of ETT waits on an answer of the author; with the recommended ones 135 of 136 close and one leaves the count.
+- rem:manifolds_specialises_brunswic_cauchy marked (DEC-171). defi:causal_E0 joins OQ-199, rem:K_neq_I OQ-201: the strict audit held them back. No blocked_on of papers/ett names a ruled question. For /atlas-team: this does the three rows of T-ett-apply-rulings which it shares; and btzprop:FZenon_injectif of papers/btz has a new Lean anchor to look at (Causal.BrunswicCauchySpecialised).
+- reports/programme/2026-12-28: note for the author, 5 pages, decisions on page 1, eleven texts to insert.
+- T-abs-btz-cauchy-maximal, layer 1 for the author's conjecture of arXiv 1605.05530, l. 1455: the causal argument, strict audit. The conjecture itself is not proved by it: T-loc-singular-btz-cauchy-maximal is running.
+- T-loc-singular-two-lines: one massive line of angle 4π and two BTZ lines in a globally hyperbolic spacetime, a branched double cover. No example with an angle below 2π.
+- T-loc-singular-cbg-limit: the inductive limit of ETT's last proof holds, a second proof of theo:CBG from the common over-extension; the text needs four short paragraphs (lean-causal/campaign/T-loc-singular-cbg-limit/AUDIT-1.json, paragraph).
+- closed statements: ett 108 of 136, the others unchanged
+- gates: lean-causal ✓ (24470), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: page 1 of the note
+- next: the audit of T-loc-singular-btz-cauchy-maximal; T-loc-singular-cbg-smooth
