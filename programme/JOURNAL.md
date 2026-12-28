@@ -2125,3 +2125,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (24696), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: page 1 of the note; OQ-192 and OQ-202 first
 - next: T-loc-singular-btz-extension-exists (running); little else needs no ruling
+
+## 2026-12-28 · T-loc-singular-btz-extension-exists
+- every connected globally hyperbolic singular flat spacetime, any angles, has a maximal BTZ-extension, universal, unique up to a unique isomorphism: a point is its chronological future in M₁, and the extension is the set of all of them. No cited theorem: Richards' input is replaced by Causality.secondCountable_of_dense. So arXiv 1605.05530, l. 1455, holds for connected spacetimes with no hypothesis on M₂, « globally hyperbolic » being « causal, with compact diamonds ». A strict audit by someone new to the thread and a second reading, no disagreement.
+- with the author's definition « has a Cauchy surface » l. 1297 and l. 1455 are compiled in the scaffold and wait on OQ-202.
+- for /atlas-team: by hand, the same lemma removes RichardsInput from GX.BTZMax.btz_ext in lean-gx; the steps are in lean-causal/campaign/T-loc-singular-btz-extension-exists/AUDIT-SECOND.json, lean_gx.to_write (not compiled; the pin of Causal first).
+- hub gate before this target: green at 77a9de70, no exception, pushed.
+- closed statements: ett 108 of 136, the others unchanged
+- gates: lean-causal ✓ (24776), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: page 1 of reports/programme/2026-12-28; OQ-192 and OQ-202 first
+- next: T-loc-singular-btz-components
