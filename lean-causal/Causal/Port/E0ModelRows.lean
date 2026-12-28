@@ -16,7 +16,9 @@ Target `T-ett-e0-model-rows` (no `sorry`). Cited, **unmarked** (SCOPE (a)): `rem
 > own chronological future, and a BTZ point has empty chronological past (Definition
 > \ref{defi:causal_E0}). (`ETT.tex:235`)
 
-> Causal plainness cannot be dropped from Proposition \ref{prop:tarentin_fort_K}. [...] The same
+> Causal plainness cannot be dropped from Proposition \ref{prop:tarentin_fort_K}. If $B$ is a causal
+> bubble of $J^+(p)$ --- a non-empty open set contained in $J^+(p)$ and disjoint from $I^+(p)$ [...]
+> --- then $B$ meets $K^+(p)$ while $B\cap I^+(p)=\emptyset$, so $K^+(p)\neq I^+(p)$. The same
 > separation occurs, in degenerate form, at a BTZ point, where $I^-(p)=\emptyset$ while
 > $K^-(p)=J^-(p)\setminus\{p\}\neq \emptyset$ (Proposition \ref{prop:K_calcul}).
 > (`ETT.tex:872–877`)
@@ -60,7 +62,13 @@ Target `T-ett-e0-model-rows` (no `sorry`). Cited, **unmarked** (SCOPE (a)): `rem
   record, `Causal.E0`, as ruled by DEC-150 (the flat extreme-BTZ metric `−2dτdr + dr² + r²dθ²`
   through the developing map `D`, DEC-33's causal curves) and DEC-151: under the printed
   metric (l.1330), a typo, the singular line is timelike and `I⁻(p) = ∅` fails. `rem:K_neq_I`'s bubble
-  sentence (l.873–875) is false as printed (`Causal.not_bubbleKplusAsPrinted`, `Causal.BubbleK`).
+  sentence (l.873–875) is false as printed (`Causal.not_bubbleKplusAsPrinted`, `Causal.BubbleK`). DEC-189
+  replaces it by the proved equivalence: an open `B ⊆ J⁺(p)` meets `K⁺(p)` iff a non-empty open part of `B`
+  persists near `p` (`Causal.Causality.inter_Kplus_nonempty_iff`, `exists_seq_inter_Kplus_nonempty_iff`), and a
+  bubble which does gives `K⁺(p) ≠ I⁺(p)` (`Kplus_ne_Iplus_of_bubble`). The first sentence is
+  `Causal.causallyPlain_cannot_be_dropped`. What keeps the remark unmarked is its last paragraph (l.879–882),
+  « Everything that follows … is built on `K^±` »: a sentence about the proofs of the paper, which no declaration
+  certifies (OQ-201).
 * **(b) "A BTZ point".** `defi:causal_E0` introduces it at `sing(E₀)` (l.1346–1347); elsewhere the
   paper uses it in any `E_{≥0}`-manifold, where `I⁻_U(p) = ∅` at every BTZ point too
   (`Causal.SingularRowsLocal.Iminus_eq_empty`). The anchors are the model's; the other reading is the

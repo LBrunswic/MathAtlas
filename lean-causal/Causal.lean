@@ -379,6 +379,7 @@ import Causal.Remarks.SingularCBGRows.Corresponding
 import Causal.Remarks.SingularCBGRows.Over
 import Causal.Remarks.SingularCBGRows.Remarks
 import Causal.Remarks.SingularCBGRows
+import Causal.Remarks.BrunswicCauchySpecialised
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular

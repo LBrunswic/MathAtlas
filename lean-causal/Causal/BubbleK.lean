@@ -7,7 +7,7 @@ import Causal.LinesReachable
 `rem:K_neq_I` — `ETT.tex:871`. Cited, not marked: this module refutes the remark's bubble
 sentence (`ETT.tex:872–875`) under every hypothesis of `prop:tarentin_fort_K` but causal
 plainness; the remark's first sentence (`halfChronoLine`, `Causal.LinesReachable`) and its BTZ
-sentence (`ETT.tex:875–877`, waiting on OQ-34) are untouched. `prop:tarentin_fort_K` —
+sentence (`ETT.tex:875–877`, `Causal.E0.K_neq_I`) are untouched. `prop:tarentin_fort_K` —
 `ETT.tex:850`, cited for its hypotheses only.
 
 > Causal plainness cannot be dropped from Proposition \ref{prop:tarentin_fort_K}. If $B$ is a
@@ -73,8 +73,9 @@ time reversal.
 
 ## SCOPE (disclosed)
 
-* Not marked. The bubble sentence is false as printed; its rewording is the author's. The BTZ
-  sentence waits on OQ-34; the first sentence is certified elsewhere (`halfChronoLine`).
+* Not marked. The bubble sentence is false as printed; DEC-189 replaces it by the equivalence proved
+  here. The first sentence and the BTZ sentence are proved elsewhere (`halfChronoLine`,
+  `Causal.E0.K_neq_I`). The last paragraph of the remark, about the rest of the paper, waits on OQ-201.
 * The causal bubble is written out as the remark defines it (non-empty, open, in `J^±(p)`,
   disjoint from `I^±(p)`); up to the order of the conjuncts and `Disjoint` for `∩ = ∅`, it is
   `C.IsCausalBubble ⊤ {p} B` (future) or `C.dual.IsCausalBubble ⊤ {p} B` (past) of

@@ -121,9 +121,8 @@ the library; the `E₀` model is (`Causal.E0`), read under OQ-34 and OQ-35. The 
   "every `E_{≥0}`-manifold": the field `tarentin` of `SingularFlatAxioms` (`rem:sing_tarentin`,
   partial); the Misner clause: the mechanism above, and `Misner.IsMisnerPoint.not_tarentin`
   (`Causal.Remarks.MisnerCone`) for every singular flat manifold containing a Misner singularity.
-* `rem:manifolds_specialises_brunswic_cauchy` is curated `informal`; its assertion is checked
-  anyway: under the structure `Z^+ = M`, `Z^- = M ∖ sing_0` (fields), and `prop:FZenon_injectif`
-  gives the two injectivities. Prop. 1.10 of the cited paper is not read here.
+* `rem:manifolds_specialises_brunswic_cauchy` is stated and marked, for every strongly causal Hausdorff
+  `E_{≥0}`-manifold, in `Causal.Remarks.BrunswicCauchySpecialised`; here it is under `SingularFlatAxioms` (DEC-171).
 * `rem:proof_uses_neither_causal` is a statement about a proof. Its formal counterpart: the
   library's `prop:relation_fermee` (`Causality.isClosed_le`) asks only tarentin and closed
   `J^±(x)` — no curve, no `I^±`, no plainness — and the lightlike line satisfies these hypotheses
