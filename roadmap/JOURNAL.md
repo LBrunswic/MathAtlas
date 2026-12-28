@@ -3339,3 +3339,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - wall time: 21:00–22:05; agents in parallel: 4
 - T-bbs-s7-pp-convex and T-bbs-s7-pp-clauses: proved in one dispatch, under audit: five of the six clauses of GX.HyperbolicHolonomyInput.
 - next: T-bbs-s7-pp-cyclic (active), the last clause; then bbsprop:pp has no cited input and OQ-215 no object
+
+## 2026-12-28 22:34 · wave of 4 · T-bbs-planar-three-arcs, T-bbs-s7-pp-convex, T-bbs-s7-pp-clauses, T-bbs-s7-pp-cyclic
+- all closed, in three dispatches: the six textbook facts on the holonomies of a compact hyperbolic surface with geodesic boundary are theorems, and bbsprop:pp is proved for a compact connected S with nothing cited. Four audits, minor.
+- the row is not certified yet: both auditors give A and hold the reading « S compact » delegable, but « compact » is not printed, and surfaces with ends of infinite area are not excluded by the text. The master proves more instead: T-bbs-s7-pp-complete (active). OQ-215 is now only « is S compact? ».
+- closure of bbs 51 of 68, unchanged.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 0dbcb974, ledgers 46e5f01d
+- wall time: 21:35–22:34; agents in parallel: 3
+- next: T-bbs-s7-pp-complete (active), then the audits and the row bbsprop:pp
