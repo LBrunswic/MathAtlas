@@ -49,7 +49,8 @@ THESIS_NEEDLES = {"thesis:a": "Il serait cependant intéressant d'avoir une vers
                   "thesis:b": "est égal au cônes en",
                   "thesis:q": r"Soient $M_0$ un espace-temps globalement hyperbolique plat singulier, $M_1$ son extension de Cauchy maximale,"}
 ARXIV = "papers/gx/sources/1605.05530/src/BTZ_HAL_1.tex"
-ARXIV_NEEDLES = {"arxiv:q": r"\begin{conjecture}"}
+ARXIV_NEEDLES = {"arxiv:q": r"\begin{conjecture}",
+                 "arxiv:ext": r"\label{theo:BTZ_ext}"}
 
 
 def git(*a, text=True):

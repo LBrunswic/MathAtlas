@@ -17,7 +17,7 @@
 # REV's commit time: the PDF's dates and /ID are functions of REV, not of the build.
 SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
-REV ?= 5d6294dd
+REV ?= edfb6957
 PREV ?= 530c6d7e
 EPOCH := $(shell git log -1 --format=%ct $(REV))
 TEX := SOURCE_DATE_EPOCH=$(EPOCH) FORCE_SOURCE_DATE=1 latexmk -lualatex -interaction=nonstopmode -halt-on-error

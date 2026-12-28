@@ -60,7 +60,7 @@ question & what is asked, and the recommendation & rows closed\\
   \gains{OQ-207}{def:cauchy_embedding_cauchy_extension,def:common_sub_extension,def:common_over_extension}\\ \addlinespace[2pt]
 \oq{OQ-202}, \oq{OQ-210} & May the proof of \ettlbl{theo:geroch} move to the main library and be marked with the hypotheses you ruled,
   and is \ettlbl{theo:geroch_sing} marked as printed, without the strong causality of \dec{DEC-18}? Recommended: yes, and as printed; the first yes also
-  gives Section~\ref{sec:btz} with your definition of «~globally hyperbolic~». &
+  puts both theorems of Section~\ref{sec:btz} in the main library with your definition of «~globally hyperbolic~». &
   \gains{OQ-202,OQ-210}{theo:geroch,theo:geroch_sing}\\ \addlinespace[2pt]
 \oq{OQ-219} & May \ettlbl{rem:CBG_manquant} be left out, the new proof of \ettlbl{theo:CBG} (text 12) containing its two points, and
   \ettlbl{rem:CBG_analytique} give its full reason (text 5)? Recommended: yes to both; if you keep the short proof, rewrite the first remark (text 6). &
@@ -138,6 +138,12 @@ massive line of angle $4\pi$ and two BTZ lines.%
 The examples:
 \lean{Causal.SingularCBG.exists_not_surjective_model}, \lean{Causal.TwoLines.exists_two_lines}, \lean{Causal.TwoLines.exists_not_surjective_two_lines}.}
 
+In the cylindrical smooth structures, the embedding of $M_0$ in its maximal extension is a diffeomorphism onto an open set, and the isomorphism between
+two maximal extensions is a diffeomorphism. Both $M_0$ and its maximal extension are diffeomorphic to $\Sigma_0\times\RR$, where $\Sigma_0$ is a smooth Cauchy
+surface of $M_0$; this diffeomorphism is not an isometry when the extension is strict.%
+\footnote{\lean{Causal.SingularCBG.CauchyExtension.isLocalDiffeomorph_emb}, \lean{Causal.SingularCBG.CauchyExtension.existsUnique_diffeomorph},
+\lean{Causal.SingularCBG.CauchyExtension.exists_diffeomorph_base}.}
+
 Lean has two proofs: a gluing of all extensions, after Sbierski, and the inductive limit of the text (\at{limit:a}--\atno{proofend:theo:CBG}). The second is
 right once five points are written; text 12 of Section~\ref{sec:texts} writes them.%
 \footnote{\lean{Causal.SingularCBG.CBG_of_hasOverExtensions}, \lean{Causal.SingularCBG.exists_maximal_cauchyExtension_limit}.}
@@ -168,20 +174,28 @@ row & line & what is proved & Lean\\
 \bottomrule
 \end{tabular}}
 
-\subsection{Cauchy, then BTZ, then Cauchy}\label{sec:btz}
+\subsection{BTZ-extensions}\label{sec:btz}
 
-Let $M_0$ be a connected globally hyperbolic singular flat spacetime, of any angles, and $M_1$ its maximal Cauchy extension. A
-BTZ-extension adds BTZ points only. Suppose that $M_1$ has a maximal BTZ-extension $M_2$, and let $M_3$ be the maximal Cauchy extension
-of $M_2$. Then $M_3$ is Cauchy-maximal and BTZ-maximal; this is
-proved in the main library.\footnote{\lean{Causal.SingularCBG.cauchy_btz_cauchy}.} This is the sentence of
-your arXiv 1605.05530, l.\,\thesisat{arxiv:q}, for every $M_0$ that has an $M_2$. It is a conjecture there, a question in your thesis
-(\file{these.tex}, l.\,\thesisat{thesis:q}), and it is not in the published version. Three reservations:
+Let $M_0$ be a connected globally hyperbolic singular flat spacetime, of any angles. A BTZ-extension adds BTZ points only. Two statements of
+your arXiv 1605.05530 are proved in the main library.
 \begin{itemize}
-\item The existence of $M_2$ is a hypothesis.
-\item «~Globally hyperbolic~» means causal with compact diamonds, for every spacetime in the statement. The form with your definition, «~has a
-  Cauchy surface~», is compiled in the scaffold, and waits on \oq{OQ-202}.\footnote{\scaff{Causal.SingularBTZMaximalPaper.cauchy_btz_cauchy_paper}.}
-\item $M_3$ is maximal for the Cauchy extensions and for the BTZ-extensions. Nothing is said of an extension that is neither.
+\item \textbf{The maximal BTZ-extension} (l.\,\thesisat{arxiv:ext} there). $M_0$ has a maximal BTZ-extension. It is universal, and unique up to one isomorphism
+  over $M_0$.\footnote{\lean{Causal.SingularCBG.exists_maximal_btzExtension}.} The proof uses neither the theorem of Richards nor that of Geroch. Its idea: a point
+  of an extension is determined by its chronological future in $M_0$, so all the extensions lie in one set of open subsets of $M_0$.
+\item \textbf{Cauchy, then BTZ, then Cauchy} (l.\,\thesisat{arxiv:q}). Let $M_1$ be the maximal Cauchy extension of $M_0$, $M_2$ the maximal BTZ-extension of $M_1$,
+  and $M_3$ the maximal Cauchy extension of $M_2$. Then $M_3$ is Cauchy-maximal and BTZ-maximal, with no hypothesis on
+  $M_2$.\footnote{\lean{Causal.SingularCBG.exists_cauchy_btz_cauchy}; for any choice of the three, \lean{Causal.SingularCBG.cauchy_btz_cauchy}.} This sentence is a conjecture
+  there, a question in your thesis (\file{these.tex}, l.\,\thesisat{thesis:q}), and it is not in the published version.
 \end{itemize}
+Three reservations, for both:
+\begin{itemize}
+\item $M_0$ is connected, which your text does not write.
+\item «~Globally hyperbolic~» means causal with compact diamonds, for every spacetime in the statements. The two theorems with your definition,
+  «~has a Cauchy surface~», are compiled in the scaffold, and wait on
+  \oq{OQ-202}.\footnote{\scaff{Causal.SingularBTZMaximalPaper.btz_ext_paper}, \scaff{Causal.SingularBTZMaximalPaper.exists_cauchy_btz_cauchy_paper}.}
+\item Nothing is said of an extension that is neither Cauchy nor BTZ.
+\end{itemize}
+Nothing here says that the published proof is wrong: its step on Richards' theorem is avoided, not refuted.
 
 %======================================================================
 \section{Corrections of the text}\label{sec:corrections}
@@ -237,7 +251,7 @@ its state and its place. References are shown here as labels. The replacement at
 \insertion{10-clopen}{\ettlbl{rem:minimalite_non_hereditaire}}
 \insertion{11-plongement}{\ettlbl{rem:K_plongement_hypotheses}}
 
-\medskip\noindent
+\medskip\noindent{\footnotesize\raggedright
 Lean, for the texts whose statements are not in Section~\ref{sec:results}, by the number of the file. Text 3: \lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism},
 \lean{Causal.BranchedMorphisms.not_remark_general}. Text 4: \lean{Causal.SingularCBG.isMorOn_top_of_injective}; the homothety is in the
 question, not in Lean. Text 5: \lean{Causal.SingularCBG.eq_of_eqOn}. Text 6:
@@ -247,7 +261,7 @@ question, not in Lean. Text 5: \lean{Causal.SingularCBG.eq_of_eqOn}. Text 6:
 \lean{Causal.transparentLine_not_glues}. Text 10:
 \lean{Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected}, \lean{Causal.exists_not_isClosed_forall_absolutelyMinimalOn}. Text 11:
 \lean{Causal.Causality.Jminus_subset_closure_Kminus_iff}. In text 12 two sentences are by hand: that a compact causal curve lies in one
-extension, and that an inextensible one meets an extension along an inextensible one. The conclusions drawn from them are in Lean.
+extension, and that an inextensible one meets an extension along an inextensible one. The conclusions drawn from them are in Lean.\par}
 
 %======================================================================
 \section{Limits}\label{sec:limits}
@@ -257,8 +271,7 @@ extension, and that an inextensible one meets an extension along an inextensible
 \item \textbf{The two proofs of \closed{theo:CBG} share their hard step.} Both rest on \closed{prop:ppcm_Cauchy}, whose Lean proof is not the printed one. It
   follows Sbierski: the procedure of \closed{prop:Cauchy_point_min} is replaced.
 \item \textbf{The smooth structure is a choice.} It is the cylindrical one at the singular lines. When $M$ has a singular point, the regular part does not determine
-  it.\footnote{\lean{Causal.SingularSmooth.exists_two_smooth_structures}.} «~Smooth~» at the lines has no other meaning here. The theorem \closed{theo:CBG} is about
-  isomorphisms of $\Eg$-manifolds; its smooth form is not proved (\tgt{ready}{T-loc-singular-cbg-smooth}).
+  it.\footnote{\lean{Causal.SingularSmooth.exists_two_smooth_structures}.} «~Smooth~» at the lines has no other meaning here.
 \item \textbf{Angles.} The example with both kinds of line has a massive line of angle $4\pi$. We have no example with both and an angle below $2\pi$.
 \item \textbf{A given Cauchy surface.} The time function $T$ is not adapted to a Cauchy surface chosen in advance, and the diffeomorphism is for the levels of $T$.
 \item \textbf{Analyticity.} The analytic structure quoted from the thesis in \notclosed{rem:CBG_analytique} is not stated in Lean.
