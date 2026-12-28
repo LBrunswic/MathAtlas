@@ -934,8 +934,8 @@
 #   IsRigidFor (𝔐.IsMor s t) for all structures s, t with Hausdorff target). At Level A `rigid` is a
 #   field of Causal.CBG.Geometry. Since T-abs-cbg-restart-field (2026-12-23) the two others are not: they are
 #   fields of Causal.CBG.GermGeometry, which extends it. Over every Geometry `germ_extension` is a theorem
-#   (Causal.CBG.Geometry.germExt_future, germExt_past) and `cauchy_slice` is one where sing₀ = ∅
-#   (Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty, slice_past_of_sing_zero_eq_empty).
+#   (Causal.CBG.Geometry.germExt_future, germExt_past), and so is `cauchy_slice`
+#   (Causal.CBG.Geometry.slice_future, slice_past, since T-abs-cauchy-slice-order, 2026-12-28).
 # * A consequence over a Causal.CBG.Geometry uses its fields: `rigid`, the A2 causal facts, and the restart
 #   (restart_future, restart_past), which is the edge hypothesis slice_restart at W = M, R = U, L = the
 #   corresponding boundary points. It is listed at `rigid` if its proof consumes that field, with no `at` if
@@ -1867,9 +1867,10 @@ what = "A3, both time directions (with Causal.CBG.LocalModel.GermExtPast): ψ an
 # (LocalModel.sliceFuture_of): the residual is LocalModel.SliceFutureBTZ, owed by gx for E₀. Flat
 # model: Causal.CBG.flatModelOf_sliceFuture, flatModelOf_slicePast. ETT uses it in
 # prop:Cauchy_non_max (consequence below); no label.
-# For one causality A4 is a theorem where every point has chronal neighbours: the two consequences
-# Causal.Causality.exists_cauchy_slice_future_of_isCauchySurface and exists_cauchy_slice_past_of_isCauchySurface
-# below. A BTZ point has no chronal past, so there A4 stays a property of the model.
+# For one causality A4 is a theorem of the causal order (Causal.Causality.exists_cauchy_slice_future_of_tarentin,
+# exists_cauchy_slice_past_of_tarentin, consequences below), BTZ points included. So it holds of every local model and
+# over every Causal.CBG.Geometry: the [[fact]] below (T-abs-cauchy-slice-order, 2026-12-28). The residual
+# SliceFutureBTZ is a theorem too (LocalModel.sliceFutureBTZ).
 [[property]]
 id = "cauchy_slice"
 lean = "Causal.CBG.LocalModel.SliceFuture"
@@ -1887,6 +1888,15 @@ property = "rigid"
 witness = "Causal.CBG.eqOn_of_liftPropOn"
 status = "checked"
 note = "every local model is rigid (Level B; Hausdorff target)"
+
+# Premise-free since T-abs-cauchy-slice-order (2026-12-28): the future form is the witness, the past form is
+# Causal.CBG.LocalModel.slicePast. Read at Level B, as `rigid`. Over a Causal.CBG.Geometry it is
+# Causal.CBG.Geometry.slice_future and slice_past, from the A2 facts. It is not claimed of a structure without them.
+[[fact]]
+property = "cauchy_slice"
+witness = "Causal.CBG.LocalModel.sliceFuture"
+status = "checked"
+note = "every local model has A4 (Level B), at BTZ points too: Causal.CBG.LocalModel.sliceFuture and, in the past, Causal.CBG.LocalModel.slicePast"
 
 # ------------------------------------------------------------------ properties of a pair of causalities
 # Sort `pair` (header): C nested in C' on one space M, Causal/NestedCausalities.lean (layer 1, no
@@ -6904,7 +6914,7 @@ at = "germ_extension"
 edge_hypotheses = ["slice_restart", "strongly_tarentin_past_off", "chronal_past_empty_on", "k_past_on", "k_past_dense_on"]
 statement = "a local model with germ_extension and cauchy_slice (both time directions) defines a Causal.CBG.Geometry, to which CBG applies"
 witness = "Causal.CBG.Geometry.ofLocalModelOfGermSlice"
-under = "cauchy_slice (geometry ladder node); read at Level B; slice_restart is a conclusion, not a hypothesis: the fields restart_future, restart_past of the Geometry built, derived from germ_extension and cauchy_slice; strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on, the edge hypotheses at S = sing₀(M), are conclusions, not hypotheses: fields of the Geometry built, on its globally hyperbolic spacetimes, derived from the local model's Causal.Causality.SingularFlatAxioms"
+under = "cauchy_slice (geometry ladder node, a fact: every local model has it); read at Level B; slice_restart is a conclusion, not a hypothesis: the fields restart_future, restart_past of the Geometry built, derived from germ_extension and cauchy_slice; strongly_tarentin_past_off, chronal_past_empty_on, k_past_on and k_past_dense_on, the edge hypotheses at S = sing₀(M), are conclusions, not hypotheses: fields of the Geometry built, on its globally hyperbolic spacetimes, derived from the local model's Causal.Causality.SingularFlatAxioms"
 status = "checked"
 
 # cor:ext_continue from the restart (Causal/CBG/Corresponding.lean, T-abs-cbg-restart-field, 2026-12-23), both
@@ -6968,6 +6978,26 @@ at = ["globally_hyperbolic", "causally_arc_connected", "push_up", "chronal_neigh
 statement = "the slice A4 is causal, past form: if S ⊆ U is a Cauchy surface of M and of the open U, and p ∈ ∂U ∩ J⁻(S) has J⁺(p) ∩ ∂U ∩ J⁻(S) = {p}, then in every neighbourhood O of p, U enlarges to an open U' ∋ p, U ⊊ U' ⊆ U ∪ O, causally convex in M, globally hyperbolic, with Cauchy surface S"
 witness = "Causal.Causality.exists_cauchy_slice_past_of_isCauchySurface"
 under = "the nodes read on M; S ⊆ U; S a Cauchy surface of M (IsCauchySurface) and of U (IsCauchySurfaceOn U S); p ∈ ∂U ∩ J⁻(S) with J⁺(p) ∩ ∂U ∩ J⁻(S) ⊆ {p}; O a neighbourhood of p; U not asked globally hyperbolic; no compactness of the slabs asked"
+standing = ["T2", "second_countable"]
+status = "checked"
+
+# A4 by the causal order (Causal/CauchySliceOrder.lean, T-abs-cauchy-slice-order, 2026-12-28): neither push_up nor
+# chronal_neighbours, so points with I⁻(p) = ∅ are allowed; the two compact slabs are asked instead. The two entries above
+# ask no slab, and follow from these by Causal.Causality.compactSlabs_of_isCauchySurface. The condition on p is exact
+# (Causal.Causality.exists_cauchy_slice_future_iff). Non-vacuity at BTZ points: Causal.SingularSlice.e0_future_btz, e0_past_btz.
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin", "causally_arc_connected"]
+statement = "the slice A4 by the order alone, future form: if S ⊆ U is a Cauchy surface of M and of the open U, and p ∈ ∂U ∩ J⁺(S) has J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}, then in every neighbourhood O of p, U enlarges to an open U' ∋ p, U ⊊ U' ⊆ U ∪ O, causally convex in M, globally hyperbolic, with Cauchy surface S; points without chronological past included"
+witness = "Causal.Causality.exists_cauchy_slice_future_of_tarentin"
+under = "the nodes read on M; J⁺(S) ∩ J⁻(x) and J⁻(S) ∩ J⁺(x) compact for every x; S ⊆ U; S a Cauchy surface of M (IsCauchySurface) and of U (IsCauchySurfaceOn U S); p ∈ ∂U ∩ J⁺(S) with J⁻(p) ∩ ∂U ∩ J⁺(S) ⊆ {p}; O a neighbourhood of p; U not asked globally hyperbolic"
+standing = ["T2", "second_countable"]
+status = "checked"
+
+[[consequence]]
+at = ["globally_hyperbolic", "tarentin", "causally_arc_connected"]
+statement = "the slice A4 by the order alone, past form: if S ⊆ U is a Cauchy surface of M and of the open U, and p ∈ ∂U ∩ J⁻(S) has J⁺(p) ∩ ∂U ∩ J⁻(S) = {p}, then in every neighbourhood O of p, U enlarges to an open U' ∋ p, U ⊊ U' ⊆ U ∪ O, causally convex in M, globally hyperbolic, with Cauchy surface S; points without chronological past included"
+witness = "Causal.Causality.exists_cauchy_slice_past_of_tarentin"
+under = "the nodes read on M; J⁺(S) ∩ J⁻(x) and J⁻(S) ∩ J⁺(x) compact for every x; S ⊆ U; S a Cauchy surface of M (IsCauchySurface) and of U (IsCauchySurfaceOn U S); p ∈ ∂U ∩ J⁻(S) with J⁺(p) ∩ ∂U ∩ J⁻(S) ⊆ {p}; O a neighbourhood of p; U not asked globally hyperbolic"
 standing = ["T2", "second_countable"]
 status = "checked"
 
@@ -7920,12 +7950,8 @@ status = "checked"
 # globally hyperbolic and tarentin without curves_extend, stays the conjectured counterexample off
 # second countability, argued and not in Lean (the property's comment).
 #
-# The 4 geometry-sort entries (Level B).
-
-[[open]]
-from = "germ_extension"
-to = "cauchy_slice"
-note = "Geometry sort, Level B: A3 and A4 are separate fields of Causal.CBG.GermGeometry (over every Causal.CBG.Geometry A3 is a theorem, and A4 is one where sing₀ = ∅: T-abs-cbg-restart-field); every local model has both off the BTZ locus, and the residuals (GermExtFutureBTZ, GermExtPastBTZ against SliceFutureBTZ) are owed separately by gx for E₀; no local model with one and not the other is in Lean"
+# The geometry-sort entries (Level B): 2 of 4 since T-abs-cauchy-slice-order (2026-12-28), the pairs into
+# cauchy_slice being implied by its [[fact]].
 
 [[open]]
 from = "cauchy_slice"
@@ -7936,11 +7962,6 @@ note = "Geometry sort, Level B: as for the converse pair; Sbierski's Lemma 3.8, 
 from = "rigid"
 to = "germ_extension"
 note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_liftPropOn), so this asks whether every local model has A3, i.e. its BTZ residuals GermExtFutureBTZ and GermExtPastBTZ, owed by gx for E₀; no local model without A3 is in Lean"
-
-[[open]]
-from = "rigid"
-to = "cauchy_slice"
-note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_liftPropOn) and has SlicePast (Causal.CBG.LocalModel.slicePast), so this asks whether every local model has the BTZ residual SliceFutureBTZ, owed by gx for E₀"
 
 # The pair sort: no [[open]] entry since T-lad-record-inextensible-not-le-nested (2026-11-28). The
 # entry that stood here (T-lad-nested-inextensible, 2026-11-22), inextensible_nested → le_nested, the

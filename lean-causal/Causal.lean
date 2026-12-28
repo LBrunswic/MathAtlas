@@ -157,12 +157,14 @@ import Causal.CBG.FamilyGluing
 import Causal.CBG.Bound
 import Causal.CBG.Corresponding
 import Causal.CBG.GermGeometry
+import Causal.CBG.SliceOrder
 import Causal.CBG.Pgcd
 import Causal.CBG.NoCorresponding
 import Causal.CBG.Ppcm
 import Causal.CBG.Maximal
 import Causal.CBG.InitialData
 import Causal.CBG.FromModel
+import Causal.CBG.LocalModelSlice
 import Causal.Flat.CBGSlice
 import Causal.Flat.CBGGerm
 import Causal.Flat.CBG
@@ -345,6 +347,7 @@ import Causal.Remarks.SingularRowsSplitting
 import Causal.Remarks.SingularFlow
 import Causal.Remarks.SingularRowsDiamondPast
 import Causal.Remarks.SingularRowsCauchyExt
+import Causal.Remarks.SingularSlice
 import Causal.Remarks.SingularRowsSecondCountable
 import Causal.Remarks.SingularGeneral
 import Causal.Remarks.BranchedMorphisms.Statement
@@ -461,6 +464,7 @@ import Causal.ChainsOrderCompact
 import Causal.CompactSlabsBase
 import Causal.CompactSlabs
 import Causal.CauchySliceCausal
+import Causal.CauchySliceOrder
 import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal
 import Causal.UnionGloballyHyperbolic

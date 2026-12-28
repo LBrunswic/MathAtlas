@@ -1,0 +1,187 @@
+{
+ "target": "T-abs-cauchy-slice-order",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/SliceOrder.lean",
+  "scaffold/CausalScaffold/SliceOrder/CBG.lean",
+  "scaffold/CausalScaffold/SliceOrder/LocalModel.lean",
+  "scaffold/CausalScaffold/SliceOrder/Singular.lean",
+  "campaign/T-abs-cauchy-slice-order/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "answer": "Proved, future and past, with no hypothesis on ≪: push_up and chronal_neighbours are gone. The slices A4 hold in every Causal.CBG.Geometry and at every singular flat spacetime, BTZ points included.",
+ "labels": [],
+ "assertions": [
+  {
+   "part": "the enlargement, by ≤ alone",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.exists_cauchy_slice_future_of_tarentin",
+    "Causal.Causality.exists_cauchy_slice_past_of_tarentin",
+    "Causal.Causality.exists_cauchy_slice_future_of_isClosed",
+    "Causal.Causality.exists_cauchy_slice_past_of_isClosed"
+   ],
+   "note": "first pair on the two compact slabs, second pair with one slab and J^∓(S) closed. The conclusion is that of exists_cauchy_slice_future_of_stronglyTarentin, word for word"
+  },
+  {
+   "part": "the exact form Causal.CBG consumes",
+   "status": "proved",
+   "decls": [
+    "Causal.CBG.PreGeometry.slice_future_of_facts",
+    "Causal.CBG.PreGeometry.slice_past_of_facts",
+    "Causal.CBG.Geometry.slice_future",
+    "Causal.CBG.Geometry.slice_past",
+    "Causal.CBG.Geometry.germGeometry"
+   ],
+   "note": "the first two are the hypotheses hA4 of PreGeometry.restart_*_of_germExt_of_slice; germGeometry is toGermGeometry without sing₀ = ∅"
+  },
+  {
+   "part": "the restart at one boundary point from one germ",
+   "status": "proved, not asked",
+   "decls": [
+    "Causal.CBG.PreGeometry.exists_restart_future_of_germ",
+    "Causal.CBG.PreGeometry.exists_restart_past_of_germ"
+   ],
+   "note": "the conclusion of restart_future and restart_past, from one morphism φ near p with φ = ψ on O ∩ U ∩ (J⁺(S) ∖ S) (J⁻ in the past form). For T-loc-singular-restart, steps (5) and (6)"
+  },
+  {
+   "part": "local models",
+   "status": "proved",
+   "decls": [
+    "Causal.CBG.LocalModel.sliceFuture",
+    "Causal.CBG.LocalModel.sliceFutureBTZ"
+   ],
+   "note": "the residual A4 at BTZ points is no longer owed"
+  },
+  {
+   "part": "acceptance: E≥0-manifolds, and a BTZ point of E₀ on ∂U, in the future and in the past of S",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularSlice.exists_cauchy_slice_future",
+    "Causal.SingularSlice.exists_cauchy_slice_past",
+    "Causal.SingularSlice.e0_future_btz",
+    "Causal.SingularSlice.e0_past_btz"
+   ]
+  },
+  {
+   "part": "the condition on p is exact",
+   "status": "proved, not asked",
+   "decls": [
+    "Causal.Causality.exists_cauchy_slice_future_iff"
+   ],
+   "note": "p ∈ J⁺(S), O open: some open U' ∋ p, U ≤ U' ⊆ U ∪ O, has the Cauchy surface S iff J⁻(p) ∩ J⁺(S) ⊆ U ∪ O"
+  }
+ ],
+ "paper_check": {
+  "steps_2_to_4": "right as written by the planner",
+  "step_1": "simpler than expected. No density of K⁻(p), no hypothesis J⁻(p) ∩ J⁺(S) ⊆ closure U: a causal curve from S to a point y of J⁻(p) ∩ J⁺(S) off U leaves U at z ∈ ∂U with z ≤ y ≤ p, so z = p and y = p (Jminus_inter_Jplus_subset_of_frontier). It uses causal arc-connectedness.",
+  "neighbourhoods": "« a neighbourhood inside some J⁻(x′) and one inside some J⁺(x″) » is a consequence of tarentin, so it is not a hypothesis."
+ },
+ "hypotheses": [
+  {
+   "name": "M Hausdorff, second countable",
+   "role": "Cauchy surfaces acausal and separating; the curve step of IsCauchySurfaceOn.of_causallyConvexIn"
+  },
+  {
+   "name": "C globally hyperbolic",
+   "role": "≤ closed (with tarentin), antisymmetry, the conclusion on U'"
+  },
+  {
+   "name": "tarentin",
+   "role": "≤ closed; a point x' above a neighbourhood of x; J⁻(S) closed from the slabs. A property of ≤"
+  },
+  {
+   "name": "causally arc-connected",
+   "role": "step 1, U causally convex, the conclusion on U'"
+  },
+  {
+   "name": "J⁺(S) ∩ J⁻(x) compact",
+   "role": "W open"
+  },
+  {
+   "name": "J⁻(S) ∩ J⁺(x) compact, or J⁻(S) closed",
+   "role": "J⁺(S) ∖ S open. New beside the old theorem, which had it from the chronology"
+  },
+  {
+   "name": "push-up, chronal neighbours, Z^±(M) = M",
+   "role": "none: gone"
+  }
+ ],
+ "hypothesis_on_the_chronology": "None is needed for this step, so there is no counterexample to give. The remaining uses of ≪ in Causal.CBG are elsewhere: the K^± calculus of corresponding boundary points (Causal/CBG/Corresponding, fields pushUp, stronglyTarentin*, chronalPastEmpty, kPast, kPastDense). They were not studied here; they hold at every E≥0-manifold. The conditions on the slabs follow by hand from the others (CausalScaffold.GerochClosedOnly, not imported).",
+ "replaced": [
+  {
+   "strict": "Causal.Causality.exists_sliceSup_future, exists_cauchy_slice_future_of_stronglyTarentin, exists_cauchy_slice_past_of_stronglyTarentin, exists_cauchy_slice_future, exists_cauchy_slice_past, …_of_isCauchySurface (Causal/CauchySliceCausal.lean)",
+   "by": "the _of_tarentin forms, which imply those stated on CompactSlabs. The explicit U ∪ (I⁻(q) ∩ I⁺(S)) of exists_sliceSup_future is not replaced: lean-lorentz uses sliceSup (SmoothCausal/TimelikeSlice)"
+  },
+  {
+   "strict": "Causal.CBG.Geometry.slice_future_of_sing_zero_eq_empty, slice_past_of_sing_zero_eq_empty, toGermGeometry (Causal/CBG/GermGeometry.lean)",
+   "by": "Causal.CBG.Geometry.slice_future, slice_past, germGeometry. The SCOPE item « Whether A4 follows from the restart on a spacetime with BTZ points is not settled » is settled: it follows from A2"
+  },
+  {
+   "strict": "Causal.CBG.LocalModel.sliceFuture_of, slice_future_of_cone, the hypothesis SliceFutureBTZ, the field coneSliceFuture (Causal/CBG/FromModel.lean)",
+   "by": "Causal.CBG.LocalModel.sliceFuture. The past analogue (slice_past_of_cone, coneSlicePast) follows in the same way from slice_past_of_facts, not written since slicePast is a theorem. The two cone-slice fields are no longer needed for A4; they are also named in Causal/CBG/{Geometry,LocalModel}, Causal/Flat/{CBG,CBGSlice}, Causal/Port/E0Strong and in seven files of lean-gx, so removing them is a target of its own"
+  },
+  {
+   "strict": "lean-gx GX/BTZ/CBG.lean, e0_sliceFutureBTZ",
+   "by": "the same, after a pin bump"
+  }
+ ],
+ "instances": [
+  {
+   "what": "E₀, T a Cauchy time function, S = T⁻¹(0), U = {T < 1}, p the BTZ point with T p = 1",
+   "where": "SingularSlice.e0_future_btz",
+   "note": "I⁻(p) = ∅, stated"
+  },
+  {
+   "what": "E₀, U = {T > -1}, p the BTZ point with T p = -1",
+   "where": "SingularSlice.e0_past_btz",
+   "note": "the same"
+  },
+  {
+   "what": "Minkowski space, U = M ∖ J⁺(0), S = {t = -1}, p = 0",
+   "where": "Probe.lean",
+   "note": "∂U a cone"
+  }
+ ],
+ "ladder_proposals": [
+  {
+   "at": [
+    "globally_hyperbolic",
+    "tarentin",
+    "causally_arc_connected"
+   ],
+   "statement": "a common Cauchy sub-development enlarges past a spacelike boundary point in the future of S, inside every neighbourhood of the point",
+   "witness": "Causal.Causality.exists_cauchy_slice_future_of_tarentin",
+   "under": "M Hausdorff, second countable; S ⊆ U a Cauchy surface of M and of U; J⁺(S) ∩ J⁻(x) and J⁻(S) ∩ J⁺(x) compact for every x (compact slabs); p ∈ ∂U ∩ J⁺(S), J⁻(p) ∩ ∂U ∩ J⁺(S) ⊆ {p}"
+  },
+  {
+   "at": [
+    "globally_hyperbolic",
+    "tarentin",
+    "causally_arc_connected"
+   ],
+   "statement": "the past form",
+   "witness": "Causal.Causality.exists_cauchy_slice_past_of_tarentin",
+   "under": "the same, time-reversed"
+  },
+  {
+   "property": "cauchy_slice",
+   "statement": "holds outright: every local model has A4, future side (LocalModel.sliceFuture) and past side (LocalModel.slicePast), so the id can be a [[fact]] of the geometry sort, as rigid is",
+   "witness": "Causal.CBG.LocalModel.sliceFuture",
+   "note": "its comment « A BTZ point has no chronal past, so there A4 stays a property of the model » is out of date. germ_extension stays. No ladder tool was run"
+  }
+ ],
+ "curation_proposals": [
+  "ETT prop:Cauchy_non_max (ETT.tex:2178): not marked; this is its causal half. The rest is the germ, T-loc-singular-restart."
+ ],
+ "for_T_loc_singular_restart": "Fill restart_future and restart_past with exists_restart_future_of_germ and exists_restart_past_of_germ. They ask only: the three sheaf laws for s and t, the A2 facts for s, and one IsMor s t O φ with p ∈ O and φ = ψ on O ∩ U ∩ (J⁺(S) ∖ S). The image side (the causality of t, ψ(S), the injectivity of ψ, φ p = q) is not used in this half. Step (5) of the block, the connectedness of O ∩ U ∩ J⁺(Σ), may be read on J⁺(Σ) ∖ Σ.",
+ "questions": [],
+ "not_settled": [
+  "Whether tarentin can be dropped."
+ ],
+ "kb_proposals": [
+  "0414 | pattern | Enlarge a Cauchy sub-development by the causal order: `CausalScaffold.SliceOrder`. Add to U the set W of the points x of J⁺(S) ∖ S with J⁻(x) ∩ J⁺(S) ⊆ U ∪ O. W is open as soon as ≤ and J⁻(S) are closed and the slabs J⁻(x) ∩ J⁺(S) compact; U ∪ W is causally convex, hence globally hyperbolic with S Cauchy. No I^±, no push-up: BTZ points are allowed. A spacelike boundary point p is in W because a causal curve from S cannot leave U below p except at p (`Jminus_inter_Jplus_subset_of_frontier`), with no density of K⁻(p). The condition is exact (`exists_cauchy_slice_future_iff`). In CBG: A4 is free in every `Geometry` (`Geometry.slice_future`, `germGeometry`), and a model fills the restart fields at one point p from one germ φ equal to ψ on O ∩ U above S only (`PreGeometry.exists_restart_future_of_germ`): apply the slice inside O ∖ J⁻(S). Prefer an enlargement defined by a condition on J⁻(x) to one of the form I⁻(q) ∩ I⁺(S) whenever singular points may lie on the boundary."
+ ],
+ "notes": "No CausalScaffold.Geroch* module is imported. SliceOrder.lean and SliceOrder/CBG.lean have only ETT-layer modules in their import closure; LocalModel.lean imports Causal.CBG.FromModel, hence Causal.SingularFlat; Singular.lean is layer 3. causal_ladder was not run: the goals have no node."
+}

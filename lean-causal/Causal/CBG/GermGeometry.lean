@@ -32,7 +32,9 @@ point (A4, `slice_future`, `slice_past`; the end of the proof of Thm 3.6, `:662�
   gives is an order of proof: a model proves the restart by local uniqueness on a slice
   (`campaign/T-abs-cbg-restart-field/Probe.lean`), without a germ at every corresponding point, which for the vacuum
   equations Sbierski's paper gives only through Thm 2.7.
-* Whether A4 follows from the restart on a spacetime with BTZ points is not settled. Nothing consumes it.
+* A4 holds on every spacetime of a `Geometry`, BTZ points included, from A2 and with no restart:
+  `Geometry.slice_future`, `Geometry.slice_past`, and `Geometry.germGeometry`, `toGermGeometry` without its hypothesis
+  (`Causal.CBG.SliceOrder`, by `Causal.CauchySliceOrder`). The forms with `sing₀ = ∅` below are special cases, kept.
 * The converses may not be used to prove the restart of a model.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
@@ -174,7 +176,8 @@ derived from the four (`PreGeometry.restart_future_of_germExt_of_slice`, `…_pa
 the old fields is written as before, with this name in place of `Geometry`. Every theorem of the CBG
 development is stated over `Geometry`; this structure records what an analytic model proves.
 A3 follows from the restart (`Geometry.germExt_future`, `Geometry.germExt_past`), and so does A4 where
-`sing₀ = ∅` (`Geometry.toGermGeometry`): the two structures differ at most by A4 on spacetimes with BTZ points. -/
+`sing₀ = ∅` (`Geometry.toGermGeometry`), and in general from A2 (`Geometry.germGeometry`, `Causal.CBG.SliceOrder`):
+every `Geometry` is a `GermGeometry`. -/
 structure GermGeometry extends Geometry.{u} where
   /-- **A3, germ extension at a corresponding boundary point in the future of `Σ`** (Sbierski
   Lemma 3.8; `cor:ext_continue`; the `K⁻` side at BTZ points). `U ⊆ M` is a common Cauchy

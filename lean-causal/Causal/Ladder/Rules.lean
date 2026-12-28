@@ -116,3 +116,4 @@ attribute [aesop safe apply (rule_sets := [CausalLadder])] Causal.Causality.curv
 -- skipped Causal.Causality.LeNested.curveNestedOn (le_nested ⇒ curve_nested): sort: joins a property not of the sort causality
 -- skipped Causal.Causality.InextensibleNestedOn.curveNestedOn_of_t1_secondCountable (inextensible_nested ⇒ curve_nested): sort: joins a property not of the sort causality
 -- skipped fact Causal.CBG.eqOn_of_liftPropOn (rigid): sort: rigid is not of the sort causality
+-- skipped fact Causal.CBG.LocalModel.sliceFuture (cauchy_slice): sort: cauchy_slice is not of the sort causality

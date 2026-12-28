@@ -70,7 +70,8 @@ with push-up and chronal neighbours; `S ⊆ U` a Cauchy surface of `M` and of th
   treats `V = A ⊓ B`, `S` being Cauchy in `M`, `A` and `B`, without causal arc-connectedness.
 * Stated at `M`; a form inside an open `W` of `M` is not given, `exists_lt_Jminus_compl_subset`
   being stated at `M`.
-* At a BTZ point `Z⁻` fails; the cone slices of the singular models are not replaced.
+* At a BTZ point `Z⁻` fails. `Causal.CauchySliceOrder` has the enlargement there, by another open set, with tarentin in
+  place of `Z^±(M) = M` and no push-up.
 * Instances (every hypothesis satisfied, `p ∈ ∂U`): `Causal.Model.CauchySliceCausal`,
   the timelike line and Minkowski space `ℝ^{1,n}` with `U = M ∖ J⁺(0)`.
 
