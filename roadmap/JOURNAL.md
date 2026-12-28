@@ -3319,3 +3319,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: baa65500, ledgers 658fd9ed
 - wall time: 19:35–20:29; agents in parallel: 5
 - next: the audits of T-bbs-s7-pp-holonomy (proved), T-bbs-s7-pp-ends
+
+## 2026-12-28 21:33 · wave of 4 · T-bbs-s7-pp-holonomy, T-bbs-s7-pp-ends, T-bbs-s7-pp-instance, T-bbs-s7-pp-surface
+- all closed, one dispatch each. bbsprop:pp is proved for a compact connected oriented surface with two hyperbolic metrics, geodesic boundary, equal boundary lengths, on one cited input (GX.HyperbolicHolonomyInput, six textbook facts), a named hypothesis; the theorems that the text cites on Ω are not used. The row is partial.
+- second opinion on OQ-215: the author's, not delegated; the question is rewritten (may the row be closed on a cited theorem? OQ-150 (c) for this row). An audit found elementary proofs by hand of the six facts: T-bbs-s7-pp-convex, T-bbs-planar-three-arcs, T-bbs-s7-pp-clauses, T-bbs-s7-pp-cyclic, three to five dispatches; then the question has no object.
+- T-bbs-flat-half-cone, T-bbs-gott-pair: proved, one of two audits in.
+- closure of bbs 50 of 68, unchanged.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: e119518a, ledgers 4dba84b3
+- wall time: 20:30–21:33; agents in parallel: 5
+- next: (active) T-bbs-s7-pp-convex, T-bbs-planar-three-arcs; the Gott pair to integrate
