@@ -60,7 +60,7 @@ question & what is asked, and the recommendation & rows closed\\
   \gains{OQ-207}{def:cauchy_embedding_cauchy_extension,def:common_sub_extension,def:common_over_extension}\\ \addlinespace[2pt]
 \oq{OQ-202}, \oq{OQ-210} & May the proof of \ettlbl{theo:geroch} move to the main library and be marked with the hypotheses you ruled,
   and is \ettlbl{theo:geroch_sing} marked as printed, without the strong causality of \dec{DEC-18}? Recommended: yes, and as printed; the first yes also
-  puts both theorems of Section~\ref{sec:btz} in the main library with your definition of «~globally hyperbolic~». &
+  puts the three theorems of Section~\ref{sec:btz} in the main library with your definition of «~globally hyperbolic~». &
   \gains{OQ-202,OQ-210}{theo:geroch,theo:geroch_sing}\\ \addlinespace[2pt]
 \oq{OQ-219} & May \ettlbl{rem:CBG_manquant} be left out, the new proof of \ettlbl{theo:CBG} (text 12) containing its two points, and
   \ettlbl{rem:CBG_analytique} give its full reason (text 5)? Recommended: yes to both; if you keep the short proof, rewrite the first remark (text 6). &
@@ -176,24 +176,30 @@ row & line & what is proved & Lean\\
 
 \subsection{BTZ-extensions}\label{sec:btz}
 
-Let $M_0$ be a connected globally hyperbolic singular flat spacetime, of any angles. A BTZ-extension adds BTZ points only. Two statements of
-your arXiv 1605.05530 are proved in the main library.
+Let $M_0$ be a globally hyperbolic singular flat spacetime, of any angles and, in this section, \emph{connected or not}. A BTZ-extension adds BTZ points
+only. Three statements of your arXiv 1605.05530 are proved in the main library. «~Unique~» means here: up to one isomorphism over $M_0$.
 \begin{itemize}
-\item \textbf{The maximal BTZ-extension} (l.\,\thesisat{arxiv:ext} there). $M_0$ has a maximal BTZ-extension. It is universal, and unique up to one isomorphism
-  over $M_0$.\footnote{\lean{Causal.SingularCBG.exists_maximal_btzExtension}.} The proof uses neither the theorem of Richards nor that of Geroch. Its idea: a point
-  of an extension is determined by its chronological future in $M_0$, so all the extensions lie in one set of open subsets of $M_0$.
+\item \textbf{The maximal Cauchy extension} (l.\,\thesisat{arxiv:cauchy} there). $M_0$ has one, and it is
+  unique.\footnote{\lean{Causal.SingularComponents.exists_cauchyMax}.}
+\item \textbf{The maximal BTZ-extension} (l.\,\thesisat{arxiv:ext}). $M_0$ has one, and it is unique.\footnote{\lean{Causal.SingularComponents.exists_btzMax}; for
+  $M_0$ connected, with universality, \lean{Causal.SingularCBG.exists_maximal_btzExtension}.} The proof uses neither the theorem of Richards nor that of Geroch. Its idea: a
+  point of an extension is determined by its chronological future in $M_0$, so all the extensions lie in one set of open subsets of $M_0$.
 \item \textbf{Cauchy, then BTZ, then Cauchy} (l.\,\thesisat{arxiv:q}). Let $M_1$ be the maximal Cauchy extension of $M_0$, $M_2$ the maximal BTZ-extension of $M_1$,
-  and $M_3$ the maximal Cauchy extension of $M_2$. Then $M_3$ is Cauchy-maximal and BTZ-maximal, with no hypothesis on
-  $M_2$.\footnote{\lean{Causal.SingularCBG.exists_cauchy_btz_cauchy}; for any choice of the three, \lean{Causal.SingularCBG.cauchy_btz_cauchy}.} This sentence is a conjecture
-  there, a question in your thesis (\file{these.tex}, l.\,\thesisat{thesis:q}), and it is not in the published version.
+  and $M_3$ the maximal Cauchy extension of $M_2$. Then $M_3$ is Cauchy-maximal and
+  BTZ-maximal.\footnote{\lean{Causal.SingularComponents.exists_cauchy_btz_cauchy_manifold}; for any choice of the three,
+  \lean{Causal.SingularComponents.cauchy_btz_cauchy_manifold}.} This sentence is a conjecture there, a question in your thesis (\file{these.tex},
+  l.\,\thesisat{thesis:q}), and it is not in the published version.
 \end{itemize}
-Three reservations, for both:
+What to keep in mind:
 \begin{itemize}
-\item $M_0$ is connected, which your text does not write.
-\item «~Globally hyperbolic~» means causal with compact diamonds, for every spacetime in the statements. The two theorems with your definition,
-  «~has a Cauchy surface~», are compiled in the scaffold, and wait on
-  \oq{OQ-202}.\footnote{\scaff{Causal.SingularBTZMaximalPaper.btz_ext_paper}, \scaff{Causal.SingularBTZMaximalPaper.exists_cauchy_btz_cauchy_paper}.}
-\item Nothing is said of an extension that is neither Cauchy nor BTZ.
+\item \textbf{«~Globally hyperbolic~»} means causal with compact diamonds, for every spacetime in the statements. The same three statements with your definition, «~has a
+  Cauchy surface~», are compiled in the scaffold; an audit compared them word by word with your text. They wait on
+  \oq{OQ-202}.\footnote{\scaff{Causal.SingularBTZMaximalPaper.cauchy_ext_paper},
+  \scaff{Causal.SingularBTZMaximalPaper.btz_ext_paper}, \scaff{Causal.SingularBTZMaximalPaper.exists_cauchy_btz_cauchy_paper}.} A yes would allow one to write, once
+  the files are moved, that the sentence of l.\,\thesisat{arxiv:q} is proved with your definitions; not before.
+\item \textbf{«~A union of BTZ lines~»} is read as a set of BTZ points, as in your published version. With whole lines only, the uniqueness of
+  l.\,\thesisat{arxiv:ext} is false (by hand, not in Lean).
+\item \textbf{Other extensions.} Nothing is said of an extension that is neither Cauchy nor BTZ.
 \end{itemize}
 Nothing here says that the published proof is wrong: its step on Richards' theorem is avoided, not refuted.
 
