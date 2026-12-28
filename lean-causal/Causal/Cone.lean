@@ -7,11 +7,15 @@ import Causal.Cone.Reparam
 import Causal.Cone.Local
 import Causal.Cone.Timelike
 import Causal.Cone.Chart
+import Causal.Cone.Enlarge.Local
+import Causal.Cone.Enlarge.Between
+import Causal.Cone.Enlarge.Sequence
+import Causal.Cone.Enlarge.Patch
 
 /-!
 # Cone field causality
 
-Targets `T-cone-causality`, `T-cone-local-closedness`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
+Targets `T-cone-causality`, `T-cone-local-closedness`, `T-cone-enlargements`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
 pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, Definition 1.2) on a `C¹` manifold has a
 `Causal.Causality`. No Lorentzian metric. No label of ETT is certified.
 
@@ -26,6 +30,10 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Local` | `≤_U` is closed in `U × U` for a basis of open `U` at every point which is not singular |
 | `Cone.Timelike` | open cones nowhere empty: tarentin, `J^±(x) ≠ {x}` |
 | `Cone.Chart` | the closed hull and the relations of the curves are computed in a chart |
+| `Cone.Enlarge.Local` | near a point, finitely many linear forms separate a closed cone field from an open one around it |
+| `Cone.Enlarge.Between` | an open field between a closed and an open one, with its hull (Bernard–Suhr, Lemma 2.8) |
+| `Cone.Enlarge.Sequence` | open fields decreasing to a closed one; on a compact set they enter any enlargement (Lemma 2.9) |
+| `Cone.Enlarge.Patch` | one enlargement which is the `j`-th off the interior of `K j`, for a compact exhaustion `K` |
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
 `Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;

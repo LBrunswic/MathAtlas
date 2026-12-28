@@ -485,6 +485,10 @@ import Causal.Cone.Reparam
 import Causal.Cone.Local
 import Causal.Cone.Timelike
 import Causal.Cone.Chart
+import Causal.Cone.Enlarge.Local
+import Causal.Cone.Enlarge.Between
+import Causal.Cone.Enlarge.Sequence
+import Causal.Cone.Enlarge.Patch
 import Causal.Cone
 import Causal.InteriorChronology
 import Causal.Model.ConeFieldConstant

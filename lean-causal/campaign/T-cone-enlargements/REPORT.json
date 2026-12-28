@@ -1,0 +1,81 @@
+{
+ "package": "T-cone-enlargements",
+ "target": "T-cone-enlargements",
+ "files": [
+  "scaffold/CausalScaffold/ConeEnlarge.lean",
+  "scaffold/CausalScaffold/ConeEnlarge/Local.lean",
+  "scaffold/CausalScaffold/ConeEnlarge/Between.lean",
+  "scaffold/CausalScaffold/ConeEnlarge/Sequence.lean",
+  "scaffold/CausalScaffold/ConeEnlarge/Patch.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "main": [
+  {
+   "decl": "Causal.ClosedConeField.exists_open_between",
+   "says": "Bernard-Suhr Lemma 2.8, M Hausdorff, paracompact, C1, finite dimension: C ⊆ Ω' ⊆ hull Ω' ⊆ Ω; no full cone in C gives none in hull Ω'"
+  },
+  {
+   "decl": "Causal.ClosedConeField.exists_isEnlarging",
+   "says": "Lemma 2.9, existence, M Hausdorff and σ-compact: IsEnlarging C Ω (C ⊆ Ω n, hull (Ω (n+1)) ⊆ Ω n, ⋂ Ω n ⊆ C), hull (Ω 0) inside any given open field around C, hulls without full cone when C has none"
+  },
+  {
+   "decl": "Causal.IsEnlarging.eventually_hull_subset",
+   "says": "Lemma 2.9, second part: on a compact set hull (Ω n) is in any given open field around C for all n ≥ n₀; no hypothesis on M"
+  },
+  {
+   "decl": "Causal.IsEnlarging.comp / reverse / pullback / onOpen",
+   "says": "subsequence, time reversal, C1 immersion, open subset"
+  },
+  {
+   "decl": "Causal.ClosedConeField.exists_patched_enlargement",
+   "says": "the form for T-cone-hyperbolic-stable: from any Ω j ⊇ C and K j with locally finite complements of interiors, one Ω' ⊇ C with hull Ω' ⊆ Ω 0, hull Ω' ⊆ Ω j off the interior of K j for every j, and no full cone when C has none"
+  },
+  {
+   "decl": "Causal.IsLipCurve.of_patched",
+   "says": "a causal curve of hull Ω' over [a, b] avoiding the interior of K j is a causal curve of hull (Ω j)"
+  },
+  {
+   "decl": "CompactExhaustion.locallyFinite_compl_interior",
+   "says": "a compact exhaustion satisfies the hypothesis on K"
+  }
+ ],
+ "route": {
+  "statement_to_correct": "The patching lemma of the roadmap block fails as worded when int K_0 is not empty: the field « intersection of the E_j with x not interior to K_j » is the full tangent space on int K_0, so its hull is singular there and has closed curves. Fixed by keeping Ω 0 at every point; K_0 = ∅ does as well. The last example of Probe.lean shows the full cone.",
+  "patching_argument_checked": "By hand, with this form. Let the hull of Ω j have no closed curve in K_{j+2} and keep in int K_{j+1} its curves of K_{j+2} with ends in K_j. If a curve of hull Ω' with ends in K_i leaves int K_{i+1}, let j ≥ i+1 be the last index with the curve not in int K_j. Around a time where it is outside int K_j, the piece outside int K_{j-1} has its ends in K_{j-1} and lies in K_{j+1}; by of_patched it is a curve of hull (Ω (j-1)), so it stays in int K_j, a contradiction. Closed curves the same way; those inside K_2 use Ω 0, which is why Ω 0 is needed everywhere. The Ω j need not decrease, so ranks n_j may be chosen freely from one enlarging sequence.",
+  "proof_differs_from_the_paper": "No convex hull of a union and no sum of cones (Bernard-Suhr 2.6, 2.7): locally the separating cones are cut out by finitely many linear forms and set full off a small set; a locally finite intersection of these is open, and an intersection of closed cone fields is closed. The forms of exists_forms are those the plan of T-cone-step-function asks for."
+ },
+ "empty_cones": {
+  "here": "No cost: every statement allows points where C is empty.",
+  "downstream": "By hand. The patching and, as far as it is read here, the stability of hyperbolicity do not need C nowhere empty; the conclusion then is an enlargement which may be empty at some points. What needs it is the step function, whose E is nowhere empty. This cannot be had in general: the empty field on a compact manifold is hyperbolic, and no nowhere empty hyperbolic field exists on a compact manifold without boundary, of dimension at least 1. Bernard-Suhr work there on the open set where E is not empty (§ 4.3, end of the proof of Proposition 4.1); IsEnlarging.onOpen is the tool. So T-cone-hyperbolic-stable can be stated without « nowhere empty », with « Ω' nowhere empty if C is » (immediate from C ⊆ Ω')."
+ },
+ "singular_points": "Allowed in 2.8 and 2.9. At a full cone of C the given open field is full nearby.",
+ "findings": [
+  "None against the paper."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  {
+   "number": "0406",
+   "title": "Enlargements of a closed cone field: intersect, do not add",
+   "text": "`ClosedConeField.exists_open_between` (Bernard-Suhr 2.8) and `ClosedConeField.exists_isEnlarging` (2.9) make the enlargements that `IsLipCurve.of_tendsto_timelike` takes as data; use `hull (Ω n)` as the closed fields of `of_tendsto` (`IsEnlarging.hull_antitone`, `.iInter_hull`). To glue open cone fields, do not take convex hulls of unions: set each field full off a small closed set and intersect (`OpenConeField.iInterOn`, locally finite; `ClosedConeField.sInf` for the closed ones). Locally, `ClosedConeField.exists_forms` separates C from an open field by finitely many forms of a chart, one of them positive on the closed cone they cut out. Patching over an exhaustion: `ClosedConeField.exists_patched_enlargement`; keep Ω 0 at every point, otherwise the field is full on the interior of K 0. Empty cones of C are allowed; the enlargement is non-empty only where C is, in general."
+  }
+ ],
+ "ladder_proposals": [],
+ "extra_decls": [
+  "Causal.chartCoord",
+  "Causal.isOpen_chartCoord_preimage",
+  "Causal.ClosedConeField.exists_nhds_form_pos",
+  "Causal.OpenConeField.eventually_full",
+  "Causal.secondCountable_tangentBundle",
+  "Causal.eventually_subset_of_antitone",
+  "Causal.ClosedConeField.hull_reverse"
+ ],
+ "notes": "The modules import strict modules, mathlib and each other only, no model: they can enter Causal/Cone. Probe.lean imports Causal.Model.ConeFieldClosed for the instances (cones that jump; cones empty on a half plane)."
+}

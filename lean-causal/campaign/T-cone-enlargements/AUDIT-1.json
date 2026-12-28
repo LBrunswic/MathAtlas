@@ -1,0 +1,184 @@
+{
+ "target": "T-cone-enlargements",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Lemmas 2.8 and 2.9 are proved as the source states them, and the patched form is the one the stability of hyperbolicity needs: the argument was redone on paper with it. Clean once `edits` are applied: docstrings only, one of them false.",
+ "labels": [],
+ "against_the_source": {
+  "lemma_2_8": "Faithful. « Open enlargement » is an open cone field containing C (p. 4). C ⊆ Ω' ⊆ hull Ω' ⊆ Ω, the hull being Definition 1.3's. Hausdorff and paracompact instead of a complete Riemannian metric: weaker. Singular and degenerate points of C allowed, as there.",
+  "lemma_2_9": "Faithful. IsEnlarging is « strictly decreasing to C »: C in every Ω n, hull (Ω (n+1)) in Ω n, intersection C. The second part is stronger: the hulls, for all large n, on any compact set, with nothing asked of M. σ-compact: the paper covers TM less C by a sequence of open sets, so it needs countably many components too. By hand paracompact is enough, component by component; not needed.",
+  "added_clauses": "« If no cone of C is full, none of the hulls is », in 2.8, 2.9 and the patching: right, the hull at x lies in the closed field cut out by the forms at a centre whose cone is regular. The converse is trivial. The start in a given Ω₀ is asked by the roadmap.",
+  "proof": "Another proof than the paper's: intersections of fields which are full off small sets, in place of sums of cones. Checked by hand: open because locally finite; the hull is in every closed piece, and over the cover one of these is in Ω. Lemmas 2.6 and 2.7 are not needed.",
+  "empty_cones": "Allowed in every statement, as in the source. Where C is empty the enlargement may be empty or not. The REPORT's remarks are right: the empty field on a compact manifold is hyperbolic, and a nowhere empty field on a compact manifold of dimension at least 1 is not. The paper restricts to the open set where the enlargement is not empty (end of § 4.3)."
+ },
+ "patching": {
+  "correction_to_the_plan": "Right. With « the intersection of the E_j with x not interior to K_j », no condition is left at an interior point of K_0, so the field is full there and has closed curves. Ω 0 at every point repairs it; so would K_0 empty.",
+  "stability_on_paper": {
+   "setting": "C hyperbolic, K a compact exhaustion with J_C(K_i, K_i) in int K_{i+1}. By T-cone-limit-enlargements choose n_j so that D_j = hull (Ω n_j) has, in K_{j+2}, no closed curve, and has its curves of K_{j+2} with both ends in K_j inside int K_{j+1}. Let Ω' be the patched field and D = hull Ω'.",
+   "curves_between_points_of_K_i": "Let a curve of D with both ends in K_i leave int K_{i+1}, and let j be the last index such that it leaves int K_j: j > i, and it lies in K_{j+1}. Take a time when it is off int K_j, and around it the longest interval off int K_{j-1}. Its ends are in K_{j-1}: an end of the curve, in K_i, or a point of the frontier of int K_{j-1}. On it the curve is one of D_{j-1} (of_patched), in K_{(j-1)+2}, with both ends in K_{j-1}: so it is in int K_j. Contradiction. Hence J_D(K_i, K_i) is in int K_{i+1}.",
+   "closed_curves": "A closed curve of D, not constant, last leaving int K_j, j ≥ 1. If it meets K_{j-1}, start it there and argue as above. If not, it is a closed curve of D_{j-1} in K_{j+1}: none. If it leaves no int K_j with j ≥ 1, it is in K_2 and a curve of D_0, since D is in Ω 0 everywhere: none. This is where Ω 0 is needed.",
+   "compactness": "J_D(K, K') is in a compact set; that it is closed needs a bound for the curves of D in K_{i+1}. The roadmap takes a smaller enlargement « by limits », which hides a step: the bound of T-cone-limit-enlargements is for a hyperbolic field, and D is not known to be one yet (an irrational flow has no closed curve and no bound). It follows without a smaller enlargement: a curve from K_j that leaves int K_{j+1} never comes back to K_j, so a curve of D in K_{i+1}, cut at its first and last times in each K_j, is made of at most 2(i+2) pieces, each a curve of some D_j in K_{j+2}, for which T-cone-limit-enlargements gives a bound. With the bound, IsLipCurve.of_tendsto_const for D concludes.",
+   "conclusion": "The form proved is sufficient: hull Ω' in Ω 0 everywhere, in Ω j off int K_j, Ω j not asked to decrease. of_patched is what the argument uses."
+  },
+  "for_the_limits": "T-cone-limit-enlargements uses IsEnlarging: the closed fields hull (Ω n) decrease to C (hull_antitone, iInter_hull) and serve in IsLipCurve.of_tendsto; compiled in Probe.lean. The bound δ‖w‖ ≤ p w for all hull (Ω n), n ≥ n₀, near a point: not stated, short from eventually_hull_subset and exists_norm_le_form; see kb 0406."
+ },
+ "finding_on_the_source": "By hand, for the notes of the target, not for the author of ETT: Bernard-Suhr's Lemma 5.12 is printed for « a causal closed cone field » and its proof uses Lemma 5.11, that J(x) is closed, which needs (GH2). For the half lines of an irrational flow on the torus and K the torus it fails: this field is causal, and the curves of any enlargement have no bounded length. True for hyperbolic fields, the only use.",
+ "checks": {
+  "no_full_cone": "The four clauses ask it at all points; the hypothesis is not used for the rest.",
+  "layer": "Imports: Causal.Cone.* and mathlib. No model, no scaffold file but its own. Probe.lean alone imports a model.",
+  "duplication": "No such statement in the strict library, nor in lean-lorentz; the second countability of TM is not in the pinned mathlib. In the scaffold of the other target, ConeStep.exists_forms_margin is a variant of exists_forms at one point, with a margin: to compare when it is audited.",
+  "other_agents": "CausalScaffold/ConeStep/Slope.lean, of T-cone-step-function, active, imports CausalScaffold.ConeEnlarge.Local. After the move it must import Causal.Cone.Enlarge.Local: the closer is to be told, or the move is to wait for it. Not in `edits`: the file is in another agent's hands.",
+  "scope": "git status shows nothing of this target outside the dispatched files; the other changes in the tree belong to other targets."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeEnlarge and Probe.lean as delivered. Then in /tmp, on an overlay of the built library: the four modules, Causal.Cone and Causal.lean at their final paths, with -DwarningAsError=true; Probe.lean again, with its import changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeEnlarge/Local.lean, SCOPE",
+   "what": "« The cone may be empty at y: then no non-zero vector has all the l ≥ 0 »: false in general, and not what exists_forms says. The vectors with all l ≥ 0 are in Ω, and may exist",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeEnlarge/Patch.lean",
+   "what": "« K j sets increasing to M » is not the hypothesis (locally finite complements of the interiors); how the lemma serves was only in the REPORT",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeEnlarge/Sequence.lean, checklist",
+   "what": "σ-compact is not implied by a Riemannian metric without countably many components: said « weakened »",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-enlargements/Probe.lean",
+   "what": "imports CausalScaffold.ConeEnlarge, which disappears",
+   "fix": "replace that line by `import Causal.Cone` (compiled so), or delete the file"
+  }
+ ],
+ "lean_written_by_the_auditor": "None: docstrings and import lines only.",
+ "roadmap_notes": [
+  {
+   "target": "T-cone-step-function",
+   "note": "2026-12-28 (audit of T-cone-enlargements): the forms l_i of the local step are ClosedConeField.exists_forms, in Causal/Cone/Enlarge/Local.lean once graduated; scaffold files which import CausalScaffold.ConeEnlarge.Local change that import, and the target now depends on T-cone-enlargements."
+  },
+  {
+   "target": "T-cone-limit-enlargements",
+   "note": "2026-12-28 (audit of T-cone-enlargements): state it for IsEnlarging C Ω and the closed fields hull (Ω n), with a bound for their curves in K that is the same for all n ≥ n₀, since T-cone-hyperbolic-stable uses this bound; keep C hyperbolic, as Lemma 5.12 of the paper, printed for a causal field, fails for the irrational flow of the torus."
+  },
+  {
+   "target": "T-cone-hyperbolic-stable",
+   "note": "2026-12-28 (audit of T-cone-enlargements): use ClosedConeField.exists_patched_enlargement, where E_0 is kept at every point, the field first planned being full on the interior of K_0; J(K, K′) of the hull of the patched field is closed because its curves in K_{i+1} are cut into at most 2(i+2) pieces, each a curve of one hull (E_j) in K_{j+2} with its bound, so no smaller enlargement is needed; « nowhere empty » is needed only to have the same of the enlargement."
+  }
+ ],
+ "roadmap_unchanged": "T-cone-hyperbolic, T-cone-smooth-cauchy-time and T-cone-smooth-splitting: nothing to change.",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Local.lean",
+   "old": "* The cone may be empty at `y`: then no non-zero vector has all the `l ≥ 0`.\n",
+   "new": "* The cone of `C` may be empty at `y`. The vectors on which all the `l` are `≥ 0` are in `Ω` then too; it is not claimed that there is none.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Sequence.lean",
+   "old": "| `M` with a complete Riemannian metric | ⚠ weakened: Hausdorff, σ-compact, `C¹`, finite dimension |\n",
+   "new": "| `M` with a complete Riemannian metric | ⚠ no metric: Hausdorff, σ-compact, `C¹`, finite dimension. A manifold with a Riemannian metric is so if it has countably many components, which the proof of the paper uses too (a countable cover of `TM` less `C`) |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Patch.lean",
+   "old": "`Ω j` are open cone fields around `C`, `K j` sets increasing to `M`, their interiors too. The patched field has at `x` the\ncone `Ω 0 ∩ ⋂ {Ω j : x not interior to K j}`.\n",
+   "new": "`Ω j` are open cone fields around `C`, `K j` sets such that the complements of their interiors are locally finite, as for a compact exhaustion. The\npatched field has at `x` the cone `Ω 0 ∩ ⋂ {Ω j : x not interior to K j}`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Patch.lean",
+   "old": "## SCOPE (disclosed)\n\n* The stability of hyperbolicity is not proved here.\n",
+   "new": "## SCOPE (disclosed)\n\n* The stability of hyperbolicity is not proved here. By hand, how it follows: let `K` be a compact exhaustion, and let the curves of `hull (Ω j)` in `K (j+2)` include no closed one and, with both ends in `K j`, stay in\n  the interior of `K (j+1)`. Then a curve of `hull Ω'` with both ends in `K i` stays in the interior of `K (i+1)`: else take the last `j > i` such that it leaves the interior of `K j`; a piece of it off the interior\n  of `K (j-1)`, with both ends in `K (j-1)`, is in `K (j+1)`, and is a curve of `hull (Ω (j-1))` (`IsLipCurve.of_patched`), so it stays in the interior of `K j`.\n* `Ω'` may have empty cones where `C` has; it has none if `C` has none.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Between.lean",
+   "old": "import CausalScaffold.ConeEnlarge.Local\n",
+   "new": "import Causal.Cone.Enlarge.Local\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Sequence.lean",
+   "old": "import CausalScaffold.ConeEnlarge.Between\n",
+   "new": "import Causal.Cone.Enlarge.Between\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Patch.lean",
+   "old": "import CausalScaffold.ConeEnlarge.Sequence\n",
+   "new": "import Causal.Cone.Enlarge.Sequence\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Chart\n",
+   "new": "import Causal.Cone.Chart\nimport Causal.Cone.Enlarge.Local\nimport Causal.Cone.Enlarge.Between\nimport Causal.Cone.Enlarge.Sequence\nimport Causal.Cone.Enlarge.Patch\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "Targets `T-cone-causality`, `T-cone-local-closedness`: the layer",
+   "new": "Targets `T-cone-causality`, `T-cone-local-closedness`, `T-cone-enlargements`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Chart` | the closed hull and the relations of the curves are computed in a chart |\n",
+   "new": "| `Cone.Chart` | the closed hull and the relations of the curves are computed in a chart |\n| `Cone.Enlarge.Local` | near a point, finitely many linear forms separate a closed cone field from an open one around it |\n| `Cone.Enlarge.Between` | an open field between a closed and an open one, with its hull (Bernard–Suhr, Lemma 2.8) |\n| `Cone.Enlarge.Sequence` | open fields decreasing to a closed one; on a compact set they enter any enlargement (Lemma 2.9) |\n| `Cone.Enlarge.Patch` | one enlargement which is the `j`-th off the interior of `K j`, for a compact exhaustion `K` |\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Chart\n",
+   "new": "import Causal.Cone.Chart\nimport Causal.Cone.Enlarge.Local\nimport Causal.Cone.Enlarge.Between\nimport Causal.Cone.Enlarge.Sequence\nimport Causal.Cone.Enlarge.Patch\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Reparam`, `.Cone.Local`, `.Cone.Timelike`, `Causal.Model.ConeFieldClosed` | — | ETT programme, the layer of cone field causality (T-cone-local-closedness): on a `C¹` manifold of finite dimension, near a point whose closed cone is not the whole tangent space, `≤_U` is closed in `U × U` for a basis of open `U` (`ConePair.exists_opens_closure_le`), so the hypothesis of DEC-148 is automatic for a cone pair without singular point (`ConePair.localLimits_le`), with no separation, causality or open cone; it can fail at a singular point (`not_localLimits_fullOn_wiggle`); open cones nowhere empty give tarentin (`ConePair.tarentin`); cites, unmarked: `theo:geroch`, `def:tarentin_spacetime`; 2026-12-24 |\n",
+   "new": "| `Causal.Cone.Reparam`, `.Cone.Local`, `.Cone.Timelike`, `Causal.Model.ConeFieldClosed` | — | ETT programme, the layer of cone field causality (T-cone-local-closedness): on a `C¹` manifold of finite dimension, near a point whose closed cone is not the whole tangent space, `≤_U` is closed in `U × U` for a basis of open `U` (`ConePair.exists_opens_closure_le`), so the hypothesis of DEC-148 is automatic for a cone pair without singular point (`ConePair.localLimits_le`), with no separation, causality or open cone; it can fail at a singular point (`not_localLimits_fullOn_wiggle`); open cones nowhere empty give tarentin (`ConePair.tarentin`); cites, unmarked: `theo:geroch`, `def:tarentin_spacetime`; 2026-12-24 |\n| `Causal.Cone.Enlarge.Local`, `.Enlarge.Between`, `.Enlarge.Sequence`, `.Enlarge.Patch` | — | ETT programme, the layer of cone field causality (T-cone-enlargements), with no metric and no model, on a Hausdorff `C¹` manifold of finite dimension: between a closed cone field and an open one around it there is an open one with its hull (paracompact; Bernard–Suhr, arXiv 1512.08410, Lemma 2.8, `ClosedConeField.exists_open_between`); a closed cone field is the intersection of open ones, each containing the hull of the next, which on a compact set enter any given one (σ-compact; Lemma 2.9, `IsEnlarging`, `ClosedConeField.exists_isEnlarging`, `IsEnlarging.eventually_hull_subset`); one enlargement inside the `j`-th off the interior of `K j`, for a compact exhaustion (`ClosedConeField.exists_patched_enlargement`); without full cone in the field, none in the hulls; empty cones allowed; nothing marked; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |\n",
+   "new": "| [0404](entries/0404-the-closure-criterion-along-a-closed-set.md) | pattern | The closure criterion along a closed set: `≤` is the limit of the regular relations, `≪` comes by push-up |\n| [0406](entries/0406-enlargements-of-a-cone-field.md) | pattern | Enlargements of a closed cone field: intersect, do not add; and patch over an exhaustion |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Local.lean",
+   "to": "lean-causal/Causal/Cone/Enlarge/Local.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Between.lean",
+   "to": "lean-causal/Causal/Cone/Enlarge/Between.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Sequence.lean",
+   "to": "lean-causal/Causal/Cone/Enlarge/Sequence.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeEnlarge/Patch.lean",
+   "to": "lean-causal/Causal/Cone/Enlarge/Patch.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0406-enlargements-of-a-cone-field.md",
+   "content": "---\nid: 0406\ntitle: \"Enlargements of a closed cone field: intersect, do not add; and patch over an exhaustion\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone.Enlarge.*`. `ClosedConeField.exists_open_between` (Bernard–Suhr, Lemma 2.8) and `ClosedConeField.exists_isEnlarging` (Lemma 2.9) make the open fields that `IsLipCurve.of_tendsto_timelike` takes as data. For the closed\nfields of `IsLipCurve.of_tendsto` use `hull (Ω n)` (`IsEnlarging.hull_antitone`, `.iInter_hull`).\n\n**Intersect.** To glue open cone fields do not take convex hulls of unions. Set each field full off a small closed set and intersect: a locally finite intersection of open fields is open (`OpenConeField.iInterOn`), and any\nintersection of closed ones is closed. Locally, `ClosedConeField.exists_forms` separates `C` from an open field by finitely many forms of a chart; one of them is positive on the closed cone that they cut out.\n\n**One constant for a whole tail.** `ClosedConeField.exists_norm_le_form` is for one closed field. For `hull (Ω n)`, `n ≥ n₀`: put `C` in the open field « `p > 0` near `y` » (`OpenConeField.piece`), use\n`IsEnlarging.eventually_hull_subset` on a compact neighbourhood, and apply it to `hull (Ω n₀)`, which contains the next ones.\n\n**Patching** (`ClosedConeField.exists_patched_enlargement`). `hull Ω'` in `Ω j` off the interior of `K j`, for all `j`. Keep `Ω 0` at every point: without it the field is full on the interior of `K 0`. The `Ω j` need not decrease.\n\n**Empty cones** of `C` are allowed everywhere. An enlargement is sure to be non-empty only where `C` is.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeEnlarge.lean",
+   "why": "a list of modules, absorbed by Causal/Cone.lean"
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes; then the import of ConeStep/Slope.lean by its closer. Every `old` was checked to occur exactly once, in this order, on the present files. The row 0406 is anchored on 0404: 0405, when it comes, goes between.",
+ "not_run": [
+  "no lake build of the package after graduation, no make check"
+ ]
+}
