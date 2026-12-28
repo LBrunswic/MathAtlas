@@ -81,7 +81,8 @@ Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.1066–1101. Imports the stric
   CTCOnlyIf; through the rays over `𝒮`, `κ = −1`, `GX.BBS.CTCOwn`); an instance of an extended *closed* causal curve through `𝒮`: `GX.ExtLeafCCC.parabolic_instance`
   (`GX.BBS.ExtLeafCCC`, every `κ ≤ 0`), so the singular branch of the « only if »
   (`isExtClosedCausalCurve_dir_of_meets_ray`, and that case of `hasExtCCC_of_isClosedCurve`) is not vacuous. There
-  the point of `𝒮` is a regular point declared singular; no closed curve through a point of non-trivial holonomy is built.
+  the point of `𝒮` is a regular point declared singular; for a closed surface with points of non-trivial holonomy see
+  `GX.LclosedCycle.ctc_fails` (`GX.BBS.LclosedTachyonCycle`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through
 `GX.BBS.HSModel`.

@@ -1,0 +1,112 @@
+{
+ "target": "T-bbs-s6-collision-glue",
+ "package": "T-bbs-s6-collision-glue",
+ "files": [
+  "scaffold/GXScaffold/BBS/CollisionGlue.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/CollisionGlue.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "8a1205abf8d5d5d93718cadc37f59a6e4f3b36efd51d52e187a11808163d0ef5",
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean",
+  "copy renamed by the graduation rules, in a mktemp -d: identical text, compiles",
+  "axioms of the 138 constants of the file: propext, Classical.choice, Quot.sound only",
+  "module docstring ends at character 5873; no bold label; no public name starting with not_ or containing Cex",
+  "lake build GXScaffold.BBS.CollisionGlue: ok (18:03 UTC), nothing upstream rebuilt"
+ ],
+ "labels": [
+  {
+   "label": "(research; towards bbsrem:uniqueness_maximal_globally_hyperbolic, l.2768-2771; no label marked)",
+   "tex_lines": [
+    2768,
+    2771
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "GX.CollisionGlue.exists_factor",
+    "GX.CollisionGlue.IsFoldModel",
+    "GX.CollisionGlue.exists_foldModel",
+    "GX.CollisionGlue.IsFoldModel.isCompact_tube",
+    "GX.CollisionGlue.pastCone",
+    "GX.CollisionGlue.kapCone",
+    "GX.CollisionGlue.piece",
+    "GX.CollisionGlue.IsCollision",
+    "GX.CollisionGlue.exists_collision",
+    "GX.CollisionGlue.IsCollision.time_eq",
+    "GX.CollisionGlue.time_strict",
+    "GX.CollisionGlue.IsCollision.time_strict",
+    "GX.CollisionGlue.exists_flat_slab",
+    "GX.CollisionGlue.isOpen_diff_pastCone",
+    "GX.CollisionGlue.Jminus_inter_eq",
+    "GX.CollisionGlue.IsCommonPart",
+    "GX.CollisionGlue.exists_collision_of_cauchy",
+    "GX.CollisionGlue.exists_collision_of_globallyHyperbolic",
+    "GX.CollisionGlue.instance_collision"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M1 a globally hyperbolic particle structure",
+     "here": "same",
+     "note": "IsParticleStructure, IsGloballyHyperbolicFor C; T2Space and SecondCountableTopology visible, as in bbsprop:ghtime (DEC-338 (a))"
+    },
+    {
+     "paper": "p on a particle of angle theta < 2 pi",
+     "here": "same",
+     "note": "IsSingLinePointVia p, point of the link time-like, coneAngle = theta = 2 T.angle 0; theta < 2 pi follows from T, and every theta in ]0, 2 pi[ has a T (HSTriangle.exists_angle)"
+    },
+    {
+     "paper": "Sigma the double of a triangle of HS2",
+     "here": "same",
+     "note": "every HSTriangle T with that angle, every lifted structure B of its double (B.toSingular = T.double, IsLiftedSingularHSSurface); they exist (HSTriangle.interaction)"
+    },
+    {
+     "paper": "a neighbourhood of p",
+     "here": "added in the conclusion",
+     "note": "N arbitrary, the tube is in N"
+    }
+   ],
+   "proved": {
+    "M2": "IsCollision: i, k isometric embeddings of record of M1' minus kappa and of C0, covering M2; i u = k c iff u is in the tube, c off the cone on [v1, v2], and psi1 u = J c. T2Space, SecondCountableTopology, IsOneInteractionSpacetime with p0 the vertex",
+    "M1'": "I+(S-), S- the smooth lower slice of a slab (IsSlabFor) about the Cauchy surface tau = 0, in {|tau| < 1}; J-(p) cap M1' is exactly the closed past cone of p in the tube, closed in M1'; kappa in it, closed in M1'",
+    "N0": "M1' minus J-(p): open, isometrically embedded in M1' and in M2, image in M2 = complement of the closed past cone of p0 in C0; contains tau^-1(1); a filter of N0 tends to p in M1 and to p0 in M2",
+    "time": "tm o V is continuous on all of e(Sigma), agrees with the static time of the tube on the overlap, and is strictly increasing along the causal curves of M2 with values in C0, between any two parameters between which the curve is not constant; for IsCurve (KLe), hence for IsCurveV",
+    "compactness": "{|t| <= delta, sigma <= r} is compact in e(Sigma), delta, r < pi/2"
+   },
+   "instances": "instance_collision: R x HypPlaneCone theta, every theta in ]0, 2 pi[, p = (0, apex), all the hypotheses of exists_collision_of_globallyHyperbolic at once, p0 an interaction, the vertex of a piece C0 of e(Sigma), whose three lines are massive particles (GX.HSTri.HSTriangle.interaction, said of e(Sigma) and not restated for M2), in every neighbourhood of p",
+   "sorries": [],
+   "findings": [
+    "Checked by hand first and then compiled: the Hausdorff property and the continuity of t across [v1, v2] hold as N73 paragraph 3 says; no refutation. The reason for Hausdorff is simpler than in the evidence: (t, sigma) extends continuously to C0 and is proper on the tube.",
+    "Strict monotonicity of t needs no clause at the interaction: continuity there is enough. So the germ independence left open in InteractionClause SCOPE (c) is not needed for the trapping step of T-bbs-s6-collision-cauchy. The same holds for the past cone of the vertex, which no such curve enters from outside (AUDIT-1.json, probe past_cone_notMem).",
+    "The evidence takes the slices from GX.SurgerySlice.exists_flat_isSlabFor; that statement does not say that S- is achronal nor that the slab is I+(S-) cap I-(S+), and both are needed for J-(p) cap M1' to be closed. GX.AcausalSlice.exists_flat_slab_of_isSided is used instead, with one more clause (exists_flat_slab), which gives tau^-1(1) in M1'."
+   ],
+   "questions": []
+  }
+ ],
+ "not_proved": [
+  "tau^-1(1) is a Cauchy surface of M1', of N0 and of M2 (T-bbs-s6-collision-cauchy)",
+  "M1' and M2 have no common extension (T-bbs-s6-uniqueness-remark)",
+  "that D is the doubled hyperbolic triangle is in HSTriangle.exists_iso_fold and not restated; IsFoldModel.disc says compact disc of H2-, past apex in it"
+ ],
+ "for_the_consumers": {
+  "T-bbs-s6-collision-cauchy": [
+   "start from exists_collision_of_globallyHyperbolic: S = tau^-1(1) in N0 is given",
+   "the past cone of p0 is k '' {c | rd (V c) <= -tm (V c)} = the complement of the image of N0 (IsCommonPart.range2)",
+   "the compact set of the route: IsFoldModel.isCompact_tube, with IsCollision.time_strict for t",
+   "still to write: Cauchy surface for IsCurveV; closedness of the past cone of p0 in M2 (immediate, range2 with N0 open); that a curve of M2 leaves the past cone of p0 to the future only (N0 is a future set: in M1' because it is I+(S-) minus J-(p); in M2 by AUDIT-1.json, probe past_cone_notMem); not needed: M1' globally hyperbolic, since M1, where S is a Cauchy surface already, can be the first of the two extensions"
+  ],
+  "T-bbs-s6-uniqueness-remark": [
+   "IsCommonPart.emb1, emb2, limit are the hypotheses of no_common_extension (N73 paragraph 3, 4); p is not an interaction by IsParticleStructure.not_isInteraction, p0 is one by IsCollision.spacetime.interaction"
+  ]
+ },
+ "kb_proposals": [
+  "To cut a cone out of a particle's past and put in the past cone of a collision, use GX.CollisionGlue.exists_collision (local) or exists_collision_of_globallyHyperbolic: the static time and the distance to the line extend continuously to e(Σ) by V, which gives Hausdorff.",
+  "To show that a function increases along causal curves through walls, lines and a vertex, use GX.CollisionGlue.step_of_loc and step_of_exception: monotone off a closed set Z and between two points of Z is enough; at an isolated point of Z continuity suffices.",
+  "Every lifted structure of the double of an HSTriangle is ρ times the side charts, ρ continuous and positive at the vertices too: GX.CollisionGlue.exists_factor.",
+  "For a slab whose lower slice must be achronal and whose interior is I⁺(S₋) ∩ I⁻(S₊), use GX.AcausalSlice.exists_flat_slab_of_isSided (or GX.CollisionGlue.exists_flat_slab), not GX.SurgerySlice.exists_flat_isSlabFor."
+ ],
+ "notes": "Imports GX.Lorentz.HSTriangle and GX.Lorentz.SmoothTimeFunction. New namespace GX.CollisionGlue. Inside structures with a field called vertex, write HSTri.vertex."
+}

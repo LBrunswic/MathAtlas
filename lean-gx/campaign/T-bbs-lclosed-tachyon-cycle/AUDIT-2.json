@@ -1,0 +1,161 @@
+{
+ "target": "T-bbs-lclosed-tachyon-cycle",
+ "auditor_round": 2,
+ "verdict": "major",
+ "verdict_note": "The Lean statements are faithful and need no change. The major finding is prose: the header and the REPORT say that bbslem:CTC fails when « CCC » means the curves of the regular part, whereas the strict library proves that version when it is applied to both sides.",
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. All hypotheses printed at l.1862, l.1116 and l.2044 hold on the surface in the reading « regular part » and the literal sign; the alpha-limit set is the whole circle, computed exactly, also for the leaf that is not continued (ext_past). Refutes only the conjunction of the two readings: with the sign of record the regular reading gives a true corollary (GX.Thierry.leaves_limitSets)."
+  },
+  {
+   "label": "bbslem:CTC",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked here; the certified row is not touched. The refuted statement is the mixed one: curves of record in e(Σ), regular curves in Σ. With regular curves on both sides it is the strict theorem GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "copy renamed by the graduation rules, -DwarningAsError=true, clean; surface, lclosed_fails, ctc_fails applied at ζ = 3/2; #print axioms on six declarations: propext, Classical.choice, Quot.sound. No whole-package build."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean:6 (title), :42-43 (main declarations); REPORT.json findings[0], declarations.ctc_regular_reading_false, labels[1]",
+   "what": "« bbslem:CTC fails if CCC means the curves of the regular part » and « is true only if a CCC of Σ may pass through the space-like singularities » are false as said: with the curves of the regular part in e(Σ) and in Σ the lemma is GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg (GX/BBS/CTCOnlyIf.lean:1480), for every surface. What ctc_fails and ctc_regular_reading_false refute is the mixed reading. The REPORT sentence would go to the author as a fact.",
+   "fix": "lean_edits 1, 2, 5; report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean docstring of ctc_fails",
+   "what": "« in every neighbourhood of its vertex » is not in the statement (it follows from bbslem_CTC, but is not a clause of the theorem).",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean SCOPE (a)",
+   "what": "GX.Thierry.leaves_limitSets has the hypothesis that every point of S₂ has a link of non-trivial holonomy; not said.",
+   "fix": "lean_edits 3"
+  }
+ ],
+ "hand_checks": [
+  "Causality: on {Q = 1} the null coordinates α, β do not decrease along a future curve, so on the sheet over ℍ²₊ (α, β ≥ 0) αβ = X² − 1 does not decrease and |s| does not increase; equality forces a point or the line β = 0 (α = 0). T reverses this on the other sheet. So cos(πh/2) is a time function on both annuli and through both seams; it covers curves that turn around a tachyon and null curves. A curve through both annuli would cross a photon, which a causal curve in dS²(Σ) cannot.",
+  "Return map at the closed leaf, transversal coordinate z increasing to the past: in the past of the leaf z ↦ e^{−ζ} z, in its future multiplier e^{ζ} at 0; every point is moved to the future on both sides. The ratio is e^{2ζ}, so m = e^{2ζ} in N64 § 2, as the header says. The map m e^{−ζ} z/(1 + (m−1) e^{−ζ} z) was checked numerically at ζ = 1.",
+  "The two compact leaves removed with the strip, {β = 0, X > 0} and {α = 0, X < 0}, are exchanged by the rotation (α, β, X) ↦ (β, α, −X) of SO₀(1,2): they belong to one foliation, as the header says.",
+  "Literal sign (l.906–921, i⁺ = future directions, l.819): the gluing gG pushes the cut ray to the past. Whichever way the leaf runs, going once round the link in the increasing direction the holonomy is δ² g with g moving the future directions forward: g x ≥ x on I⁺. So positive as printed with g the letter of l.739/l.896, for both tachyons; the inverse, of record, is negative. This agrees with CutDatum.positive_iff and does not depend on the orientation chosen."
+ ],
+ "definitions_followed": "IsClosedCausalHSSurface, IsCausal, HasCCC (HSCausal), HasHighDegreeAt, IsPositive, IsPositiveGlueAt, IsApexLink, sTwo, ExtRel, HasClosedExtLeafIn, limitSet, LimitPrinted, IsClosedOwnCurve, HasExtCCC, IsLiftedSingularHSSurface: all the definitions of record, none redefined in the file.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean",
+   "old": "# A closed causal HS-surface with a closed leaf continued through a tachyon: `bbscor:Lclosed` and `bbslem:CTC` fail if « CCC » means the curves of the regular part",
+   "new": "# A closed causal HS-surface with a closed leaf continued through a tachyon: `bbscor:Lclosed` fails if « CCC » means the curves of the regular part, and `bbslem:CTC` if it means them in `Σ` but not in `e(Σ)`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean",
+   "old": "so the corollary, and the lemma, are false for closed connected surfaces if « CCC » means the curves of the regular part, without sign and\n  with the literal sign.",
+   "new": "for closed connected surfaces, without sign and with the literal sign, the corollary is false if « CCC » means the curves of the regular part, and the lemma\n  is false if it means them in `Σ`, the curves of `e(Σ)` being allowed to cross the singular lines (l.1032–1033). With the curves of the regular part on both sides the lemma holds\n  (`GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg`, `GX.BBS.CTCOnlyIf`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean",
+   "old": "with positivity of record it is `GX.Thierry.leaves_limitSets`.",
+   "new": "with positivity of record it is `GX.Thierry.leaves_limitSets` (no point of trivial holonomy in `S₂`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean",
+   "old": "/-- **`bbslem:CTC` with the curves of the regular part only fails on the surface**: for every lifted structure `B` over it (there is\none), `e(Σ)` contains closed causal curves, in every neighbourhood of its vertex, and the regular part of `Σ` contains none. -/",
+   "new": "/-- **`bbslem:CTC`, with the curves of the regular part in `Σ` but not in `e(Σ)`, fails on the surface**: for every lifted structure `B`\nover it (there is one), `e(Σ)` contains a closed causal curve, and the regular part of `Σ` contains none. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean",
+   "old": "/-- **`bbslem:CTC`, with « CCC » in `Σ` the closed causal curves of the regular part, is false**, for closed connected surfaces that are\ncausal of record and positive in the literal reading. -/",
+   "new": "/-- **`bbslem:CTC`, with « CCC » in `Σ` the closed causal curves of the regular part and in `e(Σ)` those of record, is false**, for closed\nconnected surfaces that are causal of record and positive in the literal reading. -/"
+  }
+ ],
+ "lean_sha256": {
+  "before": "5c0ff6825fb3c6083835ab659c68839e78d5b40a776ed06b5656ea6b44124029",
+  "after": "f5e440b95db664f61cc3873241b6b9833bb185a0edec9b5f08ee1a3769907485"
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-lclosed-tachyon-cycle/REPORT.json",
+   "old": "is true only if a CCC of Sigma may pass through the space-like singularities. The text does not say it. With the curves of the regular part the lemma is false, on a closed",
+   "new": "is true, for the curves of e(Sigma) of l.1032–1033, which may cross a space-like singular line, only if a CCC of Sigma may pass through the space-like singularities. The text does not say it at l.1069. With the curves of the regular part in Sigma only, the lemma is false (with these curves on both sides it is true: GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg), on a closed"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-lclosed-tachyon-cycle/REPORT.json",
+   "old": "the lemma with the curves of the regular part is false, on closed connected",
+   "new": "the lemma with the curves of the regular part in Sigma, and those of record in e(Sigma), is false, on closed connected"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-lclosed-tachyon-cycle/REPORT.json",
+   "old": "refuted when the curves are those of the regular part; the row",
+   "new": "refuted when these curves are those of the regular part while the curves of e(Sigma) may cross the singular lines; the row"
+  }
+ ],
+ "report_sha256": {
+  "before": "a4b853ae5d5853c37be9cdb2a0e891f9295a6d964f5744b3acb34036d01da505",
+  "after": "96645445b6940112cf6f61351cf18d1eff8ca48141350c810830cb774c3e1048"
+ },
+ "report_edits_note": "after lean_edits the field sha256 of REPORT.json must also be set to the new value; report_sha256.after is without that change",
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "If it does not, whether the condition fails on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned).",
+    "new": "If it does not, the condition can fail, and the corollary with it: GX.LclosedCycle.lclosed_fails (GX/BBS/LclosedTachyonCycle.lean), a closed connected surface without singularity of degree ≥ 4 and without closed causal curve in the regular part, whose two singular points are positive in the literal reading and not in the convention of record."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "whether such a leaf exists on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned), and whether the shapes could then fail is not known.",
+    "new": "such a leaf exists on a closed surface without closed causal curve in the regular part (GX.LclosedCycle.lclosed_fails, GX/BBS/LclosedTachyonCycle.lean), and whether the shapes can then fail is not known (on that surface, by hand, the regions are annuli)."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "By hand, such a surface with such a leaf exists, with one tachyon that is positive in the literal reading.",
+    "new": "Such a surface with such a leaf exists, with two tachyons, both positive in the literal reading (GX.LclosedCycle.surface, lclosed_fails, GX/BBS/LclosedTachyonCycle.lean): so « no » here together with « NO » at OQ-179 makes bbscor:Lclosed false."
+   }
+  ],
+  "3_import": "import GX.BBS.LclosedTachyonCycle",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "Nothing compiled says whether a closed causal `Σ`\n  in the sense (N) can have a curve (E); by the results above it would have a point in `S₂` and not be an `𝔢(L)`. By hand, not compiled, there is a sphere of this kind,\n  with one tachyon that is not positive in the convention of record, and `bbscor:Lclosed` fails on it (`lean-gx/campaign/T-bbs-ext-leaf-ccc/AUDIT-2.json`).",
+    "new": "A closed causal `Σ`\n  in the sense (N) can have a curve (E): `GX.LclosedCycle.surf` (`GX.BBS.LclosedTachyonCycle`), a torus with two tachyons, neither positive in the convention of record,\n  on which `bbscor:Lclosed` fails (`GX.LclosedCycle.lclosed_fails`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "No closed continued leaf through a point of non-trivial holonomy is exhibited.",
+    "new": "For a point of non-trivial holonomy see `GX.LclosedCycle.lclosed_fails`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSTachyonCycle.lean",
+    "old": "no surface that satisfies its hypotheses is given here, and whether there is one is not\n  decided (`T-bbs-lclosed-tachyon-cycle` of the roadmap; N64 § 2 describes a candidate, by hand).",
+    "new": "a surface that satisfies its hypotheses is\n  `GX.LclosedCycle.surf` (`GX.BBS.LclosedTachyonCycle`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSLeafEndsGeneral.lean",
+    "old": "is given here (`T-bbs-lclosed-tachyon-cycle` of the roadmap looks for one); by `ends_iff_no_closed`",
+    "new": "is given here (there is one in `GX.BBS.LclosedTachyonCycle`, `GX.LclosedCycle.surf`); by `ends_iff_no_closed`"
+   }
+  ],
+  "5_kb": null,
+  "6_roadmap": {
+   "result": "GX/BBS/LclosedTachyonCycle.lean: surface, lclosed_fails, ctc_fails, for every ζ > 0. A torus with two tachyons, closed, connected, no singular point of degree ≥ 4, no closed causal curve of the regular part; a closed leaf continued through one tachyon, and a leaf whose α-limit set is that circle. Both tachyons are positive in the literal reading of l.906–921, neither in the convention of record. bbscor:Lclosed is false for the regular curves with the literal sign; bbslem:CTC is false if the regular curves are meant in Σ but not in e(Σ).",
+   "title": "unchanged: every clause is proved"
+  }
+ },
+ "question_CCC": {
+  "does_the_text_leave_another_reading": "Yes, one. If « CCC » has one meaning and the curves of e(Σ) are those of l.1032–1034, the lemma l.1068–1069 and its proof l.1097–1100 force curves through space-like points of Σ, by ctc_fails, and the same word at l.1116 and l.2044 follows. But (regular curves on both sides, sign of record) is consistent: the lemma is bbslem_CTC_iff_reg and l.2044 is GX.Thierry.leaves_limitSets. It goes against l.1032–1033, which speak of M and not of Σ. l.1116 is a definition, which no surface can refute. The surface excludes regular curves in Σ with those of l.1032 in e(Σ), and regular curves with the literal sign at l.2044.",
+  "may_it_be_ruled_by_delegation": "Yes, as the form of record of the two corollaries, not as a statement of what the text says. Grounds: DEC-213 (generality: no sign is used) and the delegation on definitions; DEC-231 (a) was itself delegated, and DEC-331 (d) already takes this sense for the lemma. The row should amend DEC-231 (a) for l.2044 and for « causal » in these two rows only, keep IsCausal elsewhere (a surface without extended curves has no regular one, so the theorems stated with IsCausal cover it), and record beside it the form with regular curves and positivity of record. The common theorem is leaves_limitSets_of_noClosedExtLeaf. What the author meant, and OQ-179, stay the author's; bbsthm:thierry still waits on OQ-179.",
+  "strongest_argument_against": "The extended reading is the stronger hypothesis, so it is not the more inclusive one: this surface is causal in the regular reading and not in the extended one. The choice removes the counterexample of the corollary in the literal sign, and SKILL.md keeps for the author « what the printed text says ». OQ-193 as worded asks just that. Answer: the regular reading without the sign of record is not one under which the proof holds, which is the condition in DEC-213; and the counterexample stays recorded as a finding."
+ },
+ "scope_ok": true,
+ "further_round_needed": false,
+ "further_round_reason": "prose pairs only, no Lean statement or proof changed; if the hub wants a clean last audit, a reader of the five Lean pairs and three REPORT pairs is enough"
+}

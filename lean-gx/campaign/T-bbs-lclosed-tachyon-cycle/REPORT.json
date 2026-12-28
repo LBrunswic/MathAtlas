@@ -1,0 +1,144 @@
+{
+ "target": "T-bbs-lclosed-tachyon-cycle",
+ "package": "lean-gx",
+ "files": [
+  "scaffold/GXScaffold/BBS/LclosedTachyonCycle.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/LclosedTachyonCycle.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": "6adf1f3f100fcb71261f0d59aa917e1679e99cd2b690364aa3451b564ff19ed9",
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean (about 45 s, cores 16-23)",
+  "a copy renamed by the graduation rules, in a mktemp -d, compiles with -DwarningAsError=true",
+  "#print axioms on surface, lclosed_fails, ctc_fails, lclosed_regular_reading_false, ctc_mixed_reading_false, exists_isIso, limitSet_cp: propext, Classical.choice, Quot.sound",
+  "lake build GXScaffold.BBS.LclosedTachyonCycle: completed successfully, no warning (2026-12-28 18:01 UTC)"
+ ],
+ "complete": "The whole of the target is delivered: the closed surface, not only the open annulus.",
+ "choice_of_the_construction": {
+  "checked_by_hand": [
+   "N64 § 2 (boost annulus, one tachyon of multiplier m > e^zeta) and AUDIT-2 of T-bbs-ext-leaf-ccc (the same, closed up to a sphere): the return map z -> e^-zeta z before 0, m e^-zeta z/(1+(m-1) e^-zeta z) after 0 is right; the only fixed point is 0.",
+   "AUDIT-1 (parabolic, one tachyon): right too; the future circle has hyperbolic holonomy, the past one parabolic, so two different caps are needed (a cuspidal disc, a one-holed torus)."
+  ],
+  "chosen": "the boost annulus with m = e^{2 zeta}. Then the future circle of photons has a holonomy conjugate to B_zeta, so no cap is needed: the same is done in the other de Sitter annulus of the regular HS-torus and the surface is again a torus, with two tachyons and no cone point. Equivalently: remove from each de Sitter annulus of the regular HS-torus the open strip between its two compact leaves of one foliation and glue the two leaves to each other. All the surface is then two copies, exchanged by a time-reversing map T, of one sheet with an explicit developing map, [(e^a(1+s), e^-a(1-s), s)].",
+  "why_cheaper": "compactness, Hausdorff and connectedness come from the product of two AddCircle; the structure is the maximal set of charts that read as the explicit development; the absence of closed causal curves is one time function, cos(pi h/2); the link is that of GX.CutDatum (CutTachyonDisk), by one HS-isomorphism.",
+  "not_a_lean_statement": "that this surface is the surgery of N64 § 2 on the HS-torus"
+ },
+ "labels": [
+  {
+   "label": "bbscor:Lclosed",
+   "tex_lines": [
+    2046,
+    2053
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.LclosedCycle.lclosed_fails",
+    "GX.LclosedCycle.lclosed_regular_reading_false"
+   ],
+   "hypotheses": [
+    {
+     "paper": "« closed », « connected », « singular HS-surface » (l.1862)",
+     "here": "carried",
+     "note": "IsClosedCausalHSSurface"
+    },
+    {
+     "paper": "« positive » (l.1862, l.2022)",
+     "here": "reading",
+     "note": "holds in the literal reading of l.906–921 (IsPositive), fails in the convention of record"
+    },
+    {
+     "paper": "« causal » (l.1116), « T contains no CCC » (l.2044)",
+     "here": "reading",
+     "note": "holds for the curves of the regular part (DEC-231 (a)), fails for those of bbslem:CTC"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "see findings"
+   ],
+   "questions": [
+    "see questions"
+   ]
+  },
+  {
+   "label": "bbslem:CTC",
+   "tex_lines": [
+    1066,
+    1071
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.LclosedCycle.ctc_fails",
+    "GX.LclosedCycle.ctc_mixed_reading_false"
+   ],
+   "hypotheses": [
+    {
+     "paper": "« the de Sitter region of Sigma contains CCC » (l.1069)",
+     "here": "reading",
+     "note": "refuted when these curves are those of the regular part while the curves of e(Sigma) may cross the singular lines; the row itself is certified with the extended curves (DEC-331 (d), DEC-333) and is not touched"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "see findings"
+   ],
+   "questions": []
+  }
+ ],
+ "declarations": {
+  "GX.LclosedCycle.surf": "the singular HS-structure on Tor zeta = AddCircle zeta × AddCircle 4, every zeta > 0 (Fact)",
+  "GX.LclosedCycle.surface": "closed, connected, causal of record; two singular points; each in S₂, of non-trivial holonomy; IsPositive; none IsPositiveGlueAt",
+  "GX.LclosedCycle.lclosed_fails": "the region T, the circle K, the tachyon t on it, y ⇝ t ⇝ y for the other points, HasClosedExtLeafIn (surf zeta) 1 T, and a regular p in T outside K whose leaf has alpha-limit set exactly K; LimitPrinted fails",
+  "GX.LclosedCycle.ctc_fails": "every lifted structure over surf zeta (there is one): e(Sigma) has a closed own causal curve, HasExtCCC kappa for kappa ≤ 0, and the regular part has none",
+  "GX.LclosedCycle.lclosed_regular_reading_false": "the corollary with the curves of the regular part and the literal sign is false (hence without sign)",
+  "GX.LclosedCycle.ctc_mixed_reading_false": "the lemma with the curves of the regular part in Sigma, and those of record in e(Sigma), is false, on closed connected causal surfaces of positive literal sign"
+ },
+ "hypothesis_checklist": "in the module docstring; the only hypothesis of the file is 0 < zeta",
+ "instances": [
+  "every zeta > 0; zeta = 1 is used in the two refutations. All the hypotheses of the refuted statements hold at once on it (surface)."
+ ],
+ "proved": [
+  "everything in the title of the target: closed connected surface, no point of degree >= 4, no closed causal curve of the regular part, a closed continued leaf through a point of non-trivial holonomy, a leaf that spirals to it",
+  "the sign of both tachyons in both conventions",
+  "the consequences for bbscor:Lclosed and bbslem:CTC"
+ ],
+ "not_proved": [
+  "the omega-limit set of the spiralling leaf, and the foliation epsilon = -1",
+  "that the de Sitter regions are annuli, so nothing on bbscor:de_sitter_region_homeomorphic (by hand its conclusion holds here)",
+  "the sphere with one tachyon, the parabolic variant",
+  "that the surface is the surgery of the regular HS-torus"
+ ],
+ "consumers": [
+  "OQ-193: the text of its row says « By hand, such a surface with such a leaf exists, with one tachyon »; it is now compiled, with two tachyons, one on each closed leaf (GX.LclosedCycle.lclosed_fails).",
+  "The docstrings of GX/BBS/ExtLeafCCC.lean SCOPE (a), (c), GX/BBS/CTCSingular.lean SCOPE (c), GX/BBS/HSTachyonCycle.lean SCOPE (c) and GX/BBS/HSLeafEndsGeneral.lean SCOPE (c) say that no such surface, or no such leaf, is given: to update at graduation. GX/BBS/HSLeafExtended.lean SCOPE (d) speaks of its own instance only, and stays true."
+ ],
+ "extra_decls": [
+  "GX.LclosedCycle.exists_isIso (near a tachyon the surface is the surgered disc of CutDatum)",
+  "GX.LclosedCycle.sheet, core, local_time",
+  "GX.LclosedCycle.mem_isoLeaf_ray (a 1-leaf from one null direction)",
+  "GX.LclosedCycle.extRel_last (an extended leaf that ends at a regular point is a leaf, or has a last passage)",
+  "GX.LclosedCycle.dsLe_tH, conjT",
+  "GX.LclosedCycle.no_ccc"
+ ],
+ "findings": [
+  "bbslem:CTC (l.1068–1069) and its proof (l.1088–1100): « when e(Sigma) has a CCC, Sigma also has one » is true, for the curves of e(Sigma) of l.1032–1033, which may cross a space-like singular line, only if a CCC of Sigma may pass through the space-like singularities. The text does not say it at l.1069. With the curves of the regular part in Sigma only, the lemma is false (with the curves that avoid the singular points on both sides it is true: GX.LiftedSingularHSStructure.bbslem_CTC_iff_reg), on a closed connected surface whose two singular points are positive in the literal reading of l.906–921 (ctc_fails, ctc_mixed_reading_false).",
+  "bbscor:Lclosed (l.2044–2053): with « T contains no CCC » said of the curves of the regular part, the corollary is false without a condition on the sign, and with the literal sign of l.906–921 (lclosed_fails, lclosed_regular_reading_false): a closed leaf of the foliation continued through one tachyon, and a leaf that spirals to it. It is true with the curves of bbslem:CTC (GX.ExtLeafCCC.leaves_limitSets) and with positivity of record (GX.Thierry.leaves_limitSets).",
+  "So the reading of « CCC » at l.1116 and l.2044 (OQ-193) and the sign (OQ-179) are not independent: « regular part » together with « literal sign » makes the corollary false."
+ ],
+ "questions": [
+  "OQ-193 (open, not decided here): which closed causal curves does « CCC » mean at l.1116 and l.2044? The reading taken here for the refuted statements is that of DEC-231 (a), the curves of the regular part.",
+  "OQ-179 (open, not decided here): the sign of l.906–921. Both conventions are computed at the two tachyons."
+ ],
+ "kb_proposals": [
+  "A closed HS-surface with explicit development is cheapest on a product of two AddCircle: let the atlas be ALL the charts that read, near each point of a fundamental domain, as a given map up to SO₀(1,2); compatibility is then one line, and only the existence of charts needs work.",
+  "To read an HS-structure near a tachyon as GX.CutDatum.Glued, build the map from the cover to the glued disc and its inverse (Quotient.lift), then show that the charts of the surface pull back into CutDatum.hsAtlas: its definition asks one element for each side, so no compatibility along the seam has to be proved (CutDatum.hsAtlas_eventually does it).",
+  "OpenPartialHomeomorph.piecewise glues two charts along a light-like line; the condition IsImage is the sign of one linear form.",
+  "rel_of_local_Icc (HSIsotropicOrient) turns a local comparison along an IsoFutArc into a comparison of its ends, for any transitive relation, for example tau x ≤ tau y."
+ ],
+ "notes": "No label marked, no public name starts with not_ or contains Cex. ctc_mixed_reading_false was named ctc_regular_reading_false when delivered (audits 1 and 2). Module docstring about 7000 characters. The strict library is not touched."
+}

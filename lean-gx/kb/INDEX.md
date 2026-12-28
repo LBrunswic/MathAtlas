@@ -1332,3 +1332,14 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1327](entries/1327-the-sphere-of-bbs-l-2844-2848-one-future.md) | pattern | The sphere Σ of BBS l.2844–2848, one future and two past particles, is GX.HSTri.HSTriangle |
 | [1328](entries/1328-the-double-of-any-triangle-of-hs-with-si.md) | pattern | The double of any triangle of HS² with sides on time-like planes: GX.HSTri.SideTriangle.double, on one fixed 𝕊² |
 | [1329](entries/1329-to-get-thierryregular-for-a-causal-posit.md) | pattern | To get ThierryRegular for a causal positive sphere with hyperbolic regions of both signs, use GX.Thierry.thierry |
+| [1330](entries/1330-the-shape-of-an-open-surface-with-a-caus.md) | pattern | The shape of an open surface with a causal structure: a maximal future set, no flow and no index formula |
+| [1331](entries/1331-the-surgery-of-bbs-7-2-with-cylindrical.md) | pattern | The surgery of BBS § 7.2 with cylindrical neighbourhoods: GX.SurgeryCylindrical.exists_cylindrical_surgery |
+| [1332](entries/1332-in-the-spacetime-that-a-surgery-gives-th.md) | pattern | In the spacetime that a surgery gives, the exchanged neighbourhood has no caps, so it is not cylindrical there |
+| [1333](entries/1333-to-put-a-collision-in-the-place-of-a-poi.md) | pattern | To put a collision in the place of a point of a particle, use GX.CollisionGlue.exists_collision_of_globallyHyperbolic |
+| [1334](entries/1334-to-show-that-a-function-increases-along.md) | pattern | To show that a function increases along causal curves that cross walls, lines or a vertex, use GX.CollisionGlue.step_of_loc and step_of_exception |
+| [1335](entries/1335-the-lifts-of-the-double-of-an-hstriangle.md) | pattern | The lifts of the double of an HSTriangle are ρ times the side charts: GX.CollisionGlue.exists_factor |
+| [1336](entries/1336-for-a-slab-that-is-i-s-i-s-use-gx-acausa.md) | pattern | For a slab that is I⁺(S₋) ∩ I⁻(S₊), use GX.AcausalSlice.exists_flat_slab_of_isSided or GX.CollisionGlue.exists_flat_slab |
+| [1337](entries/1337-a-closed-causal-hs-surface-with-a-closed.md) | pattern | A closed causal HS-surface with a closed leaf through a tachyon: GX.LclosedCycle.surf |
+| [1338](entries/1338-a-closed-hs-surface-from-an-explicit-dev.md) | pattern | A closed HS-surface from an explicit development: take all the charts that read as the given map |
+| [1339](entries/1339-to-show-that-a-singular-point-has-the-li.md) | pattern | To show that a singular point has the link of GX.CutDatum, build the isomorphism with CutDatum.Glued |
+| [1340](entries/1340-to-compare-the-two-ends-of-an-isofutarc.md) | pattern | To compare the two ends of an IsoFutArc by a relation, use rel_of_local_Icc |

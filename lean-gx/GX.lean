@@ -365,6 +365,8 @@ import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
 import GX.BBS.ExtLeafCCC
+import GX.BBS.DSShapesRegular
+import GX.BBS.LclosedTachyonCycle
 import GX.BBS.PhotonTurns
 import GX.BBS.HSEndsProjective
 import GX.BBS.VertexOwnFutures
@@ -454,5 +456,7 @@ import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
 import GX.Lorentz.HSTorusPillowSphere
 import GX.Lorentz.HSTriangle
+import GX.BBS.CollisionGlue
+import GX.BBS.SurgeryCylindrical
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

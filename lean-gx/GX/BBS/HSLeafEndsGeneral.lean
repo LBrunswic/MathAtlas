@@ -121,7 +121,7 @@ fold (`GX.DSTriangle.fold_time_local`) is continuous, the apices included, and i
   have no end. Its point of `S₂` is a regular point declared singular, and before that the leaf is a closed
   causal curve (`GX.LeafExtended.Parabolic.exists_ccc_range_eq_closedLeaf`). So it says nothing on
   `bbscor:Lclosed`. No *compact* example, without closed causal curve in `T` but with a closed extended leaf
-  there, is given here (`T-bbs-lclosed-tachyon-cycle` of the roadmap looks for one); by `ends_iff_no_closed`
+  there, is given here; `GX.LclosedCycle.surf` is one (`GX.BBS.LclosedTachyonCycle`, `lclosed_fails`); by `ends_iff_no_closed`
   the conclusion of `leaf_ends` fails on any that satisfies the other hypotheses of (H).
 * **(d) Extended leaves.** `⇝` is a definition of the library after l.2027–2028. The statements are on the two
   extended half-leaves of a point, not on a parametrisation by `ℝ`: that the points after `p` form a half-line

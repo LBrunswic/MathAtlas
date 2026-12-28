@@ -68,12 +68,12 @@ by `GX.CauchyPrinted.isCurve_concat`, which needs `κ ≤ 0`.
 
 ## SCOPE (disclosed)
 
-* **(a) Which notion l.2044 means is not decided here** (OQ-193). With (N) the corollaries without sign are not proved. Nothing compiled says whether a closed causal `Σ`
-  in the sense (N) can have a curve (E); by the results above it would have a point in `S₂` and not be an `𝔢(L)`. By hand, not compiled, there is a sphere of this kind,
-  with one tachyon that is not positive in the convention of record, and `bbscor:Lclosed` fails on it (`lean-gx/campaign/T-bbs-ext-leaf-ccc/AUDIT-2.json`).
+* **(a) Which notion l.2044 means is not decided here** (OQ-193). With (N) and without sign the first corollary is `GX.DSShapesRegular.dsRegions_shapes` (`GX.BBS.DSShapesRegular`), and the second is false
+  (`GX.LclosedCycle.lclosed_fails`, `GX.BBS.LclosedTachyonCycle`), on a closed causal `Σ` in the sense (N) that has a curve (E): a torus with two tachyons, positive in the literal reading,
+  not in the convention of record.
 * **(b) `B`.** (E) is defined for a lifted structure. `corollaries` asks for one `B` without curve (E); that (E) does not depend on `B`, nor on `κ`, is not proved.
 * **(c) `S₂`** contains the points of type `.trivialHolonomy 2`, regular points declared singular; the theorem covers them. In `parabolic_instance` the point of `S₂` is
-  one, and the surface is neither compact nor causal in the sense of the paper. No closed continued leaf through a point of non-trivial holonomy is exhibited.
+  one, and the surface is neither compact nor causal in the sense of the paper. One through a point of non-trivial holonomy, on a closed surface, is in `GX.BBS.LclosedTachyonCycle`.
 * **(d) The converse** of the theorem is not claimed: a curve (E) need not be a leaf.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal only through the imports (DEC-33).

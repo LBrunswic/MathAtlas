@@ -77,8 +77,8 @@ leaf are `−t² · (positive)`. This contradicts `m < p`. In a region `T`, whic
   compact, so it does not show that the hypothesis is needed on a compact surface; and before its point is declared singular the leaf is a closed causal curve
   (`GX.LeafExtended.Parabolic.exists_ccc_range_eq_closedLeaf`).
 * **(c) Signs (OQ-179).** Which convention is meant by l.906–915 is not decided here. The theorem is about positivity of record. The proof does not give the same for the points positive in the literal convention: then `p < m`,
-  which agrees with `p ≤ 1 ≤ m`. So « all of one sign » is not enough for this proof. What is proved of the other sign is `exists_nonpositive_of_cycle`; no surface that satisfies its hypotheses is given here, and whether there is one is not
-  decided (`T-bbs-lclosed-tachyon-cycle` of the roadmap; N64 § 2 describes a candidate, by hand).
+  which agrees with `p ≤ 1 ≤ m`. So « all of one sign » is not enough for this proof. What is proved of the other sign is `exists_nonpositive_of_cycle`; no surface that satisfies its hypotheses is given here; a closed one
+  is `GX.LclosedCycle.surf` (`GX.BBS.LclosedTachyonCycle`).
 * **(d) Closed causal curves** are those of `GX.SingularHSStructure.IsClosedCausalCurve`: they lie in the regular de Sitter part (OQ-139 (a), as taken by DEC-231). Whether « CCC » at l.2044 includes the leaves closed through a space-like
   singularity is not decided here.
 * **(e) Extended leaves.** `⇝` is a definition of the library after l.2027–2028, and the conclusion is about `HasClosedExtLeafIn`, closed leaves through a point of `S₂`. A closed leaf of the regular part is a closed causal curve,

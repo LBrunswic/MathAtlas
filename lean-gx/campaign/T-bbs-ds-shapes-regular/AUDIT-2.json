@@ -1,0 +1,276 @@
+{
+ "target": "T-bbs-ds-shapes-regular",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "row_verdict": {
+  "answer": "A",
+  "label": "bbscor:de_sitter_region_homeomorphic",
+  "missing": "nothing mathematical; the mark is written by the pairs of lean_edits and 2_curation",
+  "depends_on_OQ-179": "no: the theorem has no hypothesis on signs, so it covers either convention, and its hypotheses are implied by the printed ones in both",
+  "depends_on_OQ-193": "no: « no closed causal curve of the regular part » is the weaker hypothesis. With the wider notion it is implied (GX.ExtLeafCCC.surface_of_ext), compiled as dsRegions_shapes_of_noExt",
+  "by_delegation": "yes. No new reading is chosen. What is used was already ruled by delegated rows: DEC-231 (closed causal curve), DEC-293 (open disc, open annulus), DEC-323 (S_2). No DEC row is needed",
+  "the_claim_read_from_the_text_alone": "Let Σ be a compact connected surface, locally HS² off a discrete set of singular points of the listed types, with no singularity of degree ≥ 4, no closed causal curve, and positive. Let T be a connected component of the set of its de Sitter points, singular ones included. Then T is homeomorphic to an annulus, a disc or a sphere; it contains 0, 1 or 2 BTZ-like points (past or future, not extreme); 2 force the sphere, exactly 1 forces the disc. T is open in Σ, so « annulus » and « disk » can only be the open ones."
+ },
+ "labels": [
+  {
+   "label": "bbscor:de_sitter_region_homeomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark in the file as audited, which is correct before this verdict. The four assertions are the four conjuncts of GX.ThierryAssembly.DSShapesPrinted, on every T in A.dsRegions. Hypotheses: compact, connected, singular HS-surface, no degree ≥ 4, no closed causal curve of the regular part; « positive » is dropped. « Oriented » (l.949) is not asked. Lean ≥ paper on each clause."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy renamed GXScaffold → GX in a scratch directory, lake env lean -DwarningAsError=true, clean; #print axioms on dsRegions_shapes, dsRegions_shapes', dsRegions_shapes_of_noExt, hasShape, isOpenAnnulus_deBTZ, ends_of_region, homeo_of_grid, no_compact_future, instance_tachyons, exists_ends: propext, Classical.choice, Quot.sound. The one « sorry » in the file is the word in the header. No whole-package build.",
+  "patched_copy": "compiles, warnings as errors, after the four lean_edits"
+ },
+ "definitions_read": {
+  "dsRegions": "connected components of dsPart = regular points read in dS² together with the singular points whose link is based at a point of dS² (l.1884–1889)",
+  "IsOpenAnnulus, IsOpenDisk": "open in Σ and homeomorphic to Circle × ℝ, to EuclideanSpace ℝ (Fin 2)",
+  "sphere": "Nonempty (T ≃ₜ Sph2)",
+  "IsBTZLikeAt": "a link at the point of type btzPast or btzFuture; the extreme ones are over the photons, so never in T",
+  "IsClosedCausalHSSurface": "IsSingularHSSurface (Hausdorff, locally ℝ², 𝒮 discrete, local models 𝔢(L)), CompactSpace, ConnectedSpace, IsCausal (no point of degree ≥ 4, no HasCCC)",
+  "HasCCC": "a continuous 1-periodic non-constant curve, locally in one chart and there increasing for the causal order of dS²; light-like curves are included. Asking piecewise smooth curves would change nothing: join close points by causal segments",
+  "singular points of T": "BTZ-like or S_2: a theorem for causal surfaces (GX.MisnerNear.sing_of_isCausal), not a hypothesis"
+ },
+ "attempts_to_refute": [
+  {
+   "case": "T with a closed leaf through a tachyon",
+   "result": "compiled, app1: a region of the torus surf 1 (T-bbs-lclosed-tachyon-cycle) has a closed leaf of the first foliation through a tachyon of non-trivial holonomy; it is an open annulus and not all of Σ"
+  },
+  {
+   "case": "a closed leaf through tachyons for each foliation",
+   "result": "no counterexample by hand. A closed leaf c forces no other shape: its points have a common strict past beside c and the proof (Loop.false) is local at c, symmetric in the two foliations (sw). No compiled instance; the theorem needs none"
+  },
+  {
+   "case": "Σ a de Sitter torus, with or without tachyons",
+   "result": "excluded by the hypothesis: T = Σ would be compact without future end, against no_compact_future. Compiled, app2: if Σ is itself a de Sitter region, it has exactly two BTZ-like points and is a sphere"
+  },
+  {
+   "case": "Σ a de Sitter sphere",
+   "result": "occurs, with one past and one future BTZ-like point (the double of the kite, in the library)"
+  },
+  {
+   "case": "two BTZ-like points of the same sign, or two circles of photons of the same sign",
+   "result": "excluded: ends_of_region, one end of each sign, unique if isolated, and the future ends form one class; with two future ends and no past one the region has a non-empty compact past set, hence a closed time-like curve"
+  },
+  {
+   "case": "a frontier that is not a union of circles",
+   "result": "isolated photons of the frontier are extreme BTZ-like points, and T, which does not contain them, is then an annulus, or a disc if its other end is a BTZ-like point of T: printed shapes. Photons of degree ≥ 4, where circles meet, are excluded by l.1116. A cuspidal point has no de Sitter point near it"
+  },
+  {
+   "case": "Misner points",
+   "result": "excluded by the absence of closed causal curves of the regular part, as at l.1121"
+  },
+  {
+   "case": "vacuity",
+   "result": "none: instance_tachyons (both signs of record) and app1 meet all the hypotheses at once"
+  }
+ ],
+ "application": {
+  "compiled": true,
+  "axioms": "standard",
+  "imports": "the two scaffold modules, LclosedTachyonCycle sha256 5c0ff6825fb3c6083835ab659c68839e78d5b40a776ed06b5656ea6b44124029",
+  "lean": "import GXScaffold.BBS.LclosedTachyonCycle\nimport GXScaffold.BBS.DSShapesRegular\nopen Set Topology GX GX.LclosedCycle GX.LeafExtended GX.RegionShapesTachyon\n\n/-- closed leaf through a tachyon of non-trivial holonomy, T an annulus -/\ntheorem app1 : ∃ T ∈ (surf 1).dsRegions, HasClosedExtLeafIn (surf 1) 1 T ∧ IsOpenAnnulus T ∧ T ≠ univ ∧\n    HyphypNonPositive.IsClosedCausalHSSurface (surf 1) ∧ (∀ x ∈ (surf 1).sing, CycleReturn.HasHolonomyAt (surf 1) x) := by\n  obtain ⟨h1, -, h3, -⟩ := surface 1\n  haveI := h1.compactSpace\n  obtain ⟨T, hT, -, -, -, -, h4, -⟩ := lclosed_fails 1\n  have hb : ∀ x, ¬ (surf 1).IsBTZLikeAt x := fun x hx =>\n    HyphypTachyon.notMem_sTwo_of_btz hx (h3 x (by obtain ⟨_, _, _, hC, _⟩ := hx; exact hC.mem_sing)).1\n  have hA : IsOpenAnnulus T := by\n    rcases (DSShapesRegular.dsRegions_shapes h1).2 T hT with h | ⟨-, x, hx, -⟩ | ⟨-, h⟩\n    · exact h.1\n    · exact absurd hx.2 (hb x)\n    · have : {x | x ∈ T ∧ (surf 1).IsBTZLikeAt x} = ∅ := eq_empty_iff_forall_notMem.2 fun x hx => hb x hx.2\n      rw [this, encard_empty] at h; simp at h\n  refine ⟨T, hT, h4, hA, ?_, h1, fun x hx => (h3 x hx).2⟩\n  rintro rfl\n  obtain ⟨-, ⟨g⟩⟩ := hA\n  haveI : CompactSpace (univ : Set (Tor 1)) := isCompact_iff_compactSpace.1 isCompact_univ\n  haveI : CompactSpace (Circle × ℝ) := g.compactSpace\n  exact not_compactSpace_iff.2 inferInstance (⟨by simpa using (isCompact_univ (X := Circle × ℝ)).image continuous_snd |>.closure⟩ : CompactSpace ℝ)\n\n/-- no de Sitter torus: a closed causal surface that is one de Sitter region has two BTZ-like points and is a sphere -/\ntheorem app2 {M : Type*} [TopologicalSpace M] {A : SingularHSStructure M} (hS : HyphypNonPositive.IsClosedCausalHSSurface A)\n    (h : univ ∈ A.dsRegions) : {x | x ∈ (univ : Set M) ∧ A.IsBTZLikeAt x}.encard = 2 ∧ Nonempty (M ≃ₜ Sph2) := by\n  haveI := hS.compactSpace\n  have hnc : ∀ {Y : Type} [TopologicalSpace Y], NoncompactSpace Y → ¬ Nonempty ((univ : Set M) ≃ₜ Y) := fun {Y} _ hY ⟨g⟩ =>\n    haveI : CompactSpace (univ : Set M) := isCompact_iff_compactSpace.1 isCompact_univ\n    haveI := g.compactSpace; not_compactSpace_iff.2 hY inferInstance\n  obtain ⟨h1, h2⟩ := DSShapesRegular.dsRegions_shapes hS\n  rcases h2 _ h with h3 | h3 | h3\n  · exact absurd h3.1.2 (hnc inferInstance)\n  · exact absurd h3.1.2 (hnc inferInstance)\n  · obtain ⟨g⟩ := (h1 _ h).2.2.1 h3.2\n    exact ⟨h3.2, ⟨(Homeomorph.Set.univ M).symm.trans g⟩⟩\n#print axioms app1\n#print axioms app2\n"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean:61",
+   "what": "SCOPE (c): « No compiled surface has one in both foliations » says more than is known: nothing compiled says that the torus has none in the second foliation.",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean:36",
+   "what": "Proof (2): « a small quadrant below p ». The set added is the future quadrant whose vertex is just before p.",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean:6, 58",
+   "what": "« No label is marked » and SCOPE (a) become false when the row is marked.",
+   "fix": "lean_edits[0], [1]"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml:10661",
+   "what": "The title names GX.ExtLeafCCC.DSShapesPrinted, which does not exist (GX.ThierryAssembly.DSShapesPrinted), and an ε that the theorem does not have.",
+   "fix": "6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, OQ-179 and OQ-193",
+   "what": "Both rows say that the corollary waits on them.",
+   "fix": "7_registers. The texts prepared in lean-gx/campaign/T-bbs-oq179-texts/FINAL-4.json are for eleven rows: they are to be read as for ten, without this one."
+  }
+ ],
+ "judgement_on_the_text": {
+  "names": "No public name starts with not_, no clash (namespace GX.DSShapesRegular is new). The names claim no more than the statements.",
+  "header": "6255 characters before the edits, 6479 after, below 8000",
+  "docstrings": "dsRegions_shapes, hasShape, isOpenAnnulus_deBTZ, ends_of_region, homeo_of_grid, no_compact_future, instance_tachyons: true as written. The checklist is true.",
+  "report": "True. Its remark on l.2022–2024 (« essential in our study ») is not an error of the paper: the sentence is about the whole study, and positivity is used later. It must not be sent as one. Its expectation of a surface with three tachyons is by hand and is said to be."
+ },
+ "scope": "git status: the closer's file and campaign directory only; the other modified or untracked paths belong to other targets or loops.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean",
+   "old": "`papers/bbs/legacy/labeled/colI_v1.tex` l.2035–2039. **No label is marked**: SCOPE (a). 0 `sorry`, standard\naxioms only.",
+   "new": "`papers/bbs/legacy/labeled/colI_v1.tex` l.2035–2039. 0 `sorry`, standard\naxioms only.\n\n* **`bbscor:de_sitter_region_homeomorphic`** — `colI_v1.tex:2035` — `dsRegions_shapes`, with « disk » and « annulus » open (DEC-293).",
+   "why": "the mark; apply only with the curation pairs"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean",
+   "old": "* **(a)** Whether the row is marked is for the author and the audit: this file claims the statement under the hypotheses above, and names no reading as the right one.",
+   "new": "* **(a) No reading of « CCC » or of « positive » is chosen.** The hypothesis is the weaker one for « CCC » (`dsRegions_shapes_of_noExt` has the other), and nothing is asked of the signs. The printed proof, by the index formula, is not the one here.",
+   "why": "false once the row is marked"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean",
+   "old": "No compiled surface has one in both foliations.",
+   "new": "No compiled statement gives a region with one in each foliation.",
+   "why": "nothing compiled says that the torus has none in the second foliation"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DSShapesRegular.lean",
+   "old": "`W` with a small quadrant below `p` is\nlarger",
+   "new": "`W` with a small future quadrant, of vertex just before `p`, is\nlarger",
+   "why": "the set added in Maxi.false_of_both is {s > s0 - e, h > h0 - e}"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-shapes-regular/REPORT.json",
+   "old": "\"status\": \"partial\",\n   \"marked\": false",
+   "new": "\"status\": \"closed\",\n   \"marked\": true",
+   "why": "if the row is marked"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-shapes-regular/REPORT.json",
+   "old": "The row says « partial » only because the dispatch forbids a mark.",
+   "new": "Marked after the second audit."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ds-shapes-regular/REPORT.json",
+   "old": "No compiled surface has a closed continued leaf for BOTH foliations in one region",
+   "new": "No compiled statement gives a region with a closed continued leaf for each of the two foliations"
+  }
+ ],
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Triage",
+    "new": "the isotropic foliations of a de Sitter region and the Poincare-Hopf index formula\"\nnotes = \"Closed, marked (GX/BBS/DSShapesRegular.lean, GX.DSShapesRegular.dsRegions_shapes). On a closed connected singular HS-surface with no singular point of degree ≥ 4 and no closed causal curve of its regular part, every de Sitter region is an open annulus, an open disc or a sphere; it contains at most two BTZ-like points; with two it is a sphere, with exactly one a disc. Moreover an annulus contains none, a disc exactly one, and a sphere, which is then the whole surface, exactly two, one past and one future. Positivity, a hypothesis of the whole section (l.1862), is not used, in either convention, so the row does not depend on OQ-179. A surface without closed causal curve in the wider sense of bbslem:CTC satisfies the hypothesis (dsRegions_shapes_of_noExt), so it does not depend on OQ-193 either. Points of degree 2 and trivial holonomy over dS² are allowed, which DEC-323 (b) does not ask. Readings: « annulus » and « disk » are open ones (DEC-293), as a region is open; a closed causal curve is one of the regular part (DEC-231), the weaker hypothesis. An extreme BTZ-like point is a photon, so it is on the frontier of a region and not in it. The printed proof, by the index formula of l.2031, is not formalized: the proof takes a maximal future set of the region and uses only that there is no closed time-like curve. A leaf closed up through tachyons may exist in the region: the torus of T-bbs-lclosed-tachyon-cycle has such a region, an annulus (compiled in the audit, not in the library). History (dated entries, superseded by the lines above): Triage"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "blocked_on = \"S₂ is the set of the points whose link is based at a point of dS² and has degree 2, space-like or of trivial holonomy; the row is about surfaces without a point of trivial holonomy in S₂ (DEC-323). In the convention of record for positivity, everything at l.2036–2038 is proved: GX.RegionShapesTachyon.dsShapes_of_positive (GX/BBS/HSRegionShapesTachyon.lean), whose hypothesis CompactOneManifoldInput is the theorem GX.CompactOneManifold.compactOneManifoldInput (GX/BBS/HSPhotonCircles.lean, DEC-327) and whose hypothesis on the singular points of dS²(Σ) is GX.MisnerNear.sing_of_isCausal (GX/BBS/HSMisnerNear.lean); for Σ closed, connected and causal the whole is GX.Thierry.dsRegions_shapes (GX/BBS/HSThierryFull.lean), nothing being cited. Left: the convention of positivity only (OQ-179); the corollary inherits positivity from l.1862 and l.2022–2024. In the proof it serves only to exclude the closed leaves continued through a point of S₂: without it the corollary is proved under one more condition, that each de Sitter region contains, for one of the two foliations, no such leaf (GX.RegionShapesTachyon.dsShapes). If the « CCC » that causality excludes (l.1116) includes such a leaf, this condition is printed, and positivity is not used (OQ-193). If it does not, and l.906–921 are read literally, the statement is open; whether such a leaf exists on some closed surface without closed causal curve is T-bbs-lclosed-tachyon-cycle (planned), and whether the shapes could then fail is not known.\"\nlean_proved_override = \"partial\"\nextra_lean_files = [\"GX/BBS/HSRegionAnnulus.lean\", \"GX/BBS/HSRegionShapes.lean\"",
+    "new": "extra_lean_files = [\"GX/BBS/DSShapesRegular.lean\", \"GX/BBS/HSRegionAnnulus.lean\", \"GX/BBS/HSRegionShapes.lean\"",
+    "why": "removes blocked_on and the override"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "decls = [\"GX.RegionAnnulus.RegionOver\", \"GX.RegionAnnulus.regionOver_of_adjacent\"",
+    "new": "decls = [\"GX.DSShapesRegular.dsRegions_shapes\", \"GX.DSShapesRegular.dsRegions_shapes'\", \"GX.DSShapesRegular.dsRegions_shapes_of_noExt\", \"GX.DSShapesRegular.hasShape_of_causal\", \"GX.DSShapesRegular.hasShape\", \"GX.DSShapesRegular.isOpenAnnulus_deBTZ\", \"GX.DSShapesRegular.ends_of_region\", \"GX.DSShapesRegular.exists_ends\", \"GX.DSShapesRegular.homeo_of_grid\", \"GX.DSShapesRegular.no_compact_future\", \"GX.DSShapesRegular.instance_tachyons\", \"GX.RegionAnnulus.RegionOver\", \"GX.RegionAnnulus.regionOver_of_adjacent\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "and no index formula (GX.RegionShapesTachyon.dsShape).\"",
+    "new": "and no index formula (GX.RegionShapesTachyon.dsShape, GX.DSShapesRegular.hasShape).\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "ch at least is extreme (GX/BBS/HSRegionShapesTachyon.lean).\"\nbucket = \"D\"\n",
+    "new": "ch at least is extreme (GX/BBS/HSRegionShapesTachyon.lean).\"\nbucket = \"A\"\n",
+    "why": "apply before the blocked_on pair or after it: the two do not overlap"
+   }
+  ],
+  "3_import": "import GX.BBS.DSShapesRegular",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/ExtLeafCCC.lean",
+    "old": "With (N) the corollaries without sign are not proved.",
+    "new": "With (N) the corollaries without sign are not proved here; the first is `GX.DSShapesRegular.dsRegions_shapes` (`GX.BBS.DSShapesRegular`).",
+    "why": "false in the library once the file is strict"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSThierryFull.lean",
+    "old": "instead, no de Sitter region contains a closed leaf continued through `S₂` (OQ-193, not decided).",
+    "new": "instead, no de Sitter region contains a closed leaf continued through `S₂` (OQ-193, not decided). The first holds without this condition: `GX.DSShapesRegular.dsRegions_shapes`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSRegionShapesTachyon.lean",
+    "old": "`dsShape` says nothing of a region with a closed extended leaf for both `ε`.",
+    "new": "`dsShape` says nothing of a region with a closed extended leaf for both `ε`; `GX.DSShapesRegular.hasShape` treats it."
+   }
+  ],
+  "5_kb": {
+   "title": "To find the topology of an open surface with no closed time-like curve, take a maximal open future set, not a flow",
+   "body": "Let X be a connected surface with an atlas of squares that preserves the order of both null coordinates (GX.DSShapesRegular.Grid), without closed time-like curve (Chrono). Let W₀ be a non-empty open future set such that the future of each point is, off W₀, in a compact set. Then X ≃ₜ W₀ (homeo_of_grid). Closed null leaves are allowed, in both families, so no hypothesis on the leaves is to be carried. For a de Sitter region, W₀ is a union of small neighbourhoods of its future ends. Also: a non-empty compact set is never a future set (no_compact_future). A regular point declared singular has a flow box, so regular points and tachyons are treated by one statement (Sq, Sq.arc)."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "then every de Sitter region has one of the printed shapes (GX.ExtLeafCCC.DSShapesPrinted), a closed leaf continued through tachyons being allowed",
+    "new": "then every de Sitter region has one of the printed shapes (GX.ThierryAssembly.DSShapesPrinted), a closed leaf continued through tachyons being allowed",
+    "why": "wrong namespace in the title"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "no closed causal curve of its regular part (GX's IsCausal of record, DEC-231 (a)), ε as in GX.ExtLeafCCC.dsRegions_shapes; then",
+    "new": "no closed causal curve of its regular part (GX's IsCausal of record, DEC-231 (a)); then",
+    "why": "that theorem has no ε"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Added 2026-12-28 (master, from the two audits of T-bbs-ext-leaf-ccc: AUDIT-1.json oq193, for_the_planner; AUDIT-2.json oq193.with_N) [r]. WHY:",
+    "new": "Added 2026-12-28 (master, from the two audits of T-bbs-ext-leaf-ccc: AUDIT-1.json oq193, for_the_planner; AUDIT-2.json oq193.with_N) [r]. RESULT (GX/BBS/DSShapesRegular.lean; AUDIT-1, AUDIT-2): true as titled, 0 sorry (GX.DSShapesRegular.dsRegions_shapes; one region: hasShape). No sign, no condition on the holonomies nor on closed continued leaves, for either foliation. The row bbscor:de_sitter_region_homeomorphic depends neither on OQ-179 nor on OQ-193. bbscor:Lclosed is not touched. The proof is not the ROUTE below: a maximal future set (homeo_of_grid), no index formula. WHY:"
+   }
+  ],
+  "7_registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Eleven of the open statements are then certified:",
+    "new": "Ten of the open statements are then certified:"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "the corollaries l.2035 and l.2046, the proposition l.2056, the theorem l.2175.",
+    "new": "the corollary l.2046, the proposition l.2056, the theorem l.2175."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "The corollaries, the proposition and the theorem are proved in Lean for surfaces on which",
+    "new": "The corollary, the proposition and the theorem are proved in Lean for surfaces on which"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "and of the eleven only the definition l.1508 is certified that day.",
+    "new": "and of the ten only the definition l.1508 is certified that day."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "bbsrem:cheminsing, bbscor:de_sitter_region_homeomorphic, bbscor:Lclosed, bbsprop:hyphyp, bbsrem:pospos,",
+    "new": "bbsrem:cheminsing, bbscor:Lclosed, bbsprop:hyphyp, bbsrem:pospos,"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "with one tachyon that is positive in the literal reading. | the marks of bbscor:Lclosed and bbscor:de_sitter_region_homeomorphic |",
+    "new": "with one tachyon that is positive in the literal reading. Since T-bbs-ds-shapes-regular: bbscor:de_sitter_region_homeomorphic holds without any sign, whether « CCC » includes such leaves or not (GX.DSShapesRegular.dsRegions_shapes, dsRegions_shapes_of_noExt); it waits neither on this question nor on OQ-179, and only bbscor:Lclosed is left here. | the mark of bbscor:Lclosed |",
+    "why": "if the audit of T-bbs-lclosed-tachyon-cycle edits the same end of the row, merge the two sentences"
+   }
+  ],
+  "order": "Marking: lean_edits, 2_curation, 7_registers together, in one commit, then the ledger."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean statement or proof is changed, only comments; the patched copy compiles.",
+ "sha256": {
+  "lean_before": "40eaa07f7de4030df1fb9335d36de5393d162aedde02583a688ebfc153ce91bb",
+  "lean_after": "6259474e9c458bd9fe971e4713b5436d3e6b556f37b75999733fb484309d4c67",
+  "report_before": "394c37491cb5093c9623fab04230601450310668751b73a51af03106264cf049",
+  "report_after": "79fbd02ef4f8d4be968de2adbd1da1fbea5f1887ac9eb4afce928d805568969e"
+ }
+}

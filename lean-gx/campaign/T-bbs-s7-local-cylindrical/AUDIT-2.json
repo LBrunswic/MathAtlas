@@ -1,0 +1,282 @@
+{
+ "target": "T-bbs-s7-local-cylindrical",
+ "package": "lean-gx",
+ "auditor_round": 2,
+ "date": "2026-12-28",
+ "verdict": "minor",
+ "independence": "AUDIT-1.json was not in the directory when it was last listed, and was not read. The paper and the Lean were read before REPORT.json.",
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "faithful": true,
+   "marked_correctly": true,
+   "certify_now": false,
+   "notes": "Unmarked, partial, disclosed. Faithful to the reading LOCAL of OQ-213, less than the definition printed at l.3053–3059."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on a copy, cores 9–11, nice; again with the lean_edits and the applications below. No lake build, by the dispatch. The word sorry is in the file once, in its docstring.",
+  "sha256_audited": "af2d5312829f30d0aadb3dd283dcce5c2cf47e06c53c030df50234a9f2957dd1"
+ },
+ "paper_word_by_word": {
+  "hypotheses (l.3064–3069)": "M̂ has conical singularities, is homeomorphic to S × ℝ, contains only one interaction, and near it is isometric to an open subset of e(Σ), Σ as in the key lemma.",
+  "conclusion (l.3069–3070)": "a subset of « M » (never introduced: M̂) is obtained by a surgery on a spacetime without interaction.",
+  "« obtained by a surgery » (l.3053–3059, with l.3042–3050 and l.3019–3029)": "Given a spacetime M homeomorphic to S × ℝ without interaction at p, a space-like slice through p, C ∋ p cylindrical IN M, C₀ ∋ p₀ cylindrical in e(Σ): M′ ⊂ M is an open deformation retract with space-like boundary containing the caps of C; M′ less I^±(p) is glued with C₀; the result is homeomorphic to a surface × ℝ. The proposition is « a kind of converse ».",
+  "proof (l.3073–3088)": "C₀ is a small cylindrical neighbourhood of p₀, C is cylindrical at p in 𝒫_θ, M′ is the retract of M̂ with ∂±C₀ in its boundary, M⁰ = M′ less I^±(p₀) glued with C."
+ },
+ "comparison": [
+  [
+   "hypotheses",
+   "All of l.3064–3069 but S × ℝ, which is dropped: the theorem is stronger there. IsOneInteractionSpacetime allows other particles; IsKeySphere is the hypothesis of the key lemma of record."
+  ],
+  [
+   "M⁰ « without interaction »",
+   "Yes, a particle structure. It is the M⁰ of l.3086: by `range` and `source_iff` M⁰ is Ψ(M′ less the cones) ∪ C, with nothing else."
+  ],
+  [
+   "C₀, C cylindrical",
+   "Yes, in e(Σ) and 𝒫_θ, clause by clause of l.3019–3029, S = ℂ, and for the C, C₀ of the surgery (ψ.target, φ.target). This is l.3048 and l.3077–3079. It is not l.3047, where C is cylindrical in M."
+  ],
+  [
+   "caps in the boundary of M′",
+   "Yes, light cone included; the caps are discs of M̂ (caps_disc), so the clause is not empty."
+  ],
+  [
+   "C ∖ I^± ≅ C₀ ∖ I^±",
+   "Yes, isSurgeryPair, for the futures of record of 𝒫_θ and the own ones of e(Σ)."
+  ],
+  [
+   "M′ a retract of M̂, space-like boundary, S × ℝ; M⁰ ⊂ M ≃ S × ℝ",
+   "Absent, disclosed. The M′ of the theorem is M̂ less two closed discs: if M̂ is a surface × ℝ its H₂ gains ℤ², so M′ is not a surface × ℝ (recomputed by hand)."
+  ]
+ ],
+ "attempts_to_refute": [
+  "M′ = C₀: excluded by Nᶜ ⊆ M′ for every N.",
+  "Hypotheses unsatisfiable: no, instance_triangle, θ in ]0, 2π[, a true collision; applied below at θ = π, t₀ = 7, N = {r < 1}.",
+  "isCylindrical_false vacuous for want of a Causality: no, adsParticleCausality is one on every M⁰; compiled below.",
+  "Caps empty in e(Σ) or 𝒫_θ: no, they are asked homeomorphic to ℂ.",
+  "C and C₀ of the cylindrical clauses different from those of the surgery: no, same ψ and φ in one structure.",
+  "C cylindrical in M⁰: refuted by the file itself. The reason is general: IsSurgery.closed forbids it for every surgery, so LOCAL cannot have l.3047 on M⁰."
+ ],
+ "application": {
+  "compiled": true,
+  "what": "(1) from instance_triangle at θ = π: an M′ ⊇ {r ≥ 1} of e(Σ), M⁰ without interaction, the pair V, C₀ is an IsSurgeryPair at (7, c), and x is the only interaction of M′. (2) for every IsSurgery with M⁰ a particle structure there is a Causality of record, and C is cylindrical in M⁰ for no surface.",
+  "source_after_the_file": "\nsection Audit\nopen GX GX.SurgeryCylindrical\n\n/-- one application: θ = π, N the unit ball, p at height 7; read off l.3047-3049 as a pair, balls, M' has the one interaction and M^0 none -/\nexample : haveI : Fact (0 < Real.pi) := ⟨Real.pi_pos⟩\n  ∃ (T : HSTri.HSTriangle) (B : LiftedSingularHSStructure HSTri.Dbl) (x : Susp HSTri.Dbl), 2 * T.angle 0 = Real.pi ∧\n    ∃ (C₀ M' : Opens (Susp HSTri.Dbl)) (_ : x ∈ M'), x ∈ C₀ ∧ closure (C₀ : Set (Susp HSTri.Dbl)) ⊆ {z | z.r < 1} ∧ {z : Susp HSTri.Dbl | z.r < 1}ᶜ ⊆ (M' : Set _) ∧\n    ∃ (Y : Type) (_ : TopologicalSpace Y) (A₀ : SingularKStructure (-1) Y), IsSingularAdSSpacetime Y A₀ ∧ (∀ z, ¬ A₀.IsInteraction z) ∧\n      ∃ V : Set (ParticleSpace Real.pi), SurgeryCorollary.IsSurgeryPair (IsSmoothSpacelikeSurface (particleStructure Real.pi)) (IsSmoothSpacelikeSurface (B.kSuspStructure (-1))) (particleStructure Real.pi) (Causal.staticCausality (SphHemiCone Real.pi)) ℂ (7, apex) B x V C₀ ∧\n        (∀ y : M', ((B.kSuspStructure (-1)).restrictOpens M').IsInteraction y → (y : Susp HSTri.Dbl) = x) := by\n  haveI : Fact (0 < Real.pi) := ⟨Real.pi_pos⟩\n  obtain ⟨T, B, x, a1, -, a3, -, ⟨b1, b2, b3, b4, b5⟩, k⟩ := instance_triangle Real.pi_pos (by linarith [Real.pi_pos])\n  obtain ⟨Φ, key, m⟩ := k 7\n  have hN : {z : Susp HSTri.Dbl | z.r < 1} ∈ 𝓝 x :=\n    (isOpen_lt Susp.continuous_r continuous_const).mem_nhds (by show x.r < 1; rw [show x.r = 0 from a3]; exact one_pos)\n  obtain ⟨C₀, M', hp, hCM, c1, c2, c3, Y, tY, A₀, d1, d2, d3, ψ, Ψ, e⟩ := m _ hN\n  have hp' := e.isSurgeryPair b2 a3\n  rw [localChart_target (Set.subset_univ _) hCM] at hp'\n  have him : (OpenPartialHomeomorph.refl (Susp HSTri.Dbl)) '' (C₀ : Set _) = C₀ := Set.image_id _\n  rw [him] at hp'\n  refine ⟨T, B, x, a1, C₀, M', hCM hp, hp, c1, c2, Y, tY, A₀, d1, d3, _, hp', fun y hy => ?_⟩\n  have := e.surgery.eq_of_isInteraction b2 b3.regular a3 d3 hy\n  rw [this]\n  have hs := (localChart (OpenPartialHomeomorph.refl (Susp HSTri.Dbl)) C₀ M' ⟨x, hCM hp⟩).left_inv (x := ⟨x, hCM hp⟩) ((mem_localChart_source (Set.subset_univ _)).2 hp)\n  exact congrArg Subtype.val hs\nend Audit\n\nsection Audit2\nopen GX GX.SurgeryCylindrical\nuniverse u' v'\n/-- M^0 has a Causality of record, and C is cylindrical there for no surface: the hypothesis of isCylindrical_false is met. -/\nexample {S : Type v'} [TopologicalSpace S] {θ : ℝ} [Fact (0 < θ)] {N M' : Type u'} [TopologicalSpace N] [TopologicalSpace M'] {A₀ : SingularKStructure (-1) N} (hA : A₀.IsParticleStructure)\n    {ψ : OpenPartialHomeomorph N (ParticleSpace θ)} {A' : SingularKStructure (-1) M'} {φ : OpenPartialHomeomorph M' (Susp S)} {B : LiftedSingularHSStructure S} {x : Susp S} {t₀ : ℝ} {Φ : offFutures B x → ParticleSpace θ} {Ψ : offCones B x φ → N}\n    (h : IsSurgery A₀ ψ A' φ B x t₀ Φ Ψ) : ∃ C : Causal.Causality N, C.toPrecausality = A₀.precausality ∧ ∀ (T : Type) (_ : TopologicalSpace T), ¬ A₀.IsCylindrical C T (ψ.symm (t₀, apex)) ψ.source :=\n  ⟨SingularChartStructure.adsParticleCausality A₀ hA, rfl, fun T _ => GX.SurgeryCylindrical.isCylindrical_false h rfl T⟩\nend Audit2\n",
+  "sha256_file_with_edits_and_applications": "4d1e4ccd8bca611c1e968c77f26d513cace8708d36723b2691b24c14e29e1ddb"
+ },
+ "if_the_author_answers_LOCAL": {
+  "answer": "A",
+  "why": "Every printed clause of l.3062–3071 is there except what LOCAL removes. The present wording of OQ-213 tells him that even the cylindrical neighbourhoods are not claimed, so his LOCAL covers more than what is still missing. It rests on his ruling: without a DEC row the statement is less than the printed definition, and the row stays partial. The first statement of record stays example_surgery, which alone has « for every M′ » and the converse clauses; the new theorem goes beside it.",
+  "public_note_must_disclose": [
+   "« obtained by a surgery » is less than l.3053–3059 define, by the author's answer",
+   "M′ and M⁰ not S × ℝ, M′ not a retract, its boundary not said to be space-like slices; the M′ given is M̂ less two closed discs",
+   "cylindrical in the models e(Σ) and 𝒫_θ only; not C₀ in M̂; not C in M⁰, where it is false, nor in a larger spacetime without interaction as at l.3043–3047",
+   "the cones are read in C₀ and C, not proved to be the futures and pasts in M′ and M⁰",
+   "M⁰ may have other singular lines (l.3087); M read as M̂; S × ℝ not used"
+  ],
+  "hold_until": "the file is strict and the author's word is in registers/DECISIONS.md."
+ },
+ "is_SLAB_still_better": {
+  "answer": "Yes, as a reading of the text.",
+  "why": [
+   "l.3053–3059 are the only definition of the words in § 7.2, and they contain the retract; l.2927–2940 of § 7.1 have S × an interval too.",
+   "The proof takes « the retract M′ of M̂ » (l.3084).",
+   "« A kind of converse »: the output of LOCAL cannot be put back in the construction, which starts from M ≃ S × ℝ, a slice through p, and C cylindrical in M; the M⁰ of LOCAL is not said to be S × ℝ, and C is never cylindrical in it."
+  ],
+  "cost": "Two hypotheses that are not printed, a slice through p₀ and the homotopy equivalence, and three or four proofs. LOCAL keeps the hypotheses as printed. With SLAB, C must be said cylindrical in a spacetime larger than the M⁰ on which the surgery is made, or for a smaller tube. exists_cylindrical_surgery serves SLAB: C₀ is chosen before M′.",
+  "best_of_both": "Whatever the answer, both theorems can be in the row; SLAB does not make this file useless."
+ },
+ "report_reading": {
+  "overstates": [
+   "not_proved[2], « Not an omission »: that C is not cylindrical in M⁰ is a theorem, but l.3047 has C cylindrical in M ⊋ M′, and no such spacetime is given. This is an omission, of the slab kind."
+  ],
+  "understates": [
+   "« This theorem is what LOCAL can say »: it says more than LOCAL as OQ-213 is now worded.",
+   "isCylindrical_false holds for every IsSurgery, not only for the M⁰ of the theorem; and it is not vacuous, adsParticleCausality being a Causality of record on M⁰."
+  ],
+  "right": "Its correction of READ-2.json L1 is right. Q213-A of READ-2.json no longer applies: its old string left OQ-213 when Q213-B was applied."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryCylindrical.lean:42 (SCOPE (b)); REPORT.json not_proved[2]",
+   "what": "« Cylindrical in M⁰ would be false » is true but reads as if nothing were missing: the definition (l.3043–3047) has C cylindrical in a larger spacetime without interaction, not given here.",
+   "fix": "lean_edits[0], report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurgeryCylindrical.lean:183",
+   "what": "« cylindrical (l.3047) is said in 𝒫_θ »: at l.3047 it is said in M; only l.3078–3079 say it in 𝒫_θ.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "FINAL-2.json oq213.local, READ-2.json L1, L3, Q213-A",
+   "what": "Prepared texts out of date: L1 says of M⁰ what is false there; one pair of the local list (« every θ > 0 (instance_three_lines). History ») no longer matches curation.toml; Q213-A no longer matches OQ-213.",
+   "fix": "master_text.if_LOCAL replaces them"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryCylindrical.lean",
+   "old": "In `𝒫_θ` and `e(Σ)`, as at l.3048 and l.3078–3079. In `M⁰` it would be false for `C`: the caps are not in `M⁰`, as they are not in the `M'` of l.3053–3057, on which the gluing is made.",
+   "new": "In `𝒫_θ` and `e(Σ)`, as at l.3048 and l.3078–3079. In `M⁰` it would be false for `C`: the caps are not in `M⁰`, as they are not in the `M'` of l.3053–3057, on which the gluing is made. At l.3043–3047 `C` is cylindrical in a spacetime `M` larger than that `M'`; no such spacetime around `M⁰` is given here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryCylindrical.lean",
+   "old": "So « cylindrical » (l.3047) is said in `𝒫_θ`, as l.3078–3079 have it, not in the spacetime without interaction that the gluing gives.",
+   "new": "So « cylindrical » is said in `𝒫_θ`, as at l.3078–3079, not in the spacetime without interaction that the gluing gives; at l.3047 it is said in `M`, which is larger than the `M'` of the gluing."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-local-cylindrical/REPORT.json",
+   "old": "C cylindrical in M⁰: false for the C of the surgery, isCylindrical_false. Not an omission.",
+   "new": "C cylindrical in M⁰: false for the C of the surgery, isCylindrical_false. What l.3043–3047 have, a spacetime M without interaction, larger than M⁰, in which C is cylindrical, is not given: an omission, part of the slab."
+  }
+ ],
+ "sha256": {
+  "lean_before": "af2d5312829f30d0aadb3dd283dcce5c2cf47e06c53c030df50234a9f2957dd1",
+  "lean_after": "69597a7bc6fcd6818ad247bb86193bc9aa495865a63c53d27d4db242324819ab",
+  "report_before": "3b27e4069cb146b0f089c9a00f22642608bb329de9aa5a9991ada7107b7ad44e",
+  "report_after": "130aed782bdb356618ee24b1f65741a64e9afcbb31428fb4c85ad7232cb5081c"
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "the neighbourhoods of p and p₀ cylindrical; for M⁰, with a slice",
+    "new": "C₀ cylindrical in M̂, C cylindrical in a spacetime around M⁰; that C₀ is cylindrical about the vertex in e(Σ) and C about p in 𝒫_θ, as l.3048 and l.3077–3079 print it, is proved (GX/BBS/SurgeryCylindrical.lean); for M⁰, with a slice"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "a retract of M̂ with space-like boundary, C₀ cylindrical. On the side of M⁰",
+    "new": "a retract of M̂ with space-like boundary, C₀ cylindrical in M̂ (in e(Σ) it is proved, GX.SurgeryCylindrical.example_surgery_cylindrical_both). On the side of M⁰"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/SurgeryExample.lean\", \"GX/BBS/SurgeryKey.lean\", \"GX/BBS/SurgerySlice.lean\"]",
+    "new": "extra_lean_files = [\"GX/BBS/SurgeryExample.lean\", \"GX/BBS/SurgeryKey.lean\", \"GX/BBS/SurgerySlice.lean\", \"GX/BBS/SurgeryCylindrical.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.SurgerySlice.IsCarriedSlice\", \"GX.SurgerySlice.instance_slice\"]",
+    "new": "\"GX.SurgerySlice.IsCarriedSlice\", \"GX.SurgerySlice.instance_slice\", \"GX.SurgeryCylindrical.example_surgery_cylindrical_both\", \"GX.SurgeryCylindrical.exists_cylindrical_surgery\", \"GX.SurgeryCylindrical.IsCylindricalSurgery\", \"GX.SurgeryCylindrical.instance_triangle\"]"
+   }
+  ],
+  "2_curation_note": "With the graduation, whatever the answer to OQ-213. The row keeps lean_proved_override = \"partial\".",
+  "3_import": "import GX.BBS.SurgeryCylindrical",
+  "4_strict_docstrings": "None now. SurgeryExample.lean is touched only with LOCAL: an edit rebuilds SurgerySlice.lean and what imports it.",
+  "5_kb": {
+   "title": "The surgery of BBS § 7.2: where « cylindrical » can be said",
+   "body": "GX.SurgeryCylindrical.IsCylindricalSurgery is IsSurgery with φ(C₀) cylindrical at the vertex of e(Σ) and ψ(C) at (t₀, c) in 𝒫_θ, for the same C and C₀. In the spacetime M⁰ of an IsSurgery the replaced C is never cylindrical: its caps are off M⁰ (frontier_inter_eq_empty, isCylindrical_false). For « cylindrical in the spacetime », take a larger one or a smaller tube (GX.SurgerySlice.example_slice). exists_cylindrical_surgery fixes C₀ before M′ and holds for every open M′ ⊇ C₀ with ConesClosed, a slab for instance."
+  },
+  "5b_question": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "C and C₀ not being said cylindrical (l.3047) in M⁰ and M̂, nor in 𝒫_θ and e(Σ), and it is proved for every M̂ (`GX.SurgeryExample.example_surgery`).",
+    "new": "C₀ being cylindrical in e(Σ) and C in 𝒫_θ (l.3048, l.3077–3079), but C₀ not being said so in M̂, nor C in a spacetime without interaction (l.3043–3047), and it is proved for every M̂ (`GX.SurgeryExample.example_surgery`, `GX.SurgeryCylindrical.example_surgery_cylindrical_both`)."
+   }
+  ],
+  "5b_note": "Once the file is strict, and only if OQ-213 is still OPEN.",
+  "6_roadmap": {
+   "title": "No correction: the title is what is proved.",
+   "result": "RESULT: true as titled: GX.SurgeryCylindrical.example_surgery_cylindrical_both; with every size of the tube and every M′ in which the closed cones are closed, exists_cylindrical_surgery. « Cylindrical » is said in e(Σ) and in 𝒫_θ: in M⁰ it is false for C (isCylindrical_false). Closes no row: bbsprop:example waits for OQ-213.",
+   "T-bbs-s7-example-slab": "No text becomes false. Its STEP 4 may take exists_cylindrical_surgery (1) in the place of example_surgery: Φ and C₀ are fixed before M′."
+  },
+  "if_LOCAL": {
+   "replaces": "FINAL-2.json oq213.local (dec_row and pairs), and L1–L4, Q213-A of READ-2.json. To be applied after 2_curation, in order.",
+   "dec_row": "| DEC-NNN | DATE | OQ-213, answer LOCAL: BBS § 7.2, bbsprop:example (l.3062–3071), after T-bbs-s7-example-surgery (GX/BBS/SurgeryExample.lean); DEC-257, DEC-284, DEC-331 and DEC-335 are kept. THE AUTHOR'S ANSWER. (a) in this proposition « obtained by a surgery » does not include that M′ is a slab, homeomorphic to S × ℝ, as at l.3053–3059; the statement stays as printed, and the surgery is asked for on neighbourhoods only. FACTS, read in the text or by hand. (b) l.3053–3059 define « obtained by a surgery »: M′ an open deformation retract of M with space-like boundary that contains the caps ∂±C, M′ less I⁺(p) ∪ I⁻(p) glued with C₀, C and C₀ being the cylindrical neighbourhoods of l.3047–3048; l.3069 prints « a subset of M », M not being introduced; l.3065–3066 « containing only one interaction between particles »; the proposition assumes no space-like slice through the interaction, and by hand some M̂ have none, so that no neighbourhood of p₀ is then cylindrical in M̂. CHOICES, delegated. (c) « obtained by a surgery » is GX.SurgeryExample.IsSurgery: M′ less I⁺(p₀) ∪ I⁻(p₀) is isometric, in the sense of DEC-335 (a) and light cones included, to M⁰ less I⁺(p) ∪ I⁻(p); under this isometry a neighbourhood C₀ of p₀, isometric to an open part of e(Σ), corresponds to a neighbourhood C of a point p of a singular line, isometric to an open part of 𝒫_θ, by an embedding of bbslem:surgery_key; the closed cones are closed on both sides. C₀ can be taken cylindrical about the vertex of e(Σ), and C about p in 𝒫_θ, in the sense of l.3019–3029, as l.3048 and l.3077–3079 print it (GX.SurgeryCylindrical.example_surgery_cylindrical_both). That C₀ is cylindrical in M̂ would be said with slices S₋, S₊ of M̂, and is left out with the slab; C is not cylindrical in M⁰, its caps being off M⁰ (GX.SurgeryCylindrical.isCylindrical_false), and that it is so in a larger spacetime without interaction, as at l.3043–3047, is left out too; (d) the cones are those of e(Σ) and of 𝒫_θ, read in C₀ and in C. That they are the futures and pasts in M′ and M⁰ is by hand; (e) M is M̂, and the subset is an open M′ ∋ p₀. That M′ exists is said with M′ containing all of M̂ outside a given neighbourhood of p₀, without which M′ = C₀ would do; (f) M̂ is a singular AdS spacetime of record with an interaction p₀, every other singular point being on a time-like singular line, of any cone angle, other lines than those through p₀ allowed; Σ is as in DEC-335 (c), (d); M̂ homeomorphic to S × ℝ is not used. (g) the statement of record is GX.SurgeryExample.example_surgery, with GX.SurgeryCylindrical.example_surgery_cylindrical_both for the cylindrical neighbourhoods. That it holds for every such M′ in which the closed cones are closed, that this is so when the closed caps of C₀ are in the frontier of M′, that M⁰ is a particle structure without interaction, and that M⁰, C and the part of e(Σ) determine M′ up to isometry, are theorems and not part of this ruling. Nothing is said here of l.3053–3059 as the definition of the surgery elsewhere in the text | AUTHOR | answer « LOCAL » to OQ-213 (session DATE) for (a); (c)–(g) delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the notions already of record; the author may reverse it by a later DEC row |",
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "| bbsprop:example (T-bbs-s7-example-slab) | OPEN |",
+     "new": "| bbsprop:example (T-bbs-s7-example-slab) | RULED (DEC-NNN) |",
+     "from": "FINAL-2.json oq213.local.pairs[0], unchanged"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "label = \"bbsprop:example\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"T-bbs-s7-example-slab (planned): the slab of the printed definition of a surgery (l.3019–3029, l.3053–3059), when a space-like slice through p₀ exists: M′ homeomorphic to S × ℝ, a retract of M̂ with space-like boundary, C₀ cylindrical in M̂ (in e(Σ) it is proved, GX.SurgeryCylindrical.example_surgery_cylindrical_both). On the side of M⁰ it is proved: such a slice (GX.SurgerySlice.IsInteractionSlice) is carried to M⁰, where there are a cylindrical C and a slab homeomorphic to S × ℝ (GX.SurgerySlice.example_slice). The proposition does not print that slice, and by hand some M̂ have none; adding it to the statement is the author's\"\n",
+     "new": "label = \"bbsprop:example\"\nbucket = \"A\"\n"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "notes = \"Partial. Proved (GX/BBS/SurgeryExample.lean, example_surgery, κ = −1): M̂, with one interaction p₀ modelled on e(Σ), has open parts M′ ∋ p₀, containing all of M̂ outside any given neighbourhood of p₀, that are glued backwards: M′ less the future and past cones of p₀ is isometric to M⁰ less those of p, M⁰ a spacetime without interaction, p on a singular line, near p isometric to 𝒫_θ. Not proved: the slab of the printed surgery (l.3053–3059): that M′ and M⁰ are homeomorphic to S × ℝ, M′ a retract of M̂ with space-like boundary, C₀ cylindrical in M̂, C cylindrical in a spacetime around M⁰; that C₀ is cylindrical about the vertex in e(Σ) and C about p in 𝒫_θ, as l.3048 and l.3077–3079 print it, is proved (GX/BBS/SurgeryCylindrical.lean); for M⁰, with a slice through p₀ as an added hypothesis, a cylindrical neighbourhood of p and a slab homeomorphic to S × ℝ are proved (GX/BBS/SurgerySlice.lean). ",
+     "new": "notes = \"Closed, marked under DEC-335 and DEC-NNN (κ = −1), « obtained by a surgery » being said of neighbourhoods only, by the author (OQ-213), which is less than l.3053–3059 define: it is not proved that M′ and M⁰ are homeomorphic to S × ℝ, nor that M′ is a retract of M̂ with space-like boundary. C₀ is cylindrical about the vertex in e(Σ), C about p in 𝒫_θ, as at l.3048 and l.3077–3079; C₀ is not said to be so in M̂, nor C in a spacetime without interaction (in M⁰ it is not: its caps are off M⁰). Proved: M̂, with one interaction p₀ modelled on e(Σ), has open parts M′ ∋ p₀, containing all of M̂ outside any given neighbourhood of p₀, such that M′ less the future and past cones of p₀ is isometric to M⁰ less those of p, M⁰ a spacetime without interaction, p on a singular line, near p isometric to 𝒫_θ (GX/BBS/SurgeryExample.lean, example_surgery; GX/BBS/SurgeryCylindrical.lean, example_surgery_cylindrical_both). For M⁰, with a slice through p₀ as an added hypothesis, a smaller cylindrical neighbourhood of p and a slab homeomorphic to S × ℝ are proved (GX/BBS/SurgerySlice.lean). "
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "T-bbs-s7-example-surgery (atlas-team, 2026-12-24), audit AUDIT-1 minor (wordings); the row stays partial.\"",
+     "new": "T-bbs-s7-example-surgery (atlas-team, 2026-12-24), audit AUDIT-1 minor (wordings); the row stayed partial until the author's answer to OQ-213 (DEC-NNN).\"",
+     "from": "FINAL-2.json oq213.local.pairs[3], unchanged"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "(GX.HSTri.instance_slice_triangle, GX/Lorentz/HSTriangle.lean). History: Triage",
+     "new": "(GX.HSTri.instance_slice_triangle, GX/Lorentz/HSTriangle.lean). History (dated entries, superseded by the lines above): Triage"
+    },
+    {
+     "file": "papers/bbs/certificate/curation.toml",
+     "old": "paper_findings = [\"l.3069: « a subset of $M$ »;",
+     "new": "paper_findings = [\"l.3069–3070, « obtained by a surgery »: the author means it on neighbourhoods of the two points only (OQ-213, DEC-NNN), which is less than the words defined at l.3053–3059, where M′ is a retract, homeomorphic to S × ℝ. To be said in the text; suggested: « Then an open subset M′ of $\\\\hat M$ containing the interaction, less its future and past cones, is isometric to a spacetime without interaction less the cones of a point of a particle ».\", \"l.3069: « a subset of $M$ »;",
+     "from": "FINAL-2.json oq213.local.pairs[5], unchanged"
+    },
+    {
+     "file": "lean-gx/GX/BBS/SurgeryExample.lean",
+     "old": "`bbsprop:example`, `papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089. Roadmap target `T-bbs-s7-example-surgery` (`papers/bbs/NOTES-3+1.md` N68 § 2; DEC-284, DEC-331, DEC-335). `l.` is a line of that file. The row is partial and the label is not marked: the relation `IsSurgery` leaves out the slab `S × ℝ` of the printed definition (SCOPE (a)). 0 `sorry`, standard axioms only.",
+     "new": "* **`bbsprop:example`** — `colI_v1.tex:3062` — `example_surgery`, marked under DEC-335 and DEC-NNN, « obtained by a surgery » being said of neighbourhoods only (the author, OQ-213): the relation `IsSurgery` leaves out the slab `S × ℝ` of l.3053–3059 (SCOPE (a)).\n\n`papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089. Roadmap target `T-bbs-s7-example-surgery` (`papers/bbs/NOTES-3+1.md` N68 § 2; DEC-284, DEC-331, DEC-335). `l.` is a line of that file. 0 `sorry`, standard axioms only.",
+     "from": "FINAL-2.json oq213.local.pairs[6], unchanged"
+    },
+    {
+     "file": "lean-gx/GX/BBS/SurgeryExample.lean",
+     "old": "| ⚠ less than l.3019–3029 and l.3053–3059: `IsSurgery`, SCOPE (a) |",
+     "new": "| ⚠ read on neighbourhoods (the author, OQ-213, DEC-NNN (a), (c)): `IsSurgery`, less than l.3019–3029 and l.3053–3059, SCOPE (a) |",
+     "from": "FINAL-2.json oq213.local.pairs[7], unchanged"
+    },
+    {
+     "file": "lean-gx/GX/BBS/SurgeryExample.lean",
+     "old": "* **(a) The slab is missing.** In",
+     "new": "* **(a) The slab is not in the statement**, by the author's answer to OQ-213 (DEC-NNN). In",
+     "from": "FINAL-2.json oq213.local.pairs[8], unchanged"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "If OQ-213 is answered SLAB this theorem closes bbsprop:example, with the hypotheses that the question names; if LOCAL, GX.SurgeryExample.example_surgery is the statement and this target is not needed.",
+     "new": "OQ-213 is answered LOCAL (DEC-NNN): GX.SurgeryExample.example_surgery is the statement, bbsprop:example is closed, and no row needs this target, which would prove the surgery as l.3053–3059 define it.",
+     "from": "FINAL-2.json oq213.local.pairs[9], unchanged"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "The row is marked only after OQ-213.",
+     "new": "The row is marked, with LOCAL (DEC-NNN).",
+     "from": "FINAL-2.json oq213.local.pairs[10], unchanged"
+    },
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "Also open: the parts of § 6 and § 7 whose rows are partial, and the other questions asked of the author (OQ-211 to OQ-216).",
+     "new": "Also open: the parts of § 6 and § 7 whose rows are partial, and those of the questions OQ-211 to OQ-216 that are OPEN in registers/DECISIONS.md.",
+     "once": true,
+     "note": "The same pair in every list: apply it with the first answer, skip it afterwards.",
+     "from": "FINAL-2.json oq213.local.pairs[11], unchanged"
+    },
+    {
+     "file": "lean-gx/GX/BBS/SurgeryExample.lean",
+     "old": "`C₀` and `C` are open sets, not balls, and",
+     "new": "`C₀` and `C` are open sets, not balls (that both can be taken cylindrical, `C₀` in `e(Σ)` and `C` in `𝒫_θ`, is `GX.SurgeryCylindrical.example_surgery_cylindrical_both`, in a later file), and"
+    },
+    {
+     "file": "lean-gx/GX/BBS/SurgeryCylindrical.lean",
+     "old": "No label is marked: whether « obtained by a surgery » includes the slab of l.3053–3059 is OQ-213, open.",
+     "new": "The mark is in `GX/BBS/SurgeryExample.lean`: by the author (OQ-213, DEC-NNN) « obtained by a surgery » is said of neighbourhoods only, not of the slab of l.3053–3059."
+    }
+   ]
+  }
+ },
+ "rehearsal": "lean_edits, report_edits, 2_curation, 5b_question and if_LOCAL applied in this order on copies of the hub files of 2026-12-28: each old string found once at its turn, the TOML files parse. The edited Lean file compiles. SurgeryExample.lean with its docstring pairs was not compiled.",
+ "scope_check": "git status: of this target only its scaffold file and its campaign directory; the other new files are lean-causal, of other lanes.",
+ "further_round_needed": false,
+ "further_round_reason": "The edits are two sentences of docstring, compiled; no new Lean statement."
+}

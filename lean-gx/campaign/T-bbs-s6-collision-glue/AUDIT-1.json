@@ -1,0 +1,228 @@
+{
+ "target": "T-bbs-s6-collision-glue",
+ "package": "lean-gx",
+ "auditor_round": 1,
+ "date": "2026-12-28",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(research, no label marked; towards bbsrem:uniqueness_maximal_globally_hyperbolic, l.2768-2771)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Every clause of the title is in exists_collision_of_globallyHyperbolic, IsCollision, IsCommonPart, IsFoldModel and time_strict. No label certified."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake env lean -DwarningAsError=true: exit 0, no output. collectAxioms on the 138 constants of the module: propext, Classical.choice, Quot.sound only. The copy made by the graduation rules is identical to the file and compiles. Module docstring ends at character 5873; no public name starting with not_; namespace GX.CollisionGlue is new. instance_collision applied at θ = π compiles."
+ },
+ "title_clause_by_clause": [
+  {
+   "clause": "a globally hyperbolic particle structure M₁",
+   "lean": "IsParticleStructure and IsGloballyHyperbolicFor C, the definitions of record, any M₁; T2Space and SecondCountableTopology asked, disclosed (DEC-338 (a))"
+  },
+  {
+   "clause": "p on a particle of angle θ < 2π",
+   "lean": "IsSingLinePointVia p Δ, minkQ < 0, coneAngle = θ = 2 T.angle 0; HSTriangle.exists_angle gives a T for each θ in ]0, 2π[; B exists by HSTriangle.interaction"
+  },
+  {
+   "clause": "the cone on D replaced by the cone on [v₁, v₂], M₂ = (M₁′ ∖ κ) ∪ C₀, M₁′ = I⁺(S₋)",
+   "lean": "IsCollision.emb₁, emb₂, cover, glue; M′ = C.Iplus ⊤ Sm; U = M′ ∖ κ; C₀ = piece V δ r. κ = the points of the tube off J.target, and IsFoldModel.disc says that this is the cone on a compact disc of ℍ²₋ that contains the past apex"
+  },
+  {
+   "clause": "Hausdorff, singular AdS, one interaction",
+   "lean": "T2Space, IsOneInteractionSpacetime A₂ p₀: p₀ an interaction, every other singular point on a time-like line, so not an interaction; p₀ is the image of the vertex. A true one: three singular lines in e(Σ), of angles < 2π (HSTriangle.interaction)"
+  },
+  {
+   "clause": "M₁′ and M₂ contain N₀ = M₁′ ∖ J⁻(p)",
+   "lean": "IsCommonPart.emb₁, emb₂ (isometric embeddings of record), range₂; J⁻(p) is C.Jminus ⊤ {p} of M₁"
+  },
+  {
+   "clause": "t continuous on C₀, strictly increasing along its causal curves",
+   "lean": "IsFoldModel.cont with continuous_tm; time_strict for every IsCurve (KLe) in {|t| < π/2}, between two parameters between which the curve is not constant; IsCollision.time_strict for the curves of M₂ in C₀; IsCollision.time_eq for the overlap. IsCurveV is a subclass (IsCurveV.isCurve)"
+  }
+ ],
+ "consumer_probe": {
+  "compiled": true,
+  "axioms": "standard",
+  "what": "From exists_collision_of_globallyHyperbolic as it is, with the planner's no_common_extension and GX.SurgeryExample.isInteraction_false: no Hausdorff M₃ receives isometric embeddings of M₁ and M₂ that agree on N₀, and none of M₁′ and M₂. limit is stated in M₁; for M₁′ one uses that p is in the tube, so in M₁′.",
+  "statement_and_proof": "/-- What the remark needs, from the statements of the file as they are: M₁ itself, and M₁′. -/\ntheorem remark {M₁ : Type u} [TopologicalSpace M₁] {θ : ℝ} [Fact (0 < θ)] {T : HSTriangle} {B : LiftedSingularHSStructure Dbl} [T2Space M₁] [SecondCountableTopology M₁] {A₁ : SingularKStructure (-1) M₁} {C : Causal.Causality M₁} (hA : A₁.IsParticleStructure)\n    (hG : A₁.IsGloballyHyperbolicFor C) {p : M₁} {L : Type} [TopologicalSpace L] {Γ : GammaLinkCircle L} {Δ : Γ.DevData}\n    (hv : A₁.IsSingLinePointVia p Δ) (hQ : Causal.Flat.minkQ (Γ.pt : 𝕄) < 0) (hθ : Γ.coneAngle = θ) (hTθ : 2 * T.angle 0 = θ)\n    (hB : B.toSingular = T.double) (hB' : IsLiftedSingularHSSurface Dbl B) :\n    ∃ (τ : M₁ → ℝ) (M' N₀ : Opens M₁) (hNM : N₀ ≤ M') (M₂ : Type u) (_ : TopologicalSpace M₂) (A₂ : SingularKStructure (-1) M₂) (e : N₀ → M₂) (p₀ : M₂),\n      A₁.IsCauchySurfaceFor C (τ ⁻¹' {1}) ∧ τ ⁻¹' {1} ⊆ N₀ ∧ T2Space M₂ ∧ IsOneInteractionSpacetime A₂ p₀ ∧ (A₁.restrictOpens N₀).IsIsometricEmbedding A₂ e ∧\n      (∀ (M₃ : Type u) (_ : TopologicalSpace M₃) (_ : T2Space M₃) (A₃ : SingularKStructure (-1) M₃), ¬ ∃ (j₁ : M₁ → M₃) (j₂ : M₂ → M₃), A₁.IsIsometricEmbedding A₃ j₁ ∧ A₂.IsIsometricEmbedding A₃ j₂ ∧ j₁ ∘ Subtype.val = j₂ ∘ e) ∧\n      (∀ (M₃ : Type u) (_ : TopologicalSpace M₃) (_ : T2Space M₃) (A₃ : SingularKStructure (-1) M₃), ¬ ∃ (j₁ : M' → M₃) (j₂ : M₂ → M₃), (A₁.restrictOpens M').IsIsometricEmbedding A₃ j₁ ∧ A₂.IsIsometricEmbedding A₃ j₂ ∧ j₁ ∘ opensIncl hNM = j₂ ∘ e) := by\n  obtain ⟨τ, ψ₁, J, V, r₀, -, -, a3, -, -, a6, a7, a8, a9, -, a10⟩ := exists_collision_of_globallyHyperbolic hA hG hv hQ hθ hTθ hB hB' (univ_mem : univ ∈ 𝓝 p)\n  obtain ⟨-, -, Sm, Sp, M', U, N₀, C₀, -, -, -, -, -, -, -, -, -, -, c1, c2, hNM, hNU, M₂, _, A₂, i, k, p₀, d1, -, d2, d3⟩ := a10 (r₀ / 2) r₀ (by linarith) (by linarith) le_rfl\n  obtain ⟨F, f1, f2, f3⟩ := d3.limit\n  have hpM : p ∈ M' := c1 ⟨a6, by rw [a7, sub_zero, abs_zero]; linarith, by rw [a7, rad_eq_zero.2 rfl]; exact a9⟩\n  refine ⟨τ, M', N₀, hNM, M₂, _, A₂, _, p₀, (a3 1).1, c2, d1, d2.spacetime, d3.emb₂, fun M₃ _ _ A₃ => ?_, fun M₃ _ _ A₃ => ?_⟩\n  · exact no_common_extension f2 f3 (GX.SurgeryExample.isInteraction_false hA p) d2.spacetime.interaction\n  · refine no_common_extension (p := ⟨p, hpM⟩) (l := F) ?_ f3 (GX.SurgeryExample.isInteraction_false hA.restrictOpens _) d2.spacetime.interaction\n    exact tendsto_subtype_rng.2 f2"
+ },
+ "finding_on_the_clause_at_the_interaction": {
+  "verdict": "right",
+  "why": "time_strict uses at p₀ only the continuity of the curve and that two visits of p₀ are at the same point. The same holds for the second thing the Cauchy step needs: a curve does not enter the closed past cone of p₀ from outside, because σ + t does not decrease along it while it is off the cone. Compiled below for IsCurve. By hand, more: a curve of e(Σ) through p₀ comes from the closed past cone and goes to the closed future cone, so it has the clause; IsCurve and IsCurveV are the same class in M₂.",
+  "past_cone_notMem": "/-- The past cone of the vertex is not entered, with continuity alone at the vertex. -/\ntheorem past_cone_notMem {θ : ℝ} [Fact (0 < θ)] {T : HSTriangle} {B : LiftedSingularHSStructure Dbl} {J : OpenPartialHomeomorph (Susp Dbl) (ParticleSpace θ)} {V : Susp Dbl → 𝕄} {γ : ℝ → Susp Dbl}\n    (h : IsFoldModel T B J V) (hγ : (B.kSuspStructure (-1)).IsCurve (KLe (-1)) γ) {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) (hb : b ≤ 1)\n    (h0 : ¬ rd (V (γ a)) ≤ -tm (V (γ a))) : ¬ rd (V (γ b)) ≤ -tm (V (γ b)) := by\n  intro hbZ\n  have hf : ContinuousOn (fun s => rd (V (γ s)) + tm (V (γ s))) (Icc a b) :=\n    ((continuous_rd.comp h.cont).add (continuous_tm.comp h.cont)).comp_continuousOn (hγ.1.mono (Icc_subset_Icc ha hb))\n  have hK : IsCompact (Icc a b ∩ (fun s => rd (V (γ s)) + tm (V (γ s))) ⁻¹' Iic 0) := isCompact_Icc.of_isClosed_subset (hf.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Iic) inter_subset_left\n  obtain ⟨z, ⟨hz, hzZ⟩, hmin⟩ := hK.exists_isLeast ⟨b, right_mem_Icc.2 hab, by show _ ≤ (0:ℝ); linarith⟩\n  have hzZ : rd (V (γ z)) + tm (V (γ z)) ≤ 0 := hzZ\n  have haz : a < z := lt_of_le_of_ne hz.1 fun e => h0 (by rw [e]; linarith)\n  have hoff : ∀ u ∈ Ico a z, ¬ rd (V (γ u)) ≤ -tm (V (γ u)) := fun u hu hh => absurd (hmin ⟨⟨hu.1, hu.2.le.trans hz.2⟩, by show _ ≤ (0:ℝ); linarith⟩) (not_le.2 hu.2)\n  have hge : ∀ u ∈ Ico a z, rd (V (γ a)) + tm (V (γ a)) ≤ rd (V (γ u)) + tm (V (γ u)) := fun u hu => by\n    rcases hu.1.eq_or_lt with e | e\n    · rw [e]\n    have hs : ∀ s ∈ Icc a u, γ s ∈ J.source := fun s hs => mem_source_of_not_past h (hoff s ⟨hs.1, hs.2.trans_lt hu.2⟩)\n    have k := dist_le_of_isCurve_sub h.iso hγ ha e ((hu.2.le.trans hz.2).trans hb) hs\n    have k' := rad_le_add_dist (J (γ u)).2 (J (γ a)).2\n    rw [dist_comm] at k'\n    obtain ⟨e1, e2⟩ := h.coord _ (hs a (left_mem_Icc.2 hu.1))\n    obtain ⟨e3, e4⟩ := h.coord _ (hs u (right_mem_Icc.2 hu.1))\n    rw [e1, e3] at k; rw [e2, e4] at k'; linarith\n  have hle : 𝓝[<] z ≤ 𝓝[Icc a b] z := by\n    refine le_inf nhdsWithin_le_nhds (le_principal_iff.2 ?_)\n    filter_upwards [Ico_mem_nhdsLT haz] with u hu using ⟨hu.1, hu.2.le.trans hz.2⟩\n  haveI : (𝓝[<] z).NeBot := inferInstance\n  have := ge_of_tendsto ((hf z hz).mono_left hle) (by filter_upwards [Ico_mem_nhdsLT haz] with u hu using hge u hu)\n  exact h0 (by have := this.trans hzZ; linarith)",
+  "opens": "GX GX.SurgerySlice GX.SingularChartStructure GX.HSTri GX.SphHemiCone GX.CollisionGlue GX.SurgeryKey"
+ },
+ "what_remains": {
+  "T-bbs-s6-collision-cauchy": "S = τ⁻¹(1) Cauchy in M₂ and in N₀. One dispatch, an estimate: the definitions exist, the two trapping facts and the compactness are proved, M₁′ is dropped. The longest part is the end point of a curve that stays in the past cone and accumulates on the cone on [v₁, v₂]. If it overflows, what can be left for the next target is the passage from IsCurve to IsCurveV.",
+  "T-bbs-s6-uniqueness-remark": "the assembly, short: the probe above is its last step. It waits for the Cauchy step and for OQ-214."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean:891-892",
+   "what": "The docstring of exists_collision states hypotheses the theorem does not have: it says the closed tube is in the target of ψ₁ (htube asks the open one) and that the closed past cone is closed in M′ (hU asks that M′ ∖ κ is open). The theorem is stronger than its docstring.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean:18, 1802, 1815",
+   "what": "« along the particle after p, points of N₀ tend to p and to p₀ »: IsCommonPart.limit says that some filter of N₀ does; that it is the particle is in the proof only. The consumer needs only the filter.",
+   "fix": "lean_edits 2, 4, 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean:1514",
+   "what": "exists_flat_slab is presented as exists_flat_slab_of_isSided with one more clause; it also leaves out two (the image of the tube off the light cones, the two HasRegion).",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, instances and for_the_consumers",
+   "what": "« a true interaction of three massive particles » is a statement on e(Σ), not restated for M₂; and M₁′ globally hyperbolic is listed as still to write, but no consumer needs it.",
+   "fix": "report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean",
+   "old": "/-- **The gluing.** `M₁` a Hausdorff particle structure, `ψ₁` a chart into `𝒫_θ` whose target contains the closed tube `{|t| ≤ δ, σ ≤ r}`,\n`M' ⊇` the tube an open set in which the closed past cone of the tube is closed. The cone `κ` is replaced by the cone on `[v₁, v₂]`. -/",
+   "new": "/-- **The gluing.** `M₁` a Hausdorff particle structure, `ψ₁` a chart into `𝒫_θ` whose target contains the open tube `{|t| < δ, σ < r}`,\n`M' ⊇` the tube an open set in which `κ` is closed (`hU`: `M' ∖ κ` is open). The cone `κ` is replaced by the cone on `[v₁, v₂]`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean",
+   "old": "/-- **What is common to `M₁′` and `M₂`** in a collision `M₂`: `N₀ = M₁′ ∖ J⁻(p)`. -/",
+   "new": "/-- **What is common to `M₁′` and `M₂`** in a collision `M₂`: `N₀`, for `N₀ = M₁′ ∖ J⁻(p)`. `limit` says that some filter of `N₀` tends to `p` in `M₁` and\nto `p₀` in `M₂`; in the proof it is the particle after `p`, and the statement does not say so. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean",
+   "old": "with one\nmore clause, that a point of `J⁺(S)` which has a point of `J⁻(S)` in its past, both outside `O`, is in `I⁺(S₋)`. -/",
+   "new": "without its\nclauses on the light cones and on the regions, and with one more: a point of `J⁺(S)` which has a point of `J⁻(S)` in its past, both outside `O`, is in `I⁺(S₋)`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean",
+   "old": "along the particle after `p`, points of `N₀` tend to `p` in `M₁` and to `p₀` in `M₂`.",
+   "new": "a filter of `N₀`, in the proof the particle after `p`, tends to `p` in `M₁` and to `p₀` in `M₂`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/CollisionGlue.lean",
+   "old": "along the particle after `p` the points of `N₀` tend to `p` in `M₁` and to `p₀` in `M₂`. -/",
+   "new": "a filter of `N₀` (in the proof, the particle after `p`) tends to `p` in `M₁` and to `p₀` in `M₂`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-glue/REPORT.json",
+   "old": "p0 a true interaction of three massive particles, in every neighbourhood of p",
+   "new": "p0 an interaction, the vertex of a piece C0 of e(Sigma), whose three lines are massive particles (GX.HSTri.HSTriangle.interaction, said of e(Sigma) and not restated for M2), in every neighbourhood of p"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-glue/REPORT.json",
+   "old": "So the germ independence left open in InteractionClause SCOPE (c) is not needed for the trapping step of T-bbs-s6-collision-cauchy.",
+   "new": "So the germ independence left open in InteractionClause SCOPE (c) is not needed for the trapping step of T-bbs-s6-collision-cauchy. The same holds for the past cone of the vertex, which no such curve enters from outside (AUDIT-1.json, probe past_cone_notMem)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-collision-glue/REPORT.json",
+   "old": "closedness of the past cone of p0 in M2 (immediate, range2 with N0 open); that a curve of M2 leaves the past cone of p0 to the future only (N0 is a future set: in M1' because it is I+(S-) minus J-(p); in M2, near a point of the past cone of p0, by rd <= -tm; no lemma here); M1' globally hyperbolic",
+   "new": "closedness of the past cone of p0 in M2 (immediate, range2 with N0 open); that a curve of M2 leaves the past cone of p0 to the future only (N0 is a future set: in M1' because it is I+(S-) minus J-(p); in M2 by AUDIT-1.json, probe past_cone_notMem); not needed: M1' globally hyperbolic, since M1, where S is a Cauchy surface already, can be the first of the two extensions"
+  }
+ ],
+ "sha256": {
+  "CollisionGlue.lean": {
+   "before": "8a1205abf8d5d5d93718cadc37f59a6e4f3b36efd51d52e187a11808163d0ef5",
+   "after_lean_edits": "4b9ef34c01e202247715bcb776d58e2a0ae2bb454bc1c7277b23b7d5226274f3"
+  },
+  "REPORT.json": {
+   "before": "3cc3a7bb0f8e54ecd88b6d5c71134503c6721de8d44bd06c8b5427c3ed51548a",
+   "after_report_edits": "c52918fab5d39099e06ee60a955ce0859582ac3dec00cfe11b4d56ac915c7332"
+  },
+  "note": "the edited file compiles with -DwarningAsError=true; docstrings only, header still ends at character 5884; the field sha256 of REPORT.json is then to be set to the new value, which changes the hash of REPORT.json"
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "GX.HSTri.HSTriangle.interaction); the second paragraph",
+    "new": "GX.HSTri.HSTriangle.interaction), and so is the spacetime with one interaction made from a globally hyperbolic one with particles only, by a change of the past cone of a point of a particle (GX/BBS/CollisionGlue.lean, GX.CollisionGlue.exists_collision_of_globallyHyperbolic; not yet that it has a Cauchy surface); the second paragraph"
+   }
+  ],
+  "2_curation_note": "One sentence in blocked_on of the unmarked row; no extra_lean_files, no status change.",
+  "3_import": "import GX.BBS.CollisionGlue",
+  "3_import_pair": {
+   "file": "lean-gx/GX.lean",
+   "old": "import GX.Lorentz.HSTriangle\n",
+   "new": "import GX.Lorentz.HSTriangle\nimport GX.BBS.CollisionGlue\n"
+  },
+  "4_strict_docstrings": "None. GX/Lorentz/HSTriangle.lean SCOPE (c) names this target among what is not in that file, which stays true.",
+  "5_kb": [
+   {
+    "title": "To put a collision in the place of a point of a particle, use GX.CollisionGlue.exists_collision_of_globallyHyperbolic",
+    "body": "In a globally hyperbolic particle structure M₁, at p on a line of angle θ < 2π, only the past cone of p is changed: M₂ = (I⁺(S₋) ∖ κ) ∪ C₀, C₀ a tube of e(Σ), Σ the double of an HSTriangle. IsCommonPart gives N₀ = I⁺(S₋) ∖ J⁻(p) in both and a filter of N₀ that tends to p and to p₀. The local gluing is exists_collision; it asks only that M′ ∖ κ is open. Hausdorff comes from the static time and the distance to the line, which extend continuously to all of e(Σ) by V (IsFoldModel)."
+   },
+   {
+    "title": "To show that a function increases along causal curves that cross walls, lines or a vertex, use GX.CollisionGlue.step_of_loc and step_of_exception",
+    "body": "Step f γ a b: γ a = γ b or f (γ a) < f (γ b). It is enough to have it near each parameter (step_of_loc), and, for a closed set Z of exceptions, off Z and between two points of Z (step_of_exception). At an isolated point of Z continuity of γ is enough: time_strict needs no clause at the interaction."
+   },
+   {
+    "title": "The lifts of the double of an HSTriangle are ρ times the side charts: GX.CollisionGlue.exists_factor",
+    "body": "For every lifted structure B with B.toSingular = T.double, every chart is a side chart devK k and its lift is ρ(y) • devV k y, one continuous ρ > 0 on all of Σ, the vertices included."
+   },
+   {
+    "title": "For a slab that is I⁺(S₋) ∩ I⁻(S₊), use GX.AcausalSlice.exists_flat_slab_of_isSided or GX.CollisionGlue.exists_flat_slab",
+    "body": "GX.SurgerySlice.exists_flat_isSlabFor gives some slab and does not say that it is I⁺(S₋) ∩ I⁻(S₊). With that form S₋ is achronal, being in the frontier of the slab (GX.CollisionGlue.disjoint_Iplus)."
+   }
+  ],
+  "6_roadmap": {
+   "title": "No correction: the title is what is proved.",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "and the key lemma is not used. SIZE: one dispatch [c].",
+     "new": "and the key lemma is not used. SIZE: one dispatch [c]. RESULT: true as titled, GX/BBS/CollisionGlue.lean: GX.CollisionGlue.exists_collision_of_globallyHyperbolic (every globally hyperbolic particle structure of record, Hausdorff and second countable, every θ ∈ ]0, 2π[, the tube in any neighbourhood of p), with IsCollision (M₂, and which points are glued), IsCommonPart (N₀ = M₁′ ∖ J⁻(p) embedded in both, a filter of N₀ that tends to p and to p₀), τ⁻¹(1) ⊂ N₀, and IsCollision.time_strict (t strictly increasing for the curves that are only continuous at p₀, so for those of record too). Instance: instance_collision, ℝ × HypPlaneCone θ. The slices come from exists_flat_slab, not from GX.SurgerySlice.exists_flat_isSlabFor, which does not say that the slab is I⁺(S₋) ∩ I⁻(S₊)."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "met by every inextensible one; and of M₁′ and N₀",
+     "new": "met by every inextensible one; and of N₀ (of M₁ it is one already)"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "and is left to the future only (trap_forward, GX/BBS/InteractionClause.lean, dually).",
+     "new": "and is left to the future only (σ + t does not decrease along a causal curve while it is off that cone; compiled in lean-gx/campaign/T-bbs-s6-collision-glue/AUDIT-1.json, past_cone_notMem; no clause at p₀ is used)."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "SIZE: one dispatch, two if the end point at p₀ is long [c].",
+     "new": "Refined after T-bbs-s6-collision-glue (its AUDIT-1.json) [r]: start from GX.CollisionGlue.exists_collision_of_globallyHyperbolic. M₁′ is not needed: M₁, in which S is a Cauchy surface of record, is the first extension of N₀. Definitions exist for the curves without the clause at p₀: GX.InextensibleCurves.IsMaximalCausalCurve, IsCauchySurfaceOfCurves. Prove S Cauchy in M₂ for them; then, by hand, a curve of M₂ through p₀ comes from its closed past cone and goes to its closed future cone, so it has the clause of IsCurveV with e(Σ) as local model: the two classes are the same in M₂, and germ independence is not needed. An end point at p₀ extends the curve at once, IsCurve asking continuity only there. {τ ≥ 1} ⊂ N₀, N₀ being a future set; so a curve that leaves N₀ to the past has met S. The tube is in I⁻(S₊), so in {τ < 1}: S does not meet C₀, hence is closed in M₂. End point of a curve that stays in the past cone: at a limit point off the cone on [v₁, v₂], J gives dist ≤ Δt; on it, a static box and the strict increase of t; at t = 0 the only point is p₀. N₀: IsCauchySurfaceFor.restrictOpens (GX/BBS/CommonSubExtension.lean). SIZE: one dispatch [c]."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "M₁′ and M₂ are two globally hyperbolic spacetimes with N₀ open in both and one Cauchy surface S ⊂ N₀ for the three, M₁′ without interaction and M₂ with one",
+     "new": "M₁ and M₂ are two globally hyperbolic spacetimes with N₀ open in both and one Cauchy surface S ⊂ N₀ for the three, M₁ without interaction and M₂ with one (M₁′ is not needed; from the statements of GX/BBS/CollisionGlue.lean, with GX.SurgeryExample.isInteraction_false for p, the absence of a common extension is compiled for M₁ and for M₁′, lean-gx/campaign/T-bbs-s6-collision-glue/AUDIT-1.json)"
+    }
+   ],
+   "note": "The first pair is the result sentence of the target; the next three are on T-bbs-s6-collision-cauchy (its title too), the last on T-bbs-s6-uniqueness-remark. They were written for the file once strict (paths GX/BBS/...)."
+  },
+  "7_question": {
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "the row closes after five or six proofs",
+     "new": "the row closes after two more proofs"
+    }
+   ],
+   "note": "Once the file is strict, and only if OQ-214 is still OPEN: three of the five are proved."
+  },
+  "dec_row": "none"
+ },
+ "rehearsal": "Every old string of master_text occurs once in its hub file today; roadmap.toml and curation.toml parse after the pairs. Not applied.",
+ "scope_check": {
+  "ok": true,
+  "detail": "The untracked files of lean-gx besides this target's are those of other targets (DSShapesRegular, LclosedTachyonCycle, SurgeryCylindrical and their campaign directories); no tracked file of lean-gx is modified. The other changes in the tree are in lean-lorentz and roadmap.toml, of other loops."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are in docstrings only and compile; no new Lean goes in the file. If the master wants a clean last audit on record, comparing the edited file with sha256.after_lean_edits is enough."
+}
