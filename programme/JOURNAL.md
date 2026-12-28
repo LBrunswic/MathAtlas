@@ -2115,3 +2115,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (24470), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: page 1 of the note
 - next: the audit of T-loc-singular-btz-cauchy-maximal; T-loc-singular-cbg-smooth
+
+## 2026-12-28 · wave of 2 · T-loc-singular-btz-cauchy-maximal, T-loc-singular-cbg-smooth
+- T-loc-singular-btz-cauchy-maximal, a strict audit and an independent reading of the statement, in agreement: for a connected globally hyperbolic singular flat spacetime M₀, any angles, such that M₁ (maximal Cauchy) has a maximal BTZ-extension M₂, the maximal Cauchy extension M₃ of M₂ is Cauchy-maximal and BTZ-maximal. This is the sentence of arXiv 1605.05530, l. 1455: a conjecture there, a question in the thesis, absent from the published version. The existence of M₂ is a hypothesis. With « globally hyperbolic » read as « has a Cauchy surface », as the author does, it is compiled in the scaffold and waits on OQ-202 (four files: GerochClosedOnly and CauchyClosedOrder, two each).
+- T-loc-singular-cbg-smooth: the morphisms of § 4 are diffeomorphisms onto their images at the singular lines for the cylindrical structure; M₀ and its maximal extension are both Σ₀ × ℝ; branched morphisms are not differentiable at the massive line.
+- the note for the author is updated (reports/programme/2026-12-28): with the recommended answers 134 of the 136 rows close and 2 leave the count.
+- hub gate before this wave: green at 30f5df5e, no exception, pushed.
+- closed statements: ett 108 of 136, the others unchanged
+- gates: lean-causal ✓ (24696), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: page 1 of the note; OQ-192 and OQ-202 first
+- next: T-loc-singular-btz-extension-exists (running); little else needs no ruling
