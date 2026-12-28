@@ -369,6 +369,9 @@ import Causal.Remarks.SingularRestart.Local
 import Causal.Remarks.SingularRestart.Germ
 import Causal.Remarks.SingularRestart
 import Causal.Remarks.SingularRestart.Example
+import Causal.Remarks.SingularCBG.Extension
+import Causal.Remarks.SingularCBG
+import Causal.Remarks.SingularCBG.Examples
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
