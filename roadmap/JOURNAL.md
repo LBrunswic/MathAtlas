@@ -3348,3 +3348,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: 0dbcb974, ledgers 46e5f01d
 - wall time: 21:35–22:34; agents in parallel: 3
 - next: T-bbs-s7-pp-complete (active), then the audits and the row bbsprop:pp
+
+## 2026-12-28 23:10 · T-bbs-s7-pp-complete, T-bbs-s7-pp
+- T-bbs-s7-pp-complete: closed, one dispatch: bbsprop:pp for complete surfaces, compact or not, without cusp, nothing cited. Two independent audits, both A and both for delegation; the row is marked, bucket A, under DEC-349, which rules nothing on what the author means for cusps or for « compact ». OQ-215 is closed as without object.
+- closure of bbs **52 of 68**. The 16 rows left wait on OQ-179, OQ-211, OQ-212, OQ-213, OQ-214, OQ-216; with the answers recommended no proof is left.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: e9a9154a, ledgers 2a9998b4
+- wall time: 22:25–23:10; agents in parallel: 2
+- next: the prepared answers read once more against the hub; a planning run on what else serves BBS
