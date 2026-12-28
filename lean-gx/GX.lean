@@ -199,6 +199,8 @@ import GX.BBS.AdSBTZSpace
 import GX.BBS.AdSBTZLineChart
 import GX.BBS.AdSBTZSingular
 import GX.BBS.AdjoinLines
+import GX.BBS.AdSBTZRay
+import GX.BBS.DualDomain
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
@@ -459,5 +461,6 @@ import GX.Lorentz.HSTriangle
 import GX.BBS.CollisionGlue
 import GX.BBS.SurgeryCylindrical
 import GX.BBS.CollisionCauchy
+import GX.BBS.SurgerySlab
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

@@ -1347,3 +1347,11 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1342](entries/1342-no-imprisonment-in-a-compact-set-from-a.md) | pattern | No imprisonment in a compact set from a time function: GX.CollisionCauchy.extensible_of_compact |
 | [1343](entries/1343-to-carry-a-cauchy-surface-of-m-to-a-spac.md) | pattern | To carry a Cauchy surface of M₁ to a spacetime that contains only a future part of M₁, use GX.CollisionCauchy.IsFuturePart |
 | [1344](entries/1344-a-causal-curve-that-ends-at-an-interacti.md) | pattern | A causal curve that ends at an interaction is extended with GX.CollisionCauchy.le_of_tendsto_interaction |
+| [1345](entries/1345-the-surgery-of-bbs-7-2-backwards-with-it.md) | pattern | The surgery of BBS § 7.2 backwards, with its slab: GX.SurgerySlab.example_slab |
+| [1346](entries/1346-to-extend-a-homeomorphism-from-the-side.md) | pattern | To extend a homeomorphism from the side of a solid cone or of a cylinder to the inside, extend along the segments from the centre of the top |
+| [1347](entries/1347-in-which-spacetime-is-the-slab-a-deforma.md) | pattern | In which spacetime is the slab a deformation retract? In one that is itself a slab, nothing is to be assumed |
+| [1348](entries/1348-to-say-that-the-cones-cut-out-by-a-surge.md) | pattern | To say that the cones cut out by a surgery are the future and the past of record, use GX.SurgerySlab.isSurgery_cones_eq |
+| [1349](entries/1349-a-group-acts-properly-discontinuously-on.md) | pattern | A group acts properly discontinuously on {x : B(x, λ) > 0 on Λ}: finitely many returns first, compact sets next |
+| [1350](entries/1350-the-domain-dual-to-a-limit-set-need-not.md) | pattern | The domain dual to a limit set need not be convex, and may be empty |
+| [1351](entries/1351-the-type-of-the-bound-variable-in-q-for.md) | pattern | The type of the bound variable in {q | …} for a set of points of kModel |
+| [1352](entries/1352-to-embed-a-neighbourhood-of-a-ray-of-les.md) | pattern | To embed a neighbourhood of a ray of ℬ, less the line, in a quotient of a domain of AdS₃, use GX.existsUnique_isIsometricEmbedding_of_wedge |

@@ -13268,3 +13268,8 @@ Exact pairs for `registers/DECISIONS.md`, each old string found once.
 - **§ 1:** T-bbs-s7-pp-holonomy compiled: it carries (H3) and « the same length », all that ties the group to Ω. *Refuted* by a pair `h_l`, `h_r` with (H1)–(H4) and a ray that is empty.
 - **§ 3:** a second opinion, on whether (H1)–(H4) are a cited input or a reading.
 - **§ 4:** T-bbs-gott-pair compiled, then a second opinion on DEC-334 (a) for `bbsrem:masspositive`.
+
+### After the audits of 2026-12-28 (master)
+
+- **N68 § 1, first fact, is wrong** for « slice » closed, edgeless and acausal: `{t = t₀}` cuts an open part of a surgered spacetime in one. That some `M̂` have no slice through `p₀` stays true by hand, with the example of lean-gx/campaign/T-bbs-s7-example-slab/AUDIT-3.json (closed time-like curves near `p₀`).
+- T-bbs-s7-example-slab, T-bbs-s7-pp-domain and T-bbs-s7-pp-model are audited. « Convex » (l.3196) is false by hand for a surface with a boundary component; `bbsprop:pp` does not use it (T-bbs-s7-pp-domain, AUDIT-1).

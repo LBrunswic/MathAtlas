@@ -1,0 +1,132 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-pp-domain",
+ "files": [
+  "scaffold/GXScaffold/BBS/DualDomain.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/DualDomain.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/BBS/DualDomain.lean": "179d8d1dddc35e19185f5072d596a0590b35cb947e9b914061031e2343afe770"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": [
+  "lake env lean -DwarningAsError=true on the file: no message; #print axioms of 6 statements, standard only",
+  "a copy renamed by the graduation rules (mktemp -d), same options: no message",
+  "lake build GXScaffold.BBS.DualDomain, only this module built",
+  "a consumer file (mktemp -d) importing it with GX.BBS.AdjoinLines: D.Space, D.str, D.isSingularAdSSpacetime, D.str_sing fill the fields of AdjoinLinesData; the four hypotheses in the form of the block fill DualDomainData"
+ ],
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "tex_lines": [
+    3196,
+    3217
+   ],
+   "status": "partial",
+   "marked": false,
+   "status_note": "Research target, a step towards the row: the domain Omega and the quotient M, for an abstract compact Lambda. The statement of the target is proved in full. The label is not marked. (AUDIT-1: Omega is the printed one up to the double cover; l.3196 « convex » is false when there is a boundary component.)",
+   "decls": [
+    "GX.DualDomainData",
+    "GX.dualDomain",
+    "GX.DualDomainData.printed",
+    "GX.DualDomainData.Omega",
+    "GX.DualDomainData.Space",
+    "GX.DualDomainData.str",
+    "GX.DualDomainData.proj",
+    "GX.DualDomainData.isSingularAdSSpacetime",
+    "GX.DualDomainData.exists_isIso_proj",
+    "GX.DualDomainData.exists_isIso_quadric",
+    "GX.DualDomainData.proj_eq_proj_iff",
+    "GX.exists_mul_norm_le_kPolar",
+    "GX.exists_le_kPolar_of_mem_hull",
+    "GX.DualDomainData.finite_returns",
+    "GX.btzDualData_instance",
+    "GX.dualDomain_torsion"
+   ],
+   "hypotheses": [
+    {
+     "paper": "rho : Gamma -> kGroup (-1) 2",
+     "here": "carried",
+     "note": "group homomorphism; no topology on Gamma; injectivity not asked (it follows from the two last hypotheses)"
+    },
+    {
+     "paper": "Lambda compact in KAmb 2",
+     "here": "carried",
+     "note": "not asked: null, kPolar >= 0 on it, spanning, non-empty"
+    },
+    {
+     "paper": "each rho gamma takes Lambda into the positive multiples of its elements",
+     "here": "carried",
+     "note": "map_mem"
+    },
+    {
+     "paper": "for every C finitely many gamma with |rho gamma lambda| <= C for all lambda in Lambda",
+     "here": "carried",
+     "note": "finite_bounded"
+    },
+    {
+     "paper": "Gamma without torsion",
+     "here": "carried",
+     "note": "an element of finite order is 1. Used for freeness only, and needed for it: dualDomain_torsion"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The statement of the target is true as titled; no hypothesis is missing and torsion-freeness cannot be dropped (dualDomain_torsion, compiled: a group of order 2 with every other hypothesis and a fixed point in Omega).",
+    "Limit cases, by hand. Lambda empty: Omega is the whole quadric and the finiteness hypothesis makes Gamma finite, so trivial. 0 in Lambda, or Lambda non-empty and some rho gamma = -id: Omega is empty and the statement is void. So the consumers have to prove that Omega is not empty; it is not a conclusion here.",
+    "L.3196-3199: open, invariant, Hausdorff quotient without singular point need none of [barbtz1, barbtz2, bks]. Strongly causal and homeomorphic to S x R are not covered.",
+    "L.3198: pi_1(Sigma) should be pi_1(S) (already in N74, section 2, 5)."
+   ],
+   "questions": [
+    "Omega of l.3217 is a set of AdS_{3,+} (points whose dual plane misses K). Reading taken, that of N74 section 1: its lift {kPolar (-1) x lambda > 0 on Lambda} in the quadric. By hand the two are in bijection when kPolar >= 0 on Lambda, the signs for which K is in AdS_{3,+} (l.3212); injectivity is compiled (neg_notMem_dualDomain), K and AdS_{3,+} are not formalized."
+   ]
+  }
+ ],
+ "instances": [
+  {
+   "decl": "GX.btzDualData_instance",
+   "all_hypotheses_at_once": true,
+   "what": "every zeta /= 0; Gamma = Z by adsBTZGamma zeta, Lambda = {(0,(1,e2)),(0,(1,-e2))}; Omega = {|y2| < t}, not empty; M is isomorphic to E/<gamma_0> of record (GX.adsBTZ)"
+  },
+  {
+   "decl": "GX.dualDomain_torsion",
+   "all_hypotheses_at_once": false,
+   "what": "diag(1,1,-1,-1), same Lambda: only torsion-freeness fails, and the action is not free"
+  }
+ ],
+ "not_proved": [
+  "Omega non-empty or connected; « convex » (l.3196) is not claimed, and is false in the instance",
+  "M strongly causal, homeomorphic to S x R",
+  "that Omega is the printed one (K, AdS_{3,+})",
+  "that two holonomies give such data",
+  "second countability of M"
+ ],
+ "consumers_need": [
+  "T-bbs-s7-pp-ends: extend DualDomainData (structure ... extends DualDomainData Gamma); take A := D.str, spacetime := D.isSingularAdSSpacetime, sing_eq := D.str_sing in AdjoinLinesData. First condition of separation: exists_le_kPolar_of_mem_hull at y with a := rho g_n a_n (in the cone by map_mem_hull, in X_-1 by kGroup_mem_kModel), against kPolar_kGroup and kPolar x_n a_n -> 0; it is stated with neighbourhoods, so for sequences and nets.",
+  "T-bbs-s7-pp-model asks for pi : U -> M a local isomorphism: exists_isIso_quadric gives it from open sets of the quadric contained in Omega; the fibres are proj_eq_proj_iff.",
+  "T-bbs-s7-pp-holonomy: its output fills the four Prop fields in the form of the block; torsionFree is IsOfFinOrder gamma -> gamma = 1, from (H2)."
+ ],
+ "extra_decls": [
+  "GX.kPolarCLM",
+  "GX.isTopologicalManifold_kModel",
+  "GX.dualDomain_finite_returns",
+  "GX.isOpen_dualDomain",
+  "GX.neg_notMem_dualDomain",
+  "GX.btzDomainHomeo",
+  "LocallyCompactSpace (kModel (-1) 2)"
+ ],
+ "kb_proposals": [
+  "To make a group act properly discontinuously on an open set of a linear quadric, prove finitely many returns between neighbourhoods of two points and derive ProperlyDiscontinuousSMul with IsCompact.induction_on on K x L; IsProperlyDiscontinuous.of_properlyDiscontinuousSMul and freeness for groups without torsion follow.",
+  "An estimate linear in lambda in a compact set should be stated on PointedCone.hull R Lambda (Submodule.span_induction): the group preserves the cone, not the set.",
+  "The coercion of an Opens (kModel (-1) 2) set in a statement needs the binder type in {q : kModel (-1) 2 | ...}; without it Lean takes the image in KAmb 2."
+ ],
+ "notes": "Imports GX.BBS.AcausalSlice (adsQuadricStructure) and GX.BBS.AdSGeneralBTZ (orbitsHomeo). The names Space, str, proj are in the namespace GX.DualDomainData. The holonomy file must not define a second DualDomainData."
+}

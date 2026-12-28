@@ -1,0 +1,182 @@
+{
+ "target": "T-bbs-s7-pp-model",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_notes": "The Lean proves the title, for both lines and both ends, and needs no change of statement or proof. Minor: the title of the block is inexact for ε = −1; one finding of the REPORT reads the undefined Ω(γ₁,γ₂) as the wrong set; two places of the docstrings are completed.",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "certified": false,
+   "notes": "Not marked, partial. What is proved is one step of the printed proof, in the model."
+  }
+ ],
+ "title_clauses": {
+  "V open, meets the line in an open half, not the other": "adsBTZRayOpens is an Opens; clause 2 of adsBTZRay_printed gives V ∩ line = {ε u < artanh m} in the abscissa u, for each b; clause 3 the other line.",
+  "signs": "By hand and in the file: point (η cosh u, 0, sinh u, 0), y₁/(η x₀) = tanh u. ε = 1: u < artanh m. ε = −1: u > −artanh m, so « bounded by m » of the title is wrong by a sign there; title corrected. Future line: η = −1, x₀ ≤ −1, kTime (−1) a v = −x₀(v) t(a) > 0 at a on the axis, so the segments go from l₂ in the past to c₊ in the future, and the reverse for c, as l.3271–3272 and l.3268 ask.",
+  "AdSBTZPiece": "adsBTZRayPiece: conn from {ε tanh u < m}, an interval, not empty for m > −1; disj; fut = b; P.V = V by rfl.",
+  "U": "explicit, open, in {|y₂| < t}, invariant by all powers, the set of the cos s · a + sin s · v with 0 < s < π/2, a any point of the axis (component t > 0), v any point of the half-line; s, a, v unique. B(a, v) = 0 and B(v, v) = 1, so these are unit-speed time-like geodesics.",
+  "V less the line": "image of U by adsBTZQuadClass, fibres the orbits of ⟨γ₀⟩, local isomorphism.",
+  "embedding": "∃! j with IsIsometricEmbedding of record on P.str.restrictOpens P.str.regOpens, the type of AdjoinLinesData.isom; j[q] = π q. IsLocIso is new; no definition of record says it for SingularChartStructure (IsGXMorphism is for (G, X)-manifolds). « M without singular point » is dropped, a weaker hypothesis.",
+  "sequences": "last clause of printed, to any point of the line; adsBTZRayMap_tendsto is the form with P.V and P.r used in IsSeparated, and gives kPolar x_n a_n → 0 too.",
+  "hidden hypotheses": "none; ζ > 0, ε = ±1, −1 < m < 1."
+ },
+ "instances_checked": {
+  "adsBTZRay_instance": "All hypotheses at once, for both b with their own m and ε: f is IsLocIso, has the orbits for fibres, j is the inclusion, D is an AdjoinLinesData with the two pieces and IsSeparated; every point of each half-line is a limit, so the last clause is not vacuous."
+ },
+ "paper_l3271_3292": "Not in full, even with the vertex put aside. Said: U(c) as a set, U(c) ⊂ Ω₀, and that V, a neighbourhood of the open half-line in the model, less the line, embeds in M as soon as π is given; with clause 3 of AdjoinLinesData.printed this is « a neighbourhood of r(c) in M̂ is isometric to a neighbourhood of an open half of l₁ in M̂₀(γ₁,γ₂) ». Left to T-bbs-s7-pp-ends: U(c) ⊂ Ω, the stabiliser and the translates (l.3275–3279), the disjointness (l.3282), future against past, the two conditions of separation. The SCOPE of the file says so.",
+ "consumer": {
+  "serves": true,
+  "probes": [
+   "f = class of g⁻¹ • q on the wedge, in the quotient of an open part of the quadric by any Γ with IsQuotientAction, free: IsLocIso, compiled.",
+   "the first condition of IsSeparated for j, from: f(q_n) → y and a_n on the axis imply that kPolar q_n a_n does not tend to 0; compiled.",
+   "for λ with |x₀| < ε y₁: 0 < kPolar (−1) v λ iff ε tanh u < η x₀/(ε y₁), and this number is in ]−1, 1[; compiled.",
+   "m ≥ 1: the third condition on U is empty; compiled."
+  ],
+  "note": "No public statement says that the wedge is not empty; it is one line from surjective_adsBTZRayMap, given in the consumer's text."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "nice taskset -c 0-5 lake env lean -DwarningAsError=true on the file, on a copy after the graduation rules, on that copy after import GX (no clash), and on the copy with lean_edits",
+  "header_end_character": 5505,
+  "names_not_": 0,
+  "report_names": "every name of decls and extra_decls exists"
+ },
+ "scope": {
+  "ok": true,
+  "notes": "Of the closer: AdSBTZRay.lean and its campaign directory. The other untracked paths belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of T-bbs-s7-pp-model",
+   "what": "« bounded by m » is exact for ε = 1; for ε = −1 the bound is −artanh m in the abscissa.",
+   "fix": "master_text.6_roadmap[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-model/REPORT.json: labels[0].findings[3]",
+   "what": "« U(c) ⊂ Ω(γ₁,γ₂) » is read with {|y₂| < t}. The text does not define Ω(γ₁,γ₂); the domain it defines, Ω₀ (l.3141–3143), is {|y₂| < t, |y₁| < −x₀}. The inclusion stays true.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-model/REPORT.json: consumers_need[1]",
+   "what": "« choose epsilon by the side and m = ± tanh of the bound » says neither that ε is the same for the two rays nor which sign goes with which.",
+   "fix": "report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRay.lean:592",
+   "what": "The end of the docstring of isIsoEmbedding_smul_adsQuadric cannot be understood.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRay.lean:77",
+   "what": "SCOPE does not relate V to the M̂₀(γ₁,γ₂) of the text.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRay.lean:648",
+   "what": "strictMono_tanh repeats tanh_strictMono' of GX/Lorentz/HypConeHSApex.lean:495, which this file does not import. No change: the import would cost more than the three lines.",
+   "fix": "none"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRay.lean",
+   "old": "/-- An element `g` of `G₋₁` that maps an open set `U` of `X₋₁` into an open set `U′` is an embedding of\nthe restricted structures: for the quotient of `U′`, read at a conjugate of `γ₀`. -/",
+   "new": "/-- An element `g` of `G₋₁` that maps an open set `U` of `X₋₁` into an open set `U′` is an embedding of\nthe restricted structures. Composed with the projection to a quotient of `U′` by a free action, it is a local\nisomorphism of `U`; this is for the wedge, when a conjugate of `γ₀` is in the group. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSBTZRay.lean",
+   "old": "* The half-line is open: its end `ε u = artanh m` is not in `V` (N74 § 2, 1).",
+   "new": "* The half-line is open: its end `ε u = artanh m` is not in `V` (N74 § 2, 1). For `m ≥ 1` the third condition is\n  empty; for the future line `U` is then `Ω₀` (l.3141–3143) and `V` is `M̂₀(γ₁, γ₂)` (l.3158), by hand."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-model/REPORT.json",
+   "old": "l.3273-3274, « Clearly U(c) in Omega(gamma_1, gamma_2) »: true, it is the first clause on U (|y_2| < t).",
+   "new": "l.3272-3273, « Clearly U(c) in Omega(gamma_1, gamma_2) »: neither Omega(gamma_1, gamma_2) nor M(gamma_1, gamma_2) (l.3292) is defined in the text; what is defined is Omega_0, M_0(gamma_1, gamma_2) and hat M_0(gamma_1, gamma_2) (l.3141-3158). Read with Omega_0 the inclusion is true: for the future line Omega_0 is {|y_2| < t, |y_1| < -x_0}, the first two conditions on U; it is smaller than {|y_2| < t}, the domain of E."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-model/REPORT.json",
+   "old": "choose epsilon by the side and m = ± tanh of the bound; mem_adsBTZHalfLine_iff.",
+   "new": "if the null vectors beside the axis have epsilon y_1 > |x_0|, take this epsilon for both rays, and m = inf of x_0/(epsilon y_1) on the past line, m = -sup of it on the future line (AUDIT-1); mem_adsBTZHalfLine_iff."
+  }
+ ],
+ "sha256": {
+  "lean_before": "71453491b49529a6d522f88e99d0cf8dedca2d40be0156d5acedde2c5e3ec7fd",
+  "lean_after": "1f336d75b411f21bbfdb4bcdd52f7ff1397879e54ce6f11c60b4ee6be4978a91",
+  "report_before": "3a388921015fdc928258649faf69285b72cc20e0cb596a589cc20f6c8c366b0e",
+  "report_after": "b36e6c4abe368d8112f366d7a87ace2251d3543bad8182f7648a19ae7eaf36a9"
+ },
+ "master_text": {
+  "note": "No label certified; no DEC row. Each old string occurs once; the pairs commute with those of AUDIT-1 of T-bbs-s7-pp-domain (both orders tried in memory, same roadmap); the TOML files parse after them.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "still to be proved for Ω/π₁(S) (GX/BBS/AdjoinLines.lean)",
+    "new": "still to be proved for Ω/π₁(S) (GX/BBS/AdjoinLines.lean); the neighbourhoods of an open half of a line in the model, and the isometry that a local isomorphism of the wedge U(c) induces on them, are in GX/BBS/AdSBTZRay.lean"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdjoinLines\n",
+    "new": "import GX.BBS.AdjoinLines\nimport GX.BBS.AdSBTZRay\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "title": "To embed a neighbourhood of a ray of ℬ, less the line, in a quotient of a domain of AdS₃, use GX.existsUnique_isIsometricEmbedding_of_wedge",
+    "kind": "pattern",
+    "body": "GX/BBS/AdSBTZRay.lean. Give f on GX.adsBTZWedge η m ε, a local isomorphism (SingularChartStructure.IsLocIso) with the orbits of adsBTZGamma ζ for fibres; the result is the field isom of GX.AdjoinLinesData for the piece GX.adsBTZRayPiece. η = −1 is the future line, 1 the past one; the half-line is ε tanh u < m, so for ε = −1 it is u > −artanh m. For any two local isomorphisms with the same fibres, the first one surjective: IsLocIso.existsUnique_isIsoEmbedding. To work on the quadric and not on the covering, use GX.adsBTZQuadClass, whose x₀ and y₁ are those of the point (GX.x₀_y₁_adsBTZQuadClass)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "in an open half of it, bounded by m and on the side ε, and not the other line",
+    "new": "in an open half of it, the points with ε y₁ < m |x₀|, that is ε u < artanh m for y₁ = |x₀| tanh u, and not the other line"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "s_n → π/2. SIZE: one dispatch.",
+    "new": "s_n → π/2. SIZE: one dispatch. RESULT (2026-12-28, audit AUDIT-1): proved in full, GX/BBS/AdSBTZRay.lean, GX.adsBTZRay_printed, for the two lines and the two ends; « bounded by m » in the first title was exact for ε = 1 only, for ε = −1 the half is u > −artanh m. The piece is GX.adsBTZRayPiece, the embedding GX.existsUnique_isIsometricEmbedding_of_wedge, in the form of AdjoinLinesData.isom, for any m > −1 and with no condition on the singular set of M; s_n → π/2 and kPolar (−1) x_n a_n → 0 are GX.adsBTZRayMap_tendsto. Instance: GX.adsBTZRay_instance, M = E/⟨γ₀⟩, both lines at once. No label is certified."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "so the two open rays end at inf u/v and sup u/v.",
+    "new": "so the two open rays end at inf u/v and sup u/v. IN THE FORM OF GX/BBS/AdSBTZRay.lean (AUDIT-1 of T-bbs-s7-pp-model): in the frame of adsBTZGamma ζ_i let the λ beside the axis have ε y₁ > |x₀|, ε = ±1; for v on the line of η, kPolar (−1) v λ > 0 iff ε tanh u < η x₀(λ)/(ε y₁(λ)), a number of ]−1, 1[ (compiled by the audit). So the same ε serves both rays, m = inf x₀/(ε y₁) for the past one (η = 1, b = false) and m = −sup x₀/(ε y₁) for the future one (η = −1, b = true); with w = (ε y₁ + x₀)/(ε y₁ − x₀), which is u/v, x₀/(ε y₁) = (w − 1)/(w + 1), and the bounds 0 < m_i ≤ w ≤ M_i give −1 < m < 1. THE MAP: ρ c_i = g · adsBTZGamma ζ_i · g⁻¹, f q = the class of g • q on adsBTZWedge; IsLocIso f by IsLocIso.comp from exists_isIso_quotient_of_free and isIsoEmbedding_smul_adsQuadric (compiled by the audit; Nonempty of the wedge from surjective_adsBTZRayMap and AdSBTZPiece.nonempty_regOpens)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "‖g_n a_n‖ ≥ 1/√‖B‖.",
+    "new": "‖g_n a_n‖ ≥ 1/√‖B‖. The passage from a sequence of (D.P i).str.regOpens to x_n, a_n is adsBTZRayMap_tendsto with surjective_adsBTZRayMap and mem_adsBTZWedge_iff_exists (compiled by the audit of T-bbs-s7-pp-model)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "LEFT HERE: T-bbs-s7-pp-ends applied to the output of T-bbs-s7-pp-holonomy",
+    "new": "FOR THE FINDINGS OF THE ROW (AUDIT-1 of T-bbs-s7-pp-model): Ω(γ₁,γ₂) (l.3273) and M(γ₁,γ₂) (l.3292) are not defined; the text defines Ω₀, M₀(γ₁,γ₂) and M̂₀(γ₁,γ₂) (l.3141–3158), and it is M̂₀ that contains l₁; for r₋(c) the past version of them is to be read. LEFT HERE: T-bbs-s7-pp-ends applied to the output of T-bbs-s7-pp-holonomy"
+   }
+  ],
+  "roadmap_set": [
+   {
+    "id": "T-bbs-s7-pp-model",
+    "status": "done",
+    "commit": "<the commit of the file>",
+    "note": "without --evidence"
+   }
+  ]
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The Lean edits touch docstrings only; no statement or proof is changed or added."
+}

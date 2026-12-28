@@ -1,0 +1,157 @@
+{
+ "target": "T-bbs-s7-pp-domain",
+ "package": "lean-gx",
+ "auditor_round": 1,
+ "date": "2026-12-28",
+ "verdict": "minor",
+ "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomain.lean",
+ "sha256_before": "179d8d1dddc35e19185f5072d596a0590b35cb947e9b914061031e2343afe770",
+ "sha256_after": "ed9b2ba0c610e99784cef8e4987ce2657662872f817b2ea9e08b4437de391a22",
+ "report_sha256_before": "1b897bfad03facde927bb013c20e61e7957df72efd2150d2bc4ea2c69bec5a4e",
+ "report_sha256_after": "902e77c1cfb17a39650ec35ecffbe6f68b3a007483895ce61b38f31a35cbd9e7",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked and not certified. The file proves the title of the target in full, for an abstract compact Λ."
+  }
+ ],
+ "checks": {
+  "hypotheses": "DualDomainData has ρ, Λ and four Prop fields, term for term the four of the title: compact, map_mem, finite_bounded, torsionFree. Nothing hidden; Γ has no topology. Injectivity of ρ follows (a kernel element has all its powers in one bounded set).",
+  "printed": "Open; invariant; by isomorphisms; free; GX.IsProperlyDiscontinuous, both halves (discrete stabilisers and separation of orbits), and the condition on compact sets; Hausdorff; IsSingularAdSSpacetime of record; sing = ∅; Ω → M local isomorphism, onto, fibres = orbits. Every conclusion of the title is there.",
+  "structures": "Those of record: str is SingularChartStructure.quotient of adsQuadricStructure.restrictOpens; Space is Orbits. IsProperlyDiscontinuous is that of GX/Singular/Quotient.lean. No new weaker notion.",
+  "instance": "All fields at once, every ζ ≠ 0, Ω ≠ ∅, M ≅ E/⟨γ₀⟩ of record by the map induced by the covering. True and not degenerate.",
+  "torsion": "r = diag(1,1,−1,−1) in the coordinates (x₀, t, y₁, y₂) is in kGroup (−1) 2, of order 2, fixes (0,(1,0)) ∈ Ω; compactness, map_mem and finiteness proved for ⟨r⟩. A true counterexample to the statement without torsionFree.",
+  "limit cases": "Λ = ∅, 0 ∈ Λ, ρ γ = −id: recomputed, as the docstring says.",
+  "Omega of l.3217": "Yes, up to the double cover, by hand. K is the hull of Λ in a chart RP³∖P and contains Λ; P gives each point of Λ one lift, and K is the image of the cone C over these lifts, a cone without 0. C∖0 is convex, so B(x,·) without zero on K has one sign on Λ̂, and conversely. The signs must be those with B ≥ 0: for a Cantor set Λ a plane P may separate Λ, and then the hull has segments outside AdS; « K is a convex subset contained in AdS_{3,+} » (l.3212) excludes it. So the points of the text are the classes ±x with x ∈ Ω̂ or −x ∈ Ω̂; Ω̂ ∩ −Ω̂ = ∅ (neg_notMem_dualDomain), so Ω̂ → Ω is a bijection, a local isometry, hence an isometry, equivariant for the lift ρ γ that keeps Λ̂ positive; the other lift, −ρ γ, exchanges Ω̂ and −Ω̂. −Ω̂ gives the same M, −id being in kGroup (−1) 2 and central. If K were read without Λ, Ω would not be open: this reading is excluded.",
+  "Omega not empty": "Not here, rightly. The consumer is T-bbs-s7-pp-ends: a point of an axis is in Ω. Its block had it only implicitly (« U_i in Ω »), and for I ≠ ∅ only; added to its title and text. T-bbs-s7-pp has to ask I ≠ ∅ or to use three λ.",
+  "consumers": "What T-bbs-s7-pp-ends needs is public: the first condition of separation, with nets of Ω and the quotient, was compiled from the public lemmas (probes). The names and types fit the fields A, spacetime, sing_eq of AdjoinLinesData. exists_isIso_quadric fits « π a local isomorphism » of T-bbs-s7-pp-model. The hypotheses of T-bbs-s7-pp-holonomy (H1), (H2) give finite_bounded, torsionFree."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: propext, Classical.choice, Quot.sound, on 13 declarations",
+  "how": "lake env lean -DwarningAsError=true on the file, silent; same for the file with lean_edits and for its graduation copy. No lake build, not to disturb the closers. The word sorry occurs once, in « 0 `sorry` ».",
+  "graduation_copy": "The renaming changes nothing (no GXScaffold, no `open GX`). Header ends at character 5900 with lean_edits. No clash of names in lean-gx/GX nor in the scaffold; no name starts with not_."
+ },
+ "scope": "The closer's two files only; the other entries of git status belong to other targets.",
+ "docstring_contract": "Checklist and SCOPE present; true, but for finding 1 and the omission of finding 2.",
+ "probes": {
+  "status": "compiled after the file, 0 sorry, standard axioms; not proposed for the file",
+  "text": "/-- first condition of separation, in the abstract -/\ntheorem DualDomainData.probe_first {Γ : Type*} [Group Γ] (D : DualDomainData Γ) (x : ℕ → D.Omega) (a : ℕ → KAmb 2)\n    (ha : ∀ n, a n ∈ PointedCone.hull ℝ D.Λ) (haX : ∀ n, a n ∈ kModel (-1) 2)\n    (h0 : Tendsto (fun n => kPolar (-1) (x n : kModel (-1) 2) (a n)) atTop (𝓝 0)) (y : D.Space) :\n    ¬ Tendsto (fun n => D.proj (x n)) atTop (𝓝 y) := by\n  intro hy\n  induction y using Quotient.inductionOn with | h y => ?_\n  obtain ⟨ε, hε, h⟩ := exists_le_kPolar_of_mem_hull D.isCompact y.2\n  have hW := ((continuous_subtype_val.comp continuous_subtype_val).continuousAt (x := y)).eventually h\n  have ho : IsOpenMap D.proj := isOpenMap_quotient_mk'_mul\n  obtain ⟨n, h1, h2⟩ := ((hy.eventually (ho.image_mem_nhds hW)).and (h0.eventually_lt_const hε)).exists\n  obtain ⟨z, hz, e⟩ := h1\n  obtain ⟨γ, hγ⟩ := D.proj_eq_proj_iff.1 e.symm\n  have h3 := hz _ (D.map_mem_hull γ (ha n)) (kGroup_mem_kModel (D.ρ γ).2 (haX n))\n  simp only [Function.comp] at h3\n  rw [← hγ, kPolar_kGroup] at h3\n  linarith\n\n/-- `Ω` of the instance is not convex -/\ntheorem probe_nonconvex : ∃ x ∈ dualDomain {btzNull 1, btzNull (-1)}, ∃ y ∈ dualDomain {btzNull 1, btzNull (-1)},\n    kPolar (-1) (x : KAmb 2) (y : KAmb 2) = -199 := by\n  have m : ∀ s : ℝ, s ^ 2 = 100 → ((s, (1, (10:ℝ) • eSp 0)) : KAmb 2) ∈ kModel (-1) 2 := fun s hs => by\n    have e : ‖(10:ℝ) • EuclideanSpace.single (0 : Fin 2) (1:ℝ)‖ = 10 := by rw [norm_smul]; simp\n    simp only [kModel, kForm, Causal.Flat.minkQ, eSp, mem_setOf_eq, hs, e]; norm_num\n  rw [dualDomain_btzNull]\n  refine ⟨⟨_, m 10 (by norm_num)⟩, by simp [eSp], ⟨_, m (-10) (by norm_num)⟩, by simp [eSp], ?_⟩\n  have e : ‖(10:ℝ) • EuclideanSpace.single (0 : Fin 2) (1:ℝ)‖ = 10 := by rw [norm_smul]; simp\n  simp only [kPolar, Causal.Flat.minkB, eSp, real_inner_self_eq_norm_sq, e]; norm_num\n\n"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DualDomain.lean:65, SCOPE (b); REPORT.json, not_proved",
+   "what": "« that Ω is convex … not here » reads as a true fact left out. It is false in the file's own instance: x = (10,(1,(10,0))), y = (−10,(1,(10,0))) are in Ω, B(x,y) = −199 (compiled), and neither projective segment between them is in the image of Ω. It is false too for every S with a boundary component: « convex » (l.3196) is false for Ω as l.3217 defines it, as soon as there is a boundary component [r]: near a point p₊ of r(c) and a point p₋ of r₋(c), both in the closure of Ω̂, take x, x′ ∈ Ω̂; B(x, x′) is near B(p₊, p₋) = −cosh d < −1, so the segment from x to x′ leaves AdS, and the one from x to −x′ goes from Ω̂ to −Ω̂, which are open and disjoint; in the instance of GX/BBS/DualDomain.lean two points with B = −199 are compiled (AUDIT-1).",
+   "fix": "lean_edits 2, report_edits 1 and 2; a finding on l.3196 for the final row, in the block of T-bbs-s7-pp"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DualDomain.lean:61, SCOPE (a)",
+   "what": "The condition B ≥ 0 on Λ is given without its reason; without it the hull in the chart RP³∖P depends on P when Λ is not connected, and the equivalence with l.3217 fails.",
+   "fix": "lean_edits 1, report_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-bbs-s7-pp-ends and T-bbs-s7-pp",
+   "what": "No block says that Ω ≠ ∅ is to be proved, and no block asks I ≠ ∅.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomain.lean",
+   "old": "* **(a) `Ω` of l.3217.** `Λ` stands for a compact set of null vectors over the limit set, on which `B₋₁ ≥ 0`. A point `x`\n  of the quadric has its dual plane disjoint from the convex hull `K` iff `B₋₁(x, ·)` has one sign on `Λ`, that is\n",
+   "new": "* **(a) `Ω` of l.3217.** `Λ` stands for a compact set of null vectors over the limit set, on which `B₋₁ ≥ 0`: the signs for\n  which the hull `K ⊃ Λ` is in `AdS_{3,+} ∪ Λ` (l.3212). A point `x` of the quadric has its dual plane disjoint from `K`\n  iff `B₋₁(x, ·)` has one sign on `Λ`, `K` being the image of a convex cone; that is\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomain.lean",
+   "old": "* **(b) Not here**: that the holonomies of two hyperbolic metrics give such data (`T-bbs-s7-pp-holonomy`); that `Ω` is\n  convex, connected or not empty; that `M`",
+   "new": "* **« convex » (l.3196) is not claimed, and `Ω` is not convex in the instance**: `(10, (1, (10, 0)))` and\n  `(−10, (1, (10, 0)))` are in `Ω`, and neither of the two projective segments between their images is in the image of\n  `Ω`: the middle of one is `(0, (1, (10, 0)))`, outside `AdS_{3,+}`; that of the other, from the first point to the\n  opposite of the second, is `(10, 0)`, which is in neither of `Ω`, `−Ω`.\n* **(b) Not here**: that the holonomies of two hyperbolic metrics give such data (`T-bbs-s7-pp-holonomy`); that `Ω` is\n  connected or, outside the instance, not empty; that `M`"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-domain/REPORT.json",
+   "old": "Omega non-empty, connected or convex",
+   "new": "Omega non-empty or connected; « convex » (l.3196) is not claimed, and is false in the instance"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-domain/REPORT.json",
+   "old": "The label is not marked.\",",
+   "new": "The label is not marked. (AUDIT-1: Omega is the printed one up to the double cover; l.3196 « convex » is false when there is a boundary component.)\","
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-domain/REPORT.json",
+   "old": "By hand the two are in bijection when kPolar >= 0 on Lambda;",
+   "new": "By hand the two are in bijection when kPolar >= 0 on Lambda, the signs for which K is in AdS_{3,+} (l.3212);"
+  }
+ ],
+ "master_text": {
+  "2_curation": [],
+  "2_curation_note": "None. The row bbsprop:pp is open and changes with T-bbs-s7-pp; its evidence is in the consumers' blocks.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdjoinLines\n",
+    "new": "import GX.BBS.AdjoinLines\nimport GX.BBS.DualDomain\n"
+   }
+  ],
+  "4_strict_docstrings": "None.",
+  "5_kb": [
+   {
+    "title": "A group acts properly discontinuously on {x : B(x, λ) > 0 on Λ}: finitely many returns first, compact sets next",
+    "kind": "pattern",
+    "body": "GX/BBS/DualDomain.lean. For Λ compact and y positive on Λ, δ‖v‖ ≤ B(z, v) for z near y and v in PointedCone.hull ℝ Λ (GX.exists_mul_norm_le_kPolar, by Submodule.span_induction): state it on the cone, which the group preserves, not on Λ. With B(g x, g λ) = B(x, λ) this bounds g λ, so finitely many g return (dualDomain_finite_returns). Then ProperlyDiscontinuousSMul by IsCompact.induction_on on K ×ˢ L, GX.IsProperlyDiscontinuous.of_properlyDiscontinuousSMul, and freeness for a group without torsion. GX.DualDomainData.printed is the quotient, a Hausdorff singular AdS spacetime without singular point."
+   },
+   {
+    "title": "The domain dual to a limit set need not be convex, and may be empty",
+    "kind": "pitfall",
+    "body": "BBS l.3196 calls Ω convex. {x ∈ X₋₁ : B(x, λ) > 0 on Λ} is the trace on the quadric of a convex cone, but the cone may leave B(x, x) > 0: for the two null vectors of γ₀, Ω = {|y₂| < t} contains two points with B = −199, and no segment between them stays in Ω. The same holds when the surface has a boundary component. Nothing in GX/BBS/DualDomain.lean uses convexity. Ω is empty if some ρ γ = −id and Λ ≠ ∅, so a consumer of GX.DualDomainData has to prove Ω ≠ ∅."
+   },
+   {
+    "title": "The type of the bound variable in {q | …} for a set of points of kModel",
+    "kind": "pitfall",
+    "body": "In an equality with the coercion of an Opens (kModel (−1) 2), write {q : kModel (−1) 2 | …}. Without the type Lean may take the set in KAmb 2 and coerce the left side to its image."
+   }
+  ],
+  "6_roadmap": {
+   "title": "No correction: the title of T-bbs-s7-pp-domain is what is proved.",
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "N74 § 1, step 3) [r]. CAN START NOW, whatever the answers.",
+     "new": "N74 § 1, step 3) [r]. RESULT (2026-12-28, audit AUDIT-1): true as titled, GX/BBS/DualDomain.lean, GX.DualDomainData.printed; the structure GX.DualDomainData Γ has these hypotheses and no other, and « without torsion » is needed (dualDomain_torsion). Instance: ℤ by adsBTZGamma ζ, every ζ ≠ 0, Ω = {|y₂| < t} not empty, M isomorphic to E/⟨γ₀⟩ of record (btzDualData_instance). Ω not empty is not a conclusion, see T-bbs-s7-pp-ends. No label is certified. What follows is the text before the proof."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "Then there are the AdjoinLinesData on I × Bool for M = Ω/Γ, one future and one past open ray for each i, and IsSeparated holds",
+     "new": "Then Ω is not empty if I is not, and there are the AdjoinLinesData on I × Bool for M = Ω/Γ, one future and one past open ray for each i, and IsSeparated holds"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "After T-bbs-s7-pp-domain and T-bbs-s7-pp-model, which give the quotient and the pieces;",
+     "new": "FROM GX/BBS/DualDomain.lean (AUDIT-1 of T-bbs-s7-pp-domain): extend GX.DualDomainData Γ; A := D.str, spacetime := D.isSingularAdSSpacetime, sing_eq := D.str_sing. Ω NOT EMPTY is to be proved here, that file does not give it and without it all is void: a point a = sλ₀ + tλ_∞ of an axis, s, t > 0, is positive on all of Λ (step 2). First condition of IsSeparated: for x_n ∈ Ω, a_n in PointedCone.hull ℝ Λ and in kModel (−1) 2 with kPolar (−1) x_n a_n → 0, D.proj x_n has no limit in M; compiled in 15 lines from exists_le_kPolar_of_mem_hull, map_mem_hull and proj_eq_proj_iff, text in AUDIT-1.json, probes. The map of a piece: exists_isIso_quadric. After T-bbs-s7-pp-domain and T-bbs-s7-pp-model, which give the quotient and the pieces;"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "the rays are open, their vertices are not adjoined (N74 § 2, 1: with them l.3291–3292 is false).",
+     "new": "the rays are open, their vertices are not adjoined (N74 § 2, 1: with them l.3291–3292 is false); Ω of l.3217 is read in the quadric (AUDIT-1 of T-bbs-s7-pp-domain): Λ̂ is a set of null vectors over Λ with B ≥ 0, the signs for which K ⊂ AdS_{3,+} (l.3212), and Ω̂ = {B(x, λ) > 0 on Λ̂} maps bijectively, by an isometry that commutes with π₁(S), to the points of AdS_{3,+} = X₋₁/±1 whose dual plane misses K ⊃ Λ; the opposite choice −Ω̂ gives the same M, by −id; this step is by hand unless K is formalised. I IS NOT EMPTY, S having « some boundary component » (l.3182): ask it, or prove Ω̂ ≠ ∅ from three λ positive on each other, whose normalised sum is in Ω̂; T-bbs-s7-pp-holonomy allows I = ∅. FINDING, not used by the proposition: « convex » (l.3196) is false for Ω as l.3217 defines it, as soon as there is a boundary component [r]: near a point p₊ of r(c) and a point p₋ of r₋(c), both in the closure of Ω̂, take x, x′ ∈ Ω̂; B(x, x′) is near B(p₊, p₋) = −cosh d < −1, so the segment from x to x′ leaves AdS, and the one from x to −x′ goes from Ω̂ to −Ω̂, which are open and disjoint; in the instance of GX/BBS/DualDomain.lean two points with B = −199 are compiled (AUDIT-1)."
+    }
+   ],
+   "roadmap_set": [
+    {
+     "id": "T-bbs-s7-pp-domain",
+     "status": "done",
+     "commit": "<the commit of the file>"
+    }
+   ],
+   "note": "Set done without --evidence. T-bbs-s7-pp-model and T-bbs-s7-pp-holonomy need no change."
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are prose only; the statements and proofs are those of the closer, read in full. The probe is not put in the file."
+}
