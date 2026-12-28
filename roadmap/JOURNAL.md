@@ -3272,3 +3272,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - not taken by the master: the corollary of § 7.2 and bbsrem:masspositive by delegation, as N73 § 2 proposes: both questions are before the author, and the first is a reading of the printed class, the second leaves out printed sentences.
 - OQ-212, OQ-213, OQ-214 brought up to date (sizes; what NO would take). N70 § 5's gluing for bbsrem:uniqueness_maximal_globally_hyperbolic does not work and is replaced.
 - next: T-bbs-ext-leaf-ccc, T-bbs-s7-collared-disc, T-bbs-s7-hs-triangle-double, with the texts for the answers (active)
+
+## 2026-12-28 17:13 · wave of 6 · T-bbs-ext-leaf-ccc, T-bbs-s7-collared-disc, T-bbs-s7-pp-adjoin, T-bbs-s7-hs-triangle-double (with -sphere), T-bbs-oq211-texts, T-bbs-terminal-texts
+- begun 2026-12-24, stopped by the usage limit, resumed 2026-12-28; nothing was lost.
+- T-bbs-ext-leaf-ccc: closed; two audits, minor. The two corollaries of § 5.2 hold without sign when « CCC » includes the curves through space-like singular points. No label marked. Both auditors hold the reading delegable; the master does not take it yet: with the curves of the regular part only, bbscor:Lclosed fails by hand on a sphere with one tachyon, so the reading decides whether a printed corollary is true. First T-bbs-ds-shapes-regular (the other corollary under the narrower reading) and T-bbs-lclosed-tachyon-cycle (the counterexample, in Lean).
+- T-bbs-s7-collared-disc: closed, audit minor; cut in two files. T-bbs-s7-pp-adjoin: closed, audit minor; the text does not say that the completed spacetime is separated, an omitted step. T-bbs-s7-hs-triangle-double and -sphere: closed, two audits (minor, clean).
+- the prepared answers: a second reading found one major fault, in LOCAL for OQ-213 (« cylindrical » left out without the author being asked); held until T-bbs-s7-local-cylindrical; the other texts corrected (FINAL-2.json); four question rows made exact.
+- closure of bbs 49 of 68, unchanged.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: f1d1fa3d, ledgers 2b007ca4
+- wall time: 2026-12-24 14:05–14:25, 2026-12-28 16:37–17:13; agents in parallel: 5
+- next: (active) T-bbs-ds-shapes-regular, T-bbs-lclosed-tachyon-cycle, T-bbs-s7-local-cylindrical
