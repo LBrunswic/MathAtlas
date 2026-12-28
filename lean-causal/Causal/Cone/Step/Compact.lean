@@ -24,9 +24,9 @@ At the points considered `Q` is asked not to be singular, to have a timelike vec
 ## SCOPE (disclosed)
 
 * `≤` closed is a hypothesis: it follows from hyperbolicity (`T-cone-hyperbolic`), not from this file.
-* The Cauchy time function is not here. By hand: `K i` a compact exhaustion with `J⁺(K i) ∩ J⁻(K i)` in the interior of `K (i+1)`, `T i` for `K = K (i-2)`, empty if `i < 2`, and `L = K i` less the interior of `K (i-1)`,
+* The Cauchy time function is not here but in `Causal.Cone.Time.Steep` and `Causal.Cone.Time.Cauchy`: `K i` a compact exhaustion with `J⁺(K i) ∩ J⁻(K i)` in the interior of `K (i+1)`, `T i` for `K = K (i-2)`, empty if `i < 2`, and `L = K i` less the interior of `K (i-1)`,
   `T = Σ a i · T i`, locally finite since `T i = 0` on `K (i-2)`. `T` is unbounded along the inextensible curves because the `a i` are chosen, by `exists_mul_of_incAt_compact`, so that `dT ≥ |dρ|` on `C`, `ρ` a proper
-  function given beforehand; `T i` alone gives no such thing. `ρ` is still to be made.
+  function given beforehand; `T i` alone gives no such thing. `ρ` is `exists_contMDiff_isProperMap`.
 * No Lorentzian metric, no Riemannian metric.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

@@ -1,0 +1,147 @@
+{
+ "target": "T-cone-limit-enlargements",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Right, on paper and in Lean, and all that the stability needs. The findings are of wording only; clean once `edits` are applied.",
+ "labels": [],
+ "checks": {
+  "one_step_limit": "Checked by hand. For each n one pair within 1/(n+1) of (a, b) in the chart, joined by a step of D n; the one form and δ, asked over K only, give a common Lipschitz constant after reparametrisation; Arzelà–Ascoli in the closed ball; the limit is a curve of ⋂ D n ⊆ C, and stays in K ∩ big, closed. The curves are in K, so the bound off K is never read. Constant sequences are a case. The zero vector is allowed on both sides.",
+  "cut": "A curve that starts in the open ball of radius r leaves the open ball of radius 2r at a first time, still in the closed one: displacement at least r. So k full steps, or fewer than k and one step. Right for curves reduced to a point.",
+  "exists_bound": "Checked by hand. If it fails, for each k a chain of k full steps of D (n k), n k ≥ k, hence of D k. Along the hyperfilter the j-th points converge in K (k > j for almost all k); the chart of the j-th step is constant for almost all k; for each n almost all k ≥ n, so the limit pair is a limit of steps of every D n, and is a step of C; « at least r » is closed. The limits are an endless chain of C in K, so they converge (≤ closed and antisymmetric: the only use of hyperbolicity). One chart serves almost all j; its coordinates are continuous at the limit, which is in the closed ball: the displacement tends to 0. Contradiction. N = 0 is excluded by itself, the empty chain always existing.",
+  "irrational_flow": "By hand. On the torus, the half lines of an irrational flow: causal, no full cone, K the torus, curves with as many full steps as one wants. The theorem does not apply: ≤ is not closed, so J(K, K') is not compact and the field is not hyperbolic.",
+  "consequences": "exists_no_loop: a closed curve inside one ball is constant by the form, else its first step is full; in the limit a ≤ c ≤ a with a, c at distance at least r. coneLe_of_mem_closure: one pair for each n in a basis of neighbourhoods, then the limit of at most N steps. exists_J_subset: cut at a point off O; the three limits exist, that point stays off O, against J_C(A, A) ⊆ O. All right.",
+  "isClosed_coneLe_of_joinedIn": "For one field, not assumed hyperbolic: right, by the constant sequence. This is what the stability uses.",
+  "layer": "Cone layer: imports Causal.Cone.Local and .Hyperbolic only. No model, no metric.",
+  "duplication": "firstCountable_of_chartedSpace has a special case in the strict library (SFABTZ.firstCountableTopology_of_isoChartsCover); no general form found there or in mathlib. No name clash: the root compiles."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeLimit, ConeStable, ConeTime: exit 0. Both Probe.lean: propext, Classical.choice, Quot.sound. Then in /tmp, on an overlay of the built library: the five modules, Patch, Causal.Cone and the root Causal.lean at their final paths with every edit, -DwarningAsError=true, exit 0; the composition again on them."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeLimit/Step.lean, header",
+   "what": "names `σ.small`, which does not exist: it is `σ.ball σ.r`",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeLimit/Step.lean, Bound.lean",
+   "what": "no SCOPE (kb/0006)",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign Probe.lean",
+   "what": "imports a scaffold module that moves",
+   "fix": "deletes"
+  }
+ ],
+ "paper_findings": [
+  "Bernard–Suhr, Lemma 5.12, is printed for a causal closed cone field. Its proof uses Lemma 5.11, that is (GH2), and the irrational flow of the torus, with K the torus, is a counterexample (by hand). For a hyperbolic field it is right, and the paper only uses it so. A finding on the source, not on ETT."
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit/Step.lean",
+   "old": "is this ball\n  in `M`, compact, and `σ.small` the open ball of radius `r`.",
+   "new": "is this ball\n  in `M`, compact, and `σ.ball ρ` the open ball of radius `ρ`; « the small ball » is `σ.ball σ.r`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit/Step.lean",
+   "old": "The constant sequence is allowed.\n\nProvenance",
+   "new": "The constant sequence is allowed.\n\n## SCOPE (disclosed)\n\n* `M` is Hausdorff, of class `C¹` and finite dimension. A step is counted in a chart: the number of steps depends on the charts chosen, and has no meaning of its own.\n\nProvenance"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit/Bound.lean",
+   "old": "is made of at most `N` steps (`JoinedIn`).\n\nProvenance",
+   "new": "is made of at most `N` steps (`JoinedIn`).\n\n## SCOPE (disclosed)\n\n* `C` is hyperbolic, not only causal: `≤` closed and antisymmetric is what stops an endless chain. The irrational flow is an example by hand, not in Lean.\n* `N` depends on `K`, on the charts and on the sequence `D n`.\n\nProvenance"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit/Bound.lean",
+   "old": "import CausalScaffold.ConeLimit.Step\n",
+   "new": "import Causal.Cone.Count.Step\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit/Limit.lean",
+   "old": "import CausalScaffold.ConeLimit.Bound\n",
+   "new": "import Causal.Cone.Count.Bound\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Hyperbolic\n",
+   "new": "import Causal.Cone.Hyperbolic\nimport Causal.Cone.Count.Step\nimport Causal.Cone.Count.Bound\nimport Causal.Cone.Count.Limit\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Hyperbolic\n",
+   "new": "import Causal.Cone.Hyperbolic\nimport Causal.Cone.Count.Step\nimport Causal.Cone.Count.Bound\nimport Causal.Cone.Count.Limit\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`T-cone-hyperbolic`: the layer",
+   "new": "`T-cone-hyperbolic`, `T-cone-limit-enlargements`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |\n",
+   "new": "| `Cone.Hyperbolic` | hyperbolic closed cone fields (Bernard–Suhr, § 1.1), compared with global hyperbolicity |\n| `Cone.Count.Step` | steps of causal curves in chart balls; a limit of steps of closed fields decreasing to `C` is a step of `C` |\n| `Cone.Count.Bound` | `C` hyperbolic: the curves of its enlargements in a compact set have boundedly many steps |\n| `Cone.Count.Limit` | limits of joined pairs, no closed curve, `J(A, A)` kept, for the enlargements in a compact set |\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Chart`, `Causal.Remarks.SingularCone`, `.SingularCone.Model`,",
+   "new": "| `Causal.Cone.Count.Step`, `.Count.Bound`, `.Count.Limit` | — | ETT programme, the layer of cone field causality (T-cone-limit-enlargements), on a Hausdorff `C¹` manifold of finite dimension: `C` a hyperbolic closed cone field, `D n` closed cone fields decreasing to it, `K` compact. The causal curves of `D n` in `K` are made of at most `N` steps in finitely many chart balls, for `n ≥ N` (`ClosedConeField.IsHyperbolic.exists_cut_bound`); a limit of pairs joined in `K` by curves of `D n` is joined in `K` by a curve of `C` (`.coneLe_of_mem_closure`); for `n` large no closed curve (`.exists_no_loop`), and `J(A, A)` is kept (`.exists_J_subset`). In place of Bernard–Suhr, arXiv 1512.08410, Lemma 5.12 and Corollaries 5.13, 5.14, with no Riemannian metric; Lemma 5.12, printed for a causal field, asks a hyperbolic one; nothing marked; 2026-12-28 |\n| `Causal.Cone.Chart`, `Causal.Remarks.SingularCone`, `.SingularCone.Model`,"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |\n",
+   "new": "| [0408](entries/0408-hyperbolic-cone-fields.md) | pattern | Hyperbolic cone fields and global hyperbolicity: compact `J(K, K')`, and a chain in a compact set in place of longer and longer curves |\n| [0410](entries/0410-count-steps-not-length.md) | pattern | Count steps, not length: the curves of the enlargements in a compact set, and the stability of hyperbolicity |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeLimit/Step.lean",
+   "to": "lean-causal/Causal/Cone/Count/Step.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeLimit/Bound.lean",
+   "to": "lean-causal/Causal/Cone/Count/Bound.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeLimit/Limit.lean",
+   "to": "lean-causal/Causal/Cone/Count/Limit.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0410-count-steps-not-length.md",
+   "content": "---\nid: 0410\ntitle: \"Count steps, not length: the curves of the enlargements in a compact set, and the stability of hyperbolicity\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone.Count.*`, `Causal.Cone.Stable` (Bernard–Suhr, arXiv 1512.08410, Lemma 5.12, Corollaries 5.13, 5.14, 1.7).\n\n**The bound.** `C` hyperbolic, `D n` closed cone fields decreasing to it (`hull (Ω n)` for an enlarging sequence, kb/0406), `K` compact. Cover `K` by finitely many `StepChart`s (`ClosedConeField.exists_stepCharts`) and cut a curve greedily\n(`IsLipCurve.exists_cut`): a full step moves by at least `r` in its chart. For `n` large no chain of `N` full steps of `D n` lies in `K` (`IsHyperbolic.exists_bound`). Otherwise the limits along `hyperfilter ℕ` form an endless chain of `C` in\n`K`, which converges (kb/0408), while each of its steps moves by at least `r`. No arc length, no complete limit curve, no diagonal extraction.\n\n**What it gives.** `IsHyperbolic.coneLe_of_mem_closure`, `exists_no_loop`, `exists_J_subset`. For one field not known to be hyperbolic: `ClosedConeField.isClosed_coneLe_of_joinedIn`. The form is asked over `K` only, so `K` may be a compact set off\nwhich the field is wider.\n\n**Stability.** `IsHyperbolic.exists_enlargement`. The patched field is inside the `j`-th enlargement off the interior of `K j`. To close its `≤`, do not count pieces: induct on `j`. A curve in `K (j+2)` avoids `K j`, or goes to its first point in `K j`,\nstays in `K (j+1)` until its last one, however often it leaves and comes back, then goes away; and a composition of closed relations through a compact set is closed (`isClosed_comp`).\n\n**Pitfalls.** Causal is not enough for the bound: an irrational flow on the torus. In files that open `ContDiff`, `ω` is notation.\n",
+   "note": "it covers both targets, which graduate in one build"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeLimit.lean",
+   "why": "a list of modules; they are listed in Causal/Cone.lean"
+  },
+  {
+   "file": "lean-causal/campaign/T-cone-limit-enlargements/Probe.lean",
+   "why": "imports the scaffold"
+  }
+ ],
+ "names": "Causal/Cone/Count, since Causal/Cone/Limit.lean and Causal/Cone/Step/ exist and are something else.",
+ "order": "This file's lists, then those of T-cone-hyperbolic-stable, one build: edits, graduation, moves, new_files, deletes. `file` is the path before the moves. Every `old` occurs once, in this order, on the present files. The row 0410 is anchored on 0408: if 0409 is added first, put 0410 after it.",
+ "roadmap_notes": [
+  {
+   "target": "T-cone-limit-enlargements",
+   "note": "2026-12-28 (AUDIT-1): done as planned, in Causal/Cone/Count. The bound is a number of steps in finitely many charts, for a hyperbolic field."
+  }
+ ],
+ "not_run": [
+  "lake build after graduation, make check"
+ ]
+}

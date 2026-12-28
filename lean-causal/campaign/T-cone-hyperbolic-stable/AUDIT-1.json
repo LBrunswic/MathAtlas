@@ -1,0 +1,143 @@
+{
+ "target": "T-cone-hyperbolic-stable",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Corollary 1.7 of Bernard–Suhr is proved, with no gap found, and it is exactly the hypothesis left in CausalScaffold.ConeTime. The composition compiles: every hyperbolic closed cone field, nowhere empty, on a Hausdorff σ-compact C^n manifold has a C^n Cauchy time function, 1 ≤ n ≤ ∞, and so has every globally hyperbolic E≥0-manifold, BTZ lines included. One finding, on the docstring.",
+ "labels": [],
+ "against_the_source": "« Each hyperbolic cone field admits a hyperbolic enlargement »: Ω' open, C ⊆ Ω', the closed hull of Ω' hyperbolic. « Especially globally hyperbolic … »: no cone of Ω' is empty when none of C is. The paper deduces it from the steep function; here it comes first, so Theorem 3 can use it without a circle.",
+ "checks": {
+  "ranks": "For each j one rank n j, from J(A, A), no closed curve and the bound for K (j+2), with J_C(K j, K j) in the interior of K (j+1). The patched hull D is in G 0 = hull (Ω (n 0)) everywhere, and in G j off the interior of K j. The Ω (n j) need not decrease in j.",
+  "keep_step": "A curve of D in K (j+2) with ends in K j, at a time t where it is off the interior of K (j+1), so off K j: the longest interval around t off K j has its ends in K j, and on it, ends included, the curve avoids the interior of K j (an end interior to K j would have neighbours in K j). It is a curve of G j there, so it is in the interior of K (j+1) at t. Contradiction. This holds whatever number of times the curve leaves and comes back.",
+  "keep_all": "The image is compact, so in some K (i+2+m); descend by keep_step with j = i+1+m, the ends being in K i ⊆ K j. Right down to i.",
+  "causal": "Take the first K i that a closed curve meets. All its points are between two points of K i, so in K (i+1). It avoids K (i-1), so it is a curve of G (i-1) in K (i+1); for i = 0 it is one of G 0 in K 1 ⊆ K 2. So it is constant.",
+  "closed_by_induction": "« Joined by D in K (j+1) » is closed. j = 0: D is in G 0 over K 1. From j to j+1, a curve in K (j+2): it avoids K j and lies in F = K (j+2) less the interior of K j, where D is in G j and the steps are bounded; or it goes in F to its first point in K j, then from there to its last point in K j, in K (j+1) by keep_step, then in F. The two middle points are in K (j+1), compact, so the composition is closed; and each such composition is a curve in K (j+2). The parts in F may have length 0: the diagonal is added. No gap at the passage, and nothing is asked of the way the curve crosses K j in between.",
+  "innermost_set": "K 0 is empty for the exhaustion used, but the proof does not need it: G 0 bounds D everywhere.",
+  "closed_on_M": "A limit (x, y) of related pairs is in int K i × int K i for some i; the curves stay in K (i+1) by keep_all, where the relation is closed. Then isHyperbolic_of_exhaustion.",
+  "empty_cones": "Allowed: such points carry constant curves only. exists_enlargement does not ask non-emptiness.",
+  "topology": "Hausdorff, σ-compact, C¹, finite dimension. Local compactness and paracompactness are derived. Connectedness is not used.",
+  "steps_bound": "The bound of G j over K (j+2) is applied to curves of D in F ⊆ K (j+2): each full step of D in F is one of G j in K (j+2). The form is needed over F only, where D is in G j. Right."
+ },
+ "composition": {
+  "compiled": true,
+  "with": "CausalScaffold.ConeTime as it is today, under another audit: if a statement changes there, compile again",
+  "audit_iff": "exists_isSteep_iff with hstab := fun h ↦ h.exists_enlargement, as is: hyperbolic iff a proper ρ and a T steep for it, of class C^n; empty cones allowed.",
+  "audit_cauchy": "exists_smooth_cauchyTimeFunction_of_stable in the same way: for a cone pair whose closed cones are nowhere empty and hyperbolic, T of class C^n, dT > 0 on the cones, strictly increasing along ≤, without critical point, a Cauchy time function, each level a Cauchy surface.",
+  "audit_singular": "Every globally hyperbolic, Hausdorff, second countable E≥0-manifold, with its causality of record C (DEC-25): T of class C^∞ for the cylindrical smooth structure, dT > 0 on the hull of the causal cones, BTZ lines included, strictly increasing along ≤, without critical point, a Cauchy time function of C itself (with its own ≪) and every level a Cauchy surface of C. It uses singularField_isHyperbolic_iff, hull_le_iff on every open set, and that the hull is nowhere empty (proved in the text). ETT does not state it: theo:geroch_sing asks a continuous T.",
+  "lean": "import CausalScaffold.ConeStable\nimport CausalScaffold.ConeTime\nimport Causal.Remarks.SingularConeHyperbolic\nopen Set Topology Bundle Filter TopologicalSpace\nopen scoped Manifold ContDiff\nnoncomputable section\nnamespace Causal\nuniverse u v\nsection\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]\n  {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] [T2Space M] [SigmaCompactSpace M]\n\ntheorem audit_iff {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n M] (hn1 : 1 ≤ n) (hn : n ≤ ∞) {C : ClosedConeField E M} :\n    C.IsHyperbolic ↔ ∃ ρ T : M → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) n ρ ∧ IsProperMap ρ ∧\n      ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) n T ∧ IsSteep C ρ T :=\n  exists_isSteep_iff hn1 hn fun h ↦ h.exists_enlargement\n\ntheorem audit_cauchy {n : ℕ∞ω} [IsManifold 𝓘(ℝ, E) n M] (hn1 : 1 ≤ n) (hn : n ≤ ∞) (P : ConePair E M)\n    (hne : ∀ x, (coneAt P.causal.carrier x).Nonempty) (hP : P.causal.IsHyperbolic) :\n    ∃ T : M → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) n T ∧ (∀ x, IncAt P.causal T x) ∧\n      (∀ x y, P.causality.le ⊤ x y → x ≠ y → T x < T y) ∧ (∀ x, mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) T x ≠ 0) ∧\n        P.causality.IsCauchyTimeFunction T ∧ ∀ s, P.causality.IsCauchySurface (T ⁻¹' {s}) :=\n  exists_smooth_cauchyTimeFunction_of_stable hn1 hn P (fun h ↦ h.exists_enlargement) hne hP\nend\n#print axioms audit_iff\n#print axioms audit_cauchy\n\n/-- Two causalities with the same `≤` on every open set have the same inextensible curves. -/\ntheorem audit_inext {M : Type*} [TopologicalSpace M] {C D : Causality M} (h : C.le = D.le) (W : Opens M) (I : Set ℝ) (c : ℝ → M) :\n    C.Inextensible W I c ↔ D.Inextensible W I c := by\n  have h1 : ∀ I c, C.CausalCurveIn W I c ↔ D.CausalCurveIn W I c := fun I c ↦ by\n    constructor <;> rintro ⟨a, b, k⟩ <;> refine ⟨a, b, fun s hs t ht ↦ ?_⟩ <;> have := k s hs t ht <;>\n      unfold Causality.CausalCurveOn at * <;> [rw [← h]; rw [h]] <;> exact this\n  have h2 : ∀ I c I' c', C.StrictlyExtends W I c I' c' ↔ D.StrictlyExtends W I c I' c' := fun I c I' c' ↦\n    ⟨fun ⟨a, b, k⟩ ↦ ⟨(h1 _ _).1 a, b, k⟩, fun ⟨a, b, k⟩ ↦ ⟨(h1 _ _).2 a, b, k⟩⟩\n  simp only [Causality.Inextensible, Causality.Extensible, h1, h2]\n\nnamespace SingularCone\nopen SingularSmooth MassAModelsInstance\n\ntheorem audit_modelCone (o : Option {κ : ℝ // 0 < κ}) (z : ℂ) : (modelCone o z).Nonempty := by\n  refine ⟨((1 : ℝ), (0 : ℂ)), by simp, by simp [(slopeOf_pos o).le], ?_⟩\n  have h0 : ∀ l, stretch l 0 = 0 := fun l ↦ Complex.ext (by simp [stretch]) (by simp [stretch])\n  rcases o with _ | κ <;> simp [coneForm, h0]\n\ntheorem audit_nonempty {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M]\n    {a : OpenPartialHomeomorph M F} {S : Set (TangentBundle 𝓘(ℝ, E) M)} {T : Set (TangentBundle 𝓘(ℝ, F) F)}\n    (ha : IsC1Chart E F a) (h : Matches a S T) {x : M} (hx : x ∈ a.source) (hT : (coneAt T (a x)).Nonempty) :\n    (coneAt S x).Nonempty := by\n  obtain ⟨w, hw⟩ := hT\n  have h1 := (h.symm ha ⟨a x, w⟩ (a.map_source hx)).1 hw\n  have h2 : ∀ p ∈ S, p.1 = x → (coneAt S x).Nonempty := by rintro ⟨y, v⟩ hp rfl; exact ⟨v, hp⟩\n  exact h2 _ h1 (a.left_inv hx)\n\ntheorem audit_field_nonempty {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (Minkowski 2) M]\n    (hcov : SFALocal.MassACovered M) :\n    letI := smoothStructure hcov AxisChange.refl\n    haveI := isManifold_infty hcov AxisChange.refl\n    haveI : IsManifold 𝓘(ℝ, V) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n    ∀ x : M, (coneAt (singularField M).carrier x).Nonempty := by\n  letI := smoothStructure hcov AxisChange.refl\n  haveI := isManifold_infty hcov AxisChange.refl\n  haveI : IsManifold 𝓘(ℝ, V) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n  intro x\n  by_cases hx : x ∈ Reg (Flat.isom 2) (Minkowski 2) M\n  · obtain ⟨e, he, hxe⟩ := mem_support.1 hx\n    refine audit_nonempty (isC1Chart_flat rfl he) (matches_hull_flat rfl he) hxe ⟨((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 2))), ?_⟩\n    change ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 2))) ∈ slopeClosed (EuclideanSpace ℝ (Fin 2)) 1\n    exact ⟨by simp, by simp⟩\n  · obtain ⟨o, f, ho, hf, hxf⟩ := exists_modelChart_of_mem_sing hcov hx\n    refine audit_nonempty (isC1Chart_of_mem_atlas (Or.inr ⟨o, f, ho, hf, rfl⟩ : modelChart AxisChange.refl f ∈ atlas V M))\n      (matches_hull_modelChart rfl ho hf) (by rwa [modelChart_source]) ?_\n    exact audit_modelCone o (modelChart AxisChange.refl f x).2\n\n/-- Every globally hyperbolic E≥0-manifold, BTZ lines included. -/\ntheorem audit_singular {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M]\n    [SingularGXStructure (Flat.isom 2) (Minkowski 2) M] {C : Causality M}\n    (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality) (hG : C.GloballyHyperbolic) :\n    letI := smoothStructure (SFALocal.massACovered_of_isoChartsCover hC) AxisChange.refl\n    haveI := isManifold_infty (SFALocal.massACovered_of_isoChartsCover hC) AxisChange.refl\n    haveI : IsManifold 𝓘(ℝ, V) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n    ∃ T : M → ℝ, ContMDiff 𝓘(ℝ, V) 𝓘(ℝ, ℝ) ∞ T ∧ (∀ x, IncAt (singularField M) T x) ∧\n      (∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) ∧ (∀ x, mfderiv 𝓘(ℝ, V) 𝓘(ℝ, ℝ) T x ≠ 0) ∧\n        C.IsCauchyTimeFunction T ∧ ∀ s, C.IsCauchySurface (T ⁻¹' {s}) := by\n  have hcov := SFALocal.massACovered_of_isoChartsCover hC\n  letI := smoothStructure hcov AxisChange.refl\n  haveI := isManifold_infty hcov AxisChange.refl\n  haveI : IsManifold 𝓘(ℝ, V) 1 M := IsManifold.of_le (n := ∞) (by norm_cast)\n  haveI : LocallyCompactSpace M := ChartedSpace.locallyCompactSpace V M\n  have hP : (ConePair.ofClosed (singularField M)).causal.IsHyperbolic := (singularField_isHyperbolic_iff hC).2 hG\n  obtain ⟨T, h1, h2, h3, h4, h5, h6⟩ := audit_cauchy (n := ∞) (by norm_cast) le_rfl (ConePair.ofClosed (singularField M))\n    (audit_field_nonempty hcov) hP\n  have hle : C.le = (ConePair.ofClosed (singularField M)).causality.le := by\n    funext U x y; exact propext (hull_le_iff hC U x y).symm\n  have h3' : ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y := fun x y h ↦ h3 x y (by rwa [hle] at h)\n  have hs := SFAManifolds.singularFlatAxioms C.absolutelyMinimal hC\n  refine ⟨T, h1, h2, h3', h4, ⟨⟨h5.1.continuous, h5.1.isOpenMap, fun U W hW x y h ↦ StrongMorphism.map_le h5.1 U W hW (by rwa [hle] at h),\n    fun U W hW x y h ↦ ?_⟩, fun c hc ↦ h5.2 c ((audit_inext hle _ _ _).1 hc)⟩, fun s I c hc ↦ h6 s I c ((audit_inext hle _ _ _).1 hc)⟩\n  have k1 := C.le_of_lt h\n  have k2 : timelikeLine.le U (T x) (T y) := StrongMorphism.map_le h5.1 U W hW (by rwa [hle] at k1)\n  have k3 := h3' x y (C.le_mono le_top k1) (Causality.ne_of_lt_top hs.causallyArcConnected hG.1 hs.Jminus_ne_singleton (C.lt_mono le_top h))\n  simp only [timelikeLine_le, timelikeLine_lt] at k2 ⊢\n  exact ⟨k3, k2.2⟩\n#print axioms audit_singular\nend SingularCone\nend Causal\n",
+  "lean_note": "Written by the auditor, standard axioms. Not a file to graduate as it is: names audit_*, to be put in a target after T-cone-smooth-cauchy-time and read by someone else."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeLimit, ConeStable, ConeTime: exit 0. Both Probe.lean: propext, Classical.choice, Quot.sound. Then in /tmp, on an overlay of the built library: the five modules, Patch, Causal.Cone and the root Causal.lean at their final paths with every edit, -DwarningAsError=true, exit 0; the composition again on them."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeStable.lean, header",
+   "what": "no SCOPE (kb/0006), and « globally hyperbolic » of the paper, which is hyperbolic with no empty cone, is not explained",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign Probe.lean",
+   "what": "imports a scaffold module that moves",
+   "fix": "deletes"
+  }
+ ],
+ "duplication": "exists_concat_three repeats the concatenation inside ClosedConeField.isCausal_iff; exists_last_first is close to SingularCone.exists_first_last, which is for the axis of a model. Small; both can stay. isClosed_comp: no equivalent found in mathlib.",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStable.lean",
+   "old": "| `C` hyperbolic, empty cones allowed | ✓ |\n\nProvenance",
+   "new": "| `C` hyperbolic, empty cones allowed | ✓ |\n| « globally hyperbolic », in the paper hyperbolic with no empty cone | ✓ kept: no cone of `Ω'` is empty when no cone of `C` is |\n\n## SCOPE (disclosed)\n\n* Only existence: `Ω'` depends on the exhaustion and on the sequence. That a narrower enlargement is hyperbolic too is not stated.\n* No steep function here; the paper's route is the other way round.\n* `ConeStable.Data` is a tool for the proof, not a notion.\n\nProvenance"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStable/Curves.lean",
+   "old": "import CausalScaffold.ConeLimit.Limit\n",
+   "new": "import Causal.Cone.Count.Limit\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStable.lean",
+   "old": "import CausalScaffold.ConeStable.Curves\n",
+   "new": "import Causal.Cone.Stable.Curves\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeStable.lean",
+   "old": "when their ends are in `K j` (`CausalScaffold.ConeLimit`).",
+   "new": "when their ends are in `K j` (`Causal.Cone.Count`)."
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Count.Limit\n",
+   "new": "import Causal.Cone.Count.Limit\nimport Causal.Cone.Stable.Curves\nimport Causal.Cone.Stable\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Count.Limit\n",
+   "new": "import Causal.Cone.Count.Limit\nimport Causal.Cone.Stable.Curves\nimport Causal.Cone.Stable\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`T-cone-limit-enlargements`: the layer",
+   "new": "`T-cone-limit-enlargements`, `T-cone-hyperbolic-stable`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`J(A, A)` kept, for the enlargements in a compact set |\n",
+   "new": "`J(A, A)` kept, for the enlargements in a compact set |\n| `Cone.Stable.Curves` | the longest interval of a curve off a closed set; composition of closed relations through a compact set |\n| `Cone.Stable` | hyperbolicity is stable: a hyperbolic enlargement (Bernard–Suhr, Corollary 1.7) |\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Chart`, `Causal.Remarks.SingularCone`, `.SingularCone.Model`,",
+   "new": "| `Causal.Cone.Stable`, `.Stable.Curves` | — | ETT programme, the layer of cone field causality (T-cone-hyperbolic-stable): on a Hausdorff, σ-compact `C¹` manifold of finite dimension, a hyperbolic closed cone field lies in an open one whose closed hull is hyperbolic (`ClosedConeField.IsHyperbolic.exists_enlargement`; Bernard–Suhr, arXiv 1512.08410, Corollary 1.7), by patching over an exhaustion and not from a steep function; empty cones allowed; when there is none, a globally hyperbolic cone pair (`.exists_globallyHyperbolic_pair`); nothing marked; 2026-12-28 |\n| `Causal.Cone.Chart`, `Causal.Remarks.SingularCone`, `.SingularCone.Model`,"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Enlarge/Patch.lean",
+   "old": "* The stability of hyperbolicity is not proved here. By hand, how it follows: let `K`",
+   "new": "* The stability of hyperbolicity is proved from this in `Causal.Cone.Stable`. In short: let `K`"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStable/Curves.lean",
+   "to": "lean-causal/Causal/Cone/Stable/Curves.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeStable.lean",
+   "to": "lean-causal/Causal/Cone/Stable.lean"
+  }
+ ],
+ "new_files": [],
+ "deletes": [
+  {
+   "file": "lean-causal/campaign/T-cone-hyperbolic-stable/Probe.lean",
+   "why": "imports the scaffold"
+  }
+ ],
+ "order": "After the lists of T-cone-limit-enlargements, in one build. `old` is the text after those lists. The kb entry 0410 of the first file covers this target. Causal/Cone/Enlarge/Patch.lean is a strict file whose docstring said that the stability is not proved: one comment changes, and only Causal.Cone imports it besides the root.",
+ "roadmap_notes": [
+  {
+   "target": "T-cone-hyperbolic-stable",
+   "note": "2026-12-28 (AUDIT-1): done, Causal/Cone/Stable.lean. ≤ of the patched hull is closed by induction on the exhaustion, no count of pieces."
+  },
+  {
+   "target": "T-cone-smooth-cauchy-time",
+   "note": "2026-12-28 (audit of T-cone-hyperbolic-stable): hstab is IsHyperbolic.exists_enlargement, as is; the two compositions compile (T-cone-hyperbolic-stable/AUDIT-1.json, composition). Once Causal/Cone/Stable.lean is strict, drop hstab from exists_isSteep_iff and exists_smooth_cauchyTimeFunction_of_stable."
+  },
+  {
+   "new_target": "a smooth Cauchy time function on every globally hyperbolic E≥0-manifold",
+   "depends": [
+    "T-cone-smooth-cauchy-time",
+    "T-cone-hyperbolic-stable"
+   ],
+   "note": "Layer 3, short: compiled (`composition.lean` field of T-cone-hyperbolic-stable/AUDIT-1.json, audit_singular), with C^∞ for the cylindrical smooth structure, BTZ lines included. A strengthening of (i) ⇒ (ii) of theo:geroch_sing. No Riemannian metric, no measure. To be said: the smooth structure is a choice (AxisChange.refl); in another one the hull may have full cones on the lines."
+  }
+ ],
+ "not_run": [
+  "lake build after graduation, make check"
+ ]
+}

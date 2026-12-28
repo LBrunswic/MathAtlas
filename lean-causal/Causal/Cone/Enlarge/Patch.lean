@@ -22,7 +22,7 @@ be singular there, and would have closed curves. The other way is to ask `K 0 = 
 
 ## SCOPE (disclosed)
 
-* The stability of hyperbolicity is not proved here. By hand, how it follows: let `K` be a compact exhaustion, and let the curves of `hull (Ω j)` in `K (j+2)` include no closed one and, with both ends in `K j`, stay in
+* The stability of hyperbolicity is proved from this in `Causal.Cone.Stable`. In short: let `K` be a compact exhaustion, and let the curves of `hull (Ω j)` in `K (j+2)` include no closed one and, with both ends in `K j`, stay in
   the interior of `K (j+1)`. Then a curve of `hull Ω'` with both ends in `K i` stays in the interior of `K (i+1)`: else take the last `j > i` such that it leaves the interior of `K j`; a piece of it off the interior
   of `K (j-1)`, with both ends in `K (j-1)`, is in `K (j+1)`, and is a curve of `hull (Ω (j-1))` (`IsLipCurve.of_patched`), so it stays in the interior of `K j`.
 * `Ω'` may have empty cones where `C` has; it has none if `C` has none.

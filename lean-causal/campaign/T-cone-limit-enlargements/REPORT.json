@@ -1,0 +1,89 @@
+{
+ "package": "T-cone-limit-enlargements",
+ "target": "T-cone-limit-enlargements",
+ "files": [
+  "scaffold/CausalScaffold/ConeLimit.lean",
+  "scaffold/CausalScaffold/ConeLimit/Step.lean",
+  "scaffold/CausalScaffold/ConeLimit/Bound.lean",
+  "scaffold/CausalScaffold/ConeLimit/Limit.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "questions": [],
+ "main": [
+  {
+   "part": "a",
+   "decl": "Causal.StepChart.coneLe_of_mem_closure",
+   "says": "D n closed cone fields decreasing to a subset of C, K compact, the bound of the form asked over K only: if for every n (a, b) is a limit of pairs joined by a step of D n in the chart ball, C joins a to b by a step there. Constant sequences allowed"
+  },
+  {
+   "part": "a",
+   "decl": "Causal.ClosedConeField.exists_stepCharts",
+   "says": "finitely many chart balls with bounds cover a compact set where no cone is full"
+  },
+  {
+   "part": "b",
+   "decl": "Causal.IsLipCurve.exists_cut",
+   "says": "a curve of K starts with k full steps, or is fewer than k full steps and one step"
+  },
+  {
+   "part": "b",
+   "decl": "Causal.ClosedConeField.IsHyperbolic.exists_bound",
+   "says": "C hyperbolic: some N such that no chain of N full steps of D n lies in K, n ≥ N"
+  },
+  {
+   "part": "b",
+   "decl": "Causal.ClosedConeField.IsHyperbolic.exists_cut_bound",
+   "says": "so every curve of D n in K, n ≥ N, is made of at most N steps"
+  },
+  {
+   "part": "c",
+   "decl": "Causal.ClosedConeField.IsHyperbolic.coneLe_of_mem_closure",
+   "says": "limits of pairs joined in K by curves of D n, all n, are joined in K by a curve of C"
+  },
+  {
+   "part": "c",
+   "decl": "Causal.ClosedConeField.IsHyperbolic.exists_no_loop",
+   "says": "for n large every closed curve of D n in K is constant"
+  },
+  {
+   "part": "c",
+   "decl": "Causal.ClosedConeField.IsHyperbolic.exists_J_subset",
+   "says": "J_C(A, A) in the open O, A compact: for n large the curves of D n in K with ends in A stay in O"
+  },
+  {
+   "part": "c",
+   "decl": "Causal.ClosedConeField.isClosed_coneLe_of_joinedIn",
+   "says": "for one field G, not assumed hyperbolic: « joined in K » is closed when boundedly many steps are enough"
+  }
+ ],
+ "hypotheses": "M Hausdorff and locally compact, C1, finite dimension; no cone of D 0 full over K. For an enlarging sequence, D n = hull (Ω n) with regular hulls, as exists_isEnlarging gives (Probe.lean).",
+ "where_hyperbolic_is_used": "exists_bound through exists_tendsto_of_chain (≤ closed, antisymmetric), and at the end of (c): antisymmetry in exists_no_loop. Nowhere else.",
+ "ultrafilter": "The limits are along the hyperfilter of ℕ. The k-th chain is made of steps of D k, k ≥ n for almost all k, so each limit pair is a limit of steps of every D n; the chart of the j-th step is constant for almost all k; the points stay in K, compact; « at distance at least r » is closed. Then one chart is used by almost all j.",
+ "findings": [
+  "Bernard-Suhr Lemma 5.12 is printed for a causal field; it is stated here for a hyperbolic one, as the audit of T-cone-enlargements noted (irrational flow, by hand)."
+ ],
+ "next": "T-cone-hyperbolic-stable is closed in the same run: see its REPORT.json.",
+ "kb_proposals": [
+  {
+   "number": "0410",
+   "title": "Count steps, not length: curves of varying cones in a compact set",
+   "text": "To bound the causal curves of the fields `hull (Ω n)` in a compact `K`, cover `K` by finitely many `StepChart`s (`ClosedConeField.exists_stepCharts`) and cut greedily (`IsLipCurve.exists_cut`): a full step moves by at least `r` in its chart. `ClosedConeField.IsHyperbolic.exists_bound`: for n large no chain of N full steps. Otherwise limits along `hyperfilter ℕ` give an endless chain of C in K, which converges (`exists_tendsto_of_chain`). No arc length, no complete limit curve, no diagonal extraction. Uses: `coneLe_of_mem_closure`, `exists_no_loop`, `exists_J_subset`; for one field not known to be hyperbolic, `isClosed_coneLe_of_joinedIn`. The form is asked over K only, so K can be a compact set off which the field is wider. Result: `ClosedConeField.IsHyperbolic.exists_enlargement`, hyperbolicity is stable. In files that open `ContDiff`, `ω` is notation: do not use it as a name."
+  }
+ ],
+ "ladder_proposals": [],
+ "extra_decls": [
+  "Causal.IsRelChain",
+  "Causal.firstCountable_of_chartedSpace",
+  "Causal.exists_tendsto_hyperfilter",
+  "Causal.IsLipCurve.first_step",
+  "Causal.StepChart.exists_step_of_tendsto"
+ ],
+ "notes": "Imports strict modules only. All three modules fit Causal/Cone."
+}

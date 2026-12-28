@@ -1,0 +1,82 @@
+{
+ "package": "T-cone-smooth-cauchy-time",
+ "target": "T-cone-smooth-cauchy-time",
+ "files": [
+  "scaffold/CausalScaffold/ConeTime.lean",
+  "scaffold/CausalScaffold/ConeTime/Proper.lean",
+  "scaffold/CausalScaffold/ConeTime/Steep.lean",
+  "scaffold/CausalScaffold/ConeTime/Converse.lean",
+  "scaffold/CausalScaffold/ConeTime/Viability.lean",
+  "scaffold/CausalScaffold/ConeTime/Cauchy.lean",
+  "scaffold/CausalScaffold/ConeTime/Minkowski.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "status": "proved, with the hyperbolic enlargement as a hypothesis; the target is not finished until T-cone-hyperbolic-stable discharges it",
+ "main": [
+  {
+   "decl": "Causal.exists_smooth_cauchyTimeFunction",
+   "says": "P a cone pair, closed cones nowhere empty and inside an open field Ω whose closed hull is hyperbolic, ρ proper C^1: T of class C^n, steep for ρ, strictly increasing along <=, mfderiv T ≠ 0 everywhere, IsCauchyTimeFunction, every level IsCauchySurface"
+  },
+  {
+   "decl": "Causal.exists_smooth_cauchyTimeFunction_of_stable",
+   "says": "the same for a hyperbolic P.causal, given hstab : hyperbolic -> an open enlargement with a hyperbolic hull"
+  },
+  {
+   "decl": "Causal.exists_isSteep",
+   "says": "T with dT > 0 and dT >= |dρ| on C, ρ any C^1 function; cones may be empty"
+  },
+  {
+   "decl": "Causal.IsSteep.isHyperbolic",
+   "says": "the converse: T steep for a proper ρ, both C^1, makes C hyperbolic; no enlargement asked"
+  },
+  {
+   "decl": "Causal.exists_isSteep_iff",
+   "says": "the equivalence of the title, under hstab (used in one direction only); cones may be empty"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.of_enlargement",
+   "says": "C inside an open field with a hyperbolic hull is hyperbolic"
+  },
+  {
+   "decl": "Causal.ClosedConeField.exists_ne_coneLe / exists_ne_coneLe_left",
+   "says": "closed cones nowhere empty nor full: J^+(p) ≠ {p}, J^-(p) ≠ {p}"
+  },
+  {
+   "decl": "Causal.exists_contMDiff_isProperMap",
+   "says": "a proper C^n function >= 0 on a sigma-compact C^n manifold"
+  },
+  {
+   "decl": "Causal.slopePair_isHyperbolic, slope_one_cauchyTimeFunction and its _minkowski, _ofClosed",
+   "says": "instances on R x F: Minkowski's closed cones inside slope 2"
+  }
+ ],
+ "hypotheses_left": [
+  {
+   "name": "hull of an open Ω around C hyperbolic (hstab)",
+   "supplied_by": "T-cone-hyperbolic-stable",
+   "status": "not proved here"
+  }
+ ],
+ "findings": [
+  "« Nowhere empty » is asked of the closed cones only. It is used for « Cauchy time function » (openness of T, no causal end point), not for the steep function nor for the equivalence.",
+  "The equivalence of the title holds without « nowhere empty ».",
+  "T is steep for any C^1 function ρ chosen first; properness of ρ is used only afterwards."
+ ],
+ "not_claimed": [
+  "that a hyperbolic closed cone field has a hyperbolic enlargement",
+  "that the levels are embedded submanifolds: only dT ≠ 0 and dT > 0 on the cones are stated",
+  "the comparison with « complete » curves of a Riemannian metric, but for the inclusion IsLipCurve.curveOn: a locally Lipschitz causal curve is a causal curve of the library"
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "---\nid: 0409\ntitle: \"A smooth Cauchy time function of a cone field: steep for a proper function, and what it gives\"\nkind: pattern\ncreated: 2026-12-28\n---\n`T-cone-smooth-cauchy-time` (Bernard-Suhr, Theorem 3). `IsSteep C ρ T`: `dT(v) > 0` and `|dρ(v)| <= dT(v)` on the cones of `C`. With `ρ` proper it replaces\n« complete temporal function », and no Riemannian metric is needed.\n\n**Get one**: `exists_isSteep` (an open enlargement with a hyperbolic hull), `exists_contMDiff_isProperMap` for `ρ`. **Use one**: along `<=`, `|ρ y - ρ x| <= T y - T x`\n(`IsSteep.abs_sub_le`), so a causal curve whose `T` is bounded stays in a compact set. Then `C` is hyperbolic (`IsSteep.isHyperbolic`), `T` is a Cauchy time function and its levels\nare Cauchy surfaces, for every pair with these closed cones, open cones empty or not.\n\n**Limits without a metric, over a long time.** `exists_coneLe_of_sub_lt`: a bump function `b` at `x0` has `|db| <= a dT` on the cones, so a curve from near `x0` along which `T` increases\nby less than `1/a` stays near `x0`. Cut a curve in steps where `T` increases by `ε/2`, use local closedness on each, and take the cut points to the limit with an ultrafilter.\n\n**No end points.** The library's lemmas on inextensible curves ask `J^±(p) ≠ {p}`. With closed cones nowhere empty and not full it is a theorem\n(`ClosedConeField.exists_ne_coneLe`, Peano for a field of cones), no open cone being needed. With an empty cone at `p` it fails.\n\n**Strong causality is free**: `Causality.stronglyCausal_of_isClosed_le`. **Smooth functions with given zero and one sets** on a `C^n` manifold: `IsFutureSet.exists_step` with the empty cone fields.\n"
+ ],
+ "notes": "Imports only the strict library. Minkowski.lean goes to Causal/Model. The depends of T-cone-smooth-cauchy-time on T-cone-hyperbolic-stable remains, for hstab."
+}
