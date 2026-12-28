@@ -32,11 +32,13 @@ import Causal.Cone.Count.Limit
 import Causal.Cone.Stable.Curves
 import Causal.Cone.Stable
 import Causal.Cone.Ladder
+import Causal.Cone.Order.Stable
+import Causal.Cone.Order.Times
 
 /-!
 # Cone field causality
 
-Targets `T-cone-causality`, `T-cone-local-closedness`, `T-cone-enlargements`, `T-cone-step-function`, `T-cone-hyperbolic`, `T-cone-limit-enlargements`, `T-cone-hyperbolic-stable`, `T-cone-smooth-cauchy-time`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
+Targets `T-cone-causality`, `T-cone-local-closedness`, `T-cone-enlargements`, `T-cone-step-function`, `T-cone-hyperbolic`, `T-cone-limit-enlargements`, `T-cone-hyperbolic-stable`, `T-cone-smooth-cauchy-time`, `T-cone-order-from-times`: the layer between the topological spacetimes of ETT and the Lorentzian metrics. A cone
 pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, Definition 1.2) on a `C¹` manifold has a
 `Causal.Causality`. No Lorentzian metric. No label of ETT is certified.
 
@@ -76,6 +78,8 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Stable.Curves` | the longest interval of a curve off a closed set; composition of closed relations through a compact set |
 | `Cone.Stable` | hyperbolicity is stable: a hyperbolic enlargement (Bernard–Suhr, Corollary 1.7) |
 | `Cone.Ladder` | which of the 23 causality properties of the ladder a cone pair has, and under which condition; matching cones |
+| `Cone.Order.Stable` | `J_C ⊆ F_C`, and `J_C = F_C` for a hyperbolic field (Bernard–Suhr, Theorem 3, last sentence) |
+| `Cone.Order.Times` | hyperbolic: `x ≤ y` iff `T x ≤ T y` for the smooth functions with `dT ≥ 0`, `dT > 0`, steep, or Cauchy |
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
 `Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;
@@ -83,6 +87,7 @@ Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.
 `Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails;
 `Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;
 `Causal.Model.ConeFieldTime`, a smooth Cauchy time function for the closed cones of Minkowski space;
+`Causal.Model.ConeFieldOrder`, the order of these cones from the smooth Cauchy time functions; the field without vector;
 `Causal.Model.ConeFieldLadder`, the counterexamples of `Cone.Ladder`: matching cones without push-up, matching cones not causal;
 `Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone;
 `Causal.Remarks.SingularSmoothTime`, their smooth Cauchy time functions.

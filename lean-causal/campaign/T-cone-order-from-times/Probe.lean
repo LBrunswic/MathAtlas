@@ -1,0 +1,16 @@
+import Causal.Remarks.SingularSmoothTime.Order
+import Causal.Model.ConeFieldOrder
+open Causal
+#print axioms ClosedConeField.eq_or_coneLt_of_coneLe
+#print axioms ClosedConeField.stableLe_of_coneLe
+#print axioms ClosedConeField.IsHyperbolic.exists_separating_enlargement
+#print axioms ClosedConeField.IsHyperbolic.stableLe_iff
+#print axioms IsSteep.isCauchyTimeFunction_of_le
+#print axioms ClosedConeField.IsHyperbolic.exists_isSteep_lt
+#print axioms ClosedConeField.IsHyperbolic.coneLe_tfae
+#print axioms ClosedConeField.IsHyperbolic.le_iff_forall_cauchyTimeFunction
+#print axioms ClosedConeField.IsHyperbolic.lt_iff_forall_cauchyTimeFunction
+#print axioms SingularSmoothTime.le_iff_forall_cauchyTimeFunction
+#print axioms SingularSmoothTime.lt_iff_forall_cauchyTimeFunction
+#print axioms slope_one_le_iff_forall_cauchyTimeFunction
+#print axioms emptyField_le_iff

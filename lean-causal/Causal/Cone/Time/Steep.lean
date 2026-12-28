@@ -35,7 +35,7 @@ non-decreasing, and strict on `K_i` less the interior of `K_{i-1}` (`exists_risi
 * « Steep for some proper `ρ` » and « steep for some complete Riemannian metric » are the same property of `T`. By hand, not in Lean. If `|v| ≤ dT(v)` on `C` for a complete metric,
   take `ρ` proper with `|dρ(v)| ≤ |v|` for every `v` (a smoothed distance to a point; add `n` on the `n`-th component). Conversely, the ratio of `|v|` to `dT(v)`, `v ∈ C`, is bounded over each compact set, so a metric `g₀` made small enough has
   `g₀(v, v) ≤ dT(v)² / 2` on `C`; then `g = g₀ + dρ² / 2` has `g(v, v) ≤ dT(v)²` on `C`, and it is complete: `ρ` is Lipschitz for `g`, so the balls of `g` are in compact sets.
-* The last sentence of Theorem 3, `J_C = F_C` (`F_C` the intersection of the futures of the open enlargements), is not stated.
+* The last sentence of Theorem 3, `J_C = F_C` (`F_C` the intersection of the futures of the open enlargements), is `ClosedConeField.IsHyperbolic.stableLe_iff` (`Causal.Cone.Order.Stable`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

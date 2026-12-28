@@ -8,7 +8,7 @@ import Causal.Cone.Time.Converse
 Programme target T-cone-smooth-cauchy-time (DEC-343). No label of ETT is certified. The stability of hyperbolicity
 (`ClosedConeField.IsHyperbolic.exists_enlargement`, Bernard–Suhr, Corollary 1.7) put in the construction of
 `Causal.Cone.Time.Cauchy` and in the converse of `Causal.Cone.Time.Converse`: Bernard–Suhr, arXiv 1512.08410, Theorem 3,
-without its last sentence (`J_C = F_C`), and « steep » read for a proper function (`Causal.Cone.Time.Steep`).
+« steep » read for a proper function (`Causal.Cone.Time.Steep`). Its last sentence, `J_C = F_C`, is in `Causal.Cone.Order.Stable`.
 
 * `ClosedConeField.isHyperbolic_iff_exists_isSteep`: a closed cone field is hyperbolic iff there are a proper function `ρ` and a function
   steep for `ρ`. For an arbitrary `ρ` it is false: steep for `ρ = 0` is `dT > 0` on the cones.

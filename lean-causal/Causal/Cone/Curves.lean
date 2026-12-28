@@ -35,7 +35,9 @@ Target `T-cone-causality`. No label of ETT is certified. Source: Bernard–Suhr,
 * A timelike arc is `C¹` at each point of `[a, b]`, ends included, in the two-sided sense. A `C¹` arc on
   `[a, b]` with one-sided derivatives at the ends extends past them by a segment of a chart (argued, not
   formalized). Bernard–Suhr's Lemma 2.11 (Lipschitz curves with Clarke differential in `E`, smooth curves
-  and piecewise smooth curves give the same future) is not proved here.
+  and piecewise smooth curves give the same future) is not proved. A part of it is `ClosedConeField.eq_or_coneLt_of_coneLe`
+  (`Causal.Cone.Order.Stable`): a Lipschitz curve with velocity, almost everywhere, in a closed cone field inside `E`, or zero,
+  gives a chain of `C¹` timelike arcs of `E` with the same ends, if they are different.
 * Bernard–Suhr ask the timelike curve from `x` to `y` to be non constant. Here an arc may be constant where the open
   cone is the whole tangent space. In dimension at least 1 this gives the same `≪`: such a point is on a small
   timelike loop (argued, not formalized).

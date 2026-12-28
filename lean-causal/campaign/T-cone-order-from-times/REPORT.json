@@ -1,0 +1,67 @@
+{
+ "package": "T-cone-order-from-times",
+ "target": "T-cone-order-from-times",
+ "files": [
+  "scaffold/CausalScaffold/ConeOrder.lean",
+  "scaffold/CausalScaffold/ConeOrder/Stable.lean",
+  "scaffold/CausalScaffold/ConeOrder/Times.lean",
+  "scaffold/CausalScaffold/ConeOrder/Singular.lean",
+  "scaffold/CausalScaffold/ConeOrder/Minkowski.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "main": [
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.stableLe_iff",
+   "says": "C hyperbolic: J_C = F_C, F_C(x) being x with the intersection of I_Ω(x) over the open Ω ⊇ C"
+  },
+  {
+   "decl": "Causal.ClosedConeField.eq_or_coneLt_of_coneLe",
+   "says": "every closed cone field C, Ω open around it: a C-causal curve from x to y ≠ x gives x <<_Ω y; so J_C ⊆ F_C always"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.exists_separating_enlargement",
+   "says": "x not <= y: an open Ω ⊇ C with a hyperbolic hull for which x is not <= y"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.coneLe_tfae",
+   "says": "six equivalent forms of x <= y: the order; F_C; the hulls of all enlargements; C^n functions with df >= 0; with df > 0; steep for a given C^1 ρ. Empty cones allowed"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.le_iff_forall_cauchyTimeFunction",
+   "says": "cones nowhere empty: x <= y iff T x <= T y for every C^n Cauchy time function T; those with dT > 0 are enough"
+  },
+  {
+   "decl": "Causal.ClosedConeField.IsHyperbolic.lt_iff_forall_cauchyTimeFunction",
+   "says": "x <= y and x ≠ y iff T x < T y for every C^n Cauchy time function T with dT > 0 on the cones"
+  },
+  {
+   "decl": "Causal.SingularSmoothTime.le_iff_forall_cauchyTimeFunction, lt_iff_forall_cauchyTimeFunction",
+   "says": "the same on a globally hyperbolic E≥0-manifold, C^∞ in the cylindrical coordinates, for ETT's causality"
+  },
+  {
+   "decl": "Causal.slope_one_le_iff_forall_cauchyTimeFunction, emptyField_le_iff",
+   "says": "instances: Minkowski's cones; the field without vector on a line"
+  }
+ ],
+ "findings": [
+  "Strictness: « x <= y and x ≠ y iff T x < T y » holds for the Cauchy time functions with dT > 0 on the cones. It is false for all smooth Cauchy time functions in the library's sense: on R x R with Minkowski's cones, T = u + h(v), u = t - x, v = t + x, h constant on [0, 2] (by hand, not in Lean).",
+  "« Nowhere empty » is needed only where Cauchy time functions are named. For the functions with df >= 0, df > 0, or steep, and for J_C = F_C, empty cones are allowed.",
+  "J_C ⊆ F_C holds for every closed cone field, full cones included. Causal.Cone.Curves (SCOPE) says that Bernard-Suhr's Lemma 2.11 is not proved; eq_or_coneLt_of_coneLe gives part of it, for a curve with velocity in a closed field inside the open one."
+ ],
+ "not_claimed": [
+  "F_C = J_C, or the reading by functions, for a field which is not hyperbolic (by hand it fails on Minkowski space less a point)",
+  "the counterexample to strictness, in Lean"
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "---\nid: 0416\ntitle: \"The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions\"\nkind: pattern\ncreated: 2026-12-28\n---\n`T-cone-order-from-times` (Bernard-Suhr, Theorem 3, last sentence). `ClosedConeField.IsHyperbolic.coneLe_tfae`: `x <= y`; `y` in the stable future `F_C(x)`; `x <= y` for the hull of every\nopen field around `C`; `f x <= f y` for the `C^n` functions with `df >= 0`, or `df > 0`, or steep for a given `ρ`. Empty cones allowed.\n\n**From a Lipschitz causal curve to a timelike chain**: `ClosedConeField.eq_or_coneLt_of_coneLe`, `C` inside the open `Ω`, no hypothesis on `C`. Near a point the increment of a causal curve is in the\nwide cone, so a chart segment does; then `le_imp_of_local` for the family « both in `U`, and equal or `<<` ». Smoothing the curve is not needed.\n\n**To separate `x` from `y`** when `x` is not below `y`: `IsHyperbolic.exists_separating_enlargement`, then a step function at the future set `{x} ∪ I+_Ω(x)` (with `x` itself, so that\nan empty cone at `x` does no harm), then `T + λF`, which stays steep.\n\n**Strictness.** `x <= y, x ≠ y` is « `T x < T y` » for the Cauchy time functions with `dT > 0` on the cones, not for all: `t - x + h(t + x)`, `h` constant on `[0, 2]`, is one that is constant along a\nlightlike segment (by hand).\n"
+ ],
+ "notes": "Imports the strict library only. Singular.lean goes to Causal/Remarks, Minkowski.lean to Causal/Model. Causal/Cone/Time/Steep.lean:38 says that this sentence is the only one not stated: to update at graduation."
+}

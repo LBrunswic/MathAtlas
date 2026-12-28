@@ -1,0 +1,210 @@
+{
+ "target": "T-cone-order-from-times",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Right, and more than asked: J_C = F_C for hyperbolic fields with empty cones allowed, J_C ⊆ F_C for every closed cone field, the order read by four families of smooth functions, and the corollary for singular flat spacetimes. Clean once `edits` are applied: docstrings only. With it Theorem 3 of Bernard-Suhr is complete, « steep » being for a proper function; Theorem 1 (a) is there for hyperbolic fields. The target can be set done after graduation.",
+ "labels": [],
+ "against_the_source": {
+  "F_C": "The paper: F_C⁺(x) = {x} ∪ ⋂ I_E⁺(x) over the open enlargements E of C, and « an open enlargement of a closed cone field C is just an open cone field wider than C ». StableLe: x = y, or ConeLt Ω for every open Ω ⊇ C. The same family. I_E⁺ is by piecewise smooth, non-constant curves there, by chains of C¹ arcs here: the same futures by Lemma 2.11, by hand. An arc which is constant in a full cone gives nothing for y ≠ x, and y = x is in F_C anyway.",
+  "theorem_3": "Now complete: the equivalence (Causal.Cone.Time.Theorem) and J_C = F_C. What differs is one thing, « steep for a proper function » in place of « steep with respect to a complete Riemannian metric »; the equivalence of the two is by hand, in the SCOPE of Causal.Cone.Time.Steep. J_C = F_C is a statement on C alone, so it is not touched by this.",
+  "theorem_1a": "« τ(x') ≥ τ(x) for each smooth Lyapounov function ». A Lyapounov function has dτ ≥ 0 on C, and dτ > 0 where dτ ≠ 0: the family contains the functions with df > 0 and is contained in those with df ≥ 0. coneLe_tfae has both, so (a) follows for a hyperbolic C. The docstring spoke of « smaller families » only: edited. Not for other fields, nor (b).",
+  "lemma_2_11": "eq_or_coneLt_of_coneLe is a part: Lipschitz curves with velocity almost everywhere in a closed field inside E, or zero. The lemma is for a Clarke differential in E, and gives one smooth curve. SCOPE of Causal/Cone/Curves.lean edited in this sense."
+ },
+ "checks": {
+  "eq_or_coneLt_of_coneLe": "Checked by hand. Near a regular p, finitely many forms L are positive on C, and the unit w with all l(w) ≥ -1 are in Ω, over a ball; along a causal curve each l increases, so the increment is in Ω at every point of the ball, and the segment is timelike. C(p) empty: the same, the curve being constant where C is empty. C(p) full: Ω is full near p. Then le_imp_of_local. No Hausdorff, no hyperbolicity. Right for every closed cone field.",
+  "exists_separating_enlargement": "Right. If no enlargement separates, the curves of the hulls of an enlarging sequence, all inside a hyperbolic hull, stay in the compact J(x, y) of that hull, and the limit theorem of T-cone-limit-enlargements gives x ≤ y. The enlargement has a hyperbolic hull, which the step function needs (≤ closed).",
+  "separating_function": "A = {x} ∪ I⁺_Ω(x) is a future set with closure in J⁺(x) of the hull, so off y: F = 1 on the closure, 0 at y, dF ≥ 0 on C. T + λF is steep for ρ, and larger at x than at y for λ = |T y - T x| + 1. Right.",
+  "coneLe_tfae": "Six forms, ρ any C¹ function, n between 1 and ∞, C hyperbolic, empty cones allowed. Each implication checked.",
+  "cauchy_time_functions": "≤: every Cauchy time function of D is non-decreasing along ≤ by definition, with no condition on dT; those with dT > 0 are enough. Strict: with dT > 0 on the closed cones; the converse excludes x = y by the existence of one such T, so the family is not empty. D has any ≪, with ≤ that of C on every open set, and is causally arc-connected. Nowhere empty is needed for « Cauchy time function ».",
+  "counterexample": "Right against IsCauchyTimeFunction, by hand. T = u + h(v), u = t - x, v = t + x. Along ≤ u and v do not decrease, along ≪ u increases strictly: so T does. Open: ∂T/∂u = 1. Along an inextensible curve u and v are monotone, and at each end one of them is unbounded, or the curve would stay in a compact set; h(v) = v far away, so T tends to ±∞. From (0, 0) to (1, 1), u = 0 and v goes from 0 to 2, where h is constant: T is equal at two different related points. So the strict form needs dT > 0 on the closed cones.",
+  "without_hyperbolic": "Minkowski space less a point: ≤ is not closed, the relation given by the functions is. Right, by hand.",
+  "singular": "The same for ETT's causality of record, by singularField_isHyperbolic_iff, singularField_nonempty and hull_le_iff. Hausdorff, second countable, globally hyperbolic. « C^∞ » in the cylindrical coordinates. Nothing said of other structures: edited.",
+  "instances": "Minkowski's cones; the field without vector on a line, where ≤ is equality and F_C(x) = {x}: the case of the empty cones.",
+  "layers": "Stable and Times: cone layer, Causal/Cone/Order. Singular: Causal/Remarks/SingularSmoothTime/Order.lean. Minkowski: Causal/Model/ConeFieldOrder.lean. No other scaffold import.",
+  "duplication": "None found. exists_separating_enlargement uses coneLe_of_mem_closure, not repeated. IsSteep.isCauchyTimeFunction_of_le is the transfer for a given T, which Causal.Cone.Time.Transfer has for the T it constructs only.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.ConeOrder and Probe.lean as delivered (13 declarations). Then in /tmp, on an overlay of the built library: the four files at their final paths, Causal.Cone.Curves, .Time.Steep and .Time.Theorem with their new docstrings, Causal.Cone and Causal.lean, with -DwarningAsError=true, and Probe.lean with its imports changed."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "ConeOrder/Times.lean:7-8",
+   "what": "Theorem 1 is paraphrased, and « smaller families are enough » does not say why the Lyapounov functions are covered",
+   "fix": "edits: quotation, and the two families around them"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeOrder/Stable.lean:24-30",
+   "what": "« all open enlargements » has no line; that C¹ chains give the paper's futures is by Lemma 2.11, by hand; what of Theorem 3 is now proved is not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "ConeOrder/Singular.lean:17",
+   "what": "on another smooth structure the sentence can be read as « its functions determine ≤ too », which is not proved",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Cone/Time/Steep.lean:38; Time/Theorem.lean:11; Causal/Cone/Curves.lean:37",
+   "what": "stale after graduation",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": "None: docstrings and import lines.",
+ "for_the_author": "On a globally hyperbolic singular flat spacetime, x ≤ y if and only if T(x) ≤ T(y) for every Cauchy time function T which is C^∞ in the cylindrical coordinates of the models, BTZ lines included.",
+ "roadmap_notes": [
+  {
+   "target": "T-cone-order-from-times",
+   "note": "2026-12-28 (audit 1, minor, edits given): done after graduation. Bernard-Suhr, Theorem 3, is then complete, « steep » for a proper function."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Stable.lean",
+   "old": "| `I_E⁺(x)`: non-constant piecewise smooth timelike curves | ⚠ chains of `C¹` arcs, as in `Causal.Cone.Curves` |\n",
+   "new": "| « all open enlargements » of `C`: the open cone fields wider than `C` | ✓ |\n| `I_E⁺(x)`: non-constant piecewise smooth timelike curves | ⚠ another form: chains of `C¹` arcs, as in `Causal.Cone.Curves`; the same futures by the source's Lemma 2.11, not in Lean |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Stable.lean",
+   "old": "* `F_C` is not studied for a field which is not hyperbolic, but for the inclusion `J_C ⊆ F_C`.\n",
+   "new": "* `F_C` is not studied for a field which is not hyperbolic, but for the inclusion `J_C ⊆ F_C`.\n* With `Causal.Cone.Time.Theorem` this is all of Theorem 3, « steep with respect to a complete Riemannian metric » being replaced by « steep for a proper function »; that the two are the same is by hand (`Causal.Cone.Time.Steep`, SCOPE).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Times.lean",
+   "old": "Compare Bernard–Suhr, arXiv 1512.08410, Theorem 1, where `F_C⁺(x)` is the set of the\n`y` with `τ(y) ≥ τ(x)` for every smooth Lyapounov function `τ`; here `C` is hyperbolic, and smaller families of functions are enough.\n",
+   "new": "Compare Bernard–Suhr, arXiv 1512.08410:\n\n> Theorem 1. Let C be a closed cone field. (a) The set F_C⁺(x) is the set of points x′ ∈ M such that τ(x′) ⩾ τ(x) for each (smooth) Lyapounov function τ (it is thus a closed set).\n\nA Lyapounov function has `dτ ≥ 0` on `C`, and `dτ > 0` on `C` where `dτ ≠ 0`. This family is between « `df > 0` » and « `df ≥ 0` », and `coneLe_tfae` has these two; so it gives (a) when `C` is hyperbolic. Steep functions are enough,\nand Cauchy time functions when no cone is empty.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Times.lean",
+   "old": "* `C` hyperbolic is used.",
+   "new": "* Theorem 1 is not here for a field which is not hyperbolic, nor its part (b); Lyapounov functions are not defined.\n* `C` hyperbolic is used."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Singular.lean",
+   "old": "another structure has other smooth functions (`Causal.Remarks.SingularSmoothTime`, SCOPE). The order they determine is that of `C`, which does not depend on the structure.\n",
+   "new": "another structure has other smooth functions (`Causal.Remarks.SingularSmoothTime`, SCOPE), and nothing is said of them. `≤` itself does not depend on the structure.\n* « Every Cauchy time function » cannot be put in the strict form: see `Causal.Cone.Order.Times`, SCOPE.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Times.lean",
+   "old": "import CausalScaffold.ConeOrder.Stable\n",
+   "new": "import Causal.Cone.Order.Stable\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Singular.lean",
+   "old": "import CausalScaffold.ConeOrder.Times\n",
+   "new": "import Causal.Cone.Order.Times\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder/Minkowski.lean",
+   "old": "import CausalScaffold.ConeOrder.Times\n",
+   "new": "import Causal.Cone.Order.Times\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-cone-order-from-times/Probe.lean",
+   "old": "import CausalScaffold.ConeOrder\n",
+   "new": "import Causal.Remarks.SingularSmoothTime.Order\nimport Causal.Model.ConeFieldOrder\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Ladder\n",
+   "new": "import Causal.Cone.Ladder\nimport Causal.Cone.Order.Stable\nimport Causal.Cone.Order.Times\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.ConeFieldTime\n",
+   "new": "import Causal.Model.ConeFieldTime\nimport Causal.Model.ConeFieldOrder\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularSmoothTime.Models\n",
+   "new": "import Causal.Remarks.SingularSmoothTime.Models\nimport Causal.Remarks.SingularSmoothTime.Order\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Ladder\n",
+   "new": "import Causal.Cone.Ladder\nimport Causal.Cone.Order.Stable\nimport Causal.Cone.Order.Times\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`T-cone-smooth-cauchy-time`: the layer",
+   "new": "`T-cone-smooth-cauchy-time`, `T-cone-order-from-times`: the layer"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Ladder` | which of the 23 causality properties of the ladder a cone pair has, and under which condition; matching cones |\n",
+   "new": "| `Cone.Ladder` | which of the 23 causality properties of the ladder a cone pair has, and under which condition; matching cones |\n| `Cone.Order.Stable` | `J_C ⊆ F_C`, and `J_C = F_C` for a hyperbolic field (Bernard–Suhr, Theorem 3, last sentence) |\n| `Cone.Order.Times` | hyperbolic: `x ≤ y` iff `T x ≤ T y` for the smooth functions with `dT ≥ 0`, `dT > 0`, steep, or Cauchy |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`Causal.Model.ConeFieldTime`, a smooth Cauchy time function for the closed cones of Minkowski space;\n",
+   "new": "`Causal.Model.ConeFieldTime`, a smooth Cauchy time function for the closed cones of Minkowski space;\n`Causal.Model.ConeFieldOrder`, the order of these cones from the smooth Cauchy time functions; the field without vector;\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Time/Steep.lean",
+   "old": "(`F_C` the intersection of the futures of the open enlargements), is not stated.\n",
+   "new": "(`F_C` the intersection of the futures of the open enlargements), is `ClosedConeField.IsHyperbolic.stableLe_iff` (`Causal.Cone.Order.Stable`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Time/Theorem.lean",
+   "old": "without its last sentence (`J_C = F_C`), and « steep » read for a proper function (`Causal.Cone.Time.Steep`).\n",
+   "new": "« steep » read for a proper function (`Causal.Cone.Time.Steep`). Its last sentence, `J_C = F_C`, is in `Causal.Cone.Order.Stable`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Curves.lean",
+   "old": "  and piecewise smooth curves give the same future) is not proved here.\n",
+   "new": "  and piecewise smooth curves give the same future) is not proved. A part of it is `ClosedConeField.eq_or_coneLt_of_coneLe`\n  (`Causal.Cone.Order.Stable`): a Lipschitz curve with velocity, almost everywhere, in a closed cone field inside `E`, or zero,\n  gives a chain of `C¹` timelike arcs of `E` with the same ends, if they are different.\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`, `.SingularSmoothTime.Models` | — | ETT programme, the layer of cone field causality and layer 3 (T-loc-singular-smooth-cauchy-time): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold, no other hypothesis) has a Cauchy time function of class `C^∞` in the smooth structure of `Causal.Remarks.SingularSmooth`, massive and BTZ lines included, without critical point, strictly increasing along `≤` (`exists_smooth_cauchyTimeFunction`); its levels are Cauchy surfaces, and closed surfaces of class `C^∞` transverse to the singular lines (`isClosedSurface_level`); globally hyperbolic iff there are a proper `ρ` and a `T` steep for it (`globallyHyperbolic_iff_exists_isSteep`). It strengthens (i) ⇒ (ii), (iii) of `theo:geroch_sing`, not « Moreover »; smooth at the lines for the cylindrical coordinates, a choice. The transfer: a causality with the `≤` of a hyperbolic cone field on every open set, whatever its `≪` (`ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction`); a chart whose first coordinate is a given function (`exists_chart_fst_eq`); instances: `E₀` and every `E_κ`; cites, unmarked: `theo:geroch_sing`, `def:cauchy_time_function`, `def:cauchy_surface`; 2026-12-28 |\n",
+   "new": "| `Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`, `.SingularSmoothTime.Models` | — | ETT programme, the layer of cone field causality and layer 3 (T-loc-singular-smooth-cauchy-time): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold, no other hypothesis) has a Cauchy time function of class `C^∞` in the smooth structure of `Causal.Remarks.SingularSmooth`, massive and BTZ lines included, without critical point, strictly increasing along `≤` (`exists_smooth_cauchyTimeFunction`); its levels are Cauchy surfaces, and closed surfaces of class `C^∞` transverse to the singular lines (`isClosedSurface_level`); globally hyperbolic iff there are a proper `ρ` and a `T` steep for it (`globallyHyperbolic_iff_exists_isSteep`). It strengthens (i) ⇒ (ii), (iii) of `theo:geroch_sing`, not « Moreover »; smooth at the lines for the cylindrical coordinates, a choice. The transfer: a causality with the `≤` of a hyperbolic cone field on every open set, whatever its `≪` (`ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction`); a chart whose first coordinate is a given function (`exists_chart_fst_eq`); instances: `E₀` and every `E_κ`; cites, unmarked: `theo:geroch_sing`, `def:cauchy_time_function`, `def:cauchy_surface`; 2026-12-28 |\n| `Causal.Cone.Order.Stable`, `.Order.Times`, `Causal.Remarks.SingularSmoothTime.Order`, `Causal.Model.ConeFieldOrder` | — | ETT programme, the layer of cone field causality and layer 3 (T-cone-order-from-times), after Bernard–Suhr, arXiv 1512.08410, Theorem 3, last sentence: for every closed cone field `C` and open `Ω ⊇ C`, a causal curve of `C` between two different points gives a chain of `C¹` timelike arcs of `Ω` (`ClosedConeField.eq_or_coneLt_of_coneLe`), so `J_C ⊆ F_C`, the intersection of the futures of the open enlargements; for a hyperbolic one `J_C = F_C` (`ClosedConeField.IsHyperbolic.stableLe_iff`), and `x ≤ y` iff `f x ≤ f y` for the `C^n` functions with `df ≥ 0` on `C`, or `df > 0`, or steep for a given `C¹` function (`.coneLe_tfae`, empty cones allowed), which has Theorem 1 (a) for hyperbolic fields; for cones nowhere empty, iff `T x ≤ T y` for every `C^n` Cauchy time function, and the strict order by those with `dT > 0` (`.le_iff_forall_cauchyTimeFunction`, `.lt_iff_forall_cauchyTimeFunction`); on a globally hyperbolic singular flat spacetime `x ≤ y` iff `T x ≤ T y` for every `C^∞` Cauchy time function (`SingularSmoothTime.le_iff_forall_cauchyTimeFunction`); instances: Minkowski's cones, and the field without vector; cites, unmarked: `theo:geroch_sing`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0413](entries/0413-smooth-splitting-along-a-time-function.md) | pattern | A smooth splitting along a time function: normalise the field, and write the inverse down |\n",
+   "new": "| [0413](entries/0413-smooth-splitting-along-a-time-function.md) | pattern | A smooth splitting along a time function: normalise the field, and write the inverse down |\n| [0416](entries/0416-the-causal-order-from-smooth-time-functions.md) | pattern | The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeOrder/Stable.lean",
+   "to": "lean-causal/Causal/Cone/Order/Stable.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeOrder/Times.lean",
+   "to": "lean-causal/Causal/Cone/Order/Times.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeOrder/Singular.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmoothTime/Order.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ConeOrder/Minkowski.lean",
+   "to": "lean-causal/Causal/Model/ConeFieldOrder.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0416-the-causal-order-from-smooth-time-functions.md",
+   "content": "---\nid: 0416\ntitle: \"The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone.Order.Stable`, `Causal.Cone.Order.Times`, `Causal.Remarks.SingularSmoothTime.Order` (Bernard–Suhr, arXiv 1512.08410, Theorem 3, last sentence). `ClosedConeField.IsHyperbolic.coneLe_tfae`, equivalent: `x ≤ y`; `y` in the stable\nfuture `F_C(x)`; `x ≤ y` for the hull of every open field around `C`; `f x ≤ f y` for the `C^n` functions with `df ≥ 0`, or with `df > 0`, or steep for a given `ρ`. Empty cones allowed. The Lyapounov functions of the source are between the two\nfamilies `df > 0` and `df ≥ 0`.\n\n**From a Lipschitz causal curve to a timelike chain**: `ClosedConeField.eq_or_coneLt_of_coneLe`, `C` inside the open `Ω`, no hypothesis on `C`. Near a point the increment of a causal curve is in the wide cone, over the whole ball, so the\nsegment of the chart is timelike; then `le_imp_of_local` for the family « both in `U`, and equal or `≪` ». No smoothing of the curve.\n\n**To separate `x` from `y`** when `x ≰ y`: `IsHyperbolic.exists_separating_enlargement`, then a step function at the future set `{x} ∪ I⁺_Ω(x)` (with `x` itself, so that an empty cone at `x` does no harm), then `T + λF`, still steep.\n\n**Strictness.** « `x ≤ y` and `x ≠ y` » is « `T x < T y` » for the Cauchy time functions with `dT > 0` on the closed cones, not for all: by hand, on `ℝ × ℝ` with Minkowski's cones, `T = u + h(v)`, `u = t - x`, `v = t + x`, `h` smooth, non-decreasing,\nconstant on `[0, 2]` and `h(v) = v` far away. It increases along `≪`, is open since `∂T/∂u = 1`, is unbounded along the inextensible curves, and is constant on a lightlike segment.\n\n**Without hyperbolicity** the functions give a closed relation, and `≤` need not be closed: Minkowski space less a point.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ConeOrder.lean",
+   "why": "a list of modules, now in Causal/Cone.lean; nothing but the probe imports it"
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes. Every `old` was checked to occur exactly once, on the present files and in this order. kb row 0416 is anchored on 0413, the last one present; if 0414 and 0415 are added first, put 0416 after them. Causal/Cone/Curves.lean is at the bottom of the layer: its docstring makes lake rebuild the cone modules.",
+ "not_run": [
+  "no lake build of the package after graduation, no make check"
+ ]
+}
