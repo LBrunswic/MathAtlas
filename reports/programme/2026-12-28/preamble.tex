@@ -1,0 +1,105 @@
+% preamble.tex -- the preamble of reports/programme/2026-12-24, with the macros of lines.py and of the
+% texts to insert at the end. It is that of 2026-12-23, itself that of 2026-11-21 with the
+% reference macros at the end. The latter is the preamble of reports/status-2026-11, with: a glyph fallback for the symbols
+% the programme's files carry (STIX Two Math, then DejaVu Sans), \tid{} for target ids, and the
+% PDF's optional info suppressed so that two builds give the same bytes (see the Makefile).
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\directlua{luaotfload.add_fallback("progfallback",
+  {"STIXTwoMath-Regular.otf:mode=node;", "DejaVuSans.ttf:mode=node;"})}
+\setmainfont{STIX Two Text}[RawFeature={fallback=progfallback}]
+\setmathfont{STIX Two Math}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80, RawFeature={fallback=progfallback}]
+\usepackage{booktabs,longtable,array}
+\usepackage{fancyvrb}
+\usepackage{luacode}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=3pt}
+\setlength{\emergencystretch}{3em}
+
+% reproducible output: no PTEX.FullBanner, no PTEX.FileName (the dates and the /ID follow
+% SOURCE_DATE_EPOCH, which the Makefile sets to the commit time of REV)
+\pdfvariable suppressoptionalinfo \numexpr 1 + 2 \relax
+
+% ---------------------------------------------------------------- Lean names
+% \lean{name}: typeset a Lean identifier verbatim in monospace, with break points after '_', '.',
+% ':' and '/', so long names do not overflow table cells. \tid{T-...}: a target id, breakable
+% after '-' as well.
+\begin{luacode*}
+function leanname(s, breaks)
+  breaks = breaks or "_.:/"
+  local buf = ""
+  local prev = ""
+  for _, c in utf8.codes(s) do
+    local ch = utf8.char(c)
+    if prev:match("^%l$") and ch:match("^%u$") then
+      tex.sprint(-2, buf); buf = ""
+      tex.sprint("\\penalty100\\hskip0pt\\relax{}")
+    end
+    buf = buf .. ch
+    if breaks:find(ch, 1, true) then
+      tex.sprint(-2, buf); buf = ""
+      tex.sprint("\\allowbreak{}")
+    end
+    prev = ch
+  end
+  tex.sprint(-2, buf)
+end
+\end{luacode*}
+\newcommand{\lean}[1]{\texttt{\directlua{leanname("\luaescapestring{\detokenize{#1}}")}}}
+\newcommand{\tid}[1]{\texttt{\directlua{leanname("\luaescapestring{\detokenize{#1}}", "-_.:/")}}}
+\newcommand{\lbl}[1]{\lean{#1}}
+\newcommand{\file}[1]{\lean{#1}}
+
+% ---------------------------------------------------------------- references settled by numbers.py
+% Each of these typesets its last argument; reports/programme/numbers.py --text checks the claim
+% they make against the files of REV, and fails otherwise (its header lists them).
+\newcommand{\ettlbl}[1]{\lean{#1}}
+\newcommand{\scaff}[1]{\lean{#1}}
+\newcommand{\closed}[1]{\lean{#1}}
+\newcommand{\notclosed}[1]{\lean{#1}}
+\newcommand{\rst}[2]{\lean{#2}}
+\newcommand{\oq}[1]{\mbox{#1}}
+\newcommand{\dec}[1]{\mbox{#1}}
+\newcommand{\tgt}[2]{\tid{#2}}
+% the papers, as the generated tables name them
+\expandafter\newcommand\csname paper@sbierski-schwarzschild\endcsname{Sbierski 1507.00601}
+\expandafter\newcommand\csname paper@sbierski-mghd\endcsname{Sbierski 1309.7591}
+\expandafter\newcommand\csname paper@ers-predictability\endcsname{ERS 1802.03020}
+\expandafter\newcommand\csname paper@ett\endcsname{ETT (\texttt{papers/ett})}
+\setlength{\LTcapwidth}{0.9\textwidth}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---------------------------------------------------------------- settled by lines.py
+\makeatletter
+% \at{key}: the line of ETT.tex of a label, or of a sentence named in lines.py
+\newcommand{\at}[1]{\@ifundefined{ettl@#1}{\errmessage{no line for #1}}{l.\,\csname ettl@#1\endcsname}}
+\newcommand{\atno}[1]{\@ifundefined{ettl@#1}{\errmessage{no line for #1}}{\csname ettl@#1\endcsname}}
+\newcommand{\thesisat}[1]{\csname ettl@#1\endcsname}
+% \gains{questions}{labels}: the number of rows of ETT that the answer closes, and the rows
+\newcommand{\gains}[2]{\textbf{\csname gain@#1\endcsname}\quad\@rows{#2}}
+\newcommand{\leaves}[1]{\notclosed{#1}}
+\newcommand{\@rows}[1]{\def\@sep{}\@for\@r:=#1\do{\@sep\expandafter\notclosed\expandafter{\@r}\def\@sep{, }}}
+% names of Lean given without their namespace: \cbg{x} is Causal.SingularCBG.x,
+% \sub{x} is Causal.SingularCBG.CommonSubExtension.x, \ext{x} is Causal.SingularCBG.CauchyExtension.x
+\newcommand{\cbg}[1]{\lean{#1}}
+\newcommand{\ext}[1]{\lean{#1}}
+\newcommand{\sub}[1]{\lean{#1}}
+% \insertion{file}{what}: a text of insertions/, typeset with the macros of ETT; its references are
+% printed as labels, and its \label's are dropped
+\newcommand{\insertion}[2]{\par\medskip\noindent\textbf{#2.} \emph{\csname ins@#1\endcsname}\hfill{\footnotesize\file{insertions/#1.tex}}%
+  \nopagebreak\begingroup\insmacros\small\par\nobreak\leftskip=1.2em\rightskip=1.2em\noindent\ignorespaces\input{insertions/#1.tex}\par\endgroup}
+\newtheoremstyle{tight}{2pt}{2pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{tight}\newtheorem*{theo}{Theorem}\newtheorem*{rem}{Remark}\newtheorem*{defi}{Definition}
+\newcommand{\insmacros}{%
+  \renewcommand{\ref}[1]{\ettref{##1}}\renewcommand{\label}[1]{}\renewcommand{\cite}[2][]{[\texttt{##2}\ifx\relax##1\relax\else, ##1\fi]}%
+  \def\RR{\mathbb R}\def\CC{\mathscr C}\def\U{{\mathcal U}}\def\N{\mathbb N}\def\sing{\mathrm{Sing}}\def\reg{\mathrm{Reg}}\def\isom{\mathrm{Isom}}%
+  \def\pgcd{M_1\wedge M_2}\def\mass##1{\mathbb E^{1,2}_{##1}}%
+  \setlist{itemsep=0pt,topsep=1pt}}
+\newcommand{\ettref}[1]{{\footnotesize\lean{#1}}}
+\makeatother

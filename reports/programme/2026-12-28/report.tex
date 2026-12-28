@@ -1,0 +1,250 @@
+% report.tex -- build with `make` (latexmk -lualatex; see the Makefile).
+% Every count, commit id, date and line number in this file is a macro of generated/, written from one
+% commit (REV in the Makefile) by reports/programme/numbers.py and by lines.py beside this file, which
+% also check the Lean names, rows, questions and rulings cited. The numbers of theorems, rulings and
+% questions are names. The texts to insert are in insertions/.
+\input{preamble}
+\input{generated/numbers}
+\input{generated/lines}
+\edef\progTrailerId{[<\progPdfId> <\progPdfId>]}
+\pdfvariable trailerid \expandafter{\progTrailerId}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Eg}{\EE_{\ge0}}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}
+\makeatletter
+\@beginparpenalty=10000
+\renewcommand{\@makefntext}[1]{\noindent\raggedright\@makefnmark\,#1}
+\makeatother
+\hypersetup{pdftitle={ETT: decisions, results on singular flat spacetimes, texts to insert}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE ETT: decisions, new results, texts to insert}\\[2pt]
+\progRevDate{}, at commit \texttt{\progRev}
+\end{center}
+
+\noindent\textbf{Decisions asked}, in the order of the rows of ETT that an answer closes. A \emph{row} is a statement of ETT in
+the ledger; it is closed when Lean proves it and an audit found that it is the statement of the paper. Today
+\numLedgerEttClosed{} of \numLedgerEttTarget{} are closed (\numLedgerEttClosedBefore{} on \progPrevDate). The \numRowsOpen{} open ones
+all wait for you. The full questions are in
+\file{registers/DECISIONS.md}.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}L{1.35cm}L{9.7cm}L{4.95cm}@{}}
+\toprule
+question & what is asked, and the recommendation & rows closed\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\oq{OQ-192} & Read the private note (its place is on page 1 of the report of \progPrevDate), then answer in the register.
+  Recommended: before all the rest, and no \texttt{make mirror} until you have decided. & ---\\ \addlinespace[2pt]
+\oq{OQ-199} & Four remarks and a definition are false as printed, the definition in its last sentence: are their checked rewritings, in \file{papers/ett/certificate/RESTATED.md}, the
+  statements of record? Recommended: yes to the five. &
+  \gains{OQ-199}{rem:pas_plat,rem:K_borelien,rem:mesure_unilaterale_ptr,rem:pushup,defi:causal_E0}\\ \addlinespace[2pt]
+\oq{OQ-195}, \oq{OQ-196}, \oq{OQ-205}, \oq{OQ-206} & Do you accept the new wordings of four passages, whose drafts are in
+  Section~\ref{sec:texts}? Recommended: answer (a) to each, \oq{OQ-196} and \oq{OQ-206} together. &
+  \gains{OQ-195,OQ-196,OQ-205,OQ-206}{rem:deux_pushup,cexemple:point_transparent,rem:minimalite_non_hereditaire,rem:K_plongement_hypotheses}\\ \addlinespace[2pt]
+\oq{OQ-201}, \oq{OQ-200} & May three remarks be marked on the mathematics they contain, their sentences about a proof being
+  disclosed as commentary, the remark on the word «~tarentin~» leave the count, and «~causal morphism~» in \ettlbl{def:causal_chain} mean a
+  weak morphism? Recommended: yes to all. &
+  \gains{OQ-201,OQ-200}{rem:recursion_these,rem:proof_uses_neither_causal,rem:K_neq_I,def:causal_chain}; and
+  \leaves{rem:terminology_borrowed_archytas_tarentum} leaves the count\\ \addlinespace[2pt]
+\oq{OQ-198} & May the ledger of ETT also cite the Lean library of Lorentzian manifolds? Recommended: yes, with «~time-oriented~»
+  said each time. & \gains{OQ-198}{rem:tarentin_exemples,rem:lorentz_tarentin,prop:mesure_dieckmann_Lorentz}\\ \addlinespace[2pt]
+\oq{OQ-207} & Are the three definitions of § 4 the printed ones, with rigid morphisms of $\Eg$-manifolds, or those of
+  \dec{DEC-17}, with maps that respect the causalities only? Recommended: (b), the printed ones. &
+  \gains{OQ-207}{def:cauchy_embedding_cauchy_extension,def:common_sub_extension,def:common_over_extension}\\ \addlinespace[2pt]
+\oq{OQ-202}, \oq{OQ-210} & May the proof of \ettlbl{theo:geroch} move to the main library and be marked with the hypotheses you ruled,
+  and is \ettlbl{theo:geroch_sing} marked as printed, without the strong causality of \dec{DEC-18}? Recommended: yes, and as printed. &
+  \gains{OQ-202,OQ-210}{theo:geroch,theo:geroch_sing}\\ \addlinespace[2pt]
+\oq{OQ-219} & May \ettlbl{rem:CBG_manquant} say that its two points hold, and \ettlbl{rem:CBG_analytique} give its full reason?
+  Recommended: yes to both (drafts in Section~\ref{sec:texts}). & \gains{OQ-219}{rem:CBG_manquant,rem:CBG_analytique}\\ \addlinespace[2pt]
+\oq{OQ-155}, \oq{OQ-108} & Is Galileo's spacetime the causality of the continuous curves along which time strictly increases, since the printed
+  relations do not glue for $n\ge1$? Recommended: yes; it is the printed relation on convex open sets.$^*$ &
+  \gains{OQ-155,OQ-108}{rem:galileo_spacetime_not_strongly}; and, with \oq{OQ-198}, \gains{OQ-155,OQ-198}{ex:causalities_lines}\\ \addlinespace[2pt]
+\oq{OQ-136} & In \ettlbl{cor:K_lorentzien}, is a Lorentzian manifold time-oriented with a locally Lipschitz metric, its causal curves
+  being Lipschitz? Recommended: yes.$^*$ & \gains{OQ-136}{cor:K_lorentzien}\\ \addlinespace[2pt]
+\oq{OQ-209} & Is «~of dimension at least 2~» added to \ettlbl{theo:geroch_mr}, because of the circle in dimension 1?
+  Recommended: yes, as a precision. & \gains{OQ-209,OQ-202,OQ-198}{theo:geroch_mr}, with \oq{OQ-202} and \oq{OQ-198}\\
+\end{longtable}
+\addtocounter{table}{-1}
+\endgroup
+
+\noindent{\footnotesize $^*$ The register recommends nothing here; the recommendation is that of the programme.}
+
+\smallskip\noindent\textbf{Two questions can be closed.} \oq{OQ-203}: § 4 is now proved for all $\Eg$-manifolds, its stricter option.
+\oq{OQ-94}: \closed{lem:C_ext_connexe} is closed on the printed morphisms and no longer depends on it.
+\textbf{One closes no row}: \oq{OQ-218}, a definition of good singularities (draft in Section~\ref{sec:texts}). Recommended: yes.
+
+\smallskip\noindent\textbf{All together.} With the recommended answers, \numRowsAfter{} of the \numLedgerEttTarget{} rows are closed, after an audit of
+each; the last one, \ettlbl{rem:terminology_borrowed_archytas_tarentum}, leaves the count.
+
+\clearpage
+%======================================================================
+\section{Results on singular flat spacetimes}\label{sec:results}
+%======================================================================
+
+Everything in this section is proved in the main library, for every singular flat spacetime, with no condition on its singular lines and
+no theorem cited as a hypothesis. «~l.~» is a line of \file{papers/ett/legacy/labeled/ETT.tex}. The audits were made
+by agents, not by a mathematician.
+
+\subsection{Smooth Cauchy time functions and splitting}
+
+They go after the proof of \ettlbl{theo:geroch_sing}, \at{proofend:theo:geroch_sing}. Let $M$ be a globally hyperbolic singular flat spacetime.
+\begin{itemize}
+\item \textbf{Time function.} There is a Cauchy time function $T$ of class $C^\infty$ on $M$, across the massive and BTZ lines. It is strictly
+  increasing along $\le$, and $dT>0$ on the closed hull of the causal cones of the regular part. Its levels are Cauchy surfaces, smooth and
+  transverse to the singular lines.%
+  \footnote{\lean{Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction}, \lean{Causal.SingularSmoothTime.isClosedSurface_level}.}
+\item \textbf{Splitting.} Let $\Sigma$ be such a level. Then $M$ is diffeomorphic to $\Sigma\times\RR$, along causal curves, and
+  $\mathrm{Sing}(M)$ corresponds to $(\Sigma\cap\mathrm{Sing}(M))\times\RR$.%
+  \footnote{\lean{Causal.SingularSplit.exists_smooth_splitting}. For any Cauchy surface, a homeomorphism:
+  \lean{Causal.SingularSmooth.exists_splitting}.}
+\item \textbf{Order.} $x\le y$ if and only if $T(x)\le T(y)$ for every Cauchy time function $T$ of class $C^\infty$.%
+  \footnote{\lean{Causal.SingularSmoothTime.le_iff_forall_cauchyTimeFunction}.}
+\end{itemize}
+This is stronger than (i)$\,\Rightarrow\,$(ii) and (i)$\,\Rightarrow\,$(iii) of \ettlbl{theo:geroch_sing}, where $T$ is continuous. It does not
+give the converse (iii)$\,\Rightarrow\,$(i), which waits on \oq{OQ-202}.
+
+Your thesis wishes for a version of the theorem of Fathi and Siconolfi that applies directly to the cone field of a singular flat
+spacetime, and suggests to use that this field is semi-continuous (\file{papers/gx/sources/thesis/these.tex}, l.\,\thesisat{thesis:a}--\thesisat{thesis:b}). This is
+the way followed here. The closed hull of the cones of the regular part is a closed cone field; its curves give the relation $\le$ of ETT; and
+it is hyperbolic if and only if $M$ is globally hyperbolic.%
+\footnote{\lean{Causal.SingularCone.hull_le_iff}, \lean{Causal.SingularCone.singularField_isHyperbolic_iff}.}
+The theorem for such fields is that of Bernard and Suhr (arXiv 1512.08410). It is proved in the library, in a slightly
+different form, and is not taken as a hypothesis.
+
+\subsection{The Choquet-Bruhat--Geroch theorem}
+
+\closed{theo:CBG} (\at{theo:CBG}) holds \textbf{as printed}, for every globally hyperbolic singular flat spacetime $M_0$. The maximal Cauchy
+extension satisfies more than the text says:
+\begin{itemize}
+\item it is second countable, the point that \ettlbl{rem:CBG_manquant} leaves open;
+\item it is universal: each Cauchy extension of $M_0$ has exactly one morphism over $M_0$ to it, and this morphism is a Cauchy embedding;
+\item two maximal extensions are isomorphic over $M_0$ by a unique isomorphism;
+\item «~maximal~» can be said in three equivalent ways: universal; every morphism from it over $M_0$ is bijective; every Cauchy extension of
+  it is onto.
+\end{itemize}
+It can be strictly larger than $M_0$: Lean has an example around a massive point and one around a BTZ point.%
+\footnote{In \file{Causal.SingularCBG.CauchyExtension}: \ext{exists_maximal_cauchyExtension}, \ext{secondCountable},
+\ext{exists_isUniversal}, \ext{IsHom.isMassCauchyEmbedding}, \ext{isMaximal_iff_isUniversal}, \ext{isMaximal_iff_forall_surjective}.
+The examples: \lean{Causal.SingularCBG.exists_not_surjective_model}.}
+
+\subsection{The rows of § 4}
+
+Nine more rows of § 4 are closed, with the printed objects: any two Cauchy extensions $M_1$, $M_2$ of $M_0$, any common sub-extension $N$, and
+the morphisms of \at{morph:a}--\atno{morph:b}, as \dec{DEC-60} rules. In the last column the names are in
+\file{Causal.SingularCBG}, and from the third line on in \file{Causal.SingularCBG.CommonSubExtension}.
+
+\smallskip\noindent{\footnotesize\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{@{}L{3.7cm}L{0.8cm}L{6.4cm}L{4.8cm}@{}}
+\toprule
+row & line & what is proved & Lean\\
+\midrule
+\closed{lem:C_ext_connexe} & \atno{lem:C_ext_connexe} & as printed; true also for the morphisms of \dec{DEC-17} & \cbg{c_ext_connexe}\\
+\closed{prop:Cauchy_pgcd} & \atno{prop:Cauchy_pgcd} & as printed; every common sub-extension has exactly one morphism to the greatest & \cbg{cauchy_pgcd}\\
+\addlinespace[2pt]
+\closed{prop:ppcm_Cauchy} & \atno{prop:ppcm_Cauchy} & as printed & \sub{ppcm_Cauchy}\\
+\closed{lem:corresponding_K} & \atno{lem:corresponding_K} & as printed & \sub{corresponding_K}\\
+\closed{cor:ext_continue} & \atno{cor:ext_continue} & as printed, on both sides of $\Sigma_1$ & \sub{ext_continue}\\
+\closed{cor:model_corresponding} & \atno{cor:model_corresponding} & as printed, with the converse & \sub{model_corresponding}\\
+\closed{prop:C_connexe} & \atno{prop:C_connexe} & as printed & \sub{C_connexe}\\
+\closed{prop:Cauchy_non_max} & \atno{prop:Cauchy_non_max} & with «~distinct~» (\dec{DEC-153}); false as printed & \sub{cauchy_non_max},
+  \sub{not_cauchy_non_max_printed}\\
+\closed{prop:Cauchy_point_min} & \atno{prop:Cauchy_point_min} & with «~distinct~»; true and without content as printed & \sub{cauchy_point_min},
+  \sub{cauchy_point_min_printed}\\
+\bottomrule
+\end{tabular}}
+
+%======================================================================
+\section{Corrections of the text}\label{sec:corrections}
+%======================================================================
+
+\begin{enumerate}
+\item \textbf{\at{C}, the set $C$.} Write «~$\pi(p)$ and $\pi(q)$ are \emph{distinct and} not separated~». Two equal points are never separated, so the
+  printed $C$ contains every pair $(j_1(x),j_2(x))$ and is never empty. You ruled this in \dec{DEC-153}. The one change repairs four places:
+  the last sentence of \closed{rem:non_separe_cas}, \closed{prop:Cauchy_non_max}, \closed{prop:Cauchy_point_min}, and «~$C=\emptyset$~» in the
+  proof of \closed{prop:ppcm_Cauchy}.
+\item \textbf{\at{stepB}, step (B) of the proof of \closed{prop:Cauchy_point_min}.} Write «~$\not\subset j_1(N)$~» for «~$\subset j_1(N)$~». The
+  geodesic asked for leaves $j_1(N)$, and step (C) stops «~otherwise~».
+\item \textbf{\at{prop:Cauchy_non_max}, \closed{prop:Cauchy_non_max}.} As printed it is false for every $M_0$ and every two Cauchy extensions: the greatest
+  common sub-extension is maximal, and a pair $(j_1(x),j_2(x))$ is in $C$ and satisfies the condition. With «~distinct~» it is true, and the
+  condition on $J_{M_1}(\Sigma_1,p)$ is not needed.
+\item \textbf{\at{prop:Cauchy_point_min}, \closed{prop:Cauchy_point_min}.} As printed it is true, but the same pairs satisfy it, so it gives nothing. With
+  «~distinct~» it is still empty when the pair found is below $\Sigma_1$, where $J_{M_1}(\Sigma_1,p')=\emptyset$. The useful form is: from a pair with
+  $p\in J^+(\Sigma_1)$ one gets a pair with $p'\in J^+(\Sigma_1)$ and the stated inclusion.\footnote{\lean{Causal.SingularCBG.CommonSubExtension.cauchy_point_min_future};
+  for both time directions, \lean{Causal.SingularCBG.CommonSubExtension.cauchy_point_min_symm}.} In its proof, \at{stepB:use}, \closed{prop:C_connexe} is not
+  enough to conclude that $c_n$ stays in $C_1$: the corresponding points must also stay in a compact set. The conclusion is true by another argument.%
+  \footnote{\lean{Causal.CBG.IsCorrPair.exists_corresponds_of_le}.}
+\item \textbf{\at{rem:CBG_analytique}, \notclosed{rem:CBG_analytique}.} The conclusion is right and the reason is incomplete. Rigidity alone does not make the
+  glued space Hausdorff: around every point of every globally hyperbolic singular flat spacetime there is a common sub-extension, not maximal, along
+  which it is not. The maximality of the greatest one is used, and \closed{prop:Cauchy_non_max}.%
+  \footnote{\lean{Causal.SingularCBG.exists_not_t2Space_gluing}; for a maximal one,
+  \lean{Causal.SingularCBG.CommonSubExtension.t2Space_gluing}.}
+\item \textbf{\at{psi}, proof of \notclosed{theo:geroch_sing}.} «~$\psi$ is a local diffeomorphism~» needs $\Sigma$ smooth and transverse to $X$. For
+  any Cauchy surface $\psi$ is a homeomorphism, which is what the theorem says.
+\end{enumerate}
+The errors found earlier are not repeated here. They are in \file{papers/ett/certificate/RESTATED.md} (\numRestatementsLive{} live entries, of which
+\numRestatementsChecked{} have a checked rewriting) and in the field \texttt{paper\_findings} of \file{papers/ett/ledger/ledger.json}
+(\numFindings{} remarks on \numFindingRows{} statements; not all are errors). The changes that follow from your rulings of November are the target
+\file{T-ett-apply-rulings} of \file{roadmap/roadmap.toml}.
+
+%======================================================================
+\section{Texts to insert}\label{sec:texts}
+%======================================================================
+
+\numReady{} texts are ready, and \numDrafts{} are drafts that wait on an answer. Each is a file that compiles with the macros of ETT; its first line gives
+its state and its place. References are shown here as labels. The replacement at \at{C} and \at{stepB} is in Section~\ref{sec:corrections}.
+
+\insertion{01-smooth-time}{Smooth Cauchy time functions}
+\insertion{02-cbg-universal}{The maximal extension}
+\insertion{03-branched}{Branched morphisms (\dec{DEC-341})}
+
+\insertion{04-morphisms}{The morphisms of § 4}
+\insertion{05-analytique}{\ettlbl{rem:CBG_analytique}}
+\insertion{06-manquant}{\ettlbl{rem:CBG_manquant}}
+\insertion{07-good-singularities}{Good singularities}
+\insertion{08-pushup}{\ettlbl{rem:deux_pushup}}
+\insertion{09-transparent}{\ettlbl{cexemple:point_transparent}}
+\insertion{10-clopen}{\ettlbl{rem:minimalite_non_hereditaire}}
+\insertion{11-plongement}{\ettlbl{rem:K_plongement_hypotheses}}
+
+\medskip\noindent
+Lean, for the texts whose statements are not in Section~\ref{sec:results}, by the number of the file. Text 3: \lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism},
+\lean{Causal.BranchedMorphisms.not_remark_general}. Text 4: \lean{Causal.SingularCBG.isMorOn_top_of_injective}; the homothety is in the
+question, not in Lean. Text 5: \lean{Causal.SingularCBG.eq_of_eqOn}. Text 6:
+\lean{Causal.SingularRowsSecondCountable.secondCountableTopology_of_isCauchySurface}, \lean{Causal.SingularCBG.CauchyExtension.exists_copy}. Text 7:
+\lean{Causal.Causality.IsClosureAlong}, \lean{Causal.Causality.le_iff_of_isClosureAlong}, \lean{Causal.SingularClosure.isClosureAlong_and_tarentin},
+\lean{Causal.SingularClosure.criterion_separates}. Text 8: \lean{Causal.deux_pushup_glued}. Text 9: \lean{Causal.point_transparent},
+\lean{Causal.transparentLine_not_glues}. Text 10:
+\lean{Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected}, \lean{Causal.exists_not_isClosed_forall_absolutelyMinimalOn}. Text 11:
+\lean{Causal.Causality.Jminus_subset_closure_Kminus_iff}.
+
+%======================================================================
+\section{Limits}\label{sec:limits}
+%======================================================================
+
+\begin{itemize}
+\item \textbf{The inductive limit.} In Lean the maximal extension is built by gluing, following Sbierski, and not as the inductive limit of
+  \at{limit}. The text does not say why that limit is Hausdorff. Whether its proof can stay is the target
+  \tgt{active}{T-loc-singular-cbg-limit}.
+\item \textbf{The smooth structure is a choice.} It is the cylindrical one at the singular lines. When $M$ has a singular point, the regular part does not determine
+  it.\footnote{\lean{Causal.SingularSmooth.exists_two_smooth_structures}.} «~Smooth~» at the lines has no other meaning here. The theorem \closed{theo:CBG} is about
+  isomorphisms of $\Eg$-manifolds; its smooth form is not proved (\tgt{ready}{T-loc-singular-cbg-smooth}).
+\item \textbf{An example with both kinds of line.} The theorems allow a massive line and a BTZ line in one spacetime. A connected, globally
+  hyperbolic example with both is proved and under audit; it is not in the main library (\tgt{active}{T-loc-singular-two-lines}). Its massive line has
+  angle $4\pi$; none is known here with an angle below $2\pi$. The examples in the main library have one kind only.
+\item \textbf{A given Cauchy surface.} The time function $T$ is not adapted to a Cauchy surface chosen in advance, and the diffeomorphism is for the levels of $T$.
+\item \textbf{The proofs of § 4 are not those of the text.} They follow Sbierski: the procedure of \closed{prop:Cauchy_point_min} is replaced, and the analytic
+  structure quoted from the thesis in \notclosed{rem:CBG_analytique} is not stated in Lean.
+\end{itemize}
+
+\medskip
+\noindent{\footnotesize\textbf{How this note was made.} The figures and the line numbers come from commit \texttt{\progRev}, read by two scripts that also
+check that the Lean names, rows, questions and rulings cited exist there. No Lean was built for it.}
+
+\end{document}
