@@ -41,12 +41,15 @@ NEEDLES = {
     "clopen": "Absolute minimality is hereditary only for clopen subsets.",
     "plongement:a": "push-up enters: at a point which is strongly tarentin in the past",
     "plongement:b": r"plain, $K^-(x)=I^-(x)$",
-    "limit": "It admits an inductive limit",
+    "limit:a": r"\begin{proof}[Proof of Theorem \ref{theo:CBG}]",
 }
 # a line fixed by another one: (key, offset, what the line contains)
 OFFSETS = {"pushup:b": ("pushup:a", 5, "interior.")}
 THESIS_NEEDLES = {"thesis:a": "Il serait cependant intéressant d'avoir une version plus générale",
-                  "thesis:b": "est égal au cônes en"}
+                  "thesis:b": "est égal au cônes en",
+                  "thesis:q": r"Soient $M_0$ un espace-temps globalement hyperbolique plat singulier, $M_1$ son extension de Cauchy maximale,"}
+ARXIV = "papers/gx/sources/1605.05530/src/BTZ_HAL_1.tex"
+ARXIV_NEEDLES = {"arxiv:q": r"\begin{conjecture}"}
 
 
 def git(*a, text=True):
@@ -115,6 +118,11 @@ def main(out, rev):
     th = show(THESIS).splitlines()
     for k, n in THESIS_NEEDLES.items():
         pos[k] = the_line(th, n)
+    pos["thesis:q"] -= 1    # the environment begins on the line before
+    assert "\\begin{question}" in th[pos["thesis:q"] - 1]
+    ax = show(ARXIV).splitlines()
+    for k, n in ARXIV_NEEDLES.items():
+        pos[k] = the_line(ax, n)
 
     # ---- questions, rows
     dec = {}

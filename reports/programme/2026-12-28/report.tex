@@ -59,10 +59,12 @@ question & what is asked, and the recommendation & rows closed\\
   \dec{DEC-17}, with maps that respect the causalities only? Recommended: (b), the printed ones. &
   \gains{OQ-207}{def:cauchy_embedding_cauchy_extension,def:common_sub_extension,def:common_over_extension}\\ \addlinespace[2pt]
 \oq{OQ-202}, \oq{OQ-210} & May the proof of \ettlbl{theo:geroch} move to the main library and be marked with the hypotheses you ruled,
-  and is \ettlbl{theo:geroch_sing} marked as printed, without the strong causality of \dec{DEC-18}? Recommended: yes, and as printed. &
+  and is \ettlbl{theo:geroch_sing} marked as printed, without the strong causality of \dec{DEC-18}? Recommended: yes, and as printed; the first yes also
+  gives Section~\ref{sec:btz} with your definition of «~globally hyperbolic~». &
   \gains{OQ-202,OQ-210}{theo:geroch,theo:geroch_sing}\\ \addlinespace[2pt]
-\oq{OQ-219} & May \ettlbl{rem:CBG_manquant} say that its two points hold, and \ettlbl{rem:CBG_analytique} give its full reason?
-  Recommended: yes to both (drafts in Section~\ref{sec:texts}). & \gains{OQ-219}{rem:CBG_manquant,rem:CBG_analytique}\\ \addlinespace[2pt]
+\oq{OQ-219} & May \ettlbl{rem:CBG_manquant} be left out, the new proof of \ettlbl{theo:CBG} (text 12) containing its two points, and
+  \ettlbl{rem:CBG_analytique} give its full reason (text 5)? Recommended: yes to both; if you keep the short proof, rewrite the first remark (text 6). &
+  \gains{OQ-219}{rem:CBG_analytique}; and \leaves{rem:CBG_manquant} leaves the count\\ \addlinespace[2pt]
 \oq{OQ-155}, \oq{OQ-108} & Is Galileo's spacetime the causality of the continuous curves along which time strictly increases, since the printed
   relations do not glue for $n\ge1$? Recommended: yes; it is the printed relation on convex open sets.$^*$ &
   \gains{OQ-155,OQ-108}{rem:galileo_spacetime_not_strongly}; and, with \oq{OQ-198}, \gains{OQ-155,OQ-198}{ex:causalities_lines}\\ \addlinespace[2pt]
@@ -81,18 +83,18 @@ question & what is asked, and the recommendation & rows closed\\
 \textbf{One closes no row}: \oq{OQ-218}, a definition of good singularities (draft in Section~\ref{sec:texts}). Recommended: yes.
 
 \smallskip\noindent\textbf{All together.} With the recommended answers, \numRowsAfter{} of the \numLedgerEttTarget{} rows are closed, after an audit of
-each; the last one, \ettlbl{rem:terminology_borrowed_archytas_tarentum}, leaves the count.
+each; the other \numRowsLeaving{} leave the count.
 
 \clearpage
 %======================================================================
 \section{Results on singular flat spacetimes}\label{sec:results}
 %======================================================================
 
-Everything in this section is proved in the main library, for every singular flat spacetime, with no condition on its singular lines and
-no theorem cited as a hypothesis. «~l.~» is a line of \file{papers/ett/legacy/labeled/ETT.tex}. The audits were made
+Sections~\ref{sec:time} to~\ref{sec:rows} are proved in the main library, for every singular flat spacetime, with no condition on its singular
+lines and no theorem cited as a hypothesis. «~l.~» is a line of \file{papers/ett/legacy/labeled/ETT.tex}. The audits were made
 by agents, not by a mathematician.
 
-\subsection{Smooth Cauchy time functions and splitting}
+\subsection{Smooth Cauchy time functions and splitting}\label{sec:time}
 
 They go after the proof of \ettlbl{theo:geroch_sing}, \at{proofend:theo:geroch_sing}. Let $M$ be a globally hyperbolic singular flat spacetime.
 \begin{itemize}
@@ -129,12 +131,18 @@ extension satisfies more than the text says:
 \item «~maximal~» can be said in three equivalent ways: universal; every morphism from it over $M_0$ is bijective; every Cauchy extension of
   it is onto.
 \end{itemize}
-It can be strictly larger than $M_0$: Lean has an example around a massive point and one around a BTZ point.%
+It can be strictly larger than $M_0$: Lean has examples around a massive point and around a BTZ point, and one with both kinds of line, a
+massive line of angle $4\pi$ and two BTZ lines.%
 \footnote{In \file{Causal.SingularCBG.CauchyExtension}: \ext{exists_maximal_cauchyExtension}, \ext{secondCountable},
 \ext{exists_isUniversal}, \ext{IsHom.isMassCauchyEmbedding}, \ext{isMaximal_iff_isUniversal}, \ext{isMaximal_iff_forall_surjective}.
-The examples: \lean{Causal.SingularCBG.exists_not_surjective_model}.}
+The examples:
+\lean{Causal.SingularCBG.exists_not_surjective_model}, \lean{Causal.TwoLines.exists_two_lines}, \lean{Causal.TwoLines.exists_not_surjective_two_lines}.}
 
-\subsection{The rows of § 4}
+Lean has two proofs: a gluing of all extensions, after Sbierski, and the inductive limit of the text (\at{limit:a}--\atno{proofend:theo:CBG}). The second is
+right once five points are written; text 12 of Section~\ref{sec:texts} writes them.%
+\footnote{\lean{Causal.SingularCBG.CBG_of_hasOverExtensions}, \lean{Causal.SingularCBG.exists_maximal_cauchyExtension_limit}.}
+
+\subsection{The rows of § 4}\label{sec:rows}
 
 Nine more rows of § 4 are closed, with the printed objects: any two Cauchy extensions $M_1$, $M_2$ of $M_0$, any common sub-extension $N$, and
 the morphisms of \at{morph:a}--\atno{morph:b}, as \dec{DEC-60} rules. In the last column the names are in
@@ -159,6 +167,21 @@ row & line & what is proved & Lean\\
   \sub{cauchy_point_min_printed}\\
 \bottomrule
 \end{tabular}}
+
+\subsection{Cauchy, then BTZ, then Cauchy}\label{sec:btz}
+
+Let $M_0$ be a connected globally hyperbolic singular flat spacetime, of any angles, and $M_1$ its maximal Cauchy extension. A
+BTZ-extension adds BTZ points only. Suppose that $M_1$ has a maximal BTZ-extension $M_2$, and let $M_3$ be the maximal Cauchy extension
+of $M_2$. Then $M_3$ is Cauchy-maximal and BTZ-maximal; this is
+proved in the main library.\footnote{\lean{Causal.SingularCBG.cauchy_btz_cauchy}.} This is the sentence of
+your arXiv 1605.05530, l.\,\thesisat{arxiv:q}, for every $M_0$ that has an $M_2$. It is a conjecture there, a question in your thesis
+(\file{these.tex}, l.\,\thesisat{thesis:q}), and it is not in the published version. Three reservations:
+\begin{itemize}
+\item The existence of $M_2$ is a hypothesis.
+\item «~Globally hyperbolic~» means causal with compact diamonds, for every spacetime in the statement. The form with your definition, «~has a
+  Cauchy surface~», is compiled in the scaffold, and waits on \oq{OQ-202}.\footnote{\scaff{Causal.SingularBTZMaximalPaper.cauchy_btz_cauchy_paper}.}
+\item $M_3$ is maximal for the Cauchy extensions and for the BTZ-extensions. Nothing is said of an extension that is neither.
+\end{itemize}
 
 %======================================================================
 \section{Corrections of the text}\label{sec:corrections}
@@ -202,6 +225,7 @@ its state and its place. References are shown here as labels. The replacement at
 
 \insertion{01-smooth-time}{Smooth Cauchy time functions}
 \insertion{02-cbg-universal}{The maximal extension}
+\insertion{12-limit}{The last proof of § 4}
 \insertion{03-branched}{Branched morphisms (\dec{DEC-341})}
 
 \insertion{04-morphisms}{The morphisms of § 4}
@@ -222,25 +246,22 @@ question, not in Lean. Text 5: \lean{Causal.SingularCBG.eq_of_eqOn}. Text 6:
 \lean{Causal.SingularClosure.criterion_separates}. Text 8: \lean{Causal.deux_pushup_glued}. Text 9: \lean{Causal.point_transparent},
 \lean{Causal.transparentLine_not_glues}. Text 10:
 \lean{Causal.forall_absolutelyMinimalOn_iff_isClopen_of_locPathConnected}, \lean{Causal.exists_not_isClosed_forall_absolutelyMinimalOn}. Text 11:
-\lean{Causal.Causality.Jminus_subset_closure_Kminus_iff}.
+\lean{Causal.Causality.Jminus_subset_closure_Kminus_iff}. In text 12 two sentences are by hand: that a compact causal curve lies in one
+extension, and that an inextensible one meets an extension along an inextensible one. The conclusions drawn from them are in Lean.
 
 %======================================================================
 \section{Limits}\label{sec:limits}
 %======================================================================
 
 \begin{itemize}
-\item \textbf{The inductive limit.} In Lean the maximal extension is built by gluing, following Sbierski, and not as the inductive limit of
-  \at{limit}. The text does not say why that limit is Hausdorff. Whether its proof can stay is the target
-  \tgt{active}{T-loc-singular-cbg-limit}.
+\item \textbf{The two proofs of \closed{theo:CBG} share their hard step.} Both rest on \closed{prop:ppcm_Cauchy}, whose Lean proof is not the printed one. It
+  follows Sbierski: the procedure of \closed{prop:Cauchy_point_min} is replaced.
 \item \textbf{The smooth structure is a choice.} It is the cylindrical one at the singular lines. When $M$ has a singular point, the regular part does not determine
   it.\footnote{\lean{Causal.SingularSmooth.exists_two_smooth_structures}.} «~Smooth~» at the lines has no other meaning here. The theorem \closed{theo:CBG} is about
   isomorphisms of $\Eg$-manifolds; its smooth form is not proved (\tgt{ready}{T-loc-singular-cbg-smooth}).
-\item \textbf{An example with both kinds of line.} The theorems allow a massive line and a BTZ line in one spacetime. A connected, globally
-  hyperbolic example with both is proved and under audit; it is not in the main library (\tgt{active}{T-loc-singular-two-lines}). Its massive line has
-  angle $4\pi$; none is known here with an angle below $2\pi$. The examples in the main library have one kind only.
+\item \textbf{Angles.} The example with both kinds of line has a massive line of angle $4\pi$. We have no example with both and an angle below $2\pi$.
 \item \textbf{A given Cauchy surface.} The time function $T$ is not adapted to a Cauchy surface chosen in advance, and the diffeomorphism is for the levels of $T$.
-\item \textbf{The proofs of § 4 are not those of the text.} They follow Sbierski: the procedure of \closed{prop:Cauchy_point_min} is replaced, and the analytic
-  structure quoted from the thesis in \notclosed{rem:CBG_analytique} is not stated in Lean.
+\item \textbf{Analyticity.} The analytic structure quoted from the thesis in \notclosed{rem:CBG_analytique} is not stated in Lean.
 \end{itemize}
 
 \medskip
