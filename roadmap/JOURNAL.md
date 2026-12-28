@@ -3356,3 +3356,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: e9a9154a, ledgers 2a9998b4
 - wall time: 22:25–23:10; agents in parallel: 2
 - next: the prepared answers read once more against the hub; a planning run on what else serves BBS
+
+## 2026-12-28 23:43 · the answers prepared as one list
+- lean-gx/campaign/T-bbs-all-answers: the prepared answers to the six questions left checked against the hub of today, corrected, and put in one list with a script that takes any set of answers; rehearsed on copies: « all as recommended » gives 66 of 66, 14 rows certified and 2 out of the count. A last look at the 16 rows: 14 A, 2 terminal, no HOLD on the recommended answers. QUESTIONS.md: the six questions on one page.
+- OQ-214 now says that the spacetime is not built by the surgery of § 7.
+- closure of bbs 52 of 68; no proof is left for the answers recommended.
+- next: a planning run
