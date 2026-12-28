@@ -1,0 +1,187 @@
+{
+ "target": "T-loc-singular-rigid",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The definition is right and fits the interface. Every claim is proved. The proof of rigidity is replaced in `edits`: the strict library has the theorem already, more general, and 120 lines and one hypothesis go. No major finding.",
+ "labels": [
+  {
+   "label": "rem:CBG_analytique",
+   "where": "ETT.tex:1903-1911",
+   "passes": true,
+   "faithful": true,
+   "marked_correctly": true,
+   "status": "partial",
+   "theorem": "Causal.SingularRigid.isRigidFor_isMorOn",
+   "notes": "The second quoted fact (thesis, Prop. 1.2.11) is proved for the E≥0-morphisms. The first (Prop. 2.3.14, analyticity) is in the library in its local form, not restated. The first sentence of the remark, that the Hausdorff property follows, is not proved and is not true of rigidity alone (existing finding)."
+  }
+ ],
+ "definition": {
+  "DEC-25": "isMorOn_top_iff: on the whole space, exactly an a.e. (G,X)-morphism which is a local homeomorphism.",
+  "DEC-60": "The thesis's morphisms at every point, in the local form of DEC-62: at a singular point the reading in two charts is an element of G_Y near the point (local prop:isom); at a regular point an isometry. The same angle on both sides is a consequence (mem_sing_iff), as « Y₁ = Y₂ » in the thesis.",
+  "ETT_section_4": "« reads as an element of Isom(E) in the charts […] in particular a local homeomorphism » (l.1852-1855). A branched map reads so in the regular charts and is not a local homeomorphism: the second half of the sentence is needed, and IsMorOn has it.",
+  "OQ-207": "(b) is this definition. If the author rules (a), everything here survives, as DEC-60's framework for the theorems of § 4: DEC-60 is a ruling of its own. Only the three definitions of § 4 would then be read with IsEMorphism, for which rigidity is false (timelikeLine_not_isRigid); IsMorOn.isEMorphismOn is the passage from (b) to (a).",
+  "DEC-341": "No conflict: a « branched » morphism is any a.e. morphism; an E≥0-morphism of § 4 is an unbranched one."
+ },
+ "rigidity_on_paper": "Let f, g be morphisms on a connected open W, equal on a non-empty open O. W is a singular manifold and its regular part R is open, dense and connected (portly). f and g send R to regular points. On R, the interior T of {f = g} meets R, since O does. At x in R and in the closure of T, f(x) = g(x) because N is Hausdorff; in charts f and g are isometries a, b with a = b on an open set, so a = b and x is in T. R is connected: R ⊆ T, and f = g on W by density and continuity. Massive and BTZ points need nothing more. W not Hausdorff: only limits in N are used. N not Hausdorff: false (branching line). W not connected, or O empty: false.",
+ "checks": {
+  "fields_word_for_word": "A Geometry was built in /tmp from massPreGeometry with the ten proved fields filled by massPreGeometry_laws and massPreGeometry_isEMorphismOn, the other fields left open: it typechecks, in every universe. So the statements are the structure's.",
+  "types": "mem_sing_iff for every real α; the field asks α ≥ 0. sing_0 is the BTZ locus of the strict A2 facts (SFALocal.sing).",
+  "isEMorphismOn": "Both causalities natural; only the target has to be covered by the models. isEMorphismOn_of_isMorOn is model-free.",
+  "natural_causality": "massPreGeometry uses SingularGeneral.atlasCausality, unique, and equal to the causality of IsAtlasCausalityDEC25 (isAtlas_massPreGeometry).",
+  "instances": "nonvacuous: every model, and E₀ with a non-empty sing_0.",
+  "duplication": "(1) isRigidFor_isMorOn, eventually_eq_id, model_eventually_eq_id against IsAEMorphism.eq_of_eqOn (Causal/Port/SingularAtlas.lean): replaced. (2) ChartIso.isEMorphismOn against Flat.flatChart_isEMorphismOn (Causal/Flat/CBGSlice.lean): the new one is general; the copy can be deduced from it when that file is next opened. No edit here.",
+  "layers": "Morphism.lean has no model in it (any (G,X)); SingularRigid.lean is layer 3. Both import strict modules only.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "later_fields": {
+  "restrict": "No obstacle. opensSingularGXStructure; MassACovered of W: compose the chart of W into M (isMorOn_corestrict_iff has it) with an X_A-chart of M at the point. isMor_corestrict_iff is isMorOn_corestrict_iff.",
+  "transport": "No obstacle. exists_singularGXStructure_of_charts with the single chart e⁻¹ into M.",
+  "glue": "The first tool missing. exists_singularGXStructure_of_charts takes charts into ONE manifold; the pieces M i differ. Generalise σ i : N ⇀ E i: the proof uses E only through its maximal atlas, and the regular set ⋃ e_i(Reg M_i) is portly by isPortly_iUnion_of_local. The changes e_i ≫ e_j⁻¹ are IsAEChart by isAEChart_of_locally, from the φ of the hypothesis. MassACovered passes by the charts. Hausdorff and preconnected are not needed.",
+  "restart": "No obstacle to the definition: IsMorOn is local, isMor_piecewise applies, and rigidity is on connected open sets. One step of the plan has a gap, at a BTZ point in the past: see roadmap_notes.",
+  "A2": "Stated for the causality and sing_0 used here."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake build CausalScaffold.SingularRigid as delivered (flock) and Probe.lean; then the two files edited and graduated, at their final paths, with -DwarningAsError=true in /tmp, a skeleton of Causal.CBG.Geometry on them, and #print axioms"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularRigid.lean:52-262",
+   "what": "rigidity is proved by a computation in the models, with the hypothesis MassACovered M, while Causal.IsAEMorphism.eq_of_eqOn (strict) gives it for every singular (G,X)-manifold",
+   "fix": "edits: IsMorOn.eqOn, 15 lines, in Morphism.lean; isRigidFor_isMorOn has no hypothesis on the source; model_eventually_eq_id and eventually_eq_id removed"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularRigid.lean:41",
+   "what": "« with them rigidity is not claimed »: it is in the library, branched maps included",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularRigid.lean",
+   "what": "no hypothesis checklist (kb 0006); what is not proved of the remark was not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, kb_proposals",
+   "what": "0415 as proposed describes the replaced proof",
+   "fix": "new_files"
+  }
+ ],
+ "lean_written_by_the_auditor": "IsMorOn.eqOn, and the new proof of isRigidFor_isMorOn",
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid/Morphism.lean",
+   "old": "end Opens\n",
+   "new": "/-- **Rigidity**: two morphisms on a preconnected open `W` into a Hausdorff space, equal on a non-empty open subset of\n`W`, are equal on `W`. It is `IsAEMorphism.eq_of_eqOn` (gx, `rem:morphisms_analytical_two_equal`) on the space `W`. -/\ntheorem IsMorOn.eqOn [T2Space N] (hf : IsMorOn G X W f) (hg : IsMorOn G X W g)\n    (hW : IsPreconnected (W : Set M)) {O : Set M} (hO : IsOpen O) (hOW : O ⊆ W) (hne : O.Nonempty)\n    (he : EqOn f g O) : EqOn f g W := by\n  haveI : PreconnectedSpace W := isPreconnected_iff_preconnectedSpace.1 hW\n  have hv : IsMorOn G X (⊤ : Opens W) (Subtype.val : W → M) :=\n    isMorOn_corestrict_iff.1 (isMorOn_id (⊤ : Opens W))\n  have key : ∀ {k : M → N}, IsMorOn G X W k → IsAEMorphism G X (k ∘ (Subtype.val : W → M)) := fun hk =>\n    (isMorOn_top_iff.1 (hk.comp hv fun x _ => x.2)).1\n  obtain ⟨x, hx⟩ := hne\n  have h := (key hf).eq_of_eqOn (key hg) (hO.preimage continuous_subtype_val) ⟨⟨x, hOW hx⟩, hx⟩\n    fun y hy => he hy\n  exact fun y hy => congrFun h ⟨y, hy⟩\n\nend Opens\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid/Morphism.lean",
+   "old": "* `IsMorOn.mem_reg_iff`: a morphism keeps the regular and the singular points.\n",
+   "new": "* `IsMorOn.mem_reg_iff`: a morphism keeps the regular and the singular points.\n* **`IsMorOn.eqOn`**: rigidity on a connected open set, into a Hausdorff space, for every `(G,X)` with a rigid action;\n  it is the strict `IsAEMorphism.eq_of_eqOn` read on the open set. The singular points need no model.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "/-! ### An a.e. isomorphism chart which is the identity near points close to a fixed point -/\n\n/-- **At a singular point of a model** `E_κ`, `κ ≥ 0`. -/\ntheorem model_eventually_eq_id (o : Option {κ : ℝ // 0 < κ})\n    {σ : OpenPartialHomeomorph (MassAModel o) (MassAModel o)}\n    (hσ : IsAEChart (Flat.isom 2) (Minkowski 2) σ) {p : MassAModel o} (hp : p ∈ σ.source)\n    (hps : p ∈ Sing (Flat.isom 2) (Minkowski 2) (MassAModel o))\n    (hid : ∃ᶠ b in 𝓝 p, σ =ᶠ[𝓝 b] id) : σ =ᶠ[𝓝 p] id := by\n  -- a regular point near `p` fixed by `σ`\n  have hreg : ∀ O : Opens (MassAModel o), p ∈ O →\n      ∃ b ∈ O, b ∈ Reg (Flat.isom 2) (Minkowski 2) (MassAModel o) ∧ σ b = b := by\n    intro O hO\n    obtain ⟨a, ha, haO⟩ := (hid.and_eventually (O.isOpen.mem_nhds hO)).exists\n    obtain ⟨t, ht, hto, hat⟩ := _root_.mem_nhds_iff.1 ha\n    obtain ⟨b, hb, hbR⟩ := (isPortly_reg (Flat.isom 2) (Minkowski 2) (MassAModel o)).dense.inter_open_nonempty\n      (t ∩ O) (hto.inter O.isOpen) ⟨a, hat, haO⟩\n    exact ⟨b, hb.2, hbR, ht hb.1⟩\n  rcases o with _ | ⟨κ, hκ⟩\n  · letI := E0GX.singularGX\n    have hpa : p ∈ E0.axis := by rw [← E0GX.sing_eq]; exact hps\n    obtain ⟨φ, t, O, hpO, -, hO⟩ := BPrimeE0.exists_eqOn_rotE0_tauShift (ψ := σ) hσ hp hpa\n    obtain ⟨b, hbO, hbR, hb⟩ := hreg O hpO\n    have hb0 : (b : E0).2 ≠ 0 := by\n      have : (b : E0) ∈ Reg (Flat.isom 2) (Minkowski 2) E0 := hbR\n      rw [E0GX.reg_eq] at this\n      exact this\n    have h1 : ((b.1 + t, Complex.exp (φ * Complex.I) * b.2) : E0) = b := (hO b hbO).symm.trans hb\n    have ht : t = 0 := by\n      have := congrArg Prod.fst h1\n      simpa using this\n    have hφ : Complex.exp (φ * Complex.I) = 1 := by\n      have h2 : Complex.exp (φ * Complex.I) * b.2 = b.2 := congrArg Prod.snd h1\n      exact mul_right_cancel₀ hb0 (h2.trans (one_mul _).symm)\n    filter_upwards [O.isOpen.mem_nhds hpO] with z hz\n    rw [hO z hz]\n    show ((z.1 + t, Complex.exp (φ * Complex.I) * z.2) : E0) = z\n    rw [ht, hφ, add_zero, one_mul]\n  · haveI : Fact (0 < κ) := ⟨hκ⟩\n    letI := EAlphaGX.singularGX κ\n    obtain ⟨hκ2, hline⟩ := SFALocal.massive_mem_sing (κ := κ) hps\n    obtain ⟨s, c, O, hpO, -, hO⟩ := BPrimeEAlpha.exists_eqOn_rotShift hκ2 (ψ := σ) hσ hp hline\n    obtain ⟨b, hbO, hbR, hb⟩ := hreg O hpO\n    have hb0 : (b : Massive κ).2 ≠ Cone.apex := by\n      have : (b : Massive κ) ∈ Reg (Flat.isom 2) (Minkowski 2) (Massive κ) := hbR\n      rw [EAlphaGX.reg_eq hκ2] at this\n      exact this\n    have h1 : ((b.1 + s, BPrimeEAlpha.ConeRot.rot c b.2) : Massive κ) = b := (hO b hbO).symm.trans hb\n    have hs : s = 0 := by\n      have := congrArg Prod.fst h1\n      simpa using this\n    have hc : c = 0 := by\n      have h2 : BPrimeEAlpha.ConeRot.rot c b.2 = b.2 := congrArg Prod.snd h1\n      obtain ⟨r, θ, hr, hθ⟩ := BPrimeEAlpha.exists_polar (b : Massive κ).2\n      have hr0 : 0 < r := lt_of_le_of_ne hr fun h => hb0 (by\n        rw [hθ, ← h]; exact congrArg Prod.snd (BPrimeEAlpha.pt_zero (α := κ) 0 θ))\n      rw [hθ, BPrimeEAlpha.ConeRot.rot_polar] at h2\n      have := EAlphaContinuation.polar_inj hr0 h2\n      simpa using this\n    filter_upwards [O.isOpen.mem_nhds hpO] with z hz\n    rw [hO z hz]\n    show ((z.1 + s, BPrimeEAlpha.ConeRot.rot c z.2) : Massive κ) = z\n    rw [hs, hc, add_zero, BPrimeEAlpha.ConeRot.rot_zero]\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "/-- **The local fact of rigidity**: an a.e. isomorphism chart `τ` of an `E_{≥0}`-manifold which fixes `x` and is the\nidentity near points arbitrarily close to `x` is the identity near `x`. -/\ntheorem eventually_eq_id (hcov : SFALocal.MassACovered M) {τ : OpenPartialHomeomorph M M}\n    (hτ : IsAEChart (Flat.isom 2) (Minkowski 2) τ) {x : M} (hx : x ∈ τ.source) (hfix : τ x = x)\n    (hid : ∃ᶠ a in 𝓝 x, τ =ᶠ[𝓝 a] id) : τ =ᶠ[𝓝 x] id := by\n  have hτx : Tendsto τ (𝓝 x) (𝓝 x) := by\n    have := (τ.continuousAt hx).tendsto\n    rwa [hfix] at this\n  by_cases hxr : x ∈ Reg (Flat.isom 2) (Minkowski 2) M\n  · -- a regular point: one isometry\n    obtain ⟨e, he, hxe⟩ := mem_support.1 hxr\n    obtain ⟨a, ha⟩ := hτ.regularOn.exists_smul_eq x ⟨hx, hxr⟩ e he e he hxe (by rwa [hfix])\n    have hse := e.open_source.mem_nhds hxe\n    obtain ⟨t, ht, hto, hxt⟩ := _root_.mem_nhds_iff.1 (ha.and hse)\n    obtain ⟨b, hb, hbt⟩ := (hid.and_eventually (hto.mem_nhds hxt)).exists\n    obtain ⟨t', ht', hto', hbt'⟩ := _root_.mem_nhds_iff.1 hb\n    have hone : ∀ v : Minkowski 2, a • v = (1 : Flat.isom 2) • v := by\n      refine IsRigidAction.smul_eq_of_eqOn (U := e '' (t ∩ t'))\n        (e.isOpen_image_of_subset_source (hto.inter hto') fun q hq => (ht hq.1).2)\n        ⟨_, b, ⟨hbt, hbt'⟩, rfl⟩ ?_\n      rintro _ ⟨q, hq, rfl⟩\n      have h1 : τ q = q := ht' hq.2\n      have h2 := (ht hq.1).1\n      rw [h1] at h2\n      show a • e q = (1 : Flat.isom 2) • e q\n      rw [one_smul, ← h2]\n    filter_upwards [ha, hse, hτx.eventually hse] with y h1 h2 h3\n    rw [hone, one_smul] at h1\n    exact e.injOn h3 h2 h1\n  · -- a singular point: the model at `x`\n    obtain ⟨o, ψ, hψ, hxψ⟩ := hcov x hxr\n    have hsψ := ψ.open_source.mem_nhds hxψ\n    have hback : Tendsto ψ.symm (𝓝 (ψ x)) (𝓝 x) := by\n      have := (ψ.continuousAt_symm (ψ.map_source hxψ)).tendsto\n      rwa [ψ.left_inv hxψ] at this\n    have hσ : IsAEChart (Flat.isom 2) (Minkowski 2) (ψ.symm.trans (τ.trans ψ)) := hψ.symm.trans (hτ.trans hψ)\n    have key := model_eventually_eq_id o hσ (p := ψ x) (by\n        rw [OpenPartialHomeomorph.trans_source, OpenPartialHomeomorph.trans_source]\n        refine ⟨ψ.map_source hxψ, ?_⟩\n        show ψ.symm (ψ x) ∈ τ.source ∩ τ ⁻¹' ψ.source\n        rw [ψ.left_inv hxψ]\n        exact ⟨hx, by rw [mem_preimage, hfix]; exact hxψ⟩)\n      (fun h => hxr ((hψ.mem_reg_iff hxψ).2 h)) (by\n        rw [← ψ.map_nhds_eq hxψ, frequently_map]\n        refine (hid.and_eventually hsψ).mono fun a ⟨ha, haψ⟩ => ?_\n        have hb : Tendsto ψ.symm (𝓝 (ψ a)) (𝓝 a) := by\n          have := (ψ.continuousAt_symm (ψ.map_source haψ)).tendsto\n          rwa [ψ.left_inv haψ] at this\n        filter_upwards [hb.eventually ha, ψ.open_target.mem_nhds (ψ.map_source haψ)] with z h1 h2\n        show ψ (τ (ψ.symm z)) = z\n        rw [h1, id, ψ.right_inv h2])\n    filter_upwards [(ψ.continuousAt hxψ).eventually key, hsψ, hτx.eventually hsψ] with y h1 h2 h3\n    have h4 : ψ (τ (ψ.symm (ψ y))) = ψ y := h1\n    rw [ψ.left_inv h2] at h4\n    exact ψ.injOn h3 h2 h4\n\n/-- **Rigidity** (`rem:CBG_analytique`; field `rigid` of `Causal.CBG.Geometry`): two morphisms of an\n`E_{≥0}`-manifold into a Hausdorff one, on a connected open set, which agree on a non-empty open subset agree. -/\ntheorem isRigidFor_isMorOn [T2Space N] (hcov : SFALocal.MassACovered M) :\n    CBG.IsRigidFor fun (V : Opens M) (f : M → N) => IsMorOn (Flat.isom 2) (Minkowski 2) V f := by\n  intro V hV f g hf hg O hOV hO heq\n  set A : Set M := {x | f =ᶠ[𝓝 x] g} with hA\n  have hAo : IsOpen A := isOpen_setOf_eventually_nhds\n  have hsub : (V : Set M) ⊆ A := by\n    refine hV.isPreconnected.subset_of_closure_inter_subset hAo ?_ ?_\n    · obtain ⟨x, hx⟩ := hO\n      exact ⟨x, hOV hx, heq.eventuallyEq_of_mem (O.isOpen.mem_nhds hx)⟩\n    rintro x ⟨hxA, hxV⟩\n    have hfreq : ∃ᶠ a in 𝓝 x, f =ᶠ[𝓝 a] g := mem_closure_iff_frequently.1 hxA\n    -- the two morphisms agree at `x`\n    have hval : f x = g x := by\n      have : (𝓝[A] x).NeBot := mem_closure_iff_nhdsWithin_neBot.1 hxA\n      refine tendsto_nhds_unique (l := 𝓝[A] x) ((hf.continuousAt hxV).tendsto.mono_left nhdsWithin_le_nhds)\n        (((hg.continuousAt hxV).tendsto.mono_left nhdsWithin_le_nhds).congr' ?_)\n      filter_upwards [self_mem_nhdsWithin] with a ha\n      exact (Eventually.self_of_nhds (p := fun y => f y = g y) ha).symm\n    obtain ⟨χ, hχ, hxχ, he⟩ := hf x hxV\n    obtain ⟨θ, hθ, hxθ, he'⟩ := hg x hxV\n    have hχθ : χ x = θ x := by rw [← he.self_of_nhds, ← he'.self_of_nhds, hval]\n    have hθt : θ.target ∈ 𝓝 (χ x) := hχθ ▸ θ.open_target.mem_nhds (θ.map_source hxθ)\n    have key := eventually_eq_id hcov (hχ.trans hθ.symm) (x := x) (by\n        rw [OpenPartialHomeomorph.trans_source]\n        exact ⟨hxχ, by show χ x ∈ θ.target; exact mem_of_mem_nhds hθt⟩)\n      (by show θ.symm (χ x) = x; rw [hχθ, θ.left_inv hxθ]) (by\n        refine ((hfreq.and_eventually he.eventually_nhds).and_eventually\n          (he'.eventually_nhds.and (θ.open_source.mem_nhds hxθ))).mono ?_\n        rintro a ⟨⟨h1, h2⟩, h3, h4⟩\n        filter_upwards [h1, h2, h3, θ.open_source.mem_nhds h4] with y k1 k2 k3 k4\n        show θ.symm (χ y) = y\n        rw [← k2, k1, k3, θ.left_inv k4])\n    show f =ᶠ[𝓝 x] g\n    filter_upwards [key, he, he', (χ.continuousAt hxχ).eventually hθt] with y h1 h2 h3 h4\n    have h5 : θ.symm (χ y) = y := h1\n    rw [h2, h3, ← θ.right_inv h4, h5]\n  exact fun x hx => (hsub hx).self_of_nhds\n\n",
+   "new": "/-- **Rigidity** (`rem:CBG_analytique`; field `rigid` of `Causal.CBG.Geometry`): two morphisms of a singular\n`(Isom(E^{1,2}), E^{1,2})`-manifold into a Hausdorff one, on a connected open set, which agree on a non-empty open\nsubset agree (`IsMorOn.eqOn`). Nothing is asked of the source. -/\ntheorem isRigidFor_isMorOn [T2Space N] :\n    CBG.IsRigidFor fun (V : Opens M) (f : M → N) => IsMorOn (Flat.isom 2) (Minkowski 2) V f :=\n  fun _ hV _ _ hf hg O hOV hO heq => hf.eqOn hg hV.isPreconnected O.isOpen hOV hO heq\n\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "* **`isRigidFor_isMorOn`**: the field `rigid` (A1) of `Causal.CBG.Geometry`: two morphisms on a connected open set\n  into a Hausdorff space which agree on a non-empty open subset agree. The source is an `E_{≥0}`-manifold; nothing\n  is asked of the target but separation. The one local fact is `eventually_eq_id`: an a.e. isomorphism chart of\n  `M` which fixes `x` and is the identity near points arbitrarily close to `x` is the identity near `x`: near a regular\n  point it is one isometry, near a singular one a rotation after a translation along the line.\n",
+   "new": "* **`isRigidFor_isMorOn`**: the field `rigid` (A1) of `Causal.CBG.Geometry`: two morphisms on a connected open set\n  into a Hausdorff space which agree on a non-empty open subset agree. Nothing is asked of the source. On the regular\n  part, connected and dense, they are locally isometries; the singular points follow by continuity.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "## SCOPE (disclosed)\n\n",
+   "new": "## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| \"`E_{≥0}`-morphism\": reads as an element of `Isom(E)` in the charts (`ETT.tex:1852`), a local homeomorphism | ✓ read (DEC-25, DEC-60; (b) of OQ-207, open): `IsMorOn`, near each point an a.e. isomorphism chart; at a singular point such a chart is a rotation after a translation along the line (`BPrimeEAlpha.exists_eqOn_rotShift`, `BPrimeE0.exists_eqOn_rotE0_tauShift`) |\n| \"defined on a connected manifold\" | ✓ and on a connected open subset of one |\n| Hausdorff, second countable | ⚠ weakened: the target Hausdorff only (`Causal.CBG.not_isRigidFor_branchingLine`: needed) |\n| \"the structure is analytic\" (thesis, Prop. 2.3.14) | not restated here; its local form is `Causal.EModelsBPrime.hiso_massAModel` and the two lemmas above |\n\n## SCOPE (disclosed)\n\n* The first sentence of the remark, that the glued space is Hausdorff by rigidity, is not here: the proof also needs the\n  restart (`Causal.CBG.Geometry.restart_future`, `restart_past`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "* « Morphism » excludes the branched maps: with them rigidity is not claimed.\n",
+   "new": "* « Morphism » excludes the branched maps, which are not local isomorphisms. Two a.e. `(G,X)`-morphisms, branched or\n  not, are equal too as soon as they agree on a non-empty open set (`IsAEMorphism.eq_of_eqOn`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "exact isRigidFor_isMorOn s.2",
+   "new": "exact isRigidFor_isMorOn"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "old": "import CausalScaffold.SingularRigid.Morphism\n",
+   "new": "import Causal.Remarks.SingularRigid.Morphism\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.BranchedOpen\n",
+   "new": "import Causal.Remarks.BranchedOpen\nimport Causal.Remarks.SingularRigid.Morphism\nimport Causal.Remarks.SingularRigid\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Remarks.BranchedOpen`, `.BranchedOpen.Topology`, `.BranchedOpen.Models`, `.BranchedOpen.Fibres` | — | ETT programme, layer 3 (T-loc-branched-open): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is an open map (`isOpenMap_of_isAEMorphism`), hence a strong morphism of topological spacetimes, with no separation, countability or connectedness (`remarkStrong_massA`); a map open off a closed set with a thin image is open across it (`nhds_le_map_of_thin`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-24 |\n",
+   "new": "| `Causal.Remarks.BranchedOpen`, `.BranchedOpen.Topology`, `.BranchedOpen.Models`, `.BranchedOpen.Fibres` | — | ETT programme, layer 3 (T-loc-branched-open): every a.e. `(G,X)`-morphism between `E_{≥0}`-manifolds, branch points and BTZ points included, is an open map (`isOpenMap_of_isAEMorphism`), hence a strong morphism of topological spacetimes, with no separation, countability or connectedness (`remarkStrong_massA`); a map open off a closed set with a thin image is open across it (`nhds_le_map_of_thin`); cites, unmarked: `rem:hypotheses_proposition_prop_gx`; 2026-12-24 |\n| `Causal.Remarks.SingularRigid`, `.SingularRigid.Morphism` | — | ETT programme, layer 3 (T-loc-singular-rigid): the `E_{≥0}`-morphisms of ETT § 4 on an open set, near each point an a.e. `(G,X)`-isomorphism chart (`IsMorOn`; on the whole space, an a.e. morphism which is a local homeomorphism, `isMorOn_top_iff`); their rigidity on a connected open set into a Hausdorff space (`IsMorOn.eqOn`, `isRigidFor_isMorOn`), the type of a point kept (`IsMorOn.mem_sing_iff`), morphisms of the natural causalities (`IsMorOn.isEMorphismOn`); the `E_{≥0}`-structures as a `CBG.PreGeometry` and ten fields of `CBG.Geometry` for it (`massPreGeometry`, `massPreGeometry_laws`); cites, unmarked: `rem:CBG_analytique`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0416](entries/0416-the-causal-order-from-smooth-time-functions.md) | pattern | The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions |\n",
+   "new": "| [0416](entries/0416-the-causal-order-from-smooth-time-functions.md) | pattern | The causal order of a hyperbolic cone field from its enlargements, and from its smooth time functions |\n| [0415](entries/0415-morphisms-of-singular-manifolds-on-an-open-set.md) | pattern | Morphisms of singular (G,X)-manifolds on an open set: `IsMorOn`, its sheaf laws, and rigidity from the regular part |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularRigid.lean",
+   "to": "lean-causal/Causal/Remarks/SingularRigid.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularRigid/Morphism.lean",
+   "to": "lean-causal/Causal/Remarks/SingularRigid/Morphism.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0415-morphisms-of-singular-manifolds-on-an-open-set.md",
+   "content": "---\nid: 0415\ntitle: \"Morphisms of singular (G,X)-manifolds on an open set: IsMorOn, its sheaf laws, and rigidity from the regular part\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Remarks.SingularRigid` (`rem:CBG_analytique`, unmarked; fields of `Causal.CBG.Geometry`).\n\n**The definition.** `IsMorOn G X W f`: near each point of the open `W`, `f` is an `IsAEChart`. Restriction, locality, identity,\ncomposition, congruence and inverse are a few lines each, by `IsAEChart.trans`, `.symm`, `isAEChart_refl`. On the whole space it\nis « a.e. morphism and local homeomorphism » (`isMorOn_top_iff`). For morphisms into an open subset use\n`isMorOn_corestrict_iff`: the structure induced on `U` (`opensSingularGXStructure`) is an instance.\n\n**Rigidity needs no model.** The regular part is portly, so connected in a connected space, and dense; two morphisms are there\nlocally isometries. This is `IsAEMorphism.eq_of_eqOn` (`Causal.Port.SingularAtlas`), branched maps included. On a connected\nopen `W`, read it on the space `W` (`IsMorOn.eqOn`). Do not compute at the singular points. The target must be Hausdorff; the\nsource need be neither Hausdorff nor covered by the models.\n\n**Causalities.** An `IsAEChart` between `E≥0`-manifolds is a `ChartIso` of the natural causalities (`chartIso_of_isAEChart`), and a\n`ChartIso` is an `IsEMorphismOn` on its source (`ChartIso.isEMorphismOn`).\n\n**In a structure instance** the fields of `Causal.CBG.PreGeometry` take no binder names.\n"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "[[row]]\nlabel = \"rem:CBG_analytique\"\nextra_lean_files = [\"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/Geometry.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/Flat/CBG.lean\", \"Causal/Flat/SecondCountable.lean\", \"Causal/SubExtension.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.CBG.Geometry.rigid_univ\", \"Causal.CBG.IsRigidFor\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.not_isRigidFor_branchingLine\", \"Causal.timelikeLine_not_isRigid\", \"Causal.CBG.not_exists_isUniversal_halfLineDev\", \"Causal.CBG.causal_pgcd_not_unique\", \"Causal.CBG.IsCGHD.eqOn\", \"Causal.CBG.Dev.IsMorphism.eq_id\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.t2Space_gluing_mcghd\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"T-ett-cbg-e0: gx's CBG geometry of E₀-manifolds ported into lean-causal\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it. Blocker re-pointed 2026-11-21 (T-ledger-stale-blockers): T-ett-port-e0, which ported the E₀ model, is done (0fe9136).\"\npaper_findings = [\"ETT.tex:1904-1907 says the Hausdorffness of the glued object follows from rigidity alone ('there is no unreasonable morphism'). The formal proof needs, besides rigidity (A1), the restart at a corresponding boundary point p with J⁻(p) ∩ ∂j₁(N) ∩ J⁺(Σ₁) = {p} (Sbierski Thm 3.6; the fields restart_future, restart_past of Causal.CBG.Geometry), used by prop:Cauchy_non_max and, through a maximal extension, by cor:ext_continue; ETT gets it from the chart argument of prop:Cauchy_non_max, which at BTZ points is open (gx's GermExtFutureBTZ/GermExtPastBTZ/SliceFutureBTZ, CBG-DESIGN §6). Rigidity of the abstract 𝕄≥0-morphisms (IsEMorphism) is false (timelikeLine_not_isRigid), and rigidity fails into a non-Hausdorff target (not_isRigidFor_branchingLine): the remark's sentence holds for the structure morphisms with Hausdorff target only.\"]\n",
+   "new": "[[row]]\nlabel = \"rem:CBG_analytique\"\nextra_lean_files = [\"Causal/CBG/ETTSection4.lean\", \"Causal/CBG/Geometry.lean\", \"Causal/CBG/NoCorresponding.lean\", \"Causal/CBG/Pgcd.lean\", \"Causal/CBG/Ppcm.lean\", \"Causal/Flat/CBG.lean\", \"Causal/Flat/SecondCountable.lean\", \"Causal/SubExtension.lean\", \"Causal/Remarks/SingularRigid.lean\", \"Causal/Remarks/SingularRigid/Morphism.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"Causal.SingularRigid.isRigidFor_isMorOn\", \"Causal.SingularRigid.IsMorOn.eqOn\", \"Causal.SingularRigid.isMorOn_top_iff\", \"Causal.SingularRigid.IsMorOn.mem_sing_iff\", \"Causal.SingularRigid.IsMorOn.isEMorphismOn\", \"Causal.CBG.Geometry.rigid_univ\", \"Causal.CBG.IsRigidFor\", \"Causal.CBG.flat_rigid\", \"Causal.CBG.not_isRigidFor_branchingLine\", \"Causal.timelikeLine_not_isRigid\", \"Causal.CBG.not_exists_isUniversal_halfLineDev\", \"Causal.CBG.causal_pgcd_not_unique\", \"Causal.CBG.IsCGHD.eqOn\", \"Causal.CBG.Dev.IsMorphism.eq_id\", \"Causal.CBG.ppcmDev_desc\", \"Causal.CBG.t2Space_gluing_mcghd\"]\nbucket = \"D\"\nsize = \"M\"\nblocked_on = \"OQ-207 (which morphisms are of record) and T-loc-singular-cbg (the Hausdorff property of the glued space, for E≥0-manifolds)\"\nnotes = \"T-ett-cbg-anchor (atlas-team, 2026-11-20), audit AUDIT-1 minor. Certified over an abstract CBG Geometry; partial until the E₀ instance (T-ett-port-e0, DEC-134); for rows using the restart (the fields restart_future, restart_past of Causal.CBG.Geometry since T-abs-cbg-restart-field, 2026-12-23; A3 and A4 before) also gx's GermExtFutureBTZ, GermExtPastBTZ, SliceFutureBTZ, from which the E₀ geometry has it. Blocker re-pointed 2026-11-21 (T-ledger-stale-blockers): T-ett-port-e0, which ported the E₀ model, is done (0fe9136). T-loc-singular-rigid (2026-12-28, AUDIT-1 minor), Causal/Remarks/SingularRigid.lean: the rigidity quoted from thesis Prop. 1.2.11 is proved for the E≥0-morphisms (IsMorOn: near each point an a.e. isomorphism chart, DEC-25, DEC-60, the reading (b) of OQ-207), massive and BTZ points included, on every connected open set, into a Hausdorff target (isRigidFor_isMorOn). Still partial: the first sentence, that the glued space is Hausdorff, is not a consequence of rigidity alone (finding), and waits on the instance of Causal.CBG.Geometry.\"\npaper_findings = [\"ETT.tex:1904-1907 says the Hausdorffness of the glued object follows from rigidity alone ('there is no unreasonable morphism'). The formal proof needs, besides rigidity (A1), the restart at a corresponding boundary point p with J⁻(p) ∩ ∂j₁(N) ∩ J⁺(Σ₁) = {p} (Sbierski Thm 3.6; the fields restart_future, restart_past of Causal.CBG.Geometry), used by prop:Cauchy_non_max and, through a maximal extension, by cor:ext_continue; ETT gets it from the chart argument of prop:Cauchy_non_max, which at BTZ points is open (gx's GermExtFutureBTZ/GermExtPastBTZ/SliceFutureBTZ, CBG-DESIGN §6). Rigidity of the abstract 𝕄≥0-morphisms (IsEMorphism) is false (timelikeLine_not_isRigid), and rigidity fails into a non-Hausdorff target (not_isRigidFor_branchingLine): the remark's sentence holds for the structure morphisms with Hausdorff target only.\"]\n"
+  }
+ ],
+ "ett_status": "rem:CBG_analytique stays partial and unmarked, now and after OQ-207 (b): its first sentence needs the instance of T-loc-singular-cbg, and is imprecise as printed (rigidity and the restart, not rigidity alone); that is a restatement, already registered as found. The old blocker T-ett-cbg-e0 is replaced: the E₀ port is no longer the way.",
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-pregeometry",
+   "note": "Seven of its twelve fields are proved here (isMor_mono, isMor_of_locally, isMor_id, isMor_comp, isMor_congr, isMor_inv, absolutelyMinimalOn). Left: restrict with isMor_corestrict_iff, transport with isMor_transport, glue. The work is glue: first generalise Causal.exists_singularGXStructure_of_charts to charts σ i : N ⇀ E i into different manifolds. Take massPreGeometry as it is."
+  },
+  {
+   "target": "T-loc-singular-restart",
+   "note": "Use isRigidFor_isMorOn (no hypothesis on the source). Gap in step (1), at a BTZ point p in the past of Σ: b on the axis just after p is not in K⁺(p) = I⁺(p), and the points of U near p off the axis are not below b, so IsCorrPair and lem:corresponding_K do not give ψ(b) → q. By hand: I⁺(p) ∩ J⁻(Σ) ⊆ U; for z in it, ψ(z) ≫ ψ(y_n) for y_n → p, so q ≤ ψ(z). Now b is a limit of such z (b is in the closure of I⁺(b), and I⁺(b) ⊆ I⁺(p)) and ψ is continuous at b ∈ U, so q ≤ ψ(b) by closedness. So the ψ(b) are in the compact J⁺(q) ∩ J⁻(ψ(Σ)); a limit q′ corresponds to p, and q′ = q by the uniqueness of the corresponding point in the past form. The same detour, through I⁺, is needed to pass the hypothesis on p to q."
+  },
+  {
+   "target": "T-loc-singular-restart",
+   "note": "Step (3): sing_α(N) is closed, and near a point of sing_α every singular point has the type α; both are needed for « ψ(b) → q, so q ∈ sing_α ». Step (5): choose b first, then the disc around b inside U ∩ J⁺(Σ); the box is the disc times an interval of times starting at b, so the whole box is in J⁺(Σ), and going down is inside U by causal convexity of U."
+  },
+  {
+   "target": "T-loc-singular-cbg",
+   "note": "sing := massSing. All A2 facts are to be stated for SFALocal.sing M 0 and the natural causality: no change of definition is needed. rem:CBG_analytique waits on it for its first sentence, and on OQ-207."
+  }
+ ],
+ "order": "edits, then graduation, then moves, then new_files, then ett_curation.",
+ "simulation": "On a /tmp copy: ledger_curate applies and --check passes, ledger check and restate check pass; the only row that changes is rem:CBG_analytique, still partial.",
+ "not_run": [
+  "no lake build of the package, no make check"
+ ]
+}
