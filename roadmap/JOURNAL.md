@@ -3283,3 +3283,14 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: f1d1fa3d, ledgers 2b007ca4
 - wall time: 2026-12-24 14:05–14:25, 2026-12-28 16:37–17:13; agents in parallel: 5
 - next: (active) T-bbs-ds-shapes-regular, T-bbs-lclosed-tachyon-cycle, T-bbs-s7-local-cylindrical
+
+## 2026-12-28 18:40 · wave of 4 · T-bbs-ds-shapes-regular, T-bbs-lclosed-tachyon-cycle, T-bbs-s7-local-cylindrical, T-bbs-s6-collision-glue
+- T-bbs-ds-shapes-regular: closed; bbscor:de_sitter_region_homeomorphic is marked, bucket A, under DEC-347 (delegated), whatever the answers to OQ-179 and OQ-193. Two audits, both A. Closure of bbs 50 of 68.
+- T-bbs-lclosed-tachyon-cycle: closed, first dispatch: a torus with two tachyons; bbscor:Lclosed fails on it for the curves of the regular part and the literal sign. Two audits; the second found a false sentence in the prose (on bbslem:CTC), repaired and reconciled.
+- T-bbs-s7-local-cylindrical: closed, two audits, minor. T-bbs-s6-collision-glue: closed, audit minor.
+- not taken by the master: OQ-193. Both auditors hold it delegable, with different scopes; the wider reading is a stronger hypothesis than the one of record, and YES to OQ-179 closes the row without it. Its row is rewritten: it matters only if OQ-179 is answered NO. OQ-213 says what LOCAL leaves out.
+- prepared answers to OQ-179: FINAL-5.json (YES: 60 of 68; NO: 51).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 1aa312cc, ledgers a68a0355
+- wall time: 17:01–18:40; agents in parallel: 6
+- next: T-bbs-s6-collision-cauchy (active)
