@@ -3329,3 +3329,13 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: e119518a, ledgers 4dba84b3
 - wall time: 20:30–21:33; agents in parallel: 5
 - next: (active) T-bbs-s7-pp-convex, T-bbs-planar-three-arcs; the Gott pair to integrate
+
+## 2026-12-28 22:05 · T-bbs-flat-half-cone, T-bbs-gott-pair
+- closed in one dispatch: a flat spacetime with exactly two massive particles, of cone angle π, and a closed time-like curve as soon as they move relative to each other. bbsrem:masspositive is marked, bucket A, under DEC-348 (delegated): two independent audits, both A and both for delegation, since OQ-212 closed this row with either answer; its reports on the physics literature are not certified. OQ-212 is narrowed to bbsrem:kind_singularity_appears_several.
+- closure of bbs **51 of 68**.
+- T-bbs-planar-three-arcs: proved, first dispatch, under audit.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: 8b714a7d, ledgers 2ddf4ef1
+- wall time: 21:00–22:05; agents in parallel: 4
+- T-bbs-s7-pp-convex and T-bbs-s7-pp-clauses: proved in one dispatch, under audit: five of the six clauses of GX.HyperbolicHolonomyInput.
+- next: T-bbs-s7-pp-cyclic (active), the last clause; then bbsprop:pp has no cited input and OQ-215 no object
