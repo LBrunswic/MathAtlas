@@ -379,6 +379,9 @@ import Causal.Remarks.SingularCBGRows.Corresponding
 import Causal.Remarks.SingularCBGRows.Over
 import Causal.Remarks.SingularCBGRows.Remarks
 import Causal.Remarks.SingularCBGRows
+import Causal.Remarks.SingularTwoLines.Cover
+import Causal.Remarks.SingularTwoLines.Structure
+import Causal.Remarks.SingularTwoLines
 import Causal.Remarks.BrunswicCauchySpecialised
 import Causal.Remarks.BTZCauchyMaximal
 import Causal.Remarks.MisnerCone.Model
@@ -515,6 +518,7 @@ import Causal.Cone.Timelike
 import Causal.NestedClosed.Chains
 import Causal.NestedClosed.Curves
 import Causal.NestedClosed
+import Causal.FiniteProperMap
 import Causal.Cone.Chart
 import Causal.Cone.Nested
 import Causal.Cone.Enlarge.Local

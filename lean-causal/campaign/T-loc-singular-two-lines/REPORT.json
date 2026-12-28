@@ -1,0 +1,74 @@
+{
+ "package": "T-loc-singular-two-lines",
+ "target": "T-loc-singular-two-lines",
+ "files": [
+  "scaffold/CausalScaffold/SingularTwoLines.lean",
+  "scaffold/CausalScaffold/SingularTwoLines/FiniteCover.lean",
+  "scaffold/CausalScaffold/SingularTwoLines/Cover.lean",
+  "scaffold/CausalScaffold/SingularTwoLines/Structure.lean",
+  "campaign/T-loc-singular-two-lines/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "paper_proof": "M = {(p,w) : p in E0, tau(p) > 0, w^2 = zeta(p)}, the double cover of E0 ∩ {tau > 0} branched along the timelike geodesic {theta = 0, r = tau} of the regular part, zeta being the flat coordinate x+iy near it, continued to a continuous function on E0 vanishing nowhere else for tau > 0. Around the geodesic M is E_{4pi}, the double cover of Minkowski space branched along a timelike line; elsewhere pr : M -> E0 is a local homeomorphism, so the points over the BTZ line are BTZ points. pr is proper over {tau > 0}, with finite fibres, and an a.e. morphism, so it respects <=; J(p,q) is in the compact pr^-1(J(pr p, pr q)); it is closed because <= is locally closed on E_{>=0}-manifolds and points have small compact convex neighbourhoods; a causal loop projects to a point, so it is in a finite fibre and constant.",
+ "why_not_the_route_of_the_block": "No timelike plane {x = c} of thin time is embedded in E0's sector for all y (|y| < pi r), so the slab pieces have edges and global hyperbolicity needs a shaped neighbourhood of a surface. The branched cover has no edge and no overlap to choose.",
+ "target_statements": [
+  {
+   "statement": "connected, globally hyperbolic singular flat spacetime with a point in sing_0 and one in sing_kappa, kappa = 4pi",
+   "decl": "Causal.TwoLines.exists_two_lines",
+   "status": "proved"
+  },
+  {
+   "statement": "the singular points and their angles, all of them",
+   "decl": "Causal.TwoLines.Dbl.mem_sing_iff",
+   "status": "proved"
+  },
+  {
+   "statement": "an E_A-spacetime iff 0 and 4pi are in A",
+   "decl": "Causal.TwoLines.isMassSpacetime_two_lines_iff",
+   "status": "proved"
+  },
+  {
+   "statement": "theo:CBG: a proper W with points of both kinds, globally hyperbolic, with a Cauchy extension not onto; the universal one is not onto",
+   "decl": "Causal.TwoLines.exists_not_surjective_two_lines",
+   "status": "proved"
+  },
+  {
+   "statement": "exists_not_surjective itself applied at the massive point",
+   "decl": "Probe.lean, first example",
+   "status": "proved"
+  }
+ ],
+ "extra_decls": [
+  "Causal.Causality.GloballyHyperbolic.of_finite_proper",
+  "Causal.isAEChart_of_charts",
+  "Causal.SingularCBG.exists_not_surjective_of_isCompact",
+  "Causal.TwoLines.Dbl.isAEMorphism_pr",
+  "Causal.TwoLines.Dbl.globallyHyperbolic"
+ ],
+ "hypotheses": "none",
+ "findings": [],
+ "questions": [],
+ "not_claimed": [
+  "a massive line of angle less than 2pi beside a BTZ line: covers of E0 give multiples of 2pi",
+  "exactly one BTZ line: there are two, {z = 0, w = ±sqrt(tau)}, by hand; no statement says « line »",
+  "Dbl homeomorphic to (0,∞) × ℂ, by hand",
+  "a Cauchy-compact example"
+ ],
+ "kb_proposals": [
+  "0422 | technique | An example with two kinds of singular points: a branched cover, not a gluing. To have a massive line beside another singular line, take the double cover of the model branched along a timelike geodesic of its regular part: angle 4π there, the other line untouched. **Define it by an equation**, {(p,w) : w² = ζ(p)}, ζ continuous and equal to the flat coordinate near the geodesic: Hausdorff and second countable are free, the chart into E_{4π} is (p,w) ↦ (t, w|w|), its inverse halves the angle by u/√|u|. **ζ through θ = π**: use θ² = arccos(cos θ)² and arcsin(sin θ), continuous on the circle. **Connected**: a square root with non-negative real part is continuous on a closed half-plane, so four images of convex sets through one branch point. **Global hyperbolicity** passes to the source of a finite proper order-preserving map (`GloballyHyperbolic.of_finite_proper`): no time function; `NestedClosed.le_of_mem_closure` with C' = C. **Transitions**: `isAEChart_of_charts` asks for one pair of charts at each point. **Pitfall**: `MassAModel (some κ)` reduces to `Massive κ` before instance search; add the local instances `E0GX.singularGX`, `EAlphaGX.singularGX`."
+ ],
+ "ladder_proposals": [
+  "none"
+ ],
+ "curation_proposals": [
+  "none to set; theo:CBG may cite exists_not_surjective_two_lines as the witness that massive and BTZ lines occur together"
+ ],
+ "notes": "Layer 3; FiniteCover.lean is layer 1 (no model). On graduation: exists_not_surjective_of_isCompact repeats the proof of Causal/Remarks/SingularCBG/Examples.lean:exists_not_surjective, which is its case K = {x}; it should replace it there. The SCOPE line at Examples.lean:19 (« is not here ») and the line « No instance here has singular points of two types » of SingularGeneral.lean can then point here. 969 lines."
+}

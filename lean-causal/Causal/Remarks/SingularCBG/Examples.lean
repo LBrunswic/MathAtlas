@@ -10,13 +10,13 @@ Programme target `T-loc-singular-cbg` (layer 3), instances of `theo:CBG`. No lab
 
 * `exists_time`: a globally hyperbolic singular flat spacetime `N` has a function `T`, continuous, strictly increasing along `≤`, whose levels are Cauchy surfaces, and whose sets `{T < a}` are connected.
 * **`exists_not_surjective`**: around every point `x` of `N` there is a proper open set `W = {T < a}` which is a globally hyperbolic singular flat spacetime, with `N` as a Cauchy extension. So **the maximal extension of `W` is larger than `W`**.
-  The point `x` has in `W` the type it has in `N`.
+  The point `x` has in `W` the type it has in `N`. `exists_not_surjective_of_isCompact`: the same around a compact set.
 * `not_surjective_of_isUniversal`: that the maximal extension is larger. `exists_not_surjective_model`: in a model, around a point of its singular line: a BTZ point in `E₀`, a massive point in `E_κ`, `κ > 0`, `κ ≠ 2π`.
 
 ## SCOPE (disclosed)
 
 * The examples are in the universe `0`, that of the models.
-* A globally hyperbolic spacetime with a massive line and a BTZ line is not here: it is not a model, nor an open subset of one; it has to be glued. The theorem covers those: `exists_not_surjective` applies to them, in particular.
+* A globally hyperbolic spacetime with a massive line and BTZ lines is in `Causal.Remarks.SingularTwoLines`, with a Cauchy extension that is not onto (`TwoLines.exists_not_surjective_two_lines`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -62,12 +62,13 @@ theorem exists_time (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHyperbolic) 
     rw [h8]
     exact (isConnected_univ.prod isConnected_Iio).image _ ψ.continuous.continuousOn
 
-/-- **A Cauchy extension that is not onto, around any point**: `x` is in a proper open set `W` of `N`, itself a globally hyperbolic singular flat spacetime, of which `N` is a Cauchy extension by the inclusion. -/
-theorem exists_not_surjective (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHyperbolic) (x : N) :
-    ∃ W : Opens N, x ∈ W ∧ W ≠ ⊤ ∧ IsMassSpacetime (Ici 0) (GluedCausality.onOpen C W) ∧
+/-- **A Cauchy extension that is not onto, around any compact set** `K`: `K` is in a proper open set `W` of `N`, itself a globally hyperbolic singular flat spacetime, of which `N` is a Cauchy extension by the inclusion. -/
+theorem exists_not_surjective_of_isCompact (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHyperbolic) {K : Set N} (hK : IsCompact K) (hne : K.Nonempty) :
+    ∃ W : Opens N, K ⊆ W ∧ W ≠ ⊤ ∧ IsMassSpacetime (Ici 0) (GluedCausality.onOpen C W) ∧
       IsMassCauchyEmbedding (GluedCausality.onOpen C W) C (Subtype.val : W → N) := by
   haveI := h.t2; haveI := h.secondCountable
   obtain ⟨T, hTc, hTs, hlev, hsurj, hconn⟩ := exists_time h hG
+  obtain ⟨x, -, hx⟩ := hK.exists_isMaxOn hne hTc.continuousOn
   let W : Opens N := ⟨{y | T y < T x + 1}, isOpen_lt hTc continuous_const⟩
   haveI : ConnectedSpace W := isConnected_iff_connectedSpace.1 (hconn (T x + 1))
   have hW := h.onOpen W
@@ -97,7 +98,7 @@ theorem exists_not_surjective (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHy
   have hlW : T ⁻¹' {T x} ⊆ W := fun y hy ↦ by
     have hy' : T y = T x := hy
     change T y < T x + 1; linarith
-  refine ⟨W, show T x < T x + 1 by linarith, fun ht ↦ ?_, hW, hGW, hG, hval, Subtype.val_injective, Subtype.val ⁻¹' (T ⁻¹' {T x}), ?_, ?_⟩
+  refine ⟨W, fun y hy ↦ lt_of_le_of_lt (hx hy) (lt_add_one (T x)), fun ht ↦ ?_, hW, hGW, hG, hval, Subtype.val_injective, Subtype.val ⁻¹' (T ⁻¹' {T x}), ?_, ?_⟩
   · obtain ⟨y, hy⟩ := hsurj (T x + 1)
     have h1 : y ∈ W := ht ▸ trivial
     exact lt_irrefl _ (hy ▸ (show T y < T x + 1 from h1))
@@ -106,6 +107,12 @@ theorem exists_not_surjective (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHy
     · rw [SingularRowsCauchyExt.image_val_preimage hlW]
       exact Causality.isCauchySurfaceOn_of_isPast hac hG.1 hTc hTs hpast hlW (hlev _)
   · rw [SingularRowsCauchyExt.image_val_preimage hlW]; exact hlev _
+
+/-- **The same around any point.** -/
+theorem exists_not_surjective (h : IsMassSpacetime (Ici 0) C) (hG : C.GloballyHyperbolic) (x : N) :
+    ∃ W : Opens N, x ∈ W ∧ W ≠ ⊤ ∧ IsMassSpacetime (Ici 0) (GluedCausality.onOpen C W) ∧
+      IsMassCauchyEmbedding (GluedCausality.onOpen C W) C (Subtype.val : W → N) :=
+  (exists_not_surjective_of_isCompact h hG isCompact_singleton (singleton_nonempty x)).imp fun _ hW ↦ ⟨hW.1 rfl, hW.2⟩
 
 /-- **So `theo:CBG` says something**: a proper `W` as above is not its own maximal Cauchy extension. -/
 theorem not_surjective_of_isUniversal (h : IsMassSpacetime (Ici 0) C) {W : Opens N} (hWne : W ≠ ⊤) (hW : IsMassSpacetime (Ici 0) (GluedCausality.onOpen C W))

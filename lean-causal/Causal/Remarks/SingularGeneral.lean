@@ -58,7 +58,7 @@ strong causality (DEC-18). Programme target
   uses it, `A∖{0}` for `A = {0}` (`BTZ_1.tex:1078–1086`). The `X_A`-atlas of `RamcovGX.tex:1905–1911`, whose
   charts are around singular points and cover `M`, would exclude a manifold with no singular point; it is
   read here, as everywhere in the library, as covering the singular points (`SFALocal.MassACovered`).
-* No instance here has singular points of two types.
+* No instance here has singular points of two types; one, with the angles `0` and `4π`, is in `Causal.Remarks.SingularTwoLines` (`TwoLines.isMassSpacetime_two_lines_iff`).
 * `flatSingularGX` is a definition, not an instance: the structure of a flat manifold as a singular one.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
