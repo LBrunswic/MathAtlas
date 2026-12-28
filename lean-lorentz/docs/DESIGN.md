@@ -90,7 +90,9 @@ the same `≪` for every continuous metric. Its `≤` contains the piecewise C¹
 Lipschitz metric they have the same closure, and are equal if and only if the C¹ `≤` is locally closed on arbitrarily small open sets
 (`causality_eq_coneCausality_iff`); whether it always is, is not decided here. They differ for a continuous metric on `ℝ × ℂ`, where the C¹ `≤` is not
 locally closed (`Spiral.spiral_causality_ne`, `Spiral.spiral_not_isLocallyClosedLE`); the other one is, for every continuous metric in finite
-dimension (`coneCausality_isLocallyClosedLE`). Which `≤` is of record below smooth regularity is OQ-180, open; Chruściel and Grant
+dimension (`coneCausality_isLocallyClosedLE`). For a locally Lipschitz metric, `τ.causality` globally hyperbolic gives the equality
+(`causality_eq_coneCausality_of_globallyHyperbolic`, `Lorentz/SmoothCauchyTime/`). For the metric on `ℝ × ℂ` global hyperbolicity holds for `τ.coneCausality` and
+fails for `τ.causality`. So a theorem on globally hyperbolic continuous metrics names its causality. Which `≤` is of record below smooth regularity is OQ-180, open; Chruściel and Grant
 use locally Lipschitz curves.
 
 - `≪` is defined with piecewise C¹ timelike curves at every regularity. Sbierski's Definitions 2.1

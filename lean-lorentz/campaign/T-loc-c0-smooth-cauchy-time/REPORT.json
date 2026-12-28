@@ -1,0 +1,170 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-c0-smooth-cauchy-time",
+ "files": [
+  "scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+  "scaffold/LorentzScaffold/SmoothCauchyTime/Order.lean",
+  "scaffold/LorentzScaffold/SmoothCauchyTime/Level.lean",
+  "scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean",
+  "scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean"
+ ],
+ "probes": [
+  "campaign/T-loc-c0-smooth-cauchy-time/Probe.lean",
+  "campaign/T-loc-c0-smooth-cauchy-time/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (20 declarations, probe.log). The four module files compile with -DwarningAsError=true; `import Lorentz` with them elaborates. Built with lean-causal at 20b822a5.",
+ "notation": "C = τ.causality, piecewise C¹ curves (the package). D = τ.coneCausality, locally Lipschitz curves.",
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "tex_lines": [
+    1002,
+    1008
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Lorentz.TimeOrientation.geroch_mr_smooth",
+    "Lorentz.TimeOrientation.exists_isSmoothCauchyTime",
+    "Lorentz.TimeOrientation.IsSmoothCauchyTime.level",
+    "Lorentz.TimeOrientation.IsSmoothCauchyTime.exists_hasGradient"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M a Lorentzian manifold, globally hyperbolic",
+     "here": "weakened",
+     "note": "smooth manifold, Hausdorff, second countable, finite dimension; locally Lipschitz metric; time-oriented (implicit in the paper)"
+    }
+   ],
+   "conclusions": [
+    {
+     "paper": "(i) ⇒ (ii)",
+     "covered": true,
+     "note": "now with a smooth embedded spacelike Cauchy hypersurface, the level of a C^∞ Cauchy time function with timelike gradient"
+    },
+    {
+     "paper": "M homeomorphic to Σ × ℝ",
+     "covered": true,
+     "note": "already in Lorentz.SmoothGeroch; repeated for the levels"
+    },
+    {
+     "paper": "(ii) ⇒ (i)",
+     "covered": false,
+     "note": "not here"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "« Cauchy hypersurface » can now be read as a smooth spacelike hypersurface in the direction (i) ⇒ (ii); the reading of record stays DEC-14."
+   ]
+  }
+ ],
+ "items": {
+  "continuous metric, D": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_isSmoothCauchyTime_cone"
+   ],
+   "note": "D globally hyperbolic ⇒ T of the class of the manifold (C^∞ on a smooth one), dT > 0 on future causal vectors, strictly increasing along ≤, Cauchy for D, every level a Cauchy surface of D"
+  },
+  "gradient": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_past_gradient",
+    "Lorentz.TimeOrientation.IsSmoothCauchyTime.exists_hasGradient"
+   ],
+   "note": "timelike and past-directed at every point, for a continuous metric: no substitute is needed; its regularity is that of g (by hand)"
+  },
+  "levels": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.smoothLevel",
+    "Lorentz.TimeOrientation.isSpacelikeHypersurface_smoothLevel",
+    "Lorentz.TimeOrientation.isEmbeddedHypersurface_smoothLevel",
+    "Lorentz.TimeOrientation.IsSmoothCauchyTime.level"
+   ]
+  },
+  "C and D": {
+   "status": "partial",
+   "decls": [
+    "Lorentz.TimeOrientation.coneCausality_globallyHyperbolic_iff",
+    "Lorentz.TimeOrientation.causality_eq_coneCausality_of_globallyHyperbolic",
+    "Lorentz.TimeOrientation.globallyHyperbolic_iff_eq_of_coneCausality",
+    "Lorentz.TimeOrientation.exists_isSmoothCauchyTime",
+    "Lorentz.Spiral.spiral_not_globallyHyperbolic",
+    "Lorentz.Spiral.spiral_slice_not_isCauchySurface"
+   ],
+   "answers": {
+    "C2": "C = D always (Lorentz.MetricCone)",
+    "locally Lipschitz": "C globally hyperbolic ⇒ C = D on every open set, and the theorem holds for both. D globally hyperbolic ⇒ the theorem for D; C is then globally hyperbolic iff C = D",
+    "continuous": "D globally hyperbolic does NOT give C globally hyperbolic, nor a Cauchy surface of D one of C: the spiral metric, slice {t = 0}"
+   },
+   "where_it_stops": "Continuous and not locally Lipschitz, C globally hyperbolic: NOT TREATED. It would be enough that the ≤ of D is in the closure of the ≤ of C. For a locally Lipschitz metric push-up gives it; below, push-up fails and no substitute was found. No counterexample either."
+  },
+  "stability": {
+   "status": "closed for cones",
+   "decls": [
+    "Lorentz.TimeOrientation.exists_stable"
+   ],
+   "note": "an open cone field Ω around the causal vectors, and one T, that serve every continuous metric with causal vectors in Ω. NOT in Lean: that such metrics with strictly wider cones exist (g - ε g(∂, ·)², ε a small positive function; by hand)."
+  },
+  "Sbierski": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.TimeOrientation.isTimelikeCauchyOn_of_isCauchySurface_cone",
+    "Lorentz.TimeOrientation.isCauchyHypersurface_of_isCauchySurface_cone",
+    "Lorentz.TimeOrientation.hasCauchyHypersurface_of_coneCausality"
+   ],
+   "note": "1507.00601, Definition 2.12, for every continuous metric with D globally hyperbolic, dimension ≥ 2. The spiral metric has such a hypersurface although C is not globally hyperbolic: his notion uses timelike curves only."
+  },
+  "instances": {
+   "decls": [
+    "Lorentz.Spiral.spiral_isSmoothCauchyTime",
+    "Lorentz.minkowski_isSmoothCauchyTime_exists",
+    "Lorentz.flrwSphere_isSmoothCauchyTime_exists"
+   ],
+   "note": "the spiral metric is only continuous, with an explicit T = (1 + K) t"
+  }
+ },
+ "adds_to_SmoothGeroch": "geroch_mr_of_isLocallyLipschitz has a continuous T by admissible measures and topological Cauchy hypersurfaces. Here T is C^∞ with timelike gradient and its levels are smooth, embedded, spacelike. The product M ≅ S × ℝ is still a homeomorphism.",
+ "OQ-180": {
+  "ruled": false,
+  "new_facts": [
+   "For a locally Lipschitz metric that is globally hyperbolic for the C¹ curves, the choice changes nothing: C = D.",
+   "For a continuous metric global hyperbolicity itself depends on the choice: the spiral metric is globally hyperbolic with Lipschitz curves and not with C¹ ones, and its slice {t = 0} is a Cauchy surface for the first only."
+  ]
+ },
+ "proposed_text": {
+  "curation, theo:geroch_mr, notes_append": "T-loc-c0-smooth-cauchy-time (ett-programme), lean-lorentz: (i) ⇒ (ii) with a smooth embedded spacelike Cauchy hypersurface, the level of a C^∞ Cauchy time function with past-directed timelike gradient, for a locally Lipschitz metric (Lorentz.TimeOrientation.geroch_mr_smooth). The theorem of Bernal and Sánchez, by Bernard–Suhr's Theorem 3 in lean-causal. (ii) ⇒ (i) is not there. Needs OQ-198 to be cited.",
+  "Lorentz.SmoothGeroch.Theorem, SCOPE, « Neither T nor Σ is smooth »": "add: smooth ones are in Lorentz.SmoothCauchyTime (`geroch_mr_smooth`); the smooth splitting is not there."
+ },
+ "kb_entry": {
+  "id": "0108",
+  "title": "Smooth Cauchy time functions of a metric, and which causal curves",
+  "kind": "pattern",
+  "created": "2026-12-28",
+  "text": [
+   "`IsSmoothCauchyTime τ C n T`: T of class C^n, dT > 0 on the future causal vectors, Cauchy for C. Get one from global hyperbolicity: `exists_isSmoothCauchyTime` (locally Lipschitz metric, `τ.causality`), `exists_isSmoothCauchyTime_cone` (continuous metric, `τ.coneCausality`).",
+   "Get one by hand, and global hyperbolicity with it: a proper `ρ` and a `T` with `|dρ| ≤ dT` on the cones, `isSmoothCauchyTime_of_isSteep` (example: `Spiral.spiral_isSmoothCauchyTime`). No diamond has to be shown compact.",
+   "dT > 0 on the causal cones is a timelike gradient: `exists_past_gradient`. Then `.level` gives each level as a smooth embedded spacelike hypersurface.",
+   "Locally Lipschitz and `τ.causality` globally hyperbolic: `τ.causality = τ.coneCausality` (`causality_eq_coneCausality_of_globallyHyperbolic`); rewrite and use whichever is easier.",
+   "Continuous only: do not pass global hyperbolicity from `coneCausality` to `causality`. The spiral metric refutes it (`Spiral.spiral_not_globallyHyperbolic`), and a Cauchy surface of the first need not be one of the second (`spiral_slice_not_isCauchySurface`).",
+   "A curve without end point is inextensible for every causality: `inextensible_of_not_isEnd`. So a Cauchy surface for one `≤` is one for the timelike curves."
+  ]
+ },
+ "questions": [
+  "None. OQ-180 is the author's; two facts above bear on it."
+ ],
+ "extra_decls": [
+  "Lorentz.TimeOrientation.inextensible_of_not_isEnd (general; repeats the argument of IsInextendibleTimelike.inextensible, and belongs in lean-causal)",
+  "Lorentz.TimeOrientation.exists_past_gradient",
+  "Lorentz.TimeOrientation.causality_eq_coneCausality_of_isClosed",
+  "Lorentz.Spiral.norm_le_shear",
+  "Lorentz.Spiral.spiral_not_le_origin",
+  "Lorentz.Spiral.spiral_half_inextensible"
+ ],
+ "notes": "At graduation rename LorentzScaffold to Lorentz in the imports. The smooth product splitting is not touched (another agent: ConeSplitting). No tracked file was changed."
+}

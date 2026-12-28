@@ -1,0 +1,194 @@
+{
+ "target": "T-cone-smooth-splitting",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.ConeSplitting: success, 3757 jobs. Then in /tmp, with the lists applied: the five files at their final module names and the root Lorentz.lean with warningAsError, no name clash; the edited probe, standard axioms; check_lean."
+ },
+ "checks": {
+  "Corollary 1.8": "PDF p. 8: (M, C) globally hyperbolic, then a manifold N and a diffeomorphism ψ : M → ℝ × N whose first component is a steep time function. Globally hyperbolic is GH0 (nowhere empty: hne), GH1 (causal, no singular point) and GH2 (J(K, K') compact): IsHyperbolic has the last two. The probe derives the printed sentence with N in the universe of M. ψ is C^∞ both ways. Dimension: K is any space with dim K + 1 = dim M; no loss, since a nowhere empty regular cone field forces dim M ≥ 1 when M is not empty.",
+  "steep": "The print: dτ(v) ≥ |v| on C for a complete Riemannian metric. Here: dT > 0 and |dρ| ≤ dT on C, ρ smooth and proper. The same property of T, by hand: ⇒ a smoothed distance, 1-Lipschitz; ⇐ g = g₀ + dρ²/2, with g₀ small on each compact set, is complete and T is steep for it. This is in the SCOPE of Causal.Cone.Time.Steep and rightly quoted as by hand.",
+  "the field": "{v ∈ Ω : dT(v) = 1} is convex, and near each point a section extends and is divided by dT > 0. The print takes ∇τ/|∇τ|², which is in general not causal; it claims nothing of the lines. Fairly said.",
+  "completeness": "|dρ(V)| ≤ dT(V) = 1 as V ∈ Ω ⊆ C' and T is steep on C'. So |ρ(Φ_t p) - ρ(p)| ≤ |t|, the curve is in a compact set in a finite time, and a flow chart at a cluster point prolongs it: I(p) is open, closed, and contains 0. The print's reason is the length for a complete metric; the same argument.",
+  "the diffeomorphism": "x ↦ (T x, Φ_{-T x} x), inverse (t, n) ↦ Φ_t n; both smooth by the smoothness of the flow and contMDiff_of_val. N is RegularLevel.Carrier with U = ⊤, that is {x : T x = 0}, with charts for which the inclusion is a smooth immersion and an embedding; carrier and base in IsConeSplitting tie it to M.",
+  "the lines": "exists_smooth_splitting: velocity in any prescribed open field Ω ⊇ C. _timelike: in the pair's own open cones, if nowhere empty. IsConeSplitting.lt then gives ≪. Right.",
+  "fork, on paper": "Base (t, x). Closed: a limit of (1, 1) from x > 0, or of (1, -1) from x < 0, is in |w| ≤ dt at x = 0, and the zero vectors are added. Each cone is convex and in dt > 0. Nowhere empty. Inside |w| < 2 dt, whose hull |w| ≤ 2 dt is hyperbolic, so hyperbolic. If all the lines of a C¹ diffeomorphism had their velocity in C, the velocities would be a continuous field with values in C; at (t, 0) its value would have w = dt from the right and w = -dt from the left, and dt > 0. The Lean asks nothing of N but charts, more than claimed. With the velocity in C for almost every time only, the same: it is continuous, not zero, and C with the zero vectors is closed (by hand).",
+  "the metric form": "The hypothesis is on τ.conePair, so on the locally Lipschitz ≤; T is a Cauchy time function for coneCausality, and the lines are ≪ for τ.causality, the same ≪. It is the global hyperbolicity of coneCausality, and for a C² metric that of τ.causality: both derived in check_lean, the second is the smooth splitting of Bernal and Sánchez.",
+  "the converse": "The SCOPE says that a product structure with Cauchy levels does not make C hyperbolic by itself. Nothing supports it, and by hand it is false for a nowhere empty C: T is injective on the inextensible causal curves and takes every value, and a sequence of causal curves from K to K' which leaves every compact set has an inextensible limit curve on which T is bounded on one side. And with the steep first component of IsConeSplitting the converse is one line, by Causal.IsSteep.isHyperbolic: added in the edits.",
+  "instances": "slope_splitting, Minkowski's cones on ℝ × F, for the function of the general theorem and not for t, as said. fork_splitting has empty interiors off a line. No instance on a singular flat spacetime; said.",
+  "SmoothGeroch, OdeDependence": "No overlap in statement: SmoothGeroch has a homeomorphism for every Cauchy surface, here a diffeomorphism for the levels of T. The flow is that of PrecompactDiameter.Flow and FlowChart, which rest on OdeDependence; nothing is copied. RegularLevel is the strict one.",
+  "SingularSplit of lean-causal": "The same two steps are there under other forms. Pairs: contMDiffAt_dAt and SmoothSplit.contMDiff_dT; IsMaximalFlow.hasDerivAt and hasDerivAt_comp_integralCurve; contMDiff_of_val and contMDiffAt_of_val; exists_diffeomorph_of_flow and SmoothSplit.exists_diffeomorph. Different: completeness (a proper ρ here, a change of time of a complete flow there), the field (a partition of unity here, that of lem:vecteur there), the level (RegularLevel here; slice charts for any model ℝ × F there)."
+ },
+ "one_module_for_both": "Yes in the end, and not at this graduation. lean-lorentz depends on lean-causal, so the common module can only be in lean-causal: SmoothSplit.Flow (contMDiff_uncurry_of_isMIntegralCurve) and SmoothSplit.exists_diffeomorph are the more general, since they ask global integral curves only and any level, and lean-gx could use them for its own levelStructure. What is missing to serve this target is a level for a model E without a splitting ℝ × F. Order: (1) both targets graduate as they are; (2) OdeDependence moves to lean-causal, as the REPORT of the other target proposes, and SingularSplit/Ode is not graduated as a copy; (3) after the next bump, exists_diffeomorph_of_flow is derived from the lean-causal one, or kept as its form for RegularLevel. IsMaximalFlow.eq_univ_of_proper and exists_unit_field have no twin and stay.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean, SCOPE, « the converse is not stated »",
+   "what": "« A product structure with Cauchy levels does not make C hyperbolic by itself » is unsupported, and false by hand; and the converse for the structure of this target is one line.",
+   "fix": "edits: the sentence is replaced, IsConeSplitting.isHyperbolic is added"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Flow.lean, dAt_eq",
+   "what": "Not used; it is rfl.",
+   "fix": "edits: removed"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean, TimeOrientation.exists_smooth_splitting",
+   "what": "The docstring does not say that the hypothesis is the global hyperbolicity of coneCausality, nor what it is for a C² metric.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold SingularSplit of lean-causal and this target",
+   "what": "Two level and flow modules in one wave.",
+   "fix": "one_module_for_both; for_the_master"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "Lorentz.IsConeSplitting.isHyperbolic (edits)",
+  "check_lean: isHyperbolic_iff_splits, splitting_of_globallyHyperbolic, splitting_of_isCkMetric_two; not in the edits"
+ ],
+ "for_the_author": [],
+ "for_the_master": [
+  "splitting_of_isCkMetric_two in check_lean is the smooth splitting theorem for a C² metric with the causality of the package. It could go beside T-loc-c0-smooth-cauchy-time, whose docstring says « the splitting is still a homeomorphism »: that sentence is outdated once this target is in.",
+  "RegularLevel.contMDiff_of_val belongs in Lorentz/Hypersurface/LevelSet.lean, as the REPORT says. It is not moved here: that file has many dependents.",
+  "kb row 0109 is anchored on the row of 0107; put 0108 before it if it comes after.",
+  "Write probe.log again after the graduation.",
+  "The temporary directory /tmp/aud20.2r6BQZ can be removed; it holds copies and links only."
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "old": "* The converse is not stated. A product structure with Cauchy levels does not make `C` hyperbolic by itself: a statement would name the function.",
+   "new": "* The converse is `IsConeSplitting.isHyperbolic`: a splitting whose first component is steep makes `C` hyperbolic. Nothing is stated for a product whose levels are Cauchy surfaces and whose first component is not asked to be steep."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "old": "no instance is written here, and nothing is said of\n  the singular lines being lines of the splitting.",
+   "new": "no instance is written here, and nothing is said of\n  the singular lines being lines of the splitting: that is `T-loc-singular-smooth-splitting`, in lean-causal, with another field."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "old": "| `ConeSplitting.Theorem` | **`ConePair.exists_smooth_splitting`**, `ConePair.exists_smooth_splitting_timelike`, `TimeOrientation.exists_smooth_splitting` |",
+   "new": "| `ConeSplitting.Theorem` | **`ConePair.exists_smooth_splitting`**, `ConePair.exists_smooth_splitting_timelike`, the converse `IsConeSplitting.isHyperbolic`, `TimeOrientation.exists_smooth_splitting` |"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "old": "* They cannot be asked to have their velocity in `C`: a closed cone field, hyperbolic and nowhere empty, may contain no continuous vector field.",
+   "new": "* They cannot be asked to have their velocity in `C`: a closed cone field, hyperbolic and nowhere empty, may contain no continuous vector field. For a pair whose open cones are nowhere empty this obstruction does not occur."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Flow.lean",
+   "old": "theorem dAt_eq (f : M → ℝ) (x : M) (v : TangentSpace 𝓘(ℝ, E) x) : Causal.dAt f (⟨x, v⟩ : TangentBundle 𝓘(ℝ, E) M) = mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) f x v := rfl\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+   "old": "* **`TimeOrientation.exists_smooth_splitting`**: a time-oriented continuous Lorentzian metric whose cone field is hyperbolic.",
+   "new": "* `IsConeSplitting.isHyperbolic`: the converse, by the steep first component.\n* **`TimeOrientation.exists_smooth_splitting`**: a time-oriented continuous Lorentzian metric whose cone field is hyperbolic."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+   "old": "omit [T2Space M] [SigmaCompactSpace M] in\n/-- Along a line of a splitting",
+   "new": "/-- **The converse**: a pair with a splitting has hyperbolic closed cones, since the first component is steep for a proper function (`Causal.IsSteep.isHyperbolic`). The cones may be empty. -/\ntheorem IsConeSplitting.isHyperbolic {P : Causal.ConePair E M} {Ω : Causal.OpenConeField E M} {R : RegularLevel E M K ∞} {ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, K)⟯ (ℝ × R.Carrier)}\n    (h : IsConeSplitting P Ω R ψ) : P.causal.IsHyperbolic := by\n  obtain ⟨hT, ρ, hρ, hprop, hs⟩ := h.steep\n  exact hs.isHyperbolic (hT.of_le (by simp)) (hρ.of_le (by simp)) hprop\n\nomit [T2Space M] [SigmaCompactSpace M] in\n/-- Along a line of a splitting"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+   "old": "and `T` a Cauchy time function for the causality of the cones (`TimeOrientation.coneCausality`). -/",
+   "new": "and `T` a Cauchy time function for the causality of the cones (`TimeOrientation.coneCausality`,\nwhose `≤` is by locally Lipschitz curves). The hypothesis says that this causality is globally hyperbolic (`Causal.ConePair.isHyperbolic_iff`); for a C² metric it is `τ.causality`. -/"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-cone-smooth-splitting/REPORT.json",
+   "old": "  \"contractible M diffeomorphic to a Euclidean space (p. 8)\",\n  \"a converse\"\n",
+   "new": "  \"contractible M diffeomorphic to a Euclidean space (p. 8)\"\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-cone-smooth-splitting/Probe.lean",
+   "old": "#print axioms IsConeSplitting.lt\n",
+   "new": "#print axioms IsConeSplitting.isHyperbolic\n#print axioms IsConeSplitting.lt\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "old": "import LorentzScaffold.ConeSplitting.Examples\n",
+   "new": "import Lorentz.ConeSplitting.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Examples.lean",
+   "old": "import LorentzScaffold.ConeSplitting.Theorem\n",
+   "new": "import Lorentz.ConeSplitting.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+   "old": "import LorentzScaffold.ConeSplitting.Level\n",
+   "new": "import Lorentz.ConeSplitting.Level\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Level.lean",
+   "old": "import LorentzScaffold.ConeSplitting.Flow\n",
+   "new": "import Lorentz.ConeSplitting.Flow\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-cone-smooth-splitting/Probe.lean",
+   "old": "import LorentzScaffold.ConeSplitting\n",
+   "new": "import Lorentz.ConeSplitting\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.MetricCone\n",
+   "new": "import Lorentz.MetricCone\nimport Lorentz.ConeSplitting\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.MetricCone`, `.*` |",
+   "new": "| `Lorentz.ConeSplitting`, `.*` | Bernard–Suhr 1512.08410, Corollary 1.8 (unmarked): a hyperbolic closed cone field, nowhere empty, on a smooth manifold gives a diffeomorphism `M ≅ ℝ × N`, `N = T⁻¹(0)` a smooth hypersurface, whose first component `T` is steep and a Cauchy time function, with Cauchy levels (`Causal.ConePair.exists_smooth_splitting`), and conversely (`IsConeSplitting.isHyperbolic`); the lines are timelike for any prescribed open cone field around the closed one, and for the pair itself if its open cones are nowhere empty, so for a continuous Lorentzian metric whose Lipschitz causality is globally hyperbolic (`TimeOrientation.exists_smooth_splitting`); they cannot be asked in the closed cones (`fork_no_causal_splitting`). Apart from cones: a smooth field without zeros along which a proper function has a bounded derivative is complete, and a complete flow of unit speed for `T` gives the product (`exists_diffeomorph_of_flow`). Not the splitting along the singular lines of a singular flat spacetime |\n| `Lorentz.MetricCone`, `.*` |"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |\n",
+   "new": "| [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |\n| [0109](entries/0109-a-smooth-product-from-a-time-function.md) | pattern | A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+   "to": "lean-lorentz/Lorentz/ConeSplitting.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Flow.lean",
+   "to": "lean-lorentz/Lorentz/ConeSplitting/Flow.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Level.lean",
+   "to": "lean-lorentz/Lorentz/ConeSplitting/Level.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/ConeSplitting/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Examples.lean",
+   "to": "lean-lorentz/Lorentz/ConeSplitting/Examples.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0109-a-smooth-product-from-a-time-function.md",
+   "content": "---\nid: 0109\ntitle: \"A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function\"\nkind: pattern\ncreated: 2026-12-28\n---\n- `T` smooth with `dT > 0` on an open cone field `Ω`, nowhere empty: `{v ∈ Ω, dT(v) = 1}` is convex, so `exists_contMDiffSection_forall_mem_convex_of_local` gives a smooth `V` in it; the local section is `FiberBundle.extend`, divided by `dT` (`exists_unit_field`). No metric and no gradient, and the lines are timelike by construction.\n- Complete without a Riemannian metric: if `T` is steep for a proper `ρ` on a closed field that contains `Ω`, then `|dρ(V)| ≤ 1`, so in a finite time a line stays in a compact set; a cluster point and a flow chart there prolong it (`IsMaximalFlow.eq_univ_of_proper`).\n- The product: the flow is smooth in both variables since `V` has no zero (`IsMaximalFlow.contMDiffAt`), and `x ↦ (T x, Φ(-T x, x))` is the diffeomorphism onto `ℝ × T⁻¹(0)` (`exists_diffeomorph_of_flow`). The level is `Lorentz.RegularLevel`; a map into it is smooth if it is so into `M` (`RegularLevel.contMDiff_of_val`).\n- Closed cones with an empty interior: take `Ω` inside a hyperbolic enlargement; any prescribed enlargement works, by intersection. The lines cannot be asked in the closed cones: a closed cone field is only upper semicontinuous and may contain no continuous vector field, as with two rays on the two sides of a line (`forkField`).\n- A product with a steep first component is hyperbolic again (`IsConeSplitting.isHyperbolic`): state both ways, it costs nothing.\n- lean-causal has the same two steps for a field given with its integral curves and a level of a function in slice charts (`T-loc-singular-smooth-splitting`, `Causal.SmoothSplit`); this package has them for `IsMaximalFlow` and `RegularLevel`. Do not write a third.\n- Lean: for smoothness on `X = ℝ × N`, give `ChartedSpace (ℝ × K) (ℝ × N)` by `letI := prodChartedSpace …`, after rewriting with `modelWithCornersSelf_prod`. With terms in a `TangentSpace`, `simp` may refuse for reasons of transparency: use `rw`, `exact` or a type ascription.\n"
+  }
+ ],
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves.",
+ "notes": [
+  "Every old occurs exactly once in the present files, and once when the lists are applied in order."
+ ],
+ "check_lean": "import Lorentz.ConeSplitting\nopen Set Module Lorentz\nopen scoped Manifold ContDiff\nuniverse u v\n\nvariable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] {M : Type v} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) 1 M] [IsManifold 𝓘(ℝ, E) ∞ M]\n  [T2Space M] [SigmaCompactSpace M]\n\n/-- Corollary 1.8 and its converse: a closed cone field, nowhere empty, is hyperbolic iff it splits. -/\ntheorem isHyperbolic_iff_splits {d : ℕ} (hd : finrank ℝ E = d + 1) (P : Causal.ConePair E M) (hne : ∀ x, (Causal.coneAt P.causal.carrier x).Nonempty) :\n    P.causal.IsHyperbolic ↔ ∃ (Ω : Causal.OpenConeField E M) (R : RegularLevel E M (EuclideanSpace ℝ (Fin d)) ∞) (ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin d))⟯ (ℝ × R.Carrier)),\n      P.causal.carrier ⊆ Ω.carrier ∧ IsConeSplitting P Ω R ψ := by\n  refine ⟨fun h ↦ ?_, fun ⟨_, _, _, _, h⟩ ↦ h.isHyperbolic⟩\n  obtain ⟨Ω, h1, -⟩ := h.exists_enlargement\n  obtain ⟨R, ψ, h2⟩ := P.exists_smooth_splitting (K := EuclideanSpace ℝ (Fin d)) hne h Ω h1 (by rw [finrank_euclideanSpace_fin, hd])\n  exact ⟨Ω, R, ψ, h1, h2⟩\n\n/-- A continuous metric whose Lipschitz causality is globally hyperbolic. -/\ntheorem splitting_of_globallyHyperbolic {d : ℕ} (hd : finrank ℝ E = d + 1) {g : Metric E M} (τ : TimeOrientation g) (h : τ.coneCausality.GloballyHyperbolic) :\n    ∃ (R : RegularLevel E M (EuclideanSpace ℝ (Fin d)) ∞) (ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin d))⟯ (ℝ × R.Carrier)),\n      τ.coneCausality.IsCauchyTimeFunction R.f ∧ (∀ x, (ψ x).1 = R.f x) ∧ ∀ n, ∀ s t : ℝ, s < t → τ.causality.lt ⊤ (ψ.symm (s, n)) (ψ.symm (t, n)) := by\n  obtain ⟨R, ψ, h1, h2⟩ := τ.exists_smooth_splitting (K := EuclideanSpace ℝ (Fin d)) ((Causal.ConePair.isHyperbolic_iff _ τ.conePair_nonempty).2 ⟨τ.conePair_isRegularCone, h⟩) (by rw [finrank_euclideanSpace_fin, hd])\n  exact ⟨R, ψ, h1.isCauchy, h1.time, h2⟩\n\n/-- A C² metric, with the causality of the package. -/\ntheorem splitting_of_isCkMetric_two [IsManifold 𝓘(ℝ, E) 3 M] {d : ℕ} (hd : finrank ℝ E = d + 1) {g : Metric E M} (hg : g.IsCkMetric 2) (τ : TimeOrientation g) (h : τ.causality.GloballyHyperbolic) :\n    ∃ (R : RegularLevel E M (EuclideanSpace ℝ (Fin d)) ∞) (ψ : M ≃ₘ^∞⟮𝓘(ℝ, E), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, EuclideanSpace ℝ (Fin d))⟯ (ℝ × R.Carrier)),\n      τ.causality.IsCauchyTimeFunction R.f ∧ (∀ x, (ψ x).1 = R.f x) ∧ ∀ n, ∀ s t : ℝ, s < t → τ.causality.lt ⊤ (ψ.symm (s, n)) (ψ.symm (t, n)) := by\n  have e := TimeOrientation.causality_eq_coneCausality hg τ\n  obtain ⟨R, ψ, h1, h2, h3⟩ := splitting_of_globallyHyperbolic hd τ (e ▸ h)\n  exact ⟨R, ψ, e ▸ h1, h2, h3⟩\n\n#print axioms isHyperbolic_iff_splits\n#print axioms splitting_of_isCkMetric_two\n",
+ "scope": "git status: only the five files and the campaign directory of the target; SmoothCauchyTime, SingularSplit, the lean-gx files and roadmap/roadmap.toml are of other work.",
+ "not_run": "make check of the package."
+}

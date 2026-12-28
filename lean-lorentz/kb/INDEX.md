@@ -113,3 +113,5 @@ older entries (the docstring contract is its `0006`; weakest hypotheses `0007`; 
 | [0105](entries/0105-a-distance-made-large-by-a-change-of-time.md) | pattern | A distance made large by a change of time: no geodesic of the fibre, no regularity of the scale factor |
 | [0106](entries/0106-two-notions-of-inextendible.md) | pattern | Two notions of inextendible: prove the one with the class of the metric as a parameter, then transfer |
 | [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |
+| [0108](entries/0108-smooth-cauchy-time-functions-of-a-metric.md) | pattern | Smooth Cauchy time functions of a metric, and which causal curves |
+| [0109](entries/0109-a-smooth-product-from-a-time-function.md) | pattern | A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function |

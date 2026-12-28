@@ -7,7 +7,7 @@ import Lorentz.SmoothGeroch.Examples
 # Geroch's theorem for Lorentzian manifolds: (i) ⇒ (ii) and the splitting
 
 Programme target T-loc-smooth-geroch-splitting (`programme/roadmap.toml`; layer 3, model `smooth-lorentz`). Source: ETT, `papers/ett/legacy/labeled/ETT.tex`, `theo:geroch_mr`, `:1002–1008`.
-**No label is marked**: (ii) ⇒ (i) is not here.
+**No label is marked**: (ii) ⇒ (i) is not here. The Cauchy surfaces here are topological; smooth spacelike ones are in `Lorentz.SmoothCauchyTime`.
 
 | module | what |
 |---|---|

@@ -1,0 +1,71 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-cone-smooth-splitting",
+ "files": [
+  "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Flow.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Level.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Theorem.lean",
+  "lean-lorentz/scaffold/LorentzScaffold/ConeSplitting/Examples.lean"
+ ],
+ "probes": [
+  "lean-lorentz/campaign/T-cone-smooth-splitting/Probe.lean",
+  "lean-lorentz/campaign/T-cone-smooth-splitting/probe.log"
+ ],
+ "builds": "after the pin bump to 20b822a5: flock /tmp/lean-lorentz.build.lock, taskset -c 0-11 lake build LorentzScaffold.ConeSplitting: success, 3757 jobs, no warning in the new files",
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "marks": "none: arXiv 1512.08410 is not ledgered",
+ "definitions": {
+  "IsConeSplitting P Omega R psi": "psi : M -> R x N a C^infinity diffeomorphism, N = T^-1(0) = R.Carrier, first component T = R.f, smooth and steep for a smooth proper rho, a Cauchy time function of P with Cauchy levels; the velocity of every line t -> psi^-1(t,n) is in the open cone field Omega",
+  "zeroLevel": "T^-1(0) as a Lorentz.RegularLevel",
+  "forkField": "on the plane: the ray of (1,1) for x > 0, of (1,-1) for x < 0, the cone |w| <= dt at x = 0"
+ },
+ "statements": {
+  "Causal.ConePair.exists_smooth_splitting": "Corollary 1.8: closed cones hyperbolic, nowhere empty; Omega any open cone field containing them",
+  "Causal.ConePair.exists_smooth_splitting_timelike": "lines timelike for the pair, if its open cones are nowhere empty",
+  "TimeOrientation.exists_smooth_splitting": "for a time-oriented continuous Lorentzian metric with a hyperbolic cone field",
+  "exists_isConeSplitting": "the common form: P and Omega inside a hyperbolic field C'",
+  "exists_unit_field": "a smooth V in Omega with dT(V) = 1, by a partition of unity",
+  "IsMaximalFlow.eq_univ_of_proper": "the flow is complete if |d rho(V)| <= 1 for a proper rho",
+  "exists_diffeomorph_of_flow": "the product structure of a complete flow with dT(V) = 1",
+  "RegularLevel.contMDiff_of_val": "smooth into a level iff smooth into M",
+  "fork_no_causal_splitting": "no diffeomorphism of the plane onto a product R x N, N any smooth manifold, has all its lines in the fork field"
+ },
+ "what_N_is": "The pinned mathlib has no regular value theorem. N is Lorentz.RegularLevel.Carrier (strict, Lorentz.Hypersurface.LevelSet): the subtype T^-1(0), charted on K with dim K + 1 = dim M, the inclusion a smooth immersion and an embedding.",
+ "the_lines": "The source takes grad(tau)/|grad(tau)|^2, not causal in general, and claims nothing of the lines. True: timelike for the pair when its open cones are nowhere empty; timelike for any prescribed open enlargement in general; causal for C itself cannot be asked (fork_no_causal_splitting).",
+ "against_the_print": [
+  "Completeness by a proper function rho in place of a complete Riemannian metric; no metric is used.",
+  "« Steep » is Causal.IsSteep; its comparison with the printed notion is by hand, in Causal.Cone.Time.Steep.",
+  "The Probe derives the printed statement: N, psi, and a steep first component."
+ ],
+ "instances": [
+  "slope_splitting: Minkowski's cones on R x F",
+  "fork_splitting: a field with empty interior off a line splits, with lines in |w| < 2 dt",
+  "fork_no_causal_splitting: it has no splitting along causal lines"
+ ],
+ "findings": [],
+ "findings_note": "Corollary 1.8 is right as printed. The gradient field is not causal, and the paper does not say it is.",
+ "questions": [],
+ "not_proved": [
+  "the singular flat spacetimes: covered when their closed cones are hyperbolic in the smooth structure of the cone field, no instance written, nothing on the singular lines being lines of the splitting",
+  "contractible M diffeomorphic to a Euclidean space (p. 8)"
+ ],
+ "consumers_need": [],
+ "changes_wanted_elsewhere": [
+  "at graduation, exists_diffeomorph_of_flow and RegularLevel.contMDiff_of_val do not use cones and could serve elsewhere; RegularLevel.contMDiff_of_val belongs in Hypersurface.LevelSet"
+ ],
+ "kb_proposals": [
+  {
+   "number": "0109",
+   "title": "A smooth product structure from a time function: glue the field in the open cones, complete it with a proper function",
+   "text": "Given T smooth with dT > 0 on an open cone field Omega, nowhere empty: {v in Omega, dT(v) = 1} is convex, so exists_contMDiffSection_forall_mem_convex_of_local gives a smooth V in it (local section: FiberBundle.extend, divided by dT). No metric and no gradient, and the lines are timelike by construction. If T is steep for a proper rho on a closed field that contains Omega, |d rho(V)| <= 1, so in a finite time a line stays in a compact set; a cluster point and a flow chart there prolong it (IsMaximalFlow.eq_univ_of_proper). The flow is smooth in both variables since V has no zero (IsMaximalFlow.contMDiffAt), and x -> (T x, Phi(-T x, x)) is the diffeomorphism onto R x T^-1(0); the level is Lorentz.RegularLevel, and a map into it is smooth if it is so into M. For closed cones with an empty interior take Omega inside a hyperbolic enlargement: any prescribed one works, by intersection. The lines cannot be asked in the closed cones: a closed cone field is only upper semicontinuous and may contain no continuous vector field (two rays on the two sides of a line). Lean: for smoothness on X = R x N, give ChartedSpace (R x K) (R x N) by letI := prodChartedSpace, after rewriting with modelWithCornersSelf_prod."
+  }
+ ],
+ "notes": "Lean: with TangentSpace-valued terms, simp may refuse for reasons of transparency; use rw, exact, or a type ascription."
+}

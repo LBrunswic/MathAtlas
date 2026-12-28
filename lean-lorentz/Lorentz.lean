@@ -112,3 +112,5 @@ import Lorentz.SmoothGeroch
 import Lorentz.SmoothCauchyCausal
 import Lorentz.CausalBubble
 import Lorentz.MetricCone
+import Lorentz.ConeSplitting
+import Lorentz.SmoothCauchyTime

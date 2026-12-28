@@ -389,11 +389,10 @@ theorem IsPiecewiseTimelike.continuousOn (hn : n ≠ 0) (h : τ.IsPiecewiseTimel
   rcases le_total x t with h1 | h1
   exacts [.inl ⟨hx, h1⟩, .inr ⟨hx, h1⟩]
 
-/-- **An inextendible timelike curve is an inextensible causal curve of ETT**: a strict extension would give
-it an end point. -/
-theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibleTimelike n W I c) :
-    τ.causality.Inextensible W I c := by
-  refine ⟨h.causalCurveIn hn h.mapsTo h.nonempty, ?_⟩
+/-- **A causal curve without end point is inextensible**, for every causality: a strict extension would give it an end point. -/
+theorem inextensible_of_not_isEnd {X : Type*} [TopologicalSpace X] {C : Causal.Causality X} {W : Opens X} {I : Set ℝ} {c : ℝ → X}
+    (hc : C.CausalCurveIn W I c) (h1 : ∀ y ∈ W, ¬ IsFutureEnd I c y) (h2 : ∀ y ∈ W, ¬ IsPastEnd I c y) : C.Inextensible W I c := by
+  refine ⟨hc, ?_⟩
   rintro ⟨I', c', hc', ⟨φ, hφ, hφI, hφo, hφc⟩, t', ht', hnew⟩
   have hcont : ContinuousOn c' I' := by
     intro r hr
@@ -401,8 +400,7 @@ theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibl
     have hL : ContinuousWithinAt c' (I' ∩ Iic r) r := by
       by_cases h0 : ∃ q ∈ I', q < r
       · obtain ⟨q, hq, hqr⟩ := h0
-        have h1 := Causal.CurveOn.continuousOn τ.causality.isRelFamily_le (hr' q hq r hr) r
-          ⟨hqr.le, le_rfl⟩
+        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' q hq r hr) r ⟨hqr.le, le_rfl⟩
         refine h1.mono_of_mem_nhdsWithin ?_
         filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hqr)] with x hx hx'
         exact ⟨le_of_lt hx', hx.2⟩
@@ -411,8 +409,7 @@ theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibl
     have hR : ContinuousWithinAt c' (I' ∩ Ici r) r := by
       by_cases h0 : ∃ q ∈ I', r < q
       · obtain ⟨q, hq, hqr⟩ := h0
-        have h1 := Causal.CurveOn.continuousOn τ.causality.isRelFamily_le (hr' r hr q hq) r
-          ⟨le_rfl, hqr.le⟩
+        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' r hr q hq) r ⟨le_rfl, hqr.le⟩
         refine h1.mono_of_mem_nhdsWithin ?_
         filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hqr)] with x hx hx'
         exact ⟨hx.2, le_of_lt hx'⟩
@@ -427,23 +424,22 @@ theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibl
     obtain ⟨⟨t₁, ht₁, h1⟩, t₂, ht₂, h2⟩ := hcon
     obtain ⟨t, ht, htt⟩ := hφo.out (mem_image_of_mem φ ht₂) (mem_image_of_mem φ ht₁) ⟨h2, h1⟩
     exact hnew t ht (by rw [← htt]; exact hφc t ht)
-  obtain ⟨t₀, ht₀⟩ := h.nonempty
+  obtain ⟨t₀, ht₀⟩ := hc.nonempty
   rcases hside with hs | hs
-  · -- the new point is above: a future end point
-    have hbdd : BddAbove (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩
+  · have hbdd : BddAbove (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩
     have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩
     set b := sSup (φ '' I)
     have hub : ∀ t ∈ I, φ t ≤ b := fun t ht ↦ le_csSup hbdd (mem_image_of_mem φ ht)
     have hbI : b ∈ I' := hc'.ordConnected.out (hφI ht₀) ht'
       ⟨hub t₀ ht₀, csSup_le hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le)⟩
-    refine h.not_isFutureEnd (c' b) (hc'.mem hbI) fun O hO ↦ ?_
-    obtain ⟨ε, hε, h3⟩ := Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)
+    refine h1 (c' b) (hc'.mem hbI) fun O hO ↦ ?_
+    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)
     obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_lt_csSup hne (show b - ε < sSup (φ '' I) by
       change b - ε < b; linarith)
     refine ⟨t, ht, fun s hs hts ↦ ?_⟩
     rw [← hφc s hs]
     refine h3 ⟨?_, hφI hs⟩
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]
     exact ⟨by linarith [hφ.monotoneOn ht hs hts], by linarith [hub s hs]⟩
   · have hbdd : BddBelow (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩
     have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩
@@ -451,15 +447,21 @@ theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibl
     have hub : ∀ t ∈ I, b ≤ φ t := fun t ht ↦ csInf_le hbdd (mem_image_of_mem φ ht)
     have hbI : b ∈ I' := hc'.ordConnected.out ht' (hφI ht₀)
       ⟨le_csInf hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le), hub t₀ ht₀⟩
-    refine h.not_isPastEnd (c' b) (hc'.mem hbI) fun O hO ↦ ?_
-    obtain ⟨ε, hε, h3⟩ := Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)
+    refine h2 (c' b) (hc'.mem hbI) fun O hO ↦ ?_
+    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)
     obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_csInf_lt hne (show sInf (φ '' I) < b + ε by
       change b < b + ε; linarith)
     refine ⟨t, ht, fun s hs hts ↦ ?_⟩
     rw [← hφc s hs]
     refine h3 ⟨?_, hφI hs⟩
-    rw [Metric.mem_ball, Real.dist_eq, abs_lt]
+    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]
     exact ⟨by linarith [hub s hs], by linarith [hφ.monotoneOn hs ht hts]⟩
+
+/-- **An inextendible timelike curve is an inextensible causal curve of ETT**: a strict extension would give
+it an end point. -/
+theorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibleTimelike n W I c) :
+    τ.causality.Inextensible W I c :=
+  inextensible_of_not_isEnd (h.causalCurveIn hn h.mapsTo h.nonempty) h.not_isFutureEnd h.not_isPastEnd
 
 /-- **A Cauchy surface of ETT is one for timelike curves**, of every class. -/
 theorem isTimelikeCauchyOn_of_isCauchySurfaceOn (hn : n ≠ 0) {S : Set M}

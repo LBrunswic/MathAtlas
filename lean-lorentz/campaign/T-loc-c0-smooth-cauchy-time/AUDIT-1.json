@@ -1,0 +1,265 @@
+{
+ "target": "T-loc-c0-smooth-cauchy-time",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "theo:geroch_mr",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unmarked, partial. (i) ⇒ (ii) and the homeomorphism, for a locally Lipschitz metric, time-oriented, on a smooth Hausdorff second countable manifold. (ii) ⇒ (i) is not there. Citing it in the ledger waits on OQ-198."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.SmoothCauchyTime: success, 3816 jobs (up to date, replayed). Then in /tmp/aud-sct, with the lists applied: the five files at their final module names, Lorentz/ExtendIsometry/TimelikeCurves.lean, the two SmoothGeroch files and the root Lorentz.lean (no name clash), all with warningAsError; the probe (20 declarations); check_lean; 119 declarations of the new modules and of TimelikeCurves, standard axioms. The strict modules downstream of TimelikeCurves were not rebuilt; its statements do not change."
+ },
+ "checks": {
+  "continuous metric, D": "exists_isSmoothCauchyTime_cone: finite dimension, Hausdorff, second countable, manifold of class C^n, 1 ≤ n ≤ ∞, g continuous. D is globally hyperbolic (causal, compact J(p, q)) iff the cone field is hyperbolic, as the open cones are nowhere empty and the closed ones regular; then Theorem 3 of Bernard and Suhr with a proper ρ. The conclusion has all that is claimed, Cauchy for D in ETT's sense (inextensible curves of ≤_D).",
+  "gradient": "At each point g is non-degenerate, so dT = g(w, ·). If w were null, w ∈ ker dT would be causal; if spacelike, T₀ - (dT(T₀)/g(w,w)) w would be a timelike vector of the kernel; both excluded by dT > 0 on the causal vectors. dT(T₀) > 0 gives w past-directed. No regularity of g is used.",
+  "levels, in which sense": "Metric.IsSpacelikeHypersurface: ι is C¹, injective, dim S + 1 = dim M, ι^*g positive definite at each point. IsEmbeddedHypersurface: S a smooth manifold, ι C^∞, a topological embedding, an immersion. `level` gives both for one ι whose image is {T = s}, and this image is a Cauchy surface of the same causality. Each level is non-empty as a Cauchy surface when M is not empty.",
+  "locally Lipschitz, C = D": "Derived again. C globally hyperbolic: causal with a closed ≤. So strongly causal, with arbitrarily small open V that contain the diamonds of their points. If a ≤_D b in V, push-up puts (a, b) in the closure of ≪_V, so a ≤_C b in M by closedness; a causal curve of C from a to b stays in V, so a ≤_C b in V. Agreement on a basis gives equality on every open set, by gluing. The converse, with D globally hyperbolic, C is iff C = D, is trivial, and stated as such.",
+  "the case left open": "Continuous, C globally hyperbolic. I found neither a proof nor a counterexample. The argument above needs ≤_D in the closure of ≤_C, for which push-up is used; push-up fails below Lipschitz, but that alone refutes nothing: it fails for the bubbling metric, where C = D. The relaxation theorems of Filippov and Ważewski need a Lipschitz field too. By hand, for Hölder metrics C = D (Lange, Lytchak, Sämann, Proposition 1.3), so a counterexample must be sought among metrics that are not Hölder. Rightly reported as not treated.",
+  "the spiral, D": "By hand: |A_z - 1| ≤ 2/log 2, A_z⁻¹ = 2 - A_z, so |v| ≤ K |A_z v| ≤ K dt(v) on the causal vectors, K = 1 + 2/log 2. With ρ = √(1 + t² + |z|²), proper, |dρ(v)| ≤ |dt(v)| + |v| ≤ (1 + K) dt(v) = dT(v). So T = (1 + K) t is steep for ρ and D is globally hyperbolic.",
+  "the spiral, C": "C is causal, as D is. Its ≤ is not closed, by the counterexample of Lorentz.MetricCone, while global hyperbolicity closes ≤; so some diamond is not compact (check_lean). The slice: the half t < 0 of the spiral is a curve of C; a strict extension would have the origin after (-1, c(-1)) in ≤_C; the symmetry p ↦ -p would then join the two ends of the spiral, which is excluded. Extension to the past fails because t is not bounded below. So the half is inextensible and does not meet {t = 0}.",
+  "stability": "One open cone field Ω that contains the causal cones and one T, for every time-oriented continuous metric with causal vectors in Ω, narrower or wider. Ω and T are chosen before the metric. By hand, and said: that metrics with strictly wider cones in Ω exist, g - ε g(∂, ·)², which is right since g(∂, v) ≠ 0 for causal v.",
+  "Sbierski, Definition 2.12": "HasCauchyHypersurface: a smooth embedded hypersurface met once by every inextendible timelike curve, smooth by pieces. Dimension at least 2 is asked, as isCauchyHypersurface_iff needs it. No spacelike condition in the definition; the one built is spacelike. The spiral metric has one: his notion sees the timelike curves only, and ≪ is the same for C and D.",
+  "geroch_mr_smooth against ETT.tex:1002-1009": "(i) ⇒ (ii) and M ≅ Σ × ℝ for the levels of T. It adds to geroch_mr_of_isLocallyLipschitz: T is C^∞ with timelike gradient, Σ is smooth, embedded, spacelike. It asks a C^∞ manifold where the other asks C². No mark; right, (ii) ⇒ (i) is missing.",
+  "against Bernal and Sánchez, C² metrics": "Theirs, in what is claimed: a Cauchy temporal function (smooth, past-directed timelike gradient, Cauchy levels) and a smooth spacelike Cauchy hypersurface. Not here: the smooth orthogonal splitting; T with a given spacelike Cauchy hypersurface as a level. Their papers were not re-read; the comparison is from knowledge.",
+  "instances": "Minkowski space, closed FLRW with a = t over S³ (both smooth, for C) and the spiral metric (only continuous, for D). No instance of a locally Lipschitz metric that is not C².",
+  "docstrings": "True but for the findings. The table of the three classes is right."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean, header",
+   "what": "The time function is written (t, z) ↦ K t; the theorem has (1 + K) t.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean, header",
+   "what": "« Below the locally Lipschitz class global hyperbolicity depends on the choice » is wider than what is proved: one metric, only continuous. For Hölder metrics C = D by hand.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean, geroch_mr_smooth; scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "what": "« The theorem of Bernal and Sánchez, first half » does not say which half, and « the theorem is that of Bernal and Sánchez » says too much: their smooth orthogonal splitting and the T adapted to a given Cauchy hypersurface are not here. The second was not in the SCOPE.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SmoothCauchyTime.lean, SCOPE",
+   "what": "The case left open (g continuous, C globally hyperbolic) was in a table only. Added to the SCOPE, with what would suffice.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/LorentzScaffold/SmoothCauchyTime/Level.lean, inextensible_of_not_isEnd",
+   "what": "About 60 lines repeat the proof of IsInextendibleTimelike.inextensible (Lorentz/ExtendIsometry/TimelikeCurves.lean). The REPORT discloses it.",
+   "fix": "graduation: the general lemma moves to that strict file, where the old one becomes its corollary; same names, same statements"
+  },
+  {
+   "severity": "minor",
+   "where": "Lorentz/SmoothGeroch.lean, Lorentz/SmoothGeroch/Theorem.lean",
+   "what": "They do not say where the smooth hypersurfaces are.",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-cone-metric-instance/AUDIT-1.json, for_the_author (my own audit, committed)",
+   "what": "A by-hand remark there is FALSE: that for the spiral metric every inextensible curve of C meets the slices t = const once, so that a C⁰ metric could have a Cauchy surface for C and not be globally hyperbolic. I took the half of the spiral before the axis to be extensible. It is not for C: its limit, the origin, is not after its points in ≤ of C. Spiral.spiral_half_inextensible and spiral_slice_not_isCauchySurface refute the remark. It was in no edit, register, kb entry or evidence of that audit.",
+   "fix": "for_the_master"
+  }
+ ],
+ "oq_evidence": {
+  "row": "OQ-180",
+  "text": "Evidence (2026-12-28, T-loc-c0-smooth-cauchy-time, audited). For a locally Lipschitz metric that is globally hyperbolic for the C¹ `≤`, the two `≤` are equal. For a continuous metric global hyperbolicity can depend on the choice: the spiral metric has it with Lipschitz curves, not with C¹ ones, and {t = 0} is a Cauchy surface for the first only. This supports (b).",
+  "words": 60
+ },
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "old": "(`Causal.Cone.Time.Theorem`, `Causal.Cone.Stable`), for the cone field of a metric. For smooth metrics the theorem is that of Bernal and Sánchez.\n",
+   "new": "(`Causal.Cone.Time.Theorem`, `Causal.Cone.Stable`), for the cone field of a metric. For smooth metrics the existence of a smooth Cauchy time function with\ntimelike gradient, and so of smooth spacelike Cauchy hypersurfaces, is due to A. N. Bernal and M. Sánchez (2003, 2005; not used here).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "old": "  (`IsSmoothCauchyTime`). Its gradient is timelike and past-directed (`IsSmoothCauchyTime.exists_hasGradient`); each level is a smooth embedded\n  spacelike hypersurface (`IsSmoothCauchyTime.level`).\n",
+   "new": "  (`IsSmoothCauchyTime`). Its gradient is timelike and past-directed (`IsSmoothCauchyTime.exists_hasGradient`); each level is a smooth embedded\n  spacelike hypersurface (`IsSmoothCauchyTime.level`): the image of a C^∞ embedding `ι` of a smooth manifold of dimension `dim M - 1`, with `ι^* g`\n  positive definite at every point.\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "old": "* **The smooth product** `M ≅ S × ℝ` with `g = -β dt² + h_t` is not here.\n",
+   "new": "* Of the theorems of Bernal and Sánchez, not here: **the smooth product** `M ≅ S × ℝ`, orthogonal, with `g = -β dt² + h_t`; a `T` one of whose\n  levels is a given smooth spacelike Cauchy hypersurface.\n* **`g` continuous and not locally Lipschitz, `C` globally hyperbolic: not decided here.** It would be enough that `≤` of `D` is in the closure of `≤` of\n  `C`. For a locally Lipschitz metric push-up gives it. By hand, `C = D` for a Hölder metric too, from Lange, Lytchak and Sämann, arXiv 2009.08834,\n  Proposition 1.3, so the question is about metrics that are not Hölder.\n* `TimeOrientation.IsCauchyTime` (`Lorentz.ChartTwoEnds.Slices`) is another notion: `T` positive, with levels met once by the timelike curves. In\n  dimension at least 2, `exp ∘ T` is one, for the `T` here (by hand).\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "old": "* No other Cauchy surface than the levels of `T` is made smooth.\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean",
+   "old": "/-- **The theorem of Bernal and Sánchez, first half, for a locally Lipschitz metric and the causality of the package**: a globally hyperbolic\nLorentzian manifold has a smooth Cauchy time function with past-directed timelike gradient; each of its levels is a smooth embedded spacelike\nhypersurface, a Cauchy surface, and `M` is homeomorphic to its product with `ℝ`. -/",
+   "new": "/-- **Smooth Cauchy time functions and smooth spacelike Cauchy hypersurfaces (Bernal and Sánchez), for a locally Lipschitz metric and the causality of\nthe package**: a globally hyperbolic Lorentzian manifold has a smooth Cauchy time function with past-directed timelike gradient; each of its levels is a\nsmooth embedded spacelike hypersurface, a Cauchy surface, and `M` is homeomorphic to its product with `ℝ`. Their smooth orthogonal product is not here. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean",
+   "old": "`D` is globally hyperbolic and `(t, z) ↦ K t`\n  is a smooth Cauchy time function.",
+   "new": "`D` is globally hyperbolic and `(t, z) ↦ (1 + K) t`,\n  `K = 1 + 2 / log 2`, is a smooth Cauchy time function."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean",
+   "old": "is not globally hyperbolic.** So below\n  the locally Lipschitz class global hyperbolicity depends on the choice of the causal curves (OQ-180).",
+   "new": "is not globally hyperbolic.** So for a\n  metric that is only continuous global hyperbolicity can depend on the choice of the causal curves (OQ-180)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean",
+   "old": "* `Spiral.spiral_slice_not_isCauchySurface`: the slice `{t = 0}` is a Cauchy surface of `D`, and not of `C`.\n",
+   "new": "* `Spiral.spiral_slice_not_isCauchySurface`: the slice `{t = 0}` is a Cauchy surface of `D`, and not of `C`. The half `t < 0` of the spiral converges to the\n  origin, which is not after its points in `≤` of `C`; so it is an inextensible curve of `C` that does not meet the slice.\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "old": "import LorentzScaffold.SmoothCauchyTime.Order\nimport LorentzScaffold.SmoothCauchyTime.Level\nimport LorentzScaffold.SmoothCauchyTime.Theorem\nimport LorentzScaffold.SmoothCauchyTime.Examples\n",
+   "new": "import Lorentz.SmoothCauchyTime.Order\nimport Lorentz.SmoothCauchyTime.Level\nimport Lorentz.SmoothCauchyTime.Theorem\nimport Lorentz.SmoothCauchyTime.Examples\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Level.lean",
+   "old": "import LorentzScaffold.SmoothCauchyTime.Order\n",
+   "new": "import Lorentz.SmoothCauchyTime.Order\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean",
+   "old": "import LorentzScaffold.SmoothCauchyTime.Level\n",
+   "new": "import Lorentz.SmoothCauchyTime.Level\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean",
+   "old": "listed in `LorentzScaffold.SmoothCauchyTime`",
+   "new": "listed in `Lorentz.SmoothCauchyTime`"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean",
+   "old": "import LorentzScaffold.SmoothCauchyTime.Theorem\n",
+   "new": "import Lorentz.SmoothCauchyTime.Theorem\n"
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-c0-smooth-cauchy-time/Probe.lean",
+   "old": "import LorentzScaffold.SmoothCauchyTime\n",
+   "new": "import Lorentz.SmoothCauchyTime\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Level.lean",
+   "old": "/-- **A causal curve without end point is inextensible**, for every causality: a strict extension would give it an end point. It is the argument of\n`IsInextendibleTimelike.inextensible`, for a causality that need not be that of the package. -/\ntheorem inextensible_of_not_isEnd {X : Type*} [TopologicalSpace X] {C : Causality X} {W : Opens X} {I : Set ℝ} {c : ℝ → X}\n    (hc : C.CausalCurveIn W I c) (h1 : ∀ y ∈ W, ¬ IsFutureEnd I c y) (h2 : ∀ y ∈ W, ¬ IsPastEnd I c y) : C.Inextensible W I c := by\n  refine ⟨hc, ?_⟩\n  rintro ⟨I', c', hc', ⟨φ, hφ, hφI, hφo, hφc⟩, t', ht', hnew⟩\n  have hcont : ContinuousOn c' I' := by\n    intro r hr\n    have hr' := hc'.curve\n    have hL : ContinuousWithinAt c' (I' ∩ Iic r) r := by\n      by_cases h0 : ∃ q ∈ I', q < r\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' q hq r hr) r ⟨hqr.le, le_rfl⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hqr)] with x hx hx'\n        exact ⟨le_of_lt hx', hx.2⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm hx.2 (h0 x hx.1)\n    have hR : ContinuousWithinAt c' (I' ∩ Ici r) r := by\n      by_cases h0 : ∃ q ∈ I', r < q\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' r hr q hq) r ⟨le_rfl, hqr.le⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hqr)] with x hx hx'\n        exact ⟨hx.2, le_of_lt hx'⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm (h0 x hx.1) hx.2\n    refine (hL.union hR).mono fun x hx ↦ ?_\n    rcases le_total x r with h1 | h1\n    exacts [.inl ⟨hx, h1⟩, .inr ⟨hx, h1⟩]\n  have hside : (∀ t ∈ I, φ t < t') ∨ ∀ t ∈ I, t' < φ t := by\n    by_contra hcon\n    push Not at hcon\n    obtain ⟨⟨t₁, ht₁, h1⟩, t₂, ht₂, h2⟩ := hcon\n    obtain ⟨t, ht, htt⟩ := hφo.out (mem_image_of_mem φ ht₂) (mem_image_of_mem φ ht₁) ⟨h2, h1⟩\n    exact hnew t ht (by rw [← htt]; exact hφc t ht)\n  obtain ⟨t₀, ht₀⟩ := hc.nonempty\n  rcases hside with hs | hs\n  · have hbdd : BddAbove (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sSup (φ '' I)\n    have hub : ∀ t ∈ I, φ t ≤ b := fun t ht ↦ le_csSup hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out (hφI ht₀) ht'\n      ⟨hub t₀ ht₀, csSup_le hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le)⟩\n    refine h1 (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_lt_csSup hne (show b - ε < sSup (φ '' I) by\n      change b - ε < b; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hφ.monotoneOn ht hs hts], by linarith [hub s hs]⟩\n  · have hbdd : BddBelow (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sInf (φ '' I)\n    have hub : ∀ t ∈ I, b ≤ φ t := fun t ht ↦ csInf_le hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out ht' (hφI ht₀)\n      ⟨le_csInf hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le), hub t₀ ht₀⟩\n    refine h2 (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_csInf_lt hne (show sInf (φ '' I) < b + ε by\n      change b < b + ε; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hub s hs], by linarith [hφ.monotoneOn hs ht hts]⟩\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/Lorentz/ExtendIsometry/TimelikeCurves.lean",
+   "old": "/-- **An inextendible timelike curve is an inextensible causal curve of ETT**: a strict extension would give\nit an end point. -/\ntheorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibleTimelike n W I c) :\n    τ.causality.Inextensible W I c := by\n  refine ⟨h.causalCurveIn hn h.mapsTo h.nonempty, ?_⟩\n  rintro ⟨I', c', hc', ⟨φ, hφ, hφI, hφo, hφc⟩, t', ht', hnew⟩\n  have hcont : ContinuousOn c' I' := by\n    intro r hr\n    have hr' := hc'.curve\n    have hL : ContinuousWithinAt c' (I' ∩ Iic r) r := by\n      by_cases h0 : ∃ q ∈ I', q < r\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn τ.causality.isRelFamily_le (hr' q hq r hr) r\n          ⟨hqr.le, le_rfl⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hqr)] with x hx hx'\n        exact ⟨le_of_lt hx', hx.2⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm hx.2 (h0 x hx.1)\n    have hR : ContinuousWithinAt c' (I' ∩ Ici r) r := by\n      by_cases h0 : ∃ q ∈ I', r < q\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn τ.causality.isRelFamily_le (hr' r hr q hq) r\n          ⟨le_rfl, hqr.le⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hqr)] with x hx hx'\n        exact ⟨hx.2, le_of_lt hx'⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm (h0 x hx.1) hx.2\n    refine (hL.union hR).mono fun x hx ↦ ?_\n    rcases le_total x r with h1 | h1\n    exacts [.inl ⟨hx, h1⟩, .inr ⟨hx, h1⟩]\n  have hside : (∀ t ∈ I, φ t < t') ∨ ∀ t ∈ I, t' < φ t := by\n    by_contra hcon\n    push Not at hcon\n    obtain ⟨⟨t₁, ht₁, h1⟩, t₂, ht₂, h2⟩ := hcon\n    obtain ⟨t, ht, htt⟩ := hφo.out (mem_image_of_mem φ ht₂) (mem_image_of_mem φ ht₁) ⟨h2, h1⟩\n    exact hnew t ht (by rw [← htt]; exact hφc t ht)\n  obtain ⟨t₀, ht₀⟩ := h.nonempty\n  rcases hside with hs | hs\n  · -- the new point is above: a future end point\n    have hbdd : BddAbove (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sSup (φ '' I)\n    have hub : ∀ t ∈ I, φ t ≤ b := fun t ht ↦ le_csSup hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out (hφI ht₀) ht'\n      ⟨hub t₀ ht₀, csSup_le hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le)⟩\n    refine h.not_isFutureEnd (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_lt_csSup hne (show b - ε < sSup (φ '' I) by\n      change b - ε < b; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hφ.monotoneOn ht hs hts], by linarith [hub s hs]⟩\n  · have hbdd : BddBelow (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sInf (φ '' I)\n    have hub : ∀ t ∈ I, b ≤ φ t := fun t ht ↦ csInf_le hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out ht' (hφI ht₀)\n      ⟨le_csInf hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le), hub t₀ ht₀⟩\n    refine h.not_isPastEnd (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_csInf_lt hne (show sInf (φ '' I) < b + ε by\n      change b < b + ε; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hub s hs], by linarith [hφ.monotoneOn hs ht hts]⟩\n\n",
+   "new": "/-- **A causal curve without end point is inextensible**, for every causality: a strict extension would give it an end point. -/\ntheorem inextensible_of_not_isEnd {X : Type*} [TopologicalSpace X] {C : Causal.Causality X} {W : Opens X} {I : Set ℝ} {c : ℝ → X}\n    (hc : C.CausalCurveIn W I c) (h1 : ∀ y ∈ W, ¬ IsFutureEnd I c y) (h2 : ∀ y ∈ W, ¬ IsPastEnd I c y) : C.Inextensible W I c := by\n  refine ⟨hc, ?_⟩\n  rintro ⟨I', c', hc', ⟨φ, hφ, hφI, hφo, hφc⟩, t', ht', hnew⟩\n  have hcont : ContinuousOn c' I' := by\n    intro r hr\n    have hr' := hc'.curve\n    have hL : ContinuousWithinAt c' (I' ∩ Iic r) r := by\n      by_cases h0 : ∃ q ∈ I', q < r\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' q hq r hr) r ⟨hqr.le, le_rfl⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds hqr)] with x hx hx'\n        exact ⟨le_of_lt hx', hx.2⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm hx.2 (h0 x hx.1)\n    have hR : ContinuousWithinAt c' (I' ∩ Ici r) r := by\n      by_cases h0 : ∃ q ∈ I', r < q\n      · obtain ⟨q, hq, hqr⟩ := h0\n        have h1 := Causal.CurveOn.continuousOn C.isRelFamily_le (hr' r hr q hq) r ⟨le_rfl, hqr.le⟩\n        refine h1.mono_of_mem_nhdsWithin ?_\n        filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hqr)] with x hx hx'\n        exact ⟨hx.2, le_of_lt hx'⟩\n      · push Not at h0\n        exact continuousWithinAt_singleton.mono fun x hx ↦ le_antisymm (h0 x hx.1) hx.2\n    refine (hL.union hR).mono fun x hx ↦ ?_\n    rcases le_total x r with h1 | h1\n    exacts [.inl ⟨hx, h1⟩, .inr ⟨hx, h1⟩]\n  have hside : (∀ t ∈ I, φ t < t') ∨ ∀ t ∈ I, t' < φ t := by\n    by_contra hcon\n    push Not at hcon\n    obtain ⟨⟨t₁, ht₁, h1⟩, t₂, ht₂, h2⟩ := hcon\n    obtain ⟨t, ht, htt⟩ := hφo.out (mem_image_of_mem φ ht₂) (mem_image_of_mem φ ht₁) ⟨h2, h1⟩\n    exact hnew t ht (by rw [← htt]; exact hφc t ht)\n  obtain ⟨t₀, ht₀⟩ := hc.nonempty\n  rcases hside with hs | hs\n  · have hbdd : BddAbove (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sSup (φ '' I)\n    have hub : ∀ t ∈ I, φ t ≤ b := fun t ht ↦ le_csSup hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out (hφI ht₀) ht'\n      ⟨hub t₀ ht₀, csSup_le hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le)⟩\n    refine h1 (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_lt_csSup hne (show b - ε < sSup (φ '' I) by\n      change b - ε < b; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hφ.monotoneOn ht hs hts], by linarith [hub s hs]⟩\n  · have hbdd : BddBelow (φ '' I) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le⟩\n    have hne : (φ '' I).Nonempty := ⟨_, mem_image_of_mem φ ht₀⟩\n    set b := sInf (φ '' I)\n    have hub : ∀ t ∈ I, b ≤ φ t := fun t ht ↦ csInf_le hbdd (mem_image_of_mem φ ht)\n    have hbI : b ∈ I' := hc'.ordConnected.out ht' (hφI ht₀)\n      ⟨le_csInf hne (by rintro _ ⟨t, ht, rfl⟩; exact (hs t ht).le), hub t₀ ht₀⟩\n    refine h2 (c' b) (hc'.mem hbI) fun O hO ↦ ?_\n    obtain ⟨ε, hε, h3⟩ := _root_.Metric.mem_nhdsWithin_iff.1 (hcont b hbI hO)\n    obtain ⟨_, ⟨t, ht, rfl⟩, h4⟩ := exists_lt_of_csInf_lt hne (show sInf (φ '' I) < b + ε by\n      change b < b + ε; linarith)\n    refine ⟨t, ht, fun s hs hts ↦ ?_⟩\n    rw [← hφc s hs]\n    refine h3 ⟨?_, hφI hs⟩\n    rw [_root_.Metric.mem_ball, Real.dist_eq, abs_lt]\n    exact ⟨by linarith [hub s hs], by linarith [hφ.monotoneOn hs ht hts]⟩\n\n/-- **An inextendible timelike curve is an inextensible causal curve of ETT**: a strict extension would give\nit an end point. -/\ntheorem IsInextendibleTimelike.inextensible (hn : n ≠ 0) (h : τ.IsInextendibleTimelike n W I c) :\n    τ.causality.Inextensible W I c :=\n  inextensible_of_not_isEnd (h.causalCurveIn hn h.mapsTo h.nonempty) h.not_isFutureEnd h.not_isPastEnd\n\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.MetricCone\n",
+   "new": "import Lorentz.MetricCone\nimport Lorentz.SmoothCauchyTime\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SmoothGeroch/Theorem.lean",
+   "old": "Neither `T` nor `Σ` is smooth, and no smooth splitting\n  (Bernal–Sánchez) is claimed.",
+   "new": "Neither `T` nor `Σ` is smooth: a smooth\n  Cauchy time function with timelike gradient, and smooth spacelike Cauchy hypersurfaces, are in `Lorentz.SmoothCauchyTime` (`geroch_mr_smooth`). No smooth splitting (Bernal–Sánchez) is claimed."
+  },
+  {
+   "file": "lean-lorentz/Lorentz/SmoothGeroch.lean",
+   "old": "**No label is marked**: (ii) ⇒ (i) is not here.",
+   "new": "**No label is marked**: (ii) ⇒ (i) is not here. The Cauchy surfaces here are topological; smooth spacelike ones are in `Lorentz.SmoothCauchyTime`."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.ConvexNbhd.*` |",
+   "new": "| `Lorentz.SmoothCauchyTime`, `.*` | smooth Cauchy time functions, by Bernard–Suhr's Theorem 3 (`Causal.Cone.Time.*`), on a finite-dimensional Hausdorff second countable manifold. A continuous metric whose `coneCausality` (locally Lipschitz curves) is globally hyperbolic has one, C^∞, with past-directed timelike gradient; its levels are smooth embedded spacelike hypersurfaces and Cauchy surfaces, Cauchy hypersurfaces of Sbierski 1507.00601, Definition 2.12, in dimension at least 2; it serves every metric with cones in an open cone field around those of `g`. For a locally Lipschitz metric whose `causality` (piecewise C¹ curves) is globally hyperbolic the two causalities are equal, and the same holds for it (`geroch_mr_smooth`; ETT, `theo:geroch_mr`, (i) ⇒ (ii), unmarked). The spiral metric, only continuous, is globally hyperbolic for `coneCausality` and not for `causality` (OQ-180). Not the smooth orthogonal splitting |\n| `Lorentz.ConvexNbhd.*` |"
+  },
+  {
+   "file": "lean-lorentz/docs/DESIGN.md",
+   "old": "dimension (`coneCausality_isLocallyClosedLE`). Which `≤` is of record",
+   "new": "dimension (`coneCausality_isLocallyClosedLE`). For a locally Lipschitz metric, `τ.causality` globally hyperbolic gives the equality\n(`causality_eq_coneCausality_of_globallyHyperbolic`, `Lorentz/SmoothCauchyTime/`). For the metric on `ℝ × ℂ` global hyperbolicity holds for `τ.coneCausality` and\nfails for `τ.causality`. So a theorem on globally hyperbolic continuous metrics names its causality. Which `≤` is of record"
+  },
+  {
+   "file": "lean-lorentz/kb/INDEX.md",
+   "old": "| [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |\n",
+   "new": "| [0107](entries/0107-a-metric-as-a-cone-field.md) | pattern | A metric as a cone field: which `≤`, and a continuous metric for which it matters |\n| [0108](entries/0108-smooth-cauchy-time-functions-of-a-metric.md) | pattern | Smooth Cauchy time functions of a metric, and which causal curves |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyTime.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Order.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyTime/Order.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Level.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyTime/Level.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Theorem.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyTime/Theorem.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/SmoothCauchyTime/Examples.lean",
+   "to": "lean-lorentz/Lorentz/SmoothCauchyTime/Examples.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-lorentz/kb/entries/0108-smooth-cauchy-time-functions-of-a-metric.md",
+   "content": "---\nid: 0108\ntitle: \"Smooth Cauchy time functions of a metric, and which causal curves\"\nkind: pattern\ncreated: 2026-12-28\n---\n- `IsSmoothCauchyTime τ C n T`: `T` of class C^n, `dT > 0` on the future causal vectors, a Cauchy time function for `C`, levels Cauchy surfaces. From global hyperbolicity: `exists_isSmoothCauchyTime` (locally Lipschitz metric, `τ.causality`), `exists_isSmoothCauchyTime_cone` (continuous metric, `τ.coneCausality`).\n- By hand, and global hyperbolicity with it: a proper `ρ` and a `T` with `dT > 0` and `|dρ| ≤ dT` on the cones, `isSmoothCauchyTime_of_isSteep` (example: `Spiral.spiral_isSmoothCauchyTime`). No diamond has to be shown compact. It gives `τ.coneCausality`; for a C² metric `causality_eq_coneCausality` carries it to `τ.causality`.\n- `dT > 0` on the causal cones gives a past-directed timelike gradient, for a continuous metric: `exists_past_gradient`. `IsSmoothCauchyTime.level` gives each level as a smooth embedded spacelike hypersurface.\n- Locally Lipschitz metric, `τ.causality` globally hyperbolic: `τ.causality = τ.coneCausality` (`causality_eq_coneCausality_of_globallyHyperbolic`). Rewrite, and use whichever is easier.\n- Only continuous: global hyperbolicity does not pass from `coneCausality` to `causality`, nor does « Cauchy surface » (`Spiral.spiral_not_globallyHyperbolic`, `Spiral.spiral_slice_not_isCauchySurface`).\n- **Pitfall.** Inextensible depends on `≤`. A curve that converges to a point `y` is still inextensible if its points are not `≤ y`: `Spiral.spiral_half_inextensible`. So a smaller `≤` can have more inextensible curves, and a Cauchy surface of the larger one need not be one of the smaller.\n- A causal curve without end point is inextensible for every causality: `TimeOrientation.inextensible_of_not_isEnd` (`Lorentz.ExtendIsometry.TimelikeCurves`). So a Cauchy surface for one of the two `≤` is met once by every inextendible timelike curve.\n"
+  }
+ ],
+ "when_ruled": {
+  "condition": "OQ-198 answered yes, T-loc-smooth-geroch-splitting, T-loc-smooth-cauchy-causal and this target graduated. The row stays partial and unmarked.",
+  "combination": "Apply first the whole when_ruled of T-loc-smooth-cauchy-causal/AUDIT-1.json (root_if_absent once, then its one edit, which replaces that of T-loc-smooth-geroch-splitting), then the edits here. The `old` strings here are in the text that edit writes, not in the present file. Simulated on the present curation.toml: each occurs once in turn, and the result parses.",
+  "edits": [
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"../lean-lorentz/Lorentz/SmoothCauchyCausal/Examples.lean\"]",
+    "new": "\"../lean-lorentz/Lorentz/SmoothCauchyCausal/Examples.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyTime/Theorem.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyTime/Level.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyTime/Order.lean\", \"../lean-lorentz/Lorentz/SmoothCauchyTime/Examples.lean\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "\"Lorentz.circleSphere_not_isCauchySurface\", \"Lorentz.minkowskiTime_splitting\"]",
+    "new": "\"Lorentz.circleSphere_not_isCauchySurface\", \"Lorentz.minkowskiTime_splitting\", \"Lorentz.TimeOrientation.geroch_mr_smooth\", \"Lorentz.TimeOrientation.exists_isSmoothCauchyTime\", \"Lorentz.TimeOrientation.exists_isSmoothCauchyTime_cone\", \"Lorentz.TimeOrientation.IsSmoothCauchyTime.level\", \"Lorentz.TimeOrientation.IsSmoothCauchyTime.exists_hasGradient\", \"Lorentz.TimeOrientation.causality_eq_coneCausality_of_globallyHyperbolic\", \"Lorentz.flrwSphere_isSmoothCauchyTime_exists\"]"
+   },
+   {
+    "file": "papers/ett/certificate/curation.toml",
+    "old": "Of (ii) ⇒ (i) there remain strong causality and the compact diamonds. The row stays partial and unmarked.",
+    "new": "Of (ii) ⇒ (i) there remain strong causality and the compact diamonds. T-loc-c0-smooth-cauchy-time (2026-12-28), audit AUDIT-1, in lean-lorentz (Lorentz/SmoothCauchyTime), no sorry: (i) ⇒ (ii) with a smooth hypersurface. For a locally Lipschitz metric on a smooth manifold, globally hyperbolic, there is a C^∞ Cauchy time function with past-directed timelike gradient, each level of which is a smooth embedded spacelike hypersurface, a Cauchy surface (DEC-14), with M homeomorphic to its product with ℝ (Lorentz.TimeOrientation.geroch_mr_smooth), by Bernard-Suhr's Theorem 3 (Causal.Cone.Time.Theorem). For smooth metrics this is due to Bernal and Sánchez; their smooth orthogonal product is not there. The row stays partial and unmarked."
+   }
+  ],
+  "note": "Then ledger_curate and restate check. If the row is changed before the ruling, rebuild the `old` of the first edit from it. If OQ-198 is not ruled yes, papers/ett is not touched."
+ },
+ "order": "edits; graduation; moves; new_files. Paths in edits and graduation are those before the moves. when_ruled only on a yes to OQ-198.",
+ "lean_written_by_auditor": [
+  "graduation: TimelikeCurves.lean gets the general lemma inextensible_of_not_isEnd (the closer's proof, unchanged) and IsInextendibleTimelike.inextensible becomes a one-line corollary; the lemma is deleted from Level.lean. Compiled.",
+  "check_lean: not in the lists. Compiled."
+ ],
+ "check_lean": "import Lorentz.SmoothCauchyTime\nopen Set Topology TopologicalSpace Module Lorentz Lorentz.TimeOrientation\nopen scoped Manifold ContDiff\n\nsection\nvariable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M] [T2Space M]\n  [SecondCountableTopology M] [IsManifold 𝓘(ℝ, E) 1 M] [IsManifold 𝓘(ℝ, E) 2 M] [IsManifold 𝓘(ℝ, E) 3 M] [IsManifold 𝓘(ℝ, E) ∞ M] {g : Lorentz.Metric E M}\n\n/-- C² metrics, written out: the function of Bernal and Sánchez. -/\nexample (hg : g.IsCkMetric 2) (τ : TimeOrientation g) (hG : τ.causality.GloballyHyperbolic) :\n    ∃ T : M → ℝ, ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ T ∧ (∀ x, ∃ w, τ.IsFutureTimelike (x := x) (-w) ∧ g.HasGradient T x w) ∧\n      τ.causality.IsCauchyTimeFunction T ∧ ∀ s, τ.causality.IsCauchySurface (T ⁻¹' {s}) := by\n  obtain ⟨T, h⟩ := τ.exists_isSmoothCauchyTime (n := ∞) (by exact_mod_cast le_top) le_rfl ((hg.of_le (by norm_num)).isLocallyLipschitz) hG\n  exact ⟨T, h.contMDiff, h.exists_hasGradient, h.isCauchyTimeFunction, h.isCauchySurface⟩\n\n/-- C² metrics: the two global hyperbolicities are one. -/\nexample (hg : g.IsCkMetric 2) (τ : TimeOrientation g) : τ.causality.GloballyHyperbolic ↔ τ.coneCausality.GloballyHyperbolic := by\n  rw [τ.causality_eq_coneCausality hg]\n\n/-- The levels of the smooth `T` have spacelike tangent vectors only. -/\nexample (τ : TimeOrientation g) {T : M → ℝ} (h : τ.IsSmoothCauchyTime τ.coneCausality ∞ T) {x : M} {v : TangentSpace 𝓘(ℝ, E) x}\n    (hv : mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) T x v = (0 : ℝ)) (h0 : v ≠ 0) : 0 < g.val x v v := h.val_pos_of_mfderiv_eq_zero hv h0\nend\n\n/-- The spiral metric: Sbierski's « globally hyperbolic » and `D`, not `C`. The slice is a Cauchy surface of `D`, not of `C`. -/\nexample : Spiral.spiralTime.HasCauchyHypersurface ∧ Spiral.spiralTime.coneCausality.GloballyHyperbolic ∧ ¬ Spiral.spiralTime.causality.GloballyHyperbolic :=\n  ⟨hasCauchyHypersurface_of_coneCausality _ (by simp [Module.finrank_prod]) Spiral.spiral_isSmoothCauchyTime.1, Spiral.spiral_isSmoothCauchyTime.1,\n    Spiral.spiral_not_globallyHyperbolic⟩\n\n/-- `C` is causal for the spiral metric: what fails is a compact diamond. -/\nexample : Spiral.spiralTime.causality.IsCausal ∧ ¬ ∀ p q, IsCompact (Spiral.spiralTime.causality.diamond ⊤ p q) :=\n  have h := isCausal_of_coneCausality Spiral.spiral_isSmoothCauchyTime.1.1\n  ⟨h, fun hd ↦ Spiral.spiral_not_globallyHyperbolic ⟨h, hd⟩⟩\n\nopen Lean Elab Command in\nrun_cmd do\n  let env ← getEnv\n  let ok : List Name := [``propext, ``Classical.choice, ``Quot.sound]\n  let mut n := 0\n  for (c, _) in env.constants.map₁.toList do\n    let some i := env.getModuleIdxFor? c | continue\n    let m := env.header.moduleNames[i.toNat]!\n    unless (`Lorentz.SmoothCauchyTime).isPrefixOf m || m == `Lorentz.ExtendIsometry.TimelikeCurves do continue\n    n := n + 1\n    for a in ← liftCoreM (collectAxioms c) do\n      unless ok.contains a do logError m!\"{c} uses {a}\"\n  logInfo m!\"{n} declarations, standard axioms\"\n",
+ "for_the_author": [],
+ "for_the_master": [
+  "Do not pass on the for_the_author remark of T-cone-metric-instance/AUDIT-1.json: it is false (findings). If it was already told to the author, correct it. I may not write that file.",
+  "TimelikeCurves.lean is upstream of much of the package: the gate after the graduation rebuilds it all.",
+  "LorentzScaffold/ConeSplitting (another agent) imports none of these files, so the moves do not break it.",
+  "Write probe.log again after the graduation. /tmp/aud-sct and /tmp/aud-mci hold copies and links only and can be removed."
+ ],
+ "scope": "git status of lean-lorentz: the five files and the campaign directory of the target, and those of T-cone-smooth-splitting, which is another agent's. No tracked file of the package changed.",
+ "not_run": "make check of the package.",
+ "notes": [
+  "Every old of edits and graduation occurs exactly once in the present files, and once when the lists are applied in order."
+ ]
+}

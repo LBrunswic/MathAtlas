@@ -41,8 +41,8 @@ Programme target T-loc-smooth-geroch-splitting (`programme/roadmap.toml`; layer 
 * « Every causal curve meets `S` exactly once », as printed, admits no Cauchy surface: constant curves are causal (`Causal.Causality.not_isCauchySurfaceLiteral`). DEC-14 rules « inextensible ».
 * The causal curves of `IsCauchySurface` are ETT's, continuous; those of the metric are piecewise C¹. The surfaces met once by the inextendible timelike curves (Sbierski, O'Neill) are not treated.
   For a smooth embedded spacelike hypersurface, `g` smooth and globally hyperbolic, dimension at least two, the two notions agree: `TimeOrientation.isCauchyHypersurface_iff_isCauchySurface` (`Lorentz.C0Extension.Cauchy`).
-* Existence is by Geroch's volume functions, `T = log (μ(J⁻(x)) / μ(J⁺(x)))`, with the measure of `Lorentz.AdmissibleMeasures.*`, and `Σ = {T = 0}`. Neither `T` nor `Σ` is smooth, and no smooth splitting
-  (Bernal–Sánchez) is claimed. The homeomorphism is by the flow of a complete timelike field, not by a gradient of `T`.
+* Existence is by Geroch's volume functions, `T = log (μ(J⁻(x)) / μ(J⁺(x)))`, with the measure of `Lorentz.AdmissibleMeasures.*`, and `Σ = {T = 0}`. Neither `T` nor `Σ` is smooth: a smooth
+  Cauchy time function with timelike gradient, and smooth spacelike Cauchy hypersurfaces, are in `Lorentz.SmoothCauchyTime` (`geroch_mr_smooth`). No smooth splitting (Bernal–Sánchez) is claimed. The homeomorphism is by the flow of a complete timelike field, not by a gradient of `T`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
