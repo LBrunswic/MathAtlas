@@ -45,8 +45,7 @@ not.
 * « Globally hyperbolic » is « causal, with compact diamonds » for `M₀`, `M₁`, `M₂`, `M₃` and for every competitor; for the paper it is « has a
   Cauchy surface » (l.869). See SCOPE of `Causal.Remarks.SingularBTZMaximal.Extension`. The form with the definition of the paper is in the
   scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202.
-* `M₀` not connected is not covered. By hand the general case is by components: a component of a Cauchy extension meets the surface in that of one
-  component, and a BTZ-extension joins no two components, its new points being a closed set of lines.
+* `M₀` is asked connected. The general case is `Causal.Remarks.SingularComponents`.
 * If `M₃` is Cauchy-compact, more is known: it is maximal among all globally hyperbolic `E_A`-manifolds in which it embeds (arXiv 2108.12631,
   `prop:cauchy_abs_max`). What is new is the other case.
 * Instance: `Causal.Remarks.SingularBTZMaximal.Example`, the example of `BTZ_HAL_1.tex:1434`, with every maximality. There the angles are

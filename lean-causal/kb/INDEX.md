@@ -429,3 +429,4 @@ rediscover. One fact per entry.
 | [0424](entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md) | pattern | Every extension of an open set of `E₀` is onto: an exit sequence and a trapped ray, without holonomy |
 | [0425](entries/0425-glue-all-the-extensions-at-once.md) | pattern | Glue all the extensions at once: a point of an extension as a subset of the base; second countability from a dense open set |
 | [0426](entries/0426-a-splitting-along-a-surface-of-an-open-part.md) | technique | Smoothness of a splitting along a surface that lives in an open part; and which singular morphisms are smooth |
+| [0427](entries/0427-from-connected-spacetimes-to-all.md) | pattern | From connected spacetimes to all: pieces with one index, and a set that matches the components |

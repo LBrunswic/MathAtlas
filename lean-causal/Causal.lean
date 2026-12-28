@@ -396,6 +396,10 @@ import Causal.Remarks.SingularBTZExists.Future
 import Causal.Remarks.SingularBTZExists.Overlap
 import Causal.Remarks.SingularBTZExists
 import Causal.Remarks.SingularBTZExists.Example
+import Causal.Remarks.SingularComponents.Pieces
+import Causal.Remarks.SingularComponents
+import Causal.Remarks.SingularComponents.Angles
+import Causal.Remarks.SingularComponents.Example
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
@@ -544,6 +548,7 @@ import Causal.Cone.Step.Compact
 import Causal.Cone.Step.Strict
 import Causal.CompactJ
 import Causal.SecondCountableOfDense
+import Causal.ClopenCurves
 import Causal.Cone.Hyperbolic
 import Causal.Cone.Viability
 import Causal.Cone.Time.Proper

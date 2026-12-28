@@ -1,0 +1,147 @@
+{
+ "target": "T-loc-singular-btz-components",
+ "auditor_round": 2,
+ "scope": "second reading, statements first, of the Lean written by the auditor of round 1: SingularBTZMaximalPaper.lean after the edits, Angles.lean, the ∃!, Causal/ClopenCurves.lean",
+ "reference": "lean-causal/campaign/T-loc-singular-btz-cauchy-maximal/AUDIT-SECOND.json",
+ "verdict": "minor",
+ "verdict_note": "The statements are those of the paper. No false claim. The points where the words differ were not all disclosed; `edits2` says them, and proves the one on « surface ».",
+ "word_by_word": [
+  {
+   "paper": "E_A-manifold (l.742): second countable, Hausdorff, charts in E_alpha, alpha in A",
+   "lean": "PaperGH: T2Space, SecondCountableTopology, MassCovered M A, natural causality; not connected, may be empty",
+   "compare": "same for A not empty. For A empty the Lean allows the flat manifolds, the paper none: wider, and without interest. covA contains cov; harmless."
+  },
+  {
+   "paper": "Cauchy surface (l.864): a C^0-surface met exactly once by every inextensible causal curve",
+   "lean": "a set met exactly once, the points of the image being counted",
+   "compare": "same, not said. The set need not be asked a surface: a manifold with such a set has a closed C^infinity one. Written: PaperGH.exists_surface."
+  },
+  {
+   "paper": "globally hyperbolic (l.869): has a Cauchy surface",
+   "lean": "PaperGH.cauchy; no causality hypothesis",
+   "compare": "same"
+  },
+  {
+   "paper": "Cauchy-embedding (l.937): injective, sends a Cauchy surface onto one; existence is enough (l.943)",
+   "lean": "PaperCauchy, with PaperGH on both sides at each use",
+   "compare": "same. Written: PaperCauchy.image, every Cauchy surface is sent onto one, connected or not."
+  },
+  {
+   "paper": "Cauchy-maximal (l.946): every Cauchy-extension is trivial; among E_A-manifolds (l.959)",
+   "lean": "PaperCauchyMax A: every N with PaperGH A and a PaperCauchy map is reached onto",
+   "compare": "same. Competitors not connected, second countable, angles in A, in any one universe."
+  },
+  {
+   "paper": "BTZ-embedding (l.1252): injective, complement « a union (possibly empty) of BTZ lines »",
+   "lean": "PaperBTZ: complement in sing_0",
+   "compare": "a reading, that of the published version. With whole lines only, uniqueness at l.1297 fails at Reg(E_0). The reading is disclosed, its reason was not in this file."
+  },
+  {
+   "paper": "BTZ-maximal (l.1301): any BTZ-extension is surjective",
+   "lean": "PaperBTZMax A",
+   "compare": "same"
+  },
+  {
+   "paper": "l.959: existence of a maximal Cauchy-extension among E_A-manifolds, unique up to isomorphism",
+   "lean": "cauchy_ext_paper",
+   "compare": "stronger: the isomorphism is over M and unique; competitors for uniqueness in any universe."
+  },
+  {
+   "paper": "l.1297: A in R_+, existence of a maximal BTZ-extension, unique up to isometry",
+   "lean": "btz_ext_paper",
+   "compare": "stronger in the same way. For 0 not in A it is true and empty: M itself. The paper takes 0 in A (l.1250)."
+  },
+  {
+   "paper": "l.1455",
+   "lean": "cauchy_btz_cauchy_paper: for every M_1, M_2, M_3 with the properties; exists_cauchy_btz_cauchy_paper: they exist",
+   "compare": "same, for every choice, and with existence. « M_3 Cauchy-maximal » is a hypothesis repeated in the conclusion, as in the paper. The hypothesis that M_1 is an extension of M_0 is not used."
+  }
+ ],
+ "checks": {
+  "angles": "Right. No new angle for a Cauchy extension, only 0 for a BTZ-extension, connected or not: the line through a singular point is an inextensible curve and meets the Cauchy surface; no component is used. The equivalences follow. 0 not in A: IsBTZMaxIn always holds, exists_btzMax_in gives M with the identity; true, empty of content, said in a docstring and now in SCOPE. For 0 in A nothing is vacuous.",
+  "unique_isomorphism": "Right. Two morphisms over M agree on an open set of each component of N', since each component of N' contains the image of a component of M; rigidity gives equality. In the case 0 not in A: a is determined by a ∘ φ' = id, φ' being onto. The condition on a.symm is a consequence and does no harm.",
+  "empty_manifold": "Allowed on both sides; every statement holds there.",
+  "clopen_curves": "Its imports are Causal.CauchyExtension and Causal.CurvesExtend; the 24 modules of Causal reached are causal topology only, no Model, Remarks, Flat, Port nor CBG. Statements right: a causal curve is continuous on its interval, so it does not leave an open and closed set.",
+  "universes": "cauchy_btz_cauchy_paper has one universe w for the competitors of the hypotheses and of the conclusion. As it holds for every w, and the existence form too, nothing is lost."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "/tmp overlay on the oleans of the hub, with the lists of AUDIT-1 and then edits2: ClopenCurves, Pieces, SingularComponents, Angles, SingularBTZMaximalPaper, warnings as errors; 14 theorems, propext, Classical.choice, Quot.sound only. The scaffold files of OQ-202 were taken as compiled in the hub. Causal.lean and Example were not rebuilt; edits2 changes no statement they use."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximalPaper.lean, SCOPE",
+   "what": "The Cauchy surface is a set; the paper asks a C^0-surface (l.864). Not said.",
+   "fix": "edits2: said, and proved to be the same."
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximalPaper.lean, « for every set A »",
+   "what": "For 0 not in A the sentence of l.1455 is empty of content; the file did not say it. For A empty the class is wider than the paper's.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularBTZMaximalPaper.lean, « union of BTZ lines »",
+   "what": "The reason of the reading is missing.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularComponents/Angles.lean, ClopenCurves.lean",
+   "what": "No SCOPE section.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md:566, OQ-202, the lines of 2026-12-28",
+   "what": "« for connected manifolds » is outdated: the scaffold file will not ask it.",
+   "fix": "For the master: « connected or not »."
+  }
+ ],
+ "lean_written_here": [
+  "PaperGH.exists_surface",
+  "PaperCauchy.image"
+ ],
+ "edits2": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "import Causal.Remarks.SingularLocallyClosed\n",
+   "new": "import Causal.Remarks.SingularLocallyClosed\nimport Causal.Remarks.SingularSmoothTime\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "end Words\n",
+   "new": "/-- **The Cauchy surface can be taken a closed surface**, as l.864 asks, of class `C^∞` for the cylindrical structure. -/\ntheorem PaperGH.exists_surface (h : PaperGH A C) :\n    ∃ S : Set M, C.IsCauchySurface S ∧ SingularSmoothTime.IsClosedSurface (SingularSmooth.smoothStructure (massCovered_Ici.1 h.cov) .refl) (⊤ : ℕ∞) S := by\n  haveI := h.t2; haveI := h.sc\n  letI := SingularSmooth.smoothStructure (massCovered_Ici.1 h.cov) .refl\n  obtain ⟨T, h1, h2, -, -, h3, h4⟩ := SingularSmoothTime.exists_smooth_cauchyTimeFunction h.manifold.isoChartsCover h.gh\n  refine ⟨T ⁻¹' {0}, h4 0, isClosed_singleton.preimage h3.1.continuous, fun x hx ↦ ?_⟩\n  obtain ⟨b, hb, hxb, h5, -⟩ := SingularSmoothTime.exists_chart_fst_eq_time (massCovered_Ici.1 h.cov) T h1 h2 0 x\n  exact ⟨b, hb, hxb, fun y hy ↦ by rw [h5 y hy]; simp⟩\n\n/-- **A Cauchy embedding sends every Cauchy surface onto one**, those that are surfaces included. -/\ntheorem PaperCauchy.image (h : PaperGH A C) (h' : PaperGH A D) (e : PaperCauchy C D φ) {S : Set M} (hS : C.IsCauchySurface S) : D.IsCauchySurface (φ '' S) := by\n  haveI := h.t2; haveI := h.sc; haveI := h'.t2; haveI := h'.sc\n  exact (SingularRowsCauchy.cauchy_plongement_toutes_manifolds C.absolutelyMinimal h.manifold.isoChartsCover h.gh D.absolutelyMinimal h'.manifold.isoChartsCover h'.gh\n    (isEMorphism_of_injective h.cov h'.cov h.eq h'.eq e.1 e.2) e.2).1 e.3 S hS\nend Words\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularBTZMaximalPaper.lean",
+   "old": "* The competitors of a maximality are in one universe.\n",
+   "new": "* The competitors of a maximality are in one universe, any one.\n* If `0 ∉ A` no `E_A`-manifold has a BTZ point: `PaperBTZMax` always holds, `M₂` is `M₁` up to isomorphism, and the sentence says nothing. The paper takes `0 ∈ A` (l.1250).\n* If `A` is empty, `PaperGH` still allows the flat manifolds, which have no singular point; the paper's `E_A` charts would allow none. For `A` not empty the classes are the same: a regular point has a chart\n  in the regular part of any model.\n* « A Cauchy surface » is here a set met exactly once by every inextensible causal curve. The paper asks a `C⁰`-surface (l.864). It is the same: such a set gives a Cauchy surface that is a closed surface\n  (`PaperGH.exists_surface`), and a Cauchy embedding sends every Cauchy surface onto one (`PaperCauchy.image`).\n* « A union of BTZ lines » (l.1254) is read as « of BTZ points ». With whole lines only the theorem of l.1297 would be false: `Reg(E₀)` would have two BTZ-maximal BTZ-extensions, `E₀` and `E₀` without `{r = 0, τ ≤ 0}` (by hand).\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularComponents/Angles.lean",
+   "old": "SCOPE: that of `Causal.Remarks.SingularComponents`.\n",
+   "new": "## SCOPE (disclosed)\n\n* That of `Causal.Remarks.SingularComponents`.\n* The paper takes `0 ∈ A` (`BTZ_HAL_1.tex:1250`). If `0 ∉ A` the statements on BTZ-extensions are true and say nothing: the maximal one is `M` itself, and every `E_A`-manifold is BTZ-maximal among the `E_A`-manifolds.\n* `MassCovered M A` is about the singular points only: for `A` empty these are the flat manifolds.\n"
+  },
+  {
+   "file": "lean-causal/Causal/ClopenCurves.lean",
+   "old": "Provenance: mathlib",
+   "new": "## SCOPE (disclosed)\n\n* A component of `M` is open only if `M` is locally connected; it is not asked here, `V` being open and closed by hypothesis.\n\nProvenance: mathlib"
+  }
+ ],
+ "order": "After every list of AUDIT-1, on the final paths. Each old occurs once.",
+ "may_be_told_after_oq202": {
+  "answer": "Yes: after a yes to OQ-202, once the four files of that row and SingularBTZMaximalPaper are in the strict library and the build has passed, one may write « the sentence of l.1455 is proved ».",
+  "text": "The statement « Cauchy, then BTZ, then Cauchy » of arXiv 1605.05530 (l.1455), conjectured there, is proved in Lean, with your definitions: E_A-manifolds with 0 in A, connected or not, « globally hyperbolic » meaning « has a Cauchy surface ». The two theorems it uses, the maximal Cauchy-extension (l.959) and the maximal BTZ-extension (l.1297), are proved too, existence and uniqueness. « The complement is a union of BTZ lines » is read, as in the published version, « the complement has only BTZ points ».",
+  "missing_in_the_mathematics": "Nothing. The last sentence is a reading, not a gap: with whole lines only, uniqueness at l.1297 is false.",
+  "missing_before": "The yes itself, the graduation of the files, and a build in the hub. Until then: « proved with globally hyperbolic read as causal with compact diamonds; the form with your definition is compiled and waits ».",
+  "do_not_say": [
+   "« a conjecture of the published paper »: it is not there; in the thesis it is a question",
+   "that M_3 is maximal among all globally hyperbolic extensions"
+  ]
+ }
+}

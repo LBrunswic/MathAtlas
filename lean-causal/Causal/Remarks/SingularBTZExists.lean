@@ -48,7 +48,7 @@ A massive line plays no role: the points added are BTZ points, and only the char
 * « Globally hyperbolic » is causal with compact diamonds, for `M₀` and for every extension and competitor; for the paper it is « has a Cauchy surface » (l.869). The two theorems with the
   definition of the paper are in the scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202.
 * « BTZ-extension »: the points missed are BTZ points (arXiv 2108.12631, `BTZ_1.tex:325`).
-* Connected is asked of `M₀`; it is part of `IsMassSpacetime`. By hand the general case is by components.
+* Connected is asked of `M₀`; it is part of `IsMassSpacetime`. The general case is `Causal.Remarks.SingularComponents`.
 * An extension that is neither Cauchy nor BTZ is not spoken of.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
