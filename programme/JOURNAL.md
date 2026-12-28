@@ -2093,3 +2093,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed statements: ett 98 of 136, the others unchanged
 - gates: lean-causal ✓ (23966), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - next: T-loc-singular-cbg-rows, the eleven other rows of § 4
+
+## 2026-12-28 · T-loc-singular-cbg-rows · ETT § 4 on singular flat spacetimes
+- nine rows marked, strict audit and an independent second reading of six, no difference: lem:C_ext_connexe, prop:Cauchy_pgcd, prop:ppcm_Cauchy, lem:corresponding_K, cor:ext_continue, cor:model_corresponding, prop:C_connexe as printed; prop:Cauchy_non_max (false as printed) and prop:Cauchy_point_min (empty as printed) in the form of DEC-153.
+- on the text: « distinct » is missing in the definition of C (ETT.tex:2011), one change repairs four places; the condition of step (B) at ETT.tex:2280 is reversed; rigidity alone does not make the glued space Hausdorff.
+- the two remarks are not marked: OQ-219, new. Evidence added on OQ-94, OQ-203, OQ-207. No row is blocked by the port of lean-gx's E₀ geometry any more: for /atlas-team, T-ett-cbg-e0 and T-ett-cbg-typeagreement can be dropped.
+- hub gate before this wave: green at 5443fee6, pushed. A red on papers/ett seen by /atlas-team after it was our scaffold file under audit; the committed ledger was right.
+- closed statements: ett 107 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (24129), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-202, 210, 198, 209; 207; 219; 203 and 94 can be closed; 199; the others unchanged
+- next: a planning run on the 29 rows left; T-pub-ett-insertions
