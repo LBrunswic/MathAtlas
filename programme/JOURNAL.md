@@ -2060,3 +2060,14 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - closed statements: ett 97 of 136, the others unchanged
 - gates: lean-causal ✓, lean-lorentz ✓ (12123), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - hub gate after this entry: red on papers/bbs/ledger only, the committed tree is consistent, and the working tree holds an unfinished graduation of /atlas-team in lean-gx. The rest is green; the verdict was read before the push.
+
+## 2026-12-28 · planning run, and a wave of 13 · T-cone-enlargements, -step-function, -hyperbolic, -limit-enlargements, -hyperbolic-stable, -smooth-cauchy-time, -ladder-table, -smooth-splitting; T-abs-nested-local-closedness, T-lad-cone-layer; T-loc-singular-smooth-cauchy-time, -smooth-splitting, T-loc-c0-smooth-cauchy-time
+- the theorem the author pointed to (Bernard-Suhr, 1512.08410) is strict in lean-causal, nothing cited: a hyperbolic closed cone field, nowhere empty, on a Hausdorff σ-compact C^n manifold has a C^n Cauchy time function (Theorem 3 without its last sentence, J_C = F_C), hyperbolicity is stable (Corollary 1.7), and the manifold splits smoothly (Corollary 1.8, lean-lorentz). A shorter route: steps counted between charts, no arc length; steep for a proper function, no Riemannian metric. A slip of the paper, without consequence: Lemma 5.12 is printed for a causal field and needs a hyperbolic one.
+- singular flat spacetimes: globally hyperbolic, Hausdorff, second countable: a Cauchy time function C^∞ across the massive and BTZ lines, in the cylindrical structure, levels smooth and transverse to the lines; M diffeomorphic to Σ × ℝ along causal lines, the singular lines among them. Stronger than (i) ⇒ (ii), (iii) of theo:geroch_sing and, for such a Σ, than « Moreover ».
+- continuous metrics: the same for the Lipschitz ≤; for locally Lipschitz metrics the two ≤ agree once the C¹ one is globally hyperbolic; for the spiral metric global hyperbolicity depends on the choice (OQ-180).
+- the ladder: the 23 causality nodes decided for cone fields; push-up can fail for continuous matching cones. Nested causalities: four consequences.
+- withdrawn: a by-hand remark of an audit on the spiral's slices, never sent.
+- closed statements: ett 97 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (23652), lean-lorentz ✓, ladder ✓ (179 consequences), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: OQ-192 first; OQ-202, 210, 198, 209; 199; 188, 186, 114, 194; 218, 180, 217; 204; the others unchanged
+- next: T-lor-ode-dependence-move; a planning run
