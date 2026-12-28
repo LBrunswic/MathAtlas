@@ -159,7 +159,7 @@ Refuted by: `Causal.not_bubbleKplusAsPrinted`, `Causal.not_bubbleKplusNeAsPrinte
 
 Lean: `Causal.E0.K_neq_I`, `Causal.E0.Zminus_cannot_be_dropped`, `Causal.Causality.inter_Kplus_nonempty_iff`, `Causal.Causality.Kplus_ne_Iplus_of_bubble`, `Causal.not_bubbleKplusNeAsPrinted`
 
-Basis: `DEC-150`, `DEC-151`
+Basis: `DEC-150`, `DEC-151`, `DEC-189`
 
 Rewritten:
 
