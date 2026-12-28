@@ -81,6 +81,11 @@ it uses, among these three: item 1 only `≤` at `M` (or at `W`); item 2 inexten
   closedness of the narrower diamonds, a hypothesis beyond nesting and the ladder. It is sharp:
   in a Hausdorff space, with the wider causality globally hyperbolic, the narrower one is globally
   hyperbolic iff its diamonds are closed (`globallyHyperbolic_iff_of_nested`).
+* **When the narrower causality is locally closed** (every point is in an open `U` where limits of pairs `≤_U` are
+  causal pairs), see `Causal.NestedClosed`: its diamonds are closed if `C'` is globally hyperbolic and tarentin; and
+  inextensible curves are nested on every open `W`, with no strong causality and no closed `J^±(x)` asked of `C`
+  (`Causality.inextensibleNestedOn_of_causallyArcConnected`), so `InextensibleNestedOn`, named in item 2 and in 4.70,
+  comes from local properties. The theorems here ask neither local closedness nor `C'` tarentin.
 * The ERS results are factored: what is proved is causal-topological; local existence (Thm 4.75),
   uniqueness on connected overlaps (Thm 4.64), integral curves of `T`, the time-separation
   function, spacelike level sets and their domains of dependence are named hypotheses.

@@ -7,6 +7,7 @@ import Causal.Cone.Reparam
 import Causal.Cone.Local
 import Causal.Cone.Timelike
 import Causal.Cone.Chart
+import Causal.Cone.Nested
 import Causal.Cone.Enlarge.Local
 import Causal.Cone.Enlarge.Between
 import Causal.Cone.Enlarge.Sequence
@@ -36,6 +37,7 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Local` | `≤_U` is closed in `U × U` for a basis of open `U` at every point which is not singular |
 | `Cone.Timelike` | open cones nowhere empty: tarentin, `J^±(x) ≠ {x}` |
 | `Cone.Chart` | the closed hull and the relations of the curves are computed in a chart |
+| `Cone.Nested` | closed cones inside those of a wider pair: global hyperbolicity, Cauchy surfaces, inextensible curves |
 | `Cone.Enlarge.Local` | near a point, finitely many linear forms separate a closed cone field from an open one around it |
 | `Cone.Enlarge.Between` | an open field between a closed and an open one, with its hull (Bernard–Suhr, Lemma 2.8) |
 | `Cone.Enlarge.Sequence` | open fields decreasing to a closed one; on a compact set they enter any enlargement (Lemma 2.9) |
@@ -49,6 +51,7 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 
 Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.minkowski n` and `Causal.wideMinkowski n`;
 `Causal.Model.ConeFieldInterior`, the timelike and the lightlike lines, and `E₀`;
+`Causal.Model.ConeFieldNested`, slow cones in Minkowski space;
 `Causal.Model.ConeFieldClosed`, cones that jump, and a singular field where local closedness fails;
 `Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;
 `Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone.

@@ -1,0 +1,218 @@
+{
+ "target": "T-abs-nested-local-closedness",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/NestedClosed.lean",
+  "scaffold/CausalScaffold/NestedClosed/Chains.lean",
+  "scaffold/CausalScaffold/NestedClosed/Curves.lean",
+  "scaffold/CausalScaffold/NestedClosed/Cone.lean",
+  "campaign/T-abs-nested-local-closedness/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "answer": "Both assertions are proved, on every open W. The second is stronger than asked: C need not be causally arc-connected. The planner's two arguments are correct.",
+ "labels": [],
+ "assertions": [
+  {
+   "part": "(1) inextensible curves, Cauchy surfaces, domains of dependence, from C' to C on every open W",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.inextensibleNestedOn_of_localLimits",
+    "Causal.Causality.inextensibleNestedOn_of_causallyArcConnected",
+    "Causal.Causality.isCauchySurfaceOn_of_nested_of_localLimits",
+    "Causal.Causality.dependenceDomain_subset_of_nested_of_localLimits"
+   ],
+   "note": "each end separately too: futureInextensible_of_nested, pastInextensible_of_nested. Only curve nesting on W is asked"
+  },
+  {
+   "part": "(2) C' tarentin and globally hyperbolic ⇒ C globally hyperbolic",
+   "status": "proved, stronger",
+   "decls": [
+    "Causal.Causality.globallyHyperbolicOn_of_nested_of_localLimits",
+    "Causal.Causality.GloballyHyperbolic.of_nested_of_localLimits",
+    "Causal.Causality.le_of_mem_closure_of_nested",
+    "Causal.Causality.isClosed_le_of_nested_of_localLimits"
+   ],
+   "note": "on every open W; no causal arc-connectedness of C, the gluing field is enough; ≤ of C closed besides"
+  },
+  {
+   "part": "both together",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.globallyHyperbolic_isCauchySurface_of_nested_of_localLimits"
+   ]
+  },
+  {
+   "part": "inclusion of cones",
+   "status": "proved",
+   "decls": [
+    "Causal.ConePair.globallyHyperbolic_of_subset",
+    "Causal.ConePair.inextensibleNestedOn_of_subset",
+    "Causal.ConePair.isCauchySurfaceOn_of_subset",
+    "Causal.ConePair.dependenceDomain_subset_of_subset",
+    "Causal.ConePair.globallyHyperbolic_isCauchySurface_of_subset"
+   ],
+   "note": "NestedClosed/Cone.lean, cone layer. The narrower pair has no singular point; inclusion of the closed cones only"
+  }
+ ],
+ "local_closedness": {
+  "for (2)": "(L): for every p an open U ∋ p with: closure of ≤_U, inside U × U, contained in ≤_M (≤_W on an open W). The form of LocalLimitsLe; both readings of DEC-148 imply it.",
+  "for (1)": "(L'), NestedClosed.LocalLimitsAt: for every open N ∋ p (N ≤ W) an open U ∋ p with closure of ≤_U, inside U × U, contained in ≤_N. The curve must be causal in every small open set at its limit, so the conclusion has to be local. It follows from one U with ≤_U closed in U × U (localLimitsAt_of_closedOn: C causal, causally arc-connected, M locally compact Hausdorff), and from (L) for C strongly causal and causally arc-connected (localLimitsAt_of_stronglyCausal). Whether (L) alone is enough for (1) is not settled.",
+  "suppliers": "Causal.ConePair.exists_opens_closure_le and Causal.SingularLocallyClosed.exists_opens_closure_le give (L') directly, for a basis of open sets"
+ },
+ "hypotheses_removed_in_NestedCausalities": [
+  {
+   "theorem": "globallyHyperbolicOn_of_nested",
+   "named": "hrel: closure of J_C(p,q) inside J_C'(p,q) contained in J_C(p,q)",
+   "now": "(L) on W, C' tarentin on W, M Hausdorff"
+  },
+  {
+   "theorem": "GloballyHyperbolic.of_nested",
+   "named": "hrel at M",
+   "now": "(L), C' tarentin, M Hausdorff"
+  },
+  {
+   "theorem": "GloballyHyperbolic.of_nested_of_isClosed",
+   "named": "hcl: diamonds of C closed",
+   "now": "the same"
+  },
+  {
+   "theorem": "GloballyHyperbolic.of_nested_of_isClosed_J",
+   "named": "hJp, hJm: J^±_C(x) closed",
+   "now": "the same; they are a conclusion"
+  },
+  {
+   "theorem": "globallyHyperbolic_iff_of_nested",
+   "named": "diamonds of C closed (equivalence)",
+   "now": "true under (L), C' tarentin. The equivalence stays the sharp statement"
+  },
+  {
+   "theorem": "inextensibleNestedOn_top",
+   "named": "hSC strongly causal, hJp, hJm closed, W = M",
+   "now": "(L'), M T1, every W"
+  },
+  {
+   "theorem": "GloballyHyperbolic.inextensibleNestedOn_top",
+   "named": "hG, hT: C globally hyperbolic and tarentin, W = M",
+   "now": "C causal, (L'), M T1, every W"
+  },
+  {
+   "theorem": "GloballyHyperbolic.isCauchySurface_of_nested",
+   "named": "the same",
+   "now": "the same"
+  },
+  {
+   "theorem": "GloballyHyperbolic.dependenceDomainOn_subset_of_nested",
+   "named": "the same",
+   "now": "the same"
+  },
+  {
+   "theorem": "globallyHyperbolic_isCauchySurface_of_nested",
+   "named": "hcl: diamonds of C closed; hT: C tarentin",
+   "now": "(L), C' tarentin"
+  },
+  {
+   "theorem": "dependenceDomainOn_subset_of_nested, IsCauchySurfaceOn.of_nested",
+   "named": "InextensibleNestedOn C C' W",
+   "now": "supplied by (1)"
+  },
+  {
+   "theorem": "ers_lemma_4_70, ers_lemma_4_70_isConnected",
+   "named": "hn₁, hn₂: InextensibleNestedOn Cτ Cᵢ Uᵢ",
+   "now": "supplied by (1) once Cτ is locally closed, causally arc-connected and without causal end, and its curves of Uᵢ are curves of Cᵢ. Not compiled"
+  },
+  {
+   "theorem": "Causal.LadderLocal: inextensibleNestedOn_top_of_noCausalEndpoint, GloballyHyperbolic.inextensibleNestedOn_top_of_noCausalEndpoint",
+   "named": "as the two above",
+   "now": "as the two above"
+  }
+ ],
+ "hypotheses_kept_and_why": [
+  {
+   "hypothesis": "local closedness",
+   "counterexample": "the line cut at 1 in the timelike line (cutLine_localLimits_needed, cutLine_not_localLimits): it fails (L) at 1, is not globally hyperbolic and loses the Cauchy surface {0}. It also has a past end at 1.",
+   "status": "in Lean"
+  },
+  {
+   "hypothesis": "local closedness for (1), with no causal end missing",
+   "counterexample": "three half-lines at p, A arriving, B and D leaving; C' the motion along them, C the same without the passage from p, or A, to B. The open half-line B is inextensible for C and not for C'",
+   "status": "by hand"
+  },
+  {
+   "hypothesis": "no causal end, for (1)",
+   "counterexample": "the spacelike line in the timelike line (spacelikeLine_noEnd_needed): every other hypothesis holds",
+   "status": "in Lean"
+  },
+  {
+   "hypothesis": "C antisymmetric, for (1)",
+   "counterexample": "the cylinder, C the motion around each circle, C' the motions around and upwards: a full turn is inextensible for C only",
+   "status": "by hand"
+  },
+  {
+   "hypothesis": "C' globally hyperbolic, for (2)",
+   "counterexample": "C = C' Minkowski space minus a point",
+   "status": "by hand"
+  },
+  {
+   "hypothesis": "C' tarentin, for (2)",
+   "counterexample": null,
+   "status": "not settled: the proof uses small compact sets causally convex for C'"
+  },
+  {
+   "hypothesis": "C causally arc-connected, for (1)",
+   "counterexample": null,
+   "status": "used only to get the curves at each point from NoCausalEndpoint; inextensibleNestedOn_of_localLimits asks for these curves instead"
+  }
+ ],
+ "chain_lemma": "The chain lemma of CausalScaffold.GerochClosedOnly is not needed. The covering argument replaces it: a chain leaves a set causally convex for C' once and for all, so finitely many limits are enough. No metric, no countability, no causal curve.",
+ "instances": [
+  {
+   "what": "the cones ‖dx‖ ≤ a dt, 0 < a ≤ 1, in Minkowski space of every dimension",
+   "where": "Probe.lean, probe_slow",
+   "note": "≤ strictly narrower when a < 1; global hyperbolicity, the Cauchy surface {t = 0}, and every Cauchy surface of every open W come out. Nothing global is given for the narrower causality"
+  },
+  {
+   "what": "the lightlike line in the timelike line",
+   "where": "lightlikeLine_nestedClosed",
+   "note": "same ≤; it shows only that the hypotheses hold together"
+  }
+ ],
+ "ladder_proposals": [
+  {
+   "at": "le_nested",
+   "statement": "wider globally hyperbolic and tarentin ⇒ narrower globally hyperbolic, when the narrower is locally closed",
+   "witness": "Causal.Causality.GloballyHyperbolic.of_nested_of_localLimits",
+   "under": "globally_hyperbolic and tarentin of C'; (L) of C, in words, no node; M Hausdorff; nesting at M only"
+  },
+  {
+   "at": "le_nested",
+   "statement": "a Cauchy surface of a globally hyperbolic, tarentin wider C' is a Cauchy surface of the narrower C, which is globally hyperbolic, when C is locally closed",
+   "witness": "Causal.Causality.globallyHyperbolic_isCauchySurface_of_nested_of_localLimits",
+   "under": "causally_arc_connected of C; NoCausalEndpoint of C; (L) of C; M Hausdorff"
+  },
+  {
+   "at": "curve_nested",
+   "statement": "curve nesting on an open W gives inextensible nesting on W (inextensible_nested), when the narrower C is causal, causally arc-connected, has no causal end and is locally closed at the points of W",
+   "witness": "Causal.Causality.inextensibleNestedOn_of_causallyArcConnected",
+   "under": "is_causal, causally_arc_connected of C; NoCausalEndpoint; (L') at the points of W; M T1"
+  },
+  {
+   "at": "curve_nested",
+   "statement": "under the same hypotheses a Cauchy surface of W for C' is one for C, and the domains of dependence in W grow",
+   "witness": "Causal.Causality.isCauchySurfaceOn_of_nested_of_localLimits, Causal.Causality.dependenceDomain_subset_of_nested_of_localLimits",
+   "under": "the same"
+  },
+  {
+   "note": "No [[implies]] and no [[transfer]]: le_nested ⇏ inextensible_nested and the bare transfer of globally_hyperbolic keep their counterexamples, the line cut at 1 and at 0. cutLine_not_localLimits adds what the first lacks. The question of monotonicity in the open set (T-abs-inextensible-nested-mono) has a positive answer for these C, whatever holds on the larger open set; without local closedness it stays open for two causal causalities. No ladder file was run or edited; causal_ladder was not tried on these goals."
+  }
+ ],
+ "kb_proposals": [
+  "0407 | pattern | Local closedness passes properties to a narrower causality: `CausalScaffold.NestedClosed`. Global hyperbolicity (`GloballyHyperbolic.of_nested_of_localLimits`): to show that a limit of pairs x_n ≤ y_n in a compact K is a pair, cover K by finitely many sets V causally convex for the *wider* causality, each in an open U where limits are related. Cut each relation into small steps by gluing (no curve, no arc-connectedness); by convexity the chain leaves V once, at w ∈ V with x ≤_U w; take the limit of the w and go on with one set fewer (`NestedClosed.le_of_mem_closure`). Choose Q ⊆ int V and steps small beside both, so that the exit point is off Q and the limit is in another set. Curves (`inextensibleNestedOn_of_localLimits`): the extension by the wider causality gives only the limit point; local closedness puts it on the curve, and the curve goes on if the point is no causal end. There the conclusion must be local too (`LocalLimitsAt`: limits of pairs of U related in any given N). To append a curve at the last point of another, `futureExtensible_of_final_on` with J the last parameter. For cones: `ConePair.globallyHyperbolic_isCauchySurface_of_subset`."
+ ],
+ "questions": [],
+ "not_settled": [
+  "(2) with C' globally hyperbolic and not tarentin.",
+  "(1) with (L) in place of (L') and C not strongly causal."
+ ],
+ "notes": "No CausalScaffold module of another target is imported. NestedClosed.lean, Chains.lean and Curves.lean import the ETT layer only; Cone.lean imports Causal.Cone.Local and Causal.Cone.Timelike, which are not in MODEL_LAYER. Probe.lean imports model modules. The definition NestedClosed.LocalLimitsAt is a working name for (L'); its definition of record waits with T-abs-local-closedness-home. The strict theorems of NestedCausalities stay: they do not ask C' tarentin."
+}

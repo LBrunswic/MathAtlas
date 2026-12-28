@@ -7054,6 +7054,34 @@ witness = "Causal.Causality.globallyHyperbolic_isCauchySurface_of_nested"
 under = "globally_hyperbolic of C'; tarentin and causally_arc_connected of C (ladder nodes); every J_C(p, q) closed; J⁻(x) ≠ {x} and J⁺(x) ≠ {x} for C (Causal.Causality.NoCausalEndpoint, written out); M Hausdorff"
 status = "checked"
 
+# The same two with the narrower C locally closed in place of closed diamonds (Causal/NestedClosed.lean, ETT layer;
+# T-abs-nested-local-closedness, 2026-12-28). (L), in words, no node: every p is in an open U such that a limit in
+# U × U of pairs ≤_U of C is a pair ≤_M of C. [T2Space M] (hle : ∀ x y, C.le ⊤ x y → C'.le ⊤ x y)
+# (hG : C'.GloballyHyperbolic) (hT : C'.Tarentin) (hL : (L)) ⊢ C.GloballyHyperbolic; nothing else of C. The line cut at 1
+# fails (L) at 1 and the conclusion (Causal.cutLine_not_localLimits, Causal.cutLine_localLimits_needed), so the
+# [[transfer]] counterexample stays. Whether C' must be tarentin is not known. On every open W:
+# Causal.Causality.globallyHyperbolicOn_of_nested_of_localLimits. The entries above do not ask
+# C' tarentin. For cone fields, C without singular point has (L) (Causal.ConePair.localLimits_le):
+# Causal.ConePair.globallyHyperbolic_of_subset.
+[[consequence]]
+at = "le_nested"
+statement = "wider globally hyperbolic and tarentin ⇒ narrower globally hyperbolic, when the narrower C is locally closed"
+witness = "Causal.Causality.GloballyHyperbolic.of_nested_of_localLimits"
+under = "globally_hyperbolic and tarentin of C' (ladder nodes); C locally closed, in words, no node: every point is in an open U such that a limit in U × U of pairs ≤_U of C is a pair ≤_M of C; the witness asks ≤-nesting at M only"
+standing = ["T2"]
+status = "checked"
+
+# (hle : LeNested C C') (hG) (hT) (hC : C.CausallyArcConnected) (hE : C.NoCausalEndpoint) (hL : (L))
+# (hS : C'.IsCauchySurface S) ⊢ C.GloballyHyperbolic ∧ C.IsCauchySurface S. Strong causality of C comes from C'. No
+# causal end is needed: the spacelike line in the timelike line (Causal.spacelikeLine_noEnd_needed).
+[[consequence]]
+at = "le_nested"
+statement = "a Cauchy surface S of a globally hyperbolic and tarentin wider C' is a Cauchy surface of the narrower C, which is globally hyperbolic, when C is locally closed"
+witness = "Causal.Causality.globallyHyperbolic_isCauchySurface_of_nested_of_localLimits"
+under = "globally_hyperbolic and tarentin of C'; causally_arc_connected of C (ladder nodes); C locally closed, in words, as in the entry before; no causal end for C (Causal.Causality.NoCausalEndpoint, no node)"
+standing = ["T2"]
+status = "checked"
+
 # What makes the reading "curve_nested at M = on every open" (header).
 [[consequence]]
 at = "curve_nested"
@@ -7251,6 +7279,36 @@ statement = "ERS Cor 4.73 (erscor:CorUniqueSub), skeleton, with S a Cauchy surfa
 witness = "Causal.Causality.ers_corollary_4_73_of_isCauchySurfaceOn_secondCountable_noArc"
 under = "curve nesting of C₂ in Minkowski's Cm on W = U₂ (subluminality, C₂ the narrower: hnest); is_causal of Cm (ladder node: hm); S preconnected, acausal for Cm (OQ-41 (c)), a Cauchy surface of U₁ for Cm and of U₂ for C₂; globally_hyperbolic and tarentin of C read on U₁ (ladder nodes of the causality sort: hG, hT); S a Cauchy surface of U₁ for C (hC₁, DEC-162); no causally_arc_connected of C on U₁ (the trade form's harc, not needed); compact slabs; the solutions an agreement predicate that glues; a common development exists (hlocal: local_uniqueness's existential, an edge hypothesis (DEC-162)); frontier_stays_in (hstay: Causal.Causality.FrontierStaysIn U₁ S V (U₁ ∩ U₂) for every common development V) and slice_restart (hstep: Causal.Causality.SliceRestart U₁ S V (U₁ ∩ U₂) 'a strictly larger common development' for every common development V), edge hypotheses and no nodes (DEC-162)"
 standing = ["T2", "second_countable"]
+status = "checked"
+
+# From curve nesting to inextensible nesting on every open W, for a locally closed C (Causal/NestedClosed.lean;
+# T-abs-nested-local-closedness, 2026-12-28): no global hyperbolicity, strong causality or closed J^±(x) of C. (L'), in
+# words, no node: for p ∈ W and every open N ∋ p in W there is an open U ∋ p such that a limit in U × U of pairs ≤_U of C is
+# a pair ≤_N of C (Causal.NestedClosed.LocalLimitsAt, a working name). It follows from one U ∋ p with ≤_U closed in U × U,
+# for C causal and causally arc-connected on a locally compact Hausdorff space
+# (Causal.Causality.localLimitsAt_of_closedOn), and from (L) for C strongly causal and causally arc-connected
+# (Causal.Causality.localLimitsAt_of_stronglyCausal). [T1Space M] (hnest : C.CurveNestedOn C' W)
+# (hC : C.CausallyArcConnected) (hcaus : C.IsCausal) (hE : C.NoCausalEndpoint) (hL : ∀ p ∈ W, (L') at p). For such C the
+# inextensible nesting holds on every open set, whatever holds on a larger one (against
+# Causal.not_inextensibleNestedOn_mono). No [[implies]]: the hypotheses are of C, and the line cut at 1 keeps
+# le_nested ⇏ inextensible_nested.
+[[consequence]]
+at = "curve_nested"
+statement = "curve nesting on an open W gives inextensible nesting on W (inextensible_nested), when the narrower C is causal, causally arc-connected, has no causal end and is locally closed at the points of W"
+witness = "Causal.Causality.inextensibleNestedOn_of_causallyArcConnected"
+under = "is_causal and causally_arc_connected of C (ladder nodes); no causal end for C (Causal.Causality.NoCausalEndpoint, no node); C locally closed at the points of W, in words, no node: for every open N ∋ p in W an open U ∋ p such that a limit in U × U of pairs ≤_U is a pair ≤_N; nothing of C'"
+standing = ["T1"]
+status = "checked"
+
+# Its corollary for Cauchy surfaces, through Causal.Causality.IsCauchySurfaceOn.of_nested. Beside it, with the same
+# hypotheses, C'.dependenceDomain W S ⊆ C.dependenceDomain W S for every S
+# (Causal.Causality.dependenceDomain_subset_of_nested_of_localLimits).
+[[consequence]]
+at = "curve_nested"
+statement = "under the same hypotheses on C, a Cauchy surface of an open W for the wider C' is a Cauchy surface of W for the narrower C"
+witness = "Causal.Causality.isCauchySurfaceOn_of_nested_of_localLimits"
+under = "is_causal and causally_arc_connected of C (ladder nodes); no causal end for C (Causal.Causality.NoCausalEndpoint, no node); C locally closed at the points of W, in words, as in the entry before; nothing of C'"
+standing = ["T1"]
 status = "checked"
 
 # ---- consequences at inextensible_nested (T-lad-nested-inextensible, 2026-11-22, DEC-161 (b)): the

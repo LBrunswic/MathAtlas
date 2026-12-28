@@ -490,7 +490,8 @@ theorem dual_noCausalEndpoint : C.dual.NoCausalEndpoint ↔ C.NoCausalEndpoint :
   ⟨fun h => ⟨h.2, h.1⟩, fun h => ⟨h.2, h.1⟩⟩
 
 /-- **Inextensibility is nested on `M`**, the endpoint hypotheses named. Corollary of
-`inextensibleNestedOn_top`. -/
+`inextensibleNestedOn_top`. On every open `W`, for a locally closed `C`, with no strong causality and no closed
+`J^±(x)`: `inextensibleNestedOn_of_causallyArcConnected` (`Causal.NestedClosed`). -/
 theorem inextensibleNestedOn_top_of_noCausalEndpoint {C' : Causality M}
     (hnest : CurveNestedOn C C' ⊤) (hC : C.CausallyArcConnected) (hcaus : C.IsCausal)
     (hSC : C.StronglyCausal) (hJp : ∀ x, IsClosed (C.Jplus ⊤ {x}))

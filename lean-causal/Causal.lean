@@ -484,7 +484,11 @@ import Causal.Cone.Limit
 import Causal.Cone.Reparam
 import Causal.Cone.Local
 import Causal.Cone.Timelike
+import Causal.NestedClosed.Chains
+import Causal.NestedClosed.Curves
+import Causal.NestedClosed
 import Causal.Cone.Chart
+import Causal.Cone.Nested
 import Causal.Cone.Enlarge.Local
 import Causal.Cone.Enlarge.Between
 import Causal.Cone.Enlarge.Sequence
@@ -501,6 +505,7 @@ import Causal.InteriorChronology
 import Causal.Model.ConeFieldConstant
 import Causal.Model.ConeFieldInterior
 import Causal.Model.ConeFieldClosed
+import Causal.Model.ConeFieldNested
 import Causal.Model.ConeFieldStep
 import Causal.Model.ConeFieldHyperbolic
 import Causal.Remarks.SingularCone.Model
