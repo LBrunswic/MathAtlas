@@ -9,8 +9,8 @@ Target `T-ett-cbg-anchor` (2026-11-20). Bridges the sorry-free CBG development (
 `docs/CBG-DESIGN.md`) to ETT §4 in the paper's own setting: two Cauchy extensions `M₁`, `M₂` of
 `M₀`, a common sub-extension `N` (`CommonSubDev`, `j₁ = b`, `j₂ = c`), `f = j₂ ∘ j₁⁻¹`, and the
 **literal** `C` (pairs with non-separated images in `(M₁ ⊔ M₂)/N`, `Gluing.C b c`). **No label is
-marked**: everything holds over an abstract `Geometry` (DEC-60) whose singular `E₀` instance is not
-in this package (DEC-134; the CBG geometry of `E₀` is `T-ett-cbg-e0`), so each row is partial. Cited, unmarked:
+marked**: everything holds over an abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one
+(`Causal.SingularRestart.massStr_geometry`); the rows are not stated on it here (T-loc-singular-cbg-rows), so each row is partial. Cited, unmarked:
 `theo:CBG` — `ETT.tex:1884`, `rem:CBG_analytique` — `ETT.tex:1903`, `prop:ppcm_Cauchy` —
 `ETT.tex:1994`, `lem:corresponding_K` — `ETT.tex:2100`, `cor:ext_continue` — `ETT.tex:2144`,
 `cor:model_corresponding` — `ETT.tex:2158`, `prop:Cauchy_non_max` — `ETT.tex:2178`,
@@ -47,7 +47,7 @@ in this package (DEC-134; the CBG geometry of `E₀` is `T-ett-cbg-e0`), so each
 
 | paper | here |
 |---|---|
-| "spacetime means singular flat spacetime" (`ETT.tex:1852`) | ⚠ strengthened: an abstract `Geometry` (DEC-60); the `E₀` instance is owed (`T-ett-cbg-e0`, and gx's `GermExtFutureBTZ`, `GermExtPastBTZ`, `SliceFutureBTZ` of `Geometry.ofLocalModelOfBTZ`) |
+| "spacetime means singular flat spacetime" (`ETT.tex:1852`) | ⚠ strengthened: an abstract `Geometry` (DEC-60); the `E_{≥0}`-manifolds are an instance, `Causal.SingularRestart.massStr_geometry`, not used here |
 | `M₀` globally hyperbolic (`ETT.tex:1885`) | ⚠ strengthened: plus a Cauchy surface (`theo_CBG`) or the model measures (`theo_CBG_of_modelMeasures`, the named hypothesis of `theo:geroch_sing`); `M₀` T2, connected, second countable (ETT's spacetimes) |
 | "maximal" Cauchy extension (never defined) | ✓ all readings proved and equivalent: Cauchy embeddings out bijective (`IsCEMaximal`), morphisms out bijective (`IsETTMaximal`), universal (DEC-59) |
 | `C` "not separated" (`ETT.tex:2011–2012`) | ✓ literal `Gluing.C`; where the literal reading is false (`prop:Cauchy_non_max`) or empty (`prop:Cauchy_point_min`), `Cdist` (OQ-14, `rem:non_separe_cas`) |
@@ -60,7 +60,8 @@ in this package (DEC-134; the CBG geometry of `E₀` is `T-ett-cbg-e0`), so each
   (openness), `prop:Cauchy_non_max`, `prop:ppcm_Cauchy` and `theo:CBG` rest on the fields
   `restart_*` (Sbierski Thm 3.6 at one point with (3.10); Lemma 3.8 for the morphisms follows, `CGHDData.exists_germ`),
   derived from germs and slices off the BTZ locus by `Geometry.ofLocalModelOfBTZ` and everywhere for the regular flat
-  model (`flat_cbg`); at BTZ points these are gx's open obligations. `lem:corresponding_K` uses A2 only.
+  model (`flat_cbg`); proved at every point, BTZ included, for the `E_{≥0}`-manifolds, by another way
+  (`Causal.Remarks.SingularRestart`). `lem:corresponding_K` uses A2 only.
 * `prop:C_connexe`'s closedness is immediate for the literal `C` (the closure of the graph).
 * `prop:Cauchy_point_min` printed is true but empty (`ett_cauchy_point_min_literal`); the printed
   `prop:Cauchy_non_max` is false (`ett_cauchy_non_max_literal_false`, inhabited by `_flat`).

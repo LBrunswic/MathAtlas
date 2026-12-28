@@ -1,4 +1,5 @@
 import Causal.CBG.Geometry
+import Causal.CBG.A2Facts
 import Causal.CBG.CausalConvex
 import Causal.CurvesExtendSecondCountable
 import Causal.CorrespondingPoints
@@ -264,23 +265,8 @@ neighbourhood clause derived from A2 (`Jplus_mem_nhds_of_isCauchySurface`:
 `Causality.curvesExtend_of_t1_secondCountable`). -/
 theorem kSide_future (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {S : Set M}
     (hS : (𝔊.causality s).IsCauchySurface S) :
-    KSide (𝔊.causality s) S (𝔊.sing s 0) := by
-  have hsep : ∀ y ∈ (𝔊.causality s).Jplus ⊤ S \ S, (𝔊.causality s).Jplus ⊤ S ∈ 𝓝 y :=
-    fun y hy => Causality.Jplus_mem_nhds_of_isCauchySurface hG.1 (𝔊.causallyArcConnected s hG)
-      (Causality.curvesExtend_of_t1_secondCountable _) hS (fun x => (𝔊.K_dense s hG x).2)
-      (𝔊.isCompact_Jminus_inter_Jplus s hG S hS) hy
-  exact
-    { pushUp := 𝔊.pushUp s hG
-      causal := hG.1
-      isClosed_Jplus := hG.isClosed_Jplus_singleton (𝔊.tarentin s hG)
-      isClosed_Jminus := hG.isClosed_Jminus_singleton (𝔊.tarentin s hG)
-      Kminus_reg := fun x hx => (𝔊.pushUp s hG).Kminus_eq_Iminus (𝔊.stronglyTarentinPast s hG x hx)
-      mem_Zminus := 𝔊.stronglyTarentinPast s hG
-      Kminus_sing := 𝔊.kPast s hG
-      Iminus_sing := 𝔊.chronalPastEmpty s hG
-      dense := fun x => (𝔊.K_dense s hG x).2
-      separates := hsep
-      isCompact := 𝔊.isCompact_Jplus_inter_Jminus s hG S hS }
+    KSide (𝔊.causality s) S (𝔊.sing s 0) :=
+  (𝔊.a2Facts s hG).kSide hG hS
 
 /-- **The past `K`-calculus** (no time reversal of the A2 fields: at every point, BTZ included,
 `K⁺ = I⁺` and `p ∈ Z⁺`, `Geometry.stronglyTarentinFuture`), read as the future `K`-calculus of
@@ -288,23 +274,8 @@ the time-reversed causality with no singular point. `lem:Sigma_separe` for `J⁻
 from A2 (`Jminus_mem_nhds_of_isCauchySurface`, `isCompact_Jplus_inter_Jminus`, `K⁺` density). -/
 theorem kSide_past (s : 𝔊.Str M) (hG : (𝔊.causality s).GloballyHyperbolic) {S : Set M}
     (hS : (𝔊.causality s).IsCauchySurface S) :
-    KSide (𝔊.causality s).dual S ∅ := by
-  have hsep : ∀ y ∈ (𝔊.causality s).Jminus ⊤ S \ S, (𝔊.causality s).Jminus ⊤ S ∈ 𝓝 y :=
-    fun y hy => Causality.Jminus_mem_nhds_of_isCauchySurface hG.1 (𝔊.causallyArcConnected s hG)
-      (Causality.curvesExtend_of_t1_secondCountable _) hS (fun x => (𝔊.K_dense s hG x).1)
-      (𝔊.isCompact_Jplus_inter_Jminus s hG S hS) hy
-  exact
-    { pushUp := Causality.dual_pushUp.2 (𝔊.pushUp s hG)
-      causal := Causality.dual_isCausal.2 hG.1
-      isClosed_Jplus := hG.isClosed_Jminus_singleton (𝔊.tarentin s hG)
-      isClosed_Jminus := hG.isClosed_Jplus_singleton (𝔊.tarentin s hG)
-      Kminus_reg := fun x _ => (𝔊.pushUp s hG).Kplus_eq_Iplus (𝔊.stronglyTarentinFuture s hG x)
-      mem_Zminus := fun x _ => 𝔊.stronglyTarentinFuture s hG x
-      Kminus_sing := fun x hx => absurd hx (notMem_empty x)
-      Iminus_sing := fun x hx => absurd hx (notMem_empty x)
-      dense := fun x => (𝔊.K_dense s hG x).1
-      separates := hsep
-      isCompact := 𝔊.isCompact_Jminus_inter_Jplus s hG S hS }
+    KSide (𝔊.causality s).dual S ∅ :=
+  (𝔊.a2Facts s hG).kSide_dual hG hS
 
 variable [T2Space N] [ConnectedSpace N]
 

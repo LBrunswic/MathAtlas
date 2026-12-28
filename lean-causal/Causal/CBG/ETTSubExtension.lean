@@ -6,8 +6,8 @@ import Causal.CBG.ETTSection4
 Target `T-ett-subextension` (2026-11-20). Anchors the two rows of ETT §4.3 (common
 sub-extensions) to the sorry-free CBG development (`Causal.CBG.*`, DEC-60), as `T-ett-cbg-anchor`
 did for ten §4 rows (`Causal.CBG.ETTSection4`). **No label is marked**: everything holds over an
-abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this package
-(`T-ett-cbg-e0`), so each row is partial. Cited, unmarked: `lem:C_ext_connexe` — `ETT.tex:1932`,
+abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one (`Causal.SingularRestart.massStr_geometry`); the rows are
+not stated on it here (T-loc-singular-cbg-rows), so each row is partial. Cited, unmarked: `lem:C_ext_connexe` — `ETT.tex:1932`,
 `prop:Cauchy_pgcd` — `ETT.tex:1945`, `def:common_sub_extension` — `ETT.tex:1914`.
 
 > Let $M$ be a connected globally hyperbolic singular flat spacetime and let
@@ -43,7 +43,7 @@ abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this packa
 
 | paper | here |
 |---|---|
-| "spacetime means singular flat spacetime" (`ETT.tex:1852`) | ⚠ strengthened: spacetimes of an abstract `Geometry` (DEC-60); the `E₀` instance is owed (`T-ett-cbg-e0`). Fields used: A2 for `lem:C_ext_connexe`; A1, A2 and the structure laws for `prop:Cauchy_pgcd`; **no** A3/A4 |
+| "spacetime means singular flat spacetime" (`ETT.tex:1852`) | ⚠ strengthened: spacetimes of an abstract `Geometry` (DEC-60); the `E_{≥0}`-manifolds are an instance, `Causal.SingularRestart.massStr_geometry`, not used here. Fields used: A2 for `lem:C_ext_connexe`; A1, A2 and the structure laws for `prop:Cauchy_pgcd`; **no** A3/A4 |
 | `lem:C_ext_connexe`: `M` connected | ✓ carried `[ConnectedSpace M]` |
 | `lem:C_ext_connexe`: `M` GH, singular flat | ✓ GH in `IsCauchyEmbedding`; ⚠ weakened: `M` need not be `T2` or second countable |
 | `lem:C_ext_connexe`: `N` singular flat (`T2`, connected, SC, `ETT.tex:255`, `1502`) | ✓ carried |
@@ -61,8 +61,8 @@ abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this packa
   structure laws (`isMor_*`, `restrict`, `isMor_corestrict_iff`, `absolutelyMinimalOn`) are used;
   no restart (`restart_*`), hence none of gx's BTZ obligations of
   `Geometry.ofLocalModelOfBTZ`. The flat geometry (`flatGeometry d`) inhabits every hypothesis
-  (`flat_c_ext_connexe_hypotheses`, `flat_cauchy_pgcd`); the rows stay partial until the `E₀`
-  instance (`T-ett-cbg-e0`).
+  (`flat_c_ext_connexe_hypotheses`, `flat_cauchy_pgcd`); the rows stay partial until
+  they are stated for the `E_{≥0}`-manifolds (T-loc-singular-cbg-rows).
 * **`lem:C_ext_connexe` is proved by another route than the paper's.** The middle sentence
   ("`φ(Σ)` is a Cauchy surface of `A ∩ B`", `ETT.tex:1940–1941`) is **not** proved: only its
   uniqueness half (`ett_c_ext_connexe_curves`, second conjunct). The connectedness uses

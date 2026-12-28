@@ -1,5 +1,7 @@
 import Causal.CBG.Geometry
 import Causal.CompactSlabs
+import Causal.CauchySliceOrder
+import Causal.CBG.SingularPast
 import Causal.CorrespondingPoints
 
 /-!
@@ -13,6 +15,9 @@ names and statements unchanged; `Geometry.a2Facts` was a check there (`Probe.lea
   consumed facts, the time function, the two slabs).
 * `Geometry.a2Facts`: a `Geometry` gives them for each of its globally hyperbolic structures.
 * `kSide_empty`: the `K`-calculus `KSide C S ∅` from global hyperbolicity, push-up and chronal neighbours.
+* `A2Facts.kSide`, `A2Facts.kSide_dual`: the `K`-calculus of the future of a Cauchy surface at the singular set, and that of its
+  past, in the dual causality, with no singular point; `A2Facts.isClosed_isOpen`: `J^±(S)` are closed, `J^±(S) ∖ S` open
+  (T-loc-singular-restart).
 * `a2Facts_empty` (new): `A2Facts C ∅` from global hyperbolicity, causal arc-connectedness, push-up and chronal
   neighbours, on a Hausdorff, second countable space.
 
@@ -28,10 +33,11 @@ names and statements unchanged; `Geometry.a2Facts` was a check there (`Probe.lea
 
 * The twelfth field A2, `secondCountable_of_cauchy`, is not in `A2Facts`: it speaks of an `M` not yet known to be second
   countable. Its body is empty on a second countable `M`.
-* `A2Facts` is a list, not a hypothesis of any theorem of the library. The fields `restart_future`, `restart_past` are
-  about pairs of structures and are not in it.
-* `Causal.CBG.Geometry` has the `K`-calculus with its singular set as `kSide_future` (`Causal.CBG.Corresponding`); `kSide_empty`
-  is for one causality, without a `Geometry`.
+* `A2Facts` is a list of hypotheses, not minimal; `A2Facts.kSide`, `A2Facts.kSide_dual` and `A2Facts.isClosed_isOpen` take it. The
+  fields `restart_future`, `restart_past` are about pairs of structures and are not in it.
+* Over a `Causal.CBG.Geometry`, `A2Facts.kSide` and `A2Facts.kSide_dual` are `kSide_future` and `kSide_past`
+  (`Causal.CBG.Corresponding`); `kSide_empty` asks chronal neighbours, so no singular point, and of `S` only the two clauses
+  `separates` and `isCompact`.
 * Models: `Lorentz.TimeOrientation.causality_a2Facts` (lean-lorentz), at `sing₀ = ∅`; here
   `timelikeLine_a2Facts`, and `timelikeLine_kSide` (`Causal.CorrespondingPoints`) for `KSide`.
 
@@ -122,5 +128,63 @@ theorem a2Facts_empty {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCount
 theorem timelikeLine_a2Facts : A2Facts timelikeLine ∅ :=
   a2Facts_empty timelikeLine_globallyHyperbolic timelikeLine_causallyArcConnected timelikeLine_pushUp
     timelikeLine_chronalNeighbours
+
+/-! ### The `K`-calculus of both sides, and `J^±(S)`, from the facts A2 -/
+
+section KSide
+
+variable {M : Type u} [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] {C : Causality M} {S SM : Set M}
+
+/-- **The future `K`-calculus from the facts A2** (`prop:K_calcul`, `prop:K_densite_sing`, `prop:GH_Jferme`), at the singular set
+of the facts. `lem:Sigma_separe`'s neighbourhood clause is derived (`Jplus_mem_nhds_of_isCauchySurface`). -/
+theorem A2Facts.kSide (hA : A2Facts C SM) (hG : C.GloballyHyperbolic) (hS : C.IsCauchySurface S) : KSide C S SM where
+  pushUp := hA.pushUp
+  causal := hG.1
+  isClosed_Jplus := hG.isClosed_Jplus_singleton hA.tarentin
+  isClosed_Jminus := hG.isClosed_Jminus_singleton hA.tarentin
+  Kminus_reg x hx := hA.pushUp.Kminus_eq_Iminus (hA.stronglyTarentinPast x hx)
+  mem_Zminus := hA.stronglyTarentinPast
+  Kminus_sing := hA.kPast
+  Iminus_sing := hA.chronalPastEmpty
+  dense := hA.kPastDense.Jminus_subset_closure_Kminus hA.pushUp hA.stronglyTarentinPast hA.kPast
+  separates _ hy := Causality.Jplus_mem_nhds_of_isCauchySurface hG.1 hA.causallyArcConnected
+    (Causality.curvesExtend_of_t1_secondCountable _) hS
+    (hA.kPastDense.Jminus_subset_closure_Kminus hA.pushUp hA.stronglyTarentinPast hA.kPast)
+    (hA.isCompact_Jminus_inter_Jplus S hS) hy
+  isCompact := hA.isCompact_Jplus_inter_Jminus S hS
+
+/-- **The past `K`-calculus**: at every point, BTZ included, `K⁺ = I⁺`; read in the dual causality, with no singular point. -/
+theorem A2Facts.kSide_dual (hA : A2Facts C SM) (hG : C.GloballyHyperbolic) (hS : C.IsCauchySurface S) :
+    KSide C.dual S ∅ where
+  pushUp := Causality.dual_pushUp.2 hA.pushUp
+  causal := Causality.dual_isCausal.2 hG.1
+  isClosed_Jplus := hG.isClosed_Jminus_singleton hA.tarentin
+  isClosed_Jminus := hG.isClosed_Jplus_singleton hA.tarentin
+  Kminus_reg x _ := hA.pushUp.Kplus_eq_Iplus (hA.stronglyTarentinFuture x)
+  mem_Zminus x _ := hA.stronglyTarentinFuture x
+  Kminus_sing _ hx := hx.elim
+  Iminus_sing _ hx := hx.elim
+  dense := hA.stronglyTarentinFuture.Jplus_subset_closure_Kplus hA.pushUp
+  separates _ hy := Causality.Jminus_mem_nhds_of_isCauchySurface hG.1 hA.causallyArcConnected
+    (Causality.curvesExtend_of_t1_secondCountable _) hS
+    (hA.stronglyTarentinFuture.Jplus_subset_closure_Kplus hA.pushUp)
+    (hA.isCompact_Jplus_inter_Jminus S hS) hy
+  isCompact := hA.isCompact_Jminus_inter_Jplus S hS
+
+/-- `J^±(S)` closed, and the points strictly above, or below, `S` form an open set. -/
+theorem A2Facts.isClosed_isOpen (hA : A2Facts C SM) (hG : C.GloballyHyperbolic) (hS : C.IsCauchySurface S) :
+    (IsClosed (C.Jplus ⊤ S) ∧ IsOpen (C.Jplus ⊤ S \ S)) ∧ IsClosed (C.Jminus ⊤ S) ∧ IsOpen (C.Jminus ⊤ S \ S) := by
+  have hac := hS.isAcausal_of_t1_secondCountable hA.causallyArcConnected
+  have h1 : IsClosed (C.Jminus ⊤ S) :=
+    Causality.isClosed_Jminus_of_isCompact_slabs hA.tarentin (hA.isCompact_Jminus_inter_Jplus S hS)
+  have h2 : IsClosed (C.Jplus ⊤ S) := Causality.isClosed_Jminus_of_isCompact_slabs (C := C.dual)
+    (Causality.dual_tarentin.2 hA.tarentin) (hA.isCompact_Jplus_inter_Jminus S hS)
+  have h3 := Causality.Jplus_diff_eq_compl_Jminus hG.1 hac hS.cover_of_t1_secondCountable
+  have h4 : C.Jminus ⊤ S \ S = (C.Jplus ⊤ S)ᶜ :=
+    Causality.Jplus_diff_eq_compl_Jminus (C := C.dual) (Causality.dual_isCausal.2 hG.1) (Causality.dual_isAcausal.2 hac)
+      fun x => (hS.cover_of_t1_secondCountable x).symm
+  exact ⟨⟨h2, h3 ▸ h1.isOpen_compl⟩, h1, h4 ▸ h2.isOpen_compl⟩
+
+end KSide
 
 end Causal.CBG

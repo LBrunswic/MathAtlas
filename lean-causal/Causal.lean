@@ -243,6 +243,7 @@ import Causal.Port.E0SingularFlat
 import Causal.Port.E0ModelRows
 import Causal.CorrespondingPoints
 import Causal.CorrespondingSpacelike
+import Causal.CorrespondingSide
 import Causal.CauchyDual
 import Causal.Model.CurvesExtendModels
 import Causal.Model.InjectiveMinkowski
@@ -364,6 +365,10 @@ import Causal.Remarks.BranchedOpen
 import Causal.Remarks.SingularRigid.Morphism
 import Causal.Remarks.SingularRigid
 import Causal.Remarks.SingularPreGeometry
+import Causal.Remarks.SingularRestart.Local
+import Causal.Remarks.SingularRestart.Germ
+import Causal.Remarks.SingularRestart
+import Causal.Remarks.SingularRestart.Example
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
 import Causal.Remarks.MisnerCone.Regular
@@ -466,6 +471,7 @@ import Causal.CompactSlabsBase
 import Causal.CompactSlabs
 import Causal.CauchySliceCausal
 import Causal.CauchySliceOrder
+import Causal.VerticalBox
 import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal
 import Causal.UnionGloballyHyperbolic

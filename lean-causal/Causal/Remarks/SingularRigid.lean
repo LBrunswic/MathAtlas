@@ -39,7 +39,7 @@ The morphisms on an open `W` are `IsMorOn` (`SingularRigid.Morphism`): near each
 * The first sentence of the remark, that the glued space is Hausdorff by rigidity, is not here: the proof also needs the
   restart (`Causal.CBG.Geometry.restart_future`, `restart_past`).
 * The fields `restrict`, `transport`, `glue` and the A2 facts are in `Causal.Remarks.SingularPreGeometry`; the restarts
-  are not proved.
+  are in `Causal.Remarks.SingularRestart`.
 * « Morphism » excludes the branched maps, which are not local isomorphisms. Two a.e. `(G,X)`-morphisms, branched or
   not, are equal too as soon as they agree on a non-empty open set (`IsAEMorphism.eq_of_eqOn`).
 

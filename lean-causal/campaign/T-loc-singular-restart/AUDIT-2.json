@@ -1,0 +1,150 @@
+{
+ "target": "T-loc-singular-restart",
+ "auditor_round": 2,
+ "kind": "second reading of what AUDIT-1 wrote and moved",
+ "verdict": "minor",
+ "verdict_note": "The Lean written and moved by the first auditor is right, and the whole strict library compiles with it. Four docstring points and one conjunct missing in four statements, settled by edits2. No major finding.",
+ "checks": {
+  "same_text": "new_files are identical to /tmp/rst/new_*.lean. Germ.lean: imports, opens and docstrings differ from the delivered file, no statement and no proof. CorrespondingSide.lean: the namespace, SingularRestart to CBG, and docstrings. VerticalBox.lean: the namespace, docstrings, and the vertical lines moved in from Local.lean word for word (timeRev, mem_target_trans, vertCausal_of_chartIso, VertCausal.rev). Local.lean: these lines removed, docstrings.",
+  "root": "SingularRestart.lean: kSide, kSide_dual and isClosed_isOpen leave for A2Facts with statements and proofs unchanged, as A2Facts.kSide, A2Facts.kSide_dual, A2Facts.isClosed_isOpen; the four calls in corrSide are renamed. massStr_geometry is massGeometry applied to the two theorems, with no hypothesis.",
+  "strict_kSide": "kSide_future and kSide_past keep their statements; only the proofs change, to one line each. A2Facts asks its fields without connectedness, and Geometry.a2Facts takes it from the variables of the section, as before.",
+  "massive_instance": "It is one. p = (1, apex), or (-1, apex), is in SFALocal.sing of E_π at the type π, the axis; π is not 2π, so the point is not regular. U = {t < 1}, or {t > -1}, and S = {t = 0} are given in the proofs. The condition on p is met: a point of ∂U has t = 1, a point below p and different from it has t < 1 (massive_fst_lt), so the only one is p; and p is above (0, apex). Not vacuous: p is in the set. exists_restart_future takes this condition as hsp, and MapClusterPt, injectivity and the four Cauchy surfaces are proved, not assumed.",
+  "cutId": "Generalised from E₀ to every M with the same proofs; not_continuousAt_cutId is new and right: ψ tends to p on U and ψ(p) = c ≠ p.",
+  "layer": "Causal/CorrespondingSide.lean (27 modules in its closure) and Causal/VerticalBox.lean (84): no Causal.Minkowski, Static, Flat, Model, Port or SingularFlat. No metric on M in a statement; the norm in VerticalBox is that of the space F of the chart. A2Facts now imports CauchySliceOrder and CBG.SingularPast, layer 1 too. Corresponding imports A2Facts and no cycle arises.",
+  "names": "Causal.CBG.CorrSide beside Causal.CorrespondingPoints, whose namespace it shares: right. Causal.VerticalBox: right; VerticalBox.exists_const_along has no vertical line in it, but it is used for one.",
+  "prop_Cauchy_non_max": "The sentence on the printed form is right: Causal.CBG.ett_cauchy_non_max_literal_false, for a pair (p, ψ(p)) with p in the sub-extension; with p in the boundary the proposition is not refuted. « It is its content » says more than the Lean: U' is an enlargement in M with a morphism to N, and that this morphism is a Cauchy embedding, which the word « common sub-extension » needs, is not proved in this module.",
+  "downstream": "All the modules after A2Facts and CBG.Corresponding were rebuilt: no user broken. The scaffold modules CausalScaffold.SingularCBG compile with their import changed to Causal.Remarks.SingularRestart."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "On a /tmp copy of the tree and of .lake/build: new_files, edits, ladder_edits, graduation and deletes of AUDIT-1 applied, every `old` found once, then `lake build Causal`: no error, no warning. The same after edits2, with CausalScaffold.SingularCBG. The Probe of AUDIT-1: 12 declarations, propext, Classical.choice, Quot.sound."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/SingularRestart/Example.lean, the four theorems",
+   "what": "the condition J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}, which makes them instances, is proved inside and is not in the statements, so a reader of the statement cannot see that the restart was applied at such a point",
+   "fix": "edits2: a conjunct of each statement, the proof term already there; the docstring says what is stated and what is in the proofs"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Remarks/SingularRestart.lean, on prop:Cauchy_non_max",
+   "what": "« It is its content » says more than the Lean",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/CBG/A2Facts.lean, SCOPE",
+   "what": "« A2Facts is a list, not a hypothesis of any theorem of the library » becomes false: three theorems of the same file take it. « takes S with less » does not say what is asked",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/CBG/ETTSection4.lean, Causal/CBG/ETTSubExtension.lean",
+   "what": "« the E₀ instance is owed », « not in this package », « gx's open obligations » become false with massStr_geometry",
+   "fix": "edits2: docstrings only. The rows stay partial and unmarked"
+  }
+ ],
+ "edits2": [
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "Cauchy time function `T`, and `p` is a singular point on `∂U`, where `U = {T < 1}`, or `U = {T > -1}`. Every hypothesis of\n`exists_restart_future`, or of `exists_restart_past`, holds, `J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}` included, and a morphism on some\n`U' ∋ p` extends `ψ`.\n",
+   "new": "Cauchy time function `T`, and `p` is a singular point on `∂U`, where `U = {T < 1}`, or `U = {T > -1}`. The condition on `p`,\n`J⁻(p) ∩ ∂U ∩ J⁺(S) = {p}` or its time dual, is a conjunct of each statement; the other hypotheses of `exists_restart_future`, or\nof `exists_restart_past`, are checked in the proofs, where `U`, `S` and `p` are as said here. A morphism on some `U' ∋ p`\nextends `ψ`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "E0.causality.Iminus ⊤ {p} = ∅ ∧ p ∈ E0.causality.Jplus ⊤ S ∧ massPreGeometry.IsMor e0Str e0Str U ψ ∧\n",
+   "new": "E0.causality.Iminus ⊤ {p} = ∅ ∧ p ∈ E0.causality.Jplus ⊤ S ∧\n      E0.causality.Jminus ⊤ {p} ∩ frontier (U : Set E0) ∩ E0.causality.Jplus ⊤ S = {p} ∧ massPreGeometry.IsMor e0Str e0Str U ψ ∧\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "E0.causality.Iminus ⊤ {p} = ∅ ∧ p ∈ E0.causality.Jminus ⊤ S ∧ massPreGeometry.IsMor e0Str e0Str U ψ ∧\n",
+   "new": "E0.causality.Iminus ⊤ {p} = ∅ ∧ p ∈ E0.causality.Jminus ⊤ S ∧\n      E0.causality.Jplus ⊤ {p} ∩ frontier (U : Set E0) ∩ E0.causality.Jminus ⊤ S = {p} ∧ massPreGeometry.IsMor e0Str e0Str U ψ ∧\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "hpS, isMor_cutId _ _ _, not_continuousAt_cutId hpf hc, ?_⟩\n  rw [← causality_e0Str]",
+   "new": "hpS, hsp, isMor_cutId _ _ _, not_continuousAt_cutId hpf hc, ?_⟩\n  rw [← causality_e0Str]"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "hpS, isMor_cutId _ _ _, not_continuousAt_cutId hpf hc, ?_⟩\n  have hG := E0.globallyHyperbolic",
+   "new": "hpS, hsp, isMor_cutId _ _ _, not_continuousAt_cutId hpf hc, ?_⟩\n  have hG := E0.globallyHyperbolic"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "p ∈ SFALocal.sing (Massive Real.pi) Real.pi ∧ p ∈ (massive Real.pi).Jplus ⊤ S ∧\n",
+   "new": "p ∈ SFALocal.sing (Massive Real.pi) Real.pi ∧ p ∈ (massive Real.pi).Jplus ⊤ S ∧\n      (massive Real.pi).Jminus ⊤ {p} ∩ frontier (U : Set (Massive Real.pi)) ∩ (massive Real.pi).Jplus ⊤ S = {p} ∧\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "p ∈ SFALocal.sing (Massive Real.pi) Real.pi ∧ p ∈ (massive Real.pi).Jminus ⊤ S ∧\n",
+   "new": "p ∈ SFALocal.sing (Massive Real.pi) Real.pi ∧ p ∈ (massive Real.pi).Jminus ⊤ S ∧\n      (massive Real.pi).Jplus ⊤ {p} ∩ frontier (U : Set (Massive Real.pi)) ∩ (massive Real.pi).Jminus ⊤ S = {p} ∧\n"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "massive_axis_mem 1, hpS, isMor_cutId",
+   "new": "massive_axis_mem 1, hpS, hsp, isMor_cutId"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart/Example.lean",
+   "old": "massive_axis_mem (-1), hpS, isMor_cutId",
+   "new": "massive_axis_mem (-1), hpS, hsp, isMor_cutId"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/SingularRestart.lean",
+   "old": "It is its content in the form of Sbierski 1309.7591, Theorem 3.6, for both directions of time.\n",
+   "new": "Proved here is the enlargement at such a `p ∈ ∂U`, in the form of Sbierski 1309.7591, Theorem 3.6, for both directions of time: `U`\nis contained strictly in a globally hyperbolic `U'` with the Cauchy surface `S`, and `ψ` extends to a morphism of `U'`. That `U'` is\nagain a common sub-extension, that is that this morphism is a Cauchy embedding in `N`, is not said here.\n"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/A2Facts.lean",
+   "old": "* `A2Facts` is a list, not a hypothesis of any theorem of the library. The fields `restart_future`, `restart_past` are\n  about pairs of structures and are not in it.\n",
+   "new": "* `A2Facts` is a list of hypotheses, not minimal; `A2Facts.kSide`, `A2Facts.kSide_dual` and `A2Facts.isClosed_isOpen` take it. The\n  fields `restart_future`, `restart_past` are about pairs of structures and are not in it.\n"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/A2Facts.lean",
+   "old": "`kSide_empty` asks chronal neighbours and no singular point, and takes `S` with less.\n",
+   "new": "`kSide_empty` asks chronal neighbours, so no singular point, and of `S` only the two clauses\n  `separates` and `isCompact`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSection4.lean",
+   "old": "marked**: everything holds over an abstract `Geometry` (DEC-60) whose singular `E₀` instance is not\nin this package (DEC-134; the CBG geometry of `E₀` is `T-ett-cbg-e0`), so each row is partial.",
+   "new": "marked**: everything holds over an abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one\n(`Causal.SingularRestart.massStr_geometry`); the rows are not stated on it here (T-loc-singular-cbg-rows), so each row is partial."
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSection4.lean",
+   "old": "the `E₀` instance is owed (`T-ett-cbg-e0`, and gx's `GermExtFutureBTZ`, `GermExtPastBTZ`, `SliceFutureBTZ` of `Geometry.ofLocalModelOfBTZ`) |",
+   "new": "the `E_{≥0}`-manifolds are an instance, `Causal.SingularRestart.massStr_geometry`, not used here |"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSection4.lean",
+   "old": "model (`flat_cbg`); at BTZ points these are gx's open obligations. `lem:corresponding_K` uses A2 only.",
+   "new": "model (`flat_cbg`); proved at every point, BTZ included, for the `E_{≥0}`-manifolds, by another way\n  (`Causal.Remarks.SingularRestart`). `lem:corresponding_K` uses A2 only."
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSubExtension.lean",
+   "old": "abstract `Geometry` (DEC-60) whose singular `E₀` instance is not in this package\n(`T-ett-cbg-e0`), so each row is partial.",
+   "new": "abstract `Geometry` (DEC-60). The `E_{≥0}`-manifolds are one (`Causal.SingularRestart.massStr_geometry`); the rows are\nnot stated on it here (T-loc-singular-cbg-rows), so each row is partial."
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSubExtension.lean",
+   "old": "the `E₀` instance is owed (`T-ett-cbg-e0`). Fields used",
+   "new": "the `E_{≥0}`-manifolds are an instance, `Causal.SingularRestart.massStr_geometry`, not used here. Fields used"
+  },
+  {
+   "file": "lean-causal/Causal/CBG/ETTSubExtension.lean",
+   "old": "the rows stay partial until the `E₀`\n  instance (`T-ett-cbg-e0`).",
+   "new": "the rows stay partial until\n  they are stated for the `E_{≥0}`-manifolds (T-loc-singular-cbg-rows)."
+  }
+ ],
+ "follow_up": [
+  "Causal/CBG/FromModel.lean speaks of the BTZ hypotheses of Geometry.ofLocalModelOfBTZ as owed by gx: still true of that construction, which is no longer needed for the E_{≥0}-manifolds. Not changed.",
+  "CausalScaffold.SingularCBG.Main defines cbgGeometry, which is massStr_geometry: keep one, as AUDIT-1 says."
+ ],
+ "order": "After AUDIT-1's lists, on the final paths; each `old` occurs exactly once there.",
+ "not_run": [
+  "make check"
+ ]
+}

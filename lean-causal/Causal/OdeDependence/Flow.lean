@@ -53,8 +53,8 @@ or on a parameter `p` is covered by the usual suspension `(t, x) ↦ (1, f (t, x
 
 ## Provenance of this file
 
-Copy of `Lorentz.OdeDependence.Flow` of `lean-lorentz` (target T-lor-ode-dependence), proofs unchanged, inside the namespace `Causal`: `lean-lorentz` depends on this package, so it cannot be
-imported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.
+Written as `Lorentz.OdeDependence.Flow` of `lean-lorentz` (target T-lor-ode-dependence) and moved here, proofs unchanged, inside the namespace `Causal` (T-lor-ode-dependence-move): `lean-lorentz` depends on this package
+and imports this file; its `Lorentz.OdeDependence.Names` keeps the names without the prefix.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

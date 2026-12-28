@@ -1,0 +1,108 @@
+{
+ "target": "T-loc-singular-restart",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/SingularRestart.lean",
+  "scaffold/CausalScaffold/SingularRestart/Corresponding.lean",
+  "scaffold/CausalScaffold/SingularRestart/Box.lean",
+  "scaffold/CausalScaffold/SingularRestart/Local.lean",
+  "scaffold/CausalScaffold/SingularRestart/Germ.lean",
+  "scaffold/CausalScaffold/SingularRestart/Example.lean",
+  "campaign/T-loc-singular-restart/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "answer": "Proved, both halves, without hypothesis: Causal.SingularRigid.RestartFuture.{u} and RestartPast.{u}, for every u, at regular, massive and BTZ points. massGeometry massStr_restart_future massStr_restart_past : Causal.CBG.Geometry.{u} typechecks (Probe).",
+ "labels": [],
+ "assertions": [
+  {
+   "part": "the two fields",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularRestart.massStr_restart_future",
+    "Causal.SingularRestart.massStr_restart_past"
+   ],
+   "note": "types are the definitions RestartFuture, RestartPast of the strict Causal/Remarks/SingularPreGeometry.lean, which graduated during this run; hence no separate last file"
+  },
+  {
+   "part": "the same with p in U', and without the hypotheses not used",
+   "status": "proved, not asked",
+   "decls": [
+    "Causal.SingularRestart.exists_restart_future",
+    "Causal.SingularRestart.exists_restart_past"
+   ]
+  },
+  {
+   "part": "psi(b) tends to q, types, the condition passes to q",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularRestart.CorrSide.tendsto",
+    "Causal.SingularRestart.CorrSide.subset_of_spacelike",
+    "Causal.SingularRestart.mem_sing_of_corresponds"
+   ]
+  },
+  {
+   "part": "the germ",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularRestart.exists_germ",
+    "Causal.SingularRestart.exists_box",
+    "Causal.SingularRestart.exists_const_along"
+   ],
+   "note": "one theorem for the future and the past (ChartsVert C rev, dual causality), and for the three kinds of points"
+  },
+  {
+   "part": "instances: a BTZ point of E0 on the future and on the past boundary",
+   "status": "proved",
+   "decls": [
+    "Causal.SingularRestart.e0_restart_future",
+    "Causal.SingularRestart.e0_restart_past"
+   ],
+   "note": "psi is the identity on U, constant off U, not continuous at p; M = N = E0, dU a level of a Cauchy time function"
+  }
+ ],
+ "paper_check": {
+  "gap_in_step_1": "Closed as proposed. At a past BTZ point p, b just after p on the line is in J+(p) and not in K+(p) = I+(p); q <= psi(b) comes from the density of I+(b) in J+(b) with I+(b) in I+(p). Then the psi(b) are in the compact slab, and a limit corresponds to p, so it is q.",
+  "step_3": "Right. p in sing_a gives q in sing_a since sing_a(N) is closed. The converse is the same statement for psi^-1, once the condition J-(p) ∩ J+(S) ⊆ U ∪ {p} is passed to q.",
+  "step_5": "With O off J-(S) from the start and the box over a disc at the height of b.",
+  "not_used": "the loop argument of the thesis at a BTZ point; cor:ext_continue; CGHDData.exists_germ",
+  "false_steps": "none"
+ },
+ "hypotheses": [
+  {
+   "name": "M, N Hausdorff, second countable, globally hyperbolic; S, psi(S) Cauchy in M, U, N, psi(U); psi injective on U",
+   "role": "used"
+  },
+  {
+   "name": "M, N connected; U and psi(U) globally hyperbolic",
+   "role": "in the fields, not used by the proof"
+  }
+ ],
+ "instances": "Both BTZ. No instance at a massive line, and none with psi other than the identity on U: the theorem covers them, they are not exhibited. T-loc-singular-cbg asks for a spacetime with a massive line.",
+ "findings": [],
+ "questions": [],
+ "not_settled": [
+  "theo:CBG and prop:Cauchy_non_max for Cauchy extensions are not stated here: T-loc-singular-cbg, T-loc-singular-cbg-rows"
+ ],
+ "for_T_loc_singular_cbg": "Take massGeometry massStr_restart_future massStr_restart_past, then Causal.CBG.cbg. Left: the paper-shaped statement and the instances.",
+ "ladder_proposals": [
+  "germ_extension for E_ge0: provided by exists_germ (future and past), at spacelike corresponding boundary points; slice_restart for E_ge0: massStr_restart_future, massStr_restart_past"
+ ],
+ "curation_proposals": [
+  "none: no label is marked. prop:Cauchy_non_max can cite the two theorems once T-loc-singular-cbg-rows states it"
+ ],
+ "kb_proposals": [
+  "0418 | pattern | Extend a morphism past a boundary point: read it on one vertical line. At a spacelike boundary point p of a Cauchy sub-development U, the vertical line of a chart just below p is in U (`exists_line`), the singular line if p is singular. psi is one element of the model group near each point of the line, the same along it (`exists_const_along`), and psi(b) -> q as b -> p (`CorrSide.tendsto`), so it sends p to q: this is the germ. It agrees with psi on O ∩ U above S by rigidity, for a box O over a disc inside U (`exists_box`). Pitfall: at a BTZ point in the past b is in J+(p), not in K+(p); go through I+(b) ⊆ I+(p). Do not assume that p and q have the same type: prove one direction and apply it to psi^-1. Write one theorem for a causality C with vertical charts and use it for C.dual. Instance transport: to replace E0.causality by the equal causality of a structure, generalize the open set first, its proof depends on E0.causality. (lean-gx has its own entry 0418; the numbers are per package.)"
+ ],
+ "notes": [
+  "Layers: Corresponding (no model) and Box (vertical lines only) are causal topology, layer 2; Local and Germ are the models, layer 3.",
+  "kSide and kSide_dual restate Causal.CBG.kSide_future/past from A2Facts for one causality; isCorrPair restates CGHDData.isCorrPair for massPreGeometry. A graduation could state the strict ones from A2Facts and drop mine.",
+  "Example.lean repeats the choice of U, S, p in Causal.SingularSlice.e0_future_btz/e0_past_btz, whose statements do not give the condition on p.",
+  "CausalScaffold.Geroch* is not imported. Modules built through the flock, one build at a time."
+ ]
+}

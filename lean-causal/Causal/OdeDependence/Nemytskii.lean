@@ -25,8 +25,8 @@ is an induction which replaces `F` by `E →L[ℝ] F`. The analytic case `n = ω
 
 ## Provenance of this file
 
-Copy of `Lorentz.OdeDependence.Nemytskii` of `lean-lorentz` (target T-lor-ode-dependence), proofs unchanged, inside the namespace `Causal`: `lean-lorentz` depends on this package, so it cannot be
-imported here. This is the copy to keep: lean-lorentz drops its own and imports this one at its next bump of the pin.
+Written as `Lorentz.OdeDependence.Nemytskii` of `lean-lorentz` (target T-lor-ode-dependence) and moved here, proofs unchanged, inside the namespace `Causal` (T-lor-ode-dependence-move): `lean-lorentz` depends on this package
+and imports this file; its `Lorentz.OdeDependence.Names` keeps the names without the prefix.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

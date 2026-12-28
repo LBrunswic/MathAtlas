@@ -5,7 +5,7 @@ import Causal.Remarks.SingularRowsDiamondPast
 import Causal.CBG.A2Facts
 
 /-!
-# The `E_{≥0}`-structures satisfy every field of `Causal.CBG.Geometry` but the restart
+# The `E_{≥0}`-structures satisfy every field of `Causal.CBG.Geometry`, the restart apart
 
 Programme target `T-loc-singular-pregeometry`, for `theo:CBG` (`ETT.tex:1884`) at every singular flat spacetime, BTZ lines
 included. **No label is marked.** Cited, `ETT.tex:2000–2001`, of the gluing of two Cauchy extensions:
@@ -38,13 +38,12 @@ DEC-25 covered by the models `E_κ`, `κ ≥ 0`, their natural causality, and th
 | `glue`: the transitions are morphisms `M i → M j` on `e_i⁻¹(e_j(M_j))` | ✓ carried |
 | `glue`: a piece may be empty | ✓ the empty pieces are dropped, their embedding is a morphism vacuously |
 | A2: globally hyperbolic, Hausdorff, connected, second countable | ✓ carried by the field; global hyperbolicity used for the time function, the slabs and `K⁻`; second countability not asked by `secondCountable_of_cauchy` |
-| the restarts | hypotheses of `massGeometry` (T-loc-singular-restart), nothing else is |
+| the restarts | hypotheses of `massGeometry`, nothing else is; proved in `Causal.Remarks.SingularRestart` |
 
 ## SCOPE (disclosed)
 
-* `massGeometry` is no instance of `theo:CBG`: the restarts are not proved here, and it is not shown here that
-  they can be. They are asked of all `E_{≥0}`-manifolds at once: one manifold for which they fail would make
-  `massGeometry` void.
+* The restarts are not proved here. They are asked of all `E_{≥0}`-manifolds at once, and hold:
+  `Causal.SingularRestart.massStr_restart_future`, `massStr_restart_past`; `massStr_geometry` is `massGeometry` with them.
 * `transport` and the glued structure are chosen (`Classical.choose`); they are unique
   (`massStr_ext_of_isMor`: at most one `E_{≥0}`-structure makes a covering family of open embeddings morphisms).
 * The gluing of the atlases, for any `(G,X)`, is `Causal.exists_singularGXStructure_of_charts_family`
