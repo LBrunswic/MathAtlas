@@ -2073,3 +2073,14 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - next: T-lor-ode-dependence-move; a planning run
 - hub gate after this entry: red on papers/bbs/ledger only (gate-tests runs the same gate): an unfinished graduation of /atlas-team in lean-gx; in a clean export of the gated commit that ledger is consistent. The rest is green. The verdict was read before the push of d5a0497c.
 - planning run (second of 2026-12-28): theo:CBG on every singular flat spacetime, massive and BTZ lines together, by the abstract theorems and the strict local isometry theorem; no port of lean-gx's E₀ geometry. For /atlas-team: please leave T-ett-cbg-e0 and T-ett-cbg-typeagreement of roadmap/roadmap.toml unstarted, the targets T-loc-singular-rigid, -pregeometry, -restart, -cbg, -cbg-rows of programme/roadmap.toml replace them. The thesis (these.tex:6229-6243) asks for a Fathi-Siconolfi theorem for the semi-continuous cone field of a singular flat spacetime: it is T-loc-singular-smooth-cauchy-time.
+
+## 2026-12-28 · wave of 6 · T-cone-order-from-times, T-loc-singular-rigid, T-abs-cauchy-slice-order, T-loc-singular-pregeometry, T-loc-singular-restart, T-lor-ode-dependence-move
+- T-cone-order-from-times: J_C = F_C for a hyperbolic cone field, so Bernard-Suhr's Theorem 3 is complete (« steep » for a proper function); on a globally hyperbolic singular flat spacetime x ≤ y iff T x ≤ T y for every smooth Cauchy time function, in the cylindrical structure.
+- towards theo:CBG on every singular flat spacetime, each by a strict or independent audit: rigidity of the morphisms into a Hausdorff space (the auditor replaced 120 lines by the strict IsAEMorphism.eq_of_eqOn); the slice at a corresponding boundary point from ≤ alone, BTZ points included; restriction, transport and gluing of E≥0-structures; the restart, future and past, regular, massive and BTZ points, no hypothesis (strict audit and a second reading). Causal.SingularRestart.massStr_geometry is the Causal.CBG.Geometry of all E≥0-manifolds.
+- the plan of the restart had a gap at a BTZ point in the past of the Cauchy surface (the audit of the rigidity found it); closed through I⁺(p), in Lean.
+- T-lor-ode-dependence-move: one copy of the smooth dependence of flows; 12228 constants compared, proofs included, no difference. Pin of Causal at b3f72958.
+- a graduation script failed at its first step and was announced as done for a few minutes; nothing had been written; the wrappers now return the exit code.
+- closed statements: ett 97 of 136, barbot 39 of 39, sbierski-mghd 16 of 19, sbierski-schwarzschild 27 of 30, ers-predictability 25 of 32
+- gates: lean-causal ✓ (23879), lean-lorentz ✓ (12115), ladder ✓ (181 consequences, 2 open), binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: unchanged; OQ-192 first; OQ-202, 210, 198, 209; 207
+- next: T-loc-singular-cbg, proved, its strict audit is running; then T-loc-singular-cbg-rows
