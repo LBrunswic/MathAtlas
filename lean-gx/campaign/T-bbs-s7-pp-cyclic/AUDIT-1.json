@@ -1,0 +1,615 @@
+{
+ "target": "T-bbs-s7-pp-cyclic",
+ "also": "certification of bbsprop:pp (T-bbs-s7-pp)",
+ "package": "lean-gx",
+ "auditor_round": 1,
+ "date": "2026-12-28",
+ "verdict": "minor",
+ "independence": "The auditor wrote none of the four files; AUDIT-2.json of the parallel auditor was not read.",
+ "row_verdict": "A, under a DEC row (delegable). HOLD until that row is written: with no ruling, S compact is an added hypothesis and the row stays partial.",
+ "labels": [
+  {
+   "label": "bbsprop:pp",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked in the file, rightly. exists_spacetime is the printed proposition once S is read compact, connected, with one orientation for the two metrics. The first is a choice that has to be recorded; the others are what « surface », π₁(S) and PSL(2, ℝ) say. If the DEC row is not taken, partial."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Copies renamed by the graduation rules, compiled in order (ThreeArcs, SurfaceConvex, SurfaceHolonomy, SurfaceCyclic) with lean v4.31.0 -DwarningAsError=true on cores 0-5, nice, outside the repository: no warning. Axioms collected on all 383 constants of the four modules: none beyond propext, Classical.choice, Quot.sound; no name starting with not_. `import GX` with the four modules: no clash. Again after lean_edits and master_text, with SurfacePair, HolonomyPair, DualDomainEnds, AdjoinLines, in the three states (base, certified, with the optional theorem).",
+  "input_nowhere": "GX.HyperbolicHolonomyInput occurs in the type of two constants only of the four modules: hyperbolicHolonomyInput_of_cyclicOrder, where it is the conclusion, and hyperbolicHolonomyInput, which is it. The types of exists_spacetime, exists_spacetime_of_loops, exists_holonomy_spacetime were printed: hypotheses TopologicalSpace, CompactSpace, T2Space, ConnectedSpace on S, the data P, the two IsHolonomy, and for the second the loops. exists_spacetime_pants has s₀ only."
+ },
+ "clause_as_written": "The kernel checks it: hyperbolicHolonomyInput fills the field cyclicOrder by SameOrientation.cyclicOrder applied to the variables of the field, no more. All six clauses, every universe.",
+ "proof_by_hand": {
+  "frame": "R = (ξ₀, −ξ₁; ξ₁, ξ₀)/r. Rz − i = (ξ₀ − iξ₁)(z − i)/(ξ₁z + ξ₀) and Rz + i = (ξ₀ + iξ₁)(z + i)/(ξ₁z + ξ₀), so in the disc R is the product by (ξ₀ − iξ₁)/(ξ₀ + iξ₁) = circlePt ξ, the value of cay at ξ₀/ξ₁. R⁻¹AR is upper triangular with entries l, b, 1/l: z ↦ l²z + lb, of centre −lb/(l² − 1), factor l² > 1. Right for either lift, k = pslMk A being the given one of eigenvalue > 1.",
+  "ray": "p_n = c(1 − μⁿ) + iμⁿ. On [i, p_n] the coordinates Re z, |z|² are affine; the point with |z|² = y² has |Re| ≤ 2(y² − 1)|c|μ⁻ⁿ → 0, so it tends to iy, in the image since it is closed. Right.",
+  "limit": "μⁿ ≤ y < μⁿ⁺¹: k⁻ⁿ takes R(iy) to R q, Re q = c(1 − μ⁻ⁿ), Im q = yμ⁻ⁿ ∈ [1, μ]: a compact set, the preimage of which by a closed embedding is compact, so b is there in a compact set of height ≥ δ in the frame of k'. b = k'ⁿ(·) has height ≥ μ'ⁿδ → ∞ there, and n → ∞ with y. Right. The equivariance used is that of γ⁻ⁿ.",
+  "derivative and orientation": "φ = cay ∘ G ∘ cay⁻¹ near 0, G = h' ∘ F ∘ h⁻¹ with F of SameOrientation, det DF > 0; the other factors are holomorphic with derivative not 0. x₀ is off the boundary, so the image of a is a neighbourhood of the centre and φ is right on it. One map of Cayley on both sides: no sign lost. With opposite orientations det < 0 and the order is reversed, as it must be.",
+  "injectivity of the ends": "φ⁻¹ is the same statement with A and B exchanged; radius does not use the orientation, and b x₀ = i is there. If the limits η_i, η_j are one point, uniqueness of the limit of φ⁻¹ along one radius gives ξ_i = ξ_j. Right; the first direction is not needed.",
+  "base point": "x₀ over a point off the boundary exists by exists_notMem_bdry; P, Q ∈ SL(2, ℝ) move a x₀, b x₀ to i; cyclicDet and IsAttractingVec follow (cyclicDet_slVec, conj)."
+ },
+ "instances": "exists_spacetime_pants: true as said, μ_l = μ_r. exists_cyclicOrder_pants: all hypotheses of the clause at once, and both sides positive; two holonomies of one structure are conjugate, so the clause is tested in its easy case only. No surface with μ_l, μ_r not isometric in Lean; said in SCOPE (c).",
+ "word_by_word": [
+  {
+   "text": "« a surface S with some boundary component » (l.3182)",
+   "lean": "charts in the closed half-plane; bdry_nonempty, and Nonempty P.left.BoundaryComponent in the conclusion",
+   "forced": "Hausdorff: the usual sense of « surface ». Connected: π₁(S) without base point, « M homeomorphic to S × ℝ », one quotient. For S not connected the proposition would be read on each component; not meant, nothing lost."
+  },
+  {
+   "text": "« negative Euler characteristic »",
+   "lean": "not a hypothesis",
+   "forced": "it says that S is of finite type: surfaces of infinite type are out. For S compact it follows from the metrics, by hand; what is used of it is proved."
+  },
+  {
+   "text": "« two hyperbolic metrics … with geodesic boundary »",
+   "lean": "GeodesicBoundaryStructure; SameOrientation",
+   "forced": "see compact and orientation below. Two metrics on one smooth oriented S give SameOrientation: no loss."
+  },
+  {
+   "text": "« each boundary component has the same length »",
+   "lean": "length_eq, all components; length defined and unique (hasLength_iff)",
+   "forced": "—"
+  },
+  {
+   "text": "« h_l, h_r the corresponding holonomy representations »",
+   "lean": "any two, any base point; exist",
+   "forced": "—"
+  },
+  {
+   "text": "Ω, « M = Ω/π₁ » (l.3196–3217)",
+   "lean": "SingularSpacetime.toDual, lift, null, exists_mem, eq_closure, nonempty",
+   "forced": "a representation in the quadric; the link with « dual plane disjoint from K » is by hand in the library. The auditor proved it, see optional_theorem."
+  },
+  {
+   "text": "« There exists a manifold with singularities M̂ »",
+   "lean": "IsSingularAdSSpacetime, T2Space",
+   "forced": "—"
+  },
+  {
+   "text": "(1) « The regular part of M̂ is M »",
+   "lean": "isom, regular, dense",
+   "forced": "—"
+  },
+  {
+   "text": "(2) « a future … and a past BTZ-type singularity for each boundary component of M »",
+   "lean": "line C true / false, non-empty, connected, of class btzFuture / btzPast (DEC-254), disjoint, no other",
+   "forced": "« of M » is « of S », as l.3254–3255."
+  }
+ ],
+ "added_hypotheses": {
+  "one orientation": "Forced. l.3189 has values in PSL(2, ℝ), the orientation-preserving isometries, so S is oriented; S is one for the two metrics.",
+  "compact": {
+   "other_side_first": "The word is not printed. A complete surface which has, besides its boundary, ends of infinite area satisfies all that l.3182–3187 print; h is hyperbolic off 1, so x⁺, Λ, K, Ω, c_γ have a meaning; the proposition is true for it (below); and Lean does not cover it. [barbtz1, barbtz2], cited for Ω, treat complete surfaces. DEC-213 prefers the most inclusive reading. Under « Lean ≥ paper » this is a narrowing, so HOLD, or a stronger theorem.",
+   "what_the_text_forces": "No cusp: x⁺ is defined for a hyperbolic transformation (l.3133) and used for every γ (l.3206). Finite type: χ(S). No incomplete metric: Ω/π₁(S) is taken as a quotient by a proper action, h discrete and faithful.",
+   "what_the_text_suggests": "l.3281–3282 use U(d) for « another peripheral loop d », and U(d) needs the two lengths equal, which l.3186 gives for boundary components only: peripheral loops are boundary loops, so S has no other end. [bks], the first source for Ω and written by two of the authors, has « a compact orientable surface of genus g with n boundary components », χ < 0, and its « hyperbolic metrics with geodesic boundary » (arXiv math/0610429, § 1, read): the words of l.3182–3185. (That the key bks is this paper: the list of arXiv 0905.1823v1; the .bib of colI_v1 is not in the hub.)",
+   "true beyond": "For S complete, χ < 0, without cusp, lengths compared on the boundary circles: developing maps are closed embeddings with convex image, which is all that the clause cyclicOrder uses; the five other facts hold; GX.HolonomyPair allows I to be a part of the peripheral loops, and GX.HolonomyPair.nonempty_singularSpacetime applies. By hand. With a cusp the clause hyperbolic is false.",
+   "cost_of_removal": "Moderate, one dispatch, 300 to 500 lines [c]: CompactSpace is used in three places, the uniform ε (exists_pieces), the compact part that meets every orbit (exists_isCompact, for exists_three only) and « a boundary component is a circle ». Replace it by « one ε for both metrics », « the boundary components are compact » and « π₁(S) is not cyclic ». Nothing of SurfaceCyclic changes. Worth doing for its generality; it need not hold the row."
+  },
+  "conclusion": "DELEGABLE. The text leaves « hyperbolic metric with geodesic boundary on a surface S » undefined and nothing in the statement depends on the ends of S; the choice is the definition of the terms, taken from the text's own use and from its source; it is not a correction of the mathematics and not a claim on what the author excluded, which the DEC row says in words. Against: OQ-215 as put to the author contains « S is read compact and oriented » under YES; he has not answered, and his silence is no answer. The master may take it by delegation because the ruling is reversible and disclosed; the author keeps the last word.",
+  "left_of_OQ_215": "Its question, a row on a cited theorem, has no object for this row, and OQ-150 (c) stays for the others. What is left is only « S compact ». base text: OQ-215 rewritten to ask this; if certified: RULED."
+ },
+ "ruling": "DELEGABLE",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean:55",
+   "what": "The checklist gives Ω and M = Ω/π₁(S) a plain ✓; it is a reading (the quadric in the place of AdS_{3,+}, and the sign on Λ in the place of the dual plane), and the SCOPE does not say it, nor that the rays are open.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean:59",
+   "what": "SCOPE (a) says what compact excludes for cusps only, not the complete surfaces with ends of infinite area, for which the theorem is true and not stated. Same silence in the REPORT.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean:4,22,52,947; SurfaceConvex.lean:9",
+   "what": "They speak of a cited input and of a clause that is not proved, which SurfaceCyclic makes false.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json:18",
+   "what": "The sha256 of SurfaceConvex and SurfaceHolonomy are those before the edits of their audit.",
+   "fix": "report_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceConvex.lean",
+   "old": "It is the common ground of five clauses of the cited input `GX.HyperbolicHolonomyInput` of `bbsprop:pp`. No ledger label",
+   "new": "It is the common ground of five of the six clauses of `GX.HyperbolicHolonomyInput`, which `bbsprop:pp` uses. No ledger label"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "geodesic boundary: five clauses of the cited input (BBS § 7.3)",
+   "new": "geodesic boundary: five of the six clauses of `GX.HyperbolicHolonomyInput` (BBS § 7.3)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "for a compact surface; five are proved here, from `GXScaffold.BBS.SurfaceConvex`.",
+   "new": "for a compact surface; five are proved here, from `GXScaffold.BBS.SurfaceConvex`, and the sixth in `GXScaffold.BBS.SurfaceCyclic`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "* **`GX.hyperbolicHolonomyInput_of_cyclicOrder`**: the cited input from its clause `cyclicOrder` alone.",
+   "new": "* **`GX.hyperbolicHolonomyInput_of_cyclicOrder`**: the six clauses from the clause `cyclicOrder` alone."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "* **(a)** The clause `cyclicOrder` is not proved; it is the hypothesis of `hyperbolicHolonomyInput_of_cyclicOrder`.",
+   "new": "* **(a)** The clause `cyclicOrder` is not proved here; it is the hypothesis of `hyperbolicHolonomyInput_of_cyclicOrder`, and it is\n  proved in `GXScaffold.BBS.SurfaceCyclic`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "/-! ## 6. What is left of the cited input -/",
+   "new": "/-! ## 6. The six clauses from `cyclicOrder` -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "/-- **Of the six clauses of `GX.HyperbolicHolonomyInput` one is left, `cyclicOrder`**: the five others are proved. -/",
+   "new": "/-- **The six clauses of `GX.HyperbolicHolonomyInput` from one of them, `cyclicOrder`**: the five others are proved above, and\n`cyclicOrder` in `GX.BBS.SurfaceCyclic`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean",
+   "old": "| `Ω`, `M = Ω/π₁(S)`, `M̂`, its singular lines | ✓ `GX.HolonomyPair.SingularSpacetime`, see `GX.BBS.DualDomainEnds` |",
+   "new": "| `Ω`, `M = Ω/π₁(S)` | ⚠ reading: `Ω` of l.3217 in the quadric, SCOPE (e) |\n| `M̂`, its singular lines | ✓ `GX.HolonomyPair.SingularSpacetime`, see `GX.BBS.DualDomainEnds` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean",
+   "old": "are not proved.\n\nProvenance:",
+   "new": "are not proved.\n* **(e)** `Ω` is `{B₋₁(x, λ) > 0 on Λ}` in the quadric `X₋₁`; that it is a copy of the set of l.3217, in `AdS_{3,+} = X₋₁/±1`, is\n  argued by hand (`GX.BBS.DualDomain`, SCOPE (a)). The rays are open, without the vertex that l.3266 gives them.\n\nProvenance:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean",
+   "old": "* **(a)** `S` compact: with a cusp `x⁺(h(c))` is not defined.",
+   "new": "* **(a)** `S` compact: with a cusp `x⁺(h(c))` is not defined. For a complete `S` with ends of infinite area, the lengths being\n  compared on the boundary components only, the theorem holds too, by hand; it is not stated here."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json",
+   "old": "1f1b9a4151b217e56dfde3802394118917d53283f9dc90575655e0f13ee3bec8",
+   "new": "ade7053cec1ecaf1fe9b70480da33f5fa69e29cc352ce6c4aac465ebdf03ac24"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json",
+   "old": "044bcbc10893dacf812e7d480c070d1102e30c07d973a2b85ada18304227d6ac",
+   "new": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json",
+   "old": "4bde8b5e3768438061406872a5c407e8d5794611545997045e28a653aa1b246d",
+   "new": "c7c662e40446545ba21f4a7873274da1f0f08935ed76b4fb5c5e30fef10c9ce2"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json",
+   "old": "S compact, connected, Hausdorff: added, the text does not say them; a cusp is excluded by it, where x+(h(c)) of l.3206 is not defined",
+   "new": "S compact, connected, Hausdorff: added, the text does not say them; a cusp is excluded by it, where x+(h(c)) of l.3206 is not defined, and so are complete surfaces with ends of infinite area, for which the proposition holds by hand"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-convex/REPORT.json",
+   "old": "27b1b2ff93a45e209a8125c820edb44367c94b67630d24f9cd555b2492a18eb0",
+   "new": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json",
+   "old": "27b1b2ff93a45e209a8125c820edb44367c94b67630d24f9cd555b2492a18eb0",
+   "new": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json",
+   "old": "e26028577a6b5df3c2426d56a2728ff19e7d7977777c9eb551665c22b090535a",
+   "new": "c7c662e40446545ba21f4a7873274da1f0f08935ed76b4fb5c5e30fef10c9ce2"
+  }
+ ],
+ "edits_note": "Docstrings only; the code outside comments was compared and is unchanged. Written against the files as they are after the edits of T-bbs-s7-pp-convex and T-bbs-s7-pp-clauses. Order: lean_edits, report_edits, graduation (ThreeArcs, SurfaceConvex, SurfaceHolonomy, SurfaceCyclic), master_text, if_certified, optional_theorem.",
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SurfaceConvex.lean": {
+   "before": "27b1b2ff93a45e209a8125c820edb44367c94b67630d24f9cd555b2492a18eb0",
+   "after": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean": {
+   "before": "e26028577a6b5df3c2426d56a2728ff19e7d7977777c9eb551665c22b090535a",
+   "after": "c7c662e40446545ba21f4a7873274da1f0f08935ed76b4fb5c5e30fef10c9ce2"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/SurfaceCyclic.lean": {
+   "before": "1f1b9a4151b217e56dfde3802394118917d53283f9dc90575655e0f13ee3bec8",
+   "after": "ade7053cec1ecaf1fe9b70480da33f5fa69e29cc352ce6c4aac465ebdf03ac24"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-cyclic/REPORT.json": {
+   "before": "9602ae84dcb6f6ae2a0e0ed561ef060bbd0f6c3a666ef492ef03f42dabdfbc58",
+   "after": "62c69ca997a2b468f8c5af6ad688735e7e55255c9fb03de878eef71b4d3c6741"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-convex/REPORT.json": {
+   "before": "0e96323e786e85a0c59f198119ccaedf784e86c2ca9d344699ffc99297af940d",
+   "after": "203bc6e57aec3f35c6d3b9dad61d263a1b5bfc69c10ae40bd0585b528aa43139"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json": {
+   "before": "7ea465e47b5da99a0e7f737b047452e38a28413e5926fead661275f2ec98ffd7",
+   "after": "2e252a8a531bb0c33d4a6ad84861906c952d671a90cff3442279119fbf4ff025"
+  }
+ },
+ "sha256_strict": {
+  "lean-gx/GX/BBS/SurfaceConvex.lean": {
+   "before": null,
+   "base": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636",
+   "certified, DEC-NNN not replaced": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+  },
+  "lean-gx/GX/BBS/SurfaceHolonomy.lean": {
+   "before": null,
+   "base": "bd898e24828d739c635f672bb370da6947e57b73924776f0634742d2ab49d721",
+   "certified, DEC-NNN not replaced": "bd898e24828d739c635f672bb370da6947e57b73924776f0634742d2ab49d721"
+  },
+  "lean-gx/GX/BBS/SurfaceCyclic.lean": {
+   "before": null,
+   "base": "c757ab5e798c8e7827534c7554b2b7383b8c806d0ec11f6331be80b740661b6f",
+   "certified, DEC-NNN not replaced": "f8129595d4503cb535f6267d5f09b6747d55c0536f511a90715e3527f42af3aa"
+  },
+  "lean-gx/GX/Topology/ThreeArcs.lean": {
+   "before": null,
+   "base": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88",
+   "certified, DEC-NNN not replaced": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88"
+  },
+  "lean-gx/GX.lean": {
+   "before": "e7392f68c6869c4fb45db8f5a37b6d84a9ee0b1deaa8a1b2bf2769836fd86464",
+   "base": "bfceb1d700cfc52b485fca78c3d2610cedb526d4a1ec9c75511136e312022d35",
+   "certified, DEC-NNN not replaced": "bfceb1d700cfc52b485fca78c3d2610cedb526d4a1ec9c75511136e312022d35"
+  },
+  "lean-gx/GX/BBS/SurfacePair.lean": {
+   "before": "758ed0e8b5134893e0c2c1f618ec389887d6193ec352a08fd2b15a11678fc9c4",
+   "base": "ac3751ac57a33d28c427cf6be75ae14041b49a76fb000ebc85fcfd5843601f12",
+   "certified, DEC-NNN not replaced": "bb1da1270cdf21b684ec1e6729b82a11672191e0853938d8aef26c219dfcccd0"
+  },
+  "lean-gx/GX/BBS/HolonomyPair.lean": {
+   "before": "937372d03e5d152a8ed65a71da26d23700699506d785157735d681115a24f07b",
+   "base": "5fa1af999ab179512d90e29a251b30916a59abc4d92492ab8c76b71a1491a116",
+   "certified, DEC-NNN not replaced": "5fa1af999ab179512d90e29a251b30916a59abc4d92492ab8c76b71a1491a116"
+  },
+  "lean-gx/GX/BBS/DualDomainEnds.lean": {
+   "before": "3b96a768a6a2566c2314f81c843c3aee9c4c739db3900ba629ba67103ed836fc",
+   "base": "ec8248c18d7885e17f97061e9f821723fbfba536758eb31f6cea6a9c8855c4ba",
+   "certified, DEC-NNN not replaced": "d3e1f39947204be3c80a202ea50a0b89606181234fe0bc74de7398c2528ff9d3"
+  },
+  "lean-gx/GX/BBS/AdjoinLines.lean": {
+   "before": "44b4e89d217dc63475dac129858e312eb17b2c920a1637828df226986215b8b0",
+   "base": "44b4e89d217dc63475dac129858e312eb17b2c920a1637828df226986215b8b0",
+   "certified, DEC-NNN not replaced": "25de2cc9f7d892c82e8aa1231a5df99964bc36e66977bbc717a0b94289248693"
+  }
+ },
+ "scope_check": "git status: in lean-gx only untracked files, the scaffold files and campaign directories of the four targets; the changes in lean-causal and programme/ are of /ett-programme. Nothing outside the scope is imputed to the closer.",
+ "master_text": {
+  "scope_note": "No label certified. For the four targets graduating together; it includes and replaces master_text of T-bbs-s7-pp-convex/AUDIT-1.json. The pairs of T-bbs-planar-three-arcs/AUDIT-1.json are applied beside, before or after: same result, rehearsed.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "OQ-215, asked of the author: may the row be closed on a theorem of the textbooks that is named in the statement and not proved in Lean (GX.HyperbolicHolonomyInput)? This is OQ-150 (c) for this row. Nothing else is missing for the statement: S, its two metrics and their holonomies are in it (GX.SurfacePair.exists_singularSpacetime)",
+    "new": "OQ-215, asked of the author: is the surface S of l.3182 compact? Nothing else is missing: the proposition is proved for S compact, connected and oriented, with no cited theorem (GX.SurfacePair.exists_spacetime)"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/SurfacePair.lean\", \"GX/BBS/DualDomainEnds.lean\",",
+    "new": "extra_lean_files = [\"GX/BBS/SurfaceCyclic.lean\", \"GX/BBS/SurfacePair.lean\", \"GX/BBS/SurfaceHolonomy.lean\", \"GX/BBS/SurfaceConvex.lean\", \"GX/Topology/ThreeArcs.lean\", \"GX/BBS/DualDomainEnds.lean\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "decls = [\"GX.SurfacePair.exists_singularSpacetime\", \"GX.SurfacePair.exists_holonomy_singularSpacetime\", \"GX.SurfacePair\", \"GX.GeodesicBoundaryStructure\", \"GX.HyperbolicHolonomyInput\", \"GX.SurfacePair.holonomyPair\",",
+    "new": "decls = [\"GX.SurfacePair.exists_spacetime\", \"GX.SurfacePair.exists_spacetime_of_loops\", \"GX.SurfacePair.exists_holonomy_spacetime\", \"GX.SurfacePair\", \"GX.GeodesicBoundaryStructure\", \"GX.hyperbolicHolonomyInput\", \"GX.GeodesicBoundaryStructure.SameOrientation.cyclicOrder\", \"GX.GeodesicBoundaryStructure.IsHolonomy.finite_bounded\", \"GX.GeodesicBoundaryStructure.IsHolonomy.isHyperbolic\", \"GX.GeodesicBoundaryStructure.IsHolonomy.exists_three\", \"GX.GeodesicBoundaryStructure.IsHolonomy.side\", \"GX.GeodesicBoundaryStructure.IsBoundaryComponent.eq_of_conj\", \"GX.GeodesicBoundaryStructure.IsDevelopingMap.isClosedEmbedding\", \"GX.GeodesicBoundaryStructure.IsDevelopingMap.range_eq\", \"GX.ThreeArcs.isCCW_iff_ends\", \"GX.SurfacePair.holonomyPair\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.PantsSurface.pantsSurfacePair\", \"GX.PantsSurface.exists_singularSpacetime_pants\",",
+    "new": "\"GX.PantsSurface.pantsSurfacePair\", \"GX.PantsSurface.exists_spacetime_pants\", \"GX.PantsSurface.exists_cyclicOrder_pants\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Partial: the statement is the printed one and rests on one cited theorem. PROVED UNDER THE CITED INPUT (T-bbs-s7-pp-surface, 2026-12-28; GX/BBS/SurfacePair.lean, GX.SurfacePair.exists_singularSpacetime): S a compact connected surface with a boundary, μ_l, μ_r two hyperbolic metrics with geodesic boundary, for one orientation, each boundary component having the same length for both, h_l, h_r any holonomies of them. There is a Hausdorff singular AdS spacetime M̂, M = Ω/π₁(S) embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each boundary component of S, every singular line is a connected part of one of these, and there is no interaction. THE CITED INPUT, GX.HyperbolicHolonomyInput, a hypothesis of the theorem which #print axioms does not show: for all such surfaces the holonomies are faithful and discrete, hyperbolic off 1 and not elementary, a boundary loop has the other attracting points on one side of its axis, two boundary components are not freely homotopic, and two metrics give one cyclic order to the attracting points. References: Martelli, arXiv 1610.02592; Labourie–McShane, math/0611245; Burger–Iozzi–Wienhard, 1004.2894; the clauses that they state for closed surfaces are applied to the double, by hand. PROVED WITH NO CITED INPUT: the holonomies exist and are unique up to conjugation; each boundary component is a circle with one length ℓ > 0, and tr² h(c) = 4 cosh²(ℓ/2); and, for any h_l, h_r with these properties, the whole construction, without the theorems that the text cites on Ω (GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime). READINGS: S is compact, connected and oriented (« negative Euler characteristic » then follows); « boundary component of M » is one of S; Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT COVERED: M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCE: a pair of pants made of two right-angled hexagons, μ_l = μ_r (GX.PantsSurface.pantsSurfacePair), under the cited input; without it, the group of a pair of pants, h_l = h_r, two of its three boundary loops (GX.Pants.nonempty_singularSpacetime_pantsPair), and the pairs of a family of one-holed tori, h_l and h_r not conjugate, the boundary loop being the commutator, that they are the whole boundary said by hand (GX.Torus.nonempty_singularSpacetime_torusPair). ",
+    "new": "Partial: the theorem is proved, with no cited input; what is not settled is a reading of l.3182–3187, S compact (OQ-215). PROVED (T-bbs-s7-pp-cyclic, 2026-12-28; GX/BBS/SurfaceCyclic.lean, GX.SurfacePair.exists_spacetime; exists_spacetime_of_loops for loops given in advance): S a compact connected surface with a boundary, μ_l, μ_r two hyperbolic metrics with geodesic boundary, for one orientation, each boundary component having the same length for both, h_l, h_r any holonomies of them. There is a Hausdorff singular AdS spacetime M̂, M = Ω/π₁(S) embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each boundary component of S, every singular line is a connected part of one of these, and there is no interaction. THE HOLONOMIES: all that the proof uses of them is proved, for every such surface (GX.hyperbolicHolonomyInput, which was a cited input before): they are faithful and discrete, hyperbolic off 1 and not elementary, a boundary loop has the other attracting points on one side of its axis, two boundary components are not freely homotopic, and two metrics give one cyclic order to the attracting points. The developing map is a closed embedding onto an intersection of half-planes (GX/BBS/SurfaceConvex.lean; Martelli, arXiv 1610.02592, Theorem 3.5.2); the cyclic order comes from the limits of the change of developing map along the radii that end at the attracting points (GX/BBS/SurfaceCyclic.lean, GX/Topology/ThreeArcs.lean). PROVED TOO: the holonomies exist and are unique up to conjugation; each boundary component is a circle with one length ℓ > 0, and tr² h(c) = 4 cosh²(ℓ/2). The theorems that the text cites on Ω are not used (GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime). READINGS: S is compact and connected, with one orientation for μ_l and μ_r (« negative Euler characteristic » then follows, by hand); « boundary component of M » is one of S; Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT CERTIFIED: complete surfaces with ends of infinite area, for which the proposition is true by hand; M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCE: a pair of pants made of two right-angled hexagons, μ_l = μ_r, no hypothesis left (GX.PantsSurface.exists_spacetime_pants); at the level of the group, h_l and h_r not conjugate, a family of one-holed tori, the boundary loop being the commutator, that it is the whole boundary said by hand (GX.Torus.nonempty_singularSpacetime_torusPair). "
+   }
+  ],
+  "2_note": "Row bbsprop:pp stays D, partial. The new decls exist (checked by #check).",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SurfacePair\n",
+    "new": "import GX.BBS.SurfacePair\nimport GX.BBS.SurfaceConvex\nimport GX.BBS.SurfaceHolonomy\nimport GX.BBS.SurfaceCyclic\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "its holonomies, and the spacetime `M̂` of `bbsprop:pp` under a cited input",
+    "new": "its holonomies, and the spacetime `M̂` of `bbsprop:pp` from six facts on them, `GX.HyperbolicHolonomyInput`, which `GX.BBS.SurfaceCyclic` proves"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "kind `research`; OQ-215, OQ-150 (c), DEC-295)",
+    "new": "kind `research`; OQ-215, DEC-295)"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "standard axioms only; the main theorem has a cited input as a hypothesis.",
+    "new": "standard axioms only. The main theorem has a hypothesis, `GX.HyperbolicHolonomyInput`; it is a theorem, `GX.hyperbolicHolonomyInput`, and\n`GX.SurfacePair.exists_spacetime` is the main theorem without it, both in `GX.BBS.SurfaceCyclic`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "* **The cited input**: **`GX.HyperbolicHolonomyInput`**, one `Prop` that quantifies over all these surfaces, metrics, base\n  points and holonomies; six clauses, each with its reference.",
+    "new": "* **The input**: **`GX.HyperbolicHolonomyInput`**, one `Prop` that quantifies over all these surfaces, metrics, base\n  points and holonomies; six clauses, each with a reference. It was a cited theorem; it is proved now, by proofs of their own:\n  five clauses in `GX.BBS.SurfaceHolonomy`, `cyclicOrder` in `GX.BBS.SurfaceCyclic`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "| (!) from the cited input, but for `c ≠ 1` and the equal traces, proved |",
+    "new": "| ✓ from the input, proved in `GX.BBS.SurfaceCyclic`; `c ≠ 1` and the equal traces are proved here |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "* **(a)** The input is a hypothesis, not an axiom and not proved here; the axioms of the theorem do not show it (OQ-150 (c)).",
+    "new": "* **(a)** The input is a hypothesis of the theorems of this file, not an axiom and not proved here; the axioms of these theorems do not\n  show it. The theorems without it are in `GX.BBS.SurfaceCyclic`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "/-! ## 5. The cited input, and the proposition for the surface -/",
+    "new": "/-! ## 5. The input, and the proposition for the surface -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "/-- **The cited input**: what textbooks prove of the holonomies",
+    "new": "/-- **The input**: what textbooks prove of the holonomies"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "It is a hypothesis of the theorems below, never an axiom, as\n`GX.BTZLine.CountableLinesInput`. References, read on the arXiv:",
+    "new": "It is a hypothesis of the theorems below, never an axiom,\nand it is proved: `GX.hyperbolicHolonomyInput` (`GX.BBS.SurfaceCyclic`). References, read on the arXiv:"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "intersection of half-planes with disjoint boundaries. -/",
+    "new": "intersection of half-planes with disjoint boundaries; for `S` compact it is proved in `GX.BBS.SurfaceConvex`. -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "have the properties (H1)–(H4)**, under the cited input, for any choice",
+    "new": "have the properties (H1)–(H4)**, under the input, for any choice"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "for the surface of l.3182–3187**, under the cited input. `S` is a compact",
+    "new": "for the surface of l.3182–3187**, under the input; without it, `GX.SurfacePair.exists_spacetime`. `S` is a compact"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "all its hypotheses hold for the pair of pants, but for the cited input. -/",
+    "new": "all its hypotheses hold for the pair of pants, the input by\n`GX.hyperbolicHolonomyInput`; without it, `GX.PantsSurface.exists_spacetime_pants`. -/"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HolonomyPair.lean",
+    "old": "* **(a)** That the holonomies of two hyperbolic metrics have (H1)–(H4) is not proved: it is the cited\n  input of `GX.BBS.SurfacePair`, where the surface and its two metrics are in the statement. By hand each is true, a pair of pants included, whose three loops are\n  boundary loops.",
+    "new": "* **(a)** That the holonomies of two hyperbolic metrics on a compact surface have (H1)–(H4) is not proved here but in\n  `GX.BBS.SurfaceCyclic` (`GX.hyperbolicHolonomyInput`), with the surface and its two metrics of `GX.BBS.SurfacePair`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/DualDomainEnds.lean",
+    "old": "(H1)–(H4) being a cited input there (OQ-215).",
+    "new": "and `GX.BBS.SurfaceCyclic` proves (H1)–(H4) for them (OQ-215)."
+   }
+  ],
+  "4_note": "Docstrings only. Rebuild SurfacePair, HolonomyPair, DualDomainEnds and what imports them.",
+  "5_kb": [
+   {
+    "title": "Geodesic segments and convexity in the hyperbolic plane: GX.HypSeg, the coordinates (Re z, |z|²)",
+    "body": "GX/BBS/SurfaceConvex.lean. mathlib has no geodesic segment of UpperHalfPlane. GX.HypSeg.klein z = (Re z, |z|²) sends geodesics to affine lines, so segPt a b t (continuous in a, b, t), seg a b and GeodConvex reduce to affine convexity; PSL(2, ℝ) acts by projective maps (exists_weights, smul_mem_seg); balls and half-planes {0 ≤ Re (g z)} are convex (dist_le_of_mem_seg, re_nonneg_of_mem_seg), balls strictly (dist_segPt_lt, SurfaceHolonomy.lean). mem_seg_iff gives the metric form d(a, z) + d(z, b) = d(a, b). The parameter of segPt is not the arc length. `open scoped UpperHalfPlane` makes σ a token: do not name a variable σ."
+   },
+   {
+    "title": "A local homeomorphism with half-ball pieces: prove that « the segment from D x to D y lifts from x to y » is open and closed in the pair (x, y)",
+    "body": "GX/BBS/SurfaceConvex.lean, GX.HypSeg.lifts. With pieces of one radius ε, use induction on the length by steps ε/2, for both ends at once: the first point of division m is in the ball of a piece. At a boundary point m no case distinction on touching points is needed: the segment from m to a near end lifts by the induction, starts in the half-plane of m, so its end is in this half-plane (Lifts.re_nonneg), and the half-plane is convex. Injective, closed embedding, convex image and « one side » follow. Hausdorff is needed: two points that are not separated have one image."
+   },
+   {
+    "title": "An element of PSL(2, ℝ) that keeps a closed convex set of ℍ and moves its points by at least ε > 0 is hyperbolic",
+    "body": "GX/BBS/SurfaceHolonomy.lean, GX.HypSeg.isHyperbolic_of_le_dist. Not elliptic: the point of the set nearest to the fixed point would be fixed (strict convexity of the balls). Not parabolic: the middle of z and z + n is in the set, at a height that tends to ∞, where the displacement tends to 0. For a cocompact action the bound ε is GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_le_dist."
+   },
+   {
+    "title": "The boundary values of an equivariant map between two convex sets of ℍ, at attracting points: compactness along the ray, no quasi-geodesic",
+    "body": "GX/BBS/SurfaceCyclic.lean. a, b : E → ℍ, a a closed embedding with convex image, k and k' the values on the two sides of one transformation of E, k hyperbolic. GX.HypSeg.exists_frame: a rotation R about i, which is the product by circlePt ξ in the disc, sends ∞ to the attracting point ξ, and in this frame k is a homothety with its centre on ℝ; so one matrix gives the radius, the action and the limit, and the second fixed point is not used. ray_mem: the ray from i to ξ is in the image, limit of the segments [i, kⁿ i]. tendsto_along: k⁻ⁿ brings the ray back in one compact set, so b along it is k'ⁿ of a compact set and tends to the attracting point of k'. The converse (equal limits come from equal ends) is the same theorem with a and b exchanged. Only the closed embedding and the convexity are used, not that the quotient is compact."
+   },
+   {
+    "title": "A germ read through an embedding: a derivative at f x from map f (𝓝 x) = 𝓝 (f x); smooth maps with positive Jacobian, GX.PosDeriv",
+    "body": "GX/BBS/SurfaceCyclic.lean. To differentiate φ, known by φ ∘ f = g only, prove map f (𝓝 x) = 𝓝 (f x), then HasFDerivAt.congr_of_eventuallyEq with eventually_map: what φ is off the image of f plays no part, Function.invFun is enough to define it. GX.PosDeriv F z, a real derivative of positive determinant, has a rule of the chain (PosDeriv.comp) and holds for a complex derivative that is not 0, for the map of Cayley and for PSL(2, ℝ) (exists_posDeriv_psl). For a surface with boundary take x off the boundary: GX.GeodesicBoundaryStructure.exists_notMem_bdry."
+   }
+  ],
+  "5_kb_pairs": [
+   {
+    "file": "lean-gx/kb/entries/1368-a-compact-surface-with-geodesic-boundary.md",
+    "old": "By hand; the double needs",
+    "new": "Done in GX/BBS/SurfaceConvex.lean (GX.HypSeg.lifts); the double needs"
+   },
+   {
+    "file": "lean-gx/kb/entries/1368-a-compact-surface-with-geodesic-boundary.md",
+    "old": "follow; Gauss-Bonnet is not needed.",
+    "new": "follow (GX/BBS/SurfaceHolonomy.lean); Gauss-Bonnet is not needed."
+   },
+   {
+    "file": "lean-gx/kb/entries/1367-a-cited-theorem-on-the-objects-of-the-te.md",
+    "old": "It is a hypothesis of the theorems, and #print axioms does not show it: say so in the header and in the row.",
+    "new": "It was a hypothesis of the theorems, and #print axioms does not show a hypothesis: say so in the header and in the row. (Proved since, GX.hyperbolicHolonomyInput in GX/BBS/SurfaceCyclic.lean; as the input is a Prop, removing it changed no statement.)"
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ROUTE: E the universal cover, D a developing map. By compactness",
+    "new": "RESULT (2026-12-28, audit AUDIT-1): true as titled, and S connected is not needed, GX/BBS/SurfaceConvex.lean: GX.GeodesicBoundaryStructure.IsDevelopingMap.isClosedEmbedding, geodConvex, exists_side, exists_boundary_side; more than the title, range_eq: the image is the intersection of the half-planes bounded by its boundary lines; exists_le_dist: one lower bound for the displacements; exists_isCompact: a compact part meets every orbit (S connected). Segments of ℍ and convexity: GX.HypSeg. « One side » is by the lifts of segments, not from convexity. Instance: the pair of pants. No label is certified. What follows is the text before the proof. ROUTE: E the universal cover, D a developing map. By compactness"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ROUTE: DISCRETE: 100 to 150. h is injective as D is.",
+    "new": "RESULT (2026-12-28, audit AUDIT-1): true as titled, with no input, GX/BBS/SurfaceHolonomy.lean: GX.GeodesicBoundaryStructure.IsHolonomy.finite_bounded, isHyperbolic, exists_three, side, and IsBoundaryComponent.eq_of_conj, each the clause as it is written; GX.hyperbolicHolonomyInput_of_cyclicOrder: the input is equivalent to its clause cyclicOrder, proved in T-bbs-s7-pp-cyclic. Elliptic by the point of the image nearest to the fixed point, nonelementary by the strict convexity of |Re z| ≤ κ Im z. Instance: the pair of pants, a boundary loop and an element off its powers. No label is certified. What follows is the text before the proof. ROUTE: DISCRETE: 100 to 150. h is injective as D is."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ROUTE: φ = D_B ∘ D_A⁻¹ : D_A(E) → D_B(E) is an equivariant homeomorphism,",
+    "new": "RESULT (2026-12-28, audit AUDIT-1): true as titled, GX/BBS/SurfaceCyclic.lean: GX.GeodesicBoundaryStructure.SameOrientation.cyclicOrder, the clause as it is written; GX.hyperbolicHolonomyInput, the whole input, a theorem without hypothesis; GX.SurfacePair.exists_spacetime, exists_spacetime_of_loops, exists_holonomy_spacetime, the proposition without the input. Of the metrics the proof of the clause uses that the two developing maps are closed embeddings with convex images, not that S is compact. Instances on the pair of pants, μ_l = μ_r: exists_spacetime_pants, exists_cyclicOrder_pants. What follows is the text before the proof. ROUTE: φ = D_B ∘ D_A⁻¹ : D_A(E) → D_B(E) is an equivariant homeomorphism,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Nothing is left to prove for the row but this input. The row is partial; the mark waits on OQ-215, rewritten: may a row be closed on a cited theorem (OQ-150 (c))?",
+    "new": "This input is proved since (T-bbs-s7-pp-cyclic, GX.hyperbolicHolonomyInput; GX/BBS/SurfaceCyclic.lean, GX.SurfacePair.exists_spacetime): nothing is left to prove for the row. The row is partial; the mark waits on OQ-215, rewritten: is S of l.3182 compact?"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "LEFT HERE: the mark, that is OQ-215. TO DISCLOSE: (H1)–(H4) are textbook facts for a compact oriented S with χ(S) < 0, taken as hypotheses;",
+    "new": "LEFT HERE: the mark, that is OQ-215. TO DISCLOSE: S is compact and connected, with one orientation for μ_l and μ_r; (H1)–(H4) are proved for it;"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-bbs-s7-pp-adjoin\", \"T-bbs-s7-pp-domain\", \"T-bbs-s7-pp-model\", \"T-bbs-s7-pp-holonomy\", \"T-bbs-s7-pp-ends\"]",
+    "new": "depends = [\"T-bbs-s7-pp-adjoin\", \"T-bbs-s7-pp-domain\", \"T-bbs-s7-pp-model\", \"T-bbs-s7-pp-holonomy\", \"T-bbs-s7-pp-ends\", \"T-bbs-s7-pp-surface\", \"T-bbs-s7-pp-cyclic\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The input was checked by hand clause by clause, for closed S too, and is true.",
+    "new": "The input was checked by hand clause by clause, for closed S too, and is true; it is a theorem since T-bbs-s7-pp-cyclic."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "it is not proved that surfaces have them (OQ-215)",
+    "new": "that compact surfaces have them is proved since, T-bbs-s7-pp-cyclic"
+   }
+  ],
+  "6_note": "Set T-bbs-s7-pp-convex, T-bbs-planar-three-arcs, T-bbs-s7-pp-clauses, T-bbs-s7-pp-cyclic done, without --evidence; titles stay. T-bbs-s7-pp stays planned.",
+  "7_register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "BBS § 7.3, bbsprop:pp (l.3243–3250): (rewritten 2026-12-28) may this row be closed on one theorem of the textbooks that is named in the Lean statement and not proved in Lean? YES or NO. PROVED: the proposition as printed, for a compact connected surface S with a boundary and two hyperbolic metrics with geodesic boundary, for one orientation of S, with equal boundary lengths: M̂ exists, its regular part is M = Ω/π₁(S), and it has one future and one past BTZ-type line for each boundary component, and no other singular line. The theorems that the text cites on Ω are not used. CITED, as a hypothesis of the theorem: the classical facts on the holonomy of such a surface. It is faithful and discrete; every element other than 1 is hyperbolic; it is not elementary; the attracting points of the elements that are not powers of a boundary loop are on one side of the axis of this loop; two different boundary components are not freely homotopic; two metrics give the same cyclic order to the attracting points. An audit checked by hand that they are true for all these surfaces, with a reference for each. YES: the row closes; its note says « rests on a cited theorem » and names it; and S in l.3182 is read compact and oriented. The rule is the one asked in OQ-150 (c); the rows of other papers that rest on a cited theorem would then be looked at one by one, none closes by this answer alone. NO: the row stays partial, with nothing false in it, until these facts are proved for surfaces, three to five proofs more (an estimate); an audit found elementary proofs by hand for all of them, and the work has begun: if it succeeds, this question has no object. Recommended: YES, since the cited facts are textbook matter and the text itself uses them without a word.",
+    "new": "BBS § 7.3, bbsprop:pp (l.3243–3250): (rewritten 2026-12-28) is the surface S of l.3182 compact? YES or NO. The question asked here before, whether the row may rest on a theorem of the textbooks that is not proved in Lean, has no object any more: that theorem is proved. PROVED, with no cited theorem: the proposition as printed, for a compact connected surface S with a boundary and two hyperbolic metrics with geodesic boundary, for one orientation of S, with equal boundary lengths: M̂ exists, its regular part is M = Ω/π₁(S), and it has one future and one past BTZ-type line for each boundary component, and no other singular line. The text says neither « compact » nor « oriented ». Cusps are left out by the text itself: x⁺ is defined for a hyperbolic transformation (l.3133) and used for the holonomy of every loop (l.3206). A complete surface which has, besides its boundary, ends of infinite area is not left out in words; the proposition is true for it, by hand, and is not proved in Lean. YES: the row closes. NO: the row stays partial until the theorem is proved for these surfaces too, one proof more (an estimate). Recommended: YES; the paper of Bonsante, Krasnov and Schlenker that the text cites for Ω has a compact orientable surface."
+   }
+  ],
+  "7_note": "OQ-215 stays OPEN with another question. If the row is certified in the same commit, apply this pair first and then if_certified."
+ },
+ "if_certified": {
+  "condition": "the DEC row is taken by delegation, after the other auditor's opinion",
+  "order": "after master_text, in the order given here; DEC-NNN and DATE to be replaced everywhere (next free: DEC-349)",
+  "1_register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "insert_after_row": "DEC-348 (or the last DEC row)",
+    "row": "| DEC-NNN | DATE | BBS § 7.3, bbsprop:pp (l.3243–3250), after T-bbs-s7-pp-cyclic (GX/BBS/SurfaceCyclic.lean); DEC-254 is kept; it closes OQ-215: (a) OQ-215 asked first whether this row may rest on a cited theorem, on the holonomies of a compact hyperbolic surface with geodesic boundary. This theorem is proved (GX.hyperbolicHolonomyInput): a fact. So nothing is ruled here on rows that rest on a cited theorem, and OQ-150 (c) stays asked for the others; (b) l.3182–3187 print « a surface S with some boundary component and negative Euler characteristic » and « two hyperbolic metrics μ_l and μ_r with geodesic boundary », define neither, and do not say whether S is compact or has other ends. L.3133 defines x⁺ for a hyperbolic transformation, and l.3206 uses it for h_l(γ) and h_r(γ), γ ∈ π₁(S), which leaves no cusp. L.3281–3282 use U(d) for a peripheral loop d, and U is defined for the loops that represent a boundary component (l.3254–3272). L.3196 takes Ω from [barbtz1], [barbtz2] and [bks]; [bks] has « a compact orientable surface » of negative Euler characteristic and its hyperbolic metrics with geodesic boundary (arXiv math/0610429, § 1). These are facts, read in the texts. The choice, definitional, is that S is a connected Hausdorff compact surface, and a hyperbolic metric with geodesic boundary on S an atlas of charts in the closed half-plane {Re z ≥ 0} of ℍ with changes of charts in PSL(2, ℝ) (GX.GeodesicBoundaryStructure). This ruling does not say that the text leaves out a complete surface which has, besides its boundary, ends of infinite area: for these, the lengths being compared on the boundary components, the proposition is true by hand and is not certified, and the row says so; if the author means them too, the row is to be reopened for them; (c) l.3189 has the holonomies in PSL(2, ℝ), the isometries of ℍ that keep the orientation, and names one S for the two metrics: facts. The choice is one smooth structure and one orientation of S for μ_l and μ_r (GX.GeodesicBoundaryStructure.SameOrientation); « the corresponding holonomy representations » are defined up to conjugation, each on its side, and the theorem is for all of them, at any base point; (d) l.3247–3248 print « each boundary component of M », and M = Ω/π₁(S) has no boundary; the proof has « a boundary component of S » (l.3254–3255): facts. The choice is that they are those of S; (e) l.3217 defines Ω in AdS_{3,+} by the planes dual to its points and the convex hull K of Λ, and l.3205 Λ as the closure of pairs of attracting points: facts. The choice is to state M in the quadric, of which AdS_{3,+} is the quotient by ±1: Λ is lifted to null vectors with products ≥ 0, the signs for which K is in AdS_{3,+} (l.3212), and Ω is the set where the product with them is > 0. That it is a copy of the Ω of l.3217, with the same quotient M, is argued by hand (GX/BBS/DualDomain.lean, SCOPE (a)); (f) that M̂ is Hausdorff, that its regular part is M and is dense, that its singular lines are, up to connected parts, one future and one past BTZ-type line for each boundary component, all disjoint, and that there is no interaction, are theorems and not part of this ruling; so are the facts on the holonomies. The printed argument is not certified as it stands: the rays adjoined are open, without the vertex that l.3266–3267 give them, and the theorems cited on Ω are not used. That M is strongly causal and homeomorphic to S × ℝ (l.3198–3199) is not in the proposition and is not certified. The statement of record is GX.SurfacePair.exists_spacetime | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the meaning of « surface » and « hyperbolic metric with geodesic boundary » in the text's own use of them and in the paper that it cites; the author may reverse it by a later DEC row (session DATE) |"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "has a compact orientable surface. | bbsprop:pp (T-bbs-s7-pp) | OPEN |",
+    "new": "has a compact orientable surface. (Ruled: S is compact, by definition of the terms; the row says what is true by hand beyond it.) | none | RULED (DEC-NNN) |"
+   }
+  ],
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "label = \"bbsprop:pp\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"OQ-215, asked of the author: is the surface S of l.3182 compact? Nothing else is missing: the proposition is proved for S compact, connected and oriented, with no cited theorem (GX.SurfacePair.exists_spacetime)\"\n",
+    "new": "label = \"bbsprop:pp\"\nbucket = \"A\"\n"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Partial: the theorem is proved, with no cited input; what is not settled is a reading of l.3182–3187, S compact (OQ-215). PROVED (T-bbs-s7-pp-cyclic, 2026-12-28; GX/BBS/SurfaceCyclic.lean, GX.SurfacePair.exists_spacetime; exists_spacetime_of_loops for loops given in advance): S a compact connected surface with a boundary, μ_l, μ_r two hyperbolic metrics with geodesic boundary, for one orientation, each boundary component having the same length for both, h_l, h_r any holonomies of them. There is a Hausdorff singular AdS spacetime M̂, M = Ω/π₁(S) embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each boundary component of S, every singular line is a connected part of one of these, and there is no interaction. THE HOLONOMIES: all that the proof uses of them is proved, for every such surface (GX.hyperbolicHolonomyInput, which was a cited input before): they are faithful and discrete, hyperbolic off 1 and not elementary, a boundary loop has the other attracting points on one side of its axis, two boundary components are not freely homotopic, and two metrics give one cyclic order to the attracting points. The developing map is a closed embedding onto an intersection of half-planes (GX/BBS/SurfaceConvex.lean; Martelli, arXiv 1610.02592, Theorem 3.5.2); the cyclic order comes from the limits of the change of developing map along the radii that end at the attracting points (GX/BBS/SurfaceCyclic.lean, GX/Topology/ThreeArcs.lean). PROVED TOO: the holonomies exist and are unique up to conjugation; each boundary component is a circle with one length ℓ > 0, and tr² h(c) = 4 cosh²(ℓ/2). The theorems that the text cites on Ω are not used (GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime). READINGS: S is compact and connected, with one orientation for μ_l and μ_r (« negative Euler characteristic » then follows, by hand); « boundary component of M » is one of S; Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT CERTIFIED: complete surfaces with ends of infinite area, for which the proposition is true by hand; M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCE: a pair of pants made of two right-angled hexagons, μ_l = μ_r, no hypothesis left (GX.PantsSurface.exists_spacetime_pants); at the level of the group, h_l and h_r not conjugate, a family of one-holed tori, the boundary loop being the commutator, that it is the whole boundary said by hand (GX.Torus.nonempty_singularSpacetime_torusPair). ",
+    "new": "Closed, marked under DEC-NNN (GX/BBS/SurfaceCyclic.lean), with no cited theorem: GX.SurfacePair.exists_spacetime; exists_spacetime_of_loops for loops given in advance. S a compact connected surface with a boundary, μ_l, μ_r two hyperbolic metrics with geodesic boundary, for one orientation, each boundary component having the same length for both, h_l, h_r any holonomies of them. There is a Hausdorff singular AdS spacetime M̂, M = Ω/π₁(S) embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each boundary component of S, every singular line is a connected part of one of these, and there is no interaction. THE HOLONOMIES: all that the proof uses of them is proved, for every such surface (GX.hyperbolicHolonomyInput, which was a cited input before): they are faithful and discrete, hyperbolic off 1 and not elementary, a boundary loop has the other attracting points on one side of its axis, two boundary components are not freely homotopic, and two metrics give one cyclic order to the attracting points. The developing map is a closed embedding onto an intersection of half-planes (GX/BBS/SurfaceConvex.lean; Martelli, arXiv 1610.02592, Theorem 3.5.2); the cyclic order comes from the limits of the change of developing map along the radii that end at the attracting points (GX/BBS/SurfaceCyclic.lean, GX/Topology/ThreeArcs.lean). PROVED TOO: the holonomies exist and are unique up to conjugation; each boundary component is a circle with one length ℓ > 0, and tr² h(c) = 4 cosh²(ℓ/2). The theorems that the text cites on Ω are not used (GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime). READINGS (DEC-NNN): S is compact and connected, with one orientation for μ_l and μ_r (« negative Euler characteristic » then follows, by hand); « boundary component of M » is one of S; Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT CERTIFIED: complete surfaces with ends of infinite area, for which the proposition is true by hand; M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCE: a pair of pants made of two right-angled hexagons, μ_l = μ_r, no hypothesis left (GX.PantsSurface.exists_spacetime_pants); at the level of the group, h_l and h_r not conjugate, a family of one-holed tori, the boundary loop being the commutator, that it is the whole boundary said by hand (GX.Torus.nonempty_singularSpacetime_torusPair). History (dated entries, superseded by the lines above): "
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "No ledger label is\nmarked. 0 `sorry`, standard axioms only, no hypothesis that stands for a theorem of a textbook.",
+    "new": "0 `sorry`, standard axioms\nonly, no hypothesis that stands for a theorem of a textbook.\n\n* **`bbsprop:pp`** — `colI_v1.tex:3243` — `GX.SurfacePair.exists_spacetime`, in the readings of DEC-254 and DEC-NNN."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "| (!) added: the text does not say them (OQ-215) |",
+    "new": "| reading, DEC-NNN: the text does not say them |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "| ⚠ reading: `Ω` of l.3217 in the quadric, SCOPE (e) |",
+    "new": "| reading, DEC-NNN: `Ω` of l.3217 in the quadric, SCOPE (e) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "kind `research`; OQ-215, DEC-295)",
+    "new": "kind `research`; DEC-295, DEC-NNN)"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "l.3182–3194 and l.3243–3262, for `bbsprop:pp`. No ledger label is marked. 0 `sorry`,",
+    "new": "l.3182–3194 and l.3243–3262, for `bbsprop:pp`, marked in `GX.BBS.SurfaceCyclic`. 0 `sorry`,"
+   },
+   {
+    "file": "lean-gx/GX/BBS/DualDomainEnds.lean",
+    "old": "The ledger label `bbsprop:pp` is not marked:\n`GX.BBS.SurfacePair` puts the surface and its two metrics in the statement, and `GX.BBS.SurfaceCyclic` proves (H1)–(H4) for them (OQ-215).",
+    "new": "The ledger label `bbsprop:pp` is marked in `GX.BBS.SurfaceCyclic`,\nwhich proves (H1)–(H4) for the surface and the two metrics of `GX.BBS.SurfacePair` (DEC-NNN)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdjoinLines.lean",
+    "old": "No label is marked: `bbsprop:pp` waits for OQ-215, and this\nfile has neither",
+    "new": "No label is marked here: `bbsprop:pp` is marked in `GX.BBS.SurfaceCyclic`, and this\nfile has neither"
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The row is partial; the mark waits on OQ-215, rewritten: is S of l.3182 compact?",
+    "new": "THE ROW IS MARKED under DEC-NNN, S compact; OQ-215 is closed."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "LEFT HERE: the mark, that is OQ-215. TO DISCLOSE: S is compact",
+    "new": "NOTHING IS LEFT HERE. DISCLOSED: S is compact"
+   }
+  ],
+  "2_curation_findings": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Suggested: « a compact oriented surface S ».",
+    "new": "A complete S with, besides its boundary, ends of infinite area is not excluded in words; the proposition holds for it, by hand. Suggested: « a compact oriented surface S »."
+   }
+  ],
+  "mark": "GX/BBS/SurfaceCyclic.lean only, in the first 4000 characters of the file",
+  "public_note": "Closed, marked under DEC-NNN (GX/BBS/SurfaceCyclic.lean), with no cited theorem: GX.SurfacePair.exists_spacetime; exists_spacetime_of_loops for loops given in advance. S a compact connected surface with a boundary, μ_l, μ_r two hyperbolic metrics with geodesic boundary, for one orientation, each boundary component having the same length for both, h_l, h_r any holonomies of them. There is a Hausdorff singular AdS spacetime M̂, M = Ω/π₁(S) embedded isometrically onto its regular part, which is dense; its singular set is the disjoint union of one line of class {btzFuture} and one of class {btzPast} (DEC-254) for each boundary component of S, every singular line is a connected part of one of these, and there is no interaction. THE HOLONOMIES: all that the proof uses of them is proved, for every such surface (GX.hyperbolicHolonomyInput, which was a cited input before): they are faithful and discrete, hyperbolic off 1 and not elementary, a boundary loop has the other attracting points on one side of its axis, two boundary components are not freely homotopic, and two metrics give one cyclic order to the attracting points. The developing map is a closed embedding onto an intersection of half-planes (GX/BBS/SurfaceConvex.lean; Martelli, arXiv 1610.02592, Theorem 3.5.2); the cyclic order comes from the limits of the change of developing map along the radii that end at the attracting points (GX/BBS/SurfaceCyclic.lean, GX/Topology/ThreeArcs.lean). PROVED TOO: the holonomies exist and are unique up to conjugation; each boundary component is a circle with one length ℓ > 0, and tr² h(c) = 4 cosh²(ℓ/2). The theorems that the text cites on Ω are not used (GX/BBS/DualDomainEnds.lean, GX.HolonomyPair.nonempty_singularSpacetime). READINGS (DEC-NNN): S is compact and connected, with one orientation for μ_l and μ_r (« negative Euler characteristic » then follows, by hand); « boundary component of M » is one of S; Ω is read in the quadric X₋₁, on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT CERTIFIED: complete surfaces with ends of infinite area, for which the proposition is true by hand; M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state. INSTANCE: a pair of pants made of two right-angled hexagons, μ_l = μ_r, no hypothesis left (GX.PantsSurface.exists_spacetime_pants); at the level of the group, h_l and h_r not conjugate, a family of one-holed tori, the boundary loop being the commutator, that it is the whole boundary said by hand (GX.Torus.nonempty_singularSpacetime_torusPair). ",
+  "roadmap_status": "T-bbs-s7-pp done, without --evidence; closure of bbs one more, 52 of 68 if it is 51"
+ },
+ "optional_theorem": {
+  "what": "GX.DualDomainData.dualPlane_disjoint_iff, proved by the auditor, 45 lines, standard axioms: Ω not empty, x ∈ X₋₁; the plane dual to x misses every non-zero vector of the convex cone of Λ if and only if x or −x is in Ω. It is the Ω of l.3217, which the library has by hand. It makes the link of M with the text a theorem, but for « K is the image of this cone ».",
+  "status": "New Lean by an auditor: it needs another reader. Not needed for the certification, the DEC row saying « by hand ».",
+  "order": "after if_certified",
+  "pairs": [
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "/-! ## 4. `bbsprop:pp` without the cited input -/\n",
+    "new": "/-! ## 4. `Ω` of l.3217 -/\n\nnamespace DualDomainData\nvariable {Γ : Type*} [Group Γ] (D : DualDomainData Γ)\n\n/-- **`Ω` is the set of l.3217.** `K` is the image in `ℝP³` of the convex cone of `Λ`, and the plane dual to `x` is that of the `k`\nwith `B₋₁(x, k) = 0`: it misses `K` iff one of `x`, `−x`, which are one point of `AdS_{3,+}`, is in `Ω`. -/\ntheorem dualPlane_disjoint_iff (hne : (D.Omega : Set (kModel (-1) 2)).Nonempty) (x : kModel (-1) 2) :\n    (∀ k ∈ PointedCone.hull ℝ D.Λ, k ≠ 0 → kPolar (-1) (x : KAmb 2) k ≠ 0) ↔\n      (∀ l ∈ D.Λ, 0 < kPolar (-1) (x : KAmb 2) l) ∨ ∀ l ∈ D.Λ, 0 < kPolar (-1) (-(x : KAmb 2)) l := by\n  have neg : ∀ v : KAmb 2, kPolar (-1) (-(x : KAmb 2)) v = -kPolar (-1) (x : KAmb 2) v := fun v => by\n    rw [← neg_one_smul ℝ (x : KAmb 2), kPolar_smul_left, neg_one_mul]\n  constructor\n  · intro h\n    obtain ⟨y, hy⟩ := hne\n    have h0 : ∀ l ∈ D.Λ, l ≠ 0 := fun l hl e => by\n      have := hy l hl\n      rw [e, ← kPolarCLM_apply, map_zero] at this\n      exact lt_irrefl _ this\n    by_contra hc\n    push Not at hc\n    obtain ⟨⟨l, hl, h1⟩, m, hm, h2⟩ := hc\n    rw [neg] at h2\n    have h1' := lt_of_le_of_ne h1 (h l (PointedCone.subset_hull hl) (h0 l hl))\n    have h2' : 0 < kPolar (-1) (x : KAmb 2) m :=\n      lt_of_le_of_ne (by linarith) (h m (PointedCone.subset_hull hm) (h0 m hm)).symm\n    have hk : kPolar (-1) (x : KAmb 2) m • l + (-kPolar (-1) (x : KAmb 2) l) • m ∈ PointedCone.hull ℝ D.Λ :=\n      add_mem ((PointedCone.hull ℝ D.Λ).smul_mem h2'.le (PointedCone.subset_hull hl))\n        ((PointedCone.hull ℝ D.Λ).smul_mem (by linarith) (PointedCone.subset_hull hm))\n    refine h _ hk (fun e => ?_) ?_\n    · have h3 := congrArg (kPolar (-1) (y : KAmb 2)) e\n      rw [kPolar_add_right, kPolar_smul_right, kPolar_smul_right, ← kPolarCLM_apply _ 0, map_zero] at h3\n      have h4 := mul_pos h2' (hy l hl)\n      have h5 := mul_pos (neg_pos.2 h1') (hy m hm)\n      linarith\n    · rw [kPolar_add_right, kPolar_smul_right, kPolar_smul_right]; ring\n  · have key : ∀ z : KAmb 2, (∀ l ∈ D.Λ, 0 < kPolar (-1) z l) → ∀ k ∈ PointedCone.hull ℝ D.Λ, k ≠ 0 → 0 < kPolar (-1) z k := by\n      intro z hz k hk h0\n      obtain ⟨δ, hδ, h⟩ := exists_mul_norm_le_kPolar D.isCompact hz\n      exact (mul_pos hδ (norm_pos_iff.2 h0)).trans_le (h.self_of_nhds k hk)\n    rintro (h | h) k hk h0\n    · exact (key _ h k hk h0).ne'\n    · have := key _ h k hk h0\n      rw [neg] at this\n      linarith\nend DualDomainData\n\n/-! ## 5. `bbsprop:pp` without the cited input -/\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "is\n  argued by hand (`GX.BBS.DualDomain`, SCOPE (a)).",
+    "new": "is\n  **`GX.DualDomainData.dualPlane_disjoint_iff`**, `K` being the image of the convex cone of `Λ`; that `K` is the hull of l.3209–3210 is by hand."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "on which it is a copy of that of AdS_{3,+}, by hand (GX/BBS/DualDomain.lean, SCOPE (a)); the rays are open. NOT CERTIFIED",
+    "new": "on which it is a copy of that of AdS_{3,+}: the plane dual to x misses the hull K if and only if x or −x is in it (GX.DualDomainData.dualPlane_disjoint_iff), K being the image of the convex cone of the lifted limit set; the rays are open. NOT CERTIFIED"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "is argued by hand (GX/BBS/DualDomain.lean, SCOPE (a)); (f) that",
+    "new": "is a theorem (GX.DualDomainData.dualPlane_disjoint_iff), K being the image of the convex cone of the lifted Λ; that this is the hull of l.3209–3210 is argued by hand; (f) that"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.ThreeArcs.isCCW_iff_ends\", \"GX.SurfacePair.holonomyPair\",",
+    "new": "\"GX.ThreeArcs.isCCW_iff_ends\", \"GX.DualDomainData.dualPlane_disjoint_iff\", \"GX.SurfacePair.holonomyPair\","
+   }
+  ],
+  "sha256 of SurfaceCyclic after, DEC-NNN not replaced": "d9d99504488e28fd59df4c0a32ac186dc8f11673595e721137120ac68b9fc7d3"
+ },
+ "rehearsal": "On copies in /tmp, never in the repository: all pairs applied in the order above, each old string found once, with the pairs of the planar lemma before and after; TOML parsed; tools/registers.py check and tools/roadmap.py check pass in the three states, statuses set; the strict files compiled. Not run: the ledger build and the hub gate.",
+ "not_checked": "[barbtz1, barbtz2, bb_hand, bb_wick] beyond their abstracts; the definitions below GX.BBS.DualDomainEnds were read, not audited again; the published CMP text.",
+ "further_round_needed": false,
+ "further_round_reason": "Docstrings and texts only. A reader is needed for optional_theorem if it is taken."
+}

@@ -6,7 +6,7 @@ import GX.BBS.HolonomyPair
 
 Targets `T-bbs-s7-pp-ends` and the assembly of `T-bbs-s7-pp` (`roadmap/roadmap.toml`; `papers/bbs/NOTES-3+1.md` N74 §§ 1–3,
 steps 4 to 7). Source `papers/bbs/legacy/labeled/colI_v1.tex`, l.3182–3297. The ledger label `bbsprop:pp` is not marked:
-`GX.BBS.SurfacePair` puts the surface and its two metrics in the statement, (H1)–(H4) being a cited input there (OQ-215). 0 `sorry`, standard axioms only.
+`GX.BBS.SurfacePair` puts the surface and its two metrics in the statement, and `GX.BBS.SurfaceCyclic` proves (H1)–(H4) for them (OQ-215). 0 `sorry`, standard axioms only.
 
 > There exists a manifold with singularities $\hat M$ such that (1) The regular part of $\hat M$ is $M$. (2) There is a
 > future BTZ-type singularity and a past BTZ-type singularity for each boundary component of $M$. (l.3243–3250)

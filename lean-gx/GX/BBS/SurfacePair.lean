@@ -4,11 +4,12 @@ import GX.Structure.Developing
 import GX.Topology.CompactOneManifold
 
 /-!
-# A compact surface with two hyperbolic metrics with geodesic boundary and equal boundary lengths (BBS § 7.3): its holonomies, and the spacetime `M̂` of `bbsprop:pp` under a cited input
+# A compact surface with two hyperbolic metrics with geodesic boundary and equal boundary lengths (BBS § 7.3): its holonomies, and the spacetime `M̂` of `bbsprop:pp` from six facts on them, `GX.HyperbolicHolonomyInput`, which `GX.BBS.SurfaceCyclic` proves
 
-Target `T-bbs-s7-pp-surface` (`roadmap/roadmap.toml`, kind `research`; OQ-215, OQ-150 (c), DEC-295). Source
+Target `T-bbs-s7-pp-surface` (`roadmap/roadmap.toml`, kind `research`; OQ-215, DEC-295). Source
 `papers/bbs/legacy/labeled/colI_v1.tex`, l.3182–3194 and l.3243–3262, for `bbsprop:pp`. No ledger label is marked. 0 `sorry`,
-standard axioms only; the main theorem has a cited input as a hypothesis.
+standard axioms only. The main theorem has a hypothesis, `GX.HyperbolicHolonomyInput`; it is a theorem, `GX.hyperbolicHolonomyInput`, and
+`GX.SurfacePair.exists_spacetime` is the main theorem without it, both in `GX.BBS.SurfaceCyclic`.
 
 > Let us fix a surface $S$ with some boundary component and negative Euler characteristic. Consider on $S$ two
 > hyperbolic metrics $\mu_l$ and $\mu_r$ with geodesic boundary such that each boundary component has the same length with
@@ -29,8 +30,9 @@ standard axioms only; the main theorem has a cited input as a hypothesis.
   (`SameOrientation`), a non-empty boundary, `left.length C = right.length C`.
 * **The holonomy**: `GeodesicBoundaryStructure.IsHolonomy s₀ h`, by a developing map on `GX.UniversalCover S s₀`. It exists
   (**`exists_isHolonomy`**), unique up to conjugation (`IsHolonomy.exists_conj`). `IsBoundaryLoop s₀ C c`: the loop `c` represents `C`.
-* **The cited input**: **`GX.HyperbolicHolonomyInput`**, one `Prop` that quantifies over all these surfaces, metrics, base
-  points and holonomies; six clauses, each with its reference.
+* **The input**: **`GX.HyperbolicHolonomyInput`**, one `Prop` that quantifies over all these surfaces, metrics, base
+  points and holonomies; six clauses, each with a reference. It was a cited theorem; it is proved now, by proofs of their own:
+  five clauses in `GX.BBS.SurfaceHolonomy`, `cyclicOrder` in `GX.BBS.SurfaceCyclic`.
 * **The theorem**: **`GX.SurfacePair.exists_singularSpacetime`**: under the input, `(h_l, h_r)` with loops for all the
   boundary components is a `GX.HolonomyPair`, and has a `GX.HolonomyPair.SingularSpacetime`: `M̂`, with regular part `M`,
   one future and one past BTZ-type line for each boundary component, no other. `exists_holonomy_singularSpacetime`: with `h_l`, `h_r`.
@@ -58,11 +60,12 @@ glued sides, and a chart around a glued side unfolds the sheet `s < 0` by the re
 | « geodesic boundary », « the same length » | ✓ the half-plane model; `length_eq` |
 | the holonomies | ✓ all of them, `IsHolonomy` |
 | « each boundary component » | ✓ all: `I = P.left.BoundaryComponent`, not empty |
-| (H1)–(H4) of `GX.HolonomyPair` | (!) from the cited input, but for `c ≠ 1` and the equal traces, proved |
+| (H1)–(H4) of `GX.HolonomyPair` | ✓ from the input, proved in `GX.BBS.SurfaceCyclic`; `c ≠ 1` and the equal traces are proved here |
 
 ## SCOPE (disclosed)
 
-* **(a)** The input is a hypothesis, not an axiom and not proved here; the axioms of the theorem do not show it (OQ-150 (c)).
+* **(a)** The input is a hypothesis of the theorems of this file, not an axiom and not proved here; the axioms of these theorems do not
+  show it. The theorems without it are in `GX.BBS.SurfaceCyclic`.
 * **(b)** The input has no exception to make: a disc and an annulus have no such metric (Gauss–Bonnet), and a closed surface,
   allowed in the input, has the clauses on the boundary empty.
 * **(c)** Cusps and infinite ends are excluded by « compact »; with a cusp `hyperbolic` is false. For a complete `S` of finite type with
@@ -1429,19 +1432,19 @@ theorem IsBoundaryComponent.hasLength_iff [CompactSpace S] [T2Space S] [PathConn
 
 end GeodesicBoundaryStructure
 
-/-! ## 5. The cited input, and the proposition for the surface -/
+/-! ## 5. The input, and the proposition for the surface -/
 
 universe u
 
 open GeodesicBoundaryStructure
 
-/-- **The cited input**: what textbooks prove of the holonomies of a compact hyperbolic surface with geodesic boundary, for
-all such surfaces `S`, all metrics, base points and holonomies. It is a hypothesis of the theorems below, never an axiom, as
-`GX.BTZLine.CountableLinesInput`. References, read on the arXiv: [M] B. Martelli, *An introduction to geometric topology*,
+/-- **The input**: what textbooks prove of the holonomies of a compact hyperbolic surface with geodesic boundary, for
+all such surfaces `S`, all metrics, base points and holonomies. It is a hypothesis of the theorems below, never an axiom,
+and it is proved: `GX.hyperbolicHolonomyInput` (`GX.BBS.SurfaceCyclic`). References, read on the arXiv: [M] B. Martelli, *An introduction to geometric topology*,
 1610.02592v3; [LM] F. Labourie, G. McShane, *Cross ratios and identities for higher Teichmüller–Thurston theory*, math/0611245;
 [BIW] M. Burger, A. Iozzi, A. Wienhard, *Higher Teichmüller spaces: from `SL(2, ℝ)` to other Lie groups*, 1004.2894. The common
 ground of the first five clauses is [M], Theorem 3.5.2: the universal cover is isometric, by a developing map, to an
-intersection of half-planes with disjoint boundaries. -/
+intersection of half-planes with disjoint boundaries; for `S` compact it is proved in `GX.BBS.SurfaceConvex`. -/
 structure HyperbolicHolonomyInput : Prop where
   /-- **The holonomy is faithful and discrete**: finitely many `γ` have a matrix with entries `≤ C`. By [M], Theorem 3.5.2, the
   developing map is injective with closed image, and the deck group acts on it freely and properly discontinuously. -/
@@ -1502,7 +1505,7 @@ namespace SurfacePair
 
 variable {S : Type u} [TopologicalSpace S] [CompactSpace S] [T2Space S] [ConnectedSpace S] (P : SurfacePair S)
 
-/-- **The holonomies `(h_l, h_r)` have the properties (H1)–(H4)**, under the cited input, for any choice `c` of loops that
+/-- **The holonomies `(h_l, h_r)` have the properties (H1)–(H4)**, under the input, for any choice `c` of loops that
 represent the boundary components. `c ≠ 1` and the equality of the traces are not in the input: they are proved from the
 lengths (`GX.GeodesicBoundaryStructure.IsHolonomy.trSq_eq`). -/
 def holonomyPair (hI : HyperbolicHolonomyInput.{u}) {s₀ : S} {hl hr : FundamentalGroup S s₀ →* PSL(2, ℝ)}
@@ -1526,7 +1529,7 @@ def holonomyPair (hI : HyperbolicHolonomyInput.{u}) {s₀ : S} {hl hr : Fundamen
   length_eq C := by
     rw [(Hl.trSq_eq C.2 (hc C)).2, (Hr.trSq_eq (C.2.of_sameOrientation P.sameOrientation) (hc C)).2, P.length_eq C.1 C.2]
 
-/-- **The statement of `bbsprop:pp` (l.3243–3250) for the surface of l.3182–3187**, under the cited input. `S` is a compact
+/-- **The statement of `bbsprop:pp` (l.3243–3250) for the surface of l.3182–3187**, under the input; without it, `GX.SurfacePair.exists_spacetime`. `S` is a compact
 connected Hausdorff surface with a boundary, `μ_l`, `μ_r` are two hyperbolic metrics with geodesic boundary and equal boundary
 lengths, for one orientation of `S`, `h_l`, `h_r` their holonomies. There are loops that represent the boundary components, and `M = Ω/π₁(S)`, `M̂` as in
 `GX.HolonomyPair.SingularSpacetime`: a Hausdorff singular AdS spacetime, with regular part `M`, the singular lines of which are
@@ -2325,7 +2328,8 @@ theorem exists_length_pos : ∃ C, pantsSurfacePair.left.IsBoundaryComponent C �
   obtain ⟨h, hh⟩ := pantsStructure.exists_isHolonomy bdryPt
   exact ⟨_, hC, (hh.trSq_eq hC hγ).1⟩
 
-/-- **The theorem on the instance**: all its hypotheses hold for the pair of pants, but for the cited input. -/
+/-- **The theorem on the instance**: all its hypotheses hold for the pair of pants, the input by
+`GX.hyperbolicHolonomyInput`; without it, `GX.PantsSurface.exists_spacetime_pants`. -/
 theorem exists_singularSpacetime_pants (hI : HyperbolicHolonomyInput.{0}) (s₀ : pants) :
     ∃ D : HolonomyPair (FundamentalGroup pants s₀) pantsSurfacePair.left.BoundaryComponent, Nonempty D.SingularSpacetime := by
   obtain ⟨D, -, -, -, -, h⟩ := pantsSurfacePair.exists_holonomy_singularSpacetime hI s₀

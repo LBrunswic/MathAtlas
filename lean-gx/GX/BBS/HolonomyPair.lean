@@ -61,9 +61,8 @@ Ptolemy of the note is not used.
 
 ## SCOPE (disclosed)
 
-* **(a)** That the holonomies of two hyperbolic metrics have (H1)–(H4) is not proved: it is the cited
-  input of `GX.BBS.SurfacePair`, where the surface and its two metrics are in the statement. By hand each is true, a pair of pants included, whose three loops are
-  boundary loops. `I` may be a part of the boundary components, or empty.
+* **(a)** That the holonomies of two hyperbolic metrics on a compact surface have (H1)–(H4) is not proved here but in
+  `GX.BBS.SurfaceCyclic` (`GX.hyperbolicHolonomyInput`), with the surface and its two metrics of `GX.BBS.SurfacePair`. `I` may be a part of the boundary components, or empty.
 * **(b)** `GX.Pants.pantsPair` is stated for the group and its representation; that the quotient is a pair of pants of
   which the two loops are boundary components is said by hand. The third loop is not listed: it is
   `a b⁻¹`, up to conjugation and orientation, of trace `−14`, for `a = gen true`, `b = gen false`. And `h_l = h_r`; pairs that are

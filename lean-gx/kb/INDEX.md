@@ -1373,3 +1373,9 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1368](entries/1368-a-compact-surface-with-geodesic-boundary.md) | pattern | A compact surface with geodesic boundary: do not double it |
 | [1369](entries/1369-two-flat-particles-of-cone-angle-take-th.md) | pattern | Two flat particles of cone angle π: take the quotient of ℝ^{1,2} by two half-turns, do not glue |
 | [1370](entries/1370-no-closed-causal-curve-through-singular.md) | pattern | No closed causal curve through singular lines at κ = 0: compare each parameter with its neighbours only |
+| [1371](entries/1371-three-disjoint-arcs-of-the-disc-from-one.md) | pattern | Three disjoint arcs of the disc from one point: the cyclic order of their ends, and the turn of a path without subtypes |
+| [1372](entries/1372-geodesic-segments-and-convexity-in-the-h.md) | pattern | Geodesic segments and convexity in the hyperbolic plane: GX.HypSeg, the coordinates (Re z, |z|²) |
+| [1373](entries/1373-a-local-homeomorphism-with-half-ball-pie.md) | pattern | A local homeomorphism with half-ball pieces: prove that « the segment from D x to D y lifts from x to y » is open and closed in the pair (x, y) |
+| [1374](entries/1374-an-element-of-psl-2-that-keeps-a-closed.md) | pattern | An element of PSL(2, ℝ) that keeps a closed convex set of ℍ and moves its points by at least ε > 0 is hyperbolic |
+| [1375](entries/1375-the-boundary-values-of-an-equivariant-ma.md) | pattern | The boundary values of an equivariant map between two convex sets of ℍ, at attracting points: compactness along the ray, no quasi-geodesic |
+| [1376](entries/1376-a-germ-read-through-an-embedding-a-deriv.md) | pattern | A germ read through an embedding: a derivative at f x from map f (𝓝 x) = 𝓝 (f x); smooth maps with positive Jacobian, GX.PosDeriv |

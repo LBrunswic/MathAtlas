@@ -1,0 +1,109 @@
+{
+ "package": "lean-gx",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "compiled_against": {
+  "GX/BBS/SurfacePair.lean": "758ed0e8b5134893e0c2c1f618ec389887d6193ec352a08fd2b15a11678fc9c4"
+ },
+ "target": "T-bbs-s7-pp-convex",
+ "files": [
+  "scaffold/GXScaffold/BBS/SurfaceConvex.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/SurfaceConvex.lean": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636"
+ },
+ "status": "proved in full: every assertion of the title; no input, no added hypothesis; S connected is not needed except for exists_isCompact",
+ "labels": [],
+ "declarations": {
+  "uniform epsilon and its pieces": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_pieces",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_halfBall"
+  ],
+  "segments lift": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.lifts"
+  ],
+  "injective": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.injective"
+  ],
+  "closed embedding": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.isClosedEmbedding"
+  ],
+  "geodesically convex": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.geodConvex",
+   "GX.HypSeg.geodConvex_iff",
+   "GX.HypSeg.geodConvex_iff_convex",
+   "GX.HypSeg.mem_seg_iff"
+  ],
+  "one side of the lines over the boundary": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_side",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_boundary_side",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.mem_bdry_iff_side",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_of_line",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.line_unique"
+  ],
+  "beyond the title: intersection of half-planes (Martelli 3.5.2 whole, dimension 2, S compact)": [
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.range_eq"
+  ],
+  "action": [
+   "GX.GeodesicBoundaryStructure.eq_one_of_deck_fix",
+   "GX.GeodesicBoundaryStructure.exists_deck",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_le_dist",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.exists_isCompact"
+  ],
+  "abstract form": [
+   "GX.HypSeg.Piece",
+   "GX.HypSeg.UniformPieces",
+   "GX.HypSeg.eventually_lifts",
+   "GX.HypSeg.lifts_of_frequently",
+   "GX.HypSeg.lifts",
+   "GX.HypSeg.injective",
+   "GX.HypSeg.isClosedEmbedding",
+   "GX.HypSeg.geodConvex_range"
+  ],
+  "instance": [
+   "GX.PantsSurface.exists_dev_pants"
+  ]
+ },
+ "hypotheses": [
+  {
+   "text": "S compact, Hausdorff, connected",
+   "here": "weakened",
+   "note": "connected is used only in exists_isCompact; T2 and compact carried"
+  },
+  {
+   "text": "every developing map UniversalCover S s0 -> H",
+   "here": "carried",
+   "note": "IsDevelopingMap, any base point"
+  },
+  {
+   "text": "one side of each line over a boundary component",
+   "here": "carried",
+   "note": "exists_boundary_side for any lift w of a curve over the boundary that is locally injective (the lift of a boundary loop is); the line is the same for all its points, is whole in the image, and is the only one through its points"
+  }
+ ],
+ "instances": [
+  "GX.PantsSurface.exists_dev_pants: the pair of pants of SurfacePair is compact, T2, connected, with boundary; it has a developing map, a closed embedding with convex image different from H"
+ ],
+ "not_proved": [
+  "S complete and not compact (Martelli's theorem is for complete); not needed by the consumers"
+ ],
+ "for_the_consumers": {
+  "T-bbs-s7-pp-clauses": "done, see campaign/T-bbs-s7-pp-clauses",
+  "T-bbs-s7-pp-cyclic": "image closed (isClosedEmbedding.isClosed_range), convex (geodConvex), cocompact (exists_isCompact); phi = D_B o D_A^-1 is continuous on the image by isClosedEmbedding of D_A. To be written there: the ray from x to an attracting point is in the image (a limit of segments [D x, h(gamma)^n D x]), the limits of phi along the ray, the passage to the disc, the injectivity of the ends, the derivative at an inner point from SameOrientation. The planar form expected is GX.cyclicDet_pos_iff_of_radii of Topology/ThreeArcs (radii of the disc, circlePt)"
+ },
+ "findings": [
+  "The step « openness » of the plan needs no case distinction on inner touching points nor on whole boundary arcs: induction on the length by steps eps/2 with both ends moving, and one lemma (Lifts.re_nonneg): a segment that lifts from a point of the boundary line of its half-ball stays on its good side."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "Geodesic convexity in the hyperbolic plane: GX.HypSeg, coordinates (Re z, |z|^2) in which geodesics are affine lines, PSL(2, R) is projective (exists_weights), balls and half-planes convex, and mem_seg_iff gives the distance form.",
+  "Completeness arguments for a developing map with boundary: prove that « the segment [D x, D y] lifts from x to y » is open and closed in pairs (x, y) (GX.HypSeg.lifts), by induction on the length, not by the double of the surface.",
+  "`open scoped UpperHalfPlane` makes σ a token: do not name a variable σ."
+ ],
+ "graduation_copy": "renamed copy compiled with -DwarningAsError=true: no error; imported together with the root GX: no name clash"
+}

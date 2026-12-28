@@ -1,0 +1,103 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-planar-three-arcs",
+ "files": [
+  "scaffold/GXScaffold/Topology/ThreeArcs.lean"
+ ],
+ "sha256": {
+  "ThreeArcs.lean": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "graduation_copy": "compiled with GXScaffold -> GX under -DwarningAsError=true, no warning; lake build of the module passed",
+ "labels": [],
+ "decls": [
+  "GX.ThreeArcs.cross",
+  "GX.ThreeArcs.IsCCW",
+  "GX.ThreeArcs.isCCW_iff_args",
+  "GX.ThreeArcs.isCCW_iff_sbtw",
+  "GX.ThreeArcs.isCCW_iff_triangle",
+  "GX.ThreeArcs.IsDiscArc",
+  "GX.ThreeArcs.DisjointOff",
+  "GX.ThreeArcs.pair_turn",
+  "GX.ThreeArcs.IsCCW.ends",
+  "GX.ThreeArcs.isCCW_iff_ends",
+  "GX.ThreeArcs.isCCW_map_iff",
+  "GX.ThreeArcs.isCCW_iff_of_radii",
+  "GX.ThreeArcs.circlePt",
+  "GX.ThreeArcs.circlePt_smul",
+  "GX.ThreeArcs.circlePt_of_ne",
+  "GX.ThreeArcs.norm_circlePt",
+  "GX.ThreeArcs.cyclicDet_pos_iff",
+  "GX.ThreeArcs.cyclicDet_pos_iff_of_radii",
+  "GX.ThreeArcs.spirals",
+  "GX.ThreeArcs.twist_spec",
+  "GX.ThreeArcs.exists_reversed"
+ ],
+ "hypotheses": [
+  {
+   "plan": "p in the open disc",
+   "here": "weakened",
+   "note": "not asked; |p| <= 1 follows from the closed disc and is enough"
+  },
+  {
+   "plan": "inside the open disc but for the ends",
+   "here": "weakened",
+   "note": "closed disc; an arc may touch the circle before its end"
+  },
+  {
+   "plan": "pairwise disjoint off p",
+   "here": "same",
+   "note": "c_i s = c_j t only for s = t = 0; it contains eta_i != eta_j and c_i(t) != p for t > 0; dropped for one pair the conclusion is false (exists_reversed)"
+  },
+  {
+   "plan": "derivatives d_i != 0 at p",
+   "here": "same",
+   "note": "HasDerivWithinAt on [0, 1], the right derivative"
+  },
+  {
+   "plan": "d_i pairwise not positively proportional",
+   "here": "same",
+   "note": "not SameRay; opposite directions allowed. In IsCCW.ends it is contained in the hypothesis IsCCW d1 d2 d3"
+  },
+  {
+   "plan": "arcs injective",
+   "here": "not needed",
+   "note": ""
+  },
+  {
+   "plan": "for phi: homeomorphism, positive Jacobian at p",
+   "here": "weakened",
+   "note": "continuous and injective on a set S that contains the three half-open radii, |phi| < 1 on S, HasFDerivAt at 0 with 0 < det; eta_i = eta_j -> e_i = e_j is a hypothesis"
+  }
+ ],
+ "instances": [
+  "spirals kappa: t exp(i kappa t) omega for omega = 1, i, -1, any kappa: all hypotheses of isCCW_iff_ends at once, both sides true",
+  "twist_spec kappa: z exp(i kappa |z|^2) on the open disc meets the hypotheses on phi of isCCW_iff_of_radii for every point e of the circle; all hypotheses of isCCW_iff_of_radii put together for 1, i, -1 in a probe, compiled again by the audit and deleted"
+ ],
+ "proved": "the planar lemma in both directions, its form for phi, and that form with GX.cyclicDet written out (equality with GX.cyclicDet by definition, checked in a probe)",
+ "argument": "The corner argument of the plan is right. Three simplifications: (1) no lift on the blown-up corner itself, only of w(r, x) = (c_j(r b) - c_i(r a))/r, continuous on R x R after bringing r, x into [0, 1]; (2) the end is computed on the circle with arg((eta - p)/eta), so no comparison of the directions eta_i - p with the points eta_i is needed, nor straight chords; (3) neither p nor the arcs need be in the open disc.",
+ "not_proved": [
+  "that the conclusion fails for two directions on one ray (by hand: the two arcs may leave p tangentially in either order); not in the file",
+  "nothing on surfaces, no limit of phi along rays"
+ ],
+ "consumer_needs": [
+  "T-bbs-s7-pp-cyclic: apply cyclicDet_pos_iff_of_radii with phi = C o D_B o D_A^-1 o C^-1, C(z) = (z - i)/(z + i), S = C(D_A(E)); to be given: x inner sent to the centre (conjugate h by an element of PSL(2, R); cyclicDet does not change), D_A(E) convex and closed so that the radii are in S, the limits circlePt eta_i along the radii, HasFDerivAt with positive determinant from SameOrientation (x inner, so that D_A(E) is a neighbourhood of the centre), and circlePt eta_i = circlePt eta_j -> circlePt xi_i = circlePt xi_j (by the same argument for D_A o D_B^-1; the plan has it). D_B(x) may be any point of the disc."
+ ],
+ "findings": [
+  "on the title of the target: « from a point p of the open disc » and « inside the open disc but for their ends » are not needed; the closed disc is enough. Nothing on the paper."
+ ],
+ "questions": [],
+ "sorries": [],
+ "kb_proposals": [
+  "The cyclic order of three directions of the plane: GX.ThreeArcs.IsCCW, two of three determinants positive; no normalisation, stable under maps of positive determinant, equal to sbtw of the arguments in Real.Angle. For points of RP^1 with GX.cyclicDet go through circlePt (cyclicDet_pos_iff).",
+  "Turn of a path in C minus 0: lift with Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts on R or R x R after composing with the retraction max 0 (min 1 t), so that there is no subtype; in a half-plane the turn is the difference of two Complex.arg (GX.ThreeArcs.turn_eq); a continuous function with values in 2 pi Z is constant (GX.ThreeArcs.const_of_int).",
+  "An arc with a right derivative d at 0: Function.update (slope c 0) 0 d is continuous on [0, 1] by hasDerivWithinAt_iff_tendsto_slope and continuousWithinAt_update_same: the blow-up at the origin in two lines."
+ ],
+ "notes": "Imports Mathlib only. The probe of this directory was deleted at graduation; its checks are in AUDIT-1.json."
+}

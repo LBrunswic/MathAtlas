@@ -1,0 +1,156 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-pp-cyclic",
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "files": [
+  "scaffold/GXScaffold/BBS/SurfaceCyclic.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/SurfaceCyclic.lean": "ade7053cec1ecaf1fe9b70480da33f5fa69e29cc352ce6c4aac465ebdf03ac24"
+ },
+ "depends_on_scaffold": {
+  "scaffold/GXScaffold/BBS/SurfaceConvex.lean": "c2870b6f408bc16b40f9fbb2f6e37e8f20e383f24ec61e9d5f1c6c9bdccef636",
+  "scaffold/GXScaffold/BBS/SurfaceHolonomy.lean": "c7c662e40446545ba21f4a7873274da1f0f08935ed76b4fb5c5e30fef10c9ce2",
+  "scaffold/GXScaffold/Topology/ThreeArcs.lean": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88"
+ },
+ "compiled_against": {
+  "GX/BBS/SurfacePair.lean": "758ed0e8b5134893e0c2c1f618ec389887d6193ec352a08fd2b15a11678fc9c4"
+ },
+ "status": "proved in full: the clause cyclicOrder, the whole input, the proposition without input, the instance",
+ "labels": [],
+ "declarations": {
+  "clause cyclicOrder, word for word (checked by hyperbolicHolonomyInput)": [
+   "GX.GeodesicBoundaryStructure.SameOrientation.cyclicOrder",
+   "GX.GeodesicBoundaryStructure.SameOrientation.cyclicDet_iff_of_base"
+  ],
+  "the input is a theorem": [
+   "GX.hyperbolicHolonomyInput"
+  ],
+  "exists_singularSpacetime and its corollaries, without the input": [
+   "GX.SurfacePair.exists_spacetime",
+   "GX.SurfacePair.exists_spacetime_of_loops",
+   "GX.SurfacePair.exists_holonomy_spacetime"
+  ],
+  "rays and limits": [
+   "GX.HypSeg.exists_frame",
+   "GX.HypSeg.ray_mem",
+   "GX.HypSeg.tendsto_along",
+   "GX.HypSeg.radius",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.radius"
+  ],
+  "derivative at an inner point": [
+   "GX.PosDeriv",
+   "GX.GeodesicBoundaryStructure.SameOrientation.exists_posDeriv",
+   "GX.GeodesicBoundaryStructure.IsDevelopingMap.map_nhds",
+   "GX.GeodesicBoundaryStructure.exists_notMem_bdry"
+  ],
+  "instances": [
+   "GX.PantsSurface.exists_spacetime_pants",
+   "GX.PantsSurface.exists_cyclicOrder_pants"
+  ]
+ },
+ "hypotheses": [
+  {
+   "text": "clause cyclicOrder: S compact, Hausdorff, connected; A.SameOrientation B; any base point, holonomies, elements, attracting vectors",
+   "here": "carried",
+   "note": "the same hypotheses and conclusion as in GX.HyperbolicHolonomyInput; nothing added"
+  },
+  {
+   "text": "S connected",
+   "here": "carried",
+   "note": "used to have a point of the universal cover over a point off the boundary"
+  },
+  {
+   "text": "non-empty boundary, equal lengths",
+   "here": "carried by GX.SurfacePair",
+   "note": "used in the proposition only, not in cyclicOrder"
+  }
+ ],
+ "comparison_with_bbsprop:pp": [
+  {
+   "text": "a surface S with some boundary component (l.3182)",
+   "here": "SurfacePair.bdry_nonempty",
+   "reading": "S compact, connected, Hausdorff: added, the text does not say them; a cusp is excluded by it, where x+(h(c)) of l.3206 is not defined, and so are complete surfaces with ends of infinite area, for which the proposition holds by hand"
+  },
+  {
+   "text": "negative Euler characteristic (l.3183)",
+   "here": "no hypothesis",
+   "reading": "it follows from the metrics by Gauss-Bonnet, by hand; what the proof uses, three distinct attracting points, is proved"
+  },
+  {
+   "text": "two hyperbolic metrics with geodesic boundary (l.3184-3185)",
+   "here": "left, right : GeodesicBoundaryStructure S",
+   "reading": "atlas in the closed half-plane with changes of charts in PSL(2, R); one smooth structure and one orientation for both, added (sameOrientation)"
+  },
+  {
+   "text": "each boundary component has the same length (l.3186-3187)",
+   "here": "length_eq",
+   "reading": "none; that a component is a circle and has one length is proved"
+  },
+  {
+   "text": "h_l, h_r the corresponding holonomy representations (l.3189-3190)",
+   "here": "any hl, hr with IsHolonomy, at any base point",
+   "reading": "defined up to conjugation, all are covered; existence proved"
+  },
+  {
+   "text": "isometric action on AdS_3 (l.3190-3194), Omega and M = Omega/pi_1(S) (l.3196-3225)",
+   "here": "SingularSpacetime.toDual, lift, null, exists_mem, eq_closure, nonempty",
+   "reading": "in the quadric, not in AdS_{3,+}: Omega there is a copy of the one of the text, by hand (GX/BBS/DualDomain.lean, SCOPE)"
+  },
+  {
+   "text": "There exists a manifold with singularities M-hat (l.3243)",
+   "here": "Space, str, t2, spacetime : IsSingularAdSSpacetime",
+   "reading": "Hausdorff is added to the conclusion"
+  },
+  {
+   "text": "(1) The regular part of M-hat is M",
+   "here": "isom, regular, dense",
+   "reading": "none"
+  },
+  {
+   "text": "(2) a future and a past BTZ-type singularity for each boundary component of M",
+   "here": "line, sing_eq, disjoint, isSingularLine, isSingularLine_iff, future, past, model",
+   "reading": "« of M » is « of S », as l.3254-3255; one line of each kind for each component, disjoint, and no other singular line (more than the text)"
+  },
+  {
+   "left_out": "M strongly causal and homeomorphic to S x R (l.3198-3199), the properties 1-4 of the list l.3218-3231: they are outside the statement of the proposition. The Lean proof does not use the results cited there (bks, bb_hand, bb_wick)."
+  },
+  {
+   "left_out": "the vertex p of the ray r(c) (l.3266): the rays are open, as already in GX.BBS.DualDomainEnds; the statement does not speak of it"
+  }
+ ],
+ "instances": [
+  "GX.PantsSurface.exists_spacetime_pants: a pair of pants, any base point, no hypothesis left; mu_l = mu_r",
+  "GX.PantsSurface.exists_cyclicOrder_pants: all hypotheses of the clause at once, any two holonomies of the pair of pants, three elements with both cyclicDet > 0; the two holonomies are then conjugate"
+ ],
+ "not_proved": [
+  "no instance with mu_l and mu_r not isometric, at the level of the surface; torusPair has one at the level of the group"
+ ],
+ "differences_with_the_route": [
+  "The rotation about i that sends infinity to the attracting point is the product by circlePt in the disc; so one frame gives the radius, the homothety and the limit, and the second fixed point is not used.",
+  "The converse asked by the planar lemma (equal eta give equal xi) is the same theorem radius with A and B exchanged, orientation being not used in it."
+ ],
+ "findings": [
+  "No new one on the paper. The two hypotheses that the text does not say, S compact and one orientation for mu_l and mu_r (l.3182-3187), are the ones already in the findings of bbsprop:pp."
+ ],
+ "questions": [
+  "OQ-215 asked if the row may rest on a named theorem of the textbooks. That premise is gone: the input is proved. What is left is a reading, not decided here: is S in l.3182-3187 compact, connected and oriented, with mu_l and mu_r of one orientation? The Lean statement takes yes."
+ ],
+ "kb_proposals": [
+  "To move an attracting point to infinity use a rotation about i, not the matrix of eigenvectors: GX.HypSeg.exists_frame gives k^n z = R (c + mu^n (z - c)), and in the disc R is the product by circlePt.",
+  "Smooth maps with positive Jacobian: GX.PosDeriv, with a rule of the chain, for charts, elements of PSL(2, R) and the map of Cayley.",
+  "To prove that a map read through an embedding f has a derivative at f x, transport the germ: map f (nhds x) = nhds (f x), then congr_of_eventuallyEq and eventually_map."
+ ],
+ "for_the_master": [
+  "Graduate after ThreeArcs, SurfaceConvex and SurfaceHolonomy. Renamed copy (GXScaffold to GX, open GX removed) compiled with -DwarningAsError=true on top of import GX: no warning, no name clash; the three imports were taken from their scaffold oleans.",
+  "After graduation, papers/bbs row bbsprop:pp: principals GX.SurfacePair.exists_spacetime, exists_spacetime_of_loops, exists_holonomy_spacetime, GX.hyperbolicHolonomyInput; its notes, blocked_on and the docstrings of GX/BBS/SurfacePair.lean and GX/BBS/SurfaceHolonomy.lean still speak of a cited input. The theorems of SurfacePair.lean with the hypothesis hI stay true and are what the new ones apply.",
+  "The docstrings of the graduated GX.HyperbolicHolonomyInput say « hypothesis, never an axiom »; it is now a structure that is proved."
+ ],
+ "notes": "Not marked: no label. lake build GXScaffold.BBS.SurfaceCyclic green (9093 jobs); it rebuilt ThreeArcs, the docstring of which had changed."
+}

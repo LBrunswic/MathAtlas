@@ -206,6 +206,9 @@ import GX.BBS.HolonomyPair
 import GX.BBS.DualDomainEnds
 import GX.BBS.HolonomyPairTorus
 import GX.BBS.SurfacePair
+import GX.BBS.SurfaceConvex
+import GX.BBS.SurfaceHolonomy
+import GX.BBS.SurfaceCyclic
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
@@ -469,5 +472,6 @@ import GX.BBS.CollisionCauchy
 import GX.BBS.SurgerySlab
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
+import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

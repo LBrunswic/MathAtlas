@@ -1,0 +1,96 @@
+{
+ "target": "T-bbs-s7-pp-clauses",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "labels_note": "No label is certified and none is marked in the file.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true (SurfaceConvex), lean with the same LEAN_PATH and the fresh olean (SurfaceHolonomy), cores 16-23, nice; no warning, no error. Axioms collected on all the 204 constants of the two modules: none beyond propext, Classical.choice, Quot.sound. Graduated copies built in order, SurfaceConvex then SurfaceHolonomy, then imported with the root GX: no clash. The same after the lean_edits.",
+  "headers": {
+   "SurfaceConvex": 5161,
+   "SurfaceHolonomy": 3802
+  }
+ },
+ "clauses": {
+  "compiled check": "HyperbolicHolonomyInput is equivalent to its clause cyclicOrder: the hypothesis of hyperbolicHolonomyInput_of_cyclicOrder is the type of the field, in both directions, in every universe. The five fields are filled by the five theorems applied to the variables of the clause. The structure of SurfacePair.lean is unchanged. Nothing is hidden: the theorem has one hypothesis, which its docstring and SCOPE (a) say.",
+  "discrete": "as written; S connected not used",
+  "hyperbolic": "as written; S connected not used",
+  "nonelementary": "as written",
+  "side": "as written, for any p, q, xi, xi' and gamma, gamma' off the powers of c; S connected not used",
+  "eq_of_homotopic": "as written, both orientations; S connected not used"
+ },
+ "proofs_by_hand": {
+  "discrete": "If h(a)Dx and h(b)Dx are in one ball of radius eps/2, then d(Dx, h(a⁻¹b)Dx) < eps and a = b. A ball of radius R is covered by finitely many such balls. The matrices with entries at most C are compact in SL(2, R), so they move Dx by at most some R. Right.",
+  "elliptic": "c fixed, p the point of the closed set Y nearest to c. h p is in Y, at the same distance, and differs from p as it is moved by at least eps. The inner points of [p, hp] are in Y and strictly nearer: contradiction. In coordinates: cosh d(c, w) · 2 Im c Im w is affine in (Re w, |w|²), and Im is strictly concave there. Right.",
+  "parabolic": "After conjugation z ↦ z ± 1. The middle of z and z ± n has Im² = Im² z + n²/4, and is moved by d with cosh d = 1 + 1/(2 Im²), which tends to 1, against d ≥ eps. Right. The identity is excluded by eps > 0.",
+  "eq_of_homotopic": "h(δ) conjugates two translations, so it takes the axis of one on that of the other, a translation by m ≠ 0 moving by |m| the points of its axis only. The point h(δ) dev(v 0) is on the line of c', which is wholly in the image; dev is injective, so δ v(0) is over C', and it is over C. Two components with a common point are equal. Right for c' and for its inverse.",
+  "side": "In the frame where the line of c is {Re = 0} and Y ⊂ {Re ≥ 0}: h(γ)ⁿ z ∈ Y, and the sign of Re is that of a polynomial of degree 2 in l²ⁿ with leading coefficient η₀η₁ |z'|², so η₀η₁ ≥ 0. For p, q the two ends of the line, cyclicDet p ξ q is a fixed non-zero factor times η₀η₁, whatever the order of p and q: the product of two of them is positive when η₀η₁, η'₀η'₁ > 0. Right.",
+  "side, attracting point at an end of the axis": "η₀η₁ = 0: ξ is an eigenvector of h(γ) and of h(c). It is then fixed, with eigenvalue 1, by the matrix of the commutator, whose trace is 2; an element other than 1 being hyperbolic, the commutator is 1. So h(γ) commutes with h(c) and keeps its axis; γ v(0) = v(s) by injectivity, over the point of v(0), so s = nℓ and γ = cⁿ, the deck group acting freely. Against γ off the powers of c. Right.",
+  "nonelementary": "If no three attracting points are distinct then, for γ ≠ 1, each h(δ) has the two eigenvectors of h(γ), so it is diagonal in that basis; if the group is trivial any geodesic serves. |Re/Im| in that frame is invariant, continuous, and has its maximum κ on Y by the compact part that meets the orbits. If κ > 0: through the point p of the maximum goes a geodesic with a point of Y on each side of p (the boundary line if p is on the boundary); Re is affine and Im strictly concave in the coordinates of Klein, so |Re p| < κ Im p: contradiction. If κ = 0, Y is in a line, but it contains the interior of a half-ball. Right. Gauss-Bonnet is not used, and the case of a closed S and of a trivial group are included."
+ },
+ "hidden_hypotheses": "None: IsHolonomy asks for a developing map that h makes equivariant, and nothing more; exists_isHolonomy gives one for every surface. LineFrame is a structure proved for every boundary loop (exists_lineFrame), never a hypothesis of a clause.",
+ "instance": "PantsSurface.exists_side_pants: a holonomy, a boundary component, a loop, an element off its powers and the attracting points, together; the hypotheses of side at once, with γ = γ'.",
+ "consumer": "GX.SurfacePair.exists_singularSpacetime applied to hyperbolicHolonomyInput_of_cyclicOrder needs cyclicOrder only: the statements serve T-bbs-s7-pp-cyclic as they are.",
+ "scope_check": "Untracked in lean-gx: the two dispatched files, the two campaign directories, and work of other dispatches (BBS/SurfaceCyclic.lean, Topology/ThreeArcs.lean, T-bbs-planar-three-arcs). No tracked file of lean-gx is modified; GX/BBS/SurfacePair.lean has the sha256 of the REPORTs. Nothing outside the scope is imputed to the closer.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean:374",
+   "what": "The docstring says « v covers C »; the field mem says only that the points v s are over C. True of the frame that is built, but not in the structure.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean:168",
+   "what": "The docstring speaks of the middle point; the theorem is for every inner point of the segment.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "`v` covers `C`, and two points of the line are over",
+   "new": "the points `v s` are over `C`, and two points of the line are over"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean",
+   "old": "/-- **Strict convexity of the balls**: the middle point, in the coordinates of Klein, of two distinct points at one distance from `c`\nis nearer to `c`. -/",
+   "new": "/-- **Strict convexity of the balls**: the inner points of the segment that joins two distinct points at one distance from `c` are\nnearer to `c`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json",
+   "old": "4bde8b5e3768438061406872a5c407e8d5794611545997045e28a653aa1b246d",
+   "new": "e26028577a6b5df3c2426d56a2728ff19e7d7977777c9eb551665c22b090535a"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json",
+   "old": "044bcbc10893dacf812e7d480c070d1102e30c07d973a2b85ada18304227d6ac",
+   "new": "27b1b2ff93a45e209a8125c820edb44367c94b67630d24f9cd555b2492a18eb0"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/SurfaceHolonomy.lean": {
+   "before": "4bde8b5e3768438061406872a5c407e8d5794611545997045e28a653aa1b246d",
+   "after": "e26028577a6b5df3c2426d56a2728ff19e7d7977777c9eb551665c22b090535a"
+  },
+  "lean-gx/campaign/T-bbs-s7-pp-clauses/REPORT.json": {
+   "before": "b8eb462c7ef2158ff5b7d3eb382b6fe4ebe521168cfa24c347296bbb9fa2efdb",
+   "after": "7ea465e47b5da99a0e7f737b047452e38a28413e5926fead661275f2ec98ffd7"
+  }
+ },
+ "master_text": {
+  "see": "lean-gx/campaign/T-bbs-s7-pp-convex/AUDIT-1.json, one master_text for the two targets",
+  "2_curation": [],
+  "3_import": [],
+  "4_strict_docstrings": [],
+  "5_kb": [],
+  "6_roadmap": []
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are docstrings only, given as exact pairs; no Lean was written by the auditor. If the master wants a clean last audit on record, it is a reading of the pairs, not of the proofs."
+}

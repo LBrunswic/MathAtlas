@@ -1,0 +1,204 @@
+{
+ "target": "T-bbs-planar-three-arcs",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "independence": "The auditor wrote no line of the file.",
+ "labels": [],
+ "labels_note": "No label is claimed or marked; none is certified.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, no warning, on the graduation copy (GXScaffold → GX; the text has no GXScaffold and no `open GX`, so it is identical to the scaffold file), and again on the copy with lean_edits. The one occurrence of « sorry » is in the header. #print axioms on 16 theorems, all that the header and the REPORT name: propext, Classical.choice, Quot.sound. No set_option, no axiom, no name starting with not_, no name clash (all is in GX.ThreeArcs). Header ends before character 8000 before and after the edits.",
+  "probe": "Probe.lean compiled on the rebuilt library, so the determinants written out are GX.cyclicDet by definition, checked against the real one."
+ },
+ "title_clause_by_clause": [
+  {
+   "clause": "three arcs of the closed unit disc from p",
+   "lean": "IsDiscArc: continuous on [0, 1], c 0 = p, |c t| ≤ 1. p in the open disc and injectivity are not asked: Lean is stronger."
+  },
+  {
+   "clause": "disjoint off p",
+   "lean": "DisjointOff: c s = c' t only for s = t = 0. For injective arcs from p whose images meet in p only it holds (compiled); so the title's arcs satisfy it. It contains η_i ≠ η_j."
+  },
+  {
+   "clause": "inside the open disc but for their ends on the circle",
+   "lean": "only |c t| ≤ 1 and |η| = 1: weaker hypothesis."
+  },
+  {
+   "clause": "derivatives at p two by two not positively proportional",
+   "lean": "HasDerivWithinAt c d (Icc 0 1) 0, d ≠ 0, ¬ SameRay ℝ d_i d_j; opposite derivatives are allowed."
+  },
+  {
+   "clause": "the ends are in the cyclic order of the derivatives",
+   "lean": "IsCCW d₁ d₂ d₃ ↔ IsCCW η₁ η₂ η₃; with isCCW_or one of the two orders holds, and the statement for the other is the theorem with two arcs exchanged (compiled). So the cyclic order is fully determined, no orientation is lost."
+  }
+ ],
+ "cyclic_order": "IsCCW is right: isCCW_iff_args (arguments α < β < γ < α + 2π, vectors not 0), isCCW_iff_sbtw (sbtw in Real.Angle, mathlib's order of record), isCCW_iff_triangle (three points of the circle). It is false when two directions coincide, true for opposite ones. cyclicDet_pos_iff read by hand on ∞, 0, 1: circlePt gives 1, −1, −i (compiled), direct, and the product of determinants is 1 · (−1) · (−1) > 0. circlePt has the formula of GX.cay, it is its value on the boundary and not a rival of it. GX.cyclicDet and GX.planeDet are on Fin 2 → ℝ, so `cross` on ℂ does not double a definition of record; the `cross` of GX/BBS/AdSBTZMetric.lean and of GX/Lorentz/HSTriangle.lean are other objects, and the name here is GX.ThreeArcs.cross.",
+ "consumer_fit": {
+  "answer": "Yes, both theorems can be used as they are.",
+  "domain": "φ : ℂ → ℂ is total in Lean, but the hypotheses speak of S only (ContinuousOn, InjOn, |φ| < 1 on S), of the three radii, and of the derivative at 0, which is local. With φ = b ∘ Function.invFun a, S = range a, what is off D_A(E) plays no part.",
+  "derivative": "HasFDerivAt φ L 0 asks φ to be right on a neighbourhood of 0, so x has to be inner: then D_A(E) is one. SameOrientation gives a smooth F with positive Jacobian near a chart point, and D_A, D_B, GX.cay are charts followed by maps with positive Jacobian (sl_smooth, det_mul_complex), so 0 < det L. Only the determinant, not conformality, is asked: right, as φ is not conformal.",
+  "orientation": "SameOrientation is a positive Jacobian in ℂ; the same map of Cayley on both sides, so no sign is lost.",
+  "equality_of_ends": "circlePt η_i = circlePt η_j → circlePt ξ_i = circlePt ξ_j is a true hypothesis to be given by the consumer. The plan's reason (« the two rays being the same ») gives the other direction only; this one needs the limit for φ⁻¹, that is the same lemma with A and B exchanged. The text of the consumer is corrected.",
+  "compiled": "/-- the consumer's form: E any space, a = C ∘ D_A, b = C ∘ D_B, φ on range a only -/\ntheorem fit {E : Type*} [TopologicalSpace E] [Nonempty E] {a b : E → ℂ} (ha : IsEmbedding a)\n    (hb : Continuous b) (hbi : Function.Injective b) (hb1 : ∀ x, ‖b x‖ < 1) {φ : ℂ → ℂ} (hφab : ∀ x, φ (a x) = b x)\n    {L : ℂ →L[ℝ] ℂ} (hL : 0 < L.det) (hF : HasFDerivAt φ L 0)\n    {ξ η : Fin 3 → Fin 2 → ℝ} (h : ∀ i, ξ i ≠ 0) (n : ∀ i, η i ≠ 0)\n    (s : ∀ i, ∀ t ∈ Ico (0:ℝ) 1, t • circlePt (ξ i) ∈ range a)\n    (l : ∀ i, Tendsto (fun t : ℝ => φ (t • circlePt (ξ i))) (𝓝[<] 1) (𝓝 (circlePt (η i))))\n    (inj : ∀ i j, circlePt (η i) = circlePt (η j) → circlePt (ξ i) = circlePt (ξ j)) :\n    0 < cyclicDet' (ξ 0) (ξ 1) (ξ 2) ↔ 0 < cyclicDet' (η 0) (η 1) (η 2) := by\n  have hc : ContinuousOn φ (range a) := by\n    rw [continuousOn_iff_continuous_restrict]\n    have : (range a).restrict φ = b ∘ ha.toHomeomorph.symm := by\n      ext ⟨_, x, rfl⟩\n      simp only [restrict_apply, Function.comp, hφab]\n      congr 1\n      exact (ha.toHomeomorph.symm_apply_apply x).symm\n    rw [this]; exact hb.comp ha.toHomeomorph.symm.continuous\n  have hi : InjOn φ (range a) := by\n    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ e\n    rw [hφab, hφab] at e; rw [hbi e]\n  have hm : ∀ z ∈ range a, ‖φ z‖ < 1 := by rintro _ ⟨x, rfl⟩; rw [hφab]; exact hb1 x\n  exact cyclicDet_pos_iff_of_radii hF hL hc hi hm (h 0) (h 1) (h 2) (n 0) (n 1) (n 2) (s 0) (s 1) (s 2) (l 0) (l 1) (l 2)\n    (inj 0 1) (inj 1 2) (inj 0 2)\n\n"
+ },
+ "what_remains_for_T-bbs-s7-pp-cyclic": [
+  {
+   "item": "an inner x; D_A and D_B moved so that x goes to 0 in both discs; the attracting vectors and cyclicDet follow",
+   "lines": "60 to 90 [c]"
+  },
+  {
+   "item": "HasFDerivAt φ L 0, 0 < det L, from SameOrientation",
+   "lines": "80 to 120 [c]"
+  },
+  {
+   "item": "the three radii are in cay(D_A(E)), from closed and convex (T-bbs-s7-pp-convex)",
+   "lines": "60 to 90 [c]"
+  },
+  {
+   "item": "φ tends to circlePt η_i along the radius of circlePt ξ_i, for an ordered pair of metrics",
+   "lines": "120 to 180 [c]"
+  },
+  {
+   "item": "η_i = η_j → ξ_i = ξ_j, by exchange",
+   "lines": "10 to 30 [c]"
+  },
+  {
+   "item": "assembly with cyclicDet_pos_iff_of_radii",
+   "lines": "60 to 90 [c]"
+  },
+  {
+   "item": "exists_singularSpacetime without the input: needs the five other clauses, T-bbs-s7-pp-clauses",
+   "lines": "20 to 40 [c]"
+  }
+ ],
+ "instances": "spirals κ: each hypothesis of isCCW_iff_ends at once, for every κ, both sides true. twist_spec κ: the hypotheses on φ of isCCW_iff_of_radii; with η_i = η_j → e_i = e_j, by cancellation of exp(iκ) ≠ 0, all hypotheses at once for 1, i, −1 (compiled again). exists_reversed: recomputed by hand: loopArc(1/2) = −1/8 is real, so it is on its conjugate too; |loopArc t|² = t²(1 − u(4 − u)), u = t(1 − t), < 1 for t < 1; Re loopArc ≤ 0, so it meets the first arc at 0 only; the derivatives 1, i, −i are direct, the ends 1, −i, i are not. The conclusion fails: it is a counterexample to the statement without h₂₃.",
+ "prose": "The proof described in the header is the proof of pair_turn: w, its ends −u_i and u_j, the constancy of the turn, the two half-planes, arg(1 − η_i/η_j). The hypothesis table is true. The remark that an injective φ into the open disc may have one limit along two radii is true (a disc slit along a radius: the two sides of the slit end at one point).",
+ "scope_check": "The closer's files are the scaffold file and the campaign directory. The other changes seen in git status are those of other agents and of the master.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-bbs-s7-pp-cyclic",
+   "what": "The title ends with exists_singularSpacetime without the input, which needs all six clauses, but depends does not list T-bbs-s7-pp-clauses; and the route proves only ξ_i = ξ_j → η_i = η_j, not the converse that the planar lemma asks for.",
+   "fix": "master_text 6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean:54",
+   "what": "« The left sides of cyclicDet_pos_iff are GX.cyclicDet written out »: cyclicDet_pos_iff_of_radii has it on both sides; and the link of circlePt with GX.cay, which the consumer needs, is not said.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean:898",
+   "what": "twist_spec does not say that the last hypotheses of isCCW_iff_of_radii hold; the only place where all of them are put together is Probe.lean, which goes away.",
+   "fix": "lean_edits 2, docstring only"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-planar-three-arcs/Probe.lean",
+   "what": "It should not stay: it imports GXScaffold.Topology.ThreeArcs, which does not exist after graduation, so it would not compile any more; and probes are deleted after use.",
+   "fix": "the master deletes it at graduation; report_edits remove the references to it. Its checks are recorded here."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean",
+   "old": "The left sides of `cyclicDet_pos_iff` are\n`GX.cyclicDet` written out, equal to it by definition, so that this file imports mathlib only.",
+   "new": "The products of determinants in\n`cyclicDet_pos_iff` and `cyclicDet_pos_iff_of_radii` are `GX.cyclicDet` written out, equal to it by definition, so that this file\nimports mathlib only. `circlePt` is the formula of `GX.cay` (`GX.Hyperbolic.Plane`), the map of Cayley of `ℍ`, on the boundary."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean",
+   "old": "circle: the twist, with the identity as derivative at `0` and the limit `exp(iκ) e` along the radius of `e`. -/",
+   "new": "circle: the twist, with the identity as derivative at `0` and the limit `exp(iκ) e` along the radius of `e`. The last\nhypotheses, `ηᵢ = ηⱼ → eᵢ = eⱼ`, hold as `exp(iκ) ≠ 0`; so the theorem applies to any three points of the circle. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json",
+   "old": "6210ce8d70f370b4ec6911d197aab3bdaed75e17b17dd9679d5bc808723b614b",
+   "new": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json",
+   "old": "HasFDerivAt with positive determinant from SameOrientation, and circlePt eta_i",
+   "new": "HasFDerivAt with positive determinant from SameOrientation (x inner, so that D_A(E) is a neighbourhood of the centre), and circlePt eta_i"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json",
+   "old": "all hypotheses of isCCW_iff_of_radii put together for 1, i, -1 in Probe.lean (compiled)",
+   "new": "all hypotheses of isCCW_iff_of_radii put together for 1, i, -1 in a probe, compiled again by the audit and deleted"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json",
+   "old": "(equality with GX.cyclicDet by definition, checked in Probe.lean)",
+   "new": "(equality with GX.cyclicDet by definition, checked in a probe)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json",
+   "old": "Imports Mathlib only. Probe.lean in this directory is a check, not to be graduated.",
+   "new": "Imports Mathlib only. The probe of this directory was deleted at graduation; its checks are in AUDIT-1.json."
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean": "6210ce8d70f370b4ec6911d197aab3bdaed75e17b17dd9679d5bc808723b614b",
+   "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json": "dc5913f98c45293c4a3f50ba8d2ad9882b9791f2edfeb2e45c34758dd56947b2"
+  },
+  "after": {
+   "lean-gx/scaffold/GXScaffold/Topology/ThreeArcs.lean": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88",
+   "lean-gx/campaign/T-bbs-planar-three-arcs/REPORT.json": "07e9f303438919f7aa2cbad6d906f7cafec4aa9aadae62e9cd7bf4688b0d4fd5"
+  },
+  "graduated": {
+   "lean-gx/GX/Topology/ThreeArcs.lean": "9bfa5dc04d941b0618d1f7cb634eaf12e0698bf50c470f4f053df34d592a6a88"
+  }
+ },
+ "edits_note": "Docstrings only, no Lean code; the edited copy was compiled in a scratch directory with -DwarningAsError=true, no warning. Each old string occurs once, checked. The graduated file is the edited file, unchanged by the renaming rules.",
+ "master_text": {
+  "2_curation": [],
+  "2_note": "None: no label, and no row of papers/bbs says anything on this lemma.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.GottPair\n",
+    "new": "import GX.BBS.GottPair\nimport GX.Topology.ThreeArcs\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "4_note": "None. The citation of the clause cyclicOrder in GX/BBS/SurfacePair.lean stays true: the clause is still an input.",
+  "5_kb": {
+   "title": "Three disjoint arcs of the disc from one point: the cyclic order of their ends, and the turn of a path without subtypes",
+   "body": "GX/Topology/ThreeArcs.lean, on mathlib only. GX.ThreeArcs.IsCCW a b c, two of det(a, b), det(b, c), det(c, a) positive, is the cyclic order of three directions of ℂ: no normalisation, kept by maps of positive determinant (isCCW_map_iff), equal to sbtw of the arguments in Real.Angle (isCCW_iff_sbtw). To points of ℝP¹ with GX.cyclicDet go through circlePt, the values of GX.cay on the boundary (cyclicDet_pos_iff). For a map known on a part of the disc only use isCCW_iff_of_radii: its hypotheses are on a set that contains the radii. Technique: lift with Complex.isCoveringMapOn_exp.existsUnique_continuousMap_lifts on ℝ or ℝ × ℝ after composing with max 0 (min 1 t), so there is no subtype; in a half-plane the turn is a difference of two Complex.arg (turn_eq); a continuous function with values in 2πℤ is constant (const_of_int). An arc with right derivative d at 0: Function.update (slope c 0) 0 d is continuous on [0, 1], by hasDerivWithinAt_iff_tendsto_slope and continuousWithinAt_update_same."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "ROUTE: Planar lemma: the η_i are then in the cyclic order of the d_i. For i ≠ j,",
+    "new": "RESULT (2026-12-28, audit AUDIT-1): true as titled, GX/Topology/ThreeArcs.lean, on mathlib only: GX.ThreeArcs.isCCW_iff_ends, for three arcs of the closed disc, p and the inner points of the arcs being allowed on the circle; disjointness off p is needed (GX.ThreeArcs.exists_reversed). The cyclic order is GX.ThreeArcs.IsCCW, two of the three determinants positive; it is sbtw of the arguments (isCCW_iff_sbtw). For the consumer: GX.ThreeArcs.isCCW_iff_of_radii, for φ continuous and injective on a set that contains three radii, and GX.ThreeArcs.cyclicDet_pos_iff_of_radii, the same with GX.cyclicDet written out. No label is certified. What follows is the text before the proof. ROUTE: Planar lemma: the η_i are then in the cyclic order of the d_i. For i ≠ j,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-bbs-s7-pp-convex\", \"T-bbs-planar-three-arcs\"]",
+    "new": "depends = [\"T-bbs-s7-pp-convex\", \"T-bbs-planar-three-arcs\", \"T-bbs-s7-pp-clauses\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "In particular ξ_i = ξ_j iff η_i = η_j, the two rays being the same.",
+    "new": "If ξ_i = ξ_j the two rays are the same, so η_i = η_j; the converse, which the planar lemma asks for, is the same limit with A and B exchanged: state the limit for an ordered pair of metrics."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Then T-bbs-planar-three-arcs, and cyclicDet. New file GX/BBS/SurfaceCyclic.lean. SIZE: 400 to 600 lines [c] after the planar lemma.",
+    "new": "THE PLANAR LEMMA IS DONE (AUDIT-1 of T-bbs-planar-three-arcs): apply GX.ThreeArcs.cyclicDet_pos_iff_of_radii as it is, with a = GX.cay ∘ D_A, b = GX.cay ∘ D_B, φ = b ∘ Function.invFun a, S = range a; what φ is off S does not matter; continuity and injectivity on S are immediate, D_A being an embedding (compiled in the audit, consumer_fit). LEFT [c]: (1) an inner x, D_A and D_B moved by SL(2, ℝ) so that D_A(x) = D_B(x) = i, that is 0 in the disc (IsAttractingVec.conj, cyclicDet_slVec), 60 to 90 lines; (2) HasFDerivAt φ L 0 with 0 < det L, from SameOrientation, sl_smooth and det_mul_complex, range a being a neighbourhood of 0 as x is inner, 80 to 120; (3) the radius of ξ_i is in range a: limit of the segments from 0 to h(γ_i)ⁿ·0, D_A(E) closed and convex, 60 to 90; (4) the limit of φ along it: with ξ_i at ∞ (IsAttractingVec.exists_diag) the radius is a vertical half-line {x₀ + iy}, h(γ_i) a homothety, so its powers bring the points back in [−|x₀|, |x₀|] × [1, l²]; h'(γ_i)ⁿ tends to η_i uniformly on a compact set, 120 to 180; (5) η_i = η_j → ξ_i = ξ_j, by (4) with A and B exchanged, 10 to 30; (6) assembly, 60 to 90. The clauses of T-bbs-s7-pp-clauses are not used for (1) to (6), which can go beside them; they are needed for the last part of the title only, exists_singularSpacetime without the input. New file GX/BBS/SurfaceCyclic.lean. SIZE: 400 to 600 lines [c]."
+   }
+  ],
+  "6_note": "The title of the target can stay: it is proved, with weaker hypotheses. status and commit by tools/roadmap.py set, without --evidence. The new dependency makes T-bbs-s7-pp-cyclic wait for T-bbs-s7-pp-clauses; if the master wants the two side by side, leave depends as it is and set the target done only after the clauses.",
+  "7_delete": [
+   "lean-gx/campaign/T-bbs-planar-three-arcs/Probe.lean"
+  ],
+  "decisions": "none"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean code was written by the auditor; the edits are docstrings, checked against the statements."
+}
