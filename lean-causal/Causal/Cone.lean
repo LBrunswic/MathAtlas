@@ -24,6 +24,8 @@ import Causal.Cone.Time.Steep
 import Causal.Cone.Time.Converse
 import Causal.Cone.Time.Cauchy
 import Causal.Cone.Time.Theorem
+import Causal.Cone.Time.Transfer
+import Causal.Cone.Time.Slice
 import Causal.Cone.Count.Step
 import Causal.Cone.Count.Bound
 import Causal.Cone.Count.Limit
@@ -65,6 +67,9 @@ pair (an open cone field inside a closed one, Bernard–Suhr, arXiv 1512.08410, 
 | `Cone.Time.Steep` | `IsSteep C ρ T`; a steep function, when an open enlargement has a hyperbolic hull (Bernard–Suhr, Theorem 3) |
 | `Cone.Time.Converse` | steep for a proper function: the field is hyperbolic |
 | `Cone.Time.Cauchy` | a `C^n` Cauchy time function, whose levels are Cauchy surfaces |
+| `Cone.Time.Theorem` | the two last with no enlargement assumed (Bernard–Suhr, Theorem 3) |
+| `Cone.Time.Transfer` | the same for any causality with the `≤` of the field on every open set, whatever its `≪` |
+| `Cone.Time.Slice` | a chart whose first coordinate is a given function, the other coordinates kept |
 | `Cone.Count.Step` | steps of causal curves in chart balls; a limit of steps of closed fields decreasing to `C` is a step of `C` |
 | `Cone.Count.Bound` | `C` hyperbolic: the curves of its enlargements in a compact set have boundedly many steps |
 | `Cone.Count.Limit` | limits of joined pairs, no closed curve, `J(A, A)` kept, for the enlargements in a compact set |
@@ -79,7 +84,8 @@ Elsewhere: `Causal.Model.ConeFieldConstant`, constant cones, among them `Causal.
 `Causal.Model.ConeFieldHyperbolic`, a globally hyperbolic field which is not hyperbolic;
 `Causal.Model.ConeFieldTime`, a smooth Cauchy time function for the closed cones of Minkowski space;
 `Causal.Model.ConeFieldLadder`, the counterexamples of `Cone.Ladder`: matching cones without push-up, matching cones not causal;
-`Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone.
+`Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone;
+`Causal.Remarks.SingularSmoothTime`, their smooth Cauchy time functions.
 
 ## SCOPE (disclosed)
 

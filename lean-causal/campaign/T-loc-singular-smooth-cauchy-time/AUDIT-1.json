@@ -1,0 +1,297 @@
+{
+ "target": "T-loc-singular-smooth-cauchy-time",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The theorem is right and complete: a globally hyperbolic singular flat spacetime, Hausdorff and second countable, has a C^∞ Cauchy time function for ETT's own ≤ and ≪, whose levels are smooth Cauchy surfaces transverse to the singular lines. Clean once `edits` are applied: one lemma that repeats a strict one, one import, docstrings. No mark, rightly. The target can be set done after graduation.",
+ "labels": [
+  {
+   "label": "theo:geroch_sing",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "cited, not marked, row stays partial. (i) ⇒ (ii) and (i) ⇒ (iii) with more in the conclusion. (ii) ⇒ (i), (iii) ⇒ (i) and « Moreover » are not claimed. def:singular_spacetime asks M connected: not used, said."
+  }
+ ],
+ "checks": {
+  "hypotheses": "IsoChartsCoverDEC25 (the manifold and its causality as ruled), T2Space, SecondCountableTopology, GloballyHyperbolic: nothing else. Hyperbolic comes from singularField_isHyperbolic_iff, regular from hull_isRegular, nowhere empty from (1, 0), which is in the closed cone of every model at every point, the line included.",
+  "smooth_at_the_lines": "ContMDiff for smoothStructure hcov AxisChange.refl, whose charts at a singular point are (t, r e^{2πiθ/κ}) and (τ, r e^{iθ}) and contain the line. So « C^∞ at the lines » has its content.",
+  "transfer": "Causal and inextensible curves read ≤_U for every open U: hull_le_iff gives exactly that. The open map and the limits do not depend on ≪. x ≪_U y gives x ≤_U y, hence T x < T y unless x = y, and x ≪ x is excluded: if x ≪ x, I⁺(x) is a neighbourhood of x inside J⁺(x), against J⁻(x) ≠ {x} for a causal, arc-connected causality (Causality.ne_of_lt_top). The hypotheses are proved, not assumed. The probe shows that the ≪ of the pair is empty and that of E₀ is not: the transfer has work to do.",
+  "transverse": "Right on paper. In the chart (τ, z) at a BTZ point the line is z = 0, of direction ∂_τ = (1, 0); the closed hull there is |w| ≤ 2 dτ and contains it, so dT(∂_τ) > 0, though ∂_τ is null and there is no timelike vector of the hull to use. Hence the level T = s is a graph over z near the line, and (T - s, z) is a chart, which still reads the line as z = 0. The same for (t, z) on E_κ. In one chart the level is {(0, z)} and the line {(t, 0)}: transverse. deriv_line_pos says it with a derivative.",
+  "levels": "Cauchy surfaces by the transfer; closed, with slice charts at every point. Not made into manifolds: disclosed.",
+  "converse": "singularField_isHyperbolic_iff and the strict iff. It says « a proper ρ and T steep for it », and that a Cauchy time function alone is not treated.",
+  "instances": "E₀ and every E_κ, κ > 0, on ℝ × ℂ and as E_{≥0}-manifolds. The probe has a point of the line in a level for o = E₀ and E_π, so the clause on the lines is not empty.",
+  "what_it_strengthens": "Right: (i) ⇒ (ii), (iii) with a continuous function were already in Causal.Remarks.SingularRowsGeroch, not cited: edited. « Moreover » is not touched.",
+  "smooth_structure": "Said, but not what it changes: added, by hand. In (t + |z|, z) the same T is not differentiable on the lines, since ∂T/∂t > 0; the topological statements do not depend on the choice.",
+  "slice": "Right: shearEquiv is the derivative of (t, z) ↦ (T, z), and the restriction to a.target where ∂T/∂t ≠ 0 makes the inverse C^n on the whole target.",
+  "layers": "Transfer and Slice have no model: Causal/Cone/Time. Slice imported a module of the singular models with no need; mathlib is enough (compiled). Manifold and Models: Causal/Remarks. No other scaffold module in the closure.",
+  "duplication": "Causality.inextensible_iff_of_le_eq repeats Causality.inextensible_congr_causality (Causal/CurveComponents.lean:154): removed. GX.SplittingSmooth has a chart (T - c, ζ), downstream, with a free second coordinate: here it is kept, and that gives the transversality; cited. lean-lorentz makes levels into manifolds (Lorentz.Hypersurface.LevelSet), downstream as well.",
+  "Theorem.lean": "Both corollaries are right. The bullet « iff it has a steep function » is false read for any ρ: edited in `graduation`. Keep ConePair.exists_smooth_cauchyTimeFunction: it is the short form for a pair with its own open cones, with no arc-connectedness, equality of orders or ρ to supply; the closer's is for a given ρ and another ≪. The docstring now points from one to the other.",
+  "README": "The row of T-cone-smooth-cauchy-time still said that the enlargement is a hypothesis, and Causal/Cone.lean did not list Cone.Time.Theorem: both in `graduation`.",
+  "scope": "git status shows nothing of this target outside the dispatched files."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "flock; lake build CausalScaffold.SingularSmoothTime and Probe.lean as delivered (24 declarations). Then in /tmp, on an overlay of the built library: the edited files at their final paths, Causal.Cone.Time.Theorem, Causal.Cone and Causal.lean, with -DwarningAsError=true, and Probe.lean edited."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SingularSmoothTime/Transfer.lean:38",
+   "what": "inextensible_iff_of_le_eq repeats the strict Causality.inextensible_congr_causality",
+   "fix": "edits: removed, the strict one used"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmoothTime/Slice.lean:1",
+   "what": "a general fact imports a module of the singular models; no SCOPE; the chart of lean-gx not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmoothTime/Manifold.lean:13, 37",
+   "what": "the continuous (i) ⇒ (ii), (iii) of the library is not cited; what the choice of the structure changes is not said",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmoothTime/Manifold.lean:32-33",
+   "what": "« ⚠ strengthened conclusion »: by kb 0006 the sign means that the theorem assumes more",
+   "fix": "edits: « more than the paper »"
+  },
+  {
+   "severity": "minor",
+   "where": "SingularSmoothTime/Models.lean; SingularSmoothTime/Transfer.lean:6",
+   "what": "no SCOPE; lines of ETT missing",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Cone/Time/Theorem.lean:13; README.md, row of T-cone-smooth-cauchy-time; Causal/Cone.lean",
+   "what": "the bullet does not name the proper ρ; stale hypothesis; module not listed",
+   "fix": "graduation"
+  }
+ ],
+ "lean_written_by_the_auditor": "Two terms in Transfer.lean, compiled: isCauchySurface_iff_of_le_eq and the last clause of IsCauchyTimeFunction.of_le_eq, both from inextensible_congr_causality; and two import lines (Transfer, Slice). The rest is docstrings.",
+ "for_the_author": {
+  "theorem": "A globally hyperbolic singular flat spacetime has a Cauchy time function which is C^∞ everywhere, massive lines and BTZ lines included, and which has no critical point. Its level sets are smooth Cauchy surfaces, transverse to the singular lines.",
+  "possible_remark": "After theo:geroch_sing: « In (i) ⇒ (ii) and (i) ⇒ (iii) the function and the surface can be taken smooth, for the smooth structure given by the cylindrical coordinates (t, r e^{2iπθ/κ}) and (τ, r e^{iθ}) of the models. » The structure has to be named: the regular part does not determine it, and the same function is not differentiable on the lines in the coordinates (t + r, ·).",
+  "use_in_the_paper": "By hand, not in Lean: the proof of « Moreover » (ETT.tex:1792) says that ψ is a local diffeomorphism, which needs Σ smooth and transverse to X. A level of T is so, since X is causal and dT(X) > 0. So the argument as printed works for one well chosen Σ; for a given topological Σ the library has another proof (row theo:geroch_sing).",
+  "source": "The method is that of Bernard and Suhr (arXiv 1512.08410, Theorem 3), applied to the closed hull of the causal cones; no admissible measure is used."
+ },
+ "roadmap_notes": [
+  {
+   "target": "T-loc-singular-smooth-cauchy-time",
+   "note": "2026-12-28 (audit 1, minor, edits given): done after graduation."
+  },
+  {
+   "target": "T-cone-smooth-splitting",
+   "note": "2026-12-28 (audit of T-loc-singular-smooth-cauchy-time): exists_chart_fst_eq (Causal.Cone.Time.Slice) gives charts (T - s, z) for a model ℝ × F and keeps the old second coordinate; on singular flat spacetimes such a chart straightens the level and the line together, as a splitting whose lines are vertical needs. The field V with dT(V) = 1 must be tangent to the lines there: Causal.Remarks.SingularVecteur has one, to be divided by dT."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "/-- **The inextensible causal curves read `≤` only.** -/\ntheorem inextensible_iff_of_le_eq (h : C.le = D.le) {W : Opens M} {I : Set ℝ} {c : ℝ → M} : C.Inextensible W I c ↔ D.Inextensible W I c := by\n  have h1 : ∀ I c, C.CausalCurveIn W I c ↔ D.CausalCurveIn W I c := fun I c ↦\n    ⟨fun ⟨a, b, k⟩ ↦ ⟨a, b, fun s hs t ht ↦ show CurveOn D.le W c s t from h ▸ k s hs t ht⟩,\n      fun ⟨a, b, k⟩ ↦ ⟨a, b, fun s hs t ht ↦ show CurveOn C.le W c s t from h.symm ▸ k s hs t ht⟩⟩\n  have h2 : ∀ I' c', C.StrictlyExtends W I c I' c' ↔ D.StrictlyExtends W I c I' c' := fun I' c' ↦\n    ⟨fun ⟨a, b, k⟩ ↦ ⟨(h1 _ _).1 a, b, k⟩, fun ⟨a, b, k⟩ ↦ ⟨(h1 _ _).2 a, b, k⟩⟩\n  simp only [Inextensible, Extensible, h1, h2]\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "  simp only [IsCauchySurface, IsCauchySurfaceOn, inextensible_iff_of_le_eq h]\n",
+   "new": "  exact forall₂_congr fun _ _ ↦ imp_congr_left (inextensible_congr_causality fun _ _ _ _ ↦ by rw [h])\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "fun c hc ↦ hT.2 c ((inextensible_iff_of_le_eq h).2 hc)⟩",
+   "new": "fun c hc ↦ hT.2 c ((inextensible_congr_causality fun _ _ _ _ ↦ by rw [h]).2 hc)⟩"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "import Causal.Cone.Time.Theorem\n",
+   "new": "import Causal.Cone.Time.Theorem\nimport Causal.CurveComponents\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "* `Causality.inextensible_iff_of_le_eq`, `Causality.isCauchySurface_iff_of_le_eq`: two causalities with the same `≤_U`, for every open `U`, have the same inextensible causal curves and the same Cauchy surfaces.\n",
+   "new": "* `Causality.isCauchySurface_iff_of_le_eq`: two causalities with the same `≤_U`, for every open `U`, have the same Cauchy surfaces. For the inextensible curves it is `Causality.inextensible_congr_causality` (`Causal.CurveComponents`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "cited: `def:cauchy_time_function`, `def:cauchy_surface`.",
+   "new": "cited: `def:cauchy_time_function` — `ETT.tex:1251`, `def:cauchy_surface` — `ETT.tex:999`."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "old": "* `Causality.inextensible_iff_of_le_eq` and the transfer of the time function are after the audit of `T-cone-hyperbolic-stable`.\n",
+   "new": "* The transfer of the time function is after the audit of `T-cone-hyperbolic-stable`. The two theorems on `Causality` use no cone field.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Slice.lean",
+   "old": "import Causal.Remarks.SingularSmooth.Coordinates\n",
+   "new": "import Mathlib.Geometry.Manifold.IsManifold.Basic\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Slice.lean",
+   "old": "mathlib has no embedded submanifold at the pin.\n",
+   "new": "mathlib has smooth embeddings at the pin, and no embedded submanifold.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Slice.lean",
+   "old": "  of the maximal atlas. So the levels of `f` are slices `{first coordinate = s}`, and what `a` reads as `{a₂ = 0}` is still read so.\n",
+   "new": "  of the maximal atlas. So the levels of `f` are slices `{first coordinate = s}`, and what `a` reads as `{a₂ = 0}` is still read so.\n\n## SCOPE (disclosed)\n\n* The levels are not made into manifolds here. In lean-gx, `GX.SplittingSmooth` does it for `F = ℂ` from charts `(T - c, ζ)` whose second coordinate is free; keeping `a₂` is what is new here.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "ETT's time functions are continuous. Here (i) gives a function of class `C^∞`, and Cauchy surfaces of class `C^∞`.\n",
+   "new": "ETT's time functions are continuous, and (i) ⇒ (ii), (iii) with a continuous function is `Causal.Remarks.SingularRowsGeroch`. Here (i) gives a function of class `C^∞`, and Cauchy surfaces of class `C^∞`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "strictly increasing along `≤` (DEC-15); ⚠ strengthened conclusion: `C^∞`, `dT > 0` on the cones |\n",
+   "new": "strictly increasing along `≤` (DEC-15); more than the paper: `C^∞`, `dT > 0` on the cones |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "`Causality.IsCauchySurface` (DEC-14); ⚠ strengthened conclusion: a surface of class `C^∞`, transverse to the lines |\n",
+   "new": "`Causality.IsCauchySurface` (DEC-14); more than the paper: a surface of class `C^∞`, transverse to the lines |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "the regular part does not determine it (`SingularSmooth.exists_two_smooth_structures`), and `T` is smooth for this one.\n",
+   "new": "the regular part does not determine it (`SingularSmooth.exists_two_smooth_structures`), and `T` is smooth for this one.\n  « Smooth at the singular lines » has no other meaning. By hand, in the coordinates `(t + |z|, z)` of `AxisChange.shear` the same `T` is not differentiable at any singular point, since `∂T/∂t > 0` there. That `T` is a Cauchy time function, that its\n  levels are Cauchy surfaces, and the smoothness off the lines, do not depend on the choice.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "in one chart. mathlib has no embedded submanifold at the pin.\n",
+   "new": "in one chart. mathlib has no embedded submanifold at the pin, and the levels are not made into manifolds.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Models.lean",
+   "old": "\nProvenance: mathlib",
+   "new": "\n## SCOPE (disclosed)\n\n* The functions come from the general theorem; none is written down.\n\nProvenance: mathlib"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-smooth-cauchy-time/Probe.lean",
+   "old": "#print axioms Causal.Causality.inextensible_iff_of_le_eq\n",
+   "new": ""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "old": "import CausalScaffold.SingularSmoothTime.Transfer\nimport CausalScaffold.SingularSmoothTime.Slice\n",
+   "new": "import Causal.Cone.Time.Transfer\nimport Causal.Cone.Time.Slice\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Models.lean",
+   "old": "import CausalScaffold.SingularSmoothTime.Manifold\n",
+   "new": "import Causal.Remarks.SingularSmoothTime\n"
+  },
+  {
+   "file": "lean-causal/campaign/T-loc-singular-smooth-cauchy-time/Probe.lean",
+   "old": "import CausalScaffold.SingularSmoothTime\n",
+   "new": "import Causal.Remarks.SingularSmoothTime.Models\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Cone.Time.Theorem\n",
+   "new": "import Causal.Cone.Time.Theorem\nimport Causal.Cone.Time.Transfer\nimport Causal.Cone.Time.Slice\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Remarks.SingularConeHyperbolic\n",
+   "new": "import Causal.Remarks.SingularConeHyperbolic\nimport Causal.Remarks.SingularSmoothTime\nimport Causal.Remarks.SingularSmoothTime.Models\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "import Causal.Cone.Time.Theorem\n",
+   "new": "import Causal.Cone.Time.Theorem\nimport Causal.Cone.Time.Transfer\nimport Causal.Cone.Time.Slice\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "| `Cone.Time.Cauchy` | a `C^n` Cauchy time function, whose levels are Cauchy surfaces |\n",
+   "new": "| `Cone.Time.Cauchy` | a `C^n` Cauchy time function, whose levels are Cauchy surfaces |\n| `Cone.Time.Theorem` | the two last with no enlargement assumed (Bernard–Suhr, Theorem 3) |\n| `Cone.Time.Transfer` | the same for any causality with the `≤` of the field on every open set, whatever its `≪` |\n| `Cone.Time.Slice` | a chart whose first coordinate is a given function, the other coordinates kept |\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone.lean",
+   "old": "`Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone.\n",
+   "new": "`Causal.Remarks.SingularCone`, the `E_{≥0}`-manifolds, and the Misner cone;\n`Causal.Remarks.SingularSmoothTime`, their smooth Cauchy time functions.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Time/Theorem.lean",
+   "old": "* `ClosedConeField.isHyperbolic_iff_exists_isSteep`: a closed cone field is hyperbolic iff it has a steep function.\n",
+   "new": "* `ClosedConeField.isHyperbolic_iff_exists_isSteep`: a closed cone field is hyperbolic iff there are a proper function `ρ` and a function\n  steep for `ρ`. For an arbitrary `ρ` it is false: steep for `ρ = 0` is `dT > 0` on the cones.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Cone/Time/Theorem.lean",
+   "old": "  `C^n` Cauchy time function, and its levels are Cauchy surfaces.\n",
+   "new": "  `C^n` Cauchy time function, and its levels are Cauchy surfaces. For a given proper `ρ`, or another `≪` with the same `≤`:\n  `ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction` (`Causal.Cone.Time.Transfer`).\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "`.Time.Converse`, `.Time.Cauchy`, `Causal.Model.ConeFieldTime` |",
+   "new": "`.Time.Converse`, `.Time.Cauchy`, `.Time.Theorem`, `Causal.Model.ConeFieldTime` |"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "that a hyperbolic field has a hyperbolic enlargement is a hypothesis (T-cone-hyperbolic-stable);",
+   "new": "that a hyperbolic field has a hyperbolic enlargement is `Causal.Cone.Stable`, so a field is hyperbolic iff there are a proper `ρ` and a `T` steep for it (`ClosedConeField.isHyperbolic_iff_exists_isSteep`), and a hyperbolic pair with closed cones nowhere empty has such a Cauchy time function (`ConePair.exists_smooth_cauchyTimeFunction`);"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.Cone.Ladder`, `Causal.Model.ConeFieldLadder` | — | ETT programme, the layer of cone field causality (T-cone-ladder-table, DEC-343): which of the 23 causality properties of the ladder the causality of a cone pair has. Always: absolutely minimal, causally arc-connected, curves extend (T1, second countable). With an open cone at every point: chronal neighbours, tarentin, strongly tarentin in the future (`ConePair.ladder_of_nonempty`). Without full cone, in finite dimension: locally strongly causal. The 15 others can fail, even for matching cones without full cone (`ConePair.IsMatched`): push-up, plainness, causal openness and no null cut for `bubblePair`, which is globally hyperbolic; causality and what implies it, and causal compactness, for `turningPair`; future one-connectedness for Minkowski's cones less a point; nothing marked; 2026-12-28 |\n",
+   "new": "| `Causal.Cone.Ladder`, `Causal.Model.ConeFieldLadder` | — | ETT programme, the layer of cone field causality (T-cone-ladder-table, DEC-343): which of the 23 causality properties of the ladder the causality of a cone pair has. Always: absolutely minimal, causally arc-connected, curves extend (T1, second countable). With an open cone at every point: chronal neighbours, tarentin, strongly tarentin in the future (`ConePair.ladder_of_nonempty`). Without full cone, in finite dimension: locally strongly causal. The 15 others can fail, even for matching cones without full cone (`ConePair.IsMatched`): push-up, plainness, causal openness and no null cut for `bubblePair`, which is globally hyperbolic; causality and what implies it, and causal compactness, for `turningPair`; future one-connectedness for Minkowski's cones less a point; nothing marked; 2026-12-28 |\n| `Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`, `.SingularSmoothTime.Models` | — | ETT programme, the layer of cone field causality and layer 3 (T-loc-singular-smooth-cauchy-time): a globally hyperbolic singular flat spacetime (Hausdorff, second countable `E_{≥0}`-manifold, no other hypothesis) has a Cauchy time function of class `C^∞` in the smooth structure of `Causal.Remarks.SingularSmooth`, massive and BTZ lines included, without critical point, strictly increasing along `≤` (`exists_smooth_cauchyTimeFunction`); its levels are Cauchy surfaces, and closed surfaces of class `C^∞` transverse to the singular lines (`isClosedSurface_level`); globally hyperbolic iff there are a proper `ρ` and a `T` steep for it (`globallyHyperbolic_iff_exists_isSteep`). It strengthens (i) ⇒ (ii), (iii) of `theo:geroch_sing`, not « Moreover »; smooth at the lines for the cylindrical coordinates, a choice. The transfer: a causality with the `≤` of a hyperbolic cone field on every open set, whatever its `≪` (`ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction`); a chart whose first coordinate is a given function (`exists_chart_fst_eq`); instances: `E₀` and every `E_κ`; cites, unmarked: `theo:geroch_sing`, `def:cauchy_time_function`, `def:cauchy_surface`; 2026-12-28 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0411](entries/0411-the-ladder-of-a-cone-pair.md) | fact | The ladder of a cone pair: 8 properties from the cones alone, 15 that can fail for matching cones |\n",
+   "new": "| [0411](entries/0411-the-ladder-of-a-cone-pair.md) | fact | The ladder of a cone pair: 8 properties from the cones alone, 15 that can fail for matching cones |\n| [0412](entries/0412-smooth-time-function-through-the-causal-order.md) | pattern | A smooth Cauchy time function where no open cone gives `≪`: transfer it through `≤`, and make it a coordinate |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Transfer.lean",
+   "to": "lean-causal/Causal/Cone/Time/Transfer.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Slice.lean",
+   "to": "lean-causal/Causal/Cone/Time/Slice.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Manifold.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmoothTime.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime/Models.lean",
+   "to": "lean-causal/Causal/Remarks/SingularSmoothTime/Models.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/kb/entries/0412-smooth-time-function-through-the-causal-order.md",
+   "content": "---\nid: 0412\ntitle: \"A smooth Cauchy time function where no open cone gives `≪`: transfer it through `≤`, and make it a coordinate\"\nkind: pattern\ncreated: 2026-12-28\n---\n`Causal.Cone.Time.Transfer`, `Causal.Cone.Time.Slice`, `Causal.Remarks.SingularSmoothTime`.\n\n**Work with `ConePair.ofClosed C`**, whose `≪` is empty: the theorem on cone pairs asks nothing of the open cones. On a BTZ line no open cone fits, and ETT's `≪` is given by none.\n\n**Then change the causality.** Causal curves, inextensible curves and Cauchy surfaces read `≤_U` only, for every open `U` (`Causality.inextensible_congr_causality`, `Causality.isCauchySurface_iff_of_le_eq`); `HasOrder`, on `M` only, is not\nenough. A time function also reads `≪`: use `≪_U` inside `≤_U`, `T` strictly increasing along `≤`, and « `x ≪ x` is false », which follows from `J⁻(x) ≠ {x}`, so from the closed cones being nowhere empty (`IsHyperbolic.not_lt_self`).\n\n**Smooth levels without submanifolds.** Make `T` the first coordinate of a chart (`exists_chart_fst_eq`, inverse function theorem on `(t, z) ↦ (T, z)`): only `∂T/∂t ≠ 0` is needed. The second coordinate is kept, so what the old chart read as\n`{z = 0}`, here the singular line, is still read so: transversality in one chart. `(1, 0)` is causal in the cylindrical charts of every model, `E₀` included (null there off the line), and `dT > 0` on the closed hull does the rest.\n\n**« Smooth at the line » depends on the structure chosen.** The `T` obtained is smooth in `(t, z)`, and not differentiable on the line in `(t + |z|, z)`, because `∂T/∂t > 0`. Say which structure.\n\n**Pitfalls.** `HasFDerivAt.comp_hasDerivAt` picks the wrong function when the composition is `T (a.symm (t, 0))`: give `l` and `f`. A `▸` in a `HasFDerivAt` rewrites the derivative too.\n"
+  }
+ ],
+ "deletes": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/SingularSmoothTime.lean",
+   "why": "a list of modules; nothing but the probe imports it"
+  }
+ ],
+ "ett_curation": [
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "DEC-18 is then a hypothesis the theorem does not need. The mark waits on OQ-202.\"\n",
+   "new": "DEC-18 is then a hypothesis the theorem does not need. The mark waits on OQ-202. T-loc-singular-smooth-cauchy-time (ett-programme, 2026-12-28), AUDIT-1: (i) ⇒ (ii) and (i) ⇒ (iii) in class C^∞: a globally hyperbolic, Hausdorff, second countable E≥0-manifold has a Cauchy time function of class C^∞ in the cylindrical coordinates of its models, massive and BTZ lines included, without critical point; its levels are Cauchy surfaces of class C^∞ transverse to the singular lines (Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction, isClosedSurface_level). « Moreover » is about a given Cauchy surface and is not strengthened. Smooth at the lines is for that structure, which the regular part does not determine. The status of the row is unchanged.\"\n"
+  },
+  {
+   "file": "papers/ett/certificate/curation.toml",
+   "old": "\"Causal/Remarks/SingularCauchyCausal/ClosedLineModel.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\", \"scaffold/CausalScaffold/GerochEquiv.lean\"]\nlean_stated_override = \"scaffold\"\nlean_proved_override = \"partial\"\ndecls = [\"Causal.SingularSmooth.exists_isCausalFlow\",",
+   "new": "\"Causal/Remarks/SingularCauchyCausal/ClosedLineModel.lean\", \"Causal/Remarks/SingularSmoothTime.lean\", \"scaffold/CausalScaffold/GerochIIIImpI.lean\", \"scaffold/CausalScaffold/GerochEquiv.lean\"]\nlean_stated_override = \"scaffold\"\nlean_proved_override = \"partial\"\ndecls = [\"Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction\", \"Causal.SingularSmoothTime.isClosedSurface_level\", \"Causal.SingularSmooth.exists_isCausalFlow\","
+  }
+ ],
+ "order": "edits, graduation, moves, new_files, deletes, ett_curation. Every `old` was checked to occur exactly once, on the present files and in this order. kb row 0412 is anchored on 0411, the last one present.",
+ "not_run": [
+  "no lake build of the package after graduation, no ledger build, no make check"
+ ]
+}

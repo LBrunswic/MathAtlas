@@ -414,3 +414,4 @@ rediscover. One fact per entry.
 | [0409](entries/0409-smooth-cauchy-time-function-of-a-cone-field.md) | pattern | A smooth Cauchy time function of a cone field: steep for a proper function, and what it gives |
 | [0410](entries/0410-count-steps-not-length.md) | pattern | Count steps, not length: the curves of the enlargements in a compact set, and the stability of hyperbolicity |
 | [0411](entries/0411-the-ladder-of-a-cone-pair.md) | fact | The ladder of a cone pair: 8 properties from the cones alone, 15 that can fail for matching cones |
+| [0412](entries/0412-smooth-time-function-through-the-causal-order.md) | pattern | A smooth Cauchy time function where no open cone gives `≪`: transfer it through `≤`, and make it a coordinate |

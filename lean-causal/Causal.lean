@@ -506,6 +506,8 @@ import Causal.Cone.Time.Steep
 import Causal.Cone.Time.Converse
 import Causal.Cone.Time.Cauchy
 import Causal.Cone.Time.Theorem
+import Causal.Cone.Time.Transfer
+import Causal.Cone.Time.Slice
 import Causal.Cone.Count.Step
 import Causal.Cone.Count.Bound
 import Causal.Cone.Count.Limit
@@ -530,6 +532,8 @@ import Causal.Remarks.SingularCone.Misner
 import Causal.Remarks.SingularCone.Manifold
 import Causal.Remarks.SingularCone
 import Causal.Remarks.SingularConeHyperbolic
+import Causal.Remarks.SingularSmoothTime
+import Causal.Remarks.SingularSmoothTime.Models
 import Causal.SingularClosure
 import Causal.SingularClosure.Chronology
 import Causal.Remarks.SingularClosure.Manifolds

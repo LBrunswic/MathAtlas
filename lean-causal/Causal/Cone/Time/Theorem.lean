@@ -10,9 +10,11 @@ Programme target T-cone-smooth-cauchy-time (DEC-343). No label of ETT is certifi
 `Causal.Cone.Time.Cauchy` and in the converse of `Causal.Cone.Time.Converse`: Bernard–Suhr, arXiv 1512.08410, Theorem 3,
 without its last sentence (`J_C = F_C`), and « steep » read for a proper function (`Causal.Cone.Time.Steep`).
 
-* `ClosedConeField.isHyperbolic_iff_exists_isSteep`: a closed cone field is hyperbolic iff it has a steep function.
+* `ClosedConeField.isHyperbolic_iff_exists_isSteep`: a closed cone field is hyperbolic iff there are a proper function `ρ` and a function
+  steep for `ρ`. For an arbitrary `ρ` it is false: steep for `ρ = 0` is `dT > 0` on the cones.
 * **`ConePair.exists_smooth_cauchyTimeFunction`**: a cone pair whose closed cones are nowhere empty and hyperbolic has a
-  `C^n` Cauchy time function, and its levels are Cauchy surfaces.
+  `C^n` Cauchy time function, and its levels are Cauchy surfaces. For a given proper `ρ`, or another `≪` with the same `≤`:
+  `ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction` (`Causal.Cone.Time.Transfer`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
