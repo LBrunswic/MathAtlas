@@ -2135,3 +2135,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (24776), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: page 1 of reports/programme/2026-12-28; OQ-192 and OQ-202 first
 - next: T-loc-singular-btz-components
+
+## 2026-12-28 · T-loc-singular-btz-components
+- the maximal Cauchy extension, the maximal BTZ-extension and « Cauchy, BTZ, Cauchy » (arXiv 1605.05530, l. 959, 1297, 1455) hold for every globally hyperbolic singular flat spacetime, connected or not, any angles, each extension unique up to one isomorphism. Strict audit, and a second reading of the Lean written by the auditor.
+- between the Lean and l. 1455 only OQ-202 is left: the statements with the author's definition « has a Cauchy surface » are compiled in the scaffold (CausalScaffold.SingularBTZMaximalPaper), read word by word against the paper.
+- hub gate before this target: green at b16547cb, no exception, on origin.
+- closed statements: ett 108 of 136, the others unchanged
+- gates: lean-causal ✓ (24875), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
+- asked of the author: page 1 of reports/programme/2026-12-28; OQ-192 and OQ-202 first
+- next: nothing that closes a row without a ruling
