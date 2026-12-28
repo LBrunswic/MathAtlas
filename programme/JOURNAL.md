@@ -2144,3 +2144,5 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - gates: lean-causal ✓ (24875), ladder ✓, binder ✓, roadmaps ✓; hub: run after this entry
 - asked of the author: page 1 of reports/programme/2026-12-28; OQ-192 and OQ-202 first
 - next: nothing that closes a row without a ruling
+- hub gate after this entry: green at c341ed91, no exception; the verdict was read before the push. The note (3b5d40e4: reports/programme only, its own make check green) was pushed after it.
+- the loop stops here: `wave` finds nothing to dispatch. The rows of ETT wait on the answers of page 1 of reports/programme/2026-12-28. Left without a ruling, and closing no row: T-abs-local-closedness-home, T-lad-local-closedness, the tamifying topologies (T-loc-btz-tamifying-initial and the three after it). A yes to OQ-202 starts with the four files GerochClosedOnly and CauchyClosedOrder, then SingularBTZMaximalPaper.
