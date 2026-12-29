@@ -1,11 +1,11 @@
 # Four questions on *Collisions of particles in locally AdS spacetimes I*
 
-Lines of `colI_v1.tex`. Of the 68 statements to certify, 54 are certified; the other 14 wait only on these answers. With those recommended, 12 are certified and 2 leave the count, with no proof left to write. « All as recommended » is enough as an answer.
+Lines of `colI_v1.tex`. Of the 68 statements to certify, 55 are certified; the other 13 wait only on these answers. With those recommended, 11 are certified and 2 leave the count, with no proof left to write. « All as recommended » is enough as an answer.
 
 **OQ-179 (l.896–921). Is a tachyon, or a photon, called « positive » when it attracts the light rays?** YES or NO.
-The text says so at l.1249 and l.1476; the definition says the opposite if its g is the one of l.739.
-- YES: g is the isometry by which one glues. Ten statements are certified, among them the classification theorem (l.2175). Words change at l.897 (with l.750, l.922), l.1235 and l.1429 (the second line is positive too), and l.1310 (« future » for « past »). YES also accepts a correction at l.2242 that does not concern the sign: J must lie in the open interval where the past time-like rays from q end. If you refuse that one, say so: the remark l.2231 then stays open.
-- NO: the proposition l.2056 and the theorem l.2175 are false as printed, by examples. Of the ten, only the definition l.1508 is certified, and the passages that say « attracting » are to be corrected.
+The text says so at l.1249, l.1476 and l.1505; the definition says the opposite if its g is the one of l.739. The definition l.1508, of a positive surface or line, is certified for either sign, and does not choose.
+- YES: g is the isometry by which one glues. Nine statements are certified, among them the classification theorem (l.2175). Words change at l.897 (with l.750, l.922), l.1235 and l.1429 (the second line is positive too), and l.1310 (« future » for « past »). YES also accepts a correction at l.2242 that does not concern the sign: J must lie in the open interval where the past time-like rays from q end. If you refuse that one, say so: the remark l.2231 then stays open.
+- NO: the proposition l.2056 and the theorem l.2175 are false as printed, by examples. None of the nine is certified, and the passages that say « attracting » are to be corrected.
 - **Recommended: YES.** Only words change, and the theorems are true.
 
 **OQ-211 (l.3031–3050). (1) Is « a spacelike slice through p » ACAUSAL, or a CAUCHY surface? (2) In § 7.2, are the singular lines of M massive particles only, YES or NO?**
@@ -20,7 +20,7 @@ The text says so at l.1249 and l.1476; the definition says the opposite if its g
 - **Recommended: YES.** No proof of the paper uses these lines.
 
 **OQ-216 (l.1832–1842). May the theorem on convex polyhedra be left out of the count?** YES or NO.
-Its proof is, in the text, « a direct translation » of Theorem 1.3 of [cpt]. We have neither proved it nor compared the two.
+Its proof is, in the text, « a direct translation » of Theorem 1.3 of [cpt]. We have compared the two and not proved it; its uniqueness fails when there are only two singular points.
 - YES: it leaves the count, and our public page says that it is not proved here, since the introduction announces it (l.305–309).
 - NO: it stays open. The convex polyhedra of HS³ have to be built, and the theorem of [cpt] proved or assumed.
 - **Recommended: YES.** It is presented as a theorem of another paper, and no other statement rests on it.

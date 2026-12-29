@@ -9,9 +9,9 @@ Target `T-bbs-positive-hs-surface` (`roadmap/roadmap.toml`; BBS layer L2 in lean
 (`𝔢(L)`, singular HS-structures) and `GX.BBS.HSSingularities` (sorry-free: lifted
 developing pairs, the positive/negative space-like and light-like circles).
 
-* `bbsdef:hs_surface_interaction_singular_line` — `colI_v1.tex:1508` — partial (unmarked: the mark
-  waits on OQ-113 (a)/(b), the cone angle as half the real angle of the link, and OQ-120 (c),
-  positivity in l.915's form; and on the readings (b)–(f) of SCOPE, questions): an HS-singularity
+* `bbsdef:hs_surface_interaction_singular_line` — `colI_v1.tex:1508` — for one of the two
+  signs of l.896–921, `g` being the factor of `δᵏ g` in l.739 (unmarked: the mark, for either sign, is in
+  `GX.BBS.PositiveRelative`, DEC-354): an HS-singularity
   `p̄` of `𝔢(L)`, equivalently a singular line of type `L`, is positive:
   `GX.GammaLinkCircle.IsPositive`; a singular HS-surface, equivalently an interaction through its
   HS-sphere `Σ_x`, is positive: `GX.SingularHSStructure.IsPositive` (every point of `𝒮` has a

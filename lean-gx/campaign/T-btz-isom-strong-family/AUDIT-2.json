@@ -1,0 +1,170 @@
+{
+ "target": "T-btz-isom-strong-family; T-btz-sing-submanifold",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "btzprop:isom_strong",
+   "faithful": true,
+   "marked_correctly": true,
+   "decision": "A",
+   "reading": "No choice changes the statement. « φ : reg(U) → E_β a E-morphism » is taken with values in reg(E_β). DELEGABLE if a row is wanted; none is needed, as for btzprop:isom (DEC-351 (c)).",
+   "strongest_argument_against": "The target is printed E_β, a singular manifold, so an a.e. E-morphism that meets the axis is allowed by the words, and that an injective one does not meet it is invariance of domain, by hand. Answer: l.481 takes φ to be a local homeomorphism, and with that word the equivalence is in Lean (isEMorphism_iff_isLocalHomeomorph).",
+   "notes": "All α, β in ℝ₊, α ≠ 2π, β = 2π included; U open connected with a singular point; φ on reg(U) with the induced structure; conclusion on all of reg(U). Not marked in bold: right before graduation."
+  },
+  {
+   "label": "btzcor:manifold_smooth_manifold_singular",
+   "faithful": true,
+   "marked_correctly": true,
+   "decision": "A",
+   "reading": "DELEGABLE, one DEC clause: sing_α(M) is the set of the singular points of type α; « 1-submanifold » is embedded, « closed » is closed in M, with DEC-350 and DEC-351.",
+   "strongest_argument_against": "sing_α is not defined in the text, and the smooth structure for which the axis is a smooth curve is chosen (DEC-351): the flat structure of reg(M) does not give it. Answer: with « points of type α » the sentence is false, on E_α by a compiled test; l.273 announces the corollary as a consequence of the charts being local diffeomorphisms, which is the structure of DEC-351.",
+   "notes": "No hypothesis but IsEGeZeroManifold. IsOneSubmanifold is equivalent to the slice definition, boundaryless, and refuses non-empty open sets (compiled)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copies renamed by the graduation rules, before and after lean_edits, compiled with -DwarningAsError=true (no lake build); #print axioms on btzprop_isom_strong, exists_instance, isEMorphism_iff_isLocalHomeomorph, coe_regOpens, btzcor_manifold_smooth_manifold_singular, isOneSubmanifold_iff_slices, exists_instance_two_types, t2_secondCountable_sing"
+ },
+ "attacks": [
+  "φ that winds: 4π into 2π, no injective E-morphism on any U (compiled). It exists without injectivity (by hand).",
+  "α > 0 into β = 0, and α = 0 into β > 0: none (compiled).",
+  "U = {t > 0} ∪ {t < 0} ∪ {Re z > 1}, open, connected, with the axis less the point t = 0: every hypothesis holds and one rotation-translation serves both segments (compiled).",
+  "α = β: φ is the restriction of one element of isomGroup (compiled).",
+  "a.e. E-morphism, local homeomorphism, injective, the hypotheses of l.481: α = β (compiled).",
+  "sing_{2π}(M) = ∅ (compiled).",
+  "{x of type α} on E_α, without « singular », is the whole space and is not a 1-submanifold, for every class (compiled).",
+  "n = ∞ on E_α with sing_α not empty, and n = ω on E_α ⊔ E_β with two types (compiled).",
+  "M not Hausdorff: allowed by the Lean statement, which is then stronger than the paper; the proof uses only charts.",
+  "a singular line that accumulates on itself or on another: impossible, since in the whole source of a chart into E_α the singular locus is the axis (IsEChart.mem_sing_iff). So sing(M) is embedded, not only immersed."
+ ],
+ "paper_findings_checked": {
+  "l.478": "Right in substance: for α = 2πm, m ≥ 2, the holonomy is trivial and excludes nothing. The wording is too wide: for the other α the holonomy of φ(γ) gives the claim without « φ sends sing(U) into sing(E_β) »; and « nor excludes β = 2π » is no objection to l.478, which claims only β > 0. Reworded.",
+  "l.494": "Right. « In a small neighbourhood of the axis » is too weak: reg(E_α) has no such loop at all. Reworded.",
+  "the statement stands": "Justified: btzprop_isom_strong proves it for every α ≠ 2π and β, α = 2πm included.",
+  "l.395": "Right.",
+  "new": "l.486, a limit whose existence is not justified (by hand); and the gap of l.478 is already at l.446 and l.271, not recorded on btzprop:isom."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-btz-isom-strong-family/REPORT.json:labels[0].findings[1]",
+   "what": "The finding on l.478 blames a step that is not needed and an exclusion of β = 2π that l.478 does not claim.",
+   "fix": "report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-btz-isom-strong-family/REPORT.json:labels[0].findings[2]",
+   "what": "The finding on l.494 says « in a small neighbourhood »; there is no such loop anywhere. A third gap, l.486, is missing.",
+   "fix": "report_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/IsomStrong.lean:57-61",
+   "what": "SCOPE (a) does not say that the text itself takes φ to be a local homeomorphism (l.481), the best ground for the reading.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/SingSubmanifold.lean:21",
+   "what": "« closed 1-submanifold » can be read « compact without boundary »; the docstring says what is meant and not what is excluded.",
+   "fix": "lean_edits[4]"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/btz/certificate/curation.toml: row btzprop:isom",
+   "what": "The same gap for α = 2πm at l.446 and l.271 is not among the findings of that certified row.",
+   "fix": "master_text.2_curation[2]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomStrong.lean",
+   "old": "* `btzprop:isom_strong` — l.468–475: `btzprop_isom_strong`,",
+   "new": "* **`btzprop:isom_strong`** — l.468–475: `btzprop_isom_strong`,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomStrong.lean",
+   "old": "  which is a local homeomorphism (`isEMorphism_iff_isLocalHomeomorph`). An injective a.e.\n",
+   "new": "  which is a local homeomorphism (`isEMorphism_iff_isLocalHomeomorph`), as the printed proof takes\n  `φ` to be (l.481, « `φ` is an injective local homeomorphism »). An injective a.e.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/SingSubmanifold.lean",
+   "old": "**0 `sorry`**, standard axioms. No label is marked here.",
+   "new": "**0 `sorry`**, standard axioms."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/SingSubmanifold.lean",
+   "old": "* `btzcor:manifold_smooth_manifold_singular` — l.395–398, both sentences,",
+   "new": "* **`btzcor:manifold_smooth_manifold_singular`** — l.395–398, both sentences,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/SingSubmanifold.lean",
+   "old": "« Closed » is closed as a subset of `M`.",
+   "new": "« Closed » is closed as a subset of `M`,\nnot « compact without boundary »: the axis of `𝔼_α` is a line."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-isom-strong-family/REPORT.json",
+   "old": "\"BTZ_1.tex l.478, the proof: « Using the same argumentation as in Proposition prop:isom, we show that alpha = 0 (resp. alpha > 0) implies beta = 0 (resp. beta > 0) ». That argument (l.446) starts from « phi sends sing(U) into sing(E_beta) », which is not available for a phi defined on reg(U) only, and uses that the holonomy of a loop gamma about the axis is elliptic; for alpha in 2 pi Z, alpha >= 4 pi, it is trivial, so it says nothing on beta (nor excludes beta = 2 pi). A gap of the proof, not of the statement.\"",
+   "new": "\"BTZ_1.tex l.478, the proof: « Using the same argumentation as in Proposition prop:isom, we show that α = 0 (resp. α > 0) implies β = 0 (resp. β > 0) ». That argument (l.446) is that φ(γ) has the holonomy of a loop γ about the axis, elliptic if α > 0. For α = 2πm, m ≥ 2, the angle is a multiple of 2π and this holonomy is trivial, so it does not exclude β = 0. For the other α it does give the claim, and its first step, « φ sends sing(U) into sing(E_β) », which has no meaning for φ defined on reg(U), is not needed. A gap of the proof, not of the statement.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-isom-strong-family/REPORT.json",
+   "old": "\"BTZ_1.tex l.494, Claim 3: « let gamma_n be a closed loop of non trivial holonomy in I^-(x_n) cap I^+(x) ». For alpha in 2 pi Z, alpha >= 4 pi, there is no such loop in a small neighbourhood of the axis. Same gap. The Lean proof does not use holonomy to separate the cases: it uses the injectivity of phi (lift_period_false).\"",
+   "new": "\"BTZ_1.tex l.494, Claim 3: « let γ_n be a closed loop of non trivial holonomy in I⁻(x_n) ∩ I⁺(x) ». For α = 2πm, m ≥ 2, reg(E_α) has no such loop: its fundamental group is generated by a turn about the axis, whose holonomy is trivial. The same gap. The Lean proof separates these cases by the injectivity of φ, not by the holonomy (GX.IsomStrong.lift_period_false).\",\n    \"BTZ_1.tex l.486, Claim 1, a step not justified (by hand): the limit of φ∘c, for c a time-like geodesic of finite length going down to a singular point, is used without a proof that it exists. For β = 0 a past time-like geodesic of finite length in reg(E₀) may have no limit in E₀: the one developed on (t, x, y) = (2 − s, 1/2, 1), 0 ≤ s < 3/2, has r = 3/2 − s, θ = −1/r and τ = 2 − s − 1/(2r) → −∞. The Lean proof does not use such limits.\""
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/IsomStrong.lean": {
+   "before": "1b968e740b6eee0d1fda1755af3c278561e3d155ab79cb2f5ce6337e340da748",
+   "after": "0ea781f31dae2547fcf0766365e1fe8c3dd9b460d228b2425126c09b1eb686e9"
+  },
+  "lean-gx/scaffold/GXScaffold/BTZ/SingSubmanifold.lean": {
+   "before": "3a41dcfebedf832e0d3bda5650dbe393051e1154e143ffadba0c2535914b54bb",
+   "after": "e9bdf275b219132a56da637d66962da731e3afa23574649a79c85ffee736f013"
+  },
+  "lean-gx/campaign/T-btz-isom-strong-family/REPORT.json": {
+   "before": "a4a3593765e23302f8a4a22776d29d000567c4666d166365eb4b43eea6833495",
+   "after": "390922a8db57a345cc779891bbf9887deee53f86be76e2c90c980e54aa83ef23"
+  }
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzprop:isom_strong\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling)\"\nextra_lean_files = [\"GX/BTZ/Rigid.lean\"]\ndecls = [\"GX.e0_localUnique_sing\"]\nnotes = \"T-btz-curation-existing (atlas-team, 2026-11-27): anchored on lean-gx Lean written for gx under gx's names (cited there as B21 results, unmarked), at α = β = 0 only (GX.e0_localUnique_sing: « B21 prop:isom_strong at α = β = 0 »). Partial: Lean narrower than the paper is never its anchor.\"",
+    "new": "label = \"btzprop:isom_strong\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/IsomStrong.lean\", \"GX/BTZ/IsomFamily.lean\", \"GX/BTZ/VirtTame.lean\"]\ndecls = [\"GX.IsomStrong.btzprop_isom_strong\", \"GX.IsomStrong.isom_strong_index\", \"GX.IsomStrong.IsEMorphism\", \"GX.IsomStrong.isEMorphism_iff\", \"GX.IsomStrong.isEMorphism_iff_isLocalHomeomorph\", \"GX.IsomStrong.regOpens\", \"GX.IsomStrong.coe_regOpens\", \"GX.IsomStrong.local_form\", \"GX.IsomStrong.exists_instance\", \"GX.IsomFamily.EMod\", \"GX.IsomFamily.isomE\", \"GX.cyl_lift\"]\nnotes = \"T-btz-isom-strong-family (atlas-team), audits AUDIT-1, AUDIT-2. As printed, for all real α, β ≥ 0 with α ≠ 2π, β = 2π included: for U an open connected subset of E_α with a singular point, an injective E-morphism φ : reg(U) → E_β has α = β and is the restriction of a rotation-translation (t, r, θ) ↦ (t + t₀, r, θ + θ₀) (GX.IsomStrong.btzprop_isom_strong). Nothing is asked of φ at the axis. reg(U) is the regular locus of U with its induced structure (coe_regOpens). An E-morphism is a map that is, in the charts of the regular parts, an element of Isom₀(E) near every point, so its values are in reg(E_β), which is E_β for β = 2π. For an a.e. E-morphism on reg(U) this is the same as being a local homeomorphism (isEMorphism_iff_isLocalHomeomorph), which l.481 takes φ to be; for an injective one it is automatic, by invariance of domain (by hand, not in Lean). It does not depend on T-btz-scope. The proof is not the printed one: φ is lifted to the universal cover of the regular part near a singular point, and its injectivity there gives α = β; then the Liouville lemma on reg(U). Injectivity is needed (by hand): (t, r, θ) ↦ (t, r, 2θ) from E_{2β} to E_β, β > 0, β ≠ π. Instances: exists_instance, every α ≠ 2π. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.478, the proof: « Using the same argumentation as in Proposition prop:isom, we show that α = 0 (resp. α > 0) implies β = 0 (resp. β > 0) ». That argument (l.446) is that φ(γ) has the holonomy of a loop γ about the axis, elliptic if α > 0. For α = 2πm, m ≥ 2, the angle is a multiple of 2π and this holonomy is trivial, so it does not exclude β = 0. For the other α it does give the claim, and its first step, « φ sends sing(U) into sing(E_β) », which has no meaning for φ defined on reg(U), is not needed. A gap of the proof, not of the statement.\", \"BTZ_1.tex l.494, Claim 3: « let γ_n be a closed loop of non trivial holonomy in I⁻(x_n) ∩ I⁺(x) ». For α = 2πm, m ≥ 2, reg(E_α) has no such loop: its fundamental group is generated by a turn about the axis, whose holonomy is trivial. The same gap. The Lean proof separates these cases by the injectivity of φ, not by the holonomy (GX.IsomStrong.lift_period_false).\", \"BTZ_1.tex l.486, Claim 1, a step not justified (by hand): the limit of φ∘c, for c a time-like geodesic of finite length going down to a singular point, is used without a proof that it exists. For β = 0 a past time-like geodesic of finite length in reg(E₀) may have no limit in E₀: the one developed on (t, x, y) = (2 − s, 1/2, 1), 0 ≤ s < 3/2, has r = 3/2 − s, θ = −1/r and τ = 2 − s − 1/(2r) → −∞. The Lean proof does not use such limits.\"]"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzcor:manifold_smooth_manifold_singular\"\nlean_proved_override = \"partial\"\nbucket = \"C\"\nblocked_on = \"the second half: sing(M) and sing_α(M) closed smooth 1-submanifolds, for E_{≥0}; no target yet\"\nnotes = \"Partial. Proved for every E_{≥0}-manifold: « smooth 3-manifold » (GX.IsomFamily.isManifold_eChartedSpace), for the smooth structure of DEC-351; and in every chart into E_α, α ≠ 2π, the singular locus is {r = 0} (GX.IsomFamily.IsEChart.mem_sing_iff). Not stated in Lean: that sing(M) and sing_α(M) are closed smooth 1-submanifolds, for E_{≥0}. For E₀-manifolds only, topologically: sing₀ is closed, equals the axis in every paper chart, and is a 1-manifold with an (ℝ,ℝ)-structure whose lines are second countable (GX.BTZLine.btz_line_structure). T-btz-line-structure (atlas-team, 2026-11-28), audit AUDIT-1 minor; T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/LineStructure.lean\", \"GX/BTZ/IsomFamily.lean\"]\ndecls = [\"GX.BTZLine.btz_line_structure\", \"GX.BTZLine.paperChart_mem_axis_iff\", \"GX.BTZLine.instChartedSpaceS0\", \"GX.BTZLine.instHasGroupoidS0\", \"GX.IsomFamily.isManifold_eChartedSpace\", \"GX.IsomFamily.IsEChart.mem_sing_iff\"]",
+    "new": "label = \"btzcor:manifold_smooth_manifold_singular\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/SingSubmanifold.lean\", \"GX/BTZ/IsomFamily.lean\", \"GX/BTZ/PointTypes.lean\"]\ndecls = [\"GX.SingSubmanifold.btzcor_manifold_smooth_manifold_singular\", \"GX.SingSubmanifold.IsOneSubmanifold\", \"GX.SingSubmanifold.isOneSubmanifold_iff_slices\", \"GX.SingSubmanifold.singType\", \"GX.SingSubmanifold.isClosed_singType\", \"GX.SingSubmanifold.singType_twoPi\", \"GX.SingSubmanifold.iUnion_singType\", \"GX.SingSubmanifold.t2_secondCountable_sing\", \"GX.SingSubmanifold.singType_EMod\", \"GX.SingSubmanifold.exists_instance_two_types\", \"GX.IsomFamily.eChartedSpace\", \"GX.IsomFamily.isManifold_eChartedSpace\", \"GX.IsomFamily.IsEChart.mem_sing_iff\", \"GX.BTZType.IsEManifold\", \"GX.BTZType.HasType\"]\nnotes = \"T-btz-sing-submanifold and T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. Both sentences, for every E_{≥0}-manifold M, the massive cones included and with any number of types (GX.SingSubmanifold.btzcor_manifold_smooth_manifold_singular): M is a smooth 3-manifold, real analytic even; sing(M), and sing_α(M) for every α ≥ 0, are closed subsets of M and smooth 1-submanifolds. A 1-submanifold is an embedded one: with the induced topology it is a manifold modelled on ℝ whose inclusion is an immersion and an embedding (IsOneSubmanifold), or, the same, every point has a chart of M in which it is ℝ × {0} (isOneSubmanifold_iff_slices). The smooth structure of M is that of its charts into the E_α, read in the coordinates of l.267–268 (DEC-351); the flat structure of reg(M) alone does not determine one at the singular lines. E_{≥0}-manifold: « embeds » (l.271) is « embeds as an open subset » (DEC-350). sing_α(M), which the text does not define, is the set of the singular points of type α. « Closed » is closed in M, not compact. The empty set is allowed: sing_{2π}(M) is empty (singType_twoPi). Hausdorff and second countable (l.261) are not used, and pass to the loci (t2_secondCountable_sing). Not stated: that the singular lines of l.273 are lines or circles. Instances: E_α, α ≠ 2π, and the disjoint union of E_α and E_β, with two types. Independent of T-btz-scope. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.395: sing_α(M) is used and not defined for a general α; l.273 defines only reg_B(M), « {x ∈ M of type β ∈ B} ». It must mean the singular points of type α. A regular point has every type (by hand), so with « the points of type α » alone the set would contain the open dense set reg(M), and the second sentence would be false for every non-empty M. Smallest correction: write sing_α(M) := {x ∈ sing(M) of type α}.\"]"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "(GX.E0AbsMax.e0Loop_lam_eq_one). The statement is true for all α ≠ 2π and β.\"]",
+    "new": "(GX.E0AbsMax.e0Loop_lam_eq_one). The statement is true for all α ≠ 2π and β.\", \"BTZ_1.tex l.446, a gap of the proof: « If α > 0, the holonomy of γ is elliptic, then so is the holonomy of φ(γ), thus β > 0 ». For α = 2πm, m ≥ 2, this holonomy is trivial and does not exclude β = 0. The same at l.271, « the holonomy is elliptic of angle α, therefore sing(E_α) = {r = 0} for α ≠ 2π ». Both conclusions are true (GX.IsomFamily.btzprop_isom, GX.IsomFamily.mem_reg_iff).\"]"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BTZ.IsomFamily\n",
+    "new": "import GX.BTZ.IsomFamily\nimport GX.BTZ.IsomStrong\nimport GX.BTZ.SingSubmanifold\n"
+   }
+  ],
+  "4_strict_docstrings": "the two bold marks are lean_edits[0] and lean_edits[2..3]; to apply only if the rows are certified",
+  "5_kb": {
+   "title": "The type of the holonomy does not separate the cones of angle 2πm",
+   "body": "For α = 2πm, m ≥ 2, the holonomy about the axis of E_α is trivial, and the axis is singular. An argument « elliptic, so β > 0 » or « no holonomy, so regular » fails there: use injectivity near the axis (GX.IsomStrong.lift_period_false). A test for a definition of submanifold: a non-empty open set must be refused."
+  },
+  "6_roadmap": "T-btz-isom-strong-family: done, GX.IsomStrong.btzprop_isom_strong, title exact. T-btz-sing-submanifold: done, GX.SingSubmanifold.btzcor_manifold_smooth_manifold_singular, title exact. No consumer's text becomes false. T-btz-egezero-causality can use isClosed_singType and eventually_mem_singType_iff for the first lines of the proof of btzlem:past_BTZ (l.543).",
+  "dec_clause": "btz l.395: sing_α(M) is the set of the singular points of type α. L.273 defines only reg_B(M) and l.539 uses sing₀: facts. The choice, definitional, is « singular »; without it the sentence is false for every non-empty M. « Closed 1-submanifold » is a closed subset of M that is an embedded curve. Against the first: nothing in the text says it."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean. The edits are prose, compiled; the round is minor, so the texts, once applied, need only a reader of the prose."
+}

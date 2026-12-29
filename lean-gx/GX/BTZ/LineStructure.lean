@@ -19,7 +19,8 @@ Neither row is marked: `𝔼₀` only (T-btz-scope), and each row has a part tha
 * `btzcor:manifold_smooth_manifold_singular` — `BTZ_1.tex:395–396` — the topological half of its
   second sentence at `𝔼₀` (where `sing = sing₀`): `GX.BTZLine.btz_line_structure` (`sing₀` is closed,
   locally flat in the paper charts, a topological `1`-manifold with an `(ℝ, ℝ)`-structure, each
-  component second countable). The smooth `3`-manifold structure is not attempted.
+  component second countable). The corollary as printed, for every `𝔼_{≥0}`-manifold and smooth, is
+  `GX/BTZ/SingSubmanifold.lean`.
 
 > Consider a connected component $\Delta$ of $\sing_0(M)$. The $\mass{\geq 0}$-structure of
 > $\overline M$ induces a $\left(G ,\sing(\mass{0}) \right)$-structure on $\Delta$ with $G$ the
@@ -45,9 +46,9 @@ Neither row is marked: `𝔼₀` only (T-btz-scope), and each row has a part tha
 
 ## SCOPE (disclosed)
 
-* (a) `𝔼₀` only; `sing_α` for `α > 0` is not treated (T-btz-scope).
+* (a) `𝔼₀` only; `sing_α` for `α ≥ 0`, in an `𝔼_{≥0}`-manifold, is in `GX/BTZ/SingSubmanifold.lean`.
 * (b) The smooth structure of `btzcor:manifold_smooth_manifold_singular` (« smooth 3-manifold »,
-  « 1-submanifold » in the smooth sense) is not attempted.
+  « 1-submanifold » in the smooth sense) is not here: it is in `GX/BTZ/SingSubmanifold.lean`.
 * (c) « countably many lines » (Richards' theorem MR143186 and the line-to-puncture injectivity,
   l.1544) is not proved: it is the named input `CountableLinesInput`, never an axiom.
 * (d) The general fact proved is of independent use: in a Hausdorff `ChartedSpace ℝ X` with

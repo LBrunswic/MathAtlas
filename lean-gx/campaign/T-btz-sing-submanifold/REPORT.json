@@ -1,0 +1,105 @@
+{
+ "package": "lean-gx",
+ "target": "T-btz-sing-submanifold",
+ "files": [
+  "scaffold/GXScaffold/BTZ/SingSubmanifold.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/SingSubmanifold.lean": "849cf4fe1b21df2aabcef1405377d9c3a88ad61a1c08fe803c287210c4e964cd"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": "lake build GXScaffold.BTZ.SingSubmanifold; lake env lean -DwarningAsError=true on the file; #print axioms on six principal declarations; a copy renamed by the graduation rules compiled, with the main theorem applied to the two-type instance at n = infinity",
+ "labels": [
+  {
+   "label": "btzcor:manifold_smooth_manifold_singular",
+   "tex_lines": [
+    395,
+    398
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "GX.SingSubmanifold.btzcor_manifold_smooth_manifold_singular",
+    "GX.SingSubmanifold.IsOneSubmanifold",
+    "GX.SingSubmanifold.isOneSubmanifold_iff_slices",
+    "GX.SingSubmanifold.singType",
+    "GX.SingSubmanifold.isClosed_singType",
+    "GX.SingSubmanifold.singType_twoPi",
+    "GX.IsomFamily.isManifold_eChartedSpace",
+    "GX.IsomFamily.IsEChart.mem_sing_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M an E_{>=0}-manifold (l.271-273)",
+     "here": "same",
+     "note": "GX.IsomFamily.IsEGeZeroManifold; any number of types, infinitely many included"
+    },
+    {
+     "paper": "M Hausdorff, second countable (l.261)",
+     "here": "weakened",
+     "note": "not used; when M is so, sing(M) and sing_alpha(M) are so (t2_secondCountable_sing)"
+    },
+    {
+     "paper": "alpha in R_+",
+     "here": "same",
+     "note": "alpha = 2 pi included: the set is empty (singType_twoPi)"
+    },
+    {
+     "paper": "smooth 3-manifold",
+     "here": "same",
+     "note": "IsManifold of class C^n for every n (infinity and omega included), modelled on R x C, of dimension 3; the structure of DEC-351"
+    },
+    {
+     "paper": "closed 1-submanifold",
+     "here": "same",
+     "note": "IsClosed, and IsOneSubmanifold: a C^n structure modelled on R on the subset with the induced topology, whose inclusion is mathlib's Manifold.IsSmoothEmbedding; equivalent to the slice definition (isOneSubmanifold_iff_slices)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "BTZ_1.tex l.395: sing_alpha(M) is used and not defined, here or elsewhere in the text; l.273 defines only reg_B(M), « {x in M of type beta in B} ». It has to mean the SINGULAR points of type alpha: a regular point has every type (by hand: a small open set of E embeds in the regular part of each E_alpha), so with « points of type alpha » alone sing_alpha(M) would contain the open dense set reg(M) and the second sentence would be false for every non-empty M."
+   ],
+   "questions": [
+    "sing_alpha(M) is taken as {x in sing(M) of type alpha}, the only reading for which the sentence holds and the one of l.539 and l.573 for alpha = 0. No other reading beyond DEC-350 and DEC-351; the choice looks definitional."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.SingSubmanifold.singType_EMod: E_alpha, alpha != 2 pi, sing_alpha = sing, not empty",
+  "GX.SingSubmanifold.exists_instance_two_types: the disjoint union of E_alpha and E_beta, alpha != beta, neither 2 pi: Hausdorff, second countable, an E_{>=0}-manifold, sing_alpha and sing_beta not empty and disjoint; not connected (the paper does not ask it)"
+ ],
+ "what_is_not_proved": [
+  "that the singular lines (l.273) are lines or circles",
+  "that a regular point has every type (by hand)",
+  "that the smooth structure is unique: it is a choice at the singular lines (DEC-351)"
+ ],
+ "consumers": "the row btzcor:manifold_smooth_manifold_singular needs nothing else: its blocked_on is discharged for E_{>=0} as printed, independently of T-btz-scope. GX/BTZ/IsomFamily.lean SCOPE (d) and GX/BTZ/LineStructure.lean SCOPE (b) say that this is not stated: true of those files, can point here after graduation.",
+ "extra_decls": [
+  "GX.SingSubmanifold.isOneSubmanifold_of_slices",
+  "GX.SingSubmanifold.IsOneSubmanifold.of_le",
+  "GX.SingSubmanifold.trans_linear_mem_maximalAtlas",
+  "GX.SingSubmanifold.sliceChart",
+  "GX.SingSubmanifold.hasType_of_isEChart",
+  "GX.SingSubmanifold.exists_slice",
+  "GX.SingSubmanifold.eventually_mem_singType_iff",
+  "GX.SingSubmanifold.iUnion_singType",
+  "GX.SingSubmanifold.disjoint_singType",
+  "GX.SingSubmanifold.slice_transition",
+  "GX.SingSubmanifold.hasType_range",
+  "GX.SingSubmanifold.sumStructure",
+  "GX.SingSubmanifold.isAEMorphism_inl",
+  "GX.SingSubmanifold.isAEMorphism_inr",
+  "GX.SingSubmanifold.isPortly_sum"
+ ],
+ "kb_proposals": [
+  "Submanifolds: mathlib has Manifold.IsSmoothEmbedding (immersion and embedding) and no submanifold; GX.SingSubmanifold.IsOneSubmanifold is the definition for curves in a manifold modelled on R x C, with the slice criterion as an iff.",
+  "A disjoint union of two singular (Isom_0(E), E)-manifolds is GX.SingSubmanifold.sumStructure (a reducible def, not an instance): the cheap way to get an instance with two types."
+ ],
+ "notes": "The label is marked since the audit. Independent of T-btz-scope. Audit points: IsOneSubmanifold, singType, the letI := eChartedSpace hM in the main statement."
+}

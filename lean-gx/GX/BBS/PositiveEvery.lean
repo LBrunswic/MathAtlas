@@ -9,9 +9,8 @@ Target `T-bbs-positive-every` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx).
 `GX.BBS.HolonomyBridge` (positivity of record, DEC-250 (b)) and `GX.BBS.HSApexDegree` (the apex
 reading), nothing else.
 
-* **`bbsdef:hs_surface_interaction_singular_line`** (marked under DEC-226 (b), (c), DEC-232,
-  DEC-250 (b); already marked by `GX.BBS.HolonomyBridge`, whose « some link » reading this file
-  shows to be no reading) — `colI_v1.tex:1508` — the two readings of « positive » agree:
+* `bbsdef:hs_surface_interaction_singular_line` (for each of the two signs of l.896–921; the mark, for
+  either sign, is in `GX.BBS.PositiveRelative`, DEC-354; « some link » is shown here to be no reading) — `colI_v1.tex:1508` — the two readings of « positive » agree:
   `GX.SingularHSStructure.isPositiveGlue_iff` (`IsPositiveGlue ↔ IsPositiveGlueEvery ∧
   HasApexLinks`), `GX.SingularHSStructure.IsPositiveGlue.isPositiveGlueEvery`, pointwise
   `GX.SingularHSStructure.isPositiveGlueAt_iff`; the core, **two links at `p̄` of one point are

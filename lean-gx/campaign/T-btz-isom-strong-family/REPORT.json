@@ -1,0 +1,110 @@
+{
+ "package": "lean-gx",
+ "target": "T-btz-isom-strong-family",
+ "files": [
+  "scaffold/GXScaffold/BTZ/IsomStrong.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/IsomStrong.lean": "aa9f5f334ab3468e47c62f03df5e65667072f65bbf1e7a24f64b714d6b098549"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": "lake build GXScaffold.BTZ.IsomStrong; #print axioms on btzprop_isom_strong and exists_instance; a copy renamed by the graduation rules compiled with -DwarningAsError=true. The only occurrence of the word sorry is « 0 sorry » in the module docstring.",
+ "labels": [
+  {
+   "label": "btzprop:isom_strong",
+   "tex_lines": [
+    468,
+    475
+   ],
+   "status": "closed",
+   "marked": true,
+   "decls": [
+    "GX.IsomStrong.btzprop_isom_strong",
+    "GX.IsomStrong.isom_strong_index",
+    "GX.IsomStrong.local_form",
+    "GX.IsomStrong.IsEMorphism",
+    "GX.IsomStrong.regOpens",
+    "GX.IsomStrong.coe_regOpens",
+    "GX.IsomStrong.isEMorphism_iff",
+    "GX.IsomStrong.isEMorphism_iff_isLocalHomeomorph"
+   ],
+   "hypotheses": [
+    {
+     "paper": "alpha, beta in R_+, alpha != 2 pi",
+     "here": "same",
+     "note": "alpha beta : NNReal; beta = 2 pi included. alpha != 2 pi is implied by the singular point (reg_twoPi)"
+    },
+    {
+     "paper": "U open connected in E_alpha, containing a singular point",
+     "here": "same",
+     "note": "IsConnected U, a point of Sing"
+    },
+    {
+     "paper": "reg(U)",
+     "here": "same",
+     "note": "regOpens U = U inter Reg(E_alpha), proved to be the image of Reg of U with its induced structure (coe_regOpens)"
+    },
+    {
+     "paper": "phi : reg(U) -> E_beta an E-morphism",
+     "here": "same, with one reading",
+     "note": "IsEMorphism: IsRegularOn on the whole of reg(U); values in reg(E_beta), all of E_beta for beta = 2 pi"
+    },
+    {
+     "paper": "phi injective",
+     "here": "same",
+     "note": ""
+    },
+    {
+     "paper": "alpha = beta and phi is the restriction of an element of isom(E_alpha)",
+     "here": "same",
+     "note": "isomE of GX.BTZ.IsomFamily, on every point of reg(U)"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The statement is true as printed. No refutation found: an injective phi on a punctured box with beta != alpha is excluded in each case, beta = 2 pi included; reg(U) is always connected (Reg is portly); U may contain one short piece of the axis only.",
+    "BTZ_1.tex l.478, the proof: « Using the same argumentation as in Proposition prop:isom, we show that alpha = 0 (resp. alpha > 0) implies beta = 0 (resp. beta > 0) ». That argument (l.446) starts from « phi sends sing(U) into sing(E_beta) », which is not available for a phi defined on reg(U) only, and uses that the holonomy of a loop gamma about the axis is elliptic; for alpha in 2 pi Z, alpha >= 4 pi, it is trivial, so it says nothing on beta (nor excludes beta = 2 pi). For the other alpha the holonomy separates the cases without the first point. A gap of the proof for alpha = 4 pi, 6 pi, ..., not of the statement.",
+    "BTZ_1.tex l.494, Claim 3: « let gamma_n be a closed loop of non trivial holonomy in I^-(x_n) cap I^+(x) ». For alpha in 2 pi Z, alpha >= 4 pi, there is no such loop in a small neighbourhood of the axis. Same gap. The Lean proof does not use holonomy to separate the cases: it uses the injectivity of phi (lift_period_false)."
+   ],
+   "questions": [
+    "« phi : reg(U) -> E_beta a E-morphism » (l.472), E_beta being a singular E-manifold: read as a morphism of E-manifolds with values in reg(E_beta). It is equivalent on reg(U) to « a.e. E-morphism with values in reg(E_beta) » and to « a.e. E-morphism and local homeomorphism » (both in Lean); for an injective a.e. E-morphism it is automatic by invariance of domain (by hand, not in Lean). So no sense of the words changes the proposition."
+   ]
+  }
+ ],
+ "instances": [
+  "GX.IsomStrong.exists_instance: for every alpha != 2 pi, U = E_alpha is open, connected, with a singular point; and for every U, t0, theta0 the rotation-translation restricted to reg(U) is an injective E-morphism: every hypothesis at once"
+ ],
+ "what_is_not_proved": [
+  "that an injective a.e. E-morphism reg(U) -> E_beta takes its values in reg(E_beta) (invariance of domain, by hand)",
+  "that injectivity is needed: E_{2 beta} -> E_beta, (t,r,theta) -> (t,r,2 theta), beta > 0, beta != pi (by hand)",
+  "the printed proof (causal order) is not formalized; another proof is given"
+ ],
+ "consumers": "none is known to wait. For BBS or btz § 5: local_form asks of F only continuity, regularity and injectivity on the regular part of a neighbourhood of one singular point.",
+ "route": "The planner's four cases, with two changes. (1) « elliptic and unipotent is trivial » is not used: for alpha > 0 the lift that closes up after 2 pi gives 2 pi = j alpha and k^j = 1, so k = 1 and alpha in 2 pi Z, hence alpha = 2 pi; this serves beta = 0 and the case where g B misses the axis. (2) alpha = 0 < beta: the turns of E_beta keep t, and the second difference of three points of E_0 one turn apart is 8 pi^2 r u, u light-like, of positive time after g.",
+ "extra_decls": [
+  "GX.IsomStrong.lift_period_false",
+  "GX.IsomStrong.axis_dichotomy",
+  "GX.IsomStrong.lift_two_pi_of_avoid",
+  "GX.IsomStrong.lift_massive",
+  "GX.IsomStrong.lift_massive_btz_false",
+  "GX.IsomStrong.lift_btz_massive_false",
+  "GX.IsomStrong.twoPi_false",
+  "GX.IsomStrong.extend_facts",
+  "GX.IsomStrong.isConnected_regOpens",
+  "GX.IsomStrong.exists_box",
+  "GX.IsomStrong.isom_smul_eq",
+  "GX.IsomStrong.exists_int_of_massDevM_turn",
+  "GX.IsomStrong.exists_int_of_orbitMk_turn"
+ ],
+ "kb_proposals": [
+  "To show that a lift of an injective local isometry about a cone axis closes up or not, use the injectivity on turns by 2 pi and by the target angle, not the type of the holonomy: at angles 2 pi m, m >= 2, the holonomy is trivial and separates nothing.",
+  "GX.cyl_lift asks nothing at the axis; its target must have Reg = {r > 0}, so the target 2 pi goes through the global chart GX.IsomFamily.devTwoPi and Liouville."
+ ],
+ "notes": "Graduation: to GX/BTZ/IsomStrong.lean, import GX.BTZ.IsomFamily only. The label is marked since the audit. The curation row btzprop:isom_strong now names GX.e0_localUnique_sing and « blocked_on T-btz-scope »; both can be replaced. IsomFamily's SCOPE (d) says « btzprop:isom_strong is not here »: still true."
+}

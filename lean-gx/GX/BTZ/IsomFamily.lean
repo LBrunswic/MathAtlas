@@ -3,7 +3,7 @@ import GX.BTZ.PointTypes
 import Mathlib.Geometry.Manifold.LocalDiffeomorph
 
 /-!
-# `GX.BTZ.IsomFamily` — btz § 2.1: `btzprop:isom` and two corollaries for every `𝔼_α`, `α ≥ 0`
+# `GX.BTZ.IsomFamily` — btz § 1.3.1: `btzprop:isom` and two corollaries for every `𝔼_α`, `α ≥ 0`
 
 Target T-btz-isom-family (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`.
 **0 `sorry`**, standard axioms. The two readings of OQ-150 (d), (e): both sides are proved here.
@@ -87,8 +87,9 @@ decrease to the future.
 * (c) An isometry of `ds_α²` is a homeomorphism, asked to keep the axis `{r = 0}`, which is
   `sing(𝔼_α)` for `α ≠ 2π`. L.368–370 also call « isometries » the maps `h_ℓ` of `𝔼₀`, not injective
   for `ℓ ≠ 1`: they are not in the group of l.386.
-* (d) That the singular locus is a submanifold (l.395) is not stated; in the charts it is `{r = 0}`
-  (`IsEChart.mem_sing_iff`). `btzprop:isom_strong` is not here.
+* (d) In the charts the singular locus is `{r = 0}` (`IsEChart.mem_sing_iff`); that it is a
+  submanifold (l.395) is in `GX/BTZ/SingSubmanifold.lean`, and `btzprop:isom_strong` in
+  `GX/BTZ/IsomStrong.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

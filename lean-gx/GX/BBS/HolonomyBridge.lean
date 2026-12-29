@@ -8,8 +8,8 @@ Target `T-bbs-holonomy-bridge` (`roadmap/roadmap.toml`; BBS layer L2 in lean-gx)
 (and through it `HSCheminsing`, `HSLinkRemarks`, `HSRemarkReadings`, `HSPositive`,
 `HSClassification`, `HSDegree`, `HSSingularities`).
 
-* **`bbsdef:hs_surface_interaction_singular_line`** (marked under DEC-232, with DEC-217, DEC-221 (c),
-  DEC-226, DEC-229) — `colI_v1.tex:1508` — positivity of record, in the paper's convention
+* `bbsdef:hs_surface_interaction_singular_line` (for one of the two signs of l.896–921, that of DEC-232;
+  the mark, for either sign, is in `GX.BBS.PositiveRelative`, DEC-354) — `colI_v1.tex:1508` — positivity in the paper's convention
   (holonomy = gluing map): `GX.GammaLinkCircle.IsPositiveGlue` (a positive HS-singularity, or a
   positive singular line of type `L`), `GX.SingularHSStructure.IsPositiveGlue` (a positive
   singular HS-surface, an interaction through its HS-sphere; some apex link, DEC-226 (c)),

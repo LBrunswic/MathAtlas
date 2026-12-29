@@ -57,6 +57,8 @@ import GX.BTZ.Ppcm
 import GX.BTZ.IsomE0
 import GX.BTZ.PointTypes
 import GX.BTZ.IsomFamily
+import GX.BTZ.IsomStrong
+import GX.BTZ.SingSubmanifold
 import GX.BTZ.CompleteCauchy
 import GX.BTZ.SpearFamily
 import GX.BTZ.RegCompleteCauchy
@@ -483,6 +485,7 @@ import GX.BBS.InteractionMaximalInstance
 import GX.BBS.InteractionExists
 import GX.BBS.SurgerySlab
 import GX.BBS.SurgeryEvery
+import GX.BBS.PositiveRelative
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
 import GX.Topology.ThreeArcs
