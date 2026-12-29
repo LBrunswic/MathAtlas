@@ -1,0 +1,335 @@
+{
+ "target": "T-btz-isom-family",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "hub": "3f6b991f",
+ "verdict": "minor",
+ "summary": "The three statements are those of the paper, for all α ≥ 0, with no hidden hypothesis. All three rows are A: btzprop:isom needs no ruling; the two corollaries need one DEC row, which may be delegated, and the first is marked in a corrected form (α ≠ 2π). The Lean had its own copy of the class of E_{≥0}-manifolds: it now uses that of PointTypes.lean.",
+ "labels": [
+  {
+   "label": "btzprop:isom",
+   "verdict": "A",
+   "ruling": "none",
+   "faithful": true,
+   "marked_correctly": true,
+   "marked_correctly_after": "yes, with lean_edits and 2_curation",
+   "notes": "Read against l.378–384. α, β real ≥ 0, α ≠ 2π, β = 2π allowed; U open, connected, with a point of Sing; φ an a.e. morphism (IsAEMorphism is l.359, isAEMorphism_iff_printed) for the induced structure on U; conclusion α = β and φ = isomE t₀ θ₀ on U. α ≠ 2π is not used beyond what is printed: at 2π there is no singular point. The models: BTZE0, and MassModel α with the only structure for which IsMassStructure holds (mass_existsUnique). isomE is l.372–373 in (t, r, θ) (isomE_ofCyl). The printed metric is attached to the structure: flat_chart and minkQ_fderiv_flat."
+  },
+  {
+   "label": "btzcor:indeed_group_isometries",
+   "verdict": "A",
+   "ruling": "DEC-NNN (a), (b): DELEGABLE",
+   "faithful": false,
+   "marked_correctly": true,
+   "marked_correctly_after": "yes, as a corrected form under DEC-NNN; HOLD without that row",
+   "notes": "Printed for α in R₊; proved for α ≠ 2π, in two senses that give the same maps. False at 2π: twoPi_counterexample is a homeomorphism in singularAut and not in isomGroup, checked. False for the metric alone at every α: reflection_counterexample. IsMetricIsometry: a homeomorphism that keeps the axis, C^n off the axis, with the printed ds_α² as quadratic form; for α ≠ 2π the first sense has no clause on the axis. KeepsTime is right for α = 0 too: ∂_τ is null there, and a causal vector of E₀ is future iff dτ > 0 (by hand)."
+  },
+  {
+   "label": "btzcor:morphism_two_manifolds_local",
+   "verdict": "A",
+   "ruling": "DEC-NNN (c): DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "marked_correctly_after": "yes, with DEC-NNN",
+   "notes": "M, N of the class of l.271–273 (DEC-350), φ an a.e. morphism and a local homeomorphism; IsLocalDiffeomorph at class ω for the atlases of all charts into the models, 2π included; hence smooth. The chart form is for every pair of charts at a singular point and needs no hypothesis on M, N."
+  }
+ ],
+ "ruling": {
+  "needed": "one DEC row, for the two corollaries; it also settles OQ-150 (d), (e)",
+  "delegable": true,
+  "OQ_150_d": {
+   "other_side": "The word printed is « isometries », and l.267 defines E_α by a metric: the metric reading is the literal one, and for it the corollary is false for every α. To say which sense the author meant would be a claim on what the text says, which is the author’s.",
+   "answer": "The row does not say it. It picks a definition of record where the text gives none. L.203–204 take Isom₀ and l.270 orients the E_α; the two senses for which the corollary holds are proved to be the same maps, and the third is computed (isMetricIsometry_iff). May be settled by delegation."
+  },
+  "OQ_150_e": {
+   "other_side": "No smooth structure is defined in the paper, and the flat structure of Reg M does not determine one at the singular lines (lean-causal, exists_two_smooth_structures): the choice is real.",
+   "answer": "The coordinates are printed at l.267–268, and the chart form does not depend on the choice. Both are proved. May be settled by delegation."
+  },
+  "alpha_2pi": {
+   "answer": "DELEGABLE",
+   "other_side": "DEC-213 as written on 2026-11-28 keeps « corrections of mathematics » for the author, and most of the older corrected forms were ruled by the author himself (DEC-52, 80, 95, 98, 101, 109). The instruction that widens it is addressed to the BBS programme.",
+   "why": "SKILL.md: « A corrected form is marked only if a DEC row rules it, the author’s or a delegated one », and « a refutation of a printed statement stays a finding: a ruling picks the form of record ». Precedents of delegated corrected forms after the widening: DEC-218 (b) (tangent directions excluded), DEC-242 (added hypotheses in three statements of Benzécri), DEC-350 (btz, open embeddings). Here the correction is one excluded value, which the proposition the corollary follows from excludes itself (l.378), with E_{2π} = E at l.405. The row makes no claim on what the author meant and leaves the finding on the row. The author may reverse it.",
+   "if_the_master_prefers_the_author": "HOLD this row only (bucket D, lean_proved_override partial, blocked_on OQ-150 (d)), no mark in the header, and keep its question open; the two other rows do not depend on it. Closure would be 6 of 53."
+  }
+ },
+ "class_of_manifolds": {
+  "bridge": "REPORT bridge_after_graduation compiled against the strict GX.BTZ.PointTypes: isOfType_iff_hasType, isEGeZeroManifold_iff, standard axioms, rc 0. The class is the same.",
+  "refactor": "Yes, and cheap: IsOfType is removed and IsEGeZeroManifold is an abbreviation of GX.BTZType.IsEManifold M {α | 0 ≤ α}; three proofs change (exists_chart, isEGeZeroManifold_EMod, isEGeZeroManifold_of_sing_eq_empty). No statement of a corollary changes. In lean_edits."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "nice taskset -c 16-19 lake env lean -DwarningAsError=true: the file as delivered (d0ba2618), then the edited one; #print axioms on 18 declarations of the edited file; then a file with import GX and the edited module: no clash, and the class equals GX.BTZType.IsEManifold by rfl",
+  "header_end": 5555,
+  "marks_before_character": 900,
+  "graduation_copy": "the renaming rules change no byte of the file; it compiles as it is"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "IsomFamily.lean:1951-1958",
+   "what": "IsOfType and IsEGeZeroManifold repeat, as new definitions, the ones of record in GX/BTZ/PointTypes.lean (GX.BTZType.HasType, IsEManifold), strict since today.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "IsomFamily.lean:42, 1702",
+   "what": "« At α = 2π the corollary is false in all readings (twoPi_counterexample) ». The theorem is on automorphisms only. The translation moves the axis, so it is not an IsMetricIsometry in the sense of this file, and the metric half is by hand.",
+   "fix": "lean_edits; report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "IsomFamily.lean:9-16",
+   "what": "The header says that no label is marked. With the DEC row the three marks go there.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BTZ/IsomE0.lean:9-11",
+   "what": "« only 𝔼₀ is formalized (its scope waits on T-btz-scope) » becomes false at graduation.",
+   "fix": "master_text 4_strict_docstrings"
+  }
+ ],
+ "scope": "The target added only its file and its campaign directory; the other changed paths seen during the audit were of T-bbs-s6-*, now committed.",
+ "lean_edits": {
+  "pairs": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "import GX.BTZ.VirtTame\nimport Mathlib",
+    "new": "import GX.BTZ.PointTypes\nimport Mathlib"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "**0 `sorry`**, standard axioms. No label is marked: two readings are asked in OQ-150 (d), (e), and\nboth sides of each are proved here.\n\n* `btzprop:isom` — l.378–384: `btzprop_isom`, for all `α, β ∈ ℝ₊`, `α ≠ 2π`.\n* `btzcor:indeed_group_isometries` — l.385–387: `btzcor_indeed_group_isometries`, for `α ≠ 2π`;\n  `indeed_group_isometries_counterexamples`.\n* `btzcor:morphism_two_manifolds_local` — l.391–394: `btzcor_morphism_two_manifolds_local` and\n  `btzcor_morphism_two_manifolds_charts`, for all `𝔼_{≥0}`-manifolds.\n",
+    "new": "**0 `sorry`**, standard axioms. The two readings of OQ-150 (d), (e): both sides are proved here.\n\n* **`btzprop:isom`** — l.378–384: `btzprop_isom`, for all `α, β ∈ ℝ₊`, `α ≠ 2π`.\n* **`btzcor:indeed_group_isometries`** — l.385–387, in a corrected form, `α ≠ 2π`:\n  `btzcor_indeed_group_isometries`. As printed, for every `α ∈ ℝ₊`, it fails at `α = 2π`:\n  `indeed_group_isometries_counterexamples`.\n* **`btzcor:morphism_two_manifolds_local`** — l.391–394: `btzcor_morphism_two_manifolds_local` and\n  `btzcor_morphism_two_manifolds_charts`, for all `𝔼_{≥0}`-manifolds.\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "**At `α = 2π` the corollary is false in all readings** (`twoPi_counterexample`): `𝔼_{2π}` is `𝕄`, and\na space-like translation, which is in `Isom₀(𝕄)`, so keeps the metric and the orientations, is not\na rotation-translation. The corollary is printed for `α ∈ ℝ₊`; the\nproposition it follows from excludes `2π`.\n",
+    "new": "**At `α = 2π` the corollary is false**: `𝔼_{2π}` is `𝕄`, and a space-like translation is an\nautomorphism and not a rotation-translation (`twoPi_counterexample`). It is in `Isom₀(𝕄)`, so it\nkeeps the metric and the two orientations (by hand). It moves the axis `{r = 0}`, which is not\nsingular in `𝔼_{2π}`: the clause `IsMetricIsometry.axis` is meant for `α ≠ 2π` (SCOPE (c)). The\ncorollary is printed for `α ∈ ℝ₊`; the proposition it follows from excludes `2π`.\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "| ⚠ strengthened: `α ≠ 2π`, needed |\n| « isometries » | ⚠ read: the two readings, above |\n| `𝔼_{≥0}`-manifold (l.271–273) | ✓ `IsEGeZeroManifold`: every singular point has a type `α ≥ 0`, and no atlas is asked, as printed |",
+    "new": "| ⚠ strengthened: `α ≠ 2π`, needed |\n| « isometries » | ⚠ read: automorphisms of the singular `𝕄`-manifold, or isometries of `ds_α²` that keep the two orientations: the same maps |\n| `𝔼_{≥0}`-manifold (l.271–273) | ✓ `IsEGeZeroManifold`, which is `GX.BTZType.IsEManifold M {α \\| 0 ≤ α}`: every singular point has a type `α ≥ 0`; no atlas is asked, as printed |"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "* (a) « Embeds » (l.271) is an open embedding (`IsOfType`).\n",
+    "new": "* (a) « Embeds » (l.271) is « embeds as an open subset » (`GX.BTZType.HasType`, DEC-350).\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "/-- **At `α = 2π` the corollary is false in every reading**: `𝔼_{2π}` is `𝕄`, and its translation\n`(t, z) ↦ (t, z + 1)` is an automorphism (with its inverse) and not a rotation-translation. -/",
+    "new": "/-- **At `α = 2π` the corollary is false**: `𝔼_{2π}` is `𝕄`, and its translation\n`(t, z) ↦ (t, z + 1)` is an automorphism (with its inverse) and not a rotation-translation. -/"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "/-- **A point of type `α`** (`BTZ_1.tex:271`), `α ∈ ℝ₊`, `α = 2π` included: « there exists a\nneighborhood of `p` which embeds by an a.e. `𝕄`-morphism into `𝔼_α` », as an open subset. -/\ndef IsOfType (α : ℝ≥0) (x : M) : Prop :=\n  ∃ U : Opens M, x ∈ U ∧ ∃ f : U → EMod α, IsOpenEmbedding f ∧ IsAEMorphism 𝐆 𝐗 f\n\nvariable (M) in\n/-- **An `𝔼_{≥0}`-manifold** (`BTZ_1.tex:272–273`): every singular point has a type `α ≥ 0`. -/\ndef IsEGeZeroManifold : Prop := ∀ x ∈ Sing 𝐆 𝐗 M, ∃ α : ℝ≥0, IsOfType α x\n",
+    "new": "variable (M) in\n/-- **An `𝔼_{≥0}`-manifold** (`BTZ_1.tex:271–273`): every singular point has a type `α ≥ 0`. This is\nthe definition of `GX/BTZ/PointTypes.lean`. -/\nabbrev IsEGeZeroManifold : Prop := BTZType.IsEManifold M {α | 0 ≤ α}\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "  · obtain ⟨α, U, hxU, f, hf, hfm⟩ := hM x hx\n    obtain ⟨e, h1, h2, -⟩ := exists_isEChart hf hfm hxU\n    exact ⟨e, ⟨_, h1⟩, h2 ▸ hxU⟩\n",
+    "new": "  · obtain ⟨α, -, ⟨-, U, hxU, f, hf, hfm⟩ | ⟨h, U, hxU, f, hf, hfm⟩⟩ := hM x hx\n    · obtain ⟨e, h1, h2, -⟩ := exists_isEChart (a := none) hf hfm hxU\n      exact ⟨e, ⟨_, h1⟩, h2 ▸ hxU⟩\n    · obtain ⟨e, h1, h2, -⟩ := exists_isEChart (a := some ⟨α, h⟩) hf hfm hxU\n      exact ⟨e, ⟨_, h1⟩, h2 ▸ hxU⟩\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "theorem isEGeZeroManifold_EMod (α : ℝ≥0) : IsEGeZeroManifold (EMod α) := fun _ _ =>\n  ⟨α, ⊤, trivial, Subtype.val, (⊤ : Opens (EMod α)).isOpen.isOpenEmbedding_subtypeVal,\n    isAEMorphism_opensSingular_val _⟩\n",
+    "new": "theorem isEGeZeroManifold_EMod (α : ℝ≥0) : IsEGeZeroManifold (EMod α) := by\n  have key : ∀ a : AIdx, IsEGeZeroManifold (EAll a)\n    | none => fun x _ => ⟨0, le_refl (0 : ℝ), BTZType.hasType_btzE0 x⟩\n    | some θ => fun x _ => ⟨θ.1, θ.2.le, BTZType.hasType_cone θ.2 x⟩\n  exact key (idx α)\n"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BTZ/IsomFamily.lean",
+    "old": "    [SingularGXStructure 𝐆 𝐗 M] (h : Sing 𝐆 𝐗 M = ∅) : IsEGeZeroManifold M :=\n  fun x hx => by rw [h] at hx; exact hx.elim\n",
+    "new": "    [SingularGXStructure 𝐆 𝐗 M] (h : Sing 𝐆 𝐗 M = ∅) : IsEGeZeroManifold M :=\n  BTZType.isEManifold_of_sing_eq_empty h _\n"
+   }
+  ],
+  "sha256_before": "d0ba2618756449898a758524e07b7dbf7e3580bb3a919d3b18e700ec2a75dffa",
+  "sha256_after": "2c255b5ecf652c9e87a9d965fe88bea9fb914bb5f8a88455a7057f284b8935f5"
+ },
+ "report_edits": {
+  "pairs": [
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/REPORT.json",
+    "old": "\"scaffold/GXScaffold/BTZ/IsomFamily.lean\": \"d0ba2618756449898a758524e07b7dbf7e3580bb3a919d3b18e700ec2a75dffa",
+    "new": "\"scaffold/GXScaffold/BTZ/IsomFamily.lean\": \"2c255b5ecf652c9e87a9d965fe88bea9fb914bb5f8a88455a7057f284b8935f5"
+   },
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/REPORT.json",
+    "old": "    \"GX.IsomFamily.IsOfType\",\n",
+    "new": ""
+   },
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/REPORT.json",
+    "old": "Equal to GX.BTZType.IsEManifold M {alpha | 0 <= alpha} of the text of T-btz-curation-general/AUDIT-1.json: compiled in a scratch file, text in bridge_after_graduation",
+    "new": "It is GX.BTZType.IsEManifold M {alpha | 0 <= alpha} (GX/BTZ/PointTypes.lean), by definition since AUDIT-1"
+   },
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/REPORT.json",
+    "old": "\"when\": \"once GX/BTZ/PointTypes.lean and IsomFamily are both strict\"",
+    "new": "\"when\": \"no longer needed: since AUDIT-1 IsomFamily uses the class of GX/BTZ/PointTypes.lean; the text below is for the version before\""
+   },
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/REPORT.json",
+    "old": "in Lean the counterexample at 2 pi is an automorphism; that it keeps the metric and the orientations is by hand (it is an element of Isom_0(E) in a flat chart)",
+    "new": "in Lean the counterexample at 2 pi is an automorphism; that it keeps the metric and the orientations is by hand (it is an element of Isom_0(E) in a flat chart). It moves the axis, so it is not an IsMetricIsometry, whose clause on the axis is meant for alpha != 2 pi"
+   }
+  ],
+  "sha256_before": "00ba738643c04a2786ef854398cbd7eadeb1c780e702adeacd15fc7eeff3989d",
+  "sha256_after": "c766012aea879bd3e09047b9cec98bb1be6148843aa09ba69c6f454a0d6031c4"
+ },
+ "master_text": {
+  "0_order": "lean_edits on the scaffold file; git mv it to lean-gx/GX/BTZ/IsomFamily.lean (the graduation rules change no byte); 3_import, 4_strict_docstrings, 2_curation, 7_registers, 6_roadmap, 8_atlas; DEC-NNN is the next free number, DATE the day; then 9_commands. The Lean file has no DEC-NNN.",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "label": "btzprop:isom",
+    "old": "[[row]]\nlabel = \"btzprop:isom\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling); OQ-150\"\nextra_lean_files = [\"GX/BTZ/AbsMax.lean\", \"GX/BTZ/IsomE0.lean\"]\ndecls = [\"GX.E0AbsMax.e0Loop_localForm\", \"GX.BTZIsom.btzprop_isom_e0\", \"GX.BTZIsom.isomE0\", \"GX.BTZIsom.e0Lift_isomE0_mem\"]\nnotes = \"T-btz-curation-existing (atlas-team, 2026-11-27): anchored on lean-gx Lean written for gx under gx's names (cited there as B21 results, unmarked), E₀ only, and only near the axis: the local form of an E₀-loop (GX.E0AbsMax.e0Loop_localForm); the global description of the isometry groups is not formalized. Partial: Lean narrower than the paper is never its anchor. T-btz-isom-e0 (atlas-team, 2026-11-28), audit AUDIT-1 minor (both findings reworded at integration: an imprecise wording, a terse mutatis mutandis). Strict, sorry-free (GX/BTZ/IsomE0.lean), at α = β = 0; e0Groupoid excludes the reflection θ ↦ −θ (determinant 1), so the global form is exactly isom(E₀).\"\npaper_findings = [\"A terse « mutatis mutandis » (AUDIT-1 minor): the proof of prop:isom at l.459 says « Δ is timelike, so g is elliptic », which fails at α = 0 where Δ = R(1,1,0) is lightlike; the paper supplies the α = 0 pieces itself (the h_ℓ in isom(E₀∞), l.437, non-injective for ℓ ≠ 1, l.369–370), and orientation reversal is excluded for g in Isom₀. The formal proof adds λ = 1 from one turn of the holonomy (GX.E0AbsMax.e0Loop_lam_eq_one). The statement is true at α = β = 0.\"]",
+    "new": "[[row]]\nlabel = \"btzprop:isom\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/IsomFamily.lean\", \"GX/BTZ/VirtTame.lean\", \"GX/BTZ/IsomE0.lean\", \"GX/BTZ/AbsMax.lean\"]\ndecls = [\"GX.IsomFamily.btzprop_isom\", \"GX.IsomFamily.isom_index\", \"GX.IsomFamily.EMod\", \"GX.IsomFamily.eCoord\", \"GX.IsomFamily.isomE\", \"GX.IsomFamily.isomE_ofCyl\", \"GX.IsomFamily.ds2\", \"GX.IsomFamily.ds2_ofCyl\", \"GX.IsomFamily.flat_chart\", \"GX.IsomFamily.minkQ_fderiv_flat\", \"GX.IsomFamily.exists_instance\", \"GX.isAnalyticModelFamily_eFam\", \"GX.BTZIsom.btzprop_isom_e0\", \"GX.E0AbsMax.e0Loop_localForm\"]\nnotes = \"T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. As printed, for all real α, β ≥ 0 with α ≠ 2π, the massive cones and β = 2π included: an a.e. E-morphism φ : U → E_β, U an open connected subset of E_α with a singular point, which is a local homeomorphism, has α = β and is the restriction of a rotation-translation (t, r, θ) ↦ (t + t₀, r, θ + θ₀) (GX.IsomFamily.btzprop_isom). U has the structure induced by E_α. isom(E_α) is that of l.372–373 (isomE, isomE_ofCyl), in the printed coordinates of l.267–268 (eCoord); in them the flat charts pull the Minkowski metric back to the printed ds_α² (flat_chart, minkQ_fderiv_flat, ds2_ofCyl). It does not depend on T-btz-scope nor on a reading. The proof is not the printed one: the models near a singular point (GX.isAnalyticModelFamily_eFam, DEC-74; GX.BTZIsom.btzprop_isom_e0 for α = β = 0), then the Liouville lemma on U. Instances: exists_instance, every α ≠ 2π. Sorry-free, standard axioms.\"\npaper_findings = [\"A terse « mutatis mutandis »: the proof of prop:isom at l.459 says « Since the direction of Δ is timelike, g is an elliptic isometry », which fails at α = 0 where Δ = R(1,1,0) is light-like; the paper supplies the α = 0 pieces itself (the h_ℓ in isom(E₀∞), non-injective on E₀ for ℓ ≠ 1, l.369–370), and orientation reversal is excluded for g in Isom₀. The formal proof adds λ = 1 from one turn of the holonomy (GX.E0AbsMax.e0Loop_lam_eq_one). The statement is true for all α ≠ 2π and β.\"]"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "label": "btzcor:indeed_group_isometries",
+    "old": "[[row]]\nlabel = \"btzcor:indeed_group_isometries\"\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling); OQ-150\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-isom-e0 (atlas-team, 2026-11-28), audit AUDIT-1 minor (both findings reworded at integration: an imprecise wording, a terse mutatis mutandis). Strict, sorry-free (GX/BTZ/IsomE0.lean), at α = β = 0; e0Groupoid excludes the reflection θ ↦ −θ (determinant 1), so the global form is exactly isom(E₀).\"\nextra_lean_files = [\"GX/BTZ/IsomE0.lean\"]\ndecls = [\"GX.BTZIsom.btzcor_indeed_group_isometries_e0\", \"GX.BTZIsom.isomE0_trans\", \"GX.BTZIsom.isomE0_symm\", \"GX.BTZIsom.isomE0_zero\", \"GX.BTZIsom.isAEMorphism_isomE0\", \"GX.BTZIsom.reflE0\", \"GX.BTZIsom.btzPaperDev_refl\", \"GX.BTZIsom.reflE0_ne_isomE0\"]\npaper_findings = [\"Imprecise wording, not an error (AUDIT-1 minor): « isometries of E_α » (l.385–386) is meant, in the paper's frame (l.203 Isom₀; l.266–270 oriented and time-oriented; l.375), as orientation- and time-orientation-preserving isometries, for which the corollary holds (btzcor_indeed_group_isometries_e0). Read as isometries of the metric ds₀² it would include the reflection (τ, r, θ) ↦ (τ, r, −θ), which preserves ds₀² (btzPaperDev_refl) and is not in isom(E₀) (reflE0_ne_isomE0); a wording such as « orientation- and time-orientation-preserving isometries » would be exact.\"]",
+    "new": "[[row]]\nlabel = \"btzcor:indeed_group_isometries\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/IsomFamily.lean\", \"GX/BTZ/IsomE0.lean\"]\ndecls = [\"GX.IsomFamily.btzcor_indeed_group_isometries\", \"GX.IsomFamily.singularAut_eq\", \"GX.IsomFamily.isomGroup\", \"GX.IsomFamily.isMetricIsometry_oriented_iff\", \"GX.IsomFamily.isMetricIsometry_iff\", \"GX.IsomFamily.IsMetricIsometry\", \"GX.IsomFamily.KeepsOrientation\", \"GX.IsomFamily.KeepsTime\", \"GX.IsomFamily.no_time_reversal\", \"GX.IsomFamily.reflection_counterexample\", \"GX.IsomFamily.twoPi_counterexample\", \"GX.IsomFamily.indeed_group_isometries_counterexamples\", \"GX.BTZIsom.btzcor_indeed_group_isometries_e0\"]\nnotes = \"T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. CORRECTED FORM, α ≠ 2π (DEC-NNN): for α ≥ 0, α ≠ 2π, isom(E_α) is the group of the automorphisms of the singular E-manifold E_α, the homeomorphisms that are a.e. E-morphisms; it is also the set of the isometries of the printed metric ds_α² that keep the orientation and the time orientation (GX.IsomFamily.btzcor_indeed_group_isometries). As printed, for every α in R₊, it fails at α = 2π (twoPi_counterexample). « Isometries » is read in the first sense (DEC-NNN, which settles OQ-150 (d)); the second gives the same maps. For the metric alone it fails for every α: its isometries are isom(E_α) times (t, r, ±θ), and times (−t, r, ±θ) if α > 0 (isMetricIsometry_iff, for maps of class C² at least that keep the axis). Massive cones included; independent of T-btz-scope. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.386, false as printed at α = 2π: « For α ∈ R₊ » includes 2π, where E_{2π} = E (l.405), and the translation (t, z) ↦ (t, z + 1) is an automorphism of E_{2π} and not a rotation-translation (GX.IsomFamily.twoPi_counterexample). The proposition from which the corollary follows excludes 2π (l.378). Smallest correction: « For α ∈ R₊, α ≠ 2π ».\", \"BTZ_1.tex l.386, imprecise: « isometries of E_α » must be isometries that keep the orientation and the time orientation, as at l.203 for E (l.270: the E_α are oriented and time oriented). For the metric ds_α² alone, (t, r, θ) ↦ (t, r, −θ) is an isometry and not in isom(E_α), for every α (GX.IsomFamily.reflection_counterexample).\"]"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "label": "btzcor:morphism_two_manifolds_local",
+    "old": "[[row]]\nlabel = \"btzcor:morphism_two_manifolds_local\"\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling); OQ-150\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-isom-e0 (atlas-team, 2026-11-28), audit AUDIT-1 minor (both findings reworded at integration: an imprecise wording, a terse mutatis mutandis). Strict, sorry-free (GX/BTZ/IsomE0.lean), at α = β = 0; e0Groupoid excludes the reflection θ ↦ −θ (determinant 1), so the global form is exactly isom(E₀).\"\nextra_lean_files = [\"GX/BTZ/IsomE0.lean\"]\ndecls = [\"GX.BTZIsom.btzcor_morphism_two_manifolds_local_e0\", \"GX.BTZIsom.isRegularOn_reg_of_isLocalHomeomorph\"]",
+    "new": "[[row]]\nlabel = \"btzcor:morphism_two_manifolds_local\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/IsomFamily.lean\", \"GX/BTZ/PointTypes.lean\", \"GX/BTZ/IsomE0.lean\"]\ndecls = [\"GX.IsomFamily.btzcor_morphism_two_manifolds_local\", \"GX.IsomFamily.btzcor_morphism_two_manifolds_charts\", \"GX.IsomFamily.IsEGeZeroManifold\", \"GX.IsomFamily.IsEChart\", \"GX.IsomFamily.eAtlas\", \"GX.IsomFamily.eChartedSpace\", \"GX.IsomFamily.isManifold_eChartedSpace\", \"GX.IsomFamily.IsEChart.mem_sing_iff\", \"GX.IsomFamily.diffeoAt_charts\", \"GX.IsomFamily.exists_instance\", \"GX.BTZType.IsEManifold\", \"GX.BTZType.HasType\", \"GX.BTZIsom.btzcor_morphism_two_manifolds_local_e0\"]\nnotes = \"T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. For all E_{≥0}-manifolds M, N, the massive cones included: an a.e. E-morphism φ : M → N which is a local homeomorphism is a local diffeomorphism (GX.IsomFamily.btzcor_morphism_two_manifolds_local), real analytic with its local inverses, at the singular points too. The smooth structure of M is that of its charts into the E_α, read in the coordinates of l.267–268 (eChartedSpace; an atlas, isManifold_eChartedSpace): DEC-NNN, which settles OQ-150 (e). The other sense is proved too: in any two charts at a singular point x and at φ(x), the models are the same and φ is a rotation-translation near x (btzcor_morphism_two_manifolds_charts). E_{≥0}-manifold is GX.BTZType.IsEManifold (l.271–273), with « embeds » read as « embeds as an open subset » (DEC-350). Hausdorff and second countable (l.261) are not used. Independent of T-btz-scope. Sorry-free, standard axioms.\""
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "label": "btzcor:manifold_smooth_manifold_singular",
+    "old": "[[row]]\nlabel = \"btzcor:manifold_smooth_manifold_singular\"\nlean_proved_override = \"partial\"\nbucket = \"C\"\nblocked_on = \"the smooth structure (« smooth 3-manifold », smooth 1-submanifold) not attempted; T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling)\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-line-structure (atlas-team, 2026-11-28), audit AUDIT-1 minor. E₀ only, topological half of the second sentence, sorry-free: sing₀ is closed, equals the axis in every paper chart, and is a 1-manifold with an (ℝ,ℝ)-structure whose lines are second countable (GX.BTZLine.btz_line_structure). « smooth 3-manifold » and the smooth « 1-submanifold » are not attempted; « closed 1-submanifold » read topologically.\"\nextra_lean_files = [\"GX/BTZ/LineStructure.lean\"]\ndecls = [\"GX.BTZLine.btz_line_structure\", \"GX.BTZLine.paperChart_mem_axis_iff\", \"GX.BTZLine.instChartedSpaceS0\", \"GX.BTZLine.instHasGroupoidS0\"]",
+    "new": "[[row]]\nlabel = \"btzcor:manifold_smooth_manifold_singular\"\nlean_proved_override = \"partial\"\nbucket = \"C\"\nblocked_on = \"the second half: sing(M) and sing_α(M) closed smooth 1-submanifolds, for E_{≥0}; no target yet\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-line-structure (atlas-team, 2026-11-28), audit AUDIT-1 minor. E₀ only, topological half of the second sentence, sorry-free: sing₀ is closed, equals the axis in every paper chart, and is a 1-manifold with an (ℝ,ℝ)-structure whose lines are second countable (GX.BTZLine.btz_line_structure). « closed 1-submanifold » read topologically. T-btz-isom-family (atlas-team): « smooth 3-manifold » is proved for every E_{≥0}-manifold (GX.IsomFamily.isManifold_eChartedSpace), for the smooth structure of DEC-NNN, and in every chart into E_α, α ≠ 2π, the singular locus is {r = 0} (GX.IsomFamily.IsEChart.mem_sing_iff). Not stated in Lean: that sing(M) and sing_α(M) are closed smooth 1-submanifolds, for E_{≥0}.\"\nextra_lean_files = [\"GX/BTZ/LineStructure.lean\", \"GX/BTZ/IsomFamily.lean\"]\ndecls = [\"GX.BTZLine.btz_line_structure\", \"GX.BTZLine.paperChart_mem_axis_iff\", \"GX.BTZLine.instChartedSpaceS0\", \"GX.BTZLine.instHasGroupoidS0\", \"GX.IsomFamily.isManifold_eChartedSpace\", \"GX.IsomFamily.IsEChart.mem_sing_iff\"]"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BTZ.PointTypes\n",
+    "new": "import GX.BTZ.PointTypes\nimport GX.BTZ.IsomFamily\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BTZ/IsomE0.lean",
+    "old": "`α = β = 0`. The three rows are unmarked: the paper states them for every `α, β ∈ ℝ₊`, `α ≠ 2π`,\nand only `𝔼₀` is formalized (its scope waits on T-btz-scope). **0 `sorry`**, standard axioms.\n",
+    "new": "`α = β = 0`. No row is marked here: the paper states them for every `α, β ∈ ℝ₊`, `α ≠ 2π`, which is\n`GX/BTZ/IsomFamily.lean`. **0 `sorry`**, standard axioms.\n"
+   }
+  ],
+  "5_kb": {
+   "title": "The massive cones and 𝔼₀ under one index, their isometries, and the smooth structure of an 𝔼_{≥0}-manifold: GX.IsomFamily.EMod, isomGroup, isMetricIsometry_iff, eChartedSpace",
+   "kind": "pattern",
+   "body": "GX/BTZ/IsomFamily.lean. EMod α, α ≥ 0 real, 2π included (EAll on the index Option {θ // 0 < θ}), with the printed coordinates eCoord : 𝔼_α ≃ₜ ℝ × ℂ, (t, r e^{iθ}). flat a p is a flat chart near p in these coordinates (flat_chart), and pulls the Minkowski metric back to the printed ds_α² (minkQ_fderiv_flat). btzprop_isom: a local homeomorphism U → 𝔼_β that is an a.e. morphism, U ⊆ 𝔼_α open, connected, with a singular point, α ≠ 2π, is a rotation-translation. An isometry question on a (G, X)-manifold with G = Isom₀: read the map in flat charts, a C² isometry of 𝕄 is affine (exists_affine_of_isometry), O(1,2) is four cosets of SO₀(1,2) (exists_mirX), the two signs are locally constant. 𝔼₀ has no isometry that reverses the time (no_time_reversal). An 𝔼_{≥0}-manifold is an analytic 3-manifold for its charts into the models (eChartedSpace, isManifold_eChartedSpace; a definition, not an instance), and singular points are {r = 0} in a chart (IsEChart.mem_sing_iff). That structure is a choice: the flat structure of Reg M does not determine one at the singular lines (lean-causal, Causal.SingularSmooth.exists_two_smooth_structures). GX.IsomFamily.HasType is a type of homeomorphism at a point; the type of a point of a manifold is GX.BTZType.HasType."
+  },
+  "6_roadmap": {
+   "pairs": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "so that the ruling is definitional. SIZE: one dispatch, 300 to 500 lines [c]. BRINGS: btz 4 → 7 once OQ-150 (d), (e) are settled.\"",
+     "new": "so that the ruling is definitional. SIZE: one dispatch, 300 to 500 lines [c]. BRINGS: btz 4 → 7 once OQ-150 (d), (e) are settled. RESULT (DATE): GX/BTZ/IsomFamily.lean, strict. btzprop:isom is proved as printed. The corollary on isometries is false at α = 2π, a translation of E; it is marked in the corrected form α ≠ 2π (DEC-NNN), for the automorphisms and for the isometries of ds_α² that keep the two orientations; the isometries of the metric alone are computed too. The corollary on two manifolds is proved for all E_{≥0}-manifolds, for the smooth structure of the charts and in the charts. An E_{≥0}-manifold is also shown to be an analytic 3-manifold, the first half of btzcor:manifold_smooth_manifold_singular (l.395). Closure of btz 7 of 53.\""
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "After T-btz-isom-family. At α = β = 0 it is GX.e0_localUnique_sing.",
+     "new": "After T-btz-isom-family, whose GX/BTZ/IsomFamily.lean gives the statement to reach, GX.IsomFamily.btzprop_isom, once φ extends to a local homeomorphism of U; isomE, singularAut_eq and flat_chart are there too. At α = β = 0 it is GX.e0_localUnique_sing."
+    }
+   ],
+   "status": "T-btz-isom-family done, with the commit"
+  },
+  "7_registers": {
+   "insert_after_last_dec_row": {
+    "file": "registers/DECISIONS.md",
+    "row": "| DEC-NNN | DATE | OQ-150 (d), (e): btz § 2.1, btzcor:indeed_group_isometries (l.385–387) and btzcor:morphism_two_manifolds_local (l.391–394), after T-btz-isom-family (GX/BTZ/IsomFamily.lean). (a) L.386 prints « For α ∈ R₊, isom(E_α) is indeed the group of isometries of E_α », and l.372–373 define isom(E_α) as the rotation-translations: facts. « Isometries » is not defined there. The choice, definitional, is the automorphisms of E_α as a singular E-manifold, the homeomorphisms that are a.e. E-morphisms (GX.singularAut), E-manifold being for Isom₀(E) (l.203–204). The other side: the isometries of the metric ds_α². Those that keep the orientation and the time orientation are the same maps, a theorem for α ≠ 2π (GX.IsomFamily.isMetricIsometry_oriented_iff); for the metric alone the corollary is false for every α, by (t, r, θ) ↦ (t, r, −θ) (GX.IsomFamily.reflection_counterexample). (b) At α = 2π the corollary is false as printed: E_{2π} = E (l.405), whose translations are automorphisms and not all rotation-translations (GX.IsomFamily.twoPi_counterexample). The form of record is the corrected one, α ≠ 2π: the smallest correction, and the hypothesis of the proposition from which the corollary follows (l.378). The finding stays on the row. This row does not say that the author meant α ≠ 2π, and the printed text is not changed. Against it: DEC-213 keeps the corrections of mathematics for the author. For it: the instruction of 2026-11-28 widens it, and the skill allows a corrected form under a delegated row, as DEC-218 (b), DEC-242 and DEC-350 did. (c) L.393 prints « φ is a local diffeomorphisms » and l.395 « smooth 3-manifold », with no smooth structure defined: facts. The choice, definitional, is the structure of the charts into the E_α read in the coordinates of l.267–268, « cylindrical coordinates of R³ » (GX.IsomFamily.eChartedSpace). The other side, a local isomorphism of the charts, is proved too and does not depend on the structure (GX.IsomFamily.btzcor_morphism_two_manifolds_charts). (d) An open subset U of E_α has the induced structure, the usual sense; with it btzprop:isom is proved as printed, for all α ≠ 2π and β, and needs no other ruling. E_{≥0}-manifold is as DEC-350 has it. OQ-150 (a), (b), (c) stay open, and nothing is ruled on T-btz-scope: these rows are proved for E_{≥0} as printed. The statements of record are GX.IsomFamily.btzcor_indeed_group_isometries and GX.IsomFamily.btzcor_morphism_two_manifolds_local | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |\n"
+   },
+   "pairs": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "(d) « isometries of E_α » (l.385–386) read as orientation- and time-orientation-preserving (Isom₀, l.203); the metric reading would admit the reflection θ ↦ −θ, so the wording is imprecise. (e) « local diffeomorphism » (l.391–393) read as a local isomorphism of E₀-charts; an open U ⊂ E_α carries the induced structure | the marks of the btz § 5.3 theorems and of btzprop:isom and its corollaries (with T-btz-scope) | OPEN |",
+     "new": "(d) « isometries of E_α » (l.385–386) and (e) « local diffeomorphism » (l.391–393), with the structure of an open U ⊂ E_α: settled by DEC-NNN, both sides of each being proved; only (a), (b), (c) are open | the marks of the btz § 5.3 theorems (with T-btz-scope) | OPEN |"
+    }
+   ]
+  },
+  "8_atlas": [
+   {
+    "file": "reports/atlas/hub.toml",
+    "old": "the Liouville lemma and the uniqueness of the type of a singular point are for E_{≥0}.",
+    "new": "the Liouville lemma, the uniqueness of the type of a singular point, and the local isometries of the E_α with their two corollaries are for E_{≥0}."
+   }
+  ],
+  "3b_restate": {
+   "commands": [
+    "python3 tools/restate.py seed btz",
+    "python3 tools/restate.py render btz"
+   ],
+   "when": "after the btz ledger is rebuilt: the restate gate fails until then",
+   "creates": [
+    "papers/btz/certificate/restatements.toml",
+    "papers/btz/certificate/RESTATED.md"
+   ],
+   "decision": "KEEP the one seed, btzcor:indeed_group_isometries, status found, kind false when it is drafted: anchor GX.IsomFamily.btzcor_indeed_group_isometries, basis DEC-NNN. Of the three refutations that the tool lists, twoPi_counterexample refutes the printed statement; reflection_counterexample refutes only the reading by the metric alone. Nothing to dismiss: the two other rows are no candidates."
+  },
+  "9_commands": [
+   "make -C lean-gx check",
+   "python3 tools/ledger_curate.py --paper papers/btz",
+   "python3 tools/ledger.py -c papers/btz/ledger/ledger.toml build",
+   "python3 tools/ledger.py -c papers/btz/ledger/ledger.toml check",
+   "the same build for papers/gx and papers/bbs",
+   "python3 tools/restate.py seed btz && python3 tools/restate.py render btz && python3 tools/restate.py check btz",
+   "python3 tools/registers.py check",
+   "python3 tools/roadmap.py check",
+   "make -C reports/atlas"
+  ],
+  "10_follow_up": "For the planner, not needed here: btzcor:manifold_smooth_manifold_singular (l.395) for E_{≥0} is now short. The first half is isManifold_eChartedSpace; for the second, in every chart at a singular point sing(M) is ℝ × {0} (IsEChart.mem_sing_iff), sing(M) is closed, and sing_α(M) is open and closed in it."
+ },
+ "rehearsal": {
+  "where": "a clone of the hub at 3f6b991f in /tmp",
+  "closure_btz": {
+   "before": "4 of 53",
+   "after": "7 of 53"
+  },
+  "closure_gx": "143 of 149, unchanged",
+  "closure_bbs": "52 of 68, unchanged",
+  "gates_on_the_copy": {
+   "ledger.py check (btz, gx, bbs)": "all links resolve",
+   "registers.py check": "all rules hold",
+   "roadmap.py check": "all rules hold",
+   "restate.py check btz": "one violation before the seed, all rules hold after",
+   "causal_import_gate.py": "ok"
+  },
+  "apply_all": "T-bbs-all-answers/apply_all.py --date 2026-12-29 all, after these pairs: rc 0",
+  "sha256 (DEC-351, 2026-12-29)": {
+   "papers/btz/certificate/curation.toml": {
+    "before": "7dd135a0ead7a065bef357913d12ae3d37f514a919372de625e2e42842acbbca",
+    "after": "cc218fb57835e79a449780a06edc50e5a51ecb3a96dec7c3531d3a160f8fdc0b"
+   },
+   "reports/atlas/hub.toml": {
+    "before": "c2ccc72bb22d115a74c93e8f223fff96eaa771c7f6a829d48634683d571a495a",
+    "after": "291a03810ccabf0a668328283e20496f2f7c4139986fdf3d9d859547d9ecbecb"
+   },
+   "registers/DECISIONS.md": {
+    "before": "8997df516ca43338ea2bab0e5bb8e36663bd5eeb0c5770c7433d43be50486bf4",
+    "after": "657451a8eebdf3c08376ccc076bd159f3c798b4580954c7ca137f3664f265e6a"
+   },
+   "roadmap/roadmap.toml": {
+    "before": "a8facf38bcfd6faf2b8efd6fe2f3c4f9bc14d914e04d4acd75be7070209aba23",
+    "after": "41aebc0d3ea84d194702fc6239ffad90d5bc08521644f15aa15d773906770c31"
+   },
+   "lean-gx/GX.lean": {
+    "before": "08fe376849e7469402b425f3635e1fce56f0910307ac60c8649d3e4ef46e5329",
+    "after": "6aea77acf59276330a0cecd72eb4e81227689d5436d242bef99495cf4088daea"
+   },
+   "lean-gx/GX/BTZ/IsomE0.lean": {
+    "before": "6b296b96a1c15c8a5c20bd3d4f49220891bae68f87b170ad1590caf7f8a34cd5",
+    "after": "e1f30a8d1643917ed32adb7982e750c3061a5a499e9d0b424206bfdfc3825237"
+   }
+  },
+  "not_run": "lake build, the axiom sweep, make check and the atlas: the master runs them. IsomE0.lean with its comment edit compiles alone (-DwarningAsError=true)."
+ },
+ "needs_ruling_by_author": "none; the choice on α = 2π is DELEGABLE, with the other side in ruling.alpha_2pi",
+ "further_round_needed": "Only for my Lean edits: another reader for the abbreviation IsEGeZeroManifold and the three proofs that change. The second auditor can do it from lean_edits."
+}

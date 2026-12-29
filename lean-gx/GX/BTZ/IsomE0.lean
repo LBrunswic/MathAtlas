@@ -7,8 +7,8 @@ import GX.SingularII.Models
 # `GX.BTZ.IsomE0` — `btzprop:isom` in its global form for `𝔼₀`, and two corollaries
 
 Target T-btz-isom-e0. Paper `btz` (`papers/btz/legacy/labeled/BTZ_1.tex`), § 2.1, at
-`α = β = 0`. The three rows are unmarked: the paper states them for every `α, β ∈ ℝ₊`, `α ≠ 2π`,
-and only `𝔼₀` is formalized (its scope waits on T-btz-scope). **0 `sorry`**, standard axioms.
+`α = β = 0`. No row is marked here: the paper states them for every `α, β ∈ ℝ₊`, `α ≠ 2π`, which is
+`GX/BTZ/IsomFamily.lean`. **0 `sorry`**, standard axioms.
 
 * `btzprop:isom` — `BTZ_1.tex:378–383` (at `α = β = 0`): `GX.BTZIsom.btzprop_isom_e0`.
 * `btzcor:indeed_group_isometries` — `BTZ_1.tex:385–386` (at `α = 0`):

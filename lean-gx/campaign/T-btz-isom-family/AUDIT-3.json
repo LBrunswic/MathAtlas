@@ -1,0 +1,90 @@
+{
+ "target": "T-btz-isom-family",
+ "auditor_round": 3,
+ "verdict": "minor",
+ "scope_of_reading": "FINAL.json: what the second auditor did not write",
+ "labels": [
+  {
+   "label": "btzprop:isom",
+   "decision": "A",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "as printed; no ruling"
+  },
+  {
+   "label": "btzcor:morphism_two_manifolds_local",
+   "decision": "A, with DEC-NNN (b)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "the class is now that of record, by definition"
+  },
+  {
+   "label": "btzcor:indeed_group_isometries",
+   "decision": "HOLD, as the coordinator decides",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "partial, unmarked in the docstring and in curation; blocked_on OQ-MMM"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "sha256": "47917b95985f70aad33946d055f50efd87339036afcd732fa1f4b1bc384449a5",
+  "how": "lean_edits applied to the scaffold text in /tmp: each old string once, the sha256 of FINAL.json, header end 5773; lake env lean -DwarningAsError=true rc 0; #print axioms on 12 declarations of the file. No lake build. Nothing applied in the hub."
+ },
+ "lean_read": [
+  "IsEGeZeroManifold is an abbreviation of BTZType.IsEManifold M {α | 0 ≤ α}: l.273 as printed, the notion of DEC-350. IsOfType disappears and nothing else used it.",
+  "exists_chart: the two branches of HasType (α = 0; 0 < α with coneStructure) are the models EAll none and EAll (some ⟨α, h⟩), whose structures are the same by definition; no hypothesis is added.",
+  "isEGeZeroManifold_EMod: by the index, 0 and θ > 0, 2π included. isEGeZeroManifold_of_sing_eq_empty: the lemma of PointTypes.",
+  "AUDIT-2’s probes compile on the new text: the case 2π with the axis kept, and E_α ⊔ E_β with two types, now for BTZType.HasType.",
+  "Header: true. The sentence on 2π and the axis is right, for IsMetricIsometry with both orientations and for automorphisms that keep the axis. The held row has no bold mark."
+ ],
+ "texts_read": [
+  "DEC-NNN: two definitions, plus (c) the induced structure on U, which is no choice. It says that 2π is not ruled and sends it to the author: right. No claim on what the author means.",
+  "if_yes: marks « α ≠ 2π » with « isometries » as DEC-NNN has it, and nothing else. After G1 the question states that sense, so one YES covers it.",
+  "Finding for the author (three items): true, each with its line; « smallest correction » is right.",
+  "Public notes: rows 1 to 3 say the essential in their first 600 characters; row 2 begins with « Not certified ». Row 4: G2.",
+  "All pairs of FINAL.json, if_yes after master_text included, applied to a copy in memory: each old string once, TOML and JSON parse."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "id": "G1",
+   "where": "FINAL.json, 7_registers, OQ row",
+   "what": "The question says that the printed corollary « is proved for every α ≥ 0 except 2π » and does not say for which isometries. For the metric alone it is false for every α, and a YES would mark the row with a sense the author was not shown. Also « a translation »: those along the axis are rotation-translations.",
+   "fix": "final_edits 1"
+  },
+  {
+   "severity": "minor",
+   "id": "G2",
+   "where": "FINAL.json, 2_curation, btzcor:manifold_smooth_manifold_singular",
+   "what": "The note begins with « no Lean yet », no longer true, and what is not proved comes after the first 600 characters.",
+   "fix": "final_edits 2"
+  }
+ ],
+ "final_edits": {
+  "note": "old and new are raw text of FINAL.json (escaped quotes included)",
+  "sha256_before": "9b17a447c49cb485915f26d6b1708ff68f3a75b8f2f888f863656b82ee6cb663",
+  "sha256_after": "8265de270ff0cc5cf4f33cc1324ea4622a7b467ec5d3726e6ad39c169eeb988e",
+  "edits": [
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/FINAL.json",
+    "old": "isom(E_α) is indeed the group of isometries of E_α » is proved for every α ≥ 0 except 2π, and is false at α = 2π, where E_{2π} is E and a translation of E is an isometry and not a rotation-translation. May « α ≠ 2π » be added at l.386? YES or NO. YES: the row is certified in this form,",
+    "new": "isom(E_α) is indeed the group of isometries of E_α », for isometries that keep the orientation and the time orientation (DEC-NNN), is proved for every α ≥ 0 except 2π, and is false at α = 2π, where E_{2π} is E and a space-like translation of E is such an isometry and not a rotation-translation. May « α ≠ 2π » be added at l.386? YES or NO. YES: the row is certified in this form, with this sense of « isometries »,",
+    "why": "G1"
+   },
+   {
+    "file": "lean-gx/campaign/T-btz-isom-family/FINAL.json",
+    "old": "notes = \\\"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-line-structure (atlas-team, 2026-11-28), audit AUDIT-1 minor. E₀ only, topological half of the second sentence, sorry-free: sing₀ is closed, equals the axis in every paper chart, and is a 1-manifold with an (ℝ,ℝ)-structure whose lines are second countable (GX.BTZLine.btz_line_structure). « closed 1-submanifold » read topologically. T-btz-isom-family (atlas-team): « smooth 3-manifold » is proved for every E_{≥0}-manifold (GX.IsomFamily.isManifold_eChartedSpace), for the smooth structure of DEC-NNN, and in every chart into E_α, α ≠ 2π, the singular locus is {r = 0} (GX.IsomFamily.IsEChart.mem_sing_iff). Not stated in Lean: that sing(M) and sing_α(M) are closed smooth 1-submanifolds, for E_{≥0}.\\\"",
+    "new": "notes = \\\"Partial. Proved for every E_{≥0}-manifold: « smooth 3-manifold » (GX.IsomFamily.isManifold_eChartedSpace), for the smooth structure of DEC-NNN; and in every chart into E_α, α ≠ 2π, the singular locus is {r = 0} (GX.IsomFamily.IsEChart.mem_sing_iff). Not stated in Lean: that sing(M) and sing_α(M) are closed smooth 1-submanifolds, for E_{≥0}. For E₀-manifolds only, topologically: sing₀ is closed, equals the axis in every paper chart, and is a 1-manifold with an (ℝ,ℝ)-structure whose lines are second countable (GX.BTZLine.btz_line_structure). T-btz-line-structure (atlas-team, 2026-11-28), audit AUDIT-1 minor; T-btz-isom-family (atlas-team), audits AUDIT-1, AUDIT-2. Sorry-free, standard axioms.\\\"",
+    "why": "G2"
+   }
+  ],
+  "effect": "changes registers/DECISIONS.md and curation.toml after application: the sha256 of these two in rehearsal are stale; no other pair of FINAL.json depends on the two texts"
+ },
+ "not_checked": [
+  "no lake build, no ledger, restate, register or atlas command; the rehearsal numbers of FINAL.json were not recomputed"
+ ],
+ "further_round_needed": false
+}
