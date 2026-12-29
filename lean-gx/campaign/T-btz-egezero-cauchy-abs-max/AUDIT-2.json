@@ -1,0 +1,233 @@
+{
+ "target": "T-btz-egezero-cauchy-abs-max",
+ "auditor_round": 2,
+ "independent": "text read before the Lean; AUDIT-1.json absent at the start and not read",
+ "verdict": "minor",
+ "own_statement": "For all A ⊂ ℝ₊ and all singular 𝕄-manifolds M (Hausdorff, second countable, not asked connected, l.261), each singular point of a type in A, globally hyperbolic, with a compact smooth spacelike Cauchy surface: [each embedding M → N that is an a.e. 𝕄-morphism, N a globally hyperbolic 𝔼_A-manifold, that sends Cauchy surfaces to Cauchy surfaces, is onto] iff [each embedding M → N that is an a.e. 𝕄-morphism, N a globally hyperbolic 𝔼_A-manifold, is an isomorphism]. N is any such manifold.",
+ "labels": [
+  {
+   "label": "btzprop:cauchy_abs_max",
+   "faithful": false,
+   "marked_correctly": true,
+   "verdict": "A",
+   "ruling": "DELEGABLE",
+   "statement_of_record": "GX.EGeZeroAbsMax.cauchy_abs_max_over; btzprop_cauchy_abs_max is its case M connected (isEAMaximalOver_iff)",
+   "notes": "False as printed, so no Lean statement can have its words; what can be certified is a corrected form. A = certify as a corrected form, by a delegated DEC row, with the finding on the row and an entry in restatements.toml. Unmarked and partial in the REPORT, which is right today.",
+   "answers": {
+    "what l.1044 means for N not connected": "The text allows it. L.261 defines a singular 𝕄-manifold as Hausdorff and second countable, no more; where connectedness is meant it is written (l.361 « with M connected »); and l.1056 assumes M and N connected « without loss of generality », so it takes them to be arbitrary before. Then φ an embedding has to be onto every N, the components that φ(M) does not meet included.",
+    "does the proposition hold as printed": "No. False as printed. M → M ⊔ 𝕄 is an embedding that is not onto, 𝕄 being an 𝔼_A-manifold for every A, so that (ii) fails for every globally hyperbolic M (false_of_isEAMaximalLetter), and (i) holds for some (exists_instance_true). So (i) ⇒ (ii) is false, and (ii) ⇒ (i) is true only because (ii) never holds. « Without loss of generality » is right for M ⊂ N, and wrong for N connected.",
+    "is one word enough": "No. With « N connected » at l.1044 and nothing said of M, l.1048 is still false: M = X ⊔ W, X connected and Cauchy-maximal, W connected and not. X fills every connected N in which M embeds, so W has no place, M embeds in no connected N and is 𝔼_A-maximal for want of targets; it is not Cauchy-maximal. Compiled, standard axioms: exists_counterexample_components in lean_edits. This time it is (ii) ⇒ (i), « by definition » (l.1055), that fails: a Cauchy extension of a disconnected M is disconnected. The right forms: M and N connected (l.1056), or each component of N meets φ(M), M arbitrary; for M connected they are the same (isEAMaximalOver_iff, compiled).",
+    "delegation or author": "Delegation. (1) The correction is the author's: DEC-125 (e), answer « Accept (a)–(g) », is on Prop 2.16 of brunswic2021cauchy, which is this very paper (DEC-208) and this very proposition: « for E₀ only (A = {0}), E_A-maximality among connected targets »; and l.1056 has it in print. (2) What is new is A arbitrary and M not connected. Both are generality (DEC-213): l.1044 is one definition for all A, the counterexample is the same for all A, and the component form gives back the author's for M connected. (3) Theorems serve every answer: connected N and M, btzprop_cauchy_abs_max; components, cauchy_abs_max_over; the letter, false_of_isEAMaximalLetter, and then the row is refuted, not open."
+   },
+   "other_sides": [
+    "DEC-125 (e) says « for E₀ only (A = {0}) » and is headed « gx §4 readings ». « For E₀ only » was the scope of the Lean of that day (DEC-116 (b)), not a condition for the reading; the clause on targets says E_A. DEC-361 (a) has the precedent: a correction of a definition holds whoever cites it.",
+    "DEC-213 leaves « corrections of mathematics » to the author. Here the author has made it, for the case A = {0}. If the master does not accept the step from {0} to A, the question is: « L.1044, 𝔼_A-maximal: may it be read with “φ(M) meets each connected component of N” (for M connected: N connected, as in your DEC-125 (e) for A = {0}), for every A? YES/NO ». Recommended: YES.",
+    "Another correction: keep every N and conclude that φ is an isomorphism onto a union of components of N. By hand it is the same: replace N by the components that φ(M) meets, an open, globally hyperbolic 𝔼_A-manifold."
+   ],
+   "readings": [
+    {
+     "reading": "globally hyperbolic: causal with compact diamonds, for M and N",
+     "ruling": "DEC-358, « wherever a row of papers/btz says it »; the row has to say so. Other side: l.224."
+    },
+    {
+     "reading": "Cauchy-compact: a compact set that meets each inextendible causal curve once, neither a hypersurface nor smooth nor spacelike",
+     "ruling": "none needed: a weaker hypothesis, implied by l.227"
+    },
+    {
+     "reading": "Cauchy-maximal: GX.E0Class.IsCauchyMaximal C A, one Cauchy surface is sent to one, targets among the 𝔼_A-manifolds, connected or not",
+     "ruling": "none needed: IsCauchyEmb.image gives each surface; isCauchyMaximal_iff_of_subset, the class A has no effect. Other side: extensions among all 𝔼_{≥0}-manifolds, the same by that theorem"
+    },
+    {
+     "reading": "« embeds » in the types is « embeds as an open subset »",
+     "ruling": "DEC-350"
+    },
+    {
+     "reading": "isomorphism: a homeomorphism, a.e. morphism in both directions; orientations kept, the group being Isom₀",
+     "ruling": "none needed; the same as onto (isIsom_of_surjective)"
+    },
+    {
+     "reading": "M in Type, targets of the equivalence in Type",
+     "ruling": "none needed; (i) ⇒ (ii) for every universe"
+    }
+   ],
+   "separation_attempts": [
+    "M empty: Cauchy-maximal and Cauchy-compact, not IsEAMaximal (∅ → N), IsEAMaximalOver: cauchy_abs_max_over holds, btzprop_cauchy_abs_max excludes it.",
+    "M with no singular point, any A: accepted by both.",
+    "A with 2π or negative numbers: no effect.",
+    "M not connected: separates IsEAMaximal from IsEAMaximalOver, compiled.",
+    "M not globally hyperbolic: no embedding in a globally hyperbolic N may exist, and then the letter of l.1044 holds: the docstring « No manifold satisfies it » is false."
+   ]
+  }
+ ],
+ "build": {
+  "ok": true,
+  "command": "taskset -c 18-19 lake env lean -DwarningAsError=true, on the copy with GXScaffold → GX",
+  "sorry": 0,
+  "axioms": "standard, on the 9 theorems of the REPORT and on the two added",
+  "sha256": "b6439c253e606c360c989d09b14f95558a7d0c42019f6a00494f8e0aca88700e",
+  "note": "the only « sorry » in the file is the word in the header"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json, findings[1] and questions[0]",
+   "what": "« The smallest correction is one word at l.1044 » is false for l.1048, which does not ask M connected. A YES to the question as written would leave a false row. The file itself states nothing false here, and the next sentence of the REPORT has the right condition: hence minor; it would be major if sent to the author.",
+   "fix": "report_edits; question on the components."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean:11-12, 50",
+   "what": "The header gives « targets connected » as the only reason for no mark; the checklist has « M connected » as ✓, while it is a hypothesis that l.1048 does not have, and needed in that form.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean:107",
+   "what": "« No manifold satisfies it »: only no globally hyperbolic one. The theorem asks it. A manifold that embeds in no globally hyperbolic N satisfies the letter.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean:34, 210, 356; REPORT.json findings[2]",
+   "what": "Line numbers of the text: 1278 for 1276, 1070 for 1073, 1064-1070 for 1069-1073.",
+   "fix": "lean_edits, report_edits"
+  }
+ ],
+ "findings_on_the_text": [
+  {
+   "lines": "1044, 1048-1052",
+   "what": "False as printed, see above. Smallest correction at l.1044 for all M: « for every a.e. 𝔼-morphism φ : M → N whose image meets every connected component of N »."
+  },
+  {
+   "lines": "1055",
+   "what": "« by definition » is right with l.1044 as printed (where it is empty) and with the component form (meets_of_cauchy), and wrong with « N connected » alone, for M not connected."
+  },
+  {
+   "lines": "1056",
+   "what": "« without loss of generality […] M and N are connected » is a loss for N; for M it is right once each component of N meets φ(M) (surjective_of_comp)."
+  },
+  {
+   "lines": "1064-1070",
+   "what": "O'Neill's Lemma 45 « as is » and the intersection number, on manifolds with singular lines, are asserted and not proved. Not an error found; the Lean goes by lemma K."
+  },
+  {
+   "lines": "1078-1081, 1095",
+   "what": "𝔼_{A*}-maximal has the same defect: with l.1044 as printed btzprop:abs_max is false for every M that satisfies its hypotheses. Same correction."
+  }
+ ],
+ "scope_check": {
+  "ok": true,
+  "note": "git status: nothing outside lean-gx/scaffold and the campaign directories of the running closers"
+ },
+ "name_checks": "no clash in lean-gx for GX.EGeZeroAbsMax; no public name starts with not_; header ends at character 5342 after the edits; IsCauchyMaximal and IsBTZMaximal are the definitions of record, no second one; IsCauchyCompact and IsEAMaximal have no older form in the printed class",
+ "instances": "exists_instance_true, exists_instance_false, exists_instance_components meet every hypothesis at once, A = {π}. No instance with a BTZ line, disclosed.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "Not marked: the\n  targets `N` of l.1044 are taken connected, as the proof does (l.1056); with the letter of l.1044 the row is false (`false_of_isEAMaximalLetter`).",
+   "new": "Not marked: `M`\n  and the targets `N` of l.1044 are taken connected, as the proof does (l.1056); with the letter of l.1044 the row is false (`false_of_isEAMaximalLetter`).\n  With `N` alone connected it is still false, for `M` not connected (`exists_counterexample_components`): then each component of `N` has to meet `φ(M)`,\n  which is the same for `M` connected (`isEAMaximalOver_iff`), and `cauchy_abs_max_over` has nothing on `M` that l.1048 does not have."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "**L.1044 to the letter**: no condition on the components of the targets. No manifold satisfies it",
+   "new": "**L.1044 to the letter**: no condition on the components of the targets. No globally hyperbolic manifold satisfies it"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "| `M` connected (l.1056) | ✓ carried in `btzprop_cauchy_abs_max`; not in `cauchy_abs_max_over` |",
+   "new": "| `M` not asked connected (l.1048), connected (l.1056) | ⚠ added in `btzprop_cauchy_abs_max`, needed there; not in `cauchy_abs_max_over` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "/-- **Cauchy-compact and Cauchy-maximal gives BTZ-maximal**",
+   "new": "/-- For `M` connected the two forms of `𝔼_A`-maximal are the same. -/\ntheorem isEAMaximalOver_iff [ConnectedSpace M] : IsEAMaximalOver.{0, w} M A ↔ IsEAMaximal.{0, w} M A := by\n  obtain ⟨m⟩ := (inferInstance : Nonempty M)\n  refine ⟨fun h N _ _ D φ hD hG hA hc hφ he => h N D φ hD hG hA (fun y => ?_) hφ he, fun h N _ _ D φ hD hG hA hm hφ he => h N D φ hD hG hA ?_ hφ he⟩\n  · exact ⟨φ m, by rw [PreconnectedSpace.connectedComponent_eq_univ]; trivial, m, rfl⟩\n  · have hu : connectedComponent (φ m) = univ := eq_univ_of_forall fun y => by\n      obtain ⟨z, hz, x, rfl⟩ := hm y\n      have h1 : φ x ∈ connectedComponent (φ m) := (isPreconnected_range he.continuous).subset_connectedComponent ⟨m, rfl⟩ ⟨x, rfl⟩\n      rw [connectedComponent_eq h1, ← connectedComponent_eq hz]; exact mem_connectedComponent\n    exact connectedSpace_iff_univ.2 (hu ▸ isConnected_connectedComponent)\n\n/-- **Cauchy-compact and Cauchy-maximal gives BTZ-maximal**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "* `false_of_isEAMaximalLetter`: no globally",
+   "new": "* `isEAMaximalOver_iff`: `IsEAMaximalOver` is `IsEAMaximal` for `M` connected; `exists_counterexample_components`: not for `M = X ⊔ W`, `X` Cauchy-maximal, `W` not,\n  which is `IsEAMaximal`, for `X` fills each connected target, and not Cauchy-maximal.\n* `false_of_isEAMaximalLetter`: no globally"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "end Instances",
+   "new": "/-- A manifold with its causality, to name families of two. -/\nstructure Piece where\n  /-- The points. -/\n  X : Type\n  /-- The topology. -/\n  [t : TopologicalSpace X]\n  /-- The singular structure. -/\n  [s : SingularGXStructure 𝐆 𝐗 X]\n  /-- The causality. -/\n  C : Causal.Causality X\n\nattribute [local instance] Piece.t Piece.s\n\n/-- The family `a, b`. -/\ndef twoPieces (a b : Piece) : Bool → Piece\n  | false => a\n  | true => b\n\n/-- **« `N` connected » is not enough when `M` is not connected**: `M = X ⊔ W`, `X` of `exists_instance_true` and `W` of `exists_instance_false`, is\n`IsEAMaximal`, since the image of `X` fills each connected target, and is not Cauchy-maximal. -/\ntheorem exists_counterexample_components : ∃ (M : Type) (_ : TopologicalSpace M) (_ : SingularGXStructure 𝐆 𝐗 M) (C : Causal.Causality M), IsSpacetime C ∧\n    ¬ ConnectedSpace M ∧ C.GloballyHyperbolic ∧ IsCauchyCompact C ∧ BTZType.IsEManifold M {π} ∧\n      IsEAMaximal.{0, 0} M {π} ∧ ¬ IsCauchyMaximal C {π} := by\n  obtain ⟨X, _, _, CX, hX, hXc, hXG, ⟨SX, hSX, hSXc⟩, hXA, -, -, hXm, -⟩ := exists_instance_true\n  obtain ⟨W, _, _, CW, hW, hWc, hWG, ⟨SW, hSW, hSWc⟩, hWA, -, hWm, -⟩ := exists_instance_false\n  unfold IsCauchyMaximal at hWm\n  push Not at hWm\n  obtain ⟨N, _, _, DN, ψ, hN, hNA, hψ, hns⟩ := hWm\n  obtain ⟨p, hp0⟩ : ∃ p : Bool → Piece, p = twoPieces ⟨W, CW⟩ ⟨X, CX⟩ := ⟨_, rfl⟩\n  obtain ⟨r, hr0⟩ : ∃ r : Bool → Piece, r = twoPieces ⟨N, DN⟩ ⟨X, CX⟩ := ⟨_, rfl⟩\n  have hid : IsCauchyEmb CX CX (id : X → X) := by\n    refine ⟨hXG, hXG, isAEMorphism_id, IsOpenEmbedding.id, SX, hSX, by rwa [image_id]⟩\n  have hf' : ∀ b, ∃ f : (p b).X → (r b).X, IsCauchyEmb (p b).C (r b).C f := by\n    subst hp0 hr0; rintro (_ | _); exacts [⟨ψ, hψ⟩, ⟨id, hid⟩]\n  have hns' : ∃ f : (p false).X → (r false).X, IsCauchyEmb (p false).C (r false).C f ∧ ¬ Surjective f := by\n    subst hp0 hr0; exact ⟨ψ, hψ, hns⟩\n  obtain ⟨f0, hf0, hns0⟩ := hns'\n  obtain ⟨f1, hf1⟩ := hf' true\n  obtain ⟨f, hf, hns⟩ : ∃ f : ∀ b, (p b).X → (r b).X, (∀ b, IsCauchyEmb (p b).C (r b).C (f b)) ∧ ¬ Surjective (f false) :=\n    ⟨fun b => match b with | false => f0 | true => f1, by rintro (_ | _); exacts [hf0, hf1], hns0⟩\n  have hNc : ConnectedSpace N := hψ.connectedSpace hN\n  have hpc : ∀ b, ConnectedSpace (p b).X := by subst hp0 hr0; rintro (_ | _); exacts [hWc, hXc]\n  have hrc : ∀ b, ConnectedSpace (r b).X := by subst hp0 hr0; rintro (_ | _); exacts [hNc, hXc]\n  have hp : ∀ b, IsSpacetime (p b).C := by subst hp0 hr0; rintro (_ | _); exacts [hW, hX]\n  have hr : ∀ b, IsSpacetime (r b).C := by subst hp0 hr0; rintro (_ | _); exacts [hN, hX]\n  have hpG : ∀ b, (p b).C.GloballyHyperbolic := by subst hp0 hr0; rintro (_ | _); exacts [hWG, hXG]\n  have hpA : ∀ b, BTZType.IsEManifold (p b).X {π} := by subst hp0 hr0; rintro (_ | _); exacts [hWA, hXA]\n  have hpS : ∀ b, ∃ S : Set (p b).X, (p b).C.IsCauchySurface S ∧ IsCompact S := by\n    subst hp0 hr0; rintro (_ | _); exacts [⟨SW, hSW, hSWc⟩, ⟨SX, hSX, hSXc⟩]\n  choose S hS hSc using hpS\n  obtain ⟨s, D, hP⟩ := Causal.SingularComponents.exists_sum (J := Bool) (X := fun b => (p b).X) (CX := fun b => (p b).C)\n    fun b => (isSpacetime_iff_isMassManifold.1 (hp b)).space\n  letI : SingularGXStructure 𝐆 𝐗 (Σ b : Bool, (p b).X) := (strEquiv 𝐆 𝐗 _).symm s\n  have hD : IsSpacetime D := isSpacetime_iff_isMassManifold.2 hP.manifold\n  have hGD : D.GloballyHyperbolic := hP.globallyHyperbolic_iff.2 hpG\n  have hmor : ∀ j : Bool, IsAEMorphism 𝐆 𝐗 (@Sigma.mk Bool (fun b => (p b).X) j) := fun j =>\n    (isAEMorphism_iff_causal (f := (@Sigma.mk Bool (fun b => (p b).X) j))).2 (hP.mor j)\n  have hAD : BTZType.IsEManifold (Σ b : Bool, (p b).X) {π} := by\n    rintro ⟨j, y⟩ hy\n    obtain ⟨α, hα, h2⟩ := hpA j y ((Set.ext_iff.1 ((hmor j).preimage_reg_sing (IsOpenEmbedding.sigmaMk).isLocalHomeomorph).2 y).1 hy)\n    exact ⟨α, hα, hasType_image (hmor j) IsOpenEmbedding.sigmaMk h2⟩\n  have hc : IsCauchyCompact D := by\n    refine ⟨⋃ j : Bool, Sigma.mk j '' S j, hP.isCauchySurface_iff.2 fun j => ?_, isCompact_iUnion fun j => (hSc j).image continuous_sigmaMk⟩\n    convert hS j\n    ext y\n    simp only [mem_preimage, mem_iUnion, mem_image]\n    constructor\n    · rintro ⟨i, z, hz, h⟩; cases h; exact hz\n    · intro h; exact ⟨j, y, h, rfl⟩\n  have hXm' : IsEAMaximal.{0, 0} (p true).X {π} := by subst hp0; exact hXm\n  obtain ⟨w⟩ := (hpc false).toNonempty\n  obtain ⟨x0⟩ := (hpc true).toNonempty\n  refine ⟨_, _, _, D, hD, fun h => ?_, hGD, hc, hAD, ?_, fun hm => ?_⟩\n  · have h1 : IsClopen (range (@Sigma.mk Bool (fun b => (p b).X) true)) := isClopen_range_sigmaMk\n    rcases isClopen_iff.1 h1 with h2 | h2\n    · exact (range_eq_empty_iff.1 h2).false x0\n    · obtain ⟨y, hy⟩ : (⟨false, w⟩ : Σ b : Bool, (p b).X) ∈ range (Sigma.mk true) := by rw [h2]; trivial\n      cases hy\n  · intro N' _ _ D' φ hD' hG' hA' hN'c hφ he\n    exfalso\n    haveI := (hp true).isEManifold.locallyConnectedSpace\n    have h1 := (hXm' N' D' (φ ∘ Sigma.mk (β := fun b => (p b).X) true) hD' hG' hA' hN'c (hφ.comp (hmor true)) (he.comp IsOpenEmbedding.sigmaMk.isEmbedding)).surjective\n    obtain ⟨x, hx⟩ := h1 (φ ⟨false, w⟩)\n    have := he.injective hx\n    cases this\n  · have hm' := (isCauchyMaximal_iff_isCauchyMax hD hAD).1 hm\n    obtain ⟨Q, _, s', DQ, e', φ, hQ, hφ⟩ := Causal.SingularComponents.exists_sum_map hP (Y := fun b => (r b).X) (DY := fun b => (r b).C)\n      (fun b => (isSpacetime_iff_isMassManifold.1 (hr b)).space) (f := f) fun b => ⟨isAEMorphism_iff_causal.1 (hf b).3, (hf b).4.injective⟩\n    have hs := hm' Q DQ φ hQ.manifold ((hP.isCauchy_iff hQ hφ).2 fun b => (isCauchyEmb_iff_isMassCauchyEmbedding (hp b) (hr b)).1 (hf b))\n    refine hns fun y => ?_\n    obtain ⟨m, hmm⟩ := hs (e' false y)\n    obtain ⟨j, x, rfl⟩ := hP.cover m\n    rw [hφ] at hmm\n    obtain rfl := hQ.disj _ _ _ _ hmm\n    exact ⟨x, hQ.inj _ hmm⟩\n\nend Instances"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "gives BTZ-maximal (l.1273), used at l.1276.",
+   "new": "gives BTZ-maximal (l.1273), used at l.1278."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "(used at l.1276)",
+   "new": "(used at l.1278)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean",
+   "old": "(l.1056–1073)",
+   "new": "(l.1056–1070)"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "The smallest correction is one word at l.1044: « for every connected globally hyperbolic 𝔼_A-manifold N ». For M not connected the right condition is that each component of N meets φ(M).",
+   "new": "The word « connected » before N at l.1044 is enough only if M is connected too: for M = X ⊔ W, X Cauchy-maximal and W not, the proposition is still false (exists_counterexample_components). The correction that serves every M of l.1048 is « for every globally hyperbolic 𝔼_A-manifold N and every φ whose image meets each connected component of N »; for M connected it says that N is connected (isEAMaximalOver_iff)."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "L.1069-1073: the text",
+   "new": "L.1064-1070: the text"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "May « connected » be added to N in the definition of 𝔼_A-maximal, l.1044, YES or NO? Reading taken: YES, as l.1056 and DEC-125 (e). The statement for M not connected is proved beside it.",
+   "new": "May 𝔼_A-maximal, l.1044, be read with « φ(M) meets each connected component of N », YES or NO? For M connected it is « N connected », as l.1056 and DEC-125 (e) have it. Recommended: YES; delegable, see AUDIT-2.json."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "Status is partial for the word « connected » only; DEC-125 (e) covers A = {0}, so the master decides whether it extends.",
+   "new": "Status is partial for the condition on the components of N only; DEC-125 (e) covers A = {0}, so the master decides whether it extends."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "GX.EGeZeroAbsMax.exists_instance_components\"\n   ],",
+   "new": "GX.EGeZeroAbsMax.exists_instance_components\",\n    \"GX.EGeZeroAbsMax.isEAMaximalOver_iff\",\n    \"GX.EGeZeroAbsMax.exists_counterexample_components\"\n   ],"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "b6439c253e606c360c989d09b14f95558a7d0c42019f6a00494f8e0aca88700e",
+   "new": "37abe3c7310b51048e7164bae968c246f56a448782507a7cb4dbe4779384a9e4"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json",
+   "old": "\"paper\": \"M connected (l.1056)\",\n     \"here\": \"carried\"",
+   "new": "\"paper\": \"M connected (l.1056; not in l.1048)\",\n     \"here\": \"added\""
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean": "b6439c253e606c360c989d09b14f95558a7d0c42019f6a00494f8e0aca88700e",
+   "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json": "b6c9458f9d3a99227101ecb548df3d6b07c21a97c187e08bf4cd7c10b9720b14"
+  },
+  "after": {
+   "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAbsMax.lean": "37abe3c7310b51048e7164bae968c246f56a448782507a7cb4dbe4779384a9e4",
+   "lean-gx/campaign/T-btz-egezero-cauchy-abs-max/REPORT.json": "4c3f65fac515ac92748b7a3cdb84815c0a623292a13bdf6b2ca663eb417ca1d9"
+  }
+ },
+ "dec_row_text": "btz § 2.3, btzprop:cauchy_abs_max (l.1048–1052) and the definition of 𝔼_A-maximal (l.1044), after T-btz-egezero-cauchy-abs-max (GX/BTZ/EGeZeroAbsMax.lean); DEC-125 (e), DEC-350 and DEC-358 are kept: (a) with l.1044 as printed, where N is any globally hyperbolic 𝔼_A-manifold, no globally hyperbolic M is 𝔼_A-maximal, M → M ⊔ 𝕄 being an embedding, and the proposition is false as printed, theorems (GX.EGeZeroAbsMax.false_of_isEAMaximalLetter, exists_instance_true). The author has corrected it for A = {0}: DEC-125 (e), « E_A-maximality among connected targets », as l.1056 assumes; brunswic2021cauchy is this paper (DEC-208): facts. The choice, on grounds of generality, is the same correction for every A, and, for M not connected, that φ(M) meets each connected component of N (GX.EGeZeroAbsMax.IsEAMaximalOver); for M connected this is « N connected », a theorem (isEAMaximalOver_iff). The other side: DEC-125 (e) is « for E₀ only » and a ruling on gx; that was the scope of the Lean of that day, and the definition is one for all A. « N connected » alone, M not connected, leaves the proposition false, a theorem (exists_counterexample_components). What is certified is a corrected form, and the finding stays on the row; (b) « globally hyperbolic » is as in DEC-358; « Cauchy-compact » is a compact Cauchy surface, weaker than l.227: no choice; (c) the same definition is to be used for l.1078; nothing else is ruled on that row. The statement of record is GX.EGeZeroAbsMax.cauchy_abs_max_over, with btzprop_cauchy_abs_max for M connected",
+ "master_text": {
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "then M is E_A-maximal by T-btz-egezero-cauchy-abs-max. SIZE [c]: 600 to 900 lines",
+    "new": "then M is E_A-maximal by T-btz-egezero-cauchy-abs-max (GX.EGeZeroAbsMax.isEAMaximalOver_of_isCauchyMaximal). « E_{A*}-maximal » needs the same correction as l.1044: with N arbitrary it is false for each M (GX.EGeZeroAbsMax.false_of_isEAMaximalLetter); state it with GX.EGeZeroAbsMax.IsEAMaximalOver, M connected or not. SIZE [c]: 600 to 900 lines"
+   }
+  ],
+  "note": "Graduation and if_certified pairs are round 1's. If the row is certified: the finding must say « false as printed », with refutation GX.EGeZeroAbsMax.false_of_isEAMaximalLetter, and restate.py seed btz has to go in the same commit."
+ },
+ "further_round_needed": {
+  "needed": true,
+  "reason": "Only for the Lean of lean_edits, written by this auditor: isEAMaximalOver_iff, Piece, twoPieces, exists_counterexample_components. The existing statements need no other reader."
+ }
+}

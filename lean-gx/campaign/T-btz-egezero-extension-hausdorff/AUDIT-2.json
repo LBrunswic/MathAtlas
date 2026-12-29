@@ -1,0 +1,152 @@
+{
+ "target": "T-btz-egezero-extension-hausdorff",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "independence": "AUDIT-1.json was not in the directory when this audit read it, and was not read.",
+ "labels": [
+  {
+   "label": "btzlem:extension_hausdorff",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE; no new DEC row needed: DEC-350, DEC-355 (a), DEC-358 cover the definitional choices, and the other choices have no effect",
+   "notes": "Own statement written first, from l.941–953, l.224, l.261–273 and l.325, then compared: no hypothesis added, none dropped, the conclusion is the printed one and more. The row in the words of l.224 and for any push-out square in Top, not only the model Gluing, follows from exists_glued: compiled (probe_224).",
+   "readings": [
+    {
+     "what": "« globally hyperbolic » (hypothesis on M₂)",
+     "chosen": "causal with compact diamonds, for the natural causality of M₂, which is unique",
+     "other_side": "l.224, a hypersurface met exactly once by each inextendible causal curve. Equivalent on E_{≥0}-manifolds by gh_iff, in the scaffold of lean-causal (OQ-202). A row certified has to say it is not in the words of l.224.",
+     "ruling": "DEC-358, which is for every row of papers/btz"
+    },
+    {
+     "what": "« M₃ is a E_{≥0}-manifold »: which structure",
+     "chosen": "the one for which π₁ and π₂ are a.e. morphisms, proved to exist and to be unique",
+     "other_side": "only that some structure exists: weaker, and implied",
+     "ruling": "none needed"
+    },
+    {
+     "what": "« pushforward in the category of topological space »",
+     "chosen": "push-out: the quotient of M₁ ⊔ M₂ by i(m) ∼ j(m), quotient topology, universal property proved",
+     "other_side": "none found; any other push-out is homeomorphic (probe)",
+     "ruling": "none needed"
+    },
+    {
+     "what": "« embedding »",
+     "chosen": "homeomorphism onto the image, for i and j; both also a.e. morphisms, as printed",
+     "other_side": "injective, or open: the same, by isEmbedding_iff_injective",
+     "ruling": "none needed"
+    },
+    {
+     "what": "connectedness",
+     "chosen": "not asked",
+     "other_side": "M₀, M₁, M₂ connected: a case; M₃ is then connected if M₀ is not empty (probe)",
+     "ruling": "none needed"
+    },
+    {
+     "what": "« of type α », sing_0",
+     "chosen": "open neighbourhood that embeds as an open subset; singular points of type 0",
+     "other_side": "see the rulings",
+     "ruling": "DEC-350, DEC-355 (a)"
+    }
+   ],
+   "separation_attempts": "M₀ empty: then M₁ is empty, because reg(M₁) is dense and lies in i(M₀), and M₃ = M₂: true. i onto: M₃ = M₂. sing_0(M₂) empty, the use of l.1078: M₀ = reg_{>0}(M₁) up to isomorphism, covered. Regular M₂ points where the limit q' falls: covered by the chart in E_{2π}. No object separates the two statements."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard (11 declarations printed: the nine of the REPORT, with rel_range_iff and index_eq_none)",
+  "how": "copy renamed GXScaffold → GX, lake env lean -DwarningAsError=true; module docstring ends at character 4810; no public name starts with not_; no other namespace GX.EGeZeroGluing in the package"
+ },
+ "scope": "the closer's untracked files are the Lean file and the campaign directory; the other untracked files of lean-gx belong to T-btz-egezero-cauchy-abs-max and T-btz-egezero-add-param",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/btz/legacy/labeled/BTZ_1.tex:979-982; REPORT.json findings",
+   "what": "A gap of the printed proof is missing from the REPORT. l.979–982: the case p ∈ i(M₀) is not set apart. The chart of p in E_0 and « W is the regular part of a neighbourhood of some point of sing(E_0) » suppose that p is a BTZ point: a massive p has no chart in E_0, and for a regular p, W may contain no loop about the axis. The repair is one line: if p = i(m), then q = j(m) by continuity, M_2 being Hausdorff; if not, p is a BTZ point, since i is a BTZ-extension. The Lean does this (mem_graph_of_mem_closure). So « correct in substance » stands, but the gap has to be listed.",
+   "fix": "report_edits, and paper_findings of the row"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroGluing.lean:21",
+   "what": "« the printed one but for the loop »: the proof also adds the case p ∈ i(M₀), as above.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, target's evidence",
+   "what": "« which says nothing for α = 2πm » is false for l.982, as the REPORT says: the loop there comes from E_0. Checked by hand: its holonomy is a non trivial power of a parabolic; a loop of reg(E_α), α > 0, has for holonomy a power of the rotation of angle α.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "findings_of_report_checked": "l.944, 955, 963, 970, 979–983 read in the text: all true. doubled_line_nonHausdorff: for M globally hyperbolic with a BTZ point, all the other hypotheses hold (isBTZEmbedding_regPos), so the claim that the hypothesis on sing_0 cannot be left out is right. Whether global hyperbolicity is needed: no claim is made, and none is made here.",
+ "instance": "exists_instance meets every hypothesis at once, i and j not onto, M₀ and M₂ with BTZ points, M₂ with massive points; not vacuous",
+ "probe_224": {
+  "how": "appended to the renamed copy, with import CausalScaffold.SingularBTZMaximalPaper; LEAN_PATH = lean-causal/.lake/build/lib/lean before that of lean-gx (the pinned Causal sources are identical to those of the hub, by diff). audit_row and audit_connected: standard axioms.",
+  "source": "namespace AuditProbe\nopen Set Topology TopologicalSpace GX GX.EGeZeroGluing GX.EGeZeroBridge GX.EGeZeroExtensions GX.SingSubmanifold\nattribute [local instance] btzE0Structure causalStr\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\nuniverse u v w\n\n/-- l.224 : a Cauchy surface, for the natural causality. -/\ndef GH224 (M : EGeZeroMfd.{u}) : Prop := ∃ C : Causal.Causality M, IsSpacetime C ∧ ∃ S : Set M, C.IsCauchySurface S\n\n/-- The auditor's own form: a commutative square in Top with the universal property among all spaces of the universe, not the model `Gluing`. -/\nstructure IsPO {A : Type u} {X Y Z : Type u} [TopologicalSpace A] [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]\n    (i : A → X) (j : A → Y) (a : X → Z) (b : Y → Z) : Prop where\n  ca : Continuous a\n  cb : Continuous b\n  comm : a ∘ i = b ∘ j\n  univ : ∀ (T : Type u) [TopologicalSpace T] (f : X → T) (g : Y → T), Continuous f → Continuous g → f ∘ i = g ∘ j →\n    ∃! h : Z → T, Continuous h ∧ h ∘ a = f ∧ h ∘ b = g\n\ntheorem gh_of_224 {M : EGeZeroMfd.{u}} (h : GH224 M) : ∃ C : Causal.Causality M, IsSpacetime C ∧ C.GloballyHyperbolic := by\n  obtain ⟨C, hC, S, hS⟩ := h\n  exact ⟨C, hC, (Causal.SingularBTZMaximalPaper.gh_iff (isSpacetime_iff.1 hC).2.2.2.2).2 ⟨S, hS⟩⟩\n\ntheorem audit_row {M₀ M₁ M₂ : EGeZeroMfd.{u}} {i : M₀ → M₁} {j : M₀ → M₂}\n    (hi : IsEmbedding i ∧ IsAEMorphism 𝐆 𝐗 i ∧ ∀ y, y ∉ range i → y ∈ Sing 𝐆 𝐗 M₁ ∧ BTZType.HasType 0 y)\n    (hj : IsEmbedding j) (hja : IsAEMorphism 𝐆 𝐗 j) (hG : GH224 M₂)\n    (h0 : {y : M₂ | y ∈ Sing 𝐆 𝐗 M₂ ∧ BTZType.HasType 0 y} = j '' {x : M₀ | x ∈ Sing 𝐆 𝐗 M₀ ∧ BTZType.HasType 0 x})\n    {Z : Type u} [TopologicalSpace Z] {a : M₁ → Z} {b : M₂ → Z} (hZ : IsPO i j a b) :\n    ∃ (M₃ : EGeZeroMfd.{u}) (e : Z ≃ₜ M₃), IsOpenEmbedding (e ∘ a) ∧ IsAEMorphism 𝐆 𝐗 (e ∘ a) ∧ IsOpenEmbedding (e ∘ b) ∧ IsAEMorphism 𝐆 𝐗 (e ∘ b) := by\n  obtain ⟨C, hC, hG⟩ := gh_of_224 hG\n  obtain ⟨M₃, e, ⟨h1, h2⟩, h3⟩ := exists_glued (i := i) (j := j) ⟨hi.1, hi.2.1, fun y hy => hi.2.2 y hy⟩ hj hja hC hG h0\n  have hw : a ∘ i = b ∘ j := hZ.comm\n  obtain ⟨f, ⟨hf, hf1, hf2⟩, -⟩ := existsUnique_desc hZ.ca hZ.cb hw\n  obtain ⟨g, ⟨hg, hg1, hg2⟩, -⟩ := hZ.univ (Causal.Gluing i j) (Causal.Gluing.ι₁ i j) (Causal.Gluing.ι₂ i j)\n    Causal.Gluing.continuous_ι₁ Causal.Gluing.continuous_ι₂ (funext Causal.Gluing.ι₁_j₁)\n  have hfg : f ∘ g = id := by\n    obtain ⟨_, -, hu⟩ := hZ.univ Z a b hZ.ca hZ.cb hw\n    exact (hu _ ⟨hf.comp hg, by rw [Function.comp_assoc, hg1, hf1], by rw [Function.comp_assoc, hg2, hf2]⟩).trans (hu _ ⟨continuous_id, rfl, rfl⟩).symm\n  have hgf : g ∘ f = id := by\n    funext t\n    rcases Causal.Gluing.exists_ι t with ⟨x, rfl⟩ | ⟨y, rfl⟩\n    · exact (congrArg g (congrFun hf1 x)).trans (congrFun hg1 x)\n    · exact (congrArg g (congrFun hf2 y)).trans (congrFun hg2 y)\n  let k : Z ≃ₜ Causal.Gluing i j := ⟨⟨g, f, congrFun hfg, congrFun hgf⟩, hg, hf⟩\n  have ka : (k.trans e) ∘ a = e ∘ Causal.Gluing.ι₁ i j := by rw [← hg1]; rfl\n  have kb : (k.trans e) ∘ b = e ∘ Causal.Gluing.ι₂ i j := by rw [← hg2]; rfl\n  exact ⟨M₃, k.trans e, ka ▸ h1, ka ▸ h2, kb ▸ h3.isOpenEmbedding, kb ▸ h3.2⟩\n\n/-- the word « connected » added on the three spaces : `M₃` is connected. -/\ntheorem audit_connected {A : Type u} {X : Type v} {Y : Type w} [TopologicalSpace X] [TopologicalSpace Y] [ConnectedSpace X] [ConnectedSpace Y]\n    [Nonempty A] (i : A → X) (j : A → Y) : ConnectedSpace (Causal.Gluing i j) := by\n  obtain ⟨a⟩ := ‹Nonempty A›\n  refine connectedSpace_iff_univ.2 ?_\n  have h : (univ : Set (Causal.Gluing i j)) = range (Causal.Gluing.ι₁ i j) ∪ range (Causal.Gluing.ι₂ i j) :=\n    (eq_univ_of_forall fun t => (Causal.Gluing.exists_ι t).imp (fun ⟨x, h⟩ => ⟨x, h⟩) fun ⟨x, h⟩ => ⟨x, h⟩).symm\n  rw [h]\n  exact IsConnected.union ⟨_, mem_range_self (i a), Causal.Gluing.ι₁_j₁ a ▸ mem_range_self (j a)⟩ (isConnected_range Causal.Gluing.continuous_ι₁)\n    (isConnected_range Causal.Gluing.continuous_ι₂)\n#print axioms audit_row\n#print axioms audit_connected\nend AuditProbe\n"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroGluing.lean",
+   "old": "**The proof** is the printed one but for the loop. ",
+   "new": "**The proof** is the printed one but for the loop and for the case `p ∈ i(M₀)`, which the text does not set apart. "
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-extension-hausdorff/REPORT.json",
+   "old": "    \"l.955: « it is sufficient to prove M₃ is Hausdorff »",
+   "new": "    \"l.979–982: the case p ∈ i(M₀) is not set apart. The chart of p in E_0 and « W is the regular part of a neighbourhood of some point of sing(E_0) » suppose that p is a BTZ point: a massive p has no chart in E_0, and for a regular p, W may contain no loop about the axis. The repair is one line: if p = i(m), then q = j(m) by continuity, M_2 being Hausdorff; if not, p is a BTZ point, since i is a BTZ-extension. The Lean does this (mem_graph_of_mem_closure).\",\n    \"l.955: « it is sufficient to prove M₃ is Hausdorff »"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroGluing.lean": {
+   "before": "1337ec863c8bc1b52dbd9934b5996c196ff4ff9999c939b8d0edc2fdded466ca",
+   "after": "7f4c700d1fd8cd07f062c4aad83e1fe229a8a1494e489fa1fb7259c0d8677098"
+  },
+  "lean-gx/campaign/T-btz-egezero-extension-hausdorff/REPORT.json": {
+   "before": "eb29ff5a05710101a5efb6601d655d1cfebfb8f8ed5099b15a74e8671cd66cdd",
+   "after_report_edits_only": "cff01c16539411ac77c3c01453a9a03cace81ea886c6692290a0bfd975ffd679",
+   "note": "the sha256 of the Lean file inside REPORT.json is to be updated too, after the Lean edit"
+  }
+ },
+ "master_text": {
+  "2_curation": [],
+  "3_import": "import GX.BTZ.EGeZeroGluing",
+  "4_strict_docstrings": [],
+  "5_kb": [],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "This replaces the loop of l.982, which says nothing for α = 2πm (as in the findings of btzprop:isom_strong): a finding.",
+    "new": "This replaces the loop of l.982, which is correct, for α = 2πm too: here the loop comes from E₀ and has a non trivial parabolic holonomy; the objection in the findings of btzprop:isom_strong concerns a massive source."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "M̄ = M ⊔ N by T-btz-egezero-extension-hausdorff;",
+    "new": "M̄ = M ⊔ N by GX.EGeZeroGluing.exists_glued (M₁ = M, M₂ = N, M₀ = reg_{>0}(M); N has no BTZ point), relations on the two images by GX.EGeZeroGluing.rel_range_iff;"
+   }
+  ],
+  "6_result": "GX.EGeZeroGluing.btzlem_extension_hausdorff and exists_glued: the lemma of l.941 as printed, for every E_{≥0}-manifold; the title is right as it stands."
+ },
+ "if_certified": {
+  "bold": [
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroGluing.lean (after graduation)",
+    "old": "* `btzlem:extension_hausdorff` — l.941–953",
+    "new": "* **`btzlem:extension_hausdorff`** — l.941–953"
+   }
+  ],
+  "curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzlem:extension_hausdorff\"\nextra_lean_files = [\"GX/BTZ/AbsMax.lean\"]\ndecls = [\"GX.E0AbsMax.lem_extension_hausdorff\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-egezero-extension-hausdorff: the Lean has only the case that Prop 2.17 of brunswic2021cauchy uses\"\nnotes = \"T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B21 row, marked there as brunswic2021cauchy:lem:extension_hausdorff when they were gx's cited results (DEC-23), partial (only the case Prop 2.17 uses) for E₀-manifolds. Partial here because the paper states it for E_{≥0}-manifolds: Lean narrower than the paper is never its anchor.\"",
+    "new": "label = \"btzlem:extension_hausdorff\"\nextra_lean_files = [\"GX/BTZ/EGeZeroGluing.lean\", \"GX/BTZ/EGeZeroExtensions.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/AbsMax.lean\"]\ndecls = [\"GX.EGeZeroGluing.btzlem_extension_hausdorff\", \"GX.EGeZeroGluing.exists_glued\", \"GX.EGeZeroGluing.existsUnique_desc\", \"GX.EGeZeroGluing.mem_graph_of_mem_closure\", \"GX.EGeZeroGluing.exists_structure\", \"GX.EGeZeroGluing.structure_unique\", \"GX.EGeZeroGluing.rel_range_iff\", \"GX.EGeZeroGluing.exists_opens\", \"GX.EGeZeroGluing.exists_instance\", \"GX.EGeZeroGluing.doubled_line_nonHausdorff\", \"GX.EGeZeroExtensions.IsBTZEmbedding\", \"GX.EGeZeroExtensions.EGeZeroMfd\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.E0AbsMax.lem_extension_hausdorff\"]\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive particles included, connected or not: GX.EGeZeroGluing.btzlem_extension_hausdorff (GX/BTZ/EGeZeroGluing.lean). For i : M₀ → M₁ a BTZ-extension and j : M₀ → M₂ an embedding that is an a.e. E-morphism, M₂ globally hyperbolic with sing_0(M₂) = j(sing_0(M₀)), the space M₃ = (M₁ ⊔ M₂)/M₀ is Hausdorff and second countable and has a singular E-structure whose singular points have a type α ≥ 0. The text does not say which structure; it is the one for which π₁ and π₂ are a.e. morphisms, and there is only one. π₁ and π₂ are open embeddings, the diagram commutes, and M₃ is the push-out in topological spaces (existsUnique_desc). As an E_{≥0}-manifold, with π₂ a BTZ-extension: exists_glued. Nothing is asked of the causality of M₀ and M₁, as printed. « Globally hyperbolic » is causal with compact diamonds, the sense of record (DEC-358), not the words of l.224; the two are equivalent for these manifolds (Causal.SingularBTZMaximalPaper.gh_iff, in the scaffold of lean-causal, no sorry, on files that wait on OQ-202), and there the lemma in the words of l.224 compiles too (lean-gx/campaign/T-btz-egezero-extension-hausdorff/AUDIT-2.json, probe_224). « Of type α » is as in DEC-350, « singular of type 0 » as in DEC-355 (a). The proof is the printed one, with btzprop:isom_strong in place of the loop of l.982. The hypothesis on sing_0(M₂) cannot be left out (doubled_line_nonHausdorff). Instance of all the hypotheses, i and j not onto, with BTZ points and massive points: exists_instance. For E₀-manifolds with M₂ flat: GX.E0AbsMax.lem_extension_hausdorff. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.979–982: the case p ∈ i(M_0) is not set apart. The chart of p in E_0 and « W is the regular part of a neighbourhood of some point of sing(E_0) » suppose that p is a BTZ point: a massive p has no chart in E_0, and for a regular p, W may contain no loop about the axis. The repair is one line: if p = i(m), then q = j(m) by continuity, M_2 being Hausdorff; if not, p is a BTZ point, since i is a BTZ-extension. The Lean does this (mem_graph_of_mem_closure).\", \"BTZ_1.tex l.979, l.982–983, a small gap: « α = 0 and q' ∈ sing_0(M_2) » does not follow from a chart of q' in E_0 when q' is a regular point, since a regular point also has a neighbourhood that embeds in E_0. Take a chart in E_{2π} at a regular q': then α = 0 is excluded there. The argument by the loop is then correct, for α = 2πm too: the loop comes from E_0 and has a non trivial parabolic holonomy, and the loops of reg(E_α), α > 0, have an elliptic or trivial one.\", \"BTZ_1.tex l.955: « it is sufficient to prove M_3 is Hausdorff » leaves unsaid the singular structure of M_3; it exists and is the only one for which π_1 and π_2 are a.e. morphisms (GX.EGeZeroGluing.exists_structure, structure_unique).\", \"BTZ_1.tex, misprints: l.944 « pushforward » for « push-out »; l.955, a parenthesis is missing after sing_0(M_0); l.963 « et »; l.970, the first « = » is « ⊂ », as l.965 has it for p; l.983 « sing_0(j(M_0)) » for « j(sing_0(M_0)) ».\"]"
+   }
+  ],
+  "dec": null
+ },
+ "rehearsal": "each old string occurs once; the edited REPORT, curation and roadmap parse. The ledger build, roadmap.py and restate checks were not run on a copy.",
+ "further_round_needed": false,
+ "further_round_reason": "the edits are one sentence of a docstring and one finding; no Lean was changed"
+}
