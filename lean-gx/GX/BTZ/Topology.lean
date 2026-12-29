@@ -1,4 +1,5 @@
 import GX.BTZ.Model
+import GX.BTZ.CausalityGlues
 
 /-!
 # `GX.BTZ.Topology` — the BTZ topology on `J⁺(Δ)` and the quotient chart `D̄ : 𝔼₀ ≅ Γ\J⁺(Δ)`
@@ -1716,6 +1717,19 @@ theorem btzJ_mem_genSet_of_ray_le {p r m : Causal.Minkowski 2} (hp : p ∈ btzLi
     congr 2
     ext <;> simp [nullU, ← hb, hc]
 
+/-- No point of `J⁺(Δ)` is chronologically before a point of `Δ`. -/
+theorem btzJ_lt_line_false {m r : Causal.Minkowski 2} (hm : m ∈ btzJplus x₀) (hr : r ∈ btzLine x₀)
+    (h : (Causal.minkowski 2).lt ⊤ m r) : False := by
+  obtain ⟨ρ, rfl⟩ := (mem_btzLine_iff x₀).1 hr
+  obtain ⟨y, rfl⟩ := btzJ_exists_coords (x₀ := x₀) m
+  rw [btzJ_mem_jplus_coords] at hm
+  rw [btzPt, btzJ_lt_iff] at h
+  simp only [nullU, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst,
+    Prod.smul_snd, smul_eq_mul, mul_one, mul_zero, add_sub_add_left_eq_sub] at h
+  rcases hm with hb | ⟨s, rfl⟩
+  · linarith [h.2.1]
+  · simp [nullU] at h
+
 /-- A point of `J⁺(Δ)` before a point of `Δ` is on `Δ`; past `p` along `Δ` it is in `]p, +∞[`. -/
 theorem btzJ_mem_ray_of_le_line {m r : Causal.Minkowski 2} (hm : m ∈ btzJplus x₀)
     (hr : r ∈ btzLine x₀) (h : (Causal.minkowski 2).le ⊤ m r) {σ : ℝ}
@@ -2069,6 +2083,7 @@ noncomputable def btzJCausality : Causal.Causality (BTZJplus x₀) where
   le_of_lt h := h.cle
   isOpen_lt_right := btzJ_isOpen_CLt_right
   isOpen_lt_left := btzJ_isOpen_CLt_left
+  glues := glues_of_curveOn btzJ_isRelFamily_le btzJ_isRelFamily_lt (fun _ _ _ => Iff.rfl) fun _ _ _ => Iff.rfl
 
 /-- **Globally, the causal order of `J⁺(Δ)` is that of `𝐌³`.** -/
 theorem btzJCausality_le_top_iff : (btzJCausality x₀).le ⊤ q q' ↔
@@ -2115,6 +2130,7 @@ def btzTransportCausality {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z
   le_of_lt h := C.le_of_lt h
   isOpen_lt_right U x := (C.isOpen_lt_right (btzOpensImage e U) (e x)).preimage e.continuous
   isOpen_lt_left U x := (C.isOpen_lt_left (btzOpensImage e U) (e x)).preimage e.continuous
+  glues := glues_of_homeomorph e (btzOpensImage e) (fun _ => rfl) (fun _ _ _ => Iff.rfl) (fun _ _ _ => Iff.rfl) C.glues
 
 theorem btzTransportCausality_le_top_iff {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
     (e : X ≃ₜ Z) (C : Causal.Causality Z) {x y : X} :

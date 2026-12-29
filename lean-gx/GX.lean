@@ -28,6 +28,7 @@ import GX.Branched.GaloisExamples
 import GX.BTZ.Model
 import GX.BTZ.Rigid
 import GX.BTZ.Causality
+import GX.BTZ.CausalityGlues
 import GX.BTZ.Topology
 import GX.BTZ.VirtTame
 import GX.BTZ.LocalModel
@@ -76,6 +77,7 @@ import GX.BTZ.LineStructure
 import GX.BTZ.RichardsSplit
 import GX.BTZ.CountableLines
 import GX.BTZ.EGeZeroBridge
+import GX.BTZ.MaxExtensionGeZero
 import GX.BTZ.E0Class
 import GX.BTZ.EGeZeroCausality
 import GX.BTZ.EGeZeroSpears

@@ -47,7 +47,7 @@ of `sing(M)` is a component of one `sing_α(M)` (`connectedComponentIn_sing`).
   this, « by Geroch Theorem », by the condition used here. For an `𝔼_{≥0}`-manifold this condition gives a Cauchy surface; so the conclusion of
   `btzrem_reg_GH` is proved in the two senses, the second for a Cauchy surface as a set (`IsCauchySurface`), its being a hypersurface not
   proved here. For the hypothesis in the sense of l.224 one needs the converse, that an `𝔼_{≥0}`-manifold with a Cauchy surface has compact
-  `J⁺(p) ∩ J⁻(q)`: it is proved, with no `sorry`, in the scaffold of a newer lean-causal (`Causal.SingularBTZMaximalPaper.gh_iff`), on files
+  `J⁺(p) ∩ J⁻(q)`: it is proved, with no `sorry`, in the scaffold of lean-causal (`Causal.SingularBTZMaximalPaper.gh_iff`), on files
   that wait on OQ-202.
 * **« `sing_0(c)` and `reg(c)` are connected causal curves »**: each, when it is not empty, is connected and is `c` restricted to a smaller interval.
   The interval can be one point, when `c` leaves a BTZ line at its first point; a curve is allowed to be constant, so this is a causal curve.
@@ -56,7 +56,7 @@ of `sing(M)` is a component of one `sing_α(M)` (`connectedComponentIn_sing`).
 * The text around l.573 says that `x ↦ I⁻(x)` is not injective on `M` as soon as there is a BTZ point: `exists_Iminus_eq`.
 * The manifold of the instance, `𝔼_α ⊔ 𝔼_0`, is not connected.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `51cbb004`.
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.
 -/
 
 namespace GX

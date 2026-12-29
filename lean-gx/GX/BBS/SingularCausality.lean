@@ -1,5 +1,6 @@
 import GX.BBS.Achronal
 import GX.BBS.CausalFutPast
+import GX.BTZ.CausalityGlues
 
 /-!
 # BBS § 6, the bridge to ETT: the causal curves of a singular κ-structure give a lean-causal `Causal.Precausality` (every κ); sub-arcs, concatenation, FutPast's curves as ETT curves; a `Causal.Causality` for every regular κ-structure, `κ ≤ 0`, with the flat instance `X_0`
@@ -26,7 +27,8 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
   from FutPast's `IsCurve (KLe κ)`, `IsCurve (KLt κ)`; `precausality_le_of_lt` (axiom (c));
   FutPast's `J^±`, `I^±` and FutPastLine's `FutIn` lie in its futures (`causalFuture_subset_Jplus`,
   …); **FutPast's curves are ETT curves** (`IsCurve.curveOn`, `curveOn_le`, `curveOn_lt`: a
-  `Causal.CurveOn` of the precausality's relations).
+  `Causal.CurveOn` of the precausality's relations); **it glues** (`precausality_glues`), the sheaf
+  clause of `Causal.Causality`.
 * **Concatenation** (§ 4): `IsCurve.concat` at the parameter `1/2`, every `κ`, every
   `G_κ`-invariant `R` transitive near the diagonal (`GX.IsLocTrans`), the junction a regular point
   or an interaction (not a singular-line point; for every junction `GX.CauchyPrinted.isCurve_concat`,
@@ -74,7 +76,7 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen` 
   (`X_0` is two copies of `E^{1,2}`; one sheet is `GX.BBS.FlatSheet`, `sheetCausality_eq_minkowski`,
   DEC-267 (b)), `κ > 0` chords.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
 through `GX.BBS.HSModel`.
 -/
 
@@ -154,17 +156,23 @@ theorem curvePrecausality_lt {Γle Γlt : (ℝ → M) → Prop} {hconst : ∀ x 
     {U : TopologicalSpace.Opens M} {x y : M} :
     (curvePrecausality Γle Γlt hconst).lt U x y ↔ TransGen (CurveJoin Γlt U) x y := Iff.rfl
 
-/-- **The causality of a class of curves**: the precausality of `Γle`, `Γlt`, when `Γlt ⊆ Γle`
-and the chronological futures and pasts inside every open set are open. -/
+/-- **The causality of a class of curves**: the precausality of `Γle`, `Γlt`, when `Γlt ⊆ Γle`,
+the chronological futures and pasts inside every open set are open, and the precausality glues (the
+sheaf clause of `Causal.Causality`). The last holds when the curves of the two classes are continuous on
+`[0, 1]` and have their sub-arcs in the class (`GX.curvePrecausality_absolutelyMinimalOn`, in
+`GX/BBS/FlatSheet.lean`), and not for every class; for the curves of a structure it is
+`SingularChartStructure.precausality_glues`. -/
 def curveCausality (Γle Γlt : (ℝ → M) → Prop) (hconst : ∀ x : M, Γle fun _ => x)
     (hlt : ∀ γ, Γlt γ → Γle γ)
     (hopen : ∀ (U : TopologicalSpace.Opens M) (x : M), IsOpen {y | TransGen (CurveJoin Γlt U) x y})
     (hopen' : ∀ (U : TopologicalSpace.Opens M) (x : M),
-      IsOpen {y | TransGen (CurveJoin Γlt U) y x}) : Causal.Causality M where
+      IsOpen {y | TransGen (CurveJoin Γlt U) y x})
+    (hglues : (curvePrecausality Γle Γlt hconst).Glues) : Causal.Causality M where
   toPrecausality := curvePrecausality Γle Γlt hconst
   le_of_lt h := h.mono fun _ _ h' => h'.mono_curves hlt
   isOpen_lt_right := hopen
   isOpen_lt_left := hopen'
+  glues := hglues
 
 end Generic
 
@@ -326,6 +334,17 @@ theorem IsCurve.curveOn_le {γ : ℝ → M} (h : A.IsCurve (KLe κ) γ) {W : Top
 theorem IsCurve.curveOn_lt {γ : ℝ → M} (h : A.IsCurve (KLt κ) γ) {W : TopologicalSpace.Opens M}
     (hW : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ W) : Causal.CurveOn A.precausality.lt W γ 0 1 :=
   h.curveOn hW
+
+/-- **The precausality of a singular κ-structure glues** (every `κ`, every singular set): each curve is
+cut along a cover into sub-arcs, which are curves of `A` (`IsCurve.curveOn`). The field `glues` of the
+Causalities of record. (`precausality_absolutelyMinimalOn` of `GX/BBS/FlatSheet.lean`, which imports this file,
+is the same clause.) -/
+theorem precausality_glues (A : SingularKStructure κ M) : A.precausality.Glues :=
+  A.precausality.glues_of_curves
+    (fun _ _ _ h => Causal.CurveOn.exists_of_transGen A.precausality.isRelFamily_le
+      (fun _ _ ⟨γ, hγ, hU, h0, h1⟩ => ⟨γ, hγ.curveOn_le hU, h0, h1⟩) h)
+    fun _ _ _ h => Causal.CurveOn.exists_of_transGen A.precausality.isRelFamily_lt
+      (fun _ _ ⟨γ, hγ, hU, h0, h1⟩ => ⟨γ, hγ.curveOn_lt hU, h0, h1⟩) h
 
 end SingularChartStructure
 
@@ -1107,6 +1126,7 @@ def regularCausality (hκ : HasChords κ) (hA : A.sing = ∅) : Causal.Causality
     (fun _ hγ => hγ.mono fun _ _ => KLt.kle)
     (fun _ _ => isOpen_iff_mem_nhds.2 fun _ hy => lt_right_mem_nhds hκ hy (hA ▸ notMem_empty _))
     (fun _ _ => isOpen_iff_mem_nhds.2 fun _ hy => lt_left_mem_nhds hκ hy (hA ▸ notMem_empty _))
+    A.precausality_glues
 
 theorem regularCausality_toPrecausality (hκ : HasChords κ) (hA : A.sing = ∅) :
     (A.regularCausality hκ hA).toPrecausality = A.precausality := rfl

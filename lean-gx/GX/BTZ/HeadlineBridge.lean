@@ -914,7 +914,7 @@ theorem agreeOn_chartedCausality_of_compatible (hGD : ∀ e ∈ G, Causal.ChartI
   have hA₁ : (D.chartTransport κ).AbsolutelyMinimalOn (Causal.chartSource κ) :=
     (D.chartTransport_chartIso κ).absolutelyMinimalOn le_rfl (hA _)
   have hA₂ : C.AbsolutelyMinimalOn (Causal.chartSource κ) :=
-    Causal.CBG.chartedCausality_absolutelyMinimalOn hGD hA _
+    C.absolutelyMinimalOn _
   intro V hV x y
   have i1 := Causal.imp_of_agree_locally hA₁ hloc hV (x := x) (y := y)
   have i2 := Causal.imp_of_agree_locally hA₂ (fun z hz => by
@@ -953,7 +953,7 @@ theorem chartAtlasCausality_eq_chartedCausality (hGD : ∀ e ∈ G, Causal.Chart
     have h2 := hagA κ V hV a b
     exact ⟨h1.1.trans h2.1.symm, h1.2.trans h2.2.symm⟩
   have hmin : C.AbsolutelyMinimalOn ⊤ :=
-    Causal.CBG.chartedCausality_absolutelyMinimalOn hGD hA ⊤
+    C.absolutelyMinimalOn ⊤
   have hlocC : ∀ z ∈ (⊤ : Opens N), ∃ O : Opens N, z ∈ O ∧ Causal.AgreeOn C CA O := fun z _ => by
     obtain ⟨κ, hz⟩ := hU z
     exact ⟨_, hz, hAC κ⟩

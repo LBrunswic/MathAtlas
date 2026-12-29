@@ -1,4 +1,5 @@
 import GX.Lorentz.CauchySlabs
+import Causal.DiamondConfinement
 
 /-!
 # BBS § 6.5, toward strong causality of the Cauchy class: an escape propagates along a failure of strong causality, cannot sit on an acausal surface, and steps into `J⁺(S)`
@@ -38,8 +39,8 @@ data supply every part (`a n ≤ f n` is `le_trans` of `a n ≤ e n` and `e n �
   assembly's business).
 * **instances**: `GX.CauchyStrongStep.timelikeLine_hypotheses` (the timelike line with
   `S = {0}` satisfies every hypothesis of (a), (b), (c) but the escape data),
-  `timelikeLine_step_instance` ((c) on it at `y = 1`), and `totalLine_escape_instance`
-  (lean-causal's `Causal.totalLine`, a T2 Tarentin causality on `ℝ` with `J^±` of open sets
+  `timelikeLine_step_instance` ((c) on it at `y = 1`), and `twoWayLine_escape_instance`
+  (lean-causal's `Causal.twoWayLine`, a T2 Tarentin causality on `ℝ` with `J^±` of open sets
   open, every two points related, with escape data at `0` and `f₀ = 1`: (a) fires non-vacuously).
 
 ## Hypothesis checklist (the roadmap block)
@@ -262,36 +263,37 @@ theorem timelikeLine_step_instance :
     (a := fun _ => (1 : ℝ)) (f := fun _ => (1 : ℝ)) tendsto_const_nhds tendsto_const_nhds
     (fun _ => timelikeLine.le_refl (mem_univ _)) hy⟩
 
-/-- **Instance of (a), non-degenerate**: lean-causal's total line `Causal.totalLine`
-(`Causal/Chains.lean`: any two points of an open `U` are related in `U`, `≪` empty) is T2,
+/-- **Instance of (a), non-degenerate**: lean-causal's two-way line `Causal.twoWayLine`
+(`Causal/DiamondConfinement.lean`: `x ≤_U y` when the segment between `x` and `y` lies in `U`, `≪` empty) is T2,
 Tarentin, with `J^±` of open sets open, and carries escape data at `y = 0` with
 `f₀ = e₀ = 1 ≠ 0` (`a = b = 0`, `e = f = 1`); (a) then shows strong causality fails at `1`,
-and the total line is not strongly causal. -/
-theorem totalLine_escape_instance :
-    Causal.totalLine.Tarentin ∧
-      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jplus ⊤ V)) ∧
-      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jminus ⊤ V)) ∧
-      (∃ U ∈ 𝓝 (1 : ℝ), ∀ V ∈ 𝓝 (1 : ℝ), V ⊆ U → ¬ Causal.totalLine.CausallyConvexIn V ⊤) ∧
-      ¬ Causal.totalLine.StronglyCausal := by
-  have hle : ∀ x y : ℝ, Causal.totalLine.le ⊤ x y := fun _ _ => ⟨trivial, trivial, trivial⟩
-  have hdiam : ∀ p q : ℝ, Causal.totalLine.diamond ⊤ p q = univ := fun p q =>
+and the two-way line is not strongly causal. (Up to the pin `51cbb004` the instance was
+`Causal.totalLine`, with the same relations in `ℝ`; as it does not glue it is no longer a Causality.) -/
+theorem twoWayLine_escape_instance :
+    Causal.twoWayLine.Tarentin ∧
+      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jplus ⊤ V)) ∧
+      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jminus ⊤ V)) ∧
+      (∃ U ∈ 𝓝 (1 : ℝ), ∀ V ∈ 𝓝 (1 : ℝ), V ⊆ U → ¬ Causal.twoWayLine.CausallyConvexIn V ⊤) ∧
+      ¬ Causal.twoWayLine.StronglyCausal := by
+  have hle : ∀ x y : ℝ, Causal.twoWayLine.le ⊤ x y := fun _ _ => subset_univ _
+  have hdiam : ∀ p q : ℝ, Causal.twoWayLine.diamond ⊤ p q = univ := fun p q =>
     eq_univ_of_forall fun z => Causality.mem_diamond.2 ⟨hle _ _, hle _ _⟩
-  have hT : Causal.totalLine.Tarentin := fun x U hU =>
+  have hT : Causal.twoWayLine.Tarentin := fun x U hU =>
     ⟨x, mem_of_mem_nhds hU, x, mem_of_mem_nhds hU, by
       rw [Causality.openDiamond, hdiam, interior_univ]; exact mem_univ _⟩
-  have hJ : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jplus ⊤ V) := by
+  have hJ : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jplus ⊤ V) := by
     intro V
     rcases (V : Set ℝ).eq_empty_or_nonempty with h | ⟨v, hv⟩
     · rw [h, Precausality.Jplus_empty]; exact isOpen_empty
     · convert isOpen_univ
       exact eq_univ_of_forall fun z => ⟨v, hv, hle _ _⟩
-  have hJm : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jminus ⊤ V) := by
+  have hJm : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jminus ⊤ V) := by
     intro V
     rcases (V : Set ℝ).eq_empty_or_nonempty with h | ⟨v, hv⟩
     · rw [h, Precausality.Jminus_empty]; exact isOpen_empty
     · convert isOpen_univ
       exact eq_univ_of_forall fun z => ⟨v, hv, hle _ _⟩
-  have hfail := exists_nhds_not_causallyConvex_of_escape_future (C := Causal.totalLine) (y := 0)
+  have hfail := exists_nhds_not_causallyConvex_of_escape_future (C := Causal.twoWayLine) (y := 0)
     hT hJ (a := fun _ => (0 : ℝ)) (f := fun _ => (1 : ℝ)) tendsto_const_nhds tendsto_const_nhds
     (fun _ => hle _ _) (hle _ _) one_ne_zero
   exact ⟨hT, hJ, hJm, hfail, stronglyCausal_fails_of_exists_nhds hfail⟩

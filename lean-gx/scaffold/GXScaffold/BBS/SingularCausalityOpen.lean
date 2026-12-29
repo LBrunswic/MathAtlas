@@ -39,7 +39,7 @@ two `κ < 0` transitivity statements) and `GX.BBS.TimelikeCausality`
   FutPast's vertex computation `chronFuture_vertex` (radial curves, `klt_radial`), which is
   proved at `κ = −1` only.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`.
 -/
 
 noncomputable section
@@ -103,6 +103,7 @@ def timelikeCausality (hκ : κ ≤ 0) (hA : A.HasTimelikeLines) : Causal.Causal
       by_cases hys : y ∈ A.sing
       · exact lt_left_mem_nhds_of_line hκ hy (hA y hys)
       · exact lt_left_mem_nhds (hasChords_of_nonpos hκ) hy hys)
+    A.precausality_glues
 
 theorem timelikeCausality_toPrecausality (hκ : κ ≤ 0) (hA : A.HasTimelikeLines) :
     (A.timelikeCausality hκ hA).toPrecausality = A.precausality := rfl

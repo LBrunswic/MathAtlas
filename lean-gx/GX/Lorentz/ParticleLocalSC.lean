@@ -17,9 +17,8 @@ of its own: **nothing is marked**. Imports the strict `GX.Lorentz.ParticleGHLoca
 lean-causal's `StronglyCausalOn` and `LocallyStronglyCausal` (`Causal/DiamondConfinement.lean`
 l.371–378: « `def StronglyCausalOn (W : Opens M) : Prop := ∀ p ∈ W, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧
 C.CausallyConvexIn V W` », « `def LocallyStronglyCausal : Prop := ∀ p : M, ∃ W : Opens M, p ∈ W ∧
-C.StronglyCausalOn W` ») live in a strict module of lean-causal that is **not built** at lean-gx's
-pin (`DiamondConfinement.olean` is absent from `.lake/packages/Causal`); the statements here are
-their bodies, verbatim, unfolded (as `ParticleCausalLocal` does for `TarentinOn`). Likewise the
+C.StronglyCausalOn W` ») live in a strict module of lean-causal that this file does not
+import; the statements here are their bodies, verbatim, unfolded (as `ParticleCausalLocal` does for `TarentinOn`). Likewise the
 closedness clause is the body of the scaffold `IsCausallyClosedOn` of `GerochEquiv` (l.108–113),
 as in `ParticleGHLocal`.
 
@@ -59,9 +58,9 @@ as in `ParticleGHLocal`.
 
 ## SCOPE (disclosed)
 
-* **(a) Unfolded forms.** `StronglyCausalOn`, `LocallyStronglyCausal` (strict lean-causal, not
-  built at the pin) and `IsCausallyClosedOn` (lean-causal scaffold) are stated by their bodies;
-  once `Causal.DiamondConfinement` is built at lean-gx's pin each is the definition by `Iff.rfl`.
+* **(a) Unfolded forms.** `StronglyCausalOn`, `LocallyStronglyCausal` (strict lean-causal,
+  `Causal.DiamondConfinement`) and `IsCausallyClosedOn` (lean-causal scaffold) are stated by their
+  bodies; each is the definition by `Iff.rfl`.
 * **(b) Not here**: the escape (T-bbs-sc-escape), the Cauchy step (T-bbs-sc-cauchy-step) and the
   assembly of N41 § 5 (dropped: `GX.Lorentz.CauchyGloballyHyperbolic` proves it otherwise).
 

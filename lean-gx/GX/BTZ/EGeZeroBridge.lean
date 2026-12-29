@@ -10,8 +10,8 @@ import Causal.Remarks.EModelsBPrime
 # btz § 2.1 and § 5.3: the `𝔼_{≥0}`-manifolds of lean-gx and those of lean-causal are the same
 
 Target `T-btz-egezero-bridge` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`. **0 `sorry`**, no hypothesis stands for a
-theorem. No row is marked: this file is the dictionary with which lean-causal's `Causal.SingularComponents.exists_btzMax` (hub commit
-`926fdf2c`, not in the present pin `51cbb004`) can be stated in lean-gx's words. Rows it is for: `btzthm:BTZ_ext` (`BTZ_1.tex:1528`),
+theorem. No row is marked here: this file is the dictionary with which lean-causal's `Causal.SingularComponents.exists_btzMax` is stated in
+lean-gx's words, in `GX/BTZ/MaxExtensionGeZero.lean`. Rows it is for: `btzthm:BTZ_ext` (`BTZ_1.tex:1528`),
 `btzthm:maximal_btz_extension` (l.1269), `btzthm:globally_hyperbolic_manifolds_exists` (l.331).
 
 > A point $p$ in a singular $\mass{}$-manifold is of type $\alpha$ is there exists a neighborhood of $p$ which embeds by an a.e.
@@ -59,22 +59,20 @@ things are written twice: the class `SingularGXStructure` with its vocabulary, t
 
 ## SCOPE (disclosed)
 
-* **The three rows are not proved here.** The definitions `Causal.SingularGeneral.MassCovered`, `atlasCausality`,
-  `Causal.SingularComponents.IsMassManifold`, `IsBTZMax`, `Causal.SingularCBG.IsMassBTZEmbedding` and the theorem `exists_btzMax` are not in
-  the pin; none is copied. The right-hand sides here are written with what the pin has.
-* `IsSpacetime` asks that `C` is absolutely minimal. In the pin a `Causality` need not glue, and uniqueness is proved among those that are
-  absolutely minimal only; in the newer lean-causal every `Causality` is absolutely minimal, and the clause is free.
+* **The three rows are not proved here**, but in `GX/BTZ/MaxExtensionGeZero.lean`. There `IsSpacetime`, `IsBTZEmbedding`, `IsBTZMaximal` are
+  lean-causal's `IsMassManifold`, `IsMassBTZEmbedding`, `IsBTZMax`.
+* `IsSpacetime` asks that `C` is absolutely minimal. Every `Causality` is (`Causal.Causality.absolutelyMinimal`): the clause is free.
 * `GX.MassModel α` had no causality in lean-gx: `modelCausality` is that of `Causal.Massive α`, brought by `modelIso`; globally
   it is `dist ≤ t' − t` on the cone (`modelCausality_some_le_top_iff`). The relations of the singular `κ`-structures of `GX/BBS` at
   `κ = 0` are not compared with it.
 * `IsBTZEmbedding` is not the definition of l.325 for all manifolds: it asks both to be globally hyperbolic. That an injective a.e.
-  morphism is an embedding (l.1264) is not proved here; it is `Causal.SingularCBG.isOpenEmbedding_of_injective` of the newer lean-causal.
+  morphism is an embedding (l.1264) is not proved here; it is `Causal.SingularCBG.isOpenEmbedding_of_injective`.
 * The `𝔼_0`-manifolds of `GX/BTZ/Embeddings.lean` (`GX.E0Mfd`, charts in `𝕄 ⊕ 𝔼_0`, with `GX.IsBTZEmbedding`) are another class of
   lean-gx, not compared with this one here: they are the `𝔼_{≥0}`-manifolds whose singular points have type 0 (`GX/BTZ/E0Class.lean`), with the same
   BTZ-embeddings (`GX/BTZ/EGeZeroExtensions.lean`).
 * The manifolds of the instance are not connected.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `51cbb004`.
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.
 -/
 
 namespace GX
@@ -612,7 +610,7 @@ theorem singType_eq_sing (α : ℝ) : singType M α = Causal.SFALocal.sing M α 
     exact ⟨o, ho, e, he, hxe⟩
 
 /-- **`𝔼_A`-manifolds are the same**, for every set `A` of types. The right-hand side is the definition of
-`Causal.SingularGeneral.MassCovered`, which is not in the pin. -/
+`Causal.SingularGeneral.MassCovered`. -/
 theorem isEManifold_iff {A : Set ℝ} : BTZType.IsEManifold M A ↔ ∀ x ∈ Causal.Sing 𝐆 𝐗 M, ∃ o, Causal.SFALocal.angle o ∈ A ∧
     ∃ e : OpenPartialHomeomorph M (Causal.MassAModel o), Causal.IsAEChart 𝐆 𝐗 e ∧ x ∈ e.source := by
   refine forall₂_congr fun x _ => ?_

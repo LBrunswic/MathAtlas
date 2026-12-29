@@ -1,4 +1,5 @@
 import GX.Lorentz.Bridge
+import GX.BTZ.CausalityGlues
 
 /-!
 # BBS § 6.3, stable causality for lean-causal Causalities: domination `g ≺ g′` read through the relations, chronology, stable causality, and the cited theorem of [BEE96] as the named input `BEE96StableTime`
@@ -49,7 +50,7 @@ proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
   lean-causal Causalities, so `BEE96StableTime` cannot be dropped, and its truth for smooth
   metrics is not established in this reading (SCOPE (d)): `GX.StableTime.pointCausality` on `PUnit` is stably causal with no time
   function (`GX.StableTime.not_bee96StableTime_point`; a time function is an open map to `ℝ`);
-  `GX.StableTime.fibreCausality` on `ℝ × ℝ` (`≤_U` relates the points of `U` on one vertical line,
+  `GX.StableTime.fibreCausality` on `ℝ × ℝ` (`≤_U` joins two points by a vertical segment in `U`,
   `≪ = ∅`) has the time function `Prod.fst` and is not stably causal
   (`GX.StableTime.not_bee96StableTime_fibre`). Neither refutes the paper, whose theorem is about
   smooth Lorentzian metrics.
@@ -101,7 +102,7 @@ proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
   of record is `GX.SingularChartStructure.adsParticleCausality`) are not smooth:
   `bbslem:singstable` and `bbsrem:stablecausal` are not here: `GX.RegularMetric`, `GX.SingularDomination`.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
 through `GX.Lorentz.Bridge`.
 -/
 
@@ -282,6 +283,7 @@ def pointCausality : Causal.Causality PUnit.{u + 1} where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := by simp
   isOpen_lt_left _ _ := by simp
+  glues := glues_of_eq (fun _ _ _ h => h.1) fun _ _ _ h => h
 
 /-- The point is stably causal and has no time function: « stably causal ⇒ time function » fails
 for general Causalities (a time function is an open map to `ℝ`). -/
@@ -296,22 +298,31 @@ theorem not_bee96StableTime_point : ¬ BEE96StableTime pointCausality.{u} := by
   rw [hrange] at hopen
   exact not_isOpen_singleton (T PUnit.unit) hopen
 
-/-- The fibre causality on `ℝ × ℝ`: `p ≤_U q` when `p, q ∈ U` lie on one vertical line, `≪ = ∅`. -/
+/-- The fibre causality on `ℝ × ℝ`: `p ≤_U q` when the segment from `p` to `q` is vertical and lies in `U`,
+`≪ = ∅`. (That `p, q ∈ U` lie on one vertical line does not glue: `U` may cut the line in two pieces.) -/
 def fibreCausality : Causal.Causality (ℝ × ℝ) where
-  le U p q := p.1 = q.1 ∧ p ∈ U ∧ q ∈ U
+  le U p q := p.1 = q.1 ∧ ∀ t ∈ uIcc p.2 q.2, (p.1, t) ∈ U
   lt _ _ _ := False
-  le_mem_left h := h.2.1
-  le_mem_right h := h.2.2
+  le_mem_left h := h.2 _ left_mem_uIcc
+  le_mem_right {_ p q} h := by have := h.2 _ right_mem_uIcc; rwa [h.1] at this
   lt_mem_left h := h.elim
   lt_mem_right h := h.elim
-  le_refl hx := ⟨rfl, hx, hx⟩
-  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, h₁.2.1, h₂.2.2⟩
+  le_refl {_ x} hx := ⟨rfl, fun t ht => by rw [uIcc_self, mem_singleton_iff] at ht; rwa [ht]⟩
+  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, fun t ht =>
+    (uIcc_subset_uIcc_union_uIcc ht).elim (h₁.2 t) fun h => h₁.1 ▸ h₂.2 t h⟩
   lt_trans h _ := h
-  le_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
+  le_mono h _ _ h' := ⟨h'.1, fun t ht => h (h'.2 t ht)⟩
   lt_mono _ _ _ h' := h'
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := by simp
   isOpen_lt_left _ _ := by simp
+  glues W S hS V hV p q := ⟨fun ⟨h, hU⟩ => by
+    obtain ⟨x, s⟩ := p
+    obtain ⟨y, t⟩ := q
+    obtain rfl : x = y := h
+    exact transGen_cover_segment (f := fun τ : ℝ => (x, τ)) (by fun_prop)
+      (R := fun U p q => p.1 = q.1 ∧ ∀ t ∈ uIcc p.2 q.2, (p.1, t) ∈ U)
+      (fun _ _ _ h => ⟨rfl, h⟩) (fun z hz => hS z (hV hz)) hU, fun h => h.elim⟩
 
 /-- `Prod.fst` is a time function of the fibre causality, which is not stably causal: « time
 function ⇒ stably causal » fails for general Causalities. -/
@@ -323,27 +334,28 @@ theorem not_bee96StableTime_fibre : ¬ BEE96StableTime fibreCausality := by
       map_le := fun U V hV p q hpq => by
         refine ⟨hpq.1.le, ?_⟩
         rw [hpq.1, Icc_self, singleton_subset_iff]
-        have hq : q ∈ (V : Set (ℝ × ℝ)) := hpq.2.2
+        have hq : q ∈ (V : Set (ℝ × ℝ)) := fibreCausality.le_mem_right hpq
         rw [hV] at hq
         exact hq
       map_lt := fun _ _ _ _ _ hpq => hpq.elim }
   obtain ⟨g', hdom, hchr⟩ := h.2 ⟨Prod.fst, hT⟩
   obtain ⟨U, hxU, -, hU⟩ := hdom (0, 0) univ Filter.univ_mem
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 U.isOpen (0, 0) hxU
-  have hmem : ((0 : ℝ), ε / 2) ∈ (U : Set (ℝ × ℝ)) := by
+  have hmem : ∀ t ∈ Icc (0 : ℝ) (ε / 2), ((0 : ℝ), t) ∈ (U : Set (ℝ × ℝ)) := by
+    intro t ht
     apply hball
     rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
     simp only [sub_self, abs_zero, sub_zero]
-    rw [abs_of_pos (by positivity : (0 : ℝ) < ε / 2)]
-    exact max_lt hε (by linarith)
+    rw [abs_of_nonneg ht.1]
+    exact max_lt hε (by linarith [ht.2])
   have hne : ((0 : ℝ), (0 : ℝ)) ≠ (0, ε / 2) := by
     intro he
     have := congrArg Prod.snd he
     simp only at this
     linarith
   exact hchr.not_lt U ((0 : ℝ), (0 : ℝ))
-    (g'.lt_trans (hU (0, 0) (0, ε / 2) ⟨rfl, hxU, hmem⟩ hne)
-      (hU (0, ε / 2) (0, 0) ⟨rfl, hmem, hxU⟩ (Ne.symm hne)))
+    (g'.lt_trans (hU (0, 0) (0, ε / 2) ⟨rfl, fun t ht => hmem t (by rwa [uIcc_of_le (by positivity)] at ht)⟩ hne)
+      (hU (0, ε / 2) (0, 0) ⟨rfl, fun t ht => hmem t (by rwa [uIcc_of_ge (by positivity)] at ht)⟩ (Ne.symm hne)))
 
 end StableTime
 

@@ -3685,8 +3685,7 @@ theorem surgery_ce_opens_eq (W : TopologicalSpace.Opens M) :
   have hmaps : ∀ V : TopologicalSpace.Opens W,
       MapsTo Subtype.val (V : Set W) (Causal.imageOpens V : Set M) :=
     fun V x hx => ⟨x, hx, rfl⟩
-  have hA := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) E0.chartIso_mem_e0Groupoid
-    E0.absolutelyMinimalOn_YBTZ
+  have hA := (E0CBG.CE M).absolutelyMinimalOn
   apply Causal.Causality.ext_toPrecausality
   ext V x y
   · exact ⟨fun h => hval.map_le V (Causal.imageOpens V) le_top (hmaps V) h, fun h =>

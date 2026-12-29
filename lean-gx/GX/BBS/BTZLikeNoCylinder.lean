@@ -1455,6 +1455,7 @@ def causality : Causal.Causality (region φ₁ ζ b) :=
         · exact (lt_false_of_mem_line hζ hl hy).elim
       · exact SingularChartStructure.lt_left_mem_nhds (hasChords_of_nonpos (by norm_num)) hy
           (by rwa [sing_str]))
+    (str φ₁ hζ b).precausality_glues
 
 theorem causality_toPrecausality :
     (causality φ₁ hζ b).toPrecausality = (str φ₁ hζ b).precausality := rfl

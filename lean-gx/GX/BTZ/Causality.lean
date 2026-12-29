@@ -11,6 +11,7 @@ import Causal.CurvesExtend
 import Causal.Flat.Cosmological
 import Causal.GXSingular
 import Causal.Flat.IsomCausal
+import GX.BTZ.CausalityGlues
 
 /-!
 # `GX.BTZ.Causality` — the causality of `𝔼₀` and of `Y = 𝕄 ⊕ 𝔼₀`, from causal curves
@@ -1126,6 +1127,7 @@ noncomputable def causality : Causal.Causality E0 where
   le_of_lt h := h.cle
   isOpen_lt_right := isOpen_CLt_right
   isOpen_lt_left := isOpen_CLt_left
+  glues := glues_of_curveOn isRelFamily_le isRelFamily_lt (fun _ _ _ => Iff.rfl) fun _ _ _ => Iff.rfl
 
 variable {U : Opens E0} {p : E0}
 
@@ -1736,6 +1738,24 @@ def sumCausality (C₁ : Causal.Causality M₁) (C₂ : Causal.Causality M₂) :
     · have : {y | sumRel C₁.lt C₂.lt U y (.inr a)} = Sum.inr '' {b | C₂.lt (rightOpens U) b a} := by
         ext y; rcases y with b | b <;> simp [sumRel]
       rw [this]; exact isOpenMap_inr _ (C₂.isOpen_lt_left _ a)
+  glues W S hS V hV x y := by
+    have h₁ : ∀ a ∈ leftOpens W, ∃ O ∈ leftOpens '' S, a ∈ O := fun a ha =>
+      let ⟨O, hO, h⟩ := hS (.inl a) ha; ⟨_, mem_image_of_mem _ hO, h⟩
+    have h₂ : ∀ a ∈ rightOpens W, ∃ O ∈ rightOpens '' S, a ∈ O := fun a ha =>
+      let ⟨O, hO, h⟩ := hS (.inr a) ha; ⟨_, mem_image_of_mem _ hO, h⟩
+    refine ⟨fun h => ?_, fun h => ?_⟩ <;> rcases x with a | a <;> rcases y with b | b
+    · exact transGen_cover_of_map leftOpens (R := sumRel C₁.le C₂.le) (fun _ _ _ _ h => h)
+        ((C₁.glues _ _ h₁ _ (leftOpens_mono hV) a b).1 h)
+    · exact h.elim
+    · exact h.elim
+    · exact transGen_cover_of_map rightOpens (R := sumRel C₁.le C₂.le) (fun _ _ _ _ h => h)
+        ((C₂.glues _ _ h₂ _ (rightOpens_mono hV) a b).1 h)
+    · exact transGen_cover_of_map leftOpens (R := sumRel C₁.lt C₂.lt) (fun _ _ _ _ h => h)
+        ((C₁.glues _ _ h₁ _ (leftOpens_mono hV) a b).2 h)
+    · exact h.elim
+    · exact h.elim
+    · exact transGen_cover_of_map rightOpens (R := sumRel C₁.lt C₂.lt) (fun _ _ _ _ h => h)
+        ((C₂.glues _ _ h₂ _ (rightOpens_mono hV) a b).2 h)
 
 variable {C₁ : Causal.Causality M₁} {C₂ : Causal.Causality M₂}
 
@@ -3378,6 +3398,7 @@ def transportCausality (e : X ≃ₜ Z) (C : Causal.Causality Z) : Causal.Causal
   le_of_lt h := C.le_of_lt h
   isOpen_lt_right U x := (C.isOpen_lt_right (opensImage e U) (e x)).preimage e.continuous
   isOpen_lt_left U x := (C.isOpen_lt_left (opensImage e U) (e x)).preimage e.continuous
+  glues := glues_of_homeomorph e (opensImage e) (fun _ => rfl) (fun _ _ _ => Iff.rfl) (fun _ _ _ => Iff.rfl) C.glues
 
 variable {e : X ≃ₜ Z} {C : Causal.Causality Z}
 

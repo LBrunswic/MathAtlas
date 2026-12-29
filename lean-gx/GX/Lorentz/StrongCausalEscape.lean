@@ -22,7 +22,7 @@ The unfolded local causal closedness is lean-causal's scaffold `IsCausallyClosed
 : Prop := closure {z : M × M | C.le U z.1 z.2} ∩ ((U : Set M) ×ˢ (U : Set M)) ⊆ {z : M × M |
 C.le U z.1 z.2}` », which a strict lean-gx module may not import; it is stated here verbatim,
 unfolded. So is `StronglyCausalOn W` (lean-causal `Causal/DiamondConfinement.lean` l.371–372, a
-strict module not built at lean-gx's pin; identical to `GX.E0AbsMax.StronglyCausalOn`): « `∀ p ∈
+strict module not imported here; identical to `GX.E0AbsMax.StronglyCausalOn`): « `∀ p ∈
 W, ∀ U ∈ 𝓝 p, ∃ V ∈ 𝓝 p, V ⊆ U ∧ C.CausallyConvexIn V W` ». Strong causality *at* `y` is the body
 of `Causal.Causality.StronglyCausal` at `p = y`: `∀ U ∈ 𝓝 y, ∃ V ∈ 𝓝 y, V ⊆ U ∧
 C.CausallyConvexIn V ⊤`. Each unfolded form is its definition by `Iff.rfl`.

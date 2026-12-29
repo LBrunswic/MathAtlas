@@ -69,7 +69,7 @@ lean-causal's `Causal.staticCausality.globallyHyperbolic` does not give because 
   it is `GX/Lorentz/CauchySlabs.lean`; the assembly into `noSingTargets` is
   `T-bbs-ads-static-domain-member`.
 * **(b) Tarentin is proved in the unfolded form** of lean-causal's `Causality.TarentinOn`
-  (`Causal/ErsUniqueness.lean`), whose module is not built at lean-gx's pin; the hypothesis of
+  (`Causal/ErsUniqueness.lean`), a module not imported here; the hypothesis of
   `tarentin_restrict_toSubtype` is that definition verbatim.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

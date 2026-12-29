@@ -1,0 +1,490 @@
+{
+ "target": "T-gx-causal-pin-bump-glues",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The patch is right. Two public statements change and one relation of an example; the reasons are theorems, compiled again. Nothing else is weakened, removed or given a hypothesis; no row of papers/gx, bbs, btz rests on the three, no mark changes, and no certified row says anything of the former relation. The whole package was rebuilt from nothing on the new pin, with my edits: 514 modules, then the five modules committed on 2026-12-29 after the patch was made, 0 failure. What is minor: eight docstrings and fifteen kb entries say « not at the pin », « newer lean-causal » or « no gluing clause », which the bump makes false; a declaration is named after an object it no longer speaks of. MaxExtensionGeZero.lean compiles on the bumped package and is the printed theorem; all 14 pairs of if_certified still apply.",
+ "labels": [],
+ "say_first": "No row certified before says something of the old relation of fibreCausality, nor of totalLine or curveCausality. In papers/bbs, totalLine occurs once, in the history of bbsprop:extension2 (« a name clash with Causal.totalLine, fixed »), which stays true; BEE96StableTime occurs in the history of bbsthm:stabletime, with the refutation nullCylinder_bee96StableTimeIn_false, not with fibreCausality.",
+ "checks": {
+  "hunks": "All 23 files read, hunk by hunk. New `glues` fields; calls of chartedCausality_absolutelyMinimalOn with fewer arguments; the CBG instance; docstrings.",
+  "curveCausality": "The hypothesis hglues is needed: for Γle all functions and Γlt none, the other hypotheses hold and the precausality does not glue (Probe.lean, compiled; the hypothesis Γlt ⊆ Γle, not in its statement, is trivial there). It is a definition; its uses (regularCausality, adsTimelikeCausality, BTZSlice.causality, timelikeCausality) pass precausality_glues, a theorem for every κ and every singular set, so they have no new hypothesis.",
+  "totalLine_escape_instance": "Same five clauses. twoWayLine has the relations of totalLine in ⊤, and the five clauses are about ⊤ only: nothing is lost. It is an instance of the hypotheses of exists_nhds_not_causallyConvex_of_escape_future with e₀ = 1 ≠ y = 0: not degenerate.",
+  "fibreCausality": "The former relation is that of no Causality (Probe.lean). not_bee96StableTime_fibre has the same type, and says what its docstring says: Prod.fst is a time function of a Causality on ℝ × ℝ which is not stably causal. With the new relation the points (0,0) and (0, ε/2) are still related both ways in every open set that contains the segment, so a dominating Causality is not chronological. The refutation is stronger than before, since it is now one by a Causality that glues. It is cited by no row.",
+  "glues_not_vacuous": "The clause is required as lean-causal has it, for every open W, cover S and V ≤ W, and proved for the relation of each causality. natCausality: ≪ is the chart-generated one restricted to regular points; the inner points of a chain are shown regular by mem_regPart_of_lt (nothing is chronologically before a BTZ point), a real argument. sumCausality, transports, curves: from the clause of the pieces. ≪ empty for leCausality, diagCausality, pointCausality, fibreCausality: that half is empty there because ≪ is, as before.",
+  "CBG": "TLocalModel is unchanged. germGeometryOfLocalModel keeps the four former fields germExt_* and slice_*; Causal.CBG.Geometry asks the restart in their place, by lean-causal's own derivation (GermGeometry.toGeometry). No row lists Geometry or e0Geometry in papers/gx, bbs, btz.",
+  "CausalityGlues.lean": "Statements true and used; names free of clashes (compiled with all of GX); header ends at character 2034; no label marked; the import gate passes on the patched tree.",
+  "lake": "rev = inputRev = 337f2ca4…, subDir lean-causal; 337f2ca4 is the last commit that touches lean-causal, an ancestor of main; no other entry of the manifest changes; lakefile, manifest and toolchain of lean-causal are the same at the two commits, and the revisions of the common packages agree. The comment above the requirement names no commit and stays true.",
+  "environments": "Types of all constants and values of all definitions hashed in the old and the new environment: no public declaration of GX removed (one auto-generated congr_simp apart), type changed: GX.curveCausality only (and the renamed instance); values changed: curveCausality and the 16 strict definitions named by the REPORT (its 17th, timelikeCausality, is in the scaffold, not compared here).",
+  "lean_causal_definitions": "Of the constants of Causal under the public types of GX, thirteen causalities have a rewritten body (the REPORT has twelve; Causality.transport is missing). Their ≤ and ≪ are the same: checked for each, one file of Iff.rfl that compiles on the old and on the new pin. GloballyHyperbolic, IsCauchySurface, Inextensible, CurveOn are the same terms.",
+  "ledger_rows": "Rows that list a declaration whose value changed: gx lem:manifolds_manifolds_causally_connected, def:manifold_future_complete_all, lem:increasing_map (natCausality), rem:tamifying_topology_generated_open (btzJCausality); bbs bbsrem:itemize_spacelike_slice_through (BTZSlice). The relations are the same; texts and marks stay true. One text is false: bbsrem:p_p says that Causal.Flat.isFutureTimelike_timeUnit is absent at the pin; it was there already before the bump. Pair given."
+ },
+ "answers": [
+  {
+   "question": "curveCausality: the gluing itself, or a condition on the curves?",
+   "answer": "Keep hglues, the weakest hypothesis. The readable condition is already a theorem of the library: GX.curvePrecausality_absolutelyMinimalOn (GX/BBS/FlatSheet.lean): curves continuous on [0, 1], sub-arcs in the class; it gives Glues with no further proof (compiled). The docstring now names it. It could not be used in SingularCausality.lean, which FlatSheet.lean imports; so precausality_glues repeats precausality_absolutelyMinimalOn, said in its docstring too. A later cleanup may keep one of the two."
+  },
+  {
+   "question": "rename totalLine_escape_instance?",
+   "answer": "Yes: twoWayLine_escape_instance. The name says totalLine, which is no Causality any more. No Lean file, no row and no docstring outside its own file cites it; kb/0722 does, and has a pair."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "what": "9cb939b3 with bump.patch, patch_edits, the five docstring pairs of if_certified and MaxExtensionGeZero.lean: 514 modules (501 strict, GX.lean and MaxExtensionGeZero included, with -DwarningAsError=true; 13 of the scaffold), into an empty directory, on the built oleans of lean-causal (source hashes of its 624 files checked against the traces), cores 16-23, 0 failure.",
+  "at_HEAD_377f28a4": "The patch applies (git apply --check), and so do all pairs. The five new modules (E0Class, EGeZeroExtensions, EGeZeroSpears, HolInjective, CuspCap), the five files that commit changed, MaxExtensionGeZero.lean and GX.lean compile on the bumped library.",
+  "axiom_sweep": "scripts/AxiomSweep.lean at that state: 53773 strict and 972 scaffold declarations, standard axioms; the 17 scaffold declarations on the 7 former sorrys.",
+  "not_run": "lake and make -C lean-gx check."
+ },
+ "scope": "The closer wrote only its campaign directory.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/Lorentz/TemporalMetric.lean:84",
+   "what": "SCOPE (f) says that a Causality has no gluing clause at the pin: false after the patch, which changes this very file.",
+   "fix": "patch_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BTZ/EGeZeroCausality.lean:50; GX/Lorentz/ParticleLocalSC.lean:20, 63; StrongCausalEscape.lean:25; ParticleCausalLocal.lean:28; StaticDomainCausal.lean:72; CylindricalRetract.lean:1105",
+   "what": "« a newer lean-causal », « not built at the pin », « the version at the pin has not »: false after the bump. DiamondConfinement and ErsUniqueness are in the import closure of GX, CauchyCausal.lean has exists_inextensible_loop.",
+   "fix": "patch_edits; the unfolded forms are the definitions by Iff.rfl, compiled"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/Lorentz/CauchyStrongStep.lean:272",
+   "what": "the name totalLine_escape_instance speaks of an object that is not in the statement.",
+   "fix": "renamed, patch_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/SingularCausality.lean, curveCausality and precausality_glues",
+   "what": "the readable condition and the equivalent theorem in FlatSheet.lean are not named.",
+   "fix": "patch_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, meaning_changed_in_lean_causal",
+   "what": "Causality.transport is missing from the list of rewritten causalities; its relations are the same.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/kb: 0207, 0634, 0670, 0680, 0710, 0717, 0719, 0722, 0750, 1227, 1240, 1290, 1390, 1410, 1413",
+   "what": "they name the old pin or say that something is not there.",
+   "fix": "master_text.5_kb.pairs"
+  }
+ ],
+ "patch_edits": {
+  "apply": "after git apply of bump.patch, each old string once in the patched file; the files outside the patch are unchanged since 9cb939b3",
+  "pairs": [
+   {
+    "file": "lean-gx/GX/Lorentz/TemporalMetric.lean",
+    "old": "* **(f) Gluing.** At the pin of lean-causal in this package a `Causality` has no gluing clause; `arcPrecausality_glues` is it.",
+    "new": "* **(f) Gluing.** `arcPrecausality_glues` is the field `glues` of `causality`."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroCausality.lean",
+    "old": "in the scaffold of a newer lean-causal (`Causal.SingularBTZMaximalPaper.gh_iff`)",
+    "new": "in the scaffold of lean-causal (`Causal.SingularBTZMaximalPaper.gh_iff`)"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroCausality.lean",
+    "old": "lean-causal at the `Causal` pin `51cbb004`.",
+    "new": "lean-causal as pinned in `lake-manifest.json`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ParticleLocalSC.lean",
+    "old": "live in a strict module of lean-causal that is **not built** at lean-gx's\npin (`DiamondConfinement.olean` is absent from `.lake/packages/Causal`); the statements here are\ntheir bodies, verbatim, unfolded",
+    "new": "live in a strict module of lean-causal that this file does not\nimport; the statements here are their bodies, verbatim, unfolded"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ParticleLocalSC.lean",
+    "old": "* **(a) Unfolded forms.** `StronglyCausalOn`, `LocallyStronglyCausal` (strict lean-causal, not\n  built at the pin) and `IsCausallyClosedOn` (lean-causal scaffold) are stated by their bodies;\n  once `Causal.DiamondConfinement` is built at lean-gx's pin each is the definition by `Iff.rfl`.",
+    "new": "* **(a) Unfolded forms.** `StronglyCausalOn`, `LocallyStronglyCausal` (strict lean-causal,\n  `Causal.DiamondConfinement`) and `IsCausallyClosedOn` (lean-causal scaffold) are stated by their\n  bodies; each is the definition by `Iff.rfl`."
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/StrongCausalEscape.lean",
+    "old": "l.371–372, a\nstrict module not built at lean-gx's pin; identical to `GX.E0AbsMax.StronglyCausalOn`)",
+    "new": "l.371–372, a\nstrict module not imported here; identical to `GX.E0AbsMax.StronglyCausalOn`)"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/ParticleCausalLocal.lean",
+    "old": "`TarentinOn W` (unfolded: it is not in the import closure at lean-gx's pin) crosses a",
+    "new": "`TarentinOn W` (`Causal/ErsUniqueness.lean`, stated here by its body) crosses a"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/StaticDomainCausal.lean",
+    "old": "(`Causal/ErsUniqueness.lean`), whose module is not built at lean-gx's pin; the hypothesis of",
+    "new": "(`Causal/ErsUniqueness.lean`), a module not imported here; the hypothesis of"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/CylindricalRetract.lean",
+    "old": "(Later versions of lean-causal have\n`Causal.Causality.exists_inextensible_loop`; the version at lean-gx's pin has not.)",
+    "new": "(lean-causal has the loop\nin any open set, `Causal.Causality.exists_inextensible_loop`.)"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "sheaf clause of `Causal.Causality`; the curves of an arbitrary class need not be continuous nor have\ntheir sub-arcs in it. For the curves of a structure it is `SingularChartStructure.precausality_glues`).",
+    "new": "sheaf clause of `Causal.Causality`). The last holds when the curves of the two classes are continuous on\n`[0, 1]` and have their sub-arcs in the class (`GX.curvePrecausality_absolutelyMinimalOn`, in\n`GX/BBS/FlatSheet.lean`), and not for every class; for the curves of a structure it is\n`SingularChartStructure.precausality_glues`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/SingularCausality.lean",
+    "old": "cut along a cover into sub-arcs, which are curves of `A` (`IsCurve.curveOn`). The field `glues` of the\nCausalities of record.",
+    "new": "cut along a cover into sub-arcs, which are curves of `A` (`IsCurve.curveOn`). The field `glues` of the\nCausalities of record. (`precausality_absolutelyMinimalOn` of `GX/BBS/FlatSheet.lean`, which imports this file,\nis the same clause.)"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/CauchyStrongStep.lean",
+    "old": "and `totalLine_escape_instance`",
+    "new": "and `twoWayLine_escape_instance`"
+   },
+   {
+    "file": "lean-gx/GX/Lorentz/CauchyStrongStep.lean",
+    "old": "theorem totalLine_escape_instance :",
+    "new": "theorem twoWayLine_escape_instance :"
+   }
+  ]
+ },
+ "sha256": {
+  "lean-gx/GX/BBS/SingularCausality.lean": {
+   "after_bump_patch": "895e871eb6e3453c377d80996a60a589c2d2a0f4aa20a29fd88b2c321548cec6",
+   "after_patch_edits": "0c672d7df93c5d3f0f534ae6dc81ac09b31e45ec1b57afcc89b577c2a5b81fa3"
+  },
+  "lean-gx/GX/BTZ/EGeZeroCausality.lean": {
+   "after_bump_patch": "0846b1ad51ba3eaa305536603b4e67f80c6587b4b25a176dcec746dbd176fe4d",
+   "after_patch_edits": "1dac011b659f3732d68195201dd86a93e11f1bcf72e4cc88a130e44841459fdd"
+  },
+  "lean-gx/GX/Lorentz/CauchyStrongStep.lean": {
+   "after_bump_patch": "6f98101c3dd496a2e28377242101d1548ed45d91c80fde5bf70932614ae6facc",
+   "after_patch_edits": "0e25bea45468387b54df887cd85457d54d28d90e632b6242d21a466a90e8fa3f"
+  },
+  "lean-gx/GX/Lorentz/CylindricalRetract.lean": {
+   "after_bump_patch": "14ebdffd4ebb986bac195c3d7a832d944046dde040e658761bd402e6b8b3bed5",
+   "after_patch_edits": "fa87e3b9b152cb1f318f045f2d8651a9af5f55d5e60960f20bd4c7d00d2a7730"
+  },
+  "lean-gx/GX/Lorentz/ParticleCausalLocal.lean": {
+   "after_bump_patch": "f5b9947256bf028e176c14d76eae4637353be55fee54a2fd5ba703349cdb0580",
+   "after_patch_edits": "17ad422c5a6f253736a2f9c3de50643efc739fd46c2546b88080a238411319be"
+  },
+  "lean-gx/GX/Lorentz/ParticleLocalSC.lean": {
+   "after_bump_patch": "4576f6570c008ad91cd16815093bd1fc2ccc711d0e8667b49d6caae9a258db8d",
+   "after_patch_edits": "03f7d818a2447100c65bdeebdd4214f9caa8bfab7cda8ae525ff5d3789660024"
+  },
+  "lean-gx/GX/Lorentz/StaticDomainCausal.lean": {
+   "after_bump_patch": "f1776dad0ff9f566e949971c05b4b6f5e68c6aa5b52b98102d1df0bde037ef9c",
+   "after_patch_edits": "91583a257611d3ec537889ff2fce512417d1b46ab574e6824e5d39c2a96782e2"
+  },
+  "lean-gx/GX/Lorentz/StrongCausalEscape.lean": {
+   "after_bump_patch": "7d6ef8929527f6c118f18b5c2d9da31fbbe59bf392872b71815cfa020bea9a53",
+   "after_patch_edits": "965f107595a5d308eee3aff20137380343dd575e6c49614ccfd8f68acbb08b3c"
+  },
+  "lean-gx/GX/Lorentz/TemporalMetric.lean": {
+   "after_bump_patch": "287bc44e56d237c659c815fedc77ffd738d4dc044a819f4131342a3e943f286a",
+   "after_patch_edits": "4906511ff0f3b769da1545572bf824f0e037c340c396bd05c07849c8d8c101e8"
+  }
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-gx-causal-pin-bump-glues/REPORT.json",
+   "old": "\"GX.CauchyStrongStep.totalLine_escape_instance speaks of twoWayLine now. Reading taken: keep the name, since consumers may cite it.\"",
+   "new": "\"GX.CauchyStrongStep.totalLine_escape_instance speaks of twoWayLine now. Answer (AUDIT-1): renamed twoWayLine_escape_instance; no Lean file and no ledger row cites it, kb/0722 alone does.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-causal-pin-bump-glues/REPORT.json",
+   "old": "would be readable and implies it. Reading taken: the weakest hypothesis.\"",
+   "new": "would be readable and implies it. Reading taken: the weakest hypothesis. Answer (AUDIT-1): kept; the readable condition is a theorem of the library, GX.curvePrecausality_absolutelyMinimalOn (GX/BBS/FlatSheet.lean), which the docstring now names.\""
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-causal-pin-bump-glues/REPORT.json",
+   "old": "those that differ, compiler-made constants apart, are: the constructors of Causality and LocalCausality (the field glues), of CBG.Geometry and of CBG.LocalModel; and twelve causalities whose body was rewritten: timelikeLine, lightlikeLine, staticCausality, massiveOf, E0.causality, CBG.chartedCausality, Causality.dual, generated and restrict, LocalCausality.extend and toSubtype, chartLocal.",
+   "new": "those that differ, compiler-made constants apart, are: the constructors of Causality and LocalCausality (the field glues), of CBG.Geometry and of CBG.LocalModel; and thirteen causalities whose body was rewritten: timelikeLine, lightlikeLine, staticCausality, massiveOf, E0.causality, CBG.chartedCausality, Causality.dual, generated, restrict and transport, LocalCausality.extend and toSubtype, chartLocal (and totalLine, a Precausality now)."
+  },
+  {
+   "file": "lean-gx/campaign/T-gx-causal-pin-bump-glues/REPORT.json",
+   "old": "\"kb/0207 (the pin is 51cbb00), kb/0634 (TwoPiece at the pin) and kb/0717 name the old pin.\",",
+   "new": "\"kb/0207 (the pin is 51cbb00), kb/0634 (TwoPiece at the pin) and kb/0717 name the old pin; AUDIT-1 finds eleven more entries, and eight docstrings that say « not at the pin » or « newer lean-causal » in files outside bump.patch, or in TemporalMetric.lean: patch_edits.\","
+  }
+ ],
+ "max_extension": {
+  "compiles": "yes, on the bumped package, with -DwarningAsError=true; GX.EGeZeroBridge.btz_ext_nonneg: propext, Classical.choice, Quot.sound",
+  "is_the_printed_theorem": "yes, l.331, l.1269 and l.1528, which are one statement. M: Hausdorff, second countable (l.261), types α ≥ 0 (l.273), with its natural causality; globally hyperbolic (DEC-358). Conclusion: N globally hyperbolic, M → N an injective a.e. morphism whose complement has type 0 only (l.325), N maximal as l.1273 says it, and any other maximal one isomorphic to it over M, which is « up to equivalence » and gives « up to isomorphism » (l.1269). M is not asked connected, no cited input. Not vacuous: exists_instance gives M globally hyperbolic, with massive points, not maximal. « Embedding » is « injective »: the image is open and the map an embedding, a theorem now of lean-gx (GX.EGeZeroExtensions.isEmbedding_iff_injective).",
+  "new_file": {
+   "path": "lean-gx/GX/BTZ/MaxExtensionGeZero.lean",
+   "from": "if_certified.new_file.text with bridge_corrections[3], DEC-GGG = DEC-358",
+   "sha256": "9dea46566ac1d8e5c815e0d594607f99b9f1c2b1ac5afffdd0697b98f014fddc",
+   "import": "import GX.BTZ.MaxExtensionGeZero, after import GX.BTZ.EGeZeroBridge",
+   "text": "import GX.BTZ.EGeZeroBridge\nimport Causal.Remarks.SingularComponents\n\n/-!\n# btz § 5.3: the maximal BTZ-extension of every globally hyperbolic `𝔼_{≥0}`-manifold\n\n`papers/btz/legacy/labeled/BTZ_1.tex`. **0 `sorry`**, no hypothesis stands for a theorem. The paper states the theorem three times:\n\n* **`btzthm:BTZ_ext`** (l.1528–1531), **`btzthm:maximal_btz_extension`** (l.1269–1271), **`btzthm:globally_hyperbolic_manifolds_exists`**\n  (l.331–334): `btz_ext_nonneg`.\n\n> Let $M$ be globally hyperbolic $\\mass{\\geq 0}$-manifolds, there exists a globally hyperbolic BTZ-extension\n> $M\\xrightarrow{\\iota} N$ which is maximal among such extensions. Moreover, $M\\xrightarrow{\\iota}N$ is unique up to equivalence.\n\nThe proof is lean-causal's `Causal.SingularComponents.exists_btzMax`, carried to lean-gx's definitions by `GX/BTZ/EGeZeroBridge.lean`. It is\nnot the printed proof: the points added are given by their futures, and second countability comes from the causal order, without the\ntheorem of Richards. By the printed route, for `𝔼_0` and `M` connected: `GX.BTZMax.btz_ext_of_globallyHyperbolic`.\n\n## Hypothesis checklist\n\n| paper | here |\n|---|---|\n| `𝔼_{≥0}`-manifold: Hausdorff, second countable (l.261), a type `α ≥ 0` at each singular point (l.273) | ✓ `IsSpacetime`; not asked connected, as there; ⚠ reading: « embeds » (l.271) is « embeds as an open subset » (DEC-350) |\n| globally hyperbolic (l.224) | ⚠ reading: `Causal.Causality.GloballyHyperbolic`, causal with compact diamonds (DEC-358), as l.1539 uses it |\n| BTZ-extension (l.325), globally hyperbolic | ✓ `IsSpacetime D`, `IsBTZEmbedding C D φ` |\n| maximal among such extensions | ✓ `IsBTZMaximal`, as l.1273; the same as maximal among the extensions of `M`, by composition |\n| unique up to equivalence (l.331, l.1528), up to isomorphism (l.1269) | ✓ and more: over `M`, and by one isomorphism only |\n\n## SCOPE (disclosed)\n\n* l.224 defines « globally hyperbolic » by a Cauchy surface. Compact diamonds give one, in the strict library of lean-causal\n  (`Causal.SingularRowsGeroch.geroch_sing_i_imp_iii`). The converse, and the theorem in the words of l.224\n  (`btz_ext_paper` of `CausalScaffold.SingularBTZMaximalPaper`), are in its scaffold, with no `sorry`.\n* `C` and `D` are the natural causalities (`GX.EGeZeroBridge.IsNatural`): each manifold has one, and one only.\n* Instance: `GX.EGeZeroBridge.exists_instance`, a globally hyperbolic `M` with massive points which is not BTZ-maximal.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.\n-/\n\nnamespace GX\n\nopen Set Filter Topology Function TopologicalSpace\n\nnamespace EGeZeroBridge\n\nuniverse u v w z\n\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\n\nattribute [local instance] causalStr\n\nsection\n\nvariable {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {N : Type v} [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N]\n\n/-- `IsSpacetime` is lean-causal's `IsMassManifold`. -/\ntheorem isSpacetime_iff_isMassManifold {C : Causal.Causality M} : IsSpacetime C ↔ Causal.SingularComponents.IsMassManifold C := by\n  rw [isSpacetime_iff]\n  constructor\n  · rintro ⟨h1, h2, h3, -, h5⟩\n    have hc := Causal.SingularGeneral.massCovered_Ici.2 h3\n    exact ⟨h1, h2, hc, (Causal.SingularGeneral.eq_atlasCausality_iff_isoChartsCover hc).2 h5⟩\n  · exact fun h => ⟨h.t2, h.secondCountable, Causal.SingularGeneral.massCovered_Ici.1 h.covered, C.absolutelyMinimal, h.isoChartsCover⟩\n\n/-- `IsBTZEmbedding` is lean-causal's `IsMassBTZEmbedding`. -/\ntheorem isBTZEmbedding_iff_isMassBTZEmbedding {C : Causal.Causality M} {D : Causal.Causality N} {φ : M → N} :\n    IsBTZEmbedding C D φ ↔ Causal.SingularCBG.IsMassBTZEmbedding C D φ := by\n  rw [isBTZEmbedding_iff]\n  exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4, h.5⟩⟩\n\n/-- `IsBTZMaximal` is lean-causal's `IsBTZMax`. -/\ntheorem isBTZMaximal_iff_isBTZMax {C : Causal.Causality M} : IsBTZMaximal.{u, w} C ↔ Causal.SingularComponents.IsBTZMax.{u, w} C := by\n  refine forall₂_congr fun N _ => ?_\n  rw [← forall_str_iff]\n  simp only [isSpacetime_iff_isMassManifold, isBTZEmbedding_iff_isMassBTZEmbedding]\n\nend\n\n/-- **The maximal BTZ-extension** (`BTZ_1.tex:331`, `:1269`, `:1528`): a globally hyperbolic `𝔼_{≥0}`-manifold `M` has a globally hyperbolic\nBTZ-extension `φ : M → N` which is maximal; any other maximal one is isomorphic to it over `M`, by a unique isomorphism. -/\ntheorem btz_ext_nonneg {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M}\n    (h : IsSpacetime C) (hG : C.GloballyHyperbolic) :\n    ∃ (N : Type u) (_ : TopologicalSpace N) (_ : SingularGXStructure 𝐆 𝐗 N) (D : Causal.Causality N) (φ : M → N),\n      IsSpacetime D ∧ IsBTZEmbedding C D φ ∧ IsBTZMaximal.{u, z} D ∧\n        ∀ (N' : Type v) [TopologicalSpace N'] [SingularGXStructure 𝐆 𝐗 N'] (D' : Causal.Causality N') (φ' : M → N'),\n          IsSpacetime D' → IsBTZEmbedding C D' φ' → IsBTZMaximal.{v, u} D' →\n            ∃! a : N' ≃ₜ N, IsAEMorphism 𝐆 𝐗 a ∧ IsAEMorphism 𝐆 𝐗 a.symm ∧ a ∘ φ' = φ := by\n  obtain ⟨N, t, s, D, φ, h1, h2, h3, h4⟩ := Causal.SingularComponents.exists_btzMax.{u, v, z} (isSpacetime_iff_isMassManifold.1 h) hG\n  letI : SingularGXStructure 𝐆 𝐗 N := (strEquiv 𝐆 𝐗 N).symm s\n  refine ⟨N, t, inferInstance, D, φ, isSpacetime_iff_isMassManifold.2 h1, isBTZEmbedding_iff_isMassBTZEmbedding.2 h2,\n    isBTZMaximal_iff_isBTZMax.2 h3, fun N' _ _ D' φ' g1 g2 g3 => ?_⟩\n  simp only [isAEMorphism_iff_causal]\n  exact h4 N' D' φ' (isSpacetime_iff_isMassManifold.1 g1) (isBTZEmbedding_iff_isMassBTZEmbedding.1 g2) (isBTZMaximal_iff_isBTZMax.1 g3)\nend EGeZeroBridge\n\nend GX\n"
+  },
+  "pairs_no_longer_found_once": [],
+  "pairs_state": "checked at 377f28a4: the 14 old strings of if_certified are each found once. Only the three pairs of curation.toml have a corrected new string, by bridge_corrections[2]; their full text is below.",
+  "pairs": [
+   {
+    "n": 1,
+    "file": "lean-gx/GX/BTZ/EGeZeroBridge.lean",
+    "old_from": "if_certified.pairs[0].old, unchanged, found once",
+    "new_from": "if_certified.pairs[0].new, unchanged"
+   },
+   {
+    "n": 2,
+    "file": "lean-gx/GX/BTZ/EGeZeroBridge.lean",
+    "old_from": "if_certified.pairs[1].old, unchanged, found once",
+    "new_from": "if_certified.pairs[1].new, unchanged"
+   },
+   {
+    "n": 3,
+    "file": "lean-gx/GX/BTZ/EGeZeroBridge.lean",
+    "old_from": "if_certified.pairs[2].old, unchanged, found once",
+    "new_from": "if_certified.pairs[2].new, unchanged"
+   },
+   {
+    "n": 4,
+    "file": "lean-gx/GX/BTZ/EGeZeroBridge.lean",
+    "old_from": "if_certified.pairs[3].old, unchanged, found once",
+    "new_from": "if_certified.pairs[3].new, unchanged"
+   },
+   {
+    "n": 5,
+    "file": "lean-gx/GX/BTZ/EGeZeroBridge.lean",
+    "old_from": "if_certified.pairs[4].old, unchanged, found once",
+    "new_from": "if_certified.pairs[4].new, unchanged"
+   },
+   {
+    "n": 6,
+    "file": "papers/btz/certificate/curation.toml",
+    "old_from": "if_certified.pairs[5].old, unchanged, found once",
+    "new": "label = \"btzthm:BTZ_ext\"\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive and BTZ lines together, M not asked connected, no cited input: GX.EGeZeroBridge.btz_ext_nonneg (GX/BTZ/MaxExtensionGeZero.lean). M Hausdorff, second countable (l.261), globally hyperbolic has a globally hyperbolic BTZ-extension N into which it embeds by an a.e. E-morphism, N less the image made of singular points of type 0 (l.325); N is maximal: every globally hyperbolic BTZ-extension of N is onto (l.1273), which is the same as maximal among those of M, by composition; and any other maximal one is isomorphic to it over M, by one isomorphism only. « Of type α » is as in DEC-350. The proof is a theorem of lean-causal, Causal.SingularComponents.exists_btzMax, carried by the dictionary GX/BTZ/EGeZeroBridge.lean: the structures, the models, the types and the causalities of the two libraries are the same, in Lean. « Globally hyperbolic » is causal with compact diamonds, as the proof uses it (l.1539); l.224 defines it by a Cauchy surface: for these manifolds the two are equivalent, and lean-causal has the theorem in the words of l.224 (Causal.SingularBTZMaximalPaper.btz_ext_paper). In its strict library, compact diamonds give a Cauchy surface (Causal.SingularRowsGeroch.geroch_sing_i_imp_iii); the converse and btz_ext_paper are in its scaffold, with no sorry, on files that wait on OQ-202: DEC-358. « Maximal » is as l.1273 has it: DEC-NNN. The proof is not the printed one: the points added are given by their futures, and second countability comes from the causal order, without the theorem of Richards. By the printed route, for E₀ and M connected: GX.BTZMax.btz_ext_of_globallyHyperbolic, with the universal property. Independent of T-btz-scope. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/MaxExtensionGeZero.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/CountableLines.lean\", \"GX/BTZ/MaxExtension.lean\", \"GX/BTZ/LineStructure.lean\", \"GX/BTZ/RichardsSplit.lean\"]\ndecls = [\"GX.EGeZeroBridge.btz_ext_nonneg\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.EGeZeroBridge.IsBTZEmbedding\", \"GX.EGeZeroBridge.IsBTZMaximal\", "
+   },
+   {
+    "n": 7,
+    "file": "papers/btz/certificate/curation.toml",
+    "old_from": "if_certified.pairs[6].old, unchanged, found once",
+    "new": "label = \"btzthm:maximal_btz_extension\"\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive and BTZ lines together, M not asked connected, no cited input: GX.EGeZeroBridge.btz_ext_nonneg (GX/BTZ/MaxExtensionGeZero.lean). M Hausdorff, second countable (l.261), globally hyperbolic has a globally hyperbolic BTZ-extension N into which it embeds by an a.e. E-morphism, N less the image made of singular points of type 0 (l.325); N is maximal: every globally hyperbolic BTZ-extension of N is onto (l.1273), which is the same as maximal among those of M, by composition; and any other maximal one is isomorphic to it over M, by one isomorphism only. « Of type α » is as in DEC-350. The proof is a theorem of lean-causal, Causal.SingularComponents.exists_btzMax, carried by the dictionary GX/BTZ/EGeZeroBridge.lean: the structures, the models, the types and the causalities of the two libraries are the same, in Lean. « Globally hyperbolic » is causal with compact diamonds, as the proof uses it (l.1539); l.224 defines it by a Cauchy surface: for these manifolds the two are equivalent, and lean-causal has the theorem in the words of l.224 (Causal.SingularBTZMaximalPaper.btz_ext_paper). In its strict library, compact diamonds give a Cauchy surface (Causal.SingularRowsGeroch.geroch_sing_i_imp_iii); the converse and btz_ext_paper are in its scaffold, with no sorry, on files that wait on OQ-202: DEC-358. « Maximal » is as l.1273 has it: DEC-NNN. The proof is not the printed one: the points added are given by their futures, and second countability comes from the causal order, without the theorem of Richards. By the printed route, for E₀ and M connected: GX.BTZMax.btz_ext_of_globallyHyperbolic, with the universal property. Independent of T-btz-scope. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/MaxExtensionGeZero.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/CountableLines.lean\", \"GX/BTZ/MaxExtension.lean\", \"GX/BTZ/RichardsSplit.lean\", \"GX/BTZ/LineStructure.lean\"]\ndecls = [\"GX.EGeZeroBridge.btz_ext_nonneg\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.EGeZeroBridge.IsBTZEmbedding\", \"GX.EGeZeroBridge.IsBTZMaximal\", "
+   },
+   {
+    "n": 8,
+    "file": "papers/btz/certificate/curation.toml",
+    "old_from": "if_certified.pairs[7].old, unchanged, found once",
+    "new": "label = \"btzthm:globally_hyperbolic_manifolds_exists\"\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive and BTZ lines together, M not asked connected, no cited input: GX.EGeZeroBridge.btz_ext_nonneg (GX/BTZ/MaxExtensionGeZero.lean). M Hausdorff, second countable (l.261), globally hyperbolic has a globally hyperbolic BTZ-extension N into which it embeds by an a.e. E-morphism, N less the image made of singular points of type 0 (l.325); N is maximal: every globally hyperbolic BTZ-extension of N is onto (l.1273), which is the same as maximal among those of M, by composition; and any other maximal one is isomorphic to it over M, by one isomorphism only. « Of type α » is as in DEC-350. The proof is a theorem of lean-causal, Causal.SingularComponents.exists_btzMax, carried by the dictionary GX/BTZ/EGeZeroBridge.lean: the structures, the models, the types and the causalities of the two libraries are the same, in Lean. « Globally hyperbolic » is causal with compact diamonds, as the proof uses it (l.1539); l.224 defines it by a Cauchy surface: for these manifolds the two are equivalent, and lean-causal has the theorem in the words of l.224 (Causal.SingularBTZMaximalPaper.btz_ext_paper). In its strict library, compact diamonds give a Cauchy surface (Causal.SingularRowsGeroch.geroch_sing_i_imp_iii); the converse and btz_ext_paper are in its scaffold, with no sorry, on files that wait on OQ-202: DEC-358. « Maximal » is as l.1273 has it: DEC-NNN. The proof is not the printed one: the points added are given by their futures, and second countability comes from the causal order, without the theorem of Richards. By the printed route, for E₀ and M connected: GX.BTZMax.btz_ext_of_globallyHyperbolic, with the universal property. Independent of T-btz-scope. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/MaxExtensionGeZero.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/CountableLines.lean\", \"GX/BTZ/MaxExtension.lean\", \"GX/BTZ/RichardsSplit.lean\", \"GX/BTZ/LineStructure.lean\"]\ndecls = [\"GX.EGeZeroBridge.btz_ext_nonneg\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.EGeZeroBridge.IsBTZEmbedding\", \"GX.EGeZeroBridge.IsBTZMaximal\", "
+   },
+   {
+    "n": 9,
+    "file": "registers/DECISIONS.md",
+    "old_from": "if_certified.pairs[8].old, unchanged, found once",
+    "new_from": "if_certified.pairs[8].new, unchanged but for the number DEC-NNN"
+   },
+   {
+    "n": 10,
+    "file": "reports/atlas/hub.toml",
+    "old_from": "if_certified.pairs[9].old, unchanged, found once",
+    "new_from": "if_certified.pairs[9].new, unchanged"
+   },
+   {
+    "n": 11,
+    "file": "lean-gx/README.md",
+    "old_from": "if_certified.pairs[10].old, unchanged, found once",
+    "new_from": "if_certified.pairs[10].new, unchanged but for the number DEC-NNN"
+   },
+   {
+    "n": 12,
+    "file": "roadmap/roadmap.toml",
+    "old_from": "if_certified.pairs[11].old, unchanged, found once",
+    "new_from": "if_certified.pairs[11].new, unchanged but for the number DEC-NNN"
+   },
+   {
+    "n": 13,
+    "file": "roadmap/roadmap.toml",
+    "old_from": "if_certified.pairs[12].old, unchanged, found once",
+    "new_from": "if_certified.pairs[12].new, unchanged but for the number DEC-NNN"
+   },
+   {
+    "n": 14,
+    "file": "roadmap/roadmap.toml",
+    "old_from": "if_certified.pairs[13].old, unchanged, found once",
+    "new_from": "if_certified.pairs[13].new, unchanged but for the number DEC-NNN"
+   }
+  ],
+  "dec_row": {
+   "file": "registers/DECISIONS.md",
+   "insert_after": "the last DEC row (DEC-361 today)",
+   "row": "| DEC-NNN | 2026-12-29 | btz § 5.3, btzthm:BTZ_ext (l.1528–1531), and the same statement at l.1269–1271 (btzthm:maximal_btz_extension) and l.331–334 (btzthm:globally_hyperbolic_manifolds_exists), after T-btz-countable-lines, T-btz-egezero-bridge (GX/BTZ/EGeZeroBridge.lean) and the bump of lean-causal in lean-gx; DEC-208 is kept, lean-gx stays the Lean root of papers/btz and the only one its ledger reads; DEC-350 and DEC-358 are kept; OQ-150 is closed: (a) the statement of record is GX.EGeZeroBridge.btz_ext_nonneg (GX/BTZ/MaxExtensionGeZero.lean), for every E_{≥0}-manifold, M connected or not, with no cited input; it is a theorem of lean-causal (Causal.SingularComponents.exists_btzMax), carried by a dictionary proved in Lean between the definitions of the two libraries: facts. So for these rows OQ-150 (b), M connected or not, has no effect, OQ-150 (c), a row that rests on a cited theorem, has no object, and T-btz-scope is not needed. Nothing is ruled on T-btz-scope for the other rows, nor on rows that rest on a cited theorem; (b) OQ-150 (a): « maximal among such extensions » is « every globally hyperbolic BTZ-extension of N is onto », the sense of l.1273. The other sides, maximal for the order of the extensions of M, and universal: BTZ-extensions compose, so that onto and maximal are the same for every M, and the maximal extension of a BTZ-extension of M is, by the uniqueness, that of M, so that it is universal too (by hand from the theorem). So the choice has no effect; (c) « globally hyperbolic » is as in DEC-358, causal with compact diamonds, and nothing more is ruled on it here. The proof of the theorem uses this form (l.1539): a fact. The theorem in the words of l.224 is Causal.SingularBTZMaximalPaper.btz_ext_paper, proved with no sorry in the scaffold of lean-causal, on files that wait on OQ-202; it is not what is certified | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generality and definitional grounds; the author may reverse it by a later DEC row (session 2026-12-29) |"
+  },
+  "order": "The five pairs on EGeZeroBridge.lean name GX/BTZ/MaxExtensionGeZero.lean, and until they are applied that file says that the theorem is not in the pin: commit them with the bump, together with the new file."
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Causal.Flat.isFutureTimelike_timeUnit, absent at lean-gx's pin (merge with the packages, DEC-158)",
+    "new": "Causal.Flat.isFutureTimelike_timeUnit, which GX/BBS/HSAntipodal.lean does not import (merge with the packages, DEC-158)"
+   }
+  ],
+  "3_import": "import GX.BTZ.CausalityGlues is in the patch",
+  "4_strict_docstrings": "patch_edits, and the five pairs of if_certified on GX/BTZ/EGeZeroBridge.lean. Provenance lines that record 51cbb004 in other files say which version a proof was made on: leave them. GX/BBS/KStructureGlue.lean and ExtensionSeq.lean stay true: Causal.GluingHausdorff and Causal.MaximalZorn are still imported by no strict file.",
+  "5_kb": {
+   "pairs": [
+    {
+     "file": "lean-gx/kb/entries/0207-the-causal-pin-of-lean-gx-is-51cbb00-202.md",
+     "old": "title: The Causal pin of lean-gx is 51cbb00 (2026-11-27)",
+     "new": "title: The Causal pin of lean-gx is 337f2ca4 (2026-12-29)"
+    },
+    {
+     "file": "lean-gx/kb/entries/0207-the-causal-pin-of-lean-gx-is-51cbb00-202.md",
+     "old": "Found by T-gx-causal-pin-bump. The Causal pin of lean-gx is 51cbb00 (2026-11-27); Causal.AbstractDev",
+     "new": "Found by T-gx-causal-pin-bump. The Causal pin of lean-gx is 337f2ca4 (2026-12-29, T-gx-causal-pin-bump-glues; 51cbb004 before): every Causal.Causality has the field glues, which GX/BTZ/CausalityGlues.lean helps to give. Causal.AbstractDev"
+    },
+    {
+     "file": "lean-gx/kb/INDEX.md",
+     "old": "The Causal pin of lean-gx is 51cbb00 (2026-11-27)",
+     "new": "The Causal pin of lean-gx is 337f2ca4 (2026-12-29)"
+    },
+    {
+     "file": "lean-gx/kb/entries/0634-lean-causal-s-twopiece-is-imported-from.md",
+     "old": "title: lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted",
+     "new": "title: lean-causal's TwoPiece is in Causal.TwoPiece"
+    },
+    {
+     "file": "lean-gx/kb/entries/0634-lean-causal-s-twopiece-is-imported-from.md",
+     "old": "lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted to Causal/TwoPiece.lean only at the hub's HEAD); only",
+     "new": "lean-causal's TwoPiece is in Causal/TwoPiece.lean since the pin 337f2ca4 (Causal.CBG.Ppcm imports it); only"
+    },
+    {
+     "file": "lean-gx/kb/INDEX.md",
+     "old": "lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted",
+     "new": "lean-causal's TwoPiece is in Causal.TwoPiece"
+    },
+    {
+     "file": "lean-gx/kb/entries/0717-causal-diamondconfinement-stronglycausal.md",
+     "old": "is not built at lean-gx's lean-causal pin 51cbb004 (no olean in .lake/packages/Causal), so lean-gx states those notions by their bodies, unfolded, as ParticleCausalLocal does for TarentinOn; after a pin bump that builds it each is the definition by Iff.rfl.",
+     "new": "can be imported in GX/BTZ and GX/Lorentz since the pin 337f2ca4 (GX/BTZ/CausalityGlues.lean imports it). The files written before it (ParticleLocalSC, StrongCausalEscape) state those notions by their bodies, unfolded, as ParticleCausalLocal does for TarentinOn; each is the definition by Iff.rfl."
+    },
+    {
+     "file": "lean-gx/kb/entries/0719-causal-diamondconfinement-lean-stronglyc.md",
+     "old": "has no olean in lean-gx's .lake at the pin, so a lean-gx module cannot import it without triggering a build of a lean-causal module; state StronglyCausalOn unfolded (identical to GX.E0AbsMax.StronglyCausalOn).",
+     "new": "can be imported in GX/BTZ and GX/Lorentz since the pin 337f2ca4; StrongCausalEscape has StronglyCausalOn unfolded, which is the same by Iff.rfl (identical to GX.E0AbsMax.StronglyCausalOn)."
+    },
+    {
+     "file": "lean-gx/kb/entries/0680-the-subtype-c-restrict-w-tosubtype-inher.md",
+     "old": "which is not built at lean-gx's pin, so state it unfolded rather than importing it.",
+     "new": "built since the pin 337f2ca4; here it is unfolded, the same by definition."
+    },
+    {
+     "file": "lean-gx/kb/entries/0710-the-unfolded-tarentinon-crosses-a-causal.md",
+     "old": "is not in lean-gx's import closure at the pin, so state it unfolded.",
+     "new": "is in lean-gx's import closure since the pin 337f2ca4; here it is unfolded, the same by definition."
+    },
+    {
+     "file": "lean-gx/kb/entries/0722-lean-causal-s-causal-totalline-causal-ch.md",
+     "old": "title: lean-causal's Causal.totalLine (Causal/Chains.lean l.660",
+     "new": "title: lean-causal's Causal.twoWayLine (Causal/DiamondConfinement.lean), a Causality on ℝ that is not strongly causal"
+    },
+    {
+     "file": "lean-gx/kb/entries/0722-lean-causal-s-causal-totalline-causal-ch.md",
+     "old": "lean-causal's Causal.totalLine (Causal/Chains.lean l.660: any two points of U related in U, ≪ empty) is a ready non-strongly-causal witness: Tarentin with J^± of open sets open (GX.CauchyStrongStep.totalLine_escape_instance proves both, and its failure of strong causality);",
+     "new": "lean-causal's Causal.twoWayLine (Causal/DiamondConfinement.lean: x ≤_U y when the segment between them is in U, ≪ empty) is a ready non-strongly-causal witness: Tarentin with J^± of open sets open (GX.CauchyStrongStep.twoWayLine_escape_instance proves both, and its failure of strong causality). Causal.totalLine (any two points of U related in U), used before the pin 337f2ca4, does not glue and is only a Precausality;"
+    },
+    {
+     "file": "lean-gx/kb/INDEX.md",
+     "old": "lean-causal's Causal.totalLine (Causal/Chains.lean l.660",
+     "new": "lean-causal's Causal.twoWayLine (Causal/DiamondConfinement.lean), a Causality on ℝ that is not strongly causal"
+    },
+    {
+     "file": "lean-gx/kb/entries/0750-gx-e0spear-iscauchysurface-level-is-stat.md",
+     "old": "whose olean is not built at lean-gx's pin, so ParticleGeroch inlines the argument.",
+     "new": "which had no olean at the pin 51cbb004, so ParticleGeroch inlines the argument."
+    },
+    {
+     "file": "lean-gx/kb/entries/1227-the-two-sides-of-a-surface-in-a-causalit.md",
+     "old": "(at lean-gx's pin Causal.Causality has no field for the gluing)",
+     "new": "(since the pin 337f2ca4 this is the field glues of every Causality, C.absolutelyMinimalOn W)"
+    },
+    {
+     "file": "lean-gx/kb/entries/1240-a-causality-with-a-cauchy-surface-throug.md",
+     "old": "lean-causal has Causality.exists_inextensible_loop in a version later than lean-gx's pin: use it at the next bump.",
+     "new": "lean-causal has the loop in any open set: Causal.Causality.exists_inextensible_loop (Causal/CauchyCausal.lean, since the pin 337f2ca4)."
+    },
+    {
+     "file": "lean-gx/kb/entries/1290-the-causality-of-a-smooth-time-oriented.md",
+     "old": "At lean-gx's pin a Causality has no gluing field; arcPrecausality_glues proves the clause, for the day the pin moves.",
+     "new": "Its field glues is arcPrecausality_glues."
+    },
+    {
+     "file": "lean-gx/kb/entries/1390-j-s-and-j-s-closed-for-a-cauchy-surface.md",
+     "old": "later versions of lean-causal have it as IsCauchySurfaceOn.of_causallyConvexIn, not at lean-gx's pin.",
+     "new": "lean-causal has it too, IsCauchySurfaceOn.of_causallyConvexIn (Causal/CauchySliceCausal.lean, since the pin 337f2ca4)."
+    },
+    {
+     "file": "lean-gx/kb/entries/1410-to-count-disjoint-curves-that-each-have.md",
+     "old": "Causal.Causality.secondCountable_of_dense in lean-causal, newer than the pin of lean-gx.",
+     "new": "Causal.Causality.secondCountable_of_dense (Causal/SecondCountableOfDense.lean, since the pin 337f2ca4)."
+    },
+    {
+     "file": "lean-gx/kb/entries/1413-to-carry-a-theorem-on-e-0-manifolds-from.md",
+     "old": "Causal.SFAManifolds.singularFlatAxioms (in the pin 51cbb004) gives",
+     "new": "Causal.SFAManifolds.singularFlatAxioms gives"
+    },
+    {
+     "file": "lean-gx/kb/entries/0670-causal-remarks-singularrowsdiamond-has-n.md",
+     "old": "title: Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pus",
+     "new": "title: isOpen_Jminus_of_pushUp of Causal.Remarks.SingularRowsDiamond is isOpen_Jplus_of_pushUp for the dual"
+    },
+    {
+     "file": "lean-gx/kb/entries/0670-causal-remarks-singularrowsdiamond-has-n.md",
+     "old": "Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pushUp is",
+     "new": "No file of GX/Lorentz imports Causal.Remarks.SingularRowsDiamond; its isOpen_Jminus_of_pushUp is"
+    },
+    {
+     "file": "lean-gx/kb/INDEX.md",
+     "old": "Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pus",
+     "new": "isOpen_Jminus_of_pushUp of Causal.Remarks.SingularRowsDiamond is isOpen_Jplus_of_pushUp for the dual"
+    }
+   ],
+   "new": [
+    {
+     "title": "To give the field `glues` to a Causality built in lean-gx: GX/BTZ/CausalityGlues.lean, SingularChartStructure.precausality_glues, curvePrecausality_absolutelyMinimalOn",
+     "body": "A relation by curves over some [a, b]: GX.glues_of_curveOn, with Iff.rfl twice. A class of curves on [0, 1], continuous and with their sub-arcs in the class: GX.curvePrecausality_absolutelyMinimalOn (GX/BBS/FlatSheet.lean), which is Glues. A singular κ-structure, every κ: A.precausality_glues. A transport along a homeomorphism: GX.glues_of_homeomorph. The diagonal with ≪ empty: GX.glues_of_eq. A disjoint union or a coarser topology: carry the chain by GX.transGen_cover_of_map. A chronology restricted to a subset, as in natCausality, glues when no chronological relation ends outside the subset: show that first."
+    },
+    {
+     "title": "A relation « x, y in U and R x y » is not a Causality since the gluing field: ask that a path between them stay in U",
+     "body": "The open set may be cut in two pieces that R relates; Causal.Precausality.AbsolutelyMinimalOn.mem_of_le_sup_of_disjoint refutes the gluing. On ℝ use Causal.twoWayLine in place of Causal.totalLine; in a product, a segment in U (GX.transGen_cover_segment, GX.StableTime.fibreCausality)."
+    },
+    {
+     "title": "To bump the Causal pin of lean-gx without touching its .lake",
+     "body": "Copy the sources and the oleans of lean-causal to a scratch directory, compile with lean -o in dependency order with LEAN_PATH = output, Causal, mathlib packages, and compare the types of the two environments by structural hashes. The whole of GX takes 3.7 process-hours, about an hour on 8 cores. Then grep the docstrings and the kb for « pin », « newer », « not built », « later version »: the bump makes some false in files that it does not touch. chartedCausality_absolutelyMinimalOn takes the open set only; Causal.CBG.LocalModel has no curvesExtend; build a GermGeometry and take toGeometry for a Geometry from the germ extensions and the slices."
+    }
+   ]
+  },
+  "readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.EGeZeroCausality` |",
+    "new": "| `GX.BTZ.CausalityGlues` | — | the field `glues` of lean-causal's `Causality`, for the causalities built here (DEC-167, DEC-308): curves, homeomorphisms, chains carried by a map |\n| `GX.BTZ.EGeZeroCausality` |"
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(Causal.SingularComponents.exists_btzMax in GX's words) closes the three rows of btz § 5.3 in lean-gx.\"",
+    "new": "(Causal.SingularComponents.exists_btzMax in GX's words) closes the three rows of btz § 5.3 in lean-gx. RESULT (audit, 2026-12-29, one dispatch): the pin is 337f2ca4, the last commit that touches lean-causal; 19 files of the package repaired, one new, GX/BTZ/CausalityGlues.lean, 0 sorry in the strict library. No theorem is removed and no row of a ledger changes. Two types change: GX.curveCausality, a definition for any two classes of curves, asks that they glue, which fails for some classes (compiled) and is a theorem for the curves of every singular κ-structure (precausality_glues); and the example of an escape is on Causal.twoWayLine, since Causal.totalLine does not glue. GX.StableTime.fibreCausality, another example, asks that the vertical segment be in U: with the former relation it is no Causality. GX/BTZ/MaxExtensionGeZero.lean compiles on the new pin: T-btz-max-extension-rows.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(lean-gx/lakefile.toml l.27, rev 51cbb004) to a hub commit with the strict Geroch engine",
+    "new": "(lean-gx/lakefile.toml l.27, rev 337f2ca4) to a hub commit with the strict Geroch engine"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "2026-12-24: no row of bbs needs it any more: T-bbs-s6-cauchy-reach proves global hyperbolicity in lean-gx, without the engine.\"",
+    "new": "2026-12-24: no row of bbs needs it any more: T-bbs-s6-cauchy-reach proves global hyperbolicity in lean-gx, without the engine. 2026-12-29: the port is done by T-gx-causal-pin-bump-glues, at 337f2ca4; every Causality of lean-gx has the field glues. What is left is the engine itself, which waits on OQ-202; then an edit of rev and a rebuild, a small bump again. For btz it would bring « globally hyperbolic » in the words of l.224 (DEC-358), on the condition that Causal.SingularBTZMaximalPaper graduates too.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Registers: `exists_btzMax` also serves T-btz-egezero-pgcd-ppcm and T-btz-common-reg-printed.",
+    "new": "Compiled again on the pin 337f2ca4 with the bridge_corrections (AUDIT-1 of T-gx-causal-pin-bump-glues, key max_extension: the corrected texts and the DEC row). Registers: `exists_btzMax` also serves T-btz-egezero-pgcd-ppcm and T-btz-common-reg-printed."
+   }
+  ],
+  "title_note": "The title of the target is true as it is; it can be set done."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "My edits are docstrings and one renaming; all of it was compiled in the full rebuild. No new Lean of mine enters the library."
+}

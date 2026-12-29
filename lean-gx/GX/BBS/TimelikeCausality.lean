@@ -72,7 +72,7 @@ which keep their `κ ≤ 0` statements, proved by cases (`κ = −1` here, `κ �
   interactions are excluded by `HasTimelikeLines`); the causal `J^±` (only `I^±` is opened); the
   geodesic boundary of `I^±`.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
 through `GX.BBS.HSModel`.
 -/
 
@@ -849,6 +849,7 @@ def adsTimelikeCausality (hA : A.HasTimelikeLines) : Causal.Causality M :=
       by_cases hys : y ∈ A.sing
       · exact lt_left_mem_nhds_of_timelike hy (hA y hys)
       · exact lt_left_mem_nhds (hasChords_of_nonpos (by norm_num)) hy hys)
+    A.precausality_glues
 
 theorem adsTimelikeCausality_toPrecausality (hA : A.HasTimelikeLines) :
     (A.adsTimelikeCausality hA).toPrecausality = A.precausality := rfl

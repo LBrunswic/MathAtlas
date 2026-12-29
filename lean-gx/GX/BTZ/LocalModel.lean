@@ -80,7 +80,7 @@ unmarked: `lem:manifolds_manifolds_causally_connected` (`RamcovGX.tex:2329`), **
 | causally connected (l.2319) | ✓ read: `CausallyArcConnected` (`≤` and `≪`, every open set; stronger) |
 | `BTZ̃`-manifolds (l.2329) | ✗ not covered |
 | `singularFlatAxioms` (B21 Lemma 1.9, `BTZ_1.tex:535`) | ✓ 19/19 fields (`line` = (O2) `e0_globalBTZ`) |
-| `timeFunction`, `curvesExtend` | ✓ (Levin, no `hLine`) |
+| `timeFunction` (and `e0_curvesExtend`, a field until the pin `337f2ca4`) | ✓ (Levin, no `hLine`) |
 | `isCompact_*` | ✓ |
 | `secondCountable_of_cauchy` | ✓ (`e0_secondCountable_of_cauchy`; (O4) `e0_lineStep_of_cauchy`) |
 | `typeAgreement` | ✗ **false** (`e0_not_typeAgreement`); convergence form ✓ |
@@ -1076,7 +1076,7 @@ theorem charted_Iminus_eq_empty (hS : ∀ e ∈ G, ∀ y ∈ e.source, ∀ α : 
     (hp : p ∈ Causal.CBG.chartedSing singY M 0) : (Causal.CBG.chartedCausality DY M).Iminus ⊤ {p} = ∅ := by
   refine eq_empty_iff_forall_notMem.2 fun z hz => ?_
   have hz' := Causal.Precausality.mem_Iminus_singleton.1 hz
-  have hmin := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) hGD hA ⊤
+  have hmin := (Causal.CBG.chartedCausality DY M).absolutelyMinimalOn ⊤
   obtain ⟨b, -, hb⟩ := Relation.TransGen.tail'_iff.1
     ((hmin (range fun x : M => Causal.chartSource (chartAt Y x))
       (fun x _ => ⟨_, mem_range_self x, mem_chart_source Y x⟩) ⊤ le_rfl z p).2 hz')
@@ -3280,12 +3280,13 @@ end TypeAgreement
 section Assembly
 
 /-- **The local model `𝔐E₀` from its open obligations** (`Causal.CBG.LocalModel`, the structure of
-`Causal/CBG/Geometry.lean`, for `Y = 𝕄 ⊕ 𝔼₀`, `G` the a.e.-isomorphisms): the BTZ lines of every
+`Causal/CBG/LocalModel.lean`, for `Y = 𝕄 ⊕ 𝔼₀`, `G` the a.e.-isomorphisms): the BTZ lines of every
 admissible `M` (`hLine`, the `line` field of `SingularFlatAxioms`), `secondCountable_of_cauchy`
 (`hSC`) and `typeAgreement` (`hTA`, **refuted**: `e0_not_typeAgreement`). Every other field is
 proved: the model fields by WP-41c/WP-41e and §6b, `chartIso_mem` by WP-41e
 (`E0.chartIso_mem_e0Groupoid`), `singularFlatAxioms` and `isCompact_*` here (§3–§5), and
-`timeFunction`, `curvesExtend` by Levin's theorem (§5c; they do not use `hLine`). -/
+`timeFunction` by Levin's theorem (§5c; it does not use `hLine`; `e0_curvesExtend` is no longer a field
+of lean-causal's `LocalModel`). -/
 noncomputable def e0LocalModelOf
     (hLine : ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
       [SecondCountableTopology M] [ChartedSpace E0Y M] [HasGroupoid M e0Groupoid],
@@ -3310,7 +3311,6 @@ noncomputable def e0LocalModelOf
   sing_mem := e0_sing_mem
   singularFlatAxioms := fun {M} _ _ _ _ _ _ =>
     e0_singularFlatAxioms_of E0.chartIso_mem_e0Groupoid (hLine M)
-  curvesExtend := fun {M} _ _ _ _ _ _ hGH => e0_curvesExtend hGH
   timeFunction := fun {M} _ _ _ _ _ _ hGH => e0_timeFunction hGH
   isCompact_Jplus_inter_Jminus := fun {M} _ _ _ _ _ _ hGH S hS p => by
     have h := e0_singularFlatAxioms_of E0.chartIso_mem_e0Groupoid (hLine M)

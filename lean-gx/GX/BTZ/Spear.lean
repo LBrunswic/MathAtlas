@@ -2528,8 +2528,7 @@ theorem CylChartData.twoPiece :
     cases i
     · exact Or.inl ⟨x, rfl⟩
     · exact Or.inr ⟨x, rfl⟩
-  · exact Causal.CBG.chartedCausality_absolutelyMinimalOn E0.chartIso_mem_e0Groupoid
-      E0.absolutelyMinimalOn_YBTZ ⊤
+  · exact Causal.CBG.chartedCausality_absolutelyMinimalOn ⊤
   · intro x y z hx hz hxy hyz
     obtain ⟨a, rfl⟩ := c0.exists_eq ((d.CG hGH).le_mem_left hxy)
     obtain ⟨b, rfl⟩ := c0.exists_eq ((d.CG hGH).le_mem_right hxy)

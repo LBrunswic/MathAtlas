@@ -81,7 +81,7 @@ part of `bbsthm:stabletime` (`colI_v1.tex` l.2394–2398) in the printed notions
 * **(e) `printedClass`** has time-oriented metrics only, on manifolds without boundary: the others have no Causality here. In it
   `g₀ ≺ g` asks that `g₀` be the Causality of a smooth metric too. For the singular `g₀` of `bbsrem:stablecausal` a class
   with more dominations would be needed; `GX/Lorentz/SingularDomination.lean` proves the row without a class (DEC-345).
-* **(f) Gluing.** At the pin of lean-causal in this package a `Causality` has no gluing clause; `arcPrecausality_glues` is it.
+* **(f) Gluing.** `arcPrecausality_glues` is the field `glues` of `causality`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at lean-gx's pin.
 -/
@@ -980,8 +980,7 @@ theorem transGen_of_cover {R : Set X → X → X → Prop} {c : ℝ → X} (hc :
   rw [hm m le_rfl] at this
   exact this.resolve_left one_ne_zero
 
-/-- **The relations glue** (lean-causal's `Glues`, unfolded: the clause is a field of its `Causality` at a later version
-than the one of this package): for a cover `S` of `W`, a relation in `U ⊆ W` is a chain of relations in the `U ∩ O`,
+/-- **The relations glue** (lean-causal's `Glues`, unfolded; the field `glues` of `causality`): for a cover `S` of `W`, a relation in `U ⊆ W` is a chain of relations in the `U ∩ O`,
 `O ∈ S`. -/
 theorem arcPrecausality_glues (g : LorentzMetric I X) (V : ∀ x : X, TangentSpace I x) (W : Opens X)
     (S : Set (Opens X)) (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (U : Opens X) (hU : U ≤ W) (x y : X) :
@@ -1018,6 +1017,7 @@ def causality [BoundarylessManifold I X] (g : LorentzMetric I X) (V : ∀ x : X,
   le_of_lt h := ⟨h.mem.1, h.arcLe⟩
   isOpen_lt_right U x := isOpen_chron_right hV U.isOpen x
   isOpen_lt_left U x := isOpen_chron_left hV U.isOpen x
+  glues := g.arcPrecausality_glues V
 
 /-- `causality g V` is the Causality of `(g, V)` in the sense of `IsCausalityOf`: it always exists. -/
 theorem isCausalityOf_causality [BoundarylessManifold I X] (hV : g.IsTimeOrientation V) :

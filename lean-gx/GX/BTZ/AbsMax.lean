@@ -1960,8 +1960,7 @@ theorem le_iff_of_isE0Mor {Z : Type} [TopologicalSpace Z] [ChartedSpace E0Y Z]
   have hloc := (Causal.isEMorphism_iff.1 hE).2
   have hU' : (U : Set Z) = φ '' ((⊤ : Opens M) : Set M) := by rw [hU, Opens.coe_top, image_univ]
   refine ⟨fun h => (Causal.Flat.LocalIso.rel_of_image hloc hinj
-    (Causal.CBG.chartedCausality_absolutelyMinimalOn E0.chartIso_mem_e0Groupoid
-      E0.absolutelyMinimalOn_YBTZ) ⊤ U hU' x y).1 h, fun h => ?_⟩
+    Causal.CBG.chartedCausality_absolutelyMinimalOn ⊤ U hU' x y).1 h, fun h => ?_⟩
   exact hE.map_le ⊤ U le_rfl (fun z _ => by rw [hU]; exact ⟨z, rfl⟩) h
 
 omit [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] in
@@ -2118,8 +2117,7 @@ theorem ce_opens_eq (W : Opens M) : CE W = ((CE M).restrict W).toSubtype := by
   have hloc := (Causal.isEMorphism_iff.1 hval).2
   have hmaps : ∀ V : Opens W, MapsTo Subtype.val (V : Set W) (Causal.imageOpens V : Set M) :=
     fun V x hx => ⟨x, hx, rfl⟩
-  have hA := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) E0.chartIso_mem_e0Groupoid
-    E0.absolutelyMinimalOn_YBTZ
+  have hA := (CE M).absolutelyMinimalOn
   apply Causal.Causality.ext_toPrecausality
   ext V x y
   · exact ⟨fun h => hval.map_le V (Causal.imageOpens V) le_top (hmaps V) h, fun h =>
@@ -2715,8 +2713,7 @@ theorem flatE0_rel_iff (N : Causal.Flat.FlatSpacetime.{0} 2) (V : Opens N) (x y 
       (Causal.chartSource (chartAt (Causal.Minkowski 2) z)) := fun z W hW a b =>
     (flatE0_chartIso N z).agree (Causal.Flat.flatCausality_chartIso_chartAt z) hW a b
   have hA1 : C₁.AbsolutelyMinimalOn ⊤ :=
-    Causal.CBG.chartedCausality_absolutelyMinimalOn (M := FlatE0 N) E0.chartIso_mem_e0Groupoid
-      E0.absolutelyMinimalOn_YBTZ ⊤
+    C₁.absolutelyMinimalOn ⊤
   have hA2 := Causal.Flat.flatCausality_absolutelyMinimalOn (d := 2) (M := N) ⊤
   have i1 := Causal.imp_of_agree_locally hA1 (fun z _ => ⟨_, mem_chart_source _ z, hagree z⟩)
     (le_top : V ≤ ⊤) (x := x) (y := y)

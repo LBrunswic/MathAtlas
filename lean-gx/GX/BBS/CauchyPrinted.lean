@@ -775,7 +775,8 @@ theorem onePoint_printed_and_not_record (κ : ℝ) :
     { toPrecausality := (onePoint κ).precausality
       le_of_lt := (onePoint κ).precausality_le_of_lt
       isOpen_lt_right := fun _ _ => isOpen_discrete _
-      isOpen_lt_left := fun _ _ => isOpen_discrete _ }
+      isOpen_lt_left := fun _ _ => isOpen_discrete _
+      glues := (onePoint κ).precausality_glues }
   have hac : ∀ (R : KAmb 2 → KAmb 2 → Prop) (U S : Set PUnit.{1}),
       IsAchronalFor ((onePoint κ).IsCurve R) U S := by
     rintro R U S γ - - - - ⟨s, -, h⟩

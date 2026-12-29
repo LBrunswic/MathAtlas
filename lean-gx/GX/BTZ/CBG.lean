@@ -1609,7 +1609,11 @@ l.2793–2944). Text verbatim except:
    `MapClusterPt z₀ (𝓝[U] y₀) f` (see `TLocalModel.typeAgreement`);
 3. `germ_ext_nonBTZ` feeds it `tendsto_chart … hT` (new, the convergence form of
    `mapClusterPt_chart`) in place of `hclus`;
-4. the `singY 0 = ∅` corollaries and `ofLocalModelNoBTZ` are omitted.
+4. the `singY 0 = ∅` corollaries and `ofLocalModelNoBTZ` are omitted;
+5. since the pin `337f2ca4` (T-gx-causal-pin-bump-glues) `Causal.CBG.Geometry` asks the consequences of
+   `singularFlatAxioms` (`causallyArcConnected`, …, `kPastDense`) and the restart in place of A3 and A4:
+   `singularFlatAxioms_str` and `germGeometryOfLocalModel` are ported from that version. `TLocalModel`
+   keeps its fields; lean-causal's `LocalModel` has lost `curvesExtend`, which is a theorem there.
 
 Model-free lemmas are not copied: they are `Causal.CBG`'s (opened here). The port is to be deleted
 when lean-causal restates the field (finding, REPORT.json). -/
@@ -2018,17 +2022,25 @@ def SlicePast : Prop :=
     ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
       (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
 
+/-- **B3 read on a Level-B structure** `s`: the field `singularFlatAxioms`, for the causality and the singular
+loci of `s`. The source of the fields `causallyArcConnected`, …, `kPastDense` of `Causal.CBG.Geometry`. -/
+theorem singularFlatAxioms_str {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+    [SecondCountableTopology M] (s : 𝔐.Str M) : (causality s).SingularFlatAxioms (sing s) := by
+  letI := s.1; haveI := s.2
+  exact 𝔐.singularFlatAxioms
+
 end TLocalModel
 
 namespace TGeometry
 
 /-- **Level B ⇒ Level A, modulo A3/A4** (design §2 `Geometry.ofLocalModel`; the round-4 sorry-free
 form with A3/A4 derived is `ofLocalModelOfBTZ`): every field of
-`Geometry` except the germ extensions (A3) and the slices (A4) is derived from the local model;
+`GermGeometry` except the germ extensions (A3) and the slices (A4) is derived from the local model;
 those four are taken as hypotheses, so that an instance proving them (e.g. the flat one,
-package 12) gets a sorry-free `Geometry`. -/
-noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
-    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.Geometry.{u} where
+package 12) gets a sorry-free geometry. The restarts of `Causal.CBG.Geometry` are the default values of
+`GermGeometry`, from A3 and A4. -/
+noncomputable def germGeometryOfLocalModel (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
+    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.GermGeometry.{u} where
   toPreGeometry := 𝔐.toPreGeometry
   isMor_mono {M N} _ _ {s t W W' f} h hle := by
     letI := s.1; letI := t.1
@@ -2050,7 +2062,7 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
   isEMorphismOn_of_isMor h := TLocalModel.isEMorphismOn_of_isMor h
   absolutelyMinimalOn {M} _ s W := by
     letI := s.1; haveI := s.2
-    exact chartedCausality_absolutelyMinimalOn 𝔐.chartIso_mem 𝔐.absolutelyMinimalOn_Y W
+    exact chartedCausality_absolutelyMinimalOn W
   isMor_inv {M N} _ _ _ {s t W f} h hinj := by
     letI := s.1; letI := t.1
     exact liftPropOn_invFunOn W.isOpen h hinj
@@ -2062,7 +2074,7 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
   isMor_transport {M M'} _ _ e s := by
     letI := s.1; haveI := s.2
     exact Causal.CBG.liftPropOn_transport e
-  glue {Z} _ {ι} M _ s e he hcov htrans := by
+  glue {Z} _ _ _ {ι} M _ s e he hcov htrans := by
     let ι' := {i : ι // Nonempty (M i)}
     let M' : ι' → Type u := fun i => M i.1
     letI : ∀ i : ι', Nonempty (M' i) := fun i => i.2
@@ -2096,12 +2108,16 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
   isMor_sing {M N} _ _ {s t W f} h {x} hx {α} hα := by
     letI := s.1; letI := t.1
     exact mem_chartedSing_iff_of_liftPropOn 𝔐.sing_mem W.isOpen h hx hα
-  singularFlatAxioms {M} _ _ _ _ s := by
-    letI := s.1; haveI := s.2
-    exact 𝔐.singularFlatAxioms
-  curvesExtend {M} _ _ _ _ s hGH := by
-    letI := s.1; haveI := s.2
-    exact 𝔐.curvesExtend hGH
+  causallyArcConnected s _ := (𝔐.singularFlatAxioms_str s).causallyArcConnected
+  tarentin s _ := (𝔐.singularFlatAxioms_str s).tarentin
+  pushUp s _ := (𝔐.singularFlatAxioms_str s).pushUp
+  stronglyTarentinFuture s _ := (𝔐.singularFlatAxioms_str s).mem_Zplus
+  stronglyTarentinPast s _ p hp := ((𝔐.singularFlatAxioms_str s).mem_Zminus_iff p).2 hp
+  chronalPastEmpty s _ := (𝔐.singularFlatAxioms_str s).Iminus_eq_empty
+  kPast s hGH p hp :=
+    Causal.Causality.Kminus_eq_Jminus_diff hGH.1 ((𝔐.singularFlatAxioms_str s).singularPastAt p hp)
+  kPastDense s _ _ _ x hpx :=
+    ((𝔐.singularFlatAxioms_str s).K_densite_sing x).2 (Causal.Precausality.mem_Jminus_singleton.2 hpx)
   timeFunction {M} _ _ _ _ s hGH := by
     letI := s.1; haveI := s.2
     exact 𝔐.timeFunction hGH
@@ -2118,6 +2134,11 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
   germExt_past := hA3p
   slice_future := hA4f
   slice_past := hA4p
+
+/-- **Level B ⇒ Level A, modulo A3/A4**: the `Geometry` of `germGeometryOfLocalModel`. -/
+noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
+    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.Geometry.{u} :=
+  (germGeometryOfLocalModel 𝔐 hA3f hA3p hA4f hA4p).toGeometry
 
 end TGeometry
 /-! ### The B2 step of A3, with the connectedness made a hypothesis

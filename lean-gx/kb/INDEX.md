@@ -214,7 +214,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0204](entries/0204-cramer-s-identity-in-1-2-vol3-a-b-c-z-b.md) | pattern | Cramer's identity in ℝ^{1,2}: vol3 a b c • z = B(z,a) • b ×ₗ c + B(z,b) • c ×ₗ a + B(z,c) |
 | [0205](entries/0205-inside-namespace-gx-a-bare-minkq-resolve.md) | pitfall | inside namespace GX a bare minkQ resolves to GX.minkQ (on ℝ × ℂ), not Causal.Flat.minkQ; w |
 | [0206](entries/0206-gammalinkcircle-coneangle-eq-h-hd-on-a-c.md) | pitfall | GammaLinkCircle.coneAngle_eq hθ hD on a circle GammaLinkCircle.mk p cs hcs hL times out at |
-| [0207](entries/0207-the-causal-pin-of-lean-gx-is-51cbb00-202.md) | pattern | The Causal pin of lean-gx is 51cbb00 (2026-11-27) |
+| [0207](entries/0207-the-causal-pin-of-lean-gx-is-51cbb00-202.md) | pattern | The Causal pin of lean-gx is 337f2ca4 (2026-12-29) |
 | [0208](entries/0208-btzcor-common-reg-needs-no-richardsinput.md) | pattern | btzcor:common_reg needs no RichardsInput |
 | [0209](entries/0209-a-bijective-ise0mor-f-is-a-homeomorphism.md) | pattern | A bijective IsE0Mor F is a homeomorphism via (Equiv.ofBijective F hb).toHomeomorphOfContin |
 | [0210](entries/0210-the-cauchy-maximal-extension-of-a-gh-e0.md) | pattern | The Cauchy-maximal extension of a GH E0-manifold as a bundled E0Mfd with IsE0CauchyMaximal |
@@ -636,7 +636,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0631](entries/0631-a-cauchy-embedding-into-a-hausdorff-seco.md) | pattern | A Cauchy embedding into a Hausdorff, second countable, causal target reflects the causal r |
 | [0632](entries/0632-to-place-a-whole-chain-of-curves-inside.md) | pattern | To place a whole chain of curves inside an open set, show every intermediate point lies be |
 | [0633](entries/0633-the-pair-gluing-of-extensions-causal-glu.md) | pattern | The pair gluing of extensions (Causal.Gluing j1 j2) lives in Type u for extensions in Type |
-| [0634](entries/0634-lean-causal-s-twopiece-is-imported-from.md) | pattern | lean-causal's TwoPiece is imported from Causal.CBG.Ppcm at lean-gx's pin 51cbb004 (hoisted |
+| [0634](entries/0634-lean-causal-s-twopiece-is-imported-from.md) | pattern | lean-causal's TwoPiece is in Causal.TwoPiece |
 | [0635](entries/0635-the-model-free-kside-sing-empty-is-deriv.md) | pattern | The model-free KSide (Sing empty) is derived from global hyperbolicity, Tarentin, push-up, |
 | [0636](entries/0636-a-common-sub-extension-w-f-is-a-lean-cau.md) | pattern | A common sub-extension (W, f) is a lean-causal IsCorrPair for any extension psi of f and a |
 | [0637](entries/0637-the-gluing-of-extensionglue-along-common.md) | pattern | The gluing of ExtensionGlue along commonSubExt is Causal.Gluing (val  |
@@ -672,7 +672,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0667](entries/0667-to-extend-a-vertex-germ-isomorphism-to-a.md) | pattern | To extend a vertex germ isomorphism to a global isomorphism of kappa-suspensions use GX.Ga |
 | [0668](entries/0668-a-conical-identity-psi-x-r-f-x-c-x-r-pro.md) | pattern | A conical identity psi [x, r] = [F x, c(x) r] proved at the regular points of BiSusp exten |
 | [0669](entries/0669-rcases-pattern-pitfall.md) | pattern | rcases pattern pitfall |
-| [0670](entries/0670-causal-remarks-singularrowsdiamond-has-n.md) | pattern | Causal.Remarks.SingularRowsDiamond has no olean at lean-gx's pin; its isOpen_Jminus_of_pus |
+| [0670](entries/0670-causal-remarks-singularrowsdiamond-has-n.md) | pattern | isOpen_Jminus_of_pushUp of Causal.Remarks.SingularRowsDiamond is isOpen_Jplus_of_pushUp for the dual |
 | [0671](entries/0671-the-past-slab-j-t-cap-j-x-is-cbg-iscompa.md) | pattern | The past slab J-(T) cap J+(x) is CBG.isCompact_Jplus_inter_Jminus_of_isCompact read on C.d |
 | [0672](entries/0672-for-the-static-instance-tau-prod-fst-is.md) | pattern | For the static instance, tau = Prod.fst is strictly increasing along <= between distinct p |
 | [0673](entries/0673-the-line-germ-at-a-line-point-of-e-e-l-a.md) | pattern | The line germ at a line point of e(e(L)) at kappa = -1 is GX.GammaLinkCircle.DevData.exist |
@@ -724,7 +724,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [0719](entries/0719-causal-diamondconfinement-lean-stronglyc.md) | pattern | Causal/DiamondConfinement.lean (StronglyCausalOn) has no olean in lean-gx's .lake at the p |
 | [0720](entries/0720-gx-exists-first-mem-frontier-gives-the-f.md) | pattern | GX.exists_first_mem_frontier gives the first exit of a path from int N through frontier N  |
 | [0721](entries/0721-the-past-form-of-a-statement-about-c-jpl.md) | pattern | The past form of a statement about C.Jplus, C.Tarentin and C.CausallyConvexIn is the same  |
-| [0722](entries/0722-lean-causal-s-causal-totalline-causal-ch.md) | pattern | lean-causal's Causal.totalLine (Causal/Chains.lean l.660 |
+| [0722](entries/0722-lean-causal-s-causal-totalline-causal-ch.md) | pattern | lean-causal's Causal.twoWayLine (Causal/DiamondConfinement.lean), a Causality on ℝ that is not strongly causal |
 | [0723](entries/0723-timelikeline-isopen-jplus-jminus-causal.md) | pattern | timelikeLine_isOpen_Jplus / _Jminus (Causal/LemmaKBare.lean l.597–600) and timelikeLine_si |
 | [0724](entries/0724-a-causal-chartiso-restricted-to-an-open.md) | pattern | A Causal.ChartIso restricted to an open set (OpenPartialHomeomorph.restrOpen) is a Causal |
 | [0725](entries/0725-at-a-singular-point-of-any-particle-stru.md) | pattern | At a singular point of any particle structure (kappa = -1), GX.SingularChartStructure.exis |
@@ -1424,3 +1424,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1419](entries/1419-singular-isomorphisms-on-a-subset-that-i.md) | pattern | Singular isomorphisms on a subset that is not open (GX.EGeZeroSpears.IsSingIso, inducedAtlas), and how to build or use a spear neighbourhood in an E_{≥0}-manifold |
 | [1420](entries/1420-to-state-a-theorem-of-gx-btz-on-charted.md) | pattern | To state a theorem of GX/BTZ on charted E₀-manifolds for the E₀-manifolds of btz l.261–273: GX.E0Class.e0ChartedSpace, isSame_e0ChartedSpace, then the iffs of IsSame |
 | [1421](entries/1421-the-holonomy-of-a-quotient-convex-and-of.md) | pattern | The holonomy of a quotient Γ∖Ω, Ω convex, and of a globally hyperbolic E₀-manifold with a BTZ line: GX.BTZHolInj.exists_devPair_proj_of_isQuotientOf, hol_injective, isDevelopingPair_conj |
+| [1422](entries/1422-to-give-the-field-glues-to-a-causality-b.md) | pattern | To give the field `glues` to a Causality built in lean-gx: GX/BTZ/CausalityGlues.lean, SingularChartStructure.precausality_glues, curvePrecausality_absolutelyMinimalOn |
+| [1423](entries/1423-a-relation-x-y-in-u-and-r-x-y-is-not-a-c.md) | pattern | A relation « x, y in U and R x y » is not a Causality since the gluing field: ask that a path between them stay in U |
+| [1424](entries/1424-to-bump-the-causal-pin-of-lean-gx-withou.md) | pattern | To bump the Causal pin of lean-gx without touching its .lake |

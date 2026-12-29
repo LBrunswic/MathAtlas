@@ -81,7 +81,7 @@ through them (DEC-33).
 * **(d)** Local connectedness for κ ≠ −1 is proved only under `[LocallyConnectedSpace (kModel κ 2)]`,
   which is not discharged here for κ ≠ −1.
 
-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
+Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`.
 -/
 
 noncomputable section
@@ -330,6 +330,7 @@ def diagCausality (M : Type*) [TopologicalSpace M] : Causal.Causality M where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := by simp
   isOpen_lt_left _ _ := by simp
+  glues := glues_of_eq (fun _ _ _ h => h.1) fun _ _ _ h => h
 
 /-- Every causal curve of the diagonal Causality is constant, so `univ` is a Cauchy surface. -/
 theorem diagCausality_isCauchySurface_univ (M : Type*) [TopologicalSpace M] :

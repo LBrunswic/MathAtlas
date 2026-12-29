@@ -1102,8 +1102,8 @@ theorem causalCurveIn_fract {c : ℝ → M} (hc : C.CausalCurveOn ⊤ c 0 1) (h 
   exact (h2 ⌊a⌋ n).restrict (Int.floor_le a) (by linarith) le_rfl fun _ _ => trivial
 
 /-- **A spacetime with a Cauchy surface has no causal loop, if none passes through the surface.** The
-loop repeated for ever is inextensible, so it meets `S₀`. (Later versions of lean-causal have
-`Causal.Causality.exists_inextensible_loop`; the version at lean-gx's pin has not.) -/
+loop repeated for ever is inextensible, so it meets `S₀`. (lean-causal has the loop
+in any open set, `Causal.Causality.exists_inextensible_loop`.) -/
 theorem isCausal_of_isCauchySurface [T2Space M] (hC : C.CausallyArcConnected)
     (hS : C.IsCauchySurface S₀) (h : ∀ s ∈ S₀, ∀ z, C.le ⊤ s z → C.le ⊤ z s → z = s) :
     C.IsCausal := by

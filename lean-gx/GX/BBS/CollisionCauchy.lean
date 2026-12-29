@@ -165,6 +165,7 @@ def leCausality (A : SingularKStructure κ M) : Causal.Causality M where
   le_of_lt h := h.elim
   isOpen_lt_right _ _ := isOpen_empty
   isOpen_lt_left _ _ := isOpen_empty
+  glues W S hS V hV x y := ⟨(A.precausality_glues W S hS V hV x y).1, fun h => h.elim⟩
 
 variable {A : SingularKStructure κ M}
 

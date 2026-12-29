@@ -25,7 +25,7 @@ at every point (T-gx-particle-chart-dedup). **0 `sorry`**, standard axioms only.
 ## Main declarations
 
 * § 1 **Model-free.** `GX.ParticleCausalLocal.tarentinOn_of_chartIso`: lean-causal's
-  `TarentinOn W` (unfolded: it is not in the import closure at lean-gx's pin) crosses a
+  `TarentinOn W` (`Causal/ErsUniqueness.lean`, stated here by its body) crosses a
   `Causal.ChartIso` on every open `W` inside the chart's source (the partial form of
   `StaticDomainCausal.tarentinOn_of_isCausalIso`); `GX.ParticleCausalLocal.tarentin_of_cover`:
   a cover by opens each Tarentin as a space makes `C` Tarentin (`le_mono`, `interior_mono`).
