@@ -3,7 +3,9 @@ import GX.BBS.InteractionMaximal
 /-!
 # BBS § 3.6 and § 6.5: a spacetime with a Cauchy surface has the clause of record at its interactions
 
-Target `T-bbs-s6-clause-cauchy` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`), towards the second paragraph of `bbsrem:uniqueness_maximal_globally_hyperbolic` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2773–2779). No label is marked. `l.` is a line of that file. 0 `sorry`, standard axioms only.
+Target `T-bbs-s6-clause-cauchy` (`roadmap/roadmap.toml`, kind `research`, paper `bbs`), towards the second paragraph of `bbsrem:uniqueness_maximal_globally_hyperbolic` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2773–2779). `l.` is a line of that file. 0 `sorry`, standard axioms only.
+
+* **`bbsrem:uniqueness_maximal_globally_hyperbolic`** — `colI_v1.tex:2766` — `exists_unique_maximal_of_cauchy`, for the second paragraph, l.2773–2777; the first is `GX.InteractionExists.exists_two_maximal_extensions`; marked under DEC-352. Not certified: an `M` with no Cauchy surface before all the interactions, or none after all of them (SCOPE (b)); the reference to [colII].
 
 > Hence, we can extend the notion of causal curves, allowing them to cross an interaction or a space-like singular line, or to go for a while along a time-like or a light-like singular line. (l.1032–1033)
 

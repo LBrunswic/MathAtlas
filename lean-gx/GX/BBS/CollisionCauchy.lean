@@ -47,7 +47,7 @@ Target `T-bbs-s6-collision-cauchy` (`roadmap/roadmap.toml`, kind `research`, pap
 
 ## SCOPE (disclosed)
 
-* **(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here. The second paragraph of the remark (l.2773–2779) is not treated. `Σ` is that of l.2844–2848 and, as in l.2934, two particles collide and one goes out; the gluing is not that of l.2921–2928 or l.3053–3059.
+* **(a) No maximal extension** is built, of `N₀` or of `M₂`; the statement of record of l.2767–2768 has them, `GX.InteractionExists.exists_two_maximal_extensions` (DEC-352). The second paragraph (l.2773–2779) is `GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy`. `Σ` is that of l.2844–2848 and, as in l.2934, two particles collide and one goes out; the gluing is not that of l.2921–2928 or l.3053–3059.
 * **(b) « Space-like surface »** in `IsCauchySurfaceV` is that of record, whose local clauses use the curves with no clause at the interactions; `S` contains no interaction. It asks `C¹` off the lines; that `S` is `C^∞` there is stated in `M₁` only.
 * **(c) Global hyperbolicity of `M₂`** is l.2465, the existence of a Cauchy surface. A time function with Cauchy levels (l.2476), a splitting (l.2552) and compact diamonds are not proved for `M₂`.
 * **(d) `M₃`** is any Hausdorff structure at κ = −1; the embeddings must agree on `N₀`. That `M₁` and `M₂` are not isometric by another map is immediate, `M₁` having no interaction.

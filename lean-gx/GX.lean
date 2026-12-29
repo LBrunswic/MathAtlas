@@ -480,6 +480,7 @@ import GX.BBS.InteractionExtension
 import GX.BBS.InteractionMaximal
 import GX.BBS.InteractionClauseCauchy
 import GX.BBS.InteractionMaximalInstance
+import GX.BBS.InteractionExists
 import GX.BBS.SurgerySlab
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair

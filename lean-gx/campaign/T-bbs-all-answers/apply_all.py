@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The author's answers to OQ-179, OQ-211, OQ-212, OQ-213, OQ-214 and OQ-216, applied to a hub from ALL.json.
+"""The author's answers to OQ-179, OQ-211, OQ-212, OQ-213 and OQ-216, applied to a hub from ALL.json.
 
     apply_all.py --root HUB --date YYYY-MM-DD all                      as recommended; a rehearsal in memory
     apply_all.py --root HUB --date YYYY-MM-DD all --write              the same, written
     apply_all.py --root HUB --date YYYY-MM-DD 179=YES 211=CAUCHY,YES 213=LOCAL [--write]
     apply_all.py --root HUB statuses --commit SHA [--write]            the roadmap statuses, after the commit and the ledgers
 
-Answers: 179=YES|NO  211=CAUCHY|ACAUSAL,YES|NO  212=YES|NO  213=SLAB|LOCAL  214=YES|NO  216=YES|NO. Any subset, on one day or
+Answers: 179=YES|NO  211=CAUCHY|ACAUSAL,YES|NO  212=YES|NO  213=SLAB|LOCAL  216=YES|NO. Any subset, on one day or
 several: what is applied already is read in registers/DECISIONS.md. OQ-193 takes no answer here: YES to OQ-179 closes it as
 without object, and after NO it is asked again. Nothing is written unless every old string is found exactly once.
 It writes registers/DECISIONS.md, papers/bbs/certificate/curation.toml, roadmap/roadmap.toml, reports/atlas/hub.toml, comments of
@@ -22,7 +22,7 @@ from fnmatch import fnmatchcase
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = "registers/DECISIONS.md"
-ORDER = ["179", "211", "212", "213", "214", "216"]
+ORDER = ["179", "211", "212", "213", "216"]
 
 
 def die(msg):
@@ -43,9 +43,9 @@ def parse(words, recommended):
         if q == "193":
             die("OQ-193 takes no answer here: YES to OQ-179 closes it as without object; after NO it is a question of its own, with no text prepared")
         allowed = {"179": ["YES", "NO"], "211": ["CAUCHY,YES", "ACAUSAL,YES", "CAUCHY,NO", "ACAUSAL,NO"], "212": ["YES", "NO"],
-                   "213": ["SLAB", "LOCAL"], "214": ["YES", "NO"], "216": ["YES", "NO"]}
+                   "213": ["SLAB", "LOCAL"], "216": ["YES", "NO"]}
         if q not in allowed:
-            die("OQ-%s is not one of the six questions" % q)
+            die("OQ-%s is not one of the five questions" % q)
         if a not in allowed[q]:
             die("OQ-%s: %r is not an answer; one of %s%s" % (q, a, " | ".join(allowed[q]),
                 "; both words are needed" if q == "211" else ""))

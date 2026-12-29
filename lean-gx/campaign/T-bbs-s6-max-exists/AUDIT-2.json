@@ -1,0 +1,229 @@
+{
+ "target": "T-bbs-s6-max-exists",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "file_sha256": {
+  "before": "2661019ac084d5a070ccf99f11070d879ecb8b45031688f05164d27eb21e5604",
+  "after_lean_edits": "7df6ffc7a15edfa81ac7810755b6f1c8956e2fcbe7ba079e674e921b87256dfe",
+  "after_lean_and_mark_edits": "ea3594a7cc3463aeff8b269b86f47f761d56ef4528ad90589fb997ae42968140"
+ },
+ "labels": [
+  {
+   "label": "bbsrem:uniqueness_maximal_globally_hyperbolic",
+   "faithful": true,
+   "marked_correctly": true,
+   "proposed": "A, by a delegated DEC row, once the file is graduated with the mark texts",
+   "notes": "REPORT says partial, not marked: correct today. With this file both paragraphs are proved in their statement of record. Differences with the print: row_differences."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy with GXScaffold replaced by GX, lean -DwarningAsError=true, 9 declarations probed; the edited copies too"
+ },
+ "reader_of_the_text": {
+  "first_paragraph": "Claim: when extensions with interactions are admitted, a globally hyperbolic (M, S) may have maximal globally hyperbolic extensions that are not isometric over (M, S). Reason given, forward reference: from a spacetime without interaction, a surgery at an arbitrary point of a singular line makes another one with an interaction there. Unsaid: Cauchy surface with interactions; that maximal extensions exist.",
+  "second_paragraph": "Claim: uniqueness holds if no new interaction may appear. Argument: the extensions without interaction after a Cauchy surface later than all interactions, and before one earlier than all. So the two surfaces are presupposed. Last sentence: reference to [colII].",
+  "not_claimed": "that N and X fail to be isometric by some unrelated isometry: l.2664-2668 define the equivalence of extensions by i₂ = i ∘ i₁."
+ },
+ "attempts_to_refute": [
+  {
+   "attack": "union of an uncountable chain not second countable",
+   "result": "fails: regular part Lindelöf (exists_curve joins every point to S, so every component meets g(M)); if countably many members covering it are not cofinal, one member has every regular point, the rest are isolated interactions, countable by countable_isolated. No second countability of the union is assumed before."
+  },
+  {
+   "attack": "union not Hausdorff, or S no longer Cauchy",
+   "result": "fails: two points, or a causal curve on [0,1], lie in one member; S is closed in the union, whose closed sets are read in the members."
+  },
+  {
+   "attack": "interactions accumulate",
+   "result": "harmless: isolation is asked at points of the union only, and holds in each member, which is open; accumulation at a missing point adds nothing."
+  },
+  {
+   "attack": "Zorn on a proper class, or maximal only in the universe of M",
+   "result": "fails: Ext A S : Type (u+1), a preorder; and maximality in universe u gives it in every universe v, compiled (maximal_every_universe below): a second countable T1 space is small."
+  },
+  {
+   "attack": "maximal for lack of competitors",
+   "result": "class: second countable (convention, DEC-274 (a)), lines particles of any cone angle (l.2276-2277). Extensions with tachyons, photons, BTZ or Misner lines are excluded: to be disclosed. The pair stays without a common spacetime whatever its lines, since that part asks nothing of M₃. The class for M with cone angles < 2π only is not treated for the existence."
+  },
+  {
+   "attack": "N and X isometric by an isometry not over N₀",
+   "result": "possible by hand for some M₁: P with an isometry σ exchanging two particles, p and q = σ(p) on them, M₁ = P ∖ J⁻(q); N with a collision in place of q, X the same spacetime marked through σ. Not a refutation: the text's uniqueness is over (M, S). In the instance M₁ = M(Q), by hand, N is M₁ with its two ends, each with nothing on one side, and X has a point with particles on both sides, so they are not isometric at all."
+  },
+  {
+   "attack": "vacuity",
+   "result": "none: uniqueness_false is the negation of the general uniqueness statement, compiled with S compact and no hypothesis left; at_collision applies the existence to a spacetime that has a collision."
+  }
+ ],
+ "compiled_probe": "import IE\nopen GX GX.SingularChartStructure GX.CollisionCauchy GX.InteractionExtension GX.InteractionMaximal GX.InteractionClauseCauchy GX.InteractionMaximalInstance GX.InteractionExists TopologicalSpace Set Topology Filter\nuniverse u v\n\n/-- the instance with `S ⊆ N₀` and « no common spacetime » -/\ntheorem instance' :\n    ∃ (Q : Type) (_ : TopologicalSpace Q) (A₁ : SingularKStructure (-1) (ℝ × Q)) (C : Causal.Causality (ℝ × Q)),\n      A₁.IsMassiveParticleStructure ∧ A₁.sing.Nonempty ∧\n      ∀ p ∈ A₁.sing, ∃ (S : Set (ℝ × Q)) (N₀ : Opens (ℝ × Q)) (N X : Type) (_ : TopologicalSpace N) (_ : TopologicalSpace X) (𝒩 : SingularKStructure (-1) N) (𝒳 : SingularKStructure (-1) X)\n        (f : ℝ × Q → N) (i : N₀ → X), IsCompact S ∧ S ⊆ N₀ ∧ (∀ x, x ∈ N₀ ↔ ¬ C.le ⊤ x p) ∧ (A₁.restrictOpens N₀).IsParticleStructure ∧ IsCauchySurfaceV (A₁.restrictOpens N₀) (Subtype.val ⁻¹' S) ∧\n          IsCauchyExtension A₁ S 𝒩 f ∧ AreTwoMaximalAll (A₁.restrictOpens N₀) (Subtype.val ⁻¹' S) 𝒩 𝒳 (f ∘ Subtype.val) i := by\n  obtain ⟨Q, _, A₁, C, S₀, h1, h2, h3, h4, h5, h6, h7, -⟩ := GX.SmoothTimeFunction.exists_smoothTimeFunction_instance_compact\n  haveI := h1; haveI := h2\n  refine ⟨Q, _, A₁, C, h3, h5, fun p hp => ?_⟩\n  obtain ⟨L, _, Γ, Δ, k1, k2, k3⟩ := h3 p hp\n  obtain ⟨S, N₀, N, X, _, _, 𝒩, 𝒳, f, i, -, g2, g3, g4, g5, g6, g7, g8, -⟩ := exists_two_maximal_extensions.{0, 0} h4 ⟨S₀, h6⟩ k1 k2 k3\n  exact ⟨S, N₀, N, X, _, _, 𝒩, 𝒳, f, i, g6 S₀ h6 h7, g2, g3, g5, g4, g7, g8⟩\n\n/-- the remark, first paragraph, as one closed sentence: uniqueness fails, S compact, no interaction in (W,S) -/\ntheorem uniqueness_false : ¬ ∀ (W N X : Type) (_ : TopologicalSpace W) (_ : TopologicalSpace N) (_ : TopologicalSpace X) (Q : SingularKStructure (-1) W) (S : Set W)\n    (𝒩 : SingularKStructure (-1) N) (𝒳 : SingularKStructure (-1) X) (f : W → N) (i : W → X), Q.IsParticleStructure → IsCompact S → IsCauchySurfaceV Q S →\n    IsCauchyExtension Q S 𝒩 f → IsMaximalAll 𝒩 (f '' S) → IsCauchyExtension Q S 𝒳 i → IsMaximalAll 𝒳 (i '' S) →\n    ∃ φ : N ≃ₜ X, 𝒩.IsIso 𝒳 φ.toOpenPartialHomeomorph ∧ φ ∘ f = i := by\n  intro H\n  obtain ⟨Q, _, A₁, C, -, ⟨p, hp⟩, h⟩ := instance'\n  obtain ⟨S, N₀, N, X, _, _, 𝒩, 𝒳, f, i, h1, h2, -, h3, h4, -, h6⟩ := h p hp\n  have hSN : IsCompact (Subtype.val ⁻¹' S : Set N₀) :=\n    Topology.IsInducing.subtypeVal.isCompact_iff.2 <| by\n      have e : (Subtype.val : N₀ → ℝ × Q) '' (Subtype.val ⁻¹' S) = S := by rw [image_preimage_eq_inter_range, Subtype.range_coe, inter_eq_left.2 h2]\n      exact e.symm ▸ h1\n  exact h6.isometry_false (H N₀ N X _ _ _ _ _ 𝒩 𝒳 _ i h3 hSN h4 h6.first h6.first_maximal h6.second h6.second_maximal)\n\n/-- existence at a spacetime that has a collision -/\ntheorem at_collision (T : GX.HSTri.HSTriangle) : ∃ (M : Type) (_ : TopologicalSpace M) (A : SingularKStructure (-1) M) (S : Set M) (X : Type) (_ : TopologicalSpace X)\n    (𝒳 : SingularKStructure (-1) X) (i : M → X), (∃ x, A.IsInteraction x) ∧ IsCauchyExtension A S 𝒳 i ∧ IsMaximalAll 𝒳 (i '' S) ∧ ∃ x, 𝒳.IsInteraction x := by\n  obtain ⟨M, _, _, _, A, p, S₁, S₂, h1, h2, h3, h4, -, -, -, -⟩ := instance_clause T\n  obtain ⟨X, _, 𝒳, i, k1, k2⟩ := exists_maximal_extension h1 h3 h4\n  exact ⟨M, _, A, S₁, X, _, 𝒳, i, ⟨p, h2⟩, k1, k2, ⟨i p, (isInteraction_iff_of_embedding k1.emb p).1 h2⟩⟩\n\n/-- a structure carried by a homeomorphism -/\ndef carry {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) (A : SingularKStructure (-1) X) : SingularKStructure (-1) Y where\n  sing := h.symm ⁻¹' A.sing\n  atlas := (fun e => h.symm.toOpenPartialHomeomorph.trans e) '' A.atlas\n  compatible := by\n    rintro _ ⟨e, he, rfl⟩ _ ⟨e', he', rfl⟩\n    refine (gxGroupoid _ _).mem_of_eqOnSource (A.compatible e he e' he') ⟨?_, fun x _ => ?_⟩\n    · ext x; simp\n    · simp\n  support_eq := by\n    ext y\n    have := congrArg (h.symm y ∈ ·) A.support_eq\n    simp only [mem_support, mem_compl_iff, mem_preimage, eq_iff_iff] at this ⊢\n    rw [← this]\n    constructor\n    · rintro ⟨_, ⟨e, he, rfl⟩, hy⟩; exact ⟨e, he, by simpa using hy⟩\n    · rintro ⟨e, he, hy⟩; exact ⟨_, ⟨e, he, rfl⟩, by simpa using hy⟩\n\ntheorem carry_isIso {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (h : X ≃ₜ Y) (A : SingularKStructure (-1) X) : A.IsIsometricEmbedding (carry h A) h := by\n  refine ⟨h.toOpenPartialHomeomorph, rfl, rfl, fun x _ => by simp [carry], fun x _ hx e he hxe e' he' hxe' => ?_⟩\n  obtain ⟨e₁, he₁, rfl⟩ := he'\n  obtain ⟨g, hg⟩ := (isIso_refl A).2 x (mem_univ _) hx e he hxe e₁ he₁ (by simpa using hxe')\n  exact ⟨g, by simpa using hg⟩\n\ntheorem isCauchyExtension_carry {M : Type*} {Y : Type u} {Y' : Type v} [TopologicalSpace M] [TopologicalSpace Y] [TopologicalSpace Y'] {A : SingularKStructure (-1) M} {S : Set M}\n    {𝒴 : SingularKStructure (-1) Y} {k : M → Y} (E : IsCauchyExtension A S 𝒴 k) (h : Y ≃ₜ Y') : IsCauchyExtension A S (carry h 𝒴) (h ∘ k) := by\n  have hj := carry_isIso h 𝒴\n  haveI := E.t2; haveI := E.countable\n  haveI : T2Space Y' := h.t2Space\n  haveI : SecondCountableTopology Y' := h.symm.isEmbedding.secondCountableTopology\n  have loc := hj\n  obtain ⟨ψ, p1, p2, p3⟩ := loc\n  have hloc := fun z : Y' => GX.SurgeryExample.local_of_isIso E.spacetime p3 (z := z) (by\n    have := ψ.map_source (x := h.symm z) (p1 ▸ mem_univ _)\n    rwa [p2, h.apply_symm_apply] at this)\n  have hV : HasClause (carry h 𝒴) := fun γ hγ => by\n    obtain ⟨δ, h1, h2⟩ := InteractionMaximal.exists_lift hj hγ fun s _ => h.surjective _\n    exact isCurveV_congr (dir_comp true hj (E.clause _ h1)) fun s hs => (h2 s hs).symm\n  have hcaus : (leCausality (carry h 𝒴)).IsCausal := by\n    intro z w hz hw\n    obtain ⟨γ, hγ, -, h0, h1⟩ := (le_iff (by norm_num)).1 hz\n    obtain ⟨γ', hγ', -, h0', h1'⟩ := (le_iff (by norm_num)).1 hw\n    obtain ⟨δ, k1, k2⟩ := InteractionMaximal.exists_lift hj hγ fun s _ => h.surjective _\n    obtain ⟨δ', k1', k2'⟩ := InteractionMaximal.exists_lift hj hγ' fun s _ => h.surjective _\n    have i0 : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩\n    have i1 : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩\n    have e := InteractionMaximal.isCausal E.clause E.cauchy ((le_iff (by norm_num)).2 ⟨δ, k1, fun _ _ => trivial, rfl, rfl⟩)\n      ((le_iff (by norm_num)).2 ⟨δ', k1', fun _ _ => trivial, h.injective ((k2' 0 i0).trans (h0'.trans (h1.symm.trans (k2 1 i1).symm))), h.injective ((k2' 1 i1).trans (h1'.trans (h0.symm.trans (k2 0 i0).symm)))⟩)\n    rw [← h0, ← h1, ← k2 0 i0, ← k2 1 i1, e]\n  refine ⟨⟨⟨‹_›, fun z => (hloc z).1⟩, fun z hz => (hloc z).2 hz⟩, ‹_›, fun z hz hn => ?_, hj.comp E.emb, ?_⟩\n  · obtain ⟨y, rfl⟩ := h.surjective z\n    exact exists_line_image hj E.lines hz hn\n  · rw [image_comp]\n    refine isCauchySurfaceV_of hV hcaus ?_ ?_\n    · have hcl : IsClosed (h '' (k '' S)) := h.isClosed_image.2 E.cauchy.1.1\n      rw [← p2] at hcl ⊢\n      exact p3.isSpacelikeSurface_image (fun x _ => p1 ▸ mem_univ x) E.cauchy.1 hcl\n    · exact (Causal.IsEMorphismOn.isCauchySurfaceOn_image_iff (isEMorphism hj) hj.injective.injOn le_rfl\n          (by simp [h.surjective.range_eq]) (fun _ _ => trivial)).1 (isCauchySurface_leCausality E.clause E.cauchy)\n\n/-- **`IsMaximalAll` says the same for the spacetimes of every universe.** -/\ntheorem maximal_every_universe {X : Type u} [TopologicalSpace X] {𝒳 : SingularKStructure (-1) X} {T : Set X} (H : IsMaximalAll 𝒳 T)\n    (Y : Type v) [TopologicalSpace Y] (𝒴 : SingularKStructure (-1) Y) (k : X → Y) (E : IsCauchyExtension 𝒳 T 𝒴 k) : Function.Surjective k := by\n  haveI := E.t2; haveI := E.countable\n  haveI : Small.{u} Y := by\n    obtain ⟨B, hB⟩ := TopologicalSpace.exists_countable_basis Y\n    obtain ⟨hBc, -, hb⟩ := hB\n    haveI := hBc.to_subtype\n    obtain ⟨enc, henc⟩ := exists_injective_nat B\n    refine small_of_injective (β := Set ℕ) (f := fun y => enc '' {V | y ∈ (V : Set Y)}) fun y z e => ?_\n    by_contra hne\n    obtain ⟨U, hU, hy, hz⟩ := t1Space_iff_exists_open.1 inferInstance hne\n    obtain ⟨V, hV, hyV, hVU⟩ := hb.exists_subset_of_mem_open hy hU\n    exact hz (hVU ((Set.ext_iff.1 (henc.image_injective e) ⟨V, hV⟩).1 hyV))\n  letI : TopologicalSpace (Shrink.{u} Y) := TopologicalSpace.induced (equivShrink Y).symm inferInstance\n  let h : Y ≃ₜ Shrink.{u} Y := ((equivShrink Y).symm.toHomeomorphOfIsInducing ⟨rfl⟩).symm\n  have := H _ _ _ _ (isCauchyExtension_carry E h)\n  intro y\n  obtain ⟨x, hx⟩ := this (h y)\n  exact ⟨x, h.injective hx⟩\n#print axioms uniqueness_false\n#print axioms at_collision\n#print axioms isCauchyExtension_carry\n#print axioms maximal_every_universe\n",
+ "row_differences": [
+  "interaction made by replacing the past of p only, not by § 7's surgery (l.2768-2771); p is before S; that the interaction of X is a collision of two particles is in the construction, not in the statement",
+  "cone angle at p < 2π",
+  "« not isometric » is over N₀",
+  "competitors: second countable, lines particles",
+  "N may have interactions",
+  "second paragraph: M has a Cauchy surface before all its interactions and one after all of them; by hand they exist when S is compact and the interactions finitely many; second countable",
+  "l.2778-2779 is a reference"
+ ],
+ "certify_by_delegation": {
+  "answer": "YES",
+  "why": "NO to OQ-214 asked for exactly this existence and called the second paragraph ready, so both answers close the row: DEC-348 (b) is the same step. What remains to choose (record = the two claims; maximal; unique over (M, S)) is definitional and is the conceptual distinction of DEC-334 (a). Nothing printed is said to say something else, and no result is dropped: the surgery keeps its rows.",
+  "strongest_argument_against": "OQ-214 lists four points left out, and only the YES accepts (2), (3), (4). A NO is silent on them. « The place where such a surgery can be performed is arbitrary » (l.2770-2771) covers a particle of angle ≥ 2π, which l.1152-1160 count among massive particles, so an assertion of the remark is proved in a narrower form, and Lean < paper is never certified; to call that sentence a pointer is to say what the author meant, which is his. Reply: the sentence is about the surgery of § 7, which has its own rows; the claim it supports is a negation, for which one example is enough; the OQ text itself says that under NO the row waits for the existence only. The ruling must say that it does not answer for the author, and the row must keep the points.",
+  "condition": "file graduated with lean_edits and mark_edits, DEC row recorded, OQ-214 set RULED by it, this audit's edits read once."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean:697",
+   "what": "The instance does not say S ⊆ N₀, so « S compact » is said in M₁ only and the compact Cauchy surface of N₀ is not in the statement; nor does it say what N₀ is.",
+   "fix": "lean_edits 1-3 (compiled)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean:28",
+   "what": "« Σ a closed hyperbolic surface with cone points »: e(Σ) is a manifold only for a sphere.",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean:45,47",
+   "what": "SCOPE (b), (d) understate what is known by hand: N and X can be isometric otherwise; in the instance N does have interactions.",
+   "fix": "lean_edits 5, 6"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json:3",
+   "what": "package names the target.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml",
+   "what": "The target has no block, though the file header cites one.",
+   "fix": "add it with the title and result of master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "IsCompact S ∧ p ∉ N₀ ∧",
+   "new": "IsCompact S ∧ S ⊆ N₀ ∧ (∀ x, x ∈ N₀ ↔ ¬ C.le ⊤ x p) ∧"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "𝒩, 𝒳, f, i, -, -, g3, g4, g5, g6, g7, g8, -⟩",
+   "new": "𝒩, 𝒳, f, i, -, g2, g3, g4, g5, g6, g7, g8, -⟩"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "g6 S₀ h6 h7, fun h8 => (g3 _).1 h8 (C.le_refl trivial), g5, g4, g7, g8⟩",
+   "new": "g6 S₀ h6 h7, g2, g3, g5, g4, g7, g8⟩"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "The vertex of `e(Σ)`, `Σ` a closed hyperbolic surface with cone points, has nothing before it.",
+   "new": "The vertex of `e(Σ)`, `Σ` a hyperbolic sphere with cone points, has nothing before it."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "That no other isometry exists between `N` and `X` is not said.",
+   "new": "Nothing is said of an isometry that moves the points of `N₀`; by hand, for some `M₁` and `p` there are such `N` and `X` with one."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "that it has no interaction is not said, and may be false.",
+   "new": "that it has no interaction is not said; by hand it is false for the `M₁` of the instance, whose two ends can be added as interactions."
+  }
+ ],
+ "mark_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "towards the first paragraph of `bbsrem:uniqueness_maximal_globally_hyperbolic` (`papers/bbs/legacy/labeled/colI_v1.tex` l.2766–2771). No label is marked. `l.` is a line of that file.",
+   "new": "`papers/bbs/legacy/labeled/colI_v1.tex`; `l.` is a line of that file."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "## Main declarations\n",
+   "new": "## Certified\n\n* **`bbsrem:uniqueness_maximal_globally_hyperbolic`** — l.2766–2780, under DEC-352, for its two claims. L.2767–2768: `exists_two_maximal_extensions`, `exists_maximal_extension`. L.2773–2774: `GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy`, `M` having the two Cauchy surfaces of l.2775–2777. Not certified: the surgery of § 7 (l.2768–2771), [colII] (l.2778–2779).\n\n## Main declarations\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExists.lean",
+   "old": "The second paragraph, l.2773–2779, is `GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy`.",
+   "new": "The second paragraph, l.2773–2779, is `GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy`: nothing is said of an `M` with no Cauchy surface before all its interactions, or none after them."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-max-exists/REPORT.json",
+   "old": "\"package\": \"T-bbs-s6-max-exists\"",
+   "new": "\"package\": \"lean-gx\""
+  }
+ ],
+ "master_text": {
+  "1_decision": "DEC-352 (next free) | BBS § 6.5, bbsrem:uniqueness_maximal_globally_hyperbolic (l.2766–2780), after T-bbs-s6-max-exists (GX/BBS/InteractionExists.lean). OQ-214 has now one outcome: (a) OQ-214 asked whether the remark may be certified although no extension was shown to be maximal among all the spacetimes with interactions; its answer NO keeps the row open « until maximal extensions are shown to exist among all the spacetimes with interactions ». They are shown to exist, and N₀ has two of them, not isometric over N₀. So the row closes with either answer. This ruling does not say which answer the author would have given; the point (1) that he was asked to leave out is no longer left out. (b) The remark makes two claims of the objects of the paper: uniqueness is no longer true if interactions are allowed (l.2767–2768), and it holds if no new interaction can be introduced (l.2773–2774). L.2768–2771 say where the first comes from, a surgery that « in the next section we will see »; l.2775–2777 give the argument of the second; l.2778–2779 refer to [colII]. These are facts, read in the text. The choice is that the two claims are the statement of record and that the mark certifies them; the surgery of § 7 keeps its own rows and is not certified by this one. The route is free, as in DEC-283: the interaction is made by replacing the past of p only. (c) The first claim denies a general statement, so an example is enough; what is proved is wider, every globally hyperbolic M₁ with particles only and every point p of a particle of cone angle < 2π. The angles ≥ 2π are left out and the row says so. (d) « Maximal » (l.2650–2652) with interactions allowed is GX.InteractionExists.IsMaximalAll: every Cauchy embedding in a second countable singular AdS spacetime whose singular lines are particles (l.2276–2277, DEC-274 (a)), with any interactions, is onto. « Unique » is over the marked spacetime, the equivalence of l.2664–2668, as for bbsprop:extension2. (e) The second claim is proved for M with a Cauchy surface before all the interactions and one after all of them, which l.2775–2777 presuppose; the others are left out and the row says so. | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds and on the conceptual distinction of DEC-334 and DEC-348; no result is set aside; the author may reverse it by a later DEC row",
+  "1_register": "OQ-214: OPEN → RULED (DEC-352)",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "bucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"OQ-214, asked of the author (T-bbs-s6-uniqueness-remark): whether the first paragraph is established by what is proved, two extensions of one spacetime, each maximal among those with no interaction but its own, that no spacetime contains together, no maximal extension among all the spacetimes with interactions being built. The second paragraph (l.2773–2779) is proved, GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy; it waits because the two paragraphs have one label\"\n",
+    "new": "bucket = \"A\"\n"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "notes = \"Partial. Proved: Take a globally hyperbolic spacetime M₁ whose singular lines are particles, and any point p on a particle of cone angle < 2π. There are an open part N₀ of M₁ with a smooth Cauchy surface S, and a second globally hyperbolic spacetime M₂, with one interaction, in which N₀ embeds isometrically; S is a Cauchy surface of N₀, of M₁ and of M₂, and is compact if M₁ has a compact one. No Hausdorff singular AdS spacetime, with or without interactions, contains M₁ and M₂ by isometric embeddings that agree on N₀ (GX.CollisionCauchy.exists_two_extensions, κ = −1). With maximal extensions (GX.InteractionMaximalInstance.exists_two_maximal_no_common): let N₀ be all of M₁ that is not in the closed causal past of p. Then N₀ has a Cauchy surface S, and (N₀, S) has two extensions: N, which contains M₁ and has particles only, and X, which has one interaction. Each is maximal among the extensions with no interaction but its own, and no Hausdorff singular AdS spacetime contains N and X by isometric embeddings that agree on N₀. It uses a Cauchy surface of M₂ before its interaction (exists_two_extensions_before). It is not said that N or X is maximal when other interactions are allowed. If M₁ and M₂ have extensions that are maximal among all the spacetimes with interactions, these are two such extensions of (N₀, S), not isometric by an isometry that is the identity on N₀ (compiled in the audit, three lines). In exists_two_extensions M₂ is M₁, less what is not in the future of a slice below p, with the past cone of p replaced: this is not the surgery of l.3053–3059, which changes both cones. « Cauchy surface » in M₂ is l.2451 word for word for the causal curves of record at an interaction (GX.CollisionCauchy.IsCauchySurfaceV); without interaction it is the definition of record. Instances: the hyperbolic plane with one cone point times ℝ, every angle < 2π; a sphere with three cone points of angle π/2 times ℝ, S compact; the same with the maximal extensions (instance_before, instance_before_compact). No maximal extension among all the spacetimes with interactions is built. The case of a particle of cone angle ≥ 2π is not proved. Second paragraph (l.2773–2779), proved (GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy): let M be a singular AdS spacetime with interactions, second countable, its other singular points on particles of any cone angle (l.2276–2277), with a Cauchy surface before all the interactions and one after all of them, as l.2775–2777 suppose. Among the globally hyperbolic extensions of M whose interactions are those of M and whose other singular points are on particles there is a greatest one; it is maximal, and every other maximal one is isometric to it by one isometry that is the identity on M. The Cauchy surfaces need not be compact. Extensions are Cauchy embeddings (l.2582) in second countable spacetimes. That a causal curve comes to an interaction from its closed past light cone and leaves it in its closed future light cone, which the causal curves of record have by definition (DEC-269 (c)), is a theorem for all the curves that are only continuous there, from the Cauchy surface (GX.InteractionClauseCauchy.hasClause_of_near). Nothing is said of an M with no such pair of Cauchy surfaces. Instance: a neighbourhood of the vertex of e(Σ), Σ the double of a triangle, where two particles collide and one goes on (GX.InteractionClauseCauchy.instance_clause; the surfaces are not compact). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 47 (§6.5); flat (ETT / CBG); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); the rest was built since: T-bbs-s7-hs-triangle-double, T-bbs-s6-collision-glue, T-bbs-s6-collision-cauchy (atlas-team, 2026-12-28), audited.\"",
+    "new": "notes = \"Closed, marked under DEC-352, for the two claims of the remark. First claim (l.2767–2768), uniqueness is no longer true if interactions are allowed (GX.InteractionExists.exists_two_maximal_extensions): take a globally hyperbolic spacetime M₁ whose singular lines are particles, without interaction, and any point p on a particle of cone angle < 2π. Let N₀ be all of M₁ that is not in the closed causal past of p. Then N₀ has a Cauchy surface S, compact if M₁ has a compact one, and (N₀, S) has two maximal globally hyperbolic extensions, N, which contains M₁, and X, which has an interaction. They are not isometric by an isometry that is the identity on N₀, and no Hausdorff singular AdS spacetime contains both by isometric embeddings that agree on N₀. « Maximal » is l.2650–2652 with interactions allowed, new ones included: every Cauchy embedding in a second countable singular AdS spacetime whose singular lines are particles, of any cone angle, is onto. Such maximal extensions exist for every (M, S), whatever its interactions and S compact or not (exists_maximal_extension), which the text states only without interaction. « Cauchy surface » in a spacetime with interactions is l.2451 word for word for the causal curves of record at an interaction (GX.CollisionCauchy.IsCauchySurfaceV); without interaction it is the definition of record. Instance: a sphere with three cone points of angle π/2 times ℝ, S compact, every point p of the particles. What this does not say. (1) « Not isometric » is over N₀, as « unique » is in bbsprop:extension2 (l.2664–2668); nothing is said of an isometry that moves the points of N₀, and by hand there is one in some cases. (2) It is not said that N has no interaction; by hand, in the instance, its two ends can be added as interactions, and so they are in N. (3) The interaction of X is not made by the surgery of § 7 that l.2768–2771 announce: only the past of p is replaced, and p is before S. That surgery is not certified here; its corollary is the row bbscor:hs_sphere_lemma_surgery_key_spacetime. (4) Nothing is said at a point of a particle of cone angle ≥ 2π. (5) Extensions with tachyons, photons or other singular lines are not among the competitors. Second paragraph (l.2773–2779), proved (GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy): let M be a singular AdS spacetime with interactions, second countable, its other singular points on particles of any cone angle (l.2276–2277), with a Cauchy surface before all the interactions and one after all of them, as l.2775–2777 suppose. Among the globally hyperbolic extensions of M whose interactions are those of M and whose other singular points are on particles there is a greatest one; it is maximal, and every other maximal one is isometric to it by one isometry that is the identity on M. The Cauchy surfaces need not be compact. Extensions are Cauchy embeddings (l.2582) in second countable spacetimes. That a causal curve comes to an interaction from its closed past light cone and leaves it in its closed future light cone, which the causal curves of record have by definition (DEC-269 (c)), is a theorem for all the curves that are only continuous there, from the Cauchy surface (GX.InteractionClauseCauchy.hasClause_of_near). Nothing is said of an M with no such pair of Cauchy surfaces, for instance one with interactions as late as one likes. L.2778–2779, on [colII], is a reference and is not certified. Instance: a neighbourhood of the vertex of e(Σ), Σ the double of a triangle, where two particles collide and one goes on (GX.InteractionClauseCauchy.instance_clause; the surfaces are not compact). History (dated entries, superseded by the lines above): Triage (T-bbs-triage, 2026-11-20): REVIEW §A row 47 (§6.5); flat (ETT / CBG); layer L3b, through lean-causal; wave W3. ETT carries this causal theory in the flat topological setting (REVIEW §A); the singular-spacetime vocabulary of L3b is built (GX/BBS/SingularAdS.lean, GX/BBS/CauchySurface.lean); the rest was built since: T-bbs-s7-hs-triangle-double, T-bbs-s6-collision-glue, T-bbs-s6-collision-cauchy (atlas-team, 2026-12-28), audited.\""
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/CollisionCauchy.lean\", \"GX/BBS/CollisionGlue.lean\", \"GX/BBS/InteractionClauseCauchy.lean\", \"GX/BBS/InteractionExtension.lean\", \"GX/BBS/InteractionMaximal.lean\", \"GX/BBS/InteractionMaximalInstance.lean\", \"GX/Lorentz/HSTriangle.lean\"]",
+    "new": "extra_lean_files = [\"GX/BBS/CollisionCauchy.lean\", \"GX/BBS/CollisionGlue.lean\", \"GX/BBS/InteractionClauseCauchy.lean\", \"GX/BBS/InteractionExists.lean\", \"GX/BBS/InteractionExtension.lean\", \"GX/BBS/InteractionMaximal.lean\", \"GX/BBS/InteractionMaximalInstance.lean\", \"GX/Lorentz/HSTriangle.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "decls = [\"GX.InteractionMaximalInstance.exists_two_maximal_no_common\", \"GX.InteractionMaximalInstance.AreTwoMaximal\", \"GX.InteractionMaximalInstance.exists_two_extensions_before\", \"GX.InteractionMaximalInstance.instance_before\", \"GX.InteractionMaximalInstance.instance_before_compact\", \"GX.CollisionCauchy.exists_two_extensions\", \"GX.CollisionCauchy.AreTwoExtensions\", \"GX.CollisionCauchy.no_common_extension\", \"GX.CollisionCauchy.instance_two_extensions\", \"GX.CollisionCauchy.instance_two_extensions_compact\", \"GX.CollisionCauchy.IsCauchySurfaceV\", \"GX.CollisionCauchy.IsGloballyHyperbolicV\", \"GX.CollisionCauchy.isCauchySurfaceV_iff\", \"GX.CollisionCauchy.isGloballyHyperbolicV_iff\", \"GX.CollisionCauchy.IsCauchySurfaceV.existsUnique\", \"GX.CollisionCauchy.IsCollisionChart.isCauchySurfaceV\", \"GX.CollisionCauchy.IsCollisionChart.isCurveV_iff\", \"GX.CollisionCauchy.IsCollisionChart.isCausal\", \"GX.CollisionCauchy.IsCollisionChart.causality_false\", \"GX.CollisionCauchy.isCauchySurfaceFor_common\", \"GX.CollisionCauchy.isCompact_of_isCauchySurfaceFor\", \"GX.CollisionGlue.exists_collision_of_globallyHyperbolic\", \"GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy\", \"GX.InteractionClauseCauchy.exists_greatest_of_cauchy\", \"GX.InteractionClauseCauchy.hasClause_of_cauchy\", \"GX.InteractionClauseCauchy.hasClause_of_near\", \"GX.InteractionClauseCauchy.instance_clause\", \"GX.InteractionMaximal.IsExtensionNoNew\", \"GX.InteractionMaximal.IsMaximalNoNew\", \"GX.InteractionMaximal.HasParticleLines\", \"GX.InteractionMaximal.isMaximalNoNew_of_particles\", \"GX.InteractionMaximal.instance_maximal\", \"GX.InteractionExtension.IsExtensionData.isExtension\", \"GX.HSTri.HSTriangle.interaction\"]",
+    "new": "decls = [\"GX.InteractionExists.exists_two_maximal_extensions\", \"GX.InteractionExists.exists_maximal_extension\", \"GX.InteractionExists.IsMaximalAll\", \"GX.InteractionExists.IsCauchyExtension\", \"GX.InteractionExists.AreTwoMaximalAll\", \"GX.InteractionExists.instance_two_maximal_extensions\", \"GX.InteractionMaximalInstance.exists_two_maximal_no_common\", \"GX.InteractionMaximalInstance.AreTwoMaximal\", \"GX.InteractionMaximalInstance.exists_two_extensions_before\", \"GX.InteractionMaximalInstance.instance_before\", \"GX.InteractionMaximalInstance.instance_before_compact\", \"GX.CollisionCauchy.exists_two_extensions\", \"GX.CollisionCauchy.AreTwoExtensions\", \"GX.CollisionCauchy.no_common_extension\", \"GX.CollisionCauchy.instance_two_extensions\", \"GX.CollisionCauchy.instance_two_extensions_compact\", \"GX.CollisionCauchy.IsCauchySurfaceV\", \"GX.CollisionCauchy.IsGloballyHyperbolicV\", \"GX.CollisionCauchy.isCauchySurfaceV_iff\", \"GX.CollisionCauchy.isGloballyHyperbolicV_iff\", \"GX.CollisionCauchy.IsCauchySurfaceV.existsUnique\", \"GX.CollisionCauchy.IsCollisionChart.isCauchySurfaceV\", \"GX.CollisionCauchy.IsCollisionChart.isCurveV_iff\", \"GX.CollisionCauchy.IsCollisionChart.isCausal\", \"GX.CollisionCauchy.IsCollisionChart.causality_false\", \"GX.CollisionCauchy.isCauchySurfaceFor_common\", \"GX.CollisionCauchy.isCompact_of_isCauchySurfaceFor\", \"GX.CollisionGlue.exists_collision_of_globallyHyperbolic\", \"GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy\", \"GX.InteractionClauseCauchy.exists_greatest_of_cauchy\", \"GX.InteractionClauseCauchy.hasClause_of_cauchy\", \"GX.InteractionClauseCauchy.hasClause_of_near\", \"GX.InteractionClauseCauchy.instance_clause\", \"GX.InteractionMaximal.IsExtensionNoNew\", \"GX.InteractionMaximal.IsMaximalNoNew\", \"GX.InteractionMaximal.HasParticleLines\", \"GX.InteractionMaximal.isMaximalNoNew_of_particles\", \"GX.InteractionMaximal.instance_maximal\", \"GX.InteractionExtension.IsExtensionData.isExtension\", \"GX.HSTri.HSTriangle.interaction\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "With interactions the text neither says what a Cauchy surface is nor that a maximal extension exists.",
+    "new": "With interactions the text neither says what a Cauchy surface is nor that a maximal extension exists. One does (GX.InteractionExists.exists_maximal_extension)."
+   }
+  ],
+  "3_import": "import GX.BBS.InteractionExists",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/InteractionMaximal.lean",
+    "old": "Nothing is said of a maximal extension among all the spacetimes with interactions.",
+    "new": "Nothing is said here of a maximal extension among all the spacetimes with interactions; that there is one is `GX.InteractionExists.exists_maximal_extension`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/InteractionMaximalInstance.lean",
+    "old": "A maximal extension among all the spacetimes with interactions is not built, and it is not said that `N` or `X` is one. Whether this is what l.2767–2768 claim is OQ-214, and is not decided here.",
+    "new": "It is not said that `N` or `X` is maximal among all the spacetimes with interactions. Two extensions that are so, and that no spacetime contains together, are in `GX.InteractionExists.exists_two_maximal_extensions`."
+   },
+   {
+    "file": "lean-gx/GX/BBS/CollisionCauchy.lean",
+    "old": "**(a) No maximal extension** is built, of `N₀` or of `M₂`; that the statement of `exists_two_extensions` is what l.2767–2768 claim is OQ-214, and is not decided here. The second paragraph of the remark (l.2773–2779) is not treated.",
+    "new": "**(a) No maximal extension** is built, of `N₀` or of `M₂`: for l.2767–2768 see `GX.InteractionExists.exists_two_maximal_extensions`, and for the second paragraph of the remark (l.2773–2779) `GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy`."
+   }
+  ],
+  "5_kb": {
+   "title": "Maximal extensions exist when new interactions are allowed, and are not unique",
+   "body": "GX.InteractionExists.exists_maximal_extension, IsMaximalAll, exists_two_maximal_extensions. A chain of extensions is covered by countably many of them: the regular part of the union is Lindelöf, and what one member with all the regular points misses is made of isolated interactions. An extension can add an interaction and no regular point (the vertex of e(Σ), Σ a hyperbolic sphere with cone points), so « maximal without interaction » is not « maximal ». IsMaximalAll in the universe of M gives it in every universe."
+  },
+  "6_roadmap": {
+   "T-bbs-s6-max-exists": {
+    "title": "BBS § 6.5: every globally hyperbolic singular AdS spacetime whose lines are particles, with any interactions, has an extension that is maximal among all of them, new interactions allowed; for every M₁ with particles only and every p of angle < 2π, N₀ = M₁ ∖ J⁻(p) has two, not isometric over N₀, that no spacetime contains together",
+    "result": "RESULT (audit, 2026-12-29): proved as titled, GX/BBS/InteractionExists.lean: GX.InteractionExists.exists_maximal_extension, exists_two_maximal_extensions; instance instance_two_maximal_extensions, S compact."
+   },
+   "T-bbs-s6-uniqueness-remark": {
+    "status": "done",
+    "result": "DEC-352: the remark is certified for its two claims, GX.InteractionExists.exists_two_maximal_extensions and GX.InteractionClauseCauchy.exists_unique_maximal_of_cauchy. Not made by § 7's surgery, which the title announced."
+   }
+  }
+ },
+ "further_round_needed": "No new proof. The statement of the instance is changed by lean_edits (compiled, one conjunct made stronger, one added); the master or the other auditor should read those three lines and the row text. The probe theorems are not proposed for the library.",
+ "scope_ok": "git status shows only the file and the campaign directory for this target."
+}

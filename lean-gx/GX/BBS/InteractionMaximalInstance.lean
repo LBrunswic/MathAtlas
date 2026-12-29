@@ -41,7 +41,7 @@ Target `T-bbs-s6-max-instance` (`roadmap/roadmap.toml`, kind `research`, paper `
 ## SCOPE (disclosed)
 
 * **(a) `M₂`** is not the one of `GX.CollisionCauchy.exists_two_extensions`, which keeps only the part of `M₁` after the lower slice `S₋` of a tube: here all of `M₁ ∖ J⁻(p)` is kept, and `N₀` is larger. Nothing is proved on the smaller one.
-* **(b) « Maximal »** is among the extensions whose interactions are those of the spacetime and whose other singular points are on particles. A maximal extension among all the spacetimes with interactions is not built, and it is not said that `N` or `X` is one. Whether this is what l.2767–2768 claim is OQ-214, and is not decided here.
+* **(b) « Maximal »** is among the extensions whose interactions are those of the spacetime and whose other singular points are on particles. A maximal extension among all the spacetimes with interactions is not built here, and it is not said that `N` or `X` is one: two that are, `GX.InteractionExists.exists_two_maximal_extensions`. The latter is the statement of record of l.2767–2768 (DEC-352).
 * **(c) `S₁`** is `C^∞` off the lines by its construction; the statement says « Cauchy surface » (space-like surface of record) only. That `S₁` is before `S` is not stated.
 * **(d) Not here**: particles of angle `≥ 2π`; the surgery of l.3053–3059.
 
