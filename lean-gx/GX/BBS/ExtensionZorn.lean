@@ -72,11 +72,10 @@ DEC-33).
   not the statement.
 * **Instances.** §§ 3 and 5 show both hypotheses hold as soon as the preorder has a top element,
   in particular when `(M, A, C) ∈ P` is itself maximal for `P`
-  (`seqBound_countableCofinality_of_isMaximalFor`). No marked singular AdS spacetime is yet proved
-  maximal in the library (no `IsMaximalFor` instance in `GX`), so **no concrete class with either
-  hypothesis proved is given**: the obstruction is a maximality theorem for an explicit marked AdS
-  domain (every Cauchy embedding of it into a Hausdorff, second countable particle structure onto)
-  or, for `SeqBound`, the family gluing. Every other hypothesis of
+  (`seqBound_countableCofinality_of_isMaximalFor`). None is given in this file. Explicit maximal
+  marked AdS spacetimes are in `GX/Lorentz/StaticMaximal.lean`, the static domain of `ũAdS₃` among them:
+  every Cauchy embedding of it into a Hausdorff particle structure is onto
+  (`GX.StaticMaximal.surjective_of_isCauchyEmbeddingFor`). Every other hypothesis of
   `exists_maximal_cauchyEmbedding` has an instance: § 7, `GX.adsStatic_exists_maximal_cauchyEmbedding`,
   the static base of `ExtensionOrder` in the class `extensionTargets`, where only `SeqBound` and
   `CountableCofinality` remain.

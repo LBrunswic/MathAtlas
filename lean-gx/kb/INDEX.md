@@ -1453,3 +1453,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1448](entries/1448-the-cusps-of-an-admissible-representatio.md) | pattern | The cusps of an admissible representation: stabilizers, orbits of null vectors, horoballs, covering (GX.CuspOrbits, GX.CuspCover) |
 | [1449](entries/1449-markings-of-up-to-conjugation-carried-by.md) | pattern | Markings of π₁ up to conjugation, carried by paths; from « realized » to a point of the deformation space (GX.DeformationSpace) |
 | [1450](entries/1450-from-an-admissible-representation-to-a-m.md) | pattern | From an admissible representation to a marked 𝔼₀-manifold: the potential, the filling, the marking, the maximal extension (GX.CuspPotential, GX.SurjConstruct) |
+| [1451](entries/1451-a-spacetime-with-a-static-causality-is-c.md) | pattern | A spacetime with a static Causality is Cauchy-maximal, compact Cauchy surface or not |
+| [1452](entries/1452-quotient-of-an-open-set-of-ads-by-one-el.md) | pattern | Quotient of an open set of ũAdS₃ by one element of a one-parameter group of isometries that shifts a function |
+| [1453](entries/1453-the-polar-chart-at-a-light-like-vertex-o.md) | pattern | The polar chart at a light-like vertex of a doubled triangle, and what the hole theorem does not cover: GX.PhotonPair |

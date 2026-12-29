@@ -1163,8 +1163,8 @@ theorem adsCoverMap_fuchsAdSChart (s : ℝ) (P : HypPlaneConePoint (2 * π)) :
       smul_smul]
 
 /-- **The image of the Fuchsian chart at `α = 2π` is `adsStaticDomain`**, the domain
-`{|θ| + d(Y, Y₀) < π/2}` of `ũAdS₃` on which the slice `θ = 0` is a Cauchy surface (its maximality
-is not formalized). -/
+`{|θ| + d(Y, Y₀) < π/2}` of `ũAdS₃` on which the slice `θ = 0` is a Cauchy surface. It is
+maximal: `GX.StaticMaximal.adsStaticDomain_isMaximalCauchy` (`GX/Lorentz/StaticMaximal.lean`). -/
 theorem image_fuchsAdSChart :
     fuchsAdSChart '' univ = (adsStaticDomain : Set (AdSCover 2)) := by
   have h1 : fuchsAdSChart '' univ =

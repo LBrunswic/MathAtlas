@@ -429,6 +429,9 @@ import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
 import GX.BBS.HSBlackHole
 import GX.BBS.GottBlackHole
+import GX.Lorentz.StaticMaximal
+import GX.BBS.AdSShiftQuotient
+import GX.BBS.PhotonPair
 import GX.BBS.ExtLeafCCC
 import GX.BBS.DSShapesRegular
 import GX.BBS.LclosedTachyonCycle

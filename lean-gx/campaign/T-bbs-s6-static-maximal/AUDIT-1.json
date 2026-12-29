@@ -1,0 +1,177 @@
+{
+ "target": "T-bbs-s6-static-maximal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "All four parts are proved, and (1) is stronger than the plan: X compact is allowed. The theorem is true for X compact with two points, checked by hand; the planner's « false for X compact » is wrong. Nothing vacuous, no hidden hypothesis. Six minor findings, on texts only; no new Lean.",
+ "labels": [],
+ "central_questions": {
+  "1 X compact": "TRUE, by hand and independently of the file. Let y₀ be a first point out of i(ℝ × X), after Σ. The shadow J⁻(y*) ∩ Σ is compact (Σ Cauchy, N globally hyperbolic), so the times of the points i(w) → y₀ are unbounded, X is bounded, and J⁻(i w) contains every i(p) once w is late enough. J⁻(y₀) being closed, the whole range is in J⁻(y₀), and in I⁻(y₀) since i(p) ≪ i(p + 1). The same at any other point z ≤ y₀ out of the range and after Σ gives y₀ ≤ z, so z = y₀. So near y₀ every z ≤ y₀, z ≠ y₀ is ≪ y₀, and J⁻(y₀) ∖ {y₀} is open and closed near y₀ away from y₀. In a static chart whose base has a second point b, the vertical segment above b, |s| ≤ d(a, b), joins J⁻(y₀) to J⁺(y₀) without y₀: contradiction with causality. The geometric content: a single point cannot have all of a cone of dimension ≥ 2 as its strict chronological past. What makes it so: causality of N (derived from the Cauchy surface, CauchyReach.globallyHyperbolic), closed J^±, the Cauchy surface for the compact shadow, the static charts of N for the last step. For X a point the last step has no b, and the theorem fails.",
+  "1 would-be counterexamples": "(a) ]−∞, 1[ × X in ℝ × X, X compact with two points: it is not isomorphic to a static ℝ × Y, Y geodesic (Y has two points by dimension; a level of it would be Cauchy in ℝ × X, since an inextensible curve of ℝ × X meets t < 1 in a connected inextensible curve; the theorem then says onto). Concretely, near t = 1 a point does not see all of X, whereas in the static spacetime every point is before all late points. (b) Minkowski space ℝ × ℝ² in the Einstein cylinder ℝ × S²: {t = 0} becomes S² less a point, not closed, not Cauchy; the shadow of a point after i⁰ is not compact. No larger N can do better, by the theorem. (c) X a point: ]−∞, 0[ in ℝ, all hypotheses true, not onto: compiled, exists_extension_of_point. (d) −dt² + cos² t h, S closed: at t → π/2 all of space is seen, only one ideal point could be added, and its link would have no space-like part: not in the class of particles.",
+  "1 satisfiability": "The hypotheses on N are not quietly unsatisfiable for proper extensions: exists_extension_of_point has them all with a map not onto; adsStaticSubdomain < adsStaticDomain is a proper Cauchy embedding in the class of record, of a source that is not static. For X compact with two points all the hypotheses hold at once: compiled in the probe (S the sphere with three cone points, N = ℝ × S, i = id). X proper is a consequence of the hypotheses: compiled in the probe.",
+  "2 the class": "IsMaximalCauchy = IsMaximalFor particleTargets: every Cauchy embedding i of (M, S) into an N, in the universe of M, which is a singular AdS spacetime all of whose singular points are on time-like lines, any cone angle, is onto; Cauchy surfaces are those of record in M and in N. It is the notion used by maximal_extension_unique (bbsprop:extension2) and equivalent to that of bbsprop:extension1 (IsMaximalFor causalExtensionTargets) when the Cauchy surface is second countable (isMaximalCauchy_iff_isMaximalFor_causal). Differences from the print: wider than « only massive particles », so stronger; narrower than « a singular AdS spacetime » of l.2651 read alone, with interactions. That difference is real: by hand the vertex of the cone over S at t = π/2 can be added to M(S), S a sphere with cone points, as papers/bbs/NOTES-3+1.md N75 says (« can be added to −dt² + cos² t h, which is maximal without interaction »). The docstrings do not promise more, but did not say this: finding 1.",
+  "3 instances": "particle_isMaximalCauchy: for every α > 0 and c, all clauses for one A, one C, one S: singular AdS spacetime, particle structure, sing = ℝ × {apex}, cone angle α, Cauchy surface, not compact, maximal; α = π is its case, at c = 0. For α = 2π the line is a regular one declared singular. exists_compact_isMaximalCauchy: S ≃ₜ S², three distinct cone points of angle 2·(π/4), massive, each level a compact Cauchy surface, M(S) maximal. Both compile.",
+  "4 uniqueness": "N ranges over Type, the universe of the sub-domain; N is asked neither Hausdorff (it follows from IsSingularAdSSpacetime) nor second countable nor causal. The quantified clause is inhabited (N = the static domain, compiled). surjective_of_isCauchyEmbeddingFor covers targets in any universe for maximality. Only one sub-domain, adsStaticSubdomain, not « its sub-domains » of the title: finding 6.",
+  "6 import": "Causal.Remarks.SingularRigid.Morphism is in the strict library Causal (globs Causal.*, warningAsError), present at the pin 337f2ca4, package tree clean; its closure is 69 Causal modules, no sorry, axiom or admit, no CausalScaffold. Not Causal itself, so DEC-33 is respected."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-5 lake env lean -DwarningAsError=true: the file; the file with import GX in front (whole strict library, no name clash) and the probes; the file after lean_edits; the three strict files after strict_docstrings",
+  "renamed_copy": "identical to the file: no GXScaffold import, no open GX line",
+  "header_end": 5521,
+  "header_end_after_edits": 5916,
+  "public_names_not_": "none"
+ },
+ "scope": "git status --short: the file and its campaign directory; AdSShiftQuotient.lean and PhotonPair.lean belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean:66-67",
+   "what": "SCOPE says that nothing is said of targets with an interaction, not that maximality fails for them. For the instance with S compact it does, by hand: M(S) with the vertex at t = π/2 added is a singular AdS spacetime with one interaction and the same Cauchy surface. l.2651 read alone allows it.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean:636",
+   "what": "« S a complete geodesic hyperbolic surface »: completeness is not a hypothesis (the header says so).",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean:53; REPORT hypotheses",
+   "what": "« X proper: weakened »: it is not a weakening, properness follows from the other hypotheses.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean:68",
+   "what": "A strict docstring should not report what the roadmap says; the roadmap will be corrected.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean:74",
+   "what": "The universe of N in adsStaticSubdomain_maximal_extension is not disclosed.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title and evidence of the target",
+   "what": "The title asks X proper and not compact, and « its sub-domains »; the evidence says that X compact makes the statement false and that the file has to say that nothing is claimed for −dt² + cos² t h. The latter is wrong.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean",
+   "old": "| `X` proper | ⚠ weakened: not asked |",
+   "new": "| `X` proper | not asked; it follows from the others, by hand: a closed ball is in a compact shadow (`isCompact_shadow`) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean",
+   "old": "* `X` compact. The roadmap says that the statement fails for `X` compact, with `]−∞, 1[ × X` in `ℝ × X`. That is no\n  counterexample if `X` has two points:",
+   "new": "* `X` compact is allowed. `]−∞, 1[ × X` in `ℝ × X` is no counterexample if `X` has two points:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean",
+   "old": "  particles, of any cone angle. A target with an interaction is not in it, and nothing is said of one.\n",
+   "new": "  particles, of any cone angle. A target with an interaction is not in it, and nothing is said of one. By hand, « maximal »\n  fails if interactions are allowed in the target: for `S` a sphere with cone points, as in `exists_compact_isMaximalCauchy`,\n  the metric near `t = π/2` is `−ds² + sin² s h`, `s = π/2 − t`, a cone over `S`, and its vertex can be added to `M(S)`.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean",
+   "old": "  `GX.SingularChartStructure.maximal_extension_unique`, used in § 6.\n",
+   "new": "  `GX.SingularChartStructure.maximal_extension_unique`, used in § 6, for one sub-domain. There the other maximal\n  extensions are in `Type`, the universe of the sub-domain.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean",
+   "old": "is maximal**: `S` a complete geodesic hyperbolic surface with cone points of any\nangles, compact or not, marked by any level. -/",
+   "new": "is maximal**: `S` a hyperbolic surface with cone points of any angles, with a\ncompatible geodesic metric, compact or not, marked by any level. `S` complete is not asked: without it no level is a Cauchy\nsurface, and the statement is empty. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-static-maximal/REPORT.json",
+   "old": "\"here\": \"dropped\"",
+   "new": "\"here\": \"dropped; it follows from the other hypotheses (closed balls lie in compact shadows)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-static-maximal/REPORT.json",
+   "old": "\"targets with interactions\",",
+   "new": "\"targets with interactions; by hand M(S), S a sphere with cone points, is not maximal if they are allowed (the vertex at t = pi/2 can be added)\","
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/StaticMaximal.lean": {
+   "before": "e909091753fdfaafbb60666674d96218c553323de2e15f103717eebbaaa1fa11",
+   "after": "bafc95741d7f589bab396ae3342decc11720cefedba7d9021667a8b726230ee6"
+  },
+  "REPORT.json": {
+   "before": "e7e1dfc02acbef4f0c1a647bb28d88a0cdf4352a4b0a5c258e9e9af6bbfe2492",
+   "after": "8a8d6f94befed788294a974ff883896690941498301acbdb0a772d8de519ad30",
+   "note": "before the sha256 field of REPORT.json is set to the new hash of the Lean file"
+  }
+ },
+ "strict_docstrings": [
+  {
+   "file": "lean-gx/GX/Lorentz/FuchsianChart.lean",
+   "old": "is a Cauchy surface (its maximality\nis not formalized). -/",
+   "new": "is a Cauchy surface. It is\nmaximal: `GX.StaticMaximal.adsStaticDomain_isMaximalCauchy` (`GX/BBS/StaticMaximal.lean`). -/"
+  },
+  {
+   "file": "lean-gx/GX/BBS/ExtensionZorn.lean",
+   "old": "  (`seqBound_countableCofinality_of_isMaximalFor`). No marked singular AdS spacetime is yet proved\n  maximal in the library (no `IsMaximalFor` instance in `GX`), so **no concrete class with either\n  hypothesis proved is given**: the obstruction is a maximality theorem for an explicit marked AdS\n  domain (every Cauchy embedding of it into a Hausdorff, second countable particle structure onto)\n  or, for `SeqBound`, the family gluing. Every other hypothesis of",
+   "new": "  (`seqBound_countableCofinality_of_isMaximalFor`). None is given in this file. Explicit maximal\n  marked AdS spacetimes are in `GX/BBS/StaticMaximal.lean`, the static domain of `ũAdS₃` among them:\n  every Cauchy embedding of it into a Hausdorff particle structure is onto\n  (`GX.StaticMaximal.surjective_of_isCauchyEmbeddingFor`). Every other hypothesis of"
+  },
+  {
+   "file": "lean-gx/GX/BBS/CauchyEmbedding.lean",
+   "old": "  `bbsprop:extension1` (T-bbs-s6-extension); no instance of maximality (it needs the maximal\n  extension) and no non-surjective Cauchy embedding (it needs the restriction of a structure to an\n  open set, which the library does not have). Non-vacuity is shown only at κ = 0",
+   "new": "  `bbsprop:extension1` (T-bbs-s6-extension). For κ = −1 see `GX/BBS/AdSCauchyEmbedding.lean` (a\n  Cauchy embedding that is not onto) and `GX/BBS/StaticMaximal.lean` (explicit maximal spacetimes,\n  `S` compact and not compact). In this file non-vacuity is shown only at κ = 0"
+  },
+  {
+   "file": "lean-gx/GX/BBS/CauchyEmbedding.lean",
+   "old": "has no Cauchy surface,\n  and no κ = −1 Cauchy surface of record exists yet, so the non-vacuity of `IsMaximalCauchy` for\n  the printed class waits on a κ = −1 globally hyperbolic example.",
+   "new": "has no Cauchy surface."
+  }
+ ],
+ "strict_docstrings_sha256": {
+  "lean-gx/GX/Lorentz/FuchsianChart.lean": {
+   "before": "e4dd71e39d58d77222e8a9830c6cb974978445607da0351956cec139d17fb84b",
+   "after": "99d79c676879a7b046fe4a3715a63464cbf0244d2cfbfd2d1f533d1973326f23"
+  },
+  "lean-gx/GX/BBS/ExtensionZorn.lean": {
+   "before": "40e02667fe27e785045fb992557aa056a51731ea8396af032534dd4cec7953ef",
+   "after": "68a731882d19df87fa7721c8407739772486eed52a9a35fa6eb91cd57564a85d"
+  },
+  "lean-gx/GX/BBS/CauchyEmbedding.lean": {
+   "before": "155912a2402b9ff086640c6987b0070ad512294fa557723ff02da5f51687ab27",
+   "after": "1ca2c201fae2e0f70a8f385e9deb2a9c9fe6c219dd7281bf30ba60c0435fdca6"
+  }
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "its slab |t| < 1, no maximal extension of which is onto;",
+    "new": "its slab |t| < 1, no maximal extension of which is onto, while M(D) itself is maximal (GX.HypConeStructure.isMaximalCauchy_level, GX/BBS/StaticMaximal.lean);",
+    "row": "bbsprop:extension2",
+    "note": "optional: a useful sentence, nothing becomes false; no file added to the row"
+   }
+  ],
+  "3_import": "import GX.BBS.StaticMaximal",
+  "4_strict_docstrings": "the pairs of strict_docstrings: FuchsianChart (false after graduation), ExtensionZorn and CauchyEmbedding (already stale, and contradicted by this file). Searched: « maximal » in GX/BBS and GX/Lorentz; no other becomes false.",
+  "5_kb": {
+   "title": "A spacetime with a static Causality is Cauchy-maximal, compact Cauchy surface or not",
+   "body": "If a spacetime is ℝ × X with the static Causality, X geodesic with two points, every Cauchy embedding of it into a Hausdorff, second countable N with LocalInputs is onto: GX.StaticMaximal.surjective. For a singular AdS structure: isMaximalCauchy_of_static; for M(S), S a hyperbolic surface with cone points: GX.HypConeStructure.isMaximalCauchy_level. X need not be asked proper, it follows. It is false for X a point (exists_extension_of_point). Targets with particles only: a sphere S with cone points lets one add the vertex at t = π/2 if interactions are allowed (by hand). Also there: J⁻(q) ∩ S is compact for a rough Cauchy surface S (isCompact_shadow); the first point of a causal curve out of the range of an embedding is a limit of the range (exists_first_out)."
+  },
+  "6_roadmap": {
+   "title": "BBS § 6.5: explicit maximal globally hyperbolic AdS spacetimes, with or without particles: for a geodesic X with two points, compact or not, every Cauchy embedding of the static ℝ × X marked by a level is onto; so M(S) = ℝ × S is maximal, S a hyperbolic surface with cone points of any angles, one particle and a sphere with three among them, and so is the static domain of ũAdS₃ marked by θ = 0, which is the maximal extension of its sub-domain adsStaticSubdomain, unique up to isometry",
+   "result": "A globally hyperbolic spacetime with a static Causality ℝ × X, X geodesic with two points, is maximal among the spacetimes with particles only (GX/BBS/StaticMaximal.lean): M(S) with cone points of any angles, S compact or not, and the static domain of ũAdS₃. X compact is allowed: that the statement fails there, as the plan had it, is wrong; it fails for X a point. If interactions are allowed in the target, by hand M(S) is not maximal for S a sphere with cone points. Closes no row.",
+   "file": "lean-gx/GX/BBS/StaticMaximal.lean, not GX/Lorentz as in the block",
+   "consumers": "none depends on it. T-bbs-s6-extension names it in a dated entry only; no change."
+  }
+ },
+ "dec_row": "none needed",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean; the edits are texts, compiled. A reading of the edited texts by the master is enough."
+}

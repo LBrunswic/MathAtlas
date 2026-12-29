@@ -89,12 +89,10 @@ through them; DEC-33: no `Causal.*` import). 0 `sorry`, standard axioms only.
   isomorphism; closedness and the relational acausality of the image are hypotheses (closedness
   follows from compactness of `S'`, which § 6.5 assumes of `S` only, l.2578).
 * **(b) Not here**: `bbslem:coincide`, `bbslem:causalconvex`, `bbscor:bordgh`,
-  `bbsprop:extension1` (T-bbs-s6-extension); no instance of maximality (it needs the maximal
-  extension) and no non-surjective Cauchy embedding (it needs the restriction of a structure to an
-  open set, which the library does not have). Non-vacuity is shown only at κ = 0 (the flat
-  sheet's Cauchy embedding). `ũAdS₃` is a member of the printed class but has no Cauchy surface,
-  and no κ = −1 Cauchy surface of record exists yet, so the non-vacuity of `IsMaximalCauchy` for
-  the printed class waits on a κ = −1 globally hyperbolic example.
+  `bbsprop:extension1` (T-bbs-s6-extension). For κ = −1 see `GX/BBS/AdSCauchyEmbedding.lean` (a
+  Cauchy embedding that is not onto) and `GX/Lorentz/StaticMaximal.lean` (explicit maximal spacetimes,
+  `S` compact and not compact). In this file non-vacuity is shown only at κ = 0 (the flat
+  sheet's Cauchy embedding). `ũAdS₃` is a member of the printed class but has no Cauchy surface.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
 -/

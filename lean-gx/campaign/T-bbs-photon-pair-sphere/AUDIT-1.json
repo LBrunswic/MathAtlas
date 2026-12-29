@@ -1,0 +1,222 @@
+{
+ "target": "T-bbs-photon-pair-sphere",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "labels": [],
+ "labels_note": "No label is concerned: the file marks none, and the row bbsrem:kind_singularity_appears_several stays open.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-11 lake env lean -DwarningAsError=true, clean; again with lean_edits applied, clean. Renamed copy with « import GX », clean, no name clash. collectAxioms on the 238 constants of GX.PhotonPair: propext, Classical.choice, Quot.sound only. No lake build was run by the auditor, as dispatched.",
+  "header_end": "character 5023, 6187 after lean_edits",
+  "names": "no name in not_"
+ },
+ "scope_of_files": "Only the dispatched file and the campaign directory; the other untracked files and roadmap/roadmap.toml are of other agents.",
+ "statements": {
+  "title": "Every clause is proved. (a) exists_of_vertices, independence derived. (b) isApexLink, both vertices. (c) btzFuture. (d) sphere: sing = {vertex 0, 1, 2}, ncard 3. (e) hypPart_false, disjoint_sing, hypPart_true. PhotonTriangle has no field beyond the hypotheses of the title (n, unit, orth, inside are produced by exists_of_vertices).",
+  "b_type": "HasType (.lightlike false false 2) unfolds to: region p = ∂ℍ²₋ (first Bool false = past), f = δ² g, g parabolic with a fixed point, g ≤ id (second Bool false = negative in the literal convention). Recomputed for the instance. At v₁ (j = 0, j' = 2): κ = 1, b = −3/4, one turn is the arc [−3/4, 1/2] of length 5/4 in the parameter where a half-turn of directions is 1. Light-like directions in it: −0.648 and 0.352, one in each copy of the wedge, so two in the double: degree 2. f(−3/4) = 1/2 = 2 + g(−3/4), g(−3/4) = −3/2 < −3/4; g fixes the two light-like directions; g − id lies between −0.75 and 0 on nine samples of a turn. At v₂ (j = 1, j' = 0): κ = 4, b = −0.922, light-like directions −0.852 and 0.148: the same type.",
+  "b_singular": "The gluing σ_j'σ_j has trace 3, (H − 1)² ≠ 0, (H − 1)³ = 0: parabolic, not trivial. ¬ IsRegular is in the statement, and degree 2 with g parabolic excludes .trivialHolonomy 2.",
+  "b_photon": "IsPhotonLineLink asks for C.pt ∈ ∂ℍ²₊ and a chart of ũAdS₃, so these links are not literally instances. Its theorem signs has type .lightlike true false 2, IsPositiveGlue, not IsPositive; ours is the antipodal type, with the same two signs, and LinkType.toLine is the same. Both links are wedge links with the wedge taken out. So the same kind of particle, in the sense of the type; said now in the header. « Photon » for a point of 𝒫(Σ) is wider in the library, every point on the light cone: the docstring of isApexLink says now light-like particle.",
+  "signs": "IsPositiveGlue and not IsPositive are together in exists_link_lightlike, isApexLink, sphere, pair_sphere, for the links and for Σ. No docstring says « positive » alone. In the text the positive mass is attraction (l.1249), obtained by taking a wedge out; the library's IsPositiveGlue is this one, and identifying it with the text's « positive » is OQ-179, YES. For the light-like lines the text itself calls c positive and c₊ negative for one construction (l.1429). OQ-212 is not presumed.",
+  "claim": "What may be said: « there is a closed causal HS-sphere with two past light-like particles and one future BTZ-like point ». Not: that a spacetime is built, that the particles collide, that it is Matschull's. The first title could be read so; corrected. That the sphere has a black hole is true: the auditor compiled T.double.ThierryHoles for every T (probe).",
+  "c": "IsBTZOfSign T.double true is the type .btzFuture: a point of dS², hyperbolic holonomy with a fixed point, image i⁻. Not extreme. For the instance the trace of σ₁σ₂ is 35 = 1 + 2 cosh 2ℓ, cosh ℓ = 3.",
+  "dichotomy": "gram_of_null is right: the product is never 0, sign < 0 gives 1, sign > 0 gives −1. pos₁, pos₂ are used in neg₁, neg₂. other_sign covers the case where both products are < 0; the third case, both > 0 (directions into dS²), does not occur for a triangle with v₁, v₂ past, but does for a general SideTriangle: finding 2.",
+  "pair_sphere": "One statement on one object: the vertices, all the hypotheses of exists_of_vertices, the Gram numbers, all the conclusions of sphere. Numbers recomputed: ⟨v₀, v_i⟩ = 1, ⟨v₁, v₂⟩ = −2, ⟨n₀, n₁⟩ = ⟨n₀, n₂⟩ = 1, ⟨n₁, n₂⟩ = −3.",
+  "duplication": "gram_lt, exists_isNormal, btzFuture, no_highDegree, surface, minkQ_devK, mem_regPiece, hypPart_* and exists_of_vertices repeat the proofs of GX.GottHole.HoleTriangle with null v₁, v₂; the provenance line says so. A common structure with Q(v_i) ≤ 0 would give both; not asked. DSTriangleApex and HSTriangle.isApexLink have no light-like vertex: exists_link_lightlike is new."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean:47 (SCOPE (a)); REPORT.json not_proved; roadmap, TRAPS",
+   "what": "« That v_i is then an extreme BTZ-like point is expected » is false. If ⟨v₀, v_i⟩ < 0 every direction of the triangle at v_i enters ℍ²₋, so the developed directions are i⁻(p), p ∈ ∂ℍ²₋ (IPm.lean, iMinus), which is .cuspidal false, « past cuspidal singularity » (l.882–891). .extremeBTZ false has the directions that enter dS². The mistake comes from the target block.",
+   "fix": "lean_edits 5, report_edits 1, 6_roadmap 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean:21",
+   "what": "« other_sign: in the other case every direction goes inside ℍ² »: the other case of gram_of_null, −1, also contains the triangles whose two ends are both on the side ⟨v_i, ·⟩ > 0, where the directions go into dS². other_sign asks for both products < 0. The docstring of other_sign is right.",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean:4, 12, 1704",
+   "what": "Title « Two photons that make a black hole » on a file with a surface only, no spacetime and no collision; the header did not say it before SCOPE (b).",
+   "fix": "lean_edits 1, 2, 7, 8"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean:18–19",
+   "what": "The relation with the photon lines of the library was not said, and « positive mass » is part of what OQ-179 leaves open. « and so for Σ » also needs v₀.",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json hypotheses[0].note",
+   "what": "« hypPart_* do not use them »: their proofs use pos₁, pos₂ through vertex_notMem_hypPart, vertex_mem_photon, isApexLink.",
+   "fix": "report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap, T-bbs-photon-pair-hole; lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean:48; REPORT.json consumers",
+   "what": "The title of the consumer is false: Σ is not a GX.BlackHole.Example. Its field pair asks that the circle of photons does not develop onto ℝP̃¹ from the side of H. Here H = ℍ²₋(Σ) is two half-planes of ℍ² glued along ]v₁, v₂[, a whole ℍ²: z ↦ z on one side of the plane n₀^⊥, σ₀ z on the other, is an isometry of ℍ²₋ onto H that extends to the boundary, so D = id is a pair, and it is onto; surjective_iff_of_pairs gives it for all. (That the whole half-plane is inside the triangle is compiled; the rest is by hand.) The hole itself is there: ThierryHoles is compiled. No statement of the audited file is touched.",
+   "fix": "lean_edits 6, report_edits 3 and 4, 6_roadmap 3 and 4"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "# Two photons that make a black hole, the sphere: the double of the triangle of `HS²` with one vertex in `dS²` and two on `∂ℍ²₋`",
+   "new": "# A sphere with two light-like particles and a future BTZ-like point: the double of the triangle of `HS²` with one vertex in `dS²` and two on `∂ℍ²₋`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "This file gives the HS-sphere of the light-like pair.",
+   "new": "This file gives an HS-sphere for a light-like pair: a surface, the link of a point. No spacetime is built here, no collision is stated, and nothing is claimed about the spacetimes that the text reports."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "* **The signs.** At `v₁` and `v₂`, and so for `Σ`: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. Which of the two is the sign of the text is OQ-179; nothing here presumes its answer.",
+   "new": "* **The signs.** At `v₁` and `v₂`, and for `Σ`: `IsPositiveGlue`, the gluing-map convention, holds; `IsPositive`, the holonomy convention, fails. Which of the two is the sign, and the « positive mass », of the text is OQ-179; nothing here presumes its answer.\n* **The same kind of particle as the photon lines of `GX.BBS.AdSPhotonLine`**: a wedge is taken out, the degree is `2`, the two signs are the same. There the line is read at a future point, type `.lightlike true false 2`; here the point is past, and the type is the antipode of that one (`GX.LinkType.antipode`), so the type of line is the same. That the links here satisfy `GX.GammaLinkCircle.IsPhotonLineLink`, which asks for a future point and a chart of `ũAdS₃`, is not stated."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "* **The two cases**: `gram_of_null`, `⟨n_j, n_j'⟩ = 1` in this case, `−1` in the other. `other_sign`: in the other case every direction of the triangle at `v_i` goes inside `ℍ²`.",
+   "new": "* **The two cases**: `gram_of_null`, `⟨n_j, n_j'⟩ = 1` in this case, `−1` if the two ends are on one side of `v_i^⊥`. `other_sign`: if this side is the time-like one, `⟨v_i, ·⟩ < 0`, every direction of the triangle at `v_i` goes inside `ℍ²`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "* **(a) The other sign.** If `⟨v₀, v_i⟩ < 0`, `other_sign` says that no direction of the triangle at `v_i` is light-like. That `v_i` is then an extreme BTZ-like point is expected and not proved.",
+   "new": "* **(a) The other sign.** If `⟨v₀, v_i⟩ < 0`, `other_sign` applies, since `⟨v₁, v₂⟩ < 0`: every direction of the triangle at `v_i` enters `ℍ²₋`, and none is light-like. By hand, not proved: `v_i` is then a past cuspidal point (`.cuspidal false`), the end of a cusp of `ℍ²₋(Σ)`, and not a light-like particle; it is not of the type `.extremeBTZ false`, whose directions enter `dS²`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "* **(b) Not here**: that `ℍ²₋(Σ)` is a disc, the circle of photons through `v₁`, `v₂` and its holonomy, the spacetime `e(Σ)` (T-bbs-photon-pair-hole).",
+   "new": "* **(b) Not here**: that `ℍ²₋(Σ)` is a disc, the circle of photons through `v₁`, `v₂` and its holonomy, the spacetime `e(Σ)` (T-bbs-photon-pair-hole). By hand: `ℍ²₋(Σ)` is two half-planes glued along `]v₁, v₂[`, a whole `ℍ²`. So from its side the circle of photons develops onto `ℝP̃¹`, and the hypothesis « not onto » of `GX.BlackHole.black_hole` fails, unlike for two massive particles."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "/-- **The sphere of two photons that make a black hole.** For every triangle",
+   "new": "/-- **The sphere with two light-like particles and a future BTZ-like point.** For every triangle"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean",
+   "old": "/-- **`v₁` and `v₂` are photons**: light-like singular points of degree `2`, past.",
+   "new": "/-- **`v₁` and `v₂` are light-like particles**: light-like singular points of degree `2`, past, of non-trivial (parabolic) holonomy."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-sphere/REPORT.json",
+   "old": "For ⟨v₀, v_i⟩ < 0: other_sign gives ⟨n_j, n_j'⟩ = −1 and that every direction of the triangle at v_i is time-like; that v_i is an extreme BTZ-like point is not proved.",
+   "new": "For ⟨v₀, v_i⟩ < 0: other_sign gives ⟨n_j, n_j'⟩ = −1 and that every direction of the triangle at v_i enters ℍ²₋; that v_i is then a past cuspidal point (.cuspidal false, not extreme BTZ-like as the target block says) is by hand."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-sphere/REPORT.json",
+   "old": "gram_lt, btzFuture, hypPart_* do not use them",
+   "new": "gram_lt and btzFuture do not use them; the proofs of hypPart_false, hypPart_true and disjoint_sing do, through isApexLink, to say that v₁, v₂ are not hyperbolic"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-sphere/REPORT.json",
+   "old": "needs ℍ²₋(Σ) a regular open disc (",
+   "new": "the title is to be corrected: Σ is not a GX.BlackHole.Example (from the side of ℍ²₋(Σ), a whole ℍ², the circle of photons develops onto; AUDIT-1), the picture of the hole comes from GX.Thierry.thierry. Needs ℍ²₋(Σ) a regular open disc ("
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-sphere/REPORT.json",
+   "old": "rap, cosh_rap, exists_isNormal for the holonomy of rapidity 2ℓ",
+   "new": "rap, cosh_rap, exists_isNormal for the holonomy of rapidity 2ℓ from the side of dS²(Σ)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean": {
+   "before": "f1a7107666212bf5fbc331288e9cc748d925daddf724821d8f9a5c7889724aa1",
+   "after": "c37f4eb0ea4bfd0b1a40f24bf88ee2a3a618338c15a4b0d726816477df891abe"
+  },
+  "lean-gx/campaign/T-bbs-photon-pair-sphere/REPORT.json": {
+   "before": "3abe7f8454400d90e5901838bd286f67b53b8fae9b3acfba09cd64ae3fc30ee0",
+   "after": "c626581af08f092a1e64bffe2c9e3e4fc225433ce056266bca72fa84a4b811cb"
+  }
+ },
+ "strict_docstrings": [
+  "lean-gx/GX/BBS/ThreeLinesCCC.lean:56, SCOPE (b)"
+ ],
+ "auditor_probe": {
+  "what": "Compiled outside the repository, after the renamed file with « import GX », -DwarningAsError=true, 0 sorry, standard axioms. Not part of the target; for the consumer, to be read again there.",
+  "lean": "namespace GX.PhotonPair.PhotonTriangle\nvariable (T : PhotonTriangle)\nopen GX.LeafExtended (sTwo)\nopen Causal.Flat\nlocal notation \"𝕄\" => Causal.Minkowski 2\nopen GX.CycleReturn (HasHolonomyAt)\n\ntheorem aud_sTwo : sTwo T.double = ∅ := Thierry.sTwo_eq_empty fun x hx hd => by\n  obtain ⟨i, rfl⟩ := hx\n  by_cases hi : i = 0\n  · subst hi; exact ExtLeafProduct.isBTZLikeAt_iff.2 ⟨true, T.btzFuture⟩\n  · exact absurd (Or.inr hd) (T.vertex_mem_photon hi)\n\ntheorem aud_holes : T.double.ThierryHoles := by\n  obtain ⟨-, i, hi, -⟩ := Thierry.thierry T.surface T.isPositiveGlue (fun x hx => by rw [T.aud_sTwo] at hx; exact absurd hx (notMem_empty x))\n  fin_cases i\n  · obtain ⟨_, _, Vp, -, -, h, -⟩ := (show T.double.ThierryRegular from hi)\n    obtain ⟨x, hx, -⟩ := (h ▸ mem_singleton Vp : Vp ∈ T.double.hypRegions true)\n    rw [T.hypPart_true] at hx; exact absurd hx (notMem_empty _)\n  · exact hi\n  · obtain ⟨_, h, -⟩ := (show T.double.ThierryBigBang from hi)\n    have : connectedComponentIn T.double.dsPart (vertex 0) ∈ T.double.dsRegions := ⟨_, Or.inr T.vertex_zero_mem, rfl⟩\n    rw [h] at this; exact absurd this (notMem_empty _)\n  · obtain ⟨-, h, -⟩ := (show ThierryAssembly.ThierryWhiteBlackOne T.double from hi)\n    obtain ⟨x, hx⟩ := T.hypPart_false_nonempty\n    have : connectedComponentIn (T.double.hypPart false) x ∈ T.double.hypRegions false := ⟨_, hx, rfl⟩\n    rw [h] at this; exact absurd this (notMem_empty _)\n\n/-- the half-plane of `ℍ²₋` beyond the side 0 is in the triangle -/\ntheorem aud_half {z : 𝕄} (hz : IsFutureTimelike (-z)) (h0 : 0 ≤ minkB (T.n 0) z) : 0 < minkB (T.n 1) z ∧ 0 < minkB (T.n 2) z := by\n  have hq : Causal.Flat.minkQ z < 0 := by have := hz.2; rwa [Causal.Flat.minkQ_neg] at this\n  have key : ∀ i j : Fin 3, i ≠ 0 → j ≠ 0 → i ≠ j → minkB (T.n 0) (T.n j) = 1 → 0 < minkB (T.n j) z := by\n    intro i j hi hj hij hg\n    -- `n_j - n_0` is null, orthogonal to `v_i`\n    have hw : ∃ c : ℝ, T.n j = T.n 0 + c • T.v i := by\n      have hQ : Causal.Flat.minkQ (T.n j - T.n 0) = 0 := by\n        rw [Causal.Flat.minkQ_eq_minkB, minkB_sub_left, minkB_sub_right, minkB_sub_right, minkB_comm (T.n j) (T.n 0), hg, ← Causal.Flat.minkQ_eq_minkB, ← Causal.Flat.minkQ_eq_minkB, T.unit, T.unit]; ring\n      have hB : minkB (T.v i) (T.n j - T.n 0) = 0 := by\n        rw [minkB_comm, minkB_sub_left, T.orth i j hij.symm, T.orth i 0 hi.symm]; ring\n      rcases lt_trichotomy (T.n j - T.n 0).1 0 with h | h | h\n      · by_contra hc\n        refine (minkB_neg_of_null (T.null hi) hQ (T.past hi) h fun c hc' => hc ⟨c, ?_⟩).ne hB\n        rw [← hc']; abel\n      · refine ⟨0, ?_⟩\n        rw [minkQ_coords, h] at hQ\n        have h1 : (T.n j - T.n 0).2 0 = 0 := by nlinarith [sq_nonneg ((T.n j - T.n 0).2 0), sq_nonneg ((T.n j - T.n 0).2 1)]\n        have h2 : (T.n j - T.n 0).2 1 = 0 := by nlinarith [sq_nonneg ((T.n j - T.n 0).2 0), sq_nonneg ((T.n j - T.n 0).2 1)]\n        have : T.n j - T.n 0 = 0 := mink3_ext h h1 h2\n        rw [zero_smul, add_zero]; exact sub_eq_zero.1 this\n      · by_contra hc\n        have hQ' : Causal.Flat.minkQ (-(T.n j - T.n 0)) = 0 := by rw [Causal.Flat.minkQ_neg, hQ]\n        have := minkB_neg_of_null (T.null hi) hQ' (T.past hi) (by rw [Prod.fst_neg]; linarith) fun c hc' => hc ⟨-c, by\n          rw [neg_smul, ← hc']; abel⟩\n        rw [minkB_neg_right, hB, neg_zero] at this; exact lt_irrefl _ this\n    obtain ⟨c, hc⟩ := hw\n    have h1 := T.inside j\n    rw [hc, minkB_add_left, minkB_smul_left, T.orth j 0 hj.symm, zero_add] at h1\n    have h2 : minkB (T.v i) (T.v j) < 0 := by\n      have := T.minkB₁₂\n      fin_cases i <;> fin_cases j <;> first | exact absurd rfl hi | exact absurd rfl hj | exact absurd rfl hij | exact this | (rw [minkB_comm]; exact this)\n    have h3 : minkB (T.v i) z < 0 := by\n      have h4 : minkB (-T.v i) (-z) ≤ 0 := minkB_le_zero_of_isFutureCausal (T.fc hi) ⟨hz.1.le, hz.2.le⟩\n      rw [minkB_neg_neg] at h4\n      refine h4.lt_of_ne fun h5 => ?_\n      have h6 := T.past hi\n      have h7 := T.null hi\n      have h8 := hz.1\n      rw [Prod.fst_neg] at h8\n      rw [minkQ_coords] at h7 hq\n      rw [minkB_coords] at h5\n      nlinarith [sq_nonneg ((T.v i).2 0 * z.2 1 - (T.v i).2 1 * z.2 0), mul_pos_of_neg_of_neg h6 (neg_pos.1 h8), sq_nonneg ((T.v i).1), sq_nonneg z.1, mul_pos_of_neg_of_neg h6 h6]\n    have h9 : c < 0 := by by_contra h; push Not at h; nlinarith\n    rw [hc, minkB_add_left, minkB_smul_left]\n    nlinarith [mul_pos_of_neg_of_neg h9 h3]\n  exact ⟨key 2 1 (by decide) (by decide) (by decide) T.gram.2, key 1 2 (by decide) (by decide) (by decide) T.gram.1⟩\nend GX.PhotonPair.PhotonTriangle\n"
+ },
+ "master_text": {
+  "order": "lean_edits, report_edits; graduate scaffold/GXScaffold/BBS/PhotonPair.lean to GX/BBS/PhotonPair.lean (nothing to rename); then the lists below. No label certified, no DEC row.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "Missing: the light-like pair, whose word « positive » is OQ-179",
+    "new": "For the light-like pair, an HS-sphere with two light-like points of degree 2 and one future BTZ-like point is built (GX.PhotonPair.PhotonTriangle.sphere, GX/BBS/PhotonPair.lean), not its spacetime. Missing: that spacetime (T-bbs-photon-pair-hole), and the word « positive », which is OQ-179"
+   }
+  ],
+  "2_curation_note": "Text of blocked_on only. PhotonPair.lean is not to be added to extra_lean_files: the row stays open and unmarked.",
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BBS.GottBlackHole",
+   "line": "import GX.BBS.PhotonPair"
+  },
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/ThreeLinesCCC.lean",
+    "old": "* **(b) The light-like pair is not here.** `exists_extension` would apply to any spacetime with these lines; it is to be built, and « positive » is then OQ-179.",
+    "new": "* **(b) The light-like pair is not here.** An HS-sphere for it is in `GX.BBS.PhotonPair` (`GX.PhotonPair.PhotonTriangle.sphere`); the spacetime with its lines is to be built, `exists_extension` would apply to it, and « positive » is then OQ-179."
+   }
+  ],
+  "4_note": "No other strict docstring becomes stale: GX/BBS/GottBlackHole.lean, GX/Lorentz/DSTriangleApex.lean, GX/BBS/AdSPhotonLine.lean and GX/BBS/HSBlackHole.lean say nothing of a sphere with a light-like pair.",
+  "5_kb": {
+   "title": "The polar chart at a light-like vertex of a doubled triangle, and what the hole theorem does not cover: GX.PhotonPair",
+   "body": "GX/BBS/PhotonPair.lean. (1) For the link of a vertex of a GX.HSTri.SideTriangle, take the equivariant lift of the developing map whose fold is on the opposite segment (Corner.exists_sweep): the polar map is then affine in the barycentric coordinates and needs no small radius. Only the choice of the arc uses the type of the vertex. (2) exists_ext extends a map on a period with v(s+1) = G v(s); exists_descend passes a periodic map on ℝ × [0, π] to 𝔢(L). They replace Int.fract and continuity at the seam. (3) exists_link_lightlike holds for any SideTriangle and either time sign: the ends of the two sides must be on the two sides of v^⊥. If both are on the time-like side the vertex is cuspidal (by hand), not extreme BTZ-like: at p ∈ ∂ℍ²₋, .cuspidal false is i⁻, the directions that enter ℍ²₋, and .extremeBTZ false those that enter dS². (4) TRAP: light-like singular points on a circle of photons make its two sides develop differently. On this sphere the past region is a whole ℍ², so GX.BlackHole.black_hole (D not onto, from the side of H) does not apply, although the sphere has a black hole; use GX.Thierry.thierry."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Two photons that make a black hole, the sphere: the double of the triangle of HS² with one vertex v₀ in dS² and two vertices v₁, v₂ on ∂ℍ²₋, ⟨v₀, v₁⟩ and ⟨v₀, v₂⟩ > 0, is a closed causal singular HS-sphere with three singular points, two light-like ones of degree 2 and one future BTZ-like, with an empty future hyperbolic part and a past hyperbolic part without singular point",
+    "new": "A sphere with two light-like particles and a future BTZ-like point: the double of the triangle of HS² with one vertex v₀ in dS² and two vertices v₁, v₂ on ∂ℍ²₋, ⟨v₀, v₁⟩ and ⟨v₀, v₂⟩ > 0, is a closed causal singular HS-sphere with three singular points, two past light-like ones of degree 2 (IsPositiveGlue and not IsPositive) and one future BTZ-like, with an empty future hyperbolic part and a past hyperbolic part without singular point"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "every direction of the triangle at v₁ is hyperbolic, and v₁ is an extreme BTZ-like point and not a photon",
+    "new": "every direction of the triangle at v₁ is hyperbolic, and v₁ is a past cuspidal point (by hand; not an extreme BTZ-like one) and not a light-like particle"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Two photons that make a black hole, the spacetime: the surface of T-bbs-photon-pair-sphere is a GX.BlackHole.Example, its past hyperbolic region a regular open disc, and e(Σ) at κ = −1 has an interaction with two light-like singular lines in its past and a future BTZ-like line",
+    "new": "Two light-like particles that make a black hole, the spacetime: the surface of T-bbs-photon-pair-sphere has the hole picture (GX.Thierry.HolePicture) from GX.Thierry.thierry, its past hyperbolic region is a regular open disc, a whole ℍ², and e(Σ) at κ = −1 has an interaction with two light-like singular lines in its past and a future BTZ-like line"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Added 2026-12-29 (planner) [r]. After T-bbs-photon-pair-sphere. By the double across the side v₁v₂, a complete geodesic of ℍ²₋, the past hyperbolic region is two half-planes glued along it, a whole ℍ²: before the collision the spacetime is AdS₃ with two photons and nothing else. Models: HoleTriangle.isOpenDisk_H, exists_pair, black_hole, collision (GX/BBS/GottBlackHole.lean); the circle of photons goes through the two singular points v₁, v₂, which is new: exists_pair is to be adapted, IsApexLink.photon_interval_of_lightlike_two (GX/BBS/HSPhotonSingular.lean).",
+    "new": "Added 2026-12-29 (planner) [r], corrected by AUDIT-1 of T-bbs-photon-pair-sphere. By the double across the side v₁v₂, a complete geodesic of ℍ²₋, the past hyperbolic region is two half-planes glued along it, a whole ℍ² (that the half-plane beyond the side is inside the triangle, for every T: n_j = n₀ + c v_i, c < 0; compiled by the auditor, in AUDIT-1.json). CONSEQUENCE: Σ is NOT a GX.BlackHole.Example: from the side of ℍ²₋(Σ) the circle of photons develops onto ℝP̃¹, with no fixed point of its lifted holonomy, so black_hole, whole_surface and exists_pair do not apply; the hyperbolic holonomy of degree 0, of rapidity 2ℓ, is the one read from the side of dS²(Σ). ROUTE for the hole: GX.Thierry.thierry with sTwo = ∅ gives T.double.ThierryHoles (compiled by the auditor, 20 lines, in AUDIT-1.json), then situations_described gives HolePicture with b = false, as in HoleTriangle.picture. Models for the rest: HoleTriangle.isOpenDisk_H, collision (GX/BBS/GottBlackHole.lean); the circle of photons goes through the two singular points v₁, v₂, which is new: IsApexLink.photon_interval_of_lightlike_two (GX/BBS/HSPhotonSingular.lean)."
+   }
+  ],
+  "6_result": "Result (2026-12-29): GX/BBS/PhotonPair.lean, namespace GX.PhotonPair. For every v₀ ∈ dS² and v₁, v₂ past light-like, not proportional, with ⟨v₀, v₁⟩, ⟨v₀, v₂⟩ > 0 (exists_of_vertices), the double of the triangle is a closed causal singular HS-sphere with exactly three singular points: v₁, v₂, of type .lightlike false false 2, IsPositiveGlue and not IsPositive, and v₀, future BTZ-like, not extreme; hypPart true is empty, hypPart false is {Q(foldV) < 0}, non-empty and without singular point (PhotonTriangle.sphere; instance pair_sphere). exists_link_lightlike gives the link at a light-like vertex of any triangle. A surface only: no spacetime, no collision. No label marked, no row closed.",
+  "7_notes": [
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "and two photons, one or two dispatches **[c]**; that they are « positive » is OQ-179.",
+    "new": "and two photons, one or two dispatches **[c]**; that they are « positive » is OQ-179. *(Added 2026-12-29: the sphere is [l], `GX.PhotonPair.PhotonTriangle.sphere`; the spacetime, T-bbs-photon-pair-hole, is not.)*"
+   }
+  ],
+  "7_note": "N76 says that no earlier entry is edited; if the master keeps that rule for N76 itself, put the parenthesis in the next entry instead.",
+  "8_register_optional": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "the pair of light-like particles is to be built too, one or two proofs, « positive » being there OQ-179",
+    "new": "the spacetime of a pair of light-like particles is to be built too, its sphere being proved, one proof more, « positive » being there OQ-179"
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md",
+    "old": "The light-like pair takes one or two proofs more",
+    "new": "The light-like pair takes one proof more, a sphere for it being built"
+   }
+  ],
+  "8_note": "Facts only; the question, its answers and the recommendation do not change."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are on docstrings, on the REPORT and on hub texts; no statement and no proof changes, and the edited file compiles. By hand in the new docstrings: the cuspidal type for the other sign, and the whole ℍ² (its first half is compiled)."
+}

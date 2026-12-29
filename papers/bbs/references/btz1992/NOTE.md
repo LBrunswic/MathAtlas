@@ -22,9 +22,15 @@
    black hole geometry is the region where ξ is spacelike. This region is incomplete. »
 5. PDF p.10: « One cannot continue past these boundaries because ξ becomes timelike and the identification would
    produce closed timelike lines. » The boundaries are the surfaces ξ² = 0, « which correspond to r = 0 in the metric (2). »
+6. PDF p.3, with formula (3), M > 0, |J| ≤ Ml: « In order for the horizon to exist one must have »; then « In the extreme
+   case |J| = Ml, both roots of N² = 0 coincide. » PDF p.4: « The vacuum state, namely what is to be regarded as empty
+   space, is obtained by making the black hole disappear. That is, by letting the horizon size go to zero. This amounts to
+   letting M → 0, which requires J → 0 on account of (3). » Its metric, formula (4) [r]:
+   ds²_vac = −(r/l)² dt² + (r/l)⁻² dr² + r² dφ², which is formula (2) with M = 0, J = 0.
 
 ## Used for
 
 T-bbs-ads-btz-metric: the quotient E/⟨γ₀⟩ of BBS § 3.7 is the case J = 0 (r₋ = 0), l = 1, M = (ζ/2π)²
-(`NOTES-3+1.md` N66 § 7). Quote 3 does not write the period 2π of φ, and quote 4 speaks of the region where ξ is
+(`NOTES-3+1.md` N66 § 7). T-bbs-ads-shift-quotients: the quotient E/⟨U_ζ⟩ of l.1450–1453 has the metric of quote 6,
+l = 1, for every ζ ≠ 0. Quote 3 does not write the period 2π of φ, and quote 4 speaks of the region where ξ is
 space-like, which has two components when r₋ = 0 [r]; π(E) is one of them.

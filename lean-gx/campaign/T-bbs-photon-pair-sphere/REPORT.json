@@ -1,0 +1,109 @@
+{
+ "package": "T-bbs-photon-pair-sphere",
+ "target": "T-bbs-photon-pair-sphere",
+ "files": [
+  "scaffold/GXScaffold/BBS/PhotonPair.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/PhotonPair.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/PhotonPair.lean": "f1a7107666212bf5fbc331288e9cc748d925daddf724821d8f9a5c7889724aa1"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound at most, checked on every constant of the namespace GX.PhotonPair, in a renamed copy",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true, clean",
+  "renamed_copy": "GXScaffold → GX, compiled with `import GX` added, -DwarningAsError=true, clean: no name clash",
+  "lake_build": "lake build GXScaffold.BBS.PhotonPair, once, no other lake running, ok"
+ },
+ "declarations": [
+  "GX.PhotonPair.PhotonTriangle (structure)",
+  "GX.PhotonPair.PhotonTriangle.sphere",
+  "GX.PhotonPair.PhotonTriangle.isApexLink",
+  "GX.PhotonPair.PhotonTriangle.btzFuture",
+  "GX.PhotonPair.PhotonTriangle.isSingularHSSurface",
+  "GX.PhotonPair.PhotonTriangle.isCausal",
+  "GX.PhotonPair.PhotonTriangle.surface",
+  "GX.PhotonPair.PhotonTriangle.isPositiveGlue",
+  "GX.PhotonPair.PhotonTriangle.neg_isPositive",
+  "GX.PhotonPair.PhotonTriangle.hypPart_false",
+  "GX.PhotonPair.PhotonTriangle.hypPart_true",
+  "GX.PhotonPair.PhotonTriangle.hypPart_false_nonempty",
+  "GX.PhotonPair.PhotonTriangle.disjoint_sing",
+  "GX.PhotonPair.PhotonTriangle.vertex_mem_photon",
+  "GX.PhotonPair.PhotonTriangle.gram",
+  "GX.PhotonPair.PhotonTriangle.gram_lt",
+  "GX.PhotonPair.PhotonTriangle.exists_isNormal",
+  "GX.PhotonPair.exists_link_lightlike",
+  "GX.PhotonPair.gram_of_null",
+  "GX.PhotonPair.other_sign",
+  "GX.PhotonPair.timelike_near",
+  "GX.PhotonPair.exists_of_vertices",
+  "GX.PhotonPair.pair",
+  "GX.PhotonPair.pair_sphere",
+  "GX.PhotonPair.Corner (structure)",
+  "GX.PhotonPair.Corner.exists_kappa",
+  "GX.PhotonPair.Corner.minkB_eq_zero_of_fixed",
+  "GX.PhotonPair.Corner.Sweep (structure)",
+  "GX.PhotonPair.Corner.exists_sweep",
+  "GX.PhotonPair.Corner.Sweep.isApexLink",
+  "GX.PhotonPair.exists_frame",
+  "GX.PhotonPair.exists_ext",
+  "GX.PhotonPair.exists_descend"
+ ],
+ "labels": [],
+ "title_clauses": {
+  "(a) every v₀, v₁, v₂ with v₁, v₂ not proportional and the two products > 0": "exists_of_vertices; independence is derived",
+  "(b) C, HasType (.lightlike b false 2), IsPositiveGlue and not IsPositive": "PhotonTriangle.isApexLink, b = false (v₁, v₂ past), degree 2, not regular; also IsLightlikePositiveGlue and IsLightlikeNegative",
+  "(c) IsBTZOfSign T.double true (vertex 0)": "PhotonTriangle.btzFuture",
+  "(d) IsSingularHSSurface, IsClosedCausalHSSurface, sing = the three vertices": "isSingularHSSurface, surface, sphere (sing = {vertex 0, vertex 1, vertex 2}, ncard 3)",
+  "(e) hypPart false = {y | minkQ (foldV y) < 0} without singular point; hypPart true = ∅": "hypPart_false, disjoint_sing, hypPart_true; and hypPart_false_nonempty"
+ },
+ "hypotheses": [
+  {
+   "paper": "⟨v₀, v₁⟩ > 0, ⟨v₀, v₂⟩ > 0",
+   "here": "fields pos₁, pos₂ of PhotonTriangle",
+   "note": "used in neg₁, neg₂, hence in (b), in the sign of κ (Corner.exists_kappa) and through gram; also in exists_of_vertices for the independence. gram_lt and btzFuture do not use them; the proofs of hypPart_false, hypPart_true and disjoint_sing do, through isApexLink, to say that v₁, v₂ are not hyperbolic"
+  },
+  {
+   "paper": "−v_i future light-like, v_i ≠ 0",
+   "here": "minkQ (v i) = 0 and (v i).1 < 0",
+   "note": "v_i ≠ 0 follows"
+  },
+  {
+   "paper": "the vertices v₁, v₂ not proportional",
+   "here": "not a field: derived from orth and inside (minkB₁₂); a hypothesis of exists_of_vertices"
+  },
+  {
+   "paper": "the sides are on time-like planes",
+   "here": "SideTriangle.unit; derived in exists_of_vertices"
+  }
+ ],
+ "instances": {
+  "pair_sphere": "v₀ = (0, 1, 0), v₁ = (−√2, 1, −1), v₂ = (−√2, 1, 1): the hypotheses of exists_of_vertices and all the conclusions of sphere in one statement; ⟨v₀, v_i⟩ = 1, ⟨v₁, v₂⟩ = −2, ⟨n₀, n₁⟩ = ⟨n₀, n₂⟩ = 1, ⟨n₁, n₂⟩ = −3, cosh ℓ = 3. The numbers of the target block are confirmed"
+ },
+ "not_proved": [
+  "For ⟨v₀, v_i⟩ < 0: other_sign gives ⟨n_j, n_j'⟩ = −1 and that every direction of the triangle at v_i enters ℍ²₋; that v_i is then a past cuspidal point (.cuspidal false, not extreme BTZ-like as the target block says) is by hand.",
+  "That ℍ²₋(Σ) is a disc or connected, the circle of photons through v₁ and v₂, its holonomy, e(Σ): T-bbs-photon-pair-hole."
+ ],
+ "consumers": {
+  "T-bbs-photon-pair-hole": "the title is to be corrected: Σ is not a GX.BlackHole.Example (from the side of ℍ²₋(Σ), a whole ℍ², the circle of photons develops onto; AUDIT-1), the picture of the hole comes from GX.Thierry.thierry. Needs ℍ²₋(Σ) a regular open disc (HoleTriangle.isOpenDisk_H stretches from v₀ and uses that b₁v₁ + b₂v₂ is time-like, which fails at v₁, v₂ themselves: rt = 0 there when ⟨v₀, v_i⟩ > 0, so the map is to be adapted); the photon circle through the two singular points: PhotonTriangle.vertex_mem_photon, IsApexLink.photon_interval_of_lightlike_two on the links of isApexLink; rap, cosh_rap, exists_isNormal for the holonomy of rapidity 2ℓ from the side of dS²(Σ)",
+  "ledger": "no row closes, no label is marked"
+ },
+ "findings": [
+  "The statements of the block are true as written, with b = false in (b).",
+  "The dichotomy at a light-like vertex is exact: ⟨v_i, v_j⟩⟨v_i, v_j'⟩ is never 0, and its sign is minus that of ⟨n_j, n_j'⟩ = ±1 (gram_of_null). At v₁, where ⟨v₁, v₂⟩ < 0 always, the case of the photon is ⟨v₀, v₁⟩ > 0.",
+  "The polar chart needs no small radius: with the lift of the developing map whose fold is on the segment opposite to the vertex, polar coordinates are barycentric, and the chart covers the double less a whole side."
+ ],
+ "questions": [
+  "OQ-179: the photons of this sphere have IsPositiveGlue and not IsPositive. Both are stated, no reading is taken.",
+  "OQ-212 is not touched."
+ ],
+ "kb_proposals": [
+  "For the link of a vertex of a GX.HSTri.SideTriangle, take the equivariant lift of the developing map with its fold on the opposite segment (GX.PhotonPair.Corner.exists_sweep): the polar map is then affine in the barycentric coordinates, whatever the causal type of the vertex, and only the choice of the arc depends on the type",
+  "GX.PhotonPair.exists_ext extends a map on a period with v(s+1) = G v(s), and exists_descend passes a periodic map on ℝ × [0, π] to 𝔢(L): they replace Int.fract and continuity at the seam"
+ ],
+ "notes": "exists_link_lightlike is for any SideTriangle, of either time sign, so it also serves a triangle with future light-like vertices."
+}

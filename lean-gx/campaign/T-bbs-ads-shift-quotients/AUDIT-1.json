@@ -1,0 +1,178 @@
+{
+ "target": "T-bbs-ads-shift-quotients",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The statements are right, not vacuous, and hold for every ζ ≠ 0. The metric and the closed curves are those of the quotient's own structure, on the whole quotient. Five minor findings, all on texts: the main one is that the comparison of the glued spaces with the quotients, asserted by the text, is not proved, while two rows of the checklist and the roadmap title speak as if it were. No new Lean.",
+ "labels": [],
+ "central_questions": {
+  "1 the objects": "W, P₁, P₂ are the library's adsLineWedge and adsLineLeaf at adsPhotonPlane a₁, a₂, whole, in E = I⁺(c̃) ∩ I⁻(c̃₊); V is I⁺(S₁) ∩ I⁻(S₂) in ũAdS₃ itself, not cut down to U (misnerWedge_eq proves that it is in U); S_i is the whole half-plane bounded by c̃ (closure S_i ∪ c̃). « Fundamental domain » is existence and uniqueness of n with n • w in W ∪ P₂, resp. V ∪ S₂. Missing: the glued space is the quotient. By hand it is, through the coordinates (σ, f): σ × [a₁, a₂] with its ends identified at fixed σ is S × ℝ/ζℤ; the isomorphism of structures would go as in AdSBTZRegularPart. SCOPE (a) says it is missing; findings 2 and 5 are the places that said otherwise.",
+  "2 BTZ": "Read in the PDF (sha256 as in references/README.md): (2) p.2–3, (3) M > 0, |J| ≤ Ml p.3, « In the extreme case |J| = Ml » p.3, « The vacuum state » and (4) p.4. All the closer's quotes are exact. J = 0 and |J| = Ml force M = 0, so no other reading is left. By hand, the rotating extreme holes cannot come from this gluing: an isometry that fixes a point of AdS₃ = SL(2,ℝ) has conjugate left and right factors, and theirs are hyperbolic and parabolic. The other source the text cites, [barbtz2, § 3.2, § 10.3], is not in papers/bbs/references and was not read. Finding 1 of the closer is a precision.",
+  "3 Misner": "IsClosedCurve (KLt (−1)) of CTCVertex: a curve on [0, 1] which is KLt-monotone in charts of the quotient structure, γ 0 = γ 1, not constant. KLt asks the tangent part to be time-like and future (kTime > 0). x₀ is fixed, positive, and t = ρ sinh(f + s) increases: future, for ζ of either sign since the parameter is s|ζ|. The last clause is for every point o of the orbit space. The length is that of the lift in X₋₁, disclosed in (d). Nothing says that the degree 0 is proved.",
+  "4 signs and coordinates": "All is for ζ ≠ 0; photon_printed and misner_printed compiled at ζ = −1. photonChart has source {r > 0} and target univ; compiled: every point of the quotient is Θ(τ, r, φ mod 2π) with r > 0. The metric is read in every chart e of the atlas of photon.quot, through metric_of_lift. Recomputed by hand: with u = x₀/n, −dx₀² − dt² + dy₁² + dy₂² = dn²/n² + n² da² − n² du², so −r²dτ² + dr²/r² + r²dφ².",
+  "5 instances and overlap": "Both instances at ζ = 1 compile and meet all the hypotheses; 4π² and 1/4π² are right at r = 1/2π. No name clash with the whole strict library. Datum.exists_chart_orbitMk_eq is GX.exists_chart_orbitMk_eq (AdSBTZMetric.lean) for a general datum, with the same proof; the strict one is stated through an isomorphism F, so neither replaces the other as it is. No other duplicate."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 16-23 lake env lean -DwarningAsError=true: the file; the copy with GXScaffold → GX and import GX in front, with 11 #print axioms; the file with the probes; the file after lean_edits",
+  "renamed_copy": "identical to the file: no GXScaffold import, no open GX line",
+  "header_end": 6555,
+  "header_end_after_edits": 7011,
+  "public_names_not_": "none"
+ },
+ "scope": "git status --short: the file and its campaign directory; StaticMaximal.lean and PhotonPair.lean belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean: l.50; REPORT hypotheses",
+   "what": "The row marks « two space-like half-planes » ✓, but no statement says that S_a is space-like. It is: compiled in my probe (a non-zero vector tangent to the quadric and to the plane of S_a, at a point of both, has kMetric > 0).",
+   "fix": "lean_edits 3, report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean: l.52, l.54, l.58-61; REPORT, « carried for the regular part »",
+   "what": "The rows call the quotient « the regular part » and W ∪ P₂ « glued »; that the glued spaces less their lines are the quotients is what the text asserts (« we obtain ») and is not proved. SCOPE (a) disclosed it, two rows contradicted it.",
+   "fix": "lean_edits 2, 4, 5; report_edits 3; the title in master_text.6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean: l.58-59",
+   "what": "Word missing in the sentence quoted from l.1355: « a space-like line of 0 », for « of degree 0 ».",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean: l.63-65; REPORT finding 1 and question",
+   "what": "The remark reads as a correction of the text. « static » and « extreme » give M = J = 0, which is what is proved, and [BTZ] describes this metric (formula (4)): a precision, no error, and no question for the author. The file does not say that [BTZ] has this metric as formula (4), « the vacuum state ».",
+   "fix": "lean_edits 6, report_edits 4 and 5, master_text.7_references"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title; texts of T-bbs-ads-wedge-chart and T-bbs-ads-photon-space",
+   "what": "The title calls the quotients the regular parts of the gluings; the two consumers say that the regular part is split off here. The identification is not in the file.",
+   "fix": "master_text.6_roadmap"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean": {
+   "before": "53c5048e7c4c0e3d1c3caaef782afb4f4232e2d895ea77e8036801d8aca2987f",
+   "after": "a20293477a3e7bab993421c76fc016a7fa3e5b6afe8c4cfac212f40f853727e5"
+  },
+  "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json": {
+   "before": "5c979aebf8bccdafa486f7fa9712c39638f99b6aefac7b98fd13ab99b024ad95",
+   "after": "498ff827e3ddcbd1fc92f348ef8fceb2cdc4963ad9db81290cb30eed8459456b"
+  }
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "« contains a space-like line of\n  `0` » (l.1355), whose degree is a matter of the link of `c`",
+   "new": "« contains a space-like line of\n  degree `0` » (l.1355), whose degree is a matter of the link of `c`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "  `V ∪ S₂` meet each orbit once. Of l.1395–1449",
+   "new": "  `V ∪ S₂` meet each orbit once. So the quotients are not proved to be the regular parts of the glued spacetimes; for the space-like\n  wedge this is `GX.BBS.AdSBTZRegularPart`. Of l.1395–1449"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "| ✓ `S_{a₁}`, `S_{a₂}`, `a₁ < a₂`, on the side `y₂ > 0`; that there are no other pairs on this side is not proved |",
+   "new": "| ⚠ `S_{a₁}`, `S_{a₂}`, `a₁ < a₂`, on the side `y₂ > 0`. Not stated: that they are space-like (by hand: `(0, cosh a, 0, sinh a)`, of square `−1`, is normal to the plane of `S_a`), and that there are no other pairs on this side |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "| ✓ `GX.adsLineWedge`, `W ∪ P₂` as a fundamental domain, glued by `U_{a₂−a₁}` |",
+   "new": "| ⚠ `GX.adsLineWedge`; `W ∪ P₂` is a fundamental domain of `⟨U_{a₂−a₁}⟩`; the glued space is not built, SCOPE (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "| ✓ for the regular part: every point of it is on a closed time-like curve |",
+   "new": "| ⚠ in the quotient `U/⟨Φ_ζ⟩`: every point of it is on a closed time-like curve; that it is the regular part of the glued spacetime is not proved, SCOPE (a) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSShiftQuotient.lean",
+   "old": "`M = 0`, `J = 0` is the case `J = Ml = −Ml` of formula (2), and `N² = r²` has no zero on `r > 0`: there is no horizon in the\n  quotient. The condition that [BTZ] puts on its black holes is `M > 0`, `|J| ≤ Ml` (NOTE, quote 2), which `M = 0` does not meet. The\n  rotating extreme ones, `J = ±Ml`, `M > 0`, are not here.",
+   "new": "`M = 0`, `J = 0` is the only case of formula (2) with `J = 0` and `|J| = Ml`, « the extreme case » of [BTZ] (PDF p.3). It is\n  formula (4) of [BTZ] (PDF p.4), which calls it « the vacuum state », the limit `M → 0` of its black holes: a horizon needs `M > 0`,\n  `|J| ≤ Ml` (formula (3)), and here `N² = r²` has no zero on `r > 0`. The rotating extreme ones, `|J| = Ml`, `M > 0`, are not here."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json",
+   "old": "53c5048e7c4c0e3d1c3caaef782afb4f4232e2d895ea77e8036801d8aca2987f",
+   "new": "a20293477a3e7bab993421c76fc016a7fa3e5b6afe8c4cfac212f40f853727e5"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json",
+   "old": "that every such pair on the side y2 > 0 is one of these is not proved",
+   "new": "not stated: that S_a is space-like (by hand, the normal (0, cosh a, 0, sinh a) of its plane has square -1), and that every such pair on the side y2 > 0 is one of these"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json",
+   "old": "\"here\": \"carried for the regular part\",\n    \"note\": \"\"",
+   "new": "\"here\": \"carried for the quotient\",\n    \"note\": \"that the quotient is the regular part of the glued spacetime is not proved\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json",
+   "old": "« a (static) extreme BTZ black-holes as described in [BTZ] ». The quotient is the case M = 0, J = 0 of formula (2). [BTZ] states its black holes under condition (3), M > 0 and |J| <= Ml, which M = 0 does not meet; PDF p.4 calls this metric, its formula (4), « the vacuum state », obtained « by making the black hole disappear », and there is no horizon on r > 0. J = 0 and M = 0 does satisfy |J| = Ml, the word « extreme » of p.3. The author may want « the limit case M = J = 0 of the static BTZ black hole ».",
+   "new": "« a (static) extreme BTZ black-holes as described in [BTZ] ». A precision, no error: the metric of the quotient is formula (4) of [BTZ], the case M = 0, J = 0 of formula (2), and it is the only case that is static (J = 0) and extreme (|J| = Ml, PDF p.3). [BTZ] calls it « the vacuum state » (PDF p.4), the limit M → 0 of its black holes, since a horizon needs M > 0 (formula (3)). If the author wants to say it: « the limit case M = J = 0 of the static BTZ black hole »."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-shift-quotients/REPORT.json",
+   "old": "« (static) extreme BTZ black-hole » (l.1452) is read as the metric (2) with M = 0, J = 0, l = 1, for every zeta. Is this the author's meaning? The rotating extreme holes are excluded by « static ».",
+   "new": "None left (audit 1). « (static) extreme BTZ black-hole » (l.1452) is the metric (2) with M = 0, J = 0, l = 1, for every zeta: J = 0 and |J| = Ml give M = 0. By hand, the rotating extreme holes cannot come from this gluing: an isometry with a fixed point has its two SL(2,R) factors conjugate, and theirs are one hyperbolic, one parabolic."
+  }
+ ],
+ "strict_docstrings": [],
+ "master_text": {
+  "2_curation": [],
+  "3_import": "import GX.BBS.AdSShiftQuotient",
+  "4_strict_docstrings": "none is made stale: GX/BBS/AdSPhotonData.lean and AdSPhotonLine.lean speak of the gluing of D, not of W",
+  "5_kb": {
+   "title": "Quotient of an open set of ũAdS₃ by one element of a one-parameter group of isometries that shifts a function",
+   "body": "Fill GX.ShiftQuotient.Datum (GX/BBS/AdSShiftQuotient.lean): U open, Φ_s lifts of elements of G₋₁ with Φ_s U = U, f continuous on U with f(Φ_s w) = f(w) + s. For ζ ≠ 0: construction_printed (regular Hausdorff κ-structure Datum.quot, class map a local isomorphism, {a < f ≤ a + |ζ|} meets each orbit once); with coordinates (σ, f), a Datum.Coord, orbitsHomeo : U/⟨Φ_ζ⟩ ≃ₜ S × ℝ/ζℤ; Datum.metric_of_lift gives the metric in every chart from a lifted parametrisation; Datum.isClosedCurve_orbit gives closed time-like orbits. Instances: photon (light-like c̃, E, slope), misner (|t| < y₂, |θ| < π/2, rapidity), static (space-like c̃, E). Near the space-like geodesic of record: mem_iminus_adsInstLift_iff, mem_misnerDomain_iff, misnerWedge_eq (I⁺(S₁) ∩ I⁻(S₂) is the region between S₁ and S₂). Not there: that a glued closed wedge is the quotient; for the space-like wedge see GX/BBS/AdSBTZRegularPart.lean."
+  },
+  "6_roadmap": {
+   "edits": [
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "is split off as T-bbs-ads-shift-quotients (ready), with the closed time-like curves. Left here: the line c itself,",
+     "new": "is prepared by T-bbs-ads-shift-quotients (done; GX/BBS/AdSShiftQuotient.lean): the quotient U/⟨Φ_ζ⟩ = misner.quot of the side |t| < y₂ of the outside of I⁺(c) ∪ I⁻(c), V = I⁺(S₁) ∩ I⁻(S₂) (misnerWedge_eq), the closures S_i ∪ c (closure_misnerHalfPlane), V ∪ S₂ a fundamental domain, the coordinates ((x₀, y₁), f) (misnerCoord) and the closed time-like curves. That V ∪ S₁ ∪ S₂, glued, is this quotient is not proved: by the pattern of GX/BBS/AdSBTZRegularPart.lean. Left here: that identification, and the line c itself,"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "the static extreme BTZ black hole), has its regular part in T-bbs-ads-shift-quotients (ready).",
+     "new": "the static extreme BTZ black hole), is prepared by T-bbs-ads-shift-quotients (done; GX/BBS/AdSShiftQuotient.lean): E/⟨U_ζ⟩ = photon.quot, with the metric of [BTZ] for M = J = 0 (photon_printed), W ∪ P₂ a fundamental domain. That W ∪ P₁ ∪ P₂, glued, is this quotient is not proved: by the pattern of GX/BBS/AdSBTZRegularPart.lean."
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "adsPhotonLift, adsPhotonSlope (AdSPhotonData.lean); for (e)",
+     "new": "adsPhotonLift, adsPhotonSlope (AdSPhotonData.lean), and E ≃ₜ (ℝ × ]0, ∞[) × ℝ by ((x₀, n), a), U_s the translation of a (GX.ShiftQuotient.photonCoord, dom_flow, GX/BBS/AdSShiftQuotient.lean); for (e)"
+    },
+    {
+     "file": "roadmap/roadmap.toml",
+     "old": "title = \"BBS § 3.7, two quotients of a region of ũAdS₃ by one construction: the regular part of the light-like gluing of W (l.1450–1453), E/⟨U_ζ⟩, which is the static BTZ black hole of mass 0, and the regular part of the Misner spacetime (l.1346–1355), the quotient of a region space-like to c by a boost, where every point is on a closed time-like curve\"",
+     "new": "title = \"BBS § 3.7, two quotients of a region of ũAdS₃ by one construction: for the light-like gluing of W (l.1450–1453), E/⟨U_ζ⟩, with the metric of [BTZ] for M = J = 0 on the whole quotient and W ∪ P₂ a fundamental domain; for the Misner gluing of V (l.1349–1358), the quotient of a region space-like to c by a boost, with V ∪ S₂ a fundamental domain and every point on a closed time-like curve\""
+    }
+   ],
+   "result": "Result (2026-12-29; GX/BBS/AdSShiftQuotient.lean, no label): for every ζ ≠ 0 the two quotients are regular Hausdorff κ-structures at κ = −1, each homeomorphic to an open annulus × ℝ. E/⟨U_ζ⟩ has the coordinates (τ, r, φ mod 2π), r > 0, on the whole quotient, with the metric −r²dτ² + dr²/r² + r²dφ², formula (4) of [BTZ], its vacuum state M = J = 0 (GX.ShiftQuotient.photon_printed); W ∪ P₂ meets each orbit once. In the Misner case U is a side of the outside of I⁺(c) ∪ I⁻(c), V = I⁺(S₁) ∩ I⁻(S₂) is the region between the half-planes, V ∪ S₂ meets each orbit once, and every point is on a closed time-like curve, of length |ζ|√(y₂² − t²) (misner_printed). Not here: that the glued spaces, less their lines, are these quotients; the lines c, c₊ and the degree 0; a general c."
+  },
+  "7_references": {
+   "why": "NOTE.md does not have formulas (3)–(4) nor « the vacuum state »; transcribed from the PDF, p.3–4, words found with pdftotext",
+   "edits": [
+    {
+     "file": "papers/bbs/references/btz1992/NOTE.md",
+     "old": "« which correspond to r = 0 in the metric (2). »",
+     "new": "« which correspond to r = 0 in the metric (2). »\n6. PDF p.3, with formula (3), M > 0, |J| ≤ Ml: « In order for the horizon to exist one must have »; then « In the extreme\n   case |J| = Ml, both roots of N² = 0 coincide. » PDF p.4: « The vacuum state, namely what is to be regarded as empty\n   space, is obtained by making the black hole disappear. That is, by letting the horizon size go to zero. This amounts to\n   letting M → 0, which requires J → 0 on account of (3). » Its metric, formula (4) [r]:\n   ds²_vac = −(r/l)² dt² + (r/l)⁻² dr² + r² dφ², which is formula (2) with M = 0, J = 0."
+    },
+    {
+     "file": "papers/bbs/references/btz1992/NOTE.md",
+     "old": "(`NOTES-3+1.md` N66 § 7). Quote 3",
+     "new": "(`NOTES-3+1.md` N66 § 7). T-bbs-ads-shift-quotients: the quotient E/⟨U_ζ⟩ of l.1450–1453 has the metric of quote 6,\nl = 1, for every ζ ≠ 0. Quote 3"
+    }
+   ]
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "no new Lean; the edits are on docstrings, REPORT, NOTE and roadmap texts, checked by script to apply once each, and the edited file compiles"
+}
