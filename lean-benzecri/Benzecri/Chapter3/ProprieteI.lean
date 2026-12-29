@@ -11,11 +11,11 @@ statement says so.
 
 * **`bzdef:c3s5d1_propriete_I`** — `benzecri1960_ch3.tex:1162` (Déf. 1, l.1162–1166) —
   `Benzecri.ProprieteI`. Instance: `proprieteI_segment_carre` (`[0,1]×{0}` in `[0,1]²`).
-* `bzprop:c3s5p1_reunion_convexe_supports` — `benzecri1960_ch3.tex:1169` (Prop. 1,
-  l.1169–1175, proof l.1177–1181) — the first sentence `prop1_supports` (closed, under the sole
-  hypothesis that `U ∪ V` is convex); the « façon plus précise » holds except when
-  `U = V = {p}`: `prop1_precis`; it fails there: `not_prop1_precisPrinted` (imprecise: two
-  non-disjoint sets, which § 5's title rules out; `prop1_precis_of_disjoint`).
+* **`bzprop:c3s5p1_reunion_convexe_supports`** — `benzecri1960_ch3.tex:1169` (Prop. 1,
+  l.1169–1175, proof l.1177–1181) — marked under DEC-236 (b): the first sentence `prop1_supports`
+  (closed, under the sole hypothesis that `U ∪ V` is convex); the « façon plus précise » holds
+  except when `U = V = {p}`: `prop1_precis`; it fails there: `not_prop1_precisPrinted` (imprecise:
+  two non-disjoint sets, which § 5's title rules out; `prop1_precis_of_disjoint`).
 * **`bzprop:c3s5p5_support_complementaire`** — `benzecri1960_ch3.tex:1224` (Prop. 5,
   l.1224–1227, proof l.1229–1235) — `prop5_support_complementaire` (« V fermé » read as: every
   line meets `V` in a closed set, `FermeLineaire`), `prop5_fort` (no convexity of `V`, no `I`,
@@ -24,14 +24,15 @@ statement says so.
 * **`bzdef:c3s5d2_ensemble_contact`** — `benzecri1960_ch3.tex:1237` (Déf. 2, l.1237–1242) —
   `Benzecri.ensembleContact`. Instance: `ensembleContact_Ico_Icc` (the contact set of
   `[−1, 0[` and `[0, 1]` in `ℝ` is `{0}`).
-* `bzprop:c3s5p6_contact_convexe` — `benzecri1960_ch3.tex:1244` (Prop. 6, l.1244–1246, proof
-  l.1248–1256) — FALSE as printed: `not_convex_ensembleContact` (two disjoint convex sets of
-  `ℝ³` whose contact set contains `(0,0,0)` and `(2,0,0)` but not `(1,0,0)`), also under the
-  reading « `A` entre `B` et `C` » (`not_convex_ensembleContactEntre`). True forms:
-  `convex_ensembleContact_of_convex_union`, `convex_ensembleContactEntre_of_convex_union`
-  (when `U ∪ V` is convex, the setting of § 5's title and of Prop. 7, where `F` is the contact
-  set of `V` and `W − V`) and `convex_contactSansAlignement` (what the printed proof proves:
-  the contact set without the alignment condition is convex, for any two convex sets).
+* **`bzprop:c3s5p6_contact_convexe`** — `benzecri1960_ch3.tex:1244` (Prop. 6, l.1244–1246, proof
+  l.1248–1256) — marked in the form DEC-236 (c) rules, `U ∪ V` convex:
+  `convex_ensembleContact_of_convex_union`. FALSE as printed: `not_convex_ensembleContact` (two
+  disjoint convex sets of `ℝ³` whose contact set contains `(0,0,0)` and `(2,0,0)` but not
+  `(1,0,0)`), also under the reading « `A` entre `B` et `C` » (`not_convex_ensembleContactEntre`,
+  true form `convex_ensembleContactEntre_of_convex_union`). `U ∪ V` convex is the setting of § 5's
+  title and of Prop. 7, where `F` is the contact set of `V` and `W − V`. What the printed proof
+  proves is `convex_contactSansAlignement`: the contact set without the alignment condition is
+  convex, for any two convex sets.
 
 > **Définition 1.** Soit $W$ un convexe dans un espace vectoriel; $V\subset W$ : on dit que $V$
 > possède relativement à $W$ la propriété $I$ si $V$ et $W-V$ sont tous deux convexes, et l'on
@@ -75,24 +76,25 @@ inclusions, but `B″, A″, C″` need not be aligned, which is where the print
 | Prop. 1: « aligné avec deux points distincts de $V$ » | ✓ `AligneDeuxPoints V a`: `∃ b c ∈ V, b ≠ c ∧ a ∈ line[ℝ, b, c]` |
 | Prop. 5: « $V$, $W$ convexes de même support $L$ », « $I(V, W)$ » | ✓ carried in `prop5_support_complementaire`; `prop5_fort` uses only `Convex ℝ W` |
 | Prop. 5: « $V$ fermé » (bare vector space) | ✓ read as `FermeLineaire V` (every line meets `V` in a closed set of `ℝ`), which is what the proof uses, and implied by `IsClosed V` for every topology on `E` in which `t ↦ x + t v` is continuous (`fermeLineaire_of_isClosed`): every vector topology, the finest locally convex one, the finest one making finite-dimensional subspaces' inclusions continuous |
-| Déf. 2: « $U\cap V=\emptyset$ » | ✓ carried in the counterexample; not needed by the true forms |
+| Déf. 2: « $U\cap V=\emptyset$ » | ✓ carried in the counterexample and in the two `_of_convex_union` forms |
 | Déf. 2: « $B$ et $C$ alignés avec $A$ » | ✓ `Collinear ℝ {B, A, C}`; the reading « $A$ entre $B$ et $C$ » is `ensembleContactEntre` (`Wbtw ℝ B A C`), refuted and proved likewise |
 | Déf. 2: « $)A, A($ désigne $\{A\}$ » | ✓ Mathlib's `openSegment_same` |
 
 ## SCOPE (disclosed)
 
-* Prop. 1 is not marked: its second sentence fails for `U = V = {p}` (`not_prop1_precisPrinted`),
-  a degenerate case (imprecise). Its first sentence is proved without exception. The exception
-  consists of two non-disjoint sets, which § 5's title (« réunions de deux convexes disjoints »)
-  rules out: for disjoint `U`, `V` the precise form holds (`prop1_precis_of_disjoint`). Whether
-  the title is a standing hypothesis of Prop. 1 is the author's reading.
+* Prop. 1 is marked with `prop1_precis` of record (DEC-236 (b)): as printed its second sentence
+  fails for `U = V = {p}` (`not_prop1_precisPrinted`), a degenerate case (imprecise). Its first
+  sentence is proved without exception. The exception consists of two non-disjoint sets, which §
+  5's title (« réunions de deux convexes disjoints ») rules out: for disjoint `U`, `V` the precise
+  form holds (`prop1_precis_of_disjoint`), a corollary; the title is not taken as a hypothesis.
 * Prop. 5 is marked: `FermeLineaire` is implied by closedness for every topology on `E` in
   which lines are continuous
   (`prop5_topologique`), so the Lean statement is at least the paper's.
-* Prop. 6 is not marked: false as printed (`not_convex_ensembleContact`, in `ℝ³`, `U ∩ V = ∅`).
-  The counterexample uses degenerate witnesses: `B = A` for `(0,0,0)` and `C = A` for
-  `(2,0,0)`, which the printed convention `)A, A( = {A}` of Déf. 2 explicitly allows; under a
-  reading demanding `B ≠ A ≠ C` these two points would not be contact points of these sets.
+* Prop. 6 is marked with the added hypothesis `U ∪ V` convex (DEC-236 (c)): it is false as printed
+  (`not_convex_ensembleContact`, in `ℝ³`, `U ∩ V = ∅`). The counterexample uses degenerate
+  witnesses: `B = A` for `(0,0,0)` and `C = A` for `(2,0,0)`, which the printed convention
+  `)A, A( = {A}` of Déf. 2 explicitly allows; under a reading demanding `B ≠ A ≠ C` these two
+  points would not be contact points of these sets.
 * The proof of Prop. 1 prints « le segment demi-ouvert $]a, b]$ soit contenu dans $U$ »; the
   endpoint `b` need not lie in `U` (`U = [0,1[`, `V = {1}`, `a = 0`); `)a, b(` suffices.
 

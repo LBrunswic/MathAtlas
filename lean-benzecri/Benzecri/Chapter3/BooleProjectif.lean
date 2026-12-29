@@ -15,20 +15,20 @@ against the page images, PDF pp. 40–41). Target T-bz-c3-boole-projectif.
   (`joint`, the union of the open segments), and « En particulier » proved:
   `estSomme2_iff_estSommeS` (with `F_joint`, `convex_F_of_joint`); the convention is not a case
   of the general form, `eq_empty_of_estSommeS_vide`.
-* `bzdef:c3s2d6_distingue_projectif` — `benzecri1960_ch3.tex:560` (Déf. 6, l.560–567), NOT
-  marked: `EstConjugueS`, `EstDistingueS`, on the cone `estConjugueS_iff` (`ConeDec`). The
-  claim « La donnée du sous-espace distingué `l` détermine complètement `l′` » is FALSE as
-  printed (`BooleProjectifInstance.not_conjugue_unique`, the open quarter of `S(2)`); proved
-  when `F(w)` contains no line, `conjugue_unique`.
-* `bzthm:c3s2t3_algebre_boole_projective` — `benzecri1960_ch3.tex:570` (Théorème 3,
-  l.570–576), NOT marked: FALSE as printed (`BooleProjectifInstance.not_theoreme3`, even with
-  no line in `F(w)`); proved for `w` open with no line in `F(w)`, `E` finite-dimensional:
-  `theoreme3` (`algebreBooleS`, `DistinguesS`), through the transfer to the affine Théorème 2
-  on the closed cone `K̄ = closure (insert O F(w))`: `estConjugueS_iff_affine`,
-  `estDistingueS_iff_affine`, `not_contientDroite_closure`; « sup l'enveloppe convexe »:
-  `isLeast_linearSubvariety_sup`.
-* `bzcor:c3s2t3c_algebre_parties_projective` — `benzecri1960_ch3.tex:579` (Corollaire,
-  l.579–590), NOT marked: FALSE as printed
+* **`bzdef:c3s2d6_distingue_projectif`** — `benzecri1960_ch3.tex:560` (Déf. 6, l.560–567), marked
+  under DEC-242: `EstConjugueS`, `EstDistingueS`, on the cone `estConjugueS_iff` (`ConeDec`). The
+  claim « La donnée du sous-espace distingué `l` détermine complètement `l′` » is FALSE as printed
+  (`BooleProjectifInstance.not_conjugue_unique`, the open quarter of `S(2)`); proved when `F(w)`
+  contains no line, `conjugue_unique`.
+* **`bzthm:c3s2t3_algebre_boole_projective`** — `benzecri1960_ch3.tex:570` (Théorème 3,
+  l.570–576), marked in the form DEC-242 rules. FALSE as printed
+  (`BooleProjectifInstance.not_theoreme3`, even with no line in `F(w)`); proved for `w` open with
+  no line in `F(w)`, `E` finite-dimensional: `theoreme3` (`algebreBooleS`, `DistinguesS`), through
+  the transfer to the affine Théorème 2 on the closed cone `K̄ = closure (insert O F(w))`:
+  `estConjugueS_iff_affine`, `estDistingueS_iff_affine`, `not_contientDroite_closure`; « sup
+  l'enveloppe convexe »: `isLeast_linearSubvariety_sup`.
+* **`bzcor:c3s2t3c_algebre_parties_projective`** — `benzecri1960_ch3.tex:579` (Corollaire,
+  l.579–590), marked in the form DEC-242 rules. FALSE as printed
   (`BooleProjectifInstance.not_corollaire_algebre_parties`, the open quarter: infinitely many
   distinguished subvarieties); proved under the hypotheses of `theoreme3`:
   `corollaire_algebre_parties_projective` (`EstSimpleS`, `simplesS`,
@@ -133,12 +133,13 @@ construction, `corollaire_algebre_parties`) then apply to `K̄`.
   `¬ ContientDroite (F w)` the claim is proved for every real `E` (`conjugue_unique`).
 * **Théorème 3 is false as printed, and with `F(w)` line-free**: relative to
   `w₂ = {x ≥ 0, y > 0, z > 0}` the circles `z = 0` (conjugate `{±e₃}`) and `y = 0` (conjugate
-  `{±e₂}`) are distinguished, and their intersection `{±e₁}` is not; `w₂` is not open. A
-  refutation of Th. 3 for an open `w` is NOT formalized (the open quarter refutes Déf. 6's
-  uniqueness claim and the Corollary, not Th. 3 in Lean). The corrected statement adds `w` open
-  and `F(w)` line-free (`theoreme3`); `w₂` shows that line-freeness alone does not suffice, and
-  whether openness alone suffices is not settled here. It is proved for `E` finite-dimensional,
-  where « open » has its meaning; Props. 4–5, which use Th. 3, are about open `w` of `S(n)`.
+  `{±e₂}`) are distinguished, and their intersection `{±e₁}` is not; `w₂` is not open. For an open
+  `w` whose `F(w)` contains a line it is false too: the open quarter,
+  `BooleProjectifDomainesInstance.not_theoreme3_ouvert` (`Chapter3/BooleProjectifDomaines.lean`).
+  The corrected statement adds `w` open and `F(w)` line-free (`theoreme3`); `w₂` shows that
+  line-freeness alone does not suffice, the open quarter that openness alone does not. It is
+  proved for `E` finite-dimensional, where « open » has its meaning; Props. 4–5, which use Th. 3,
+  are about open `w` of `S(n)`.
 * **The Corollary is false as printed**: relative to the open quarter the pairs `{±(t e₁ + e₂)}`,
   `t ∈ ℝ`, are all distinguished. Under the hypotheses of `theoreme3` it is proved; the bound
   `1 ≤` holds since `n + 1 ≥ 1` (OQ-165 (b)'s `n = 0` failure of the affine Corollary does not
@@ -149,9 +150,12 @@ construction, `corollaire_algebre_parties`) then apply to `K̄`.
   empty (the open quarter).
 * OQ-163 / OQ-165 (a) do not arise: Déf. 6's conjugates are supplementary by construction and,
   under the corrected hypotheses, unique (`conjugue_unique`); Théorème 3's complement is that
-  conjugate. The marks of Th. 3 and the Corollary wait on the author's choice of the corrected
-  statement of record: `w` open and line-free (proved here), or another one, e.g. `w` closed
-  (Benzécri's « corps convexes »), neither proved nor refuted here.
+  conjugate. The corrected statements of record are the ones proved here, `w` open and `F(w)`
+  line-free (DEC-242). For `w` closed, Th. 3 and the Corollary hold degenerately
+  (`theoreme3_ferme`, `corollaire_algebre_parties_projective_ferme`, in
+  `Chapter3/BooleProjectifDomaines.lean`).
+* The bracket of the Corollary is certified by its two instances, `capS_simplesS` and
+  `simplexO_simplesS_ncard`; that `n + 1` simple ones force an open simplex is not stated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

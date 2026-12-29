@@ -9,13 +9,13 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR).
 Targets T-bz-c3-balayable-somme (statement) and T-bz-c3-prop4-produit (proof).
 
-* `bzprop:c3s2p4_automorphisme_compatible` — `benzecri1960_ch3.tex:599` (Prop. 4, l.599–611),
-  NOT marked (OQ-168: the added hypothesis `¬ ContientDroite (F w)`; OQ-171: the torus factor):
+* **`bzprop:c3s2p4_automorphisme_compatible`** — `benzecri1960_ch3.tex:599` (Prop. 4, l.599–611),
+  marked in the form DEC-245 rules (`¬ ContientDroite (F w)` and `w ≠ ∅` added; the torus factor):
   `Benzecri.Sphere.prop4_produit`, the Chapter 1 form, PROVED with no `sorry`: for bases
   `bᵢ : lᵢ ≅ ℝ^{nᵢ+1}` and `Bᵢ = s(bᵢ(F(vᵢ)))` (open in `S(nᵢ)`), a projective isomorphism
-  `Ψ : F⁻¹(F(B₀) × … × F(B_q)) ≃ₜ w` (`PiBase`, Ch. 1 § 3; `IsProjIso`, which forces
-  `pdim n = m`, `Produit.pdim_eq`), under which every projective automorphism of `w` is
-  compatible (Ch. 1 § 3 Déf. 2, `IsCompatiblePi`). The intrinsic forms are `prop4_somme` and
+  `Ψ : F⁻¹(F(B₀) × … × F(B_q)) ≃ₜ w` (`PiBase`, Ch. 1 § 3; `IsProjIso`, which forces `pdim n = m`,
+  `Produit.pdim_eq`), under which every projective automorphism of `w` is compatible (Ch. 1 § 3
+  Déf. 2, `IsCompatiblePi`). The intrinsic forms are `prop4_somme` and
   `prop4_automorphisme_compatible` (`BalayableSomme.lean`). Bases always exist
   (`exists_bases_simplesS`); the instance is the open simplex (`simplexO_prop4_produit`).
 
@@ -58,7 +58,9 @@ Targets T-bz-c3-balayable-somme (statement) and T-bz-c3-prop4-produit (proof).
   segment of `S(1)` (two factors of dimension `0`, `F(Bᵢ) = ℝ₊*`, whose only conical
   automorphism is the identity), `g = diag(1, 2)` forces `t = [(1, 2)] ≠ 1`; formalized, for every `Ψ`, as
   `BooleProjectifInstance.simplexO_one_prop4_tore` (`Prop4Tore.lean`).
-* Not marked for OQ-168 (added hypothesis) and OQ-171, see `BalayableSomme.lean`.
+* « $GP(n, \R)$ » of the printed proof is read `GS(n, ℝ)` (`GXAut (GSR m)`; DEC-245). As printed,
+  without `¬ ContientDroite (F w)`, Prop. 4 is false: `not_prop4_simplesS_finite`
+  (`BalayableSomme.lean`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -368,8 +370,8 @@ open Produit PiCone
 variable {m : ℕ}
 
 
-/-- **Prop. 4, the Chapter 1 form** (`bzprop:c3s2p4_automorphisme_compatible`, NOT marked:
-OQ-168, OQ-171): with `n i + 1 = dim lᵢ` and bases `bᵢ : lᵢ ≅ ℝ^{nᵢ+1}`, each `vᵢ` is an open
+/-- **Prop. 4, the Chapter 1 form** (`bzprop:c3s2p4_automorphisme_compatible`, of
+record by DEC-245): with `n i + 1 = dim lᵢ` and bases `bᵢ : lᵢ ≅ ℝ^{nᵢ+1}`, each `vᵢ` is an open
 subset `Bᵢ` of `S(nᵢ)`; `w` is projectively isomorphic to `F⁻¹(F(B₀) × … × F(B_q))` (`PiBase`,
 Ch. 1 § 3), and every projective automorphism of `w`, transported, is compatible (Ch. 1 § 3
 Déf. 2, `IsCompatiblePi`). -/

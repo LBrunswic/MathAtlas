@@ -19,16 +19,16 @@ Déf. 2 over a topological vector space.
   l.894–899) — proved from Déf. 1 as printed: `F_coneAppui_union_zero`
   (`F(W_a) ∪ {O} = {λA + P | λ ∈ ℝ, P ∈ F(W)}` for `W` convex, `a ∈ W`, `A` any representative
   of `a`).
-* `bzdef:c3s4d1prime_cone_appui_demi_droites` — `benzecri1960_ch3.tex:889` (Déf. 1′, l.889–892)
-  — NOT marked: imprecise. With closed half-lines (ends `a, a′` included, the reading « distinct
-  des extrémités $a$ et $a'$ » implies), `W_a` is the union iff `W ⊄ {a, a′}`
-  (`coneAppui_eq_demiDroitesFermeesW_iff`): it fails only in the degenerate cases `W = {a}`,
-  `W = {a, a′}`. The degenerate case `W = {a}`: `coneAppui_singleton` (`W_a = {a, a′}`) against
-  `demiDroitesFermeesW_singleton`, `demiDroitesW_singleton` (both unions empty); the
-  degenerate-case refutation `not_def1prime_closed`. Corrected form, valid with no exception:
-  `coneAppui_eq_insert_demiDroitesW` (`W_a = {a, a′} ∪` the union of the open half-lines; also
-  `coneAppui_diff_eq_demiDroitesW`). With the library's open `halfLine` the union alone never
-  contains `a′` (`coneAppui_ne_demiDroitesW`): a fact about that convention, not about the paper.
+* **`bzdef:c3s4d1prime_cone_appui_demi_droites`** — `benzecri1960_ch3.tex:889` (Déf. 1′,
+  l.889–892) — marked in the form DEC-236 (a) rules: half-lines without their ends, and
+  `W_a = {a, a′} ∪` their union, for every convex `W ∋ a` (`coneAppui_eq_insert_demiDroitesW`;
+  also `coneAppui_diff_eq_demiDroitesW`). The printed sentence is imprecise. With closed
+  half-lines (ends `a, a′` included, which « distinct des extrémités $a$ et $a'$ » suggests),
+  `W_a` is the union iff `W ⊄ {a, a′}` (`coneAppui_eq_demiDroitesFermeesW_iff`): it fails only for
+  `W = {a}`, `W = {a, a′}` (`not_def1prime_closed`; `coneAppui_singleton` against
+  `demiDroitesFermeesW_singleton`, `demiDroitesW_singleton`). With the library's open `halfLine`
+  the union alone never contains `a′` (`coneAppui_ne_demiDroitesW`): a fact about that convention,
+  not about the paper.
 * **`bzdef:c3s4d2_contingent`** — `benzecri1960_ch3.tex:901` (Déf. 2, l.901–904) —
   `Benzecri.Sphere.contingent`, the closure of `W_a`; it is closed (`isClosed_contingent`), a convex
   part (`isConvexPart_contingent`), and the smallest closed convex part containing `W` and `a′`
@@ -71,7 +71,7 @@ half-line `{αA + βP | β > 0}` through `s(P) ∈ W`; conversely that half-line
 | Déf. 1: « $W\in K(S(E))$, $a\in W$ » | generalised: `coneAppui W a` is defined, and is the smallest convex part containing `W` and `a′`, for every `W` and `a`; `IsConvexPart W`, `a ∈ W` are used only where the equivalent forms need them |
 | Déf. 1: « le plus petit convexe de $S(E)$ » | ✓ carried: `IsLeast` among `IsConvexPart` (Déf. 8, DEC-120's `∪` reading) parts containing `W` and `-a` |
 | Déf. 1″: « $A$ un point de $F(W)$ se projetant sur $W$ suivant $a$ » | ✓ carried: `IsRep A a` with `a ∈ W` (i.e. `A ∈ F(W)`, `s(A) = a`), any such `A` |
-| Déf. 1′: « demi-droites de $S(E)$ » | Chapter 1 (Déf. 4, Exemples) only says two antipodal points divide a line into two half-lines; reading (question): closed, ends `a, a′` included (`demiDroitesFermeesW`), as « distinct des extrémités » implies; the library's open `halfLine A w = s({αA + βw | β > 0})` (`demiDroitesW`) is treated too |
+| Déf. 1′: « demi-droites de $S(E)$ » | Chapter 1 (Déf. 4, Exemples) only says two antipodal points divide a line into two half-lines; reading of record (DEC-236 (a)): the library's open `halfLine A w = s({αA + βw | β > 0})` (`demiDroitesW`), the ends `a, a′` adjoined to the union; the closed one (`demiDroitesFermeesW`), which « distinct des extrémités » suggests, is treated too |
 | Déf. 1′: « qui joignent $a$ au point $a'$ » | ✓ carried: `IsDemiDroiteJoignant a h`: `h = halfLine A w` for a representative `A` of `a` |
 | Déf. 1′: « rencontrent $W$ en un point distinct des extrémités » | ✓ carried: `∃ b ∈ h, b ∈ W ∧ b ≠ a ∧ b ≠ -a` |
 | Déf. 2: « un convexe fermé $W$ », « un de ses points $a$ » | generalised: `contingent W a` is defined for every `W`, `a`; closedness of `W` is not used |
@@ -79,9 +79,9 @@ half-line `{αA + βP | β > 0}` through `s(P) ∈ W`; conversely that half-line
 
 ## SCOPE (disclosed)
 
-* **Déf. 1′ is imprecise** (finding): with closed half-lines it holds iff `W ⊄ {a, a′}`, and
-  fails only in the degenerate cases `W = {a}`, `W = {a, a′}` (e.g. whenever `dim E = 1`), where
-  `W_a = {a, a′}` and the union is empty. It is not marked. What is true always:
+* **Déf. 1′ is imprecise** (finding): with closed half-lines it holds iff `W ⊄ {a, a′}`, and fails
+  only in the degenerate cases `W = {a}`, `W = {a, a′}` (e.g. whenever `dim E = 1`), where
+  `W_a = {a, a′}` and the union is empty. What is true always, the form of record (DEC-236 (a)):
   `W_a = {a, a′} ∪ ⋃ open half-lines`.
 * The instance (non-vacuity), on `S(1)`: `W` the closed quarter arc from `a = s(e₀)` to
   `s(e₁)`, `a` an endpoint; `W_a` and its contingent are the closed hemisphere

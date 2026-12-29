@@ -17,9 +17,9 @@ product (`dotPairing n`); `𝒟` is `Benzecri.Sphere.facetteDuale` (Chapter3/Fac
   facette, `𝒟∘𝒟(F)` and `𝒟∘𝒟∘𝒟(F)` are facettes and `𝒟∘𝒟∘𝒟(F) = 𝒟(F)`) and
   `Benzecri.Sphere.prop8_facetteDualeExt` (`𝒟` extended to the facette `∅` of dimension `−1` by
   Prop. 7's minimality, `facetteDualeExt`: the identity for every extended facette).
-* `bzprop:c3s4p9_facette_exposee` — `benzecri1960_ch3.tex:1087` (Prop. 9, l.1087–1090; proof
-  l.1092–1100) — NOT marked: `Benzecri.Sphere.prop9_facetteDuale`, proved for `W` closed and
-  `𝒟∘𝒟(F)` read with `𝒟(F)` a genuine facette; false for a non-closed convex part
+* **`bzprop:c3s4p9_facette_exposee`** — `benzecri1960_ch3.tex:1087` (Prop. 9, l.1087–1090; proof
+  l.1092–1100) — marked in the form DEC-241 rules: `Benzecri.Sphere.prop9_facetteDuale`, `W`
+  closed and `𝒟∘𝒟(F)` read with `𝒟(F)` a genuine facette; false for a non-closed convex part
   (`FacetteExposeeInstance.not_prop9_nonclosed`) and imprecise under the extended reading of
   OQ-165 (c) (`FacetteExposeeInstance.prop9_ext_imprecise`). The `𝒟(F) = ∅` side:
   `not_section_of_facetteDuale_eq_empty`.
@@ -97,10 +97,10 @@ and Prop. 8 for `D(W)`.
   `F = ∅` selects the α-least facette of `D(W)`. The mixed reading (∅ admitted as a value of `𝒟`
   but not as an argument) is not live: under it `𝒟` would not be a map on the facettes of `D(W)`
   (its output `∅` could not be fed back), so `𝒟∘𝒟∘𝒟` would not be defined there.
-* **Prop. 9 is not marked**: it needs `W` closed (the printed proof treats `𝒟∘𝒟(F)` as a facette
-  of `W`, i.e. `D(D(W)) = W`); without it `not_prop9_nonclosed` is a counterexample in `S(2)` with
-  every iterate genuine. Under the extended reading of OQ-165 (c) it fails at the interior
-  facette of the closed simplex (`prop9_ext_imprecise`, the dimension `−1` case).
+* **Prop. 9 is marked with `W` closed added** (DEC-241; the printed proof treats `𝒟∘𝒟(F)` as a
+  facette of `W`, i.e. `D(D(W)) = W`); without it `not_prop9_nonclosed` is a counterexample in
+  `S(2)` with every iterate genuine. Under the extended reading of OQ-165 (c) it fails at the
+  interior facette of the closed simplex (`prop9_ext_imprecise`, the dimension `−1` case).
 * `facetteLeast K` is the facette of an α(K)-least point (`exists_alphaK_least`), `∅` if `K = ∅`;
   `facetteDualeExt W ∅ = facetteLeast (D W)` is Prop. 7's minimality at `F = ∅`
   (`prop7_facetteDualeExt_empty`).

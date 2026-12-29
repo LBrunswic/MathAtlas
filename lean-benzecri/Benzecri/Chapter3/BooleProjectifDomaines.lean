@@ -9,24 +9,24 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 (1960) 229–332, Chapter 3 § 2, journal pp. 267–268; transcription
 `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY THE AUTHOR). Target
 T-bz-c3-boole-projectif-domaines, which settles the two cases `Chapter3/BooleProjectif.lean`
-leaves open (its SCOPE, OQ-168). It decides nothing; no label is marked.
+does not treat (OQ-168, ruled by DEC-242). The marks are in `Chapter3/BooleProjectif.lean`.
 
-* `bzthm:c3s2t3_algebre_boole_projective` — `benzecri1960_ch3.tex:570` (Théorème 3,
-  l.570–576), NOT marked (OQ-168 OPEN).
-  (1) **Open `w`, a line in `F(w)`: refuted.** Relative to the open quarter `quartS` of `S(2)`
-  (convex, open, support `S(2)`, noyau `∅`) no distributive lattice, a fortiori no Boolean
-  algebra, has the inclusion of distinguished subvarieties as its order:
+* `bzthm:c3s2t3_algebre_boole_projective` — `benzecri1960_ch3.tex:570` (Théorème 3, l.570–576),
+  marked in `Chapter3/BooleProjectif.lean`; here, the two domains beside it. (1) **Open `w`, a
+  line in `F(w)`: refuted.** Relative to the open quarter `quartS` of `S(2)` (convex, open,
+  support `S(2)`, noyau `∅`) no distributive lattice, a fortiori no Boolean algebra, has the
+  inclusion of distinguished subvarieties as its order:
   `BooleProjectifDomainesInstance.not_distribLattice_quartS`,
   `BooleProjectifDomainesInstance.not_theoreme3_ouvert` (lattice core
-  `BooleProjectifDomainesInstance.not_distrib_lines`). So openness alone does not suffice,
-  as line-freeness alone does not (`BooleProjectifInstance.not_theoreme3`).
-  (2) **Closed `w`: holds, degenerately.** For `w` closed, convex, of support `S(E)` (any real
-  topological vector space), the conjugate pairs are `(S(E), ∅)` and `(∅, S(E))` only
+  `BooleProjectifDomainesInstance.not_distrib_lines`). So openness alone does not suffice, as
+  line-freeness alone does not (`BooleProjectifInstance.not_theoreme3`). (2) **Closed `w`: holds,
+  degenerately.** For `w` closed, convex, of support `S(E)` (any real topological vector space),
+  the conjugate pairs are `(S(E), ∅)` and `(∅, S(E))` only
   (`Sphere.estConjugueS_iff_of_isClosed`), the distinguished subvarieties are `∅` and `S(E)`
   (`Sphere.estDistingueS_iff_of_isClosed`), and Théorème 3 holds for the two-element algebra
   (`Sphere.theoreme3_ferme`, `Sphere.algebreBooleS_ferme`).
-* `bzcor:c3s2t3c_algebre_parties_projective` — `benzecri1960_ch3.tex:579` (Corollaire,
-  l.579–590), NOT marked (OQ-168 OPEN). For closed `w` it holds with the single simple
+* `bzcor:c3s2t3c_algebre_parties_projective` — `benzecri1960_ch3.tex:579` (Corollaire, l.579–590),
+  marked in `Chapter3/BooleProjectif.lean`. For closed `w` it holds with the single simple
   subvariety `S(E)`, cardinal `1` (`Sphere.simplesS_eq_of_isClosed`,
   `Sphere.corollaire_algebre_parties_projective_ferme`).
 
@@ -78,11 +78,11 @@ against `O ∉ A′`. Only the two conventional pairs remain, `(span F(w), 0) = 
 
 ## SCOPE (disclosed)
 
-* **Nothing is marked**: OQ-168 is OPEN, and neither domain here is the printed one. (1) is a
-  refutation of the printed Th. 3 inside the open case, named `not_theoreme3_ouvert` (it
-  refutes even the first clause of `theoreme3`'s conclusion, the order by inclusion, so it also
-  refutes `theoreme3` with its line-free hypothesis dropped). (2) proves Th. 3 and its
-  Corollary for closed `w`, where they degenerate.
+* **Nothing is marked here**: neither domain is the one of record (DEC-242: `w` open, `F(w)`
+  line-free). (1) is a refutation of the printed Th. 3 inside the open case, named
+  `not_theoreme3_ouvert` (it refutes even the first clause of `theoreme3`'s conclusion, the order
+  by inclusion, so it also refutes `theoreme3` with its line-free hypothesis dropped). (2) proves
+  Th. 3 and its Corollary for closed `w`, where they degenerate.
 * **Reading.** « corps convexe » (OQ-168's alternative) is read only as `IsClosed w`; the noyau
   hypothesis is not used, and neither compactness nor finite dimension (except for the
   Corollary's `dim E = n + 1`). Other readings are `BooleProjectif.lean`'s: « sous-variété

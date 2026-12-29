@@ -9,13 +9,13 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 Target T-bz-c3-prop4-tore (OQ-171).
 
 * `bzprop:c3s2p4_automorphisme_compatible` — `benzecri1960_ch3.tex:599` (Prop. 4, l.599–611),
-  NOT marked (a strengthening of the evidence for OQ-171, not of Prop. 4; OQ-168 and OQ-171 are
-  OPEN). The file proves, with no `sorry`, the clause that `BalayableSommeProduit.lean`'s SCOPE
-  argued without formalizing: on the open segment `w = simplexO 1` of `S(1)` (two simple
-  summands, each `Bᵢ` a point of `S(0)`), for EVERY projective isomorphism
-  `Ψ : F⁻¹(F(B₀) × F(B₁)) ≃ w`, some projective automorphism of `w` is, once transported,
-  compatible (`IsCompatiblePi`, Ch. 1 § 3 Déf. 2) but compatible ONLY with a torus factor
-  `t ≠ 1`: `Benzecri.BooleProjectifInstance.simplexO_one_prop4_tore`.
+  marked in `BalayableSommeProduit.lean` (this file is the evidence for OQ-171, ruled by DEC-245,
+  not a strengthening of Prop. 4). The file proves, with no `sorry`, the clause that
+  `BalayableSommeProduit.lean`'s SCOPE argued without formalizing: on the open segment
+  `w = simplexO 1` of `S(1)` (two simple summands, each `Bᵢ` a point of `S(0)`), for EVERY
+  projective isomorphism `Ψ : F⁻¹(F(B₀) × F(B₁)) ≃ w`, some projective automorphism of `w` is,
+  once transported, compatible (`IsCompatiblePi`, Ch. 1 § 3 Déf. 2) but compatible ONLY with a
+  torus factor `t ≠ 1`: `Benzecri.BooleProjectifInstance.simplexO_one_prop4_tore`.
 
 > **Proposition 4.** Soient $w$ un ouvert convexe de $S(\R^{n+1})=S(n)$, de noyau vide, $l_i$
 > les $p$ sous-variétés distinguées simples relatives à $w$, $v_i$ les convexes de $l_i$ dont

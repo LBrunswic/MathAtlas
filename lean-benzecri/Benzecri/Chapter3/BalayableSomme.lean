@@ -11,22 +11,22 @@ J.-P. Benzécri, *Sur les variétés localement affines et localement projective
 Target T-bz-c3-balayable-somme.
 
 * `bzprop:c3s2p4_automorphisme_compatible` — `benzecri1960_ch3.tex:599` (Prop. 4, l.599–611),
-  NOT marked (partial; see SCOPE). Proved, under the corrected hypotheses of
+  marked in `BalayableSommeProduit.lean` (DEC-245). Proved, under the corrected hypotheses of
   `corollaire_algebre_parties_projective` (`¬ ContientDroite (F w)`, OQ-168) and `w` nonempty:
-  `Benzecri.Sphere.prop4_somme` (first assertion, intrinsic: the simple distinguished
-  subvarieties are finitely many, `1 ≤ p ≤ n + 1`, and for every enumeration `l₁, …, l_p` of them
-  `w` is the sum, Déf. 5, of the `vᵢ = composanteS w lᵢ = s(P_{lᵢ}(F(w)))`, each a nonempty
-  convex part of support `lᵢ`, open in `lᵢ`, and these are the only convexes of the `lᵢ` of which
-  `w` is the sum); `Benzecri.Sphere.prop4_permute` (the printed proof: a linear automorphism
-  preserving `w` permutes the simple ones and their summands); `Benzecri.Sphere.prop4_gxAut`
-  (« un automorphisme projectif de `w` est un élément de `GP(n, ℝ)` »);
+  `Benzecri.Sphere.prop4_somme` (first assertion, intrinsic: the simple distinguished subvarieties
+  are finitely many, `1 ≤ p ≤ n + 1`, and for every enumeration `l₁, …, l_p` of them `w` is the
+  sum, Déf. 5, of the `vᵢ = composanteS w lᵢ = s(P_{lᵢ}(F(w)))`, each a nonempty convex part of
+  support `lᵢ`, open in `lᵢ`, and these are the only convexes of the `lᵢ` of which `w` is the
+  sum); `Benzecri.Sphere.prop4_permute` (the printed proof: a linear automorphism preserving `w`
+  permutes the simple ones and their summands); `Benzecri.Sphere.prop4_gxAut` (« un automorphisme
+  projectif de `w` est un élément de `GP(n, ℝ)` »);
   `Benzecri.Sphere.prop4_automorphisme_compatible` (second assertion in the coordinates of `w`:
   Ch. 1 § 3 Déf. 2's formula `m′ᵢ = φᵢ m_{τ(i)}`, `φᵢ = g`, `t = 1`, without `GU`-normalisation).
   The Chapter 1 form (`w ≅ PiBase`, the transported automorphisms `IsCompatiblePi`) is
   `Benzecri.Sphere.prop4_produit` in the separate file
-  `Benzecri/Chapter3/BalayableSommeProduit.lean` (proved, T-bz-c3-prop4-produit). Refuted as printed:
-  `Benzecri.BooleProjectifInstance.not_prop4_simplesS_finite` (the open quarter of `S(2)` has
-  infinitely many simple distinguished subvarieties).
+  `Benzecri/Chapter3/BalayableSommeProduit.lean` (proved, T-bz-c3-prop4-produit). Refuted as
+  printed: `Benzecri.BooleProjectifInstance.not_prop4_simplesS_finite` (the open quarter of `S(2)`
+  has infinitely many simple distinguished subvarieties).
 
 Instances: the open `n`-simplex (`simplexO_hyps4`, `p = n + 1`; `simplexO_prop4`, the sum over an
 enumeration of its `n + 1` simple ones) and the open round cap (`capS_hyps4`, `p = 1`, the only
@@ -79,21 +79,19 @@ too, and rigidity (`GSE.eq_one_of_eqOn`) makes the lift preserve `w`.
 | « `vᵢ` les convexes de `lᵢ` dont `w` est la somme » | ✓ `composanteS w lᵢ`, Déf. 5's `EstSommeS`, and uniqueness among convexes `⊆ lᵢ` |
 | « `w = F⁻¹(F(v₁) × … × F(v_p))` » (Ch. 1 notation) | ✗ not here: proved in `BalayableSommeProduit.lean` (`prop4_produit`); proved intrinsically here (`prop4_somme`) |
 | « tout automorphisme projectif » | ✓ `GXAut (GSR m) (S m) w` |
-| « compatible au sens du ch. 1 § 3 Déf. 2 » | ⚠ reading: in `w`'s coordinates only (`prop4_automorphisme_compatible`: `g` permutes the `lᵢ` and the `F(vᵢ)`; the `φᵢ = g|F(v_{τ(i)})` are linear, not `GU`-normalised, no `PiBase` isomorphism), weaker than Déf. 2; ✗ as `IsCompatiblePi` on `PiBase`, stated only in `BalayableSommeProduit.lean` (`prop4_produit`) |
+| « compatible au sens du ch. 1 § 3 Déf. 2 » | ⚠ reading: in `w`'s coordinates only (`prop4_automorphisme_compatible`: `g` permutes the `lᵢ` and the `F(vᵢ)`; the `φᵢ = g|F(v_{τ(i)})` are linear, not `GU`-normalised, no `PiBase` isomorphism), weaker than Déf. 2; ✗ here as `IsCompatiblePi` on `PiBase`, proved in `BalayableSommeProduit.lean` (`prop4_produit`) |
 
 ## SCOPE (disclosed)
 
-* **Not marked.** Two reasons, each sufficient. (1) The printed statement is false
+* **The mark is in `BalayableSommeProduit.lean`** (DEC-245). (1) The printed statement is false
   (`not_prop4_simplesS_finite`: the open quarter `{y > 0, z > 0}` of `S(2)` is a nonempty open
   convex of empty noyau with infinitely many simple distinguished subvarieties, the pairs
   `{±(t e₁ + e₂)}`), so the Lean adds `¬ ContientDroite (F w)`, the hypothesis of
-  `corollaire_algebre_parties_projective`; which corrected form is of record is OQ-168 (OPEN),
-  so the mark waits on it (the pattern of T-bz-c3-conjugues on OQ-163). (2) The Chapter 1 form
-  (`prop4_produit`, in `BalayableSommeProduit.lean`) is proved there by the transport to
-  `PiBase` (global cone charts of
-  `FCone` over open subsets of `S(nᵢ)`, the base chart of the product chart, the cast
-  `pdim n = m`, and the normalisation `|det φᵢ| = 1` — the cone groupoid is `GU` — absorbed by the
-  torus element `t`).
+  `corollaire_algebre_parties_projective`, the corrected form of record (DEC-242, DEC-245). (2)
+  The Chapter 1 form (`prop4_produit`, in `BalayableSommeProduit.lean`) is proved there by the
+  transport to `PiBase` (global cone charts of `FCone` over open subsets of `S(nᵢ)`, the base
+  chart of the product chart, the cast `pdim n = m`, and the normalisation `|det φᵢ| = 1` — the
+  cone groupoid is `GU` — absorbed by the torus element `t`).
 * **Readings.** « `w = F⁻¹(F(v₁) × … × F(v_p))` » is read (dispatch reading (2)) as a projective
   isomorphism `PiBase n B ≃ₜ w` with `Bᵢ = s(bᵢ(F(vᵢ)))` open in `S(nᵢ)` through bases
   `bᵢ : lᵢ ≅ ℝ^{nᵢ+1}` (`prop4_produit`, `BalayableSommeProduit.lean`); its mathematical content, `F(w) = F(v₁) + … + F(v_p)` as a direct sum, is
