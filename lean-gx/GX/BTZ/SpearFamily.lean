@@ -60,8 +60,8 @@ partial; this file is step (1) of the Cauchy-completeness of `Reg M`,
 
 This is the data of the surgery only (step (1) of the Cauchy-completeness of `Reg M`). That `Σ*`
 is a Cauchy surface of `Reg M` with infinitely many spears (step (2), `RegCompleteCauchy`) and that
-it is complete (step (3), `RegCompleteLength`) are not proved here; `btzprop:reg_complete` stays partial for
-its `𝔼₀` scope. The finite `E0Surgery.SurgeryData` and this locally finite family both map to
+it is complete (step (3), `RegCompleteLength`) are not proved here; the label is not claimed here, for
+the `𝔼₀` scope: `btzprop:reg_complete` is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`. The finite `E0Surgery.SurgeryData` and this locally finite family both map to
 `E0Surgery.LFSpears` (`toLFSpears`), the common part on which the cusp lemmas are proved. The reading `IsE0C1CompleteCauchy` is imported from `GX.BTZ.CompleteCauchy`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

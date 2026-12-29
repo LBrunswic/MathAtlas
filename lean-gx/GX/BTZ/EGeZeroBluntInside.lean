@@ -7,7 +7,8 @@ import GX.BTZ.RegComplete
 # btz § 5.4, l.1598–1604: every BTZ line of `M₁` has a spear neighbourhood whose regular part is in `M₀`, for every `𝔼_{≥0}`-manifold
 
 `papers/btz/legacy/labeled/BTZ_1.tex`. Target `T-btz-cauchy-spear-m0`; the route is N77 § 5 of `papers/bbs/NOTES-3+1.md`. 0 `sorry`, standard axioms, no
-hypothesis stands for a theorem. **No row is marked**: this is Step 1 of the proof of (i) ⇒ (iii) in l.1582; Step 2 is not here.
+hypothesis stands for a theorem. **No row is marked**: this is Step 1 of the proof of (i) ⇒ (iii) in l.1582; Step 2 is
+`GX/BTZ/EGeZeroCaps.lean` and `GX/BTZ/EGeZeroConservation.lean`.
 
 > Let $M_0:=\reg_{>0}(M)$ and assume $M_0$ is a globally hyperbolic Cauchy-complete Cauchy-maximal $\mass{>0}$-manifold. Consider, $M_1$ the maximal
 > BTZ-extension of $M_0$ and $M_2$ the Cauchy-maximal extension of $M_1$. (l.1595–1596)
@@ -62,12 +63,12 @@ chart is defined near a spear `𝒮` of `M₂` with its vertex in `A`.
 
 ## SCOPE (disclosed)
 
-* That `M₂ = M₁`, and that `M₁` is Cauchy-complete, is Step 2.
+* That `M₂ = M₁`, and that `M₁` is Cauchy-complete, is Step 2 (`GX/BTZ/EGeZeroConservation.lean`, `GX/BTZ/EGeZeroCaps.lean`).
 * The carriers are in `Type`, as in `IsCauchyMaximal`.
 * Completeness is used, in 3 only, and is needed, by hand: in `𝔼₀`, `M₀ = {τ < r/2, r > 0}` is Cauchy-maximal and its maximal BTZ-extension is `{τ < r/2}`, two theorems of
   `Causal.SingularBTZExample`, where they are `exM₁` and `exM₂`; `{τ < r/2}` contains no spear, the height being bounded on each vertical line.
 * The instance has no massive point. `exists_hypotheses` reduces one to an `M` with a massive and a BTZ point whose `reg_{>0}(M)` is Cauchy-complete and Cauchy-maximal;
-  the first is known for the `M` of `GX.EGeZeroSpearFamily.exists_instance_massive`, the second is the clause « Cauchy-maximal » of l.1566, which is T-btz-egezero-reg-complete.
+  the first is known for the `M` of `GX.EGeZeroSpearFamily.exists_instance_massive`, the second is the clause « Cauchy-maximal » of l.1566, `GX/BTZ/EGeZeroRegComplete.lean`; the instance is `GX.EGeZeroCaps.exists_instance`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.
 -/

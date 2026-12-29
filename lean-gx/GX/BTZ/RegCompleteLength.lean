@@ -59,7 +59,8 @@ No `sorry`. The paper prints nothing for the infinitely many spears (l.1571, « 
 B21's proof of `prop:abs_max` has finitely many spears and a compact `S`); the tail is proved in
 `GX.BTZ.RegCompleteTail` by thinning the spears to summable radii and replacing, spear by
 spear, each excursion of a path of `Σ*` into a cusp by a rim arc of length `≤ π R`.
-`btzprop:reg_complete` stays partial: `𝔼₀`-scoped, and the readings above.
+The label is not claimed here: `𝔼₀`-scoped, and the readings above; `btzprop:reg_complete`
+is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

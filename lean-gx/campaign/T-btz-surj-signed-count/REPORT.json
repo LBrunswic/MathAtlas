@@ -1,0 +1,142 @@
+{
+ "package": "T-btz-surj-signed-count",
+ "target": "T-btz-surj-signed-count",
+ "files": [
+  "scaffold/GXScaffold/BTZ/SignedCount.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/SignedCount.lean": "6085585d9765c55c433f6f83011488b97ac1af7e182d91a4e0eed524ab839810"
+ },
+ "lines": 1333,
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "warningAsError": "clean, for the copy renamed by the graduation rules",
+ "imports": [
+  "GX.BBS.PhotonCircles",
+  "GX.BTZ.Holonomy",
+  "Causal.Flat.Achronal",
+  "Causal.Flat.Cosmological"
+ ],
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1181,
+    1250
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.SignedCount.count_eq",
+    "GX.SignedCount.exists_degree_orbit"
+   ],
+   "hypotheses": [
+    {
+     "paper": "(block) locally finite family",
+     "here": "carried",
+     "note": "LocFin: each point of ℋ has a neighbourhood in ℋ that meets finitely many triangles; nothing at the ideal points"
+    },
+    {
+     "paper": "(block) geodesic triangles, ideal vertices allowed",
+     "here": "weakened",
+     "note": "vertices: non-zero vectors of the closed future cone, not normalised; flat triangles and equal vertices allowed, they count for 0"
+    },
+    {
+     "paper": "(block) oriented edges cancel in pairs",
+     "here": "weakened",
+     "note": "by a permutation τ of the sides, not asked to be an involution; the ends agree up to positive factors"
+    },
+    {
+     "paper": "(block, PLAN) generic: off countably many planes",
+     "here": "weakened",
+     "note": "x, y on no side; the rest of the planes of the sides is allowed"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "None on the paper: a lemma of another route to the proposition; the text has no such statement."
+   ],
+   "questions": []
+  }
+ ],
+ "what_is_proved": {
+  "title": "True as planned, no hypothesis missing. The bound on « generic » is better than planned.",
+  "plan_route": "The crossing number of the plan needs a convention when a vertex is on the plane of x, y: only det(x,y,·) > 0 counts, so no hypothesis on the vertices. Flat triangles need a separate check (sum_crossing_real_flat).",
+  "beyond_the_block": [
+   "exists_degree_orbit: the form Γ × T with a side pairing",
+   "locFin_of_proper: the local finiteness, named in PLAN § 2.5 as the great risk of step 9, reduced to « Γ proper on ℋ » and « the orbit of each ideal vertex, as a light-like vector, has heights bounded below by some m > 0 »",
+   "strip_count, count_comp: the count near an ideal vertex",
+   "exists_offSides(_of_countable): the points on no side are dense"
+  ]
+ },
+ "instances": {
+  "Farey.instance_farey": "SL₂(ℤ) × one triangle, two ideal vertices, one in I⁺(0). Vertices, LocFin, SidePairing together; d ≠ 0; the translates cover ℋ. By hand d = −2.",
+  "Farey.instance_strip": "strip_count for (1 1; 0 1), u = (1,1,0), o = (1,0,0), all k: a point of ℋ with count −k."
+ },
+ "for_step_9": {
+  "use": "T = Fin N ⊕ Fin s, N = 4g + s letters, wₖ the partial products. W(k) = (o, w_{k−1}o, w_k o); W(j) = (cⱼo, o, uⱼ), L = linear part of ρ. The two sides (o,o) of the first and last triangles of the fan are flat and may be paired with themselves. The factors r, s of SidePairing are 1, cⱼ fixing the vector uⱼ. The added triangle is (cⱼo, o, uⱼ), so that its side (cⱼo, o) is the reverse of the side of the fan; its two other sides are exchanged by cⱼ. With the first and the last side (o, o) of the fan paired with each other, σ is one formula (finRotate). Compiled for all g, s: sidePairing_relator, compiled_probe of AUDIT-1; all the factors are 1.",
+  "local_finiteness": "locFin_orbit, then locFin_of_proper. Its first hypothesis is, after ρ injective, GX.KappaSurface.finite_linOf_image_inter. Its second is the part « does not accumulate at 0 » of orbit_null_discrete.",
+  "near_u_j": "count_comp with i n = (q^n, j), then strip_count for A = q, k = kⱼ: the count is kⱼ·sign det(uⱼ, o, q o), for the order (o, cⱼo, uⱼ) of the vertices; by T-btz-surj-cusp-orbits q = cⱼ and kⱼ = 1; for (cⱼo, o, uⱼ) take i n = (q^(n−kⱼ), j) and k = −kⱼ, which gives the opposite. TurnsDirect q is det(u, q o, o) > 0, that is sign det(u, o, q o) = −1: with (cⱼo, o, uⱼ) the degree is 1 if cⱼ turns in the direct sense, −1 if not.",
+  "still_owed_there": [
+   "SidePairing of the polygon of the relator",
+   "the lower bound of the heights of the orbits of uⱼ",
+   "that over a point of a small horoball of uⱼ, on no side, only the triangles (q^n, j) lie (uses T-btz-surj-peripheral and the discreteness of the orbits)",
+   "the bound −⟨x, γuⱼ⟩ ≤ t on the triangles: linear in the coefficients; exists_coeff_bound is not enough, its constant depends on a bound of the height, and a triangle with an ideal vertex is not bounded; a vertex in ℋ has a coefficient ≤ 1, for 1 = −⟨y, y⟩ ≥ r² (coeff_le_one, compiled_probe of AUDIT-1), and uⱼ itself does not count, ⟨uⱼ, uⱼ⟩ = 0"
+  ]
+ },
+ "interface": {
+  "GX.SignedCount.triCone": "def triCone (v : Fin 3 → Causal.Minkowski 2) : Set (Causal.Minkowski 2) := {z | ∃ r s t : ℝ, 0 ≤ r ∧ 0 ≤ s ∧ 0 ≤ t ∧ z = r • v 0 + s • v 1 + t • v 2}",
+  "GX.SignedCount.sideCone": "def sideCone (a b : Causal.Minkowski 2) : Set (Causal.Minkowski 2) := {z | ∃ s t : ℝ, 0 ≤ s ∧ 0 ≤ t ∧ z = s • a + t • b}",
+  "GX.SignedCount.cnt": "noncomputable def cnt (v : Fin 3 → Causal.Minkowski 2) (x : Causal.Minkowski 2) : ℤ := open Classical in if x ∈ triCone v then (SignType.sign (vol3 (v 0) (v 1) (v 2)) : ℤ) else 0",
+  "GX.SignedCount.count": "noncomputable def count (V : ι → Fin 3 → Causal.Minkowski 2) (x : Causal.Minkowski 2) : ℤ := ∑ᶠ i, cnt (V i) x",
+  "GX.SignedCount.OffSides": "def OffSides (V : ι → Fin 3 → Causal.Minkowski 2) (x : Causal.Minkowski 2) : Prop := ∀ i k, x ∉ sideCone (V i k) (V i (k + 1))",
+  "GX.SignedCount.Vertices": "def Vertices (V : ι → Fin 3 → Causal.Minkowski 2) : Prop := ∀ i k, V i k ≠ 0 ∧ IsFutureCausal (V i k)",
+  "GX.SignedCount.LocFin": "def LocFin (V : ι → Fin 3 → Causal.Minkowski 2) : Prop := ∀ x ∈ graph (hyperboloid 2), ∃ U ∈ 𝓝 x, {i | (triCone (V i) ∩ (U ∩ graph (hyperboloid 2))).Nonempty}.Finite",
+  "GX.SignedCount.Cancels": "def Cancels (V : ι → Fin 3 → Causal.Minkowski 2) (τ : Equiv.Perm (ι × Fin 3)) : Prop := ∀ e, (∃ r : ℝ, 0 < r ∧ V (τ e).1 (τ e).2 = r • V e.1 (e.2 + 1)) ∧ ∃ s : ℝ, 0 < s ∧ V (τ e).1 ((τ e).2 + 1) = s • V e.1 e.2",
+  "GX.SignedCount.mem_triCone_iff": "theorem mem_triCone_iff {v : Fin 3 → Causal.Minkowski 2} (hD : vol3 (v 0) (v 1) (v 2) ≠ 0) {x : Causal.Minkowski 2} : x ∈ triCone v ↔ 0 ≤ vol3 (v 1) (v 2) x / vol3 (v 0) (v 1) (v 2) ∧ 0 ≤ vol3 (v 2) (v 0) x / vol3 (v 0) (v 1) (v 2) ∧ 0 ≤ vol3 (v 0) (v 1) x / vol3 (v 0) (v 1) (v 2)",
+  "GX.SignedCount.cnt_of_notMem": "theorem cnt_of_notMem {v : Fin 3 → Causal.Minkowski 2} {x : Causal.Minkowski 2} (h : x ∉ triCone v) : cnt v x = 0",
+  "GX.SignedCount.cnt_of_mem": "theorem cnt_of_mem {v : Fin 3 → Causal.Minkowski 2} {x : Causal.Minkowski 2} (h : x ∈ triCone v) : cnt v x = (SignType.sign (vol3 (v 0) (v 1) (v 2)) : ℤ)",
+  "GX.SignedCount.cnt_of_flat": "theorem cnt_of_flat {v : Fin 3 → Causal.Minkowski 2} (hD : vol3 (v 0) (v 1) (v 2) = 0) (x : Causal.Minkowski 2) : cnt v x = 0",
+  "GX.SignedCount.cnt_eventually_eq": "theorem cnt_eventually_eq {v : Fin 3 → Causal.Minkowski 2} {x : Causal.Minkowski 2} (hx : ∀ k, x ∉ sideCone (v k) (v (k + 1))) : ∀ᶠ z in 𝓝 x, cnt v z = cnt v x",
+  "GX.SignedCount.crossing": "noncomputable def crossing (a b x y : Causal.Minkowski 2) : ℤ := (pos (vol3 x y b) - pos (vol3 x y a)) * if vol3 a b x * vol3 a b y < 0 then 1 else 0",
+  "GX.SignedCount.cnt_sub_cnt": "theorem cnt_sub_cnt {v : Fin 3 → Causal.Minkowski 2} (hv : ∀ k, 0 < (v k).1) {x y : Causal.Minkowski 2} (hx : 0 < x.1) (hy : 0 < y.1) (gx : vol3 (v 0) (v 1) (v 2) ≠ 0 → ∀ k, vol3 (v k) (v (k + 1)) x ≠ 0) (gy : vol3 (v 0) (v 1) (v 2) ≠ 0 → ∀ k, vol3 (v k) (v (k + 1)) y ≠ 0) : cnt v y - cnt v x = -∑ k, crossing (v k) (v (k + 1)) x y",
+  "GX.SignedCount.exists_mem_of_crossing_ne_zero": "theorem exists_mem_of_crossing_ne_zero {a b x y : Causal.Minkowski 2} (ha : 0 < a.1) (hb : 0 < b.1) (hx : 0 < x.1) (hy : 0 < y.1) (h : crossing a b x y ≠ 0) : ∃ t ∈ Icc (0 : ℝ) 1, (1 - t) • x + t • y ∈ sideCone a b",
+  "GX.SignedCount.count_eq_of_future": "theorem count_eq_of_future (hV : Vertices V) (hfin : LocFin V) {τ : Equiv.Perm (ι × Fin 3)} (hτ : Cancels V τ) {x y : Causal.Minkowski 2} (hx : IsFutureTimelike x) (hy : IsFutureTimelike y) (gx : OffSides V x) (gy : OffSides V y) : count V x = count V y",
+  "GX.SignedCount.count_eq": "theorem count_eq (hV : Vertices V) (hfin : LocFin V) {τ : Equiv.Perm (ι × Fin 3)} (hτ : Cancels V τ) {x y : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) (hy : y ∈ graph (hyperboloid 2)) (gx : OffSides V x) (gy : OffSides V y) : count V x = count V y",
+  "GX.SignedCount.exists_mem_triCone": "theorem exists_mem_triCone (hV : Vertices V) (hfin : LocFin V) {τ : Equiv.Perm (ι × Fin 3)} (hτ : Cancels V τ) {x₀ : Causal.Minkowski 2} (hx₀ : x₀ ∈ graph (hyperboloid 2)) (g₀ : OffSides V x₀) (h₀ : count V x₀ ≠ 0) {x : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) : ∃ i, x ∈ triCone (V i)",
+  "GX.SignedCount.exists_offSides": "theorem exists_offSides (hfin : LocFin V) {x : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) {U : Set (Causal.Minkowski 2)} (hU : U ∈ 𝓝 x) : ∃ z ∈ U ∩ graph (hyperboloid 2), OffSides V z",
+  "GX.SignedCount.exists_offSides_of_countable": "theorem exists_offSides_of_countable [Countable ι] (V : ι → Fin 3 → Causal.Minkowski 2) {x : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) {U : Set (Causal.Minkowski 2)} (hU : U ∈ 𝓝 x) : ∃ z ∈ U ∩ graph (hyperboloid 2), OffSides V z",
+  "GX.SignedCount.LocFin.finite_mem": "theorem LocFin.finite_mem (hfin : LocFin V) {x : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) : {i | x ∈ triCone (V i)}.Finite",
+  "GX.SignedCount.LocFin.compact": "theorem LocFin.compact (h : LocFin V) {K : Set (Causal.Minkowski 2)} (hK : IsCompact K) (hKf : ∀ x ∈ K, IsFutureTimelike x) : ∃ U, IsOpen U ∧ K ⊆ U ∧ {i | (triCone (V i) ∩ U).Nonempty}.Finite",
+  "GX.SignedCount.count_comp": "theorem count_comp {κ : Type*} {i : κ → ι} (hi : Function.Injective i) {x : Causal.Minkowski 2} (h : ∀ j, x ∈ triCone (V j) → j ∈ range i) : count (V ∘ i) x = count V x",
+  "GX.SignedCount.exists_degree": "theorem exists_degree (hV : Vertices V) (hfin : LocFin V) {τ : Equiv.Perm (ι × Fin 3)} (hτ : Cancels V τ) : ∃ d : ℤ, ∀ x ∈ graph (hyperboloid 2), OffSides V x → count V x = d",
+  "GX.SignedCount.count_ne_zero_of_sign": "theorem count_ne_zero_of_sign (hfin : LocFin V) {σ : SignType} (hσ : σ ≠ 0) (h : ∀ i, SignType.sign (vol3 (V i 0) (V i 1) (V i 2)) = σ) {x : Causal.Minkowski 2} (hx : x ∈ graph (hyperboloid 2)) {i : ι} (hi : x ∈ triCone (V i)) : count V x ≠ 0",
+  "GX.SignedCount.orbit": "noncomputable def orbit (L : Γ →* lorentz 2) (W : T → Fin 3 → Causal.Minkowski 2) : Γ × T → Fin 3 → Causal.Minkowski 2 := fun i k => (L i.1 : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W i.2 k)",
+  "GX.SignedCount.SidePairing": "def SidePairing (L : Γ →* lorentz 2) (W : T → Fin 3 → Causal.Minkowski 2) (σ : Equiv.Perm (T × Fin 3)) (g : T × Fin 3 → Γ) : Prop := ∀ e, (∃ r : ℝ, 0 < r ∧ W (σ e).1 (σ e).2 = r • (L (g e) : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W e.1 (e.2 + 1))) ∧ ∃ s : ℝ, 0 < s ∧ W (σ e).1 ((σ e).2 + 1) = s • (L (g e) : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W e.1 e.2)",
+  "GX.SignedCount.pairing": "def pairing (σ : Equiv.Perm (T × Fin 3)) (g : T × Fin 3 → Γ) : Equiv.Perm ((Γ × T) × Fin 3) where toFun e := ((e.1.1 * (g (e.1.2, e.2))⁻¹, (σ (e.1.2, e.2)).1), (σ (e.1.2, e.2)).2) invFun e := ((e.1.1 * g (σ.symm (e.1.2, e.2)), (σ.symm (e.1.2, e.2)).1), (σ.symm (e.1.2, e.2)).2) left_inv e := by simp right_inv e := by simp",
+  "GX.SignedCount.SidePairing.cancels": "theorem SidePairing.cancels {σ : Equiv.Perm (T × Fin 3)} {g : T × Fin 3 → Γ} (h : SidePairing L W σ g) : Cancels (orbit L W) (pairing σ g)",
+  "GX.SignedCount.Vertices.orbit": "theorem Vertices.orbit (hW : Vertices W) (L : Γ →* lorentz 2) : Vertices (orbit L W)",
+  "GX.SignedCount.locFin_orbit": "theorem locFin_orbit [Finite T] (h : ∀ t, LocFin fun γ : Γ => orbit L W (γ, t)) : LocFin (orbit L W)",
+  "GX.SignedCount.locFin_of_isCompact": "theorem locFin_of_isCompact {ι : Type*} {V : ι → Fin 3 → Causal.Minkowski 2} (h : ∀ K ⊆ graph (hyperboloid 2), IsCompact K → {i | (triCone (V i) ∩ K).Nonempty}.Finite) : LocFin V",
+  "GX.SignedCount.locFin_of_proper": "theorem locFin_of_proper (hW : Vertices W) (hprop : ∀ K ⊆ graph (hyperboloid 2), IsCompact K → {γ : Γ | ((L γ : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) '' K ∩ K).Nonempty}.Finite) (t : T) (haway : ∀ k, Causal.Flat.minkQ (W t k) = 0 → ∃ m > 0, ∀ γ, m ≤ ((L γ : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W t k)).1) : LocFin fun γ : Γ => orbit L W (γ, t)",
+  "GX.SignedCount.exists_degree_orbit": "theorem exists_degree_orbit (hW : Vertices W) (hfin : LocFin (orbit L W)) {σ : Equiv.Perm (T × Fin 3)} {g : T × Fin 3 → Γ} (h : SidePairing L W σ g) : ∃ d : ℤ, (∀ x ∈ graph (hyperboloid 2), OffSides (orbit L W) x → count (orbit L W) x = d) ∧ (d ≠ 0 → ∀ x ∈ graph (hyperboloid 2), ∃ (γ : Γ) (t : T), x ∈ triCone fun k => (L γ : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W t k))",
+  "GX.SignedCount.cnt_ideal": "theorem cnt_ideal {v : Fin 3 → Causal.Minkowski 2} (hv : ∀ k, IsFutureCausal (v k)) (hq : Causal.Flat.minkQ (v 2) = 0) {x : Causal.Minkowski 2} (hx : IsFutureTimelike x) (h1 : vol3 (v 1) (v 2) x ≠ 0) (h0 : vol3 (v 0) (v 2) x ≠ 0) (hd : 0 < vol3 (v 0) (v 1) x * vol3 (v 0) (v 1) (v 2)) : cnt v x = pos (vol3 (v 1) (v 2) x) - pos (vol3 (v 0) (v 2) x)",
+  "GX.SignedCount.finsum_shift_sub": "theorem finsum_shift_sub (A : ℤ → ℤ) {a b : ℤ} {M : ℕ} (hlo : ∀ n : ℤ, n ≤ -M → A n = a) (hhi : ∀ n : ℤ, M ≤ n → A n = b) (k : ℤ) : ∑ᶠ n : ℤ, (A (n + k) - A n) = k * (b - a)",
+  "GX.SignedCount.finsum_pos_sub": "theorem finsum_pos_sub {f : ℤ → ℝ} {β : ℝ} (hβ : β ≠ 0) (hf : ∀ n, f (n + 1) = f n + β) (k : ℤ) : ∑ᶠ n : ℤ, (pos (f (n + k)) - pos (f n)) = k * (SignType.sign β : ℤ)",
+  "GX.SignedCount.vol3_step": "theorem vol3_step (hA : A ∈ lorentz 2) (hu0 : u ≠ 0) (hq : Causal.Flat.minkQ u = 0) (hAu : A u = u) (y x : Causal.Minkowski 2) : minkB y u * (vol3 (A y) u x - vol3 y u x) = minkB x u * vol3 u y (A y)",
+  "GX.SignedCount.vol3_fix_ne_zero": "theorem vol3_fix_ne_zero (hA : A ∈ lorentz 2) (hA1 : A ≠ 1) (hu0 : u ≠ 0) (hq : Causal.Flat.minkQ u = 0) (hAu : A u = u) (ho : minkB o u ≠ 0) : vol3 u o (A o) ≠ 0",
+  "GX.SignedCount.exists_deep": "theorem exists_deep (hu0 : u ≠ 0) (hu : IsFutureCausal u) (hq : Causal.Flat.minkQ u = 0) {o p : Causal.Minkowski 2} (hU : vol3 o p u ≠ 0) : ∃ ε > 0, ∀ y ∈ graph (hyperboloid 2), -minkB y u < ε → 0 < vol3 o p y * vol3 o p u",
+  "GX.SignedCount.mem_side_of_deep": "theorem mem_side_of_deep (hu0 : u ≠ 0) (hu : IsFutureCausal u) (hq : Causal.Flat.minkQ u = 0) (ho : o ∈ graph (hyperboloid 2)) (hx : x ∈ graph (hyperboloid 2)) (h : -minkB x u ≤ -minkB o u) (h0 : vol3 o u x = 0) : x ∈ sideCone o u",
+  "GX.SignedCount.strip_count": "theorem strip_count (hA : A ∈ lorentz 2) (hA1 : A ≠ 1) (hu0 : u ≠ 0) (hu : IsFutureCausal u) (hq : Causal.Flat.minkQ u = 0) (hAu : A u = u) (ho : o ∈ graph (hyperboloid 2)) (k : ℤ) : ∃ ε > 0, ∀ x ∈ graph (hyperboloid 2), -minkB x u < ε → OffSides (fun n : ℤ => ![(A ^ n) o, (A ^ (n + k)) o, u]) x → count (fun n : ℤ => ![(A ^ n) o, (A ^ (n + k)) o, u]) x = k * (SignType.sign (vol3 u o (A o)) : ℤ)",
+  "GX.SignedCount.Farey.L": "noncomputable def L : SL(2, ℤ) →* lorentz 2 := spinLorentz.comp (map (Int.castRingHom ℝ))",
+  "GX.SignedCount.Farey.W": "def W : Unit → Fin 3 → Causal.Minkowski 2 := fun _ => ![mink3 1 1 0, mink3 1 (-1) 0, mink3 4 0 2]",
+  "GX.SignedCount.Farey.instance_farey": "theorem instance_farey : Vertices W ∧ LocFin (orbit L W) ∧ SidePairing L W σ g ∧ (∃ d : ℤ, d ≠ 0 ∧ ∀ x ∈ graph (hyperboloid 2), OffSides (orbit L W) x → count (orbit L W) x = d) ∧ ∀ x ∈ graph (hyperboloid 2), ∃ γ : SL(2, ℤ), x ∈ triCone fun k => (L γ : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) (W () k)",
+  "GX.SignedCount.Farey.instance_strip": "theorem instance_strip (k : ℤ) : ∃ x ∈ graph (hyperboloid 2), count (fun n : ℤ => ![((L ModularGroup.T : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) ^ n) (mink3 1 0 0), ((L ModularGroup.T : Causal.Minkowski 2 ≃ₗ[ℝ] Causal.Minkowski 2) ^ (n + k)) (mink3 1 0 0), mink3 1 1 0]) x = -k"
+ },
+ "kb_proposals": [
+  "GX.SignedCount: to show that finitely many polyhedral cones cover ℋ, count with signs (count_eq, exists_mem_triCone) instead of a triangulation.",
+  "A cone over a triangle with ideal vertices has locally finite translates under a proper group as soon as the null vertices, as vectors, have orbits bounded away from 0 (locFin_of_proper); no horoball is needed."
+ ],
+ "notes": "Graduation: rename only; no other file changes. Some helper names (vol3_cycle, vol3_swap, isClosed_H, toH, pos) are generic, all inside the namespace GX.SignedCount."
+}

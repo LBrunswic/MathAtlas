@@ -49,8 +49,8 @@ spear is cut at a lid `τ = T` above this bound, and the union of l.1113 holds w
 
 * « Space-like » at a massive point of `Σ`: nothing is asked (DEC-365 (c)); the last clause carries any condition there from `Σ` to `Σ*`.
 * The carrier of `M` is in `Type`, as in `IsCauchyMaximal`; the targets `N` are in any universe.
-* `exists_instance` has massive points and no BTZ point: the library has no Cauchy-compact manifold with a BTZ line, and there `reg_{>0}(M) = M`. So no instance
-  covers the case with a BTZ line, in which the push-out is needed. That there are some is l.1250, open. `exists_instance_pushout` has a BTZ line and a massive
+* `exists_instance` has massive points and no BTZ point, and there `reg_{>0}(M) = M`. The case with a BTZ line, in which the push-out is needed, is covered by
+  `GX.LevelFour.exists_level_four_maximal`, six BTZ lines and no massive point; no Cauchy-compact instance has both. `exists_instance_pushout` has a BTZ line and a massive
   line, `M` connected, for the hypotheses of `exists_pushout`, with `N = reg_{>0}(M)`; no instance has an `N` that is larger.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.

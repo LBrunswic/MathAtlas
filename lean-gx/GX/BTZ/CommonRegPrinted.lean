@@ -60,8 +60,8 @@ massive lines. It gives more than `M ≃ N`: the isomorphism `reg(M) → reg(N)`
 * `M` and `N` are in `Type`, as in `IsCauchyMaximal`; `existsUnique_iso_of_reg` is for any universes.
 * `exists_instance_e0`: the hypotheses of l.1274 hold for an `𝔼₀`-manifold, without singular point: there `reg(M) = M`, and the corollary says nothing
   new. For a massive one, `𝔼_π`:
-  `GX.EGeZeroAbsMax.exists_instance_true`, and `exists_instance_components`, not connected. The library has no Cauchy-compact manifold with a BTZ line, the case that
-  l.1274 is for; that there are some is `btzprop:surjective` (l.1250), not proved here.
+  `GX.EGeZeroAbsMax.exists_instance_true`, and `exists_instance_components`, not connected. With BTZ lines, the case that l.1274 is
+  for: `GX.LevelFour.exists_level_four_maximal`, six lines.
 * `exists_instance`: `M` globally hyperbolic, BTZ-maximal, with massive points and BTZ points, not Cauchy-compact. It shows that the maximality is needed:
   `R = reg_{>0}(M)` has an isomorphic regular part, and is not isomorphic to `M`.
 * By hand, no hypothesis on the Cauchy surfaces can be left out. Cauchy-compact: let `M` be the Cauchy-maximal extension of `𝔼₀`; it is Cauchy-complete, by

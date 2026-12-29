@@ -68,8 +68,8 @@ plan proposed, is not used: it is about the larger `Ω(S)` and asks a loxodromic
 * (a) No surface `S` is built for a holonomy with a translation part: that is
   `T-btz-surj-kappa-surface` and `T-btz-surj-potential`. The instance is linear.
 * (b) `Γ∖S` is shown space-like in the Lipschitz sense only. That it is smooth when `S` is, in the
-  sense of `GX.CuspCauchy.IsSmoothCauchySurface`, is not here: it is for `T-btz-surj-fill-cauchy`,
-  from `compiled_probe` of `lean-gx/campaign/T-btz-surj-domain-quotient/AUDIT-1.json`.
+  sense of `GX.CuspCauchy.IsSmoothCauchySurface`, is not here: it is
+  `GX.CuspFillCauchy.isSmoothCauchySurface_surface`.
 * (c) `Γ∖D(S)` is not shown to be Cauchy-maximal, nor to be Cauchy-complete.
 * (d) « Null-saturated » is not shown to be necessary.
 * (e) `exists_devPair` gives some projection `π`; the results of § 2 hold for it, as for any other.

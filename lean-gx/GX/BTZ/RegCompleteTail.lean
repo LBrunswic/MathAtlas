@@ -54,7 +54,8 @@ now proved from `exists_isCompact_of_cauchySeq_of` below):
 
 Nothing is assumed beyond the hypotheses above, each discharged in
 `GX.BTZ.RegCompleteLength` (`LFSurgeryData.exists_isCompact_of_cauchySeq`).
-`btzprop:reg_complete` stays partial: `𝔼₀`-scoped, and the readings of OQ-142 / DEC-31/35.
+The label is not claimed here: `𝔼₀`-scoped, and the readings of OQ-142 / DEC-31/35;
+`btzprop:reg_complete` is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

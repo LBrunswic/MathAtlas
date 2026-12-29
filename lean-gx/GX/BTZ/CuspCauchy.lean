@@ -58,12 +58,13 @@ Complete: the vertical projection `Σ* → Σ` does not increase lengths (`edist
 
 ## SCOPE (disclosed)
 
-* That the spears exist (l.635), are disjoint and locally finite, and that `Σ` is a graph in them (l.685), is a hypothesis for a general `𝔼_{≥0}`-manifold: it is
-  T-btz-egezero-tube and T-btz-egezero-add-param; the thinning of infinitely many spears is in the library for `𝔼₀` only.
+* That the spears exist (l.635), are disjoint and locally finite, and that `Σ` is a graph in them (l.685), is a hypothesis here for a general `𝔼_{≥0}`-manifold: it is
+  proved, for `M` Cauchy-maximal, in `GX/BTZ/EGeZeroSpearFamily.lean` (`GX.EGeZeroSpearFamily.exists_spears`).
 * L.1078 and l.1566 conclude « maximal » too: not here.
 * `isCauchyComplete_reg_e0` asks `M` connected, which l.1084 does not say. By hand it is not needed, each component being treated apart; here it comes from the
   charted class, where the spears are found. Cauchy-maximal serves only to find the spears.
-* `exists_instance` is not connected; no Lean instance has infinitely many BTZ lines, and none is Cauchy-compact with a BTZ line.
+* `exists_instance` is not connected; no instance here has infinitely many BTZ lines (`GX.EGeZeroConservation.exists_instance_infinite` has), and
+  none is Cauchy-compact with a BTZ line (`GX.LevelFour.exists_level_four_maximal` is).
 * The converse of `isCauchyComplete_regFlat` is not proved: the surface there is only space-like Lipschitz.
 * The reverse surgery, a cap at the end of each cusp (l.1609), is not here.
 

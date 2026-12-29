@@ -4,8 +4,8 @@ import GX.BTZ.MaxExtension
 # btz § 5.3: two Cauchy-maximal Cauchy-compact `𝔼₀`-manifolds with isomorphic regular parts are isomorphic
 
 Target `T-btz-common-reg` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`.
-The row is not marked: `𝔼₀`-manifolds only is the paper's own case here, but the inputs are
-partial (T-btz-scope), and `M`, `N` connected is added (OQ-150 (b), DEC-125 (e)).
+Not marked here: this is for charted `𝔼₀`-manifolds, `M` and `N` connected. The row as printed, for
+every `𝔼_{≥0}`-manifold, connected or not, is `GX/BTZ/CommonRegPrinted.lean`.
 
 * `btzcor:common_reg` — `BTZ_1.tex:1274` (proof l.1277–1279) — `GX.BTZCommonReg.common_reg`
   (an isomorphism `M ≃ N`, a homeomorphism which is an `𝔼₀`-morphism both ways, extending the

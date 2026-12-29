@@ -1,0 +1,138 @@
+{
+ "package": "T-btz-surj-cusp-orbits",
+ "target": "T-btz-surj-cusp-orbits",
+ "files": [
+  "scaffold/GXScaffold/BTZ/CuspOrbits.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/CuspOrbits.lean": "b7eef224360e1e04291717e9fd9f63c6003246b44a84c2a640313a97856b4230"
+ },
+ "lines": 737,
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "warningAsError": "clean, for a copy renamed by the graduation rules (GXScaffold → GX; no line `open GX`)",
+ "imports": [
+  "GX.BTZ.SurfaceGroupPeripheral",
+  "GX.BTZ.KappaSurface",
+  "GX.BTZ.CuspTube"
+ ],
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1181,
+    1250
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.CuspOrbits.cusp_orbits",
+    "GX.CuspOrbits.exists_range_horoballs",
+    "GX.CuspOrbits.finite_pairing_le"
+   ],
+   "hypotheses": [
+    {
+     "paper": "ρ admissible (l.1139-1146)",
+     "here": "weakened",
+     "note": "IsAdmissible carried; the tangency is used nowhere. The stabilizers and lin_ne_smul use only that ρ_L is injective"
+    },
+    {
+     "paper": "2g − 2 + s > 0 (l.1181)",
+     "here": "carried",
+     "note": "needed: exists_zero_two"
+    },
+    {
+     "paper": "s ≥ 1",
+     "here": "weakened",
+     "note": "not asked; for s = 0 there is no uⱼ and the statements are empty"
+    },
+    {
+     "paper": "uᵢ ∈ ∂𝕂 fixed by ρ_L(cᵢ) (l.1190)",
+     "here": "weakened",
+     "note": "any future light-like vector fixed by ρ_L(cᵢ), not normalised to t = 1; they exist, unique up to positive factors. m and t₀ depend on the choice"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "No error, a note. L.1192, « Since ρ_L is faithful, the u_i are distinct »: true, and more, no ρ_L(γ)u_i is on the line of u_j. It uses in addition 2g − 2 + s > 0 (in force since l.1181): for (0, 2) an admissible ρ exists and u₁ = u₂ in ∂𝕂 (exists_zero_two). Already noted in PLAN § 2.7 and in the row of papers/btz/certificate/curation.toml; the necessity is now compiled."
+   ],
+   "questions": []
+  }
+ ],
+ "what_is_proved": {
+  "title": "All the clauses, for every admissible ρ, as planned; nothing false, no hypothesis missing.",
+  "proof_change": "The bound m is not by a sequence as in the evidence of T-btz-surj-cusp-cover: a power of cⱼ brings v to height ≤ M·r (exists_zpow_fst_le), and the heights are bounded below. Discreteness is by −⟨o, Ao⟩ = 1 + k v₀², with no formula for a unipotent element.",
+  "taken_over": "From compiled_probe of AUDIT-1 of T-btz-surj-peripheral: exists_mem_zpowers_of_commute (as it was), stabilizer_eq_zpowers, eq_and_mem_zpowers (rewritten: index j for the line, commute_of_fix replaced by the strict lorentz2_commute_of_fix_null). From that of T-btz-surj-cusp-tube: neg_minkB_le.",
+  "beyond_the_title": [
+   "exists_horoballs, exists_range_horoballs, finite_pairing_le, exists_nhds_finite (asked by the dispatch)",
+   "exists_cuspPoint: v ↦ p_v is well defined and equivariant",
+   "exists_compact_period: a band of a horoball is compact modulo ⟨cⱼ⟩",
+   "finite_image_inter: Γ, as the abstract group, is proper on ℋ"
+  ]
+ },
+ "what_is_not_proved": [
+  "that the horoballs ≤ t cover ℋ, and that the senses agree: T-btz-surj-cusp-cover, with the signed count; compiled on this file, GX/BTZ/CuspCover.lean in new_files of AUDIT-1",
+  "no value for m or t₀",
+  "no instance with a translation part; no point pⱼ is built from the tangency"
+ ],
+ "instances": {
+  "instance_level_two": "(g, s) = (0, 3), GX.BTZAdm.LevelTwo.rep: IsAdmissible, 2g − 2 + s > 0 and IsCuspVec at once",
+  "exists_isAdmissible_zero_two / exists_zero_two": "(0, 2): admissible, the conclusion fails"
+ },
+ "for_the_consumers": {
+  "T-btz-surj-cusp-cover": [
+   "(1) stabilizer_eq_zpowers, (2) lin_ne_smul or eq_and_mem_zpowers, (3) exists_pairing_bound",
+   "locFin_of_proper of SignedCount.lean: its two hypotheses are finite_image_inter and exists_le_fst; both shapes were checked by an example against the text of that file, which is not imported",
+   "over a point of a small horoball of uⱼ: exists_horoballs (2), v = uⱼ is the only vector of the orbits with −⟨x, v⟩ ≤ T"
+  ],
+  "T-btz-surj-potential": [
+   "sum over v ∈ cuspVecs ρ u; p_v = P v by exists_cuspPoint, given pⱼ fixed by ρ(cⱼ) (to be drawn from IsAdmissible.tangent there)",
+   "(1) smooth: exists_nhds_finite with t = the end of the support of χ",
+   "(2) equivariance: lin_mem_cuspVecs, minkB_linOf and the last clause of exists_cuspPoint",
+   "(3) f = pⱼ near the cusp: exists_horoballs (2) with T = the end of the support of χ",
+   "(4) the compact set of representatives: exists_compact_period",
+   "(5): exists_horoballs (1). All of (1)–(5) and the compact rest are compiled on this file: compiled_probe of AUDIT-1, exists_potential, exists_cusps"
+  ],
+  "T-btz-surj-construct": [
+   "exists_range_horoballs: (a) is the hypothesis hst of isCusp_of_pairing, (b) that of isCusp_kappa, (c) that of disjoint_smul_cuspPart_kappa (by not_lt.2) and of disjoint_cuspPart_kappa; one t₀ for all the cusps, and each smaller t"
+  ]
+ },
+ "interface": {
+  "GX.CuspOrbits.IsCuspVec": "structure IsCuspVec (ρ : SurfaceGroup g s →* isom 2) (u : Fin s → 𝕄) : Prop where null : ∀ j, 𝐐 (u j) = 0 fst_pos : ∀ j, 0 < (u j).1 fix : ∀ j, linOf (ρ (SurfaceGroup.c j)) (u j) = u j",
+  "GX.CuspOrbits.cuspVecs": "def cuspVecs (ρ : SurfaceGroup g s →* isom 2) (u : Fin s → 𝕄) : Set 𝕄 := {v | ∃ (j : Fin s) (γ : SurfaceGroup g s), linOf (ρ γ) (u j) = v}",
+  "GX.CuspOrbits.exists_isCuspVec": "theorem exists_isCuspVec (h : IsAdmissible ρ) : ∃ u, IsCuspVec ρ u",
+  "GX.CuspOrbits.IsCuspVec.eq_smul": "theorem IsCuspVec.eq_smul (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) {u' : Fin s → 𝕄} (hu' : IsCuspVec ρ u') (j : Fin s) : ∃ l : ℝ, 0 < l ∧ u' j = l • u j",
+  "GX.CuspOrbits.eq_and_mem_zpowers": "theorem eq_and_mem_zpowers (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {γ : SurfaceGroup g s} {t : ℝ} (hγ : linOf (ρ γ) (u i) = t • u j) : i = j ∧ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)",
+  "GX.CuspOrbits.stabilizer_eq_zpowers": "theorem stabilizer_eq_zpowers (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {γ : SurfaceGroup g s} : (∃ t : ℝ, linOf (ρ γ) (u j) = t • u j) ↔ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)",
+  "GX.CuspOrbits.lin_eq_self_iff": "theorem lin_eq_self_iff (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {γ : SurfaceGroup g s} : linOf (ρ γ) (u j) = u j ↔ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)",
+  "GX.CuspOrbits.lin_ne_smul": "theorem lin_ne_smul (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) (hij : i ≠ j) (γ : SurfaceGroup g s) (t : ℝ) : linOf (ρ γ) (u i) ≠ t • u j",
+  "GX.CuspOrbits.lin_eq_lin_iff": "theorem lin_eq_lin_iff (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {γ γ' : SurfaceGroup g s} : linOf (ρ γ) (u i) = linOf (ρ γ') (u j) ↔ i = j ∧ γ⁻¹ * γ' ∈ Subgroup.zpowers (SurfaceGroup.c j)",
+  "GX.CuspOrbits.exists_cuspPoint": "theorem exists_cuspPoint (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {p : Fin s → 𝕄} (hp : ∀ j, ρ (SurfaceGroup.c j) • p j = p j) : ∃ P : 𝕄 → 𝕄, (∀ j γ, P (linOf (ρ γ) (u j)) = ρ γ • p j) ∧ (∀ j, P (u j) = p j) ∧ ∀ v ∈ cuspVecs ρ u, ∀ γ, P (linOf (ρ γ) v) = ρ γ • P v",
+  "GX.CuspOrbits.finite_image_inter": "theorem finite_image_inter (h : IsAdmissible ρ) {K : Set 𝕄} (hKH : K ⊆ ℋ) (hK : IsCompact K) : {γ : SurfaceGroup g s | (linOf (ρ γ) '' K ∩ K).Nonempty}.Finite",
+  "GX.CuspOrbits.finite_cuspVecs_le": "theorem finite_cuspVecs_le (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) (T : ℝ) : {v ∈ cuspVecs ρ u | v.1 ≤ T}.Finite",
+  "GX.CuspOrbits.exists_le_fst": "theorem exists_le_fst (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : ∃ m > 0, ∀ v ∈ cuspVecs ρ u, m ≤ v.1",
+  "GX.CuspOrbits.finite_cuspVecs_inter": "theorem finite_cuspVecs_inter (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) {K : Set 𝕄} (hK : IsCompact K) : (cuspVecs ρ u ∩ K).Finite",
+  "GX.CuspOrbits.orbit_null_discrete": "theorem orbit_null_discrete (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : IsClosed (cuspVecs ρ u) ∧ IsDiscrete (cuspVecs ρ u) ∧ (0 : 𝕄) ∉ cuspVecs ρ u",
+  "GX.CuspOrbits.finite_pairing_le": "theorem finite_pairing_le (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) {K : Set 𝕄} (hK : IsCompact K) (hKt : ∀ x ∈ K, IsFutureTimelike x) (t : ℝ) : {v ∈ cuspVecs ρ u | ∃ x ∈ K, -minkB x v ≤ t}.Finite",
+  "GX.CuspOrbits.exists_nhds_finite": "theorem exists_nhds_finite (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) {x : 𝕄} (hx : IsFutureTimelike x) (t : ℝ) : ∃ U ∈ 𝓝 x, {v ∈ cuspVecs ρ u | ∃ y ∈ U, -minkB y v ≤ t}.Finite",
+  "GX.CuspOrbits.exists_zpow_fst_le": "theorem exists_zpow_fst_le {A : 𝕄 ≃ₗ[ℝ] 𝕄} {u : 𝕄} (hA : A ∈ lorentz 2) (hA1 : A ≠ 1) (hu0 : 0 < u.1) (hq : 𝐐 u = 0) (hAu : A u = u) : ∃ M > 0, ∀ v, 𝐐 v ≤ 0 → 0 < -minkB v u → ∃ n : ℤ, ((A ^ n) v).1 ≤ M * (-minkB v u + -𝐐 v / -minkB v u)",
+  "GX.CuspOrbits.pairing_eq_zero_iff": "theorem pairing_eq_zero_iff (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hf : Injective (linearPart.comp ρ)) (hu : IsCuspVec ρ u) {γ : SurfaceGroup g s} : minkB (linOf (ρ γ) (u i)) (u j) = 0 ↔ i = j ∧ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)",
+  "GX.CuspOrbits.exists_pairing_bound": "theorem exists_pairing_bound (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : ∃ m > 0, ∀ (i j : Fin s) (γ : SurfaceGroup g s), ¬(i = j ∧ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)) → m ≤ -minkB (linOf (ρ γ) (u i)) (u j)",
+  "GX.CuspOrbits.exists_pairing_bound_vecs": "theorem exists_pairing_bound_vecs (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : ∃ m > 0, ∀ v ∈ cuspVecs ρ u, ∀ v' ∈ cuspVecs ρ u, v ≠ v' → m ≤ -minkB v v'",
+  "GX.CuspOrbits.neg_minkB_le": "theorem neg_minkB_le {x u v : 𝕄} (hx : x ∈ ℋ) (hu : 𝐐 u = 0) (hu0 : 0 < u.1) (hv : 𝐐 v = 0) (hv0 : 0 < v.1) : 0 < -minkB x u ∧ 0 < -minkB x v ∧ -minkB u v ≤ 2 * (-minkB x u * -minkB x v)",
+  "GX.CuspOrbits.eq_of_mem_horoballs": "theorem eq_of_mem_horoballs (hu : IsCuspVec ρ u) {m t t' : ℝ} (hb : ∀ v ∈ cuspVecs ρ u, ∀ v' ∈ cuspVecs ρ u, v ≠ v' → m ≤ -minkB v v') (ht : 2 * (t * t') ≤ m) {x v v' : 𝕄} (hx : x ∈ ℋ) (hv : v ∈ cuspVecs ρ u) (hv' : v' ∈ cuspVecs ρ u) (h1 : -minkB x v < t) (h2 : -minkB x v' ≤ t') : v = v'",
+  "GX.CuspOrbits.exists_horoballs": "theorem exists_horoballs (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) (T : ℝ) : ∃ t₀ > 0, ∀ t ≤ t₀, (∀ (i j : Fin s) (γ : SurfaceGroup g s), ∀ x ∈ ℋ, -minkB x (u i) < t → -minkB (linOf (ρ γ) x) (u j) < t → i = j ∧ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)) ∧ ∀ (j : Fin s), ∀ x ∈ ℋ, -minkB x (u j) < t → ∀ v ∈ cuspVecs ρ u, -minkB x v ≤ T → v = u j",
+  "GX.CuspOrbits.exists_range_horoballs": "theorem exists_range_horoballs (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : ∃ t₀ > 0, ∀ t, 0 < t → t ≤ t₀ → (∀ j, ∀ γ ∈ ρ.range, γ ∉ Subgroup.zpowers (ρ (SurfaceGroup.c j)) → 2 * (t * t) ≤ -minkB (linOf γ (u j)) (u j)) ∧ (∀ j, ∀ γ ∈ ρ.range, ∀ x ∈ ℋ, -minkB x (u j) < t → -minkB (linOf γ x) (u j) < t → γ ∈ Subgroup.zpowers (ρ (SurfaceGroup.c j))) ∧ ∀ i j, i ≠ j → ∀ γ ∈ ρ.range, ∀ x ∈ ℋ, -minkB x (u i) < t → t ≤ -minkB (linOf γ x) (u j)",
+  "GX.CuspOrbits.exists_compact_period": "theorem exists_compact_period (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) (j : Fin s) {t₁ : ℝ} (ht₁ : 0 < t₁) (t₂ : ℝ) : ∃ K ⊆ ℋ, IsCompact K ∧ ∀ x ∈ ℋ, t₁ ≤ -minkB x (u j) → -minkB x (u j) ≤ t₂ → ∃ n : ℤ, linOf (ρ (SurfaceGroup.c j ^ n)) x ∈ K",
+  "GX.CuspOrbits.cusp_orbits": "theorem cusp_orbits (hgs : 0 < 2 * (g : ℤ) - 2 + s) (h : IsAdmissible ρ) (hu : IsCuspVec ρ u) : (∀ (j : Fin s) (γ : SurfaceGroup g s), (∃ t : ℝ, linOf (ρ γ) (u j) = t • u j) ↔ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)) ∧ (∀ i j : Fin s, i ≠ j → ∀ (γ : SurfaceGroup g s) (t : ℝ), linOf (ρ γ) (u i) ≠ t • u j) ∧ (IsClosed (cuspVecs ρ u) ∧ IsDiscrete (cuspVecs ρ u) ∧ ∃ m > 0, ∀ v ∈ cuspVecs ρ u, m ≤ v.1) ∧ ∃ m > 0, ∀ (i j : Fin s) (γ : SurfaceGroup g s), ¬(i = j ∧ γ ∈ Subgroup.zpowers (SurfaceGroup.c j)) → m ≤ -minkB (linOf (ρ γ) (u i)) (u j)",
+  "GX.CuspOrbits.instance_level_two": "theorem instance_level_two : 0 < 2 * ((0 : ℕ) : ℤ) - 2 + (3 : ℕ) ∧ IsAdmissible LevelTwo.rep ∧ ∃ u, IsCuspVec LevelTwo.rep u",
+  "GX.CuspOrbits.exists_isAdmissible_zero_two": "theorem exists_isAdmissible_zero_two : ∃ ρ : SurfaceGroup 0 2 →* isom 2, IsAdmissible ρ",
+  "GX.CuspOrbits.exists_zero_two": "theorem exists_zero_two : (∃ ρ : SurfaceGroup 0 2 →* isom 2, IsAdmissible ρ) ∧ ∀ (ρ : SurfaceGroup 0 2 →* isom 2) (u : Fin 2 → 𝕄), IsAdmissible ρ → IsCuspVec ρ u → ∃ t : ℝ, linOf (ρ 1) (u 1) = t • u 0"
+ },
+ "kb_proposals": [
+  "For a discrete group with a parabolic c that fixes the null vector u, the heights of the orbit of u are controlled through the conjugates of c: −⟨o, γcγ⁻¹ o⟩ = 1 + k (height of γu)²; properness on ℋ then gives finiteness (GX.CuspOrbits.finite_orbit_le).",
+  "`∃ l > 0, v = l • u` in a real module elaborates with l : ℕ; write `∃ l : ℝ, 0 < l ∧ …`."
+ ],
+ "notes": "Graduation: rename only; no other file changes. All names are in GX.CuspOrbits; some are generic there (isFreeGroup, lin_mul, exists_pos_le, basePt)."
+}

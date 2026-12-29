@@ -44,7 +44,7 @@ continuous curve of the blunt spear with radius `→ 0` converging in `N`, again
 | `Σ` spacelike Lipschitz | ✓ carried; `Σ` Cauchy not used |
 | `τ_Σ` continuous on `{0 < ‖z‖ ≤ R}`, `v + ‖z‖/2 < τ_Σ z`, graph equivalence on `bspear v R` | ✓ carried (the setting of `trace_tendsto_atTop`) |
 | `0 < R″ < R` | ⚠ weakened: `0 < R` suffices (`_of_complete`); the `R″` form is a corollary |
-| « `Σ₀` complete » | ✓ `CompleteSpace (InducedLengthSpace 2 Σ)` and continuity of `toSubtype` into `N`, the last two fields of `IsCauchyComplete` (OQ-152 (b), the reading `CauchySpear` takes) |
+| « `Σ₀` complete » | ✓ `CompleteSpace (InducedLengthSpace 2 Σ)` and continuity of `toSubtype` into `N`, the last two fields of `IsCauchyComplete` (DEC-31/35, for a Lipschitz `Σ₀`; the smooth case is `GX.BTZ.EGeZeroBluntInside`) |
 
 ## Instance (non-vacuity), checked by hand, not as a Lean term (kb/0011: not cheap)
 

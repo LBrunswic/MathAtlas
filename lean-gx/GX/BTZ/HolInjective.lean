@@ -68,7 +68,10 @@ of `Isom(𝐌³)` with `g(I⁺(0)) ⊆ I⁻(0)`: impossible, `g` keeps the futur
 * All the hypotheses at once, by hand: `Γ ⊂ SO₀(1,2)` the image of the level 2 subgroup of
   `PSL₂(ℤ)` (free of rank 2, `g = 0`, `s = 3`), `M` the maximal BTZ-extension of `Γ∖I⁺(0)`; this is
   the only class for `(0, 3)`, `T𝒯_{0,3}` is a point. For other classes, `(1, 1)` or `(0, 4)`, with
-  a tangent cocycle. No such `M` is a Lean term yet: it is btzprop:surjective, open.
+  a tangent cocycle. These are by hand.
+* In Lean: `GX.LevelFour.exists_level_four_maximal`, an `𝔼₀`-manifold of the printed class (`GX/BTZ/E0Class.lean`),
+  connected, globally hyperbolic, Cauchy-compact, Cauchy-maximal, with six BTZ lines and `π₁(Reg M)` not
+  metabelian: the hypotheses of `hol_injective` on `M`. No marking of it is given.
 * `IsCocompactFuchsian`: the group of any closed hyperbolic surface; no Lean term (SCOPE (c)).
 
 ## SCOPE (disclosed)

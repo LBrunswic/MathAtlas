@@ -69,7 +69,8 @@ along the curve and a neighbourhood meets finitely many spears (`eventually_othe
 
 Step (2) only. That `Σ*` is complete for its induced length with infinitely many spears (step (3))
 is `GX.BTZ.RegCompleteLength` (sorry-free since T-btz-reg-complete-tail);
-`btzprop:reg_complete` stays partial for its `𝔼₀` scope.
+the label is not claimed here, for the `𝔼₀` scope: `btzprop:reg_complete`
+is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

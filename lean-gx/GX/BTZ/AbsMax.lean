@@ -24,7 +24,8 @@ headline. No gx ledger label; these are cited results built here (DEC-23). Rows 
   `GX.E0AbsMax.cor_GH_causal`; the instance Prop 2.17 uses, `isCausal_of_twoOpens`, has no extra
   hypothesis; the `𝔼₀` form with no extra hypothesis `cor_GH_causal_e0`.
 * `brunswic2021cauchy:lem:extension_hausdorff` (Lemma 2.12) — `BTZ_1.tex:941–991` (partial: only
-  the case Prop 2.17 uses, `M₀ = Reg M`, `M₂` flat GH): `GX.E0AbsMax.lem_extension_hausdorff`.
+  the case Prop 2.17 uses, `M₀ = Reg M`, `M₂` flat GH): `GX.E0AbsMax.lem_extension_hausdorff`; for all
+  `𝔼_{≥0}`-manifolds, in full: `GX/BTZ/EGeZeroGluing.lean`.
 * **`brunswic2021cauchy:prop:cauchy_abs_max`** (Prop 2.16) — `BTZ_1.tex:1048–1075` (closed,
   DEC-125 (e): `A = {0}`, targets connected; DEC-107): `GX.E0AbsMax.prop_cauchy_abs_max_C1`,
   `prop_cauchy_abs_max_e0`; small local Cauchy charts `exists_small_cauchyChart` (§1b).
@@ -755,7 +756,8 @@ def StronglyCausalOn (C : Causal.Causality X) (A : Opens X) : Prop :=
 hypothesis of the abstract Lemma 2.14 and Cor 2.15 below (`K = sing₀`, resp. `K = Aᶜ`): an
 abstract `SingularFlatAxioms` causality carries neither `𝔼₀` charts nor Prop 1.3's tube, so the
 paper's exclusion of a closed BTZ loop (`BTZ_1.tex:1035–1036`) is not available there. For
-`𝔼₀`-manifolds it is proved: `sing_eq_of_le_of_le_of_stronglyCausalOn_e0` (§2b, §3). -/
+`𝔼₀`-manifolds it is proved: `sing_eq_of_le_of_le_of_stronglyCausalOn_e0` (§2b, §3), and for
+`𝔼_{≥0}`-manifolds in `GX/BTZ/EGeZeroExtensionCausality.lean` (`noCausalLoopIn_sing_zero`). -/
 def NoCausalLoopIn (C : Causal.Causality X) (K : Set X) : Prop :=
   ∀ x ∈ K, ∀ y ∈ K, C.le ⊤ x y → C.le ⊤ y x → x = y
 

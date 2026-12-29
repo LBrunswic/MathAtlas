@@ -52,8 +52,8 @@ partial; this file is a tool of step (3) of `btzprop:reg_complete`'s Cauchy-comp
 ## SCOPE (disclosed)
 
 This file proves tools only; `LFSurgeryData.exists_isCompact_of_cauchySeq` is closed with them in
-`GX.BTZ.RegCompleteTail` (T-btz-reg-complete-tail); `btzprop:reg_complete` stays partial
-(`𝔼₀`-scoped).
+`GX.BTZ.RegCompleteTail` (T-btz-reg-complete-tail); the label is not claimed here
+(`𝔼₀`-scoped): `btzprop:reg_complete` is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

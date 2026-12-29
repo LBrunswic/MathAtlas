@@ -4,7 +4,8 @@ import GX.BTZ.ExtChart
 # btz § 5.1: the maximal common sub-BTZ-extension `M₁ ∧ M₂` of two BTZ-extensions, for `𝔼₀`-manifolds
 
 Target `T-btz-pgcd` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`. The row is
-not marked: it is stated for `𝔼₀`-manifolds only (T-btz-scope). **0 `sorry`** (T-btz-pgcd-dom-gh
+not marked here: this file is for `𝔼₀`-manifolds, by the printed route. As printed, for every
+`𝔼_{≥0}`-manifold and by another proof, it is in `GX/BTZ/EGeZeroPgcdPpcm.lean`. **0 `sorry`** (T-btz-pgcd-dom-gh
 closed the one `globallyHyperbolicOn_dom` carried, by the third bullet of `btzprop:ppcm` on the
 maximal domain, moved here from `GX.BTZ.PpcmHausdorff`; the chart step it uses is in
 `GX.BTZ.ExtChart`).

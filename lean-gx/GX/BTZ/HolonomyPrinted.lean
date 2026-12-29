@@ -59,7 +59,8 @@ circle of the other; two points of the axis near one another have homotopic circ
 * **The direction** of the `cⱼ` is not fixed. With each marking, the one composed with a reflection of `Σ` is one too, for the opposite direction.
 * « Peripheral » is not said for the ends of `reg(M)`, but for the lines.
 * **No Lean instance has all the hypotheses at once**: `𝔼₀` has no marking with `2g − 2 + s > 0`. By hand, the maximal BTZ-extension of `Γ∖I⁺(0)`, `Γ`
-  the image of the level 2 subgroup of `PSL₂(ℤ)`, is one, for `(g, s) = (0, 3)`; in Lean it is a case of `btzprop:surjective`, open.
+  the image of the level 2 subgroup of `PSL₂(ℤ)`, is one, for `(g, s) = (0, 3)`; in Lean it is a case of `btzprop:surjective`, open. All of
+  them but the marking: `GX.LevelFour.exists_level_four_maximal`, with six BTZ lines.
 * The carriers are in `Type`, as in `GX.E0Class`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.

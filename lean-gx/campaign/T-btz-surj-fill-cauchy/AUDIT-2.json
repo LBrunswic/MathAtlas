@@ -1,0 +1,242 @@
+{
+ "target": "T-btz-surj-fill-cauchy",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "Second reading, of scaffold/GXScaffold/BTZ/LevelFourInstance.lean (written by the auditor of round 1). The Lean is right: 0 sorry, standard axioms, nothing vacuous, no hidden hypothesis. One statement said less than its docstring (exists_level_four_conclusions gave the conclusions and not the hypotheses for the same M); it is completed. The rest is words, two names, and one false sentence of round 1: that ρ_i < r₀_i is needed in exists_fill_cauchyCompact.",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, no row moves. No label is certified by this file."
+  },
+  {
+   "label": "btzprop:cauchy_abs_max, btzprop:abs_max, btzcor:abs_max, btzcor:common_reg",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not certified here; the file gives an instance of their hypotheses, read against l.1048, l.1078, l.1083, l.1274 and against the strict theorems of the rows."
+  }
+ ],
+ "declarations": {
+  "exists_level_four_filling": "Right. IsSpacetime D, causal with compact diamonds, IsEManifold {0}, connected, range incl = Reg M, L : Fin 6 ≃ SingLine M with (L j).1 = E.line j, IsSmoothCauchyCompact D: Cauchy surface, space-like C^∞ at the regular points, IsSurface ∞ everywhere, compact (DEC-365 (b), (c)). The formula of the tubes is dropped, so the statement does not say which tube is at which cusp: docstring and SCOPE corrected.",
+  "exists_compact_rest": "Right: K ⊆ ℋ compact, and each x ∈ ℋ has a γx, γ ∈ Γ, in K or in a cusp part of radius 1/2. The matrices are given by the hypothesis hg, which exists_six_cusps satisfies. A ≤ 4 in redPart follows from B ≥ 1/2, |C| ≤ 1. exists_class: for every matrix of determinant 1 over ZMod 4; mem_gamma4_of_cong treats the sign − by x ↦ (−M)x(−M)ᵀ = MxMᵀ.",
+  "existsUnique_mem_singLine": "Right, for every 𝔼_{≥0}-spacetime and every Cauchy surface: the line is the image of an inextensible causal curve (EGeZeroCausality.exists_line).",
+  "exists_singLineEquiv": "Right: φ(Δ) ⊆ L Δ, and L is bijective. M, N not asked connected. Only injectivity, the common Cauchy surface and « a.e. morphism » are used. φ(Δ) = L Δ is not claimed.",
+  "isSmoothCauchyCompact_of_isCauchyEmb": "Right. M connected is a hypothesis, in the docstring, not in the header: corrected.",
+  "exists_level_four_maximal": "Right: Cauchy-maximal among the 𝔼₀-manifolds in Type, with all the other properties. The statement does not say that M extends the filling: docstrings corrected.",
+  "exists_level_four_conclusions": "The conclusions are those of the certified theorems: abs_max_e0_printed (l.1083), btzprop_abs_max for A = {0} (l.1078, reg_{>0} = reg, A* = ∅), btzprop_cauchy_abs_max (l.1048), isBTZMaximal_of_isCauchyMaximal, btzcor_common_reg with N = M (l.1274). BUT that M is 𝔼₀, globally hyperbolic, connected, Cauchy-compact and Cauchy-maximal was only in exists_level_four_maximal, for an M that the statement does not identify; and « 𝔼₀-maximal » says something only for an 𝔼₀-manifold. Completed: the six hypotheses are now in the statement.",
+  "not_isMetabelianGroup_gamma4": "Right; recomputed: the entries are 14464 and 18560, on (1, 0, 0) the B coordinate is their square. Renamed gamma4_not_isMetabelianGroup.",
+  "not_isMetabelianGroup_quotient": "Right, for every B with IsQuotientOf and every base point. Renamed quotient_not_isMetabelianGroup. tools/restate.py reads only the declarations of ledger rows, so no gate was red; the names of the package's older lemmas have the prefix too, in no row.",
+  "exists_regHomeo": "Right, for every filling with range incl = Reg M; B need not be flat."
+ },
+ "printed_hypotheses": "l.1048, A = {0}: globally hyperbolic (DEC-358), Cauchy-compact, 𝔼₀, Cauchy-maximal; l.1056 connected. l.1078: the same, the surface smooth at the BTZ points too. l.1083: the same. l.1274: for N = M. All met, with reg(M) ≠ M. The maximality is with the targets of DEC-364 and DEC-368, as in the rows.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "the file as it is, -DwarningAsError=true, and copies renamed GXScaffold → GX of CuspFillCauchy.lean and LevelFourInstance.lean after lean_edits, in a scratch library, no message; cores 0-7, no lake build. Header ends at character 5367. No name clash."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "git status: the two files of the target, its campaign directory, and those of T-btz-surj-signed-count and T-btz-surj-cusp-orbits (SignedCount, CuspOrbits), another agent's; roadmap.toml is edited by the loop."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean:597",
+   "what": "« The hypotheses hold together »: the statement of exists_level_four_conclusions had only IsSpacetime C and the six lines, not 𝔼₀, globally hyperbolic, connected, Cauchy-compact, Cauchy-maximal.",
+   "fix": "lean_edits: the six hypotheses are added to the statement, taken from exists_level_four_maximal, same proof"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspFillCauchy.lean:44; AUDIT-1 central_questions, 5_kb (1), 6_roadmap[1]; REPORT.json, hypotheses",
+   "what": "« ρ_i < r₀_i is needed » is false for exists_fill_cauchyCompact. S is entire, so closed, and has the closure of each cusp part; {r₀/2 ≤ r ≤ r₀} on p + κℋ is compact modulo c; so a covering with ρ_i = r₀_i gives one with r₀_i/2 and a larger K. The example of the blunt tube is for a general B: isCompact_capped, isSmoothCauchyCompact_fill. No Lean is wrong: a stronger hypothesis that costs nothing.",
+   "fix": "lean_edits, report_edits, corrections_to_audit_1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean:437, :563, header",
+   "what": "« a tube for each of the six cusps » and « the maximal Cauchy extension of … » are true of the construction, not said by the statements.",
+   "fix": "lean_edits, two lines in SCOPE"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean:158",
+   "what": "« Every cusp of the level 4 group »: the theorem says that each g gives a cusp, not that there is no other.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean:407, :555",
+   "what": "Two public names start with not_.",
+   "fix": "lean_edits: gamma4_not_isMetabelianGroup, quotient_not_isMetabelianGroup, on the model of freeGroup_not_isMetabelianGroup"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BTZ/EGeZeroRegComplete.lean:48; lean-gx/GX/BTZ/E0Class.lean:66",
+   "what": "Two stale sentences that round 1 missed: « No instance has infinitely many BTZ lines » (exists_instance_infinite has), and « by hand only » for what IsSmoothCauchySurface.isC1SpacelikeCauchy proves, which the new sentence of E0Class.lean cites.",
+   "fix": "master_text.4_strict_docstrings_extra"
+  }
+ ],
+ "audit_1_pairs": {
+  "verdict": "The pairs of 2_curation (5), 4_strict_docstrings (16), 5_kb.edits (2), 7_readme and 3_import are true and stand unchanged. Two sentences are to be changed: corrections_to_audit_1.",
+  "checked": [
+   "HolInjective.lean, « the hypotheses of hol_injective on M »: compiled, from exists_level_four_maximal through GX.E0Class: CE M globally hyperbolic, a surface IsE0C1SpacelikeCauchy, IsE0CauchyMaximal M, chartedSing not empty, and the Deck group of reg(M) not metabelian for every base point",
+   "E0Class.lean: IsSmoothCauchySurface.isC1SpacelikeCauchy gives the surface that abs_max_of_isEManifold asks; compiled in the same probe",
+   "KappaSurface.lean: exists_equation gives EqAt for n = ∞ (one more clause, fderiv ≠ 0)",
+   "CuspCauchy.lean: exists_instance_infinite is strict",
+   "AbsMaxPrinted.lean: LevelFourInstance.lean does import it, through other files",
+   "curation, l.1078, « none has both »: said of the instances of all the hypotheses; exists_instance_pushout has both and is not claimed Cauchy-compact, EGeZeroRegMax.lean keeps that",
+   "HolonomyPrinted, HolonomyPrintedCor, SurfaceGroupPeripheral: no marking is claimed"
+  ],
+  "left": "Three RESULT texts of done targets in roadmap.toml still say that no Cauchy-compact instance has a BTZ line; they are dated records and may stay."
+ },
+ "corrections_to_audit_1": [
+  {
+   "in": "AUDIT-1.json master_text.5_kb.body",
+   "old": "The inequality is strict: with ρ = r₀ it is false.",
+   "new": "That ρ_i < r₀_i is strict loses nothing there, S being closed; in isSmoothCauchyCompact_fill, for a general B, ρ_j < R_j is needed (B one blunt tube)."
+  },
+  {
+   "in": "AUDIT-1.json master_text.6_roadmap[1].new",
+   "old": "The strict inequality is needed.",
+   "new": "That ρ_i < r₀_i is strict loses nothing, S being closed (by hand); for a general B, in isCompact_capped, ρ_j < R_j is needed."
+  },
+  {
+   "in": "AUDIT-1.json master_text.1_file and new_files[0]",
+   "old": "Write new_files[0].content to lean-gx/GX/BTZ/LevelFourInstance.lean.",
+   "new": "The file is in the scaffold: apply lean_edits of AUDIT-2, then mv lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean lean-gx/GX/BTZ/LevelFourInstance.lean and rename its first import GXScaffold.BTZ.CuspFillCauchy to GX.BTZ.CuspFillCauchy. new_files[0] is superseded."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "* `exists_level_four_maximal`: its maximal Cauchy extension, with the same properties; `π₁(reg(M))` is not metabelian.",
+   "new": "* `exists_level_four_maximal`: a Cauchy-maximal one, with the same properties and `π₁(reg(M))` not metabelian; in the proof it is the maximal Cauchy extension of the first."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "  hold for it at once, with `reg(M) ≠ M`; the conclusions are written out.",
+   "new": "  hold for one manifold at once, with `reg(M) ≠ M`; hypotheses and conclusions are written out, « maximal » with the corrected targets of DEC-364, DEC-368."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "it is\n  Cauchy-compact in the strong sense if the manifold is.",
+   "new": "it is\n  Cauchy-compact in the strong sense if the manifold, connected, is."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "* The maximal extension is known by its properties only: that it is a filling of the cusps of a larger flat manifold is not said.",
+   "new": "* The statement of `exists_level_four_maximal` has the properties only: not that it extends the manifold of `exists_level_four_filling`, nor that it is a filling of the cusps of a\n  larger flat manifold.\n* In `exists_level_four_filling` it is not said which tube is at which cusp of `Γ`: for that, `GX.CuspFillCauchy.exists_fill_cauchyCompact` with `exists_six_cusps`.\n* `btzcor:common_reg` is for two manifolds `M`, `N`; here `N = M`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "/-- **Every cusp of the level 4 group, with `r₀ = 1`**: `g` in `SL₂(ℤ)`. -/",
+   "new": "/-- **A cusp of the level 4 group, with `r₀ = 1`**, at the image of `u₀` by each `g` in `SL₂(ℤ)`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "`GX.DomainQuotient.domOpens_hyperboloid`), `𝒯` a tube for each of the six cusps, and `M` the filling. All the hypotheses of `exists_fill_cauchyCompact` at once. -/",
+   "new": "`GX.DomainQuotient.domOpens_hyperboloid`), `𝒯` six disjoint tubes, in the proof one for each cusp, and `M` the filling. In the proof all the hypotheses of\n`exists_fill_cauchyCompact` hold at once. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "with BTZ lines**: the maximal Cauchy extension of the manifold of `exists_level_four_filling`. It is\nconnected,",
+   "new": "with BTZ lines**, in the proof the maximal Cauchy extension of the manifold of `exists_level_four_filling`. It is\nconnected,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "theorem not_isMetabelianGroup_gamma4 :",
+   "new": "theorem gamma4_not_isMetabelianGroup :"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "exact not_isMetabelianGroup_gamma4\n",
+   "new": "exact gamma4_not_isMetabelianGroup\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "theorem not_isMetabelianGroup_quotient {",
+   "new": "theorem quotient_not_isMetabelianGroup {"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "e1 (not_isMetabelianGroup_quotient hB _))",
+   "new": "e1 (quotient_not_isMetabelianGroup hB _))"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "`btzcor:common_reg` (l.1274): one manifold `M` with six BTZ lines, `reg(M) ≠ M`, and what they say of it. `reg(M)` is globally hyperbolic, Cauchy-complete and\nabsolutely maximal; `M` is `𝔼₀`-maximal and BTZ-maximal; an automorphism of `reg(M)` extends in one way to `M`. -/",
+   "new": "`btzcor:common_reg` (l.1274, with `N = M`): one connected globally hyperbolic `𝔼₀`-manifold `M`, Cauchy-compact, Cauchy-maximal, with six BTZ lines, `reg(M) ≠ M`, and what\nthey say of it. `reg(M)` is globally hyperbolic, Cauchy-complete, absolutely maximal, and `𝔼_∅`-maximal; `M` is `𝔼₀`-maximal and BTZ-maximal; an automorphism of `reg(M)`\nextends in one way to `M`. For `𝔼_A`-maximal the targets are connected (DEC-364). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "(C : Causal.Causality M), IsSpacetime C ∧\n    Nonempty (Fin 6 ≃ SingLine M) ∧ (regOpens M : Set M) ≠ univ ∧",
+   "new": "(C : Causal.Causality M), (IsSpacetime C ∧\n    C.GloballyHyperbolic ∧ BTZType.IsEManifold M {0} ∧ ConnectedSpace M ∧ SmoothCauchy.IsSmoothCauchyCompact C ∧ IsCauchyMaximal C {0}) ∧\n    Nonempty (Fin 6 ≃ SingLine M) ∧ (regOpens M : Set M) ≠ univ ∧"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "obtain ⟨M, _, _, C, hC, hG, hA, _, ⟨L⟩, hK, hm, -⟩ := exists_level_four_maximal",
+   "new": "obtain ⟨M, _, _, C, hC, hG, hA, hc, ⟨L⟩, hK, hm, -⟩ := exists_level_four_maximal"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean",
+   "old": "  refine ⟨M, _, _, C, hC, ⟨L⟩, fun h => ?_, AbsMax",
+   "new": "  refine ⟨M, _, _, C, ⟨hC, hG, hA, hc, hK, hm⟩, ⟨L⟩, fun h => ?_, AbsMax"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspFillCauchy.lean",
+   "old": "| `ρ_i < r₀_i` strictly | ⚠ needed, as `ρ_j < R_j` in `isCompact_capped` (by hand): if `B` is one blunt tube, `S` its graph, `K = ∅` serves for `ρ = R`, and `S` capped is an open disc |",
+   "new": "| `ρ_i < r₀_i` strictly | ✓ no loss, by hand: `S` is closed, so it has the points `r = r₀_i` of `p_i + κ_iℋ`, and `ρ_i = r₀_i` comes down to `ρ_i = r₀_i/2` with a larger `K` |\n| `ρ_j < R_j` strictly, in `isCompact_capped` | ⚠ needed for a general `B`, by hand: if `B` is one blunt tube, `S` its graph, `K = ∅` serves for `ρ = R`, and `S` capped is an open disc |"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-surj-fill-cauchy/REPORT.json",
+   "old": "d782383ca8d1c85250442a91c5e8c74a090d8afc22c0fa6606565587a3530b0b",
+   "new": "d212e24a9f3eeed3c6d59644eff441c6ded98ec1b39a678314f54c5a77e759dc"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-fill-cauchy/REPORT.json",
+   "old": "ρ < r₀ is strict because it has to be: B one blunt tube, S its graph, K empty, gives an open disc (by hand)",
+   "new": "ρ < r₀ loses nothing, S being closed (by hand); in isCompact_capped, for a general B, ρ < R is needed: B one blunt tube, S its graph, K empty, ρ = R, gives an open disc (by hand)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/LevelFourInstance.lean": {
+   "before": "10408d77a1c8171cff309a681d5d22660cfef6bc59822f9b79384649410cf13f",
+   "after": "9d8e06e02904bdd437e51d77f7607dc3a1cc4e2fdfc9e2b52a10b043c93a5c68"
+  },
+  "lean-gx/scaffold/GXScaffold/BTZ/CuspFillCauchy.lean": {
+   "before": "d782383ca8d1c85250442a91c5e8c74a090d8afc22c0fa6606565587a3530b0b",
+   "after": "d212e24a9f3eeed3c6d59644eff441c6ded98ec1b39a678314f54c5a77e759dc"
+  },
+  "lean-gx/campaign/T-btz-surj-fill-cauchy/REPORT.json": {
+   "before": "16d698b77e61fe7a0a4aec5acb740ed947d3514403c57364d98ffd3c94544ba8",
+   "after": "d5fe50c435ae70b4ce3a590cce6f178e3584971c61b97eb141ebfffd0185e7a5"
+  }
+ },
+ "sha256_strict_copies": {
+  "lean-gx/GX/BTZ/LevelFourInstance.lean": "580094775f6331edab46f2c7a093a3d59d365c590eff7bb333400493c49d4313",
+  "lean-gx/GX/BTZ/CuspFillCauchy.lean": "d212e24a9f3eeed3c6d59644eff441c6ded98ec1b39a678314f54c5a77e759dc"
+ },
+ "master_text": {
+  "note": "Apply AUDIT-1 master_text with corrections_to_audit_1, and this file's lean_edits, report_edits and 4_strict_docstrings_extra. Two files, no label, no DEC row. 6_statuses of AUDIT-1 stand: T-btz-surj-fill-cauchy and T-btz-cauchy-compact-instance done.",
+  "2_curation": [],
+  "4_strict_docstrings_extra": [
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroRegComplete.lean",
+    "old": "No instance has infinitely many BTZ lines.",
+    "new": "No instance here has infinitely many BTZ lines: see\n  `GX.EGeZeroConservation.exists_instance_infinite`."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/E0Class.lean",
+    "old": "That it follows from l.227 is by hand only.",
+    "new": "That it follows from l.227 is\n  `GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy`, in a later file."
+   }
+  ]
+ },
+ "rehearsal": "On copies of the hub as it is in the working tree: every old string of AUDIT-1 (corrected) and of this file occurs once; the TOML files parse; no header of a strict file passes 8000 characters. The strict files were not rebuilt: docstrings only. Ledger and gates not run.",
+ "further_round_needed": true,
+ "further_round_reason": "Short: only lean_edits. New Lean is the statement of exists_level_four_conclusions, with six conjuncts copied from exists_level_four_maximal, and two renamings; everything else is prose."
+}

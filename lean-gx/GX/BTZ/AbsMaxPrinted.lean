@@ -53,7 +53,8 @@ absolutely maximal (`GX.E0Class.abs_max_of_isEManifold`); an embedding `φ : reg
 ## SCOPE (disclosed)
 
 * `M` and the targets are in `Type`, as in `IsCauchyMaximal`; by hand, a second countable Hausdorff space has a copy in `Type`.
-* The instances have no singular point, so `reg(M) = M` there, and the corollary says for them only that Cauchy-maximal gives absolutely maximal: the library has no Cauchy-compact manifold with a BTZ line. That there are some is `btzprop:surjective` (l.1250), open.
+* The instances here have no singular point, so `reg(M) = M` there, and the corollary says for them only that Cauchy-maximal gives absolutely maximal. An instance with six
+  BTZ lines is `GX.LevelFour.exists_level_four_maximal` (`GX/BTZ/LevelFourInstance.lean`, which imports this file).
 * `btzprop:abs_max` (l.1078), with massive particles, is not here.
 * The empty manifold satisfies the corollary and `IsAbsolutelyMaximal`.
 

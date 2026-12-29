@@ -19,8 +19,8 @@ surjectivity of `papers/btz/legacy/labeled/BTZ_1.tex` § 4.2 (`btzprop:surjectiv
   inverse, and `cᵢ`, `i ≠ j`, is conjugate neither to `cⱼ` nor to `cⱼ⁻¹` (`c_zpow_eq_one_iff`, `c_isConj_inv_false`, `eq_of_isConj_c`).
 * **The `uᵢ` are distinct**, `eq_of_mem_zpowers`: if `cᵢ` and `γcⱼγ⁻¹` are in one cyclic group `⟨q⟩`, then `i = j`, they are equal, and `⟨q⟩ = ⟨cᵢ⟩`. The step
   from the lines of `ρ_L` to such a `q` is not here. It asks `ρ_L` faithful and the `ρ_L(cᵢ)` parabolic, not `ρ_L` discrete: elements that fix one light-like
-  vector commute, and in a free group elements that commute are in one cyclic group. It is for `T-btz-surj-cusp-cover`, from `compiled_probe` of
-  `lean-gx/campaign/T-btz-surj-peripheral/AUDIT-1.json`.
+  vector commute, and in a free group elements that commute are in one cyclic group. It is
+  `GX.CuspOrbits.eq_and_mem_zpowers`.
 * **Freeness**, `s ≥ 1`. `freeEquiv`: `Γ` is free on all its generators but `c_s`; `nonempty_equiv_freeGroup`: on `2g + s − 1` generators. So it is without
   torsion (`surfaceGroup_isMulTorsionFree`), and so is `ρ(Γ)` (`IsAdmissible.range_properties`, with the other hypotheses on the group for the surface `S_κ`).
 * **The reflection** `reflect`, an involutive automorphism of `Γ` that sends each `cⱼ` to a conjugate of `cⱼ⁻¹`.
@@ -56,10 +56,11 @@ proper power. For `g = 0`, `s ≥ 3`, `cᵢ ↦ 1`, `c_l ↦ −1`, the rest to 
 
 ## SCOPE (disclosed)
 
-* (a) That an admissible `ρ` is direct or opposite, so that there are two copies and no more, is not proved: that is `same_direction` of
-  `T-btz-surj-cusp-cover`, and it is not algebra in `Γ`.
+* (a) That an admissible `ρ` is direct or opposite, so that there are two copies and no more, is not proved here: for `s ≥ 1` and
+  `2g − 2 + s > 0` it is `GX.CuspCover.same_direction`, which is not algebra in `Γ`.
 * (b) For `s = 0`, no torsion is not proved, and nothing here tells the two orientations apart: `IsDirect` is void.
-* (c) No instance of a `Marking` with `2g − 2 + s > 0` is given: that is `T-btz-cauchy-compact-instance` or `T-btz-surj-construct`.
+* (c) No instance of a `Marking` with `2g − 2 + s > 0` is given: that is `T-btz-surj-construct`. A manifold with six BTZ lines, without its marking,
+  is `GX.LevelFour.exists_level_four_maximal`.
 * (d) The two copies are sets of classes; no topology is put on them, and Teichmüller space is not defined.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.

@@ -4,8 +4,8 @@ import GX.BTZ.CommonReg
 # btz § 5.3: `btzcor:common_reg` when « reg(M) ≃ reg(N) » is an isometry of flat spacetimes
 
 Target `T-btz-common-reg-iso` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`.
-The row is not marked: the inputs and the hypotheses are those of `GX.BTZCommonReg.common_reg`
-(`𝔼₀` only, T-btz-scope; `M`, `N` connected added, OQ-150 (b)), and OQ-152 (a) is open.
+Not marked here: the hypotheses are those of `GX.BTZCommonReg.common_reg` (charted `𝔼₀`-manifolds,
+`M`, `N` connected). The row as printed is `GX/BTZ/CommonRegPrinted.lean`, where the readings agree.
 
 * `btzcor:common_reg` — `BTZ_1.tex:1274` (proof l.1277–1279) —
   `GX.BTZCommonRegIso.common_reg_of_isometry` (the corollary when `reg(M) ≃ reg(N)` is a
@@ -36,8 +36,8 @@ The row is not marked: the inputs and the hypotheses are those of `GX.BTZCommonR
 
 * **Both readings of OQ-152 (a).** `GX.BTZCommonReg.common_reg` (read-only here) takes a
   bijective `𝔼₀`-morphism of the regular open sets; `common_reg_of_isometry` takes an isometry of
-  the flat spacetimes; `common_reg_either` takes either. Which is the formalization of record is
-  the author's ruling, not decided here.
+  the flat spacetimes; `common_reg_either` takes either. That the readings
+  agree is a theorem: `GX.EGeZeroExtensions.CommonReg.isIso_tfae`, `isIsometricEmbedding_iff`.
 * **One direction of the bridge.** Isometry ⇒ `𝔼₀`-morphism is proved here; the converse
   (`𝔼₀`-morphism ⇒ isometry) is T-btz-cauchy-easy's and is not used.
 * `𝔼₀` only, and no `RichardsInput`, as in `common_reg`.

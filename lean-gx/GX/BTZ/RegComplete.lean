@@ -61,8 +61,8 @@ uniformity across infinitely many spears, `E0SpearFamily.LFSurgeryData.exists_is
 `GX.BTZ.RegCompleteTail` (summable radii, spear-by-spear surgery). B21's proof of
 `prop:abs_max` uses that a Cauchy-compact `M` has **finitely many** BTZ lines (l.1091) and a
 compact `S`, so it does not apply « as is » to a Cauchy-complete `M`, which may have countably
-many (kb/0217); the uniformity across the spears is not printed. The row stays partial: the
-`𝔼₀` scope and the readings of the checklist.
+many (kb/0217); the uniformity across the spears is not printed. The label is not claimed here: the
+`𝔼₀` scope and the readings of the checklist; it is certified for every `𝔼_{≥0}`-manifold by `GX/BTZ/EGeZeroRegComplete.lean`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

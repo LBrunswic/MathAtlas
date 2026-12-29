@@ -56,8 +56,8 @@ O'Neill's Lemma 45 and the intersection theory of l.1058–1070. (ii) ⇒ (i) is
   flat torus: a connected `N` would have a Cauchy surface that meets singular lines and one that does not, so there is none, and `IsEAMaximal` is empty.
 * `M` is in `Type`, as in `IsCauchyMaximal`; in (i) ⇒ (ii) and for BTZ-maximal the targets are in any universe. A second countable manifold has a copy
   in `Type`.
-* Instances, all with `A = {π}` and massive points: `exists_instance_true`, where (i) and (ii) hold; `exists_instance_false`, where both fail;
-  `exists_instance_components`, not connected. **No instance has a BTZ line**: the library has no Cauchy-compact `𝔼_A`-manifold with one. The first is
+* Instances here, all with `A = {π}` and massive points: `exists_instance_true`, where (i) and (ii) hold; `exists_instance_false`, where both fail;
+  `exists_instance_components`, not connected. None of them has a BTZ line; with six, `A = {0}`, see `GX.LevelFour.exists_level_four_maximal`. The first is
   given by the existence of a maximal Cauchy extension; that `ℝ × P` itself is Cauchy-maximal is not proved.
 * `Pillow` proves that `{a} × P` is a compact Cauchy surface; not that it is smooth and spacelike (l.227), which the theorems do not ask.
 

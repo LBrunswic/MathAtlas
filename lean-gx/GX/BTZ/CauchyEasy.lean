@@ -35,13 +35,13 @@ partial: `𝔼₀` only, the readings of OQ-142 (e)(f), and (i) ⇒ (iii) is not
 | (none; l.261 does not require it) | ⚠ strengthened: `M` connected (`e0RegMFlat M` is a `Causal.Flat.FlatSpacetime`, connected by definition; as in `prop_reg_complete`) |
 | `M` globally hyperbolic | ⚠ weakened: not assumed. GH of `Reg M` comes from that of `Reg N` along the isometry |
 | (ii) « a BTZ-extension of `M` which is Cauchy-complete and Cauchy-maximal » | ⚠ added in Lean: a `GX.BTZMax.GHExt M` (a BTZ-embedding into a *globally hyperbolic* `𝔼₀`-manifold, OQ-150 (a), T-btz-maximal-extension), with `E0C1CauchyComplete` (OQ-142 (e)) and `IsE0CauchyMaximal`. At l.222 global hyperbolicity is the existence of a Cauchy surface, so a Cauchy-complete extension is GH by the paper's definitions; ETT's GH (causal with compact diamonds) is not derived from a Cauchy surface in the library, so it is carried — redundant under l.222, but the lemma is not in the library |
-| (iii) « `BTZext(M)` is Cauchy-complete and Cauchy-maximal » | ✓ any `Causal.AbstractDev.IsMaximal` `GHExt M` (OQ-150 (a), as in `GXScaffold.BTZ.CauchySpear`), with the readings of (ii) |
+| (iii) « `BTZext(M)` is Cauchy-complete and Cauchy-maximal » | ✓ any `Causal.AbstractDev.IsMaximal` `GHExt M` (OQ-150 (a)), with the readings of (ii) |
 | (i) « `Reg_{>0}(M)` Cauchy-complete and Cauchy-maximal » | ⚠ read: `Causal.Flat.GH`, `Causal.Flat.MGH` (OQ-142 (f)) and `Causal.Flat.IsCauchyComplete 2` (spacelike Lipschitz, DEC-31/35; OQ-142 (e)) of `e0RegMFlat M`, as in `prop_reg_complete'` |
 
 ## SCOPE (disclosed)
 
-(i) ⇒ (iii) (Steps 1 and 2 of the proof, l.1594–1614) is not here: it is
-`GXScaffold.BTZ.CauchySpear` and T-btz-cauchy-conservation. The two implications here are proved
+(i) ⇒ (iii) (Steps 1 and 2 of the proof, l.1594–1614) is not here. The whole theorem, for every
+`𝔼_{≥0}`-manifold and a smooth surface, is `GX/BTZ/EGeZeroConservation.lean`. The two implications here are proved
 with no `sorry`: (iii) ⇒ (ii) takes the maximal extension itself; (ii) ⇒ (i) applies the strict
 `GX.E0RegComplete.prop_reg_complete'` to the extension `N` and carries its three conclusions back
 along the flat isometry `Reg M ≅ Reg N` which the BTZ-embedding induces (`regMap`: an

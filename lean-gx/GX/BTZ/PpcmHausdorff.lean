@@ -4,8 +4,9 @@ import GX.BTZ.Pgcd
 # btz § 5.2: the gluing `(M₁ ⊔ M₂)/∼` along `M₁ ∧ M₂` is Hausdorff, for `𝔼₀`-manifolds
 
 Target `T-btz-ppcm-hausdorff` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`.
-**0 `sorry`, standard axioms only.** The row is not marked: this file proves the Hausdorff half of
-the proof (its first four bullets, l.1432–1511), for `𝔼₀`-manifolds only (T-btz-scope); the
+**0 `sorry`, standard axioms only.** The row is not marked here: this file proves the Hausdorff half of
+the proof (its first four bullets, l.1432–1511), for `𝔼₀`-manifolds; as printed, for every
+`𝔼_{≥0}`-manifold and by another proof, the row is in `GX/BTZ/EGeZeroPgcdPpcm.lean`; the
 `𝔼₀`-structure, causality and global hyperbolicity of the gluing, its minimality and uniqueness
 are T-btz-ppcm.
 

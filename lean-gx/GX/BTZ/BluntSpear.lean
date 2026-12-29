@@ -17,7 +17,7 @@ Target T-btz-blunt-spear. Paper `btz` (`papers/btz/legacy/labeled/BTZ_1.tex`), �
   vertical rays by `flat_vertical_noLimit`, T-btz-blunt-vertical-ray, the in-falling rays by
   `flat_infall_noLimit_of_pos`, T-btz-blunt-infall-ray) and the core
   `GX.E0BluntSpear.lem_blunt_spear_of_inextensible` (any GH `𝔼₀`-manifold, the two
-  inextensibility facts as hypotheses, 0 `sorry`). Unmarked only for the `𝔼₀` scope.
+  inextensibility facts as hypotheses, 0 `sorry`). Unmarked for the `𝔼₀` scope; for every `𝔼_{>0}`-manifold: `GX/BTZ/EGeZeroBluntSpear.lean`.
 
 > \begin{defou}[Blunt spear neighborhood] Let $M^*$ be a $\mass{>0}$-manifold. A blunt spear
 > neighborhood of radius $R>0$ in $M^*$ is a subset $\U$ whose interior is dense and locally

@@ -44,8 +44,8 @@ with `HasGroupoid M e0Groupoid`, `Y = 𝕄 ⊔ 𝔼₀`, and `GX.E0CBG.CE M`.
 * **Use.** `abs_max_of_isEManifold`: `GX.E0MixedDiamond.cor_abs_max_C1_spear` with no chart in `Y` in its statement. The l.1083
   row needs more, see SCOPE.
 * **Instance.** `exists_instance`: `{τ < 0} → 𝔼₀`, connected, with BTZ points, is a Cauchy embedding that is not onto; `{τ < 0}` is Cauchy-maximal in
-  neither sense. It is no instance of `abs_max_of_isEManifold`: no term is given that has a compact Cauchy surface and is Cauchy-maximal. By hand,
-  `Γ∖I⁺(0)`, `Γ` the group of a closed hyperbolic surface, is one with no BTZ point; one with BTZ points is a case of `btzprop:surjective`, open.
+  neither sense. It is no instance of `abs_max_of_isEManifold`, which asks a compact Cauchy surface: for one with six BTZ lines see
+  `GX.LevelFour.exists_level_four_maximal`, with `GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy`.
 
 ## Hypothesis checklist
 
@@ -63,7 +63,9 @@ with `HasGroupoid M e0Groupoid`, `Y = 𝕄 ⊔ 𝔼₀`, and `GX.E0CBG.CE M`.
 ## SCOPE (disclosed)
 
 * No row is closed here. L.1083 and l.1153 suppose a smooth compact Cauchy surface (l.227): `IsC1SpacelikeCauchy` has the content of
-  `E0Surgery.IsE0C1SpacelikeCauchy`. That it follows from l.227 is by hand only. L.1083 concludes with a smooth complete surface; here it is Lipschitz.
+  `E0Surgery.IsE0C1SpacelikeCauchy`. That it follows from l.227 is
+  `GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy`, in a later file. L.1083 concludes with a smooth complete surface; here it is Lipschitz, and
+  smooth in `GX.CuspCauchy.isCauchyComplete_reg_e0`.
 * The marking of l.1153 is not touched, nor `GX.BTZAdm.IsBTZLoop`, the loops around a BTZ line, whose definition names the chart `chartAt` at the
   BTZ point: it is not shown to be the same for two atlases.
 * The carriers are in `Type`, as in the charted class, the extensions of `IsCauchyMaximal` included. By hand, nothing is lost: a second countable

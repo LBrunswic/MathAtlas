@@ -64,9 +64,9 @@ no global hyperbolicity, massive particles and BTZ lines, manifolds not asked co
   nothing, for the sub- as for the over-extensions: theorems (`IsMorphism.isBTZEmbedding`, `IsBTZEmbedding.isOpenEmbedding`, `mem_singType_iff`).
 * « Equivalent » is « there is a bijective morphism ». The text says « if `φ` is bijective »; symmetry is proved.
 * « Maximal » is as printed, the greatest one. The other sense, that no morphism goes to a strictly larger one, follows (`IsMaximal.bijective`), and is
-  the same as soon as a greatest one exists (`IsMaximal.of_bijective`). That one exists is `btzprop:pgcd` (l.1341, printed for
-  globally hyperbolic manifolds), not proved here.
-* « Minimal » for the over-extensions (l.1417) is not defined in the text, nor here.
+  the same as soon as a greatest one exists (`IsMaximal.of_bijective`). One always exists, global hyperbolicity or not:
+  `GX/BTZ/EGeZeroPgcdPpcm.lean` (`exists_isMaximal`), with `btzprop:pgcd` (l.1341).
+* « Minimal » for the over-extensions (l.1417) is not defined in the text, nor here; its senses are in `GX/BTZ/EGeZeroPgcdPpcm.lean`, and are the same.
 * `EGeZeroMfd` is not compared with the charted class in the direction « all types `0` ⇒ charted »; for the common sub-extensions of two charted ones it is
   not needed (`CommonSub.exists_ofE0`).
 * The manifolds of the instance are not connected.

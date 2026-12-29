@@ -1,0 +1,128 @@
+{
+ "package": "T-btz-surj-fill-cauchy",
+ "target": "T-btz-surj-fill-cauchy",
+ "files": [
+  "scaffold/GXScaffold/BTZ/CuspFillCauchy.lean"
+ ],
+ "draft_for_step_7": "LevelFourSix.lean, now GX/BTZ/LevelFourInstance.lean (AUDIT-1, new_files); the draft is not kept",
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/CuspFillCauchy.lean": "d212e24a9f3eeed3c6d59644eff441c6ded98ec1b39a678314f54c5a77e759dc",
+  "campaign/T-btz-surj-fill-cauchy/LevelFourSix.lean": "2acd572b8361191a4870ca3bac4da06e3fa36f4fdd2b0121f5fc3ceeb73feb27"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "scaffold_import": "none: GX.BTZ.CuspTube, GX.BTZ.CuspFill, GX.BTZ.EGeZeroCaps, all strict (EGeZeroCaps since commit 957fa15b)",
+ "graduation": "a copy renamed GXScaffold to GX compiles with -DwarningAsError=true (no import and no `open GX` line to change)",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1242,
+    1250
+   ],
+   "status": "partial",
+   "marked": false,
+   "marked_note": "step 6 of PLAN.md; the row does not move",
+   "decls": [
+    "GX.CuspFillCauchy.exists_fill_cauchyCompact",
+    "GX.CuspFillCauchy.exists_capped",
+    "GX.CuspFillCauchy.isCompact_capped",
+    "GX.CuspFillCauchy.isSmoothCauchyCompact_fill",
+    "GX.CuspFillCauchy.existsUnique_line",
+    "GX.CuspFillCauchy.IsCap",
+    "GX.CuspFillCauchy.prof",
+    "GX.CuspFillCauchy.exists_cuspSpear",
+    "GX.CuspFillCauchy.exists_cuspFamily",
+    "GX.CuspFillCauchy.EqAt",
+    "GX.CuspFillCauchy.eqAt_surface",
+    "GX.CuspFillCauchy.isSmoothCauchySurface_surface",
+    "GX.CuspFillCauchy.eqAt_hyperboloid",
+    "GX.CuspFillCauchy.exists_level_four_capped"
+   ],
+   "hypotheses": [
+    {
+     "paper": "Γ∖S is τ = r/2 + κ²/2r in each tube",
+     "here": "proved",
+     "note": "exists_cuspFamily; for a general flat B it is the hypothesis hgr of exists_capped"
+    },
+    {
+     "paper": "smooth, space-like",
+     "here": "carried on S",
+     "note": "EqAt ⊤ S x for x ∈ S: near x, S is the zero set of a C^∞ function whose differential has a space-like kernel. Met by ℋ (eqAt_hyperboloid) and by S_κ, f of class C^∞ on ℋ (eqAt_kappa, compiled_probe steps_4_6_10_11 of AUDIT-1 of T-btz-surj-kappa-surface: drop its clause fderiv ≠ 0)"
+    },
+    {
+     "paper": "Γ∖S compact off the tubes",
+     "here": "hypothesis, last clause only",
+     "note": "K ⊆ S compact, ρ i < r₀ i, every x ∈ S has γ ∈ Γ with γx ∈ K or γx in the cusp part of radius ρ i. ρ < r₀ loses nothing, S being closed (by hand); in isCompact_capped, for a general B, ρ < R is needed: B one blunt tube, S its graph, K empty, ρ = R, gives an open disc (by hand)"
+    },
+    {
+     "paper": "finitely many cusps",
+     "here": "[Finite ι]",
+     "note": "also for the Cauchy property (locally finite spears)"
+    },
+    {
+     "paper": "a_j",
+     "here": "a_j ≤ κ_j²/2R_j in exists_capped",
+     "note": "an equality for the tubes of exists_cuspFamily"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "None on the paper. On the roadmap block: « for R′ < R, R′ ≤ κ, κ²/2R < v < κ²/2R′ » is right, but not enough by itself: v must also be under the point where a Cauchy surface of M meets the line, for the lemma of the caps (hcov). exists_capped chooses v so."
+   ],
+   "questions": []
+  }
+ ],
+ "interface": {
+  "exists_fill_cauchyCompact": {
+   "from": [
+    "CCAction Γ S",
+    "IsQuotProj Γ pr, pr : domOpens S → B, B : FlatSpacetime.{0} 2",
+    "∀ x ∈ S, EqAt ⊤ S x",
+    "IsCusp Γ S (p i) (u i) (κ i) (r₀ i) (c i), i : ι, Finite ι",
+    "Pairwise: for γ ∈ Γ, γ • cuspPart i is disjoint from cuspPart i'"
+   ],
+   "gives": [
+    "l, g, 𝒯 : CuspFamily B ι with g i • 0 = p i, linOf (g i) u₀ = l i • u i, c i = g i btzHol 0 (±2π) (g i)⁻¹, 𝒯.R i = l i * r₀ i, 𝒯.a i = κ i²/(2 l i r₀ i), and 𝒯.φ i (τ, r, θ) = pr (g i 𝒟₀(τ, r, θ))",
+    "a filling M, D, E : IsSpacetime D, globally hyperbolic, IsEManifold M {0}, range E.incl = Reg M, connected, L : ι ≃ SingLine M with (L j).1 = E.line j",
+    "for EVERY filling M of 𝒯 with IsSpacetime D: for every ε > 0 the caps T i and the surface S₁, smooth space-like Cauchy, IsSurface ∞, one point on each line, the graph of T i in the i-th full tube, Γ∖S off the tubes",
+    "for EVERY filling: ∀ K ρ, K ⊆ S, IsCompact K, ρ i < r₀ i, covering, then IsSmoothCauchyCompact D (.weak gives IsCauchyCompact)"
+   ]
+  },
+  "singular_structure_on_B": "CuspFill.flatStr B (letI in the statements)",
+  "step_7": "Everything was compiled in the draft LevelFourSix.lean, now GX/BTZ/LevelFourInstance.lean, namespace GX.LevelFour: exists_six_cusps with the matrices, exists_isInt, exists_reduced (ModularGroup.exists_smul_mem_fd), exists_class (classes modulo 4, decide +kernel), exists_compact_rest, and exists_level_four_cauchyCompact: M connected, globally hyperbolic, E_0, six BTZ lines, IsSmoothCauchyCompact. Left to step 7: to read it, its docstring as a library file, the notes in the five files that disclose that there is no such manifold, and the optional second part (a Marking).",
+  "step_11": "isCusp_kappa / isCusp_of_pairing, disjoint_cuspPart_kappa (AUDIT-1 of T-btz-surj-cusp-tube, part B), eqAt_kappa; the covering from step 9. reg(M) = B and the loops around the lines are in GX.CuspFill (range_incl_eq_reg, exists_isLoopAround)"
+ },
+ "taken_over_and_read": [
+  "exists_cuspFamily, toReg: AUDIT-1 of T-btz-surj-cusp-tube, part A, unchanged",
+  "EqAt, eqAt_surface, eqAt_hyperboloid, isSmoothCauchySurface_surface: AUDIT-1 of T-btz-surj-domain-quotient, unchanged but for the name of the projection; ccAction_of_param not taken",
+  "compiled_probe.step6 of AUDIT-1 of T-btz-cauchy-step2-surface (isSmoothCauchyCompact_of_spears): read, NOT put in the file. exists_capped was already proved from the same four lemmas (CapFamily, isCauchySurface_cap, isSpacelikeSurface_cap, isSurface_cap) and says more: the surface is a smooth graph over the whole disc in each full tube. It stays of use if other spears are wanted"
+ ],
+ "instances": [
+  "exists_level_four_capped (in the file): one cusp of level 4 filled, the capped surface a smooth Cauchy surface that meets the line; every hypothesis but the compactness of the rest",
+  "exists_level_four_cauchyCompact (in GX/BTZ/LevelFourInstance.lean, 0 sorry, standard axioms): all the hypotheses at once, six cusps, ρ = 1/2, r₀ = 1"
+ ],
+ "not_proved": [
+  "the compactness of the rest in general (step 9)",
+  "S₁ connected, M homeomorphic to Σ × ℝ",
+  "M Cauchy-maximal (step 12)"
+ ],
+ "extra_decls": [
+  "GX.CuspFillCauchy.contDiffAt_prof",
+  "GX.CuspFillCauchy.ds2_prof",
+  "GX.CuspFillCauchy.tendsto_prof",
+  "GX.CuspFillCauchy.lt_prof",
+  "GX.CuspFillCauchy.mem_tube_iff",
+  "GX.CuspFillCauchy.isInner",
+  "GX.CuspFillCauchy.full_mem_iff",
+  "GX.CuspFillCauchy.isCompact_part",
+  "GX.CuspFillCauchy.EqAt.smul",
+  "GX.CuspFillCauchy.isSpacelikeSurface_surface"
+ ],
+ "kb_proposals": [
+  "To use GX.EGeZeroCaps.isCauchySurface_cap in a filling, take the vertices of the spears under the points where some Cauchy surface of M meets the lines (exists_isCauchySurface): that is hcov.",
+  "`until ! pgrep -f \"lake build\"` in a shell matches the shell itself and never ends: use `pgrep -x lake` or the pattern `[l]ake build`."
+ ],
+ "notes": "One incident: a waiting loop of mine matched its own command line and stays in the background until its limit of 30 minutes; no process was killed. Until then `pgrep -f \"lake build\"` shows one false match. The module was built once, no other build of the package running."
+}

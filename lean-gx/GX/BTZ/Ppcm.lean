@@ -4,8 +4,9 @@ import GX.BTZ.PpcmHausdorff
 # btz § 5.2: the minimal common over-BTZ-extension `M₁ ∨ M₂`, assembled, for `𝔼₀`-manifolds
 
 Target `T-btz-ppcm` (`roadmap/roadmap.toml`). `papers/btz/legacy/labeled/BTZ_1.tex`.
-The row is not marked: `𝔼₀`-manifolds only (T-btz-scope), and `M₁` connected is added (as in
-`GX.PpcmHausdorff`, whose Hausdorff theorem this file assembles).
+The row is not marked here: `𝔼₀`-manifolds only, and `M₁` connected is added (as in
+`GX.PpcmHausdorff`, whose Hausdorff theorem this file assembles). As printed, for every
+`𝔼_{≥0}`-manifold and by another proof, it is in `GX/BTZ/EGeZeroPgcdPpcm.lean`.
 
 * `btzprop:ppcm` — `BTZ_1.tex:1415` (proof l.1422–1520) — `GX.Ppcm.btz_ppcm` (the assembly:
   a globally hyperbolic common over-BTZ-extension, minimal, unique up to equivalence),
@@ -557,7 +558,7 @@ theorem equivalent_ppcm_of_isOrderMinimalGH (hi : IsBTZEmbedding i) (hj : IsBTZE
   obtain ⟨φ, hφ, hinj⟩ := ppcm_isMinimal hi hj hG₁ hG₂ Y
   exact ⟨φ, hφ, hY _ (globallyHyperbolic_ppcm hi hj hG₁ hG₂) φ hφ hinj⟩
 
-/-- **`btzprop:ppcm`** (unmarked: `𝔼₀` only, `M₁` connected added) (`BTZ_1.tex:1415–1420`): two
+/-- `btzprop:ppcm` (unmarked here: `𝔼₀` only, `M₁` connected added) (`BTZ_1.tex:1415–1420`): two
 globally hyperbolic BTZ-extensions `M₀ → M₁`, `M₀ → M₂` have a globally hyperbolic common
 over-BTZ-extension, minimal among all common over-BTZ-extensions, and unique up to equivalence
 among the globally hyperbolic minimal ones. `M₀` need not be globally hyperbolic. -/

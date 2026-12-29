@@ -45,7 +45,8 @@ contradiction. So `Σ` is acausal in `M̄`, a Cauchy surface of `M`, and a Cauch
 * « Space-like » at a massive point of `Σ`: nothing is asked (DEC-365 (c)); the last clause carries any condition there from `Σ` to `Σ*`.
 * The carriers of `M` and of the extensions are in `Type`, as in `IsCauchyMaximal`.
 * `exists_instance` has a massive point and a BTZ point on `Σ`, and is not connected; `exists_instance_connected` is connected, with a BTZ point, not claimed to have
-  a massive one. No instance has infinitely many BTZ lines.
+  a massive one. No instance here has infinitely many BTZ lines: see
+  `GX.EGeZeroConservation.exists_instance_infinite`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.
 -/

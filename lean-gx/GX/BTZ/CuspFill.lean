@@ -49,13 +49,14 @@ fixed point `y_i` a little after `U_i`, and `τ − r/2` does not decrease: `y_i
 
 ## SCOPE (disclosed)
 
-* That a given `B` has such tubes is step 4, T-btz-surj-cusp-tube. That `M` is Cauchy-compact is step 6, T-btz-surj-fill-cauchy.
+* That a given `B` has such tubes is `GX/BTZ/CuspTube.lean`. That `M` is Cauchy-compact, when the rest of `B` allows it, is
+  `GX.CuspFillCauchy.exists_fill_cauchyCompact`.
 * `B` is flat. With massive particles in `B` the gluing holds (`exists_filling` asks only that `B` has no BTZ point); `exists_top` is not proved then.
 * The lines of `M` are the open half-lines `τ > a_j`: `M` need not be BTZ-maximal, and a filling of `reg(𝔼₀)` is not `𝔼₀` but `𝔼₀` without a closed half-line (`fillingE0`).
 * `B`, `ι` and `M` are in `Type`.
 * Fillings are not compared: that two fillings of one family are isomorphic is not proved.
 * Instances: `exists_instance_one`, `B = reg(𝔼₀)`, connected, one cusp; `exists_instance_two`, two cusps, `B` not connected. An instance with a compact Cauchy
-  surface is step 7, T-btz-cauchy-compact-instance.
+  surface, six cusps, is `GX.LevelFour.exists_level_four_filling`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.
 -/

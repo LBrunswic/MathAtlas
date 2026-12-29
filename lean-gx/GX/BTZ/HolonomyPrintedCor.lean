@@ -37,7 +37,8 @@ Cauchy-complete, by hand: take the part of a Cauchy-maximal `M` below a Cauchy s
 
 * The marking is `GX.HolonomyPrinted.Marking`, a definition; its other sides are in `GX/BTZ/HolonomyPrinted.lean`.
 * `isAdmissible_holonomy_of_isCauchyMaximal`: `M` Cauchy-maximal, and Cauchy-complete or Cauchy-compact.
-* No Lean instance has a marking with `2g − 2 + s > 0`; by hand there is one, see `GX/BTZ/HolonomyPrinted.lean`.
+* No Lean instance has a marking with `2g − 2 + s > 0`; by hand there is one, see `GX/BTZ/HolonomyPrinted.lean`. Cauchy-compact, Cauchy-maximal, with six
+  BTZ lines, no marking being given: `GX.LevelFour.exists_level_four_maximal`.
 * That `φ(M)` is causally convex is written here again: `Causal.IsCauchyEmbedding.rel_iff` has it, in a module that nothing here imports.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.

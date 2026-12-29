@@ -70,10 +70,10 @@ direction and no inverse function theorem is used, except for the regularity.
 * (a) No `f` is built for an admissible holonomy: that is `T-btz-surj-potential`. No instance has both
   a parabolic element and an `f` that is not constant.
 * (b) That a surface group with a puncture is without torsion is a hypothesis of
-  `ccAction_kappa_of_discrete`, not proved here: it is for `T-btz-surj-peripheral`, from
-  `compiled_probe` of `lean-gx/campaign/T-btz-surj-kappa-surface/AUDIT-1.json`.
+  `ccAction_kappa_of_discrete`, not proved here: it is
+  `GX.BTZAdm.IsAdmissible.range_properties` (`GX/BTZ/SurfaceGroupPeripheral.lean`).
 * (c) That `Γ∖S_κ` is a smooth Cauchy surface of `Γ∖D(S_κ)`, `GX.CuspCauchy.IsSmoothCauchySurface`, is
-  not here: it is for `T-btz-surj-fill-cauchy`, from `exists_equation` for `n = ∞`.
+  not here: it follows from `exists_equation` for `n = ∞`, by `GX.CuspFillCauchy.isSmoothCauchySurface_surface`.
 * (d) `κ > √2C` is not shown to be necessary. By hand it is so for the tangent vectors at one point:
   `df(n) = C(x − n)/√2`, `n` unit, is allowed by the bound, and `κn + df(n)` is light-like for `κ = √2C`.
 

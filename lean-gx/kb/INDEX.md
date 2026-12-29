@@ -1448,3 +1448,6 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1443](entries/1443-the-tube-of-a-cusp-of-an-invariant-surfa.md) | pattern | The tube of a cusp of an invariant surface, in the domain of dependence and in the quotient: GX.CuspTube |
 | [1444](entries/1444-the-marked-surface-group-with-punctures.md) | pattern | The marked surface group with punctures and the sense of its peripheral elements: GX.BTZAdm.SurfaceGroup, GX.BTZAdm.TurnsDirect |
 | [1445](entries/1445-a-cusp-of-a-smooth-cauchy-surface-replac.md) | pattern | A cusp of a smooth Cauchy surface replaced by a cap in each of infinitely many spears: GX.EGeZeroCaps; and M₂ = M₁, GX.EGeZeroConservation |
+| [1446](entries/1446-the-filled-manifold-of-d-s-is-cauchy-com.md) | pattern | The filled manifold of Γ∖D(S) is Cauchy-compact, GX.CuspFillCauchy; a Cauchy-compact E₀-manifold with six BTZ lines, GX.LevelFour |
+| [1447](entries/1447-finitely-many-triangles-cover-modulo-a-g.md) | pattern | Finitely many triangles cover ℋ modulo a group: count them with signs (GX.SignedCount) |
+| [1448](entries/1448-the-cusps-of-an-admissible-representatio.md) | pattern | The cusps of an admissible representation: stabilizers, orbits of null vectors, horoballs, covering (GX.CuspOrbits, GX.CuspCover) |
