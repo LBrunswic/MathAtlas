@@ -1,0 +1,158 @@
+#!/usr/bin/env python3
+"""The gate of the lecture notes (lectures/<course>/, style in lectures/STYLE.md).
+
+    python3 tools/lecture.py check lectures/ett     # exit 1 on any failure
+    python3 tools/lecture.py names lectures/ett     # statement -> Lean files, for the auditor
+
+What it refuses:
+  - a theorem, proposition, lemma or corollary with none of \\lean{...}, \\scaffold{...}{OQ-n}, \\admitted{...};
+  - a \\lean name which no strict file of lean-causal or lean-lorentz declares under that full name, or
+    whose file contains a `sorry`;
+  - a \\scaffold name declared nowhere, or already strict, or a question which is not OPEN;
+  - a \\question{OQ-n} which is not OPEN in registers/DECISIONS.md: an answered question leaves the notes;
+  - an exercise without a solution, a solution without its exercise;
+  - a run of twelve words shared with papers/<paper>/legacy/orig (tools/no_legacy_prose.py).
+It does not judge that the Lean says what the notes say: an auditor does, statement by statement.
+"""
+import glob, os, re, sys, tomllib
+
+HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(HUB, "tools"))
+import ledger            # declared_names, strip_lean_comments
+import no_legacy_prose   # normalise, shingles
+
+STATEMENTS = ("theorem", "proposition", "lemma", "corollary")
+STRICT = {"lean-causal": "Causal", "lean-lorentz": "Lorentz"}
+SCAFFOLD = {"lean-causal": "scaffold/CausalScaffold", "lean-lorentz": "scaffold/LorentzScaffold"}
+
+
+def sources(table):
+    out = {}
+    for root, sub in table.items():
+        base = os.path.join(HUB, root, sub)
+        for d, _, names in os.walk(base):
+            for n in names:
+                if n.endswith(".lean"):
+                    p = os.path.join(d, n)
+                    out[os.path.relpath(p, HUB)] = open(p, encoding="utf-8", errors="replace").read()
+    return out
+
+
+def declares(src, name):
+    word = name.split(".")[-1]
+    return [f for f in sorted(src) if word in src[f] and name in ledger.declared_names(src[f])]
+
+
+def uncomment(t):
+    return re.sub(r"(?<!\\)%.*", "", t)
+
+
+def group(t, i):
+    """The braced group which starts at t[i] == '{', and the index after it."""
+    d, j = 0, i
+    while True:
+        d += {"{": 1, "}": -1}.get(t[j], 0)
+        j += 1
+        if d == 0:
+            return t[i + 1:j - 1], j
+
+
+def macro(t, name, nargs):
+    out = []
+    for m in re.finditer(r"\\%s(?=\{)" % name, t):
+        i, a = m.end(), []
+        for _ in range(nargs):
+            g, i = group(t, i)
+            a.append(g.strip())
+        out.append(a)
+    return out
+
+
+def questions():
+    reg = os.environ.get("LECTURES_REGISTER", os.path.join(HUB, "registers", "DECISIONS.md"))
+    return {m.group(1): m.group(2) for m in
+            re.finditer(r"^\| (OQ-\d+) .*\| *([^|]*?) *\|\s*$", open(reg, encoding="utf-8").read(), re.M)}
+
+
+def statements(files):
+    for f, t in files:
+        for m in re.finditer(r"\\begin\{(%s)\}(.*?)\\end\{\1\}" % "|".join(STATEMENTS), t, re.S):
+            lab = re.search(r"\\label\{([^}]*)\}", m.group(2))
+            yield f, t[:m.start()].count("\n") + 1, m.group(1), lab.group(1) if lab else None, m.group(2)
+
+
+def names_of(body, mac="lean"):
+    k = 1 if mac == "lean" else 2
+    return [(n.strip(), a) for a in macro(body, mac, k) for n in a[0].split(",") if n.strip()]
+
+
+def main(argv):
+    if len(argv) != 2 or argv[0] not in ("check", "names"):
+        print(__doc__); return 2
+    course = os.path.abspath(argv[1])
+    files = [(os.path.basename(p), uncomment(open(p, encoding="utf-8").read()))
+             for p in sorted(glob.glob(os.path.join(course, "[0-9]*.tex")))]
+    if not files:
+        print("lecture: FAIL no chapter in %s" % course); return 1
+    conf = tomllib.load(open(os.path.join(course, "lecture.toml"), "rb"))
+    bad, strict = [], sources(STRICT)
+    scaff, oq, seen, nst = None, questions(), {}, 0
+    for f, ln, env, lab, body in statements(files):
+        nst += 1
+        where = "%s:%d %s %s" % (f, ln, env, lab or "(no label)")
+        if not lab:
+            bad.append(where + ": no \\label")
+        L, S, A = names_of(body), names_of(body, "scaffold"), macro(body, "admitted", 1)
+        if not (L or S or any(a[0] for a in A)):
+            bad.append(where + ": none of \\lean, \\scaffold, \\admitted")
+        for n, _ in L:
+            if n not in seen:
+                seen[n] = declares(strict, n)
+            if not seen[n]:
+                bad.append("%s: no strict file declares %s" % (where, n))
+            for g in seen[n]:
+                if re.search(r"(?<![\w'])sorry(?![\w'])", ledger.strip_lean_comments(strict[g])):
+                    bad.append("%s: %s has a sorry" % (where, g))
+            if argv[0] == "names":
+                print("%s\n    %s  %s" % (where, n, ", ".join(seen[n])))
+        for n, a in S:
+            scaff = scaff if scaff is not None else sources(SCAFFOLD)
+            if declares(strict, n):
+                bad.append("%s: %s is strict now, use \\lean" % (where, n))
+            elif not declares(scaff, n):
+                bad.append("%s: no scaffold file declares %s" % (where, n))
+            if oq.get(a[1]) != "OPEN":
+                bad.append("%s: %s is not an open question" % (where, a[1]))
+    for f, t in files:
+        for (q,) in macro(t, "question", 1):
+            if oq.get(q) != "OPEN":
+                bad.append("%s: \\question{%s} is not an open question (%s)" % (f, q, oq.get(q, "absent")))
+        ex = re.findall(r"\\begin\{exercise\}(?:\[[^\]]*\])?\\label\{([^}]*)\}", t)
+        if len(ex) != t.count(r"\begin{exercise}"):
+            bad.append("%s: an exercise has no \\label" % f)
+        so = [a[0] for a in macro(t, "solution", 1)]
+        for e in sorted(set(ex) ^ set(so)):
+            bad.append("%s: exercise %s: %s" % (f, e, "no solution" if e in ex else "a solution, no exercise"))
+    old = {}
+    for p in conf["papers"]:
+        legacy = glob.glob(os.path.join(HUB, "papers", p, "legacy", "orig", "**", "*.tex"), recursive=True)
+        if not legacy:
+            bad.append("no legacy source for %s: nothing to compare with" % p)
+        for q in legacy:
+            text = open(q, encoding="utf-8", errors="replace").read()
+            old.update(dict.fromkeys(no_legacy_prose.shingles(no_legacy_prose.normalise(text), 12), q))
+    for f, t in files:
+        for s in no_legacy_prose.shingles(no_legacy_prose.normalise(t), 12):
+            if s in old:
+                bad.append("%s: shares « %s » with %s" % (f, " ".join(s), os.path.relpath(old[s], HUB)))
+    for b in bad:
+        print("lecture: FAIL " + b)
+    if bad:
+        return 1
+    print("lecture: %s: %d chapters, %d statements, %d Lean names, all found and strict" %
+          (os.path.relpath(course, HUB), len(files), nst, len(seen)))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

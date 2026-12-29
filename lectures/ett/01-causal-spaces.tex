@@ -1,0 +1,430 @@
+\section{Relations of causality}\label{ch:causal}
+
+The references for this chapter are \cite{BEE,ONe} for the classical theory, \cite{KP} for the point of view of the relations, and
+\cite{CG} for the metrics which are only continuous.
+
+The guiding idea is that everything which the light cones say on the order of the events is contained in two relations, given in every open
+set, and that these relations are determined by what they are in small open sets.
+
+\subsection{Minkowski space, open set by open set}\label{sec:mink}
+
+Let $n\in\N$. The \defn{Minkowski space} $\Mink{n}$ is $\R\times\R^n$, whose points are written $p=(t,x)$: the \emph{time} $t$ and the \emph{position}
+$x$. Its light cones are given by the quadratic form $-dt^2+\norm{dx}^2$. We take as definition the kinematic version, which needs no
+derivative. A \defn[curve!causal]{future causal curve} is the graph $\{(s,x(s)): s\in[a,b]\}$ of a $1$-Lipschitz map $x:[a,b]\to\R^n$, where $a\leq b$: the position
+at time $s$ of a particle which never exceeds the speed $1$. It is a \defn[curve!chronological]{chronological curve} if $a<b$ and if $x$ is $k$-Lipschitz for some
+$k<1$. Its ends are $(a,x(a))$ and $(b,x(b))$. We say \emph{time-like} for what is slower than light, and \emph{light-like} for what goes at the speed $1$: a light-like segment is one whose slope
+$\norm{x(b)-x(a)}/(b-a)$ is $1$.
+
+Let $U$ be an open set of $\Mink n$. For $p,q\in U$, we write
+\begin{itemize}
+\item $p\leq_U q$ if there is a future causal curve from $p$ to $q$ contained in $U$;
+\item $p\ll_U q$ if there is a chronological curve from $p$ to $q$ contained in $U$.
+\end{itemize}
+When $U$ is the whole space, these relations are given by the usual cones.
+
+\begin{proposition}\label{prop:mink-global}\lean{Causal.minkowski_le_top_iff, Causal.minkowski_lt_top_iff}
+Let $p=(t,x)$ and $q=(t',x')$ be two points of $\Mink n$. Then $p\leq_{\Mink n}q$ if and only if $\norm{x'-x}\leq t'-t$, and
+$p\ll_{\Mink n}q$ if and only if $\norm{x'-x}<t'-t$.
+\end{proposition}
+\begin{proof}
+If $p\leq q$, the position moves by at most $t'-t$ during the time $t'-t$, since it is a $1$-Lipschitz function of the time. If $p\ll q$, it
+moves by at most $k(t'-t)$ with $k<1$ and $t'-t>0$, which is less than $t'-t$. Conversely, if $t=t'$ and $\norm{x'-x}\leq t'-t$ then $p=q$ and the curve reduced to
+a point is suitable. If $t<t'$, the segment from $p$ to $q$ is the graph of an affine map whose Lipschitz constant is $\norm{x'-x}/(t'-t)$.
+\end{proof}
+
+In a smaller open set the segment may be forbidden. In $\Mink 1$, let us remove a wall $\{1\}\times[-2,2]$, and let $U$ be what is left (see the
+figure below). Let $p=(0,0)$ and $q=(2,0)$. We have $p\ll_{\Mink 1}q$. But a causal curve from $p$ has a position in $[-1,1]$ at the time $1$, where it
+meets the wall. Therefore $p\not\leq_U q$, although $p$ and $q$ are in $U$ and $U$ is connected. The relation $\leq_U$ is thus not the restriction to $U$ of the relation of the whole
+space: \emph{it is not one relation that we have to study, but one for each open set.}
+
+\begin{lecfigure}[A wall which separates $q$ from $p$; the causal future of $p$ behind a shorter wall.]
+\begin{tikzpicture}[scale=0.95]
+\begin{scope}
+\fill[blue!8] (0,0)--(-1,1)--(1,1)--cycle;
+\draw[dashed,gray] (0,0)--(-2.3,2.3) (0,0)--(2.3,2.3);
+\draw[line width=2.2pt] (-2,1)--(2,1);
+\fill (0,0) circle(1.6pt) node[below]{$p$}; \fill (0,2) circle(1.6pt) node[above]{$q$};
+\draw[-{Stealth}] (-3,-0.2)--(-3,2.4) node[left]{$t$}; \node at (2.35,1){$1$};
+\end{scope}
+\begin{scope}[xshift=7.2cm]
+\fill[blue!8] (0,0)--(-1,1)--(-2.3,2.3)--(2.3,2.3)--(1,1)--cycle;
+\fill[white] (-0.5,1)--(0,1.5)--(0.5,1)--cycle;
+\draw[dashed,gray] (0,0)--(-2.3,2.3) (0,0)--(2.3,2.3);
+\draw[dotted,thick] (-0.5,1)--(0,1.5)--(0.5,1);
+\draw[line width=2.2pt] (-0.5,1)--(0.5,1);
+\fill (0,0) circle(1.6pt) node[below]{$p$};
+\node at (1.35,2.0){$J^{+}_{V}(p)$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+These relations have five properties, on which the rest of the chapter is built.
+
+\begin{proposition}\label{prop:mink-five}\lean{Causal.minkowski, Causal.minkowskiPre_glues, Causal.minkowski_pushUp}
+Let $U$ be an open set of $\Mink n$.
+\begin{assertions}
+\item The relation $\leq_U$ is reflexive and transitive on $U$. The relation $\ll_U$ is transitive, and $p\ll_U q$ implies $p\leq_U q$.
+\item For every $p\in U$, the sets $\{q:p\ll_Uq\}$ and $\{q:q\ll_Up\}$ are open.
+\item If $V$ is an open set contained in $U$, then $p\leq_V q$ implies $p\leq_U q$, and $p\ll_V q$ implies $p\ll_U q$.
+\item Let $(O_i)_{i\in I}$ be a cover of $U$ by open sets. If $p\leq_U q$, there is a chain $p=p_0,\dots,p_N=q$ such that for every $k$ there is $i\in I$ with
+$p_{k-1}\leq_{U\cap O_i}p_k$. The same holds with $\ll$ for $\leq$.
+\item If $p\leq_U q$ and $q\ll_U r$, then $p\ll_U r$. If $p\ll_U q$ and $q\leq_U r$, then $p\ll_U r$.
+\end{assertions}
+\end{proposition}
+
+The assertion (5) says that a signal which goes slower than light on a part of its way, however short, can be replaced by one which always goes
+slower than light. It is called the \defn[push-up]{push-up property}\footnote{The point $r$, on the light cone of $q$ or above it, is pushed up above the
+cone of $p$.}. The assertion (4) says that a relation can be cut into small ones.
+
+\begin{proof}
+(1) and (3) are clear, as we may put two curves end to end: if one is $k$-Lipschitz and the other $k'$-Lipschitz, the result is
+$\max(k,k')$-Lipschitz.
+
+(5) Under either hypothesis there is a future causal curve in $U$ from $p$ to $r$, the graph of a $1$-Lipschitz map $x:[a,b]\to\R^n$ which is
+$k$-Lipschitz for some $k<1$ on an interval which is not reduced to a point. Hence $\norm{x(b)-x(a)}<b-a$. Let $\ell:[a,b]\to\R^n$ be the affine map which has the
+values of $x$ at $a$ and $b$; it is $m$-Lipschitz for some $m<1$. For $\varepsilon\in\,]0,1]$, the map $x_\varepsilon=(1-\varepsilon)x+\varepsilon\ell$ is
+$(1-\varepsilon+\varepsilon m)$-Lipschitz, with $1-\varepsilon+\varepsilon m<1$, and it has the same values as $x$ at $a$ and $b$. When $\varepsilon$ tends to $0$, it tends to $x$ uniformly.
+As the graph of $x$ is compact and $U$ is open, the graph of $x_\varepsilon$ is contained in $U$ for $\varepsilon$ small enough, and $p\ll_U r$.
+
+(2) Let $x:[a,b]\to\R^n$ be a $k$-Lipschitz map, with $a<b$ and $k<1$, whose graph is in $U$ and goes from $p$ to $q$. Let $B$ be an open ball of centre $q$ contained in $U$, and let
+$s\in\,]a,b[$ be such that $m=(s,x(s))$ is in $B$. We have $m\ll_{\Mink n}q$, hence by Proposition \ref{prop:mink-global} $m\ll_{\Mink n}q'$ for every $q'$ close to $q$. If moreover
+$q'\in B$, the segment from $m$ to $q'$ is in $B$, as $B$ is convex. Hence $p\ll_U m\ll_U q'$. The case of the past is similar.
+
+(4) Let $\gamma:s\mapsto(s,x(s))$ be the curve from $p$ to $q$ in $U$, defined on $[a,b]$. If $a=b$ then $p=q$, and the chain $p,p$ is suitable. Otherwise the open sets
+$\gamma^{-1}(O_i)$ cover the compact interval $[a,b]$. By the lemma of Lebesgue, there is a subdivision $a=s_0<s_1<\dots<s_N=b$ such that each $\gamma([s_{k-1},s_k])$ is contained in one of
+the $U\cap O_i$. The points $p_k=\gamma(s_k)$ form the chain we want.
+\end{proof}
+
+\begin{caution} The assertion (2) concerns the relation $\ll$ only. The sets $\{q:p\leq_Uq\}$ are not open, since $p$ is on their boundary, and they need not be closed. In the open set $U=\Mink1\wo\{(1,1)\}$, the point
+$(2,2)$ is a limit of points $q$ with $(0,0)\leq_Uq$, for instance $q=(2+\varepsilon,2)$. But the only causal curve of $\Mink1$ from $(0,0)$ to $(2,2)$ is the segment, which contains the point removed.
+\end{caution}
+
+\subsection{Causalities}\label{sec:causality}
+
+Proposition \ref{prop:mink-five} was proved with curves, but its statement does not mention them. We now forget the curves, and keep the first four assertions.
+The fifth one is not kept, and this is a choice: we shall see in Section \ref{sec:pushup} what is lost, and what is gained.
+
+Let $M$ be a topological space. Consider, for each open set $U$ of $M$, two relations $\leq_U$ and $\ll_U$ on $U$. We say that the family $(\leq_U,\ll_U)_U$ is a \defn{causality} on $M$ if
+\begin{itemize}
+\item (\emph{order}) for every open set $U$, the relation $\leq_U$ is reflexive and transitive, the relation $\ll_U$ is transitive, and $x\ll_U y$ implies $x\leq_U y$;
+\item (\emph{openness}) for every open set $U$ and every $x\in U$, the sets $\{y:x\ll_U y\}$ and $\{y:y\ll_Ux\}$ are open;
+\item (\emph{monotonicity}) for all open sets $V\subset U$ and all $x,y\in V$, if $x\leq_V y$ then $x\leq_U y$, and if $x\ll_V y$ then $x\ll_U y$;
+\item (\emph{gluing}) for every open set $U$, every cover $(O_i)_{i\in I}$ of $U$ by open sets and all $x,y\in U$, if $x\leq_U y$ there is a chain from $x$ to $y$ whose steps are of
+the form $z\leq_{U\cap O_i}z'$ with $i\in I$; and if $x\ll_U y$ there is a chain from $x$ to $y$ whose steps are of the form $z\ll_{U\cap O_i}z'$ with $i\in I$.
+\end{itemize}
+We read $x\leq_U y$ as « $x$ is in the \defn[past!causal]{causal past} of $y$ in $U$ », and $x\ll_U y$ as « $x$ is in the \defn[past!chronological]{chronological past} of $y$ in $U$ ». When $U=M$ we write $\leq$ and $\ll$.
+A \defn{topological spacetime} is a Hausdorff topological space, whose topology has a countable basis, endowed with a causality.\footnote{These two conditions on the topology are those of the definition of
+a manifold. In this chapter we only use that the points are closed, and we shall say when. The countable basis will be needed in the chapter on time functions.}
+
+The first three axioms are the ones which everybody would write. The last one is the axiom which makes the theory local. Together with monotonicity and transitivity, it says that the relations of $U$ are exactly the
+chains of relations of the $U\cap O_i$, for any cover of $U$, however fine.\footnote{In the language of sheaves: to an open set $U$ is associated the set $U$ with its two relations, and to an inclusion the inclusion. This is a covariant
+functor, and the axiom says that it sends a union to the colimit of the pieces: it is a cosheaf, with values in the category of the sets endowed with two such relations.}
+
+For a subset $A$ of an open set $U$, we denote by
+$$\Jp U(A)=\{y\in U:\exists\,x\in A,\ x\leq_Uy\},\qquad \Ip U(A)=\{y\in U:\exists\,x\in A,\ x\ll_Uy\}$$
+its \defn[future!causal]{causal future} and its \defn[future!chronological]{chronological future} in $U$, and by $\Jm U(A)$ and $\Ii U(A)$ its causal past and its chronological past, defined in the same way. We write $\Jp U(x)$ for $\Jp U(\{x\})$. The axioms of order give
+$$A\subset \Jp U(A)=\Jp U(\Jp U(A)),\qquad \Ip U(\Ip U(A))\subset\Ip U(A)\subset \Jp U(A),$$
+and $\Ip U(A)$, a union of open sets, is open; it is therefore contained in $\Int\Jp U(A)$.
+
+\begin{remarks} (i) The relation $\ll_U$ is not asked to be reflexive, and usually $x\not\ll x$: in Minkowski space a point is not in its own chronological future. It may also happen that $\Ip U(x)$ or $\Ii U(x)$ is empty. We shall meet
+in Chapter 7 a flat spacetime where $\Ii{}(x)=\varnothing$ for all the points $x$ of a line, and where these points have however a causal past.
+
+(ii) \defn[time reversal]{Time reversal}. If $(\leq_U,\ll_U)_U$ is a causality, so is the family of the opposite relations. Each statement on the future is thus also a statement on the past, and we shall prove only one of the two.
+
+(iii) If $W$ is an open set of $M$, the relations $(\leq_U,\ll_U)_{U\subset W}$ form a causality on the space $W$, which we call the \emph{induced} causality.
+\end{remarks}
+
+The gluing axiom has a first consequence: to know a causality, it suffices to know it in small open sets.
+
+\begin{proposition}\label{prop:local-determined}\lean{Causal.eq_of_agreeOn_locally}
+Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets. Two causalities on $M$ which induce the same causality on each $O_i$ are equal.
+\end{proposition}
+\begin{proof} Let $(\leq_U,\ll_U)_U$ and $(\leq'_U,\ll'_U)_U$ be these causalities, $U$ an open set, and $x,y\in U$ with $x\leq_Uy$. By the gluing axiom, there is a chain from $x$ to $y$ whose steps are of the
+form $z\leq_{U\cap O_i}z'$. As $U\cap O_i$ is an open set contained in $O_i$, we also have $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and $x\leq'_Uy$ by transitivity. The proof for $\ll$ is the same.
+\end{proof}
+
+Conversely, a causality can be constructed by pieces. This is the way in which the flat spacetimes with particles will be obtained: they are glued from pieces
+of a few model spaces, and the following theorem gives them a causality without any further work.
+
+\begin{theorem}[Gluing of causalities]\label{thm:gluing}\lean{Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}
+Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets. For each $i\in I$, let $\mathscr C_i$ be a causality on $O_i$. Assume that for all $i,j\in I$, the causalities $\mathscr C_i$ and $\mathscr C_j$ induce the same causality on
+$O_i\cap O_j$. Then there is one and only one causality on $M$ which induces $\mathscr C_i$ on $O_i$ for every $i\in I$.
+\end{theorem}
+
+\begin{remarks} (i) In the case of a manifold with a Lorentzian metric, this theorem says that the causality of the metric is the one obtained by gluing the causalities of small balls. It contains nothing on the curves: these have not
+been defined yet for a general causality, and will be in Chapter 2.
+
+(ii) The hypothesis can itself be checked locally: by Proposition \ref{prop:local-determined}, applied to the space $O_i\cap O_j$, it is enough that each point of $O_i\cap O_j$ has an open neighbourhood on which
+$\mathscr C_i$ and $\mathscr C_j$ induce the same causality.
+\end{remarks}
+
+\begin{proof} The uniqueness is Proposition \ref{prop:local-determined}. Let us denote by $\leq^i$ and $\ll^i$ the relations of $\mathscr C_i$. The gluing axiom leaves no choice: for $U$ open and $x,y\in U$, we set $x\leq_Uy$ if there is a chain from $x$ to $y$
+whose steps are of the form $z\leq^i_{U\cap O_i}z'$ with $i\in I$, and we define $\ll_U$ in the same way with $\ll^i$.
+
+\emph{Order and monotonicity.} The relation $\leq_U$ is reflexive because each point of $U$ is in some $O_i$, and chains can be put end to end. The other properties hold for the steps, by the axioms for the $\mathscr C_i$, and hence for the chains.
+
+\emph{Openness.} Let $y$ be such that $x\ll_Uy$, and let $z\ll^i_{U\cap O_i}y$ be the last step of a chain from $x$ to $y$. For all the points $y'$ of the set $\{y':z\ll^i_{U\cap O_i}y'\}$, we have $x\ll_Uy'$, with the same chain up to $z$. This set is
+an open set of $O_i$, hence of $M$, and it contains $y$. The case of the past is similar.
+
+\emph{The causality induced on $O_j$ is $\mathscr C_j$.} Let $U$ be an open set contained in $O_j$. A relation $x\leq^j_Uy$ is a chain with one step. Conversely, let $z\leq^i_{U\cap O_i}z'$ be a step. The open set $U\cap O_i$ is contained in $O_i\cap O_j$,
+on which the causalities $\mathscr C_i$ and $\mathscr C_j$ agree. Hence $z\leq^j_{U\cap O_i}z'$, and $z\leq^j_Uz'$ by monotonicity. By transitivity a chain from $x$ to $y$ gives $x\leq^j_Uy$. The proof for $\ll$ is the same.
+
+\emph{Gluing.} Let $U$ be an open set and $(W_a)_{a\in A}$ a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$, applied to the open set $U\cap O_i$ and to its cover by the $W_a\cap O_i$, gives a chain
+from $z$ to $z'$ whose steps are of the form $w\leq^i_{U\cap O_i\cap W_a}w'$, and each of them is a relation $w\leq_{U\cap W_a}w'$. The proof for $\ll$ is the same.
+\end{proof}
+
+\subsection{Examples}\label{sec:examples}
+
+\begin{examples} (1) By the assertions (1) to (4) of Proposition \ref{prop:mink-five}, Minkowski space is a topological spacetime. So is each of its open sets.
+
+(2) \emph{Three causalities on the line.} On $M=\R$, let us write $x\leq_Uy$ if $x\leq y$ and $[x,y]\subset U$, and $x\ll_Uy$ if $x<y$ and $[x,y]\subset U$. This is the \defn[line!time-like]{time-like line}, that is $\Mink0$.
+With the same $\leq_U$, and with $\ll_U$ empty for every $U$, we obtain the \defn[line!light-like]{light-like line}: a signal can only be sent at the speed of light. Lastly, if $x\leq_Uy$ means $x=y$, and $\ll_U$ is empty, we obtain the \defn[line!space-like]{space-like line}, in which nothing
+influences anything. In each case the gluing axiom follows from the compactness of $[x,y]$, as in the proof of the assertion (4) of Proposition \ref{prop:mink-five}.
+
+(3) \emph{Galileo's spacetime.} Let $n\geq1$. In classical mechanics the speed is not bounded, and an event can influence all the events which come later. On $\R\times\R^n$ we would therefore like to write $(t,x)\ll(t',x')$ if $t<t'$. But what should $\ll_U$ be in
+an open set $U$? One could think of
+\begin{equation}\label{eq:galileo-wrong}
+(t,x)\ll_U(t',x')\ \text{ if } t<t' \text{ and if the two points are in the same connected component of }U,
+\end{equation}
+and $p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is not a causality. For $n=1$, let us remove from the plane a bell: its top $\{1\}\times[-1,1]$, and its sides $[0,1]\times\{-1\}$ and $[0,1]\times\{1\}$. Let $U$ be what is left, $p=(\frac12,0)$, under the bell, and $q=(2,0)$, above it (see the figure below).
+The open set $U$ is connected, because one can go out from below. Hence $p\ll_Uq$ in the sense of \eqref{eq:galileo-wrong}. But one has to go back in time for that. More precisely, let us cover $U$ by $O_1=\{t>\frac14\}$ and
+$O_2=\{t<\frac12\}$. A chain from $p$ whose steps are in $U\cap O_1$ or in $U\cap O_2$ begins in $U\cap O_1$, as $p\notin O_2$. The connected component of $p$ in $U\cap O_1$ is $\{t>\frac14\}$ under the bell, so the next point is under the bell too, at a time larger than $\frac12$, hence not in $O_2$, and
+so on: the chain never leaves the bell, and the gluing axiom is not satisfied.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.35]
+\fill[blue!8] (-1,0.25) rectangle (1,1);
+\draw[line width=2.2pt] (-1,0)--(-1,1)--(1,1)--(1,0);
+\draw[gray,dashed] (-2.4,0.25)--(2.4,0.25) node[right,yshift=-3pt]{$t=\frac14$};
+\draw[gray,dashed] (-2.4,0.5)--(2.4,0.5) node[right,yshift=4pt]{$t=\frac12$};
+\fill (0,0.5) circle(1.3pt) node[above]{$p$}; \fill (0,1.7) circle(1.3pt) node[above]{$q$};
+\draw[-{Stealth},thick,red!70!black] (0.06,0.46) .. controls (0.3,-0.75) and (1.7,-0.75) .. (1.6,0.7) .. controls (1.55,1.4) and (0.9,1.75) .. (0.1,1.7);
+\draw[-{Stealth}] (-2.8,-0.4)--(-2.8,1.9) node[left]{$t$};
+\end{tikzpicture}\par\smallskip{\small To go from $p$ to $q$ without crossing the bell, one has to go back in time.}
+\end{center}
+
+The gluing axiom also tells how to correct the definition: we have to be able to follow the influence step by step. We write $p\ll_Uq$ if there is a continuous curve in $U$ from $p$ to $q$ along which the time is strictly increasing, and
+$p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is a causality, which we call \defn{Galileo's spacetime}. In a convex open set, it is given by \eqref{eq:galileo-wrong}.
+\end{examples}
+
+Let us give a statement for this last example, as we shall come back to it in Chapter 3, where it will be a spacetime with a universal clock in which no small neighbourhood of a point contains all the causal ways between any two of its points.
+
+\begin{proposition}\label{prop:galileo}\lean{Causal.galileoCurve, Causal.galileoCurve_lt_iff_galileo_of_convex, Causal.GluingModels.galileo_not_minimal, Causal.galileo_not_glues}
+Let $n\geq 1$.
+\begin{assertions}
+\item The relations of Galileo's spacetime form a causality on $\R\times\R^n$.
+\item If $U$ is a convex open set, then $p\ll_Uq$ in Galileo's spacetime if and only if $p,q\in U$ and the time of $p$ is less than the time of $q$.
+\item The relations \eqref{eq:galileo-wrong} do not form a causality.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Order and monotonicity are clear, and the gluing axiom is obtained by a subdivision, as for Minkowski space. For the openness, let $\gamma$ be a curve in $U$ from $p$ to $q$ with increasing time, and $B\subset U$ an open ball of centre $q$. Let $m$ be a point of $\gamma$ in $B$, other than $q$.
+If $q'\in B$ has a time larger than that of $m$, we go from $m$ to $q'$ by the segment. These points $q'$ form a neighbourhood of $q$.
+
+(2) If $p$ and $q$ are in $U$, the segment from $p$ to $q$ is in $U$, and the time is increasing along it. The converse is clear.
+
+(3) We have seen it for $n=1$. For $n\geq2$, we replace the position $x\in\R$ by the first coordinate of $x\in\R^n$ in the definition of the bell, and the same argument applies.
+\end{proof}
+
+\subsection{Push-up and causal plainness}\label{sec:pushup}
+
+The axioms do not say how the relations $\leq$ and $\ll$ compose. In Minkowski space, we have seen that a causal curve which is not everywhere light-like can be made chronological. This has two consequences of a different nature: one is on the relations, the other on the topology. We
+say that a spacetime $M$
+\begin{itemize}
+\item has the \defn[push-up]{push-up property} if for every open set $U$ and all $x,y,z\in U$, the relations $x\leq_Uy\ll_Uz$ imply $x\ll_Uz$, and the relations $x\ll_Uy\leq_Uz$ imply $x\ll_Uz$;
+\item is \defn{causally plain} if for every open set $U$ and every subset $A$ of $U$,
+$$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
+\end{itemize}
+In a causally plain spacetime, what can be reached by a causal way and not by a chronological way has no interior: the set $\Jp U(A)\wo\Ip U(A)$ does not contain any non-empty open set. It need not be contained in the boundary of $\Ip U(A)$, which may be empty: we shall see it in Chapter 7.
+
+The light-like line is not causally plain: $\Int\Jp{}(0)=\,]0,+\infty[$, and $\Ip{}(0)=\varnothing$. A picture of a more serious failure is in Section \ref{sec:bubbles}.
+
+On the other hand, Minkowski space is causally plain. Let us first remark that $\Jp U(A)\subset\overline{\Ip U(A)}$ as soon as $M$ has the push-up property and every $y\in U$ is a limit of points of $\Ip U(y)$: if $x\in A$ and $x\leq_Uy$, these points are in $\Ip U(x)$. In
+Minkowski space, $y=(s,z)$ is the limit of the points $(s+\varepsilon,z)$ when $\varepsilon>0$ tends to $0$. The case of the past is the same.
+
+The light-like line has the push-up property, since $\ll$ is empty. The push-up property does not say that there are many chronological relations, whereas causal plainness does. The following result is therefore not
+surprising in this sense. Its proof uses the gluing axiom, by means of a lemma which is of interest in itself: a chronological relation can always be interrupted.
+
+\begin{lemma}[Interpolation]\label{lem:interpolation}\lean{Causal.Causality.interpolatesOn_of_absolutelyMinimalOn}
+Let $M$ be a topological space whose points are closed, endowed with a causality. Let $U$ be an open set. If $x\ll_Uz$, there is $w\in U$ such that $x\ll_Uw\ll_Uz$.
+\end{lemma}
+\begin{proof} If $x=z$, we take $w=x$. If $x\neq z$, the open sets $M\wo\{x\}$ and $M\wo\{z\}$ cover $U$. Let $x=x_0,x_1,\dots,x_N=z$ be a chain given by the gluing axiom for this cover. Its first step begins at $x$, so it is not a relation in $U\wo\{x\}$. Hence it is
+a relation in $U\wo\{z\}$, and $x_1\neq z$. Therefore $N\geq2$, and $w=x_1$ is suitable.
+\end{proof}
+
+\begin{proposition}\label{prop:plain-pushup}\lean{Causal.deux_pushup_glued}
+Let $M$ be a topological space whose points are closed, endowed with a causality. If $M$ is causally plain, then it has the push-up property. The converse is false.
+\end{proposition}
+\begin{proof} Let $x\leq_Uy\ll_Uz$. By Lemma \ref{lem:interpolation}, there is $w$ with $y\ll_Uw\ll_Uz$. The set $O=\Ip U(y)\cap\Ii U(z)$ is open and contains $w$. It is contained in $\Ip U(y)$, hence in $\Jp U(x)$. Thus $w\in\Int\Jp U(x)$, and $w$ is in the closure of
+$\Ip U(x)$ since $M$ is causally plain. The open set $O$ is a neighbourhood of $w$, so there is a point $v$ in $O\cap\Ip U(x)$. We have $x\ll_Uv$, and $v\ll_Uz$ because $v\in O$; hence $x\ll_Uz$. The other case follows by time reversal. The
+light-like line shows that the converse is false.
+\end{proof}
+
+\begin{lecfigure}[Proof of Proposition \ref{prop:plain-pushup}: the point $v$ is close to $w$, in the hatched set $O$.]
+\begin{tikzpicture}[scale=1.05]
+\coordinate (y) at (1,1); \coordinate (z) at (1.3,4.1);
+\fill[pattern=north east lines,pattern color=blue!45] (1,1)--(-0.4,2.4)--(1.3,4.1)--(2.7,2.7)--cycle;
+\draw[gray] (y)--(-0.7,2.7) (y)--(3,3) (z)--(-0.7,2.1) (z)--(3.1,2.3);
+\draw[thick] (0,0)--(1,1);
+\fill (0,0) circle(1.5pt) node[below]{$x$}; \fill (y) circle(1.5pt) node[right=2pt]{$y$}; \fill (z) circle(1.5pt) node[above]{$z$};
+\fill (1.15,2.6) circle(1.5pt) node[right]{$w$}; \fill (0.95,2.85) circle(1.5pt) node[left]{$v$};
+\end{tikzpicture}
+\end{lecfigure}
+
+These two properties are given in every open set. The theorem below says that they are local: it suffices to check them in a small open set around each point. This is what makes them usable for a spacetime obtained by gluing, for which small open sets are the only ones that we know.
+
+\begin{theorem}\label{thm:local}\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp, Causal.Causality.causallyPlain_iff_forall_plainAround}
+Let $M$ be a topological space whose points are closed, endowed with a causality.
+\begin{assertions}
+\item If each point of $M$ has an open neighbourhood which has the push-up property for the induced causality, then $M$ has the push-up property.
+\item If each point of $M$ has an open neighbourhood which is causally plain for the induced causality, then $M$ is causally plain.
+\end{assertions}
+\end{theorem}
+
+Of course, both assertions are equivalences: an open set of a spacetime which has one of these properties has it too, since the open sets which it contains are open in $M$.
+
+\begin{proof} (1) By time reversal, it suffices to show that $x\ll_Uy\leq_Uz$ implies $x\ll_Uz$. By the gluing axiom, applied to $y\leq_Uz$ and to a cover of $U$ by open sets having the push-up property, and by induction on the length of the chain, we may assume that
+$y\leq_{U\cap O}z$ where $O$ is an open set having the push-up property. We want to replace $x\ll_Uy$ by a relation in $U\cap O$, at least near $y$. For this, let us apply the gluing axiom to $x\ll_Uy$ and to the cover of $U$ by the open sets $O$ and $M\wo\{y\}$. The last step of the
+chain ends at $y$, so it is not a relation in $U\wo\{y\}$: it is of the form $r\ll_{U\cap O}y$, where $r=x$ or $x\ll_Ur$. The push-up property of $O$ now gives $r\ll_{U\cap O}z$, hence $r\ll_Uz$ and $x\ll_Uz$.
+
+(2) By Proposition \ref{prop:plain-pushup} applied to the open sets of the hypothesis, and by the assertion (1), $M$ has the push-up property. By time reversal, it suffices to prove the property of the future. Let $A$ be a subset of an open set $U$, let
+$y\in\Int\Jp U(A)$, and let $W$ be an open neighbourhood of $y$. We look for a point of $\Ip U(A)$ in $W$. The set $A$ may be far from $y$, so we replace it by the points of its future which are near $y$. Let $O$ be an open neighbourhood of $y$ which is causally plain. We set $V=U\cap O$ and $B=\Jp U(A)\cap O$. The set $\Int\Jp U(A)\cap O$ is an open set which contains $y$ and is contained
+in $B$, hence in $\Jp V(B)$. Thus $y\in\Int\Jp V(B)$, and as $O$ is causally plain, $y$ is in the closure of $\Ip V(B)$. Hence there are $z\in W$ and $b\in B$ such that $b\ll_Vz$. By definition of $B$, there is $a\in A$ with $a\leq_Ub$. We have
+$a\leq_Ub\ll_Uz$, and the push-up property of $M$ gives $a\ll_Uz$, that is $z\in\Ip U(A)\cap W$.
+\end{proof}
+
+\begin{corollary}\label{cor:locally-mink}\lean{Causal.minkowski_causallyPlain, Causal.Causality.causallyPlain_iff_forall_plainAround}
+Let $M$ be a topological spacetime in which each point has an open neighbourhood isomorphic, with its causality, to an open set of $\Mink n$. Then $M$ is causally plain, and has the push-up property.
+\end{corollary}
+\begin{proof} We have seen that $\Mink n$ is causally plain, and so are its open sets. We apply Theorem \ref{thm:local} (2) and Proposition \ref{prop:plain-pushup}.
+\end{proof}
+
+\subsection{Where push-up fails}\label{sec:bubbles}
+
+Corollary \ref{cor:locally-mink} remains true for the manifolds with a time-oriented Lorentzian metric whose coefficients are locally Lipschitz functions (this is proved in Chapter 6). When the metric is only continuous it fails, and the picture is worth seeing. On $\R^2$, with coordinates $(u,x)$, let us consider for $0<\alpha<1$ the metric
+of Chruściel and Grant \cite[Example 1.11]{CG}
+$$g=-\bigl(du+(1-\abs u^{\alpha})\,dx\bigr)^2+dx^2,$$
+where the future is the side of $\partial_u$. It is smooth outside the axis $u=0$ and only Hölder continuous along it. For the reader who has not met such a formula: a curve $c$ is causal if $g(c',c')\leq0$ and if its velocity is on the side of the future, it is chronological if moreover $g(c',c')<0$, and light-like
+if $g(c',c')=0$. At each point there are two light-like directions, $du=\abs u^\alpha dx$ and $du=-(2-\abs u^\alpha)\,dx$. The light-like curves of the first family are the solutions of $du=\abs u^\alpha dx$. This is the usual example of an ordinary differential equation without uniqueness: the axis $u=0$ is a solution, and at any moment one may leave it by the curve
+$u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$, $x\geq x_0$. Starting from the origin, one can therefore reach by light-like curves all the points of the open set
+$$B=\bigl\{(u,x):x>0,\ 0<u<\bigl((1-\alpha)x\bigr)^{1/(1-\alpha)}\bigr\},$$
+by waiting on the axis for the right time to leave. But no point of $B$ is in the chronological future of the origin.
+
+\begin{lecfigure}[For $\alpha=\frac12$: some light-like curves from the origin, and the open set $B$ that they fill.]
+\begin{tikzpicture}[scale=1.25]
+\fill[blue!10] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6}) -- (4,0) -- cycle;
+\foreach \a in {0.8,1.6,2.4} \draw[blue!60!black] plot[domain=\a:4,samples=30] (\x,{((\x-\a)/2)^2/1.6});
+\draw[thick] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6});
+\draw[thick] (0,0)--(4,0); \draw[-{Stealth}] (4,0)--(4.6,0) node[right]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,2.4) node[left]{$u$};
+\fill (0,0) circle(1.4pt) node[below left]{$0$}; \node at (3.25,0.62){$B$}; \node at (1.6,1.5){$I^{+}(0)$};
+\end{tikzpicture}
+\end{lecfigure}
+
+If $A$ is a subset of an open set $U$ of a spacetime, a \defn[bubble]{causal bubble} of $\Jp U(A)$ is a non-empty open set contained in $\Jp U(A)$ and disjoint from $\Ip U(A)$. By definition, a spacetime which has a causal bubble is not causally plain, and conversely if it is not causally plain, then
+$\Int\Jp U(A)\wo\overline{\Ip U(A)}$ is a causal bubble for some $U$ and $A$, up to time reversal.
+
+\begin{proposition}\label{prop:bubble}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff}
+Let $\alpha>0$, and let $\R^2$ be endowed with the causality of the metric $g$ above, given by the same formula for every $\alpha>0$. If $\alpha<1$, the set $B$ is a causal bubble of $\Jp{}(0)$. The spacetime is causally plain if and only if $\alpha\geq1$, and it has the push-up property if and only if $\alpha\geq1$.
+\end{proposition}
+
+\begin{proof} Assume that $\alpha<1$. We have seen that $B$ is contained in $\Jp{}(0)$; it is open and not empty. Let us show that it does not meet $\Ip{}(0)$. The idea is to find a function which increases along the chronological curves and is negative on $B$. Let
+$\varphi(u)=\int_0^u\abs s^{-\alpha}ds$, which is a continuous and strictly increasing function of $u\in\R$, equal to $u^{1-\alpha}/(1-\alpha)$ if $u\geq0$, and let $w(u,x)=\varphi(u)-x$. By definition, $B$ is the set of the points where $u>0$ and $w<0$. Let $c=(u,x)$ be a chronological curve. The definition
+of $g$ gives $u'+(1-\abs u^\alpha)x'>\abs{x'}$, that is
+$$u'>\abs{x'}-x'+\abs u^\alpha x'\geq\abs u^\alpha x'.$$
+When $u=0$ this says $u'>0$, so the curve crosses the axis at most once. Elsewhere it says $(\varphi\circ u)'>x'$. Hence $w\circ c$ is strictly increasing, and as $w(0,0)=0$, we have $w>0$ on $\Ip{}(0)$. Thus $B$ is a causal bubble, and the spacetime is not causally plain. Moreover each point $(u,x)$ is
+the limit of the points $(u\pm\varepsilon,x)$, which are in its chronological future and in its chronological past. If the push-up property was satisfied, we would have $\Jp U(A)\subset\overline{\Ip U(A)}$ for all $U$ and $A$, by the remark made for Minkowski space in Section \ref{sec:pushup}, and the spacetime would be causally plain.
+
+If $\alpha\geq1$, the metric is locally Lipschitz, and we refer to Chapter 6.
+\end{proof}
+
+This is why neither property is an axiom. The price is a certain care: what follows must not use that a causal curve followed by a chronological one gives a chronological relation, unless we have said so. The reward is that the results of the next chapters will apply to continuous metrics, and to spacetimes
+which do not have any metric.
+
+\subsection{Exercises}\label{sec:exo1}
+
+\begin{exercise}\label{ex:hole} In $\Mink1$, let $V$ be the complement of the wall $\{1\}\times[-\frac12,\frac12]$, and $p=(0,0)$. Determine $\Jp V(p)$, and show that it is not closed in $V$. (See the figure on the right in Section \ref{sec:mink}.)
+\end{exercise}
+
+\begin{exercise}\label{ex:discrete} Let $M$ be a discrete topological space.
+\begin{assertions}
+\item Show that for every causality on $M$, the relation $x\leq_Uy$ is $x=y\in U$.
+\item Describe all the causalities on $M$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[A point which has been forgotten]\label{ex:transparent} On $\R$, for $U$ open and $x,y\in U$, let us write $x\leq_Uy$ if $x\leq y$ and $[x,y]\subset U\cup\{0\}$, and $x\ll_Uy$ if $x<y$ and $[x,y]\subset U\cup\{0\}$: the point $0$ can be crossed even when it has been removed from the open set.
+\begin{assertions}
+\item Show that these relations satisfy the axioms of order, openness and monotonicity.
+\item Show that they satisfy the gluing axiom for the open set $U=\R$.
+\item Show that they do not satisfy it for $U=\R\wo\{0\}$.
+\end{assertions}
+Why does the gluing axiom have to be asked in every open set, and not only in $M$?
+\end{exercise}
+
+\begin{exercise}\label{ex:pullback} Let $M$ be a topological space with a causality, $N$ a topological space and $\varphi:N\to M$ a local homeomorphism. Show that there is one and only one causality on $N$ such that each point of $N$ has an open neighbourhood $O$ on which $\varphi$ is an isomorphism, for the
+relations, onto the open set $\varphi(O)$.
+\end{exercise}
+
+\begin{exercise}[A time loop]\label{ex:cylinder} Let $M$ be the quotient of $\Mink1$ by the translation $(t,x)\mapsto(t+1,x)$.
+\begin{assertions}
+\item Show that there is one and only one causality on $M$ such that the projection $\pi:\Mink1\to M$ is locally an isomorphism.
+\item Show that $x\ll y$ for all $x,y\in M$. Is $M$ causally plain?
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[Points without a chronological past]\label{ex:nopast} Let $M$ be a topological space with a causality which has the push-up property, and let $S$ be the set of the points $x\in M$ such that $\Ii{}(x)=\varnothing$.
+\begin{assertions}
+\item Show that if $x\in S$ and $y\leq x$, then $y\in S$.
+\item Show that $S$ is closed.
+\item Show that $\Jm{}(x)$ has empty interior for every $x\in S$, if $M$ is causally plain.
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:hole} Before the time $1$ the wall plays no role, and $\Jp V(p)\cap\{t<1\}=\{\abs x\leq t<1\}$. At the time $1$, a causal curve from $p$ which is in $V$ has a position $s$ with $\frac12<\abs s\leq1$, and all these positions are possible. After the time $1$, all the causal curves are allowed. A point $(t,x)$ with $t\geq1$ is therefore
+in $\Jp V(p)$ if and only if there is $s$ such that $\frac12<\abs s\leq1$ and $\abs{x-s}\leq t-1$. We may assume that $x\geq0$, by symmetry, and then take $s>0$. We find the condition $\abs x\leq t$ and $\abs x+t>\frac32$. Hence
+$$\Jp V(p)=\{\abs x\leq t<1\}\ \cup\ \{t\geq1,\ \abs x\leq t,\ \abs x+t>\tfrac32\}.$$
+The point $(\frac32,0)$ is not in it, and it is the limit of the points $(\frac32+\varepsilon,0)$, which are. Hence $\Jp V(p)$ is not closed in $V$.
+
+\solution{ex:discrete} (1) Let us apply the gluing axiom to the cover of $U$ by its points. Each step of the chain is a relation $z\leq_{\{w\}}z'$, hence $z=z'=w$. So $x\leq_Uy$ implies $x=y$. The converse is reflexivity.
+
+(2) In the same way, $x\ll_Uy$ implies $x=y$ and $x\ll_{\{x\}}x$. Let $S$ be the set of the points $x$ such that $x\ll_{\{x\}}x$. By monotonicity, $x\ll_Uy$ if and only if $x=y\in S\cap U$. Conversely, for each subset $S$ of $M$ these relations form a causality. There are thus as many causalities on $M$ as subsets of $M$.
+
+\solution{ex:transparent} (1) Transitivity holds because $[x,z]=[x,y]\cup[y,z]$. If $V\subset U$ then $V\cup\{0\}\subset U\cup\{0\}$, which gives monotonicity. Let $x\ll_Uy$ and $J=\{s\geq x:[x,s]\subset U\cup\{0\}\}$, which is an interval containing $y$. As $y\in U$ and $U$ is open, $J$ contains a neighbourhood of $y$. All the points of
+$J\cap U$ other than $x$ are in the future of $x$, and they form a neighbourhood of $y$.
+
+(2) If $U=\R$, the relations are those of the time-like line, and the steps can be taken for the time-like line, since the relations of the time-like line in $V$ are contained in the present ones.
+
+(3) Let $U=\R\wo\{0\}$, covered by $O_1=\,]-\infty,0[$ and $O_2=\,]0,+\infty[$. We have $-1\leq_U1$. But a step in $U\cap O_1$ or $U\cap O_2$ does not change the sign of a point, so there is no chain from $-1$ to $1$.
+
+The induced relations on the open set $\R\wo\{0\}$ are therefore not a causality. If the axiom was asked in $M$ only, an open set of a spacetime would not always be a spacetime.
+
+\solution{ex:pullback} The uniqueness follows from Proposition \ref{prop:local-determined}, as two such causalities induce the same causality on small open sets. For the existence, let $(O_i)_{i\in I}$ be the family of the open sets of $N$ on which $\varphi$ is injective. Then $\varphi$ is a homeomorphism from $O_i$ onto the
+open set $\varphi(O_i)$, and we give to $O_i$ the causality $\mathscr C_i$ transported from the one induced on $\varphi(O_i)$. For $U\subset O_i\cap O_j$, the relations of $\mathscr C_i$ and $\mathscr C_j$ on $U$ are both the ones transported from $\varphi(U)$ by $\varphi$. We apply Theorem \ref{thm:gluing}.
+
+\solution{ex:cylinder} (1) The translation is an isomorphism of $\Mink1$. Let $(O_i)$ be the open sets of $M$ on which $\pi$ has a continuous section. Two sections over a connected open set differ by a power of the translation, so they transport the same causality, and two sections over $O_i\cap O_j$ transport the same causality near each point. By the remark (ii)
+after Theorem \ref{thm:gluing}, we may glue. If $\pi$ is locally an isomorphism for another causality of $M$, the two causalities agree near each point, and they are equal by Proposition \ref{prop:local-determined}.
+
+(2) Let $x=\pi(p)$ and $y=\pi(q)$. For $N$ large enough, $p\ll q+(N,0)$, by Proposition \ref{prop:mink-global}. The image by $\pi$ of a chain of relations in small open sets is such a chain, so $x\ll y$. In particular $x\ll x$: there are time loops. By Corollary \ref{cor:locally-mink}, $M$ is causally plain. This shows that causal plainness, which is a local property, does
+not prevent time loops.
+
+\solution{ex:nopast} (1) If there was $z\ll y$, we would have $z\ll y\leq x$, hence $z\ll x$ by the push-up property.
+
+(2) If $x\notin S$, there is $z\ll x$. The set $\Ip{}(z)$ is an open neighbourhood of $x$, and it does not meet $S$.
+
+(3) We have $\Int\Jm{}(x)\subset\overline{\Ii{}(x)}=\varnothing$. In Chapter 7 the set $S$ will be the line of the points of type BTZ, and this exercise is the beginning of the study of the spacetimes which have such lines, in Chapter 10.
+
+\subsection*{Notes for the author on Chapter 1}
+
+\begin{forauthor} This page is not part of the notes. It says where Chapter 1 differs from Section 2 of your paper, and asks what depends on you.
+\begin{itemize}
+\item \emph{The gluing axiom.} You ruled that a causality glues in every open set. The notes take it as an axiom; the families of relations which do not satisfy it are not given a name. Your line with a transparent point is Exercise \ref{ex:transparent}: it shows why the axiom is asked in every open set. Is this the role
+that you want for it? (\question{OQ-196}; the paper says that this line is a topological spacetime, which is no longer true.)
+\item \emph{The list of the axioms.} The paper gives the axioms a second time, as a list (a), (b), (c) said to be equivalent to the first form. The gluing axiom and the openness of $\ll$ are not in the list. The notes give the four axioms once. Do you agree to complete the list in the paper? (\question{OQ-197})
+\item \emph{The points of type BTZ.} The paper says that they violate causal plainness, as the bubbles do. They do not: there $\Jm{}(p)$ has no interior, and plainness asks nothing (Exercise \ref{ex:nopast}). What fails is that $p$ is not a limit of points of its chronological past. A corrected text of this remark is
+ready, and it is one of the five asked in \question{OQ-199}.
+\item \emph{Push-up and plainness.} The paper says that they are independent. With the gluing axiom, causal plainness implies push-up: Proposition \ref{prop:plain-pushup}, whose proof is six lines long. May the paper say this instead? (\question{OQ-195})
+\item \emph{Galileo.} The relations printed in the paper are \eqref{eq:galileo-wrong}, and they are not a causality, because of the bell. The notes take the curves with increasing time. Is it what you mean by Galileo's spacetime? (\question{OQ-155}, which also answers \question{OQ-108})
+\item \emph{The theorem on generated causalities.} In the paper it needs a Baire space, and the boundary of a future is taken to have no interior, which is not always the case. Theorems \ref{thm:gluing} and \ref{thm:local} replace it, without Baire. There is no decision to take.
+\end{itemize}
+\end{forauthor}

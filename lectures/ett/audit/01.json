@@ -1,0 +1,384 @@
+{
+ "chapter": "lectures/ett/01-causal-spaces.tex",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "No numbered statement is false and every proof is right. Two false sentences in the prose, one on causal plainness and one in the preamble on what the axioms prove, must be corrected before printing: they are marked major in `errors`. One numbered statement (1.9) is not a Lean theorem as it stands, and one (1.4) lacks a name.",
+ "statements": [
+  {
+   "n": "1.1",
+   "lean_says_it": true,
+   "names": "both right",
+   "proof": "right",
+   "notes": "Lean's Mink n is R × EuclideanSpace; n = 0 included."
+  },
+  {
+   "n": "1.2",
+   "lean_says_it": true,
+   "proof": "right",
+   "assertions": {
+    "(1)": "Causal.minkowski: the fields le_refl, le_trans, lt_trans, le_of_lt",
+    "(2)": "Causal.minkowski: isOpen_lt_right, isOpen_lt_left",
+    "(3)": "Causal.minkowski: le_mono, lt_mono",
+    "(4)": "Causal.minkowskiPre_glues (the field glues of Causal.minkowski). Lean's covers are sets of open sets, chains are TransGen: at least one step, as here",
+    "(5)": "Causal.minkowski_pushUp (written with J and I; Causal.Causality.pushUp_iff gives the relations)"
+   },
+   "notes": "The relations of Causal.minkowski are those of the text: graph of a 1-Lipschitz map, of an L-Lipschitz map with L < 1 on a non-trivial segment (Causal.staticLe, staticLt). (1) to (3) are fields of a definition, not theorems: say so in the table, « the definition of Causal.minkowski contains (1) to (4) »."
+  },
+  {
+   "n": "1.3",
+   "lean_says_it": true,
+   "proof": "right",
+   "notes": "Lean asks agreement on an open set around each point, and absolute minimality, which every causality has (field glues). At least the statement."
+  },
+  {
+   "n": "1.4",
+   "lean_says_it": "with one more name",
+   "proof": "right, all five steps",
+   "better_names": [
+    "Causal.LocalCausality.exists_extension",
+    "Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally"
+   ],
+   "notes": "The Lean theorem takes causalities C_i on M and reads them on O_i only. Causal.LocalCausality (Causal/Local.lean) is a causality given on the open subsets of O_i, and exists_extension says that each is the restriction of one on M. With both names the statement is covered: hypothesis (hA) is the gluing of C_i, (hB) with O = O_i ∩ O_j, uniqueness among all causalities. Only the first name is missing in \\lean."
+  },
+  {
+   "n": "1.5",
+   "lean_says_it": true,
+   "proof": "right",
+   "assertions": {
+    "(1)": "Causal.galileoCurve, a definition of type Causality",
+    "(2)": "Causal.galileoCurve_lt_iff_galileo_of_convex, against (1.1); for U convex the component is U",
+    "(3)": "Causal.galileo_not_glues, n ≥ 1"
+   },
+   "notes": "Causal.GluingModels.galileo_not_minimal implies (3) and is not needed; it can go. The space is Fin n → R with the norm of the maximum: same topology, same convex sets. ≤ in (1.1) to be defined (errors)."
+  },
+  {
+   "n": "1.6",
+   "lean_says_it": true,
+   "proof": "right",
+   "notes": "Applied with W = M and the field glues. The hypothesis « points closed » is T1Space."
+  },
+  {
+   "n": "1.7",
+   "lean_says_it": true,
+   "proof": "right",
+   "better_names": [
+    "Causal.deux_pushup_glued"
+   ],
+   "notes": "Both halves in one theorem: plain implies push-up on every T1 space, and a causality on R with push-up and not plain. Lean's GluedCausality is a causality."
+  },
+  {
+   "n": "1.8",
+   "lean_says_it": true,
+   "proof": "right",
+   "notes": "(1) LocallyPushUp and (2) CausallyPlainAround are « some open set around x has the property for its open subsets », the induced causality of the text. (2) is an equivalence in Lean; for (1) the equivalence is Causal.Causality.AbsolutelyMinimal.pushUp_iff_locallyPushUp, which would cover the sentence « both assertions are equivalences »."
+  },
+  {
+   "n": "1.9",
+   "lean_says_it": false,
+   "proof": "right",
+   "notes": "No Lean theorem states it. The two names give: Mink n is plain; plain iff plain around each point. Missing: an open set of Mink n is plain (Causal.Causality.CausallyPlain.causallyPlainOn), transport by an isomorphism of an open set of M with an open set of Mink n (CausalIsoInvariance: causallyPlain_iff, for homeomorphisms of whole spaces), then 1.7. All steps are in the library; the assembly is not. For n = 2 and singular spacetimes Causal.SFALocal.causallyPlain is a complete statement."
+  },
+  {
+   "n": "1.10",
+   "lean_says_it": true,
+   "proof": "none here, announced for Chapter 6",
+   "notes": "bubble_at_origin (first conjunct: the set is B of the text), causallyPlain_iff and pushUp_iff for every α > 0, metric time-oriented by ∂_u, causality of the piecewise C¹ curves. To be said in the text: the orientation (errors)."
+  }
+ ],
+ "prose": [
+  {
+   "where": "wall, figure on the left and on the right",
+   "result": "right; the closed wall gives the strict 1/2 < |s| of Exercise 1"
+  },
+  {
+   "where": "caution, U = Mink 1 without (1,1)",
+   "result": "right: a 1-Lipschitz map with x(2) - x(0) = 2 is affine; the points (2+ε,2) are reached"
+  },
+  {
+   "where": "footnote on cosheaves",
+   "result": "right, if the category is said: sets with a preorder and a transitive relation; the colimit of U∩O_i over the double intersections carries the generated relations. Openness is preserved by the proof of 1.4. For U empty the axiom is empty"
+  },
+  {
+   "where": "three lines",
+   "result": "right; the time-like line is Mink 0; for the space-like line the gluing is trivial, and needs no compactness"
+  },
+  {
+   "where": "bell and chain",
+   "result": "right: (1/2,0) is not in O_2 = {t < 1/2}; the component of the part under the bell in t > 1/4 is ]1/4,1[ × ]-1,1[; times increase, so O_2 is never used. It fails for ≪, which is enough"
+  },
+  {
+   "where": "« in Minkowski space, a causal curve which is not everywhere light-like can be made chronological »",
+   "result": "right: speed < 1 on a set of positive measure gives a displacement smaller than the duration, then the proof of (5)"
+  },
+  {
+   "where": "plainness of Minkowski space",
+   "result": "right"
+  },
+  {
+   "where": "« J and I differ by at most the boundary »",
+   "result": "FALSE, first entry of errors"
+  },
+  {
+   "where": "light-like curves of the metric",
+   "result": "right: g = 0 is du = |u|^α dx or du = -(2 - |u|^α) dx; the curve of the text satisfies the first; B is filled by the leaving times x_0 in ]0,x[; g is of class C^α only along u = 0. Picture right: u = (x/2)², the vertical scale divided by 1.6"
+  },
+  {
+   "where": "« no point of B is in the chronological future of the origin »",
+   "result": "right, by hand in three lines: along a time-like curve towards the future du > |u|^α dx, so φ = sgn(u)|u|^{1-α}/(1-α) - x increases; φ(0) = 0 and φ < 0 on B"
+  },
+  {
+   "where": "preamble: « causal without being a limit of time-like curves »",
+   "result": "right, by the same function: it does not decrease along a limit of time-like curves, and it decreases along the axis"
+  },
+  {
+   "where": "« a spacetime which has a causal bubble is not causally plain, and conversely »",
+   "result": "right"
+  },
+  {
+   "where": "« locally Lipschitz »",
+   "result": "right for a time-oriented metric (Lean, C² manifold)"
+  },
+  {
+   "where": "theorems of Geroch and of Choquet-Bruhat and Geroch in the preamble",
+   "result": "overstated: errors, second entry"
+  }
+ ],
+ "exercises": [
+  {
+   "n": "E.1",
+   "result": "right, statement and solution; t = 1 is included in the second set"
+  },
+  {
+   "n": "E.2",
+   "result": "right, no separation is used"
+  },
+  {
+   "n": "E.3",
+   "result": "right (Causal.transparentLine_not_glues; Causal.transparentLine_absolutelyMinimalOn_top)"
+  },
+  {
+   "n": "E.4",
+   "result": "right (Causal.existsUnique_gluedCausality_localIsomorphism)"
+  },
+  {
+   "n": "E.5",
+   "result": "right; the uniqueness of (1) is not proved (errors). (Causal.Flat.timeCylinder_lt_top, Causal.Flat.timeCylinder_causallyPlain)"
+  },
+  {
+   "n": "E.6",
+   "result": "right; (2) does not use the push-up property"
+  }
+ ],
+ "errors": [
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "major",
+   "old": "In a causally plain spacetime, one can reach by a causal way at most the boundary of what can be reached by a chronological way: the open set $\\Ip U(A)$ and the set $\\Jp U(A)$ differ by a set without interior.",
+   "new": "In a causally plain spacetime, what can be reached by a causal way and not by a chronological way has no interior: the set $\\Jp U(A)\\wo\\Ip U(A)$ does not contain any non-empty open set. It need not be contained in the boundary of $\\Ip U(A)$, which may be empty: we shall see it in Chapter 7.",
+   "why": "The first half is false. Plainness says Int J ⊂ closure of I, not J ⊂ closure of I. The spacetime E_0 of Chapter 7 is causally plain (Causal.E0.causallyPlain), and at a point p of its line I^-(p) is empty and J^-(p) is a half-line. The second half is right: an open set in J without point of I would be in Int J, so in the closure of I, and would meet I."
+  },
+  {
+   "file": "lectures/ett/00-preamble.tex",
+   "severity": "major",
+   "old": "From these axioms we prove two classical theorems.\nThe theorem of Geroch says that a spacetime without time loops in which the intervals are compact has a clock, and that it is then the product of an\ninstant by time. The theorem of Choquet-Bruhat and Geroch says that among the spacetimes which are determined by a given initial\nstate, there is one which contains all the others.",
+   "new": "From these axioms, and from a few properties\nthat the examples share, we prove two classical theorems. The theorem of Geroch says that a spacetime without time loops in which the intervals are compact has a clock; on\nthe flat spacetimes with particles, and on the manifolds, it is then the product of an instant by time. The theorem of Choquet-Bruhat and Geroch says that, among the\nflat spacetimes with particles which are determined by a given initial state, there is one which contains all the others.",
+   "why": "The axioms do not suffice. Example, by hand: the time-like line which splits in two at a point b, a real half-line below and two above, with ≤ the order along the branches, p ≪ q if p < q and p ≠ b (inside U: the segment in U). The axioms hold, there are no loops, the intervals are compact, the height is a clock; an instant below b is one point and the space is not that point times R. In Lean the clock asks tarentin, causally arc-connected, non-trivial cones and admissible measures (Causal.Causality.geroch_i_imp_ii), and the product is proved from a causal flow (SingularSplitting). For the maximal extension the same example has no largest one: the half-line below b has extensions with any finite or countable number of branches. The Lean theorem uses the rigidity of the flat pieces."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "This is the way in which every example of these notes which is not an open set of a model will be obtained: a flat spacetime with particles is glued from pieces\nof a few model spaces, and the following theorem gives it a causality without any further work.",
+   "new": "This is the way in which the flat spacetimes with particles will be obtained: they are glued from pieces\nof a few model spaces, and the following theorem gives them a causality without any further work.",
+   "why": "« Every example » is false: the light-like line, Galileo's spacetime and the metric of Section 1.5 are defined by hand, and are not open sets of a model."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "\\begin{caution} The assertion (2) concerns the relation $\\ll$ only, and the sets $\\{q:p\\leq_Uq\\}$ need not be closed.",
+   "new": "\\begin{caution} The assertion (2) concerns the relation $\\ll$ only. The sets $\\{q:p\\leq_Uq\\}$ are not open, since $p$ is on their boundary, and they need not be closed.",
+   "why": "The assertion (2) is about open sets; the caution passes to « closed » without saying what happens to « open ». (n ≥ 0, p ∈ U: the points just before p are not in the set.)"
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "(t,x)\\ll_U(t',x')\\ \\text{ if } t<t' \\text{ and if the two points are in the same connected component of }U.\n\\end{equation}\nThis is not a causality.",
+   "new": "(t,x)\\ll_U(t',x')\\ \\text{ if } t<t' \\text{ and if the two points are in the same connected component of }U,\n\\end{equation}\nand $p\\leq_Uq$ if $p=q$ or $p\\ll_Uq$. This is not a causality.",
+   "why": "Proposition 1.5 (3) speaks of « the relations (1.1) », and ≤ is never defined for them. In Lean (Causal.galileo) it is « p ≪ q, or p = q in U »."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "where it will be a spacetime with a universal clock and without any small neighbourhood closed by causality.",
+   "new": "where it will be a spacetime with a universal clock in which no small neighbourhood of a point contains all the causal ways between any two of its points.",
+   "why": "« closed by causality » is not defined, and reads as « causally closed »."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "Corollary \\ref{cor:locally-mink} remains true for the manifolds with a Lorentzian metric whose coefficients are locally Lipschitz functions. When",
+   "new": "Corollary \\ref{cor:locally-mink} remains true for the manifolds with a time-oriented Lorentzian metric whose coefficients are locally Lipschitz functions (this is proved in Chapter 6). When",
+   "why": "Without a time orientation there is no relation. The sentence is not proved here and was not announced as such. Lean: Lorentz.TimeOrientation.causality_causallyPlain, causality_pushUp."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "$$g=-\\bigl(du+(1-\\abs u^{\\alpha})\\,dx\\bigr)^2+dx^2,$$\nwhich is smooth",
+   "new": "$$g=-\\bigl(du+(1-\\abs u^{\\alpha})\\,dx\\bigr)^2+dx^2,$$\nwhere the future is the side of $\\partial_u$. It is smooth",
+   "why": "The time orientation is never given, and the statements « from the origin », « chronological future of the origin », Proposition 1.10 depend on it (Lean: holderTime, oriented by ∂_u). On the axis g(∂_u,∂_x) = -1, so ∂_x, with x increasing, is then future light-like: the picture is right."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "Let $\\alpha>0$, and let $\\R^2$ be endowed with the causality of the metric $g$.",
+   "new": "Let $\\alpha>0$, and let $\\R^2$ be endowed with the causality of the metric $g$ above, given by the same formula for every $\\alpha>0$.",
+   "why": "In the text g is defined « for 0 < α < 1 » only."
+  },
+  {
+   "file": "lectures/ett/00-preamble.tex",
+   "severity": "minor",
+   "old": "Time runs upwards in the pictures, and light moves at an angle of 45 degrees.",
+   "new": "Time runs upwards in the pictures of Minkowski space, and light moves there at an angle of 45 degrees.",
+   "why": "False for the picture of Section 1.5, where the axis is light-like and light follows curves, and without meaning for the bell, where the speed is not bounded."
+  },
+  {
+   "file": "lectures/ett/00-preamble.tex",
+   "severity": "minor",
+   "old": "there is no differential geometry before Chapter 6, and\nlittle after.",
+   "new": "there is no differential geometry before Chapter 6, but for one example in Section \\ref{sec:bubbles}, and\nlittle after.",
+   "why": "Section 1.5 uses a metric, its light-like curves and a differential equation."
+  },
+  {
+   "file": "lectures/ett/00-preamble.tex",
+   "severity": "minor",
+   "old": "All the numbered statements of these notes have been proved in the proof assistant Lean. A small",
+   "new": "All the numbered statements of these notes have been proved in the proof assistant Lean, sometimes as the conjunction of several theorems. A small",
+   "why": "True of 1.1 to 1.8 and 1.10 as they stand. For Corollary 1.9 the last step, the transport to an open set of Mink n and the union of the theorems, is not written in Lean (see `gaps`)."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "two sections over $O_i\\cap O_j$ transport the same causality near each point. By the remark (ii)\nafter Theorem \\ref{thm:gluing}, we may glue.",
+   "new": "two sections over $O_i\\cap O_j$ transport the same causality near each point. By the remark (ii)\nafter Theorem \\ref{thm:gluing}, we may glue. If $\\pi$ is locally an isomorphism for another causality of $M$, the two causalities agree near each point, and they are equal by Proposition \\ref{prop:local-determined}.",
+   "why": "The uniqueness asked in (1) is not proved in the solution."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "enough that each point of $O_i\\cap O_j$ has a neighbourhood on which",
+   "new": "enough that each point of $O_i\\cap O_j$ has an open neighbourhood on which",
+   "why": "A causality is induced on open sets only."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "Together with monotonicity, it says that the relations of $U$ are exactly the\nchains of relations of the $U\\cap O_i$",
+   "new": "Together with monotonicity and transitivity, it says that the relations of $U$ are exactly the\nchains of relations of the $U\\cap O_i$",
+   "why": "Transitivity is used to compose the chain."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "\nMinkowski space, $y=(t,x)$ is the limit of the points $(t+\\varepsilon,x)$.",
+   "new": "\nMinkowski space, $y=(s,z)$ is the limit of the points $(s+\\varepsilon,z)$ when $\\varepsilon>0$ tends to $0$. The case of the past is the same.",
+   "why": "x is in the same sentence a point of A. The past is not mentioned, and plainness asks both."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "The notes take it as an axiom, and nothing else is said of the other relations.",
+   "new": "The notes take it as an axiom; the families of relations which do not satisfy it are not given a name.",
+   "why": "The sentence cannot be understood as it is."
+  }
+ ],
+ "gaps": [
+  {
+   "what": "Corollary 1.9 has no Lean theorem",
+   "todo": "One short theorem: M with closed points, each x in an open O isomorphic to an open V of Mink n; then CausallyPlain and PushUp. Or \\lean with the names of the parts and the word « assembled ». Until then « all the numbered statements have been proved in Lean » is true of its parts only."
+  },
+  {
+   "what": "Theorem 1.4, \\lean",
+   "todo": "Add Causal.LocalCausality.exists_extension."
+  },
+  {
+   "what": "Proposition 1.10 is stated without proof in the chapter",
+   "todo": "The rule of STYLE.md is a proof or a precise reference. That B is a causal bubble has a proof of a few lines (function φ above): it could be here, and only the case α ≥ 1 left to Chapter 6. For α < 1 push-up then fails: each y is a limit of points of I⁺(y) and of I⁻(y), so push-up would give plainness, by the remark made for Minkowski space."
+  },
+  {
+   "what": "The paper also says that a point of type BTZ violates causal plainness (rem:pas_plat (ii), « causal past without chronological past »)",
+   "todo": "False: E_0 is causally plain (Causal.E0.causallyPlain); its restatement is part of OQ-199. The paragraph for the author does not say it, and Chapter 1 is where plainness is explained."
+  },
+  {
+   "what": "The list (a), (b), (c) of the paper's definition is said equivalent to the sheaf form",
+   "todo": "It is not: gluing and openness are missing. OQ-197, open, is about this very definition; it is neither in the paragraph nor in PLAN.md. Ask it with OQ-196."
+  }
+ ],
+ "author_paragraph": [
+  {
+   "sentence": "You ruled that a causality glues in every open set",
+   "true": true,
+   "source": "DEC-308 (and DEC-167)"
+  },
+  {
+   "sentence": "the paper says that this line is a topological spacetime",
+   "true": true,
+   "source": "ETT.tex:478; the question asked is the one of OQ-196, but its options (keep the passage for precausalities, use the example, drop it) are not said"
+  },
+  {
+   "sentence": "The paper says that they are independent",
+   "true": true,
+   "source": "ETT.tex:303-304, rem:deux_pushup; OQ-195 open, same recommendation"
+  },
+  {
+   "sentence": "The relations printed in the paper are (1.1)",
+   "true": true,
+   "source": "ETT.tex:272-274, with « p ≤ q if p ≪ q or p = q »; OQ-155 extends OQ-108, both open"
+  },
+  {
+   "sentence": "it needs a Baire space, and the boundary of a future is taken to have no interior, which is not always the case",
+   "true": true,
+   "source": "ETT.tex:519, 530-550; finding in curation.toml"
+  },
+  {
+   "sentence": "Theorems 1.4 and 1.8 replace it, without Baire. There is no decision to take",
+   "true": true,
+   "source": "DEC-154: for spaces whose points are closed. Add « the points being closed »"
+  },
+  {
+   "sentence": "where Chapter 1 differs from Section 2 of your paper",
+   "true": "incomplete",
+   "source": "two more differences, in gaps: OQ-197 and rem:pas_plat (ii)"
+  }
+ ],
+ "reader": [
+  {
+   "place": "Section 1.1, Proposition 1.2 (5) and Section 1.4",
+   "stop": "« light-like » is used (the footnote on the cone, « everywhere light-like », the light-like line) and never defined.",
+   "fix": "After the definition of the curves: « It is light-like when its speed is 1 everywhere », and « time-like » for a chronological one."
+  },
+  {
+   "place": "Section 1.2, footnote on cosheaves",
+   "stop": "« the colimit of the pieces », in which category.",
+   "fix": "« in the category of the sets with two such relations »; or drop it."
+  },
+  {
+   "place": "Section 1.4, definition of causally plain",
+   "stop": "The inclusion comes without a picture or a first failure; the light-like line comes two paragraphs later.",
+   "fix": "Put the light-like line, or a pointer to the picture of Section 1.5, right after the definition."
+  },
+  {
+   "place": "Theorem 1.8 (2), proof",
+   "stop": "Why replace A by B = J_U(A) ∩ O.",
+   "fix": "One sentence before: « A may be far from y, so we replace it by the points of its future which are in O »."
+  },
+  {
+   "place": "Section 1.5",
+   "stop": "A quadratic form in du and dx, « Hölder », « light-like curves of one of the two families », with no definition of the causality of a metric, for a reader who was promised no differential geometry.",
+   "fix": "Two sentences: the curves with g(c',c') ≤ 0 towards the side of ∂_u; a light-like curve is one with g(c',c') = 0, that is du = |u|^α dx or du = -(2-|u|^α) dx."
+  }
+ ],
+ "method": "By hand, against the Lean sources; no build. PDF looked at for the figures.",
+ "not_checked": [
+  "Example 1.11 against the text of Chruściel and Grant: the paper is not on this machine; the Lean cites the same number and formula",
+  "bibliographic data"
+ ]
+}

@@ -44,6 +44,7 @@ The other packages merge into `lean/` eventually (DEC-158), not yet.
 | `tests/` | the tools' own tests, run by `make check`; they replay cassettes and never call a model |
 | `reports/` | measured evidence: `doubledag/gfnbounds/` is the double DAG of the one pair where both halves exist |
 | `registers/` | WORK, QA, DECISIONS, RISKS, DEPS — state, kept by the project-manager agent, gated by `tools/registers.py` |
+| `lectures/` | lecture notes in the style of Frédéric Paulin (`lectures/STYLE.md`), the way the mathematics is presented to the author; `lectures/ett/` is the ETT course, its gate is `tools/lecture.py` |
 | `bib/note.bib` | the master bibliography |
 
 ## The double DAG

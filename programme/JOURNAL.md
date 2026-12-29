@@ -2146,3 +2146,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - next: nothing that closes a row without a ruling
 - hub gate after this entry: green at c341ed91, no exception; the verdict was read before the push. The note (3b5d40e4: reports/programme only, its own make check green) was pushed after it.
 - the loop stops here: `wave` finds nothing to dispatch. The rows of ETT wait on the answers of page 1 of reports/programme/2026-12-28. Left without a ruling, and closing no row: T-abs-local-closedness-home, T-lad-local-closedness, the tamifying topologies (T-loc-btz-tamifying-initial and the three after it). A yes to OQ-202 starts with the four files GerochClosedOnly and CauchyClosedOrder, then SingularBTZMaximalPaper.
+
+## 2026-12-29 · in session with the author · lectures/
+- the author: decision tables and short reports are not the right format; the right one is full lecture notes in the style of Frédéric Paulin, and LeanArticles is to produce the ETT lecture notes.
+- lectures/STYLE.md (from four of his courses), lectures/style/lectures.sty, tools/lecture.py (gate, with a fixture and tests), lectures/ett/PLAN.md (ten chapters; the open questions are asked where their mathematics is explained).
+- pilot: preamble and Chapter 1, 16 pages. Audit: no false statement, two false sentences of prose and fifteen smaller corrections, all applied; the proof of Proposition 1.10 for exponents below 1 was added after the audit and is still to be read by someone else. Corollary 1.9 has its parts in Lean and not its assembly.
+- asked of the author: the language (written in English) and the reader (second-year master, topology, no relativity), before the other chapters.

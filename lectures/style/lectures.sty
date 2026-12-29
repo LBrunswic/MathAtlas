@@ -1,0 +1,79 @@
+% lectures.sty -- the look of the lecture notes of LeanArticles.
+% It follows the lecture notes of Frederic Paulin (lectures/STYLE.md gives the evidence):
+% bold run-in heads, italic statements, one counter per chapter for all statements, exercises
+% numbered E.1, E.2, ... through the course, remarks and examples without number, coloured links.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{lectures}[2026/12/29 LeanArticles lecture notes]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{amsmath,amssymb,amsthm,mathrsfs,mathtools}
+\RequirePackage{enumitem,graphicx,tikz,imakeidx,xparse,etoolbox}
+\RequirePackage[a4paper,left=29mm,right=29mm,top=27mm,bottom=27mm]{geometry}
+\RequirePackage[colorlinks=true,linkcolor=red!75!black,citecolor=green!50!black,urlcolor=blue!60!black]{hyperref}
+\usetikzlibrary{arrows.meta,calc,patterns,decorations.pathreplacing}
+
+% ---- statements: one counter per chapter
+\newtheoremstyle{lecstatement}{9pt}{9pt}{\itshape}{0pt}{\bfseries}{.}{.5em}%
+  {\thmname{#1}\thmnumber{ #2}\thmnote{. (#3)}}
+\theoremstyle{lecstatement}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{lecexercise}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{.}{.5em}{\thmname{#1}\thmnumber{ #2}\thmnote{ (#3)}}
+\theoremstyle{lecexercise}
+\newtheorem{exercise}{Exercise}
+\renewcommand{\theexercise}{E.\arabic{exercise}}
+\newtheoremstyle{lecremark}{8pt}{8pt}{\normalfont}{0pt}{\bfseries}{.}{.5em}{\thmname{#1}\thmnote{ (#3)}}
+\theoremstyle{lecremark}
+\newtheorem*{remark}{Remark}
+\newtheorem*{remarks}{Remarks}
+\newtheorem*{example}{Example}
+\newtheorem*{examples}{Examples}
+\newtheorem*{caution}{Caution}
+\renewenvironment{proof}[1][Proof]{\par\pushQED{\qed}\normalfont\topsep6pt\trivlist
+  \item[\hskip\labelsep\bfseries #1.]\ignorespaces}{\popQED\endtrivlist\ignorespacesafterend}
+\newcommand{\solution}[1]{\medskip\noindent\textbf{Solution of Exercise~\ref{#1}.}\ }
+
+% numbered assertions (1), (2), ... of a statement, and the paragraphs (1), (2), ... of its proof
+\newlist{assertions}{enumerate}{1}
+\setlist[assertions]{label=(\arabic*),leftmargin=2.2em,topsep=3pt,itemsep=2pt}
+\setlist[itemize]{label=$\bullet$,leftmargin=0pt,itemindent=2.2em,listparindent=\parindent,topsep=3pt,itemsep=3pt}
+\newcommand{\assertion}[1]{\textup{(#1)}}
+
+% a figure without number: a picture, and at most a short noun phrase
+\newenvironment{lecfigure}[1][]{\def\lecfig@cap{#1}\begin{center}}%
+  {\ifdefempty{\lecfig@cap}{}{\par\smallskip{\small\lecfig@cap}}\end{center}}
+
+% a defined term: italic, and in the index
+\NewDocumentCommand{\defn}{om}{\emph{#2}\IfNoValueTF{#1}{\index{#2}}{\index{#1}}}
+
+% ---- the Lean statements. \lean{Full.Name, Other.Name} inside a statement: a small L in the margin of
+% the text, linked to the table at the end of the notes. \scaffold{names}{OQ-n}: proved, not in the main
+% library, waiting on the question. \admitted{reason or reference}: quoted, not proved in Lean.
+% tools/lecture.py reads the three and refuses a statement which has none.
+\newcommand{\lec@row}[3]{\addtocontents{leanrows}{\protect\leanrow{#1}{#2}{#3}{\thepage}}}
+\newcommand{\lec@mark}[1]{\hyperlink{leantable}{\textsuperscript{\normalfont\tiny\textsf{\color{black!55}#1}}}\ignorespaces}
+\newcommand{\lean}[1]{\lec@mark{L}\lec@row{\@currentlabel}{\detokenize{#1}}{}}
+\newcommand{\scaffold}[2]{\lec@mark{L?}\lec@row{\@currentlabel}{\detokenize{#1}}{waits on #2}}
+\newcommand{\admitted}[1]{\lec@row{\@currentlabel}{}{#1}}
+\newcommand{\leanrow}[4]{\noindent\hbox to 3.2em{\textbf{#1}\hfil}\begin{minipage}[t]{\dimexpr\linewidth-3.4em}%
+  \raggedright\ifstrempty{#2}{}{\texttt{\small\breakdots{#2}}}\ifstrempty{#3}{}{ {\small\itshape #3}}\end{minipage}\par\smallskip}
+\ExplSyntaxOn
+\cs_generate_variant:Nn \tl_replace_all:Nnn {NVn}
+\NewDocumentCommand{\breakdots}{m}{\tl_set:Ne \l_tmpa_tl {\tl_to_str:n{#1}}
+  \tl_replace_all:Nnn \l_tmpa_tl {.} {.\allowbreak}
+  \tl_replace_all:NVn \l_tmpa_tl \c_underscore_str {\_\allowbreak} \tl_use:N \l_tmpa_tl}
+\ExplSyntaxOff
+\newcommand{\leantable}{\section*{The Lean statements}\addcontentsline{toc}{section}{The Lean statements}%
+  \hypertarget{leantable}{}\leantabletext\par\medskip\@starttoc{leanrows}}
+\providecommand{\leantabletext}{}
+
+% ---- what is written for the author only; \forauthorfalse removes it
+\newif\ifforauthor \forauthortrue
+\newenvironment{forauthor}{\par\medskip\noindent\begingroup\small\color{blue!45!black}\textbf{For the author.}\ }{\par\endgroup\medskip}
+\newcommand{\question}[1]{\textbf{#1}}
+
+\setlength{\parskip}{2pt plus 1pt}
+\numberwithin{equation}{section}
+\renewcommand{\qedsymbol}{$\square$}

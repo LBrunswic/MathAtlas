@@ -8,9 +8,9 @@ SHELL := /bin/bash
 PY := python3
 
 .PHONY: check mirror selftest gate-host gate-dropbox-ignore gate-registers gate-deps lib-check papers-check \
-        gate-cassettes gate-tests gate-atlas ledgers regression test doubledag imports
+        gate-cassettes gate-tests gate-lectures gate-atlas ledgers regression test doubledag imports
 
-check: gate-host gate-dropbox-ignore gate-registers gate-deps gate-cassettes gate-tests lib-check papers-check gate-atlas
+check: gate-host gate-dropbox-ignore gate-registers gate-deps gate-cassettes gate-tests gate-lectures lib-check papers-check gate-atlas
 	@echo "check: all gates green"
 
 gate-host:
@@ -20,6 +20,11 @@ gate-host:
 # reports/atlas/textmode.py expands the text-mode ones). Reads the committed atlas.html, builds nothing.
 gate-atlas:
 	$(PY) reports/atlas/check.py reports/atlas/atlas.html
+
+# Every statement of the lecture notes names a Lean theorem that exists and is strict; every exercise
+# has its solution; no question asked there has been answered already (lectures/STYLE.md).
+gate-lectures:
+	@for c in lectures/*/lecture.toml; do $(PY) tools/lecture.py check $$(dirname $$c) || exit 1; done
 
 gate-dropbox-ignore:
 	$(PY) tools/dropbox_ignore.py --check
