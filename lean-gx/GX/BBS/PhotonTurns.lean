@@ -70,7 +70,8 @@ New here: the wedge turning `k` times at a light-like `p`. The definition and th
 * **(a) On the link.** The surgery is read on the link of the line (DEC-250 (a)). The singular
   AdS-spacetime glued from a wedge turning `k` times is not built, here or for `bbsrem:degk`. That the
   arc `[a, b]` can be that of the wedge between two given time-like planes through `c` is not stated here;
-  for one turn that link is `GX.adsPhoton_lines_signs` (`GX.BBS.AdSPhotonLine`).
+  for one turn that link is `GX.adsPhoton_lines_signs` (`GX.BBS.AdSPhotonLine`), and the glued
+  spacetime `GX.adsPhotonSpace_singular` (`GX.BBS.AdSPhotonSingular`).
 * **(b) A construction, not a classification.** The remark says that one can construct light-like
   singularities of every degree `2k` in this way. It does not say that each one is obtained so, and
   neither does this file. In the reading of DEC-258 (b), where the wedge removed has `a < b`, every link

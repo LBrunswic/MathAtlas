@@ -127,6 +127,7 @@ import GX.BTZ.SurjConstruct
 import GX.BTZ.DeformationSpace
 import GX.BTZ.CocompactFuchsian
 import GX.BTZ.Headline
+import GX.BTZ.TorusInstance
 import GX.BTZ.HolonomyPrintedCor
 import GX.BTZ.SmoothCauchy
 import GX.Topology.SLSCCompact
@@ -426,6 +427,8 @@ import GX.BBS.AdSPhotonData
 import GX.BBS.HSHyphypTachyon
 import GX.BBS.AdSPhotonLine
 import GX.BBS.AdSPhotonSpace
+import GX.BBS.AdSPhotonChart
+import GX.BBS.AdSPhotonSingular
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull

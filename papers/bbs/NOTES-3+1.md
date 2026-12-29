@@ -12393,7 +12393,7 @@ it is a sphere (two open discs and an annulus), closed, causal, `IsPositive`. Th
 *Two definitions of § 6.* The printed domination, « every causal tangent vector for $g$ is time-like for $g'$ » (l.2382), is written on metrics in lean-lorentz, inside `Lorentz.Metric.IsStablyCausal`, whose `g′` is asked to be causal where l.2390 says chronological. Two definitions and an instance would close two rows; but lean-gx does not depend on lean-lorentz, which is the package of /ett-programme.
 
 *The debts.* T-bbs-inextensible-curves: worth its dispatch, the proof is written. The hypothesis `CompactOneManifoldInput`: DEC-327 (b) lets it stay, no row says « cited » any more, and the new declarations do not take it; not worth a dispatch. The refactor of `HSLightlikeSides.lean` and `HSDeSitterSide.lean`: no row, and it moves files that §§ 4–5 are about to use; not before them.
-T-bbs-ads-photon-space: two or three dispatches for a text without a label; after the rows.
+T-bbs-ads-photon-space: two or three dispatches for a text without a label; after the rows. (Done 2026-12-29: `GX.adsPhotonSpace_singular`.)
 
 ### § 7. Order
 
@@ -13306,6 +13306,11 @@ Consequences **[r]**.
 1. *Consequence 1, « as soon as `P_in` is not elliptic », and consequence 3, « with (N), `P_in` is elliptic »*, are wrong when there is no incoming particle: on `HS²`, `D₋ = ℍ²₋`, the lifted holonomy of `C₋` is `δ`, `P_in` is trivial, so not elliptic in the sense `|tr| < 2`, and `T` joins `D₋` to `ℍ²₊` ([scaffold] `theoremG_vacuum`). Read « as soon as `P_in` is hyperbolic or parabolic », and « `P_in` is elliptic, or `D̄₋` has no singularity ». With at least one singularity a trivial `P_in` does not occur ([scaffold] `end_elliptic_wide`). The same holds for Conjecture G in N4 and N5, « in type 1, `C_±` are elliptic ».
 2. *N5, « If T does carry tachyons or photons, […] `P_in` alone no longer decides the outcome »*: for `P_in` hyperbolic or parabolic it still decides it. What it no longer decides is the holonomy of the hole.
 3. *N5, Proposition G0*, does not ask that the points of `T` of degree 2 over `dS²` have non-trivial holonomy. The proof uses it; whether G0 is false without it is not known.
+
+**Addition, 2026-12-29** (T-3p1-theorem-g-outcome; [scaffold] `GXScaffold/Interaction/TheoremGOutcome.lean`, 0 `sorry`, not read by the author). The earlier entries are not edited.
+1. *Consequences 1 and 3, as corrected above, are compiled* on the hypotheses of Theorem G, with the condition on the points of `Σ` of degree 2 over `dS²`: `TheoremGData.outcome`, `TheoremGData.of_future`. Which of the two forms of the hole goes with which type of `P_in`, and the holonomy of the hole, are not said.
+2. *(N) is not needed there*, against consequence 4, « (N) is used only to pass from `P_in` in `PSL(2, ℝ)` to the lift », and against N9, which draws (F1) to (F4) from it. `types_of_pair`: for a hyperbolic region with compact closure and cone angles `≤ 2π`, disc or not, the lifted holonomy of `C` is hyperbolic or parabolic with a fixed point; or elliptic, of angle in `]0, 2π[`; or `δ`. If the developing map is onto, close the cone points one after the other: each step composes `f` with a conjugate of `R̃(2π − θ)`, which only pushes it forward, and at the end it is `δ`. The relation (N) itself is not proved, nor is the sentence of (F2) on the funnel.
+3. *N5, « let P_in = hol(C₋) be the total incoming momentum »*, is to be read for a `C₋` without singular point. If light-like particles are on `C₋`, `hol(C₋)` from the hyperbolic side does not see them. On the sphere of two photons ([l] `GX.PhotonPair.PhotonTriangle`) it is trivial, lifted to `δ`, while the product of the two momenta is hyperbolic ([l] `PhotonTriangle.momentum`), and the de Sitter region ends in a black hole. Theorem G is not contradicted: a trivial `P_in` is in no row of its table. But in correction 1, « when there is no incoming particle » means « none in `D̄₋` »; and a trivial `P_in` does not give a scattering. For light-like particles on `C₋`, a statement on the product of the momenta is not proved here.
 
 ### § 2. The second paragraph of the uniqueness remark
 

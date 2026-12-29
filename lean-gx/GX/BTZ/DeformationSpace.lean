@@ -65,6 +65,7 @@ It is not the same **up to isotopy**: `f` and `f ∘ (x, t ↦ −t)` are homoto
   copy in `Type` (`GX.EGeZeroExtensions.PgcdPpcm.exists_copy`), but `Marking` is stated in `Type`.
 * **Instances.** `exists_zero_three`: both parts of `AdmClass 0 3` have a point, and those of `DefSpace 0 3` if the map is onto. No Lean term of `MarkedMfd g s` with
   `2g − 2 + s > 0` is given here; `exists_level_two` of `SurjConstruct.lean` has all the fields, for `(0, 3)`, the strong form of Cauchy-compact by `exists_of_isAdmissible`.
+  Terms: `exists_markedMfd_zero_three` of `Headline.lean`, and for `(1, 1)` `GX.TorusInstance.instance_two_zero`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.
 -/

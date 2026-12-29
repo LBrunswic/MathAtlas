@@ -1,0 +1,7 @@
+---
+id: 1461
+title: The marked E₀-manifolds of the torus with one puncture over one linear part: GX.TorusInstance, a plane of translation parts with explicit matrices
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-torus-fibre. GX/BTZ/TorusInstance.lean, namespace GX.TorusInstance, (g, s) = (1, 1). Γ = ⟨a, b, c | [a, b]c = 1⟩, ρ_{u,v}(a) = L(A) + u, ρ_{u,v}(b) = L(B) + v, A = (1 1; 1 2), B = (1 −1; −1 2). (1) isAdmissible_rep_iff: admissible if and only if −u₀ + u₁ + 2u₂ + v₀ − v₁ + 2v₂ = 0; isDirect_rep: direct always, a condition on the linear part. (2) isConjRep_rep_iff: two admissible ones are conjugate in Isom₀ if and only if α = ⟨u, (0, 2, 1)⟩ and β = ⟨v, (0, −2, 1)⟩ are the same; the vectors are fixed by L(A) and L(B). (3) bijOn_pt: (α, β) ↦ pt (α, β) is a bijection of ℝ² onto the classes X of DefSpace 1 1 with [ρ_L] = [lin₀] in LinClass 1 1; bijOn_pt_reflect: the opposite sense, over another class. LinClass is not Teichmüller space, and nothing here is btzprop:mr_mr. (4) For every (g, s): isAdmissible_of_isConjRep, linPart, linPart_eq_iff (a class over [l] has a representative of linear part l). Method: conjugation of L + τ by a translation w adds w − L(γ)w; when only 1 commutes with the linear parts in SO₀(1, 2) (eq_one_of_commute) there is no other conjugation (isConjRep_rep_iff_exists). To exclude other commuting elements, 18 linear hypotheses in 9 unknowns: linarith is too slow, take the coefficients from an exact row reduction and use linear_combination.

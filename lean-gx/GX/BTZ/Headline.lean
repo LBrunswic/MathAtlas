@@ -18,7 +18,8 @@ No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `b
 * `btzprop_hol_map`, `btzprop_surjective`, `btzthm_princ`: the three statements; the last two have the form with the orientation of `Σ*` fixed (the direct parts) and the
   form with it free.
 * `MarkedMfd.exists_product`: the manifolds of the deformation space are `Σ × ℝ` with the lines `{q_j} × ℝ`.
-* `exists_markedMfd_zero_three`: an instance, `(g, s) = (0, 3)`.
+* `exists_markedMfd_zero_three`: an instance, `(g, s) = (0, 3)`, with a linear holonomy. For `(1, 1)`, the marked manifolds over one class of linear parts, in bijection with `ℝ²`:
+  `GX.TorusInstance.bijOn_pt` (`GX/BTZ/TorusInstance.lean`).
 
 ## Hypothesis checklist
 

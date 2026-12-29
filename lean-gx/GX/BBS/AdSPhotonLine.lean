@@ -90,11 +90,13 @@ the line (the last clause of `GX.GammaLinkCircle.IsPhotonLineLink.signs`).
 
 ## SCOPE (disclosed)
 
-* **(a) The glued spacetime is not built.** « The link of the line `c` in the glued spacetime » would need: the quotient of
+* **(a) The glued spacetime is not built here.** It is in `GX.BBS.AdSPhotonSpace`, `GX.BBS.AdSPhotonChart` and `GX.BBS.AdSPhotonSingular`,
+  where every link of a point of the two lines has these signs (`GX.signs_adsPhotonLine`). « The link of the line `c` in the glued spacetime » needs: the quotient of
   `closure D` by `P₁ ∼ P₂` through `U_{a₂ − a₁}`; for a circle `C` as here, a homeomorphism of the suspension `e(𝔢(L))` onto an open
   neighbourhood of the image of the line, induced by `Φ` on the vectors whose direction is off `]a, b[`, and its reading across the
   glued face; the singular AdS structure on the quotient. The quotient, with its
-  AdS structure off the two lines, is in `GX.BBS.AdSPhotonSpace`; the rest is not built. For the space-like lines these are
+  AdS structure off the two lines, is in `GX.BBS.AdSPhotonSpace`; the homeomorphism is
+  `GX.adsPhoton_lineChart`, and the structure `GX.adsPhotonSpaceStructure`. For the space-like lines these are
   `GX.BBS.AdSTachyonSpace`, `GX.GammaLinkCircle.DevData.IsTachyonLine.lineHomeo` with its two readings, and
   `GX.BBS.AdSTachyonSingular`. Here the type and the signs are those of the link of the surgery (DEC-250 (a)).
 * **(b) The gluing map** is in the group: the isometry over an orientation-reversing map that exchanges `P₁` and `P₂` and
@@ -102,8 +104,9 @@ the line (the last clause of `GX.GammaLinkCircle.IsPhotonLineLink.signs`).
   At `c̃` such an isometry keeps `x₀` and `n = t − y₁`, which determine a point of `P_{a₂}`; so on `P_{a₁}` it is
   `U_{a₂ − a₁}`, and `P₁` is identified with `P₂` in the same way.
 * **(c) The parameter.** `IsAdsLightlikeGeod.exists_links` gives the links for one choice of data `(Q, U)` of `c`; `signs` holds for
-  every choice, whichever of `P_{a₁}`, `P_{a₂}` comes first. That the links exist for every choice of data is not stated;
-  that they exist for every two distinct time-like planes through `c` is (`GX.adsPhoton_lines_signs`).
+  every choice, whichever of `P_{a₁}`, `P_{a₂}` comes first. That the links exist for every choice of data is in
+  `GX.BBS.AdSPhotonChart` (`GX.IsAdsPhotonData.exists_isPhotonLineLink`);
+  that they exist for every two distinct time-like planes through `c` is here (`GX.adsPhoton_lines_signs`).
 * **(d)** `HasType (.lightlike true false 2)` is the type in the literal convention, `true` for « future »: `C.pt` is the future
   direction of the line, at `c` and at `c₊` (`….pt_mem`; and, argued, `….covers`: the elements of `G₋₁` preserve the time
   orientation).

@@ -6,6 +6,7 @@ import GXScaffold.Spherical.TroyanovAngles
 import GXScaffold.Spherical.ThurstonSuspension
 import GXScaffold.Interaction.FunnelGTilde
 import GXScaffold.Interaction.TheoremGEnds
+import GXScaffold.Interaction.TheoremGOutcome
 import GXScaffold.BBS.ThetaZero
 import GXScaffold.BBS.SingularCausalityOpen
 import GXScaffold.BBS.InteractionClauseOpen

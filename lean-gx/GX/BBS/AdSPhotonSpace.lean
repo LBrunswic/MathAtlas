@@ -49,7 +49,7 @@ such `c` has: `GX.IsAdsLightlikeGeod.exists_data`) and all `a₁ < a₂`; the da
 | `c`, `c₊`, `P₁`, `P₂` (l.1409–1423) | ✓ any light-like geodesic; the readings of `c₊` and of `P_i` are those of `GX.BBS.AdSPhotonData` |
 | the order of `P₁`, `P₂` | ⚠ `a₁ < a₂`, `P_i = P_{a_i}`; for `a₁ > a₂` exchange the two names: the pairs `{p, U p}` are the same, since `U_{a₂ − a₁}⁻¹ = U_{a₁ − a₂}` |
 | « the component `D` … containing the future of `c` » (l.1425–1426) | ⚠ reading of `GX.BBS.AdSPhotonData`: `D` is the component that contains `I⁻(c)` and `I⁺(c₊)`; none contains `I⁺(c)` (`GX.IsAdsPhotonData.future_not_subset`) |
-| « Glue the boundaries `P₁` and `P₂` » (l.1425) | ⚠ reading, as for the space-like lines (DEC-320 (a)): the topological quotient of `closure D`, which contains `c` and `c₊` |
+| « Glue the boundaries `P₁` and `P₂` » (l.1425) | ⚠ reading of record (DEC-370 (a)), as for the space-like lines (DEC-320 (a)): the topological quotient of `closure D`, which contains `c` and `c₊` |
 | « by an isometry of `ũAdS₃` fixing every point in `c` (and in `c₊`) » (l.1426–1427) | ✓ `U_{a₂ − a₁}`, the only lift of an element of `G₋₁` that fixes `c` pointwise and carries `P₁` onto `P₂` (`GX.IsAdsPhotonData.stab`, `GX.IsAdsPhotonData.existsUnique_glue`) |
 | « containing two […] lines » (l.1427) | ✓ disjoint, closed, embedded; « singular » is not stated: SCOPE (a) |
 | « is a singular AdS-spacetime » (l.1427) | ⚠ only off the two lines, `regStr`: SCOPE (a) |
@@ -60,8 +60,9 @@ such `c` has: `GX.IsAdsLightlikeGeod.exists_data`) and all `a₁ < a₂`; the da
   space is Hausdorff and locally compact, contains `c` and `c₊` as disjoint closed lines, and is regular AdS off them. Not proved
   here: charts at the points of `c` and `c₊`, hence that `𝒩` is a 3-manifold there; the structure on the whole of `𝒩`
   with singular set `c ∪ c₊`; that the two lines are singular (that `regStr` does not extend across them); a time
-  orientation or a causality on `𝒩`. This is left to `T-bbs-ads-photon-space`. The structure of record on `𝒩` is not
-  chosen here.
+  orientation or a causality on `𝒩`. All but the time orientation and the causality is in `GX.BBS.AdSPhotonChart` and
+  `GX.BBS.AdSPhotonSingular` (`GX.adsPhotonSpace_singular`). The structure of record on `𝒩` is
+  `GX.adsPhotonSpaceStructure` (DEC-370 (b)), not a declaration of this file.
 * **(b)** Of the degree and of the names given to the two lines (l.1428–1429) nothing is said here; the links are in
   `GX.BBS.AdSPhotonLine`.
 * **(c)** Second countability of `𝒩`, its homeomorphism type, and the dependence of `𝒩` on `a₁`, `a₂` and on the choice

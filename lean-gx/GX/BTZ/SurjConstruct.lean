@@ -6,7 +6,7 @@ import GX.BTZ.LevelFourInstance
 
 Target `T-btz-surj-construct` (`roadmap/roadmap.toml`; plan: `lean-gx/campaign/T-btz-headline-repr/PLAN.md` § 2, step 11). `papers/btz/legacy/labeled/BTZ_1.tex`, § 4.2.
 0 `sorry`, standard axioms, no cited input. **No row is marked**: `btzprop:surjective` (l.1250) is about a map between two sets of classes, which are not defined here; what is
-proved is what its surjectivity asks of the manifolds. The map is onto: `GX.DeformationSpace.btzprop_surjective` (`GX/BTZ/Headline.lean`). The map is onto: `GX.DeformationSpace.btzprop_surjective` (`GX/BTZ/Headline.lean`).
+proved is what its surjectivity asks of the manifolds. The map is onto: `GX.DeformationSpace.btzprop_surjective` (`GX/BTZ/Headline.lean`).
 
 > Starting from such an admissible representation $\rho: \Gamma \rightarrow \isom(\mass{})$, our goal is to construct a globally hyperbolic Cauchy-complete spacetime of given
 > admissible holonomy. (l.1183)
@@ -69,7 +69,8 @@ keep the lines and `φ(M)`, so `φ_*` is an isomorphism of `π₁(reg)`; the lin
   joins the two files. The first has also the passage of a marking to a Cauchy extension, proved here
   independently, and here the holonomy is kept exactly. That `N` is unique, or depends continuously on `ρ`, is not here.
 * (d) `N` is not compared with the manifold of the text, built from an ideal triangulation (l.1190–1246).
-* (e) `s = 0` is not covered. The instance is of genus `0` and linear; no admissible `ρ` of genus `g ≥ 1` is exhibited here.
+* (e) `s = 0` is not covered. The instance is of genus `0` and linear; no admissible `ρ` of genus `g ≥ 1` is exhibited here. For
+  `(1, 1)`, with translation parts that no conjugation removes: `GX.TorusInstance.exists_mfd` (`GX/BTZ/TorusInstance.lean`).
 * (f) The carriers are in `Type`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.

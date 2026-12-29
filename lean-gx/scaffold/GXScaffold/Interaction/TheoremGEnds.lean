@@ -85,7 +85,8 @@ dispatch rules). `N5 l.` / `N9 l.` is `NOTES-3+1.md`; `l.` is `papers/bbs/legacy
   of its closure (relatively clopen in the past time-like part, hence a component when connected).
   That `C₋` is *the* end of `D₋` is read as `C₋ ⊆ closure D₋`; `D̄₋ = D₋ ∪ {cusps}` through `sing_eq`.
 * **(b)** The end column rests on (N) (`GX.RelationN`) and on `isLift`, carried as the dispatch
-  rules; (N) itself (tangent lifts, Hopf's Umlaufsatz) is T-3p1-theorem-g's. `C₋` is read regular
+  rules; (N) itself (tangent lifts, Hopf's Umlaufsatz) is not proved. The
+  types of `P_in` in the three rows do not need it: `GX.types_of_pair` (`Interaction.TheoremGOutcome`). `C₋` is read regular
   (in `Σ ∖ 𝒮`, PhotonCircles SCOPE (b)).
 * **(c) Not stated**: « conical at infinity » (elliptic row), « a funnel » (hyperbolic row, Lemma F's
   funnel sentence), G's outcome column (G0), and the printed parabolic row « no photon circle »,
