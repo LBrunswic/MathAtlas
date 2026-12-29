@@ -3453,3 +3453,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 55 of 68, btz 8 of 53, unchanged.
 - gates: lean-gx build and audit ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: first run red on papers/btz only, because of a mark in a draft file of another target written while the gate ran; mark removed, papers-check run again: green, all else green
 - commits: 38a7e899
+
+## 2026-12-29 08:08 · wave of 3 and a row audit · T-btz-egezero-causality, T-btz-e0-spear-curves, T-btz-e0-graph-complete
+- eight rows of btz marked: btzlem:surface_causal (DEC-357), btzprop:FZenon_injectif, btzrem:reg_GH (DEC-358), btzlem:surface_complete, btzlem:curve_extension (DEC-359), btzlem:intersect_number_compact, btzlem:intersect_number_complete, btzcor:intersect (DEC-360). Two independent audits for each, all A. Closure of btz **16 of 53**; bbs 55 of 68.
+- btzlem:past_BTZ proved with reg_{>0}(c) at l.539; the symbol is the author's, OQ-221. Findings on the text: l.616-617, l.913, slips of proofs. Two entries added to btz's restatements.
+- in progress: T-gx-causal-pin-bump-glues; then the three rows of § 5.3.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220, OQ-221.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: fb67d873
