@@ -3491,3 +3491,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 2ed5dee9
+
+## 2026-12-29 11:14 · wave of 2 · T-btz-egezero-extension-hausdorff, T-btz-egezero-cauchy-abs-max
+- btzlem:extension_hausdorff marked, as printed; btzprop:cauchy_abs_max marked in a corrected form (DEC-364, the author's DEC-125 (e) for every angle), the finding kept. Two independent audits for each, all A. Closure of btz **35 of 53**; bbs 55 of 68.
+- in progress: T-btz-egezero-add-param, T-btz-cusp-cauchy, T-btz-egezero-blunt-lemma. Opened: T-btz-common-reg-printed.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 0c189193
