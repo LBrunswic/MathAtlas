@@ -3562,3 +3562,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 713957c5
+
+## 2026-12-29 15:50 · plan (sixty-ninth of bbs), and a wave of 3 started
+- six closer targets made ready, none held by an open question; started: T-bbs-s6-static-maximal, T-bbs-photon-pair-sphere, T-bbs-ads-shift-quotients. Next: T-btz-cocompact-fuchsian, T-btz-torus-fibre, T-bbs-ads-photon-glue.
+- T-btz-hol-map, T-btz-surjective, T-btz-headline: proved, blocked on the marks (OQ-223, OQ-224). T-btz-cauchy-gh-e0 and T-gx-causal-pin-bump-geroch wait on OQ-202.
+- gx: five of the six open rows have no proof missing; they stay partial by DEC-27 and DEC-48, the author's.
+- waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
