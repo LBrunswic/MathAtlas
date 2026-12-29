@@ -3577,3 +3577,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 1ec17f41
+
+## 2026-12-29 17:37 · wave of 3 · T-bbs-photon-pair-hole, T-bbs-ads-photon-glue, T-btz-cocompact-fuchsian
+- the collision of two photons with a future BTZ-like line, and its extension with the three lines, all causal in the sense of bbsdef:Hcausal, and a closed time-like curve; the glued space of the light-like lines, regular off them, for every light-like geodesic; an explicit cocompact Fuchsian group, so that for s = 0 the holonomy is not injective, without hypothesis, for its surface. Independent audits, no major finding. No row closes: btz 45 of 53, bbs 55 of 68.
+- the facts of OQ-212 and OQ-223 are brought up to date; questions, answers and recommendations unchanged; the prepared answers still apply.
+- started: T-bbs-ads-photon-space (with a DEC row to draft for it, the analogue of DEC-320 (a)), T-btz-torus-fibre, T-3p1-theorem-g-outcome.
+- waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 8095729a
