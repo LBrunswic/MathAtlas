@@ -1,0 +1,7 @@
+---
+id: 1469
+title: From c̃ to every space-like geodesic c, for a closed set of ũAdS₃ glued along a face: GX.GeneralLine.Carries and IsGluedStr; for half-planes, HalfPlanes.exists_normal
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-ads-general-line. GX/BBS/AdSGeneralLine.lean. Do not define the general space as an image. Define it from the text's data as LeafQuot F P σ (kb 1454), and its structure by IsGluedStr F P σ Λ A: singular set the image of Λ, and near every point of F off Λ and off the upper face the gluing map (w ↦ [w] on F, w ↦ [σ w] off F) is an embedding. Prove IsGluedStr once, at the normal form (exists_glueMap shrinks an open set). An isometry φ (IsAdsLift) with φ F = F′, φ P = P′, φ Λ = Λ′ and φ σ = σ′ φ is a Carries: IsGluedStr.carry gives existence, IsGluedStr.isIso_homeo an isomorphism by the homeomorphism [p] ↦ [φ p], IsGluedStr.isIso_refl uniqueness; the clauses of a theorem then pass one by one with the …_homeo lemmas of IsIso (isSingularLine_homeo, isSingLinePointVia_homeo, isRegularInFact_homeo, …). φ σ = σ′ φ on the whole of ũAdS₃: comm_boost, two lifts that agree at one point. Data: GX.AdSBTZData and exists_normal for two time-like planes; GX.GeneralLine.HalfPlanes and exists_normal for two space-like half-planes, one above the other; above_iff_meets to check « above »; pair_trichotomy when they may be on opposite sides. The side y₂ < 0 is reached by halfTurn, which is in G₋₁: no sign changes, ρ B_s = B_{−s} ρ. It does not apply to spaces glued to a suspension (kb 1467), which are not a LeafQuot.

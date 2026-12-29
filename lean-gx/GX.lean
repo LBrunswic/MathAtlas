@@ -461,6 +461,9 @@ import GX.BBS.ThierryLiteralSphere
 import GX.BBS.SurgeryExample
 import GX.BBS.AnnulusCollar
 import GX.BBS.AdSCutGlue
+import GX.BBS.AdSGeneralLine
+import GX.BBS.AdSPhotonCut
+import GX.BBS.AdSWedgeInsert
 import GX.BBS.ClosedDiscs
 import GX.BBS.ConeValue
 import GX.Lorentz.HypConeSurface

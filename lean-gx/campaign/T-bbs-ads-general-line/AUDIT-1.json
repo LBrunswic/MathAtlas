@@ -1,0 +1,240 @@
+{
+ "target": "T-bbs-ads-general-line",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "summary": "The three theorems hold for every space-like geodesic c, from the data of the text, with nothing taken from the standard case. No change to a Lean statement or proof; four docstring edits, two REPORT edits. A DEC row (DEC-374) is drafted, since DEC-371 (c) and DEC-372 (c) list a general c under « Not ruled ».",
+ "labels": [],
+ "labels_note": "No label is claimed, none is marked.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true, no lake build: the file as it is, with #print axioms on 17 theorems (propext, Classical.choice, Quot.sound only); the copy renamed by the graduation rules with « import GX » (no name clash), again with lean_edits, and with lean_edits and dec_edits; the five strict files with 4_strict_docstrings. All clean. Header ends at character 6447, 6676 with all edits. No name begins with not_. causal_import_gate ok. No clash with AdSPhotonCut or AdSWedgeInsert (other namespaces)."
+ },
+ "scope_of_files": "git status: the file and the campaign directory. AdSPhotonCut.lean and AdSWedgeInsert.lean are another closer's.",
+ "checks": {
+  "1_definitions": "HalfPlanes has c, S₁, S₂, that c is a space-like geodesic, that S₁, S₂ are half-planes bounded by c, and S₂ ⊆ I⁺(S₁): no side, no rapidity, no normal form among the fields. AdSBTZData has c, Q₁, γ₀; tachyon_printed starts from c and two distinct time-like planes and gives exactly one datum. D is « the other component » of the complement of c ∪ c₊ ∪ P₁ ∪ P₂ (AdSBTZData.other, isComponent_other), as at l.1216–1220. Q₁ ≠ Q₂ is needed: for Q₁ = Q₂ the isometry is the identity and there is no wedge; the text's « crosses successively Q₁, Q₂ » implies it. Everything is inhabited at c ≠ c̃: halfPlanes_instance and tachyon_instance meet all hypotheses at once.",
+  "2_half_planes": "By hand. At c̃ the planes containing it have a normal in the plane of (t, y₂); space-like means a time-like normal, so t cosh a = y₂ sinh a, one a each, and the two halves are S_a (y₂ > 0) and ρ S_a (y₂ < 0): agrees with isSpacelikeHalfPlane_adsInstLift_iff. For u on the side |t| < y₂ and v′ on the other, x₀x₀′ > √(1 + y₁²)√(1 + y₁′²) ≥ 1 − y₁y₁′ and tt′ + y₂y₂′ of the mirror image is > 0, so the product of u and v′ is > 1 at angles less than π apart: not causally related. So I⁺(S₁) meets no half-plane of the other side; the clause l.1270 is enough to exclude such pairs, as claimed, and on one side it is a < b. No isometry of G₋₁ fixing c̃ pointwise joins the sides, since it is a boost, which keeps each side. Outside G₋₁ two do, not one: (t, y₂) ↦ (−t, −y₂), which reverses the time, and y₂ ↦ −y₂, which reverses the orientation only; the docstring named the first alone.",
+  "3_conclusions": "Compared clause by clause. Tachyon.singular against adsTachyonSpace_singular: all kept but the explicit charts (a chart from the whole of e(𝔢(L)) onto a neighbourhood of each line exists; its target is not named), and the clauses on δ, φ₁ and the strips, which are absorbed by IsGluedStr and its uniqueness; added: degree 2, not regular in fact. cut_singular against spacelikeWedge_singular: all kept, chart by existence. misner_singular against misnerWedge_singular: all kept, chart by existence with target everything; the uniqueness from the regular part is replaced by that of IsGluedStr; added: homeomorphic to ℝ³. The one loss is said, SCOPE (d).",
+  "4_signs": "Every link of a point, in any local model, is carried by IsIso.isSingLinePointVia_homeo, so its type and both signs are those at c̃. The transport is by lifts of elements of GX.kGroup, det 1 and time orientation kept, the group in which isomorphisms of structures are read; the side y₂ < 0 is reached by the half-turn, which is in it and only reverses c. Hence .spacelike false 2 on c and c₊ and .spacelike true 2 on the line of V removed, for every c. The two orders of Q₁, Q₂: swap changes the names P₁, P₂ and γ₀ to γ₀⁻¹ and gives the same relation p ∼ γ₀ p, so the same space (isIso_swap). This agrees with OQ-187: the sign of a line does not depend on which plane is called Q₁, and c and c₊ have one sign in each convention. Nothing on the words of l.1229 and l.1235 is decided.",
+  "5_IsGluedStr": "Right: the only points not covered are those of the lines, where a structure has no regular chart, and those of the upper face, which are classes of points of the lower one. Not vacuous: F ∖ (Λ ∪ σP) is not empty in the three cases and the structures of record have it (isGluedStr_tachyon, isGluedStr_cut, isGluedStr_wedge). Unique up to the identity (isIso_refl), so nothing is lost by asking for a neighbourhood of each point and not for a whole strip. Agrees with DEC-320 (a), DEC-371 (b), DEC-372 (b) at c̃ and has the form of DEC-320 (b).",
+  "6_finding_of_the_report": "True and well put: l.1268–1275 is not false; l.1270 is needed, and l.1351–1352 has it by reference."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean:7, header title",
+   "what": "« every two time-like planes »: the theorem is for two distinct ones.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean, SCOPE (b)",
+   "what": "That the transport does not change the signs is said without its reason.",
+   "fix": "lean_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean, SCOPE (c); REPORT not_proved",
+   "what": "Only the time-reversing isometry is named for a pair on opposite sides; y₂ ↦ −y₂ keeps the time, reverses the orientation, and does it too.",
+   "fix": "lean_edits[2], report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean, above_iff_meets",
+   "what": "The clause is at l.1270, not l.1271.",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean, SCOPE (a)",
+   "what": "The general spaces and structures have no ruling; DEC-371 (c) and DEC-372 (c) say so.",
+   "fix": "dec_row, dec_edits"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+   "old": "the glued `D` for every two time-like planes through `c`,",
+   "new": "the glued `D` for every two distinct time-like planes through `c`,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+   "old": "the transport does not change them. OQ-179",
+   "new": "the transport does not change them: an isomorphism of structures is read in `G₋₁`, which keeps the\n  orientation and the time orientation of `ũAdS₃` (`GX.kGroup`), also when it reverses `c`. OQ-179"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+   "old": "an isometry that reverses the time does, for instance `(t, y₂) ↦ (−t, −y₂)` followed by a boost.",
+   "new": "an isometry that reverses the time or the orientation does: `(t, y₂) ↦ (−t, −y₂)`, or `y₂ ↦ −y₂`, followed by a boost."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+   "old": "in the future of `S₁` »** (l.1271):",
+   "new": "in the future of `S₁` »** (l.1270):"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-general-line/REPORT.json",
+   "old": "that a time-reversing isometry glues a pair on opposite sides: by hand only",
+   "new": "that an isometry reversing the time, or the orientation, carries one half-plane of a pair on opposite sides to the other: by hand only"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-general-line/REPORT.json",
+   "old": "334d224c00a9a935f2b4ac03e0ad228dff56adc2815436d52f647749cc7421b9",
+   "new": "aaff4c1ee67a2c8bcbeda3bf1b69559b505edb9c8fbaafacba9c09d47c9c96a7"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean": {
+   "before": "334d224c00a9a935f2b4ac03e0ad228dff56adc2815436d52f647749cc7421b9",
+   "after": "aaff4c1ee67a2c8bcbeda3bf1b69559b505edb9c8fbaafacba9c09d47c9c96a7"
+  },
+  "lean-gx/campaign/T-bbs-ads-general-line/REPORT.json": {
+   "before": "d509d376b20bca02c359c7827c14a82727faf4a42b02d7f1a3a5f3cde002bbc7",
+   "after": "bf8923b201dda26a74766ac73ea90b4aea6328a742dfd6d91636dd7e7419a774"
+  }
+ },
+ "sha256_note": "After lean_edits and report_edits, without dec_edits.",
+ "dec_row": "| DEC-374 | 2026-12-29 | BBS § 3.7, every space-like geodesic c, after T-bbs-ads-general-line (GX/BBS/AdSGeneralLine.lean, namespace GX.GeneralLine); extends, from the geodesic of record c̃ to every c, DEC-320 (a) (D glued), DEC-371 (a), (b) (V removed) and DEC-372 (a), (b) for V (V glued), which are kept; of their « Not ruled », only the general c and the other side of c are ruled here: (a) l.1195–1196 print « Consider a space-like geodesic c in ũAdS₃, and two time-like totally geodesic planes Q₁, Q₂ containing c »; l.1269–1270, to which l.1351–1352 refer, « two space-like half-planes S₁, S₂ with common boundary c, such that S₂ lies above S₁, i.e. in the future of S₁ ». Facts, read in the text: c is any space-like geodesic; « half-plane » is not defined. The choice, definitional: a space-like half-plane with boundary c is a component of Π ∖ c, Π ⊇ c a space-like totally geodesic plane (IsSpacelikeHalfPlane); « above » is S₂ ⊆ I⁺(S₁); the spaces are, of record, Tachyon.Space, HalfPlanes.CutSpace and HalfPlanes.MisnerSpace, the topological quotients of the closure of D, of ũAdS₃ ∖ V and of the closure of V by the gluing of the two faces. Theorems: the gluing is the only lift of an element of G₋₁ that fixes c pointwise and carries Q₁ onto Q₂ (GX.existsUnique_adsBTZData), or S₁ onto S₂ (HalfPlanes.existsUnique_glue); S₁, S₂ are the images of S_a, S_{a+ζ} by an isometry, for one ζ > 0 (HalfPlanes.exists_normal); if neither of two distinct half-planes is above the other, V is empty (pair_trichotomy). (b) The choice, definitional, in the manner of DEC-320 (b): the singular AdS structure of record is the one whose singular set is the image of c ∪ c₊, for D, or of c, and for which the gluing map is an embedding near every other point (IsGluedStr). Theorems: it exists and is unique, the identity being an isomorphism; at c̃ it is that of the older rows, and it is the image of that one by an isometry (Tachyon.isIso_record, HalfPlanes.isIso_record). That the lines are singular is not part of the choice: no point of them is regular in fact. (c) Not ruled: the types of the lines and their signs, theorems (Tachyon.singular, HalfPlanes.cut_singular, HalfPlanes.misner_singular); « positive », « negative »: OQ-179 and OQ-187 stay open; DEC-373 for a general c. DEC-250 stands. No row of the ledger is closed by this ruling | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional and factorisation grounds; the author may reverse it by a later DEC row (session 2026-12-29) |",
+ "dec_check": "Within DEC-213: a term that the text does not define (« half-plane »), and which space and structure the names denote; no correction of the author. Extended: DEC-320 (a) (space and structure of the glued D), DEC-371 (a) and (b), DEC-372 (a) and (b) for V; all are kept, and at c̃ the new choice is the old one, a theorem. Of the « Not ruled » lists, only the general c and the other side leave. Not touched: DEC-320 (b) (already for every datum), DEC-372 for W (already for every light-like c), DEC-373. Quotations compared with l.1195–1196 and l.1269–1270 (TeX marks removed). Uniqueness of the gluing for D is stated for the planes Q₁, Q₂, and the row says so. 2578 characters, against 2458 for DEC-373: it covers three constructions. tools/registers.py check passes on a copy with the row after DEC-373. If T-bbs-ads-photon-cut needs a row it is DEC-375.",
+ "dec_edits": {
+  "note": "Only if the row is recorded, after lean_edits.",
+  "edits": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+    "old": "For the other data the definition is `IsGluedStr`, on which there is no ruling; the images of the\n  structures of record satisfy it, and it leaves no freedom.",
+    "new": "For the other data they are those of DEC-374: the quotient, with a structure that has\n  `IsGluedStr`; the images of the structures at `c̃` have it, and it leaves no freedom."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+    "old": "| ⚠ reading: `IsSpacelikeHalfPlane` |",
+    "new": "| ⚠ reading: `IsSpacelikeHalfPlane` (DEC-374 (a)) |"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+    "old": "| ⚠ reading: `S₂ ⊆ I⁺(S₁)`, equivalent",
+    "new": "| ⚠ reading: `S₂ ⊆ I⁺(S₁)` (DEC-374 (a)), equivalent"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSGeneralLine.lean",
+    "old": "with the lines `Λ`: a singular AdS structure `A` whose singular set is",
+    "new": "with the lines `Λ`, of record by DEC-374 (b) for `Tachyon.Space`,\n`HalfPlanes.CutSpace` and `HalfPlanes.MisnerSpace`: a singular AdS structure `A` whose singular set is"
+   }
+  ]
+ },
+ "master_text": {
+  "order": "lean_edits, report_edits; the DEC row and dec_edits after the second reader; graduate (GXScaffold → GX); 3_import to 8_register. If the row is not recorded, drop « The spaces of record: DEC-374. » from 6_roadmap[0].",
+  "2_curation": [],
+  "2_curation_note": "None. The rows and findings that say « at the geodesic of record » (bbsrem:positive_negative, notes and two findings; bbsrem:cuttachyon2; the finding of bbsprop:hyphyp on the convention) report what was proved there and stay true. ALL.json has no text on the geodesic of record: no pair.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdSCutGlue\n",
+    "new": "import GX.BBS.AdSCutGlue\nimport GX.BBS.AdSGeneralLine\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonSingular.lean",
+    "old": "Everything is at the geodesic of record. The structure for a general space-like\n  geodesic `c` is not transported.",
+    "new": "Everything is at the geodesic of record. For every space-like geodesic `c` and every two\n  distinct time-like planes through it: `GX.GeneralLine.Tachyon.singular` (`GX.BBS.AdSGeneralLine`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonSpacelikeWedge.lean",
+    "old": "A general `c` and the other side follow by isometries, not stated.\n  By hand: the totally geodesic half-planes with boundary `c̃` that are space-like are the `S_a` and their images by `y₂ ↦ −y₂`, and two on\n  opposite sides are not in the future of one another.",
+    "new": "For every `c` and every two space-like half-planes with\n  boundary `c`, one above the other: `GX.GeneralLine.HalfPlanes.cut_singular` (`GX.BBS.AdSGeneralLine`). There too: the space-like half-planes with\n  boundary `c̃` are the `S_a` and their images on the other side, and two on opposite sides are not in the future of one another (`GX.GeneralLine.sides_acausal`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSMisnerSingular.lean",
+    "old": "A general `c` and the other side follow by isometries, not stated.",
+    "new": "For every `c` and every two such half-planes:\n  `GX.GeneralLine.HalfPlanes.misner_singular` (`GX.BBS.AdSGeneralLine`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonGlue.lean",
+    "old": "the glued `D` is not transported.",
+    "new": "the glued `D` with its lines, for the general data, is\n  `GX.GeneralLine.Tachyon.Space` (`GX.BBS.AdSGeneralLine`)."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonSpace.lean",
+    "old": "the\n  space `𝒯` is not transported.",
+    "new": "the\n  space for the general data is `GX.GeneralLine.Tachyon.Space` (`GX.BBS.AdSGeneralLine`)."
+   }
+  ],
+  "4_note": "By grep, left as they are and true: AdSCutGlue SCOPE (a) (a general c for L₁⁺, by hand), AdSTachyonLine SCOPE (b), AdSShiftQuotient (the quotients), AdSWedgeInsert (scaffold, another closer).",
+  "5_kb": [
+   {
+    "title": "From c̃ to every space-like geodesic c, for a closed set of ũAdS₃ glued along a face: GX.GeneralLine.Carries and IsGluedStr; for half-planes, HalfPlanes.exists_normal",
+    "body": "GX/BBS/AdSGeneralLine.lean. Do not define the general space as an image. Define it from the text's data as LeafQuot F P σ (kb 1454), and its structure by IsGluedStr F P σ Λ A: singular set the image of Λ, and near every point of F off Λ and off the upper face the gluing map (w ↦ [w] on F, w ↦ [σ w] off F) is an embedding. Prove IsGluedStr once, at the normal form (exists_glueMap shrinks an open set). An isometry φ (IsAdsLift) with φ F = F′, φ P = P′, φ Λ = Λ′ and φ σ = σ′ φ is a Carries: IsGluedStr.carry gives existence, IsGluedStr.isIso_homeo an isomorphism by the homeomorphism [p] ↦ [φ p], IsGluedStr.isIso_refl uniqueness; the clauses of a theorem then pass one by one with the …_homeo lemmas of IsIso (isSingularLine_homeo, isSingLinePointVia_homeo, isRegularInFact_homeo, …). φ σ = σ′ φ on the whole of ũAdS₃: comm_boost, two lifts that agree at one point. Data: GX.AdSBTZData and exists_normal for two time-like planes; GX.GeneralLine.HalfPlanes and exists_normal for two space-like half-planes, one above the other; above_iff_meets to check « above »; pair_trichotomy when they may be on opposite sides. The side y₂ < 0 is reached by halfTurn, which is in G₋₁: no sign changes, ρ B_s = B_{−s} ρ. It does not apply to spaces glued to a suspension (kb 1467), which are not a LeafQuot."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2026-12-29 (master), from the list of what is left without a theorem in l.1213–1455",
+    "new": "evidence = \"RESULT (AUDIT-1, 2026-12-29): GX/BBS/AdSGeneralLine.lean, 0 sorry, standard axioms, (1) to (3), for every space-like c. (1) For every two distinct time-like planes through c, in either order: tachyon_printed, Tachyon.singular, the conclusions of adsTachyonSpace_singular, a chart along each line by existence only; the two orders give isomorphic spacetimes (Tachyon.isIso_swap). (2) IsSpacelikeHalfPlane; at c̃ they are the S_a and their images by the half-turn (isSpacelikeHalfPlane_adsInstLift_iff); HalfPlanes.exists_normal, one ζ > 0 and every a; pair_trichotomy: for two distinct half-planes neither of which is above the other (they are on opposite sides of c) V is empty and no lift of an element of G₋₁ fixes c pointwise and carries one to the other; l.1270 excludes them. (3) HalfPlanes.cut_singular and HalfPlanes.misner_singular, for the spaces defined from (c, S₁, S₂). The structure is IsGluedStr: it exists, is unique, and is the image of the one at c̃ (isIso_record). Signs in both conventions, OQ-179 and OQ-187 untouched. Instances at c = {(0, b e₂)}. The spaces of record: DEC-374. Not proved: L₁⁺ (l.1283–1293) for a general c. As planned: added 2026-12-29 (master), from the list of what is left without a theorem in l.1213–1455"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "For V glued, V removed, the cut along L₁⁺ and D glued (the tachyons c, c₊) the theorem is at the space-like geodesic of record, not for a general c.",
+    "new": "For D glued (the tachyons c, c₊), V removed and V glued the theorems are for every space-like c (T-bbs-ads-general-line, done since: GX.GeneralLine.Tachyon.singular, GX.GeneralLine.HalfPlanes.cut_singular, GX.GeneralLine.HalfPlanes.misner_singular); for the cut along L₁⁺ the theorem is at the geodesic of record."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not there: a general c, ζ < 0, a causality on 𝒯.",
+    "new": "Not there: a general c (done since, GX.GeneralLine.Tachyon.singular), ζ < 0, a causality on 𝒯."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not proved: for V a general c and the other side (isometries);",
+    "new": "Not proved: for V a general c and the other side (done since, GX.GeneralLine.HalfPlanes.misner_singular);"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not proved: a general c and the other side (isometries), a time orientation",
+    "new": "Not proved: a general c and the other side (done since, GX.GeneralLine.HalfPlanes.cut_singular), a time orientation"
+   }
+  ],
+  "6_roadmap_status": "T-bbs-ads-general-line active → done. The title is right as it is.",
+  "6_left_without_a_theorem_l1213_1455": [
+   "l.1230–1237: that the printed L₁, Q₁, Q₂ correspond to the library's data, on which the reading of the two sign paragraphs rests: argued, OQ-187",
+   "l.1235–1237 and l.1429: the words « negative » for c₊; the signs are theorems in both conventions, for every c, the words wait on OQ-179 and OQ-187",
+   "l.1276–1278: the insertion of V, and its sign: T-bbs-ads-photon-cut, active; for a general c, not planned",
+   "l.1283–1293: a general space-like c, L₂ for L₁, and that the space is the quotient of ũAdS₃ cut open along L₁⁺: by hand; the word « past » waits on OQ-179",
+   "l.1307–1310 (bbsrem:cuttachyon2, partial): the construction is a theorem in dS²; which of the two clauses is to be corrected waits on OQ-179",
+   "l.1334–1336 (bbsrem:degk, closed): proved on the links (GX.exists_tachyon_link_turns); no spacetime is built with a wedge turning k times",
+   "l.1394–1402 (bbsrem:kind_singularity_appears_several, none): Matschull's spacetimes, OQ-212",
+   "l.1418–1423: the limit of the pairs (cⁿ, cⁿ₊) and the extremities at the boundary: argued in GX/BBS/AdSPhotonData.lean, SCOPE (a), no theorem",
+   "l.1425–1426: « the component D […] containing the future of c » holds for no component, a theorem; a finding, not a gap",
+   "l.1443–1447: the cut along L⁺, its degree and the criterion: T-bbs-ads-photon-cut, active",
+   "l.1452–1453: « static extreme » is read as M = J = 0, a theorem at the geodesic of record; the rotating extreme black holes and the sections of [barbtz2] are not compared",
+   "No mathematics to prove: l.1323–1328, l.1357–1363, l.1454",
+   "Taken off the list of T-bbs-ads-wedge-chart/AUDIT-2.json by this target: a general c for l.1218–1237, l.1268–1275 and l.1351–1355, the other side of c, and the normal form of every pair S₁, S₂"
+  ],
+  "7_notes": [],
+  "7_notes_note": "papers/bbs/NOTES-3+1.md says nothing that the file makes false.",
+  "8_register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "(2026-12-29, proved in Lean at the geodesic of record): the line obtained has the sign opposite to that of c and c₊ (GX.SpacelikeWedge.compare_tachyon).",
+    "new": "(2026-12-29, proved in Lean, for every space-like geodesic c): the line obtained has the sign opposite to that of c and c₊ (GX.SpacelikeWedge.compare_tachyon at the geodesic of record; GX.GeneralLine.HalfPlanes.cut_singular and GX.GeneralLine.Tachyon.singular for every c)."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "This is proved in Lean at the geodesic of record, for ζ > 0, and for every link of every point of c and c₊ in the singular structure of DEC-320 (a), so the sign does not depend on the chart (GX.signs_adsTachyonLine)",
+    "new": "This is proved in Lean for every space-like geodesic c and every two distinct time-like planes through it, taken in either order, and for every link of every point of c and c₊ in the glued spacetime, so the sign does not depend on the chart (GX.GeneralLine.tachyon_printed; at the geodesic of record, GX.signs_adsTachyonLine)"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "One more fact (2026-12-29), proved in Lean at the geodesic of record: the line",
+    "new": "One more fact (2026-12-29), proved in Lean for every c (GX.GeneralLine.HalfPlanes.cut_singular): the line"
+   }
+  ],
+  "8_register_note": "Facts only: question, alternatives, recommendation and status of OQ-179 and OQ-187 are unchanged. QUESTIONS.md does not say where the facts are proved: no pair. The fact of OQ-179 on l.1283–1293 stays at the geodesic of record."
+ },
+ "rehearsal": "On a temporary copy: every pair, the row included; each old string is found once. tools/registers.py check and tools/roadmap.py check pass. apply_all.py, without --write, on the copy and on the hub, for all, 212=NO, 179=NO 212=NO, 179=YES, 179=NO: accepted, 139, 3, 51, 101, 48 pairs on both. The pairs of roadmap.toml are local; the sentence « The cut along L⁺ and the insertion are the only constructions of § 3.7 » is left for the audit of T-bbs-ads-photon-cut. lake build and the ledger commands were not run.",
+ "further_round_needed": true,
+ "further_round_reason": "Only for the DEC row, which a second reader is to accept. No Lean statement or proof changes; the Lean can graduate as it is with lean_edits."
+}

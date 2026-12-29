@@ -53,7 +53,8 @@ General, used also for the wedge `W` (`GX.BBS.AdSExtremeSingular`):
 
 ## SCOPE (disclosed)
 
-* **(a) Normalisation.** The geodesic of record and its side `|t| < y₂`. A general `c` and the other side follow by isometries, not stated.
+* **(a) Normalisation.** The geodesic of record and its side `|t| < y₂`. For every `c` and every two such half-planes:
+  `GX.GeneralLine.HalfPlanes.misner_singular` (`GX.BBS.AdSGeneralLine`).
 * **(b) The structure is a choice**, of record by DEC-372 (b), defined by its regular part. The two uniqueness theorems say what the choice is: the inclusion of the
   regular part, or the two gluing maps, are embeddings. That `c` is singular is not part of it.
 * **(c)** The degree is `0`, so there is no sign to state, and OQ-179 is not concerned. `.misner` does not record the chirality of `L`

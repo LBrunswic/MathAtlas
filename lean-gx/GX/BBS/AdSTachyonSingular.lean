@@ -80,8 +80,8 @@ l.1235–1237) is to be corrected is OQ-187. Nothing here decides either.
 
 ## SCOPE (disclosed)
 
-* **(a) Normalisation.** Everything is at the geodesic of record. The structure for a general space-like
-  geodesic `c` is not transported.
+* **(a) Normalisation.** Everything is at the geodesic of record. For every space-like geodesic `c` and every two
+  distinct time-like planes through it: `GX.GeneralLine.Tachyon.singular` (`GX.BBS.AdSGeneralLine`).
 * **(b)** `ζ < 0` is not stated. The independence of `φ₁` and `δ` is at a fixed `ζ`.
 * **(c) Not here**: a causality on `𝒯`, its global causal properties, its homeomorphism type.
 * **(d)** « Two singular lines »: every connected non-empty subset of a singular line is one in the sense of

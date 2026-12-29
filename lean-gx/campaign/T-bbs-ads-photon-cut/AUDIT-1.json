@@ -1,0 +1,358 @@
+{
+ "target": "T-bbs-ads-photon-cut",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "summary": "The statements are those of the text, at the generality said, and the signs are those I had derived by hand before reading them. The printed l.1443–1444 is wrong under every reading of « causal future »: none (J⁺, I⁺) or two (closure). The criterion of l.1446–1447 and « positive » at l.1278 are right when g is the gluing map and reversed when g is the factor of ρ(γ₀), as l.1275 and l.1290–1293. The findings are on words of the docstrings and of the REPORT; no statement or proof changes.",
+ "sign_blind": {
+  "read_before_writing": "AUDITRULES.md and papers/bbs/legacy/labeled/colI_v1.tex l.700-760, 896-921, 1268-1293, 1437-1455 only",
+  "spoilers": "The dispatch itself says that finding 1 holds l.1443-1444 to be wrong as printed, and names a lemma `light_halfPlanes`: (iii) is therefore not blind. It says nothing of the two signs, but it does name the two readings of g; the commit titles quoted in the session header name DEC-372, DEC-373 without signs. Nothing I opened gives the sign of (i) or (ii).",
+  "convention": "Order the circle of half-planes bounded by c by an orientation; the positive loop c0 turns in the increasing sense; developing map D, D(c0.x) = rho(c0) D(x), rho(c0) = delta^2 g. If the positive loop arrives at the cut at x and goes on from phi(x) (phi = gluing map of the positive loop), then rho(c0) phi(x) = delta^2 x, so g = phi^(-1): the two readings of g always give opposite signs. Reversing the orientation replaces g by g^(-1) and the order by its opposite: the sign does not depend on the orientation.",
+  "ii_insertion": "Normal plane R^{1,1}, s to the right, t up, angle counterclockwise; I+ = ]45,135[ degrees, x0 = 45, x1 = 135. S in the right sector, V = [S1,S2] with S2 = h S1 above S1, h moves the right sector up, hence attracts to 45 = x0 and decreases on I+. Developing: turn once from S to delta^2 S, then cross V: rho(c0) = delta^2 h, factor g = h, negative. Gluing map of the positive loop = h^(-1), increasing on I+: positive. So « positive » (l.1278) is right when g is the gluing map, wrong when g is the factor of rho(c0). (The removal of V, l.1270-1275, is the mirror: negative for the gluing map, positive for the factor.)",
+  "i_light_cut": "c = R n, basis n, e, m with <n,m> = -1, <e,e> = 1; half-planes bounded by c = rays (b,s) of T/n, v = a n + s e + b m; future b > 0. Unipotent u: e -> e + u n, m -> m + u e + (u^2/2) n; on the rays (b,s) -> (b, s + u b), decreasing for u > 0 (counterclockwise from s > 0 to s < 0 through b > 0); on the half-plane b = 0 it moves a n + s e by u s n: into the causal past iff u s < 0. Rule: a future curve arriving at x goes on from gamma x. Half s > 0: the positive loop crosses it towards the future, phi = gamma; causal past iff u < 0 iff phi increasing: positive for the gluing map; the factor is gamma^(-1): negative. Half s < 0: the positive loop crosses it towards the past, phi = gamma^(-1); causal past iff u > 0 iff phi increasing: the same answer. So the sentence of l.1446-1447 is right when g is the gluing map of the positive loop and reversed when g is the factor of rho(c0); it does not depend on which half is cut. It uses the rule on future curves of l.1286-1288, which l.1445 does not repeat: with the opposite rule the sign is reversed.",
+  "iii_unique_half_plane": "No. The light-like plane through c is unique (n-perp) and c cuts it in two half-planes s > 0, s < 0. For x = beta p + a n + s e in it, s != 0, beta = sqrt(1+s^2) > 1, <x, p + t n> = -beta < -1 for every t: x is joined to every point of c by a space-like geodesic. Both half-planes meet J+(c) and I+(c) in c at most: none is contained in the causal future. The closure of J+(c) (b >= 0 near c) contains both: two, not one. No reading of « causal future » alone gives exactly one; a choice of side (an orientation) does. The words are those of the space-like c, where each light-like plane L_i has one future half. Smallest correction: « Let L+ be one of the two light-like half-planes bounded by c »."
+ },
+ "sign_compare": "The same as the theorems: IsLightCut.criterion, IsLightCut.link_signs (IsPositiveGlue iff ε s < 0 iff γ sends L⁺ to its past), IsInsertLine.link_signs (IsPositiveGlue, not IsPositive), light_halfPlanes. Consistent with the other constructions: V inserted has the type of the lines of the glued D and the opposite of V removed (IsInsertLine.compare, SpacelikeWedge.compare_tachyon); the light-like criterion is that of the space-like cut (GX.CutGlueAdS.IsCutLine.criterion), with the same rule.",
+ "labels": [],
+ "labels_note": "The passages have no label; none is claimed, none is marked.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-9 lake env lean -DwarningAsError=true on both files: clean. Each copy, renamed by the graduation rules, after « import GX »: clean; both together in one file after « import GX »: clean, no name clash. The same with lean_edits and dec_edits. #print axioms on 21 and 12 theorems: propext, Classical.choice, Quot.sound. causal_import_gate: ok. The six strict files of 4_strict_docstrings compile with their pairs. No lake build, as dispatched.",
+  "header_end": "characters 6093 and 5631 before the edits, below 6500 after all of them; no public name in not_"
+ },
+ "scope_of_files": "The two dispatched files and the campaign directory. AdSGeneralLine.lean and T-bbs-ads-general-line are the other audit's.",
+ "checks": {
+  "1_signs": "See sign_compare.",
+  "2_light_halfPlanes": "IsLightHalfPlane, unfolded: a component of L ∖ c, L the component through a point of c of a totally geodesic plane that contains c and is not time-like. Such a plane is light-like, since it contains a light-like direction, and unique (lightHyper_spec). « Wrong as printed » is exact. J⁺(c) and I⁺(c) as at l.1036–1037, in ũAdS₃: no half-plane; one that is only partly contained: none either, since no point of it is in J⁺(c). The closure of J⁺(c) or of I⁺(c): exactly two, so « unique » fails. « Half-plane » with its boundary: the same. The words are right under no reading of « causal future of c » or « contained »; they become so only if a side of c is chosen, which the text does not do. Smallest correction: « Let L⁺ be one of the two light-like half-planes bounded by c ». The word « unique » is right of the light-like plane through c.",
+  "3_construction": "cut_singular: s ≠ 0 is its only hypothesis beside the circle, which exists for every s (exists_isLightCut). criterion: for every link of every point, and for each half. cut_every: every light-like c, every H of IsLightHalfPlane c H, every γ ≠ 1; exists_cut_data gives the data, with both signs. The rule: maps_spec is the rule on two maps, unique takes it in that form, continuation is the rule on curves, with γx and no other point of L⁺. The passage from the curves to the maps is by hand, and said so. unique: F exists and is the only map with the two properties off the line; as worded.",
+  "4_insertion": "The space is the one of l.1276–1278: ũAdS₃ less S and c, V with its two edges, S₁ on the past copy of S and S₂ on the future copy, c once. V is that of l.1270–1272, I⁺(S₁) ∩ I⁻(S₂). « The image of V is new » is the word « insert ». By hand it follows from the other hypotheses when Y is Hausdorff: on a component of the part of V that k sends into the image of f, f⁻¹k is an isometry g; at a point of V where this part would stop, the limits on the two copies of S give k the same value at a point of V and at a point of S₁ or S₂, against injectivity; so g V misses S ∪ c, and at S₁ g would be the boost B, at S₂ the boost B′, which differ. For a Y that is not Hausdorff it says something. S with boundary c: a precision, not a gap; without it V, whose edge is c, cannot be inserted.",
+  "5_instances": "cut_instance (ε, s = ±1) and insert_instance (S₀, V between S₁ and S₂) meet all the hypotheses, with curves through the seam and through V.",
+  "6_isometries_that_reverse_the_orientation": "By hand: an isometry that fixes c pointwise acts on c^⊥/c by ±1; with −1 it exchanges the two halves. So the U_s are all the isometries that fix c pointwise and carry L⁺ onto itself, and the reading « a lift of an element of G₋₁ » loses nothing."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean, header, « The first sentence »",
+   "what": "That exactly one totally geodesic plane through c is not time-like is attributed to light_halfPlanes for every c; it is lightHyper_spec, at c̃. « By hand » is said of L₁⁺ in the causal future of c, which is a theorem.",
+   "fix": "lean_edits 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean, first line of the header",
+   "what": "« The printed criterion for its sign, in both conventions »: it is the printed one in one convention and the opposite one in the other.",
+   "fix": "lean_edits 0"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean, checklist and SCOPE (a); REPORT.json, hypotheses",
+   "what": "An isometry that reverses the orientation is said to be not treated, as if something were lost; none carries L⁺ onto itself.",
+   "fix": "lean_edits 3, 4; report_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean, header",
+   "what": "The passage begins at l.1443; l.1441 is a comment of the source.",
+   "fix": "lean_edits 6, 7"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean, unique; REPORT.json, differences_from_the_plan",
+   "what": "The hypothesis that the image of V is new is not needed for a Hausdorff space (by hand).",
+   "fix": "lean_edits 5; report_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json, findings 1 and 4, questions 1",
+   "what": "The origin of the slip is given as a fact; the readings are not closed; S bounded by c is not said to be a precision; DEC-263 (b) and DEC-273 do not name a light-like geodesic of record.",
+   "fix": "report_edits 0, 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "strict docstrings, papers/bbs/certificate/curation.toml, papers/bbs/NOTES-3+1.md, ALL.json",
+   "what": "They say that the insertion, the cut along L⁺ or its criterion are not there, by hand or argued; they are theorems now.",
+   "fix": "master_text"
+  }
+ ],
+ "findings_on_the_paper": [
+  {
+   "lines": "l.1443–1444",
+   "kind": "error of wording, no consequence",
+   "certain": true,
+   "text": "l.1443–1444 (same text), « Let L⁺ be the unique light-like half-plane bounded by c and contained in the causal future of c »: there is no such half-plane, for any light-like geodesic c of ũAdS₃. PROVED in Lean: c bounds exactly two light-like half-planes, the two parts of the light-like plane through c; every point of either is space-like to every point of c, so no point of them is in the causal future of c, nor in its causal past; both lie in the closure of the causal future, and in that of the causal past (GX.PhotonCut.light_halfPlanes; GX/BBS/AdSPhotonCut.lean). So with the causal future, or with the future I⁺(c), there is none, and with the closure there are two. The words suit a space-like c, l.1284, where each of the two light-like planes through c has one half in the future of c. Suggested: « Let L⁺ be one of the two light-like half-planes bounded by c; both lie in the closure of the causal future of c. » Nothing else has to change: what follows is proved for each of the two."
+  },
+  {
+   "lines": "l.1445–1447",
+   "kind": "no error; a precision; one word depends on OQ-179",
+   "text": "l.1445–1447 (same text), the light-like line obtained by the cut along L⁺. No error found; one word depends on the convention of sign. PROVED in Lean, for every light-like geodesic c, each of the two half-planes and γ ≠ 1, with the rule printed for the tachyons at l.1286–1288, which is not repeated here: the space is a singular AdS spacetime with one singular line, c, and every link of a point of c is light-like of degree 2, as printed (GX.PhotonCut.IsLightCut.continuation, GX.PhotonCut.cut_every). « Positive if and only if γ sends every point of L⁺ in its own causal past » is right when g of l.919–921 is the gluing map (IsPositiveGlue); when g is the factor of ρ(γ₀) (IsPositive), « past » is to be read « future » (GX.PhotonCut.IsLightCut.criterion). One γ moves the two half-planes in opposite senses (GX.PhotonCut.push_iff): the criterion is on the one that is cut. A precision: the sentence should say which way γ glues, since with the other rule the sign is reversed. Suggested: « and, as above, glue back by an isometry γ fixing pointwise c »."
+  },
+  {
+   "lines": "l.1276–1278",
+   "kind": "no error; a precision; one word depends on OQ-179",
+   "text": "l.1276–1278 (same text), the insertion of V. No error found; one precision, and one word that depends on the convention of sign. PROVED in Lean, at the geodesic of record, for every space-like half-plane S = S_a with boundary c and every wedge V, a₁ < a₂: the space is a singular AdS spacetime with one singular line, c, and every link of a point of c is space-like of degree 2, as printed; it is positive in the convention of record (IsPositiveGlue), and not in the literal one (IsPositive) (GX.WedgeInsert.IsInsertLine.insert_singular; GX/BBS/AdSWedgeInsert.lean). The precision: it is not said that S has boundary c, which is needed. Suggested: « along a space-like half-plane S with boundary c »."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "light-like of degree 2, with the printed criterion for its sign, in both conventions; there are",
+   "new": "light-like of degree 2, with the criterion for its sign: the printed one when `g` is the gluing map, the opposite one when `g` is the factor of `ρ(γ₀)`; there are"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "for every light-like geodesic `c`: exactly one totally geodesic plane contains `c` and is not time-like, `c` cuts its component into **two** half-planes,",
+   "new": "for every light-like geodesic `c`: `c` bounds exactly **two** light-like half-planes, the parts into which it cuts the only totally geodesic plane through it that is not time-like (`lightHyper_spec`, at `c̃`),"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "(By hand: for a space-like `c` the half-plane `L₁⁺` of l.1283–1284 is in the causal\nfuture of `c`; when",
+   "new": "(For a space-like `c` the half-plane `L₁⁺` of l.1283–1284 is in the causal\nfuture of `c`, `GX.CutGlueAdS.nullPlane_causal`; by hand, when"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "| ⚠ reading: a lift of an element of `G₋₁`; these are the `U_s` (`GX.exists_eq_adsPhotonU`); `γ ≠ 1` |",
+   "new": "| ⚠ reading: a lift of an element of `G₋₁`; these are the `U_s` (`GX.exists_eq_adsPhotonU`); by hand, no other isometry that fixes `c` pointwise carries `L⁺` onto itself; `γ ≠ 1` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "An isometry `γ` that reverses the orientation is not treated.",
+   "new": "An isometry that reverses the orientation and fixes `c` pointwise exchanges the two halves (by hand), so it does not glue `L⁺` back."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean",
+   "old": "isomorphism from an open `N`, `V ∪ S₁ ∪ S₂ ⊆ N ⊆ U`, onto an open part of `Y`, with `k w = f (B w)` below `S₁`, `k w = f (B' w)` above `S₂`, and `k(V)` disjoint from the image of `f` (« insert »). Then there",
+   "new": "isomorphism from an open `N`, `V ∪ S₁ ∪ S₂ ⊆ N ⊆ U`, onto an open part of `Y`, with `k w = f (B w)` below `S₁`, `k w = f (B' w)` above `S₂`, and `k(V)` disjoint from the image of `f` (« insert »; by hand,\nthis last hypothesis follows from the others when `Y` is Hausdorff). Then there"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "l.1441–1447. No label",
+   "new": "l.1443–1447. No label"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+   "old": "(l.1441–1447)",
+   "new": "(l.1443–1447)"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json",
+   "old": "It is a slip of transposition from the space-like case (l.1283-1284), where L₁⁺ is in J⁺(c).",
+   "new": "So no reading of « causal future » makes the sentence right; only a choice of side, which is not printed, would single out one half. It looks like the words of the space-like case (l.1283-1284), where L₁⁺ is in J⁺(c)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json",
+   "old": "so only « S bounded by c » is to be added.",
+   "new": "so only « S bounded by c » is to be added. A precision, not a gap: c and V, whose edge is c, are given just before (l.1268–1272)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json",
+   "old": "at the geodesic of record c̃ = adsPhotonGeod (DEC-263 (b), DEC-273 for the light-like case),",
+   "new": "at c̃ = adsPhotonGeod, a normalisation in the manner of DEC-275 (b) (no row names a light-like geodesic of record; DEC-263 (b) says what a geodesic is),"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json",
+   "old": "Isometries that reverse the orientation are not treated.",
+   "new": "Isometries that reverse the orientation and fix c pointwise exchange the two halves (by hand), so none glues L⁺ back."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json",
+   "old": "It is the word « insert »; on the two edges S₁, S₂ it is proved, not assumed.",
+   "new": "It is the word « insert »; on the two edges S₁, S₂ it is proved, not assumed. By hand (AUDIT-1), it follows from the other hypotheses when the space is Hausdorff."
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean": "fdc47d586ee5cb5c7a6f9156e62762fe4186272658ceeca3152f0d11b9b515ea",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean": "0c0143913b53abc63bc2adb448baea8988b8ee36a6fddd235b22269246c4d9f1",
+   "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json": "fc06dcecf7e86f92543d6f58f1ce48a4bfa0a5d0126b34668fe34c5f5da5cb2b"
+  },
+  "after_lean_edits_and_report_edits": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean": "faa517147f9b838c3278fb1512a58b07fda75e39104e294c6ad0f01624a715b9",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean": "d0cf4fbab611d03cae5787dc981efb1d0c7b24dbb08d84f3c36e78cb1928c182",
+   "lean-gx/campaign/T-bbs-ads-photon-cut/REPORT.json": "26778d9a62b5a6754490b22a9769cf6f44ab6e774dc361a6bc0777e0f0d2d1ac"
+  },
+  "after_dec_edits": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean": "a430a565944b65851c270ad735acfd6504ba61597196b1e505a3217b55b393e9",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean": "edfa8c89486d1dd75543877af068c9fdf28ed5b95a5a5e0bc2932ff41515fcd6"
+  }
+ },
+ "sha256_note": "report_edits leave the sha256 of the REPORT as they are: those of the files handed in.",
+ "dec_row": "| DEC-375 | 2026-12-29 | BBS § 3.7, the cut along L⁺ (l.1443–1447) and the insertion of V (l.1276–1278), after T-bbs-ads-photon-cut (GX/BBS/AdSPhotonCut.lean, namespace GX.PhotonCut; GX/BBS/AdSWedgeInsert.lean, namespace GX.WedgeInsert); the analogue of DEC-371 and DEC-373, which are kept: (a) l.1445–1446 print « Cut ũAdS₃ along L⁺, and glue back by an isometry γ fixing pointwise c: the result is a singular spacetime containing a light-like singularity of degree 2 »; l.1276–1278, on V, « we insert it in the spacetime obtained by cutting ũAdS₃ along a space-like half-plane S, we obtain a spacetime with a positive space-like singularity of degree 2 ». Facts, read in the text: the singularity is in the space; nothing is said of the neighbourhoods of its points, nor, at l.1445, of which copy of L⁺ γ carries onto the other, but l.1443 has « Similarly to what happens for tachyons »; it is not said that S has boundary c. The choice, definitional: γ is used as at l.1286–1288, S has boundary c, and the neighbourhoods of the points of c are those of ũAdS₃ and, for the insertion, of the closure of V. The spaces are, of record, the complement of the half-plane and of c̃ glued to the suspension e(𝔢(L)), L the link: IsLightCut.Space, at c̃ = GX.adsPhotonGeod, for each of the two light-like half-planes L⁺ = lightHalf ε and γ = U_s, s ≠ 0; IsInsertLine.Space, at the geodesic of record c̃ (DEC-275 (b)), for S = S_a, all a, and V the wedge of DEC-371 (a), all a₁ < a₂, S₁ being glued to the past copy of S and S₂ to the future copy by boosts. Theorems: the class of a point of ũAdS₃, or of the closure of V, tends to a point of c if and only if the point does (IsLightCut.cut_singular, IsInsertLine.tendsto_line_iff); the gluing rule, put as two maps, determines the space off c, for V if its image is new (IsLightCut.unique, IsInsertLine.unique); the lifts of elements of G₋₁ that fix the light-like c̃ pointwise are the U_s (GX.exists_eq_adsPhotonU), and only one of those that fix the space-like c̃ pointwise carries S₁, or S₂, onto S (GX.SpacelikeWedge.glue_unique). By hand: the rule on curves gives the two maps of the cut; L does not matter at c either; the spaces are the quotients of the pieces cut open. (b) The choice, definitional: the singular AdS structures of record are IsLightCut.str and IsInsertLine.str, glued from those of the two pieces, with singular set c. On these spaces the same maps leave no freedom, a theorem (IsLightCut.str_unique, IsInsertLine.str_unique). That c is singular is not part of the choice: no point of it is regular in fact (IsLightCut.cut_singular, IsInsertLine.insert_singular). (c) Not ruled: l.1443–1444, whose « unique » half-plane « contained in the causal future of c » does not exist, a theorem (light_halfPlanes): the wording is the author's; a general c, for which cut_every gives a space with the same maps, and nothing is stated for V; the types of the lines and their signs, theorems (IsLightCut.criterion, IsInsertLine.link_signs); « positive », l.1278 and l.1446: OQ-179 stays open. DEC-250 stands. No row of the ledger is closed by this ruling | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional and factorisation grounds; the author may reverse it by a later DEC row (session 2026-12-29) |",
+ "dec_check": "Within DEC-213: which spaces and which structures the names denote, in the form of DEC-373; one row for both. The quotations are l.1445–1446, l.1276–1278, l.1443, exact, TeX and line breaks apart. The choices: the rule of l.1286–1288, S with boundary c, the neighbourhoods of c. Each theorem named was read for it. By hand and said so: from the curves to the two maps, L at c, the cut-open quotients. It corrects no sentence of the author: the finding on l.1443–1444 is a fact, its wording is left to him; the space is defined for each half, so no reading of « L⁺ » is ruled. No light-like geodesic of record is claimed. DEC-374 (T-bbs-ads-general-line) must be recorded first, tools/registers.py refuses a gap; with both rows it passes on a copy. A second reader has to read it.",
+ "dec_edits": {
+  "note": "Only if the row is recorded, after lean_edits.",
+  "edits": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+    "old": "* **(b) The space.** The rule says nothing of the neighbourhoods of the points of `c`; here they are those of `ũAdS₃` (`cut_singular`).",
+    "new": "* **(b) The space**, of record by DEC-375 (a). The rule says nothing of the neighbourhoods of the points of `c`; here they are those of `ũAdS₃` (`cut_singular`)."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+    "old": "/-- **The space of the cut**: `ũAdS₃ ∖ (L⁺ ∪ c̃)`,",
+    "new": "/-- **The space of the cut**, of record by DEC-375 (a): `ũAdS₃ ∖ (L⁺ ∪ c̃)`,"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSPhotonCut.lean",
+    "old": "/-- Its singular AdS structure. -/\nabbrev str",
+    "new": "/-- Its singular AdS structure, of record by DEC-375 (b). -/\nabbrev str"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean",
+    "old": "* **(b) The space.** The rule says nothing of the neighbourhoods of the points of `c`. Here",
+    "new": "* **(b) The space**, of record by DEC-375 (a). The rule says nothing of the neighbourhoods of the points of `c`. Here"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean",
+    "old": "/-- **The space of the insertion**: `ũAdS₃",
+    "new": "/-- **The space of the insertion**, of record by DEC-375 (a): `ũAdS₃"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSWedgeInsert.lean",
+    "old": "/-- Its singular AdS structure. -/\nabbrev str",
+    "new": "/-- Its singular AdS structure, of record by DEC-375 (b). -/\nabbrev str"
+   }
+  ]
+ },
+ "master_text": {
+  "order": "lean_edits, report_edits; the DEC row and dec_edits after the second reader; graduate both files (GXScaffold → GX); 2_curation to 8_register. If the row is not recorded, drop « The spaces of record: DEC-375. » from 6_roadmap[1].",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "« ũAdS₃ ∖ (c ∪ c₊ ∪ P₁ ∪ P₂) ».\",",
+    "new": "« ũAdS₃ ∖ (c ∪ c₊ ∪ P₁ ∪ P₂) ».\", \"l.1443–1444 (same text), « Let L⁺ be the unique light-like half-plane bounded by c and contained in the causal future of c »: there is no such half-plane, for any light-like geodesic c of ũAdS₃. PROVED in Lean: c bounds exactly two light-like half-planes, the two parts of the light-like plane through c; every point of either is space-like to every point of c, so no point of them is in the causal future of c, nor in its causal past; both lie in the closure of the causal future, and in that of the causal past (GX.PhotonCut.light_halfPlanes; GX/BBS/AdSPhotonCut.lean). So with the causal future, or with the future I⁺(c), there is none, and with the closure there are two. The words suit a space-like c, l.1284, where each of the two light-like planes through c has one half in the future of c. Suggested: « Let L⁺ be one of the two light-like half-planes bounded by c; both lie in the closure of the causal future of c. » Nothing else has to change: what follows is proved for each of the two.\", \"l.1445–1447 (same text), the light-like line obtained by the cut along L⁺. No error found; one word depends on the convention of sign. PROVED in Lean, for every light-like geodesic c, each of the two half-planes and γ ≠ 1, with the rule printed for the tachyons at l.1286–1288, which is not repeated here: the space is a singular AdS spacetime with one singular line, c, and every link of a point of c is light-like of degree 2, as printed (GX.PhotonCut.IsLightCut.continuation, GX.PhotonCut.cut_every). « Positive if and only if γ sends every point of L⁺ in its own causal past » is right when g of l.919–921 is the gluing map (IsPositiveGlue); when g is the factor of ρ(γ₀) (IsPositive), « past » is to be read « future » (GX.PhotonCut.IsLightCut.criterion). One γ moves the two half-planes in opposite senses (GX.PhotonCut.push_iff): the criterion is on the one that is cut. A precision: the sentence should say which way γ glues, since with the other rule the sign is reversed. Suggested: « and, as above, glue back by an isometry γ fixing pointwise c ».\","
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "does give the sign of c and c₊ (argued)",
+    "new": "does give the sign of c and c₊ (GX.WedgeInsert.IsInsertLine.compare)"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "changes with l.1275 (argued)",
+    "new": "changes with l.1275 (GX.WedgeInsert.IsInsertLine.link_signs)"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "There is an analogous construction of space-like singularities of degree 2: ».\"]",
+    "new": "There is an analogous construction of space-like singularities of degree 2: ».\", \"l.1276–1278 (same text), the insertion of V. No error found; one precision, and one word that depends on the convention of sign. PROVED in Lean, at the geodesic of record, for every space-like half-plane S = S_a with boundary c and every wedge V, a₁ < a₂: the space is a singular AdS spacetime with one singular line, c, and every link of a point of c is space-like of degree 2, as printed; it is positive in the convention of record (IsPositiveGlue), and not in the literal one (IsPositive) (GX.WedgeInsert.IsInsertLine.insert_singular; GX/BBS/AdSWedgeInsert.lean). The precision: it is not said that S has boundary c, which is needed. Suggested: « along a space-like half-plane S with boundary c ».\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "proved at the geodesic of record, GX.CutGlueAdS.IsCutLine.criterion)",
+    "new": "proved at the geodesic of record, GX.CutGlueAdS.IsCutLine.criterion; and so does that of l.1446–1447, proved for every light-like c, GX.PhotonCut.cut_every)"
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "« negative » at l.1275 (GX.SpacelikeWedge.signs), and « past » at l.1292–1293, which becomes « future » (GX.CutGlueAdS.IsCutLine.criterion), by theorems of the library; l.1276–1278 and l.1446–1447, by hand;",
+    "new": "« negative » at l.1275 (GX.SpacelikeWedge.signs), « positive » at l.1278 (GX.WedgeInsert.IsInsertLine.link_signs), and « past » at l.1292–1293 and at l.1447, which becomes « future » (GX.CutGlueAdS.IsCutLine.criterion, GX.PhotonCut.IsLightCut.criterion), by theorems of the library;",
+    "count": 1
+   }
+  ],
+  "2_curation_note": "The two findings on l.1443–1447 are in the row of bbsrem:kind_singularity_appears_several, with those on l.1425–1429 (same text without a label), placed before the one on l.1429, whose end is an old string of ALL.json. The one on l.1276–1278 is in the row of bbsrem:positive_negative, after that on l.1268–1275. No mark, no file added to a row. True after either answer to OQ-179.",
+  "2_restate": "tools/restate.py detect does not take these findings (tried on a copy, after ledger_curate: 0 unregistered candidates, check passes); no restate.py seed is needed. Its strong signal is « false / wrong / incorrect as printed, written, stated », FALSE, or a refuting declaration in the row. On purpose: the register restates labelled statements, and an entry seeded here would be on l.1393–1402, which this finding does not touch. The error is said in plain words: « there is no such half-plane ». If the master wants it in RESTATED.md, the sentence needs a label first.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ClosedDiscs\n",
+    "new": "import GX.BBS.AdSPhotonCut\nimport GX.BBS.AdSWedgeInsert\nimport GX.BBS.ClosedDiscs\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/AdSCutGlue.lean",
+    "old": "* **(d) Not here**: the light-like line (l.1443–1447) and the insertion of `V` (l.1276–1278), by hand instances of `IsConeGlue`; a time orientation",
+    "new": "* **(d) Not here**: the light-like line (l.1443–1447), `GX.BBS.AdSPhotonCut`, and the insertion of `V` (l.1276–1278), `GX.BBS.AdSWedgeInsert`, two instances of `IsConeGlue`; a time orientation"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSTachyonSpacelikeWedge.lean",
+    "old": "* **(c) Not here.** The insertion of `V` (l.1276–1278); a time",
+    "new": "* **(c) Not here.** The insertion of `V` (l.1276–1278), which is `GX.BBS.AdSWedgeInsert`; a time"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSWedgeGlue.lean",
+    "old": "and l.1443–1447 (the cut along `L⁺`, its degree and\n  its sign) nothing is here.",
+    "new": "and l.1443–1447 (the cut along `L⁺`, its degree and\n  its sign: `GX.BBS.AdSPhotonCut`) nothing is here."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSExtremeSingular.lean",
+    "old": "Not here: l.1443–1447 (the cut along `L⁺`);",
+    "new": "Not here: l.1443–1447 (the cut along `L⁺`, `GX.BBS.AdSPhotonCut`);"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSHyphypNonPositive.lean",
+    "old": "  (`GX.CutGlueAdS.IsCutLine.criterion`); none of the other identifications",
+    "new": "  (`GX.CutGlueAdS.IsCutLine.criterion`), and that of l.1446–1447 in the same way, for every light-like\n  geodesic (`GX.PhotonCut.cut_every`); none of the other identifications"
+   },
+   {
+    "file": "lean-gx/GX/BBS/HSPosposBothAssembly.lean",
+    "old": "  `L⁺` into its causal past, which supports",
+    "new": "  `L⁺` into its causal past (in Lean, `GX.PhotonCut.cut_every`), which supports"
+   }
+  ],
+  "4_note": "Comments only. AdSShiftQuotient SCOPE (a) says that the cut is not in that file: true, left. DEC-371 (c) and DEC-373 (c) are kept as they are.",
+  "5_kb": [
+   {
+    "title": "A light-like geodesic c bounds two light-like half-planes, space-like to c; the cut along either: GX.PhotonCut.light_halfPlanes, cut_every",
+    "body": "GX/BBS/AdSPhotonCut.lean. The light-like plane through c is the common frontier of I⁺(c) and I⁻(c); at c̃ = adsPhotonGeod it is t = y₁, |θ| < π/2 (lightHeight = 0), and off c each of its points is space-like to all of c: kPolar = √(1 + y₂²) > 1 (lightPlane_spacelike). So no light-like half-plane bounded by c is in J⁺(c); for a space-like c one half of each light-like plane is (GX.CutGlueAdS.nullPlane_causal). U_s sends one half to its causal future and the other to its causal past (push_iff): state a criterion on the half, not on the sign of s. Intrinsic form: IsLightHalfPlane c H, brought to c̃ by isLightHalfPlane_iff; cut_every is the pattern for carrying a glued space to every c by existence. The positive sense at c̃ crosses the half y₂ > 0 from past to future and the half y₂ < 0 from future to past. So prove the map across once, in the positive sense (exists_cross: [w] before, [U_{ε s} w] after); the printed rule, [w] on the past side and [γ w] on the future side, is this map for ε = 1 and this map after γ for ε = −1 (exists_rule). The lifted holonomy is that of U_{−ε s}, and the sign is that of ε s."
+   },
+   {
+    "title": "Inserting a wedge in ũAdS₃ with GX.CutGlueAdS.IsConeGlue when s₁ < s₀ + 1: GX.WedgeInsert.IsInsertLine",
+    "body": "GX/BBS/AdSWedgeInsert.lean. The half-plane S = S_a is removed, and the period of the link goes on, after the directions of ũAdS₃ ∖ S, through those of V, so s₁ = τ a < s₀ + 1 = τ (a + ζ), ζ = a₂ − a₁. Here τ x is the parameter, after a full turn, of the direction of S_x (D⁻¹(T x + 2), by StrictMono.orderIsoOfSurjective). The sheet over the side U of c̃ is one isomorphism from the whole of U (exists_sheet): [w] below S, [B_{−ζ} w] above S_{a+ζ}, the inserted wedge between, edges included. tendsto_cls_line_iff does not apply, since it asks s₁ = s₀ + 1: use tendsto_period_iff, for any points with parameters in one closed period; tendsto_line_iff then gives the neighbourhoods of the line, on ũAdS₃ ∖ (S ∪ c̃) and on the closure of V. The factor of ρ(γ₀) is the lift with fixed points of B_ζ, so the type is .spacelike false 2, the opposite of V removed (.spacelike true 2)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "title = \"BBS § 3.7, after T-bbs-ads-tachyon-cut: ũAdS₃ cut along a light-like half-plane bounded by a light-like c and glued back by U_s (l.1443–1447), a singular AdS spacetime with one light-like line of degree 2, positive of record iff every point goes to its causal past; the half-plane « contained in the causal future of c » does not exist; and the insertion of V (l.1276–1278), a tachyon positive of record\"",
+    "new": "title = \"BBS § 3.7, after T-bbs-ads-tachyon-cut: ũAdS₃ cut along a light-like half-plane bounded by a light-like c and glued back by an isometry γ ≠ 1 that fixes c pointwise (l.1443–1447), a singular AdS spacetime with one light-like line of degree 2, positive in the convention of record iff every point of the half-plane goes to its causal past; c bounds two such half-planes, and none is « contained in the causal future of c »; and the insertion of V (l.1276–1278), a tachyon positive in the convention of record\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2026-12-29 (planner) [r]. WHY: [p] l.1443–1447: « Let L⁺ be the unique",
+    "new": "evidence = \"RESULT (AUDIT-1, 2026-12-29): GX/BBS/AdSPhotonCut.lean and GX/BBS/AdSWedgeInsert.lean, 0 sorry, standard axioms. (1) light_halfPlanes, for every light-like c: exactly two light-like half-planes are bounded by c, every point of them is space-like to every point of c, and both are in the closure of I⁺(c) and of I⁻(c); so the L⁺ of l.1443–1444 does not exist, a finding (row bbsrem:kind_singularity_appears_several). (2) At c̃ = adsPhotonGeod, for each half and γ = U_s: the rule of l.1286–1288 as two maps (maps_spec, unique, unique_circle, str_unique) and on curves (continuation); cut_singular, s ≠ 0: a singular AdS spacetime, in the literal form too, one singular line, no interaction, every link light-like of degree 2, no point of the line regular in fact. criterion: IsPositiveGlue iff γ sends every point of L⁺ in its causal past, as printed; IsPositive iff in its causal future. cut_every: the same for every light-like c, each half and every γ ≠ 1 fixing c pointwise. (3) The insertion, at the space-like geodesic of record, for every S_a and all a₁ < a₂: maps_spec, unique, str_unique, tendsto_line_iff, insert_singular; every link .spacelike false 2, IsPositiveGlue and not IsPositive, the type of the lines of the glued D and the opposite of V removed (compare). Instances ε = ±1, s = ±1; S₀ with V between S₁ and S₂. The spaces of record: DEC-375. Not proved: the insertion for a general c, that the spaces are quotients of the pieces cut open, a time orientation. OQ-179 is not touched: l.1278 and l.1446–1447 are right with YES and to be corrected with NO. As planned: added 2026-12-29 (planner) [r]. WHY: [p] l.1443–1447: « Let L⁺ be the unique"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "T-bbs-ads-tachyon-cut, done since, GX.CutGlueAdS.IsCutLine.cut_singular; T-bbs-ads-photon-cut).",
+    "new": "T-bbs-ads-tachyon-cut, done since, GX.CutGlueAdS.IsCutLine.cut_singular; T-bbs-ads-photon-cut, done since, GX.PhotonCut.cut_every and GX.WedgeInsert.IsInsertLine.insert_singular)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The cut along L⁺ and the insertion are the only constructions of § 3.7, outside the labels, left without a theorem.",
+    "new": "The cut along L⁺ and the insertion were the last constructions of § 3.7, outside the labels, without a theorem; the first is for every light-like c, the second at the space-like geodesic of record."
+   }
+  ],
+  "6_roadmap_status": "T-bbs-ads-photon-cut active → done, with the title of 6_roadmap[0].",
+  "7_notes": [
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "l.1445–1447 has the criterion of l.1291–1293 (the direction of γ is not repeated there);",
+    "new": "l.1445–1447 has the criterion of l.1291–1293 (the direction of γ is not repeated there; with that of l.1286–1288 this criterion too is now in Lean, for every light-like c: it holds for IsPositiveGlue, and with « future » for IsPositive, GX.PhotonCut.cut_every);"
+   }
+  ],
+  "8_register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "With NO, « past » there becomes « future ». RECOMMENDED: YES.",
+    "new": "With NO, « past » there becomes « future ». Two more facts, on the sign of the last two constructions of § 3.7 (2026-12-29, proved in Lean). L.1443–1447, where ũAdS₃ is cut along a light-like half-plane L⁺ bounded by a light-like c and glued back by γ, for every such c, γ other than the identity, and the rule of l.1286–1288: if g is the gluing isometry, the line is positive if and only if γ sends every point of L⁺ in its causal past, as printed; if g is the one of l.739, if and only if γ sends every point of L⁺ in its causal future (GX.PhotonCut.cut_every). L.1276–1278, where V is inserted, at the geodesic of record: the line is positive, as printed, if g is the gluing isometry, and negative if g is the one of l.739 (GX.WedgeInsert.IsInsertLine.link_signs). With YES, both signs are right as printed. With NO, « past » at l.1447 becomes « future », and « positive » at l.1278 becomes « negative ». RECOMMENDED: YES."
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md",
+    "old": "is right with YES; with NO, « past » becomes « future ».\n",
+    "new": "is right with YES; with NO, « past » becomes « future ».\n- A fact, checked in Lean: the same criterion for photons, l.1446–1447 (cut along L⁺), is right with YES; with NO, « past » becomes « future ».\n- A fact, checked in Lean: « positive », l.1278 (V is inserted instead of removed), is right with YES; with NO, it becomes « negative ».\n"
+   }
+  ],
+  "8_register_note": "Facts only: question, alternatives, recommendation and status of OQ-179 are unchanged. OQ-187 is not edited: it is on c₊, and l.1278 and l.1446–1447 say nothing of c₊; they are right in the same convention as l.1229 and l.1275. The error of l.1443–1444 is not a question: QUESTIONS.md does not have it, the curation has."
+ },
+ "left_without_a_theorem": [
+  "the insertion for a general space-like c; GX.GeneralLine.IsSpacelikeHalfPlane is the definition a statement would use",
+  "that the glued spaces are the quotients of the pieces cut open, and that the rule on curves gives the two maps",
+  "a time orientation or a causality on the spaces"
+ ],
+ "rehearsal": "On temporary copies: every pair of lean_edits, report_edits, dec_edits and master_text, each old string found as many times as said, alone and before and after the master_text of T-bbs-ads-general-line/AUDIT-1.json: no clash. TOML and JSON parse. apply_all.py for all, 212=NO, 179=YES, 179=NO, 179=NO 212=NO: accepted, 139, 3, 101, 48, 51 pairs, as before this audit, in each order. tools/registers.py check passes with DEC-374 and DEC-375; tools/roadmap.py check gives no violation on these targets but those that come from the copy having no git and not all papers. Not run in the hub: lake build, the ledger commands, apply_all.py --write.",
+ "further_round_needed": true,
+ "further_round_reason": "Only for the DEC row, which a second reader is to accept. lean_edits and dec_edits change comments only; the Lean can graduate with lean_edits."
+}

@@ -76,7 +76,7 @@ Target `T-bbs-ads-tachyon-space` (`roadmap/roadmap.toml`, kind `research`, no le
   `adsTachyonD` is not carried to `𝒯 ∖ (c ∪ c₊)` by a declaration of this file; only the homeomorphism it is carried by is given.
 * **(b) Normalisation.** Everything is at the geodesic of record. The data of a general space-like geodesic are
   carried to those of record by an isometry (`GX.adsGeneralData_printed`, `GX.BBS.AdSGeneralGeodesic`); the
-  space `𝒯` is not transported.
+  space for the general data is `GX.GeneralLine.Tachyon.Space` (`GX.BBS.AdSGeneralLine`).
 * **(c)** `ζ < 0` is not stated. The independence of `φ₁` and `δ` is at a fixed `ζ`.
 * **(d)** That `𝒯` is a 3-manifold, at the points of the two lines too, is not proved in this file: it is
   `GX.isTopologicalManifold_adsTachyonSpace` (`GX.BBS.AdSTachyonSingular`). The homeomorphism type of `𝒯` is not

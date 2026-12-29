@@ -72,7 +72,8 @@ contains them is `GX.AdSTachyonSpace`, `GX.BBS.AdSTachyonSpace`).
 * **(c)** Everything is at the geodesic of record `c̃ = adsInstLift` (DEC-275 (b)). The data `c`, `c₊`, `P₁`, `P₂`, `W`,
   `D` of every space-like geodesic are carried to those of record by an isometry (`GX.adsGeneralData_printed`,
   `GX.BBS.AdSGeneralGeodesic`); the glued `W` is mapped to the space `ℬ` of the general data in
-  `GX.AdSBTZData.regular_printed` (`GX.BBS.AdSGeneralBTZ`); the glued `D` is not transported.
+  `GX.AdSBTZData.regular_printed` (`GX.BBS.AdSGeneralBTZ`); the glued `D` with its lines, for the general data, is
+  `GX.GeneralLine.Tachyon.Space` (`GX.BBS.AdSGeneralLine`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`;
 `IsOpenEmbedding.of_continuous_injective_isOpenMap`, `isQuotientMap_iff`, `t2_separation`; lean-causal's

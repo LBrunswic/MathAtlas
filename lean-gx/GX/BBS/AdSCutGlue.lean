@@ -59,7 +59,7 @@ sends `L₁⁺` to its causal **future**; and `IsPositiveGlue` (the gluing map, 
   says nothing of the neighbourhoods of the points of `c`. Here they are those of `e(𝔢(L))`, which are those of `ũAdS₃` (`tendsto_cls_line_iff`). By hand,
   the space is the quotient of `ũAdS₃` cut open along `L₁⁺` by `x ∼ γ x`. This space is that of record by DEC-373 (a).
 * **(c) « Positive ».** Which convention the paper means is OQ-179; nothing here answers it. For `γ = 1` the line is regular in fact, both words hold of its link, and so does the criterion.
-* **(d) Not here**: the light-like line (l.1443–1447) and the insertion of `V` (l.1276–1278), by hand instances of `IsConeGlue`; a time orientation or a causality on the space, second countability.
+* **(d) Not here**: the light-like line (l.1443–1447), `GX.BBS.AdSPhotonCut`, and the insertion of `V` (l.1276–1278), `GX.BBS.AdSWedgeInsert`, two instances of `IsConeGlue`; a time orientation or a causality on the space, second countability.
   The boosts fix `c̃₊` too; its points are regular here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `OpenPartialHomeomorph.ofContinuousOpenRestrict`, `isProperMap_of_comp_of_t2`.

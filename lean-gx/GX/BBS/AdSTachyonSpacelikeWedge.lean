@@ -58,10 +58,10 @@ Target `T-bbs-ads-tachyon-spacelike-wedge` (`roadmap/roadmap.toml`, kind `resear
   corrected in OQ-187. Nothing here takes a side: l.1275 is true in the convention of DEC-232 and false in the literal one. That the two
   constructions have opposite signs depends on no convention. By hand: reversing the orientation or the time orientation replaces `g` by
   `r g⁻¹ r⁻¹` or by `r g r⁻¹`, `r` a lift of the reversal, decreasing in the first case; the time-like directions are still moved to the right.
-* **(b) Normalisation.** The geodesic of record and the side `|t| < y₂`. A general `c` and the other side follow by isometries, not stated.
-  By hand: the totally geodesic half-planes with boundary `c̃` that are space-like are the `S_a` and their images by `y₂ ↦ −y₂`, and two on
-  opposite sides are not in the future of one another.
-* **(c) Not here.** The insertion of `V` (l.1276–1278); a time orientation or a causality on the glued space, its homeomorphism type,
+* **(b) Normalisation.** The geodesic of record and the side `|t| < y₂`. For every `c` and every two space-like half-planes with
+  boundary `c`, one above the other: `GX.GeneralLine.HalfPlanes.cut_singular` (`GX.BBS.AdSGeneralLine`). There too: the space-like half-planes with
+  boundary `c̃` are the `S_a` and their images on the other side, and two on opposite sides are not in the future of one another (`GX.GeneralLine.sides_acausal`).
+* **(c) Not here.** The insertion of `V` (l.1276–1278), which is `GX.BBS.AdSWedgeInsert`; a time orientation or a causality on the glued space, its homeomorphism type,
   second countability. The boosts fix `c̃₊` too; it is in `D`, and its points are regular here (`conj_subset_rest`, `mk_rest`).
 * **(d)** `IsPositive`, « 3-manifold », « singular line », « regular in fact » are those of `GX.BBS.AdSPhotonSingular`.
 

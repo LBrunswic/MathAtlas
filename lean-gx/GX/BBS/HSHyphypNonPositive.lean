@@ -105,7 +105,8 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
   (l.896–901, l.915, l.919–921: `g x ≥ x`, `g` in the generator `δᵏ g` of the group of the
   quotient): it is `IsPositive`. The criterion of l.1290–1293 is proved in `GX.BBS.AdSCutGlue`
   at the geodesic of record, as printed for `IsPositiveGlue` and with « future » for `IsPositive`
-  (`GX.CutGlueAdS.IsCutLine.criterion`); none of the other identifications of the text is formalized, nor is the
+  (`GX.CutGlueAdS.IsCutLine.criterion`), and that of l.1446–1447 in the same way, for every light-like
+  geodesic (`GX.PhotonCut.cut_every`); none of the other identifications of the text is formalized, nor is the
   step l.2131–2146.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; the strict

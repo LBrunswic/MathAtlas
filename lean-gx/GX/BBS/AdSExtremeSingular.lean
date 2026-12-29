@@ -53,7 +53,7 @@ an extreme BTZ-like singular line » (l.1011–1012). The type of the line (`GX.
 * **(b)** The degree is `0`, so there is no sign to state, and OQ-179 is not concerned.
 * **(c)** The closed curves of the regular part along the orbits of `U_s` are space-like (by hand, from the metric `r² dφ²` of
   `GX.WedgeGlue.photon_glue_printed`), unlike those of the Misner gluing. That the space has no closed causal curve is not stated.
-* **(d)** Not here: l.1443–1447 (the cut along `L⁺`); the lines and comments of [barbtz2]; a time orientation of the space, that all its points are in the
+* **(d)** Not here: l.1443–1447 (the cut along `L⁺`, `GX.BBS.AdSPhotonCut`); the lines and comments of [barbtz2]; a time orientation of the space, that all its points are in the
   future of `c` and in the past of `c₊` (that `c` has a future and no past, and `c₊` a past and no future, follows from the line types by
   `GX.SingularChartStructure.HasLineType.hasNoFuture_iff`, `GX.BBS.ClassisingPrinted`), its homeomorphism type, second countability; the dependence on `a`, `Q`, `U`.
 * **(e)** That the axis of the chart is directed to the future along `c`, on which « future direction » rests, is `C.pt ∈ ∂ℍ²₊` and `covers`: the elements

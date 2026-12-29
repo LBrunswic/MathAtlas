@@ -60,7 +60,7 @@ Target `T-bbs-ads-wedge-glue-quotient` (`roadmap/roadmap.toml`, kind `research`,
   isometry of l.1354 is `Φ_ζ` (the only one in `G₋₁`, `GX.SpacelikeWedge.glue_unique`; by hand, the only other one that fixes `c̃` pointwise and carries `S₁` onto `S₂` reverses the time, and is
   equal to `Φ_ζ` on `S₁`, so the gluing is the same).
 * **(d)** Of l.1334–1336 (degree `2k`), l.1357–1363 (the name, Minkowski, the 3+1 analogue), and l.1443–1447 (the cut along `L⁺`, its degree and
-  its sign) nothing is here. « Non extreme » is `GX.BBS.AdSBTZRegularPart` for the regular part; (3) is not compared with it.
+  its sign: `GX.BBS.AdSPhotonCut`) nothing is here. « Non extreme » is `GX.BBS.AdSBTZRegularPart` for the regular part; (3) is not compared with it.
 * **(e) Closed curves** are those of `GX.SingularChartStructure.IsClosedCurve`, `R = KLt (−1)`. « Surrounded » is read as in l.1059–1060,
   « any neighborhood of such a point contains closed time-like curves »; that the curves go round `c̃` is not stated (by hand: once).
 
