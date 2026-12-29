@@ -1,0 +1,7 @@
+---
+id: 1444
+title: The marked surface group with punctures and the sense of its peripheral elements: GX.BTZAdm.SurfaceGroup, GX.BTZAdm.TurnsDirect
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-surj-peripheral. GX/BTZ/SurfaceGroupPeripheral.lean. (1) Tell the c_j apart by a map: to the Heisenberg group over ℤ for g ≥ 1 (exists_toHeis, a₁ ↦ x, b₁ ↦ y, c_i ↦ [x, y]⁻¹ central), to ℤ for g = 0, s ≥ 3 (exists_toInt). It gives c_eq_zpow, isConj_c_zpow_iff, eq_of_mem_zpowers. (2) For s ≥ 1 the group is free (freeEquiv), so without torsion; elements that commute are then in one cyclic subgroup, by Nielsen–Schreier (IsFreeGroup of a subgroup), and with eq_of_mem_zpowers the stabilizer of the line fixed by ρ_L(c_i) is ⟨c_i⟩ with no discreteness (compiled in lean-gx/campaign/T-btz-surj-peripheral/AUDIT-1.json, compiled_probe). (3) The sense of a parabolic A of SO₀(1, 2) is TurnsDirect A, det(u, Ax, x) > 0 for the fixed future u; read it on one vector by turnsDirect_iff. It is invariant under conjugation and true of one and only one of A, A⁻¹, so A is not conjugate to A⁻¹ (conj_ne_inv). (4) reflect is an involution of Γ with c_j ↦ a conjugate of c_j⁻¹: classes of admissible representations under Isom₀ come in pairs (two_copies). (5) Freeness of a group of integer matrices: FreeGroup.injective_lift_of_ping_pong on the upper half plane, with ModularGroup.re_T_zpow_smul; then freeness modulo ±1 from the absence of torsion (LevelTwo).

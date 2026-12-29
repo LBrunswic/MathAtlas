@@ -1,0 +1,91 @@
+{
+ "target": "T-btz-cauchy-step2-surface",
+ "also_targets": [
+  "T-btz-cauchy-step2-max",
+  "T-btz-cauchy-conservation"
+ ],
+ "auditor_round": 3,
+ "verdict": "clean",
+ "sha256": {
+  "EGeZeroCaps.lean": "0b37c75301c3d67cb9e5d101df54dd160d0996eb14e3854927d3213f7d43d1ae",
+  "EGeZeroConservation.lean": "a93d3f44b239d9e5fce48a9db02c8b894fea19d4ae28da767fc1549c16e47f8c"
+ },
+ "scope_of_this_round": "Second reading of the Lean written by AUDIT-1 (last clause of exists_capped and its proof, the same in btzExt_of_reg, exists_instance_infinite) and of its header edits; the DEC row; the curation of the two rows.",
+ "labels": [
+  {
+   "label": "btzthm:BTZ_Cauchy-completness",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, with the DEC row below",
+   "notes": "The theorem is not changed by the new Lean; the verdict of AUDIT-2 stands."
+  },
+  {
+   "label": "btzthm:BTZ_Cauchy-completness_intro",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, with the DEC row below",
+   "notes": "The theorem is not changed by the new Lean; the verdict of AUDIT-2 stands."
+  }
+ ],
+ "new_lean": {
+  "exists_capped, last clause": "Statement: for each b ∈ Σ₁ of type 0 there is a chart e into 𝔼₀ (IsEChart none, coordinates (τ, r e^{iθ})), b in its domain, such that near b, y ∈ Σ₁ if and only if τ(e y) = τ(e b). It is what the docstring and the header say, and the fact DEC-365 (c) uses. Not vacuous: the second clause gives a b on each BTZ line, and M₁ has lines in exists_instance. An equivalence near b, so the whole germ, not an inclusion. The chart depends on b, and that is enough: a change of charts of 𝔼₀ at a singular point keeps τ up to a constant. DEC-365 (c) needs only one chart, the closed cone at the tangent plane being the same in each. Proof read: b is in a tube, for off the tubes Σ₁ is ι(Σ₀), with no BTZ point; b is on the axis, and T is constant near 0 (eventually_T_eq). No gap.",
+  "btzExt_of_reg, last clause": "The same clause for D, passed on from exists_capped; docstring true. The TFAE uses btzExt_of_reg with a pattern that drops the clause, and compiles.",
+  "exists_instance_infinite": "M is the sum over ℕ of copies of a connected, Cauchy-complete, Cauchy-maximal manifold with a BTZ point. Statement: (i) true, and points p n of type 0 such that p m in the component of sing(M) of p n forces m = n: infinitely many different BTZ lines, with no hidden hypothesis. The surface is the union of the copies, checked for Cauchy, space-like, smooth and complete. Docstring true. Its last sentence, on BTZext(M), is not in the statement; by hand: BTZext(M) ∖ M is in a closed 1-submanifold, which does not disconnect a component, so two components of M lie in two components of BTZext(M). An optional edit says « by hand ».",
+  "header edits": "True: horizontal germ, « first three instances are not connected » (exists_instance, exists_instance_btz, exists_instance_infinite), the ⚠ reading for (ii), probe_l325 as described; I had compiled the same fact by another text (AUDIT-2, printed). REPORT.json has the new sha and texts."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Copies renamed GXScaffold → GX, lean -DwarningAsError=true in scratch, the second on the olean of the first; #print axioms on 13 declarations, exists_instance_infinite included. Headers 5422 and 4919 characters; no `not_` name. No lake build."
+ },
+ "dec_row": {
+  "comparison": "The two rows rule the same: (ii) with N globally hyperbolic, DEC-358, definitional, delegable. Taken from AUDIT-1: the plan, (c), (d), the uses of the clause. Taken from AUDIT-2: l.1593 applies a proposition on globally hyperbolic manifolds to N, « without effect », the probe with l.224 everywhere. Corrected: in AUDIT-1, « after « if M is globally hyperbolic » » is not the text of l.227, which is « if, $M$ is globally hyperbolic […] in this case »; it is paraphrased now.",
+  "final_text": "| DEC-NNN | DATE | btz § 5.4, btzthm:BTZ_Cauchy-completness (l.1582–1589), and its copy in the introduction, btzthm:BTZ_Cauchy-completness_intro (l.339–346), item (ii), « there exists a BTZ-extension of M which is Cauchy-complete and Cauchy-maximal », after T-btz-cauchy-conservation (GX/BTZ/EGeZeroCaps.lean, GX/BTZ/EGeZeroConservation.lean); DEC-350, DEC-358, DEC-362 and DEC-365 are kept, OQ-202 is not touched: (a) neither l.1586 nor l.325, which defines a BTZ-extension N of M, says that N is globally hyperbolic. L.227 defines « Cauchy-complete », by a Cauchy surface, and l.233–234 « Cauchy-maximal », for globally hyperbolic manifolds; by l.224 a manifold with a Cauchy surface is one; and l.1593 applies to N btzprop:reg_complete, whose hypothesis is « globally hyperbolic » (l.1567): facts. The choice, definitional, is that in (ii) N is globally hyperbolic in the sense of DEC-358, said apart, as DEC-365 (e) says it for « Cauchy-complete » (GX.EGeZeroBridge.IsBTZEmbedding). (b) The other side: l.325 word for word, nothing being asked of N but the surface of l.227 and Cauchy-maximality. In the words of l.224 the two are the same. With the form of DEC-358 they are the same by a theorem, that a Cauchy surface makes an E_{≥0}-manifold causal with compact diamonds (Causal.SingularBTZMaximalPaper.gh_iff), which is in the scaffold of lean-causal, with no sorry, on files that wait on OQ-202. On that scaffold l.1583–1588 compiles with l.325 word for word in (ii), and with « globally hyperbolic » in the words of l.224 everywhere (lean-gx/campaign/T-btz-cauchy-step2-surface/AUDIT-1.json, probe_l325, and AUDIT-2.json, compiled_probe, printed). So the choice has no effect, and no answer makes the theorem false. In the strict library the clause is a hypothesis for (ii) ⇒ (i) only; in the other direction it is more than printed. (c) Against: what is certified is not in the words of l.224 and l.325, and the rows have to say so, as DEC-358 (a) asks. T-btz-cauchy-gh-e0, one line after OQ-202, removes the clause. (d) Nothing else is ruled: « Cauchy-complete » is as in DEC-365 (b) in the three items, BTZext(M) as in DEC-362 (b); M is globally hyperbolic because l.1583 says it, and is not asked connected. The findings on the printed proof stay on the rows. The statements of record are GX.EGeZeroConservation.btzthm_BTZ_Cauchy_completness, and btzthm_BTZ_Cauchy_completness' where no maximal extension is given | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the choice being without effect; the author may reverse it by a later DEC row (session DATE) |",
+  "pair": {
+   "file": "registers/DECISIONS.md",
+   "old": "\n\n## Open questions",
+   "new": "\n| DEC-NNN | DATE | btz § 5.4, btzthm:BTZ_Cauchy-completness (l.1582–1589), and its copy in the introduction, btzthm:BTZ_Cauchy-completness_intro (l.339–346), item (ii), « there exists a BTZ-extension of M which is Cauchy-complete and Cauchy-maximal », after T-btz-cauchy-conservation (GX/BTZ/EGeZeroCaps.lean, GX/BTZ/EGeZeroConservation.lean); DEC-350, DEC-358, DEC-362 and DEC-365 are kept, OQ-202 is not touched: (a) neither l.1586 nor l.325, which defines a BTZ-extension N of M, says that N is globally hyperbolic. L.227 defines « Cauchy-complete », by a Cauchy surface, and l.233–234 « Cauchy-maximal », for globally hyperbolic manifolds; by l.224 a manifold with a Cauchy surface is one; and l.1593 applies to N btzprop:reg_complete, whose hypothesis is « globally hyperbolic » (l.1567): facts. The choice, definitional, is that in (ii) N is globally hyperbolic in the sense of DEC-358, said apart, as DEC-365 (e) says it for « Cauchy-complete » (GX.EGeZeroBridge.IsBTZEmbedding). (b) The other side: l.325 word for word, nothing being asked of N but the surface of l.227 and Cauchy-maximality. In the words of l.224 the two are the same. With the form of DEC-358 they are the same by a theorem, that a Cauchy surface makes an E_{≥0}-manifold causal with compact diamonds (Causal.SingularBTZMaximalPaper.gh_iff), which is in the scaffold of lean-causal, with no sorry, on files that wait on OQ-202. On that scaffold l.1583–1588 compiles with l.325 word for word in (ii), and with « globally hyperbolic » in the words of l.224 everywhere (lean-gx/campaign/T-btz-cauchy-step2-surface/AUDIT-1.json, probe_l325, and AUDIT-2.json, compiled_probe, printed). So the choice has no effect, and no answer makes the theorem false. In the strict library the clause is a hypothesis for (ii) ⇒ (i) only; in the other direction it is more than printed. (c) Against: what is certified is not in the words of l.224 and l.325, and the rows have to say so, as DEC-358 (a) asks. T-btz-cauchy-gh-e0, one line after OQ-202, removes the clause. (d) Nothing else is ruled: « Cauchy-complete » is as in DEC-365 (b) in the three items, BTZext(M) as in DEC-362 (b); M is globally hyperbolic because l.1583 says it, and is not asked connected. The findings on the printed proof stay on the rows. The statements of record are GX.EGeZeroConservation.btzthm_BTZ_Cauchy_completness, and btzthm_BTZ_Cauchy_completness' where no maximal extension is given | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds, the choice being without effect; the author may reverse it by a later DEC row (session DATE) |\n\n## Open questions",
+   "replaces": "if_certified, register, pair 0 of AUDIT-1.json; register pair 1 (OQ-158) stays"
+  }
+ },
+ "curation": {
+  "verdict": "The pairs of AUDIT-1 are right and each applies once; the notes agree with the Lean and say, as DEC-358 (a) asks, that the row is not in the words of l.224. The remark « Completeness is needed » is right: exM₁ = {τ < r/2, r > 0} is Cauchy-maximal, exM₂ is its maximal BTZ-extension and is not Cauchy-maximal, E₀ being a Cauchy extension of it (Causal.SingularBTZExample.e0_example, theorems; by hand only that exM₂ has no spear). Two findings of AUDIT-2 are missing, l.1583 and l.1596; the one on l.1609 is in.",
+  "pairs": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "\"BTZ_1.tex:1601, an order of the steps, not an error of the statement (OQ-143 (e))",
+    "new": "\"BTZ_1.tex l.1595–1596 with l.1587, a missing step, not an error: M_1 is the maximal BTZ-extension of M_0 = reg_{>0}(M), and (iii) is about that of M. They are the same: M_0 → M → Ext_BTZ(M) is a BTZ-extension of M_0, and « BTZ-maximal » is a property of the target. Supplied: GX.EGeZeroConservation.isBTZEmbedding_comp_reg.\", \"BTZ_1.tex l.1583, a misprint: « The following a then equivalent » for « are then »; the copy, l.340, has « are ».\", \"BTZ_1.tex:1601, an order of the steps, not an error of the statement (OQ-143 (e))",
+    "when": "any time, before or after the pairs of AUDIT-1"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "with infinitely many BTZ lines (exists_instance_infinite), not connected; they fail in exists_instance_false.",
+    "new": "with infinitely many BTZ lines (exists_instance_infinite), not connected; with a BTZ point and M connected (compiled, AUDIT-2 of T-btz-cauchy-step2-surface, instance_connected); they fail in exists_instance_false.",
+    "when": "after if_certified; optional, the instance is compiled in AUDIT-2.json only"
+   }
+  ],
+  "intro_row": "nothing to add: l.340 has no misprint, and the proof is that of l.1590."
+ },
+ "lean_edits": [],
+ "optional_lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroConservation.lean",
+   "old": "`BTZext(M)` having infinitely many lines. -/",
+   "new": "`BTZext(M)` having infinitely many lines (by hand: two components of `M` lie in two components of `BTZext(M)`). -/",
+   "why": "one docstring, no code",
+   "sha256_after": "1ff52e3d417bc87f2c5d96fc5f168f1d3721faf34fbf2ffd73a650998199a036"
+  }
+ ],
+ "report_edits": [],
+ "findings": [],
+ "corrections_to_AUDIT-2": [
+  "Item (ii) is l.1586, not l.1585 (own notes, readings).",
+  "« the row has to say so » is DEC-358 (a), not (b), in `rulings` and in the proposed DEC row, which the row above replaces."
+ ],
+ "rehearsal": "In memory, on the working tree: master_text and if_certified of AUDIT-1 with the DEC row above, then the two curation pairs: each old string once, the TOML files parse, the row has 12 findings; registers.py check on a copy with DEC-369: exit code 0. No ledger command, no lake build.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean. The one optional edit is a docstring."
+}

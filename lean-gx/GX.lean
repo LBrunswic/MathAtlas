@@ -97,6 +97,8 @@ import GX.BTZ.EGeZeroExtensionCausality
 import GX.BTZ.EGeZeroGluing
 import GX.BTZ.CommonRegPrinted
 import GX.BTZ.AbsMaxPrinted
+import GX.BTZ.EGeZeroCaps
+import GX.BTZ.EGeZeroConservation
 import GX.BTZ.AdmissibleLinear
 import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
@@ -105,6 +107,7 @@ import GX.BTZ.HolInjective
 import GX.BTZ.DomainQuotient
 import GX.BTZ.CuspTube
 import GX.BTZ.KappaSurface
+import GX.BTZ.SurfaceGroupPeripheral
 import GX.BTZ.C1SpacelikeDev
 import GX.BTZ.C1SpacelikeDevLip
 import GX.BTZ.AxisNoLimit

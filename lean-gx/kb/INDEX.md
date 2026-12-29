@@ -1446,3 +1446,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1441](entries/1441-filling-the-cusps-of-a-flat-globally-hyp.md) | pattern | Filling the cusps of a flat globally hyperbolic manifold by BTZ lines: GX.CuspFill |
 | [1442](entries/1442-the-surfaces-x-f-x-over-the-hyperboloid.md) | pattern | The surfaces κx + f(x) over the hyperboloid: GX.KappaSurface |
 | [1443](entries/1443-the-tube-of-a-cusp-of-an-invariant-surfa.md) | pattern | The tube of a cusp of an invariant surface, in the domain of dependence and in the quotient: GX.CuspTube |
+| [1444](entries/1444-the-marked-surface-group-with-punctures.md) | pattern | The marked surface group with punctures and the sense of its peripheral elements: GX.BTZAdm.SurfaceGroup, GX.BTZAdm.TurnsDirect |
+| [1445](entries/1445-a-cusp-of-a-smooth-cauchy-surface-replac.md) | pattern | A cusp of a smooth Cauchy surface replaced by a cap in each of infinitely many spears: GX.EGeZeroCaps; and M₂ = M₁, GX.EGeZeroConservation |
