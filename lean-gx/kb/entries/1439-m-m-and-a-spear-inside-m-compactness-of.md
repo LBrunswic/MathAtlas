@@ -1,0 +1,7 @@
+---
+id: 1439
+title: M₂ = M₁, and a spear inside M₀: compactness of J⁺(Σ) ∩ J⁻(y) in the small manifold, GX.EGeZeroBluntInside
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-cauchy-spear-m0. GX/BTZ/EGeZeroBluntInside.lean, Step 1 of btz l.1582, for every E_{≥0}-manifold. (1) To show that an open V of M₂ is M₀, M₀ Cauchy-maximal: V causally convex, and a Cauchy surface of M₀ is one of V (GX.EGeZeroTube.globallyHyperbolic_open, IsInner.isCauchyEmb). No gluing, no Hausdorff question. (2) To show that a curve meets a surface S of M₀ with no inextensible curve: a ray of M₀ whose limit is out of M₀ cannot stay in J⁺(S) ∩ J⁻(y), compact in M₀ (IsInner.exists_low, vertical_meets). So the trace of S is a graph before one knows that the spear is in M₀. (3) M₁ ∪ Int(spear) is causally convex as soon as the head is in M₁ (conv_union): one enters a spear by its head. (4) Length in a surface that is a graph over a disc of E₀: with c = r′, sqrt X ≤ X/(2c) + c/2; the bound is exact in τ and telescopes (edist_spiral_le), so a complete surface has τ → +∞ at the axis (tendsto_atTop_of_complete). (5) CuspSpear S, exists_cuspSpears: disjoint, locally finite spears around the BTZ lines of M₁, with the cusp of S in each; shrink for a smaller radius. (6) An example to keep in mind: in E₀, {τ < r/2, r > 0} is Cauchy-maximal, not Cauchy-complete, and its maximal BTZ-extension {τ < r/2} has no spear and is not Cauchy-maximal (Causal.SingularBTZExample).

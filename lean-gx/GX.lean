@@ -87,7 +87,9 @@ import GX.BTZ.EGeZeroSpears
 import GX.BTZ.EGeZeroTube
 import GX.BTZ.EGeZeroSpearFamily
 import GX.BTZ.EGeZeroRegMax
+import GX.BTZ.EGeZeroRegComplete
 import GX.BTZ.EGeZeroBluntSpear
+import GX.BTZ.EGeZeroBluntInside
 import GX.BTZ.EGeZeroCurveSpear
 import GX.BTZ.EGeZeroCurveArcs
 import GX.BTZ.EGeZeroExtensions

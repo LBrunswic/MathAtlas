@@ -1,0 +1,163 @@
+{
+ "target": "T-btz-egezero-reg-complete",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The proposition is l.1567-1568 as printed, for every E_{>=0}-manifold, with no hypothesis added, in the readings of DEC-350, DEC-358 and DEC-365. No defect in a statement. The Lean file says l.1573 in four places, a blank line; the text is on l.1571. Independent of AUDIT-1.json, which was not in the directory when I read it.",
+ "labels": [
+  {
+   "label": "btzprop:reg_complete",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE; no new DEC row is needed, each reading being ruled already or a theorem",
+   "notes": "btzprop_reg_complete. Not marked in the scaffold, as asked. The mark can be given at graduation; the notes of the row must say that « globally hyperbolic » is DEC-358's and not the words of l.224."
+  }
+ ],
+ "my_statement": "Written from l.222-273 and l.1566-1569: M Hausdorff, second countable, a.e. (Isom_0, E)-structure, each singular point of some type >= 0; globally hyperbolic; with a smooth space-like Cauchy surface that is metrically complete; each embedding of M, a.e. morphism, in a globally hyperbolic E_{>=0}-manifold, that sends Cauchy surfaces to Cauchy surfaces, is an isomorphism. Then the open set of the points that have a type > 0 has the same three properties. In Lean: GX.Aud2.printed (compiled_probe), derived from btzprop_reg_complete; the two forms of « Cauchy-maximal » are equivalent by printedMax_iff.",
+ "word_by_word": [
+  {
+   "text": "E_{>=0}-manifold (l.261-273)",
+   "lean": "IsSpacetime C: T2, second countable, IsEManifold M {0 <= alpha}, C the natural causality, which is unique (existsUnique_isNatural): no choice in it. Not asked connected.",
+   "same": "yes"
+  },
+  {
+   "text": "globally hyperbolic (l.224)",
+   "lean": "causal, compact diamonds",
+   "same": "reading, DEC-358"
+  },
+  {
+   "text": "Cauchy-complete (l.227)",
+   "lean": "IsSmoothCauchyComplete on the two sides: a Cauchy surface, space-like at its regular points, C^infinity at all its points, CompleteSpace (Len S)",
+   "same": "reading, DEC-365 (a)-(d)"
+  },
+  {
+   "text": "Cauchy-maximal (l.233-234)",
+   "lean": "each IsCauchyEmb of M in an E_{>=0}-manifold is onto; IsCauchyEmb asks that one Cauchy surface be sent to one, the text has « sends Cauchy-surfaces to Cauchy-surfaces »",
+   "same": "yes, by theorem: printedMax_iff, for all the surfaces or the smooth ones only, onto or isomorphism, embedding or open embedding"
+  },
+  {
+   "text": "the complement of the BTZ-lines reg_{>0}(M)",
+   "lean": "O with (O : Set M) = regType M {beta | 0 < beta}; its complement is singType M 0 (compl_lines); a regular point has type 2 pi and is in it",
+   "same": "yes"
+  }
+ ],
+ "separation": [
+  "M or N not connected: a component of N that M does not meet has an inextensible curve that misses the image of the Cauchy surface, so M -> M ⊔ E, the counterexample of DEC-364 (a), is not a Cauchy embedding. The proposition holds for M not connected.",
+  "Class of the extensions of reg_{>0}(M), E_{>=0} or E_{>0}: no effect (isCauchyMaximal_of_nonneg, GX.E0Class.IsCauchyEmb.isEManifold).",
+  "Carriers in Type: a second countable Hausdorff space has at most the cardinal of R, so each target has a copy in Type (by hand).",
+  "Only l.224 against DEC-358 is left; see readings."
+ ],
+ "rulings": {
+  "DEC-358": "applied as it is, for M, reg_{>0}(M) and the targets.",
+  "DEC-364": "does not bear on this row: (a) and (c) are on « E_A-maximal » (l.1044), which l.1567 does not use, (b) on Cauchy-compact. The file does not cite it, rightly.",
+  "DEC-365": "(b) names l.1566: strong form in the hypothesis and in the conclusion; done. (c): the surface obtained is the given one near each massive point; done, for each smooth space-like complete Sigma, and Sigma* has the same massive points, which is more than (c) asks."
+ },
+ "readings": [
+  {
+   "reading": "globally hyperbolic: causal, with compact diamonds",
+   "ruled": "DEC-358",
+   "other_side": "l.224, a topological hypersurface met once. In the hypothesis and in the conclusion the smooth Cauchy surface of « Cauchy-complete » is such a hypersurface, so reg_{>0}(M) has what l.224 asks. What the strict library lacks is the half « a Cauchy surface gives compact diamonds », for M and for the targets of reg_{>0}(M); it is gh_iff in the scaffold of lean-causal, with no sorry (OQ-202). By hand, with gh_iff the row holds in the words of l.224."
+  },
+  {
+   "reading": "smooth, space-like, complete, at the singular points",
+   "ruled": "DEC-365 (a), (c), (d)",
+   "other_side": "those of DEC-365; the last clause makes (c) without effect at the massive points, and reg_{>0}(M) has no BTZ point"
+  },
+  {
+   "reading": "Cauchy-embedding and maximal",
+   "ruled": "none needed",
+   "other_side": "one surface or all, onto or isomorphism: the same (GX.EGeZeroTube.image_cauchy, printedMax_iff)"
+  },
+  {
+   "reading": "OQ-142 (e), (f) and OQ-146 (c)",
+   "ruled": "none needed, facts",
+   "other_side": "(e): the C^1 and Lipschitz forms are not used; DEC-365 (g) says that it has no object for a row stated with l.227. (f): the class of the targets has no effect, a theorem. OQ-146 (c): the statement names no spear. The two OQ rows can be closed when this row is certified."
+  }
+ ],
+ "instances": "exists_instance and exists_instance_connected meet all the hypotheses at once. Put through the theorem, the first gives a Sigma* with a massive point, reg_{>0}(M) not being M (probe, inst). exists_isCauchyEmb: j the identity (probe, id_emb). No instance has a connected M with the two kinds of lines, nor infinitely many BTZ lines; the file and the REPORT say so.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true, cores 6-7, on a copy, and on the copy with lean_edits; #print axioms on the six theorems. GXScaffold does not occur in the file, so the renamed copy is the file. No lake build (ROWAUDIT)",
+  "header_end": 4124,
+  "note": "the word sorry is only in « 0 sorry » of the header; no name clash; no public not_"
+ },
+ "scope": {
+  "ok": true,
+  "note": "the closer's files are the Lean file and REPORT.json; the other new files in git status are of other targets"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean:19, 26, 69, 169",
+   "what": "« l.1573 » for « left to show M -> M-bar is a Cauchy-extension » and for « M-bar is globally hyperbolic »: l.1572 and l.1573 are blank, the two sentences end l.1571.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/btz/certificate/curation.toml, row btzprop:reg_complete",
+   "what": "the same wrong line, older than this target, in a finding that goes to the author",
+   "fix": "curation_edits"
+  }
+ ],
+ "findings_on_the_text": [
+  {
+   "lines": "1571",
+   "kind": "gap of the proof, not of the statement; not in the REPORT",
+   "what": "N, « some Cauchy-extension of M* », is any E_{>=0}-manifold. L.1095, which is followed, has sing_0(N) = ∅ because N is an E_{A*}-manifold; l.1571 does not say why it holds here. It does.",
+   "for_curation": "l.1571, a gap of the proof, not of the statement: N is any Cauchy-extension of reg_{>0}(M) among the E_{≥0}-manifolds, and the gluing of l.1095 uses that sing_0(N) is empty, which l.1095 has because its N is an E_{A*}-manifold. Here it is not said. It holds: a singular line of N meets the Cauchy surface that comes from reg_{>0}(M), so N has no new type of singular point (GX.E0Class.IsCauchyEmb.isEManifold)."
+  },
+  {
+   "lines": "1574-1575",
+   "kind": "gap of the proof",
+   "what": "that Sigma is acausal in M-bar is not said: confirmed, as in the REPORT and the curation; and Sigma* is not needed for the maximality."
+  },
+  {
+   "lines": "1571, 1091, 1574",
+   "kind": "gap of the proof",
+   "what": "« applies as is » is an argument for finitely many BTZ lines: confirmed, already in the curation."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean",
+   "old": "* `exists_isCauchyEmb`: l.1573–1575,",
+   "new": "* `exists_isCauchyEmb`: l.1571–1575,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean",
+   "old": "is globally hyperbolic (l.1573).",
+   "new": "is globally hyperbolic (l.1571)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean",
+   "old": "/-- **`M → M̄` is a Cauchy-extension** (l.1573–1575):",
+   "new": "/-- **`M → M̄` is a Cauchy-extension** (l.1571–1575):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean",
+   "old": "/-- **`reg_{>0}(M)` is Cauchy-maximal** (l.1573–1575),",
+   "new": "/-- **`reg_{>0}(M)` is Cauchy-maximal** (l.1571–1575),"
+  }
+ ],
+ "report_edits": [],
+ "curation_edits": [
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "l.1573 ('We are left to show",
+   "new": "l.1571 ('We are left to show"
+  }
+ ],
+ "sha256": {
+  "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegComplete.lean",
+  "before": "27183af71cd19f48f2476b5bba83db6af0f4783a83e5da04634954da29c899aa",
+  "after": "d0d3f8dd4272b05a2d3c0686e11634a2c354a0a5b6dbad14338fdfaf60058fe1"
+ },
+ "compiled_probe": {
+  "result": "compiles after the text of the file with lean_edits, standard axioms",
+  "text": "namespace GX\nopen Set Filter Topology Function TopologicalSpace\nopen scoped Real ContDiff\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\nnamespace Aud2\nopen EGeZeroBridge IsomFamily SingSubmanifold EGeZeroCausality EGeZeroSpears EGeZeroExtensions EGeZeroRegMax EGeZeroRegComplete\n\nvariable {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M}\n\n/-- l.233-234 word for word: an embedding, a.e. morphism, « sends Cauchy-surfaces to Cauchy-surfaces », for those in a class `Q`; maximal: it is an isomorphism. -/\ndef PrintedMax (C : Causal.Causality M) (Q : Set M → Prop) : Prop :=\n  ∀ (N : Type) [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N] (D : Causal.Causality N) (φ : M → N), IsSpacetime D → D.GloballyHyperbolic →\n    IsEmbedding φ → IsAEMorphism 𝐆 𝐗 φ → (∀ S, C.IsCauchySurface S → Q S → D.IsCauchySurface (φ '' S)) →\n    ∃ ψ : N → M, IsAEMorphism 𝐆 𝐗 ψ ∧ ψ ∘ φ = id ∧ φ ∘ ψ = id\n\ntheorem printedMax_iff (hC : IsSpacetime C) (hG : C.GloballyHyperbolic) {Q : Set M → Prop} (hQ : ∃ S, C.IsCauchySurface S ∧ Q S) :\n    PrintedMax C Q ↔ E0Class.IsCauchyMaximal C {α | 0 ≤ α} := by\n  constructor\n  · intro h N _ _ D φ hD _ hφ\n    obtain ⟨ψ, -, -, h2⟩ := h N D φ hD hφ.2 hφ.4.isEmbedding hφ.3 fun S hS _ => EGeZeroTube.image_cauchy hC hD hφ hS\n    exact fun y => ⟨ψ y, congrFun h2 y⟩\n  · intro h N _ _ D φ hD hGD he ha hs\n    obtain ⟨S, hS, hQS⟩ := hQ\n    haveI := hC.t2; haveI := hD.t2\n    have ho := isOpenEmbedding_of_injOn_reg hC.isEManifold hD.isEManifold ha he.injective.injOn\n    have hsur := h N D φ hD hD.isEManifold ⟨hG, hGD, ha, ho, S, hS, hs S hS hQS⟩\n    obtain ⟨g, h1, -, h2, h3⟩ := exists_inverse (M := .ofSpacetime hC) (N := .ofSpacetime hD) ha ⟨he.injective, hsur⟩\n    exact ⟨g, h1, h2, h3⟩\n\n/-- The proposition, in the words of l.227 and l.233-234 (`Q` = smooth surfaces); `reg_{>0}(M)` with any causality that makes it a spacetime. -/\ntheorem printed (hC : IsSpacetime C) (hG : C.GloballyHyperbolic) (hc : SmoothCauchy.IsSmoothCauchyComplete C)\n    (hmax : PrintedMax C (EGeZeroAddParam.IsSurface ∞)) {O : Opens M} (hO : (O : Set M) = {x | ∃ β > 0, BTZType.HasType β x})\n    (D : Causal.Causality O) (hD : IsSpacetime D) :\n    D.GloballyHyperbolic ∧ PrintedMax D (EGeZeroAddParam.IsSurface ∞) ∧ SmoothCauchy.IsSmoothCauchyComplete D := by\n  obtain ⟨S, h1, h2, h3⟩ := hc\n  have hm := (printedMax_iff hC hG ⟨S, h1.1, h2⟩).1 hmax\n  have hO' : (O : Set M) = regType M {β | 0 < β} := by rw [hO]; rfl\n  obtain ⟨⟨a, -⟩, b, c, d, -⟩ := btzprop_reg_complete hC hG ⟨S, h1, h2, h3⟩ hm hO'\n  obtain rfl : D = openCausality C O := (existsUnique_isNatural a.isEManifold).unique ⟨hD.4, hD.5⟩ ⟨a.4, a.5⟩\n  obtain ⟨S', g1, g2, g3⟩ := d\n  exact ⟨b, (printedMax_iff a b ⟨S', g1.1, g2⟩).2 c, S', g1, g2, g3⟩\n\ntheorem compl_lines (hC : IsSpacetime C) {O : Opens M} (hO : (O : Set M) = regType M {β | 0 < β}) : (O : Set M)ᶜ = singType M 0 := by\n  rw [hO, regType_pos_eq hC.isEManifold, compl_compl]\n\n/-- The instance goes through the theorem; the new surface has a massive point. -/\ntheorem inst : ∃ (M : Type) (_ : TopologicalSpace M) (_ : SingularGXStructure 𝐆 𝐗 M) (C : Causal.Causality M) (O : Opens M) (S' : Set O),\n    (openCausality C O).GloballyHyperbolic ∧ E0Class.IsCauchyMaximal (openCausality C O) {α | 0 ≤ α} ∧ CuspCauchy.IsSmoothCauchySurface (openCausality C O) S' ∧\n      CuspCauchy.IsMetricallyComplete S' ∧ (∃ y ∈ S', (y : M) ∈ singType M 1) ∧ (O : Set M) ≠ univ := by\n  obtain ⟨M, _, _, C, O, S, hC, hG, hc, hm, hO, ⟨s1, s2, s3⟩, ⟨y, hyS, hy⟩, x, -, hx⟩ :=\n    EGeZeroRegComplete.exists_instance (α := 1) one_pos (by linarith [Real.pi_gt_three])\n  obtain ⟨-, b, c, -, d⟩ := btzprop_reg_complete hC hG hc hm hO\n  obtain ⟨S', t1, -, t3, t4⟩ := d S s1 s2 s3\n  exact ⟨M, _, _, C, O, S', b, c, t1, t3, ⟨y, ((t4 y hy.1).1).2 hyS, hy⟩, fun h => hx (by rw [← SetLike.mem_coe, h]; trivial)⟩\n\n/-- `exists_isCauchyEmb` is not vacuous: the identity of `reg_{>0}(M)`. -/\ntheorem id_emb (hC : IsSpacetime C) (hG : C.GloballyHyperbolic) {O : Opens M} (hO : (O : Set M) = regType M {β | 0 < β}) :\n    E0Class.IsCauchyEmb (openCausality C O) (openCausality C O) id := by\n  obtain ⟨h, -, -, S, hS⟩ := btzrem_reg_GH hC hG hO\n  exact ⟨h, h, isAEMorphism_id, IsOpenEmbedding.id, S, hS, by rwa [image_id]⟩\nend Aud2\nend GX\n#print axioms GX.Aud2.printed\n#print axioms GX.Aud2.printedMax_iff\n#print axioms GX.Aud2.inst\n#print axioms GX.Aud2.id_emb\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean is changed or added; lean_edits are four line numbers, compiled. The probe is evidence, not for the library."
+}
