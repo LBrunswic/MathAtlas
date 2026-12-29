@@ -12,7 +12,7 @@ Let $n\in\N$. The \defn{Minkowski space} $\Mink{n}$ is $\R\times\R^n$, whose poi
 $x$. Its light cones are given by the quadratic form $-dt^2+\norm{dx}^2$. We take as definition the kinematic version, which needs no
 derivative. A \defn[curve!causal]{future causal curve} is the graph $\{(s,x(s)): s\in[a,b]\}$ of a $1$-Lipschitz map $x:[a,b]\to\R^n$, where $a\leq b$: the position
 at time $s$ of a particle which never exceeds the speed $1$. It is a \defn[curve!chronological]{chronological curve} if $a<b$ and if $x$ is $k$-Lipschitz for some
-$k<1$. Its ends are $(a,x(a))$ and $(b,x(b))$. We say \emph{time-like} for what is slower than light, and \emph{light-like} for what goes at the speed $1$: a light-like segment is one whose slope
+$k<1$. Its ends are $(a,x(a))$ and $(b,x(b))$. We say \emph{time-like} for what is slower than light, and \emph{light-like} for what goes at the speed $1$: a light-like segment is one whose speed
 $\norm{x(b)-x(a)}/(b-a)$ is $1$.
 
 Let $U$ be an open set of $\Mink n$. For $p,q\in U$, we write
@@ -234,7 +234,7 @@ say that a spacetime $M$
 \item is \defn{causally plain} if for every open set $U$ and every subset $A$ of $U$,
 $$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
 \end{itemize}
-In a causally plain spacetime, what can be reached by a causal way and not by a chronological way has no interior: the set $\Jp U(A)\wo\Ip U(A)$ does not contain any non-empty open set. It need not be contained in the boundary of $\Ip U(A)$, which may be empty: we shall see it in Chapter 7.
+In a causally plain spacetime, what can be reached by a causal way and not by a chronological way has no interior: the set $\Jp U(A)\wo\Ip U(A)$ does not contain any non-empty open set. The same holds for the past. But this set need not be contained in the boundary of $\Ip U(A)$ or, for the past, of $\Ii U(A)$: we shall see in Chapter 7 a causally plain spacetime with points $x$ such that $\Ii{}(x)$ is empty and $\Jm{}(x)$ is a half-line.
 
 The light-like line is not causally plain: $\Int\Jp{}(0)=\,]0,+\infty[$, and $\Ip{}(0)=\varnothing$. A picture of a more serious failure is in Section \ref{sec:bubbles}.
 
@@ -303,11 +303,11 @@ Let $M$ be a topological spacetime in which each point has an open neighbourhood
 Corollary \ref{cor:locally-mink} remains true for the manifolds with a time-oriented Lorentzian metric whose coefficients are locally Lipschitz functions (this is proved in Chapter 6). When the metric is only continuous it fails, and the picture is worth seeing. On $\R^2$, with coordinates $(u,x)$, let us consider for $0<\alpha<1$ the metric
 of Chruściel and Grant \cite[Example 1.11]{CG}
 $$g=-\bigl(du+(1-\abs u^{\alpha})\,dx\bigr)^2+dx^2,$$
-where the future is the side of $\partial_u$. It is smooth outside the axis $u=0$ and only Hölder continuous along it. For the reader who has not met such a formula: a curve $c$ is causal if $g(c',c')\leq0$ and if its velocity is on the side of the future, it is chronological if moreover $g(c',c')<0$, and light-like
-if $g(c',c')=0$. At each point there are two light-like directions, $du=\abs u^\alpha dx$ and $du=-(2-\abs u^\alpha)\,dx$. The light-like curves of the first family are the solutions of $du=\abs u^\alpha dx$. This is the usual example of an ordinary differential equation without uniqueness: the axis $u=0$ is a solution, and at any moment one may leave it by the curve
+where the future is the side of $\partial_u$. It is smooth outside the axis $u=0$ and only Hölder continuous along it. For the reader who has not met such a formula: a curve $c$, continuous and piecewise of class $C^1$, is causal if its velocity $c'$ is not zero, if $g(c',c')\leq0$ and if $c'$ is on the side of the future; it is chronological if moreover $g(c',c')<0$, and light-like
+if $g(c',c')=0$. At each point there are two light-like directions, $du=\abs u^\alpha dx$ and $du=-(2-\abs u^\alpha)\,dx$. The light-like curves of the first family are the solutions of $du=\abs u^\alpha dx$, followed in the direction where $x$ increases: for such a velocity, $g(\partial_u,c')=-x'$, which is negative on the side of the future. This is the usual example of an ordinary differential equation without uniqueness: the axis $u=0$ is a solution, and at any moment one may leave it by the curve
 $u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$, $x\geq x_0$. Starting from the origin, one can therefore reach by light-like curves all the points of the open set
 $$B=\bigl\{(u,x):x>0,\ 0<u<\bigl((1-\alpha)x\bigr)^{1/(1-\alpha)}\bigr\},$$
-by waiting on the axis for the right time to leave. But no point of $B$ is in the chronological future of the origin.
+by waiting on the axis for the right time to leave: to reach $(u,x)$, one leaves at $x_0=x-u^{1-\alpha}/(1-\alpha)$, and $0<x_0<x$ because $(u,x)$ is in $B$. But no point of $B$ is in the chronological future of the origin.
 
 \begin{lecfigure}[For $\alpha=\frac12$: some light-like curves from the origin, and the open set $B$ that they fill.]
 \begin{tikzpicture}[scale=1.25]
@@ -327,11 +327,12 @@ Let $\alpha>0$, and let $\R^2$ be endowed with the causality of the metric $g$ a
 \end{proposition}
 
 \begin{proof} Assume that $\alpha<1$. We have seen that $B$ is contained in $\Jp{}(0)$; it is open and not empty. Let us show that it does not meet $\Ip{}(0)$. The idea is to find a function which increases along the chronological curves and is negative on $B$. Let
-$\varphi(u)=\int_0^u\abs s^{-\alpha}ds$, which is a continuous and strictly increasing function of $u\in\R$, equal to $u^{1-\alpha}/(1-\alpha)$ if $u\geq0$, and let $w(u,x)=\varphi(u)-x$. By definition, $B$ is the set of the points where $u>0$ and $w<0$. Let $c=(u,x)$ be a chronological curve. The definition
-of $g$ gives $u'+(1-\abs u^\alpha)x'>\abs{x'}$, that is
+$\varphi(u)=\int_0^u\abs s^{-\alpha}ds$, which is a continuous and strictly increasing function of $u\in\R$, equal to $u^{1-\alpha}/(1-\alpha)$ if $u\geq0$, and let $w(u,x)=\varphi(u)-x$. By definition, $B$ is the set of the points where $u>0$ and $w<0$. Let $c=(u,x)$ be a chronological curve. As $g(c',c')<0$, the number $u'+(1-\abs u^\alpha)x'$ has an absolute value larger than $\abs{x'}$, and it is positive since $g(\partial_u,c')<0$.
+Hence $u'+(1-\abs u^\alpha)x'>\abs{x'}$, that is
 $$u'>\abs{x'}-x'+\abs u^\alpha x'\geq\abs u^\alpha x'.$$
-When $u=0$ this says $u'>0$, so the curve crosses the axis at most once. Elsewhere it says $(\varphi\circ u)'>x'$. Hence $w\circ c$ is strictly increasing, and as $w(0,0)=0$, we have $w>0$ on $\Ip{}(0)$. Thus $B$ is a causal bubble, and the spacetime is not causally plain. Moreover each point $(u,x)$ is
-the limit of the points $(u\pm\varepsilon,x)$, which are in its chronological future and in its chronological past. If the push-up property was satisfied, we would have $\Jp U(A)\subset\overline{\Ip U(A)}$ for all $U$ and $A$, by the remark made for Minkowski space in Section \ref{sec:pushup}, and the spacetime would be causally plain.
+When $u=0$ this says $u'>0$, so the curve crosses the axis at most once, from $u<0$ to $u>0$. Elsewhere it says $(\varphi\circ u)'>x'$, since $\varphi'(u)=\abs u^{-\alpha}$. At the points where $c$ has two half-tangents, the same holds for both. Hence $w\circ c$ is strictly increasing before the axis and after it, and it is
+so through the axis because $w$ is continuous. As $w(0,0)=0$, we have $w>0$ on $\Ip{}(0)$. Thus $B$ is a causal bubble, and the spacetime is not causally plain. Moreover each point $(u,x)$ is
+the limit of the points $(u+\varepsilon,x)$ and of the points $(u-\varepsilon,x)$, with $\varepsilon>0$, which are respectively in its chronological future and in its chronological past, and in those of any open set around it for $\varepsilon$ small enough, by the segment $x=$ constant. If the push-up property was satisfied, we would have $\Jp U(A)\subset\overline{\Ip U(A)}$ for all $U$ and $A$, by the remark made for Minkowski space in Section \ref{sec:pushup}, and the spacetime would be causally plain.
 
 If $\alpha\geq1$, the metric is locally Lipschitz, and we refer to Chapter 6.
 \end{proof}
@@ -420,8 +421,9 @@ not prevent time loops.
 \begin{itemize}
 \item \emph{The gluing axiom.} You ruled that a causality glues in every open set. The notes take it as an axiom; the families of relations which do not satisfy it are not given a name. Your line with a transparent point is Exercise \ref{ex:transparent}: it shows why the axiom is asked in every open set. Is this the role
 that you want for it? (\question{OQ-196}; the paper says that this line is a topological spacetime, which is no longer true.)
-\item \emph{The list of the axioms.} The paper gives the axioms a second time, as a list (a), (b), (c) said to be equivalent to the first form. The gluing axiom and the openness of $\ll$ are not in the list. The notes give the four axioms once. Do you agree to complete the list in the paper? (\question{OQ-197})
-\item \emph{The points of type BTZ.} The paper says that they violate causal plainness, as the bubbles do. They do not: there $\Jm{}(p)$ has no interior, and plainness asks nothing (Exercise \ref{ex:nopast}). What fails is that $p$ is not a limit of points of its chronological past. A corrected text of this remark is
+\item \emph{The list of the axioms.} The paper gives the axioms a second time, as a list (a), (b), (c) said to be equivalent to the first form. The gluing axiom is not in the list, nor is the openness of $\ll$, which the paper calls a standing assumption just before. Moreover the sentence which introduces the list calls $\ll$ a preorder, that is reflexive, while the remark above it says rightly that it is not. The notes give the four axioms once. Do you agree to complete the list in the paper? (\question{OQ-197})
+\item \emph{The points of type BTZ.} The paper says that they violate causal plainness, as the bubbles do. They do not: there $\Jm{}(p)$ is a half-line, which has no interior, so plainness asks nothing at $p$, and the flat spacetimes with particles are causally plain, BTZ points included. (Exercise \ref{ex:nopast} is the converse: plainness forces $\Jm{}(p)$ to have no interior.) What fails is another property:
+$p$ is not a limit of points of its chronological past. A corrected text of this remark is
 ready, and it is one of the five asked in \question{OQ-199}.
 \item \emph{Push-up and plainness.} The paper says that they are independent. With the gluing axiom, causal plainness implies push-up: Proposition \ref{prop:plain-pushup}, whose proof is six lines long. May the paper say this instead? (\question{OQ-195})
 \item \emph{Galileo.} The relations printed in the paper are \eqref{eq:galileo-wrong}, and they are not a causality, because of the bell. The notes take the curves with increasing time. Is it what you mean by Galileo's spacetime? (\question{OQ-155}, which also answers \question{OQ-108})

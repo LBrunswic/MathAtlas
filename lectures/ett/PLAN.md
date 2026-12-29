@@ -21,4 +21,4 @@ in the chapter where their mathematics is explained (last column), at its end, i
 
 | ch. | auditor's report | verdict |
 |---|---|---|
-| 1 | `lectures/ett/audit/01.json` | minor: no false statement; 17 corrections applied, the proof of 1.10 for α < 1 added after it and to be read. To do: one Lean theorem for Corollary 1.9 |
+| 1 | `lectures/ett/audit/01.json` | minor: no false statement; 17 corrections applied, the proof of 1.10 for α < 1 added after it. Read by another auditor, `audit/01b.json`: minor, 10 corrections applied. To do: one Lean theorem for Corollary 1.9 |

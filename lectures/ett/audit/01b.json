@@ -1,0 +1,98 @@
+{
+ "chapter": "lectures/ett/01-causal-spaces.tex",
+ "auditor_round": "1b",
+ "scope": "Proposition 1.10 with its proof, the paragraph on the metric of Chruściel and Grant, and the sentences changed since audit/01.json",
+ "verdict": "minor",
+ "verdict_note": "The proposition is true and its proof is right. Nothing false in the mathematics of Section 1.5. Two sentences of the note for the author are wrong in logic and must be corrected before he reads it. The class of the curves has to be said, since the metric is only continuous.",
+ "checks": {
+  "orientation": "Right. g(∂_u,∂_u) = -1 everywhere, so « the side of ∂_u » is defined at each point. A velocity is future causal if and only if |x'| ≤ u' + (1-|u|^α)x' and it is not zero (Lean: isFutureCausal_iff).",
+  "light_like_directions": "Right: u' + (1-f)x' = ±x' gives u' = f x' and u' = -(2-f)x', f = |u|^α. They are always distinct. Towards the future x increases on the first family and decreases on the second.",
+  "leaving_the_axis": "Right: u = ((1-α)(x-x_0))^{1/(1-α)} solves u' = u^α, with u = u' = 0 at x_0 since 1/(1-α) > 1. The curve that waits on the axis and leaves is C^1, its velocity (u',1) is not zero.",
+  "B_in_the_causal_future": "Right: x_0 = x - u^{1-α}/(1-α) is in ]0,x[ exactly when (u,x) is in B.",
+  "B_is_u>0_w<0": "Right, both inclusions: u > 0 and w < 0 give x > φ(u) > 0.",
+  "w_increasing_across_the_axis": "Yes, for a piecewise C^1 curve too. At a zero of u both one-sided derivatives of u are positive; two zeros would need a decreasing passage between them; so there is one at most. On each side (φ∘u)' = |u|^{-α}u' > x'. φ is continuous since α < 1, so w∘c, continuous and strictly increasing on both closed sides, is strictly increasing. The text did not say the last step.",
+  "w_positive_on_the_chronological_future": "Yes, strictly: w(0,0) = 0 and the curve is not reduced to a point.",
+  "push_up_would_give_plainness": "Right. In every open set U, y is the limit of points of I^+_U(y), by the vertical segment; push-up gives J^+_U(A) ⊂ closure of I^+_U(A), and the same for the past; hence plainness. So for α < 1 push-up fails. The circularity one could fear is absent: Proposition 1.7 (plain ⇒ push-up) is not used.",
+  "alpha_at_least_1": "The metric is locally Lipschitz, |u|^α being so. Announced for Chapter 6; Lean: causality_causallyPlain, causality_pushUp.",
+  "lean": "bubble_at_origin gives B with the same formula, causallyPlain_iff and pushUp_iff every α > 0. Same function: wave a = w, slide a = φ. The proof of the text is that of Lean.",
+  "picture": "Right: I^+(0), for x ≥ 0, is above the first curve (mem_Iplus_zero_iff).",
+  "definition_of_causal_bubble": "Right, both directions, with the time reversal said.",
+  "section_1.1_time_like": "Right; one word (slope).",
+  "section_1.4_plainness": "Right for the first half; the example announced is on the past side.",
+  "note_BTZ": "The fact is right, the reference and the last sentence are not (errors).",
+  "note_axioms": "Right; incomplete and a little unfair to the paper (errors). OQ-197 and OQ-199 say what the note says of them; the five rows of OQ-199 are now rem:pas_plat, rem:K_borelien, rem:mesure_unilaterale_ptr, rem:pushup, defi:causal_E0."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "a curve $c$ is causal if $g(c',c')\\leq0$ and if its velocity is on the side of the future, it is chronological if moreover $g(c',c')<0$, and light-like",
+   "new": "a curve $c$, continuous and piecewise of class $C^1$, is causal if its velocity $c'$ is not zero, if $g(c',c')\\leq0$ and if $c'$ is on the side of the future; it is chronological if moreover $g(c',c')<0$, and light-like",
+   "why": "The class of the curves is not said, and it matters for a metric which is only continuous: with curves which are only Lipschitz and chronological almost everywhere, the chronological futures need not be open (Grant, Kunzinger, Sämann and Steinbauer, cited in the paper, ETT.tex:243), and there would be no causality. The proof takes derivatives at each point, as Lean does (piecewise C^1 arcs, one-sided derivatives at the ends). The zero vector satisfies g(c',c') ≤ 0."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "the solutions of $du=\\abs u^\\alpha dx$. This is",
+   "new": "the solutions of $du=\\abs u^\\alpha dx$, followed in the direction where $x$ increases: for such a velocity, $g(\\partial_u,c')=-x'$, which is negative on the side of the future. This is",
+   "why": "Nothing says which way is the future on the first family, and in particular on the axis, where du = 0. « Starting from the origin » and « x ≥ x_0 » use it. By hand: with du = |u|^α dx, du + (1-|u|^α)dx = dx, so g(∂_u, c') = -x'."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "by waiting on the axis for the right time to leave.",
+   "new": "by waiting on the axis for the right time to leave: to reach $(u,x)$, one leaves at $x_0=x-u^{1-\\alpha}/(1-\\alpha)$, and $0<x_0<x$ because $(u,x)$ is in $B$.",
+   "why": "The proof of the proposition refers here for B ⊂ J^+(0) (« we have seen »), and the computation was not there. It is right: 0 < u < ((1-α)x)^{1/(1-α)} is 0 < u^{1-α}/(1-α) < x."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "Let $c=(u,x)$ be a chronological curve. The definition\nof $g$ gives $u'+(1-\\abs u^\\alpha)x'>\\abs{x'}$, that is",
+   "new": "Let $c=(u,x)$ be a chronological curve. As $g(c',c')<0$, the number $u'+(1-\\abs u^\\alpha)x'$ has an absolute value larger than $\\abs{x'}$, and it is positive since $g(\\partial_u,c')<0$.\nHence $u'+(1-\\abs u^\\alpha)x'>\\abs{x'}$, that is",
+   "why": "The definition of g gives only the inequality of the absolute values; the sign comes from the time orientation, which is not mentioned."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "When $u=0$ this says $u'>0$, so the curve crosses the axis at most once. Elsewhere it says $(\\varphi\\circ u)'>x'$. Hence $w\\circ c$ is strictly increasing, and as $w(0,0)=0$, we have $w>0$ on $\\Ip{}(0)$.",
+   "new": "When $u=0$ this says $u'>0$, so the curve crosses the axis at most once, from $u<0$ to $u>0$. Elsewhere it says $(\\varphi\\circ u)'>x'$, since $\\varphi'(u)=\\abs u^{-\\alpha}$. At the points where $c$ has two half-tangents, the same holds for both. Hence $w\\circ c$ is strictly increasing before the axis and after it, and it is\nso through the axis because $w$ is continuous. As $w(0,0)=0$, we have $w>0$ on $\\Ip{}(0)$.",
+   "why": "The step is right but the two delicate points are not said: φ is not differentiable at 0, so the increase across the axis comes from the continuity of w; and the inequality holds for the two one-sided velocities at a break. (Lean: IsTimeCurve.wave_lt cuts the curve at its zero, and wave_lt_of_lt composes the arcs.)"
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "the limit of the points $(u\\pm\\varepsilon,x)$, which are in its chronological future and in its chronological past.",
+   "new": "the limit of the points $(u+\\varepsilon,x)$ and of the points $(u-\\varepsilon,x)$, with $\\varepsilon>0$, which are respectively in its chronological future and in its chronological past, and in those of any open set around it for $\\varepsilon$ small enough, by the segment $x=$ constant.",
+   "why": "« respectively » is missing. The remark of Section 1.4 asks the limit in every open set U, and the reason (g(∂_u,∂_u) = -1) is not given."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "does not contain any non-empty open set. It need not be contained in the boundary of $\\Ip U(A)$, which may be empty: we shall see it in Chapter 7.",
+   "new": "does not contain any non-empty open set. The same holds for the past. But this set need not be contained in the boundary of $\\Ip U(A)$ or, for the past, of $\\Ii U(A)$: we shall see in Chapter 7 a causally plain spacetime with points $x$ such that $\\Ii{}(x)$ is empty and $\\Jm{}(x)$ is a half-line.",
+   "why": "The first sentence is right. The example announced, E_0, is on the side of the past; in its future J^+ is contained in the closure of I^+. The sentence speaks of the future only."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "a light-like segment is one whose slope",
+   "new": "a light-like segment is one whose speed",
+   "why": "In the pictures time runs upwards, and the slope would be the inverse of the speed. The rest of the definition is right, and agrees with g(c',c') < 0, = 0 of Section 1.5: on a compact interval a continuous speed smaller than 1 is at most some k < 1. (Optional.)"
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "They do not: there $\\Jm{}(p)$ has no interior, and plainness asks nothing (Exercise \\ref{ex:nopast}). What fails is that $p$ is not a limit of points of its chronological past.",
+   "new": "They do not: there $\\Jm{}(p)$ is a half-line, which has no interior, so plainness asks nothing at $p$, and the flat spacetimes with particles are causally plain, BTZ points included. (Exercise \\ref{ex:nopast} is the converse: plainness forces $\\Jm{}(p)$ to have no interior.) What fails is another property:\n$p$ is not a limit of points of its chronological past.",
+   "why": "Two errors of logic. The exercise assumes plainness and deduces that the interior is empty; it does not show that plainness holds. « What fails is that p is not a limit » says the opposite of what is meant. The fact is right (Causal.SingularRowsLocal.causallyPlain, Causal.E0.causallyPlain), and so is the reading of ETT.tex:289-298."
+  },
+  {
+   "file": "lectures/ett/01-causal-spaces.tex",
+   "severity": "minor",
+   "old": "The gluing axiom and the openness of $\\ll$ are not in the list. The notes give the four axioms once.",
+   "new": "The gluing axiom is not in the list, nor is the openness of $\\ll$, which the paper calls a standing assumption just before. Moreover the sentence which introduces the list calls $\\ll$ a preorder, that is reflexive, while the remark above it says rightly that it is not. The notes give the four axioms once.",
+   "why": "The two omissions are right. The paper does state the openness, two paragraphs above the list (ETT.tex:243), and in Definition defi:categorie_C; to be fair to it, say so. ETT.tex:245, « families of preorder relations », contradicts the remark « ≪ is not assumed reflexive » (ETT.tex:235)."
+  }
+ ],
+ "method": "By hand, against lean-lorentz/Lorentz/CausalBubble/{Metric,Curves,Relations,Theorems}.lean and ETT.tex:225-299. No build. Each `old` occurs once in the file, and they do not overlap."
+}
