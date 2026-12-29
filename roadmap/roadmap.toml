@@ -11920,13 +11920,14 @@ kind = "close"
 paper = "btz"
 labels = ["btzthm:BTZ_ext", "btzthm:maximal_btz_extension", "btzthm:globally_hyperbolic_manifolds_exists"]
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 8
 depends = ["T-btz-line-structure", "T-btz-richards-split"]
 evidence = "Added 2026-12-29 (planner; papers/bbs/NOTES-3+1.md N76 § 4) [r]. The only cited input of the three rows is « countably many BTZ lines » (GX/BTZ/LineStructure.lean, l.641). ROUTE. For each line ℓ choose a chart φ_ℓ of C from a box {|τ| < 3δ, r < ρ} of E₀, δ = ρ = 1/n: it is enough to count the lines with a given n. Let K = {|τ| ≤ δ, ρ/4 ≤ r ≤ ρ/2}, a compact annulus. φ_ℓ on K is a point of C(K, M), which is second countable. (1) KEY: if φ_ℓ'(K) ⊆ φ_ℓ(box less axis), then ℓ' = ℓ. Indeed φ_ℓ⁻¹ φ_ℓ' is an injective local G-map on the open annulus, and GX.e0_localUnique_core_of_region (GX/BTZ/Rigid.lean, l.1455) is stated for a region invariant by the turns, not for a punctured neighbourhood of the axis: it gives an automorphism e of E₀, a rotation-translation (GX.BTZIsom.btzcor_indeed_group_isometries_e0, or btzprop_isom_e0), with φ_ℓ' = φ_ℓ e on an open set. K goes into the box, so its shift a of τ has |a| < 2δ, and e takes {|τ| < δ, r < ρ/2} into the box; rigidity on that set less the axis, connected, then continuity at the axis and C Hausdorff give φ_ℓ'(0) = φ_ℓ(e(0)), a point of ℓ. (2) So each φ_ℓ has a neighbourhood {f : f(K) ⊆ φ_ℓ(box less axis)} that contains no other: a family with this property is countable, compiled by the planner (countable_of_tubes, N76). THEN: the theorem CountableLinesInput M for M second countable, btz_ext without input, the docstrings of MaxExtension, LineStructure, RichardsSplit, and the three rows' notes. The hypothesis on globally hyperbolic opens of CountableLinesInput is not used; nor is connectedness: say it. FILE: GX/BTZ/CountableLines.lean. SIZE: one dispatch, 300 to 500 lines [c]. BRINGS: no cited input left in btz § 5.3, OQ-150 (c) without object for these rows. RESULT (2026-12-29): GX/BTZ/CountableLines.lean, strict: GX.BTZLine.countable_lines, richardsInput and countableLinesInput for every M, GX.BTZMax.btz_ext_of_globallyHyperbolic, with no cited input; for E₀ and M connected, so no row is marked. FOUND by the audit: lean-causal has the printed theorem of the three rows since 2026-12-28, for every E_{≥0}-manifold, M not asked connected, no cited input, 0 sorry: Causal.SingularComponents.exists_btzMax (Causal/Remarks/SingularComponents.lean, T-loc-singular-btz-components of programme/roadmap.toml), and with « globally hyperbolic » as at l.224 in the scaffold (Causal.SingularBTZMaximalPaper.btz_ext_paper). What is left for the rows is no proof: the ledger of papers/btz reads lean-gx only."
 added = "2026-12-29"
 proposed_by = "roadmap-planner"
+commit = "597f2863"
 
 [[target]]
 id = "T-btz-egezero-bridge"
@@ -11944,6 +11945,21 @@ added = "2026-12-29"
 proposed_by = "master"
 
 [[target]]
+id = "T-gx-causal-pin-bump-glues"
+title = "Bump lean-gx's Causal requirement from 51cbb004 to a current commit of lean-causal, which holds Causal.SingularComponents.exists_btzMax, and give the new field `glues` of Causal.Causality to every Causality built in lean-gx"
+stream = "gx"
+kind = "tooling"
+package = "lean-gx"
+exclusive = true
+status = "planned"
+owner = "closer"
+priority = 9
+depends = ["T-btz-egezero-bridge"]
+evidence = "Added 2026-12-29 (master, from the REPORT of T-btz-egezero-bridge). Seven definitions fail without the field: GX/BTZ/Causality.lean 1114, 1678, 3366; GX/BTZ/Topology.lean 2057, 2103; GX/BTZ/Manifolds.lean 2099; GX/BBS/SingularCausality.lean 163; only those four files were compiled against the new version, so the files downstream may add more. No statement of the library may be weakened by the repair. Then the corollary of lean-gx/campaign/T-btz-egezero-bridge/AfterBump.lean.txt (Causal.SingularComponents.exists_btzMax in GX's words) closes the three rows of btz § 5.3 in lean-gx."
+added = "2026-12-29"
+proposed_by = "master"
+
+[[target]]
 id = "T-bbs-s7-btzlike-no-cylinder"
 title = "BBS § 7.2, bbsrem:itemize_spacelike_slice_through (l.3031–3037), its first sentence, read with an acausal slice, is false if the singular lines may be BTZ-like: a singular AdS spacetime M ≃ ℂ × ℝ, a point p of a future BTZ-like line, a closed, edgeless, acausal space-like disc through p, and no cylindrical neighbourhood of p"
 stream = "bbs"
@@ -11951,13 +11967,14 @@ kind = "research"
 paper = "bbs"
 labels = ["bbsrem:itemize_spacelike_slice_through"]
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 9
 depends = ["T-bbs-ads-btz-singular", "T-bbs-s7-acausal-slice"]
 evidence = "Added 2026-12-29 (planner, sixty-eighth BBS plan; papers/bbs/NOTES-3+1.md N76 § 1) [r]. PURPOSE: the answer NO to the second question of OQ-211 makes the remark false as printed; today OQ-211 says only that these slices are « not treated ». COMPILED by the planner (N76): no point of the future line of ℬ has a cylindrical neighbourhood, whatever the type of the slice (no_cylinder_futureLine: I⁺(p) is empty, by not_lt_of_mem_futureLine, and l.3024 wants ∂₊C to be a disc), and the same for the past line. LEFT: the slice, so that the hypothesis « a spacelike slice through p exists » holds. In ℬ, coordinates x₀, y₁ of GX.AdSBTZSpace and τ² = t² − y₂², x₀² − y₁² + τ² = 1, metric −dx₀² + dy₁² − dτ² + τ²dφ²; c₊ is {τ = 0, x₀ < 0}. M = {x₀ < 0}, on which (y₁, τ, φ) are coordinates, so M ≃ ℂ × ℝ. S = {y₁ = 2τ} ∩ M, a closed disc through p = {y₁ = 0, τ = 0}: the induced metric is 3dτ²(1 − 3τ²/(1 + 3τ²)) + τ²dφ², positive. Only « locally acausal » is needed at p, and edgeless; make M a small ball about p if acausal in all of M is long: there |dx₀| is small against |dτ| + |dy₁| and y₁ − 2τ increases along the future. C is the Causality of record of M. SAY in the docstring: which reading of l.3020 this excludes, and that light-like and space-like lines of degree 2 are not touched. FILE: GX/BBS/SliceBTZLine.lean. SIZE: one dispatch, 300 to 450 lines [c]. BRINGS no row; it changes OQ-211 (exact pair in N76 § 7). RESULT (audit, 2026-12-29, one dispatch): true with the title corrected, GX/BBS/BTZLikeNoCylinder.lean, 0 sorry, no label marked: GX.BTZSlice.slice_through_btzLike and remarkForAllLines_false, for the future and the past line of ℬ, every φ₁, ζ > 0 and every point of the line; M is {|y₁| < −x₀} (the inside of the hole and the line), the slice y₁/(−x₀) = tanh(2 artanh τ + s), acausal in all of M. isCylindrical_false_of_btzLike: no cylindrical neighbourhood at a point of a BTZ-like line, extreme or not, of any singular AdS spacetime with a Causality of record. With « Cauchy surface » for « spacelike slice » the example decides nothing: no Cauchy surface of M that is a disc passes through the line (cauchy_through_line). For Cauchy surfaces, and for the corollary, there is only the example by hand of N76 § 1, checked again by the audit: T-bbs-s7-slice-crosses-btzlike."
 added = "2026-12-29"
 proposed_by = "roadmap-planner"
+commit = "bb3554a5"
 
 [[target]]
 id = "T-bbs-s7-slice-crosses-btzlike"
@@ -11983,13 +12000,14 @@ kind = "research"
 paper = "bbs"
 labels = ["bbsrem:kind_singularity_appears_several"]
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 13
 depends = ["T-3p1-gott-black-hole", "T-bbs-kstructure-glue"]
 evidence = "Added 2026-12-29 (planner, sixty-eighth BBS plan; papers/bbs/NOTES-3+1.md N76 § 3) [r]. THREE LINES: GX.GottHole.HoleTriangle.collision (GX/BBS/GottBlackHole.lean), κ = −1: an interaction, two massive particles in its past, one future BTZ-like line. THE CURVE: a handle. In a chart box of M isometric to D_{2r} × ]−2ε, 2ε[ of ũAdS₃ (static, D a disc), take out the closed discs K₋ = D̄_r × {−ε}, K₊ = D̄_r × {ε}: N. Take T = D_r × ]0, 1[ in ũAdS₃, and glue its two ends, by static translations, T's bottom with D_r × ]ε − η, ε[ below K₊, T's top with D_r × ]−ε, −ε + η[ above K₋: GX.BBS.KStructureGlue; Hausdorff by t2Space_gluing_iff, the boundary points of the overlap being on K₊, K₋ or on ∂D_r, which T does not have. The axis of the box from K₋ up to K₊, then the axis of T, is a closed time-like curve; no singular point is added or lost. SAY what is not said: these are not the spacetimes of [matschull] (there, PDF p.25, the closed curves are in the spacetimes where the particles do not collide, or in an extension beyond the singularity), the light-like pair of l.1399 is not covered (its sign is OQ-179), and whether the row can be marked is a ruling (DEC-348 (a) is the precedent). FILE: GX/BBS/ThreeLinesCCC.lean. SIZE: one dispatch, 400 to 600 lines [c]. BRINGS no row by itself; it makes « no route » in OQ-212 false for the massive pair. RESULT (audit, 2026-12-29, one dispatch): true with the title corrected, GX/BBS/ThreeLinesCCC.lean, 0 sorry, no label marked: GX.BTZExtension.three_lines, for every GX.GottHole.HoleTriangle, and GX.BTZExtension.exists_extension. The handle above was not used: beyond the horizon the curve is an orbit of the holonomy of the BTZ-like line, in {t > y₂}/⟨γ₀⟩, glued near a point of the line after a closed part of it is taken away. Chosen for the proof: where the line is cut, and how much is glued; the spacetime is not maximal. The second half of the first title said little: without « connected », a disjoint union with X₋₁ proves it. The curve is owed to the BTZ-like line, not to the particles: exists_extension applies to the black hole alone. Not proved: the light-like pair; that the extension is the one of [matschull] (PDF p.25). The row stays open: OQ-212."
 added = "2026-12-29"
 proposed_by = "roadmap-planner"
+commit = "597f2863"
 
 [[target]]
 id = "T-btz-egezero-causality"

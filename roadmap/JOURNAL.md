@@ -3438,3 +3438,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 55 of 68, btz 8 of 53, benzecri 153 of 155.
 - gates: lean-benzecri ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 8ba710b0
+
+## 2026-12-29 06:28 · wave of 3 · T-btz-countable-lines, T-bbs-three-lines-ccc, T-bbs-s7-btzlike-no-cylinder
+- T-btz-countable-lines: btz § 5.3 has no cited input for E₀, M connected; audit 1 minor. The three rows stay partial. A second reader finds that Causal.SingularComponents.exists_btzMax (lean-causal) proves them as printed, for E_{≥0}; not applied, because it rests on lean-causal's own copy of the definitions and DEC-208 names lean-gx as btz's root. T-btz-egezero-bridge added for that, in progress.
+- T-bbs-three-lines-ccc: an example with a closed time-like curve, owed to the BTZ-like line alone; audit 1 minor. The row bbsrem:kind_singularity_appears_several stays open; OQ-212 completed.
+- T-bbs-s7-btzlike-no-cylinder: no cylindrical neighbourhood at a BTZ-like line; first sentence of l.3035 false for acausal slices; not decided for Cauchy surfaces, the corollary by hand only; audit 1 minor. OQ-211 reworded, recommendation unchanged.
+- closure: bbs 55 of 68, btz 8 of 53, unchanged. Waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220.
+- gates: lean-gx build and audit ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 597f2863 bb3554a5
