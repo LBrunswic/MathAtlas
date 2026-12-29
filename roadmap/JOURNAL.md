@@ -3498,3 +3498,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 0c189193
+
+## 2026-12-29 11:59 · wave of 5 · T-btz-cusp-cauchy, T-btz-egezero-add-param, T-btz-egezero-blunt-lemma, T-btz-holonomy-printed, T-btz-common-reg-printed
+- four rows of btz marked: l.685 and l.693 in corrected forms (DEC-366: each natural correction of « smooth » is proved, none is chosen; OQ-143 closed), l.1153 (DEC-367, the marking), l.1274 as printed. Two independent audits for each, all A. Closure of btz **39 of 53**; bbs 55 of 68.
+- T-btz-cusp-cauchy: the cusps on a smooth complete Cauchy surface, any number of BTZ lines; the definitions of l.227 are DEC-365.
+- found by two readers, by hand: at l.1166 the admissible representations are two copies of the tangent bundle, one for each orientation (T-btz-headline-repr).
+- in progress: T-btz-egezero-tube (audits). Started: T-btz-abs-max-e0-printed, T-btz-egezero-curve-spear.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 5f5aa56a
