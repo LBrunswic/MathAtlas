@@ -3381,3 +3381,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - commits: c9bcffc4, ledgers 90fa47d4
 - wall time: 00:00–01:09; agents in parallel: 4
 - next: T-bbs-s6-max-unique (active), T-3p1-theorem-g-outcome, T-btz-curation-general, T-btz-isom-family, T-bbs-s6-continuous-needed
+
+## 2026-12-29 01:52 · T-btz-curation-general (master)
+- btzlem:liouville and btzcor:manifold_exists_exactly_one marked: closure of btz 2 → **4 of 53**. The second by a new strict file, GX/BTZ/PointTypes.lean, for the class that l.271-273 print, wider than gx's; DEC-350 (delegated, definitional): « embeds » is « embeds as an open subset ». Two independent audits, A and A.
+- T-bbs-s6-max-unique and T-bbs-s6-clause-cauchy: proved; the second paragraph of the uniqueness remark (l.2773-2779) has a complete proof, one of the last two audits in; OQ-214 will be reworded.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 50a32237
