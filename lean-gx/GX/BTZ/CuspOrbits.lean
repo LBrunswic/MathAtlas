@@ -60,7 +60,7 @@ of `ρ_L(cⱼ)` brings `v` to a vector of height at most `M r`, `r = −⟨v, u�
 * (a) That each `x ∈ ℋ` is in some horoball `−⟨x, ρ_L(γ)uⱼ⟩ ≤ t` (l.1159, the finite area), and that all the `ρ_L(cⱼ)` turn in one sense, are not here: they need the
   signed count, and are `GX.CuspCover.exists_cusp_cover` and `GX.CuspCover.same_direction` (`T-btz-surj-cusp-cover`).
 * (b) `m` and `t₀` are not explicit. The orbits are of vectors of `𝕄`; that is not so of the rays: by hand, `Λ` as a part of `∂𝕂` is not discrete.
-* (c) No point `pⱼ` is given (it is the tangency that gives one, `T-btz-surj-potential`), and no instance has a translation part; `exists_cuspPoint` takes the `pⱼ`.
+* (c) No point `pⱼ` is given (it is the tangency that gives one, `GX.CuspPotential.exists_fixed_of_tangent`), and no instance has a translation part; `exists_cuspPoint` takes the `pⱼ`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.
 -/

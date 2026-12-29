@@ -59,8 +59,8 @@ proper power. For `g = 0`, `s ≥ 3`, `cᵢ ↦ 1`, `c_l ↦ −1`, the rest to 
 * (a) That an admissible `ρ` is direct or opposite, so that there are two copies and no more, is not proved here: for `s ≥ 1` and
   `2g − 2 + s > 0` it is `GX.CuspCover.same_direction`, which is not algebra in `Γ`.
 * (b) For `s = 0`, no torsion is not proved, and nothing here tells the two orientations apart: `IsDirect` is void.
-* (c) No instance of a `Marking` with `2g − 2 + s > 0` is given: that is `T-btz-surj-construct`. A manifold with six BTZ lines, without its marking,
-  is `GX.LevelFour.exists_level_four_maximal`.
+* (c) No instance of a `Marking` with `2g − 2 + s > 0` is given here: it is `GX.SurjConstruct.exists_level_two`, for
+  `LevelTwo.rep`, and `GX.SurjConstruct.exists_of_isAdmissible` for each admissible `ρ`, `s ≥ 1`.
 * (d) The two copies are sets of classes; no topology is put on them, and Teichmüller space is not defined.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal as pinned in `lake-manifest.json`.

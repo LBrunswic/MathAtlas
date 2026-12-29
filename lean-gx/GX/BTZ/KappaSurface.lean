@@ -67,7 +67,7 @@ direction and no inverse function theorem is used, except for the regularity.
 
 ## SCOPE (disclosed)
 
-* (a) No `f` is built for an admissible holonomy: that is `T-btz-surj-potential`. No instance has both
+* (a) No `f` is built here for an admissible holonomy: it is `GX.CuspPotential.exists_potential`. No instance has both
   a parabolic element and an `f` that is not constant.
 * (b) That a surface group with a puncture is without torsion is a hypothesis of
   `ccAction_kappa_of_discrete`, not proved here: it is

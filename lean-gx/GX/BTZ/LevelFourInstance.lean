@@ -52,7 +52,7 @@ The extension: each singular line of `N` is an inextensible causal curve, so it 
 ## SCOPE (disclosed)
 
 * **No marking.** `(g, s) = (0, 6)` by hand; no `GX.HolonomyPrinted.Marking` of `reg(M)` is given: it asks for free generators of `Γ`, and that the circles of the tubes go to
-  them. So this is not an instance of all the hypotheses of l.1153. One will be `T-btz-surj-construct` for `GX.BTZAdm.LevelTwo.rep`, `(g, s) = (0, 3)`.
+  them. So this is not an instance of all the hypotheses of l.1153. One is `GX.SurjConstruct.exists_level_two`, for `GX.BTZAdm.LevelTwo.rep`, `(g, s) = (0, 3)`.
 * The holonomy is linear: the tangent vector at this point of Teichmüller space is `0`.
 * The statement of `exists_level_four_maximal` has the properties only: not that it extends the manifold of `exists_level_four_filling`, nor that it is a filling of the cusps of a
   larger flat manifold.

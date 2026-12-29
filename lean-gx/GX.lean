@@ -122,6 +122,10 @@ import GX.BTZ.CuspCauchy
 import GX.BTZ.CuspFill
 import GX.BTZ.CuspFillCauchy
 import GX.BTZ.LevelFourInstance
+import GX.BTZ.CuspPotential
+import GX.BTZ.SurjConstruct
+import GX.BTZ.DeformationSpace
+import GX.BTZ.Headline
 import GX.BTZ.HolonomyPrintedCor
 import GX.BTZ.SmoothCauchy
 import GX.Topology.SLSCCompact

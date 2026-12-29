@@ -1,0 +1,407 @@
+{
+ "target": "T-btz-deformation-core",
+ "auditor_round": 3,
+ "verdict": "minor",
+ "date": "2026-12-29",
+ "summary": "Headline.lean is right: the statements are what their docstrings say, nothing vacuous, 0 sorry, standard axioms. Two lines of its checklist and a missing SCOPE are corrected. AUDIT-1's answers are right for the Lean; for A the case s = 0 is moved into the question, for B the change from one copy to two is now called a correction of the sentence. One finding, l.1651-1654, was missing.",
+ "labels": [
+  {
+   "label": "btzprop:hol_map",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "btzprop_hol_map. Clause 1 is the certified statement of l.1153, not Cauchy-maximal. Clause 2: ∃! map, each holonomy of X going to the image of X; X.IsHol is never empty (exists_isHol), so uniqueness has content. Clause 3 names it, clause 4 is A. s = 0 allowed. Not marked now."
+  },
+  {
+   "label": "btzprop:surjective",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "btzprop_surjective, s ≥ 1 from l.1181. The first clause gives direct manifolds for direct classes, which is A; the second is B. Not marked now."
+  },
+  {
+   "label": "btzthm:princ",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "btzthm_princ. hgs is 2 − 2g − s < 0. s ≥ 1 is added. Clause 1 (A): the printed sentence for s ≥ 1, l.1166 granted. Clause 2 (B): two copies on both sides, not the sentence to the letter. Not marked now."
+  },
+  {
+   "label": "btzthm:princ_intro",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The same sentence as l.1648."
+  },
+  {
+   "label": "btzprop:mr_mr",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Cited, no mark, with A or B."
+  }
+ ],
+ "headline_reading": {
+  "MarkedMfd.exists_product": "True for every (g, s), s = 0 included, there with range q empty. The surface is the one of the field cauchyCompact. The genus is not said, and the docstring does not claim it.",
+  "exists_markedMfd_zero_three": "A direct marked manifold with holonomy LevelTwo.rep: the sets of the three statements are not empty for (0, 3).",
+  "names": "In the namespace GX.DeformationSpace; no clash; no name starts with not_."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "Private copies of CuspPotential, SurjConstruct, DeformationSpace (as they are in the scaffold now, renamed GX) and Headline after headline_edits, over the built strict library; -DwarningAsError=true; #print axioms on the five theorems. Cores 16-19, no lake build. Header ends at character 3061."
+ },
+ "scope": {
+  "ok": true,
+  "notes": "Only this file is written. A failed scratch script of mine left two dangling links, lean-gx/BTZ and lean-gx/lib, to my own /tmp directory, for about two minutes (15:22-15:24 UTC); removed, nothing else touched."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Headline.lean, checklist",
+   "what": "« Cauchy-compact », a field of MarkedMfd, is not in l.291 nor l.1648, and the table does not say so.",
+   "fix": "headline_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "Headline.lean, checklist, s = 0; no SCOPE",
+   "what": "S = 0 is excluded from btzprop_surjective too; why it is excluded from the theorem is not said (the holonomy is not injective, not only the surjectivity of l.1181). The SCOPE that the docstring contract asks for is missing.",
+   "fix": "headline_edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1 if_author_says, both answers, notes of l.1648 and l.291",
+   "what": "The same silence on « Cauchy-compact ».",
+   "fix": "changes_to_if_author_says"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1 if_author_says A, DEC-NNN (c)",
+   "what": "It ruled s = 0 at l.1172 by delegation, outside the question. The question now says it, so the answer covers it.",
+   "fix": "changes_to_if_author_says, oq_224_final"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1 if_author_says B",
+   "what": "Only « s ≥ 1 » was called a correction. With B « the tangent bundle » becomes « two copies », in the four sentences: a correction too.",
+   "fix": "changes_to_if_author_says"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1 paper_findings_checked, « L.1652–1655: right »",
+   "what": "The step of l.1651-1654 is false for s ≥ 1 too (AUDIT-2, by hand). Its conclusion, the injectivity of the composition, is right.",
+   "fix": "curation_edits[0]"
+  }
+ ],
+ "correction_to_audit_2": "I had recommended « s ≥ 1 » in l.1166 and l.1172 with A. I withdraw it: l.1172 is true for s = 0, stated for the two orientations together, and l.1166 gets no mark; its finding now has a form right for s = 0 (curation_edits[1]). AUDIT-2's register_edits, lean_edits, report_edits and 2_curation are replaced by what is here and in AUDIT-1.",
+ "audit_2_edits_lost": "None. In DeformationSpace.lean, as it is now (sha256 below), the row on the orientation has my text for s = 0; the Cauchy-compact, Σ × ℝ, surjectivity and instance rows have AUDIT-1's, which say the same. AUDIT-1's row names l.184 and l.1124, not l.313: no loss. The curation pair on « there are no others » is AUDIT-1's. My finding on l.1651-1654 was in no file of AUDIT-1: curation_edits[0].",
+ "headline_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-deformation-core/Headline.lean",
+   "old": "| homeomorphic to `Σ × ℝ`, exactly `s` marked singular lines | ✓ `MarkedMfd.exists_product`; that the genus of `Σ` is `g` is by hand |",
+   "new": "| homeomorphic to `Σ × ℝ`, exactly `s` marked singular lines | ✓ `MarkedMfd.exists_product`; that the genus of `Σ` is `g` is by hand |\n| « Cauchy-compact » | ⚠ a field of `MarkedMfd`; l.184, l.313 and l.1124 say it, l.291 and l.1648 do not. By hand it follows from `Σ × ℝ`, `Σ` closed, a smooth Cauchy surface (l.227) being granted |"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-deformation-core/Headline.lean",
+   "old": "| `s = 0` | allowed in `btzprop_hol_map`, where the two orientations are then together; ⚠ excluded in `btzthm_princ` (`s ≥ 1`, l.1181 has it for the surjectivity) |",
+   "new": "| `s = 0` | allowed in `btzprop_hol_map`: there is no `cⱼ`, the direct part is everything, and the two orientations are together. Excluded in `btzprop_surjective`, as at l.1181; ⚠ excluded in `btzthm_princ`, where l.291 and l.1648 allow it: by hand the holonomy is then not injective (OQ-223) |\n\n## SCOPE (disclosed)\n\n* Teichmüller space, its tangent bundle and `btzprop:mr_mr` (l.1166) are not in Lean. No topology is put on the two sets.\n* With the orientation left free the two sets are, by hand, two copies of what the text names: the second clause of `btzthm_princ` is not the sentence of l.1648 to the letter.\n* The proof of the surjectivity is not the text's: no triangulation (`SurjConstruct.lean`). Barbot's Remark 4.19 (l.1653) is not used."
+  }
+ ],
+ "sha256": {
+  "Headline.lean": {
+   "before": "c98808ad252e7ac340ba2e078bcf116c494c03fa5f7454c878045063f71021c3",
+   "after": "5cfa1357aabcffea843a3918f2a9a58fdae80dff2f89ca5cbb88b2f551d6675c"
+  },
+  "lean-gx/scaffold/GXScaffold/BTZ/DeformationSpace.lean": "ff9c8a0e48dd0d7c13ae0e14c2da88dd3d4e1f78382eacc4fdbf820cddb143ca"
+ },
+ "curation_edits": [
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "\"BTZ_1.tex l.1653, harmless: Remark 4.19",
+   "new": "\"BTZ_1.tex l.1651–1654, a step of the proof, false as printed, for s ≥ 1 too, by hand: M_{g,s}(E) is the deformation space of all the globally hyperbolic Cauchy-complete E-maximal E-manifolds marked by Σ* × R, and the holonomy is said to be an injective map from it to T T_{g,s}. For Γ ⊂ SO₀(1,2) the group of a complete hyperbolic surface of finite area with s cusps, Γ∖I⁺(0) and Γ∖I⁻(0) are in this space, with the same holonomy, and are not isomorphic. And the holonomy of a peripheral loop can be hyperbolic (l.1149 says it), so the map does not go to T T_{g,s}: Γ∖Ω⁺(Λ), Γ without parabolic elements, with s funnels. The conclusion of l.1654 stands for s ≥ 1: the composition M ↦ reg(M) ↦ Hol is injective (GX.DeformationSpace.hol_injective), a BTZ line excluding both. Smallest correction: take for M_{g,s}(E) the manifolds that are complete to the future with parabolic peripheral holonomies, or say that the composition is injective.\", \"BTZ_1.tex l.1653, harmless: Remark 4.19"
+  },
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "is that of all the admissible ones under the isometries that keep the time orientation. OQ-224.",
+   "new": "is that of all the admissible ones under the isometries that keep the time orientation. For s = 0, g ≥ 2, which l.1167 allows, there is no c_i and only this second form is right, by hand. OQ-224."
+  }
+ ],
+ "oq_224_final": {
+  "condition": "As AUDIT-1 says: when SurjConstruct.lean and Headline.lean are strict, since the row says « proved ». Takes the place of AUDIT-1's oq_224.pairs and AUDIT-2's register_edits.",
+  "pairs": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "| OQ-224 | 2026-12-29 | btz l.291, l.1166, l.1172, l.1250, l.1648 (btzthm:princ_intro, btzprop:mr_mr, btzprop:hol_map, btzprop:surjective, btzthm:princ). The main theorem names two spaces that the text does not define: the « deformation space » of the manifolds, and the « tangent bundle of the Teichmüller space of Σ* ». In Lean I propose, for the first: the globally hyperbolic, Cauchy-maximal, Cauchy-compact E₀-manifolds with s BTZ lines, with a marking of the π₁ of the regular part, up to isomorphism. For the second: the admissible representations of l.1139, up to conjugation by Isom₀. With l.1139 as printed these are two copies of the tangent bundle, one for each orientation of Σ*. (A) The orientation is fixed: each c_j turns in the direct sense around its line. The theorem of record is « the holonomy is a bijection between the two sets »; that the second set is the tangent bundle (Goldman, Troyanov–Hulin) stays cited, as at l.1166. (B) The orientation is left free, with the two copies. (C) Teichmüller space is built as a manifold: a large new layer. A, B or C? Recommended: A. One Lean theorem will cover A and B. Proved, for s ≥ 1: the representations where every c_j turns in the direct sense and those where every c_j turns in the other correspond one to one, and none of the first is conjugate to one of the second; for (g, s) = (0, 3) both exist (GX.BTZAdm.two_copies, exists_two_copies). There are no others: in an admissible representation with s ≥ 1 and 2g − 2 + s > 0 all the c_j turn in one sense, a theorem (GX.CuspCover.same_direction). By hand or cited: that each set is the tangent bundle. The proofs of the surjectivity do not wait on the answer; the marks of these five rows do. | btzthm:princ_intro, btzprop:mr_mr, btzprop:hol_map, btzprop:surjective, btzthm:princ | OPEN |",
+    "new": "| OQ-224 | 2026-12-29 | btz l.291, l.1166, l.1172, l.1250, l.1648 (rewritten DATE). The main theorem says that the « deformation space » is the « tangent bundle of the Teichmüller space of Σ* », and the text defines neither. In Lean the first is the set of the marked, globally hyperbolic, Cauchy-maximal, Cauchy-compact E₀-manifolds with s BTZ lines, up to isomorphism. The second is not defined; in its place is the set of l.1167, the admissible representations up to conjugation by Isom₀. That set is two copies of the tangent bundle, one for each orientation of Σ*, and the marked manifolds are doubled in the same way. (A) The orientation is fixed: each c_j turns in the direct sense around its line. (B) The orientation is left free. (C) Teichmüller space is built in Lean: a large new layer. A, B or C? Recommended: A. To know before answering. With A or B the theorem of record is « the holonomy is a bijection between the two sets »; it is proved for s ≥ 1, and no topology is compared. That the direct representations are the tangent bundle stays cited (Goldman, Troyanov–Hulin), and l.1166 gets no mark. With A the printed theorem is then true for s ≥ 1; with B « two copies of the tangent bundle » must be written in it. For s = 0 there is no c_j, so A fixes nothing: l.1172, which allows s = 0, is then stated for the two orientations together. Lean: GX.DeformationSpace.btzthm_princ, btzprop_surjective, btzprop_hol_map. The marks of l.1172 and l.1250 wait on this answer, those of l.291 and l.1648 on OQ-223 too. | btzthm:princ_intro, btzprop:mr_mr, btzprop:hol_map, btzprop:surjective, btzthm:princ | OPEN |"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "question = \"The main theorem names two spaces that the text does not define: the « deformation space » of the manifolds, and the « tangent bundle of the Teichmüller space of Σ* ». In Lean I propose, for the first: the globally hyperbolic, Cauchy-maximal, Cauchy-compact E₀-manifolds with s BTZ lines, with a marking of the π₁ of the regular part, up to isomorphism. For the second: the admissible representations of l.1139, up to conjugation by Isom₀. With l.1139 as printed these are two copies of the tangent bundle, one for each orientation of Σ*. (A) The orientation is fixed: each c_j turns in the direct sense around its line. The theorem of record is « the holonomy is a bijection between the two sets »; that the second set is the tangent bundle (Goldman, Troyanov–Hulin) stays cited, as at l.1166. (B) The orientation is left free, with the two copies. (C) Teichmüller space is built as a manifold: a large new layer. A, B or C? Recommended: A. One Lean theorem will cover A and B.\"",
+    "new": "question = \"The main theorem says that the « deformation space » is the « tangent bundle of the Teichmüller space of Σ* », and the text defines neither. In Lean the first is the set of the marked, globally hyperbolic, Cauchy-maximal, Cauchy-compact E₀-manifolds with s BTZ lines, up to isomorphism. The second is not defined; in its place is the set of l.1167, the admissible representations up to conjugation by Isom₀. That set is two copies of the tangent bundle, one for each orientation of Σ*, and the marked manifolds are doubled in the same way. (A) The orientation is fixed: each c_j turns in the direct sense around its line. (B) The orientation is left free. (C) Teichmüller space is built in Lean: a large new layer. A, B or C? Recommended: A. To know before answering. With A or B the theorem of record is « the holonomy is a bijection between the two sets »; it is proved for s ≥ 1, and no topology is compared. That the direct representations are the tangent bundle stays cited (Goldman, Troyanov–Hulin), and l.1166 gets no mark. With A the printed theorem is then true for s ≥ 1; with B « two copies of the tangent bundle » must be written in it. For s = 0 there is no c_j, so A fixes nothing: l.1172, which allows s = 0, is then stated for the two orientations together.\""
+   }
+  ]
+ },
+ "changes_to_if_author_says": [
+  {
+   "branch": "OQ-224 A, OQ-223 YES",
+   "old": "that Σ has genus g is by hand.",
+   "new": "that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted.",
+   "occurrences": 2
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "that Σ has genus g is by hand.",
+   "new": "that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted.",
+   "occurrences": 2
+  },
+  {
+   "branch": "OQ-224 A, OQ-223 YES",
+   "old": "and the map is given on the two orientations together.",
+   "new": "and the map is given on the two orientations together: by hand, its target is then two copies of the tangent bundle.",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 A, OQ-223 YES",
+   "old": "This point is not in the question; it is definitional (DEC-213) |",
+   "new": "The question says it |",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "(c) For s = 0, which l.1172 allows, the c_j do not fix an orientation: the map of l.1172 is then taken on the two orientations together. This point is not in the question; it is definitional (DEC-213) |",
+   "new": "(c) So the sentences of l.291, l.1172, l.1250 and l.1648 are corrected: « two copies of the tangent bundle, one for each orientation of Σ* » for « the tangent bundle » |",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 A, OQ-223 YES",
+   "old": "(b) That the classes are",
+   "new": "(b) So the sentence of l.1648 is true for s ≥ 1, « identified » being this bijection, with no topology, and l.1166 being granted. That the direct classes are",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 A, OQ-223 YES",
+   "old": "The finding stays | AUTHOR | answer to OQ-223",
+   "new": "The finding stays. L.1172 is not concerned: it is true for s = 0 too | AUTHOR | answer to OQ-223",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "The finding stays | AUTHOR | answer to OQ-223",
+   "new": "The finding stays. L.1172 is not concerned: it is true for s = 0 too | AUTHOR | answer to OQ-223",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "the set of the classes is then two copies of the tangent bundle, one for each orientation;",
+   "new": "the set of the classes is then two copies of the tangent bundle, one for each orientation, and this is a correction of the sentence, which has one;",
+   "occurrences": 4
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "In a corrected form, « s ≥ 1 » added (DEC-MMM, OQ-223).",
+   "new": "In a corrected form: « s ≥ 1 » is added (DEC-MMM, OQ-223), and « two copies of the tangent bundle » is written for « the tangent bundle » (DEC-NNN).",
+   "occurrences": 2
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "with « `s ≥ 1` » added (DEC-MMM).",
+   "new": "with « `s ≥ 1` » added (DEC-MMM) and « two copies of the tangent bundle » for « the tangent bundle » (DEC-NNN).",
+   "occurrences": 1
+  },
+  {
+   "branch": "OQ-224 B, OQ-223 YES",
+   "old": "that these representations are the tangent bundle of Teichmüller space is cited",
+   "new": "that these representations are two copies of the tangent bundle of Teichmüller space is cited",
+   "occurrences": 1
+  }
+ ],
+ "if_author_says_final": {
+  "basis": "The surjectivity is proved: GX.SurjConstruct.exists_realization, in audit by others. The two mathematics files are SurjConstruct.lean and DeformationSpace.lean; the file that closes the rows is GX/BTZ/Headline.lean, in new_files, compiled.",
+  "still_to_write": "No proof. A second reader for Headline.lean (about 150 lines, header included), and for the DEC rows. SurjConstruct.lean and CuspPotential.lean have to be strict first.",
+  "order": "master_text, the graduation of CuspPotential.lean and SurjConstruct.lean, then new_files with its import, then the pairs of one answer. DEC-NNN is OQ-224's row, DEC-MMM is OQ-223's.",
+  "warning": "The pairs on btzprop:surjective are on the row as it is today; if the graduation of SurjConstruct.lean changes its blocked_on or « Not proved. Steps », take the « new » fields and not the « old » ones.",
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "old": "import GX.BTZ.DeformationSpace\n",
+   "new": "import GX.BTZ.DeformationSpace\nimport GX.BTZ.Headline\n"
+  },
+  "OQ-224 A, OQ-223 YES": {
+   "rows": {
+    "btzprop:hol_map (l.1172)": "D, partial → A. btzprop_hol_map, Headline.lean. OQ-223 has no effect on it.",
+    "btzprop:surjective (l.1250)": "D → A. btzprop_surjective, Headline.lean, by SurjConstruct.exists_realization. s ≥ 1 is l.1181's.",
+    "btzthm:princ (l.1648)": "D, partial → A, in the corrected form s ≥ 1. btzthm_princ, the orientation fixed (first clause).",
+    "btzthm:princ_intro (l.291)": "D, partial → A: the same sentence, the same theorem.",
+    "btzprop:mr_mr (l.1166)": "D → D, no mark, by the answer itself: cited. The correction of its finding, « Σ* being oriented », is the one adopted."
+   },
+   "docstring_marks": [
+    {
+     "file": "lean-gx/GX/BTZ/Headline.lean",
+     "old": "No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `btzthm:princ_intro` wait on the author.",
+     "new": "* **`btzprop:hol_map`** — l.1172–1176: `btzprop_hol_map`.\n* **`btzprop:surjective`** — l.1250–1253: `btzprop_surjective`, the orientation fixed (first clause).\n* **`btzthm:princ`** — l.1648, **`btzthm:princ_intro`** — l.291, the same sentence: `btzthm_princ`, the orientation fixed (first clause), with « `s ≥ 1` » added (DEC-MMM).\n\nThe reading of the two spaces is DEC-NNN."
+    }
+   ],
+   "curation": [
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:hol_map\"\nbucket = \"D\"\nblocked_on = \"T-btz-hol-map; OQ-224, which form of the two spaces\"\nnotes = \"Proved up to the answer to OQ-224, not marked. The holonomy of a marked manifold is admissible (GX.HolonomyPrinted.isAdmissible_holonomy_printed), and its class depends only on the class of the manifold: GX.DeformationSpace.hol, hol_mk_eq_iff (GX/BTZ/DeformationSpace.lean). It keeps the sense and commutes with the reflections (isDirect_hol_iff, hol_reflect). s = 0 is allowed.\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.isDirect_hol_iff\"]",
+     "new": "label = \"btzprop:hol_map\"\nbucket = \"A\"\nnotes = \"GX.DeformationSpace.btzprop_hol_map (GX/BTZ/Headline.lean). The holonomy of a marked, globally hyperbolic, Cauchy-compact E₀-manifold is admissible, Cauchy-maximal or not; there is one and only one map from the deformation space to the classes that sends each manifold to the class of its holonomy, for every developing pair; it sends the direct part to the direct part. The orientation of Σ* is fixed: each c_j turns in the direct sense around its line, on both sides (DEC-NNN, OQ-224: A); the theorem has also the form with it free. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. For s = 0, which l.1124 allows, the c_j do not fix an orientation, and the map is given on the two orientations together: by hand, its target is then two copies of the tangent bundle. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzprop_hol_map\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "blocked_on = \"T-btz-headline-repr, how to represent the two spaces; needs-ruling, OQ-224; T-btz-surjective\"\nnotes = \"Not proved. Steps",
+     "new": "extra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]\nnotes = \"GX.DeformationSpace.btzprop_surjective (GX/BTZ/Headline.lean), s ≥ 1 as at l.1181. The orientation of Σ* is fixed: each c_j turns in the direct sense around its line, on both sides (DEC-NNN, OQ-224: A); the theorem has also the form with it free. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. The proof is not the text's, there is no triangulation: GX.SurjConstruct.exists_realization. Steps"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:surjective\"\nbucket = \"D\"",
+     "new": "label = \"btzprop:surjective\"\nbucket = \"A\""
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "n Isom₀: GX.BTZHolInj.hol_injective, hol_injective_marked.\"]\nbucket = \"D\"\nblocked_on = \"T-btz-headline; OQ-223, may « s ≥ 1 » be added; OQ-224, which form of the two spaces\"\nnotes = \"In part. The two spaces are defined (GX/BTZ/DeformationSpace.lean): GX.DeformationSpace.DefSpace, the marked manifolds up to isomorphism, and AdmClass, the classes of admissible representations, in place of the tangent bundle, which is not defined. For s ≥ 1 the holonomy between them is injective (hol_injective) and keeps the sense; with the surjectivity it is a bijection, and one between the direct parts (bijective_of_surjective, bijective_iff_bijOn_direct).\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_of_surjective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\"]",
+     "new": "n Isom₀: GX.BTZHolInj.hol_injective, hol_injective_marked.\"]\nbucket = \"A\"\nnotes = \"In a corrected form, « s ≥ 1 » added (DEC-MMM, OQ-223). GX.DeformationSpace.btzthm_princ (GX/BTZ/Headline.lean): the holonomy is a bijection from the deformation space onto the classes of admissible representations. The orientation of Σ* is fixed: each c_j turns in the direct sense around its line, on both sides (DEC-NNN, OQ-224: A); the theorem has also the form with it free. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. « Homeomorphic to Σ × R with exactly s marked singular lines » is MarkedMfd.exists_product, a theorem; that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted. « Can be identified » is a bijection, the holonomy, as in the proof (l.1652–1655); no topology is compared. Sorry-free, standard axioms, no cited input.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzthm_princ\", \"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\", \"GX.DeformationSpace.MarkedMfd.exists_product\", \"GX.DeformationSpace.exists_markedMfd_zero_three\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "ing (GX.BTZHolInj.hol_not_injective_of_cocompact; OQ-223).\"]\nbucket = \"D\"\nblocked_on = \"T-btz-headline; OQ-223, may « s ≥ 1 » be added; OQ-224, which form of the two spaces\"\nnotes = \"In part. The two spaces are defined (GX/BTZ/DeformationSpace.lean): GX.DeformationSpace.DefSpace, the marked manifolds up to isomorphism, and AdmClass, the classes of admissible representations, in place of the tangent bundle, which is not defined. For s ≥ 1 the holonomy between them is injective (hol_injective) and keeps the sense; with the surjectivity it is a bijection, and one between the direct parts (bijective_of_surjective, bijective_iff_bijOn_direct).\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_of_surjective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\"]",
+     "new": "ing (GX.BTZHolInj.hol_not_injective_of_cocompact; OQ-223).\"]\nbucket = \"A\"\nnotes = \"The same sentence as l.1648 (btzthm:princ), the same theorem. In a corrected form, « s ≥ 1 » added (DEC-MMM, OQ-223). GX.DeformationSpace.btzthm_princ (GX/BTZ/Headline.lean). The orientation of Σ* is fixed: each c_j turns in the direct sense around its line, on both sides (DEC-NNN, OQ-224: A); the theorem has also the form with it free. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. « Homeomorphic to Σ × R with exactly s marked singular lines » is MarkedMfd.exists_product, a theorem; that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted. « Can be identified » is a bijection, the holonomy, as in the proof (l.1652–1655); no topology is compared. Sorry-free, standard axioms, no cited input.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzthm_princ\", \"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\", \"GX.DeformationSpace.MarkedMfd.exists_product\", \"GX.DeformationSpace.exists_markedMfd_zero_three\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "blocked_on = \"T-btz-headline-repr, how to represent the Teichmüller space and its tangent bundle; needs-ruling, OQ-224\"\nnotes = \"Cited by the text",
+     "new": "blocked_on = \"Teichmüller space and its tangent bundle are not defined in Lean, and this is the choice of DEC-NNN (OQ-224: A); to certify the row they are to be built\"\nnotes = \"The orientation of Σ* is fixed (DEC-NNN): the set of the row is the direct part, GX.DeformationSpace.AdmClass with IsDirect. Cited by the text"
+    }
+   ],
+   "register": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "\n\n## Open questions",
+     "new": "\n| DEC-NNN | DATE | btz l.291, l.1166, l.1172, l.1250, l.1648. The author answers A to OQ-224: the orientation of Σ* is fixed. The theorem of record is « the holonomy is a bijection from the direct part of the deformation space onto the direct part of the classes of admissible representations under Isom₀ » (GX.DeformationSpace.btzthm_princ, btzprop_surjective, btzprop_hol_map). (a) The deformation space is GX.DeformationSpace.DefSpace, with the choices of the table of GX/BTZ/DeformationSpace.lean. (b) So the sentence of l.1648 is true for s ≥ 1, « identified » being this bijection, with no topology, and l.1166 being granted. That the direct classes are the tangent bundle of Teichmüller space stays cited, l.1166; btzprop:mr_mr is not marked. (c) For s = 0, which l.1172 allows, the c_j do not fix an orientation: the map of l.1172 is then taken on the two orientations together. The question says it | AUTHOR | answer to OQ-224 (session DATE) |\n| DEC-MMM | DATE | btz l.291, l.1648. The author answers YES to OQ-223: « s ≥ 1 » is added to the main theorem. The finding stays. L.1172 is not concerned: it is true for s = 0 too | AUTHOR | answer to OQ-223 (session DATE) |\n\n## Open questions"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "row": "OQ-224",
+     "change": "status OPEN → RULED (DEC-NNN)",
+     "old": "btzprop:surjective, btzthm:princ | OPEN |",
+     "new": "btzprop:surjective, btzthm:princ | RULED (DEC-NNN) |"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "row": "OQ-223",
+     "change": "status OPEN → RULED (DEC-MMM)",
+     "old": "| btzthm:princ_intro, btzthm:princ | OPEN |",
+     "new": "| btzthm:princ_intro, btzthm:princ | RULED (DEC-MMM) |"
+    }
+   ],
+   "readme": [
+    {
+     "file": "lean-gx/README.md",
+     "old": "| `GX.BTZ.DeformationSpace` | none marked: for `btzprop:hol_map`, `btzthm:princ` (OQ-224) |",
+     "new": "| `GX.BTZ.Headline` | `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ`, `btzthm:princ_intro`; the two spaces as in DEC-NNN, s ≥ 1 (DEC-MMM) | the holonomy is well defined and is a bijection from the deformation space onto the classes of admissible representations, with the orientation of Σ* fixed and with it free; each manifold is Σ × R with the lines {q_j} × R; an instance for (0, 3) |\n| `GX.BTZ.DeformationSpace` | none marked: for `GX.BTZ.Headline` |"
+    }
+   ],
+   "hub.toml": [
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "The main theorem, with the three statements on its deformation space, is not proved yet, and three rows wait on a question to the author;",
+     "new": "The main theorem is proved for s ≥ 1, as a bijection given by the holonomy between the marked manifolds and the admissible representations of one orientation; that these representations are the tangent bundle of Teichmüller space is cited, and is the one statement on this space that is not certified;"
+    }
+   ],
+   "roadmap_statuses": [
+    "T-btz-headline-repr and T-btz-headline-s-positive: closed on the DEC rows",
+    "T-btz-hol-map, T-btz-surjective, T-btz-headline: done"
+   ],
+   "restate": "btzthm:princ and btzprop:mr_mr are registered as found; the anchor of the first is btzthm_princ. A rewrite says « Σ* oriented » and « s ≥ 1 »."
+  },
+  "OQ-224 B, OQ-223 YES": {
+   "rows": {
+    "btzprop:hol_map (l.1172)": "D, partial → A. btzprop_hol_map, Headline.lean. OQ-223 has no effect on it.",
+    "btzprop:surjective (l.1250)": "D → A. btzprop_surjective, Headline.lean, by SurjConstruct.exists_realization. s ≥ 1 is l.1181's.",
+    "btzthm:princ (l.1648)": "D, partial → A, in the corrected form s ≥ 1. btzthm_princ, the orientation left free (second clause).",
+    "btzthm:princ_intro (l.291)": "D, partial → A: the same sentence, the same theorem.",
+    "btzprop:mr_mr (l.1166)": "D → D, no mark, by the answer itself: cited. The finding stays: with the orientation free the set is two copies, so l.1167 has to say it."
+   },
+   "docstring_marks": [
+    {
+     "file": "lean-gx/GX/BTZ/Headline.lean",
+     "old": "No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `btzthm:princ_intro` wait on the author.",
+     "new": "* **`btzprop:hol_map`** — l.1172–1176: `btzprop_hol_map`.\n* **`btzprop:surjective`** — l.1250–1253: `btzprop_surjective`, the orientation left free (second clause).\n* **`btzthm:princ`** — l.1648, **`btzthm:princ_intro`** — l.291, the same sentence: `btzthm_princ`, the orientation left free (second clause), with « `s ≥ 1` » added (DEC-MMM) and « two copies of the tangent bundle » for « the tangent bundle » (DEC-NNN).\n\nThe reading of the two spaces is DEC-NNN."
+    }
+   ],
+   "curation": [
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:hol_map\"\nbucket = \"D\"\nblocked_on = \"T-btz-hol-map; OQ-224, which form of the two spaces\"\nnotes = \"Proved up to the answer to OQ-224, not marked. The holonomy of a marked manifold is admissible (GX.HolonomyPrinted.isAdmissible_holonomy_printed), and its class depends only on the class of the manifold: GX.DeformationSpace.hol, hol_mk_eq_iff (GX/BTZ/DeformationSpace.lean). It keeps the sense and commutes with the reflections (isDirect_hol_iff, hol_reflect). s = 0 is allowed.\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.isDirect_hol_iff\"]",
+     "new": "label = \"btzprop:hol_map\"\nbucket = \"A\"\nnotes = \"GX.DeformationSpace.btzprop_hol_map (GX/BTZ/Headline.lean). The holonomy of a marked, globally hyperbolic, Cauchy-compact E₀-manifold is admissible, Cauchy-maximal or not; there is one and only one map from the deformation space to the classes that sends each manifold to the class of its holonomy, for every developing pair; it sends the direct part to the direct part. The orientation of Σ* is left free, on both sides (DEC-NNN, OQ-224: B): the set of the classes is then two copies of the tangent bundle, one for each orientation, and this is a correction of the sentence, which has one; the theorem has also the form with it fixed. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. For s = 0, which l.1124 allows, the c_j do not fix an orientation, and the map is given on the two orientations together. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzprop_hol_map\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "blocked_on = \"T-btz-headline-repr, how to represent the two spaces; needs-ruling, OQ-224; T-btz-surjective\"\nnotes = \"Not proved. Steps",
+     "new": "extra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]\nnotes = \"GX.DeformationSpace.btzprop_surjective (GX/BTZ/Headline.lean), s ≥ 1 as at l.1181. The orientation of Σ* is left free, on both sides (DEC-NNN, OQ-224: B): the set of the classes is then two copies of the tangent bundle, one for each orientation, and this is a correction of the sentence, which has one; the theorem has also the form with it fixed. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. The proof is not the text's, there is no triangulation: GX.SurjConstruct.exists_realization. Steps"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:surjective\"\nbucket = \"D\"",
+     "new": "label = \"btzprop:surjective\"\nbucket = \"A\""
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "n Isom₀: GX.BTZHolInj.hol_injective, hol_injective_marked.\"]\nbucket = \"D\"\nblocked_on = \"T-btz-headline; OQ-223, may « s ≥ 1 » be added; OQ-224, which form of the two spaces\"\nnotes = \"In part. The two spaces are defined (GX/BTZ/DeformationSpace.lean): GX.DeformationSpace.DefSpace, the marked manifolds up to isomorphism, and AdmClass, the classes of admissible representations, in place of the tangent bundle, which is not defined. For s ≥ 1 the holonomy between them is injective (hol_injective) and keeps the sense; with the surjectivity it is a bijection, and one between the direct parts (bijective_of_surjective, bijective_iff_bijOn_direct).\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_of_surjective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\"]",
+     "new": "n Isom₀: GX.BTZHolInj.hol_injective, hol_injective_marked.\"]\nbucket = \"A\"\nnotes = \"In a corrected form: « s ≥ 1 » is added (DEC-MMM, OQ-223), and « two copies of the tangent bundle » is written for « the tangent bundle » (DEC-NNN). GX.DeformationSpace.btzthm_princ (GX/BTZ/Headline.lean): the holonomy is a bijection from the deformation space onto the classes of admissible representations. The orientation of Σ* is left free, on both sides (DEC-NNN, OQ-224: B): the set of the classes is then two copies of the tangent bundle, one for each orientation, and this is a correction of the sentence, which has one; the theorem has also the form with it fixed. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. « Homeomorphic to Σ × R with exactly s marked singular lines » is MarkedMfd.exists_product, a theorem; that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted. « Can be identified » is a bijection, the holonomy, as in the proof (l.1652–1655); no topology is compared. Sorry-free, standard axioms, no cited input.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzthm_princ\", \"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\", \"GX.DeformationSpace.MarkedMfd.exists_product\", \"GX.DeformationSpace.exists_markedMfd_zero_three\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "ing (GX.BTZHolInj.hol_not_injective_of_cocompact; OQ-223).\"]\nbucket = \"D\"\nblocked_on = \"T-btz-headline; OQ-223, may « s ≥ 1 » be added; OQ-224, which form of the two spaces\"\nnotes = \"In part. The two spaces are defined (GX/BTZ/DeformationSpace.lean): GX.DeformationSpace.DefSpace, the marked manifolds up to isomorphism, and AdmClass, the classes of admissible representations, in place of the tangent bundle, which is not defined. For s ≥ 1 the holonomy between them is injective (hol_injective) and keeps the sense; with the surjectivity it is a bijection, and one between the direct parts (bijective_of_surjective, bijective_iff_bijOn_direct).\"\nextra_lean_files = [\"GX/BTZ/DeformationSpace.lean\"]\nlean_proved_override = \"partial\"\ndecls = [\"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_of_surjective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\"]",
+     "new": "ing (GX.BTZHolInj.hol_not_injective_of_cocompact; OQ-223).\"]\nbucket = \"A\"\nnotes = \"The same sentence as l.1648 (btzthm:princ), the same theorem. In a corrected form: « s ≥ 1 » is added (DEC-MMM, OQ-223), and « two copies of the tangent bundle » is written for « the tangent bundle » (DEC-NNN). GX.DeformationSpace.btzthm_princ (GX/BTZ/Headline.lean). The orientation of Σ* is left free, on both sides (DEC-NNN, OQ-224: B): the set of the classes is then two copies of the tangent bundle, one for each orientation, and this is a correction of the sentence, which has one; the theorem has also the form with it fixed. The deformation space is the set of the marked, connected, globally hyperbolic (DEC-358), Cauchy-compact (l.227, the strong form of DEC-365), Cauchy-maximal E₀-manifolds up to isomorphism, the marking being that of DEC-367; the tangent bundle is represented by the admissible representations of l.1139 up to conjugation by Isom₀, and that this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166: not in Lean. « Homeomorphic to Σ × R with exactly s marked singular lines » is MarkedMfd.exists_product, a theorem; that Σ has genus g is by hand. « Cauchy-compact » is asked here and is not in l.291 nor l.1648 (l.184, l.313 and l.1124 say it): by hand it follows from Σ × R, Σ closed, a smooth Cauchy surface (l.227) being granted. « Can be identified » is a bijection, the holonomy, as in the proof (l.1652–1655); no topology is compared. Sorry-free, standard axioms, no cited input.\"\nextra_lean_files = [\"GX/BTZ/Headline.lean\", \"GX/BTZ/DeformationSpace.lean\", \"GX/BTZ/SurjConstruct.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/SurfaceGroupPeripheral.lean\", \"GX/BTZ/Admissible.lean\"]\ndecls = [\"GX.DeformationSpace.btzthm_princ\", \"GX.DeformationSpace.btzprop_surjective\", \"GX.DeformationSpace.hol_injective\", \"GX.DeformationSpace.bijective_iff_bijOn_direct\", \"GX.DeformationSpace.MarkedMfd.exists_product\", \"GX.DeformationSpace.exists_markedMfd_zero_three\", \"GX.DeformationSpace.MarkedMfd\", \"GX.DeformationSpace.MarkedMfd.IsIso\", \"GX.DeformationSpace.DefSpace\", \"GX.DeformationSpace.AdmClass\", \"GX.DeformationSpace.hol\", \"GX.DeformationSpace.hol_mk_eq_iff\", \"GX.DeformationSpace.DefSpace.IsDirect\", \"GX.DeformationSpace.AdmClass.IsDirect\", \"GX.HolonomyPrinted.Marking\", \"GX.BTZAdm.IsAdmissible\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "blocked_on = \"T-btz-headline-repr, how to represent the Teichmüller space and its tangent bundle; needs-ruling, OQ-224\"\nnotes = \"Cited by the text",
+     "new": "blocked_on = \"Teichmüller space and its tangent bundle are not defined in Lean, and this is the choice of DEC-NNN (OQ-224: B); to certify the row they are to be built\"\nnotes = \"The orientation of Σ* is left free (DEC-NNN): the set of the row is GX.DeformationSpace.AdmClass, two copies of the tangent bundle. Cited by the text"
+    }
+   ],
+   "register": [
+    {
+     "file": "registers/DECISIONS.md",
+     "old": "\n\n## Open questions",
+     "new": "\n| DEC-NNN | DATE | btz l.291, l.1166, l.1172, l.1250, l.1648. The author answers B to OQ-224: the orientation of Σ* is left free. The theorem of record is « the holonomy is a bijection from the deformation space onto the classes of admissible representations under Isom₀ », two copies of the tangent bundle (GX.DeformationSpace.btzthm_princ, btzprop_surjective, btzprop_hol_map). (a) The deformation space is GX.DeformationSpace.DefSpace, with the choices of the table of GX/BTZ/DeformationSpace.lean. (b) That the classes are the tangent bundle of Teichmüller space stays cited, l.1166; btzprop:mr_mr is not marked. (c) So the sentences of l.291, l.1172, l.1250 and l.1648 are corrected: « two copies of the tangent bundle, one for each orientation of Σ* » for « the tangent bundle » | AUTHOR | answer to OQ-224 (session DATE) |\n| DEC-MMM | DATE | btz l.291, l.1648. The author answers YES to OQ-223: « s ≥ 1 » is added to the main theorem. The finding stays. L.1172 is not concerned: it is true for s = 0 too | AUTHOR | answer to OQ-223 (session DATE) |\n\n## Open questions"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "row": "OQ-224",
+     "change": "status OPEN → RULED (DEC-NNN)",
+     "old": "btzprop:surjective, btzthm:princ | OPEN |",
+     "new": "btzprop:surjective, btzthm:princ | RULED (DEC-NNN) |"
+    },
+    {
+     "file": "registers/DECISIONS.md",
+     "row": "OQ-223",
+     "change": "status OPEN → RULED (DEC-MMM)",
+     "old": "| btzthm:princ_intro, btzthm:princ | OPEN |",
+     "new": "| btzthm:princ_intro, btzthm:princ | RULED (DEC-MMM) |"
+    }
+   ],
+   "readme": [
+    {
+     "file": "lean-gx/README.md",
+     "old": "| `GX.BTZ.DeformationSpace` | none marked: for `btzprop:hol_map`, `btzthm:princ` (OQ-224) |",
+     "new": "| `GX.BTZ.Headline` | `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ`, `btzthm:princ_intro`; the two spaces as in DEC-NNN, s ≥ 1 (DEC-MMM) | the holonomy is well defined and is a bijection from the deformation space onto the classes of admissible representations, with the orientation of Σ* fixed and with it free; each manifold is Σ × R with the lines {q_j} × R; an instance for (0, 3) |\n| `GX.BTZ.DeformationSpace` | none marked: for `GX.BTZ.Headline` |"
+    }
+   ],
+   "hub.toml": [
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "The main theorem, with the three statements on its deformation space, is not proved yet, and three rows wait on a question to the author;",
+     "new": "The main theorem is proved for s ≥ 1, as a bijection given by the holonomy between the marked manifolds and the admissible representations, with the two orientations together; that these representations are two copies of the tangent bundle of Teichmüller space is cited, and is the one statement on this space that is not certified;"
+    }
+   ],
+   "roadmap_statuses": [
+    "T-btz-headline-repr and T-btz-headline-s-positive: closed on the DEC rows",
+    "T-btz-hol-map, T-btz-surjective, T-btz-headline: done"
+   ],
+   "restate": "btzthm:princ and btzprop:mr_mr are registered as found; the rewrites say « two copies, one for each orientation » and, for the first, « s ≥ 1 »."
+  },
+  "OQ-224 C": "No row closes on this file alone: a Teichmüller space, its tangent bundle and l.1166 are to be built; the theorem is then btzthm_princ composed with l.1166. No estimate of that layer is given.",
+  "OQ-223 NO": "l.1172 and l.1250 close as above, their pairs are independent. l.291 and l.1648 stay: another statement for s = 0 is to be written, with the manifolds complete to the future only."
+ },
+ "order": "AUDIT-1 master_text; curation_edits; the graduations, Headline.lean after headline_edits, with if_author_says_final.3_import; oq_224_final; later, on the answer, one branch of if_author_says_final.",
+ "rehearsal": "In memory, on the hub as it is now: that order, for A and for B; each old string occurs once, the TOML files parse, the register rows keep their cells; four rows A, btzprop:mr_mr D. If the graduation of SurjConstruct.lean changes the row of btzprop:surjective, AUDIT-1's warning holds. Ledger, registers and restate checks not run.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean. Prose only."
+}

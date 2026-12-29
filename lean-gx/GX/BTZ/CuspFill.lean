@@ -7,7 +7,7 @@ import GX.BTZ.AbsMaxPrinted
 # btz § 4.2: the cusps of a globally hyperbolic flat manifold can be filled by BTZ lines
 
 Target `T-btz-surj-cusp-fill` (`roadmap/roadmap.toml`), step 5 of `campaign/T-btz-headline-repr/PLAN.md`, § 2. `papers/btz/legacy/labeled/BTZ_1.tex`.
-**0 `sorry`**, standard axioms. No row is marked: `btzprop:surjective` (l.1250) needs the other steps.
+**0 `sorry`**, standard axioms. No row is marked: this is one step of `btzprop:surjective` (l.1250); the whole is `GX/BTZ/Headline.lean`.
 
 > The quotient by `ρ(c)` of the domain covered by these horocycles is a spear neighborhood in `J⁺(Δ)/ρ(c) ≃ 𝔼₀`. Finally, the line `ℝ₊* × c ⊂ M` admits a
 > spear neighborhood and is thus locally modeled on `𝔼₀`. We can conclude following the same arguments as before to show the `t` coordinate is a Cauchy

@@ -1,0 +1,159 @@
+{
+ "target": "T-btz-deformation-core",
+ "package": "T-btz-deformation-core",
+ "files": [
+  "scaffold/GXScaffold/BTZ/DeformationSpace.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/DeformationSpace.lean": "ff9c8a0e48dd0d7c13ae0e14c2da88dd3d4e1f78382eacc4fdbf820cddb143ca"
+ },
+ "labels": [
+  {
+   "label": "btzprop:hol_map",
+   "tex_lines": [
+    1172,
+    1176
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.DeformationSpace.MarkedMfd",
+    "GX.DeformationSpace.MarkedMfd.IsIso",
+    "GX.DeformationSpace.DefSpace",
+    "GX.DeformationSpace.AdmClass",
+    "GX.DeformationSpace.hol",
+    "GX.DeformationSpace.hol_mk_eq_iff",
+    "GX.DeformationSpace.MarkedMfd.IsHol.isAdmissible",
+    "GX.DeformationSpace.MarkedMfd.IsHol.isConjRep"
+   ],
+   "hypotheses": [
+    {
+     "paper": "globally hyperbolic (l.224)",
+     "here": "reading",
+     "note": "DEC-358: causal with compact diamonds"
+    },
+    {
+     "paper": "Cauchy-compact (l.227)",
+     "here": "same",
+     "note": "strong form of DEC-365 (IsSmoothCauchyCompact): smooth on the lines too. exists_iso_of_conj is for the weak form; if hol is onto and s>=1 the two are one (isSmoothCauchyCompact_of_surjective)"
+    },
+    {
+     "paper": "Cauchy-maximal (l.1124)",
+     "here": "same",
+     "note": "IsCauchyMaximal C {0}"
+    },
+    {
+     "paper": "homeomorphic to Sigma x R",
+     "here": "not a field",
+     "note": "M connected; it follows: GX.SurjConstruct.exists_product_of_marking (SurjConstruct.lean, not imported) gives M = Sigma' x R, the lines {q_j} x R, pi_1 of the punctured Sigma' isomorphic to Gamma; by hand, the genus is g"
+    },
+    {
+     "paper": "exactly s marked lines, marked by Sigma* x R",
+     "here": "reading",
+     "note": "GX.HolonomyPrinted.Marking (DEC-367), on pi_1 up to conjugation"
+    },
+    {
+     "paper": "equivalence classes (l.1167), no group named",
+     "here": "reading",
+     "note": "conjugation by Isom_0"
+    },
+    {
+     "paper": "2g-2+s>0 (l.1124)",
+     "here": "same",
+     "note": "hypothesis of hol"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.1172-1176: TT_{g,s} is read as the set of the classes of admissible representations; with Isom_0 this set is two copies, exchanged by a reflection, for s >= 1 (DefSpace.isOpposite_iff, AdmClass.isOpposite_iff). Known: OQ-224."
+   ],
+   "questions": [
+    "OQ-224 (A or B) is not answered here; bijective_iff_bijOn_direct says that the two forms are equivalent for s >= 1."
+   ]
+  },
+  {
+   "label": "btzthm:princ",
+   "tex_lines": [
+    1648,
+    1655
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.DeformationSpace.hol_injective",
+    "GX.DeformationSpace.bijective_of_surjective",
+    "GX.DeformationSpace.bijective_iff_bijOn_direct",
+    "GX.DeformationSpace.hol_surjective_iff",
+    "GX.DeformationSpace.hol_surjective_of_direct",
+    "GX.DeformationSpace.IsRealized"
+   ],
+   "hypotheses": [
+    {
+     "paper": "2-2g-s<0",
+     "here": "same",
+     "note": ""
+    },
+    {
+     "paper": "s not restricted",
+     "here": "added",
+     "note": "s >= 1 (OQ-223); for s = 0 the map is defined and not injective, GX.BTZHolInj.hol_not_injective_of_cocompact"
+    },
+    {
+     "paper": "the surjectivity (l.1250)",
+     "here": "hypothesis",
+     "note": "Surjective hol, named in the theorem; hol_surjective_iff reduces it to IsRealized for each admissible rho, what T-btz-surj-construct is to give"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.1652-1655: the injectivity is proved with no citation of Barbot's Remark 4.19, for s >= 1."
+   ],
+   "questions": []
+  }
+ ],
+ "proved": [
+  "IsIso is an equivalence relation; « up to a path » is « up to conjugation » (isIso_iff); an isomorphism keeps the numbering of the lines (IsIso.image_line) and the orders (rel_iff)",
+  "hol is well defined, keeps the direct and the opposite parts, commutes with the reflections; injective for s >= 1",
+  "for s >= 1 each class, on both sides, is direct or opposite and not both",
+  "hol onto => bijection, and bijection of the direct parts, and of the opposite parts; bijection <=> bijection of the direct parts, with nothing supposed on the surjectivity",
+  "hol onto <=> each admissible rho is IsRealized, by a marked manifold that is not asked Cauchy-maximal; for s >= 1 the direct rho are enough. The passage to the maximal Cauchy extension is done: a Cauchy embedding is bijective on pi_1 of the regular parts, and carries a marking"
+ ],
+ "not_proved": [
+  "the surjectivity, in this file; for s >= 1 it is proved in SurjConstruct.lean (exists_realization)",
+  "that AdmClass, or its direct part, is the tangent bundle of Teichmueller space (l.1166); T T_{g,s} is not defined, no topology is put on the two sets",
+  "by hand only: the genus of the surface Sigma' of M = Sigma' x R is g (the product itself is GX.SurjConstruct.exists_product_of_marking); a marking by a homeomorphism up to homotopy is the same as one on pi_1 (asphericity, Dehn-Nielsen-Baer); up to isotopy it is not (f and f o (x,t -> -t))",
+  "no Lean term of MarkedMfd g s with 2g-2+s>0 in this file; one for (0, 3) comes from GX.SurjConstruct.exists_realization, compiled in new_files of AUDIT-1"
+ ],
+ "instances": [
+  "exists_zero_three: AdmClass 0 3 has a direct and an opposite point, not equal; DefSpace 0 3 has them if hol is onto",
+  "all the fields of MarkedMfd but the marking: GX.LevelFour.exists_level_four_maximal"
+ ],
+ "consumers_need": [
+  "T-btz-surj-construct / T-btz-surjective: prove IsRealized rho for each admissible rho (or, s >= 1, for the direct ones), then hol_surjective_iff.2 and bijective_of_surjective. IsRealized asks, in this order: M, its topology, its structure, T2, connected, C, x0, a Marking, D, rho0; IsSpacetime, IsEManifold {0}, GloballyHyperbolic, IsSmoothCauchyCompact, IsDevelopingPair, rho = (rho0 o deckHom) o mu. A rho0 conjugate to rho also does: change the developing pair by GX.BTZHolInj.isDevelopingPair_conj. Nothing is needed on the maximal extension, nor on the sense",
+  "T-btz-headline: OQ-223 and OQ-224; then item 1 or item 2 of bijective_of_surjective"
+ ],
+ "extra_decls": [
+  "GX.DeformationSpace.bc",
+  "GX.DeformationSpace.exists_bc_eq_conj",
+  "GX.DeformationSpace.exists_path_of_conj",
+  "GX.DeformationSpace.bc_map_symm",
+  "GX.DeformationSpace.bc_map_trans",
+  "GX.DeformationSpace.liftOf",
+  "GX.DeformationSpace.exists_eq_liftOf",
+  "GX.DeformationSpace.map_surjective_of_homotopy",
+  "GX.DeformationSpace.exists_conj_of_isCauchyEmb",
+  "GX.DeformationSpace.dev_injective_range",
+  "GX.DeformationSpace.exists_iso_of_conj",
+  "GX.DeformationSpace.surjective_map_regIncl",
+  "GX.DeformationSpace.exists_marking_of_isCauchyEmb",
+  "GX.DeformationSpace.small_defSpace"
+ ],
+ "universe": "carriers in Type, DefSpace g s : Type 1, AdmClass g s : Type; DefSpace is small for s >= 1. GX.EGeZeroExtensions.PgcdPpcm.exists_copy gives a copy in Type of a manifold of any universe; Marking is stated in Type only",
+ "kb_proposals": [
+  "pi_1 up to conjugation is best carried by paths: μ' = w⁻¹·F_*μ·w for a path w between the base points (FundamentalGroup.fundamentalGroupMulEquivOfPath); each lift to the universal covers is one such w (exists_eq_liftOf)"
+ ],
+ "checks": "typecheck with -DwarningAsError=true, standard axioms; copy with the graduation rules compiled",
+ "notes": "Imports LevelFourInstance, CommonRegPrinted, CuspCover, all strict. CuspPotential.lean and SurjConstruct.lean are not imported. PLAN 1.2 (b), the classes of the pairs (rho_L, tau), is not written: it was not in the dispatch."
+}

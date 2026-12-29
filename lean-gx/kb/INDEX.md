@@ -1451,3 +1451,5 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1446](entries/1446-the-filled-manifold-of-d-s-is-cauchy-com.md) | pattern | The filled manifold of Γ∖D(S) is Cauchy-compact, GX.CuspFillCauchy; a Cauchy-compact E₀-manifold with six BTZ lines, GX.LevelFour |
 | [1447](entries/1447-finitely-many-triangles-cover-modulo-a-g.md) | pattern | Finitely many triangles cover ℋ modulo a group: count them with signs (GX.SignedCount) |
 | [1448](entries/1448-the-cusps-of-an-admissible-representatio.md) | pattern | The cusps of an admissible representation: stabilizers, orbits of null vectors, horoballs, covering (GX.CuspOrbits, GX.CuspCover) |
+| [1449](entries/1449-markings-of-up-to-conjugation-carried-by.md) | pattern | Markings of π₁ up to conjugation, carried by paths; from « realized » to a point of the deformation space (GX.DeformationSpace) |
+| [1450](entries/1450-from-an-admissible-representation-to-a-m.md) | pattern | From an admissible representation to a marked 𝔼₀-manifold: the potential, the filling, the marking, the maximal extension (GX.CuspPotential, GX.SurjConstruct) |

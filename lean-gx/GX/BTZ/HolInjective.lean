@@ -65,21 +65,23 @@ of `Isom(𝐌³)` with `g(I⁺(0)) ⊆ I⁻(0)`: impossible, `g` keeps the futur
 
 * `GX.BTZHolInj.hol_injective_inner`: `N = M`, `θ` the conjugation by a deck transformation `δ`,
   `g = ρ(δ)`, `L = δ` is a solution; it is not the case `θ = 1`.
-* All the hypotheses at once, by hand: `Γ ⊂ SO₀(1,2)` the image of the level 2 subgroup of
-  `PSL₂(ℤ)` (free of rank 2, `g = 0`, `s = 3`), `M` the maximal BTZ-extension of `Γ∖I⁺(0)`; this is
-  the only class for `(0, 3)`, `T𝒯_{0,3}` is a point. For other classes, `(1, 1)` or `(0, 4)`, with
-  a tangent cocycle. These are by hand.
-* In Lean: `GX.LevelFour.exists_level_four_maximal`, an `𝔼₀`-manifold of the printed class (`GX/BTZ/E0Class.lean`),
+* All the hypotheses on `M` at once, a marking included: `GX.SurjConstruct.exists_level_two`, `(g, s) = (0, 3)`, from
+  the level 2 subgroup of `PSL₂(ℤ)`. By hand, this is the only class for `(0, 3)`, up to the sense of the `cⱼ`:
+  `T𝒯_{0,3}` is a point. For each admissible `ρ`, `s ≥ 1`: `GX.SurjConstruct.exists_of_isAdmissible`; that there are
+  some with `ρ` not conjugate to a linear one, `(1, 1)` or `(0, 4)`, with a tangent cocycle, is by hand.
+* Another: `GX.LevelFour.exists_level_four_maximal`, an `𝔼₀`-manifold of the printed class (`GX/BTZ/E0Class.lean`),
   connected, globally hyperbolic, Cauchy-compact, Cauchy-maximal, with six BTZ lines and `π₁(Reg M)` not
   metabelian: the hypotheses of `hol_injective` on `M`. No marking of it is given.
 * `IsCocompactFuchsian`: the group of any closed hyperbolic surface; no Lean term (SCOPE (c)).
 
 ## SCOPE (disclosed)
 
-* (a) The deformation space and `T𝒯_{g,s}` are not defined here (T-btz-headline-repr). The statement
+* (a) The deformation space and `T𝒯_{g,s}` are not defined here; for the first, and for the classes of
+  representations in place of the second, see `GX/BTZ/DeformationSpace.lean`. The statement
   is the injectivity on representatives: conjugate holonomies through the marking give an
   isomorphism which carries one marking to the other on `π₁`. That markings with the same action on
-  `π₁` are homotopic is not stated, nor that `F` sends the line of `μ(cⱼ)` to that of `μ'(cⱼ)`.
+  `π₁` are homotopic is not stated, nor that `F` sends the line of `μ(cⱼ)` to that of `μ'(cⱼ)`:
+  that is `GX.DeformationSpace.MarkedMfd.IsIso.image_line`.
 * (b) The BTZ line of `N` is a hypothesis, as in the paper (`s` lines in both); it is not deduced
   from that of `M`.
 * (c) `hol_not_injective_of_cocompact` is for every `Γ` with `IsCocompactFuchsian Γ`. That such a `Γ`

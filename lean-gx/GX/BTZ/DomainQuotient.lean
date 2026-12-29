@@ -65,8 +65,8 @@ plan proposed, is not used: it is about the larger `Ω(S)` and asks a loxodromic
 
 ## SCOPE (disclosed)
 
-* (a) No surface `S` is built for a holonomy with a translation part: that is
-  `T-btz-surj-kappa-surface` and `T-btz-surj-potential`. The instance is linear.
+* (a) No surface `S` is built here for a holonomy with a translation part: it is
+  `GX.CuspPotential.exists_cusps`, for an admissible one. The instance is linear.
 * (b) `Γ∖S` is shown space-like in the Lipschitz sense only. That it is smooth when `S` is, in the
   sense of `GX.CuspCauchy.IsSmoothCauchySurface`, is not here: it is
   `GX.CuspFillCauchy.isSmoothCauchySurface_surface`.

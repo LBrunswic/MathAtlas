@@ -6,7 +6,7 @@ import GX.BTZ.EGeZeroCaps
 # btz § 4.2: the filled manifold is Cauchy-compact
 
 Target `T-btz-surj-fill-cauchy` (`roadmap/roadmap.toml`), step 6 of `campaign/T-btz-headline-repr/PLAN.md`, § 2. `papers/btz/legacy/labeled/BTZ_1.tex`.
-0 `sorry`, standard axioms. No row is marked: `btzprop:surjective` (l.1250) needs the other steps.
+0 `sorry`, standard axioms. No row is marked: this is one step of `btzprop:surjective` (l.1250); the whole is `GX/BTZ/Headline.lean`.
 
 > Finally, the line `ℝ₊* × c ⊂ M` admits a spear neighborhood and is thus locally modeled on `𝔼₀`. We can conclude following the same arguments as before to show the
 > `t` coordinate is a Cauchy time function and that `M` is globally hyperbolic. (l.1246)
@@ -51,8 +51,8 @@ surface is closed, and is covered by the image of `K` and by the parts `r ≤ ma
 * The compactness of the rest is a hypothesis. No instance of it is in this file: in `exists_level_four_capped` one cusp of six is filled. For the six it is
   `GX.LevelFour.exists_compact_rest`, and all the hypotheses hold together in `GX.LevelFour.exists_level_four_filling` (`GX/BTZ/LevelFourInstance.lean`).
 * « Space-like » is asked at the regular points only (DEC-365 (c)); near the lines the surface is `τ` = constant (`IsCap.flat`).
-* The capped surface is not shown to be connected, nor `M` to be `Σ × ℝ`.
-* `M` is not shown to be Cauchy-maximal (step 12).
+* The capped surface is not shown here to be connected, nor `M` to be `Σ × ℝ`: `GX.SurjConstruct.exists_product_of_marking`, for a marked `M`.
+* `M` is not shown to be Cauchy-maximal. Its maximal Cauchy extension, with the marking: `GX.SurjConstruct.exists_maximal_extension`.
 * `B`, `ι`, `M` are in `Type`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.

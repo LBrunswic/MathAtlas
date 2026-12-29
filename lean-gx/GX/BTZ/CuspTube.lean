@@ -56,8 +56,8 @@ row is marked**: this is one step of `btzprop:surjective` (l.1250).
 ## SCOPE (disclosed)
 
 * (a) `IsCusp.stab` is not derived from « `c` generates the stabilizer of the ray `ℝ₊u` in `Γ` »: it needs in addition `r₀` small and a positive lower bound of
-  `−⟨L(γ)u | u⟩`, `γ ∉ ⟨c⟩`, from the discreteness: `GX.CuspOrbits.exists_range_horoballs`, for an admissible `ρ`. The passage to `S = {κx + f(x)}` is for `T-btz-surj-potential` (`isCusp_of_pairing`,
-  `compiled_probe` of `lean-gx/campaign/T-btz-surj-cusp-tube/AUDIT-1.json`). In the instance it is proved. One `r₀` for all the cusps: `IsCusp.mono`.
+  `−⟨L(γ)u | u⟩`, `γ ∉ ⟨c⟩`, from the discreteness: `GX.CuspOrbits.exists_range_horoballs`, for an admissible `ρ`. The passage to `S = {κx + f(x)}` is
+  `GX.CuspPotential.isCusp_kappa`. In the instance it is proved. One `r₀` for all the cusps: `IsCusp.mono`.
 * (b) The length of `u` is free, so `R = λr₀`, `λ` given by `c` (`exists_normal_frame`).
 * (c) The orientation of `c` is free: both signs of `±2π` occur.
 * (d) The manifold with the line put in is not shown here to be globally hyperbolic: it is `GX.CuspFill.exists_fill`, for all the cusps at once. It takes the tubes

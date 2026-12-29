@@ -1,0 +1,237 @@
+{
+ "target": "T-btz-surj-construct",
+ "also": "T-btz-surj-potential",
+ "auditor_round": 2,
+ "independent": "AUDIT-1.json did not exist when I read the files, and I have not looked for it since",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex": "l.1250-1253, with l.1120-1250",
+   "faithful": "partial: every clause is proved, except the name of the target set, which is the author's (OQ-224)",
+   "marked_correctly": true,
+   "row_verdict": "HOLD",
+   "ruling": "AUTHOR",
+   "notes": "No bold mark, status partial in REPORT. See row."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: all 212 constants of CuspPotential, SurjConstruct and DeformationSpace (with the last one, for the corollary)",
+  "how": "copies renamed by the graduation rules, lean -DwarningAsError=true, each importing the renamed ones, on a copy of the oleans of GX; Corollary.lean compiled renamed and as it is. No lake build (rule of the dispatch).",
+  "header_end": {
+   "CuspPotential": 4717,
+   "SurjConstruct": 5957
+  },
+  "clash": "none: the three files imported together; no public name starts with not_",
+  "DeformationSpace": "It is being edited by another target. I read and compiled the version 1ce2dd12901c…, and compiled everything again with a later one, not re-read, between 3c3a2c5967ae… and ff9c8a0e48dd…. Compile Corollary.lean again on the final version, and update the sha256 of DeformationSpace.lean in REPORT.json (what_is_proved)."
+ },
+ "my_statement_written_first": "For g ≥ 0, s ≥ 1, 2g − 2 + s > 0 (l.1181) and each ρ : Γ → Isom₀(𝕄) with ρ_L faithful and discrete, ρ_L(c_j) parabolic, τ_ρ(c_j) ⟂ Fix ρ_L(c_j): there are a connected, Hausdorff, second countable 𝔼₀-manifold M, globally hyperbolic, Cauchy-maximal, with a compact smooth space-like Cauchy surface, a homeomorphism M ≅ Σ × ℝ, Σ closed of genus g, sing(M) = S × ℝ, |S| = s, and a marking Γ ≅ π₁(reg M), c_j peripheral at the j-th point, such that the holonomy of reg(M) read by the marking is conjugate to ρ.",
+ "comparison": [
+  {
+   "clause": "g, s",
+   "lean": "same; hgs and hs. s > 0 is l.1181, « we assume s>0 », in force for l.1250: no ruling of OQ-223 is needed for this row"
+  },
+  {
+   "clause": "admissible",
+   "lean": "BTZAdm.IsAdmissible, unfolded; word for word by HolonomyPrinted.isAdmissible_iff"
+  },
+  {
+   "clause": "𝔼₀-manifold",
+   "lean": "IsSpacetime D (Hausdorff, second countable, types ≥ 0, the order of the structure) and IsEManifold N {0}: l.261-273"
+  },
+  {
+   "clause": "globally hyperbolic",
+   "lean": "causal with compact diamonds, DEC-358; the surface Sig is besides a Cauchy surface that each inextendible causal curve meets once, so l.224 holds too in the printed form"
+  },
+  {
+   "clause": "Cauchy-maximal",
+   "lean": "IsCauchyMaximal D {0}, l.233; the same among all 𝔼_A, 0 ∈ A (isCauchyMaximal_iff_of_subset)"
+  },
+  {
+   "clause": "Cauchy-compact",
+   "lean": "IsSmoothCauchyCompact, stronger than l.227 read weakly (DEC-365)"
+  },
+  {
+   "clause": "M ≅ Σ × ℝ, s marked lines",
+   "lean": "exists_of_isAdmissible_printed: ψ, q injective, line j = ψ({q_j} × ℝ), sing = ψ(range q × ℝ). Σ compact, connected, a surface, and π₁(Σ ∖ q) ≅ Γ, free of rank 2g + s − 1; Σ is orientable, M being oriented. So χ(Σ) = 2 − 2g: the genus is g, by hand, by the classification; the peripheral condition is not needed for it"
+  },
+  {
+   "clause": "marking",
+   "lean": "HolonomyPrinted.Marking, DEC-367; c_j or its inverse around the j-th line"
+  },
+  {
+   "clause": "holonomy ρ",
+   "lean": "an equality ϱ ∘ μ = ρ, for one developing pair; for any other a conjugate. Stronger than the text"
+  }
+ ],
+ "attacks": [
+  {
+   "try": "a representation with a translation part; genus 1, one puncture",
+   "result": "holds. COMPILED, probe_torus: (g, s) = (1, 1), a ↦ (1 1; 1 2) with translation (1, 1, 0), b ↦ (1 −1; −1 2). Faithful by ping-pong on the future time-like vectors, discrete, ρ_L(c) = −(1 0; −6 1), the tangency checked; ρ(a) has no fixed point, so ρ is conjugate to no linear representation (not_linear). exists_realization and exists_of_isAdmissible_printed apply: a manifold with one BTZ line, a torus as surface, by hand, and a holonomy with a true translation part. So the hypotheses are not void for g ≥ 1 nor off the linear case, which exists_level_two leaves open"
+  },
+  {
+   "try": "c_j that turn the other way",
+   "result": "holds: the same torus with ρ ∘ r is realized, and its marked manifold is opposite and not direct (instance_one_one). A ρ with the c_j in two senses is not admissible, s ≥ 1: CuspCover.same_direction"
+  },
+  {
+   "try": "the lines against the numbering",
+   "result": "holds: compiled, two markings with the same isomorphism Γ ≅ π₁ have the same numbering (2g − 2 + s > 0), from Marking.connectedComponentIn_eq. So « peripheral » fixes the j-th line, and a permuted numbering is refused. In exists_marked_filling the j-th line is E.line j, the tube of the j-th cusp, the one of ρ(c_j)"
+  },
+  {
+   "try": "the equality of the holonomy",
+   "result": "holds: equality of morphisms from Γ, through deckHom, a morphism; base point x₀ of N the image of that of M; exists_devPair_map conjugates the pair of the target, so no conjugation is left. exists_mulEquiv defines μ by ϱ ∘ μ = ρ, and the peripheral field is then a theorem, not a choice"
+  },
+  {
+   "try": "vacuity",
+   "result": "none: (0, 3) in the file, (1, 1) here. Without tangency there is no p_j (exists_fixed_of_tangent uses it); without 2g − 2 + s > 0, exists_cusp_cover is not available"
+  },
+  {
+   "try": "a Cauchy-maximal N that loses the lines or gains some",
+   "result": "excluded: Marking.line is a bijection onto SingLine N, and the lines of N prolong those of M"
+  },
+  {
+   "try": "T-btz-surj-potential: the clauses of exists_potential",
+   "result": "each clause of the header is in the statement; « constant near each cusp » is on a neighbourhood in 𝕄, for one t₀; TangentBound is of record (KappaSurface); exists_cusps has the hypotheses of exists_fill_cauchyCompact as they are. Nothing to correct"
+  }
+ ],
+ "row": {
+  "verdict": "HOLD",
+  "who": "AUTHOR",
+  "why": "The manifolds are done. What is open is the meaning of T𝒯_{g,s}, OQ-224: C is not served, so DEC-213 does not close the row.",
+  "under_B": "The target is the set of the classes of all admissible representations (l.1166 as printed): Surjective (hol hgs), for s ≥ 1, 2g − 2 + s > 0. Proved (Corollary.lean). The row is A, certified, in GX.DeformationSpace.",
+  "under_A": "The target is the classes with one sense: SurjOn hol {x | x.IsDirect} {a | a.IsDirect}. Proved (Corollary.lean hol_bijOn_direct; probe_corollary_all has the three forms at once). The row is A, certified; the note has to say which sense, see finding 1. That this set is T𝒯_{g,s} stays btzprop:mr_mr, cited.",
+  "under_C": "Partial: btzprop:mr_mr would have to be proved.",
+  "readings": [
+   {
+    "reading": "M_{g,s}(𝔼₀) is DefSpace: marked by π₁, up to isomorphism, Cauchy-compact in the strong form",
+    "other_side": "marked by a homeomorphism of Σ* × ℝ: by hand the same up to homotopy (Dehn–Nielsen–Baer). The weak form of Cauchy-compact: a larger set, so onto a fortiori"
+   },
+   {
+    "reading": "the class of ρ is under Isom₀",
+    "other_side": "under a larger group the target is a quotient of this one, so the map is onto a fortiori"
+   },
+   {
+    "reading": "surjective, as a map of sets",
+    "other_side": "no topology is needed for this word"
+   },
+   {
+    "reading": "s ≥ 1",
+    "other_side": "l.1181 has it. For s = 0 the statement is true, by Mess, and not proved here"
+   }
+  ],
+  "for_the_author": "The text itself decides for A: at l.1242 « Θ ∈ ℝ_+^* » and the order of the triangles at l.1227–1230 suppose that each ρ(c) turns in the sense of θ. The construction as printed gives one of the two copies only; for the other one, the triangles are to be numbered the other way. This is an argument for the recommendation A of OQ-224."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BTZ/SurjConstruct.lean, SCOPE (b); lean-gx/GX/BTZ/SurfaceGroupPeripheral.lean, TurnsDirect",
+   "what": "« Direct », for ρ, is the reverse of the sense of l.1242. TurnsDirect (linOf (btzHol 0 a)) iff a > 0, and btzHol 0 a • 𝒟₀(τ, r, θ) = 𝒟₀(τ, r, θ − a) (compiled); (∂_τ, ∂_r, ∂_θ) being a direct basis, a « direct » ρ(c_j) takes θ to θ − 2π. The loop c_j does go in the direct sense; the sign comes from a * b being « b, then a » in mathlib's π₁. The text has θ ↦ θ + Θ, Θ > 0, so its representations are the opposite ones in Lean. No theorem changes, since both parts are covered, but a DEC row for answer A, and the notes of btzprop:mr_mr and btzprop:surjective, must not say that IsDirect ρ is the sense of l.1242.",
+   "fix": "lean_edits 2; in the ruling, state both parts (probe_corollary_all), or say « the c_j direct as loops, in mathlib's order »; master_text.4_strict_docstrings"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/GXScaffold/BTZ/SurjConstruct.lean, checklist, row 2; REPORT.json, hypothesis 2",
+   "what": "« s > 0 is not in the statement of l.291, l.1250 (OQ-223) »: l.1181 supposes s > 0 for the whole § 4.2, l.1250 included. OQ-223 is on l.291 and l.1648. As written it makes the row wait on a question that does not touch it.",
+   "fix": "lean_edits 1, report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "SurjConstruct.lean SCOPE (e); CuspPotential.lean SCOPE (c)",
+   "what": "True, and disclosed: the only instance is linear, of genus 0. probe_torus fills it.",
+   "fix": "Optional: put probe_torus in the library (GX/BTZ/TorusInstance.lean), after another reader"
+  }
+ ],
+ "findings_on_the_text": [
+  {
+   "line": "1228-1242",
+   "what": "The order Š_{·,c^{-1}}, Š_{·,1}, Š_{·,c} with (∂_t, e_n, e_{n+1}) direct, and « Θ ∈ ℝ_+^* », suppose that ρ(c) turns in the sense of θ. L.1139 does not ask it, and ρ ∘ r is admissible with Θ < 0 (GX.BTZAdm.two_copies; for the torus, probe_torus). The proof covers one of the two copies. Smallest correction: the orientation of Σ* fixed in l.1139 (OQ-224, A), or « up to a change of the orientation of Σ* »."
+  },
+  {
+   "line": "1251",
+   "what": "« reg ∘ Hol » for « Hol ∘ Reg » (l.1175). In PLAN § 2.7 already."
+  },
+  {
+   "line": "1246",
+   "what": "The proof ends with M, not said Cauchy-maximal. As REPORT has it; the passage is exists_maximal_extension."
+  }
+ ],
+ "scope": "git status: only the scaffold directory BTZ/, the three campaign directories, and roadmap/roadmap.toml, where the change is the master's new target T-btz-deformation-core. Nothing else.",
+ "lean_edits": [
+  {
+   "file": "scaffold/GXScaffold/BTZ/SurjConstruct.lean",
+   "old": "| `s > 0`, `2g − 2 + s > 0` (l.1181) | ✓ carried; `s > 0` is not in the statement of l.291, l.1250 (OQ-223) |",
+   "new": "| `s > 0`, `2g − 2 + s > 0` (l.1181) | ✓ carried; l.1181 supposes both for l.1250. `s > 0` is not in l.291, l.1648 (OQ-223) |"
+  },
+  {
+   "file": "scaffold/GXScaffold/BTZ/SurjConstruct.lean",
+   "old": "* (b) **The direction.** It is not said which of `cⱼ`, `cⱼ⁻¹` is the loop. By `GX.HolonomyPrinted.Marking.isDirect_iff` it is `cⱼ` for all `j` if and only if `ρ` is direct.",
+   "new": "* (b) **The direction.** It is not said which of `cⱼ`, `cⱼ⁻¹` is the loop. By `GX.HolonomyPrinted.Marking.isDirect_iff` it is `cⱼ` for all `j` if and only if `ρ` is direct.\n  « Direct » is a word for the loops, and mathlib's `a * b` in `π₁` is « `b`, then `a` »: the holonomy of a direct `cⱼ` is conjugate to `btzHol 0 (2π)`, which is `θ ↦ θ − 2π`\n  (`GX.CuspTube.btzHol_smul_dev`). The text has `θ ↦ θ + Θ`, `Θ > 0` (l.1242): these `ρ` are the opposite ones here. The theorem is for both."
+  }
+ ],
+ "lean_sha256": {
+  "scaffold/GXScaffold/BTZ/SurjConstruct.lean": {
+   "before": "2ec631dd140ad7600806a9c2705b79ab2f25715b66a298ee09ed27db8d634980",
+   "after": "d738c45904280d16954eaa73de2cd4c22430ae748fd74aabd6efa75bdfa0f193"
+  },
+  "note": "docstring only; the edited file is recompiled, renamed, warningAsError; header end at character 6290. CuspPotential.lean unchanged: 68605b9987a555ab3b468c21081b849c3608e4e40b721914173d764e3efb45fc"
+ },
+ "report_edits": [
+  {
+   "file": "campaign/T-btz-surj-construct/REPORT.json",
+   "old": "\"note\": \"s > 0 is not in l.291, l.1250 as printed: OQ-223\"",
+   "new": "\"note\": \"l.1181 supposes both for l.1250; s > 0 is not in l.291, l.1648: OQ-223\""
+  },
+  {
+   "file": "campaign/T-btz-surj-construct/REPORT.json",
+   "old": "it is c_j for all j iff ρ is direct\"",
+   "new": "it is c_j for all j iff ρ is direct; with the order of the products in mathlib a direct ρ(c_j) is θ ↦ θ − 2π, so the ρ of l.1242 (Θ > 0) are the opposite ones\""
+  },
+  {
+   "file": "campaign/T-btz-surj-construct/REPORT.json",
+   "old": "\"exists_level_two\": \"(0, 3), LevelTwo.rep: the first instance",
+   "new": "\"probe_torus of AUDIT-2.json\": \"(1, 1), not in the library: an admissible ρ conjugate to no linear one, realized, and ρ ∘ r, opposite\",\n  \"exists_level_two\": \"(0, 3), LevelTwo.rep: the first instance"
+  }
+ ],
+ "report_sha256": {
+  "before": "0f944ffa642fa3ac2ad53af4946c4cfbae868dd7eca313a81b464dc01e55d9bd",
+  "after": "4e9208e8a0771154a0858344c4c3103cf9082c52464660afd3832eb2ed2c53c7",
+  "note": "the sha256 of SurjConstruct.lean in REPORT.json is to be updated too with the lean edits; not counted here"
+ },
+ "master_text": {
+  "note": "Only what this round adds; the full set is for round 1.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BTZ/SurfaceGroupPeripheral.lean",
+    "old": "/-- The holonomy `btzHol 0 α` of the model turns in the direct sense if and only if `α > 0`. -/",
+    "new": "/-- The holonomy `btzHol 0 α` of the model turns in the direct sense if and only if `α > 0`. As a map of `𝕄` it is `θ ↦ θ − α`: the word is for the loop, and mathlib's\n`a * b` in `π₁` is « `b`, then `a` ». The text's `θ ↦ θ + Θ`, `Θ > 0` (l.1242), is the opposite sense here. -/"
+   }
+  ],
+  "5_kb": {
+   "title": "« Direct » for a holonomy: the loop is direct, the isometry is θ ↦ θ − 2π",
+   "body": "`GX.BTZAdm.TurnsDirect A` is `det(u, A x, x) > 0`, and `btzHol 0 a • 𝒟₀(τ, r, θ) = 𝒟₀(τ, r, θ − a)`. A loop that goes once around a BTZ line in the direct sense has the holonomy `btzHol 0 (2π)` up to conjugation, because `a * b` in mathlib's `π₁` is « `b`, then `a` » and `deckHom γ` puts `γ⁻¹` in front. With the usual order it is `θ ↦ θ + 2π`, as btz l.1242 has it. State the two parts, direct and opposite, together."
+  }
+ },
+ "probes": {
+  "probe_torus": {
+   "compiled": true,
+   "warningAsError": true,
+   "axioms": "standard",
+   "imports": "the renamed SurjConstruct and DeformationSpace",
+   "text": "import GX.BTZ.SurjConstruct\nimport GX.BTZ.DeformationSpace\n\n/-! `(g, s) = (1, 1)`: an admissible representation with a translation part, not conjugate to a linear one, and what it gives. -/\nnamespace GX.AuditTorus\nopen Function BTZAdm Causal.Flat BTZAdm.LevelTwo\nopen scoped MatrixGroups commutatorElement\n\nlocal notation \"𝕄\" => Causal.Minkowski 2\n\ndef A : SL(2, ℤ) := ⟨!![1, 1; 1, 2], by simp⟩\ndef B : SL(2, ℤ) := ⟨!![1, -1; -1, 2], by simp⟩\n\ndef G0 : SurfGen 1 0 → SL(2, ℤ)\n  | .a _ => A\n  | .b _ => B\n  | .c j => j.elim0\n\n/-- The coordinates of `toLorentz M v`. -/\ntheorem lor (M : SL(2, ℤ)) (v : 𝕄) : (toLorentz M : 𝕄 ≃ₗ[ℝ] 𝕄) v = spinL (M 0 0 : ℝ) (M 0 1 : ℝ) (M 1 0 : ℝ) (M 1 1 : ℝ) v := by\n  show spinLinL (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) M) v = _\n  rw [spinLinL]; simp\n\n/-- The future timelike vectors. -/\nabbrev TL := {v : 𝕄 // IsFutureTimelike v}\n\nnoncomputable instance : MulAction (lorentz 2) TL where\n  smul g v := ⟨(g : 𝕄 ≃ₗ[ℝ] 𝕄) v.1, lorentz.isFutureTimelike_apply g.2 v.2⟩\n  one_smul _ := rfl\n  mul_smul _ _ _ := rfl\n\ntheorem smul_val (g : lorentz 2) (v : TL) : (g • v).1 = (g : 𝕄 ≃ₗ[ℝ] 𝕄) v.1 := rfl\n\ndef fX : SurfGen 1 0 → 𝕄 → ℝ\n  | .a _, v => -v.1 - v.2 0 + v.2 1\n  | .b _, v => -v.1 - v.2 0 - v.2 1\n  | .c j, _ => j.elim0\ndef fY : SurfGen 1 0 → 𝕄 → ℝ\n  | .a _, v => -v.1 + v.2 0 - v.2 1\n  | .b _, v => -v.1 + v.2 0 + v.2 1\n  | .c j, _ => j.elim0\n\ntheorem bounds (v : TL) : |v.1.2 0| < v.1.1 ∧ |v.1.2 1| < v.1.1 := by\n  obtain ⟨h0, h1⟩ := v.2\n  have h2 : v.1.2 0 ^ 2 + v.1.2 1 ^ 2 < v.1.1 ^ 2 := by\n    have := h1; rw [minkQ_coords] at this; nlinarith\n  constructor <;> exact abs_lt_of_sq_lt_sq (by nlinarith [sq_nonneg (v.1.2 0), sq_nonneg (v.1.2 1)]) h0.le\n\ntheorem move (i : SurfGen 1 0) (v : 𝕄) : fX i ((toLorentz (G0 i) : 𝕄 ≃ₗ[ℝ] 𝕄) v) = -fY i v := by\n  rw [lor, spinL_apply]\n  rcases i with i | i | j\n  · simp [fX, fY, G0, A]; ring\n  · simp [fX, fY, G0, B]; ring\n  · exact j.elim0\n\ninstance : Nontrivial (SurfGen 1 0) := ⟨.a 0, .b 0, by simp⟩\n\ntheorem inj0 : Injective (FreeGroup.lift fun t => toLorentz (G0 t)) := by\n  refine FreeGroup.injective_lift_of_ping_pong (α := TL) _ (fun i => {v | 0 ≤ fX i v.1}) (fun i => {v | 0 < fY i v.1}) ?_ ?_ ?_ ?_ ?_ ?_\n  · rintro (i | i | j)\n    · refine ⟨⟨mink3 5 (-4) 2, by simp [IsFutureTimelike, minkQ_coords]; norm_num⟩, ?_⟩\n      simp [fX]; norm_num\n    · refine ⟨⟨mink3 5 (-4) (-2), by simp [IsFutureTimelike, minkQ_coords]; norm_num⟩, ?_⟩\n      simp [fX]; norm_num\n    · exact j.elim0\n  · intro i j hij\n    refine Set.disjoint_left.2 fun v h1 h2 => ?_\n    obtain ⟨b1, b2⟩ := bounds v\n    rw [abs_lt] at b1 b2\n    rcases i with i | i | i <;> rcases j with j | j | j <;> first | exact i.elim0 | exact j.elim0 | exact absurd (congrArg _ (Subsingleton.elim i j)) hij |\n      (simp only [Set.mem_setOf_eq, fX] at h1 h2; linarith)\n  · intro i j hij\n    refine Set.disjoint_left.2 fun v h1 h2 => ?_\n    obtain ⟨b1, b2⟩ := bounds v\n    rw [abs_lt] at b1 b2\n    rcases i with i | i | i <;> rcases j with j | j | j <;> first | exact i.elim0 | exact j.elim0 | exact absurd (congrArg _ (Subsingleton.elim i j)) hij |\n      (simp only [Set.mem_setOf_eq, fY] at h1 h2; linarith)\n  · intro i j\n    refine Set.disjoint_left.2 fun v h1 h2 => ?_\n    obtain ⟨b1, b2⟩ := bounds v\n    rw [abs_lt] at b1 b2\n    rcases i with i | i | i <;> rcases j with j | j | j <;> first | exact i.elim0 | exact j.elim0 |\n      (simp only [Set.mem_setOf_eq, fX, fY] at h1 h2; linarith)\n  · rintro i _ ⟨v, hv, rfl⟩\n    have hv : ¬ 0 < fY i v.1 := hv\n    show 0 ≤ fX i ((toLorentz (G0 i) : 𝕄 ≃ₗ[ℝ] 𝕄) v.1)\n    rw [move]; linarith\n  · rintro i _ ⟨v, hv, rfl⟩\n    have hv : ¬ 0 ≤ fX i v.1 := hv\n    show 0 < fY i (((toLorentz (G0 i))⁻¹ : lorentz 2) • v).1\n    have h := move i (((toLorentz (G0 i))⁻¹ : lorentz 2) • v).1\n    rw [← smul_val, smul_inv_smul] at h\n    linarith\n\n/-- `x ↦ L(M) x + t`. -/\nnoncomputable def aff (M : SL(2, ℤ)) (t : 𝕄) : isom 2 :=\n  ⟨(toLorentz M : 𝕄 ≃ₗ[ℝ] 𝕄).toAffineEquiv.trans (AffineEquiv.constVAdd ℝ 𝕄 t), (toLorentz M).2⟩\n\ntheorem aff_smul (M : SL(2, ℤ)) (t x : 𝕄) : aff M t • x = (toLorentz M : 𝕄 ≃ₗ[ℝ] 𝕄) x + t := add_comm _ _\ntheorem linearPart_aff (M : SL(2, ℤ)) (t : 𝕄) : linearPart (aff M t) = toLorentz M := Subtype.ext rfl\n\n/-- `ρ(a) = L(A) + (1, 1, 0)`, `ρ(b) = L(B)`. -/\nnoncomputable def G1 : SurfGen 1 0 → isom 2\n  | .a _ => aff A (mink3 1 1 0)\n  | .b _ => aff B 0\n  | .c j => j.elim0\n\nnoncomputable def ρ : SurfaceGroup 1 1 →* isom 2 := (FreeGroup.lift G1).comp (SurfaceGroup.freeEquiv 1 0).toMonoidHom\ndef toSL : SurfaceGroup 1 1 →* SL(2, ℤ) := (FreeGroup.lift G0).comp (SurfaceGroup.freeEquiv 1 0).toMonoidHom\n\ntheorem lin_free : linearPart.comp (FreeGroup.lift G1) = FreeGroup.lift fun t => toLorentz (G0 t) := by\n  refine FreeGroup.ext_hom _ _ fun t => ?_\n  rcases t with i | i | j\n  · simp [G1, G0, linearPart_aff]\n  · simp [G1, G0, linearPart_aff]\n  · exact j.elim0\n\ntheorem lin_free' : toLorentz.comp (FreeGroup.lift G0) = FreeGroup.lift fun t => toLorentz (G0 t) :=\n  FreeGroup.ext_hom _ _ fun t => by simp\n\ntheorem lin (γ : SurfaceGroup 1 1) : linearPart (ρ γ) = toLorentz (toSL γ) :=\n  (DFunLike.congr_fun lin_free _).trans (DFunLike.congr_fun lin_free' _).symm\n\ntheorem faithful : Injective (linearPart.comp ρ) := by\n  have : (linearPart.comp ρ : SurfaceGroup 1 1 → lorentz 2) = (FreeGroup.lift fun t => toLorentz (G0 t)) ∘ (SurfaceGroup.freeEquiv 1 0) :=\n    funext fun γ => DFunLike.congr_fun lin_free _\n  rw [this]; exact inj0.comp (SurfaceGroup.freeEquiv 1 0).injective\n\ntheorem c_eq : (SurfaceGroup.freeEquiv 1 0) (SurfaceGroup.c 0) = ⁅FreeGroup.of (SurfGen.a (g := 1) (s := 0) 0), FreeGroup.of (SurfGen.b (g := 1) (s := 0) 0)⁆⁻¹ := by\n  refine (SurfaceGroup.freeEquiv_c_last (g := 1) (s := 0)).trans ?_\n  simp [surfaceRel]\n\ntheorem toSL_c : toSL (SurfaceGroup.c 0) = -(ModularGroup.S⁻¹ * (ModularGroup.T ^ (2 : ℤ)) ^ (3 : ℤ) * ModularGroup.S) := by\n  refine (congrArg (FreeGroup.lift G0) c_eq).trans ?_\n  rw [map_inv, map_commutatorElement, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]\n  rw [← zpow_mul, commutatorElement_def]\n  ext i j; fin_cases i <;> fin_cases j <;>\n    simp [G0, A, B, ModularGroup.coe_T_zpow, ModularGroup.S, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two]\n\ntheorem lin_c : ∃ X ∈ lorentz 2, linOf (ρ (SurfaceGroup.c 0)) = X * linOf (btzHol 0 6) * X⁻¹ := by\n  refine ⟨toLorentz ModularGroup.S⁻¹, (toLorentz _).2, ?_⟩\n  have h : (toLorentz ((ModularGroup.T ^ (2 : ℤ)) ^ (3 : ℤ))) = linearPart (btzHol 0 6) := by\n    have h1 : toLorentz (ModularGroup.T ^ (2 : ℤ)) = linearPart (btzHol 0 2) := Subtype.ext (by rw [toLorentz_T_sq, linOf_eq_linearPart])\n    rw [map_zpow, h1, ← map_zpow, CuspTube.btzHol_zpow]; norm_num\n  rw [linOf_eq_linearPart, lin, toSL_c, toLorentz_neg, map_mul, map_mul, h, linOf_eq_linearPart, ← inv_inv (toLorentz ModularGroup.S), ← map_inv]\n  rfl\n\ntheorem sq4 {M : SL(2, ℤ)} (h : ((toLorentz M : 𝕄 ≃ₗ[ℝ] 𝕄) (mink3 1 0 0)).1 < 3 / 2) : M ^ 4 = 1 := by\n  rw [toLorentz_fst] at h\n  have hd := Matrix.det_fin_two M.1\n  rw [M.2] at hd\n  have h' : (M 0 0) ^ 2 + (M 0 1) ^ 2 + (M 1 0) ^ 2 + (M 1 1) ^ 2 < 3 := by\n    have : (((M 0 0) ^ 2 + (M 0 1) ^ 2 + (M 1 0) ^ 2 + (M 1 1) ^ 2 : ℤ) : ℝ) < 3 := by push_cast; linarith\n    exact_mod_cast this\n  -- `(a − d)² + (b + c)² = |M|² − 2 < 1`\n  have e1 : (M 0 0 - M 1 1) ^ 2 + (M 0 1 + M 1 0) ^ 2 < 1 := by nlinarith\n  have e2 : M 1 1 = M 0 0 := by nlinarith [sq_nonneg (M 0 0 - M 1 1), sq_nonneg (M 0 1 + M 1 0), sq_eq_zero_iff.1 (le_antisymm (by nlinarith [sq_nonneg (M 0 1 + M 1 0)] : (M 0 0 - M 1 1) ^ 2 ≤ 0) (sq_nonneg _))]\n  have e3 : M 1 0 = - M 0 1 := by\n    have := sq_eq_zero_iff.1 (le_antisymm (by nlinarith [sq_nonneg (M 0 0 - M 1 1)] : (M 0 1 + M 1 0) ^ 2 ≤ 0) (sq_nonneg _))\n    linarith\n  rw [e2, e3] at hd\n  have hz : M 0 0 = 0 ∨ M 0 1 = 0 := by\n    by_contra hc\n    push Not at hc\n    nlinarith [Int.one_le_abs hc.1, Int.one_le_abs hc.2, sq_abs (M 0 0), sq_abs (M 0 1)]\n  have e : (M : Matrix (Fin 2) (Fin 2) ℤ) = !![M 0 0, M 0 1; -M 0 1, M 0 0] := by\n    ext i j; fin_cases i <;> fin_cases j <;> simp [e2, e3]\n  refine Subtype.ext ?_\n  rw [Matrix.SpecialLinearGroup.coe_pow, e]\n  rcases hz with h0 | h0 <;> rw [h0] at hd ⊢ <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [pow_succ, Matrix.mul_apply, Fin.sum_univ_two] <;> nlinarith\n\ntheorem one_of_small {γ : SurfaceGroup 1 1} (h : ((toLorentz (toSL γ) : 𝕄 ≃ₗ[ℝ] 𝕄) (mink3 1 0 0)).1 < 3 / 2) : γ = 1 := by\n  haveI := surfaceGroup_isMulTorsionFree (g := 1) (s := 1) one_pos\n  have h2 : γ ^ 4 = 1 ^ 4 := faithful (by\n    show linearPart (ρ _) = linearPart (ρ _)\n    rw [lin, lin, map_pow, sq4 h, one_pow, map_one, map_one, map_one])\n  exact pow_left_injective (by norm_num) h2\n\ntheorem tr_c (v : 𝕄) (hv : linOf (ρ (SurfaceGroup.c 0)) v = v) : minkB (trOf (ρ (SurfaceGroup.c 0))) v = 0 := by\n  -- the fixed vectors\n  have hM : ∀ i j, (toSL (SurfaceGroup.c 0)) i j = (!![-1, 0; 6, -1] : Matrix (Fin 2) (Fin 2) ℤ) i j := fun i j => by\n    rw [toSL_c, ← zpow_mul]\n    fin_cases i <;> fin_cases j <;>\n      simp [ModularGroup.coe_T_zpow, ModularGroup.S, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]\n  rw [linOf_eq_linearPart, lin, lor, spinL_apply, hM, hM, hM, hM] at hv\n  have h0 := congrArg (fun w : 𝕄 => w.1) hv\n  have h1 := congrArg (fun w : 𝕄 => w.2 0) hv\n  have h2 := congrArg (fun w : 𝕄 => w.2 1) hv\n  simp at h0 h1 h2\n  have h3 : v.2 0 = -v.1 := by linarith\n  have h4 : v.2 1 = 0 := by linarith\n  -- `ρ(c)·O = p`, with `ρ(a)ρ(b)p = ρ(b)ρ(a)·O`\n  have hc : ρ (SurfaceGroup.c 0) = ⁅aff A (mink3 1 1 0), aff B 0⁆⁻¹ := by\n    refine (congrArg (FreeGroup.lift G1) c_eq).trans ?_\n    rw [map_inv, map_commutatorElement, FreeGroup.lift_apply_of, FreeGroup.lift_apply_of]; rfl\n  have ht : trOf (ρ (SurfaceGroup.c 0)) = ρ (SurfaceGroup.c 0) • (0 : 𝕄) := by rw [smul_eq_lin_add, map_zero, zero_add]\n  set p := trOf (ρ (SurfaceGroup.c 0))\n  have h5 : aff A⁻¹ ((toLorentz A⁻¹ : 𝕄 ≃ₗ[ℝ] 𝕄) (-mink3 1 1 0)) = (aff A (mink3 1 1 0))⁻¹ := by\n    refine eq_inv_of_mul_eq_one_left (CuspTube.isom_eq_of_eqOn' fun x => ?_)\n    rw [mul_smul, aff_smul, aff_smul, ← map_add, add_neg_cancel_right, map_inv, one_smul]\n    exact LinearEquiv.symm_apply_apply _ _\n  have h6 : aff B⁻¹ 0 = (aff B 0)⁻¹ := by\n    refine eq_inv_of_mul_eq_one_left (CuspTube.isom_eq_of_eqOn' fun x => ?_)\n    rw [mul_smul, aff_smul, aff_smul, add_zero, add_zero, map_inv, one_smul]\n    exact LinearEquiv.symm_apply_apply _ _\n  rw [ht, hc, commutatorElement_inv, commutatorElement_def, ← h5, ← h6, mul_smul, mul_smul, mul_smul, aff_smul, aff_smul, aff_smul, aff_smul]\n  simp only [lor, map_zero, zero_add, add_zero]\n  simp only [spinL_apply, minkB_coords, A, B, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]\n  simp [h3, h4]\n  ring_nf\n\ntheorem admissible : IsAdmissible ρ ∧ IsDirect ρ := by\n  have hP : IsParabolic (linOf (btzHol 0 6)) := by rw [linOf_eq_linearPart]; exact btzHol_isParabolic 0 (by norm_num)\n  refine ⟨⟨faithful, ?_, fun j => ?_, fun j => ?_⟩, fun j => ?_⟩\n  · haveI : ContinuousMul (linearPart.comp ρ).range := (linearPart.comp ρ).range.toSubmonoid.continuousMul\n    refine discreteTopology_of_isOpen_singleton_one ?_\n    have hc : Continuous fun A : lorentz 2 => ((A : 𝕄 ≃ₗ[ℝ] 𝕄) (mink3 1 0 0)).1 :=\n      continuous_fst.comp ((ContinuousLinearMap.apply ℝ 𝕄 (mink3 1 0 0)).continuous.comp continuous_lorentz_linToCLM)\n    have ho := (isOpen_lt (hc.comp continuous_subtype_val) continuous_const : IsOpen {A : (linearPart.comp ρ).range |\n      ((A.1 : 𝕄 ≃ₗ[ℝ] 𝕄) (mink3 1 0 0)).1 < (3 / 2 : ℝ)})\n    convert ho using 1\n    ext ⟨A, γ, rfl⟩\n    constructor\n    · intro h\n      have h1 : (linearPart.comp ρ) γ = 1 := congrArg Subtype.val h\n      show (((linearPart.comp ρ) γ : 𝕄 ≃ₗ[ℝ] 𝕄) (mink3 1 0 0)).1 < 3 / 2\n      rw [h1]; show (1 : ℝ) < 3 / 2; norm_num\n    · intro h\n      obtain rfl := one_of_small (γ := γ) (by rw [← lin]; exact h)\n      exact Subtype.ext (map_one _)\n  · obtain rfl := Subsingleton.elim j 0\n    obtain ⟨X, hX, h⟩ := lin_c; rw [h]; exact hP.conj hX\n  · obtain rfl := Subsingleton.elim j 0\n    exact tr_c\n  · obtain rfl := Subsingleton.elim j 0\n    obtain ⟨X, hX, h⟩ := lin_c; rw [h]; exact ((turnsDirect_btzHol (by norm_num)).2 (by norm_num)).conj hX\n\n/-- `ρ(a)` has no fixed point: `ρ` is conjugate to no linear representation. -/\ntheorem no_fixed (p : 𝕄) : ρ (SurfaceGroup.a 0) • p ≠ p := by\n  intro h\n  have ha : ρ (SurfaceGroup.a 0) = aff A (mink3 1 1 0) := by\n    show FreeGroup.lift G1 ((SurfaceGroup.freeEquiv 1 0) (SurfaceGroup.a 0)) = _\n    rw [SurfaceGroup.freeEquiv_a, FreeGroup.lift_apply_of]; rfl\n  rw [ha, aff_smul, lor, spinL_apply] at h\n  have h1 := congrArg (fun w : 𝕄 => w.2 0) h\n  have h2 := congrArg (fun w : 𝕄 => w.2 1) h\n  simp [A] at h1 h2\n  linarith\n\ntheorem not_linear (k : isom 2) : ¬ ∀ γ, trOf (k * ρ γ * k⁻¹) = 0 := fun h => by\n  have h1 := h (SurfaceGroup.a 0)\n  have h2 : (k * ρ (SurfaceGroup.a 0) * k⁻¹) • (0 : 𝕄) = 0 := by rw [smul_eq_lin_add, map_zero, zero_add, h1]\n  refine no_fixed (k⁻¹ • (0 : 𝕄)) ?_\n  rw [mul_smul, mul_smul] at h2\n  rw [eq_inv_smul_iff]; exact h2\n\nopen DeformationSpace in\n/-- The torus with one BTZ line, with a holonomy that is not linear; and the same with `c` in the other sense. -/\ntheorem instance_one_one : (∃ X : MarkedMfd 1 1, X.IsHol ρ ∧ X.IsDirect) ∧ ∃ X : MarkedMfd 1 1, X.IsHol (ρ.comp reflect) ∧ X.IsOpposite ∧ ¬ X.IsDirect := by\n  have h1 : IsRealized ρ := SurjConstruct.exists_realization (by norm_num) one_pos admissible.1\n  have h2 : IsRealized (ρ.comp reflect) := SurjConstruct.exists_realization (by norm_num) one_pos admissible.1.reflect\n  obtain ⟨X, hX⟩ := h1.exists_isHol\n  obtain ⟨Y, hY⟩ := h2.exists_isHol\n  have ho := isOpposite_comp_reflect_iff.2 admissible.2\n  exact ⟨⟨X, hX, hX.isDirect_iff.1 admissible.2⟩, Y, hY, hY.isOpposite_iff.1 ho,\n    fun h => admissible.1.reflect.false_of_isDirect_of_isOpposite one_pos (hY.isDirect_iff.2 h) ho⟩\n\nexample := SurjConstruct.exists_of_isAdmissible_printed (by norm_num) one_pos admissible.1\n\n#print axioms instance_one_one\n#print axioms not_linear\nend GX.AuditTorus\n"
+  },
+  "probe_sense_and_numbering": {
+   "compiled": true,
+   "text": "import GX.BTZ.SurjConstruct\nimport GX.BTZ.DeformationSpace\nopen GX BTZAdm Causal.Flat\n/-- `TurnsDirect` for the holonomy of 𝔼₀ is θ ↦ θ − a, a > 0. -/\nexample (a : ℝ) (ha : a ≠ 0) : (TurnsDirect (linOf (btzHol 0 a)) ↔ 0 < a) ∧\n    ∀ τ r θ, btzHol 0 a • btzPaperDev (τ, r, θ) = btzPaperDev (τ, r, θ - a) :=\n  ⟨turnsDirect_btzHol ha, fun τ r θ => by simpa using CuspTube.btzHol_smul_dev a τ r θ⟩\n#check @CuspTube.btzHol_smul_dev\n#print btzPaperDev\n/-- 1. line numbering: a second numbering for the same `equiv` is the same. -/\nexample {M : Type} [TopologicalSpace M] [SingularGXStructure (isom 2) (Causal.Minkowski 2) M] [T2Space M] [ConnectedSpace M] {g s : ℕ} (hgs : 0 < 2*(g:ℤ)-2+s)\n  (hM : BTZType.IsEManifold M {0}) {x₀ : E0Class.regOpens M} (μ ν : HolonomyPrinted.Marking M g s x₀) (h : μ.equiv = ν.equiv) : μ.line = ν.line := by\n  have hc : ∀ (Δ : HolonomyPrinted.SingLine M) (p : M), p ∈ Δ.1 → Δ.1 = connectedComponentIn (Sing (isom 2) (Causal.Minkowski 2) M) p := by\n    rintro ⟨_, x, hx, rfl⟩ p hp; exact connectedComponentIn_eq hp\n  ext1 j\n  obtain ⟨p, hp, h1⟩ := μ.peripheral j\n  obtain ⟨q, hq, h2⟩ := ν.peripheral j\n  rw [← h] at h2\n  refine Subtype.ext ?_\n  rw [hc _ _ hp, hc _ _ hq]\n  rcases h1 with h1 | h1\n  · exact μ.connectedComponentIn_eq hgs hM h1 h2\n  · exact μ.connectedComponentIn_eq hgs hM h1 (by rw [inv_inv]; exact h2.symm)\n"
+  },
+  "probe_corollary_all": {
+   "compiled": true,
+   "warningAsError": true,
+   "axioms": "standard",
+   "text": "import GX.BTZ.SurjConstruct\nimport GX.BTZ.DeformationSpace\nnamespace GX.DeformationSpace\nopen Function BTZAdm\n/-- `btzprop:surjective`, `s ≥ 1`, for each answer to OQ-224: (B) the sense free; (A) on the direct parts; and on the opposite parts, which are those of l.1242. -/\ntheorem hol_surjective_all {g s : ℕ} (hgs : 0 < 2 * (g : ℤ) - 2 + s) (hs : 0 < s) : Surjective (hol (g := g) hgs) ∧\n    Set.SurjOn (hol (g := g) hgs) {x | x.IsDirect} {a | a.IsDirect} ∧ Set.SurjOn (hol (g := g) hgs) {x | x.IsOpposite} {a | a.IsOpposite} := by\n  have h := (hol_surjective_iff (g := g) hgs).2 fun _ h => SurjConstruct.exists_realization hgs hs h\n  have k := bijective_of_surjective hgs hs h\n  exact ⟨h, k.2.1.surjOn, k.2.2.1.surjOn⟩\n#print axioms hol_surjective_all\nend GX.DeformationSpace\n"
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are prose. If probe_torus or probe_corollary_all is put in the library, it needs another reader: I wrote them."
+}
