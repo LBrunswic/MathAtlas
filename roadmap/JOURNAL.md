@@ -3585,3 +3585,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 8095729a
+
+## 2026-12-29 18:10 · wave of 3 · T-bbs-ads-photon-space, T-btz-torus-fibre, T-3p1-theorem-g-outcome
+- l.1425–1428 of bbs proved: the glued space of the light-like lines is a singular AdS spacetime, c ∪ c₊ its singular set, no point of the lines regular in fact; DEC-370 (delegated, two readers) records the space and the structure. L.1429 stays with the author (OQ-179, OQ-187).
+- (g, s) = (1, 1): the marked manifolds over one linear part are a plane, by the translation parts. Theorem G of the 3+1 notes, the outcome column, in the scaffold: the relation (N) is not needed for it.
+- no row closes: btz 45 of 53, bbs 55 of 68. No closer target is ready: next, plan.
+- waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 98b45c41
