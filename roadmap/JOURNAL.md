@@ -3514,3 +3514,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 95474c2f
+
+## 2026-12-29 12:59 · wave of 3, and a plan · T-btz-egezero-abs-max, T-btz-abs-max-e0-printed, T-btz-egezero-curve-spear
+- btzprop:abs_max (l.1078) and btzcor:abs_max (l.1083, DEC-368) marked, two audits A for each. Closure of btz **42 of 53**; bbs 55 of 68. l.913: false as printed, true with the added words, both theorems; the row waits on OQ-222, rewritten.
+- plan (lean-gx/campaign/T-btz-headline-repr/PLAN.md): a route to the surjectivity (l.1250) without the ideal triangulation, 11 steps that do not wait on the author; a Cauchy-compact instance with a BTZ line at step 7. New question OQ-224: the two spaces of the main theorem.
+- in progress: T-btz-egezero-reg-complete (audits), T-btz-cauchy-spear-m0 (audit), T-btz-surj-cusp-fill, T-btz-surj-cusp-tube.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 220021fb
