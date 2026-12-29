@@ -3432,3 +3432,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - in progress: five rows of benzecri (OQ-160 (f)), two readers A; the final texts.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: b7298215
+
+## 2026-12-29 05:41 · T-bz-c3-oq160-forms, T-bz-c3-contact-nd
+- five rows of Benzécri's Chapter 3 marked: closure of benzecri 148 → **153 of 155**. DEC-356 (delegated) settles OQ-160 (f); for « mis en dualité » the reading is the weakest hypothesis under which Prop. 1 holds, a theorem. Two readers, five A. Left: § 3 Prop. 11 and § 6 Prop. 2, without Lean.
+- closure: bbs 55 of 68, btz 8 of 53, benzecri 153 of 155.
+- gates: lean-benzecri ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 8ba710b0
