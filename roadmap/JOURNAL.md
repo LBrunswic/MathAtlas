@@ -3546,3 +3546,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 957fa15b
+
+## 2026-12-29 14:59 · wave of 5 · T-btz-surj-fill-cauchy, T-btz-cauchy-compact-instance, T-btz-surj-signed-count, T-btz-surj-cusp-orbits, T-btz-surj-cusp-cover
+- steps 6 to 9 of the route to btzprop:surjective (l.1250); a Cauchy-compact E₀-manifold with six BTZ lines, the first in the library, for which l.1048, l.1078, l.1083 and l.1274 hold at once. Each file read by one who did not write it. No row closes: btz 45 of 53, bbs 55 of 68.
+- all the c_j of an admissible representation turn in one sense, a theorem: the admissible representations are exactly two copies, OQ-224 completed.
+- 27 corrections of docstrings of strict files, postponed since the morning, applied; full rebuild green.
+- started: T-btz-surj-potential (step 10, compiled as a draft), T-btz-surj-construct (step 11).
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 8c2c909d
