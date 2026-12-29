@@ -13475,3 +13475,131 @@ In `lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md`, with the same conditions: 
 - **§ 3:** T-bbs-three-lines-ccc.
 - **§ 4:** a second reader of [cpt], Definitions 3.1 and 7.15; T-btz-countable-lines.
 - **§ 5:** the two btz targets. *Refuted* by an injective `φ` on a punctured box with `β ≠ α`.
+
+## N77 (2026-12-29) — btz, the 37 open rows one by one: eight more are printed for `𝔼₀` or for no manifold at all, and wait on T-btz-scope only by an old note; every other row can be proved as printed; the surgery of § 2 and of § 5.4 needs no smoothing and no estimate over the spears, two lines of algebra compiled; a route for `bluntSpear_subset_M0`; Barbot's Remark 4.19 need not be cited; for `s = 0` the headline is false, by hand; bbs: no row can move without the author
+
+*The planner's entry (planning run of 2026-12-29, papers/btz; a few lines on BBS).
+**[q]** quotes `papers/btz/legacy/labeled/BTZ_1.tex`. **[l]** is in the strict library of lean-gx or of lean-causal at `HEAD` 4efad554. **[r]** is argued by hand, **[c]** is conjectured, sizes included. **[k]** was compiled by the planner outside the repository, 0 `sorry`, standard axioms, and is not audited (`/tmp/tmp.gkGExVEHin/K.lean`, 22 lines, sha256 `0fa50a09…`). No OQ row is decided here, no earlier entry is edited. « The bump » is T-gx-causal-pin-bump-glues.*
+
+### § 1. BBS
+
+55 of 68. The 13 open rows wait on the author, each one: nine on OQ-179 (l.1240, 1299, 1474, 1493, 2046, 2056, 2160, 2175, 2231), two on OQ-211 (l.3031, 3042), one on OQ-212 (l.1393), one on OQ-216 (l.1832). Read again in the curation and against N76 § 2: nothing has changed since, no Lean is missing on the answers recommended, and no row can move without an answer.
+
+### § 2. Eight rows that do not mention `𝔼_{≥0}`
+
+As the six of § 2.1 before them. **[q]**
+- l.1083 `btzcor:abs_max`: « Let M be a globally hyperbolic Cauchy-compact `𝔼₀`-manifold ».
+- l.1153 `btzprop:holonomy_…`: « The holonomy of a globally hyperbolic Cauchy-compact `𝔼₀`-manifold is admissible »; l.1172 `btzprop:hol_map`, l.1250 `btzprop:surjective`: `M_{g,s}(𝔼₀)`.
+- l.1274 `btzcor:common_reg`: « Let M, N be globally hyperbolic Cauchy-maximal Cauchy-compact `𝔼₀`-manifolds ».
+- l.291 `btzthm:princ_intro`, l.1648 `btzthm:princ`: « The deformation space of globally hyperbolic Cauchy-maximal `𝔼₀`-manifolds ».
+- l.1166 `btzprop:mr_mr`: representations and Teichmüller space, no singular manifold.
+
+Their curated « T-btz-scope » is false. What keeps the first four from closing is another thing: the Lean is about the charted class (`ChartedSpace E0Y M` with `e0Groupoid`, relations `GX.E0CBG.CE`), not about « singular `𝔼`-manifold all of whose singular points have type 0 » (l.261–273), and nothing compares the two. T-btz-e0-class does it, or the direct proofs for `𝔼_{≥0}` make it useless for the row.
+
+### § 3. The 37 rows
+
+« scope » in the last column says whether the row waits on T-btz-scope in truth. It never does.
+
+| row | printed statement | proved | missing | waits on |
+|---|---|---|---|---|
+| l.291 `princ_intro`, l.1648 `princ` | deformation space `≅ T𝒯_{g,s}` | [l] both injectivities have their Lean (§ 6) | the spaces; surjectivity; the assembly | the author: T-btz-headline-repr, and `s ≥ 1` (§ 6). Scope: no, printed for `𝔼₀` |
+| l.323 def BTZ-extension | `ι` an a.e. morphism and an embedding, complement of type 0; no global hyperbolicity | [l] `GX.IsBTZEmbedding` for the charted class; `GX.EGeZeroBridge.IsBTZEmbedding` asks global hyperbolicity | the printed definition | nothing. Scope: old note; OQ-142 (a), (c) have no object when the printed a.e. morphisms are used, (b) is l.261, (d) is as printed |
+| l.331, l.1269, l.1528 the maximal BTZ-extension | existence, uniqueness | [l] `Causal.SingularComponents.exists_btzMax`, and the dictionary | the bump, then a file already written | the bump |
+| l.339, l.1582 Cauchy-completeness, (i) ⇔ (ii) ⇔ (iii) | every `𝔼_{≥0}`-manifold | [l] for the charted `𝔼₀` class (iii) ⇒ (ii) ⇒ (i) | § 5: Steps 1 and 2; then massive lines | our work. T-btz-cauchy-regularity has no object if « Cauchy-complete » is l.227 on both sides (§ 4) |
+| l.385 `indeed_group_isometries` | | all, `α ≠ 2π` | nothing | the author, OQ-220 |
+| l.535 `past_BTZ` | | all, with `reg_{>0}(c)` | nothing | the author, OQ-221 |
+| l.611 def spear | an isomorphism onto `J⁺(φ(p)) ∩ {r ≤ R}`; its boundary | [l] `GX.E0Spear.IsSpearNbhd`, charted class | the same for `IsSpacetime` | nothing: the wrong head and shaft of l.616–617 were corrected by the author, DEC-116 (c) |
+| l.621 def blunt spear | in an `𝔼_{>0}`-manifold | [l] `GX.E0BluntSpear.IsBluntSpearNbhd` | the same | nothing: `𝒰*` is `reg_{>0}(𝒰)` by l.596's star, so `𝒰` itself, `M*` having no BTZ point |
+| l.635 `tube` | Cauchy-maximal ⇒ a spear at each BTZ point | [l] `lem_tube_e0`, charted class | massive particles elsewhere in `M` | our work (§ 5) |
+| l.685 `add_BTZ_param` | the trace of `Σ` is a graph over the disc | [l] `lem_add_BTZ_param_line_e0` | the same for `IsSpacetime`; « smooth » where `Σ` is | our work. « Smooth » for a topological `Σ`: DEC-125 (c), the author |
+| l.693 `blunt_spear_neighborhood` | the same in an `𝔼_{>0}`-manifold | [l] `lem_blunt_spear` for flat manifolds, `lem_blunt_spear_of_inextensible` | massive particles: the two null rays have no end at a massive point either | our work; OQ-143 (b), (c) are ruled by DEC-116 (c), DEC-125 (c); (d), (e) are remarks on proofs |
+| l.913 `curve_spear` | components satisfy the hypotheses | [l] `isSpearArc_of_inextensible` | the same for every line | the author, one word (§ 8): false for a component that stays in the shaft |
+| l.941 `extension_hausdorff` | `M₁ ⊔_{M₀} M₂` is Hausdorff | [l] `lem_extension_hausdorff`, `M₂` flat, `M₀ = Reg M₁` | the general case; the holonomy step is `GX.IsomStrong.btzprop_isom_strong` now | the bump |
+| l.994 remark | convex image ⇒ globally hyperbolic | [l] abstract, open-set form | the printed map | the bump |
+| l.999 `BTZext_caus_conv` | (a), (b) | [l] abstract, open-set form | the printed map | the bump |
+| l.1026, l.1038 a BTZ-extension is causal | | [l] all but the closed BTZ line; `exists_period`, `exists_flow_radius` in lean-causal | one lemma | the bump |
+| l.1048 `cauchy_abs_max` | Cauchy-maximal ⇔ `𝔼_A`-maximal | [l] for the charted class; its proof is abstract | the same with `IsSpacetime` | the bump. Connected `M` and `N`: l.1056, and DEC-125 (e). **[r]** without it the statement fails for every `M`: `M ↪ M ⊔ M` is not onto |
+| l.1078 `abs_max` | `reg_{>0}(M)` complete and `𝔼_{A*}`-maximal | [l] `prop_abs_max_C1_spear`, charted class | l.635, l.685, l.941, l.1048 for `𝔼_A`; the cusps | our work |
+| l.1083 `cor:abs_max` | the same, `A = {0}` | [l] `cor_abs_max_C1_spear`; its Cauchy surface is only Lipschitz | the class; a smooth `Σ*` (§ 4) | our work, before l.1078. Scope: no |
+| l.1153 holonomy | admissible | [l] `btzprop_holonomy_e0_of_euler`, no cited input | the class; the marking as data | l.1139 defines « admissible » for a marked representation: the marking is a definition, for the master. Scope: no; T `𝒯_{g,s}` is not in the row |
+| l.1166 `mr_mr` | `T𝒯_{g,s}` ≅ classes of admissible representations | – | Teichmüller space | the author, T-btz-headline-repr. A named cited input is the only way if `𝒯_{g,s}` is a smooth manifold (§ 6) |
+| l.1172 `hol_map` | well defined | the holonomy | the spaces | the same |
+| l.1250 `surjective` | | – | the polyhedra of l.1188–1248 | our work, then the same |
+| l.1274 `common_reg` | `reg M ≃ reg N ⇒ M ≃ N` | [l] `common_reg_either`, charted class, connected | l.1048 gives BTZ-maximal; then the uniqueness half of l.1528 | the bump. OQ-152 (a): both readings are proved and agree. Scope: no |
+| l.1302, 1317, 1332, 1381, 1397, the definitions of § 5 | | [l] the six structures of `GX/BTZ/Embeddings.lean`, charted class | the same over the printed l.323 | nothing |
+| l.1341 `pgcd` | a maximal common sub-extension | [l] charted class, connected | § 5, the short proof | the bump. OQ-146 is about l.1352–1353, in the proof |
+| l.1415 `ppcm` | the minimal common over-extension | [l] charted class, `M₁` connected | the same | the bump. OQ-148 is about the proof; OQ-149: both readings of « minimal » are to be proved |
+| l.1566 `reg_complete` | `reg_{>0}(M)` maximal and complete | [l] charted class | the pieces of l.1078, infinitely many lines | our work |
+
+So 8 of the 37 rows wait on the author: three for one symbol or one hypothesis (l.385, 535, 913), five for a representation (l.291, 1648, 1166, 1172, 1250). The other 29 are ours.
+
+### § 4. The surgery needs no smoothing
+
+`δ(∂_r τ, ∂_θ τ, r) = 1 − 2∂_r τ − (∂_θ τ/r)²` (l.750), [l] `GX.E0Surgery.spacelikeDelta`.
+
+**The cusp.** Let `τ_Σ` be the trace of a space-like `Σ` in a spear and `g` a function of `r` alone, smooth, `g′ ≤ 0`, `g = 0` for `r ≥ R/2`, `g = 1/r` near 0. Take `τ* = τ_Σ + g`. **[k]** `cusp_delta`: `δ* = δ_Σ − 2g′`. So `τ*` is space-like with no hypothesis on the rim, agrees with `τ_Σ` for `r ≥ R/2`, and is as smooth as `τ_Σ` off the axis. **[k]** `cusp_metric`: the metric of the graph of `τ*` is at least that of `τ_Σ`. Therefore **[r]**:
+- *`Σ*` is smooth if `Σ` is.* The printed construction (l.1090–1093, by `lem:curve_extension` (ii)) gives a surface with a crease along each circle, and l.227 asks « a smooth spacelike Cauchy-surface »; l.1085 and l.1569 conclude « Cauchy-complete ». This gap of the text is filled.
+- *Completeness is immediate, for any number of spears.* The vertical projection `Σ* → Σ` does not increase lengths. A Cauchy sequence of `Σ*` projects to one of `Σ`, which converges to some `z ∈ Σ`; if `z` is not on an axis, the sequence converges in `Σ*`; if it is, the lengths are infinite near it, `δ* ≥ 1/r²`. No summable radii, no comparison of rim arcs, no surgery of paths: what `RegCompleteLength`, `LengthCompare` and `RegCompleteTail` do in 1665 lines is not needed for the general case.
+- *`Σ*` is a Cauchy surface of `reg_{>0}(M)`, with a short proof.* Let `B` be the set of the points strictly below `Σ`, or in a spear and strictly below `τ*`. Going to the past from a point of `B` above `Σ`, one stays in the same spear while above `Σ` (one leaves a spear by its head, which is below `Σ`), and the height above `τ*` decreases strictly: so `B` is a past set. An inextensible curve of `reg_{>0}(M)` enters `B` to the past: it goes below `Σ`, or it ends at a BTZ point `a` and `τ* → +∞` there. It leaves `B` to the future: otherwise its end stays in `{r₀ ≤ r ≤ R, τ_Σ ≤ τ ≤ τ*}`, compact, against `Causal.Causality.Inextensible.forall_notMem_of_isCompact`.
+
+**The cap** (l.1609, « replacing pieces […] by a compact piece »). Let `τ₀ → +∞` be the trace of `Σ₀`. Take `φ` smooth, `0 ≤ φ′ ≤ 1`, `φ(s) = s` for `s ≤ c`, constant for `s ≥ c + 1`, with `c` above `τ₀` on the rim, and `τ₁ = φ ∘ τ₀`. **[k]** `cap_delta`: `δ > 0` for `(aτ_r, aτ_θ)`, `0 ≤ a ≤ 1`, as soon as it is for `(τ_r, τ_θ)`. So `τ₁` is space-like, smooth, constant near the axis, and equal to `τ₀` near the rim.
+
+**T-btz-cauchy-regularity.** It asks whether (iii) is to have a Lipschitz or a C¹ surface, because « Σ₀ is only Lipschitz » and the library cannot smooth it. With l.227 as printed, (i) gives a smooth `Σ₀`, and the cap gives a smooth `Σ₁`: nothing to choose. My opinion: the question can be withdrawn once T-btz-cusp-and-cap is audited.
+
+*Would be refuted* by an error in the reading of `graphQuad` as the printed metric (l.756; it is certified in btzlem:surface_causal).
+
+### § 5. Routes
+
+**pgcd and ppcm [r].** Let `ι : M₀ → E` be the maximal BTZ-extension. The maximal BTZ-extension of `M_i` is one of `M₀`, so it is `E` over `M₀`: this gives `e_i : M_i → E` over `M₀`. Their images are open, and are future sets ([l] `Causal.SingularCBG.mem_range_of_le`). `M₁ ∧ M₂` is `e₁(M₁) ∩ e₂(M₂)`, `M₁ ∨ M₂` is `e₁(M₁) ∪ e₂(M₂)`: a future set is causally convex, so both are globally hyperbolic (l.994). A common sub-extension, globally hyperbolic or not, maps to `E` in two ways which agree on the dense image of `M₀`, so into the intersection. A globally hyperbolic common over-extension `Y` has `E` as its maximal extension, so its image contains the union. No gluing, no Hausdorff question; the points of the text on `C` are not needed. Not the printed proof, and the row has to say it.
+
+**l.635 with massive particles [r].** One lemma would give it from the strict `𝔼₀` theory: *if `M` is Cauchy-maximal, `Σ` a Cauchy surface, `U ⊂ Σ` open, `D(U) = GX.E0AbsMax.cauchyDomain C Σ U`, and `D(U) → N` a Cauchy embedding, then `M ⊔_{D(U)} N` is a Cauchy extension of `M`*; so `D(U)` is Cauchy-maximal. For `U` a small disc around `Σ ∩ Δ`, without massive point, `D(U)` is an `𝔼₀`-manifold, to which `lem_tube_e0` applies by T-btz-e0-class. The point to settle first is that the space glued is Hausdorff. If it is not short, the printed gluing (l.643–667) with `Causal.SingularRigid.exists_massGlue`, `M₂ = (M ∖ J⁺(Π)) ⊔ 𝒮`.
+
+**l.1601–1604, `bluntSpear_subset_M0` [r].** The evidence of T-btz-cauchy-spear-m0 asks for a route. `M₀ = reg_{>0}(M₁)`, `Σ₀` its Cauchy surface, `p ∈ Δ ∩ M₁`, `𝒮` a spear of `M₂` whose vertex is in `Δ ∩ M₁`, below `p`.
+1. *`M₁` is causally convex in `M₂`* ([l] `causallyConvexIn_range`), so an inextensible causal curve of `M₂` meets `M₀` in one piece at most, and this piece meets `Σ₀` exactly once.
+2. *Near `p`, the regular points are below `Σ₀`, or `Σ₀` comes near the axis.* If `y` near `p` is above `Σ₀`, the radial null ray going down from `y` to the axis ends at a point of `Δ ∩ M₁`: it is inextensible in `M₀`, so it crosses `Σ₀` near the axis, at some `(t₁, r₁)`, `r₁` as small as one wants.
+3. *The trace is a graph.* In both cases the vertical line at `(r, θ)`, `r` small, is in `M₀` near the height of `p`, is inextensible in `M₂` to the future, and so crosses `Σ₀` once, at a height `t(r, θ)` which is bounded below as `r → 0`: by [l] `GX.E0BluntSpear.le_of_small_rad` and because `Σ₀` is acausal.
+4. *`t → +∞`*, `Σ₀` being complete: `lem:surface_complete` (ii), its form with a chart being `GX.E0TraceComplete.trace_tendsto_atTop_of_isCauchyComplete`, whose hypothesis « the whole blunt spear is in `M₀` » has to be weakened to « the part on and below the graph ». This last point is the only new analysis.
+5. *`V = M₀ ∪ reg(Int 𝒮_ρ)` is a Cauchy extension of `M₀`.* A past curve from a point of `𝒮_ρ` above the graph ends on the axis, where `t = +∞`, or leaves by the head, below the graph: it crosses `Σ₀`. So `V = M₀`.
+The blunt spear lemma is not applied to `Σ₀` before `reg(𝒮) ⊂ M₀` is known: this answers OQ-143 (e). Without completeness step 4 fails, as it must: [l] `Causal.SingularBTZExample`, `exM₁` is Cauchy-maximal and `exM₂` is not.
+
+### § 6. The cited theorems
+
+- **Richards** (l.1542): not needed, [l] in two ways.
+- **Barbot 2004.** Linear part discrete and faithful, tangent translation (l.1149–1150): theorems, [l]. *Remark 4.19* (l.1653, « the holonomy map is injective »): **no cited input needed [r]**. [l] `GX.btz_uniformization_regFuture` gives `Reg M ≃ ρ(Γ)∖Ω⁺(Λ(ρ))`, a space made from `ρ(Γ)` alone; two manifolds with the same holonomy have isometric regular parts, and `GX.BTZCommonRegIso.common_reg_of_isometry` gives `M ≃ N`. T-btz-hol-injective.
+- **Mess**: l.238–253 only, in no row.
+- **Goldman, Troyanov–Hulin** (l.1166): with `𝒯_{g,s}` the usual smooth manifold, a named cited input is the only way, a Teichmüller layer being out of reach. If `𝒯_{g,s}` is taken to be the classes of discrete faithful `ρ_L` with parabolic `ρ_L(c_i)` (l.1159), and `T𝒯_{g,s}` the pairs `(ρ_L, τ)` with `τ` a tangent cocycle (l.1161–1164), the proposition is linear algebra and has no citation; what is then not certified is that this set is the tangent bundle.
+- **Geroch, Choquet-Bruhat–Geroch, Bernard–Suhr** (l.559–571): theorems of lean-causal; for the words of l.224, OQ-202 and DEC-358.
+- *The ideal triangulation* of l.1190: data, or a cited input, unless the construction is started from a fundamental domain.
+
+**`s = 0` [r].** L.291 and l.1648 allow it (`2 − 2g − s < 0`); l.1181 adds « we assume `s > 0` » for the surjectivity. For `s = 0` the map is not injective. Take `ρ` linear, discrete, faithful and cocompact on the hyperbolic plane: `ρ∖I⁺(0)` and `ρ∖I⁻(0)` are globally hyperbolic, Cauchy-maximal, Cauchy-compact, with the same holonomy; the first is complete to the future and not to the past, the second the reverse, so they are not isomorphic by a map that keeps the time orientation. [l] the two cases are in `GX.btz_uniformization_reg`, `Ω⁺` or `Ω⁻`; a BTZ line excludes the second. The hypothesis `s ≥ 1` is missing.
+
+### § 7. For the master: old notes to correct
+
+Curation of papers/btz, `blocked_on`:
+- drop « T-btz-scope » from the eight rows of § 2 and put: l.1083 T-btz-abs-max-e0-printed; l.1153 T-btz-holonomy-printed; l.1274 T-btz-common-reg-printed; l.1172, 1250, 291, 1648, 1166 T-btz-headline-repr and their targets;
+- for the others « T-btz-scope […] the Lean is for `𝔼₀`-manifolds only » becomes the target of § 9 that carries the row;
+- the notes of l.999, l.994, l.1026, l.1038 « closed for `𝔼₀`-manifolds »: the lemmas are abstract since GX.EGeZeroCausality.singularFlatAxioms, in open-set form.
+
+**T-btz-scope, my opinion:** withdraw it. The question was « bring the `𝔼_α` into lean-gx, or `𝔼₀` only »: they are in. The answer « `𝔼₀` only » could certify no row, a narrower statement being no anchor; the answer « as printed » is what the plan does, and I found no row for which the printed generality is false or out of reach. It costs about seven dispatches, for l.635, 685, 693, 1078, 1566, 1582, and nothing for the rest **[c]**. In effect it is answered by proof: 7 of the 16 closed rows are stated for every `α` or for `𝔼_{≥0}`, and 19 more will be after the first three waves.
+
+### § 8. Questions that are the author's
+
+Beside OQ-220 and OQ-221:
+1. **l.913.** « […] they are satisfied by the connected components of the intersection of an inextendible causal curve of some `𝔼_{≥0}`-manifold M with some (blunt) spear neighborhood S in M »: may « that meet the interior of S » be added, YES or NO? A curve may touch S along its side only (in `𝔼₀`, the line `r = R`, `θ = 0`). Recommended: YES. (M globally hyperbolic is DEC-125 (d).)
+2. **l.291, l.1648.** May « `s ≥ 1` » be added to the main theorem, YES or NO? For `s = 0` the holonomy does not tell the expanding manifold from the contracting one (§ 6). Recommended: YES.
+3. T-btz-headline-repr, unchanged: a representation, needed by five rows.
+
+### § 9. The targets
+
+Before the bump, each in a new file, independent: T-btz-egezero-definitions (l.323, 1302, 1317, 1332, 1381, 1397), T-btz-egezero-spear-definitions (l.611, 621), T-btz-e0-class, T-btz-cusp-and-cap, T-btz-hol-injective.
+After it: T-btz-max-extension-rows (the master's; l.331, 1269, 1528), T-btz-extension-causality (l.994, 999, 1026, 1038), T-btz-egezero-cauchy-abs-max (l.1048), T-btz-egezero-extension-hausdorff (l.941); then T-btz-egezero-pgcd-ppcm (l.1341, 1415), T-btz-common-reg-printed (l.1274).
+Then the spears: T-btz-egezero-add-param (l.685), T-btz-cusp-cauchy, T-btz-abs-max-e0-printed (l.1083), T-btz-holonomy-printed (l.1153), T-btz-egezero-blunt-lemma (l.693), T-btz-egezero-curve-spear (l.913), T-btz-egezero-tube (l.635), T-btz-egezero-abs-max (l.1078), T-btz-egezero-reg-complete (l.1566); and § 5.4 by its four old targets, re-scoped (l.339, 1582).
+
+If all goes as planned: 8 rows before the bump, 9 at the first wave after it with the master's three, 3 more next: btz 16 → 36 of 53 with no answer of the author.
+
+### What would settle this entry
+
+- **§ 3:** the audits of the targets; the table is refuted for a row by a printed clause that its line does not name.
+- **§ 4:** T-btz-cusp-and-cap, then T-btz-cusp-cauchy.
+- **§ 5:** T-btz-egezero-pgcd-ppcm; the Hausdorff point for l.635; for `bluntSpear_subset_M0`, step 4 on a truncated blunt spear.
+- **§ 6:** T-btz-hol-injective; for `s = 0`, the two quotients of a Fuchsian group in Lean, if the answer is contested.

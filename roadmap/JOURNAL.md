@@ -3461,3 +3461,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220, OQ-221.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: fb67d873
+
+## 2026-12-29 08:23 · plan, and a wave of 3 started
+- planning run: the 37 open rows of btz one by one (NOTES-3+1.md, N77). 29 need nothing from the author; 8 do (OQ-220, OQ-221, OQ-222, OQ-223, T-btz-headline-repr). T-btz-scope is no longer needed by any row; to be withdrawn when the curation is corrected at the next merge. bbs: no row moves without the author.
+- new questions: OQ-222 (l.913, « that meet Int(S) »), OQ-223 (main theorem, s ≥ 1).
+- started, new files, beside the bump, which works in a scratch copy: T-btz-egezero-definitions, T-btz-egezero-spear-definitions, T-btz-cusp-and-cap.
+- gates: registers ✓, roadmap ✓, atlas ✓.
