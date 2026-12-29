@@ -3387,3 +3387,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - T-bbs-s6-max-unique and T-bbs-s6-clause-cauchy: proved; the second paragraph of the uniqueness remark (l.2773-2779) has a complete proof, one of the last two audits in; OQ-214 will be reworded.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 50a32237
+
+## 2026-12-29 02:11 · T-bbs-s6-max-glue, T-bbs-s6-max-unique, T-bbs-s6-clause-cauchy
+- all closed, one dispatch each: the second paragraph of the uniqueness remark (l.2773-2779) is proved: with no new interaction there is a greatest globally hyperbolic extension, maximal and unique; the clause at the interactions is derived from the Cauchy surface. Five audits, minor. The row stays partial for its first paragraph; OQ-214 is reworded, YES certifies both paragraphs; the prepared answers still give 66 of 66.
+- T-btz-isom-family: proved, two audits, A for the three rows; two will be marked, the third (« α ≠ 2π » to be added at l.386 of btz) becomes a question to the author. In reconciliation.
+- closure: bbs 52 of 68, btz 4 of 53, benzecri 148 of 155.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 84590a80
