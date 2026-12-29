@@ -60,8 +60,8 @@ one. The tubes are a locally finite family; one takes them one after the other.
 
 ## SCOPE (disclosed)
 
-* **(a) Continuous**, for the time function of `M*`, is not printed; without it the sentence is false, by hand: SCOPE (a) of
-  `GX.TimeAcrossLines`.
+* **(a) Continuous**, for the time function of `M*`, is not printed; without it the sentence is false:
+  `GX.ContinuousNeeded.slitAdS_singstable_continuous_needed`.
 * **(b) The structure** is that of `GX.ParticleAtlas`, `(t, ζ)` about the lines, `t` the static time. It is a choice, to be
   ruled with the mark of the row: for `θ < 2π` the printed coordinates, centred at every point of a line, are not a
   differentiable atlas (l.2312–2313, l.2404), see below. Near the lines `T` is a function of `t` alone, so

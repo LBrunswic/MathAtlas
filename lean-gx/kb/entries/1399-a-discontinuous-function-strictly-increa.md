@@ -1,0 +1,7 @@
+---
+id: 1399
+title: A discontinuous function strictly increasing along every causal curve on a spacetime that is not stably causal: two opposite slits, GX.ContinuousNeeded.slitCylinder_continuous_needed, slitAdS_singstable_continuous_needed
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-s6-continuous-needed. GX/Lorentz/ContinuousNeeded.lean. A cylinder in t with two slits that no causal curve can pass one after the other has a function that increases strictly along the causal curves and no continuous one; it is the edge of stable causality, and shows that « continuous » is needed in « time function ». The function is t plus a constant that jumps on a light-like line. Three tools. (1) A strict increase along causal curves is local even for a function that is not continuous: LorentzMetric.eq_or_rel_of_locally with R a b := F a < F b. (2) On an open set U of a normed space W the differential of the inclusion is the identity (hasMFDerivAt_incl), so a metric, a vector field, a C¹ arc of U can be given by formulas in W; contMDiff_pullback_var is contMDiff_pullback for a form that varies with the point. (3) An open set of the quadric AdS₃ is enough for such an example, in the coordinates (8θ/π, 8 arctan|y|/π − 2), without a quotient: ũAdS₃ is conformal to −dθ² plus the hemisphere, and arctan|y| is 1-Lipschitz there (abs_adsPlane_le). IncreasesAlong and IncreasesFor are the time functions of record without « continuous »; they are not notions of record (DEC-340 (a)).

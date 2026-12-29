@@ -467,6 +467,7 @@ import GX.Lorentz.TimeSmoothLines
 import GX.Lorentz.ExponentAtlas
 import GX.Lorentz.SingularDomination
 import GX.Lorentz.RegularMetric
+import GX.Lorentz.ContinuousNeeded
 import GX.Lorentz.SplittingSmooth
 import GX.Lorentz.HSTorusPillow
 import GX.Lorentz.HSTorusPillowApex
@@ -478,6 +479,7 @@ import GX.BBS.CollisionCauchy
 import GX.BBS.InteractionExtension
 import GX.BBS.InteractionMaximal
 import GX.BBS.InteractionClauseCauchy
+import GX.BBS.InteractionMaximalInstance
 import GX.BBS.SurgerySlab
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair

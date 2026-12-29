@@ -58,7 +58,8 @@ strict near `z`; the sum of countably many steps is the time function.
 ## SCOPE (disclosed)
 
 * **(a) Continuous** is not printed at l.2375–2376. It is asked on `M*`, which is a hypothesis more in one direction, and
-  proved on `M`. Without it the sentence is false, by hand. Let `M` be the points of `(−dt² + dx² + dy²)/y²`, `y > 0`, `t` of
+  proved on `M`. Without it the sentence is false: `GX.ContinuousNeeded.slitAdS_singstable_continuous_needed`, on an
+  open set of `AdS₃`. Another example, by hand but for `slitCylinder_continuous_needed` there: let `M` be the points of `(−dt² + dx² + dy²)/y²`, `y > 0`, `t` of
   period 4, less `{t = 0, x ≤ 1}` and `{t = 2, x ≥ −1}`: AdS, no line, so `M* = M`. A causal curve cannot cross
   `t = 0` and `t = 2` one after the other; so `M` is strongly causal, and the volume of the past, for a finite measure,
   increases strictly. A continuous `T` would be constant along the null segment from `(1, 0, y)` to `(3/2, −1/2, y)`.

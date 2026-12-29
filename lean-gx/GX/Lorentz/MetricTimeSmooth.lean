@@ -72,8 +72,8 @@ the derivatives in countably many charts.
 * **(b) Time orientation.** By hand it does not follow from « stably causal »: the quotient of the plane `dx² − dt²` by
   `(t, x) ↦ (−t, x + 1)` is stably causal and has none; « future oriented » has no meaning there. That `X` be oriented
   (l.497) is not used.
-* **(c) Continuous.** If time functions may be discontinuous, the first sentence is false, by hand:
-  `GX/Lorentz/TimeAcrossLines.lean`, SCOPE (a), an AdS spacetime.
+* **(c) Continuous.** If time functions may be discontinuous, the two sentences are false:
+  `GX.ContinuousNeeded.slitCylinder_continuous_needed`, `slitAdS_stabletime_continuous_needed`.
 * **(d) The curves.** The class has the piecewise `C¹` future causal curves (`isCausalCurveOn_of_locally`), so `S` increases
   strictly along these. In « time function ⇒ » a large class is, in form, a hypothesis more. It is none: a continuous `T`
   that is strict along the `C¹` causal arcs is a time function here, `isTimeFunction_iff_arcs`

@@ -1,0 +1,124 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s6-continuous-needed",
+ "files": [
+  "scaffold/GXScaffold/BBS/ContinuousNeeded.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/ContinuousNeeded.lean": "34021db387a845982689d690a4e72ffad231e93d8ff6f42e3b8db0705cf7bfec"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": "lake env lean -DwarningAsError=true on the file; lake build of the module; a copy renamed by the graduation rules compiled, #print axioms on the four principal declarations",
+ "labels": [
+  {
+   "label": "bbsthm:stabletime",
+   "tex_lines": [
+    2394,
+    2398
+   ],
+   "status": "counterexample to the printed words of l.2375-2376; the row itself is unchanged",
+   "marked": false,
+   "decls": [
+    "GX.ContinuousNeeded.slitCylinder_continuous_needed",
+    "GX.ContinuousNeeded.slitMetric_polar",
+    "GX.ContinuousNeeded.polar_mem_iff",
+    "GX.ContinuousNeeded.polar_eq_iff",
+    "GX.ContinuousNeeded.polar_arg",
+    "GX.ContinuousNeeded.slitTime_increasesAlong",
+    "GX.ContinuousNeeded.slitMetric_no_isTimeFunction",
+    "GX.ContinuousNeeded.slitMetric_isStablyCausal_false",
+    "GX.ContinuousNeeded.isTimeFunction_iff_increasesAlong",
+    "GX.ContinuousNeeded.slitAdS_stabletime_continuous_needed"
+   ],
+   "hypotheses": [
+    {
+     "paper": "a map T : M -> R strictly increasing along any future oriented causal curve (l.2375-2376)",
+     "here": "same",
+     "note": "IncreasesAlong: the clause of LorentzMetric.IsTimeFunction without Continuous (Iff.rfl); between two parameters where the curve is not constant, DEC-340 (a)"
+    },
+    {
+     "paper": "Lorentzian manifold (M, g), time oriented (l.497)",
+     "here": "same",
+     "note": "slitMetric, C-infinity, on an open set of C x R; slitField = d/dt, C-infinity"
+    },
+    {
+     "paper": "stably causal",
+     "here": "same",
+     "note": "LorentzMetric.IsStablyCausal"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2375-2376 with l.2395-2398: the finding by hand is right, and is now a theorem on the same example. It should also say that « As in the regular case » (l.2375) and « the usual notions of causality » (l.2267–2268) may be taken to point to the usual, continuous, notion: with « continuous » left out, « admits a time function if and only if stably causal » is false, and so is « when a time function exists, there is a smooth one ». The words « (by hand, not in Lean) » can go. The other finding of the row (« time oriented », l.2395) is not touched and stays by hand."
+   ],
+   "questions": []
+  },
+  {
+   "label": "bbslem:singstable",
+   "tex_lines": [
+    2422,
+    2427
+   ],
+   "status": "counterexample to the printed words of l.2375-2376; the row itself is unchanged",
+   "marked": false,
+   "decls": [
+    "GX.ContinuousNeeded.slitAdS_singstable_continuous_needed",
+    "GX.ContinuousNeeded.slitAdS_stabletime_continuous_needed",
+    "GX.ContinuousNeeded.slitStructure_increasesFor",
+    "GX.ContinuousNeeded.slitStructure_no_isTimeFunctionFor",
+    "GX.ContinuousNeeded.adsCover_mem_slitAdS",
+    "GX.ContinuousNeeded.isTimeFunctionFor_iff_increasesFor"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M singular AdS manifold, massive particles only (l.2276-2277)",
+     "here": "same",
+     "note": "slitStructure, IsParticleStructure, Hausdorff, second countable; no line, so M* = M"
+    },
+    {
+     "paper": "M*, smooth time function on M",
+     "here": "same",
+     "note": "regOpens; smoothStructureB ofRecord, DEC-345, DEC-346"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.2375-2376 with l.2425-2426: the finding by hand is right. It is compiled on ANOTHER AdS spacetime, an open set of the quadric AdS_3 itself: AdS_3 less {x0 t = 0, |y| <= 1 + sqrt 2} and {x0^2 = t^2, |y| >= sqrt 2 - 1}. For the example of the finding, t of period 4, the metric (-dt^2+dx^2+dy^2)/y^2 is compiled but not that it has curvature -1, which stays by hand. The first sentence of the lemma holds in the example, both sides being false."
+   ],
+   "questions": []
+  }
+ ],
+ "instances": [
+  "slitCylinder: every clause of slitCylinder_continuous_needed at once",
+  "slitAdS: T2, second countable, no line, every clause at once"
+ ],
+ "not_proved": [
+  "curvature -1 of (-dt^2+dx^2+dy^2)/y^2 (by hand, SCOPE (a))",
+  "that the two spacetimes are connected (by hand, SCOPE (b))",
+  "that the volume of the past increases strictly on them (a remark of the finding, not used)"
+ ],
+ "consumers": [
+  "papers/bbs/certificate/curation.toml, rows bbsthm:stabletime and bbslem:singstable: replace « by hand, not in Lean » in the finding on « continuous » by the names above",
+  "GX/Lorentz/TimeAcrossLines.lean, SCOPE (a): « Without it the sentence is false, by hand » can cite slitAdS_singstable_continuous_needed",
+  "DEC-342 (d): « « Continuous » is needed there, by hand » is now a theorem; the choices are not changed"
+ ],
+ "extra_decls": [
+  "GX.ContinuousNeeded.contMDiff_pullback_var",
+  "GX.ContinuousNeeded.hasMFDerivAt_incl",
+  "GX.ContinuousNeeded.contMDiffOn_of_incl",
+  "GX.ContinuousNeeded.timeF_local",
+  "GX.ContinuousNeeded.no_continuous"
+ ],
+ "kb_proposals": [
+  "On an open set U of a normed space W, the differential of the inclusion is the identity of W (hasMFDerivAt_incl): a metric, a vector field or a C^1 arc of U can be given by its formula in W; contMDiff_pullback_var gives the smoothness of the metric.",
+  "A strict increase along causal curves is local even for a function that is not continuous: LorentzMetric.eq_or_rel_of_locally with R a b := F a < F b.",
+  "An open set of the quadric AdS_3 is enough for examples of AdS spacetimes on the edge of stable causality: slits in the coordinates (theta, arctan |y|), without a quotient."
+ ],
+ "notes": "No label marked, no definition of record changed, no ledger row to change of status. Graduation path given by the roadmap: GX/Lorentz/ContinuousNeeded.lean; the namespace is GX.ContinuousNeeded in both places. Imports GX.Lorentz.RegularMetric only."
+}

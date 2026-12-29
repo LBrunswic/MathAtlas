@@ -1,0 +1,7 @@
+---
+id: 1400
+title: A Cauchy surface before a point where no time function is common to the pieces: the frontier of a closed set F such that what follows a point of F is in its interior, then GX.CauchySmoothing.exists_isSmoothCauchySurfaceFor; GX.InteractionMaximalInstance.IsWholeChart.exists_before
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-s6-max-instance. GX/BBS/InteractionMaximalInstance.lean. F is a level {τ ≥ −c} of the time of the outside joined to a cone min((2 + b)t + b, (1 + b)t + b − σ) ≥ 0 about the axis, t the static time of the tube, σ the distance to the axis; in the past cone σ ≤ −t this function depends on t only, and it increases along every causal curve, through the vertex too (grow). The pieces fit because on the rim σ = ρ the points with τ ≤ 0 have t < ρ, by compactness: the points with t ≥ σ are after p (le_of_cone_future). To show are: F closed, what is after F is interior (mem_Fo), and every inextendible curve meets the frontier (meets), by connectedness: a curve that stays on one side can be extended. The frontier is then a topological Cauchy surface of an open past set with particles only, a smooth one is near it, and GX.InteractionMaximal.isCauchySurfaceV_of_part carries it to the spacetime with the interaction. Tools of use elsewhere: extensible_of_compact_on, no imprisonment with a time function on an open part that contains the compact set; isCompact_slab, {a ≤ τ ≤ b} is compact if one Cauchy surface is.

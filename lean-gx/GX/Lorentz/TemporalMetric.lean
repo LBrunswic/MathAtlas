@@ -68,7 +68,7 @@ part of `bbsthm:stabletime` (`colI_v1.tex` l.2394–2398) in the printed notions
   proved. For the time functions it is not needed: strictly increasing along the `C¹` arcs or along this class is the same,
   `isTimeFunction_iff_arcs` (`GX/Lorentz/MetricArcs.lean`). Proved: the arcs, their limits, the velocities. If `g` had no wider metric the condition would be empty;
   `exists_dominates` excludes it for `X` of finite dimension, Hausdorff and σ-compact, `exists_dominates_val` for a `C^∞` field `V`.
-* **(b) Continuous.** Without it the theorem is false, by hand: `GX/Lorentz/TimeAcrossLines.lean`, SCOPE (a).
+* **(b) Continuous.** Without it the theorem is false: `GX.ContinuousNeeded.slitCylinder_continuous_needed`.
 * **(c)** A `C^∞` time function may have `dT(v) = 0` somewhere (`t³` on the line), so « time function, `C^∞` ⇒ stably causal »
   is not proved here; nor is the existence of a smooth one, which is `IsTimeFunction.exists_smooth`
   (`GX/Lorentz/MetricTimeSmooth.lean`). « Stably causal ⇒ time function » is proved in
