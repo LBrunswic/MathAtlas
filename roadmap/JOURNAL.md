@@ -3530,3 +3530,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: f91b3bea
+
+## 2026-12-29 13:47 · wave of 4 · T-btz-surj-kappa-surface, T-btz-surj-domain-quotient, T-btz-surj-cusp-tube, T-btz-surj-cusp-fill
+- steps 2 to 5 of the route to btzprop:surjective (l.1250), each audited once, minor. No row closes: btz 43 of 53, bbs 55 of 68.
+- the theorem of l.1582 and its copy l.339 proved for every E_{≥0}-manifold (T-btz-cauchy-step2-surface, -step2-max, -conservation); one reader A, the other at work. T-btz-surj-peripheral (step 1): audit 1 minor. Both to be merged next.
+- started: T-btz-surj-fill-cauchy (step 6), T-btz-surj-signed-count (step 8).
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: d44021cd
