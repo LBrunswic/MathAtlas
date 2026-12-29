@@ -13367,3 +13367,111 @@ So with both surfaces, which the text presupposes, **the paragraph is a theorem*
   - **Outcome of the first paragraph, 2026-12-29** (T-bbs-s6-max-exists, `GX/BBS/InteractionExists.lean`): the bound on the number of interactions is not needed. Every spacetime with a Cauchy surface, with any interactions, has an extension that is maximal among all the spacetimes with interactions, by Zorn: [l] `GX.InteractionExists.exists_maximal_extension`. The point was the second countability of the union of an uncountable chain. Countably many members contain its regular points; what is left is made of new interactions, isolated, so countably many ([l] `countable_isolated`). So `N₀ = M₁ ∖ J⁻(p)` has two maximal extensions, not isometric over `N₀`: [l] `exists_two_maximal_extensions`. *A new point without a new regular point* **[r]**: the vertex of `e(Σ)`, `Σ` a closed hyperbolic sphere with cone points, has nothing before it, and can be added to `−dt² + cos² t h`, which is maximal without interaction. The other way round, the argument on finitely many interactions stays of use for the second paragraph.
 - **§ 3:** T-bbs-s7-pp-strongly-causal.
 - **§ 4, « continuous »:** T-bbs-s6-continuous-needed. **Outcome, 2026-12-29** (`GX/Lorentz/ContinuousNeeded.lean`): a theorem, with the function of the table, `GX.ContinuousNeeded.slitCylinder_continuous_needed`; and for the lemma, on an open set of the quadric `AdS₃` with eight slits, `slitAdS_singstable_continuous_needed`. With the angle of the period `2π`, two slits are not enough there: `x` would have to vary by more than the diameter `π` of the hemisphere allows. « As in the regular case » (l.2375) may be taken to imply « continuous »; it is an imprecision, not an error.
+
+## N76 (2026-12-29) — the 14 open rows once more: one is certified by both answers to OQ-179 and need not wait; on OQ-211 the answer NO makes the remark and the corollary false, by a slice through a BTZ-like line, half of it compiled; Matschull's pair of massive particles has a route now; [cpt] is read: the theorem of l.1832 is its case D.2, and as printed its uniqueness fails for the link of a single particle; outside BBS, « countably many BTZ lines » needs no theorem of Richards
+
+*The planner's entry (plan of 2026-12-29, BBS, sixty-eighth).
+**[p]** quotes `papers/bbs/legacy/labeled/colI_v1.tex`, **[q]** `papers/btz/legacy/labeled/BTZ_1.tex`. **[l]** is in the strict library of lean-gx at `HEAD` b56a3fe5. **[r]** is argued by hand; **[c]** is conjectured, sizes included; **[k]** was compiled by the planner outside the repository, 0 `sorry`, standard axioms, and is not audited (`/tmp/tmp.7hveXHdAfO/C.lean`, 38 lines, sha256 `3c14591a…`; `P.lean`, 34 lines, `97e06620…`). No OQ row is decided here. No earlier entry is edited; § 1 to § 3 replace N74 § 4 for the rows they name.*
+
+### § 1. OQ-211: what NO would cost
+
+**The remark, l.3031–3037, is false if `p` may be on a BTZ-like line.** [p] l.1048: « points in a future BTZ-like singularity, extreme or not, have no future ». Then `∂₊C = ∂U ∩ I⁺(p)` (l.3024) is empty and is not a disc, so `p` has no cylindrical neighbourhood at all. **[k]** `no_cylinder_futureLine`: none at a point of the future line of `ℬ`, for any type of slice. A space-like slice through `p` exists **[r]**: in `ℬ`, with `x₀² − y₁² + τ² = 1`, `ds² = −dx₀² + dy₁² − dτ² + τ²dφ²`, take `y₁ = 2τ`, `x₀ < 0`: the induced metric is `3dτ²(1 − 3τ²/(1 + 3τ²)) + τ²dφ²`, positive, and the surface is a closed disc through `{τ = 0, y₁ = 0}`.
+
+**The corollary, l.3042–3050, is false if the slice may cross such a line** **[r]**, `p` being on a particle as printed. `(Σ*, h)`: a hyperbolic sphere with two cone points and one cusp; `M = −dt² + cos² t · h`, `|t| < π/2`. Let `e` be the pole `t = π/2` of the developed picture and `λ` the null vector of the cusp: the points `e + sλ`, `s > 0`, are fixed by the parabolic element of the cusp, and are limits of points of `M`. They form a future extreme BTZ-like line `ℓ₂`; `M₂ = M ∪ ℓ₂` has compact space-like slices through it: near the cusp, `y` being the height, `cos t = (s/y) · exp(−a/y²)`, `a > s²/4`, is space-like and tends to a point of `ℓ₂`.
+*No cylindrical neighbourhood anywhere in `M₂`.* `S₋` is compact, homeomorphic to `S`, locally acausal. If it misses `ℓ₂`, it is in `M`; along `∂_t` it projects to `Σ*` by a locally injective map, open by invariance of domain, so onto: `Σ*` would be compact. So `S₋` has a point `q` on `ℓ₂`, `I⁺(q) = ∅`, against `S₋ ⊂ I⁻(S₊)` (l.3026): **[k]** `lower_slice_misses`.
+A slice that is only a disc may leave `M` by the side and avoid the line; so compactness, or a Cauchy surface, is what makes the example work.
+
+**What it changes.** The register says « a slice that crosses a photon or a tachyon is not treated ». True, but the answer NO includes the BTZ-like lines, and with them the two rows are **false as printed**, not open. So:
+- *no statement serves YES and NO*: with NO the printed sentences fail. A theorem for all lines would need « `I^±(q) ≠ ∅` for the points `q` of the slice », a hypothesis that is not printed. For light-like and space-like lines of degree 2, whose points have a past and a future (l.1046), I know no counterexample; a slice through one has no printed definition, no printed local model of « space-like », and the theorem is four dispatches or more **[c]**.
+- *for the master*: after T-bbs-s7-btzlike-no-cylinder, the second question of OQ-211 is « which class, among those for which the sentence is true ». DEC-352 (b), DEC-349 (c), (d) have taken by delegation a class of that kind, with « are not covered, and the row says so ». If he takes it for the corollary, that row closes: the first question does not matter for it. The remark still needs the first question: its sentence (2) is false for ACAUSAL and true for CAUCHY, and « retract », without « deformation », does not repair it: a slab around an annulus whose loop is contractible in `M` is no retract of `M` either.
+
+*Would be refuted* by a closed compact locally acausal surface of `M` = `Σ* × ]−π/2, π/2[`.
+
+### § 2. The ten rows of OQ-179
+
+« Relative » means: a statement with the sign as a parameter. Severity asked: a row must not be certified by a statement that hides the question.
+
+| row | verdict |
+|---|---|
+| `bbsdef:hs_surface_interaction_singular_line` | **certified by both answers**, so it does not wait. It defines « positive » for a surface, a line, an interaction, from « positive » for a singularity, l.896–921, which is in no row. The relative definition is the printed one; the row must say that the sign is certified nowhere. T-bbs-positive-relative, one dispatch, then a second opinion |
+| `bbscor:Lclosed` | does not need OQ-179 if OQ-193 is « yes »: [l] `GX.ExtLeafCCC.corollaries`, no sign. False with NO and NO ([l] `lclosed_fails`), so no theorem serves every answer. The master did not take OQ-193 on 2026-12-24; nothing new, and I do not ask again |
+| `bbsprop:hyphyp` | no. The wider sense of « causal » does not help: [l] `isPositive_not_enough` is on a surface without tachyon, where the two senses agree. False for one sign |
+| `bbsthm:thierry` | no. False for one sign ([l] `literal_reading_fails`) |
+| `bbsrem:pospos` | no. « Positive way » keeps the closed curves, « negative way » destroys them: with the other sign both clauses are false. The relative form is the question itself |
+| `bbsrem:positive_negative` | no. That `c` attracts holds for both; « This is the reason why we call $c$ a \textit{positive} singular line » (l.1249) is false for one. It is the sentence that the remark is for |
+| `bbsrem:positive_negative2` | no: « positive photons attract lightrays » is the sign |
+| `bbsrem:cheminsing` | no: the last line, « are positive (resp. have positive mass) », is false for one sign for the light-like members |
+| `bbsrem:cuttachyon2` | no, **and it is false for both**: l.1307–1310 make the sign depend on whether `r` is future or past, and it does not ([l] `CutDatum.positive_iff`). One word is to be corrected whatever the answer; the answer says which |
+| `bbsrem:easy_construct_singular_hyperbolic` | no: « a tachyon of positive mass » (l.2251) is false for one sign, and l.2242 is to be corrected for both |
+
+So one row of ten. A « positive or its inverse, without choosing » would certify three more by saying nothing of what they assert: not proposed.
+
+### § 3. OQ-212: Matschull's spacetimes
+
+[p] l.1399–1402: « these spacetimes contains three singularities: a pair of light-like or time-like positive singular lines, and a BTZ-like future singularity. These examples shows that even if all the singular lines are causal […] a singular spacetime may exhibit big CCC due to a more global phenomenon. »
+- *The three lines, massive pair*: **[l]** `GX.GottHole.HoleTriangle.collision`, `κ = −1`: two particles, an interaction, one future BTZ-like line. « Positive » is there cone angle `< 2π`: no sign.
+- *Why it is a collision* **[r]**: two half-turns of `AdS₃` of angle `π` about time-like lines have a product that fixes a space-like line only if its two components have the same length, and then the two axes meet. So with these three lines the particles do collide; if the lengths differ the hole rotates and there is no BTZ-like line.
+- *The closed curve*: a handle. In a static box about a regular point take out two closed discs, one above the other, and glue a static tube from below the upper disc to above the lower one, by [l] `KStructureGlue`. One dispatch: T-bbs-three-lines-ccc. It proves more than l.1400–1402: *every* singular AdS spacetime with a regular point has one with the same lines and a closed time-like curve; so causal lines say nothing of closed curves.
+- *The light-like pair*: the double of a triangle with one vertex in `dS²` and two photons, one or two dispatches **[c]**; that they are « positive » is OQ-179.
+So « no route » is no longer right. NO to OQ-212 costs two or three dispatches, needs YES to OQ-179, and a ruling as DEC-348 (a): Matschull's own spacetimes, and that they have such curves, stay reported. 
+- *What [matschull] says* (our archive, PDF p.25, read with `pdftotext`; hyphens of line ends joined). When the particles do **not** collide, above the threshold: « There is no singularity like the one for the non-rotating black hole, but instead there is a region in spacetime where closed timelike curves exist. » When they do, beyond the future singularity: « If we give up this restriction, then there is a possible extension. It is very similar to the Misner universe ». So on that page the three lines and the closed curves are not in one spacetime, except in this extension: l.1399–1402 put together two families. It is a finding on a report, for the row, and a reason to answer YES. The Misner extension, beyond a part of the BTZ-like line, would be a more faithful curve than the handle; two dispatches **[c]**, not proposed.
+
+### § 4. OQ-216: [cpt] compared; and the lines of btz § 5.3
+
+**[cpt]** is J.-M. Schlenker, *Convex polyhedra in Lorentzian space-forms*, Asian J. Math. 5 (2001) 327–364; found on the publisher's site (`AJM-2001-0005-0002-a003.pdf`, sha256 `e2c18239…`), 37 pages, read on the page images for Theorem 1.3. It should be archived under `papers/bbs/sources/cpt`. Its Theorem 1.3 (pp. 331–332), `(σ, Σ)` a marked HS metric on `S²`: « Suppose that (σ, Σ) is induced on a convex polyhedron P […]. Then (σ, Σ) satisfies the following properties: A. (σ, Σ) is convex (as in definition 3.1) at its singular points; […] C. Closed, simple T-geodesic curves of (σ, Σ) have length L < 2π, or L = 2π if they bound a degenerate domain in T; D. One of the following is true: […] 2. Σ = ∅, H has two connected components H₊ and H₋, and each time-like geodesic in T joins H₊ to H₋ (P is then of bi-hyperbolic type) ». « Suppose now that (σ, Σ) satisfies properties (A), (B), (C), (D), and also: E. In case (D.3) […] Then (σ, Σ) is induced on a unique convex polyhedron ».
+So l.1832–1842 is case D.2, as the text says. Four differences **[r]**:
+1. *« T-geodesic »* there is a polygonal curve that may turn at the vertices, on the concave side; [p] l.1822 has « simple closed space-like geodesic ». With a tachyon in the de Sitter part the first class is larger.
+2. *« Positive »* there is « convex » of its Definition 3.1, at a de Sitter point an angle `2π + ir`, `r > 0`. Not compared with l.896–921: the sign of OQ-179 enters here too.
+3. *No vertex on the two limit spheres* (its p. 338): no photon. In [p] l.1812, « involving massive particles and tachyons », outside the statement.
+4. *At least three singular points*, in the definition on which its proof runs (Definition 7.15); neither theorem says it. **It is needed: with two, uniqueness is false.** Let `T` be a convex triangle of the sphere, of perimeter `θ < 2π`, in the space orthogonal to a time-like `v`; `P_T`, the union of the half-lines spanned by `±v` and `T`, is a convex polyhedron of `HS³` with the two vertices `±v`, bi-hyperbolic. Its boundary is three lunes, that is the link `Σ_θ` of a point of a particle of angle `θ`, for every `T`. `Σ_θ` has all the properties of l.1833–1839 and its closed geodesic has length `θ < 2π`; two triangles with one perimeter and different sides give two polyhedra that no isometry exchanges. [p] l.1812 speaks of an interaction, which has three singular lines; the theorem does not repeat it.
+
+*What a proof needs:* convex polyhedra of `HS³` and the structure induced on their boundary; rigidity (its Lemma 3.5, from an earlier paper); that a sequence of polyhedra does not degenerate if the metrics converge (Theorem 4.2); that the space of metrics is connected (Lemma 6.4, two sections on convex caps); then a covering argument by induction on the vertices. [l] `SurfaceConvex`, `SurfaceComplete` are on hyperbolic metrics, [l] `HSTri` on doubles of triangles, the case of three points: they give none of the four. **Out of reach: twenty dispatches or more [c].** As a named input it would be the whole statement. The verdict stands, and the row, if it leaves the count, should carry 4.
+
+**The lines of btz § 5.3: no cited theorem** **[r]**, main lemma **[k]**. [q] l.1544: « Each BTZ line of $\overline M\setminus M$ is associated to a puncture of $\Sigma$ […] By Richards Theorem […] a surface can only have countably many such ends. » It is the one cited input of three rows ([l] `GX.BTZLine.CountableLinesInput`). Instead: let `C ⊇ M` be Hausdorff, `M` second countable, `C ∖ M` on the lines; for a line `ℓ` take a chart `φ_ℓ` from a box `{|τ| < 3δ, r < ρ}` of `E₀`, `δ = ρ = 1/n`, and `K = {|τ| ≤ δ, ρ/4 ≤ r ≤ ρ/2}`. If `φ_ℓ′(K) ⊂ φ_ℓ(box less axis)`, then `φ_ℓ⁻¹φ_ℓ′` is an injective isometry of an annulus into `E₀ ∖ axis`; [l] `GX.e0_localUnique_core_of_region`, which asks of its region only to be invariant by the turns, makes it a rotation-translation; by rigidity and continuity it is one up to the axis, and `ℓ′ = ℓ`. So the `φ_ℓ|K` are a discrete family of `C(K, M)`, which is second countable: countable (**[k]** `countable_of_tubes`). No Cauchy surface, no surface, no end. *Would be refuted* by two lines with one annulus; Hausdorff excludes them.
+
+### § 5. btz: what does not wait for T-btz-scope
+
+- `btzcor:manifold_smooth_manifold_singular`, second half: in a chart of DEC-351 the singular set is `{r = 0}` ([l] `IsEChart.mem_sing_iff`); the type is constant near a point, so `sing_α` is open and closed in `sing`. T-btz-sing-submanifold.
+- `btzprop:isom_strong`, every `α ≠ 2π`, `β`: the route is complete, in the evidence of T-btz-isom-strong-family. [l] `cyl_lift` asks nothing at the axis: `D_β L = g D_α`, `L(x + α) = k · L(x)`. `gB*` misses the axis `Δ` of `E_β`. Either `gB` meets `Δ`, on `gΔ`, and `gΔ = Δ`, `L` is a rotation-translation, `α = kβ`, `k = 1` by injectivity; or it misses `Δ`, `L` has period `2π`, the rotation of angle `α` is trivial, `α = 2πm`, and `m ≥ 2` contradicts injectivity. The parabolic cases by « elliptic and unipotent is trivial ».
+- The cited input of § 5.3: § 4.
+- *Later*, T-btz-egezero-causality: the singular structures of BBS have ≤ and ≪ for all lines at `κ = 0`, so the reason given in T-btz-scope, no causality for massive lines, may not stand; three rows of § 1.3.2 **[c]**.
+btz goes from 6 to 8 of 53 with the first two; the third leaves its three rows on T-btz-scope and OQ-150 (a), (b).
+
+### § 6. The order, and the other papers
+
+1. **T-bbs-positive-relative**: a BBS row, 54 → 55, no answer needed.
+2. **T-btz-isom-strong-family** and 3. **T-btz-sing-submanifold**: a row each, statements as printed. The first is the longer one.
+4. **T-btz-countable-lines**: no row, but a cited theorem leaves the library.
+5. **T-bbs-s7-btzlike-no-cylinder**: no row; it makes one question of OQ-211 sharper.
+6. **T-bz-c3-contact-nd**: small, compiled by an auditor. The journal of 2026-12-29 00:25 announces it with T-bz-c3-marks-prose and T-bbs-restate-open-retract; none of the three was in the file. Added from the audit's text.
+7. **T-3p1-theorem-g-outcome**, 8. **T-bbs-three-lines-ccc**: when a place is free.
+1, 2, 3 can run together, new files, no common one; 4 edits three docstrings of `GX/BTZ`.
+- *benzecri*: five rows are proved and wait on OQ-160 (f), readings of the kind that DEC-236, DEC-241, DEC-242, DEC-245 took by delegation for the same chapter: **148 → 153 of 155 without a proof**, the cheapest gain of all. The master's: T-bz-c3-oq160-forms; a second opinion on Remarque 1, the only one that corrects.
+- *gx*: its six partial rows of bucket C are corrected statements (DEC-27) or Troyanov; nothing one step away.
+
+### § 7. For the register: exact pairs
+
+Each old string is found once. In `registers/DECISIONS.md`:
+- **OQ-211**, after T-bbs-s7-btzlike-no-cylinder is audited:
+  old: « NO: no row now; a slice that crosses a photon or a tachyon is not treated, and the remark would close as a correction. »
+  new: « NO: no row; both sentences are then false as printed. If p is on a BTZ-like line, one of the caps ∂±C is empty and p has no cylindrical neighbourhood (proved); if the slice crosses a future extreme BTZ-like line, no point has one, for some M with particles (by hand). They would close as corrections; a slice that crosses a photon or a tachyon is not treated. »
+- **OQ-212**, after T-bbs-three-lines-ccc:
+  old: « NO: it stays open, and these spacetimes, for which there is no route yet, are to be built. »
+  new: « NO: it stays open. For massive particles a spacetime with these three lines and a closed causal curve is built, which is not claimed to be Matschull's; for light-like ones it is to be built, and « positive » is there OQ-179. »
+- **OQ-216**, now:
+  old: « that it is the one of [cpt] was not checked here »
+  new: « it is case D.2 of Theorem 1.3 of [cpt], compared on 2026-12-29 (papers/bbs/NOTES-3+1.md N76 § 4), but its uniqueness is false, by hand, when Σ has only two singular points, both massive, a case that the text excludes at l.1811–1812 and not in the theorem »
+- **OQ-160**, if the master takes (f): « (f) the readings under which five rows are proved and still « partial » » becomes « (f) settled by DEC-n: the readings under which five rows are proved ».
+- **OQ-179**, after the mark of T-bbs-positive-relative: « Ten of the open statements are then certified: the definition l.1508, the remarks l.1240 » becomes « Nine of the open statements are then certified: the remarks l.1240 »; and with NO « of the ten only the definition l.1508 is certified that day » becomes « none of the nine is certified that day ».
+
+In `lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md`, with the same conditions: « - NO to (2): neither is certified now; a slice that crosses a photon or a tachyon is not treated. » → « - NO to (2): both are false as printed, by an example with a BTZ-like line. »; « and we have no route for that yet » → « which takes two or three proofs more »; « We have neither proved it nor compared the two. » → « We have compared the two and not proved it; its uniqueness fails when there are only two singular points. »
+
+**The author**, unchanged: OQ-179 YES, OQ-211 CAUCHY and YES, OQ-212 YES, OQ-216 YES give 66 of 66. Outside BBS: OQ-220, T-btz-scope.
+
+### What would settle this entry
+
+- **§ 1:** T-bbs-s7-btzlike-no-cylinder; for the corollary T-bbs-s7-slice-crosses-btzlike, planned, two dispatches or more, only if NO is answered.
+- **§ 2:** T-bbs-positive-relative and a second opinion on « certified by both answers ».
+- **§ 3:** T-bbs-three-lines-ccc.
+- **§ 4:** a second reader of [cpt], Definitions 3.1 and 7.15; T-btz-countable-lines.
+- **§ 5:** the two btz targets. *Refuted* by an injective `φ` on a punctured box with `β ≠ α`.

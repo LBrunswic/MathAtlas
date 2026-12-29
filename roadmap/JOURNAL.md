@@ -3420,3 +3420,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure of bbs **54 of 68**. Four questions left (OQ-179, 211, 212, 216): all as recommended gives 66 of 66.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: d1086e30
+
+## 2026-12-29 04:44 · plan (sixty-eighth of bbs)
+- roadmap-planner: N76 of papers/bbs/NOTES-3+1.md. Of the 14 open rows of bbs one can close without an answer, bbsdef:hs_surface_interaction_singular_line (certified by both answers to OQ-179), after T-bbs-positive-relative and a second opinion. No theorem serves both answers for the others: with NO to its second question both sentences of OQ-211 are false as printed. [cpt] was read and compared for OQ-216: bbsthm:converse is out of reach, and its uniqueness needs « not only two singular points » (by hand).
+- btz: two rows one step away, T-btz-isom-strong-family and T-btz-sing-submanifold; a cited theorem to remove, T-btz-countable-lines. benzecri: five rows wait on readings of OQ-160 (f) only.
+- next: (active) T-bbs-positive-relative, T-btz-isom-strong-family, T-btz-sing-submanifold, T-bz-c3-contact-nd; opinions on OQ-160 (f)
