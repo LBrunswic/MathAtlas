@@ -3614,3 +3614,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: efeb6b23
+
+## 2026-12-29 20:32 · wave of 2 · T-bbs-ads-general-line, T-bbs-ads-photon-cut · idle: waiting on rulings
+- the glued D, V removed and V glued for every space-like c (DEC-374); the cut along a light-like half-plane of a light-like c and the insertion of V (DEC-375); both rulings delegated, two readers each. L.1443–1444 is wrong as printed: a light-like c bounds two light-like half-planes, none in its causal future; the construction holds for each. Every construction of bbs § 3.7 has a theorem but Matschull's (OQ-212).
+- no row closes: btz 45 of 53, bbs 55 of 68. What is left of § 3.7 by hand (AUDIT-2 of T-bbs-ads-photon-cut, left_without_a_theorem_after_both) closes no row and is not planned.
+- the loop stops here (rule 6): no row of bbs or btz moves without the author. Questions: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224. The answers are prepared: lean-gx/campaign/T-bbs-all-answers (bbs); the if_ lists of the campaigns T-btz-isom-family, T-btz-egezero-causality, T-btz-egezero-curve-spear, T-btz-deformation-core, T-btz-surj-construct (btz).
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 67b0515e
