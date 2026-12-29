@@ -25,9 +25,10 @@ The text says so at l.1249 and l.1476; the definition says the opposite if its g
 - **Recommended: SLAB.** l.3053–3059 define the surgery so, and the proof (l.3084) uses it.
 
 **OQ-214 (l.2766–2780). May the remark on uniqueness lost with interactions be certified for what is proved?** YES or NO.
-Proved: a globally hyperbolic spacetime can have two globally hyperbolic extensions, one with an interaction and one without, that no spacetime contains together. The interaction can be at any point of a particle of angle less than 2π.
-- YES: the remark is certified for its first paragraph. Left out, and said to be so: no maximal extension is built; the second paragraph (l.2773–2779) is not proved; nor are angles of 2π or more; and we replace only the past of the point, which is not exactly the surgery of § 7 that l.2768 announces.
-- NO: it stays open until maximal extensions with interactions are shown to exist, about four more proofs by our estimate.
+First paragraph, proved: a globally hyperbolic spacetime can have two globally hyperbolic extensions, one with an interaction and one without, that no spacetime contains together. The interaction can be at any point of a particle of angle less than 2π.
+Second paragraph (l.2773–2779), proved: if no new interaction may be introduced, the maximal extension exists and is unique, for a spacetime with a Cauchy surface before all the interactions and one after all of them, as the text supposes.
+- YES: the remark is certified, both paragraphs. Left out, and said to be so: no maximal extension is built among all the spacetimes with interactions; angles of 2π or more, in the first paragraph; spacetimes without these two Cauchy surfaces, in the second; and we replace only the past of the point, which is not exactly the surgery of § 7 that l.2768 announces.
+- NO: it stays open until maximal extensions among all the spacetimes with interactions are shown to exist, about four more proofs by our estimate.
 - **Recommended: YES.** The first paragraph gives no more than this as its reason.
 
 **OQ-216 (l.1832–1842). May the theorem on convex polyhedra be left out of the count?** YES or NO.

@@ -1,0 +1,185 @@
+{
+ "target": "T-bbs-s6-max-glue",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(research; towards bbsrem:uniqueness_maximal_globally_hyperbolic, l.2773-2779; no label marked)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Every clause of the title is a field of IsExtension, proved by isExtension with no hypothesis but the data and T2Space M, T2Space N, SecondCountableTopology N. No label is certified by this file: that X is the greatest is not proved, and exists_extension_both has hypotheses the text does not print."
+  }
+ ],
+ "title_clause_by_clause": {
+  "M Hausdorff, interactions allowed; S a Cauchy surface": "T2Space M, IsCauchySurfaceV A S of record (space-like, acausal and met, for IsCurveV); S nonempty added, harmless",
+  "U open, contains S, a future set, a particle structure, S Cauchy in U": "part, subset, stay, embedding; no interaction in U and particles follow from the embedding in N",
+  "J+(S) closed": "field closed; it is the set reached by the curves of record, the same as J+ of leCausality under HasClause",
+  "f a Cauchy embedding, N Hausdorff, second countable, particles only": "IsCauchyEmbeddingFor of record; no maximality asked",
+  "X a Hausdorff singular AdS spacetime": "t2; spacetime, conditional on M being one, as it must be",
+  "M and N+ embed isometrically": "emb1, emb2, cover, glue; glue is an iff, so they agree on U and nowhere else",
+  "S a Cauchy surface of X": "cauchy, in the sense of record; « at exactly one point » is existsUnique applied to it (compiled)",
+  "interactions of X are those of M": "interactions, an iff",
+  "the same for the past": "the Bool b; with b = false, stay reads the curves backwards and the added part is range f ∪ D.Iminus (rfl)"
+ },
+ "by_hand": {
+  "Hausdorff": "Redone. A non-separated pair has x in the frontier of U in M and y in the frontier of f(U) in N+; y is in I+(f S), open; so the points of U near both are after S, the set is closed, x is after S, hence in U by stay, but x is not in U. Correct, and closed is used here and in other only.",
+  "curves that leave and come back": "Redone. If y in N+ is before a point of f(U), y is in f(U): it is there or after a point of f S, and f(U) is causally convex. The last time out of M before a return would contradict this just after it (M is open in X). So the part in M of a curve is an initial interval (final if b = false).",
+  "S met": "Redone. If the curve is once in M: were its part in M extendible in M, a new point after it would be the limit where the curve leaves M, by uniqueness of limits; a new point before it is joined at a point of U, not an interaction, so the clause at the junction is not needed. If it is never in M, it is in I+(f S), extendible in N since it misses f S; the extension is cut at f S and stays in f S ∪ I+(f S), inside N+. Correct.",
+  "S acausal": "A curve of X with its two ends in M is in M. Correct."
+ },
+ "HasClause": {
+  "what": "Every causal curve of FutPast's class (IsCurve, only continuous at an interaction) has the vertex clause of record there (DEC-269 (c)): near the interaction it comes from the closed past cone of the vertex and goes to its closed future cone.",
+  "who_has_it": "Every particle structure (hasClause_of_particles); the M2 of GX.CollisionCauchy, and its open parts (hasClause_part), so every instance here. Not proved for a general spacetime with a Cauchy surface. By hand it fails for the suspension of the torus of l.2162: a causal curve of its de Sitter part of infinite proper time s, at radius exp(-s), tends to the vertex from a space-like direction. That spacetime has closed causal curves and no Cauchy surface, so whether HasClause follows from the hypothesis « S Cauchy » is open.",
+  "effect": "isExtension does not have it. IsExtensionData.of, exists_data_maximal and exists_extension_both do: compared with l.2773-2779 they are weaker by HasClause, by HasIsolatedInteractions (which § 6 gives by hand: only particles, and the singular points of a compact link are finitely many) and by U1, U2. It has to be said wherever the paragraph is claimed; the header said it for the first two theorems only."
+ },
+ "exists_extension_both": "It is the construction of l.2776-2779: S1 before S2, compact as in § 6.5, maximal extensions in the sense of record (IsMaximalCauchy), and X the union. The conclusion says that k1 and k2 agree with i on U1 and U2, not that they agree nowhere else, which IsExtension.glue has; use the first form for maps out of X.",
+ "reading_after_all_interactions": "Accepted as disclosed. Compiled: with the data (b = true) and HasClause every interaction is before S and not on it (before); conversely, if the interactions are before S, not on it, and the points before some interaction form a closed set, the complement of that set is an open future set without interaction that contains S (part_of_closed). So U is the text's condition with this closedness, and the REPORT's « not proved » is right.",
+ "instances": "Every hypothesis is met at once in exists_extension_of_collision (3-manifold in IsOneInteractionSpacetime.spacetime; HasIsolatedInteractions, HasClause, S, U, stay, the data with N = M1, a point of X not in M), instance_extension (every angle in ]0, 2 pi[) and instance_extension_compact (S compact, N maximal; that X is larger than M is not stated there). All three have one interaction and are for the future side. instance_both_hypotheses, the only instance for exists_extension_both, HAS NO INTERACTION, S1 = S2 and U1 = U2 = M: it shows that the hypotheses are consistent and nothing about the paragraph; header, docstring and REPORT say so. An instance with an interaction is T-bbs-s6-max-instance.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake env lean -DwarningAsError=true on the copy made by the graduation rules (identical text): clean, 16 s; 156 constants, propext, Classical.choice, Quot.sound only; header ends at character 6190 (6625 after the edits); the body compiled after « import GX »: no name clash; no public name in not_. The edited copy compiles the same way."
+ },
+ "scope": "git status: the closer's file and its campaign directory only; the other untracked files and the change of roadmap/roadmap.toml belong to other agents or to the master.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean:18",
+   "what": "« this is not a hypothesis on the paper's spacetimes » says too much: isClosed_reached asks HasClause, which is not proved for the paper's spacetimes.",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean:45 and 1626",
+   "what": "SCOPE (c) and the docstring of exists_extension_both do not say that this theorem, the one in the words of the paragraph, asks HasClause and HasIsolatedInteractions.",
+   "fix": "lean_edits 4 and 5"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean:12",
+   "what": "« Every statement holds for the two values »: the instances with an interaction are for b = true only.",
+   "fix": "lean_edits 1, report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean:44",
+   "what": "The converse of the reading « after all the interactions » is immediate and was not said.",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean:1706-1802",
+   "what": "exists_collision_future repeats the proof of GX.CollisionCauchy.exists_two_extensions: 78 of its 97 lines are lines of that file. Its header says so. Not to be merged now: CollisionCauchy.lean is edited by the answers to OQ-214. When T-bbs-s6-max-instance is done, which needs the same data again, one statement in CollisionCauchy.lean that gives IsCollisionChart, N0 a future set and its levels should serve the three.",
+   "fix": "none now; for the planner"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean",
+   "old": "Every statement holds for the two values.",
+   "new": "The theorems of sections 3 to 10 hold for the two values; the instances with an interaction are for `true`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean",
+   "old": "* **What is reached from `S` is closed** `isClosed_reached`: this is not a hypothesis on the paper's spacetimes.",
+   "new": "* **What is reached from `S` is closed** `isClosed_reached`, when the interactions are isolated, between particles, and `M` has `HasClause`, which the text does not state: SCOPE (c)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean",
+   "old": "has such a neighbourhood is not proved; in the instances it is there.",
+   "new": "has such a neighbourhood is not proved; in the instances it is there. Conversely, with `HasClause`, `U` puts every interaction before `S` and not on it (`before_or_after`, `stay`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean",
+   "old": "It serves for `closed` and for `S` in `U` only, not in `isExtension`.",
+   "new": "It serves for `closed` and for `S` in `U`; `isExtension` does not ask it, but `IsExtensionData.of`, `exists_data_maximal` and `exists_extension_both` do, with `HasIsolatedInteractions`. Whether it follows from the existence of a Cauchy surface is not known."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/InteractionExtension.lean",
+   "old": "`S₂`; `U₂` is a future set with particles only that contains `S₂`, `U₁` a past set with particles only that contains `S₁`. `(U₂, S₂)`",
+   "new": "`S₂`; `U₂` is a future set with particles only that contains `S₂`, `U₁` a past set with particles only that contains `S₁`. Two hypotheses are not in the text: the interactions are\nisolated and between particles, and every causal curve has the clause of record at them (`HasClause`). `(U₂, S₂)`"
+  }
+ ],
+ "lean_sha256": {
+  "before": "906bc7b395e504f9037abafc93eb8bc5d9bdb06287ce203abd7f5073eb4d579f",
+  "after": "00a39f5deac4dc6fb832bfa3d0515ff0fcf90599526cd16c6b866b58c98b0b06"
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-max-glue/REPORT.json",
+   "old": "every causal curve having the clause (HasClause)\"",
+   "new": "every causal curve having the clause (HasClause). The text states neither this nor « closed »; HasClause and HasIsolatedInteractions are hypotheses of exists_extension_both, not of isExtension\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s6-max-glue/REPORT.json",
+   "old": "but with no interaction and S1 = S2\"",
+   "new": "but with no interaction, S1 = S2 and U1 = U2 = M. No instance of the past side (b = false) has an interaction\""
+  }
+ ],
+ "report_sha256": {
+  "before": "9f6d031bbcd44f99a7737f17b359236d70e20ef38ade8e6726e6426ba323d8b5",
+  "after": "db9b8db25c53345605255d977a5c6d605e5b53e38d5c3c1578da017b5490d990",
+  "note": "the field sha256 of REPORT.json is then to be set to the Lean file's new hash"
+ },
+ "master_text": {
+  "2_curation": [],
+  "2_curation_note": "None. « Not proved either: the second paragraph » in the row bbsrem:uniqueness_maximal_globally_hyperbolic stays true, and ALL.json edits that row. OQ-214, point (2), stays true too.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.CollisionCauchy\n",
+    "new": "import GX.BBS.CollisionCauchy\nimport GX.BBS.InteractionExtension\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "kind": "pattern",
+    "title": "Causal theorems in the two directions of time where there is no Causality of record (interactions): GX.InteractionExtension.dir b on the class of curves",
+    "body": "GX/BBS/InteractionExtension.lean. A Bool b, dir b Γ = Γ or its reversal rev Γ; rev_rev, inextendible_neg, meets_dir pass between the two directions; curveOver_iff reads dir b in C or C.dual (dirC b C) where there is no interaction. One proof then covers the future and the past, and Iplus of dirC false D is Iminus of D by rfl. Curves with the clause at the interactions are joined by curveOver_concat, or dir_join, at a point that is not an interaction; a junction at an interaction is not covered. isCurveV_of_isIso and exists_inverse carry them through isometric embeddings."
+   },
+   {
+    "kind": "pattern",
+    "title": "J⁺(S) and J⁻(S) closed for a Cauchy surface S of a spacetime with interactions, with no static chart at the interaction; « not before S » as the open substitute of U ∪ I⁺(S)",
+    "body": "GX/BBS/InteractionExtension.lean, isClosed_reached (hypotheses HasClause, isolated interactions between particles, Hausdorff, second countable 3-manifold). A causal curve that misses S stays on one side of it (before_iff_of_le), near a point of a particle all points are before a common one, and at an interaction a small ball without its centre is connected (isPreconnected_punctured, side_near). leCausality A is the Causality to use: it has the causal relation of A and no chronology, and with HasClause a Cauchy surface IsCauchySurfaceV is one of it (isCauchySurface_leCausality). There is no I⁺ with interactions: the complement of reached false A S is the open future set to take, and isCauchySurfaceV_part gives S as a Cauchy surface of an open future, or past, set that contains it. A Cauchy surface of M is one of a causally convex open part, for every Causality: isCauchySurfaceOn_of_convex; later versions of lean-causal have it as IsCauchySurfaceOn.of_causallyConvexIn, not at lean-gx's pin."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "BRINGS: with T-bbs-s6-max-unique, a printed paragraph that OQ-214 proposes to leave out.",
+    "new": "BRINGS: with T-bbs-s6-max-unique, a printed paragraph that OQ-214 proposes to leave out. RESULT (2026-12-29, GX/BBS/InteractionExtension.lean, namespace GX.InteractionExtension): the title is proved for the two directions of time, IsExtensionData.isExtension (IsExtension); an inextendible causal curve of X meets S at one point (IsCauchySurfaceV.existsUnique). « J⁺(S) closed » is derived for isolated interactions between particles when every causal curve that is only continuous at an interaction has the clause of record there (isClosed_reached, HasClause); HasClause is known for the M₂ of GX.CollisionCauchy and with no interaction, not in general, and isExtension does not ask it. IsExtensionData.of gives the data without asking that S is a Cauchy surface of U. exists_extension_both is the construction of l.2776–2779: S₁ before S₂, compact, U₁ and U₂ given, HasClause and HasIsolatedInteractions asked, the maximal extensions of (U₁, S₁) and (U₂, S₂). Instances: exists_extension_of_collision, instance_extension, instance_extension_compact, one interaction, the future side, every hypothesis at once; for the two sides at once instance_both_hypotheses, which has no interaction. No label is marked; that X is the greatest is T-bbs-s6-max-unique."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "For the register, when proved: OQ-214, points (1) and (2), are to be rewritten.",
+    "new": "After T-bbs-s6-max-glue (GX/BBS/InteractionExtension.lean), for the statement and the proof: X is (h.other h' hb).Space of GX.InteractionExtension.IsExtensionData, or the X of exists_extension_both when only its properties are needed; Causal.Gluing.desc glues maps out of it. The hypotheses the text does not print are U₋ and U₊, HasIsolatedInteractions and HasClause, for M and for Y: to be proved or disclosed. In Y, take O = f_Y(U₊) ∪ {what is not before S₊} = f_Y(U₊) ∪ (reached false Y S₊)ᶜ in place of f_Y(U) ∪ I⁺_Y(S₊): there is no Causality on Y, and O is open by isClosed_reached for the past, a future set, without interaction, and has S₊ as a Cauchy surface by isCauchySurfaceV_part; every point of it is in f_Y(U₊) or after S₊ (part_after, compiled in lean-gx/campaign/T-bbs-s6-max-glue/AUDIT-1.json, for_the_closer). That S₋ is a Cauchy surface of Y if S₊ is (l.2584–2591) has no proof with interactions: ask both, or prove it. U is not a restriction if the set of the points before some interaction is closed (part_of_closed, same file). For the register, when proved: OQ-214, points (1) and (2), are to be rewritten."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "S compact: instance_two_extensions_compact. SIZE: one dispatch [c].",
+    "new": "S compact: instance_two_extensions_compact. SIZE: one dispatch [c]. After T-bbs-s6-max-glue: GX.InteractionExtension.exists_collision_future gives for M₂ the surface S₊, the future set U₊ = range e, HasClause and one interaction; its τ and its charts are not in the statement, so the level −ε needs the data of exists_collision_of_globallyHyperbolic again, or a longer statement. U₋ is to be a past set with particles only that contains the level: the complement of what is after p₀, if that is closed."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "T-bbs-s6-max-glue (ready), T-bbs-s6-max-unique",
+    "new": "T-bbs-s6-max-glue (proved, GX/BBS/InteractionExtension.lean), T-bbs-s6-max-unique"
+   }
+  ],
+  "7_notes": [
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "the paragraph stays a theorem with a hypothesis that the text does not print.\n",
+    "new": "the paragraph stays a theorem with a hypothesis that the text does not print.\n  **Outcome, 2026-12-29** (`GX/BBS/InteractionExtension.lean`): § 2 up to « the other side » is compiled. The closed `J⁺(S)` is had, in the instance and for every `M` with isolated interactions between particles, but under a condition that § 2 does not name: every causal curve that is only continuous at an interaction has there the clause of record (`HasClause`). It is not proved in general, and it is false for the suspension of the torus of l.2162, where a curve of the de Sitter part spirals into the vertex **[r]**; that spacetime has closed causal curves, so no Cauchy surface. So « the paragraph is a theorem » is to be read with `HasClause`, and with the neighbourhoods `U` given. In « *Greatest* », `f_Y(U) ∪ I⁺_Y(S)` is better replaced by `f_Y(U)` with what is not before `S`, open because `J⁻(S)` is closed.\n"
+   }
+  ],
+  "dec": "none"
+ },
+ "for_the_closer": {
+  "what": "Compiled on top of the file, 0 sorry, standard axioms, not part of it; for T-bbs-s6-max-unique. part_after replaces f_Y(U) ∪ I+_Y(S+) by an open set that needs no I+ in Y.",
+  "lean": "namespace AuditProbe\nopen Set GX GX.SingularChartStructure GX.CollisionCauchy GX.InteractionExtension TopologicalSpace\n/-- exactly once in X -/\nexample {M N W X : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace W] [TopologicalSpace X] [T2Space M] [T2Space N] [SecondCountableTopology N]\n  {b : Bool} {A : SingularKStructure (-1) M} {S : Set M} {Q : SingularKStructure (-1) W} {j : W → M} {C : Causal.Causality W} {B : SingularKStructure (-1) N}\n  {D : Causal.Causality N} {f : W → N} (h : IsExtensionData b A S Q j C B D f) {I : Set ℝ} {c : ℝ → h.Space}\n  (hc : IsInextendibleFor (h.str.IsCurveV (KLe (-1))) I c) : ∃! x, x ∈ c '' I ∩ h.fromM '' S := h.isExtension.cauchy.existsUnique hc\n/-- every interaction is before S, for data b = true -/\ntheorem before {M N W : Type*} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace W] [T2Space M] [SecondCountableTopology M]\n  {A : SingularKStructure (-1) M} {S : Set M} {Q : SingularKStructure (-1) W} {j : W → M} {C : Causal.Causality W} {B : SingularKStructure (-1) N}\n  {D : Causal.Causality N} {f : W → N} (h : IsExtensionData true A S Q j C B D f) (hV : HasClause A) {x : M} (hx : A.IsInteraction x) :\n  x ∉ S ∧ ∃ s ∈ S, (leCausality A).le ⊤ x s := by\n  have h0 : x ∉ range j := fun h1 => h.noInteraction h1 hx\n  refine ⟨fun h1 => h0 (h.subset h1), (before_or_after hV h.cauchy x).resolve_right fun h1 => h0 (h.mem_of_reached (?_ : x ∈ reached true A S))⟩\n  rw [reached_true hV]; exact h1\n/-- the reading: J-(all interactions) closed, interactions before S and not on S, then U = complement works -/\ntheorem part_of_closed {M : Type*} [TopologicalSpace M] {A : SingularKStructure (-1) M} {S : Set M} (hV : HasClause A) (hS : IsCauchySurfaceV A S)\n  (hI : ∀ x, A.IsInteraction x → x ∉ S ∧ ∃ s ∈ S, (leCausality A).le ⊤ x s)\n  (hcl : IsClosed {y | ∃ x, A.IsInteraction x ∧ (leCausality A).le ⊤ y x}) :\n  ∃ U : Opens M, S ⊆ U ∧ (∀ x ∈ U, ¬ A.IsInteraction x) ∧ ∀ γ, A.IsCurveV (KLe (-1)) γ → γ 0 ∈ U → ∀ s ∈ Icc (0:ℝ) 1, γ s ∈ U := by\n  refine ⟨⟨_, hcl.isOpen_compl⟩, fun s hs ⟨x, hx, h1⟩ => ?_, fun x hx h1 => hx ⟨x, h1, (leCausality A).le_refl trivial⟩, fun γ hγ h0 s hs ⟨x, hx, h1⟩ => h0 ⟨x, hx, (leCausality A).le_trans ?_ h1⟩⟩\n  · obtain ⟨h2, s', hs', h3⟩ := hI x hx\n    exact h2 (mem_of_between hV hS hs hs' h1 h3)\n  · exact ((causalCurveIn_iff (A := A) (by norm_num)).2 (InextensibleCurves.isCausalCurveOver_Icc_iff.2 hγ.isCurve)).le_of_le ⟨le_rfl, zero_le_one⟩ hs hs.1\n/-- in `Y`: `U` with what is not before `S` is open, a future set, without interaction, and has `S` as a Cauchy surface -/\ntheorem part_after {Y : Type*} [TopologicalSpace Y] [T2Space Y] [SecondCountableTopology Y] {A : SingularKStructure (-1) Y} {S : Set Y} (hM : IsTopologicalManifold 3 Y)\n  (hI : HasIsolatedInteractions A) (hV : HasClause A) (hS : IsCauchySurfaceV A S) (hne : S.Nonempty) {U : Opens Y} (hSU : S ⊆ U) (hU : ∀ x ∈ U, ¬ A.IsInteraction x)\n  (hstay : ∀ γ, A.IsCurveV (KLe (-1)) γ → γ 0 ∈ U → ∀ s ∈ Icc (0:ℝ) 1, γ s ∈ U) (hb : ∀ x, A.IsInteraction x → x ∈ reached false A S) :\n  ∃ O : Opens Y, (O : Set Y) = (U : Set Y) ∪ (reached false A S)ᶜ ∧ (∀ x ∈ O, ¬ A.IsInteraction x) ∧ (∀ γ, A.IsCurveV (KLe (-1)) γ → γ 0 ∈ O → ∀ s ∈ Icc (0:ℝ) 1, γ s ∈ O) ∧\n    (∀ x ∈ O, x ∈ U ∨ x ∈ reached true A S) ∧ IsCauchySurfaceV (A.restrictOpens O) (Subtype.val ⁻¹' S) := by\n  have hc := isClosed_reached hV hS hM hI false\n  have hst : ∀ γ, A.IsCurveV (KLe (-1)) γ → γ 0 ∈ (U ∪ (reached false A S)ᶜ : Set Y) → ∀ s ∈ Icc (0:ℝ) 1, γ s ∈ (U ∪ (reached false A S)ᶜ : Set Y) := by\n    rintro γ hγ (h0 | h0) s hs\n    · exact Or.inl (hstay γ hγ h0 s hs)\n    · refine Or.inr fun h1 => h0 ?_\n      rw [reached_false hV] at h1 ⊢\n      obtain ⟨s', hs', h2⟩ := h1\n      exact ⟨s', hs', (leCausality A).le_trans (((causalCurveIn_iff (A := A) (by norm_num)).2 (InextensibleCurves.isCausalCurveOver_Icc_iff.2 hγ.isCurve)).le_of_le ⟨le_rfl, zero_le_one⟩ hs hs.1) h2⟩\n  haveI : Nonempty (⟨_, U.isOpen.union hc.isOpen_compl⟩ : Opens Y) := let ⟨s, hs⟩ := hne; ⟨⟨s, Or.inl (hSU hs)⟩⟩\n  have hr : range (Subtype.val : (⟨_, U.isOpen.union hc.isOpen_compl⟩ : Opens Y) → Y) = (U : Set Y) ∪ (reached false A S)ᶜ := Subtype.range_coe\n  refine ⟨⟨_, U.isOpen.union hc.isOpen_compl⟩, rfl, ?_, hst, ?_, isCauchySurfaceV_part hV hS (A.isIsometricEmbedding_restrictOpens _) (by rw [hr]; exact fun x hx => Or.inl (hSU hx)) true (by rw [hr]; exact hst)⟩\n  · rintro x (h | h) h1\n    · exact hU x h h1\n    · exact h (hb x h1)\n  · rintro x (h | h)\n    · exact Or.inl h\n    · refine Or.inr ?_\n      rw [reached_true hV]\n      exact (before_or_after hV hS x).resolve_left fun h1 => h (by rw [reached_false hV]; exact h1)\nend AuditProbe\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are in docstrings only. The probes of for_the_closer enter the library only through T-bbs-s6-max-unique, with its audit."
+}
