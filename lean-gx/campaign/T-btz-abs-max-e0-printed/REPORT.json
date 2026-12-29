@@ -1,0 +1,121 @@
+{
+ "target": "T-btz-abs-max-e0-printed",
+ "package": "T-btz-abs-max-e0-printed",
+ "files": [
+  "scaffold/GXScaffold/BTZ/AbsMaxPrinted.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/AbsMaxPrinted.lean": "9fba819c2b3d298d441371e74a440a1c43055c26210c7245c98995fe070c98dc"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (12 declarations checked by AUDIT-1)",
+ "checks": "lake env lean -DwarningAsError=true on a copy under the graduation rules: no message. After that run only two docstrings and the header changed; lake build GXScaffold.BTZ.AbsMaxPrinted on the final file: no message.",
+ "imports": [
+  "GX.BTZ.SmoothCauchy",
+  "GX.BTZ.CommonRegPrinted",
+  "GX.BTZ.EGeZeroSpearFamily (strict since commit 95474c2f, during this work)"
+ ],
+ "labels": [
+  {
+   "label": "btzcor:abs_max",
+   "tex_lines": [
+    1083,
+    1086
+   ],
+   "status": "partial",
+   "status_note": "Every clause is proved, M connected or not, no added hypothesis. « partial » only because the protocol says so when there is a reading: that of « absolutely maximal » for M not connected, not ruled yet (questions). With a DEC row on it the row can be closed.",
+   "marked": false,
+   "decls": [
+    "GX.AbsMaxPrinted.abs_max_e0_printed",
+    "GX.AbsMaxPrinted.isEAMaximalOver_reg",
+    "GX.AbsMaxPrinted.connectedComponent_subset_range",
+    "GX.AbsMaxPrinted.IsAbsolutelyMaximal",
+    "GX.AbsMaxPrinted.isAbsolutelyMaximal_iff_cpt",
+    "GX.AbsMaxPrinted.isAbsolutelyMaximal_iff_connected",
+    "GX.AbsMaxPrinted.false_of_isAbsolutelyMaximalLetter",
+    "GX.AbsMaxPrinted.amgh_regFlat",
+    "GX.AbsMaxPrinted.absMax_cpt"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M an E_0-manifold (l.261-273)",
+     "here": "carried",
+     "note": "IsSpacetime C, IsEManifold M {0}; DEC-350"
+    },
+    {
+     "paper": "M connected",
+     "here": "not asked",
+     "note": "l.1084 does not say it"
+    },
+    {
+     "paper": "globally hyperbolic (l.224)",
+     "here": "reading",
+     "note": "DEC-358"
+    },
+    {
+     "paper": "Cauchy-compact (l.227)",
+     "here": "weakened",
+     "note": "CuspCauchy.IsCauchyCompact, DEC-365 (b)"
+    },
+    {
+     "paper": "Cauchy-maximal (l.233-234)",
+     "here": "carried",
+     "note": "IsCauchyMaximal C A for any A containing 0"
+    },
+    {
+     "paper": "conclusion: Cauchy-complete (l.227)",
+     "here": "as printed",
+     "note": "SmoothCauchy.IsSmoothCauchyComplete, from GX.EGeZeroSpearFamily.exists_star, not proved again here"
+    },
+    {
+     "paper": "conclusion: absolutely maximal in the sense of Barbot",
+     "here": "as printed for M connected; reading for M not connected",
+     "note": "IsAbsolutelyMaximal; more is proved, the targets need not be Cauchy-complete and the image of reg(M) is a union of components of any target"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "BTZ_1.tex l.1084-1085: « absolutely maximal in the sense of Barbot » is defined for connected spacetimes only (the author, DEC-105, on that paper: « M connected is implicit in ‘spacetime’ »), and l.1084 does not say that M is connected. Barbot (math/0402257, Remark 2.3) does not write « connected » either; if his targets may have a component that the manifold does not meet, no non-empty flat Cauchy-complete globally hyperbolic manifold is absolutely maximal, connected or not (P -> P ⊔ P; false_of_isAbsolutelyMaximalLetter). The corollary holds for every M when the notion is read component by component. Imprecise, not false. It would be enough to add at l.1084 « connected », or at l.1085 « each component of »."
+   ],
+   "questions": [
+    "« Absolutely maximal » for reg(M) not connected. Reading taken: Barbot's sentence, each component of the target meeting the image, the condition of DEC-364 for l.1044. For M connected it is Barbot's with « connected » (isAbsolutelyMaximal_iff_connected). For a flat, globally hyperbolic, Cauchy-complete manifold it is equivalent to « each component is absolutely maximal in the sense of Barbot » (isAbsolutelyMaximal_iff_cpt), so the two natural readings agree. With connected targets only, and M not empty, the corollary holds too, and says nothing for M not connected (AUDIT-1, probe_connected_targets). Not ruled: DEC-364 (c) leaves l.1083 out."
+   ]
+  }
+ ],
+ "instances": [
+  "exists_instance: M connected, all the hypotheses at once: a maximal Cauchy extension of Z²\\M³. No singular point, so reg(M) = M there.",
+  "exists_instance_components: M not connected, all the hypotheses at once: two copies of it.",
+  "exists_instance_false: Z²\\{0<t<1} is flat, connected, globally hyperbolic, Cauchy-compact in the words of l.227 and not absolutely maximal; so IsAbsolutelyMaximal is not trivially true, and Cauchy-maximal cannot be left out of l.1083.",
+  "No instance with a BTZ line: the library has no Cauchy-compact one (btzprop:surjective, l.1250)."
+ ],
+ "not_proved": [
+  "Nothing of l.1083-1086.",
+  "M and the targets are in Type.",
+  "btzprop:abs_max (l.1078), massive particles."
+ ],
+ "for_consumers": "T-btz for l.1078: the step component by component is subset_range_of_absMax / connectedComponent_subset_range, and isCauchyMaximal_cpt, isCauchyCompact_cpt, pieces_cpt are for every E_{>=0}-manifold; what is missing there is the maximality of reg_{>0} with massive particles. That target does not need the passage to the components: its push-out works for M connected or not (GX.EGeZeroAbsMax.isEAMaximalOver_of_isCauchyMaximal).",
+ "extra_decls": [
+  "GX.AbsMaxPrinted.isSpacelikeAt_map",
+  "GX.AbsMaxPrinted.edist_map",
+  "GX.AbsMaxPrinted.exists_lift",
+  "GX.AbsMaxPrinted.isMetricallyComplete_of_cover",
+  "GX.AbsMaxPrinted.isMetricallyComplete_preimage",
+  "GX.AbsMaxPrinted.isCauchyComplete_of_pieces",
+  "GX.AbsMaxPrinted.isCauchyComplete_piece",
+  "GX.AbsMaxPrinted.cpt",
+  "GX.AbsMaxPrinted.pieces_cpt",
+  "GX.AbsMaxPrinted.isCauchyMaximal_cpt",
+  "GX.AbsMaxPrinted.isCauchyCompact_cpt",
+  "GX.AbsMaxPrinted.eq_flatCausality",
+  "GX.AbsMaxPrinted.isIsometricEmbedding_of_isAEMorphism",
+  "GX.AbsMaxPrinted.isAEMorphism_flatE0",
+  "GX.AbsMaxPrinted.pieces_double",
+  "GX.AbsMaxPrinted.isCauchyCompact_torus"
+ ],
+ "kb_proposals": [
+  "To pass a theorem on connected E_{>=0}-manifolds to all of them: GX.AbsMaxPrinted.pieces_cpt with isCauchyMaximal_cpt and isCauchyCompact_cpt; for l.227 isCauchyComplete_of_pieces and isCauchyComplete_piece.",
+  "A flat torus Z²\\Ω as an E_0-manifold with a smooth space-like compact Cauchy surface: GX.AbsMaxPrinted.isCauchyCompact_torus; its flat charts by exists_chart."
+ ],
+ "notes": "The Cauchy-completeness for M not connected is taken from the strict file GX/BTZ/EGeZeroSpearFamily.lean; it is not proved again. isCauchyComplete_of_pieces is kept because absolute maximality needs it: the glued targets of isAbsolutelyMaximal_iff_cpt and false_of_isAbsolutelyMaximalLetter have to be Cauchy-complete. The label is not bold in the docstrings, as asked."
+}

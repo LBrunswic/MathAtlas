@@ -1,0 +1,315 @@
+{
+ "target": "T-btz-egezero-curve-spear",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The proofs, the definitions used and the refutation are right. The printed sentence is false: the hypothesis « restriction to Int(S) not empty » (l.886) fails for the component of the null line r = R, θ = 0 of E₀ in the spear of radius R. With « that meet Int(S) » the file proves it for every globally hyperbolic E_{≥0}-manifold. Four minor points: a blunt spear in an E_{≥0}-manifold with BTZ points was not covered, the refutation was compiled only in a disjoint union, « nothing else is missing » was said of components of the set while it is proved for the arcs, and the consumer named in the REPORT does not need the file. Exact edits given, all compiled.",
+ "independence": "AUDIT-1.json was not read; there was none in the directory when this was written.",
+ "own_statement": "For M an E_{≥0}-manifold, S ⊂ M a spear neighbourhood (l.611) or a blunt one (l.621), φ its isomorphism, c an inextendible causal curve of M, K a connected component of c ∩ S: φ(K) is a future causal curve of E₀ in φ(S), closed in φ(S), whose part in Int is not empty and is inextendible in Int. Compared with RemarkFor and PrintedFor, unfolded: the same, with M globally hyperbolic, K ∩ Int(S) not empty in RemarkFor, and « blunt » for M an E_{>0}-manifold only.",
+ "labels": [
+  {
+   "label": "btzrem:curve_spear",
+   "faithful": false,
+   "marked_correctly": true,
+   "row_verdict": "HOLD",
+   "who": "AUTHOR",
+   "notes": "partial, disclosed. OQ-222 is a correction of the author's text and only he can answer it. YES: the row is then A, by delegation for the rest, see oq_222. NO: it stays partial."
+  }
+ ],
+ "oq_222": {
+  "refutation_right": "Yes. ds₀² = −2dτdr + dr² + r²dθ² vanishes on ∂_τ, so r = R, θ = 0 is a null line, over all τ, so inextendible; it meets J⁺((v,0,0)) ∩ {r ≤ R} in τ ≥ v + R/2, r = R, which is in the shaft; Int(S) has r < R. So the restriction to Int(S) is empty and l.886 asks that it is not. No reading of the words saves it: « restriction … non empty » is printed. In Lean for every isomorphism φ: exists_printed_false (𝔼_α ⊔ 𝔼₀, spear and blunt spear), and, added by this audit, exists_printed_false_e0 (𝔼₀, connected).",
+  "yes": "The row is: M globally hyperbolic, S a spear or blunt spear neighbourhood, c inextensible: each connected component of c ∩ S that meets Int(S) satisfies the hypotheses of l.886, l.898. It is a theorem, 0 sorry.",
+  "anything_missing_with_yes": "Only « M globally hyperbolic », which l.913 does not print. No new question to the author: (1) he accepted it for the same remark, DEC-125 (d), and l.883 has it for the use of the lemmas; (2) if « connected components » are the arcs of c, it is not needed: proved for M causal (curve_spear_of_isCausal, added), and by hand for every M: an end q of c in S gives an extension unless J⁻(q) or J⁺(q) is in c; J⁺(q) always has interior and c has none; J⁻(q) has interior unless q is a BTZ point, and then its line is a circle, which cannot contain the ray of a spear, τ being defined up to translation; (3) if they are the components of the set c ∩ S, some condition on M is needed: by hand, in E₀ cut along two regular discs, one at r > R and one under the head at r < R, glued crosswise, a causal curve enters the spear twice and its two arcs can cross, so a component is no arc. DELEGABLE as part (b) of the DEC row.",
+  "no": "The row stays partial, the printed sentence is refuted. The iff statements say exactly which arcs satisfy the hypotheses and serve any other correction.",
+  "recommendation": "YES. The question as it stands is enough; « by hand » in it is now a theorem."
+ },
+ "separation": "Objects tried: a curve that touches the rim only (component a point: refused, rightly); a curve with constant pieces (accepted, l.217 allows it); a curve that comes from a BTZ line into the blunt spear, in M with BTZ points (refused before the edits, the hypothesis being an E_{>0}-manifold; accepted after); a massive point on the rim (allowed, not met by the curve, .le_of_meets); a neighbourhood whose φ⁻¹ does not extend (accepted, DEC-361 (b)); M not connected (accepted).",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 10-11 lake env lean -DwarningAsError=true, on the file (69 declarations, #print axioms on each) and on the edited file and its copy renamed by the graduation rules (75 declarations)",
+  "header_ends_at_character": 5310,
+  "header_after_edits": 5929,
+  "name_clash": "none",
+  "public_not_": "none"
+ },
+ "scope": {
+  "ok": true,
+  "note": "git status: of this target only the file and the campaign directory. Other untracked files (AbsMaxPrinted.lean, EGeZeroRegMax.lean, their campaign directories) are of other agents."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean:1349, 1431",
+   "what": "L.913 has « some E_{≥0}-manifold M with some (blunt) spear neighborhood S in M ». The blunt case was for M an E_{>0}-manifold only. That is l.623, but not the case of a blunt spear of reg_{>0}(M) with the curves of M, which reg(c) = c*, reg(S) = S* of l.911 suggests. The proof uses only that U has no BTZ point.",
+   "fix": "lean_edits: the hypothesis « singType M 0 = ∅ » becomes « U ∩ singType M 0 = ∅ »; btzrem_curve_spear_blunt_of_disjoint, btzrem_curve_spear_blunt_star. The old statements are kept, word for word."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean:1612",
+   "what": "The refutation was compiled in 𝔼_α ⊔ 𝔼₀ only. A reader for whom a manifold is connected could refuse it; the docstring speaks of 𝔼₀.",
+   "fix": "lean_edits: exists_printed_false_e0."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean:20; REPORT.json, findings[1]",
+   "what": "« Nothing else is missing: a component satisfies the hypotheses if and only if […] »: proved for the components in the parameter. For those of the set c ∩ S, which the checklist says is the reading, it needs M globally hyperbolic, and it is false for some M that is not causal (by hand).",
+   "fix": "lean_edits, report_edits; curve_spear_of_isCausal states what is proved for the arcs."
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers",
+   "what": "T-btz-egezero-abs-max does not need the file: the Cauchy surface of l.1093 is GX.EGeZeroSpearFamily.exists_star, proved without the remark. No target depends on this one.",
+   "fix": "report_edits"
+  }
+ ],
+ "text_findings": [
+  "l.913: false as printed, confirmed, with the correction « that meet Int(S) ».",
+  "l.913: « E_{≥0}-manifold M » has to be « globally hyperbolic », if the components are those of the set. A detail for the rewriting, not a new question.",
+  "l.1093, by the remark « and Corollary cor:intersect applied in each spear neighborhood »: with the corrected remark the components of c ∩ S in the boundary of S have to be treated apart. It is one line: Σ and Σ* meet the boundary of S in the same circle. The conclusion is a theorem by another proof (GX.EGeZeroSpearFamily.exists_star). Not a finding for a row."
+ ],
+ "compiled_probe": {
+  "status": "compiles, -DwarningAsError=true, standard axioms",
+  "contents": "all in lean_edits: exists_printed_false_e0, btzrem_curve_spear_blunt_of_disjoint, btzrem_curve_spear_blunt_star, curve_spear_of_isCausal, singType_zero_eq_empty, isSpearCurve_bspear_iff_of_disjoint"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "`exists_printed_false`. In `𝔼₀` the null line",
+   "new": "`exists_printed_false`, and in `𝔼₀` itself, connected:\n  `exists_printed_false_e0`. In `𝔼₀` the null line"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "| « blunt », l.621 | ✓ any singular isomorphism `φ : U → reg(J⁺((v,0,0)) ∩ {r ≤ R})`, `M` an `𝔼_{>0}`-manifold |",
+   "new": "| « blunt », l.621 | ✓ any singular isomorphism `φ : U → reg(J⁺((v,0,0)) ∩ {r ≤ R})`, `M` an `𝔼_{>0}`-manifold, as l.623 has it; and `M` an `𝔼_{≥0}`-manifold, as l.913 has it, `U` without BTZ point, that is in `reg_{>0}(M)`, and the inextensible curves of `M` (`btzrem_curve_spear_blunt_of_disjoint`, `btzrem_curve_spear_blunt_star`) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "`𝔼_{>0}`-manifold, causal or not, for a causal curve without end (`NoEnd`: it tends to no point of `M` at an end of its interval) and the components in\nthe parameter. ",
+   "new": "`𝔼_{>0}`-manifold, causal or not, for a causal curve without end (`NoEnd`: it tends to no point of `M` at an end of its interval) and the components in\nthe parameter; `curve_spear_of_isCausal`: for `M` causal, an inextensible curve and the components in the parameter. "
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "goes round the closed BTZ line has a first point and is not extensible. ",
+   "new": "goes round the closed BTZ line has a first point and is not extensible (this quotient has no spear neighbourhood). "
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "* In `exists_instance` the manifold is `𝔼_α ⊔ 𝔼₀`, not connected, and the curves are in `𝔼₀`; no instance",
+   "new": "* In `exists_instance` the manifold is `𝔼_α ⊔ 𝔼₀`, not connected, and the curves are in `𝔼₀`; `exists_printed_false_e0` is for spears only; no instance"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "* **Nothing else is missing**: `isSpearCurve_spear_iff`, `isSpearCurve_bspear_iff`: a component satisfies the hypotheses if and only if it meets `Int(S)`.",
+   "new": "* **For the arcs of `c` in `S`, the components in the parameter, nothing else is missing**: `isSpearCurve_spear_iff`, `isSpearCurve_bspear_iff`: an arc\n  satisfies the hypotheses if and only if it meets `Int(S)`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "`image_component` only, by the closedness of `J^±(x)`.",
+   "new": "`image_component` only, by the closedness of `J^±(x)`; without causality a component of the set `c ∩ U` can be two arcs that cross (by hand)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "null ray of `x` to the axis, `s ↦ (a + s/2, s u)`, would have a first BTZ point; the points before it, regular, would be in its past. -/\ntheorem IsCoord.notMem_singType_zero (hM : IsSpacetime C) (hS : IsGoodRegion S D v R) (hF : IsCoord U S F Φ)\n    (h0S : S = E0Spear.spear v R ∨ singType M 0 = ∅)",
+   "new": "null ray of `x` to the axis, `s ↦ (a + s/2, s u)`, would have a first BTZ point; the points before it, regular, would be in its past. -/\ntheorem IsCoord.notMem_singType_zero (hM : IsSpacetime C) (hS : IsGoodRegion S D v R) (hF : IsCoord U S F Φ)\n    (h0S : S = E0Spear.spear v R ∨ U ∩ singType M 0 = ∅)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "if there is one on the axis or if there is none in `M`:",
+   "new": "if there is one on the axis or if there is none in `U`:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "  · rw [h0S] at hx; exact hx\n",
+   "new": "  · exact h0S.le ⟨hxU, hx⟩\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "(h0S : S = E0Spear.spear v R ∨ singType M 0 = ∅) {x : M} (hxU : x ∈ U) (hr :",
+   "new": "(h0S : S = E0Spear.spear v R ∨ U ∩ singType M 0 = ∅) {x : M} (hxU : x ∈ U) (hr :"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "(h0S : S = E0Spear.spear v R ∨ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ J c)",
+   "new": "(h0S : S = E0Spear.spear v R ∨ U ∩ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ J c)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "(h0S : S = E0Spear.spear v R ∨ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) (hJ : IsPiece c I U J)\n",
+   "new": "(h0S : S = E0Spear.spear v R ∨ U ∩ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) (hJ : IsPiece c I U J)\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "(h0S : S = E0Spear.spear v R ∨ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) (hJ : IsPiece c I U J) :",
+   "new": "(h0S : S = E0Spear.spear v R ∨ U ∩ singType M 0 = ∅) (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) (hJ : IsPiece c I U J) :"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "/-- **Blunt spears, for every `𝔼_{>0}`-manifold `M*`**, the hypotheses being those of l.898. -/\ntheorem isSpearCurve_bspear_iff (hM : IsSpacetime C) (hP : BTZType.IsEManifold M {β | 0 < β}) (hR : 0 < R) {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ)\n    (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) {t₀ : ℝ} (ht₀ : t₀ ∈ I) (h₀ : c t₀ ∈ U) :\n    E0SpearCurves.IsSpearCurve (E0BluntSpear.bspear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) ↔\n      ∃ t ∈ connectedComponentIn (I ∩ c ⁻¹' U) t₀, c t ∈ interior U := by\n  have h0 : singType M 0 = ∅ := eq_empty_of_forall_notMem fun x hx => by\n    haveI := hM.isEManifold.locallyConnectedSpace\n    obtain ⟨α, hα, h⟩ := hP x hx.1\n    exact (ne_of_gt (show 0 < α from hα)) (h.unique hx.1 hx.2)\n  have key : ∀ (T : Set Mod0) (_ : T = co ⁻¹' E0BluntSpear.bspear v R) (φ : U ≃ₜ T), IsSingIso φ →\n      (E0SpearCurves.IsSpearCurve (E0BluntSpear.bspear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) ↔\n        ∃ t ∈ connectedComponentIn (I ∩ c ⁻¹' U) t₀, c t ∈ interior U) := by\n    rintro T rfl φ hφ\n    exact isSpearCurve_iff_of_region hM (isGoodRegion_bspear v hR) hφ (Or.inr h0) hc hE (isPiece_component ht₀ h₀)\n  exact key _ (bspear_eq_preimage v R) φ hφ\n\n",
+   "new": "/-- **Blunt spears in an `𝔼_{≥0}`-manifold `M`**, the hypotheses being those of l.898: `U` has no BTZ point, so it is in `reg_{>0}(M)`; `M` can\nhave some, and `c` can come from one. -/\ntheorem isSpearCurve_bspear_iff_of_disjoint (hM : IsSpacetime C) (h0 : U ∩ singType M 0 = ∅) (hR : 0 < R) {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ)\n    (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) {t₀ : ℝ} (ht₀ : t₀ ∈ I) (h₀ : c t₀ ∈ U) :\n    E0SpearCurves.IsSpearCurve (E0BluntSpear.bspear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) ↔\n      ∃ t ∈ connectedComponentIn (I ∩ c ⁻¹' U) t₀, c t ∈ interior U := by\n  have key : ∀ (T : Set Mod0) (_ : T = co ⁻¹' E0BluntSpear.bspear v R) (φ : U ≃ₜ T), IsSingIso φ →\n      (E0SpearCurves.IsSpearCurve (E0BluntSpear.bspear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) ↔\n        ∃ t ∈ connectedComponentIn (I ∩ c ⁻¹' U) t₀, c t ∈ interior U) := by\n    rintro T rfl φ hφ\n    exact isSpearCurve_iff_of_region hM (isGoodRegion_bspear v hR) hφ (Or.inr h0) hc hE (isPiece_component ht₀ h₀)\n  exact key _ (bspear_eq_preimage v R) φ hφ\n\n/-- An `𝔼_{>0}`-manifold has no BTZ point. -/\ntheorem singType_zero_eq_empty (hM : IsSpacetime C) (hP : BTZType.IsEManifold M {β | 0 < β}) : singType M 0 = ∅ :=\n  eq_empty_of_forall_notMem fun x hx => by\n    haveI := hM.isEManifold.locallyConnectedSpace\n    obtain ⟨α, hα, h⟩ := hP x hx.1\n    exact (ne_of_gt (show 0 < α from hα)) (h.unique hx.1 hx.2)\n\n/-- **Blunt spears, for every `𝔼_{>0}`-manifold `M*`**. -/\ntheorem isSpearCurve_bspear_iff (hM : IsSpacetime C) (hP : BTZType.IsEManifold M {β | 0 < β}) (hR : 0 < R) {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ)\n    (hc : C.CausalCurveIn ⊤ I c) (hE : NoEnd c I) {t₀ : ℝ} (ht₀ : t₀ ∈ I) (h₀ : c t₀ ∈ U) :\n    E0SpearCurves.IsSpearCurve (E0BluntSpear.bspear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) ↔\n      ∃ t ∈ connectedComponentIn (I ∩ c ⁻¹' U) t₀, c t ∈ interior U :=\n  isSpearCurve_bspear_iff_of_disjoint hM (by rw [singType_zero_eq_empty hM hP, inter_empty]) hR hφ hc hE ht₀ h₀\n\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "/-- `btzrem:curve_spear` with « that meet `Int(S)` », **for a blunt spear** of an `𝔼_{>0}`-manifold, any `φ`. -/\ntheorem btzrem_curve_spear_blunt (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (hP : BTZType.IsEManifold M {β | 0 < β}) (hR : 0 < R)\n    {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ) : RemarkFor C U φ (E0BluntSpear.bspear v R) := by\n  rintro I c hc x ⟨⟨t₀, ht₀, rfl⟩, h₀⟩ hm\n  rw [image_component hM hG hc.1 ht₀ h₀] at hm ⊢\n  obtain ⟨_, ⟨t, ht, rfl⟩, hti⟩ := hm\n  exact ⟨_, fun s hs => (connectedComponentIn_subset _ _ hs).1, rfl,\n    (isSpearCurve_bspear_iff hM hP hR hφ hc.1 (noEnd_of_inextensible hM hG.1 hc) ht₀ h₀).2 ⟨t, ht, hti⟩⟩\n\n",
+   "new": "/-- `btzrem:curve_spear` with « that meet `Int(S)` », **for a blunt spear without BTZ point in an `𝔼_{≥0}`-manifold `M`**, that is one in\n`reg_{>0}(M)`, and an inextensible curve of `M`; any `φ`. -/\ntheorem btzrem_curve_spear_blunt_of_disjoint (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (h0 : U ∩ singType M 0 = ∅) (hR : 0 < R)\n    {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ) : RemarkFor C U φ (E0BluntSpear.bspear v R) := by\n  rintro I c hc x ⟨⟨t₀, ht₀, rfl⟩, h₀⟩ hm\n  rw [image_component hM hG hc.1 ht₀ h₀] at hm ⊢\n  obtain ⟨_, ⟨t, ht, rfl⟩, hti⟩ := hm\n  exact ⟨_, fun s hs => (connectedComponentIn_subset _ _ hs).1, rfl,\n    (isSpearCurve_bspear_iff_of_disjoint hM h0 hR hφ hc.1 (noEnd_of_inextensible hM hG.1 hc) ht₀ h₀).2 ⟨t, ht, hti⟩⟩\n\n/-- `btzrem:curve_spear` with « that meet `Int(S)` », **for a blunt spear** of an `𝔼_{>0}`-manifold, any `φ`. -/\ntheorem btzrem_curve_spear_blunt (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (hP : BTZType.IsEManifold M {β | 0 < β}) (hR : 0 < R)\n    {φ : U ≃ₜ bspear v R} (hφ : IsSingIso φ) : RemarkFor C U φ (E0BluntSpear.bspear v R) :=\n  btzrem_curve_spear_blunt_of_disjoint hM hG (by rw [singType_zero_eq_empty hM hP, inter_empty]) hR hφ\n\n/-- The definition of l.621–626 read in an `𝔼_{≥0}`-manifold `M`, with `U* = reg_{>0}(U)`: the remark for `U*`. -/\ntheorem btzrem_curve_spear_blunt_star (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (h : IsBluntSpearNbhd R U) :\n    ∃ (v : ℝ) (φ : (U ∩ regType M {β | 0 < β} : Set M) ≃ₜ bspear v R), IsSingIso φ ∧ RemarkFor C _ φ (E0BluntSpear.bspear v R) := by\n  obtain ⟨hR, -, v, φ, hφ⟩ := h\n  refine ⟨v, φ, hφ, btzrem_curve_spear_blunt_of_disjoint hM hG ?_ hR hφ⟩\n  rw [regType_pos_eq hM.isEManifold]\n  exact eq_empty_of_forall_notMem fun x hx => hx.1.2 hx.2\n\n/-- **With the components in the parameter, `M` causal is enough**, for spears. -/\ntheorem curve_spear_of_isCausal (hM : IsSpacetime C) (hcaus : C.IsCausal) (hR : 0 < R) {φ : U ≃ₜ spear v R} (hφ : IsSingIso φ)\n    (hc : C.Inextensible ⊤ I c) {t₀ : ℝ} (ht₀ : t₀ ∈ I) (h₀ : c t₀ ∈ interior U) :\n    E0SpearCurves.IsSpearCurve (E0Spear.spear v R) (coord φ ∘ c) (connectedComponentIn (I ∩ c ⁻¹' U) t₀) :=\n  (isSpearCurve_spear_iff hM hR hφ hc.1 (noEnd_of_inextensible hM hcaus hc) ht₀ (interior_subset h₀)).2\n    ⟨t₀, mem_connectedComponentIn ⟨ht₀, (interior_subset h₀ : c t₀ ∈ U)⟩, h₀⟩\n\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean",
+   "old": "end Instance\n",
+   "new": "/-- **The remark of l.913 is false as printed in `𝔼₀` itself**, connected and globally hyperbolic: for a spear neighbourhood of each radius `R > 0` and\nevery singular isomorphism `φ` of it. The curve is the null line `r = R`, `θ = 0`. -/\ntheorem exists_printed_false_e0 {R : ℝ} (hR : 0 < R) : ∃ (Δ : Set Mod0) (p : Mod0) (U : Set Mod0), IsSpacetime (modelCausality none) ∧\n    (modelCausality none).GloballyHyperbolic ∧ ConnectedSpace Mod0 ∧ IsSpearNbhd (modelCausality none) Δ p R U ∧\n    ∀ (v : ℝ) (φ : U ≃ₜ spear v R), IsSingIso φ → ¬ PrintedFor (modelCausality none) U φ (E0Spear.spear v R) := by\n  have hD := isSpacetime_model none\n  have hG := globallyHyperbolic_model none\n  haveI := hD.isEManifold.locallyConnectedSpace\n  haveI : LocallyConnectedSpace (⊤ : Opens Mod0) := (⊤ : Opens Mod0).isOpen.isOpenEmbedding_subtypeVal.locallyConnectedSpace\n  let f : (⊤ : Opens Mod0) → Mod0 := Subtype.val\n  have hf : IsAEMorphism 𝐆 𝐗 f := isAEMorphism_opensSingular_val (⊤ : Opens Mod0)\n  have ho : IsOpenEmbedding f := (⊤ : Opens Mod0).isOpen.isOpenEmbedding_subtypeVal\n  have hW : spear 0 R ⊆ (⊤ : Opens Mod0) := fun _ _ => trivial\n  refine ⟨_, _, img f (spear 0 R), hD, hG, ?_, isSpearNbhd_of_chart hD hG hf ho hR hW, fun v φ hφ h => ?_⟩\n  · exact co.symm.surjective.connectedSpace co.symm.continuous\n  have hcN : (modelCausality none).CausalCurveIn ⊤ univ (fun t : ℝ => co.symm (t, (R : ℂ))) := causalCurveIn_line hD hf ho _\n  have hNE : NoEnd (fun t : ℝ => co.symm (t, (R : ℂ))) univ := fun q => by\n    have hV : {w : Mod0 | (co q).1 - 1 < (co w).1 ∧ (co w).1 < (co q).1 + 1} ∈ 𝓝 q :=\n      ((isOpen_lt continuous_const (continuous_fst.comp co.continuous)).inter\n        (isOpen_lt (continuous_fst.comp co.continuous) continuous_const)).mem_nhds ⟨sub_one_lt (co q).1, lt_add_one (co q).1⟩\n    refine ⟨fun h => ?_, fun h => ?_⟩\n    · obtain ⟨t₀, -, h'⟩ := h _ hV\n      have := (h' (min t₀ ((co q).1 - 2)) trivial (min_le_left _ _)).1\n      rw [co.apply_symm_apply] at this\n      linarith [min_le_right t₀ ((co q).1 - 2)]\n    · obtain ⟨t₀, -, h'⟩ := h _ hV\n      have := (h' (max t₀ ((co q).1 + 2)) trivial (le_max_left _ _)).2\n      rw [co.apply_symm_apply] at this\n      linarith [le_max_right t₀ ((co q).1 + 2)]\n  have hU : ∀ w, w ∈ img f (spear 0 R) ↔ w ∈ spear 0 R := fun w => ⟨by rintro ⟨x, hx, rfl⟩; exact hx, fun h => ⟨⟨w, trivial⟩, h, rfl⟩⟩\n  have hr : E0.rad ((R, (R : ℂ)) : E0) = R := by simp [E0.rad, abs_of_pos hR]\n  have hm : co.symm (R, (R : ℂ)) ∈ img f (spear 0 R) := by\n    rw [hU, mem_spear, co.apply_symm_apply, hr]\n    exact ⟨by show R ≤ 2 * (R - 0); linarith, le_rfl⟩\n  have hn : ∀ t : ℝ, co.symm (t, (R : ℂ)) ∉ interior (img f (spear 0 R)) := fun t ht => by\n    rw [interior_img ho] at ht\n    obtain ⟨x, hx, hxe⟩ := ht\n    have hx' : (x : Mod0) ∈ interior (spear 0 R) := hx\n    rw [show (x : Mod0) = co.symm (t, (R : ℂ)) from hxe, interior_spear hR, mem_setOf_eq, co.apply_symm_apply] at hx'\n    exact absurd hx'.2 (by simp [E0.rad, abs_of_pos hR])\n  obtain ⟨J, -, hJ, hc⟩ := h univ _ (inextensible_of_noEnd hcN hNE) _ ⟨⟨R, trivial, rfl⟩, hm⟩\n  refine isSpearCurve_false_of_disjoint hD hφ rfl (fun s hs => ?_) (fun s _ => hn s) hc\n  have h6 : co.symm (s, (R : ℂ)) ∈ (fun t : ℝ => co.symm (t, (R : ℂ))) '' J := ⟨s, hs, rfl⟩\n  rw [hJ] at h6\n  exact (connectedComponentIn_subset _ _ h6).2\n\nend Instance\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "cf0c41eb1415e17e9c440c1614cb705da36c950a6faa4ca3cc951f3487ec886e",
+   "new": "78c7ac1676dfa63ffa0ea62ffcfca67f3c46126eb441efab81a73c0d81268b1c"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "    \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt\",\n    \"GX",
+   "new": "    \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt\",\n    \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt_of_disjoint\",\n    \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt_star\",\n    \"GX.EGeZeroCurveSpear.curve_spear_of_isCausal\",\n    \"GX.EGeZeroCurveSpear.exists_printed_false_e0\",\n    \"GX"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "\"M an E_{>0}-manifold, as l.623; phi : U -> reg(J^+((v,0,0)) cap {r <= R})\"",
+   "new": "\"M an E_{>0}-manifold, as l.623; or M an E_{>=0}-manifold, as l.913, U without BTZ point, and the inextensible curves of M; phi : U -> reg(J^+((v,0,0)) cap {r <= R})\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "It is so for every singular isomorphism phi. To add",
+   "new": "It is so for every singular isomorphism phi. In E_0 itself, connected: exists_printed_false_e0. To add"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "Nothing else is missing in the sentence: a component satisfies",
+   "new": "For the arcs of c in S, that is the components in the parameter, nothing else is missing in the sentence: an arc satisfies"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "resp. E_{>0}-manifold, causal or not, for a causal curve that tends to no point of M at its ends, and the components in the parameter.\"",
+   "new": "resp. E_{>0}-manifold, causal or not, for a causal curve that tends to no point of M at its ends, and the components in the parameter; for M causal, inextensible is enough (curve_spear_of_isCausal). For the components of the set c cap U a condition on M is needed: without causality one of them can be two arcs that cross (by hand).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "with « inextensible » of DEC-13, for M causal.\"",
+   "new": "with « inextensible » of DEC-13, for M causal (by hand, for every M: an end of c in U would be the first point of c on a BTZ line that is a circle, and U would contain a ray of this line).\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "the curve over [0,+oo[ that goes round the closed BTZ line\"",
+   "new": "the curve over [0,+oo[ that goes round the closed BTZ line; this quotient has no spear neighbourhood\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json",
+   "old": "\"in each spear, btzrem_curve_spear and btzrem_curve_spear_blunt give IsSpearCurve for GX.E0SpearCurves.cor_intersect_printed; the components that do not meet Int(S) are to be treated apart, they are in the boundary of S\"",
+   "new": "\"not needed: that reg_{>0}(M) is Cauchy-complete, the only use of the remark (l.1093), is GX.EGeZeroSpearFamily.exists_star, by another proof. For the printed proof: btzrem_curve_spear gives IsSpearCurve for GX.E0SpearCurves.cor_intersect_printed; the components that do not meet Int(S) are in the boundary of S, where Sigma and Sigma* are the same circle\""
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean": {
+   "before": "cf0c41eb1415e17e9c440c1614cb705da36c950a6faa4ca3cc951f3487ec886e",
+   "after": "78c7ac1676dfa63ffa0ea62ffcfca67f3c46126eb441efab81a73c0d81268b1c"
+  },
+  "lean-gx/campaign/T-btz-egezero-curve-spear/REPORT.json": {
+   "before": "e6e79f44379e57c4489ee524e63893cc1994f6d565e0d201b6ccc2f99e14060a",
+   "after": "1cb10a79e4c2eae36d2e2e9eb426ee266577b15fb96ce52b4bc73d910e2f77b1"
+  }
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. Replace DATE.",
+  "1_file": "git mv lean-gx/scaffold/GXScaffold/BTZ/EGeZeroCurveSpear.lean lean-gx/GX/BTZ/EGeZeroCurveSpear.lean, after lean_edits; the graduation rules do not change the text.",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "\"OQ-222, may « that meet Int(S) » be added; T-btz-egezero-curve-spear: the Lean is for E₀-manifolds, the remark for every E_{≥0}-manifold\"",
+    "new": "\"OQ-222, may « that meet Int(S) » be added; with these words it is a theorem for every globally hyperbolic E_{≥0}-manifold, spears and blunt spears: GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd\""
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "By hand: in E₀ the line r = R, θ = 0 meets the spear of radius R in a half-line of the shaft. To add: the connected components « that meet Int(S) ».",
+    "new": "In E₀ the line r = R, θ = 0 is an inextendible causal curve and meets the spear of radius R in a half-line of the shaft: theorems, GX.EGeZeroCurveSpear.exists_printed_false_e0, and exists_printed_false for a blunt spear too. To add: the connected components « that meet Int(S) »."
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.E0Surgery.rem_curve_spear\", \"GX.E0Surgery.SpearSurgeryDatum.isSpearArc_of_inextensible\"]",
+    "new": "extra_lean_files = [\"GX/BTZ/EGeZeroCurveSpear.lean\", \"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd\", \"GX.EGeZeroCurveSpear.exists_printed_false_e0\", \"GX.EGeZeroCurveSpear.exists_printed_false\", \"GX.E0Surgery.rem_curve_spear\", \"GX.E0Surgery.SpearSurgeryDatum.isSpearArc_of_inextensible\"]"
+   }
+  ],
+  "2_curation_note": "lean_proved_override = \"partial\" is there already and stays. The second pair changes the finding, from « by hand » to a theorem: the entry btzrem:curve_spear of papers/btz/certificate/restatements.toml quotes the old one; its status stays « found ».",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.BTZ.EGeZeroBluntSpear",
+    "line": "import GX.BTZ.EGeZeroCurveSpear"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "A subset with boundary read in one chart of the ambient manifold: regularity from the past or the future of the point, then GX.EGeZeroCurveSpear.IsCoord.extendsAt",
+   "kind": "pattern",
+   "body": "GX/BTZ/EGeZeroCurveSpear.lean, for every E_{≥0}-manifold. (1) φ : U → S ⊂ E₀ a singular isomorphism, U not open: at a boundary point x of U, φ is the restriction of a chart of M as soon as x is regular in M, or on the axis (IsCoord.extendsAt_reg, extendsAt_axis): Int(S) is dense in S and small balls cut it along a connected set, so one isometry serves. (2) x is not massive if the past, or the future, of φ(x) near φ(x) is in Int(S): a massive line through x would enter Int(U) (notMem_singType_pos). At the rim of the head neither holds, and a massive point can be there. (3) A causal curve that meets Int(U) does not meet the rim, by the monotone functions r and τ − r/2 (le_of_meets), so φ ∘ c is causal on the whole arc. (4) « Inextensible » (DEC-13) is « no end point in M » for M causal, with no global hyperbolicity (noEnd_of_inextensible). (5) Components: those in the parameter need no condition on M; those of the set c ∩ U are the same if M is globally hyperbolic, J^±(x) being closed (image_component)."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "one word: may « that meet the interior of S » be added at l.913? (N77 § 8, 1; to be an OQ row.) SIZE [c]: 300 to 500 lines.\"",
+    "new": "one word: may « that meet the interior of S » be added at l.913? (N77 § 8, 1; to be an OQ row.) SIZE [c]: 300 to 500 lines. RESULT (AUDIT-2, DATE): GX/BTZ/EGeZeroCurveSpear.lean, namespace GX.EGeZeroCurveSpear, 0 sorry. btzrem_curve_spear and btzrem_curve_spear_blunt, M globally hyperbolic; btzrem_curve_spear_blunt_of_disjoint: a blunt spear in reg_{>0}(M) and the curves of M; for the arcs of c, M causal (curve_spear_of_isCausal), and an iff for curves with no end. As printed the remark is false: exists_printed_false_e0, exists_printed_false. The row waits on OQ-222.\""
+   }
+  ],
+  "6_statuses": {
+   "T-btz-egezero-curve-spear": "done (the statement is proved; the row waits on OQ-222). Do not pass --evidence."
+  },
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "after": "| `GX.BTZ.EGeZeroBluntSpear` |",
+    "line": "| `GX.BTZ.EGeZeroCurveSpear` | none marked: `btzrem:curve_spear` waits on OQ-222 | btz l.913 for every globally hyperbolic E_{≥0}-manifold, spears and blunt spears: a connected component of the trace of an inextensible causal curve that meets Int(S) satisfies the hypotheses of l.886, l.898; as printed, without « that meet Int(S) », it is false |"
+   }
+  ],
+  "8_register": []
+ },
+ "if_certified": {
+  "note": "Only after the author answers YES to OQ-222, and after master_text. NO: nothing here is used.",
+  "docstring_marks": [
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroCurveSpear.lean",
+    "old": "Row\n`btzrem:curve_spear`, not marked: the sentence is false as printed and what is proved adds « that meet `Int(S)` » (OQ-222).",
+    "new": "Row\n**`btzrem:curve_spear`**, with « that meet `Int(S)` » added: the sentence is false as printed (OQ-222, DEC-NNN)."
+   }
+  ],
+  "curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzrem:curve_spear\"\nextra_lean_files = [\"GX/BTZ/EGeZeroCurveSpear.lean\", \"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd\", \"GX.EGeZeroCurveSpear.exists_printed_false_e0\", \"GX.EGeZeroCurveSpear.exists_printed_false\", \"GX.E0Surgery.rem_curve_spear\", \"GX.E0Surgery.SpearSurgeryDatum.isSpearArc_of_inextensible\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"OQ-222, may « that meet Int(S) » be added; with these words it is a theorem for every globally hyperbolic E_{≥0}-manifold, spears and blunt spears: GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd\"\nnotes = \"T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B21 row, marked there as brunswic2021cauchy:rem:curve_spear when they were gx's cited results (DEC-23), closed for E₀-manifolds. Partial here because the paper states it for E_{≥0}-manifolds: Lean narrower than the paper is never its anchor.\"\npaper_findings = [\"BTZ_1.tex l.913, false as printed: a connected component of the intersection that does not enter Int(S) does not satisfy the hypothesis « whose restriction to Int(S) is not empty ». In E₀ the line r = R, θ = 0 is an inextendible causal curve and meets the spear of radius R in a half-line of the shaft: theorems, GX.EGeZeroCurveSpear.exists_printed_false_e0, and exists_printed_false for a blunt spear too. To add: the connected components « that meet Int(S) ».\"]",
+    "new": "label = \"btzrem:curve_spear\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/EGeZeroCurveSpear.lean\", \"GX/BTZ/SpearCurves.lean\", \"GX/BTZ/EGeZeroSpears.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.EGeZeroCurveSpear.btzrem_curve_spear\", \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt\", \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt_of_disjoint\", \"GX.EGeZeroCurveSpear.btzrem_curve_spear_blunt_star\", \"GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd\", \"GX.EGeZeroCurveSpear.isSpearCurve_spear_iff\", \"GX.EGeZeroCurveSpear.isSpearCurve_bspear_iff\", \"GX.EGeZeroCurveSpear.isSpearCurve_bspear_iff_of_disjoint\", \"GX.EGeZeroCurveSpear.curve_spear_of_isCausal\", \"GX.EGeZeroCurveSpear.image_component\", \"GX.EGeZeroCurveSpear.noEnd_of_inextensible\", \"GX.EGeZeroCurveSpear.RemarkFor\", \"GX.EGeZeroCurveSpear.PrintedFor\", \"GX.EGeZeroCurveSpear.exists_printed_false_e0\", \"GX.EGeZeroCurveSpear.exists_printed_false\", \"GX.EGeZeroCurveSpear.exists_instance\", \"GX.E0SpearCurves.IsSpearCurve\", \"GX.EGeZeroSpears.IsSpearNbhd\", \"GX.EGeZeroSpears.IsBluntSpearNbhd\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.E0Surgery.rem_curve_spear\"]\nnotes = \"T-btz-egezero-curve-spear (atlas-team). The remark with the words « that meet Int(S) » after « the connected components », a correction that the author has accepted (DEC-NNN); as printed it is false, a theorem. M a globally hyperbolic E_{≥0}-manifold, massive particles included, connected or not, S a spear neighbourhood in M, c an inextensible causal curve of M: each connected component of the set c ∩ S that meets Int(S) is an arc of c, and in the coordinates of S it is a causal curve in S, closed in S, whose restriction to Int(S) is not empty and is inextendible in Int(S), the hypotheses of l.885–886 as ruled by DEC-360 (GX.EGeZeroCurveSpear.btzrem_curve_spear). The same for a blunt spear neighbourhood of an E_{>0}-manifold, l.623 (btzrem_curve_spear_blunt), and of reg_{>0}(M) with the curves of M (btzrem_curve_spear_blunt_of_disjoint, btzrem_curve_spear_blunt_star). It holds for every singular isomorphism of the neighbourhood, and the neighbourhoods are those of l.611 and l.621 (DEC-361). « M globally hyperbolic » is not printed at l.913; it is DEC-125 (d), and DEC-358 for the sense. For the arcs of c in S, the components in the parameter, it is not needed: an arc satisfies the hypotheses if and only if it meets Int(S), for every M and every causal curve with no end in M (isSpearCurve_spear_iff, isSpearCurve_bspear_iff_of_disjoint), so for every inextensible one if M is causal (curve_spear_of_isCausal). Instance with a massive line, for a spear and a blunt spear, with a curve that enters and one that does not: exists_instance. Before, for the charted E₀-manifolds: GX.E0Surgery.rem_curve_spear. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.913, false as printed: a connected component of the intersection that does not enter Int(S) does not satisfy the hypothesis « whose restriction to Int(S) is not empty ». In E₀ the line r = R, θ = 0 is an inextendible causal curve and meets the spear of radius R in a half-line of the shaft: theorems, GX.EGeZeroCurveSpear.exists_printed_false_e0, and exists_printed_false for a blunt spear too. To add: the connected components « that meet Int(S) ».\"]"
+   }
+  ],
+  "readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "none marked: `btzrem:curve_spear` waits on OQ-222",
+    "new": "`btzrem:curve_spear`, « that meet Int(S) » added (DEC-NNN)"
+   }
+  ],
+  "register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "The three statements that the remark is about do not depend on the answer. | btzrem:curve_spear | OPEN |",
+    "new": "The three statements that the remark is about do not depend on the answer. | btzrem:curve_spear | RULED (DEC-NNN) |"
+   }
+  ],
+  "dec": "| DEC-NNN | DATE | btz § 2.1, btzrem:curve_spear (l.913–914), after T-btz-egezero-curve-spear (GX/BTZ/EGeZeroCurveSpear.lean); answers OQ-222; DEC-125, DEC-358, DEC-360 and DEC-361 are kept: (a) the words « that meet Int(S) » are added after « the connected components »: the author's answer to OQ-222, YES. As printed the remark is false, a theorem (GX.EGeZeroCurveSpear.exists_printed_false_e0, exists_printed_false), and the finding stays on the row; (b) by delegation (DEC-213): M is globally hyperbolic. L.913 has « some E_{≥0}-manifold M » only: a fact. The author has accepted this added hypothesis for the same remark, Remark 2.12 of brunswic2021cauchy, DEC-125 (d), and l.883 has « given a globally hyperbolic E_{≥0}-manifold M » for the use of these lemmas. The choice is that it holds for this row. The other side: a ruling on gx certifies no row of btz. For the choice: for the arcs of c in S, the components in the parameter, the hypothesis is not needed, theorems (isSpearCurve_spear_iff, isSpearCurve_bspear_iff_of_disjoint; curve_spear_of_isCausal for M causal), and for the components of the set c ∩ S some condition is needed, by hand: without causality two arcs of c can cross in S; (c) by delegation: « (blunt) spear neighborhood in M » is that of l.623 for an E_{>0}-manifold M, and for an E_{≥0}-manifold M one without BTZ point, with the curves of M; the two are proved. The statement of record is GX.EGeZeroCurveSpear.btzrem_curve_spear_nbhd, with btzrem_curve_spear_blunt_of_disjoint | AUTHOR | (a) answer « YES » to OQ-222; (b), (c) delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse them by a later DEC row |",
+  "roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "exists_printed_false_e0, exists_printed_false. The row waits on OQ-222.",
+    "new": "exists_printed_false_e0, exists_printed_false. The row is certified (OQ-222, DEC-NNN)."
+   }
+  ],
+  "hub": "none: reports/atlas/hub.toml has no entry for this row"
+ },
+ "further_round_needed": true,
+ "further_round_reason": "lean_edits adds six declarations written by this auditor (three of them statements that a certified row would cite). They compile; another reader should compare them with l.913. Nothing already in the file is changed but the hypothesis h0S, made weaker.",
+ "rehearsal": "On a copy of the hub: lean_edits, report_edits, graduation, master_text, then if_certified with DEC-368. Each old string occurs once. ledger_curate and the ledger build pass (row partial after graduation, closed with bucket A after if_certified); restate and registers checks hold; the graduated and marked file compiles. roadmap.py check gives in the copy only « done without an existing commit », the copy having no history."
+}

@@ -1,0 +1,107 @@
+{
+ "target": "T-btz-egezero-abs-max",
+ "auditor_round": 2,
+ "independent": "AUDIT-1.json was not in the directory when this was written, and was not read",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "btzprop:abs_max",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "no new one: DEC-358, DEC-364 (c), DEC-365 cover it",
+   "notes": "All the clauses of l.1079-1081, for every A and every E_A-manifold M, no hypothesis added. My own statement, written from the text (compiled_probe, row), follows from btzprop_abs_max. What is certified is a corrected form: « E_{A*}-maximal » in the letter of l.1044 is false for every M of l.1079 (false_of_letter). No bold mark in the scaffold file, as it must be."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy renamed by the graduation rules, -DwarningAsError=true; #print axioms on the ten declarations of the REPORT: propext, Classical.choice, Quot.sound",
+  "header_end": 4700,
+  "name_clash": "none",
+  "public_not_": "none"
+ },
+ "scope": "the closer touched its file and its campaign directory only; the other untracked files are those of T-btz-egezero-curve-spear and T-btz-abs-max-e0-printed; roadmap/roadmap.toml is modified, one line, not by this file's text",
+ "rulings": {
+  "DEC-358": "respected: Causal.Causality.GloballyHyperbolic (causal, compact diamonds) for M, reg_{>0}(M) and N. The row is not certified in the words of l.224, and its notes have to say so, as DEC-358 (a) asks.",
+  "DEC-364": "respected: IsEAMaximalOver (each component of N meets the image), and for M connected IsEAMaximal (N connected). DEC-364 says that the classes of targets give one notion « for a Cauchy-compact M », and here the maximal manifold is reg_{>0}(M), which is not Cauchy-compact when M has a BTZ line. This has no effect: IsEAMaximalOver is the largest of these classes, so each smaller one follows; and the other correction, N arbitrary and the image a union of components of N, is equivalent to it for every spacetime, compact Cauchy surface or not (compiled_probe, over_iff_comp). So the choice of (a) has no effect on this row.",
+  "DEC-365": "respected: (b) IsSmoothCauchyCompact and IsSmoothCauchyComplete, the strong form in the hypothesis and in the conclusion; the last clause, for each Σ with IsSmoothCauchySurface, IsSurface ∞ and IsCompact, gives Σ* equal to Σ near each massive point, as (b) and (c) ask; (e) « globally hyperbolic » is a hypothesis apart."
+ },
+ "readings_tested": [
+  "M empty: reg_{>0}(M) empty, the three clauses hold; for M not empty and connected the clause with N connected is given, and it is not claimed for M empty.",
+  "0 not in A: M has no BTZ point, reg_{>0}(M) = M, A* = A.",
+  "reg_{>0}(M): regular points have type 2π, so they are in it; the complement is sing_0(M) (regType_pos_eq).",
+  "Cauchy-maximal: among the E_A-manifolds or the E_{≥0}-ones, one notion (isCauchyMaximal_iff_isCauchyMax); a Cauchy embedding sends one Cauchy surface, or each, to one (EGeZeroTube.image_cauchy; the hypothesis of row takes « each »).",
+  "« Isomorphism »: IsIsom, a homeomorphism that is an a.e. morphism in the two directions.",
+  "M in Type, not in any universe: a second countable M has a copy there; disclosed."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean:25",
+   "what": "« The proof is the printed one but for the mixed diamond » is false for « Cauchy-complete »: l.1091 extends the circle Σ ∩ S by lem:curve_extension (ii); the Lean takes GX.EGeZeroSpearFamily.exists_star, where Σ itself is changed in the spears (the finding already on the row, l.1090-1093, says why the printed Σ* is not smooth).",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean:26, :389; REPORT.json, findings 1",
+   "what": "« since ∂S is closed, then K' is compact » is on l.1108 only.",
+   "fix": "lean_edits 1 and 2, report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean:685",
+   "what": "The docstring of exists_instance says « no BTZ point », which the statement does not say (the type 0 is in A = {0, π}).",
+   "fix": "lean_edits 3"
+  }
+ ],
+ "findings_on_the_text": [
+  "BTZ_1.tex:1108, confirmed, a gap of the proof: K is compact in N and ∂S is closed in M, but nothing printed shows that ∂S ∩ J⁻(q) is closed in M̄; one has to show that the BTZ line of p leaves J⁻(q). The statement is right.",
+  "BTZ_1.tex:1044 with 1080, confirmed: E_{A*}-maximal to the letter is false for every M, by M* → M* ⊔ E.",
+  "BTZ_1.tex:1095, confirmed: « pushforward » for « push-out »; and l.1048 is used for M → M̄, so each component of M̄ has to meet M: it does if each component of N meets M*.",
+  "BTZ_1.tex:1090, wording, not in the REPORT: « Let Σ be a Cauchy-surface of M »: a smooth spacelike compact one is needed, since Σ* is Σ outside the spears and has to be smooth, spacelike and complete.",
+  "BTZ_1.tex:1093, 1105, 1112, typographical: « applied to the in each spear neighborhood », « of vertex p such and let », « which compact »."
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean",
+   "old": "**The proof** is the printed one but for the mixed diamond `J(p, q)`, `p` a BTZ point and `q` not one. L.1108–1109",
+   "new": "**The proof.** « Globally hyperbolic » is `btzrem_reg_GH`; `Σ*` is that of `GX/BTZ/EGeZeroSpearFamily.lean`, `Σ` changed in the spears, and not the extension of a circle by\n`lem:curve_extension` (l.1091). The maximality is proved as printed but for the mixed diamond `J(p, q)`, `p` a BTZ point and `q` not one. L.1108"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean",
+   "old": "what l.1108–1109 uses when",
+   "new": "what l.1108 uses when"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroRegMax.lean",
+   "old": "and the image of `{0} × P`. It has massive points and no BTZ point. -/",
+   "new": "and the image of `{0} × P`. It has massive points; it has no BTZ point, which the proof shows (`hMA`) and the statement does not say. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-abs-max/REPORT.json",
+   "old": "BTZ_1.tex:1108-1109, a gap",
+   "new": "BTZ_1.tex:1108, a gap"
+  }
+ ],
+ "sha256": {
+  "lean_before": "88c79aeb5e62df3d258ed88fdd9a01e582af58bc23ff46d44f3339b848f822ea",
+  "lean_after": "1fddfa5040df91c148449126033a474c22b318bcf1c0fa32982b19f2bd6e6463",
+  "report_before": "35917fdd3a94a990caac5a458adc5305e181583455b148c34a375b43ac873d4b",
+  "report_after": "8513456d6ea9539c3b3fd3cec98453edcd3fae97a65f91101a537ee0d14f5b2b"
+ },
+ "master_text": {
+  "note": "the graduation texts are those of round 1; only this is to be added to the new notes of btzprop:abs_max in papers/btz/certificate/curation.toml",
+  "notes_sentences": "« Globally hyperbolic » is causal with compact diamonds, for M, reg_{>0}(M) and N (DEC-358), not the words of l.224. « E_{A*}-maximal » is l.1044 corrected (DEC-364): each component of N meets the image, or N connected for M connected; the other correction, N arbitrary and the image a union of components of N, is equivalent to it here too, though reg_{>0}(M) is not Cauchy-compact in general (lean-gx/campaign/T-btz-egezero-abs-max/AUDIT-2.json, over_iff_comp). To the letter of l.1044 it is false for every M: GX.EGeZeroRegMax.false_of_letter. No instance has a BTZ line: none is known in the library for a Cauchy-compact M."
+ },
+ "compiled_probe": {
+  "where": "to be put at the end of the graduated copy of the file, before « end GX », with the notations and universes of the file; compiled with no sorry, standard axioms",
+  "contents": "over_iff_comp: the two corrections of l.1044 are equivalent for every spacetime. row: the statement read from the text, from btzprop_abs_max.",
+  "lean": "namespace AuditTwo\nopen EGeZeroBridge IsomFamily SingSubmanifold EGeZeroCausality EGeZeroRegMax\nattribute [local instance] causalStr\n\nsection\nvariable {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} {A : Set ℝ}\n\n/-- The word of l.1044 with no condition on `N`, conclusion: the image is a union of components of `N`. -/\ndef Comp (M : Type u) [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] (A : Set ℝ) : Prop :=\n  ∀ (N : Type w) [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N] (D : Causal.Causality N) (φ : M → N), IsSpacetime D → D.GloballyHyperbolic →\n    BTZType.IsEManifold N A → IsAEMorphism 𝐆 𝐗 φ → IsEmbedding φ → ∀ y ∈ range φ, connectedComponent y ⊆ range φ\n\n/-- For every spacetime `M`, compact Cauchy surface or not, the two corrections of l.1044 are the same. -/\ntheorem over_iff_comp (hC : IsSpacetime C) : EGeZeroAbsMax.IsEAMaximalOver.{u, w} M A ↔ Comp.{u, w} M A := by\n  constructor\n  · intro h N _ _ D φ hD hGN hN hφ he y hy z hz\n    haveI := hD.isEManifold.locallyConnectedSpace\n    let U : Set N := {y | (connectedComponent y ∩ range φ).Nonempty}\n    have hsat : ∀ a b : N, b ∈ connectedComponent a → (a ∈ U ↔ b ∈ U) := fun a b hab => by\n      show (connectedComponent a ∩ _).Nonempty ↔ (connectedComponent b ∩ _).Nonempty\n      rw [connectedComponent_eq hab]\n    have hUo : IsOpen U := isOpen_iff_mem_nhds.2 fun a ha =>\n      Filter.mem_of_superset (isOpen_connectedComponent.mem_nhds mem_connectedComponent) fun b hb => (hsat a b hb).1 ha\n    let W : Opens N := ⟨U, hUo⟩\n    have hS := singularFlatAxioms hD\n    have hconn : ∀ a b : N, D.le ⊤ a b → b ∈ connectedComponent a := fun a b hab => by\n      obtain ⟨γ, hγ, h0, h1⟩ := (hS.causallyArcConnected ⊤ le_rfl a b).1.1 hab\n      have hc := hγ.continuousOn D.isRelFamily_le\n      exact (isPreconnected_Icc.image γ hc).subset_connectedComponent ⟨0, ⟨le_rfl, zero_le_one⟩, h0⟩ ⟨1, ⟨zero_le_one, le_rfl⟩, h1⟩\n    have hconv : D.CausallyConvexIn (W : Set N) ⊤ := ⟨fun _ _ => trivial, fun p hp q _ x hx =>\n      (hsat p x (hconn _ _ (Causal.Causality.mem_diamond.1 hx).1)).1 hp⟩\n    have hWs : IsSpacetime (openCausality D W) := isSpacetime_opens hD W (hS.causallyArcConnected.absolutelyMinimalOn_all W)\n    have hWG : (openCausality D W).GloballyHyperbolic := Causal.Causality.globallyHyperbolic_toSubtype\n      (E0AbsMax.globallyHyperbolicOn_of_causallyConvexIn hGN hS.causallyArcConnected hconv)\n    have hmem : ∀ x, φ x ∈ W := fun x => ⟨φ x, mem_connectedComponent, x, rfl⟩\n    have hf : IsAEMorphism 𝐆 𝐗 (fun x => (⟨φ x, hmem x⟩ : W)) := isAEMorphism_of_val_comp _ hφ\n    have hfe : IsEmbedding (fun x => (⟨φ x, hmem x⟩ : W)) := he.codRestrict _ hmem\n    have hsub : ∀ y : W, (connectedComponent y ∩ range (fun x => (⟨φ x, hmem x⟩ : W))).Nonempty := fun y => by\n      obtain ⟨_, hy, x, rfl⟩ := y.2\n      refine ⟨⟨φ x, hmem x⟩, ?_, x, rfl⟩\n      have h1 : connectedComponent (y : N) ⊆ U := fun b hb => (hsat _ b hb).1 y.2\n      have h2 : IsPreconnected ((↑) ⁻¹' connectedComponent (y : N) : Set W) :=\n        by\n        have h3 : ((↑) : W → N) '' ((↑) ⁻¹' connectedComponent (y : N)) = connectedComponent (y : N) :=\n          image_preimage_eq_of_subset (h1.trans (by rw [Subtype.range_coe]; exact subset_rfl))\n        have h4 : IsPreconnected (((↑) : W → N) '' ((↑) ⁻¹' connectedComponent (y : N))) := by rw [h3]; exact isPreconnected_connectedComponent\n        exact W.isOpen.isOpenEmbedding_subtypeVal.isInducing.isPreconnected_image.1 h4\n      exact h2.subset_connectedComponent mem_connectedComponent hy\n    have hs := (h W (openCausality D W) _ hWs hWG (EGeZeroExtensions.isEManifold_opens hN W) hsub hf hfe).surjective\n    have hyU : y ∈ U := ⟨y, mem_connectedComponent, hy⟩\n    obtain ⟨x, hx⟩ := hs ⟨z, (hsat y z hz).1 hyU⟩\n    exact ⟨x, congrArg Subtype.val hx⟩\n  · intro h N _ _ D φ hD hGN hN hm hφ he\n    refine EGeZeroAbsMax.isIsom_of_surjective hC hD hφ he.injective fun y => ?_\n    obtain ⟨z, hz, hzr⟩ := hm y\n    exact h N D φ hD hGN hN hφ he z hzr (by rw [← connectedComponent_eq hz]; exact mem_connectedComponent)\nend\n\n/-- The row as I read it, written before the Lean: each clause apart, `O` replaced by the set itself, and the three corrections of l.1044. -/\ntheorem row {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} {A : Set ℝ} (hC : IsSpacetime C)\n    (hM : BTZType.IsEManifold M A) (hG : C.GloballyHyperbolic)\n    (hc : ∃ S : Set M, C.IsCauchySurface S ∧ (∀ x ∈ S, x ∈ Reg 𝐆 𝐗 M → CuspCauchy.IsSpacelikeAt ⊤ S x) ∧ EGeZeroAddParam.IsSurface ∞ S ∧ IsCompact S)\n    (hmax : ∀ (N : Type) [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N] (D : Causal.Causality N) (φ : M → N), IsSpacetime D → D.GloballyHyperbolic →\n      BTZType.IsEManifold N A → IsAEMorphism 𝐆 𝐗 φ → IsEmbedding φ → (∀ S, C.IsCauchySurface S → D.IsCauchySurface (φ '' S)) → Surjective φ) :\n    ∃ O : Opens M, (∀ x, x ∈ O ↔ ∃ β, 0 < β ∧ BTZType.HasType β x) ∧ (∀ x : O, x ∈ Sing 𝐆 𝐗 O → ∃ β ∈ A, β ≠ 0 ∧ BTZType.HasType β x) ∧\n      (openCausality C O).GloballyHyperbolic ∧\n      EGeZeroAbsMax.IsEAMaximalOver.{0, w} O (A \\ {0}) ∧ Comp.{0, w} O (A \\ {0}) ∧ (ConnectedSpace M → EGeZeroAbsMax.IsEAMaximal.{0, w} O (A \\ {0})) ∧\n      ∃ S' : Set O, (openCausality C O).IsCauchySurface S' ∧ (∀ x ∈ S', x ∈ Reg 𝐆 𝐗 O → CuspCauchy.IsSpacelikeAt ⊤ S' x) ∧\n        EGeZeroAddParam.IsSurface ∞ S' ∧ CuspCauchy.IsMetricallyComplete S' := by\n  obtain ⟨O, hO⟩ := exists_opens_regType hC\n  obtain ⟨S, h1, h2, h3, h4⟩ := hc\n  have hmax' : E0Class.IsCauchyMaximal C A := fun N _ _ D φ hD hN hφ => hmax N D φ hD hφ.2 hN hφ.3 hφ.4.isEmbedding\n    fun S hS => EGeZeroTube.image_cauchy hC hD hφ hS\n  obtain ⟨⟨k1, k2⟩, k3, ⟨k4, k5⟩, ⟨S', k6, k7, k8⟩, -⟩ := btzprop_abs_max.{w} hC hM hG ⟨S, ⟨h1, h2⟩, h3, h4⟩ hmax' hO\n  refine ⟨O, fun x => ?_, fun x hx => ?_, k3, k4, (over_iff_comp k1).1 k4, fun hc => (k5 hc).2, S', k6.1, k6.2, k7, k8⟩\n  · rw [← SetLike.mem_coe, hO]; rfl\n  · obtain ⟨β, hβ, h⟩ := k2 x hx; exact ⟨β, hβ.1, hβ.2, h⟩\nend AuditTwo\n#print axioms GX.AuditTwo.row\n#print axioms GX.AuditTwo.over_iff_comp\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "no Lean statement or proof is changed; three edits of prose, compiled with the file"
+}

@@ -1,0 +1,7 @@
+---
+id: 1436
+title: The push-out of a Cauchy-maximal M and of an extension of reg_{>0}(M) is globally hyperbolic: GX.EGeZeroRegMax.exists_pushout, and how to cut a spear at a lid
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-egezero-abs-max. GX/BTZ/EGeZeroRegMax.lean, for every E_{≥0}-manifold. (1) exists_pushout: M globally hyperbolic and Cauchy-maximal, not asked Cauchy-compact, N globally hyperbolic with no BTZ point, j : reg_{>0}(M) → N an embedding; it gives M̄ globally hyperbolic, a : M → M̄ an open embedding, b : N → M̄ a BTZ-embedding, a = b ∘ j on reg_{>0}(M), and a x = b y only there. So j is onto as soon as a is. (2) A spear is closed in M and not compact; in a larger space it has to be shown closed. Cut it at a lid τ = T: compact, so closed everywhere, and a causal curve goes out of it through the wall or the lid (exit). The lid is above no point of J⁻(q) if the BTZ line leaves J⁻(q) (MixedData.exists_bound_axis). (3) The time t of E_α, α > 0, is affine in τ along a vertical null line of a chart into E₀, with a constant slope that is not 0; so such a line has no limit at a regular or massive point (vertical_noLimit). (4) To follow a causal relation out of a set covered by one chart, use the gluing axiom with the cover {domain of the chart, complement of the set} and head_induction_on; the curve is needed in the model only (exit). (5) E_{A*}-maximal: never with all the targets of l.1044 (false_of_letter), but IsEAMaximalOver, or IsEAMaximal for a connected manifold (DEC-364).

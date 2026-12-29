@@ -86,11 +86,15 @@ import GX.BTZ.EGeZeroCausality
 import GX.BTZ.EGeZeroSpears
 import GX.BTZ.EGeZeroTube
 import GX.BTZ.EGeZeroSpearFamily
+import GX.BTZ.EGeZeroRegMax
 import GX.BTZ.EGeZeroBluntSpear
+import GX.BTZ.EGeZeroCurveSpear
+import GX.BTZ.EGeZeroCurveArcs
 import GX.BTZ.EGeZeroExtensions
 import GX.BTZ.EGeZeroExtensionCausality
 import GX.BTZ.EGeZeroGluing
 import GX.BTZ.CommonRegPrinted
+import GX.BTZ.AbsMaxPrinted
 import GX.BTZ.AdmissibleLinear
 import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
