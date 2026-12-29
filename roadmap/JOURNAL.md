@@ -3598,3 +3598,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - no ledger row can close without the author. Four targets ready, each a sentence of bbs § 3.7 or of the 3+1 notes with no theorem in Lean: T-bbs-ads-wedge-glue-quotient (l.1349–1355, l.1450–1453), T-bbs-ads-tachyon-spacelike-wedge (l.1262–1271), T-bbs-ads-tachyon-cut (l.1278–1293), T-3p1-theorem-g-hole (N5's table). The first two and the last are started.
 - not dispatched: gx (OQ-92, OQ-105 the author's; no proof written for s ≥ 5), benzecri (Chapter 4 needs a ruling), the vertex questions (no row needs them).
 - waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+
+## 2026-12-29 18:49 · wave of 3 · T-bbs-ads-wedge-glue-quotient, T-bbs-ads-tachyon-spacelike-wedge, T-3p1-theorem-g-hole
+- the glued W and V are, off the lines, the static BTZ of mass 0 and the Misner quotient; the second construction of a tachyon (l.1268–1275) proved, DEC-371 (delegated, two readers); its line has the sign opposite to that of c and c₊ in each convention, a fact added to OQ-179 and OQ-187, which stay open; the holonomy at the hole is that of the circle of photons, so hyperbolic gives BTZ-like and parabolic extreme (N5's table).
+- no row closes: btz 45 of 53, bbs 55 of 68.
+- started: T-bbs-ads-wedge-chart (the lines of the two glued wedges), T-bbs-ads-tachyon-cut (l.1283–1298).
+- waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 58f7d5e8
