@@ -3408,3 +3408,9 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 52 of 68, btz 6 of 53, benzecri 148 of 155.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 648a0a1e
+
+## 2026-12-29 03:50 · T-bbs-s6-max-exists, T-bbs-s6-uniqueness-remark
+- closed: maximal globally hyperbolic extensions exist among all the spacetimes with interactions, and there are two that are not isometric over the common part, for every particle structure and point of a particle of angle < 2π. bbsrem:uniqueness_maximal_globally_hyperbolic is marked, both paragraphs, bucket A, under DEC-352 (delegated, definitional): two independent audits, both A and both for delegation. OQ-214 is closed as without object, both answers closing the row. § 6 of the paper has no open row.
+- closure of bbs **53 of 68**. Five questions left (OQ-179, 211, 212, 213, 216): all as recommended gives 66 of 66.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: e7427bcc
