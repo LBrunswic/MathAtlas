@@ -3555,3 +3555,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 8c2c909d
+
+## 2026-12-29 15:38 · wave of 3 · T-btz-surj-potential, T-btz-surj-construct, T-btz-deformation-core
+- btzprop:surjective (l.1250) and the main theorem (l.1648, l.291) proved for s ≥ 1, in the form that serves the answers A and B of OQ-224; two independent audits each, no major finding. Unmarked: OQ-223 and OQ-224 are the author's. btz 45 of 53, bbs 55 of 68.
+- OQ-224 states the direction convention of Lean against l.1242.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 713957c5
