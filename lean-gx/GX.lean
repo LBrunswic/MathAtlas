@@ -102,6 +102,9 @@ import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
 import GX.BTZ.HolonomyPrinted
 import GX.BTZ.HolInjective
+import GX.BTZ.DomainQuotient
+import GX.BTZ.CuspTube
+import GX.BTZ.KappaSurface
 import GX.BTZ.C1SpacelikeDev
 import GX.BTZ.C1SpacelikeDevLip
 import GX.BTZ.AxisNoLimit
@@ -110,6 +113,7 @@ import GX.BTZ.TraceComplete
 import GX.BTZ.GraphComplete
 import GX.BTZ.CuspCap
 import GX.BTZ.CuspCauchy
+import GX.BTZ.CuspFill
 import GX.BTZ.HolonomyPrintedCor
 import GX.BTZ.SmoothCauchy
 import GX.Topology.SLSCCompact

@@ -1,0 +1,7 @@
+---
+id: 1443
+title: The tube of a cusp of an invariant surface, in the domain of dependence and in the quotient: GX.CuspTube
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-surj-cusp-tube. GX/BTZ/CuspTube.lean. (1) Write the tube of a BTZ line with no frame: r = −⟨x − p | u⟩ and τ − r/2 = −⟨x − p, x − p⟩/2r; that τ − r/2 does not decrease along future causal curves is hgt_mul_le. (2) IsCusp Γ S p u κ r₀ c is all that is asked at a cusp: S contains the part {0 < r < r₀} of p + κℋ, c ∈ Γ fixes p and u, and only its powers take a point of this part in it. Then exists_tubeEmbedding_domOpens gives the regular part of a tube of 𝔼₀ embedded in Γ∖D(S), for a given projection. (3) The last clause does not follow from « c generates the stabilizer of u » without a small r₀: the cusp part is in the tube, so disjoint tubes need disjoint cusp parts. (4) The length of u is free; in the frame where c is btzHol 0 (±2π) it is λu and the radius is λr₀ (exists_normal_frame). (5) btzHol 0 a takes θ to θ − a (btzHol_smul_dev). (6) A FlatSpacetime as an EGeZeroMfd is flatMfd, with isSpacetime_flatMfd; it is a def and not reducible, or the structure is not found. (7) Causal.Flat.upperIsom σ, level 4, is GX.btzHol 0 σ (upperIsom_eq). (8) lean-gx/campaign/T-btz-surj-cusp-tube/AUDIT-1.json, compiled_probe: the passage to GX.CuspFill.CuspFamily, IsCusp for {κx + f(x)} from pairings of null vectors, and the six cusps of the level 4 group at once.

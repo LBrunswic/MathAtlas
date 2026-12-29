@@ -1442,3 +1442,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1437](entries/1437-a-causal-curve-in-a-spear-neighbourhood.md) | pattern | A causal curve in a spear neighbourhood, and « inextendible » without causality: GX.EGeZeroCurveSpear |
 | [1438](entries/1438-a-cauchy-surface-of-m-is-one-of-the-push.md) | pattern | A Cauchy surface of M is one of the push-out M ∪ N: prove that M is causally convex, no surgery (GX.EGeZeroRegComplete.exists_isCauchyEmb); and Cauchy-complete and Cauchy-maximal pass through an isomorphism |
 | [1439](entries/1439-m-m-and-a-spear-inside-m-compactness-of.md) | pattern | M₂ = M₁, and a spear inside M₀: compactness of J⁺(Σ) ∩ J⁻(y) in the small manifold, GX.EGeZeroBluntInside |
+| [1440](entries/1440-the-quotient-of-the-domain-of-dependence.md) | pattern | The quotient of the domain of dependence of an invariant (CC′) surface, with no loxodromic element: GX.DomainQuotient |
+| [1441](entries/1441-filling-the-cusps-of-a-flat-globally-hyp.md) | pattern | Filling the cusps of a flat globally hyperbolic manifold by BTZ lines: GX.CuspFill |
+| [1442](entries/1442-the-surfaces-x-f-x-over-the-hyperboloid.md) | pattern | The surfaces κx + f(x) over the hyperboloid: GX.KappaSurface |
+| [1443](entries/1443-the-tube-of-a-cusp-of-an-invariant-surfa.md) | pattern | The tube of a cusp of an invariant surface, in the domain of dependence and in the quotient: GX.CuspTube |

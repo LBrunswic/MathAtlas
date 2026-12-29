@@ -1,0 +1,244 @@
+{
+ "target": "T-btz-surj-cusp-tube",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The statements are right, not vacuous, and serve the consumers. One hypothesis is not in the printed title, IsCusp.stab; it is necessary, the REPORT discloses it, and the title is corrected. No major finding; the Lean does not change, four places of the docstrings do. The passage to GX.CuspFill is not in the files: it is compiled here, with the formula of the embedding and the equation of the surface, and given to step 6. IsCusp for all the cusps at once is compiled in two cases: S_κ, from a bound on the pairings of null vectors that step 9 owes, and level 4, with six cusps and r₀ = 1.",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, said so; the REPORT has it partial. The row does not change."
+  }
+ ],
+ "central_questions": {
+  "IsCusp": "Ten facts on one cusp, all used: u future null, κ, r₀ > 0, cuspPart ⊆ S, c ∈ Γ, c ≠ 1, c p = p, L(c)u = u, stab. That S coincides with p + κℋ near u is asked as an inclusion only; the equality S ∩ {r < r₀} = cuspPart is a theorem (inter_eq_cuspPart). L(c)u = u is asked for the vector and not for the ray, as it is for a parabolic element.",
+  "stab, right?": "Yes. It is necessary for the conclusion: the cusp part is in the tube (cuspPart_subset_cuspTube), and a tube embedded modulo ⟨c⟩ has disjoint translates. It is sufficient (disjoint_smul_tube). It is not the same as « c generates the stabilizer of u »: for r₀ large it fails with the right c.",
+  "stab, who proves it": "Step 9 gives that the stabilizer of the ray ℝ₊uⱼ is ⟨cⱼ⟩, and a lower bound m > 0 of −⟨L(γ)uᵢ|uⱼ⟩ in all the other cases; the text of step 9 did not have the second, nor « ray ». Step 10 chooses t₀ with 2t₀² ≤ m and f = pⱼ on the horoballs < t₀. Step 11 applies isCusp_of_pairing (compiled_probe, B). Step 1 enters by step 9, for i ≠ j.",
+  "all the cusps at once": "Yes. IsCusp.mono lets one take one r₀. For S_κ, κ is common and r₀ = κt₀. Level 4: exists_six_cusps, r₀ = 1 for each, disjoint cusp parts under Γ, compiled. In 𝔼₀ the radii are λᵢr₀, different in general, which CuspFamily allows.",
+  "exists_tubeEmbedding_domOpens": "From CCAction Γ S, IsQuotProj Γ pr and IsCusp; the inclusion of the tube in D(S) is proved. pr is given, not chosen. λ > 0 and the sign of ±2π are found. Every field of IsTubeEmbedding checked unfolded: apply is for every θ with E0.Polar, so the circle can be lifted; mem_surface_iff is for pr(S) and not only for the image of the cusp part. B in any universe.",
+  "closed_top": "True and proved, for r ≥ a > 0 up to the edge r = R; no consumer needs it, GX.CuspFill.exists_top replacing it in exists_fill. Kept.",
+  "fit with CuspFill": "CuspFamily takes maps from bluntTube a R, an open set of 𝔼₀; IsTubeEmbedding is on regTube a R, an open set of an open set. The same points and coordinates (cd_toReg is rfl), a = κ²/2R, R = λr₀. The passage is in neither file. AUDIT-1 of step 5 has one, cuspFamily and fill_quotient, whose conclusion loses the formula of φ and the equation of the surface. exists_cuspFamily (compiled_probe, A) keeps them. Step 6 takes it; steps 7 and 11 use it.",
+  "fit with KappaSurface": "cuspPart_subset of that file is the field subset for r₀ = κt, by unfolding; used so in the probe. isCusp_kappa is compiled twice, here and in AUDIT-1 of step 2; here « c p = p » is derived from the equivariance of f.",
+  "title": "Imprecise in four places: stab; Γ-invariant, entire, acausal not said; « it embeds », for the quotient of the tube by ⟨c⟩; the tube « of 𝔼₀ » is in 𝕄. Corrected."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 16 lake env lean -DwarningAsError=true on a copy under the graduation rules, against a copy of DomainQuotient.lean, 96 s, no message; the same after lean_edits",
+  "axioms_checked": "the 115 public declarations of the file and the 25 of the probe",
+  "names": "new namespace GX.CuspTube; no public name starts with not_",
+  "header_ends_before_character_8000": true,
+  "header_end_after_edits": 6136
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The closer's files are CuspTube.lean and the campaign directory. roadmap.toml has two status changes of the loop; the other new files of the tree are those of other targets. The REPORT says that its first lake build ran beside that of another closer."
+ },
+ "instances": [
+  "isCusp_level_four, exists_instance: every hypothesis at once, Γ not commutative, one cusp, B built",
+  "compiled_probe, exists_six_cusps and exists_level_four_six_filled: six cusps at once, and the 𝔼₀-manifold with exactly six BTZ lines",
+  "no instance with a translation part, disclosed; isCusp_conj carries one to a conjugate group, translations included"
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-cusp-tube, title",
+   "what": "The title does not have the hypothesis IsCusp.stab, and is imprecise on S, on the tube and on what embeds.",
+   "fix": "6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-cusp-cover (step 9)",
+   "what": "orbit_null_discrete and stabilizer_eq_zpowers are not in the form that IsCusp.stab takes: the stabilizer is to be that of the ray, and a positive lower bound of the pairings is needed, which asks that the orbit does not accumulate at 0.",
+   "fix": "6_roadmap"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-fill-cauchy (step 6)",
+   "what": "It uses « Γ∖S is τ = r/2 + κ²/2r in each tube », a result of this target, and does not depend on it. The passage from IsTubeEmbedding to CuspFamily is given to no step for certain (« this file, or the first consumer »).",
+   "fix": "6_roadmap: depends, and exists_cuspFamily; compiled_probe"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-cusp-tube, text that AUDIT-1 of T-btz-surj-cusp-fill puts",
+   "what": "It asks to drop flatStr and its lemmas for those of GX.CuspFill. These are for spaces in Type, those of this file for any universe; the two are equal by definition, and the probe uses the one for the other. They stay.",
+   "fix": "6_roadmap; lean_edits, SCOPE (e)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean:672",
+   "what": "The sentence on Θ = 2π is at l.1242 of BTZ_1.tex, not l.1244, and is quoted without 𝒟̂.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean:58–62, 1306",
+   "what": "SCOPE (a) leaves stab to « the construction of S » and does not name the lower bound of the pairings; SCOPE (d) and exists_glued do not name GX.CuspFill.exists_fill.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, not_proved, interface",
+   "what": "stab is given to the steps 1 and 10, without 9; the passage to GX.CuspFill is not said.",
+   "fix": "report_edits"
+  }
+ ],
+ "paper_findings_checked": "The REPORT claims no error of the text. Its remark on l.1242 is right: Θ > 0 comes from θₙ₊₁ > θₙ, D̂ keeping the orientation; here both signs. Nothing goes to the author.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean",
+   "old": "(« up to composing by a hyperbolic isometry we may assume `Θ = 2π` », l.1244)",
+   "new": "(« up to composing `𝒟̂` by a hyperbolic isometry we may assume `Θ = 2π` », l.1242)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean",
+   "old": "* (a) `IsCusp.stab` is not derived from « `c` generates the stabilizer of `u` in `Γ` »: this needs a small `r₀` and the discreteness, and is for the construction of `S`.\n  It is proved in the instance.",
+   "new": "* (a) `IsCusp.stab` is not derived from « `c` generates the stabilizer of the ray `ℝ₊u` in `Γ` »: it needs in addition `r₀` small and a positive lower bound of\n  `−⟨L(γ)u | u⟩`, `γ ∉ ⟨c⟩`, from the discreteness: `T-btz-surj-cusp-cover`, `T-btz-surj-potential`. With them it is compiled for `S = {κx + f(x)}` (`isCusp_of_pairing`,\n  `compiled_probe` of `lean-gx/campaign/T-btz-surj-cusp-tube/AUDIT-1.json`). In the instance it is proved. One `r₀` for all the cusps: `IsCusp.mono`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean",
+   "old": "* (d) The manifold with the line put in is not shown to be globally hyperbolic: `T-btz-surj-cusp-fill`.",
+   "new": "* (d) The manifold with the line put in is not shown here to be globally hyperbolic: it is `GX.CuspFill.exists_fill`, for all the cusps at once. It takes the tubes\n  as maps from `GX.CuspFill.bluntTube`, the same set as `regTube`; the passage is `exists_cuspFamily`, same `compiled_probe`. It does not need `closed_top`.\n* (e) `flatStr` is equal by definition to that of `GX.CuspFill`, which is for spaces in `Type`; here the universe is free."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean",
+   "old": "`𝔼_{≥0}`-manifold `N`, a BTZ-extension of `B`. That `N` is globally hyperbolic is not here. -/",
+   "new": "`𝔼_{≥0}`-manifold `N`, a BTZ-extension of `B`. That `N` is globally hyperbolic is not here: `GX.CuspFill.exists_fill`. -/"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "12804b476429e3f6d13ae5ce603a7a23fadf75925c1b55c4453581d3667cb660",
+   "new": "9f0d8cc953b16b13c60911656917093b1c4a7fe5bd5d253c90b8560ed5716f8a"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "IsCusp.stab from << c generates the stabilizer of u in Gamma >> (steps 1 and 10: r0 small)",
+   "new": "IsCusp.stab from << c generates the stabilizer of the ray of u in Gamma >>. It is for steps 9 (the stabilizer, and a positive lower bound of -<L(gamma)u|u> for the other gamma) and 10 (r0 small); step 1 enters step 9. The reduction is compiled for S_kappa: AUDIT-1.json, compiled_probe, isCusp_of_pairing"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "isCusp_level_four is the cusp at infinity of Gamma(4); the other five cusps are not done",
+   "new": "isCusp_level_four is the cusp at infinity of Gamma(4). AUDIT-1.json, compiled_probe, exists_six_cusps: six cusps at once, r0 = 1 for each, with disjoint cusp parts under Gamma(4)"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "the translation into IsLoopAround is not done",
+   "new": "the translation into IsLoopAround is GX.CuspFill.Filling.exists_isLoopAround"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "Every r >= a, not one shaft r = epsilon only",
+   "new": "Every r >= a, not one shaft r = epsilon only. GX.CuspFill.exists_fill does not ask it (exists_top there)"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "IsTubeEmbedding.exists_glued: EGeZeroGluing.exists_glued applies to j as it is",
+   "new": "IsTubeEmbedding.exists_glued: EGeZeroGluing.exists_glued applies to j as it is. For GX.CuspFill the passage regTube -> bluntTube is needed: AUDIT-1.json, compiled_probe, exists_cuspFamily"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json",
+   "old": "the filled manifold is globally hyperbolic (step 5)",
+   "new": "the filled manifold is globally hyperbolic (step 5, GX.CuspFill.exists_fill)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean": {
+   "before": "12804b476429e3f6d13ae5ce603a7a23fadf75925c1b55c4453581d3667cb660",
+   "after": "9f0d8cc953b16b13c60911656917093b1c4a7fe5bd5d253c90b8560ed5716f8a"
+  },
+  "lean-gx/campaign/T-btz-surj-cusp-tube/REPORT.json": {
+   "before": "b592eb4d6a84df93925b7a976133c5e116fb78bf469abc0da3b65aeff618bc5a",
+   "after": "1cfffada48ec15ff0c5e884a7a72ae5eaa6cd40dd519739d360667b9ee3054a6"
+  }
+ },
+ "compiled_probe": {
+  "note": "Mine; not in the file, to be read by whoever takes it over: A by step 6, B by step 11, C by step 7. The imports are written as after graduation; compiled against copies of CuspTube.lean, CuspFill.lean (sha 73291296…) and KappaSurface.lean (sha b274b725…), -DwarningAsError=true, no sorry, standard axioms.",
+  "lean": "import GX.BTZ.CuspTube\nimport GX.BTZ.CuspFill\nimport GX.BTZ.KappaSurface\n\nnamespace GX\n\nopen Set Filter Topology Function TopologicalSpace\nopen scoped Real Pointwise\n\nnamespace CuspData\n\nopen EGeZeroBridge IsomFamily SingSubmanifold CuspTube\nopen Causal.Flat (linOf IsEntireAcausalGraph graph hyperboloid minkB)\nopen DomainQuotient (IsQuotProj domOpens)\n\n/-! ## A. From `IsTubeEmbedding` to `GX.CuspFill.CuspFamily` -/\n\nsection Family\n\nvariable {B : Causal.Flat.FlatSpacetime.{0} 2}\n\n/-- The regular part of the tube is one set in the two files. -/\ndef toReg {v R : ℝ} (x : CuspFill.bluntTube v R) : regTube v R :=\n  ⟨⟨x.1, x.2.1, x.2.2.2⟩, fun h => x.2.2.1.ne' (norm_eq_zero.2 ((mem_singType_tubeMfd_iff _).1 h))⟩\n\ntheorem cd_toReg {v R : ℝ} (x : CuspFill.bluntTube v R) : cd (toReg x) = EGeZeroSpears.co x.1 := rfl\n\ntheorem toReg_injective {v R : ℝ} : Injective (toReg : CuspFill.bluntTube v R → regTube v R) := fun _ _ h =>\n  Subtype.ext (EGeZeroSpears.co.injective (congrArg cd h))\n\n/-- **The cusps of `Γ∖D(S)` as the data of the filling.** `S` with `CCAction Γ S`, `B = Γ∖D(S)`, `(p i, u i, κ i, r₀ i, c i)` cusps of `S`, no `γ ∈ Γ` taking a\npoint of one cusp part in another. -/\ntheorem exists_cuspFamily {ι : Type} {Γ : Subgroup (Causal.Flat.isom 2)} {S : Set (Causal.Minkowski 2)} {pr : domOpens S → B}\n    (hS : Causal.Flat.CCAction Γ S) (hπ : IsQuotProj Γ pr) {p u : ι → Causal.Minkowski 2} {κ r₀ : ι → ℝ} {c : ι → Causal.Flat.isom 2}\n    (h : ∀ i, IsCusp Γ S (p i) (u i) (κ i) (r₀ i) (c i))\n    (hd : Pairwise fun i i' => ∀ γ ∈ Γ, Disjoint (γ • cuspPart (p i) (u i) (κ i) (r₀ i)) (cuspPart (p i') (u i') (κ i') (r₀ i'))) :\n    letI := CuspFill.flatStr B\n    ∃ (l : ι → ℝ) (g : ι → Causal.Flat.isom 2) (𝒯 : CuspFill.CuspFamily B ι),\n      (∀ i, 0 < l i ∧ g i • (0 : Causal.Minkowski 2) = p i ∧ linOf (g i) u₀ = l i • u i ∧\n        (c i = g i * btzHol 0 (2 * π) * (g i)⁻¹ ∨ c i = g i * btzHol 0 (-(2 * π)) * (g i)⁻¹)) ∧\n      (∀ i, 𝒯.R i = l i * r₀ i ∧ 𝒯.a i = κ i ^ 2 / (2 * (l i * r₀ i))) ∧\n      (∀ i x θ, E0.Polar (EGeZeroSpears.co x.1) θ →\n        ∃ h, 𝒯.φ i x = pr ⟨g i • btzPaperDev ((EGeZeroSpears.co x.1).1, E0.rad (EGeZeroSpears.co x.1), θ), h⟩) ∧\n      (∀ i, range (𝒯.φ i) = pr '' (Subtype.val ⁻¹' cuspTube (p i) (u i) (κ i) (r₀ i))) ∧\n      ∀ i x, 𝒯.φ i x ∈ pr '' (Subtype.val ⁻¹' S) ↔\n        (EGeZeroSpears.co x.1).1 = E0.rad (EGeZeroSpears.co x.1) / 2 + κ i ^ 2 / (2 * E0.rad (EGeZeroSpears.co x.1)) := by\n  letI := CuspFill.flatStr B\n  choose l hl g hg hgu hc j hj hr using fun i => exists_tubeEmbedding_domOpens hS hπ (h i)\n  have hrange : ∀ i, range (fun x : CuspFill.bluntTube (κ i ^ 2 / (2 * (l i * r₀ i))) (l i * r₀ i) => (j i (toReg x) : B)) =\n      pr '' (Subtype.val ⁻¹' cuspTube (p i) (u i) (κ i) (r₀ i)) := fun i => by\n    rw [← hr i]\n    ext y\n    constructor\n    · rintro ⟨x, rfl⟩; exact ⟨_, rfl⟩\n    · rintro ⟨x, rfl⟩\n      exact ⟨⟨x.1.1, x.1.2.1, rad_cd_pos x, x.1.2.2⟩, congrArg (j i) (Subtype.ext rfl)⟩\n  refine ⟨l, g, ⟨fun i => κ i ^ 2 / (2 * (l i * r₀ i)), fun i => l i * r₀ i, fun i => mul_pos (hl i) (h i).r₀_pos,\n    fun i x => j i (toReg x), fun i => ?_, fun i => (hj i).isOpenEmbedding.injective.comp toReg_injective, fun i i' hii' => ?_⟩,\n    fun i => ⟨hl i, hg i, hgu i, hc i⟩, fun i => ⟨rfl, rfl⟩, fun i x θ hθ => (hj i).apply (toReg x) θ hθ, hrange, fun i x => (hj i).mem_surface_iff (toReg x)⟩\n  · refine CuspFill.isAEMorphism_of_quotient hπ.isometry (g i) fun P hP hw => ?_\n    have hP' : 0 < hgt 0 u₀ P := by rw [hgt, sub_zero]; have := CuspFill.minkB_nu P; change minkB P u₀ = _ at this; rw [this, neg_neg]; exact hP\n    obtain ⟨w, θ, hθ, -, hd⟩ := exists_dv_eq (g := 1) (p := 0) (u := u₀) (one_smul _ _) rfl hP'\n    have hPw : CuspFill.wrap P = EGeZeroSpears.co.symm w := by\n      rw [← CuspFill.wrap_dev hθ, ← hd, dv, one_smul, btzPaperDev_eq_nullToMink]; rfl\n    have hco : cd (toReg ⟨CuspFill.wrap P, hw⟩) = w := by rw [cd_toReg]; show EGeZeroSpears.co (CuspFill.wrap P) = w; rw [hPw, Homeomorph.apply_symm_apply]\n    obtain ⟨h1, h2⟩ := (hj i).apply (toReg ⟨CuspFill.wrap P, hw⟩) θ (by rw [hco]; exact hθ)\n    have h3 : btzPaperDev ((cd (toReg ⟨CuspFill.wrap P, hw⟩)).1, E0.rad (cd (toReg ⟨CuspFill.wrap P, hw⟩)), θ) = P := by\n      rw [hco, ← hd, dv, one_smul]\n    refine ⟨by rw [← h3]; exact h1, h2.trans (congrArg pr (Subtype.ext ?_))⟩\n    exact congrArg (g i • ·) h3\n  · refine (Set.disjoint_of_subset (hrange i).le (hrange i').le ?_)\n    exact disjoint_image_tube hS.cc.entire.acausal (fun γ hγ => (hS.inv γ hγ).subset) hπ (h i) (h i') (hd hii')\n\n/-- **The two steps together**: the filling of the cusps of `Γ∖D(S)`. -/\ntheorem exists_fill_cusps {ι : Type} [Countable ι] {Γ : Subgroup (Causal.Flat.isom 2)} {S : Set (Causal.Minkowski 2)} {pr : domOpens S → B}\n    (hS : Causal.Flat.CCAction Γ S) (hπ : IsQuotProj Γ pr) {p u : ι → Causal.Minkowski 2} {κ r₀ : ι → ℝ} {c : ι → Causal.Flat.isom 2}\n    (h : ∀ i, IsCusp Γ S (p i) (u i) (κ i) (r₀ i) (c i))\n    (hd : Pairwise fun i i' => ∀ γ ∈ Γ, Disjoint (γ • cuspPart (p i) (u i) (κ i) (r₀ i)) (cuspPart (p i') (u i') (κ i') (r₀ i'))) :\n    letI := CuspFill.flatStr B\n    ∃ (𝒯 : CuspFill.CuspFamily B ι) (M : Type) (_ : TopologicalSpace M) (_ : SingularGXStructure (Causal.Flat.isom 2) (Causal.Minkowski 2) M)\n      (D : Causal.Causality M) (E : CuspFill.Filling 𝒯 M), IsSpacetime D ∧ D.GloballyHyperbolic ∧ BTZType.IsEManifold M {0} ∧\n        range E.incl = Reg (Causal.Flat.isom 2) (Causal.Minkowski 2) M ∧ Nonempty (ι ≃ HolonomyPrinted.SingLine M) := by\n  letI := CuspFill.flatStr B\n  obtain ⟨-, -, 𝒯, -⟩ := exists_cuspFamily hS hπ h hd\n  obtain ⟨M, i1, i2, D, E, h1, h2, h3, h4, -, L, -⟩ := CuspFill.exists_fill (CuspFill.isSpacetime_flatStr B)\n    (DomainQuotient.globallyHyperbolic hS hπ) (CuspFill.reg_flatStr B) 𝒯\n  exact ⟨𝒯, M, i1, i2, D, E, h1, h2, h3, h4, ⟨L⟩⟩\n\nend Family\n\n/-! ## B. `IsCusp` for `S_κ`, from the horoballs of `ℋ` -/\n\nsection Kappa\n\nopen KappaSurface Causal.Flat\n\nlocal notation \"𝐐\" => Causal.Flat.minkQ\n\n/-- `ℋ`. -/\nlocal notation \"ℋ\" => (graph (hyperboloid 2) : Set (Causal.Minkowski 2))\n\nvariable {f : Causal.Minkowski 2 → Causal.Minkowski 2} {C κ : ℝ} {Γ : Subgroup (isom 2)} {p u : Causal.Minkowski 2} {c : isom 2} {t : ℝ}\n\ntheorem mem_hyp_iff {x : Causal.Minkowski 2} : x ∈ ℋ ↔ 𝐐 x = -1 ∧ 0 < x.1 := by\n  rw [graph_hyperboloid]; rfl\n\n/-- The point of `S_κ` over a point of the cusp part is in the horoball. -/\ntheorem exists_kappaMap_eq (hκ0 : 0 < κ) (hu : 𝐐 u = 0) (hu0 : 0 < u.1)\n    (hp : ∀ x ∈ ℋ, -minkB x u < t → f x = p) {z : Causal.Minkowski 2} (hz : z ∈ cuspPart p u κ (κ * t)) :\n    ∃ x ∈ ℋ, -minkB x u < t ∧ kappaMap κ f x = z := by\n  obtain ⟨x, h1, h2, h3, rfl⟩ := (mem_cuspPart_iff hu hu0 hκ0).1 hz\n  have h4 : -minkB x u < t := lt_of_mul_lt_mul_left h3 hκ0.le\n  have h5 := mem_hyp_iff.2 ⟨h2, h1⟩\n  exact ⟨x, h5, h4, by rw [kappaMap, hp x h5 h4, add_comm]⟩\n\n/-- **`IsCusp` for `S_κ` is a statement on `ℋ`**: `f = p` on the horoball `{−⟨x|u⟩ < t}`, and the elements of `Γ` that do not take it off itself are the powers\nof `c`. That `c` fixes `p` follows. -/\ntheorem isCusp_kappa (hf : TangentBound f C) (hκ : √2 * C < κ) (hκ0 : 0 < κ)\n    (he : ∀ γ ∈ Γ, ∀ x ∈ ℋ, f (linOf γ x) = γ • f x) (hu : 𝐐 u = 0) (hu0 : 0 < u.1) (ht : 0 < t)\n    (hp : ∀ x ∈ ℋ, -minkB x u < t → f x = p) (hc : c ∈ Γ) (hcu : linOf c u = u) (hc1 : c ≠ 1)\n    (hst : ∀ γ ∈ Γ, ∀ x ∈ ℋ, -minkB x u < t → -minkB (linOf γ x) u < t → γ ∈ Subgroup.zpowers c) :\n    IsCusp Γ (kappaSurface κ f) p u κ (κ * t) c where\n  null := hu\n  fst_pos := hu0\n  κ_pos := hκ0\n  r₀_pos := mul_pos hκ0 ht\n  subset := fun z hz => cuspPart_subset (t := t) hκ0 ⟨hu0.le, hu.le⟩ (fun x hx _ h => hp x hx h) ⟨hz.1, hz.2.1, hz.2.2⟩\n  mem := hc\n  smul_p := by\n    obtain ⟨z, hz⟩ : (cuspPart p u κ (κ * t)).Nonempty := by\n      obtain ⟨g, hg, hgu⟩ := exists_frame hu hu0 p\n      have hr : 0 < κ * t / 2 := by positivity\n      exact ⟨g • btzPaperDev (κ * t / 2 / 2 + κ ^ 2 / (2 * (κ * t / 2)), κ * t / 2, 0), by\n        rw [← hg, ← hgu, mem_cuspPart_smul_iff, btzPaperDev_mem_cuspPart_iff]; exact ⟨hr, by linarith, rfl⟩⟩\n    obtain ⟨x, hx, h1, -⟩ := exists_kappaMap_eq hκ0 hu hu0 hp hz\n    have h2 : minkB (linOf c x) u = minkB x u := by conv_lhs => rw [← hcu]\n                                                    exact minkB_linOf _ _ _\n    rw [← hp x hx h1, ← he c hc x hx, hp x hx h1]\n    exact hp _ (linOf_mem_hyperboloid c hx) (by rw [h2]; exact h1)\n  lin_u := hcu\n  ne_one := hc1\n  stab := by\n    rintro γ hγ ⟨_, ⟨z, hz, rfl⟩, hz'⟩\n    obtain ⟨x, hx, h1, rfl⟩ := exists_kappaMap_eq hκ0 hu hu0 hp hz\n    obtain ⟨y, hy, h2, h3⟩ := exists_kappaMap_eq hκ0 hu hu0 hp hz'\n    have h4 : kappaMap κ f y = kappaMap κ f (linOf γ x) := h3.trans (smul_kappaMap (he γ hγ x hx) κ)\n    rw [injOn_kappaMap hf hκ hy (linOf_mem_hyperboloid γ hx) h4] at h2\n    exact hst γ hγ x hx h1 h2\n\n/-- The same for two cusps: the hypothesis of `disjoint_image_tube`. -/\ntheorem disjoint_cuspPart_kappa (hf : TangentBound f C) (hκ : √2 * C < κ) (hκ0 : 0 < κ)\n    (he : ∀ γ ∈ Γ, ∀ x ∈ ℋ, f (linOf γ x) = γ • f x) (hu : 𝐐 u = 0) (hu0 : 0 < u.1)\n    (hp : ∀ x ∈ ℋ, -minkB x u < t → f x = p) {p' u' : Causal.Minkowski 2} {t' : ℝ}\n    (hu' : 𝐐 u' = 0) (hu0' : 0 < u'.1) (hp' : ∀ x ∈ ℋ, -minkB x u' < t' → f x = p')\n    (hst : ∀ γ ∈ Γ, ∀ x ∈ ℋ, -minkB x u < t → t' ≤ -minkB (linOf γ x) u') :\n    ∀ γ ∈ Γ, Disjoint (γ • cuspPart p u κ (κ * t)) (cuspPart p' u' κ (κ * t')) := by\n  intro γ hγ\n  refine Set.disjoint_left.2 ?_\n  rintro _ ⟨z, hz, rfl⟩ hz'\n  obtain ⟨x, hx, h1, rfl⟩ := exists_kappaMap_eq hκ0 hu hu0 hp hz\n  obtain ⟨y, hy, h2, h3⟩ := exists_kappaMap_eq hκ0 hu' hu0' hp' hz'\n  have h4 : kappaMap κ f y = kappaMap κ f (linOf γ x) := h3.trans (smul_kappaMap (he γ hγ x hx) κ)\n  rw [injOn_kappaMap hf hκ hy (linOf_mem_hyperboloid γ hx) h4] at h2\n  exact (hst γ hγ x hx h1).not_gt h2\n\n/-- `−⟨u|v⟩ ≤ 2⟨x|u⟩⟨x|v⟩` for `x ∈ ℋ`, `u`, `v` future null. -/\ntheorem neg_minkB_le {x u v : Causal.Minkowski 2} (hx : x ∈ ℋ) (hu : 𝐐 u = 0) (hu0 : 0 < u.1) (hv : 𝐐 v = 0) (hv0 : 0 < v.1) :\n    0 < -minkB x u ∧ 0 < -minkB x v ∧ -minkB u v ≤ 2 * (-minkB x u * -minkB x v) := by\n  have hF := KappaSurface.isFutureTimelike_of_mem hx\n  have hx := KappaSurface.minkQ_of_mem hx\n  have ha0 := minkB_neg_of_isFutureTimelike hF (⟨hu0.le, hu.le⟩ : IsFutureCausal u) fun h => by rw [h] at hu0; exact lt_irrefl _ hu0\n  have hb0 := minkB_neg_of_isFutureTimelike hF (⟨hv0.le, hv.le⟩ : IsFutureCausal v) fun h => by rw [h] at hv0; exact lt_irrefl _ hv0\n  set a := minkB x u with ha\n  set b := minkB x v with hb\n  have h4 := mul_pos_of_neg_of_neg ha0 hb0\n  have h1 : minkB (b • u + a • v + (2 * a * b) • x) x = 0 := by\n    rw [minkB_add_left, minkB_add_left, minkB_smul_left, minkB_smul_left, minkB_smul_left, ← minkQ_eq_minkB, hx, minkB_comm u, minkB_comm v, ← ha, ← hb]; ring\n  have h2 : 𝐐 (b • u + a • v + (2 * a * b) • x) = 2 * (a * b) * (minkB u v + 2 * (a * b)) := by\n    rw [minkQ_add, minkQ_add, minkQ_smul, minkQ_smul, minkQ_smul, hu, hv, hx, minkB_add_left, minkB_smul_left, minkB_smul_left, minkB_smul_right,\n      minkB_smul_right, minkB_smul_right, minkB_smul_left a v x, minkB_comm u x, minkB_comm v x, ← ha, ← hb]; ring\n  have h3 := minkQ_nonneg_of_orth_timelike (u := x) (by rw [hx]; norm_num) ((minkB_comm _ _).trans h1)\n  rw [h2] at h3\n  refine ⟨by linarith, by linarith, ?_⟩\n  by_contra hcon\n  have h5 : minkB u v + 2 * (a * b) < 0 := by linarith\n  nlinarith\n\n/-- **Horoballs from pairings**: `2tt' ≤ −⟨L(γ)u|u'⟩` puts the horoballs of `L(γ)u` and `u'` apart. -/\ntheorem le_of_pairing {γ : isom 2} (hu : 𝐐 u = 0) (hu0 : 0 < u.1) {u' : Causal.Minkowski 2} {t' : ℝ} (hu' : 𝐐 u' = 0) (hu0' : 0 < u'.1)\n    (h : 2 * (t * t') ≤ -minkB (linOf γ u) u') {x : Causal.Minkowski 2} (hx : x ∈ ℋ) (h1 : -minkB x u < t) : t' ≤ -minkB (linOf γ x) u' := by\n  obtain ⟨hq, hq0⟩ := null_linOf γ hu hu0\n  obtain ⟨h2, h3, h4⟩ := neg_minkB_le (linOf_mem_hyperboloid γ hx) hq hq0 hu' hu0'\n  rw [minkB_linOf] at h2 h4\n  by_contra h5\n  have := mul_lt_mul'' h1 (not_le.1 h5) h2.le h3.le\n  linarith\n\n/-- **`IsCusp` for `S_κ`, from what steps 9 and 10 give**: the elements of `Γ` that are not powers of `c` take `u` to null vectors whose pairing with `u` is\nat least `2t²`, and `f = p` on the horoball `{−⟨x|u⟩ < t}`. -/\ntheorem isCusp_of_pairing (hf : TangentBound f C) (hκ : √2 * C < κ) (hκ0 : 0 < κ)\n    (he : ∀ γ ∈ Γ, ∀ x ∈ ℋ, f (linOf γ x) = γ • f x) (hu : 𝐐 u = 0) (hu0 : 0 < u.1) (ht : 0 < t) (hp : ∀ x ∈ ℋ, -minkB x u < t → f x = p)\n    (hc : c ∈ Γ) (hcu : linOf c u = u) (hc1 : c ≠ 1) (hst : ∀ γ ∈ Γ, γ ∉ Subgroup.zpowers c → 2 * (t * t) ≤ -minkB (linOf γ u) u) :\n    IsCusp Γ (kappaSurface κ f) p u κ (κ * t) c :=\n  isCusp_kappa hf hκ hκ0 he hu hu0 ht hp hc hcu hc1 fun γ hγ x hx h1 h2 => by\n    by_contra h\n    exact (le_of_pairing hu hu0 hu hu0 (hst γ hγ h) hx h1).not_gt h2\n\nend Kappa\n\n/-! ## C. All the cusps of the level 4 group at once, `r₀ = 1` for each -/\n\nsection LevelFour\n\nopen Causal.Flat (gamma4 upperIsom sl2Lin IsCong4 cong4Lin sl2Lin_comp isom_ext_smul)\n\nlocal notation \"𝐐\" => Causal.Flat.minkQ\nlocal notation \"ℋ\" => (graph (hyperboloid 2) : Set (Causal.Minkowski 2))\n\n/-- `g` acts as an integer matrix of determinant `1`. -/\ndef IsInt (g : Causal.Flat.isom 2) (a b c d : ℤ) : Prop := a * d - b * c = 1 ∧ ∀ x : Causal.Minkowski 2, g • x = sl2Lin (n := 0) a b c d x\n\ntheorem IsInt.mul {g g' : Causal.Flat.isom 2} {a b c d a' b' c' d' : ℤ} (h : IsInt g a b c d) (h' : IsInt g' a' b' c' d') :\n    IsInt (g * g') (a * a' + b * c') (a * b' + b * d') (c * a' + d * c') (c * b' + d * d') := by\n  refine ⟨by linear_combination (a' * d' - b' * c') * h.1 + h'.1, fun x => ?_⟩\n  rw [mul_smul, h'.2, h.2, ← LinearMap.comp_apply, sl2Lin_comp]; push_cast; rfl\n\ntheorem IsInt.inv {g : Causal.Flat.isom 2} {a b c d : ℤ} (h : IsInt g a b c d) : IsInt g⁻¹ d (-b) (-c) a := by\n  refine ⟨by linear_combination h.1, fun x => ?_⟩\n  have hr : (a : ℝ) * d - b * c = 1 := by exact_mod_cast h.1\n  rw [inv_smul_eq_iff, h.2, ← LinearMap.comp_apply, sl2Lin_comp]\n  push_cast\n  rw [show (a : ℝ) * d + b * -c = 1 by linarith, show (a : ℝ) * -b + b * a = 0 by ring, show (c : ℝ) * d + d * -c = 0 by ring,\n    show (c : ℝ) * -b + d * a = 1 by linarith, Causal.Flat.sl2Lin_one]; rfl\n\ntheorem isInt_of_mem {γ : Causal.Flat.isom 2} (h : γ ∈ gamma4 0) : ∃ a b c d : ℤ, IsInt γ (1 + 4 * a) (4 * b) (4 * c) (1 + 4 * d) := by\n  obtain ⟨a, b, c, d, h1, h2⟩ := h\n  exact ⟨a, b, c, d, h1, fun x => by rw [h2, cong4Lin]; push_cast; rfl⟩\n\n/-- The level 4 group is normal in `SL₂(ℤ)`. -/\ntheorem conj_mem {g γ : Causal.Flat.isom 2} {a b c d : ℤ} (h : IsInt g a b c d) (hγ : γ ∈ gamma4 0) : g * γ * g⁻¹ ∈ gamma4 0 := by\n  obtain ⟨a', b', c', d', h'⟩ := isInt_of_mem hγ\n  obtain ⟨h2, h3⟩ := (h.mul h').mul h.inv\n  have hdet := h.1\n  have key : ∀ {P Q R T P' Q' R' T' : ℤ}, P = 1 + 4 * P' → Q = 4 * Q' → R = 4 * R' → T = 1 + 4 * T' → P * T - Q * R = 1 →\n      (∀ x : Causal.Minkowski 2, (g * γ * g⁻¹) • x = sl2Lin (n := 0) P Q R T x) → g * γ * g⁻¹ ∈ gamma4 0 := by\n    rintro P Q R T P' Q' R' T' rfl rfl rfl rfl h4 h5\n    exact ⟨P', Q', R', T', h4, fun x => by rw [h5, cong4Lin]; push_cast; rfl⟩\n  exact key (P' := a * a' * d + b * c' * d - a * b' * c - b * d' * c) (Q' := -a * a' * b - b * c' * b + a * b' * a + b * d' * a)\n    (R' := c * a' * d + d * c' * d - c * b' * c - d * d' * c) (T' := -c * a' * b - d * c' * b + c * b' * a + d * d' * a)\n    (by linear_combination hdet) (by ring) (by ring) (by linear_combination hdet) h2 h3\n\n/-- An isometry takes a cusp to a cusp. -/\ntheorem isCusp_conj {Γ Γ' : Subgroup (Causal.Flat.isom 2)} {S S' : Set (Causal.Minkowski 2)} {p u : Causal.Minkowski 2} {κ r₀ : ℝ}\n    {c : Causal.Flat.isom 2} (h : IsCusp Γ S p u κ r₀ c) (g : Causal.Flat.isom 2) (hS : g • S ⊆ S') (h1 : g * c * g⁻¹ ∈ Γ')\n    (h2 : ∀ γ ∈ Γ', g⁻¹ * γ * g ∈ Γ) : IsCusp Γ' S' (g • p) (linOf g u) κ r₀ (g * c * g⁻¹) where\n  null := (null_linOf g h.null h.fst_pos).1\n  fst_pos := (null_linOf g h.null h.fst_pos).2\n  κ_pos := h.κ_pos\n  r₀_pos := h.r₀_pos\n  subset := by rw [← smul_cuspPart]; exact (smul_set_mono h.subset).trans hS\n  mem := h1\n  smul_p := by rw [mul_smul, mul_smul, inv_smul_smul, h.smul_p]\n  lin_u := by\n    show linOf g (linOf c (linOf g⁻¹ (linOf g u))) = linOf g u\n    rw [Causal.Flat.linOf_inv_apply_linOf, h.lin_u]\n  ne_one := fun h0 => h.ne_one (by rwa [mul_inv_eq_one, mul_eq_left] at h0)\n  stab := by\n    rintro γ hγ ⟨_, ⟨z, hz, rfl⟩, hz'⟩\n    have hz' : γ • z ∈ cuspPart (g • p) (linOf g u) κ r₀ := hz'\n    obtain ⟨x, rfl⟩ : ∃ x, z = g • x := ⟨g⁻¹ • z, by rw [smul_inv_smul]⟩\n    rw [mem_cuspPart_smul_iff] at hz\n    have h3 : (g⁻¹ * γ * g) • x ∈ cuspPart p u κ r₀ := by\n      rw [← mem_cuspPart_smul_iff g, mul_smul, mul_smul, smul_inv_smul]; exact hz'\n    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.1 (h.stab _ (h2 γ hγ) ⟨_, ⟨_, hz, rfl⟩, h3⟩)\n    refine Subgroup.mem_zpowers_iff.2 ⟨k, ?_⟩\n    rw [conj_zpow, hk]; group\n\n/-- `r(x) r(hx) ≥ c²` on `ℋ`. -/\ntheorem sq_le_of_isInt {h : Causal.Flat.isom 2} {a b c d : ℤ} (hh : IsInt h a b c d) {x : Causal.Minkowski 2} (hx : 𝐐 x = -1) :\n    (c : ℝ) ^ 2 ≤ hgt 0 u₀ x * hgt 0 u₀ (h • x) := by\n  obtain ⟨⟨A, B, C⟩, rfl⟩ := nullToMink.surjective x\n  have hh' : ∀ y : ℝ × ℝ × ℝ, hgt 0 u₀ (nullToMink y) = y.2.1 := fun y => by rw [hgt, sub_zero, u₀, minkB_nullToMink]; simp only; ring\n  rw [minkQ_nullToMink, nullQ] at hx\n  rw [hh.2, sl2Lin_nullToMink, hh', hh']\n  simp only at hx ⊢\n  have : B * ((c : ℝ) ^ 2 * A + 2 * c * d * C + (d : ℝ) ^ 2 * B) = (c : ℝ) ^ 2 + (c * C + d * B) ^ 2 := by\n    linear_combination (-(c : ℝ) ^ 2) * hx\n  rw [this]; nlinarith [sq_nonneg ((c : ℝ) * C + d * B)]\n\n/-- **Every cusp of the level 4 group, with `r₀ = 1`**: `g` in `SL₂(ℤ)`. -/\ntheorem isCusp_level_four_int {g : Causal.Flat.isom 2} {a b c d : ℤ} (h : IsInt g a b c d) :\n    IsCusp (gamma4 0) ℋ 0 (linOf g u₀) 1 1 (g * upperIsom (n := 0) 4 * g⁻¹) := by\n  have h0 : g • (0 : Causal.Minkowski 2) = 0 := by rw [h.2, map_zero]\n  have h1 := isCusp_conj (Γ' := gamma4 0) (S' := ℋ) (isCusp_level_four.mono one_pos (by norm_num)) g (Causal.Flat.smul_graph_hyperboloid h0).le\n    (conj_mem h Causal.Flat.upperIsom_mem) fun γ hγ => by\n      have := conj_mem h.inv hγ\n      rwa [inv_inv] at this\n  rwa [h0] at h1\n\n/-- When the first columns are not equal up to sign modulo 4, `4 ∤ a'c − c'a`, the cusp parts are disjoint under `Γ`. -/\ntheorem disjoint_level_four_of_not_dvd {g g' γ : Causal.Flat.isom 2} {a b c d a' b' c' d' : ℤ} (h : IsInt g a b c d) (h' : IsInt g' a' b' c' d')\n    (hn : ¬ (4 : ℤ) ∣ a' * c - c' * a) (hγ : γ ∈ gamma4 0) :\n    Disjoint (γ • cuspPart 0 (linOf g u₀) 1 1) (cuspPart 0 (linOf g' u₀) 1 1) := by\n  obtain ⟨p, q, r, s, h1⟩ := isInt_of_mem hγ\n  have h2 := (h'.inv.mul h1).mul h\n  have h00 : ∀ {k : Causal.Flat.isom 2} {a b c d : ℤ}, IsInt k a b c d → k • (0 : Causal.Minkowski 2) = 0 := fun h => by rw [h.2, map_zero]\n  have hR : (-c' * (1 + 4 * p) + a' * (4 * r)) * a + (-c' * (4 * q) + a' * (1 + 4 * s)) * c ≠ 0 := fun h0 =>\n    hn ⟨c' * p * a - a' * r * a + c' * q * c - a' * s * c, by linear_combination h0⟩\n  refine Set.disjoint_left.2 ?_\n  rintro _ ⟨z, hz, rfl⟩ hz'\n  have hz' : γ • z ∈ cuspPart 0 (linOf g' u₀) 1 1 := hz'\n  obtain ⟨x, rfl⟩ : ∃ x, z = g • x := ⟨g⁻¹ • z, by rw [smul_inv_smul]⟩\n  have h3 : x ∈ cuspPart 0 u₀ 1 1 := by rw [← mem_cuspPart_smul_iff g, h00 h]; exact hz\n  have h4 : (g'⁻¹ * γ * g) • x ∈ cuspPart 0 u₀ 1 1 := by\n    rw [← mem_cuspPart_smul_iff g', h00 h', mul_smul, mul_smul, smul_inv_smul]; exact hz'\n  have h5 := sq_le_of_isInt h2 (x := x) (by have := h3.2.2; rw [sub_zero] at this; rw [this]; norm_num)\n  have h6 : ∀ {R : ℤ}, R ≠ 0 → (1 : ℝ) ≤ (R : ℝ) ^ 2 := fun {R} hR => by\n    exact_mod_cast (show (1 : ℤ) ≤ R ^ 2 by have := Int.one_le_abs hR; rw [← sq_abs]; nlinarith)\n  have h7 := mul_lt_mul'' h3.2.1 h4.2.1 h3.1.le h4.1.le\n  linarith [h6 hR]\n\ntheorem isInt_upper (n : ℤ) : IsInt (upperIsom (n := 0) n) 1 n 0 1 := ⟨by ring, fun x => by rw [Causal.Flat.upperIsom_smul]; push_cast; rfl⟩\n\ntheorem isInt_lower (n : ℤ) : IsInt (Causal.Flat.lowerIsom (n := 0) n) 1 0 n 1 := ⟨by ring, fun x => by rw [Causal.Flat.lowerIsom_smul]; push_cast; rfl⟩\n\n/-- **The six cusps of level 4 at once**, `r₀ = 1` for each: all the hypotheses of `exists_cuspFamily` with `ι = Fin 6`. That there is no other cusp is not here. -/\ntheorem exists_six_cusps : ∃ g : Fin 6 → Causal.Flat.isom 2,\n    (∀ i, IsCusp (gamma4 0) ℋ 0 (linOf (g i) u₀) 1 1 (g i * upperIsom (n := 0) 4 * (g i)⁻¹)) ∧\n      Pairwise fun i k => ∀ γ ∈ gamma4 0, Disjoint (γ • cuspPart 0 (linOf (g i) u₀) 1 1) (cuspPart 0 (linOf (g k) u₀) 1 1) := by\n  have key : ∀ v : Fin 6, ∃ (g : Causal.Flat.isom 2) (b d : ℤ), IsInt g ((![1, 0, 1, 1, 1, 2] : Fin 6 → ℤ) v) b ((![0, 1, 1, 2, 3, 1] : Fin 6 → ℤ) v) d := by\n    intro v\n    fin_cases v\n    · exact ⟨_, _, _, isInt_lower 0⟩\n    · exact ⟨_, _, _, (isInt_upper (-1)).mul (isInt_lower 1)⟩\n    · exact ⟨_, _, _, isInt_lower 1⟩\n    · exact ⟨_, _, _, isInt_lower 2⟩\n    · exact ⟨_, _, _, isInt_lower 3⟩\n    · exact ⟨_, _, _, (isInt_upper 1).mul (isInt_lower 1)⟩\n  choose g b d hg using key\n  refine ⟨g, fun i => isCusp_level_four_int (hg i), fun i k hik γ hγ => disjoint_level_four_of_not_dvd (hg i) (hg k) ?_ hγ⟩\n  revert i k\n  decide\n\n/-- **`Γ∖I⁺(0)`, level 4, with six cusps filled**: globally hyperbolic, with exactly six BTZ lines. -/\ntheorem exists_level_four_six_filled : ∃ (M : Type) (_ : TopologicalSpace M) (_ : SingularGXStructure (Causal.Flat.isom 2) (Causal.Minkowski 2) M)\n    (D : Causal.Causality M), IsSpacetime D ∧ D.GloballyHyperbolic ∧ BTZType.IsEManifold M {0} ∧ Nonempty (Fin 6 ≃ HolonomyPrinted.SingLine M) := by\n  obtain ⟨g, h1, h2⟩ := exists_six_cusps\n  obtain ⟨B, hB⟩ := DomainQuotient.exists_quotient_dependenceDomain Causal.Flat.ccAction_gamma4\n  obtain ⟨pr, hπ⟩ := DomainQuotient.exists_isQuotProj hB\n  obtain ⟨-, M, i1, i2, D, -, h3, h4, h5, -, h6⟩ := exists_fill_cusps Causal.Flat.ccAction_gamma4 hπ h1 h2\n  exact ⟨M, i1, i2, D, h3, h4, h5, h6⟩\n\nend LevelFour\n\nend CuspData\n\nend GX\n"
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. Replace DATE. The pairs of AUDIT-1 of T-btz-surj-domain-quotient, T-btz-surj-cusp-fill and T-btz-surj-kappa-surface go in before, all three: several old strings below are in the text they put. Graduate with DomainQuotient.lean or after it.",
+  "1_file": "after lean_edits: git mv lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean lean-gx/GX/BTZ/CuspTube.lean; the graduation rules change the first line, import GXScaffold.BTZ.DomainQuotient into import GX.BTZ.DomainQuotient, and nothing else",
+  "2_curation": [],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BTZ.DomainQuotient",
+   "line": "import GX.BTZ.CuspTube"
+  },
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "The tube of a cusp of an invariant surface, in the domain of dependence and in the quotient: GX.CuspTube",
+   "kind": "pattern",
+   "body": "GX/BTZ/CuspTube.lean. (1) Write the tube of a BTZ line with no frame: r = −⟨x − p | u⟩ and τ − r/2 = −⟨x − p, x − p⟩/2r; that τ − r/2 does not decrease along future causal curves is hgt_mul_le. (2) IsCusp Γ S p u κ r₀ c is all that is asked at a cusp: S contains the part {0 < r < r₀} of p + κℋ, c ∈ Γ fixes p and u, and only its powers take a point of this part in it. Then exists_tubeEmbedding_domOpens gives the regular part of a tube of 𝔼₀ embedded in Γ∖D(S), for a given projection. (3) The last clause does not follow from « c generates the stabilizer of u » without a small r₀: the cusp part is in the tube, so disjoint tubes need disjoint cusp parts. (4) The length of u is free; in the frame where c is btzHol 0 (±2π) it is λu and the radius is λr₀ (exists_normal_frame). (5) btzHol 0 a takes θ to θ − a (btzHol_smul_dev). (6) A FlatSpacetime as an EGeZeroMfd is flatMfd, with isSpacetime_flatMfd; it is a def and not reducible, or the structure is not found. (7) Causal.Flat.upperIsom σ, level 4, is GX.btzHol 0 σ (upperIsom_eq). (8) lean-gx/campaign/T-btz-surj-cusp-tube/AUDIT-1.json, compiled_probe: the passage to GX.CuspFill.CuspFamily, IsCusp for {κx + f(x)} from pairings of null vectors, and the six cusps of the level 4 group at once."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "if S coincides with p + κℋ near the null direction u fixed by c, the tube {0 < r < r₀, τ − r/2 > κ²/2r₀} of 𝔼₀ around the line p + ℝu lies in the domain of dependence of S, its translates by γ ∉ ⟨c⟩ are disjoint from it, so that it embeds in the quotient, as the regular part of a neighbourhood of a BTZ half-line",
+    "new": "for S entire, acausal and Γ-invariant, κ > 0, u a future null vector, r = −⟨x − p | u⟩, and c ≠ 1 in Γ that fixes p and u: if S contains the part {0 < r < r₀} of p + κℋ, and only the powers of c take a point of this part in it, the tube {0 < r < r₀, τ − r/2 > κ²/2r₀} around the line p + ℝu lies in the domain of dependence of S, its translates by γ ∈ Γ, γ ∉ ⟨c⟩, are disjoint from it, and its quotient by ⟨c⟩ embeds in Γ∖D(S), as the regular part of a neighbourhood of a BTZ half-line of 𝔼₀"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "one notion with the IsProj of the scaffold file of this target, field by field: keep the first when it is strict.",
+    "new": "the one the file of this target uses."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "they are for T-btz-surj-construct, not for this file.",
+    "new": "they are for T-btz-surj-construct, not for this file. RESULT (AUDIT-1, DATE): GX/BTZ/CuspTube.lean, namespace GX.CuspTube, 0 sorry. IsCusp Γ S p u κ r₀ c: the hypotheses at one cusp; IsCusp.mono for a smaller r₀. tube_subset_dependenceDomain, Jplus_inter_subset_cusp, Jminus_inter_subset_cusp, inter_eq_cuspPart, disjoint_smul_tube, disjoint_image_tube (two cusps, from disjoint cusp parts under Γ). exists_tubeEmbedding_domOpens: from CCAction Γ S, any projection D(S) → B and IsCusp alone, an IsTubeEmbedding S pr g κ R j, R = λr₀, g(∂_τ) = λu, c = g btzHol 0 (±2π) g⁻¹: open embedding, morphism, j(τ, r, θ) = pr(g 𝒟₀(τ, r, θ)) for every determination of θ, image that of the tube, Γ∖S is τ = r/2 + κ²/2r in it. exists_tubeEmbedding: the same for any W ⊇ the tube of which S is a Cauchy surface. IsCusp.stab is not in the first title: the cusp part is in the tube, so it is necessary, and it fails for r₀ large. Instance: ℋ, level 4, the cusp at infinity, linear; the six cusps at once are compiled (AUDIT-1, compiled_probe, exists_six_cusps)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "When GX.CuspFill is strict, import it and drop the copies: flatStr, isAEAtlas_flat, mem_aeAtlas_flat, and IsTubeEmbedding.exists_glued, which exists_fill replaces; its SCOPE (d) is then answered.",
+    "new": "The two copies of flatStr, isAEAtlas_flat, mem_aeAtlas_flat stay: equal by definition, those of GX.CuspFill in Type, those of GX.CuspTube in any universe; IsTubeEmbedding.exists_glued is not to be used where exists_fill is. A second form of the passage, exists_cuspFamily in compiled_probe of AUDIT-1 of this target, keeps what fill_quotient drops and T-btz-surj-fill-cauchy and T-btz-surj-construct need: the formula φ_i(τ, r, θ) = pr(g_i 𝒟₀(τ, r, θ)), the scales λ_i, and « Γ∖S is τ = r/2 + κ²/2r in the i-th tube ». It goes in the file of T-btz-surj-fill-cauchy."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "depends = [\"T-btz-surj-cusp-fill\", \"T-btz-surj-domain-quotient\"]",
+    "new": "depends = [\"T-btz-surj-cusp-fill\", \"T-btz-surj-domain-quotient\", \"T-btz-surj-cusp-tube\"]"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "File GX/BTZ/CuspFillCauchy.lean, about 600 lines.",
+    "new": "File GX/BTZ/CuspFillCauchy.lean, about 600 lines. FIRST THE PASSAGE from the steps 3 and 4 to 5, to be taken over and read here, T-btz-cauchy-compact-instance and T-btz-surj-construct using it after: exists_cuspFamily, compiled, standard axioms (compiled_probe of AUDIT-1 of T-btz-surj-cusp-tube, DATE; with toReg, about 75 lines): from CCAction Γ S, IsQuotProj Γ pr, IsCusp for each i : ι, and « no γ ∈ Γ takes a point of one cusp part in another », a GX.CuspFill.CuspFamily on Γ∖D(S), R_i = λ_i r₀_i, a_i = κ_i²/2R_i, with φ_i = pr ∘ g_i ∘ 𝒟₀ and φ_i(x) ∈ Γ∖S if and only if τ = r/2 + κ_i²/2r, which is the graph to be capped; then GX.CuspFill.exists_fill. To shrink a tube: IsCusp.mono."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "to give for each cusp a GX.CuspTube.IsCusp, and for two different cusps that no γ ∈ Γ takes a point of one cusp part in the other.",
+    "new": "to give for each cusp a GX.CuspTube.IsCusp, and for two different cusps that no γ ∈ Γ takes a point of one cusp part in the other. BOTH ARE COMPILED FOR SIX CUSPS (compiled_probe of AUDIT-1 of T-btz-surj-cusp-tube, DATE, part C, about 145 lines to be taken over and read): exists_six_cusps, r₀ = 1 and κ = 1 for each, u_i = g_i u₀, c_i = g_i (1 4; 0 1) g_i⁻¹, g_i ∈ SL₂(ℤ) of first column (1,0), (0,1), (1,1), (1,2), (1,3), (2,1); isCusp_level_four_int for every g ∈ SL₂(ℤ), Γ being normal; disjoint_level_four_of_not_dvd, when 4 ∤ a′c − c′a; and exists_level_four_six_filled, a globally hyperbolic 𝔼₀-manifold with exactly six BTZ lines. LEFT here: that the Γ-translates of the six cusp parts leave a compact part of Γ∖ℋ, so that there is no other cusp, and the cap."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Names: orbit_null_discrete, exists_cusp_cover, same_direction, stabilizer_eq_zpowers.",
+    "new": "Names: orbit_null_discrete, exists_cusp_cover, same_direction, stabilizer_eq_zpowers. THE FORM OWED to the later steps (AUDIT-1 of T-btz-surj-cusp-tube, DATE), IsCusp.stab and the disjointness of the tubes resting on it: (1) stabilizer_eq_zpowers is for the ray: if ρ_L(γ)uⱼ is a multiple of uⱼ, then γ ∈ ⟨cⱼ⟩; the stabilizer of the vector alone is not enough; (2) if ρ_L(γ)uᵢ is a multiple of uⱼ, then i = j (T-btz-surj-peripheral, isConj_c_zpow); (3) there is m > 0 with −⟨ρ_L(γ)uᵢ, uⱼ⟩ ≥ m in all the other cases. By hand, (3) from orbit_null_discrete: a sequence of vectors of the orbit whose pairings with uⱼ tend to 0 is brought by powers of cⱼ to one that tends to 0, so the orbit must be shown not to accumulate at 0 either; it does not, the unipotent element attached to a vector v of the orbit tending to 1 with v."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "and 2t₀² ≤ m with stabilizer_eq_zpowers (T-btz-surj-cusp-cover) gives (5).",
+    "new": "and 2t₀² ≤ m with stabilizer_eq_zpowers (T-btz-surj-cusp-cover, which owes m too) gives (5): le_of_pairing and isCusp_of_pairing, compiled (compiled_probe of AUDIT-1 of T-btz-surj-cusp-tube, DATE), give IsCusp ρ(Γ) S_κ pⱼ uⱼ κ (κt₀) ρ(cⱼ) from (1)–(4) and « −⟨ρ_L(γ)uⱼ, uⱼ⟩ ≥ 2t₀² for γ ∉ ⟨cⱼ⟩ »."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "For s tubes: fill_quotient, same compiled_probe.",
+    "new": "For s tubes: fill_quotient, same compiled_probe, or exists_cuspFamily of the file of T-btz-surj-fill-cauchy, which keeps the formula φⱼ = pr ∘ gⱼ ∘ 𝒟₀ that the holonomy of the circle needs. IsCusp and the disjointness, for all the cusps at once with one t₀: isCusp_of_pairing, and disjoint_smul_cuspPart_kappa with le_of_pairing (compiled_probe of AUDIT-1 of T-btz-surj-cusp-tube, DATE), from the bound m of T-btz-surj-cusp-cover."
+   }
+  ],
+  "6_statuses": [
+   "T-btz-surj-cusp-tube: done, with the title corrected"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.CuspCap` | none marked",
+    "new": "| `GX.BTZ.CuspTube` | none marked: a step towards `btzprop:surjective` | btz l.1221–1245, for an entire acausal surface S invariant by Γ that near a null line is p + κℋ, c ∈ Γ a null rotation around the line: the tube around the line is in the domain of dependence of S, disjoint from its translates by the elements that are not powers of c, and embeds in Γ∖D(S) as the regular part of a neighbourhood of a BTZ half-line of E₀; the surface Γ∖S in it is τ = r/2 + κ²/2r |\n| `GX.BTZ.CuspCap` | none marked"
+   }
+  ],
+  "8_register": []
+ },
+ "rehearsal": "On copies, after the pairs of the three other audits, those of cusp-fill and kappa-surface in both orders: each old string occurs once; roadmap.toml and REPORT.json parse; the Lean compiles with -DwarningAsError=true after lean_edits. No DEC row.",
+ "further_round_needed": false,
+ "further_round_reason": "The lean_edits are in docstrings; no statement or proof changes. The probe is not graduated with this file: it is to be audited with the files of steps 6, 7 and 11."
+}

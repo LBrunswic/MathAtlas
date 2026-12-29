@@ -1,0 +1,111 @@
+{
+ "package": "T-btz-surj-cusp-fill",
+ "target": "T-btz-surj-cusp-fill",
+ "files": [
+  "scaffold/GXScaffold/BTZ/CuspFill.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/CuspFill.lean": "94c5f8169d81657cb0767d1a1d5b8c68f1293beff054f9e8c60c2a40b807bd17"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound for the 115 public declarations of the file (checked on the renamed copy, -DwarningAsError=true)",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1181,
+    1250
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.CuspFill.exists_fill",
+    "GX.CuspFill.Filling.globallyHyperbolic",
+    "GX.CuspFill.Filling.exists_lineEquiv",
+    "GX.CuspFill.exists_top",
+    "GX.CuspFill.exit",
+    "GX.CuspFill.Filling.exists_chart",
+    "GX.CuspFill.Filling.exists_isLoopAround",
+    "GX.CuspFill.isAEMorphism_of_quotient",
+    "GX.CuspFill.isSpacetime_flatStr"
+   ],
+   "hypotheses": [
+    {
+     "paper": "B flat, globally hyperbolic (PLAN step 5)",
+     "here": "carried",
+     "note": "IsSpacetime C, C.GloballyHyperbolic, Reg B = univ. Connected is not asked."
+    },
+    {
+     "paper": "finitely many tubes",
+     "here": "weakened",
+     "note": "[Countable ι]"
+    },
+    {
+     "paper": "tubes embedded, disjoint",
+     "here": "carried",
+     "note": "CuspFamily: injective a.e. morphisms with disjoint images. Nothing on the closures."
+    },
+    {
+     "paper": "closed at the top (PLAN)",
+     "here": "weakened",
+     "note": "not a hypothesis: it is the theorem exists_top"
+    },
+    {
+     "paper": "exactly one BTZ line for each tube",
+     "here": "carried",
+     "note": "ι ≃ HolonomyPrinted.SingLine M, the j-th line being the axis of the j-th tube"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "PLAN, step 5: the hypothesis closed_top (« a sequence of the shaft r = ε with τ → ∞ has no limit in B ») is not needed. For B flat and globally hyperbolic it is a theorem, exists_top, in a stronger form: the points of the tube with δ ≤ r ≤ R' < R that are before a given q have a bounded time. This matters, for the conclusion of step 4 as PLAN.md states it (tube in the domain of dependence, disjoint translates, embedding of the regular part) does not contain closed_top. The names listed for step 4 do not either. (AUDIT-1: CuspTube.lean, written at the same time, proves a closed_top of its own, from the Cauchy surface Γ∖S; exists_fill does not take it.)",
+    "PLAN, step 5: the proof « J⁺(p) leaves r ≤ ε through the circle r = ε » needs one more fact, that a causal curve does not leave the tube by the top while r < ε. It is in exit, from exists_top for a positive r and from GX.EGeZeroSpears.axis_noLimit on the axis.",
+    "Block, « Instance: 𝔼₀ itself from its regular part »: not literally. A tube {τ − r/2 > a} has the half-line τ > a only, so the filling of reg(𝔼₀) is 𝔼₀ without the closed half-line τ ≤ a (fillingE0, exists_instance_one). The lines of M are open half-lines, and M need not be BTZ-maximal (by hand, it is for B = the blunt tube itself, and is not for B = Γ∖I⁺(0)); steps 6, 7 and 11 do not need more, and step 12 passes to the Cauchy-maximal extension.",
+    "BTZ_1.tex l.1246: « We can conclude following the same arguments as before » refers to the argument of l.1203, that t is a Cauchy time function, which uses the compactness of the closed surface. Here global hyperbolicity (causal, compact diamonds) is proved without a Cauchy surface and without compactness. A difference of route, not an error of the text: nothing is to be sent to the author for this line."
+   ],
+   "questions": []
+  }
+ ],
+ "interface": {
+  "from_step_4": "CuspFamily B ι: a, R, R_pos, φ j : bluntTube (a j) (R j) → B, isAEMorphism, injective, disjoint; bluntTube a R = {0 < r < R, τ − r/2 > a} in GX's 𝔼₀ (coordinates co = GX.E0.toPaper). For the tube of PLAN step 4, R = λr₀ and a = κ²/2R, λ > 0 being the scale of the null vector for which the holonomy is ±2π (GX.CuspTube.exists_normal_frame). When B is a FlatSpacetime with IsQuotientOf B Γ Ω and p : Ω → B the projection: use flatStr B, isSpacetime_flatStr B, reg_flatStr B, and isAEMorphism_of_quotient, which asks φ(wrap P) = p(g • P) for P with r(P) > 0, wrap P in the blunt tube; wrap = 𝒟₀⁻¹ is the covering {r > 0} → reg(𝔼₀), and g carries the axis to the fixed line. So step 4 has to give: φ_j defined on the tube (well defined because ρ(c_j) generates the stabilizer of the tube), injective, disjoint images. Both signs of btzHol 0 (±2π) are allowed: only the group ⟨ρ(c_j)⟩ enters. The composition was compiled as a probe on the renamed copy (B : FlatSpacetime 2, IsQuotientOf, GH, Fin s tubes ⇒ M connected, globally hyperbolic, Fin s ≃ SingLine M). I read PLAN.md, not CuspTube.lean, which another closer is writing. The composition with that file is in AUDIT-1.json, compiled_probe (cuspFamily, fill_quotient).",
+  "for_step_6": "Filling: incl, full j, full_eq, cover. The order of M: Filling.le_incl_iff on B; tube_le_iff, tube_le in the tubes; exit for a curve that leaves {r ≤ ε}; Filling.top; Filling.range_incl_eq_reg. A chart in ℝ × ℂ, for GX.EGeZeroBluntInside.CuspSpear (the surface Γ∖S, a cusp) and for GX.CuspCauchy.GraphSpear (the capped surface; its T is continuous on the closed disc, which that of Γ∖S is not): GX.EGeZeroSpears.exists_chart_of_map (full_isAEMorphism j) (full_isOpenEmbedding j).",
+  "for_step_7": "exists_fill as it is, with ι the set of the cusps, six at level 4 (AUDIT-1 of T-btz-surj-domain-quotient).",
+  "for_step_11": "range incl = Reg M, ConnectedSpace M ↔ ConnectedSpace B, IsEManifold M {0}, exists_lineEquiv (the field line of GX.HolonomyPrinted.Marking), exists_isLoopAround (the field peripheral, for the circle (τ, r) of the j-th tube, in the direction of increasing θ; for the other direction take the inverse).",
+  "not_given": "Uniqueness of the filling up to isomorphism."
+ },
+ "proved": [
+  "existence of the filling, Hausdorff and second countable, for a countable family (exists_filling asks only that B has no BTZ point)",
+  "M is globally hyperbolic (exists_fill, and Filling.globallyHyperbolic for every filling)",
+  "reg(M) = B, M an 𝔼₀-manifold, connected iff B is",
+  "ι ≃ SingLine M",
+  "the top of a tube is closed in a flat globally hyperbolic B (exists_top)"
+ ],
+ "not_proved": [
+  "that a given B has the tubes (step 4)",
+  "Cauchy surface, compactness (step 6)",
+  "global hyperbolicity of the filling when B has massive particles (exists_top is for flat B)",
+  "that two fillings are isomorphic"
+ ],
+ "instances": [
+  "exists_instance_one: B = reg(𝔼₀), connected, ι = Unit, any a and R > 0; all the hypotheses of exists_fill at once; the filling is the open part cutE0 a R of 𝔼₀, not the whole of it",
+  "exists_instance_two: B = reg(𝔼₀) ⊔ reg(𝔼₀), ι = Bool; two lines. B is not connected; a connected B with several cusps is step 7"
+ ],
+ "extra_decls": [
+  "GX.CuspFill.LocIso.eqOn",
+  "GX.CuspFill.LocIso.exists_chart_eq",
+  "GX.CuspFill.exists_sigmaStructure",
+  "GX.CuspFill.isAEMorphism_sigma",
+  "GX.CuspFill.isAEMorphism_of_wrap",
+  "GX.CuspFill.flatStr",
+  "GX.CuspFill.isSpacetime_flatStr",
+  "GX.CuspFill.wrap_chart",
+  "GX.CuspFill.exists_ahead"
+ ],
+ "kb_proposals": [
+  "The null lines r = ε of a tube of 𝔼₀ embedded in a flat globally hyperbolic B leave every compact set as τ → ∞: a proposition (GX.CuspFill.exists_top), not a hypothesis to put on gluings.",
+  "To transport causality from a chart of 𝕄 to a tube of 𝔼₀, compare two local isometries on a segment (LocIso.eqOn with wrap), instead of lifting curves.",
+  "Disjoint unions of a countable family of 𝔼_{≥0}-manifolds: GX.CuspFill.exists_sigmaStructure; so GX.EGeZeroGluing.exists_glued glues countably many pieces at once."
+ ],
+ "notes": "No cited result is assumed. Imports: GX.BTZ.EGeZeroTube, EGeZeroExtensionCausality, HolonomyPrinted, AbsMaxPrinted. Not marked: the row btzprop:surjective needs steps 6–12. The evidence of the block says « exists_fill, globallyHyperbolic_fill, singLine_fill »: the names here are exists_fill, Filling.globallyHyperbolic, Filling.exists_lineEquiv."
+}

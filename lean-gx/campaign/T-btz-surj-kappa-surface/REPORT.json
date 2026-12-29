@@ -1,0 +1,216 @@
+{
+ "target": "T-btz-surj-kappa-surface",
+ "package": "T-btz-surj-kappa-surface",
+ "files": [
+  "scaffold/GXScaffold/BTZ/KappaSurface.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/KappaSurface.lean": "c0ab861f15da9f00766af0e3f0d40bd027186cfedda7e134bfaab7d6f7f5447c"
+ },
+ "lines": 1482,
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "warningAsError": "clean, for the file and for the copy renamed by the graduation rules",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1181,
+    1250
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.KappaSurface.kappa_surface"
+   ],
+   "hypotheses": [
+    {
+     "paper": "f : ℋ → 𝕄 of class C¹ (block)",
+     "here": "weakened",
+     "note": "differentiable at the points of ℋ; f is given as a map of 𝐌ⁿ, so a map of ℋ alone is first extended, constant along the rays"
+    },
+    {
+     "paper": "|df(v)|ₓ ≤ C|v| (block)",
+     "here": "carried",
+     "note": "on the tangent vectors only: TangentBound f C, normQ x v = ⟨v,v⟩ + 2⟨x,v⟩²"
+    },
+    {
+     "paper": "κ > 2C (block)",
+     "here": "carried in kappa_surface, weakened elsewhere",
+     "note": "√2 C < κ in every other theorem; sqrt_two_mul_lt passes from one to the other"
+    },
+    {
+     "paper": "dimension 3",
+     "here": "weakened",
+     "note": "every d"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "None on the paper: a step of another route to the proposition, not a formalization of l.1181-1250."
+   ],
+   "questions": []
+  }
+ ],
+ "what_is_proved": {
+  "title": "True as planned. kappa_surface: CCPrime S_κ (entire, acausal, null-saturated), space-like, the S_λ, λ ≥ κ, disjoint; and more: the S_λ, λ > κ, fill I⁺(S_κ).",
+  "null_saturation": "The named risk is settled by an argument shorter than the plan's, and no larger κ is needed. The spread makes S_κ complete: {z ∈ S_κ : ⟨z − q, z − q⟩ ≤ R} is compact. In a null hyperplane that meets S_κ, the null lines that meet S_κ are an open part (S_κ is a strict-contraction graph) and a closed part (completeness), so all of them. nullSaturated_of_isCompact states it for every complete entire acausal set. No monotonicity along a null direction, no limit at b = 0, no level curves.",
+  "onto_the_plane": "By a minimum of the distance to the given point, not by the inverse function theorem: differentiable is enough."
+ },
+ "requests_of_AUDIT_1_of_step_3": {
+  "1 parametrisation": "injOn_kappaMap, isCompact_inter_preimage (the preimage in ℋ of any compact set of 𝐌ⁿ is compact), isClosedEmbedding_kappaMap. Beyond the request, CCAction itself: ccAction_kappa, ccAction_kappa_of_discrete; ccAction_of_param of that audit is then not needed.",
+  "2 regularity": "exists_contDiff_graph and exists_equation, for f ContDiffAt n at the points of ℋ, n ≠ 0, n up to ω. For n = ⊤ : ℕ∞, exists_equation gives EqAt ⊤ S_κ p of that audit at each p (compiled, in the graduated-form copy): ⟨F, h1.contDiffAt, h3 p, Eventually.of_forall h4⟩, the hypothesis of its isSmoothCauchySurface_surface; and fderiv F ≠ 0, asked by GX.EGeZeroAddParam.IsSpacelikeAt. IsSurface and IsSmoothCauchySurface themselves are about Γ∖S_κ in B, not about 𝕄: they stay with step 6."
+ },
+ "interface": {
+  "GX.KappaSurface.minkQ_of_mem": "theorem minkQ_of_mem {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : minkQ x = -1",
+  "GX.KappaSurface.isFutureTimelike_of_mem": "theorem isFutureTimelike_of_mem {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : IsFutureTimelike x",
+  "GX.KappaSurface.normQ": "noncomputable def normQ (x v : Causal.Minkowski d) : ℝ := minkQ v + 2 * minkB x v ^ 2",
+  "GX.KappaSurface.sq_sub_sq_le": "theorem sq_sub_sq_le {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (a : Causal.Minkowski d) : minkB n a ^ 2 - minkB x a ^ 2 ≤ minkQ a",
+  "GX.KappaSurface.sq_minkB_sub_le": "theorem sq_minkB_sub_le {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (a : Causal.Minkowski d) : minkB (x - n) a ^ 2 ≤ 2 * normQ x a",
+  "GX.KappaSurface.normQ_nonneg": "theorem normQ_nonneg {x : Causal.Minkowski d} (hx : minkQ x = -1) (a : Causal.Minkowski d) : 0 ≤ normQ x a",
+  "GX.KappaSurface.normQ_linOf": "theorem normQ_linOf (g : isom d) (x v : Causal.Minkowski d) : normQ (linOf g x) (linOf g v) = normQ x v",
+  "GX.KappaSurface.geo": "noncomputable def geo (x n : Causal.Minkowski d) (s : ℝ) : Causal.Minkowski d",
+  "GX.KappaSurface.geoT": "noncomputable def geoT (x n : Causal.Minkowski d) (s : ℝ) : Causal.Minkowski d",
+  "GX.KappaSurface.geo_zero": "theorem geo_zero (x n : Causal.Minkowski d) : geo x n 0 = x",
+  "GX.KappaSurface.geo_neg": "theorem geo_neg (x n : Causal.Minkowski d) (s : ℝ) : geo x (-n) (-s) = geo x n s",
+  "GX.KappaSurface.hasDerivAt_geo": "theorem hasDerivAt_geo (x n : Causal.Minkowski d) (s : ℝ) : HasDerivAt (geo x n) (geoT x n s) s",
+  "GX.KappaSurface.minkQ_geo": "theorem minkQ_geo {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (s : ℝ) : minkQ (geo x n s) = -1",
+  "GX.KappaSurface.minkQ_geoT": "theorem minkQ_geoT {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (s : ℝ) : minkQ (geoT x n s) = 1",
+  "GX.KappaSurface.minkB_geo_geoT": "theorem minkB_geo_geoT {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (s : ℝ) : minkB (geo x n s) (geoT x n s) = 0",
+  "GX.KappaSurface.geo_mem": "theorem geo_mem {x n : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hn : minkQ n = 1) (hxn : minkB x n = 0) (s : ℝ) : geo x n s ∈ graph (hyperboloid d)",
+  "GX.KappaSurface.geo_sub_geoT": "theorem geo_sub_geoT (x n : Causal.Minkowski d) (s : ℝ) : geo x n s - geoT x n s = Real.exp (-s) • (x - n)",
+  "GX.KappaSurface.minkB_sub_geo": "theorem minkB_sub_geo {x n : Causal.Minkowski d} (hx : minkQ x = -1) (hn : minkQ n = 1) (hxn : minkB x n = 0) (s : ℝ) : minkB (x - n) (geo x n s) = -Real.exp s",
+  "GX.KappaSurface.exists_geo": "theorem exists_geo {x y : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hy : y ∈ graph (hyperboloid d)) (hne : x ≠ y) : ∃ (n : Causal.Minkowski d) (L : ℝ), 0 < L ∧ minkQ n = 1 ∧ minkB x n = 0 ∧ geo x n L = y ∧ minkQ (y - x) = Real.exp L + Real.exp (-L) - 2",
+  "GX.KappaSurface.TangentBound": "structure TangentBound (f : Causal.Minkowski d → Causal.Minkowski d) (C : ℝ) : Prop where nonneg : 0 ≤ C; diff : ∀ x ∈ graph (hyperboloid d), DifferentiableAt ℝ f x; bound : ∀ x ∈ graph (hyperboloid d), ∀ v, minkB x v = 0 → normQ x (fderiv ℝ f x v) ≤ C ^ 2 * minkQ v",
+  "GX.KappaSurface.kappaMap": "def kappaMap (κ : ℝ) (f : Causal.Minkowski d → Causal.Minkowski d) (x : Causal.Minkowski d) : Causal.Minkowski d := κ • x + f x",
+  "GX.KappaSurface.kappaSurface": "def kappaSurface (κ : ℝ) (f : Causal.Minkowski d → Causal.Minkowski d) : Set (Causal.Minkowski d) := kappaMap κ f '' graph (hyperboloid d)",
+  "GX.KappaSurface.sqrt_two_mul_lt": "theorem sqrt_two_mul_lt (hC : 0 ≤ C) (h : 2 * C < κ) : √2 * C < κ",
+  "GX.KappaSurface.abs_le_sqrt_two_mul": "theorem abs_le_sqrt_two_mul {a b C : ℝ} (hC : 0 ≤ C) (h : a ^ 2 ≤ 2 * b) (hb : b ≤ C ^ 2) : |a| ≤ √2 * C",
+  "GX.KappaSurface.TangentBound.abs_minkB_sub_le": "theorem TangentBound.abs_minkB_sub_le (hf : TangentBound f C) {x n : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hn : minkQ n = 1) (hxn : minkB x n = 0) (L : ℝ) : |minkB (x - n) (f (geo x n L) - f x)| ≤ √2 * C * |Real.exp L - 1|",
+  "GX.KappaSurface.spread_le": "theorem spread_le (hf : TangentBound f C) (hκ : √2 * C < κ) {x y : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hy : y ∈ graph (hyperboloid d)) : (κ - √2 * C) ^ 2 * minkQ (y - x) ≤ minkQ (kappaMap κ f y - kappaMap κ f x)",
+  "GX.KappaSurface.spread_tangent_le": "theorem spread_tangent_le (hf : TangentBound f C) (hκ : √2 * C < κ) {x v : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hv : minkB x v = 0) : (κ - √2 * C) ^ 2 * minkQ v ≤ minkQ (κ • v + fderiv ℝ f x v)",
+  "GX.KappaSurface.mem_kappaSurface": "theorem mem_kappaSurface {κ : ℝ} {f : Causal.Minkowski d → Causal.Minkowski d} {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : kappaMap κ f x ∈ kappaSurface κ f",
+  "GX.KappaSurface.minkQ_sub_nonneg": "theorem minkQ_sub_nonneg {x y : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hy : y ∈ graph (hyperboloid d)) : 0 ≤ minkQ (y - x)",
+  "GX.KappaSurface.minkQ_kappaMap_sub_pos": "theorem minkQ_kappaMap_sub_pos (hf : TangentBound f C) (hκ : √2 * C < κ) {x y : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hy : y ∈ graph (hyperboloid d)) (hne : x ≠ y) : 0 < minkQ (kappaMap κ f y - kappaMap κ f x)",
+  "GX.KappaSurface.injOn_kappaMap": "theorem injOn_kappaMap (hf : TangentBound f C) (hκ : √2 * C < κ) : InjOn (kappaMap κ f) (graph (hyperboloid d))",
+  "GX.KappaSurface.isAcausal_kappaSurface": "theorem isAcausal_kappaSurface (hf : TangentBound f C) (hκ : √2 * C < κ) : (Causal.minkowski d).IsAcausal (kappaSurface κ f)",
+  "GX.KappaSurface.continuousOn_kappaMap": "theorem continuousOn_kappaMap (hf : TangentBound f C) (κ : ℝ) : ContinuousOn (kappaMap κ f) (graph (hyperboloid d))",
+  "GX.KappaSurface.isCompact_hyperboloid_le": "theorem isCompact_hyperboloid_le {x₀ : Causal.Minkowski d} (hx₀ : x₀ ∈ graph (hyperboloid d)) (R : ℝ) : IsCompact {x | x ∈ graph (hyperboloid d) ∧ minkQ (x - x₀) ≤ R}",
+  "GX.KappaSurface.isCompact_kappaSurface_le": "theorem isCompact_kappaSurface_le (hf : TangentBound f C) (hκ : √2 * C < κ) {q : Causal.Minkowski d} (hq : q ∈ kappaSurface κ f) (R : ℝ) : IsCompact {z | z ∈ kappaSurface κ f ∧ minkQ (z - q) ≤ R}",
+  "GX.KappaSurface.hypPt": "noncomputable def hypPt (y : EuclideanSpace ℝ (Fin d)) : Causal.Minkowski d",
+  "GX.KappaSurface.hypPt_mem": "theorem hypPt_mem (y : EuclideanSpace ℝ (Fin d)) : hypPt y ∈ graph (hyperboloid d)",
+  "GX.KappaSurface.hypPt_snd": "theorem hypPt_snd {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : hypPt x.2 = x",
+  "GX.KappaSurface.contDiff_hyperboloid": "theorem contDiff_hyperboloid {n : WithTop ℕ∞} : ContDiff ℝ n (hyperboloid d)",
+  "GX.KappaSurface.contDiff_hypPt": "theorem contDiff_hypPt {n : WithTop ℕ∞} : ContDiff ℝ n (hypPt (d := d))",
+  "GX.KappaSurface.dHyp": "noncomputable def dHyp (y : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d) →L[ℝ] Causal.Minkowski d",
+  "GX.KappaSurface.hasFDerivAt_hypPt": "theorem hasFDerivAt_hypPt (y : EuclideanSpace ℝ (Fin d)) : HasFDerivAt hypPt (dHyp y) y",
+  "GX.KappaSurface.dHyp_snd": "theorem dHyp_snd (y v : EuclideanSpace ℝ (Fin d)) : (dHyp y v).2 = v",
+  "GX.KappaSurface.minkB_dHyp": "theorem minkB_dHyp (y v : EuclideanSpace ℝ (Fin d)) : minkB (hypPt y) (dHyp y v) = 0",
+  "GX.KappaSurface.dHyp_of_minkB_eq_zero": "theorem dHyp_of_minkB_eq_zero {x v : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hv : minkB x v = 0) : dHyp x.2 v.2 = v",
+  "GX.KappaSurface.kappaProj": "noncomputable def kappaProj (κ : ℝ) (f : Causal.Minkowski d → Causal.Minkowski d) (y : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d)",
+  "GX.KappaSurface.hasFDerivAt_kappaMap": "theorem hasFDerivAt_kappaMap (hf : TangentBound f C) (κ : ℝ) (y : EuclideanSpace ℝ (Fin d)) : HasFDerivAt (fun y => kappaMap κ f (hypPt y)) (κ • dHyp y + (fderiv ℝ f (hypPt y)).comp (dHyp y)) y",
+  "GX.KappaSurface.dProj": "noncomputable def dProj (κ : ℝ) (f : Causal.Minkowski d → Causal.Minkowski d) (y : EuclideanSpace ℝ (Fin d)) : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)",
+  "GX.KappaSurface.hasFDerivAt_kappaProj": "theorem hasFDerivAt_kappaProj (hf : TangentBound f C) (κ : ℝ) (y : EuclideanSpace ℝ (Fin d)) : HasFDerivAt (kappaProj κ f) (dProj κ f y) y",
+  "GX.KappaSurface.minkQ_tangent_pos": "theorem minkQ_tangent_pos (hf : TangentBound f C) (hκ : √2 * C < κ) (y : EuclideanSpace ℝ (Fin d)) {v : EuclideanSpace ℝ (Fin d)} (hv : v ≠ 0) : 0 < minkQ ((κ • dHyp y + (fderiv ℝ f (hypPt y)).comp (dHyp y)) v)",
+  "GX.KappaSurface.injective_dProj": "theorem injective_dProj (hf : TangentBound f C) (hκ : √2 * C < κ) (y : EuclideanSpace ℝ (Fin d)) : Injective (dProj κ f y)",
+  "GX.KappaSurface.continuous_kappaProj": "theorem continuous_kappaProj (hf : TangentBound f C) (κ : ℝ) : Continuous (kappaProj κ f)",
+  "GX.KappaSurface.minkQ_le_norm_sq": "theorem minkQ_le_norm_sq (v : Causal.Minkowski d) : minkQ v ≤ ‖v.2‖ ^ 2",
+  "GX.KappaSurface.surjective_kappaProj": "theorem surjective_kappaProj (hf : TangentBound f C) (hκ : √2 * C < κ) : Surjective (kappaProj κ f)",
+  "GX.KappaSurface.injective_kappaProj": "theorem injective_kappaProj (hf : TangentBound f C) (hκ : √2 * C < κ) : Injective (kappaProj κ f)",
+  "GX.KappaSurface.isEntireAcausalGraph_kappa": "theorem isEntireAcausalGraph_kappa (hf : TangentBound f C) (hκ : √2 * C < κ) : IsEntireAcausalGraph (kappaSurface κ f)",
+  "GX.KappaSurface.nullSaturated_of_isCompact": "theorem nullSaturated_of_isCompact {S : Set (Causal.Minkowski d)} (hS : IsEntireAcausalGraph S) (hK : ∀ q ∈ S, ∀ R : ℝ, IsCompact {z | z ∈ S ∧ minkQ (z - q) ≤ R}) : NullSaturated S",
+  "GX.KappaSurface.ccPrime_kappa": "theorem ccPrime_kappa (hf : TangentBound f C) (hκ : √2 * C < κ) : CCPrime (kappaSurface κ f)",
+  "GX.KappaSurface.isCompact_inter_preimage": "theorem isCompact_inter_preimage (hf : TangentBound f C) (hκ : √2 * C < κ) {K : Set (Causal.Minkowski d)} (hK : IsCompact K) : IsCompact (graph (hyperboloid d) ∩ kappaMap κ f ⁻¹' K)",
+  "GX.KappaSurface.isClosedEmbedding_kappaMap": "theorem isClosedEmbedding_kappaMap (hf : TangentBound f C) (hκ : √2 * C < κ) : IsClosedEmbedding ((graph (hyperboloid d)).restrict (kappaMap κ f))",
+  "GX.KappaSurface.range_restrict_kappaMap": "theorem range_restrict_kappaMap (κ : ℝ) (f : Causal.Minkowski d → Causal.Minkowski d) : range ((graph (hyperboloid d)).restrict (kappaMap κ f)) = kappaSurface κ f",
+  "GX.KappaSurface.exists_contDiff_graph": "theorem exists_contDiff_graph (hf : TangentBound f C) (hκ : √2 * C < κ) {n : WithTop ℕ∞} (hn : n ≠ 0) (hfn : ∀ x ∈ graph (hyperboloid d), ContDiffAt ℝ n f x) : ∃ g : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ n g ∧ IsStrictContraction g ∧ kappaSurface κ f = graph g ∧ ∀ w v : EuclideanSpace ℝ (Fin d), v ≠ 0 → |fderiv ℝ g w v| < ‖v‖",
+  "GX.KappaSurface.exists_equation": "theorem exists_equation (hf : TangentBound f C) (hκ : √2 * C < κ) {n : WithTop ℕ∞} (hn : n ≠ 0) (hfn : ∀ x ∈ graph (hyperboloid d), ContDiffAt ℝ n f x) : ∃ F : Causal.Minkowski d → ℝ, ContDiff ℝ n F ∧ (∀ p, fderiv ℝ F p ≠ 0) ∧ (∀ p w : Causal.Minkowski d, w ≠ 0 → fderiv ℝ F p w = 0 → 0 < minkQ w) ∧ ∀ y, y ∈ kappaSurface κ f ↔ F y = 0",
+  "GX.KappaSurface.exists_minkB_lt": "theorem exists_minkB_lt (hf : TangentBound f C) (hκ : √2 * C < κ) (u : PenroseSphere d) (c : ℝ) : ∃ s ∈ kappaSurface κ f, minkB (nullVec u) s < c",
+  "GX.KappaSurface.injective_leaves": "theorem injective_leaves (hf : TangentBound f C) {l l' : ℝ} (hl : √2 * C < l) {x y : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hy : y ∈ graph (hyperboloid d)) (h : kappaMap l f x = kappaMap l' f y) : l = l' ∧ x = y",
+  "GX.KappaSurface.disjoint_kappaSurface": "theorem disjoint_kappaSurface (hf : TangentBound f C) {l l' : ℝ} (hl : √2 * C < l) (hne : l ≠ l') : Disjoint (kappaSurface l f) (kappaSurface l' f)",
+  "GX.KappaSurface.lt_kappaMap": "theorem lt_kappaMap {l l' : ℝ} (h : l < l') {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : (Causal.minkowski d).lt ⊤ (kappaMap l f x) (kappaMap l' f x)",
+  "GX.KappaSurface.exists_mem_Iminus_leaf": "theorem exists_mem_Iminus_leaf (f : Causal.Minkowski d → Causal.Minkowski d) (p : Causal.Minkowski d) : ∃ l₀ : ℝ, ∀ l > l₀, ∃ q ∈ kappaSurface l f, (Causal.minkowski d).lt ⊤ p q",
+  "GX.KappaSurface.lt_kappaSurface_iff": "theorem lt_kappaSurface_iff (hf : TangentBound f C) (hκ : √2 * C < κ) (p : Causal.Minkowski d) : (∃ q ∈ kappaSurface κ f, (Causal.minkowski d).lt ⊤ q p) ↔ ∃ l > κ, p ∈ kappaSurface l f",
+  "GX.KappaSurface.linOf_mem_hyperboloid": "theorem linOf_mem_hyperboloid (g : isom d) {x : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) : linOf g x ∈ graph (hyperboloid d)",
+  "GX.KappaSurface.continuous_linOf": "theorem continuous_linOf (g : isom d) : Continuous (linOf g)",
+  "GX.KappaSurface.smul_kappaMap": "theorem smul_kappaMap {g : isom d} {x : Causal.Minkowski d} (h : f (linOf g x) = g • f x) (κ : ℝ) : g • kappaMap κ f x = kappaMap κ f (linOf g x)",
+  "GX.KappaSurface.smul_kappaSurface": "theorem smul_kappaSurface {Γ : Subgroup (isom d)} (he : ∀ γ ∈ Γ, ∀ x ∈ graph (hyperboloid d), f (linOf γ x) = γ • f x) (κ : ℝ) : ∀ γ ∈ Γ, γ • kappaSurface κ f = kappaSurface κ f",
+  "GX.KappaSurface.ccAction_kappa": "theorem ccAction_kappa (hf : TangentBound f C) (hκ : √2 * C < κ) {Γ : Subgroup (isom d)} (he : ∀ γ ∈ Γ, ∀ x ∈ graph (hyperboloid d), f (linOf γ x) = γ • f x) (hfree : ∀ γ ∈ Γ, γ ≠ 1 → ∀ x ∈ graph (hyperboloid d), linOf γ x ≠ x) (hprop : ∀ K ⊆ graph (hyperboloid d), IsCompact K → {γ : isom d | γ ∈ Γ ∧ (linOf γ '' K ∩ K).Nonempty}.Finite) : CCAction Γ (kappaSurface κ f)",
+  "GX.KappaSurface.finite_linOf_image_inter": "theorem finite_linOf_image_inter {Γ : Subgroup (isom d)} (hinj : ∀ γ ∈ Γ, linearPart γ = 1 → γ = 1) (hdisc : DiscreteTopology (Γ.map linearPart)) {K : Set (Causal.Minkowski d)} (hKH : K ⊆ graph (hyperboloid d)) (hK : IsCompact K) : {γ : isom d | γ ∈ Γ ∧ (linOf γ '' K ∩ K).Nonempty}.Finite",
+  "GX.KappaSurface.ccAction_kappa_of_discrete": "theorem ccAction_kappa_of_discrete (hf : TangentBound f C) (hκ : √2 * C < κ) {Γ : Subgroup (isom d)} (he : ∀ γ ∈ Γ, ∀ x ∈ graph (hyperboloid d), f (linOf γ x) = γ • f x) (hinj : ∀ γ ∈ Γ, linearPart γ = 1 → γ = 1) (hdisc : DiscreteTopology (Γ.map linearPart)) (htf : IsTorsionFreeSubgroup Γ) : CCAction Γ (kappaSurface κ f)",
+  "GX.KappaSurface.fderiv_linOf": "theorem fderiv_linOf {g : isom d} (he : ∀ x ∈ graph (hyperboloid d), f (linOf g x) = g • f x) {x v : Causal.Minkowski d} (hx : x ∈ graph (hyperboloid d)) (hv : minkB x v = 0) (h1 : DifferentiableAt ℝ f x) (h2 : DifferentiableAt ℝ f (linOf g x)) : fderiv ℝ f (linOf g x) (linOf g v) = linOf g (fderiv ℝ f x v)",
+  "GX.KappaSurface.tangentBound_of_translates": "theorem tangentBound_of_translates {Γ : Subgroup (isom d)} (hC : 0 ≤ C) (hd : ∀ x ∈ graph (hyperboloid d), DifferentiableAt ℝ f x) (he : ∀ γ ∈ Γ, ∀ x ∈ graph (hyperboloid d), f (linOf γ x) = γ • f x) {A : Set (Causal.Minkowski d)} (hA : A ⊆ graph (hyperboloid d)) (hcov : ∀ x ∈ graph (hyperboloid d), ∃ γ ∈ Γ, ∃ a ∈ A, linOf γ a = x) (hb : ∀ x ∈ A, ∀ v, minkB x v = 0 → normQ x (fderiv ℝ f x v) ≤ C ^ 2 * minkQ v) : TangentBound f C",
+  "GX.KappaSurface.exists_bound_of_isCompact": "theorem exists_bound_of_isCompact {K : Set (Causal.Minkowski d)} (hKH : K ⊆ graph (hyperboloid d)) (hK : IsCompact K) (hf : ∀ x ∈ K, ContDiffAt ℝ 1 f x) : ∃ C, 0 ≤ C ∧ ∀ x ∈ K, ∀ v, minkB x v = 0 → normQ x (fderiv ℝ f x v) ≤ C ^ 2 * minkQ v",
+  "GX.KappaSurface.cuspPart_subset": "theorem cuspPart_subset {p u : Causal.Minkowski d} {t : ℝ} (hκ : 0 < κ) (hu : IsFutureCausal u) (hp : ∀ x ∈ graph (hyperboloid d), 0 < -minkB x u → -minkB x u < t → f x = p) : {z | 0 < -minkB (z - p) u ∧ -minkB (z - p) u < κ * t ∧ minkQ (z - p) = -κ ^ 2} ⊆ kappaSurface κ f",
+  "GX.KappaSurface.kappa_surface": "theorem kappa_surface (hf : TangentBound f C) (hκ : 2 * C < κ) : CCPrime (kappaSurface κ f) ∧ IsClosedEmbedding ((graph (hyperboloid d)).restrict (kappaMap κ f)) ∧ (∀ x ∈ graph (hyperboloid d), ∀ v, minkB x v = 0 → v ≠ 0 → 0 < minkQ (κ • v + fderiv ℝ f x v)) ∧ (∀ (u : PenroseSphere d) (c : ℝ), ∃ s ∈ kappaSurface κ f, minkB (nullVec u) s < c) ∧ (Ici κ).PairwiseDisjoint (fun l => kappaSurface l f) ∧ (Causal.minkowski d).Iplus ⊤ (kappaSurface κ f) = ⋃ l ∈ Ioi κ, kappaSurface l f ∧ ∀ p : Causal.Minkowski d, ∃ l₀ : ℝ, ∀ l > l₀, ∃ q ∈ kappaSurface l f, (Causal.minkowski d).lt ⊤ p q",
+  "GX.KappaSurface.tangentBound_const": "theorem tangentBound_const (p : Causal.Minkowski d) : TangentBound (fun _ => p) 0",
+  "GX.KappaSurface.kappaSurface_zero": "theorem kappaSurface_zero : kappaSurface 1 (fun _ => (0 : Causal.Minkowski d)) = graph (hyperboloid d)",
+  "GX.KappaSurface.ccAction_level_four": "theorem ccAction_level_four : CCAction (gamma4 0) (kappaSurface 1 (fun _ => (0 : Causal.Minkowski 2)))",
+  "GX.KappaSurface.ext_two": "theorem ext_two {p q : 𝕄} (h : p.1 = q.1) (h0 : p.2 0 = q.2 0) (h1 : p.2 1 = q.2 1) : p = q",
+  "GX.KappaSurface.minkQ_two": "theorem minkQ_two (v : 𝕄) : minkQ v = -v.1 ^ 2 + v.2 0 ^ 2 + v.2 1 ^ 2",
+  "GX.KappaSurface.minkB_two": "theorem minkB_two (v w : 𝕄) : minkB v w = -(v.1 * w.1) + v.2 0 * w.2 0 + v.2 1 * w.2 1",
+  "GX.KappaSurface.screw": "noncomputable def screw (a : ℝ) : isom 2",
+  "GX.KappaSurface.screw_smul": "theorem screw_smul (a : ℝ) (x : 𝕄) : screw a • x = a • spaceUnit (1 : Fin 2) + stdBoost (0 : Fin 2) a x",
+  "GX.KappaSurface.linOf_screw": "theorem linOf_screw (a : ℝ) (x : 𝕄) : linOf (screw a) x = stdBoost (0 : Fin 2) a x",
+  "GX.KappaSurface.boost_fst": "theorem boost_fst (a : ℝ) (x : 𝕄) : (stdBoost (0 : Fin 2) a x).1 = Real.cosh a * x.1 + Real.sinh a * x.2 0",
+  "GX.KappaSurface.boost_zero": "theorem boost_zero (a : ℝ) (x : 𝕄) : (stdBoost (0 : Fin 2) a x).2 0 = Real.sinh a * x.1 + Real.cosh a * x.2 0",
+  "GX.KappaSurface.boost_one": "theorem boost_one (a : ℝ) (x : 𝕄) : (stdBoost (0 : Fin 2) a x).2 1 = x.2 1",
+  "GX.KappaSurface.screwHom": "noncomputable def screwHom : Multiplicative ℤ →* isom 2",
+  "GX.KappaSurface.absc": "noncomputable def absc (x : 𝕄) : ℝ",
+  "GX.KappaSurface.twist": "noncomputable def twist (x : 𝕄) : 𝕄",
+  "GX.KappaSurface.pos_of_mem": "theorem pos_of_mem {x : 𝕄} (hx : x ∈ graph (hyperboloid 2)) : 0 < x.1 + x.2 0 ∧ 0 < x.1 - x.2 0",
+  "GX.KappaSurface.absc_boost": "theorem absc_boost (a : ℝ) {x : 𝕄} (hx : x ∈ graph (hyperboloid 2)) : absc (stdBoost (0 : Fin 2) a x) = absc x + a",
+  "GX.KappaSurface.contDiffAt_absc": "theorem contDiffAt_absc {x : 𝕄} (hx : x ∈ graph (hyperboloid 2)) {n : WithTop ℕ∞} : ContDiffAt ℝ n absc x",
+  "GX.KappaSurface.fderiv_absc": "theorem fderiv_absc {x : 𝕄} (hx : x ∈ graph (hyperboloid 2)) (v : 𝕄) : fderiv ℝ absc x v = ((v.1 + v.2 0) / (x.1 + x.2 0) - (v.1 - v.2 0) / (x.1 - x.2 0)) / 2",
+  "GX.KappaSurface.tangentBound_twist": "theorem tangentBound_twist : TangentBound twist √2",
+  "GX.KappaSurface.twist_linOf": "theorem twist_linOf (a : ℝ) {x : 𝕄} (hx : x ∈ graph (hyperboloid 2)) : twist (linOf (screw a) x) = screw a • twist x",
+  "GX.KappaSurface.exists_screw": "theorem exists_screw {κ : ℝ} (hκ : 2 < κ) : TangentBound twist √2 ∧ √2 * √2 < κ ∧ (∀ x ∈ graph (hyperboloid 2), ∀ n, ContDiffAt ℝ n twist x) ∧ (∀ γ ∈ screwHom.range, ∀ x ∈ graph (hyperboloid 2), twist (linOf γ x) = γ • twist x) ∧ CCAction screwHom.range (kappaSurface κ twist) ∧ ∀ p : 𝕄, screwHom (Multiplicative.ofAdd 1) • p ≠ p"
+ },
+ "instances": {
+  "GX.KappaSurface.exists_screw": "f not constant: f(x) = s(x)e₁ in 𝕄, C = √2, every κ > 2; Γ infinite cyclic, a boost followed by a translation along its axis, no fixed point in 𝕄. TangentBound, C^n for every n, equivariance and CCAction Γ S_κ at once.",
+  "GX.KappaSurface.ccAction_level_four": "f = 0, κ = 1, Γ = Causal.Flat.gamma4 0; S₁ = ℋ by kappaSurface_zero.",
+  "GX.KappaSurface.tangentBound_const": "f = p, C = 0, S_κ = p + κℋ"
+ },
+ "consumers": {
+  "step 3 (domain-quotient)": "its one hypothesis CCAction Γ S_κ: ccAction_kappa. Its Jplus_subset_dependenceDomain: exists_minkB_lt has the same form.",
+  "step 4 (cusp-tube)": "its hypothesis cuspPart p u κ r₀ ⊆ S: cuspPart_subset, with r₀ = κt, when f = p on {x ∈ ℋ : 0 < −⟨x,u⟩ < t}. The set is written out here; it is cuspPart unfolded, up to r₀ = κ * t. The whole GX.CuspTube.IsCusp Γ S_κ p u κ (κt) c, and the disjointness of two cusps: AUDIT-1.json, compiled_probe (isCusp_kappa, disjoint_smul_cuspPart_kappa).",
+  "step 6 (fill-cauchy)": "exists_equation",
+  "step 10 (potential)": "owes TangentBound f C: tangentBound_of_translates (representatives A) with exists_bound_of_isCompact (a compact part) and df = 0 on the tangent vectors in the cusps; put together in AUDIT-1.json, compiled_probe (exists_tangentBound). f must be differentiable at the points of ℋ as a map of 𝐌ⁿ: the formula of the plan is, near ℋ. For step 6 f must be C^∞ there.",
+  "step 11 (construct)": "ccAction_kappa_of_discrete for Γ = ρ.range. From IsAdmissible ρ everything is supplied except that the surface group is without torsion (compiled_probe). That fact, s ≥ 1, is not in this file; it is compiled in AUDIT-1.json, compiled_probe (surfaceGroup_isMulTorsionFree, and ccAction_of_isAdmissible without the hypothesis), for step 1."
+ },
+ "compiled_probe": {
+  "note": "Not in the file: it would add an import of GX.BTZ.Admissible. Standard axioms.",
+  "lean": "import GXScaffold.BTZ.KappaSurface\nimport GX.BTZ.Admissible\nopen GX GX.KappaSurface Causal.Flat GX.BTZAdm\ntheorem probe_admissible {g s : ℕ} {ρ : SurfaceGroup g s →* isom 2} (h : IsAdmissible ρ)\n    (htf : ∀ γ : SurfaceGroup g s, IsOfFinOrder γ → γ = 1) {f : Causal.Minkowski 2 → Causal.Minkowski 2} {C κ : ℝ}\n    (hf : TangentBound f C) (hκ : √2 * C < κ)\n    (he : ∀ γ, ∀ x ∈ graph (hyperboloid 2), f (linOf (ρ γ) x) = ρ γ • f x) :\n    CCAction ρ.range (kappaSurface κ f) := by\n  have hinj : Function.Injective ρ := fun a b hab => h.faithful (by simp [hab])\n  refine ccAction_kappa_of_discrete hf hκ ?_ ?_ ?_ ?_\n  · rintro _ ⟨γ, rfl⟩ x hx; exact he γ x hx\n  · rintro _ ⟨γ, rfl⟩ h1\n    rw [h.faithful (a₁ := γ) (a₂ := 1) (by simpa using h1), map_one]\n  · rw [MonoidHom.map_range]; exact h.discrete\n  · rintro _ ⟨γ, rfl⟩ h1\n    rw [htf γ ((isOfFinOrder_iff_pow_eq_one.1 h1).elim fun n hn =>\n      isOfFinOrder_iff_pow_eq_one.2 ⟨n, hn.1, hinj (by rw [map_pow, hn.2, map_one])⟩), map_one]\n#print axioms probe_admissible\n"
+ },
+ "not_proved": [
+  "any f for an admissible holonomy",
+  "the surface group with a puncture has no torsion (compiled in AUDIT-1.json, not in the file)",
+  "Γ∖S_κ smooth in the sense of GX.CuspCauchy",
+  "necessity of κ > √2 C (by hand, true for the tangent vectors at one point)",
+  "an instance with both a parabolic element and f not constant"
+ ],
+ "findings": [
+  "None on the paper."
+ ],
+ "plan_corrections": [
+  "PLAN.md § 2, step 2: the null-saturation needs neither the monotonicity of −⟨n,P⟩ nor the curves of level; completeness is enough, in every dimension.",
+  "The same step: C¹, the inverse function theorem and properness of a local homeomorphism are not needed for « entire ».",
+  "κ > √2 C replaces κ > 2C."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "GX.KappaSurface.nullSaturated_of_isCompact",
+  "GX.KappaSurface.finite_linOf_image_inter",
+  "GX.KappaSurface.isCompact_hyperboloid_le",
+  "GX.KappaSurface.exists_geo",
+  "GX.KappaSurface.minkQ_two",
+  "GX.KappaSurface.minkB_two"
+ ],
+ "kb_proposals": [
+  "(CC′) for a surface given by a parametrisation of ℋ: prove one global lower bound of ⟨ΔP,ΔP⟩ by ⟨Δx,Δx⟩ along geodesics (spread_le); complete, entire, null-saturated and proper follow from it, with nullSaturated_of_isCompact for the third",
+  "A continuous image is onto ℝᵈ without the inverse function theorem: a minimum of the distance and an injective differential (surjective_kappaProj)"
+ ],
+ "notes": "Imports: Causal.Flat.Abel, Causal.Flat.Loxodromic, Causal.Flat.Cla.G9PairLin, Mathlib.Analysis.SpecialFunctions.Arcosh; no GX module and no scaffold file. `open Function hiding graph mem_graph` is needed because of Causal.Flat.graph. Graduation is a file move: the rules do not change the text.",
+ "interface_context": "{d : ℕ} {f : Causal.Minkowski d → Causal.Minkowski d} {C κ : ℝ} are implicit; open Causal.Flat; graph is Causal.Flat.graph"
+}

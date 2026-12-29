@@ -1,0 +1,7 @@
+---
+id: 1441
+title: Filling the cusps of a flat globally hyperbolic manifold by BTZ lines: GX.CuspFill
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-surj-cusp-fill. GX/BTZ/CuspFill.lean. (1) exists_fill: B flat, globally hyperbolic, with countably many disjoint blunt tubes {0 < r < R_j, τ − r/2 > a_j} of 𝔼₀ embedded (CuspFamily) is reg(M), M a globally hyperbolic 𝔼₀-manifold whose lines are the axes of the tubes. Results are stated for every Filling, so they hold for one built in another way. (2) Do not ask that the tubes are closed at the top: exists_top proves that the points of a tube with δ ≤ r ≤ R′ < R that are before a given q have a bounded time. (3) exit: a causal curve from {r ≤ ε} stays there or leaves by the shaft r = ε; with exists_top, the compact diamonds follow. (4) To transport causality from a flat chart to a tube, compare two local isometries on a segment (LocIso.eqOn, with wrap, the covering {r > 0} → reg(𝔼₀)), instead of lifting curves. (5) exists_sigmaStructure: disjoint unions of a countable family of 𝔼_{≥0}-manifolds, so EGeZeroGluing.exists_glued glues countably many pieces at once. (6) flatStr, isSpacetime_flatStr, isAEMorphism_of_quotient: a quotient of an open set of 𝕄 as a singular manifold. (7) M need not be BTZ-maximal: its lines are the open half-lines τ > a_j. The composition with GX.DomainQuotient and GX.CuspTube is compiled in lean-gx/campaign/T-btz-surj-cusp-fill/AUDIT-1.json, compiled_probe.

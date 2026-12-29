@@ -1,0 +1,226 @@
+{
+ "target": "T-btz-surj-domain-quotient",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The statements are what the title says, with one hypothesis, CCAction Γ S, met by an instance. No major finding. The file can graduate after three docstring edits. What is short is in the plan: no step proves CCAction for S_κ, and none says who proves that Γ∖S is smooth; both are now given to a step, with compiled probes. Step 7 should take level 4.",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, said so; the REPORT has it partial. The row does not change."
+  }
+ ],
+ "central_questions": {
+  "hypotheses of quotient_dependenceDomain": "One: Causal.Flat.CCAction Γ S = CCPrime S (IsEntireAcausalGraph, NullSaturated), γS = S, free on S, proper on S. « Interior » in the title is harmless: coe_domOpens. Convexity and openness are conclusions.",
+  "what each step supplies": {
+   "step 2": "CCPrime S_κ only: it has no group. It has to export also that x ↦ κx + f(x) is injective and proper, and that S_κ is smooth when f is.",
+   "step 6": "nothing on S but the smoothness; it takes GH B and the Cauchy surface as they are.",
+   "step 7": "all of it: ccAction_gamma4 is strict.",
+   "step 11": "has to prove CCAction ρ.range S_κ; its text did not say so. The library has the finiteness for a discrete group (finite_of_norm_affExt_le) and not that SurfaceGroup g s, s ≥ 1, is free or without torsion. ccAction_of_param (compiled_probe) does the passage from ℋ to S_κ."
+  },
+  "every model B and every π": "True and not vacuous: exists_quotient_dependenceDomain gives B, exists_isQuotProj gives π for each B; two projections differ by an isometry (exists_isometry), by which the conclusions are carried. The ∃ is in universe 0, the ∀ in any universe. It is what step 4 needs, whose embedding is stated for a given projection.",
+  "mem_domOpens_iff": "Right as stated, d = 0 and d = 1 included. It uses null-saturation in one direction only, from the inequalities to D(S). For step 4 it is not needed: tube_subset_dependenceDomain of its scaffold file has the interior of the domain of dependence, which is domOpens S by definition.",
+  "interface lemmas": "Usable as they are: globallyHyperbolic, isCauchySurface_surface, preimage_surface, isClosed_surface, isCompact_image, le_iff, Jplus_eq, exists_devPair. Two remarks. The names globallyHyperbolic, le_iff, minkQ_pos are short: do not open the namespace in CuspFillCauchy, where GX.CuspFill has a globallyHyperbolic of its own. IsProj in the scaffold file CuspTube.lean is IsQuotProj under another name: one of the two should go, that one. Jplus_subset_dependenceDomain has no consumer in the present texts.",
+  "level 4 or level 2": "Level 4 for the instance. By hand and by a count in ℤ/4: |SL₂(ℤ/4)| = 48, −1 is not in Γ(4), so index 24 in PSL₂(ℤ); twelve primitive vectors modulo 4, six up to sign, so six cusps, each of width 4; g = 1 + 24/12 − 6/2 = 0; area 24·π/3 = 8π = 2π(2g − 2 + s). Level 2: index 6, three cusps of width 2, g = 0, area 2π. « Cauchy-compact after filling the cusps » is the same for both, six lines instead of three. (g, s) = (0, 6), which is in the range 2g − 2 + s > 0. The loss is in the second part of step 7, the Marking: rank 5 at level 4, rank 2 at level 2. Keep level 2 there, as a separate part.",
+  "smoothness of Γ∖S": "Step 6 proves it. The probe does it: isSmoothCauchySurface_surface, from « S is near each point the zero set of a C^∞ function of 𝕄 with a space-like kernel »; the kernel and the equation are read by the isometry that is π in the charts. GX.CuspCauchy.IsSpacelikeSurface.comap does not give it: it pulls a surface back by an open embedding, and here it is pushed forward by a covering. The hypothesis on the atlas is mem_aeAtlas_flat of the scaffold file CuspTube.lean.",
+  "no loxodromic element": "Confirmed; for Γ = 1 or Γ parabolic the statement holds too."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 4-7 lake env lean -DwarningAsError=true on a copy under the graduation rules (which change nothing), 10 s, no message; the same after lean_edits",
+  "axioms_checked": "the 45 public declarations",
+  "names": "new namespace GX.DomainQuotient; no public name starts with not_",
+  "header_ends_before_character_8000": true
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The closer's files are DomainQuotient.lean and the campaign directory. The other new files of the tree are those of other targets."
+ },
+ "instances": [
+  "exists_level_four: all hypotheses at once, Γ ≠ 1, B built",
+  "domOpens_ne_omegaSOpens: Γ = 1"
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean:12",
+   "what": "The sentence quoted is at l.1203 of BTZ_1.tex, not l.1214.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-construct (step 11), T-btz-surj-kappa-surface (step 2)",
+   "what": "No step says who proves CCAction ρ.range S_κ, the one hypothesis of this file. It needs: discrete gives proper on ℋ; the surface group with s ≥ 1 has no torsion; x ↦ κx + f(x) injective and proper.",
+   "fix": "master_text 6_roadmap; compiled_probe, ccAction_of_param"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-surj-fill-cauchy (step 6), T-btz-surj-kappa-surface (step 2)",
+   "what": "The smoothness of Γ∖S (l.227) is left « to the consumer », and no consumer has it. Step 2 is for f of class C¹, which does not give a smooth surface.",
+   "fix": "6_roadmap; compiled_probe, isSmoothCauchySurface_surface; lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, T-btz-cauchy-compact-instance (step 7)",
+   "what": "Level 2 asks a freeness and a properness that the library has for level 4 only.",
+   "fix": "6_roadmap: title, file name, count of the cusps"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, interface, exists_level_four",
+   "what": "The statement is cut after « upperIsom (n ».",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers, step 6",
+   "what": "flatE0_package is about the charted class; the filling uses the singular class, whose causality on B is flatCausality 2 B.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspTube.lean, IsProj (another target)",
+   "what": "The same four fields as GX.DomainQuotient.IsQuotProj.",
+   "fix": "6_roadmap, T-btz-surj-cusp-tube"
+  }
+ ],
+ "paper_findings_checked": "None is claimed.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean",
+   "old": "is a Cauchy-time function (l.1214)",
+   "new": "is a Cauchy-time function (l.1203)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean",
+   "old": " That it is smooth when `S` is, in the\n  sense of `GX.CuspCauchy.IsSmoothCauchySurface`, is left to the consumer.",
+   "new": " That it is smooth when `S` is, in the\n  sense of `GX.CuspCauchy.IsSmoothCauchySurface`, is not here: it is for `T-btz-surj-fill-cauchy`,\n  from `compiled_probe` of `lean-gx/campaign/T-btz-surj-domain-quotient/AUDIT-1.json`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean",
+   "old": "By hand: `Γ∖ℋ` is a sphere less six points, each a cusp, so not compact.",
+   "new": "By hand: `Γ` has index 24 in `PSL₂(ℤ)`, and `Γ∖ℋ` is a\n  sphere less six points, each a cusp, so not compact."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "308c0459c06ea6dd67978c1c7f439c403416a307357fe829c498c4ea381a564b",
+   "new": "25e7ae667ef0c81affad31855d6c0458efc38829b15390ceca8d5010042e2d10"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "theorem exists_level_four : CCAction (gamma4 0) (ℋ 2) ∧ upperIsom (n\"",
+   "new": "theorem exists_level_four : CCAction (gamma4 0) (ℋ 2) ∧ upperIsom (n := 0) 4 ∈ gamma4 0 ∧ upperIsom (n := 0) 4 ≠ 1 ∧ ∃ (B : FlatSpacetime.{0} 2) (π : domOpens (ℋ 2) → B), IsQuotientOf B (gamma4 0) (futureTimelikeCone 2) ∧ IsQuotProj (gamma4 0) π ∧ GH B ∧ (flatCausality 2 B).IsCauchySurface (π '' (Subtype.val ⁻¹' ℋ 2))\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "globallyHyperbolic, isCauchySurface_surface, isClosed_surface, flatE0_package; ",
+   "new": "globallyHyperbolic, isCauchySurface_surface, isClosed_surface, as they are, since the 𝔼_{≥0}-manifold made of B has flatCausality 2 B for causality; flatE0_package is for the charted class (E0AbsMax.FlatE0), not for this step; "
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "Still needed there: Γ∖S smooth and space-like in the sense of GX.CuspCauchy.IsSpacelikeSurface",
+   "new": "Still needed there: Γ∖S smooth and space-like in the sense of GX.CuspCauchy.IsSpacelikeSurface, compiled in AUDIT-1.json, compiled_probe (isSmoothCauchySurface_surface), from S smooth in 𝕄"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "it has six cusps by hand, against three",
+   "new": "it has index 24 and six cusps by hand, (g, s) = (0, 6), against 6 and three, (0, 3)"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json",
+   "old": "exists_devPair: 𝒟 injective of image D(S), ρ injective of image Γ",
+   "new": "exists_devPair: 𝒟 injective of image D(S), ρ injective of image Γ. CCAction for S_κ is not supplied by step 2, which has no group: it is to be proved in step 11 (AUDIT-1.json, ccAction_of_param)"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean": {
+   "before": "308c0459c06ea6dd67978c1c7f439c403416a307357fe829c498c4ea381a564b",
+   "after": "25e7ae667ef0c81affad31855d6c0458efc38829b15390ceca8d5010042e2d10"
+  },
+  "lean-gx/campaign/T-btz-surj-domain-quotient/REPORT.json": {
+   "before": "b181b4ad7a9be8130ab224b7422c12f374a9578d1600c16853275ad2d4a3678a",
+   "after": "2b769f7c510dd65baa817610baf96d5e30de25bb7e71c60bb28dcf9960d91100"
+  }
+ },
+ "compiled_probe": {
+  "note": "Mine; not in the file, to be read by whoever takes it over (steps 6 and 11). Compiled at the end of DomainQuotient.lean, inside namespace GX.DomainQuotient, with the import GX.BTZ.CuspCauchy added, -DwarningAsError=true, no sorry, standard axioms.",
+  "lean": "/-! probe -/\nsection Probe\nvariable {d : ℕ}\n\n/-- `S` is near `p` the zero set of a `C^n` function with a space-like kernel. -/\ndef EqAt (n : ℕ∞) (S : Set (Causal.Minkowski d)) (p : Causal.Minkowski d) : Prop :=\n  ∃ F : Causal.Minkowski d → ℝ, ContDiffAt ℝ n F p ∧\n    (∀ w : Causal.Minkowski d, w ≠ 0 → fderiv ℝ F p w = 0 → 0 < Causal.Flat.minkQ w) ∧ ∀ᶠ y in 𝓝 p, y ∈ S ↔ F y = 0\n\ntheorem EqAt.smul {n : ℕ∞} (hn : 1 ≤ n) {S : Set (Causal.Minkowski d)} {p : Causal.Minkowski d} (h : EqAt n S p) (g : isom d) :\n    EqAt n (g • S) (g • p) := by\n  obtain ⟨F, hF, hk, hS⟩ := h\n  have hn0 : ((n : ℕ∞) : WithTop ℕ∞) ≠ 0 := by\n    have : n ≠ 0 := fun h => by simp [h] at hn\n    exact_mod_cast this\n  have hfun : (fun y : Causal.Minkowski d => g⁻¹ • y) = fun y => linOf g⁻¹ y + trOf g⁻¹ := funext fun y => smul_eq_lin_add _ _\n  have hL : Continuous (linOf g⁻¹) := (linOf g⁻¹).toLinearMap.continuous_of_finiteDimensional\n  let L : Causal.Minkowski d →L[ℝ] Causal.Minkowski d := ⟨(linOf g⁻¹).toLinearMap, hL⟩\n  have hD : ∀ q, HasFDerivAt (fun y : Causal.Minkowski d => g⁻¹ • y) L q := fun q => by\n    rw [hfun]; exact L.hasFDerivAt.add_const _\n  have hC : ContDiff ℝ n (fun y : Causal.Minkowski d => g⁻¹ • y) := by\n    rw [hfun]; exact L.contDiff.add contDiff_const\n  have hp : g⁻¹ • g • p = p := inv_smul_smul g p\n  have hF' : HasFDerivAt F (fderiv ℝ F p) (g⁻¹ • g • p) := by rw [hp]; exact (hF.differentiableAt hn0).hasFDerivAt\n  refine ⟨fun y => F (g⁻¹ • y), ContDiffAt.comp (g • p) (by rw [hp]; exact hF) hC.contDiffAt, fun w hw h0 => ?_, ?_⟩\n  · have h5 : HasFDerivAt (fun y : Causal.Minkowski d => F (g⁻¹ • y)) ((fderiv ℝ F p).comp L) (g • p) := hF'.comp (g • p) (hD _)\n    rw [h5.fderiv] at h0\n    have h1 : 0 < Causal.Flat.minkQ (linOf g⁻¹ w) := hk _ (fun e => hw ((linOf g⁻¹).map_eq_zero_iff.1 e)) h0\n    rwa [lorentz.minkQ_apply (linOf_mem _)] at h1\n  · have : Tendsto (fun y : Causal.Minkowski d => g⁻¹ • y) (𝓝 (g • p)) (𝓝 p) := by\n      have := hC.continuous.tendsto (g • p); rwa [hp] at this\n    filter_upwards [this.eventually hS] with y hy\n    rw [Set.mem_smul_set_iff_inv_smul_mem, hy]\n\n/-- **`Γ∖S` is smooth and space-like when `S` is**: in the chart of `B` at each point. -/\ntheorem eqAt_surface {n : ℕ∞} (hn : 1 ≤ n) {Γ : Subgroup (isom d)} {S : Set (Causal.Minkowski d)} {B : FlatSpacetime.{u} d}\n    {π : domOpens S → B} (h : CCAction Γ S) (hπ : IsQuotProj Γ π) (hS : ∀ p ∈ S, EqAt n S p) {b : B}\n    (hb : b ∈ π '' (Subtype.val ⁻¹' S)) :\n    ∃ F : Causal.Minkowski d → ℝ, ContDiffAt ℝ n F (chartAt (Causal.Minkowski d) b b) ∧\n      (∀ w : Causal.Minkowski d, w ≠ 0 → fderiv ℝ F (chartAt (Causal.Minkowski d) b b) w = 0 → 0 < Causal.Flat.minkQ w) ∧\n      ∀ᶠ y in 𝓝 b, y ∈ π '' (Subtype.val ⁻¹' S) ↔ F (chartAt (Causal.Minkowski d) b y) = 0 := by\n  obtain ⟨p, hp, rfl⟩ := hb\n  obtain ⟨g, O, hpO, -, -, hO⟩ := hπ.isometry.exists_opens p\n  have hc : ∀ q : domOpens S, chartAt (Causal.Minkowski d) p q = (q : Causal.Minkowski d) := fun q => rfl\n  obtain ⟨F, h1, h2, h3⟩ := (hS _ hp).smul hn g\n  have hgp : chartAt (Causal.Minkowski d) (π p) (π p) = g • (p : Causal.Minkowski d) := by rw [hO p hpO, hc]\n  rw [hgp]\n  refine ⟨F, h1, h2, ?_⟩\n  have h4 : ∀ᶠ q : domOpens S in 𝓝 p, π q ∈ π '' (Subtype.val ⁻¹' S) ↔ F (chartAt (Causal.Minkowski d) (π p) (π q)) = 0 := by\n    have hT : Tendsto (fun q : domOpens S => g • (q : Causal.Minkowski d)) (𝓝 p) (𝓝 (g • (p : Causal.Minkowski d))) :=\n      ((continuous_const_smul g).comp continuous_subtype_val).tendsto p\n    filter_upwards [hT.eventually h3, O.isOpen.mem_nhds hpO] with q hq hqO\n    rw [hO q hqO, hc, ← hq, Set.smul_mem_smul_set_iff, ← mem_preimage, preimage_surface h hπ, mem_preimage]\n  rw [← hπ.isometry.isLocalHomeomorph.map_nhds_eq p]\n  exact h4\n\n/-- **`Γ` is free and proper on `S = P(H)`** when `P` is injective, proper and equivariant and `Γ` is so on `H` through `l`. -/\ntheorem ccAction_of_param {Γ : Subgroup (isom d)} {S H : Set (Causal.Minkowski d)} (hS : CCPrime S)\n    {P : Causal.Minkowski d → Causal.Minkowski d} (l : isom d → isom d) (himg : P '' H = S) (hinj : InjOn P H)\n    (hprop : ∀ K ⊆ S, IsCompact K → IsCompact (H ∩ P ⁻¹' K)) (hH : ∀ γ ∈ Γ, ∀ x ∈ H, l γ • x ∈ H)\n    (heq : ∀ γ ∈ Γ, ∀ x ∈ H, P (l γ • x) = γ • P x) (hfree : ∀ γ ∈ Γ, γ ≠ 1 → ∀ x ∈ H, l γ • x ≠ x)\n    (hfin : ∀ K ⊆ H, IsCompact K → {γ : isom d | γ ∈ Γ ∧ (l γ • K ∩ K).Nonempty}.Finite) : CCAction Γ S := by\n  have hsub : ∀ γ ∈ Γ, ∀ x ∈ S, γ • x ∈ S := by\n    intro γ hγ x hx\n    rw [← himg] at hx ⊢\n    obtain ⟨y, hy, rfl⟩ := hx\n    exact ⟨_, hH γ hγ y hy, heq γ hγ y hy⟩\n  refine ⟨hS, fun γ hγ => ?_, ?_, fun K hK hKc => ?_⟩\n  · refine Subset.antisymm ?_ fun x hx => ?_\n    · rintro _ ⟨x, hx, rfl⟩; exact hsub γ hγ x hx\n    · exact Set.mem_smul_set_iff_inv_smul_mem.2 (hsub _ (Γ.inv_mem hγ) x hx)\n  · rintro γ hγ h1 x hx he\n    rw [← himg] at hx\n    obtain ⟨y, hy, rfl⟩ := hx\n    exact hfree γ hγ h1 y hy (hinj (hH γ hγ y hy) hy ((heq γ hγ y hy).trans he))\n  · refine (hfin _ inter_subset_left (hprop K hK hKc)).subset ?_\n    rintro γ ⟨hγ, _, ⟨k, hk, rfl⟩, hk'⟩\n    have hkS := hK hk\n    rw [← himg] at hkS\n    obtain ⟨y, hy, rfl⟩ := hkS\n    refine ⟨hγ, l γ • y, Set.smul_mem_smul_set ⟨hy, hk⟩, hH γ hγ y hy, ?_⟩\n    show P _ ∈ K\n    rw [heq γ hγ y hy]; exact hk'\n\n/-- `ℋ` satisfies the hypothesis: the equation is `⟨x, x⟩ + 1`. -/\ntheorem eqAt_hyperboloid (n : ℕ∞) {p : Causal.Minkowski d} (hp : p ∈ (Causal.Flat.graph (hyperboloid d) : Set (Causal.Minkowski d))) :\n    EqAt n (Causal.Flat.graph (hyperboloid d)) p := by\n  rw [graph_hyperboloid] at hp\n  have hq : (Causal.Flat.minkQ : Causal.Minkowski d → ℝ) = fun y => ‖y.2‖ ^ 2 - y.1 ^ 2 := by\n    funext y; simp only [Causal.Flat.minkQ]; try ring\n  have hsm : ContDiff ℝ n fun y : Causal.Minkowski d => Causal.Flat.minkQ y + 1 := by\n    rw [hq]; exact ((contDiff_snd.norm_sq ℝ).sub (contDiff_fst.pow 2)).add contDiff_const\n  have hD : HasFDerivAt (fun y : Causal.Minkowski d => Causal.Flat.minkQ y + 1)\n      ((2 • (innerSL ℝ p.2).comp (ContinuousLinearMap.snd ℝ ℝ _)) - (2 * p.1) • ContinuousLinearMap.fst ℝ ℝ _) p := by\n    rw [hq]\n    have h1 := (hasStrictFDerivAt_norm_sq p.2).hasFDerivAt.comp p (hasFDerivAt_snd (𝕜 := ℝ) (E := ℝ) (F := EuclideanSpace ℝ (Fin d)) (p := p))\n    have h2 := (hasFDerivAt_fst (𝕜 := ℝ) (E := ℝ) (F := EuclideanSpace ℝ (Fin d)) (p := p)).pow 2\n    refine ((h1.sub h2).add_const 1).congr_fderiv ?_\n    ext w <;> simp\n  refine ⟨_, hsm.contDiffAt, fun w hw h0 => ?_, ?_⟩\n  · rw [hD.fderiv] at h0\n    have h3 : minkB p w = 0 := by\n      simp only [sub_apply, smul_apply, ContinuousLinearMap.comp_apply,\n        ContinuousLinearMap.coe_snd', ContinuousLinearMap.coe_fst', innerSL_apply_apply, smul_eq_mul, nsmul_eq_mul] at h0\n      simp only [minkB]; push_cast at h0; linarith\n    by_contra hle\n    have hpt : IsFutureTimelike p := ⟨hp.2, by rw [hp.1]; norm_num⟩\n    rcases le_total 0 w.1 with h4 | h4\n    · exact (minkB_neg_of_isFutureTimelike hpt ⟨h4, not_lt.1 hle⟩ hw).ne h3\n    · have h5 : IsFutureCausal (-w) := ⟨by simpa using h4, by simpa [Causal.Flat.minkQ] using not_lt.1 hle⟩\n      have := minkB_neg_of_isFutureTimelike hpt h5 (neg_ne_zero.2 hw)\n      rw [minkB_neg_right, h3] at this; simp at this\n  · filter_upwards [(isOpen_lt continuous_const continuous_fst).mem_nhds hp.2] with y hy\n    rw [graph_hyperboloid]\n    exact ⟨fun h => by rw [h.1]; norm_num, fun h => ⟨by linarith, hy⟩⟩\n\n/-- In the form of `GX.CuspCauchy`, for any singular structure on `B` whose atlas has the flat charts. -/\ntheorem isSpacelikeSurface_surface {n : ℕ∞} (hn : 1 ≤ n) {Γ : Subgroup (isom 2)} {S : Set (Causal.Minkowski 2)} {B : FlatSpacetime.{u} 2}\n    [SingularGXStructure (isom 2) (Causal.Minkowski 2) B] (hA : atlas (Causal.Minkowski 2) B ⊆ aeAtlas (isom 2) (Causal.Minkowski 2) B)\n    {π : domOpens S → B} (h : CCAction Γ S) (hπ : IsQuotProj Γ π) (hS : ∀ p ∈ S, EqAt n S p) :\n    CuspCauchy.IsSpacelikeSurface n (π '' (Subtype.val ⁻¹' S)) := fun b hb _ => by\n  obtain ⟨F, h1, h2, h3⟩ := eqAt_surface hn h hπ hS hb\n  exact ⟨_, hA (chart_mem_atlas _ b), mem_chart_source _ b, F, h1, h2, h3⟩\n\ntheorem isSmoothCauchySurface_surface {Γ : Subgroup (isom 2)} {S : Set (Causal.Minkowski 2)} {B : FlatSpacetime.{u} 2}\n    [SingularGXStructure (isom 2) (Causal.Minkowski 2) B] (hA : atlas (Causal.Minkowski 2) B ⊆ aeAtlas (isom 2) (Causal.Minkowski 2) B)\n    {π : domOpens S → B} (h : CCAction Γ S) (hπ : IsQuotProj Γ π) (hS : ∀ p ∈ S, EqAt ⊤ S p) :\n    CuspCauchy.IsSmoothCauchySurface (flatCausality 2 B) (π '' (Subtype.val ⁻¹' S)) :=\n  ⟨isCauchySurface_surface h hπ, isSpacelikeSurface_surface le_top hA h hπ hS⟩\n\nend Probe"
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. Replace DATE. The pairs on roadmap.toml are independent of one another.",
+  "1_file": "after lean_edits: git mv lean-gx/scaffold/GXScaffold/BTZ/DomainQuotient.lean lean-gx/GX/BTZ/DomainQuotient.lean; the graduation rules do not change the text",
+  "2_curation": [],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BTZ.HolInjective",
+   "line": "import GX.BTZ.DomainQuotient"
+  },
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "The quotient of the domain of dependence of an invariant (CC′) surface, with no loxodromic element: GX.DomainQuotient",
+   "kind": "pattern",
+   "body": "GX/BTZ/DomainQuotient.lean, in 𝐌ⁿ. From Causal.Flat.CCAction Γ S alone: D(S) is open and convex, Γ∖D(S) is globally hyperbolic and Γ∖S is an acausal Cauchy surface of it (quotient_dependenceDomain). It is smaller than the Ω(S) of Causal.Flat.Lox.bcor_loxo_proper_both, which asks a loxodromic element and does not say that Γ∖S is a Cauchy surface. (1) z ∈ D(S) if and only if for each null (1, u) the surface has points strictly on both sides of the null hyperplane through z (mem_domOpens_iff); openness, convexity and « D(S) is a future set » are read on it. (2) State the results for a given projection π with IsQuotProj, not for the constructed quotient: exists_isometry carries them from one model to another. (3) π p ≤ π q if and only if p ≤ γq for some γ (le_iff). (4) A torsion-free Fuchsian lattice with cusps, ready for use: Causal.Flat.gamma4 0, level 4, ccAction_gamma4; by hand index 24 in PSL₂(ℤ), six cusps, genus 0. (5) That Γ∖S is smooth when S is: compiled in lean-gx/campaign/T-btz-surj-domain-quotient/AUDIT-1.json, compiled_probe."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Hypothesis: a loxodromic element, as in the strict theorem. Instance: S = ℋ, D(S) = I⁺(0).",
+    "new": "Hypothesis: a loxodromic element, as in the strict theorem. Instance: S = ℋ, D(S) = I⁺(0). RESULT (AUDIT-1, DATE): GX/BTZ/DomainQuotient.lean, namespace GX.DomainQuotient, 0 sorry, in 𝐌ⁿ. quotient_dependenceDomain: from Causal.Flat.CCAction Γ S alone, no loxodromic element and no larger B; D(S) is already open; for every model B of Γ∖D(S) and every projection π (IsQuotProj). Also mem_domOpens_iff (D(S) by the null hyperplanes), le_iff, Jplus_eq, preimage_surface, isCompact_image, exists_devPair. Instance: S = ℋ, Γ of level 4. Not there: Γ∖S smooth, see T-btz-surj-fill-cauchy."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "No group. Instance: f = 0, κ = 1, the hyperboloid.",
+    "new": "No group. Instance: f = 0, κ = 1, the hyperboloid. TO EXPORT for the later steps (AUDIT-1 of T-btz-surj-domain-quotient, DATE): (1) x ↦ κx + f(x) is injective on ℋ and the preimage of a compact part of S_κ is compact, from which T-btz-surj-construct has CCAction Γ S_κ; (2) exists_minkB_lt in the form of GX.DomainQuotient.Jplus_subset_dependenceDomain, ∀ (u : PenroseSphere 2) (c : ℝ), ∃ s ∈ S_κ, minkB (nullVec u) s < c; (3) for f of class Cⁿ, 1 ≤ n ≤ ∞, near each of its points S_κ is the zero set of a Cⁿ function of 𝕄 with a space-like kernel (EqAt n S p in compiled_probe of that AUDIT): l.227 asks a smooth surface, and C¹ is not enough for T-btz-surj-fill-cauchy."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Stated for any B with Causal.Flat.IsQuotientOf B Γ W, tube ⊆ W.",
+    "new": "Stated for any B with Causal.Flat.IsQuotientOf B Γ W, tube ⊆ W. W = GX.DomainQuotient.domOpens S, which is by definition the interior of the domain of dependence; its projection is GX.DomainQuotient.IsQuotProj, one notion with the IsProj of the scaffold file of this target, field by field: keep the first when it is strict. The projection must be a given one, not some one: T-btz-surj-construct takes that of GX.DomainQuotient.exists_devPair."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Compactness: hypothesis, Γ∖S is compact off the tubes.",
+    "new": "Compactness: hypothesis, Γ∖S is compact off the tubes; GX.DomainQuotient.isCompact_image gives it to the consumers, for A = S less the open cusp parts of a smaller radius, K ⊆ A compact, A ⊆ ΓK. SMOOTHNESS of Γ∖S, to be proved here: isSmoothCauchySurface_surface is compiled, standard axioms, in lean-gx/campaign/T-btz-surj-domain-quotient/AUDIT-1.json, compiled_probe, about 90 lines to be taken over and read: Γ∖S is a GX.CuspCauchy.IsSmoothCauchySurface of B when S is near each of its points the zero set of a C^∞ function with a space-like kernel, for any singular structure on B whose atlas has the flat charts. Hypothesis on S, met by ℋ (eqAt_hyperboloid, same probe) and by S_κ for f of class C^∞ (T-btz-surj-kappa-surface). For the causality of B use GX.DomainQuotient.globallyHyperbolic and isCauchySurface_surface, which are about flatCausality 2 B; flatE0_package is for the charted class."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Γ∖I⁺(0) for the level 2 subgroup of PSL₂(ℤ), with its three cusps filled",
+    "new": "Γ∖I⁺(0) for a torsion-free congruence subgroup of PSL₂(ℤ), of level 4, with its six cusps filled"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "File GX/BTZ/LevelTwoInstance.lean, about 450 lines.",
+    "new": "File GX/BTZ/LevelFourInstance.lean, about 450 lines. LEVEL 4, not 2 (AUDIT-1 of T-btz-surj-domain-quotient, DATE): CCAction (Causal.Flat.gamma4 0) ℋ is strict (ccAction_gamma4), so freeness and properness are done, and GX.DomainQuotient.exists_level_four is Γ∖I⁺(0). « Cauchy-compact after the filling » does not change: it asks a finite number of cusps and a compact rest. What changes, by hand: index 24 for 6, six lines for three, (g, s) = (0, 6) for (0, 3), area 8π for 2π. The cusps are the primitive v ∈ ℤ² modulo 4 up to sign, twelve vectors, six pairs; the stabilizer of v is generated by a conjugate of [[1,4],[0,1]], for v and −v are not equal modulo 4. With Q_x the form of determinant 1 given by x ∈ ℋ: Q_x(v)Q_x(w) ≥ det(v, w)², so the cusp parts Q_x(v) < 1 are disjoint; and min Q_x ≤ 2/√3, so they cover ℋ with a compact rest modulo Γ. The coordinates of gamma4 are those of sl2Lin, not of pslEquivLorentz."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "that is that [[1,2],[0,1]] and [[1,0],[−2,1]] generate freely (mathlib: Monoid.CoprodI ping-pong): second part, may be left.",
+    "new": "that is that [[1,2],[0,1]] and [[1,0],[−2,1]] generate freely (mathlib: Monoid.CoprodI ping-pong): second part, may be left. It is at level 2 and not a corollary of the first part: with level 4 the marking is for (0, 6), a free group of rank 5 whose generators are to be found. Level 2 needs its own CCAction: take the matrices with a, d ≡ 1 modulo 4 and b, c even; the trace is ≡ 2 modulo 4, so no element ≠ 1 is elliptic, and the group contains gamma4 with index 4, which gives the properness."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(W = D(S) is convex, T-btz-surj-domain-quotient)",
+    "new": "(W = D(S) is convex, T-btz-surj-domain-quotient: GX.DomainQuotient.exists_devPair, with a projection π to be used for the tubes of T-btz-surj-cusp-tube too, so that the loop of the j-th tube is read on 𝒟). TO PROVE HERE, no other step does it: Causal.Flat.CCAction ρ.range S_κ, the one hypothesis of GX.DomainQuotient. Free and proper on ℋ through ρ_L: ρ_L(Γ) is discrete, Causal.Flat.finite_of_norm_affExt_le with norm_linOf_le_of_gauss, as in agissons_properlyDiscontinuous; a fixed point gives an element of finite order, and Γ, s ≥ 1, is a free group on 2g + s − 1 generators, so without torsion (not in the library). Then ccAction_of_param, compiled in compiled_probe of AUDIT-1 of T-btz-surj-domain-quotient, carries it to S_κ by x ↦ κx + f(x), injective and proper (T-btz-surj-kappa-surface)"
+   }
+  ],
+  "6_statuses": [
+   "T-btz-surj-domain-quotient: done; its title is true as it is"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.HolInjective` | none marked",
+    "new": "| `GX.BTZ.DomainQuotient` | none marked: a step towards `btzprop:surjective` | for S ⊆ 𝐌ⁿ entire, acausal, null-saturated and Γ free and proper on it: the domain of dependence D(S) is open, convex and described by the null hyperplanes; Γ∖D(S) is globally hyperbolic with the acausal Cauchy surface Γ∖S, for every model of the quotient and every projection; its order, its holonomy |\n| `GX.BTZ.HolInjective` | none marked"
+   }
+  ],
+  "8_register": []
+ },
+ "rehearsal": "All the pairs applied to copies: each old string occurs once; the Lean compiles with -DwarningAsError=true; REPORT.json and roadmap.toml parse.",
+ "further_round_needed": false,
+ "further_round_reason": "The lean_edits are three places of the header; no Lean statement or proof changes. The probes are not graduated: they are to be audited with the files of steps 6 and 11."
+}

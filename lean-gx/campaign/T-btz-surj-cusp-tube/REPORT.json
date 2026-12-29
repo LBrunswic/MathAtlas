@@ -1,0 +1,119 @@
+{
+ "package": "T-btz-surj-cusp-tube",
+ "target": "T-btz-surj-cusp-tube",
+ "files": [
+  "scaffold/GXScaffold/BTZ/CuspTube.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/CuspTube.lean": "9f0d8cc953b16b13c60911656917093b1c4a7fe5bd5d253c90b8560ed5716f8a"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound",
+ "scaffold_import": "import GXScaffold.BTZ.DomainQuotient (step 3, to be renamed GX.BTZ.DomainQuotient at graduation): this file must be graduated with it or after it. IsQuotProj, domOpens, isCauchySurfaceOn_domOpens, exists_quotient_dependenceDomain, exists_isQuotProj, globallyHyperbolic are used.",
+ "labels": [
+  {
+   "label": "btzprop:surjective",
+   "tex_lines": [
+    1221,
+    1245
+   ],
+   "status": "partial",
+   "marked": false,
+   "marked_note": "one step of the proposition (l.1250), by the route of PLAN.md; the row does not move",
+   "decls": [
+    "GX.CuspTube.hgt",
+    "GX.CuspTube.cuspTube",
+    "GX.CuspTube.cuspPart",
+    "GX.CuspTube.tube_subset_dependenceDomain",
+    "GX.CuspTube.Jplus_inter_subset_cusp",
+    "GX.CuspTube.Jminus_inter_subset_cusp",
+    "GX.CuspTube.inter_eq_cuspPart",
+    "GX.CuspTube.disjoint_cuspTube",
+    "GX.CuspTube.disjoint_smul_tube",
+    "GX.CuspTube.mem_cuspPart_iff",
+    "GX.CuspTube.exists_frame",
+    "GX.CuspTube.exists_normal_frame",
+    "GX.CuspTube.IsCusp",
+    "GX.CuspTube.IsCusp.mono",
+    "GX.CuspTube.IsCusp.smul",
+    "GX.CuspTube.IsCusp.exists_nhds",
+    "GX.CuspTube.IsTubeEmbedding",
+    "GX.CuspTube.exists_tubeEmbedding",
+    "GX.CuspTube.exists_tubeEmbedding_domOpens",
+    "GX.CuspTube.disjoint_image_tube",
+    "GX.CuspTube.IsTubeEmbedding.exists_glued",
+    "GX.CuspTube.isCusp_level_four",
+    "GX.CuspTube.exists_instance"
+   ],
+   "hypotheses": [
+    {
+     "paper": "S coincides with p + kappa H near u",
+     "here": "weakened",
+     "note": "cuspPart p u kappa r0 is in S; that S has nothing else in {r < r0} is a theorem (inter_eq_cuspPart). S entire and acausal (IsEntireAcausalGraph)"
+    },
+    {
+     "paper": "u fixed by c",
+     "here": "carried, made precise",
+     "note": "c in Gamma, c p = p, linear part of c fixes u, c /= 1 (l.1192, l.1242: p_c is on the line fixed by rho(c))"
+    },
+    {
+     "paper": "gamma not in <c>",
+     "here": "hypothesis added on S",
+     "note": "IsCusp.stab: gamma in Gamma that takes a point of the cusp part in the cusp part is a power of c. Needed: cuspPart is in cuspTube (cuspPart_subset_cuspTube), so disjoint tubes give disjoint cusp parts. It passes to smaller r0 (IsCusp.mono)"
+    },
+    {
+     "paper": "Gamma acts, S invariant",
+     "here": "carried",
+     "note": "exists_tubeEmbedding: gamma S in S for gamma in Gamma, S a Cauchy surface of W, tube in W, B with IsQuotProj Gamma pr. exists_tubeEmbedding_domOpens: W = domOpens S, from CCAction Gamma S only"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The title of the target is imprecise, not the paper: << S coincides with p + kappa H near u >> does not by itself make the translates of the tube disjoint; r0 must be small enough for the cusp parts to be disjoint. The condition is also sufficient (disjoint_cuspTube).",
+    "BTZ_1.tex l.1242 takes Theta > 0 from the orientation of the developing map; here the sign is free, and both +2 pi and -2 pi are allowed (exists_normal_frame)."
+   ],
+   "questions": []
+  }
+ ],
+ "interface_for_step_5": {
+  "tube_with_its_line": "tubeMfd v R : EGeZeroMfd.{0} = mod0.opens (fullTube v R), {rad < R, fcoord > v} of EAll none; BTZ points: mem_singType_tubeMfd_iff (the axis)",
+  "regular_part": "regTube v R = (tubeMfd v R).opens (regPos (tubeMfd v R)); isBTZEmbedding_regTube; coordinates cd x : E0 with rad_cd_pos, rad_cd_lt, lt_fcoord_cd, exists_cd_eq",
+  "B": "flatMfd B : EGeZeroMfd.{u}, B : FlatSpacetime.{u} 2; flatC B its causality, by definition flatCausality 2 B; isSpacetime_flatMfd; GH B is (flatC B).GloballyHyperbolic by definition; reg_flatMfd, singType_flatMfd",
+  "embedding": "IsTubeEmbedding S pr g kappa R j, j : regTube (kappa^2/(2R)) R -> flatMfd B; fields isOpenEmbedding, isAEMorphism, apply, range_eq, mem_surface_iff, closed_top",
+  "closed_top": "forall a > 0, forall b : B, exists U in nhds b, exists t, forall x, a <= rad (cd x) -> t <= (cd x).1 -> j x not in U. Every r >= a, not one shaft r = epsilon only. GX.CuspFill.exists_fill does not ask it (exists_top there)",
+  "disjoint": "disjoint_image_tube: the images of two tubes are disjoint, from the disjointness of the cusp parts under Gamma",
+  "checked": "IsTubeEmbedding.exists_glued: EGeZeroGluing.exists_glued applies to j as it is. For GX.CuspFill the passage regTube -> bluntTube is needed: AUDIT-1.json, compiled_probe, exists_cuspFamily"
+ },
+ "interface_for_steps_6_7_11": {
+  "surface": "IsTubeEmbedding.mem_surface_iff: j x in pr(S) iff tau = r/2 + kappa^2/(2r)",
+  "step_7": "isCusp_level_four is the cusp at infinity of Gamma(4). AUDIT-1.json, compiled_probe, exists_six_cusps: six cusps at once, r0 = 1 for each, with disjoint cusp parts under Gamma(4)",
+  "step_11": "IsTubeEmbedding.apply holds for every determination of the angle, so t -> (tau, r, 2 pi t) lifts to t -> g D0(tau, r, 2 pi t); the translation into IsLoopAround is GX.CuspFill.Filling.exists_isLoopAround"
+ },
+ "instances": [
+  "GX.CuspTube.isCusp_level_four and GX.CuspTube.exists_instance: S = H, Gamma the image of the level 4 subgroup of SL2(Z) (not commutative), p = 0, u = (1,(1,0)), kappa = 1, r0 = 4, c the image of (1 4; 0 1); all the hypotheses at once, B globally hyperbolic. Linear holonomy; no instance with a translation part"
+ ],
+ "not_proved": [
+  "IsCusp.stab from << c generates the stabilizer of the ray of u in Gamma >>. It is for steps 9 (the stabilizer, and a positive lower bound of -<L(gamma)u|u> for the other gamma) and 10 (r0 small); step 1 enters step 9. The reduction is compiled for S_kappa: AUDIT-1.json, compiled_probe, isCusp_of_pairing",
+  "the filled manifold is globally hyperbolic (step 5, GX.CuspFill.exists_fill)",
+  "closed at the top for points with r -> 0: only for r >= a > 0"
+ ],
+ "extra_decls": [
+  "GX.CuspTube.exists_lorentz_of_frames",
+  "GX.CuspTube.exists_frame",
+  "GX.CuspTube.exists_eq_conj",
+  "GX.CuspTube.btzHol_zpow",
+  "GX.CuspTube.btzPaperDev_injOn",
+  "GX.CuspTube.upperIsom_eq",
+  "GX.CuspTube.sl2Lin_nullToMink",
+  "GX.CuspTube.flatMfd",
+  "GX.CuspTube.isSpacetime_flatMfd",
+  "GX.CuspTube.hgt_mul_le"
+ ],
+ "kb_proposals": [
+  "The tube of a BTZ line needs no frame: r = -<x-p|u>, tau - r/2 = -<x-p,x-p>/2r; the monotonicity of tau - r/2 is hgt_mul_le.",
+  "A FlatSpacetime as an EGeZeroMfd is GX.CuspTube.flatMfd, with isSpacetime_flatMfd; keep it a def, not reducible, or the structure is not found.",
+  "Causal.Flat.upperIsom sigma of the level 4 group is GX.btzHol 0 sigma (GX.CuspTube.upperIsom_eq)."
+ ],
+ "notes": "Clean under -DwarningAsError=true in a copy renamed by the graduation rules (made before a last change of one line number in the docstring). The first lake build of the module was started while a build of KappaSurface by another closer was running, against the rule; it succeeded and also rebuilt DomainQuotient, whose source had changed."
+}
