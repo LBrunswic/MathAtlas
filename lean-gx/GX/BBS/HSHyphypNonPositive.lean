@@ -103,7 +103,9 @@ not said which convention is meant, and this file takes no side (evidence: SCOPE
   is in the past of `x`) and l.1445–1447 (light-like: the same criterion) have this sign, which is
   the one of record, `IsPositiveGlue`. The definition read literally goes the other way
   (l.896–901, l.915, l.919–921: `g x ≥ x`, `g` in the generator `δᵏ g` of the group of the
-  quotient): it is `IsPositive`. None of these identifications of the text is formalized, nor is the
+  quotient): it is `IsPositive`. The criterion of l.1290–1293 is proved in `GX.BBS.AdSCutGlue`
+  at the geodesic of record, as printed for `IsPositiveGlue` and with « future » for `IsPositive`
+  (`GX.CutGlueAdS.IsCutLine.criterion`); none of the other identifications of the text is formalized, nor is the
   step l.2131–2146.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; the strict

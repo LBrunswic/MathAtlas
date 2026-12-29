@@ -1,0 +1,7 @@
+---
+id: 1467
+title: Cutting or gluing ũAdS₃ along a set of half-planes with a common boundary line: GX.CutGlueAdS.IsConeGlue gives the space, its structure and coneGlue_singular
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-ads-tachyon-cut. GX/BBS/AdSCutGlue.lean. Do not glue two copies of a half-plane: glue the complement of the closed set S ∪ Λ to the suspension e(𝔢(L)). Data, IsConeGlue Δ S Λ Φ s₀ s₁: Φ a chart of ũAdS₃ over the cone map (adsConeLift 1 at c̃), Λ the image of the axis ℝ p, S ∪ Λ closed and in range Φ, Δ.d injective on ]s₀, s₁[, s₁ ≤ s₀ + 1, with image the directions off S. Then Space, str, t2Space and coneGlue_singular (singular AdS spacetime, one singular line, no interaction, every point with link 𝔢(L), not regular in fact when Δ.hol ≠ 1) are immediate. S cannot contain a time-like half-plane, nor p be time-like (S ∪ Λ would not be closed in the chart: by hand). Developing data: exists_lift_fixed, exists_isLiftedDev_delta_sq_mul and DSApex.exists_devData, as in exists_isCutLine; or IsWedgeLink.exists_devData: a circle GX.SpacelikeWedge.IsLine gives IsConeGlue with S = {w ∈ misnerDomain, a₁ ≤ misnerRapidity w ≤ a₂}, s₀ = 0, s₁ = 1 (checked in the audit, AUDIT-1.json of T-bbs-ads-tachyon-cut, optional_lean). When s₁ = s₀ + 1, tendsto_cls_line_iff gives the neighbourhoods of the line. Sides of a light-like plane: nullHeight, θ − arcsin (y₂/√(1 + |y|²)), increases along the chronological order (nullHeight_mono).

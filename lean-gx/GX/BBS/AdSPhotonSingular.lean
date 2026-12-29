@@ -65,7 +65,7 @@ become is OQ-187. Nothing here decides either.
 * **(c)** Not here: a time orientation or a causality on `𝒩`, its global causal properties, its homeomorphism type, second countability,
   the dependence of `𝒩` on `a₁`, `a₂`, `Q`, `U`. « 3-manifold » is `GX.IsTopologicalManifold` (Hausdorff, charts to `ℝ³`).
 * **(d)** Two links of one point have the same type up to `b`; that they are isomorphic circles is not stated.
-* **(e)** The other gluing, of `W` (l.1450–1453), is not treated.
+* **(e)** The other gluing, of `W` (l.1450–1453), is `GX.ExtremeWedge.extremeWedge_singular` (`GX.BBS.AdSExtremeSingular`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `isPreconnected_iff_subset_of_disjoint_closed`,
 `IsClopen.eq_univ`. The proof of `no_regular_extension` follows that of `GX.GammaLinkCircle.DevData.vertex_reading`.

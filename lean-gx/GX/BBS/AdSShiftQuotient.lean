@@ -56,7 +56,7 @@ Target `T-bbs-ads-shift-quotients` (`roadmap/roadmap.toml`, kind `research`, no 
 ## SCOPE (disclosed)
 
 * **(a) Not here.** The lines `c`, `c₊` and the singular structures of the two glued spacetimes; the sentence « contains a space-like line of
-  degree `0` » (l.1355), whose degree is a matter of the link of `c` (target T-bbs-ads-wedge-chart); the comparison of the glued
+  degree `0` » (l.1355), whose degree is a matter of the link of `c` (these are in `GX.BBS.AdSMisnerSingular` for `V`, `GX.BBS.AdSExtremeSingular` for `W`); the comparison of the glued
   `W ∪ P₁ ∪ P₂` and `V ∪ S₁ ∪ S₂` with the quotients: what is proved here is that the gluing isometry generates the group and that `W ∪ P₂`,
   `V ∪ S₂` meet each orbit once. That the closures of `W` and of `V`, glued, less the lines, are the quotients is in
   `GX.BBS.AdSWedgeGlue` (`GX.WedgeGlue.photon_glue_printed`, `GX.WedgeGlue.misner_glue_printed`); for the space-like wedge it is

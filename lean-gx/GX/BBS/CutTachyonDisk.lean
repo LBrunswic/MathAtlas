@@ -70,7 +70,7 @@ copy `src` with `γ y ∉ U`, and a point `y` of the other copy with `γ⁻¹ y 
 * **(b) The unmatched points** are left out: the reading of « one cannot match one side on the other, but the resulting space is still
   homeomorphic to the disk ». By hand: if the ray leaves `U` and `γ ≠ 1`, one of the two copies of `r` has such points, and the other has none;
   kept, they would give `S` a boundary arc, and at the first of them `S` would not even be first countable.
-* **(c) The figure** (`fig.tachyon`) and the AdS sentences l.1286–1297 are not read here. « `γ` is the inverse of the holonomy » (l.1304–1305) is
+* **(c) The figure** (`fig.tachyon`) and the AdS sentences l.1283–1293 are not read here (`GX.BBS.AdSCutGlue`). « `γ` is the inverse of the holonomy » (l.1304–1305) is
   not asserted: if « the holonomy » is the isometry of l.1286–1293, from the past copy to the future copy, it is the definition of `γ`; if it is the
   gluing map of a positive loop, it holds for the two directions `w` on one side of `x` only (`GX.CutGlue.sourceFirst_iff`).
 * **(d) The sign.** `IsPositiveGlueAt`: the holonomy is the gluing map (the convention of record); `IsPositiveAt`: the literal reading of l.733–740. They are

@@ -1,0 +1,314 @@
+{
+ "target": "T-bbs-ads-wedge-chart",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "summary": "Every clause of the title and of l.1351–1355, l.1358 and l.1450–1451 is a theorem: V at the space-like geodesic of record, on one side, W for every light-like geodesic, all a, all ζ > 0. The types, recomputed by hand, are right. The findings are on words, in two docstrings and in the REPORT.",
+ "labels": [],
+ "labels_note": "The passages have no label; none is claimed, none is marked.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-7 lake env lean -DwarningAsError=true: both files clean (the second read the olean of the first already in the build directory); the two joined in one file after « import GX », renamed by the graduation rules: clean, no name clash; the same files with lean_edits and dec_edits: clean. #print axioms on 13 declarations, both main theorems and both instances among them: propext, Classical.choice, Quot.sound. causal_import_gate: ok. The word sorry occurs once in each file, in the header « 0 sorry ». No lake build.",
+  "header_end": "characters 6205 and 5815 before the edits, 6338 and 6016 after lean_edits and dec_edits",
+  "names": "no public name in not_; nothing to rename but the import of the second file"
+ },
+ "scope_of_files": "The two dispatched files and the campaign directory. AdSCutGlue.lean and T-bbs-ads-tachyon-cut are of another agent, not touched.",
+ "checks": {
+  "1_V": "exists_isLine gives the circles, so nothing is vacuous. linkType_eq is for every link in every local model, and then degree 0 and i⁺(L) = i⁻(L) = ∅. closure V lies in the sheet |θ| < π/2, x₀ > 0 of the chart, so glueNhd is the whole space and isIso_lineChart has target univ. Here e(𝔢(L)) is Susp (BiSusp L): 𝔢(L) is the suspension of the circle L, a 2-sphere, and e of it the open cone on that sphere, homeomorphic to ℝ³ (suspHomeoR3); that L consists of space-like directions changes the structure, not the topology. So nonempty_homeo_R3 is right. Closed time-like curves pass through every point off c, and lie in every neighbourhood of a point of c. By hand: the directions (sinh x; 0, cosh x), a ≤ x ≤ a + ζ, contain no fixed direction of the boost and are space-like; the lift of the boost that carries the first end to the second has a fixed point: degree 0, Misner (l.877–878).",
+  "2_W": "By hand. p = (1; 1, 0) on ∂ℍ²₊, and B(p, v) < 0 for the directions v of a half-plane that contains future time-like vectors. At c, W is in I⁺(c), so B < 0: the arc is i⁺(ℓ(p)), and L = i⁺(ℓ(p))/⟨parabolic⟩ is future cuspidal at p (l.884); at −p it is extreme BTZ-like past (l.889–890). At c₊, W is in I⁻(c₊), B > 0: i⁻ less the two tangent directions, extreme BTZ-like future at p (l.887–888). By l.1048–1049 a future BTZ-like point has no future and one past component; so c, which has a future and no past, is past, and c₊ is future, as c and c₊ in ℬ (l.1376–1377). That the line is called extreme BTZ-like and not cuspidal is l.1011–1012. The lift of the parabolic has a fixed point: degree 0. The docstrings of the module, of futureType and of linkType_eq say that the two types are of one line; that of the main theorem did not say which link is which: lean_edits 4, 5.",
+  "3_record": "IsSingularAdSSpacetime, the centred and the literal form are the declarations of record. Interaction, IsRegularInFact, IsSingularLine: of record. str_unique_of_glue: singular set and structure from the open wedge and one strip of half-width δ ≤ ζ/2; the hypotheses are what the docstring says, and the singularity of the lines is not one of them.",
+  "4_text": "V: « contains a space-like line of degree 0, i.e. what we have called a Misner singular line »: proved, exactly one line. « Its two boundary components S₁, S₂ »: they are the components of the boundary of V once c is removed; a precision, kept as worded. l.1450–1451: proved for c and c₊. l.1451–1452, « we obtain a (static) extreme BTZ black-holes »: not in these files, and said so; it is photon_glue_printed, off the lines, M = J = 0. l.1454: nothing to prove. No defect of the paper is claimed.",
+  "5_consequence_not_stated": "Compiled by the auditor from the two main theorems and GX.SingularChartStructure.HasLineType.hasNoFuture_iff (GX/BBS/ClassisingPrinted.lean): every point of c in the glued V has no future and no past; every point of c in the glued W has a future and no past; every point of c₊ has a past and no future. The REPORT had the first under not_proved. No Lean is added: the docstrings name the theorem.",
+  "6_duplication": "IsGlueLine.lineHomeo hG = IsGlueLine.leafHomeo hG.isLeafGlue _ holds by rfl (compiled). So lineHomeo, its formula, lineHomeo_mem_iff and the lemmas before them (suspPt_eq_iff_pt to the quotient map) can become corollaries of the lemmas of section 1: a cleaning, which moves section 1 before AdSPhotonChart.lean or into it. spaceStr is not a weaker-hypothesis copy of IsSlopeGlue.spaceStructure: IsSlabGlue and IsSlopeGlue exclude each other in use, and what they share is a regular structure on the complement of a closed set, carried by the inclusion, with spaceStr_unique_of_cover as the common lemma. PLACE: sections 1 to 3 (leafHomeo, IsSlabGlue.spaceStr to singular_of_lines, exists_arc_devData) name neither V nor the boost; their place is a file of their own between AdSWedgeGlue and AdSMisnerSingular, which AdSExtremeSingular would import without the Misner file. Not needed for graduation; to be done with the cleaning."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean, header, SCOPE (c); lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean, SCOPE (d); REPORT not_proved",
+   "what": "« That c has no future and no past is not stated on Space » leaves out that it follows from the line type by a strict theorem.",
+   "fix": "lean_edits 2, 3; report_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean, header, « The link »",
+   "what": "« the image {x₀ > −1} of one chart of ũAdS₃ »: in ũAdS₃ the set {x₀ > −1} has infinitely many sheets; the image is one of them, adsConeSheet 1.",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean, docstring of extremeWedge_singular",
+   "what": "The two types of the links are listed without saying at which direction each is read; a reader of this docstring alone may take .cuspidal true for a second kind of line.",
+   "fix": "lean_edits 4, 5"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, consumers",
+   "what": "False: T-bbs-ads-tachyon-cut cannot use leafHomeo. IsLeafGlue asks that σ carries P off P, and the boost preserves L₁⁺.",
+   "fix": "report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json, notes",
+   "what": "spaceStr is said to have weaker hypotheses than IsSlopeGlue.spaceStructure; they are other hypotheses. Only leafHomeo is a generalisation.",
+   "fix": "report_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap.toml, title of the target",
+   "what": "V is l.1351–1355, not l.1349–1355.",
+   "fix": "master_text 6_roadmap, first pair"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean",
+   "old": "lies in the image `{x₀ > −1}` of one chart of `ũAdS₃` (`closure_subset_range`)",
+   "new": "lies in the image of one cone chart of `ũAdS₃`, the sheet `|θ| < π`, `x₀ > −1` (`closure_subset_range`)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean",
+   "old": "That `c` has no future and no past (l.1059) is not stated on `Space`.",
+   "new": "That `c` has no future and no past (l.1059) is not\n  stated here; it follows from the line type by `GX.SingularChartStructure.HasLineType.hasNoFuture_iff` (`GX.BBS.ClassisingPrinted`)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+   "old": "a time orientation of the space, that its points are in the\n  future of `c` and in the past of `c₊`,",
+   "new": "a time orientation of the space, that all its points are in the\n  future of `c` and in the past of `c₊` (that `c` has a future and no past, and `c₊` a past and no future, follows from the line types by\n  `GX.SingularChartStructure.HasLineType.hasNoFuture_iff`, `GX.BBS.ClassisingPrinted`),"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+   "old": "any local model, has type `.extremeBTZ false` or `.cuspidal true`, its antipode, so degree `0`, `L = i⁺(L)` and `i⁻(L) = ∅`.",
+   "new": "any local model, has type `.extremeBTZ false` or, if it is read at the direction of the line on `∂ℍ²₊`, `.cuspidal true`, its antipode; so\n  degree `0`, `L = i⁺(L)` and `i⁻(L) = ∅`. The two types are of one line: « Two types for one line » above."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+   "old": "type `.extremeBTZ true` or `.cuspidal false`, degree `0`, `L = i⁻(L)` and `i⁺(L) = ∅`.",
+   "new": "type `.extremeBTZ true`, read on `∂ℍ²₊`, or `.cuspidal false`, read on `∂ℍ²₋`, degree `0`, `L = i⁻(L)` and `i⁺(L) = ∅`."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "A time orientation or a causality on either whole space: that c has no future and no past in the glued V, that the points of the glued W are in the future of c and in the past of c₊,",
+   "new": "A time orientation or a causality on either whole space: that all the points of the glued W are in the future of c and in the past of c₊,"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "T-bbs-ads-tachyon-cut may reuse the cone chart GX.GammaLinkCircle.DevData.IsGlueLine.leafHomeo, which asks only for IsLeafGlue",
+   "new": "T-bbs-ads-tachyon-cut cannot use the cone chart GX.GammaLinkCircle.DevData.IsGlueLine.leafHomeo: IsLeafGlue asks that σ carries P off P, and there γ L₁⁺ = L₁⁺"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "leafHomeo and spaceStr repeat, with weaker hypotheses, the proofs of the strict IsGlueLine.lineHomeo and IsSlopeGlue.spaceStructure, whose hypothesis IsSlopeGlue describes the outside of a wedge and is false for a slab; the strict ones could be derived from leafHomeo later.",
+   "new": "leafHomeo repeats, with weaker hypotheses, the proof of the strict IsGlueLine.lineHomeo, which is leafHomeo at IsSlopeGlue.isLeafGlue, by rfl, and can become a corollary. spaceStr follows the pattern of IsSlopeGlue.spaceStructure under another hypothesis, not a weaker one: IsSlopeGlue describes the outside of a wedge, IsSlabGlue a slab."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "\"part\": \"V glued (l.1351–1355, l.1358)\"",
+   "new": "\"part\": \"V glued (l.1351–1355, footnote l.1357–1358)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "17598c35edbb18574af0ff6e8d0e16ca76d5ad03f93ead1b72d848ed0a28411c",
+   "new": "6124617935b3e0d27b83ca9bfaecf35eb52f3eb11c24e5fe48091439ede15a34"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "8ef664f62a76449725924b16ce0ee07d770aed6526ea7331bd3bf9b9112c1f96",
+   "new": "80c49e36a8e32bd620723563849ceba8d4bfec5fe1289ddd6f974c2add07cacb"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json",
+   "old": "\"DRAFT of one DEC row, a proposal (the author or the loop decides). BBS § 3.7, the two glued wedges (l.1349–1355 and l.1450–1454), after T-bbs-ads-wedge-glue-quotient (GX/BBS/AdSWedgeGlue.lean) and T-bbs-ads-wedge-chart (GX/BBS/AdSMisnerSingular.lean, GX/BBS/AdSExtremeSingular.lean); the analogue of DEC-370 and DEC-371, which are kept: (a) l.1352–1355 print « keep it [V] and remove the other part […] Glue its two boundary components S₁, S₂ by an AdS-isometry fixing c pointwise. […] the resulting spacetime contains a space-like line of degree 0 »; l.1451–1452 print « when we glue the wedge W between P₁ and P₂ we obtain a (static) extreme BTZ black-holes ». Facts, read in the text: the first sentence puts the line c in the space; the second names neither the gluing isometry nor the lines, and l.1450 says that the construction is similar to the one of the non extreme BTZ-like singularities, where the space contains c and c₊ (l.1373–1374); neither says whether the closure of the wedge is meant, nor what the neighbourhoods of the points of the lines are. The choice, definitional: for V, at the geodesic of record c̃ (DEC-275 (b)), on its side −y₂ < t < y₂, for all a and all ζ > 0, the space is, of record, GX.MisnerWedge.Space a ζ: the topological quotient of the closure of V = I⁺(S₁) ∩ I⁻(S₂) in ũAdS₃ by p ∼ Φ p, p ∈ S₁, S₁ and S₂ the half-planes of rapidities a and a + ζ, Φ the boost of rapidity ζ, the only lift of an element of G₋₁ that fixes c̃ pointwise and carries S₁ onto S₂, a theorem (GX.SpacelikeWedge.glue_unique). For W, for the data GX.IsAdsPhotonData c Q U of any light-like geodesic c, all a and all ζ > 0, the space is, of record, GX.ExtremeWedge.Space c Q U a ζ: the topological quotient of the closure of W by p ∼ U_ζ p, p ∈ P_a, P_a and P_{a+ζ} being P₁ and P₂, U_ζ the only lift of an element of G₋₁ that fixes c pointwise and carries P_a onto P_{a+ζ}, a theorem (GX.IsAdsPhotonData.stab, GX.IsAdsPhotonData.existsUnique_glue). (b) The choice, definitional: the singular AdS structures of record on these spaces are GX.MisnerWedge.str and GX.ExtremeWedge.str, those in which the complement of the line, resp. of the two lines, with the glued structure GX.WedgeGlue.IsSlabGlue.regStr, embeds by the inclusion. That every such structure is this one, the identity being an isomorphism, is a theorem (GX.WedgeGlue.IsSlabGlue.spaceStr_unique), and so is that the open wedge and one strip around the glued face, embedded by the gluing maps, determine it (GX.MisnerWedge.str_unique_of_glue, GX.ExtremeWedge.str_unique_of_glue). That the lines are singular is not part of the choice: no point of them is regular in fact (GX.MisnerWedge.no_regular_extension, GX.ExtremeWedge.no_regular_extension). (c) Not ruled: a general c for V and the other side of c̃, which isometries give (by hand) and which are not stated; that the spaces are singular AdS spacetimes, that c in the glued V is a Misner line, space-like of degree 0, and that in the glued W c is extreme BTZ-like past and c₊ extreme BTZ-like future, which are theorems (GX.MisnerWedge.misnerWedge_singular, GX.ExtremeWedge.extremeWedge_singular); the comparison of the glued W, less its lines, with [BTZ] (GX.WedgeGlue.photon_glue_printed). No sign enters, the degree being 0: OQ-179 and OQ-187 are untouched. No row of the ledger is closed by this ruling.\"",
+   "new": "\"The DEC row drafted here is replaced by the final text in AUDIT-1.json, dec_row, DEC-372.\""
+  }
+ ],
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean": "17598c35edbb18574af0ff6e8d0e16ca76d5ad03f93ead1b72d848ed0a28411c",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean": "8ef664f62a76449725924b16ce0ee07d770aed6526ea7331bd3bf9b9112c1f96",
+   "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json": "4eab44b0b70753b60e73840eec6dc76d3540860445dfd8e10c84e9a30cd33629"
+  },
+  "after_lean_edits": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean": "01e3503b3c748b652947c113d73eb749f27b41828a053702f8dbbda684e3ce00",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean": "9bc7b2af09780a8b3f4df7df38c9f279c4997dabdac4e6859d91449150a2bb4c"
+  },
+  "after_lean_and_dec_edits": {
+   "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean": "6124617935b3e0d27b83ca9bfaecf35eb52f3eb11c24e5fe48091439ede15a34",
+   "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean": "80c49e36a8e32bd620723563849ceba8d4bfec5fe1289ddd6f974c2add07cacb"
+  },
+  "after_report_edits": {
+   "lean-gx/campaign/T-bbs-ads-wedge-chart/REPORT.json": "22deaaf266762718222b359fbc69c13668b69e507cb5915889ed56d406c8efcd"
+  }
+ },
+ "sha256_note": "The report_edits write in REPORT.json the sha256 of the two files after lean_edits and dec_edits. If the DEC row is not recorded, those of after_lean_edits are to be put there.",
+ "dec_row": "| DEC-372 | 2026-12-29 | BBS § 3.7, the two glued wedges, V (l.1351–1355) and W (l.1450–1452), after T-bbs-ads-wedge-glue-quotient (GX/BBS/AdSWedgeGlue.lean) and T-bbs-ads-wedge-chart (GX/BBS/AdSMisnerSingular.lean, GX/BBS/AdSExtremeSingular.lean); the analogue of DEC-370 and DEC-371, which are on what is left when a wedge is removed and are kept: (a) l.1352–1355 print « instead of removing the intersection V between the future of S₁ and the past of S₂, keep it […]. Glue its two boundary components S₁, S₂ by an AdS-isometry fixing c pointwise. […] the resulting spacetime contains a space-like line of degree 0 »; l.1450–1452 print « extreme BTZ-like singularities can be described in a way similar to what we have done for (non extreme) BTZ-like singularities. […] when we glue the wedge W between P₁ and P₂ we obtain a (static) extreme BTZ black-holes ». Facts, read in the text: the first passage puts the line in the space; the second names neither the lines nor the gluing isometry, and the construction it calls similar gives a space that contains c and c₊ (l.1373–1374); neither names the closure of the wedge, nor says what the neighbourhoods of the points of the lines are. The choice, definitional, for V: at the geodesic of record c̃ (DEC-275 (b)), on its side −y₂ < t < y₂, for all a and all ζ > 0, the space is, of record, GX.MisnerWedge.Space a ζ: the topological quotient of the closure of V = I⁺(S₁) ∩ I⁻(S₂) in ũAdS₃ by p ∼ Φ p, p ∈ S₁. S₁ and S₂ are the half-planes of rapidities a and a + ζ, and Φ is the boost of rapidity ζ, the only lift of an element of G₋₁ that fixes c̃ pointwise and carries S₁ onto S₂, a theorem (GX.SpacelikeWedge.glue_unique). For W: for the data GX.IsAdsPhotonData c Q U of any light-like geodesic c, all a and all ζ > 0, the space is, of record, GX.ExtremeWedge.Space c Q U a ζ: the topological quotient of the closure of W in ũAdS₃ by p ∼ U_ζ p, p ∈ P_a. Here P_a and P_{a+ζ} are P₁ and P₂, and U_ζ is the only lift of an element of G₋₁ that fixes c pointwise and carries P_a onto P_{a+ζ}, a theorem (GX.IsAdsPhotonData.stab, GX.IsAdsPhotonData.existsUnique_glue). (b) The choice, definitional: the singular AdS structures of record on these spaces are GX.MisnerWedge.str and GX.ExtremeWedge.str, those in which the complement of the line, resp. of the two lines, with the glued structure GX.WedgeGlue.IsSlabGlue.regStr, embeds by the inclusion. That every such structure is this one, the identity being an isomorphism, is a theorem, with its singular set, the uniqueness clause of GX.MisnerWedge.misnerWedge_singular and of GX.ExtremeWedge.extremeWedge_singular. That the lines are singular is not part of the choice: no point of them is regular in fact (GX.MisnerWedge.no_regular_extension, GX.ExtremeWedge.no_regular_extension). The gluing leaves no freedom, a theorem: the open wedge and one strip around the glued face, embedded by the gluing maps, determine the singular set and the structure (GX.MisnerWedge.str_unique_of_glue, GX.ExtremeWedge.str_unique_of_glue). (c) The other side: the wedge with its two faces only, glued, without the points of the lines. This is the complement of the lines (GX.WedgeGlue.IsSlabGlue.cls_mem_reg_iff), where the glued structure has no singular point. For V it does not contain the line of the sentence. For W it is what corresponds to the black hole of l.1382–1387, on the space-like c, where ℬ is the black hole with two singular lines adjoined; its comparison with [BTZ], with M = J = 0, is on this complement (GX.WedgeGlue.photon_glue_printed) and does not depend on (a). (d) Not ruled: for V, a general c and the other side of c, which isometries give (by hand) and which are not stated; that the spaces are singular AdS spacetimes, that c in the glued V is a Misner line, space-like of degree 0, and that in the glued W c is extreme BTZ-like past and c₊ extreme BTZ-like future, which are theorems (GX.MisnerWedge.misnerWedge_singular, GX.ExtremeWedge.extremeWedge_singular). The degrees are 0, so no sign enters: OQ-179 and OQ-187 stay open. DEC-250 stands. No row of the ledger is closed by this ruling | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional and factorisation grounds; the author may reverse it by a later DEC row (session 2026-12-29) |",
+ "dec_check": "Within DEC-213 as widened: which quotient and which structure the names denote, the pattern of DEC-320 (a), DEC-370 and DEC-371. The quotations are those of l.1352–1355 and l.1450–1452, TeX, line breaks and […] apart; l.1373–1374, l.1382–1387 are read for the facts. Each theorem named was read or its axioms printed. By hand, and said so: the general c and the other side, for V. Two spaces, so the row is longer than DEC-370. The last row is DEC-371: this one is DEC-372; tools/registers.py check passes on a copy with it. If another row takes 372 first, the number changes here, in dec_edits, in report_edits and in 6_roadmap. A second reader has to read it before it is recorded.",
+ "dec_edits": {
+  "note": "Only if the row is recorded, after lean_edits. The first six are on the two files before graduation (their report_edits sha256 suppose them); the last two are on the strict AdSWedgeGlue.lean, whose checklist has the same reading.",
+  "edits": [
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean",
+    "old": "as DEC-371 (a) reads the second construction of a tachyon; the topological",
+    "new": "of record by DEC-372 (a); the topological"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean",
+    "old": "* **(b) The structure is a choice**, defined by its regular part.",
+    "new": "* **(b) The structure is a choice**, of record by DEC-372 (b), defined by its regular part."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSMisnerSingular.lean",
+    "old": "/-- **The singular AdS structure of `𝒱`**: the glued",
+    "new": "/-- **The singular AdS structure of `𝒱`**, of record by DEC-372 (b): the glued"
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+    "old": "which contains `c` and `c₊`, as DEC-370 (a) reads the gluing of `D`.",
+    "new": "which contains `c` and `c₊`, of record by DEC-372 (a)."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+    "old": "* **(a) The structure is a choice**, defined by its regular part.",
+    "new": "* **(a) The structure is a choice**, of record by DEC-372 (b), defined by its regular part."
+   },
+   {
+    "file": "lean-gx/scaffold/GXScaffold/BBS/AdSExtremeSingular.lean",
+    "old": "/-- **The singular AdS structure of `𝒲`**: the glued",
+    "new": "/-- **The singular AdS structure of `𝒲`**, of record by DEC-372 (b): the glued"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSWedgeGlue.lean",
+    "old": "by `p ∼ U_ζ p` on `P₁`, as DEC-370 (a) reads the gluing of `D` |",
+    "new": "by `p ∼ U_ζ p` on `P₁`, of record by DEC-372 (a) |"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSWedgeGlue.lean",
+    "old": "⚠ the same reading: the quotient of `closure V`, which contains `c` |",
+    "new": "⚠ the same reading, of record by DEC-372 (a): the quotient of `closure V`, which contains `c` |"
+   }
+  ]
+ },
+ "master_text": {
+  "order": "lean_edits; the DEC row and dec_edits if a second reader accepts them; report_edits; graduate AdSMisnerSingular, then AdSExtremeSingular (GXScaffold → GX); 2 to 6. If the row is refused, take « The spaces and structures of record are those of DEC-372. » out of 6_roadmap.",
+  "2_curation": [
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "T-bbs-ads-models: no row of it is open, but its part T-bbs-ads-wedge-chart is planned and serves no row: done once that part is dropped or taken out of its dependencies.",
+    "new": "T-bbs-ads-models: no row of it is open. Of its dependencies only T-bbs-ads-btz-lines is not done; when that one is set done (212=YES), T-bbs-ads-models can be set done too.",
+    "count": 1
+   }
+  ],
+  "2_curation_note": "No row of papers/bbs/certificate/curation.toml speaks of the glued V or W, so none becomes false. In ALL.json the one string changed is in statuses_left_to_the_master; the two pairs that quote « T-bbs-ads-wedge-chart, the Misner line, serves no row » stay, the roadmap sentence they quote is not changed.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.AdSTachyonSpacelikeWedge\n",
+    "new": "import GX.BBS.AdSTachyonSpacelikeWedge\nimport GX.BBS.AdSMisnerSingular\nimport GX.BBS.AdSExtremeSingular\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/AdSWedgeGlue.lean",
+    "old": "line » (l.1354–1355) is not here: neither that `c̃` is singular, nor its type or degree, nor that the glued spaces are singular AdS\n  spacetimes (no structure is put on a whole quotient). The same for `c`, `c₊` in the glued `W`, « extreme BTZ-like singularities »\n  (l.1450). Target T-bbs-ads-wedge-chart. No sign is stated.",
+    "new": "line » (l.1354–1355) is not here, nor any structure on a whole quotient: that `c̃` is a Misner line of degree `0` and the glued `closure V` a\n  singular AdS spacetime is `GX.MisnerWedge.misnerWedge_singular` (`GX.BBS.AdSMisnerSingular`). For `c`, `c₊` in the glued `W`, « extreme\n  BTZ-like singularities » (l.1450), it is `GX.ExtremeWedge.extremeWedge_singular` (`GX.BBS.AdSExtremeSingular`). No sign is stated."
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSWedgeGlue.lean",
+    "old": "isometry of l.1354 is `Φ_ζ` (by hand: the only other one that",
+    "new": "isometry of l.1354 is `Φ_ζ` (the only one in `G₋₁`, `GX.SpacelikeWedge.glue_unique`; by hand, the only other one that"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSShiftQuotient.lean",
+    "old": "whose degree is a matter of the link of `c` (target T-bbs-ads-wedge-chart);",
+    "new": "whose degree is a matter of the link of `c` (these are in `GX.BBS.AdSMisnerSingular` for `V`, `GX.BBS.AdSExtremeSingular` for `W`);"
+   },
+   {
+    "file": "lean-gx/GX/BBS/AdSPhotonSingular.lean",
+    "old": "* **(e)** The other gluing, of `W` (l.1450–1453), is not treated.",
+    "new": "* **(e)** The other gluing, of `W` (l.1450–1453), is `GX.ExtremeWedge.extremeWedge_singular` (`GX.BBS.AdSExtremeSingular`)."
+   }
+  ],
+  "4_note": "Comments only; the edited strict files compile with -DwarningAsError=true. GX/BBS was searched for the glued wedges and the two passages: no other file is stale.",
+  "5_kb": [
+   {
+    "title": "A glued slab with its lines is a singular AdS spacetime: cone charts by IsGlueLine and IsLeafGlue, then GX.WedgeGlue.IsSlabGlue.singular_of_lines",
+    "body": "GX/BBS/AdSMisnerSingular.lean. For a closed set F glued along P by σ (IsLeafGlue, kb 1454) and data H : Δ.IsGlueLine F P Λ σ Φ (kb 1458) with Λ ⊆ F, H.leafHomeo is a homeomorphism of e(𝔢(L)) onto the open set glueNhd; no IsSlopeGlue is needed. IsLeafGlue asks σ P disjoint from P, so a cut along a half-plane that σ preserves is not of this kind. For a slab (IsSlabGlue, kb 1462): spaceStr is the structure whose regular part is regStr; isIso_lineChart; singular_of_lines turns « every point of Λ is in one cone chart » into: a singular AdS spacetime, centred and literal forms too, no interaction, every point of Λ singular and not regular in fact, and uniqueness; spaceStr_unique_of_glue gives the uniqueness from the gluing maps. The circle: GX.exists_arc_devData, the circle of degree 0 of an arc of directions glued along its ends, at p with Q(p) ≥ 0, with developing data from either end. Used for the Misner line (GX.MisnerWedge) and for the light-like wedge (GX.ExtremeWedge)."
+   },
+   {
+    "title": "The type of a light-like line of degree 0: one link is cuspidal, the antipodal one extreme BTZ-like; state HasLineType, and get « no past » from it",
+    "body": "GX/BBS/AdSExtremeSingular.lean. A point of a line has a link at each of its two directions. For a light-like line of degree 0 one is on ∂ℍ²₊ and the other on ∂ℍ²₋, and LinkType.antipode exchanges .cuspidal true with .extremeBTZ false, and .extremeBTZ true with .cuspidal false. So « every link is .extremeBTZ false » is false at a line that is extreme BTZ-like past; what holds is HasLineType x (.extremeBTZ false), and that every link has type .extremeBTZ false or .cuspidal true (IsSingLinePointVia.linkType_eq_or_antipode). The sets do not depend on the choice: L = i⁺(L), i⁻(L) = ∅ for both. With the line type, HasLineType.hasNoFuture_iff (GX/BBS/ClassisingPrinted.lean) gives at once whether the point has a future and a past: extreme past, a future and no past; extreme future, the reverse; Misner, neither."
+   }
+  ],
+  "5_kb_edits": [
+   {
+    "file": "lean-gx/kb/entries/1462-a-closed-slab-of-a-gx-shiftquotient-datu.md",
+    "old": "Not there: a structure at the points of Λ.",
+    "new": "The structure on the whole quotient, with the points of Λ, is IsSlabGlue.spaceStr (GX/BBS/AdSMisnerSingular.lean)."
+   },
+   {
+    "file": "lean-gx/kb/entries/1458-the-cone-chart-of-a-space-glued-along-a.md",
+    "old": "Do not split cases on the end where the period begins:",
+    "new": "For a closed set glued otherwise, IsLeafGlue is enough for the homeomorphism: IsGlueLine.leafHomeo (GX/BBS/AdSMisnerSingular.lean). Do not split cases on the end where the period begins:"
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "for V glued (l.1349–1355), c is a singular line of type misner",
+    "new": "for V glued (l.1351–1355), c is a singular line of type misner"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "evidence = \"Added 2026-12-04 (planner, twenty-third BBS plan; papers/bbs/NOTES-3+1.md N30 § 4) [r]. GX/BBS/AdSTachyonGlue.lean SCOPE (a), l.64–65:",
+    "new": "evidence = \"RESULT (AUDIT-1, 2026-12-29): GX/BBS/AdSMisnerSingular.lean and GX/BBS/AdSExtremeSingular.lean, 0 sorry, standard axioms, every clause, no label. V, at the space-like geodesic of record, side y₂ > 0, all a, all ζ > 0 (GX.MisnerWedge.misnerWedge_singular): the closure of V glued by the boost is a singular AdS spacetime, in the literal form too; one singular line, c, that contains every other; every link of its points of type .misner, degree 0, i⁺(L) = i⁻(L) = ∅; the cone chart is an isomorphism from the whole of e(𝔢(L)) onto the whole space, which is homeomorphic to ℝ³; a closed time-like curve through every point off c and in every neighbourhood of a point of c. W, for the data of every light-like geodesic, all a, all ζ > 0 (GX.ExtremeWedge.extremeWedge_singular): the closure of W glued by U_ζ is a singular AdS spacetime; two singular lines, disjoint and closed, c of line type .extremeBTZ false (past) and c₊ of line type .extremeBTZ true (future); a link of a point of c is .extremeBTZ false or, at the opposite direction, .cuspidal true. In both: no interaction, no point of a line regular in fact, the structure determined by its regular part and by the gluing maps. Instances a = 0, ζ = 1. General tools: IsGlueLine.leafHomeo, IsSlabGlue.singular_of_lines, GX.exists_arc_devData. The spaces and structures of record are those of DEC-372. Not proved: for V a general c and the other side (isometries); a time orientation or a causality on the whole spaces; the homeomorphism type of the glued W. As planned: added 2026-12-04 (planner, twenty-third BBS plan; papers/bbs/NOTES-3+1.md N30 § 4) [r]. GX/BBS/AdSTachyonGlue.lean SCOPE (a), l.64–65:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "GX/BBS/AdSWedgeGlue.lean; the lines are T-bbs-ads-wedge-chart), V removed",
+    "new": "GX/BBS/AdSWedgeGlue.lean, and the lines too, T-bbs-ads-wedge-chart: GX.MisnerWedge.misnerWedge_singular, GX.ExtremeWedge.extremeWedge_singular), V removed"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "a structure on the whole of the two spaces (T-bbs-ads-wedge-chart). As planned:",
+    "new": "a structure on the whole of the two spaces (since done, T-bbs-ads-wedge-chart). As planned:"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the lines c, c₊ and the degree 0 (T-bbs-ads-wedge-chart); a general c.",
+    "new": "the lines c, c₊ and the degree 0 (since done, T-bbs-ads-wedge-chart, GX/BBS/AdSMisnerSingular.lean, AdSExtremeSingular.lean); a general c."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "off its lines), then T-bbs-ads-wedge-chart (the lines).",
+    "new": "off its lines), then T-bbs-ads-wedge-chart (done: c extreme BTZ-like past, c₊ extreme BTZ-like future, GX.ExtremeWedge.extremeWedge_singular)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "With them § 3.7 has no construction left without a theorem but Matschull's (OQ-212).",
+    "new": "The cuts and the insertion are the only constructions of § 3.7 left without a theorem beside Matschull's (OQ-212)."
+   }
+  ],
+  "6_roadmap_status": "T-bbs-ads-wedge-chart done, with the commit. T-bbs-ads-models stays planned: of its dependencies only T-bbs-ads-btz-lines is not done (OQ-212). T-bbs-ads-tachyon-cut and T-bbs-ads-photon-cut: no change of route, leafHomeo does not serve them.",
+  "6_left_without_a_theorem_l1213_1455": [
+   "l.1235–1237 and l.1429: the words « negative » for c₊; the signs are theorems in both conventions, the words wait on OQ-179 and OQ-187",
+   "l.1276–1278: the insertion of V, and its sign: T-bbs-ads-photon-cut, planned",
+   "l.1283–1293: the cut along L₁⁺ and the criterion on [x, γx]: T-bbs-ads-tachyon-cut, active",
+   "l.1307–1310 (bbsrem:cuttachyon2, partial): the construction is a theorem in dS²; which of the two clauses is to be corrected waits on OQ-179",
+   "l.1334–1336 (bbsrem:degk, closed): proved on the links (GX.exists_tachyon_link_turns); no spacetime is built with a wedge turning k times",
+   "l.1351–1355: that every pair S₁, S₂ is, up to isometry, one of the pairs S_a, S_{a+ζ}: by hand",
+   "l.1394–1402 (bbsrem:kind_singularity_appears_several, none): Matschull's spacetimes, OQ-212",
+   "l.1418–1423: the limit of the pairs (cⁿ, cⁿ₊) and the extremities at the boundary: argued in GX/BBS/AdSPhotonData.lean, SCOPE (a), no theorem",
+   "l.1443–1447: the cut along L⁺, its degree and the criterion: T-bbs-ads-photon-cut, planned; by hand no half-plane is in the causal future of c",
+   "l.1452–1453: « static extreme » is read as M = J = 0, a theorem at the geodesic of record; the rotating extreme black holes and the sections of [barbtz2] are not compared",
+   "No mathematics to prove: l.1323–1328, l.1357–1363, l.1454"
+  ],
+  "7_notes": [],
+  "7_notes_note": "None: NOTES-3+1.md has dated entries only on this target, REVIEW.md does not speak of l.1351–1358 or l.1450–1454, and btz1992/NOTE.md speaks of the glued W less its lines, which stays true."
+ },
+ "rehearsal": "On a temporary copy: all the pairs in the order above, each old string found once; TOML and JSON parse; tools/registers.py check passes with the row. Then apply_all.py for all and 212=NO: accepted, 139 and 3 pairs, with numbers from DEC-373. lake build and the ledger commands were not run.",
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean: lean_edits and dec_edits are comments, compiled. The DEC row needs its second reader."
+}

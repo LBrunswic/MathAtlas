@@ -7,6 +7,7 @@ The text says so at l.1249, l.1476 and l.1505; the definition says the opposite 
 - YES: g is the isometry by which one glues. Nine statements are certified, among them the classification theorem (l.2175). Words change at l.897 (with l.750, l.922), l.1235 and l.1429 (the second line is positive too), and l.1310 (« future » for « past »). YES also accepts a correction at l.2242 that does not concern the sign: J must lie in the open interval where the past time-like rays from q end. If you refuse that one, say so: the remark l.2231 then stays open.
 - NO: the proposition l.2056 and the theorem l.2175 are false as printed, by examples. None of the nine is certified, and the passages that say « attracting » are to be corrected.
 - A fact, checked in Lean: the line of l.1268–1275 (the wedge between two space-like half-planes is removed) has the sign opposite to that of the lines c and c₊ of l.1218–1229. « Negative », l.1275, is right with YES, and to be corrected with NO.
+- A fact, checked in Lean: the criterion of l.1290–1293 (cut along L₁⁺, glue back by γ), « γ sends every point in L₁⁺ in its own causal past », is right with YES; with NO, « past » becomes « future ».
 - **Recommended: YES.** Only words change, and the theorems are true.
 
 **OQ-211 (l.3031–3050). (1) Is « a spacelike slice through p » ACAUSAL, or a CAUCHY surface? (2) In § 7.2, are the singular lines of M massive particles only, YES or NO?**

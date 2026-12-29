@@ -88,7 +88,8 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
   `h = γ⁻¹` if the positive sense of `ℓ(x)` crosses the cut from the glued copy, `γ` otherwise
   (`GX.cutGlueHol`, `GX.SourceFirst`). The identification of the surgered surface with an open set
   of `𝔢(L)` is argued here and proved in `GX.BBS.CutTachyonDisk`
-  (`GX.GammaLinkCircle.IsCutGlueLink.exists_isIso`); the AdS derivation of l.1287–1297 is not claimed.
+  (`GX.GammaLinkCircle.IsCutGlueLink.exists_isIso`); the AdS construction of l.1283–1293 is
+  `GX.BBS.AdSCutGlue`; that the remark is « a corollary » of it (l.1301) is not claimed.
 * **(b) Not stated here:** « one cannot match one side on the other, but the resulting space is still
   homeomorphic to the disk »: see `GX.BBS.CutTachyonDisk` (`GX.image_ray_ne`, `GX.CutDatum.surface`).
 * **(c) Finding (the sign), convention-free form.** For any single side-of-line gluing rule,
@@ -103,7 +104,7 @@ positivity), over the sorry-free scaffold `GXScaffold.BBS.{HSSingularities, HSDe
   rule l.1303–1304 read literally the future-oriented clause fails
   (`GX.not_cuttachyon2_future_printed`) and the past-oriented one holds. In the convention of the
   paper's worked examples (the holonomy is the gluing map: `T_m`, l.1229–1233;
-  `bbsrem:positive_negative`, l.1239–1246; the AdS sentence l.1290–1296), every sign flips, and it
+  `bbsrem:positive_negative`, l.1239–1246; the AdS sentence l.1290–1293, `GX.CutGlueAdS.IsCutLine.criterion`), every sign flips, and it
   is the past-oriented clause that fails. Which convention is of record is an open question
   (extending OQ-120 (c)); no restatement should follow before it is ruled.
 * **(d) « No positive/negative dichotomy »** is read: every circle of these types (indeed every

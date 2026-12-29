@@ -431,6 +431,8 @@ import GX.BBS.AdSWedgeGlue
 import GX.BBS.AdSPhotonChart
 import GX.BBS.AdSPhotonSingular
 import GX.BBS.AdSTachyonSpacelikeWedge
+import GX.BBS.AdSMisnerSingular
+import GX.BBS.AdSExtremeSingular
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
@@ -458,6 +460,7 @@ import GX.BBS.SurgeryKey
 import GX.BBS.ThierryLiteralSphere
 import GX.BBS.SurgeryExample
 import GX.BBS.AnnulusCollar
+import GX.BBS.AdSCutGlue
 import GX.BBS.ClosedDiscs
 import GX.BBS.ConeValue
 import GX.Lorentz.HypConeSurface

@@ -39,25 +39,25 @@ Target `T-bbs-ads-wedge-glue-quotient` (`roadmap/roadmap.toml`, kind `research`,
 | BBS | here |
 |---|---|
 | `W` « between `P₁` and `P₂` » (l.1451) | ✓ `GX.adsLineWedge c Q a (a + ζ)`, `P₁ = P_a`, `P₂ = P_{a+ζ}`, every light-like `c`, every `a`, every `ζ > 0` |
-| « we glue the wedge `W` » (l.1451) | ⚠ reading: the quotient of `closure W`, which contains `c` and `c₊`, by `p ∼ U_ζ p` on `P₁`, as DEC-370 (a) reads the gluing of `D` |
+| « we glue the wedge `W` » (l.1451) | ⚠ reading: the quotient of `closure W`, which contains `c` and `c₊`, by `p ∼ U_ζ p` on `P₁`, of record by DEC-372 (a) |
 | « a (static) extreme BTZ black-holes » (l.1452) | ⚠ reading: formula (2) of [BTZ] with `M = 0`, `J = 0`, `l = 1`, on the glued space less its two lines; at the geodesic of record |
 | « two space-like half-planes with common boundary » `c` (l.1351) | ⚠ `S_a`, `S_{a+ζ}` of `GX.ShiftQuotient.misnerHalfPlane`, `c̃` of record: SCOPE (c) |
 | `V`, future of `S₁` and past of `S₂` (l.1352–1353) | ✓ `misnerWedge a (a + ζ)`, by definition `I⁺(S₁) ∩ I⁻(S₂)` in `ũAdS₃` |
-| « Glue its two boundary components » (l.1353) | ⚠ the same reading: the quotient of `closure V`, which contains `c` |
+| « Glue its two boundary components » (l.1353) | ⚠ the same reading, of record by DEC-372 (a): the quotient of `closure V`, which contains `c` |
 | « an AdS-isometry fixing `c` pointwise » (l.1354) | ✓ the boost `Φ_ζ`, which carries `S₁` onto `S₂` |
 | « surrounded by CTC » (l.1358) | ✓ near every point of `c̃`, and through every point off `c̃` |
 
 ## SCOPE (disclosed)
 
 * **(a) Off the lines only.** « the resulting spacetime contains a space-like line of degree `0`, i.e. what we have called a Misner singular
-  line » (l.1354–1355) is not here: neither that `c̃` is singular, nor its type or degree, nor that the glued spaces are singular AdS
-  spacetimes (no structure is put on a whole quotient). The same for `c`, `c₊` in the glued `W`, « extreme BTZ-like singularities »
-  (l.1450). Target T-bbs-ads-wedge-chart. No sign is stated.
+  line » (l.1354–1355) is not here, nor any structure on a whole quotient: that `c̃` is a Misner line of degree `0` and the glued `closure V` a
+  singular AdS spacetime is `GX.MisnerWedge.misnerWedge_singular` (`GX.BBS.AdSMisnerSingular`). For `c`, `c₊` in the glued `W`, « extreme
+  BTZ-like singularities » (l.1450), it is `GX.ExtremeWedge.extremeWedge_singular` (`GX.BBS.AdSExtremeSingular`). No sign is stated.
 * **(b) The mass.** `M = J = 0` is what `GX.BBS.AdSShiftQuotient`, SCOPE (b), discusses: [BTZ] calls it the vacuum state, and the metric has
   no horizon on `r > 0`. Nothing is said of `|J| = Ml`, `M > 0`. The comparison is with the glued space less its lines.
 * **(c) Normalisation.** `line_printed` is for every light-like geodesic; the annulus and the metric, and all of (2), are at the geodesics of
   record. Not stated: that `S_a` is space-like, that every pair of half-planes as in l.1351 is one of these up to an isometry, and that the
-  isometry of l.1354 is `Φ_ζ` (by hand: the only other one that fixes `c̃` pointwise and carries `S₁` onto `S₂` reverses the time, and is
+  isometry of l.1354 is `Φ_ζ` (the only one in `G₋₁`, `GX.SpacelikeWedge.glue_unique`; by hand, the only other one that fixes `c̃` pointwise and carries `S₁` onto `S₂` reverses the time, and is
   equal to `Φ_ζ` on `S₁`, so the gluing is the same).
 * **(d)** Of l.1334–1336 (degree `2k`), l.1357–1363 (the name, Minkowski, the 3+1 analogue), and l.1443–1447 (the cut along `L⁺`, its degree and
   its sign) nothing is here. « Non extreme » is `GX.BBS.AdSBTZRegularPart` for the regular part; (3) is not compared with it.
