@@ -210,6 +210,7 @@ import GX.BBS.SurfaceConvex
 import GX.BBS.SurfaceHolonomy
 import GX.BBS.SurfaceCyclic
 import GX.BBS.SurfaceComplete
+import GX.BBS.DualDomainCausal
 import GX.BBS.HSIsotropicOrient
 import GX.BBS.HSIsotropicApex
 import GX.BBS.HSIsotropicApexLeaf
@@ -375,6 +376,8 @@ import GX.BBS.AdSPhotonLine
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
+import GX.BBS.HSBlackHole
+import GX.BBS.GottBlackHole
 import GX.BBS.ExtLeafCCC
 import GX.BBS.DSShapesRegular
 import GX.BBS.LclosedTachyonCycle

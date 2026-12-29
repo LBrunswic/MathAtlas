@@ -1,0 +1,206 @@
+{
+ "target": "T-bbs-s7-pp-strongly-causal",
+ "package": "lean-gx",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "row_verdict": "Both sentences of the title are proved, every clause, for every SingularSpacetime of the pair. The findings are prose only: no statement and no proof changes. No label is certified; bbsprop:pp keeps its bucket and its mark.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the scaffold file with lean_edits, on the copy renamed by the graduation rules, and on that copy with `import GX` (no name clash): clean. #print axioms on 18 declarations and on GX.DualDomainData.str: propext, Classical.choice, Quot.sound only. The word sorry occurs once, in the header. No name starts with not_, no Cex. Header ends at character 6939 after the edits. No lake build."
+ },
+ "title_clauses": {
+  "M is strongly causal": "Causal.Causality.StronglyCausal (lean-causal, Causal/Properties.lean:105, the notion of record: every neighbourhood of a point contains a causally convex one) for GX.DualDomainData.causality = D.str.regularCausality on D.Space = Omega/Gamma, the orbit space itself with its quotient topology and structure, not Omega and not a cover; its order is « a future causal curve of the structure of M joins them » (causality_le_iff). N.toDual.Space is the M of bbsprop:pp: N.isom, N.regular make it the regular part of M-hat. Continuous causal curves, so a larger class than the smooth ones: the strong form.",
+  "every HolonomyPair with each side discrete": "IsDiscreteHolonomy is what IsComplete.finite_bounded concludes; the field finite_bounded of HolonomyPair bounds the pair only, so it is a real hypothesis there, disclosed. All N, not one constructed.",
+  "every CompleteSurfacePair": "Discreteness proved for both sides from complete_left, complete_right; D any HolonomyPair whose hl, hr are holonomies of the two metrics; exists_spacetime_stronglyCausal gives existence too, with a boundary component.",
+  "Omega not convex": "exists_neither_segment for each i in I and every N. projCone allows c < 0, so it is the cone over Omega and -Omega; both segments are excluded. omega_convex_false: also every affine chart that contains Omega; such charts exist (B(., l) for l in Lambda), so the clause is not void."
+ },
+ "checked": {
+  "(i) angle inequality": "B(x, l) > 0 iff |theta_x - theta_l| < e(x): cos e = <y, l>/(r |l|), cos of the argument = Re/(r |l|), cos decreasing on [0, pi]. d <= Delta theta < e(x) + e(z) <= 2 pi - d, so cos Delta theta <= cos d also beyond pi. Right.",
+  "(ii) rank-one limit": "det(A_n/|A_n|) = |A_n|^-2 -> 0 needs |A_n| -> infinity, which is where each side discrete enters. Limit a = xi e^T J, adj(b) = q eta^T J; act a b v = B(mu, v) nu with nu = -2 [xi, eta], mu = [e, q], and the inverse gives B(nu, v) mu with the same normalisation. Both keep the closed cone of Lambda; three points of Lambda distinct on each side give an l not orthogonal to mu and one to nu, so B(mu, l) B(nu, m) > 0, then B(mu, z) B(x, nu) > 0. Right.",
+  "(iii) no return": "The relation iterated is Below, transitive and closed at points of the half-space, not B <= 1; gamma^n are distinct because Gamma has no torsion. Right.",
+  "(iv) lifts": "Omega -> M is a covering by proper discontinuity and freeness; the lift is causal by the inverse of the local isomorphisms. The set used is the causally convex hull of the image of W, inside U. gamma = 1 is excluded only in the last step. Right.",
+  "isProjConvex_dualDomain_iff": "Right. If B(x, z) <= -1 the middle of [x, z] has F = (1 + B)/2 <= 0, and on [x, -z] every B(., l) vanishes at a point; if B > -1, F(ax + bz) = (a - b)^2 + 2ab(1 + B) > 0. Lambda not empty is used in the first half only. The definition agrees with « the trace on every projective line is connected » for a refutation: it is implied by it.",
+  "by hand: each side of a HolonomyPair is discrete": "True. hyperbolic off 1 gives h_l injective; three attracting points: if the group fixed a point of RP^1 its commutators would be parabolic or 1, hence 1, it would be abelian with two attracting points only; so it is not elementary, without elliptic, and the textbook theorem applies; the right side by (H3). The reference to Beardon was not opened.",
+  "by hand: M not globally hyperbolic": "Consistent with the BTZ wedge; not in the text; not checked further.",
+  "instances": "pantsPair (h_l = h_r, two loops), examplePair (not conjugate, the commutator), fpantsPair (not compact, holonomies of the two metrics): each feeds every hypothesis at once and has no hypothesis left. isProjConvex_circle: a dual domain, not empty, that is convex."
+ },
+ "convex": {
+  "readings refuted": "(1) one of the two projective segments between any two points stays in the domain; (2) convex in an affine chart that contains the domain; both in Lean. (3) By hand: geodesically convex in AdS_{3,+}, whose geodesics are projective lines by l.414: for B(x, z) < -1 the only geodesic between the two points is over [x, -z] and leaves Omega.",
+  "readings that hold": "Omega is the trace of a convex domain of RP^3; geodesic segments of the double cover (length < pi if time-like) with ends in Omega; « causally convex » for the lift to the universal cover, by hand. None is what l.3196 says of a domain « in AdS_{3,+} », and the text writes « causally convex » in full where it means it (l.2623, 2645, 2757).",
+  "fair": "Yes for the Omega of l.3217, on which the text says « The domain Omega can be defined as follows ». One nuance was missing: l.3196 is an existence sentence, and the interior of K, when Lambda is not in a plane, is an invariant convex domain of AdS_{3,+} (by hand). So the sentence alone is not contradicted; the pair of l.3196 and l.3217 is. Put in the docstring, the REPORT and the row.",
+  "suggested wording": "True. The set P of the points of RP^3 whose dual plane is disjoint from K is the projection of {v : B(v, l) > 0 on Lambda}: open, Lambda being compact, convex in the chart {B(., l) != 0}, invariant; Omega = P ∩ AdS_{3,+}. That Omega is connected, for the word « domain », is by hand: its lift is a band f_-(Y) < theta < f_+(Y) over the open hemisphere. « Homeomorphic to S x R » stays the text's, unproved."
+ },
+ "scope": {
+  "ok": true,
+  "note": "The closer's files are the Lean file and the campaign directory. The other changes seen in git status belong to other targets."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean:17, 67-70 and REPORT.json findings[0]",
+   "what": "« convex is false » without saying that l.3196 is an existence sentence, true of another domain (the interior of K, by hand).",
+   "fix": "lean_edits[0], [1]; report_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean:1010",
+   "what": "Docstring of dualDomain_eq_trace: « a geodesic segment of X_{-1} with ends in it is in it » is false for a time-like one longer than pi, which passes through -x. SCOPE and REPORT have the bound.",
+   "fix": "lean_edits[3]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean:753",
+   "what": "Docstring of finite_kPolar_le says <= 1; the theorem has any bound K.",
+   "fix": "lean_edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BBS/SurfacePair.lean:75",
+   "what": "A fifth docstring says that M strongly causal is not proved; the REPORT lists three files.",
+   "fix": "master_text 4_strict_docstrings"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean",
+   "old": "« Strongly causal » is proved; « convex » is false.",
+   "new": "« Strongly causal » is proved; « convex » is false for the `Ω` of l.3217."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean",
+   "old": "  (`dualDomain_eq_trace`; that its points are the `a x + b z` is by hand), but not every two points of `Ω` are joined by one.\n",
+   "new": "  (`dualDomain_eq_trace`; that its points are the `a x + b z` is by hand), but not every two points of `Ω` are joined by one. « Causally\n  convex », which the text writes in full where it means it (l.2623), holds for the lift of `Ω` to `ũAdS₃` (by hand); in `AdS_{3,+}`,\n  where any two points are on a closed causal curve, it holds for no domain but the whole.\n* **What l.3196 says is « there exists a convex domain »**: what is refuted is the word for the `Ω` that l.3201–3217 construct, the one of\n  `M` and of `bbsprop:pp`. Another invariant domain can be convex: the interior of `K`, when `Λ` is not in a plane (by hand).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean",
+   "old": "/-- **Finitely many `γ` have `B₋₁(a, γ b) ≤ 1`**,",
+   "new": "/-- **Finitely many `γ` have `B₋₁(a, γ b) ≤ K`**, `K` any real number,"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean",
+   "old": "`a x + b z`, `a, b ≥ 0`, of `X₋₁` are in it with `x` and `z`: a geodesic segment of `X₋₁` with ends in it is in it. -/",
+   "new": "`a x + b z`, `a, b ≥ 0`, of `X₋₁` are in it with `x` and `z`: a geodesic segment of `X₋₁` with ends in it, of length `< π` if it is\ntime-like, is in it. -/"
+  }
+ ],
+ "lean_sha256": {
+  "file": "lean-gx/scaffold/GXScaffold/BBS/DualDomainCausal.lean",
+  "before": "9632d6375065bf8cc8ce2e209e175a2c3af50b4e1db872a8eff615a745625610",
+  "after": "96994e92cd25ccd5b80bb7733de9f03f692bfbb6dcfc76e63f0a559277d7ec62",
+  "lines_after": 1249
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-pp-strongly-causal/REPORT.json",
+   "old": "l.3196, « convex »: false as soon as S has a boundary component, which l.3182 assumes.",
+   "new": "l.3196, « convex »: false for the Omega that l.3201-3217 construct, as soon as S has a boundary component, which l.3182 assumes. (The sentence « there exists a convex domain », taken alone, is not refuted: the interior of K, when Lambda is not in a plane, is an invariant convex domain, by hand; it is not the Omega of M.)"
+  }
+ ],
+ "report_sha256": {
+  "file": "lean-gx/campaign/T-bbs-s7-pp-strongly-causal/REPORT.json",
+  "before": "ca9fd24c570bbb4cff3029a044b3420c73e0a40808bbe92fd40cb97154c5dc20",
+  "after": "2715e74d19b24ba9efd9fffe9fb75920f6f2b7b78a41147fdefb4ba42e4e9bb7",
+  "note": "fields sha256 and lines of the REPORT to be set to the graduated file by the master"
+ },
+ "master_text": {
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "l.3196, « convex », not used by the proposition: Ω as l.3217 defines it is not convex when there is a boundary component: x ∈ Ω near a point of r(c) and x′ ∈ Ω near one of r₋(c) have −⟨x, x′⟩ < −1, and neither projective segment between them stays in Ω. By hand.",
+    "new": "l.3196–3199, « a convex domain Ω », not used by the proposition: Ω as l.3217 defines it is not convex when S has a boundary component, as l.3182 has it. Proved (GX/BBS/DualDomainCausal.lean, GX.HolonomyPair.SingularSpacetime.exists_neither_segment, omega_convex_false): there are x, x′ ∈ Ω with −⟨x, x′⟩ < −1, found near a point of r(c) and near one of r₋(c), and neither projective segment between them stays in Ω; so Ω is not convex in ℝP³, nor in any affine chart that contains it. By hand: the only geodesic of AdS_{3,+} between them leaves Ω. What holds: Ω is the intersection of AdS_{3,+} with a convex domain of ℝP³, the set of all the points of ℝP³ whose dual plane is disjoint from K, which is not contained in AdS_{3,+} (GX.dualDomain_eq_trace, in the double cover); and in the double cover a geodesic segment, of length < π if it is time-like, is in Ω if its ends are (by hand from this). The words « there exists a convex domain », taken alone, are not contradicted: the interior of K, when Λ is not in a plane, is one (by hand), but it is not the Ω of M. Suggested: « there exists a domain Ω in AdS_{3,+}, the intersection of AdS_{3,+} with a convex domain of ℝP³, invariant under the action of π₁(S), and the quotient M = Ω/π₁(S) is a strongly causal manifold homeomorphic to S × ℝ »; l.3198 prints π₁(Σ) for π₁(S). « Strongly causal » is proved in the same file; « homeomorphic to S × ℝ » is not."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "NOT CERTIFIED: surfaces with cusps, and boundary components that are not compact; M strongly causal and homeomorphic to S × ℝ (l.3198–3199), which the proposition does not state.",
+    "new": "PROVED BESIDE THE PROPOSITION, on the sentence of l.3196–3199 (GX/BBS/DualDomainCausal.lean; GX.CompleteSurfacePair.stronglyCausal, exists_spacetime_stronglyCausal): for every such S, μ_l, μ_r, every M of the proposition is strongly causal, for its future causal curves, and Ω is not convex; the works cited there are not used. NOT CERTIFIED: surfaces with cusps, and boundary components that are not compact; M homeomorphic to S × ℝ (l.3199), which the proposition does not state."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BBS/SurfaceComplete.lean\", ",
+    "new": "extra_lean_files = [\"GX/BBS/SurfaceComplete.lean\", \"GX/BBS/DualDomainCausal.lean\", "
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.adsBTZRay_printed\", \"GX.Pants.nonempty_singularSpacetime_pantsPair\"",
+    "new": "\"GX.adsBTZRay_printed\", \"GX.CompleteSurfacePair.stronglyCausal\", \"GX.CompleteSurfacePair.exists_spacetime_stronglyCausal\", \"GX.HolonomyPair.SingularSpacetime.stronglyCausal\", \"GX.DualDomainData.causality\", \"GX.HolonomyPair.SingularSpacetime.exists_neither_segment\", \"GX.HolonomyPair.SingularSpacetime.omega_convex_false\", \"GX.IsProjConvex\", \"GX.dualDomain_eq_trace\", \"GX.isProjConvex_dualDomain_iff\", \"GX.Pants.nonempty_singularSpacetime_pantsPair\""
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.SurfaceComplete\n",
+    "new": "import GX.BBS.SurfaceComplete\nimport GX.BBS.DualDomainCausal\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/DualDomain.lean",
+    "old": "  opposite of the second, is `(10, 0)`, which is in neither of `Ω`, `−Ω`.\n",
+    "new": "  opposite of the second, is `(10, 0)`, which is in neither of `Ω`, `−Ω`. For every `Ω` of `bbsprop:pp` with a boundary loop, and what\n  holds instead: `GX.BBS.DualDomainCausal`.\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/DualDomain.lean",
+    "old": "that `M` is strongly causal and homeomorphic to `S × ℝ` (l.3198–3199), which\n",
+    "new": "that `M` is strongly causal (l.3198), proved for the `M` of `bbsprop:pp` in\n  `GX.BBS.DualDomainCausal`, and homeomorphic to `S × ℝ` (l.3199), which\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/DualDomainEnds.lean",
+    "old": "`M` strongly causal and homeomorphic to `S × ℝ` (l.3198–3199), which the proposition does not\n",
+    "new": "`M` strongly causal (l.3198), for which see `GX.BBS.DualDomainCausal`, and homeomorphic to `S × ℝ` (l.3199), which the proposition does not\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfaceCyclic.lean",
+    "old": "* **(d)** `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition does not state, are not proved.\n",
+    "new": "* **(d)** `M ≅ S × ℝ` (l.3199), which the proposition does not state, is not proved. `M` strongly causal (l.3198): `GX.BBS.DualDomainCausal`.\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfacePair.lean",
+    "old": "Not proved, here or in `GX.BBS.DualDomainEnds`: `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition\n",
+    "new": "Not proved: `M ≅ S × ℝ` (l.3199). In `GX.BBS.DualDomainCausal`: `M` strongly causal (l.3198). Two properties that the proposition\n"
+   },
+   {
+    "file": "lean-gx/GX/BBS/SurfaceComplete.lean",
+    "old": "`SurfaceCyclic`, with « complete » for « compact ».\n",
+    "new": "`SurfaceCyclic`, with « complete » for « compact ».\n* **(g)** On l.3196–3199, which the proposition does not state: `M` is strongly causal and `Ω` is not convex, `GX.BBS.DualDomainCausal`;\n  `M ≅ S × ℝ` is not proved.\n"
+   }
+  ],
+  "5_kb": [
+   {
+    "kind": "pattern",
+    "title": "A causal curve of X₋₁ on which B₋₁(·, l) > 0, l a null vector, has B₋₁ ≤ 1 between its ends: the explicit section GX.DualCausal.nullLift to ũAdS₃, no path lifting",
+    "body": "GX/BBS/DualDomainCausal.lean, GX.DualCausal. nullLift l q is the lift of q ∈ X₋₁ with its time in ]θ_l − π, θ_l + π[; it is a section of adsCover (adsCover_nullLift) and is continuous where B₋₁(q, l) > 0 (continuousAt_nullLift), which is |θ_q − θ_l| < nullAngle l q (abs_angle_lt_nullAngle). Below l p q, « d ≤ Δθ for the lifts », is transitive, closed (below_of_frequently), holds between the ends of a causal curve of the half-space (below_of_isCurve), gives B₋₁(p, q) ≤ 1 (Below.kPolar_le_one, by the perimeter of a triangle of the sphere, angle_perimeter_le) and is strongly causal (exists_nhds_between). B₋₁ ≤ 1 alone is not transitive: iterate with Below, and pass to B₋₁ at the end."
+   },
+   {
+    "kind": "pattern",
+    "title": "Strong causality of a quotient M = Ω/Γ of a dual domain: causal curves lift by GX.DualCausal.exists_lift_curve, then finitely many γ with B₋₁(a, γ b) ≤ 1 are enough",
+    "body": "GX/BBS/DualDomainCausal.lean. GX.DualDomainData.causality is the Causality of record of M (regularCausality of str), causality_le_iff its curves. exists_lift_curve: mathlib's IsQuotientCoveringMap from IsProperlyDiscontinuous and freeness (isCoveringMap_proj), exists_path_lifts, then IsIso.regClause of the inverse of the local isomorphism of exists_isIso_proj. stronglyCausal_of_finite asks one null vector in Λ and, near any x, z, finitely many γ with B₋₁(a, γ b) ≤ 1; γ ≠ 1 is excluded by x ⪯ γ x ⪯ γ² x ⪯ …. Finiteness: IsTwoSided.finite_kPolar_le, for every bound K, when h_l and h_r are each discrete (GX.IsDiscreteHolonomy; for surfaces IsComplete.finite_bounded): the limits of ρ(γ_n)/(‖A_n‖‖B_n‖) have rank one, v ↦ B(μ, v) ν, and keep the cone of Λ (act, act_vecMulVec, pos_of_rankOne). GX.HolonomyPair.finite_bounded bounds the pair only and is not enough for this proof."
+   },
+   {
+    "kind": "pattern",
+    "title": "« Convex » for a subset of AdS_{3,+} given in the quadric X₋₁: GX.IsProjConvex; a dual domain is convex iff B₋₁ > −1 between its points",
+    "body": "GX/BBS/DualDomainCausal.lean. IsProjConvex S: of the two segments of ℝP³ between the images of two points of S one is in the image of S; projCone S are the vectors over S and −S. It is implied by convexity in an affine chart {φ ≠ 0} that contains S (IsProjConvex.of_convex_chart), so its negation is the strong form. isProjConvex_dualDomain_iff; neither_segment for one pair with B₋₁ ≤ −1; dualDomain_eq_trace, what always holds (the trace of a convex cone). HolonomyPair.SingularSpacetime.exists_sign: two data for one (h_l, h_r) have the same Ω up to x ↦ −x, so a property shown on GX.HolonomyPair.QuadricData passes to every SingularSpacetime."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "No label is marked again; the row's notes get the two sentences. SIZE: one dispatch, 500 to 700 lines [c].",
+    "new": "No label is marked again; the row's notes get the two sentences. SIZE: one dispatch, 500 to 700 lines [c]. RESULT (2026-12-29, GX/BBS/DualDomainCausal.lean, 1249 lines, 0 sorry, standard axioms): the title is proved. GX.HolonomyPair.SingularSpacetime.stronglyCausal, for every spacetime of bbsprop:pp of a pair with both sides discrete, M = N.toDual.Space with its Causality of record (GX.DualDomainData.causality); GX.CompleteSurfacePair.stronglyCausal, exists_spacetime_stronglyCausal for surfaces, discreteness proved. exists_neither_segment, omega_convex_false: Ω is not convex in ℝP³ nor in any affine chart that contains it, one boundary loop being given; dualDomain_eq_trace, isProjConvex_dualDomain_iff say what holds. Instances with no hypothesis: the pair of pants, a one-holed torus with h_l, h_r not conjugate, a surface that is not compact. Not there: M homeomorphic to S × ℝ; the causality of M̂; that each side of a GX.HolonomyPair is discrete (by hand: non-elementary with hyperbolic elements only)."
+   }
+  ],
+  "7_notes": [
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "*Would be refuted* by a surface with (H1) for the pair and not for each side; for complete metrics there is none.\n",
+    "new": "*Would be refuted* by a surface with (H1) for the pair and not for each side; for complete metrics there is none.\n\n**Result, 2026-12-29** (T-bbs-s7-pp-strongly-causal; `GX/BBS/DualDomainCausal.lean`). Both points are theorems, by the route above: `GX.CompleteSurfacePair.stronglyCausal`, `GX.HolonomyPair.SingularSpacetime.exists_neither_segment`. « Convex » fails for the `Ω` of l.3217 as a word on segments of `ℝP³`, in every affine chart that contains `Ω`, and, by hand, on geodesics of `AdS_{3,+}`; `Ω` is the intersection of `AdS_{3,+}` with a convex domain of `ℝP³`, and is convex iff `B > −1` between its points. L.3196 taken alone, « there exists a convex domain », is not contradicted: the interior of `K`, when `Λ` is not in a plane, is one (by hand). (H1) for each side follows by hand from the fields of `GX.HolonomyPair`, a non-elementary group with hyperbolic elements only being discrete. `M` homeomorphic to `S × ℝ` stays unproved.\n"
+   }
+  ],
+  "dec": "none. DEC-349 (i) says that « strongly causal » is not in the proposition and is not certified: it stays true of the row, which certifies the proposition only."
+ },
+ "rehearsal": "On a copy of the hub: every old string found once, before and after the pairs of T-3p1-g0-not-onto/AUDIT-1.json. apply_all.py after both gives the counts it gives at HEAD, for all (170 pairs, 44 files), 179=NO (52), the five other answers in their second form (49), 179=NO 214=NO 216=NO (63). « all » written after, and my pairs applied after « all » written: the same files, byte for byte. ledger_curate.py on the copy, with the graduated file: bbsprop:pp stays bucket A, lean_proved closed, every declaration of the row found; restate.py seed bbs adds no entry, its check holds. The strict docstring edits are inside the headers, which end before character 6500.",
+ "further_round_needed": false,
+ "further_round_reason": "The edits are docstrings and one sentence of the REPORT; no Lean statement or proof was written."
+}

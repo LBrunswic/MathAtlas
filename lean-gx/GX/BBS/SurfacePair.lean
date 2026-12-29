@@ -72,7 +72,7 @@ glued sides, and a chart around a glued side unfolds the sheet `s < 0` by the re
   funnels and without cusp, (H1)–(H4) hold too, and the proposition: `GX.CompleteSurfacePair.exists_spacetime`, in `GX.BBS.SurfaceComplete`.
 * **(d)** « Metric » is an atlas with isometric changes of charts, not a Riemannian tensor; the smooth structure is that of the atlas.
 * **(e)** The instance has `μ_l = μ_r`. That it is a pair of pants (three boundary components) is said by hand.
-* **(f)** Not proved, here or in `GX.BBS.DualDomainEnds`: `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition
+* **(f)** Not proved: `M ≅ S × ℝ` (l.3199). In `GX.BBS.DualDomainCausal`: `M` strongly causal (l.3198). Two properties that the proposition
   does not state. The rays are open, without the vertex that l.3266 gives them.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

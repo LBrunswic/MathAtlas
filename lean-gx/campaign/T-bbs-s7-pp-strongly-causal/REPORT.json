@@ -1,0 +1,121 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-pp-strongly-causal",
+ "files": [
+  "scaffold/GXScaffold/BBS/DualDomainCausal.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "sha256": "9632d6375065bf8cc8ce2e209e175a2c3af50b4e1db872a8eff615a745625610",
+ "lines": 1244,
+ "status": "both sentences of the title proved; no label marked",
+ "checks": [
+  "lake env lean -DwarningAsError=true: clean",
+  "lake build GXScaffold.BBS.DualDomainCausal: rc 0",
+  "graduated copy (GXScaffold -> GX) compiled in mktemp, clean, axioms printed for nine theorems"
+ ],
+ "labels": [],
+ "declarations": {
+  "strongly causal": [
+   "GX.HolonomyPair.SingularSpacetime.stronglyCausal",
+   "GX.DualDomainData.causality",
+   "GX.DualDomainData.causality_le_iff",
+   "GX.DualDomainData.isCausal",
+   "GX.IsDiscreteHolonomy",
+   "GX.HolonomyPair.SingularSpacetime.isTwoSided",
+   "GX.DualCausal.IsTwoSided.stronglyCausal"
+  ],
+  "not convex": [
+   "GX.HolonomyPair.SingularSpacetime.exists_neither_segment",
+   "GX.HolonomyPair.SingularSpacetime.omega_convex_false",
+   "GX.projCone",
+   "GX.IsProjConvex",
+   "GX.IsProjConvex.of_convex_chart",
+   "GX.neither_segment",
+   "GX.HolonomyPair.QuadricData.exists_kPolar_lt"
+  ],
+  "what holds of convex": [
+   "GX.dualDomain_eq_trace",
+   "GX.isProjConvex_dualDomain_iff",
+   "GX.isProjConvex_circle"
+  ],
+  "surfaces": [
+   "GX.CompleteSurfacePair.stronglyCausal",
+   "GX.CompleteSurfacePair.exists_spacetime_stronglyCausal"
+  ],
+  "of general use": [
+   "GX.DualCausal.nullLift",
+   "GX.DualCausal.adsCover_nullLift",
+   "GX.DualCausal.Below.kPolar_le_one",
+   "GX.DualCausal.below_of_isCurve",
+   "GX.DualCausal.exists_nhds_between",
+   "GX.DualCausal.isCoveringMap_proj",
+   "GX.DualCausal.exists_lift_curve",
+   "GX.DualCausal.stronglyCausal_of_finite",
+   "GX.DualCausal.IsTwoSided.finite_kPolar_le",
+   "GX.HolonomyPair.SingularSpacetime.exists_sign",
+   "GX.DualCausal.angle_perimeter_le"
+  ]
+ },
+ "hypotheses": [
+  {
+   "title": "every GX.HolonomyPair such that h_l and h_r are each discrete",
+   "here": "as stated: D, IsDiscreteHolonomy D.hl, IsDiscreteHolonomy D.hr, for EVERY N : D.SingularSpacetime, not for one constructed M"
+  },
+  {
+   "title": "in particular every GX.CompleteSurfacePair",
+   "here": "D with D.hl, D.hr holonomies of the two metrics (IsHolonomy), any index set I in the universe of S; discreteness is proved (IsComplete.finite_bounded)"
+  },
+  {
+   "title": "M is strongly causal",
+   "here": "Causal.Causality.StronglyCausal of str.regularCausality on M = N.toDual.Space, M having no singular point; M is isometric to the regular part of M-hat by N.isom, N.regular. The Causality is unique for its precausality (causality_eq_of_toPrecausality_eq)"
+  },
+  {
+   "title": "Omega as l.3217 defines it",
+   "here": "dualDomain of N.toDual.Lambda in the quadric, a copy of that of AdS_{3,+} (DualDomain.lean, SCOPE (a), by hand); exists_sign: the same for all data up to x -> -x"
+  },
+  {
+   "title": "as soon as there is a boundary component",
+   "here": "one i in I"
+  },
+  {
+   "title": "two points that neither projective segment joins in Omega or -Omega",
+   "here": "exists_neither_segment, with B(x,z) < -1; projCone is the cone over Omega and -Omega"
+  }
+ ],
+ "instances": [
+  "GX.Pants.stronglyCausal_pantsPair: h_l = h_r, two boundary loops of three",
+  "GX.Torus.stronglyCausal_examplePair: h_l, h_r not conjugate, the commutator as boundary loop",
+  "GX.FunnelPants.stronglyCausal_fpants: fpantsPair, a surface that is not compact",
+  "GX.isProjConvex_circle: a dual domain that IS convex, so that the notion refuted is not empty"
+ ],
+ "not_proved": [
+  "M homeomorphic to S x R (l.3199)",
+  "anything on the causality of M-hat with its singular lines",
+  "M not globally hyperbolic: by hand (time-like infinity), the text does not say it is",
+  "that a geodesic segment of X_{-1} is made of the points a x + b z, and that the geodesic segments of AdS_{3,+} are the projective segments inside it: by hand"
+ ],
+ "consumers_need": [
+  "curation row bbsprop:pp: the notes may say that « strongly causal » (l.3198) is proved and « convex » (l.3196) refuted in Lean, in place of « by hand »; homeomorphic to S x R remains out",
+  "SCOPE of GX/BBS/DualDomain.lean (b), GX/BBS/DualDomainEnds.lean and GX/BBS/SurfaceCyclic.lean (d) say that M strongly causal is not in the library: to be updated by the master if wanted, they are frozen for a closer"
+ ],
+ "findings": [
+  "l.3196, « convex »: false for the Omega that l.3201-3217 construct, as soon as S has a boundary component, which l.3182 assumes. (The sentence « there exists a convex domain », taken alone, is not refuted: the interior of K, when Lambda is not in a plane, is an invariant convex domain, by hand; it is not the Omega of M.) Refuted for a segment of RP^3, for every affine chart that contains Omega, and so for geodesics of AdS_{3,+} (the only one between the two points leaves Omega). What is true: Omega is the trace on AdS_{3,+} of a convex domain of RP^3, the interior of the dual of K; and in the double cover a geodesic segment (of length < pi if time-like) with its ends in Omega is in Omega. It is convex iff B > -1 between its points, as when Lambda is a round circle. Suggested wording: « there exists a domain Omega in AdS_{3,+}, the intersection of AdS_{3,+} with a convex domain of RP^3, invariant … ». The proposition does not use it.",
+  "l.3198, « strongly causal »: true, and proved without the works cited.",
+  "l.3198, pi_1(Sigma) for pi_1(S) (already in N74 § 2)."
+ ],
+ "questions": [
+  "The hypothesis « each discrete » is kept, as in the title. By hand it follows from the fields of GX.HolonomyPair: a non-elementary subgroup of PSL(2,R) with only hyperbolic elements is discrete (textbook, e.g. Beardon, The Geometry of Discrete Groups, § 8.3, cited from memory, to be checked). Nothing depends on it for surfaces. Is a proof wanted? I took it as not wanted."
+ ],
+ "kb_proposals": [
+  "A causal curve of the quadric X_{-1} in {B(., l) > 0}, l null, lifts to uAdS_3 by the explicit section GX.DualCausal.nullLift; no path lifting is needed, and B <= 1 between its ends",
+  "Causal curves of a quotient Omega/Gamma lift by GX.DualCausal.exists_lift_curve: mathlib's IsQuotientCoveringMap from gx's IsProperlyDiscontinuous and freeness, then IsIso.regClause of the inverse of the local isomorphism",
+  "A dispatch's pgrep -f \"lake build\" matches the calling shell; use pgrep -x lake and the cwd of the process"
+ ],
+ "notes": "No name starts with not_ or contains Cex. Module docstring under 8000 characters. The probes P2.lean and P2b.lean of the planner were used for the perimeter, the determinant of the limit and the sign (perim, key); both are proved again in the file. The three imports are strict modules."
+}

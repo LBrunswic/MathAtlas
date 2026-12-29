@@ -66,9 +66,11 @@ if `Λ` is not empty and some `ρ γ = −id`, then `Ω` is empty and the statem
 * **« convex » (l.3196) is not claimed, and `Ω` is not convex in the instance**: `(10, (1, (10, 0)))` and
   `(−10, (1, (10, 0)))` are in `Ω`, and neither of the two projective segments between their images is in the image of
   `Ω`: the middle of one is `(0, (1, (10, 0)))`, outside `AdS_{3,+}`; that of the other, from the first point to the
-  opposite of the second, is `(10, 0)`, which is in neither of `Ω`, `−Ω`.
+  opposite of the second, is `(10, 0)`, which is in neither of `Ω`, `−Ω`. For every `Ω` of `bbsprop:pp` with a boundary loop, and what
+  holds instead: `GX.BBS.DualDomainCausal`.
 * **(b) Not here**: that the holonomies of two hyperbolic metrics give such data (`T-bbs-s7-pp-holonomy`); that `Ω` is
-  connected or, outside the instance, not empty; that `M` is strongly causal and homeomorphic to `S × ℝ` (l.3198–3199), which
+  connected or, outside the instance, not empty; that `M` is strongly causal (l.3198), proved for the `M` of `bbsprop:pp` in
+  `GX.BBS.DualDomainCausal`, and homeomorphic to `S × ℝ` (l.3199), which
   `bbsprop:pp` does not state; the rays, the singular lines and the separation conditions (`T-bbs-s7-pp-ends`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal through `GX.BBS.HSModel`.

@@ -69,6 +69,8 @@ the charts have balls of one radius.
 * **(d)** Peripheral loops of the funnels give no singular line, and nothing is asked of their lengths.
 * **(e)** The instance has `μ_l = μ_r`; that its end is a funnel is said by hand, that it is not compact is proved.
 * **(f)** Sections 5 to 7 have the lemmas of `GX.BBS.SurfaceConvex`, `SurfaceHolonomy`, `SurfaceCyclic`, with « complete » for « compact ».
+* **(g)** On l.3196–3199, which the proposition does not state: `M` is strongly causal and `Ω` is not convex, `GX.BBS.DualDomainCausal`;
+  `M ≅ S × ℝ` is not proved.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

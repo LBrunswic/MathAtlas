@@ -65,7 +65,7 @@ which `c_i` keeps.
 * **The rays are open**: l.3266 gives `r(c)` its vertex `p`; with it l.3291–3292 fails at `p` (N74 § 2, by hand).
 * **`I` is what `GX.HolonomyPair` lists**: all the boundary loops, or some of them, or none. The text's `M̂` is for all of them;
   the instance lists two of three.
-* Not here: (H1)–(H4) for surfaces; `M` strongly causal and homeomorphic to `S × ℝ` (l.3198–3199), which the proposition does not
+* Not here: (H1)–(H4) for surfaces; `M` strongly causal (l.3198), for which see `GX.BBS.DualDomainCausal`, and homeomorphic to `S × ℝ` (l.3199), which the proposition does not
   state; `Ω` or `M̂` connected; `K` and its faces; which part of `∂Ω` is `∂₊Ω`. An instance with `h_l`, `h_r`
   not conjugate, `I` the whole boundary of a one-holed torus: `GX.BBS.HolonomyPairTorus`.
 * « Future » is in the frame: `GX.adsBTZWedge_time`; the elements of `G₋₁` keep the time orientation.

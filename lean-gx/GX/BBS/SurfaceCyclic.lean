@@ -61,7 +61,7 @@ the same statement with `A` and `B` exchanged. Then `GX.ThreeArcs.cyclicDet_pos_
   compared on the boundary components only, the proposition is `GX.CompleteSurfacePair.exists_spacetime`, in `GX.BBS.SurfaceComplete`. For opposite orientations the cyclic order is reversed (by hand).
 * **(b)** The extension of `b ∘ a⁻¹` is given at the attracting points only, not as a homeomorphism of the limit sets.
 * **(c)** The instance has `μ_l = μ_r`. For pairs that are not conjugate see `GX.BBS.HolonomyPairTorus`, at the level of the group.
-* **(d)** `M` strongly causal, `M ≅ S × ℝ` (l.3198–3199), which the proposition does not state, are not proved.
+* **(d)** `M ≅ S × ℝ` (l.3199), which the proposition does not state, is not proved. `M` strongly causal (l.3198): `GX.BBS.DualDomainCausal`.
 * **(e)** `Ω` is `{B₋₁(x, λ) > 0 on Λ}` in the quadric `X₋₁`; that it is a copy of the set of l.3217, in `AdS_{3,+} = X₋₁/±1`, is
   argued by hand (`GX.BBS.DualDomain`, SCOPE (a)). The rays are open, without the vertex that l.3266 gives them.
 
