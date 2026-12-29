@@ -1,0 +1,189 @@
+{
+ "target": "T-btz-egezero-pgcd-ppcm",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "independence": "AUDIT-1.json was not read (it was not in the directory). The printed text was read first and the two rows were written as formal statements in the words of l.325, l.1306, l.1321, l.1336, l.1382, l.1401 (my_pgcd, my_ppcm in probes); both follow from the file's theorems, by unfolding.",
+ "labels": [
+  {
+   "label": "btzprop:pgcd",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "notes": "btzprop_pgcd is l.1341-1346: M0, M1, M2 any E_{>=0}-manifolds, i and j BTZ-embeddings (embedding, a.e. morphism, the complement of the image in sing_0), M1 and M2 globally hyperbolic; there is a common sub-BTZ-extension that is maximal in the words of l.1336. No hypothesis added; « M0 globally hyperbolic » dropped. More than printed: globally hyperbolic, equal to the printed union of l.1351, unique up to one equivalence. No mark in the file, as asked."
+  },
+  {
+   "label": "btzprop:ppcm",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "notes": "btzprop_ppcm is l.1415-1419: a globally hyperbolic common over-BTZ-extension, minimal among the globally hyperbolic ones in the two senses, and every one that is minimal in one of the two senses, globally hyperbolic or not, is equivalent to it. printed_ppcm: the quotient of l.1424 is that one, with its topology and its only structure. No hypothesis added; « M0 globally hyperbolic » dropped. No mark in the file, as asked."
+  }
+ ],
+ "readings": [
+  {
+   "about": "globally hyperbolic, l.224 (both rows)",
+   "taken": "causal with compact diamonds, DEC-358",
+   "other_side": "l.224 prints a topological hypersurface met once by every inextendible causal curve; strict Lean has one half, a Cauchy surface as a set",
+   "ruling": "DEC-358 covers it; the notes of both rows must say that they are not certified in the words of l.224: the hypotheses on M1 and M2, and the conclusion on the minimal extension"
+  },
+  {
+   "about": "maximal, l.1336",
+   "taken": "as printed, the greatest one",
+   "other_side": "nothing strictly above; either one among the globally hyperbolic ones only",
+   "ruling": "none needed: the same, isMaximal_tfae"
+  },
+  {
+   "about": "minimal among such extensions, l.1417, not defined in the text (OQ-149)",
+   "taken": "both « a morphism to each » and « nothing strictly below »",
+   "other_side": "« such » may be all, the globally hyperbolic ones, or any class between; the morphisms may be asked over M0 only",
+   "ruling": "none needed: the same. isMinimal_tfae_of_isGH; my_ppcm proves the row for every class K that contains the globally hyperbolic manifolds and with morphisms over M0 only"
+  },
+  {
+   "about": "unique up to equivalence, l.1411, l.1419",
+   "taken": "a bijective morphism, X to Y",
+   "other_side": "the converse direction, or an isomorphism over M0",
+   "ruling": "none needed: Equivalent.symm, and a morphism over M0 is one over M1 and M2"
+  },
+  {
+   "about": "the relation of l.1424 (OQ-148 (a))",
+   "taken": "the equivalence relation it generates",
+   "other_side": "the relation as printed, not reflexive, has no quotient; with equality added it is already an equivalence relation (my_rel in probes)",
+   "ruling": "none needed: one quotient only"
+  },
+  {
+   "about": "phi_M of l.1351 (OQ-146 (a)) and which union is M1 ^ M2 (OQ-146 (b))",
+   "taken": "phi_M defined on the open set itself; the union over the globally hyperbolic domains",
+   "other_side": "the union over all domains",
+   "ruling": "none needed: range_eq_printedInf"
+  },
+  {
+   "about": "manifolds connected or not",
+   "taken": "not asked, as l.261",
+   "other_side": "manifolds connected by convention",
+   "ruling": "none needed: M0 is dense in every manifold compared, so if M0 is connected all are, the maximal and the minimal ones too, and the same proofs give the row for connected manifolds"
+  },
+  {
+   "about": "M0 globally hyperbolic, printed in both rows",
+   "taken": "dropped",
+   "other_side": "none, the Lean is stronger",
+   "ruling": "generality, DEC-213"
+  }
+ ],
+ "questions_after": "OQ-146 (a), (b), OQ-148 and OQ-149 have no more effect on the two rows. OQ-146 (c) is about btzprop:reg_complete and has to stay open: do not close the row OQ-146 as a whole. No question for the author. No new DEC is needed for the mathematics.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "copy renamed GXScaffold -> GX, lake env lean -DwarningAsError=true from lean-gx, before and after lean_edits; no `sorry` in the code, the word is twice in the header"
+ },
+ "instance": "exists_instance meets all the hypotheses at once: M0, M1, M2 globally hyperbolic, M0 with massive points, M1 and M2 not comparable, the maximal and minimal extensions different from the given ones. The manifolds are not connected and M0 has no BTZ point; the file says the first.",
+ "separation_attempts": "Tried, with no object on which the two statements differ: M0 empty (then M1 is empty, its image being dense); alpha = 2 pi (no singular point); universes (probe_univ: any two); disconnected manifolds; classes of comparison between « globally hyperbolic » and « all ». Open embedding against embedding in the definition of the types is DEC-350, not of these rows.",
+ "scope": "ok: git status shows this file and its campaign directory; the other new files are of other targets, roadmap.toml is the loop's",
+ "docstring_contract": "checklist and SCOPE present, true after lean_edits; header ends before character 8000; no public name starts with not_; no clash in GX",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean:70",
+   "what": "l.224 asks a topological hypersurface. exists_isCauchySurface gives a set S met once by every inextendible causal curve; the header says « gives one ». DEC-358 says « as a set ».",
+   "fix": "lean_edits 1"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean:371",
+   "what": "« whatever the universes in the two definitions »: the statement has the same z on the two sides. With two universes it is true (probe_univ), but not stated.",
+   "fix": "lean_edits 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean:69",
+   "what": "the equivalence relation generated can be said: equality or ~, since a and b are injective.",
+   "fix": "lean_edits 2, optional"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean:67",
+   "what": "C is defined at l.1429, not l.1430.",
+   "fix": "lean_edits 3"
+  },
+  {
+   "severity": "minor",
+   "where": "papers/btz/certificate/curation.toml: btzprop:pgcd, paper_findings 3 and 5",
+   "what": "not the closer's. The third finding still says « dom GH is the one sorry […] Not refuted: I believe it holds », which the fifth contradicts: it is proved since 2026-11-27. Both cite l.1376, the sentence is at l.1377.",
+   "fix": "curation_edits, before the row is marked"
+  }
+ ],
+ "text_findings": [
+  {
+   "where": "BTZ_1.tex l.1429, l.1509-1510",
+   "kind": "a step left out, not an error",
+   "what": "l.1429 announces that phi extends injectively to C, and l.1509-1510 uses an embedding of (M1^M2) u C into M2, but the injectivity of the extension is never proved. It is true: the extension is an a.e. morphism, injective on the regular points, hence an open embedding (GX.EGeZeroExtensions.isOpenEmbedding_of_injOn_reg)."
+  },
+  {
+   "where": "BTZ_1.tex l.1415",
+   "kind": "word",
+   "what": "« Pushforward of two BTZ-extensions »: the object is a pushout (amalgamated sum). M1 v M2 has one morphism, only, to every common over-extension (Covers.exists_isMorphism, IsMorphism.unique)."
+  },
+  {
+   "where": "BTZ_1.tex l.1415-1419, l.1422-1520",
+   "kind": "confirmed",
+   "what": "« minimal » is not defined, and the proof proves neither minimality nor uniqueness. Both are true."
+  },
+  {
+   "where": "BTZ_1.tex l.1377, l.1424, l.1430, l.1344",
+   "kind": "confirmed",
+   "what": "the findings of REPORT.json and of the curation hold: maximal is true but not by construction; the relation is not reflexive; C != empty should be C = empty; the statement of l.1344 does not say that M1^M2 is globally hyperbolic. Neither proposition is false as printed."
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean",
+   "old": "* l.224 defines « globally hyperbolic » by a Cauchy surface. The form used here gives one (`GX.EGeZeroCausality.exists_isCauchySurface`); the converse is\n  in the scaffold of lean-causal, with no `sorry`.",
+   "new": "* l.224 defines « globally hyperbolic » by a topological hypersurface. The form used here gives a Cauchy surface, as a set\n  (`GX.EGeZeroCausality.exists_isCauchySurface`); that it can be taken a hypersurface, and the converse, are in the scaffold of lean-causal, with no `sorry`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean",
+   "old": "* The relation of l.1424 is not reflexive; the quotient is by the equivalence relation it generates.",
+   "new": "* The relation of l.1424 is not reflexive; the quotient is by the equivalence relation it generates, which is `x = y` or `x ∼ y` (`φ` is injective)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean",
+   "old": "(the set `C`, l.1430–1511;",
+   "new": "(the set `C`, l.1429–1511;"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean",
+   "old": "is « maximal » as printed at l.1336, always**, whatever the universes in the two definitions. -/",
+   "new": "is « maximal » as printed at l.1336, always**, whatever the universe `z` of the manifolds compared. -/"
+  }
+ ],
+ "sha256": {
+  "before": "0e75f5762a127f9ffc4ab466f61bc4fb6b57ce0351b16e61a39b1a97139ada7f",
+  "after": "adbbeb469d24dd02de68a16a068773369a4ca97fb76f9950356ab98f5923166e"
+ },
+ "report_edits": [],
+ "curation_edits": [
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": ", and dom GH is the one sorry (globallyHyperbolicOn_dom). Not refuted: I believe it holds under the paper's hypotheses, by an extension of φ along BTZ lines that the proof does not give.",
+   "new": ". That dom is GH is true, and proved (globallyHyperbolicOn_dom), by the argument of the third bullet of prop:ppcm (l.1497–1504), which the text gives later."
+  },
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "BTZ_1.tex l.1376: « By construction, M1∧M2 is maximal » is a gap.",
+   "new": "BTZ_1.tex l.1377: « By construction, M1∧M2 is maximal » is a gap."
+  },
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "BTZ_1.tex:1376 « By construction, M1 ∧ M2 is maximal »",
+   "new": "BTZ_1.tex:1377 « By construction, M1 ∧ M2 is maximal »"
+  }
+ ],
+ "probes": {
+  "how": "text inserted before the end of namespace GX.EGeZeroExtensions.PgcdPpcm, with `universe ... x` added; compiled, standard axioms, only linter warnings",
+  "code": "/-- cross-universe -/\ntheorem probe_univ {M₀ : EGeZeroMfd.{u}} {E₁ : BTZExtension.{u, v} M₀} {E₂ : BTZExtension.{u, w} M₀} {X : CommonSub.{u, v, w, y} E₁ E₂} :\n    CommonSub.IsMaximal.{u, v, w, y, z} X ↔ IsOrderMaximal.{u, v, w, y, x} X := by\n  rw [← isMaximal_iff_isOrderMaximal]\n  have key : ∀ {a b : Unit}, CommonSub.IsMaximal.{u, v, w, y, z} X → CommonSub.IsMaximal.{u, v, w, y, x} X := fun h =>\n    CommonSub.isMaximal_iff.2 fun Z => by\n      obtain ⟨Z', ψ, hψ, -⟩ := sub_exists_copy.{u, v, w, x, z} Z\n      obtain ⟨θ, hθ, -⟩ := h Z'\n      exact ⟨_, hθ.comp hψ⟩\n  refine ⟨key (a := ()) (b := ()), fun h => CommonSub.isMaximal_iff.2 fun Z => ?_⟩\n  obtain ⟨Z', ψ, hψ, -⟩ := sub_exists_copy.{u, v, w, z, x} Z\n  obtain ⟨θ, hθ, -⟩ := h Z'\n  exact ⟨_, hθ.comp hψ⟩\n\n/-- l.325, l.1264 word for word -/\ndef BE (M : EGeZeroMfd.{u}) (N : EGeZeroMfd.{v}) (ι : M → N) : Prop :=\n  IsEmbedding ι ∧ IsAEMorphism 𝐆 𝐗 ι ∧ ∀ y : N, y ∉ range ι → y ∈ Sing 𝐆 𝐗 N ∧ BTZType.HasType 0 y\n\ntheorem be_iff {M : EGeZeroMfd.{u}} {N : EGeZeroMfd.{v}} {ι : M → N} : BE M N ι ↔ IsBTZEmbedding ι :=\n  ⟨fun h => ⟨h.1, h.2.1, fun y hy => h.2.2 y hy⟩, fun h => ⟨h.1, h.2, fun y hy => h.3 hy⟩⟩\n\n/-- my pgcd -/\ntheorem my_pgcd (M₀ M₁ M₂ : EGeZeroMfd.{u}) (i : M₀ → M₁) (j : M₀ → M₂) (hi : BE M₀ M₁ i) (hj : BE M₀ M₂ j)\n    (_ : IsGH M₀) (h₁ : IsGH M₁) (h₂ : IsGH M₂) :\n    ∃ (M : EGeZeroMfd.{u}) (k : M₀ → M) (a : M → M₁) (b : M → M₂), BE M₀ M k ∧ BE M M₁ a ∧ BE M M₂ b ∧ a ∘ k = i ∧ b ∘ k = j ∧\n      ∀ (M' : EGeZeroMfd.{u}) (k' : M₀ → M') (a' : M' → M₁) (b' : M' → M₂), BE M₀ M' k' → BE M' M₁ a' → BE M' M₂ b' → a' ∘ k' = i → b' ∘ k' = j →\n        ∃ φ : M' → M, IsAEMorphism 𝐆 𝐗 φ ∧ a ∘ φ = a' ∧ b ∘ φ = b' ∧ Injective φ := by\n  obtain ⟨X, hX, -⟩ := btzprop_pgcd.{u, u, u, u, u} (E₁ := ⟨M₁, i, be_iff.1 hi⟩) (E₂ := ⟨M₂, j, be_iff.1 hj⟩) h₁ h₂\n  refine ⟨X.E.N, X.E.ι, X.a, X.b, be_iff.2 X.E.isBTZ, be_iff.2 X.ha, be_iff.2 X.hb, X.comm₁, X.comm₂, fun M' k' a' b' hk ha hb h1 h2 => ?_⟩\n  obtain ⟨φ, ⟨h3, h4, h5⟩, h6⟩ := hX ⟨⟨M', k', be_iff.1 hk⟩, a', b', be_iff.1 ha, be_iff.1 hb, h1, h2⟩\n  exact ⟨φ, h3, h4, h5, h6⟩\n\n/-- my ppcm : « minimal » relative to any class `K` of manifolds that contains the globally hyperbolic ones, morphisms being over `M₀` only -/\ntheorem my_ppcm (M₀ M₁ M₂ : EGeZeroMfd.{u}) (i : M₀ → M₁) (j : M₀ → M₂) (hi : BE M₀ M₁ i) (hj : BE M₀ M₂ j)\n    (_ : IsGH M₀) (h₁ : IsGH M₁) (h₂ : IsGH M₂) (K : EGeZeroMfd.{u} → Prop) (hK : ∀ M, IsGH M → K M) :\n    ∃ X : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩, IsGH X.N ∧\n      (∀ Y : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩, K Y.N →\n        ∃ φ : X.N → Y.N, IsAEMorphism 𝐆 𝐗 φ ∧ φ ∘ X.a ∘ i = Y.a ∘ i ∧ Injective φ) ∧\n      ∀ Y : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩, K Y.N →\n        ((∀ Z : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩, K Z.N →\n          ∃ φ : Y.N → Z.N, IsAEMorphism 𝐆 𝐗 φ ∧ φ ∘ Y.a ∘ i = Z.a ∘ i) ∨\n         (∀ (Z : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩) (φ : Z.N → Y.N), K Z.N →\n          IsAEMorphism 𝐆 𝐗 φ → φ ∘ Z.a ∘ i = Y.a ∘ i → Surjective φ)) → X.Equivalent Y := by\n  -- over `M₀` is over `M₁` and `M₂`\n  have key : ∀ (Y Z : CommonOver.{u, u, u, u} (⟨M₁, i, be_iff.1 hi⟩ : BTZExtension M₀) ⟨M₂, j, be_iff.1 hj⟩) (φ : Y.N → Z.N), IsAEMorphism 𝐆 𝐗 φ →\n      φ ∘ Y.a ∘ i = Z.a ∘ i → Y.IsMorphism Z φ := fun Y Z φ h h' => by\n    refine ⟨h, (be_iff.1 hi).ext (h.continuous.comp Y.ha.continuous) Z.ha.continuous h',\n      (be_iff.1 hj).ext (h.continuous.comp Y.hb.continuous) Z.hb.continuous ?_⟩\n    have h1 : Y.a ∘ i = Y.b ∘ j := Y.comm\n    have h2 : Z.a ∘ i = Z.b ∘ j := Z.comm\n    rw [comp_assoc, ← h1, h', h2]\n  obtain ⟨X, hG, hX, -, hu⟩ := btzprop_ppcm.{u, u, u, u, u} (E₁ := ⟨M₁, i, be_iff.1 hi⟩) (E₂ := ⟨M₂, j, be_iff.1 hj⟩) h₁ h₂\n  have hX' := ((isMinimal_tfae_of_isGH.{u, u, u, u, u} h₁ h₂ X).out 0 2).2 hX\n  refine ⟨X, hG, fun Y _ => ?_, fun Y _ hY => ?_⟩\n  · obtain ⟨φ, h, h'⟩ := hX' Y\n    exact ⟨φ, h.1, by rw [← comp_assoc, h.2.1], h'⟩\n  · have : ∃ φ, X.IsMorphism Y φ ∧ Bijective φ := by\n      refine (hu Y ?_).exists\n      rcases hY with h | h\n      · exact Or.inl fun Z hZ => by\n          obtain ⟨φ, h1, h2⟩ := h Z (hK _ hZ)\n          exact ⟨φ, key _ _ _ h1 h2, (key _ _ _ h1 h2).isBTZEmbedding.injective⟩\n      · exact Or.inr fun Z φ hZ hφ => ⟨hφ.isBTZEmbedding.injective, h Z φ (hK _ hZ) hφ.1 (by rw [← comp_assoc, hφ.2.1])⟩\n    exact this\n\n/-- the relation of l.1424, made reflexive, is an equivalence relation: one quotient only -/\ntheorem my_rel {M₀ : EGeZeroMfd.{u}} {E₁ : BTZExtension.{u, v} M₀} {E₂ : BTZExtension.{u, w} M₀} (X : CommonSub.{u, v, w, y} E₁ E₂) :\n    Equivalence fun s t => s = t ∨ glueRel X s t := by\n  refine ⟨fun _ => .inl rfl, ?_, ?_⟩\n  · rintro s t (h | ⟨q, h⟩)\n    exacts [.inl h.symm, .inr ⟨q, h.symm⟩]\n  · rintro s t r (rfl | ⟨q, ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩⟩) (rfl | ⟨q', ⟨h, h'⟩ | ⟨h, h'⟩⟩)\n    all_goals first\n      | exact .inl rfl\n      | (right; exact ⟨_, by tauto⟩)\n      | (simp at h; done)\n      | (simp at h'; done)\n      | (left; subst h; have := X.hb.injective (Sum.inr.inj h'); subst this; rfl)\n      | (left; subst h'; have := X.ha.injective (Sum.inl.inj h); subst this; rfl)\n      | exact .inr ⟨q', .inl ⟨h, h'⟩⟩\n      | exact .inr ⟨q', .inr ⟨h, h'⟩⟩\n      | exact .inr ⟨q, .inl ⟨rfl, rfl⟩⟩\n      | exact .inr ⟨q, .inr ⟨rfl, rfl⟩⟩\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "the edits are of prose only and the edited copy compiles"
+}

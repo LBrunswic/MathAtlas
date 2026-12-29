@@ -1,0 +1,287 @@
+{
+ "target": "T-btz-egezero-pgcd-ppcm",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "summary": "The two rows are the printed statements, for every E_{≥0}-manifold, connected or not, with M₀ not asked globally hyperbolic and more in the conclusions. Both: A, DELEGABLE. OQ-148 and OQ-149, and (a) and (b) of OQ-146, have no effect or no object, by theorems of the file; one DEC row closes them. Nothing remains for the author. No edit of the Lean file; the strict docstrings and the findings of the two rows that are out of date are corrected in master_text and if_certified.",
+ "labels": [
+  {
+   "label": "btzprop:pgcd",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, with DEC-NNN",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Word for word. « Let M₀ be a E_{≥0}-manifold, M₀ → M₁, M₀ → M₂ two BTZ-extensions »: EGeZeroMfd (l.261, l.273), BTZExtension (l.325), three universes. « If M₀, M₁ and M₂ are globally hyperbolic »: IsGH of M₁ and M₂; M₀ dropped, so the Lean is stronger. « There exists a maximal common sub-BTZ-extension »: CommonSub, two triangles; IsMaximal is l.1336, « for all M′ an injective morphism M′ → M ». IsGH is (causality M).GloballyHyperbolic, causality M chosen, but unique (isGH_iff), so nothing hides there: DEC-358. The clauses added are true to the proof: IsGH of X; printedInf is l.1351 with every condition (open, globally hyperbolic, contains i(M₀), a BTZ-embedding defined on it, equal to j ∘ i⁻¹ on i(M₀)). isMaximal_tfae: X itself is not assumed globally hyperbolic, so the equivalences are not helped by a hypothesis. Degenerate cases: M₀ empty gives M₁, M₂ empty, reg being dense; M₁ or M₂ = M₀ gives M₀. Vacuity: exists_instance."
+  },
+  {
+   "label": "btzprop:ppcm",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, with DEC-NNN",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "« Globally hyperbolic over-BTZ-extension common to M₁ and M₂ »: CommonOver, a ∘ i = b ∘ j, with IsGH. « Minimal among such extensions »: IsMinimalGH and IsOrderMinimalGH, both given; « such » as « globally hyperbolic » or as all is the same (isMinimal_tfae_of_isGH). « Unique up to equivalence »: for each other one minimal in one sense or the other there is one bijective morphism (l.1411), in any universe. The other minimal one is not asked globally hyperbolic: it is, by the theorem. The minimal one exists in every universe y, the test in every universe z. printed_ppcm: glueRel is l.1424, x ∈ M₁ ∧ M₂ and φ(x) = y or the converse, Quot is the quotient by the relation generated, with the quotient topology; X.b is the printed φ (range_eq_printedInf); T2, second countable, structure, types ≥ 0, π₁ and π₂ BTZ-embeddings, the square, IsGH and IsMinimal are for this one structure; the uniqueness uses π₁ only, so it is stronger than what the docstring says. Not proved for E_{≥0}: the steps l.1428–1511, disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the scaffold file and on the copy renamed by the graduation rules (identical to it), and on the copy with the two marks; #print axioms on 14 declarations",
+  "header_end": 5355,
+  "names": "no clash; no public name starts with not_",
+  "no_lake_build": "not run, by the rules of the round"
+ },
+ "scope": "git status: the file and the campaign directory of this target only; the other untracked files are those of T-btz-extension-causality and of a third target, EGeZeroAbsMax; roadmap.toml is the master’s.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "papers/btz/certificate/curation.toml, rows btzprop:pgcd and btzprop:ppcm",
+   "what": "Findings out of date, not the closer’s: « dom GH is the one sorry […] I believe it holds » and « tagged sorry », both proved since.",
+   "fix": "if_certified, the pairs of the two rows"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/GX/BTZ/EGeZeroExtensions.lean, SCOPE; Pgcd.lean l.7, Ppcm.lean l.7, PpcmHausdorff.lean l.7",
+   "what": "With this file, « not proved here » and « T-btz-scope » (withdrawn) are out of date.",
+   "fix": "master_text, 4_strict_docstrings"
+  },
+  {
+   "severity": "minor",
+   "where": "reports/atlas/hub.toml, papers btz, open; and the lines « T-btz-scope » of other strict files",
+   "what": "« Most anchored rows are E₀-only […] (T-btz-scope, the author’s) »: the target is dropped. Not this target’s; no pair given, the sentence belongs to whoever counts the rows after the merge.",
+   "fix": "master"
+  }
+ ],
+ "route_M0": {
+  "question": "M₀ not globally hyperbolic: is « the maximal BTZ-extension of reg_{>0}(M₀) » right?",
+  "answer": "Yes. M₀ → M₁ omits BTZ points only and keeps types, so reg_{>0}(M₀) → M₁ is a BTZ-embedding onto reg_{>0}(M₁), globally hyperbolic since M₁ is (isGH_regPos). btz_ext_nonneg is applied to R = reg_{>0}(M₀) and to copies of M₁, M₂, never to M₀. The two maps M₀ → E agree on R, which is dense in M₀, so on M₀. The maximal extension of M_i is maximal over R as « maximal » there is « every globally hyperbolic BTZ-extension is onto » (DEC-362), a property of the target alone. The case is not empty: probe_M0."
+ },
+ "probe_M0": {
+  "imports": "the graduated copy",
+  "result": "compiles, standard axioms: M₀ = N less one BTZ point is not globally hyperbolic, M₁ = M₂ = N is, and btzprop_ppcm applies",
+  "text": "/-- `M₀ = N ∖ {t}`, `t` a BTZ point, is not globally hyperbolic, `M₁ = M₂ = N` is, and the two propositions apply. -/\ntheorem probe_M0_no_gh {N : EGeZeroMfd.{u}} (hG : IsGH N) {t : N} (ht : t ∈ singType N 0) :\n    ∃ (M₀ : EGeZeroMfd.{u}) (E : BTZExtension.{u, u} M₀), ¬ IsGH M₀ ∧ IsGH E.N ∧ ∃ X : CommonOver.{u, u, u, u} E E, IsGH X.N ∧\n      IsMinimalGH.{u, u, u, u, z} X := by\n  let W : Opens N := ⟨{t}ᶜ, isOpen_compl_singleton⟩\n  have hv : IsBTZEmbedding (Subtype.val : N.opens W → N) := (isBTZEmbedding_val_iff W).2 (by\n    show ({t}ᶜ : Set N)ᶜ ⊆ _; rw [compl_compl]; rintro _ rfl; exact ht)\n  let E : BTZExtension.{u, u} (N.opens W) := ⟨N, _, hv⟩\n  refine ⟨N.opens W, E, fun h => ?_, hG, ?_⟩\n  · obtain ⟨⟨q, -, hq⟩, -⟩ := (singularFlatAxioms N).singularPastAt t ht\n    obtain ⟨⟨m, hm⟩, h'⟩ := mem_range_of_le hv h (a := ⟨q 0, (hq 0).2⟩) (hq 0).1\n    exact hm h'\n  · obtain ⟨X, h1, h2, -⟩ := btzprop_ppcm.{u, u, u, u, z} (E₁ := E) (E₂ := E) hG hG\n    exact ⟨X, h1, h2⟩\n\ntheorem probe_inst : ∃ (M₀ : EGeZeroMfd.{0}) (E : BTZExtension.{0, 0} M₀), ¬ IsGH M₀ ∧ IsGH E.N := by\n  obtain ⟨N, t, -, hG, h, -⟩ := exists_two_lines (α := 1) one_pos (by nlinarith [Real.pi_gt_three])\n  obtain ⟨M, E, h1, h2, -⟩ := probe_M0_no_gh.{0, 0} hG h\n  exact ⟨M, E, h1, h2⟩\n#print axioms probe_M0_no_gh\n#print axioms probe_inst\n"
+ },
+ "probe_224": {
+  "imports": [
+   "the text of the file",
+   "CausalScaffold.SingularBTZMaximalPaper"
+  ],
+  "on": "lean-causal in the hub in place of the pin of lean-gx",
+  "result": "compiles, standard axioms: the two propositions with « a set that each inextendible causal curve meets exactly once » in place of compact diamonds, for M₁, M₂, the extensions found, and those compared for « minimal » and « unique »",
+  "text": "namespace GX.EGeZeroExtensions.PgcdPpcm\nopen Set Filter Topology Function TopologicalSpace IsomFamily SingSubmanifold\nattribute [local instance] btzE0Structure\nattribute [local instance] EGeZeroBridge.causalStr\nuniverse u v w y z\n/-- `GH` of l.224: a set that every inextendible causal curve meets exactly once. -/\ndef GH224 (M : EGeZeroMfd.{u}) : Prop := ∃ S : Set M, (causality M).IsCauchySurface S\ntheorem gh224 (M : EGeZeroMfd.{u}) : IsGH M ↔ GH224 M := by\n  obtain ⟨h1, h2, h3, h4, h5⟩ := EGeZeroBridge.isSpacetime_iff.1 (isSpacetime_causality M)\n  exact Causal.SingularBTZMaximalPaper.gh_iff h5\nvariable {M₀ : EGeZeroMfd.{u}} {E₁ : BTZExtension.{u, v} M₀} {E₂ : BTZExtension.{u, w} M₀}\ntheorem pgcd224 (h₁ : GH224 E₁.N) (h₂ : GH224 E₂.N) : ∃ X : CommonSub.{u, v, w, v} E₁ E₂, CommonSub.IsMaximal.{u, v, w, v, z} X ∧ GH224 X.E.N := by\n  obtain ⟨X, hX, hG, -⟩ := btzprop_pgcd.{u, v, w, v, z} ((gh224 _).2 h₁) ((gh224 _).2 h₂)\n  exact ⟨X, hX, (gh224 _).1 hG⟩\n/-- « minimal » among those of l.224, uniqueness too. -/\ntheorem ppcm224 (h₁ : GH224 E₁.N) (h₂ : GH224 E₂.N) : ∃ X : CommonOver.{u, v, w, y} E₁ E₂, GH224 X.N ∧\n    (∀ Y : CommonOver.{u, v, w, z} E₁ E₂, GH224 Y.N → ∃ φ, X.IsMorphism Y φ ∧ Injective φ) ∧\n    ∀ Y : CommonOver.{u, v, w, z} E₁ E₂, (∀ Z : CommonOver.{u, v, w, z} E₁ E₂, GH224 Z.N → ∃ φ, Y.IsMorphism Z φ ∧ Injective φ) → X.Equivalent Y := by\n  obtain ⟨X, hG, hm, -, hu⟩ := btzprop_ppcm.{u, v, w, y, z} ((gh224 _).2 h₁) ((gh224 _).2 h₂)\n  exact ⟨X, (gh224 _).1 hG, fun Y hY => hm Y ((gh224 _).2 hY), fun Y hY => (hu Y (.inl fun Z hZ => hY Z ((gh224 _).1 hZ))).exists⟩\n#print axioms pgcd224\n#print axioms ppcm224\nend GX.EGeZeroExtensions.PgcdPpcm\n"
+ },
+ "open_questions": {
+  "OQ-146": "(a) no object: φ is taken as printed, on the open set. (b) no effect: range_eq_printedInf. (c) is about the spears in the proof of btzprop:reg_complete: stays open.",
+  "OQ-148": "(a) nothing to choose, « the quotient by ∼ » has one sense; the result is proved for it, printed_ppcm. (b), (c): the printed proof. (d): not asked any more. Closed.",
+  "OQ-149": "no effect: isMinimal_tfae_of_isGH, uniqueness under each. Closed.",
+  "for_the_author": "nothing. For the text, as findings only: define « minimal » (l.1417), add « globally hyperbolic » to l.1344, C = ∅ at l.1430, i(M₀) at l.1439, an argument at l.1377."
+ },
+ "other_rows": "btzdef:maximal_common_sub_btz_extension: one sentence of its notes gains by the file (2_curation). btzcor:common_reg, btzthm:BTZ_ext and MaxExtension.lean, CommonReg.lean name GX.Ppcm.btz_ppcm for E₀-manifolds, M₁ connected: still true. No other row cites the E₀ files Pgcd and Ppcm.",
+ "consumers": "T-btz-common-reg-printed: a shorter route (6_roadmap). T-btz-max-extension-rows is done and names this target only as served. T-btz-egezero-extension-hausdorff, l.941, has other hypotheses (M₂ not a BTZ-extension): isGH_of_cover and exists_commonOver do not serve it.",
+ "hand_claims_checked": "the lines cited (l.1336, 1344, 1351, 1365–1375, 1415–1419, 1424, 1428–1511, 1512–1518, 1528, 1534) and the quotations; « in E₀ the past of a BTZ point is a closed half-line »; « in Lean its proof is another one » (MaxExtensionGeZero.lean imports neither Pgcd, Ppcm nor this file, transitively); « the first two are, always »: isMaximal_iff_isOrderMaximal has no hypothesis.",
+ "lean_edits": [],
+ "report_edits": [],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean": {
+   "before": "0e75f5762a127f9ffc4ab466f61bc4fb6b57ce0351b16e61a39b1a97139ada7f",
+   "after": "0e75f5762a127f9ffc4ab466f61bc4fb6b57ce0351b16e61a39b1a97139ada7f"
+  }
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. DATE is the day, DEC-NNN the number. Rehearsed after master_text and if_certified of AUDIT-1 of T-btz-extension-causality, and alone. Nothing of this target touches its files or strings.",
+  "1_file": "git mv lean-gx/scaffold/GXScaffold/BTZ/EGeZeroPgcdPpcm.lean lean-gx/GX/BTZ/EGeZeroPgcdPpcm.lean; the graduation rules change nothing in it",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "That a maximal one exists is btzprop:pgcd, not part of the definition; it is proved when M₁ and M₂ have a common over-extension, and is then their intersection (CommonOver.exists_isMaximal).",
+    "new": "That a maximal one exists is not part of the definition; it always does, for any two BTZ-extensions (GX.EGeZeroExtensions.PgcdPpcm.exists_isMaximal, GX/BTZ/EGeZeroPgcdPpcm.lean), so that the two senses are always the same; in a common over-extension it is the intersection (CommonOver.exists_isMaximal)."
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BTZ.MaxExtensionGeZero\n",
+    "new": "import GX.BTZ.MaxExtensionGeZero\nimport GX.BTZ.EGeZeroPgcdPpcm\n"
+   }
+  ],
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroExtensions.lean",
+    "old": "the same as soon as a greatest one exists (`IsMaximal.of_bijective`). That one exists is `btzprop:pgcd` (l.1341, printed for\n  globally hyperbolic manifolds), not proved here.",
+    "new": "the same as soon as a greatest one exists (`IsMaximal.of_bijective`). One always exists, global hyperbolicity or not:\n  `GX/BTZ/EGeZeroPgcdPpcm.lean` (`exists_isMaximal`), with `btzprop:pgcd` (l.1341)."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroExtensions.lean",
+    "old": "is not defined in the text, nor here.",
+    "new": "is not defined in the text, nor here; its senses are in `GX/BTZ/EGeZeroPgcdPpcm.lean`, and are the same."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/Pgcd.lean",
+    "old": "The row is\nnot marked: it is stated for `𝔼₀`-manifolds only (T-btz-scope). **0 `sorry`**",
+    "new": "The row is\nnot marked here: this file is for `𝔼₀`-manifolds, by the printed route. As printed, for every\n`𝔼_{≥0}`-manifold and by another proof, it is in `GX/BTZ/EGeZeroPgcdPpcm.lean`. **0 `sorry`**"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/PpcmHausdorff.lean",
+    "old": "The row is not marked: this file proves the Hausdorff half of\nthe proof (its first four bullets, l.1432–1511), for `𝔼₀`-manifolds only (T-btz-scope); the",
+    "new": "The row is not marked here: this file proves the Hausdorff half of\nthe proof (its first four bullets, l.1432–1511), for `𝔼₀`-manifolds; as printed, for every\n`𝔼_{≥0}`-manifold and by another proof, the row is in `GX/BTZ/EGeZeroPgcdPpcm.lean`; the"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/Ppcm.lean",
+    "old": "The row is not marked: `𝔼₀`-manifolds only (T-btz-scope), and `M₁` connected is added (as in\n`GX.PpcmHausdorff`, whose Hausdorff theorem this file assembles).",
+    "new": "The row is not marked here: `𝔼₀`-manifolds only, and `M₁` connected is added (as in\n`GX.PpcmHausdorff`, whose Hausdorff theorem this file assembles). As printed, for every\n`𝔼_{≥0}`-manifold and by another proof, it is in `GX/BTZ/EGeZeroPgcdPpcm.lean`."
+   }
+  ],
+  "4_note": "docstrings only, but these four files and all that import them are built again. The two pairs on EGeZeroExtensions.lean correct a sentence that is out of date; the three others are optional.",
+  "5_kb": {
+   "title": "Global hyperbolicity of an EGeZeroMfd, its copies in every universe, common sub- and over-extensions: GX.EGeZeroExtensions.PgcdPpcm (IsGH, isGH_iff, mem_range_of_le, isGH_of_cover, exists_commonOver, exists_copy)",
+   "kind": "pattern",
+   "body": "GX/BTZ/EGeZeroPgcdPpcm.lean, namespace GX.EGeZeroExtensions.PgcdPpcm. (1) IsGH M, with isGH_iff: the same as C.GloballyHyperbolic for any C with EGeZeroBridge.IsSpacetime C, so no Causality is carried in the statements; isGH_iff_range, isGH_opens_iff for open subsets, isGH_iff_of_bijective. (2) mem_range_of_le: the image of a globally hyperbolic M by a BTZ-embedding is a future set, nothing asked of the target; hence isGH_of_cover, a manifold that is the union of two such images is globally hyperbolic. (3) exists_commonOver: two globally hyperbolic BTZ-extensions of one M₀ embed in one globally hyperbolic manifold over M₀; M₀ need not be globally hyperbolic, since the maximal extension taken is that of reg_{>0}(M₀) (isGH_regPos). (4) exists_copy: every EGeZeroMfd has an isomorphic copy in every universe, its points being coded by the sets of a countable basis; so prove an existence theorem in one universe and carry it. isAEMorphism_of_comp: φ is an a.e. morphism when φ ∘ k is one, k an open embedding whose image contains reg. (5) isMaximal_tfae, isMinimal_tfae_of_isGH: the senses of « maximal » and « minimal » are the same; Covers, the union of the two images, is the easiest to use. (6) printed_ppcm: the gluing (M₁ ⊔ M₂)/∼ as a Quot, Hausdorff because homeomorphic to the union in a common over-extension, not by a study of unseparated points. Pitfall: inside namespace GX, `open GX.EGeZeroExtensions` loses to GX.IsBTZEmbedding, the charted class: put the file in a sub-namespace of EGeZeroExtensions."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "SIZE [c]: 400 to 600 lines. CLOSES two rows.",
+    "new": "SIZE [c]: 400 to 600 lines. CLOSES two rows. RESULT (audit, DATE): GX/BTZ/EGeZeroPgcdPpcm.lean, 0 sorry, namespace GX.EGeZeroExtensions.PgcdPpcm: btzprop_pgcd, btzprop_ppcm, M₀ not asked globally hyperbolic. E is the maximal BTZ-extension of reg_{>0}(M₀), not of M₀, which need not be globally hyperbolic. All the senses of « maximal » (isMaximal_tfae) and of « minimal » (isMinimal_tfae_of_isGH) are the same, and the printed objects are the ones found (range_eq_printedInf, printed_ppcm): OQ-146 (a), (b), OQ-148 and OQ-149 have no effect. A maximal common sub-extension exists with no global hyperbolicity (exists_isMaximal)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "GX.EGeZeroBridge.btz_ext_nonneg, uniqueness. OQ-152 (a)",
+    "new": "GX.EGeZeroBridge.btz_ext_nonneg, uniqueness; or, shorter, GX.EGeZeroExtensions.PgcdPpcm.exists_commonOver for the two extensions of reg_{>0}(M): both maps into the common over-extension are onto, M and N being BTZ-maximal, so M ≃ N over reg_{>0}(M). OQ-152 (a)"
+   }
+  ],
+  "6_statuses": [
+   "T-btz-egezero-pgcd-ppcm: done, with the commit, once the two rows no longer name it in blocked_on; the title is true as it is"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.EGeZeroBridge` | — |",
+    "new": "| `GX.BTZ.EGeZeroPgcdPpcm` | btz §§ 5.1–5.2, l.1341 and l.1415, not marked | the maximal common sub-BTZ-extension and the minimal common over-BTZ-extension of two globally hyperbolic BTZ-extensions, for every E_{≥0}-manifold, connected or not; all the senses of « maximal » and « minimal » are the same; the printed union and the printed gluing are these |\n| `GX.BTZ.EGeZeroBridge` | — |"
+   },
+   {
+    "file": "lean-gx/README.md",
+    "old": "isom(E₀) is the isometry group (E₀ only, T-btz-scope)",
+    "new": "isom(E₀) is the isometry group (E₀ only; for every E_{≥0}-manifold: `GX.BTZ.EGeZeroPgcdPpcm`, `GX.BTZ.IsomFamily`)"
+   }
+  ],
+  "8_register": "none without the marks: the questions are closed by the DEC row, in if_certified",
+  "9_hub_toml": "in if_certified"
+ },
+ "if_certified": {
+  "condition": "After master_text, once a second reader agrees. The two rows go together: one DEC row for both. The DEC row is needed: OQ-148 and OQ-149 can be closed in the register only by one.",
+  "dec_row": {
+   "row": "| DEC-NNN | DATE | btz §§ 5.1–5.2, btzprop:pgcd (l.1341–1346) and btzprop:ppcm (l.1415–1420), after T-btz-egezero-pgcd-ppcm (GX/BTZ/EGeZeroPgcdPpcm.lean); DEC-350, DEC-355 (a), DEC-358 and DEC-362 are kept; OQ-148 and OQ-149 are closed, and (a) and (b) of OQ-146, whose (c) stays open: (a) l.1417 has « minimal among such extensions » and the text does not define « minimal » for over-extensions: a fact. The choice, definitional, is the dual of l.1336, an injective morphism to every globally hyperbolic common over-BTZ-extension. The other sides: nothing strictly below; either sense among all the common over-extensions; the union of the images of M₁ and M₂. For M₁ and M₂ globally hyperbolic the five are equivalent, a theorem (isMinimal_tfae_of_isGH), so the choice has no effect; (b) OQ-146 (b), which M₁ ∧ M₂: the union over the globally hyperbolic domains (l.1351) and the union of all the common sub-extensions are the same subset of M₁, a theorem (range_eq_printedInf), and « maximal », printed at l.1336, has one sense only (isMaximal_tfae). OQ-146 (a): the φ_M of l.1351 is taken as printed, a BTZ-embedding defined on M; nothing is chosen; (c) OQ-148 (a): the relation ∼ of l.1424 is not reflexive, a fact, and the quotient is by the equivalence relation it generates; there is no other quotient by ∼, and the result is the minimal common over-extension (printed_ppcm). OQ-148 (b), (c) are words of the printed proof, which is not the one used, and (d), M₁ connected, is not asked any more: no object; (d) the two rows are certified for every E_{≥0}-manifold, connected or not, with « globally hyperbolic » as in DEC-358, and M₀ is not asked globally hyperbolic: more than what is printed. The proof goes through the maximal BTZ-extension of reg_{>0}(M₀) (GX.EGeZeroBridge.btz_ext_nonneg), which in the text comes after and uses these propositions, and in Lean does not: a fact. The findings on the printed proof (l.1377, l.1430, l.1439, l.1442–1448) stay on the rows. Not ruled: OQ-146 (c), on the spears in the proof of btzprop:reg_complete. The statements of record are GX.EGeZeroExtensions.PgcdPpcm.btzprop_pgcd and GX.EGeZeroExtensions.PgcdPpcm.btzprop_ppcm | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generality and definitional grounds, each choice being without effect; the author may reverse it by a later DEC row (session DATE) |",
+   "where": "after the last DEC row"
+  },
+  "btzprop:pgcd": {
+   "verdict": "A",
+   "delegable": "DELEGABLE",
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BTZ/EGeZeroPgcdPpcm.lean",
+     "old": "* `btzprop:pgcd` — `BTZ_1.tex:1341`",
+     "new": "* **`btzprop:pgcd`** — `BTZ_1.tex:1341`"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:pgcd\"\nbucket = \"D\"\nlean_proved_override = \"partial\"\nblocked_on = \"T-btz-egezero-pgcd-ppcm; OQ-146 (a), on the proof\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-pgcd (atlas-team, 2026-11-27), audit AUDIT-1 clean. E₀ only, scaffold (GX.BTZ.Pgcd). Sorry-free: any two BTZ-extensions have a maximal common sub-BTZ-extension (GX.Pgcd.btz_pgcd, the real CommonSubBTZ.IsMaximal), with no global hyperbolicity, on the witness pgcdSub over dom i j; the paper's union ghDom ⊆ dom, GH when M₁ is. One tagged sorry: dom globally hyperbolic (globallyHyperbolicOn_dom), so the title's full form btz_pgcd_gh rests on it. T-btz-ppcm-hausdorff (2026-11-27): the full form, the maximal common sub-extension globally hyperbolic, is sorry-free with fewer hypotheses (GX.PpcmHausdorff.btz_pgcd_gh_of_gh, through globallyHyperbolicOn_maxDom); Pgcd's own tagged sorry stays only because PpcmHausdorff imports Pgcd (T-btz-pgcd-dom-gh can now replace it by a file move). T-btz-pgcd-dom-gh (atlas-team, 2026-11-27), audit AUDIT-1 clean: the chart step moved to GX.BTZ.ExtChart and globallyHyperbolicOn_maxDom into Pgcd, so globallyHyperbolicOn_dom and btz_pgcd_gh are sorry-free (all 60 declarations keep name and type); the whole chain graduated to strict at integration. Partial for the E₀ scope only.\"\nextra_lean_files = [\"GX/BTZ/Pgcd.lean\", \"GX/BTZ/PpcmHausdorff.lean\", \"GX/BTZ/ExtChart.lean\"]\ndecls = [\"GX.Pgcd.btz_pgcd\", \"GX.Pgcd.pgcdSub\", \"GX.Pgcd.pgcdSub_isMaximal\", \"GX.Pgcd.range_pgcdSub_b\", \"GX.Pgcd.dom\", \"GX.Pgcd.pgcdMap\", \"GX.Pgcd.isBTZEmbedding_pgcdMap\", \"GX.Pgcd.pgcdMap_injective\", \"GX.Pgcd.ghDom\", \"GX.Pgcd.IsGHExtDomain\", \"GX.Pgcd.ghDom_le_dom\", \"GX.Pgcd.globallyHyperbolicOn_ghDom\", \"GX.Pgcd.ghDom_eq_dom_of_globallyHyperbolicOn\", \"GX.Pgcd.globallyHyperbolicOn_dom\", \"GX.Pgcd.btz_pgcd_gh\", \"GX.PpcmHausdorff.btz_pgcd_gh_of_gh\", \"GX.PpcmHausdorff.globallyHyperbolicOn_maxDom\"]",
+     "new": "label = \"btzprop:pgcd\"\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive particles and BTZ lines together, connected or not: GX.EGeZeroExtensions.PgcdPpcm.btzprop_pgcd (GX/BTZ/EGeZeroPgcdPpcm.lean). Two globally hyperbolic BTZ-extensions M₁, M₂ (l.325) of M₀ have a common sub-BTZ-extension (l.1305) that is maximal in the sense printed at l.1336. The Lean says more: it is globally hyperbolic, which the printed proof claims and the printed statement does not say (l.1365–1375); its image in M₁ is the printed M₁ ∧ M₂, the union of l.1351, with the printed φ (range_eq_printedInf); and every other maximal one is equivalent to it, by one morphism only. That M₀ is globally hyperbolic (l.1344) is not used; it is not a consequence of the rest, since M₁ less one BTZ point is an M₀ that is not globally hyperbolic (compiled by the audit, probe_M0). For the existence alone no global hyperbolicity is used (exists_isMaximal). The other senses of « maximal », nothing strictly above, or either sense among the globally hyperbolic ones only, are the same (isMaximal_tfae): no choice has an effect, and (a) and (b) of OQ-146 are closed (DEC-NNN). « Globally hyperbolic » is causal with compact diamonds, the sense of record (DEC-358), not the words of l.224, a hypersurface that each inextendible causal curve meets exactly once. For these manifolds the two are equivalent (Causal.SingularBTZMaximalPaper.gh_iff, in the scaffold of lean-causal, no sorry, on files that wait on OQ-202), and there the proposition with a Cauchy surface everywhere in place of compact diamonds compiles too (lean-gx/campaign/T-btz-egezero-pgcd-ppcm/AUDIT-1.json, probe_224). « Of type α » is as in DEC-350, « singular of type 0 » as in DEC-355 (a). The proof is not the printed one: M₁ ∧ M₂ is the union of the images of all the common sub-extensions, and its global hyperbolicity comes from the maximal BTZ-extension of reg_{>0}(M₀) (btzthm:BTZ_ext, whose proof in Lean does not use this proposition). By the printed route, for E₀-manifolds and M₁ connected: GX.PpcmHausdorff.btz_pgcd_gh_of_gh, GX.Pgcd.btz_pgcd_gh. Instance, not connected, with massive points of type α: GX.EGeZeroExtensions.PgcdPpcm.exists_instance, where M₁ and M₂ have no map from one to the other over M₀, M₁ ∧ M₂ is none of M₀, M₁, M₂ and M₁ ∨ M₂ none of M₁, M₂. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/EGeZeroPgcdPpcm.lean\", \"GX/BTZ/EGeZeroExtensions.lean\", \"GX/BTZ/MaxExtensionGeZero.lean\", \"GX/BTZ/Pgcd.lean\", \"GX/BTZ/PpcmHausdorff.lean\", \"GX/BTZ/ExtChart.lean\"]\ndecls = [\"GX.EGeZeroExtensions.PgcdPpcm.btzprop_pgcd\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_isMaximal\", \"GX.EGeZeroExtensions.PgcdPpcm.isMaximal_iff_isOrderMaximal\", \"GX.EGeZeroExtensions.PgcdPpcm.isMaximal_tfae\", \"GX.EGeZeroExtensions.PgcdPpcm.isGH_of_isMaximal\", \"GX.EGeZeroExtensions.PgcdPpcm.IsPrintedDomain\", \"GX.EGeZeroExtensions.PgcdPpcm.printedInf\", \"GX.EGeZeroExtensions.PgcdPpcm.range_eq_printedInf\", \"GX.EGeZeroExtensions.PgcdPpcm.range_a_eq\", \"GX.EGeZeroExtensions.PgcdPpcm.IsGH\", \"GX.EGeZeroExtensions.PgcdPpcm.isGH_iff\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_instance\", \"GX.EGeZeroExtensions.CommonSub\", \"GX.EGeZeroExtensions.CommonSub.IsMaximal\", \"GX.EGeZeroExtensions.BTZExtension\", \"GX.Pgcd.btz_pgcd\", \"GX.Pgcd.pgcdSub\", \"GX.Pgcd.pgcdSub_isMaximal\", \"GX.Pgcd.range_pgcdSub_b\", \"GX.Pgcd.dom\", \"GX.Pgcd.pgcdMap\", \"GX.Pgcd.isBTZEmbedding_pgcdMap\", \"GX.Pgcd.pgcdMap_injective\", \"GX.Pgcd.ghDom\", \"GX.Pgcd.IsGHExtDomain\", \"GX.Pgcd.ghDom_le_dom\", \"GX.Pgcd.globallyHyperbolicOn_ghDom\", \"GX.Pgcd.ghDom_eq_dom_of_globallyHyperbolicOn\", \"GX.Pgcd.globallyHyperbolicOn_dom\", \"GX.Pgcd.btz_pgcd_gh\", \"GX.PpcmHausdorff.btz_pgcd_gh_of_gh\", \"GX.PpcmHausdorff.globallyHyperbolicOn_maxDom\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "(for E0-manifolds; the argument does not look E0-specific): GX.Pgcd.btz_pgcd proves it",
+     "new": "(for every E_{≥0}-manifold: GX.EGeZeroExtensions.PgcdPpcm.exists_isMaximal): for E0-manifolds, GX.Pgcd.btz_pgcd proves it"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": ", \"BTZ_1.tex l.1376: « By construction, M1∧M2 is maximal » is a gap. Common sub-BTZ-extensions (btzdef:common_sub_btz_extension, l.1306–1313) are not required globally hyperbolic, so the image b(X) of an arbitrary one need not lie in a globally hyperbolic domain, and the union over GH domains (the paper's M1∧M2, GX.Pgcd.ghDom) contains it only if the union of all extension domains is itself GH. Here: ghDom ≤ dom always (ghDom_le_dom), ghDom = dom iff dom is GH (ghDom_eq_dom_of_globallyHyperbolicOn), and dom GH is the one sorry (globallyHyperbolicOn_dom). Not refuted: I believe it holds under the paper's hypotheses, by an extension of φ along BTZ lines that the proof does not give.\"",
+     "new": ""
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "M_0 globally hyperbolic (l.1343) is not needed for btzprop:pgcd's conclusions in the E_0 setting (GX.PpcmHausdorff.btz_pgcd_gh_of_gh).",
+     "new": "M_0 globally hyperbolic (l.1344) is not needed for btzprop:pgcd's conclusions (GX.EGeZeroExtensions.PgcdPpcm.btzprop_pgcd; for E_0, GX.PpcmHausdorff.btz_pgcd_gh_of_gh).\", \"BTZ_1.tex l.1344: the statement does not say that M1∧M2 is globally hyperbolic, the proof does (l.1365–1375), and l.1430 uses it. It is true (GX.EGeZeroExtensions.PgcdPpcm.isGH_of_isMaximal). To add: « it is globally hyperbolic »."
+    }
+   ]
+  },
+  "btzprop:ppcm": {
+   "verdict": "A",
+   "delegable": "DELEGABLE",
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BTZ/EGeZeroPgcdPpcm.lean",
+     "old": "* `btzprop:ppcm` — `BTZ_1.tex:1415`",
+     "new": "* **`btzprop:ppcm`** — `BTZ_1.tex:1415`"
+    },
+    {
+     "file": "lean-gx/GX/BTZ/Ppcm.lean",
+     "old": "/-- **`btzprop:ppcm`** (unmarked: `𝔼₀` only",
+     "new": "/-- `btzprop:ppcm` (unmarked here: `𝔼₀` only"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzprop:ppcm\"\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-egezero-pgcd-ppcm; OQ-148, OQ-149\"\nnotes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-ppcm-hausdorff (atlas-team, 2026-11-27), audit AUDIT-1 clean. E₀ only, scaffold (GX.BTZ.PpcmHausdorff), sorry-free: the gluing (M₁ ⊔ M₂)/∼ along the paper's M₁ ∧ M₂ (Pgcd.ghDom) is Hausdorff (t2Space_ghGlue; the paper's C is empty, paperC_eq_empty), with the chart step a reusable lemma (exists_ext_of_graphCluster); added hypothesis M₁ connected. The rest of ppcm (its E₀ structure, GH, minimality) is T-btz-ppcm. T-btz-ppcm (atlas-team, 2026-11-27), audit AUDIT-1 minor (uniqueness under the order-minimal reading added in round 1). Strict, sorry-free (GX.BTZ.Ppcm, assembly GX.Ppcm.btz_ppcm): M₁ ∨ M₂ an E₀-manifold (glueMfd), π₁, π₂ BTZ-embeddings, globally hyperbolic (globallyHyperbolic_of_cover), minimal among all common over-extensions (ppcm_isMinimal), unique up to equivalence under both readings of « minimal ». Partial: E₀ only and M₁ connected added.\"\nextra_lean_files = [\"GX/BTZ/PpcmHausdorff.lean\", \"GX/BTZ/Ppcm.lean\", \"GX/BTZ/ExtChart.lean\", \"GX/BTZ/Pgcd.lean\"]\ndecls = [\"GX.PpcmHausdorff.t2Space_ghGlue\", \"GX.PpcmHausdorff.paperC_eq_empty\", \"GX.PpcmHausdorff.cdist_ghGlue_eq_empty\", \"GX.PpcmHausdorff.GhGlue\", \"GX.PpcmHausdorff.ghMap\", \"GX.PpcmHausdorff.paperC\", \"GX.PpcmHausdorff.t2Space_glue\", \"GX.PpcmHausdorff.Glue\", \"GX.PpcmHausdorff.exists_ext_of_graphCluster\", \"GX.PpcmHausdorff.mem_dom_of_graphCluster\", \"GX.PpcmHausdorff.mem_graph_of_mem_closure\", \"GX.PpcmHausdorff.globallyHyperbolicOn_maxDom\", \"GX.PpcmHausdorff.ghDom_eq_dom_of_t2Space\", \"GX.Ppcm.btz_ppcm\", \"GX.Ppcm.ppcm\", \"GX.Ppcm.ppcm_carrier\", \"GX.Ppcm.ppcm_a_b\", \"GX.Ppcm.globallyHyperbolic_ppcm\", \"GX.Ppcm.ppcm_isMinimal\", \"GX.Ppcm.equivalent_ppcm\", \"GX.Ppcm.IsMinimal\", \"GX.Ppcm.IsMinimalGH\", \"GX.Ppcm.equivalent_of_isMinimalGH\", \"GX.Ppcm.glueMfd\", \"GX.Ppcm.glueCS\", \"GX.Ppcm.trans_emb\", \"GX.Ppcm.isBTZEmbedding_π₁\", \"GX.Ppcm.isBTZEmbedding_π₂\", \"GX.Ppcm.globallyHyperbolic_of_cover\", \"GX.Ppcm.isBTZEmbedding_ghMap\", \"GX.Ppcm.equivalent_ppcm_of_isOrderMinimalGH\", \"GX.Ppcm.IsOrderMinimalGH\"]",
+     "new": "label = \"btzprop:ppcm\"\nbucket = \"A\"\nnotes = \"As printed, for every E_{≥0}-manifold, massive particles and BTZ lines together, connected or not: GX.EGeZeroExtensions.PgcdPpcm.btzprop_ppcm (GX/BTZ/EGeZeroPgcdPpcm.lean). Two globally hyperbolic BTZ-extensions M₁, M₂ of M₀ have a globally hyperbolic common over-BTZ-extension (l.1384) that is minimal among such extensions, and every other minimal one is equivalent to it (l.1411), by one morphism only. The text does not define « minimal ». The Lean gives it in the sense dual to l.1336, an injective morphism to every globally hyperbolic common over-extension, and in the sense of the order, nothing strictly below, with the uniqueness under each; these, the same two among all the common over-extensions, and « M is the union of the images of M₁ and M₂ », are equivalent (isMinimal_tfae_of_isGH): no choice has an effect, and OQ-149 is closed (DEC-NNN). The printed object is this one: the quotient (M₁ ⊔ M₂)/∼ of l.1424 along the printed M₁ ∧ M₂ is Hausdorff and second countable, has one structure, only, for which π₁ and π₂ are a.e. morphisms, and with it is globally hyperbolic and minimal (printed_ppcm). That M₀ is globally hyperbolic (l.1415) is not used; it is not a consequence of the rest, since M₁ less one BTZ point is an M₀ that is not globally hyperbolic (compiled by the audit, probe_M0). « Globally hyperbolic » is causal with compact diamonds, the sense of record (DEC-358), not the words of l.224, a hypersurface that each inextendible causal curve meets exactly once. For these manifolds the two are equivalent (Causal.SingularBTZMaximalPaper.gh_iff, in the scaffold of lean-causal, no sorry, on files that wait on OQ-202), and there the proposition with a Cauchy surface everywhere in place of compact diamonds compiles too (lean-gx/campaign/T-btz-egezero-pgcd-ppcm/AUDIT-1.json, probe_224). « Of type α » is as in DEC-350, « singular of type 0 » as in DEC-355 (a). The proof is not the printed one: reg_{>0}(M₀) is globally hyperbolic and has a maximal BTZ-extension E (btzthm:BTZ_ext, whose proof in Lean does not use this proposition), M₁ and M₂ embed in E, and M₁ ∨ M₂ is the union of the two images; the steps of l.1428–1511, on the set C, are not formalized for E_{≥0}-manifolds. By the printed route, for E₀-manifolds and M₁ connected: GX.Ppcm.btz_ppcm. Instance, not connected, with massive points of type α: GX.EGeZeroExtensions.PgcdPpcm.exists_instance, where M₁ and M₂ have no map from one to the other over M₀, M₁ ∧ M₂ is none of M₀, M₁, M₂ and M₁ ∨ M₂ none of M₁, M₂. Sorry-free, standard axioms.\"\nextra_lean_files = [\"GX/BTZ/EGeZeroPgcdPpcm.lean\", \"GX/BTZ/EGeZeroExtensions.lean\", \"GX/BTZ/MaxExtensionGeZero.lean\", \"GX/BTZ/PpcmHausdorff.lean\", \"GX/BTZ/Ppcm.lean\", \"GX/BTZ/ExtChart.lean\", \"GX/BTZ/Pgcd.lean\"]\ndecls = [\"GX.EGeZeroExtensions.PgcdPpcm.btzprop_ppcm\", \"GX.EGeZeroExtensions.PgcdPpcm.IsMinimal\", \"GX.EGeZeroExtensions.PgcdPpcm.IsMinimalGH\", \"GX.EGeZeroExtensions.PgcdPpcm.IsOrderMinimal\", \"GX.EGeZeroExtensions.PgcdPpcm.IsOrderMinimalGH\", \"GX.EGeZeroExtensions.PgcdPpcm.isMinimal_tfae\", \"GX.EGeZeroExtensions.PgcdPpcm.isMinimal_tfae_of_isGH\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_commonOver\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_union\", \"GX.EGeZeroExtensions.PgcdPpcm.Covers.exists_isMorphism\", \"GX.EGeZeroExtensions.PgcdPpcm.meet\", \"GX.EGeZeroExtensions.PgcdPpcm.isGH_of_cover\", \"GX.EGeZeroExtensions.PgcdPpcm.mem_range_of_le\", \"GX.EGeZeroExtensions.PgcdPpcm.Glued\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_glueHomeo\", \"GX.EGeZeroExtensions.PgcdPpcm.printed_ppcm\", \"GX.EGeZeroExtensions.PgcdPpcm.IsGH\", \"GX.EGeZeroExtensions.PgcdPpcm.isGH_iff\", \"GX.EGeZeroExtensions.PgcdPpcm.exists_instance\", \"GX.EGeZeroExtensions.CommonOver\", \"GX.EGeZeroExtensions.CommonOver.Equivalent\", \"GX.EGeZeroBridge.btz_ext_nonneg\", \"GX.PpcmHausdorff.t2Space_ghGlue\", \"GX.PpcmHausdorff.paperC_eq_empty\", \"GX.PpcmHausdorff.cdist_ghGlue_eq_empty\", \"GX.PpcmHausdorff.GhGlue\", \"GX.PpcmHausdorff.ghMap\", \"GX.PpcmHausdorff.paperC\", \"GX.PpcmHausdorff.t2Space_glue\", \"GX.PpcmHausdorff.Glue\", \"GX.PpcmHausdorff.exists_ext_of_graphCluster\", \"GX.PpcmHausdorff.mem_dom_of_graphCluster\", \"GX.PpcmHausdorff.mem_graph_of_mem_closure\", \"GX.PpcmHausdorff.globallyHyperbolicOn_maxDom\", \"GX.PpcmHausdorff.ghDom_eq_dom_of_t2Space\", \"GX.Ppcm.btz_ppcm\", \"GX.Ppcm.ppcm\", \"GX.Ppcm.ppcm_carrier\", \"GX.Ppcm.ppcm_a_b\", \"GX.Ppcm.globallyHyperbolic_ppcm\", \"GX.Ppcm.ppcm_isMinimal\", \"GX.Ppcm.equivalent_ppcm\", \"GX.Ppcm.IsMinimal\", \"GX.Ppcm.IsMinimalGH\", \"GX.Ppcm.equivalent_of_isMinimalGH\", \"GX.Ppcm.glueMfd\", \"GX.Ppcm.glueCS\", \"GX.Ppcm.trans_emb\", \"GX.Ppcm.isBTZEmbedding_π₁\", \"GX.Ppcm.isBTZEmbedding_π₂\", \"GX.Ppcm.globallyHyperbolic_of_cover\", \"GX.Ppcm.isBTZEmbedding_ghMap\", \"GX.Ppcm.equivalent_ppcm_of_isOrderMinimalGH\", \"GX.Ppcm.IsOrderMinimalGH\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "(GX.Ppcm.equivalent_of_isMinimalGH).\"",
+     "new": "(GX.Ppcm.equivalent_of_isMinimalGH). For every E_{≥0}-manifold the senses of « minimal » are the same (GX.EGeZeroExtensions.PgcdPpcm.isMinimal_tfae_of_isGH), so that one line of definition is enough; the shortest: M₁ ∨ M₂ is a common over-BTZ-extension that is the union of the images of M₁ and M₂.\""
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "« by construction, M1∧M2 is maximal », GX.Pgcd.globallyHyperbolicOn_dom's tagged sorry)",
+     "new": "« by construction, M1∧M2 is maximal », GX.Pgcd.globallyHyperbolicOn_dom)"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "BTZ_1.tex l.1415: M₀ globally hyperbolic is not used by any part of the proposition (this file and GX.PpcmHausdorff).",
+     "new": "BTZ_1.tex l.1415: M₀ globally hyperbolic is not used by any part of the proposition (GX.EGeZeroExtensions.PgcdPpcm.btzprop_ppcm; for E₀, GX.Ppcm and GX.PpcmHausdorff)."
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "BTZ_1.tex l.1424–1426 (the E≥0-structure of M₁ ∨ M₂): correct as written; formalized as",
+     "new": "BTZ_1.tex l.1424–1426 (the E≥0-structure of M₁ ∨ M₂): correct as written, but for the relation ∼, which is not reflexive: the quotient is by the equivalence relation it generates (GX.EGeZeroExtensions.PgcdPpcm.printed_ppcm). For E₀, formalized as"
+    }
+   ]
+  },
+  "register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "now proved | the marks of btzprop:pgcd and btzprop:reg_complete (with T-btz-scope) | OPEN |",
+    "new": "now proved. NOTE (DATE, DEC-NNN): (a) and (b) are closed, only (c) is open, on the proof of btzprop:reg_complete, whose statement names no spear | the mark of btzprop:reg_complete, by (c) | OPEN |"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "rests on ppcm's third bullet | the mark of btzprop:ppcm (with T-btz-scope) | OPEN |",
+    "new": "rests on ppcm's third bullet | the mark of btzprop:ppcm (with T-btz-scope) | RULED (DEC-NNN) |"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "is never used | the mark of btzprop:ppcm (with T-btz-scope, OQ-148) | OPEN |",
+    "new": "is never used | the mark of btzprop:ppcm (with T-btz-scope, OQ-148) | RULED (DEC-NNN) |"
+   }
+  ],
+  "readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| btz §§ 5.1–5.2, l.1341 and l.1415, not marked |",
+    "new": "| `btzprop:pgcd`, `btzprop:ppcm`; « globally hyperbolic » as in DEC-358 |"
+   }
+  ],
+  "hub_toml": [
+   {
+    "file": "reports/atlas/hub.toml",
+    "old": "The maximal BTZ-extension is for E_{≥0} too, with no cited input.",
+    "new": "The maximal BTZ-extension, the maximal common sub-extension and the minimal common over-extension are for E_{≥0} too, with no cited input."
+   }
+  ],
+  "roadmap": "the status only",
+  "if_not_certified": "The two rows stay partial; blocked_on names this target and has to be changed before it is set done."
+ },
+ "dec_row": "| DEC-NNN | DATE | btz §§ 5.1–5.2, btzprop:pgcd (l.1341–1346) and btzprop:ppcm (l.1415–1420), after T-btz-egezero-pgcd-ppcm (GX/BTZ/EGeZeroPgcdPpcm.lean); DEC-350, DEC-355 (a), DEC-358 and DEC-362 are kept; OQ-148 and OQ-149 are closed, and (a) and (b) of OQ-146, whose (c) stays open: (a) l.1417 has « minimal among such extensions » and the text does not define « minimal » for over-extensions: a fact. The choice, definitional, is the dual of l.1336, an injective morphism to every globally hyperbolic common over-BTZ-extension. The other sides: nothing strictly below; either sense among all the common over-extensions; the union of the images of M₁ and M₂. For M₁ and M₂ globally hyperbolic the five are equivalent, a theorem (isMinimal_tfae_of_isGH), so the choice has no effect; (b) OQ-146 (b), which M₁ ∧ M₂: the union over the globally hyperbolic domains (l.1351) and the union of all the common sub-extensions are the same subset of M₁, a theorem (range_eq_printedInf), and « maximal », printed at l.1336, has one sense only (isMaximal_tfae). OQ-146 (a): the φ_M of l.1351 is taken as printed, a BTZ-embedding defined on M; nothing is chosen; (c) OQ-148 (a): the relation ∼ of l.1424 is not reflexive, a fact, and the quotient is by the equivalence relation it generates; there is no other quotient by ∼, and the result is the minimal common over-extension (printed_ppcm). OQ-148 (b), (c) are words of the printed proof, which is not the one used, and (d), M₁ connected, is not asked any more: no object; (d) the two rows are certified for every E_{≥0}-manifold, connected or not, with « globally hyperbolic » as in DEC-358, and M₀ is not asked globally hyperbolic: more than what is printed. The proof goes through the maximal BTZ-extension of reg_{>0}(M₀) (GX.EGeZeroBridge.btz_ext_nonneg), which in the text comes after and uses these propositions, and in Lean does not: a fact. The findings on the printed proof (l.1377, l.1430, l.1439, l.1442–1448) stay on the rows. Not ruled: OQ-146 (c), on the spears in the proof of btzprop:reg_complete. The statements of record are GX.EGeZeroExtensions.PgcdPpcm.btzprop_pgcd and GX.EGeZeroExtensions.PgcdPpcm.btzprop_ppcm | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on generality and definitional grounds, each choice being without effect; the author may reverse it by a later DEC row (session DATE) |",
+ "dec_row_reason": "to close OQ-148, OQ-149 and OQ-146 (a), (b): the register knows only OPEN and RULED",
+ "questions_for_the_author": [],
+ "further_round_needed": true,
+ "further_round_reason": "No new Lean. ROWAUDIT.md has a second, independent reader for the rows before they are marked.",
+ "rehearsal": "On two clones in /tmp, with the roadmap as it is in the hub: (1) this target alone, (2) after lean_edits, master_text and if_certified of AUDIT-1 of T-btz-extension-causality. master_text then if_certified: each old string found once; registers.py check, roadmap.py check, ledger_curate.py with ledger.py build on papers/btz, restate.py check btz: no violation. The two rows « strict », « closed », bucket A; closure of btz 27 to 29 of 53 alone, 33 with the four rows of the other target. The graduated copy with the two marks compiles with -DwarningAsError=true. The docstring edits of the four strict files were applied, not compiled."
+}
