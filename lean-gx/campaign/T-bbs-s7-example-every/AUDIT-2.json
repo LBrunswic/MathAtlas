@@ -1,0 +1,172 @@
+{
+ "target": "T-bbs-s7-example-every",
+ "auditor_round": 2,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "independence": "AUDIT-1.json and OPINION-1.json not read. REPORT.json, which was given to me, quotes OPINION-1 in two places. I proposed the route in OPINION-2.json; the Lean is not mine.",
+ "labels": [
+  {
+   "label": "bbsprop:example",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark in the file. The statement meets every word of l.3044–3059 and l.3062–3070, with « Σ × ℝ » read S × ℝ, DEC-291 for the retract, and the surface of the surgery left free."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard: propext, Classical.choice, Quot.sound, on example_every, example_slab_open, example_slab_closed, compact_of_closed, instance_every and on the probe",
+  "how": "taskset -c 6-11 nice lake env lean -DwarningAsError=true on the file, silent; on the edited copy, silent. No lake build. The one occurrence of the word sorry is in the header prose."
+ },
+ "q1_statement": {
+  "followed_down": [
+   "IsOneInteractionSpacetime, IsKeySphere, IsLiftedSingularHSSurface, IsIso φ: those of example_surgery, nothing added. M̂ ≃ S × ℝ is dropped.",
+   "IsParticleSpacetime: l.3044–3046 in full, M⁰ ≃ₜ ℂ × ℝ, p on a line of angle θ, the slice closed, edgeless and acausal in all of M⁰.",
+   "IsSlabFor in M⁰: C cylindrical by the definition of record, S± the whole frontier of N₀, disjoint, closed, space-like, the open caps in them. The deformation retraction is of M⁰.",
+   "IsSurgery between N₀ and M′ with the structure M′ has from M̂; what is removed from N₀ is I⁺(p) ∪ I⁻(p) of M⁰, not of N₀ (l.3055), and C₀ is glued by Φ. C₀ ∪ (M′ less the open cones) is all of M′, so M′ is the glued space and nothing more."
+  ],
+  "attempts_to_refute": [
+   "M′ = C₀, the empty surgery? No. Compiled (probe): C₀ ≠ M′.",
+   "Vacuous? No: the hypotheses hold in instance_every, and the conclusion is an existence.",
+   "S must be compact in § 7? No: l.2791 has « a hyperbolic surface with one cone point », and nothing in l.3015–3095 asks for compact. A plane is allowed as the S of l.3020 and l.3044.",
+   "The cones of p₀ removed from M′ are those of e(Σ) read in C₀, not of record in M′: known, disclosed, and by hand the same.",
+   "The text puts a clause on the boundary of M′ in M̂? Not in the definition nor in the proposition; only in the proof, l.3084–3085."
+  ],
+  "clauses_met_only_in_W": "Three: the frontier of M′, that S±′ are closed, and the retraction. All are on the side of M̂, where l.3053–3059 ask for none of them, so the statement is not weakened. They do weaken what the proof (l.3084) promises, and the note must say so. In M̂ the closure of M′ does leave W when W is small (compiled, probe).",
+  "word_not_met": "None of the statement, as read. The letter S is the one debatable point: l.3064 names the S of M̂, l.3044 and l.3057 the S of the surgery. A reader may take them to be one. For S closed, the M′ of example_every is not S × ℝ.",
+  "example_slab_closed": "Checked: S₀ closed in M̂, a slice of W ⊇ S₀; the conclusion is that of example_slab, frontier and retraction in M̂. It implies example_slab with W = M̂ up to the restriction to ⊤.",
+  "application": {
+   "what": "For every M̂ of the proposition: one M′ with IsParticleSpacetime and IsSlabSurgery, C₀ ≠ M′, and closure M′ not in W.",
+   "result": "compiled, standard axioms",
+   "text": "\n\nnamespace GX.Probe\nopen GX.SurgeryEvery\nuniverse u v\nvariable {M : Type u} [TopologicalSpace M] {S : Type v} [TopologicalSpace S] {𝓐 : SingularKStructure (-1) M} {p₀ : M} {B : LiftedSingularHSStructure S} {φ : OpenPartialHomeomorph M (Susp S)} {θ : ℝ}\n\n/-- The sentence of l.3069-3070, for one size; and with `U` in a compact set, neither slice is closed in `M̂`, and the closure of `M'` leaves `W`. -/\ntheorem sentence (h : IsOneInteractionSpacetime 𝓐 p₀) (hB : IsLiftedSingularHSSurface S B) (hS : IsKeySphere B.toSingular θ) (hφ : 𝓐.IsIso (B.kSuspStructure (-1)) φ) (hp₀ : p₀ ∈ φ.source) :\n    ∃ h0 : 0 < θ, haveI : Fact (0 < θ) := ⟨h0⟩\n      ∃ (W C₀ M' : Opens M) (δ R : ℝ) (Φ : offFutures B (φ p₀) → ParticleSpace θ) (M₀ : Type u) (_ : TopologicalSpace M₀) (A₀ : SingularKStructure (-1) M₀) (C : Causal.Causality M₀) (ψ : OpenPartialHomeomorph M₀ (ParticleSpace θ)),\n        p₀ ∈ M' ∧ IsParticleSpacetime ℂ A₀ C ψ 0 ∧ IsSlabSurgery W ℂ 𝓐 φ B p₀ 0 δ R Φ A₀ C ψ C₀ M' ∧ (C₀ : Set M) ≠ M' ∧ ¬ closure (M' : Set M) ⊆ W := by\n  haveI := h.spacetime.1.t2Space\n  haveI : LocallyCompactSpace M := locallyCompactSpace_of_manifold h.spacetime.1\n  obtain ⟨K, hK, hK'⟩ := exists_compact_mem_nhds p₀\n  obtain ⟨-, h0, k⟩ := example_every h hB hS hφ hp₀\n  haveI : Fact (0 < θ) := ⟨h0⟩\n  obtain ⟨W, -, l1, -, m⟩ := k K hK'\n  obtain ⟨Φ, -, M₀, tM, A₀, C, ψ, m1, m⟩ := m 0\n  obtain ⟨r₀, r1, r2⟩ := m univ univ_mem\n  obtain ⟨C₀, M', -, q, -⟩ := r2 (r₀ / 2) r₀ (half_pos r1) (half_lt_self r1) le_rfl\n  have hW : IsCompact (closure (W : Set M)) := hK.closure_of_subset (l1.trans inter_subset_left)\n  obtain ⟨N₀, Sm, Sp, Y, p, -⟩ := id q\n  have hc : ∀ b, ¬ IsClosed (Y b) := fun b hb => by\n    haveI := compact_of_closed p hW hb\n    exact not_compactSpace_iff.2 (inferInstance : NoncompactSpace ℂ) inferInstance\n  refine ⟨h0, W, C₀, M', _, _, Φ, M₀, tM, A₀, C, ψ, p.C_sub p.mem, m1, q, fun e => ?_, fun hcl => hc true ((p.isSlabPair hcl).smooth true).1⟩\n  have h2 : Y true ⊆ frontier (M' : Set M) := fun y hy => by\n    have : y ∈ frontier (M' : Set M) ∩ W := by rw [p.frontier_eq]; exact Or.inr hy\n    exact this.1\n  have hcl : closure (M' : Set M) ⊆ W := by rw [← e]; exact p.closure_sub.trans inter_subset_right\n  exact hc true ((p.isSlabPair hcl).smooth true).1\n\n#print axioms sentence\n#print axioms GX.SurgeryEvery.example_every\n#print axioms GX.SurgeryEvery.example_slab_open\n#print axioms GX.SurgeryEvery.example_slab_closed\n#print axioms GX.SurgeryEvery.instance_every\n#print axioms GX.SurgeryEvery.compact_of_closed\nend GX.Probe\n"
+  }
+ },
+ "q2_row": {
+  "meets_what_I_asked": true,
+  "verdict": {
+   "bbsprop:example": {
+    "who": "DELEGABLE",
+    "row": "A"
+   }
+  },
+  "why": [
+   "The gap of OPINION-2 is closed: every M̂, the slab, no hypothesis added, no clause of l.3044–3059 dropped.",
+   "SLAB is served without the sentence that OQ-213 wanted to add, and with it (example_slab); LOCAL is served (example_surgery_cylindrical_both); « SLAB, no sentence added » is served by example_every.",
+   "No correction of the printed statement is made. What is chosen is that « a subset » is any open part and that the surface of the surgery is free: a definitional choice, the most inclusive reading under which the proof holds (DEC-213)."
+  ],
+  "strongest_argument_against": "The theorem uses the looseness of « a subset ». « A kind of converse to the previous construction » and the proof (« the retract M′ of M̂ ») show that the author means an M′ of the size of M̂, over the same S; a surgery inside a ball about p₀ says little more than that e(Σ) itself comes from 𝒫_θ. To certify it without him is to choose the weak sense of his sentence. Why it does not win: the ruling is about the printed statement, which asks for neither; the gap is in the note, not hidden; example_slab is beside it for the large M′ under the hypothesis that l.3046 itself has; and SLAB as he was asked it already leaves the S of l.3064 out.",
+  "conditions": [
+   "The DEC row says that the ruling is about the statement and not about what the author intends in the proof, and that a later row may ask for the S of l.3064 or for the retract; the row then reopens.",
+   "The note leads with what is certified and then the limits, as below; it does not present the larger M′ as part of the certification.",
+   "OQ-213 is not left as it is: its « one sentence is to be added » is now false for the statement. Close it as without object for the row, and keep one editorial remark to the author: if he wants M′ over the S of l.3064 or a retract of M̂, a hypothesis has to be printed.",
+   "The finding on l.3074–3085 stays: the printed proof does not cover an M̂ without a slice."
+  ],
+  "dec_choices_to_record": [
+   "« a subset of M » is an open M′ ∋ p₀ of M̂, in any neighbourhood of p₀",
+   "the S of the surgery is not said to be that of l.3064; here it is ℂ",
+   "« obtained by a surgery » is IsSlabSurgery from an IsParticleSpacetime",
+   "DEC-291 for « open deformation retract », on the side of M⁰, where l.3053 has it",
+   "« Σ × ℝ » at l.3057 is S × ℝ",
+   "C₀ cylindrical in e(Σ) by the own time-like curves (DEC-331)",
+   "statement of record: GX.SurgeryEvery.example_every; example_slab, example_slab_closed and example_surgery_cylindrical_both are theorems beside it"
+  ],
+  "public_note": "Closed, marked under DEC-291, DEC-335 and DEC-NNN (GX/BBS/SurgeryEvery.lean, example_every; κ = −1). CERTIFIED, for every M̂ of the proposition, no hypothesis added: every neighbourhood of the interaction p₀ contains an open M′ ∋ p₀ of M̂ that is obtained by the surgery of l.3044–3059, slab included, from a spacetime M⁰ without interaction. WHAT THIS DOES NOT SAY. The M′ certified may be very small: it is in a ball W about p₀. The surface of the surgery is a plane, M′ and M⁰ being homeomorphic to ℂ × ℝ; it is not the S of l.3064 unless S is a plane. M′ is not said to be a retract of M̂, which the printed proof takes (l.3084), and by hand it is not a deformation retract if M̂ is not contractible. The boundary of M′ is two space-like surfaces in W only, and not in M̂; l.3053–3054 ask for a space-like boundary in M⁰, where it is proved. READ: « open deformation retract » is DEC-291; « Σ × ℝ » (l.3057) is S × ℝ; « a subset of M » (l.3069) is an open part of M̂; C₀ is cylindrical in e(Σ), as at l.3048, not said to be so in M̂. LARGER M′, proved with hypotheses that the text does not print: over a slice S₀ through p₀, M′ and M⁰ homeomorphic to S₀ × ℝ, the boundary closed and space-like in M̂, and M′ a deformation retract of M̂ if the inclusion of S₀ in M̂ is a homotopy equivalence (GX.SurgerySlab.example_slab; GX.SurgeryEvery.example_slab_closed for a slice acausal near itself only); and, for every M̂, an M′ that contains all of M̂ outside a neighbourhood of p₀, without the slab (GX.SurgeryCylindrical.example_surgery_cylindrical_both). Whether every M̂ has a part M′ homeomorphic to the S × ℝ of l.3064 obtained in this way is not known here."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "SurgeryEvery.lean:18, 35, 262, 373",
+   "what": "M and the slice are at l.3044–3046, not l.3045–3047.",
+   "fix": "lean_edits 1–4"
+  },
+  {
+   "severity": "minor",
+   "where": "SurgeryEvery.lean:45",
+   "what": "« do not say either » is ambiguous, and the S of l.3064 is a point a reader may read otherwise.",
+   "fix": "lean_edits 5"
+  },
+  {
+   "severity": "minor",
+   "where": "SurgeryEvery.lean:48",
+   "what": "« M⁰ may have other singular lines » is right for example_slab_open and example_slab_closed; for example_every, by hand, it has one, as l.3087 says: every singular point of W is in the open cones of p₀, and the slab has nothing above the caps.",
+   "fix": "lean_edits 6"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json findings[1], better_statements « where it fails » (2)",
+   "what": "« not a retract of M̂ if M̂ is not contractible » is false for retracts: a contractible part can be a retract of a space that is not contractible. True for deformation retracts, which is what is meant.",
+   "fix": "report_edits 1, 2"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json findings[0]",
+   "what": "« true as printed » must say that the surface is left free.",
+   "fix": "report_edits 3"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "`IsParticleSpacetime`, the spacetime of l.3045–3047;",
+   "new": "`IsParticleSpacetime`, the spacetime of l.3044–3046;"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "« a spacelike slice through `p` » (l.3045–3047)",
+   "new": "« a spacelike slice through `p` » (l.3044–3046)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "/-- **The spacetime `M⁰` of l.3045–3047**",
+   "new": "/-- **The spacetime `M⁰` of l.3044–3046**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "the surgery being that of l.3046–3059, slab included",
+   "new": "the surgery being that of l.3044–3059, slab included"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "it is one of `W`. The words of the proposition do not say either.",
+   "new": "it is one of `W`. The proposition asks for neither in words; that the surface of the surgery is the `S` of l.3064 would be a reading, and it is not proved here."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/SurgeryEvery.lean",
+   "old": "`M⁰` may have other singular lines (l.3087 says « only one »).",
+   "new": "in `example_slab_open` and `example_slab_closed`, `M⁰` may have other singular lines (l.3087 says « only one »). By hand, the `M⁰` of `example_every` has only one: `W` is in the source of `φ`, and the singular lines of `e(Σ)` are in the open cones of its vertex."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-every/REPORT.json",
+   "old": "This is more than the proposition says, and the M′ of example_every is not one if M̂ is not contractible (by hand: M′ ≃ ℂ × ℝ is contractible).",
+   "new": "This is more than the proposition says, and the M′ of example_every is not a deformation retract of M̂ (l.3053) if M̂ is not contractible (by hand: M′ ≃ ℂ × ℝ is contractible)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-every/REPORT.json",
+   "old": "(2) The M′ of example_every is not a retract of M̂ when M̂ is not contractible (by hand).",
+   "new": "(2) The M′ of example_every is not a deformation retract of M̂ when M̂ is not contractible (by hand)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-every/REPORT.json",
+   "old": "the proposition is true as printed for every M̂. The sentence",
+   "new": "the proposition is true as printed for every M̂, the surface of the surgery being left free: it is a plane, and not said to be the S of l.3064. The sentence"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-example-every/REPORT.json",
+   "old": "M⁰ has only one singular line (l.3087)",
+   "new": "M⁰ has only one singular line (l.3087); by hand it is so in example_every, not always in example_slab_open and example_slab_closed"
+  }
+ ],
+ "sha256": {
+  "lean_before": "10642ad08d99ef505926e5cf12632a6600703923fa9bf28380a6ac7c3b20b58c",
+  "lean_after": "121f29ca3973ae0ae998743fb6072be2cdf5ee7f0a619a3de9d2157cab52bbab",
+  "report_before": "fa9c30d3634f10b378a6f66f1e8382ebae998212772dd5dd71507e77e03b238b",
+  "report_after": "941135292a6a545d520e5a9ea208dafe89909b37ddf4a2621d263a2ef8f7f52a",
+  "note": "the REPORT quotes the sha256 of the Lean file; to be updated by whoever applies the edits"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are prose only. If the row is marked, the DEC row and the note should be read once by someone other than their writer.",
+ "scope": "git status shows, for this target, the Lean file, its campaign directory and the roadmap block of the loop; no other file touched.",
+ "not_checked": "The by-hand M̂ without a slice was read, not compiled. The remark on the single singular line of M⁰ is by hand."
+}

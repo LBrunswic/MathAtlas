@@ -482,6 +482,7 @@ import GX.BBS.InteractionClauseCauchy
 import GX.BBS.InteractionMaximalInstance
 import GX.BBS.InteractionExists
 import GX.BBS.SurgerySlab
+import GX.BBS.SurgeryEvery
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
 import GX.Topology.ThreeArcs

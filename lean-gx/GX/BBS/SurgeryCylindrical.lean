@@ -4,7 +4,7 @@ import GX.Lorentz.HSTriangle
 /-!
 # The surgery backwards (BBS § 7.2) with cylindrical neighbourhoods: `C₀` cylindrical about the vertex of `e(Σ)`, `C` about a point of the line of `𝒫_θ`
 
-Research target `T-bbs-s7-local-cylindrical` (`roadmap/roadmap.toml`), a step towards `bbsprop:example` (`papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089). No label is marked: whether « obtained by a surgery » includes the slab of l.3053–3059 is OQ-213, open. `l.` is a line of that file. 0 `sorry`, standard axioms only.
+Research target `T-bbs-s7-local-cylindrical` (`roadmap/roadmap.toml`), a step towards `bbsprop:example` (`papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089). No label is marked here: `bbsprop:example` is marked in `GX/BBS/SurgeryEvery.lean`, under DEC-353, with the slab of l.3053–3059 and a small `M'`; this file has a large `M'` without the slab. `l.` is a line of that file. 0 `sorry`, standard axioms only.
 
 > There is a cylindrical neighborhood $C$ of $p$ and a cylindrical neighborhood $C_0$ of the interaction point $p_0$ in $e(\Sigma)$ such that $C\setminus ( I^+(p)\cup I^-(p))$ is isometric to $C_0\setminus(I^+(p_0)\cup I^-(p_0))$. (l.3047–3049)
 >

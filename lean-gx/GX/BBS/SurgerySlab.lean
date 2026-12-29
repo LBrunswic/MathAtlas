@@ -6,7 +6,7 @@ import GX.Lorentz.HSTriangle
 /-!
 # The slab of the surgery backwards (BBS § 7.2): `M'` and the spacetime without interaction are surfaces `× ℝ`, and `M'` is a retract of `M̂`
 
-Research target `T-bbs-s7-example-slab` (`roadmap/roadmap.toml`), a step towards `bbsprop:example` (`papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089). No label is marked: whether « obtained by a surgery » includes the slab of l.3053–3059 is OQ-213, open; this file proves what the answer SLAB asks. `l.` is a line of that file. 0 `sorry`, standard axioms only.
+Research target `T-bbs-s7-example-slab` (`roadmap/roadmap.toml`), a step towards `bbsprop:example` (`papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089). No label is marked here: `bbsprop:example` is marked in `GX/BBS/SurgeryEvery.lean`, under DEC-353, for every `M̂`, a small `M'` and no slice; this file has `M'` between two closed surfaces of `M̂`, and needs a slice. `l.` is a line of that file. 0 `sorry`, standard axioms only.
 
 > Take an open deformation retract $M'\subset M$ with spacelike boundary such that $\partial_\pm C\subset\partial M'$. […] In this way we get a spacetime $\hat M$ homeomorphic to $\Sigma\times\mathbb R$ with an interaction point modelled on $e(\Sigma)$. We say that $\hat M$ is obtained by a surgery on $M'$. (l.3053–3059)
 >
@@ -47,7 +47,7 @@ Research target `T-bbs-s7-example-slab` (`roadmap/roadmap.toml`), a step towards
 
 ## SCOPE (disclosed)
 
-* **(a) The slice `S₀` is not printed**, nor that `M̂` is second countable, which by hand follows from `M̂ ≃ₜ S × ℝ`, `S` a surface; whether the slab is in the statement, and the slice with it, is OQ-213. The `S` of the conclusion is the type of `S₀`; that it is the `S` of `M̂ ≃ₜ S × ℝ` (l.3064–3065) is not said, `M̂` not determining `S`; by hand it is so if `S` is compact and `S₀ → M̂` a homotopy equivalence.
+* **(a) The slice `S₀` is not printed**, nor that `M̂` is second countable, which by hand follows from `M̂ ≃ₜ S × ℝ`, `S` a surface; the statement of record of `bbsprop:example` has the slab and not the slice (DEC-353, `GX.SurgeryEvery.example_every`, a small `M'`). The `S` of the conclusion is the type of `S₀`; that it is the `S` of `M̂ ≃ₜ S × ℝ` (l.3064–3065) is not said, `M̂` not determining `S`; by hand it is so if `S` is compact and `S₀ → M̂` a homotopy equivalence.
 * **(b) `C₀` is not said to be cylindrical in `M̂`**: `M̂` has no relation of record at `p₀`. That no other point of `S±′` is in the future or past of `p₀` in `M̂` is not claimed, nor that `S±′` are acausal in `M̂`.
 * **(c) `M'` is not said to contain `S₀`**, but by construction it contains a slice through `p₀` close to it; this is not in the statement.
 * **(d) `M⁰` may have other singular lines** (l.3087 says « only one »), and is a part of the spacetime that `example_slice` gives; `C` is cylindrical in `M⁰`, not in `N₀`, where its caps are missing.

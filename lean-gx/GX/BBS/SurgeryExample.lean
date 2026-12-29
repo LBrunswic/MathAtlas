@@ -6,7 +6,7 @@ import GX.Lorentz.ExtensionGlue
 /-!
 # The surgery backwards (BBS § 7.2): off the cones of the interaction, an open part of a spacetime with one interaction is isometric to a spacetime without interaction off the cones of a particle
 
-`bbsprop:example`, `papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089. Roadmap target `T-bbs-s7-example-surgery` (`papers/bbs/NOTES-3+1.md` N68 § 2; DEC-284, DEC-331, DEC-335). `l.` is a line of that file. The row is partial and the label is not marked: the relation `IsSurgery` leaves out the slab `S × ℝ` of the printed definition (SCOPE (a)). 0 `sorry`, standard axioms only.
+`bbsprop:example`, `papers/bbs/legacy/labeled/colI_v1.tex` l.3062–3071, proof l.3073–3089. Roadmap target `T-bbs-s7-example-surgery` (`papers/bbs/NOTES-3+1.md` N68 § 2; DEC-284, DEC-331, DEC-335). `l.` is a line of that file. The label is marked in `GX/BBS/SurgeryEvery.lean`, under DEC-353: `GX.SurgeryEvery.example_every` has the slab `S × ℝ` of the printed definition, for a small `M'`. The relation `IsSurgery` alone leaves the slab out (SCOPE (a)); this file has a large `M'`. 0 `sorry`, standard axioms only.
 
 > Let $\hat M$ be a spacetime with conical singularities homeomorphic to $S\times\mathbb R$ containing only one interaction between particles. Suppose moreover that a neighborhood of the interaction point is isometric to an open subset in $e(\Sigma)$, where $\Sigma$ is a HS-surface as in Lemma~\ref{surgery-key}.
 > Then a subset of $M$ is obtained by a surgery on a spacetime without interaction. (l.3064–3070)

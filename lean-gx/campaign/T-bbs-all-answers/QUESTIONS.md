@@ -1,6 +1,6 @@
-# Five questions on *Collisions of particles in locally AdS spacetimes I*
+# Four questions on *Collisions of particles in locally AdS spacetimes I*
 
-Lines of `colI_v1.tex`. Of the 68 statements to certify, 53 are certified; the other 15 wait only on these answers. With those recommended, 13 are certified and 2 leave the count, with no proof left to write. « All as recommended » is enough as an answer.
+Lines of `colI_v1.tex`. Of the 68 statements to certify, 54 are certified; the other 14 wait only on these answers. With those recommended, 12 are certified and 2 leave the count, with no proof left to write. « All as recommended » is enough as an answer.
 
 **OQ-179 (l.896–921). Is a tachyon, or a photon, called « positive » when it attracts the light rays?** YES or NO.
 The text says so at l.1249 and l.1476; the definition says the opposite if its g is the one of l.739.
@@ -18,11 +18,6 @@ The text says so at l.1249 and l.1476; the definition says the opposite if its g
 - YES: the remark leaves the count; we do not say whether the report is right.
 - NO: it stays open until these spacetimes are built, and we have no route for that yet.
 - **Recommended: YES.** No proof of the paper uses these lines.
-
-**OQ-213 (l.3062–3071). Does « obtained by a surgery » include the slab of l.3053–3059?** SLAB or LOCAL. The proposition is certified with either word.
-- SLAB: one hypothesis is added, that a closed acausal space-like slice passes through the interaction point. The part obtained is this slice × ℝ; that the slice is the S of l.3064 is not claimed.
-- LOCAL: no hypothesis is added, but the surgery is asked for only near the two points, without the slab.
-- **Recommended: SLAB.** l.3053–3059 define the surgery so, and the proof (l.3084) uses it.
 
 **OQ-216 (l.1832–1842). May the theorem on convex polyhedra be left out of the count?** YES or NO.
 Its proof is, in the text, « a direct translation » of Theorem 1.3 of [cpt]. We have neither proved it nor compared the two.
