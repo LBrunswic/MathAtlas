@@ -1,0 +1,241 @@
+{
+ "target": "T-bbs-s7-btzlike-no-cylinder",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "bbsrem:itemize_spacelike_slice_through",
+   "faithful": false,
+   "marked_correctly": true,
+   "status": "partial, not marked, disclosed",
+   "notes": "No label certified. The file refutes the first sentence for one class (all singular lines) and one reading (acausal slice), both disclosed."
+  }
+ ],
+ "statements": {
+  "readings": "Slice: IsSpacelikeSurface is l.2368-2369 (closed, edgeless, locally acausal, C¹ space-like off the lines), and acausal in the whole of M, twice: IsAcausal, and x ≤ y ⇒ x = y on S. More than the text asks, so the counterexample is the stronger. Cylindrical: IsCylindrical of record (DEC-213), l.3021-3027 clause by clause.",
+  "negation": "RemarkForAllLines is l.3020 + l.3035-3036 with M ≃ T × ℝ, S ≃ T, p any point of S, and (𝓝 p).HasBasis (cylindrical); remarkForAllLines_false is its negation. No hypothesis was added that weakens the refutation. C is asked to be the Causality of record of M, and `causality` is one.",
+  "do_other_readings_save_it": "(i) An empty cap allowed: no, for small neighbourhoods (recomputed by hand: the other cap would be a disc that covers an annulus finitely). (ii) p off the BTZ-like lines: by hand no, if the slice crosses an extreme one (N76 § 1); undecided if it crosses a non-extreme one. (iii) Lines massive only: yes, a theorem (GX.AcausalSlice, GX.SmoothSlices). (iv) Cauchy surface: not decided by this file; by hand no, with an extreme line.",
+  "no_cylinder": "isCylindrical_false_of_btzLike: any singular AdS structure, any C of record, any T, any U; types btzFuture, btzPast, extremeBTZ b. Its hypotheses are met at once by the region (non-extreme). For the extreme types no instance with a Causality is compiled; Iplus_eq_empty and Iminus_eq_empty do not need one. Overlap: GX.CylindricalRetract.no_nhds_hasBasis_of_eq_empty has the last step (I⁺ or I⁻ empty ⇒ no basis); new here are the emptiness at these lines and the example.",
+  "causality": "Not vacuous: a definition with both openness clauses proved, at the line too, and toPrecausality = the relations of record by rfl.",
+  "cauchy_through_line": "Right. IsCauchySurface is « every inextensible causal curve meets S in exactly one point »; the columns σ, φ = const. are inextensible and end on the line, so S ∖ {y} has points with σ < σ(y) and σ > σ(y) and none with σ = σ(y)."
+ },
+ "status_by_question": {
+  "a_first_sentence_acausal": "PROVED false when M may have BTZ-like lines. Proved true when the slice crosses particles only (other lines off it allowed, with a Causality of record).",
+  "b_first_sentence_cauchy": "Proved true for massive particles. With BTZ-like lines: this example decides nothing, a theorem. BY HAND not true: the extreme line of N76 § 1. NOT IN LEAN.",
+  "c_corollary": "Proved true for either word when the slice crosses particles only. With an extreme BTZ-like line crossed by a compact Cauchy surface, hence for either word: BY HAND not true. In Lean only the step lower_slice_misses. Undecided: a slice that crosses a non-extreme BTZ-like line, a photon, a tachyon.",
+  "second_sentence": "Nothing new here."
+ },
+ "by_hand_recomputed": {
+  "N76_cauchy_surface": "cos t = (s/y)exp(−a/y²), u = 1/y, w = au²: space-like iff (1−2w)² < 1 − s²u²e^{−2w}, that is (s²/a)e^{−2w} < 4(1−w), true on 0 < w ≤ 1/2 when s² < 4a, as e^{−2w} < 1 − w there; at w = 1/2 the slope is 0, so it continues by a constant (cos t < 0.86). It tends to e + sλ. Acausal: a causal curve that leaves it stays above it by a positive amount of conformal time, so reaches ℓ₂ at an s′ < s, and along ℓ₂ the future is s′ → 0. Meets every inextensible curve: one that never crosses it in M ends on ℓ₂ at some s′ ≥ s and must go down ℓ₂, a light-like line, through s. So it is a compact Cauchy surface.",
+  "N76_no_cylinder": "S₋ compact, locally acausal; if it misses ℓ₂ its projection along ∂_t is locally injective, open, onto Σ*, not compact. So it meets ℓ₂ at a q without future, against S₋ ⊂ I⁻(S₊). Right.",
+  "empty_cap": "REPORT by_hand_first (i) and (ii) are right. (ii): S₋ = {θ = g(φ)} has the form cos²g dσ² + (sin²g − g′²)dφ², and I⁻(p) = {|σ| < h}, so the cap is a disc.",
+  "wrong_hand_claim": "{h = √(1+σ²) − 1} is NOT a Cauchy surface of M: finding 1."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 6-11 lake env lean -DwarningAsError=true on a copy renamed by the graduation rules, 38 s; again with lean_edits applied: silent",
+  "graduation": "header ends at character 5961 with the edits; no clash with GX.BTZSlice; no public name starts with not_"
+ },
+ "scope_of_files": "The closer's files only: the scaffold file and REPORT.json.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json: by_hand_first",
+   "what": "A hand claim is wrong: {h = √(1+σ²) − 1} is not a Cauchy surface. The light-like curve h = σ − 2, φ constant, is causal, inextensible (it goes from the horizon to the point σ = 2 of the line) and misses it, since √(1+σ²) > σ − 1. Half of it, h = (√(1+σ²) − 1)/2, is one. No Lean statement and no docstring uses it.",
+   "fix": "report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean: hypothesis checklist and SCOPE (d)",
+   "what": "The checklist sends the reader to cauchy_through_line « for the other reading », as if it settled the Cauchy case. It does not, and by hand an extreme line gives an example there.",
+   "fix": "lean_edits (comments only)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json: kb_proposals, consumers_need",
+   "what": "« Counterexamples with a Cauchy slice through a BTZ-like line need an extreme line » is said without its status: proved for discs of this M only; by hand for surfaces of this M; a sketch for any M.",
+   "fix": "report_edits; the kb entry is rewritten"
+  },
+  {
+   "severity": "minor",
+   "where": "roadmap/roadmap.toml, title of the target; N76 § 7",
+   "what": "« Its first sentence is false » without « read with an acausal slice »; and N76's new text for OQ-211, « both sentences are then false as printed », says as a fact what is by hand for Cauchy surfaces and for the corollary.",
+   "fix": "master_text 6_roadmap, 7_registers"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, OQ-211",
+   "what": "Not of the closer. « (2) is false, even with M homeomorphic to S × ℝ » is by hand for the slabs that (2) speaks of, as its own parenthesis says.",
+   "fix": "master_text 7_registers: « can fail »"
+  }
+ ],
+ "row_opinion": {
+  "recommended_answer": "CAUCHY and YES is still the best, and the reason is stronger. With NO, the first sentence needs a correction: by a theorem for ACAUSAL, by hand for CAUCHY. ALL.json needs no change for the recommended answer.",
+  "closed_by_a_theorem_serving_every_answer": "The remark: no. With NO and ACAUSAL its first sentence is false, a theorem; and its second sentence needs one more hypothesis with ACAUSAL. The corollary: GX.AcausalSlice.surgery_corollary_of_isAcausal serves both words of question 1, and only question 2 is left; with NO it covers only the slices that cross particles, and by hand the printed sentence then fails. So no theorem serves YES and NO; only a delegated choice of the class (« the slice crosses massive particles only », as DEC-352 (b)) could close it before the author answers. Not recommended: the question is before him and costs one word.",
+  "further_lean": "None before the answer. If NO: first the example without particles, ℍ² modulo a parabolic element with its extreme line, a disc Cauchy surface, M ≃ ℂ × ℝ, which decides the first sentence for CAUCHY (one or two dispatches [c]); then the corollary with particles, T-bbs-s7-slice-crosses-btzlike."
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean",
+   "old": "For the other reading, `cauchy_through_line` |",
+   "new": "« Cauchy surface », the other reading, is not decided here: SCOPE (d) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean",
+   "old": "* (d) `cauchy_through_line` is about this `M`. A Cauchy surface of `M` with a double point on the line is not built.",
+   "new": "* (d) For a Cauchy surface `S ≃ₜ T` in place of the acausal slice the sentence is not decided here: `cauchy_through_line` says only that this `M`\n  is no example against it. By hand, not formalized: there is one with an extreme BTZ-like line, which a compact Cauchy surface crosses (N76 § 1)."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json",
+   "old": "afb01689bce4e36d96d88f4ac2df16284584eb98cf78a228a79c538b9c72b266",
+   "new": "67c9b4373b024af3d09a5a02937de97a036af7e61bef8338673fda773c13c0ae"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json",
+   "old": "By hand {h = sqrt(1 + sigma^2) - 1} is a Cauchy surface of record of M through the line: two discs with a common point, not a surface.",
+   "new": "By hand {h = (sqrt(1 + sigma^2) - 1)/2} is a Cauchy surface of record of M through the line: two discs with a common point, not a surface. (Without the factor 1/2 it is none: the light-like curve h = sigma - 2, phi constant, is inextensible, ends on the line, and does not meet it.)"
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json",
+   "old": "Counterexamples with a Cauchy slice through a BTZ-like line need an extreme line.",
+   "new": "By hand, no Cauchy surface of the hole that is a surface contains a point of its line; for the non-extreme lines of any M this is only a sketch. One crosses an extreme line in the example of N76 section 1, light-like curves along the line being causal."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json",
+   "old": "should say: the first sentence, for an acausal slice, is proved false; for a Cauchy surface it is not decided by this example; the corollary by hand",
+   "new": "should say: the first sentence, for an acausal slice, is proved false; for a Cauchy surface it is not decided by this example, and there is an example by hand, with an extreme line; the corollary by hand, the same example, for both words"
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean": {
+   "before": "afb01689bce4e36d96d88f4ac2df16284584eb98cf78a228a79c538b9c72b266",
+   "after": "67c9b4373b024af3d09a5a02937de97a036af7e61bef8338673fda773c13c0ae"
+  },
+  "lean-gx/campaign/T-bbs-s7-btzlike-no-cylinder/REPORT.json": {
+   "before": "b8bd85ee206ab84bac0aeefd7451862cc6b56294ce66d855842f5a67b12443cb",
+   "after": "667a38b1ff370baaa03e85369257061c1ca289601283810d0be5bf9a3171e7cd"
+  }
+ },
+ "master_text": {
+  "order": "lean_edits, report_edits; git mv of the scaffold file to lean-gx/GX/BBS/BTZLikeNoCylinder.lean (GXScaffold → GX in the text: nothing to replace but what the usual rule finds; it was compiled renamed); then the lists below, in any order, in one commit, ALL.json with the OQ-211 row. No label certified, no DEC row.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "by hand, no slab of a small enough cylindrical neighbourhood is, whatever its slices. The mark waits on OQ-211.",
+    "new": "by hand, no slab of a small enough cylindrical neighbourhood is, whatever its slices. T-bbs-s7-btzlike-no-cylinder (atlas-team, 2026-12-29; GX/BBS/BTZLikeNoCylinder.lean), on the lines that M may have: a point of a BTZ-like line, extreme or not, has no cylindrical neighbourhood, ∂₊C or ∂₋C being empty, and an acausal slice can pass through it, a disc in an M homeomorphic to ℂ × ℝ; so the first bullet, for an acausal slice, does not hold with these lines. In that M no Cauchy surface that is a disc passes through the line; for a Cauchy surface there is an example by hand only, with an extreme BTZ-like line. The mark waits on OQ-211."
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX/BBS/AcausalSlice.lean\", \"GX/Lorentz/SliceHomotopy.lean\"]",
+    "new": "\"GX/BBS/AcausalSlice.lean\", \"GX/Lorentz/SliceHomotopy.lean\", \"GX/BBS/BTZLikeNoCylinder.lean\"]"
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "\"GX.SliceHomotopy.well_instance\", \"GX.SliceHomotopy.cut_retract_instance\"]",
+    "new": "\"GX.SliceHomotopy.well_instance\", \"GX.SliceHomotopy.cut_retract_instance\", \"GX.BTZSlice.isCylindrical_false_of_btzLike\", \"GX.BTZSlice.slice_through_btzLike\", \"GX.BTZSlice.cauchy_through_line\"]"
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BBS.ThreeLinesCCC\n",
+    "new": "import GX.BBS.ThreeLinesCCC\nimport GX.BBS.BTZLikeNoCylinder\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": [
+   {
+    "title": "No cylindrical neighbourhood at a BTZ-like line: GX.BTZSlice.isCylindrical_false_of_btzLike; the black-hole region of ℬ with its line has a Causality, and acausal discs through every point of the line",
+    "kind": "pattern",
+    "body": "T-bbs-s7-btzlike-no-cylinder. GX/BBS/BTZLikeNoCylinder.lean, namespace GX.BTZSlice. (1) Iplus_eq_empty, Iminus_eq_empty: at a point of type btzFuture or extremeBTZ true (btzPast, extremeBTZ false) I⁺ (I⁻) is empty in the relations of record, for any singular AdS structure and without a Causality. lower_slice_misses: S₋ of a cylindrical neighbourhood, of any point, misses the future lines. (2) Coordinates inside the hole: τ = tanh h, y₁/(ηx₀) = tanh σ; the metric is (dσ² − dh²)/cosh² h + tanh² h dφ². e^{h+σ} and e^{h−σ} decrease along causal curves run towards the line (closer_of_le), so the level sets of any product of them with positive exponents are acausal. (3) causality: I^±(x) is open also at the line, for a point time-like related to the foot of y in the quadric is related to all the points near y; on an open part, toPrecausality_restrict_toSubtype. (4) cauchy_through_line: in this region a Cauchy surface through a point y of the line is cut by y, so is not a disc. To test a slice σ ↦ h(σ) for Cauchy use the light-like curves h = ±(σ − σ₁): h(σ) = √(1+σ²) − 1 misses that of σ₁ = 2, half of it meets all, by hand. (5) For a Cauchy surface that is a surface and crosses a BTZ-like line, take an extreme line, by hand (papers/bbs/NOTES-3+1.md N76 § 1)."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "bbsrem:itemize_spacelike_slice_through (l.3031–3037), its first sentence is false if the singular lines may be BTZ-like: a singular AdS spacetime M ≃ ℂ × ℝ, a point p of a future BTZ-like line,",
+    "new": "bbsrem:itemize_spacelike_slice_through (l.3031–3037), its first sentence, read with an acausal slice, is false if the singular lines may be BTZ-like: a singular AdS spacetime M ≃ ℂ × ℝ, a point p of a future BTZ-like line,"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "BRINGS no row; it changes OQ-211 (exact pair in N76 § 7).",
+    "new": "BRINGS no row; it changes OQ-211 (exact pair in N76 § 7). RESULT (audit, 2026-12-29, one dispatch): true with the title corrected, GX/BBS/BTZLikeNoCylinder.lean, 0 sorry, no label marked: GX.BTZSlice.slice_through_btzLike and remarkForAllLines_false, for the future and the past line of ℬ, every φ₁, ζ > 0 and every point of the line; M is {|y₁| < −x₀} (the inside of the hole and the line), the slice y₁/(−x₀) = tanh(2 artanh τ + s), acausal in all of M. isCylindrical_false_of_btzLike: no cylindrical neighbourhood at a point of a BTZ-like line, extreme or not, of any singular AdS spacetime with a Causality of record. With « Cauchy surface » for « spacelike slice » the example decides nothing: no Cauchy surface of M that is a disc passes through the line (cauchy_through_line). For Cauchy surfaces, and for the corollary, there is only the example by hand of N76 § 1, checked again by the audit: T-bbs-s7-slice-crosses-btzlike."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "compiled, lower_slice_misses (N76).",
+    "new": "proved, GX.BTZSlice.lower_slice_misses (GX/BBS/BTZLikeNoCylinder.lean), for a Causality of record of M₂, which is to be built too."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "MISSING in the library: an extreme BTZ-like line adjoined to a cusp at κ = −1 (GX.BBS.AdjoinLines is for ζ > 0), a slice through it.",
+    "new": "MISSING in the library: an extreme BTZ-like line adjoined to a cusp at κ = −1 (GX.BBS.AdjoinLines is for ζ > 0), a slice through it. FIRST STEP, without particles [r]: Σ* = ℍ² modulo a parabolic element, M₂ ≃ ℂ × ℝ, and the disc cos t = (s/y)·exp(−a/y²) for y ≥ √(2a), cos t constant for y ≤ √(2a), 0 < s² < 4a, a Cauchy surface through the point e + sλ of ℓ₂; with GX.BTZSlice.isCylindrical_false_of_btzLike it decides the first sentence of the remark for Cauchy surfaces."
+   }
+  ],
+  "7_registers": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "(2) is false, even with M homeomorphic to S × ℝ and the slice to S, S an annulus",
+    "new": "(2) can fail, even with M homeomorphic to S × ℝ and the slice to S, S an annulus"
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "NO: no row now; a slice that crosses a photon or a tachyon is not treated, and the remark would close as a correction.",
+    "new": "NO: no row. M may then have BTZ-like lines, whose points have no future or no past (l.1048), hence no cylindrical neighbourhood, one of the discs ∂±C of l.3024 being empty (proved). With ACAUSAL, (1) is then false (proved: M homeomorphic to ℂ × ℝ, p on such a line, the slice a disc, `GX.BTZSlice.slice_through_btzLike`). With CAUCHY, this example decides nothing (proved: no Cauchy surface of that M is a disc through the line); there is another by hand, not in Lean, where a compact Cauchy surface crosses an extreme BTZ-like line, against (1), and, with particles in M, against the corollary, for both words. The remark would close as a correction, and the corollary too if that example is confirmed; a slice that crosses a photon or a tachyon is not treated."
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "BTZ-like lines have their own surgery (l.3299), and (2) is then true.",
+    "new": "BTZ-like lines have their own surgery (l.3299), and (1), (2) and the corollary are then true as read; with NO, (1) needs a correction, for ACAUSAL by a theorem, for CAUCHY by hand."
+   }
+  ],
+  "8_questions": [
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md",
+    "old": "- NO to (2): neither is certified now; a slice that crosses a photon or a tachyon is not treated.\n",
+    "new": "- NO to (2): neither is certified. M may then have BTZ-like lines; their points have no future, or no past, hence no cylindrical neighbourhood. With ACAUSAL, the first sentence of the remark is then false, by a proved example: an acausal disc through a point of such a line. With CAUCHY that example decides nothing; against the remark with CAUCHY, and against the corollary with either word, we have an example by hand only, not checked in Lean. A slice that crosses a photon or a tachyon is not treated.\n"
+   }
+  ],
+  "9_all_json": [
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "By hand: the first sentence fails at a point where the slice meets an extreme BTZ-like line, and the second one for some M with a BTZ-like line off the slice. CONSEQUENCES.",
+    "new": "Proved too: a point of a BTZ-like line, extreme or not, has no cylindrical neighbourhood, one of the discs ∂±C being empty (GX.BTZSlice.isCylindrical_false_of_btzLike); so the first sentence, read with an acausal slice, is false: M homeomorphic to ℂ × ℝ, p on such a line, the slice a disc (GX.BTZSlice.slice_through_btzLike). No Cauchy surface of that M is a disc through the line (GX.BTZSlice.cauchy_through_line). By hand, not in Lean: an example with a compact Cauchy surface that crosses an extreme BTZ-like line, against the first sentence and, with particles in M, against the corollary; and one with a BTZ-like line off the slice, against the second sentence. CONSEQUENCES."
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "the remark would be certified as a correction, to be accepted by the author, the corollary once these lines are treated.",
+    "new": "the remark would be certified as a correction, to be accepted by the author, and so would the corollary if the example by hand is confirmed (T-bbs-s7-slice-crosses-btzlike)."
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "so a slice through p that crosses a photon or a tachyon is to be treated, and the failures at BTZ-like lines are to be built.",
+    "new": "so a slice through p that crosses a photon or a tachyon is to be treated. At a point of a BTZ-like line there is no cylindrical neighbourhood (GX.BTZSlice.isCylindrical_false_of_btzLike), and an acausal slice can pass there (GX.BTZSlice.slice_through_btzLike); the example with a Cauchy surface is by hand (T-bbs-s7-slice-crosses-btzlike)."
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "By hand, the first sentence fails where the slice meets an extreme BTZ-like line, and the second one for some M with a BTZ-like line off the slice: the row would close",
+    "new": "By hand, the second sentence fails for some M with a BTZ-like line off the slice. The row would close"
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "is to be treated: push-offs of the slice at such a point.",
+    "new": "is to be treated: push-offs of the slice at such a point. If the slice crosses an extreme BTZ-like line there is, by hand, an example against the corollary (T-bbs-s7-slice-crosses-btzlike)."
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "Other lines of M off the slice are allowed when M has a Causality of record. Instance, without Cauchy surface",
+    "new": "Other lines of M off the slice are allowed when M has a Causality of record; a BTZ-like line that the slice crosses is not: its points have no cylindrical neighbourhood (GX.BTZSlice.slice_through_btzLike). Instance, without Cauchy surface"
+   }
+  ],
+  "10_notes": "papers/bbs/NOTES-3+1.md: no edit; the pair of N76 § 7 for OQ-211 is replaced by 7_registers (it said « both sentences are then false as printed »)."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean statement or proof was written by the audit: two comments, texts, and a hand claim of REPORT.json. The renamed file with the comments compiles.",
+ "rehearsal": "On a copy of the hub at 708a5292 (after T-btz-countable-lines and T-bbs-three-lines-ccc): the 24 pairs apply, each old string found once; curation.toml, roadmap.toml, ALL.json parse; registers.py and restate.py bbs hold; roadmap.py gives the same output as before the edits on the copy, which has no git (so its violations there, equal in both, are of the copy). apply_all.py then rehearsed on 12 answers: all (139 pairs, 39 files); 211 = CAUCHY,YES; ACAUSAL,YES; CAUCHY,NO; ACAUSAL,NO; and 7 mixed or partial subsets. Two sequences on several days written in full (212, then 211=ACAUSAL,NO, then 179, then 216=NO; 211=CAUCHY,YES then the other three): registers and curation valid."
+}

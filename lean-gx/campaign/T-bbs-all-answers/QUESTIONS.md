@@ -11,7 +11,7 @@ The text says so at l.1249, l.1476 and l.1505; the definition says the opposite 
 **OQ-211 (l.3031–3050). (1) Is « a spacelike slice through p » ACAUSAL, or a CAUCHY surface? (2) In § 7.2, are the singular lines of M massive particles only, YES or NO?**
 - CAUCHY, YES: the remark and the corollary are certified. The « open retract » of l.3038 cannot exist; it becomes an open slab whose closure is a deformation retract, for arbitrarily small neighbourhoods.
 - ACAUSAL, YES: both are certified, but l.3038 also needs that the inclusion of the slice in M is a homotopy equivalence.
-- NO to (2): neither is certified now; a slice that crosses a photon or a tachyon is not treated.
+- NO to (2): neither is certified. M may then have BTZ-like lines; their points have no future, or no past, hence no cylindrical neighbourhood. With ACAUSAL, the first sentence of the remark is then false, by a proved example: an acausal disc through a point of such a line. With CAUCHY that example decides nothing; against the remark with CAUCHY, and against the corollary with either word, we have an example by hand only, not checked in Lean. A slice that crosses a photon or a tachyon is not treated.
 - **Recommended: CAUCHY, YES.** § 7 is about globally hyperbolic examples, § 7.2 about conical singularities, and l.3038 needs no new hypothesis.
 
 **OQ-212 (l.1394–1402). May the report on Matschull's spacetimes be left out, as a report on another paper?** YES or NO.

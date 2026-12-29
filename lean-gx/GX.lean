@@ -490,6 +490,7 @@ import GX.BBS.PositiveRelative
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
 import GX.BBS.ThreeLinesCCC
+import GX.BBS.BTZLikeNoCylinder
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/

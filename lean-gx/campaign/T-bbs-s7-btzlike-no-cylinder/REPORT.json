@@ -1,0 +1,107 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-s7-btzlike-no-cylinder",
+ "date": "2026-12-29",
+ "files": [
+  "scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/BTZLikeNoCylinder.lean": "67c9b4373b024af3d09a5a02937de97a036af7e61bef8338673fda773c13c0ae"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound (the seven statements below)",
+ "labels": [
+  {
+   "label": "bbsrem:itemize_spacelike_slice_through",
+   "tex_lines": [
+    3031,
+    3040
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.BTZSlice.slice_through_btzLike",
+    "GX.BTZSlice.remarkForAllLines_false",
+    "GX.BTZSlice.isCylindrical_false_of_btzLike",
+    "GX.BTZSlice.cauchy_through_line",
+    "GX.BTZSlice.instance_future"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M homeomorphic to S x R (l.3020)",
+     "here": "carried in the example, S = C",
+     "note": "not used in isCylindrical_false_of_btzLike"
+    },
+    {
+     "paper": "cylindrical (l.3021-3027)",
+     "here": "the definition of record IsCylindrical (DEC-213)",
+     "note": "caps homeomorphic to C, so not empty"
+    },
+    {
+     "paper": "a spacelike slice through p exists (l.3035)",
+     "here": "reading: closed, edgeless, space-like (IsSpacelikeSurface) and acausal in M",
+     "note": "the refutation uses the stronger hypothesis, so it also refutes « closed and space-like »"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.3035-3036, read with an acausal slice, is false if p may lie on a BTZ-like line: M = the black-hole interior of B with its singular line, homeomorphic to C x R; through every point p of the line passes a closed, edgeless, acausal space-like disc, and p has no cylindrical neighbourhood (slice_through_btzLike, remarkForAllLines_false). Same for the past line.",
+    "l.3021-3027 cannot be met at any point of a BTZ-like line, extreme or not, in any singular AdS spacetime: a cap is empty (isCylindrical_false_of_btzLike). For the extreme ones the emptiness is proved without a Causality; the theorem on the cylinder asks for one, and no instance with an extreme line and a Causality is given.",
+    "By S_- in I^-(S_+) (l.3026) the lower slice of a cylindrical neighbourhood of any point misses all the future BTZ-like lines (lower_slice_misses)."
+   ],
+   "questions": [
+    "OQ-211, second question, with NO: the first sentence is false as printed for an ACAUSAL slice (proved). For a CAUCHY slice this example does not decide it: in this M no Cauchy surface through the line is a disc (cauchy_through_line). Reading taken: a cap that is empty is not a disc."
+   ]
+  }
+ ],
+ "title_clause_by_clause": {
+  "a singular AdS spacetime M homeomorphic to C x R": "region, isSingularAdSSpacetime_region, regionHomeoPlane",
+  "a point p of a future BTZ-like line": "every point of the line; class {btzFuture}; the past line too (b = false)",
+  "a closed, edgeless, acausal space-like disc through p": "slice, isSpacelikeSurface_slice, isAcausal_slice (all of M, not only locally), eq_of_le_slice, sliceHomeo",
+  "no cylindrical neighbourhood of p": "isCylindrical_false_of_btzLike, any T, any U"
+ },
+ "differences_from_the_plan": [
+  "The slice is sigma = 2h + s (nA nB^3 = e^{-2s}), not y1 = 2 tau: it is acausal in all of M by two monotone functions, and there is one through every point of the line.",
+  "M is {|y1| < eta x0}, not {x0 < 0}: on {x0 < 0} the planner's coordinates (y1, tau, phi) also hold, but h and sigma do not. By hand the slice is a slice of {x0 < 0} and of B too.",
+  "File name BTZLikeNoCylinder.lean (dispatch), not SliceBTZLine.lean (block)."
+ ],
+ "by_hand_first": {
+  "one cap is empty: does the definition fail or is it met with an empty cap": "It fails: l.3024 says a space-like disc. If an empty cap were allowed [r, not formalized]: (i) small neighbourhoods still fail: for U of compact closure, radial projection from p maps the other cap to an annulus (the link of the past of p) by a proper local homeomorphism, so the cap is not a disc; the sentence on a fundamental family stays false; (ii) some large U meets the definition: with theta = arcsin tau, g(phi) on ]a, a+w[, w < zeta, g -> pi/2 at both ends and |g'| < sin g, U = M less {theta >= g(phi)}, S_- = {theta = g(phi)}, S_+ a similar strip nearer the line.",
+  "a space-like slice through such a point": "Exists, closed in M, acausal in M: proved. It is not a Cauchy surface of M: the curves that end on the line at sigma < s do not meet it [r], and no disc through the line is one (cauchy_through_line). By hand {h = (sqrt(1 + sigma^2) - 1)/2} is a Cauchy surface of record of M through the line: two discs with a common point, not a surface. (Without the factor 1/2 it is none: the light-like curve h = sigma - 2, phi constant, is inextensible, ends on the line, and does not meet it.)",
+  "the corollary's example": "Not built. Proved: S_- of any cylindrical neighbourhood misses the future lines. Missing: an extreme BTZ-like line adjoined to a cusp at kappa = -1, a compact slice through it, and « a compact locally acausal surface of the regular part would make the base compact » (N76 section 1)."
+ },
+ "instances": [
+  "instance_future: phi1 = 0, zeta = 1, p = (-1,0,0,0): slice, a regular point on it, another point of the line off it, no cylinder",
+  "slice_through_btzLike: all hypotheses of the remark at once, with the Causality `causality` built, both lines, every phi1, zeta > 0",
+  "exists_extreme_line: extreme lines of both signs, for Iplus_eq_empty / Iminus_eq_empty"
+ ],
+ "not_said": [
+  "nothing on the second sentence of the remark (l.3038)",
+  "nothing on light-like or space-like lines of degree 2",
+  "the corollary l.3042-3050 is not refuted here",
+  "cauchy_through_line is about this M only"
+ ],
+ "consumers_need": [
+  "T-bbs-s7-slice-crosses-btzlike: an extreme line in a globally hyperbolic M, with particles; isCylindrical_false_of_btzLike and lower_slice_misses apply as they are, given a Causality of record of that M",
+  "OQ-211: the replacement proposed in N76 section 7 is right for « p has no cylindrical neighbourhood (proved) »; « both sentences are then false as printed » should say: the first sentence, for an acausal slice, is proved false; for a Cauchy surface it is not decided by this example, and there is an example by hand, with an extreme line; the corollary by hand, the same example, for both words"
+ ],
+ "extra_decls": [
+  "GX.BTZSlice.causality",
+  "GX.BTZSlice.IsInward.closer",
+  "GX.BTZSlice.closer_of_le",
+  "GX.BTZSlice.regionHomeo",
+  "GX.BTZSlice.exists_chord",
+  "GX.BTZSlice.mem_nhds_of_line",
+  "GX.BTZSlice.inextensible_col",
+  "GX.BTZSlice.eq_of_kle_kStraight",
+  "GX.BTZSlice.kMetric_smul",
+  "GX.BTZSlice.trans_of_local"
+ ],
+ "kb_proposals": [
+  "Inside a BTZ-like hole use tau = tanh h, y1/(eta x0) = tanh sigma: the metric is (d sigma^2 - d h^2)/cosh^2 h + tanh^2 h d phi^2, and e^{h+sigma}, e^{h-sigma} decrease along causal curves run towards the line; any product with positive exponents has acausal level sets.",
+  "The black-hole region with its line has a Causality of record (GX.BTZSlice.causality): I^+-(x) is open at a BTZ-like line because a point that is timelike-related to the foot in the quadric is related to all its neighbours; restrict it with toPrecausality_restrict_toSubtype.",
+  "A non-extreme BTZ-like line is space-like: no Cauchy surface of the hole that contains one of its points is a surface there. By hand, no Cauchy surface of the hole that is a surface contains a point of its line; for the non-extreme lines of any M this is only a sketch. One crosses an extreme line in the example of N76 section 1, light-like curves along the line being causal."
+ ],
+ "notes": "No label marked. Graduation: git mv, no import to change. Typechecks in about 55 s, clean under -DwarningAsError=true."
+}

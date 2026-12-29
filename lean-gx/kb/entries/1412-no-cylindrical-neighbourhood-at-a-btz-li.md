@@ -1,0 +1,7 @@
+---
+id: 1412
+title: No cylindrical neighbourhood at a BTZ-like line: GX.BTZSlice.isCylindrical_false_of_btzLike; the black-hole region of ℬ with its line has a Causality, and acausal discs through every point of the line
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-s7-btzlike-no-cylinder. T-bbs-s7-btzlike-no-cylinder. GX/BBS/BTZLikeNoCylinder.lean, namespace GX.BTZSlice. (1) Iplus_eq_empty, Iminus_eq_empty: at a point of type btzFuture or extremeBTZ true (btzPast, extremeBTZ false) I⁺ (I⁻) is empty in the relations of record, for any singular AdS structure and without a Causality. lower_slice_misses: S₋ of a cylindrical neighbourhood, of any point, misses the future lines. (2) Coordinates inside the hole: τ = tanh h, y₁/(ηx₀) = tanh σ; the metric is (dσ² − dh²)/cosh² h + tanh² h dφ². e^{h+σ} and e^{h−σ} decrease along causal curves run towards the line (closer_of_le), so the level sets of any product of them with positive exponents are acausal. (3) causality: I^±(x) is open also at the line, for a point time-like related to the foot of y in the quadric is related to all the points near y; on an open part, toPrecausality_restrict_toSubtype. (4) cauchy_through_line: in this region a Cauchy surface through a point y of the line is cut by y, so is not a disc. To test a slice σ ↦ h(σ) for Cauchy use the light-like curves h = ±(σ − σ₁): h(σ) = √(1+σ²) − 1 misses that of σ₁ = 2, half of it meets all, by hand. (5) For a Cauchy surface that is a surface and crosses a BTZ-like line, take an extreme line, by hand (papers/bbs/NOTES-3+1.md N76 § 1).
