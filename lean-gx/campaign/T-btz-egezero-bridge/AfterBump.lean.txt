@@ -1,0 +1,48 @@
+-- Rehearsal, not in the library: compiled in scratch on lean-causal at hub commit 926fdf2c, on GX oleans built with the pin 51cbb004. To be put in a file under GX/BTZ/ after the bump of the pin.
+import GX.BTZ.EGeZeroBridge
+import Causal.Remarks.SingularComponents
+namespace GX
+open Set Filter Topology Function TopologicalSpace
+namespace EGeZeroBridge
+universe u v w y z
+local notation "𝐆" => Causal.Flat.isom 2
+local notation "𝐗" => Causal.Minkowski 2
+attribute [local instance] causalStr
+section
+variable {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {N : Type v} [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N]
+
+theorem isSpacetime_iff_isMassManifold {C : Causal.Causality M} : IsSpacetime C ↔ Causal.SingularComponents.IsMassManifold C := by
+  rw [isSpacetime_iff]
+  constructor
+  · rintro ⟨h1, h2, h3, -, h5⟩
+    have hc := Causal.SingularGeneral.massCovered_Ici.2 h3
+    exact ⟨h1, h2, hc, (Causal.SingularGeneral.eq_atlasCausality_iff_isoChartsCover hc).2 h5⟩
+  · exact fun h => ⟨h.t2, h.secondCountable, Causal.SingularGeneral.massCovered_Ici.1 h.covered, C.absolutelyMinimal, h.isoChartsCover⟩
+
+theorem isBTZEmbedding_iff_isMassBTZEmbedding {C : Causal.Causality M} {D : Causal.Causality N} {φ : M → N} :
+    IsBTZEmbedding C D φ ↔ Causal.SingularCBG.IsMassBTZEmbedding C D φ := by
+  rw [isBTZEmbedding_iff]
+  exact ⟨fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩, fun h => ⟨h.1, h.2, h.3, h.4, h.5⟩⟩
+
+theorem isBTZMaximal_iff_isBTZMax {C : Causal.Causality M} : IsBTZMaximal.{u, w} C ↔ Causal.SingularComponents.IsBTZMax.{u, w} C := by
+  refine forall₂_congr fun N _ => ?_
+  rw [← forall_str_iff]
+  simp only [isSpacetime_iff_isMassManifold, isBTZEmbedding_iff_isMassBTZEmbedding]
+end
+
+theorem btz_ext_nonneg {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M}
+    (h : IsSpacetime C) (hG : C.GloballyHyperbolic) :
+    ∃ (N : Type u) (_ : TopologicalSpace N) (_ : SingularGXStructure 𝐆 𝐗 N) (D : Causal.Causality N) (φ : M → N),
+      IsSpacetime D ∧ IsBTZEmbedding C D φ ∧ IsBTZMaximal.{u, z} D ∧
+        ∀ (N' : Type v) [TopologicalSpace N'] [SingularGXStructure 𝐆 𝐗 N'] (D' : Causal.Causality N') (φ' : M → N'),
+          IsSpacetime D' → IsBTZEmbedding C D' φ' → IsBTZMaximal.{v, u} D' →
+            ∃! a : N' ≃ₜ N, IsAEMorphism 𝐆 𝐗 a ∧ IsAEMorphism 𝐆 𝐗 a.symm ∧ a ∘ φ' = φ := by
+  obtain ⟨N, t, s, D, φ, h1, h2, h3, h4⟩ := Causal.SingularComponents.exists_btzMax.{u, v, z} (isSpacetime_iff_isMassManifold.1 h) hG
+  letI : SingularGXStructure 𝐆 𝐗 N := (strEquiv 𝐆 𝐗 N).symm s
+  refine ⟨N, t, inferInstance, D, φ, isSpacetime_iff_isMassManifold.2 h1, isBTZEmbedding_iff_isMassBTZEmbedding.2 h2,
+    isBTZMaximal_iff_isBTZMax.2 h3, fun N' _ _ D' φ' g1 g2 g3 => ?_⟩
+  simp only [isAEMorphism_iff_causal]
+  exact h4 N' D' φ' (isSpacetime_iff_isMassManifold.1 g1) (isBTZEmbedding_iff_isMassBTZEmbedding.1 g2) (isBTZMaximal_iff_isBTZMax.1 g3)
+#print axioms btz_ext_nonneg
+end EGeZeroBridge
+end GX

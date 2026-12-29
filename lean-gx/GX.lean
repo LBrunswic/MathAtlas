@@ -74,6 +74,7 @@ import GX.BTZ.SurfaceCompleteLip
 import GX.BTZ.LineStructure
 import GX.BTZ.RichardsSplit
 import GX.BTZ.CountableLines
+import GX.BTZ.EGeZeroBridge
 import GX.BTZ.AdmissibleLinear
 import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
