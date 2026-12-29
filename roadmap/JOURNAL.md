@@ -3483,3 +3483,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 6464729b
+
+## 2026-12-29 11:01 · wave of 2 · T-btz-extension-causality, T-btz-egezero-pgcd-ppcm
+- six rows of btz marked for every E_{≥0}-manifold: l.994, l.999, l.1026, l.1038; l.1341, l.1415 (DEC-363, which closes OQ-148 and OQ-149). Two independent audits for each, all A. Closure of btz **33 of 53**; bbs 55 of 68.
+- docstrings of five strict files left for a quieter merge.
+- in progress: T-btz-egezero-cauchy-abs-max (two audits A, a corrected form), T-btz-egezero-extension-hausdorff (audits), T-btz-egezero-add-param, T-btz-cusp-cauchy, T-btz-egezero-blunt-lemma.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 2ed5dee9
