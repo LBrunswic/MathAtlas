@@ -3476,3 +3476,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 95cdabab
+
+## 2026-12-29 10:28 · T-gx-causal-pin-bump-glues, T-btz-max-extension-rows
+- lean-gx is on lean-causal 337f2ca4; audit 1 minor. btzthm:BTZ_ext, btzthm:maximal_btz_extension, btzthm:globally_hyperbolic_manifolds_exists marked, massive lines included, no cited input: DEC-362; three readers, all A. OQ-150 closed. Closure of btz **27 of 53**; bbs 55 of 68.
+- next: T-btz-extension-causality, T-btz-egezero-cauchy-abs-max, T-btz-egezero-pgcd-ppcm, T-btz-cusp-cauchy, T-btz-egezero-extension-hausdorff.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 6464729b
