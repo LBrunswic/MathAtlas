@@ -3507,3 +3507,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 5f5aa56a
+
+## 2026-12-29 12:25 · T-btz-egezero-tube
+- btzlem:tube (l.635) marked as printed for every E_{≥0}-manifold; two audits A, no DEC row. Closure of btz **40 of 53**; bbs 55 of 68. With it, disjoint, locally finite spears at the BTZ points of a Cauchy surface (GX/BTZ/EGeZeroSpearFamily.lean): « Cauchy-complete » of l.1078 and l.1566 is a theorem.
+- in progress: T-btz-egezero-curve-spear (audits; the row waits on OQ-222), T-btz-abs-max-e0-printed. Started: T-btz-egezero-abs-max.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 95474c2f
