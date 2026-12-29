@@ -55,6 +55,7 @@ import GX.BTZ.Pgcd
 import GX.BTZ.PpcmHausdorff
 import GX.BTZ.Ppcm
 import GX.BTZ.IsomE0
+import GX.BTZ.PointTypes
 import GX.BTZ.CompleteCauchy
 import GX.BTZ.SpearFamily
 import GX.BTZ.RegCompleteCauchy

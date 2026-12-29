@@ -181,12 +181,10 @@ notes = "T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B
 
 [[row]]
 label = "btzlem:liouville"
-bucket = "D"
-lean_proved_override = "partial"
-blocked_on = "T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling)"
-extra_lean_files = ["GX/BTZ/Rigid.lean"]
-decls = ["GX.e0_rigid", "GX.e0_eqOn_of_eqOn_open"]
-notes = "T-btz-curation-existing (atlas-team, 2026-11-27): anchored on lean-gx Lean written for gx under gx's names (cited there as B21 results, unmarked), E₀ only: rigidity of E₀-morphisms (GX.e0_rigid) and their uniqueness from an open set (GX.e0_eqOn_of_eqOn_open), the Liouville step for E₀-manifolds. Partial: Lean narrower than the paper is never its anchor."
+bucket = "A"
+extra_lean_files = ["GX/BTZ/PointTypes.lean", "GX/Singular/Atlas.lean", "GX/BTZ/Rigid.lean"]
+decls = ["GX.BTZType.liouville", "GX.BTZType.isAEMorphism_iff_printed", "GX.IsAEMorphism.eq_of_eqOn", "GX.e0_rigid", "GX.e0_eqOn_of_eqOn_open"]
+notes = "T-btz-curation-general (atlas-team), audit AUDIT-1. As printed, for every analytical (G, X) and all singular (G, X)-manifolds: two a.e. (G, X)-morphisms f, g : M → N, M connected, equal on a non-empty open subset are equal (GX.BTZType.liouville, which is GX.IsAEMorphism.eq_of_eqOn of GX/Singular/Atlas.lean). The a.e. morphisms are those of l.359 (GX.BTZType.isAEMorphism_iff_printed). Weaker hypotheses: only the rigidity of the action, and N Hausdorff (l.261). It does not involve α, so not T-btz-scope. For E₀ alone there is a stronger form, for maps given near the axis: GX.e0_rigid, GX.e0_eqOn_of_eqOn_open (T-btz-curation-existing, 2026-11-27). Sorry-free, standard axioms."
 
 [[row]]
 label = "btzprop:isom"
@@ -383,9 +381,11 @@ paper_findings = ["Imprecise wording, not an error (AUDIT-1 minor): « isometrie
 
 [[row]]
 label = "btzcor:manifold_exists_exactly_one"
-bucket = "D"
-blocked_on = "no target yet (a corollary of btzprop:isom); T-btz-scope (E_{≥0} as printed, or E₀ only; needs-ruling)"
-notes = "T-btz-curation-existing (2026-11-27): no Lean yet."
+bucket = "A"
+extra_lean_files = ["GX/BTZ/PointTypes.lean", "GX/SingularII/Models.lean", "GX/BTZ/VirtTame.lean"]
+decls = ["GX.BTZType.existsUnique_hasType", "GX.BTZType.HasType", "GX.BTZType.EmbedsIn", "GX.BTZType.IsEManifold", "GX.BTZType.HasType.unique", "GX.BTZType.HasType.ne_two_pi", "GX.BTZType.hasType_iff_hasXAType", "GX.BTZType.IsEManifold.locallyConnectedSpace", "GX.BTZType.coneStructure", "GX.BTZType.coneDev_eq_massDevM", "GX.BTZType.coneDev_pullback", "GX.BTZType.sing_cone", "GX.BTZType.exists_instance_cone", "GX.BTZType.exists_instance_btzE0", "GX.BTZType.half_embeds", "GX.BTZType.half_embeds_every_model", "GX.hasType_unique", "GX.isAnalyticModelFamily_eFam"]
+notes = "T-btz-curation-general (atlas-team), audits AUDIT-1, AUDIT-2. For E_{≥0}-manifolds, the massive cones included, with « embeds » (l.271) read as « embeds as an open subset » (DEC-350): for M an E_{≥0}-manifold and x in sing(M) there is exactly one real α ≥ 0 such that x is locally modelled on E_α (GX.BTZType.existsUnique_hasType). Type (l.271): GX.BTZType.HasType, an open neighbourhood with an a.e. E-morphism into E_α that is an open embedding, for every α ≥ 0, α = 2π included, which does not occur at a singular point (HasType.ne_two_pi). E_A-manifold (l.273): GX.BTZType.IsEManifold, every singular point has a type in A, and nothing else; the X_A-manifolds of gx (GX.IsXAManifold, DEC-67 (e)) also have an atlas of charts centred at singular points, which btz does not ask, so GX.existsUnique_hasXAType is narrower than this row. The metric of E_α is the printed one (coneDev_pullback; GX.btzPaperDev_pullback for E₀). Uniqueness: E_α ≅ E_β near singular points only for α = β, GX.isAnalyticModelFamily_eFam (DEC-74). Instances: E_α, α ≠ 2π, and E₀. Independent of T-btz-scope. Sorry-free, standard axioms."
+paper_findings = ["BTZ_1.tex l.271, imprecise: « there exists a neighborhood of p which embeds by an a.e. E-morphism into E_α » needs « as an open subset ». On the closed half-space {t ≥ 0} of E, a singular E-manifold in the sense of l.261–262 with singular points on {t = 0}, every point has, for every α ≥ 0, an open neighbourhood with an a.e. E-morphism into E_α that is a topological embedding (GX.BTZType.half_embeds_every_model); so the corollary, and « smooth 3-manifold » at l.395, need the open embedding, or that M be a 3-manifold. By hand: on a 3-manifold the two are the same, by invariance of domain, the fact behind l.1264.", "BTZ_1.tex l.271–272, a detail: « We will show that such a point p has at most one type » is for p singular, as the corollary has it. By hand: a regular point has a neighbourhood isomorphic to an open subset of reg(E_α) for every α ≥ 0, so it has every type."]
 
 [[row]]
 label = "btzcor:morphism_two_manifolds_local"

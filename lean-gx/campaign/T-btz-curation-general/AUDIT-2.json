@@ -1,0 +1,133 @@
+{
+ "target": "T-btz-curation-general",
+ "auditor_round": 2,
+ "date": "2026-12-29",
+ "hub": "8bcd6d81",
+ "verdict": "minor",
+ "summary": "Both rows are A. The Lean of AUDIT-1 is right in every definition and statement: no change of code, four docstring words. The delegated ruling holds. The texts said « as printed » where l.271 is read: corrected by exact pairs.",
+ "labels": [
+  {
+   "label": "btzlem:liouville",
+   "verdict": "A",
+   "ruling": "none",
+   "faithful": true,
+   "marked_correctly": false,
+   "marked_correctly_after": "yes, with AUDIT-1 master_text and the pairs here",
+   "notes": "M connected (ConnectedSpace; non-empty follows from W); f, g a.e. morphisms, each with its own U, V (weaker than the common U, V of the printed proof); W open, non-empty; conclusion f = g. (G,X): IsRigidAction only, the author's definition of « analytical » (gx l.341, l.293; btz l.204, l.358 does not spell it out). X Hausdorff and locally connected is not used. N Hausdorff: l.261 says it for singular E-manifolds, gx l.474 for singular (G,X)-manifolds; it is needed (line with two origins) and the printed proof uses it."
+  },
+  {
+   "label": "btzcor:manifold_exists_exactly_one",
+   "verdict": "A",
+   "ruling": "DEC-NNN (a), delegated, definitional",
+   "faithful": true,
+   "marked_correctly": false,
+   "marked_correctly_after": "yes, with the DEC row, AUDIT-1 master_text and the pairs here",
+   "notes": "HasType: α = 0 gives BTZE0; every α > 0 gives the cone, 2π and α > 2π included; α < 0 gives nothing. Neighbourhood: open, with the induced structure; a.e. morphism as l.263 and l.359. IsEManifold is l.273 word for word (Iff.rfl). Isom₀ = Causal.Flat.isom 2 (SO₀(1,2) and translations). Metrics: coneDev_pullback is l.267, for every α; btzPaperDev_pullback is l.268. The structure chosen by coneStructure is the only one with IsMassStructure (GX.mass_existsUnique). existsUnique_hasType: M needs neither Hausdorff nor second countable; the conclusion is over the real numbers α ≥ 0. Instance at α = 4π compiled."
+  }
+ ],
+ "ruling": {
+  "agree": true,
+  "half_embeds_every_model": "True, and it grounds the ruling. Compiled in a scratch probe from half_embeds and half_embeds_every_model: with topological embeddings in the definition of a type, the half-space is Hausdorff, second countable, each singular point has a type, and a singular point has every type α ≥ 0. So the corollary is false with l.261 and l.271 taken word for word.",
+  "definition_or_claim": "A choice of definition, provided no text says « as printed » of it. The DEC row does not say what the author meant.",
+  "delegable_outside_BBS": "Yes. DEC-213 and SKILL.md reserve outside BBS only priorities, dropping a result, and claims on what the text says; conceptual distinctions and definitions are delegated without limit of paper. The finding stays on the row.",
+  "strongest_argument_against": "The literal corollary is false, so this is a corrected form of the paper's own definition, not a term left open; and a second repair exists: keep « embeds » and ask that M be a 3-manifold (l.395, l.1264).",
+  "answer": "The two repairs give the same class and the same types: an open embedding into E_α makes M a 3-manifold, and on a 3-manifold a topological embedding into E_α is open, by invariance of domain (by hand). SKILL.md allows a corrected form under a delegated DEC row. L.1536 of the paper writes « (open) topological embeddings ». Added to the row by a pair."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "nice taskset -c 20-23 lean -DwarningAsError=true, as module GX.BTZ.PointTypes in a mktemp -d over the hub's oleans; before and after the docstring pairs; then a file with import GX and import GX.BTZ.PointTypes: no clash; #print axioms on 17 declarations",
+  "header_end": 3810,
+  "sorry_note": "the one occurrence of the word is « 0 `sorry` » in the header"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json 2_curation pair 1 (public note), 6_roadmap pair 1, 5_kb title",
+   "what": "« As printed » is said of the type of l.271, while the same texts and Lean show that the printed word does not suffice. The reading is now in the first 600 characters of the public note.",
+   "fix": "text_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json 2_curation pair 1, paper_findings",
+   "what": "« need the open embedding »: M a 3-manifold also suffices. « as l.1264 says »: l.1264 uses invariance of domain, it does not state this.",
+   "fix": "text_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json 4_registers, DEC row",
+   "what": "« Against it » did not say that the marked statement is a corrected form.",
+   "fix": "text_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "PointTypes.lean, docstrings",
+   "what": "l.272 cited for l.273, twice; « a regular point has every type » is not in Lean; the checklist did not show the reading.",
+   "fix": "lean_edits"
+  }
+ ],
+ "lean_edits": {
+  "code_changed": false,
+  "pairs": [
+   {
+    "file": "lean-gx/GX/BTZ/PointTypes.lean (AUDIT-1.json /master_text/1_lean/create/text)",
+    "old": "`GX.BTZType.IsEManifold` (l.272).",
+    "new": "`GX.BTZType.IsEManifold` (l.273)."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/PointTypes.lean (AUDIT-1.json /master_text/1_lean/create/text)",
+    "old": "/-- **`𝔼_A`-manifolds** (l.272): every",
+    "new": "/-- **`𝔼_A`-manifolds** (l.273): every"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/PointTypes.lean (AUDIT-1.json /master_text/1_lean/create/text)",
+    "old": "(l.271, l.389) | ✓ `HasType α x`, SCOPE (a) |",
+    "new": "(l.271, l.389) | ✓ read with « embeds as an open subset »: `HasType α x`, SCOPE (a) |"
+   },
+   {
+    "file": "lean-gx/GX/BTZ/PointTypes.lean (AUDIT-1.json /master_text/1_lean/create/text)",
+    "old": "| ✓ needed: a regular point has every type |",
+    "new": "| ✓ needed: a regular point has every type (by hand) |"
+   }
+  ],
+  "sha256_before": "fad2dd23c5a1ef2f8551e70a28ca0b2256b307df252646d37aa4aa6644cfa94e",
+  "sha256_after": "657909b573d64153a4ad0d0142f8f43d0576836bca65baa3e9cb81cf3a7fa5cb"
+ },
+ "text_edits": [
+  {
+   "where": "AUDIT-1.json /master_text/2_curation/pairs/1/new",
+   "old": "audit AUDIT-1. As printed, for E_{≥0}-manifolds, the massive cones included: for M",
+   "new": "audits AUDIT-1, AUDIT-2. For E_{≥0}-manifolds, the massive cones included, with « embeds » (l.271) read as « embeds as an open subset » (DEC-NNN): for M"
+  },
+  {
+   "where": "AUDIT-1.json /master_text/2_curation/pairs/1/new",
+   "old": "that is an open embedding (DEC-NNN), for every",
+   "new": "that is an open embedding, for every"
+  },
+  {
+   "where": "AUDIT-1.json /master_text/2_curation/pairs/1/new",
+   "old": "« smooth 3-manifold » at l.395, need the open embedding. By hand: on a 3-manifold the two are the same, by invariance of domain, as l.1264 says.",
+   "new": "« smooth 3-manifold » at l.395, need the open embedding, or that M be a 3-manifold. By hand: on a 3-manifold the two are the same, by invariance of domain, the fact behind l.1264."
+  },
+  {
+   "where": "AUDIT-1.json /master_text/4_registers/insert_after_last_dec_row/row",
+   "old": "Against it: the word printed is « embeds », and a topological embedding need not be open.",
+   "new": "Against it: the word printed is « embeds », and a topological embedding need not be open; with l.261 and l.271 taken word for word the corollary is false, so what is marked is a corrected form, and the finding stays on the row."
+  },
+  {
+   "where": "AUDIT-1.json /master_text/6_roadmap/pairs/1/new",
+   "old": "The file states a type (l.271) and an E_A-manifold (l.273) as printed, for every real α ≥ 0, and proves the corollary for them; « embeds » is « embeds as an open subset » (DEC-NNN), and a half-space shows that it must be.",
+   "new": "The file states a type (l.271), for every real α ≥ 0, with « embeds » read as « embeds as an open subset » (DEC-NNN), and an E_A-manifold (l.273) as printed, and proves the corollary for them; a half-space shows that it fails for topological embeddings."
+  },
+  {
+   "where": "AUDIT-1.json /master_text/5_kb/title",
+   "old": "as btz prints it:",
+   "new": "for papers/btz:"
+  }
+ ],
+ "order": "apply lean_edits and text_edits to the strings of AUDIT-1.json, then its master_text. The rehearsal sha256 « after » of AUDIT-1 no longer hold for curation.toml, DECISIONS.md and roadmap.toml; those « before » held at this audit.",
+ "scope": "The target added only its campaign directory. The other changed paths are of T-bbs-s6-max-*, and roadmap.toml.",
+ "checked_not_rerun": "ledger, registers and atlas gates: AUDIT-1's rehearsal, not repeated here",
+ "further_round_needed": false
+}
