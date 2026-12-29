@@ -3467,3 +3467,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - new questions: OQ-222 (l.913, « that meet Int(S) »), OQ-223 (main theorem, s ≥ 1).
 - started, new files, beside the bump, which works in a scratch copy: T-btz-egezero-definitions, T-btz-egezero-spear-definitions, T-btz-cusp-and-cap.
 - gates: registers ✓, roadmap ✓, atlas ✓.
+
+## 2026-12-29 09:34 · wave of 5 · T-btz-egezero-definitions, T-btz-egezero-spear-definitions, T-btz-cusp-and-cap, T-btz-e0-class, T-btz-hol-injective
+- eight definitions of btz marked: l.323 and the five of § 5, as printed; l.611 and l.621 (DEC-361, on the author's DEC-116 (c)). Two independent audits for each, all A. Closure of btz **24 of 53**; bbs 55 of 68.
+- T-btz-cusp-and-cap, T-btz-e0-class: audit 1 minor, no row. T-btz-hol-injective: the holonomy is injective for s ≥ 1 without Remark 4.19 of Barbot, and not for s = 0; two audits; OQ-223 completed.
+- withdrawn: T-btz-scope (no row needs it; the rows are proved as printed) and T-btz-cauchy-regularity (l.227 asks a smooth surface on both sides, and the cap gives one).
+- in progress: the audit of T-gx-causal-pin-bump-glues; then the three rows of § 5.3.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-223, T-btz-headline-repr.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 95cdabab
