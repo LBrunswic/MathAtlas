@@ -3401,3 +3401,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 52 of 68, btz 6 of 53, benzecri 148 of 155.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 9844d955
+
+## 2026-12-29 03:09 · T-bbs-s6-max-instance, T-bbs-s6-continuous-needed
+- closed, audits minor: two extensions, each maximal for its own interactions, with no common one, for every particle structure and point; « continuous » is needed in the definition of a time function, a theorem now, an imprecision of the text.
+- T-bbs-s6-max-exists: proved, first dispatch: maximal extensions exist among all the spacetimes with interactions, and there are two that are not isometric over N₀. Two audits in progress, on the row bbsrem:uniqueness_maximal_globally_hyperbolic too: OQ-214 with NO asked for this existence.
+- closure: bbs 52 of 68, btz 6 of 53, benzecri 148 of 155.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 648a0a1e
