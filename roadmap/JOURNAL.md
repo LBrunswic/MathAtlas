@@ -3394,3 +3394,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 52 of 68, btz 4 of 53, benzecri 148 of 155.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 84590a80
+
+## 2026-12-29 02:30 · T-btz-isom-family
+- closed: btzprop:isom (as printed) and btzcor:morphism_two_manifolds_local marked for every angle; closure of btz 4 → **6 of 53**. DEC-351 (delegated, two definitions) settles OQ-150 (d), (e). btzcor:indeed_group_isometries is false as printed at α = 2π and proved otherwise: held, since a correction of a printed statement is the author's: OQ-220. Two audits and a third reading.
+- in progress: T-bbs-s6-max-instance, T-bbs-s6-continuous-needed.
+- closure: bbs 52 of 68, btz 6 of 53, benzecri 148 of 155.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 9844d955
