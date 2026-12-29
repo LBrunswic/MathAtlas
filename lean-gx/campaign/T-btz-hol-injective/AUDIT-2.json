@@ -1,0 +1,69 @@
+{
+ "target": "T-btz-hol-injective",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "scope_of_reading": "Only hol_not_injective_of_cocompact after lean_edits 9 and 10 of AUDIT-1, and the OQ-223 text of AUDIT-1. The Lean file is clean: no edit. The minor findings are on master_text only.",
+ "labels": [
+  {
+   "label": "btzthm:princ",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, not certified. The theorem refutes one step of its proof for s = 0, given one Γ with IsCocompactFuchsian."
+  }
+ ],
+ "claims_checked": [
+  "The two clauses: IsQuotientOf P Γ I⁺(0), IsQuotientOf Q Γ I⁻(0). Unfolded: the cone is Γ-invariant and there is a surjective covering map and local isometry cone → P whose fibres are the Γ-orbits. futureTimelikeCone 2 is {t > 0, Q < 0}, pastTimelikeCone its image by −id. This is what the docstring says.",
+  "Not vacuous, not trivial: the cones are not empty; a probe proves that a P with the first clause is a quotient of I⁻(0) by no group, so the clauses separate P from Q. They are the hP and hQ of the proof, after omegaS_hyp and omegaS_neg_hyp.",
+  "The refutation: a probe derives from the theorem, for Γ with IsCocompactFuchsian, the negation of « all the hypotheses of hol_injective but the two BTZ lines imply that there is F : M ≃ₜ N with IsE0Mor F univ ». Every instance argument of hol_injective is found for FlatE0 P and FlatE0 Q; g = 1.",
+  "isom 2 has linear part of determinant 1 that keeps the future cone: Isom₀. So −id is not a morphism, and « no E₀-morphism P → Q » excludes an isomorphism in either direction.",
+  "OQ-223: l.291 and l.1648 allow s = 0, g ≥ 2, name no map, and say « can be identified »; l.1652–1655 is the injectivity by Reg and Hol; l.1181 assumes s > 0 in the subsection of the surjectivity; the recall of Mess is l.251 (« a unique such Ω ») and l.253. The refutation, its by-hand parts (existence of Γ, homeomorphism with Σ × R) and « two copies » are stated as they are. The two copies are open for the topology of the developing maps, by hand (a compact spacelike surface in Ω⁻(ρ) moves to one not in Ω⁺(ρₙ)). Two precisions below."
+ ],
+ "instances": "IsCocompactFuchsian: the group of a closed orientable hyperbolic surface, by hand, disclosed in SCOPE (c). No Lean term.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "warningAsError": true,
+  "renamed_copy_GX": "ok",
+  "command": "taskset -c 0-1,4-5 lake env lean -DwarningAsError=true (file, and a copy renamed in /tmp with #print axioms)",
+  "sha256": "0ca60245c66659d104ec9449cf66bd0174c62bb14dda685c1c572e04eabfc74b"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json master_text 8_register[0] (OQ-223); same in 2_curation[0]",
+   "what": "« so no homeomorphism does it either » needs a topology on the deformation space in which each copy is open. The paper defines none; SCOPE (e) of the file and the REPORT state the condition, the OQ and the curation do not.",
+   "fix": "master_text_edits 1 and 3"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json master_text 8_register[0] (OQ-223)",
+   "what": "« For s ≥ 1 the holonomy is injective, a theorem too »: the Lean has it on representatives with markings read on π₁, by SCOPE (a); the deformation space is not defined in Lean.",
+   "fix": "master_text_edits 2"
+  }
+ ],
+ "lean_edits": [],
+ "report_edits": [],
+ "master_text_edits": [
+  {
+   "file": "registers/DECISIONS.md",
+   "apply": "after 8_register pair 1 of AUDIT-1",
+   "old": "by hand, the deformation space is then two copies of the tangent bundle, so no homeomorphism does it either.",
+   "new": "by hand, the deformation space is then two copies of the tangent bundle, so no homeomorphism does it either, for a topology in which each copy is open (the paper fixes none)."
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "apply": "after 8_register pair 1 of AUDIT-1",
+   "old": "For s ≥ 1 the holonomy is injective, a theorem too (GX.BTZHolInj.hol_injective_marked).",
+   "new": "For s ≥ 1 the holonomy is injective, a theorem too, on representatives, with the markings read on π₁ (GX.BTZHolInj.hol_injective_marked)."
+  },
+  {
+   "file": "papers/btz/certificate/curation.toml",
+   "apply": "after 2_curation pair 1 of AUDIT-1",
+   "old": "so that there is no homeomorphism either.",
+   "new": "so that there is no homeomorphism either, for a topology in which each copy is open (the paper fixes none)."
+  }
+ ],
+ "further_round_needed": false,
+ "further_round_reason": "No Lean change; the three pairs only add the conditions already written in SCOPE (a) and (e)."
+}

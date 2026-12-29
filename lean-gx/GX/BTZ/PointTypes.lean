@@ -41,7 +41,7 @@ Instances: `GX.BTZType.exists_instance_cone`, `GX.BTZType.exists_instance_btzE0`
 | `M` connected; `𝒲` open, non-empty | ✓ |
 | `M` an `𝔼_{≥0}`-manifold (l.273) | ✓ `IsEManifold M {α \| 0 ≤ α}`: every singular point has a type `α ≥ 0`. No atlas is asked, so an `𝔼`-manifold without singular point is one; local connectedness is a consequence (`IsEManifold.locallyConnectedSpace`) |
 | « type `α` », « locally modeled on `𝔼_α` » (l.271, l.389) | ✓ read with « embeds as an open subset »: `HasType α x`, SCOPE (a) |
-| `x ∈ sing(M)` | ✓ needed: a regular point has every type (by hand) |
+| `x ∈ sing(M)` | ✓ needed: a regular point has every type (`GX.EGeZeroExtensions.embedsIn_of_mem_reg`) |
 
 ## SCOPE (disclosed)
 

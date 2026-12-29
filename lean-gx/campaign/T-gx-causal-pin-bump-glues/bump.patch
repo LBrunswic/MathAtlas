@@ -1,0 +1,967 @@
+diff --git a/lean-gx/GX.lean b/lean-gx/GX.lean
+index 2695238..ff03f57 100644
+--- a/lean-gx/GX.lean
++++ b/lean-gx/GX.lean
+@@ -28,6 +28,7 @@ import GX.Branched.GaloisExamples
+ import GX.BTZ.Model
+ import GX.BTZ.Rigid
+ import GX.BTZ.Causality
++import GX.BTZ.CausalityGlues
+ import GX.BTZ.Topology
+ import GX.BTZ.VirtTame
+ import GX.BTZ.LocalModel
+diff --git a/lean-gx/GX/BBS/BTZLikeNoCylinder.lean b/lean-gx/GX/BBS/BTZLikeNoCylinder.lean
+index 19abfd5..567d6c5 100644
+--- a/lean-gx/GX/BBS/BTZLikeNoCylinder.lean
++++ b/lean-gx/GX/BBS/BTZLikeNoCylinder.lean
+@@ -1455,6 +1455,7 @@ def causality : Causal.Causality (region φ₁ ζ b) :=
+         · exact (lt_false_of_mem_line hζ hl hy).elim
+       · exact SingularChartStructure.lt_left_mem_nhds (hasChords_of_nonpos (by norm_num)) hy
+           (by rwa [sing_str]))
++    (str φ₁ hζ b).precausality_glues
+ 
+ theorem causality_toPrecausality :
+     (causality φ₁ hζ b).toPrecausality = (str φ₁ hζ b).precausality := rfl
+diff --git a/lean-gx/GX/BBS/CauchyPrinted.lean b/lean-gx/GX/BBS/CauchyPrinted.lean
+index 1aff5b3..4ba9704 100644
+--- a/lean-gx/GX/BBS/CauchyPrinted.lean
++++ b/lean-gx/GX/BBS/CauchyPrinted.lean
+@@ -775,7 +775,8 @@ theorem onePoint_printed_and_not_record (κ : ℝ) :
+     { toPrecausality := (onePoint κ).precausality
+       le_of_lt := (onePoint κ).precausality_le_of_lt
+       isOpen_lt_right := fun _ _ => isOpen_discrete _
+-      isOpen_lt_left := fun _ _ => isOpen_discrete _ }
++      isOpen_lt_left := fun _ _ => isOpen_discrete _
++      glues := (onePoint κ).precausality_glues }
+   have hac : ∀ (R : KAmb 2 → KAmb 2 → Prop) (U S : Set PUnit.{1}),
+       IsAchronalFor ((onePoint κ).IsCurve R) U S := by
+     rintro R U S γ - - - - ⟨s, -, h⟩
+diff --git a/lean-gx/GX/BBS/CollisionCauchy.lean b/lean-gx/GX/BBS/CollisionCauchy.lean
+index e65343a..5a56b9c 100644
+--- a/lean-gx/GX/BBS/CollisionCauchy.lean
++++ b/lean-gx/GX/BBS/CollisionCauchy.lean
+@@ -165,6 +165,7 @@ def leCausality (A : SingularKStructure κ M) : Causal.Causality M where
+   le_of_lt h := h.elim
+   isOpen_lt_right _ _ := isOpen_empty
+   isOpen_lt_left _ _ := isOpen_empty
++  glues W S hS V hV x y := ⟨(A.precausality_glues W S hS V hV x y).1, fun h => h.elim⟩
+ 
+ variable {A : SingularKStructure κ M}
+ 
+diff --git a/lean-gx/GX/BBS/ParticleComponents.lean b/lean-gx/GX/BBS/ParticleComponents.lean
+index 7ea2c99..9e20c5a 100644
+--- a/lean-gx/GX/BBS/ParticleComponents.lean
++++ b/lean-gx/GX/BBS/ParticleComponents.lean
+@@ -81,7 +81,7 @@ through them (DEC-33).
+ * **(d)** Local connectedness for κ ≠ −1 is proved only under `[LocallyConnectedSpace (kModel κ 2)]`,
+   which is not discharged here for κ ≠ −1.
+ 
+-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`.
+ -/
+ 
+ noncomputable section
+@@ -330,6 +330,7 @@ def diagCausality (M : Type*) [TopologicalSpace M] : Causal.Causality M where
+   le_of_lt h := h.elim
+   isOpen_lt_right _ _ := by simp
+   isOpen_lt_left _ _ := by simp
++  glues := glues_of_eq (fun _ _ _ h => h.1) fun _ _ _ h => h
+ 
+ /-- Every causal curve of the diagonal Causality is constant, so `univ` is a Cauchy surface. -/
+ theorem diagCausality_isCauchySurface_univ (M : Type*) [TopologicalSpace M] :
+diff --git a/lean-gx/GX/BBS/SingularCausality.lean b/lean-gx/GX/BBS/SingularCausality.lean
+index be37d88..49736bc 100644
+--- a/lean-gx/GX/BBS/SingularCausality.lean
++++ b/lean-gx/GX/BBS/SingularCausality.lean
+@@ -1,5 +1,6 @@
+ import GX.BBS.Achronal
+ import GX.BBS.CausalFutPast
++import GX.BTZ.CausalityGlues
+ 
+ /-!
+ # BBS § 6, the bridge to ETT: the causal curves of a singular κ-structure give a lean-causal `Causal.Precausality` (every κ); sub-arcs, concatenation, FutPast's curves as ETT curves; a `Causal.Causality` for every regular κ-structure, `κ ≤ 0`, with the flat instance `X_0`
+@@ -26,7 +27,8 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen`
+   from FutPast's `IsCurve (KLe κ)`, `IsCurve (KLt κ)`; `precausality_le_of_lt` (axiom (c));
+   FutPast's `J^±`, `I^±` and FutPastLine's `FutIn` lie in its futures (`causalFuture_subset_Jplus`,
+   …); **FutPast's curves are ETT curves** (`IsCurve.curveOn`, `curveOn_le`, `curveOn_lt`: a
+-  `Causal.CurveOn` of the precausality's relations).
++  `Causal.CurveOn` of the precausality's relations); **it glues** (`precausality_glues`), the sheaf
++  clause of `Causal.Causality`.
+ * **Concatenation** (§ 4): `IsCurve.concat` at the parameter `1/2`, every `κ`, every
+   `G_κ`-invariant `R` transitive near the diagonal (`GX.IsLocTrans`), the junction a regular point
+   or an interaction (not a singular-line point; for every junction `GX.CauchyPrinted.isCurve_concat`,
+@@ -74,7 +76,7 @@ so nothing is marked. What is open is in `GXScaffold.BBS.SingularCausalityOpen`
+   (`X_0` is two copies of `E^{1,2}`; one sheet is `GX.BBS.FlatSheet`, `sheetCausality_eq_minkowski`,
+   DEC-267 (b)), `κ > 0` chords.
+ 
+-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
+ through `GX.BBS.HSModel`.
+ -/
+ 
+@@ -154,17 +156,21 @@ theorem curvePrecausality_lt {Γle Γlt : (ℝ → M) → Prop} {hconst : ∀ x
+     {U : TopologicalSpace.Opens M} {x y : M} :
+     (curvePrecausality Γle Γlt hconst).lt U x y ↔ TransGen (CurveJoin Γlt U) x y := Iff.rfl
+ 
+-/-- **The causality of a class of curves**: the precausality of `Γle`, `Γlt`, when `Γlt ⊆ Γle`
+-and the chronological futures and pasts inside every open set are open. -/
++/-- **The causality of a class of curves**: the precausality of `Γle`, `Γlt`, when `Γlt ⊆ Γle`,
++the chronological futures and pasts inside every open set are open, and the precausality glues (the
++sheaf clause of `Causal.Causality`; the curves of an arbitrary class need not be continuous nor have
++their sub-arcs in it. For the curves of a structure it is `SingularChartStructure.precausality_glues`). -/
+ def curveCausality (Γle Γlt : (ℝ → M) → Prop) (hconst : ∀ x : M, Γle fun _ => x)
+     (hlt : ∀ γ, Γlt γ → Γle γ)
+     (hopen : ∀ (U : TopologicalSpace.Opens M) (x : M), IsOpen {y | TransGen (CurveJoin Γlt U) x y})
+     (hopen' : ∀ (U : TopologicalSpace.Opens M) (x : M),
+-      IsOpen {y | TransGen (CurveJoin Γlt U) y x}) : Causal.Causality M where
++      IsOpen {y | TransGen (CurveJoin Γlt U) y x})
++    (hglues : (curvePrecausality Γle Γlt hconst).Glues) : Causal.Causality M where
+   toPrecausality := curvePrecausality Γle Γlt hconst
+   le_of_lt h := h.mono fun _ _ h' => h'.mono_curves hlt
+   isOpen_lt_right := hopen
+   isOpen_lt_left := hopen'
++  glues := hglues
+ 
+ end Generic
+ 
+@@ -327,6 +333,16 @@ theorem IsCurve.curveOn_lt {γ : ℝ → M} (h : A.IsCurve (KLt κ) γ) {W : Top
+     (hW : ∀ s ∈ Icc (0 : ℝ) 1, γ s ∈ W) : Causal.CurveOn A.precausality.lt W γ 0 1 :=
+   h.curveOn hW
+ 
++/-- **The precausality of a singular κ-structure glues** (every `κ`, every singular set): each curve is
++cut along a cover into sub-arcs, which are curves of `A` (`IsCurve.curveOn`). The field `glues` of the
++Causalities of record. -/
++theorem precausality_glues (A : SingularKStructure κ M) : A.precausality.Glues :=
++  A.precausality.glues_of_curves
++    (fun _ _ _ h => Causal.CurveOn.exists_of_transGen A.precausality.isRelFamily_le
++      (fun _ _ ⟨γ, hγ, hU, h0, h1⟩ => ⟨γ, hγ.curveOn_le hU, h0, h1⟩) h)
++    fun _ _ _ h => Causal.CurveOn.exists_of_transGen A.precausality.isRelFamily_lt
++      (fun _ _ ⟨γ, hγ, hU, h0, h1⟩ => ⟨γ, hγ.curveOn_lt hU, h0, h1⟩) h
++
+ end SingularChartStructure
+ 
+ end Precausality
+@@ -1107,6 +1123,7 @@ def regularCausality (hκ : HasChords κ) (hA : A.sing = ∅) : Causal.Causality
+     (fun _ hγ => hγ.mono fun _ _ => KLt.kle)
+     (fun _ _ => isOpen_iff_mem_nhds.2 fun _ hy => lt_right_mem_nhds hκ hy (hA ▸ notMem_empty _))
+     (fun _ _ => isOpen_iff_mem_nhds.2 fun _ hy => lt_left_mem_nhds hκ hy (hA ▸ notMem_empty _))
++    A.precausality_glues
+ 
+ theorem regularCausality_toPrecausality (hκ : HasChords κ) (hA : A.sing = ∅) :
+     (A.regularCausality hκ hA).toPrecausality = A.precausality := rfl
+diff --git a/lean-gx/GX/BBS/StableCausality.lean b/lean-gx/GX/BBS/StableCausality.lean
+index a14bb75..dcdb767 100644
+--- a/lean-gx/GX/BBS/StableCausality.lean
++++ b/lean-gx/GX/BBS/StableCausality.lean
+@@ -1,4 +1,5 @@
+ import GX.Lorentz.Bridge
++import GX.BTZ.CausalityGlues
+ 
+ /-!
+ # BBS § 6.3, stable causality for lean-causal Causalities: domination `g ≺ g′` read through the relations, chronology, stable causality, and the cited theorem of [BEE96] as the named input `BEE96StableTime`
+@@ -49,7 +50,7 @@ proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
+   lean-causal Causalities, so `BEE96StableTime` cannot be dropped, and its truth for smooth
+   metrics is not established in this reading (SCOPE (d)): `GX.StableTime.pointCausality` on `PUnit` is stably causal with no time
+   function (`GX.StableTime.not_bee96StableTime_point`; a time function is an open map to `ℝ`);
+-  `GX.StableTime.fibreCausality` on `ℝ × ℝ` (`≤_U` relates the points of `U` on one vertical line,
++  `GX.StableTime.fibreCausality` on `ℝ × ℝ` (`≤_U` joins two points by a vertical segment in `U`,
+   `≪ = ∅`) has the time function `Prod.fst` and is not stably causal
+   (`GX.StableTime.not_bee96StableTime_fibre`). Neither refutes the paper, whose theorem is about
+   smooth Lorentzian metrics.
+@@ -101,7 +102,7 @@ proved: `GX/Lorentz/MetricTimeSmooth.lean` (DEC-342).
+   of record is `GX.SingularChartStructure.adsParticleCausality`) are not smooth:
+   `bbslem:singstable` and `bbsrem:stablecausal` are not here: `GX.RegularMetric`, `GX.SingularDomination`.
+ 
+-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
+ through `GX.Lorentz.Bridge`.
+ -/
+ 
+@@ -282,6 +283,7 @@ def pointCausality : Causal.Causality PUnit.{u + 1} where
+   le_of_lt h := h.elim
+   isOpen_lt_right _ _ := by simp
+   isOpen_lt_left _ _ := by simp
++  glues := glues_of_eq (fun _ _ _ h => h.1) fun _ _ _ h => h
+ 
+ /-- The point is stably causal and has no time function: « stably causal ⇒ time function » fails
+ for general Causalities (a time function is an open map to `ℝ`). -/
+@@ -296,22 +298,31 @@ theorem not_bee96StableTime_point : ¬ BEE96StableTime pointCausality.{u} := by
+   rw [hrange] at hopen
+   exact not_isOpen_singleton (T PUnit.unit) hopen
+ 
+-/-- The fibre causality on `ℝ × ℝ`: `p ≤_U q` when `p, q ∈ U` lie on one vertical line, `≪ = ∅`. -/
++/-- The fibre causality on `ℝ × ℝ`: `p ≤_U q` when the segment from `p` to `q` is vertical and lies in `U`,
++`≪ = ∅`. (That `p, q ∈ U` lie on one vertical line does not glue: `U` may cut the line in two pieces.) -/
+ def fibreCausality : Causal.Causality (ℝ × ℝ) where
+-  le U p q := p.1 = q.1 ∧ p ∈ U ∧ q ∈ U
++  le U p q := p.1 = q.1 ∧ ∀ t ∈ uIcc p.2 q.2, (p.1, t) ∈ U
+   lt _ _ _ := False
+-  le_mem_left h := h.2.1
+-  le_mem_right h := h.2.2
++  le_mem_left h := h.2 _ left_mem_uIcc
++  le_mem_right {_ p q} h := by have := h.2 _ right_mem_uIcc; rwa [h.1] at this
+   lt_mem_left h := h.elim
+   lt_mem_right h := h.elim
+-  le_refl hx := ⟨rfl, hx, hx⟩
+-  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, h₁.2.1, h₂.2.2⟩
++  le_refl {_ x} hx := ⟨rfl, fun t ht => by rw [uIcc_self, mem_singleton_iff] at ht; rwa [ht]⟩
++  le_trans h₁ h₂ := ⟨h₁.1.trans h₂.1, fun t ht =>
++    (uIcc_subset_uIcc_union_uIcc ht).elim (h₁.2 t) fun h => h₁.1 ▸ h₂.2 t h⟩
+   lt_trans h _ := h
+-  le_mono h _ _ h' := ⟨h'.1, h h'.2.1, h h'.2.2⟩
++  le_mono h _ _ h' := ⟨h'.1, fun t ht => h (h'.2 t ht)⟩
+   lt_mono _ _ _ h' := h'
+   le_of_lt h := h.elim
+   isOpen_lt_right _ _ := by simp
+   isOpen_lt_left _ _ := by simp
++  glues W S hS V hV p q := ⟨fun ⟨h, hU⟩ => by
++    obtain ⟨x, s⟩ := p
++    obtain ⟨y, t⟩ := q
++    obtain rfl : x = y := h
++    exact transGen_cover_segment (f := fun τ : ℝ => (x, τ)) (by fun_prop)
++      (R := fun U p q => p.1 = q.1 ∧ ∀ t ∈ uIcc p.2 q.2, (p.1, t) ∈ U)
++      (fun _ _ _ h => ⟨rfl, h⟩) (fun z hz => hS z (hV hz)) hU, fun h => h.elim⟩
+ 
+ /-- `Prod.fst` is a time function of the fibre causality, which is not stably causal: « time
+ function ⇒ stably causal » fails for general Causalities. -/
+@@ -323,27 +334,28 @@ theorem not_bee96StableTime_fibre : ¬ BEE96StableTime fibreCausality := by
+       map_le := fun U V hV p q hpq => by
+         refine ⟨hpq.1.le, ?_⟩
+         rw [hpq.1, Icc_self, singleton_subset_iff]
+-        have hq : q ∈ (V : Set (ℝ × ℝ)) := hpq.2.2
++        have hq : q ∈ (V : Set (ℝ × ℝ)) := fibreCausality.le_mem_right hpq
+         rw [hV] at hq
+         exact hq
+       map_lt := fun _ _ _ _ _ hpq => hpq.elim }
+   obtain ⟨g', hdom, hchr⟩ := h.2 ⟨Prod.fst, hT⟩
+   obtain ⟨U, hxU, -, hU⟩ := hdom (0, 0) univ Filter.univ_mem
+   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 U.isOpen (0, 0) hxU
+-  have hmem : ((0 : ℝ), ε / 2) ∈ (U : Set (ℝ × ℝ)) := by
++  have hmem : ∀ t ∈ Icc (0 : ℝ) (ε / 2), ((0 : ℝ), t) ∈ (U : Set (ℝ × ℝ)) := by
++    intro t ht
+     apply hball
+     rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
+     simp only [sub_self, abs_zero, sub_zero]
+-    rw [abs_of_pos (by positivity : (0 : ℝ) < ε / 2)]
+-    exact max_lt hε (by linarith)
++    rw [abs_of_nonneg ht.1]
++    exact max_lt hε (by linarith [ht.2])
+   have hne : ((0 : ℝ), (0 : ℝ)) ≠ (0, ε / 2) := by
+     intro he
+     have := congrArg Prod.snd he
+     simp only at this
+     linarith
+   exact hchr.not_lt U ((0 : ℝ), (0 : ℝ))
+-    (g'.lt_trans (hU (0, 0) (0, ε / 2) ⟨rfl, hxU, hmem⟩ hne)
+-      (hU (0, ε / 2) (0, 0) ⟨rfl, hmem, hxU⟩ (Ne.symm hne)))
++    (g'.lt_trans (hU (0, 0) (0, ε / 2) ⟨rfl, fun t ht => hmem t (by rwa [uIcc_of_le (by positivity)] at ht)⟩ hne)
++      (hU (0, ε / 2) (0, 0) ⟨rfl, fun t ht => hmem t (by rwa [uIcc_of_ge (by positivity)] at ht)⟩ (Ne.symm hne)))
+ 
+ end StableTime
+ 
+diff --git a/lean-gx/GX/BBS/TimelikeCausality.lean b/lean-gx/GX/BBS/TimelikeCausality.lean
+index 82427f3..4d328ca 100644
+--- a/lean-gx/GX/BBS/TimelikeCausality.lean
++++ b/lean-gx/GX/BBS/TimelikeCausality.lean
+@@ -72,7 +72,7 @@ which keep their `κ ≤ 0` statements, proved by cases (`κ = −1` here, `κ 
+   interactions are excluded by `HasTimelikeLines`); the causal `J^±` (only `I^±` is opened); the
+   geodesic boundary of `I^±`.
+ 
+-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`
+ through `GX.BBS.HSModel`.
+ -/
+ 
+@@ -849,6 +849,7 @@ def adsTimelikeCausality (hA : A.HasTimelikeLines) : Causal.Causality M :=
+       by_cases hys : y ∈ A.sing
+       · exact lt_left_mem_nhds_of_timelike hy (hA y hys)
+       · exact lt_left_mem_nhds (hasChords_of_nonpos (by norm_num)) hy hys)
++    A.precausality_glues
+ 
+ theorem adsTimelikeCausality_toPrecausality (hA : A.HasTimelikeLines) :
+     (A.adsTimelikeCausality hA).toPrecausality = A.precausality := rfl
+diff --git a/lean-gx/GX/BTZ/AbsMax.lean b/lean-gx/GX/BTZ/AbsMax.lean
+index 446c8b5..bc8b1d1 100644
+--- a/lean-gx/GX/BTZ/AbsMax.lean
++++ b/lean-gx/GX/BTZ/AbsMax.lean
+@@ -1960,8 +1960,7 @@ theorem le_iff_of_isE0Mor {Z : Type} [TopologicalSpace Z] [ChartedSpace E0Y Z]
+   have hloc := (Causal.isEMorphism_iff.1 hE).2
+   have hU' : (U : Set Z) = φ '' ((⊤ : Opens M) : Set M) := by rw [hU, Opens.coe_top, image_univ]
+   refine ⟨fun h => (Causal.Flat.LocalIso.rel_of_image hloc hinj
+-    (Causal.CBG.chartedCausality_absolutelyMinimalOn E0.chartIso_mem_e0Groupoid
+-      E0.absolutelyMinimalOn_YBTZ) ⊤ U hU' x y).1 h, fun h => ?_⟩
++    Causal.CBG.chartedCausality_absolutelyMinimalOn ⊤ U hU' x y).1 h, fun h => ?_⟩
+   exact hE.map_le ⊤ U le_rfl (fun z _ => by rw [hU]; exact ⟨z, rfl⟩) h
+ 
+ omit [T2Space M] [ConnectedSpace M] [SecondCountableTopology M] in
+@@ -2118,8 +2117,7 @@ theorem ce_opens_eq (W : Opens M) : CE W = ((CE M).restrict W).toSubtype := by
+   have hloc := (Causal.isEMorphism_iff.1 hval).2
+   have hmaps : ∀ V : Opens W, MapsTo Subtype.val (V : Set W) (Causal.imageOpens V : Set M) :=
+     fun V x hx => ⟨x, hx, rfl⟩
+-  have hA := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) E0.chartIso_mem_e0Groupoid
+-    E0.absolutelyMinimalOn_YBTZ
++  have hA := (CE M).absolutelyMinimalOn
+   apply Causal.Causality.ext_toPrecausality
+   ext V x y
+   · exact ⟨fun h => hval.map_le V (Causal.imageOpens V) le_top (hmaps V) h, fun h =>
+@@ -2715,8 +2713,7 @@ theorem flatE0_rel_iff (N : Causal.Flat.FlatSpacetime.{0} 2) (V : Opens N) (x y
+       (Causal.chartSource (chartAt (Causal.Minkowski 2) z)) := fun z W hW a b =>
+     (flatE0_chartIso N z).agree (Causal.Flat.flatCausality_chartIso_chartAt z) hW a b
+   have hA1 : C₁.AbsolutelyMinimalOn ⊤ :=
+-    Causal.CBG.chartedCausality_absolutelyMinimalOn (M := FlatE0 N) E0.chartIso_mem_e0Groupoid
+-      E0.absolutelyMinimalOn_YBTZ ⊤
++    C₁.absolutelyMinimalOn ⊤
+   have hA2 := Causal.Flat.flatCausality_absolutelyMinimalOn (d := 2) (M := N) ⊤
+   have i1 := Causal.imp_of_agree_locally hA1 (fun z _ => ⟨_, mem_chart_source _ z, hagree z⟩)
+     (le_top : V ≤ ⊤) (x := x) (y := y)
+diff --git a/lean-gx/GX/BTZ/CBG.lean b/lean-gx/GX/BTZ/CBG.lean
+index f99f037..b4dd5ae 100644
+--- a/lean-gx/GX/BTZ/CBG.lean
++++ b/lean-gx/GX/BTZ/CBG.lean
+@@ -1609,7 +1609,11 @@ l.2793–2944). Text verbatim except:
+    `MapClusterPt z₀ (𝓝[U] y₀) f` (see `TLocalModel.typeAgreement`);
+ 3. `germ_ext_nonBTZ` feeds it `tendsto_chart … hT` (new, the convergence form of
+    `mapClusterPt_chart`) in place of `hclus`;
+-4. the `singY 0 = ∅` corollaries and `ofLocalModelNoBTZ` are omitted.
++4. the `singY 0 = ∅` corollaries and `ofLocalModelNoBTZ` are omitted;
++5. since the pin `337f2ca4` (T-gx-causal-pin-bump-glues) `Causal.CBG.Geometry` asks the consequences of
++   `singularFlatAxioms` (`causallyArcConnected`, …, `kPastDense`) and the restart in place of A3 and A4:
++   `singularFlatAxioms_str` and `germGeometryOfLocalModel` are ported from that version. `TLocalModel`
++   keeps its fields; lean-causal's `LocalModel` has lost `curvesExtend`, which is a theorem there.
+ 
+ Model-free lemmas are not copied: they are `Causal.CBG`'s (opened here). The port is to be deleted
+ when lean-causal restates the field (finding, REPORT.json). -/
+@@ -2018,17 +2022,25 @@ def SlicePast : Prop :=
+     ∀ O : Opens M, p ∈ O → ∃ U' : Opens M, U < U' ∧ (U' : Set M) ⊆ U ∪ O ∧
+       (causality s).GloballyHyperbolicOn U' ∧ (causality s).IsCauchySurfaceOn U' S
+ 
++/-- **B3 read on a Level-B structure** `s`: the field `singularFlatAxioms`, for the causality and the singular
++loci of `s`. The source of the fields `causallyArcConnected`, …, `kPastDense` of `Causal.CBG.Geometry`. -/
++theorem singularFlatAxioms_str {M : Type u} [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
++    [SecondCountableTopology M] (s : 𝔐.Str M) : (causality s).SingularFlatAxioms (sing s) := by
++  letI := s.1; haveI := s.2
++  exact 𝔐.singularFlatAxioms
++
+ end TLocalModel
+ 
+ namespace TGeometry
+ 
+ /-- **Level B ⇒ Level A, modulo A3/A4** (design §2 `Geometry.ofLocalModel`; the round-4 sorry-free
+ form with A3/A4 derived is `ofLocalModelOfBTZ`): every field of
+-`Geometry` except the germ extensions (A3) and the slices (A4) is derived from the local model;
++`GermGeometry` except the germ extensions (A3) and the slices (A4) is derived from the local model;
+ those four are taken as hypotheses, so that an instance proving them (e.g. the flat one,
+-package 12) gets a sorry-free `Geometry`. -/
+-noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
+-    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.Geometry.{u} where
++package 12) gets a sorry-free geometry. The restarts of `Causal.CBG.Geometry` are the default values of
++`GermGeometry`, from A3 and A4. -/
++noncomputable def germGeometryOfLocalModel (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
++    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.GermGeometry.{u} where
+   toPreGeometry := 𝔐.toPreGeometry
+   isMor_mono {M N} _ _ {s t W W' f} h hle := by
+     letI := s.1; letI := t.1
+@@ -2050,7 +2062,7 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
+   isEMorphismOn_of_isMor h := TLocalModel.isEMorphismOn_of_isMor h
+   absolutelyMinimalOn {M} _ s W := by
+     letI := s.1; haveI := s.2
+-    exact chartedCausality_absolutelyMinimalOn 𝔐.chartIso_mem 𝔐.absolutelyMinimalOn_Y W
++    exact chartedCausality_absolutelyMinimalOn W
+   isMor_inv {M N} _ _ _ {s t W f} h hinj := by
+     letI := s.1; letI := t.1
+     exact liftPropOn_invFunOn W.isOpen h hinj
+@@ -2062,7 +2074,7 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
+   isMor_transport {M M'} _ _ e s := by
+     letI := s.1; haveI := s.2
+     exact Causal.CBG.liftPropOn_transport e
+-  glue {Z} _ {ι} M _ s e he hcov htrans := by
++  glue {Z} _ _ _ {ι} M _ s e he hcov htrans := by
+     let ι' := {i : ι // Nonempty (M i)}
+     let M' : ι' → Type u := fun i => M i.1
+     letI : ∀ i : ι', Nonempty (M' i) := fun i => i.2
+@@ -2096,12 +2108,16 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
+   isMor_sing {M N} _ _ {s t W f} h {x} hx {α} hα := by
+     letI := s.1; letI := t.1
+     exact mem_chartedSing_iff_of_liftPropOn 𝔐.sing_mem W.isOpen h hx hα
+-  singularFlatAxioms {M} _ _ _ _ s := by
+-    letI := s.1; haveI := s.2
+-    exact 𝔐.singularFlatAxioms
+-  curvesExtend {M} _ _ _ _ s hGH := by
+-    letI := s.1; haveI := s.2
+-    exact 𝔐.curvesExtend hGH
++  causallyArcConnected s _ := (𝔐.singularFlatAxioms_str s).causallyArcConnected
++  tarentin s _ := (𝔐.singularFlatAxioms_str s).tarentin
++  pushUp s _ := (𝔐.singularFlatAxioms_str s).pushUp
++  stronglyTarentinFuture s _ := (𝔐.singularFlatAxioms_str s).mem_Zplus
++  stronglyTarentinPast s _ p hp := ((𝔐.singularFlatAxioms_str s).mem_Zminus_iff p).2 hp
++  chronalPastEmpty s _ := (𝔐.singularFlatAxioms_str s).Iminus_eq_empty
++  kPast s hGH p hp :=
++    Causal.Causality.Kminus_eq_Jminus_diff hGH.1 ((𝔐.singularFlatAxioms_str s).singularPastAt p hp)
++  kPastDense s _ _ _ x hpx :=
++    ((𝔐.singularFlatAxioms_str s).K_densite_sing x).2 (Causal.Precausality.mem_Jminus_singleton.2 hpx)
+   timeFunction {M} _ _ _ _ s hGH := by
+     letI := s.1; haveI := s.2
+     exact 𝔐.timeFunction hGH
+@@ -2119,6 +2135,11 @@ noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.
+   slice_future := hA4f
+   slice_past := hA4p
+ 
++/-- **Level B ⇒ Level A, modulo A3/A4**: the `Geometry` of `germGeometryOfLocalModel`. -/
++noncomputable def ofLocalModelOfGermSlice (𝔐 : TLocalModel.{u}) (hA3f : 𝔐.GermExtFuture)
++    (hA3p : 𝔐.GermExtPast) (hA4f : 𝔐.SliceFuture) (hA4p : 𝔐.SlicePast) : Causal.CBG.Geometry.{u} :=
++  (germGeometryOfLocalModel 𝔐 hA3f hA3p hA4f hA4p).toGeometry
++
+ end TGeometry
+ /-! ### The B2 step of A3, with the connectedness made a hypothesis
+ 
+diff --git a/lean-gx/GX/BTZ/Causality.lean b/lean-gx/GX/BTZ/Causality.lean
+index 318384d..0f5b5fb 100644
+--- a/lean-gx/GX/BTZ/Causality.lean
++++ b/lean-gx/GX/BTZ/Causality.lean
+@@ -11,6 +11,7 @@ import Causal.CurvesExtend
+ import Causal.Flat.Cosmological
+ import Causal.GXSingular
+ import Causal.Flat.IsomCausal
++import GX.BTZ.CausalityGlues
+ 
+ /-!
+ # `GX.BTZ.Causality` — the causality of `𝔼₀` and of `Y = 𝕄 ⊕ 𝔼₀`, from causal curves
+@@ -1126,6 +1127,7 @@ noncomputable def causality : Causal.Causality E0 where
+   le_of_lt h := h.cle
+   isOpen_lt_right := isOpen_CLt_right
+   isOpen_lt_left := isOpen_CLt_left
++  glues := glues_of_curveOn isRelFamily_le isRelFamily_lt (fun _ _ _ => Iff.rfl) fun _ _ _ => Iff.rfl
+ 
+ variable {U : Opens E0} {p : E0}
+ 
+@@ -1736,6 +1738,24 @@ def sumCausality (C₁ : Causal.Causality M₁) (C₂ : Causal.Causality M₂) :
+     · have : {y | sumRel C₁.lt C₂.lt U y (.inr a)} = Sum.inr '' {b | C₂.lt (rightOpens U) b a} := by
+         ext y; rcases y with b | b <;> simp [sumRel]
+       rw [this]; exact isOpenMap_inr _ (C₂.isOpen_lt_left _ a)
++  glues W S hS V hV x y := by
++    have h₁ : ∀ a ∈ leftOpens W, ∃ O ∈ leftOpens '' S, a ∈ O := fun a ha =>
++      let ⟨O, hO, h⟩ := hS (.inl a) ha; ⟨_, mem_image_of_mem _ hO, h⟩
++    have h₂ : ∀ a ∈ rightOpens W, ∃ O ∈ rightOpens '' S, a ∈ O := fun a ha =>
++      let ⟨O, hO, h⟩ := hS (.inr a) ha; ⟨_, mem_image_of_mem _ hO, h⟩
++    refine ⟨fun h => ?_, fun h => ?_⟩ <;> rcases x with a | a <;> rcases y with b | b
++    · exact transGen_cover_of_map leftOpens (R := sumRel C₁.le C₂.le) (fun _ _ _ _ h => h)
++        ((C₁.glues _ _ h₁ _ (leftOpens_mono hV) a b).1 h)
++    · exact h.elim
++    · exact h.elim
++    · exact transGen_cover_of_map rightOpens (R := sumRel C₁.le C₂.le) (fun _ _ _ _ h => h)
++        ((C₂.glues _ _ h₂ _ (rightOpens_mono hV) a b).1 h)
++    · exact transGen_cover_of_map leftOpens (R := sumRel C₁.lt C₂.lt) (fun _ _ _ _ h => h)
++        ((C₁.glues _ _ h₁ _ (leftOpens_mono hV) a b).2 h)
++    · exact h.elim
++    · exact h.elim
++    · exact transGen_cover_of_map rightOpens (R := sumRel C₁.lt C₂.lt) (fun _ _ _ _ h => h)
++        ((C₂.glues _ _ h₂ _ (rightOpens_mono hV) a b).2 h)
+ 
+ variable {C₁ : Causal.Causality M₁} {C₂ : Causal.Causality M₂}
+ 
+@@ -3378,6 +3398,7 @@ def transportCausality (e : X ≃ₜ Z) (C : Causal.Causality Z) : Causal.Causal
+   le_of_lt h := C.le_of_lt h
+   isOpen_lt_right U x := (C.isOpen_lt_right (opensImage e U) (e x)).preimage e.continuous
+   isOpen_lt_left U x := (C.isOpen_lt_left (opensImage e U) (e x)).preimage e.continuous
++  glues := glues_of_homeomorph e (opensImage e) (fun _ => rfl) (fun _ _ _ => Iff.rfl) (fun _ _ _ => Iff.rfl) C.glues
+ 
+ variable {e : X ≃ₜ Z} {C : Causal.Causality Z}
+ 
+diff --git a/lean-gx/GX/BTZ/CausalityGlues.lean b/lean-gx/GX/BTZ/CausalityGlues.lean
+new file mode 100644
+index 0000000..6cde1f1
+--- /dev/null
++++ b/lean-gx/GX/BTZ/CausalityGlues.lean
+@@ -0,0 +1,118 @@
++import Causal.GluingCurves
++import Causal.GluingTools
++import Causal.Morphism
++import Causal.DiamondConfinement
++
++/-!
++# The gluing field of lean-causal's `Causal.Causality`, for the causalities built in this package
++
++Target `T-gx-causal-pin-bump-glues` (tooling, `roadmap/roadmap.toml`). Since DEC-167 and DEC-308 a
++`Causal.Causality` carries the sheaf clause as a field, `glues : toPrecausality.Glues`: a relation of an open
++set is a chain of relations of the members of any cover of it. This file has the four forms of the proof that
++serve at several sites of `GX/BTZ/` and `GX/BBS/`; each is a lemma on precausalities, so that it can fill the
++field. No label is marked, 0 `sorry`, standard axioms only.
++
++## Main declarations
++
++* `GX.glues_of_eq`: `≤` relates only equal points and `≪` is empty (`GX.diagCausality`,
++  `GX.StableTime.pointCausality`).
++* `GX.glues_of_homeomorph`: the relations are those of a precausality that glues, read along a homeomorphism
++  (`GX.transportCausality`, `GX.btzTransportCausality`).
++* `GX.glues_of_curveOn`: `x ≤_U y` when a curve of `U` for a family of relations `r`, over some segment
++  `[a, b]`, `a ≤ b`, joins `x` to `y`, and `x ≪_U y` when one for `r'` over a non-trivial segment does
++  (`GX.E0.causality`, `GX.btzJCausality`). From lean-causal's `Precausality.glues_of_curves`.
++* `GX.transGen_cover_of_map`: a chain through a cover, carried by a map (`GX.sumCausality`,
++  `GX.BTZTildeData.natCausality`); `GX.transGen_cover_segment`: a segment cut along a cover
++  (`GX.StableTime.fibreCausality`).
++
++## SCOPE (disclosed)
++
++* Every relation here is one of a precausality already defined; nothing is said of a relation that does not glue.
++* The other sites have their own proof next to them: `SingularChartStructure.precausality_glues`
++  (`GX.BBS.SingularCausality`), `BTZTildeData.mem_regPart_of_lt` (`GX.BTZ.Manifolds`),
++  `LorentzMetric.arcPrecausality_glues` (`GX.Lorentz.TemporalMetric`).
++
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal pinned there too.
++-/
++
++open Set TopologicalSpace Topology Relation
++
++namespace GX
++
++universe u v
++
++variable {M : Type u} [TopologicalSpace M]
++
++/-- A precausality whose `≤` relates only equal points and whose `≪` is empty glues. -/
++theorem glues_of_eq {P : Causal.Precausality M} (hle : ∀ U x y, P.le U x y → x = y)
++    (hlt : ∀ U x y, ¬ P.lt U x y) : P.Glues := by
++  intro W S hS V hV x y
++  refine ⟨fun h => ?_, fun h => (hlt _ _ _ h).elim⟩
++  have hx := P.le_mem_left h
++  obtain rfl := hle _ _ _ h
++  obtain ⟨O, hO, hxO⟩ := hS x (hV hx)
++  exact .single ⟨O, hO, P.le_refl ⟨hx, hxO⟩⟩
++
++/-- A precausality whose relations are, along a homeomorphism `e`, those of a precausality that glues, glues. -/
++theorem glues_of_homeomorph {Z : Type v} [TopologicalSpace Z] (e : M ≃ₜ Z) {P : Causal.Precausality M}
++    {Q : Causal.Precausality Z} (im : Opens M → Opens Z) (him : ∀ U, (im U : Set Z) = e '' U)
++    (hle : ∀ U x y, P.le U x y ↔ Q.le (im U) (e x) (e y))
++    (hlt : ∀ U x y, P.lt U x y ↔ Q.lt (im U) (e x) (e y)) (hQ : Q.Glues) : P.Glues := fun W =>
++  (Causal.Precausality.absolutelyMinimalOn_congr fun V _ x y =>
++    have h := Q.pullback_le_lt_iff_of_injective e.injective (him V) x y
++    ⟨(hle V x y).trans h.1.symm, (hlt V x y).trans h.2.symm⟩).2
++    (Causal.Precausality.pullback_glues e.isOpenMap hQ W)
++
++/-- A chain through a cover, carried by a map `f` whose image of a link is a link. -/
++theorem transGen_cover_of_map {N : Type v} [TopologicalSpace N] {f : M → N} (tr : Opens N → Opens M)
++    {r : Opens M → M → M → Prop} {R : Opens N → N → N → Prop} {S : Set (Opens N)} {V : Opens N}
++    (h : ∀ O ∈ S, ∀ a b, r (tr V ⊓ tr O) a b → R (V ⊓ O) (f a) (f b)) {x y : M}
++    (hxy : TransGen (fun a b => ∃ O ∈ tr '' S, r (tr V ⊓ O) a b) x y) :
++    TransGen (fun a b => ∃ O ∈ S, R (V ⊓ O) a b) (f x) (f y) :=
++  TransGen.lift f (fun a b => by rintro ⟨_, ⟨O, hO, rfl⟩, hab⟩; exact ⟨O, hO, h O hO a b hab⟩) hxy
++
++/-- A segment of `ℝ` carried by a continuous map `f` into `V` is cut along a cover of `V`: `R O (f a) (f b)`
++holds when `f` maps the segment between `a` and `b` into `O`. By lean-causal's two-way line. -/
++theorem transGen_cover_segment {N : Type v} [TopologicalSpace N] {f : ℝ → N} (hf : Continuous f)
++    {S : Set (Opens N)} {V : Opens N} {R : Opens N → N → N → Prop}
++    (hR : ∀ O a b, (∀ τ ∈ uIcc a b, f τ ∈ O) → R O (f a) (f b)) (hS : ∀ z ∈ V, ∃ O ∈ S, z ∈ O)
++    {a b : ℝ} (hV : ∀ τ ∈ uIcc a b, f τ ∈ V) :
++    TransGen (fun p q => ∃ O ∈ S, R (V ⊓ O) p q) (f a) (f b) :=
++  transGen_cover_of_map (Opens.comap ⟨f, hf⟩) (r := Causal.twoWayLinePre.le) (R := R)
++    (fun O _ a b h => hR (V ⊓ O) a b fun _ hτ => h hτ)
++    ((Causal.twoWayLinePre_glues (Opens.comap ⟨f, hf⟩ V) _ (fun z hz =>
++      let ⟨_, hO, h⟩ := hS (f z) hz; ⟨_, mem_image_of_mem _ hO, h⟩) _ le_rfl a b).1 hV)
++
++/-- A curve for `r` in `W` is a curve for the relations « a curve for `r` over a non-trivial segment joins
++them »: near `t` it stays in `N`, and its restrictions join its points there. -/
++theorem curveOn_joined_segment {r : Opens M → M → M → Prop} (hr : Causal.IsRelFamily r) {W : Opens M}
++    {c : ℝ → M} {a b : ℝ} (hc : Causal.CurveOn r W c a b) :
++    Causal.CurveOn (fun N x y => ∃ s s' : ℝ, s < s' ∧ ∃ c' : ℝ → M, Causal.CurveOn r N c' s s' ∧ c' s = x ∧ c' s' = y)
++      W c a b where
++  mem := hc.mem
++  rel t ht N hN htN := by
++    obtain ⟨l, u, hl, hu, hrel⟩ := hc.rel t ht N hN htN
++    refine ⟨l, u, hl, hu, fun s hs s' hs' h1 h2 h3 =>
++      ⟨s, s', h2, c, hc.restrict hs.1 hs'.2 hN fun σ hσ => ?_, rfl, rfl⟩⟩
++    rcases hσ.2.lt_or_eq with h | rfl
++    · exact hr.mem_left (hrel σ ⟨hs.1.trans hσ.1, hσ.2.trans hs'.2⟩ s' hs' (h1.trans_le hσ.1) h h3)
++    · exact hr.mem_right (hrel s hs σ hs' h1 h2 h3)
++
++/-- **A precausality of curves glues**: `x ≤_U y` when a curve of `U` for the family `r` joins `x` to `y` over
++some `[a, b]`, `a ≤ b`, and `x ≪_U y` when one for the family `r'` does, over some `[a, b]`, `a < b`. -/
++theorem glues_of_curveOn {P : Causal.Precausality M} {r r' : Opens M → M → M → Prop}
++    (hr : Causal.IsRelFamily r) (hr' : Causal.IsRelFamily r')
++    (hle : ∀ U x y, P.le U x y ↔
++      ∃ a b : ℝ, a ≤ b ∧ ∃ c : ℝ → M, Causal.CurveOn r U c a b ∧ c a = x ∧ c b = y)
++    (hlt : ∀ U x y, P.lt U x y ↔
++      ∃ a b : ℝ, a < b ∧ ∃ c : ℝ → M, Causal.CurveOn r' U c a b ∧ c a = x ∧ c b = y) : P.Glues := by
++  refine P.glues_of_curves (fun U x y h => ?_) fun U x y h => ?_
++  · obtain ⟨a, b, hab, c, hc, rfl, rfl⟩ := (hle _ _ _).1 h
++    rcases hab.lt_or_eq with hab | rfl
++    · exact ((curveOn_joined_segment hr hc).imp fun N x y ⟨s, s', hs, h⟩ =>
++        (hle N x y).2 ⟨s, s', hs.le, h⟩).exists_unit hab
++    · exact Causal.CurveOn.exists_const (fun _ => P.le_refl) (hc.mem a ⟨le_rfl, le_rfl⟩)
++  · obtain ⟨a, b, hab, c, hc, rfl, rfl⟩ := (hlt _ _ _).1 h
++    exact ((curveOn_joined_segment hr' hc).imp fun N x y h => (hlt N x y).2 h).exists_unit hab
++
++end GX
+diff --git a/lean-gx/GX/BTZ/HeadlineBridge.lean b/lean-gx/GX/BTZ/HeadlineBridge.lean
+index bf75ae7..6ba3d9f 100644
+--- a/lean-gx/GX/BTZ/HeadlineBridge.lean
++++ b/lean-gx/GX/BTZ/HeadlineBridge.lean
+@@ -914,7 +914,7 @@ theorem agreeOn_chartedCausality_of_compatible (hGD : ∀ e ∈ G, Causal.ChartI
+   have hA₁ : (D.chartTransport κ).AbsolutelyMinimalOn (Causal.chartSource κ) :=
+     (D.chartTransport_chartIso κ).absolutelyMinimalOn le_rfl (hA _)
+   have hA₂ : C.AbsolutelyMinimalOn (Causal.chartSource κ) :=
+-    Causal.CBG.chartedCausality_absolutelyMinimalOn hGD hA _
++    C.absolutelyMinimalOn _
+   intro V hV x y
+   have i1 := Causal.imp_of_agree_locally hA₁ hloc hV (x := x) (y := y)
+   have i2 := Causal.imp_of_agree_locally hA₂ (fun z hz => by
+@@ -953,7 +953,7 @@ theorem chartAtlasCausality_eq_chartedCausality (hGD : ∀ e ∈ G, Causal.Chart
+     have h2 := hagA κ V hV a b
+     exact ⟨h1.1.trans h2.1.symm, h1.2.trans h2.2.symm⟩
+   have hmin : C.AbsolutelyMinimalOn ⊤ :=
+-    Causal.CBG.chartedCausality_absolutelyMinimalOn hGD hA ⊤
++    C.absolutelyMinimalOn ⊤
+   have hlocC : ∀ z ∈ (⊤ : Opens N), ∃ O : Opens N, z ∈ O ∧ Causal.AgreeOn C CA O := fun z _ => by
+     obtain ⟨κ, hz⟩ := hU z
+     exact ⟨_, hz, hAC κ⟩
+diff --git a/lean-gx/GX/BTZ/LocalModel.lean b/lean-gx/GX/BTZ/LocalModel.lean
+index abeddbf..b8baa7c 100644
+--- a/lean-gx/GX/BTZ/LocalModel.lean
++++ b/lean-gx/GX/BTZ/LocalModel.lean
+@@ -80,7 +80,7 @@ unmarked: `lem:manifolds_manifolds_causally_connected` (`RamcovGX.tex:2329`), **
+ | causally connected (l.2319) | ✓ read: `CausallyArcConnected` (`≤` and `≪`, every open set; stronger) |
+ | `BTZ̃`-manifolds (l.2329) | ✗ not covered |
+ | `singularFlatAxioms` (B21 Lemma 1.9, `BTZ_1.tex:535`) | ✓ 19/19 fields (`line` = (O2) `e0_globalBTZ`) |
+-| `timeFunction`, `curvesExtend` | ✓ (Levin, no `hLine`) |
++| `timeFunction` (and `e0_curvesExtend`, a field until the pin `337f2ca4`) | ✓ (Levin, no `hLine`) |
+ | `isCompact_*` | ✓ |
+ | `secondCountable_of_cauchy` | ✓ (`e0_secondCountable_of_cauchy`; (O4) `e0_lineStep_of_cauchy`) |
+ | `typeAgreement` | ✗ **false** (`e0_not_typeAgreement`); convergence form ✓ |
+@@ -1076,7 +1076,7 @@ theorem charted_Iminus_eq_empty (hS : ∀ e ∈ G, ∀ y ∈ e.source, ∀ α :
+     (hp : p ∈ Causal.CBG.chartedSing singY M 0) : (Causal.CBG.chartedCausality DY M).Iminus ⊤ {p} = ∅ := by
+   refine eq_empty_iff_forall_notMem.2 fun z hz => ?_
+   have hz' := Causal.Precausality.mem_Iminus_singleton.1 hz
+-  have hmin := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) hGD hA ⊤
++  have hmin := (Causal.CBG.chartedCausality DY M).absolutelyMinimalOn ⊤
+   obtain ⟨b, -, hb⟩ := Relation.TransGen.tail'_iff.1
+     ((hmin (range fun x : M => Causal.chartSource (chartAt Y x))
+       (fun x _ => ⟨_, mem_range_self x, mem_chart_source Y x⟩) ⊤ le_rfl z p).2 hz')
+@@ -3280,12 +3280,13 @@ end TypeAgreement
+ section Assembly
+ 
+ /-- **The local model `𝔐E₀` from its open obligations** (`Causal.CBG.LocalModel`, the structure of
+-`Causal/CBG/Geometry.lean`, for `Y = 𝕄 ⊕ 𝔼₀`, `G` the a.e.-isomorphisms): the BTZ lines of every
++`Causal/CBG/LocalModel.lean`, for `Y = 𝕄 ⊕ 𝔼₀`, `G` the a.e.-isomorphisms): the BTZ lines of every
+ admissible `M` (`hLine`, the `line` field of `SingularFlatAxioms`), `secondCountable_of_cauchy`
+ (`hSC`) and `typeAgreement` (`hTA`, **refuted**: `e0_not_typeAgreement`). Every other field is
+ proved: the model fields by WP-41c/WP-41e and §6b, `chartIso_mem` by WP-41e
+ (`E0.chartIso_mem_e0Groupoid`), `singularFlatAxioms` and `isCompact_*` here (§3–§5), and
+-`timeFunction`, `curvesExtend` by Levin's theorem (§5c; they do not use `hLine`). -/
++`timeFunction` by Levin's theorem (§5c; it does not use `hLine`; `e0_curvesExtend` is no longer a field
++of lean-causal's `LocalModel`). -/
+ noncomputable def e0LocalModelOf
+     (hLine : ∀ (M : Type) [TopologicalSpace M] [T2Space M] [ConnectedSpace M]
+       [SecondCountableTopology M] [ChartedSpace E0Y M] [HasGroupoid M e0Groupoid],
+@@ -3310,7 +3311,6 @@ noncomputable def e0LocalModelOf
+   sing_mem := e0_sing_mem
+   singularFlatAxioms := fun {M} _ _ _ _ _ _ =>
+     e0_singularFlatAxioms_of E0.chartIso_mem_e0Groupoid (hLine M)
+-  curvesExtend := fun {M} _ _ _ _ _ _ hGH => e0_curvesExtend hGH
+   timeFunction := fun {M} _ _ _ _ _ _ hGH => e0_timeFunction hGH
+   isCompact_Jplus_inter_Jminus := fun {M} _ _ _ _ _ _ hGH S hS p => by
+     have h := e0_singularFlatAxioms_of E0.chartIso_mem_e0Groupoid (hLine M)
+diff --git a/lean-gx/GX/BTZ/Manifolds.lean b/lean-gx/GX/BTZ/Manifolds.lean
+index f88e1b1..9deddde 100644
+--- a/lean-gx/GX/BTZ/Manifolds.lean
++++ b/lean-gx/GX/BTZ/Manifolds.lean
+@@ -2088,13 +2088,52 @@ theorem isOpen_inter_regPart {S : Set d.Space} (hS : IsOpen S) :
+   rw [d.nhds_reg y hyR] at h1
+   exact inter_mem h1 (isOpen_regPart.mem_nhds hyR)
+ 
++/-- **No chronological relation of `(\widetilde M, T')` ends at a BTZ point**: `I⁻(s) = ∅`. Near `s` the
++developing map has values in the future of a line `g · Δ₀` and sends `s` onto it. -/
++theorem mem_regPart_of_lt {U : Opens d.Space} {a b : d.Space} (h : d.causality.lt U a b) :
++    d.toNat b ∈ regPart (y₀ := y₀) := by
++  by_contra hb
++  have hs : (d.toNat b).base ∈ Sing (Causal.Flat.isom 2) (Causal.Minkowski 2) M := by
++    simpa [Sing] using show (d.toNat b).base ∉ Reg (Causal.Flat.isom 2) (Causal.Minkowski 2) M from hb
++  obtain ⟨c, f, Ψ, hf, hΨf, -, -, -, hUoT, hbij, -, -, -, -, g, hg⟩ := d.isLocallyBTZTilde (d.toNat b) hs
++  have hcU : (d.toNat b).base ∈ (c.U : Set M) := c.mem
++  let O : Opens d.Space := ⟨d.toNat ⁻¹' connectedComponentIn ((SpreadEnd.base : MaxBranchedCover
++    (Sing (Causal.Flat.isom 2) (Causal.Minkowski 2) M) y₀ → M) ⁻¹' (c.U : Set M)) (d.toNat b), hUoT⟩
++  have hbO : b ∈ O := mem_connectedComponentIn (F := (SpreadEnd.base : MaxBranchedCover
++    (Sing (Causal.Flat.isom 2) (Causal.Minkowski 2) M) y₀ → M) ⁻¹' (c.U : Set M)) hcU
++  -- the last step of a chain through the cover `{O, {b}ᶜ}`
++  obtain ⟨q, -, O', hO', hqb⟩ := TransGen.tail'_iff.1 ((d.causality.glues U
++    {O, ⟨{b}ᶜ, isOpen_compl_singleton⟩} (fun x _ => by
++      by_cases hx : x = b
++      · exact ⟨O, .inl rfl, hx ▸ hbO⟩
++      · exact ⟨_, .inr rfl, hx⟩) U le_rfl a b).2 h)
++  rcases hO' with rfl | rfl
++  · have hqO : q ∈ O := (d.causality.lt_mem_left hqb).2
++    obtain ⟨v, hv, hvq⟩ := hbij.surjOn hqO
++    have hfV : f ∈ connectedComponentIn ((SpreadEnd.base : MaxBranchedCover
++        (Sing (Causal.Flat.isom 2) (Causal.Minkowski 2) BTZE0) yN → BTZE0) ⁻¹' (c.V : Set BTZE0)) f := by
++      obtain ⟨w, hw, -⟩ := hbij.surjOn hbO
++      exact mem_connectedComponentIn (connectedComponentIn_nonempty_iff.1 ⟨w, hw⟩)
++    have hD := d.increasing_lt (d.causality.lt_mono le_top hqb)
++    have hDq : d.D q = g • btzDevM 0 btzV0 (Φ v) := (congrArg d.D hvq).symm.trans (hg v hv)
++    have hDb : d.D b = g • btzDevM 0 btzV0 (Φ f) := (congrArg d.D hΨf).symm.trans (hg f hfV)
++    rw [hDq, hDb, Causal.Flat.isom_lt_top_iff] at hD
++    refine btzJ_lt_line_false (btzDevM_mem_btzJplus btzV0_pos _)
++      ((btzDevM_mem_btzLine_iff btzV0_pos _).2 ?_) hD
++    by_contra hr
++    refine hf ((E0LM.mem_reg_btzE0_iff _).2 ?_)
++    rw [← d.isPresentation f]
++    exact (E0LM.toPaper_orbitMk_snd_ne_zero_iff _).2 ((Φ f).1.r_nonneg.lt_of_ne' hr)
++  · exact (d.causality.lt_mem_right hqb).2 rfl
++
+ /-- **The causality of `\widetilde M` for its natural topology** (DEC-106): the causal relation
+ `≤_U` of a natural open `U` is that of `U` read in `(\widetilde M, T')` (the causality generated by
+ the charts developed by `D`, `BTZTildeData.causality`); the chronological relation is `≪_U`
+ restricted to pairs of regular points. Argued, not formalized: the openness axiom forbids
+ `s ∈ I⁻(y)` at a BTZ point `s` (a natural neighbourhood of `s` is a whole component of `p⁻¹(U)`,
+ on which `D` is unbounded); that this restriction is the largest admissible one is not proved.
+-With it, every BTZ point has `I⁺ = ∅` (`natCausality_Iplus_eq_empty`). -/
++With it, every BTZ point has `I⁺ = ∅` (`natCausality_Iplus_eq_empty`). It glues: a chain of `≪` through a
++cover has its inner points regular (`mem_regPart_of_lt`). -/
+ noncomputable def natCausality :
+     Causal.Causality (MaxBranchedCover (Sing (Causal.Flat.isom 2) (Causal.Minkowski 2) M) y₀) where
+   le U x y := d.causality.le (d.natOpens U) (d.fromNat x) (d.fromNat y)
+@@ -2128,6 +2167,29 @@ noncomputable def natCausality :
+     · convert isOpen_empty using 1
+       ext y
+       simp [hx]
++  glues W S hS V hV x y := by
++    have hS' : ∀ z ∈ d.natOpens W, ∃ O ∈ d.natOpens '' S, z ∈ O := fun z hz =>
++      let ⟨O, hO, h⟩ := hS _ hz; ⟨_, mem_image_of_mem _ hO, h⟩
++    refine ⟨fun h => ?_, fun h => ?_⟩
++    · exact transGen_cover_of_map (f := d.toNat) d.natOpens
++        (R := fun U x y => d.causality.le (d.natOpens U) (d.fromNat x) (d.fromNat y))
++        (fun _ _ _ _ h => h) ((d.causality.glues _ _ hS' _ (d.natOpens_mono hV) _ _).1 h)
++    · -- the intermediate points are regular: a chronological relation ends at a regular point
++      obtain ⟨h, hx, -⟩ := h
++      have key : ∀ b : d.Space, TransGen (fun a b => ∃ O ∈ d.natOpens '' S,
++          d.causality.lt (d.natOpens V ⊓ O) a b) (d.fromNat x) b →
++          TransGen (fun a b => ∃ O ∈ S, d.causality.lt (d.natOpens (V ⊓ O)) (d.fromNat a) (d.fromNat b) ∧
++            a ∈ regPart (y₀ := y₀) ∧ b ∈ regPart (y₀ := y₀)) x (d.toNat b) := by
++        intro b hb
++        induction hb with
++        | single h =>
++          obtain ⟨_, ⟨O, hO, rfl⟩, h⟩ := h
++          exact .single ⟨O, hO, h, hx, d.mem_regPart_of_lt h⟩
++        | tail h₁ h ih =>
++          obtain ⟨_, ⟨O, hO, rfl⟩, h⟩ := h
++          obtain ⟨_, -, _, -, h'⟩ := TransGen.tail'_iff.1 h₁
++          exact ih.tail ⟨O, hO, h, d.mem_regPart_of_lt h', d.mem_regPart_of_lt h⟩
++      exact key _ ((d.causality.glues _ _ hS' _ (d.natOpens_mono hV) _ _).2 h)
+ 
+ theorem natCausality_le_iff {U : Opens (MaxBranchedCover (Sing (Causal.Flat.isom 2)
+     (Causal.Minkowski 2) M) y₀)} {x y} :
+diff --git a/lean-gx/GX/BTZ/Spear.lean b/lean-gx/GX/BTZ/Spear.lean
+index e97bfdd..68c6fd3 100644
+--- a/lean-gx/GX/BTZ/Spear.lean
++++ b/lean-gx/GX/BTZ/Spear.lean
+@@ -2528,8 +2528,7 @@ theorem CylChartData.twoPiece :
+     cases i
+     · exact Or.inl ⟨x, rfl⟩
+     · exact Or.inr ⟨x, rfl⟩
+-  · exact Causal.CBG.chartedCausality_absolutelyMinimalOn E0.chartIso_mem_e0Groupoid
+-      E0.absolutelyMinimalOn_YBTZ ⊤
++  · exact Causal.CBG.chartedCausality_absolutelyMinimalOn ⊤
+   · intro x y z hx hz hxy hyz
+     obtain ⟨a, rfl⟩ := c0.exists_eq ((d.CG hGH).le_mem_left hxy)
+     obtain ⟨b, rfl⟩ := c0.exists_eq ((d.CG hGH).le_mem_right hxy)
+diff --git a/lean-gx/GX/BTZ/Surgery.lean b/lean-gx/GX/BTZ/Surgery.lean
+index 4f09726..85f4b78 100644
+--- a/lean-gx/GX/BTZ/Surgery.lean
++++ b/lean-gx/GX/BTZ/Surgery.lean
+@@ -3685,8 +3685,7 @@ theorem surgery_ce_opens_eq (W : TopologicalSpace.Opens M) :
+   have hmaps : ∀ V : TopologicalSpace.Opens W,
+       MapsTo Subtype.val (V : Set W) (Causal.imageOpens V : Set M) :=
+     fun V x hx => ⟨x, hx, rfl⟩
+-  have hA := Causal.CBG.chartedCausality_absolutelyMinimalOn (M := M) E0.chartIso_mem_e0Groupoid
+-    E0.absolutelyMinimalOn_YBTZ
++  have hA := (E0CBG.CE M).absolutelyMinimalOn
+   apply Causal.Causality.ext_toPrecausality
+   ext V x y
+   · exact ⟨fun h => hval.map_le V (Causal.imageOpens V) le_top (hmaps V) h, fun h =>
+diff --git a/lean-gx/GX/BTZ/Topology.lean b/lean-gx/GX/BTZ/Topology.lean
+index 28e4512..091ba13 100644
+--- a/lean-gx/GX/BTZ/Topology.lean
++++ b/lean-gx/GX/BTZ/Topology.lean
+@@ -1,4 +1,5 @@
+ import GX.BTZ.Model
++import GX.BTZ.CausalityGlues
+ 
+ /-!
+ # `GX.BTZ.Topology` — the BTZ topology on `J⁺(Δ)` and the quotient chart `D̄ : 𝔼₀ ≅ Γ\J⁺(Δ)`
+@@ -1716,6 +1717,19 @@ theorem btzJ_mem_genSet_of_ray_le {p r m : Causal.Minkowski 2} (hp : p ∈ btzLi
+     congr 2
+     ext <;> simp [nullU, ← hb, hc]
+ 
++/-- No point of `J⁺(Δ)` is chronologically before a point of `Δ`. -/
++theorem btzJ_lt_line_false {m r : Causal.Minkowski 2} (hm : m ∈ btzJplus x₀) (hr : r ∈ btzLine x₀)
++    (h : (Causal.minkowski 2).lt ⊤ m r) : False := by
++  obtain ⟨ρ, rfl⟩ := (mem_btzLine_iff x₀).1 hr
++  obtain ⟨y, rfl⟩ := btzJ_exists_coords (x₀ := x₀) m
++  rw [btzJ_mem_jplus_coords] at hm
++  rw [btzPt, btzJ_lt_iff] at h
++  simp only [nullU, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst,
++    Prod.smul_snd, smul_eq_mul, mul_one, mul_zero, add_sub_add_left_eq_sub] at h
++  rcases hm with hb | ⟨s, rfl⟩
++  · linarith [h.2.1]
++  · simp [nullU] at h
++
+ /-- A point of `J⁺(Δ)` before a point of `Δ` is on `Δ`; past `p` along `Δ` it is in `]p, +∞[`. -/
+ theorem btzJ_mem_ray_of_le_line {m r : Causal.Minkowski 2} (hm : m ∈ btzJplus x₀)
+     (hr : r ∈ btzLine x₀) (h : (Causal.minkowski 2).le ⊤ m r) {σ : ℝ}
+@@ -2069,6 +2083,7 @@ noncomputable def btzJCausality : Causal.Causality (BTZJplus x₀) where
+   le_of_lt h := h.cle
+   isOpen_lt_right := btzJ_isOpen_CLt_right
+   isOpen_lt_left := btzJ_isOpen_CLt_left
++  glues := glues_of_curveOn btzJ_isRelFamily_le btzJ_isRelFamily_lt (fun _ _ _ => Iff.rfl) fun _ _ _ => Iff.rfl
+ 
+ /-- **Globally, the causal order of `J⁺(Δ)` is that of `𝐌³`.** -/
+ theorem btzJCausality_le_top_iff : (btzJCausality x₀).le ⊤ q q' ↔
+@@ -2115,6 +2130,7 @@ def btzTransportCausality {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z
+   le_of_lt h := C.le_of_lt h
+   isOpen_lt_right U x := (C.isOpen_lt_right (btzOpensImage e U) (e x)).preimage e.continuous
+   isOpen_lt_left U x := (C.isOpen_lt_left (btzOpensImage e U) (e x)).preimage e.continuous
++  glues := glues_of_homeomorph e (btzOpensImage e) (fun _ => rfl) (fun _ _ _ => Iff.rfl) (fun _ _ _ => Iff.rfl) C.glues
+ 
+ theorem btzTransportCausality_le_top_iff {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z]
+     (e : X ≃ₜ Z) (C : Causal.Causality Z) {x y : X} :
+diff --git a/lean-gx/GX/Lorentz/CauchyStrongStep.lean b/lean-gx/GX/Lorentz/CauchyStrongStep.lean
+index 762c83d..b08e117 100644
+--- a/lean-gx/GX/Lorentz/CauchyStrongStep.lean
++++ b/lean-gx/GX/Lorentz/CauchyStrongStep.lean
+@@ -1,4 +1,5 @@
+ import GX.Lorentz.CauchySlabs
++import Causal.DiamondConfinement
+ 
+ /-!
+ # BBS § 6.5, toward strong causality of the Cauchy class: an escape propagates along a failure of strong causality, cannot sit on an acausal surface, and steps into `J⁺(S)`
+@@ -39,7 +40,7 @@ data supply every part (`a n ≤ f n` is `le_trans` of `a n ≤ e n` and `e n 
+ * **instances**: `GX.CauchyStrongStep.timelikeLine_hypotheses` (the timelike line with
+   `S = {0}` satisfies every hypothesis of (a), (b), (c) but the escape data),
+   `timelikeLine_step_instance` ((c) on it at `y = 1`), and `totalLine_escape_instance`
+-  (lean-causal's `Causal.totalLine`, a T2 Tarentin causality on `ℝ` with `J^±` of open sets
++  (lean-causal's `Causal.twoWayLine`, a T2 Tarentin causality on `ℝ` with `J^±` of open sets
+   open, every two points related, with escape data at `0` and `f₀ = 1`: (a) fires non-vacuously).
+ 
+ ## Hypothesis checklist (the roadmap block)
+@@ -262,36 +263,37 @@ theorem timelikeLine_step_instance :
+     (a := fun _ => (1 : ℝ)) (f := fun _ => (1 : ℝ)) tendsto_const_nhds tendsto_const_nhds
+     (fun _ => timelikeLine.le_refl (mem_univ _)) hy⟩
+ 
+-/-- **Instance of (a), non-degenerate**: lean-causal's total line `Causal.totalLine`
+-(`Causal/Chains.lean`: any two points of an open `U` are related in `U`, `≪` empty) is T2,
++/-- **Instance of (a), non-degenerate**: lean-causal's two-way line `Causal.twoWayLine`
++(`Causal/DiamondConfinement.lean`: `x ≤_U y` when the segment between `x` and `y` lies in `U`, `≪` empty) is T2,
+ Tarentin, with `J^±` of open sets open, and carries escape data at `y = 0` with
+ `f₀ = e₀ = 1 ≠ 0` (`a = b = 0`, `e = f = 1`); (a) then shows strong causality fails at `1`,
+-and the total line is not strongly causal. -/
++and the two-way line is not strongly causal. (Up to the pin `51cbb004` the instance was
++`Causal.totalLine`, with the same relations in `ℝ`; as it does not glue it is no longer a Causality.) -/
+ theorem totalLine_escape_instance :
+-    Causal.totalLine.Tarentin ∧
+-      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jplus ⊤ V)) ∧
+-      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jminus ⊤ V)) ∧
+-      (∃ U ∈ 𝓝 (1 : ℝ), ∀ V ∈ 𝓝 (1 : ℝ), V ⊆ U → ¬ Causal.totalLine.CausallyConvexIn V ⊤) ∧
+-      ¬ Causal.totalLine.StronglyCausal := by
+-  have hle : ∀ x y : ℝ, Causal.totalLine.le ⊤ x y := fun _ _ => ⟨trivial, trivial, trivial⟩
+-  have hdiam : ∀ p q : ℝ, Causal.totalLine.diamond ⊤ p q = univ := fun p q =>
++    Causal.twoWayLine.Tarentin ∧
++      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jplus ⊤ V)) ∧
++      (∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jminus ⊤ V)) ∧
++      (∃ U ∈ 𝓝 (1 : ℝ), ∀ V ∈ 𝓝 (1 : ℝ), V ⊆ U → ¬ Causal.twoWayLine.CausallyConvexIn V ⊤) ∧
++      ¬ Causal.twoWayLine.StronglyCausal := by
++  have hle : ∀ x y : ℝ, Causal.twoWayLine.le ⊤ x y := fun _ _ => subset_univ _
++  have hdiam : ∀ p q : ℝ, Causal.twoWayLine.diamond ⊤ p q = univ := fun p q =>
+     eq_univ_of_forall fun z => Causality.mem_diamond.2 ⟨hle _ _, hle _ _⟩
+-  have hT : Causal.totalLine.Tarentin := fun x U hU =>
++  have hT : Causal.twoWayLine.Tarentin := fun x U hU =>
+     ⟨x, mem_of_mem_nhds hU, x, mem_of_mem_nhds hU, by
+       rw [Causality.openDiamond, hdiam, interior_univ]; exact mem_univ _⟩
+-  have hJ : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jplus ⊤ V) := by
++  have hJ : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jplus ⊤ V) := by
+     intro V
+     rcases (V : Set ℝ).eq_empty_or_nonempty with h | ⟨v, hv⟩
+     · rw [h, Precausality.Jplus_empty]; exact isOpen_empty
+     · convert isOpen_univ
+       exact eq_univ_of_forall fun z => ⟨v, hv, hle _ _⟩
+-  have hJm : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.totalLine.Jminus ⊤ V) := by
++  have hJm : ∀ V : TopologicalSpace.Opens ℝ, IsOpen (Causal.twoWayLine.Jminus ⊤ V) := by
+     intro V
+     rcases (V : Set ℝ).eq_empty_or_nonempty with h | ⟨v, hv⟩
+     · rw [h, Precausality.Jminus_empty]; exact isOpen_empty
+     · convert isOpen_univ
+       exact eq_univ_of_forall fun z => ⟨v, hv, hle _ _⟩
+-  have hfail := exists_nhds_not_causallyConvex_of_escape_future (C := Causal.totalLine) (y := 0)
++  have hfail := exists_nhds_not_causallyConvex_of_escape_future (C := Causal.twoWayLine) (y := 0)
+     hT hJ (a := fun _ => (0 : ℝ)) (f := fun _ => (1 : ℝ)) tendsto_const_nhds tendsto_const_nhds
+     (fun _ => hle _ _) (hle _ _) one_ne_zero
+   exact ⟨hT, hJ, hJm, hfail, stronglyCausal_fails_of_exists_nhds hfail⟩
+diff --git a/lean-gx/GX/Lorentz/TemporalMetric.lean b/lean-gx/GX/Lorentz/TemporalMetric.lean
+index 996d14b..43096bd 100644
+--- a/lean-gx/GX/Lorentz/TemporalMetric.lean
++++ b/lean-gx/GX/Lorentz/TemporalMetric.lean
+@@ -980,8 +980,7 @@ theorem transGen_of_cover {R : Set X → X → X → Prop} {c : ℝ → X} (hc :
+   rw [hm m le_rfl] at this
+   exact this.resolve_left one_ne_zero
+ 
+-/-- **The relations glue** (lean-causal's `Glues`, unfolded: the clause is a field of its `Causality` at a later version
+-than the one of this package): for a cover `S` of `W`, a relation in `U ⊆ W` is a chain of relations in the `U ∩ O`,
++/-- **The relations glue** (lean-causal's `Glues`, unfolded; the field `glues` of `causality`): for a cover `S` of `W`, a relation in `U ⊆ W` is a chain of relations in the `U ∩ O`,
+ `O ∈ S`. -/
+ theorem arcPrecausality_glues (g : LorentzMetric I X) (V : ∀ x : X, TangentSpace I x) (W : Opens X)
+     (S : Set (Opens X)) (hS : ∀ x ∈ W, ∃ O ∈ S, x ∈ O) (U : Opens X) (hU : U ≤ W) (x y : X) :
+@@ -1018,6 +1017,7 @@ def causality [BoundarylessManifold I X] (g : LorentzMetric I X) (V : ∀ x : X,
+   le_of_lt h := ⟨h.mem.1, h.arcLe⟩
+   isOpen_lt_right U x := isOpen_chron_right hV U.isOpen x
+   isOpen_lt_left U x := isOpen_chron_left hV U.isOpen x
++  glues := g.arcPrecausality_glues V
+ 
+ /-- `causality g V` is the Causality of `(g, V)` in the sense of `IsCausalityOf`: it always exists. -/
+ theorem isCausalityOf_causality [BoundarylessManifold I X] (hV : g.IsTimeOrientation V) :
+diff --git a/lean-gx/lake-manifest.json b/lean-gx/lake-manifest.json
+index 3c95cc1..1296d15 100644
+--- a/lean-gx/lake-manifest.json
++++ b/lean-gx/lake-manifest.json
+@@ -5,10 +5,10 @@
+    "type": "git",
+    "subDir": "lean-causal",
+    "scope": "",
+-   "rev": "51cbb004137887f5e7dbbe6b8655f5c05fb5c98e",
++   "rev": "337f2ca4ff2a50c04c634a9eefb54b692ac8eb83",
+    "name": "Causal",
+    "manifestFile": "lake-manifest.json",
+-   "inputRev": "51cbb004137887f5e7dbbe6b8655f5c05fb5c98e",
++   "inputRev": "337f2ca4ff2a50c04c634a9eefb54b692ac8eb83",
+    "inherited": false,
+    "configFile": "lakefile.toml"},
+   {"url": "https://github.com/leanprover-community/mathlib4.git",
+diff --git a/lean-gx/lakefile.toml b/lean-gx/lakefile.toml
+index 95b1de5..da46eee 100644
+--- a/lean-gx/lakefile.toml
++++ b/lean-gx/lakefile.toml
+@@ -24,7 +24,7 @@ rev = "v4.31.0"
+ [[require]]
+ name = "Causal"
+ git = "/home/maxbrain/Dropbox/LeanArticles"
+-rev = "51cbb004137887f5e7dbbe6b8655f5c05fb5c98e"
++rev = "337f2ca4ff2a50c04c634a9eefb54b692ac8eb83"
+ subDir = "lean-causal"
+ 
+ # The STRICT library. `sorry` is a compile error here: warningAsError.
+diff --git a/lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean b/lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean
+index ed5bbea..ec6440c 100644
+--- a/lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean
++++ b/lean-gx/scaffold/GXScaffold/BBS/SingularCausalityOpen.lean
+@@ -39,7 +39,7 @@ two `κ < 0` transitivity statements) and `GX.BBS.TimelikeCausality`
+   FutPast's vertex computation `chronFuture_vertex` (radial curves, `klt_radial`), which is
+   proved at `κ = −1` only.
+ 
+-Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `51cbb00`.
++Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal `337f2ca`.
+ -/
+ 
+ noncomputable section
+@@ -103,6 +103,7 @@ def timelikeCausality (hκ : κ ≤ 0) (hA : A.HasTimelikeLines) : Causal.Causal
+       by_cases hys : y ∈ A.sing
+       · exact lt_left_mem_nhds_of_line hκ hy (hA y hys)
+       · exact lt_left_mem_nhds (hasChords_of_nonpos hκ) hy hys)
++    A.precausality_glues
+ 
+ theorem timelikeCausality_toPrecausality (hκ : κ ≤ 0) (hA : A.HasTimelikeLines) :
+     (A.timelikeCausality hκ hA).toPrecausality = A.precausality := rfl

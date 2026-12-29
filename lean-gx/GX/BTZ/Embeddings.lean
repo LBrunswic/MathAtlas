@@ -4,8 +4,9 @@ import GX.BTZ.AbsMax
 # btz § 5: BTZ-embeddings, BTZ-extensions, common sub- and over-BTZ-extensions, for `𝔼₀`-manifolds
 
 Target `T-btz-embeddings` (`roadmap/roadmap.toml`, DEC-208). `papers/btz/legacy/labeled/BTZ_1.tex`.
-None of the six rows is marked: every definition is stated for `𝔼₀`-manifolds only (DEC-116 (b),
-DEC-125 (a)(e)), where the paper says `𝔼_{≥0}`; the rows stay partial until T-btz-scope rules.
+None of the six rows is marked here: every definition is stated for `𝔼₀`-manifolds only (DEC-116 (b),
+DEC-125 (a)(e)), where the paper says `𝔼_{≥0}`. As printed they are in `GX/BTZ/EGeZeroExtensions.lean`,
+which proves that those below are the same for `𝔼₀`-manifolds.
 
 * `btzdef:btz_extension_btz_embedding` — `BTZ_1.tex:323` — `GX.IsBTZEmbedding`,
   `GX.BTZExtension` (partial: `𝔼₀` only; « a.e. `𝔼`-morphism » read as `E0Spear.IsE0Mor`).
@@ -52,7 +53,7 @@ DEC-125 (a)(e)), where the paper says `𝔼_{≥0}`; the rows stay partial until
 | `𝔼_{≥0}`-manifolds | ⚠ `𝔼₀` only (DEC-116 (b), DEC-125 (a)(e); T-btz-scope): `ChartedSpace E0Y`, `HasGroupoid e0Groupoid` |
 | a singular manifold is second countable Hausdorff (l.261) | ✓ carried by `GX.E0Mfd` (the carriers); not required connected (l.261 does not; DEC-66 adds it for Prop 2.16–2.17 only) |
 | « embedding » (l.325) | ✓ carried literally (`IsEmbedding`); equivalent to injectivity (`GX.isBTZEmbedding_iff_injective`, l.1264) and to an open embedding (`IsBTZEmbedding.isOpenEmbedding`), with no invariance of domain: an `IsE0Mor` is a local homeomorphism by definition |
-| « a.e. `𝔼`-morphism » (l.325; defined l.263, l.359) | ⚠ read: `E0Spear.IsE0Mor ι univ` (DEC-62's local form, `LiftPropOn` of `e0Groupoid`, the a.e.-isomorphisms of `Y`): a local homeomorphism preserving the type of points. The paper's l.263 form (continuous, a `(G,X)`-morphism on dense locally connected opens of the regular parts) agrees with it on embeddings only through the invariance of the type of a point (a BTZ point is not sent to a regular one), not formalized here |
+| « a.e. `𝔼`-morphism » (l.325; defined l.263, l.359) | ⚠ read: `E0Spear.IsE0Mor ι univ` (DEC-62's local form, `LiftPropOn` of `e0Groupoid`, the a.e.-isomorphisms of `Y`): a local homeomorphism preserving the type of points. The paper's l.263 form (continuous, a `(G,X)`-morphism on dense locally connected opens of the regular parts) agrees with it on embeddings only through the invariance of the type of a point (a BTZ point is not sent to a regular one), a theorem of `GX/BTZ/EGeZeroExtensions.lean` (`charted_isBTZEmbedding_iff`) |
 | « complement of the image only contains singular points of type `𝔼₀` » | ✓ `(range ι)ᶜ ⊆ S0 N` |
 | the source and targets of `i`, `j` are BTZ-extensions | ⚠ weakened: `i`, `j` arbitrary maps (BTZ-ness of `i` follows from `b ∘ a = i`) |
 

@@ -1,0 +1,7 @@
+---
+id: 1420
+title: To state a theorem of GX/BTZ on charted E₀-manifolds for the E₀-manifolds of btz l.261–273: GX.E0Class.e0ChartedSpace, isSame_e0ChartedSpace, then the iffs of IsSame
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-e0-class. GX/BTZ/E0Class.lean, namespace GX.E0Class. For M with a SingularGXStructure, hM : BTZType.IsEManifold M {0} and hC : EGeZeroBridge.IsSpacetime C: letI := e0ChartedSpace hM; have h := isSame_e0ChartedSpace hM; haveI := h.hasGroupoid; haveI := hC.secondCountable; rewrite the hypotheses with h.isCauchyMaximal_iff hC hA, h.isC1SpacelikeCauchy_iff hC, h.isSpearNbhd_iff; then obtain ⟨-, -, rfl⟩ := h.isSpacetime_iff.1 hC, so that C is CE M; come back with h.gh_iff, isCauchyComplete_iff, absMax_iff, isDevelopingPair_iff for regFlat M. Model: abs_max_of_isEManifold. (2) Cauchy-maximal, of record for every E_A-manifold: IsCauchyMaximal C A; a Cauchy extension has no new type and is connected if M is (IsCauchyEmb.isEManifold, connectedSpace), so A does not matter. (3) e0Groupoid is the set of the a.e. isomorphism charts of Y (mem_e0Groupoid_iff_isAEChart): use Causal.IsAEChart.trans and symm. (4) IsDevelopingPair depends on the topology and on the class of the atlas only (isDevelopingPair_of_isLocalIsometry_id). (5) Pitfall: GX.BTZAdm.IsBTZLoop names chartAt, so it is a notion of the atlas, and is not in the dictionary. (6) Pitfall: with a chosen ChartedSpace that is not an instance, use obtain and letI before the constructor; .1 on a structure searches the instance again.

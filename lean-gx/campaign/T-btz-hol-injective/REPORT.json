@@ -1,0 +1,144 @@
+{
+ "package": "lean-gx",
+ "target": "T-btz-hol-injective",
+ "files": [
+  "scaffold/GXScaffold/BTZ/HolInjective.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BTZ/HolInjective.lean": "0ca60245c66659d104ec9449cf66bd0174c62bb14dda685c1c572e04eabfc74b"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "checks": "clean under -DwarningAsError=true; a copy renamed by the graduation rules compiles; lake build GXScaffold.BTZ.HolInjective",
+ "declarations": [
+  "GX.BTZHolInj.hol_injective",
+  "GX.BTZHolInj.hol_injective_marked",
+  "GX.BTZHolInj.hol_injective_iff",
+  "GX.BTZHolInj.hol_conj_of_isE0Mor",
+  "GX.BTZHolInj.hol_injective_inner",
+  "GX.BTZHolInj.hol_not_injective_of_cocompact",
+  "GX.BTZHolInj.same_hol_no_isE0Mor",
+  "GX.BTZHolInj.IsCocompactFuchsian"
+ ],
+ "labels": [
+  {
+   "label": "btzthm:princ",
+   "tex_lines": [
+    1648,
+    1655
+   ],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "GX.BTZHolInj.hol_injective",
+    "GX.BTZHolInj.hol_injective_marked",
+    "GX.BTZHolInj.hol_injective_iff",
+    "GX.BTZHolInj.hol_not_injective_of_cocompact"
+   ],
+   "hypotheses": [
+    {
+     "paper": "E_0-manifolds, Hausdorff, second countable (l.261)",
+     "here": "carried",
+     "note": "the charted class of GX/BTZ"
+    },
+    {
+     "paper": "homeomorphic to Sigma x R, Sigma closed (l.1648)",
+     "here": "weakened, with a reading",
+     "note": "connected, with a compact C^1 spacelike Cauchy surface (l.227 as DEC-107 reads it); no genus, no product structure"
+    },
+    {
+     "paper": "globally hyperbolic, Cauchy-maximal",
+     "here": "carried",
+     "note": "for M and N"
+    },
+    {
+     "paper": "exactly s marked singular lines",
+     "here": "weakened",
+     "note": "one BTZ point in M and one in N; the number is not used"
+    },
+    {
+     "paper": "(none; l.1648 allows s = 0)",
+     "here": "added, needed",
+     "note": "s > 0. hol_not_injective_of_cocompact is the failure without it"
+    },
+    {
+     "paper": "2 - 2g - s < 0",
+     "here": "carried in hol_injective_marked, weakened in hol_injective",
+     "note": "hol_injective asks that pi_1(Reg M) is not metabelian, for M only"
+    },
+    {
+     "paper": "the marking by Sigma* x R (l.1651)",
+     "here": "reading",
+     "note": "on pi_1: an isomorphism of the deck groups of the universal covers of the regular parts; in the marked form isomorphisms from the group of l.1140, each c_j a loop around a line"
+    },
+    {
+     "paper": "the same point of T T_{g,s} (l.1166-1169)",
+     "here": "carried",
+     "note": "holonomies conjugate by one g of Isom_0(M^3), for any developing pairs; l.1166-1168 do not name the group of the conjugation, and with -1 the classes of (rho_L, tau) and (rho_L, -tau) would be one"
+    },
+    {
+     "paper": "Barbot 2004, Remark 4.19 (l.1653)",
+     "here": "not used",
+     "note": "no cited input at all"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "l.291 and l.1648 allow s = 0, and there the proof's « the holonomy map is injective » (l.1652-1655) is false: for the group Gamma of a closed hyperbolic surface, Gamma\\I+(0) and Gamma\\I-(0) are globally hyperbolic, Cauchy-compact, Cauchy-maximal, have the same holonomy, and there is no E_0-morphism from the first to the second. Lean: hol_not_injective_of_cocompact, for every such Gamma; by hand: the existence of one Gamma, and that the two quotients are homeomorphic to Sigma x R, Sigma = Gamma\\\\H. L.1648 says « can be identified » and names no map: what the Lean refutes is the map of the proof. By hand, the deformation space for s = 0 is two copies of T T_{g,0}, so it is not homeomorphic to it either, each copy being open; a bijection of sets with no geometric meaning remains. The recall of Mess, l.250-253, has the same slip: « a unique such Omega », where there are Omega+ and Omega-. This is the ground of OQ-223.",
+    "l.1653: the citation of Barbot's Remark 4.19 is not necessary; the uniformization of Reg M and cor:common_reg (l.1274) are enough when s > 0."
+   ],
+   "questions": [
+    "The marking is read on pi_1 (an isomorphism of deck groups, equivariance of a lift). That two markings by homeomorphisms Sigma* x R -> Reg M with the same action on pi_1 are the same point of the deformation space is a definition to be fixed by T-btz-headline-repr."
+   ]
+  }
+ ],
+ "conclusion": "F : M ≃ₜ N, an E_0-morphism both ways, keeps and reflects <= and << (so the time orientation); a homeomorphism L of the universal covers of the regular parts covers F on Reg M, with L∘gamma = theta(gamma)∘L and D'∘L = g∘D",
+ "instances": [
+  "Lean, conditional on one M: hol_injective_inner (N = M, theta the conjugation by a deck transformation, g = rho(delta), theta ≠ 1 in general).",
+  "By hand, all the hypotheses at once: Gamma the image in SO_0(1,2) of the level 2 subgroup of PSL_2(Z) (free of rank 2, g = 0, s = 3, 2g-2+s = 1), M = N the maximal BTZ-extension of Gamma\\I+(0). T T_{0,3} is a point, so this is one class; other classes are for (1,1) or (0,4), with a tangent cocycle. No such M is a Lean term: it is btzprop:surjective, open.",
+  "IsCocompactFuchsian: the group of any closed hyperbolic surface, by hand; no Lean term."
+ ],
+ "proved": [
+  "the injectivity for s > 0, equal and conjugate holonomies, any developing pairs",
+  "the marked form, where the lines and « not metabelian » are deduced",
+  "the converse (isomorphic as marked manifolds implies conjugate), with no hypothesis on M, N",
+  "the failure for s = 0, for every cocompact Gamma: all the hypotheses of hol_injective but the BTZ lines (global hyperbolicity, compact C^1 surface, Cauchy-maximality, pi_1 not metabelian, same holonomy with g = 1), and no E_0-morphism; the statement gives P and Q as the quotients of the two cones (audit 1)"
+ ],
+ "not_proved": [
+  "that a group with IsCocompactFuchsian exists: neither the libraries nor mathlib have one. It would take an arithmetic group, the integral automorphisms of x^2+y^2-3t^2 congruent to 1 mod 5, in the identity component: properness and freeness by the trace are short; cocompactness needs the reduction of ternary forms, about 400 to 600 lines [r]",
+  "the line of N deduced from that of M (both are hypotheses, as in the paper)",
+  "the deformation space, T T_{g,s}, their identification: T-btz-headline-repr"
+ ],
+ "consumers_still_need": {
+  "T-btz-headline": "the injectivity half is hol_injective_marked, once the deformation space is ruled, and for the printed class and the smooth Cauchy surface of l.227 the bridges of T-btz-holonomy-printed; Remark 4.19 is no longer a cited input",
+  "T-btz-hol-map": "hol_conj_of_isE0Mor is the well-definedness on conjugacy classes, for an F with an equivariant lift; the lift of an F given on M has to be produced",
+  "T-btz-headline-s-positive": "hol_not_injective_of_cocompact is the certified ground of OQ-223, given one closed hyperbolic surface"
+ },
+ "extra_decls": [
+  "GX.BTZHolInj.isDevelopingPair_conj",
+  "GX.BTZHolInj.exists_isometry_of_range_eq",
+  "GX.BTZHolInj.exists_conj_of_lift",
+  "GX.BTZHolInj.rel_iff_of_isE0Mor",
+  "GX.BTZHolInj.exists_devPair_proj_of_isQuotientOf",
+  "GX.BTZHolInj.exists_devPair_of_isQuotientOf",
+  "GX.BTZHolInj.isQuotientOf_e0RegMFlat_flatE0",
+  "GX.BTZHolInj.flatE0Reg",
+  "GX.BTZHolInj.isSpacelikeLipschitz_of_preimage",
+  "GX.BTZHolInj.quotient_package",
+  "GX.BTZHolInj.flatE0_hypotheses",
+  "GX.BTZHolInj.omegaS_hyp",
+  "GX.BTZHolInj.omegaS_neg_hyp",
+  "GX.BTZHolInj.no_isLocalIsometry_future_past"
+ ],
+ "kb_proposals": [
+  "Holonomy of a quotient Gamma\\Omega with Omega convex: exists_devPair_of_isQuotientOf gives a developing pair with D injective of image Omega and rho faithful of image Gamma.",
+  "A flat, Cauchy-compact, absolutely maximal spacetime read as an E_0-manifold (FlatE0) is Cauchy-maximal among the E_0-manifolds: flatE0_hypotheses; the C^1 rim condition is empty there, since FlatE0 has no spear.",
+  "To change the conjugate of a holonomy, change the developing pair (isDevelopingPair_conj) rather than transporting the limit set."
+ ],
+ "notes": "Imports only strict modules: GX.BTZ.CommonRegIso, CauchyEasy, SurfaceGroupNonMetabelian, BluntSpear, Causal.Flat.Abel. To be compiled again after the Causal pin bump. No label is marked."
+}

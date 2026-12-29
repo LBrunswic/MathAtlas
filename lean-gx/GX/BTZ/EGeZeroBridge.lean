@@ -70,7 +70,8 @@ things are written twice: the class `SingularGXStructure` with its vocabulary, t
 * `IsBTZEmbedding` is not the definition of l.325 for all manifolds: it asks both to be globally hyperbolic. That an injective a.e.
   morphism is an embedding (l.1264) is not proved here; it is `Causal.SingularCBG.isOpenEmbedding_of_injective` of the newer lean-causal.
 * The `𝔼_0`-manifolds of `GX/BTZ/Embeddings.lean` (`GX.E0Mfd`, charts in `𝕄 ⊕ 𝔼_0`, with `GX.IsBTZEmbedding`) are another class of
-  lean-gx, not compared with this one.
+  lean-gx, not compared with this one here: they are the `𝔼_{≥0}`-manifolds whose singular points have type 0 (`GX/BTZ/E0Class.lean`), with the same
+  BTZ-embeddings (`GX/BTZ/EGeZeroExtensions.lean`).
 * The manifolds of the instance are not connected.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `51cbb004`.

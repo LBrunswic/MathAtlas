@@ -1,0 +1,201 @@
+{
+ "target": "T-btz-cusp-and-cap",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Every clause of the title is proved, unfolded and non-vacuous. The defects are wrong line numbers for the quoted sentence (l.607, not l.1044–1049), one docstring that states a bound which its theorem does not contain, and three sentences of the REPORT. Docstrings and REPORT only.",
+ "labels": [
+  {
+   "label": "btzprop:abs_max",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Local tool; no mark. cusp_in_spear: hypotheses T C^n on U minus 0, U open containing the closed disc minus its centre, delta > 0 for 0 < r <= R, v + r/2 <= T. Regularity: C^n on U minus 0, so across r = rho and across the rim. At the rim: equality for all |z| >= rho, beyond R too. Space-like: IsSpacelikeGraph, delta > 0 at each point, rim included, which is the sense of DEC-357 for one piece; forms by pieces with the closed pieces of DEC-359. In the spear: tau - r/2 >= v is l.611's J+ of the vertex. Complete: CompleteSpace of the induced length of the graph itself in e0Open, rim included, and the length refines the topology, so limits are limits in the surface."
+  },
+  {
+   "label": "btzthm:BTZ_Cauchy-completness",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Local tool; no mark. cap_in_spear: C^n on U, centre included (the cap is the constant cutTop c on a disc |z| < r0, r0 > 0); equal to T on an open set V that contains eps <= |z| <= R; space-like off the centre by delta > 0, horizontal near the centre, where the metric is dr^2 + r^2 dtheta^2, and the height increases strictly along <= from the axis too; compact; in the full spear."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 10-11 lake env lean -DwarningAsError=true on a copy renamed by the graduation rules (the text does not change: no GXScaffold, no open GX)",
+  "axioms_checked": "#print axioms on all 115 named declarations: propext, Classical.choice, Quot.sound",
+  "header_ends_at_character": 4929,
+  "names": "all in GX.BTZCuspCap, a new namespace; no public name starts with not_",
+  "after_lean_edits": "compiled with -DwarningAsError=true, no message"
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The closer's files are CuspCap.lean and the campaign directory. EGeZeroSpears.lean and EGeZeroExtensions.lean belong to other active targets; the change of roadmap.toml is a status of T-btz-e0-class."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean:8, 1231, 1292",
+   "what": "The quoted sentence « To construct a Cauchy-surface of reg(E_0) ... » is at l.607, § 2.1. L.1044–1049 are the definition of E_A-maximality and the beginning of prop:cauchy_abs_max.",
+   "fix": "lean_edits 1, 5, 6"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean:425",
+   "what": "The docstring of isSpacelikeGraph_cuspFun says « and delta >= 2/r^2 »; this is cuspFun_delta_ge, which has no docstring and gives a strict inequality.",
+   "fix": "lean_edits 3, 4"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean:16; REPORT labels[0], labels[1]",
+   "what": "The crease is said without its exception, and without its reason. Recomputed from l.858: d_r tau = -M/R^2 at r = R whatever Sigma is, so there is a crease unless d_r tau_Sigma has this value along the circle. From l.872–876: a second crease at r = R/2, always (0 against -4M/R^2).",
+   "fix": "lean_edits 2, report_edits 2, 3"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT consumers.T-btz-cauchy-step2-surface.still_needed[1]",
+   "what": "« the push along circles is needed »: it is sufficient by hand; nothing shows that it is necessary.",
+   "fix": "report_edits 4"
+  }
+ ],
+ "paper_finding_checked": "True as a gap, not as an error of a statement. L.707 and l.708 say « piecewise smooth » openly; l.1090–1091 and l.1609 build the surface with these functions; l.227 asks « a smooth spacelike Cauchy-surface » for Cauchy-complete, which l.1078, 1083, 1566 and 1582 conclude; the text never smooths, and Bernal–Sánchez (l.227) gives a smooth surface but not a complete one. (The two items of the proof l.856–881 are exchanged, already recorded on btzlem:curve_extension.)",
+ "lengths_checked": "Cusp: metric = that of tau - 2 g' dr^2, g' <= 0; proved on chords, on the length of every path of the strip, on the distance, and on the distances of the two surfaces when one chart contains both graphs. The direction is length on Sigma <= length on Sigma*. Cap: metric = a (that of tau_0) + (1 - a)(dr^2 + r^2 dtheta^2); compiled at a = 0, r = 1, on the vector d_r: shorter for d_r tau_0 = -1 (1 against 3), longer for d_r tau_0 = 1/4 (1 against 1/2). So neither inequality holds in general, as the file says.",
+ "instances": "cusp_tilt and cap_cusp_tilt meet all hypotheses at once, T = x/4 not radial, n = infinity. For the manifold statements the file has only completeSpace_graphE0_cusp; I compiled in a scratch copy that one chart of the connected E_0-manifold e0Open, W all of E_0, contains the graph of x/4 and its cusp with rho = 1/2, R = 1, and that edist_toSigmaLen_le_cusp and completeSpace_sigma_cusp apply to it. Not needed in the file.",
+ "consumers": {
+  "T-btz-cusp-cauchy": "The REPORT's list is right. Two points of use added to the roadmap: take rho < R on a slightly smaller spear; extend log min(r, l) by a constant outside the spear. The local completeness theorem is for one spear.",
+  "T-btz-cauchy-step2-surface": "Route corrected: edist_circle_le replaces pathLength_rimArc, an arc is at most pi rho_i, and the projection argument has no counterpart for caps.",
+  "T-btz-cauchy-step2-max": "No change.",
+  "T-btz-abs-max-e0-printed": "No change of route: it uses T-btz-cusp-cauchy, not this file.",
+  "T-btz-egezero-abs-max": "No change: the same.",
+  "T-btz-egezero-reg-complete": "No change. « Asks nothing on the number of spears » is right for the cusps: the constants are 1 in each spear."
+ },
+ "cauchy_regularity_opinion": {
+  "does_any_row_need_the_question": "No",
+  "withdraw": true,
+  "reason": "The rows use « Cauchy-complete » of l.227, a smooth surface, on both sides. (i) gives a smooth Sigma_0, the cap is as smooth as Sigma_0, centre included, and is Sigma_0 near the circle, so Sigma_1 is smooth: options (a) and (b) both answer a mismatch between a Lipschitz (i) and a C^1 (iii) that the text does not have. The two reservations of the REPORT are not reasons to keep it: the first is work (T-btz-cusp-cauchy), the second supposes the reading that is not printed. OQ-142 (e) and OQ-152 (b) are about the older charted statements; they are not decided here."
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "`BTZ_1.tex:1044–1049`, `1090–1093` and `1609–1610`:",
+   "new": "`BTZ_1.tex:607` (quoted), `1090–1093` and `1609–1610`:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "The text keeps only the circle of the surface and extends it by `btzlem:curve_extension`, which leaves\na crease. Here",
+   "new": "The text keeps only the circle of the surface and extends it by `btzlem:curve_extension`, which leaves\nin general a crease along the circle. Here"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "/-- The cusp of a space-like graph is space-like, and `δ ≥ 2/r²` for `r < ρ/2`. -/",
+   "new": "/-- The cusp of a space-like graph is space-like; for `δ` near the axis see `cuspFun_delta_ge`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "theorem cuspFun_delta_ge (hρ",
+   "new": "/-- Near the axis, for `r < ρ/2`, the cusp has `δ > 2/r²`. -/\ntheorem cuspFun_delta_ge (hρ"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "(`BTZ_1.tex`, l.1044–1049, l.1090–1093, with no crease)",
+   "new": "(`BTZ_1.tex`, l.607, l.1090–1093, with no crease)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean",
+   "old": "/-- **The cap in one spear** (l.1049, l.1609–1610).",
+   "new": "/-- **The cap in one spear** (l.607, l.1609–1610)."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-and-cap/REPORT.json",
+   "old": "c82f2c78f383f7092c0c8343188322bb75ccfb06048a968c5779e7eddc9ac901",
+   "new": "3e425bc95f842b0a55ad0349fa6d18ed8ac8bd786599d5188532cd7759b7729a"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-and-cap/REPORT.json",
+   "old": "Only the values on the circle are matched, so Sigma* has in general a crease there, while l.227 asks a smooth surface for 'Cauchy-complete'.",
+   "new": "Only the values on the circle are matched: the printed function (l.858) has the radial derivative -M/R^2 at r = R, M = 1 + max|d tau^R/d theta|^2, whatever Sigma is, so Sigma* has a crease on the circle unless d_r tau_Sigma = -M/R^2 all along it, while l.227 asks a smooth surface for 'Cauchy-complete'."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-and-cap/REPORT.json",
+   "old": "built by lem:curve_extension (i) has the same crease; phi o tau_0 has none.",
+   "new": "built by lem:curve_extension (i) has in general a crease on the circle for the same reason, and the printed function (l.872-876) always has one on r = R/2, where its radial derivative jumps from 0 to -4M/R^2; phi o tau_0 has none."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-and-cap/REPORT.json",
+   "old": "so the push along circles is needed, with summable radii if there are infinitely many lines",
+   "new": "so a comparison with Sigma_0 is needed: the push along circles is one, with summable radii if there are infinitely many lines"
+  }
+ ],
+ "sha256": {
+  "lean_before": "c82f2c78f383f7092c0c8343188322bb75ccfb06048a968c5779e7eddc9ac901",
+  "lean_after": "3e425bc95f842b0a55ad0349fa6d18ed8ac8bd786599d5188532cd7759b7729a",
+  "report_before": "fd5ab153f8871e12da8dd668c3a3335dd545f35690bd9dc6302ab70491c8390b",
+  "report_after": "01405893aa7f93e90cc4763f08966ac5c29034355863e17c75e28539b66b1863"
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. The curation file is papers/btz/certificate/curation.toml, as the dispatch says.",
+  "1_file": "git mv lean-gx/scaffold/GXScaffold/BTZ/CuspCap.lean lean-gx/GX/BTZ/CuspCap.lean; the text does not change",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzprop:abs_max\"\n",
+    "new": "label = \"btzprop:abs_max\"\npaper_findings = [\"BTZ_1.tex:1090–1093 (used again at l.1573), a gap of the proof, not of the statement: in each spear Σ* is the extension of the circle Σ ∩ S given by lem:curve_extension (ii), « piecewise smooth » (l.708). Only the values on the circle agree with Σ: the printed function has ∂_r τ = −M/R² there, whatever Σ is, so Σ* has in general a crease along the circle, and l.227 asks a smooth surface for « Cauchy-complete ». Filled in one spear by changing Σ itself, τ* = τ_Σ + g(r), g smooth, non-increasing, 0 near the circle and 1/r near the axis: Σ* is as smooth as Σ, spacelike and complete (GX.BTZCuspCap.cusp_in_spear, T-btz-cusp-and-cap). The assembly in M is T-btz-cusp-cauchy.\"]\n"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "paper_findings = [\"BTZ_1.tex:1604 ('Notice M_1 u Int(S_1)",
+    "new": "paper_findings = [\"BTZ_1.tex:1609–1610, a gap of the proof, not of the statement: the « compact piece cutting the BTZ line » given by lem:curve_extension (i) is only piecewise smooth (l.707); it has in general a crease along the circle, and the printed function always has one at r = R/2, while l.227 asks a smooth surface for « Cauchy-complete ». Filled in one spear by φ ∘ τ_0, φ smooth, 0 ≤ φ′ ≤ 1, the identity below a level and constant above it: as smooth as Σ_0, smooth at the centre, spacelike, equal to Σ_0 near the circle (GX.BTZCuspCap.cap_in_spear, T-btz-cusp-and-cap). The assembly in M_1 is T-btz-cauchy-step2-surface.\", \"BTZ_1.tex:1604 ('Notice M_1 u Int(S_1)"
+   }
+  ],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BTZ.GraphComplete",
+   "line": "import GX.BTZ.CuspCap"
+  },
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "To replace a spacelike graph over a spear of E₀ by a cusp or by a cap with no crease: GX.BTZCuspCap.cusp_in_spear (τ + g(r)) and cap_in_spear (φ ∘ τ₀); no smoothing and no condition on the rim",
+   "kind": "pattern",
+   "body": "GX/BTZ/CuspCap.lean, namespace GX.BTZCuspCap. (1) δ(τ + g) = δ(τ) − 2g′ and, for 0 ≤ a ≤ 1, δ at (a τ_r, a τ_θ) is (1 − a) + aδ + a(1 − a)(τ_θ/r)²: a non-increasing function of r may be added, and a function of slope in [0, 1] may be applied, without losing « spacelike ». The new graph has the class C^n of the old one, 1 ≤ n ≤ ∞, and equals it near the rim: take ρ < R for the cusp, any ε > 0 for the cap (exists_level_disc). (2) Without derivatives: heightIncr_cuspFun and height_capOf_lt need only that the height increases strictly along ≤; min(τ₀, c) is a cap. (3) Lengths: minkQ_graphDev_sub is exact on chords, so an inequality of chords passes to pathLength by slopes at almost every time, with no derivative of the graph (pathLength_le_cusp). (4) For an estimate of log r that is true only near the axis use log min(r, ℓ): it holds along every path of the strip (log_min_le_localLength). (5) Pitfall: the cap has no such comparison; its metric is a mean with dr² + r²dθ², and radial vectors can be shorter. Lead paths round it, edist_circle_le. (6) Pitfall: Causal/Flat/LipLength.lean is in the pinned lean-causal, but no strict module of lean-gx imports it, so its olean is not built there."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "has only near the axis: do not aim at that structure.",
+    "new": "has only near the axis: do not aim at that structure. RESULT (audit, 2026-12-29): GX/BTZ/CuspCap.lean, 0 sorry, no manifold needed for the two statements. GX.BTZCuspCap.cusp_in_spear: T of class C^n near the closed disc, its centre left out, 1 ≤ n ≤ ∞, space-like, not below the head; T + g(|z|) is C^n off the centre, equal to T for |z| ≥ ρ, space-like, → +∞, in the blunt spear, the height above it strictly increasing along ≤, complete with its rim, and every path at least as long on it as on Σ. cap_in_spear: T → +∞; φ ∘ T is C^n, centre included, equal to T on an open set around ε ≤ |z| ≤ R (ε > 0 free, exists_level_disc), horizontal near the centre, space-like, compact, in the spear. No condition on the rim. No comparison of the cap's lengths with those of T: the radial lengths may decrease."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "SIZE [c]: 800 to 1100 lines; if two dispatches, Cauchy first.",
+    "new": "SIZE [c]: 800 to 1100 lines; if two dispatches, Cauchy first. AFTER T-btz-cusp-and-cap (audit, 2026-12-29), names in GX.BTZCuspCap: the local part is done, by cusp_in_spear for a smooth trace, heightIncr_cuspFun and unifSpacelike_cuspFun for less. Apply it on a spear a little smaller than the given one, so that T is smooth across the rim, and with ρ < R, so that Σ* = Σ near the rim and beyond. The head is strictly below the cusp for r < R: isSpearGraph_cuspFun and GX.E0SpearCurves.IsSpearGraph.head_below. The compact set is isCompact_between, with ε the radius of a point of the curve. LEFT, local: Σ, smooth and space-like, read in a spear chart as a smooth T (∂_τ is null, so Σ is transverse to it; implicit functions). LEFT, lengths: pathLength_le_cusp and log_min_le_localLength are for paths of the strip; for a path of Σ* that leaves the spear, extend log min(r, ℓ), ℓ < ρ/2, by log ℓ outside and use the bound of the density, ae_log_le_density; the constants are 1 in every spear. completeSpace_sigma_cusp is about one spear of a connected charted E₀-manifold, and is not to be used for the whole Σ*."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "of length 2πρ_i whatever τ₀ is (GX.E0Surgery.SpearSurgeryDatum.pathLength_rimArc is the model)",
+    "new": "of length at most πρ_i whatever τ₀ is (GX.BTZCuspCap.edist_circle_le; audit of T-btz-cusp-and-cap, 2026-12-29: cap_in_spear with ε = ρ_i gives each cap, smooth at the centre, equal to Σ₀ near r ≥ ρ_i. The metric of a cap is not ≥ that of Σ₀, so the projection argument of the cusps does not turn round for lengths. By hand: a Cauchy sequence that does not accumulate on a cap has its short paths off any given finite set of caps, so it is Cauchy in Σ₀, Σρ_i being finite, and converges there; the points that lie in other caps are moved to their circles)"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "PLANNER'S OPINION: withdraw it when T-btz-cusp-and-cap is audited.",
+    "new": "PLANNER'S OPINION: withdraw it when T-btz-cusp-and-cap is audited. AUDITOR'S OPINION (2026-12-29, T-btz-cusp-and-cap, AUDIT-1): withdraw it, no row needs it. The rows that say « Cauchy-complete » (l.339, 1078, 1083, 1566, 1582) say it in the sense of l.227, smooth, in the hypothesis and in the conclusion; (i) then gives a smooth Σ₀, and GX.BTZCuspCap.cap_in_spear a cap as smooth as Σ₀ that is Σ₀ near the circle. The question compares a Lipschitz (i) with a C¹ (iii), which is not printed. What remains is work, not a reading: (ii) ⇒ (i) with a smooth conclusion, the strict GX.E0RegComplete.prop_reg_complete giving a Lipschitz one, is T-btz-cusp-cauchy with T-btz-egezero-reg-complete."
+   }
+  ],
+  "6_statuses": [
+   "T-btz-cusp-and-cap: done, with the commit; the title is true as it is",
+   "T-btz-cauchy-regularity: dropped, by the master, after the edit above and without --evidence, which would replace the text; roadmap.py accepts this from needs-ruling"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.GraphComplete` |",
+    "new": "| `GX.BTZ.CuspCap` | none marked: a tool for `btzprop:abs_max` and `btzthm:BTZ_Cauchy-completness` | in one spear of E₀, a smooth spacelike graph changed into a cusp, τ + g(r), or into a cap, φ ∘ τ₀: as smooth as the graph, equal to it near the rim, no smoothing; the cusp is complete and its paths are not shorter |\n| `GX.BTZ.GraphComplete` |"
+   }
+  ]
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No statement and no proof is changed: the edits touch comments, one of them a new docstring, and the REPORT.",
+ "rehearsal": "All pairs applied on copies, each old string found exactly once; the edited Lean file compiled with -DwarningAsError=true; both TOML files parsed; roadmap.py check run on the edited copy, with T-btz-cauchy-regularity dropped as well, no error."
+}

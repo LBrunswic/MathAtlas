@@ -1,0 +1,7 @@
+---
+id: 1417
+title: To replace a spacelike graph over a spear of E₀ by a cusp or by a cap with no crease: GX.BTZCuspCap.cusp_in_spear (τ + g(r)) and cap_in_spear (φ ∘ τ₀); no smoothing and no condition on the rim
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-cusp-and-cap. GX/BTZ/CuspCap.lean, namespace GX.BTZCuspCap. (1) δ(τ + g) = δ(τ) − 2g′ and, for 0 ≤ a ≤ 1, δ at (a τ_r, a τ_θ) is (1 − a) + aδ + a(1 − a)(τ_θ/r)²: a non-increasing function of r may be added, and a function of slope in [0, 1] may be applied, without losing « spacelike ». The new graph has the class C^n of the old one, 1 ≤ n ≤ ∞, and equals it near the rim: take ρ < R for the cusp, any ε > 0 for the cap (exists_level_disc). (2) Without derivatives: heightIncr_cuspFun and height_capOf_lt need only that the height increases strictly along ≤; min(τ₀, c) is a cap. (3) Lengths: minkQ_graphDev_sub is exact on chords, so an inequality of chords passes to pathLength by slopes at almost every time, with no derivative of the graph (pathLength_le_cusp). (4) For an estimate of log r that is true only near the axis use log min(r, ℓ): it holds along every path of the strip (log_min_le_localLength). (5) Pitfall: the cap has no such comparison; its metric is a mean with dr² + r²dθ², and radial vectors can be shorter. Lead paths round it, edist_circle_le. (6) Pitfall: Causal/Flat/LipLength.lean is in the pinned lean-causal, but no strict module of lean-gx imports it, so its olean is not built there.

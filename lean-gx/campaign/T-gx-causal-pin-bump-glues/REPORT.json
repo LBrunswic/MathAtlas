@@ -1,0 +1,166 @@
+{
+ "target": "T-gx-causal-pin-bump-glues",
+ "package": "lean-gx",
+ "status": "done, for audit",
+ "also_covers": "T-gx-causal-gluing-bump (the same work)",
+ "files": [
+  "bump.patch",
+  "BUILD.txt",
+  "Probe.lean"
+ ],
+ "sha256": {
+  "bump.patch": "889f0502f0cf2cef326a81cc0cb0705465f44d4e06d622ea9bf9819d78a8f2e5",
+  "GX/BTZ/CausalityGlues.lean": "bac4cbf56bfe66606a9c493c780ee83dc18af5d113ef6ea22dd6d2efb855fc60",
+  "BUILD.txt": "2284755f8417d8b0edaebd92d21046e235ba2f55bdf563564b3d0dfd46dc2d13",
+  "Probe.lean": "5ffad94dbc9f2a8115012dcbcedb640e8f14e919f2b4b43422e8fe4ac3e770c5"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [],
+ "patch": {
+  "made_against": "9cb939b362f1594c252b36c90c3467d84634851b",
+  "how": "git apply lean-gx/campaign/T-gx-causal-pin-bump-glues/bump.patch from the hub root",
+  "checked": "git apply --check passes at 6c5c7adb (no source of lean-gx changed since 9cb939b3); the tree it gives is byte for byte the tree that was built",
+  "size": "23 files, 346 insertions, 75 deletions",
+  "not_run": "lake was not run: the master's lake build fetches Causal at the new rev, and rebuilds the Causal modules it needs and all of lean-gx"
+ },
+ "causal": {
+  "rev": "337f2ca4ff2a50c04c634a9eefb54b692ac8eb83",
+  "last_commit_touching_lean_causal": true,
+  "working_copy": "clean against it",
+  "oleans": "a copy of lean-causal/.lake/build, checked: for the 625 files of Causal at that commit the source hash in Lake's trace is that of the commit's file, and all importers of a module record the same hash for it. One olean without a source (PushUpNotOpen) was left out. Mathlib and the other packages are at the same revisions in lean-gx and lean-causal."
+ },
+ "build": {
+  "modules": 513,
+  "GX": "499 files under GX/ and GX.lean, with -DwarningAsError=true",
+  "GXScaffold": "12 files and GXScaffold.lean",
+  "failures": 0,
+  "output": "only « declaration uses sorry » of the 7 scaffold sorrys",
+  "how": "every module compiled into an empty directory; LEAN_PATH is that directory, Causal at the new commit, then the mathlib packages. No olean of the old pin is on the path.",
+  "axioms": "scripts/AxiomSweep.lean: 53009 strict and 972 scaffold declarations, standard axioms; 17 scaffold declarations rest on the 7 sorrys that were there",
+  "gates": "sorry_count.py: 0 strict, 7 scaffold, as before; causal_import_gate.py: ok",
+  "cost": "3.7 process-hours, 8 jobs on cores 16-23",
+  "evidence": "BUILD.txt"
+ },
+ "files_changed": {
+  "lean-gx/lakefile.toml": "rev of Causal: 51cbb004 -> 337f2ca4ff2a50c04c634a9eefb54b692ac8eb83",
+  "lean-gx/lake-manifest.json": "rev and inputRev of Causal. No other entry changes: lean-causal's lakefile and manifest are the same at the two commits.",
+  "lean-gx/GX.lean": "import of the new file.",
+  "lean-gx/GX/BTZ/CausalityGlues.lean": "NEW. The proofs of the field that serve at several sites, on precausalities: glues_of_eq, glues_of_homeomorph, transGen_cover_of_map, transGen_cover_segment, curveOn_joined_segment, glues_of_curveOn. From lean-causal's Precausality.glues_of_curves, pullback_glues, absolutelyMinimalOn_congr, twoWayLinePre_glues.",
+  "lean-gx/GX/BTZ/Causality.lean": "field glues of E0.causality, E0.sumCausality, E0.transportCausality.",
+  "lean-gx/GX/BTZ/Topology.lean": "field glues of btzJCausality, btzTransportCausality; new lemma btzJ_lt_line_false (no point of J+(Delta) is chronologically before a point of Delta).",
+  "lean-gx/GX/BTZ/Manifolds.lean": "field glues of BTZTildeData.natCausality. Its << is the chart-generated one between regular points, so the inner points of a chain must be regular: new lemma BTZTildeData.mem_regPart_of_lt (no chronological relation ends at a BTZ point).",
+  "lean-gx/GX/BTZ/LocalModel.lean": "Causal.CBG.LocalModel has lost the field curvesExtend: the line is removed from e0LocalModelOf (E0LM.e0_curvesExtend stays); chartedCausality_absolutelyMinimalOn has lost two arguments. Docstrings.",
+  "lean-gx/GX/BTZ/CBG.lean": "Causal.CBG.Geometry has new fields: TGeometry.germGeometryOfLocalModel (new) builds a Causal.CBG.GermGeometry, as lean-causal's own GermGeometry.ofLocalModelOfGermSlice does; TGeometry.ofLocalModelOfGermSlice, same type, is its toGeometry. New TLocalModel.singularFlatAxioms_str. The structure TLocalModel is not changed.",
+  "lean-gx/GX/BTZ/{Spear,Surgery,AbsMax,HeadlineBridge}.lean": "chartedCausality_absolutelyMinimalOn takes the open set only now, or is replaced by Causality.absolutelyMinimalOn. Proofs only.",
+  "lean-gx/GX/BBS/SingularCausality.lean": "SingularChartStructure.precausality_glues (new): the precausality of every singular kappa-structure glues, every kappa. curveCausality takes the gluing as a hypothesis (see type_changes); regularCausality passes it.",
+  "lean-gx/GX/BBS/{TimelikeCausality,BTZLikeNoCylinder}.lean, scaffold/GXScaffold/BBS/SingularCausalityOpen.lean": "the call of curveCausality is given precausality_glues.",
+  "lean-gx/GX/BBS/{CollisionCauchy,CauchyPrinted,ParticleComponents}.lean": "field glues of leCausality, of the Causality of onePoint_printed_and_not_record, of diagCausality.",
+  "lean-gx/GX/BBS/StableCausality.lean": "field glues of pointCausality; fibreCausality has another relation (see value_changes).",
+  "lean-gx/GX/Lorentz/TemporalMetric.lean": "field glues of LorentzMetric.causality, by arcPrecausality_glues, already there.",
+  "lean-gx/GX/Lorentz/CauchyStrongStep.lean": "Causal.totalLine is no Causality any more: the instance is on Causal.twoWayLine (see type_changes)."
+ },
+ "comparison": {
+  "method": "both environments imported, a 64-bit structural hash of the type of every constant of GX and GXScaffold, and of the value of every definition; auxiliary and private constants apart (BUILD.txt)",
+  "public_old": 38938,
+  "public_new": 38949,
+  "removed": [],
+  "added": [
+   "GX.glues_of_eq",
+   "GX.glues_of_homeomorph",
+   "GX.transGen_cover_of_map",
+   "GX.transGen_cover_segment",
+   "GX.curveOn_joined_segment",
+   "GX.glues_of_curveOn",
+   "GX.btzJ_lt_line_false",
+   "GX.BTZTildeData.mem_regPart_of_lt",
+   "GX.SingularChartStructure.precausality_glues",
+   "GX.E0CBG.TLocalModel.singularFlatAxioms_str",
+   "GX.E0CBG.TGeometry.germGeometryOfLocalModel"
+  ],
+  "type_changes": [
+   {
+    "decl": "GX.curveCausality",
+    "module": "GX.BBS.SingularCausality",
+    "change": "added hypothesis hglues : (curvePrecausality Γle Γlt hconst).Glues",
+    "reason": "needed: the classes of curves are arbitrary, and for the class of all functions [0,1] → ℝ, with no time-like curve, the other hypotheses hold and the precausality does not glue (Probe.lean, curvePrecausality_all_glues_false). At its four uses it is a theorem, precausality_glues, so nothing built from it has a new hypothesis."
+   },
+   {
+    "decl": "GX.CauchyStrongStep.totalLine_escape_instance",
+    "module": "GX.Lorentz.CauchyStrongStep",
+    "change": "Causal.totalLine → Causal.twoWayLine in the statement, otherwise the same five clauses",
+    "reason": "Causal.totalLine is a Precausality now, which does not glue (Causal.totalLine_not_glues); the predicates of the statement are on Causalities. The two lines have the same relations in ℝ (any two points related, ≪ empty) and differ in the disconnected open sets only. The name is kept."
+   }
+  ],
+  "value_changes": {
+   "new_field_only": [
+    "GX.E0.causality",
+    "GX.E0.sumCausality",
+    "GX.E0.transportCausality",
+    "GX.btzJCausality",
+    "GX.btzTransportCausality",
+    "GX.BTZTildeData.natCausality",
+    "GX.BTZSlice.causality",
+    "GX.CollisionCauchy.leCausality",
+    "GX.MetricDomination.LorentzMetric.causality",
+    "GX.SingularChartStructure.adsTimelikeCausality",
+    "GX.SingularChartStructure.regularCausality",
+    "GX.SingularChartStructure.timelikeCausality (scaffold)",
+    "GX.StableTime.pointCausality",
+    "GX.diagCausality"
+   ],
+   "structures_of_lean_causal": [
+    "GX.E0CBG.TGeometry.ofLocalModelOfGermSlice",
+    "GX.E0LM.e0LocalModelOf"
+   ],
+   "relation_changed": [
+    {
+     "decl": "GX.StableTime.fibreCausality",
+     "old": "p ≤_U q: p, q ∈ U on one vertical line",
+     "new": "p ≤_U q: the vertical segment from p to q is in U",
+     "reason": "the old relation is that of no Causality (Probe.lean, fibre_former_relation_false). Its one theorem, not_bee96StableTime_fibre, has the same statement and holds."
+    }
+   ],
+   "checked": "≤ and ≪ of the strict causalities listed, unfolded and printed in the two environments: the same, fibreCausality apart. For the scaffold's timelikeCausality, toPrecausality = A.precausality is rfl before and after."
+  },
+  "meaning_changed_in_lean_causal": "With the same name and type in GX, a statement can read a definition of lean-causal that has changed. Of the constants of Causal under the types of the public declarations of GX, closed under unfolding (theorems apart), those that differ, compiler-made constants apart, are: the constructors of Causality and LocalCausality (the field glues), of CBG.Geometry and of CBG.LocalModel; and twelve causalities whose body was rewritten: timelikeLine, lightlikeLine, staticCausality, massiveOf, E0.causality, CBG.chartedCausality, Causality.dual, generated and restrict, LocalCausality.extend and toSubtype, chartLocal. Their ≤ and ≪, unfolded and printed in the two environments, are the same. A theorem « for every Causality C » is now on the C that glue, as DEC-167 and DEC-308 ask; Causal.CBG.Geometry (GX.E0CBG.e0Geometry is one) asks the restart in place of the germ extension and the slice, and gluing for a Hausdorff, preconnected space."
+ },
+ "MaxExtensionGeZero": {
+  "compiles": true,
+  "unchanged": true,
+  "sha256": "de00a78bad7c618541f20ad30a5339ec307d1d53e2c04cdcb22a45befd4b9632",
+  "how": "the text of if_certified.new_file in AUDIT-1.json of T-btz-egezero-bridge, on the bumped library, with -DwarningAsError=true",
+  "axioms": "GX.EGeZeroBridge.btz_ext_nonneg: propext, Classical.choice, Quot.sound",
+  "not_in_the_patch": "the file waits for the ruling that if_certified names"
+ },
+ "drafts_of_other_closers": "On 2026-12-29 the uncommitted scaffold/GXScaffold/BTZ/{CuspCap,EGeZeroExtensions,EGeZeroSpears}.lean compile on the bumped library; E0Class.lean, unfinished, has the same errors on the old and the new pin.",
+ "questions": [
+  "GX.curveCausality: the hypothesis hglues is the gluing itself. A hypothesis on the curves (continuous, sub-arcs in the class) would be readable and implies it. Reading taken: the weakest hypothesis.",
+  "GX.CauchyStrongStep.totalLine_escape_instance speaks of twoWayLine now. Reading taken: keep the name, since consumers may cite it."
+ ],
+ "after_the_bump": [
+  "The docstring of GX/BTZ/EGeZeroBridge.lean says « not in the present pin 51cbb004 »: false after the bump. The pairs that correct it are in if_certified of AUDIT-1.json of T-btz-egezero-bridge; I did not touch the file, so that they still apply.",
+  "About 30 files record lean-causal 51cbb00 in their provenance line. I changed it in five of the files I repaired and left the others: they record the version of the proof.",
+  "kb/0207 (the pin is 51cbb00), kb/0634 (TwoPiece at the pin) and kb/0717 name the old pin.",
+  "README.md of lean-gx: a row to add, not in the patch: | `GX.BTZ.CausalityGlues` | — | the gluing field of lean-causal's Causality, for the causalities built here (DEC-167, DEC-308) |"
+ ],
+ "kb_proposals": [
+  {
+   "title": "To give the field `glues` to a Causality built in lean-gx: GX/BTZ/CausalityGlues.lean, or SingularChartStructure.precausality_glues",
+   "body": "A relation by curves over some [a, b]: GX.glues_of_curveOn, with Iff.rfl twice. A transport along a homeomorphism: GX.glues_of_homeomorph. The diagonal with ≪ empty: GX.glues_of_eq. A disjoint union or a coarser topology: carry the chain by GX.transGen_cover_of_map. A singular κ-structure, every κ: A.precausality_glues. A chronology restricted to a subset, as in natCausality, glues when no chronological relation ends outside the subset: show that first."
+  },
+  {
+   "title": "A relation « x, y in U and R x y » is not a Causality since the gluing field: ask that a path between them stay in U",
+   "body": "The open set may be cut in two pieces that R relates; Causal.Precausality.AbsolutelyMinimalOn.mem_of_le_sup_of_disjoint refutes the gluing. On ℝ use Causal.twoWayLine in place of Causal.totalLine; in a product, a segment in U (GX.transGen_cover_segment)."
+  },
+  {
+   "title": "To bump the Causal pin of lean-gx without touching its .lake",
+   "body": "Copy the sources and the oleans of lean-causal to a scratch directory, compile with lean -o in dependency order with LEAN_PATH = output, Causal, mathlib packages, and compare the types of the two environments by structural hashes. The whole of GX takes 3.7 process-hours. chartedCausality_absolutelyMinimalOn takes the open set only; Causal.CBG.LocalModel has no curvesExtend; build a GermGeometry and take toGeometry for a Geometry from the germ extensions and the slices."
+  }
+ ],
+ "scratch": "/tmp/gxbump.GBB9As, deleted at the end",
+ "not_checked": [
+  "make -C lean-gx check and lake build, not run: they belong to the hub",
+  "the CBG port of GX/BTZ/CBG.lean could perhaps be deleted in favour of the new lean-causal: not looked at"
+ ]
+}

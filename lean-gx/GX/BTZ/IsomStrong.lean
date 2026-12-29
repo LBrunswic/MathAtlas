@@ -59,7 +59,8 @@ Instances: `exists_instance`.
   takes its values in `reg(𝔼_β)`, which is `𝔼_β` itself for `β = 2π`. On `reg(𝒰)` this is the same as an
   a.e. `𝕄`-morphism (l.359) with values in `reg(𝔼_β)` (`isEMorphism_iff`), or an a.e. `𝕄`-morphism
   which is a local homeomorphism (`isEMorphism_iff_isLocalHomeomorph`). An injective a.e.
-  `𝕄`-morphism `reg(𝒰) → 𝔼_β` is one, by invariance of domain (by hand, not in Lean); the printed
+  `𝕄`-morphism `reg(𝒰) → 𝔼_β` is one: it is an open embedding, a theorem
+  (`GX.EGeZeroExtensions.isEmbedding_iff_injective`); the printed
   proof takes `φ` for a local homeomorphism (l.481).
 * (b) Injectivity is needed (by hand): `𝔼_{2β} → 𝔼_β`, `(t, r, θ) ↦ (t, r, 2θ)`,
   `β > 0`, `β ≠ π`.

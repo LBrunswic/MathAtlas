@@ -47,7 +47,8 @@ types (`sumStructure`, the disjoint union of two singular `𝕄`-manifolds).
   determine one at the singular lines.
 * (b) « Type » is with « embeds » read as « embeds as an open subset » (DEC-350).
 * (c) `sing_α(M)` is not defined in the text. It is taken as the set of the *singular* points of type
-  `α`, as l.539 uses `sing₀`. A regular point has every type (by hand), so without « singular » the
+  `α`, as l.539 uses `sing₀`. A regular point has every type
+  (`GX.EGeZeroExtensions.embedsIn_of_mem_reg`), so without « singular » the
   second sentence would fail wherever `M` has a regular point.
 * (d) The empty set is a submanifold here, as usual: `sing(M)` may be empty, and `sing_{2π}(M)`
   always is (`singType_twoPi`).

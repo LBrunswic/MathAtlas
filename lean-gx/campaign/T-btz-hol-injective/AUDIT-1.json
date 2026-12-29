@@ -1,0 +1,268 @@
+{
+ "target": "T-btz-hol-injective",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The file builds, 0 sorry, standard axioms. hol_injective, hol_injective_marked, hol_injective_iff and hol_not_injective_of_cocompact say what the target asks, with no hidden hypothesis. Three prose errors or gaps corrected, two clauses added to the statement for s = 0. No label certified. For s = 0 the Lean refutes the injectivity of the map of the proof; the printed sentence names no map, and by hand no homeomorphism does it either.",
+ "labels": [
+  {
+   "label": "btzthm:princ",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not marked, status partial, right. One step of the proof, the injectivity, for s ≥ 1; and its failure for s = 0. The spaces, the surjectivity and the assembly are not in the file."
+  }
+ ],
+ "claims_checked": {
+  "hypotheses of hol_injective": "M and N connected, Hausdorff, second countable, charted E₀-manifolds; globally hyperbolic; a compact C¹ spacelike Cauchy surface (E0Surgery.IsE0C1SpacelikeCauchy, the hypothesis of GX.btz_uniformization_reg, reading of record DEC-107); IsE0CauchyMaximal; one BTZ point in each; π₁(Reg M) not metabelian, for M only. For the printed manifolds all are implied, except s > 0, which is disclosed and needed, and except two bridges that are elsewhere: the class of l.261 (T-btz-e0-class) and l.227's smooth surface (T-btz-holonomy-printed). Nothing stronger is hidden: the developing pairs are arbitrary, θ is any isomorphism, g any element of isom 2, which is Isom₀ (Causal/Flat/Form.lean:198).",
+  "can they hold together": "Yes, by hand only: the level 2 subgroup, (g, s) = (0, 3), M the maximal BTZ-extension of Γ∖I⁺(0). No Lean term: btzprop:surjective is open, disclosed. The line of N also follows from that of M, by hand: with no line π₁(N) is the group of a closed surface, and π₁(Reg M) is free.",
+  "conjugation": "ρ′(θγ) = g ρ(γ) g⁻¹, one g for all γ, in Isom₀. L.1166–1168 do not name the group. It has to be Isom₀: conjugation by −1 fixes ρ_L and changes τ into −τ, and the quotient would not be the tangent bundle. Now said in the header.",
+  "lift": "L is a homeomorphism of the universal covers of the regular parts, over F on Reg M (last but two clause), L ∘ γ = θ(γ) ∘ L, D′ ∘ L = g ∘ D. The base points are arbitrary; a change of marking by an inner automorphism is absorbed in g (hol_injective_inner).",
+  "F": "A homeomorphism, IsE0Mor both ways, the morphism of record (LiftPropOn of e0Groupoid, DEC-62). It keeps and reflects ≤ and ≪ of the causality of M, a conclusion of the theorem and not a remark, so the time orientation; the orientation too, the groupoid being that of Isom₀.",
+  "hol_injective_marked": "SurfaceGroup n s is the presentation of l.1139–1140 (Admissible.lean:246). μ, μ′ are isomorphisms onto the deck groups, each c_j sent to IsBTZLoop. With s > 0 and 2n − 2 + s > 0 the lines and « not metabelian » are deduced. Not asked: that the c_j turn around distinct lines, nor that these be all the lines: the theorem is stronger. Not concluded: that F sends the line of μ(c_j) to that of μ′(c_j); by hand it does, a peripheral class determines its puncture. Both now said.",
+  "hol_injective_iff, hol_conj_of_isE0Mor": "The converse uses none of the hypotheses of l.1648; it needs a continuous equivariant lift, which T-btz-hol-map has to produce.",
+  "hol_not_injective_of_cocompact": "It refutes the injectivity for s = 0. For every Γ with IsCocompactFuchsian: P and Q meet each hypothesis of hol_injective except the two about lines (second countability of FlatE0 P is an instance, compiled), the holonomies are equal through θ, g = 1, and no E₀-morphism P → Q exists, so no isomorphism in either direction. IsCocompactFuchsian has five fields, all true for the group of a closed orientable hyperbolic surface of genus ≥ 2. By hand: that such a group exists, classical; that P and Q are homeomorphic to Σ × R, by (s, x) ↦ ± s x.",
+  "is the printed theorem false for s = 0": "Exactly: (1) the map of its proof, Hol ∘ Reg, is not injective, a theorem given one Γ; so the theorem is false with the identification of its proof. (2) By hand: with no line, M is Γ∖Ω⁺ or Γ∖Ω⁻ (the two cases of GX.btz_uniformization_reg), each class of admissible representations gives one of each, so the deformation space is two copies of T T_{g,0}, one of manifolds complete to the future, one of manifolds complete to the past. When each copy is open it is not connected and the tangent bundle is: no homeomorphism either. (3) The sentence « can be identified to » names no map: a bijection of sets exists, by cardinality, and says nothing. (4) To allow isomorphisms that reverse time does not help: −1 sends the future manifold of (ρ_L, τ) to the past one of (ρ_L, −τ), and the holonomy is then not defined on the classes.",
+  "Mess, l.250–253": "The recall of the case s = 0 in the introduction has the same slip: « there exists a unique such Ω ». Ω⁺ and Ω⁻ both do. No label there; put in the finding of btzthm:princ.",
+  "arithmetic group of SCOPE (c)": "x² + y² = 3t² has no non-zero integer solution (mod 3), so the group is cocompact. A torsion element of SO₀(1,2) has trace 1 + 2cos θ, an integer in −1..3, congruent to 3 mod 5, so 3: torsion free. The words « in the identity component » were missing."
+ },
+ "instances": [
+  "compiled: SecondCountableTopology (FlatE0 P) by inferInstance, with the conclusions of hol_not_injective_of_cocompact",
+  "by hand: (0, 3), one class only, since T T_{0,3} is a point (6g − 6 + 2s = 0)"
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-1,4-5,10-11 lake env lean -DwarningAsError=true, on the file (graduation does not change the text: no GXScaffold, no open GX) and on the copy with lean_edits",
+  "axioms_checked": "#print axioms on hol_injective, hol_injective_marked, hol_injective_iff, hol_conj_of_isE0Mor, hol_injective_inner, hol_not_injective_of_cocompact, same_hol_no_isE0Mor, flatE0_hypotheses; again on hol_not_injective_of_cocompact after the edits",
+  "header_ends_at_character": 6966,
+  "names": "all in GX.BTZHolInj, a new namespace; no public name starts with not_"
+ },
+ "scope": "git status: nothing outside the file and the campaign directory for this target; the other new files are those of the other targets of the wave.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean:67-69; REPORT instances[1]",
+   "what": "« other classes by a tangent cocycle » is false for (g, s) = (0, 3): T T_{0,3} is a point, every tangent cocycle is a coboundary.",
+   "fix": "lean_edits 4, report_edits 2: (1, 1) or (0, 4) for other classes"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean:1162-1173",
+   "what": "The docstring says P = Γ∖I⁺(0) and Q = Γ∖I⁻(0); the statement did not. The homeomorphism with Σ × R of l.1648 needs it.",
+   "fix": "lean_edits 8-10: two clauses IsQuotientOf added, compiled"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean:8, 25-30, SCOPE",
+   "what": "What is refuted is the map of the proof; the header did not say what this means for « can be identified ». Nor that Σ × R is by hand.",
+   "fix": "lean_edits 1, 6, 7: SCOPE (c), (e)"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean:57, 60, SCOPE (a)",
+   "what": "Not said: the c_j may turn around the same line; the group of the conjugation is not named in l.1166–1168; F is not said to match the lines.",
+   "fix": "lean_edits 2, 3, 5"
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, OQ-223; roadmap/roadmap.toml, T-btz-headline-s-positive",
+   "what": "« by hand » is out of date, and « false » did not say for which identification.",
+   "fix": "master_text 6_roadmap and 8_register"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "  through an isomorphism of the deck groups, and there is no `𝔼₀`-morphism `P → Q` at all. So all\n  the hypotheses of `hol_injective` hold except the BTZ lines, and its conclusion fails.\n",
+   "new": "  through an isomorphism of the deck groups, and there is no `𝔼₀`-morphism `P → Q` at all. So all\n  the hypotheses of `hol_injective` hold except the BTZ lines, and its conclusion fails. For the\n  theorem of l.1648, which says « can be identified », see SCOPE (e).\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "one line in `M`, one in `N`; ⚠ added: `s > 0`, needed (§ 4) |",
+   "new": "one line in `M`, one in `N`, and nothing asks that the `cⱼ` turn around distinct lines; ⚠ added: `s > 0`, needed (§ 4) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "✓ holonomies conjugate in `Isom₀(𝐌³)` (l.1166–1169), not only equal; for any developing pairs |",
+   "new": "✓ holonomies conjugate in `Isom₀(𝐌³)`, not only equal; for any developing pairs. L.1166–1168 do not name the group of the conjugation; under `−1 ∉ Isom₀(𝐌³)` the classes of `(ρ_L, τ)` and `(ρ_L, −τ)` would be one |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "`M` the maximal BTZ-extension of `Γ∖I⁺(0)`; other\n  classes by a tangent cocycle. No such `M` is a Lean term yet: it is btzprop:surjective, open.",
+   "new": "`M` the maximal BTZ-extension of `Γ∖I⁺(0)`; this is\n  the only class for `(0, 3)`, `T𝒯_{0,3}` is a point. For other classes, `(1, 1)` or `(0, 4)`, with\n  a tangent cocycle. No such `M` is a Lean term yet: it is btzprop:surjective, open."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "  isomorphism which carries one marking to the other on `π₁`. That markings with the same action on\n  `π₁` are homotopic is not stated.",
+   "new": "  isomorphism which carries one marking to the other on `π₁`. That markings with the same action on\n  `π₁` are homotopic is not stated, nor that `F` sends the line of `μ(cⱼ)` to that of `μ'(cⱼ)`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "  exists is classical and is not in the library nor in mathlib. An arithmetic one would do:\n  the integral automorphisms of `x² + y² − 3t²` congruent to `1` modulo 5; its cocompactness needs\n  the reduction of ternary forms.",
+   "new": "  exists is classical and is not in the library nor in mathlib. An arithmetic one would do: the\n  integral automorphisms of `x² + y² − 3t²` congruent to `1` modulo 5, in the identity component; its\n  cocompactness needs the reduction of ternary forms. That `P` and `Q` are homeomorphic to `Σ × ℝ`,\n  `Σ = Γ∖ℋ`, is by hand: `(s, x) ↦ ± s x` on `ℝ₊* × ℋ` is equivariant."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "the quotients; the trivial group satisfies them.\n\nProvenance",
+   "new": "the quotients; the trivial group satisfies them.\n* (e) For `s = 0` the Lean refutes the injectivity of the map of the proof (l.1652–1655). L.1648 names\n  no map. By hand: with no line, `M` is `Γ∖Ω⁺` or `Γ∖Ω⁻`, and each class of admissible\n  representations gives one of each, so the deformation space is two copies of `T𝒯_{g,0}`, not\n  connected when each copy is open; only a bijection of sets with no geometric meaning is left.\n\nProvenance"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "/-- **For `s = 0` the holonomy is not injective** (l.1648 allows `s = 0`, `g ≥ 2`): for `Γ` the\ngroup of a closed hyperbolic surface, `P = Γ∖I⁺(0)` and `Q = Γ∖I⁻(0)`, read as `𝔼₀`-manifolds, are",
+   "new": "/-- **For `s = 0` the holonomy is not injective** (l.1648 allows `s = 0`, `g ≥ 2`): for `Γ` the\ngroup of a closed hyperbolic surface, there are `P = Γ∖I⁺(0)` and `Q = Γ∖I⁻(0)`, the first two\nclauses, which, read as `𝔼₀`-manifolds, are"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "    ∃ P Q : FlatSpacetime.{0} 2,\n      ((CE (E0AbsMax.FlatE0 P)).GloballyHyperbolic ∧",
+   "new": "    ∃ P Q : FlatSpacetime.{0} 2,\n      IsQuotientOf P Γ (futureTimelikeCone 2) ∧ IsQuotientOf Q Γ pastTimelikeCone ∧\n      ((CE (E0AbsMax.FlatE0 P)).GloballyHyperbolic ∧"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean",
+   "old": "refine ⟨P, Q, ⟨a1, ⟨T, a2⟩, a3⟩,",
+   "new": "refine ⟨P, Q, hP, hQ, ⟨a1, ⟨T, a2⟩, a3⟩,"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "9140389a31f795b24ffcd01739d0ab3dc1f9e7f0785597ea91b22f0cc9564d44",
+   "new": "0ca60245c66659d104ec9449cf66bd0174c62bb14dda685c1c572e04eabfc74b"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "(free of rank 2, g = 0, s = 3, 2g-2+s = 1), M = N the maximal BTZ-extension of Gamma\\\\I+(0); with a tangent cocycle, other classes.",
+   "new": "(free of rank 2, g = 0, s = 3, 2g-2+s = 1), M = N the maximal BTZ-extension of Gamma\\\\I+(0). T T_{0,3} is a point, so this is one class; other classes are for (1,1) or (0,4), with a tangent cocycle."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "holonomies conjugate by one g of Isom_0(M^3), for any developing pairs",
+   "new": "holonomies conjugate by one g of Isom_0(M^3), for any developing pairs; l.1166-1168 do not name the group of the conjugation, and with -1 the classes of (rho_L, tau) and (rho_L, -tau) would be one"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "the existence of one Gamma is the only thing left by hand. This is the ground of OQ-223.",
+   "new": "by hand: the existence of one Gamma, and that the two quotients are homeomorphic to Sigma x R, Sigma = Gamma\\\\H. L.1648 says « can be identified » and names no map: what the Lean refutes is the map of the proof. By hand, the deformation space for s = 0 is two copies of T T_{g,0}, so it is not homeomorphic to it either, each copy being open; a bijection of sets with no geometric meaning remains. The recall of Mess, l.250-253, has the same slip: « a unique such Omega », where there are Omega+ and Omega-. This is the ground of OQ-223."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "and no E_0-morphism\"",
+   "new": "and no E_0-morphism; the statement gives P and Q as the quotients of the two cones (audit 1)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "neither the libraries nor mathlib have one. It would take an arithmetic group, the integral automorphisms of x^2+y^2-3t^2 congruent to 1 mod 5:",
+   "new": "neither the libraries nor mathlib have one. It would take an arithmetic group, the integral automorphisms of x^2+y^2-3t^2 congruent to 1 mod 5, in the identity component:"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-hol-injective/REPORT.json",
+   "old": "the injectivity half is hol_injective_marked, once the deformation space is ruled;",
+   "new": "the injectivity half is hol_injective_marked, once the deformation space is ruled, and for the printed class and the smooth Cauchy surface of l.227 the bridges of T-btz-holonomy-printed;"
+  }
+ ],
+ "sha256": {
+  "lean_before": "9140389a31f795b24ffcd01739d0ab3dc1f9e7f0785597ea91b22f0cc9564d44",
+  "lean_after": "0ca60245c66659d104ec9449cf66bd0174c62bb14dda685c1c572e04eabfc74b",
+  "report_before": "ef1016edc794d5edfb702fd2d19f18817e116279bbe163bbafeeb25501713f04",
+  "report_after": "8e7643e3437b26c93cf767b8038b55099a78724ee1928a1ffcfebb6785789f34"
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. The curation file is papers/btz/certificate/curation.toml. Applies after the other four sets.",
+  "1_file": "after lean_edits, git mv lean-gx/scaffold/GXScaffold/BTZ/HolInjective.lean lean-gx/GX/BTZ/HolInjective.lean; no other change",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzthm:princ\"\n",
+    "new": "label = \"btzthm:princ\"\npaper_findings = [\"BTZ_1.tex l.291 and l.1648 allow s = 0 (2 − 2g − s < 0, g ≥ 2), where the identification of the proof, by the holonomy (l.1652–1655), is not injective: « s ≥ 1 » is missing. For the group Γ of a closed hyperbolic surface, Γ∖I⁺(0) and Γ∖I⁻(0) are globally hyperbolic, Cauchy-compact, Cauchy-maximal E₀-manifolds with the same holonomy, and no E₀-morphism goes from the first to the second: GX.BTZHolInj.hol_not_injective_of_cocompact, for every such Γ. By hand: the existence of one Γ, classical; that the two are homeomorphic to Σ × R; and that the deformation space for s = 0 is two copies of the tangent bundle, one of manifolds complete to the future and one of manifolds complete to the past, so that there is no homeomorphism either. « Can be identified » names no map: a bijection of sets with no geometric meaning is not excluded. The same slip is in the recall of Mess, l.250–253: « a unique such Ω », where there are two. OQ-223.\", \"BTZ_1.tex l.1653, harmless: Remark 4.19 of barbot_globally_2004 need not be cited. For s ≥ 1 the holonomy is injective by the uniformization of Reg M and btzcor:common_reg, a theorem for E₀-manifolds with a BTZ line, for holonomies conjugate in Isom₀: GX.BTZHolInj.hol_injective, hol_injective_marked.\"]\n"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzthm:princ_intro\"\n",
+    "new": "label = \"btzthm:princ_intro\"\npaper_findings = [\"See btzthm:princ: for s = 0 the identification by the holonomy is not injective, « s ≥ 1 » is missing (GX.BTZHolInj.hol_not_injective_of_cocompact; OQ-223).\"]\n"
+   }
+  ],
+  "2_curation_note": "blocked_on is not touched: the master's script already writes « T-btz-headline; OQ-223, … ». No extra_lean_files: the two rows stay open. In the notes of the two rows « no Lean yet. » occurs in many rows, so no pair: replace it inside btzthm:princ and btzthm:princ_intro by « no Lean of the theorem yet; the injectivity for s ≥ 1 is GX.BTZHolInj.hol_injective_marked. ». The findings contain none of the words that make a strong candidate of tools/restate.py; if OQ-223 is answered YES, the two rows go to the register of restatements.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "old": "import GX.BTZ.SurfaceGroupNonMetabelian\n",
+    "new": "import GX.BTZ.SurfaceGroupNonMetabelian\nimport GX.BTZ.HolInjective\n"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "The holonomy of a quotient Γ∖Ω, Ω convex, and of a globally hyperbolic E₀-manifold with a BTZ line: GX.BTZHolInj.exists_devPair_proj_of_isQuotientOf, hol_injective, isDevelopingPair_conj",
+   "kind": "pattern",
+   "body": "GX/BTZ/HolInjective.lean, namespace GX.BTZHolInj. (1) exists_devPair_proj_of_isQuotientOf: from IsQuotientOf P Γ Ω, Ω convex and not empty, a developing pair with D injective of image Ω, ρ injective of image Γ, and the projection read on Ω. (2) A holonomy known up to conjugacy: change the developing pair, (g ∘ D, g ρ g⁻¹) by isDevelopingPair_conj, and keep the limit set. (3) exists_isometry_of_range_eq: the same developed image and the same holonomy through θ give an isometry of the flat spacetimes with an equivariant lift; exists_conj_of_lift is the converse. (4) hol_injective, hol_injective_marked: two Cauchy-maximal E₀-manifolds with a BTZ line and conjugate holonomies are isomorphic. With no line this is false, hol_not_injective_of_cocompact: the image is Ω⁺ or Ω⁻. (5) flatE0_hypotheses: a flat spacetime, globally hyperbolic with a compact spacelike Cauchy surface and absolutely maximal, read as an E₀-manifold (FlatE0) is Cauchy-maximal among the E₀-manifolds; the C¹ rim condition is empty there, FlatE0 has no spear. (6) isQuotientOf_e0RegMFlat_flatE0: Reg (FlatE0 P) is P."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Closes no row; removes a cited input of btzthm:princ.",
+    "new": "Closes no row; removes a cited input of btzthm:princ. RESULT (audit, 2026-12-29): GX/BTZ/HolInjective.lean, 0 sorry, no cited input. GX.BTZHolInj.hol_injective: M, N in the charted class, each with a BTZ point and a compact C¹ spacelike Cauchy surface (IsE0C1SpacelikeCauchy), π₁(Reg M) not metabelian, ρ′ ∘ θ = g ρ g⁻¹ for one g in Isom₀: F : M ≃ₜ N, an E₀-morphism both ways, which keeps ≤ and ≪, with a lift L to the universal covers of the regular parts, L ∘ γ = θ(γ) ∘ L and D′ ∘ L = g ∘ D. hol_injective_marked: the same for two markings by the group of l.1140, s > 0, 2g − 2 + s > 0. hol_injective_iff, hol_conj_of_isE0Mor: the converse. hol_not_injective_of_cocompact: for s = 0, for every Γ with IsCocompactFuchsian, the quotients of I⁺(0) and I⁻(0), same holonomy, no E₀-morphism from the first to the second. BY HAND: that such a Γ exists; an M that meets the hypotheses of hol_injective (btzprop:surjective)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "injective by btzcor:common_reg (Reg injective) and Barbot's Remark 4.19 (Hol injective on M_{g,s}(E), a named cited input), surjective by btzprop:surjective",
+    "new": "for s ≥ 1 (OQ-223), injective by GX.BTZHolInj.hol_injective_marked, no cited input, surjective by btzprop:surjective"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "[r]: Barbot's Remark 4.19 need not be a cited input. Hol is injective by GX.btz_uniformization_regFuture (Reg M is ρ(Γ)∖Ω⁺) and GX.BTZCommonRegIso.common_reg_of_isometry: T-btz-hol-injective. Only btzprop:mr_mr stays cited. For s = 0 the theorem is false as printed, by hand: T-btz-headline-s-positive.",
+    "new": "and the audit of T-btz-hol-injective: Barbot's Remark 4.19 is not a cited input any more. The injectivity is a theorem, GX.BTZHolInj.hol_injective_marked (GX/BTZ/HolInjective.lean): two marked manifolds, s > 0, holonomies conjugate by one g of Isom₀, give an isomorphism that carries one marking to the other on π₁; hol_injective_iff has the converse. LEFT for the injectivity: the quotient by the equivalence of T-btz-headline-repr, the printed class (T-btz-e0-class), and l.227's smooth surface to IsE0C1SpacelikeCauchy (T-btz-holonomy-printed). Only btzprop:mr_mr stays cited. For s = 0 the holonomy is not injective, a theorem given one cocompact Fuchsian group (GX.BTZHolInj.hol_not_injective_of_cocompact), so this target is stated for s ≥ 1 once OQ-223 is answered YES: T-btz-headline-s-positive."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "only btzprop:mr_mr is a cited input; Remark 4.19 is to be proved (T-btz-hol-injective).",
+    "new": "only btzprop:mr_mr is a cited input; Remark 4.19 is replaced by a theorem, GX.BTZHolInj.hol_injective_marked. TO KEEP IN MIND: (1) the conjugacy is by Isom₀, the group of l.203: l.1166–1168 do not name it, and under −1 the classes of (ρ_L, τ) and (ρ_L, −τ) would be one, which is not the tangent bundle; (2) two markings are the same when an isomorphism carries one to the other up to an inner automorphism, which is what hol_injective_marked and hol_injective_iff give; (3) « a loop around the j-th line » asks that the lines be distinct and be all the lines, which the Lean injectivity does not need."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "This target keeps btzprop:hol_map.\"",
+    "new": "This target keeps btzprop:hol_map. After T-btz-hol-injective (audit, 2026-12-29): the conjugacy is GX.BTZHolInj.hol_conj_of_isE0Mor, no hypothesis on M and N, for an E₀-morphism F given with a continuous lift L to the universal covers of the regular parts, equivariant for θ. LEFT: for an isomorphism F of marked manifolds, the lift of F on Reg M, and θ = μ′ ∘ μ⁻¹ up to an inner automorphism, absorbed in g (hol_injective_inner is the model). The map has a sense for s = 0 too; it is not injective there.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "For s = 0 it is false: an expanding and a contracting flat manifold can have the same holonomy. May « s ≥ 1 » be added? YES or NO. YES: the theorem is to be proved with s ≥ 1, and the finding stays. NO: for s = 0 another correction is to be given (only the expanding ones, for instance). Recommended: YES.",
+    "new": "The proof identifies the two spaces by the holonomy. For s = 0 this fails: an expanding and a contracting flat manifold can have the same holonomy, a theorem now, given the group of one closed hyperbolic surface. For s ≥ 1 the holonomy is injective, a theorem too. May « s ≥ 1 » be added? YES or NO. YES: the theorem is to be proved with s ≥ 1, and the finding stays. NO: for s = 0 another statement is to be given (for the expanding ones only, for instance). Recommended: YES. This is OQ-223."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "[r] by hand: for ρ linear, discrete, faithful, cocompact, ρ∖I⁺(0) and ρ∖I⁻(0) are globally hyperbolic, Cauchy-maximal, Cauchy-compact flat manifolds with the same holonomy; one is complete to the future only, the other to the past only, so no isomorphism keeps the time orientation, and Hol ∘ Reg is not injective.",
+    "new": "[l] GX.BTZHolInj.hol_not_injective_of_cocompact (GX/BTZ/HolInjective.lean): for Γ that fixes the origin and is free, proper and cocompact on the hyperboloid, not metabelian, Γ∖I⁺(0) and Γ∖I⁻(0) are globally hyperbolic, Cauchy-maximal, Cauchy-compact E₀-manifolds with the same holonomy, and there is no E₀-morphism from the first to the second: Hol ∘ Reg is not injective. By hand: that one Γ exists; the homeomorphism with Σ × R; that for s = 0 the deformation space is two copies of T T_{g,0}, so not homeomorphic to it. L.1648 names no map: false for the identification of the proof and for any homeomorphism, not for a bijection of sets."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "A correction of the statement: the author's. To be written as an OQ row by the master.\"",
+    "new": "A correction of the statement: the author's. OQ-223. The recall of Mess, l.250–253, has the same slip: « a unique such Ω », where Ω⁺ and Ω⁻ both do.\""
+   }
+  ],
+  "6_statuses": [
+   "T-btz-hol-injective: done, with the commit; the title is true as it is; without --evidence",
+   "T-btz-headline-s-positive: stays needs-ruling, OQ-223",
+   "T-btz-headline, T-btz-hol-map: stay planned; T-btz-headline-repr: stays needs-ruling"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.Suspension.Conic`, `.Celestial`, `.Affine` |",
+    "new": "| `GX.BTZ.HolInjective` | none marked: the injectivity in the proof of `btzthm:princ` | two globally hyperbolic Cauchy-compact Cauchy-maximal E₀-manifolds with a BTZ line and conjugate holonomies are isomorphic, by a map that carries the marking, with no cited input; with no line this fails, the quotients of I⁺(0) and I⁻(0) by a cocompact group (OQ-223) |\n| `GX.Suspension.Conic`, `.Celestial`, `.Affine` |"
+   }
+  ],
+  "8_register": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "This allows s = 0 with g ≥ 2, and there the map of the proof, the holonomy, is not injective, by hand: for a cocompact Fuchsian group ρ, the quotients of the future cone and of the past cone of a point by ρ are both globally hyperbolic and Cauchy-maximal, with the same holonomy, and no isomorphism that keeps the time orientation exists between them, since one is complete to the future only and the other to the past only. L.1181 assumes s > 0, for the surjectivity only. ",
+    "new": "This allows s = 0 with g ≥ 2. The proof identifies the two spaces by the holonomy (l.1652–1655), and for s = 0 the holonomy is not injective: an expanding and a contracting manifold can have the same one. For the group Γ of a closed hyperbolic surface, the quotients by Γ of the future cone and of the past cone of a point are globally hyperbolic, Cauchy-compact and Cauchy-maximal, they have the same holonomy, and no E₀-morphism goes from the first to the second: a theorem, GX.BTZHolInj.hol_not_injective_of_cocompact. The existence of Γ and the homeomorphism with Σ × R are classical and by hand. So for s = 0 the theorem is false with the identification of its proof. « Can be identified » names no map; by hand, the deformation space is then two copies of the tangent bundle, so no homeomorphism does it either. For s ≥ 1 the holonomy is injective, a theorem too (GX.BTZHolInj.hol_injective_marked). L.1181 assumes s > 0, for the surjectivity only. "
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "the theorem is to be proved with s ≥ 1, and the finding stays. NO: another correction is to be given for s = 0, for instance only the manifolds complete to the future. Recommended: YES. | btzthm:princ_intro",
+    "new": "the theorem is to be proved with s ≥ 1, and the finding stays. NO: another statement is to be given for s = 0, for instance for the manifolds complete to the future only. Recommended: YES. | btzthm:princ_intro"
+   }
+  ],
+  "9_dec_row": "none"
+ },
+ "further_round_needed": true,
+ "further_round_reason": "lean_edits 9 and 10 change the statement of hol_not_injective_of_cocompact (two clauses added, already in its proof as hP and hQ). A short reading of these edits by another reader is enough.",
+ "rehearsal": "All pairs of master_text applied, each old string found once, to the hub as it is and to a copy of /tmp/atlas02f/chk72; the TOML files parse. lean_edits compiled with -DwarningAsError=true. The audit of T-btz-e0-class was not there yet: check again the pairs of T-btz-hol-map and T-btz-headline after it."
+}
