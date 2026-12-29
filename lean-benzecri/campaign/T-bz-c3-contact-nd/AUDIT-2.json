@@ -1,0 +1,138 @@
+{
+ "target": "T-bz-c3-contact-nd",
+ "auditor_round": 2,
+ "date": "2026-12-29",
+ "hub": "4de7de23",
+ "verdict": "minor",
+ "summary": "ContactNonDegenere.lean is right: convex_ensembleContactND has no hypothesis but Convex U, Convex V, Disjoint U V; the instances meet every hypothesis. The form of record does not change and no DEC row is needed. One sentence says too much: Prop. 7 does not need the lost points, its proof does.",
+ "labels": [
+  {
+   "label": "bzprop:c3s5p6_contact_convexe",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Marked in ProprieteI.lean under DEC-236 (c), unchanged. The new theorem is about fewer points and is not marked."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "scratch directory, the modules of the hub with the edited files compiled in their place as Benzecri.Chapter3.*, lean -DwarningAsError=true, cores 19-23; then Benzecri.lean with the new imports and #print axioms on the new declarations: rc 0, no name clash; no lake build"
+ },
+ "read": [
+  "ensembleContactND = ensembleContact with B ≠ A, C ≠ A, nothing else",
+  "mem_ensembleContactND_iff: both directions use Disjoint, a hypothesis of Déf. 2; right",
+  "ensembleContact_subset: right",
+  "ensembleContactND_cex: the two sets of not_convex_ensembleContact, empty; right",
+  "ensembleContactND_demiPlans: the union is not convex, so the form of record does not apply; the set is the line; right",
+  "coin_prop7: W = {|y| ≤ x}, V = {0 ≤ y ≤ x}; every hypothesis of Prop. 7 (the finest locally convex topology of ℝ² is the usual one); 0 is a contact point by C = A only; right"
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "docstring of coin_prop7; 2_lean[1]; 3_curation notes; 6_roadmap; 7_kb",
+   "what": "« Prop. 7 needs the points it loses ». Prop. 7 (l.1258–1263) does not speak of F. What needs them is the sentence H ∩ W = F of its proof. The hyperplane itself comes from the segments between the interiors of U and V, whose contact points have B ≠ A ≠ C (by hand); in the example the points left still span y = 0.",
+   "fix": "pairs A"
+  },
+  {
+   "severity": "minor",
+   "where": "3_curation, notes (728 characters) and first finding (689)",
+   "what": "cut at 600 on the public page, in « Prop. 7 ne » and « it can only fail for t »",
+   "fix": "pairs A (588 characters, and under 600)"
+  }
+ ],
+ "pairs_on_AUDIT-1": {
+  "how": "key = the path in AUDIT-1.json; old occurs once in that text",
+  "A": [
+   {
+    "key": [
+     "master_text",
+     "1_new_file",
+     "text"
+    ],
+    "old": "/-- **Déf. 2's degenerate points are needed in Prop. 7**: in",
+    "new": "/-- **Déf. 2's degenerate points are needed in the proof of Prop. 7**, which states `H ∩ W = F`: in",
+    "why": "Prop. 7 does not speak of F; only its proof does"
+   },
+   {
+    "key": [
+     "master_text",
+     "2_lean",
+     1,
+     "new"
+    ],
+    "old": "and Prop. 7 needs the points it loses (`coin_prop7`).",
+    "new": "and the proof of Prop. 7 needs the points it loses (`coin_prop7`).",
+    "why": "same"
+   },
+   {
+    "key": [
+     "master_text",
+     "3_curation",
+     0,
+     "new"
+    ],
+    "old": "Marked under DEC-236 (c) (delegated ruling, 2026-11-29) in Benzecri/Chapter3/ProprieteI.lean, sorry-free, in a corrected form: the contact set of two disjoint convex sets U, V is convex when U ∪ V is (convex_ensembleContact_of_convex_union), § 5's setting and the use in Prop. 7, with Déf. 2's printed convention )A, A( = {A}. The question DEC-236 (c) left open is answered: with B ≠ A ≠ C in Déf. 2 Prop. 6 holds for all disjoint convex U, V (Benzecri.convex_ensembleContactND, Benzecri/Chapter3/ContactNonDegenere.lean, T-bz-c3-contact-nd); this form stands beside, and is not of record: Prop. 7 needs the points it loses (coin_prop7). T-bz-c3-propriete-i (2026-11-28), AUDIT-1 minor (fixed); T-restate-held-curation, AUDIT-1.",
+    "new": "Marked under DEC-236 (c) (delegated ruling, 2026-11-29) in Benzecri/Chapter3/ProprieteI.lean, sorry-free, in a corrected form: the contact set of two disjoint convex sets U, V is convex when U ∪ V is, as in Prop. 7 (convex_ensembleContact_of_convex_union), Déf. 2 being taken as printed, )A, A( = {A}. Beside it, not of record: the points with B ≠ A ≠ C form a convex set for all disjoint convex U, V (convex_ensembleContactND, ContactNonDegenere.lean); the proof of Prop. 7 needs the points this loses (coin_prop7). T-bz-c3-propriete-i (2026-11-28); T-bz-c3-contact-nd, AUDIT-1, AUDIT-2.",
+    "why": "728 characters: the public page would stop in the middle of « Prop. 7 needs »; and « Prop. 7 needs » is the proof"
+   },
+   {
+    "key": [
+     "master_text",
+     "3_curation",
+     0,
+     "new"
+    ],
+    "old": " The two contact points have B = A or C = A, which Déf. 2 allows, )A, A( being {A} (l.1240–1241). For the contact points with B ≠ A and C ≠ A Prop. 6 is true for all disjoint convex sets (Benzecri.convex_ensembleContactND), so it can only fail for two points one of which has B = A or C = A, and is then in U ∪ V (ensembleContact_subset).\"",
+    "new": " They have B = A or C = A, which Déf. 2 allows (l.1240–1241). For the points with B ≠ A and C ≠ A Prop. 6 is true (convex_ensembleContactND): it can fail only if one of the two has B = A or C = A.\"",
+    "why": "689 characters: cut in the middle of the new sentence"
+   },
+   {
+    "key": [
+     "master_text",
+     "6_roadmap",
+     0,
+     "new"
+    ],
+    "old": "and it loses points that Prop. 7 needs (coin_prop7)",
+    "new": "and it loses points that the proof of Prop. 7 needs (coin_prop7)",
+    "why": "same"
+   },
+   {
+    "key": [
+     "master_text",
+     "7_kb",
+     "body"
+    ],
+    "old": "and Prop. 7 needs them:",
+    "new": "and the proof of Prop. 7, which states H ∩ W = F, needs them:",
+    "why": "same"
+   },
+   {
+    "key": [
+     "master_text",
+     "7_kb",
+     "title"
+    ],
+    "old": "and not in Prop. 7",
+    "new": "and not in the proof of Prop. 7",
+    "why": "same"
+   }
+  ],
+  "sha256_new_file_after_A": "eaea1eecd6f945f2850411d2a65c285c0de81a66a8357bf1952e4dc75af006d4"
+ },
+ "checks": {
+  "on": "a clone of the hub at 4de7de23 in /tmp, every pair of both AUDIT-1 with the pairs of both AUDIT-2 (lists A and B), DEC-354 for DEC-NNN",
+  "old_strings": "each old occurs once; every sha256 before and after in both AUDIT-1 reproduced",
+  "registers": "635 ids, all rules hold",
+  "roadmap": "755 targets, all rules hold",
+  "ledger": "all links resolve; closure 153 of 155",
+  "restate": "22 entries, all rules hold after render",
+  "headers": "Dualite 7804, Sommes 7916, ProprieteI 7850 characters at the end of the header (below 8000)",
+  "not_run": "lake build, AxiomSweep, make check, the atlas"
+ },
+ "further_round_needed": {
+  "value": false,
+  "why": "the pairs are prose; the Lean of AUDIT-1 has now been read and compiled by a second person"
+ }
+}

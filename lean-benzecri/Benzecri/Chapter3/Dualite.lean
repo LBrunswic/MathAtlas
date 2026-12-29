@@ -13,31 +13,27 @@ J.-P. Benzécri, Bull. SMF 88 (1960), Chapter 3 § 3 « Dualité des corps conve
 pp. 268–270; transcription `papers/benzecri/legacy/labeled/benzecri1960_ch3.tex` (TO BE CHECKED BY
 THE AUTHOR, OQ-160). Target T-bz-c3-dualite.
 
-* `bzprop:c3s3p1_dualite_biunivoque` — `benzecri1960_ch3.tex:685` (Prop. 1). Not marked (a
-  hypothesis reading, and a finding): `Benzecri.Sphere.prop1` under the hypotheses of (d) (`HypD`:
-  claim (c) for `E` and for `E′`), `Benzecri.Sphere.dualiteEquiv`;
-  `Benzecri.Sphere.prop1_semiReflexive` for `E` semi-reflexive and `E′ = E′_β` its strong dual;
-  `Benzecri.Sphere.prop1_fails_zeroForm` (the degenerate duality). See SCOPE.
-* `bzprop:c3s3p2_dual_fermeture` — `benzecri1960_ch3.tex:698` (Prop. 2). Not marked: 1°
-  (`D_closure`) is certified under less than (b); 2° (`prop2_2`, through `D'_D_eq_closure`) rests on
-  the same unruled reading of « les hypothèses de (d) » as Prop. 1 (`HypD`; only (c) for `E` is
-  used). `Benzecri.Sphere.prop2` gathers both. See SCOPE.
+* **`bzprop:c3s3p1_dualite_biunivoque`** — `benzecri1960_ch3.tex:685` (Prop. 1), marked under
+  DEC-356 (c): `Benzecri.Sphere.prop1`, each space being the set of the continuous linear forms on the
+  other through the form (`HypD`), `Benzecri.Sphere.dualiteEquiv`;
+  `Benzecri.Sphere.prop1_semiReflexive` for `E` semi-reflexive and `E′ = E′_β` its strong dual.
+* **`bzprop:c3s3p2_dual_fermeture`** — `benzecri1960_ch3.tex:698` (Prop. 2), marked under DEC-356 (c):
+  `Benzecri.Sphere.prop2`; 1° `D_closure`, under less than (b); 2° `prop2_2`, `D'_D_eq_closure`, where
+  only (c) for `E` is used.
 * **`bzprop:c3s3p3_hemispheres_points`** — `benzecri1960_ch3.tex:715` (Prop. 3):
   `Benzecri.Sphere.prop3`, for every real topological vector space `E`, closed hemispheres in
   Ch. 1 Déf. 5's sense read under DEC-114 (`IsClosedHemisphere`, the closure of a nonempty open
   hemisphere).
-* `bzprop:c3s3p4_dual_geometrique` — `benzecri1960_ch3.tex:734` (Prop. 4). Not marked (a reading:
-  the printed « $D(\{M'\})$ » is ill-typed, read `D′({M′})`): `Benzecri.Sphere.prop4`,
-  `Benzecri.Sphere.prop4_eq`.
+* **`bzprop:c3s3p4_dual_geometrique`** — `benzecri1960_ch3.tex:734` (Prop. 4), marked under
+  DEC-356 (d), the printed « $D(\{M'\})$ » being read `D′({M′})`: `Benzecri.Sphere.prop4`, `prop4_eq`.
 * **`bzprop:c3s3p5_dual_variete_lineaire`** — `benzecri1960_ch3.tex:741` (Prop. 5):
   `Benzecri.Sphere.prop5`, `Benzecri.Sphere.D_linearSubvariety` (`D(s(L - O)) = s(L^⊥ - O)`).
-* The claims (a)–(c), no ledger row (OQ-160 (c)), as lemmas: `claim_a_cone`, `claim_a_convexPart`,
-  `claim_a_antitone` (l.639–654); `claim_b`, `claim_b'` (l.656–662); `claim_c` (l.664–681), from
-  Mathlib's geometric Hahn–Banach (`exists_dual_sep`).
-* The instance (l.751–755): `ℝⁿ⁺¹` with the dot product, `dotPairing`, meets every hypothesis
-  (`hypD_dotPairing`, `isSemiReflexive_Rn`); on `S(n)`, `D = D′` is an involutive bijection of
-  `C(S(n))` (`dotPairing_prop1`), the `D` of a point is a closed hemisphere (`dotPairing_D_point`)
-  and the `D` of a closed hemisphere is a point (`dotPairing_D_closedHemisphere`).
+* The claims (a)–(c), no ledger row (OQ-160 (c)): `claim_a_cone`, `claim_a_convexPart`,
+  `claim_a_antitone`; `claim_b`, `claim_b'`; `claim_c`, from geometric Hahn–Banach (`exists_dual_sep`).
+* The instance (l.751–755): `ℝⁿ⁺¹` with the dot product meets every hypothesis (`hypD_dotPairing`,
+  `isSemiReflexive_Rn`); on `S(n)`, `D = D′` is an involutive bijection of `C(S(n))`
+  (`dotPairing_prop1`) that exchanges points and closed hemispheres (`dotPairing_D_point`,
+  `dotPairing_D_closedHemisphere`).
 
 > *a*. Soient $E$, $E'$ deux espaces vectoriels. Supposons définie sur $E\times E'$ une forme
 > bilinéaire […] $D(W)=s\{m'\mid\langle m, m'\rangle\geqq 0,\ \forall m\in F(W);\ m'\neq 0\}$. […]
@@ -80,41 +76,31 @@ THE AUTHOR, OQ-160). Target T-bz-c3-dualite.
 | (a) `W ∈ K(S(E))` in the claims | ⚠ weakened: `claim_a_*` hold for every part `W` |
 | (b) `E`, `E′` locally convex Hausdorff, form separately continuous | ⚠ weakened: `claim_b` needs only `m′ ↦ ⟨m, m′⟩` continuous, no other hypothesis on `E`, `E′`; Prop. 2 1° needs only `m ↦ ⟨m, m′⟩` continuous and `E` with continuous homotheties |
 | (c) the form identifies `E′` with the continuous dual of `E` | ✓ carried as `IdentifiesDual` (continuity of `⟨·, m′⟩` and `∃!`); `claim_c` assumes (b) only on `E` (locally convex, `T1`, i.e. Hausdorff for a topological group) |
-| (d): « les hypothèses de (d) », i.e. Prop. 1's « semi-réflexifs mis en dualité » | ⚠ read (unruled, OQ-160) as `HypD` = (c) for `E` and for `E′`, the dual-pair reading the proofs use; Prop. 2 2° and Prop. 4 use (c) for `E` only |
-| Prop. 1: « semi-réflexifs mis en dualité » | ⚠ strengthened (a reading, and a finding): `prop1` under `HypD`; `prop1_semiReflexive` for `E` semi-reflexive (`IsSemiReflexive`, Bourbaki's definition) and `E′` its strong dual; under the reading « separating, separately continuous form between semi-reflexive spaces with their own topologies » it fails (ℓ², SCOPE) |
+| (d): « les hypothèses de (d) » | read (DEC-356 (c)) as `HypD` = (c) for `E` and for `E′`; Prop. 2 2° and Prop. 4 use (c) for `E` only |
+| Prop. 1: « semi-réflexifs mis en dualité » | read (DEC-356 (c)) as `HypD`; `prop1_semiReflexive` for `E` semi-reflexive (`IsSemiReflexive`, Bourbaki's definition) and `E′` its strong dual; false under « separating form » (SCOPE) |
 | Prop. 2: `W ∈ K(S(E))` | ⚠ weakened for 1° (every part `W`); ✓ carried for 2° (`W` convex) |
-| Prop. 2 2°: « Sous les hypothèses de (d) » | ⚠ read as `HypD` (row (d) above); under the separating-form reading it fails on the ℓ² example (SCOPE) |
+| Prop. 2 2°: « Sous les hypothèses de (d) » | read as `HypD`, as above |
 | Prop. 3: `E` a topological vector space | ✓ carried (`IsTopologicalAddGroup`, `ContinuousSMul ℝ`), no separation axiom |
 | Prop. 3: « hémisphère fermé » | reading (DEC-114, accepted by DEC-120): the closure of a nonempty open hemisphere of Déf. 5 |
 | Prop. 4: (d) and `W ∈ C(S(E))` | ⚠ weakened: the description `prop4_eq` holds for every form and every part; that `D′({M′})` is a closed hemisphere uses (c) for `E` only |
-| Prop. 4: « $D(\{M'\})$ » | reading: `D′({M′})` (the printed `D` applies to parts of `S(E)`, `M′ ∈ S(E′)`; scan p. 270 prints `D` without prime) |
+| Prop. 4: « $D(\{M'\})$ » | read (DEC-356 (d)) `D′({M′})` (the printed `D` applies to parts of `S(E)`, `M′ ∈ S(E′)`; scan p. 270 prints `D` without prime) |
 | Prop. 5: (a), `W` a linear variety (Déf. 4) | ✓ carried; « alors D » read `D(W)` per the transcription's `[sic]` |
 
 ## SCOPE (disclosed)
 
-* **Prop. 1 is not marked.** Its proof (« Cela résulte de la » Prop. 2) uses claim (c) for `E` and
-  for `E′`, i.e. each space is the topological dual of the other through the form: `prop1` is
-  stated under that dual-pair reading (`HypD`), and `prop1_semiReflexive` proves the reading
-  « `E` semi-reflexive, `E′ = E′_β` its strong dual », with semi-reflexivity defined after Bourbaki
-  (`IsSemiReflexive`; Mathlib has no such notion), satisfied by every finite-dimensional Hausdorff
-  space (`isSemiReflexive_of_finiteDimensional`). Under the other reading, « a separating,
-  separately continuous form between semi-reflexive spaces carrying their own topologies », Prop. 1
-  fails (argued on paper, not formalized): on `ℓ²` (reflexive), `⟨x, y⟩ = (x | Ty)` with
-  `T = diag(1/n)` (injective, self-adjoint, dense non-closed range) is separating and jointly
-  continuous; for `z = (1/n) ∉ T(ℓ²)` and `W` the closed hemisphere `{(x | z) ≥ 0}`,
-  `D(W) = s{y ≠ 0 | Ty ∈ ℝ₊z} = ∅ = D(S(ℓ²))` with `W ≠ S(ℓ²)`, both in `C(S(ℓ²))`. No
-  finite-dimensional counterexample exists (a separating form is then perfect). The zero form
-  (`prop1_fails_zeroForm`) refutes only a degenerate « dualité », which Bourbaki's definition
-  contemporary with the paper probably excludes: it is a remark, not a refutation of the paper.
-* **Prop. 2 is not marked.** 1° (`D_closure`) is certified for every part `W`, under less than (b).
-  2° is stated under `HypD`, the same unruled reading of « les hypothèses de (d) » (OQ-160); under
-  the separating-form reading it fails on the same ℓ² example: `D′(D(W)) = D′(∅) = S(ℓ²) ≠ W = W̄`.
-* **Prop. 4 is not marked**: a reading of an ill-typed printed formula (`D` for `D′`). Under the
-  reading it holds for every form and every part `W` (`prop4_eq`); no proof is printed.
+* **Props. 1 and 2 2°** are marked under a reading (DEC-356 (c)): the text does not define « mis en
+  dualité ». Of record is `HypD`, claim (c) for `E` and for `E′`, and Prop. 1 holds iff it does (`prop1_iff`,
+  `Chapter3/DualiteForme.lean`). It does not ask for semi-reflexivity; for `E` semi-reflexive and `E′ = E′_β` it is a theorem
+  (`identifiesDual_flip_evalPairing`). The printed words with « a separating, separately continuous
+  form » for « mis en dualité » give a false Prop. 1 and a false 2° (`prop1_fails_l2`,
+  same file): on `ℓ²`, `⟨x, y⟩ = (x | Ty)` with `T = diag(1/(n+1))`. In
+  finite dimension a separating form is perfect. The zero form (`prop1_fails_zeroForm`) only shows that
+  a degenerate form does not do.
+* **Prop. 4** is marked under a reading of an ill-typed formula, `D` for `D′` (DEC-356 (d)). It holds
+  for every form and every part `W` (`prop4_eq`); no proof is printed.
 * `D′` is `D` of the flipped form (`D'`), so every statement about `D` has its `D′` twin.
 * `IsClosedHemisphere`, `continuous_of_isOpen_of_F_eq'`, `closure_openHemisphere'`, `isOpen_ofCone'`
-  are general `Projective/Subvariety` facts proved here without `T1Space E` (the strict
-  library's versions assume it); they may move upstream at graduation.
+  are general facts proved here without `T1Space E`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

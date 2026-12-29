@@ -22,20 +22,20 @@ checked here against the page image of p. 264). Target T-bz-c3-sommes.
   `Benzecri.composante` (`IsSommeConvexes.composante_spec`). Instances: `[0,1]²` is the sum of its
   two sides (`exemple_carre_somme`); the closed unit disc of `ℝ²` is the sum of no two segments
   (`disque_non_somme_segments`), not even their Minkowski sum (`disque_ne_somme_segments`).
-* `bzrem:c3s2r1_somme_classes` — `benzecri1960_ch3.tex:312` (Remarque 1, l.312–320), NOT marked:
-  `KE`, `KModE` (= `K(E)/E`), `classe`, `SommeClasses`; first assertion `remarque1_somme_unique`
-  (as printed); second `remarque1_famille` (needs `n ≥ 1`: `not_remarque1_famille_fin_zero`);
-  « une infinité de façons si n ≠ 1 » `remarque1_infinite` (needs two indices, `E ≠ 0`, `W'`
-  nonempty: `not_remarque1_infinite_vide`, `not_remarque1_famille_fin_zero`); instances
-  `exemple_carre_classes`, `exemple_carre_infinite`.
+* **`bzrem:c3s2r1_somme_classes`** — `benzecri1960_ch3.tex:312` (Remarque 1, l.312–320), marked under
+  DEC-356 (a) in a corrected form: `KE`, `KModE` (= `K(E)/E`), `classe`, `SommeClasses`; first
+  assertion `remarque1_somme_unique` (as printed); second `remarque1_famille`, for `n ≥ 1`; « une
+  infinité de façons si n ≠ 1 » `remarque1_infinite`, for `E ≠ 0` and `W'` nonempty. False without
+  these: `not_remarque1_famille_fin_zero`, `not_remarque1_infinite_vide`. Together, and the exact
+  condition: `remarque1`, `remarque1_infinite_iff` (`Chapter3/SommesRemarques.lean`).
 * **`bzprop:c3s2p1_decomposition_origine`** — `benzecri1960_ch3.tex:324` (Prop. 1, l.324–338):
   `prop1_decomposition_origine`, any finite index set (`n = 0` included), no added hypothesis.
-* `bzrem:c3s2r2_somme_infinie` — `benzecri1960_ch3.tex:348` (Remarque 2, l.348–356), NOT marked (a
-  reading): `IsSommeInfinie` (the sum is a bijection from the finitely supported families onto
-  `W`), the literal wording `IsSommeInfinieTexte`; `isSommeInfinie_iff_texte` (the reading = the
-  wording + « every finite sum of components lies in `W` »),
-  `isSommeInfinieTexte_not_isSommeConvexes` (the wording alone disagrees with Déf. 1 for a finite
-  `I`), `isSommeInfinie_iff_isSommeConvexes` (the reading agrees with Déf. 1 for a finite `I`).
+* **`bzrem:c3s2r2_somme_infinie`** — `benzecri1960_ch3.tex:348` (Remarque 2, l.348–356), marked under
+  DEC-356 (b): `IsSommeInfinie` (the sum is a bijection from the finitely supported families onto
+  `W`); the literal wording `IsSommeInfinieTexte`; `isSommeInfinie_iff_texte` (of record = the wording
+  + « every finite sum of components lies in `W` »), `isSommeInfinieTexte_not_isSommeConvexes` (the
+  wording alone disagrees with Déf. 1 for a finite `I`), `isSommeInfinie_iff_isSommeConvexes` (the
+  form of record agrees with it).
 * **`bzrem:c3s2r3_somme_directe`** — `benzecri1960_ch3.tex:359` (Remarque 3, l.359–363):
   `remarque3` (Déf. 1, any subspace `W`: `iSupIndep ∧ ⨆ = W`), `remarque3_somme_directe`
   (`W = E`: Mathlib's `DirectSum.IsInternal`), `remarque3_infinie`,
@@ -79,27 +79,23 @@ checked here against the page image of p. 264). Target T-bz-c3-sommes.
 | Déf. 1: « isomorphisme … (pour les structures affines) » | ✓ carried in the reading `IsIsoConvexes` (see questions); proved equivalent to bijectivity, so any reading between « bijection » and « affine bijection with affine inverse » gives the same notion |
 | Rem. 1: `K(E)` the convex parts, `E` acting by translation | ✓ carried: `KE E = {s // Convex ℝ s}` (the empty part included), `AddAction E (KE E)`, `KModE E` its orbit quotient |
 | Rem. 1, second assertion: none on `n` | ⚠ strengthened: `[Nonempty I]` (`n ≥ 1`); false for `n = 0` (`not_remarque1_famille_fin_zero`) |
-| Rem. 1, « infinité de façons si n ≠ 1 » | ⚠ strengthened: two distinct indices (`n ≥ 2`), `Nontrivial E`, `W'` nonempty; false for `n = 0` and for empty convexes (counterexamples above), and for `E = 0` (argued: `K(0)` has two elements) |
+| Rem. 1, « infinité de façons si n ≠ 1 » | ⚠ strengthened: two distinct indices (`n ≥ 2`), `Nontrivial E`, `W'` nonempty; false for `n = 0`, for `E = 0` (`remarque1_finite_dimZero`) and for some empty `W'` (`not_remarque1_infinite_vide`) |
 | Prop. 1: `∑ v_i = w`, `W` of class `w`, `0 ∈ W` | ✓ carried, nothing added, any finite `I` |
 | Rem. 2: `W`, `V_i` contain the origin | ✓ carried |
 | Rem. 3: `W = E`, `V_i = E_i` subspaces | ⚠ weakened: any subspace `W` (`remarque3`, `remarque3_infinie`); `W = E` gives `DirectSum.IsInternal` |
 
 ## SCOPE (disclosed)
 
-* Remarque 2 is a definition whose wording (« tout x ∈ W s'écrit d'une façon et d'une seule comme
-  une somme finie … (x ≠ 0) », checked on the scan) omits that every finite sum of components lies
-  in `W`; read literally it disagrees with Déf. 1 for a finite `I`
-  (`isSommeInfinieTexte_not_isSommeConvexes`: `W = [0,1]`, `V = [0,2]`). The reading taken,
-  `IsSommeInfinie`, is the wording plus that condition (`isSommeInfinie_iff_texte`, no other
-  difference, the case `x = 0` included) and agrees with Déf. 1 when `I` is finite. Uniqueness of
-  « une somme finie » is read as uniqueness of the finitely supported family (the components off
-  `N` are `0`, as the last sentence says). « (x ≠ 0) » might instead say that the terms `x_i` are
-  nonzero; the counterexample `W = [0,1]`, `V = [0,2]` (one index, the term `x` itself nonzero for
-  `x ≠ 0`) meets that reading of the wording too, so the finding holds under both. Remarque 3 holds
+* Remarque 2 is a definition whose wording (« tout x ∈ W s'écrit d'une façon et d'une seule comme une
+  somme finie … (x ≠ 0) », checked on the scan) omits that every finite sum of components lies in `W`;
+  read literally it disagrees with Déf. 1 for a finite `I`: `W = [0,1]`, `V = [0,2]`. Of record
+  (DEC-356 (b)) is `IsSommeInfinie`, the wording plus that condition, with no other difference, the
+  case `x = 0` included. « Une somme finie » is read as a finitely supported family. « (x ≠ 0) » might
+  say instead that the terms `x_i` are nonzero; the example meets that wording too. Remarque 3 holds
   in both readings.
-* Remarque 1 is proved in its strongest true form; its printed form fails only in degenerate cases
-  (`n = 0`, empty convexes, `E = 0`), which the two `not_` theorems exhibit (the `E = 0` case is
-  argued, not formalized).
+* Remarque 1 is marked in a corrected form (DEC-356 (a)): the printed one fails in degenerate cases
+  only, `n = 0`, `E = 0`, empty `W'`. « `W'` nonempty » is sufficient and not necessary
+  (`remarque1_infinite_vide`).
 * Prop. 1's printed proof asserts without argument that the translates `V'_i − x'_i` are the only
   systems through the origin; `subset_of_translate_somme` supplies the argument (a midpoint
   comparison of two decompositions of `y/2`), with no hypothesis beyond the statement's.
@@ -410,7 +406,7 @@ theorem not_remarque1_famille_fin_zero :
 
 /-- **Counterexample, empty convexes.** With `n = 2`, `E = ℝ` and `V₁ = V₂ = ∅`, the class of `∅`
 is the sum of the two classes of `∅`, and the convex `∅` is the sum of exactly ONE family of those
-classes: the « infinité de façons » of Remarque 1 needs nonempty convexes. -/
+classes: the « infinité de façons » of Remarque 1 can fail for the empty convex. -/
 theorem not_remarque1_infinite_vide :
     SommeClasses (classe (KE.mk (∅ : Set ℝ) convex_empty))
         (fun _ : Fin 2 => classe (KE.mk (∅ : Set ℝ) convex_empty)) ∧
@@ -548,7 +544,7 @@ noncomputable def sommeF (I : Type*) (E : Type*) [AddCommGroup E] [Module ℝ E]
     (I →₀ E) →ₗ[ℝ] E :=
   Finsupp.lsum ℝ (fun _ : I => (LinearMap.id : E →ₗ[ℝ] E))
 
-/-- Remarque 2 in the reading taken: `W` and the `V i` convex and containing the origin, and the
+/-- **Remarque 2**, the form of record: `W` and the `V i` convex and containing the origin, and the
 sum is a bijection from the finitely supported families with components in the `V i` onto `W`. -/
 def IsSommeInfinie {I : Type*} (W : Set E) (V : I → Set E) : Prop :=
   Convex ℝ W ∧ (∀ i, Convex ℝ (V i)) ∧ (0 : E) ∈ W ∧ (∀ i, (0 : E) ∈ V i) ∧

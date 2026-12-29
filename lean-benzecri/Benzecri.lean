@@ -48,9 +48,12 @@ import Benzecri.Applications.TheoremB
 import Benzecri.Applications.ResultB
 import Benzecri.Chapter3.Facettes
 import Benzecri.Chapter3.Sommes
+import Benzecri.Chapter3.SommesRemarques
+import Benzecri.Chapter3.DualiteForme
 import Benzecri.Chapter3.Dualite
 import Benzecri.Chapter3.ConeAppui
 import Benzecri.Chapter3.ProprieteI
+import Benzecri.Chapter3.ContactNonDegenere
 import Benzecri.Chapter3.Appui
 import Benzecri.Chapter3.FacettesSphere
 import Benzecri.Chapter3.AlphaSomme

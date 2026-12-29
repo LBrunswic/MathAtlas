@@ -32,7 +32,8 @@ statement says so.
   true form `convex_ensembleContactEntre_of_convex_union`). `U ∪ V` convex is the setting of § 5's
   title and of Prop. 7, where `F` is the contact set of `V` and `W − V`. What the printed proof
   proves is `convex_contactSansAlignement`: the contact set without the alignment condition is
-  convex, for any two convex sets.
+  convex, for any two convex sets. For the contact points with `B ≠ A ≠ C` Prop. 6 holds for all
+  disjoint convex `U`, `V`: `convex_ensembleContactND` (`Chapter3/ContactNonDegenere.lean`).
 
 > **Définition 1.** Soit $W$ un convexe dans un espace vectoriel; $V\subset W$ : on dit que $V$
 > possède relativement à $W$ la propriété $I$ si $V$ et $W-V$ sont tous deux convexes, et l'on
@@ -94,7 +95,9 @@ inclusions, but `B″, A″, C″` need not be aligned, which is where the print
   (`not_convex_ensembleContact`, in `ℝ³`, `U ∩ V = ∅`). The counterexample uses degenerate
   witnesses: `B = A` for `(0,0,0)` and `C = A` for `(2,0,0)`, which the printed convention
   `)A, A( = {A}` of Déf. 2 explicitly allows; under a reading demanding `B ≠ A ≠ C` these two
-  points would not be contact points of these sets.
+  points would not be contact points of these sets, and no hypothesis on `U ∪ V` is needed
+  (`Chapter3/ContactNonDegenere.lean`). That reading is not of record: the text prints the other
+  convention, and the proof of Prop. 7 needs the points it loses (`coin_prop7`).
 * The proof of Prop. 1 prints « le segment demi-ouvert $]a, b]$ soit contenu dans $U$ »; the
   endpoint `b` need not lie in `U` (`U = [0,1[`, `V = {1}`, `a = 0`); `)a, b(` suffices.
 
