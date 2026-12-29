@@ -46,7 +46,7 @@ The new piece is the polar chart at a light-like vertex. It uses the barycentric
 ## SCOPE (disclosed)
 
 * **(a) The other sign.** If `⟨v₀, v_i⟩ < 0`, `other_sign` applies, since `⟨v₁, v₂⟩ < 0`: every direction of the triangle at `v_i` enters `ℍ²₋`, and none is light-like. By hand, not proved: `v_i` is then a past cuspidal point (`.cuspidal false`), the end of a cusp of `ℍ²₋(Σ)`, and not a light-like particle; it is not of the type `.extremeBTZ false`, whose directions enter `dS²`.
-* **(b) Not here**: that `ℍ²₋(Σ)` is a disc, the circle of photons through `v₁`, `v₂` and its holonomy, the spacetime `e(Σ)` (T-bbs-photon-pair-hole). By hand: `ℍ²₋(Σ)` is two half-planes glued along `]v₁, v₂[`, a whole `ℍ²`. So from its side the circle of photons develops onto `ℝP̃¹`, and the hypothesis « not onto » of `GX.BlackHole.black_hole` fails, unlike for two massive particles.
+* **(b) Not here, but in `GX.BBS.PhotonPairHole`**: that `ℍ²₋(Σ)` is a disc, the hole, the circle of photons through `v₁`, `v₂`, the spacetime `e(Σ)` (`PhotonTriangle.whole_plane`, `hole`, `collision`); and in `GX.BBS.PhotonThreeLines` an extension of it with a closed time-like curve (`PhotonTriangle.three_lines`). `ℍ²₋(Σ)` is two half-planes glued along `]v₁, v₂[`, a whole `ℍ²`. So from its side the circle of photons develops onto `ℝP̃¹`, and the hypothesis « not onto » of `GX.BlackHole.black_hole` fails, unlike for two massive particles.
 * **(c)** A light-like vector has no preferred scale: `v₁`, `v₂` enter by their rays, and the scale of the vectors changes the barycentric coordinates only.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; `gram_lt`, `exists_isNormal`, the hyperbolic parts and `exists_of_vertices` follow `GX.BBS.GottBlackHole`.

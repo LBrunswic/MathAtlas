@@ -30,7 +30,7 @@ No row is marked: `btzprop:hol_map`, `btzprop:surjective`, `btzthm:princ` and `b
 | `T𝒯_{g,s}` | ⚠ the classes of admissible representations under `Isom₀(𝕄)`, or their direct part. That this is the tangent bundle is cited (Goldman, Troyanov–Hulin), as at l.1166; it is not a hypothesis and not a theorem here |
 | « can be identified » | ⚠ a bijection, the holonomy, as in the proof (l.1652–1655); no topology |
 | `2 − 2g − s < 0` | ✓ |
-| `s = 0` | allowed in `btzprop_hol_map`: there is no `cⱼ`, the direct part is everything, and the two orientations are together. Excluded in `btzprop_surjective`, as at l.1181; ⚠ excluded in `btzthm_princ`, where l.291 and l.1648 allow it: by hand the holonomy is then not injective (OQ-223) |
+| `s = 0` | allowed in `btzprop_hol_map`: there is no `cⱼ`, the direct part is everything, and the two orientations are together. Excluded in `btzprop_surjective`, as at l.1181; ⚠ excluded in `btzthm_princ`, where l.291 and l.1648 allow it: by hand the holonomy is then not injective (OQ-223; on representatives, for one closed surface, `GX.CocompactFuchsian.hol_not_injective`) |
 
 ## SCOPE (disclosed)
 

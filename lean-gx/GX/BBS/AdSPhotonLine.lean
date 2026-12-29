@@ -93,7 +93,8 @@ the line (the last clause of `GX.GammaLinkCircle.IsPhotonLineLink.signs`).
 * **(a) The glued spacetime is not built.** « The link of the line `c` in the glued spacetime » would need: the quotient of
   `closure D` by `P₁ ∼ P₂` through `U_{a₂ − a₁}`; for a circle `C` as here, a homeomorphism of the suspension `e(𝔢(L))` onto an open
   neighbourhood of the image of the line, induced by `Φ` on the vectors whose direction is off `]a, b[`, and its reading across the
-  glued face; the singular AdS structure on the quotient. For the space-like lines these are
+  glued face; the singular AdS structure on the quotient. The quotient, with its
+  AdS structure off the two lines, is in `GX.BBS.AdSPhotonSpace`; the rest is not built. For the space-like lines these are
   `GX.BBS.AdSTachyonSpace`, `GX.GammaLinkCircle.DevData.IsTachyonLine.lineHomeo` with its two readings, and
   `GX.BBS.AdSTachyonSingular`. Here the type and the signs are those of the link of the surgery (DEC-250 (a)).
 * **(b) The gluing map** is in the group: the isometry over an orientation-reversing map that exchanges `P₁` and `P₂` and

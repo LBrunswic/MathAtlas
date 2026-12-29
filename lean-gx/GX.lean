@@ -125,6 +125,7 @@ import GX.BTZ.LevelFourInstance
 import GX.BTZ.CuspPotential
 import GX.BTZ.SurjConstruct
 import GX.BTZ.DeformationSpace
+import GX.BTZ.CocompactFuchsian
 import GX.BTZ.Headline
 import GX.BTZ.HolonomyPrintedCor
 import GX.BTZ.SmoothCauchy
@@ -424,6 +425,7 @@ import GX.BBS.HSTurnTachyon
 import GX.BBS.AdSPhotonData
 import GX.BBS.HSHyphypTachyon
 import GX.BBS.AdSPhotonLine
+import GX.BBS.AdSPhotonSpace
 import GX.BBS.HSPhotonCircles
 import GX.BBS.HSThierry
 import GX.BBS.HSThierryFull
@@ -432,6 +434,8 @@ import GX.BBS.GottBlackHole
 import GX.Lorentz.StaticMaximal
 import GX.BBS.AdSShiftQuotient
 import GX.BBS.PhotonPair
+import GX.BBS.PhotonPairHole
+import GX.BBS.PhotonThreeLines
 import GX.BBS.ExtLeafCCC
 import GX.BBS.DSShapesRegular
 import GX.BBS.LclosedTachyonCycle

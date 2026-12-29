@@ -16,7 +16,7 @@ The text says so at l.1249, l.1476 and l.1505; the definition says the opposite 
 
 **OQ-212 (l.1394–1402). May the report on Matschull's spacetimes be left out, as a report on another paper?** YES or NO.
 - YES: the remark leaves the count, and nothing of it is certified.
-- NO: it stays open. For two massive particles we have built a spacetime with the three lines and a closed time-like curve, by an extension beyond the BTZ-like line; it is not claimed to be Matschull's. The light-like pair takes one proof more, a sphere for it being built, and YES to OQ-179.
+- NO: it stays open. For two massive particles, and for two light-like ones, we have built a spacetime with the three lines and a closed time-like curve, by an extension beyond the BTZ-like line; neither is claimed to be Matschull's. For the light-like ones the word « positive » needs YES to OQ-179.
 - In both cases, please look at l.1400–1402. In [matschull], p. 25 of the arXiv version, the closed curves are in the spacetimes where the particles do not collide, and these do not have the BTZ-like line; or in an extension beyond that line. « These examples » joins the two.
 - **Recommended: YES.** No proof of the paper uses these lines.
 

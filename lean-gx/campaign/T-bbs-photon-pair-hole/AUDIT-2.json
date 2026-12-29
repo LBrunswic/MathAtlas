@@ -1,0 +1,298 @@
+{
+ "target": "T-bbs-photon-pair-hole",
+ "auditor_round": 2,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "labels": [],
+ "labels_note": "No label is claimed; bbsrem:kind_singularity_appears_several stays open.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "lake env lean -DwarningAsError=true, cores 0-5: PhotonThreeLines.lean as it is, clean; both files with lean_edits, clean; the two files with lean_edits, renamed by the graduation rules, one after the other after « import GX », clean, no name clash. collectAxioms on the 151 constants of that copy: propext, Classical.choice, Quot.sound only. causal_import_gate ok. No lake build.",
+  "header_end": "with lean_edits: character 6123 (PhotonThreeLines), 6675 (PhotonPairHole)",
+  "names": "no public name in not_",
+  "not_tested": "the import lines GX.BBS.PhotonPairHole and GX.BBS.PhotonThreeLines themselves, since these modules do not exist yet"
+ },
+ "scope_of_files": "The closer touched only its file and its campaign directory; the other untracked files belong to the other closers.",
+ "statements": {
+  "1_IsThreeLines": "Clause by clause against GX.BTZExtension.three_lines: spacetime, connected, embedding, line_eq, vertex_eq, sing, interaction, disjoint, lines, all_lines, btz, no_ccc, ctc are the same formulas. lightlike replaces minkQ (C.pt) < 0, coneAngle = 2α_k and coneAngle < 2π by the type .lightlike false false 2, degree 2, not regular, the two signs. The clauses of the massive theorem that are outside the structure, the existence of B and ¬ HasRegCCC, are in PhotonTriangle.three_lines, for every B. Nothing is weaker or dropped. line_eq and vertex_eq determine ℓ and p, so they are definitions; every other field asserts something of them, and no field is true by the definition of the structure. degree = 2 follows from the type. It is not said that line_eq and vertex_eq play this part: lean_edits.",
+  "2_causal": "IsCausalLine is bbsdef:Hcausal: for every developing datum the suspension 𝔢(L) of the link is a causal singular HS-surface, without singularity of degree ≥ 4 and without closed causal curve. isCausalLine_iff: the type is not .misner and not of high degree. By hand for .lightlike false false 2: it is not .misner, and IsHighDegree asks 4 ≤ 2, false. The massive file uses the same definition, by the same lemma for the time-like lines and btz_isCausalLine for the third. So it is a condition on the link and not on the direction: the BTZ-like line, whose link is at a point of dS², is space-like in e(Σ) and in N, and causal in this sense. Neither file said so: finding 1.",
+  "3_curve": "IsClosedCurve (KLt (−1)): γ 0 = γ 1 and two different values on [0, 1], so closed and not constant, and monotone for the chronological relation in charts at every parameter. It is off range i and off the singular set for every s, and γ 0 ∈ I⁺(i m), m regular. In the construction it is an orbit of the one-parameter group, with γ(s + 1) = γ(s), so without corner. « Owed to the BTZ-like line alone »: true in this sense, that exists_extension has as hypotheses a singular AdS spacetime, a point of a line of type .btzFuture and F, and no particle; and the curve is in the glued piece only, since no_ccc excludes one in i(kept). That it applies to the static black hole is by hand.",
+  "4_embeds": "kept is the complement of {[v₀, r] : r ≥ 1}; i is an isometric embedding on all of it. N is connected, its singular set is p and the three ℓ k exactly, and every singular line is in one ℓ k. The light-like lines are the whole half-lines of e(Σ).",
+  "5_signs": "IsPositiveGlue and not IsPositive are stated together at each place, OQ-179 and OQ-212 are not presumed, SCOPE (a), (b) claim nothing of Matschull. The checklist says « big » and « more global phenomenon » are not claimed.",
+  "6_pair": "One B, one x, one N with i, p, ℓ, for the triangle pair with its numbers. All the conclusions are on them."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "PhotonThreeLines.lean: title, main declarations, checklist, isCausalLine_of_lightlike, field btz; the same in GX/BBS/ThreeLinesCCC.lean, main declarations",
+   "what": "« All three causal » is said of a line that is space-like, without the meaning of the word. A reader takes « causal » for time-like or light-like. It is the condition of bbsdef:Hcausal on the link.",
+   "fix": "lean_edits 2, 3, 4, 6, 8; master_text 4_strict_docstrings"
+  },
+  {
+   "severity": "minor",
+   "where": "PhotonThreeLines.lean, « What is added »; SCOPE (b); causalPast_subset_kept; IsThreeLines",
+   "what": "Four points of wording: near [v₀, 2] the spacetime is E/⟨γ₀⟩ off the line only; « applies to the static black hole » is by hand; « far from the past » for « does not meet the past »; line_eq and vertex_eq are definitions.",
+   "fix": "lean_edits 1, 5, 7, 9"
+  },
+  {
+   "severity": "minor",
+   "where": "PhotonPairHole.lean SCOPE (b); REPORT.json not_proved, consumers; REPORT-2.json",
+   "what": "« Compiled in the audit, not stated here » is stale: it is PhotonTriangle.three_lines.",
+   "fix": "lean_edits 10, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "hub texts on the light-like pair: curation.toml, ALL.json, QUESTIONS.md, roadmap.toml, NOTES-3+1.md, DECISIONS.md OQ-212, PhotonPair.lean, ThreeLinesCCC.lean",
+   "what": "They say that this spacetime, or its closed curve, is to be built. AUDIT-1's texts say that the closed curve is still missing, so they are stale before being applied.",
+   "fix": "master_text, in place of AUDIT-1's lists 2, 2b, 4, 6, 7, 8"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "near `[v₀, 2]` the spacetime is the static BTZ black hole `E/⟨γ₀⟩`",
+   "new": "near `[v₀, 2]`, off the line, `e(Σ)` is the static BTZ black hole `E/⟨γ₀⟩`"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "`ℓ 0` future BTZ-like, the three causal (`IsCausalLine`); no closed",
+   "new": "`ℓ 0` future BTZ-like, the three causal (`IsCausalLine`, a condition on the link, below); no closed"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "* **The signs** of the two light-like lines, both:",
+   "new": "* **« Causal »** is the word of `bbsdef:Hcausal`, not the character of the line: the suspension `𝔢(L)` of the link `L` has no singularity of degree `≥ 4` and no closed causal curve, that is, the line is not a Misner line and is not of degree `≥ 4` (`isCausalLine_iff`). So `ℓ 0`, whose link is at a point of `dS²`, is space-like and « causal » at once, in `N` as in `e(Σ)`; and « causal » says nothing of the closed curves of `N`, which is the point of l.1400–1402.\n* **The signs** of the two light-like lines, both:"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "✓ `GX.GammaLinkCircle.IsCausalLine`, the three |",
+   "new": "✓ `GX.GammaLinkCircle.IsCausalLine`, the three; a condition on the links, true of the space-like `ℓ 0` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "asks for no particle, and applies to the static black hole; the particles",
+   "new": "asks for no particle, and applies, by hand, to the static black hole; the particles"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "/-- **A light-like line of degree `2` is causal**, in the sense of `bbsdef:Hcausal`. -/",
+   "new": "/-- **A light-like line of degree `2` is causal**, in the sense of `bbsdef:Hcausal`: its type is not `.misner` and its degree is not `≥ 4`. It is a condition on the link, not on the direction of the line. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "for `k = 0` its part `r < 1`. -/",
+   "new": "for `k = 0` its part `r < 1`. The clauses `line_eq` and `vertex_eq` say what `ℓ` and `p` are; the others are assertions on them. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "/-- `ℓ 0`: future BTZ-like, causal -/",
+   "new": "/-- `ℓ 0`: future BTZ-like, so space-like, and causal in the sense of `IsCausalLine` -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean",
+   "old": "**The part that is taken away is far from the past of the interaction**",
+   "new": "**The part that is taken away does not meet the past of the interaction**"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BBS/PhotonPairHole.lean",
+   "old": "with the same part taken away (compiled in the audit, not stated here): the curve",
+   "new": "with the same part taken away (`PhotonTriangle.three_lines`, in `GX.BBS.PhotonThreeLines`): the curve"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT-2.json",
+   "old": "PhotonPairHole.lean SCOPE (b): « compiled in the audit, not stated here » can now point to GX.BBS.PhotonThreeLines.",
+   "new": "PhotonPairHole.lean SCOPE (b): « compiled in the audit, not stated here » (AUDIT-2, lean_edits: it now points to GX.BBS.PhotonThreeLines)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT-2.json",
+   "old": "a circle of type .lightlike false false 2 is a causal line.",
+   "new": "a circle of type .lightlike false false 2 is a causal line in the sense of bbsdef:Hcausal: neither Misner nor of degree ≥ 4, a condition on the link and not on the direction of the line; the BTZ-like line, which is space-like, is causal in the same sense."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT.json",
+   "old": "no extension with a closed curve is stated (ThreeLinesCCC.exists_extension applies: AUDIT-1, probe).",
+   "new": "no extension with a closed curve is stated in this file; one is in PhotonThreeLines.lean (PhotonTriangle.three_lines, REPORT-2)."
+  },
+  {
+   "file": "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT.json",
+   "old": "with F = GX.BTZExtension.cut and the point [v₀, 2] (AUDIT-1, probe, compiled).",
+   "new": "with F = GX.BTZExtension.cut and the point [v₀, 2]: PhotonThreeLines.lean (REPORT-2)."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/PhotonThreeLines.lean": {
+   "before": "ca55c68e3be0cf5f26ec2c7a178ab8ee09e1bce399e17c7ed0d29ab8b6d9649f",
+   "after": "0f9d159cd71df8a6d857d169000b734081166fd19fd8a88417550747b8b3015c"
+  },
+  "lean-gx/scaffold/GXScaffold/BBS/PhotonPairHole.lean": {
+   "before": "6bd6053c2c076c1fb541e6166118fad4ec14c38ef9169d75db448e5628c2b529",
+   "after": "a3ba85d44194245ed4a8857ae2944da05ca080a5cae651a2d6195131833d5b82"
+  },
+  "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT-2.json": {
+   "before": "4d80e53fdc71ad8e88b4d3a2e55be29f31119656ad4e747797bcaa521e569531",
+   "after": "f3e4da9299e273dfd3b48a96aecf43d061c5feb623a724beda079b8aaa5a418a"
+  },
+  "lean-gx/campaign/T-bbs-photon-pair-hole/REPORT.json": {
+   "before": "d5575246b867eddca7c49327ad737ada2b2636d1152ab67331116e3ce8bc03cc",
+   "after": "dc2e2757ed90e031bcb6a4acb40e1876c8df6829d126b13a4d67ac7dd4046af5"
+  }
+ },
+ "master_text": {
+  "order": "AUDIT-1's edits are applied. lean_edits, report_edits; the lists of T-bbs-ads-photon-glue/AUDIT-1.json; then the lists below. They replace 2_curation, 2b_all_answers, 4_strict_docstrings, 6_roadmap, 7_notes, 8_register_optional of AUDIT-1 of this target, none of which is to be applied. The other order of the two targets works too: no pair of one is in a pair of the other. Graduate PhotonPairHole.lean first, then PhotonThreeLines.lean. No label certified, no DEC row.",
+  "2_curation": [
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": ", not its spacetime. Missing: that spacetime (T-bbs-photon-pair-hole), and the word « positive », which is OQ-179",
+    "new": "; so are a spacetime in which the two particles collide, with these three lines (GX.PhotonPair.PhotonTriangle.collision, GX/BBS/PhotonPairHole.lean), and an extension of it beyond a part of the BTZ-like line, with the three lines, all causal, and a closed time-like curve (GX.PhotonPair.PhotonTriangle.three_lines, GX/BBS/PhotonThreeLines.lean), neither claimed to be Matschull's. Missing, for the light-like pair: the word « positive », which is OQ-179 (its two lines are IsPositiveGlue and not IsPositive). Missing, for both pairs: that one of these spacetimes is Matschull's, and that the closed curve, owed to the BTZ-like line and not to the particles, is the « big CCC » of l.1401",
+    "count": 1
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "The massive pair is proved, the light-like pair is not, and the sentence",
+    "new": "A spacetime with the three lines, all causal, and a closed time-like curve is built for the massive pair and for the light-like one (GX.PhotonPair.PhotonTriangle.three_lines, GX/BBS/PhotonThreeLines.lean), « positive » being for the second OQ-179; neither is claimed to be of [matschull], and the sentence",
+    "count": 1
+   },
+   {
+    "file": "papers/bbs/certificate/curation.toml",
+    "old": "(GX.BTZExtension.three_lines; GX/BBS/ThreeLinesCCC.lean). This curve is owed",
+    "new": "(GX.BTZExtension.three_lines; GX/BBS/ThreeLinesCCC.lean). The same for two light-like particles that collide (GX.PhotonPair.PhotonTriangle.collision, GX.PhotonPair.PhotonTriangle.three_lines; GX/BBS/PhotonPairHole.lean, GX/BBS/PhotonThreeLines.lean). In both cases this curve is owed",
+    "count": 1
+   }
+  ],
+  "2_note": "blocked_on, notes, and the first finding of the row. The two files are not to be added to extra_lean_files: the row stays open and unmarked. T-bbs-photon-pair-hole leaves blocked_on, so it can be set done.",
+  "what_the_row_still_misses": "For the light-like pair, with OQ-212 answered NO: (1) the word « positive »: its two lines are IsPositiveGlue and not IsPositive, so YES to OQ-179 makes it true and NO makes it false; (2) that « these spacetimes » are one of ours: nothing is proved of [matschull]; (3) the correction of « these examples » (first finding of the row), the author's. That the closed curve is the « big CCC due to a more global phenomenon » of l.1401 is a reading and is not claimed. (2), (3) and this reading are missing for the massive pair too. No spacetime with the three lines and a closed time-like curve is left to build.",
+  "2b_all_answers": [
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": ", not its spacetime. Missing: that spacetime (T-bbs-photon-pair-hole), and the word « positive », which is OQ-179",
+    "new": "; so are a spacetime in which the two particles collide, with these three lines (GX.PhotonPair.PhotonTriangle.collision, GX/BBS/PhotonPairHole.lean), and an extension of it beyond a part of the BTZ-like line, with the three lines, all causal, and a closed time-like curve (GX.PhotonPair.PhotonTriangle.three_lines, GX/BBS/PhotonThreeLines.lean), neither claimed to be Matschull's. Missing, for the light-like pair: the word « positive », which is OQ-179 (its two lines are IsPositiveGlue and not IsPositive). Missing, for both pairs: that one of these spacetimes is Matschull's, and that the closed curve, owed to the BTZ-like line and not to the particles, is the « big CCC » of l.1401",
+    "count": 4
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "this one waits for the pair of light-like particles; for two massive ones GX.BTZExtension.three_lines has the three singular lines and a closed time-like curve, and is not claimed to be a spacetime of [matschull].",
+    "new": "this one waits: GX.BTZExtension.three_lines, for two massive particles, and GX.PhotonPair.PhotonTriangle.three_lines, for two light-like ones, have the three singular lines, all causal, and a closed time-like curve, and are not claimed to be spacetimes of [matschull]; for the light-like ones the word « positive » is the question of OQ-179.",
+    "count": 1
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "For two massive particles GX.BTZExtension.three_lines has the three lines and a closed time-like curve, by an extension beyond the third, and is not claimed to be one of them.",
+    "new": "For two massive particles GX.BTZExtension.three_lines, and for two light-like ones GX.PhotonPair.PhotonTriangle.three_lines, have the three lines and a closed time-like curve, by an extension beyond the third, and are not claimed to be among them.",
+    "count": 2
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/ALL.json",
+    "old": "GX.BTZExtension.three_lines (GX/BBS/ThreeLinesCCC.lean) is a spacetime with the three lines, for two massive particles, and a closed time-like curve, not claimed to be his.",
+    "new": "GX.BTZExtension.three_lines (GX/BBS/ThreeLinesCCC.lean), for two massive particles, and GX.PhotonPair.PhotonTriangle.three_lines (GX/BBS/PhotonThreeLines.lean), for two light-like ones, are spacetimes with the three lines and a closed time-like curve, not claimed to be his.",
+    "count": 2
+   }
+  ],
+  "2b_note": "To be applied with 2_curation, or apply_all.py refuses. The second auditor's old string has 4 copies in ALL.json too, which his 2_curation_note says.",
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.BBS.PhotonPair",
+    "line": "import GX.BBS.PhotonPairHole"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.BBS.PhotonPairHole",
+    "line": "import GX.BBS.PhotonThreeLines"
+   }
+  ],
+  "3_note": "« after » is a whole line. In PhotonThreeLines.lean the import becomes GX.BBS.PhotonPairHole.",
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BBS/PhotonPair.lean",
+    "old": "* **(b) Not here**: that `ℍ²₋(Σ)` is a disc, the circle of photons through `v₁`, `v₂` and its holonomy, the spacetime `e(Σ)` (T-bbs-photon-pair-hole). By hand: `ℍ²₋(Σ)` is two half-planes glued along `]v₁, v₂[`, a whole `ℍ²`. So from its side",
+    "new": "* **(b) Not here, but in `GX.BBS.PhotonPairHole`**: that `ℍ²₋(Σ)` is a disc, the hole, the circle of photons through `v₁`, `v₂`, the spacetime `e(Σ)` (`PhotonTriangle.whole_plane`, `hole`, `collision`); and in `GX.BBS.PhotonThreeLines` an extension of it with a closed time-like curve (`PhotonTriangle.three_lines`). `ℍ²₋(Σ)` is two half-planes glued along `]v₁, v₂[`, a whole `ℍ²`. So from its side",
+    "count": 1
+   },
+   {
+    "file": "lean-gx/GX/BBS/ThreeLinesCCC.lean",
+    "old": "* **(b) The light-like pair is not here.** An HS-sphere for it is in `GX.BBS.PhotonPair` (`GX.PhotonPair.PhotonTriangle.sphere`); the spacetime with its lines is to be built, `exists_extension` would apply to it, and « positive » is then OQ-179.",
+    "new": "* **(b) The light-like pair is not here.** It is in `GX.BBS.PhotonThreeLines` (`GX.PhotonPair.PhotonTriangle.three_lines`), by `exists_extension`; its HS-sphere is in `GX.BBS.PhotonPair`, its collision in `GX.BBS.PhotonPairHole`. « Positive » is there OQ-179.",
+    "count": 1
+   },
+   {
+    "file": "lean-gx/GX/BBS/ThreeLinesCCC.lean",
+    "old": "the third is future BTZ-like, and the three are causal (`IsCausalLine`).",
+    "new": "the third is future BTZ-like, and the three are causal (`IsCausalLine`: the word of `bbsdef:Hcausal`, a condition on the link, neither Misner nor of degree `≥ 4`; the BTZ-like line is space-like, and causal in this sense).",
+    "count": 1
+   }
+  ],
+  "5_kb": [
+   {
+    "title": "A whole ℍ² in the double of a triangle, a hole without the hypothesis « not onto », and the past of the vertex as a chart: GX.PhotonPair.PhotonTriangle",
+    "body": "GX/BBS/PhotonPairHole.lean. (1) To show that a region of the double of a triangle is a whole ℍ², look at one side chart: if the half-plane beyond a side is in the triangle (half_plane), the side chart across it maps the region onto ℍ²₋ (hypChart, isIso_hypChart); its inverse is injective on the closed disc (injOn_closure) and gives the hyperbolic-side pair with D = id (circ_pair). (2) Then GX.BlackHole.Example fails for every choice (neg_example): the hole comes from GX.Thierry.thierry with sTwo = ∅, then situations_described. (3) A chart of an HS-surface with time-like values lifts to a cone chart into X_κ for any lifted structure: normalise by the mass −Q of the lift, which does not depend on the chart (exists_mass, lift_near, exists_past_chart). (4) TRAP: e(ℍ²₋) is the past of p₀ in the part x₀ > −1 only (GX.kE); in the quadric AdS₃ the past of a point is everything. (5) GX.BTZExtension.exists_extension takes any e(Σ) with a future BTZ-like ray: cut, isClosed_cut and isConnected_compl_rayFrom do not depend on the triangle."
+   },
+   {
+    "title": "« Causal » for a singular line is a condition on its link, not its direction: GX.GammaLinkCircle.IsCausalLine",
+    "body": "IsCausalLine is bbsdef:Hcausal: the suspension of the link has no singularity of degree ≥ 4 and no closed causal curve; by isCausalLine_iff, the type is neither .misner nor of degree ≥ 4. So a BTZ-like line, which is space-like, is causal (btz_isCausalLine), as a time-like line and a light-like line of degree 2 are (GX.PhotonPair.isCausalLine_of_lightlike). In a docstring that says « all causal », say so. It does not exclude closed causal curves of the spacetime: GX.BTZExtension.three_lines, GX.PhotonPair.PhotonTriangle.three_lines. In these two theorems only the clause on the lines over v₁, v₂ depends on the triangle; a third use should take their link type as a parameter instead of repeating the 80 lines."
+   }
+  ],
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "and e(Σ) at κ = −1 has an interaction with two light-like singular lines in its past and a future BTZ-like line\"",
+    "new": "e(Σ) at κ = −1 has an interaction with two light-like singular lines in its causal past and a space-like line of future BTZ-like type, and e(Σ) without a part of this line embeds in a connected singular AdS spacetime with these three singular lines, all causal, and a closed time-like curve\"",
+    "count": 1
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "waits on OQ-212. To be made ready when the sphere is audited.",
+    "new": "waits on OQ-212. Result (2026-12-29), for every PhotonTriangle T, namespace GX.PhotonPair. GX/BBS/PhotonPairHole.lean. whole_plane: the only hyperbolic region H is regular, an open disc, and one chart of the atlas maps it onto the whole of ℍ²₋. hole: HolePicture with sign false, one de Sitter region, an open disc with v₀ as only BTZ-like point, bounded by the circle of photons, which goes through v₁ and v₂; from the side of H this circle develops onto ℝP̃¹, so GX.BlackHole.Example fails for every choice. momentum: two parabolic momenta, their product a boost of rapidity 2ℓ. collision: e(Σ) has an interaction x and three singular half-lines and nothing else singular; at κ = −1 two light-like ones in J⁻(x) ∖ I⁻(x) (IsPositiveGlue and not IsPositive), one of future BTZ-like type, space-like; I⁺(x) = ∅, J⁺(x) = {x}; for every κ no closed causal curve in the regular part. Instance pair_hole. GX/BBS/PhotonThreeLines.lean, three_lines: e(Σ) less {[v₀, r] : r ≥ 1} embeds isometrically in a connected singular AdS spacetime N; the singular set of N is an interaction and three disjoint lines, two light-like of degree 2 with the two signs and one future BTZ-like, all causal in the sense of bbsdef:Hcausal; no closed causal curve without singular point stays in the image, and there is a closed time-like curve off it, in the future of a regular point of it. Instance pair_three_lines. The curve is owed to the BTZ-like line (GX.BTZExtension.exists_extension), not to the particles. No horizon is defined; nothing is claimed of Matschull's spacetimes. No label marked, no row closed.",
+    "count": 1
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "they do not close this row.\"",
+    "new": "they do not close this row. Done 2026-12-29: GX.PhotonPair.PhotonTriangle.collision and three_lines (GX/BBS/PhotonPairHole.lean, GX/BBS/PhotonThreeLines.lean) are for the light-like pair what GX.GottHole.HoleTriangle.collision and GX.BTZExtension.three_lines are for the massive one. No spacetime with the three lines is left to build; with NO to OQ-212 the row still lacks the word « positive » for the light-like pair (OQ-179), that one of these spacetimes is Matschull's, and the correction of « these examples ».\"",
+    "count": 1
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Not proved: the light-like pair; that the extension is the one of [matschull]",
+    "new": "Not proved there: the light-like pair (done since, GX.PhotonPair.PhotonTriangle.three_lines); that the extension is the one of [matschull]",
+    "count": 1
+   }
+  ],
+  "6_note": "The target can then be set done. The optional next target of AUDIT-1 (6_note there) is done by this file.",
+  "7_notes": [
+   {
+    "file": "papers/bbs/NOTES-3+1.md",
+    "old": "the spacetime, T-bbs-photon-pair-hole, is not.)*",
+    "new": "and so are the spacetime with the three lines, `GX.PhotonPair.PhotonTriangle.collision`, and its extension with a closed time-like curve, `GX.PhotonPair.PhotonTriangle.three_lines`, by the Misner extension beyond a part of the BTZ-like line and not by the handle.)*",
+    "count": 1
+   }
+  ],
+  "8_register_optional": [
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "Proved here, for two massive particles: a spacetime with the three lines and a closed time-like curve, by such an extension, GX.BTZExtension.three_lines. It is not claimed to be his, and the curve is owed",
+    "new": "Proved here, for two massive particles and for two light-like ones: a spacetime with the three lines, all causal, and a closed time-like curve, by such an extension, GX.BTZExtension.three_lines and GX.PhotonPair.PhotonTriangle.three_lines. Neither is claimed to be his, and the curve is owed",
+    "count": 1
+   },
+   {
+    "file": "registers/DECISIONS.md",
+    "old": "NO: it stays open; the spacetime of a pair of light-like particles is to be built too, its sphere being proved, one proof more, « positive » being there OQ-179, and « these examples » is to be corrected.",
+    "new": "NO: it stays open; that one of these spacetimes is his is not proved, « positive » is for two light-like particles OQ-179, and « these examples » is to be corrected.",
+    "count": 1
+   },
+   {
+    "file": "lean-gx/campaign/T-bbs-all-answers/QUESTIONS.md",
+    "old": "For two massive particles we have built a spacetime with the three lines and a closed time-like curve, by an extension beyond the BTZ-like line; it is not claimed to be Matschull's. The light-like pair takes one proof more, a sphere for it being built, and YES to OQ-179.",
+    "new": "For two massive particles, and for two light-like ones, we have built a spacetime with the three lines and a closed time-like curve, by an extension beyond the BTZ-like line; neither is claimed to be Matschull's. For the light-like ones the word « positive » needs YES to OQ-179.",
+    "count": 1
+   }
+  ],
+  "8_note": "Facts only: in OQ-212 the question, YES, and the recommendation do not change. In NO, « is to be built too … one proof more » is replaced by what is still not there.",
+  "check": "In a temporary copy of the hub files: the pairs of T-bbs-ads-photon-glue/AUDIT-1.json (2_curation, its 4 copies in ALL.json, 4_strict_docstrings, 6_roadmap), then all the pairs above and the edits, each old string found with its count, in the copy and in the present files. The TOML and JSON files parse. apply_all.py, rehearsed on the copy, accepts « all » (139 pairs), 212=NO, 212=YES, 179=NO 212=NO, 179=YES 212=NO. His optional dec_edits were not applied in the copy."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The edits are docstrings and hub texts; no statement and no proof is changed, and the auditor wrote no Lean."
+}

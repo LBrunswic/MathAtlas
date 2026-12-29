@@ -1,0 +1,7 @@
+---
+id: 1457
+title: A closed hyperbolic surface without cone point in Lean: GX.CocompactFuchsian.isCocompactFuchsian, an arithmetic group modulo 3, and Γ∖ℋ as a closed surface
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-cocompact-fuchsian. GX/BTZ/CocompactFuchsian.lean, namespace GX.CocompactFuchsian. (1) isCocompactFuchsian is a term of GX.BTZHolInj.IsCocompactFuchsian: the integral matrices ≡ 1 modulo 3 that preserve x² + y² − 3t² and the future; mem_arithGroup_iff for membership. By hand the surface has genus 4. (2) For every Γ with IsCocompactFuchsian: Surf h = Γ∖ℋ is compact, connected, a GX.IsTopologicalSurface, covered by ℋ (surface), and the quotients of I⁺(0) and I⁻(0) are Surf h × ℝ (exists_homeomorph_future, exists_homeomorph_past). (3) Cocompact without a theory of ternary forms: take the point of least time in the orbit and reflect. Reflections have determinant −1 and are not in Causal.Flat.isom 2: do the descent in GL₃(ℤ) on ℝ³, pass to isom 2 for the subgroup only. (4) eq_one_of_pow_eq_one is Minkowski's lemma for 3 × 3 matrices modulo 3; exists_homeomorph_of_fibres: two open quotient maps with the same fibres have homeomorphic images. (5) The orbit space of a SubMulAction: make it a def with its topology by inferInstanceAs and state the fibres once (surfMk_eq_iff); as an abbrev it is slow to unify. (6) Integral matrices: write (3 : ℤ) • A, not 3 • A, which simp turns into a product of matrices; decide +kernel is enough for products of matrices.

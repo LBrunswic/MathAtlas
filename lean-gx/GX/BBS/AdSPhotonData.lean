@@ -83,6 +83,7 @@ In `ũAdS₃`, `(θ, y)`, `r = √(1 + |y|²)`, `t = r sin θ`, and `α(y) = arc
 * **(b) The gluing.** The spacetime obtained from `D`, its singular lines, their degree and their signs (l.1425–1429) are
   not here. The links at `c` and at `c₊` of the wedge `W` removed and glued by `U_{a₂ − a₁}`, `a₁ < a₂`, with their degree and
   their signs, are in `GX.BBS.AdSPhotonLine` (`GX.GammaLinkCircle.IsPhotonLineLink.signs`); the spacetime is not built there.
+  The quotient of `closure D`, with its AdS structure off `c` and `c₊`, is in `GX.BBS.AdSPhotonSpace`.
 * **(c) The group.** That `kGroup (−1) 2` is the identity component of the isometry group of `AdS₃` is not proved
   (KappaModel, SCOPE (a)), nor that every isometry of `ũAdS₃` in the connected group is an `IsAdsLift`. The
   elements of `kGroup (−1) 2` preserve orientation and time orientation, and « isometry » is used here for their lifts. Other

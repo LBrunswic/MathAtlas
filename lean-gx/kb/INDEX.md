@@ -1456,3 +1456,7 @@ gx-specific. One fact per entry; propose one when you finish.
 | [1451](entries/1451-a-spacetime-with-a-static-causality-is-c.md) | pattern | A spacetime with a static Causality is Cauchy-maximal, compact Cauchy surface or not |
 | [1452](entries/1452-quotient-of-an-open-set-of-ads-by-one-el.md) | pattern | Quotient of an open set of ũAdS₃ by one element of a one-parameter group of isometries that shifts a function |
 | [1453](entries/1453-the-polar-chart-at-a-light-like-vertex-o.md) | pattern | The polar chart at a light-like vertex of a doubled triangle, and what the hole theorem does not cover: GX.PhotonPair |
+| [1454](entries/1454-gluing-a-closed-set-to-itself-along-a-fa.md) | pattern | Gluing a closed set to itself along a face: GX.AdSPhotonSpace.IsLeafGlue, IsSlopeGlue, coverStructure |
+| [1455](entries/1455-a-whole-in-the-double-of-a-triangle-a-ho.md) | pattern | A whole ℍ² in the double of a triangle, a hole without the hypothesis « not onto », and the past of the vertex as a chart: GX.PhotonPair.PhotonTriangle |
+| [1456](entries/1456-causal-for-a-singular-line-is-a-conditio.md) | pattern | « Causal » for a singular line is a condition on its link, not its direction: GX.GammaLinkCircle.IsCausalLine |
+| [1457](entries/1457-a-closed-hyperbolic-surface-without-cone.md) | pattern | A closed hyperbolic surface without cone point in Lean: GX.CocompactFuchsian.isCocompactFuchsian, an arithmetic group modulo 3, and Γ∖ℋ as a closed surface |

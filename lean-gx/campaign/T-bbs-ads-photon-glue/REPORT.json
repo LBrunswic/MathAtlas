@@ -1,0 +1,131 @@
+{
+ "package": "lean-gx",
+ "target": "T-bbs-ads-photon-glue",
+ "files": [
+  "scaffold/GXScaffold/BBS/AdSPhotonSpace.lean"
+ ],
+ "sha256": {
+  "scaffold/GXScaffold/BBS/AdSPhotonSpace.lean": "1c855c102a422f50b8c01a305a7ea20cb0153a6063da41114bc2032043375c55"
+ },
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "research": {
+  "tex_lines": [
+   1425,
+   1428
+  ],
+  "status": "closed",
+  "marked": false,
+  "main": [
+   "GX.AdSPhotonSpace.space_printed",
+   "GX.AdSPhotonSpace.lines_printed",
+   "GX.AdSPhotonSpace.regStr_printed",
+   "GX.AdSPhotonSpace.regStr_chart",
+   "GX.AdSPhotonSpace.coe_regPart",
+   "GX.AdSPhotonSpace.space_instance"
+  ],
+  "clauses": {
+   "(a) closure D = D ∪ P_{a₁} ∪ P_{a₂} ∪ c ∪ c₊": "proved: closure_rest_eq, first clause of space_printed",
+   "(b) one class iff equal or p ∈ P_{a₁} and q = U_{a₂−a₁} p, or the reverse": "proved: space_printed; a point off P_{a₁} ∪ P_{a₂} is alone in its class",
+   "(c) class map closed and proper, T2Space, LocallyCompactSpace": "proved: space_printed",
+   "(d) c and c₊ embed as disjoint closed lines": "proved: lines_printed (parameters ℝ → ũAdS₃ → 𝒩, closed embeddings, ranges pastLine and futureLine, disjoint)",
+   "(e) SingularKStructure (−1) on the complement, singular set empty": "proved: regStr on the open set regPart = (pastLine ∪ futureLine)ᶜ (coe_regPart); regStr_printed",
+   "(e) the class map is an isomorphism on D": "proved: an embedding of structures D → 𝒩 ∖ (c ∪ c₊) (IsIsoEmbedding: an isomorphism onto its open image), regStr_printed",
+   "(e) near a class of P_{a₁} the chart is the identity on one side and U⁻¹ on the other": "proved twice: the map k on E (regStr_printed), and in any chart of the atlas, e[w] = g π(w) near p on the side a ≤ a₁ and e[w] = g π(U⁻¹ w) near U p on the side a ≥ a₂, one g for both (regStr_chart)",
+   "two different δ, or no δ": "no δ: the second piece is the whole of E. For every δ > 0, k restricted to the strip |a − a₁| < δ is an embedding, and any structure for which D and that strip embed is isomorphic to regStr by the identity (last clause of regStr_printed)"
+  },
+  "stronger_than_asked": "every light-like geodesic c with its data (IsAdsPhotonData c Q U), not only the geodesic of record",
+  "general_lemmas": "IsLeafGlue (sect. 1), coverStructure and isIso_refl_of_cover (sect. 2), IsSlopeGlue (sect. 3-4). isSlopeGlue_tachyon: the space-like data of AdSTachyonSpace.lean satisfy IsSlopeGlue. From AdSTachyonSpace.lean are used t2Space_of_isProperMap_surjective and weaklyLocallyCompactSpace_of_isProperMap_surjective; its proofs of mk_eq_mk_iff, isClosedMap_mk and isProperMap_mk were specific to adsBTZMap, so they are restated here for any homeomorphism σ (the argument is the same, in general form), as IsLeafGlue",
+  "hypotheses": [
+   {
+    "paper": "c, c₊, P₁, P₂ (l.1409-1423)",
+    "here": "carried",
+    "note": "readings of AdSPhotonData: c₊ = adsConjGeod c, P_a without c and c₊"
+   },
+   {
+    "paper": "P₁, P₂",
+    "here": "a₁ < a₂",
+    "note": "the pair is unordered; for a₁ > a₂ exchange the names, the pairs {p, U p} are the same"
+   },
+   {
+    "paper": "D containing the future of c (l.1425-1426)",
+    "here": "reading of AdSPhotonData",
+    "note": "D = adsLineRest, contains I⁻(c) and I⁺(c₊); no component contains I⁺(c) (future_not_subset)"
+   },
+   {
+    "paper": "glue the boundaries (l.1425)",
+    "here": "reading, as DEC-320 (a) for the space-like lines",
+    "note": "topological quotient of closure D, which contains the two lines"
+   },
+   {
+    "paper": "an isometry fixing every point in c and c₊ (l.1426-1427)",
+    "here": "carried",
+    "note": "U_{a₂−a₁}, lift of an element of G₋₁; space_printed, second clause"
+   }
+  ],
+  "instances": [
+   "space_instance: record geodesic, a₁ = 0, a₂ = 1: adsPhotonPt 2 on c, its conjugate on c₊ (distinct classes, on the lines); (π/2, 0) on P₀ and its image by U₁ on P₁ (distinct points, one class, off the lines); (4, 0) in D ∖ E and adsPhotonLift (0,1,2) in D ∩ E (alone in their classes, off the lines); regStr regular. isAdsPhotonData_record and one_pos meet all the hypotheses at once"
+  ],
+  "sorries": [],
+  "not_proved": [
+   "of « the resulting space is a singular AdS-spacetime, containing two singular lines » (l.1427): charts at the points of c and c₊ (so 𝒩 a 3-manifold there); a structure on all of 𝒩 with singular set c ∪ c₊; that the lines are singular (regStr does not extend); time orientation, causality",
+   "independence of a₁ at fixed a₂ − a₁, and of the choice of (Q, U) for one c",
+   "degree and names of the lines (l.1428-1429): nothing said, OQ-179 open"
+  ],
+  "consumers_need": [
+   "T-bbs-ads-photon-space (2): charts along the lines, by adsConeLift η (AdSPhotonLine.lean); the line and its neighbourhoods in 𝒩 are reached by cls_eq_iff_of_mem_L and isClosedMap_cls",
+   "T-bbs-ads-photon-space (3): the structure on 𝒩 can be regStr carried by the open inclusion regPart → 𝒩 (SingularChartStructure.carry); then sing = pastLine ∪ futureLine by regStr_printed and coe_regPart (compiled by the auditor, with its uniqueness, AUDIT-1)",
+   "the gluing of W in place of D: IsSlopeGlue asks D ∩ E = {f < a} ∪ {a + s < f}, so W is not an instance as stated; IsLeafGlue does hold for the closure of W, with the same P and U (compiled by the auditor, AUDIT-1)"
+  ],
+  "findings": [
+   "No new finding on l.1425-1427. The two known ones (AdSPhotonData): no component contains the future of c (l.1426); ũAdS₃ ∖ (P₁ ∪ P₂) without c ∪ c₊ is connected (l.1425)"
+  ],
+  "questions": [
+   "The reading « glue » = topological quotient of closure D by p ∼ U p on P₁, with c and c₊ kept, is DEC-320 (a) carried over to the light-like lines; it is to be recorded for them before the structure of 𝒩 (target T-bbs-ads-photon-space, (3))"
+  ]
+ },
+ "kb_proposals": [
+  "Gluing a closed set along two levels of a function f shifted by a homeomorphism σ (f ∘ σ = f + s): GX.AdSPhotonSpace.IsSlopeGlue gives the classes, Hausdorff, locally compact, and the two open embeddings (D by the class map, all of E by inE); no strip width δ is needed",
+  "A structure on a space covered by two open embeddings that agree on an overlap: GX.AdSPhotonSpace.coverStructure; uniqueness up to the identity: isIso_refl_of_cover",
+  "For data IsAdsPhotonData c Q U of a general light-like geodesic the slope is AdSPhotonSpace.slope c Q, with mem_leaf_iff and mem_wedge_iff; no transport from the geodesic of record is needed"
+ ],
+ "extra_decls": [
+  "GX.AdSPhotonSpace.IsLeafGlue",
+  "GX.AdSPhotonSpace.LeafQuot",
+  "GX.AdSPhotonSpace.cls",
+  "GX.AdSPhotonSpace.IsLeafGlue.cls_eq_iff",
+  "GX.AdSPhotonSpace.IsLeafGlue.isClosedMap_cls",
+  "GX.AdSPhotonSpace.IsLeafGlue.isProperMap_cls",
+  "GX.AdSPhotonSpace.IsLeafGlue.t2Space",
+  "GX.AdSPhotonSpace.IsLeafGlue.locallyCompactSpace",
+  "GX.AdSPhotonSpace.IsLeafGlue.isClosedEmbedding_cls_comp",
+  "GX.AdSPhotonSpace.coverHomeo",
+  "GX.AdSPhotonSpace.coverStructure",
+  "GX.AdSPhotonSpace.isIsoEmbedding_coverStructure",
+  "GX.AdSPhotonSpace.isIso_refl_of_cover",
+  "GX.AdSPhotonSpace.sing_eq_empty_of_cover",
+  "GX.AdSPhotonSpace.IsSlopeGlue",
+  "GX.AdSPhotonSpace.IsSlopeGlue.inD",
+  "GX.AdSPhotonSpace.IsSlopeGlue.inE",
+  "GX.AdSPhotonSpace.IsSlopeGlue.isOpenEmbedding_inD",
+  "GX.AdSPhotonSpace.IsSlopeGlue.isOpenEmbedding_inE",
+  "GX.AdSPhotonSpace.IsSlopeGlue.regStructure",
+  "GX.AdSPhotonSpace.IsSlopeGlue.isIso_regStructure",
+  "GX.AdSPhotonSpace.IsSlopeGlue.exists_chart_eq",
+  "GX.AdSPhotonSpace.isClosedEmbedding_adsNegLift",
+  "GX.AdSPhotonSpace.slope",
+  "GX.AdSPhotonSpace.slope_record",
+  "GX.AdSPhotonSpace.mem_leaf_iff",
+  "GX.AdSPhotonSpace.mem_wedge_iff",
+  "GX.AdSPhotonSpace.isSlopeGlue",
+  "GX.AdSPhotonSpace.isSlopeGlue_tachyon",
+  "GX.IsAdsLightlikeGeod.exists_param"
+ ],
+ "notes": "No row closes. No sign, no degree. Imports GX.BBS.AdSPhotonData and GX.BBS.AdSTachyonSingular (for carry and adsCover_restrictOpens_chart); no Causal import (causal_import_gate ok). A copy renamed by the graduation rules compiles under -DwarningAsError=true."
+}

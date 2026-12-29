@@ -72,7 +72,8 @@ of `Isom(𝐌³)` with `g(I⁺(0)) ⊆ I⁻(0)`: impossible, `g` keeps the futur
 * Another: `GX.LevelFour.exists_level_four_maximal`, an `𝔼₀`-manifold of the printed class (`GX/BTZ/E0Class.lean`),
   connected, globally hyperbolic, Cauchy-compact, Cauchy-maximal, with six BTZ lines and `π₁(Reg M)` not
   metabelian: the hypotheses of `hol_injective` on `M`. No marking of it is given.
-* `IsCocompactFuchsian`: the group of any closed hyperbolic surface; no Lean term (SCOPE (c)).
+* `IsCocompactFuchsian`: `GX.CocompactFuchsian.isCocompactFuchsian`, a group of integral matrices
+  (SCOPE (c)).
 
 ## SCOPE (disclosed)
 
@@ -84,11 +85,11 @@ of `Isom(𝐌³)` with `g(I⁺(0)) ⊆ I⁻(0)`: impossible, `g` keeps the futur
   that is `GX.DeformationSpace.MarkedMfd.IsIso.image_line`.
 * (b) The BTZ line of `N` is a hypothesis, as in the paper (`s` lines in both); it is not deduced
   from that of `M`.
-* (c) `hol_not_injective_of_cocompact` is for every `Γ` with `IsCocompactFuchsian Γ`. That such a `Γ`
-  exists is classical and is not in the library nor in mathlib. An arithmetic one would do: the
-  integral automorphisms of `x² + y² − 3t²` congruent to `1` modulo 5, in the identity component; its
-  cocompactness needs the reduction of ternary forms. That `P` and `Q` are homeomorphic to `Σ × ℝ`,
-  `Σ = Γ∖ℋ`, is by hand: `(s, x) ↦ ± s x` on `ℝ₊* × ℋ` is equivariant.
+* (c) `hol_not_injective_of_cocompact` is for every `Γ` with `IsCocompactFuchsian Γ`. One such `Γ`
+  is in `GX/BTZ/CocompactFuchsian.lean`, not imported: the integral matrices that preserve
+  `x² + y² − 3t²` and the future and are `1` modulo 3; `GX.CocompactFuchsian.hol_not_injective` is this
+  theorem for it, without hypothesis. There too, for every such `Γ`: `P` and `Q` are homeomorphic to
+  `Σ × ℝ`, `Σ = Γ∖ℋ` a closed connected surface. That `Σ` is orientable, and its genus, are by hand.
 * (d) `no_isLocalIsometry_future_past` and `same_hol_no_isE0Mor` need no hypothesis on `Γ` besides
   the quotients; the trivial group satisfies them.
 * (e) For `s = 0` the Lean refutes the injectivity of the map of the proof (l.1652–1655). L.1648 names
