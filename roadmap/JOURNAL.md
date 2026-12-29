@@ -3425,3 +3425,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - roadmap-planner: N76 of papers/bbs/NOTES-3+1.md. Of the 14 open rows of bbs one can close without an answer, bbsdef:hs_surface_interaction_singular_line (certified by both answers to OQ-179), after T-bbs-positive-relative and a second opinion. No theorem serves both answers for the others: with NO to its second question both sentences of OQ-211 are false as printed. [cpt] was read and compared for OQ-216: bbsthm:converse is out of reach, and its uniqueness needs « not only two singular points » (by hand).
 - btz: two rows one step away, T-btz-isom-strong-family and T-btz-sing-submanifold; a cited theorem to remove, T-btz-countable-lines. benzecri: five rows wait on readings of OQ-160 (f) only.
 - next: (active) T-bbs-positive-relative, T-btz-isom-strong-family, T-btz-sing-submanifold, T-bz-c3-contact-nd; opinions on OQ-160 (f)
+
+## 2026-12-29 05:28 · wave of 3 · T-bbs-positive-relative, T-btz-isom-strong-family, T-btz-sing-submanifold
+- bbsdef:hs_surface_interaction_singular_line marked, relative to the sign of l.896-921, which the row says first is certified nowhere: DEC-354; two severe audits, both A on that condition. OQ-179 stays open with nine rows, and cites l.1505. Closure of bbs **55 of 68**.
+- btzprop:isom_strong and btzcor:manifold_smooth_manifold_singular marked for every angle: DEC-355 (definitions); two audits, A and A. Closure of btz **8 of 53**. Gaps of the printed proofs recorded.
+- in progress: five rows of benzecri (OQ-160 (f)), two readers A; the final texts.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: b7298215
