@@ -3538,3 +3538,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: d44021cd
+
+## 2026-12-29 14:02 · T-btz-cauchy-step2-surface, T-btz-cauchy-step2-max, T-btz-cauchy-conservation, T-btz-surj-peripheral
+- btzthm:BTZ_Cauchy-completness (l.1582) and its copy l.339 marked, for every E_{≥0}-manifold (DEC-369); two independent readers, both A. Closure of btz **45 of 53**; bbs 55 of 68.
+- step 1 for l.1250: the surface group; l.1167 false as printed for the equivalence under Isom₀, theorems for s ≥ 1, a finding on btzprop:mr_mr; OQ-224 completed.
+- proved, in audit: T-btz-surj-fill-cauchy (step 6), and a draft of step 7: a connected Cauchy-compact E₀-manifold with six BTZ lines. In progress: T-btz-surj-signed-count (step 8).
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 957fa15b
