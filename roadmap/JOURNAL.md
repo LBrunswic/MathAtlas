@@ -3593,3 +3593,8 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 98b45c41
+
+## 2026-12-29 18:20 · plan (seventieth of bbs), and a wave of 3 started
+- no ledger row can close without the author. Four targets ready, each a sentence of bbs § 3.7 or of the 3+1 notes with no theorem in Lean: T-bbs-ads-wedge-glue-quotient (l.1349–1355, l.1450–1453), T-bbs-ads-tachyon-spacelike-wedge (l.1262–1271), T-bbs-ads-tachyon-cut (l.1278–1293), T-3p1-theorem-g-hole (N5's table). The first two and the last are started.
+- not dispatched: gx (OQ-92, OQ-105 the author's; no proof written for s ≥ 5), benzecri (Chapter 4 needs a ruling), the vertex questions (no row needs them).
+- waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
