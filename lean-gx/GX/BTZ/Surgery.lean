@@ -25,6 +25,7 @@ and DEC-116 (d):
 
 * **`brunswic2021cauchy:lem:surface_causal`** (Lemma 2.7) — **closed**, 0 `sorry` (pointwise):
   `GX.E0Surgery.lem_surface_causal`; the printed identity is `GX.E0Surgery.graphQuad_eq`.
+  It is **`btzlem:surface_causal`** of `papers/btz` too, `Σ` spacelike piece by piece (DEC-357).
 * **`brunswic2021cauchy:lem:curve_extension`** (Lemma 2.6, both items) — **closed**, 0 `sorry`
   (finding: the two printed proofs are swapped). (ii) `GX.E0Surgery.lem_curve_extension_ii_complete`
   (spacelike, complete, `C^n`, positive, periodic, `+∞` at the axis). (i)

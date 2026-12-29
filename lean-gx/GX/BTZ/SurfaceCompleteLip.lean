@@ -47,12 +47,12 @@ the topology of the pulled length is finer than that of the strip
 | « piecewise smooth » | ⚠ weakened: none; not even continuity of `g` is assumed (it follows from that of the development) |
 | « spacelike » | ⚠ read: `Causal.Flat.SpacelikeDevelopment (graphDev g R)` — locally an embedded spacelike Lipschitz hypersurface of `𝐌³` (Barbot's notion, OQ-152 (b)); **this hypothesis is never satisfied for `R > 0`**: the closed strip includes the rim `r = R` and a `SpacelikeDevelopment` has no boundary (`GX.E0Surgery.spacelikeDevelopment_graphDev_iff`, strict `GX.BTZ.C1SpacelikeDev`), so this theorem is vacuous (SCOPE) |
 | « complete » | ✓ read as in the strict row: `CompleteSpace (Causal.Flat.PulledLength (graphDev g R))` |
-| `𝔼_{≥0}`-manifolds (the paper's scope) | ⚠ `𝔼₀` only (T-btz-scope) |
+| the graph is in `𝔼₀` (l.781) | ✓ as printed |
 
 ## SCOPE (disclosed)
 
 * Item (ii) only; item (i) is the strict `lem_surface_complete_one`.
-* The row stays `partial` on T-btz-scope (`𝔼₀` only) and on the reading of « spacelike ».
+* The row stays `partial` (T-btz-e0-graph-complete).
 * **Vacuous (T-btz-c1-spacelike-development, 2026-11-28).** `SpacelikeDevelopment (graphDev g R)
   ↔ R ≤ 0` (`GX.E0Surgery.spacelikeDevelopment_graphDev_iff`, with
   `lem_surface_complete_two_lip_hyp_false`): the closed strip's rim is a boundary. So

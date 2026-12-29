@@ -1,0 +1,183 @@
+{
+ "target": "T-btz-e0-graph-complete",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "Both rows: A, DELEGABLE. The Lean statements are the printed ones for a graph in E₀, under readings that are definitional and that the text itself supports. No proof is missing and no question goes to the author. Three results were compiled here to settle the readings: item 1 with the bound asked only inside the pieces; the length of Σ* gives exactly the topology of the graph; item 2 is false if « spacelike » leaves out the edges of the pieces and « complete » is the convergence of Cauchy sequences for the length. The findings are minor: one new slip in the printed proof of item 2, and precisions of wording.",
+ "file_sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean": "40c7429cf31d0268229fcf6e22a5f711b5866eda3eca273a9bec427c71589442"
+ },
+ "own_statement": {
+  "btzlem:surface_complete": "𝔻_R* = {0 < r ≤ R} (l.680–681). τ : 𝔻_R* → R continuous, 𝔻_R* a union of closed pieces, finitely many near each point, τ smooth on each piece up to its edge. δ = 1 − 2 τ_r − (τ_θ/r)². Σ* = graph of τ in reg(E₀), with ds₀² = −2dτdr + dr² + r²dθ² (l.268). 1. If for one C > 0, δ ≥ C²/r² at every point where the two partial derivatives make sense, then the tangent vectors of each piece are space-like and Σ*, with the infimum of the lengths of its curves, is a complete metric space. 2. If Σ* is spacelike and complete, then for every A there is ρ > 0 with τ(r,θ) ≥ A for all r < ρ and all θ.",
+  "btzlem:curve_extension": "For R > 0 and a smooth 2π-periodic τ^R > 0: (i) a continuous τ ≥ 0 on r ≤ R, smooth by pieces, τ(R,·) = τ^R, with a compact spacelike graph, axis included; (ii) τ ≥ 0 on 0 < r ≤ R, smooth by pieces, τ(R,·) = τ^R, with a spacelike complete graph. The spear S is named and used in neither item; the proof gives graphs that are in it."
+ },
+ "labels": [
+  {
+   "label": "btzlem:surface_complete",
+   "line": 781,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Anchors: surface_complete_one, surface_complete_two, with delta_pos_of_le (the given pieces are spacelike, not only some pieces) and continuous_toSubtype_graphE0. Compared clause by clause: domain 0 < r ≤ R, rim included; R > 0; any graph periodic in θ; the graph is graphE0 g R, a subset of e0Open, the copy of E₀ in the model space, not the strip; its length is that of the Lipschitz paths of the graph itself in the flat charts of reg(E₀), so in the printed metric (minkQ_fderiv_graph, pathLength_toSigma); C > 0 is one constant, chosen before the points; the limit is uniform in θ. Hypotheses are met by creaseFun_instance, with creases. The hypothesis of item 2 is « there are pieces », so it is implied by the printed one; the conclusion of item 1 holds for the given pieces by delta_pos_of_le.",
+   "missing": null
+  },
+  {
+   "label": "btzlem:curve_extension",
+   "line": 704,
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Anchor: curve_extension. Both items, for every class C^n, n ≥ 1, n = ∞ included, in the hypothesis and in the conclusion. (i) τ continuous on the plane, constant for r ≤ R/2, C^n for r ≥ R/2 and across a neighbourhood of that closed piece, positive, spacelike by pieces, the height strictly increasing along ≤ through the axis, graph compact and in the spear. (ii) one C^n function on r > 0, positive, δ > 0, graph complete (the graph, not the strip) and in the spear. The rim value is exact. The hypothesis is met by 2 + sin θ.",
+   "missing": null
+  }
+ ],
+ "readings": [
+  {
+   "row": "btzlem:surface_complete, btzlem:curve_extension",
+   "word": "piecewise smooth",
+   "text": "Not defined. L.749 has Σ « a piecewise smooth (possibly with boundary) submanifold », l.750 « each smooth domain of τ_Σ ».",
+   "choice": "IsPiecewiseC1: closed pieces, locally finite away from the axis, on each of which τ_Σ is a function that is C¹ near the piece. So τ_Σ is continuous. Infinitely many pieces may accumulate at the axis. C¹ is less than smooth, so the lemma is stronger.",
+   "other_sides": [
+    "(1) τ_Σ smooth in open pieces, with no bound of its derivatives at their edges. Not covered. For pieces bounded by C¹ arcs, locally finite, τ_Σ continuous, both items hold, by hand (for item 2, « spacelike » including the edges or completeness taken in the sense of l.797): −2dτdr + dr² + r²dθ² ≥ C²dr²/r² passes to chords, and short radial segments followed by almost every circle connect near points. Against this reading: the printed proof, l.808–817, uses the supremum of |∂τ_Σ/∂θ| over an annulus and takes it finite; that is what C¹ up to the edge gives.",
+    "(2) τ_Σ smooth off a closed set of measure zero, or pieces not locally finite. Item 1 is then false, by hand: τ = 1/r + κ c(r), c the Cantor function rescaled to [R/2, R], κ large. τ has no finite derivative ∂_r on the Cantor set, δ = 1 + 2/r² elsewhere, and the graph has two points of one ray, one in the chronological future of the other.",
+    "(3) τ_Σ not continuous across an edge. Item 1 is then false, by hand: τ = 1/r for r ≤ R/2 and 1/r + 1 for r > R/2; δ = 1 + 2/r² off the circle, and the points (R/2 + 1/n, 0) are a Cauchy sequence without limit in Σ*.",
+    "(4) derivatives that extend continuously to the closed piece, without a C¹ function near it (a piece with an inward cusp, where Whitney's condition fails). For pieces bounded by finitely many smooth arcs near each point it is covered after the pieces are cut, by hand; the class does not depend on which pieces are given."
+   ]
+  },
+  {
+   "row": "both",
+   "word": "spacelike, for a graph with creases",
+   "text": "L.227: « all tangent vectors are spacelike », for a smooth surface. L.750: δ > 0 on each smooth domain.",
+   "choice": "δ > 0 at each point of each piece, its edge and the rim included, with the derivative of that piece; the same as its tangent vectors being space-like (delta_pos_iff_spacelike). The same choice as for btzlem:surface_causal.",
+   "other_sides": [
+    "The edges left out. In item 1 the conclusion is then weaker and follows. Item 2 is false with « complete » as Cauchy sequences for the length, a theorem compiled here (nullRay_counterexample): τ = (r cos θ)/2, C^∞, has δ = (1 − cos θ)(3 − cos θ)/4, positive off the ray θ = 0 and zero on it, its length is complete, and τ → 0 at the axis; cut 𝔻_R* along that ray. There the length is not a distance: the ray has length zero. If completeness is said by curves, as at l.797, the ray is a curve of finite length without end, the graph is not complete, and item 2 holds in this case.",
+    "Acausal: the equivalence of l.749–752 is false with it (audit of T-btz-e0-six-rows)."
+   ]
+  },
+  {
+   "row": "both",
+   "word": "complete",
+   "text": "L.227: « metrically complete », for the induced Riemannian metric.",
+   "choice": "CompleteSpace of the infimum of the lengths of the Lipschitz paths of Σ*, rim included. With continuous_toSubtype_graphE0 and continuous_toSubtype_symm_graphE0 (compiled here) the length gives exactly the topology of the graph. In agreement with DEC-31 (AUTHOR).",
+   "other_sides": [
+    "Geodesically complete, or with the disc open at r = R. Item 1 is then false, by hand: for τ = 1/r, δ = 1 + 2/r² and the radial curves reach the rim after a finite length.",
+    "« A finite length curve is extendible » (l.797): the same as the choice for a length that gives the topology, by hand: join the terms of a fast Cauchy sequence by short paths.",
+    "Curves C¹ by pieces instead of Lipschitz: the infimum is not smaller. For the pieces of (1) the two give the same topology and the same complete graphs, by hand; not in Lean.",
+    "The strip ]0, R] × R, the universal cover of Σ*, as DEC-117 accepts for gx: equivalent, a theorem (completeSpace_graphE0_iff)."
+   ]
+  },
+  {
+   "row": "btzlem:surface_complete, item 1",
+   "word": "wherever this expression is well defined",
+   "text": "L.787; not said where.",
+   "choice": "At the points 0 < r < R where τ_Σ is differentiable.",
+   "other_sides": [
+    "Where the two partial derivatives exist, or at the rim too: the hypothesis asks more, so the Lean implies this form.",
+    "Only in the interiors of the pieces, the « smooth domains » of l.750: the hypothesis asks less. Item 1 holds in this form too, a theorem compiled here (surface_complete_one_interior). So nothing depends on this choice."
+   ]
+  },
+  {
+   "row": "btzlem:curve_extension, item (i)",
+   "word": "spacelike at the centre",
+   "text": "The metric of l.268 is not defined at r = 0.",
+   "choice": "The height above the graph increases strictly along ≤, axis included (IsSpacelikeDiscGraph), beside δ > 0 for r > 0.",
+   "other_sides": [
+    "Nothing asked at the centre: follows. A condition for the limits of the cones at the axis: holds, by hand, since τ_Σ is constant for r ≤ R/2, where the metric of the graph is dr² + r²dθ²."
+   ]
+  },
+  {
+   "row": "btzlem:curve_extension",
+   "word": "Let S be a spear",
+   "text": "S occurs in neither item.",
+   "choice": "The inclusion of the two graphs in the spear of vertex −2R is proved in addition: τ − r/2 ≥ −2R.",
+   "other_sides": [
+    "« In the shaft », τ ≥ −3R/2: follows from τ > 0. Vertex −R/2, as l.725 and the boundary τ ≥ 0 of l.617 suggest: τ − r/2 ≥ −R/2 also follows from τ > 0 and r ≤ R. So the choice of the vertex has no effect."
+   ]
+  }
+ ],
+ "dec_row_draft": "| DEC-NNN | DATE | btz § 2.1, btzlem:surface_complete (l.781–791) and btzlem:curve_extension (l.704–710), printed for graphs in E₀, after T-btz-e0-graph-complete (GX/BTZ/GraphComplete.lean); DEC-31 and DEC-117 are kept, and so is the sense of « spacelike » of the row of btzlem:surface_causal: (a) « piecewise smooth » is not defined in the text: a fact. The choice, definitional, is closed pieces, finitely many near each point of 0 < r ≤ R, on each of which τ_Σ is a function that is C¹ near the piece. For it: l.808–817 take the supremum of |∂τ_Σ/∂θ| over an annulus for finite. The other side: smooth in the open pieces, with derivatives that may be unbounded at the edges; the Lean does not cover it, and by hand the lemma holds for it when the edges are C¹ arcs; with pieces that are not locally finite, or a τ_Σ that is not continuous, item 1 is false, by hand; (b) l.227 defines spacelike for a smooth surface: a fact. The choice is δ > 0 at each point of each piece, its edge included. The other side, the edges left out: item 2 is then false if « complete » is said by Cauchy sequences, for τ = (r cos θ)/2 cut along θ = 0, a theorem (GX.E0Surgery.nullRay_counterexample); (c) « complete » is « metrically complete » of l.227, for the infimum of the lengths of the Lipschitz curves of Σ*, the rim r = R (l.681) included. The other side: geodesically complete, or the disc without its rim; item 1 is then false for τ = 1/r, by hand; (d) « wherever this expression is well defined » is where τ_Σ is differentiable and 0 < r < R; item 1 holds too if the bound is asked only in the interiors of the pieces, a theorem (GX.E0Surgery.surface_complete_one_interior); (e) for l.707, spacelike at the centre, where the metric is not defined, is that the height above the graph increases strictly along ≤. The other side: a condition for the limits of the cones; it holds for the surface built, by hand, as it is constant near the centre; (f) nothing is ruled on T-btz-scope, the two lemmas being printed for E₀, nor on OQ-158, which is about graphs that are Lipschitz and not smooth by pieces. The statements of record are GX.E0Surgery.surface_complete_one, surface_complete_two, delta_pos_of_le and curve_extension | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |",
+ "dec_row_note": "(b) and (d) cite two theorems of `lean_probe`: put them in the file first, or replace « a theorem (…) » by « compiled by AUDIT-2 of the target ».",
+ "text_findings": [
+  {
+   "lines": "835, 840, 843, 846",
+   "new": true,
+   "what": "Imprecise. From |θ′| ≤ 2π/r_n and r ≤ r_n one has r²θ′² ≤ 4π², not ≤ 4: the constant 5 of l.840, 843 and 846 is to be 1 + 4π² (and 5/2 its half). The bound 2/r_n, which would give 5, cannot be had in general: θ changes by up to π over a length that is only known to be more than r_n/2. Without effect on the conclusion."
+  },
+  {
+   "lines": "788",
+   "new": true,
+   "what": "« If Σ is spacelike » is Σ* of l.781."
+  },
+  {
+   "lines": "796",
+   "new": true,
+   "what": "The proof takes δ > C²/r², the lemma has ≥. Harmless: only ≥ is used."
+  },
+  {
+   "lines": "808–817",
+   "new": true,
+   "what": "The proof of item 1 uses that ∂τ_Σ/∂θ is bounded over r_* ≤ r ≤ r^*, which is not said and is what « piecewise smooth » up to the edges gives."
+  },
+  {
+   "lines": "835, 842",
+   "new": false,
+   "what": "The interval ]r_n, r_{n+1}[ is reversed; already on the row (as l.836)."
+  },
+  {
+   "lines": "861, 865–866",
+   "new": true,
+   "what": "The δ of l.865 has M/r² where 1 − 2∂_rτ_Σ gives 2M/r². Harmless, δ is larger. In REPORT.json; not on the row in curation.toml."
+  },
+  {
+   "lines": "858–878",
+   "new": true,
+   "what": "The proofs of (i) and (ii) are exchanged: the first item is the complete graph, which is (ii) of l.708, the second the compact one, (i) of l.707. In REPORT.json; not on the row."
+  },
+  {
+   "lines": "616–617",
+   "new": false,
+   "what": "With the vertex (−2R, 0, 0) of l.616, the head is r = 2(τ + 2R) and the shaft is τ ≥ −3R/2, not r = 2(τ − R) and τ ≥ 0. The head is recorded in GX/BTZ/Spear.lean. No effect on l.704."
+  }
+ ],
+ "nothing_false": "Neither lemma is false as printed under the readings above.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on GraphComplete.lean (31 s, rc 0) and on the probe, cores 8–9; #print axioms on surface_complete_one, surface_complete_two, curve_extension, delta_pos_of_le, continuous_toSubtype_graphE0, creaseFun_instance and the three theorems of the probe: propext, Classical.choice, Quot.sound. The only « sorry » of the file is the word in its header. No lake build."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean, header, checklist line « wherever this expression is well defined »",
+   "what": "« weakened » is right against the reading « where the partial derivatives exist », not against « in the smooth domains » (l.750), where the hypothesis of surface_complete_one asks a little more, at the points of an edge where g is differentiable.",
+   "fix": "Add surface_complete_one_interior of `lean_probe`, or say « asked where g is differentiable, 0 < r < R »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-btz-e0-graph-complete/REPORT.json, not_proved",
+   "what": "« The induced length is not shown to give exactly the topology of the graph »: it does, 45 lines from the lemmas of the file.",
+   "fix": "Add continuous_toSubtype_symm_graphE0 of `lean_probe`."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean, SCOPE; REPORT.json, not_proved",
+   "what": "The reading of « spacelike » with the edges included is not said to be needed for item 2; it is, for this notion of completeness.",
+   "fix": "Add nullRay_counterexample, or one sentence."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/btz/certificate/curation.toml, the two rows",
+   "what": "notes and blocked_on say that the paper states the two lemmas for E_{≥0}-manifolds. L.704 and l.781 are about graphs in E₀. extra_lean_files and decls lack the new file; the paper findings above are not there.",
+   "fix": "At graduation: drop blocked_on, rewrite the note, list surface_complete_one, surface_complete_two, delta_pos_of_le, continuous_toSubtype_graphE0 and curve_extension, add the text findings."
+  }
+ ],
+ "lean_probe": {
+  "what": "Three additions, compiled with warnings as errors against the present olean: surface_complete_one_interior, continuous_toSubtype_symm_graphE0, nullRay_counterexample (with edist_seg_le, nullRay, nullRay_smooth, nullRay_fderiv, nullRay_delta, nullRay_ray). Not needed for the two marks. If added to the file: before `end E0Surgery`, without the header, with docstrings, and nullRay_counterexample keeps a name that does not start with « not_ ».",
+  "lean": "import GXScaffold.BTZ.GraphComplete\nnamespace GX\nopen Set Filter Topology Function E0 MeasureTheory\nopen scoped Real\nnamespace E0Surgery\nvariable {g : ℝ × ℝ → ℝ} {R : ℝ}\n\n/-- item 1 with the bound asked in the interiors of the pieces only -/\ntheorem surface_complete_one_interior {C : ℝ} (hC : 0 < C)\n    (hper : ∀ r θ, g (r, θ + 2 * π) = g (r, θ))\n    {ι : Type} {K : ι → Set (ℝ × ℝ)} {f : ι → ℝ × ℝ → ℝ} (hg : IsPiecewiseC1 K f g (stripSet R))\n    (hδ : ∀ i, ∀ q ∈ interior (K i) ∩ openStripSet R, C ^ 2 / q.1 ^ 2 ≤\n      spacelikeDelta (fderiv ℝ g q (1, 0)) (fderiv ℝ g q (0, 1)) q.1) :\n    IsPiecewiseSpacelikeGraph g (stripSet R) ∧\n      CompleteSpace (Causal.Flat.InducedLengthSpace 2 (regSet e0Open (graphE0 g R))) := by\n  have key : ∀ i, ∀ p ∈ E0Surgery.regPiece K R i ∩ stripSet R, C ^ 2 / p.1 ^ 2 ≤\n      spacelikeDelta (fderiv ℝ (f i) p (1, 0)) (fderiv ℝ (f i) p (0, 1)) p.1 := by\n    intro i p hp\n    have hpK : p ∈ K i ∩ stripSet R := ⟨hg.regPiece_subset i hp.1, hp.2⟩\n    have hin : ∀ q ∈ interior (K i) ∩ openStripSet R, C ^ 2 / q.1 ^ 2 ≤\n        spacelikeDelta (fderiv ℝ (f i) q (1, 0)) (fderiv ℝ (f i) q (0, 1)) q.1 := by\n      intro q hq\n      have : g =ᶠ[𝓝 q] f i := by\n        filter_upwards [(isOpen_interior.inter (isOpen_openStripSet R)).mem_nhds hq] with z hz\n        exact hg.eqOn i ⟨interior_subset hz.1, hz.2.1, hz.2.2.le⟩\n      rw [← this.fderiv_eq]; exact hδ i q hq\n    have hne : (𝓝[interior (K i) ∩ openStripSet R] p).NeBot :=\n      mem_closure_iff_nhdsWithin_neBot.1 hp.1\n    have hc := hg.continuousAt_fderiv hpK\n    have hp1 : p.1 ≠ 0 := hp.2.1.ne'\n    have hL : ContinuousAt (fun q : ℝ × ℝ => C ^ 2 / q.1 ^ 2) p :=\n      continuousAt_const.div (continuousAt_fst.pow 2) (pow_ne_zero 2 hp1)\n    have hRt : ContinuousAt (fun q : ℝ × ℝ => spacelikeDelta (fderiv ℝ (f i) q (1, 0))\n        (fderiv ℝ (f i) q (0, 1)) q.1) p := by\n      have h1 : ContinuousAt (fun q => fderiv ℝ (f i) q (1, 0)) p := hc.clm_apply continuousAt_const\n      have h2 : ContinuousAt (fun q => fderiv ℝ (f i) q (0, 1)) p := hc.clm_apply continuousAt_const\n      unfold spacelikeDelta\n      exact (continuousAt_const.sub (continuousAt_const.mul h1)).sub\n        ((h2.div continuousAt_fst hp1).pow 2)\n    exact le_of_tendsto_of_tendsto (hL.tendsto.mono_left nhdsWithin_le_nhds)\n      (hRt.tendsto.mono_left nhdsWithin_le_nhds)\n      (by filter_upwards [self_mem_nhdsWithin] with q hq using hin q hq)\n  refine ⟨⟨hper, ι, _, f, hg.regPiece, fun i p hp =>\n    (div_pos (pow_pos hC 2) (pow_pos hp.2.1 2)).trans_le (key i p hp)⟩, ?_⟩\n  obtain ⟨W, ψ, h, he⟩ := exists_isGraphChart_e0Open hper hg.continuousOn\n  rw [← he]\n  exact hg.regPiece.completeSpace_sigma h hC key\n\n/-- the topology of the graph is finer than that of its length (with\n`continuous_toSubtype_graphE0`: they are equal) -/\ntheorem continuous_toSubtype_symm_graphE0 (hper : ∀ r θ, g (r, θ + 2 * π) = g (r, θ))\n    (hL : LocallyLipschitzOn (stripSet R) g) :\n    Continuous (Causal.Flat.InducedLengthSpace.toSubtype (d := 2)\n      (S := regSet e0Open (graphE0 g R))).symm := by\n  obtain ⟨W, ψ, h, he⟩ := exists_isGraphChart_e0Open hper hL.continuousOn\n  rw [← he]\n  have hQc : Continuous (toSigmaLen h) :=\n    LipschitzWith.continuous (K := 1) fun x y => by\n      rw [ENNReal.coe_one, one_mul]; exact edist_toSigmaLen_le h x y\n  refine continuous_iff_continuousAt.2 fun y => ?_\n  have hz : ∀ y' : sigmaIn e0Open ψ g R, zCoord W ψ y' ≠ 0 := zCoord_ne_zero h\n  set z0 := zCoord W ψ y with hz0\n  let σ : ℂ → ℝ × ℝ := fun w => (‖w‖, Complex.arg z0 + Complex.arg (w / z0))\n  have hσ : ∀ w ≠ 0, w = ((σ w).1 : ℂ) * Complex.exp (((σ w).2 : ℂ) * Complex.I) := by\n    intro w hw\n    have h1 := Complex.norm_mul_exp_arg_mul_I z0\n    have h2 := Complex.norm_mul_exp_arg_mul_I (w / z0)\n    have h3 : (‖w‖ : ℂ) = (‖z0‖ : ℂ) * (‖w / z0‖ : ℂ) := by\n      rw [norm_div, ← Complex.ofReal_mul]; congr 1\n      exact (mul_div_cancel₀ _ (norm_ne_zero_iff.2 (hz y))).symm\n    simp only [σ]\n    rw [h3, Complex.ofReal_add, add_mul, Complex.exp_add]\n    calc w = z0 * (w / z0) := (mul_div_cancel₀ _ (hz y)).symm\n      _ = ((‖z0‖ : ℂ) * Complex.exp (z0.arg * Complex.I)) *\n          ((‖w / z0‖ : ℂ) * Complex.exp ((w / z0).arg * Complex.I)) := by rw [h1, h2]\n      _ = _ := by ring\n  have hs : ∀ y' : sigmaIn e0Open ψ g R, ∃ hm : σ (zCoord W ψ y') ∈ stripSet R,\n      toSigma h ⟨_, hm⟩ = y' := fun y' =>\n    toSigma_eq h y' (norm_pos_iff.2 (hz y')) (hσ _ (hz y'))\n  choose hm hms using hs\n  have hcσ : ContinuousAt (fun y' : sigmaIn e0Open ψ g R => σ (zCoord W ψ y')) y := by\n    have hc := (continuous_zCoord h).continuousAt (x := y)\n    refine hc.norm.prodMk (continuousAt_const.add ?_)\n    refine ContinuousAt.comp (g := Complex.arg) (Complex.continuousAt_arg ?_) (hc.div_const z0)\n    rw [← hz0, div_self (hz y)]; exact Complex.one_mem_slitPlane\n  have hc2 : ContinuousAt (fun y' : sigmaIn e0Open ψ g R => (⟨_, hm y'⟩ : Strip R)) y :=\n    tendsto_subtype_rng.2 hcσ\n  have := (hQc.comp (continuous_toSpace_symm hL)).continuousAt.comp (f := fun y' => (⟨_, hm y'⟩ : Strip R)) hc2\n  refine this.congr (Eventually.of_forall fun y' => ?_)\n  exact congrArg _ (hms y')\n\n/-! the reading « spacelike off the edges only »: item 2 fails -/\n\n/-- length of a segment from a pointwise bound -/\ntheorem edist_seg_le (hg : ContDiff ℝ 1 g) (x y : Strip R) {B : ℝ} (hB : 0 ≤ B)\n    (h : ∀ s ∈ Icc (0:ℝ) 1, graphQuad\n      (fderiv ℝ g ((x : ℝ × ℝ) + s • ((y : ℝ × ℝ) - x)) (1, 0))\n      (fderiv ℝ g ((x : ℝ × ℝ) + s • ((y : ℝ × ℝ) - x)) (0, 1))\n      ((x : ℝ × ℝ) + s • ((y : ℝ × ℝ) - x)).1 ((y : ℝ × ℝ) - x).1 ((y : ℝ × ℝ) - x).2 ≤ B ^ 2) :\n    edist ((Causal.Flat.PulledLength.toSpace (graphDev g R)).symm x)\n      ((Causal.Flat.PulledLength.toSpace (graphDev g R)).symm y) ≤ ENNReal.ofReal B := by\n  have hG : ContDiff ℝ 1 (fun p => btzPaperDev (graphMap g p)) :=\n    contDiff_btzPaperDev.of_le (by simp) |>.comp (hg.prodMk (contDiff_fst.prodMk contDiff_snd))\n  obtain ⟨L, hL⟩ := (hG.locallyLipschitz.locallyLipschitzOn\n    (s := segment ℝ (x : ℝ × ℝ) y)).exists_lipschitzOnWith_of_compact\n    (by rw [segment_eq_image']; exact isCompact_Icc.image (by fun_prop))\n  have hlip := lipschitzOnWith_univ.1 (hL.comp (lipschitzWith_stripSegment x y).lipschitzOnWith\n      (fun s _ => stripSegment_extend_mem x y s))\n  have hloc : Causal.Flat.IsLocLip (fun (_ : Strip R) z => graphDev g R z)\n      (stripSegment x y).extend := (Causal.Flat.isLocLip_pulled_iff _ _).2 ⟨_, hlip⟩\n  change ⨅ γ : Path x y, Causal.Flat.pathLength _ γ ≤ _\n  refine (iInf_le _ (stripSegment x y)).trans ?_\n  rw [Causal.Flat.pathLength_of_isLocLip _ hloc]\n  unfold Causal.Flat.localLength\n  have hae : ∀ᵐ t ∂(volume.restrict (Ioc (0 : ℝ) 1)),\n      Causal.Flat.localDensity (fun (_ : Strip R) z => graphDev g R z)\n        (stripSegment x y).extend t ≤ ENNReal.ofReal B := by\n    have h1 : ∀ᵐ t ∂(volume.restrict (Ioc (0 : ℝ) 1)), t ∈ Ioo (0 : ℝ) 1 := by\n      rw [← MeasureTheory.Measure.restrict_congr_set MeasureTheory.Ioo_ae_eq_Ioc]\n      exact MeasureTheory.ae_restrict_mem measurableSet_Ioo\n    filter_upwards [h1] with t ht\n    set V := (y : ℝ × ℝ) - x with hV\n    have hpt : HasDerivAt (fun s : ℝ => (x : ℝ × ℝ) + s • V) V t := by\n      have := ((hasDerivAt_id t).smul_const V).const_add (x : ℝ × ℝ)\n      simpa only [id, one_smul] using this\n    have hgd := (hg.differentiable one_ne_zero ((x : ℝ × ℝ) + t • V)).hasFDerivAt\n    have hm := hasFDerivAt_graphMap hgd\n    have hd : HasDerivAt (fun s => graphDev g R ((stripSegment x y).extend s))\n        (fderiv ℝ btzPaperDev (graphMap g ((x : ℝ × ℝ) + t • V))\n          (fderiv ℝ (graphMap g) ((x : ℝ × ℝ) + t • V) V)) t := by\n      rw [hm.fderiv]\n      refine (((differentiableAt_btzPaperDev _).hasFDerivAt.comp _ hm).comp_hasDerivAt t\n        hpt).congr_of_eventuallyEq ?_\n      filter_upwards [Ioo_mem_nhds ht.1 ht.2] with s hs\n      rw [Path.extend_apply _ ⟨hs.1.le, hs.2.le⟩]; rfl\n    unfold Causal.Flat.localDensity\n    rw [hd.deriv, minkQ_fderiv_graph hgd]\n    exact ENNReal.ofReal_le_ofReal (Real.sqrt_le_iff.2 ⟨hB, h t ⟨ht.1.le, ht.2.le⟩⟩)\n  refine (lintegral_mono_ae hae).trans ?_\n  simp\n\n/-- `τ = r cos θ / 2` -/\nnoncomputable def nullRay (p : ℝ × ℝ) : ℝ := p.1 * Real.cos p.2 / 2\n\ntheorem nullRay_smooth {n : WithTop ℕ∞} : ContDiff ℝ n nullRay :=\n  (contDiff_fst.mul (Real.contDiff_cos.comp contDiff_snd)).div_const 2\n\ntheorem nullRay_fderiv (p : ℝ × ℝ) : fderiv ℝ nullRay p (1, 0) = Real.cos p.2 / 2 ∧\n    fderiv ℝ nullRay p (0, 1) = -(p.1 * Real.sin p.2) / 2 := by\n  have h2 : HasFDerivAt (fun q : ℝ × ℝ => Real.cos q.2) _ p :=\n    (Real.hasDerivAt_cos p.2).hasFDerivAt.comp p hasFDerivAt_snd\n  have h : HasFDerivAt (fun q : ℝ × ℝ => q.1 * Real.cos q.2 * (2 : ℝ)⁻¹) _ p :=\n    ((hasFDerivAt_fst (𝕜 := ℝ) (p := p)).mul h2).mul_const (2 : ℝ)⁻¹\n  have e : nullRay = fun q : ℝ × ℝ => q.1 * Real.cos q.2 * (2 : ℝ)⁻¹ := by\n    funext q; simp [nullRay, div_eq_mul_inv]\n  rw [e, h.fderiv]\n  constructor\n  · simp; ring\n  · simp; ring\n\ntheorem nullRay_delta {p : ℝ × ℝ} (hp : 0 < p.1) :\n    spacelikeDelta (fderiv ℝ nullRay p (1, 0)) (fderiv ℝ nullRay p (0, 1)) p.1 =\n      (1 - Real.cos p.2) * (3 - Real.cos p.2) / 4 := by\n  rw [(nullRay_fderiv p).1, (nullRay_fderiv p).2, spacelikeDelta]\n  have : -(p.1 * Real.sin p.2) / 2 / p.1 = -Real.sin p.2 / 2 := by field_simp\n  rw [this]; nlinarith [Real.sin_sq_add_cos_sq p.2]\n\n/-- **`δ > 0` off one ray, the length complete, and no limit `+∞`.** -/\ntheorem nullRay_counterexample (hR : 0 < R) :\n    (∀ r θ, nullRay (r, θ + 2 * π) = nullRay (r, θ)) ∧ ContDiff ℝ ⊤ nullRay ∧\n    (∀ p : ℝ × ℝ, 0 < p.1 → Real.cos p.2 ≠ 1 →\n      0 < spacelikeDelta (fderiv ℝ nullRay p (1, 0)) (fderiv ℝ nullRay p (0, 1)) p.1) ∧\n    CompleteSpace (Causal.Flat.InducedLengthSpace 2 (regSet e0Open (graphE0 nullRay R))) ∧\n    ¬ Tendsto nullRay (comap Prod.fst (𝓝[>] 0)) atTop := by\n  have hper : ∀ r θ, nullRay (r, θ + 2 * π) = nullRay (r, θ) := fun r θ => by simp [nullRay]\n  have hsm : ContDiff ℝ 1 nullRay := nullRay_smooth\n  have hLL : LocallyLipschitzOn (stripSet R) nullRay := hsm.locallyLipschitz.locallyLipschitzOn\n  refine ⟨hper, nullRay_smooth, fun p hp hc => ?_, ?_, fun ht => ?_⟩\n  · rw [nullRay_delta hp]\n    have h1 : 0 < 1 - Real.cos p.2 := sub_pos.2 (lt_of_le_of_ne (Real.cos_le_one _) hc)\n    have h2 : 0 < 3 - Real.cos p.2 := by linarith [Real.cos_le_one p.2]\n    positivity\n  · obtain ⟨W, ψ, h, he⟩ := exists_isGraphChart_e0Open (R := R) hper hLL.continuousOn\n    rw [← he]\n    set S := (Causal.Flat.PulledLength.toSpace (graphDev nullRay R)).symm with hS\n    have hQc : Continuous (toSigmaLen h) :=\n      LipschitzWith.continuous (K := 1) fun x y => by\n        rw [ENNReal.coe_one, one_mul]; exact edist_toSigmaLen_le h x y\n    -- each point is at distance at most `r |θ|` from the point `(R, 0)`\n    have hdist : ∀ q : Strip R, edist (S q) (S ⟨(R, 0), hR, le_rfl⟩) ≤\n        ENNReal.ofReal (q.1.1 * |q.1.2|) := fun q => by\n      have h1 : edist (S q) (S ⟨(q.1.1, 0), q.2⟩) ≤ ENNReal.ofReal (q.1.1 * |q.1.2|) := by\n        refine edist_seg_le hsm _ _ (mul_nonneg q.2.1.le (abs_nonneg _)) fun s _ => ?_\n        simp [graphQuad, mul_pow]\n      have h2 : edist (S ⟨(q.1.1, 0), q.2⟩) (S ⟨(R, 0), hR, le_rfl⟩) ≤ ENNReal.ofReal 0 := by\n        refine edist_seg_le hsm _ _ le_rfl fun s _ => ?_\n        rw [(nullRay_fderiv _).1, (nullRay_fderiv _).2]\n        simp [graphQuad]; ring_nf; exact le_rfl\n      calc _ ≤ _ := edist_triangle _ _ _\n        _ ≤ _ := add_le_add h1 h2\n        _ = _ := by simp\n    refine EMetric.complete_of_cauchySeq_tendsto fun u hu => ?_\n    have hlift : ∀ n, ∃ q : Strip R, q.1.2 ∈ Icc 0 (2 * π) ∧ toSigmaLen h (S q) = u n := fun n => by\n      obtain ⟨a, ha⟩ := surjective_toSigmaLen h (u n)\n      obtain ⟨k, hk⟩ := exists_int_sub_mem_Icc (Causal.Flat.PulledLength.toSpace _ a).1.2\n      refine ⟨stripShift (-k) (Causal.Flat.PulledLength.toSpace _ a), ?_, ?_⟩\n      · show _ + ((-k : ℤ) : ℝ) * (2 * π) ∈ _\n        rw [Int.cast_neg, neg_mul, ← sub_eq_add_neg]; exact hk\n      · rw [← ha]; exact toSigma_shift h _ _\n    choose q hqθ hq using hlift\n    obtain ⟨p, hp, φ, hφ, hlim⟩ := ((isCompact_Icc (a := (0:ℝ)) (b := R)).prod\n      (isCompact_Icc (a := (0:ℝ)) (b := 2 * π))).tendsto_subseq (x := fun n => (q n).1)\n      fun n => ⟨⟨(q n).2.1.le, (q n).2.2⟩, hqθ n⟩\n    rcases hp.1.1.eq_or_lt with h0 | h0\n    · refine ⟨toSigmaLen h (S ⟨(R, 0), hR, le_rfl⟩), tendsto_nhds_of_cauchySeq_of_subseq hu\n        hφ.tendsto_atTop ?_⟩\n      have hl : Tendsto (fun n => ENNReal.ofReal ((q (φ n)).1.1 * |(q (φ n)).1.2|)) atTop (𝓝 0) := by\n        have hc : Continuous fun z : ℝ × ℝ => ENNReal.ofReal (z.1 * |z.2|) :=\n          ENNReal.continuous_ofReal.comp (by fun_prop)\n        have := (hc.tendsto p).comp hlim\n        rwa [← h0, zero_mul, ENNReal.ofReal_zero] at this\n      refine tendsto_iff_edist_tendsto_0.2 (tendsto_of_tendsto_of_tendsto_of_le_of_le\n        tendsto_const_nhds hl (fun _ => zero_le) fun n => ?_)\n      simp only [comp_apply]\n      rw [← hq (φ n)]\n      exact (edist_toSigmaLen_le h _ _).trans (hdist _)\n    · set a : Strip R := ⟨p, h0, hp.1.2⟩\n      have hlim' : Tendsto (fun n => q (φ n)) atTop (𝓝 a) := tendsto_subtype_rng.2 hlim\n      refine ⟨_, tendsto_nhds_of_cauchySeq_of_subseq hu hφ.tendsto_atTop\n        ((((hQc.comp (continuous_toSpace_symm hLL)).tendsto a).comp hlim').congr fun n => hq _)⟩\n  · have h1 : Tendsto (fun r : ℝ => ((r, 0) : ℝ × ℝ)) (𝓝[>] 0) (comap Prod.fst (𝓝[>] 0)) :=\n      tendsto_comap_iff.2 tendsto_id\n    have h2 := ht.comp h1\n    have h3 : Tendsto (nullRay ∘ fun r : ℝ => ((r, 0) : ℝ × ℝ)) (𝓝[>] 0) (𝓝 0) := by\n      have : Continuous (nullRay ∘ fun r : ℝ => ((r, 0) : ℝ × ℝ)) :=\n        hsm.continuous.comp (by fun_prop)\n      have h4 := this.tendsto 0\n      simp only [comp_apply, nullRay, zero_mul, zero_div] at h4\n      exact h4.mono_left nhdsWithin_le_nhds\n    exact not_tendsto_atTop_of_tendsto_nhds h3 h2\n\n/-- item 2 is about the reading with edges: this graph is not in it, the zero is on the ray -/\ntheorem nullRay_ray {r : ℝ} (hr : 0 < r) :\n    spacelikeDelta (fderiv ℝ nullRay (r, 0) (1, 0)) (fderiv ℝ nullRay (r, 0) (0, 1)) r = 0 := by\n  have := nullRay_delta (p := (r, 0)) hr\n  simpa using this\nend E0Surgery\nend GX\n#print axioms GX.E0Surgery.surface_complete_one_interior\n#print axioms GX.E0Surgery.continuous_toSubtype_symm_graphE0\n#print axioms GX.E0Surgery.nullRay_counterexample\n#print axioms GX.E0Surgery.surface_complete_one\n#print axioms GX.E0Surgery.surface_complete_two\n#print axioms GX.E0Surgery.curve_extension\n#print axioms GX.E0Surgery.delta_pos_of_le\n#print axioms GX.E0Surgery.continuous_toSubtype_graphE0\n#print axioms GX.E0Surgery.creaseFun_instance\n"
+ },
+ "scope": "git status shows the target's file and its campaign directory, and the files of other targets in work; the closer's file is the one listed. AUDIT-1.json was not read.",
+ "further_round_needed": false,
+ "further_round_reason": "For the two rows as they are, none. If the Lean of lean_probe enters the file, another reader is to read those three statements."
+}

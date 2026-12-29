@@ -40,11 +40,11 @@ dominates that of `Ω`, since a path of the strip is a path of `Ω` of the same 
 | « piecewise smooth » | ⚠ weakened: none (`lipOn`); `C¹` on an open neighbourhood of the strip (`of_open`) |
 | « spacelike » | ⚠ read: `SpacelikeDevelopment (graphDevOn g Ω)` for an open `Ω ⊇ (0, R] × ℝ` (spacelike Lipschitz across the rim); or, weaker, `UnifSpacelike g R` with the topology hypothesis (`unif`) |
 | « complete » | ✓ `CompleteSpace (Causal.Flat.PulledLength (graphDev g R))`, the strict reading |
-| `𝔼_{≥0}`-manifolds | ⚠ `𝔼₀` only (T-btz-scope) |
+| the graph is in `𝔼₀` (l.781) | ✓ as printed |
 
 ## SCOPE (disclosed)
 
-* Item (ii) only. The row stays `partial` on T-btz-scope and on the reading of « spacelike » for a
+* Item (ii) only. The row stays `partial` (T-btz-e0-graph-complete). A choice here is « spacelike » for a
   surface with boundary: the paper's `Σ` over `𝔻_R^*` has the rim circle `r = R` as boundary, and
   the readings here ask `Σ` to extend across it (`lipOn`) or ask the two local facts directly
   (`unif`).

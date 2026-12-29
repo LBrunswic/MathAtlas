@@ -1,0 +1,113 @@
+{
+ "target": "T-btz-e0-six-rows",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "btzlem:surface_causal: A, DELEGABLE, with four corrections to the DEC row. The five HOLD verdicts stand. The `statements` of AUDIT-1 are true (by hand) and compile, but they are lemmas and not the printed statements: proving them does not by itself close the rows. The final forms are given here in `statements_final`; one bridge and the counts for a graph smooth by pieces were missing from the list.",
+ "labels": [
+  {
+   "label": "btzlem:surface_causal",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Own reading first: Σ graph over any D, all tangent vectors spacelike at each point of each smooth piece iff δ > 0 there. The Lean is that at one point: metric −2dτdr + dr² + r²dθ² (l.268), as the pull-back of the Minkowski form by the developing map (btzPaperDev_pullback, graphQuad), positive definite on the tangent plane, not only non-degenerate; strict inequality on both sides; both directions; g any function, differentiable at the point, no C¹, no periodicity, no condition on D; r > 0. Edges and boundary: the affine function with the derivative of the piece; surface_causal_pieces of AUDIT-1 compiled again, standard axioms. An acausal sense would make the printed equivalence false in both directions, a condition at the centre would make it false from right to left, so the sense chosen is the only one of these with which the lemma holds."
+  },
+  {
+   "label": "btzlem:curve_extension",
+   "row_verdict": "HOLD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Confirmed. (i) is as printed. In (ii) CompleteSpace is of the strip, not of the graph. No question for the author. D_complete_iff from right to left, taken at the instance of E₀, then F_ext, closes it."
+  },
+  {
+   "label": "btzlem:surface_complete",
+   "row_verdict": "HOLD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Confirmed: one C¹ piece, two-sided at the rim, strip. The printed statements are F_one and F_two. E_one is true even with degenerate pieces, because its conclusion chooses the pieces. « Smooth by pieces » as C¹ up to the edge of closed pieces is a definition: DELEGABLE, with a DEC row when the row closes."
+  },
+  {
+   "label": "btzlem:intersect_number_compact",
+   "row_verdict": "HOLD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Confirmed: the hypotheses on the ends of c replace those of l.886. F_compact is the printed statement, and is derived here from B_ends, C_head_below and isSpacelikeDiscGraph_of_piecewise (all three unproved), so the plan closes it, with the bridge, which AUDIT-1 does not list."
+  },
+  {
+   "label": "btzlem:intersect_number_complete",
+   "row_verdict": "HOLD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Confirmed. The present count asks IsSpacelikeGraph, so B_ends_blunt and A_height_lt do not feed it for a graph by pieces: its proof is to be done again from A_height_lt."
+  },
+  {
+   "label": "btzcor:intersect",
+   "row_verdict": "HOLD",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Confirmed. F_cor is the printed statement; « 30 lines » is too low for a Σ* by pieces, for the same reason. A curve that stays on the axis is excluded by the hypotheses on c*, as AUDIT-1 says."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "#print axioms on lem_surface_causal, graphQuad_eq, graphQuad_pos_iff, minkQ_fderiv_graph, surface_causal_pieces; probes outside the hub. The `statements` of AUDIT-1 and `statements_final` compile with sorry. No lake build."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json if_certified.DEC_row",
+   "what": "the metric of E₀ is at l.268, l.267 is that of the massive cones; the acausal sense is said to follow, where it makes the equivalence false; a condition at the centre is a real other side; « stronger near an edge » is not so for pieces C¹ up to the edge",
+   "fix": "dec_row_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json statements; roadmap targets T-btz-e0-spear-curves, T-btz-e0-graph-complete",
+   "what": "no final printed statement among the `statements`; isSpacelikeDiscGraph_of_piecewise, the counts by pieces and the instance of E₀ are missing",
+   "fix": "statements_final, roadmap_edits"
+  }
+ ],
+ "dec_row_edits": {
+  "on": "AUDIT-1.json, if_certified.DEC_row; each old string occurs once",
+  "pairs": [
+   {
+    "old": "it fails then, by continuity δ is only ≥ 0 on an edge.",
+    "new": "it fails then, by continuity δ is only ≥ 0 on an edge. Taken without their edges on both sides, it is the same theorem."
+   },
+   {
+    "old": "Another other side: Σ spacelike as acausal, or Lipschitz with a constant less than 1; the first follows for a graph over a disc or a punctured disc that is differentiable (GX.E0Surgery.graph_acausal, isSpacelikeDiscGraph_of_isSpacelikeGraph), the second is a stronger condition near an edge or an end, and is what OQ-158 is about, for graphs that are not piecewise smooth: it stays open.",
+    "new": "Another other side: Σ spacelike as acausal, or Lipschitz with a constant less than 1. With the first the printed equivalence is false in both directions, by hand: the graph of τ = r/2 − (r − 1)³/3 over the disc r ≤ 2 is acausal and has δ = 0 on r = 1; that of τ = 0.9 θ over 1 ≤ r ≤ 2, 0 ≤ θ ≤ 2π − 0.01, has δ > 0 and is not acausal. For a graph over a punctured disc, differentiable at each point, or over a disc, differentiable for r > 0 and continuous, δ > 0 gives acausal, a theorem (GX.E0Surgery.graph_acausal, isSpacelikeDiscGraph_of_isSpacelikeGraph). The second is the same near a point where the derivative is continuous (by hand), is stronger with one constant for the whole of Σ, and is what OQ-158 is about, for graphs that are not piecewise smooth: it stays open."
+   },
+   {
+    "old": "(b) The metric of l.267 and",
+    "new": "(b) The metric of l.268 and"
+   },
+   {
+    "old": "The choice is that nothing is asked there; it loses nothing, since the printed equivalence says nothing there either.",
+    "new": "The choice is that nothing is asked there, on either side of the equivalence. The other side: a condition at the centre too, for the limits of the cones at the axis (l.568, in the remarks on time functions, has « the cone above a point p is the union of the limits of the cone field toward p »). The equivalence would then be false, by hand: τ = (r cos θ)/2 − r² has δ = 1 − cos θ − (sin θ)²/4 + 4r > 0 for all r > 0, and at the centre its tangent vector in the direction θ = 0 is a limit of light-like ones."
+   }
+  ],
+  "DEC_row": "| DEC-NNN | DATE | btz § 2.1, btzlem:surface_causal (l.749–752), printed for a graph in E₀, after AUDIT-1 of T-btz-e0-six-rows (GX/BTZ/Surgery.lean): the sense of « Σ is spacelike » for a piecewise smooth graph. DEC-117, which accepts « spacelike pointwise » for gx § 4, is kept. (a) L.227 defines spacelike, for a smooth surface, as « all tangent vectors are spacelike », and l.749 has a piecewise smooth Σ, with a boundary or not, for which it defines nothing: facts. The choice, definitional, is that Σ is spacelike when the tangent vectors of each smooth piece are, at each point of the piece, its edge included, and that « on each smooth domain » (l.750) is said of the same points. The other side: pieces taken without their edges on one side of the equivalence and with them on the other; it fails then, by continuity δ is only ≥ 0 on an edge. Taken without their edges on both sides, it is the same theorem. Another other side: Σ spacelike as acausal, or Lipschitz with a constant less than 1. With the first the printed equivalence is false in both directions, by hand: the graph of τ = r/2 − (r − 1)³/3 over the disc r ≤ 2 is acausal and has δ = 0 on r = 1; that of τ = 0.9 θ over 1 ≤ r ≤ 2, 0 ≤ θ ≤ 2π − 0.01, has δ > 0 and is not acausal. For a graph over a punctured disc, differentiable at each point, or over a disc, differentiable for r > 0 and continuous, δ > 0 gives acausal, a theorem (GX.E0Surgery.graph_acausal, isSpacelikeDiscGraph_of_isSpacelikeGraph). The second is the same near a point where the derivative is continuous (by hand), is stronger with one constant for the whole of Σ, and is what OQ-158 is about, for graphs that are not piecewise smooth: it stays open. (b) The metric of l.268 and the expression of l.750 are not defined at r = 0, and the lemma allows D to contain the centre: facts. The choice is that nothing is asked there, on either side of the equivalence. The other side: a condition at the centre too, for the limits of the cones at the axis (l.568, in the remarks on time functions, has « the cone above a point p is the union of the limits of the cone field toward p »). The equivalence would then be false, by hand: τ = (r cos θ)/2 − r² has δ = 1 − cos θ − (sin θ)²/4 + 4r > 0 for all r > 0, and at the centre its tangent vector in the direction θ = 0 is a limit of light-like ones. (c) The lemma is for E₀, so nothing is ruled on T-btz-scope, and nothing on the five other statements of l.704–910, which are not marked: their gaps are Lean and not readings. The statement of record is GX.E0Surgery.lem_surface_causal | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |"
+ },
+ "if_certified_checks": "The two curation pairs, the docstring mark and the insertion after DEC-356 are right as they are; all the old strings of AUDIT-1's pairs still occur once in the hub's files. DEC-356 is still the last row.",
+ "hold_pairs_checks": "Read against the text; no change. roadmap_append is already in the hub.",
+ "roadmap_edits": [
+  {
+   "file": "roadmap/roadmap.toml",
+   "old": "so the height increases near each time. « In the shaft » (l.888, l.900)",
+   "new": "so the height increases near each time. AUDIT-2 (`statements_final`, compiled): these are lemmas, and the rows need the final forms F_compact, F_complete, F_cor, with the curve of l.886 and l.898 (IsPrintedCurve) and a τ_Σ smooth by pieces. F_compact follows in 10 lines from B_ends, C_head_below and the missing bridge isSpacelikeDiscGraph_of_piecewise (A_height_lt is for r > 0 only, the axis is to be added). For F_complete and F_cor the present counts, arc_meets_graph_iff, height_nonneg_iff_mem_Jplus_rim, exists_height_neg_of_axis and exists_height_nonneg_of_unbounded take IsSpacelikeGraph, a τ_Σ differentiable at every point: they are to be proved again from the periodicity, the continuity of the height and A_height_lt, 150 to 250 lines more; C_head_below for r > 0 is C_head_below_blunt. The curve must be strictly increasing: Causal.Causality.CausalCurveIn allows constant pieces, and B_ends is false for them (a curve that stays at its last point for t in [1, ∞[). « In the shaft » (l.888, l.900)"
+  },
+  {
+   "file": "roadmap/roadmap.toml",
+   "old": "then a Cauchy sequence with summable steps is lifted. (3) should follow",
+   "new": "then a Cauchy sequence with summable steps is lifted. AUDIT-2 (`statements_final`, compiled): these are lemmas, and the rows need the final forms F_one, F_two, F_ext, said of the graph in E₀. E₀ is the open part e0Open of E0Y, range of Sum.inr: ChartedSpace, HasGroupoid and T2Space are found by instance search, ConnectedSpace is 3 lines, given there. IsPiecewiseSpacelikeGraph chooses its pieces: in E_one the given K i may have an empty interior, and then f i need not be spacelike on it, so take the closures of the interiors, which cover the strip. (3) should follow"
+  }
+ ],
+ "statements_final": {
+  "what": "To be put after the `statements` of AUDIT-1, before `end E0Surgery` (same imports; open E0 inside namespace GX). They compile; F_compact and weakMono are proved from the others.",
+  "lean": "/-- the head is below a graph over the punctured disc -/\ntheorem C_head_below_blunt {g : ℝ × ℝ → ℝ} {v R : ℝ} (hR : 0 < R)\n    (hg : IsPiecewiseSpacelikeGraph g (stripSet R)) (hS : graphSet g R ⊆ E0BluntSpear.bspear v R)\n    {x : E0} (hx : x ∈ E0Spear.spearHead v R) (hx0 : 0 < rad x) (hxR : rad x < R) :\n    height g x < 0 := sorry\n\n/-- the bridge of `isSpacelikeDiscGraph_of_isSpacelikeGraph`, by pieces -/\ntheorem isSpacelikeDiscGraph_of_piecewise {g : ℝ × ℝ → ℝ} {R : ℝ}\n    (hg : IsPiecewiseSpacelikeGraph g (stripSet R))\n    (hcont : ContinuousOn (height g) {x : E0 | rad x ≤ R}) : IsSpacelikeDiscGraph g R := sorry\n\n/-- a future causal curve of `S`, closed in `S`, whose restriction to `Int S` is not empty and\ninextendible (l.886, l.898) -/\nstructure IsPrintedCurve (S : Set E0) (c : ℝ → E0) (I : Set ℝ) : Prop where\n  ord : I.OrdConnected\n  cont : ContinuousOn c I\n  mono : ∀ s ∈ I, ∀ t ∈ I, s < t → Le (c s) (c t) ∧ c s ≠ c t\n  maps : MapsTo c I S\n  closed : ∃ K, IsClosed K ∧ c '' I = K ∩ S\n  nonempty : (I ∩ c ⁻¹' interior S).Nonempty\n  inex : ∀ q ∈ interior S, ¬ PastEnd c (I ∩ c ⁻¹' interior S) q ∧ ¬ FutureEnd c (I ∩ c ⁻¹' interior S) q\n\ntheorem weakMono {c : ℝ → E0} {I : Set ℝ}\n    (h : ∀ s ∈ I, ∀ t ∈ I, s < t → Le (c s) (c t) ∧ c s ≠ c t) :\n    ∀ s ∈ I, ∀ t ∈ I, s ≤ t → Le (c s) (c t) := fun s hs t ht hst => by\n  rcases hst.lt_or_eq with h' | h'\n  · exact (h s hs t ht h').1\n  · rw [h']; exact le_refl' _\n\nopen Classical in\n/-- l.885 -/\ntheorem F_compact {g : ℝ × ℝ → ℝ} {v R : ℝ} (hR : 0 < R)\n    (hg : IsPiecewiseSpacelikeGraph g (stripSet R))\n    (hgc : ContinuousOn (height g) {x : E0 | rad x ≤ R})\n    (hS : discGraphSet g R ⊆ E0Spear.spear v R) (hcl : IsClosed (E0Spear.spear v R))\n    {c : ℝ → E0} {I : Set ℝ} (hc : IsPrintedCurve (E0Spear.spear v R) c I) :\n    (c '' I ∩ discGraphSet g R).ncard =\n      if (∀ M : ℝ, ∃ t ∈ I, M ≤ (c t).1) ∨\n          ∃ b ∈ I, (∀ t ∈ I, t ≤ b) ∧ ∃ y ∈ discGraphSet g R, rad y = R ∧ Le y (c b)\n        then 1 else 0 := by\n  have hd := isSpacelikeDiscGraph_of_piecewise hg hgc\n  have hcl' : IsClosed (c '' I) := by\n    obtain ⟨K, hK, h⟩ := hc.closed\n    rw [h]; exact hK.inter hcl\n  obtain ⟨⟨t, ht, hh, hr⟩, hf⟩ :=\n    B_ends hR hc.ord hc.cont hc.mono hc.maps hcl' hc.nonempty hc.inex\n  exact lem_intersect_number_compact hd hc.ord hc.cont (weakMono hc.mono)\n    (fun s hs => (hc.maps hs).2) ⟨t, ht, C_head_below hR hd hS hh hr⟩ hf\n\nopen Classical in\n/-- l.897 -/\ntheorem F_complete {g : ℝ × ℝ → ℝ} {v R : ℝ} (hR : 0 < R)\n    (hg : IsPiecewiseSpacelikeGraph g (stripSet R))\n    (hlim : Tendsto g (comap Prod.fst (𝓝[>] 0)) atTop)\n    (hS : graphSet g R ⊆ E0BluntSpear.bspear v R)\n    {c : ℝ → E0} {I : Set ℝ} (hc : IsPrintedCurve (E0BluntSpear.bspear v R) c I) :\n    (c '' I ∩ graphSet g R).ncard =\n      if (∀ M : ℝ, ∃ t ∈ I, M ≤ (c t).1) ∨\n          ∃ b ∈ I, (∀ t ∈ I, t ≤ b) ∧ ∃ y ∈ graphSet g R, rad y = R ∧ Le y (c b)\n        then 1 else 0 := sorry\n\n/-- l.910 -/\ntheorem F_cor {gc gs : ℝ × ℝ → ℝ} {v R : ℝ} (hR : 0 < R)\n    (hgc : IsPiecewiseSpacelikeGraph gc (stripSet R))\n    (hcont : ContinuousOn (height gc) {x : E0 | rad x ≤ R})\n    (hSc : discGraphSet gc R ⊆ E0Spear.spear v R)\n    (hgs : IsPiecewiseSpacelikeGraph gs (stripSet R))\n    (hlim : Tendsto gs (comap Prod.fst (𝓝[>] 0)) atTop)\n    (hSs : graphSet gs R ⊆ E0BluntSpear.bspear v R) (hrim : ∀ θ, gc (R, θ) = gs (R, θ))\n    {c : ℝ → E0} {I : Set ℝ} (hc : IsPrintedCurve (E0Spear.spear v R) c I)\n    (hc' : IsPrintedCurve (E0BluntSpear.bspear v R) c {t ∈ I | 0 < rad (c t)}) :\n    (c '' I ∩ discGraphSet gc R).ncard =\n      (c '' {t ∈ I | 0 < rad (c t)} ∩ graphSet gs R).ncard := sorry\n\n/-- `𝔼₀` as an `𝔼₀`-manifold: the open summand of `E0Y` -/\ndef e0Open : TopologicalSpace.Opens E0Y := ⟨range (Sum.inr : BTZE0 → E0Y), isOpen_range_inr⟩\nnoncomputable example : ChartedSpace E0Y e0Open := inferInstance\nexample : HasGroupoid e0Open e0Groupoid := inferInstance\nexample : T2Space e0Open := inferInstance\ninstance : ConnectedSpace e0Open := by\n  haveI : ConnectedSpace BTZE0 := toPaper.symm.surjective.connectedSpace toPaper.symm.continuous\n  exact isConnected_iff_connectedSpace.1 (isConnected_range (f := (Sum.inr : BTZE0 → E0Y)) continuous_inr)\n\n/-- the graph itself, in `𝔼₀` -/\ndef graphE0 (g : ℝ × ℝ → ℝ) (R : ℝ) : Set e0Open := {y | (y : E0Y) ∈ paperInY '' graphSet g R}\n\n/-- l.781, item 1 -/\ntheorem F_one {g : ℝ × ℝ → ℝ} {R C : ℝ} (hR : 0 < R) (hC : 0 < C)\n    (hper : ∀ r θ, g (r, θ + 2 * π) = g (r, θ))\n    {ι : Type} {K : ι → Set (ℝ × ℝ)} {f : ι → ℝ × ℝ → ℝ} (hg : IsPiecewiseC1 K f g (stripSet R))\n    (hδ : ∀ p ∈ stripSet R, ∀ L : ℝ × ℝ →L[ℝ] ℝ, HasFDerivAt g L p →\n      C ^ 2 / p.1 ^ 2 ≤ spacelikeDelta (L (1, 0)) (L (0, 1)) p.1) :\n    IsPiecewiseSpacelikeGraph g (stripSet R) ∧\n      CompleteSpace (Causal.Flat.InducedLengthSpace 2 (regSet e0Open (graphE0 g R))) := sorry\n\n/-- l.781, item 2 -/\ntheorem F_two {g : ℝ × ℝ → ℝ} {R : ℝ} (hR : 0 < R)\n    (hg : IsPiecewiseSpacelikeGraph g (stripSet R))\n    (hc : CompleteSpace (Causal.Flat.InducedLengthSpace 2 (regSet e0Open (graphE0 g R)))) :\n    Tendsto g (comap Prod.fst (𝓝[>] 0)) atTop := sorry\n\n/-- l.704, item (ii) -/\ntheorem F_ext {τR : ℝ → ℝ} {n : WithTop ℕ∞} (hn : 1 ≤ n) (hτ : ContDiff ℝ n τR)\n    (hper : Periodic τR (2 * π)) (hpos : ∀ θ, 0 < τR θ) {R : ℝ} (hR : 0 < R) :\n    ∃ τ : ℝ × ℝ → ℝ, (∀ θ, τ (R, θ) = τR θ) ∧ IsSpacelikeGraph τ R ∧\n      (∀ p : ℝ × ℝ, 0 < p.1 → p.1 ≤ R → 0 < τ p) ∧ ContDiffOn ℝ n τ {p | 0 < p.1} ∧\n      CompleteSpace (Causal.Flat.InducedLengthSpace 2 (regSet e0Open (graphE0 τ R))) := sorry\n\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No Lean enters the library from here. The five other rows are read again when their targets are done."
+}

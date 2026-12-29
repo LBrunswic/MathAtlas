@@ -53,7 +53,7 @@ Lemma 2.8(ii), with the development spacelike over an open set containing the st
 ## SCOPE (disclosed)
 
 * This file proves no item of Lemma 2.8; it settles the bridge between two of its readings.
-  The row stays `partial` on T-btz-scope (`𝔼₀` only) and on the reading of « spacelike ».
+  The row stays `partial` (T-btz-e0-graph-complete).
 * The bridge as dispatched (`C¹ IsSpacelikeGraph g R → SpacelikeDevelopment (graphDev g R)`) is
   refuted, not proved: the rim `r = R` of the strip is a boundary, and a `SpacelikeDevelopment` has
   none. A reading of « spacelike » for a surface with boundary must be a different notion (an

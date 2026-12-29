@@ -50,6 +50,7 @@ import GX.BTZ.TildeStructure
 import GX.BTZ.Embeddings
 import GX.BTZ.SectorAtlas
 import GX.BTZ.BluntSpear
+import GX.BTZ.SpearCurves
 import GX.BTZ.ExtChart
 import GX.BTZ.Pgcd
 import GX.BTZ.PpcmHausdorff
@@ -75,6 +76,7 @@ import GX.BTZ.LineStructure
 import GX.BTZ.RichardsSplit
 import GX.BTZ.CountableLines
 import GX.BTZ.EGeZeroBridge
+import GX.BTZ.EGeZeroCausality
 import GX.BTZ.AdmissibleLinear
 import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
@@ -83,6 +85,7 @@ import GX.BTZ.C1SpacelikeDevLip
 import GX.BTZ.AxisNoLimit
 import GX.BTZ.TraceDev
 import GX.BTZ.TraceComplete
+import GX.BTZ.GraphComplete
 import GX.Topology.SLSCCompact
 import GX.Spherical.S3Model
 import GX.Spherical.ConeSurface

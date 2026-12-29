@@ -1,0 +1,259 @@
+{
+ "target": "T-btz-e0-graph-complete",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "The two printed statements are proved in GraphComplete.lean, said of the graph in E₀. btzlem:surface_complete A, DELEGABLE; btzlem:curve_extension A, DELEGABLE; one DEC row, on « piecewise smooth » and « spacelike », serves the five rows l.704–910. No major finding. The one real reading is « piecewise smooth »: C¹ up to the edge of each piece is the right sense, because with the edges left free l.781 does not hold (two examples, by hand).",
+ "labels": [
+  {
+   "label": "btzlem:surface_complete",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Own reading first, then unfolded. graphE0 g R is {(g(r, θ), r e^{iθ}) : 0 < r ≤ R} in e0Open, the E₀ summand of E0Y; 𝔻_R is the closed disc (l.680–681), so the rim is in Σ*. Length: infimum over the paths of Σ* that are Lipschitz in the flat charts of Reg E₀, of the integral of √(minkQ of the velocity), i.e. the metric of l.268; complete is CompleteSpace of that distance, the « metrically complete » of l.227; it refines the topology (continuous_toSubtype_graphE0), so it is a true distance and limits are limits in Σ*. Item 1: C > 0; δ = 1 − 2∂_rτ − (∂_θτ/r)² ≥ C²/r², same constants; asked only at 0 < r < R where g is differentiable, which is less than printed; conclusion spacelike on every piece of the closures of the interiors, edge and rim included, and complete. Item 2: Tendsto g (comap Prod.fst (𝓝[>] 0)) atTop is the limit of l.789, uniform in θ. The pieces: closed, locally finite on the strip only, so they may accumulate at the axis; not asked periodic, regular, or with interior. R > 0 only in item 2. Nothing narrower than the text once « piecewise smooth » has the sense of DEC-NNN."
+  },
+  {
+   "label": "btzlem:curve_extension",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "« Smooth » is C^n for every n ≥ 1, ∞ included, with the same n in the conclusion. (i): extends τ^R; positive on 0 ≤ r ≤ R; continuous; the constant c on r ≤ R/2 and f, C^n on r > 0, on r ≥ R/2, so piecewise smooth in the strongest sense and smooth at the centre; spacelike by pieces and with the height strictly increasing along ≤, axis included; compact. (ii): C^n on r > 0, one piece, δ > 0 at each point, rim included, complete for the graph itself, not only its strip: the gap of AUDIT-1 of T-btz-e0-six-rows is closed. Two existences, no converse printed. The spear (−2R, R) is only the place; both graphs are proved to lie in it. At r = 0 the clause of IsPiecewiseSpacelikeGraph has a division by zero, without effect: τ is constant there and IsSpacelikeDiscGraph says what is needed."
+  }
+ ],
+ "piecewise_smooth": {
+  "is_each_file_honest": "Yes, both. The sense is the same: closed pieces, locally finite away from the centre, a function defined near each piece, δ > 0 on the piece with its edge. GraphComplete asks the function C¹ near the piece, SpearCurves differentiable at the points of the piece. The first implies the second (probe_bridge, compiled). Neither is narrower than « smooth near each closed piece »; both are narrower than « smooth inside each piece ».",
+  "smooth_inside_only": "Not covered by either, and the lemma is then not true as printed. (1) τ = 1/r − (r − 1)^{1/3}, R > 1: continuous, smooth for r ≠ 1, δ = 1 + 2/r² + (2/3)(r − 1)^{−2/3} ≥ 1/r²; near r = 1 the graph is r − 1 + (τ − 1/r)³ = 0, a smooth surface with tangent plane dr = 0 at r = 1, which contains the null vector ∂_τ. So item 1 does not give « all tangent vectors are spacelike » (l.227). It is not C¹ by pieces, since it is not locally Lipschitz (IsPiecewiseC1.locallyLipschitzOn). Its completeness holds. (2) τ = r/2 − r²(1 − cos θ)/R, one piece 0 ≤ θ ≤ 2π: δ ≥ (2r/R)(1 − cos θ) > 0 inside, δ = 0 on the edge θ = 0 (probe_null_edge, compiled). The edge has length 0; a sequence with r_n → 0 is at distance at most π r_n from it, so converges to any of its points; a sequence with r_n ≥ ρ has a limit by compactness. So the length space is complete and τ → 0: item 2 fails for the Cauchy sense of « complete »; for the sense « no inextendible curve of finite length » (l.797) the graph is not complete.",
+  "what_survives_by_hand": "The completeness in item 1 holds for a continuous τ_Σ smooth inside pieces bounded by C¹ arcs: δ ≥ C²/r² bounds g from above along segments, hence C times the variation of log r by the length. Not needed for the rows."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "what": "the file graduated by the rules, with lean_edits and all marks, -DwarningAsError=true at the pin, from the modules it imports; before the edits also with `import GX`, the whole strict library: no name clash. #print axioms on 18 declarations: propext, Classical.choice, Quot.sound. Header ends at character 5160. No name begins with not_. No lake build."
+ },
+ "scope": "git status: only the closer's file and campaign directory for this target; the other new files are of other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean, SCOPE; REPORT not_proved",
+   "what": "« not covered » does not say that the uncovered case is false, which is why the sense is the right one",
+   "fix": "lean_edits 1, report_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean, docstring of minkQ_graphDev_sub",
+   "what": "V = p − q, where the variables are a and b",
+   "fix": "lean_edits 2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean, docstrings of surface_complete_one and surface_complete_two",
+   "what": "the lines of the items are 785–787 and 788–789",
+   "fix": "lean_edits 3, 4"
+  }
+ ],
+ "checked_claims": [
+  "l.856–881, proofs of (i) and (ii) exchanged: true. l.865, −M/r² for 2∂_rτ = −2M/r²: true, harmless",
+  "the title of the target is true and needs no change",
+  "creaseFun_instance meets all the hypotheses of both items at once, C = 1, every R",
+  "the formula of minkQ_graphDev_sub: ((a₁+b₁)/2)²w² − u²w²/4 = a₁b₁w², recomputed"
+ ],
+ "probe": {
+  "on": "GX.BTZ.Surgery, resp. GX and the file",
+  "result": "compiled, 0 sorry, standard axioms",
+  "null_edge": "/-- τ = r/2 − r²(1 − cos θ)/R -/\ntheorem probe_null_edge {R : ℝ} (hR : 0 < R) {r θ : ℝ} (hr : 0 < r) (hrR : r ≤ R) :\n    ∃ L : ℝ × ℝ →L[ℝ] ℝ, HasFDerivAt (fun p : ℝ × ℝ => p.1 / 2 - p.1 ^ 2 * (1 - Real.cos p.2) / R) L (r, θ) ∧\n      2 * r / R * (1 - Real.cos θ) ≤ E0Surgery.spacelikeDelta (L (1, 0)) (L (0, 1)) r ∧\n      (Real.cos θ = 1 → E0Surgery.spacelikeDelta (L (1, 0)) (L (0, 1)) r = 0) := by\n  have h0 : HasFDerivAt (fun p : ℝ × ℝ => p.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) (r, θ) := hasFDerivAt_snd\n  have h2 := h0.cos\n  have h1 : HasFDerivAt (fun p : ℝ × ℝ => p.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) (r, θ) := hasFDerivAt_fst\n  have H := (h1.mul_const (1/2)).sub (((h1.pow 2).mul (h2.const_sub 1)).mul_const (1/R))\n  refine ⟨_, H.congr_of_eventuallyEq (Eventually.of_forall fun p => ?_), ?_, ?_⟩\n  · simp; ring\n  · have e : (Real.sin θ)^2 = (1 - Real.cos θ) * (1 + Real.cos θ) := by\n      have := Real.sin_sq_add_cos_sq θ; linarith\n    have hc := Real.cos_le_one θ\n    simp [E0Surgery.spacelikeDelta]\n    have key : (r ^ 2 * Real.sin θ * R⁻¹ / r)^2 = r^2 / R^2 * ((1 - Real.cos θ) * (1 + Real.cos θ)) := by\n      rw [← e]; field_simp\n    have k1 : r ^ 2 / R ^ 2 ≤ r / R := by\n      rw [div_le_div_iff₀ (by positivity) hR]; nlinarith [mul_pos hr hR]\n    have k2 : r^2 / R^2 * ((1 - Real.cos θ) * (1 + Real.cos θ)) ≤ r / R * ((1 - Real.cos θ) * 2) := by\n      apply mul_le_mul k1 _ (mul_nonneg (by linarith) (by linarith [Real.neg_one_le_cos θ])) (by positivity)\n      apply mul_le_mul_of_nonneg_left (by linarith) (by linarith)\n    have k3 : r * R⁻¹ = r / R := rfl\n    ring_nf at key k2 k3 ⊢\n    nlinarith\n  · intro hc\n    have hs : Real.sin θ = 0 := by\n      have := Real.sin_sq_add_cos_sq θ; rw [hc] at this; nlinarith\n    simp [E0Surgery.spacelikeDelta, hc, hs]\n",
+  "bridge": "theorem probe_bridge (h : E0Surgery.IsPiecewiseSpacelikeGraph g D) : E0SpearCurves.IsPiecewiseSpacelikeGraph g D := by\n  obtain ⟨hp, ι, K, f, hg, hδ⟩ := h\n  exact ⟨hp, ι, K, f, hg.closed, hg.cover, hg.locFinite, fun i p hpi => ⟨hg.eqOn i hpi, _, hg.hasFDerivAt hpi, hδ i p hpi⟩⟩   -- run on a copy of the structure of SpearCurves.lean"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean",
+   "old": "* The sense of « piecewise smooth » and of « spacelike » for such a graph is a definition the text does\n  not give. A function smooth in the interior of a piece without a `C¹` extension across its edge is\n  not covered.\n",
+   "new": "* The sense of « piecewise smooth » and of « spacelike » for such a graph is a definition the text does\n  not give. A function smooth in the interior of a piece without a `C¹` extension across its edge is\n  not covered. By hand, the edges cannot be left free: `τ = 1/r − (r − 1)^{1/3}` over `r ≤ R`, `R > 1`,\n  has `δ ≥ 1/r²` for `r ≠ 1`, and its graph, a smooth surface near `r = 1`, has there the light-like\n  tangent vector `∂_τ`; `τ = r/2 − r² (1 − cos θ)/R` has `δ > 0` off the ray `θ = 0` and `δ = 0` on it:\n  this ray has length `0`, every Cauchy sequence converges, and `τ → 0` at the axis.\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean",
+   "old": "with `V = p − q = (u, w)` and `r_m` the mean radius",
+   "new": "with `V = a − b = (u, w)` and `r_m` the mean radius"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean",
+   "old": "item 1 (`BTZ_1.tex`, l.781–785)",
+   "new": "item 1 (`BTZ_1.tex`, l.781–787)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean",
+   "old": "item 2 (`BTZ_1.tex`, l.786–790)",
+   "new": "item 2 (`BTZ_1.tex`, l.788–789)"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-e0-graph-complete/REPORT.json",
+   "old": "\"scaffold/GXScaffold/BTZ/GraphComplete.lean\": \"40c7429cf31d0268229fcf6e22a5f711b5866eda3eca273a9bec427c71589442\"",
+   "new": "\"scaffold/GXScaffold/BTZ/GraphComplete.lean\": \"ebe0550d24bc303161ac98575009d1a7b9ff61d478aaadaf3a646716182b57ed\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-e0-graph-complete/REPORT.json",
+   "old": "with no C^1 extension across its edge, is not covered by IsPiecewiseC1.",
+   "new": "with no C^1 extension across its edge, is not covered by IsPiecewiseC1. By hand (AUDIT-1) the edges cannot be left free: tau = 1/r - (r-1)^{1/3} meets the bound of item 1 where it is differentiable and its graph has a light-like tangent vector at r = 1; tau = r/2 - r^2 (1 - cos theta)/R has delta > 0 off one ray, its length space is complete, and tau -> 0 at the axis."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean": {
+   "before": "40c7429cf31d0268229fcf6e22a5f711b5866eda3eca273a9bec427c71589442",
+   "after": "ebe0550d24bc303161ac98575009d1a7b9ff61d478aaadaf3a646716182b57ed"
+  },
+  "lean-gx/campaign/T-btz-e0-graph-complete/REPORT.json": {
+   "before": "b63d707aae5c424ee976247d68ea374c117ca00d7a8fd69b6238609a90a33f6f",
+   "after": "628bd0c96a6476ad4d9a3c3c6bf44b3f66f0ca27b73d610aeafeb177a53f4bdb"
+  }
+ },
+ "master_text": {
+  "note": "Graduation, no label. After lean_edits. Written against the hub as in /tmp/atlas02f/chk70.",
+  "1_file": "git mv lean-gx/scaffold/GXScaffold/BTZ/GraphComplete.lean lean-gx/GX/BTZ/GraphComplete.lean: no GXScaffold import and no `open GX` line, so the text does not change.",
+  "2_curation": [],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BTZ.TraceComplete",
+   "line": "import GX.BTZ.GraphComplete"
+  },
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "Completeness of a graph Σ* over the punctured disc of E₀: work on the strip, its universal cover, with GX.E0Surgery.D_complete_iff; and « C¹ by pieces » is IsPiecewiseC1, with exists_slope for the derivative along a curve",
+   "body": "GX/BTZ/GraphComplete.lean, namespace GX.E0Surgery. (1) D_complete_iff: for a graph spacelike by pieces, read in any connected E₀-manifold through an injective E₀-morphism ψ on an open W, the induced length of Σ* is complete if and only if the pulled-back length of the strip is; completeSpace_graphE0_iff in E₀, which as a connected E₀-manifold is e0Open. The general form is completeSpace_of_lift (completeness goes down along a 1-Lipschitz map whose short distances lift) and completeSpace_of_lift_of_separated (up, when the fibres are uniformly separated). (2) IsPiecewiseC1 K f g D: closed pieces, locally finite on D, g equal on each to a function that is C¹ near it. exists_slope: where a curve in D is differentiable, one piece through the point gives the slope of g along it; no measure theory is needed. From it locallyLipschitzOn (D convex), ae_density for the length of a Lipschitz path, and regPiece: the closures of the interiors of the pieces are enough. (3) unifSpacelike_of_piecewise: δ > 0 on the pieces, edges included, gives UnifSpacelike, across creases and at the rim; continuous_toSpace_of_unif: then the length refines the topology. (4) The edges matter: with δ > 0 only inside the pieces an edge can be light-like and has length 0, and then a graph can be complete for the pseudo-distance and bounded near the axis, τ = r/2 − r²(1 − cos θ)/R. (5) minkQ_graphDev_sub gives the square of a chord of the graph exactly. Pitfall: rw fails on pathLength inside an edist of PulledLength or InducedLengthSpace, whose types agree only by definition; use .trans and .trans_lt."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "By estimate 250 to 400 lines for (1) and 500 to 800 for (2) and (3)",
+    "new": "By estimate 250 to 400 lines for (1) and 500 to 800 for (2) and (3). RESULT (audit, 2026-12-29, one dispatch): GX/BTZ/GraphComplete.lean, 0 sorry: GX.E0Surgery.completeSpace_graphE0_iff and D_complete_iff for (1), surface_complete_one for (2), surface_complete_two for (3), and curve_extension with its two items. « Smooth by pieces » is C¹ near each closed piece, edges included; by hand, with the edges left free the lemma of l.781 does not hold"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "wait on T-btz-e0-graph-complete and",
+    "new": "wait on T-btz-e0-graph-complete (done: GX.E0Surgery.curve_extension, and D_complete_iff to carry completeness between a graph in a spear chart and its strip) and"
+   }
+  ],
+  "6_statuses": [
+   "T-btz-e0-graph-complete: done, with the commit"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.{CauchyEasy,SurfaceCompleteLip}` |",
+    "new": "| `GX.BTZ.GraphComplete` | `btzlem:surface_complete`, `btzlem:curve_extension` | the graphs over the punctured disc of E₀, smooth by pieces: δ ≥ C²/r² gives spacelike and complete, complete gives τ → +∞ at the axis, for the length of the graph itself; the extension of a curve on the rim to a compact or to a complete graph |\n| `GX.BTZ.{CauchyEasy,SurfaceCompleteLip}` |"
+   }
+  ]
+ },
+ "if_certified": {
+  "condition": "After master_text. DEC-NNN (the next free number) is needed for both rows; with it each row can be taken by itself: `both`, then the row's own pairs. DATE is the day.",
+  "dec_row": {
+   "file": "registers/DECISIONS.md",
+   "insert_after": "the last DEC row (DEC-358 in chk70)",
+   "row": "| DEC-NNN | DATE | btz § 2.1, « piecewise smooth » and « spacelike » said of the graphs of btzlem:curve_extension (l.704–712), btzlem:surface_complete (l.781–792), btzlem:intersect_number_compact (l.885–896), btzlem:intersect_number_complete (l.897–908) and btzcor:intersect (l.910–912), after T-btz-e0-graph-complete (GraphComplete.lean) and T-btz-e0-spear-curves (SpearCurves.lean); DEC-117 and DEC-357 are kept: (a) the text says « piecewise smooth » of τ_Σ at l.707, l.708, l.749 and l.781 and defines it nowhere; l.885–912 say only « a spacelike surface », the graph of « some function »; l.227 defines « spacelike » for a smooth surface: facts. The choice, definitional, is one sense for the five rows: the closed disc, or the punctured one, is covered by closed pieces, finitely many near each point other than the centre; on each piece τ_Σ is the restriction of a function that is smooth near the piece, so that τ_Σ is continuous; Σ is spacelike when the tangent vectors of each piece are, at each point of the piece, its edge included (DEC-357 (a)). For l.885–912 this contains the smooth surfaces. (b) What the theorems cover. All of them contain this sense, and each asks for less than « smooth », as far as its proof goes: this is not a difference of reading. For l.781 the functions are C¹ near their pieces, whose shape is free (GX.E0Surgery.IsPiecewiseC1). For the three counts they are only differentiable at each point of their piece (GX.E0SpearCurves.IsPiecewiseSpacelikeGraph), so a graph of the first kind is one of the second, a theorem compiled by the audit; over the whole disc τ_Σ is also continuous at the centre, where nothing else is asked (DEC-357 (b)). L.704 is an existence, and what is built has the sense above in its strongest form: two pieces, r ≤ R/2 and r ≥ R/2, in (i), one piece in (ii). « Wherever this expression is well defined » (l.787) is where τ_Σ is differentiable. (c) The other sides. First, a τ_Σ that is continuous and smooth only inside the pieces, with nothing asked on the edges. No theorem covers it, and the statements then fail, by hand, unless more is said. With τ = 1/r − (r − 1)^{1/3} and R > 1, δ ≥ 1/r² wherever it is defined, and the graph, a smooth surface near r = 1, has there the light-like tangent vector ∂_τ: item 1 of l.781 does not give a spacelike surface in the sense of l.227. With τ = r/2 − r²(1 − cos θ)/R, δ > 0 off the ray θ = 0 and δ = 0 on it (the two values of δ are compiled by the audit): this ray, cut out as an edge, is light-like and has length 0, all Cauchy sequences converge, and τ → 0 at the axis, against item 2, if « complete » is said of Cauchy sequences; if it is said of curves of finite length, as in the printed proof (l.797), this graph is not complete. The same τ plus a positive constant is a graph over the disc that has a whole segment in common with a causal curve that follows the axis and then this ray, where l.885 counts one point. Second, a τ_Σ whose derivatives, inside each piece, have limits on its edge: for pieces bounded by regular arcs without cusps it is the sense chosen, by the extension theorem of Whitney (by hand). Third, a τ_Σ that jumps from a piece to the next: its graph is not a surface. (d) « Complete » (l.708, l.785, l.788) is said of Σ* itself, with the infimum of the lengths of its Lipschitz paths, the circle r = R included: l.227 has « metrically complete », a fact. That this is the same as for the strip, which DEC-117 accepts for gx § 4, is a theorem (GX.E0Surgery.completeSpace_graphE0_iff). (e) Not ruled here: OQ-158, which is about graphs that are only Lipschitz; T-btz-scope, which these rows, printed for E₀, do not need; the other words of l.885–912, on the curve, sup(c) and the shaft; and this row alone does not certify the three rows of l.885–912, which are for the audit of T-btz-e0-spear-curves. The statements of record are GX.E0Surgery.surface_complete_one, GX.E0Surgery.surface_complete_two and GX.E0Surgery.curve_extension | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |",
+   "serves": "the five rows l.704, l.781, l.885, l.897, l.910; the audit of T-btz-e0-spear-curves need not write another for « piecewise smooth » and « spacelike »"
+  },
+  "both": [
+   {
+    "file": "lean-gx/GX/BTZ/GraphComplete.lean",
+    "old": "Target T-btz-e0-graph-complete;\nthe rows are not marked here.",
+    "new": "Target T-btz-e0-graph-complete;\n« piecewise smooth », « spacelike » and « complete » are read as in DEC-NNN."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/GraphComplete.lean",
+    "old": "| « piecewise smooth » | ✓ read `IsPiecewiseC1`:",
+    "new": "| « piecewise smooth » | ✓ read `IsPiecewiseC1` (DEC-NNN):"
+   }
+  ],
+  "btzlem:surface_complete": {
+   "verdict": "A",
+   "ruling": "DELEGABLE, DEC-NNN",
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BTZ/GraphComplete.lean",
+     "old": "`btzlem:surface_complete` (`BTZ_1.tex:781–792`, proof l.793–850)",
+     "new": "**`btzlem:surface_complete`** (`BTZ_1.tex:781–792`, proof l.793–850)"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzlem:surface_complete\"\nextra_lean_files = [\"GX/BTZ/Surgery.lean\", \"GX/BTZ/SurfaceCompleteLip.lean\", \"GX/BTZ/C1SpacelikeDev.lean\", \"GX/BTZ/C1SpacelikeDevLip.lean\"]\ndecls = [\"GX.E0Surgery.lem_surface_complete_one\", \"GX.E0Surgery.lem_surface_complete_two\", \"GX.E0Surgery.edist_le_seg_lip\", \"GX.E0Surgery.locallyLipschitzOn_of_spacelikeDevelopment\", \"GX.E0Surgery.lem_surface_complete_two_lipOn\", \"GX.E0Surgery.lem_surface_complete_two_unif\", \"GX.E0Surgery.lem_surface_complete_two_of_open\", \"GX.E0Surgery.spacelikeDevelopment_graphDevOn\", \"GX.E0Surgery.spacelikeDevelopment_openStrip\", \"GX.E0Surgery.cusp_spacelikeDevelopment\", \"GX.E0Surgery.cusp_lipOn_hyps\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-e0-graph-complete: the Lean is for τ_Σ of class C¹ on the whole strip, in one piece and differentiable across the rim r = R, where the paper has « piecewise smooth »; and « complete » is for the strip ]0, R] × R, the universal cover of Σ*, and not for Σ*\"",
+     "new": "label = \"btzlem:surface_complete\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/GraphComplete.lean\", \"GX/BTZ/Surgery.lean\", \"GX/BTZ/SurfaceCompleteLip.lean\", \"GX/BTZ/C1SpacelikeDev.lean\", \"GX/BTZ/C1SpacelikeDevLip.lean\"]\ndecls = [\"GX.E0Surgery.surface_complete_one\", \"GX.E0Surgery.surface_complete_two\", \"GX.E0Surgery.IsPiecewiseC1\", \"GX.E0Surgery.IsPiecewiseSpacelikeGraph\", \"GX.E0Surgery.graphE0\", \"GX.E0Surgery.delta_pos_of_le\", \"GX.E0Surgery.delta_pos_iff_spacelike\", \"GX.E0Surgery.completeSpace_graphE0_iff\", \"GX.E0Surgery.D_complete_iff\", \"GX.E0Surgery.continuous_toSubtype_graphE0\", \"GX.E0Surgery.creaseFun_instance\", \"GX.E0Surgery.lem_surface_complete_one\", \"GX.E0Surgery.lem_surface_complete_two\", \"GX.E0Surgery.edist_le_seg_lip\", \"GX.E0Surgery.locallyLipschitzOn_of_spacelikeDevelopment\", \"GX.E0Surgery.lem_surface_complete_two_lipOn\", \"GX.E0Surgery.lem_surface_complete_two_unif\", \"GX.E0Surgery.lem_surface_complete_two_of_open\", \"GX.E0Surgery.spacelikeDevelopment_graphDevOn\", \"GX.E0Surgery.spacelikeDevelopment_openStrip\", \"GX.E0Surgery.cusp_spacelikeDevelopment\", \"GX.E0Surgery.cusp_lipOn_hyps\"]"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "notes = \"T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B21 row, marked there as brunswic2021cauchy:lem:surface_complete when they were gx's cited results (DEC-23). T-btz-e0-six-rows (atlas-team), audit AUDIT-1: the lemma is printed for a graph in E₀ (l.781), so T-btz-scope does not bear on it. Both items are proved for one C¹ piece and the completeness of the strip (GX.E0Surgery.lem_surface_complete_one, lem_surface_complete_two); see blocked_on. OQ-158 is not needed for the printed lemma, whose τ_Σ is piecewise smooth, so that « spacelike » is that of btzlem:surface_causal; it is about graphs that are only Lipschitz, as in l.1602. T-btz-surface-complete-lip (atlas-team, 2026-11-28), audit AUDIT-1 minor (a checklist cell, fixed). Part (ii) without smoothness (GX.BTZ.SurfaceCompleteLip, sorry-free): for any g whose development graphDev g R is a Causal.Flat.SpacelikeDevelopment with complete pulled length, g → +∞ at the axis (lem_surface_complete_two_lip); such a g is automatically locally Lipschitz (locallyLipschitzOn_of_spacelikeDevelopment). « spacelike » for a non-smooth graph read as SpacelikeDevelopment (OQ-152 (b)); that the paper's C¹ spacelike graphs meet it is not proved. T-btz-c1-spacelike-development (atlas-team, 2026-11-28), audit AUDIT-1 clean. Correction to the previous note: lem_surface_complete_two_lip is vacuous for R > 0 — SpacelikeDevelopment (graphDev g R) ↔ R ≤ 0 (spacelikeDevelopment_graphDev_iff: the closed strip includes the rim, a SpacelikeDevelopment has no boundary) — so it is no longer listed as an anchor. The Lipschitz form of record is now lem_surface_complete_two_lipOn (a development spacelike over an open Ω containing the strip; non-vacuous, the cusp meets it with Ω = {r > 0}) and lem_surface_complete_two_unif (uniform spacelikeness + continuity of the pulled length's map), both sorry-free in the scaffold; a C¹ spacelike graph on an open neighbourhood of the strip is covered (lem_surface_complete_two_of_open). The strict C¹ lemma on the closed strip is not derived from them (UnifSpacelike and continuity at the rim not proved). Reading: OQ-158.\"",
+     "new": "notes = \"As printed, for a graph in E₀ (l.781), so T-btz-scope does not bear on it (GX/BTZ/GraphComplete.lean). τ_Σ is smooth by pieces: closed pieces, finitely many near each point of the punctured disc, on each of which it is a function that is C¹ near the piece; they may accumulate at the centre. (1) If δ ≥ C²/r² at the points r < R where τ_Σ is differentiable, then Σ* is spacelike, on each piece, its edge and the rim included, and complete (GX.E0Surgery.surface_complete_one). (2) If Σ* is spacelike and complete, then τ_Σ goes to infinity at the axis, uniformly in θ (GX.E0Surgery.surface_complete_two). « Complete » is said of Σ* itself in E₀, with the infimum of the lengths of its Lipschitz paths, rim included; it is the same as for the strip ]0, R] × R, its universal cover (GX.E0Surgery.completeSpace_graphE0_iff, and D_complete_iff for a graph in a chart of any connected E₀-manifold). The senses of « piecewise smooth » and « spacelike » are those of DEC-NNN and DEC-357. Instance with creases, 2/r plus the absolute value of sin θ: GX.E0Surgery.creaseFun_instance. Sorry-free, standard axioms. OQ-158, on graphs that are only Lipschitz, as in l.1602, is not needed here and stays open; for these, item 2 is GX.E0Surgery.lem_surface_complete_two_lipOn (a development spacelike over an open set that contains the closed strip) and lem_surface_complete_two_unif.\""
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "paper_findings = [\"BTZ_1.tex l.840, a slip",
+     "new": "paper_findings = [\"BTZ_1.tex l.781–790, imprecise: « piecewise smooth » and « spacelike » have to be said of the pieces with their edges (DEC-NNN). By hand: τ = 1/r − (r − 1)^{1/3}, R > 1, has δ ≥ 1/r² wherever δ is defined, and its graph has at r = 1 the light-like tangent vector ∂_τ, so item 1 needs τ_Σ to be C¹ up to the edges; and τ = r/2 − r²(1 − cos θ)/R has δ > 0 off the ray θ = 0 and δ = 0 on it, its Cauchy sequences all converge, this ray having length 0, and it goes to 0 at the axis, so item 2 needs δ > 0 on the edges.\", \"BTZ_1.tex l.840, a slip"
+    }
+   ]
+  },
+  "btzlem:curve_extension": {
+   "verdict": "A",
+   "ruling": "DELEGABLE, DEC-NNN",
+   "pairs": [
+    {
+     "file": "lean-gx/GX/BTZ/GraphComplete.lean",
+     "old": "`btzlem:curve_extension`\n(`BTZ_1.tex:704–712`",
+     "new": "**`btzlem:curve_extension`**\n(`BTZ_1.tex:704–712`"
+    },
+    {
+     "file": "papers/btz/certificate/curation.toml",
+     "old": "label = \"btzlem:curve_extension\"\nextra_lean_files = [\"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.E0Surgery.lem_curve_extension_ii_complete\", \"GX.E0Surgery.lem_curve_extension_i\", \"GX.E0Surgery.IsSpacelikeDiscGraph\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-e0-graph-complete: in (ii), « complete » is proved for the strip ]0, R] × R with the pulled-back metric, the universal cover of the graph, and not for the graph itself\"\npaper_findings = [\"BTZ_1.tex l.856–881, two slips of the printed proof, without effect on the lemma: the proofs of (i) and (ii) are exchanged (the function of l.858 goes to infinity at the axis and is the one of (ii), that of l.872–876 is the one of (i)); and l.865 has −M/r² for 2∂_r τ, where it is −2M/r², which only makes δ larger.\"]\nnotes = \"T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B21 row, marked there as brunswic2021cauchy:lem:curve_extension when they were gx's cited results (DEC-23). T-btz-e0-six-rows (atlas-team), audit AUDIT-1: the lemma is printed for a spear of E₀ (l.704), so T-btz-scope does not bear on it. (i) is proved as printed, and more: τ_Σ is positive, continuous, made of two smooth pieces, constant near the axis, each piece is spacelike, the height above the graph increases along ≤ on all of {r ≤ R}, axis included, and the graph is compact (GX.E0Surgery.lem_curve_extension_i). In (ii) τ_Σ is smooth, positive and spacelike and goes to infinity at the axis (GX.E0Surgery.lem_curve_extension_ii_complete); its completeness is that of the strip, see blocked_on. For gx § 4 DEC-117 accepts the strip.\"",
+     "new": "label = \"btzlem:curve_extension\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/GraphComplete.lean\", \"GX/BTZ/Surgery.lean\"]\ndecls = [\"GX.E0Surgery.curve_extension\", \"GX.E0Surgery.completeSpace_graphE0_iff\", \"GX.E0Surgery.graphE0\", \"GX.E0Surgery.IsPiecewiseSpacelikeGraph\", \"GX.E0Surgery.IsPiecewiseC1\", \"GX.E0Surgery.IsSpacelikeDiscGraph\", \"GX.E0Surgery.lem_curve_extension_ii_complete\", \"GX.E0Surgery.lem_curve_extension_i\"]\npaper_findings = [\"BTZ_1.tex l.856–881, two slips of the printed proof, without effect on the lemma: the proofs of (i) and (ii) are exchanged (the function of l.858 goes to infinity at the axis and is the one of (ii), that of l.872–876 is the one of (i)); and l.865 has −M/r² for 2∂_r τ, where it is −2M/r², which only makes δ larger.\"]\nnotes = \"As printed, for a spear of E₀ (l.704), so T-btz-scope does not bear on it: GX.E0Surgery.curve_extension (GX/BTZ/GraphComplete.lean). For τ_Σ^R positive on the circle r = R, smooth or only C^n with n ≥ 1: (i) τ_Σ is positive, continuous on the closed disc, made of two pieces of the same class, r ≤ R/2, where it is constant, and r ≥ R/2; each piece is spacelike, its edge included, the height above the graph increases strictly along ≤ on all of {r ≤ R}, axis included, and the graph is compact; (ii) τ_Σ is positive, of the same class, in one piece, over the punctured disc, and its graph is spacelike and complete, for the length of the graph itself, rim included. Both extend τ_Σ^R, and both graphs lie in the spear. The senses of « piecewise smooth », « spacelike » and « complete » are those of DEC-NNN. The completeness is carried from the strip ]0, R] × R, the universal cover of the graph (GX.E0Surgery.lem_curve_extension_ii_complete), by GX.E0Surgery.completeSpace_graphE0_iff; and τ_Σ goes to infinity at the axis (GX.E0Surgery.surface_complete_two). Sorry-free, standard axioms.\""
+    }
+   ]
+  },
+  "hub_toml": {
+   "when": "the two rows certified, the three of T-btz-e0-spear-curves not",
+   "pairs": [
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "one of them is certified, and the five others are proved in narrower forms",
+     "new": "three of them are certified, and the three others, on the intersection of a graph with a causal curve, wait on T-btz-e0-spear-curves"
+    }
+   ],
+   "if_all_five": [
+    {
+     "file": "reports/atlas/hub.toml",
+     "old": "one of them is certified, and the five others are proved in narrower forms",
+     "new": "and all six are certified"
+    }
+   ]
+  },
+  "commands": [
+   "make -C lean-gx check",
+   "python3 tools/ledger_curate.py --paper papers/btz",
+   "ledger build and check of btz, gx, bbs",
+   "registers.py check; roadmap.py check; restate.py check btz",
+   "make -C reports/atlas"
+  ]
+ },
+ "if_not_certified": {
+  "condition": "master_text applied and the rows left as they are: their blocked_on would name a target that is done",
+  "pairs": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "blocked_on = \"T-btz-e0-graph-complete: in (ii), « complete » is proved for the strip ]0, R] × R with the pulled-back metric, the universal cover of the graph, and not for the graph itself\"",
+    "new": "blocked_on = \"a ruling on « piecewise smooth » and « spacelike » for a graph smooth by pieces: the row proposed in lean-gx/campaign/T-btz-e0-graph-complete/AUDIT-1.json. The lemma is proved as printed, with « complete » said of the graph itself, by GX.E0Surgery.curve_extension (GX/BTZ/GraphComplete.lean)\""
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "blocked_on = \"T-btz-e0-graph-complete: the Lean is for τ_Σ of class C¹ on the whole strip, in one piece and differentiable across the rim r = R, where the paper has « piecewise smooth »; and « complete » is for the strip ]0, R] × R, the universal cover of Σ*, and not for Σ*\"",
+    "new": "blocked_on = \"a ruling on « piecewise smooth » and « spacelike » for a graph smooth by pieces: the row proposed in lean-gx/campaign/T-btz-e0-graph-complete/AUDIT-1.json. The lemma is proved as printed, by GX.E0Surgery.surface_complete_one and surface_complete_two (GX/BTZ/GraphComplete.lean)\""
+   }
+  ]
+ },
+ "further_round_needed": true,
+ "further_round_reason": "no new Lean code; the DEC row and the paper finding rest on two examples by hand, which a second reader should recompute before they are written in the register",
+ "rehearsal": {
+  "where": "a clone of the hub at 517a99cd, overlaid with /tmp/atlas02f/chk70 and the files of this target; SpearCurves.lean and EGeZeroCausality.lean of the scaffold left out",
+  "what": "every old string occurs once; lean_edits, report_edits, master_text, then: both rows, both rows in the other order, surface_complete alone, and if_not_certified alone. ledger_curate, ledger build and check of btz, registers, roadmap, restate check btz: rc 0 in the four cases. The graduated file with the marks compiles with -DwarningAsError=true, standard axioms",
+  "closed_rows_of_btz": "11 before, 13 with both rows, 12 with one, 11 if not certified",
+  "not_run": "lake build, make check, the ledgers of gx and bbs, the atlas, kb"
+ }
+}
