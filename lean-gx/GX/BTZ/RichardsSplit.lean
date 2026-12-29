@@ -10,7 +10,9 @@ None of the three rows is marked: `𝔼₀` only (T-btz-scope), `M` connected is
 association: countably many BTZ lines). The second countability of each line, which
 `GX.BTZMax.RichardsInput` also packed, is proved (`GX.BTZLine.secondCountable_line`), and
 `GX.BTZLine.richardsInput_iff_countableLines` shows nothing is lost. The `RichardsInput` forms in
-`GX.BTZ.MaxExtension` are kept; the forms here sit beside them.
+`GX.BTZ.MaxExtension` are kept; the forms here sit beside them. Both inputs are now theorems, and
+the form of record, with neither, is `GX.BTZMax.btz_ext_of_globallyHyperbolic`
+(`GX/BTZ/CountableLines.lean`).
 
 * `btzthm:BTZ_ext` — `BTZ_1.tex:1528` (proof l.1535–1554) — `GX.BTZMax.btz_ext_of_countableLines`
   (existence of a globally hyperbolic BTZ-extension maximal among such, inextensible, universal,
@@ -39,7 +41,7 @@ association: countably many BTZ lines). The second countability of each line, wh
 | `M` globally hyperbolic | ✓ carried |
 | `M` Hausdorff, second countable (l.261) | ✓ carried |
 | (none) | ⚠ strengthened: `M` connected (as in `GX.BTZMax.btz_ext`) |
-| Richards' theorem MR143186 and the line-to-puncture association (l.1544) | ⚠ named cited input `GX.BTZLine.CountableLinesInput M`: in a Hausdorff connected `𝔼₀`-manifold with a BTZ-embedding of `M`, any two points of which lie in one open, second countable, globally hyperbolic BTZ-extension of `M`, the connected components of `sing₀` are countably many. That is the paper's « Therefore, `sing₀(M̄)` has at most countably many connected components » |
+| Richards' theorem MR143186 and the line-to-puncture association (l.1544) | ⚠ here a hypothesis, `GX.BTZLine.CountableLinesInput M`, a theorem in `GX/BTZ/CountableLines.lean`: in a Hausdorff connected `𝔼₀`-manifold with a BTZ-embedding of `M`, any two points of which lie in one open, second countable, globally hyperbolic BTZ-extension of `M`, the connected components of `sing₀` are countably many. That is the paper's « Therefore, `sing₀(M̄)` has at most countably many connected components » |
 | « Δ admits a Riemannian metric and is thus second countable » (l.1546) | ✓ proved, not assumed (`GX.BTZLine.secondCountable_line`, `isLindelof_line`) |
 | « maximal among such extensions » | ✓ carried as `AbstractDev.IsMaximal`, strengthened: inextensible and universal |
 | « unique up to equivalence » | ✓ carried: every maximal one is equivalent to it |
@@ -49,7 +51,8 @@ association: countably many BTZ lines). The second countability of each line, wh
 * **The cited input.** Richards' classification of non-compact surfaces is not in mathlib (its
   only ends are those of `SimpleGraph`), nor is the association of a BTZ line with a puncture of a
   Cauchy surface. Their consequence, « countably many lines », is the hypothesis
-  `CountableLinesInput M`, never an axiom. It is equivalent to `RichardsInput M`
+  `CountableLinesInput M`, never an axiom; it is proved without either, for every `M`
+  (`GX.BTZLine.countableLinesInput`). It is equivalent to `RichardsInput M`
   (`GX.BTZLine.richardsInput_iff_countableLines`), so the theorem here and `GX.BTZMax.btz_ext`
   have the same strength; this one names only what the paper cites.
 * **The route** is `GX.BTZMax.btz_ext`'s (Zorn, `Causal.AbstractDev`), through

@@ -15,8 +15,9 @@ The text says so at l.1249, l.1476 and l.1505; the definition says the opposite 
 - **Recommended: CAUCHY, YES.** § 7 is about globally hyperbolic examples, § 7.2 about conical singularities, and l.3038 needs no new hypothesis.
 
 **OQ-212 (l.1394–1402). May the report on Matschull's spacetimes be left out, as a report on another paper?** YES or NO.
-- YES: the remark leaves the count; we do not say whether the report is right.
-- NO: it stays open until these spacetimes are built, and we have no route for that yet.
+- YES: the remark leaves the count, and nothing of it is certified.
+- NO: it stays open. For two massive particles we have built a spacetime with the three lines and a closed time-like curve, by an extension beyond the BTZ-like line; it is not claimed to be Matschull's. The light-like pair takes one or two proofs more, and YES to OQ-179.
+- In both cases, please look at l.1400–1402. In [matschull], p. 25 of the arXiv version, the closed curves are in the spacetimes where the particles do not collide, and these do not have the BTZ-like line; or in an extension beyond that line. « These examples » joins the two.
 - **Recommended: YES.** No proof of the paper uses these lines.
 
 **OQ-216 (l.1832–1842). May the theorem on convex polyhedra be left out of the count?** YES or NO.

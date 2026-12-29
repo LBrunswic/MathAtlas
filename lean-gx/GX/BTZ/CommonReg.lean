@@ -39,7 +39,7 @@ partial (T-btz-scope), and `M`, `N` connected is added (OQ-150 (b), DEC-125 (e))
 ## SCOPE (disclosed)
 
 * **No `RichardsInput`.** The paper's route goes through the existence of `BTZext(Reg M)`
-  (Theorem `theo:BTZ_ext`), which in Lean rests on the named input `GX.BTZMax.RichardsInput`.
+  (Theorem `theo:BTZ_ext`), which in Lean is `GX.BTZMax.btz_ext_of_globallyHyperbolic`.
   Here existence is not needed: `M` itself (with `Reg M ↪ M`) and `N` (with
   `Reg M ≃ Reg N ↪ N`) are two globally hyperbolic BTZ-extensions of `Reg M`, each maximal by
   `𝔼₀`-maximality (`isMaximal_of_isE0Maximal`, from `prop_cauchy_abs_max_of_cauchyCompact_e0`),

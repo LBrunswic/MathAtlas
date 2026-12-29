@@ -6,10 +6,11 @@ import Causal.AbstractDev
 
 Target `T-btz-maximal-extension` (`roadmap/roadmap.toml`, DEC-208). `papers/btz/legacy/labeled/BTZ_1.tex`.
 None of the three rows is marked: `𝔼₀`-manifolds only (T-btz-scope), `M` connected is added (as
-in `GX.Ppcm.btz_ppcm`, which the uniqueness uses), and the second bullet of the proof is carried
-as the named cited input `GX.BTZMax.RichardsInput`, equivalent to « countably many BTZ lines »
-(`GX.BTZLine.CountableLinesInput`, Richards' theorem MR143186; each line's second countability is
-proved, `GX.BTZLine.secondCountable_line`).
+in `GX.Ppcm.btz_ppcm`, which the uniqueness uses). The second bullet of the proof enters here as a
+hypothesis, `GX.BTZMax.RichardsInput`, equivalent to « countably many BTZ lines »
+(`GX.BTZLine.CountableLinesInput`, for which the text cites Richards' theorem MR143186). Both are
+theorems for every `M`, in `GX/BTZ/CountableLines.lean` (`GX.BTZLine.richardsInput`); the form
+without this hypothesis is `GX.BTZMax.btz_ext_of_globallyHyperbolic`, there.
 
 * `btzthm:BTZ_ext` — `BTZ_1.tex:1528` (proof l.1535–1554) — `GX.BTZMax.btz_ext` (existence of a
   globally hyperbolic BTZ-extension maximal among such, inextensible, universal, unique up to
@@ -50,7 +51,7 @@ proved, `GX.BTZLine.secondCountable_line`).
 | `M` globally hyperbolic | ✓ carried |
 | `M` Hausdorff, second countable (l.261) | ✓ carried |
 | (none) | ⚠ strengthened: `M` connected (`E0AbsMax.e0_sfa_of_globalBTZ` on the union, and `GX.Ppcm.btz_ppcm` for uniqueness) |
-| Richards' theorem MR143186 and the line-to-puncture association (l.1544) | ⚠ named cited input `RichardsInput M`: in a Hausdorff connected `𝔼₀`-manifold any two points of which lie in one open, second countable, globally hyperbolic BTZ-extension of `M`, `sing₀` is Lindelöf. It is equivalent (`GX.BTZLine.richardsInput_iff_countableLines`, `GX.BTZ.LineStructure`) to `GX.BTZLine.CountableLinesInput M`, « countably many BTZ lines », the form of record: the second countability of each line (l.1546) is proved there (`GX.BTZLine.secondCountable_line`), not cited. The theorems restated on `CountableLinesInput` are in `GX.BTZ.RichardsSplit` (`GX.BTZMax.btz_ext_of_countableLines`) |
+| Richards' theorem MR143186 and the line-to-puncture association (l.1544) | ⚠ here a hypothesis, `RichardsInput M`, a theorem in `GX/BTZ/CountableLines.lean` (`GX.BTZLine.richardsInput`): in a Hausdorff connected `𝔼₀`-manifold any two points of which lie in one open, second countable, globally hyperbolic BTZ-extension of `M`, `sing₀` is Lindelöf. It is equivalent (`GX.BTZLine.richardsInput_iff_countableLines`, `GX.BTZ.LineStructure`) to `GX.BTZLine.CountableLinesInput M`, « countably many BTZ lines », the form of record: the second countability of each line (l.1546) is proved there (`GX.BTZLine.secondCountable_line`), not cited. The theorems restated on `CountableLinesInput` are in `GX.BTZ.RichardsSplit` (`GX.BTZMax.btz_ext_of_countableLines`) |
 | « maximal among such extensions » | ✓ carried as `AbstractDev.IsMaximal`, strengthened: inextensible (`IsInextensible`) and universal (every globally hyperbolic BTZ-extension maps into it) |
 | « unique up to equivalence » | ✓ carried: every maximal one is equivalent to it (a bijective BTZ-embedding over `M`) |
 
@@ -69,7 +70,7 @@ proved, `GX.BTZLine.secondCountable_line`).
   (`isUniversal_of_isMaximal`, through `GX.Ppcm.btz_ppcm`), whence uniqueness.
 * **The cited input** is not Richards' classification itself, which is not in mathlib: it is the
   consequence the proof draws from it, in the form « `sing₀` is Lindelöf ». It is a hypothesis of
-  `btz_ext`, never an axiom. The second countability of each line is not part of what is cited:
+  `btz_ext`, never an axiom, and it holds for every `M` (`GX.BTZLine.richardsInput`). The second countability of each line is not part of what is cited:
   it is proved in `GX.BTZ.LineStructure`, where `RichardsInput` is shown equivalent to
   `GX.BTZLine.CountableLinesInput` (« countably many lines », the form of record); `btz_ext` on that
   input is `GX.BTZMax.btz_ext_of_countableLines` (`GX.BTZ.RichardsSplit`).
@@ -188,7 +189,7 @@ theorem MR143186, « a surface can only have countably many such ends », whence
 lines, and the second countability of each line through its `(ℝ,ℝ)`-structure): in a Hausdorff,
 connected `𝔼₀`-manifold `C` with a BTZ-embedding of `M`, any two points of which lie in an open,
 second countable, globally hyperbolic BTZ-extension of `M`, the BTZ locus is Lindelöf. Carried as a
-hypothesis, never an axiom; not proved here. -/
+hypothesis in this file; a theorem in `GX/BTZ/CountableLines.lean` (`GX.BTZLine.richardsInput`). -/
 def RichardsInput (M : Type) [TopologicalSpace M] [ChartedSpace E0Y M] : Prop :=
   ∀ (C : Type) [TopologicalSpace C] [T2Space C] [ConnectedSpace C] [ChartedSpace E0Y C]
     [HasGroupoid C e0Groupoid] (ι : M → C), IsBTZEmbedding ι →
@@ -505,7 +506,8 @@ theorem equivalent_of_isMaximal [ConnectedSpace M] {E E' : GHExt M}
     (morphismsCompose.isMor_id E)
   exact ⟨g, hg, (LeftInverse.injective (congrFun h2)), (RightInverse.surjective (congrFun h1))⟩
 
-/-- **`btzthm:BTZ_ext`** (unmarked: `𝔼₀` only, `M` connected added, `RichardsInput` named)
+/-- **`btzthm:BTZ_ext`** (unmarked: `𝔼₀` only, `M` connected added, `RichardsInput` a hypothesis,
+discharged in `btz_ext_of_globallyHyperbolic`)
 (`BTZ_1.tex:1528–1532`; also `btzthm:maximal_btz_extension`, l.1269, and
 `btzthm:globally_hyperbolic_manifolds_exists`, l.331): a globally hyperbolic `𝔼₀`-manifold `M` has
 a globally hyperbolic BTZ-extension `E` maximal among such extensions — inextensible, and every

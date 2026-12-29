@@ -49,8 +49,9 @@ Neither row is marked: `𝔼₀` only (T-btz-scope), and each row has a part tha
 * (a) `𝔼₀` only; `sing_α` for `α ≥ 0`, in an `𝔼_{≥0}`-manifold, is in `GX/BTZ/SingSubmanifold.lean`.
 * (b) The smooth structure of `btzcor:manifold_smooth_manifold_singular` (« smooth 3-manifold »,
   « 1-submanifold » in the smooth sense) is not here: it is in `GX/BTZ/SingSubmanifold.lean`.
-* (c) « countably many lines » (Richards' theorem MR143186 and the line-to-puncture injectivity,
-  l.1544) is not proved: it is the named input `CountableLinesInput`, never an axiom.
+* (c) « countably many lines » (l.1542, where the text cites Richards' theorem MR143186) is not proved
+  here: it is the hypothesis `CountableLinesInput`, a theorem in `GX/BTZ/CountableLines.lean`
+  (`GX.BTZLine.countableLinesInput`).
 * (d) The general fact proved is of independent use: in a Hausdorff `ChartedSpace ℝ X` with
   translation transitions, every connected component is Lindelöf and second countable
   (`GX.BTZLine.secondCountable_connectedComponent`; connected: `secondCountable_of_connectedSpace`).
@@ -638,7 +639,7 @@ section Residual
 
 /-- **The residual named input** (l.1544: Richards' theorem MR143186 and the line-to-puncture
 injectivity): in `RichardsInput`'s setting, the BTZ lines are countably many. Carried as a
-hypothesis, never an axiom; not proved here. -/
+hypothesis in this file; a theorem in `GX/BTZ/CountableLines.lean` (`countableLinesInput`). -/
 def CountableLinesInput (M : Type) [TopologicalSpace M] [ChartedSpace E0Y M] : Prop :=
   ∀ (C : Type) [TopologicalSpace C] [T2Space C] [ConnectedSpace C] [ChartedSpace E0Y C]
     [HasGroupoid C e0Groupoid] (ι : M → C), IsBTZEmbedding ι →

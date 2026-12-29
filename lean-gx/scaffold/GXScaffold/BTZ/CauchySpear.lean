@@ -60,7 +60,7 @@ l.1598–1604. Row (unmarked, partial):
 | `M₀` an `𝔼_{>0}`-manifold | ✓ read as a flat spacetime `N : Causal.Flat.FlatSpacetime 2` (connected, Hausdorff; second countable by DEC-49), seen as an `𝔼₀`-manifold through `GX.FlatE0` (the `𝔼_{A*}`, `A* = ∅`, of l.1088; OQ-142 (f)) |
 | `M₀` globally hyperbolic, Cauchy-maximal | ✓ `Causal.Flat.MGH N` (GH, and every flat Cauchy embedding onto), the form `prop_reg_complete` proves for `Reg M` |
 | `M₀` Cauchy-complete | ⚠ read `Causal.Flat.IsCauchyComplete 2 N` (DEC-31/35: a spacelike-Lipschitz complete Cauchy surface), the form `prop_reg_complete` proves; not the « smooth » one of l.227 (OQ-142 (e)) |
-| `M₁` « the maximal BTZ-extension of `M₀` » | ✓ any `Causal.AbstractDev.IsMaximal` `GX.BTZMax.GHExt` of `M₀` (OQ-150 (a)); no `RichardsInput` (`GX.BTZMax.btz_ext` supplies one under it) |
+| `M₁` « the maximal BTZ-extension of `M₀` » | ✓ any `Causal.AbstractDev.IsMaximal` `GX.BTZMax.GHExt` of `M₀` (OQ-150 (a)); one exists (`GX.BTZMax.btz_ext_of_globallyHyperbolic`) |
 | `M₂` « the Cauchy-maximal extension of `M₁` » | ✓ constructed (`exists_cauchyMaximalExt`), not assumed |
 | conclusion: a spear neighbourhood around every BTZ line of `M₁` | ✓ for every `p ∈ sing₀(M₁)`, an `IsSpearNbhd q R U` in `M₁` with `q` in the connected component of `sing₀(M₁)` through `p` |
 

@@ -73,6 +73,7 @@ import GX.BTZ.CauchyEasy
 import GX.BTZ.SurfaceCompleteLip
 import GX.BTZ.LineStructure
 import GX.BTZ.RichardsSplit
+import GX.BTZ.CountableLines
 import GX.BTZ.AdmissibleLinear
 import GX.BTZ.Admissible
 import GX.BTZ.SurfaceGroupNonMetabelian
@@ -488,6 +489,7 @@ import GX.BBS.SurgeryEvery
 import GX.BBS.PositiveRelative
 import GX.BBS.FlatHalfCone
 import GX.BBS.GottPair
+import GX.BBS.ThreeLinesCCC
 import GX.Topology.ThreeArcs
 
 /-! The strict library of the paper `gx` (`papers/gx`). Every module is imported here. -/
