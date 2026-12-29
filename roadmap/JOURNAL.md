@@ -3446,3 +3446,10 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - closure: bbs 55 of 68, btz 8 of 53, unchanged. Waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220.
 - gates: lean-gx build and audit ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 597f2863 bb3554a5
+
+## 2026-12-29 07:21 · 1 of a wave of 5 · T-btz-egezero-bridge
+- T-btz-egezero-bridge: the singular (G,X)-manifolds, the models E_α and the BTZ-embeddings of lean-gx are those of lean-causal; audit 1 minor. No row closes; the three rows of btz § 5.3 wait on the bump of the Causal pin (T-gx-causal-pin-bump-glues; T-gx-causal-gluing-bump, the same work, dropped).
+- in progress: the bump, T-btz-egezero-causality (audit), T-btz-e0-spear-curves, T-btz-e0-graph-complete; a second reader of btzlem:surface_causal. Six rows of btz § 2.1 are printed for E₀, so T-btz-scope does not block them: one is as printed, five need Lean.
+- closure: bbs 55 of 68, btz 8 of 53, unchanged.
+- gates: lean-gx build and audit ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: first run red on papers/btz only, because of a mark in a draft file of another target written while the gate ran; mark removed, papers-check run again: green, all else green
+- commits: 38a7e899

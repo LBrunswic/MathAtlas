@@ -5188,7 +5188,7 @@ stream = "gx"
 kind = "tooling"
 package = "lean-gx"
 exclusive = true
-status = "planned"
+status = "dropped"
 owner = "master"
 priority = 7
 depends = ["T-gx-causal-pin-bump"]
@@ -11937,12 +11937,43 @@ kind = "close"
 paper = "btz"
 labels = ["btzthm:BTZ_ext", "btzthm:maximal_btz_extension", "btzthm:globally_hyperbolic_manifolds_exists"]
 package = "lean-gx"
-status = "active"
+status = "done"
 owner = "closer"
 priority = 8
 evidence = "Added 2026-12-29 (master, from AUDIT-2 of T-btz-countable-lines). Causal.SingularComponents.exists_btzMax (lean-causal, strict, commit 926fdf2c) is the printed statement of the three rows for every E_{≥0}-manifold, M connected or not, no cited input; two audits agree. It is stated on lean-causal's own copies of the definitions, and DEC-208 (the author) names lean-gx as btz's Lean root. This target ties the two copies in Lean, so that the rows close in lean-gx without a second root. PIECES (AUDIT-2, estimates): transport of the atlas between the two SingularGXStructure classes, 60-100 lines; E0 from GX.E0.toPaper, 80-150; Massive α, 150-250; assembly 50. The present pin 51cbb004 has SFALocal, GXSingularDEC25, E0GXStructure and EAlphaGX, so the bridge itself needs no bump. Afterwards (master): bump the pin to 926fdf2c or later, and state exists_btzMax in GX's words. It would serve the other E_{≥0} rows of btz as well. RESULT (2026-12-29): GX/BTZ/EGeZeroBridge.lean, strict: the two copies agree, for every α ≥ 0, 2π included. GX.EGeZeroBridge.strEquiv, isAEMorphism_iff_causal, singType_eq_sing, isEManifold_nonneg_iff, modelIso with isAEMorphism_modelIso and isCausalIso_modelIso, isNatural_iff, isSpacetime_iff, isBTZEmbedding_iff, isBTZMaximal_iff. No row is marked: exists_btzMax waits on T-gx-causal-pin-bump-glues."
 added = "2026-12-29"
 proposed_by = "master"
+commit = "38a7e899"
+
+[[target]]
+id = "T-btz-e0-spear-curves"
+title = "btz § 2.1, the intersection of a causal curve with a spacelike graph in a spear of E₀, as printed: btzlem:intersect_number_compact (l.885), btzlem:intersect_number_complete (l.897), btzcor:intersect (l.910). (1) A future causal curve of a (blunt) spear, closed in it, whose part in the interior is not empty and has no end in the interior, has a point on the head with r < R, or r → 0 for the blunt spear; and τ → ∞ or a last point on r = R. (2) A point of the head with r < R is strictly below a graph that lies in the spear. (3) For a τ_Σ that is C¹ by pieces and spacelike on each, the height above the graph increases strictly along ≤. Then the three statements from the present count"
+stream = "gx"
+kind = "close"
+paper = "btz"
+labels = ["btzlem:intersect_number_compact", "btzlem:intersect_number_complete", "btzcor:intersect"]
+package = "lean-gx"
+status = "active"
+owner = "closer"
+priority = 9
+evidence = "AUDIT-1 of T-btz-e0-six-rows, whose `statements` compile (sorry) and give the exact forms: B_ends, B_ends_blunt, C_head_below, A_height_lt, IsPiecewiseSpacelikeGraph. Checked by hand, all true. For (1): τ and r increase along ≤ and ‖z_y − z_x‖ is bounded by the increase of τ (E0.Le.norm_sub_le), so a curve with τ bounded has a limit; closed gives that it is on the curve; the interior of the spear is {f > v, r < R}. For (3): along a straight segment of the development, at each time finitely many closed pieces meet a neighbourhood and all contain the point, each height has a positive derivative (GX.E0Surgery.hasDerivAt_segHeight_pos, to be stated at one point), so the height increases near each time. « In the shaft » (l.888, l.900) is not needed: that Σ lies in the spear is enough. New file GX/BTZ/SpearCurves.lean importing GX.BTZ.BluntSpear, so that Surgery.lean does not change. By estimate 500 to 700 lines, (1) the largest part. Give an instance of all the hypotheses at once with a piecewise graph: lem_curve_extension_i's"
+added = "2026-12-29"
+proposed_by = "target-auditor"
+
+[[target]]
+id = "T-btz-e0-graph-complete"
+title = "btz § 2.1, the complete graphs over the punctured disc, as printed: btzlem:surface_complete (l.781) for τ_Σ smooth by pieces, and btzlem:curve_extension (ii) (l.704), « complete » being said of the graph Σ* itself. (1) Σ* with its induced length is complete if and only if the strip ]0, R] × R with the pulled-back length is. (2) δ ≥ C²/r² where τ_Σ is differentiable gives Σ* spacelike and complete. (3) Σ* spacelike and complete gives τ_Σ → +∞ at the axis"
+stream = "gx"
+kind = "close"
+paper = "btz"
+labels = ["btzlem:surface_complete", "btzlem:curve_extension"]
+package = "lean-gx"
+status = "active"
+owner = "closer"
+priority = 10
+evidence = "AUDIT-1 of T-btz-e0-six-rows, whose `statements` compile (sorry) and give the exact forms: D_complete_iff, E_one, E_two, IsPiecewiseC1. (1) alone, from the strip to Σ*, closes btzlem:curve_extension with lem_curve_extension_ii_complete; it is the first thing to do: a path of Σ* lifts to the strip with the same length (GX.E0TraceComplete.exists_traceSig and Causal.Flat.pathLength_pulled_eq_of_local for the other direction, Causal.Flat.exists_sliceProj_edist_lt and QuotientComplete.lean for the pattern), then a Cauchy sequence with summable steps is lifted. (3) should follow from lem_surface_complete_two_unif: UnifSpacelike for finitely many C¹ pieces near each point, rim included, and the continuity of PulledLength.toSpace. (2): along a Lipschitz curve, at almost every time of the closed set where the curve is in a piece the derivative of τ_Σ is that of the piece. OQ-158 is not needed. By estimate 250 to 400 lines for (1) and 500 to 800 for (2) and (3)"
+added = "2026-12-29"
+proposed_by = "target-auditor"
 
 [[target]]
 id = "T-gx-causal-pin-bump-glues"
@@ -11951,7 +11982,7 @@ stream = "gx"
 kind = "tooling"
 package = "lean-gx"
 exclusive = true
-status = "planned"
+status = "active"
 owner = "closer"
 priority = 9
 depends = ["T-btz-egezero-bridge"]
@@ -12017,7 +12048,7 @@ kind = "close"
 paper = "btz"
 labels = ["btzprop:FZenon_injectif", "btzrem:reg_GH", "btzlem:past_BTZ"]
 package = "lean-gx"
-status = "planned"
+status = "active"
 owner = "closer"
 priority = 8
 depends = ["T-btz-sing-submanifold", "T-btz-egezero-bridge"]
