@@ -3373,3 +3373,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - in progress: T-3p1-g0-not-onto and T-bbs-s7-pp-strongly-causal (proved, one audited), T-bbs-s6-max-glue, T-3p1-gott-black-hole.
 - gates: lean-benzecri ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 786971ab
+
+## 2026-12-29 01:09 · wave of 3 · T-3p1-g0-not-onto, T-3p1-gott-black-hole, T-bbs-s7-pp-strongly-causal
+- all closed, one dispatch each, audits minor. Proposition G0 of the 3+1 notes (N5), with a two-particle instance; M of § 7.3 strongly causal (l.3198), the Ω of l.3217 not convex. No row changes: bbs 52 of 68, waiting on six answers.
+- T-bbs-s6-max-glue: closed, audit minor, stays in the scaffold until T-bbs-s6-max-unique (active) has finished.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓, ledgers bbs, gx, btz ✓; hub: roadmap: hub gate no new red;
+- commits: c9bcffc4, ledgers 90fa47d4
+- wall time: 00:00–01:09; agents in parallel: 4
+- next: T-bbs-s6-max-unique (active), T-3p1-theorem-g-outcome, T-btz-curation-general, T-btz-isom-family, T-bbs-s6-continuous-needed
