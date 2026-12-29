@@ -84,6 +84,8 @@ import GX.BTZ.EGeZeroPgcdPpcm
 import GX.BTZ.E0Class
 import GX.BTZ.EGeZeroCausality
 import GX.BTZ.EGeZeroSpears
+import GX.BTZ.EGeZeroTube
+import GX.BTZ.EGeZeroSpearFamily
 import GX.BTZ.EGeZeroBluntSpear
 import GX.BTZ.EGeZeroExtensions
 import GX.BTZ.EGeZeroExtensionCausality

@@ -1,0 +1,131 @@
+{
+ "target": "T-btz-egezero-tube",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The lemma is proved as printed for every E_{>=0}-manifold, under readings already ruled (DEC-350, DEC-358, DEC-116 (c) with DEC-361). I found no object that the text admits and the Lean refuses, nor the converse. Nothing is to be asked of the author and no new DEC row is needed. The minor points are prose: one phrase of the docstring and the REPORT's findings on the printed proof, which missed two real defects of it and had one false one.",
+ "independence": "AUDIT-1.json was not read; it did not exist when this audit began.",
+ "own_statement": "Written from l.222-273 and l.611-638 before the Lean: M second countable Hausdorff with an a.e. (Isom_0(E),E)-structure, each singular point with an open neighbourhood in some E_alpha, alpha >= 0; the causality is that of the charts; M has a Cauchy surface; every a.e. embedding of M in such an N with a Cauchy surface, sending Cauchy surfaces to Cauchy surfaces, is onto; Delta a component of sing(M) through a type 0 point, p in Delta. Then there are R > 0, U a neighbourhood of ]p,+oo[ and an a.e. isomorphism phi : U -> J+(phi(p)) n {r <= R}, phi(p) = (-2R,0,0), the boundary of U being head and shaft of that vertex. probe_224 is this statement, for every radius R' <= R, and it follows from the file.",
+ "labels": [
+  {
+   "label": "btzlem:tube",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, and nothing left to rule",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No bold mark in the scaffold file; one may be put at graduation.",
+   "word_for_word": [
+    [
+     "globally hyperbolic (l.224)",
+     "C.GloballyHyperbolic, causal with compact diamonds, for M and for the extensions. DEC-358. Other side: a Cauchy surface; then probe_224, on lean-causal's scaffold (OQ-202)."
+    ],
+    [
+     "E_{>=0}-manifold (l.261, l.273)",
+     "IsSpacetime C. Not asked connected, which is more. alpha = 2 pi harmless. C is the natural causality, one for each M. DEC-350 for « embeds »."
+    ],
+    [
+     "Cauchy-maximal (l.233-234)",
+     "IsCauchyMaximal C {alpha | 0 <= alpha}. Hypothesis, so less asked is stronger. Senses compared: (a) one Cauchy surface sent to one, or all: the same, image_cauchy; (b) embedding as open embedding, or injective: asking onto for more maps is a stronger hypothesis, so implied; (c) maximal for the order of extensions: psi o phi = id with psi injective makes phi onto, the same; (d) extensions in E_A or in E_{>=0}: the same, isCauchyMaximal_iff_of_subset; (e) N disconnected: a component not met by M has no point of the Cauchy surface, so none exists; (f) N in Type: each second countable Hausdorff space has a copy there, by hand. No ruling needed."
+    ],
+    [
+     "any BTZ line Delta, any p in Delta",
+     "IsBTZLine Delta, p in Delta; both arbitrary."
+    ],
+    [
+     "a spear neighbourhood around Delta of vertex p",
+     "IsSpearNbhd C Delta p R U: about the given Delta and p, neighbourhood of the ray and boundary included. Head and shaft DEC-116 (c), DEC-361. DEC-361 (b) asks the extension of phi^-1 past the spear: exists_spear_chart, and the docstring says so."
+    ]
+   ],
+   "separation_attempts": "{tau < 0} in E_0: globally hyperbolic, a BTZ line, no spear; the Lean excludes it by maximality only (probe_maximal_needed, compiled). M with a massive line near Delta: exists_instance, angle 4 pi, connected; a massive line can only make R smaller. M disconnected: allowed on both sides. M empty or without BTZ line: vacuous on both sides."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "command": "taskset -c 2-3 lake env lean -DwarningAsError=true on a copy renamed GXScaffold -> GX",
+  "sorry": 0,
+  "axioms": "standard, the 15 declarations printed",
+  "header_chars": 4714,
+  "name_clash": "none: no other file has the namespace GX.EGeZeroTube",
+  "public_not_": "none"
+ },
+ "scope": {
+  "ok": true,
+  "note": "the closer's two paths only: the file and the campaign directory; the other changes of the tree at the start were other targets', committed since"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroTube.lean:34",
+   "what": "« whose proof is the printed one »: GX.E0Spear takes the disc closed and the glued piece open, larger than the spear; with the printed choices the glued space is not a manifold.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/campaign/T-btz-egezero-tube/REPORT.json, findings[2]",
+   "what": "« the relation x ~ y has to be taken for x in U and in M_0 » is no error of the text: the relation is on M_0 u S, so x is in M_0. And « nor globally hyperbolic » is right in the sense of DEC-358 only: l.660-666 argue it in that of l.224. Two real defects were missed: M_0 is not open at the rim of Pi, and S has a boundary (l.649-654).",
+   "fix": "report_edits"
+  }
+ ],
+ "paper_findings_checked": {
+  "l.646 [tau_1, R/2]": "a real slip",
+  "l.654 x in M_0": "not an error, withdrawn",
+  "added": [
+   "BTZ_1.tex l.649–654, the gluing of the proof is not a manifold as written; the statement is not touched. (a) Π = {τ = R/2, r < R} is an open disc, so M₀ = M ∖ J⁺(φ⁻¹(Π)) is not open at φ⁻¹ of the circle τ = R/2, r = R: the points just above Π are not in M₀. Take Π closed, r ≤ R, in a chart that goes a little beyond r = R. (b) The spear S is closed, so in M₂ the points of the shaft r = R, τ > R/2, have a half-ball for neighbourhood. Take for S an open piece of E₀ that contains the spear; the closed spear is then in the image. So it is done in GX/BTZ/Spear.lean (glueDisc, gluePaper) for E₀.",
+   "BTZ_1.tex l.652, words: the lower boundary of the shaft is the circle τ = R/2, r = R, the boundary of Π, not Π.",
+   "BTZ_1.tex l.660–664, words: « a past inextendible causal curve » meets Σ exactly once only if it is inextendible to the future too; one that starts strictly before Σ does not meet it. Read « an inextendible causal curve »."
+  ]
+ },
+ "compiled_probe": {
+  "status": "compiled, -DwarningAsError=true, 0 sorry, standard axioms, with the renamed copy and CausalScaffold.SingularBTZMaximalPaper of lean-causal in the hub, whose Causal/ is that of the pin. Not needed for the row.",
+  "contents": "probe_224: the lemma in the words of l.224 and l.233, vertex (-2R,0,0), every smaller radius. probe_maximal_needed: {tau < 0} is globally hyperbolic, not Cauchy-maximal, and fails the conclusion.",
+  "lean": "import GXT.Tube\nimport CausalScaffold.SingularBTZMaximalPaper\nnamespace GX\nopen Set Filter Topology Function TopologicalSpace\nopen scoped Real\nnamespace EGeZeroTube\nopen EGeZeroBridge EGeZeroCausality EGeZeroSpears IsomFamily SingSubmanifold E0Class\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\nattribute [local instance] causalStr\n\n/-- l.635 in the words of l.224, l.233: a Cauchy surface in place of compact diamonds, for M and for its extensions; the vertex is the printed\n(-2R,0,0); the inverse of φ extends to a neighbourhood of the spear; every smaller radius, with the same f. -/\ntheorem probe_224 {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} (hC : IsSpacetime C)\n    (hG : ∃ S : Set M, C.IsCauchySurface S)\n    (hmax : ∀ (N : Type) [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N] (D : Causal.Causality N) (φ : M → N), IsSpacetime D →\n      (∃ T : Set N, D.IsCauchySurface T) → IsAEMorphism 𝐆 𝐗 φ → Injective φ → (∀ S, C.IsCauchySurface S → D.IsCauchySurface (φ '' S)) → Surjective φ)\n    {Δ : Set M} (hΔ : IsBTZLine Δ) {p : M} (hp : p ∈ Δ) :\n    ∃ (v R : ℝ) (_ : 0 < R) (W : Opens Mod0) (f : W → M), spear v R ⊆ W ∧ IsAEMorphism 𝐆 𝐗 f ∧ IsOpenEmbedding f ∧\n      ∀ R', 0 < R' → R' ≤ R → IsSpearNbhd C Δ p R' (img f (spear v R')) ∧\n        ∃ φ : img f (spear v R') ≃ₜ spear (-2 * R') R', IsSingIso φ ∧ (∃ h : p ∈ img f (spear v R'), (φ ⟨p, h⟩ : Mod0) = vertex (-2 * R')) := by\n  haveI := hC.t2\n  haveI := hC.secondCountable\n  obtain ⟨-, -, -, -, h5⟩ := isSpacetime_iff.1 hC\n  have hG' : C.GloballyHyperbolic := (Causal.SingularBTZMaximalPaper.gh_iff h5).2 hG\n  have hm : IsCauchyMaximal C {α | 0 ≤ α} := fun N _ _ D φ hD _ hφ => by\n    obtain ⟨S, h1, h2⟩ := hφ.5\n    exact hmax N D φ hD ⟨_, h2⟩ hφ.3 hφ.4.injective fun S hS => image_cauchy hC hD hφ hS\n  obtain ⟨v, R, hR, W, f, hW, hfa, hfo, hfv⟩ := exists_spear_chart hC hG' hm (hΔ.subset hC.isEManifold hp)\n  refine ⟨v, R, hR, W, f, hW, hfa, hfo, fun R' h0 h1 => ?_⟩\n  have h := isSpearNbhd_of_chart hC hG' hfa hfo h0 (v := v) (fun x hx => hW ⟨hx.1, hx.2.trans h1⟩)\n  rw [hfv, ← hΔ.eq_of_mem hp] at h\n  obtain ⟨-, -, -, -, φ, h2, h3, -⟩ := (isSpearNbhd_iff_vertex (-2 * R')).1 h\n  exact ⟨h, φ, h2, h3⟩\n\n/-- Without « Cauchy-maximal » the lemma is false: {τ < 0} is globally hyperbolic, with a BTZ line, and is not Cauchy-maximal. -/\ntheorem probe_maximal_needed : ∃ C : Causal.Causality EGeZeroSpears.pastHalf, IsSpacetime C ∧ C.GloballyHyperbolic ∧ ¬ IsCauchyMaximal C {α | 0 ≤ α} ∧\n    ∃ (Δ : Set EGeZeroSpears.pastHalf) (p : EGeZeroSpears.pastHalf), IsBTZLine Δ ∧ p ∈ Δ ∧ ¬ ∃ R U, IsSpearNbhd C Δ p R U := by\n  obtain ⟨h1, ⟨p, hp⟩, h3⟩ := pastHalf_no_spearNbhd\n  have hc : (modelCausality none).CausallyConvexIn (EGeZeroSpears.pastHalf : Set Mod0) ⊤ := by\n    refine ⟨subset_univ _, fun a _ b hb x hx => ?_⟩\n    have h := (Causal.Causality.mem_diamond.1 hx).2\n    have h4 := E0.calculus_le ((isCausalIso_modelIso none).le_top_iff.1 h)\n    have hb' : (co b).1 < 0 := hb\n    show (co x).1 < 0\n    have h6 : (co x).1 ≤ (co b).1 := h4.2.2.1\n    exact h6.trans_lt hb'\n  have hG := globallyHyperbolic_open (isSpacetime_model none) (globallyHyperbolic_model none) hc\n  have hΔ : IsBTZLine (connectedComponentIn (Sing 𝐆 𝐗 EGeZeroSpears.pastHalf) p) := ⟨p, hp, rfl⟩\n  have hpΔ := mem_connectedComponentIn hp.1\n  exact ⟨_, h1, hG, fun hm => by obtain ⟨R, U, h⟩ := btzlem_tube h1 hG hm hΔ hpΔ; exact h3 _ _ _ _ h, _, p, hΔ, hpΔ,\n    fun ⟨R, U, h⟩ => h3 _ _ _ _ h⟩\n#print axioms probe_224\n#print axioms probe_maximal_needed\nend EGeZeroTube\nend GX\n"
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroTube.lean",
+   "old": "whose proof is the printed one\n(`exists_extension_chart`)",
+   "new": "whose proof is the printed one,\nwith the disc `Π` closed and the piece of `𝔼₀` open (`exists_extension_chart`)"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-tube/REPORT.json",
+   "old": "\"BTZ_1.tex l.654 (read by hand): the relation « x ~ y if x in U, y in S and phi(x) = y » has to be taken for x in U and in M_0. And the text does not argue that M_2 is Hausdorff nor, in the sense of DEC-358, globally hyperbolic. Neither matters for the statement: the Lean proof takes another route, and the printed gluing is the one of GX.E0Spear.lem_tube, where both are proved for E_0.\"",
+   "new": "\"BTZ_1.tex l.649–654, the gluing of the proof is not a manifold as written; the statement is not touched. (a) Π = {τ = R/2, r < R} is an open disc, so M₀ = M ∖ J⁺(φ⁻¹(Π)) is not open at φ⁻¹ of the circle τ = R/2, r = R: the points just above Π are not in M₀. Take Π closed, r ≤ R, in a chart that goes a little beyond r = R. (b) The spear S is closed, so in M₂ the points of the shaft r = R, τ > R/2, have a half-ball for neighbourhood. Take for S an open piece of E₀ that contains the spear; the closed spear is then in the image. So it is done in GX/BTZ/Spear.lean (glueDisc, gluePaper) for E₀.\",\n    \"BTZ_1.tex l.652, words: the lower boundary of the shaft is the circle τ = R/2, r = R, the boundary of Π, not Π.\",\n    \"BTZ_1.tex l.660–664, words: « a past inextendible causal curve » meets Σ exactly once only if it is inextendible to the future too; one that starts strictly before Σ does not meet it. Read « an inextendible causal curve ».\",\n    \"BTZ_1.tex l.654 (read by hand): the text does not argue that M_2 is Hausdorff, nor that it is globally hyperbolic in the sense of DEC-358; in the sense of l.224 it does (l.660–666). Neither matters for the statement: the Lean proof takes another route, and the printed gluing, corrected, is the one of GX.E0Spear.lem_tube, where both are proved for E_0.\""
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroTube.lean": {
+   "before": "8e02f988094d854cd81ce60a6c941cfcd8bb29760b9b6fecee213220a005de22",
+   "after": "a9a2dba73b713b33575dc626754dac1b0ca00a55916b12aaee39aab91e13d3c4"
+  },
+  "lean-gx/campaign/T-btz-egezero-tube/REPORT.json": {
+   "before": "7c3671e7317da096d004c45d7aa7baff88b21d9cbfad9499ac9fef989176d988",
+   "after": "f5e611433b361b91b010967119583acc9dbd1f653b00a1170e8f5db929b54e7c"
+  }
+ },
+ "report_note": "After the lean edit the sha256 written in REPORT.json is to be renewed.",
+ "master_text": {
+  "note": "Import, kb, README, hub.toml and roadmap texts are left to AUDIT-1. Import cost: the file is the first of lean-gx to import Causal.Remarks.SingularTwoLines, strict lean-causal, for exists_instance only.",
+  "3_import": "import GX.BTZ.EGeZeroTube"
+ },
+ "if_certified": {
+  "marks": [
+   {
+    "file": "lean-gx/GX/BTZ/EGeZeroTube.lean",
+    "old": "* `btzlem:tube` — l.635–638",
+    "new": "* **`btzlem:tube`** — l.635–638"
+   }
+  ],
+  "curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzlem:tube\"\nextra_lean_files = [\"GX/BTZ/Spear.lean\", \"GX/BTZ/LocalModel.lean\"]\ndecls = [\"GX.E0Spear.lem_tube\", \"GX.E0Spear.lem_tube_e0\", \"GX.E0LM.e0_globalBTZ\", \"GX.E0LM.e0_secondCountable_of_cauchy\", \"GX.E0Spear.exists_spearDevelopment\", \"GX.E0Spear.CylChartData.convex\", \"GX.E0Spear.CylChartData.glueData\", \"GX.E0Spear.CylChartData.globallyHyperbolic_glued\", \"GX.E0Spear.CylChartData.isCompact_diamond_mixed\", \"GX.E0Spear.CylChartData.isCauchySurface_glued\"]\nlean_proved_override = \"partial\"\nbucket = \"D\"\nblocked_on = \"T-btz-egezero-tube: the Lean is for E₀-manifolds, the lemma for every E_{≥0}-manifold\"\nnotes = \"T-btz-ledger (atlas-team, 2026-11-27): anchored on lean-gx's existing B21 row, marked there as brunswic2021cauchy:lem:tube when they were gx's cited results (DEC-23), closed for E₀-manifolds. Partial here because the paper states it for E_{≥0}-manifolds: Lean narrower than the paper is never its anchor.\"",
+    "new": "label = \"btzlem:tube\"\nbucket = \"A\"\nextra_lean_files = [\"GX/BTZ/EGeZeroTube.lean\", \"GX/BTZ/EGeZeroSpears.lean\", \"GX/BTZ/EGeZeroBridge.lean\", \"GX/BTZ/E0Class.lean\", \"GX/BTZ/Spear.lean\", \"GX/BTZ/LocalModel.lean\"]\ndecls = [\"GX.EGeZeroTube.btzlem_tube\", \"GX.EGeZeroTube.exists_spear_chart\", \"GX.EGeZeroTube.btzlem_tube_of_types\", \"GX.EGeZeroTube.mem_range_of_mem_dom\", \"GX.EGeZeroTube.exists_instance\", \"GX.EGeZeroSpears.IsSpearNbhd\", \"GX.EGeZeroSpears.IsBTZLine\", \"GX.EGeZeroSpears.isSpearNbhd_of_chart\", \"GX.EGeZeroSpears.pastHalf_no_spearNbhd\", \"GX.EGeZeroBridge.IsSpacetime\", \"GX.E0Class.IsCauchyMaximal\", \"GX.E0Class.IsCauchyEmb\", \"GX.E0Spear.lem_tube_e0\"]\nnotes = \"As printed, for every E_{≥0}-manifold, massive particles included, connected or not: GX.EGeZeroTube.btzlem_tube (GX/BTZ/EGeZeroTube.lean). M globally hyperbolic and Cauchy-maximal, Δ a BTZ line, p ∈ Δ: there is a spear neighbourhood around Δ of vertex p. The definitions are those already ruled: « globally hyperbolic » is causal with compact diamonds (DEC-358), « embeds » is « as an open subset » (DEC-350), a spear neighbourhood is that of l.611 with its head and shaft corrected (DEC-116 (c), DEC-361); the vertex can be the printed (−2R, 0, 0). φ⁻¹ extends to an open neighbourhood of the spear (exists_spear_chart), as DEC-361 (b) asks, and every smaller radius is good too. Cauchy-maximal is l.233–234: each Cauchy embedding in an E_{≥0}-manifold is onto; the class of the extensions has no effect (btzlem_tube_of_types). In the words of l.224, a Cauchy surface for M and for its extensions, the lemma compiles too, on the scaffold of lean-causal (no sorry, files that wait on OQ-202; lean-gx/campaign/T-btz-egezero-tube/AUDIT-2.json, probe_224). The proof is not the printed one: the maximal extension of the domain of dependence of a small part of a Cauchy surface has a spear, by the lemma for E₀, and M, being Cauchy-maximal, contains it (mem_range_of_mem_dom). Instance, connected, with a massive line of angle 4π: exists_instance. Without Cauchy-maximal it is false, l.630: GX.EGeZeroSpears.pastHalf_no_spearNbhd. Before, for the charted E₀-manifolds: GX.E0Spear.lem_tube_e0. Sorry-free, standard axioms.\"\npaper_findings = [\"BTZ_1.tex l.646, a slip of the proof: with τ₁ > 0 and τ(φ(p)) = 0 (l.647) the cylinder {τ ∈ [τ₁, R/2], r ≤ R} does not contain φ(p). Read [−τ₁, R/2], as l.648 does.\", \"BTZ_1.tex l.649–654, the gluing of the proof is not a manifold as written; the statement is not touched. (a) Π = {τ = R/2, r < R} is an open disc, so M₀ = M ∖ J⁺(φ⁻¹(Π)) is not open at φ⁻¹ of the circle τ = R/2, r = R: the points just above Π are not in M₀. Take Π closed, r ≤ R, in a chart that goes a little beyond r = R. (b) The spear S is closed, so in M₂ the points of the shaft r = R, τ > R/2, have a half-ball for neighbourhood. Take for S an open piece of E₀ that contains the spear; the closed spear is then in the image. So it is done in GX/BTZ/Spear.lean (glueDisc, gluePaper) for E₀.\", \"BTZ_1.tex l.652, words: the lower boundary of the shaft is the circle τ = R/2, r = R, the boundary of Π, not Π.\", \"BTZ_1.tex l.660–664, words: « a past inextendible causal curve » meets Σ exactly once only if it is inextendible to the future too; one that starts strictly before Σ does not meet it. Read « an inextendible causal curve ».\", \"BTZ_1.tex l.654, a step not argued: that M₂ is Hausdorff. With the correction above it is: the part of M₀ and of S that is glued lies in a compact part of the chart (GX/BTZ/Spear.lean, for E₀).\"]"
+   }
+  ],
+  "dec": "none needed: every reading is under DEC-350, DEC-358, DEC-361",
+  "rehearsal": "each old string occurs once; the new curation.toml parses. The ledger was not rebuilt."
+ },
+ "further_round_needed": false,
+ "further_round_reason": "no Lean statement or proof changed; the edits are prose"
+}

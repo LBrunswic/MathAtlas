@@ -1,0 +1,63 @@
+{
+ "target": "T-btz-egezero-tube",
+ "auditor_round": 4,
+ "verdict": "clean",
+ "summary": "The Lean added by AUDIT-3 to EGeZeroSpearFamily.lean is right: statements and docstrings agree, DEC-365 (c) is met, nothing is hidden, nothing is vacuous. The final curation of btzlem:tube and the master_text of AUDIT-3 lose nothing of AUDIT-1 that should stay. No edit.",
+ "disclosure": "I wrote AUDIT-1 and the first form of EGeZeroSpearFamily.lean. I am independent for the additions of AUDIT-3 only.",
+ "labels": [
+  {
+   "label": "btzlem:tube",
+   "row_verdict": "A",
+   "ruling": "DELEGABLE, nothing left to rule",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged by this round."
+  }
+ ],
+ "additions": {
+  "exists_star": "Hypotheses: IsSpacetime, globally hyperbolic, Cauchy-maximal, Σ smooth and space-like in the weak sense, complete or compact, O = reg_{>0}(M). All visible, all needed by the docstring. Conclusion: Σ* smooth, space-like, Cauchy in O, complete; at each singular point y of M in O, which is massive, y ∈ Σ* iff y ∈ Σ, and then the two sets agree near y; Σ* smooth at the singular points if Σ is. DEC-365 (c) asks that the surface obtained be the given one near each massive point: met, both for the points of Σ* and for those of Σ. The first iff is right: the massive line of y meets Σ*, Cauchy in O, at a point of Σ, which is y because Σ is acausal. The germs are taken in O, open in M, so they are germs in M: compiled, probe_365c. DEC-365 (b), strong to strong, is the last clause; weak to weak is the statement without it.",
+  "isSmoothCauchyComplete_reg": "Same statement as before, a corollary now. It says only that some surface exists, and its docstring sends the rows to exists_star.",
+  "exists_tendsto_of_side": "A tool. hside, that a curve of the slice which starts in the image of the model stays in it, is a hypothesis; it is proved for both sides in the instance, the two images being open, disjoint and covering S.",
+  "exists_instance_massive": "For every α > 0, α ≠ 2π: all the hypotheses of exists_star at once, with « complete », and Σ smooth at its singular points, a massive point and a BTZ point on Σ. So the clause on the massive points and the cusps are both met. « It is not connected » is by hand, and right: a Cauchy surface meets each component, and the image of Σ has two pieces, on two components of the extension. No instance has Σ compact: disclosed in SCOPE."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-3 lean -DwarningAsError=true with the LEAN_PATH of lake env, on the renamed copies (GXScaffold → GX) of the two files as they are in the scaffold: no message but #print axioms",
+  "axioms_checked": "exists_spears, exists_star, isSmoothCauchyComplete_reg, isSmoothCauchyComplete_reg_of_compact, exists_tendsto_of_side, exists_instance, exists_instance_massive: propext, Classical.choice, Quot.sound",
+  "headers_end_at_character": {
+   "EGeZeroTube": 4804,
+   "EGeZeroSpearFamily": 2696
+  },
+  "EGeZeroTube.lean": "the edits of AUDIT-1, and one comment by AUDIT-3; nothing else"
+ },
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroTube.lean": "5e0b1456d3ccb60f091055d7566f3d12e30875d4f1f47126d8ca5f9bfe955dad",
+  "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroSpearFamily.lean": "0757080625bb6a71de39101b38977c6e0100012306dafa7fcce43f99d4664896"
+ },
+ "curation_of_AUDIT_3": {
+  "lost": "Nothing. Notes and decls of AUDIT-1 are kept, two decls added; the two findings of AUDIT-1 (l.646, and Hausdorff at l.654) are kept, reworded.",
+  "new findings on the text, checked": [
+   "l.649–654 (a): right. The rim r = R, τ = R/2 is not in J⁺(Π), the points just above it are (from r = R − δ, τ = R/2, the step dr = δ, dτ = ε has −2εδ + δ² ≤ 0 as soon as δ ≤ 2ε), so M₀ is not open there.",
+   "l.649–654 (b): right. A point r = R, τ > R/2 of S is glued to nothing, the points of M over it being in J⁺(Π), so it has a half-ball for neighbourhood in M₂. GX.E0Spear.glueDisc is closed and gluePaper open, as said.",
+   "l.652: right, a circle and not a disc.",
+   "l.660–664: right, a curve that starts strictly before Σ is past inextendible and does not meet it."
+  ],
+  "not strong": "restate.py detect finds nothing for the row; the statement is true as printed."
+ },
+ "master_text": {
+  "note": "Take 2_curation, 5_kb, 6_roadmap, 7_readme of AUDIT-3; 3_import, 4_strict_docstrings, 6_statuses of AUDIT-1; if_certified: the curation of AUDIT-3, and docstring_marks, readme, hub, roadmap of AUDIT-1. All seven roadmap pairs of AUDIT-1 are in AUDIT-3, three of them completed. DO NOT write new_files of AUDIT-1: it is the old text of EGeZeroSpearFamily.lean. Its 1_file becomes: git mv the two files from scaffold/GXScaffold/BTZ to GX/BTZ, with GXScaffold → GX, which changes the import of the second."
+ },
+ "findings": [],
+ "lean_edits": [],
+ "report_edits": [],
+ "compiled_probe": {
+  "status": "compiled, 0 sorry, standard axioms; not for the file",
+  "contents": "probe_365c: the clause « Cauchy-complete » of l.1078 and l.1566 as DEC-365 (b), (c) want it, in M: Σ strong, Σ* strong and complete, and for every α > 0 and y ∈ sing_α(M), y ∈ Σ* iff y ∈ Σ, and Σ* = Σ near y.",
+  "lean": "import GX.BTZ.EGeZeroSpearFamily\nnamespace GX\nopen Set Filter Topology TopologicalSpace EGeZeroBridge SingSubmanifold EGeZeroCausality\nopen scoped Real ContDiff\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\n/-- The full clause of DEC-365 (b), (c) for l.1078 from l.227 strong: strong surface given, strong complete surface obtained, the same germ at each massive point. -/\ntheorem probe_365c {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} (hC : IsSpacetime C) (hG : C.GloballyHyperbolic)\n    (hmax : E0Class.IsCauchyMaximal C {α | 0 ≤ α}) {S : Set M} (h1 : CuspCauchy.IsSmoothCauchySurface C S) (h2 : EGeZeroAddParam.IsSurface ∞ S)\n    (h3 : CuspCauchy.IsMetricallyComplete S ∨ IsCompact S) {O : Opens M} (hO : (O : Set M) = regType M {β | 0 < β}) :\n    ∃ S' : Set O, CuspCauchy.IsSmoothCauchySurface (openCausality C O) S' ∧ EGeZeroAddParam.IsSurface ∞ S' ∧ CuspCauchy.IsMetricallyComplete S' ∧\n      ∀ α : ℝ, 0 < α → ∀ y ∈ singType M α, (y ∈ Subtype.val '' S' ↔ y ∈ S) ∧ (y ∈ S → ∀ᶠ z in 𝓝 y, z ∈ Subtype.val '' S' ↔ z ∈ S) := by\n  haveI := hC.isEManifold.locallyConnectedSpace\n  obtain ⟨S', a, b, c, d⟩ := EGeZeroSpearFamily.exists_star hC hG hmax h1 h3 hO\n  refine ⟨S', a, d h2, b, fun α hα y hy => ?_⟩\n  have hyO : y ∈ O := by\n    rw [← SetLike.mem_coe, hO, regType_pos_eq hC.isEManifold]\n    exact fun h => hα.ne' (hy.2.unique hy.1 h.2)\n  have hv : ∀ z : O, (z : M) ∈ Subtype.val '' S' ↔ z ∈ S' := fun z => Subtype.val_injective.mem_set_image\n  obtain ⟨e, f⟩ := c ⟨y, hyO⟩ hy.1\n  refine ⟨(hv ⟨y, hyO⟩).trans e, fun hyS => ?_⟩\n  have := f (e.2 hyS)\n  rw [show 𝓝 y = map (Subtype.val : O → M) (𝓝 ⟨y, hyO⟩) from (O.isOpen.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨y, hyO⟩).symm]\n  exact this.mono fun z hz => (hv z).trans hz\n#print axioms probe_365c\nend GX\n"
+ },
+ "further_round_needed": false,
+ "further_round_reason": "No new Lean in this round.",
+ "rehearsal": "On a copy of the hub at 3d1765d9 with the merge of AUDIT-1 and AUDIT-3 described in master_text: each old string once; registers.py check, roadmap.py check, ledger_curate, ledger build and check of papers/btz, restate.py detect and check pass; the row is « strict, yes, A », closure 40 of 53. The full gate was not run."
+}
