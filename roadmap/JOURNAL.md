@@ -3522,3 +3522,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 220021fb
+
+## 2026-12-29 13:21 · wave of 2 · T-btz-egezero-reg-complete, T-btz-cauchy-spear-m0
+- btzprop:reg_complete (l.1566) marked as printed, two audits A, no DEC row. Closure of btz **43 of 53**; bbs 55 of 68. OQ-152 ruled (DEC-365).
+- Step 1 of l.1582 for every E_{≥0}-manifold; audit 1 minor. The scaffold's BTZ/CauchySpear.lean and its sorry are retired. Left for l.1582: M₁ Cauchy-complete (the caps); the maximality and the equivalence compile as probes.
+- T-btz-surj-domain-quotient: audit 1 minor, to be merged. In progress: T-btz-surj-cusp-fill, T-btz-surj-cusp-tube, T-btz-surj-kappa-surface.
+- waiting on the author: OQ-179, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: f91b3bea
