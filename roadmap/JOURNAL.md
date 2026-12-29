@@ -3568,3 +3568,12 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - T-btz-hol-map, T-btz-surjective, T-btz-headline: proved, blocked on the marks (OQ-223, OQ-224). T-btz-cauchy-gh-e0 and T-gx-causal-pin-bump-geroch wait on OQ-202.
 - gx: five of the six open rows have no proof missing; they stay partial by DEC-27 and DEC-48, the author's.
 - waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+
+## 2026-12-29 16:55 · wave of 3 · T-bbs-s6-static-maximal, T-bbs-photon-pair-sphere, T-bbs-ads-shift-quotients
+- ℝ × S is maximal globally hyperbolic for every hyperbolic cone surface S, compact or not (GX/Lorentz/StaticMaximal.lean): the first explicit maximal AdS spacetimes; the plan had thought it false for S compact. The sphere of two photons and a black hole. The quotients for the static BTZ of mass 0 and for the Misner gluing; that the glued wedges are these quotients is not proved. One independent audit each, no major finding. No row closes: btz 45 of 53, bbs 55 of 68.
+- the DEC-33 import gate stopped the first merge (a file under GX/BBS importing Causal): the file moved to GX/Lorentz; the rule is now in the agents' instructions.
+- T-ett-apply-rulings: found done by /ett-programme on 2026-12-23. The prepared BBS answers follow the new texts and still apply.
+- started: T-bbs-photon-pair-hole, T-bbs-ads-photon-glue, T-btz-cocompact-fuchsian. Next: T-btz-torus-fibre.
+- waiting on the author: OQ-179, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: 1ec17f41
