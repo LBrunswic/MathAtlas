@@ -1,0 +1,7 @@
+---
+id: 1464
+title: The holonomy at a puncture of a de Sitter region, compared with that of its circle of photons by the ends of the leaves (GX.HoleHolonomy.conj_of_deck, exists_level, hol_conj_of_pair)
+kind: pattern
+created: 2026-12-29
+---
+Found by T-3p1-theorem-g-hole. lean-gx/GX/BBS/HSHoleHolonomy.lean. T a de Sitter region with GX.DeSitterSide.Hyps beside the circle Z, (E, D) a de Sitter-side pair, D (a + 1) = f (D a). To compare the holonomy at a puncture x of T ∖ 𝒮 with lor f, do not develop the universal cover of T ∖ 𝒮. (1) conj_of_deck: for an open map c : X → T with a development F and a deck map τ, F ∘ τ = ρ F, the leaf of c q ending at E (α q), α ∘ τ = α + n: one K ∈ SO₀(1,2) carries the label D (α q) to the end of the leaf of F q, is locally constant, hence constant, and ρ = K (lor f)ⁿ K⁻¹. (2) exists_level: one end of an open annulus converges to a puncture uniformly, so a whole level Circle × {r} is in any given neighbourhood; lifted, it gives n m = 1. (3) hol_conj_of_pair: any link of x, any type. (4) isHyp_of_fix, isParabolic_of_fix: an element ≠ 1 of SO₀(1,2) that fixes a vector of dS² is hyperbolic, a light-like one parabolic, in the sense of PSL(2, ℝ); conj_inv_of_isHyp: a hyperbolic element is conjugate to its inverse, by a half-turn; a parabolic one is not (by hand). A caution: the holonomy from the hyperbolic side is that of the hole only if Z has no light-like point (two photons: δ against a boost).

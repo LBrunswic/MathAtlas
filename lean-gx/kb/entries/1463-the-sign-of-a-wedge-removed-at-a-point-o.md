@@ -1,0 +1,7 @@
+---
+id: 1463
+title: The sign of a wedge removed at a point of dS²: a time-like end gives .spacelike false 2, a space-like end .spacelike true 2; GX.GammaLinkCircle.IsWedgeLink.of_spacelike_end
+kind: pattern
+created: 2026-12-29
+---
+Found by T-bbs-ads-tachyon-spacelike-wedge. GX/BBS/AdSTachyonSpacelikeWedge.lean. For a link C with C.IsWedgeLink θ a b h at p ∈ dS², a < b, h fixing no direction of [a, b], the lifted holonomy is δ² g with g b = a < b, so the kind of the direction b fixes the sense of g: b time-like, g moves the time-like directions to the left (IsWedgeLink.spacelike: IsPositiveGlue, not IsPositive); b space-like, it moves them to the right (IsWedgeLink.factor_spacelike_end, of_spacelike_end: IsPositive, not IsPositiveGlue). The face that is moved and the sense of the turn do not matter. Example: ũAdS₃ less the wedge V between two space-like half-planes S₁, S₂ bounded by the space-like c̃, glued by the boost: GX.SpacelikeWedge.spacelikeWedge_singular. Tools there: spaceDir a, the direction (sinh a; 0, cosh a) of S_a, whose lifts increase with a (exists_strictMono_lift_spaceDir; those of the time-like adsRapidityDir decrease); the chart adsConeLift 1 beside c̃ (coneLift_mem_domain_iff, coneLift_mem_halfPlane_iff); the boost read in it at every vector (adsBoost_coneLift; adsBTZMap_adsConeLift is on the time-like cone only). To compare two singular lines: the type of all links of a point is carried by an isomorphism (compare_tachyon), and IsIso keeps the orientation and the time orientation.

@@ -38,8 +38,8 @@ Research target `T-3p1-theorem-g-outcome` (`roadmap/roadmap.toml`); `papers/bbs/
 | the relation (N) | ⚠ a field of `GX.TheoremGData`, so carried in `outcome`, whose proof does not use it, and in `of_future`, whose proof does (`hol_cases`); absent from `outcome_of_pair`, `outcome_of_lifted` |
 | — | ✗ **added**: `hh` (DEC-323) |
 | « absent tachyons and photons in the adjacent T » | ✓ not asked |
-| « T is a disc […] or T ends at […] » | ✓ `EndsInFutureHole`; which of the two, by the type of `P_in`, is not said |
-| « whose holonomy is P_in⁻¹ » | ✗ not stated |
+| « T is a disc […] or T ends at […] » | ✓ `EndsInFutureHole`; which of the two, by the type of `P_in`, is not said here: `GX.HoleHolonomy.table`, for `T ∩ S₂ = ∅` |
+| « whose holonomy is P_in⁻¹ » (« P_in », DEC-176) | ✗ not stated here; up to conjugation it is `GX.HoleHolonomy.table`, `hole_btz` (`GX.BBS.HSHoleHolonomy`), for `T ∩ S₂ = ∅` |
 | Conjecture G, « elliptic or parabolic » | ⚠ corrected, `of_future` |
 
 ## SCOPE (disclosed)
@@ -47,7 +47,7 @@ Research target `T-3p1-theorem-g-outcome` (`roadmap/roadmap.toml`); `papers/bbs/
 * **(a) `D₋` and its cusps.** `GX.TheoremGData` does not say that a cusp is not in `D₋`; the region is `pastRegion = D₋ ∖ {cusps}`, equal to `D₋` if no cusp is in it (`pastRegion_eq`).
 * **(b) (N) as a field** ties `P_in` to some `P j` of the right classes, not to loops around the `pts j`. `exists_data` proves it in this form. For cone angles `≠ π` the structure is not filled here: one must know that the momenta turn in the sense of `C₋`; for half-turns the two senses agree.
 * **(c)** In `outcome_of_pair` the case `δ` allows removable singular points of `H`, of cone angle `2π`; a `GX.TheoremGData` has none.
-* **(d) Not here**: the rest of the elliptic row (« one particle of angle Θ »), the holonomy at the BTZ-like point. Whether `hh` is needed is not decided; no instance here has a point of degree `2` over `dS²`, so `hh` is empty in all of them, and none has a tachyon. « Causal » is used: for `outcome_of_pair`, by a torus, `GX.BlackHole.causal_needed`; for the sphere of `GX.TheoremGData`, only by hand, on the positive, not causal sphere of `GX.TorusPillow.pillow_sphere_spec` (N61 § 6).
+* **(d) Not here**: the rest of the elliptic row (« one particle of angle Θ »); the holonomy at the BTZ-like point, for which see `GX.BBS.HSHoleHolonomy`, where it is not written for a `GX.TheoremGData`. Whether `hh` is needed is not decided; no instance here has a point of degree `2` over `dS²`, so `hh` is empty in all of them, and none has a tachyon. « Causal » is used: for `outcome_of_pair`, by a torus, `GX.BlackHole.causal_needed`; for the sphere of `GX.TheoremGData`, only by hand, on the positive, not causal sphere of `GX.TorusPillow.pillow_sphere_spec` (N61 § 6).
 * **(e)** (N) itself, for `C₋` hyperbolic and general cone angles, is not proved.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSBlackHole`, `HSHypDegreeHyperbolic`, `GottBlackHole`, `PhotonPairHole` and the scaffold `Interaction.TheoremGEnds`, unedited. `lt_delta_aux` follows `GX.HypDegreeHyperbolic.parabolic_aux`.

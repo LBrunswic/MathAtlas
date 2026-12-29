@@ -49,7 +49,7 @@ That of `GX.HyphypTachyon.disc_or_concl`, stopped before its last line. `T` is a
 
 * **(a) `H` a disc.** Nothing is asked of `H`, but no instance here has an `H` that is a disc. `GX.BBS.GottBlackHole` gives such instances, `H` a disc with two cone points: `GX.GottHole.HoleTriangle.black_hole`.
 * **(b) Tachyons in `T`** are allowed; no instance here has one.
-* **(c) The holonomy at the BTZ-like point** (N5, « whose holonomy is P_in⁻¹ ») is not computed; nor is it said that `f` parabolic gives the extreme alternative and `f` hyperbolic the other. A converse, `D` onto implies that `T` reaches another region, is not claimed.
+* **(c) The holonomy at the BTZ-like point** (N5, « whose holonomy is P_in⁻¹ ») is not computed here; nor is it said that `f` parabolic gives the extreme alternative and `f` hyperbolic the other. Both are in `GX.BBS.HSHoleHolonomy`, for `T ∩ S₂ = ∅` and `C` without singular point: `GX.HoleHolonomy.table`. A converse, `D` onto implies that `T` reaches another region, is not claimed.
 * **(d)** Whether the condition on the holonomies is needed is not decided. That `D` is not onto if `H̄` is a disc, the cone angles of `H` are `< 2π` and `f` is hyperbolic or parabolic (N9, Lemma F) is not used and not proved here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; builds on the strict `GX.BBS.HSThierryFull`. The compiled sketch of N75 § 1 is contained in `holePicture_of_not_surjective` and `black_hole`.

@@ -1,0 +1,109 @@
+{
+ "package": "T-3p1-theorem-g-hole",
+ "target": "T-3p1-theorem-g-hole",
+ "files": [
+  "scaffold/GXScaffold/BBS/HSHoleHolonomy.lean"
+ ],
+ "graduate_to": [
+  "GX/BBS/HSHoleHolonomy.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BBS/HSHoleHolonomy.lean": "f0f85ab97a0a505ea8c75a47c879a772ccd37dfd575d3ec0fdc597fd6087e8c0"
+ },
+ "axioms": "propext, Classical.choice, Quot.sound at most: #print axioms on the eight main theorems, in the renamed copy",
+ "checks": {
+  "typecheck": "lake env lean -DwarningAsError=true, clean",
+  "renamed_copy": "compiled, clean (GXScaffold -> GX, `open GX X` -> `open X`)",
+  "lake_build": "lake build GXScaffold.BBS.HSHoleHolonomy",
+  "causal_import_gate": "ok"
+ },
+ "labels": [],
+ "declarations": [
+  "GX.HoleHolonomy.conj_of_deck",
+  "GX.HoleHolonomy.exists_level",
+  "GX.HoleHolonomy.hol_conj_of_pair",
+  "GX.HoleHolonomy.isHyp_of_fix",
+  "GX.HoleHolonomy.isParabolic_of_fix",
+  "GX.HoleHolonomy.conj_inv_of_isHyp",
+  "GX.HoleHolonomy.both_of_isHyperbolic",
+  "GX.HoleHolonomy.IsHoleLink (def)",
+  "GX.HoleHolonomy.hole_of_pair",
+  "GX.HoleHolonomy.hole_btz (a)",
+  "GX.HoleHolonomy.hole_extreme (b)",
+  "GX.HoleHolonomy.DiscHole, ExtremeHole (defs, the two disjuncts of HolePicture.hole)",
+  "GX.HoleHolonomy.IsTable (structure)",
+  "GX.HoleHolonomy.table (c)",
+  "GX.HoleHolonomy.table_of_hasHolonomy (c, charts of A along Z)",
+  "GX.HoleHolonomy.instance_gott",
+  "GX.HoleHolonomy.instance_photon",
+  "GX.HoleHolonomy.instance_extreme"
+ ],
+ "title_clauses": {
+  "(a) holonomy at a BTZ-like point of T conjugate to that of Z or its inverse, f hyperbolic": "hole_btz, for every link and all developing data; stronger: conjugate to both, since a hyperbolic element is conjugate to its inverse in SO0(1,2)",
+  "(b) the same at an extreme BTZ-like point of the frontier, f parabolic": "hole_extreme; T with no singular point is a conclusion; c = !b and x not in Z are not asked, and follow from the hypotheses (compiled by the auditor, AUDIT-1.json, optional_lean)",
+  "(c) the table": "table, table_of_hasHolonomy: IsTable, hyperbolic iff the first alternative of HolePicture, parabolic iff the second, one of the two holds",
+  "step 4, the winding is +1 or -1": "in hol_conj_of_pair: n m = 1. Checked by hand first; the proof does not use the leaves of the other sign but the end of the annulus at the puncture (exists_level)"
+ },
+ "hypotheses": [
+  {
+   "paper": "Hyps A T Z b, HasSideHolonomy A T Z b f",
+   "here": "carried",
+   "note": "(a), (b); points of Z may be singular"
+  },
+  {
+   "paper": "T without tachyon",
+   "here": "carried",
+   "note": "Hyps.btz in (a), (b); T inter sTwo A = empty in (c)"
+  },
+  {
+   "paper": "(b) T without singular point, x not in Z, c = !b",
+   "here": "weakened",
+   "note": "not asked"
+  },
+  {
+   "paper": "(c) hypotheses of GX.BlackHole.black_hole, Z without singular point",
+   "here": "carried",
+   "note": "D not onto; for table_of_hasHolonomy, f with a fixed point"
+  },
+  {
+   "paper": "positive",
+   "here": "a reading",
+   "note": "A.IsPositiveGlue (OQ-179), in (c) only"
+  },
+  {
+   "paper": "Delta.hol is not 1",
+   "here": "proved",
+   "note": "hol_ne_one, from the type (degree 0)"
+  }
+ ],
+ "instances": {
+  "instance_gott": "every GottHole.HoleTriangle (inhabited: gottTriangle): Hyps, all the hypotheses of table at once, IsTable; at v0, for every link and all data, a boost of rapidity 2 rap up to conjugation, as lor f and chg 2 1",
+  "instance_photon": "every PhotonPair.PhotonTriangle (inhabited: pair): Hyps with Z through two light-like points; every f from the side of T is hyperbolic, a boost of rapidity 2 rap up to conjugation, and so are chg 2 1 (momentum_boost) and the holonomy at v0; from the side of H the holonomy is delta, over 1",
+  "instance_extreme": "both signs b: the suspension of an extreme BTZ-like circle, BlackHole.Example and all the hypotheses of table, and those of hole_extreme for f or f^-1 according to the sense of D (hasSideHolonomy_of_pair), f parabolic, IsTable"
+ },
+ "not_proved": [
+  "the sign in the parabolic row (by hand: a parabolic element is not conjugate to its inverse in SO0(1,2), so the sign has a meaning there)",
+  "any comparison in G~: f and the hole are compared in SO0(1,2), where a power of delta is lost",
+  "a counterexample with a point of degree 2 over dS2 in T",
+  "the corollary for GX.TheoremGData.hol"
+ ],
+ "consumers": {
+  "GXScaffold/Interaction/TheoremGOutcome.lean": "table_of_hasHolonomy applies to P_in once it is given as EndsProjective.HasHolonomy of the circle, with a fixed point; it needs T inter sTwo = empty, which TheoremGData does not give (its hh asks only for non-trivial holonomy at these points)",
+  "GX/BBS/HSBlackHole.lean, SCOPE (c)": "« not computed, nor which alternative » can point to this file after graduation"
+ },
+ "findings": [
+  "N5 (papers/bbs/NOTES-3+1.md, hyperbolic row): « whose holonomy is P_in^-1 » is correct up to conjugation, and so is « P_in », which is the reading of record (DEC-176, OQ-36): in SO0(1,2) a hyperbolic element is conjugate to its inverse. The inverse carries information only in the parabolic row, or once a base point and orientations are chosen.",
+  "N5, hyperbolic row, « or T ends at an extreme BTZ-like singularity »: this does not occur for a hyperbolic P_in under the hypotheses of table (Sigma closed, connected, causal, positive in the literal reading IsPositiveGlue, OQ-179; no point of degree 2 over dS2 in T; circle without singular point; D not onto); there it is exactly the parabolic row. With a tachyon in T, or with light-like points on the circle and P_in read from the side of H, nothing is claimed. The sentence is of the notes, not of the paper."
+ ],
+ "questions": [
+  "« Holonomy » is read in SO0(1,2), up to conjugation, on the unlifted element. The reading in G~ is not taken."
+ ],
+ "kb_proposals": [
+  "To compare the holonomy at a singular point with that of a circle of photons, no developing map of the universal cover is needed: GX.HoleHolonomy.conj_of_deck, one K in SO0(1,2) carries the labels D of the ends to the ends of the developed leaves, and is locally constant",
+  "The end of an annulus at a puncture is uniform: GX.HoleHolonomy.exists_level gives a whole level Circle x {r} in a given neighbourhood of the puncture",
+  "An element of SO0(1,2), not 1, that fixes p is hyperbolic if p is in dS2, parabolic if p is light-like: isHyp_of_fix, isParabolic_of_fix. The lift through linkCover (isHyperbolic_iff_ne_one_of_lift) is another representation, on T_p HS2, with twice the length"
+ ],
+ "notes": "No existing file edited. No row closes, none claimed. The notes are the author's 3+1 notes, unread: nothing here is a theorem of the paper."
+}

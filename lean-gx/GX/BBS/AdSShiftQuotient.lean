@@ -47,19 +47,20 @@ Target `T-bbs-ads-shift-quotients` (`roadmap/roadmap.toml`, kind `research`, no 
 | BBS | here |
 |---|---|
 | `c` (l.1351, l.1409) | ⚠ the light-like geodesic of record in (1), the space-like one in (2): SCOPE (c) |
-| « two space-like half-planes with common boundary » `c` (l.1351), `S₂` in the future of `S₁` | ⚠ `S_{a₁}`, `S_{a₂}`, `a₁ < a₂`, on the side `y₂ > 0`. Not stated: that they are space-like (by hand: `(0, cosh a, 0, sinh a)`, of square `−1`, is normal to the plane of `S_a`), and that there are no other pairs on this side |
+| « two space-like half-planes with common boundary » `c` (l.1351), `S₂` in the future of `S₁` | ⚠ `S_{a₁}`, `S_{a₂}`, `a₁ < a₂`, on the side `y₂ > 0`. That no two points of one of them are causally related is `GX.SpacelikeWedge.halfPlane_acausal` (`GX.BBS.AdSTachyonSpacelikeWedge`). Not stated: that their planes are space-like (by hand: `(0, cosh a, 0, sinh a)`, of square `−1`, is normal to the plane of `S_a`), and that there are no other pairs on this side |
 | « an AdS-isometry fixing `c` pointwise » (l.1354) | ✓ the boost `Φ_{a₂−a₁}` carrying `S₁` onto `S₂` |
-| « the wedge `W` between `P₁` and `P₂` » (l.1451) | ⚠ `GX.adsLineWedge`; `W ∪ P₂` is a fundamental domain of `⟨U_{a₂−a₁}⟩`; the glued space is not built, SCOPE (a) |
+| « the wedge `W` between `P₁` and `P₂` » (l.1451) | ⚠ `GX.adsLineWedge`; `W ∪ P₂` is a fundamental domain of `⟨U_{a₂−a₁}⟩`; the glued space is in `GX.BBS.AdSWedgeGlue`, SCOPE (a) |
 | « (static) extreme BTZ black-holes » (l.1452) | ⚠ reading: formula (2) of [BTZ] with `M = 0`, `J = 0`, `l = 1`: SCOPE (b) |
-| « surrounded by CTC » (l.1358) | ⚠ in the quotient `U/⟨Φ_ζ⟩`: every point of it is on a closed time-like curve; that it is the regular part of the glued spacetime is not proved, SCOPE (a) |
+| « surrounded by CTC » (l.1358) | ⚠ in the quotient `U/⟨Φ_ζ⟩`: every point of it is on a closed time-like curve; that it is the glued spacetime less `c` is `GX.WedgeGlue.misner_glue_printed` (`GX.BBS.AdSWedgeGlue`), SCOPE (a) |
 
 ## SCOPE (disclosed)
 
 * **(a) Not here.** The lines `c`, `c₊` and the singular structures of the two glued spacetimes; the sentence « contains a space-like line of
   degree `0` » (l.1355), whose degree is a matter of the link of `c` (target T-bbs-ads-wedge-chart); the comparison of the glued
-  `W ∪ P₁ ∪ P₂` and `V ∪ S₁ ∪ S₂` with the quotients: what is proved is that the gluing isometry generates the group and that `W ∪ P₂`,
-  `V ∪ S₂` meet each orbit once. So the quotients are not proved to be the regular parts of the glued spacetimes; for the space-like
-  wedge this is `GX.BBS.AdSBTZRegularPart`. Of l.1395–1449 nothing is here: `c₊` as a limit, `D`, the degree `2`, the signs (no sign convention is used
+  `W ∪ P₁ ∪ P₂` and `V ∪ S₁ ∪ S₂` with the quotients: what is proved here is that the gluing isometry generates the group and that `W ∪ P₂`,
+  `V ∪ S₂` meet each orbit once. That the closures of `W` and of `V`, glued, less the lines, are the quotients is in
+  `GX.BBS.AdSWedgeGlue` (`GX.WedgeGlue.photon_glue_printed`, `GX.WedgeGlue.misner_glue_printed`); for the space-like wedge it is
+  `GX.BBS.AdSBTZRegularPart`. Of l.1395–1449 nothing is here: `c₊` as a limit, `D`, the degree `2`, the signs (no sign convention is used
   in this file), the cut along `L⁺`.
 * **(b) The mass.** `M = 0`, `J = 0` is the only case of formula (2) with `J = 0` and `|J| = Ml`, « the extreme case » of [BTZ] (PDF p.3). It is
   formula (4) of [BTZ] (PDF p.4), which calls it « the vacuum state », the limit `M → 0` of its black holes: a horizon needs `M > 0`,
@@ -68,7 +69,7 @@ Target `T-bbs-ads-shift-quotients` (`roadmap/roadmap.toml`, kind `research`, no 
   `GX.BBS.AdSBTZMetric`. With the coordinates chosen, `−∂_τ` is future; (2) is invariant under `τ ↦ −τ`.
 * **(c) Normalisation.** Everything is at the geodesics of record `GX.adsPhotonGeod` and `GX.adsInstLift`. Isometries carry them to every
   light-like, resp. space-like, geodesic (`GX.isAdsLightlikeGeod_iff_exists_lift`, `GX.adsGeneralData_printed`); the quotients for a general `c`
-  are not stated.
+  are not stated here; for every light-like `c`, `GX.WedgeGlue.lineDatum` (`GX.BBS.AdSWedgeGlue`) is the datum.
 * **(d) Closed curves** are those of `GX.BBS.CTCVertex`, for κ-structures, `R = KLt (−1)`. The length is the integral of `√(−⟨v, v⟩)`, `v` the velocity
   of the lift in `X₋₁`.
 * **(e) The third case** is not carried further: the results for it are in `GX.BBS.AdSBTZQuotient`, `GX.BBS.AdSBTZTopology`, `GX.BBS.AdSBTZMetric`.

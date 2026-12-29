@@ -32,5 +32,5 @@
 
 T-bbs-ads-btz-metric: the quotient E/⟨γ₀⟩ of BBS § 3.7 is the case J = 0 (r₋ = 0), l = 1, M = (ζ/2π)²
 (`NOTES-3+1.md` N66 § 7). T-bbs-ads-shift-quotients: the quotient E/⟨U_ζ⟩ of l.1450–1453 has the metric of quote 6,
-l = 1, for every ζ ≠ 0. Quote 3 does not write the period 2π of φ, and quote 4 speaks of the region where ξ is
+l = 1, for every ζ ≠ 0; T-bbs-ads-wedge-glue-quotient: so has the glued W of l.1451–1452 less its two lines, ζ > 0. Quote 3 does not write the period 2π of φ, and quote 4 speaks of the region where ξ is
 space-like, which has two components when r₋ = 0 [r]; π(E) is one of them.
