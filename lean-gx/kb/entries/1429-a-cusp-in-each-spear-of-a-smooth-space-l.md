@@ -1,0 +1,7 @@
+---
+id: 1429
+title: A cusp in each spear of a smooth space-like Cauchy surface, for every E_{≥0}-manifold and infinitely many spears: GX.CuspCauchy.exists_star; and the metric completeness of a surface with singular points
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-cusp-cauchy. GX/BTZ/CuspCauchy.lean, namespace GX.CuspCauchy. (1) l.227: IsSmoothCauchySurface, IsCauchyCompact, IsCauchyComplete ask nothing at the singular points; with « smooth » there too, GX.SmoothCauchy. Both say more than a compact Cauchy surface (GX.EGeZeroAbsMax.IsCauchyCompact, same short name). In E₀ the compact one gives GX.E0Class.IsC1SpacelikeCauchy: IsSmoothCauchySurface.isC1SpacelikeCauchy. (2) To show that a Cauchy sequence for the length converges it is enough that a subsequence converges in M: tendsto_len_of_subseq; no local description of the surface at a singular point is needed. (3) To compare lengths before and after a surgery, project the curves and compare the densities almost everywhere in the printed coordinates: localDensity_in_chart, ds2; no polar coordinates, no strip. (4) A continuous graph on a C^n space-like surface is C^n, up to the rim: exists_contDiffAt_of_graph. (5) To show that a modified surface is Cauchy: the set strictly below it is open and a strict past set, and a curve that stays below stays in a compact part of one spear; no count of intersections. (6) An instance that is Cauchy-maximal: take the maximal Cauchy extension of a model, and the image of its slice (exists_instance_e0); isMetricallyComplete_slice needs no closed image.

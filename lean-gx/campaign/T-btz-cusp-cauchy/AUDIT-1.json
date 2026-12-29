@@ -1,0 +1,402 @@
+{
+ "target": "T-btz-cusp-cauchy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "summary": "Every clause of the title is proved, for every E_{>=0}-manifold, with no hidden hypothesis: the family of spears is a hypothesis and is said to be one. The three definitions of l.227 are the printed ones at the regular points; at the singular points they ask nothing, while l.395 gives « smooth » a sense there. The surgery keeps the stronger form: I compiled it. Defects: that reason, the last clause missing from exists_star, two line numbers, an instance declared out of reach that is not, and the implication from l.227 to DEC-107, missing though two rows wait for it.",
+ "labels": [
+  {
+   "label": "btzprop:abs_max",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark. Only « Cauchy-complete », from spears given. Every other hypothesis is that of l.1078, less Cauchy-maximal, not used."
+  },
+  {
+   "label": "btzcor:abs_max",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark. isCauchyComplete_reg_e0: « Cauchy-complete » in the words of l.227, M connected added and disclosed. The row itself is 10 lines away (compiled_probe)."
+  },
+  {
+   "label": "btzprop:reg_complete",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark. « Cauchy-complete » for any locally finite family; the family is not found for E_{>=0}."
+  }
+ ],
+ "definitions_of_l227": {
+  "smooth": "IsSpacelikeSurface ⊤: C^∞ (not analytic), near each regular point the zero set (an equivalence) of a function in a flat chart; the differential is not 0, a consequence. As printed at the regular points.",
+  "at the singular points": "Nothing is asked. L.395: M is a smooth 3-manifold, so « smooth » has a printed sense there, GX.EGeZeroAddParam.IsSurface; « space-like » has none. Weaker as a hypothesis, so the theorems are more general; weaker as a conclusion too, for massive points only. No effect on l.1083 and l.1153, where reg(M) has no singular point; l.1078, l.1566 and l.1582 need the strong form in the conclusion.",
+  "compact": "IsCompact of the subset of M. As printed.",
+  "complete": "CompleteSpace of the pseudo-distance, infimum of the lengths. The singular points are points of S and cost nothing: DEC-31, DEC-119. On a Cauchy surface they are isolated in it, so no path hides length in them. That it is a distance, finer than the topology, is proved, not asked: continuous_len, eq_of_edist.",
+  "hypersurface of l.224": "Not in IsCauchySurface; the zero-set clause gives it at the regular points, IsSurface at the others.",
+  "relations": {
+   "DEC-107, GX.E0Class.IsC1SpacelikeCauchy": "implied, for a compact surface, M connected E_0: isC1SpacelikeCauchy, compiled, in lean_edits. Not an equivalence.",
+   "GX.EGeZeroAbsMax.IsCauchyCompact (DEC-364 (b))": "implied, IsCauchyCompact.weak, in lean_edits. Same short name in two namespaces: do not open both.",
+   "Causal.Flat.IsCauchyComplete": "implied for regFlat M, isCauchyComplete_regFlat; the converse is not proved.",
+   "GX.IsE0CauchyComplete (DEC-119)": "by hand implied for an E_0-manifold: same length, Lipschitz from smooth, the clause on the topology by continuous_len."
+  }
+ },
+ "theorems_checked": {
+  "family of spears": "SpearFamily: five data, all visible. GraphSpear.above is « strictly above the head »; it follows from l.685 (tau > v + 2R). covers asks the spears to contain the BTZ points of Sigma only. Nothing else hides in it: the radii are free, the spears closed and the index countable by theorems.",
+  "equality with Sigma": "exists_star: off the U_i. It did not say that Sigma* is Sigma near its massive points, a massive point on the rim of a U_i not being excluded; that is needed for the strong reading, and is now its last clause.",
+  "infinitely many spears": "isMetricallyComplete_star: the projection does not increase distances, each point has a neighbourhood meeting finitely many spears; no sum over the spears, constants 1. Read to the end.",
+  "isCauchyComplete_reg_e0, Cauchy-maximal": "used once, in exists_spearFamily_e0, for lem_tube. It cannot be dropped: l.630, the past half {tau < 0}, has no spear neighbourhood.",
+  "isCauchyComplete_reg_e0, connected": "used because the charted class and exists_lfSurgeryData_of_rimC1 have it. L.1084 does not say it. By hand not needed: a Cauchy surface, its length and Cauchy-maximality are read component by component. It goes away in Lean with the spears of T-btz-egezero-tube, or with exists_star for M not connected.",
+  "isCauchyComplete_regFlat": "right: same surface, same lengths, the causality of the singular structure is the flat one (eq_flatCausality)."
+ },
+ "IsSpacelikeAt": {
+  "comparison": "EGeZeroAddParam.IsSpacelikeAt n ↔ CuspCauchy.IsSpacelikeAt n for n : ℕ∞, compiled (isSpacelikeAt_iff): the clause « differential ≠ 0 » of the first follows. The first takes n = ω too. EGeZeroBluntSpear.IsSpacelikeAt asks « y ∈ Σ → F y = 0 » only: implied by the others, compiled, and strictly weaker: a set reduced to one regular point satisfies it, C^ω, compiled.",
+  "keep": "EGeZeroAddParam.IsSpacelikeAt, with IsSurface beside it, is the one to cite in new files (as AUDIT-1 of T-btz-egezero-add-param says). That of CuspCauchy stays, with the equivalence in GX/BTZ/SmoothCauchy.lean. That of EGeZeroBluntSpear is not the notion of l.227 and should not have this name: rename it, IsInSpacelikeAt for instance, or replace it; as a hypothesis on a graph contained in Σ it is enough and more general. That file is another auditor's."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "taskset -c 0-3 lake env lean -DwarningAsError=true, on a copy under the graduation rules (the text does not change), no message, 38 s",
+  "axioms_checked": "exists_instance, isSmoothCauchySurface_star, exists_star, isCauchyComplete_reg, isCauchyComplete_reg_e0, isCauchyComplete_regFlat, IsCauchyCompact.isCauchyComplete, exists_spearFamily_e0: propext, Classical.choice, Quot.sound",
+  "header_ends_at_character_after_edits": 6136,
+  "names": "all in GX.CuspCauchy, a new namespace; none starts with not_",
+  "after_lean_edits": "compiled with -DwarningAsError=true, no message; SmoothCauchy.lean compiled on top of it, axioms standard"
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The closer's files are CuspCauchy.lean and the campaign directory. EGeZeroAddParam.lean and EGeZeroBluntSpear.lean are two other active targets; the change of roadmap.toml is three statuses."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:49, 1455, 2720; REPORT questions",
+   "what": "« Nothing is asked, the metric being undefined there » is a reason for « space-like », not for « smooth »: by l.395 M is a smooth 3-manifold, singular points included. REPORT: « l.227 does not say ». The choice is disclosed and does no harm to the theorem, but it is weaker than the text in the conclusions of l.1078, l.1566 and l.1582.",
+   "fix": "lean_edits, report_edits; the strong notions and the theorem for them in new_files, GX/BTZ/SmoothCauchy.lean, compiled; DEC row in master_text"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:2838 (exists_star)",
+   "what": "The conclusion does not say that S' is Σ near its massive points, so a consumer of exists_star cannot get more at them; only the version with the structure SpearFamily has it.",
+   "fix": "lean_edits: last clause added"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:61; REPORT instances",
+   "what": "« No Lean instance [of isCauchyComplete_reg_e0]: no term of the library is a Cauchy-maximal E_0-manifold with a smooth complete Cauchy surface. » One is given in 60 lines: the maximal Cauchy extension of E_0 (Causal.SingularComponents.exists_cauchyMax) with the image of the slice τ = 0.",
+   "fix": "lean_edits: isMetricallyComplete_slice, exists_instance_e0"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean, §§ 13, 15",
+   "what": "The relation of l.227 with DEC-107 (IsC1SpacelikeCauchy) is not stated, though rimC1_of_isSpacelikeSurface and isSpacelikeLipschitz_of prove its two halves; l.1083 and l.1153 need it.",
+   "fix": "lean_edits: IsSmoothCauchySurface.isC1SpacelikeCauchy; IsCauchyCompact.weak for the homonym of EGeZeroAbsMax"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:23; REPORT findings",
+   "what": "The quotation is l.1091–1093, not 1091–1096; « applies as is » is l.1571, not l.1569; the conclusions are l.1081, l.1085, l.1568.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:37",
+   "what": "« The printed one, which leaves a crease »: in general; it may happen that there is none.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:2731",
+   "what": "The docstring « Cauchy-compact is Cauchy-complete » is on the lemma about one surface, and the theorem that says it has none.",
+   "fix": "lean_edits"
+  }
+ ],
+ "paper_findings_checked": [
+  "BTZ_1.tex l.1090–1093: right, a gap of the proof, already on the row btzprop:abs_max (T-btz-cusp-and-cap). Not doubled.",
+  "BTZ_1.tex l.1571, « applies as is »: right, a gap; l.1091 uses compactness. Already on the row btzprop:reg_complete, which said that a Hopf–Rinow argument might avoid the estimate: it does (2_curation)."
+ ],
+ "instances": "exists_instance meets all the hypotheses of exists_star at once, a massive point and a BTZ point on Σ. exists_instance_e0, new, meets those of isCauchyComplete_reg_e0. None with infinitely many BTZ lines, none Cauchy-compact with a BTZ line.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "import GX.BTZ.E0Class\n",
+   "new": "import GX.BTZ.E0Class\nimport GX.BTZ.EGeZeroAbsMax\n"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "a Cauchy-surface of $M^*$. (l.1091–1096)",
+   "new": "a Cauchy-surface of $M^*$. (l.1091–1093)"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "  is a distance, at least as fine as the topology. `isCauchyComplete_regFlat`: it implies `Causal.Flat.IsCauchyComplete` for `GX.E0Class.regFlat M`.",
+   "new": "  is a distance, at least as fine as the topology. `isCauchyComplete_regFlat`: it implies `Causal.Flat.IsCauchyComplete` for `GX.E0Class.regFlat M`.\n  `IsSmoothCauchySurface.isC1SpacelikeCauchy`: for a compact surface of an `𝔼₀`-manifold it implies the `C¹` notion of DEC-107."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "a massive point and a BTZ point on `Σ`, all the hypotheses at once.",
+   "new": "a massive point and a BTZ point on `Σ`, all the hypotheses at once. `exists_instance_e0`: the maximal Cauchy\n  extension of `𝔼₀` meets all the hypotheses of `isCauchyComplete_reg_e0`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "is not the printed one, which leaves a crease along each circle.",
+   "new": "is not the printed one, which leaves in general a crease along each circle."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "| at a singular point | ⚠ choice: nothing is asked, the metric being undefined there. `Σ*` is `Σ` near its massive points (`eventually_star_iff_of_sing`), so whatever more is asked there is kept |",
+   "new": "| at a singular point | ⚠ weaker than the text: nothing is asked. « Space-like » has no sense there, the metric being undefined, but « smooth » has one, `M` being a smooth 3-manifold (l.395). `Σ*` is `Σ` near its massive points (`eventually_star_iff_of_sing`, last clause of `exists_star`) and has no BTZ point, so whatever more is asked of `Σ` there is kept. Nothing is lost for `𝔼₀`: `reg(M)` has no singular point |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "* `isCauchyComplete_reg_e0` has no Lean instance: no term of the library is a Cauchy-maximal `𝔼₀`-manifold with a smooth complete Cauchy surface. That\n  `𝔼₀` itself is one is expected, not checked. `exists_instance` is not connected; no Lean instance has infinitely many BTZ lines.",
+   "new": "* `isCauchyComplete_reg_e0` asks `M` connected, which l.1084 does not say. By hand it is not needed, each component being treated apart; here it comes from the\n  charted class, where the spears are found. Cauchy-maximal serves only to find the spears.\n* `exists_instance` is not connected; no Lean instance has infinitely many BTZ lines, and none is Cauchy-compact with a BTZ line."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "singular point, where the metric is not defined. `n = ∞` is « smooth ». -/",
+   "new": "singular point: the metric is not defined there, but « smooth » would have a sense (l.395). `n = ∞` is « smooth ». -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "/-- **A smooth space-like Cauchy surface** (l.227). -/",
+   "new": "/-- **A smooth space-like Cauchy surface** (l.227), smooth and space-like at its regular points; nothing is asked at a singular point, where the text has\n« smooth » too (l.395). -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "/-- A globally hyperbolic Cauchy-compact manifold is Cauchy-complete, by the same surface. -/",
+   "new": "/-- It implies the weak form of `GX/BTZ/EGeZeroAbsMax.lean`, of the same name, where the surface is any compact Cauchy surface. -/\ntheorem IsCauchyCompact.weak (h : IsCauchyCompact C) : EGeZeroAbsMax.IsCauchyCompact C := h.imp fun _ h => ⟨h.1.cauchy, h.2⟩\n\n/-- In a globally hyperbolic manifold a compact smooth space-like Cauchy surface is metrically complete. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "theorem IsCauchyCompact.isCauchyComplete (hM",
+   "new": "/-- A globally hyperbolic Cauchy-compact manifold is Cauchy-complete, by the same surface. -/\ntheorem IsCauchyCompact.isCauchyComplete (hM"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "smooth space-like complete Cauchy surface, equal to `Σ` out of the spears. Finitely many spears or not. -/",
+   "new": "smooth space-like complete Cauchy surface, equal to `Σ` out of the spears, and near each of its singular points. Finitely many spears or not. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "    ∃ S' : Set O, IsSmoothCauchySurface (openCausality C O) S' ∧ IsMetricallyComplete S' ∧ ∀ y : O, (y : M) ∉ ⋃ i, U i → (y ∈ S' ↔ (y : M) ∈ S) := by\n  choose",
+   "new": "    ∃ S' : Set O, IsSmoothCauchySurface (openCausality C O) S' ∧ IsMetricallyComplete S' ∧ (∀ y : O, (y : M) ∉ ⋃ i, U i → (y ∈ S' ↔ (y : M) ∈ S)) ∧\n      ∀ y ∈ S', (y : M) ∈ Sing 𝐆 𝐗 M → ∀ᶠ z : O in 𝓝 y, z ∈ S' ↔ (z : M) ∈ S := by\n  choose"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "fun y hy => SpearFamily.mem_star_iff_of_not_tube fun h => hy ?_⟩",
+   "new": "fun y hy => SpearFamily.mem_star_iff_of_not_tube fun h => hy ?_,\n    fun y hy hs => continuous_subtype_val.continuousAt.eventually (F.eventually_star_iff_of_sing hM hG hy hs)⟩"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "  obtain ⟨S', h3, h4, h5⟩ := exists_star hD",
+   "new": "  obtain ⟨S', h3, h4, h5, -⟩ := exists_star hD"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "end Flat\n\n/-! ## 16.",
+   "new": "/-- **L.227 and DEC-107**: in a connected `𝔼₀`-manifold a compact smooth space-like Cauchy surface is a `C¹` space-like one in the sense of\n`GX.E0Class.IsC1SpacelikeCauchy`, the hypothesis of the older theorems. -/\ntheorem IsSmoothCauchySurface.isC1SpacelikeCauchy (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) {S : Set M} (hS : IsSmoothCauchySurface C S)\n    (hK : IsCompact S) : IsC1SpacelikeCauchy C S := by\n  letI := e0ChartedSpace hM\n  have h := isSame_e0ChartedSpace hM\n  haveI := h.hasGroupoid\n  have hreg : Causal.Flat.IsSpacelikeLipschitz 2 {y : regFlat M | (show regOpens M from y).1 ∈ S} := by\n    letI := E0Class.regChartedSpace (regOpens M) subset_rfl\n    exact isSpacelikeLipschitz_of (N := regOpens M) (S := Subtype.val ⁻¹' S) (fun y => mem_aeAtlas_of_regChartedSpace (chart_mem_atlas 𝐗 y)) (n := ⊤) le_top\n      (hS.spacelike.comap le_top (isAEMorphism_opensSingular_val _) (regOpens M).isOpen.isOpenEmbedding_subtypeVal)\n  have hr := rimC1_of_isSpacelikeSurface h (n := ⊤) le_top hS.spacelike\n  have hC' := h.isSpacetime_iff.1 hC\n  exact (h.isC1SpacelikeCauchy_iff hC).2 ⟨hC'.2.2 ▸ hS.cauchy, hK, h.isSpacelikeLipschitz_iff.1 hreg, hr⟩\nend Flat\n\n/-! ## 16."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "/-! ## 16. An instance: a massive particle and a BTZ line -/",
+   "new": "/-! ## 16. Two instances: a massive particle and a BTZ line; the maximal Cauchy extension of `𝔼₀` -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "end Instance\n",
+   "new": "/-- The slice `t = 0` of a model `𝔼_a` embedded in `M` is complete, if it is a Cauchy surface of `M`. -/\ntheorem isMetricallyComplete_slice {C : Causal.Causality M} (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (hS : IsSmoothCauchySurface C S) (ha : a ≠ twoPi)\n    (hj : IsAEMorphism 𝐆 𝐗 j) (ho : IsOpenEmbedding j) (hSj : S = j '' slice a) : IsMetricallyComplete S := by\n  have hjS : ∀ x, j x ∈ S ↔ (eCoord a x).1 = 0 := fun x => by rw [hSj]; exact ho.injective.mem_set_image\n  have hsub : ∀ {y : M}, y ∈ S → y ∈ range j := fun {y} hy => by rw [hSj] at hy; exact image_subset_range _ _ hy\n  obtain ⟨k, hk, hlen⟩ := exists_length_ge ha hj ho hjS\n  refine EMetric.complete_of_cauchySeq_tendsto fun u₀ hu => ?_\n  let u : ℕ → S := fun k => LocalLengthSpace.toSpace (u₀ k)\n  choose x hx using fun i : ℕ => hsub (u i).2\n  have hcz : CauchySeq fun i => (eCoord a (x i)).2 := by\n    refine EMetric.cauchySeq_iff.2 fun ε hε => ?_\n    have hε' : 0 < ENNReal.ofReal k * ε := ENNReal.mul_pos (ENNReal.ofReal_pos.2 hk).ne' hε.ne'\n    obtain ⟨N', hN'⟩ := EMetric.cauchySeq_iff.1 hu _ hε'\n    refine ⟨N', fun m hm n hn => ?_⟩\n    obtain ⟨g, g1, g2, g3, g4, g5, g6⟩ := exists_curve (x := u n) (y := u m) (hN' n hn m hm)\n    have h2 := (hlen g (x n) (x m) g1 g2 g3 (g4.trans (hx n).symm) (g5.trans (hx m).symm) fun t => hsub (g2 t)).trans_lt g6\n    rw [ENNReal.ofReal_mul hk.le] at h2\n    have h3 := lt_of_mul_lt_mul_left' h2\n    rwa [← dist_eq_norm, ← edist_dist] at h3\n  obtain ⟨z, hz⟩ := cauchySeq_tendsto_of_complete hcz\n  have h0 : ∀ i, (eCoord a (x i)).1 = 0 := fun i => (hjS _).1 (by rw [hx i]; exact (u _).2)\n  let q : EAll a := (eCoord a).symm (0, z)\n  have hqS : j q ∈ S := (hjS q).2 (by simp [q])\n  refine ⟨Len.mk ⟨j q, hqS⟩, tendsto_len_of_subseq (x := u) hM hG hS.cauchy (n := ⊤) le_top hS.spacelike hu (φ := id) strictMono_id ?_⟩\n  rw [tendsto_subtype_rng]\n  have h1 : Tendsto (fun i => eCoord a (x i)) atTop (𝓝 (0, z)) := by\n    refine (Tendsto.prodMk_nhds tendsto_const_nhds hz).congr fun i => ?_\n    exact Prod.ext (h0 i).symm rfl\n  have h2 : Tendsto (fun i => j ((eCoord a).symm (eCoord a (x i)))) atTop (𝓝 (j q)) := ((ho.continuous.comp (eCoord a).symm.continuous).tendsto _).comp h1\n  refine h2.congr fun i => ?_\n  rw [Homeomorph.symm_apply_apply, hx i]; rfl\n\n/-- **An instance of `isCauchyComplete_reg_e0`**: the maximal Cauchy extension `M` of `𝔼₀` is a connected, globally hyperbolic, Cauchy-maximal `𝔼₀`-manifold with\na BTZ line; the slice `τ = 0` of `𝔼₀` is a smooth space-like complete Cauchy surface of `M` that meets it. So `reg(M)` is Cauchy-complete. -/\ntheorem exists_instance_e0 : ∃ (M : Type) (_ : TopologicalSpace M) (_ : SingularGXStructure 𝐆 𝐗 M) (C : Causal.Causality M) (S : Set M), IsSpacetime C ∧\n    ConnectedSpace M ∧ BTZType.IsEManifold M {0} ∧ C.GloballyHyperbolic ∧ E0Class.IsCauchyMaximal C {0} ∧ IsSmoothCauchySurface C S ∧ IsMetricallyComplete S ∧\n      (S ∩ singType M 0).Nonempty ∧ IsCauchyComplete (openCausality C (E0Class.regOpens M)) := by\n  have hn : (none : AIdx) ≠ twoPi := EGeZeroSpears.none_ne_twoPi\n  have hE := isSpacetime_model none\n  haveI : ConnectedSpace (EAll none) := (eCoord none).symm.surjective.connectedSpace (eCoord none).symm.continuous\n  obtain ⟨M, _, s, C, φ, h1, h2, h3, -⟩ := Causal.SingularComponents.exists_cauchyMax.{0, 0, 0} (isSpacetime_iff_isMassManifold.1 hE) (globallyHyperbolic_model none)\n  letI : SingularGXStructure 𝐆 𝐗 M := (strEquiv 𝐆 𝐗 M).symm s\n  have hC : IsSpacetime C := isSpacetime_iff_isMassManifold.2 h1\n  have hφ : E0Class.IsCauchyEmb (modelCausality none) C φ := (EGeZeroAbsMax.isCauchyEmb_iff_isMassCauchyEmbedding hE hC).2 h2\n  haveI := hφ.connectedSpace hC\n  have hMA := hφ.isEManifold hC E0Class.isEManifold_model\n  have hm : E0Class.IsCauchyMaximal C {0} := (EGeZeroAbsMax.isCauchyMaximal_iff_isCauchyMax hC hMA).2 h3\n  have hφo := hφ.isOpenEmbedding\n  have hS : C.IsCauchySurface (φ '' slice none) := by\n    haveI := hE.t2; haveI := hE.secondCountable; haveI := hC.t2; haveI := hC.secondCountable\n    letI := E0Class.e0ChartedSpace E0Class.isEManifold_model\n    letI := E0Class.e0ChartedSpace hMA\n    have hs1 := E0Class.isSame_e0ChartedSpace E0Class.isEManifold_model\n    have hs2 := E0Class.isSame_e0ChartedSpace hMA\n    obtain ⟨-, -, e1⟩ := hs1.isSpacetime_iff.1 hE\n    obtain ⟨-, -, e2⟩ := hs2.isSpacetime_iff.1 hC\n    have h4 := isCauchySurface_slice none\n    rw [e1] at hφ h4\n    rw [e2] at hφ ⊢\n    exact hφ.image hs1 hs2 h4\n  have hS' : IsSmoothCauchySurface C (φ '' slice none) := by\n    refine ⟨hS, ?_⟩\n    rintro _ ⟨x, -, rfl⟩ hr\n    exact isSpacelikeAt_slice hn hφ.isAEMorphism hφo (fun x => hφo.injective.mem_set_image) hr\n  have hc := isMetricallyComplete_slice hC hφ.globallyHyperbolic_target hS' hn hφ.isAEMorphism hφo rfl\n  refine ⟨M, _, _, C, _, hC, inferInstance, hMA, hφ.globallyHyperbolic_target, hm, hS', hc, ⟨φ ((eCoord none).symm (0, 0)), ⟨_, by simp [slice], rfl⟩, ?_⟩,\n    (isCauchyComplete_reg_e0 hC hMA hφ.globallyHyperbolic_target (mem_singleton 0) hm (Or.inl ⟨_, hS', hc⟩)).2.2⟩\n  refine mem_singType_image hφ.isAEMorphism hφo ⟨fun h => (IsomFamily.mem_reg_iff hn _).1 h (by simp), hasType_model none _⟩\nend Instance\n"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-gx/GX/BTZ/SmoothCauchy.lean",
+   "status": "written by the auditor, compiled with -DwarningAsError=true, 0 sorry, standard axioms; to be read by someone else. It imports GX.BTZ.EGeZeroAddParam, so it goes in after T-btz-egezero-add-param. CuspCauchy.lean does not depend on it",
+   "sha256": "7bc3bd9a21a591c6420df08bd74fa09cdb961ebca61646a35cd689115fcc150b",
+   "content": "import GX.BTZ.CuspCauchy\nimport GX.BTZ.EGeZeroAddParam\n\n/-!\n# btz l.227 for the `𝔼_{≥0}`-manifolds: « smooth » at the singular points too\n\n`papers/btz/legacy/labeled/BTZ_1.tex`. **0 `sorry`**, standard axioms. No row is marked.\n\n> Then, a $\\mass{}$-manifold is called Cauchy-compact (resp. Cauchy-complete) if there exists a smooth spacelike Cauchy-surface $\\Sigma$ in $M$ which is\n> compact (resp. metrically complete). (l.227)\n>\n> A $\\mass{\\geq 0}$-manifold $M$ is smooth $3$-manifold (l.395)\n\n`GX.CuspCauchy.IsCauchyCompact` and `IsCauchyComplete` ask nothing of `Σ` at the singular points of `M`. By l.395 « smooth » has a sense there:\n`GX.EGeZeroAddParam.IsSurface`. Here are the two notions with this clause, and the theorem of `GX/BTZ/CuspCauchy.lean` for them.\n\n* `IsSmoothCauchyCompact`, `IsSmoothCauchyComplete`: l.227, the singular points included. They imply the weak notions (`weak`), and are the same when `M`\n  has no singular point (`isSmoothCauchyComplete_iff_of_sing_eq_empty`).\n* `isSurfaceAt_of_isSpacelikeAt`, `isSurface_iff`: at a regular point « smooth and space-like » in a flat chart implies « smooth » in the sense of l.395.\n* `isSurface_star`, `isSmoothCauchyComplete_reg`: `Σ*` is smooth at its massive points if `Σ` is; `reg_{>0}(M)` is Cauchy-complete in the strong sense.\n* `isGraphIn_of_isSpearMap`: the spears of `GX.EGeZeroAddParam.add_BTZ_param` satisfy the hypothesis of `GX.CuspCauchy.exists_star`.\n* `isSpacelikeAt_iff`: the `IsSpacelikeAt` of the two files are the same.\n\n« Space-like » is asked at the regular points only, the metric being undefined at the others.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.\n-/\n\nnamespace GX\n\nopen Set Filter Topology Function TopologicalSpace\nopen scoped Real ContDiff\n\nnamespace SmoothCauchy\n\nopen EGeZeroBridge EGeZeroCausality IsomFamily SingSubmanifold\nopen EGeZeroAddParam (IsSurface IsSurfaceAt)\nopen CuspCauchy (IsSmoothCauchySurface IsSpacelikeSurface SpearFamily IsMetricallyComplete IsGraphIn)\n\n/-- `Isom₀(𝕄)`. -/\nlocal notation \"𝐆\" => Causal.Flat.isom 2\n\n/-- `𝕄`. -/\nlocal notation \"𝐗\" => Causal.Minkowski 2\n\nuniverse u w\n\nattribute [local instance] causalStr\n\nvariable {M : Type u} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} {S : Set M} {x : M}\n\n/-! ## 1. A space-like surface is a surface of the smooth 3-manifold `M` -/\n\n/-- « Space-like at a regular point » is the same in the two files. -/\ntheorem isSpacelikeAt_iff {n : ℕ∞} : EGeZeroAddParam.IsSpacelikeAt n S x ↔ CuspCauchy.IsSpacelikeAt n S x := by\n  constructor\n  · rintro ⟨c, hc, hx, F, h1, -, h3, h4⟩; exact ⟨c, hc, hx, F, h1, h4, h3⟩\n  · rintro ⟨c, hc, hx, F, h1, h2, h3⟩; exact ⟨c, hc, hx, F, h1, CuspCauchy.fderiv_ne_zero h2, h3, h2⟩\n\n/-- A flat chart read in a chart into a model is analytic with invertible differential at each regular point, the axis of `𝔼_{2π}` included. -/\ntheorem diffeoAt_flat {a : AIdx} {e : OpenPartialHomeomorph M (ℝ × ℂ)} (he : IsEChart a e) (hx : x ∈ e.source)\n    {c : OpenPartialHomeomorph M 𝐗} (hc : c ∈ aeAtlas 𝐆 𝐗 M) (hxc : x ∈ c.source) : DiffeoAt (fun q => c (e.symm q)) (e x) := by\n  set S : Opens M := ⟨e.source, e.open_source⟩ with hS\n  set f : S → EAll a := fun y => (eCoord a).symm (e y) with hf\n  have hfo : IsOpenEmbedding f := by\n    refine (eCoord a).symm.isOpenEmbedding.comp ?_\n    exact e.open_target.isOpenEmbedding_subtypeVal.comp e.toHomeomorphSourceTarget.isOpenEmbedding\n  have hxr : (⟨x, hx⟩ : S) ∈ Reg 𝐆 𝐗 S := by\n    rw [reg_opensSingular]; exact mem_support.2 ⟨c, hc, hxc⟩\n  obtain ⟨d, hd, d', hd', h1, h2, g₁, hg₁⟩ := exists_charts (isAEMorphism_opensSingular_val S)\n    S.isOpen.isOpenEmbedding_subtypeVal hxr\n  obtain ⟨k, hk, k', hk', h3, h4, g₂, hg₂⟩ := exists_charts he hfo hxr\n  obtain ⟨g₃, hg₃⟩ := EGeZeroSpears.eventually_chart_eq hd hk h1 h3\n  obtain ⟨g₄, hg₄⟩ := EGeZeroSpears.eventually_chart_eq hd' hc h2 hxc\n  have hev : ∀ᶠ y : S in 𝓝 ⟨x, hx⟩, c y = (g₄ * g₁ * g₃⁻¹ * g₂⁻¹) • k' ((eCoord a).symm (e y)) := by\n    filter_upwards [hg₁, hg₂, hg₃, continuous_subtype_val.continuousAt.eventually hg₄] with y e1 e2 e3 e4\n    rw [show k' ((eCoord a).symm (e y)) = g₂ • k y from e2, e3, e4, e1]\n    simp only [mul_smul, inv_smul_smul]\n  set g := g₄ * g₁ * g₃⁻¹ * g₂⁻¹\n  have h7 := diffeoAt_chart hk' h4\n  rw [show eCoord a (f ⟨x, hx⟩) = e x from (eCoord a).apply_symm_apply _] at h7\n  refine ((diffeoAt_smul g _).comp h7).congr ?_\n  have h5 : ∀ᶠ y in 𝓝 x, c y = g • k' ((eCoord a).symm (e y)) := by\n    rw [← S.isOpen.isOpenEmbedding_subtypeVal.map_nhds_eq ⟨x, hx⟩]\n    exact hev\n  have h6 : Tendsto e.symm (𝓝 (e x)) (𝓝 x) := by\n    have := e.continuousAt_symm (e.map_source hx)\n    rwa [ContinuousAt, e.left_inv hx] at this\n  filter_upwards [h6.eventually h5, e.open_target.mem_nhds (e.map_source hx)] with q hq hqt\n  simp only [comp_apply]\n  rw [hq, e.right_inv hqt]\n\n/-- At a regular point a space-like surface of class `C^n` is a surface of class `C^n` of the smooth 3-manifold `M` (l.395). -/\ntheorem isSurfaceAt_of_isSpacelikeAt {n : ℕ∞} (hn : 1 ≤ n) (h : CuspCauchy.IsSpacelikeAt n S x) : IsSurfaceAt n S x := by\n  obtain ⟨c, hc, hx, F, h1, h2, h3⟩ := h\n  obtain ⟨e, he, hxe⟩ := exists_isEChart_of_mem_reg (mem_support.2 ⟨c, hc, hx⟩)\n  obtain ⟨h4, L, hL⟩ := diffeoAt_flat he hxe hc hx\n  have hp : c (e.symm (e x)) = c x := by rw [e.left_inv hxe]\n  have h1' : ContDiffAt ℝ n F (c (e.symm (e x))) := by rw [hp]; exact h1\n  refine ⟨twoPi, e, he, hxe, fun q => F (c (e.symm q)), h1'.comp (e x) (h4.of_le (by simp)), fun h0 => ?_, ?_⟩\n  · have h5 : HasFDerivAt (fun q => F (c (e.symm q))) _ (e x) := (h1'.differentiableAt (CuspCauchy.ne_zero_of_one_le hn)).hasFDerivAt.comp (e x) hL\n    rw [h5.fderiv, hp] at h0\n    refine CuspCauchy.fderiv_ne_zero h2 (ContinuousLinearMap.ext fun w => ?_)\n    have := congrArg (fun T : (ℝ × ℂ) →L[ℝ] ℝ => T (L.symm w)) h0\n    simpa using this\n  · filter_upwards [h3, e.open_source.mem_nhds hxe] with y hy hye\n    rw [hy, e.left_inv hye]\n\n/-- The notion is local. -/\ntheorem isSurfaceAt_congr {n : ℕ∞ω} {S' : Set M} (h : IsSurfaceAt n S x) (hS : ∀ᶠ y in 𝓝 x, y ∈ S' ↔ y ∈ S) : IsSurfaceAt n S' x := by\n  obtain ⟨a, e, he, hx, F, h1, h2, h3⟩ := h\n  exact ⟨a, e, he, hx, F, h1, h2, by filter_upwards [hS, h3] with y e1 e2 using e1.trans e2⟩\n\n/-- So a space-like surface is a surface of `M` as soon as it is one at its singular points. -/\ntheorem isSurface_iff {n : ℕ∞} (hn : 1 ≤ n) (hS : IsSpacelikeSurface n S) : IsSurface n S ↔ ∀ x ∈ S, x ∈ Sing 𝐆 𝐗 M → IsSurfaceAt n S x := by\n  refine ⟨fun h x hx _ => h x hx, fun h x hx => ?_⟩\n  by_cases hr : x ∈ Reg 𝐆 𝐗 M\n  · exact isSurfaceAt_of_isSpacelikeAt hn (hS x hx hr)\n  · exact h x hx hr\n\n/-! ## 2. The surface `Σ*` -/\n\n/-- The notion passes to an open part. -/\ntheorem isSurfaceAt_opens {n : ℕ∞} (hn : 1 ≤ n) (O : Opens M) (hO : IsEGeZeroManifold O) {y : O} (h : IsSurfaceAt n S y) :\n    IsSurfaceAt n (Subtype.val ⁻¹' S : Set O) y := by\n  obtain ⟨a, e, he, hx, F, h1, h2, h3⟩ := h\n  obtain ⟨e', ⟨b, he'⟩, hy⟩ := IsEGeZeroManifold.exists_chart hO y\n  have hloc := O.isOpen.isOpenEmbedding_subtypeVal\n  obtain ⟨h4, L, hL⟩ := diffeoAt_charts (isAEMorphism_opensSingular_val O) hloc.isLocalHomeomorph he' he hy hx\n  have hp : (e ∘ Subtype.val ∘ e'.symm) (e' y) = e y := by simp only [comp_apply]; rw [e'.left_inv hy]\n  have h1' : ContDiffAt ℝ n F ((e ∘ Subtype.val ∘ e'.symm) (e' y)) := by rw [hp]; exact h1\n  refine ⟨b, e', he', hy, fun q => F ((e ∘ Subtype.val ∘ e'.symm) q), h1'.comp (e' y) (h4.of_le (by simp)), fun h0 => h2 ?_, ?_⟩\n  · have h5 : HasFDerivAt (fun q => F ((e ∘ Subtype.val ∘ e'.symm) q)) _ (e' y) := (h1'.differentiableAt (CuspCauchy.ne_zero_of_one_le hn)).hasFDerivAt.comp (e' y) hL\n    rw [h5.fderiv, hp] at h0\n    refine ContinuousLinearMap.ext fun w => ?_\n    have := congrArg (fun T : (ℝ × ℂ) →L[ℝ] ℝ => T (L.symm w)) h0\n    simpa using this\n  · filter_upwards [continuous_subtype_val.continuousAt.eventually h3, e'.open_source.mem_nhds hy] with z hz hze\n    simp only [comp_apply, mem_preimage]\n    rw [hz, e'.left_inv hze]\n\n/-- **`Σ*` is smooth at its massive points too**, if `Σ` is. -/\ntheorem isSurface_star (F : SpearFamily.{u, w} S) (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (hS : IsSmoothCauchySurface C S)\n    (hS' : IsSurface ∞ S) {O : Opens M} (hO : (O : Set M) = regType M {β | 0 < β}) : IsSurface ∞ (Subtype.val ⁻¹' F.star : Set O) := fun y hy =>\n  isSurfaceAt_opens (n := ⊤) le_top O (btzrem_reg_GH hM hG hO).2.1.isEManifold (by\n    refine (isSurface_iff (n := ⊤) le_top (F.isSpacelikeSurface_star hM hG le_top hS.spacelike)).2 (fun x hx hs => ?_) _ hy\n    exact isSurfaceAt_congr (hS' x ((CuspCauchy.SpearFamily.mem_star_iff_of_not_tube (F.notMem_tube_of_sing hx hs)).1 hx))\n      (F.eventually_star_iff_of_sing hM hG hx hs))\n\n/-! ## 3. L.227, the singular points included -/\n\n/-- **« there exists a smooth spacelike Cauchy-surface `Σ` in `M` which is compact »** (l.227), smooth in the smooth 3-manifold `M` (l.395). -/\ndef IsSmoothCauchyCompact (C : Causal.Causality M) : Prop := ∃ S : Set M, IsSmoothCauchySurface C S ∧ IsSurface ∞ S ∧ IsCompact S\n\n/-- **« there exists a smooth spacelike Cauchy-surface `Σ` in `M` which is […] metrically complete »** (l.227), smooth in the smooth 3-manifold `M` (l.395). -/\ndef IsSmoothCauchyComplete (C : Causal.Causality M) : Prop := ∃ S : Set M, IsSmoothCauchySurface C S ∧ IsSurface ∞ S ∧ IsMetricallyComplete S\n\ntheorem IsSmoothCauchyCompact.weak (h : IsSmoothCauchyCompact C) : CuspCauchy.IsCauchyCompact C := h.imp fun _ h => ⟨h.1, h.2.2⟩\n\ntheorem IsSmoothCauchyComplete.weak (h : IsSmoothCauchyComplete C) : CuspCauchy.IsCauchyComplete C := h.imp fun _ h => ⟨h.1, h.2.2⟩\n\ntheorem IsSmoothCauchyCompact.isSmoothCauchyComplete (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (h : IsSmoothCauchyCompact C) :\n    IsSmoothCauchyComplete C := h.imp fun _ h => ⟨h.1, h.2.1, h.1.isMetricallyComplete hM hG h.2.2⟩\n\n/-- **When `M` has no singular point the two notions are the same**; so for `reg(M)`, `M` an `𝔼₀`-manifold. -/\ntheorem isSmoothCauchyComplete_iff_of_sing_eq_empty (h0 : Sing 𝐆 𝐗 M = ∅) : IsSmoothCauchyComplete C ↔ CuspCauchy.IsCauchyComplete C :=\n  ⟨fun h => h.weak, fun ⟨S, h1, h2⟩ => ⟨S, h1, (isSurface_iff (n := ⊤) le_top h1.spacelike).2 fun x _ hx => by rw [h0] at hx; exact hx.elim, h2⟩⟩\n\n/-- **A spear neighbourhood as `GX/BTZ/EGeZeroAddParam.lean` gives it is one in which `Σ` is a graph** in the sense of `GX.CuspCauchy.IsGraphIn`. -/\ntheorem isGraphIn_of_isSpearMap {Δ : Set M} {p : M} {v R : ℝ} {U : Set M} {φ : U ≃ₜ EGeZeroSpears.spear v R} {τ : ℂ → ℝ} (hR : 0 < R)\n    (h : EGeZeroAddParam.IsSpearMap C Δ p φ) (hg : EGeZeroAddParam.IsGraph S φ τ) (hc : ContinuousOn τ (Metric.closedBall 0 R))\n    (hpos : ∀ z : ℂ, ‖z‖ ≤ R → v + 2 * R < τ z) : IsGraphIn S R U := by\n  refine ⟨hR, v, φ, τ, h.isSingIso, h.frontier_eq, hc, fun z hz => by linarith [hpos z hz], fun x => ⟨fun hx => ?_, fun hx => ?_⟩⟩\n  · obtain ⟨z, -, hz⟩ := hg.subset ⟨φ.symm x, hx, rfl⟩\n    simp only [φ.apply_symm_apply] at hz\n    rw [← hz]\n  · have hxR : ‖(EGeZeroSpears.co (x : EGeZeroSpears.Mod0)).2‖ ≤ R := x.2.2\n    obtain ⟨q, hq, hqx⟩ := hg.superset ⟨(EGeZeroSpears.co (x : EGeZeroSpears.Mod0)).2, mem_closedBall_zero_iff.2 hxR, rfl⟩\n    have h1 : φ q = x := Subtype.ext (EGeZeroSpears.co.injective (hqx.trans (Prod.ext hx.symm rfl)))\n    rw [← h1, φ.symm_apply_apply]; exact hq\n\n/-- **`reg_{>0}(M)` is Cauchy-complete in this sense**, from spear neighbourhoods, for an `M` that is Cauchy-complete or Cauchy-compact in this sense. -/\ntheorem isSmoothCauchyComplete_reg (hM : IsSpacetime C) (hG : C.GloballyHyperbolic) (hS : IsSmoothCauchySurface C S) (hS' : IsSurface ∞ S)\n    (hc : IsMetricallyComplete S ∨ IsCompact S) {ι : Type w} {U : ι → Set M} {R : ι → ℝ} (hU : ∀ i, IsGraphIn S (R i) (U i))\n    (hd : Pairwise fun i j => Disjoint (U i) (U j)) (hl : LocallyFinite U) (hcov : S ∩ singType M 0 ⊆ ⋃ i, interior (U i)) {O : Opens M}\n    (hO : (O : Set M) = regType M {β | 0 < β}) : IsSmoothCauchyComplete (openCausality C O) := by\n  obtain ⟨S', h1, h2, -, h3⟩ := CuspCauchy.exists_star hM hG hS hc hU hd hl hcov hO\n  refine ⟨S', h1, (isSurface_iff (n := ⊤) le_top h1.spacelike).2 fun y hy hs => ?_, h2⟩\n  have hys : (y : M) ∈ Sing 𝐆 𝐗 M := by rwa [sing_opensSingular] at hs\n  have h4 := h3 y hy hys\n  exact isSurfaceAt_congr (isSurfaceAt_opens (n := ⊤) le_top O (btzrem_reg_GH hM hG hO).2.1.isEManifold (hS' y (h4.self_of_nhds.1 hy))) h4\n\nend SmoothCauchy\n\nend GX\n"
+  }
+ ],
+ "compiled_probe": {
+  "contents": "abs_max_e0_printed: l.1083 for M connected, « Cauchy-compact » and « Cauchy-complete » in the words of l.227, GH and AbsMax for regFlat M. exists_e0C1: the hypothesis of btzprop_holonomy_e0_of_euler from l.227. Compiled, standard axioms; for T-btz-abs-max-e0-printed and T-btz-holonomy-printed",
+  "lean": "import GX.BTZ.SmoothCauchy\nnamespace GX\nopen Set TopologicalSpace\nnamespace CuspCauchy\nopen EGeZeroBridge E0Class\nlocal notation \"𝐆\" => Causal.Flat.isom 2\nlocal notation \"𝐗\" => Causal.Minkowski 2\nattribute [local instance] causalStr\n/-- L.1083–1086 for `M` connected: Cauchy-compact in the words of l.227, `reg(M)` globally hyperbolic, Cauchy-complete in the words of l.227 and absolutely maximal. -/\ntheorem abs_max_e0_printed {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} [T2Space M] [ConnectedSpace M]\n    (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hG : C.GloballyHyperbolic) (hc : IsCauchyCompact C) {A : Set ℝ} (hA : (0 : ℝ) ∈ A)\n    (hmax : IsCauchyMaximal C A) :\n    (openCausality C (regOpens M)).GloballyHyperbolic ∧ SmoothCauchy.IsSmoothCauchyComplete (openCausality C (regOpens M)) ∧\n      Causal.Flat.GH (regFlat M) ∧ Causal.Flat.IsCauchyComplete 2 (regFlat M) ∧ Causal.Flat.AbsMax (fun _ => True) (regFlat M) := by\n  obtain ⟨h1, h2, h3⟩ := isCauchyComplete_reg_e0 hC hM hG hA hmax (Or.inr hc)\n  obtain ⟨S, hS, hK⟩ := hc\n  obtain ⟨h4, h5, h6⟩ := abs_max_of_isEManifold hC hM hG (hS.isC1SpacelikeCauchy hC hM hK) hA hmax\n  refine ⟨h2, (SmoothCauchy.isSmoothCauchyComplete_iff_of_sing_eq_empty ?_).2 h3, h4, h5, h6⟩\n  rw [sing_opensSingular]; ext y; exact ⟨fun h => h y.2, fun h => h.elim⟩\n/-- The hypothesis of `btzprop_holonomy_e0_of_euler` from l.227. -/\ntheorem exists_e0C1 {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {C : Causal.Causality M} [T2Space M] [ConnectedSpace M]\n    (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hc : IsCauchyCompact C) :\n    letI := e0ChartedSpace hM\n    haveI := (isSame_e0ChartedSpace hM).hasGroupoid\n    ∃ S : Set M, E0Surgery.IsE0C1SpacelikeCauchy M S := by\n  letI := e0ChartedSpace hM\n  haveI := (isSame_e0ChartedSpace hM).hasGroupoid\n  exact hc.imp fun S h => ((isSame_e0ChartedSpace hM).isC1SpacelikeCauchy_iff hC).1 (h.1.isC1SpacelikeCauchy hC hM h.2)\nend CuspCauchy\nend GX\n#print axioms GX.CuspCauchy.abs_max_e0_printed\n#print axioms GX.CuspCauchy.exists_e0C1\n"
+ },
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "dc5f70a0f2e033478c8cceb4fa72ffaba2ae07823c55704f1b31a988e121a2f8",
+   "new": "05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "    \"GX.CuspCauchy.exists_instance\"\n",
+   "new": "    \"GX.CuspCauchy.exists_instance\",\n    \"GX.CuspCauchy.exists_instance_e0\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "    \"GX.CuspCauchy.IsCauchyCompact.isCauchyComplete\"\n",
+   "new": "    \"GX.CuspCauchy.IsCauchyCompact.isCauchyComplete\",\n    \"GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy\",\n    \"GX.CuspCauchy.exists_instance_e0\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "conclude « Cauchy-complete ». T + g(r)",
+   "new": "conclude « Cauchy-complete » (l.1081, l.1085, l.1568). T + g(r)"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "l.1078, l.1085, l.1569 conclude",
+   "new": "the statements conclude"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "BTZ_1.tex l.1569, « the proof",
+   "new": "BTZ_1.tex l.1571, « the proof"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "where the metric is not defined (l.227 does not say). Taken: nothing is asked there, in the hypothesis and in the conclusion. The other side: smooth in the coordinates (t, r e^{i theta}) too.",
+   "new": "where the metric is not defined. Taken: nothing is asked there, in the hypothesis and in the conclusion. It is weaker than the text for « smooth »: M is a smooth 3-manifold, singular points included (l.395), with the coordinates (t, r e^{i theta})."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "none of isCauchyComplete_reg_e0 (it needs a term that is Cauchy-maximal with a smooth complete or compact Cauchy surface).",
+   "new": "none that is Cauchy-compact with a BTZ line."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "\n  \"No instance with infinitely many spears",
+   "new": "\n  \"exists_instance_e0: the maximal Cauchy extension of E_0, with the image of the slice tau = 0, meets all the hypotheses of isCauchyComplete_reg_e0, a BTZ point on Sigma.\",\n  \"No instance with infinitely many spears"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "3433 lines, one file.",
+   "new": "3526 lines, one file."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "To be made one definition at graduation. No Lean comparison, those files are not imported.",
+   "new": "Compared in Lean by AUDIT-1: the first two are equivalent, the third is strictly weaker (a single point satisfies it)."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "old": "No spear, no rim condition, no IsC1SpacelikeCauchy is left to do.",
+   "new": "No spear and no rim condition is left to do; IsC1SpacelikeCauchy, which the older theorem asks for GH and AbsMax, follows (IsSmoothCauchySurface.isC1SpacelikeCauchy)."
+  }
+ ],
+ "master_text": {
+  "note": "No label certified. Replace DATE and DEC-NNN. Order: lean_edits, graduation of CuspCauchy.lean; SmoothCauchy.lean when T-btz-egezero-add-param is graduated and the file has been read. If CuspCauchy.lean goes in first, keep back the README line of SmoothCauchy, and the DEC row, which cites that file.",
+  "1_file": "git mv lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean lean-gx/GX/BTZ/CuspCauchy.lean, after lean_edits; the graduation rules do not change the text",
+  "2_curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "The assembly in M is T-btz-cusp-cauchy.",
+    "new": "The assembly in M, for every E_{≥0}-manifold and any locally finite family of disjoint spears: GX.CuspCauchy.SpearFamily.isSmoothCauchySurface_star."
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "by T-btz-cusp-cauchy; « Cauchy-compact » as l.227)",
+    "new": "is now a theorem, GX.CuspCauchy.isCauchyComplete_reg_e0; left: the statement, with « Cauchy-compact » as l.227, M connected)"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "the chart of an atlas; « Cauchy-compact » as l.227)",
+    "new": "the chart of an atlas; that « Cauchy-compact » of l.227 implies the hypothesis used is a theorem, GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy)"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "expect the statement to hold.",
+    "new": "expect the statement to hold. The completeness is now a theorem for any locally finite family of disjoint spears, finite or not, in every E_{≥0}-manifold, with no estimate that sums over the spears (GX.CuspCauchy.exists_star)."
+   }
+  ],
+  "3_import": {
+   "file": "lean-gx/GX.lean",
+   "after": "import GX.BTZ.CuspCap",
+   "line": "import GX.BTZ.CuspCauchy",
+   "second_line_with_SmoothCauchy": "import GX.BTZ.SmoothCauchy"
+  },
+  "4_strict_docstrings": [
+   {
+    "file": "lean-gx/GX/BTZ/E0Class.lean",
+    "old": "That it follows from l.227 is by hand only.",
+    "new": "That it follows from l.227 is `GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy`."
+   },
+   {
+    "file": "lean-gx/GX/BTZ/E0Class.lean",
+    "old": "L.1083 concludes with a smooth complete surface; here it is Lipschitz.",
+    "new": "L.1083 concludes with a smooth complete surface; here it is Lipschitz, and\n  smooth in `GX.CuspCauchy.isCauchyComplete_reg_e0`."
+   }
+  ],
+  "5_kb": {
+   "title": "A cusp in each spear of a smooth space-like Cauchy surface, for every E_{≥0}-manifold and infinitely many spears: GX.CuspCauchy.exists_star; and the metric completeness of a surface with singular points",
+   "kind": "pattern",
+   "body": "GX/BTZ/CuspCauchy.lean, namespace GX.CuspCauchy. (1) l.227: IsSmoothCauchySurface, IsCauchyCompact, IsCauchyComplete ask nothing at the singular points; with « smooth » there too, GX.SmoothCauchy. Both say more than a compact Cauchy surface (GX.EGeZeroAbsMax.IsCauchyCompact, same short name). In E₀ the compact one gives GX.E0Class.IsC1SpacelikeCauchy: IsSmoothCauchySurface.isC1SpacelikeCauchy. (2) To show that a Cauchy sequence for the length converges it is enough that a subsequence converges in M: tendsto_len_of_subseq; no local description of the surface at a singular point is needed. (3) To compare lengths before and after a surgery, project the curves and compare the densities almost everywhere in the printed coordinates: localDensity_in_chart, ds2; no polar coordinates, no strip. (4) A continuous graph on a C^n space-like surface is C^n, up to the rim: exists_contDiffAt_of_graph. (5) To show that a modified surface is Cauchy: the set strictly below it is open and a strict past set, and a curve that stays below stays in a compact part of one spear; no count of intersections. (6) An instance that is Cauchy-maximal: take the maximal Cauchy extension of a model, and the image of its slice (exists_instance_e0); isMetricallyComplete_slice needs no closed image."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "and is not to be used for the whole Σ*.\"",
+    "new": "and is not to be used for the whole Σ*. RESULT (AUDIT-1, DATE): GX/BTZ/CuspCauchy.lean, namespace GX.CuspCauchy, 0 sorry. SpearFamily.isSmoothCauchySurface_star, and from the spears of l.611 exists_star, isCauchyComplete_reg: every E_{≥0}-manifold, any locally finite family, any radii, Σ complete or compact. For E₀, M connected and Cauchy-maximal, no spear given: isCauchyComplete_reg_e0. Definitions: IsSmoothCauchySurface, IsCauchyCompact, IsCauchyComplete, which ask nothing at the singular points; with « smooth » there too (l.395), GX.SmoothCauchy.IsSmoothCauchyCompact, IsSmoothCauchyComplete and isSmoothCauchyComplete_reg (GX/BTZ/SmoothCauchy.lean). A compact surface of l.227 is one of DEC-107: IsSmoothCauchySurface.isC1SpacelikeCauchy.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "SIZE [c]: 300 to 400 lines. CLOSES one row, before l.1078.",
+    "new": "SIZE: 30 lines (see the end). CLOSES one row, before l.1078."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "It is the only mathematics left.",
+    "new": "Done: GX.CuspCauchy.isCauchyComplete_reg_e0, with Or.inr."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "the definition being that of T-btz-cusp-cauchy; IsC1SpacelikeCauchy, the reading of DEC-107, is not needed.",
+    "new": "the definition being GX.CuspCauchy.IsCauchyCompact, weaker than the text at the singular points, so the theorem is stronger; IsC1SpacelikeCauchy, the reading of DEC-107, follows from it (IsSmoothCauchySurface.isC1SpacelikeCauchy)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "with a BTZ line it is btzprop:surjective.\"",
+    "new": "with a BTZ line it is btzprop:surjective. THE STATEMENT IS COMPILED (AUDIT-1 of T-btz-cusp-cauchy, compiled_probe, abs_max_e0_printed, DATE), 10 lines of proof: isCauchyComplete_reg_e0; IsSmoothCauchySurface.isC1SpacelikeCauchy into GX.E0Class.abs_max_of_isEManifold for GH and AbsMax; GX.SmoothCauchy.isSmoothCauchyComplete_iff_of_sing_eq_empty for « smooth » in the sense of l.395, reg(M) having no singular point. Left: the file, the row, and « M connected », added to l.1084: Cauchy-completeness does not need it by hand, component by component; regFlat M and AbsMax are defined for connected spacetimes. No spear is to be found again.\""
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "by hand: it is a graph of slope < 1 near each regular point, and near the rim of a spear a smooth graph over the disc, ∂_τ being null and so transverse to it.",
+    "new": "now a theorem, GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy; for the charted hypothesis of btzprop_holonomy_e0_of_euler, add IsSame.isC1SpacelikeCauchy_iff (compiled, exists_e0C1, AUDIT-1 of T-btz-cusp-cauchy): (1) is done."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Maximal: N globally hyperbolic of types in A*",
+    "new": "In detail (AUDIT-1 of T-btz-cusp-cauchy, DATE): the conclusion is GX.SmoothCauchy.isSmoothCauchyComplete_reg, Σ smooth at its massive points too (l.395), or GX.CuspCauchy.isCauchyComplete_reg if nothing is asked there; a spear of add_BTZ_param is an IsGraphIn by GX.SmoothCauchy.isGraphIn_of_isSpearMap. Finitely many: Σ ∩ sing₀(M) is closed and discrete in Σ compact. LEFT, and not in the library for E_{≥0}: that the spears are disjoint after a reduction of the radii. A spear is not compact, so small radii alone do not give it: the models are GX.E0SpearFamily.exists_radius_disjoint (a thin spear misses a compact set that its ray misses) and GX.E0Surgery.SpearSurgeryDatum.disjoint_of_head (disjoint as soon as the heads avoid the other spears), to be read again for GX.CuspCauchy.GraphSpear; state them for a locally finite family, l.1566 needs it. exists_star wants the interiors to cover Σ ∩ sing₀(M): the points of ]p, +∞[ are interior in a spear neighbourhood. Maximal: N globally hyperbolic of types in A*"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "OQ-142 (e), (f) have no object.",
+    "new": "OQ-142 (e), (f) have no object. After T-btz-cusp-cauchy (AUDIT-1, DATE): GX.SmoothCauchy.isSmoothCauchyComplete_reg takes any locally finite disjoint family and any radii, Σ complete; what is left for « Cauchy-complete » is the family itself, for E_{≥0}: the thinning along an exhaustion of GX.E0SpearFamily.exists_lfSurgeryData_of_rimC1, with GX.CuspCauchy.GraphSpear in place of SpearSurgeryDatum; no rim condition. For E₀, M connected, it is done: GX.CuspCauchy.isCauchyComplete_reg_e0. M not connected is allowed here, so the case A = {0} of this target removes « connected » from it."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "New file GX/BTZ/EGeZeroCaps.lean, one or two dispatches [c].",
+    "new": "New file GX/BTZ/EGeZeroCaps.lean, one or two dispatches [c]. AFTER T-btz-cusp-cauchy (AUDIT-1, DATE), GX.CuspCauchy. Not usable as it is: GraphSpear and SpearFamily, whose T is continuous on the closed disc; make a structure with τ₀ continuous on the punctured disc, → +∞ at 0, and Σ₀ a subset of the open part M₀. To be used as it is, for Σ₁: isSpacelikeAt_of_graph and contDiffAt_of_graph (Σ₀ is a smooth trace); eventually_edist_lt, exists_length_lower, continuous_len; and tendsto_len_of_subseq: once Σ₁ is a smooth space-like Cauchy surface of M₁, a Cauchy sequence for the length converges as soon as a subsequence converges in M₁. So a sequence that comes back infinitely often in one cap, compact, converges with no estimate; the circles r = ρ_i, Σρ_i finite, are needed only for a sequence that meets infinitely many caps. (edist_proj_le has no counterpart, the metric of a cap is not ≥ that of Σ₀.) The conclusion is GX.SmoothCauchy.IsSmoothCauchyComplete: smooth at the BTZ points, where the cap is τ = constant, and at the massive points, where Σ₁ is Σ₀."
+   }
+  ],
+  "6_statuses": [
+   "T-btz-cusp-cauchy: done, with the commit; the title is true as it is",
+   "T-btz-abs-max-e0-printed: may be set ready"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.CuspCap` |",
+    "new": "| `GX.BTZ.CuspCauchy` | none marked: a tool for `btzprop:abs_max`, `btzcor:abs_max` and `btzprop:reg_complete` | btz l.227, « Cauchy-compact » and « Cauchy-complete » for E_{≥0}-manifolds; a smooth space-like Cauchy surface with a cusp in each spear of a locally finite family is a smooth space-like Cauchy surface of reg_{>0}(M), complete if the first is; for E₀ the spears are found |\n| `GX.BTZ.SmoothCauchy` | none marked | the same with « smooth » at the singular points too (l.395) |\n| `GX.BTZ.CuspCap` |"
+   }
+  ],
+  "8_dec_row": "| DEC-NNN | DATE | btz, introduction, « Cauchy-compact (resp. Cauchy-complete) if there exists a smooth spacelike Cauchy-surface Σ in M which is compact (resp. metrically complete) » (l.227), said of an E_{≥0}-manifold, wherever a row of papers/btz says it (l.273: it « still makes sense »); after T-btz-cusp-cauchy (GX/BTZ/CuspCauchy.lean, GX/BTZ/SmoothCauchy.lean); DEC-31, DEC-107, DEC-119, DEC-351, DEC-358 and DEC-364 are kept. (a) « Smooth ». L.227 is written for E-manifolds, with no singular point; l.395 says that an E_{≥0}-manifold is a smooth 3-manifold: facts. The choice, definitional, is that Σ is a C^∞ surface of this 3-manifold (DEC-351 (b)), at the singular points of M too: GX.EGeZeroAddParam.IsSurface, near each point the zero set, in the coordinates (t, r e^{iθ}) of a chart into a model, of a C^∞ function whose differential is not 0. The other side: nothing is asked at the singular points (GX.CuspCauchy.IsCauchyCompact, IsCauchyComplete). It is weaker; it is the same when M has no singular point, so for reg(M), M an E₀-manifold (isSmoothCauchyComplete_iff_of_sing_eq_empty). As a hypothesis the weak form is more general, and a row whose conclusion has no singular point may use it and say so; as a conclusion the strong form is the one that says as much as the text. The step Σ → Σ* is proved in the two forms (exists_star, isSmoothCauchyComplete_reg). (b) « Spacelike (all tangent vectors are spacelike) ». At a regular point, for the metric of a flat chart: the kernel of the differential is space-like, or 0. At a singular point the metric has no value (l.271, « a priori singular at r = 0 »), and nothing is asked. The other side: to ask it of the limits of the metric there, as l.568 does for the cones, or a slope bounded away from 1. The surfaces built are the given one near each massive point, and have no BTZ point, so it would be kept from the hypothesis to the conclusion (last clause of exists_star). (c) « Metrically complete ». The induced metric is defined on Σ less its singular points, which are kept as points of Σ; the length of a path of Σ is the integral over its regular times, a singular time counting for 0, and the distance is the infimum, for paths that are Lipschitz in the flat charts at their regular times. It is DEC-31 and DEC-119, the author's, given in gx, carried here to the massive points too. The other sides: piecewise smooth paths, by hand the same distance; the distance of Σ less its singular points, for which no Σ with a massive point would be complete; the topology of the distance compared with that of M, a clause of DEC-119 and of Causal.Flat.IsCauchyComplete, here a theorem (GX.CuspCauchy.continuous_len). A compact Σ is complete, a theorem, as the paper takes it. (d) « Cauchy-surface »: a set met exactly once by each inextensible causal curve. That it is a topological hypersurface (l.224) follows from (a). M is globally hyperbolic in the sense of DEC-358, said apart. (e) DEC-107 reads « Cauchy-compact » in gx as C¹: for a connected E₀-manifold it follows from l.227, a theorem (GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy). So the rows of papers/btz are stated with l.227, and the rows of gx keep DEC-107. DEC-364 (b), any compact Cauchy surface, is weaker than both and stays for l.1048. (f) Not ruled: the existence of such a surface in every globally hyperbolic M (l.227, l.567, cited there); OQ-142 and T-btz-cauchy-regularity, about the C¹ and Lipschitz forms, which no row stated with l.227 needs; no row is certified by this one | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |",
+  "8_dec_insert": "after the last DEC row. Needed by l.1083 first, then l.1153, l.1078, l.1566, l.1582 and l.339",
+  "9_not_asked": "No OQ row: every reading is served by the two forms."
+ },
+ "further_round_needed": true,
+ "further_round_reason": "New Lean written by the auditor: in CuspCauchy.lean, 100 lines (isMetricallyComplete_slice, exists_instance_e0, isC1SpacelikeCauchy, weak, the last clause of exists_star), and the file SmoothCauchy.lean. A short round is enough: the statements of these, the DEC row, and that nothing else moved.",
+ "sha256": {
+  "lean_before": "dc5f70a0f2e033478c8cceb4fa72ffaba2ae07823c55704f1b31a988e121a2f8",
+  "lean_after": "05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833",
+  "report_before": "7b79068e3df1bf69b5b0ecd09cdf344a930cc72d7b3de64abf3a20f18fad2b47",
+  "report_after": "4a02c2d8742900188a4cf32f6e494f8800063c76bed000aa19a743b482686720"
+ },
+ "rehearsal": "All pairs applied on copies, each old string found exactly once; the edited Lean file compiled with -DwarningAsError=true, and SmoothCauchy.lean and the probe on top of it; both TOML files and the REPORT parsed; no old string is one of T-btz-egezero-add-param's AUDIT-1 or AUDIT-2."
+}

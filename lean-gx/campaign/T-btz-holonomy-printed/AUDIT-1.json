@@ -1,0 +1,339 @@
+{
+ "target": "T-btz-holonomy-printed",
+ "auditor_round": 1,
+ "date": "2026-12-29",
+ "verdict": "minor",
+ "summary": "The definitions and the theorem are right: admissible is l.1139–1147 word for word, the marking is a definition and the theorem covers all its sides for which the proposition is true. One gap with the printed sentence: l.1154 does not say « Cauchy-maximal » and the corollary supposed it. It is closed here: HolonomyPrintedCor.lean is written again, 368 lines, and isAdmissible_holonomy_printed supposes M Cauchy-compact in the sense of l.227 and nothing more. The rest is prose. Row: A, delegable, one DEC row on the marking, after a second reader.",
+ "labels": [
+  {
+   "label": "btzprop:holonomy_globally_hyperbolic_cauchy_compact",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "delegable": "DELEGABLE",
+   "notes": "With the new HolonomyPrintedCor.lean. Reason: the only choice is the marking, definitional; the theorem holds for each other side for which the proposition is true, and « Cauchy-maximal » is not supposed. Before it, HOLD: with M Cauchy-maximal the statement was narrower than the sentence of l.1154, and whether l.1124 adds the word there was the author's to say. Not marked in the files as they are, rightly."
+  }
+ ],
+ "clauses": {
+  "admissible (l.1139–1147)": "BTZAdm.IsAdmissible. Faithful: Injective (linearPart ∘ ρ). Discrete: DiscreteTopology of the range, so the image is a discrete subgroup. Parabolic: Causal.Flat.IsParabolic, in SO₀(1,2) a non-trivial element that fixes exactly one light-like line (exists_fixedLine_of_isParabolic). Tangent: l.1136, τ normal to that line for the Minkowski form; it does not depend on the origin (isTangentAt_iff), nor on conjugation (isTangentTranslation_conj). For c_j⁻¹: parabolic_tangent_inv. isAdmissible_iff is the printed text.",
+  "marking (l.1131–1140)": "Definitional and delegable. l.1132 « peripheral each associated to a puncture »: with M ≅ Σ × R, the punctures are the lines. The bijection gives « exactly s ». The direction: free for each j in the definition; by hand it is the same for all j, since in H₁(Σ*) the only relation between the classes of the direct loops is that their sum is 0, so Σ ε_j ℓ_j = 0 forces ε constant (s ≥ 2; s ≤ 1 has nothing to say). So the liberty adds no object. By the Dehn–Nielsen–Baer theorem for punctured surfaces, a Marking comes from a homeomorphism of Σ*, by hand: nothing strange is admitted.",
+  "IsLoopAround": "Not empty at each singular point (exists_isLoopAround), closed under conjugation, one class along a line (isLoopAround_iff_isConj, read: the transition is l.378 by btzprop_isom_e0, on a connected neighbourhood with a singular point; the radius, the angle b and the height are moved by isConj_of_family; the line by isPreconnected.induction₂). The class is that of the direct circle: a chart is an a.e. isomorphism, which keeps the orientation, so γ and γ⁻¹ are not confused by the definition. C is a circle once round.",
+  "Cauchy-maximal": "l.1124: GX.E0Class.IsCauchyMaximal (l.233–234), for any A ∋ 0, all the same (isCauchyMaximal_iff_of_subset). Not needed any more.",
+  "Cauchy-compact": "GX.CuspCauchy.IsCauchyCompact, l.227 with nothing at the singular points; it is implied by the strong form of GX/BTZ/SmoothCauchy.lean, so a ruling on that word does not matter here.",
+  "exactly s, genus g": "2g − 2 + s > 0 is used by SurfaceGroup.not_isMetabelianGroup only. That M has a Cauchy surface homeomorphic to Σ is not supposed; it is a consequence of the marking, by hand. s = 0 is allowed, as at l.1124.",
+  "carriers in Type": "harmless: M is second countable."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the renamed copy of HolonomyPrinted.lean (20 s), before and after lean_edits; the new HolonomyPrintedCor.lean on the .olean of these copies and of CuspCauchy.lean, sha256 05964602…, the file after its own AUDIT-1. The names in GX.HolonomyPrinted do not clash; no name starts with not_. Headers end before character 8000. No lake build."
+ },
+ "scope": "git status: the closer's two files and REPORT.json; the other new files belong to other targets.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-btz-holonomy-printed/HolonomyPrintedCor.lean:23",
+   "what": "« Cauchy-maximal » was a hypothesis; the sentence of l.1154, repeated at l.1172, does not have it. Disclosed in the REPORT.",
+   "fix": "new_files: the proposition for every Cauchy-compact M, through the maximal Cauchy extension. 300 new lines, to be read by someone else."
+  },
+  {
+   "severity": "minor",
+   "where": "HolonomyPrinted.lean:44, 576; REPORT, findings",
+   "what": "« l.1148 » is an empty line; the discussion is l.1149–1150.",
+   "fix": "lean_edits, report_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "HolonomyPrinted.lean:54–57",
+   "what": "The SCOPE says that the corollary is in the campaign directory and that the case of M not Cauchy-maximal is not done.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "HolonomyPrinted.lean:48",
+   "what": "The direction: it is worth saying that it is the same for all j, and that both directions occur, since the consumers T-btz-hol-map and T-btz-headline-repr need one.",
+   "fix": "lean_edits; 6_roadmap, (4) of T-btz-headline-repr"
+  },
+  {
+   "severity": "minor",
+   "where": "HolonomyPrintedCor.lean:23",
+   "what": "The name isAdmissible_holonomy_of_isCauchyCompact is for a theorem that supposes M Cauchy-maximal and allows « Cauchy-complete ».",
+   "fix": "isAdmissible_holonomy_of_isCauchyMaximal in the new file"
+  }
+ ],
+ "paper_findings_checked": [
+  {
+   "line": "1150, marking",
+   "verdict": "right",
+   "check": "Recomputed. π₁ free on x = c₁, y = c₂, c₃ = (xy)⁻¹; x = [[1,2],[0,1]], y = [[1,0],[−2,1]], xy = [[−3,2],[−2,1]] of trace −2, parabolic; x²y = [[−7,4],[−2,1]] of trace −6, hyperbolic. x ↦ x, y ↦ x²y is an automorphism. So the isomorphism composed with it has ρ_L(c₂) hyperbolic, and the holonomy read by it is not admissible. The finding is on a word; the statement of l.1153 is not false."
+  },
+  {
+   "line": "1154, Cauchy-maximal",
+   "verdict": "right, and settled",
+   "check": "The sentence is true without the word: a theorem now. That reg(M) need not be Cauchy-complete then, by hand: for the part of a Cauchy-maximal M below a Cauchy surface, τ is bounded near a line on a surface of reg(M); on a space-like graph τ = T(r, θ) the radial length is ∫√(1 − 2∂_rT) dr ≤ ∫(1 − 2∂_rT) dr + R, finite, so the surface is not complete."
+  },
+  {
+   "line": "1150, Barbot § 7.3",
+   "verdict": "right",
+   "check": "holonomy_isLoopAround uses no such statement."
+  },
+  {
+   "line": "1133, 1149",
+   "verdict": "new",
+   "check": "π₁(Σ) is written for π₁(Σ*)."
+  },
+  {
+   "line": "1139–1147 with 1166–1169",
+   "verdict": "new, by hand, for T-btz-headline-repr and the row btzprop:mr_mr, not for this row",
+   "check": "Under conjugation by Isom₀ the admissible classes are two copies of T T_{g,s}, one for each orientation of Σ*: ρ and ρ ∘ r, r induced by a reflection, are both admissible and have opposite Euler numbers. See 6_roadmap."
+  }
+ ],
+ "instances": "exists_instance is E₀ with a non-trivial loop; it is not Cauchy-compact and has no marking with 2g−2+s > 0. No Lean instance has all the hypotheses, neither before nor now. By hand they are compatible: the maximal BTZ-extension of Γ∖I⁺(0), Γ the image of the level 2 subgroup, (g, s) = (0, 3), with the standard generators. For s = 0, Γ∖I⁺(0), Γ cocompact. A Lean one needs l.1188–1253 (T-btz-surjective). The part of the statement that can be tested without it is tested: exists_isLoopAround at every singular point.",
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "The row `btzprop:holonomy_globally_hyperbolic_cauchy_compact` (l.1153–1155) is not marked: the hypothesis here is « `reg(M)` is\nCauchy-complete », and the marking is a definition to rule on, see SCOPE.",
+   "new": "The row `btzprop:holonomy_globally_hyperbolic_cauchy_compact` (l.1153–1155) is not marked here: the hypothesis is « `reg(M)` is\nCauchy-complete ». With « Cauchy-compact » as in l.227, `M` Cauchy-maximal or not, it is `isAdmissible_holonomy_printed`, `HolonomyPrintedCor.lean`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "replaced by what the proof uses of them (l.1148):",
+   "new": "replaced by what the proof uses of them (l.1149):"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "On the other side, one direction could be asked for all `j`, that of the relation `∏[aᵢ, bᵢ]∏cⱼ = 1` for an orientation of `Σ`; it is a case of this one |",
+   "new": "On the other side, one direction could be asked for all `j`; it is a case of this one. By hand, for `M ≅ Σ × ℝ`, the direction of a marking is the same for all `j`, by the relation in `H₁` |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "* **Cauchy-compact.** That a Cauchy-maximal Cauchy-compact `M` has a Cauchy-complete `reg(M)` is T-btz-cusp-cauchy, not imported; the corollary with\n  the words of l.227 is in `campaign/T-btz-holonomy-printed/HolonomyPrintedCor.lean`.\n* **Cauchy-maximal** is in the notations of l.1124, not in the sentence of l.1154. For an `M` that is not, `reg(M)` need not be Cauchy-complete, and one\n  goes by hand to a Cauchy-maximal extension, with the same `π₁`; not here.",
+   "new": "* **Cauchy-compact, Cauchy-maximal.** That a Cauchy-maximal Cauchy-compact `M` has a Cauchy-complete `reg(M)` is in `CuspCauchy.lean`, not imported. If\n  `M` is not Cauchy-maximal `reg(M)` need not be Cauchy-complete, and the proposition is proved through a maximal extension. Both are in\n  `HolonomyPrintedCor.lean`."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "with\n  `π₁(reg(M))` for which some `cⱼ` is no loop around a line is not one: for it the conclusion may fail, `ρ_L(cⱼ)` being then hyperbolic for some.",
+   "new": "with\n  `π₁(reg(M))` for which some `cⱼ` is no loop around a line is not one: for it the conclusion may fail, `ρ_L(cⱼ)` being then hyperbolic for some, by hand.\n* **The direction** of the `cⱼ` is not fixed. With each marking, the one composed with a reflection of `Σ` is one too, for the opposite direction."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "and `reg(M)` is Cauchy-complete, which is what the proof uses of\n« Cauchy-compact » and « Cauchy-maximal » (l.1148).",
+   "new": "and `reg(M)` is Cauchy-complete, which is what the proof uses of\n« Cauchy-compact » and « Cauchy-maximal » (l.1149)."
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/HolonomyPrintedCor.lean",
+   "replaces": true,
+   "status": "written by the auditor in place of the closer's file (whose theorem is kept, last in the file, under a corrected name); compiled with -DwarningAsError=true, 0 sorry, standard axioms; to be read by someone else. At graduation: lean-gx/GX/BTZ/HolonomyPrintedCor.lean, GXScaffold → GX in its two imports.",
+   "sha256": "73477820ef474946548823632d34318755742dd6c94e4b4333044a7e6bfa37a9",
+   "content": "import GXScaffold.BTZ.HolonomyPrinted\nimport GXScaffold.BTZ.CuspCauchy\nimport GX.BTZ.HolInjective\nimport Causal.Remarks.SingularFlow\n\n/-!\n# btz l.1153 in the words of l.227, `M` Cauchy-maximal or not\n\nTarget T-btz-holonomy-printed. `papers/btz/legacy/labeled/BTZ_1.tex`. **0 `sorry`**, standard axioms, no cited input.\n\n* `btzprop:holonomy_globally_hyperbolic_cauchy_compact` — l.1153–1155: `isAdmissible_holonomy_printed`.\n\n> The holonomy of a globally hyperbolic Cauchy-compact $\\mass{0}$-mani\\-fold is admissible. (l.1154)\n\n`GX.HolonomyPrinted.isAdmissible_holonomy` supposes that `reg(M)` is Cauchy-complete. If `M` is Cauchy-maximal this is\n`GX.CuspCauchy.isCauchyComplete_reg_e0`. L.1154 does not say « Cauchy-maximal », which is in the notations of l.1124; and without it `reg(M)` need not be\nCauchy-complete, by hand: `{τ < 0}` in a chart of `𝔼₀`. Here `M` is any Cauchy-compact one.\n\n**The proof.** Let `φ : M → N` be the maximal Cauchy extension (`Causal.SingularComponents.exists_cauchyMax`), Cauchy-compact too.\n* `exists_retraction`: `N` retracts on each Cauchy surface along the causal flow of `Causal.SingularSmooth.exists_vecteur_isCausalFlow`, which keeps the\n  singular lines. `φ(M)` is causally convex, so a point of `φ(M)` stays in it. So `reg(M) → reg(N)` is injective on `π₁` (`injective_map_regIncl`).\n* `IsLoopAround.map_regIncl`: it sends the loops around a line to loops around a line. `holonomy_regIncl`: it conjugates the holonomies.\n* So `isAdmissible_of_injective` for `N` gives the proposition for `M`; no bijection of the lines of `M` with those of `N` is needed.\n\n## Hypothesis checklist (`isAdmissible_holonomy_printed`)\n\n| paper | here |\n|---|---|\n| `𝔼₀`-manifold (l.261–273) | ✓ `IsSpacetime C`, `IsEManifold M {0}` |\n| `M` connected | ✓ follows from `Σ` connected (l.1124); supposed |\n| globally hyperbolic | ⚠ reading (DEC-358): causal with compact diamonds |\n| Cauchy-compact (l.227) | ✓ `GX.CuspCauchy.IsCauchyCompact`; ⚠ weakened: nothing is asked of the surface at the singular points |\n| Cauchy-maximal (l.1124) | ✓ not supposed |\n| the rest: `2g − 2 + s > 0`, the marking, the holonomy, « admissible » | as in `GX/BTZ/HolonomyPrinted.lean` |\n\n## SCOPE (disclosed)\n\n* The marking is `GX.HolonomyPrinted.Marking`, a definition; its other sides are in `GX/BTZ/HolonomyPrinted.lean`.\n* `isAdmissible_holonomy_of_isCauchyMaximal`: `M` Cauchy-maximal, and Cauchy-complete or Cauchy-compact.\n* No Lean instance has a marking with `2g − 2 + s > 0`; by hand there is one, see `GX/BTZ/HolonomyPrinted.lean`.\n* That `φ(M)` is causally convex is written here again: `Causal.IsCauchyEmbedding.rel_iff` has it, in a module that nothing here imports.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`; lean-causal at the `Causal` pin `337f2ca4`.\n-/\n\nnamespace GX\n\nopen Set Filter Topology Function TopologicalSpace\nopen scoped unitInterval\n\nnamespace HolonomyPrinted\n\nopen EGeZeroBridge E0Class BTZAdm E0CBG E0Spear Causal.Flat\n\n/-- `Isom₀(𝕄)`. -/\nlocal notation \"𝐆\" => Causal.Flat.isom 2\n/-- `𝕄`. -/\nlocal notation \"𝐗\" => Causal.Minkowski 2\n\nattribute [local instance] btzE0Structure causalStr e0YStr\n\n/-! ## 1. Continuous maps, `π₁` and the universal covers -/\n\nsection Topological\n\nvariable {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]\n\n/-- A map with a left inverse up to homotopy is injective on `π₁`, for any base point. -/\ntheorem map_injective_of_homotopy (j : C(A, B)) (r : C(B, A)) {H : I × A → A} (hH : Continuous H) (h0 : ∀ a, H (0, a) = a)\n    (h1 : ∀ a, H (1, a) = r (j a)) (a₀ : A) : Injective (FundamentalGroup.map j a₀) := by\n  refine (injective_iff_map_eq_one _).2 fun γ hγ => ?_\n  obtain ⟨p, hp⟩ := Path.Homotopic.Quotient.mk_surjective (FundamentalGroup.toPath γ)\n  have hq : Path.Homotopic.Quotient.mk (p.map j.continuous) = Path.Homotopic.Quotient.mk (Path.refl (j a₀)) := by\n    have h2 : FundamentalGroup.map j a₀ (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk p)) = 1 := by rw [hp]; exact hγ\n    exact h2\n  have hq' : Path.Homotopic.Quotient.mk ((p.map j.continuous).map r.continuous) = Path.Homotopic.Quotient.mk (Path.refl (r (j a₀))) := by\n    rw [Path.Homotopic.Quotient.mk_map, hq]; rfl\n  let β : Path a₀ (r (j a₀)) := ⟨⟨fun s => H (s, a₀), by fun_prop⟩, h0 _, h1 _⟩\n  have hc := isConj_cls (x₀ := a₀) (G := fun q : I × I => H (q.1, p q.2)) (by fun_prop) (fun s => by simp) (C := p)\n    (C' := (p.map j.continuous).map r.continuous) (fun t => (h0 _).symm) (fun t => (h1 _).symm) (Path.refl a₀) β\n  have h3 : cls β ((p.map j.continuous).map r.continuous) = 1 := by\n    show Path.Homotopic.Quotient.mk (β.trans (((p.map j.continuous).map r.continuous).trans β.symm)) = Path.Homotopic.Quotient.refl a₀\n    rw [Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans, hq', Path.Homotopic.Quotient.mk_refl, Path.Homotopic.Quotient.refl_trans,\n      Path.Homotopic.Quotient.mk_symm, Path.Homotopic.Quotient.trans_symm]\n  have h4 : cls (Path.refl a₀) p = γ := by\n    show Path.Homotopic.Quotient.mk ((Path.refl a₀).trans (p.trans (Path.refl a₀).symm)) = FundamentalGroup.toPath γ\n    rw [Path.refl_symm, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_trans, Path.Homotopic.Quotient.mk_refl,\n      Path.Homotopic.Quotient.refl_trans, Path.Homotopic.Quotient.trans_refl, hp]\n  rw [h3, h4] at hc\n  exact isConj_one_left.1 hc\n\n/-- The map of the universal covers above `j`. -/\nnoncomputable def coverMap (j : C(A, B)) (a₀ : A) (c : Causal.UniversalCover A a₀) : Causal.UniversalCover B (j a₀) := ⟨j c.pt, c.cls.map j⟩\n\n/-- It is continuous. -/\ntheorem continuous_coverMap (j : C(A, B)) (a₀ : A) : Continuous (coverMap j a₀) := by\n  refine continuous_iff_continuousAt.2 fun c s hs => ?_\n  obtain ⟨U, hU, hc, hs⟩ := Causal.UniversalCover.mem_nhds_iff.1 hs\n  refine mem_map.2 (mem_of_superset (Causal.UniversalCover.basic_mem_nhds (hU.preimage j.continuous) hc) ?_)\n  rintro c' ⟨δ, hδ, e⟩\n  refine hs ⟨δ.map j.continuous, hδ, ?_⟩\n  show c'.cls.map j = (c.cls.map j).trans _\n  rw [e]\n  exact Quotient.inductionOn c.cls fun q => (congrArg Path.Homotopic.Quotient.mk (Path.map_trans q δ j.continuous) :)\n\n/-- It is equivariant for `π₁(j)`. -/\ntheorem coverMap_deckHom (j : C(A, B)) (a₀ : A) (γ : FundamentalGroup A a₀) (c : Causal.UniversalCover A a₀) :\n    coverMap j a₀ ((Causal.UniversalCover.deckHom γ).1 c) = (Causal.UniversalCover.deckHom (FundamentalGroup.map j a₀ γ)).1 (coverMap j a₀ c) := by\n  rw [Causal.UniversalCover.deckHom_apply, Causal.UniversalCover.deckHom_apply, ← map_inv]\n  obtain ⟨q, hq⟩ := Path.Homotopic.Quotient.mk_surjective (FundamentalGroup.toPath γ⁻¹)\n  obtain ⟨q', hq'⟩ := Path.Homotopic.Quotient.mk_surjective c.cls\n  refine Causal.UniversalCover.ext rfl (heq_of_eq ?_)\n  show ((FundamentalGroup.toPath γ⁻¹).trans c.cls).map j = ((FundamentalGroup.toPath γ⁻¹).map j).trans (c.cls.map j)\n  rw [← hq, ← hq']\n  exact congrArg Path.Homotopic.Quotient.mk (Path.map_trans q q' j.continuous)\n\n/-- The image of the class of `w · C · w⁻¹` is that of `j(w) · j(C) · j(w)⁻¹`. -/\ntheorem map_cls (j : C(A, B)) {a₀ c : A} (w : Path a₀ c) (C : Path c c) :\n    FundamentalGroup.map j a₀ (cls w C) = cls (w.map j.continuous) (C.map j.continuous) := by\n  show Path.Homotopic.Quotient.mk ((w.trans (C.trans w.symm)).map j.continuous) = _\n  rw [Path.map_trans, Path.map_trans]; rfl\n\nend Topological\n\n\n/-! ## 2. The retraction on a Cauchy surface -/\n\nsection Flow\n\nvariable {N : Type} [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N] {D : Causal.Causality N}\n\n/-- **A globally hyperbolic `𝔼_{≥0}`-manifold retracts on each of its Cauchy surfaces along causal curves that keep the singular lines** (l.231, in the\nform of `Causal.SingularSmooth.exists_vecteur_isCausalFlow`): `H(0, y) = y`, `H(1, y) ∈ S`, and the points `H(s, y)` are between `y` and `H(1, y)`. -/\ntheorem exists_retraction (hD : IsSpacetime D) (hG : D.GloballyHyperbolic) {S : Set N} (hS : D.IsCauchySurface S) :\n    ∃ H : I × N → N, Continuous H ∧ (∀ y, H (0, y) = y) ∧ (∀ y, H (1, y) ∈ S) ∧ (∀ s y, y ∈ Reg 𝐆 𝐗 N → H (s, y) ∈ Reg 𝐆 𝐗 N) ∧\n      ∀ s y, (D.le ⊤ (H (1, y)) (H (s, y)) ∧ D.le ⊤ (H (s, y)) y) ∨ (D.le ⊤ y (H (s, y)) ∧ D.le ⊤ (H (s, y)) (H (1, y))) := by\n  haveI := hD.t2\n  haveI := hD.secondCountable\n  obtain ⟨-, -, φ, -, -, -, hφ, hsing⟩ := Causal.SingularSmooth.exists_vecteur_isCausalFlow (isNatural_iff.1 hD.isNatural) Causal.SingularSmooth.AxisChange.refl\n  obtain ⟨ψ, hψ, -⟩ := Causal.SingularRowsSplitting.geroch_sing_split_of_isCausalFlow hD.absolutelyMinimal (isNatural_iff.1 hD.isNatural) hG.1 hφ hS\n  have h1 : ∀ y, φ (ψ.symm y).2 (ψ.symm y).1 = y := fun y => by rw [← hψ]; exact ψ.apply_symm_apply y\n  have h2 : ∀ (s : I) y, φ (-(s * (ψ.symm y).2)) y = φ ((1 - s) * (ψ.symm y).2) (ψ.symm y).1 := fun s y => by\n    have h3 : φ (-(s * (ψ.symm y).2)) (φ (ψ.symm y).2 (ψ.symm y).1) = φ ((1 - s) * (ψ.symm y).2) (ψ.symm y).1 := by\n      rw [← φ.map_add]; congr 1; ring\n    rwa [h1] at h3\n  refine ⟨fun q => φ (-(q.1 * (ψ.symm q.2).2)) q.2, ?_, fun y => ?_, fun y => ?_, fun s y hy => ?_, fun s y => ?_⟩\n  · exact φ.continuous (by fun_prop) continuous_snd\n  · simp [Flow.map_zero_apply]\n  · show φ (-(((1 : I) : ℝ) * (ψ.symm y).2)) y ∈ S\n    rw [h2]; simp [Flow.map_zero_apply]\n  · by_contra h\n    have h3 := hsing _ h (s * (ψ.symm y).2)\n    rw [← φ.map_add] at h3\n    simp only [add_neg_cancel, Flow.map_zero_apply] at h3\n    exact h3 hy\n  · have key : ∀ (a b : ℝ), a ≤ b → D.le ⊤ (φ a (ψ.symm y).1) (φ b (ψ.symm y).1) := fun a b hab => hφ.le _ hab\n    have hs0 := s.2.1\n    have hs1 := s.2.2\n    simp only [h2]\n    rcases le_total 0 (ψ.symm y).2 with ht | ht\n    · refine Or.inl ⟨key _ _ (by simp; nlinarith), ?_⟩\n      conv_rhs => rw [← h1 y]\n      exact key _ _ (by nlinarith)\n    · refine Or.inr ⟨?_, key _ _ (by simp; nlinarith)⟩\n      conv_lhs => rw [← h1 y]\n      exact key _ _ (by nlinarith)\n\nend Flow\n\n/-! ## 3. A Cauchy extension, on the regular parts -/\n\nsection Extension\n\nvariable {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] {N : Type} [TopologicalSpace N] [SingularGXStructure 𝐆 𝐗 N]\n  {C : Causal.Causality M} {D : Causal.Causality N} {φ : M → N}\n\n/-- A Cauchy embedding of l.233–234 is one of lean-causal. -/\ntheorem isCauchyEmbedding (hC : IsSpacetime C) (hD : IsSpacetime D) (h : IsCauchyEmb C D φ) : Causal.IsCauchyEmbedding C D φ :=\n  ⟨h.1, h.2, EGeZeroAbsMax.isEMorphism hC hD h.isAEMorphism h.isOpenEmbedding.injective, h.isOpenEmbedding.injective, h.exists_cauchy⟩\n\n/-- `φ` between the regular parts. -/\ndef regIncl (h : IsCauchyEmb C D φ) : C(regOpens M, regOpens N) :=\n  ⟨fun x => ⟨φ x, (EGeZeroExtensions.mem_reg_iff_of_isOpenEmbedding h.isOpenEmbedding h.isAEMorphism _).2 x.2⟩,\n    (h.isOpenEmbedding.continuous.comp continuous_subtype_val).subtype_mk _⟩\n\n/-- **A Cauchy embedding is injective on the `π₁` of the regular parts.** -/\ntheorem injective_map_regIncl (hC : IsSpacetime C) (hD : IsSpacetime D) (h : IsCauchyEmb C D φ) (x₀ : regOpens M) :\n    Injective (FundamentalGroup.map (regIncl h) x₀) := by\n  haveI := hD.t2\n  haveI := hD.secondCountable\n  have hE := isCauchyEmbedding hC hD h\n  obtain ⟨S, hS⟩ := h.exists_cauchy\n  obtain ⟨H, hH, h0, h1, hreg, hle⟩ := exists_retraction hD h.2 hS.2\n  have hcv : D.CausallyConvexIn (range φ) ⊤ := by\n    have h2 : (hE.rangeOpens : Set N) = range φ := hE.coe_rangeOpens\n    rw [← h2]\n    exact Causal.Causality.causallyConvexIn_of_isCauchySurfaceOn_of_secondCountable hE.2.1 (EGeZeroCausality.singularFlatAxioms hD).causallyArcConnected\n      le_top (by rw [h2]; exact image_subset_range _ _) ((hE.isEMorphism.isCauchySurface_iff hE.injective S).1 hS.1) hS.2\n  have hφ := h.isOpenEmbedding\n  have h1' : ∀ y, H (1, y) ∈ range φ := fun y => image_subset_range _ _ (h1 y)\n  have hr : ∀ (s : I) (x : M), H (s, φ x) ∈ range φ := fun s x => by\n    rcases hle s (φ x) with h2 | h2\n    · exact hcv.2 _ (h1' _) _ ⟨x, rfl⟩ (Causal.Causality.mem_diamond.2 h2)\n    · exact hcv.2 _ ⟨x, rfl⟩ _ (h1' _) (Causal.Causality.mem_diamond.2 h2)\n  let e := hφ.isEmbedding.toHomeomorph\n  have he : ∀ y, φ (e.symm y) = y := fun y => congrArg Subtype.val (e.apply_symm_apply y)\n  have hm : ∀ y : range φ, (y : N) ∈ Reg 𝐆 𝐗 N → e.symm y ∈ Reg 𝐆 𝐗 M := fun y hy =>\n    (EGeZeroExtensions.mem_reg_iff_of_isOpenEmbedding hφ h.isAEMorphism _).1 ((he y).symm ▸ hy)\n  let r : C(regOpens N, regOpens M) := ⟨fun y => ⟨e.symm ⟨H (1, y), h1' y⟩, hm _ (hreg 1 y y.2)⟩,\n    (e.symm.continuous.comp ((hH.comp (continuous_const.prodMk continuous_subtype_val)).subtype_mk _)).subtype_mk _⟩\n  refine map_injective_of_homotopy (regIncl h) r (H := fun q => ⟨e.symm ⟨H (q.1, φ q.2), hr _ _⟩, hm _ (hreg _ _ (regIncl h q.2).2)⟩) ?_ ?_ (fun _ => rfl) x₀\n  · exact (e.symm.continuous.comp ((hH.comp (continuous_fst.prodMk (hφ.continuous.comp (continuous_subtype_val.comp continuous_snd)))).subtype_mk _)).subtype_mk _\n  · refine fun a => Subtype.ext (hφ.injective ?_)\n    exact (he _).trans (h0 _)\n\n/-- A loop around a singular point is sent to a loop around its image. -/\ntheorem IsLoopAround.map_regIncl (h : IsCauchyEmb C D φ) {p : M} {x₀ : regOpens M} {γ : FundamentalGroup (regOpens M) x₀}\n    (hγ : IsLoopAround (regOpens M) p γ) : IsLoopAround (regOpens N) (φ p) (FundamentalGroup.map (regIncl h) x₀ γ) := by\n  obtain ⟨e, τ, r, he, hp, h0, hr, hd, c, K, w, hK, rfl⟩ := hγ\n  haveI : Nonempty M := ⟨p⟩\n  have hφ := h.isOpenEmbedding\n  set k := hφ.toOpenPartialHomeomorph φ\n  have hk := isAEChart_of_isOpenEmbedding h.isAEMorphism hφ (e := k) rfl\n  have hki : ∀ x, k.symm (φ x) = x := fun x => hφ.toOpenPartialHomeomorph_left_inv\n  refine ⟨k.symm.trans e, τ, r, isIsoChart_iff.2 (hk.symm.trans (isIsoChart_iff.1 he)), ⟨⟨p, trivial, rfl⟩, ?_⟩, ?_, hr, fun r' hr' θ => ⟨hd r' hr' θ, trivial⟩,\n    regIncl h c, K.map (regIncl h).continuous, w.map (regIncl h).continuous, fun t => ?_, map_cls _ _ _⟩\n  · show k.symm (φ p) ∈ e.source; rwa [hki]\n  · show E0.toPaper (e (k.symm (φ p))) = _; rw [hki, h0]\n  · show φ (K t) = φ (e.symm (circ τ r (2 * Real.pi * t))); rw [hK]\n\n/-- `φ` is a local isometry of the flat regular parts. -/\ntheorem isLocalIsometry_regIncl [T2Space M] [ConnectedSpace M] [T2Space N] [ConnectedSpace N] (h : IsCauchyEmb C D φ) :\n    Causal.Flat.IsLocalIsometry 2 (M := regFlat M) (N := regFlat N) (regIncl h) := by\n  refine Causal.Flat.isLocalIsometry_iff_eventually.2 ⟨(regIncl h).continuous, fun x => ?_⟩\n  have hφ := h.isOpenEmbedding\n  haveI : Nonempty M := ⟨(show regOpens M from x).1⟩\n  have hk := isAEChart_of_isOpenEmbedding h.isAEMorphism hφ (e := hφ.toOpenPartialHomeomorph φ) rfl\n  have h1 := (mem_support.1 (show regOpens M from x).2).choose_spec\n  have h2 := (mem_support.1 (regIncl h x).2).choose_spec\n  obtain ⟨g, hg⟩ := (isMaximalAEAtlas_aeAtlas 𝐆 𝐗 M).1.1.eventually_smul_eq h1.1 (hk.trans_chart_mem_aeAtlas h2.1) h1.2 ⟨trivial, h2.2⟩\n  exact ⟨g, (continuous_subtype_val (p := fun x => x ∈ Reg 𝐆 𝐗 M)).continuousAt.eventually hg⟩\n\n/-- **The holonomy of `M` is that of a Cauchy extension**, up to conjugation. -/\ntheorem holonomy_regIncl [T2Space M] [ConnectedSpace M] [T2Space N] [ConnectedSpace N] (h : IsCauchyEmb C D φ) {x₀ : regOpens M}\n    {𝒟 : Causal.UniversalCover (regFlat M) x₀ → 𝐗} {ρ : Causal.Deck (Causal.UniversalCover.proj (regFlat M) x₀) →* 𝐆}\n    (hpair : Causal.Flat.IsDevelopingPair (M := regFlat M) x₀ 𝒟 ρ)\n    {𝒟' : Causal.UniversalCover (regFlat N) (regIncl h x₀) → 𝐗} {ρ' : Causal.Deck (Causal.UniversalCover.proj (regFlat N) (regIncl h x₀)) →* 𝐆}\n    (hpair' : Causal.Flat.IsDevelopingPair (M := regFlat N) (regIncl h x₀) 𝒟' ρ') :\n    ∃ g : 𝐆, ∀ γ : FundamentalGroup (regOpens M) x₀,\n      ρ' (Causal.UniversalCover.deckHom (FundamentalGroup.map (regIncl h) x₀ γ)) = g * ρ (Causal.UniversalCover.deckHom γ) * g⁻¹ := by\n  let L : Causal.UniversalCover (regFlat M) x₀ → Causal.UniversalCover (regFlat N) (regIncl h x₀) := coverMap (regIncl h) x₀\n  have hL : Continuous L := continuous_coverMap (regIncl h) x₀\n  have hLd : ∀ (γ : FundamentalGroup (regOpens M) x₀) z, L ((Causal.UniversalCover.deckHom (Y := regFlat M) (y₀ := x₀) γ).1 z) =\n      (Causal.UniversalCover.deckHom (Y := regFlat N) (y₀ := regIncl h x₀) (FundamentalGroup.map (regIncl h) x₀ γ)).1 (L z) :=\n    coverMap_deckHom (regIncl h) x₀\n  obtain ⟨g, hg, -⟩ := BTZHolInj.exists_conj_of_lift hpair hpair' (isLocalIsometry_regIncl h) hL (fun _ => rfl)\n  refine ⟨g, fun γ => ?_⟩\n  haveI : Nonempty (Causal.UniversalCover (regFlat M) x₀) := ⟨Causal.UniversalCover.base _⟩\n  refine BTZHolInj.isom_eq_of_smul_dev (E := fun z => 𝒟' (L z)) ?_ fun z => ?_\n  · simp only [hg]\n    letI := flatCoverChartedSpace 2 (regFlat M) x₀\n    exact (Homeomorph.smul g).isOpenMap.comp (BTZHolInj.isLocalIsometry_dev hpair).isOpenMap\n  · refine (hpair'.equiv _ (L z)).symm.trans ?_\n    rw [← hLd, hg, hpair.equiv, hg, mul_smul, mul_smul, inv_smul_smul]\n\nend Extension\n\n/-! ## 4. The proposition -/\n\nsection Any\n\n/-- Admissibility is invariant under conjugation. -/\ntheorem isAdmissible_conj {g s : ℕ} {ρ ρ' : SurfaceGroup g s →* 𝐆} (hρ : IsAdmissible ρ') (a : 𝐆) (h : ∀ γ, ρ' γ = a * ρ γ * a⁻¹) : IsAdmissible ρ := by\n  have hL : ∀ γ, linearPart (ρ' γ) = linearPart a * linearPart (ρ γ) * (linearPart a)⁻¹ := fun γ => by rw [h, map_mul, map_mul, map_inv]\n  refine ⟨fun x y hxy => hρ.1 ?_, ?_, fun j => ?_, fun j => ?_⟩\n  · show linearPart (ρ' x) = linearPart (ρ' y)\n    rw [hL, hL, show linearPart (ρ x) = linearPart (ρ y) from hxy]\n  · haveI := hρ.2\n    let f : (linearPart.comp ρ).range → (linearPart.comp ρ').range := fun x => ⟨linearPart a * x * (linearPart a)⁻¹, by\n      obtain ⟨_, γ, rfl⟩ := x\n      exact ⟨γ, hL γ⟩⟩\n    refine DiscreteTopology.of_continuous_injective (f := f) ?_ fun x y hxy => ?_\n    · exact ((continuous_const.mul continuous_subtype_val).mul continuous_const).subtype_mk _\n    · exact Subtype.ext (mul_left_cancel (mul_right_cancel (congrArg Subtype.val hxy)))\n  · have h1 := hρ.3 j\n    rw [h, linOf_mul, linOf_mul, linOf_inv] at h1\n    have h2 := h1.conj (linOf_mem a⁻¹)\n    rw [linOf_inv, inv_inv] at h2\n    convert h2 using 1\n    group\n  · have h1 := hρ.4 j\n    rwa [h, isTangentTranslation_conj] at h1\n\nvariable {M : Type} [TopologicalSpace M] [SingularGXStructure 𝐆 𝐗 M] [T2Space M] [ConnectedSpace M] {C : Causal.Causality M}\n\n/-- The form with the weakest hypothesis on the marking: `μ : Γ → π₁(reg(M))` is injective and sends each `cⱼ` to a loop around a singular line, in one\ndirection or the other. `M` is Cauchy-compact in the sense of l.227, and not supposed Cauchy-maximal. -/\ntheorem isAdmissible_of_isCauchyCompact (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hG : C.GloballyHyperbolic) (hK : CuspCauchy.IsCauchyCompact C)\n    {g s : ℕ} (hgs : 0 < 2 * (g : ℤ) - 2 + s) {x₀ : regOpens M}\n    {𝒟 : Causal.UniversalCover (regFlat M) x₀ → 𝐗} {ρ : Causal.Deck (Causal.UniversalCover.proj (regFlat M) x₀) →* 𝐆}\n    (hpair : Causal.Flat.IsDevelopingPair (M := regFlat M) x₀ 𝒟 ρ) (μ : SurfaceGroup g s →* FundamentalGroup (regOpens M) x₀) (hμ : Injective μ)\n    (hc : ∀ j, ∃ p, IsLoopAround (regOpens M) p (μ (SurfaceGroup.c j)) ∨ IsLoopAround (regOpens M) p (μ (SurfaceGroup.c j))⁻¹) :\n    IsAdmissible ((ρ.comp Causal.UniversalCover.deckHom).comp μ) := by\n  obtain ⟨N, _, st, D, φ, h1, h2, h3, -⟩ := Causal.SingularComponents.exists_cauchyMax.{0, 0, 0} (isSpacetime_iff_isMassManifold.1 hC) hG\n  letI : SingularGXStructure 𝐆 𝐗 N := (strEquiv 𝐆 𝐗 N).symm st\n  have hD : IsSpacetime D := isSpacetime_iff_isMassManifold.2 h1\n  have hφ : IsCauchyEmb C D φ := (EGeZeroAbsMax.isCauchyEmb_iff_isMassCauchyEmbedding hC hD).2 h2\n  haveI := hφ.connectedSpace hD\n  haveI := hD.t2\n  have hN := hφ.isEManifold hD hM\n  have hmax : IsCauchyMaximal D {0} := (EGeZeroAbsMax.isCauchyMaximal_iff_isCauchyMax hD hN).2 h3\n  have hKN : CuspCauchy.IsCauchyCompact D := by\n    obtain ⟨S, hS, hSK⟩ := hK\n    refine ⟨φ '' S, ⟨(isCauchyEmbedding hC hD hφ).isCauchySurface_image hS.cauchy, ?_⟩, hSK.image hφ.isOpenEmbedding.continuous⟩\n    rintro _ ⟨x, hx, rfl⟩ hr\n    haveI : Nonempty M := ⟨x⟩\n    have ho := hφ.isOpenEmbedding\n    obtain ⟨c, hc, hxc, F, hF, hF', hSF⟩ := hS.spacelike x hx ((EGeZeroExtensions.mem_reg_iff_of_isOpenEmbedding ho hφ.isAEMorphism _).1 hr)\n    set k := ho.toOpenPartialHomeomorph φ\n    have hk := isAEChart_of_isOpenEmbedding hφ.isAEMorphism ho (e := k) rfl\n    have hki : ∀ x, k.symm (φ x) = x := fun x => ho.toOpenPartialHomeomorph_left_inv\n    refine ⟨k.symm.trans c, hk.symm.trans_chart_mem_aeAtlas hc, ⟨⟨x, trivial, rfl⟩, ?_⟩, F, ?_, ?_, ?_⟩\n    · show k.symm (φ x) ∈ c.source; rwa [hki]\n    · show ContDiffAt ℝ _ F (c (k.symm (φ x))); rwa [hki]\n    · show ∀ w : 𝐗, w ≠ 0 → fderiv ℝ F (c (k.symm (φ x))) w = 0 → _; rwa [hki]\n    · rw [← ho.map_nhds_eq, eventually_map]\n      filter_upwards [hSF] with y hy\n      rw [ho.injective.mem_set_image, hy]\n      show _ ↔ F (c (k.symm (φ y))) = 0\n      rw [hki]\n  obtain ⟨k1, k2, k3⟩ := CuspCauchy.isCauchyComplete_reg_e0 hD hN hφ.2 (mem_singleton _) hmax (Or.inr hKN)\n  obtain ⟨𝒟', ρ', hpair'⟩ := Causal.Flat.exists_isDevelopingPair (d := 2) (M := regFlat N) (regIncl hφ x₀)\n  have hA := isAdmissible_of_injective hD hN hφ.2 (CuspCauchy.isCauchyComplete_regFlat k1 k2 k3) hgs hpair' ((FundamentalGroup.map (regIncl hφ) x₀).comp μ)\n    ((injective_map_regIncl hC hD hφ x₀).comp hμ) fun j => by\n      obtain ⟨p, hp⟩ := hc j\n      exact ⟨φ p, hp.imp (fun h => h.map_regIncl hφ) fun h => by\n        have h4 := h.map_regIncl hφ\n        rw [map_inv] at h4\n        exact h4⟩\n  obtain ⟨a, ha⟩ := holonomy_regIncl hφ hpair hpair'\n  exact isAdmissible_conj hA a fun γ => ha (μ γ)\n\n/-- **The holonomy of a globally hyperbolic Cauchy-compact `𝔼₀`-manifold is admissible** (l.1153–1155). `M` is a connected globally hyperbolic\n`𝔼₀`-manifold in the sense of l.261–273, with a compact smooth space-like Cauchy surface (l.227), `μ` a marking of `reg(M)` (l.1124–1140), and\n`2g − 2 + s > 0`. For each developing pair `(𝒟, ρ)` of `reg(M)`, `ρ` read on `Γ` by `μ` is admissible. `M` is not supposed Cauchy-maximal. -/\ntheorem isAdmissible_holonomy_printed (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hG : C.GloballyHyperbolic) (hK : CuspCauchy.IsCauchyCompact C)\n    {g s : ℕ} (hgs : 0 < 2 * (g : ℤ) - 2 + s) {x₀ : regOpens M}\n    {𝒟 : Causal.UniversalCover (regFlat M) x₀ → 𝐗} {ρ : Causal.Deck (Causal.UniversalCover.proj (regFlat M) x₀) →* 𝐆}\n    (hpair : Causal.Flat.IsDevelopingPair (M := regFlat M) x₀ 𝒟 ρ) (μ : Marking M g s x₀) :\n    IsAdmissible ((ρ.comp Causal.UniversalCover.deckHom).comp μ.equiv.toMonoidHom) :=\n  isAdmissible_of_isCauchyCompact hC hM hG hK hgs hpair _ μ.equiv.injective fun j => (μ.peripheral j).imp fun _ h => h.2\n\n/-- The same for `M` Cauchy-maximal among the `𝔼_A`-manifolds, for any `A` that contains `0` (l.1124), with a smooth space-like Cauchy surface that is\ncompact, or only metrically complete. -/\ntheorem isAdmissible_holonomy_of_isCauchyMaximal (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hG : C.GloballyHyperbolic)\n    (hK : CuspCauchy.IsCauchyCompact C ∨ CuspCauchy.IsCauchyComplete C) {A : Set ℝ} (hA : (0 : ℝ) ∈ A) (hmax : IsCauchyMaximal C A)\n    {g s : ℕ} (hgs : 0 < 2 * (g : ℤ) - 2 + s) {x₀ : regOpens M}\n    {𝒟 : Causal.UniversalCover (regFlat M) x₀ → 𝐗} {ρ : Causal.Deck (Causal.UniversalCover.proj (regFlat M) x₀) →* 𝐆}\n    (hpair : Causal.Flat.IsDevelopingPair (M := regFlat M) x₀ 𝒟 ρ) (μ : Marking M g s x₀) :\n    IsAdmissible ((ρ.comp Causal.UniversalCover.deckHom).comp μ.equiv.toMonoidHom) := by\n  obtain ⟨h1, h2, h3⟩ := CuspCauchy.isCauchyComplete_reg_e0 hC hM hG hA hmax hK.symm\n  exact isAdmissible_holonomy hC hM hG (CuspCauchy.isCauchyComplete_regFlat h1 h2 h3) hgs hpair μ\n\nend Any\n\nend HolonomyPrinted\n\nend GX\n"
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"679365e1958926200ed847de7ee4570e2e147cb2bcc444cd3fcf1395e8f87e29\"",
+   "new": "\"73477820ef474946548823632d34318755742dd6c94e4b4333044a7e6bfa37a9\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"807ab3b07637aa0687fd7ffaaea47e23d964af500792be11b4bff49d9aac2999\"",
+   "new": "\"e9fb67a5066606e29267c1f480e853cc12b23a3f7426f038a8eba544375a1f67\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"dc5f70a0f2e033478c8cceb4fa72ffaba2ae07823c55704f1b31a988e121a2f8\"",
+   "new": "\"05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"GX.HolonomyPrinted.isAdmissible_holonomy_of_isCauchyCompact\"\n",
+   "new": "\"GX.HolonomyPrinted.isAdmissible_holonomy_printed\",\n    \"GX.HolonomyPrinted.isAdmissible_of_isCauchyCompact\",\n    \"GX.HolonomyPrinted.isAdmissible_holonomy_of_isCauchyMaximal\"\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"here\": \"not a hypothesis of the main theorem; carried in the corollary\",\n     \"note\": \"among the E_A-manifolds, any A containing 0\"",
+   "new": "\"here\": \"not supposed\",\n     \"note\": \"isAdmissible_holonomy_printed, through the maximal Cauchy extension (AUDIT-1)\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"note\": \"CuspCauchy.IsCauchyCompact, or IsCauchyComplete\"",
+   "new": "\"note\": \"CuspCauchy.IsCauchyCompact, M maximal or not; or IsCauchyComplete, M maximal\""
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "BTZ_1.tex l.1154 does not say Cauchy-maximal; it is in the standing notations of l.1124. The proof (l.1148) uses it: without it reg(M) need not be Cauchy-complete. By hand the holonomy is that of a Cauchy-maximal extension, so the sentence holds, but this is not in Lean.",
+   "new": "BTZ_1.tex l.1154 does not say Cauchy-maximal; it is in the standing notations of l.1124. The proof (l.1149) uses it: without it reg(M) need not be Cauchy-complete, by hand. The sentence holds without it, a theorem: the holonomy is that of a maximal Cauchy extension (GX.HolonomyPrinted.isAdmissible_holonomy_printed)."
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"« Peripheral » is said of the BTZ lines, not of the ends of Sigma* or of reg(M). Other side: a loop around an end of Sigma*, with the homeomorphism Sigma x R = M that carries S x R to the lines; that such a homeomorphism gives a Marking is by hand.\",",
+   "new": "\"« Peripheral » is said of the BTZ lines, not of the ends of Sigma* or of reg(M). Other side: a loop around an end of Sigma*, with the homeomorphism Sigma x R = M that carries S x R to the lines; that such a homeomorphism gives a Marking is by hand, and then the theorem covers it.\","
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "Is « Cauchy-maximal » part",
+   "new": "(No object since AUDIT-1: not needed.) Is « Cauchy-maximal » part"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "\"M not Cauchy-maximal.\",\n",
+   "new": "\"M Cauchy-complete, not Cauchy-compact and not Cauchy-maximal.\",\n"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json",
+   "old": "GX.HolonomyPrinted.isAdmissible_holonomy_of_isCauchyCompact, once CuspCauchy.lean and this file are strict. Move the corollary into a strict file then: GXScaffold -> GX in its two imports.",
+   "new": "GX.HolonomyPrinted.isAdmissible_holonomy_printed and holonomy_regIncl, once CuspCauchy.lean and the two files are strict. HolonomyPrintedCor.lean becomes GX/BTZ/HolonomyPrintedCor.lean: GXScaffold -> GX in its two imports."
+  }
+ ],
+ "sha256": {
+  "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean": {
+   "before": "807ab3b07637aa0687fd7ffaaea47e23d964af500792be11b4bff49d9aac2999",
+   "after": "e9fb67a5066606e29267c1f480e853cc12b23a3f7426f038a8eba544375a1f67"
+  },
+  "lean-gx/campaign/T-btz-holonomy-printed/HolonomyPrintedCor.lean": {
+   "before": "679365e1958926200ed847de7ee4570e2e147cb2bcc444cd3fcf1395e8f87e29",
+   "after": "73477820ef474946548823632d34318755742dd6c94e4b4333044a7e6bfa37a9"
+  },
+  "lean-gx/campaign/T-btz-holonomy-printed/REPORT.json": {
+   "before": "d7373523137fa31289c5f760618b02136d11bcfed303fa831815f717fe1bb4c1",
+   "after": "9515a3355c41024cfec1fa051d21d1d06917fd528b4d5dae63693255eae2cd54"
+  }
+ },
+ "master_text": {
+  "note": "Graduation, no label certified. After the graduation of GX/BTZ/CuspCauchy.lean (T-btz-cusp-cauchy). Replace DATE. The import line of HolonomyPrintedCor waits for its second reader; HolonomyPrinted.lean may go in alone, with the README line of its own.",
+  "1_file": [
+   "git mv lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean lean-gx/GX/BTZ/HolonomyPrinted.lean, after lean_edits; the graduation rules do not change the text",
+   "lean-gx/GX/BTZ/HolonomyPrintedCor.lean from new_files, with the two imports renamed; git rm nothing: the campaign copy was never committed, drop it"
+  ],
+  "2_curation": [],
+  "2_curation_if_not_certified": [
+   {
+    "note": "needed if the target is set done and the row is not certified, since blocked_on names it; the old string is that left by master_text 2_curation of T-btz-cusp-cauchy",
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "blocked_on = \"T-btz-holonomy-printed (the marking, a definition; a loop around a BTZ line said without the chart of an atlas; that « Cauchy-compact » of l.227 implies the hypothesis used is a theorem, GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy)\"",
+    "new": "blocked_on = \"a DEC row on the marking of l.1131–1140, drafted in AUDIT-1 of T-btz-holonomy-printed: the statement is proved, GX.HolonomyPrinted.isAdmissible_holonomy_printed\""
+   }
+  ],
+  "3_import": [
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.BTZ.SurfaceGroupNonMetabelian",
+    "line": "import GX.BTZ.HolonomyPrinted"
+   },
+   {
+    "file": "lean-gx/GX.lean",
+    "after": "import GX.BTZ.CuspCauchy",
+    "line": "import GX.BTZ.HolonomyPrintedCor"
+   }
+  ],
+  "4_strict_docstrings": [],
+  "5_kb": {
+   "title": "The holonomy and the π₁ of the regular part through a Cauchy extension, and loops around a BTZ line with no atlas: GX.HolonomyPrinted",
+   "kind": "pattern",
+   "body": "GX/BTZ/HolonomyPrinted.lean and HolonomyPrintedCor.lean, namespace GX.HolonomyPrinted. (1) To name a loop around a BTZ line use IsLoopAround, any isomorphism chart; isLoopAround_iff_isConj: one conjugacy class along the line; isBTZLoop_iff: the same as GX.BTZAdm.IsBTZLoop for each atlas. (2) Freely homotopic loops give conjugate classes: isConj_cls, from a map on the square; mathlib has only Path.Homotopic.map_trans_evalAt. (3) A statement on reg(M) proved for Cauchy-maximal M: pass to the maximal Cauchy extension φ : M → N (Causal.SingularComponents.exists_cauchyMax); injective_map_regIncl, IsLoopAround.map_regIncl, holonomy_regIncl carry π₁, the loops and the holonomy. An isomorphism of globally hyperbolic E_{≥0}-manifolds is a Cauchy embedding, so they serve for it too. (4) exists_retraction: a globally hyperbolic E_{≥0}-manifold retracts on each Cauchy surface along causal curves that keep the regular part; with the causal convexity of φ(M) this gives homotopies inside φ(M). (5) To go from GX.e0RegMFlat M to GX.E0Class.regFlat M, state the claim for flatOf U hU, U a variable with U = E0LM.e0RegM M, then rintro rfl: rw fails on terms of the two carriers. (6) A proof term with FundamentalGroup where a Path.Homotopic.Quotient is expected: use exact or show, simp unfolds the group structure."
+  },
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "NEW FILE GX/BTZ/HolonomyPrinted.lean. SIZE [c]: 200 to 300 lines. CLOSES one row.",
+    "new": "NEW FILE GX/BTZ/HolonomyPrinted.lean. SIZE [c]: 200 to 300 lines. CLOSES one row. RESULT (AUDIT-1, DATE): GX/BTZ/HolonomyPrinted.lean and GX/BTZ/HolonomyPrintedCor.lean, namespace GX.HolonomyPrinted, 0 sorry. The proposition is isAdmissible_holonomy_printed, « Cauchy-compact » as l.227, M not supposed Cauchy-maximal; isAdmissible_of_isCauchyCompact for an injective μ. Marking, SingLine, IsLoopAround: definitions, no atlas; the loops around a line are one conjugacy class (isLoopAround_iff_isConj). For a Cauchy embedding φ : M → N: π₁(reg M) → π₁(reg N) injective (injective_map_regIncl), loops around lines kept (IsLoopAround.map_regIncl), holonomies conjugate (holonomy_regIncl)."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "btz § 4.1, btzprop:hol_map and the marked form of btzprop:holonomy_globally_hyperbolic_cauchy_compact, in the representation T-btz-headline-repr rules: the holonomy of a marked M is an admissible representation of Γ, and its conjugacy class",
+    "new": "btz § 4.1, btzprop:hol_map, in the representation T-btz-headline-repr rules: the holonomy of a marked M is an admissible representation of Γ (T-btz-holonomy-printed), and its conjugacy class"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "The admissibility is T-btz-admissible's local holonomy read on the peripheral generators of the marking; well-definedness",
+    "new": "The admissibility, the first half of the sentence, is GX.HolonomyPrinted.isAdmissible_holonomy_printed, M Cauchy-maximal or not, for a marking GX.HolonomyPrinted.Marking; well-definedness"
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "LEFT: for an isomorphism F of marked manifolds, the lift of F on Reg M, and θ = μ′ ∘ μ⁻¹ up to an inner automorphism, absorbed in g (hol_injective_inner is the model).",
+    "new": "The lift is done too (AUDIT-1 of T-btz-holonomy-printed, DATE), on the printed class: an isomorphism F : M → N of globally hyperbolic E₀-manifolds is a Cauchy embedding (GX.E0Class.IsCauchyEmb), and GX.HolonomyPrinted.holonomy_regIncl says ρ_N(F_*γ) = g ρ_M(γ) g⁻¹ for one g, for every pair of developing pairs, the base point of N being the image of that of M; coverMap is the lift. LEFT: the definition of an isomorphism of marked manifolds, F_* ∘ μ = μ′ up to a change of base point in N, which is absorbed in g (hol_injective_inner is the model); then the quotient. The direction of the c_j: see (4) of T-btz-headline-repr."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "(3) « a loop around the j-th line » asks that the lines be distinct and be all the lines, which the Lean injectivity does not need.",
+    "new": "(3) « a loop around the j-th line » asks that the lines be distinct and be all the lines, which the Lean injectivity does not need; it is a definition now, GX.HolonomyPrinted.Marking (c_j or c_j⁻¹ a loop around the j-th line, no atlas), with GX.HolonomyPrinted.SingLine the set of the lines (T-btz-holonomy-printed, DATE). (4) THE DIRECTION (AUDIT-1 of T-btz-holonomy-printed, by hand): l.1139–1147 does not fix the sense of the parabolic ρ_L(c_j), and Isom₀ keeps the orientation of H². For ρ admissible and r the automorphism of Γ induced by a reflection of Σ*, ρ ∘ r is admissible too, and is not conjugate to ρ under Isom₀, the Euler number, and for s ≥ 1 the sense of ρ_L(c_j), being opposite. So the classes of admissible representations under Isom₀ are two copies of T T_{g,s}, one for each orientation of Σ*, and so are the marked manifolds with the direction left free, in the same way: Hol ∘ Reg is a bijection either way, but btzprop:mr_mr, with T_{g,s} connected, wants one direction. Under all the time-orientation preserving isometries, the reflections of H² included, the copies become one, but then the manifolds have to be taken up to the orientation too. The simplest: fix the orientation of Σ*, ask of a marking that every c_j be a loop around its line in the direct sense, and of an admissible representation that ρ_L be the holonomy of an oriented surface. To be put in the question."
+   },
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "and a Cauchy surface shared by M and its extension. Waits on",
+    "new": "and a Cauchy surface shared by M and its extension. After T-btz-holonomy-printed (AUDIT-1, DATE) for φ : M → N the maximal Cauchy extension (Causal.SingularComponents.exists_cauchyMax, on the printed class): the holonomy is kept (GX.HolonomyPrinted.holonomy_regIncl), the loops around lines too (IsLoopAround.map_regIncl), and π₁(reg M) → π₁(reg N) is injective (injective_map_regIncl). LEFT to have a GX.HolonomyPrinted.Marking of N: that it is onto, by the same retraction (exists_retraction), and that φ is a bijection of the singular lines (each line of N meets the Cauchy surface once, GX.EGeZeroCausality.exists_line). The constructed manifold needs its own Marking, c_j a loop around the j-th line; the direction, (4) of T-btz-headline-repr. This target gives the first Lean instance of all the hypotheses of l.1153. Waits on"
+   }
+  ],
+  "6_statuses": [
+   "T-btz-holonomy-printed: done, with the commit of both files; the title is true",
+   "T-btz-hol-map: its title is corrected; it waits on T-btz-headline-repr only"
+  ],
+  "7_readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.HolInjective` |",
+    "new": "| `GX.BTZ.HolonomyPrinted` | none marked: for `btzprop:holonomy_globally_hyperbolic_cauchy_compact` | loops around a BTZ line, one conjugacy class of π₁(reg(M)), no atlas; a marking of reg(M); the holonomy is admissible as soon as reg(M) is Cauchy-complete |\n| `GX.BTZ.HolonomyPrintedCor` | none marked: for `btzprop:holonomy_globally_hyperbolic_cauchy_compact` | the same for M Cauchy-compact in the sense of l.227, Cauchy-maximal or not; a Cauchy extension is injective on the π₁ of the regular parts and keeps the holonomy |\n| `GX.BTZ.HolInjective` |"
+   }
+  ]
+ },
+ "if_certified": {
+  "note": "After master_text and after a second reader of HolonomyPrintedCor.lean. Replace DEC-NNN and DATE, in the marks too. Then tools/ledger_curate.py --paper papers/btz and the ledger build; tools/restate.py seed btz finds no strong candidate here (no finding says that the statement is false). The first curation pair has the text that T-btz-cusp-cauchy leaves; if its curation pair has not been applied use first_pair_without_cusp.",
+  "DEC_row": "| DEC-NNN | DATE | btz § 4.1, btzprop:holonomy_globally_hyperbolic_cauchy_compact (l.1153–1155), « peripheral » and the marking (l.1131–1140), after T-btz-holonomy-printed (GX/BTZ/HolonomyPrinted.lean, GX/BTZ/HolonomyPrintedCor.lean); DEC-358 is kept. (a) L.1139 defines « admissible » for a marked representation, and l.1131–1132 takes generators c_i « peripheral each associated to a puncture »; the text does not define the marking of π₁(reg(M)): facts. The choice, definitional: a marking is an isomorphism of the group Γ of l.1139 with π₁(reg(M)), a bijection of {1, …, s} with the singular lines of M, and c_j or c_j⁻¹ is a loop around the j-th line, that is a small circle in a chart at a point of the line, joined to the base point by any path (GX.HolonomyPrinted.Marking); the loops around a line are one conjugacy class, a theorem (isLoopAround_iff_isConj). The other sides. One direction for all the c_j: a case of this one, and by hand always so when M ≅ Σ × R. A loop around an end of Σ*, with a homeomorphism M ≅ Σ × R that sends the lines to S × R: by hand it gives such a marking, so it is a case too. A generator a_i, b_i shaped by a handle: a case. Only an isomorphism Γ ≅ π₁(reg(M)), with nothing said of the c_j: the proposition is then false, by hand, for (g, s) = (0, 3); l.1150 excludes it. So the theorem covers every side for which the proposition is true (isAdmissible_of_isCauchyCompact asks still less: an injective morphism). (b) L.1154 does not say « Cauchy-maximal », l.1124 does, « throughout the section »: facts. The theorem does not suppose it, so there is no choice. (c) « Cauchy-compact » is l.227, with nothing asked of the surface at the singular points: less is supposed. (d) M is supposed connected, as Σ is (l.1124). The statement of record is GX.HolonomyPrinted.isAdmissible_holonomy_printed. Nothing is ruled on T-btz-headline-repr, where M_{g,s}(E₀) and T T_{g,s} are the author's, nor on the direction of the c_j there | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional and generality grounds; the author may reverse it by a later DEC row (session DATE) |",
+  "DEC_insert_after": "the last DEC row",
+  "docstring_marks": [
+   {
+    "file": "lean-gx/GX/BTZ/HolonomyPrintedCor.lean",
+    "old": "* `btzprop:holonomy_globally_hyperbolic_cauchy_compact` — l.1153–1155: `isAdmissible_holonomy_printed`.",
+    "new": "* **`btzprop:holonomy_globally_hyperbolic_cauchy_compact`** — l.1153–1155: `isAdmissible_holonomy_printed`; the marking as in DEC-NNN."
+   }
+  ],
+  "curation": [
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "label = \"btzprop:holonomy_globally_hyperbolic_cauchy_compact\"\nlean_proved_override = \"partial\"\nbucket = \"C\"\nblocked_on = \"T-btz-holonomy-printed (the marking, a definition; a loop around a BTZ line said without the chart of an atlas; that « Cauchy-compact » of l.227 implies the hypothesis used is a theorem, GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy)\"\n",
+    "new": "label = \"btzprop:holonomy_globally_hyperbolic_cauchy_compact\"\nbucket = \"A\"\n"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "notes = \"T-btz-curation-existing (2026-11-27): no Lean yet. T-btz-admissible (atlas-team, 2026-11-27), audit AUDIT-1 minor. E₀ only. Local half sorry-free: for every developing pair of Reg M, the holonomy of a loop once around a BTZ line is conjugate to btzHol 0 (2π) (holonomy_circleLoop), hence parabolic with tangent translation part (isParabolic_holonomy_btzLoop, isTangent_holonomy_btzLoop); such loops exist at every BTZ point (exists_isBTZLoop). The marked form btzprop_holonomy_e0 (marking as a hypothesis) rests on one tagged sorry, e0RegM_linearPart_faithful_discrete (Barbot: linear part faithful and discrete; the strict GX.e0RegM_holonomy proves it in Isom(𝐌³) only). T-btz-linear-part-faithful (atlas-team, 2026-11-27), audit AUDIT-1 minor (two docstring cells, fixed). The tagged sorry closed, statement unchanged (GX.BTZ.AdmissibleLinear): the linear part of the holonomy is faithful and discrete, from lean-causal's proved Barbot (DEC-34) and π₁(Reg M) not metabelian — Barbot's kernel spans a spacelike E, a loxodromic forces E ⊂ ℝe, and a metabelian criterion excludes it; nonelementarity is derived; discreteness via the maximal unipotent subspace, shown to be 𝐌³ for d = 2. btzprop_holonomy_e0 is sorry-free, standard axioms. Partial: the marking is taken as a hypothesis. The row is printed for E₀-manifolds, so T-btz-scope does not bear on it, nor does T-btz-headline-repr; the charted class of this Lean is that of l.261–273 by GX.E0Class (T-btz-e0-class, 2026-12-29). T-btz-surface-group-nonmetabelian (atlas-team, 2026-11-27), audit AUDIT-1 clean. The marked surface group is not metabelian iff 2g−2+s > 0 (SurfaceGroup.not_isMetabelianGroup, isMetabelianGroup_iff: a surjection onto the free group of rank 2 in each case); btzprop_holonomy_e0_of_euler replaces the non-metabelian hypothesis by 0 < 2g−2+s, through the injective marking. Sorry-free, standard axioms.\"",
+    "new": "notes = \"As printed, for the E₀-manifolds of l.261–273, no atlas chosen, with no cited input: GX.HolonomyPrinted.isAdmissible_holonomy_printed (GX/BTZ/HolonomyPrintedCor.lean). M is connected, globally hyperbolic, and has a compact smooth space-like Cauchy surface (l.227; nothing is asked of it at the singular points, which is less than the text); 2g−2+s > 0 and the marking are those of l.1124–1140; the holonomy is any developing pair of reg(M); « admissible » is l.1139–1147 word for word (isAdmissible_iff). M is not supposed Cauchy-maximal, as l.1154 does not say it and l.1124 does. « Globally hyperbolic » is causal with compact diamonds (DEC-358), not the words of l.224. The marking is a definition (DEC-NNN): an isomorphism of the group of l.1140 with π₁(reg(M)), a numbering of the singular lines, s of them, and c_j or its inverse a loop around the j-th line (GX.HolonomyPrinted.Marking); nothing is asked of a_i, b_i but the relation. The loops around a line are one conjugacy class of π₁(reg(M)), whatever the chart (isLoopAround_iff_isConj). Proof: around a line the holonomy is conjugate to that of E₀, so parabolic with tangent translation part, and Barbot § 7.3 is not needed; the linear part is discrete and faithful by lean-causal's proof of Barbot's theorem, reg(M) being Cauchy-complete if M is Cauchy-maximal (GX.CuspCauchy.isCauchyComplete_reg_e0); if M is not, through its maximal Cauchy extension, on which M is a retract up to homotopy along a causal flow that keeps the lines (exists_retraction, injective_map_regIncl). Not in Lean: that a homeomorphism M ≅ Σ × R that sends the lines to S × R gives a marking; an instance with 2g−2+s > 0 (by hand, the maximal BTZ-extension of Γ∖I⁺(0), Γ the image of the level 2 subgroup, (g, s) = (0, 3)). Audits: AUDIT-1, and a second independent one.\""
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "extra_lean_files = [\"GX/BTZ/Admissible.lean\", \"GX/BTZ/AdmissibleLinear.lean\", \"GX/BTZ/SurfaceGroupNonMetabelian.lean\"]\ndecls = [\"GX.BTZAdm.btzprop_holonomy_e0\", \"GX.BTZAdm.holonomy_circleLoop\", \"GX.BTZAdm.holonomy_btzLoop\", \"GX.BTZAdm.isParabolic_holonomy_btzLoop\", \"GX.BTZAdm.isTangent_holonomy_btzLoop\", \"GX.BTZAdm.IsBTZLoop\", \"GX.BTZAdm.BTZCircle\", \"GX.BTZAdm.BTZCircle.loop\", \"GX.BTZAdm.exists_btzCircle\", \"GX.BTZAdm.exists_isBTZLoop\", \"GX.BTZAdm.e0RegM_linearPart_faithful_discrete\", \"GX.BTZAdm.linearPart_comp_faithful_discrete\", \"GX.BTZAdm.linOf_eq_one_imp_of_ccAction\", \"GX.BTZAdm.isNonelementary_of_ccAction\", \"GX.BTZAdm.discreteTopology_linearImage_of_ccAction\", \"GX.BTZAdm.btzprop_holonomy_e0_of_euler\", \"GX.BTZAdm.SurfaceGroup.isMetabelianGroup_iff\"]",
+    "new": "extra_lean_files = [\"GX/BTZ/HolonomyPrintedCor.lean\", \"GX/BTZ/HolonomyPrinted.lean\", \"GX/BTZ/CuspCauchy.lean\", \"GX/BTZ/E0Class.lean\", \"GX/BTZ/Admissible.lean\", \"GX/BTZ/AdmissibleLinear.lean\", \"GX/BTZ/SurfaceGroupNonMetabelian.lean\"]\ndecls = [\"GX.HolonomyPrinted.isAdmissible_holonomy_printed\", \"GX.HolonomyPrinted.isAdmissible_of_isCauchyCompact\", \"GX.HolonomyPrinted.Marking\", \"GX.HolonomyPrinted.SingLine\", \"GX.HolonomyPrinted.IsLoopAround\", \"GX.HolonomyPrinted.isLoopAround_iff_isConj\", \"GX.HolonomyPrinted.exists_isLoopAround\", \"GX.HolonomyPrinted.isAdmissible_iff\", \"GX.HolonomyPrinted.holonomy_isLoopAround\", \"GX.HolonomyPrinted.parabolic_tangent_of_isLoopAround\", \"GX.HolonomyPrinted.isAdmissible_holonomy\", \"GX.HolonomyPrinted.isAdmissible_of_injective\", \"GX.HolonomyPrinted.isAdmissible_holonomy_of_isCauchyMaximal\", \"GX.HolonomyPrinted.exists_retraction\", \"GX.HolonomyPrinted.injective_map_regIncl\", \"GX.HolonomyPrinted.IsLoopAround.map_regIncl\", \"GX.HolonomyPrinted.holonomy_regIncl\", \"GX.HolonomyPrinted.isBTZLoop_iff\", \"GX.HolonomyPrinted.exists_instance\", \"GX.CuspCauchy.IsCauchyCompact\", \"GX.CuspCauchy.isCauchyComplete_reg_e0\", \"GX.BTZAdm.IsAdmissible\", \"GX.BTZAdm.SurfaceGroup\", \"GX.BTZAdm.linearPart_comp_faithful_discrete\", \"GX.BTZAdm.SurfaceGroup.isMetabelianGroup_iff\"]"
+   },
+   {
+    "file": "papers/btz/certificate/curation.toml",
+    "old": "paper_findings = [\"BTZ_1.tex l.1150 (« Barbot also shows (see [barbot_globally_2004] section 7.3) that if the holonomy of some loop is parabolic, then the translation part is tangent »): not needed. The holonomy around a BTZ line is explicitly conjugate to btzHol 0 (2π), which fixes the singular line pointwise, so tangency is a direct computation (GX.BTZAdm.isTangent_holonomy_btzLoop).\", \"BTZ_1.tex l.1154: the statement gives neither the marking nor 2g−2+s > 0 and Cauchy-maximality; they come from the section's standing notation (l.1127), and « admissible » (l.1140) needs the marking. Here the marking is a hypothesis (an injective μ sending each cⱼ to a BTZ loop) and π₁(Reg M) not metabelian stands for 2g−2+s > 0, as in the strict GX.e0RegM_holonomy.\", \"BTZ_1.tex l.1124 / l.1148: the standing condition 2g − 2 + s > 0 is exactly the range where the marked group of l.1140 is not metabelian (proved both ways, GX.BTZAdm.SurfaceGroup.isMetabelianGroup_iff); « anabelian » is read as « not metabelian », and every usual reading follows since the group maps onto a free group of rank 2.\"]",
+    "new": "paper_findings = [\"BTZ_1.tex l.1150 (« Barbot also shows (see [barbot_globally_2004] section 7.3) that if the holonomy of some loop is parabolic, then the translation part is tangent »): not needed. The holonomy around a BTZ line is conjugate to that of E₀, which fixes the singular line pointwise, so tangency is a direct computation (GX.HolonomyPrinted.holonomy_isLoopAround, GX.BTZAdm.isTangent_holonomy_btzLoop).\", \"BTZ_1.tex l.1154: the sentence gives neither the marking nor 2g−2+s > 0; they come from the notations of the section (l.1124, l.1131), and « admissible » (l.1139) needs the marking. « Cauchy-maximal » is in the same notations, and the proof (l.1149) uses it; the sentence is true without it (GX.HolonomyPrinted.isAdmissible_holonomy_printed), as l.1153 and l.1172 have it, but reg(M) need not be Cauchy-complete then, by hand.\", \"BTZ_1.tex l.1150, « the holonomy of the peripheral generators is given by the holonomy around the BTZ lines »: true if c_j turns around the j-th line of M, which is what l.1132 must mean. An isomorphism of π₁(Σ*) with π₁(reg(M)) alone does not suffice: by hand, for (g, s) = (0, 3), π₁ is free on x = c₁, y = c₂; composed with the automorphism x ↦ x, y ↦ x²y, c₂ is sent to x²y, of trace −6 for x, y the usual generators of the level 2 subgroup, hyperbolic. A word would do at l.1132: « each associated to a puncture, that is to a BTZ line of M ».\", \"BTZ_1.tex l.1124 / l.1149: the standing condition 2g − 2 + s > 0 is exactly the range where the marked group of l.1139 is not metabelian (proved both ways, GX.BTZAdm.SurfaceGroup.isMetabelianGroup_iff); « anabelian » is read as « not metabelian », and every usual reading follows since the group maps onto a free group of rank 2.\", \"BTZ_1.tex, words: l.1133 (twice) and l.1149, « π₁(Σ) » is π₁(Σ*), the group on which ρ is defined.\"]"
+   }
+  ],
+  "first_pair_without_cusp": {
+   "file": "papers/btz/certificate/curation.toml",
+   "old": "label = \"btzprop:holonomy_globally_hyperbolic_cauchy_compact\"\nlean_proved_override = \"partial\"\nbucket = \"C\"\nblocked_on = \"T-btz-holonomy-printed (the marking, a definition; a loop around a BTZ line said without the chart of an atlas; « Cauchy-compact » as l.227)\"\n",
+   "new": "label = \"btzprop:holonomy_globally_hyperbolic_cauchy_compact\"\nbucket = \"A\"\n"
+  },
+  "hub_toml": [
+   {
+    "file": "reports/atlas/hub.toml",
+    "old": "with no cited input. The conservation of Cauchy-completeness is open.",
+    "new": "with no cited input. The holonomy of a globally hyperbolic Cauchy-compact E₀-manifold is admissible, with no cited input. The conservation of Cauchy-completeness is open."
+   }
+  ],
+  "readme": [
+   {
+    "file": "lean-gx/README.md",
+    "old": "| `GX.BTZ.HolonomyPrintedCor` | none marked: for `btzprop:holonomy_globally_hyperbolic_cauchy_compact` |",
+    "new": "| `GX.BTZ.HolonomyPrintedCor` | `btzprop:holonomy_globally_hyperbolic_cauchy_compact`, « globally hyperbolic » as in DEC-358, the marking as in DEC-NNN |"
+   }
+  ],
+  "roadmap": []
+ },
+ "further_round_needed": true,
+ "further_round_reason": "HolonomyPrintedCor.lean is new Lean written by the auditor (exists_retraction, injective_map_regIncl, holonomy_regIncl, isAdmissible_of_isCauchyCompact), and the row's certification rests on it. To be read: the statement of isAdmissible_holonomy_printed, the DEC row, the edits; and (4) of T-btz-headline-repr, by hand.",
+ "rehearsal": "On a copy of the hub, without .git, the graduation of T-btz-cusp-cauchy put in first (its curation, roadmap and import edits): lean_edits, report_edits, master_text, if_certified applied, every old string found once. registers.py check, restate.py check, restate.py seed btz (0 entries added): no violation. ledger_curate.py: the row is A, strict, closed. roadmap.py check: only « done without an existing commit », the copy having no .git. The ledger build proper and the PDF were not run. The new Lean files were compiled on local .olean of renamed copies."
+}

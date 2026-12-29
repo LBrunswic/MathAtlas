@@ -1,0 +1,7 @@
+---
+id: 1433
+title: The holonomy and the π₁ of the regular part through a Cauchy extension, and loops around a BTZ line with no atlas: GX.HolonomyPrinted
+kind: pattern
+created: 2026-12-29
+---
+Found by T-btz-holonomy-printed. GX/BTZ/HolonomyPrinted.lean and HolonomyPrintedCor.lean, namespace GX.HolonomyPrinted. (1) To name a loop around a BTZ line use IsLoopAround, any isomorphism chart; isLoopAround_iff_isConj: one conjugacy class along the line; isBTZLoop_iff: the same as GX.BTZAdm.IsBTZLoop for each atlas. (2) Freely homotopic loops give conjugate classes: isConj_cls, from a map on the square; mathlib has only Path.Homotopic.map_trans_evalAt. (3) A statement on reg(M) proved for Cauchy-maximal M: pass to the maximal Cauchy extension φ : M → N (Causal.SingularComponents.exists_cauchyMax); injective_map_regIncl, IsLoopAround.map_regIncl, holonomy_regIncl carry π₁, the loops and the holonomy. An isomorphism of globally hyperbolic E_{≥0}-manifolds is a Cauchy embedding, so they serve for it too. (4) exists_retraction: a globally hyperbolic E_{≥0}-manifold retracts on each Cauchy surface along causal curves that keep the regular part; with the causal convexity of φ(M) this gives homotopies inside φ(M). (5) To go from GX.e0RegMFlat M to GX.E0Class.regFlat M, state the claim for flatOf U hU, U a variable with U = E0LM.e0RegM M, then rintro rfl: rw fails on terms of the two carriers. (6) A proof term with FundamentalGroup where a Path.Homotopic.Quotient is expected: use exact or show, simp unfolds the group structure.

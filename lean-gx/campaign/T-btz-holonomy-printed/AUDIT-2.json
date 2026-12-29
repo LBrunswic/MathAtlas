@@ -1,0 +1,116 @@
+{
+ "target": "T-btz-holonomy-printed",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "independence": "No other audit was in the directory; none was read. My own statement of l.1154 was written from the text and then derived from the corollary, in Lean (compiled_probe).",
+ "labels": [
+  {
+   "label": "btzprop:holonomy_globally_hyperbolic_cauchy_compact",
+   "faithful": true,
+   "marked_correctly": true,
+   "row_verdict": "A",
+   "delegable": "DELEGABLE",
+   "condition": "the corollary isAdmissible_holonomy_of_isCauchyCompact is moved into a strict file, after CuspCauchy.lean graduates; isAdmissible_holonomy alone, with reg(M) Cauchy-complete, does not close the row.",
+   "notes": "Certify GX.HolonomyPrinted.isAdmissible_holonomy_of_isCauchyCompact. It has every printed hypothesis, with the class of l.261-273, and nothing narrower than the text: every Cauchy-maximal class containing {0}, every developing pair, every base point, compact or only complete. Not a corrected form."
+  }
+ ],
+ "marking": {
+  "what_the_text_says": "Two uses. (1) L.1124: « S ⊂ Σ be a marking of Σ with #S = s », a finite set of points. (2) L.1131-1132: generators a_i, b_i, c_j of π₁(Σ*), (a_i,b_i) « interior each associated to a handle », c_j « peripheral each associated to a puncture »; l.1139-1140: Γ with the one relation ∏[a_i,b_i]∏c_j = 1 is « a marked surface group » and ρ : Γ → isom « a marked representation ». The text never says « marking of M »; ρ is defined on π₁(M*), so it is read on Γ through π₁(Σ*) = π₁(M*), the punctures being the points where Σ meets the s BTZ lines. So a marking is: an isomorphism Γ ≅ π₁(M*), s lines numbered by the c_j, c_j a loop once around the j-th. No direction is printed for c_j.",
+  "is_the_lean_it": "Yes. Structure Marking has the three: equiv, line : Fin s ≃ SingLine M (bijective, so « exactly s BTZ lines »), peripheral. By hand it is no weaker than the text: for 2g-2+s > 0 an isomorphism of Γ with π₁(Σ*) that carries the c_j to loops around the punctures, one each, up to inversion, comes from a homeomorphism (Dehn-Nielsen-Baer for punctured surfaces), so a_i, b_i are then associated to handles without its being asked. Conversely a homeomorphism (M, lines) = (Σ × R, S × R) gives one.",
+  "direction": "« c_j or c_j⁻¹, each j on its own » is the same as one common direction: in H₁(Σ*) the classes d_j of the loops around the punctures have, up to a factor, the one relation ∑ d_j = 0, and the relation of l.1140 gives ∑ ε_j d_j = 0, so all ε_j are equal (by hand). Both signs occur for one M (homeomorphism reversing the orientation).",
+  "order_of_products": "In mathlib a * b in π₁ is b, then a. A marking in the usual order of the text, c_j positive, is x ↦ m(x)⁻¹ here, with c_j negative: the clause « or c_j⁻¹ » is what makes the theorem independent of this convention. Compiled: `mine`."
+ },
+ "readings": [
+  {
+   "point": "Marking",
+   "taken": "structure Marking (definitional, DEC-213)",
+   "other_sides": "(a) one direction for all j; (b) the other order of products; (c) a_i, b_i associated to handles; (d) a marking by a homeomorphism of Σ × R that carries S × R to the lines; (e) only an injective morphism, with any c_j around any line. (a), (b), (c), (e) are served by theorems (isAdmissible_of_injective for (e), with reg(M) Cauchy-complete); (d) is served once a homeomorphism gives a Marking, by hand. (f) any isomorphism Γ ≅ π₁(M*), no condition on c_j: false, see checked_by_hand; « peripheral » excludes it."
+  },
+  {
+   "point": "« Cauchy-maximal » and 2g-2+s > 0, absent from l.1154",
+   "taken": "in force, from l.1124: « These notations will be used throughout the section », and the title l.1122 has Cauchy-maximal",
+   "other_side": "L.1154 read alone. It is then false: M = E/Λ, Λ a spacelike lattice of translations, is globally hyperbolic, Cauchy-compact, E₀, (g,s) = (1,0), and ρ_L is trivial, not faithful. So l.1124 has to be read in, whole; this is what the text says, not a correction. The form « 2g-2+s > 0, not Cauchy-maximal » is true by hand (pass to the Cauchy-maximal extension, same S, same lines, same π₁ of the regular part), not in Lean, and not what is printed."
+  },
+  {
+   "point": "globally hyperbolic",
+   "taken": "DEC-358",
+   "other_side": "l.224, a Cauchy surface; same remark as in DEC-358. Here a Cauchy surface is a hypothesis too, by Cauchy-compact."
+  },
+  {
+   "point": "Cauchy-compact",
+   "taken": "l.227: a Cauchy surface, compact, smooth space-like at its regular points",
+   "other_side": "smoothness at the BTZ points, where there is no metric; more is then asked, so the theorem covers it"
+  },
+  {
+   "point": "admissible",
+   "taken": "l.1139 word for word (isAdmissible_iff); discrete: the image is",
+   "other_side": "none that matters, ρ_L being faithful"
+  },
+  {
+   "point": "genus and Σ",
+   "taken": "through Γ ≅ π₁(M*) and s lines",
+   "other_side": "« a Cauchy surface homeomorphic to Σ » as a hypothesis: more is asked, the theorem covers it"
+  }
+ ],
+ "dec_row": "One DEC row (DEC-NNN), by delegation, is enough: the marking, with the other sides above; l.1124 in force, with the torus; DEC-350 and DEC-358 kept. Nothing to ask the author.",
+ "question_for_author": null,
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "HolonomyPrinted.lean clean under -DwarningAsError=true, and its copy with GXScaffold -> GX; axioms of 10 declarations read. The corollary compiled against CuspCauchy.lean of sha256 05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833, which changed at 11:35 during this audit (REPORT has dc5f70a0...). Compile once more against the graduated file. Header ends at character 5474; no name clash; no name starts with not_."
+ },
+ "compiled_probe": "import AudCor\nnamespace GX\nopen Set EGeZeroBridge E0Class BTZAdm HolonomyPrinted\n/-- my own form of l.1154: products of loops in the order of the text (first a, then b), every c_j positive, the class {0} of the paper. -/\ntheorem mine {M : Type} [TopologicalSpace M] [SingularGXStructure (Causal.Flat.isom 2) (Causal.Minkowski 2) M]\n    [T2Space M] [ConnectedSpace M] {C : Causal.Causality M} (hC : IsSpacetime C) (hM : BTZType.IsEManifold M {0}) (hG : C.GloballyHyperbolic)\n    (hK : CuspCauchy.IsCauchyCompact C) (hmax : IsCauchyMaximal C {0})\n    {g s : ℕ} (hgs : 0 < 2 * (g : ℤ) - 2 + s) {x₀ : regOpens M}\n    {D : Causal.UniversalCover (regFlat M) x₀ → Causal.Minkowski 2}\n    {ρ : Causal.Deck (Causal.UniversalCover.proj (regFlat M) x₀) →* Causal.Flat.isom 2}\n    (hpair : Causal.Flat.IsDevelopingPair (M := regFlat M) x₀ D ρ)\n    (m : SurfaceGroup g s ≃* (FundamentalGroup (regOpens M) x₀)ᵐᵒᵖ) (l : Fin s ≃ SingLine M)\n    (hl : ∀ j, ∃ p ∈ (l j).1, IsLoopAround (regOpens M) p (m (SurfaceGroup.c j)).unop)\n    (R : SurfaceGroup g s →* Causal.Flat.isom 2)\n    -- the holonomy of the class γ is ρ of the deck transformation c ↦ γ · c\n    (hR : ∀ x, R x = ρ (Causal.UniversalCover.deckHom (m x).unop⁻¹)) : IsAdmissible R := by\n  let μ : Marking M g s x₀ :=\n    { equiv := m.trans (MulEquiv.inv' _).symm\n      line := l\n      peripheral := fun j => by\n        obtain ⟨p, hp, h⟩ := hl j\n        refine ⟨p, hp, Or.inr ?_⟩\n        have : ((m.trans (MulEquiv.inv' (FundamentalGroup (regOpens M) x₀)).symm) (SurfaceGroup.c j))⁻¹ = (m (SurfaceGroup.c j)).unop := by simp\n        rw [this]; exact h }\n  have h := isAdmissible_holonomy_of_isCauchyCompact hC hM hG (Or.inl hK) (mem_singleton 0) hmax hgs hpair μ\n  have e : R = (ρ.comp Causal.UniversalCover.deckHom).comp μ.equiv.toMonoidHom := MonoidHom.ext fun x => by rw [hR]; rfl\n  rw [e]; exact h\nexample {X : Type*} [TopologicalSpace X] {x : X} (a b : FundamentalGroup X x) :\n  FundamentalGroup.toPath (a * b) = (FundamentalGroup.toPath b).trans (FundamentalGroup.toPath a) := rfl\nend GX\n#print axioms GX.mine\n",
+ "checked_by_hand": [
+  "Isomorphism with no condition on c_j: x = [[1,2],[0,1]], y = [[1,0],[-2,1]], tr(xy) = -2, tr(x²y) = -6: c₁ = x, c₂ = x²y, c₃ = (x²y)⁻¹ is an isomorphism of Γ_{0,3} with π₁, c₂ and c₃ hyperbolic. The docstring and the REPORT are right.",
+  "Non-vacuous: that M, the maximal BTZ-extension of Γ\\I⁺(0) for the level 2 subgroup, meets all the hypotheses, (0,3), three lines. Not in Lean; the file says so.",
+  "E₀ has π₁(reg) = Z, so no Marking with 2g-2+s > 0."
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "HolonomyPrinted.lean, checklist, row (aᵢ, bᵢ)",
+   "what": "« weakened » is true of the words, but nothing is lost or added (Dehn-Nielsen-Baer). Optional.",
+   "fix": "lean_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "HolonomyPrinted.lean, checklist, row cⱼ",
+   "what": "The two readings of the direction are the same. Optional.",
+   "fix": "lean_edits[1]"
+  }
+ ],
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "they are generators with `(cⱼ)` and the relation of l.1140; nothing is asked of their shape |",
+   "new": "they are generators with `(cⱼ)` and the relation of l.1140; nothing is asked of their shape. By hand no marking is added: an isomorphism of `Γ` with `π₁(Σ*)` that sends the `cⱼ` to loops around the punctures, one each, comes from a homeomorphism (Dehn–Nielsen–Baer, `2g − 2 + s > 0`) |"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/HolonomyPrinted.lean",
+   "old": "that of the relation `∏[aᵢ, bᵢ]∏cⱼ = 1` for an orientation of `Σ`; it is a case of this one |",
+   "new": "that of the relation `∏[aᵢ, bᵢ]∏cⱼ = 1` for an orientation of `Σ`; it is a case of this one. By hand the `cⱼ` all turn the same way, by their classes in `H₁(Σ*)`, and each `M` with a marking has markings of both kinds, exchanged by a homeomorphism of `Σ*` that reverses the orientation |"
+  }
+ ],
+ "lean_edits_note": "Docstring only, optional; compiled with them.",
+ "sha256": {
+  "HolonomyPrinted.lean before": "807ab3b07637aa0687fd7ffaaea47e23d964af500792be11b4bff49d9aac2999",
+  "HolonomyPrinted.lean after lean_edits": "8793091677a8fe361feebe48faeac414f95a03bc057013d49683c3b9d5dffbeb"
+ },
+ "report_edits": [],
+ "text_findings": [
+  "BTZ_1.tex l.1154: false if read without the notations of l.1124 (E/Λ, Λ a spacelike lattice, g = 1, s = 0: ρ_L is trivial). It should repeat Cauchy-maximal, 2g-2+s > 0 and « marked ».",
+  "BTZ_1.tex l.1133: ρ_L and τ are defined on π₁(Σ), and τ has values in E₀; read π₁(Σ*) and E, the vector space. On π₁(Σ) the c_i are trivial and no ρ_L(c_i) is parabolic. The same π₁(Σ) at l.1149.",
+  "BTZ_1.tex l.1131-1132: that the c_j are loops around the BTZ lines of M is used at l.1150 and is said nowhere.",
+  "BTZ_1.tex l.1166-1168 (btzprop:mr_mr, not this row): l.1139 fixes no orientation, so, up to Isom₀(E), admissible representations fall in two classes exchanged by a reflection, one for each direction of the c_j. For (g,s) = (0,3) the tangent bundle of the Teichmüller space is a point and there are two classes (a parabolic and its inverse are not conjugate in PSL₂(R)). As printed, with conjugation by Isom₀, the identification is false by hand; one direction of the c_j has to be fixed, or conjugation allowed by the isometries that reverse the orientation. No effect on l.1154."
+ ],
+ "consumers": {
+  "T-btz-headline-repr": "Add to « TO KEEP IN MIND »: (4) the orientation: l.1139 does not fix it, and up to Isom₀ the admissible representations are two copies of T T_{g,s}; either fix the direction of the c_j (ρ(c_j) conjugate to btzHol 0 (2π), not to its inverse) in M_{g,s}(E₀) and in the admissible representations, or identify the two.",
+  "T-btz-hol-map": "Admissibility is isAdmissible_holonomy_of_isCauchyCompact. If one direction of the c_j is taken, holonomy_isLoopAround gives the class of ρ(c_j).",
+  "T-btz-surjective": "State it with Marking, both directions: with IsBTZLoop, one direction only, it is false for half of the admissible representations.",
+  "T-btz-headline": "hol_injective_marked asks IsBTZLoop for c_j, one direction; its proof uses this only for sing not empty, so hol_injective serves Marking as it is."
+ },
+ "scope": "The closer's files only; other untracked files belong to other targets.",
+ "further_round_needed": false,
+ "further_round_reason": "No Lean written; the edits are prose. Only the mechanical recompilation of the corollary after CuspCauchy graduates."
+}

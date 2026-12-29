@@ -1,0 +1,177 @@
+{
+ "target": "T-btz-cusp-cauchy",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "scope_of_this_round": "The Lean written by AUDIT-1 of this target (CuspCauchy.lean, SmoothCauchy.lean) and by AUDIT-2 of T-btz-egezero-add-param (EGeZeroAddParam.lean); the DEC row for l.227.",
+ "summary": "The new Lean says what its docstrings say, with no hidden hypothesis and no vacuous clause; the hypotheses of the strong theorem hold together on E_α ⊔ E₀ (compiled). Four corrections of prose. The DEC row is delegable; it is rewritten, because it did not say which form each row takes, left open a weak-to-strong statement that is not proved, and passed too quickly over the cones of l.568.",
+ "labels": [
+  {
+   "label": "btzprop:abs_max",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, no row certified here."
+  },
+  {
+   "label": "btzcor:abs_max",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, no row certified here."
+  },
+  {
+   "label": "btzprop:reg_complete",
+   "row_verdict": "partial",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, no row certified here."
+  }
+ ],
+ "new_lean_checked": {
+  "exists_star, last clause": "At each singular point y of S', S' is Σ on a neighbourhood of y in O. Not vacuous: O has massive points, one is on S' in the instance. It serves isSmoothCauchyComplete_reg and any other condition on the germ of Σ.",
+  "IsSmoothCauchySurface.isC1SpacelikeCauchy": "M Hausdorff, connected, types {0}, Σ compact; no global hyperbolicity, no maximality. Conclusion: the four fields of GX.E0Class.IsC1SpacelikeCauchy. The docstring says connected and compact. The two uses compile (AUDIT-1's compiled_probe, rerun on the renamed copies).",
+  "IsCauchyCompact.weak": "Right; the goal is EGeZeroAbsMax.IsCauchyCompact, the homonym.",
+  "isMetricallyComplete_slice": "Right; its docstring left out a ≠ 2π, M globally hyperbolic and « smooth space-like »: lean_edits.",
+  "exists_instance_e0": "All the hypotheses of isCauchyComplete_reg_e0 for one M, C, S; Σ meets the BTZ line; reg(M) Cauchy-complete by the theorem itself. Not Cauchy-compact, as disclosed.",
+  "SmoothCauchy: definitions": "IsSmoothCauchyCompact, IsSmoothCauchyComplete: l.227 with IsSurface ∞, one Σ for all clauses. At a regular point IsSurface adds nothing (isSurface_iff), so the added clause is about the singular points only.",
+  "SmoothCauchy.isSmoothCauchyComplete_reg": "Strong hypothesis, strong conclusion. It is not « weak hypothesis, strong conclusion », and the header did not say so: lean_edits. The spears are a hypothesis, as in exists_star.",
+  "SmoothCauchy.isSmoothCauchyComplete_iff_of_sing_eq_empty": "Right; used for reg(M), M an E₀-manifold.",
+  "SmoothCauchy.isGraphIn_of_isSpearMap": "The hypotheses are the conclusions of add_BTZ_param, clause by clause (IsSpearMap, IsGraph, ContinuousOn, τ > v + 2R).",
+  "SmoothCauchy.isSpacelikeAt_iff": "Right, for n : ℕ∞.",
+  "EGeZeroAddParam.add_BTZ_param, new clause": "φ(q) regular in E₀ implies q regular in M. The docstring says « the points of S off Δ »: the same, since the points of S that φ sends to the axis are singular and connected to p in S, so in Δ. It closes the case of a massive point on the rim r = R.",
+  "EGeZeroAddParam.add_BTZ_param_spacelike": "Σ smooth and space-like at the regular points only; τ_Σ > 0 and continuous on the closed disc, C^∞ for z ≠ 0, rim included; shaft. As its docstring says. exists_nonsmooth_center shows that the centre has to be left out.",
+  "docstrings of EGeZeroAddParam after the two audits": "Consistent with each other and with the text: l.673, l.723–726, l.728–738, l.728–729, l.742 checked. « Space-like is not needed » is for Σ smooth in M, « is needed » for Σ smooth off the axis only: no contradiction. The surface r = H(1 − τ) recomputed: right."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "copies under the graduation rules, in a scratch library that links the compiled GX; taskset -c 0-3 lean -DwarningAsError=true, in the order CuspCauchy, EGeZeroAddParam, SmoothCauchy; no message; again for CuspCauchy and SmoothCauchy with lean_edits",
+  "axioms_checked": "19 declarations, all the new ones and the main theorems",
+  "renaming": "only the two imports of SmoothCauchy.lean change",
+  "headers_end_at_characters": {
+   "CuspCauchy": 6149,
+   "SmoothCauchy": 2301,
+   "EGeZeroAddParam": 5348
+  }
+ },
+ "scope": {
+  "ok": true,
+  "notes": "The scaffold files are those of the audits' edits: each new string is there once, and SmoothCauchy.lean is AUDIT-1's text but for the two imports. Other files in git status belong to other active targets."
+ },
+ "compiled_probe": {
+  "smooth_instance": "The proof of GX.CuspCauchy.exists_instance with, in addition, IsSurface ∞ Σ (EGeZeroAddParam.slice_at on each side): for α > 0, α ≠ 2π, E_α ⊔ E₀ meets all the hypotheses of isSmoothCauchyComplete_reg at once; D and reg_{>0} are IsSmoothCauchyComplete, and reg_{>0} has a singular point, so the strong clause is not empty. Standard axioms. A check, not proposed for the library."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean:52; lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean:24",
+   "what": "« Space-like has no sense there »: l.568 defines a cone at a singular point, so a sense can be given, and it is stronger, by hand (surface in the DEC row, (c)).",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean:20",
+   "what": "« reg_{>0}(M) is Cauchy-complete in the strong sense », without the strong hypothesis on M.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean, docstring of isMetricallyComplete_slice",
+   "what": "Three hypotheses are not said.",
+   "fix": "lean_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, master_text 8_dec_row",
+   "what": "(1) No assignment of the forms to the rows; « a row whose conclusion has no singular point may use it » does not say that weak ⇒ strong is not proved, so that l.1078 and l.1566 need the strong form on both sides. (2) The sense of « spacelike » by l.568 is named but not said to be strictly stronger, nor how a row is protected from it. (3) l.1274, which uses DEC-364 (b), is missing. (4) OQ-142 is said not needed; it is (e) that has no object, (f) is about maximality.",
+   "fix": "dec_row_text"
+  },
+  {
+   "severity": "minor",
+   "where": "REPORT.json of the two targets",
+   "what": "The report_edits are not applied yet, and AUDIT-2 of T-btz-egezero-add-param gives a sha256 of the file without AUDIT-1's edits: the file is 24a4c119….",
+   "fix": "apply them, with the sha256 below"
+  },
+  {
+   "severity": "minor",
+   "where": "6_roadmap of the two audits of T-btz-egezero-add-param",
+   "what": "Both change the title of that target, on overlapping strings: the second does not apply after the first.",
+   "fix": "apply that of AUDIT-2 only, which also says that Σ is space-like off the centre"
+  }
+ ],
+ "reading_of_l227": {
+  "own_reading": "M is a smooth 3-manifold (l.395); Σ is a smooth embedded surface of it, met once by each inextendible causal curve, its tangent planes space-like where the metric is defined; complete for the length of the induced metric, singular points included. L.227 says nothing for them, l.273 only that the notions « still make sense ».",
+  "form_of_record": {
+   "l.1078": "strong on both sides, and Σ* = Σ near the massive points",
+   "l.1083": "weak hypothesis; the two forms agree in the conclusion",
+   "l.1153": "weak hypothesis",
+   "l.1566": "strong on both sides, and Σ* = Σ near the massive points",
+   "l.1582": "strong in the three items"
+  },
+  "strong_conclusion_weak_hypothesis": "Good where it is free (l.1083, l.1153). For l.1078 and l.1566 it is a stronger theorem than the printed one, and is not proved.",
+  "delegable": "Yes. It is a definition where the text has none, the forms are both defined and compared (DEC-213, « conceptual distinctions »), as in DEC-351, DEC-358 and DEC-359. With (b) and (c), an answer of the author changes the wording of a row and leaves no gap in l.1078, l.1083, l.1153 and l.1566. For l.1582, not written yet, the proof has to keep the same care."
+ },
+ "lean_edits": [
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "« Space-like » has no sense there, the metric being undefined, but « smooth » has one, `M` being a smooth 3-manifold (l.395).",
+   "new": "L.227 does not define « space-like » there, the metric being undefined, but « smooth » has a sense, `M` being a smooth 3-manifold (l.395)."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean",
+   "old": "/-- The slice `t = 0` of a model `𝔼_a` embedded in `M` is complete, if it is a Cauchy surface of `M`. -/",
+   "new": "/-- The slice `t = 0` of a model `𝔼_a`, `a ≠ 2π`, embedded in a globally hyperbolic `M` is complete, if it is a smooth space-like Cauchy surface of `M`. -/"
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean",
+   "old": "`Σ*` is smooth at its massive points if `Σ` is; `reg_{>0}(M)` is Cauchy-complete in the strong sense.",
+   "new": "`Σ*` is smooth at its massive points if `Σ` is; so `reg_{>0}(M)` is Cauchy-complete in the strong sense if `M` is\n  Cauchy-complete or Cauchy-compact in the strong sense, the spears being given."
+  },
+  {
+   "file": "lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean",
+   "old": "« Space-like » is asked at the regular points only, the metric being undefined at the others.",
+   "new": "« Space-like » is asked at the regular points only, the metric being undefined at the others. With the closed cones of l.568 one could ask that the tangent\nplane at a singular point meets the cone at `0` only. This is more (by hand): in `𝔼_α`, `α ≠ 2π`, `t = k x/(1 + r²)`, `x = r cos θ`, `k = min(1, α/2π)`, is a\nsmooth Cauchy surface, space-like for `r > 0`, whose tangent plane at `r = 0` contains a limit of light-like vectors. `Σ*` is `Σ` near its massive\npoints (last clause of `GX.CuspCauchy.exists_star`), so what is asked of `Σ` there passes to `Σ*`."
+  }
+ ],
+ "report_edits": [
+  {
+   "file": "lean-gx/campaign/T-btz-cusp-cauchy/REPORT.json",
+   "note": "after AUDIT-1's report_edits",
+   "old": "05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833",
+   "new": "f10045b4eaa80b0c03dde9bde9bade8984a9dd3dc3a8df93525005ee40fccf43"
+  },
+  {
+   "file": "lean-gx/campaign/T-btz-egezero-add-param/REPORT.json",
+   "note": "after AUDIT-2's report_edits",
+   "old": "8b9127411dcc1eba1f0e2e31cc2c2de11d3bde194d6acee732dcfe954bf4eec6",
+   "new": "24a4c119a5a41c19c0c0363df294d5b687e9f47fe0a11a2d13bbbe4fb48ebc23"
+  }
+ ],
+ "dec_row_text": "| DEC-NNN | DATE | btz, introduction, « Cauchy-compact (resp. Cauchy-complete) if there exists a smooth spacelike Cauchy-surface Σ in M which is compact (resp. metrically complete) » (l.227), said of an E_{≥0}-manifold, wherever a row of papers/btz says it (l.273: it « still makes sense »); after T-btz-cusp-cauchy (GX/BTZ/CuspCauchy.lean, GX/BTZ/SmoothCauchy.lean); DEC-31, DEC-107, DEC-119, DEC-351, DEC-358 and DEC-364 are kept. (a) « Smooth ». L.227 is written for E-manifolds, with no singular point; l.395 says that an E_{≥0}-manifold is a smooth 3-manifold: facts. The choice, definitional, is that Σ is a C^∞ surface of this 3-manifold (DEC-351 (b)), at the singular points of M too: GX.EGeZeroAddParam.IsSurface, near each point the zero set, in the coordinates (t, r e^{iθ}) of a chart into a model, of a C^∞ function whose differential is not 0. The definitions of record are GX.SmoothCauchy.IsSmoothCauchyCompact and IsSmoothCauchyComplete. The other side, the weak form: nothing is asked at the singular points (GX.CuspCauchy.IsCauchyCompact, IsCauchyComplete). The strong form implies it, and they are the same when M has no singular point, so for reg(M), M an E₀-manifold (isSmoothCauchyComplete_iff_of_sing_eq_empty). (b) How the rows use them. Where the word is in the hypothesis only, or where the conclusion is about a manifold with no singular point, the weak form is taken for the hypothesis: the statement is then stronger than the printed one (btzcor:abs_max, l.1083; btzprop:holonomy_globally_hyperbolic_cauchy_compact, l.1153). Where the conclusion is about a manifold that can have singular points, the strong form is taken in the hypothesis and in the conclusion: this is the printed statement (btzprop:abs_max, l.1078; btzprop:reg_complete, l.1566; btzthm:BTZ_Cauchy-completness, l.1582, and its copy l.339, in the three items). The weak form in the hypothesis with the strong one in the conclusion would be more than printed; it needs Σ to be made smooth near its massive points, and is not proved. The step Σ → Σ* of l.1091 is a theorem from strong to strong and from weak to weak (GX.SmoothCauchy.isSmoothCauchyComplete_reg, GX.CuspCauchy.isCauchyComplete_reg), the spears being given. (c) « Spacelike (all tangent vectors are spacelike) ». At a regular point, for the metric of a flat chart: each non-zero vector of the kernel of the differential is space-like. At a singular point the metric is not defined (l.271, « a priori singular at r = 0 »), l.227 says nothing for it, and nothing is asked. The other side: l.568 takes for the cone above a singular point the union of the limits of the cones, and one can ask that the tangent plane there meets this closed cone at 0 only. This is more, by hand: in E_α, α ≠ 2π, the surface t = k x/(1 + r²), x = r cos θ, k = min(1, α/2π), is a smooth Cauchy surface, space-like for r > 0, and its tangent plane at r = 0 has a vector that is a limit of light-like ones. So that no row depends on this, a row whose conclusion is about a manifold with massive points also says that the surface obtained is the given one near each of them (last clause of GX.CuspCauchy.exists_star, for l.1078 and l.1566): any condition on the germ of Σ at these points then passes from the hypothesis to the conclusion. At a BTZ point only l.1582 has a conclusion; the caps are τ = constant there, which is space-like in this sense too, by hand. (d) « Metrically complete ». The induced metric is defined on Σ less its singular points, which are kept as points of Σ; the length of a path of Σ is the integral over its regular times, a singular time counting for 0, and the distance is the infimum, for paths that are Lipschitz in the flat charts at their regular times. It is DEC-31 and DEC-119, the author's, given in gx, carried here to the massive points. The other sides: piecewise smooth paths, by hand the same distance; the distance of Σ less its singular points, for which, by hand, no Σ with a singular point would be complete, not even a compact one; the topology of the distance compared with that of M, a clause of DEC-119 and of Causal.Flat.IsCauchyComplete, here a theorem (GX.CuspCauchy.continuous_len). A compact Σ is complete, a theorem (IsSmoothCauchySurface.isMetricallyComplete). (e) « Cauchy-surface »: a set met exactly once by each inextensible causal curve. That it is a topological hypersurface (l.224) follows from (a) for the strong form. M is globally hyperbolic in the sense of DEC-358, said apart. (f) The older senses. DEC-107 reads « Cauchy-compact » as C¹, among readings of gx: for a connected E₀-manifold it follows from l.227, in the weak form too, a theorem (GX.CuspCauchy.IsSmoothCauchySurface.isC1SpacelikeCauchy); the converse is not claimed. The rows of papers/btz are stated with l.227, and those of gx keep DEC-107. DEC-364 (b), any compact Cauchy surface, is weaker than all of these and stays for the hypotheses of l.1048 and l.1274. For Cauchy-compact all these forms are equivalent if l.227 and l.567 are granted (each globally hyperbolic M has a smooth spacelike Cauchy surface, and all are compact if one is), which the strict library does not have; for Cauchy-complete this argument says nothing. (g) Not ruled: the existence of such a surface (l.227, l.567, cited there); OQ-142 (e), the C¹ and Lipschitz forms of the older theorems, which has no object for a row stated with l.227, and OQ-142 (f); that M is connected, which l.1083 does not say; no row is certified by this one | AUTHOR | delegated (DEC-213, widened by the author on 2026-11-28; .claude/skills/atlas-team/SKILL.md): decided by Claude on definitional grounds; the author may reverse it by a later DEC row (session DATE) |",
+ "master_text": {
+  "note": "dec_row_text replaces 8_dec_row of AUDIT-1. The rest of AUDIT-1's master_text stands: each old string is in its hub file once. The pair below is on the text that AUDIT-1's 6_roadmap adds for l.1078; apply it after.",
+  "6_roadmap": [
+   {
+    "file": "roadmap/roadmap.toml",
+    "old": "Σ smooth at its massive points too (l.395), or GX.CuspCauchy.isCauchyComplete_reg if nothing is asked there;",
+    "new": "Σ smooth at its massive points too (l.395), in the hypothesis and in the conclusion; say also that Σ* is Σ near each massive point (last clause of GX.CuspCauchy.exists_star), so that the row holds for any sense of « space-like » there (DEC-NNN (c));"
+   }
+  ]
+ },
+ "sha256": {
+  "before": {
+   "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean": "05964602f8516c8dffe72b0f8b41685ee9f8c32bc678131f05264265fd041833",
+   "lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean": "9cae9319afa3a144c2e0886f67a779e4339160a031a067f628d7be789a864ce5"
+  },
+  "after": {
+   "lean-gx/scaffold/GXScaffold/BTZ/CuspCauchy.lean": "f10045b4eaa80b0c03dde9bde9bade8984a9dd3dc3a8df93525005ee40fccf43",
+   "lean-gx/scaffold/GXScaffold/BTZ/SmoothCauchy.lean": "49f8abe5551f3e9a7e5d57185cc6c966fa243a03cf765d50a5b9d7161e98c03e"
+  },
+  "unchanged": {
+   "lean-gx/scaffold/GXScaffold/BTZ/EGeZeroAddParam.lean": "24a4c119a5a41c19c0c0363df294d5b687e9f47fe0a11a2d13bbbe4fb48ebc23"
+  }
+ },
+ "further_round_needed": false,
+ "further_round_reason": "The lean_edits change docstrings only; no new Lean."
+}
