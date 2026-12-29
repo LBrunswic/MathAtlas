@@ -3606,3 +3606,11 @@ One entry per iteration, appended by the loop (`.claude/skills/atlas-team/SKILL.
 - waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
 - gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
 - commits: 58f7d5e8
+
+## 2026-12-29 19:42 · wave of 2 · T-bbs-ads-wedge-chart, T-bbs-ads-tachyon-cut
+- the glued V is a singular AdS spacetime with one Misner line, space-like of degree 0; the glued W has two lines, extreme BTZ-like past and future (DEC-372); the third construction of a tachyon, cut along L₁⁺ and glued back, and its criterion, right as printed when positive is read on the gluing map and reversed on the factor of ρ(γ₀), a fact added to OQ-179 (DEC-373). Both rulings delegated, two readers each; the sign derived blind by the second.
+- no row closes: btz 45 of 53, bbs 55 of 68.
+- started: T-bbs-ads-photon-cut (l.1443–1447, l.1276–1278), T-bbs-ads-general-line (new: the theorems of § 3.7 for every space-like c).
+- waiting on the author: OQ-179, OQ-187, OQ-202, OQ-211, OQ-212, OQ-216, OQ-220 to OQ-224.
+- gates: lean-gx ✓, registers ✓, roadmap ✓, atlas ✓, restate ✓; hub: roadmap: hub gate no new red;
+- commits: efeb6b23
