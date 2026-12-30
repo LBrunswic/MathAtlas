@@ -2161,4 +2161,6 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - new question: OQ-225 (the example of l.1313–1316). OQ-202 has one more use.
 - closed statements: ett 108 of 136, the others unchanged
 - asked of the author: the questions are now in the notes for the author at the end of each chapter; OQ-202 first
-- next: the structure of the course (order of Part II, headings), Chapter 9 with the ideal points, then the hub gate and the push
+- the structure: two parts, concrete spacetimes before cone fields; read again by a second reader. First complete version, 109 pages.
+- hub gate: green at 2c3f9567, no exception, pushed.
+- next: the author's reading; his answers to OQ-202, OQ-225, OQ-218 first
