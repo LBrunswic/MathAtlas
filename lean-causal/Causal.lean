@@ -316,6 +316,7 @@ import Causal.Model.EAlphaContinuation
 import Causal.Model.EAlphaGX
 import Causal.Model.EAlphaCurves
 import Causal.Model.EAlphaPlain
+import Causal.Model.Transport
 import Causal.SFATransfer
 import Causal.Port.SFALocalE0
 import Causal.Port.MeasuresE0
@@ -416,7 +417,11 @@ import Causal.CauchySeparation
 import Causal.TimelikeHomotopy
 import Causal.ChronalNeighbourConjoined
 import Causal.Model.E0ChronalNeighbour
+import Causal.Transport
 import Causal.GluingCausality
+import Causal.Transport.PlainNotLocal
+import Causal.Transport.Circle
+import Causal.Transport.Amalgam
 import Causal.PlainnessModels
 import Causal.Ers464WithoutArc
 import Causal.DiamondConfinement

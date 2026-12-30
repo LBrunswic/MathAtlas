@@ -1,0 +1,117 @@
+{
+ "target": "T-abs-transport-of-causality",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/Transport.lean",
+  "scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+  "scaffold/CausalScaffold/Transport/Minkowski.lean",
+  "campaign/T-abs-transport-of-causality/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "labels_note": "No row is closed or marked. The (G,X) theorem of the library is the formalization of record of its ETT row; that row is untouched.",
+ "theorems": [
+  {
+   "question": "1, general form",
+   "status": "proved",
+   "decls": [
+    "Causal.existsUnique_causality_of_isLocalHomeomorph",
+    "Causal.exists_localIsomorphism_iff",
+    "Causal.LocalIsomorphism.exists_deck",
+    "Causal.LocalIsomorphism.eq_of_surjective"
+   ],
+   "separation": "none",
+   "note": "the condition on the fibres is also necessary; uniqueness does not use it"
+  },
+  {
+   "question": "1, quotient",
+   "status": "proved",
+   "decls": [
+    "Causal.existsUnique_causality_quotient",
+    "Causal.existsUnique_causality_quotient_of_strongMorphism"
+   ],
+   "separation": "none"
+  },
+  {
+   "question": "2, (G,X)",
+   "status": "proved",
+   "decls": [
+    "Causal.existsUnique_causality_GX_of_strongMorphism",
+    "Causal.existsUnique_causality_GX_atlas"
+   ],
+   "separation": "none",
+   "note": "no CausallyArcConnected"
+  },
+  {
+   "question": "3, plainness",
+   "status": "FALSE without T1; proved on T1 spaces",
+   "decls": [
+    "Causal.Causality.causallyPlain_of_forall_chartIso",
+    "Causal.Causality.causallyPlain_of_forall_plainAround_of_pushUp",
+    "CausalScaffold.Transport.PlainNotLocal.not_causallyPlain_of_forall_chartIso"
+   ],
+   "separation": "T1"
+  },
+  {
+   "question": "3, push-up",
+   "status": "proved",
+   "decls": [
+    "Causal.Causality.pushUp_of_forall_chartIso"
+   ],
+   "separation": "T1, as dispatched"
+  },
+  {
+   "question": "3, Minkowski",
+   "status": "proved",
+   "decls": [
+    "CausalScaffold.Transport.flat_exists_causality_plain_pushUp",
+    "CausalScaffold.Transport.flatCausality_causallyPlain",
+    "CausalScaffold.Transport.minkowski_quotient_exists_causality_plain_pushUp"
+   ],
+   "separation": "T1 on the manifold; proved for the quotient"
+  }
+ ],
+ "findings": [
+  "Question (3) as dispatched is false for plainness: 'M is causally plain, and has push-up if points are closed' needs 'points are closed' for both. Counterexample: a T0 space with five points p, z, b, v, w (CausalScaffold.Transport.PlainNotLocal). M minus w and M minus v are open, cover M and are causally plain; in M, v <= b << z, {z} is open and in J+(v), and I+(v) is empty.",
+  "T1 is used in one place: local push-up gives push-up. With push-up assumed, plainness is local with no separation axiom (causallyPlain_of_forall_plainAround_of_pushUp).",
+  "In (1) the condition on the fibres is equivalent to the existence of a causality on M (exists_localIsomorphism_iff)."
+ ],
+ "questions": [],
+ "extra_decls": [
+  "Causal.existsUnique_causality_of_charts",
+  "Causal.existsUnique_causality_of_mem_gxGroupoid",
+  "Causal.Causality.eq_of_agreeOn_nhds",
+  "Causal.ChartIso.exists_agreeOn",
+  "Causal.ChartIso.causallyPlainOn",
+  "Causal.Causality.causallyPlainAround_of_chartIso",
+  "Causal.LocalIsomorphism.exists_section",
+  "Causal.localIsomorphism_of_sections",
+  "Causal.chartIso_smul",
+  "Causal.isLocalHomeomorph_quotientMk",
+  "Causal.t1Space_of_isLocalHomeomorph",
+  "Causal.LocalIsomorphism.causallyPlain",
+  "Causal.LocalIsomorphism.pushUp",
+  "CausalScaffold.Transport.PlainNotLocal.exists_chartIso_of_plainAround"
+ ],
+ "probe": "Z acting on the timelike line by translations satisfies the hypotheses of (1): the circle has one and only one causality, it is causally plain with push-up, and x << x for every x (Probe.circle, circle_plain, circle_vicious). The library's (G,X) theorem follows from (2) in one term.",
+ "kb_proposals": [
+  {
+   "id": "0428",
+   "kind": "pattern",
+   "title": "A causality from an atlas: any family of charts whose transitions are local isomorphisms of causalities",
+   "body": "Causal.existsUnique_causality_of_charts: charts e i in spaces X i with causalities D i, sources covering M, near each point of an overlap an isomorphism psi with psi (e i z) = e j z: one and only one causality on M. No arc-connectedness (the gluing field gives absolute minimality on every open set), no separation. Quotients, (G,X)-manifolds and the maximal atlas are the cases psi = a deck isomorphism, an element of G, an element of G. A LocalIsomorphism is the same as local sections that are ChartIso (LocalIsomorphism.exists_section, localIsomorphism_of_sections): work with sections, not with the images U = phi(V'). Plainness is local on T1 spaces only: a T0 space with five points covered by two plain open sets is not plain; T1 serves push-up and nothing else."
+  }
+ ],
+ "proposed_change_to_strict_files": [
+  "Yes: Causal.existsUnique_gluedCausality_GX (GluingCausality.lean:205) should become a corollary. Edit: graduate Transport.lean (it does not import GluingCausality; no cycle), import it in GluingCausality, rename the argument hD to _hD and replace the proof by existsUnique_causality_GX_of_strongMorphism D hG. The statement does not change. Checked as an example at the end of Probe.lean; the edit itself was not made or built.",
+  "Alternative, longer: remove hD from the statement. Its only caller in the library is existsUnique_gluedCausality_GX'. The ledger row then reads a stronger theorem, and its curation has to say that causal arc-connectedness is not used.",
+  "The same hypothesis is redundant in GXStructure.lean: in existsUnique_causality_GX and chartIso_of_mem_maximalAtlas hD is read only through hD.absolutelyMinimalOn_all, which D.absolutelyMinimalOn replaces; existsUnique_causality_GX_maximal only passes it on. By reading, not by building: ha and hb of existsUnique_causality_singularGX (GXSingular.lean:250-251) and of its DEC-25 form (GXSingularDEC25.lean:529, 591-592) are used in the same way at those lines. Callers to edit: GXStructure, GluingGeneric/GX, Flat/IsomCausal, GXSingularDEC25, Remarks/MassADEC25 and the callers of the singular forms."
+ ],
+ "notes": "The general theorems are in the namespace Causal, the counterexample and the Minkowski instance in CausalScaffold.Transport (to rename at graduation). For the lecture notes: state (3) with 'points are closed' for both conclusions."
+}

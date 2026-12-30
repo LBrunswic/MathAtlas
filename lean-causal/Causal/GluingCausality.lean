@@ -1,6 +1,7 @@
 import Causal.GluingGeneric.GX
 import Causal.GluingGeneric.Pullback
 import Causal.DeuxPushup
+import Causal.Transport
 
 /-!
 # `defi:causalite` read with gluing (DEC-167): glued causalities, and four rows re-read
@@ -97,7 +98,7 @@ ETT causality is absolutely minimal; precausality without gluing stays the under
 |---|---|
 | `defi:causalite`, sheaf clause | ✓ carried, read with gluing (DEC-167) in the hereditary form (`CoverGluing`, DEC-308) |
 | `M` second countable Hausdorff (`def:category_topological_spacetimes`) | ⚠ weakened: not used, except `T1` for plainness ⇒ push-up; the counterexamples live on `ℝ` |
-| prop:GX: `X` causally arc-connected | ✓ carried |
+| prop:GX: `X` causally arc-connected | ✓ carried, and not used: `Causal.existsUnique_causality_GX_of_strongMorphism` (`Causal.Transport`) does without |
 | prop:GX: `X` Baire; `(G,X)` analytic | ⚠ weakened: not used (as in `Causal.GXStructure`, OQ-10) |
 | prop:GX: `G` acts by morphisms | ✓ carried, strong morphisms (DEC-12) |
 | prop:GX: `(M,𝒜)` a `(G,X)`-manifold, « every chart of `𝒜` » | ✓ carried, `𝒜` the maximal atlas (DEC-16) |
@@ -201,13 +202,13 @@ variable {M : Type u} {X : Type v} [TopologicalSpace M] [TopologicalSpace X]
 /-- **`prop:GX_espace_temps_topo`, under gluing (DEC-167), uniqueness as printed.** A
 `(G,X)`-manifold modelled on a causally arc-connected `X` on which `G` acts by strong morphisms
 carries exactly one glued causality for which every chart of the maximal atlas is an isomorphism.
--/
-theorem existsUnique_gluedCausality_GX (D : Causality X) (hD : D.CausallyArcConnected)
+The hypothesis of the paper on `X`, causally arc-connected, is kept and not used
+(`Causal.existsUnique_causality_GX_of_strongMorphism`). -/
+theorem existsUnique_gluedCausality_GX (D : Causality X) (_hD : D.CausallyArcConnected)
     (hG : ∀ g : G, StrongMorphism D D fun p => g • p) :
     ∃! C : GluedCausality M,
-      ∀ e ∈ (gxGroupoid G X).maximalAtlas M, ChartIso C D e := by
-  obtain ⟨C, hC, -, huniq⟩ := existsUnique_causality_GX_maximal (M := M) (G := G) D hD hG
-  exact ⟨C, hC, fun C' hC' => huniq _ hC' C'.absolutelyMinimal⟩
+      ∀ e ∈ (gxGroupoid G X).maximalAtlas M, ChartIso C D e :=
+  existsUnique_causality_GX_of_strongMorphism D hG
 
 /-- The same, the model a glued causality (the paper's "`X` a topological spacetime"). -/
 theorem existsUnique_gluedCausality_GX' (D : GluedCausality X)

@@ -1,0 +1,296 @@
+{
+ "target": "T-abs-transport-of-causality",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Every statement is right and says at least its assertion of the corollary « Transport ». No major finding. Added by the auditor: push-up from push-up of the pieces, the circle of the probe as a permanent instance, the uniqueness of the causality of an amalgam (assertion (4), new in the notes), the edit of GluingCausality.",
+ "labels": [],
+ "corollary_transport": {
+  "(1) coverings": {
+   "lean": "Causal.existsUnique_gluedCausality_localIsomorphism (strict, already named in the notes)",
+   "says_it": true,
+   "note": "φ need not be onto, as in the notes."
+  },
+  "(2) quotients": {
+   "lean": "Causal.existsUnique_causality_quotient",
+   "says_it": true,
+   "note": "Γ acts by homeomorphisms (ContinuousConstSMul, no topology on Γ), x ≤_U y iff γx ≤_{γU} γy and the same for ≪: « by isomorphisms ». The condition on O is word for word that of the notes and contains freeness. The space is MulAction.orbitRel.Quotient Γ N, the topology is the quotient topology (the proof uses isQuotientMap_quotient_mk'), the projection is Quotient.mk. Nothing is asked of its separation, nor said."
+  },
+  "(3) (G,X)-manifolds": {
+   "lean": "Causal.existsUnique_causality_GX_atlas for the charts of the given atlas, Causal.existsUnique_causality_GX_of_strongMorphism for the maximal one",
+   "says_it": true,
+   "note": "The manifold is a ChartedSpace with HasGroupoid for gxGroupoid G X: the changes of charts coincide near each point with an element of G, as in the notes. « G acts by isomorphisms » is there « each g is a strong morphism »; the two are the same for a group of homeomorphisms (Causal.smul_rel_iff, and the definition). The name in the notes, existsUnique_gluedCausality_GX, asks X causally arc-connected, which the corollary does not: replace it."
+  },
+  "names_for_the_notes": [
+   "Causal.existsUnique_gluedCausality_localIsomorphism",
+   "Causal.existsUnique_causality_quotient",
+   "Causal.existsUnique_causality_GX_atlas",
+   "Causal.existsUnique_causality_GX_of_strongMorphism",
+   "Causal.Gluing.existsUnique_isGluingCausality"
+  ],
+  "also": "Proposition « local-determined »: Causal.Causality.eq_of_agreeOn_nhds is its exact form, without the hypotheses of absolute minimality of Causal.eq_of_agreeOn_locally.",
+  "(4) amalgams": {
+   "lean": "Causal.Gluing.exists_isGluingCausality_iff gives existence, and that the hypothesis is necessary. Uniqueness was not in the library: Causal.Gluing.existsUnique_isGluingCausality, new file Causal/Transport/Amalgam.lean, says the whole assertion",
+   "says_it": "with the new name",
+   "note": "This assertion was added to the notes after the dispatch, which speaks of three. f is an isomorphism between open sets: CompatibleAlong, for the two open embeddings of W."
+  }
+ },
+ "checks": {
+  "LocalIsomorphism": "Causal.LocalIsomorphism (strict): a local homeomorphism, each point having an open V on which φ is injective and every open V' ⊆ V has the relations of φ(V'). It is « locally an isomorphism ». exists_section and localIsomorphism_of_sections prove that it is the same as local sections that are ChartIso; read, right.",
+  "ChartIso": "Relations of every open U in the source against those of its image: an isomorphism of the source, with the induced causality, onto the target.",
+  "general_form": "The condition on the fibres is necessary and sufficient (exists_localIsomorphism_iff); uniqueness needs the map onto, and has it.",
+  "counterexample": "Checked by hand. Open sets: b brings p, v brings b, w brings b and z. v ≤ b with v; b ≤ z, p ≤ z, b ≪ z, p ≪ z with w; p ≪ p, z ≪ z. Transitive, I± open ({p}, {z}, {p,z}, {p,b,z} are), each relation is carried by an open set that contains one point, v or w, so it glues. M ∖ {w} and M ∖ {v} are plain. In M, z is in the interior of J+(v) and I+(v) is empty. T0 and not T1, as it must be. So Theorem « local » of the notes needs « the points are closed » in (2); it needs it in (1) too: the vee, Causal.veeCausality (two open sets with push-up, no push-up), and the same five points: v ≤ b ≪ z.",
+  "plainness_without_T1": "causallyPlain_of_forall_plainAround_of_pushUp: right, so closed points serve push-up only.",
+  "layer": "Transport, PlainNotLocal, Circle and GluingCausality reach no model, by their import closures. Minkowski goes to Causal/Model.",
+  "duplication": "eq_of_agreeOn_nhds is eq_of_agreeOn_locally (GXSingularDEC25) without its two hypotheses, which every causality satisfies; kept, the other file being heavier. ChartIso.dual_aux is private and repeats ChartIso.dual (MeasureTransfer, measures). ChartIso.pushUpOn_chartSource is in layer 1 what E0SingularFlat.pushUpOn_of_chartIso and MassiveManifold's pushUpOn are in layer 3; these two could be deleted for it, not done. Causal.Flat.Quotient has the projection as a local isomorphism for flat quotients, with proper actions: a special case.",
+  "docstrings": "Contract present. Lines added: the correspondence with the lecture notes, the instances, the sharpness for push-up.",
+  "ledger": "The names of the row prop:GX_espace_temps_topo are unchanged and still exist."
+ },
+ "decision_gluingcausality": "Agreed, in the short form: existsUnique_gluedCausality_GX becomes a corollary of existsUnique_causality_GX_of_strongMorphism, statement unchanged, the unused hypothesis renamed _hD and said to be unused. Built. The hypothesis is not removed: the row is the printed theorem, and the stronger one has its own name. The redundant hypotheses of GXStructure and of the singular forms are left: they are in marked theorems with many callers, for no gain in the notes.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Transport.lean, docstring",
+   "what": "The correspondence with the corollary of the notes, for which the file is written, is not said.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Transport.lean, section Plain",
+   "what": "Push-up is derived from plainness only; push-up of the pieces is enough on a T1 space, and is what assertion (1) of Theorem « local » gives.",
+   "fix": "edits: pushUp_of_forall_chartIso_of_pushUp, LocalIsomorphism.pushUp_of_pushUp"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-transport-of-causality/Probe.lean",
+   "what": "The only instance with a group that is not trivial, and the time loop, would disappear with the probe.",
+   "fix": "new file Causal/Transport/Circle.lean"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GluingCausality.lean:100",
+   "what": "« causally arc-connected ✓ carried » does not say that it is not used.",
+   "fix": "graduation"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/01-causalities.tex, cor:transport",
+   "what": "\\lean names no theorem for (2), and for (3) one with a hypothesis that the corollary does not have.",
+   "fix": "names_for_the_notes; the master's file"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/01-causalities.tex, cor:transport (4)",
+   "what": "The name in \\lean states existence only; the assertion says one and only one.",
+   "fix": "new file Causal/Transport/Amalgam.lean; Causal.Gluing.existsUnique_isGluingCausality"
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "Causal.ChartIso.pushUpOn_chartSource",
+  "Causal.Causality.pushUp_of_forall_chartIso_of_pushUp",
+  "Causal.LocalIsomorphism.pushUp_of_pushUp",
+  "Causal/Transport/Circle.lean: the closer's probe, renamed, the actions made local instances",
+  "the proof of Causal.existsUnique_gluedCausality_GX (proposed by the closer)",
+  "Causal/Transport/Amalgam.lean: Causal.Gluing.IsGluingCausality.unique, Causal.Gluing.existsUnique_isGluingCausality"
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "/tmp copy at 1e091819: the scaffold and the probe as delivered; then, every list applied, the whole of Causal, warnings as errors, and the axioms of 13 theorems; tools/ladder.py check. Causal/Transport/Amalgam.lean was added after: built, then the whole of Causal again. Not built in the hub."
+ },
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "of open pieces of causalities by local isomorphisms. No statement of a paper is formalized here;\n`Causal.GluingCausality` and `Causal.GXStructure` hold the formalizations of record of `ETT.tex`.\n",
+   "new": "of open pieces of causalities by local isomorphisms. No statement of a paper is marked here;\n`Causal.GluingCausality` and `Causal.GXStructure` hold the formalizations of record of `ETT.tex`.\nThe corollary « Transport » of the lecture notes (`lectures/ett/01-causalities.tex`) is\n`existsUnique_gluedCausality_localIsomorphism` (`Causal.GluingCausality`) for the coverings, and here\n`existsUnique_causality_quotient` for the quotients, `existsUnique_causality_GX_atlas` and\n`existsUnique_causality_GX_of_strongMorphism` for the `(G,X)`-manifolds.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "  isomorphism. The other existence theorems of the file are corollaries.\n",
+   "new": "  isomorphism. The other existence theorems of the file are corollaries. A disjoint union is the\n  case where the charts are the inverses of the inclusions.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "    local with no separation axiom. So `T1` serves push-up only, and plainness through it.\n",
+   "new": "    local with no separation axiom. So `T1` serves push-up only, and plainness through it.\n  - `Causality.pushUp_of_forall_chartIso_of_pushUp`, `LocalIsomorphism.pushUp_of_pushUp`: push-up\n    from push-up of the pieces, with no plainness. Here too `T1` cannot be dropped: the vee,\n    `Causal.veeCausality` (`Causal.PushUpOfMinimalLocal`).\n* **Instances**: `Causal.Transport.Circle` (the timelike line by the integers, a time loop),\n  `Causal.Model.Transport` (Minkowski space).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "end Causality\n\n/-- The image of a `T1` space",
+   "new": "/-- **Push-up from push-up of the pieces**: on a `T1` space, if each point has an open neighbourhood\nisomorphic to an open set of a space whose causality has push-up, `M` has push-up. -/\ntheorem pushUp_of_forall_chartIso_of_pushUp [T1Space M]\n    (h : ∀ x : M, ∃ (X : Type v) (_ : TopologicalSpace X) (D : Causality X)\n      (e : OpenPartialHomeomorph M X), D.PushUp ∧ x ∈ e.source ∧ ChartIso C D e) : C.PushUp :=\n  AbsolutelyMinimal.pushUp_of_locallyPushUp C.absolutelyMinimal fun x => by\n    obtain ⟨X, _, D, e, hD, hx, he⟩ := h x\n    exact ⟨chartSource e, hx, he.pushUpOn_chartSource hD⟩\n\nend Causality\n\n/-- The image of a `T1` space"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "namespace Causality\n\nvariable {C : Causality M}\n\n/-- With push-up,",
+   "new": "/-- An open set isomorphic to an open set of a space with push-up has push-up. -/\ntheorem ChartIso.pushUpOn_chartSource {C : Causality M} {D : Causality X}\n    {e : OpenPartialHomeomorph M X} (h : ChartIso C D e) (hD : D.PushUp) :\n    C.PushUpOn (chartSource e) := fun U hU _ _ _ =>\n  ⟨fun h₁ h₂ => (h U hU _ (C.lt_mem_left h₁) _ (C.le_mem_right h₂)).2.2\n      ((Causality.pushUp_iff.1 hD _).1 ((h U hU _ (C.lt_mem_left h₁) _ (C.lt_mem_right h₁)).2.1 h₁)\n        ((h U hU _ (C.le_mem_left h₂) _ (C.le_mem_right h₂)).1.1 h₂)),\n    fun h₁ h₂ => (h U hU _ (C.le_mem_left h₁) _ (C.lt_mem_right h₂)).2.2\n      ((Causality.pushUp_iff.1 hD _).2 ((h U hU _ (C.le_mem_left h₁) _ (C.le_mem_right h₁)).1.1 h₁)\n        ((h U hU _ (C.lt_mem_left h₂) _ (C.lt_mem_right h₂)).2.1 h₂))⟩\n\nnamespace Causality\n\nvariable {C : Causality M}\n\n/-- With push-up,"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "    (h.causallyPlain hs hC)\n\nend Plain\n",
+   "new": "    (h.causallyPlain hs hC)\n\n/-- **Push-up descends**: the image of a `T1` space with push-up by a surjective local isomorphism\nhas push-up. -/\ntheorem LocalIsomorphism.pushUp_of_pushUp {N : Type v} [TopologicalSpace N] [T1Space N] {π : N → M}\n    {C : Causality N} {D : Causality M} (h : LocalIsomorphism C D π)\n    (hs : Function.Surjective π) (hC : C.PushUp) : D.PushUp := by\n  have := t1Space_of_isLocalHomeomorph h.1 hs\n  refine Causality.pushUp_of_forall_chartIso_of_pushUp fun m => ?_\n  obtain ⟨x, rfl⟩ := hs m\n  obtain ⟨e, hx, -, -, he⟩ := h.exists_section x\n  exact ⟨N, _, C, e, hC, hx, he⟩\n\nend Plain\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "* The file does not import `Causal.GluingCausality`, so that its theorem on `(G,X)`-manifolds can be\n  made a corollary of (2).\n",
+   "new": "* The file does not import `Causal.GluingCausality`, whose theorem on `(G,X)`-manifolds,\n  `existsUnique_gluedCausality_GX`, is a corollary of (2).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "old": "Target `T-abs-transport-of-causality`, question (3). Is a space",
+   "new": "Target `T-abs-transport-of-causality`, question (3), layer 1. No label is marked. Is a space"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "Target `T-abs-transport-of-causality`, the instance of (1), (2) and (3) where",
+   "new": "Target `T-abs-transport-of-causality`. No label is marked. The instance of (1), (2) and (3) where"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "  - **`T1` cannot be dropped from the plainness**: `CausalScaffold.Transport.PlainNotLocal`, a `T0`\n",
+   "new": "  - **`T1` cannot be dropped from the plainness**: `Causal.Transport.PlainNotLocal`, a `T0`\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "old": "(`CausalScaffold.Transport.PlainNotLocal`). -/\n",
+   "new": "(`Causal.Transport.PlainNotLocal`). -/\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "old": "import CausalScaffold.Transport\n",
+   "new": "import Causal.Transport\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "old": "namespace CausalScaffold.Transport.PlainNotLocal\n",
+   "new": "namespace Causal.PlainNotLocal\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "old": "end CausalScaffold.Transport.PlainNotLocal\n",
+   "new": "end Causal.PlainNotLocal\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "import CausalScaffold.Transport\n",
+   "new": "import Causal.Transport\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "which name no model, are in `CausalScaffold.Transport`.\n",
+   "new": "which name no model, are in `Causal.Transport`.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "namespace CausalScaffold.Transport\n",
+   "new": "namespace Causal.Flat\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "end CausalScaffold.Transport\n",
+   "new": "end Causal.Flat\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "old": "open Set TopologicalSpace Topology Causal Causal.Flat\n",
+   "new": "open Set TopologicalSpace Topology\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "old": "open Set TopologicalSpace Topology Causal\n",
+   "new": "open Set TopologicalSpace Topology\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCausality.lean",
+   "old": "import Causal.DeuxPushup\n",
+   "new": "import Causal.DeuxPushup\nimport Causal.Transport\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCausality.lean",
+   "old": "carries exactly one glued causality for which every chart of the maximal atlas is an isomorphism.\n-/\ntheorem existsUnique_gluedCausality_GX (D : Causality X) (hD : D.CausallyArcConnected)",
+   "new": "carries exactly one glued causality for which every chart of the maximal atlas is an isomorphism.\nThe hypothesis of the paper on `X`, causally arc-connected, is kept and not used\n(`Causal.existsUnique_causality_GX_of_strongMorphism`). -/\ntheorem existsUnique_gluedCausality_GX (D : Causality X) (_hD : D.CausallyArcConnected)"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCausality.lean",
+   "old": "      ∀ e ∈ (gxGroupoid G X).maximalAtlas M, ChartIso C D e := by\n  obtain ⟨C, hC, -, huniq⟩ := existsUnique_causality_GX_maximal (M := M) (G := G) D hD hG\n  exact ⟨C, hC, fun C' hC' => huniq _ hC' C'.absolutelyMinimal⟩\n",
+   "new": "      ∀ e ∈ (gxGroupoid G X).maximalAtlas M, ChartIso C D e :=\n  existsUnique_causality_GX_of_strongMorphism D hG\n"
+  },
+  {
+   "file": "lean-causal/Causal/GluingCausality.lean",
+   "old": "| prop:GX: `X` causally arc-connected | ✓ carried |",
+   "new": "| prop:GX: `X` causally arc-connected | ✓ carried, and not used: `Causal.existsUnique_causality_GX_of_strongMorphism` (`Causal.Transport`) does without |"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.GluingCausality\n",
+   "new": "import Causal.Transport\nimport Causal.GluingCausality\nimport Causal.Transport.PlainNotLocal\nimport Causal.Transport.Circle\nimport Causal.Transport.Amalgam\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.EAlphaPlain\n",
+   "new": "import Causal.Model.EAlphaPlain\nimport Causal.Model.Transport\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "inus_eq_Iminus_of_causallyPlainOn`). Causal plainness is local on a T1 space (`causallyPlainOn_iff_forall_plainAround`); nothing marked; 2026-12-23 |\n",
+   "new": "inus_eq_Iminus_of_causallyPlainOn`). Causal plainness is local on a T1 space (`causallyPlainOn_iff_forall_plainAround`); nothing marked; 2026-12-23 |\n| `Causal.Transport`, `.Transport.PlainNotLocal`, `.Transport.Circle`, `.Transport.Amalgam`, `Causal.Model.Transport` | — | ETT programme, layer 1 and its Minkowski instance (T-abs-transport-of-causality), for the lecture notes: one and only one causality on a space with an atlas whose changes of charts are locally isomorphisms (`existsUnique_causality_of_charts`), on a quotient by a group acting freely and discontinuously by isomorphisms (`existsUnique_causality_quotient`), more generally along a surjective local homeomorphism, under a condition on the fibres which is necessary (`exists_localIsomorphism_iff`), and on a `(G,X)`-manifold, with no causal arc-connectedness of `X` (`existsUnique_causality_GX_of_strongMorphism`, `existsUnique_causality_GX_atlas`); and on an amalgam (`Gluing.existsUnique_isGluingCausality`); no separation axiom. On a `T1` space, plainness and push-up come from the pieces (`Causality.causallyPlain_of_forall_chartIso`, `Causality.pushUp_of_forall_chartIso_of_pushUp`) and descend along a surjective local isomorphism; `T1` cannot be dropped from plainness (`not_causallyPlain_of_forall_chartIso`, five points). Instances: the timelike line by the integers, whose points are each in their own future; quotients of Minkowski space (`minkowski_quotient_exists_causality_plain_pushUp`); nothing marked; 2026-12-30 |\n"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0427](entries/0427-from-connected-spacetimes-to-all.md) | pattern | From connected spacetimes to all: pieces with one index, and a set that matches the components |\n",
+   "new": "| [0427](entries/0427-from-connected-spacetimes-to-all.md) | pattern | From connected spacetimes to all: pieces with one index, and a set that matches the components |\n| [0428](entries/0428-a-causality-from-an-atlas.md) | pattern | A causality from an atlas: any family of charts whose changes are local isomorphisms; quotients, `(G,X)`-manifolds and sums are cases |\n"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Transport.lean",
+   "to": "lean-causal/Causal/Transport.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Transport/PlainNotLocal.lean",
+   "to": "lean-causal/Causal/Transport/PlainNotLocal.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Transport/Minkowski.lean",
+   "to": "lean-causal/Causal/Model/Transport.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/Transport/Circle.lean",
+   "content": "import Causal.Transport\n\n/-!\n# The timelike line modulo the integers\n\nTarget `T-abs-transport-of-causality` (layer 1). No label is marked. An instance of the hypotheses of\n`Causal.existsUnique_causality_quotient_of_strongMorphism` with a group that is not trivial: the integers\nact on the timelike line by translations. The quotient is a circle.\n\n* `existsUnique_causality_circle`, `circle_plain`: its causality; it is causally plain and has push-up.\n* **`circle_lt_self`**: every point is in its own chronological future. So the absence of loops, which the\n  line has, does not descend to a quotient, whereas plainness and push-up do.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nopen Set TopologicalSpace Topology\n\nnamespace Causal.TransportCircle\n\n/-- The group of the integers, written multiplicatively. -/\nabbrev Z := Multiplicative ℤ\n\n/-- The integers act on the line by translations. A local instance. -/\n@[reducible] noncomputable def translations : MulAction Z ℝ where\n  smul γ x := ((Multiplicative.toAdd γ : ℤ) : ℝ) + x\n  one_smul x := by change ((0 : ℤ) : ℝ) + x = x; simp\n  mul_smul γ γ' x := by\n    change ((Multiplicative.toAdd γ + Multiplicative.toAdd γ' : ℤ) : ℝ) + x = _ + (_ + x)\n    push_cast; ring\n\nattribute [local instance] translations\n\ntheorem smul_def (γ : Z) (x : ℝ) : γ • x = ((Multiplicative.toAdd γ : ℤ) : ℝ) + x := rfl\n\ntheorem continuousConstSMul : ContinuousConstSMul Z ℝ := ⟨fun γ => by\n  simp only [smul_def]; exact continuous_const.add continuous_id⟩\n\nattribute [local instance] continuousConstSMul\n\n/-- The translations are strong morphisms of the timelike line. -/\ntheorem translation_strongMorphism (γ : Z) : StrongMorphism timelikeLine timelikeLine fun p => γ • p := by\n  have key : ∀ (U V : Opens ℝ), (V : Set ℝ) = (fun p : ℝ => γ • p) ⁻¹' U → ∀ x y,\n      Icc x y ⊆ (V : Set ℝ) → Icc (γ • x) (γ • y) ⊆ (U : Set ℝ) := by\n    intro U V hV x y h t ht\n    have : t - ((Multiplicative.toAdd γ : ℤ) : ℝ) ∈ (V : Set ℝ) := h (by\n      simp only [smul_def, mem_Icc] at ht ⊢; constructor <;> linarith [ht.1, ht.2])\n    rw [hV] at this\n    simpa [smul_def] using this\n  refine ⟨continuous_const_smul γ, isOpenMap_smul γ, ?_, ?_⟩\n  · rintro U V hV x y ⟨hxy, h⟩\n    exact ⟨by simp only [smul_def]; linarith, key U V hV x y h⟩\n  · rintro U V hV x y ⟨hxy, h⟩\n    exact ⟨by simp only [smul_def]; linarith, key U V hV x y h⟩\n\n/-- The action is free and discontinuous. -/\ntheorem translation_disjoint (x : ℝ) : ∃ O : Opens ℝ, x ∈ O ∧\n    ∀ γ : Z, γ ≠ 1 → Disjoint ((γ • ·) '' (O : Set ℝ)) O := by\n  refine ⟨⟨Ioo (x - 1/2) (x + 1/2), isOpen_Ioo⟩, by constructor <;> linarith, fun γ hγ => ?_⟩\n  rw [Set.disjoint_left]\n  rintro _ ⟨y, hy, rfl⟩ hy'\n  set k : ℤ := Multiplicative.toAdd γ with hk\n  have hk0 : k ≠ 0 := fun h => hγ (Multiplicative.toAdd.injective (by rw [← hk, h]; rfl))\n  simp only [smul_def, ← hk, Opens.coe_mk, mem_Ioo] at hy hy'\n  rcases lt_or_gt_of_ne hk0 with h | h\n  · have : (k : ℝ) ≤ -1 := by exact_mod_cast Int.le_sub_one_of_lt h\n    linarith [hy.1, hy.2, hy'.1, hy'.2]\n  · have : (1 : ℝ) ≤ k := by exact_mod_cast h\n    linarith [hy.1, hy.2, hy'.1, hy'.2]\n\n/-- **The circle has one and only one causality** for which the projection of the line is a local isomorphism. -/\ntheorem existsUnique_causality_circle : ∃! D : Causality (MulAction.orbitRel.Quotient Z ℝ),\n    LocalIsomorphism timelikeLine D (Quotient.mk (MulAction.orbitRel Z ℝ)) :=\n  existsUnique_causality_quotient_of_strongMorphism timelikeLine translation_strongMorphism translation_disjoint\n\n/-- It is causally plain, and has push-up. -/\ntheorem circle_plain {D : Causality (MulAction.orbitRel.Quotient Z ℝ)}\n    (hD : LocalIsomorphism timelikeLine D (Quotient.mk (MulAction.orbitRel Z ℝ))) :\n    D.CausallyPlain ∧ D.PushUp :=\n  ⟨hD.causallyPlain Quotient.mk_surjective timelikeLine_causallyPlain,\n    hD.pushUp Quotient.mk_surjective timelikeLine_causallyPlain⟩\n\n/-- **A time loop**: every point of the circle is in its own chronological future. -/\ntheorem circle_lt_self {D : Causality (MulAction.orbitRel.Quotient Z ℝ)}\n    (hD : LocalIsomorphism timelikeLine D (Quotient.mk (MulAction.orbitRel Z ℝ)))\n    (m : MulAction.orbitRel.Quotient Z ℝ) : D.lt ⊤ m m := by\n  obtain ⟨x, rfl⟩ := Quotient.mk_surjective m\n  have hx : timelikeLine.lt ⊤ x (x + 1) := ⟨by linarith, fun _ _ => trivial⟩\n  choose V hxV _ hV using hD.2\n  have hch := (timelikeLine.absolutelyMinimalOn ⊤ (range V) (fun y _ => ⟨V y, ⟨y, rfl⟩, hxV y⟩) ⊤\n    le_rfl x (x + 1)).2 hx\n  have key : ∀ y, Relation.TransGen (fun a b => ∃ O ∈ range V, timelikeLine.lt (⊤ ⊓ O) a b) x y →\n      D.lt ⊤ (Quotient.mk (MulAction.orbitRel Z ℝ) x) (Quotient.mk (MulAction.orbitRel Z ℝ) y) := by\n    have step : ∀ a b, (∃ O ∈ range V, timelikeLine.lt (⊤ ⊓ O) a b) →\n        D.lt ⊤ (Quotient.mk (MulAction.orbitRel Z ℝ) a) (Quotient.mk (MulAction.orbitRel Z ℝ) b) := by\n      rintro a b ⟨_, ⟨y, rfl⟩, h⟩\n      refine D.lt_mono le_top ((hV y (⊤ ⊓ V y) inf_le_right\n        ⟨_, hD.1.isOpenMap _ (⊤ ⊓ V y).isOpen⟩ rfl a ?_ b ?_).2.1 h)\n      · exact timelikeLine.lt_mem_left h\n      · exact timelikeLine.lt_mem_right h\n    intro y h\n    induction h with\n    | single h => exact step _ _ h\n    | tail _ h ih => exact D.lt_trans ih (step _ _ h)\n  have e : Quotient.mk (MulAction.orbitRel Z ℝ) (x + 1) = Quotient.mk (MulAction.orbitRel Z ℝ) x :=\n    Quotient.sound (MulAction.orbitRel_apply.2 ⟨Multiplicative.ofAdd 1, by\n      show ((1 : ℤ) : ℝ) + x = x + 1\n      push_cast; ring⟩)\n  have := key _ hch\n  rwa [e] at this\n\nend Causal.TransportCircle\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0428-a-causality-from-an-atlas.md",
+   "content": "---\nid: 0428\ntitle: \"A causality from an atlas: any family of charts whose changes are local isomorphisms; quotients, (G,X)-manifolds and sums are cases\"\nkind: pattern\ncreated: 2026-12-30\n---\n`Causal.Transport`, `.Transport.PlainNotLocal`, `.Transport.Circle`, `Causal.Model.Transport`.\n\n**One theorem.** `existsUnique_causality_of_charts`: charts `e i` of `M` in spaces `X i` with causalities `D i`, sources that cover `M`, and near each point of an overlap an\nisomorphism `ψ` with `ψ (e i z) = e j z`. One and only one causality on `M` makes every `e i` an isomorphism. No arc-connectedness, the gluing field being enough, and no separation\naxiom. For a quotient `ψ` is an element of the group, for a `(G,X)`-manifold an element of `G`.\n\n**Local isomorphisms by sections.** `LocalIsomorphism C D π` is the same as local sections of `π` that are `ChartIso` (`LocalIsomorphism.exists_section`,\n`localIsomorphism_of_sections`). Work with the sections, not with the images `U = π(V')`.\n\n**What descends to a quotient.** On `T1` spaces, plainness and push-up (`LocalIsomorphism.causallyPlain`, `.pushUp_of_pushUp`). Not the absence of loops (`circle_lt_self`).\n\n**`T1` is for push-up.** Local push-up gives push-up on `T1` spaces only (`veeCausality`), and plainness goes through it: five points, two plain open sets, not plain\n(`Causal.Transport.PlainNotLocal`). With push-up assumed, plainness is local on every space (`causallyPlain_of_forall_plainAround_of_pushUp`).\n"
+  },
+  {
+   "file": "lean-causal/Causal/Transport/Amalgam.lean",
+   "content": "import Causal.PushoutCausal\nimport Causal.Transport\n\n/-!\n# The causality of an amalgam is unique\n\nTarget `T-abs-transport-of-causality` (layer 1). No label is marked. Assertion (4), « Amalgams », of the\ncorollary « Transport » of the lecture notes (`lectures/ett/01-causalities.tex`): `X` and `Y` have\ncausalities, `f = j₂ ∘ j₁⁻¹` is an isomorphism from an open set of `X` onto an open set of `Y`\n(`Gluing.CompatibleAlong`), and `Gluing j₁ j₂` is the space obtained by identifying `x` with `f x`.\n\n* **`Gluing.existsUnique_isGluingCausality`**: one and only one causality on it induces those of `X` and `Y`.\n  Existence, and the necessity of the hypothesis on `f`, are `Gluing.exists_isGluingCausality_iff`\n  (`Causal.PushoutCausal`). No separation axiom.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal.Gluing\n\nopen Set TopologicalSpace Topology\n\nuniverse u v w\n\nvariable {W : Type w} {X : Type u} {Y : Type v} [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y]\n  {j₁ : W → X} {j₂ : W → Y} {hj₁ : IsOpenEmbedding j₁} {hj₂ : IsOpenEmbedding j₂} {C₁ : Causality X} {C₂ : Causality Y}\n\n/-- Two causalities on the gluing which induce `C₁` and `C₂` are equal. -/\ntheorem IsGluingCausality.unique {C C' : Causality (Gluing j₁ j₂)} (h : IsGluingCausality hj₁ hj₂ C C₁ C₂)\n    (h' : IsGluingCausality hj₁ hj₂ C' C₁ C₂) : C = C' := by\n  refine Causality.eq_of_agreeOn_nhds fun z => ?_\n  rcases mem_cover hj₁ hj₂ z with ⟨i, hi⟩\n  cases i with\n  | true =>\n    refine ⟨O₁ hj₁ hj₂, hi, fun V hV a b => ?_⟩\n    have key : ∀ {c}, c ∈ V → ∃ x, ι₁ j₁ j₂ x = c := fun hc => hV hc\n    constructor <;> constructor <;> intro hab\n    · obtain ⟨x, rfl⟩ := key (C.le_mem_left hab); obtain ⟨y, rfl⟩ := key (C.le_mem_right hab)\n      exact (h'.1 V hV x y).1.2 ((h.1 V hV x y).1.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C'.le_mem_left hab); obtain ⟨y, rfl⟩ := key (C'.le_mem_right hab)\n      exact (h.1 V hV x y).1.2 ((h'.1 V hV x y).1.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C.lt_mem_left hab); obtain ⟨y, rfl⟩ := key (C.lt_mem_right hab)\n      exact (h'.1 V hV x y).2.2 ((h.1 V hV x y).2.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C'.lt_mem_left hab); obtain ⟨y, rfl⟩ := key (C'.lt_mem_right hab)\n      exact (h.1 V hV x y).2.2 ((h'.1 V hV x y).2.1 hab)\n  | false =>\n    refine ⟨O₂ hj₁ hj₂, hi, fun V hV a b => ?_⟩\n    have key : ∀ {c}, c ∈ V → ∃ x, ι₂ j₁ j₂ x = c := fun hc => hV hc\n    constructor <;> constructor <;> intro hab\n    · obtain ⟨x, rfl⟩ := key (C.le_mem_left hab); obtain ⟨y, rfl⟩ := key (C.le_mem_right hab)\n      exact (h'.2 V hV x y).1.2 ((h.2 V hV x y).1.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C'.le_mem_left hab); obtain ⟨y, rfl⟩ := key (C'.le_mem_right hab)\n      exact (h.2 V hV x y).1.2 ((h'.2 V hV x y).1.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C.lt_mem_left hab); obtain ⟨y, rfl⟩ := key (C.lt_mem_right hab)\n      exact (h'.2 V hV x y).2.2 ((h.2 V hV x y).2.1 hab)\n    · obtain ⟨x, rfl⟩ := key (C'.lt_mem_left hab); obtain ⟨y, rfl⟩ := key (C'.lt_mem_right hab)\n      exact (h.2 V hV x y).2.2 ((h'.2 V hV x y).2.1 hab)\n\n/-- **The causality of an amalgam**: if `C₁` and `C₂` agree along `W`, the gluing has one and only one\ncausality which induces `C₁` and `C₂`. -/\ntheorem existsUnique_isGluingCausality (hC : CompatibleAlong j₁ j₂ C₁ C₂) :\n    ∃! C : Causality (Gluing j₁ j₂), IsGluingCausality hj₁ hj₂ C C₁ C₂ :=\n  ⟨_, isGluingCausality_causality hC, fun _ h => h.unique (isGluingCausality_causality hC)⟩\n\nend Causal.Gluing\n"
+  }
+ ],
+ "deletes": [
+  "lean-causal/campaign/T-abs-transport-of-causality/Probe.lean"
+ ],
+ "ladder_edits": [],
+ "ladder_note": "None. The five points separate « plain around each point » from « causally plain », and the first is not a node; for push-up the vee is there already.",
+ "roadmap_notes": [
+  {
+   "target": "T-abs-transport-of-causality",
+   "note": "done at graduation. Names for the notes are in AUDIT-1, corollary_transport. Plainness needs closed points: the statement dispatched without them is false, five points."
+  }
+ ],
+ "order": [
+  "edits",
+  "graduation",
+  "moves",
+  "new_files",
+  "deletes",
+  "build Causal"
+ ],
+ "not_run": [
+  "make -C lean-causal check",
+  "a build in the hub"
+ ]
+}
