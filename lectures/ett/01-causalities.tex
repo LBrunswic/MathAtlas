@@ -60,7 +60,7 @@ $$x\leq_Uy\iff f(x)\leq'_{f(U)}f(y)\mean{and}x\ll_Uy\iff f(x)\ll'_{f(U)}f(y).$$
 \end{definition}
 \end{structural}
 
-The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the
+The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. An injective local isomorphism is an isomorphism onto its image, which is open: by the gluing axiom, the relations of an open set are the chains of relations of its small open sets. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the
 two. The set $\Ip U(A)$ is open, as the union of the sets $\Ip U(x)$, $x\in A$, and it is contained in $\Jp U(A)$.
 
 \subsection{Gluing}\label{sec:gluing}
@@ -69,7 +69,7 @@ For an open set $W$ of $M$, let $\mathcal C(W)$ be the set of the causalities on
 $M$.
 
 \begin{structural}
-\begin{theorem}[Causalities form a sheaf]\label{thm:gluing}\lean{Causal.Causality.eq_of_agreeOn_nhds, Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}
+\begin{theorem}[Causalities form a sheaf]\label{thm:gluing}\lean{Causal.causalityPresheaf_isSheaf, Causal.Causality.eq_of_res_eq, Causal.Causality.exists_res_eq, Causal.Causality.ofOpens_res, Causal.Causality.res_self, Causal.Causality.res_res}
 Let $M$ be a topological space. The presheaf $\mathcal C$ is a \defn[sheaf of causalities]{sheaf}: for every open set $W$ of $M$, and every family $(O_i)_{i\in I}$ of open sets of $M$ with $\bigcup_{i\in I}O_i=W$,
 \begin{assertions}
 \item \emph{(uniqueness)} if $\mathscr C,\mathscr C'\in\mathcal C(W)$ satisfy $\mathscr C_{|O_i}=\mathscr C'_{|O_i}$ for all $i\in I$, then $\mathscr C=\mathscr C'$;
@@ -95,7 +95,7 @@ $x\leq^j_Uy$. The same holds for $\ll$.
 This theorem is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the triples $(X,\leq,\ll)$, where $X$ is a topological space, $\leq$ a reflexive and transitive
 relation on $X$, and $\ll$ a transitive relation on $X$ such that $x\ll y$ implies $x\leq y$, and that the sets $\{y:x\ll y\}$ and $\{y:y\ll x\}$ are open for every $x\in X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$ and $x\ll y$ implies $f(x)\ll f(y)$.
 
-\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\admitted{proved here; its Lean proof is being written}
+\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\lean{Causal.Precausality.exists_causality_iff_isColimit, Causal.Precausality.functor, Causal.Precausality.glues_iff_isSheaf_op, Causal.Precausality.glues_iff_morphismsGlue}
 Let $(\leq_U,\ll_U)$ be a family, indexed by the open sets $U$ of $M$, of pairs of binary relations on $U$, which satisfies the first three axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U,\ll_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$, with the inclusions $F(O_i)\to F(U)$, is the colimit in $\mathbf C$ of the diagram formed of
 the objects $F(O_i)$ and $F(O_i\cap O_j)$, $i,j\in I$, and of the inclusions $F(O_i\cap O_j)\to F(O_i)$ and $F(O_i\cap O_j)\to F(O_j)$.
 \end{proposition}
@@ -151,9 +151,14 @@ A signal which is slower than light on a part of its way can be made slower than
 so it is $r\ll_{U\cap O}y$, with $r=x$ or $x\ll_Ur$. The push-up property of $O$ gives $r\ll_{U\cap O}z$, hence $x\ll_Uz$.
 \end{proof}
 
-\noindent\textbf{How to recognise push-up.} A causality on $M$ is \defn[causally plain]{causally plain} if, for every open set $U$ of $M$ and every $A\subset U$, with interiors and closures in $M$,
+\noindent\textbf{How to recognise push-up.}
+
+\begin{definition}[Causally plain]\label{def:plain}
+A causality on $M$ is \defn[causally plain]{causally plain} if, for every open set $U$ of $M$ and every $A\subset U$, with interiors and closures in $M$,
 $$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
-In other words, what can be reached at the speed of light, and not slower, has no interior: the light cones are thin. This can be read on the topology, and it implies push-up, because a chronological relation can be interrupted.
+\end{definition}
+
+\noindent In other words, what can be reached at the speed of light, and not slower, has no interior: the light cones are thin. This can be read on the topology, and it implies push-up, because a chronological relation can be interrupted.
 
 \begin{lemma}[Interpolation]\label{lem:interpolation}\lean{Causal.Causality.interpolatesOn_of_absolutelyMinimalOn}
 Assume that the points of $M$ are closed. If $x\ll_Uz$, there is $w$ with $x\ll_Uw\ll_Uz$.
@@ -282,7 +287,7 @@ gives a causality.
 
 \begin{forauthor} This page is not part of the notes. It says where Chapter~\ref{ch:causalities} differs from Section 2 of your paper, and what depends on you.
 \begin{itemize}
-\item \emph{The list of the axioms.} The paper gives them a second time, as a list (a), (b), (c) said to be equivalent to the first form. Gluing is not in the list, nor the openness of $\ll$, which the paper calls a standing assumption just before. May the list be completed as in Definition \ref{def:causality}? (\question{OQ-197})
+\item \emph{The list of the axioms.} The paper gives them a second time, as a list (a), (b), (c) said to be equivalent to the first form. Gluing is not in the list, nor the openness of $\ll$, which the paper calls a standing assumption just before. The first form, \enquote{a sheaf with values in $\mathbf C$}, does contain gluing, if it is read as in Proposition \ref{prop:cosheaf}; so only the list is short. May the list be completed as in Definition \ref{def:causality}? (\question{OQ-197})
 \item \emph{The line with a transparent point.} The paper calls it a topological spacetime. With gluing on every open set, as you ruled, it is not one. Here it is Exercise \ref{ex:transparent}, and it shows why gluing is asked for every open set. Is this the role you want for it? (\question{OQ-196})
 \item \emph{Push-up and plainness.} The paper says that they are independent. Plainness implies push-up (Proposition \ref{prop:plain-pushup}). May the paper say so? (\question{OQ-195}) By your test, plainness is not structural: in Lean, the theorems of Geroch and of Choquet-Bruhat and Geroch use push-up only. It is here as a way to recognise
 push-up. Do you agree with this rank?
