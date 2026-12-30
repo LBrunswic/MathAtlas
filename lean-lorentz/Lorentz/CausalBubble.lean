@@ -5,7 +5,7 @@ import Lorentz.CausalBubble.Theorems
 
 Programme target `T-loc-c0-causal-bubble` (`programme/roadmap.toml`; layer 3, model `C0`). **No label is marked.** Cited:
 `rem:pas_plat` (i) (`ETT.tex:293`) and `rem:K_neq_I` (`ETT.tex:872–875`), which cite the source for bubbles below Lipschitz regularity.
-Source: P. T. Chruściel, J. D. E. Grant, *On Lorentzian causality with continuous metrics*, arXiv 1110.0400, Example 1.11 and Theorem 1.20.
+Source: P. T. Chruściel, J. D. E. Grant, *On Lorentzian causality with continuous metrics*, arXiv 1111.0400, Example 1.11 and Theorem 1.20.
 
 The plane `(u, x)` with `g = -(du + (1 - |u|^λ) dx)² + dx²`, time-oriented by `∂_u`; `a` is the exponent `λ`. Below `0 < a < 1` unless said.
 

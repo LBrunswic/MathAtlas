@@ -7,7 +7,7 @@ import Lorentz.MetricCone.Spiral
 # A Lorentzian metric as a cone field, and the two causal relations
 
 Programme target `T-cone-metric-instance` (`programme/roadmap.toml`; DEC-343; it bears on OQ-180, which it does not rule). **No label is marked.**
-Sources: P. Bernard, S. Suhr, arXiv 1512.08410 (the causality of a cone field, `Causal.Cone`); P. T. Chruściel, J. D. E. Grant, arXiv 1110.0400 (the
+Sources: P. Bernard, S. Suhr, arXiv 1512.08410 (the causality of a cone field, `Causal.Cone`); P. T. Chruściel, J. D. E. Grant, arXiv 1111.0400 (the
 bubbling metric).
 
 For a time-oriented continuous Lorentzian metric, `C = τ.causality` is the causality of the package, by piecewise C¹ curves, and

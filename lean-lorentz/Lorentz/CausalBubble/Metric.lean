@@ -5,7 +5,7 @@ import Mathlib.Topology.MetricSpace.HolderNorm
 /-!
 # The Hölder metric of Chruściel and Grant, Example 1.11
 
-Programme target `T-loc-c0-causal-bubble`. Source: Chruściel–Grant 1110.0400, (1.19):
+Programme target `T-loc-c0-causal-bubble`. Source: Chruściel–Grant 1111.0400, (1.19):
 
 > let `λ > 0` and consider the metric `g = -(du + (1 - |u|^λ) dx)² + dx²`
 > `= -du² - 2 (1 - |u|^λ) du dx + |u|^λ (2 - |u|^λ) dx²`. We have `det g = -1`.
