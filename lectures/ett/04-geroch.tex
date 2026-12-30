@@ -1,0 +1,233 @@
+\section{The theorem of Geroch}\label{ch:geroch}
+
+\begin{spine}{When does a spacetime have a clock by which every history lasts for ever, and what does this clock say of the shape of the spacetime?}
+\item A \emph{Cauchy time function} takes all the values from $-\infty$ to $+\infty$ along each inextensible causal curve (Definition \ref{def:cauchy-time}).
+\item A globally hyperbolic spacetime has one, and its levels are Cauchy surfaces (Theorem \ref{thm:geroch}). It compares the volume of the past with that of the future.
+\item A Cauchy surface is closed, with its past and its future (Theorem \ref{thm:cauchy-closed}). Conversely to 2, a Cauchy surface implies global hyperbolicity, if $\leq$ is closed on small open sets (Theorem \ref{thm:geroch-converse}).
+\item A flow along causal curves identifies the spacetime with $S\times\R$, for each Cauchy surface $S$ (Theorem \ref{thm:splitting}).
+\end{spine}
+
+\noindent This chapter serves the first two reasons of the introduction: no metric appears in it, so the theorems apply to all the spacetimes of Part II. References: \cite{HE}, \cite{ONe}; \cite{BS}, \cite{FS} for cone fields.
+
+\subsection{The clock}\label{sec:clock}
+
+\begin{structural}
+\begin{definition}[Cauchy time function]\label{def:cauchy-time}
+A \defn{Cauchy time function} is a time function $T$ such that, for every inextensible causal curve $c:\R\to M$,
+$$T(c(t))\xrightarrow[t\to-\infty]{}-\infty\mean{and}T(c(t))\xrightarrow[t\to+\infty]{}+\infty.$$
+\end{definition}
+\begin{theorem}[Geroch]\label{thm:geroch}\lean{Causal.Causality.geroch_i_imp_ii, Causal.Causality.GloballyHyperbolic.isCauchyTimeFunction_gerochTime, Causal.Causality.gerochTime_lt, Causal.Causality.IsCauchyTimeFunction.isCauchySurface, Causal.Causality.Inextensible.reparam}
+Let $M$ be a topological spacetime which is tarentin, arc-connected and without end point. Let $\mu_-$ be a measure admissible for the past, and $\mu_+$ a measure admissible for the future. If $M$ is globally hyperbolic, then
+$$T(x)=\log\frac{\mu_-(\Jm{}(x))}{\mu_+(\Jp{}(x))}$$
+is a strict Cauchy time function, and each of its levels $T^{-1}(s)$, $s\in\R$, is a Cauchy surface.
+\end{theorem}
+\end{structural}
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.8]
+\fill[orange!15] (0,0)--(-1.8,-1.8)--(1.8,-1.8)--cycle; \fill[blue!10] (0,0)--(-1.8,1.8)--(1.8,1.8)--cycle;
+\draw[gray] (-1.8,-1.8)--(1.8,1.8) (1.8,-1.8)--(-1.8,1.8);
+\draw[-{Stealth},thick,red!70!black] (-0.45,-2.1) .. controls (-0.5,-1.1) and (0.1,-0.5) .. (0,0) .. controls (-0.1,0.6) and (0.55,1.1) .. (0.4,2.1);
+\fill (0,0) circle(1.8pt) node[right=5pt]{$x$}; \node[right] at (1.75,-1.3){past: $\mu_-(\Jm{}(x))$}; \node[right] at (1.75,1.3){future: $\mu_+(\Jp{}(x))$};
+\end{tikzpicture}
+\end{lecfigure}
+One volume would not be enough: along a light-like line of Minkowski space, the volume of the past tends to a value less than $\mu_-(M)$ (Exercise \ref{ex:one-volume}).
+
+\begin{proof} Let $v_-(x)=\mu_-(\Jm{}(x))$ and $v_+(x)=\mu_+(\Jp{}(x))$.
+
+\emph{$T$ is continuous and strictly increasing.} There is $y\neq x$ with $y\leq x$, and $\Jm{}(x)\wo\Jm{}(y)$ is not negligible for $\mu_-$, so $v_-(x)>0$. In the same way $v_+(x)>0$. By Theorem \ref{thm:volume}, $v_-$ is continuous and strictly increasing, and $v_+$ is continuous and strictly decreasing.
+
+\emph{$T$ is a time function.} Let $V$ be a neighbourhood of $x$. There is a causal curve $c:[0,1]\to M$ from $x$ to a point $z\neq x$. Just after the last time at which $c=x$, it takes a value $y_+\in V$, $y_+\neq x$, and it stays in $V$ from $x$ to $y_+$. By time reversal, there is a causal curve in $V$ from a point $y_-\neq x$ to $x$. As $T(y_-)<T(x)<T(y_+)$ and $T$ is
+continuous along these curves, $T(V)$ contains a neighbourhood of $T(x)$. So $T$ is open. Let now $x\ll y$. If $x=y$, the open set $\Ip{}(x)$ contains $x$, and we apply this to $V=\Ip{}(x)$: we have $x\leq y_-\leq x$ and $y_-\neq x$, a time loop. So $x\neq y$, and $T(x)<T(y)$.
+
+\emph{The ends of the curves.} Let $c:\R\to M$ be an inextensible causal curve. By time reversal, which exchanges $\mu_-$ and $\mu_+$ and changes the sign of $T$, it suffices to study $t\to-\infty$. The function $T\circ c$ does not decrease. Assume that it is bounded below, by $L$. For $t\leq0$, we have
+$$v_-(c(t))=e^{T(c(t))}\,v_+(c(t))\geq e^L\,v_+(c(0))>0.$$
+The closed sets $\Jm{}(c(-n))$, $n\in\N$, decrease with $n$, and their measures for $\mu_-$ are bounded below by a positive number. As $\mu_-$ is finite, their intersection is not negligible. Let $q$ be one of its points. Then $q\leq c(t)\leq c(0)$ for all $t\leq0$, so $c$ stays in the compact set $J(q,c(0))$ for $t\leq0$. This contradicts Theorem
+\ref{thm:escape}.
+
+\emph{The levels.} Let $c$ be an inextensible causal curve. By Theorem \ref{thm:escape}, we may suppose that it is defined on $\R$. The function $T\circ c$ is continuous and takes all the real values, so $c$ meets $T^{-1}(s)$. If $T(c(t))=T(c(t'))=s$ with $t\leq t'$, then $c(t)\leq c(t')$, and $c(t)=c(t')$ since $T$ is strict. So $c$ meets $T^{-1}(s)$ in one point only.
+\end{proof}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Where each hypothesis is used.}
+\begin{center}\small
+\begin{tabular}{@{}p{4.6cm}p{9.6cm}@{}}
+no time loop & a curve cannot stay in a compact set (Theorem \ref{thm:escape}); $x\ll y$ implies $x\neq y$. (An admissible measure already excludes time loops, by its condition (2))\\
+compact intervals, tarentin & the volumes are continuous (Theorem \ref{thm:volume}); the set $J(q,c(0))$, which contains the curve before $c(0)$, is compact\\
+curves, without end point & the volumes are positive; $T$ is open; a curve cannot stay in a compact set\\
+admissible measures & the volumes are continuous and strictly monotone; $q$ exists\\
+countable basis & the measures are made from local ones (Theorem \ref{thm:local-measures})
+\end{tabular}
+\end{center}
+
+If $S=T^{-1}(s)$, then $\Jp{}(S)=\{T\geq s\}$ and $\Jm{}(S)=\{T\leq s\}$. Indeed let $T(x)\geq s$. By Theorem \ref{thm:cauchy}, there is $y\in S$ with $y\leq x$ or $x\leq y$; in the second case $T(x)\leq s$, so $T(x)=T(y)$ and $x=y$. In particular $\Jp{}(S)$ and $\Jm{}(S)$ are closed.
+
+\subsection{A Cauchy surface is closed}\label{sec:closed}
+
+\begin{lemma}[Sequences above a Cauchy surface]\label{lem:chain}\scaffold{Causal.GerochClosedOnly.exists_tendsto_of_chain_mem_Jplus}{OQ-202}
+Let $M$ be a topological spacetime, arc-connected and without time loop, and let $S$ be a Cauchy surface. Let $(z_k)_{k\in\N}$ be a sequence in $\Jp{}(S)$ such that $z_{k+1}\leq z_k$ and $z_{k+1}\neq z_k$ for all $k$. Then $(z_k)$ converges, to a point of $\Jp{}(S)$.
+\end{lemma}
+\begin{proof} Let us put end to end causal curves from $z_{k+1}$ to $z_k$. We obtain a causal curve defined on $]-\infty,0]$. By Theorem \ref{thm:extend}, there is an inextensible causal curve $\gamma$ whose image contains it. Let $z_k=\gamma(t_k)$. We have $t_{k+1}<t_k$, since otherwise $z_k\leq z_{k+1}\leq z_k$.
+
+The curve $\gamma$ meets $S$ at a point $w=\gamma(t)$. Assume that $t\geq t_k$ for some $k$. There is $s\in S$ with $s\leq z_{k+1}\leq z_k\leq w$, so $s=w$ because $S$ is acausal, and $z_{k+1}=z_k$ because there is no time loop: a contradiction. So $t<t_k$ for all $k$. The decreasing sequence $(t_k)$ tends to some $t_\infty\geq t$, and $(z_k)$ tends to
+$\gamma(t_\infty)\geq w$.
+\end{proof}
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (-2.6,0) .. controls (-1,-0.35) and (0.6,0.3) .. (2.6,0) node[right]{$S$};
+\draw[-{Stealth},thick,red!70!black] (-0.7,-1) .. controls (-0.7,0) and (0.4,0.7) .. (0,2.7) node[above]{$\gamma$};
+\foreach \x/\y/\n in {0.03/2.45/0,0.1/1.8/1,0.07/1.35/2} \fill (\x,\y) circle(1.6pt) node[right=2pt]{$z_{\n}$};
+\foreach \x/\y in {0.02/1.07,-0.03/0.9,-0.06/0.8} \fill (\x,\y) circle(1pt);
+\fill (-0.44,-0.03) circle(1.8pt) node[below right]{$w$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{theorem}[Cauchy surfaces are closed]\label{thm:cauchy-closed}\scaffold{Causal.Causality.IsCauchySurface.isClosed_Jplus_of_tarentin, Causal.Causality.IsCauchySurface.isClosed_Jminus_of_tarentin, Causal.Causality.IsCauchySurface.isClosed_of_tarentin}{OQ-202}
+Let $M$ be a topological spacetime which is tarentin, arc-connected and without time loop, and let $S$ be a Cauchy surface. Then $\Jp{}(S)$, $\Jm{}(S)$ and $S$ are closed.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $x$ be in the closure of $\Jp{}(S)$. As $M$ is tarentin, there are points $r_k$ which tend to $x$, such that $x\in\Int\Jm{}(r_k)$; we may choose $r_{k+1}$ in $\Int\Jm{}(r_k)$, so that $r_{k+1}\leq r_k$. The open set $\Int\Jm{}(r_k)$ contains $x$, so it contains a point of $\Jp{}(S)$. Hence $r_k\in\Jp{}(S)$. If $r_k$ does not depend on $k$ for $k$ large,
+then $x=r_k$. Otherwise we omit the repetitions, and Lemma \ref{lem:chain} says that the limit $x$ of the $r_k$ is in $\Jp{}(S)$. By time reversal, $\Jm{}(S)$ is closed. Finally, $S=\Jp{}(S)\cap\Jm{}(S)$ by Theorem \ref{thm:cauchy}.
+\end{proof}
+
+So $S$ cuts $M$ into two open sets, its strict past and its strict future, which are the complements of $\Jp{}(S)$ and $\Jm{}(S)$. Tarentin is necessary (Exercise \ref{ex:winding}).
+
+\subsection{From a Cauchy surface to global hyperbolicity}\label{sec:converse}
+
+For a smooth metric, a limit of causal curves is a causal curve, near each point. The axioms do not say this of the relation, so we have to ask it.
+
+\begin{structural}
+\begin{theorem}[Converse of the theorem of Geroch]\label{thm:geroch-converse}\scaffold{Causal.Causality.IsCauchySurface.globallyHyperbolic_of_localLimitsLe, Causal.Causality.localLimitsLe_of_forall_exists_closedOn, Causal.Causality.IsCauchySurface.isClosed_le_of_tarentin, Causal.Causality.IsCauchySurface.exists_isCompact_Jminus_inter_Jplus}{OQ-202}
+Let $M$ be a topological spacetime which is locally compact, tarentin, arc-connected and without time loop. Assume that each point has an open neighbourhood $U$ such that $\leq_U$ is closed in $U\times U$. If $M$ has a Cauchy surface $S$, then $M$ is globally hyperbolic. Moreover $\Jm{}(q)\cap\Jp{}(S)$ is compact for every $q\in M$.
+\end{theorem}
+\end{structural}
+
+The condition on $\leq_U$ is necessary, since $\leq$ is closed if $M$ is globally hyperbolic and tarentin (Theorem \ref{thm:gh-consequences}): one takes $U=M$. It does not follow from the other ones (Example \ref{ex:chrono}).
+
+\medskip
+\noindent\textbf{The idea.} If the conclusion is false, the defect can be pushed towards the past: near a bad point $y$ there is another one $z\leq y$, at a distance which can be bounded below. So there is a sequence of bad points, decreasing and without limit. But above $S$, such a sequence converges, by Lemma \ref{lem:chain}.
+
+\begin{lemma}[Sequences without limit]\label{lem:stuck}\scaffold{Causal.CauchyClosedOrder.exists_antitone_chain_of_hereditary}{OQ-202}
+Let $M$ be locally compact, and let $\mathscr G$ be a set of compact subsets of $M$, such that every compact subset of an element of $\mathscr G$ is in $\mathscr G$, and that each point has a neighbourhood in $\mathscr G$. Let $P\subset M$ be a non-empty set such that, for every $y\in P$ and every $N\in\mathscr G$ with $y\in\Int N$, there is $z\in P\cap\partial N$ with $z\leq y$.
+Then there is a sequence $(y_k)$ in $P$, with $y_{k+1}\leq y_k$ and $y_{k+1}\neq y_k$ for all $k$, which does not converge.
+\end{lemma}
+\begin{proof} As $M$ is locally compact, Hausdorff, with a countable basis, it is metrizable; let $d$ be a distance which defines its topology. For $y\in M$, let $\rho(y)>0$ be the supremum of the $r\leq1$ such that the closed ball $B(y,r)$ is in $\mathscr G$. We start from $y_0\in P$, and we choose $y_{k+1}\in P\cap\partial B(y_k,\frac12\rho(y_k))$ with $y_{k+1}\leq y_k$. So $d(y_k,y_{k+1})=\frac12\rho(y_k)$. If $(y_k)$ converged to
+$y$, and if $B(y,r)\in\mathscr G$, the balls $B(y_k,\frac r2)$ would be in $\mathscr G$ for $k$ large. So $\rho(y_k)\geq\frac r2$, and the distances $d(y_k,y_{k+1})$ would not tend to $0$: a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:geroch-converse}] \emph{1. The relation $\leq$ is closed.} We say that $(x,w)$ is bad if it is in the closure of $\leq$, and if $x\not\leq w$. We fix $x$, and let $P$ be the set of the $w$ such that $(x,w)$ is bad. Let $\mathscr G$ be the set of the compact sets which are contained in an open set $U$ as in the statement. We check the
+hypothesis of Lemma \ref{lem:stuck}. Let $w\in P$, and $N\in\mathscr G$ with $w\in\Int N$ and $N\subset U$. There are $a_n\leq b_n$ with $a_n\to x$ and $b_n\to w$. Let $c_n$ be a causal curve from $a_n$ to $b_n$. If $c_n$ stays in $N$ for infinitely many $n$, then $x\in N$ and $a_n\leq_Ub_n$, so $x\leq_Uw$, which is false. So, for $n$ large, $c_n$ leaves $N$ and $b_n\in\Int N$. There is a last time at which $c_n$ is
+in $\partial N$, at a point $z_n$; then $c_n$ stays in $N\subset U$, and $a_n\leq z_n\leq_Ub_n$. We may suppose that $z_n\to z\in\partial N$. Then $z\leq_Uw$. The pair $(x,z)$ is in the closure of $\leq$, and $x\not\leq z$ since $z\leq w$. So $z\in P\cap\partial N$.
+
+Assume that $P$ is not empty. By Lemma \ref{lem:stuck}, there is a sequence in $P$ which decreases and does not converge. By Lemma \ref{lem:chain}, it is not contained in $\Jp{}(S)$. So there is a bad pair $(x,w)$ with $w\notin\Jp{}(S)$. The same argument for the opposite relation, with $w$ fixed, gives a bad pair $(v,w)$ with $v\notin\Jm{}(S)$. Let $a_n\leq b_n$ with
+$a_n\to v$ and $b_n\to w$. By Theorem \ref{thm:cauchy-closed}, $\Jp{}(S)$ and $\Jm{}(S)$ are closed. So $b_n\notin\Jp{}(S)$ for $n$ large. Hence $b_n\in\Jm{}(S)$ by Theorem \ref{thm:cauchy}, and $a_n\in\Jm{}(S)$. At the limit, $v\in\Jm{}(S)$: a contradiction.
+
+\emph{2. $\Jm{}(q)\cap\Jp{}(S)$ is compact.} It is closed, so it suffices to show that it is contained in a compact set. Let $P$ be the set of the points $y$ such that, for every neighbourhood $V$ of $y$, the set $\Jm{}(V)\cap\Jp{}(S)$ is not contained in a compact set. Then $P\subset\Jp{}(S)$. Indeed, if $y\notin\Jp{}(S)$, the open set $V=M\wo\Jp{}(S)$ contains $y$, and
+$\Jm{}(V)\cap\Jp{}(S)=\varnothing$. Let us check the hypothesis of Lemma \ref{lem:stuck}, where $\mathscr G$ is the set of all the compact sets. Let $y\in P$, and let $N$ be a compact set with $y\in\Int N$. Assume that $P$ does not meet the compact set $\partial N\cap\Jm{}(y)$. Then this set is covered by finitely many open sets $V_i$ such that
+$\Jm{}(V_i)\cap\Jp{}(S)$ is contained in a compact set. Let $W$ be their union, and $L$ a compact set which contains $\Jm{}(W)\cap\Jp{}(S)$. The set $\Jp{}(\partial N\wo W)$ is closed by 1, as in Theorem \ref{thm:gh-consequences} (1), and does not contain $y$. So $V=\Int N\wo\Jp{}(\partial N\wo W)$ is a neighbourhood of $y$. Let $z\in\Jp{}(S)$ with $z\leq v\in V$, and
+$z\notin N$. A causal curve from $z$ to $v$ meets $\partial N$ at a point $z'\leq v$; so $z'\in W$ and $z\in L$. Thus $\Jm{}(V)\cap\Jp{}(S)\subset N\cup L$, which contradicts $y\in P$.
+
+If $P$ were not empty, it would contain a decreasing sequence without limit, and this contradicts Lemma \ref{lem:chain} since $P\subset\Jp{}(S)$. So $q\notin P$ for every $q\in M$, and $\Jm{}(q)\cap\Jp{}(S)$ is contained in a compact set.
+
+\emph{3. The intervals are compact.} Let $p,q\in M$. The set $J(p,q)$ is closed by 1. As $M=\Jp{}(S)\cup\Jm{}(S)$, it is contained in the union of $\Jm{}(q)\cap\Jp{}(S)$ and $\Jp{}(p)\cap\Jm{}(S)$, which are compact by 2 and by time reversal.
+\end{proof}
+
+We have not assumed that $M$ is strongly causal: this is a consequence, by Theorem \ref{thm:gh-consequences}. But « without time loop » is necessary: a time-like circle has a Cauchy surface (Exercise \ref{ex:cauchy}).
+
+\subsection{The product}\label{sec:splitting}
+
+\begin{structural}
+\begin{definition}[Causal flow]\label{def:flow}
+A \defn{causal flow} on $M$ is a continuous action $(\varphi_t)_{t\in\R}$ of $\R$ on $M$ such that each orbit $t\mapsto\varphi_t(x)$ is a causal curve, and is not constant.
+\end{definition}
+\begin{theorem}[Splitting]\label{thm:splitting}\lean{Causal.Causality.inextensible_of_flow, Causal.Causality.IsCausalFlow.exists_isCauchySplitting, Causal.Causality.IsCauchySplitting.Jplus_eq, Causal.Causality.IsCauchySurface.isAcausal_of_t1_secondCountable, Causal.Causality.IsCauchySurface.nonempty_homeomorph_of_flow_of_t1_secondCountable}
+Let $M$ be a topological spacetime, arc-connected and without time loop, with a causal flow $(\varphi_t)$. Let $S$ be a Cauchy surface such that $\Jp{}(S)$ and $\Jm{}(S)$ are closed.
+\begin{assertions}
+\item The map $\Psi:S\times\R\to M$, $(x,t)\mapsto\varphi_t(x)$, is a homeomorphism, and $\Jp{}(S)=\Psi(S\times[0,+\infty[)$.
+\item If $S'$ is another Cauchy surface such that $\Jp{}(S')$ and $\Jm{}(S')$ are closed, then $S$ and $S'$ are homeomorphic.
+\end{assertions}
+\end{theorem}
+\end{structural}
+
+The hypothesis on $S$ holds for the levels of Theorem \ref{thm:geroch}, and for every Cauchy surface if $M$ is tarentin, by Theorem \ref{thm:cauchy-closed}. On a manifold, a causal flow is given by a vector field in the cones; it exists for hyperbolic cone fields (Chapter 6), and for the spacetimes with particles (Chapter 8).
+
+\begin{proof} \emph{The orbits are inextensible.} Assume that an extension of the orbit of $x$ takes a new value after its end. Then $\varphi_t(x)$ has a limit $y$ when $t\to+\infty$, and $\varphi_s(y)=\lim\varphi_{s+t}(x)=y$ for all $s$. The orbit of $y$ is constant: a contradiction.
+
+\emph{$\Psi$ is bijective.} The orbit of $x$ meets $S$ in one point. If $\varphi_t(x)=\varphi_{t'}(x)$ with $t<t'$, then $\varphi_t(x)$ is constant between $t$ and $t'$ because there is no time loop, hence for all $t$, which is excluded. So there is one and only one time $\tau(x)$ with $\varphi_{\tau(x)}(x)\in S$. The inverse of $\Psi$ is
+$x\mapsto(\varphi_{\tau(x)}(x),-\tau(x))$, and it remains to show that $\tau$ is continuous.
+
+\emph{$\tau$ is continuous.} We have $\varphi_t(x)\in\Jp{}(S)$ if and only if $t\geq\tau(x)$. Indeed, if $t<\tau(x)$ and $s\leq\varphi_t(x)$ with $s\in S$, then $s\leq\varphi_t(x)\leq\varphi_{\tau(x)}(x)\in S$. As $S$ is acausal and there is no time loop, $\varphi_t(x)=\varphi_{\tau(x)}(x)$, and $t=\tau(x)$. So $\{x:\tau(x)\leq t\}=\varphi_t^{-1}(\Jp{}(S))$ is closed. By time reversal,
+$\{x:\tau(x)\geq t\}$ is closed. The case $t=0$ gives the description of $\Jp{}(S)$.
+
+(2) Let $\tau'$ be the function $\tau$ of $S'$. The map $x\mapsto\varphi_{\tau'(x)}(x)$ from $S$ to $S'$ is continuous, and its inverse is $x\mapsto\varphi_{\tau(x)}(x)$.
+\end{proof}
+
+If one of these Cauchy surfaces is compact, they all are.
+
+\subsection{Examples, and what they show}\label{sec:examples4}
+
+\begin{illustration}[Minkowski space without the light]{In Theorem \ref{thm:geroch-converse}, $\leq$ has to be closed near each point.}\label{ex:chrono}\scaffold{Causal.chronoMinkowski_counterexample}{OQ-202}
+On $\Mink n$, $n\geq1$, let us keep $\ll$, and replace $x\leq_Uy$ by « $x=y\in U$ or $x\ll_Uy$ ». This spacetime is tarentin, arc-connected, strongly causal, without end point, and it has a measure which is admissible for both sides. The time $t$ is a strict Cauchy time function, and $\{t=0\}$ is a Cauchy surface. But $J(p,q)$, if $p\ll q$, consists of $p$, $q$ and an open set, so it is not
+compact.
+\end{illustration}
+
+\begin{illustration}[A clock which is not strict]{A level of a Cauchy time function may fail to be a Cauchy surface.}\label{ex:not-strict}\lean{Causal.minkowski2_dec15}
+On $\Mink1$, let $T(t,x)=t-g(x)$, where $g(x)=x$ if $\abs x\leq1$, $g(x)=1$ if $x\geq1$ and $g(x)=-1$ if $x\leq-1$. As $g$ is $1$-Lipschitz and bounded, $T$ is a Cauchy time function. The light-like line $\{t=x\}$ is an inextensible causal curve, and the level $T^{-1}(0)$ contains a segment of it.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick] (-2.8,-1)--(-1,-1); \draw[line width=2.2pt,red!70!black] (-1,-1)--(1,1); \draw[thick] (1,1)--(2.8,1) node[right]{$T=0$};
+\draw[blue!60!black,dashed] (-1.7,-1.7)--(1.7,1.7) node[right]{$t=x$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[A flow with an uneven speed]{In Theorem \ref{thm:splitting}, the slices $\Psi(S\times\{t\})$ need not be Cauchy surfaces.}\label{ex:skew}\lean{Causal.minkowski_skew_slice_not_isCauchySurface}
+On $\Mink n$, $n\geq1$, let $\varphi_t(s,x)=(s+t(1+\norm x),x)$, and $S=\{s=0\}$. The slice $\Psi(S\times\{1\})$ is the graph of $1+\norm x$. For $\norm e=1$, the light-like line $r\mapsto(r,(r-1)e)$ meets it at $(1,0)$ and at $(2,e)$.
+\end{illustration}
+
+\subsection{Exercises}\label{sec:exo4}
+
+\begin{exercise}\label{ex:clock-line-two} On the time-like line, let $\mu_-=\mu_+$ have the density $\frac12e^{-\abs x}$. Compute the clock $T$ of Theorem \ref{thm:geroch}, and check that it is a Cauchy time function.
+\end{exercise}
+
+\begin{exercise}[One volume is not enough]\label{ex:one-volume} On $\Mink1$, let $\mu$ be a finite measure with a positive density. Compute the limit of $\mu(\Jm{}(c(s)))$ when $s\to+\infty$, for $c(s)=(s,s)$ and for $c(s)=(s,0)$. Is there an increasing function $f$ such that $x\mapsto f(\mu(\Jm{}(x)))$ is a Cauchy time function?
+\end{exercise}
+
+\begin{exercise}[Between a compact set and a surface]\label{ex:slab} Let $M$ be as in Theorem \ref{thm:geroch-converse}, with a Cauchy surface $S$. Show that $\Jm{}(K)\cap\Jp{}(S)$ is compact for every compact set $K$. Deduce that $\Jm{}(K)\cap S$ is compact.
+\end{exercise}
+
+\begin{exercise}[A torus]\label{ex:winding} On $M=\R^2/\Z^2$, let $\varphi_t(x)=x+t(1,\alpha)$ with $\alpha$ irrational. Let $x\leq_Uy$ mean that there is $t\geq0$ with $y=\varphi_t(x)$ and $\varphi_s(x)\in U$ for $0\leq s\leq t$; let $\ll_U$ be empty.
+\begin{assertions}
+\item Show that $M$ is globally hyperbolic, arc-connected, and that $(\varphi_t)$ is a causal flow.
+\item Show that a set $S$ which contains exactly one point of each orbit is a Cauchy surface. Can $\Jp{}(S)$ and $\Jm{}(S)$ be closed? Which hypothesis of Theorem \ref{thm:cauchy-closed} is not satisfied?
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:clock-line-two} If $x\geq0$, then $\mu_+([x,+\infty[)=\frac12e^{-x}$ and $\mu_-(]-\infty,x])=1-\frac12e^{-x}$, so $T(x)=\log(2e^x-1)$. As $T(-x)=-T(x)$, $T$ is increasing and tends to $\pm\infty$ at $\pm\infty$.
+
+\solution{ex:one-volume} The past of $(s,s)$ is $\{t\leq x,\ t+x\leq2s\}$, so the limit is $m=\mu(\{t\leq x\})$, which is less than $\mu(M)$. The past of $(s,0)$ is $\{\abs x\leq s-t\}$, and the limit is $\mu(M)$. If $f$ is increasing, then $f(\mu(\Jm{}(s,s)))\leq f(\mu(\Jm{}(s',0)))$ for all $s$, where $s'$ is such that $\mu(\Jm{}(s',0))>m$. So it is bounded along the
+light-like line, and there is no such function.
+
+\solution{ex:slab} By Theorem \ref{thm:geroch-converse}, $M$ is globally hyperbolic. As $M$ is tarentin, $K$ is covered by finitely many open sets $\Int\Jm{}(q_i)$, so $\Jm{}(K)\cap\Jp{}(S)$ is contained in the union of the compact sets $\Jm{}(q_i)\cap\Jp{}(S)$. It is closed by Theorems \ref{thm:gh-consequences} and \ref{thm:cauchy-closed}, hence compact. As $S$ is
+closed and contained in $\Jp{}(S)$, the second assertion follows.
+
+\solution{ex:winding} (1) As $\alpha$ is irrational, $\varphi_t(x)=x$ implies $t=0$. So there is no time loop, and the intervals are empty or segments of orbits, which are compact. The curves $s\mapsto\varphi_s(x)$ give the relations, and the orbits of the flow. (2) A causal curve stays in one orbit, and goes along it without coming back; if its image is not the whole orbit, it can be
+prolonged. So the image of an inextensible curve is an orbit, and it meets $S$ once. If $\Jp{}(S)$ and $\Jm{}(S)$ were closed, $M$ would be homeomorphic to $S\times\R$ by Theorem \ref{thm:splitting}, and this is not compact. Hence one of them is not closed. The interior of a segment is empty, so $M$ is not tarentin.
+
+\subsection*{Notes for the author on Chapter 4}
+
+\begin{forauthor} This page is not part of the notes.
+\begin{itemize}
+\item \emph{What waits on you: the converse.} Your theorem says that three things are equivalent: (i) $M$ is globally hyperbolic, (ii) there is a Cauchy time function, (iii) there is a Cauchy surface. Here (i)$\Rightarrow$(ii)$\Rightarrow$(iii) is Theorem \ref{thm:geroch}, and it is in the main Lean library. The implication (iii)$\Rightarrow$(i) is false without a condition on
+$\leq$ (Example \ref{ex:chrono}). You ruled that « $\leq$ closed near each point » is added. With this, the equivalence is proved in Lean, without gap, and audited. But Lemmas \ref{lem:chain} and \ref{lem:stuck}, Theorems \ref{thm:cauchy-closed} and \ref{thm:geroch-converse} and Example \ref{ex:chrono} are not in the main library. (The example shares its file with an older attempt which has a gap; it has to be taken out of it.) Two things are asked. May these files enter it? May your theorem be marked as
+proved in this form: the hypotheses of the paper, $\leq$ closed near each point, a strict time function in (ii), inextensible curves in (iii)? (\question{OQ-202}) The version with particles depends on the same answer.
+\item \emph{Dimension $1$.} For a Lorentzian manifold, the paper says that $M$ is globally hyperbolic if and only if it has a Cauchy surface. A time-like circle has the Cauchy surface $\{0\}$ and a time loop, if « exactly once » counts the points of the image, as here and elsewhere in the paper. If it counts the times, $\{0\}$ is not a Cauchy surface. In dimension at least $2$, the statement is proved for
+a smooth metric with a time orientation, with the files of \question{OQ-202}. Do you want to write « of dimension at least $2$ »? (\question{OQ-209})
+\item \emph{No decision here:} (a) The paper assumes that $M$ is strongly causal, for the three implications. It is not used: it follows from (i), and « without time loop » is enough in (iii). (b) The paper does not show that the clock is an open map, which your definition of a time function asks. It is, and the proof is above. (c) That $S$, $\Jp{}(S)$ and $\Jm{}(S)$ are closed is not in the paper in this
+generality; it needs neither global hyperbolicity nor strong causality.
+\end{itemize}
+\end{forauthor}

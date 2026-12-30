@@ -119,6 +119,7 @@ def hierarchy(files, conf):
                     bad.append("%s: %s %s rests on %s, an example or an exercise" % (f, env, lab, x))
                 if x != lab:
                     used.add(x)
+        if env not in ("illustration", "exercise"):
             for x, w in terms.items():       # a definition is used through the word it defines
                 if x != lab and w.lower() in body.lower():
                     used.add(x)

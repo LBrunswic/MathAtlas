@@ -101,8 +101,8 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 |---|---|---|
 | intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. The four assertions of `cor:transport` are proved (`Causal.Transport`, 3c76d0d8) |
 | 2 | written 2026-12-30, in the notes | `audit/02.json`: 20 corrections (2 major) and 10 cuts, applied; `thm:hyp-local` added, with its Lean |
-| 3, 4 | written 2026-12-30 | running: `audit/03.json`, `audit/04.json` |
-| 5, 8 | being written | |
+| 3, 4 | written 2026-12-30, in the notes | `audit/03.json`, `audit/04.json`: 20 corrections (one false sentence in each) and 7 cuts, applied. The example of a spacetime which does not split: T-abs-no-splitting |
+| 5, 8 | written 2026-12-30 | running: `audit/05.json`, `audit/08.json` |
 | 6 | written 2026-12-30; enters the notes after Chapter 4 | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
 | 7 | written 2026-12-30; enters the notes after Chapter 3 | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
 | 9, 10 | being written | |

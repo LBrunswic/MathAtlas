@@ -1,0 +1,154 @@
+{
+ "chapter": "lectures/ett/03-clocks.tex",
+ "auditor_round": 1,
+ "audited": {
+  "lectures/ett/03-clocks.tex": "a626dd3c545e48e263d776ba6ffcc60cfe233028bc648750f64bc70015a2dddf"
+ },
+ "verdict": "major",
+ "verdict_note": "One sentence is false on the spacetime it speaks of (the paragraph « One side at a time »). All definitions, statements, proofs, examples and solutions are right. The other entries are places and words.",
+ "mathematics": {
+  "definition_reach": "The neighbourhood form and the sequence form (Lean) are the same set when x and y have countable bases of neighbourhoods: if no pair (V_n, W_n) works, the bad pairs (y_n, x_n) give a sequence x_n → x which refuses y. K^-(x) is open in J^-(x): yes.",
+  "prop_reach": "Right in both directions. Only « y ≤ w ≪ x implies y ≪ x » is used.",
+  "lem_trace": "Right.",
+  "thm_local_measures": "Redone line by line. Regularity: right. Condition (2): the first step which leaves x ends at y' ≠ x with y' ≤ y; right. Condition (1): J^-_U(B) = B, and K^-_U(B) is in K^-(A) by hypothesis (2) and Lemma 3.4; right. The remark « for points only, it would not pass » is true: on E^{1,2}, volume plus the area of a piece of the cone of a point a outside U satisfies (1) for the points of U, and not for J^-(a) ∩ U.",
+  "thm_volume": "Right. The lower bound needs only regularity and negligibility, the upper one J^+(C) closed. Tarentin and global hyperbolicity are used only through Theorem 2.10 (1).",
+  "examples": "3.8, 3.9, 3.10: recomputed. In 3.10 each hypothesis is used. E_0 satisfies them (Causal.E0.mesure_unilaterale_sharp).",
+  "exercises": "Five solutions redone; the slit: J^-(p) is the triangle 0 < t ≤ 1, and it is disjoint from the cones of the points (0,ε); right.",
+  "neighbours": "Chapter 6 checks that its clock is open and strict; Chapter 7 repeats the definition of an admissible measure in the same words, and has K^-(p) = J^-(p) minus p on the line, which is not I^-(p); Chapter 8 uses Theorem 3.6 with both hypotheses checked. All agree with Definitions 3.1, 3.2, 3.5."
+ },
+ "lean": {
+  "verdict": "All names exist, are strict, and use only propext, Classical.choice, Quot.sound. None is weaker than the text.",
+  "statements": [
+   {
+    "n": "def:time-function",
+    "note": "Lean: strong morphism to the time-like line. Equivalent on arc-connected spacetimes, which are the only ones where the notes use it."
+   },
+   {
+    "n": "prop:reach",
+    "ok": true,
+    "note": "First countable, push-up, x in Zminus."
+   },
+   {
+    "n": "lem:trace",
+    "ok": true,
+    "note": "Also gives I^-."
+   },
+   {
+    "n": "thm:local-measures",
+    "ok": true,
+    "note": "R1, Lindelöf, Borel: weaker than the text. Local measures are measures on M carried by U."
+   },
+   {
+    "n": "thm:volume",
+    "ok": true,
+    "note": "Same hypotheses."
+   },
+   {
+    "n": "ex:half-chronology",
+    "ok": true,
+    "note": "Lean says « causally plain around 0 »; push-up there follows since plain implies push-up (prop:plain-pushup)."
+   },
+   {
+    "n": "ex:two-sides",
+    "ok": true,
+    "note": "The five hypotheses are those of the text."
+   }
+  ],
+  "suggestion": "A lemma mem_Kminus_iff_nhds in Causal/Reachable.lean, so that Definition 3.2 can be read against Lean."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "major",
+   "old": "Condition (1) for the future asks that they are negligible, if the line is on the boundary\nof the futures of its points (Example \\ref{ex:two-sides}).",
+   "new": "Condition (1) for the future asks that they are negligible, if each point $x$ of the line is a limit of points of $\\Ip{}(x)$, because $\\Ip{}(x)$ does not meet the line (Example \\ref{ex:two-sides}).",
+   "why": "False for the spacetime it is about, if « future » is the causal one, which is the one of condition (1): on E_0, a point p' of the line above p is in the interior of J+(p) (this is why the corrected definition of OQ-199 says I+(p) = Int(J+(p)) minus the line). Only the chronological future has the line on its boundary. The new sentence is the hypothesis of the example."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "We say that a set is \\defn[negligible set]{negligible} for a measure if it is contained in a set of measure $0$.\n\n\\begin{structural}\n\\begin{definition}[Admissible measure]\\label{def:admissible}\nA finite regular Borel measure $\\mu$ on $M$ is",
+   "new": "\\begin{structural}\n\\begin{definition}[Admissible measure]\\label{def:admissible}\nA set is \\defn[negligible set]{negligible} for a measure if it is contained in a set of measure $0$. A finite Borel measure $\\mu$ is \\defn[regular measure]{regular} if each Borel set $B$ contains compact sets $C$ with $\\mu(B\\wo C)$ as small as we want. A finite regular Borel measure $\\mu$ on $M$ is",
+   "why": "Two words of a ruled definition are defined outside it: « negligible » just before, « regular » one page later, in the proof of the next theorem. Both conditions and both halves of the proof of Theorem 3.7 (volume) rest on them."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "This is a finite measure. A finite Borel measure is regular if each Borel set $B$ contains compact sets $C$ with $\\mu(B\\wo C)$ as small as we want. This holds for each $\\mu_n$, and for $\\mu$: we take the union of finitely many of these compact sets, and neglect the end of the series.",
+   "new": "This is a finite measure. It is regular, since each $\\mu_n$ is: in a Borel set, we take the union of compact sets given by finitely many of the $\\mu_n$, and neglect the end of the series.",
+   "why": "Goes with the entry before: the definition is now where the word is first used."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "{How to make a continuous function which increases with time, from the relation « can act on »?}",
+   "new": "{How can one make a continuous function which increases with time, from the relation « can act on »?}",
+   "why": "English: « How to make …? » is not a question."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "and the open set $]-1,+\\infty[$ is the time-like line, which has the push-up property and is causally plain.",
+   "new": "and on the open set $]-1,+\\infty[$ the causality is that of the time-like line, which has the push-up property and is causally plain.",
+   "why": "An open interval is not the line; what is the same is the causality."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "For a compact set $C$ in the interior of the cone $\\{\\abs x\\leq-t\\}$, $\\Jp{}(C)$ is not closed: $p$ is in its closure.",
+   "new": "For a non-empty compact set $C$ in the interior of the cone $\\{\\abs x\\leq-t\\}$, $\\Jp{}(C)$ is not closed: $p$ is in its closure, and not in it.",
+   "why": "For C empty it is false; and « in its closure » alone does not say « not closed »."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "The causality has the push-up property and each point is a limit of its chronological past, so $K^-(A)=\\Ii{}(A)$.",
+   "new": "The causality has the push-up property and each point is a limit of points of its chronological past, so $K^-(A)=\\Ii{}(A)$ by Proposition \\ref{prop:reach}.",
+   "why": "As in the proposition, which is the reason."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "\\begin{remark} A globally hyperbolic, tarentin spacetime always has",
+   "new": "\\begin{remark}\\lean{Causal.Causality.GloballyHyperbolic.hasTimeFunction} A globally hyperbolic, tarentin spacetime always has",
+   "why": "The text says « it is in the Lean library » without the name. The Lean statement is exactly this one: Hausdorff, countable basis, globally hyperbolic, tarentin; T continuous, strictly increasing along ≤; « open » is not claimed, and the remark does not claim it."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "which is (c) for every $x$, and follows from (a).",
+   "new": "which contains (c) for every $x$, and follows from (a).",
+   "why": "Push-up also has the other half (x ≪ y ≤ z), and holds in each open set."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "The five ruled points are structural, and the spine is the chapter. Nothing is drowned after the second entry of `errors`. Proposition 3.3 and Lemma 3.4 are rightly tools.",
+  "later": "lecture.toml needs the [later] entry for thm:local-measures, as the writer says."
+ },
+ "questions": "OQ-199, OQ-201 and OQ-205 are open in registers/DECISIONS.md, and are asked, not decided. The three choices of OQ-205 are those of the row, whose recommendation is (a).",
+ "cuts": [
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "old": "If there is no time loop, $K^-(x)=K^-(y)$ implies $x=y$: an event is determined by what it reaches continuously.",
+   "new": "If there is no time loop, $K^-(x)=K^-(y)$ implies $x=y$.",
+   "why": "Repeats the title of the exercise, and says it in the wrong direction: K^-(x) is what is reached from x, in the past."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "old": "This is the case of an ordinary event, and one usually works with $\\Ii{}(x)$. But $\\Ii{}(x)$ may be empty,",
+   "new": "This is the case of an ordinary event. But $\\Ii{}(x)$ may be empty,",
+   "why": "« One usually works with » is about the literature; the next sentence gives the reason for K^- without it."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "old": "On the light-like line there is one for both: there $x$ is not a limit of points of $\\Ip{}(x)$, and $K^+(x)$ is larger than $\\Ip{}(x)$.",
+   "new": "On the light-like line there is one for both: there $x$ is not a limit of points of $\\Ip{}(x)$.",
+   "why": "The second half is Example 3.8 again."
+  }
+ ],
+ "method": "Proofs by hand; Lean statements and axioms printed from the existing oleans (no build); entries applied to a copy, compiled, and given to the gate.",
+ "not_checked": [
+  "the attribution to Levin",
+  "the sentences on what the paper assumes, except « strongly causal » in the statement on local measures (ETT.tex l.1094: there)"
+ ]
+}

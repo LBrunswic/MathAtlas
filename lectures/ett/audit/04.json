@@ -1,0 +1,200 @@
+{
+ "chapter": "lectures/ett/04-geroch.tex",
+ "auditor_round": 1,
+ "audited": {
+  "lectures/ett/04-geroch.tex": "de01af1781fff10011d83092a0b77bf0e071ea9afa1a7d999acd5a70f6ccfcb0"
+ },
+ "verdict": "major",
+ "verdict_note": "One entry of the table of hypotheses is wrong. All statements, proofs, examples and solutions are right; four steps are given their missing reason. The scaffold is marked honestly.",
+ "mathematics": {
+  "thm_geroch": "Redone. v_- > 0 and v_+ > 0 from no end point; T open by one curve through x (the last time at which c = x exists since points are closed); the bound v_-(c(t)) ≥ e^L v_+(c(0)) is right for t ≤ 0; the intersection of the pasts has positive measure since μ_- is finite; each level is met once since T is strict.",
+  "levels": "J^+(S) = {T ≥ s}: right, uses strict.",
+  "lem_chain": "Right. The junctions are locally finite; w ≤ all z_k; the limit time is in the interval of γ, because it is between t and t_0.",
+  "thm_cauchy_closed": "Right. Tarentin gives r_k → x with x in Int J^-(r_k).",
+  "lem_stuck": "Right. ρ > 0; the boundary of a closed ball is in the sphere, so the distance is exactly ρ/2; the lower bound r/2 near a limit is right.",
+  "thm_converse": "Right, in the three steps; the lemma is used with two different sets 𝒢, both hereditary. « Without time loop » and tarentin are used where the text says, after the entries.",
+  "thm_splitting": "Right: τ is continuous because {τ ≤ t} and {τ ≥ t} are inverse images of J^±(S).",
+  "table": [
+   "no time loop: wrong, see errors",
+   "compact intervals, tarentin: reworded",
+   "curves, without end point: right (positive: no end point; open: both; compact: both)",
+   "admissible measures: right (q exists because μ_- is finite)",
+   "countable basis: right; Theorem 4.2 itself does not use it (Lean: first countable)"
+  ],
+  "examples": "4.9, 4.10, 4.11 recomputed; right.",
+  "exercises": "The four solutions redone; right.",
+  "neighbours": "Definition 2.14 (image met once), Theorem 2.13 and Theorem 2.15 are used as they are stated. Chapters 6 and 8 say « strict » with the same meaning. One difference of notation: Ψ goes from S×ℝ to M here, and from M to ℝ×S in cor:smooth-splitting."
+ },
+ "paper_example": {
+  "where": "ETT.tex l.1313-1316: « two copies of (ℝ,≤,<) glued along ℝ_- », globally hyperbolic, with a Cauchy time function, not split",
+  "finding": "The writer is right, and more is true: as printed, with <, the example is not a topological spacetime in the sense of the paper.",
+  "readings": [
+   "Glued along ]-∞,0[ (open): the two points 0 are not separated, so the space is not Hausdorff. All the rest holds: causality (by gluing), tarentin, given by curves, no loop, compact intervals, no end point; {-1} and the pair {1,1'} are both met once by each inextensible curve. Hausdorff is the only hypothesis which fails.",
+   "Glued along ]-∞,0] (closed), with ≪ given by <: the chronological past of a point q of one branch contains 0 and no point of the other branch, so it is not open: this is not a causality.",
+   "Glued along ]-∞,0] with ≪ empty (two light-like lines): a topological spacetime, globally hyperbolic, given by curves, without end point; {-1} and {1,1'} are Cauchy surfaces, not homeomorphic, and it does not split. But 0 is inside no interval, since q is on one branch only: not tarentin."
+  ],
+  "flow": "In all readings there is no causal flow: a homeomorphism of M fixes the branch point, or the pair of points not separated, so the orbit of 0 would be constant. So nothing contradicts Theorem 4.8, whose proof does not use tarentin.",
+  "what_remains_true": "The sentence of the paper (no splitting in general) is true, with another example, by hand, not in Lean, all hypotheses of Theorem 4.2 being satisfied: in ℝ^{1,2}, let M be the plane {y=0} and the sector {x=0, 0≤y≤t/2}, with the curves drawn in M whose speed for the intrinsic distance is at most 1 (less than 1 for ≪). The end of the added segment moves at speed 1/2, so M is tarentin, and the future and past sets are open; M is closed in ℝ^{1,2}, so the intervals are compact; an area is admissible for both sides; t is a strict Cauchy time function. The level t=-1 is a line, and the level t=1 is a line with a segment attached: they are not homeomorphic. M is not a product S×ℝ: the end of the line of branching is one point, which every homeomorphism fixes, and the translations of ℝ would move it. This shows that the flow is needed in Theorem 4.8. It is a proposal for a target, or for the author; I did not put it in an entry."
+ },
+ "lean": {
+  "verdict": "All names exist; those of thm:geroch, thm:splitting, ex:not-strict, ex:skew are strict. All of them, and those of the scaffold, use only propext, Classical.choice, Quot.sound: no sorry is on the path of any of them.",
+  "scaffold": "GerochClosedOnly.lean, GerochClosedOnly/Chains.lean, CauchyClosedOrder.lean and CauchyClosedOrder/Step.lean contain no sorry, and import only strict files and each other. GerochCauchy.lean contains one sorry (l.835), in a conjectured repair which nothing uses; chronoMinkowski_counterexample does not depend on it. I recompiled that file: one warning, on that declaration.",
+  "marks": "The five points in the scaffold have \\scaffold{..}{OQ-202}, which prints « L? » and « waits on OQ-202 », and the note for the author says it, including the sorry of the last file. Honest.",
+  "row_202": "The row OQ-202 names the four files, and not GerochCauchy.lean, although Example 4.9 is marked as waiting on it. A yes to OQ-202 as written does not move the example. Add it to the row (after it is taken out of its file), or open a target for that.",
+  "terms": [
+   "thm:splitting (1) and (2), from the hypotheses printed (each orbit a causal curve, not constant; S Cauchy; J^±(S) closed; arcs; no loop; Hausdorff, countable basis): compiled, no sorry",
+   "thm:geroch-converse as printed, with J^-(q) ∩ J^+(S) compact, locally compact in place of metrizable: compiled, no sorry",
+   "each level T^{-1}(s): compiled, no sorry (Lean states s = 0)"
+  ],
+  "statements": [
+   {
+    "n": "thm:geroch",
+    "ok": true,
+    "note": "Same hypotheses; Hausdorff and first countable are enough. The last assertion is stated in Lean for s = 0 only; the general case is 15 lines. A lemma for all s would make the mark exact."
+   },
+   {
+    "n": "lem:chain",
+    "ok": true
+   },
+   {
+    "n": "thm:cauchy-closed",
+    "ok": true
+   },
+   {
+    "n": "thm:geroch-converse",
+    "ok": true,
+    "note": "Lean asks less: limits of ≤_U in U×U are related in M."
+   },
+   {
+    "n": "lem:stuck",
+    "ok": true,
+    "note": "Lean: for any relation, and a property hereditary for all subsets; the text follows, with « contained in an element of 𝒢 »."
+   },
+   {
+    "n": "thm:splitting",
+    "ok": true,
+    "note": "The closedness of J^±(S) is a hypothesis in Lean too, for S and for S'."
+   },
+   {
+    "n": "ex:chrono",
+    "ok": true,
+    "note": "Lean says « there is a strict Cauchy time function »; the text says which one, t. By hand: right."
+   }
+  ]
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "major",
+   "old": "no time loop & a point which is after $x$ is not before it: $T$ is strict\\\\",
+   "new": "no time loop & a curve cannot stay in a compact set (Theorem \\ref{thm:escape}); $x\\ll y$ implies $x\\neq y$. (An admissible measure already excludes time loops, by its condition (2))\\\\",
+   "why": "Wrong entry. T is strict because of condition (2) of an admissible measure: J^-(y) minus J^-(x) is not negligible if x ≤ y, x ≠ y. This condition excludes time loops by itself, since on a loop the two pasts are equal. In the proof, « no time loop » is used in Theorem 2.13 and to show x ≠ y when x ≪ y."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "the volumes are continuous (Theorem \\ref{thm:volume}); a curve with a bounded past is in $J(q,c(0))$\\\\",
+   "new": "the volumes are continuous (Theorem \\ref{thm:volume}); the set $J(q,c(0))$, which contains the curve before $c(0)$, is compact\\\\",
+   "why": "That the curve is in J(q,c(0)) uses neither hypothesis; that this set is compact is what is used. « Bounded past » has no meaning here."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "the volume of the past tends to a value which is not a maximum (Exercise \\ref{ex:one-volume}).",
+   "new": "the volume of the past tends to a value less than $\\mu_-(M)$ (Exercise \\ref{ex:one-volume}).",
+   "why": "« Not a maximum »: the volume of the past has no maximum on Minkowski space, so the sentence says nothing. What the exercise shows is that the limit is less than the total measure, which other curves approach."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "(Theorem \\ref{thm:gh-consequences}). It does not follow from the other ones",
+   "new": "(Theorem \\ref{thm:gh-consequences}): one takes $U=M$. It does not follow from the other ones",
+   "why": "The condition is on ≤_U and the reason given is on ≤. With U = M it is immediate."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "As $M$ has a countable basis, it is metrizable; let $d$ be a distance.",
+   "new": "As $M$ is locally compact, Hausdorff, with a countable basis, it is metrizable; let $d$ be a distance which defines its topology.",
+   "why": "A Hausdorff space with a countable basis need not be metrizable; local compactness is what gives it, and it is assumed here."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "So, for $n$ large, there is a last time at which $c_n$ is\nin $\\partial N$, at a point $z_n$, and $a_n\\leq z_n\\leq_Ub_n$.",
+   "new": "So, for $n$ large, $c_n$ leaves $N$ and $b_n\\in\\Int N$. There is a last time at which $c_n$ is\nin $\\partial N$, at a point $z_n$; then $c_n$ stays in $N\\subset U$, and $a_n\\leq z_n\\leq_Ub_n$.",
+   "why": "Two reasons are missing: why there is a last time (b_n is inside N), and why the relation is that of U."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "As $\\Jp{}(S)$ is closed, $b_n\\notin\\Jp{}(S)$ for $n$ large.",
+   "new": "By Theorem \\ref{thm:cauchy-closed}, $\\Jp{}(S)$ and $\\Jm{}(S)$ are closed. So $b_n\\notin\\Jp{}(S)$ for $n$ large.",
+   "why": "This is where Theorem 4.4 is used, so where « tarentin » is; it is not quoted in the proof."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "So $b_n\\in\\Jm{}(S)$ by Theorem \\ref{thm:cauchy}, and $a_n\\in\\Jm{}(S)$. As $\\Jm{}(S)$ is closed, $v\\in\\Jm{}(S)$: a contradiction.",
+   "new": "Hence $b_n\\in\\Jm{}(S)$ by Theorem \\ref{thm:cauchy}, and $a_n\\in\\Jm{}(S)$. At the limit, $v\\in\\Jm{}(S)$: a contradiction.",
+   "why": "Goes with the entry before."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "If $P$ was not empty, it would contain",
+   "new": "If $P$ were not empty, it would contain",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "Show that a set $S$ which contains one point of each orbit is a Cauchy surface.",
+   "new": "Show that a set $S$ which contains exactly one point of each orbit is a Cauchy surface.",
+   "why": "With two points on one orbit it is not one."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "severity": "minor",
+   "old": "In dimension at least $2$, the statement is proved for\na smooth metric with a time orientation.",
+   "new": "In dimension at least $2$, the statement is proved for\na smooth metric with a time orientation, with the files of \\question{OQ-202}.",
+   "why": "The row OQ-209 says it: the proof is on files that wait on OQ-202. Without this the author may think it is in the main library."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "The seven ruled points are structural; thm:cauchy-closed is well placed, before the converse and the splitting which use it. The spine is the chapter. Nothing is drowned.",
+  "later": "lecture.toml needs the three [later] entries of the writer."
+ },
+ "questions": "OQ-202 and OQ-209 are open, and asked, not decided. OQ-209 needs the words added in `errors`.",
+ "cuts": [
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "At each event, the clock compares what has already been with what remains.\n\\begin{lecfigure}",
+   "new": "\\begin{lecfigure}",
+   "why": "The spine (2) says it, and the figure shows it."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": " We now prove this for all the Cauchy surfaces.\n",
+   "new": "\n",
+   "why": "Announces the next section, whose title says it."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": " The next lemma makes the sequence.\n",
+   "new": "\n",
+   "why": "Announces the next statement, whose title says it."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "So these Cauchy surfaces have the same topology, and it determines that of $M$. If one of them is compact, they all are.",
+   "new": "If one of these Cauchy surfaces is compact, they all are.",
+   "why": "The first sentence is the theorem."
+  }
+ ],
+ "method": "Proofs by hand; statements and axioms printed from the existing oleans; three terms and GerochCauchy.lean compiled outside the hub (lake env lean, nothing written in the hub); entries applied to a copy, compiled, and given to the gate.",
+ "not_checked": [
+  "note (c) for the author: that the closedness of S, J^±(S) is nowhere in the paper in this generality",
+  "the references"
+ ]
+}
