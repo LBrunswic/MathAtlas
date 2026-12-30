@@ -52,12 +52,12 @@ boundary of a compact neighbourhood.
 ## SCOPE (disclosed)
 
 * Local compactness is needed in (B): `not_complete_imp_causallyCompact` (`Causal.Model.Complete`). That `≤` closed
-  is needed is not proved here; Minkowski space without the light is an example (scaffold, OQ-202).
-* **Relation to the files which wait on OQ-202.** `CausalScaffold.CauchyClosedOrder` has a lemma on
-  sequences (`exists_antitone_chain_of_hereditary`) which builds, with a metric, a decreasing sequence without
-  limit. Nothing is imported or copied from there: here one finds a minimal element, with a countable basis
+  is needed is not proved here; Minkowski space without the light is an example (`Causal.Model.GerochComplete`).
+* **Relation to `Causal.CauchyClosedOrder`**, which has a lemma on
+  sequences (`exists_antitone_chain_of_hereditary`): it builds, with a metric, a decreasing sequence without
+  limit. Here one finds a minimal element, with a countable basis
   and no metric. « A step on the boundary of a compact neighbourhood » is common to both, and comes from
-  the strict `Causal.CompactSlabsBase`.
+  `Causal.CompactSlabsBase`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

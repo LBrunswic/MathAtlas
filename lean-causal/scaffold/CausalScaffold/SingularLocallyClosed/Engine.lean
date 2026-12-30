@@ -10,7 +10,7 @@ Programme target T-loc-singular-locally-closed. **No label is marked.** Cited: `
 `Causal.Remarks.SingularLocallyClosed` writes the property out; here it is read as the engine's
 `Causality.IsCausallyClosedOn` and `Causality.LocallyCausallyClosed` (`CausalScaffold.GerochEquiv`),
 by unfolding, and the engine is applied once, to check that the form is the one it takes. This module
-is separate, and stays in the scaffold, because the engine is there (T-abs-geroch-engine, OQ-202).
+is separate, and stays in the scaffold, because the first engine is there; `Causal.GerochClosedOnly` needs no such engine.
 
 ## What is proved (no `sorry` in this file, none beneath it)
 
@@ -28,7 +28,7 @@ is separate, and stays in the scaffold, because the engine is there (T-abs-geroc
 
 * The equivalence of `theo:geroch_sing` and its « Moreover » are left to T-loc-singular-geroch.
 * `Causal.SingularRowsGeroch.geroch_sing_iii_imp_i` (`CausalScaffold.SingularRowsGerochEquiv`) is the
-  same statement with a `ConnectedSpace` hypothesis and a `sorry`; it is not edited here.
+  same statement with a `ConnectedSpace` hypothesis, and has no `sorry` since DEC-384.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

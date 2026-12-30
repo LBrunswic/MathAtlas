@@ -8,8 +8,8 @@ import Causal.NoGluing.Morphisms
 
 `theo:geroch` — `ETT.tex:1256`, implications (i)⇒(ii) and (ii)⇒(iii), both proved in full, with
 (ii) as the author ruled it (DEC-15): **a Cauchy time function strictly increasing along `≤`**
-(`geroch_i_imp_ii`, `geroch_ii_imp_iii`). The label is not marked because it is an equivalence
-whose third implication, (iii)⇒(i), is cited by the paper (`CausalScaffold.GerochEquiv`). The
+(`geroch_i_imp_ii`, `geroch_ii_imp_iii`). The label is not marked here because it is an equivalence
+whose third implication, (iii)⇒(i), is in `Causal.GerochClosedOnly` (the mark: OQ-202). The
 notions are those of DEC-13 (inextensible, `Causal.Inextensible`) and DEC-14 (Cauchy
 surface, `Causal.Cauchy`).
 

@@ -7,8 +7,8 @@ import Causal.NoGluing.Basic
 # Galileo's spacetime as printed: a precausality, which glues over a point and not over `ℝⁿ`, `n ≥ 1`
 
 Programme target `T-abs-gluing-retype-constructions` (DEC-167, DEC-309;
-`lean-causal/docs/GLUING-DESIGN.md`, §§ 3–4, step 2). Not marked: `rem:galileo_spacetime_not_strongly`
-— `ETT.tex:670`, `ex:causalities_lines` — `ETT.tex:265`. ETT-layer imports only, no model; the one
+`lean-causal/docs/GLUING-DESIGN.md`, §§ 3–4, step 2). Not marked here: `rem:galileo_spacetime_not_strongly`
+— `ETT.tex:670` (`Causal.Remarks.GalileoNotStronglyCausal`), `ex:causalities_lines` — `ETT.tex:265`. ETT-layer imports only, no model; the one
 metric notion is the unit circle, an instance. It restates, for the precausalities
 `galileoOn X` and `galileo n`, every theorem of `Causal.Galileo`,
 `Causal.GluingModels.NonMinimal` and `Causal.GluingModels.Minimal` on the former causalities

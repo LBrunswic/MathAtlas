@@ -26,7 +26,7 @@ So for a cone pair with nowhere empty open cones and without singular point, in 
 | causally arc-connected | automatic: `ConePair.causality_causallyArcConnected`, for every pair |
 | `J^±(p) ≠ {p}` | automatic: `Jminus_ne_singleton`, `Jplus_ne_singleton` |
 | local causal closedness (DEC-148) | automatic: `ConePair.localLimits_le` |
-| locally causally convex | not automatic; « causal », in (iii) only, is enough (`CausalScaffold.CauchyClosedOrder`, which awaits OQ-202) |
+| locally causally convex | not automatic; « causal », in (iii) only, is enough (`Causal.CauchyClosedOrder`) |
 | the pair of admissible measures | to assume |
 
 ## SCOPE (disclosed)

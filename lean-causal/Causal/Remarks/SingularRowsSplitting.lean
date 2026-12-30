@@ -65,7 +65,7 @@ natural causality is one), the theorems of `Causal.SingularSplitting` are applie
 * **Why unmarked.** The flow of `lem:vecteur` is a named hypothesis in this file (`IsCausalFlow`),
   discharged at `E₀` only. `Causal.Remarks.SingularFlow` proves that it exists at every Hausdorff,
   second countable `E_{≥0}`-manifold, and marks `lem:Sigma_separe`. The equivalence of
-  `theo:geroch_sing` is not here (its (iii)⇒(i) is in the scaffold, OQ-202).
+  `theo:geroch_sing` is not here (its (iii)⇒(i) is `Causal.SingularBTZMaximalPaper.gh_of_cauchy`; the form of the statement: OQ-210).
 * **The τ-flow is null.** Along an orbit `r` is constant, and `≪` asks `r₁ < r₂` (`ClosedLt`).
   No other flow helps: a chronal flow gives every point a chronological past, and a BTZ point has
   none. So the chronal-flow route (`IsCausalFlow.exists_isCauchySplitting_of_isChronalFlow`,

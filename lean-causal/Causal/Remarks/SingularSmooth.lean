@@ -66,7 +66,7 @@ commutes with them and is analytic off the axis (`AxisChange`) gives a structure
 | `sing_α(M)` | ⚠ read: `SFALocal.sing M α` (empty at `α = 2π`, DEC-74) |
 | the remark: strong causality | ⚠ strengthened, as ruled (DEC-18) |
 | the remark: « locally causally convex » (`theo:geroch`, l.1258) | ✓ `StronglyCausal`: a basis of causally convex neighbourhoods (l.662–666, DEC-7; l.1216) |
-| the remark: « all the hypotheses of Geroch's Theorem » | ✓ those printed and DEC-148's; OQ-130 asks whether `theo:geroch` needs more |
+| the remark: « all the hypotheses of Geroch's Theorem » | ✓ those printed and DEC-148's; `theo:geroch` needs no other (`Causal.GerochClosedOnly`) |
 
 ## SCOPE (disclosed)
 

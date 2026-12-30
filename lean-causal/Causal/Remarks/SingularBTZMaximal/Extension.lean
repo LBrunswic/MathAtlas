@@ -29,8 +29,8 @@ Programme target `T-loc-singular-btz-cauchy-maximal` (layer 3). No label is mark
 
 * « Globally hyperbolic » is `GloballyHyperbolic` (causal, compact diamonds), as in ETT and in `CauchyExtension`. For the paper it is « has
   a Cauchy surface » (l.869), and the two are equivalent by a theorem it cites (l.885). The first gives the second
-  (`SingularRowsGeroch.geroch_sing_i_imp_iii`); the converse is not in the strict library, and is proved in the scaffold, on files that wait on
-  OQ-202 (`CausalScaffold.SingularBTZMaximalPaper`).
+  (`SingularRowsGeroch.geroch_sing_i_imp_iii`); the converse is
+  `Causal.SingularBTZMaximalPaper.gh_of_cauchy`.
 * Second countable is asked of a BTZ-extension because the paper asks it of every `E_A`-manifold (l.742). It follows from the rest:
   `IsMassBTZEmbedding.secondCountable` (`Causal.Remarks.SingularBTZExists`).
 

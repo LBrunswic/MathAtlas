@@ -56,7 +56,7 @@ surface of `M` and of the open `U`; the slabs `J⁻(x) ∩ J⁺(S)` and `J⁺(x)
   closedness of `≤`, for a point above a neighbourhood of `x` in step 2, and, in the forms on the slabs, for `J⁻(S)` closed. Whether it can be
   dropped is not studied.
 * The compactness of the slabs and the closedness of `J^±(S)` follow, by hand, from the other hypotheses
-  (`CausalScaffold.GerochClosedOnly`, not imported: OQ-202). They are hypotheses here.
+  (`Causal.GerochClosedOnly`, not imported). They are hypotheses here.
 * `U ∪ O` itself is not claimed globally hyperbolic.
 * `causal_ladder` proves nothing here: the ladder has no node for a Cauchy surface or the slabs.
 

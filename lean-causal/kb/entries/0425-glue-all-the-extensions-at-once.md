@@ -26,4 +26,4 @@ assume it second countable (`SFALocal.*`, not `SFAManifolds.singularFlatAxioms`)
 (`IsMassBTZEmbedding.secondCountable`).
 
 **What may be said**: « globally hyperbolic » is « causal, with compact diamonds » in these files; with « has a Cauchy surface » the statements are in
-`CausalScaffold.SingularBTZMaximalPaper`, until OQ-202 is answered.
+`Causal.Remarks.SingularBTZMaximalPaper` (strict since DEC-384).

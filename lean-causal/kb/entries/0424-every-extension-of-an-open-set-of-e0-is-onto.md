@@ -24,4 +24,4 @@ classes by a lemma (`isCauchyMaximalIn_iff`, `isBTZMaximalIn_iff`).
 **An open set of `N` as an extension**, with the induced structure: `openCauchyExtension`, `openBTZExtension`.
 
 **« Globally hyperbolic ».** For the paper it is « has a Cauchy surface »; in `CauchyExtension` and `BTZExtension` it is « causal, with compact
-diamonds ». The two agree for singular flat spacetimes by files of the scaffold that wait on OQ-202 (`CausalScaffold.SingularBTZMaximalPaper`).
+diamonds ». The two agree for singular flat spacetimes (`Causal.SingularBTZMaximalPaper.gh_iff`, strict since DEC-384).

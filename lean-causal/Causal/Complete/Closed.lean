@@ -61,12 +61,9 @@ small neighbourhood of it give another one before it.
 * The chronology is not needed in (C): `isClosed_le_of_Kplus` reads `≤` only. That a condition of this kind is needed
   is not known here. The fork (`forkCausality`, `≪` empty) is complete with `≤` not closed, but it is not locally
   compact (near `w`; said here, not formalized).
-* **Relation to the files which wait on OQ-202.** Nothing is imported from them. The hypothesis on local limits
-  is `LocalLimitsLe` of `CausalScaffold.CauchyClosedOrder`, written out as in `Causal.Cone.Local`.
-  `le_opens_or_exists_frontier` is **the same statement** as `CauchyClosedOrder.exists_exit` of the file which waits,
-  with nearly the same proof: it is a fact on one curve, as the strict `exists_frontier_of_le`, and no part of what
-  OQ-202 asks; one of the two goes when that file graduates. The end of the proof of (C) is the step
-  `exists_frontier_of_mem_closure` of that file, with sequences in place of ultrafilters. The argument on
+* **Relation to `Causal.CauchyClosedOrder`.** The hypothesis on local limits is `LocalLimitsLe` of that file, written out as in
+  `Causal.Cone.Local`. `le_opens_or_exists_frontier` serves there too. The end of the proof of (C) is the step
+  `CauchyClosedOrder.exists_frontier_of_mem_closure`, with sequences in place of ultrafilters. The argument on
   sequences (`Causal.Complete.Compact`) is another one, and there is no Cauchy surface here.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

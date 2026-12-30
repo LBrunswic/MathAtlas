@@ -21,8 +21,8 @@ point no measure is admissible in the past and in the future at once; the obstru
 `theo:geroch_sing`'s (i)⇒(ii) and (i)⇒(iii) hold at every Hausdorff, second countable, globally
 hyperbolic `M` with no hypothesis left, and (ii)⇒(iii) at every strongly causal one (DEC-18). The
 equivalence itself is stated at genuine `E_{≥0}`-manifolds in the scaffold remainder
-`CausalScaffold.SingularRowsGerochEquiv` (same full names), where it rests on one tagged `sorry`,
-its (iii)⇒(i).
+`CausalScaffold.SingularRowsGerochEquiv` (same full names); its (iii)⇒(i) is
+`Causal.SingularBTZMaximalPaper.gh_of_cauchy`.
 
 > As soon as a spacetime carries the analogue of a BTZ line --- a causal chain along which
 > chronological pasts are empty --- no measure on it is admissible in the past and in the future
@@ -73,8 +73,8 @@ its (iii)⇒(i).
   hyperbolic with a massive line (`nonvacuous_epi_geroch`), and carrying a measure admissible both
   ways (`epi_admissible_both`: the BTZ point cannot be dropped).
 * **The equivalence, stated** (`geroch_sing`, `geroch_sing_of_isAtlasCausalityDEC25`): in the
-  scaffold remainder `CausalScaffold.SingularRowsGerochEquiv`, resting on `geroch_sing_iii_imp_i`,
-  a tagged `sorry`; this module is sorry-free.
+  scaffold remainder `CausalScaffold.SingularRowsGerochEquiv`, where `geroch_sing_iii_imp_i`
+  is a corollary of `Causal.SingularBTZMaximalPaper.gh_of_cauchy`; this module is sorry-free.
 
 ## Hypothesis checklist
 
@@ -99,19 +99,11 @@ its (iii)⇒(i).
 * **What is marked.** The readings are ruled (DEC-25, DEC-150, DEC-151, DEC-152, DEC-167), and
   `rem:mesure_unilaterale` is marked. `rem:mesure_unilaterale_ptr` is false in the generality
   printed (`Causal.MeasureRemarks`). `theo:geroch_sing` is not marked: the
-  equivalence of `theo:geroch_sing` (scaffold remainder) rests on one `sorry` (OQ-32); its splitting rests
+  form of the equivalence (scaffold remainder, no `sorry`) is asked in OQ-210; its splitting rests
   here on `VecteurFlow`, and is proved with no flow assumed in `Causal.Remarks.SingularFlow`.
-* **The one `sorry`** (in the scaffold remainder `CausalScaffold.SingularRowsGerochEquiv`),
-  `geroch_sing_iii_imp_i`: (iii)⇒(i) at a strongly causal, connected,
-  Hausdorff, second countable `E_{≥0}`-manifold. The paper's route is `theo:geroch`'s cited
-  (iii)⇒(i), false for topological spacetimes (OQ-32, `CausalScaffold.GerochCauchy`). OQ-33's
-  witness against the abstract form, chronological Minkowski space, has an isomorphic chart at no
-  point, for any singular structure (by hand: a chart isomorphism carries `≤` and `≪` of an open
-  set onto a model's, and every open set of a model contains `x ≤ y`, `x ≠ y`, not `x ≪ y`, which
-  the reflexive chronological causality excludes; not formalized, `CausalScaffold.GerochCauchy`
-  being a scaffold module), so the statement here is not refuted. Its proof needs
-  O'Neill's quasi-limits of causal curves with the local closedness of the models' relations
-  (`lem:densite_modele`); the library has neither.
+* **(iii)⇒(i)**, not here: `Causal.SingularBTZMaximalPaper.gh_of_cauchy`, at every Hausdorff, second countable
+  `E_{≥0}`-manifold. For topological spacetimes it is false without local causal closedness
+  (`CausalScaffold.GerochCauchy`), which the models have (`Causal.Remarks.SingularLocallyClosed`).
 * **`sing₀(M)`** is `SFALocal.sing M 0` (brunswic2021cauchy Cor. 1.5). The `E₀`-manifold forms
   follow through `SFALocal.isoChartsCoverDEC25_of_e0` and `SFALocal.sing_eq_of_e0Covered`, not
   stated.

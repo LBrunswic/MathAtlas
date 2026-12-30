@@ -69,7 +69,7 @@ Cone fields without singular point have both (`Causal.ConePair.exists_opens_clos
   sets).
 * The theorems of `Causal.NestedCausalities` stay: those on diamonds do not ask `C'` tarentin, and
   `inextensibleNestedOn_top` asks `J^±(x)` closed at each point, which does not give (L').
-* `CausalScaffold.GerochClosedOnly` and its chain lemma are not used: finitely many convex sets take its place.
+* `Causal.GerochClosedOnly` and its chain lemma are not used: finitely many convex sets take its place.
 * `causal_ladder` is not used: local closedness has no node.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

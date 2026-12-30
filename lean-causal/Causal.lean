@@ -429,6 +429,8 @@ import Causal.Remarks.SingularBTZExists.Example
 import Causal.Remarks.SingularComponents.Pieces
 import Causal.Remarks.SingularComponents
 import Causal.Remarks.SingularComponents.Angles
+import Causal.Remarks.SingularBTZMaximalPaper
+import Causal.Remarks.GalileoNotStronglyCausal
 import Causal.Remarks.SingularComponents.Example
 import Causal.Remarks.MisnerCone.Model
 import Causal.Remarks.MisnerCone.Causality
@@ -534,6 +536,10 @@ import Causal.LocalPlainness
 import Causal.FlrwTwoCausalities
 import Causal.ChainsOrderCompact
 import Causal.CompactSlabsBase
+import Causal.GerochClosedOnly.Chains
+import Causal.GerochClosedOnly
+import Causal.CauchyClosedOrder.Step
+import Causal.CauchyClosedOrder
 import Causal.CompactSlabs
 import Causal.CauchySliceCausal
 import Causal.CauchySliceOrder
@@ -541,6 +547,8 @@ import Causal.BTZCauchyMaximal.Descent
 import Causal.BTZCauchyMaximal
 import Causal.VerticalBox
 import Causal.Model.CompactSlabs
+import Causal.Model.GerochClosedOnly
+import Causal.Model.CauchyClosedOrder
 import Causal.Model.CauchySliceCausal
 import Causal.Model.ShortGeometry
 import Causal.UnionGloballyHyperbolic

@@ -435,3 +435,5 @@ rediscover. One fact per entry.
 | [0430](entries/0430-ideal-points-directed-futures.md) | pattern | Ideal points: « indecomposable » is « directed »; a future inside some J⁺(x) is a point |
 | [0431](entries/0431-a-dense-part-has-the-same-completion.md) | pattern | A dense part with the same chronology has the same completion |
 | [0432](entries/0432-a-btz-line-and-null-infinity-are-exchanged.md) | fact | A BTZ line and a line of the past null infinity are exchanged by an automorphism of the causality |
+| [0433](entries/0433-a-chain-above-a-cauchy-surface-converges.md) | pattern | A strictly decreasing chain above a Cauchy surface converges: `theo:geroch` (iii)⇒(i) needs neither open `J^±` nor closed `J^±(S)` as hypotheses |
+| [0434](entries/0434-a-cauchy-surface-closes-the-causal-relation.md) | pattern | A Cauchy surface closes the causal relation and makes a causal spacetime strongly causal; the last exit from a small compact set, then two chains |

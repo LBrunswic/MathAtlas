@@ -56,9 +56,9 @@ meets a BTZ point without being on a closed BTZ line.
 ## SCOPE (disclosed)
 
 * Causality only. That the diamonds are compact, so (iii) ⇒ (i) in full, is not here; nor is strong
-  causality. Both follow from causality and a Cauchy surface by `CausalScaffold.CauchyClosedOrder`, which
-  waits on OQ-202.
-* No Geroch engine: no import of `CausalScaffold.Geroch*`.
+  causality. Both follow from causality and a Cauchy surface by `Causal.CauchyClosedOrder`
+  (`Causal.SingularBTZMaximalPaper.gh_iff`).
+* No Geroch engine: no import of `Causal.GerochClosedOnly` nor of `CausalScaffold.Geroch*`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

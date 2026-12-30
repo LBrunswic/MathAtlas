@@ -35,7 +35,7 @@ marked.**
 
 ## SCOPE (disclosed)
 
-* The example without light is also in a scaffold file which waits on OQ-202 (`CausalScaffold.GerochCauchy`). It is not imported
+* The example without light is also in a scaffold file (`CausalScaffold.GerochCauchy`). It is not imported
   and nothing is copied: here the light is taken away from any causality, and completeness is inherited.
 * For `X = ℝⁿ`, « without the light » is `staticWithoutLight (EuclideanSpace ℝ (Fin n))`; it is not compared with
   `Causal.minkowski`.

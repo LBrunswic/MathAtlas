@@ -1,13 +1,13 @@
 import Causal.Geroch
 import Causal.CauchySeparation
+import Causal.GerochClosedOnly
 
 /-!
 # The generalised Geroch theorem, repaired by local causal closedness (DEC-148)
 
-`theo:geroch` — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306). **Not marked**:
-the repaired (iii)⇒(i) is proved sorry-free only under two hypotheses the paper does not have
-(causal openness, chronal cones); in the form the author ruled (DEC-148) it rests on one `sorry`
-(SCOPE). `theo:geroch_sing` — `ETT.tex:1771` — is not certified here: its (iii)⇒(i) under DEC-149
+`theo:geroch` — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306). **Not marked
+here**: the form the author ruled (DEC-148) is proved in `Causal.GerochClosedOnly`, from which this
+file takes its (iii)⇒(i); the printed form, kept below, is false. `theo:geroch_sing` — `ETT.tex:1771` — is not certified here: its (iii)⇒(i) under DEC-149
 is `CausalScaffold.GerochIIIImpI`, from this file's engine. `theo:geroch_mr` (`ETT.tex:1002`) is
 cited by the paper and not formalized (no Lorentzian manifolds).
 
@@ -41,8 +41,8 @@ neighbourhood `U` with `≤_U` closed in `U × U`.
 * **Repaired `theo:geroch`, sorry-free**: `geroch_of_locallyCausallyClosed_of_causallyOpen`, the
   paper's hypotheses with local causal closedness, causal openness (DEC-8) and `I^±(x) ≠ ∅`.
 * **Repaired `theo:geroch` as ruled**: `geroch_of_locallyCausallyClosed`, the paper's hypotheses
-  with local causal closedness; (iii)⇒(i) (`geroch_iii_imp_i_of_locallyCausallyClosed`) is its
-  one `sorry`. `geroch_tfae_locallyCausallyClosed`: (i) ⇔ (ii) ∧ L ⇔ (iii) ∧ L.
+  with local causal closedness; its (iii)⇒(i), `geroch_iii_imp_i_of_locallyCausallyClosed`, is
+  `Causal.GerochClosedOnly`'s. `geroch_tfae_locallyCausallyClosed`: (i) ⇔ (ii) ∧ L ⇔ (iii) ∧ L.
 * Local causal closedness cannot be dropped: chronological Minkowski space has every other
   hypothesis of the engine and of the sorry-free form, and is not GH
   (`CausalScaffold.GerochIIIImpI`: `chronoMinkowski_not_locallyCausallyClosed`).
@@ -62,14 +62,8 @@ neighbourhood `U` with `≤_U` closed in `U × U`.
 
 ## SCOPE (disclosed)
 
-* **Two `sorry`s.** The repaired one is `geroch_iii_imp_i_of_locallyCausallyClosed` (the other is
-  the printed form's, below). The engine gives it as soon
-  as `J^∓(W)` is open for open `W` and `J^±(S)` is closed. The first enters only through
-  `PastUnboundedAt.of_le` and its time reversal (the past-unbounded points form a future set).
-  The second the
-  library derives only from chronology at every point (`sigma_separe_of_nonemptyChronalCones`)
-  or from `SingularFlatAxioms`. Neither is a hypothesis of `theo:geroch`; whether (iii)⇒(i) holds
-  with local causal closedness alone is open.
+* **One `sorry`**, the printed form's, below, which is false. The engine asks that `J^∓(W)` be open for
+  open `W` and `J^±(S)` closed; `Causal.GerochClosedOnly` needs neither for `theo:geroch`.
 * **Reading of DEC-148**: `∃` one open `U ∋ p` with `≤_U` closed in `U × U`; a closed `≤_M`
   gives it with `U = M`. With strong causality and causal arc-connectedness it implies DEC-148's
   literal « `≤_M` closed near every point », which is all the engine uses; the converse is not
@@ -751,19 +745,20 @@ theorem geroch_of_locallyCausallyClosed_of_causallyOpen (hT : C.Tarentin)
   tfae_finish
 
 /-- **`theo:geroch` (iii)⇒(i), repaired as ruled (DEC-148)**: the paper's hypotheses (with the
-second countability of `def:category_topological_spacetimes`) and local causal closedness. Rests
-on one `sorry`: `globallyHyperbolic_of_isCauchySurface_of_isOpen` proves it once `J^∓` of open sets
-are open and `J^±(S)` closed, which these hypotheses are not known to give. -/
+second countability of `def:category_topological_spacetimes`) and local causal closedness. It is
+`IsCauchySurface.globallyHyperbolic_of_locallyClosedLe` (`Causal.GerochClosedOnly`). -/
 theorem geroch_iii_imp_i_of_locallyCausallyClosed (hT : C.Tarentin)
     (hC : C.CausallyArcConnected) (hSC : C.StronglyCausal) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})
     (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) (hμp : C.AdmissibleFuture μp)
     (hμm : C.AdmissiblePast μm) (hL : C.LocallyCausallyClosed)
     (h : ∃ S : Set M, C.IsCauchySurface S) : C.GloballyHyperbolic := by
-  sorry -- SORRY(theo:geroch): open; globallyHyperbolic_of_isCauchySurface_of_isOpen (sorry-free, this file) proves it once J^∓ of every open set is open and J^±(S) is closed for the Cauchy surface S, and geroch_iii_imp_i_of_causallyOpen once M is causally open with nonempty chronal cones; neither J^∓(W) open nor J^±(S) closed is a hypothesis of theo:geroch or is derived from them here (the library closes J^±(S) only from chronology at every point, IsCauchySurface.sigma_separe_of_nonemptyChronalCones, or from SingularFlatAxioms); the openness enters the engine only through PastUnboundedAt.of_le and its time reversal
+  obtain ⟨_, hS⟩ := h
+  exact hS.globallyHyperbolic_of_locallyClosedLe hT hC hSC
+    (locallyClosedLe_of_forall_exists_closedOn hC hSC hL)
 
 /-- **`theo:geroch`, repaired as ruled (DEC-148)**: under the paper's hypotheses and local causal
-closedness, (i) ⇔ (ii) ⇔ (iii). (i)⇒(ii)⇒(iii) are proved (`Causal.Geroch`); (iii)⇒(i) is
-`geroch_iii_imp_i_of_locallyCausallyClosed`, one `sorry`. -/
+closedness, (i) ⇔ (ii) ⇔ (iii). (i)⇒(ii)⇒(iii) are `Causal.Geroch`; (iii)⇒(i) is
+`geroch_iii_imp_i_of_locallyCausallyClosed`. No `sorry`. -/
 theorem geroch_of_locallyCausallyClosed (hT : C.Tarentin) (hC : C.CausallyArcConnected)
     (hSC : C.StronglyCausal) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})
     (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) (hμp : C.AdmissibleFuture μp)

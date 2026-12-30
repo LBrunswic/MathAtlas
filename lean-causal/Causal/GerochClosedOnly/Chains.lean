@@ -5,7 +5,7 @@ import Causal.CauchySeparation
 # Chains above a Cauchy surface
 
 ETT programme, layer 1 (T-abs-geroch-closed-only). **No label is marked.** The tools of
-`CausalScaffold.GerochClosedOnly`.
+`Causal.GerochClosedOnly`.
 
 * `exists_tendsto_of_chain_mem_Jplus`, new: a strictly decreasing chain of points of `J⁺(S)`, `S` a
   Cauchy surface, converges. This is what replaces the openness of `J^∓` in the Geroch engine.
@@ -14,7 +14,7 @@ ETT programme, layer 1 (T-abs-geroch-closed-only). **No label is marked.** The t
 * `exists_pastNoncompactAt_frontier_of_closedOn`, `exists_frontier_closure_Jplus`, `exists_antitone_chain`,
   `exists_causalCurveIn_univ_of_chain`, `tendsto_of_mapClusterPt_of_chain`,
   `isClosed_inter_setOf_le`: repeated, proofs unchanged, from the engine section of
-  `CausalScaffold.GerochEquiv`, which may be read and not imported (OQ-202).
+  `CausalScaffold.GerochEquiv`.
 
 ## SCOPE (disclosed)
 

@@ -32,7 +32,7 @@ be connected (`BTZ_HAL_1.tex:742`, `:869`, `:1251`; l.797 adds the word where it
 * Instance: `Causal.Remarks.SingularComponents.Example`, a spacetime with two components that is not BTZ-maximal.
 * All angles; the statements among the `E_A`-manifolds are in `Causal.Remarks.SingularComponents.Angles`.
 * « Globally hyperbolic » is causal with compact diamonds, as in `Causal.Remarks.SingularBTZMaximal.Extension`; for the paper it is « has a Cauchy surface » (l.869). The
-  form with the definition of the paper is in the scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202.
+  form with the definition of the paper is `Causal.Remarks.SingularBTZMaximalPaper`.
 * « A union of BTZ lines » is read as a set of BTZ points (arXiv 2108.12631, `BTZ_1.tex:325`).
 * In `cauchy_btz_cauchy_manifold` the competitors of the hypotheses and those of the conclusion are in one universe, any one.
 

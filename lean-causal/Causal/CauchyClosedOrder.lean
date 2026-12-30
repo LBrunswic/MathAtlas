@@ -1,5 +1,5 @@
-import CausalScaffold.CauchyClosedOrder.Step
-import CausalScaffold.GerochClosedOnly
+import Causal.CauchyClosedOrder.Step
+import Causal.GerochClosedOnly
 import Causal.StrongCausalityCriteria
 
 /-!
@@ -63,9 +63,9 @@ A causal, closed relation on a locally compact Hausdorff space is strongly causa
 
 ## SCOPE (disclosed)
 
-* **What cannot be dropped**, by hand, not in Lean. *Causal*, for strong causality and global
-  hyperbolicity: the timelike circle, `S` a point, where `≤` is closed. *Local causal closedness*: chronological Minkowski space, strongly causal and not globally hyperbolic
-  (`CausalScaffold.GerochCauchy`). *Tarentin, or `J^±(S)` closed*: on the 2-torus foliated by lines of
+* **What cannot be dropped.** *Causal*, for strong causality and global
+  hyperbolicity: the timelike circle, `S` a point, where `≤` is closed (`Causal.CauchyCausal.Instances`). *Local causal closedness*: chronological Minkowski space, strongly causal and not globally hyperbolic
+  (`CausalScaffold.GerochCauchy`; `Causal.Model.GerochComplete` in the strict library). *Tarentin, or `J^±(S)` closed*, by hand, not in Lean: on the 2-torus foliated by lines of
   irrational slope, with `≤` the order of each line (`x ≤_U y` when the segment lies in `U`) and `≪`
   empty, a set `S` with one point on each line is a Cauchy surface; it is causal, causally arc-connected
   and `≤_U` is closed for `U` a small flow box, but `≤` is not closed and it is not strongly causal. Its

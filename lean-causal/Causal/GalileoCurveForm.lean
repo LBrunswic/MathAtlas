@@ -85,7 +85,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
   phrased; formalized as `Precausality.generated`: over a cover, relations in `V ⊓ O`) is a
   different operation, since `V ⊓ O` need not be convex. Argued, not formalized: over a cover by
   small sets that precausality depends on the cover and is not absolutely minimal.
-* `rem:galileo_spacetime_not_strongly` (`ETT.tex:670`), about item 4 as printed, is not marked.
+* `rem:galileo_spacetime_not_strongly` (`ETT.tex:670`) is in `Causal.Remarks.GalileoNotStronglyCausal`, `n ≥ 1` (DEC-383).
   Its argument holds verbatim for the curve form (`galileoCurve_diamond_top`,
   `galileoCurve_slab_subset_of_convex`; `¬ StronglyCausal`, `n ≥ 1`).
 * For `n = 0` the negative conjuncts are not claimed (the space is a line).

@@ -2,13 +2,13 @@ import Causal.Remarks.SingularComponents.Angles
 import Causal.Remarks.SingularCauchyCausal
 import Causal.Remarks.SingularLocallyClosed
 import Causal.Remarks.SingularSmoothTime
-import CausalScaffold.CauchyClosedOrder
+import Causal.CauchyClosedOrder
 
 /-!
 # « Globally hyperbolic » read as « has a Cauchy surface », for the sentence of `BTZ_HAL_1.tex:1455`
 
-Programme targets `T-loc-singular-btz-cauchy-maximal`, `T-loc-singular-btz-components` (layer 3). No label is marked. No `sorry`. In the scaffold because it rests on
-`CausalScaffold.GerochClosedOnly` and `CausalScaffold.CauchyClosedOrder`, which wait on OQ-202.
+Programme targets `T-loc-singular-btz-cauchy-maximal`, `T-loc-singular-btz-components` (layer 3). No label is marked. No `sorry`. It rests on
+`Causal.GerochClosedOnly` and `Causal.CauchyClosedOrder` (DEC-384).
 
 > If a `E_A`-manifold has a Cauchy-surface, it is globally hyperbolic. (`BTZ_HAL_1.tex:869`)
 

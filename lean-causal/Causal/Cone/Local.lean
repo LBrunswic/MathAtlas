@@ -18,7 +18,7 @@ Source of the limit argument: Bernard–Suhr, arXiv 1512.08410, Lemma 2.12.
 * `ConePair.exists_closedOn`: without singular point, every point has an open `U` with `≤_U` closed in `U × U`, the second
   reading of DEC-148.
 * `ConePair.localLimits_le`: then every point has an open `U` such that a limit in `U × U` of pairs related in `U` is
-  related in `M`. This is `LocalLimitsLe` of the scaffold (`CausalScaffold.CauchyClosedOrder`), written out.
+  related in `M`. This is `LocalLimitsLe` of `Causal.CauchyClosedOrder`, written out.
 
 ## The argument
 
@@ -44,7 +44,7 @@ that realise `x_n ≤_U y_n` are given a common Lipschitz constant (`IsLipCurve.
 * **The first reading of DEC-148**, `≤_M` closed near every point, is not claimed: it also speaks of the curves that leave `U` and
   come back. By hand, the torus with, as cones, the half lines of an irrational flow has every other property here, and `≤_M` closed
   near no point. The two readings agree on a strongly causal spacetime (by hand), and in the presence of a Cauchy surface on a
-  causal, tarentin one (`CausalScaffold.CauchyClosedOrder`, `tfae_closed_near`).
+  causal, tarentin one (`Causal.CauchyClosedOrder`, `tfae_closed_near`).
 * The `≤` is that of locally Lipschitz curves. Nothing is said of the smaller relation of the piecewise `C¹` causal curves.
 * `theo:geroch` is neither proved nor marked here.
 

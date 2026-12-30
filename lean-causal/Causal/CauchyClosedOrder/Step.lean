@@ -1,13 +1,13 @@
-import CausalScaffold.GerochClosedOnly.Chains
+import Causal.GerochClosedOnly.Chains
+import Causal.Complete.Closed
 
 /-!
 # The step towards a closed causal relation
 
 ETT programme, layer 1 (T-abs-cauchy-closed-order). **No label is marked.** The tools of
-`CausalScaffold.CauchyClosedOrder`.
+`Causal.CauchyClosedOrder`.
 
-* `exists_exit`: a causal curve that ends in the interior of `N ⊆ U` lies in `N`, or has a last point
-  on the frontier of `N`, from which it stays in `U`.
+* The last exit from `N`, for one curve, is `Causality.le_opens_or_exists_frontier` (`Causal.Complete.Closed`).
 * `exists_frontier_of_mem_closure`: if `(x, w)` is a limit of related pairs and `x ≰ w`, the same holds
   for some `z ≤ w` on the frontier of any small compact neighbourhood `N` of `w`. « Small »: `N` lies in
   an open `U` such that limits in `U` of pairs related in `U` are related in `M` (`GoodSet`).
@@ -36,42 +36,6 @@ theorem GoodSet.mono ⦃A B : Set M⦄ (h : A ⊆ B) (hB : GoodSet C B) : GoodSe
   let ⟨U, hU, hR⟩ := hB
   ⟨U, h.trans hU, hR⟩
 
-/-- **The last exit.** If `a ≤ b`, `b` in the interior of a closed `N ⊆ U`, then `a ∈ N` and `a ≤_U b`,
-or some `z` of the frontier of `N` has `a ≤ z` and `z ≤_U b`. -/
-theorem exists_exit (hC : C.CausallyArcConnected) {N : Set M} (hN : IsClosed N) {U : Opens M}
-    (hNU : N ⊆ U) {a b : M} (hb : b ∈ interior N) (hab : C.le ⊤ a b) :
-    (a ∈ N ∧ C.le U a b) ∨ ∃ z ∈ frontier N, C.le ⊤ a z ∧ C.le U z b := by
-  obtain ⟨γ, hγ, rfl, rfl⟩ := (hC ⊤ le_rfl a b).1.1 hab
-  have hcont : ContinuousOn γ (Icc 0 1) := CurveOn.continuousOn C.isRelFamily_le hγ
-  have hrest : ∀ s ∈ Icc (0 : ℝ) 1, (∀ t ∈ Icc s 1, γ t ∈ N) → C.le U (γ s) (γ 1) :=
-    fun s hs h =>
-      have hU : C.CausalCurveOn U γ s 1 :=
-        CurveOn.restrict hγ hs.1 le_rfl le_top fun t ht => hNU (h t ht)
-      hU.le_of_le le_rfl hs.2 le_rfl
-  set T : Set ℝ := Icc 0 1 ∩ γ ⁻¹' (interior N)ᶜ with hT
-  rcases T.eq_empty_or_nonempty with he | hne
-  · have hin : ∀ t ∈ Icc (0 : ℝ) 1, γ t ∈ N := fun t ht => by
-      by_contra h
-      exact (he ▸ ⟨ht, fun h' => h (interior_subset h')⟩ : t ∈ (∅ : Set ℝ))
-    exact Or.inl ⟨hin 0 ⟨le_rfl, zero_le_one⟩, hrest 0 ⟨le_rfl, zero_le_one⟩ hin⟩
-  have hTc : IsCompact T := isCompact_Icc.of_isClosed_subset
-    (hcont.preimage_isClosed_of_isClosed isClosed_Icc isOpen_interior.isClosed_compl)
-    inter_subset_left
-  obtain ⟨s, ⟨hs, hsN⟩, hmax⟩ := hTc.exists_isGreatest hne
-  have hs1 : s < 1 := lt_of_le_of_ne hs.2 fun h => hsN (h ▸ hb)
-  have hafter : MapsTo γ (Ioc s 1) (interior N) := fun t ht => by
-    by_contra h
-    exact absurd (hmax ⟨⟨hs.1.trans ht.1.le, ht.2⟩, h⟩) (not_le.2 ht.1)
-  have hcl : γ s ∈ closure (interior N) :=
-    ((hcont s hs).mono fun t ht => ⟨hs.1.trans ht.1.le, ht.2⟩).mem_closure
-      (by rw [closure_Ioc hs1.ne]; exact ⟨le_rfl, hs1.le⟩) hafter
-  have hsN' : γ s ∈ N := hN.closure_subset (closure_mono interior_subset hcl)
-  refine Or.inr ⟨γ s, ⟨subset_closure hsN', hsN⟩, hγ.le_of_le le_rfl hs.1 hs.2,
-    hrest s hs fun t ht => ?_⟩
-  rcases ht.1.eq_or_lt with h | h
-  · exact h ▸ hsN'
-  · exact interior_subset (hafter ⟨h, ht.2⟩)
-
 /-- **The step**: if `(x, w)` is a limit of related pairs and `x ≰ w`, then for every compact good `N`
 with `w` in its interior some `z` of the frontier of `N` has `z ≤ w`, `(x, z)` a limit of related pairs,
 and `x ≰ z`. -/
@@ -89,7 +53,7 @@ theorem exists_frontier_of_mem_closure [T2Space M] (hC : C.CausallyArcConnected)
   have hev : ∀ᶠ p in (u : Filter (M × M)), (p.1 ∈ N ∧ C.le U p.1 p.2) ∨
       ∃ z ∈ frontier N, C.le ⊤ p.1 z ∧ C.le U z p.2 := by
     filter_upwards [huR, h2 (isOpen_interior.mem_nhds hwN)] with p hp hpN
-    exact exists_exit hC hN.isClosed hNU hpN hp
+    exact le_opens_or_exists_frontier hC hN.isClosed hNU hpN hp
   rcases Ultrafilter.eventually_or.1 hev with h | h
   · -- the curves stay in `N`: then `x ≤ w`
     have hx : x ∈ N := hN.isClosed.mem_of_tendsto h1 (h.mono fun _ hp => hp.1)

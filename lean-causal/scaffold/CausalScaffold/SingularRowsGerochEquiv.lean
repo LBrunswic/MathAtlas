@@ -1,17 +1,17 @@
+import Causal.Remarks.SingularBTZMaximalPaper
 import Causal.Remarks.SingularRowsGeroch
 
 /-!
-# `theo:geroch_sing`, the equivalence at a genuine `E_{≥0}`-manifold (one tagged `sorry`)
+# `theo:geroch_sing`, the equivalence at a genuine `E_{≥0}`-manifold (no `sorry`)
 
 The scaffold remainder of target `T-ett-singular-rows-geroch`, split at graduation; the rest is the
 strict `Causal.Remarks.SingularRowsGeroch`, and the full names stay in
 `Causal.SingularRowsGeroch`. Cited, unmarked: `theo:geroch_sing` — `ETT.tex:1772–1778`.
 
 * `geroch_sing_iii_imp_i`: (iii)⇒(i) at a strongly causal (DEC-18), connected, Hausdorff, second
-  countable `E_{≥0}`-manifold, stated, resting on one tagged `sorry` (OQ-32; target
-  T-ett-geroch-iii-i).
-* `geroch_sing`, `geroch_sing_of_isAtlasCausalityDEC25`: the equivalence (i)⇔(ii)⇔(iii), resting on
-  it; the other directions are the strict module's.
+  countable `E_{≥0}`-manifold, a corollary of `SingularBTZMaximalPaper.gh_of_cauchy` (strict since DEC-384).
+* `geroch_sing`, `geroch_sing_of_isAtlasCausalityDEC25`: the equivalence (i)⇔(ii)⇔(iii), from it and
+  the other directions, which are the strict module's.
 
 ## Hypothesis checklist
 
@@ -22,11 +22,8 @@ strict `Causal.Remarks.SingularRowsGeroch`, and the full names stay in
 
 ## SCOPE (disclosed)
 
-* **The `sorry`** is (iii)⇒(i), `theo:geroch`'s cited step, false for topological spacetimes as
-  formalized (OQ-32). At an `E_{≥0}`-manifold it needs quasi-limits of causal curves with the local
-  closedness of the models' relations (`lem:densite_modele`, proved in the models, not transported
-  to `M`) and compactness of `J⁻(q) ∩ J⁺(S)` for a Cauchy surface `S`; the library has neither.
-  OQ-33's witness against the abstract form is not an `E_{≥0}`-manifold (the strict module's SCOPE).
+* The file stays in the scaffold until the form of `theo:geroch_sing` is ruled (OQ-210): the stronger theorem, without
+  « strongly causal » and « connected », is to take its place (T-loc-singular-geroch).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
@@ -37,7 +34,7 @@ universe u
 
 namespace SingularRowsGeroch
 
-/-! ### `theo:geroch_sing`, the equivalence at a genuine `E_{≥0}`-manifold (one `sorry`) -/
+/-! ### `theo:geroch_sing`, the equivalence at a genuine `E_{≥0}`-manifold -/
 
 section GerochEquivalence
 
@@ -45,14 +42,14 @@ variable {M : Type u} [TopologicalSpace M] [SingularGXStructure (Flat.isom 2) (M
   {C : Causality M}
 
 /-- `theo:geroch_sing` (unmarked), **(iii)⇒(i), at a strongly causal (DEC-18), connected,
-Hausdorff, second countable `E_{≥0}`-manifold.** Stated, not proved: the paper's step is
-`theo:geroch`'s cited (iii)⇒(i). -/
+Hausdorff, second countable `E_{≥0}`-manifold.** It is
+`SingularBTZMaximalPaper.gh_of_cauchy`, which asks neither strongly causal nor connected. -/
 theorem geroch_sing_iii_imp_i [T2Space M] [SecondCountableTopology M] [ConnectedSpace M]
     (hmin : C.AbsolutelyMinimal)
     (hC : IsoChartsCoverDEC25 (Flat.isom 2) C (minkowski 2) massAModelCausality)
     (hSC : C.StronglyCausal) (h : ∃ S : Set M, C.IsCauchySurface S) :
     C.GloballyHyperbolic := by
-  sorry -- SORRY(theo:geroch_sing): (iii)⇒(i) is theo:geroch's cited step (O'Neill, Prop. 8, Thm 35), false for topological spacetimes (OQ-32: chronoMinkowski, which is not an E≥0-manifold with an isomorphic chart at each point); at an E≥0-manifold it needs quasi-limits of causal curves with the local closedness of the models' relations (lem:densite_modele, OQ-33), and compactness of J⁻(q) ∩ J⁺(S) for a Cauchy surface S (CausalScaffold.GerochCauchy's sorry); the library has neither
+  exact let ⟨_, hS⟩ := h; SingularBTZMaximalPaper.gh_of_cauchy hC hS
 
 /-- `theo:geroch_sing` (unmarked), **the equivalence, at a strongly causal (DEC-18), connected,
 Hausdorff, second countable `E_{≥0}`-manifold**: (i)⇒(ii)⇒(iii) proved, (iii)⇒(i) is

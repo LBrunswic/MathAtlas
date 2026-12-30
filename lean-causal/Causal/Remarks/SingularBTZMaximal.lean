@@ -43,8 +43,8 @@ not.
 * `M₂` is a hypothesis of these theorems. It exists for every connected globally hyperbolic `M₁`, all angles allowed (`Causal.Remarks.SingularBTZExists`): the form with the existence of the three extensions is
   `exists_cauchy_btz_cauchy`, and `exists_cauchy_btz_cauchy_in` among the `E_A`-manifolds.
 * « Globally hyperbolic » is « causal, with compact diamonds » for `M₀`, `M₁`, `M₂`, `M₃` and for every competitor; for the paper it is « has a
-  Cauchy surface » (l.869). See SCOPE of `Causal.Remarks.SingularBTZMaximal.Extension`. The form with the definition of the paper is in the
-  scaffold, `CausalScaffold.SingularBTZMaximalPaper`, on files that wait on OQ-202.
+  Cauchy surface » (l.869). See SCOPE of `Causal.Remarks.SingularBTZMaximal.Extension`. The form with the definition of the paper is
+  `Causal.Remarks.SingularBTZMaximalPaper`.
 * `M₀` is asked connected. The general case is `Causal.Remarks.SingularComponents`.
 * If `M₃` is Cauchy-compact, more is known: it is maximal among all globally hyperbolic `E_A`-manifolds in which it embeds (arXiv 2108.12631,
   `prop:cauchy_abs_max`). What is new is the other case.

@@ -1,12 +1,13 @@
-import CausalScaffold.GerochClosedOnly.Chains
+import Causal.GerochClosedOnly.Chains
 import Causal.Geroch
 
 /-!
 # The generalised Geroch theorem holds under local causal closedness alone (DEC-148)
 
-`theo:geroch` — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306). **Not marked**: the
-theorem is proved with the hypothesis DEC-148 adds, local causal closedness, and with no other; the
-file stays in the scaffold until the author answers OQ-202.
+`theo:geroch` — `ETT.tex:1256` (statement l.1256–1267; (iii)⇒(i) l.1301–1306), as ruled: with the
+hypothesis DEC-148 adds, local causal closedness, and with no other. **Not marked**: the file is in the strict library
+since DEC-384; whether the label is marked in this form is asked in OQ-202. The printed form, without it, is
+false (`Causal.not_gerochIIIImpIAsPrinted`, `CausalScaffold.GerochCauchy`).
 
 > Let $M$ be a metrizable, locally compact topological spacetime. Assume moreover that $M$ is
 > tarentin, causally arc-connected and locally causally convex, and that $J^\pm(p)\neq \{p\}$ for
