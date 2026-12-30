@@ -1,0 +1,136 @@
+{
+ "target": "T-abs-geroch-complete",
+ "auditor_round": 2,
+ "date": "2026-12-30",
+ "verdict": "minor",
+ "verdict_note": "The seven statements written in AUDIT-1 are right, not vacuous, and each says what its docstring says. All the lists of AUDIT-1 apply in the given order to the tree as it is, and everything compiles, the root module included. Two docstrings say a little too much (edits2). No statement changes. After AUDIT-1 and edits2 the target can graduate without another reading.",
+ "read": "AUDIT-1.json sha256 41496c71070ac14f24d9f9b43693968b5136dcfeaf519893e8ed9cf76a18d39e",
+ "labels": [],
+ "statements": [
+  {
+   "name": "Causality.attachesPast_iff",
+   "right": true,
+   "notes": "Nothing is asked of M. The definition is « the curve with the value p at a is a causal curve on [a, b] ». The past side only; the other one is this theorem for C.dual, as in LimitsAttach."
+  },
+  {
+   "name": "Causality.IsCauchyTimeFunction.not_forall_le_apply",
+   "right": true,
+   "notes": "The curve is past-inextensible over any interval; it is prolonged at its other end, so T1 and a countable basis are used. T is not strict. not_forall_le is the case m = T q."
+  },
+  {
+   "name": "Causality.PastExtensible.eventually_le",
+   "right": true,
+   "notes": "Hausdorff only. The extension may add its new points far before the limit: the proof takes the infimum of the old parameters, where the extension has the value p."
+  },
+  {
+   "name": "Causality.IsCauchyTimeFunction.limitsAttach",
+   "right": true,
+   "notes": "No causal arcs, no closed relation. Both ends. Not vacuous: static_ell2 and staticWithoutLight_example have such a clock."
+  },
+  {
+   "name": "Causality.complete_and_limitsAttach_iff",
+   "right": true,
+   "notes": "The hypotheses are those of complete_iff_exists_isCauchyTimeFunction without LimitsAttach. From right to left the measures and the closed relation are not used."
+  },
+  {
+   "name": "Causality.SingularFlatAxioms.limitsAttach",
+   "right": true,
+   "notes": "The closed relation cannot simply be dropped: the axioms do not contain that <= is closed near each point, and complete_tfae asks for it. The proof uses local compactness, for the regular space: edits2."
+  },
+  {
+   "name": "SingularComplete.e0_limitsAttach",
+   "right": true,
+   "notes": "No hypothesis. It is an instance of Complete.limitsAttach at points without chronological past, as said."
+  }
+ ],
+ "lists": {
+  "apply": true,
+  "how": "In a /tmp copy of the tree as it is: edits, moves, graduation, scaffold_edits, new_files, root_imports, in this order. Each old string is found once at its turn; no target of a move or new file exists already; no import is left without its module.",
+  "root_imports": "They go in the block of imports of Causal.lean, not at the end of the file: a docstring follows the imports."
+ },
+ "imports": {
+  "LimitCurves": "Right. Its closure loses the models and gains nothing. In the strict library only the new Causal.GerochComplete and the root import it, so no other strict module can lose a name.",
+  "GerochCauchy": "Right. It is the only scaffold file which imports LimitCurves; with the three imports it has the closure it had, and compiles with its one declared sorry (line 832).",
+  "layers": "The import closures of Causal.LimitCurves, Causal.GerochComplete and Causal.GerochComplete.Attach contain no module of Static, Model or Flat."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "/tmp copy over the oleans of the hub, warnings as errors: LimitCurves, CauchyLevels, Geroch, Complete/Order, the five new modules (with edits2), then the root module Causal, which also shows that no name is declared twice. #print axioms on the seven statements and three of the main ones.",
+  "not_run": "make -C lean-causal check. Modules above Geroch, CauchyLevels and Complete/Order were not recompiled: only docstrings change there."
+ },
+ "hand_proofs": {
+  "n2": "My space of T-abs-complete/READING-1, 8 (a), is not tarentin: the correction is right, the error was mine. At the point where a sheet leaves the line, no event close to it is after both the line and the sheet.",
+  "n3": "Read again against the text proposed for Chapter 4: right. A Cauchy surface, <= closed, tarentin, not complete. The two repairs of AUDIT-1 are the ones needed.",
+  "n1": "Not read again beyond AUDIT-1; the notes do not use it."
+ },
+ "question_condition_on_V": {
+  "answer": "No, not in this form and not after thm:escape.",
+  "why": "« It is necessary: a spacetime with such a clock has it » is false for the condition on V. Minkowski space without the light (ex:chrono) has a strict Cauchy time function, and <=_V is closed for no open V. What is necessary is the weaker property LimitsAttach. Moreover thm:escape speaks of no clock, and Cauchy time functions are defined in Chapter 4 only.",
+  "instead": "A remark after thm:geroch, with the three new Lean names (key lectures, first entry). It replaces the third insertion of AUDIT-1, whose « This is necessary » can be read as speaking of the condition on V."
+ },
+ "lean_names": {
+  "changed": [],
+  "note": "No \\lean name of the chapters 02, 03, 04, 08 and 09 changes: the moves keep the namespaces, and the one name which disappears, geroch_i_imp_ii_of_complete, is cited nowhere in the notes. With all the lists applied, tools/lecture.py check passes in the copy: all the names are found and strict.",
+  "added": "The three names of the remark after thm:geroch."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Remarks/GerochComplete.lean, header (new file of AUDIT-1)",
+   "what": "« Local compactness is not used »: the proof uses it for the regular space.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/GerochComplete.lean, docstring of Complete.isCauchyTimeFunction_gerochTime_of_pushUp",
+   "what": "« hold for every spacetime of the course »: not proved, and not a statement one can check.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "AUDIT-1, chapter4, third insertion",
+   "what": "« This is necessary » after « The condition on V »: false if read so.",
+   "fix": "lectures, first entry"
+  }
+ ],
+ "edits2": [
+  {
+   "file": "lean-causal/Causal/Remarks/GerochComplete.lean",
+   "old": "* **`Causality.SingularFlatAxioms.limitsAttach`**: from the axioms, for a complete `C` with `≤` closed. Local compactness is not\n  used: `Causality.limitsAttach_of_locallyCompact` gives the same here by another way.\n",
+   "new": "* **`Causality.SingularFlatAxioms.limitsAttach`**: from the axioms, for a complete `C` with `≤` closed. Local compactness serves\n  only to make the space regular. `Causality.limitsAttach_of_locallyCompact` gives the same here by another way, from `≤` closed and\n  the absence of time loops.\n",
+   "why": "The proof takes h.locallyCompact as an instance: Complete.limitsAttach asks for a regular space, and the axioms give it as Hausdorff and locally compact."
+  },
+  {
+   "file": "lean-causal/Causal/GerochComplete.lean",
+   "old": "The hypotheses `hfut`, `hpast` hold for every spacetime of\nthe course, points of BTZ lines included. -/",
+   "new": "The hypotheses `hfut`, `hpast` hold if no `I^±(x)` is\nempty, and at the points of BTZ lines (`Causal.Remarks.GerochComplete`). -/",
+   "why": "\"Every spacetime of the course\" is not proved and cannot be checked. What is proved: the case of non-empty chronological sides (by definition), and the flat spacetimes with particles."
+  }
+ ],
+ "lectures": [
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "Assertion (2) uses the curves only: $T$ need not be strict, and $\\leq$ need not be closed (Example \\ref{ex:chrono}).",
+   "new": "Assertion (2) uses the curves only: $T$ need not be strict, and $\\leq$ need not be closed (Example \\ref{ex:chrono}).\n\n\\begin{remark}\\lean{Causal.Causality.IsCauchyTimeFunction.limitsAttach, Causal.Causality.complete_and_limitsAttach_iff, Causal.Causality.attachesPast_iff} The condition on $V$ serves only to add its limit to a causal curve which converges. This property is necessary: if $M$ has a Cauchy time function, a convergent causal curve, with its limit, is a causal curve, since its time is bounded. So, with the other hypotheses of the theorem, $M$ has a strict Cauchy time function if and only if it is complete and has this property. The condition on $V$ is stronger: in Example \\ref{ex:chrono} there is a Cauchy time function, and no $\\leq_V$ is closed.\n\\end{remark}",
+   "why": "In place of the third insertion of AUDIT-1: it separates the property (necessary, proved) from the condition on V (sufficient only), gives the exact form, and carries the Lean names."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "\\begin{illustration}[A clock which is not strict]",
+   "new": "\\begin{illustration}[A Cauchy surface, and no clock]{Theorem \\ref{thm:geroch-converse} needs local compactness.}\\label{ex:surface-no-clock}\\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \\texttt{T-abs-geroch-complete}}\nLet $G$ be the segment $[0,1]$ and a point $o$, joined to $\\frac1n$ by an arc of length $1-\\frac1{\\sqrt n}$ for each $n\\geq4$. Let $M$ be $\\R\\times G$ without the points $(t,0)$, $t\\leq-1$. The speed of a causal curve is at most $1$, and on the segment its speed towards $0$ is at most $\\max(f(x),t+1)$, where $f\\geq0$ is smooth on $]0,1]$, is $1$ near each $\\frac1n$, and vanishes between two of them. For $t\\leq-1$\nno curve crosses the zeros of $f$ towards $0$: a curve can start from a missing point, not end there. So $\\{t=0\\}$ is a Cauchy surface. But the points $(-2+\\frac1n,\\frac1n)$ decrease, are after $(-4,o)$, and have no limit: $M$ is not complete, and has no Cauchy time function. It is tarentin, $\\leq$ is closed, and a measure is admissible for both sides.\n\\end{illustration}\n\n\\begin{illustration}[A clock which is not strict]",
+   "optional": true,
+   "why": "The first insertion of AUDIT-1, with the mark which the other results by hand have in Chapter 9. Read by me: right. It goes with the next entry."
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "It does not follow from the other ones (Example \\ref{ex:chrono}).",
+   "new": "It does not follow from the other ones (Example \\ref{ex:chrono}). Nor can local compactness be omitted (Example \\ref{ex:surface-no-clock}).",
+   "optional": true,
+   "why": "The second insertion of AUDIT-1, unchanged."
+  }
+ ],
+ "lectures_note": "Against the current 04-geroch.tex. The first entry replaces the third insertion of AUDIT-1; the second and third entries are its first two insertions, so use these or those, not both. DEC-376 says that the statements are proved in Lean before they enter the notes: whether an example marked « not in Lean » falls under this is for the coordinator or the author; hence « optional ». All three were applied in a copy: the notes compile without undefined reference and the gate passes.",
+ "order": "AUDIT-1 (edits, moves, graduation, scaffold_edits, new_files, root_imports, deletes), then edits2, then the build, then lectures."
+}

@@ -1,7 +1,5 @@
-import Causal.Static
 import Causal.Measure
-import Causal.CurvesExtend
-import Causal.Flat.CBGCompact
+import Causal.CompactSlabsBase
 
 /-!
 # Limits of a causal curve at an open end, and inextensible curves, without global hyperbolicity
@@ -51,9 +49,9 @@ No label is certified by this file: it is infrastructure for `theo:geroch` (`ETT
 * No quasi-limit of a *sequence* of causal curves (O'Neill, Def. 7) is constructed: a limit here is
   the limit of one curve at an end of its parameter interval.
 * The function is `x ↦ μ₋(J^-(x))` alone, continuous and strictly increasing along `≤`; it is
-  **not** shown to be a time function (DEC-10: a strong morphism to the timelike line, in
-  particular an open map), and the Geroch time `log(−t⁻/t⁺)` and its Cauchy property are not
-  claimed without global hyperbolicity.
+  not shown here to be a time function (DEC-10: a strong morphism to the timelike line, in
+  particular an open map): `Causality.isTimeFunction_of_strict` (`Causal.GerochComplete`) shows it, with
+  the Geroch time `log(−t⁻/t⁺)` and its Cauchy property for complete spacetimes.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/

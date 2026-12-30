@@ -22,6 +22,8 @@ and the same hypotheses.
 
 ## SCOPE (disclosed)
 
+* Strongly causal, causal arcs and « no end point » are not needed in `isCauchySurface_level`:
+  `IsCauchyTimeFunction.isCauchySurface_level_of_strict` (`Causal.GerochComplete.Curves`, above this module).
 * Strictness along `≤` cannot be dropped: `Causal.minkowski2_dec15` has a Cauchy time function whose level `0` is not a Cauchy surface.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

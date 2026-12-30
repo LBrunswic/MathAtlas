@@ -1,0 +1,222 @@
+{
+ "package": "lean-causal",
+ "target": "T-abs-geroch-complete",
+ "files": [
+  "scaffold/CausalScaffold/GerochComplete.lean",
+  "scaffold/CausalScaffold/GerochComplete/Curves.lean",
+  "scaffold/CausalScaffold/GerochComplete/Attach.lean",
+  "scaffold/CausalScaffold/GerochComplete/Static.lean"
+ ],
+ "sha256": {
+  "scaffold/CausalScaffold/GerochComplete.lean": "49ef0436024373fafca7b759489c98741ff3e1fb113c2c6ed52009fe52fb00ed",
+  "scaffold/CausalScaffold/GerochComplete/Curves.lean": "749c5f7c62a12eeb838f53d0345d94895972616d4de820e1880b6d742b93442d",
+  "scaffold/CausalScaffold/GerochComplete/Attach.lean": "015f37fed33778a4b435a85136cbb24f1578886a5b9189665e696aaa28a19dab",
+  "scaffold/CausalScaffold/GerochComplete/Static.lean": "60f36522839b7df3b9a47917b3cfca2add4959652539eda000191b22aec9b113"
+ },
+ "probes": [
+  "campaign/T-abs-geroch-complete/Probe.lean"
+ ],
+ "builds": "flock /tmp/lean-causal.build.lock taskset -c 0-11 lake build CausalScaffold.GerochComplete.Static: success, 3755 jobs, no warning in the four files.",
+ "imports_from_scaffold": [
+  "CausalScaffold.Complete",
+  "CausalScaffold.Complete.Compact",
+  "CausalScaffold.Complete.Order (Static only)"
+ ],
+ "not_imported_nor_copied": [
+  "CausalScaffold.GerochClosedOnly*",
+  "CausalScaffold.CauchyClosedOrder*",
+  "CausalScaffold.GerochCauchy"
+ ],
+ "sorry_count": 0,
+ "labels": [],
+ "axioms": "118 constants of the four modules: propext, Classical.choice, Quot.sound",
+ "statements": [
+  {
+   "item": "(A) complete => the clock of Geroch is a strict Cauchy time function",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.Complete.isCauchyTimeFunction_gerochTime",
+    "Causal.Causality.gerochTime_lt_of_isClosed_le",
+    "Causal.Causality.isTimeFunction_gerochTime_of_isClosed_le",
+    "Causal.Causality.isTimeFunction_of_strict"
+   ],
+   "note": "Hypotheses: Hausdorff, first countable, causally arc-connected, no end point, <= closed, LimitsAttach, admissible measures. TARENTIN is not used: the clock is open because a causal curve goes through each point."
+  },
+  {
+   "item": "(A) which local hypothesis is needed",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.LimitsAttach",
+    "Causal.Causality.limitsAttach_of_isClosed_small",
+    "Causal.Causality.StronglyCausal.limitsAttach",
+    "Causal.Causality.limitsAttach_of_locallyCompact",
+    "Causal.Causality.PastComplete.exists_diamond_subset",
+    "Causal.Causality.Complete.limitsAttach",
+    "Causal.Causality.Complete.isCauchyTimeFunction_gerochTime_of_pushUp"
+   ],
+   "note": "What is used: a causal curve which converges at an end is prolonged by its limit. Any one of four conditions gives it, with <= closed: <=_V closed for small V; strongly causal; locally compact; push-up with the usual limits on a regular space, in a complete spacetime (the lemma of the second reader, READING-1, item 4; proved here with less: it is enough that I+(x) is not empty). Without any of them it fails: hand_proofs, 1."
+  },
+  {
+   "item": "geroch_i_imp_ii follows",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.geroch_i_imp_ii_of_complete"
+   ],
+   "note": "The same statement, checked word for word in Probe.lean."
+  },
+  {
+   "item": "(B) a Cauchy time function => complete",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.IsCauchyTimeFunction.complete"
+   ],
+   "note": "Causally arc-connected, T1, countable basis. NOT strict, not closed, end points allowed."
+  },
+  {
+   "item": "(C) the equivalence",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.complete_iff_exists_isCauchyTimeFunction",
+    "Causal.Causality.complete_tfae_isCauchyTimeFunction"
+   ],
+   "note": "The second one: locally compact, <= closed, no local hypothesis: complete, complete on one side, globally hyperbolic, a strict clock."
+  },
+  {
+   "item": "(C) complete <=> no inextensible curve is bounded",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.complete_iff",
+    "Causal.Causality.pastComplete_iff",
+    "Causal.Causality.futureComplete_iff"
+   ],
+   "note": "It is the natural intermediate statement, and what (A) and (B) use. One end at a time: no past-inextensible curve is bounded below, no future-inextensible one above. Needs LimitsAttach from left to right; arcs only from right to left. It is the form to put in place of thm:escape."
+  },
+  {
+   "item": "the levels are Cauchy surfaces",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level_of_strict",
+    "Causal.Causality.Complete.isCauchySurface_gerochTime_level",
+    "Causal.Causality.Inextensible.exists_univ"
+   ],
+   "note": "In every causality, for a strict Cauchy time function: no arcs, no strong causality, no condition on end points."
+  },
+  {
+   "item": "(D) static spacetimes",
+   "status": "closed",
+   "decls": [
+    "Causal.static_complete_iff",
+    "Causal.static_causallyCompact_iff",
+    "Causal.static_exists_admissible_of_separable",
+    "Causal.static_exists_isCauchyTimeFunction_gerochTime",
+    "Causal.static_ell2"
+   ],
+   "note": "R x l2: every hypothesis of (A), measures included, a clock, no compact diamonds."
+  },
+  {
+   "item": "(D) without the light",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.withoutLight",
+    "Causal.staticWithoutLight_example"
+   ],
+   "note": "For any complete geodesic X with two points: complete, the time is a strict clock, <= is not closed."
+  },
+  {
+   "item": "(E) a Cauchy surface alone, without local compactness",
+   "status": "by hand: NO",
+   "decls": [],
+   "note": "hand_proofs, 2 and 3. Not in Lean: long."
+  }
+ ],
+ "hand_proofs": [
+  {
+   "n": 1,
+   "claim": "LimitsAttach cannot be dropped in (A) nor in complete_iff, even with tarentin and measures.",
+   "status": "by hand, to be read by somebody else",
+   "space": "M = R x X. X is the segment [0,1] with, for m >= 1, an arc E_m of length 1 from 0 to 1/m. The topology of X is that of the metric graph. The arc E_m is run through in the time 1/m. A causal curve moves on the segment only at points z > 0, outwards with speed <= 1, and inwards in a small window around each 1/m only (speed at most phi(z), phi Lipschitz, zero between two windows); it enters or leaves 0 by the arcs only. On E_m it moves both ways near the two ends, on parts whose length tends to 0 with 1/m, and only towards 1/m elsewhere. << is empty.",
+   "facts": "Going from 0 to z takes a time <= z (by E_m, 1/m <= z), and the time from a point to another one depends on the ends in a semicontinuous way; so <= is closed, M is tarentin, and dt times the lengths, made finite, is admissible for both sides (each line R x {x} meets the boundary of a past in one point at most). A bounded monotone sequence goes at most once through the middle of an arc, and its times bound its displacements: it converges. So M is complete, without end point, causally arc-connected. But the curve s -> (s, s), s > 0, tends to (0, 0), which is before all its points, and it cannot be prolonged by (0, 0): from 0 one reaches it only by an arc, far away. The time, hence the volumes, stay bounded along it."
+  },
+  {
+   "n": 2,
+   "claim": "READING-1, 8 (a): the space R x J with sheets R_n.",
+   "verdict": "right as an answer to the question, with one local claim false.",
+   "checked": "(c_n) is decreasing, bounded below by (-1, o), and has no limit; every inextensible curve goes to t = +infinity, and has t -> -infinity or t -> 0+ in the past, so {t = 2} is a Cauchy surface; causally arc-connected, no end point, strongly causal; no point of the space is a dead end, the sides of the sheets being slower than light.",
+   "error": "It is NOT tarentin. The sheet R_n is glued to the line of a_(n+1) for t <= t* = t_n - 2 l_n only, and leaves it at p = (t*, a_(n+1)). Just after p there are points of the line and points of the side of the sheet as close to p as one wants, and nothing close to p is after both: from the sheet one goes to c_n, from the line one stays on the line. So p is in the interior of no J-(b) with b close to p. In the same way for the past at the point where R_n joins the line of a_n. « near each point the space is … a sheet or two glued along a time-like half-line » forgets the ends of these half-lines.",
+   "consequence": "It answers 8 (a) for the hypotheses of (A), where tarentin is not used. It does not show that « locally compact » is needed in the converse of the theorem of Geroch (thm:geroch-converse), which assumes tarentin. The next space does."
+  },
+  {
+   "n": 3,
+   "claim": "A Cauchy surface does not give completeness without local compactness, with every local hypothesis, tarentin included.",
+   "status": "by hand, to be read by somebody else",
+   "space": "Let G be the metric graph made of the segment [0,1], of a point o, and for n >= 4 of an arc E_n from o to the point 1/n, of length l_n = 1 - 1/sqrt(n). M is R x G without the points (t, 0), t <= -1. A causal curve has speed at most 1; on the segment its speed inwards (towards 0) is at most phi(t, z) = max(phi_0(z), psi(t)), with psi(t) = min(1, max(0, t + 1)), and phi_0 locally Lipschitz on ]0,1], phi_0 = 1 near the points 1/n, phi_0 = 0 at one point s_n between 1/(n+1) and 1/n. x << y if a curve goes from x to y with speeds strictly inside these bounds, uniformly.",
+   "not_complete": "x_n = (-2 + 1/n, 1/n) is decreasing (outwards, speed 1), and (-4, o) is before all of them, as l_n < 1. The limit (-2, 0) is not in M.",
+   "cauchy_surface": "S = {t = 0}. For t <= -1 no curve crosses s_n inwards. So a curve towards the future whose time is bounded converges in G, which is complete, and its limit is not one of the missing points: it is not inextensible. So t -> +infinity in the future. In the past, t -> -infinity, or the curve tends to a missing point, at a time <= -1. In all cases it meets t = 0, once.",
+   "local": "Metrizable, separable. Near a point of the segment or of an arc M is a strip with a locally Lipschitz Lorentzian metric; near o and the points 1/n it is R times a metric graph with speeds <= 1; near (t, 0), t > -1, one goes away from 0 with speed 1 and back with speed at least psi. So it is tarentin, strongly causal, with push-up, each point a limit of its two chronological sides, no end point; dt times the lengths, made finite, is admissible.",
+   "closed": "Let a_k <= b_k tend to a, b. Curves which use a bounded set of arcs have a limit curve, which avoids the missing points: on the segment, a limit curve at 0 at a time <= -1 would be there before too, and a is not missing. If curves use E_n with n -> infinity, from o at a time u to the segment, they arrive near 0 at a time >= u + 1 in the limit; and from (u, o) one reaches every (t, z) with t >= u + 1 + z, and every (t, 0) with t >= u + 1, t > -1: go by E_m, m large, which leaves the time 1/sqrt(m) to go back by 1/m, with a speed at least psi(t)/2. The other direction is the same, from (v, 0), v > -1, by 1/m and E_m, in the time 1/m + l_m <= 1. So a <= b.",
+   "consequence": "So M has a Cauchy surface, and no Cauchy time function (IsCauchyTimeFunction.complete). In thm:geroch-converse local compactness cannot be dropped. It is complete towards the future."
+  }
+ ],
+ "notes_md": {
+  "sections_read": [
+   "3",
+   "4",
+   "7",
+   "8a"
+  ],
+  "errors": [],
+  "remarks": [
+   "3: « strict » and the case « not eventually constant » are not needed.",
+   "4: tarentin is not used. The limit exists for the curve and not only for a sequence: one interlaces two sequences.",
+   "4: closedness gives x <= c(t); the local hypothesis alone gives it too.",
+   "7 (b): « without the light » can be done for any causality."
+  ]
+ },
+ "findings": [
+  "Causal.LimitCurves, SCOPE: « it is not shown to be a time function […] in particular an open map » is answered by isTimeFunction_of_strict.",
+  "IsCauchyTimeFunction.isCauchySurface and isCauchySurface_level ask strong causality, causal arcs and no end point, none of which is needed."
+ ],
+ "open": [
+  "Does a complete spacetime with admissible measures have a clock if <= is not closed?"
+ ],
+ "for_the_chapters": {
+  "thm:escape": "complete_iff",
+  "thm:geroch": "complete_iff_exists_isCauchyTimeFunction, gerochTime_lt_of_isClosed_le, isCauchyTimeFunction_gerochTime_of_pushUp; locally compact: complete_tfae_isCauchyTimeFunction",
+  "prop:levels": "IsCauchyTimeFunction.isCauchySurface_level_of_strict",
+  "examples": "static_ell2, static_complete_iff, static_causallyCompact_iff, staticWithoutLight_example"
+ },
+ "graduation": {
+  "moves": [
+   {
+    "from": "scaffold/CausalScaffold/GerochComplete.lean",
+    "to": "Causal/GerochComplete.lean"
+   },
+   {
+    "from": "scaffold/CausalScaffold/GerochComplete/Curves.lean",
+    "to": "Causal/GerochComplete/Curves.lean"
+   },
+   {
+    "from": "scaffold/CausalScaffold/GerochComplete/Attach.lean",
+    "to": "Causal/GerochComplete/Attach.lean"
+   },
+   {
+    "from": "scaffold/CausalScaffold/GerochComplete/Static.lean",
+    "to": "Causal/Model/GerochComplete.lean"
+   }
+  ],
+  "order": "after Causal.Complete and Causal.Complete.Compact, Order; change the imports CausalScaffold.* to Causal.*"
+ },
+ "kb_proposals": [
+  {
+   "kind": "pattern",
+   "title": "A continuous function strictly increasing along <= is open",
+   "text": "Cut a causal curve which ends at x at the first time where T has the value T(x): the curve is at x then, since T is strict. So the values just below T(x) are taken as close to x as one wants. No small diamond is needed."
+  },
+  {
+   "kind": "pattern",
+   "title": "One-sided completeness: interlace",
+   "text": "To show that a monotone map of the parameter converges, or that a neighbourhood contains a diamond, build one decreasing sequence which visits two families in turn: its limit is unique."
+  }
+ ],
+ "scope": "only the four scaffold files and this directory were written; no commit"
+}

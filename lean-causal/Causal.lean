@@ -245,6 +245,11 @@ import Causal.Complete.Ideal
 import Causal.Model.Complete
 import Causal.Model.Comb
 import Causal.Remarks.Complete
+import Causal.GerochComplete.Curves
+import Causal.GerochComplete.Attach
+import Causal.GerochComplete
+import Causal.Model.GerochComplete
+import Causal.Remarks.GerochComplete
 import Causal.CauchyLevels
 import Causal.Retract
 import Causal.Model.NoSplitting

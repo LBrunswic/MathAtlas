@@ -39,7 +39,7 @@ Target `T-abs-complete` (DEC-376), part (D). **No label is marked**: `def:causal
   cut line is not arc-connected.
 * The comb has no chronology (`≪` is empty), so it is not tarentin. That DEC-21 does not give completeness on
   a tarentin spacetime which is not locally compact is not in Lean; an example by hand, with all the local
-  properties, is in `campaign/T-abs-complete/READING-1.json`, 8 (a).
+  properties and `≤` closed, is in `campaign/T-abs-geroch-complete` (REPORT, hand_proofs, 3).
 * `Causal.ChainsOrder`, where DEC-21 is defined, imports a model (`Causal.ChainsCurves`), so this module does too,
   through it. Nothing here uses one.
 

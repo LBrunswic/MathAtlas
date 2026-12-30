@@ -1,0 +1,338 @@
+{
+ "target": "T-abs-geroch-complete",
+ "auditor_round": 1,
+ "auditor": "abb2b1d3c2a6b6f73",
+ "date": "2026-12-30",
+ "verdict": "minor",
+ "verdict_note": "The mathematics is right, and each theorem says what the report says. No major finding. The question « is the condition LimitsAttach needed? » has an exact answer, which I proved: a Cauchy time function implies it, so with the other hypotheses « complete and limits attach » is equivalent to « there is a strict Cauchy time function ». Hand proofs 1 and 3 are right, with one short repair each.",
+ "labels": [],
+ "tree": "Written against the tree at ea5be274, where T-abs-complete has graduated.",
+ "checks": {
+  "A": "Complete.isCauchyTimeFunction_gerochTime: read line by line. Tarentin, local compactness and compact diamonds are not used. « No end point » serves for the volumes to be positive, for T to be open, and to continue a curve before its limit.",
+  "B": "IsCauchyTimeFunction.complete: T1, countable basis, causal arcs. T not strict, ≤ not closed, end points allowed. Right: Cauchy is about curves with two inextensible ends, so the curve is first prolonged at its other end.",
+  "C": "complete_iff: one end at a time; from right to left the arcs only. complete_tfae_isCauchyTimeFunction: no local hypothesis if M is locally compact.",
+  "D": "static_ell2: every hypothesis of (A), one measure for both sides, no compact diamond. Read by hand: dt times a sum of Dirac masses on a dense sequence, made finite; regular because the space is complete and separable; each vertical line meets the frontier of a past once. staticWithoutLight_example: right.",
+  "DEC-376": "The sentence of the ruling is the statement proved, in both directions. Nothing is said on theo:geroch, and nothing is marked.",
+  "limits_attach": "Definition: if a causal curve on ]a, b] tends to p at a, then for each open N containing p, p ≤_N c(t) for t near a. It is the same as « the curve with the value p at a is a causal curve on [a, b] »: attachesPast_iff, added. So it is the natural one, and the name says it. It is NECESSARY: IsCauchyTimeFunction.limitsAttach, added (Hausdorff, countable basis, nothing on the causality). Proof: the time is bounded along a curve which converges, so the curve is extensible, and an extension passes by the limit. It does not follow from the other hypotheses: hand proof 1.",
+  "four_conditions": "Each one gives LimitsAttach: (i) ≤_V closed for small V, which asks nothing else; (ii) strongly causal and ≤ closed; (iii) locally compact and ≤ closed; (iv) push-up and the usual limits, on a complete regular space. (iv) had no instance with a BTZ point, though the docstring says that it holds there: SingularFlatAxioms.limitsAttach and SingularComplete.e0_limitsAttach, added.",
+  "geroch_i_imp_ii": "The same statement: I compared the hypotheses one by one, and the Probe has it by type_of%.",
+  "OQ-202": "No import from CauchyClosedOrder*, GerochClosedOnly* or GerochCauchy, and no text taken. Minkowski space without the light is in GerochCauchy also: here the construction is another one, for any causality.",
+  "layers": "Curves and Attach: no model. GerochComplete imported some through Causal.LimitCurves only, which imported Causal.Static and Causal.Flat.CBGCompact for one lemma that is also in Causal.CompactSlabsBase. The graduation list changes these two imports; then the three modules are above no model.",
+  "duplicates": "No full name is taken: checked by importing Causal and the new modules together. The volumes « of_isClosed_le » use LimitCurves. isCauchySurface_level (CauchyLevels) is a weaker form of isCauchySurface_level_of_strict: a pointer. geroch_i_imp_ii_of_complete was a second public name for one statement: an example now. static_causallyCompact_iff is an equivalence, not a copy of not_complete_imp_causallyCompact: keep both.",
+  "sha256": "GerochComplete.lean, Curves.lean and Static.lean are not the ones of the report (it was written before the imports were renamed and the last changes). I read and compiled what is on disk."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "GerochComplete/Curves.lean, GerochComplete.lean",
+   "what": "« Which condition is needed » had sufficient conditions and a counter-example by hand only.",
+   "fix": "edits: attachesPast_iff, IsCauchyTimeFunction.not_forall_le_apply, PastExtensible.eventually_le, IsCauchyTimeFunction.limitsAttach, complete_and_limitsAttach_iff."
+  },
+  {
+   "severity": "minor",
+   "where": "GerochComplete.lean, docstring of Complete.isCauchyTimeFunction_gerochTime",
+   "what": "« limits of related pairs near a point are related nearby » is LocalLimitsAt, not the hypothesis of the theorem.",
+   "fix": "edits."
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/LimitCurves.lean",
+   "what": "Two imports of models, for one lemma which has a copy below them. They put this theorem above Minkowski space.",
+   "fix": "graduation; and the imports of the scaffold file GerochCauchy, which used them through LimitCurves."
+  },
+  {
+   "severity": "minor",
+   "where": "GerochComplete.lean, geroch_i_imp_ii_of_complete",
+   "what": "A second name for the statement of geroch_i_imp_ii.",
+   "fix": "An example."
+  },
+  {
+   "severity": "minor",
+   "where": "GerochComplete/Attach.lean, GerochComplete.lean",
+   "what": "« The hypotheses hold for points of BTZ lines » was said and not shown.",
+   "fix": "new file Causal/Remarks/GerochComplete.lean."
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Complete/Order.lean:34 (strict); campaign/T-abs-complete, READING-1 item 8 (a) and my AUDIT-1, checks",
+   "what": "An error of the last round, which I repeated: the space R × J with sheets is NOT tarentin (hand proof 2 is right). At the point where a sheet leaves the line, nothing near is after both branches. So it does not have « all the local properties ».",
+   "fix": "graduation: the SCOPE of Order.lean refers to hand proof 3, whose space is tarentin. Its remark on DEC-21 holds for this one: it is complete towards the future with ≤ closed, so DEC-21 holds by FutureComplete.hasChainSups. roadmap_notes for T-abs-complete."
+  }
+ ],
+ "geroch_strict_proof": {
+  "question": "Should the strict proof of geroch_i_imp_ii become a corollary?",
+  "proposal": "No: let it stay.",
+  "why": [
+   "The new module is above Causal.Geroch: it uses gerochTime, the positivity of the volumes, ne_of_lt_top. A corollary would ask to cut Geroch.lean in two, and LimitCurves is above CurvesExtend, which uses geroch_i_imp_ii itself.",
+   "The ledger row of theo:geroch cites the intermediate names of this proof (isOpenMap_gerochTime, continuous_gerochTime, isTimeFunction_gerochTime): they have to exist anyway.",
+   "Its docstring follows the proof of the paper, which is what the row certifies. The gain would be about 200 lines.",
+   "A pointer in its SCOPE says where the general theorem is (graduation list)."
+  ]
+ },
+ "hand_proofs_reading": [
+  {
+   "n": 1,
+   "verdict": "right, one argument repaired",
+   "checked": "From 0 to z on the segment the time is z exactly, through any E_m with 1/m ≤ z. τ (the least time) is lower semicontinuous on X × X: near 0 by the triangle inequality, since τ(0, x) → 0 when x → 0; at the ends of the windows because the speed is Lipschitz and vanishes there, so the end is reached in an infinite time. So ≤ is closed. Tarentin: at (0,0) take a = (-ε, 0) and b = (ε, z) with z < ε small; the finitely many m with 1/m > z are treated by the two-way part of E_m near 0. Complete: after leaving 0 by the middle of an arc a curve does not come back to 0; elsewhere the speed is at most 1. The curve s ↦ (s, s) tends to (0, 0), which is before its points, but not inside a ball of radius 1/2.",
+   "repair": "Condition (4) of an admissible measure is about K⁻, not about the interior of a past; « each line meets the boundary of a past in one point at most » is not enough. Direct proof: if x ≠ 0 and x ≠ y, then τ is upper semicontinuous at (x, y) when τ(x, y) is finite. So (t, x) ∈ J⁻(a) with t less than the last possible time is in K⁻(a), unless x = 0 or x is the position of a. In the last case, on a part with one way only, the exceptional x are those where a function f, f(x) = sup{t : (t,x) ∈ A}, is greater than its upper limit on the right at x: they are countably many for any f. So the exceptional set is negligible, for every A. Also: ask that the speed is at most 1 on the two-way ends of E_m, of length 1/(4m) for instance; the text leaves it out, and the convergence of the monotone sequences uses it.",
+   "note": "By IsCauchyTimeFunction.limitsAttach this space has no Cauchy time function at all, not only a clock of Geroch which fails."
+  },
+  {
+   "n": 2,
+   "verdict": "right",
+   "checked": "The sheet R_n is glued to the line of a_(n+1) up to t* = t_n - 2 l_n and leaves it there. A point just after on the sheet, and one on the line, have no common event after them near p. So p is in the interior of no J⁻(b), b near p."
+  },
+  {
+   "n": 3,
+   "verdict": "right, two cases to add",
+   "checked": "G is complete. Not complete: x_n = (-2 + 1/n, 1/n) goes outwards at speed 1, is after (-4, o) since the arcs have length < 1, and tends to the missing point (-2, 0). Cauchy surface: towards the future a curve of bounded time converges in G; its limit is not missing, since at the times ≤ -1 no curve crosses the points s_n towards 0, and E_n does not lead near 0 but by its end; near a point of M the curve with its limit is causal. Towards the past, t → -∞ or t tends to a time ≤ -1. Tarentin at (T, 0), T > -1: J⁺(T-ε, 0) by speed 1, J⁻(T+ε, 0) because the speed inwards is at least ψ > 0 near T. Push-up: slow a curve down by a factor 1-η; near 0 the Lipschitz constant explodes, but the time from ε to 0 is at most ε/((1-η) min ψ). Strongly causal: the sets |t-T| + d(x, x_0) < η are causally convex. ≤ closed: an arc E_n is crossed in a time ≥ 1/2, so the crossings are bounded in number; an entry in E_n without crossing is replaced by a rest at its end; then by induction on the crossings of arcs with n → ∞.",
+   "repair": [
+    "Closed, « the other direction is the same, from (v, 0), v > -1 »: if v ≤ -1, the point (v, 0) is missing. Then the curves arrived near 0 at a time which tends to a time ≤ -1, and this is possible only from o by an arc: replace the round trip by a rest at o. In the first direction, if the arrival tends to a time ≤ -1, the rest of the curve goes to (t, z) with t ≥ u + 1 + z, or to (t, 0) with t > -1, and the two explicit paths of the report conclude.",
+    "Measures: at the positions s_n, for t ≤ -1, to stay at rest is light-like. So the vertical lines meet J⁻(A) minus I⁻(A) in one point at most only outside the countable set of the s_n and of 0: enough."
+   ],
+   "consequence": "« Locally compact » cannot be dropped from the converse of the theorem of Geroch, even with ≤ closed on M and tarentin. It is complete towards the future, so one side of time does not give the other without local compactness; and DEC-21 does not give completeness (FutureComplete.hasChainSups)."
+  }
+ ],
+ "chapter4": {
+  "choice": "Hand proof 3 deserves to be an example of Chapter 4; 1 does not.",
+  "why": [
+   "§ 4.3 opens on the question « does one Cauchy surface make a spacetime complete? » and answers in the locally compact case. The example says why the hypothesis is there, and separates « Cauchy surface » from « clock ».",
+   "Hand proof 1 has speeds without bound and four rules of motion, for a hypothesis which no spacetime of the course fails. The theorem that the condition is necessary says more, in one sentence (below).",
+   "DEC-376 asks that the statements be proved in Lean before they enter the notes. An example is not a statement of the theory, and Example ex:inversion has the mark « not in Lean »: I use the same mark. If you read the ruling strictly, it waits for Lean."
+  ],
+  "tested": "In a /tmp copy of the notes: it compiles, no undefined reference, 8 lines and the title. tools/lecture.py there complains only of names which become strict with this graduation.",
+  "insertions": [
+   {
+    "action": "insert_before",
+    "file": "lectures/ett/04-geroch.tex",
+    "anchor": "\\begin{illustration}[A clock which is not strict]",
+    "text": "\\begin{illustration}[A Cauchy surface, and no clock]{Theorem \\ref{thm:geroch-converse} needs local compactness.}\\label{ex:surface-no-clock}\\admitted{proved by hand; not in Lean}\nLet $G$ be the segment $[0,1]$ and a point $o$, joined to $\\frac1n$ by an arc of length $1-\\frac1{\\sqrt n}$ for each $n\\geq4$. Let $M$ be $\\R\\times G$ without the points $(t,0)$, $t\\leq-1$. The speed of a causal curve is at most $1$, and on the segment its speed towards $0$ is at most $\\max(f(x),t+1)$, where $f\\geq0$ is smooth on $]0,1]$, is $1$ near each $\\frac1n$, and vanishes between two of them. For $t\\leq-1$\nno curve crosses the zeros of $f$ towards $0$: a curve can start from a missing point, not end there. So $\\{t=0\\}$ is a Cauchy surface. But the points $(-2+\\frac1n,\\frac1n)$ decrease, are after $(-4,o)$, and have no limit: $M$ is not complete, and has no Cauchy time function. It is tarentin, $\\leq$ is closed, and a measure is admissible for both sides.\n\\end{illustration}\n\n"
+   },
+   {
+    "action": "insert_after",
+    "file": "lectures/ett/04-geroch.tex",
+    "anchor": "It does not follow from the other ones (Example \\ref{ex:chrono}).",
+    "text": " Nor can local compactness be omitted (Example \\ref{ex:surface-no-clock})."
+   },
+   {
+    "action": "insert_after",
+    "file": "lectures/ett/04-geroch.tex",
+    "anchor": "Assertion (2) uses the curves only: $T$ need not be strict, and $\\leq$ need not be closed (Example \\ref{ex:chrono}).",
+    "text": " The condition on $V$ serves to add its limit to a causal curve which converges. This is necessary: if there is a Cauchy time function, a convergent causal curve with its limit is a causal curve, since its time is bounded.",
+    "optional": true,
+    "lean": "Causal.Causality.IsCauchyTimeFunction.limitsAttach, Causal.Causality.attachesPast_iff"
+   }
+  ]
+ },
+ "lean_written_by_the_auditor": [
+  "Causal.Causality.attachesPast_iff",
+  "Causal.Causality.IsCauchyTimeFunction.not_forall_le_apply (the proof is that of not_forall_le, which is now its corollary)",
+  "Causal.Causality.PastExtensible.eventually_le",
+  "Causal.Causality.IsCauchyTimeFunction.limitsAttach",
+  "Causal.Causality.complete_and_limitsAttach_iff",
+  "Causal.Causality.SingularFlatAxioms.limitsAttach",
+  "Causal.SingularComplete.e0_limitsAttach"
+ ],
+ "lean_written_note": "To be looked at by a second reader before the graduation.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound (16 theorems)",
+  "how": "A /tmp copy with the oleans of the hub. The four modules at their final places, the new file, and LimitCurves, Geroch, CauchyLevels, Complete/Order with the graduation list: warnings as errors, autoImplicit off. A file which imports Causal and Causal.Model.GerochComplete. CausalScaffold/GerochCauchy with its new imports: only its declared sorry.",
+  "not_run": "make -C lean-causal check; a lake build of Causal (Geroch.lean has many modules above it, and only its docstring changes); the Probe as delivered."
+ },
+ "order": [
+  "edits and moves together (the edited imports are the final ones)",
+  "graduation",
+  "scaffold_edits",
+  "new_files",
+  "root_imports",
+  "deletes",
+  "build Causal",
+  "chapter4"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "* `AttachesPast C p`, `LimitsAttach C`: **what is asked of a causality near a point**: a causal curve which tends to `p` at its\n  beginning is prolonged by `p`. Suppliers are in `GerochComplete.Attach`.\n",
+   "new": "* `AttachesPast C p`, `LimitsAttach C`: **what is asked of a causality near a point**: a causal curve which tends to `p` at its\n  beginning, completed by `p`, is a causal curve (`attachesPast_iff`). Suppliers are in `GerochComplete.Attach`.\n* **`IsCauchyTimeFunction.limitsAttach`: it is necessary**. If there is a Cauchy time function, limits attach: Hausdorff and a\n  countable basis, nothing on the causality.\n",
+   "why": "the definition in words is now a theorem; the condition is necessary"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "* `LimitsAttach` cannot be dropped from `complete_iff`, from left to right: a counter-example by hand is in the REPORT.\n",
+   "new": "* `LimitsAttach` cannot be dropped from `complete_iff`, from left to right: a counter-example by hand is in\n  `campaign/T-abs-geroch-complete` (REPORT, hand_proofs, 1; read again in AUDIT-1).\n",
+   "why": "where"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "theorem LimitsAttach.dual (h",
+   "new": "/-- **What the definition says**: a causal curve on `]a, b]` which tends to `p` at `a`, and has the value `p` at `a`, is a causal\ncurve on `[a, b]`. -/\ntheorem attachesPast_iff {p : M} : C.AttachesPast p ↔ ∀ (c : ℝ → M) (a b : ℝ), a < b → C.CausalCurveIn ⊤ (Ioc a b) c →\n    Tendsto c (𝓝[>] a) (𝓝 p) → c a = p → C.CausalCurveOn ⊤ c a b := by\n  constructor\n  · intro h c a b hab hc hlim hca\n    refine ⟨fun _ _ => trivial, fun t ht N _ htN => ?_⟩\n    rcases ht.1.eq_or_lt with rfl | hat\n    · obtain ⟨δ, hδ, hsub⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 (h c a b hab hc hlim N (hca ▸ htN))\n      obtain ⟨δ', hδ', hrel⟩ := mem_nhdsGT_iff_exists_Ioo_subset.1 (hlim (N.isOpen.mem_nhds (hca ▸ htN)))\n      refine ⟨a - 1, min δ (min δ' b), by linarith, lt_min hδ (lt_min hδ' hab), fun u hu v hv _ huv hvu => ?_⟩\n      have h1 := hvu.trans_le (min_le_left _ _)\n      have h2 := hvu.trans_le ((min_le_right _ _).trans (min_le_left _ _))\n      rcases hu.1.eq_or_lt with rfl | h\n      · rw [hca]; exact hsub ⟨huv, h1⟩\n      · have h3 : C.CausalCurveOn N c u v := CurveOn.restrict (hc.curve u ⟨h, hu.2⟩ v ⟨h.trans huv, hv.2⟩)\n          le_rfl le_rfl le_top fun w hw => hrel ⟨h.trans_le hw.1, hw.2.trans_lt h2⟩\n        exact h3.le_of_le le_rfl huv.le le_rfl\n    · obtain ⟨m, hm1, hm2⟩ := exists_between hat\n      obtain ⟨l, u, hl, hu, hrel⟩ := (hc.curve m ⟨hm1, hm2.le.trans ht.2⟩ b ⟨hab, le_rfl⟩).rel t ⟨hm2.le, ht.2⟩ N le_top htN\n      exact ⟨max l m, u, max_lt hl hm2, hu, fun v hv w hw h1 h2 h3 => hrel v ⟨((le_max_right _ _).trans_lt h1).le, hv.2⟩ w\n        ⟨((le_max_right _ _).trans_lt (h1.trans h2)).le, hw.2⟩ ((le_max_left _ _).trans_lt h1) h2 h3⟩\n  · intro h c a b hab hc hlim N hN\n    let d : ℝ → M := fun t => if t = a then p else c t\n    have hd : ∀ t, a < t → d t = c t := fun t ht => if_neg ht.ne'\n    have hda : d a = p := if_pos rfl\n    have h1 : C.CausalCurveIn ⊤ (Ioc a b) d := ⟨hc.nonempty, hc.ordConnected, fun s hs t ht =>\n      (hc.curve s hs t ht).congr fun u hu => (hd u (hs.1.trans_le hu.1)).symm⟩\n    have h2 := h d a b hab h1 (hlim.congr' (by filter_upwards [self_mem_nhdsWithin] with t ht using (hd t ht).symm)) hda\n    obtain ⟨l, u, hl, hu, hrel⟩ := h2.rel a ⟨le_rfl, hab.le⟩ N le_top (by rwa [hda])\n    filter_upwards [Ioo_mem_nhdsGT (lt_min hu hab)] with t ht\n    have h3 := hrel a ⟨le_rfl, hab.le⟩ t ⟨ht.1.le, (ht.2.trans_le (min_le_right _ _)).le⟩ hl ht.1\n      (ht.2.trans_le (min_le_left _ _))\n    rwa [hda, hd t ht.1] at h3\n\ntheorem LimitsAttach.dual (h",
+   "why": "the reading of the definition, proved"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "/-- **With a Cauchy time function, no past-inextensible curve is bounded below.** The time function is not asked to be\nstrict. The curve is prolonged at its other end, because « Cauchy » is about curves with two inextensible ends. -/\ntheorem IsCauchyTimeFunction.not_forall_le [T1Space M] [SecondCountableTopology M] (hT : C.IsCauchyTimeFunction T)\n    (hc : C.PastInextensible ⊤ I c) (q : M) : ¬ ∀ t ∈ I, C.le ⊤ q (c t) := by\n  intro hq\n  obtain ⟨J, γ, hγ, -, φ, hφ, hφm, hφo, hφe, hφi⟩ := exists_futureInextensible_of_t1_secondCountable hc.1\n  have hin : C.Inextensible ⊤ J γ := inextensible_iff.2 ⟨⟨hγ.1, fun h => hc.2 ?_⟩, hγ⟩\n  · have hmono : ∀ {x y : M}, C.le ⊤ x y → T x ≤ T y := fun h => (timelikeLine_le.1 (hT.1.map_le ⊤ ⊤ rfl h)).1\n    obtain ⟨ρ, -, hρ, -, hρi⟩ := hin.exists_univ\n    obtain ⟨s, hs⟩ := ((hT.2 _ hρi).1.eventually (eventually_lt_atBot (T q))).exists\n    obtain ⟨t₀, ht₀⟩ := hc.1.nonempty\n    have hall : ∀ u ∈ J, C.le ⊤ q (γ u) := fun u hu => by\n      rcases le_total u (φ t₀) with h | h\n      · obtain ⟨t, ht, rfl⟩ := hφi t₀ ht₀ u hu h\n        rw [hφe t ht]; exact hq t ht\n      · exact C.le_trans (hφe t₀ ht₀ ▸ hq t₀ ht₀) (hγ.1.le_of_le (hφm ht₀) hu h)\n    exact absurd (hmono (hall _ (hρ s))) (not_le.2 hs)\n  · refine PastExtensible.of_dual_reverse (FutureExtensible.of_subArc (C := C.dual) (J := -J) (γ := fun t => γ (-t))\n      (φ := fun t => -φ (-t)) hc.1.nonempty.neg ?_ ?_ ?_ ?_ ?_)\n    · intro s hs t ht hst\n      exact neg_lt_neg (hφ ht hs (neg_lt_neg hst))\n    · intro t ht; simpa using hφm ht\n    · refine ⟨?_⟩\n      rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ z hz\n      obtain ⟨w, hw, hwz⟩ := hφo.out ⟨_, ht, rfl⟩ ⟨_, hs, rfl⟩ (show -z ∈ Icc (φ (-t)) (φ (-s)) from\n        ⟨by have := hz.2; simp only at this; linarith, by have := hz.1; simp only at this; linarith⟩)\n      exact ⟨-w, by simpa using hw, by simp [hwz]⟩\n    · intro t ht; simpa using hφe (-t) ht\n    · exact FutureExtensible.of_dual_reverse (C := C.dual) (by simpa using h)\n\n",
+   "new": "/-- **A Cauchy time function is not bounded below along a past-inextensible curve**, over any interval. The curve is\nprolonged at its other end, because « Cauchy » is about curves with two inextensible ends. -/\ntheorem IsCauchyTimeFunction.not_forall_le_apply [T1Space M] [SecondCountableTopology M] (hT : C.IsCauchyTimeFunction T)\n    (hc : C.PastInextensible ⊤ I c) (m : ℝ) : ¬ ∀ t ∈ I, m ≤ T (c t) := by\n  intro hq\n  obtain ⟨J, γ, hγ, -, φ, hφ, hφm, hφo, hφe, hφi⟩ := exists_futureInextensible_of_t1_secondCountable hc.1\n  have hin : C.Inextensible ⊤ J γ := inextensible_iff.2 ⟨⟨hγ.1, fun h => hc.2 ?_⟩, hγ⟩\n  · have hmono : ∀ {x y : M}, C.le ⊤ x y → T x ≤ T y := fun h => (timelikeLine_le.1 (hT.1.map_le ⊤ ⊤ rfl h)).1\n    obtain ⟨ρ, -, hρ, -, hρi⟩ := hin.exists_univ\n    obtain ⟨s, hs⟩ := ((hT.2 _ hρi).1.eventually (eventually_lt_atBot m)).exists\n    obtain ⟨t₀, ht₀⟩ := hc.1.nonempty\n    have hall : ∀ u ∈ J, m ≤ T (γ u) := fun u hu => by\n      rcases le_total u (φ t₀) with h | h\n      · obtain ⟨t, ht, rfl⟩ := hφi t₀ ht₀ u hu h\n        rw [hφe t ht]; exact hq t ht\n      · exact (hφe t₀ ht₀ ▸ hq t₀ ht₀).trans (hmono (hγ.1.le_of_le (hφm ht₀) hu h))\n    exact absurd (hall _ (hρ s)) (not_le.2 hs)\n  · refine PastExtensible.of_dual_reverse (FutureExtensible.of_subArc (C := C.dual) (J := -J) (γ := fun t => γ (-t))\n      (φ := fun t => -φ (-t)) hc.1.nonempty.neg ?_ ?_ ?_ ?_ ?_)\n    · intro s hs t ht hst\n      exact neg_lt_neg (hφ ht hs (neg_lt_neg hst))\n    · intro t ht; simpa using hφm ht\n    · refine ⟨?_⟩\n      rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ z hz\n      obtain ⟨w, hw, hwz⟩ := hφo.out ⟨_, ht, rfl⟩ ⟨_, hs, rfl⟩ (show -z ∈ Icc (φ (-t)) (φ (-s)) from\n        ⟨by have := hz.2; simp only at this; linarith, by have := hz.1; simp only at this; linarith⟩)\n      exact ⟨-w, by simpa using hw, by simp [hwz]⟩\n    · intro t ht; simpa using hφe (-t) ht\n    · exact FutureExtensible.of_dual_reverse (C := C.dual) (by simpa using h)\n\n/-- **With a Cauchy time function, no past-inextensible curve is bounded below.** The time function is not asked to be\nstrict. -/\ntheorem IsCauchyTimeFunction.not_forall_le [T1Space M] [SecondCountableTopology M] (hT : C.IsCauchyTimeFunction T)\n    (hc : C.PastInextensible ⊤ I c) (q : M) : ¬ ∀ t ∈ I, C.le ⊤ q (c t) := fun hq =>\n  hT.not_forall_le_apply hc (T q) fun t ht => (timelikeLine_le.1 (hT.1.map_le ⊤ ⊤ rfl (hq t ht))).1\n\n/-- **A curve on `]a, b]` which is extensible at its beginning, and has a limit there, is completed by its limit.** -/\ntheorem PastExtensible.eventually_le [T2Space M] {a b : ℝ} {p : M} (hab : a < b) (h : C.PastExtensible ⊤ (Ioc a b) c)\n    (hlim : Tendsto c (𝓝[>] a) (𝓝 p)) (N : Opens M) (hN : p ∈ N) : ∀ᶠ t in 𝓝[>] a, C.le N p (c t) := by\n  obtain ⟨I', c', hc', ⟨φ, hφ, hm, -, he, hend⟩, t', ht', hnew⟩ := h\n  have hlt : ∀ t ∈ Ioc a b, t' < φ t := fun t ht => by\n    by_contra hle\n    obtain ⟨s, hs, hse⟩ := hend t ht t' ht' (not_lt.1 hle)\n    exact hnew s hs (hse ▸ he s hs)\n  -- the parameters tend to their infimum `m`, where the longer curve is at `p`\n  set m := sInf (φ '' Ioc a b) with hmdef\n  have hne : (φ '' Ioc a b).Nonempty := ⟨_, b, ⟨hab, le_rfl⟩, rfl⟩\n  have hbd : BddBelow (φ '' Ioc a b) := ⟨t', by rintro _ ⟨t, ht, rfl⟩; exact (hlt t ht).le⟩\n  have h1 : t' ≤ m := le_csInf hne (by rintro _ ⟨t, ht, rfl⟩; exact (hlt t ht).le)\n  have h2 : ∀ t ∈ Ioc a b, m < φ t := fun t ht => by\n    obtain ⟨s, hs1, hs2⟩ := exists_between ht.1\n    exact (csInf_le hbd ⟨s, ⟨hs1, hs2.le.trans ht.2⟩, rfl⟩).trans_lt (hφ ⟨hs1, hs2.le.trans ht.2⟩ ht hs2)\n  have hφl : Tendsto φ (𝓝[>] a) (𝓝[>] m) := by\n    refine tendsto_nhdsWithin_iff.2 ⟨tendsto_order.2 ⟨fun x hx => ?_, fun x hx => ?_⟩, ?_⟩\n    · filter_upwards [Ioo_mem_nhdsGT hab] with t ht using hx.trans (h2 t ⟨ht.1, ht.2.le⟩)\n    · obtain ⟨_, ⟨s, hs, rfl⟩, hsx⟩ := exists_lt_of_csInf_lt hne hx\n      filter_upwards [Ioo_mem_nhdsGT hs.1] with t ht\n      exact (hφ ⟨ht.1, ht.2.le.trans hs.2⟩ hs ht.2).trans hsx\n    · filter_upwards [Ioo_mem_nhdsGT hab] with t ht using h2 t ⟨ht.1, ht.2.le⟩\n  have hbI : b ∈ Ioc a b := ⟨hab, le_rfl⟩\n  have hmI : m ∈ I' := hc'.ordConnected.out ht' (hm hbI) ⟨h1, (h2 b hbI).le⟩\n  have hcur := hc'.curve m hmI (φ b) (hm hbI)\n  have hcont := CurveOn.continuousOn C.isRelFamily_le hcur m ⟨le_rfl, (h2 b hbI).le⟩\n  have hev : ∀ᶠ t in 𝓝[>] a, φ t ∈ Icc m (φ b) := by\n    filter_upwards [Ioo_mem_nhdsGT hab] with t ht\n    exact ⟨(h2 t ⟨ht.1, ht.2.le⟩).le, (hφ ⟨ht.1, ht.2.le⟩ hbI ht.2).le⟩\n  have hp : c' m = p := by\n    refine tendsto_nhds_unique ((hcont.tendsto.comp (tendsto_nhdsWithin_iff.2\n      ⟨hφl.mono_right nhdsWithin_le_nhds, hev⟩)).congr' ?_) hlim\n    filter_upwards [Ioo_mem_nhdsGT hab] with t ht using he t ⟨ht.1, ht.2.le⟩\n  obtain ⟨l, u, hl, hu, hrel⟩ := hcur.rel m ⟨le_rfl, (h2 b hbI).le⟩ N le_top (hp ▸ hN)\n  filter_upwards [Ioo_mem_nhdsGT hab, hev, hφl (Ioo_mem_nhdsGT hu)] with t ht h3 h4\n  have h5 := hrel m ⟨le_rfl, (h2 b hbI).le⟩ (φ t) h3 hl h4.1 h4.2\n  rwa [hp, he t ⟨ht.1, ht.2.le⟩] at h5\n\n/-- **If there is a Cauchy time function, limits attach**: a curve which converges at its beginning has a bounded time there, so it\nis extensible. The condition of the theorem of Geroch for complete spacetimes is necessary. -/\ntheorem IsCauchyTimeFunction.limitsAttach [T2Space M] [SecondCountableTopology M] (hT : C.IsCauchyTimeFunction T) :\n    C.LimitsAttach := by\n  have key : ∀ {C : Causality M} {T : M → ℝ}, C.IsCauchyTimeFunction T → ∀ p, C.AttachesPast p := by\n    intro C T hT p c a b hab hc hlim\n    refine PastExtensible.eventually_le hab ?_ hlim\n    by_contra hne\n    refine hT.not_forall_le_apply ⟨hc, hne⟩ (T p) fun t ht => ?_\n    refine _root_.le_of_tendsto (hT.1.continuous.continuousAt.tendsto.comp hlim) ?_\n    filter_upwards [Ioo_mem_nhdsGT ht.1] with s hs\n    exact (timelikeLine_le.1 (hT.1.map_le ⊤ ⊤ rfl (hc.le_of_le ⟨hs.1, hs.2.le.trans ht.2⟩ ht hs.2.le))).1\n  exact fun p => ⟨key hT p, key (dual_isCauchyTimeFunction hT) p⟩\n\n",
+   "why": "The proof of not_forall_le reads T only: stated so, it gives that LimitsAttach is necessary."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Attach.lean",
+   "old": "import CausalScaffold.GerochComplete.Curves\n",
+   "new": "import Causal.GerochComplete.Curves\n",
+   "why": "graduation"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Attach.lean",
+   "old": "* That one of these conditions is needed is by hand (REPORT): a complete spacetime, tarentin, with `≤` closed and admissible\n  measures, in which `≪` is empty and limits do not attach.\n",
+   "new": "* `LimitsAttach` is necessary, whatever gives it: `IsCauchyTimeFunction.limitsAttach`. That it does not follow from the other\n  hypotheses is by hand (`campaign/T-abs-geroch-complete`, REPORT, hand_proofs, 1): a complete spacetime, tarentin, with `≤` closed\n  and admissible measures, in which `≪` is empty and limits do not attach.\n",
+   "why": "necessary; and where the example is"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "import CausalScaffold.GerochComplete.Attach\nimport Causal.Complete.Compact\n",
+   "new": "import Causal.Complete.Compact\nimport Causal.GerochComplete.Attach\n",
+   "why": "graduation"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "* **`complete_iff_exists_isCauchyTimeFunction`**: complete iff there is a strict Cauchy time function.\n",
+   "new": "* **`complete_and_limitsAttach_iff`**: complete and limits attach, iff there is a strict Cauchy time function. So the condition is\n  the exact one. `complete_iff_exists_isCauchyTimeFunction`: complete iff there is a strict Cauchy time function, if limits attach.\n",
+   "why": "the exact form"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "* `geroch_i_imp_ii_of_complete`: the statement of the library's `geroch_i_imp_ii`, as a case.\n",
+   "new": "* The statement of `Causal.Geroch`'s `geroch_i_imp_ii` is a case: `example` at the end.\n",
+   "why": "one public name for one statement"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "⚠ weakened: `LimitsAttach`; the suppliers are in `GerochComplete.Attach` |",
+   "new": "⚠ weakened: `LimitsAttach`, which is necessary; the suppliers are in `GerochComplete.Attach` |",
+   "why": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "* A Cauchy surface alone does not give completeness without local compactness: by hand, in the REPORT.\n",
+   "new": "* A Cauchy surface alone does not give completeness without local compactness: by hand, in `campaign/T-abs-geroch-complete` (REPORT,\n  hand_proofs, 3; read again in AUDIT-1), with `≤` closed and every local property, tarentin included.\n",
+   "why": "where"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "without end point, with `≤` closed, in which limits of related pairs near a point are related nearby. If",
+   "new": "without end point, with `≤` closed, in which a causal curve which converges at an end is completed by its limit. If",
+   "why": "the docstring described LocalLimitsAt, not LimitsAttach"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "/-- **Each level of the clock is a Cauchy surface.** -/",
+   "new": "/-- **The exact form**: with the measures, `≤` closed, causal arcs and no end point, there is a strict Cauchy time function if and\nonly if `C` is complete **and limits attach**. -/\ntheorem complete_and_limitsAttach_iff [T2Space M] [SecondCountableTopology M] [BorelSpace M]\n    (hμp : C.AdmissibleFuture μp) (hμm : C.AdmissiblePast μm) (hle : IsClosed {z : M × M | C.le ⊤ z.1 z.2})\n    (hC : C.CausallyArcConnected) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p}) (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) :\n    C.Complete ∧ C.LimitsAttach ↔ ∃ T : M → ℝ, C.IsCauchyTimeFunction T ∧ ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y :=\n  ⟨fun h => (complete_iff_exists_isCauchyTimeFunction hμp hμm hle h.2 hC hJm hJp).1 h.1,\n    fun ⟨_, hT, _⟩ => ⟨hT.complete hC, hT.limitsAttach⟩⟩\n\n/-- **Each level of the clock is a Cauchy surface.** -/",
+   "why": "LimitsAttach is exactly what is missing to « complete »"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "/-- **The library's `geroch_i_imp_ii` is a case**: the same statement, from the theorem for complete spacetimes. -/\ntheorem geroch_i_imp_ii_of_complete [T2Space M]",
+   "new": "/-- **The statement of `geroch_i_imp_ii` is a case** of the theorem for complete spacetimes. -/\nexample [T2Space M]",
+   "why": "A second public name for the statement of geroch_i_imp_ii; an example shows it as well (as CurvesExtendOneEnd does)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Static.lean",
+   "old": "import CausalScaffold.GerochComplete\n",
+   "new": "import Causal.GerochComplete\n",
+   "why": "graduation"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal/LimitCurves.lean",
+   "old": "import Causal.Static\nimport Causal.Measure\nimport Causal.CurvesExtend\nimport Causal.Flat.CBGCompact\n",
+   "new": "import Causal.Measure\nimport Causal.CompactSlabsBase\n",
+   "why": "It used the models for nothing: isClosed_Jminus_singleton_of_isClosed_le is in CompactSlabsBase. So Causal.GerochComplete is above no model."
+  },
+  {
+   "file": "lean-causal/Causal/LimitCurves.lean",
+   "old": "  **not** shown to be a time function (DEC-10: a strong morphism to the timelike line, in\n  particular an open map), and the Geroch time `log(−t⁻/t⁺)` and its Cauchy property are not\n  claimed without global hyperbolicity.\n",
+   "new": "  not shown here to be a time function (DEC-10: a strong morphism to the timelike line, in\n  particular an open map): `Causality.isTimeFunction_of_strict` (`Causal.GerochComplete`) shows it, with\n  the Geroch time `log(−t⁻/t⁺)` and its Cauchy property for complete spacetimes.\n",
+   "why": "answered"
+  },
+  {
+   "file": "lean-causal/Causal/CauchyLevels.lean",
+   "old": "* Strictness along `≤` cannot be dropped:",
+   "new": "* Strongly causal, causal arcs and « no end point » are not needed in `isCauchySurface_level`:\n  `IsCauchyTimeFunction.isCauchySurface_level_of_strict` (`Causal.GerochComplete.Curves`, above this module).\n* Strictness along `≤` cannot be dropped:",
+   "why": "the stronger form"
+  },
+  {
+   "file": "lean-causal/Causal/Geroch.lean",
+   "old": "* **Witnesses** (kb/0011):",
+   "new": "* **Completeness in place of compact diamonds** (DEC-376, for the lecture notes): `Causal.GerochComplete` has the same clock for a\n  complete spacetime with `≤` closed, neither tarentin nor globally hyperbolic; `geroch_i_imp_ii` is a case.\n* **Witnesses** (kb/0011):",
+   "why": "pointer"
+  },
+  {
+   "file": "lean-causal/Causal/Complete/Order.lean",
+   "old": "  a tarentin spacetime which is not locally compact is not in Lean; an example by hand, with all the local\n  properties, is in `campaign/T-abs-complete/READING-1.json`, 8 (a).\n",
+   "new": "  a tarentin spacetime which is not locally compact is not in Lean; an example by hand, with all the local\n  properties and `≤` closed, is in `campaign/T-abs-geroch-complete` (REPORT, hand_proofs, 3).\n",
+   "why": "The space of READING-1, 8 (a), is not tarentin (REPORT, hand_proofs, 2): my edit there was wrong to say so."
+  }
+ ],
+ "scaffold_edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochCauchy.lean",
+   "old": "import Causal.LimitCurves\n",
+   "new": "import Causal.Flat.CBGCompact\nimport Causal.LimitCurves\nimport Causal.Static\n",
+   "why": "It took these through LimitCurves. A file which waits on OQ-202: its imports only."
+  }
+ ],
+ "scaffold_edits_note": "GerochCauchy.lean waits on OQ-202: its three lines of imports only, no statement. Without it the file does not build after the change in LimitCurves.",
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "to": "lean-causal/Causal/GerochComplete/Curves.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/GerochComplete/Attach.lean",
+   "to": "lean-causal/Causal/GerochComplete/Attach.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "to": "lean-causal/Causal/GerochComplete.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/GerochComplete/Static.lean",
+   "to": "lean-causal/Causal/Model/GerochComplete.lean"
+  }
+ ],
+ "where_they_go": "Layer 1 at the root, as the report proposes; the static spacetimes in Causal/Model; the instance with BTZ lines in Causal/Remarks. The namespaces do not change.",
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/Remarks/GerochComplete.lean",
+   "content": "import Causal.GerochComplete.Attach\nimport Causal.Remarks.Complete\n\n/-!\n# Limits attach in a complete flat spacetime with particles\n\nTarget `T-abs-geroch-complete` (DEC-376); layer 3. **No label is marked.** An instance of `Causality.Complete.limitsAttach` with\npoints which have no chronological past: those of a BTZ line.\n\n* **`Causality.SingularFlatAxioms.limitsAttach`**: from the axioms, for a complete `C` with `≤` closed. Local compactness is not\n  used: `Causality.limitsAttach_of_locallyCompact` gives the same here by another way.\n* `SingularComplete.e0_limitsAttach`: `E₀`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nopen Set TopologicalSpace Topology\n\nuniverse u\n\nvariable {M : Type u} [TopologicalSpace M] {C : Causality M}\n\n/-- **The hypotheses of `Complete.limitsAttach` hold for the flat spacetimes with particles**: each point has a chronological\nfuture, and a chronological past or, on a BTZ line, `K⁻(x) = J⁻(x) ∖ {x}`. -/\ntheorem Causality.SingularFlatAxioms.limitsAttach {sing : ℝ → Set M} (h : C.SingularFlatAxioms sing) (hc : C.Complete)\n    (hle : IsClosed {z : M × M | C.le ⊤ z.1 z.2}) : C.LimitsAttach := by\n  haveI := h.t2; haveI := h.secondCountable; haveI := h.locallyCompact\n  refine hc.limitsAttach h.causallyArcConnected h.pushUp hle\n    (fun x => Or.inl (Causality.Iplus_nonempty_of_mem_Zplus (h.mem_Zplus x))) fun x => ?_\n  by_cases hx : x ∈ sing 0\n  · refine Or.inr fun z hz hne => Causality.Jplus_mem_nhds_of_mem_Kminus ?_\n    rw [h.K_calcul.2.2 hc.1.isCausal x hx]\n    exact ⟨Precausality.mem_Jminus_singleton.2 hz, hne⟩\n  · exact Or.inl ((Causality.AbsolutelyMinimal.mem_Zminus_iff C.absolutelyMinimal).1 ((h.mem_Zminus_iff x).2 hx))\n\n/-- Limits attach at `E₀`, whose BTZ line is not empty. -/\ntheorem SingularComplete.e0_limitsAttach : E0.causality.LimitsAttach :=\n  E0.singularFlatAxioms.limitsAttach E0.globallyHyperbolic.complete\n    (E0.globallyHyperbolic.isClosed_le_and_isClosed_J E0.singularFlatAxioms.tarentin).1\n\nend Causal\n"
+  }
+ ],
+ "deletes": [
+  "lean-causal/campaign/T-abs-geroch-complete/Probe.lean"
+ ],
+ "root_imports": [
+  "Causal.GerochComplete.Curves",
+  "Causal.GerochComplete.Attach",
+  "Causal.GerochComplete",
+  "Causal.Model.GerochComplete",
+  "Causal.Remarks.GerochComplete"
+ ],
+ "readme_row": "| `Causal.GerochComplete`, `.GerochComplete.Curves`, `.GerochComplete.Attach`, `Causal.Model.GerochComplete`, `Causal.Remarks.GerochComplete` | — | ETT programme, layer 1, examples, and an instance with BTZ lines (T-abs-geroch-complete, DEC-376), for the lecture notes: the theorem of Geroch for complete spacetimes. With admissible measures, `≤` closed, causal arcs and no end point, there is a strict Cauchy time function if and only if `C` is complete and limits attach (`Causality.complete_and_limitsAttach_iff`): a convergent causal curve with its limit is a causal curve (`Causality.LimitsAttach`, `attachesPast_iff`). Neither tarentin, nor local compactness, nor compact diamonds. A Cauchy time function gives completeness with the arcs only (`IsCauchyTimeFunction.complete`), and its levels are Cauchy surfaces in every causality if it is strict (`isCauchySurface_level_of_strict`); complete iff no inextensible curve is bounded (`complete_iff`); four conditions by which limits attach; `ℝ × ℓ²` has a clock and no compact diamonds (`static_ell2`); a spacetime without its light is complete, with a clock, and `≤` not closed (`staticWithoutLight_example`); cites, unmarked: `theo:geroch`; 2026-12-30 |",
+ "ladder_edits": [],
+ "ladder_note": "None. « complete » and « limits attach » are not nodes. For the ladder-keeper, if « complete » becomes one: time function Cauchy ⇒ complete, with the arcs.",
+ "questions": [
+  "Does a complete spacetime with admissible measures have a clock if ≤ is not closed? Open; of the report."
+ ],
+ "roadmap_notes": [
+  {
+   "target": "T-abs-geroch-complete",
+   "note": "Done at graduation: (A) to (D) of the dispatch, and the exact form, complete and limits attach iff there is a strict clock. (E), a Cauchy surface alone does not give completeness without local compactness: by hand (REPORT, hand_proofs, 3), read a second time (AUDIT-1), with ≤ closed and tarentin. Left: this space in Lean."
+  },
+  {
+   "target": "T-abs-complete",
+   "note": "Correction: the space of READING-1, 8 (a), is not tarentin. The tarentin example with no local compactness is T-abs-geroch-complete, REPORT, hand_proofs, 3; one Lean target serves both."
+  }
+ ]
+}

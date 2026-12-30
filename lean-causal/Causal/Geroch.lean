@@ -76,6 +76,8 @@ DEC-15: (ii) asks a Cauchy time function strictly increasing: `x ≤ y`, `x ≠ 
   exactly once holds under strict monotonicity (`IsCauchyTimeFunction.isCauchySurface`), which is
   (ii) as ruled (DEC-15). The function `T` built in (i)⇒(ii) is strictly increasing
   (`gerochTime_lt`), so (i)⇒(iii) holds with `S = T⁻¹(0)` (`geroch_i_imp_iii`).
+* **Completeness in place of compact diamonds** (DEC-376, for the lecture notes): `Causal.GerochComplete` has the same clock for a
+  complete spacetime with `≤` closed, neither tarentin nor globally hyperbolic; `geroch_i_imp_ii` is a case.
 * **Witnesses** (kb/0011): on the timelike line `id` is a Cauchy time function strictly
   increasing along `≤`, and `{0}` is a Cauchy surface (`timelikeLine_isCauchyTimeFunction_id`,
   `timelikeLine_isCauchySurface_zero`). The hypotheses of (i)⇒(ii) are jointly satisfiable: on
