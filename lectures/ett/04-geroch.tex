@@ -16,7 +16,7 @@
 A \defn{Cauchy time function} is a time function $T$ such that, for every inextensible causal curve $c:\R\to M$,
 $$T(c(t))\xrightarrow[t\to-\infty]{}-\infty\mean{and}T(c(t))\xrightarrow[t\to+\infty]{}+\infty.$$
 \end{definition}
-\begin{theorem}[Geroch]\label{thm:geroch}\lean{Causal.Causality.geroch_i_imp_ii, Causal.Causality.GloballyHyperbolic.isCauchyTimeFunction_gerochTime, Causal.Causality.gerochTime_lt, Causal.Causality.IsCauchyTimeFunction.isCauchySurface, Causal.Causality.Inextensible.reparam}
+\begin{theorem}[Geroch]\label{thm:geroch}\lean{Causal.Causality.geroch_i_imp_ii, Causal.Causality.GloballyHyperbolic.isCauchyTimeFunction_gerochTime, Causal.Causality.gerochTime_lt, Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level, Causal.Causality.isCauchySurface_gerochTime_level, Causal.Causality.Inextensible.reparam}
 Let $M$ be a topological spacetime which is tarentin, arc-connected and without end point. Let $\mu_-$ be a measure admissible for the past, and $\mu_+$ a measure admissible for the future. If $M$ is globally hyperbolic, then
 $$T(x)=\log\frac{\mu_-(\Jm{}(x))}{\mu_+(\Jp{}(x))}$$
 is a strict Cauchy time function, and each of its levels $T^{-1}(s)$, $s\in\R$, is a Cauchy surface.
@@ -151,7 +151,7 @@ Let $M$ be a topological spacetime, arc-connected and without time loop, with a 
 \end{theorem}
 \end{structural}
 
-The hypothesis on $S$ holds for the levels of Theorem \ref{thm:geroch}, and for every Cauchy surface if $M$ is tarentin, by Theorem \ref{thm:cauchy-closed}. On a manifold, a causal flow is given by a vector field in the cones; it exists for hyperbolic cone fields (Chapter 6), and for the spacetimes with particles (Chapter 8).
+The hypothesis on $S$ holds for the levels of Theorem \ref{thm:geroch}, and for every Cauchy surface if $M$ is tarentin, by Theorem \ref{thm:cauchy-closed}. The flow cannot be omitted (Example \ref{ex:no-splitting}). On a manifold, a causal flow is given by a vector field in the cones; it exists for hyperbolic cone fields (Chapter 6), and for the spacetimes with particles (Chapter 8).
 
 \begin{proof} \emph{The orbits are inextensible.} Assume that an extension of the orbit of $x$ takes a new value after its end. Then $\varphi_t(x)$ has a limit $y$ when $t\to+\infty$, and $\varphi_s(y)=\lim\varphi_{s+t}(x)=y$ for all $s$. The orbit of $y$ is constant: a contradiction.
 
@@ -185,6 +185,20 @@ On $\Mink1$, let $T(t,x)=t-g(x)$, where $g(x)=x$ if $\abs x\leq1$, $g(x)=1$ if $
 
 \begin{illustration}[A flow with an uneven speed]{In Theorem \ref{thm:splitting}, the slices $\Psi(S\times\{t\})$ need not be Cauchy surfaces.}\label{ex:skew}\lean{Causal.minkowski_skew_slice_not_isCauchySurface}
 On $\Mink n$, $n\geq1$, let $\varphi_t(s,x)=(s+t(1+\norm x),x)$, and $S=\{s=0\}$. The slice $\Psi(S\times\{1\})$ is the graph of $1+\norm x$. For $\norm e=1$, the light-like line $r\mapsto(r,(r-1)e)$ meets it at $(1,0)$ and at $(2,e)$.
+\end{illustration}
+
+\begin{illustration}[A time-like line which opens into a sector]{Theorem \ref{thm:splitting} needs the flow: the hypotheses of Theorem \ref{thm:geroch} do not give a product.}\label{ex:no-splitting}\lean{Causal.NoSplitting.exists_not_split}
+Let $M=\{(t,x)\in\R^2:2\abs x\leq\max(t,0)\}$, with the relations of $\Mink1$, for the curves drawn in $M$. The hypotheses of Theorem \ref{thm:geroch} hold, with one measure for both sides, and $t$ is a strict Cauchy time function. The Cauchy surface $\{t=-1\}$ is a point, and $\{t=1\}$ is a segment. By Theorem \ref{thm:splitting} (2), $M$ has no causal flow. Nor is it
+homeomorphic to a product $S\times\R$: the point $(-1,0)$ cuts $M$, and a point cuts $S\times\R$ only if $S$ is a point; but $M$ is not a line.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!10] (0,0)--(-1.1,2.2)--(1.1,2.2)--cycle;
+\draw[thick] (0,-1.7)--(0,0) (-1.1,2.2)--(0,0)--(1.1,2.2);
+\draw[line width=1.8pt,red!70!black] (-0.6,1.2)--(0.6,1.2) node[right=3pt]{$\{t=1\}$, a segment};
+\fill[red!70!black] (0,-1.2) circle(2.2pt) node[right=3pt]{$\{t=-1\}$, a point};
+\draw[-{Stealth},gray] (-2.4,-1.7)--(-2.4,2.2) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
 \end{illustration}
 
 \subsection{Exercises}\label{sec:exo4}
@@ -229,5 +243,6 @@ proved in this form: the hypotheses of the paper, $\leq$ closed near each point,
 a smooth metric with a time orientation, with the files of \question{OQ-202}. Do you want to write « of dimension at least $2$ »? (\question{OQ-209})
 \item \emph{No decision here:} (a) The paper assumes that $M$ is strongly causal, for the three implications. It is not used: it follows from (i), and « without time loop » is enough in (iii). (b) The paper does not show that the clock is an open map, which your definition of a time function asks. It is, and the proof is above. (c) That $S$, $\Jp{}(S)$ and $\Jm{}(S)$ are closed is not in the paper in this
 generality; it needs neither global hyperbolicity nor strong causality.
+\item \emph{A spacetime which does not split} (l.\,1313--1316). Your claim is true, but the example, two copies of the line glued along the negative half-line, does not satisfy the hypotheses. If one glues along $]-\infty,0[$, the space is not Hausdorff. If one glues along $]-\infty,0]$, the point $0$ is inside no interval, so the space is not tarentin, whatever $\ll$ is. Example \ref{ex:no-splitting} satisfies them all, and is proved in Lean; it can take the place of the printed one.
 \end{itemize}
 \end{forauthor}
