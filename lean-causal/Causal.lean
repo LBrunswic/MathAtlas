@@ -151,6 +151,7 @@ import Causal.CBG.CausalConvex
 import Causal.CBG.SingularPast
 import Causal.StronglyTarentin
 import Causal.CBG.Geometry
+import Causal.CBG.ShortGeometry
 import Causal.CBG.LocalModel
 import Causal.CBG.ETTSection4
 import Causal.CBG.Injective
@@ -240,6 +241,12 @@ import Causal.CauchyLevels
 import Causal.Retract
 import Causal.Model.NoSplitting
 import Causal.Model.StaticRetract
+import Causal.IdealPoints
+import Causal.IdealPoints.Traces
+import Causal.Model.IdealPoints
+import Causal.Remarks.IdealPoints.BTZ
+import Causal.Remarks.IdealPoints.Regular
+import Causal.IdealPoints.Away
 import Causal.CausalIsoInvariance
 import Causal.Model.EAlphaCauchy
 import Causal.Model.StaticCauchy
@@ -291,6 +298,7 @@ import Causal.OmegaOneConstant
 import Causal.RationalJumpPlane
 import Causal.NotchedPlane
 import Causal.CurvesExtendSecondCountable
+import Causal.CurvesExtendOneEnd
 import Causal.ErsSecondCountable
 import Causal.CExtConnexeSecondCountable
 import Causal.CExtConnexeCauchy.SubArc
@@ -518,6 +526,7 @@ import Causal.BTZCauchyMaximal
 import Causal.VerticalBox
 import Causal.Model.CompactSlabs
 import Causal.Model.CauchySliceCausal
+import Causal.Model.ShortGeometry
 import Causal.UnionGloballyHyperbolic
 import Causal.Model.UnionGloballyHyperbolic
 import Causal.Model.UnionTimelikeLineTop

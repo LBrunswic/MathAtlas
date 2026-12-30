@@ -1,0 +1,282 @@
+{
+ "target": "T-abs-extend-one-end",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Both statements are those of the notes, with no added hypothesis, no sorry, and the three usual axioms. ShortGeometry is Definition def:geometry field by field. The findings are on the docstrings and on one name.",
+ "audited": {
+  "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean": "6d7f3cb22837d59e5b77978db990d97c443a98b5038b2373efdba3628e65e6a6",
+  "lean-causal/scaffold/CausalScaffold/GeometryShort.lean": "2c416f331e4a01215baff205b23254720f4da4ac610c7ea5a000849ce86e650f"
+ },
+ "labels": [
+  {
+   "label": "thm:extend (2) (lectures/ett, Chapter 2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "No mark, rightly: not a ledger label. The printed sentence was compiled from the names (« prolongs », « no causal curve prolongs it after its end and takes there a new value » = not FutureExtensible, by strictlyExtendsFuture_iff). Weaker hypotheses: points closed; any open W; any non-empty interval. φ strictly increasing with an interval as image, on an initial segment: the change of parameter of def:inextensible. The past by time reversal."
+  },
+  {
+   "label": "def:geometry (lectures/ett, Chapter 5)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "See short_geometry."
+  }
+ ],
+ "short_geometry": {
+  "fields": [
+   "(1) isEMorphismOn_of_isMor, isMor_id, isMor_mono, isMor_comp, isMor_inv, isMor_of_locally: the six clauses. isMor_congr is an encoding (total maps).",
+   "(2) Str M is a type; restrict with isMor_restrict; transport with isMor_transport; glue along open subsets. The empty space is allowed (PreconnectedSpace): it needs one structure on the empty space. A cover with an empty member beside a non-empty one is not asked to glue: weaker than the text, harmless.",
+   "(3) seven fields, for connected, Hausdorff, second countable, globally hyperbolic spaces: the class of the text. Same alternative for I^-(x), same two compact sets.",
+   "(4) secondCountable_of_cauchy: no countable basis assumed on M, as in the text."
+  ],
+  "definitions": "Rigid: V connected (so not empty), N Hausdorff: the text. IsCommonPart: injective, causally convex, contains a Cauchy surface S, f(S) one. RestartFuture and RestartPast: a sequence, equation (first), U' strictly larger and causally convex, f' = f on U: the text.",
+  "toGeometry": "Same structures, causalities and morphisms (compiled by rfl). All the other fields are derived; none is assumed.",
+  "exists_geometry_iff": "Right, both directions; and ofGeometry (toGeometry 𝔖) = 𝔖 by rfl, which the SCOPE said was not compared.",
+  "instances": "Flat spacetimes: flatGeometry. Flat spacetimes with particles: massStr_geometry, one line, all universes. Both compiled; put in Causal/Model/ShortGeometry.lean, since they import models."
+ },
+ "checks": {
+  "layer_1": "The two files import ETT-layer modules only: transitive closure of the imports, 34 and 83 modules, none in MODEL_LAYER of tools/ladder.py.",
+  "duplicates": "No duplicate statement. exists_subArc_of_tailFree and exists_subArc_of_t1_secondCountable (Causal.CExtConnexeCauchy.SubArc) are the nearest: tail-free, or trimmed, curves; the new theorem keeps the whole curve. Half of the proof of FutureExtensible.of_subarc is the reversal of pastExtensible_of_subArc. IsCommonPart is near CGHDData. All three are now disclosed.",
+  "scope": "git status: only the two files and the campaign directory for this target.",
+  "docstring_contract": "Title, no mark, checklist, SCOPE, provenance: present. The quotation in GeometryShort was elided: replaced."
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean on the two files and on the probe (nothing written); then the edited files, at their strict places, with warningAsError, in a /tmp copy."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean:15",
+   "what": "The definition is quoted by its titles only (« […] »).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean:64",
+   "what": "SCOPE says that ofGeometry (toGeometry …) is not compared with the start; it is equal to it, by rfl.",
+   "fix": "edits: a theorem, and the sentence replaced"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean:53",
+   "what": "The checklist puts (4) with second countable spaces, where it would say nothing. The Lean is right. The empty member of a cover is not disclosed.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean:24",
+   "what": "The sub-arc theorems of the strict library are not named; and « subarc » is written subArc there.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "campaign/T-abs-extend-one-end/REPORT.json",
+   "what": "The instance with particles is not given (only the flat one, in the probe).",
+   "fix": "new_files: Causal/Model/ShortGeometry.lean"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "* `Causality.exists_inextensible_subarc_of_t1_secondCountable`: both ends one after the other. The\n  curve is `Inextensible` and contains `c` as a sub-arc. The strict\n  `exists_inextensible_of_t1_secondCountable` (images only) follows (`example`).\n",
+   "new": "* `Causality.exists_inextensible_subArc_of_t1_secondCountable`: both ends one after the other. The\n  curve is `Inextensible` and contains `c` as a sub-arc. The strict\n  `exists_inextensible_of_t1_secondCountable` (images only) follows (`example`), and so does the sub-arc\n  form of `Causal.CExtConnexeCauchy.SubArc`, but for its tail-freeness: `exists_subArc_of_tailFree` asks\n  that `c` be constant on no end piece, `exists_subArc_of_t1_secondCountable` trims `c` first. Here `c`\n  is kept whole.\n",
+   "why": "Not said: the strict library has this statement for tail-free curves, and for trimmed ones. And the name: subArc, as in the strict Causal.CExtConnexeCauchy.SubArc (exists_subArc_of_tailFree, pastExtensible_of_subArc)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "   An extension of the glued curve is one of its last part (`FutureExtensible.of_subarc`).\n",
+   "new": "   An extension of the glued curve is one of its last part (`FutureExtensible.of_subArc`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "theorem FutureExtensible.of_subarc (hI",
+   "new": "theorem FutureExtensible.of_subArc (hI",
+   "why": "subArc, as in the strict Causal.CExtConnexeCauchy.SubArc (exists_subArc_of_tailFree, pastExtensible_of_subArc)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "  refine he.of_subarc (φ := fun u => u - a)",
+   "new": "  refine he.of_subArc (φ := fun u => u - a)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "  · refine he.of_subarc (φ := id)",
+   "new": "  · refine he.of_subArc (φ := id)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "theorem exists_inextensible_subarc_of_t1_secondCountable [T1Space",
+   "new": "theorem exists_inextensible_subArc_of_t1_secondCountable [T1Space",
+   "why": "subArc, as in the strict Causal.CExtConnexeCauchy.SubArc (exists_subArc_of_tailFree, pastExtensible_of_subArc)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "hγ.2 (he.of_subarc hγ.1.nonempty",
+   "new": "hγ.2 (he.of_subArc hγ.1.nonempty"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "hφe⟩ := exists_inextensible_subarc_of_t1_secondCountable hc",
+   "new": "hφe⟩ := exists_inextensible_subArc_of_t1_secondCountable hc"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "old": "* « New value » is a value which the whole prolongation does not take, as in DEC-13.\n",
+   "new": "* « New value » is a value which the whole prolongation does not take, as in DEC-13.\n* The second half of the proof of `FutureExtensible.of_subArc` is the time reversal of the strict\n  `pastExtensible_of_subArc` (`Causal.CExtConnexeCauchy.SubArc`), written again: that module imports\n  `Causal.NestedCausalities`, which nothing here needs.\n",
+   "why": "A small duplicate of proof, not of statement; to be disclosed."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "old": "> A geometry is a class of spaces with a structure, each of them having a causality, and of maps\n> $f:W\\to N$, called morphisms, […] such that: (1) (morphisms) […] (2) (gluing) […]\n> (3) (causality) […] (4) (size) […]\n",
+   "new": "> A geometry is a class of spaces with a structure, each of them having a causality, and of maps\n> $f:W\\to N$, called morphisms, where $W$ is an open set of a space of the class and $N$ a space of\n> the class, such that:\n> (1) (morphisms) a morphism is locally an isomorphism of the causalities. The identities, the\n> restrictions and the composites of morphisms, and the inverses of the injective ones, are morphisms.\n> A map which is a morphism near each point is a morphism.\n> (2) (gluing) The structures on a given space form a set. They can be restricted to open sets, and\n> transported by homeomorphisms. If a connected Hausdorff space is covered by open sets with\n> structures, such that the identity of each intersection is a morphism from one structure to the\n> other, then it has a structure which induces them.\n> (3) (causality) Let $M$ be a connected, globally hyperbolic topological spacetime of the class. It is\n> tarentin and arc-connected, and has the push-up property. Each $x\\in M$ is a limit of points of\n> $I^+(x)$. It is also a limit of points of $I^-(x)$, or it satisfies $I^-(x)=\\varnothing$ and\n> $K^-(x)=J^-(x)\\setminus\\{x\\}$. For each Cauchy surface $S$, the sets $J^+(S)\\cap J^-(x)$ and\n> $J^-(S)\\cap J^+(x)$ are compact.\n> (4) (size) A connected Hausdorff space of the class which is globally hyperbolic, and which has a\n> Cauchy surface with a countable basis, has a countable basis.\n",
+   "why": "kb/0006, point 3: quote, do not paraphrase. The four conditions are the whole content of the file, and the quotation had only their titles."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "old": "  equivalent. In particular the short list has the models of `Geometry` (`Causal.CBG.flatGeometry`).\n",
+   "new": "  equivalent. `ShortGeometry.ofGeometry_toGeometry`: the way back gives the same short geometry. The short\n  list has the models of `Geometry`: flat spacetimes, and flat spacetimes with particles\n  (`Causal.Model.ShortGeometry`).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "old": "| (3), (4) for connected, Hausdorff, second countable, globally hyperbolic spaces | ✓ |\n",
+   "new": "| (2) the identity of an intersection is a morphism | ✓ a map `O i → O j`, equal to the identity on `O i ∩ O j`; there is none if `O j` is empty and `O i` is not: such a cover is not asked to glue, ⚠ weakened (leave the empty members out) |\n| (2) restricted, transported | ✓ the inclusion, and the homeomorphism, are morphisms; that is all what « restricted » and « transported » say |\n| (3) for connected, Hausdorff, second countable, globally hyperbolic spaces | ✓ |\n| (4) for connected, Hausdorff, globally hyperbolic spaces | ✓ no countable basis assumed |\n",
+   "why": "(4) was filed with « second countable » spaces: there it would be empty. In Lean it is right. The case of an empty member of a cover, and the reading of « restricted », were not said."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "old": "* `ofGeometry (toGeometry …)` is not compared with the start beyond the pre-geometry.\n",
+   "new": "* The other way round, `toGeometry (ofGeometry 𝔊 …)` has the pre-geometry of `𝔊` and not its `sing`.\n* `IsCommonPart` is the `CGHDData` of `Causal.CBG.Corresponding` without global hyperbolicity (asked apart) and\n  with « causally convex » in place of what `IsCommonPart.fields` derives from it.\n",
+   "why": "The disclosure was too weak: ofGeometry (toGeometry …) = 𝔖 holds by rfl (compiled). And the existing structure of the library for a common part was not named."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "old": "/-- A `Geometry` is rigid. -/\ntheorem rigid_ofGeometry",
+   "new": "/-- From the short list to `Geometry` and back, nothing changes. -/\ntheorem ofGeometry_toGeometry (𝔖 : ShortGeometry.{u}) (hR : 𝔖.Rigid) (hf : 𝔖.RestartFuture)\n    (hp : 𝔖.RestartPast) : ofGeometry (𝔖.toGeometry hR hf hp) = 𝔖 := rfl\n\n/-- A `Geometry` is rigid. -/\ntheorem rigid_ofGeometry",
+   "why": "See the entry before."
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.CurvesExtendSecondCountable\n",
+   "new": "import Causal.CurvesExtendSecondCountable\nimport Causal.CurvesExtendOneEnd\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.CBG.Geometry\n",
+   "new": "import Causal.CBG.Geometry\nimport Causal.CBG.ShortGeometry\n"
+  },
+  {
+   "file": "lean-causal/Causal.lean",
+   "old": "import Causal.Model.CauchySliceCausal\n",
+   "new": "import Causal.Model.CauchySliceCausal\nimport Causal.Model.ShortGeometry\n"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CurvesExtendSecondCountable` | — |",
+   "new": "| `Causal.CurvesExtendOneEnd` | — | ETT programme, layer 1 (T-abs-extend-one-end; no paper label), for the lecture notes: on a T1, second countable space every causal curve of an open `W` has a prolongation after its end which is future-inextensible (`Causality.ProlongsFuture`, `Causality.exists_futureInextensible_of_t1_secondCountable`), and before its beginning by time reversal; hence it is a sub-arc of an inextensible curve, without trimming (`exists_inextensible_subArc_of_t1_secondCountable`). The chain bound of the two-sided theorem is cut to the union of the images, so ω₁ is not used again; nothing marked; 2026-12-30 |\n| `Causal.CurvesExtendSecondCountable` | — |"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "| `Causal.CBG.InitialData` | — |",
+   "new": "| `Causal.CBG.ShortGeometry`, `Causal.Model.ShortGeometry` | — | ETT programme, layer 1 (T-abs-extend-one-end), and its two instances (layer 3): the definition of a geometry of the lecture notes, by a short list (`CBG.ShortGeometry`), with rigidity, common parts and restart; with the last two it gives a `CBG.Geometry` (`ShortGeometry.toGeometry`), and conversely (`exists_geometry_iff`); flat spacetimes, and flat spacetimes with particles, satisfy it; nothing marked; 2026-12-30 |\n| `Causal.CBG.InitialData` | — |"
+  },
+  {
+   "file": "lean-causal/kb/INDEX.md",
+   "old": "| [0428](entries/0428-a-causality-from-an-atlas.md) | pattern | A causality from an atlas: any family of charts whose changes are local isomorphisms; quotients, `(G,X)`-manifolds and sums are cases |",
+   "new": "| [0428](entries/0428-a-causality-from-an-atlas.md) | pattern | A causality from an atlas: any family of charts whose changes are local isomorphisms; quotients, `(G,X)`-manifolds and sums are cases |\n| [0429](entries/0429-prolong-at-one-end-and-the-short-geometry.md) | pattern | Prolonging a curve at one end: cut the two-sided chain bound; and a CBG geometry from the short list |"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/ExtendOneEnd.lean",
+   "to": "lean-causal/Causal/CurvesExtendOneEnd.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/GeometryShort.lean",
+   "to": "lean-causal/Causal/CBG/ShortGeometry.lean"
+  }
+ ],
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/Model/ShortGeometry.lean",
+   "content": "import Causal.CBG.ShortGeometry\nimport Causal.Flat.CBG\nimport Causal.Remarks.SingularRestart\n\n/-!\n# Two geometries by the short list: flat spacetimes, and flat spacetimes with particles\n\nTarget `T-abs-extend-one-end`, the instances of `Causal.CBG.ShortGeometry` (kb/0011). This file imports\nmodels; the module of the definition does not. No label is marked.\n\n* `CBG.ShortGeometry.exists_flat`: the flat spacetimes of dimension `d + 1`.\n* `CBG.ShortGeometry.exists_massStr`: the `E_{≥0}`-manifolds, all angles together, with the structures,\n  the causalities and the morphisms of `Causal.SingularRestart.massStr_geometry`. It is the first\n  sentence of the proposition « Rigidity and restart » of the lecture notes `lectures/ett` (Chapter 8).\n\nBoth come from the `Geometry` which the library has, by `exists_geometry_iff`.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nnamespace CBG.ShortGeometry\n\nuniverse u\n\n/-- **Flat spacetimes are a geometry in the sense of the short list**, rigid and with the restart\nproperty. -/\ntheorem exists_flat (d : ℕ) : ∃ 𝔖 : ShortGeometry.{0}, 𝔖.toPreGeometry = (flatGeometry d).toPreGeometry ∧\n    𝔖.Rigid ∧ 𝔖.RestartFuture ∧ 𝔖.RestartPast :=\n  (exists_geometry_iff _).1 ⟨flatGeometry d, rfl⟩\n\n/-- **Flat spacetimes with particles are a geometry in the sense of the short list**, rigid and with the\nrestart property. -/\ntheorem exists_massStr : ∃ 𝔖 : ShortGeometry.{u},\n    𝔖.toPreGeometry = SingularRestart.massStr_geometry.{u}.toPreGeometry ∧\n      𝔖.Rigid ∧ 𝔖.RestartFuture ∧ 𝔖.RestartPast :=\n  (exists_geometry_iff _).1 ⟨SingularRestart.massStr_geometry.{u}, rfl⟩\n\nend CBG.ShortGeometry\n\nend Causal\n"
+  },
+  {
+   "file": "lean-causal/kb/entries/0429-prolong-at-one-end-and-the-short-geometry.md",
+   "content": "---\nid: 0429\ntitle: \"Prolonging a curve at one end: cut the two-sided chain bound; and a CBG geometry from the short list\"\nkind: pattern\ncreated: 2026-12-30\n---\n`Causal.CurvesExtendOneEnd`, `Causal.CBG.ShortGeometry`, `Causal.Model.ShortGeometry`.\n\n**One end only.** `exists_futureInextensible_of_t1_secondCountable`. The chain inheritance at one end needs no second argument on `ω₁`: take the bound of `tailFreeMor_chainsInherit`\nand cut it to the union of the images of the chain. A maximal two-sided curve, cut at a parameter, is not enough: with time loops its last part need not be\nfuture-inextensible (the timelike circle).\n\n**A geometry for `cbg`.** Do not fill `Causal.CBG.Geometry` by hand: `ShortGeometry` has no field `sing`, `isMor_sing`, `kPastDense`, `timeFunction`, `absolutelyMinimalOn`, `isMor_corestrict_iff`, and its gluing is along\nopen subsets; `ShortGeometry.toGeometry` gives the rest. The `sing` it gives is read on the causality (`I⁻` empty). A statement on the types of the singular points\nneeds the `Geometry` of the model.\n"
+  }
+ ],
+ "deletes": [
+  "lean-causal/campaign/T-abs-extend-one-end/Probe.lean"
+ ],
+ "roadmap_notes": [
+  {
+   "target": "T-abs-extend-one-end",
+   "note": "done at graduation. Assertion (2) of thm:extend, and the short list of def:geometry with its equivalence to CBG.Geometry. No question for the author."
+  }
+ ],
+ "lectures": {
+  "note": "After graduation. The names are for the strict files; the gate of the lectures refuses them before. No sentence of the two chapters changes, but for a stray full stop. The gate reads the \\lean names of theorems and illustrations, not those of definitions: the four on definitions are printed in the table at the end, and not checked by it. I checked them by hand.",
+  "edits": [
+   {
+    "file": "lectures/ett/02-curves.tex",
+    "old": "\\lean{Causal.Causality.exists_inextensible_of_t1_secondCountable}\\admitted{Assertion (2) is proved here; its Lean proof is being written.}",
+    "new": "\\lean{Causal.Causality.exists_inextensible_of_t1_secondCountable, Causal.Causality.exists_futureInextensible_of_t1_secondCountable, Causal.Causality.exists_pastInextensible_of_t1_secondCountable}",
+    "why": "Assertion (2) is now in Lean: the end, and the beginning. Lean asks points closed instead of Hausdorff, and allows the curves of an open set W, which is how Chapter 5 uses it."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "\\begin{definition}[Geometry]\\label{def:geometry}\n",
+    "new": "\\begin{definition}[Geometry]\\label{def:geometry}\\lean{Causal.CBG.ShortGeometry, Causal.CBG.ShortGeometry.exists_geometry_iff}\n",
+    "why": "The structure is this definition, field by field; the theorem says that, with rigidity and restart, it is equivalent to the interface over which the theorems of the chapter are proved."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "\\begin{definition}[Common part]\\label{def:common-part}\n",
+    "new": "\\begin{definition}[Common part]\\label{def:common-part}\\lean{Causal.CBG.ShortGeometry.IsCommonPart}\n",
+    "why": "The last sentence of the definition (extensions of M_0) is not in IsCommonPart; it is in the Lean of the theorem which follows."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "\\begin{definition}[Rigidity]\\label{def:rigid}\n",
+    "new": "\\begin{definition}[Rigidity]\\label{def:rigid}\\lean{Causal.CBG.ShortGeometry.Rigid}\n"
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "\\begin{definition}[Restart]\\label{def:restart}\n",
+    "new": "\\begin{definition}[Restart]\\label{def:restart}\\lean{Causal.CBG.ShortGeometry.RestartFuture, Causal.CBG.ShortGeometry.RestartPast}\n",
+    "why": "The corresponding points are given by a sequence, as in the text."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "\\label{thm:cbg}\\lean{Causal.CBG.cbg, ",
+    "new": "\\label{thm:cbg}\\lean{Causal.CBG.ShortGeometry.toGeometry, Causal.CBG.cbg, ",
+    "why": "cbg is over Causal.CBG.Geometry; toGeometry is what makes it apply to a rigid geometry with the restart property, as the theorem is printed. The gate checks the names of a theorem, not those of a definition, so this one is the name to keep if only one is wanted."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "has a countable basis & condition (4).; it needs that",
+    "new": "has a countable basis & condition (4); it needs that",
+    "why": "A stray full stop, seen on the way."
+   }
+  ],
+  "optional": "08-particles.tex, prop:singular-restart: its first sentence (« form a geometry in the sense of Definition def:geometry ») is now Causal.CBG.ShortGeometry.exists_massStr; the name can be added to its \\lean list."
+ },
+ "order": [
+  "edits",
+  "graduation",
+  "moves",
+  "new_files",
+  "deletes",
+  "build Causal",
+  "lectures"
+ ],
+ "not_run": [
+  "lake build Causal in the hub",
+  "make -C lean-causal check",
+  "the ledger"
+ ]
+}

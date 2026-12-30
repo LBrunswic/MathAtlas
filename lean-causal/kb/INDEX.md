@@ -431,3 +431,7 @@ rediscover. One fact per entry.
 | [0426](entries/0426-a-splitting-along-a-surface-of-an-open-part.md) | technique | Smoothness of a splitting along a surface that lives in an open part; and which singular morphisms are smooth |
 | [0427](entries/0427-from-connected-spacetimes-to-all.md) | pattern | From connected spacetimes to all: pieces with one index, and a set that matches the components |
 | [0428](entries/0428-a-causality-from-an-atlas.md) | pattern | A causality from an atlas: any family of charts whose changes are local isomorphisms; quotients, `(G,X)`-manifolds and sums are cases |
+| [0429](entries/0429-prolong-at-one-end-and-the-short-geometry.md) | pattern | Prolonging a curve at one end: cut the two-sided chain bound; and a CBG geometry from the short list |
+| [0430](entries/0430-ideal-points-directed-futures.md) | pattern | Ideal points: « indecomposable » is « directed »; a future inside some J⁺(x) is a point |
+| [0431](entries/0431-a-dense-part-has-the-same-completion.md) | pattern | A dense part with the same chronology has the same completion |
+| [0432](entries/0432-a-btz-line-and-null-infinity-are-exchanged.md) | fact | A BTZ line and a line of the past null infinity are exchanged by an automorphism of the causality |
