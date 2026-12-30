@@ -1,0 +1,474 @@
+{
+ "target": "T-abs-ideal-points",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The Lean says what the report says; no statement is vacuous, no label is claimed. Before graduation: a model-free part to move, a name which hides one of mathlib, the docstring contract, the chronological relation added to « same completion ». The proofs by hand are right or repaired; none is wrong. The two gaps announced for the example are closed, and Theorem 2.5 lacked the proof of push-up, now given.",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard, by the Probe (22 declarations), run again; standard for the new ones",
+  "graduated_form": "The six files of the graduation compiled in a copy (/tmp), as Causal.*, with warningAsError. Not built in the hub; make check not run."
+ },
+ "checks": {
+  "isIndecomposableFuture_iff, _Iplus_iff, exists_seq, _of_seq": "As reported. T1, and separable for the sequence. Directed uses the density of ≪, from the gluing axiom.",
+  "Iplus_subset_Iplus_iff, Iplus_injective": "As reported. Closed J⁺(x) at one point for the first. « No I⁺(x) empty » cannot be dropped: the light-like line.",
+  "exists_eq_Iplus": "hK is CausallyCompact on ⊤ written out; hcl asks the closed pasts only. Minimal for the proof.",
+  "exists_common_of_causality": "Says it: any T1 topology on the set, any causality with ≪̂ on the whole space. Its hypotheses are satisfied by the completion of a globally hyperbolic spacetime by Theorem 2.5, by hand; in Lean the only instances are trivial (no indecomposable future) or refuted. It is used by contraposition, so it is not idle.",
+  "not_exists_causality": "The barrier is a spacetime of the library, onOpen of the static plane. Right, and not vacuous: topPoint is exhibited.",
+  "idealFutureEquiv": "φ is asked neither continuous nor injective; as reported. The chronological relation of the completion was not said to be kept: added, idealLt_idealFutureEquiv_iff.",
+  "BTZ.lean": "Instances with new points: Causal.SingularBTZExample.e0_example. exists_fut_eq_of_subset is for one extension; the library's exists_fut_eq_of_le compares two and needs a common point: no duplicate.",
+  "Singular.lean": "Instances: E_α, E_0, the double covering of SingularTwoLines. trace_reg_injective asks strongly causal, through Iplus_injOn_Zplus; it could ask causal and J⁺ closed instead, by Iplus_injective. Left.",
+  "minimality of the hypotheses": "Nothing to weaken that is worth a change. All are disclosed after the edits.",
+  "layer": "IdealPoints and Traces: DeuxPushup, Minimal, StrongCausality, GluingCausality, no model. Singular.lean had two model-free statements: moved to Causal/IdealPoints/Away.lean. Barrier imports Causal.Static: it goes to Causal/Model. BTZ and Regular: Causal/Remarks.",
+  "duplicates": "Causal.IsFutureSet (Cone/Step/Cap.lean) is another notion, for cone fields, with the open set and without « each point has one before »: no clash, C.IsFutureSet being Causality's. fut_eq_preimage, lt_emb_iff: the second completes le_emb_iff of SingularBTZExists/Future.lean and could go beside it. There is no PastSets module. exists_descending of the BTZ-extensions is the sequence of exists_seq in the topology of E: both serve.",
+  "names": "exists_between in Causal.Causality hides mathlib's in every file which opens the namespace: renamed exists_lt_between.",
+  "docstrings": "Checklist and SCOPE were missing from IdealPoints.lean: added. The others are in order.",
+  "scope of the work": "Only the dispatched files and the campaign directory."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/IdealPoints/Singular.lean",
+   "what": "lt_away_of_lt and idealFutureEquiv_away are model-free and in a file of layer 3.",
+   "fix": "new file Causal/IdealPoints/Away.lean"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/IdealPoints.lean:76",
+   "what": "Causality.exists_between hides the lemma of mathlib.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/IdealPoints.lean, docstring",
+   "what": "No checklist, no SCOPE.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/IdealPoints/Traces.lean, idealFutureEquiv",
+   "what": "« The same completion » for the inclusion only.",
+   "fix": "idealLt_idealFutureEquiv_iff"
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "The instances, and the witness that « no I⁺(x) empty » is needed, are not in the library.",
+   "fix": "section Instances of Causal/Model/IdealPoints.lean; halfPlane_ne_Iplus added, without which the half-plane was not shown to be ideal"
+  },
+  {
+   "severity": "minor",
+   "where": "NOTES.md, 2.5",
+   "what": "Push-up on the open sets is claimed and not proved.",
+   "fix": "notes_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "NOTES.md, 3.2, steps 2, 4, 5",
+   "what": "Axis points already in M; the line of a which enters M; compact diamonds and ≤ closed in M'.",
+   "fix": "notes_edits"
+  },
+  {
+   "severity": "minor",
+   "where": "NOTES.md, 3.3",
+   "what": "Two facts sketched, and « its own maximal extension » proved for two kinds of points only.",
+   "fix": "notes_edits: the double of a convex cone, the folding map"
+  },
+  {
+   "severity": "minor",
+   "where": "NOTES.md, 1.5",
+   "what": "« a point iff something is before it », false with the common past of Section 0.",
+   "fix": "notes_edits"
+  }
+ ],
+ "moves": [
+  {
+   "from": "scaffold/CausalScaffold/IdealPoints.lean",
+   "to": "Causal/IdealPoints.lean"
+  },
+  {
+   "from": "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+   "to": "Causal/IdealPoints/Traces.lean"
+  },
+  {
+   "from": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "to": "Causal/Model/IdealPoints.lean"
+  },
+  {
+   "from": "scaffold/CausalScaffold/IdealPoints/BTZ.lean",
+   "to": "Causal/Remarks/IdealPoints/BTZ.lean"
+  },
+  {
+   "from": "scaffold/CausalScaffold/IdealPoints/Singular.lean",
+   "to": "Causal/Remarks/IdealPoints/Regular.lean"
+  }
+ ],
+ "edits": [
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints.lean",
+   "old": "exists_between",
+   "new": "exists_lt_between",
+   "why": "In the namespace Causal.Causality the name hides mathlib's exists_between, used in some thirty places of the library.",
+   "all": true
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints.lean",
+   "old": "Provenance: mathlib",
+   "new": "## Hypothesis checklist\n\n| Geroch, Kronheimer, Penrose 1972 | here |\n|---|---|\n| a smooth spacetime | ⚠ weakened: a causality on a `T1` space; no curve, no metric |\n| strongly causal | ⚠ weakened: not used here; injectivity asks causal, push-up, `J⁺(x)` closed |\n| past sets, with a countable basis | ⚠ time reversed; « directed » for « future of a sequence », the same if `M` is separable |\n\n## SCOPE (disclosed)\n\n* The completion has no topology here, and no relation on its open sets. That it is a topological\n  spacetime when `M` is globally hyperbolic is on paper only (the notes, Theorem 2.5).\n* « No `I⁺(x)` is empty » does not follow from « globally hyperbolic and tarentin »: the light-like\n  line (`lightlikeLine_not_isIndecomposableFuture`, `Causal.Model.IdealPoints`).\n* An `I⁺(y)` may have an empty `commonPast` though `y` has a causal past: a point of a BTZ line.\n\nProvenance: mathlib",
+   "why": "Contract of kb 0006: checklist and SCOPE were missing. The last line prevents a misreading of « F is a point iff something is before it » in the notes."
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+   "old": "import CausalScaffold.IdealPoints\n",
+   "new": "import Causal.IdealPoints\n",
+   "why": "graduation"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+   "old": "* `trace_injective`: if",
+   "new": "* `idealLt_idealFutureEquiv_iff`: the bijection keeps and reflects the chronological relation of the\n  completion too.\n* `trace_injective`: if",
+   "why": "new lemma"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+   "old": "* The equivalence is one of sets, and of the inclusion (`idealFutureEquiv_le_iff`).",
+   "new": "* The equivalence is one of sets, of the inclusion (`idealFutureEquiv_le_iff`) and of the chronological\n  relation (`idealLt_idealFutureEquiv_iff`).",
+   "why": "new lemma"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+   "old": "/-- **The points of a closed set with a dense complement `W`**",
+   "new": "/-- The bijection keeps and reflects the chronological relation of the completion. -/\ntheorem idealLt_idealFutureEquiv_iff [T1Space M] [T1Space N] (hd : DenseRange φ)\n    (hφ : ∀ a b, D.lt ⊤ (φ a) (φ b) ↔ C.lt ⊤ a b) (F G : IdealFuture D) :\n    (idealFutureEquiv hd hφ F).IdealLt (idealFutureEquiv hd hφ G) ↔ F.IdealLt G := by\n  have hF := F.isIndecomposableFuture.isFutureSet\n  have hG := G.isIndecomposableFuture.isFutureSet\n  constructor\n  · rintro ⟨a, ha, hGa⟩\n    refine ⟨φ a, ha, fun p hp => ?_⟩\n    rw [← hG.image_preimage hd] at hp\n    obtain ⟨_, ⟨b, hb, rfl⟩, hbp⟩ := hp\n    exact Precausality.mem_Iplus_singleton.2\n      (D.lt_trans ((hφ a b).2 (Precausality.mem_Iplus_singleton.1 (hGa hb))) hbp)\n  · rintro ⟨x, hx, hGx⟩\n    obtain ⟨z, hz, hzx⟩ := hF.exists_lt hx\n    obtain ⟨a, ha, hax⟩ := hd.exists_mem_open (hF.isOpen.inter (D.isOpen_lt_left ⊤ x)) ⟨z, hz, hzx⟩\n    exact ⟨a, ha, fun b hb => Precausality.mem_Iplus_singleton.2 ((hφ a b).1\n      (D.lt_trans hax (Precausality.mem_Iplus_singleton.1 (hGx hb))))⟩\n\n/-- **The points of a closed set with a dense complement `W`**",
+   "why": "« Same completion » is said of the inclusion only; the chronological relation, which the obstruction and Theorem 2.5 use, is kept too."
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "old": "import CausalScaffold.IdealPoints\nimport Causal.GluingCausality\nimport Causal.Static\n",
+   "new": "import Causal.IdealPoints\nimport Causal.GluingCausality\nimport Causal.Lines\nimport Causal.Static\n",
+   "why": "graduation"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "old": "* **`not_exists_causality`**.\n",
+   "new": "* **`not_exists_causality`**.\n* Instances for `Causal.IdealPoints`: `Iplus_injective_plane`, `exists_eq_Iplus_plane` (every hypothesis\n  holds on the plane), `isIndecomposableFuture_halfPlane` (an ideal point: the half-plane `t > x`), and\n  `lightlikeLine_not_isIndecomposableFuture` (the light-like line, globally hyperbolic and tarentin, has\n  no indecomposable future).\n",
+   "why": "The instances of the Probe become permanent; the witness for « no I⁺(x) is empty » was by hand."
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "old": "namespace CausalScaffold.IdealPoints.Barrier",
+   "new": "namespace Causal.IdealPoints.Barrier",
+   "why": "graduation"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "old": "open Set TopologicalSpace Topology Causal\n",
+   "new": "open Set TopologicalSpace Topology\n",
+   "why": "the namespace is now inside Causal"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+   "old": "end CausalScaffold.IdealPoints.Barrier",
+   "new": "end Causal.IdealPoints.Barrier\n\n/-! ### Instances -/\n\nnamespace Causal.IdealPoints\n\nopen Set\n\n/-- Every hypothesis of `Causality.Iplus_injective` holds on the plane. -/\ntheorem Iplus_injective_plane : Function.Injective fun x : ℝ × ℝ => (staticCausality ℝ).Iplus ⊤ {x} :=\n  Causality.Iplus_injective staticCausality.isCausal staticCausality.pushUp\n    staticCausality.isClosed_Jplus_top fun x =>\n      Causality.Iplus_nonempty_of_mem_Zplus (staticCausality.mem_Zplus x)\n\n/-- Every hypothesis of `Causality.IsIndecomposableFuture.exists_eq_Iplus` holds on the plane. -/\ntheorem exists_eq_Iplus_plane {F : Set (ℝ × ℝ)} (hF : (staticCausality ℝ).IsIndecomposableFuture F)\n    {x : ℝ × ℝ} (hx : F ⊆ (staticCausality ℝ).Jplus ⊤ {x}) :\n    ∃ y, (staticCausality ℝ).le ⊤ x y ∧ F = (staticCausality ℝ).Iplus ⊤ {y} :=\n  hF.exists_eq_Iplus staticCausality.pushUp staticCausality.globallyHyperbolic.2\n    staticCausality.isClosed_Jminus_top hx\n\n/-- An ideal point of the plane: the half-plane `t > x`, a point of the past null infinity. -/\ntheorem isIndecomposableFuture_halfPlane : (staticCausality ℝ).IsIndecomposableFuture {p : ℝ × ℝ | p.2 < p.1} := by\n  have h : ∀ p q : ℝ × ℝ, (staticCausality ℝ).lt ⊤ p q ↔ |p.2 - q.2| < q.1 - p.1 := fun p q => by\n    rw [staticCausality.lt_top_iff, Real.dist_eq]\n  have key : ∀ p : ℝ × ℝ, p.2 < p.1 → ∀ s : ℝ, 0 < s →\n      (staticCausality ℝ).lt ⊤ (p.1 - (p.1 - p.2) / 2 - s, p.2 - s) p := fun p hp s hs => by\n    rw [h, abs_lt]; constructor <;> simp only <;> linarith\n  refine Causality.isIndecomposableFuture_of_directed (Causality.isFutureSet_iff.2\n    ⟨fun p hp q hpq => ?_, fun p hp => ⟨_, ?_, key p hp 1 one_pos⟩⟩) ⟨(1, 0), by simp⟩\n    fun p hp q hq => ?_\n  · have hp' : p.2 < p.1 := hp\n    rw [h, abs_lt] at hpq\n    show q.2 < q.1\n    linarith [hpq.1]\n  · have hp' : p.2 < p.1 := hp\n    show p.2 - 1 < p.1 - (p.1 - p.2) / 2 - 1\n    linarith\n  · -- the points `(-n + ε, -n)`\n    have hp' : p.2 < p.1 := hp\n    have hq' : q.2 < q.1 := hq\n    set ε := min ((p.1 - p.2) / 2) ((q.1 - q.2) / 2) with hε\n    have h0 : 0 < ε := lt_min (by linarith) (by linarith)\n    have h1 : ε ≤ (p.1 - p.2) / 2 := min_le_left _ _\n    have h2 : ε ≤ (q.1 - q.2) / 2 := min_le_right _ _\n    set n := |p.2| + |q.2| + 1\n    have h3 := abs_nonneg p.2\n    have h4 := abs_nonneg q.2\n    have h5 := neg_abs_le p.2\n    have h6 := neg_abs_le q.2\n    refine ⟨(-n + ε, -n), by show -n < -n + ε; linarith, ?_, ?_⟩ <;> rw [h, abs_lt] <;>\n      constructor <;> simp only <;> linarith\n\n/-- It is not the future of a point. -/\ntheorem halfPlane_ne_Iplus (x : ℝ × ℝ) : {p : ℝ × ℝ | p.2 < p.1} ≠ (staticCausality ℝ).Iplus ⊤ {x} := by\n  intro h\n  have h1 : (x.1 - 1, x.1 - 2) ∈ {p : ℝ × ℝ | p.2 < p.1} := by show x.1 - 2 < x.1 - 1; linarith\n  rw [h, Precausality.mem_Iplus_singleton, staticCausality.lt_top_iff] at h1\n  have := h1.trans_le' dist_nonneg\n  simp only at this\n  linarith\n\n/-- **The light-like line has no indecomposable future**, though it is globally hyperbolic and tarentin\n(`lightlikeLine_globallyHyperbolic`, `lightlikeLine_tarentin`). -/\ntheorem lightlikeLine_not_isIndecomposableFuture (F : Set ℝ) :\n    ¬ lightlikeLine.IsIndecomposableFuture F := fun h => by\n  obtain ⟨x, hx⟩ := h.nonempty\n  obtain ⟨y, -, hy⟩ := h.isFutureSet.exists_lt hx\n  exact lightlikeLine_lt.1 hy\n\nend Causal.IdealPoints",
+   "why": "see above"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/BTZ.lean",
+   "old": "import CausalScaffold.IdealPoints.Traces\n",
+   "new": "import Causal.IdealPoints.Traces\n",
+   "why": "graduation"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Singular.lean",
+   "old": "import CausalScaffold.IdealPoints.Traces\n",
+   "new": "import Causal.IdealPoints.Away\n",
+   "why": "graduation"
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Singular.lean",
+   "old": "variable {M : Type u} [TopologicalSpace M] {S : Set M} {hS : IsClosed S} {C : Causality M}\n\nnamespace Causality\n\n/-- If every relation is a limit of relations off `S`, and push-up holds, `≪` between two points off\n`S` is `≪` off `S`. -/\ntheorem lt_away_of_lt [T1Space M] (h : ∀ a b, C.le ⊤ a b → C.IsRegularLimit hS ⊤ a b)\n    (hP : C.PushUp) {a b : M} (ha : a ∉ S) (hb : b ∉ S) (hab : C.lt ⊤ a b) :\n    C.lt (away hS ⊤) a b := by\n  obtain ⟨c, hac, hcb⟩ := exists_between hab\n  obtain ⟨r, har, hrc⟩ := (C.absolutelyMinimalOn ⊤).exists_lt_inf le_rfl (away hS ⊤)\n    (mem_away.2 ⟨trivial, ha⟩) hac\n  obtain ⟨r', hrb, hcr⟩ := (C.absolutelyMinimalOn ⊤).exists_lt_inf_last le_rfl (away hS ⊤)\n    (mem_away.2 ⟨trivial, hb⟩) hcb\n  have h1 : C.le ⊤ r c := hrc.elim (fun h => h ▸ C.le_refl trivial) C.le_of_lt\n  have h2 : C.le ⊤ c r' := hcr.elim (fun h => h ▸ C.le_refl trivial) C.le_of_lt\n  obtain ⟨-, -, h3⟩ := h r r' (C.le_trans h1 h2)\n  have hinf : ⊤ ⊓ away hS ⊤ ≤ away hS ⊤ := inf_le_right\n  obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, hxy⟩ := mem_closure_iff.1 h3 _\n    ((C.isOpen_lt_right (away hS ⊤) a).prod (C.isOpen_lt_left (away hS ⊤) b))\n    ⟨C.lt_mono hinf har, C.lt_mono hinf hrb⟩\n  exact C.lt_trans ((pushUp_iff.1 hP _).1 hx hxy) hy\n\nend Causality\n\nopen Causality\n\n/-- **`M` and `M ∖ S` have the same completion**, when every relation is a limit of relations off `S`\nand push-up holds. -/\ndef idealFutureEquiv_away [T1Space M] (hd : Dense Sᶜ)\n    (h : ∀ a b, C.le ⊤ a b → C.IsRegularLimit hS ⊤ a b) (hP : C.PushUp) :\n    IdealFuture C ≃ IdealFuture (GluedCausality.onOpen C (away hS ⊤)) :=\n  idealFutureEquiv_onOpen C (away hS ⊤) (hd.mono fun _ hx => ⟨trivial, hx⟩) fun _ ha _ hb =>\n    lt_away_of_lt h hP ha.2 hb.2\n\n",
+   "new": "open Causality\n\nvariable {M : Type u} [TopologicalSpace M] {C : Causality M}\n\n",
+   "why": "Two model-free statements in a file which imports a model: they go to the new file Causal/IdealPoints/Away.lean (layer 1)."
+  },
+  {
+   "file": "scaffold/CausalScaffold/IdealPoints/Singular.lean",
+   "old": "* `lt_away_of_lt` (no model): if every relation is a limit of relations off the closed set `S` (the\n  first half of the closure criterion, asked on the whole space) and push-up holds, two points off\n  `S` which are chronologically related are so off `S`.\n* `idealFutureEquiv_away` (no model): then `M` and `M ∖ S` have the same completion.\n",
+   "new": "",
+   "why": "moved"
+  }
+ ],
+ "edits_note": "To apply on the scaffold files before the moves. `all` : every occurrence. Applied together by the auditor; the result compiles.",
+ "new_files": [
+  {
+   "path": "Causal/IdealPoints/Away.lean",
+   "content": "import Causal.IdealPoints.Traces\nimport Causal.SingularClosure\n\n/-!\n# The completion of the complement of a closed set\n\nTarget `T-abs-ideal-points`, question (4), the part without a model (layer 1).\n\n## What is proved (no `sorry` in this file)\n\n* `lt_away_of_lt`: if every relation is a limit of relations off the closed set `S` (the first half of the\n  closure criterion of `Causal.SingularClosure`, asked on the whole space) and push-up holds, two points\n  off `S` which are chronologically related are so off `S`.\n* **`idealFutureEquiv_away`**: then, if `M ∖ S` is dense, `M` and `M ∖ S` have the same completion.\n\nThe `E_{≥0}`-manifolds satisfy the hypotheses along their singular locus\n(`Causal.Remarks.IdealPoints.Regular`); the plane does not along a closed timelike segment\n(`Causal.Model.IdealPoints`).\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nopen Set TopologicalSpace Topology Filter\n\nuniverse u\n\nvariable {M : Type u} [TopologicalSpace M] {S : Set M} {hS : IsClosed S} {C : Causality M}\n\nnamespace Causality\n\n/-- If every relation is a limit of relations off `S`, and push-up holds, `≪` between two points off\n`S` is `≪` off `S`. -/\ntheorem lt_away_of_lt [T1Space M] (h : ∀ a b, C.le ⊤ a b → C.IsRegularLimit hS ⊤ a b)\n    (hP : C.PushUp) {a b : M} (ha : a ∉ S) (hb : b ∉ S) (hab : C.lt ⊤ a b) :\n    C.lt (away hS ⊤) a b := by\n  obtain ⟨c, hac, hcb⟩ := exists_lt_between hab\n  obtain ⟨r, har, hrc⟩ := (C.absolutelyMinimalOn ⊤).exists_lt_inf le_rfl (away hS ⊤)\n    (mem_away.2 ⟨trivial, ha⟩) hac\n  obtain ⟨r', hrb, hcr⟩ := (C.absolutelyMinimalOn ⊤).exists_lt_inf_last le_rfl (away hS ⊤)\n    (mem_away.2 ⟨trivial, hb⟩) hcb\n  have h1 : C.le ⊤ r c := hrc.elim (fun h => h ▸ C.le_refl trivial) C.le_of_lt\n  have h2 : C.le ⊤ c r' := hcr.elim (fun h => h ▸ C.le_refl trivial) C.le_of_lt\n  obtain ⟨-, -, h3⟩ := h r r' (C.le_trans h1 h2)\n  have hinf : ⊤ ⊓ away hS ⊤ ≤ away hS ⊤ := inf_le_right\n  obtain ⟨⟨x, y⟩, ⟨hx, hy⟩, hxy⟩ := mem_closure_iff.1 h3 _\n    ((C.isOpen_lt_right (away hS ⊤) a).prod (C.isOpen_lt_left (away hS ⊤) b))\n    ⟨C.lt_mono hinf har, C.lt_mono hinf hrb⟩\n  exact C.lt_trans ((pushUp_iff.1 hP _).1 hx hxy) hy\n\nend Causality\n\nopen Causality in\n/-- **`M` and `M ∖ S` have the same completion**, when every relation is a limit of relations off `S`\nand push-up holds. -/\ndef idealFutureEquiv_away [T1Space M] (hd : Dense Sᶜ)\n    (h : ∀ a b, C.le ⊤ a b → C.IsRegularLimit hS ⊤ a b) (hP : C.PushUp) :\n    IdealFuture C ≃ IdealFuture (GluedCausality.onOpen C (away hS ⊤)) :=\n  idealFutureEquiv_onOpen C (away hS ⊤) (hd.mono fun _ hx => ⟨trivial, hx⟩) fun _ ha _ hb =>\n    lt_away_of_lt h hP ha.2 hb.2\n\nend Causal\n"
+  }
+ ],
+ "notes_edits": [
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "they are added at the beginning, and `F ∈ M̂` is a point iff something is before it.",
+   "new": "they are added at the beginning, and `F ∈ M̂` is a point iff `F ⊆ J⁺(x)` for some `x`. (Not « iff `↓F ≠ ∅` »: a point of a BTZ line has an empty common past.)",
+   "why": "False with the common past of Section 0."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "Let `F ≪_U I⁺(y)` along `c`, `F` ideal; I find",
+   "new": "*Push-up.* `F ≪_U G ≤_U H`: from `c(1/2)` on, all is in `M`, where push-up holds. Let `F ≤_U G ≪_U H` along `c`, and `T = {s : c(s) ≪_U H}`; it is open in `[0, 1]` (openness, below), and `1 ∈ T`. If `T ≠ [0, 1]`, let `s₀ ∉ T` with `]s₀, 1] ⊆ T`, `F₀ = c(s₀)`. By Lemma 2.3 there is a neighbourhood `W ⊆ U` of `F₀` such that `A ⊇ B ⊇ D` with `A, D ∈ W` gives `B ∈ U`. For `s > s₀` close to `s₀`, `c(s) ∈ W`, and there is `G' ≫̂ c(s)` in the open set `W ∩ I⁻_U(H)`, `c(s)` being a limit of its chronological future. Then `F₀ ≪̂ G'` by 2.1; the curve which gives it lies between `F₀` and `G'`, so in `U`. Hence `F₀ ≪_U G' ≪_U H`, a contradiction.\n*Openness, the rest.* Let `F ≪_U I⁺(y)` along `c`, `F` ideal; I find",
+   "why": "The theorem claims push-up, and nothing was said of it. 2.1 has it for the whole of M̂ only."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "The transitions are isometries, by step 1.",
+   "new": "The transitions are isometries, by step 1. A point `q` of the axis of a tube may be in `M` already, when `F_q = I⁺(m)`: then `m` is a BTZ-point, because `ψ(y) → m` for `y → q` in `I⁺(q)`, and small circles around the axis, whose holonomy is parabolic, come in every neighbourhood of `m`, which would have no holonomy, or an elliptic one, at another point; and the tube agrees near `q` with a chart at `m`, by step 1. The axes are glued to the BTZ lines of `M` at these points.",
+   "why": "Otherwise M' is not Hausdorff: take E_0 without the half-line {τ ≤ 0} of its axis; the axis of the tube at 0 is half in M."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "*Step 4: the diamonds are compact.*",
+   "new": "*Step 4: the diamonds are compact.* (Sequentially; compact at step 5.) If a point `aⱼ` of the line of `a` is in `M`, all is in the compact `J(aⱼ, b)`; so let them be new.",
+   "why": "The line of a may enter M."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "*Step 5.* `M'` has a countable basis (`Causality.secondCountable_of_dense`)",
+   "new": "*Step 5.* A diamond is contained in `M` and one line of new points, that of its first point; so it is in an open set with a countable basis, `M` with countably many tubes, and being sequentially compact it is compact. So `M'` is globally hyperbolic and tarentin, `≤` is closed (no countable basis is needed for this), and `M'` has a countable basis (`Causality.secondCountable_of_dense`)",
+   "why": "The lemma quoted asks ≤ closed, which was not said, and step 4 gives sequential compactness only."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "So there is a flat spacetime `N`, a cone with apex `e`, which is `E₀` out of a conical neighbourhood of the half-axis above `e` ([S]: this gluing is described, not written down), and where the BTZ line stops at `e`, two massive lines being born there.",
+   "new": "So there is a flat spacetime `N`, a cone with apex `e`, which is `E₀` out of a conical neighbourhood of the half-axis above `e`, and where the BTZ line stops at `e`, two massive lines being born there. *Explicitly*: in `𝐌³` let `ξ` be null, `p₁`, `p₂` timelike, all future and independent, and `Q = {e + αξ + βp₁ + γp₂ : α ≤ 0, β ≥ 0, γ ≥ 0}`, a closed convex cone with three timelike faces. `N` is the double of `Q`: two copies glued along the faces. Along the edge `-ξ` it is the double of a wedge between two timelike planes which contain a null line, that is `E₀` (its holonomy is the product of two reflections, a parabolic); along the edges `p₁`, `p₂` it is a cone of angle twice the dihedral angle, less than `2π`; at the faces it is flat.",
+   "why": "The gluing, written down. The ideal triangle of the text is the section α ≥ 0: its angles are δ₁/2, δ₂/2, 0, which gives the formula for d₀."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "nothing of `M` is before a point taken away, so the diamonds of `M` are those of `N`. ([S]: that the diamonds of `N` are compact, `N` being a cone with one line of points without past.)",
+   "new": "let `f : N → Q` be the folding map. It is continuous and proper, its fibres have at most two points, and it sends causal curves to causal curves of `𝐌³`. So a causal loop is constant. Let `b = -⟨ξ, x - e⟩`, up to a positive factor the coordinate `b` of `E₀`: it does not decrease along causal curves, it is `≥ 0` on `Q`, and zero on the edge `-ξ` only. So the causal curves from `m` to `m'` in `M` stay in the set `f⁻¹(J(f(m), f(m'))) ∩ {b ≥ b(m)}`, compact in `M`; by the limit curve theorem `J(m, m')` is closed, hence compact.",
+   "why": "The diamonds, proved."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "So `M` is its own maximal BTZ-extension, though it has fillable ideal points.",
+   "new": "So `M` is its own maximal BTZ-extension, though it has fillable ideal points. (No other ideal point can be added: the holonomy group fixes `e`, so the axis of a tube develops on a line through `e`; above `e`, the tube would give loops of length tending to 0 with parabolic holonomy in the hyperbolic surface with two cone points, which has none; below `e`, it is the axis of `N`.)",
+   "why": "The three bullets exclude the points a and e only."
+  },
+  {
+   "file": "campaign/T-abs-ideal-points/NOTES.md",
+   "old": "which is `⋃ I⁺((σ, -1/s, θ))`, `σ → -∞`.",
+   "new": "which is `⋃ I⁺(σ, r = -1/s, θ)`, `σ → -∞`.",
+   "why": "The second coordinate is r there, and ρ everywhere else."
+  }
+ ],
+ "hand_proofs": [
+  {
+   "item": "1.3, « without it » (the long half-line times R)",
+   "verdict": "right",
+   "note": "Every sentence checked: M is directed; a sequence has a lower bound in the first factor; a totally ordered cofinal set would have a point below all second coordinates."
+  },
+  {
+   "item": "1.5, last remark",
+   "verdict": "repaired",
+   "repair": "« iff something is before it »: read F ⊆ J⁺(x). See notes_edits."
+  },
+  {
+   "item": "2.1, push-up of ≪̂",
+   "verdict": "right"
+  },
+  {
+   "item": "2.3, the coarse topology of Minkowski space is not T1",
+   "verdict": "right"
+  },
+  {
+   "item": "Lemma 2.3",
+   "verdict": "right"
+  },
+  {
+   "item": "Lemma 2.4",
+   "verdict": "right",
+   "note": "Continuity, the open sets {F : y ∈ F}, the exit argument (q_k on the frontier of K, q ≤ x and x ≤ q), density. This is also the open-subspace statement: M is an open subspace of M̂. It uses ≤ closed, push-up, arcs, compact diamonds only through 1.5 and the convergence of decreasing sequences."
+  },
+  {
+   "item": "Theorem 2.5",
+   "verdict": "repaired",
+   "axioms": {
+    "order": "right; a point after a point is a point, by 1.5, so that the concatenation of ≪-curves is one",
+    "monotonicity": "clear",
+    "gluing": "right: compactness of [0,1]; the pieces of a ≪-curve start at points, except the first one, and this is what the definition of ≪_U allows",
+    "openness": "right: I⁺_U(F) is a union of I⁺_{U∩M}(c(t)); I⁻_U(y) at an ideal F by squeezing, the neighbourhoods O_n exist because c(1/n) ∈ F",
+    "push-up": "not proved in the notes for open sets; proved by the auditor (notes_edits)",
+    "restriction to M": "right: strongly causal and arcs",
+    "≪̂": "right: 1.3 can start from y"
+   },
+   "repair": "The proof of push-up is added. Nothing else is missing. The closed limit topology is Fell's topology on the closed sets of M: compact metrizable for M locally compact with a countable basis, so the completion is Hausdorff with a countable basis."
+  },
+  {
+   "item": "Remark 2.6 (the ladder)",
+   "verdict": "right",
+   "note": "Done again, with points on the rungs: along a decreasing sequence the excess min(s+s', 2-s-s') is summable, so s tends to 0 or 1, and the limits are b₁+c, b₂+c, or M. The two lines are closed in the ideal points other than M and disjoint, so a small-step chain cannot go from one to the other."
+  },
+  {
+   "item": "Examples 2.7, 2.8",
+   "verdict": "right",
+   "note": "2.7: known; the sign ⟨v,·⟩ < s agrees with P(u,s) of Chapter 9."
+  },
+  {
+   "item": "Theorem 3.2, necessity",
+   "verdict": "right"
+  },
+  {
+   "item": "Theorem 3.2, step 0",
+   "verdict": "right",
+   "note": "With a fixed target y instead of a sequence going to G the conclusion is q' ≤ y; step 2 uses this form."
+  },
+  {
+   "item": "Theorem 3.2, step 1",
+   "verdict": "right",
+   "note": "Exit points of the curves from x_m to x_n, m > n → ∞. Limit q' regular: F ⊆ J⁺(q'), F is a point, excluded. Limit at the upper end t of the axis: then x_n ∈ F_{t'} for every t' < t on the axis, so F ⊆ F_{t'} ⊊ F: excluded by the injectivity. So F ∩ I⁻(x) is in both tubes. There, small circles have both holonomies as generators, so the comparison g ∈ G conjugates P to itself (not to P⁻¹, G keeping the orientation) and is a rotation and a translation, with no dilatation; it sends p to p₂. The points of the tube out of F: two geodesics of M, Hausdorff, with the same velocity at a point agree. It holds also when F is a BTZ-point of M."
+  },
+  {
+   "item": "Theorem 3.2, step 2",
+   "verdict": "repaired",
+   "repair": "Points of an axis which are already in M (notes_edits). Separation: checked, in the form of step 0 with a fixed target. M' open: checked, the ideal G ⊆ F' are F_q, q on the axis, or are contained in F."
+  },
+  {
+   "item": "Theorem 3.2, step 3",
+   "verdict": "right",
+   "note": "A point of M is not before a new point y: F_y ⊆ J⁺(x) would make it a point."
+  },
+  {
+   "item": "Theorem 3.2, step 4",
+   "verdict": "right, two sentences added",
+   "note": "The hard part, e ∈ M', done again: the limit curve c from b has no past end since the c_j leave every compact of M; its points are in the closure of F_{a_j}, so I⁺(c) ⊆ F_{a_j}; I⁺(c) is ideal; the maximal G (Zorn, unions of chains) is ideal, and in 𝓑* because G ⊆ F_a; either the line of a is the axis of T_G, and e is on the compact segment; or the curves from a_j to y_n → G leave the tube of G at its lower end, r decreasing to the past and r(y_n) → 0, and the point g' gives a larger element of the family, F_{g'} ≠ G by injectivity. In the first part, the limit of w_n is after a and before b: the same exit argument. Not circular: r and σ are used in the tubes only. The limit curve theorem is used for flat spacetimes with particles; it follows from the bounded speed in the charts and from ≤ closed on small open sets."
+  },
+  {
+   "item": "Theorem 3.2, step 5",
+   "verdict": "repaired",
+   "repair": "The diamonds are compact and not only sequentially, and ≤ is closed in M', which the lemma on countable bases asks (notes_edits)."
+  },
+  {
+   "item": "Theorem 3.2",
+   "verdict": "repaired; true as stated"
+  },
+  {
+   "item": "Example 3.3",
+   "verdict": "repaired: now complete, no [S] left",
+   "repair": "N is the double of the convex cone Q = {e + αξ + βp₁ + γp₂ : α ≤ 0, β, γ ≥ 0}; the diamonds by the folding map (notes_edits). The formula for d₀ is right (cos(δ₁/2)cos(δ₂/2) - cosh d sin(δ₁/2) sin(δ₂/2) = -1, the triangle with angles δ₁/2, δ₂/2, 0). A tube at F_e is excluded by step 1: F_e ∩ I⁻(x) would be regular, and it contains the points e + λp₁. « Its own maximal extension » needed one more argument, given."
+  },
+  {
+   "item": "Theorem 3.4",
+   "verdict": "right; signs derived again",
+   "derivation": "σ = τ - r/2, dτ = dσ + dr/2: -2dτdr + dr² = -2dσdr. ρ = 1/r, dr = -r²dρ: -2dσdr = 2r²dσdρ. Causal: 2dσdρ + dθ² ≤ 0; future: dr ≥ 0, so dρ ≤ 0 and dσ ≥ 0. (σ',ρ') = (-ρ,-σ): dσ'dρ' = dρdσ; dσ' = -dρ ≥ 0, dρ' = -dσ ≤ 0: the future is kept. ρ' > 0 iff σ < 0: the domain is {σ < 0}, kept, and the map is an involution. The point σ = s of the axis has the future {0 < r < 2(τ-s)} = {σ > s}; its image is {ρ' < -s} = {r > -1/s}, s < 0. The map reverses the orientation; composed with θ → -θ it does not. {r > c} is not fillable: the comparison conjugates P to P^k, k ≥ 1, so multiplies r by a constant, and r → 0 along the sequences of a tube, r → c along those of {r > c}."
+  },
+  {
+   "item": "3.4, the list of the ideal points of the regular part of E₀",
+   "verdict": "right",
+   "note": "σ_n decreases, ρ_n increases; four cases. They are ideal points of E₀ without its line: for E₀ itself the {σ > s} are points. « Out of the axis » should be « of E₀ without its axis »."
+  },
+  {
+   "item": "Theorem 3.5",
+   "verdict": "right",
+   "note": "Restriction of closed sets to an open subset is continuous for closed limits; the converse uses that z ≫ y, z ∈ M, tend to y, which holds since I⁺(y) ⊆ M."
+  },
+  {
+   "item": "« M ⊂ M₂ ⊂ M̂, all three with one completion »",
+   "verdict": "right",
+   "note": "For M̂: 4.1 with 2.5."
+  },
+  {
+   "item": "4.1, the k-fold covering of E₀",
+   "verdict": "right",
+   "note": "r' = kr, σ' = σ/k, θ' = θ/k: dσ'dr' = dσdr, r'dθ' = r dθ."
+  },
+  {
+   "item": "4.3, the table",
+   "verdict": "right"
+  },
+  {
+   "item": "2.2, [K] on the pairs; the attributions",
+   "verdict": "not checked in the papers",
+   "note": "Abstracts of 2608.03476, 2608.04718, 1811.02670, gr-qc/9704011 read by the auditor: they say what the notes say."
+  }
+ ],
+ "chapter9": {
+  "advice": "Three of these results change the chapter. (1) The common statement (same completion) is what ties its two answers together: structural, in Lean. (2) The completion theorem answers « nothing is known yet »: a goal of the chapter, by hand. (3) The characterisation of the BTZ-points answers what the notes for the author call unknown: a statement without rule, by hand, its proof (a page and a half) quoted from the notes of the campaign and not printed. Statements by hand carry \\admitted. If the author wants only Lean in the ruled passages, (2) loses its rule and stays where it is.",
+  "replace": [
+   {
+    "label": "prop:indecomposable",
+    "rank": "tool",
+    "status": "Lean, after graduation",
+    "draft": "\\begin{proposition}\\label{prop:indecomposable}\\lean{Causal.Causality.isIndecomposableFuture_iff, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.Causality.Iplus_subset_Iplus_iff, Causal.Causality.Iplus_injective, Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus}\nAssume that the points of $M$ are closed.\n\\begin{assertions}\n\\item A non-empty future set $F$ is indecomposable if and only if it is \\emph{directed}: for all $x,y\\in F$, there is $z\\in F$ with $z\\ll x$ and $z\\ll y$.\n\\item The set $\\Ip{}(x)$ is an indecomposable future set as soon as it is not empty.\n\\item Assume moreover that $M$ has the push-up property and no time loop, that the sets $J^\\pm(x)$ are closed, and that no $\\Ip{}(x)$ is empty. Then $x\\leq y$ if and only if $\\Ip{}(y)\\subset\\Ip{}(x)$, and $x$ is determined by $\\Ip{}(x)$. If the intervals are compact, an indecomposable future set which is contained in some $\\Jp{}(x)$ is an $\\Ip{}(y)$: nothing is before an ideal point.\n\\end{assertions}\n\\end{proposition}\n\\begin{proof} (1) Let $F$ be indecomposable, and $x,y\\in F$. Let $A$ be the future of $F\\cap\\Ii{}(x)$, and $B$ that of $F\\wo\\Ii{}(x)$. By interpolation (Lemma \\ref{lem:interpolation}), these are future sets, and $F=A\\cup B$. If $x\\in B$, there is a point of $F\\wo\\Ii{}(x)$ before $x$: a contradiction. So $A=F$, and $y\\in A$. Conversely, let $F=A\\cup B$ be directed, $a\\in F\\wo A$ and $b\\in F\\wo B$. A point $z\\in F$ before both is in neither.\n\n(2) By the gluing axiom, for the cover of $M$ by a neighbourhood of $x$ and by $M\\wo\\{x\\}$, $x$ is a limit of points of $\\Ip{}(x)$. If $y,z\\gg x$, one of them is in the open set $\\Ii{}(y)\\cap\\Ii{}(z)$.\n\n(3) $y$ is a limit of points of $\\Ip{}(y)$; if they are in $\\Ip{}(x)$, then $x\\leq y$. The converse is push-up. Let $F\\subset\\Jp{}(x)$ and $w_0\\in F$. The sets $F\\cap\\Ii{}(w)\\cap\\Ii{}(w_0)$, $w\\in F$, are directed and contained in the compact set $J(x,w_0)$, so their closures have a common point $y$. Then $y\\leq w$ for all $w\\in F$, and $F\\subset\\Ip{}(y)$ by push-up. If $y\\ll z$, the open set $\\Ii{}(z)$ contains a point of $F$, and $z\\in F$.\n\\end{proof}",
+    "note": "The present statement assumes a countable basis and a limit, both useless. « No Ip(x) is empty » must be asked: the light-like line."
+   }
+  ],
+  "structural": [
+   {
+    "label": "thm:same-completion",
+    "status": "Lean, after graduation",
+    "used_by": "thm:btz-points and thm:btz-max (the points of all the extensions are in one set, known in advance); it says that thm:closure and def:ideal speak of the same points",
+    "draft": "\\begin{theorem}[The points were already there]\\label{thm:same-completion}\\lean{Causal.idealFutureEquiv, Causal.idealFutureEquiv_le_iff, Causal.idealLt_idealFutureEquiv_iff, Causal.Causality.trace_eq_iff, Causal.SingularClosure.idealFutureEquiv_reg, Causal.SingularClosure.trace_reg_injective, Causal.SingularCBG.BTZExtension.idealFutureEquiv_btz, Causal.SingularCBG.BTZExtension.exists_fut_eq_of_subset}\nLet $N$ be a spacetime whose points are closed, and $M$ a dense open set of $N$ such that, for all $x,y\\in M$, $x\\ll y$ in $N$ implies $x\\ll y$ in $M$.\n\\begin{assertions}\n\\item The map $F\\mapsto F\\cap M$ is a bijection from the indecomposable future sets of $N$ onto those of $M$, and it preserves the inclusions. So each $x\\in N$ with a chronological future is given by an indecomposable future set of $M$, namely $\\Ip{}(x)\\cap M$.\n\\item This holds if $N$ is a flat spacetime with particles and $M$ the set of its regular points, and if $M$ is globally hyperbolic and $N$ is a BTZ-extension of $M$.\n\\item In the last case, an indecomposable future set of $M$ which is contained in $\\Ip{}(x)\\cap M$, $x\\in N$, is $\\Ip{}(y)\\cap M$ for some $y\\geq x$.\n\\end{assertions}\n\\end{theorem}\n\\begin{proof} (1) A relation $x\\ll y$ of $N$ has room for a point of $M$: the set $\\Ip{}(x)\\cap\\Ii{}(y)$ is open, and not empty by Lemma \\ref{lem:interpolation}. So the trace of a directed future set is one, and $F$ is the future of its trace. Conversely $F\\subset M$ is the trace of its future in $N$. (2) For the particles, a relation of $N$ between regular points is a limit of relations of $M$ (Theorem \\ref{thm:particles-closure}), and we apply push-up. For BTZ-extensions, it is Theorem \\ref{thm:btz-points}~(1). (3) is Proposition \\ref{prop:indecomposable}~(3), in $N$.\n\\end{proof}"
+   },
+   {
+    "label": "thm:completion",
+    "status": "by hand (NOTES 2.5, read and completed in AUDIT-1)",
+    "used_by": "a goal; it answers the question of the chapter for all ideal points at once",
+    "draft": "\\begin{theorem}[The completion]\\label{thm:completion}\\admitted{proved by hand: lean-causal/campaign/T-abs-ideal-points, Theorem 2.5. Not in Lean.}\nLet $M$ be a topological spacetime, locally compact, globally hyperbolic, tarentin, arc-connected, with the push-up property, and such that no $\\Ip{}(x)$ is empty. Let $\\widehat M$ be the set of its indecomposable future sets, with the topology for which $F_n\\to F$ if the closures $\\overline{F_n}$ converge to $\\overline F$. For an open set $U$ of $\\widehat M$ let $F\\leq_UG$ if there is a continuous path in $U$ from $F$ to $G$ along which the future sets decrease, and $F\\ll_UG$ if moreover the path is a chronological curve of $M$ after its first point.\n\\begin{assertions}\n\\item $\\widehat M$ is a topological spacetime with the push-up property, and $x\\mapsto\\Ip{}(x)$ is an isomorphism of $M$ onto a dense open set of it.\n\\item $F\\ll G$ in $\\widehat M$ if and only if $G\\subset\\Ip{}(x)$ for some $x\\in F$. If $F\\leq G$ then $G\\subset F$; the converse is false in general.\n\\end{assertions}\n\\end{theorem}",
+    "note": "The hypothesis on M may be shortened to what a globally hyperbolic flat spacetime with particles, or a metric, satisfies. Locally compact follows from tarentin and compact intervals."
+   }
+  ],
+  "tools": [
+   {
+    "label": "prop:btz-ideal",
+    "status": "by hand (NOTES 3.2, read and completed in AUDIT-1)",
+    "draft": "\\begin{proposition}[Which ideal points are the points of $\\overline M$?]\\label{prop:btz-ideal}\\admitted{proved by hand: lean-causal/campaign/T-abs-ideal-points, Theorem 3.2. Not in Lean.}\nLet $M_0$ be a connected, globally hyperbolic flat spacetime with particles. We say that an ideal point $F$ of $M_0$ is \\emph{on a BTZ line} if there is an isometry $\\psi$ from $\\{\\abs{\\tau-\\tau_0}<\\varepsilon,\\ 0<r<\\varepsilon\\}\\subset\\mathbb E_0$ onto an open set of $M_0$, which preserves the future, such that $F$ is the future of the points $\\psi(y)$, $y\\gg(\\tau_0,0)$, and that the points of the line near $(\\tau_0,0)$ give in this way different sets. Then $F$ is a point of $\\overline M$ if and only if all the ideal points $G\\subset F$ are on BTZ lines.\n\\end{proposition}",
+    "note": "It needs no example to be understood, but its last sentence does: see ex:two-born."
+   }
+  ],
+  "examples": [
+   {
+    "label": "ex:barrier",
+    "status": "Lean, after graduation",
+    "draft": "\\begin{illustration}[A wall]{One future with two pasts: the completion by futures alone may have no causality.}\\label{ex:barrier}\\lean{Causal.IdealFuture.exists_common_of_causality, Causal.IdealPoints.Barrier.not_exists_causality}\nTake the closed segment $[-1,0]\\times\\{0\\}$ away from $\\Mink1$. The missing point $(0,0)$ is one ideal point $F$, and it has two pasts, one on each side of the segment. If the set of the indecomposable future sets had a topology with closed points, and a causality with $F'\\ll F''$ when $F''\\subset\\Ip{}(x)$ for some $x\\in F'$, then by the gluing axiom $F$ would be a limit of its past. So there would be a point after $(-\\frac12,-\\frac18)$ and after $(-\\frac12,\\frac18)$, and before $F$; but no curve goes from one side to the other in time. This is why one uses in general pairs of a past and a future \\cite{FHS1}. The space is not globally hyperbolic.\n\\end{illustration}"
+   },
+   {
+    "label": "ex:inversion",
+    "status": "by hand (signs derived twice)",
+    "draft": "\\begin{illustration}[A BTZ line and Penrose's boundary]{They are the same thing for the causality.}\\label{ex:inversion}\\admitted{proved here; not in Lean}\nOn $\\mathbb E_0$ without its line, let $\\sigma=\\tau-\\frac r2$ and $\\rho=\\frac1r$. The metric is\n$$-2\\,d\\tau\\,dr+dr^2+r^2d\\theta^2=r^2\\,(2\\,d\\sigma\\,d\\rho+d\\theta^2),$$\nand along a causal curve $\\sigma$ does not decrease and $\\rho$ does not increase. So $(\\sigma,\\rho,\\theta)\\mapsto(-\\rho,-\\sigma,\\theta)$ is an automorphism of the causality of $\\{\\sigma<0\\}$. The future of the point $(s,0)$ of the line, $s<0$, is $\\{\\sigma>s\\}$; its image is $\\{r>-\\frac1s\\}$, which is an ideal point at infinity. So the causality does not tell the points of a BTZ line from those of Penrose's boundary: the metric does, since $r\\to0$ for the first ones only.\n\\end{illustration}"
+   },
+   {
+    "label": "ex:two-born",
+    "status": "by hand (completed in AUDIT-1)",
+    "draft": "\\begin{illustration}[Two particles born at the end of a BTZ line]{In Proposition \\ref{prop:btz-ideal}, the condition on $F$ alone is not enough.}\\label{ex:two-born}\\admitted{proved by hand: lean-causal/campaign/T-abs-ideal-points, Example 3.3; not in Lean}\nIn $\\Mink2$, let $\\xi$ be light-like, and $p_1$, $p_2$ time-like, independent and towards the future, and let $Q$ be the set of the $\\alpha\\xi+\\beta p_1+\\gamma p_2$ with $\\alpha\\leq0$ and $\\beta,\\gamma\\geq0$. Glue two copies of $Q$ along their three faces. The edge $\\{\\beta=\\gamma=0\\}$ is a BTZ line which stops at $0$, and two massive particles start from there. Without this edge, we have a globally hyperbolic flat spacetime $M$. The points of the edge other than $0$ are on a BTZ line in the sense of Proposition \\ref{prop:btz-ideal}. None of them can be added: the ideal point $0$ comes after them, and it is not on a BTZ line, since there are massive particles as close to it as we want.\n\\end{illustration}"
+   },
+   {
+    "label": "ex:ladder",
+    "status": "by hand; better as an exercise",
+    "draft": "\\begin{exercise}[A ladder]\\label{ex:ladder} Let $X$ be made of two half-lines, whose points of same integer abscissa are joined by an edge of length $1$. Determine the ideal points of $\\R\\times X$. Find two of them with $G\\subset F$, such that no continuous path of indecomposable future sets goes from $F$ to $G$ while decreasing.\n\\end{exercise}"
+   }
+  ],
+  "other_edits": [
+   "Section « By its future »: « For topological spacetimes, nothing is known yet: we do not know when the completed space is a topological spacetime » is no longer true: replace by a reference to thm:completion and ex:barrier.",
+   "Notes for the author, « What is not known », (a) and (b): both have an answer, by hand; what stays open: non globally hyperbolic M, pairs of a past and a future, and (c).",
+   "Solution of ex:line-ideal, the light-like line: \\lean{Causal.IdealPoints.lightlikeLine_not_isIndecomposableFuture}. ex:penrose for n = 1: Causal.IdealPoints.isIndecomposableFuture_halfPlane.",
+   "The auditor of the chapter (ad7b101975c51e706) works on the file: give him this list; nothing was edited."
+  ]
+ },
+ "kb": {
+  "0429": "Accept, with: the name exists_lt_between; « F contained in some J⁺(x) is a point », never « F with a non-empty common past » (BTZ-points).",
+  "0430": "Accept, with idealLt_idealFutureEquiv_iff: ≪̂ is kept too.",
+  "0431": "Accept, with « by hand », the domain {σ = τ - r/2 < 0}, and σ, ρ defined; only the causality of this part of E_0 has the automorphism."
+ },
+ "graduation": [
+  "Apply edits, moves, new_files. Add the six modules to the umbrella lean-causal/Causal.lean.",
+  "flock /tmp/lean-causal.build.lock lake build Causal.IdealPoints Causal.IdealPoints.Traces Causal.IdealPoints.Away Causal.Model.IdealPoints Causal.Remarks.IdealPoints.BTZ Causal.Remarks.IdealPoints.Regular",
+  "Remove the stale oleans of CausalScaffold/IdealPoints*; rename the names of the Barrier in REPORT.json (Causal.IdealPoints.Barrier.*); delete the imports of Probe.lean or point them to Causal.*.",
+  "README rows: « Causal.IdealPoints, .Traces, .Away | — | ETT programme, layer 1 (T-abs-ideal-points): indecomposable futures (GKP, time reversed): directed; I⁺(x) is one iff not empty; injectivity; a future with a point before it is a point under compact diamonds; an obstruction to a causality on the completion; a dense part with the same ≪ has the same completion » and « Causal.Model.IdealPoints, Causal.Remarks.IdealPoints.BTZ, .Regular | — | layer 3: the plane less a closed timelike segment; the BTZ-extensions and the regular part of an E≥0-manifold do not change the completion ».",
+  "Apply notes_edits. In REPORT.json: the example no longer rests on sketched facts; Theorems 2.5, 3.2, 3.4, 3.5 have been read by a second person.",
+  "No re-audit of the Lean is needed if the files are the compiled ones; the push-up proof and the double of the cone are the auditor's and have been read by him only."
+ ],
+ "open_after_audit": [
+  "The converse of Theorem 2.1; the pairs (P, F).",
+  "Theorem 3.2 with the condition at the point alone, without massive lines.",
+  "Theorems 2.5 and 3.2 in Lean. For 2.5 the closed limit topology has to be built first: mathlib does not have it."
+ ]
+}

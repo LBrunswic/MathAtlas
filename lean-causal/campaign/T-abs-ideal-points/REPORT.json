@@ -1,0 +1,124 @@
+{
+ "target": "T-abs-ideal-points",
+ "package": "lean-causal",
+ "files": [
+  "campaign/T-abs-ideal-points/NOTES.md",
+  "campaign/T-abs-ideal-points/Probe.lean",
+  "scaffold/CausalScaffold/IdealPoints.lean",
+  "scaffold/CausalScaffold/IdealPoints/Traces.lean",
+  "scaffold/CausalScaffold/IdealPoints/Barrier.lean",
+  "scaffold/CausalScaffold/IdealPoints/BTZ.lean",
+  "scaffold/CausalScaffold/IdealPoints/Singular.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [],
+ "labels_note": "Research target; no row is closed or marked.",
+ "questions_answered": [
+  {
+   "question": "1",
+   "answer": "I+(x) is indecomposable iff not empty (the gluing axiom gives the rest). Indecomposable = directed. = future of a sequence going to the past if M is separable; false in general. x -> I+(x) is injective, and the order is the inclusion, with push-up, J+(x) closed, no empty I+(x), causal. Tarentin does not give I+(x) nonempty (light-like line).",
+   "status": "Lean; the non-separable example by hand",
+   "decls": [
+    "Causal.Causality.isIndecomposableFuture_iff",
+    "Causal.Causality.isIndecomposableFuture_Iplus_iff",
+    "Causal.Causality.IsIndecomposableFuture.exists_seq",
+    "Causal.Causality.isIndecomposableFuture_of_seq",
+    "Causal.Causality.Iplus_subset_Iplus_iff",
+    "Causal.Causality.Iplus_injective",
+    "Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus"
+   ]
+  },
+  {
+   "question": "2, no in general",
+   "answer": "The common past of each indecomposable future must be directed. It is not for the plane less a closed timelike segment: no T1 topology on the completion has a causality with the chronological relation of the completion.",
+   "status": "Lean",
+   "decls": [
+    "Causal.IdealFuture.exists_common_of_causality",
+    "CausalScaffold.IdealPoints.Barrier.not_exists_causality"
+   ]
+  },
+  {
+   "question": "2, yes if globally hyperbolic",
+   "answer": "With the closed limit topology and the relations given by curves, the completion is a topological spacetime, gluing included, with the chronological relation of Geroch, Kronheimer and Penrose; the order can be smaller than the inclusion (static spacetime over a ladder).",
+   "status": "by hand (NOTES 2.5, 2.6)",
+   "decls": []
+  },
+  {
+   "question": "3, points",
+   "answer": "New points are ideal points with an empty common past; the completion does not change; an ideal point after a new point is a new point.",
+   "status": "Lean",
+   "decls": [
+    "Causal.SingularCBG.BTZExtension.isIndecomposableFuture_fut",
+    "Causal.SingularCBG.BTZExtension.fut_ne_Iplus",
+    "Causal.SingularCBG.BTZExtension.commonPast_fut_eq_empty",
+    "Causal.SingularCBG.BTZExtension.idealFutureEquiv_btz",
+    "Causal.SingularCBG.BTZExtension.exists_fut_eq_of_subset",
+    "Causal.SingularCBG.BTZExtension.exists_new_of_subset"
+   ]
+  },
+  {
+   "question": "3, which ones",
+   "answer": "F is a point of the maximal BTZ-extension iff every ideal point contained in F has a punctured neighbourhood isometric to that of a point of the axis of E0. The condition at F alone is not enough (two particles born at the end of a BTZ line).",
+   "status": "by hand (NOTES 3.2, 3.3); the example rests on two facts only sketched",
+   "decls": []
+  },
+  {
+   "question": "3, causality alone",
+   "answer": "No: -2dtau dr + dr^2 + r^2 dtheta^2 = r^2(2 dsigma drho + dtheta^2), sigma = tau - r/2, rho = 1/r; (sigma, rho) -> (-rho, -sigma) is an automorphism of the causality of a part of E0 which exchanges the BTZ line and a line of the past null infinity.",
+   "status": "by hand (NOTES 3.4)",
+   "decls": []
+  },
+  {
+   "question": "3, topology",
+   "answer": "Yes for the closed limit topology (M2 is an open subspace of the completion); no for the coarse one.",
+   "status": "by hand (NOTES 3.5)",
+   "decls": []
+  },
+  {
+   "question": "4",
+   "answer": "One statement: a spacetime and a dense part of it with the same chronological relation have the same completion; so an E>=0-manifold and its regular part, massive and BTZ points alike. The existence differs.",
+   "status": "Lean",
+   "decls": [
+    "Causal.idealFutureEquiv",
+    "Causal.idealFutureEquiv_le_iff",
+    "Causal.Causality.trace_eq_iff",
+    "Causal.Causality.trace_injective",
+    "Causal.idealFutureEquiv_away",
+    "Causal.SingularClosure.idealFutureEquiv_reg",
+    "Causal.SingularClosure.trace_reg_injective"
+   ]
+  }
+ ],
+ "findings": [
+  "For the lectures: 'globally hyperbolic and tarentin' does not give the injectivity of x -> I+(x); 'no I+(x) is empty' is to be asked (the light-like line)."
+ ],
+ "questions": [],
+ "open": [
+  "Is the condition of Theorem 2.1 sufficient, for M strongly causal? Do the pairs (P, F) always have a causality per open set?",
+  "Is Theorem 3.2 with the condition at the point alone true for E0-manifolds (no massive line)?",
+  "One theorem of existence: for which sets of ideal points is M with these points a topological spacetime with the closure criterion along them?"
+ ],
+ "extra_decls": [
+  "Causal.Causality.exists_between",
+  "Causal.Causality.isFutureSet_Iplus",
+  "Causal.Causality.isIndecomposableFuture_of_directed",
+  "Causal.Causality.isIndecomposableFuture_preimage",
+  "Causal.Causality.isIndecomposableFuture_image",
+  "Causal.Causality.lt_away_of_lt",
+  "Causal.idealFutureEquiv_onOpen",
+  "CausalScaffold.IdealPoints.Barrier.lt_of_segment"
+ ],
+ "kb_proposals": [
+  "0429 pattern: Ideal points in Lean: 'indecomposable' is 'directed' (isIndecomposableFuture_iff); state everything with directed. By gluing, I+(x) non-empty is enough. In a globally hyperbolic spacetime F contained in some J+(x) is a point (exists_eq_Iplus: compactness on a directed family of closures, no sequence).",
+  "0430 pattern: A dense part with the same chronological relation has the same completion (idealFutureEquiv): only density of the image and phi a << phi b iff a << b, no continuity. Use it to transfer an indecomposable future to an extension, conclude there, and come back.",
+  "0431 fact: The BTZ line and a line of the past null infinity of E0 are exchanged by an automorphism of the causality (sigma, rho) -> (-rho, -sigma): nothing read on the causality alone tells a BTZ-point from a point of the Penrose boundary."
+ ],
+ "proposed_change_to_strict_files": [],
+ "notes": "Theorems 2.5, 3.2, 3.4, 3.5 are by hand and have been read by their writer only. Before 3.2 is stated in the lectures somebody should read its steps 1 and 4. The arXiv papers were read by their abstracts. The Lean files are in the namespace Causal, the counterexample in CausalScaffold.IdealPoints.Barrier (to rename at graduation)."
+}
