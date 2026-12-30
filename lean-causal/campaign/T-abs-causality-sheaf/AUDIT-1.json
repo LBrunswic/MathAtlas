@@ -1,0 +1,199 @@
+{
+ "target": "T-abs-causality-sheaf",
+ "auditor_round": 1,
+ "auditor": "abb2b1d3c2a6b6f73",
+ "date": "2026-12-30",
+ "verdict": "minor",
+ "verdict_note": "Theorem 1.6 and Proposition 1.7 are proved as the notes state them, 1.7 also in the wording of 9acf3cb1. No major finding. The edits add one theorem in the very words of 1.7, two bridges to the library, and a counter-example.",
+ "labels": [],
+ "tree": "Lean files as on disk. Lectures: read at 239cf621, and again at 9acf3cb1, which rewrites the end of the statement of 1.7 (the inclusions F(O_i) → F(U) are named, and « the diagram formed of »): the Lean is that statement.",
+ "checks": {
+  "res": "Causality.res is the pull-back along the inclusion W' → W. res_le_iff: in V ⊂ W' its relations are those of C in V. ofOpens_res says it on the open sets of M: for U ⊂ W', x ≤_U y for the one if and only if for the other. This is Definition 1.4 (1). Added: res_onOpen, from a causality on M it is the induced causality of the library.",
+  "presheaf": "𝒞(W) is Causality W, on the subspace W; the restriction is res; the axioms of a functor are res_self and res_res. Values in Type u, M in Type u.",
+  "sheaf": "TopCat.Presheaf.IsSheaf for sets, proved from the unique gluing of mathlib. The two assertions of the text are proved without categories for ⨆ O i = W, any index type in any universe. Empty family: included; I compiled that the empty open set has one causality, from eq_of_res_eq.",
+  "W_equal_M": "𝒞(M) is Causality (⊤ : Opens M), not Causality M. The text does not make the difference. For M itself the strict eq_of_agreeOn_nhds and existsUnique_absolutelyMinimalOn_all_of_agree_locally are the two assertions; said in the SCOPE.",
+  "category": "Objects: the strict CObj, whose IsCObject is, clause by clause, the text: ≤ reflexive and transitive, ≪ transitive and contained in ≤, both families of sections open. Morphisms: continuous and preserving ≤ and ≪, as in the text. In the paper they are not asked to be continuous (DEC-12 (d)): the theorem is proved there too, glues_iff_isColimit_cObj.",
+  "colimit": "(P.functor hP).mapCocone (Pairwise.cocone O): the point is F(⨆ O i); the diagram has the objects F(O i), F(O i ⊓ O j) for all the pairs, and the two inclusions; the legs are the inclusions. It is the diagram of the text.",
+  "every_family": "The equivalence quantifies on ι in the universe of M. From left to right Glues.isColimit has any universe; from right to left the hypothesis on less families is weaker. So it is « for every family ».",
+  "first_three_axioms": "Precausality has: relations between points of U, ≤ reflexive and transitive, ≪ transitive, monotonicity for both. OpenChronology has the two others: ≪ contained in ≤, and the sections open. Together they are order, openness, monotonicity, no more and no less; with Glues they make a Causality (exists_causality_iff).",
+  "gluing": "Glues is « absolutely minimal on every open set »; the strict glues_iff_coverGluing says that it is the fourth axiom of Definition 1.1, for covers of U by any open sets.",
+  "glues_iff_isSheaf_op": "The functor is covariant on the open sets, so F.op is a presheaf with values in the opposite category, and a colimit is a limit there. Right.",
+  "dec": "DEC-167 and DEC-308 are cited where they are used; DEC-12 for the continuity. Provenance, checklist and SCOPE are there.",
+  "findings_of_the_report": "Right: ETT.tex:238 says « sheaf », and the arrows go from V to U for V ⊂ U; read as « cosheaf », this sentence contains gluing, and the list of l.245 does not. It is a fact for OQ-197, which stays as it is.",
+  "layers": "No model in the 85 modules of the library below these files.",
+  "duplicates": "No full name is taken. existsUnique_absolutelyMinimalOn_all_of_agree_locally is used, not proved again. glues_iff_coverGluing (Causal.GluingCausality) is used. There is no module CoverGluing. Precausality.obj repeats the strict Causality.toCObj for a precausality: a bridge by rfl. inclOpens is near GXSingular.imageOpensOf and Morphism.imageOpens, for an inclusion of open sets: keep."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "Sheaf/Cosheaf.lean",
+   "what": "No theorem says « is a causality if and only if »: the reader has to compose two of them.",
+   "fix": "exists_causality_iff_isColimit, and Causality.isSheaf_op."
+  },
+  {
+   "severity": "minor",
+   "where": "Sheaf.lean, Sheaf/Cosheaf.lean",
+   "what": "res and obj were not compared with GluedCausality.onOpen and Causality.toCObj, which the library has.",
+   "fix": "res_onOpen, toCObj_eq_obj."
+  },
+  {
+   "severity": "minor",
+   "where": "Probe.lean",
+   "what": "The only proof that the condition can fail was in the Probe, which is deleted.",
+   "fix": "new file Causal/NoGluing/Cosheaf.lean, in both categories."
+  },
+  {
+   "severity": "minor",
+   "where": "Sheaf.lean, Causality.ext_iff'",
+   "what": "An implication with the name of an equivalence, public in the namespace Causality.",
+   "fix": "private."
+  }
+ ],
+ "lean_written_by_the_auditor": [
+  "Causal.Causality.res_onOpen",
+  "Causal.Causality.toCObj_eq_obj",
+  "Causal.Precausality.exists_causality_iff_isColimit",
+  "Causal.Causality.isSheaf_op",
+  "Causal.transparentLine_not_isSheaf_op (it is the last example of the Probe)",
+  "Causal.transparentLine_not_isColimit_cObj"
+ ],
+ "lean_written_note": "Each one is an assembly of a few lines. A second reader should look at them before the graduation.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound (13 theorems)",
+  "how": "A /tmp copy with the oleans of the hub: the three modules at their final places, warnings as errors, autoImplicit off; a file which imports Causal and the three. For the notes: a copy of the hub with the lists applied; tools/lecture.py accepts all the names of 1.6 and 1.7, and the TeX builds with no undefined reference.",
+  "not_run": "The Probe as delivered; make -C lean-causal check; a lake build of Causal; a build in the hub. In my copy tools/lecture.py also fails on names of lean-gx and on the comparison with the drafts, because the copy does not have them."
+ },
+ "order": [
+  "edits",
+  "moves",
+  "new_files",
+  "root_imports",
+  "deletes",
+  "build Causal",
+  "lectures"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "old": "  definition of the notes. `Causality.res_self`, `Causality.res_res`: it is a presheaf.\n",
+   "new": "  definition of the notes. `Causality.res_self`, `Causality.res_res`: it is a presheaf. `Causality.res_onOpen`: from a\n  causality on `M` it gives the induced causality of the library, `GluedCausality.onOpen`.\n",
+   "why": "bridge"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "old": "(DEC-167), on every open set (DEC-308). Without this axiom uniqueness is false: two different\nprecausalities on `ℝ` can agree near every point (`localIsomorphism_not_unique`, `Causal.NoGluing`).",
+   "new": "(DEC-167), on every open set (DEC-308). Without this axiom uniqueness is false: two different\nprecausalities on `ℝ` can agree near every point (`localIsomorphism_not_unique`, `Causal.NoGluing.TimelikeLineTop`).\nThat a causality is itself a cosheaf is `Causal.Sheaf.Cosheaf`.",
+   "why": "the module; and the other half"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "old": "* `res` is defined by the pull-back along the inclusion (`Causality.pullback`).\n",
+   "new": "* `res` is defined by the pull-back along the inclusion (`Causality.pullback`).\n* `𝒞(M)` is `Causality (⊤ : Opens M)`, on the subspace of all the points. For causalities on `M` itself, the two assertions are\n  `Causality.eq_of_agreeOn_nhds` and `existsUnique_absolutelyMinimalOn_all_of_agree_locally`.\n",
+   "why": "the case W = M"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "old": "theorem ext_iff' {N",
+   "new": "private theorem ext_iff' {N",
+   "why": "Its name says « iff », and it is an implication; used here only."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "old": "/-- `C.res h = D.res h` says that",
+   "new": "/-- From a causality on `M`, inducing on `W`, then on `W' ⊆ W`, is inducing on `W'`. -/\ntheorem res_onOpen (C : Causality M) (h : W' ≤ W) :\n    (GluedCausality.onOpen C W).res h = GluedCausality.onOpen C W' := by\n  refine ext_iff' fun V x y => ?_\n  have : imageOpens (inclOpens h V) = imageOpens V := by\n    ext z\n    exact ⟨by rintro ⟨_, ⟨a, ha, rfl⟩, rfl⟩; exact ⟨a, ha, rfl⟩, by rintro ⟨a, ha, rfl⟩; exact ⟨_, ⟨a, ha, rfl⟩, rfl⟩⟩\n  rw [res_le_iff, res_lt_iff, GluedCausality.onOpen_le_iff, GluedCausality.onOpen_lt_iff,\n    GluedCausality.onOpen_le_iff, GluedCausality.onOpen_lt_iff, this]\n  exact ⟨Iff.rfl, Iff.rfl⟩\n\n/-- `C.res h = D.res h` says that",
+   "why": "The induced causality of the library (ex:open_subset) and this one are the same: Definition 1.4 for a causality on M."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "old": "* `Precausality.glues_iff_isSheaf_op`: iff",
+   "new": "* **`Precausality.exists_causality_iff_isColimit`**: the proposition of the notes in one statement, « the family is a causality iff\n  every `F(U)` is this colimit ». `Causality.isSheaf_op`: a causality is a cosheaf.\n* `Precausality.glues_iff_isSheaf_op`: iff",
+   "why": "the statement of the notes"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "old": "* The empty family is included: `(∅, ≤, ≪)` is an initial object.\n",
+   "new": "* The empty family is included: `(∅, ≤, ≪)` is an initial object.\n* The notion is not empty of content: the line with a transparent point has the first three axioms and is not a cosheaf\n  (`transparentLine_not_isSheaf_op`, `Causal.NoGluing.Cosheaf`).\n* `Precausality.obj` is `Causality.toCObj` (`Causal.Morphism`) for a precausality: `Causality.toCObj_eq_obj`.\n* The equivalence is for families indexed in the universe of `M`; every family has the same members as one of these, and\n  `Glues.isColimit` is for all.\n",
+   "why": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "old": "variable (P) in\n/-- **The functor `U ↦",
+   "new": "/-- For a causality, it is the strict `Causality.toCObj`. -/\ntheorem _root_.Causal.Causality.toCObj_eq_obj (C : Causality M) (U : Opens M) :\n    (C.toPrecausality.obj C.openChronology U).toCObj = C.toCObj U := rfl\n\nvariable (P) in\n/-- **The functor `U ↦",
+   "why": "the library has the object for a causality"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "old": "/-- **The same in mathlib's word for sheaves**",
+   "new": "/-- **Proposition of the notes.** A family of relations with the first three axioms is a causality if and only if, for every\nfamily `O` of open sets, with union `U`, `(U, ≤_U, ≪_U)` is the colimit of the objects given by the `O i` and the `O i ∩ O j`. -/\ntheorem exists_causality_iff_isColimit (hP : P.OpenChronology) :\n    (∃ C : Causality M, C.toPrecausality = P) ↔ ∀ {ι : Type u} (O : ι → Opens M),\n      Nonempty (IsColimit ((P.functor hP).mapCocone (Pairwise.cocone O))) :=\n  hP.exists_causality_iff.trans (glues_iff_isColimit hP)\n\n/-- **The same in mathlib's word for sheaves**",
+   "why": "« is a causality », as the notes say"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "old": "/-! ## 4. The category of the paper",
+   "new": "/-- **A causality is a cosheaf** with values in `CTop`. -/\ntheorem _root_.Causal.Causality.isSheaf_op (C : Causality M) :\n    TopCat.Presheaf.IsSheaf (X := TopCat.of M) (C.toPrecausality.functor C.openChronology).op :=\n  (glues_iff_isSheaf_op _).1 C.glues\n\n/-! ## 4. The category of the paper",
+   "why": ""
+  }
+ ],
+ "graduation": [],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Sheaf.lean",
+   "to": "lean-causal/Causal/Sheaf.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/Sheaf/Cosheaf.lean",
+   "to": "lean-causal/Causal/Sheaf/Cosheaf.lean"
+  }
+ ],
+ "where_they_go": "Causal/Sheaf.lean and Causal/Sheaf/Cosheaf.lean, layer 1. The counter-example beside the other objects which do not glue, in Causal/NoGluing.",
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/NoGluing/Cosheaf.lean",
+   "content": "import Causal.NoGluing.TransparentLine\nimport Causal.Sheaf.Cosheaf\n\n/-!\n# The line with a transparent point is not a cosheaf\n\nTarget `T-abs-causality-sheaf`; layer 1. **No label is marked.** `cexemple:point_transparent` (`ETT.tex`) is a precausality and not\na causality under gluing (DEC-167, DEC-308). It has the first three axioms, that is the list (a), (b), (c) of `defi:causalite`,\n« Equivalently […] » (`ETT.tex:245`), with an open chronology; and it is not a cosheaf, in the notes' category nor in the paper's\ncategory `𝐂`. So the first sentence of `defi:causalite`, read as « cosheaf », says more than the list.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nopen CategoryTheory CategoryTheory.Limits TopologicalSpace\n\n/-- **The line with a transparent point is not a cosheaf.** -/\ntheorem transparentLine_not_isSheaf_op : ¬ TopCat.Presheaf.IsSheaf (X := TopCat.of ℝ)\n    (transparentLine.functor transparentLine_openChronology).op := fun h =>\n  transparentLine_not_glues.2 ((Precausality.glues_iff_isSheaf_op _).2 h)\n\n/-- Nor is it one in the category `𝐂` of the paper: for some family, the union is not the colimit. -/\ntheorem transparentLine_not_isColimit_cObj : ∃ (ι : Type) (O : ι → Opens ℝ),\n    IsEmpty (IsColimit ((transparentLine.functorC transparentLine_openChronology).mapCocone (Pairwise.cocone O))) := by\n  by_contra h\n  push Not at h\n  exact transparentLine_not_glues.2 ((Precausality.glues_iff_isColimit_cObj transparentLine_openChronology).2 fun O => h _ O)\n\nend Causal\n"
+  }
+ ],
+ "deletes": [
+  "lean-causal/campaign/T-abs-causality-sheaf/Probe.lean"
+ ],
+ "root_imports": [
+  "Causal.Sheaf",
+  "Causal.Sheaf.Cosheaf",
+  "Causal.NoGluing.Cosheaf"
+ ],
+ "readme_row": "| `Causal.Sheaf`, `Causal.Sheaf.Cosheaf`, `Causal.NoGluing.Cosheaf` | — | ETT programme, layer 1 (T-abs-causality-sheaf), for the lecture notes, the intent of the author's thesis: the causalities on the open sets of a space form a sheaf of sets, for mathlib (`causalityPresheaf_isSheaf`, `causalitySheaf`), and with no category (`Causality.eq_of_res_eq`, `Causality.exists_res_eq`), with the restriction `Causality.res`; a family of relations with order, openness and monotonicity is a causality if and only if `U ↦ (U, ≤_U, ≪_U)` is a cosheaf with values in the spaces with two relations (`Precausality.exists_causality_iff_isColimit`, `glues_iff_isSheaf_op`), with continuous morphisms or, as in the paper (DEC-12), without this condition (`glues_iff_isColimit_cObj`); the line with a transparent point is no cosheaf (`transparentLine_not_isSheaf_op`); cites, unmarked: `defi:causalite`, `defi:categorie_C`; 2026-12-30 |",
+ "ladder_edits": [],
+ "ladder_note": "None.",
+ "lectures": {
+  "note": "After the graduation. The first two are the \\lean names of 1.6 and 1.7; the third is optional. Each old string is found once at 9acf3cb1.",
+  "edits": [
+   {
+    "file": "lectures/ett/01-causalities.tex",
+    "old": "\\label{thm:gluing}\\lean{Causal.Causality.eq_of_agreeOn_nhds, Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}",
+    "new": "\\label{thm:gluing}\\lean{Causal.causalityPresheaf_isSheaf, Causal.Causality.eq_of_res_eq, Causal.Causality.exists_res_eq, Causal.Causality.ofOpens_res, Causal.Causality.res_self, Causal.Causality.res_res}",
+    "why": "The sheaf, its two assertions, the restriction of Definition 1.4, and « presheaf ». The three old names are for causalities on M which agree on open sets, a form the text no longer has."
+   },
+   {
+    "file": "lectures/ett/01-causalities.tex",
+    "old": "\\label{prop:cosheaf}\\admitted{proved here; its Lean proof is being written}",
+    "new": "\\label{prop:cosheaf}\\lean{Causal.Precausality.exists_causality_iff_isColimit, Causal.Precausality.functor, Causal.Precausality.glues_iff_isSheaf_op, Causal.Precausality.glues_iff_morphismsGlue}",
+    "why": "The statement of the text, the functor, the word « cosheaf » for mathlib, and the condition (1.1) of the proof."
+   },
+   {
+    "file": "lectures/ett/01-causalities.tex",
+    "optional": true,
+    "old": "May the list be completed as in Definition \\ref{def:causality}? (\\question{OQ-197})",
+    "new": "The first form, \\enquote{a sheaf with values in $\\mathbf C$}, does contain gluing, if it is read as in Proposition \\ref{prop:cosheaf}; so only the list is short. May the list be completed as in Definition \\ref{def:causality}? (\\question{OQ-197})",
+    "why": "A fact which bears on OQ-197; the question does not change. In the paper's category the morphisms are not asked to be continuous, and the proposition holds there too (glues_iff_isColimit_cObj)."
+   }
+  ]
+ },
+ "questions": [],
+ "roadmap_notes": [
+  {
+   "target": "T-abs-causality-sheaf",
+   "note": "Done at graduation: (a) and (b) of the block, in mathlib's words and without categories; (b) in the paper's category too. A fact for OQ-197: the first sentence of defi:causalite, read as « cosheaf », contains the gluing axiom; its list does not (transparentLine_not_isColimit_cObj)."
+  }
+ ]
+}

@@ -250,6 +250,9 @@ import Causal.GerochComplete.Attach
 import Causal.GerochComplete
 import Causal.Model.GerochComplete
 import Causal.Remarks.GerochComplete
+import Causal.Sheaf
+import Causal.Sheaf.Cosheaf
+import Causal.NoGluing.Cosheaf
 import Causal.CauchyLevels
 import Causal.Retract
 import Causal.Model.NoSplitting
