@@ -1,13 +1,13 @@
 \section{Clocks}\label{ch:clocks}
 
-\begin{spine}{How can one make a continuous function which increases with time, from the relation « can act on »?}
+\begin{spine}{How can one make a continuous function which increases with time, from the relation \enquote{can act on}?}
 \item A \emph{time function} increases along $\leq$, strictly along $\ll$ (Definition \ref{def:time-function}). The candidate is the \emph{volume of the past}.
 \item It is continuous if the measure does not see the part of the past of $x$ which disappears when $x$ moves a little. What remains is \emph{reached continuously} from $x$ (Definition \ref{def:reach}). A measure with this property, and which sees that the past grows, is \emph{admissible} (Definition \ref{def:admissible}).
 \item An admissible measure can be made from local ones (Theorem \ref{thm:local-measures}).
 \item On a globally hyperbolic, tarentin spacetime, the volume of the past is continuous, and strictly increasing (Theorem \ref{thm:volume}).
 \end{spine}
 
-\noindent We do not know yet that a spacetime has a Cauchy surface. In Chapter 4 it will be a level of a clock, and here we make the clock. This chapter serves the first reason of the introduction, and Theorem \ref{thm:local-measures} the third one: it is where the geometry enters, near each point. References: \cite{HE}, \cite{ONe} for the volume of the past, \cite{Min} for other constructions.
+\noindent We do not know yet that a spacetime has a Cauchy surface. In Chapter~\ref{ch:geroch} it will be a level of a clock, and here we make the clock. This chapter serves the first reason of the introduction, and Theorem \ref{thm:local-measures} the third one: it is where the geometry enters, near each point. References: \cite{HE}, \cite{ONe} for the volume of the past, \cite{Min} for other constructions.
 
 \subsection{What has to be constructed}\label{sec:time}
 
@@ -17,7 +17,7 @@ A \defn{time function} is a map $T:M\to\R$, continuous and open, such that $x\le
 \end{definition}
 \end{structural}
 
-A strict time function excludes time loops. We say \emph{clock} for a function which increases with time, when its precise properties do not matter. « Open » says that near each event there are earlier and later dates.
+A strict time function excludes time loops. We say \emph{clock} for a function which increases with time, when its precise properties do not matter. \enquote{Open} says that near each event there are earlier and later dates.
 
 Let $\mu$ be a finite measure on $M$. If $x\leq y$, then $\Jm{}(x)\subset\Jm{}(y)$, so $\mu(\Jm{}(x))$ increases with $x$. This function is a time function only if $\mu$ is well chosen: with a mass at one point, it jumps.
 
@@ -49,12 +49,24 @@ If the causality has the push-up property, and if $x$ is a limit of points of $\
 $y\leq w\ll x$, and $y\ll x$ by push-up.
 \end{proof}
 
-This is the case of an ordinary event. But $\Ii{}(x)$ may be empty, for a particle of Chapter 8, whereas $K^-(x)$ is not (Example \ref{ex:reach-line}). This is why we use $K^-$.
+This is the case of an ordinary event. But $\Ii{}(x)$ may be empty, for a particle of Chapter~\ref{ch:particles}, whereas $K^-(x)$ is not (Example \ref{ex:reach-line}). This is why we use $K^-$.
 
 \begin{lemma}[Convex open sets]\label{lem:trace}\lean{Causal.Causality.restriction_convexe_past}
-Let $M$ be arc-connected, and let $U$ be a causally convex open set. For every $A\subset U$, we have $\Jm U(A)=\Jm{}(A)\cap U$ and $K^-_U(A)=K^-(A)\cap U$.
+Let $M$ be causally arc-connected, and let $U$ be a causally convex open set. For every $A\subset U$, we have $\Jm U(A)=\Jm{}(A)\cap U$ and $K^-_U(A)=K^-(A)\cap U$.
 \end{lemma}
 \begin{proof} Let $x,y\in U$. If $y\leq x$, a causal curve from $y$ to $x$ stays in $J(y,x)\subset U$, so $y\leq_Ux$. Thus the relations $\leq$ and $\leq_U$ are the same on $U$. This gives the first equality, and the second one, since in Definition \ref{def:reach} we may take $V,W\subset U$.
+\end{proof}
+
+When $x$ moves to the future, $K^-(x)$ grows, also along a line of events without chronological past.
+
+\begin{lemma}[$K^-$ grows]\label{lem:reach-monotone}\lean{Causal.Causality.KPastDenseOn.of_tarentin, Causal.Causality.KPastDenseOn.Jminus_subset_closure_Kminus, Causal.Causality.KPastDenseOn.Kminus_subset_of_le, Causal.Causality.StronglyTarentinFuture.Jplus_subset_closure_Kplus, Causal.Causality.StronglyTarentinFuture.Kplus_subset_of_le, Causal.CBG.Geometry.K_dense, Causal.CBG.Geometry.K_monotone}
+Let $M$ be tarentin and causally arc-connected, without time loop, and with the push-up property. Assume that each $x\in M$ is a limit of points of $\Ii{}(x)$, or satisfies $\Ii{}(x)=\varnothing$ and $K^-(x)=\Jm{}(x)\wo\{x\}$. Then each $x\in M$ is a limit of points of $K^-(x)$, and $x\leq y$ implies $K^-(x)\subset K^-(y)$.
+\end{lemma}
+\begin{proof} Let $Z=\{x:\Ii{}(x)=\varnothing\}$. It is closed, as $\Ip{}(w)$ is open for every $w$. If $x\notin Z$, then $K^-(x)=\Ii{}(x)$ by Proposition \ref{prop:reach}, and $x$ is a limit of this set. If $x\in Z$, then $K^-(x)=\Jm{}(x)\wo\{x\}$. As $M$ is tarentin, there are points $a\leq x$ as close as we want to $x$, with $x\in\Int\Jp{}(a)$. If $a=x$, then $x\in K^-(x)$ by definition, which is
+false. So $a\in K^-(x)$.
+
+Let $z\in K^-(x)$ and $x\leq y$. If $x\notin Z$, then $z\ll x\leq y$, so $z\ll y$ by push-up, and $z\in K^-(y)$. Let $x\in Z$, so that $z\leq x$ and $z\neq x$. If $y\in Z$, then $z\leq y$, and $z\neq y$ because there is no time loop: $z\in K^-(y)$. If $y\notin Z$, let $c$ be a causal curve from $x$ to $y$, and $u$ its last point in $Z$. Then $z\leq u$ and $z\neq u$, so $z\in K^-(u)$, and $z\leq u'$ for all $u'$ close to
+$u$. A point $v$ of $c$ just after $u$ is not in $Z$. So it is a limit of points $u'\ll v$, and $z\leq u'\ll v\leq y$ for one of them. By push-up, $z\ll y$.
 \end{proof}
 
 \subsection{Admissible measures}\label{sec:admissible}
@@ -70,14 +82,14 @@ It is admissible for the future if this holds for the opposite relations: $\Jp{}
 \end{definition}
 \end{structural}
 
-Condition (1) will give the continuity, and (2) the strict increase. A volume satisfies both on Minkowski space (Exercise \ref{ex:mink-volume}).
+Condition (1) will give the continuity, and (2) the strict increase. A volume satisfies both on Minkowski space (Theorem \ref{thm:models}).
 
 \medskip
 \noindent\textbf{One side at a time.} On Minkowski space the same measure serves for the past and for the future. This is not so in general, and the obstruction is a line of events without chronological past. Condition (2) for the past asks that the segments of this line have a positive measure. Condition (1) for the future asks that they are negligible, if each point $x$ of the line is a limit of points of $\Ip{}(x)$, because $\Ip{}(x)$ does not meet the line (Example \ref{ex:two-sides}). So we use two measures, one for each side, and each statement below is proved for the past; the future follows by time reversal.
 
 \begin{structural}
 \begin{theorem}[From local measures to global ones]\label{thm:local-measures}\lean{Causal.Causality.exists_admissiblePast_of_local, Causal.Causality.exists_admissibleFuture_of_local}
-Let $M$ be an arc-connected topological spacetime. Assume that
+Let $M$ be a causally arc-connected topological spacetime. Assume that
 \begin{assertions}
 \item each point of $M$ has an open, causally convex neighbourhood $U$, which has, with its induced causality, a measure admissible for the past;
 \item $x\leq y$ implies $K^-(x)\subset K^-(y)$.
@@ -86,7 +98,7 @@ Then $M$ has a measure admissible for the past. The symmetric statement holds fo
 \end{theorem}
 \end{structural}
 
-This theorem is what makes the hypothesis checkable: it suffices to know a measure in the models. Hypothesis (2) holds if $M$ has the push-up property and each $x$ is a limit of points of $\Ii{}(x)$, by Proposition \ref{prop:reach}.
+This theorem is what makes the hypothesis checkable: it suffices to know a measure in the models. Hypothesis (2) is given by Lemma \ref{lem:reach-monotone}.
 
 \begin{proof} As $M$ has a countable basis, it is covered by a sequence $(U_n)_{n\geq1}$ of the open sets of (1). Let $\mu_n$ be a measure admissible for the past on $U_n$, extended by $0$ to $M$. Let
 $$\mu=\sum_{n\geq1}\frac{2^{-n}}{1+\mu_n(U_n)}\,\mu_n.$$
@@ -124,7 +136,7 @@ $V_y$, and take for $W$ the intersection of the corresponding $W_y$. If $x'\in W
 
 The measure gives the first half, and global hyperbolicity the second one, by the closedness of $\Jp{}(C)$. Without it, the past of $x'$ may be much larger than that of $x$, however close $x'$ is to $x$ (Exercise \ref{ex:slit}).
 
-\begin{remark}\lean{Causal.Causality.GloballyHyperbolic.hasTimeFunction} A globally hyperbolic, tarentin spacetime always has a continuous function which increases strictly along $\leq$, without any measure. This is a theorem of Levin on closed orders, and it is in the Lean library. What it does not give is the behaviour of the function at the ends of the curves. For this we shall need the two volumes, in Chapter 4.
+\begin{remark}\lean{Causal.Causality.GloballyHyperbolic.hasTimeFunction} A globally hyperbolic, tarentin spacetime always has a continuous function which increases strictly along $\leq$, without any measure. This is a theorem of Levin on closed orders, and it is in the Lean library. What it does not give is the behaviour of the function at the ends of the curves. For this we shall need the two volumes, in Chapter~\ref{ch:geroch}.
 \end{remark}
 
 \subsection{Examples, and what they show}\label{sec:examples3}
@@ -143,7 +155,7 @@ Let $M$ have the push-up property. Let $x\leq y$ with $x\neq y$, and $D=\Jm{}(y)
 
 Indeed, let $\mu$ be such a measure. By condition (2) for the past, $D$ is not negligible. By Proposition \ref{prop:reach}, $K^+(x)=\Ip{}(x)$, and no point of $D$ is in it. So $D\subset\Jp{}(x)\wo K^+(x)$, which is negligible by condition (1) for the future.
 
-The line of the spacetime $\mathbb E_0$ of Chapter 7 is of this kind. There is on $\mathbb E_0$ a measure for each side, and none for both. On the light-like line there is one for both: there $x$ is not a limit of points of $\Ip{}(x)$.
+The line of the spacetime $\mathbb E_0$ of Chapter~\ref{ch:models} is of this kind. There is on $\mathbb E_0$ a measure for each side, and none for both. On the light-like line there is one for both: there $x$ is not a limit of points of $\Ip{}(x)$.
 \begin{lecfigure}
 \begin{tikzpicture}[scale=0.95]
 \fill[blue!9] (0,0)--(2.4,1.2)--(2.4,2.5)--(0,2.5)--cycle; \draw[gray,dashed] (0,0)--(2.4,1.2);
@@ -159,13 +171,10 @@ The line of the spacetime $\mathbb E_0$ of Chapter 7 is of this kind. There is o
 \begin{exercise}\label{ex:clock-line} On the time-like line, let $\mu$ be a finite measure with a positive density. Show that $\mu$ is admissible for the past, and compute the volume of the past. Let $\mu'=\mu+\delta_0$, where $\delta_0$ is the mass $1$ at $0$. Which condition fails, and what happens to the volume of the past?
 \end{exercise}
 
-\begin{exercise}[The present is not reached continuously]\label{ex:self-reach} Let $M$ be a topological spacetime, arc-connected, without time loop and without end point. Show that $x\notin K^-(x)$ for every $x\in M$.
+\begin{exercise}[The present is not reached continuously]\label{ex:self-reach} Let $M$ be a topological spacetime, causally arc-connected, without time loop and without end point. Show that $x\notin K^-(x)$ for every $x\in M$.
 \end{exercise}
 
-\begin{exercise}[Minkowski space]\label{ex:mink-volume} On $\Mink n$, let $\mu$ be a finite measure with a positive density with respect to the volume. Show that $\mu$ is admissible for the past and for the future.
-\end{exercise}
-
-\begin{exercise}[A slit]\label{ex:slit} Let $M$ be $\Mink1$ without the half-line $\{t=0,\ x\leq0\}$, with the induced causality, and let $\mu$ be as in Exercise \ref{ex:mink-volume}. Show that the volume of the past is not continuous at $p=(1,-1)$. Which part of the proof of Theorem \ref{thm:volume} is false here?
+\begin{exercise}[A slit]\label{ex:slit} Let $M$ be $\Mink1$ without the half-line $\{t=0,\ x\leq0\}$, with the induced causality, and let $\mu$ be a finite measure with a positive density. Show that the volume of the past is not continuous at $p=(1,-1)$. Which part of the proof of Theorem \ref{thm:volume} is false here?
 \begin{lecfigure}
 \begin{tikzpicture}[scale=0.9]
 \fill[blue!12] (-1,1)--(-2,0)--(0,0)--cycle; \fill[orange!15] (0,0)--(-1.5,-1.5)--(1.5,-1.5)--cycle;
@@ -189,25 +198,22 @@ The line of the spacetime $\mathbb E_0$ of Chapter 7 is of this kind. There is o
 \solution{ex:self-reach} Assume that $x\in K^-(x)$. With $y'=x$, we obtain a neighbourhood $W$ of $x$ with $x\leq x'$ for all $x'\in W$. There is $z\neq x$ with $z\leq x$, and a causal curve $c:[0,1]\to M$ from $z$ to $x$. Let $s$ be the first time at which $c(s)=x$; it is positive. For $s'<s$ close to $s$, $c(s')\in W$, so $x\leq c(s')\leq x$ and $c(s')=x$: this is a
 contradiction.
 
-\solution{ex:mink-volume} The causality has the push-up property and each point is a limit of points of its chronological past, so $K^-(A)=\Ii{}(A)$ by Proposition \ref{prop:reach}. If $(t,x)$ is in the closure of $\Ii{}(A)$, then $(s,x)\in\Ii{}(A)$ for all $s<t$. So each line $\{x=\text{constant}\}$ meets the boundary of $\Ii{}(A)$ in one point at most, and this boundary has measure $0$ by Fubini's theorem.
-It contains $\Jm{}(A)\wo\Ii{}(A)$. If $p\leq q$ and $p\neq q$, then $q\notin\Jm{}(p)$, which is closed. So $\Ii{}(q)\wo\Jm{}(p)$ is open and not empty. The future is similar.
-
 \solution{ex:slit} A signal arriving at $p$ is at a position in $[-2,0]$ at the time $0$, so it cannot come from before the time $0$: $\Jm{}(p)$ is the triangle of the figure. For $\varepsilon>0$, the past of $(1+\varepsilon,-1)$ contains $(0,\varepsilon)$, hence all the points of the cone $\{\abs{x-\varepsilon}\leq-t\}$. The measure of this cone tends to that of $\{\abs x\leq-t\}$,
 which is positive. So the past gains too much. For a non-empty compact set $C$ in the interior of the cone $\{\abs x\leq-t\}$, $\Jp{}(C)$ is not closed: $p$ is in its closure, and not in it. The spacetime $M$ is not globally hyperbolic.
 
 \solution{ex:order-from-reach} (1) We have $x\in\Jm{}(x)\subset\overline{K^-(x)}\subset\overline{K^-(y)}\subset\Jm{}(y)$, since $\Jm{}(y)$ is closed. If there is no time loop, $K^-(x)=K^-(y)$ implies $x=y$. (2) Let $y\leq x$. There are points $z\ll y$ as close as we want to $y$, and $z\ll x$ by push-up. So $z\in K^-(x)$, by
 Proposition \ref{prop:reach}.
 
-\subsection*{Notes for the author on Chapter 3}
+\subsection*{Notes for the author on Chapter~\ref{ch:clocks}}
 
 \begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{$K^-=I^-$ and plainness.} A remark of the paper says that $K^-(x)=\Ii{}(x)$ if $x$ is a limit of its chronological past and if $M$ is causally plain « around » $x$. Example \ref{ex:half-chronology} shows that plainness near $x$ is not enough. The sentence is true with one of these: (a) $M$ is causally plain; (b) $M$ is causally plain around each point of
+\item \emph{$K^-=I^-$ and plainness.} A remark of the paper says that $K^-(x)=\Ii{}(x)$ if $x$ is a limit of its chronological past and if $M$ is causally plain \enquote{around} $x$. Example \ref{ex:half-chronology} shows that plainness near $x$ is not enough. The sentence is true with one of these: (a) $M$ is causally plain; (b) $M$ is causally plain around each point of
 $\overline{\Jm{}(x)}$; (c) $y\leq w\ll x$ implies $y\ll x$, for this $x$. Which one do you want in the paper? (\question{OQ-205}) Proposition \ref{prop:reach} assumes the push-up property, which contains (c) for every $x$, and follows from (a).
-\item \emph{Two remarks to correct.} (i) « $K^-(x)$ is a Borel set if $M$ is tarentin »: this is false in general, and true if $\Jm{}(x)$ is a Borel set, for instance closed. It is not needed here, because condition (1) speaks of negligible sets. (ii) « No measure is admissible for both sides as soon as there is a line of events without chronological past »: the light-like line is a
-counter-example (Example \ref{ex:reach-line}). It is true with $K^+(x)=\Ip{}(x)$ on the line (Example \ref{ex:two-sides}), as on $\mathbb E_0$. The corrected remarks are written and checked. Are they those of record? (\question{OQ-199}, with three others, for Chapters 1 and 7)
-\item \emph{Two more remarks on your own proofs.} One says that the construction of the measure does not use the recursion of the thesis, the other that all that follows is built on $K^\pm$ and not on $I^\pm$. Their mathematical part is proved. May the rest be counted as a comment? (\question{OQ-201}, as in Chapter 2)
+\item \emph{Two remarks to correct.} (i) \enquote{$K^-(x)$ is a Borel set if $M$ is tarentin}: this is false in general, and true if $\Jm{}(x)$ is a Borel set, for instance closed. It is not needed here, because condition (1) speaks of negligible sets. (ii) \enquote{No measure is admissible for both sides as soon as there is a line of events without chronological past}: the light-like line is a
+counter-example (Example \ref{ex:reach-line}). It is true with $K^+(x)=\Ip{}(x)$ on the line (Example \ref{ex:two-sides}), as on $\mathbb E_0$. The corrected remarks are written and checked. Are they those of record? (\question{OQ-199}, with three others, for Chapters~\ref{ch:causalities} and~\ref{ch:models})
+\item \emph{Two more remarks on your own proofs.} One says that the construction of the measure does not use the recursion of the thesis, the other that all that follows is built on $K^\pm$ and not on $I^\pm$. Their mathematical part is proved. May the rest be counted as a comment? (\question{OQ-201}, as in Chapter~\ref{ch:curves})
 \item \emph{No decision here:} (a) The paper defines $K^-(x)$ by all the sequences which converge to $x$. With a countable basis, Definition \ref{def:reach} is the same set. (b) In Theorem \ref{thm:local-measures}, the paper also assumes that $M$ is strongly causal; it is not used. The local measures cannot always be normalised to $\mu_n(U_n)=1$, because one of them may be $0$; hence the
-denominator. (c) As you ruled, a time function is an open map. The volume of the past alone is not claimed to be open; this is done for the clock of Chapter 4.
+denominator. (c) As you ruled, a time function is an open map. The volume of the past alone is not claimed to be open; this is done for the clock of Chapter~\ref{ch:geroch}.
 \end{itemize}
 \end{forauthor}
