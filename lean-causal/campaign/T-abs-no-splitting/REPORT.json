@@ -1,0 +1,43 @@
+{
+ "target": "T-abs-no-splitting",
+ "package": "T-abs-no-splitting",
+ "files": [
+  "scaffold/CausalScaffold/NoSplitting.lean",
+  "scaffold/CausalScaffold/NoSplitting/Retract.lean",
+  "scaffold/CausalScaffold/NoSplitting/Level.lean",
+  "scaffold/CausalScaffold/NoSplitting/Product.lean",
+  "scaffold/CausalScaffold/NoSplitting/Sector.lean",
+  "campaign/T-abs-no-splitting/Probe.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": ["propext", "Classical.choice", "Quot.sound"],
+ "labels": [],
+ "labels_note": "No row is closed or marked. ETT.tex 1313-1316 is prose after theo:geroch, without a label.",
+ "example": "Sector = {(t,x) in R^2 : |x| <= max(t,0)/2}, with the static relations of R x R for the graphs drawn in it. The example proposed in the dispatch; it holds as proposed, by hand and in Lean.",
+ "theorems": [
+  {"what": "main", "status": "proved", "decls": ["Causal.NoSplitting.exists_not_split"], "note": "Hausdorff, second countable, metrizable, locally compact, connected; given by curves, push-up, chronal neighbours, tarentin, strongly causal, globally hyperbolic, without end point; one measure admissible in the past and in the future; a strict Cauchy time function all of whose levels are Cauchy surfaces; T^-1(-1) and T^-1(1) not homeomorphic; no causal flow; no homeomorphism with S x R."},
+  {"what": "two Cauchy surfaces not homeomorphic", "status": "proved", "decls": ["Causal.NoSplitting.not_homeomorph_levels"]},
+  {"what": "no causal flow", "status": "proved", "decls": ["Causal.NoSplitting.not_isCausalFlow"], "note": "from the strict IsCausalFlow.nonempty_homeomorph and the next line"},
+  {"what": "no product", "status": "proved, stronger than asked", "decls": ["Causal.NoSplitting.isEmpty_homeomorph_prod"], "note": "for every topological space S, not only for a Cauchy surface"},
+  {"what": "every level", "status": "proved", "decls": ["Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level", "Causal.Causality.isCauchySurface_gerochTime_level"], "note": "the library had the level 0 only, and all the levels for particular functions (steep functions of cone fields)"}
+ ],
+ "extra_decls": [
+  "Causal.Causality.IsRetraction, IsRetraction.causality: a retract of a spacetime by a map which preserves the relations of the open sets rho^-1(W) is a spacetime; push-up, arcs, no loop, compact intervals, chronal neighbours, time functions and admissible measures pass to it",
+  "Causal.Causality.IsRetraction.admissiblePast_map, admissibleFuture_map",
+  "Causal.Causality.admissiblePast_of_frontier_null",
+  "Causal.Causality.IsTimeFunction.sub_const, IsCauchyTimeFunction.sub_const",
+  "Causal.Causality.IsTimeFunction.isCauchyTimeFunction_of_isCompact: a time function with compact slabs is a Cauchy time function",
+  "Causal.NoSplitting.subsingleton_of_cut: a point does not cut S x R if S is connected with two points",
+  "Causal.NoSplitting.not_injective_of_loop"
+ ],
+ "layers": "Retract and Level import no model; Product is topology only; Sector is the only file with a model (static R x R, and its null frontiers from Causal.Model.MeasuresEAlpha).",
+ "findings": [
+  "ETT.tex 1313-1316: the claim (no splitting in general) is right, and now proved with all the hypotheses of theo:geroch. That the printed example (two copies of the line glued along the negative half-line) is not tarentin, or not Hausdorff, or not a causality, is the hand reading of lectures/ett/audit/04.json; it is not proved here."
+ ],
+ "questions": [],
+ "kb_proposals": [
+  "A closed subset of a spacetime is a spacetime if the ambient space retracts on it by a map which preserves the relations of the sets rho^-1(W): define x <=_W y by i x <=_{rho^-1 W} i y; the axioms, push-up, arcs, compact intervals and admissible measures (image by rho) follow with no check at the singular points of the subset (Causal.Causality.IsRetraction)."
+ ],
+ "notes": "To graduate: Retract and Level could go to Causal/ as they are (layer 1); Product is topology; Sector and NoSplitting are an example. Retract could shorten other examples with edges or variable dimension. Sector is not a manifold: its dimension changes at the tip, and this is said in SCOPE."
+}

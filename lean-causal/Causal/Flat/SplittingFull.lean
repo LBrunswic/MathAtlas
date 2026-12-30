@@ -1,5 +1,5 @@
 import Causal.Splitting
-import Causal.Geroch
+import Causal.CauchyLevels
 import Causal.Flat.GerochFlat
 import Causal.Flat.Develop
 import Causal.Flat.CauchyComplete
@@ -42,7 +42,7 @@ a Cauchy surface (`IsCauchyTimeFunction.isCauchySurface_level`).
 * `fibreReparam` — `(x, s) ↦ (x, F (x, s))` is a homeomorphism of `X × ℝ` when `F` is
   continuous and each `F (x, ·)` strictly increasing and onto.
 * `Causality.IsCauchyTimeFunction.isCauchySurface_level` — every level set of a strictly
-  increasing Cauchy time function is a Cauchy surface.
+  increasing Cauchy time function is a Cauchy surface; it is in `Causal.CauchyLevels`.
 * `Causality.IsCausalFlow.exists_homeomorph_level` (abstract: causal flow, acausal Cauchy `S`,
   `J^±(S)` closed) and `IsCausalFlow.exists_homeomorph_isCauchySurface_slices` (chronal flow).
 * `Flat.flat_exists_isCauchySurface_slices`, `Flat.bprop_splitting_full`;
@@ -149,34 +149,6 @@ end Fibre
 namespace Causality
 
 variable {M : Type u} [TopologicalSpace M] {C : Causality M} {φ : Flow ℝ M} {S : Set M}
-
-/-! ### Level sets of a strictly increasing Cauchy time function -/
-
-/-- **Every level set `T⁻¹(t)` of a Cauchy time function strictly increasing along `≤` is a
-Cauchy surface** (`IsCauchyTimeFunction.isCauchySurface` is the level `0`). -/
-theorem IsCauchyTimeFunction.isCauchySurface_level [T1Space M] (hC : C.CausallyArcConnected)
-    (hSC : C.StronglyCausal) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})
-    (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) {T : M → ℝ} (hT : C.IsCauchyTimeFunction T)
-    (hstrict : ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) (t : ℝ) :
-    C.IsCauchySurface (T ⁻¹' {t}) := by
-  intro I c hc
-  obtain ⟨ψ, -, -, hψr, hcψ⟩ := hc.reparam hC hSC.isCausal hJm hJp
-  obtain ⟨hbot, htop⟩ := hT.2 _ hcψ
-  have hcont : Continuous (T ∘ (c ∘ ψ)) := hT.1.continuous.comp hcψ.1.continuous
-  obtain ⟨s₁, hs₁⟩ := (hbot.eventually (eventually_le_atBot t)).exists
-  obtain ⟨s₂, hs₂⟩ := (htop.eventually (eventually_ge_atTop t)).exists
-  obtain ⟨s, hs⟩ := intermediate_value_univ s₁ s₂ hcont ⟨hs₁, hs₂⟩
-  refine ⟨c (ψ s), ⟨⟨ψ s, hψr ▸ mem_range_self s, rfl⟩, hs⟩, ?_⟩
-  rintro y ⟨⟨r, hr, rfl⟩, hy⟩
-  have hψs : ψ s ∈ I := hψr ▸ mem_range_self s
-  have hy' : T (c r) = t := hy
-  have hs' : T (c (ψ s)) = t := hs
-  by_contra hne
-  rcases le_total r (ψ s) with h | h
-  · have := hstrict _ _ (hc.1.le_of_le hr hψs h) hne
-    linarith
-  · have := hstrict _ _ (hc.1.le_of_le hψs hr h) (Ne.symm hne)
-    linarith
 
 /-! ### The splitting with Cauchy slices -/
 

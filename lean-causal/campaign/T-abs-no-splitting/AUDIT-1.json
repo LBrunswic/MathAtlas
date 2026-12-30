@@ -1,0 +1,258 @@
+{
+ "target": "T-abs-no-splitting",
+ "auditor_round": 1,
+ "verdict": "major",
+ "verdict_note": "The mathematics is right, and every theorem says what the report says. One major finding: Level.lean declares Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level, which the strict library already has under the same full name (Causal/Flat/SplittingFull.lean:157), so it cannot enter Causal as it is; and the report says that the library had the level 0 only. The lists below repair it (the theorem is moved down to layer 1, one copy). With the lists applied, the whole of Causal builds, and I have no other objection to the graduation.",
+ "labels": [],
+ "checks": {
+  "example": "Sector = {2|x| <= max(t,0)}. le_iff_exists and lt_iff_exists prove that the relations of an open W are those of the graphs drawn in W, 1-Lipschitz, and k-Lipschitz with k < 1. This is the example of the dispatch, not a substitute.",
+  "hypotheses_of_geroch": "Each argument of Causality.geroch_i_imp_ii and geroch_i_imp_iii is proved for Sector: T2, countable basis, Borel, tarentin, causally arc-connected, J-({p}) != {p}, J+({p}) != {p}, globally hyperbolic, and the two measures. The Probe applies the first; I applied isCauchySurface_gerochTime_level too. Metrizable, locally compact and strongly causal, which the paper asks and the library does not use, are proved as well.",
+  "measures": "The structures AdmissiblePast and AdmissibleFuture are those of the paper: regular, finite, positive on J-(q) minus J-(p), and null on J-(A) minus K-(A) for every A, not only for open or measurable A. One measure has both. It is the image by the retraction of a finite measure of the class of dt dx. By hand: the inverse image of a frontier is in the frontier of a past set of the plane, a Lipschitz graph, which is null; on the half-line the image has the density of a length, so a point is null.",
+  "levels": "All s, by T - s. Hypotheses: those of the library for s = 0, strictness included, and it cannot be dropped (minkowski2_dec15).",
+  "flow": "Causality.IsCausalFlow asks orbits which are INEXTENSIBLE causal curves and no fixed point. Definition def:flow of the notes asks causal curves which are not constant, which is weaker; so « no causal flow » in the notes says more than not_isCausalFlow. The bridge is in the library (Causality.inextensible_of_flow, Hausdorff). Added: exists_fixed_point, a flow along causal curves has a fixed point; it is now the clause of exists_not_split. The former clause follows (checked).",
+  "product": "isEmpty_homeomorph_prod is for every topological space S, in every universe; no condition on S, Cauchy or not. Read: S x R connected gives S connected; time o e takes the value -1 at one point only, and smaller and larger values, so S has one point; then Sector would embed in R, against the loop. Right.",
+  "not_homeomorphic": "T^-1(-1) is one point, T^-1(1) has two points at least. Right.",
+  "IsRetraction": "rho o i = id, and i o rho preserves <= and << of the open sets rho^-1(W), for every open W of M. Not vacuous: Sector; and, added, R x X on R x Y for a non-expanding retraction of X on Y, with a half-plane. Not always true: cutting the plane to a sector whose edges have a speed > 1 sends (0,5), (1,5) to points on the edge that are not related. The hypotheses of the admissible measures are named and discharged in Sector: push-up, chronal neighbours, causal, closed J(p), regular image, positive on open sets, null on the frontiers of past sets.",
+  "layer": "By their import closures Retract (33 modules) and Level (24) reach no model: no Static, Minkowski, Model, Flat. Sector reaches the static spacetimes. Moving isCauchySurface_level from Flat/SplittingFull to layer 1 is a gain.",
+  "duplicates": "isCauchySurface_level: yes, the major finding. Others looked for: sub_const exists for steep functions (Causal.Cone.Time.Cauchy) and for static spacetimes (StaticCauchy.isCauchyTimeFunction_sub_const), not in general; no retraction of a causality in the library; no « point does not cut S x R » in Mathlib or here (Mathlib has the vector-space case only); admissiblePast_of_frontier_null is new.",
+  "scope": "git status shows only the files of the dispatch for this target.",
+  "docstrings": "No label is marked, correctly. Checklist and SCOPE present in NoSplitting; SCOPE missing in Level (added). One false sentence in Retract (findings).",
+  "paper_finding": "ETT.tex 1313-1316, checked by hand again. Glued along ]-oo,0[: the two origins are not separated. Glued along ]-oo,0], with the printed <=: J(p,q) is contained in one branch and the common half-line, so 0 is in the interior of none, and the space is not tarentin whatever << is; with << given by <, the past of a point q > 0 of a branch contains 0 and no point of the other branch, so it is not open and this is not a causality. So the example does not satisfy the hypotheses in any of these readings. Not in Lean; the files say so."
+ },
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting/Level.lean:55",
+   "what": "Same full name and same statement as Causal/Flat/SplittingFull.lean:157. « import Causal » with this file fails: environment already contains Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level. The report and the docstring say that the library had the level 0 only, and particular functions.",
+   "fix": "graduation: one copy, in Causal/CauchyLevels.lean, which SplittingFull imports. edits: the docstring."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean, not_isCausalFlow and exists_not_split",
+   "what": "« No causal flow » is for IsCausalFlow, which asks inextensible orbits; the definition of the notes does not.",
+   "fix": "edits: exists_fixed_point, and the clause of exists_not_split"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting/Retract.lean, SCOPE",
+   "what": "« For the full space only it would not give openness of <<_W » is false: openness of <<_W does not use the condition (it is an inverse image by i). What uses it for every W is the gluing.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean, checklist and SCOPE",
+   "what": "The paper asks « locally causally convex »; the table writes « strongly causal » without saying that it is a reading (DEC-7). « On a manifold a flow is given by a vector field in the cones » is said without a proof or a reference; whether a topological manifold can be an example is the question left.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting/Level.lean, docstring",
+   "what": "No SCOPE; the hypotheses of isCauchyTimeFunction_of_isCompact are not in its line.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/NoSplitting/Retract.lean",
+   "what": "One instance only.",
+   "fix": "new_files: Causal/Model/StaticRetract.lean"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-no-splitting/REPORT.json",
+   "what": "package is « T-abs-no-splitting », not « lean-causal »; and the line on the levels (first finding).",
+   "fix": "none needed; this audit is the record"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "A /tmp copy of lean-causal with the build of the hub. As delivered: the modules and the Probe. Then every list applied: the whole of Causal (9195 jobs, warnings as errors), a file which imports Causal and uses the new theorems, and the axioms of 10 theorems. For chapter4: tools/lecture.py check, the TeX build, and the pages read. Not run: make -C lean-causal check, tools/ladder.py, a build in the hub."
+ },
+ "lean_written_by_the_auditor": [
+  "Causal.NoSplitting.exists_fixed_point, and the clause of exists_not_split",
+  "Causal/Model/StaticRetract.lean: Causal.staticCausality.isRetraction_prodMap, isRetraction_halfPlane, globallyHyperbolic_halfPlane"
+ ],
+ "order": [
+  "edits",
+  "graduation",
+  "moves",
+  "new_files",
+  "root_imports",
+  "deletes",
+  "build Causal",
+  "chapter4"
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting/Retract.lean",
+   "old": "* `IsRetraction` asks the condition for every open `W` of `M`; for the full space only it would not give openness of `≪_W`.\n",
+   "new": "* `IsRetraction` asks the condition for every open `W` of `M`: the gluing uses it on the members of a cover. Openness of `≪_W` does not use it.\n* `IsRetraction` is about `ρ`, not about the set `i(M)`: another retraction on the same set may fail it.\n* Instances: `Causal.Model.NoSplitting.Sector` (a set of variable dimension), `Causal.Model.StaticRetract` (the static spacetime of a non-expanding\n  retract; a half-plane).\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting/Level.lean",
+   "old": "The library has the level `0` (`Causality.IsCauchyTimeFunction.isCauchySurface`, `Causality.geroch_i_imp_iii`); here every level `T⁻¹(s)`.\n",
+   "new": "`Causal.Geroch` has the level `0` (`Causality.IsCauchyTimeFunction.isCauchySurface`, `Causality.geroch_i_imp_iii`); here every level `T⁻¹(s)`.\n`IsCauchyTimeFunction.isCauchySurface_level` was in `Causal.Flat.SplittingFull`, above the flat models, where it is used; it is here with the same name\nand the same hypotheses.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting/Level.lean",
+   "old": "* **`IsTimeFunction.isCauchyTimeFunction_of_isCompact`**: a time function whose slabs `T⁻¹([a, b])` are compact is a Cauchy time function.\n",
+   "new": "* **`IsTimeFunction.isCauchyTimeFunction_of_isCompact`**: a time function whose slabs `T⁻¹([a, b])` are compact is a Cauchy time function, if `M` is\n  globally hyperbolic, tarentin, causally arc-connected and without end point.\n\n## SCOPE (disclosed)\n\n* Strictness along `≤` cannot be dropped: `Causal.minkowski2_dec15` has a Cauchy time function whose level `0` is not a Cauchy surface.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "  2. there is no causal flow;\n",
+   "new": "  2. there is no causal flow: each continuous action of `ℝ` whose orbits are causal curves has a fixed point;\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "* `not_homeomorph_levels`, **`not_isCausalFlow`**, **`isEmpty_homeomorph_prod`**: the three for `Sector`.\n",
+   "new": "* `not_homeomorph_levels`, **`not_isCausalFlow`**, `exists_fixed_point`, **`isEmpty_homeomorph_prod`**: the three for `Sector`. The definition of a causal\n  flow in the lecture notes (`lectures/ett/04-geroch.tex`) asks orbits which are causal curves, not constant; `Causality.IsCausalFlow` asks\n  moreover that they be inextensible. `exists_fixed_point` excludes the first, hence the second.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "| tarentin, causally arc-connected, strongly causal | ✓ proved |\n",
+   "new": "| tarentin, causally arc-connected, locally causally convex (read: strongly causal, DEC-7) | ✓ proved |\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "* `Sector` is not a manifold: its dimension is one before the opening and two after it. On a manifold a flow is given by a vector field in the cones.\n* Item 1 and the splitting along a given Cauchy surface are about the topology only; nothing is said on splittings up to a weaker equivalence.\n",
+   "new": "* `Sector` is not a manifold: its dimension is one before the opening and two after it. Nothing is said of a globally hyperbolic topological\n  manifold without a causal flow.\n* Items 1 and 3 are about the topology only. The levels `T⁻¹(s)`, `s ≤ 0`, are points and the others are segments: whether the Cauchy surfaces are homotopy\n  equivalent in general is not studied.\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "/-- **A globally hyperbolic spacetime with a clock which does not split.**",
+   "new": "/-- **A continuous action of `ℝ` on `Sector` along causal curves has a fixed point.** The orbits are not asked to be inextensible. -/\ntheorem exists_fixed_point (φ : Flow ℝ Sector) (hc : ∀ x, causality.CausalCurveIn ⊤ univ fun t => φ t x) : ∃ x, ∀ t, φ t x = x := by\n  by_contra h\n  push Not at h\n  exact not_isCausalFlow φ ⟨inextensible_of_flow hc h, h⟩\n\n/-- **A globally hyperbolic spacetime with a clock which does not split.**"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "homeomorphic, there is no causal flow, and the space is no product `S × ℝ`. -/",
+   "new": "homeomorphic, each flow along causal curves has a fixed point, and the space is no product `S × ℝ`. -/"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "    (∀ φ : Flow ℝ M, ¬ C.IsCausalFlow φ) ∧\n",
+   "new": "    (∀ φ : Flow ℝ M, (∀ x, C.CausalCurveIn ⊤ univ fun t => φ t x) → ∃ x, ∀ t, φ t x = x) ∧\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "    not_isCausalFlow, fun S _ => isEmpty_homeomorph_prod S⟩\n",
+   "new": "    exists_fixed_point, fun S _ => isEmpty_homeomorph_prod S⟩\n"
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-causal/Causal/Flat/SplittingFull.lean",
+   "old": "import Causal.Splitting\nimport Causal.Geroch\n",
+   "new": "import Causal.Splitting\nimport Causal.CauchyLevels\n"
+  },
+  {
+   "file": "lean-causal/Causal/Flat/SplittingFull.lean",
+   "old": "  increasing Cauchy time function is a Cauchy surface.\n",
+   "new": "  increasing Cauchy time function is a Cauchy surface; it is in `Causal.CauchyLevels`.\n"
+  },
+  {
+   "file": "lean-causal/Causal/Flat/SplittingFull.lean",
+   "old": "/-! ### Level sets of a strictly increasing Cauchy time function -/\n\n/-- **Every level set `T⁻¹(t)` of a Cauchy time function strictly increasing along `≤` is a\nCauchy surface** (`IsCauchyTimeFunction.isCauchySurface` is the level `0`). -/\ntheorem IsCauchyTimeFunction.isCauchySurface_level [T1Space M] (hC : C.CausallyArcConnected)\n    (hSC : C.StronglyCausal) (hJm : ∀ p : M, C.Jminus ⊤ {p} ≠ {p})\n    (hJp : ∀ p : M, C.Jplus ⊤ {p} ≠ {p}) {T : M → ℝ} (hT : C.IsCauchyTimeFunction T)\n    (hstrict : ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y) (t : ℝ) :\n    C.IsCauchySurface (T ⁻¹' {t}) := by\n  intro I c hc\n  obtain ⟨ψ, -, -, hψr, hcψ⟩ := hc.reparam hC hSC.isCausal hJm hJp\n  obtain ⟨hbot, htop⟩ := hT.2 _ hcψ\n  have hcont : Continuous (T ∘ (c ∘ ψ)) := hT.1.continuous.comp hcψ.1.continuous\n  obtain ⟨s₁, hs₁⟩ := (hbot.eventually (eventually_le_atBot t)).exists\n  obtain ⟨s₂, hs₂⟩ := (htop.eventually (eventually_ge_atTop t)).exists\n  obtain ⟨s, hs⟩ := intermediate_value_univ s₁ s₂ hcont ⟨hs₁, hs₂⟩\n  refine ⟨c (ψ s), ⟨⟨ψ s, hψr ▸ mem_range_self s, rfl⟩, hs⟩, ?_⟩\n  rintro y ⟨⟨r, hr, rfl⟩, hy⟩\n  have hψs : ψ s ∈ I := hψr ▸ mem_range_self s\n  have hy' : T (c r) = t := hy\n  have hs' : T (c (ψ s)) = t := hs\n  by_contra hne\n  rcases le_total r (ψ s) with h | h\n  · have := hstrict _ _ (hc.1.le_of_le hr hψs h) hne\n    linarith\n  · have := hstrict _ _ (hc.1.le_of_le hψs hr h) (Ne.symm hne)\n    linarith\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting/Sector.lean",
+   "old": "import CausalScaffold.NoSplitting.Retract\nimport CausalScaffold.NoSplitting.Level\n",
+   "new": "import Causal.Retract\nimport Causal.CauchyLevels\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting/Sector.lean",
+   "old": "(`NoSplitting.Retract`)",
+   "new": "(`Causal.Retract`)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "import CausalScaffold.NoSplitting.Sector\nimport CausalScaffold.NoSplitting.Product\n",
+   "new": "import Causal.Model.NoSplitting.Sector\nimport Causal.Model.NoSplitting.Product\n"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "old": "(`CausalScaffold.NoSplitting.Sector`)",
+   "new": "(`Causal.Model.NoSplitting.Sector`)"
+  }
+ ],
+ "moves": [
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/NoSplitting/Retract.lean",
+   "to": "lean-causal/Causal/Retract.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/NoSplitting/Level.lean",
+   "to": "lean-causal/Causal/CauchyLevels.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/NoSplitting/Product.lean",
+   "to": "lean-causal/Causal/Model/NoSplitting/Product.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/NoSplitting/Sector.lean",
+   "to": "lean-causal/Causal/Model/NoSplitting/Sector.lean"
+  },
+  {
+   "from": "lean-causal/scaffold/CausalScaffold/NoSplitting.lean",
+   "to": "lean-causal/Causal/Model/NoSplitting.lean"
+  }
+ ],
+ "where_they_go": "Retract and CauchyLevels at the root of Causal (layer 1). The example in Causal/Model, not Causal/Remarks: it rests on the static model and is not a remark on singular manifolds. The namespaces do not change.",
+ "new_files": [
+  {
+   "file": "lean-causal/Causal/Model/StaticRetract.lean",
+   "content": "import Causal.Retract\nimport Causal.Model.StaticCauchy\n\n/-!\n# The static spacetime of a non-expanding retract\n\nAn instance of `Causal.Retract` with no corner, beside `Causal.Model.NoSplitting.Sector`. Target `T-abs-no-splitting`, written by its audit.\nNo label of ETT is certified by this file.\n\n`X` is a geodesic space, and `r : X → Y` retracts it on `j : Y → X` with `d(j(r x), j(r x')) ≤ d(x, x')`. Then `ℝ × X` retracts on `ℝ × Y` in the\nsense of `Causality.IsRetraction` (`staticCausality.isRetraction_prodMap`). For the half-line `[0, +∞[ ⊂ ℝ`, folded by `x ↦ |x|`: a\nhalf-plane with its time-like edge is globally hyperbolic (`staticCausality.isRetraction_halfPlane`, `staticCausality.globallyHyperbolic_halfPlane`).\n\nThe condition on `r` is needed for a map of this form: if `r` moves two points apart, a light ray between them is sent to a signal faster\nthan light.\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n-/\n\nnamespace Causal\n\nopen Set TopologicalSpace Topology\n\nuniverse u v\n\nnamespace staticCausality\n\nvariable {X : Type u} [MetricSpace X] [GeodesicSpace X] {Y : Type v} [TopologicalSpace Y]\n\n/-- **`ℝ × X` retracts on `ℝ × Y`** if `X` retracts on `Y` by a map which does not increase the distances. -/\ntheorem isRetraction_prodMap (j : C(Y, X)) (r : C(X, Y)) (hj : ∀ y, r (j y) = y) (hr : ∀ x x', dist (j (r x)) (j (r x')) ≤ dist x x') :\n    (staticCausality X).IsRetraction ((ContinuousMap.id ℝ).prodMap j) ((ContinuousMap.id ℝ).prodMap r) := by\n  have hc : ∀ {W : Opens (ℝ × Y)} {L : ℝ} {γ : ℝ → X} {a b : ℝ},\n      StaticCurve L ((W.comap ((ContinuousMap.id ℝ).prodMap r) : Opens (ℝ × X)) : Set (ℝ × X)) γ a b →\n      StaticCurve L ((W.comap ((ContinuousMap.id ℝ).prodMap r) : Opens (ℝ × X)) : Set (ℝ × X)) (fun t => j (r (γ t))) a b := by\n    intro W L γ a b hγ\n    refine ⟨fun τ hτ τ' hτ' => (hr _ _).trans (hγ.lip τ hτ τ' hτ'), fun τ hτ => ?_⟩\n    have h : (τ, r (γ τ)) ∈ W := hγ.mem τ hτ\n    change (τ, r (j (r (γ τ)))) ∈ W\n    rwa [hj]\n  refine ⟨fun x => Prod.ext rfl (hj x.2), fun W p q ⟨h1, γ, hp, hq, hγ⟩ => ?_, fun W p q ⟨h1, L, hL, γ, hp, hq, hγ⟩ => ?_⟩\n  · exact ⟨h1, _, congrArg (fun x => j (r x)) hp, congrArg (fun x => j (r x)) hq, hc hγ⟩\n  · exact ⟨h1, L, hL, _, congrArg (fun x => j (r x)) hp, congrArg (fun x => j (r x)) hq, hc hγ⟩\n\n/-- The plane folded on a half-plane. -/\ntheorem isRetraction_halfPlane : (staticCausality ℝ).IsRetraction ((ContinuousMap.id ℝ).prodMap ⟨((↑) : Ici (0 : ℝ) → ℝ), continuous_subtype_val⟩)\n    ((ContinuousMap.id ℝ).prodMap ⟨fun x : ℝ => (⟨|x|, abs_nonneg x⟩ : Ici (0 : ℝ)), by fun_prop⟩) :=\n  isRetraction_prodMap _ _ (fun y => Subtype.ext (abs_of_nonneg y.2)) fun x x' => by\n    change dist |x| |x'| ≤ dist x x'\n    rw [Real.dist_eq, Real.dist_eq]\n    exact abs_abs_sub_abs_le_abs_sub x x'\n\n/-- A half-plane with its time-like edge is globally hyperbolic. -/\ntheorem globallyHyperbolic_halfPlane : isRetraction_halfPlane.causality.GloballyHyperbolic :=\n  isRetraction_halfPlane.globallyHyperbolic globallyHyperbolic\n\nend staticCausality\n\nend Causal\n"
+  }
+ ],
+ "root_imports": [
+  "Causal.CauchyLevels",
+  "Causal.Retract",
+  "Causal.Model.NoSplitting",
+  "Causal.Model.StaticRetract"
+ ],
+ "deletes": [
+  "lean-causal/campaign/T-abs-no-splitting/Probe.lean"
+ ],
+ "ladder_edits": [],
+ "ladder_note": "None: « has a causal flow » and « splits » are not nodes.",
+ "readme_row": "| `Causal.Retract`, `Causal.CauchyLevels`, `Causal.Model.NoSplitting`, `.NoSplitting.Sector`, `.NoSplitting.Product`, `Causal.Model.StaticRetract` | — | ETT programme, layer 1 and an example (T-abs-no-splitting), for the lecture notes: the causality of a retract (`Causality.IsRetraction`), and what passes to it, admissible measures included; every level of a strict Cauchy time function is a Cauchy surface; a time-like line which opens into a sector satisfies all the hypotheses of Geroch's theorem, has two Cauchy surfaces not homeomorphic, no causal flow, and is no product `S × ℝ` (`NoSplitting.exists_not_split`); cites, unmarked: `theo:geroch`; 2026-12-30 |",
+ "roadmap_notes": [
+  {
+   "target": "T-abs-no-splitting",
+   "note": "Done at graduation. All that the block asks is proved: the hypotheses of Geroch, measures included; two Cauchy surfaces not homeomorphic; no causal flow, for the definition of the notes too; every level of a strict Cauchy time function is a Cauchy surface (it was in the library, above the flat models). Left: is there a globally hyperbolic topological manifold with a clock and no causal flow?"
+  }
+ ],
+ "chapter4": {
+  "note": "Insert after the graduation: \\lean asks strict names. The example is six lines of text and a figure. The two last entries are proposals: the levels of the clock in the names of thm:geroch, whose statement says « each of its levels » while its names give the level 0 only; and one sentence which sends the reader of the theorem to the example. Numbering: the example is 4.12, no other number changes.",
+  "insertions": [
+   {
+    "action": "insert_after",
+    "file": "lectures/ett/04-geroch.tex",
+    "anchor": "For $\\norm e=1$, the light-like line $r\\mapsto(r,(r-1)e)$ meets it at $(1,0)$ and at $(2,e)$.\n\\end{illustration}\n",
+    "text": "\n\\begin{illustration}[A time-like line which opens into a sector]{Theorem \\ref{thm:splitting} needs the flow: the hypotheses of Theorem \\ref{thm:geroch} do not give a product.}\\label{ex:no-splitting}\\lean{Causal.NoSplitting.exists_not_split}\nLet $M=\\{(t,x)\\in\\R^2:2\\abs x\\leq\\max(t,0)\\}$, with the relations of $\\Mink1$, for the curves drawn in $M$. The hypotheses of Theorem \\ref{thm:geroch} hold, with one measure for both sides, and $t$ is a strict Cauchy time function. The Cauchy surface $\\{t=-1\\}$ is a point, and $\\{t=1\\}$ is a segment. By Theorem \\ref{thm:splitting} (2), $M$ has no causal flow. Nor is it\nhomeomorphic to a product $S\\times\\R$: the point $(-1,0)$ cuts $M$, and a point cuts $S\\times\\R$ only if $S$ is a point; but $M$ is not a line.\n\\begin{lecfigure}\n\\begin{tikzpicture}[scale=0.9]\n\\fill[blue!10] (0,0)--(-1.1,2.2)--(1.1,2.2)--cycle;\n\\draw[thick] (0,-1.7)--(0,0) (-1.1,2.2)--(0,0)--(1.1,2.2);\n\\draw[line width=1.8pt,red!70!black] (-0.6,1.2)--(0.6,1.2) node[right=3pt]{$\\{t=1\\}$, a segment};\n\\fill[red!70!black] (0,-1.2) circle(2.2pt) node[right=3pt]{$\\{t=-1\\}$, a point};\n\\draw[-{Stealth},gray] (-2.4,-1.7)--(-2.4,2.2) node[left]{$t$};\n\\end{tikzpicture}\n\\end{lecfigure}\n\\end{illustration}\n"
+   },
+   {
+    "action": "insert_after",
+    "file": "lectures/ett/04-geroch.tex",
+    "anchor": "generality; it needs neither global hyperbolicity nor strong causality.\n",
+    "text": "\\item \\emph{A spacetime which does not split} (l.\\,1313--1316). Your claim is true, but the example, two copies of the line glued along the negative half-line, does not satisfy the hypotheses. If one glues along $]-\\infty,0[$, the space is not Hausdorff. If one glues along $]-\\infty,0]$, the point $0$ is inside no interval, so the space is not tarentin, whatever $\\ll$ is. Example \\ref{ex:no-splitting} satisfies them all, and is proved in Lean; it can take the place of the printed one.\n"
+   }
+  ],
+  "replacements": [
+   {
+    "action": "replace",
+    "file": "lectures/ett/04-geroch.tex",
+    "old": "Causal.Causality.IsCauchyTimeFunction.isCauchySurface, Causal.Causality.Inextensible.reparam}",
+    "new": "Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level, Causal.Causality.isCauchySurface_gerochTime_level, Causal.Causality.Inextensible.reparam}"
+   },
+   {
+    "action": "replace",
+    "file": "lectures/ett/04-geroch.tex",
+    "old": "The hypothesis on $S$ holds for the levels of Theorem \\ref{thm:geroch}, and for every Cauchy surface if $M$ is tarentin, by Theorem \\ref{thm:cauchy-closed}. ",
+    "new": "The hypothesis on $S$ holds for the levels of Theorem \\ref{thm:geroch}, and for every Cauchy surface if $M$ is tarentin, by Theorem \\ref{thm:cauchy-closed}. The flow cannot be omitted (Example \\ref{ex:no-splitting}). "
+   }
+  ]
+ }
+}

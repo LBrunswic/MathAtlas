@@ -236,6 +236,10 @@ import Causal.CurveComponents
 import Causal.DependenceDomain
 import Causal.ErsUniqueness
 import Causal.LocalHypotheses
+import Causal.CauchyLevels
+import Causal.Retract
+import Causal.Model.NoSplitting
+import Causal.Model.StaticRetract
 import Causal.CausalIsoInvariance
 import Causal.Model.EAlphaCauchy
 import Causal.Model.StaticCauchy
