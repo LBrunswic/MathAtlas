@@ -1,8 +1,8 @@
 # *Causality without a metric*: spine, plan and state
 
 **The story** (general introduction). Three reasons, given by the author on 2026-12-30: (S) separate the causal arguments from the geometric
-ones; (B) theorems which are not brittle: conformal and projective spacetimes, particles, low regularity, non-linear waves; (L) constructions by
-gluing, fibred coproducts, quotients, which need properties that can be localised.
+ones; (B) theorems which are not brittle: conformal and projective spacetimes, particles, low regularity, non-linear waves; (L) constructions: from pieces
+(gluing, fibred coproducts, quotients), which need properties that can be localised, and by adding points (branched coverings, BTZ-extensions, boundaries and completions).
 
 **The hierarchy.** What follows is the *spine*: the structural points of each chapter, in order, with the label they have in the text. Writing
 starts from it. A point is there because something later collapses without it (last column). Everything else is a tool or an example.
@@ -63,8 +63,19 @@ Examples: why one side at a time (a line without chronological past); the light-
 ### 8. Flat spacetimes with particles (L, B)
 `def:singular` , `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
 
-### 9. BTZ extensions (S)
-`def:btz-extension`, `thm:btz-max` (a point is its chronological future), `thm:three-steps` (Cauchy, then BTZ, then Cauchy).
+### 9. Adding points: branched coverings, boundaries, BTZ extensions (L, S)
+The author, 2026-12-30: branched coverings of (G,X)-manifolds, the BTZ-extension, the Penrose boundary, completions (of Dedekind's kind; the boundaries of Sánchez
+for semi-metrics) are constructions too. They add points, and the question is what the relations are there. Two answers, two structural points.
+| label | point | Lean |
+|---|---|---|
+| `def:closure`, `thm:closure` | *by continuity*: near a closed set S, ≤ is the limit of ≤ outside S; then it is determined by what is outside S (the author's criterion, DEC-341) | `Causal.SingularClosure*` |
+| `thm:branched` | the causality of a branched covering: the one of its (G,X_A)-structure, and it is given by the criterion | `SingularTwoLines` is a case; the general statement to be proved |
+| `def:ideal` | *by its future*: a new point is the set of the events in its chronological future (Geroch, Kronheimer, Penrose) | to be written |
+| `def:btz-extension`, `thm:btz-max` | the maximal BTZ-extension is a completion of this kind, and has no arbitrary choice | `SingularBTZExists` |
+| `thm:three-steps` | Cauchy, then BTZ, then Cauchy | `SingularComponents` |
+Examples: the Penrose boundary of Minkowski space and the regular domains (`Causal.Flat.Penrose`); order completions: compact intervals and Dedekind completeness of maximal
+chains (`Causal.ChainsOrder`), after Minguzzi 2608.03476 for smooth spacetimes. Research, not in Lean: is the past or future completion of a topological spacetime a topological spacetime,
+and are the points of the maximal BTZ-extension exactly some of its ideal points?
 
 ### 10. Non-linear waves: two causalities on one open set (B)
 `def:nested` (one propagation slower than another), `thm:agree` (two developments whose common domain is connected agree on it), `thm:connected` (slower propagation makes the common domain connected). After Eperon, Reall and Sbierski.
