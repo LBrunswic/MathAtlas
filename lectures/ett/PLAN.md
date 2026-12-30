@@ -1,24 +1,79 @@
-# *Causality without a metric*: plan and state
+# *Causality without a metric*: spine, plan and state
 
-The course follows ETT and goes on to the author's results on singular flat spacetimes. The questions which are open are asked
-in the chapter where their mathematics is explained (last column), at its end, in a paragraph for the author.
+**The story** (general introduction). Three reasons, given by the author on 2026-12-30: (S) separate the causal arguments from the geometric
+ones; (B) theorems which are not brittle: conformal and projective spacetimes, particles, low regularity, non-linear waves; (L) constructions by
+gluing, fibred coproducts, quotients, which need properties that can be localised.
 
-| ch. | title | content | source | state | questions |
-|---|---|---|---|---|---|
-| | Preamble | why two relations; what is not in the course; conventions | | written | |
-| 1 | Relations of causality | Minkowski space open set by open set; the axioms; gluing; Galileo and the bell; push-up, causal plainness, their local nature; bubbles | ETT 2.1-2.2 | written, audited | 195, 196, 197, 155 (and 108); 199 for `rem:pas_plat` |
-| 2 | Curves | causal curves without velocity; arc-connected spacetimes; inextensible curves and limits; manifolds locally modelled on a space, their causality | ETT 2.1-2.2 | | 200, 206 |
-| 3 | Order and topology | causal, strongly causal, tarentin spacetimes; the topology of Alexandrov; the ladder and its counter-examples | ETT 2.3, `programme/ladder.toml` | | 136, 198, 201 |
-| 4 | Volumes and clocks | the futures which are reached continuously; admissible measures; time functions | ETT 2.4 | | 199, 201, 205 |
-| 5 | The theorem of Geroch | compact intervals; Cauchy surfaces; the equivalence; the splitting | ETT 2.5 | | 202, 209 |
-| 6 | Cone fields | closed cone fields, stability, smooth clocks and smooth splitting (after Fathi, Siconolfi, Bernard, Suhr); continuous metrics, the bubble of Chapter 1 | layer of DEC-343 | | 180, 217 |
-| 7 | The flat models | cones of angle α; the extreme BTZ line; their causality, points without chronological past | ETT 3.1 | | 199 (the definition on E₀) |
-| 8 | Singular flat spacetimes | gluing of models; good singularities; the theorem of Geroch, smooth clocks across the lines; the example with two kinds of lines | ETT 3.2-3.5 | | 210, 218 |
-| 9 | Maximal Cauchy extensions | common sub-extensions, corresponding points, gluing; the theorem of Choquet-Bruhat and Geroch by the inductive limit | ETT 4 | | 207, 219 |
-| 10 | BTZ extensions | points as chronological futures; the maximal BTZ-extension; Cauchy, then BTZ, then Cauchy | arXiv 1605.05530, 2108.12631 | | 202 |
+**The hierarchy.** What follows is the *spine*: the structural points of each chapter, in order, with the label they have in the text. Writing
+starts from it. A point is there because something later collapses without it (last column). Everything else is a tool or an example.
 
-## State of the audits
+## Part I. The theory: no metric, no model
 
-| ch. | auditor's report | verdict |
+### 1. Causalities (L) — `01-causalities.tex`, written
+| label | point | used by |
 |---|---|---|
-| 1 | `lectures/ett/audit/01.json` | minor: no false statement; 17 corrections applied, the proof of 1.10 for α < 1 added after it. Read by another auditor, `audit/01b.json`: minor, 10 corrections applied. To do: one Lean theorem for Corollary 1.9 |
+| `def:causality`, `def:spacetime` | two relations on each open set, four axioms | everything |
+| `thm:gluing`, `cor:transport` | causalities glue; coverings, quotients, (G,X)-manifolds have one | 5, 7, 8 |
+| `def:pushup`, `def:plain`, `thm:local` | the two relations together; it is local | 3, 5, 9 |
+
+### 2. Curves, and the global hypotheses (S)
+| label | point | used by |
+|---|---|---|
+| `def:curve`, `def:arc` | a causal curve is a continuous map which is locally increasing; *arc-connected*: the relations are given by curves | 3, 4 |
+| `thm:arc-local` | arc-connectedness is local, by gluing | 6, 7 |
+| `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4, 5 |
+| `def:tarentin` | each point is inside small intervals (local) | 3, 4 |
+| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, small causally convex neighbourhoods exist, no curve stays in a compact set | 4, 5 |
+| `def:inextensible`, `thm:extend` | inextensible curves; every curve extends to one (points closed, countable basis) | 4 |
+| `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve; it is acausal, and cuts M into past and future | 4, 5 |
+Examples: the ladder of conditions, one counter-example for each step that fails (Galileo; the half-plane; Misner's cone).
+
+### 3. Clocks (S)
+| label | point | used by |
+|---|---|---|
+| `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and the causality is plain | 4, 8 |
+| `def:admissible` | a measure for which the boundaries of pasts are negligible: *one-sided* | 4 |
+| `thm:volume` | the volume of the past is a continuous function, strictly increasing along ≤ | 4 |
+Examples: why one side at a time (a line without chronological past); the light-like line.
+
+### 4. The theorem of Geroch (S, B)
+| label | point | used by |
+|---|---|---|
+| `thm:geroch` | globally hyperbolic ⟹ a Cauchy time function ⟹ a Cauchy surface | 5, 6, 8 |
+| `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | 8 (proved, in the scaffold: OQ-202) |
+| `thm:splitting` | a flow along causal curves and a Cauchy surface S: M ≃ S × ℝ | 6, 8 |
+
+### 5. Maximal Cauchy extensions (S, L)
+| label | point | used by |
+|---|---|---|
+| `def:cauchy-extension` | Cauchy extensions of M₀; *maximal*: every other one embeds in it, in one way | 8, 9 |
+| `def:rigid`, `def:restart` | the two local properties: isomorphisms are determined by an open set; an extension continues at a corresponding boundary point | 8 |
+| `thm:pushout` | two extensions glued along their greatest common part: a spacetime, Hausdorff | next |
+| `thm:cbg` | there is one maximal Cauchy extension: the limit of all | 8, 9 |
+
+## Part II. Where the theory is used
+
+### 6. Cone fields and continuous metrics (B)
+`thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
+`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`; the bubble of Chapter 1, with its proof (reserve: `parts/`).
+
+### 7. The flat models (L)
+`prop:minkowski` (the axioms, push-up, plainness for Minkowski space; reserve: `parts/`), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past).
+
+### 8. Flat spacetimes with particles (L, B)
+`def:singular` , `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
+
+### 9. BTZ extensions (S)
+`def:btz-extension`, `thm:btz-max` (a point is its chronological future), `thm:three-steps` (Cauchy, then BTZ, then Cauchy).
+
+### 10. Non-linear waves: two causalities on one open set (B)
+`def:nested` (one propagation slower than another), `thm:agree` (two developments whose common domain is connected agree on it), `thm:connected` (slower propagation makes the common domain connected). After Eperon, Reall and Sbierski.
+
+## Questions to the author, by chapter
+1: 195, 196, 197, 155 (108), 199 (BTZ points). 2: 200, 201, 136, 198. 3: 199, 205. 4: 202, 209. 5: 207, 219. 6: 180, 217. 7: 199 (the definition on E₀). 8: 210, 218. 9: 202.
+
+## State
+| ch. | text | audit |
+|---|---|---|
+| intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | first version: `audit/01.json`, `audit/01b.json`; the present one: to do. Lean of `cor:transport` (2) and (3): target T-abs-transport-of-causality |
+| 2-10 | | |

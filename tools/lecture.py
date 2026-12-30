@@ -11,6 +11,9 @@ What it refuses:
   - a \\scaffold name declared nowhere, or already strict, or a question which is not OPEN;
   - a \\question{OQ-n} which is not OPEN in registers/DECISIONS.md: an answered question leaves the notes;
   - an exercise without a solution, a solution without its exercise;
+  - a hierarchy which does not hold (first rule of STYLE.md): the statement or the proof of anything but an illustration
+    which refers to an illustration or an exercise; a structural point which no later statement or proof refers to, and
+    which lecture.toml announces neither in [later] (label = the chapter which uses it) nor in `goals`;
   - a run of twelve words shared with papers/<paper>/legacy/orig (tools/no_legacy_prose.py).
 It does not judge that the Lean says what the notes say: an auditor does, statement by statement.
 """
@@ -21,7 +24,7 @@ sys.path.insert(0, os.path.join(HUB, "tools"))
 import ledger            # declared_names, strip_lean_comments
 import no_legacy_prose   # normalise, shingles
 
-STATEMENTS = ("theorem", "proposition", "lemma", "corollary")
+STATEMENTS = ("theorem", "proposition", "lemma", "corollary", "illustration")   # these name their Lean
 STRICT = {"lean-causal": "Causal", "lean-lorentz": "Lorentz"}
 SCAFFOLD = {"lean-causal": "scaffold/CausalScaffold", "lean-lorentz": "scaffold/LorentzScaffold"}
 
@@ -81,6 +84,53 @@ def statements(files):
             yield f, t[:m.start()].count("\n") + 1, m.group(1), lab.group(1) if lab else None, m.group(2)
 
 
+REF = re.compile(r"\\(?:ref|eqref)\{([^}]*)\}")
+BLOCK = re.compile(r"\\begin\{(definition|%s|exercise|proof)\}(.*?)\\end\{\1\}" % "|".join(STATEMENTS), re.S)
+
+
+def hierarchy(files, conf):
+    """The test « can this point be removed? », on the references."""
+    bad, low, structural, used, blocks, terms = [], set(), {}, set(), [], {}
+    for f, t in files:
+        inside = [(m.start(), m.end()) for m in re.finditer(r"\\begin\{structural\}.*?\\end\{structural\}", t, re.S)]
+        last = None
+        for m in BLOCK.finditer(t):
+            lab = re.search(r"\\label\{([^}]*)\}", m.group(2))
+            lab = lab.group(1) if lab else None
+            env = m.group(1)
+            if env in ("illustration", "exercise"):
+                low.add(lab)
+            elif env != "proof" and any(a < m.start() < b for a, b in inside):
+                structural[lab] = f
+                d = re.search(r"\\defn(?:\[[^\]]*\])?\{([^}]*)\}", m.group(2))
+                if env == "definition" and d:
+                    terms[lab] = d.group(1)
+            owner = last if env == "proof" else (env, lab)
+            blocks.append((f, owner, m.group(2)))
+            if env != "proof":
+                last = owner
+    for f, (env, lab), body in blocks:
+        for x in REF.findall(body):
+            if env not in ("illustration", "exercise"):
+                if x in low:
+                    bad.append("%s: %s %s rests on %s, an example or an exercise" % (f, env, lab, x))
+                if x != lab:
+                    used.add(x)
+            for x, w in terms.items():       # a definition is used through the word it defines
+                if x != lab and w.lower() in body.lower():
+                    used.add(x)
+    later, goals = conf.get("later", {}), conf.get("goals", [])
+    for lab, f in structural.items():
+        if lab not in used and lab not in later and lab not in goals:
+            bad.append("%s: %s is said structural, and nothing rests on it: say in lecture.toml where it is used" % (f, lab))
+    for lab in list(later) + list(goals):
+        if lab not in structural:
+            bad.append("lecture.toml: %s is not a structural point of the notes" % lab)
+    if not structural:
+        bad.append("no structural point in the notes")
+    return bad
+
+
 def names_of(body, mac="lean"):
     k = 1 if mac == "lean" else 2
     return [(n.strip(), a) for a in macro(body, mac, k) for n in a[0].split(",") if n.strip()]
@@ -123,6 +173,7 @@ def main(argv):
                 bad.append("%s: no scaffold file declares %s" % (where, n))
             if oq.get(a[1]) != "OPEN":
                 bad.append("%s: %s is not an open question" % (where, a[1]))
+    bad += hierarchy(files, conf)
     for f, t in files:
         for (q,) in macro(t, "question", 1):
             if oq.get(q) != "OPEN":

@@ -10,7 +10,7 @@ class Lecture(unittest.TestCase):
             for p in glob.glob(os.path.join(HUB, "lectures/ett/*.tex")) + [os.path.join(HUB, "lectures/ett/lecture.toml")]:
                 shutil.copy(p, d)
             if old is not None:
-                p = os.path.join(d, "01-causal-spaces.tex")
+                p = os.path.join(d, "01-causalities.tex")
                 s = open(p, encoding="utf-8").read()
                 self.assertIn(old, s)
                 open(p, "w", encoding="utf-8").write(s.replace(old, new, 1))
@@ -48,7 +48,16 @@ class Lecture(unittest.TestCase):
     def test_legacy_prose(self):
         words = ("We propose a notion of topological spacetime a second countable Hausdorff space endowed with a sheaf "
                  "of pairs of relations")
-        self.refused("shares", r"\subsection{Examples}", words + "\n" + r"\subsection{Examples}")
+        self.refused("shares", r"\subsection{Exercises}", words + "\n" + r"\subsection{Exercises}")
+
+    def test_structure_resting_on_an_example(self):
+        self.refused("rests on ex:mink", r"\begin{theorem}[Gluing of causalities]\label{thm:gluing}",
+                     r"\begin{theorem}[Gluing of causalities]\label{thm:gluing} (See \ref{ex:mink}.)")
+
+    def test_structural_point_used_nowhere(self):
+        self.refused("nothing rests on it", r"\begin{proposition}\label{prop:plain-pushup}",
+                     "\\begin{structural}\n\\begin{definition}\\label{def:idle}A \\defn{quux}.\\end{definition}\n\\end{structural}\n"
+                     r"\begin{proposition}\label{prop:plain-pushup}")
 
 
 if __name__ == "__main__":

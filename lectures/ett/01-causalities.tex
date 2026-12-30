@@ -1,0 +1,253 @@
+\section{Causalities}\label{ch:causalities}
+
+\begin{spine}{What do we have to know of the relation « $x$ can act on $y$ », so that causal arguments are possible, and can be checked on small open sets?}
+\item A \emph{causality} is two relations on each open set, with four axioms (Definition \ref{def:causality}). The fourth one, \emph{gluing}, says that a relation can be cut into small ones.
+\item Causalities can be glued (Theorem \ref{thm:gluing}). Hence coverings, quotients, and the manifolds modelled on a homogeneous space have one, and only one (Corollary \ref{cor:transport}).
+\item Two properties say how $\leq$ and $\ll$ go together, \emph{push-up} and \emph{causal plainness} (Definitions \ref{def:pushup} and \ref{def:plain}). They are not axioms. They are local (Theorem \ref{thm:local}).
+\end{spine}
+
+\noindent This chapter is the basis of the third reason of the introduction: everything in it is about passing from small open sets to large ones. References: \cite{KP} for relations taken as primitive, \cite{CG} for what a metric which is only continuous may do.
+
+\subsection{The axioms}\label{sec:axioms}
+
+\begin{structural}
+\begin{definition}[Causality]\label{def:causality}
+Let $M$ be a topological space. A \defn{causality} on $M$ is the data, for each open set $U$ of $M$, of two relations $\leq_U$ and $\ll_U$ on $U$, such that for every open set $U$:
+\begin{itemize}
+\item \textbf{(order)} $\leq_U$ is reflexive and transitive, $\ll_U$ is transitive, and $x\ll_Uy$ implies $x\leq_Uy$;
+\item \textbf{(openness)} for every $x\in U$, the sets $\{y:x\ll_Uy\}$ and $\{y:y\ll_Ux\}$ are open;
+\item \textbf{(monotonicity)} if $V\subset U$ is open, $x\leq_Vy$ implies $x\leq_Uy$, and $x\ll_Vy$ implies $x\ll_Uy$;
+\item \textbf{(gluing)} if $(O_i)_{i\in I}$ is a cover of $U$ by open sets, and if $x\leq_Uy$, there is a chain from $x$ to $y$ whose steps are of the form $z\leq_{U\cap O_i}z'$, with $i\in I$. The same holds for $\ll$.
+\end{itemize}
+\end{definition}
+\begin{definition}[Topological spacetime]\label{def:spacetime}
+A \defn{topological spacetime} is a Hausdorff space with a countable basis of open sets, endowed with a causality.
+\end{definition}
+\end{structural}
+
+We read $x\leq_Uy$ as « $x$ can act on $y$ inside $U$ », and $x\ll_Uy$ as « $x$ can act on $y$ inside $U$, slower than light ». There is one relation for each open set because a signal may have to leave $U$ to go from $x$ to $y$, although both are in $U$ (Example \ref{ex:mink}). The relation $\ll$ is
+not asked to be reflexive, and usually is not.
+
+The first three axioms are what everybody would write. \emph{The fourth one makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover.\footnote{To an open set $U$ is associated the set $U$ with its two relations. The axiom says that this functor sends a
+union of open sets to the colimit of the pieces, in the category of sets with two such relations: a causality is a cosheaf.}
+
+\medskip
+\noindent\textbf{Notation.} For $A\subset U$, the \defn[future!causal]{causal future} and the \defn[future!chronological]{chronological future} of $A$ in $U$ are
+$$\Jp U(A)=\{y\in U:\exists\,x\in A,\ x\leq_Uy\},\qquad \Ip U(A)=\{y\in U:\exists\,x\in A,\ x\ll_Uy\},$$
+and $\Jm U(A)$, $\Ii U(A)$ are the \defn[past]{pasts}. We omit $U$ when $U=M$, and braces for a point. The set $\Ip U(A)$ is open, as a union of open sets, and contained in $\Jp U(A)$.
+
+An \defn[isomorphism of causalities]{isomorphism} is a homeomorphism which preserves the relations of all the open sets, in both directions. If $W$ is an open set of $M$, the relations of the open sets contained in $W$ form the \emph{induced} causality of $W$. The opposite relations also form a causality: by \defn{time reversal}, a statement on the
+future gives a statement on the past, and we shall prove only one of the two.
+
+\subsection{Gluing}\label{sec:gluing}
+
+A causality is determined by what it is in small open sets.
+
+\begin{proposition}\label{prop:local-determined}\lean{Causal.eq_of_agreeOn_locally}
+Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets. Two causalities on $M$ which induce the same causality on each $O_i$ are equal.
+\end{proposition}
+\begin{proof} Let $\leq$ and $\leq'$ be their first relations, and $x\leq_Uy$. By gluing there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$. Since $U\cap O_i\subset O_i$, these are also steps $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and
+$x\leq'_Uy$ by transitivity. The same proof works for $\ll$.
+\end{proof}
+
+Conversely, it can be constructed from small open sets.
+
+\begin{structural}
+\begin{theorem}[Gluing of causalities]\label{thm:gluing}\lean{Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}
+Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets and, for each $i$, let $\mathscr C_i$ be a causality on $O_i$. Assume that $\mathscr C_i$ and $\mathscr C_j$ induce the same causality on $O_i\cap O_j$, for all $i,j$. Then there is one and only one causality on $M$ which induces $\mathscr C_i$ on
+$O_i$ for every $i$.
+\end{theorem}
+\end{structural}
+\begin{proof} Uniqueness is Proposition \ref{prop:local-determined}. Let $\leq^i$, $\ll^i$ be the relations of $\mathscr C_i$. The gluing axiom leaves no choice: we write $x\leq_Uy$ if there is a chain from $x$ to $y$ with steps $z\leq^i_{U\cap O_i}z'$, $i\in I$, and we define $\ll_U$ in the same way.
+
+\emph{Order, monotonicity.} Chains can be put end to end; each point of $U$ is in some $O_i$, which gives reflexivity. The other properties hold for the steps, hence for the chains.
+
+\emph{Openness.} Let $x\ll_Uy$, and let $z\ll^i_{U\cap O_i}y$ be the last step of a chain. Then $x\ll_Uy'$ for all $y'$ in the open set $\{y':z\ll^i_{U\cap O_i}y'\}$, which contains $y$.
+
+\emph{The causality induced on $O_j$ is $\mathscr C_j$.} Let $U\subset O_j$. A relation $x\leq^j_Uy$ is a chain with one step. Conversely, a step $z\leq^i_{U\cap O_i}z'$ takes place in $O_i\cap O_j$, where $\mathscr C_i$ and $\mathscr C_j$ agree. So $z\leq^j_{U\cap O_i}z'$, hence $z\leq^j_Uz'$, and a chain from $x$ to $y$ gives
+$x\leq^j_Uy$. The same holds for $\ll$.
+
+\emph{Gluing.} Let $(W_a)_{a\in A}$ be a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$ and the cover of $U\cap O_i$ by the $W_a\cap O_i$ gives a chain with steps $w\leq^i_{U\cap O_i\cap W_a}w'$, and these are relations $w\leq_{U\cap W_a}w'$. The same holds for $\ll$.
+\end{proof}
+
+The constructions of the introduction are now immediate. Let $X$ be a topological space and $G$ a group acting on it by homeomorphisms. A \defn[manifold!(G,X)@$(G,X)$-]{$(G,X)$-manifold} is a topological space $M$ with an atlas of charts, homeomorphisms from open sets of $M$ onto open sets of $X$, whose changes of charts coincide near each point with an element of $G$.
+
+\begin{structural}
+\begin{corollary}[Transport]\label{cor:transport}\lean{Causal.existsUnique_gluedCausality_localIsomorphism, Causal.existsUnique_gluedCausality_GX}
+\begin{assertions}
+\item \emph{(Coverings)} Let $\varphi:N\to M$ be a local homeomorphism, and let $M$ have a causality. There is one and only one causality on $N$ for which $\varphi$ is locally an isomorphism.
+\item \emph{(Quotients)} Let $N$ have a causality, and let $\Gamma$ be a group acting on $N$ by isomorphisms, such that each point of $N$ has an open neighbourhood $O$ with $\gamma O\cap O=\varnothing$ for all $\gamma\neq1$. There is one and only one causality on $\Gamma\backslash N$ for which the
+projection is locally an isomorphism.
+\item \emph{(Locally homogeneous spaces)} Let $X$ have a causality, and let $G$ act on $X$ by isomorphisms. On every $(G,X)$-manifold there is one and only one causality for which the charts are isomorphisms onto their images.
+\end{assertions}
+\end{corollary}
+\end{structural}
+\begin{proof} In each case the space is covered by open sets $O$ which are homeomorphic to an open set of a space with a causality: by $\varphi$ in (1), by a section of the projection in (2), by a chart in (3). We give to $O$ the transported causality. Near a point of the intersection of two such open sets, the two homeomorphisms differ by the
+identity in (1), by an element of $\Gamma$ in (2), by an element of $G$ in (3). This is an isomorphism, so the two causalities agree near each point of the intersection, and on the intersection by Proposition \ref{prop:local-determined}. We apply Theorem \ref{thm:gluing}. Uniqueness follows from Proposition \ref{prop:local-determined}.
+\end{proof}
+
+\subsection{How the two relations go together}\label{sec:pushup}
+
+The axioms do not say how $\leq$ and $\ll$ compose. Two properties do. The first is on the relations, the second on the topology.
+
+\begin{structural}
+\begin{definition}[Push-up]\label{def:pushup}
+A causality has the \defn{push-up property} if, for every open set $U$, each of $x\leq_Uy\ll_Uz$ and $x\ll_Uy\leq_Uz$ implies $x\ll_Uz$.
+\end{definition}
+\begin{definition}[Causal plainness]\label{def:plain}
+A causality is \defn[causally plain]{causally plain} if, for every open set $U$ and every $A\subset U$,
+$$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
+\end{definition}
+\end{structural}
+
+Push-up says that a signal which is slower than light on a part of its way can be made slower than light all the way. Plainness says that what can be reached at the speed of light, and not slower, has no interior: the light cones are thin. Both hold for smooth metrics, and are often used without being mentioned. We do not take them as axioms, because
+the spacetimes of the introduction do not all have them (Example \ref{ex:bubble}).
+
+Plainness is the stronger one. The reason is that a chronological relation can be interrupted.
+
+\begin{lemma}[Interpolation]\label{lem:interpolation}\lean{Causal.Causality.interpolatesOn_of_absolutelyMinimalOn}
+Assume that the points of $M$ are closed. If $x\ll_Uz$, there is $w$ with $x\ll_Uw\ll_Uz$.
+\end{lemma}
+\begin{proof} If $x=z$, take $w=x$. Otherwise, $U$ is covered by $M\wo\{x\}$ and $M\wo\{z\}$. In a chain given by the gluing axiom, the first step starts at $x$, so it is in $M\wo\{z\}$, and it ends at a point $w\neq z$. The chain goes on from $w$ to $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:plain-pushup}\lean{Causal.GluedCausality.pushUp_of_causallyPlain}
+Assume that the points of $M$ are closed. A causally plain causality has the push-up property.
+\end{proposition}
+\begin{proof} Let $x\leq_Uy\ll_Uz$, and let $w$ be such that $y\ll_Uw\ll_Uz$. The set $O=\Ip U(y)\cap\Ii U(z)$ is an open neighbourhood of $w$, contained in $\Jp U(x)$. So $w\in\Int\Jp U(x)$, and by plainness there is a point $v\in O$ with $x\ll_Uv$. As $v\ll_Uz$, we have $x\ll_Uz$. The other case follows by time reversal.
+\end{proof}
+
+The converse is false (Example \ref{ex:lines}).
+
+A causality which has been glued is known on small open sets only. The next theorem says that this is enough.
+
+\begin{structural}
+\begin{theorem}[Push-up and plainness are local]\label{thm:local}\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp, Causal.Causality.causallyPlain_iff_forall_plainAround}
+Assume that the points of $M$ are closed.
+\begin{assertions}
+\item If each point of $M$ has an open neighbourhood with the push-up property, then $M$ has the push-up property.
+\item If each point of $M$ has an open neighbourhood which is causally plain, then $M$ is causally plain.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) By time reversal, it suffices to show that $x\ll_Uy\leq_Uz$ implies $x\ll_Uz$. Cutting $y\leq_Uz$ by the gluing axiom, and by induction on the number of steps, we may assume that $y\leq_{U\cap O}z$ where $O$ has the push-up property. Let us cut $x\ll_Uy$ along the cover of $U$ by $O$ and $M\wo\{y\}$. The last step ends at $y$,
+so it is $r\ll_{U\cap O}y$, with $r=x$ or $x\ll_Ur$. The push-up property of $O$ gives $r\ll_{U\cap O}z$, hence $x\ll_Uz$.
+
+(2) By Proposition \ref{prop:plain-pushup} and (1), $M$ has the push-up property. Let $y\in\Int\Jp U(A)$, and let $W$ be a neighbourhood of $y$; we look for a point of $\Ip U(A)$ in $W$. Let $O$ be a causally plain open neighbourhood of $y$. The set $A$ may be far away, so we replace it by $B=\Jp U(A)\cap O$. The open set
+$O\cap\Int\Jp U(A)$ contains $y$ and is contained in $B\subset\Jp{U\cap O}(B)$. As $O$ is causally plain, there are $z\in W$ and $b\in B$ with $b\ll_{U\cap O}z$. There is $a\in A$ with $a\leq_Ub$. By push-up, $a\ll_Uz$.
+\end{proof}
+
+\begin{caution} Not everything is local. A quotient of a spacetime without time loops may have some, although it is the same in small open sets (Exercise \ref{ex:loop}). The absence of loops, and the compactness of the intervals, are the global hypotheses of the theorems to come.
+\end{caution}
+
+\subsection{Examples, and what they show}\label{sec:examples}
+
+\begin{illustration}[Minkowski space]{Why there is one relation for each open set.}\label{ex:mink}\lean{Causal.minkowski, Causal.minkowski_le_top_iff, Causal.minkowski_lt_top_iff, Causal.minkowski_pushUp, Causal.minkowski_causallyPlain}
+On $\Mink n=\R\times\R^n$, let us write $p\leq_Uq$ if a particle can go from $p$ to $q$ in $U$ with a speed at most $1$: there is a $1$-Lipschitz map $x:[a,b]\to\R^n$ whose graph is in $U$ and goes from $p$ to $q$. We write $p\ll_Uq$ if moreover $a<b$ and $x$ is $k$-Lipschitz for some $k<1$. This is a causality; it has the
+push-up property, and it is causally plain (Chapter 7). On the whole space, $(t,x)\leq(t',x')$ means $\norm{x'-x}\leq t'-t$. If a wall is removed, as in the figure, $q$ is still in the cone of $p$, but no signal can go from $p$ to $q$ in what is left.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.85]
+\fill[blue!8] (0,0)--(-1,1)--(1,1)--cycle;
+\draw[dashed,gray] (0,0)--(-2.3,2.3) (0,0)--(2.3,2.3);
+\draw[line width=2.2pt] (-2,1)--(2,1) node[right,font=\small]{wall};
+\fill (0,0) circle(1.6pt) node[below]{$p$}; \fill (0,2) circle(1.6pt) node[above]{$q$};
+\draw[-{Stealth}] (-3,-0.2)--(-3,2.4) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[Two lines]{Push-up does not imply plainness.}\label{ex:lines}\lean{Causal.timelikeLine, Causal.lightlikeLine, Causal.lightlike_pushUp_not_plain}
+On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$. With $x\ll_Uy$ if moreover $x<y$, we obtain the \defn[line!time-like]{time-like line}. With $\ll_U$ empty, we obtain the \defn[line!light-like]{light-like line}: it has the push-up property, and $\Int\Jp{}(0)=\,]0,+\infty[$ while $\Ip{}(0)=\varnothing$. In both, gluing comes from the
+compactness of $[x,y]$.
+\end{illustration}
+
+\begin{illustration}[Galileo's spacetime]{What the gluing axiom forbids.}\label{ex:galileo}\lean{Causal.galileoCurve, Causal.galileoCurve_lt_iff_galileo_of_convex, Causal.galileo_not_glues}
+When speed is not bounded, an event acts on all later events. On $\R\times\R^n$, $n\geq1$, one may think of
+\begin{equation}\label{eq:galileo-wrong}
+(t,x)\ll_U(t',x')\ \text{ if } t<t' \text{ and if the two points are in the same connected component of }U,
+\end{equation}
+and $p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is not a causality. Let us remove a bell from the plane, as in the figure: its top is at the time $1$, and its sides start at the time $0$. What is left is connected, so $p\ll_Uq$. But let us cover $U$ by $\{t>\frac14\}$ and $\{t<\frac12\}$, and let $p$ be at the time $\frac12$ under the bell. A chain from $p$ begins
+in $\{t>\frac14\}$, where the component of $p$ is under the bell; so its next point is under the bell too, later than $\frac12$, and so on. The chain never gets out.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.2]
+\fill[blue!8] (-1,0.25) rectangle (1,1);
+\draw[line width=2.2pt] (-1,0)--(-1,1)--(1,1)--(1,0);
+\draw[gray,dashed] (-2.4,0.25)--(2.4,0.25) node[right,yshift=-3pt]{$t=\frac14$};
+\draw[gray,dashed] (-2.4,0.5)--(2.4,0.5) node[right,yshift=4pt]{$t=\frac12$};
+\fill (0,0.5) circle(1.3pt) node[above]{$p$}; \fill (0,1.6) circle(1.3pt) node[above]{$q$};
+\draw[-{Stealth},thick,red!70!black] (0.06,0.46) .. controls (0.3,-0.75) and (1.7,-0.75) .. (1.6,0.7) .. controls (1.55,1.3) and (0.9,1.65) .. (0.1,1.6);
+\end{tikzpicture}
+\end{lecfigure}
+The axiom also says what to write instead: an influence can be followed step by step. We set $p\ll_Uq$ if there is a continuous curve in $U$ from $p$ to $q$ along which $t$ is strictly increasing. This is a causality, \defn{Galileo's spacetime}. It is given by \eqref{eq:galileo-wrong} when $U$ is convex.
+\end{illustration}
+
+\begin{illustration}[Light cones with an interior]{Continuous metrics may have neither property.}\label{ex:bubble}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff}
+On $\R^2$ with coordinates $(u,x)$, Chruściel and Grant \cite[Example 1.11]{CG} consider, for $0<\alpha<1$,
+$$g=-\bigl(du+(1-\abs u^{\alpha})\,dx\bigr)^2+dx^2,$$
+the future being the side of $\partial_u$. One family of light-like curves is given by the equation $du=\abs u^\alpha dx$, $x$ increasing. It has the solution $u=0$, and one may leave this solution at any $x_0$, by the curve $u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$. So light starting from the origin reaches every point of the open set $B$ of
+the figure: it waits on the axis for the right moment to leave. No point of $B$ can be reached from the origin slower than light. Such a set, open, not empty, contained in $\Jp U(A)$ and disjoint from $\Ip U(A)$, is called a \defn{causal bubble}. This spacetime is not causally plain, and does not have the push-up property. For $\alpha\geq1$ the metric is locally Lipschitz, and it
+has both. (Proof in Chapter 6.)
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.15]
+\fill[blue!10] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6}) -- (4,0) -- cycle;
+\foreach \a in {0.8,1.6,2.4} \draw[blue!60!black] plot[domain=\a:4,samples=30] (\x,{((\x-\a)/2)^2/1.6});
+\draw[thick] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6});
+\draw[thick] (0,0)--(4,0); \draw[-{Stealth}] (4,0)--(4.6,0) node[right]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,2.4) node[left]{$u$};
+\fill (0,0) circle(1.4pt) node[below left]{$0$}; \node at (3.25,0.62){$B$}; \node at (1.6,1.5){$I^{+}(0)$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\subsection{Exercises}\label{sec:exo1}
+
+\begin{exercise}\label{ex:hole} In $\Mink1$, let $V$ be the complement of the wall $\{1\}\times[-\frac12,\frac12]$, and $p=(0,0)$. Determine $\Jp V(p)$, and show that it is not closed in $V$.
+\end{exercise}
+
+\begin{exercise}\label{ex:discrete} Describe all the causalities on a discrete topological space.
+\end{exercise}
+
+\begin{exercise}[A point which has been forgotten]\label{ex:transparent} On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U\cup\{0\}$, and $x\ll_Uy$ mean moreover $x<y$, for $x,y\in U$.
+\begin{assertions}
+\item Show that the axioms of order, openness and monotonicity are satisfied, and the gluing axiom for $U=\R$.
+\item Show that the gluing axiom is not satisfied for $U=\R\wo\{0\}$. Why is this axiom asked for every open set, and not only for $M$?
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[A time loop]\label{ex:loop} Let $M$ be the quotient of $\Mink1$ by the translation $(t,x)\mapsto(t+1,x)$, with the causality of Corollary \ref{cor:transport}. Show that $x\ll y$ for all $x,y\in M$, and that $M$ is causally plain.
+\end{exercise}
+
+\begin{exercise}[Points without a chronological past]\label{ex:nopast} Let $M$ have the push-up property, and let $S=\{x\in M:\Ii{}(x)=\varnothing\}$.
+\begin{assertions}
+\item Show that $\Jm{}(x)\subset S$ for every $x\in S$, and that $S$ is closed.
+\item If $M$ is causally plain and $x\in S$, show that $\Jm{}(x)$ has empty interior.
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:hole} Before the time $1$, $\Jp V(p)$ is $\{\abs x\leq t<1\}$. At the time $1$, a causal curve from $p$ in $V$ can be at any position $s$ with $\frac12<\abs s\leq1$, and then all causal curves are allowed. So $(t,x)$ with $t\geq1$ is in $\Jp V(p)$ if and only if $\abs{x-s}\leq t-1$ for such an $s$, that is $\abs x\leq t$ and
+$\abs x+t>\frac32$. The point $(\frac32,0)$ is not in $\Jp V(p)$, and it is the limit of the points $(\frac32+\varepsilon,0)$, which are.
+
+\solution{ex:discrete} Let us cut a relation $x\leq_Uy$ along the cover of $U$ by its points: each step is $z\leq_{\{w\}}z'$, so $z=z'=w$, and $x=y$. In the same way, $x\ll_Uy$ implies $x=y$ and $x\ll_{\{x\}}x$. Let $S$ be the set of the points $x$ with $x\ll_{\{x\}}x$. By monotonicity, $x\ll_Uy$ if and only if $x=y\in S\cap U$. Conversely each subset $S$
+gives a causality.
+
+\solution{ex:transparent} (1) Order and monotonicity are clear. If $x\ll_Uy$, the set of the $s\geq x$ with $[x,s]\subset U\cup\{0\}$ is an interval which contains a neighbourhood of $y$ in $[x,+\infty[$, since $y\in U$; this gives openness. For $U=\R$, the relations are those of the time-like line, and its steps are steps here.
+
+(2) We have $-1\leq_U1$. Let us cover $U$ by $]-\infty,0[$ and $]0,+\infty[$: a step does not change sign, so there is no chain from $-1$ to $1$. If gluing was asked for $M$ only, an open set of a spacetime would not always be a spacetime.
+
+\solution{ex:loop} Let $x$ and $y$ be the images of $p$ and $q$. For $N$ large, $p\ll q+(N,0)$ in $\Mink1$. Cut this relation into steps in small open sets: their images are relations of $M$, so $x\ll y$. As $M$ is locally isomorphic to $\Mink1$, it is causally plain by Theorem \ref{thm:local}. In particular $x\ll x$, and plainness does not prevent time loops.
+
+\solution{ex:nopast} (1) If $y\leq x$ and $z\ll y$, push-up gives $z\ll x$. If $x\notin S$, there is $z\ll x$, and $\Ip{}(z)$ is an open neighbourhood of $x$ which does not meet $S$. (2) $\Int\Jm{}(x)\subset\overline{\Ii{}(x)}=\varnothing$. In Chapter 7, $S$ will be the line of a particle.
+
+\subsection*{Notes for the author on Chapter 1}
+
+\begin{forauthor} This page is not part of the notes. It says where Chapter 1 differs from Section 2 of your paper, and asks what depends on you.
+\begin{itemize}
+\item \emph{The list of the axioms.} The paper gives them a second time, as a list (a), (b), (c) said to be equivalent to the first form. Gluing is not in the list, nor the openness of $\ll$, which the paper calls a standing assumption just before. May the list be completed as in Definition \ref{def:causality}? (\question{OQ-197})
+\item \emph{The line with a transparent point.} The paper calls it a topological spacetime. With gluing on every open set, as you ruled, it is not one. Here it is Exercise \ref{ex:transparent}, and it shows why gluing is asked for every open set. Is this the role you want for it? (\question{OQ-196})
+\item \emph{Push-up and plainness.} The paper says that they are independent. Plainness implies push-up (Proposition \ref{prop:plain-pushup}). May the paper say so? (\question{OQ-195})
+\item \emph{Galileo's spacetime.} The relations printed in the paper are \eqref{eq:galileo-wrong}, which do not glue. Do you agree to take the curves with increasing time? (\question{OQ-155}, which also answers \question{OQ-108})
+\item \emph{BTZ points.} The paper says that they violate plainness, as the bubbles do. They do not: the causal past of such a point has no interior, so plainness asks nothing there. What fails is that the point is not a limit of its chronological past. A corrected remark is ready; it is one of the five of \question{OQ-199}.
+\item \emph{No decision here:} the paper's theorem on generated causalities assumes a Baire space, and that the boundary of a future has no interior, which is not always so. Theorems \ref{thm:gluing} and \ref{thm:local} need neither.
+\end{itemize}
+\end{forauthor}
