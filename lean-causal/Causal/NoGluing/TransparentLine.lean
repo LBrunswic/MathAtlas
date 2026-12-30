@@ -7,9 +7,9 @@ import Causal.NoGluing.Basic
 
 Programme target `T-abs-gluing-retype` (DEC-167, DEC-172, DEC-308, DEC-309;
 `lean-causal/docs/GLUING-DESIGN.md`, § 4, step 2). ETT-layer imports only, no model, no metric notion.
-Not marked: `cexemple:point_transparent` — `ETT.tex:472`, `rem:minimalite_non_hereditaire` —
-`ETT.tex:485` (unmarked everywhere until the author has read the label on
-precausalities). It restates, for the precausality `transparentLine`, every theorem of
+**`cexemple:point_transparent`** — `ETT.tex:472`: `point_transparent`, in the form of DEC-378 (OQ-196):
+a causality is local, the line is not a topological spacetime, and what the counterexample says is said of a
+precausality. Not marked: `rem:minimalite_non_hereditaire` — `ETT.tex:485` (OQ-206). It restates, for the precausality `transparentLine`, every theorem of
 `Causal.TransparentLine`, `Causal.GluingGeneric.{Basic, Pullback, Generated}`,
 `Causal.GluingCausality` and `Causal.GluingModels.Minimal` on the former causality `Causal.transparentLine`, under the same name.
 

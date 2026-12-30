@@ -19,8 +19,8 @@ under the same full names unless said: `deuxPushup_not_glues`, in `Causal.NoGlui
 `Causal.NoGluing.TransparentLine`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-Also re-read here in the reading of DEC-167, and not marked: `rem:deux_pushup` — `ETT.tex:314`,
-`cexemple:point_transparent` — `ETT.tex:472`.
+Also re-read here in the reading of DEC-167, and not marked here: `rem:deux_pushup` — `ETT.tex:314`,
+`cexemple:point_transparent` — `ETT.tex:472`, marked in `Causal.NoGluing.TransparentLine` (DEC-378).
 Cited: `defi:causalite` — `ETT.tex:237`, `def:topological_space_causality_absolutely` —
 `ETT.tex:397`.
 

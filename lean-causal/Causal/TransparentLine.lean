@@ -14,7 +14,7 @@ under the same full names unless said: `transparentLine`, `transparentLine_le`,
 `Causal.NoGluing.TransparentLine`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-Not marked since the gluing field: `cexemple:point_transparent` — `ETT.tex:472`, whose line is a
+Not marked here since the gluing field, but in `Causal.NoGluing.TransparentLine` (DEC-378): `cexemple:point_transparent` — `ETT.tex:472`, whose line is a
 precausality and no causality (DEC-167); its assertions are proved in `Causal.NoGluing.TransparentLine`.
 `rem:minimalite_non_hereditaire` — `ETT.tex:485`.
 
