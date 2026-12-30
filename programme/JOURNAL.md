@@ -2174,3 +2174,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the course: Chapter 2 is « Curves and completeness », Chapter 4 states Geroch for complete spacetimes; audit lectures/ett/audit/complete.json.
 - closed statements: ett 108 of 136, the others unchanged
 - asked of the author: OQ-202 (smaller now), OQ-225, OQ-218; whether the example by hand may enter Chapter 4
+
+## 2026-12-30 · in session with the author · formal definitions, and causalities as a sheaf
+- the author, on Definition 1.3 of the notes: not formal enough; a core definition may not leave room for interpretation. The rule is now in lectures/STYLE.md (test: could two readers write two different Lean definitions from it?), and every definition of the ten chapters was read by it: 65 notions, 53 rewritten (lectures/ett/audit/definitions.json), read again by a second reader (definitions2.json).
+- the author: the gluing theorem could be formulated as a sheaf property, the initial intent of the thesis. Theorem 1.6: W ↦ the causalities on W is a sheaf; Proposition 1.7: with the first three axioms, gluing is that U ↦ (U, ≤_U, ≪_U) is a cosheaf with values in 𝐂. In Lean in mathlib's words, audited (T-abs-causality-sheaf: Causal.Sheaf, .Sheaf.Cosheaf, .NoGluing.Cosheaf: the line with a transparent point is not a cosheaf).
+- asked of the author: « sheaf » or « cosheaf » in defi:causalite of the paper (it bears on OQ-197)
+- closed statements: ett 108 of 136, the others unchanged
