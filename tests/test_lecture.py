@@ -1,7 +1,16 @@
 """tools/lecture.py refuses each thing it says it refuses."""
-import glob, os, shutil, subprocess, sys, tempfile, unittest
+import glob, os, re, shutil, subprocess, sys, tempfile, unittest
 
 HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def _name():
+    """A Lean name which stands alone in its \\lean, once in Chapter 1: read there, because the notes change."""
+    t = open(os.path.join(HUB, "lectures", "ett", "01-causalities.tex"), encoding="utf-8").read()
+    return next(n for n in re.findall(r"\\lean\{([\w.]+)\}", t) if t.count(n) == 1)
+
+
+NAME = _name()
 
 
 class Lecture(unittest.TestCase):
@@ -28,13 +37,13 @@ class Lecture(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_statement_without_lean(self):
-        self.refused("none of", r"\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}", "")
+        self.refused("none of", r"\lean{%s}" % NAME, "")
 
     def test_unknown_name(self):
-        self.refused("no strict file declares", "Causal.Causality.eq_of_agreeOn_nhds", "Causal.agreeOn_locally")
+        self.refused("no strict file declares", NAME, "Causal.pushUp_of_wishful_thinking")
 
     def test_strict_name_as_scaffold(self):
-        self.refused("is strict now", r"\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}", r"\scaffold{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}{OQ-1}")
+        self.refused("is strict now", r"\lean{%s}" % NAME, r"\scaffold{%s}{OQ-1}" % NAME)
 
     def test_exercise_without_solution(self):
         self.refused("no solution", r"\solution{ex:discrete}", "")
