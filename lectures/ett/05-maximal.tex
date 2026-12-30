@@ -16,27 +16,34 @@
 
 \begin{structural}
 \begin{definition}[Geometry]\label{def:geometry}\lean{Causal.CBG.ShortGeometry, Causal.CBG.ShortGeometry.exists_geometry_iff}
-A \defn{geometry} is a class of spaces with a structure, each of them having a causality, and of maps $f:W\to N$, called \defn[morphism]{morphisms}, where $W$ is an open set of a space of the class and $N$ a space of the class, such that:
+A \defn{geometry} is the data of a set of \emph{structures} on each topological space, of a causality $\mathscr C_s$ on $M$ for each structure $s$ on $M$, and, for all topological spaces $M$ and $N$ with structures $s$ and $t$, and each open set $W$ of $M$, of a set of maps $W\to N$, called the \defn[morphism]{morphisms} from $W$ to $N$. It is asked that the following hold, for all topological spaces $M$, $N$, $P$ with structures $s$, $t$, $r$, and every open set $W$ of $M$.
 \begin{assertions}
-\item \emph{(morphisms)} a morphism is a local isomorphism (Definition \ref{def:isomorphism}), for the causality of $N$ and that induced on $W$. The identities, the restrictions and the composites of morphisms, and the inverses of the injective ones, are morphisms. A map which is a morphism near each point is a morphism.
-\item \emph{(gluing)} The structures on a given space form a set. They can be restricted to open sets, and transported by homeomorphisms. If a connected Hausdorff space is covered by open sets with structures, such that the identity of each intersection is a morphism from one structure to the other, then it has a structure which induces them.
-\item \emph{(causality)} Let $M$ be a connected, globally hyperbolic topological spacetime of the class. It is tarentin and causally arc-connected, and has the push-up property. Each $x\in M$ is a limit of points of $\Ip{}(x)$. It is also a limit of points of $\Ii{}(x)$, or it satisfies $\Ii{}(x)=\varnothing$ and $K^-(x)=\Jm{}(x)\wo\{x\}$. For each Cauchy surface $S$, the sets
+\item \emph{(morphisms)}
+\begin{itemize}
+\item A morphism $W\to N$ is a local isomorphism (Definition \ref{def:isomorphism}), for the causality induced by $\mathscr C_s$ on $W$, and $\mathscr C_t$.
+\item The inclusion $W\to M$ is a morphism. If $f:W\to N$ is a morphism and $W'\subset W$ is open, $f_{|W'}$ is a morphism.
+\item If $V$ is an open set of $N$, and $f:W\to N$ and $g:V\to P$ are morphisms with $f(W)\subset V$, then $g\circ f:W\to P$ is a morphism.
+\item If a morphism $f:W\to N$ is injective, its inverse $f(W)\to M$ is a morphism.
+\item A map $f:W\to N$ is a morphism if each point of $W$ has an open neighbourhood $V\subset W$ such that $f_{|V}$ is a morphism.
+\end{itemize}
+\item \emph{(gluing)} There is a structure on $W$ for which the inclusion $W\to M$ is a morphism. If $h$ is a homeomorphism from $M$ onto a topological space $M'$, there is a structure on $M'$ for which $h$ is a morphism. Let $Z$ be a connected Hausdorff space, $(O_i)_{i\in I}$ a family of open sets with union $Z$, and $s_i$ a structure on $O_i$ for each $i\in I$; if, for all $i,j\in I$, the inclusion $O_i\cap O_j\to O_j$ is a morphism for $s_i$ and $s_j$, there is a structure on $Z$ for which the inclusions $O_i\to Z$ are morphisms.
+\item \emph{(causality)} Assume that $M$ is connected and Hausdorff, with a countable basis, and that $(M,\mathscr C_s)$ is globally hyperbolic. Then it is tarentin and causally arc-connected, and has the push-up property. For every $x\in M$, $x\in\overline{\Ip{}(x)}$; and either $x\in\overline{\Ii{}(x)}$, or $\Ii{}(x)=\varnothing$ and $K^-(x)=\Jm{}(x)\wo\{x\}$. For every Cauchy surface $S$ of $M$ and every $x\in M$, the sets
 $\Jp{}(S)\cap\Jm{}(x)$ and $\Jm{}(S)\cap\Jp{}(x)$ are compact.
-\item \emph{(size)} A connected Hausdorff space of the class which is globally hyperbolic, and which has a Cauchy surface with a countable basis, has a countable basis.
+\item \emph{(size)} If $M$ is connected and Hausdorff, if $(M,\mathscr C_s)$ has no time loop and compact intervals $J(p,q)$, and if it has a Cauchy surface which has a countable basis for the induced topology, then $M$ has a countable basis.
 \end{assertions}
 \end{definition}
 \end{structural}
 
-Conditions (1) and (2) are formal. In (3), the first properties are checked near each point; for the equality $K^-(x)=\Jm{}(x)\wo\{x\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \ref{thm:geroch-converse}. The second possibility for $\Ii{}(x)$ is that of the BTZ particles of Chapter~\ref{ch:particles}. Condition (4) is a theorem of Geroch for metrics. From now on we fix a geometry, and \enquote{spacetime} means:
-\emph{connected topological spacetime of this geometry}. So it is Hausdorff, with a countable basis.
+Conditions (1) and (2) are formal. In (3), the first properties are checked near each point; for the equality $K^-(x)=\Jm{}(x)\wo\{x\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \ref{thm:geroch-converse}. The second possibility for $\Ii{}(x)$ is that of the BTZ particles of Chapter~\ref{ch:particles}. Condition (4) is a theorem of Geroch for metrics. From now on we fix a geometry, and a \emph{spacetime} is a connected Hausdorff space with a countable basis of open sets and with a structure; its causality is that of the structure.
 
 \begin{structural}
 \begin{definition}[Cauchy extension]\label{def:cauchy-extension}
-Let $M_0$ be a globally hyperbolic spacetime which has a Cauchy surface. A \defn[Cauchy extension]{Cauchy extension} of $M_0$ is a globally hyperbolic spacetime $M$, with an injective morphism $\iota:M_0\to M$ which maps a Cauchy surface of $M_0$ onto a Cauchy surface of $M$.
-
-An \emph{embedding} of the extension $(M,\iota)$ in the extension $(M',\iota')$ is a morphism $f:M\to M'$ with $f\circ\iota=\iota'$.
-
-A Cauchy extension is \defn[Cauchy extension!maximal]{maximal} if there is one and only one embedding of each Cauchy extension in it.
+Let $M_0$ be a globally hyperbolic spacetime which has a Cauchy surface.
+\begin{assertions}
+\item A \defn[Cauchy extension]{Cauchy extension} of $M_0$ is a pair $(M,\iota)$, where $M$ is a globally hyperbolic spacetime and $\iota:M_0\to M$ an injective morphism, such that there is a Cauchy surface $S$ of $M_0$ for which $\iota(S)$ is a Cauchy surface of $M$.
+\item An \emph{embedding} of a Cauchy extension $(M,\iota)$ of $M_0$ in a Cauchy extension $(M',\iota')$ of $M_0$ is a morphism $f:M\to M'$ with $f\circ\iota=\iota'$.
+\item A Cauchy extension $E$ of $M_0$ is \defn[Cauchy extension!maximal]{maximal} if, for every Cauchy extension $E'$ of $M_0$, there is one and only one embedding of $E'$ in $E$.
+\end{assertions}
 \end{definition}
 \end{structural}
 
@@ -82,13 +89,16 @@ With $U=M$, this shows that an embedding of extensions is injective: $M_0$ is ca
 
 \begin{structural}
 \begin{definition}[Common part]\label{def:common-part}\lean{Causal.CBG.ShortGeometry.IsCommonPart}
-Let $M_1$ and $M_2$ be globally hyperbolic spacetimes. A \defn{common part} of $M_1$ and $M_2$ is an open set $U$ of $M_1$ with an injective morphism $f:U\to M_2$ such that $U$ is causally convex and contains a Cauchy surface $S$ of $M_1$, and that $f(S)$ is a Cauchy surface of $M_2$. If $M_1$ and $M_2$ are Cauchy extensions of $M_0$, we ask moreover that $M_0\subset U$ and $f\circ\iota_1=\iota_2$.
+\begin{assertions}
+\item Let $M_1$ and $M_2$ be globally hyperbolic spacetimes. A \defn{common part} of $M_1$ and $M_2$ is a pair $(U,f)$, where $U$ is a causally convex open set of $M_1$ and $f:U\to M_2$ an injective morphism, such that there is a Cauchy surface $S$ of $M_1$ with $S\subset U$ for which $f(S)$ is a Cauchy surface of $M_2$.
+\item Let $(M_1,\iota_1)$ and $(M_2,\iota_2)$ be Cauchy extensions of $M_0$. A \emph{common part of these extensions} is a common part $(U,f)$ of $M_1$ and $M_2$ such that $\iota_1(M_0)\subset U$ and $f\circ\iota_1=\iota_2$.
+\end{assertions}
 \end{definition}
 \begin{definition}[Rigidity]\label{def:rigid}\lean{Causal.CBG.ShortGeometry.Rigid}
-A geometry is \defn[rigid geometry]{rigid} if two morphisms $V\to N$ are equal as soon as $V$ is connected, $N$ is Hausdorff, and they agree on a non-empty open set.
+A geometry is \defn[rigid geometry]{rigid} if, for all topological spaces $M$ and $N$ with structures, $N$ being Hausdorff, every connected non-empty open set $V$ of $M$, and all morphisms $f,g:V\to N$: if there is a non-empty open set $O\subset V$ with $f_{|O}=g_{|O}$, then $f=g$.
 \end{definition}
 \begin{theorem}[Greatest common part]\label{thm:common-part}\lean{Causal.CBG.exists_mcghd, Causal.CBG.mcghd_unique, Causal.CBG.IsCGHD.eqOn, Causal.CBG.IsCGHD.injOn}
-Assume that the geometry is rigid. Let $M_1$ and $M_2$ be two Cauchy extensions of $M_0$. They have a common part $(U,f)$ which contains all the others: if $(U',f')$ is a common part, then $U'\subset U$, and $f'$ is the restriction of $f$.
+Assume that the geometry is rigid. Let $M_1$ and $M_2$ be two Cauchy extensions of $M_0$. These extensions have a common part $(U,f)$ such that, for every common part $(U',f')$ of these extensions, $U'\subset U$ and $f'=f_{|U'}$.
 \end{theorem}
 \end{structural}
 \begin{proof} The open set $M_0$, with $\iota_2\circ\iota_1^{-1}$, is a common part, by Lemma \ref{lem:convex}. Let $(U_i,f_i)_{i\in I}$ be all of them. By Lemma \ref{lem:convex} (3), $U_i\cap U_j$ is connected, and $f_i$ and $f_j$ agree on the open set $M_0$. \emph{By rigidity}, they agree on $U_i\cap U_j$. So the $f_i$ define a morphism $f$ on $U=\bigcup U_i$. By Lemma \ref{lem:convex} (3), $U$ is causally convex,
@@ -103,9 +113,11 @@ Let us glue two extensions along a common part. The space which we obtain (Defin
 
 \begin{structural}
 \begin{definition}[Amalgam, corresponding points]\label{def:corresponding}
-Let $(U,f)$ be a common part of $M_1$ and $M_2$. The \defn{amalgam} $M_1\cup_UM_2$ is the space obtained from $M_1$ and $M_2$ by identifying $x$ with $f(x)$, for $x\in U$.
-
-Two points $p\in\partial U$ and $q\in M_2$ are \defn{corresponding points} if there is a sequence $(u_n)$ in $U$ with $u_n\to p$ and $f(u_n)\to q$.
+Let $(U,f)$ be a common part of two globally hyperbolic spacetimes $M_1$ and $M_2$.
+\begin{assertions}
+\item The amalgam $M_1\cup_UM_2$ is the space $M_1\cup_fM_2$ of Definition \ref{def:amalgam}, for the isomorphism $f:U\to f(U)$.
+\item Let $\partial U$ be the boundary of $U$ in $M_1$. Two points $p\in\partial U$ and $q\in M_2$ are \defn{corresponding points} if there is a sequence $(u_n)_{n\in\N}$ of points of $U$ with $u_n\to p$ in $M_1$ and $f(u_n)\to q$ in $M_2$. We also say that $q$ \emph{corresponds} to $p$.
+\end{assertions}
 \end{definition}
 \end{structural}
 
@@ -143,11 +155,11 @@ So $M_1$ and $M_2$ go on together at $p$, but $U$ stops there. We ask that this 
 
 \begin{structural}
 \begin{definition}[Restart]\label{def:restart}\lean{Causal.CBG.ShortGeometry.RestartFuture, Causal.CBG.ShortGeometry.RestartPast}
-A geometry has the \defn[restart]{restart property} if the following holds, and also with past and future exchanged. Let $(U,f)$ be a common part of two globally hyperbolic spacetimes $M_1$ and $M_2$, with the Cauchy surface $S$ of $M_1$ in $U$. If there are corresponding points $p\in\partial U$ and $q\in M_2$ with
+A geometry has the \defn[restart]{restart property} if the following holds for all globally hyperbolic spacetimes $M_1$ and $M_2$, every common part $(U,f)$ of $M_1$ and $M_2$, every Cauchy surface $S$ of $M_1$ such that $S\subset U$ and $f(S)$ is a Cauchy surface of $M_2$, and all corresponding points $p\in\partial U$ and $q\in M_2$. If
 \begin{equation}\label{eq:first}
 \Jm{}(p)\cap\partial U\cap\Jp{}(S)=\{p\},
 \end{equation}
-then there are a causally convex open set $U'\subset M_1$, strictly larger than $U$, and a morphism $U'\to M_2$ which is equal to $f$ on $U$.
+or if $\Jp{}(p)\cap\partial U\cap\Jm{}(S)=\{p\}$, then there are a causally convex open set $U'$ of $M_1$ with $U\subset U'$ and $U'\neq U$, and a morphism $f':U'\to M_2$ with $f'_{|U}=f$.
 \end{definition}
 \end{structural}
 

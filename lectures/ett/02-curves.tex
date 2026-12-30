@@ -14,12 +14,19 @@
 
 \begin{structural}
 \begin{definition}[Causal curve]\label{def:curve}
-Let $U$ be an open set of $M$, and $I$ a non-empty interval of $\R$. A \defn[curve!causal]{causal curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open neighbourhood $V\subset U$ of $c(t)$, we have
-$$c(s)\leq_Vc(s')\quad\text{for all }s<s'\text{ in }I\text{ close enough to }t.$$
-It is a \defn[curve!chronological]{chronological curve} if the same holds with $\ll_V$.
+Let $U$ be an open set of $M$, and $I$ a non-empty interval of $\R$; it may be reduced to a point.
+\begin{assertions}
+\item A \defn[curve!causal]{causal curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with
+$$c(s)\leq_Vc(s')\quad\text{for all }s,s'\in I\text{ such that }t-\varepsilon<s<s'<t+\varepsilon.$$
+\item A \defn[curve!chronological]{chronological curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with $c(s)\ll_Vc(s')$ for all $s,s'\in I$ such that $t-\varepsilon<s<s'<t+\varepsilon$.
+\end{assertions}
 \end{definition}
 \begin{definition}[Causal arc-connectedness]\label{def:arc}
-$M$ is \defn[causally arc-connected]{causally arc-connected} if, for every open set $U$, each relation $x\leq_Uy$ is given by a causal curve $[0,1]\to U$ from $x$ to $y$, and each relation $x\ll_Uy$ by a chronological curve $[0,1]\to U$ from $x$ to $y$.
+$M$ is \defn[causally arc-connected]{causally arc-connected} if, for every open set $U$ of $M$ and all $x,y\in U$:
+\begin{assertions}
+\item if $x\leq_Uy$, there is a causal curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$;
+\item if $x\ll_Uy$, there is a chronological curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$.
+\end{assertions}
 \end{definition}
 \end{structural}
 
@@ -52,13 +59,23 @@ On the real line, a bounded monotone sequence has a limit: there is no hole. For
 
 \begin{structural}
 \begin{definition}[Complete spacetime]\label{def:complete}
-A sequence $(x_n)$ of $M$ is \emph{decreasing} if $x_{n+1}\leq x_n$ for all $n$, and \emph{bounded below} if there is $q\in M$ with $q\leq x_n$ for all $n$. We say that $M$ is \emph{complete towards the past} if every decreasing sequence which is bounded below converges. It is \defn{complete} if moreover every increasing sequence which is bounded above converges.
+Let $(x_n)_{n\in\N}$ be a sequence of points of $M$.
+\begin{assertions}
+\item It is \emph{decreasing} if $x_{n+1}\leq x_n$ for all $n\in\N$, and \emph{bounded below} if there is $q\in M$ with $q\leq x_n$ for all $n\in\N$. It is \emph{increasing} if $x_n\leq x_{n+1}$ for all $n\in\N$, and \emph{bounded above} if there is $q\in M$ with $x_n\leq q$ for all $n\in\N$.
+\item $M$ is \emph{complete towards the past} if every sequence of points of $M$ which is decreasing and bounded below has a limit in $M$. It is \emph{complete towards the future} if every sequence of points of $M$ which is increasing and bounded above has a limit in $M$. It is \defn{complete} if it is complete towards the past and towards the future.
+\end{assertions}
 \end{definition}
 \begin{definition}[Tarentin]\label{def:tarentin}
-The \defn{interval} between $p$ and $q$ is $J(p,q)=\Jp{}(p)\cap\Jm{}(q)$. A spacetime is \defn{tarentin} if each neighbourhood $U$ of a point $x$ contains two points $p,q$ with $x\in\Int J(p,q)$.
+\begin{assertions}
+\item For $p,q\in M$, the \defn{interval} between $p$ and $q$ is $J(p,q)=\Jp{}(p)\cap\Jm{}(q)$, that is, the set of the $m\in M$ with $p\leq m\leq q$.
+\item $M$ is \defn{tarentin} if, for every $x\in M$ and every neighbourhood $U$ of $x$, there are $p,q\in U$ with $x\in\Int J(p,q)$.
+\end{assertions}
 \end{definition}
 \begin{definition}[Without end point]\label{def:nontrivial}
 A spacetime is \defn{without end point} if each event has another one before it and another one after it: for every $x\in M$, we have $\Jm{}(x)\neq\{x\}$ and $\Jp{}(x)\neq\{x\}$.
+\end{definition}
+\begin{definition}[Time loop]\label{def:loop}
+A \defn{time loop} of $M$ is a pair $(x,y)$ of points of $M$ with $x\neq y$, $x\leq y$ and $y\leq x$. So $M$ has no time loop if and only if, for all $x,y\in M$, $x\leq y$ and $y\leq x$ imply $x=y$.
 \end{definition}
 \begin{theorem}[Two hypotheses are local]\label{thm:hyp-local}\lean{Causal.Causality.tarentin_of_forall_tarentinOn, Causal.Causality.noCausalEndpoint_of_forall_exists_ne}
 If each point of $M$ has an open neighbourhood which is tarentin (respectively without end point), then $M$ is tarentin (respectively without end point).
@@ -67,14 +84,17 @@ If each point of $M$ has an open neighbourhood which is tarentin (respectively w
 \begin{proof} Let $O$ be such a neighbourhood of $x$. A relation of $O$ is a relation of $M$, so an event before or after $x$ in $O$ is before or after $x$ in $M$. The interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, hence its interior too, since an open set of $O$ is open in $M$.
 \end{proof}
 
-We say that $M$ has no \defn{time loop} if $x\leq y\leq x$ implies $x=y$. \emph{A complete spacetime has none}: the sequence $x,y,x,y,\dots$ is decreasing and bounded below by $x$; it converges, so $x=y$. Completeness is not local (Exercise \ref{ex:loop}). It is not the completeness of geodesics either: an open interval $\Ip{}(p)\cap\Ii{}(q)$ of Minkowski space is complete.
+\emph{A complete spacetime has no time loop}: if $x\leq y\leq x$, the sequence $x,y,x,y,\dots$ is decreasing and bounded below by $x$; it converges, so $x=y$. Completeness is not local (Exercise \ref{ex:loop}). It is not the completeness of geodesics either: an open interval $\Ip{}(p)\cap\Ii{}(q)$ of Minkowski space is complete.
 
 A spacetime is tarentin if each point $x$ is a limit of points $p\ll x$ and of points $q\gg x$, because $\Ip{}(p)\cap\Ii{}(q)$ is open. So this is the case for every
 continuous metric with a time orientation. We ask less, because some particles of Chapter~\ref{ch:particles} have no chronological past.\footnote{Archytas of Tarentum asked if one could stretch out a hand at the edge of the world.}
 
 \begin{structural}
 \begin{definition}[Causally convex sets]\label{def:convex}
-A set $V\subset M$ is \defn[causally convex]{causally convex} if $J(p,q)\subset V$ for all $p,q\in V$. A spacetime is \defn{strongly causal} if each neighbourhood of a point contains a causally convex neighbourhood of this point.
+\begin{assertions}
+\item A subset $V$ of $M$ is \defn[causally convex]{causally convex} if $J(p,q)\subset V$ for all $p,q\in V$.
+\item $M$ is \defn{strongly causal} if, for every $x\in M$ and every neighbourhood $U$ of $x$, there is a causally convex neighbourhood $V$ of $x$ with $V\subset U$.
+\end{assertions}
 \end{definition}
 \end{structural}
 
@@ -87,14 +107,18 @@ Any curve can be prolonged by a constant one. So a strict extension has to reach
 
 \begin{structural}
 \begin{definition}[Inextensible curve]\label{def:inextensible}
-Let $c:I\to M$ and $c':I'\to M$ be causal curves. We say that $c'$ \emph{extends} $c$ if $c=c'\circ\varphi$, where $\varphi:I\to I'$ is strictly increasing and $\varphi(I)$ is an interval, and that it extends $c$ \emph{strictly} if moreover $c'$ takes a value that $c$ does not take. The curve $c$ is \defn[curve!inextensible]{inextensible} if
-no causal curve extends it strictly.
+Let $c:I\to M$ and $c':I'\to M$ be causal curves of $M$.
+\begin{assertions}
+\item $c'$ \emph{extends} $c$, or \emph{prolongs} it, if there is a strictly increasing map $\varphi:I\to I'$ such that $\varphi(I)$ is an interval and $c=c'\circ\varphi$. It extends $c$ \emph{strictly} if moreover $c'(I')\not\subset c(I)$.
+\item $c$ is \defn[curve!inextensible]{inextensible} if no causal curve of $M$ extends it strictly.
+\item $c'$ extends $c$ \emph{after its end} if there is $\varphi$ as in \assertion{1} such that each $t'\in I'$ with $t'\leq\varphi(t)$ for some $t\in I$ is in $\varphi(I)$; and \emph{before its beginning} if there is $\varphi$ as in \assertion{1} such that each $t'\in I'$ with $t'\geq\varphi(t)$ for some $t\in I$ is in $\varphi(I)$.
+\end{assertions}
 \end{definition}
 \begin{theorem}[Extension of curves]\label{thm:extend}\lean{Causal.Causality.exists_inextensible_of_t1_secondCountable, Causal.Causality.exists_futureInextensible_of_t1_secondCountable, Causal.Causality.exists_pastInextensible_of_t1_secondCountable}
 Let $c$ be a causal curve of a topological spacetime.
 \begin{assertions}
 \item The image of $c$ is contained in the image of an inextensible causal curve.
-\item There is a causal curve which prolongs $c$ after its end, and which has no strict extension after its end: no causal curve prolongs it after its end and takes there a new value. The same holds before the beginning.
+\item There is a causal curve $\gamma$ which extends $c$ after its end, and such that no causal curve extends $\gamma$ strictly after its end. There is a causal curve $\gamma$ which extends $c$ before its beginning, and such that no causal curve extends $\gamma$ strictly before its beginning.
 \end{assertions}
 \end{theorem}
 \end{structural}
@@ -125,7 +149,7 @@ By \eqref{eq:oscillation}, $c'$ is constant on $[b,b']$. So a strict extension o
 Let $M$ be causally arc-connected and without end point. Assume that each point has arbitrarily small open neighbourhoods $V$ such that $\leq_V$ is closed in $V\times V$. Then the following are equivalent:
 \begin{assertions}
 \item $M$ is complete;
-\item if a causal curve $c:I\to M$ has no strict extension before its beginning, there is no $q\in M$ with $q\leq c(t)$ for all $t\in I$; and if it has none after its end, there is no $q\in M$ with $c(t)\leq q$ for all $t\in I$.
+\item for every causal curve $c:I\to M$: if no causal curve extends $c$ strictly before its beginning, there is no $q\in M$ with $q\leq c(t)$ for all $t\in I$; and if no causal curve extends $c$ strictly after its end, there is no $q\in M$ with $c(t)\leq q$ for all $t\in I$.
 \end{assertions}
 \end{theorem}
 \end{structural}
@@ -144,13 +168,16 @@ The condition on $V$ is used in one place, for $x\leq_Vc(t)$. It can be replaced
 
 \begin{structural}
 \begin{definition}[Cauchy surface]\label{def:cauchy}
-A \defn{Cauchy surface} of $M$ is a subset $S$ such that the image of every inextensible causal curve meets $S$ in one point, and only one.
+\begin{assertions}
+\item A \defn{Cauchy surface} of $M$ is a subset $S$ of $M$ such that, for every inextensible causal curve $c:I\to M$ of $M$, the set $c(I)\cap S$ has exactly one element.
+\item A subset $S$ of $M$ is \defn{acausal} if, for all $x,y\in S$, $x\leq y$ implies $x=y$.
+\end{assertions}
 \end{definition}
 \begin{theorem}\label{thm:cauchy}\lean{Causal.Causality.IsCauchySurface.cover_of_t1_secondCountable, Causal.Causality.IsCauchySurface.isAcausal_of_t1_secondCountable, Causal.Causality.IsAcausal.Jplus_inter_Jminus}
 Let $S$ be a Cauchy surface of a topological spacetime $M$.
 \begin{assertions}
 \item $M=\Jp{}(S)\cup\Jm{}(S)$.
-\item If $M$ is causally arc-connected, then $S$ is \defn{acausal}: if $x,y\in S$ and $x\leq y$, then $x=y$.
+\item If $M$ is causally arc-connected, then $S$ is acausal.
 \item If $M$ is causally arc-connected and has no time loop, then $\Jp{}(S)\cap\Jm{}(S)=S$. So $M$ is the disjoint union of $S$, of its strict past $\Jm{}(S)\wo S$ and of its strict future $\Jp{}(S)\wo S$.
 \end{assertions}
 \end{theorem}
@@ -179,7 +206,7 @@ Assertion (3) is false with time loops (Exercise \ref{ex:cauchy}).
 
 \begin{structural}
 \begin{definition}[Global hyperbolicity]\label{def:hyperbolic}
-A spacetime is \defn{globally hyperbolic} if it has no time loop and if $J(p,q)$ is compact for all $p,q\in M$.
+$M$ is \defn{globally hyperbolic} if it has no time loop (Definition \ref{def:loop}) and if, for all $p,q\in M$, the interval $J(p,q)$ (Definition \ref{def:tarentin}) is compact.
 \end{definition}
 \begin{theorem}[Complete and globally hyperbolic]\label{thm:hopf-rinow}\lean{Causal.Causality.GloballyHyperbolic.complete, Causal.Causality.complete_tfae_of_isClosed_le, Causal.Causality.PastComplete.causallyCompact, Causal.Causality.PastComplete.isClosed_le, Causal.Causality.complete_tfae}
 \begin{assertions}

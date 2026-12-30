@@ -11,12 +11,13 @@
 
 \subsection{By continuity}\label{sec:continuity}
 
-Let $S$ be a closed set of a space $M$ with a causality. For an open set $U$, we say that $(a,b)\in U\times U$ is a \defn[limit from outside]{limit from outside} $S$, in $U$, if there are $a_n\to a$ and $b_n\to b$ with $a_n\leq_{U\wo S}b_n$ for all $n$.
-
 \begin{structural}
 \begin{definition}[Continuity along a closed set]\label{def:closure}
-The causality of $M$ is \defn[continuous along a closed set]{continuous along} $S$ if each neighbourhood of a point of $S$ contains an open neighbourhood $U$ of this point such that, for all $a,b\in U$,
-$$a\leq_Ub\quad\text{if and only if }(a,b)\text{ is a limit from outside }S\text{ in }U.$$
+Let $M$ be a topological space with a causality, and let $S$ be a closed subset of $M$.
+\begin{assertions}
+\item Let $U$ be an open set of $M$. A pair $(a,b)\in U\times U$ is a \defn[limit from outside]{limit from outside} $S$ in $U$ if it is in the closure, in $U\times U$, of the set of the $(a',b')\in(U\wo S)\times(U\wo S)$ with $a'\leq_{U\wo S}b'$.
+\item The causality of $M$ is \defn[continuous along a closed set]{continuous along} $S$ if, for every $x\in S$ and every neighbourhood $N$ of $x$, there is an open set $U$ with $x\in U\subset N$ such that, for all $a,b\in U$, $a\leq_Ub$ if and only if $(a,b)$ is a limit from outside $S$ in $U$.
+\end{assertions}
 \end{definition}
 \begin{theorem}[Uniqueness]\label{thm:closure}\lean{Causal.Causality.le_iff_of_isClosureAlong, Causal.Causality.eq_of_isClosureAlong_of_lt, Causal.Causality.lt_iff_through_away, Causal.Causality.dense_compl_of_isDenseAlong}
 Let $M$ be a topological space with a countable basis, and let $S\subset M$ be closed. Let two causalities on $M$ have the same relations on the open sets which do not meet $S$, and be both continuous along $S$.
@@ -57,11 +58,14 @@ Let now $a\leq_Ub$. There is $b'\notin S$ as close as we want to $b$ with $b\ll_
 \end{proof}
 
 \noindent\textbf{Branched coverings.} The Riemann surface of the square root is a covering of $\C\wo\{0\}$ to which one point is added. In the same way, one takes a covering of a spacetime outside some lines, and adds the lines. In polar coordinates, the map $(t,r,\theta)\mapsto(t,r,\theta)$, where $\theta$ is modulo $n\beta$ on the left and modulo $\beta$ on the right, sends $\mathbb E_{n\beta}$ to $\mathbb E_\beta$. Off the lines, it is a local isometry; on the line, it is not even
-injective near a point. Such maps are studied in \cite{Bru2}, for all $(G,X)$-manifolds. Do they respect the relations? In the next statement, $\mathbb E_{2\pi}$, that is $\Mink2$ with its line $\{r=0\}$, is allowed among the models.
+injective near a point. Such maps are studied in \cite{Bru2}, for all $(G,X)$-manifolds. Do they respect the relations? In the next definition, $\mathbb E_{2\pi}$, that is $\Mink2$ with its line $\{r=0\}$, is allowed: a chart with values in $\mathbb E_{2\pi}$ is a regular chart.
 
 \begin{structural}
+\begin{definition}[Branched map]\label{def:branched}
+Let $M$ and $N$ be flat spacetimes with particles. A \defn{branched map} from $M$ to $N$ is a continuous map $f:M\to N$ such that, for every $x\in M$, there are $\alpha\in[0,+\infty[$ and a chart $\varphi:O_\varphi\to\varphi(O_\varphi)\subset\mathbb E_\alpha$ of $M$ with $x\in O_\varphi$, such that the restriction of $f$ to the open set of the $y\in O_\varphi$ for which $\varphi(y)$ is not on the line $\{r=0\}$ of $\mathbb E_\alpha$ is a local isometry.
+\end{definition}
 \begin{theorem}[Branched maps]\label{thm:branched}\lean{Causal.BranchedOpen.strongMorphism_of_isAEMorphism, Causal.BranchedMorphisms.weakMorphism_of_isAEMorphism, Causal.Causality.weakMorphism_of_limit}
-Let $M$ and $N$ be flat spacetimes with particles, and let $f:M\to N$ be a continuous map. Assume that $f$ is a \defn{branched map}: each point of $M$ has a chart into a model $\mathbb E_\alpha$, $\alpha\geq0$, such that $f$ is a local isometry off the line of the chart. Then, for every open set $U$ of $N$ and all $x,y\in f^{-1}(U)$,
+Let $M$ and $N$ be flat spacetimes with particles, and let $f:M\to N$ be a branched map (Definition \ref{def:branched}). Then, for every open set $U$ of $N$ and all $x,y\in f^{-1}(U)$,
 $$x\leq_{f^{-1}(U)}y\ \text{ implies }\ f(x)\leq_Uf(y),\mean{and}x\ll_{f^{-1}(U)}y\ \text{ implies }\ f(x)\ll_Uf(y).$$
 \end{theorem}
 \end{structural}
@@ -79,16 +83,21 @@ Another way is to say which events a new point acts on. This is the idea of Gero
 
 \begin{structural}
 \begin{definition}[Ideal point]\label{def:ideal}
-Let $M$ have a causality. A subset $F$ of $M$ is a \defn{future set} if $F=\Ip{}(F)$; it is then open. A non-empty future set is \defn[indecomposable future set]{indecomposable} if it is not the union of two future sets which are different from it. We denote by $M^*$ the set of the indecomposable future sets of $M$. An \defn[ideal point]{ideal point} of $M$, in the past, is an element of $M^*$ which is not of the form $\Ip{}(x)$, $x\in M$.
+Let $M$ be a topological spacetime.
+\begin{assertions}
+\item A subset $F$ of $M$ is a \defn{future set} if $F=\Ip{}(F)$, and it is \defn[directed future set]{directed} if, for all $x,y\in F$, there is $z\in F$ with $z\ll x$ and $z\ll y$.
+\item A future set $F$ is \defn[indecomposable future set]{indecomposable} if $F\neq\varnothing$ and if, for all future sets $A$ and $B$ with $A\cup B=F$, we have $A=F$ or $B=F$. We denote by $M^*$ the set of the indecomposable future sets of $M$.
+\item An \defn[ideal point]{ideal point} of $M$, in the past, is an $F\in M^*$ such that $F\neq\Ip{}(x)$ for every $x\in M$.
+\end{assertions}
 \end{definition}
 \end{structural}
 
-So an ideal point is a new point whose chronological future is $F$. The old points are in $M^*$ too:
+A future set is open. An ideal point $F$ is thought of as a new point whose chronological future is $F$. The old points are in $M^*$ too:
 
 \begin{proposition}\label{prop:indecomposable}\lean{Causal.Causality.isIndecomposableFuture_iff, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.Causality.Iplus_subset_Iplus_iff, Causal.Causality.Iplus_injective, Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus_of_pastComplete}
 Let $M$ be a topological spacetime.
 \begin{assertions}
-\item A non-empty future set $F$ is indecomposable if and only if it is \defn[directed future set]{directed}: for all $x,y\in F$, there is $z\in F$ with $z\ll x$ and $z\ll y$.
+\item A non-empty future set is indecomposable if and only if it is directed.
 \item $\Ip{}(x)$ is an indecomposable future set as soon as it is not empty.
 \item Assume that $M$ has the push-up property and no time loop, that the sets $J^\pm(x)$ are closed, and that no $\Ip{}(x)$ is empty. Then $x\leq y$ if and only if $\Ip{}(y)\subset\Ip{}(x)$, so $x$ is determined by $\Ip{}(x)$. If moreover $M$ is complete towards the past, an indecomposable future set contained in $\Jp{}(x)$ is $\Ip{}(y)$ for some $y\geq x$.
 \end{assertions}
@@ -126,7 +135,7 @@ Let $N$ be a topological spacetime, and $M$ a dense open set of $N$ such that $x
 \noindent\textbf{All the points at once.} The natural relation $\ll$ on $M^*$ is: $F\ll G$ if $G\subset\Ip{}(x)$ for some $x\in F$. In general, it is not that of a causality, whatever the topology: an ideal point can have one future and two pasts (Example \ref{ex:barrier}). One takes then pairs formed of a past and a future; the construction of \cite{FHS1} works for all the smooth strongly causal spacetimes, and agrees with Penrose's conformal boundary under general assumptions. If $M$ is globally hyperbolic, the futures are enough.
 
 \begin{theorem}[The completion]\label{thm:completion}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 2.5}
-Let $M$ be a topological spacetime, globally hyperbolic, tarentin, causally arc-connected, with the push-up property, and such that no $\Ip{}(x)$ is empty. We say that $F_n\to F$ in $M^*$ if the closed sets $\overline{F_n}$ converge to $\overline F$: each point of $\overline F$ is a limit of points $x_n\in\overline{F_n}$, and each cluster point of such a sequence is in $\overline F$. For an open set $U$ of $M^*$, let $F\leq_UG$ if there is a continuous path in $U$ from $F$ to $G$ along which the future sets decrease, and $F\ll_UG$ if moreover this path is, after its first point, a chronological curve of $M$.
+Let $M$ be a topological spacetime, globally hyperbolic, tarentin, causally arc-connected, with the push-up property, and such that no $\Ip{}(x)$ is empty. We give $M^*$ the topology generated by the sets $\{F\in M^*:\overline F\cap O\neq\varnothing\}$, $O$ an open set of $M$, and $\{F\in M^*:\overline F\cap K=\varnothing\}$, $K$ a compact set of $M$. (So $F_n\to F$ if and only if the closed sets $\overline{F_n}$ converge to $\overline F$.) Let $U$ be an open set of $M^*$, and $F,G\in U$. We write $F\leq_UG$ if there is a continuous map $c:[0,1]\to U$ with $c(0)=F$, $c(1)=G$, and $c(s')\subset c(s)$ for all $s<s'$ in $[0,1]$. We write $F\ll_UG$ if there are such a map $c$ and a chronological curve $m:\,]0,1]\to M$ of $M$ with $c(s)=\Ip{}(m(s))$ for all $s\in\,]0,1]$.
 \begin{assertions}
 \item $M^*$ is a topological spacetime with the push-up property, and $x\mapsto\Ip{}(x)$ is an isomorphism from $M$ onto a dense open set of $M^*$.
 \item We have $F\ll G$ in $M^*$ if and only if $G\subset\Ip{}(x)$ for some $x\in F$. If $F\leq G$, then $G\subset F$; the converse is false in general.
@@ -143,7 +152,12 @@ Let us take the line away from $\mathbb E_0$. What is left is an ordinary flat s
 
 \begin{structural}
 \begin{definition}[BTZ-extension]\label{def:btz-extension}
-Let $M_0$ be a flat spacetime with particles, globally hyperbolic. A \defn{BTZ-extension} of $M_0$ is a flat spacetime with particles $M$, globally hyperbolic, with an injective local isometry $M_0\to M$ such that all the points of $M$ which are not in the image are on BTZ lines. We identify $M_0$ with its image, which is open. We say that $M$ is \defn{BTZ-maximal} if every BTZ-extension of $M$ is equal to $M$.
+Let $M_0$ be a globally hyperbolic flat spacetime with particles.
+\begin{assertions}
+\item A \defn{BTZ-extension} of $M_0$ is a pair $(M,\iota)$, where $M$ is a globally hyperbolic flat spacetime with particles and $\iota:M_0\to M$ an injective local isometry, such that every point of $M\wo\iota(M_0)$ is singular of type $0$.
+\item $M_0$ is \defn{BTZ-maximal} if $\iota(M_0)=M$ for every BTZ-extension $(M,\iota)$ of $M_0$.
+\end{assertions}
+We identify $M_0$ with $\iota(M_0)$, which is an open set of $M$. A map $f:M\to M'$, where $(M,\iota)$ and $(M',\iota')$ are BTZ-extensions of $M_0$, is \emph{the identity on $M_0$} if $f\circ\iota=\iota'$.
 \end{definition}
 \begin{theorem}[The points of a BTZ-extension]\label{thm:btz-points}\lean{Causal.SingularCBG.mem_range_of_le, Causal.SingularCBG.rel_iff_of_btz, Causal.SingularCBG.BTZExtension.mem_range_of_lt, Causal.SingularCBG.BTZExtension.fut_subset_iff, Causal.SingularCBG.BTZExtension.fut_injective, Causal.SingularCBG.BTZExtension.isIndecomposableFuture_fut, Causal.SingularCBG.BTZExtension.fut_ne_Iplus, Causal.SingularCBG.BTZExtension.exists_fut_eq_of_subset, Causal.SingularCBG.BTZExtension.idealFutureEquiv_btz}
 Let $M$ be a BTZ-extension of $M_0$.
@@ -226,7 +240,7 @@ Hausdorff: if a sequence of $E\cap E'$ has a limit $x$ in $E$ and a limit $y$ in
 The countable basis comes from the order, by Lemma \ref{lem:dense}: one cannot add too many lines to a spacetime. The points of $\widehat M$ can also be described without any extension.
 
 \begin{proposition}[Which ideal points are on BTZ lines?]\label{prop:btz-ideal}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 3.2}
-Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles. We say that an ideal point $F$ of $M_0$ is \emph{fillable} if there is an isometry $\psi$ from $\{\abs{\tau-\tau_0}<\varepsilon,\ 0<r<\varepsilon\}\subset\mathbb E_0$ onto an open set of $M_0$, which preserves the future, such that $F$ is the chronological future of the points $\psi(y)$, $y\gg(\tau_0,0)$, and that the points $(\tau,0)$, $\abs{\tau-\tau_0}<\varepsilon$, give in this way different sets. Then $F$ is a point of $\widehat M$ if and only if all the ideal points of $M_0$ contained in $F$ are fillable.
+Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles. For $\tau_0\in\R$ and $\varepsilon>0$, let $B$ be the set of the $(\tau,z)\in\mathbb E_0$ with $\abs{\tau-\tau_0}<\varepsilon$ and $0<\abs z<\varepsilon$. We say that an ideal point $F$ of $M_0$ is \emph{fillable} if there are $\tau_0$, $\varepsilon$ and an isometry $\psi$ from $B$ onto an open set of $M_0$ such that, if $F_\sigma$ denotes the chronological future in $M_0$ of the set of the $\psi(y)$, $y\in B$, $y\gg(\sigma,0)$ in $\mathbb E_0$, we have $F=F_{\tau_0}$, and $F_\sigma\neq F_{\sigma'}$ for all $\sigma\neq\sigma'$ in $]\tau_0-\varepsilon,\tau_0+\varepsilon[$. Then $F$ is a point of $\widehat M$ if and only if all the ideal points of $M_0$ contained in $F$ are fillable.
 \end{proposition}
 
 \noindent\emph{The idea; the proof is not given here.} A new point is fillable, by a chart; and by Theorem \ref{thm:btz-points} (3), the ideal points contained in $F(x)$ are new points too. Conversely, one adds to $M_0$ at the same time all the $F$ which satisfy the condition, with their charts. The condition on what comes after $F$ makes the intervals compact: a line of new points cannot stop at a point which is missing. To ask it of $F$ alone would not be enough (Example \ref{ex:two-born}).

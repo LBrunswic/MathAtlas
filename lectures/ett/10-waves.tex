@@ -13,15 +13,15 @@
 
 \begin{structural}
 \begin{definition}[Solutions]\label{def:solutions}
-Let $B$ be a set. A \defn{causal equation} on $M$ is the data, for each open set $U$ of $M$, of a set of maps $u:U\to B$, called the \emph{solutions} on $U$, and of a causality $\mathscr C_u$ on $U$ for each solution $u$, such that:
+Let $B$ be a set. A \defn{causal equation} on $M$ is the data, for each open set $U$ of $M$, of a set $\mathrm{Sol}(U)$ of maps $U\to B$, whose elements are called the \emph{solutions} on $U$, and, for each $u\in\mathrm{Sol}(U)$, of a causality $\mathscr C_u$ on $U$, such that, for every open set $U$ of $M$:
 \begin{assertions}
-\item \emph{(restriction)} if $u$ is a solution on $U$ and $V\subset U$ is open, $u_{|V}$ is a solution on $V$, and $\mathscr C_{u_{|V}}$ is induced by $\mathscr C_u$;
-\item \emph{(gluing)} a map $U\to B$ which is a solution on each open set of a cover of $U$ is a solution on $U$;
-\item \emph{(causality)} $\mathscr C_u$ is causally arc-connected, has the push-up property, and each $x\in U$ is, for every open set $V\subset U$ which contains it, a limit of points of $\Ii V(x)$ and of points of $\Ip V(x)$.
+\item \emph{(restriction)} for every $u\in\mathrm{Sol}(U)$ and every open set $V\subset U$, we have $u_{|V}\in\mathrm{Sol}(V)$, and $\mathscr C_{u_{|V}}$ is the causality induced by $\mathscr C_u$ on $V$;
+\item \emph{(gluing)} for every family $(U_i)_{i\in I}$ of open sets of $M$ with union $U$, and every map $u:U\to B$, if $u_{|U_i}\in\mathrm{Sol}(U_i)$ for all $i\in I$, then $u\in\mathrm{Sol}(U)$;
+\item \emph{(causality)} for every $u\in\mathrm{Sol}(U)$, the causality $\mathscr C_u$ is causally arc-connected and has the push-up property, and, for every open set $V\subset U$ and every $x\in V$, $x$ is in the closure of $\Ii V(x)$ and in the closure of $\Ip V(x)$.
 \end{assertions}
 \end{definition}
 \begin{definition}[Development]\label{def:development}
-A \defn{development} of $S$ is an open set $U\supset S$ with a solution $u$ on $U$, such that $(U,\mathscr C_u)$ is globally hyperbolic and $S$ is a Cauchy surface of it. It is \emph{larger} than $(U',u')$ if $U'\subset U$ and $u'=u_{|U'}$.
+Let a causal equation on $M$ be given. A \defn{development} of $S$ is a pair $(U,u)$, where $U$ is an open set of $M$ with $S\subset U$ and $u\in\mathrm{Sol}(U)$, such that $U$, with the causality $\mathscr C_u$, is globally hyperbolic, and $S$ is a Cauchy surface of it. A development $(U,u)$ of $S$ is \emph{larger} than a development $(U',u')$ of $S$ if $U'\subset U$ and $u'=u_{|U'}$.
 \end{definition}
 \end{structural}
 
@@ -31,16 +31,17 @@ By (3), $\mathscr C_u$ is tarentin. So a development satisfies the condition (3)
 
 \subsection{Where two developments agree}\label{sec:agree}
 
-Let $(U_1,u_1)$ and $(U_2,u_2)$ be two developments of $S$. A \emph{common development} is an open set $V\subset U_1\cap U_2$ on which $u_1=u_2$, and which is a development with this solution.
-
 \begin{structural}
+\begin{definition}[Common development]\label{def:common-development}
+Let $(U_1,u_1)$ and $(U_2,u_2)$ be two developments of $S$. A \emph{common development} of them is an open set $V$ of $M$ with $S\subset V\subset U_1\cap U_2$ and $u_{1|V}=u_{2|V}$, such that $(V,u_{1|V})$ is a development of $S$.
+\end{definition}
 \begin{definition}[Local uniqueness]\label{def:locally-unique}
-Solutions are \defn{locally unique} if, for all developments $(U_1,u_1)$ and $(U_2,u_2)$ of $S$:
+The solutions of a causal equation are \defn{locally unique} for $S$ if, for all developments $(U_1,u_1)$ and $(U_2,u_2)$ of $S$:
 \begin{assertions}
-\item \emph{(start)} there is a common development;
-\item \emph{(restart)} let $V$ be a common development, and $p\in\partial V\cap U_1\cap U_2$. If, for the causality of $u_1$,
+\item \emph{(start)} they have a common development (Definition \ref{def:common-development});
+\item \emph{(restart)} for every common development $V$ of them, with boundary $\partial V$ in $M$, and every $p\in\partial V\cap U_1\cap U_2$, if
 $$\Jm{}(p)\cap\partial V\cap\Jp{}(S)=\{p\}\mean{or}\Jp{}(p)\cap\partial V\cap\Jm{}(S)=\{p\},$$
-there is a common development which is strictly larger than $V$.
+where the futures and the pasts are those of $(U_1,\mathscr C_{u_1})$, then they have a common development $V'$ with $V\subset V'$ and $V'\neq V$.
 \end{assertions}
 \end{definition}
 \begin{theorem}[Where two developments agree]\label{thm:agree}\lean{Causal.LocallyUnique.exists_component, Causal.LocallyUnique.eqOn}
@@ -77,8 +78,8 @@ For Einstein's equation, $E$ is the answer: the spacetime is unknown, and $E$ is
 
 \begin{structural}
 \begin{definition}[Slower]\label{def:nested}
-Let $\mathscr C$ and $\mathscr C'$ be two causalities, defined at least on an open set $W$, with relations $\leq$ and $\leq'$. We say that $\mathscr C$ is \defn[slower causality]{slower} than $\mathscr C'$ on $W$, and that $\mathscr C'$ is \emph{faster}, if
-$$x\leq_Uy\quad\Longrightarrow\quad x\leq'_Uy\qquad\text{for every open set }U\subset W.$$
+Let $W$ be an open set of $M$, let $\mathscr C=(\leq_U,\ll_U)$ be a causality on an open set of $M$ which contains $W$, and $\mathscr C'=(\leq'_U,\ll'_U)$ a causality on an open set of $M$ which contains $W$. We say that $\mathscr C$ is \defn[slower causality]{slower} than $\mathscr C'$ on $W$, and that $\mathscr C'$ is \emph{faster} than $\mathscr C$ on $W$, if, for every open set $U\subset W$ and all $x,y\in U$,
+$$x\leq_Uy\quad\Longrightarrow\quad x\leq'_Uy.$$
 \end{definition}
 \end{structural}
 

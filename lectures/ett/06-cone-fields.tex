@@ -13,14 +13,21 @@ In the whole chapter, $M$ is a manifold of class $C^\infty$, of dimension $d\geq
 
 \subsection{The causality of a cone field}\label{sec:conefields}
 
-A \emph{convex cone} of a vector space is a subset stable under sums and under multiplication by positive numbers. It may be empty.
+A \emph{convex cone} of a real vector space $E$ is a subset $C$ of $E$ such that $v+w\in C$ and $\lambda v\in C$ for all $v,w\in C$ and all $\lambda>0$. It may be empty.
 
 \begin{structural}
 \begin{definition}[Cone fields]\label{def:conefield}
 \begin{assertions}
-\item A \defn[cone field!closed]{closed cone field} $C$ is the data of a convex cone $C(x)\subset T_xM$ for each $x\in M$, contained in $\{l>0\}$ for some linear form $l$ on $T_xM$, such that $\{(x,v):v\in C(x)\text{ or }v=0\}$ is closed in $TM$.
-\item An \defn[cone field!open]{open cone field} $\Omega$ is an open subset of $TM$ whose fibres $\Omega(x)$ are convex cones.
-\item Let $\Omega\subset C$. A \defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\gamma:[a,b]\to M$, $a\leq b$, Lipschitz in the charts, such that $\gamma'(t)\in C(\gamma(t))\cup\{0\}$ for almost every $t$. We write $x\leq_Uy$ if there is one from $x$ to $y$ with values in $U$. A \defn{time-like arc} is a map $\gamma:[a,b]\to M$ of class $C^1$, $a<b$, with $\gamma'(t)\in\Omega$ for every $t$. We write $x\ll_Uy$ if there is a chain of time-like arcs in $U$ from $x$ to $y$.
+\item A \defn[cone field!closed]{closed cone field} $C$ on $M$ is a family $(C(x))_{x\in M}$, where $C(x)$ is a convex cone of $T_xM$, such that, for every $x\in M$, there is a linear form $l$ on $T_xM$ with $l(v)>0$ for all $v\in C(x)$, and that the set $\{(x,v)\in TM:v\in C(x)\text{ or }v=0\}$ is closed in $TM$. We write $v\in C$ if $v\in C(x)$ for some $x\in M$.
+\item An \defn[cone field!open]{open cone field} $\Omega$ on $M$ is an open subset of $TM$ such that $\Omega(x)=\{v\in T_xM:(x,v)\in\Omega\}$ is a convex cone for every $x\in M$. We write $\Omega\subset C$ if $\Omega(x)\subset C(x)$ for every $x\in M$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Relations of cone fields]\label{def:conefield-relations}
+Let $C$ be a closed cone field on $M$, and $\Omega\subset C$ an open cone field.
+\begin{assertions}
+\item A \defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\gamma:[a,b]\to M$, $a\leq b$, such that each $t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ which $\gamma$ sends into the domain of a chart $\chi$ of $M$ for which $\chi\circ\gamma_{|J}$ is Lipschitz, and that $\gamma'(t)\in C(\gamma(t))\cup\{0\}$ for almost every $t\in[a,b]$.
+\item A \defn{time-like arc} of $\Omega$ is a map $\gamma:[a,b]\to M$ of class $C^1$, $a<b$, with $\gamma'(t)\in\Omega(\gamma(t))$ for every $t\in[a,b]$.
+\item Let $U$ be an open set of $M$, and $x,y\in U$. We write $x\leq_Uy$ if there is a causal curve $\gamma:[a,b]\to M$ of $C$ with $\gamma([a,b])\subset U$, $\gamma(a)=x$ and $\gamma(b)=y$. We write $x\ll_Uy$ if there are $N\geq1$ and points $x_0=x,x_1,\dots,x_N=y$ such that, for $k=1,\dots,N$, there is a time-like arc of $\Omega$ from $x_{k-1}$ to $x_k$ with values in $U$.
 \end{assertions}
 \end{definition}
 \end{structural}
@@ -30,7 +37,7 @@ signal goes through $x$. In a chart, a Lipschitz map is differentiable almost ev
 
 \begin{structural}
 \begin{theorem}\label{thm:conefield-causality}\lean{Causal.ConePair.causality, Causal.ConePair.causality_causallyArcConnected}
-Let $\Omega\subset C$ be an open and a closed cone field. The relations $\leq_U$ and $\ll_U$ form a causality on $M$, and it is causally arc-connected (Definition \ref{def:arc}).
+Let $\Omega\subset C$ be an open and a closed cone field. The relations $\leq_U$ and $\ll_U$ of Definition \ref{def:conefield-relations} form a causality on $M$, and it is causally arc-connected (Definition \ref{def:arc}).
 \end{theorem}
 \end{structural}
 \begin{proof} \emph{Order, monotonicity.} Curves can be put end to end, constant curves are causal, and time-like arcs are causal curves.
@@ -70,7 +77,7 @@ $l_i(q-p)\geq0$, and the segment from $p$ to $q$ is a time-like arc of $\Omega'$
 \begin{structural}
 \begin{theorem}[Limits of causal curves]\label{thm:conefield-limits}\lean{Causal.IsLipCurve.of_tendsto_of_equiLipschitz, Causal.ConePair.exists_opens_closure_le}
 \begin{assertions}
-\item Let $C_0\supset C_1\supset\cdots$ be closed cone fields with intersection $C$, and let $\gamma_n:[0,1]\to M$ be a causal curve of $C_n$. If the $\gamma_n$ converge uniformly to $\gamma$ and are Lipschitz with the same constant in the charts, then $\gamma$ is a causal curve of $C$.
+\item Let $C_0\supset C_1\supset\cdots$ be closed cone fields with intersection $C$, let $\gamma_n:[0,1]\to M$ be a causal curve of $C_n$ for each $n\in\N$, and $\gamma:[0,1]\to M$ a continuous map to which $(\gamma_n)$ converges uniformly, for a distance which defines the topology of $M$. Assume that each $t\in[0,1]$ has a neighbourhood $J$ in $[0,1]$ for which there are a chart $\chi$ of $M$, $K>0$ and $n_0\in\N$ such that, for all $n\geq n_0$, $\gamma_n(J)$ is in the domain of $\chi$ and $\chi\circ\gamma_{n|J}$ is $K$-Lipschitz. Then $\gamma$ is a causal curve of $C$.
 \item Every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed in $U\times U$.
 \end{assertions}
 \end{theorem}
@@ -91,7 +98,7 @@ Here are the global hypotheses. They read $C$ only.
 
 \begin{structural}
 \begin{definition}[Hyperbolic]\label{def:conefield-hyperbolic}
-A closed cone field $C$ is \defn[hyperbolic cone field]{hyperbolic} if $\leq$ has no time loop, and if $J(K,K')=\Jp{}(K)\cap\Jm{}(K')$ is compact for all compact subsets $K,K'$ of $M$.
+Let $C$ be a closed cone field on $M$, let $\leq$ be its relation on $M$ (Definition \ref{def:conefield-relations}), and $\Jp{}$, $\Jm{}$ the futures and the pasts for $\leq$. We say that $C$ is \defn[hyperbolic cone field]{hyperbolic} if, for all $x,y\in M$, $x\leq y$ and $y\leq x$ imply $x=y$, and if, for all compact subsets $K$ and $K'$ of $M$, the set $J(K,K')=\Jp{}(K)\cap\Jm{}(K')$ is compact.
 \end{definition}
 \end{structural}
 
@@ -110,7 +117,7 @@ Let $C$ be a closed cone field.
 (3) There is a small time-like arc through each point $x$, from $p$ to $q$, and $x$ is in the open set $\Ip{}(p)\cap\Ii{}(q)$: this is tarentin. If $C$ is hyperbolic, the intervals $J(p,q)$ are compact. Conversely, if the causality is globally hyperbolic, $J(K,K')$ is compact by Theorem \ref{thm:gh-consequences} (2).
 \end{proof}
 
-\noindent An \defn[enlargement]{enlargement} of $C$ is a closed cone field $D$ such that $C\subset\Omega'\subset D$ for some open cone field $\Omega'$. We write $J_D$ for the relation of $D$, and $\Ip{\Omega'}$ for that of $\Omega'$.
+\noindent Let $C$ be a closed cone field on $M$. An \defn[enlargement]{enlargement} of $C$ is a closed cone field $D$ on $M$ for which there is an open cone field $\Omega'$ on $M$ with $C\subset\Omega'\subset D$. We write $\Jp D$, $\Jm D$ and $J_D(K,K')$ for the futures, the pasts and the sets $J(K,K')$ of the relation of $D$. For $x\in M$, $\Ip{\Omega'}(x)$ is the set of the $y$ for which there is a chain of time-like arcs of $\Omega'$ from $x$ to $y$.
 
 \begin{lemma}[Enlargements]\label{lem:enlarge}\lean{Causal.ClosedConeField.exists_isEnlarging, Causal.ClosedConeField.exists_patched_enlargement}
 Let $C$ be a closed cone field.
@@ -182,7 +189,7 @@ It satisfies $T(x)<T(y)$ if $x\leq y$ and $x\neq y$. It is a Cauchy time functio
 \end{theorem}
 \end{structural}
 
-The theorem is due to Fathi and Siconolfi \cite[Theorem 1.3]{FS} for continuous fields of cones with an interior, which they also assume stably causal, and to Bernard and Suhr \cite[Theorem 3]{BS} in this generality, with the inequality \eqref{eq:steep}. A function $\rho$ exists: with $(K_j)$ an exhaustion, take $\rho=\sum_j(1-\chi_j)$, where $\chi_j$ is $1$ on $K_j$ and has its support in $K_{j+1}$. We say that $T$ is \defn[steep function]{steep} for $\rho$ if \eqref{eq:steep} holds.
+The theorem is due to Fathi and Siconolfi \cite[Theorem 1.3]{FS} for continuous fields of cones with an interior, which they also assume stably causal, and to Bernard and Suhr \cite[Theorem 3]{BS} in this generality, with the inequality \eqref{eq:steep}. A function $\rho$ exists: with $(K_j)$ an exhaustion, take $\rho=\sum_j(1-\chi_j)$, where $\chi_j$ is $1$ on $K_j$ and has its support in $K_{j+1}$. For two functions $T,\rho:M\to\R$ of class $C^\infty$ and a closed cone field $C$, we say that $T$ is \defn[steep function]{steep} for $\rho$ (and for $C$) if \eqref{eq:steep} holds.
 
 \medskip
 \noindent\textbf{The idea.} \emph{(a)} Let $D$ be a hyperbolic enlargement of $C$, and let $A$ be a future for $D$. A signal of $C$ can enter $A$, and cannot leave it. So \enquote{being in $A$} is a clock with two values, $0$ and $1$. The wider cones leave some room at the boundary of $A$, and in this room the passage from $0$ to $1$ can be made smooth. \emph{(b)} Such a step is constant far from $\partial A$, so it is a good clock only near one point. We add steps,
@@ -206,7 +213,7 @@ Let $D$ be a hyperbolic enlargement of $C$, $K$ a compact set, and $x$ a point w
 \end{tikzpicture}
 \end{lecfigure}
 
-\begin{proof} Let $C\subset\Omega'\subset D$. We say that $A\subset M$ is an \emph{upper set} if it contains the chronological future of its points for $\Omega'$. Then a point of $\Ip{\Omega'}(q)$ is in $A$ as soon as $q\in\overline A$, since its past is open. Let $g:\R\to\R$ be of class $C^\infty$, zero on $]-\infty,0]$, with $g>0$ and $g'>0$ on $]0,+\infty[$.
+\begin{proof} Let $C\subset\Omega'\subset D$. We say that $A\subset M$ is an \emph{upper set} if $\Ip{\Omega'}(a)\subset A$ for every $a\in A$. Then a point of $\Ip{\Omega'}(q)$ is in $A$ as soon as $q\in\overline A$, since its past is open. Let $g:\R\to\R$ be of class $C^\infty$, zero on $]-\infty,0]$, with $g>0$ and $g'>0$ on $]0,+\infty[$.
 
 \emph{1. A cap.} Let $p\in M$. In a chart at $p$, let $l_1,\dots,l_N$ be the forms of Lemma \ref{lem:form} (2). By compactness, there is $r>0$, as small as we want, such that for $y$ in the ball of radius $r$ around $p$ the $l_i$ are positive on $C(y)$, and the vectors $v\neq0$ with $l_i(v)\geq-\abs v$ for all $i$ are in $\Omega'(y)$. For $q$ near $p$, let
 $$w(y)=N+1-\sum_{i=1}^Ne^{-k\,l_i(y-q)}\mean{and}f_q=\chi\cdot(g\circ w),$$
@@ -262,9 +269,12 @@ that we want; its inverse is $x\mapsto(\Phi_{-T(x)}(x),T(x))$, and $S$ is a hype
 
 \begin{structural}
 \begin{definition}[Causality of a metric]\label{def:metric}
-Let $g$ be a \emph{continuous} Lorentzian metric on $M$, with a \defn{time orientation}: a continuous vector field $X$ with $g(X,X)<0$, which says what the future is. We set
-$$C_g=\{v\neq0:g(v,v)\leq0,\ g(X,v)<0\},\qquad\Omega_g=\{v:g(v,v)<0,\ g(X,v)<0\}.$$
-The \emph{causality of $g$} is that of $\Omega_g\subset C_g$.
+A \emph{continuous Lorentzian metric} on $M$ is a family $g=(g_x)_{x\in M}$, where $g_x$ is a symmetric bilinear form of signature $(-,+,\dots,+)$ on $T_xM$, whose coefficients in the charts of $M$ are continuous functions. A \defn{time orientation} of $g$ is a continuous vector field $X$ on $M$ with $g_x(X(x),X(x))<0$ for every $x\in M$. Let $g$ be a continuous Lorentzian metric with a time orientation $X$. For $x\in M$, we set
+$$\begin{aligned}
+C_g(x)&=\{v\in T_xM:v\neq0,\ g_x(v,v)\leq0,\ g_x(X(x),v)<0\},\\
+\Omega_g(x)&=\{v\in T_xM:g_x(v,v)<0,\ g_x(X(x),v)<0\}.
+\end{aligned}$$
+The \emph{causality of $g$}, for the time orientation $X$, is that of $\Omega_g\subset C_g$ (Theorem \ref{thm:conefield-causality}).
 \end{definition}
 \end{structural}
 
