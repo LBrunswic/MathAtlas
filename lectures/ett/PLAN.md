@@ -48,6 +48,7 @@ Examples: why one side at a time (a line without chronological past); the light-
 | label | point | used by |
 |---|---|---|
 | `def:cauchy-time` | a time function from −∞ to +∞ along each inextensible curve | 9, 7 |
+| `prop:levels` | every level of a strict Cauchy time function is a Cauchy surface | next, 9 |
 | `thm:geroch` | globally hyperbolic ⟹ a Cauchy time function ⟹ a Cauchy surface | 5, 9, 7 |
 | `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (scaffold: OQ-202) | next, 5, 7 |
 | `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | 7 (proved, in the scaffold: OQ-202) |
@@ -114,6 +115,6 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 | 8 | written 2026-12-30, in the notes | `audit/08.json`: 20 corrections (5 major, all in the prose or on a missing step) and 6 cuts, applied |
 | 6 | written 2026-12-30, in the notes | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
 | 7 | written 2026-12-30, in the notes | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
-| 9 | written 2026-12-30, in the notes | `audit/09.json`: 14 corrections (3 major, in the prose) and 3 cuts, applied. Then revised with the ideal points (T-abs-ideal-points): `audit/09d.json` running |
+| 9 | written 2026-12-30, in the notes | `audit/09.json`: 14 corrections (3 major, in the prose) and 3 cuts, applied. Then revised with the ideal points (T-abs-ideal-points): `audit/09d.json`: 2 sentences which said too much and 10 small corrections, applied |
 | 10 | written 2026-12-30, in the notes | `audit/10.json`: 13 corrections (2 major, in the prose) and 3 cuts, applied |
-| all | one reading of the whole (`audit/whole.json`): 37 corrections applied. Its structure proposals 1 to 10 are carried out (`audit/structure-report.json`); a second reading is running: `audit/structure.json` | |
+| all | one reading of the whole (`audit/whole.json`): 37 corrections applied. Its structure proposals 1 to 10 are carried out (`audit/structure-report.json`); read again by another reader (`audit/structure.json`: 10 small corrections, applied) | |

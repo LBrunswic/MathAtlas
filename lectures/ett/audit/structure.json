@@ -1,0 +1,136 @@
+{
+ "task": "the points to be read again after the restructuring (structure-report.json, check_again), the order of the dependencies, the introduction, the names of the moved statements",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "The restructuring is sound. No false statement, no proof which uses a later chapter. Ten corrections, all minor: two statements made complete, two announcements made explicit, one Lean name, and words.",
+ "errors": [
+  {
+   "file": "lectures/ett/notes.tex",
+   "severity": "minor",
+   "old": "a maximal extension. It contains no metric.",
+   "new": "a maximal extension. Its theorems contain no metric.",
+   "why": "Metrics are in the examples of Part I: the bubble (Chapter 1), vacuum spacetimes and the two conformal metrics (Chapter 5)."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "is the theory: it contains no metric.",
+   "new": "is the theory: its theorems contain no metric.",
+   "why": "The same sentence, the same reason."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "Let $M$ be tarentin and causally arc-connected, without time loop, and with the push-up property. Assume that",
+   "new": "Let $M$ be a topological spacetime, tarentin and causally arc-connected, without time loop, and with the push-up property. Assume that",
+   "why": "In Chapter 5 « spacetime » was fixed; here nothing says what M is. Lean asks a first countable space; the proof uses « limit of points » only."
+  },
+  {
+   "file": "lectures/ett/03-clocks.tex",
+   "severity": "minor",
+   "old": "and $x\\leq y$ implies $K^-(x)\\subset K^-(y)$.\n\\end{lemma}",
+   "new": "and $x\\leq y$ implies $K^-(x)\\subset K^-(y)$. The same holds for $K^+$ and the opposite relations, if each $x\\in M$ is a limit of points of $\\Ip{}(x)$.\n\\end{lemma}",
+   "why": "The two Lean names on K+ are listed, Chapter 5 uses the lemma for the opposite relations, and Theorem thm:local-measures needs it for the future; the statement did not say it. Push-up, tarentin, curves and the absence of loops do not change when time is reversed."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "This is Lemma \\ref{lem:reach-monotone}. By (5), it remains to see that",
+   "new": "This is Lemma \\ref{lem:reach-monotone}: there is no time loop, since $M$ is strongly causal, and the other hypotheses are (1), (2), (3) and (5). It remains to see that",
+   "why": "The hypotheses of the lemma are new in this place, and « without time loop » comes from « strongly causal », which is why (6) assumes it."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "smooth clock (Chapter~\\ref{ch:cones}) & a closed cone field & the cones are bounded",
+   "new": "smooth clock (later, Chapter~\\ref{ch:cones}) & a closed cone field & the cones are bounded",
+   "why": "The table is introduced by « The theorems of Part I are proved already »: with the new order the smooth clock is neither in Part I nor proved yet."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "which can be chosen smooth (Theorem \\ref{thm:singular-smooth}), and a maximal Cauchy extension.",
+   "new": "and a maximal Cauchy extension. (The clock can be chosen smooth: Theorem \\ref{thm:singular-smooth}, in Chapter~\\ref{ch:cones}.)",
+   "why": "The only reference of Chapters 6 to 8 to a result of Chapter 9 inside a numbered item. It is in an example, and is not used; the reader must see that it is announced."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "Causal.SingularRowsGeroch.geroch_sing_i_imp_ii, Causal.Causality.IsCauchyTimeFunction.isCauchySurface, ",
+   "new": "Causal.SingularRowsGeroch.geroch_sing_i_imp_ii, Causal.Causality.IsCauchyTimeFunction.isCauchySurface_level, ",
+   "why": "The name in the text is for the level 0 only; the one for every level is in the library now, and is the Lean of Proposition prop:levels."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "the metric has no limit at the lines, but the cones stay bounded there. This is all that the method needs.",
+   "new": "the metric has no limit at the lines (Section \\ref{sec:no-metric}), but in well chosen coordinates the cones stay bounded there. This is all that the method needs.",
+   "why": "« Bounded » depends on the coordinates: section 7.5 has just said that in the conformal coordinate the cones close up below 2π, and open up to a plane above. It holds in the coordinates (t,z) and (τ,z), which the next sentences choose."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "$T$ is continuous, and it is open since $dT\\neq0$; so it is a Cauchy time function, and it is strict by 2. By 3, it takes all the real values on each inextensible curve. So its levels are Cauchy surfaces, as in the proof of Proposition \\ref{prop:levels}.",
+   "new": "$T$ is continuous, and it is open since $dT\\neq0$. By 2 and 3, it is a strict Cauchy time function: by 3, each inextensible curve can be defined on $\\R$, and $T$ takes all the real values on it. So its levels are Cauchy surfaces, by the last sentences of the proof of Proposition \\ref{prop:levels}.",
+   "why": "« So » came before the behaviour at the ends of the curves, which is a part of the definition. And only the end of the proof of prop:levels is used: its beginning (open interval) uses the absence of end point, which part 3 gives here by Peano's argument."
+  }
+ ],
+ "read_again": {
+  "lem:reach-monotone": "Right in the new generality. The proof uses: Z closed (I+(w) open); prop:reach (push-up); tarentin for a ≤ x near x with x in the interior of J+(a); no time loop, twice; a causal curve from x to y, and its last point in Z. Global hyperbolicity is used nowhere. Lean with S = Z: StronglyTarentinPastOff, ChronalPastEmptyOn, KPastOn are the hypothesis, of_tarentin gives KPastDenseOn, Jminus_subset_closure_Kminus the density (at x itself, x being in J-(x)), Kminus_subset_of_le the inclusion. The statement did not speak of K+ (errors).",
+  "use in thm:singular-local (6)": "Right. Hypotheses: (3) tarentin, (1) curves, (2) push-up, no loop from strongly causal, (5) for the alternative; the equality K-(x) = J-(x) without x on a BTZ line is proved there. For the future the text uses K+ = I+ and push-up: right. Lemma lem:reach-monotone does not use (6): no circle.",
+  "use in Chapter 5": "Right. Condition (3) of def:geometry gives the hypotheses for a globally hyperbolic M (no loop included), and for the opposite relations since each x is a limit of I+(x). prop:first and the restart of Chapter 7 use it for K- and K+.",
+  "prop:levels": "Right. The first step needs a point after c(b) (no end point), a curve to it, and no time loop, which strongly causal gives, and which a strict T gives too. So « strongly causal » is not used by the text: Lean asks it. Kept, the statement must be the Lean one. No circle: thm:escape (1) is before.",
+  "end of the proof of thm:smooth-clock": "Right. No strong causality is needed: the interval is open by Peano's argument, T takes all the values, it is strict. Order of the sentences corrected.",
+  "solution of ex:counting": "Right. The field X of thm:singular-geroch is not zero, so there is no fixed point; it is tangent to the lines, so the flow keeps the singular set, a closed set and a submanifold of dimension 1 (each Sing_α is, and they are locally finite, a chart meeting one line); its orbits in it are open, hence are the components. Inextensible: a limit at an end would be a fixed point. The singular points of S are closed in S and isolated. Nothing of Chapter 9 is used.",
+  "section 9.5": "Right after the move. Everything which it uses is before: prop:singular-type, thm:singular-geroch, thm:singular-cbg (for the maximal Cauchy extension), eq:speed, def:conefield, thm:smooth-clock, cor:smooth-splitting. One sentence corrected.",
+  "opening of Chapter 9": "Right. « Until now the spacetimes of this part were made of a few models » is true of Chapters 6 and 7, and of the examples and theorems on particles of Chapter 8; its first theorem is on any spacetime. Acceptable.",
+  "headings of the two parts": "Right, but for « It contains no metric » (errors). Seen on the pages 7 and 45, and in the table of contents."
+ },
+ "dependencies": {
+  "method": "All the \\ref and \\eqref of the eleven files, with the environment in which each one is, compared with the order of notes.tex; then a search of the words cone field, Lipschitz, smooth clock, continuous metric.",
+  "proofs of Chapters 6 to 8": "None uses Chapter 9. References to it in Chapter 7: the table of 7.2 and a sentence of 7.5 (text), and the example ex:two-kinds. None in 6 and 8.",
+  "other forward references": "In statements and proofs: none. In examples: Chapters 1 (the proof of the bubble, the models), 3 (the model E_0), announced. In an exercise: ex:cauchy (1) of Chapter 2 quotes prop:minkowski of Chapter 6 for {t = 0}; its solution does not use it, and the proof of prop:minkowski does not use the exercise. In the text: announcements only (thm:models in Chapter 3; Chapters 7 and 9 in Chapters 4 and 5).",
+  "Chapter 10": "uses thm:lipschitz, thm:geroch-converse and Chapter 5: all before."
+ },
+ "introduction": {
+  "figure": "Agrees: particles (6, 7), adding points (8), cone fields (9), waves (10), in this order, by \\ref.",
+  "table": "Agrees; it names no chapter of Part II.",
+  "plan": "« first to construct, then with cones which change from point to point » agrees with the text of Part II.",
+  "prerequisites": "Covering spaces in Chapter 6, manifolds in Chapter 7, differential geometry in 9 and 10: right for the theorems. (Examples of Chapter 5 have smooth metrics.)",
+  "three reasons": "The list of the second reason, particles, low regularity, other cones, is now in the order of the chapters."
+ },
+ "lean_names": {
+  "lem:reach-monotone": "All seven names exist and are strict; at least as strong as the text.",
+  "prop:levels": "IsCauchyTimeFunction.isCauchySurface_level: T1, causally arc-connected, strongly causal, J± ≠ {p}, strict: the statement, word for word.",
+  "thm:geroch": "isCauchySurface_gerochTime_level is the last assertion for every s. Right.",
+  "thm:singular-geroch": "The name for the level 0 can be replaced by the exact one (errors).",
+  "thm:singular-smooth": "Same five names as before the move; same verdict as in 08.json.",
+  "gate": "tools/lecture.py check passes; the copy in /tmp builds, 109 pages, no undefined reference."
+ },
+ "plan_md": {
+  "note": "Not a .tex; for the coordinator. PLAN.md still has the old order and numbers.",
+  "changes": [
+   "Part II: 6 flat models, 7 particles, 8 adding points, 9 cone fields, 10 waves; columns « used by » of Part I with these numbers: thm:arc-local 5, 7; thm:hyp-local 7; thm:gh-consequences 4, 5, 7, 9; def:reach 4, 5, 7; thm:local-measures 7; def:cauchy-time 7, 9; thm:geroch 5, 7; thm:cauchy-closed 5, 7, 8; thm:geroch-converse 7, 10; thm:splitting 7; def:geometry, def:rigid, def:restart 7; def:cauchy-extension, thm:cbg 7, 8.",
+   "New in the spine: prop:levels (Chapter 4), a structural point used by thm:geroch and thm:smooth-clock. lem:reach-monotone is a tool of Chapter 3. thm:singular-smooth goes with the cone fields.",
+   "Questions by chapter: 218 with adding points; 180, 217, 136 with cone fields."
+  ]
+ },
+ "audited": {
+  "lectures/ett/notes.tex": "c1a545907b83bb7c5887f5ea72956888cdad7d53a941d5a8e93a71c821bf7642",
+  "lectures/ett/00-introduction.tex": "a53585d653f4ec490b6688093bec8924ef7285beea30ad46d5b3b4596c391221",
+  "lectures/ett/01-causalities.tex": "0e109e465aabf37f3067ab6e0d398f253efadb41e74da28f079930f83ec75be9",
+  "lectures/ett/02-curves.tex": "eade3d5c7395cfb38eb7aa677ea10013785cf0010f5d70322ef17e392a0adff1",
+  "lectures/ett/03-clocks.tex": "35b135655855322f7012bfd6d720eec2accd0ebf778c60ff9ca55e3b46ca5158",
+  "lectures/ett/04-geroch.tex": "8720393d421e97796da6f65c6272c86e2d9392255dbb34b2a4057f7331e1ef59",
+  "lectures/ett/05-maximal.tex": "06314534766a0ed4d0f8531d1a2c3c3f37cd64fa8c5bbe8597c67bb34e49a833",
+  "lectures/ett/06-cone-fields.tex": "1f9367b8c106b8a24d20ce96c17cafd5b13614bfff4369b26c6775107e27ab93",
+  "lectures/ett/07-flat-models.tex": "199845e59a6f6c236f96962082d8188e5b5ad2d90175a2aaaee986aae4fb4db4",
+  "lectures/ett/08-particles.tex": "5f040d82b7795690dce7c535ad93cf876f544c9c4faee757d18843e5ea3bcd00",
+  "lectures/ett/10-waves.tex": "2951447161e4a2d516a2f98d2c7c5c0158c504e0227e45fd5d16a87201e63230"
+ },
+ "method": "Statements and proofs read again by hand; Lean statements read in the sources, nothing built in the hub. Each `old` occurs once; the corrections were applied together to a copy, which builds.",
+ "not_checked": [
+  "09-adding-points.tex, audited by ad7b101975c51e706",
+  "what the restructuring did not touch"
+ ]
+}
