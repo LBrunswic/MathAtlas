@@ -2189,3 +2189,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - OQ-195 (DEC-379), OQ-155 and OQ-108 (DEC-380), one row of OQ-199 (DEC-381), « cosheaf » (DEC-382). rem:deux_pushup and rem:pas_plat are marked. Nothing is left on Chapter 1.
 - the author, on Theorem 2.12: the statement was unclear, and why not Zorn's lemma. Rewritten: « inextensible after its end » is a definition; the proof measures a curve by the basic open sets which it visits, and not by its oscillations; a paragraph says where the countable basis enters. By hand, read by a second reader (lectures/ett/audit/extend.json); the statement is in Lean.
 - asked of the author: « for n ≥ 1 » in rem:galileo_spacetime_not_strongly
+
+## 2026-12-30 · the converse of Geroch in the strict library
+- « for n ≥ 1 » is added (DEC-383): rem:galileo_spacetime_not_strongly is marked, by one theorem (Causal.galileo_spacetime_not_strongly).
+- « Include it » (DEC-384): GerochClosedOnly, CauchyClosedOrder and SingularBTZMaximalPaper graduated, with the lists of the audits of 2026-12-24. The last exit from a compact set is now proved once (Causal.Complete.Closed). In Chapter 4, Corollary cor:three-forms is the theorem of the paper; the converse with particles (Chapter 7) is strict too.
+- asked of the author: the mark of theo:geroch (what stays of OQ-202). Then OQ-210 (theo:geroch_sing), OQ-209 (dimension 1), and a pin bump of lean-lorentz for theo:geroch_mr.

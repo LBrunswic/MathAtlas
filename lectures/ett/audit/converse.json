@@ -1,0 +1,253 @@
+{
+ "target": "converse of Geroch in the strict library, DEC-383, DEC-384 (2026-12-30)",
+ "verdict": "major",
+ "build": {
+  "ok": true,
+  "how": "lake build --no-build Causal CausalScaffold under the lock: all targets up to date; probes by lake env lean in /tmp",
+  "sorry_in_new_or_graduated_files": 0,
+  "axioms": "standard, 13 declarations printed"
+ },
+ "checked": [
+  "graduated files: diff against HEAD's scaffold versions: imports, docstrings, and exists_exit replaced by Causality.le_opens_or_exists_frontier (same statement); no other statement changed",
+  "instance files: statements right, SCOPE verified on the dependency closure of each input (what uses strong causality or global hyperbolicity); no edit",
+  "tools/lecture.py check lectures/ett and tools/registers.py check pass"
+ ],
+ "findings": [
+  {
+   "severity": "major",
+   "where": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean:42 (and SCOPE, :30)",
+   "what": "The marked theorem has `1 ≤ n` as a global hypothesis, so the slab sentence and the sentence on open sets are certified for n ≥ 1 only. The remark says them for every n, and DEC-383 adds « n ≥ 1 » to « not strongly causal ». SCOPE says « The slab and the open sets are said for every n »: false of this theorem. The proofs do not use n ≥ 1 there. The edits move the hypothesis into the two failures; the edited file was compiled with warningAsError, axioms propext, Classical.choice, Quot.sound. Everything else in the statement is right: both readings of « no point has a basis », and the models of the section (E_α for α > 0, E_{2π} = Minkowski, E₀) are all covered."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean, checklist",
+   "what": "The row « Galileo's spacetime » has ✓, while the relations are not the printed ones but those of DEC-380: ⚠ as ruled."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/README.md:183",
+   "what": "The column « certifies » gives theo:geroch to GerochClosedOnly, which is not marked (OQ-202). No Lean docstring bold-marks theo:geroch: checked."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/CauchyClosedOrder.lean, SCOPE",
+   "what": "« by hand, not in Lean » covers three examples; two are in Lean (the timelike circle, chronological Minkowski space, the latter now in the strict library too)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/kb/entries/0421, 0424, 0425",
+   "what": "Three entries still say that the files are in the scaffold and wait on OQ-202."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/04-geroch.tex, spine",
+   "what": "« the three forms of the theorem of Geroch » is not explained: the forms are three conditions, not named there."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/04-geroch.tex, cor:three-forms",
+   "what": "The Lean list has minkowski_of_isCauchySurface, which does not prove the corollary (an instance of (3) ⇒ (1), without the measures); the table says « the Lean statements which prove it ». The statement is geroch_of_isCausal hypothesis by hypothesis; metrizable follows from locally compact, Hausdorff, countable basis (Urysohn). The proof is right."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/04-geroch.tex, notes for the author",
+   "what": "« you ruled that it is added » is said of `≤_U` closed for one U; DEC-148 rules « ≤ closed near every point ». They are equivalent with a Cauchy surface (IsCauchySurface.tfae_closed_near), which has to be said."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/04-geroch.tex, notes for the author",
+   "what": "« One question is left »: the same page asks two others (OQ-209, OQ-225)."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/04-geroch.tex, notes for the author, dimension 1",
+   "what": "« proved ... by Theorem thm:geroch-converse » omits the step « a Cauchy surface excludes time loops », and that the assembly is only compiled by an audit: lean-lorentz has not moved its pin."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/99-back.tex:2",
+   "what": "The legend of « Waits on » has no object: no statement of the notes has \\scaffold any more."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/notes.pdf",
+   "what": "Built before the last edit of 09-adding-points.tex: it still prints « in files which wait for the answer to the question of Chapter 4 (OQ-202) ». Build it again after the edits. No edit given."
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, DEC-384",
+   "what": "The question was on the converse and « the Lean files for it ». The graduation of SingularBTZMaximalPaper and of the instances is a consequence drawn by Claude, and the row gives it to the author."
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, DEC-383",
+   "what": "« the statement of record is Causal.… » is not in the answer of the author."
+  },
+  {
+   "severity": "minor",
+   "where": "registers/DECISIONS.md, OQ-202, OQ-209, OQ-210",
+   "what": "OQ-202 still blocks theo:geroch_sing and theo:geroch_mr, against the curation (OQ-210; OQ-198 and OQ-209); OQ-209 and OQ-210 still say that files or the mark wait on OQ-202."
+  },
+  {
+   "severity": "minor",
+   "where": "papers/ett/certificate/curation.toml, theo:geroch_sing",
+   "what": "blocked_on rests on SingularBTZMaximalPaper.gh_of_cauchy, but neither the file nor gh_of_cauchy and gh_iff are in extra_lean_files and decls. To add with the next curation. No edit given. The other changed rows of the two curations have no false sentence."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/SingularRowsGerochEquiv.lean:43-55",
+   "what": "Not changed here, and now false: geroch_sing_iii_imp_i is « stated, not proved », and its sorry says that the library has no proof. gh_of_cauchy (strict since DEC-384) proves it, with fewer hypotheses, so the sorry can go. No edit given."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-gx (EGeZeroCausality, EGeZeroTube, EGeZeroGluing, EGeZeroExtensionCausality, MaxExtensionGeZero), roadmap/roadmap.toml (T-ett-geroch-engine-strict)",
+   "what": "For /atlas-team, not this loop: « files that wait on OQ-202 » is stale. True of the commit lean-gx pins. No edit given."
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "theorem galileo_spacetime_not_strongly {n : ℕ} (hn : 1 ≤ n) :\n    ¬ (galileoCurve n).StronglyCausal ∧",
+   "new": "theorem galileo_spacetime_not_strongly {n : ℕ} :\n    (1 ≤ n → ¬ (galileoCurve n).StronglyCausal) ∧",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "    (∀ p : ℝ × (Fin n → ℝ), ¬ ∀ N ∈ 𝓝 p,",
+   "new": "    (1 ≤ n → ∀ p : ℝ × (Fin n → ℝ), ¬ ∀ N ∈ 𝓝 p,",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "  haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n  have basis : ∀ p",
+   "new": "  have basis : 1 ≤ n → ∀ p",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "    intro p h\n",
+   "new": "    intro hn p h\n    haveI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩\n",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "  refine ⟨fun h => basis 0 (h 0), slab,",
+   "new": "  refine ⟨fun hn h => basis hn 0 (h 0), slab,",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "**, `n ≥ 1`: Galileo's spacetime is not strongly causal; a causally convex set with two points\nof times `t₀ < t₁` contains the slab `{t₀ < t < t₁}`; a non-empty open set has two such points; no point has a basis of causally convex\nneighbourhoods. Minkowski",
+   "new": "**: for `n ≥ 1` Galileo's spacetime is not strongly causal; for every `n`, a causally convex set with two\npoints of times `t₀ < t₁` contains the slab `{t₀ < t < t₁}`, and a non-empty open set has two such points; for `n ≥ 1` no point has a basis\nof causally convex neighbourhoods. Minkowski",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "| — | ⚠ strengthened, as ruled (DEC-383): `1 ≤ n`.",
+   "new": "| — | ⚠ strengthened, as ruled (DEC-383): `1 ≤ n`, in the two sentences « not strongly causal » and « no point has a basis » only.",
+   "severity": "major"
+  },
+  {
+   "file": "lean-causal/Causal/Remarks/GalileoNotStronglyCausal.lean",
+   "old": "| Galileo's spacetime `ℝ^{n+1}` | ✓ `Causal.galileoCurve n`, on `ℝ × (Fin n → ℝ)` |",
+   "new": "| Galileo's spacetime `ℝ^{n+1}` | ⚠ as ruled (DEC-380): given by its curves, `Causal.galileoCurve n`, on `ℝ × (Fin n → ℝ)`, not by the printed relations |",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/Causal/CauchyClosedOrder.lean",
+   "old": "* **What cannot be dropped**, by hand, not in Lean. *Causal*, for strong causality and global\n  hyperbolicity: the timelike circle, `S` a point, where `≤` is closed. *Local causal closedness*: chronological Minkowski space, strongly causal and not globally hyperbolic\n  (`CausalScaffold.GerochCauchy`). *Tarentin, or `J^±(S)` closed*: on",
+   "new": "* **What cannot be dropped.** *Causal*, for strong causality and global\n  hyperbolicity: the timelike circle, `S` a point, where `≤` is closed (`Causal.CauchyCausal.Instances`). *Local causal closedness*: chronological Minkowski space, strongly causal and not globally hyperbolic\n  (`CausalScaffold.GerochCauchy`; `Causal.Model.GerochComplete` in the strict library). *Tarentin, or `J^±(S)` closed*, by hand, not in Lean: on",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/README.md",
+   "old": "`Causal.Model.GerochClosedOnly` | `theo:geroch` | ETT programme",
+   "new": "`Causal.Model.GerochClosedOnly` | — | cites, unmarked (OQ-202): `theo:geroch`; ETT programme",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/kb/entries/0424-every-extension-of-an-open-set-of-e0-is-onto.md",
+   "old": "The two agree for singular flat spacetimes by files of the scaffold that wait on OQ-202 (`CausalScaffold.SingularBTZMaximalPaper`).",
+   "new": "The two agree for singular flat spacetimes (`Causal.SingularBTZMaximalPaper.gh_iff`, strict since DEC-384).",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/kb/entries/0421-points-without-chronological-past-are-added-below.md",
+   "old": "nor without its\ncondition: « globally hyperbolic » means « causal, with compact diamonds », until OQ-202 is answered.",
+   "new": "nor without its\nmeaning of « globally hyperbolic »: « causal, with compact diamonds » in these files, « has a Cauchy surface » in `Causal.Remarks.SingularBTZMaximalPaper` (strict since DEC-384).",
+   "severity": "minor"
+  },
+  {
+   "file": "lean-causal/kb/entries/0425-glue-all-the-extensions-at-once.md",
+   "old": "`CausalScaffold.SingularBTZMaximalPaper`, until OQ-202 is answered.",
+   "new": "`Causal.Remarks.SingularBTZMaximalPaper` (strict since DEC-384).",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": ": then the three forms of the theorem of Geroch are equivalent (Corollary \\ref{cor:three-forms}).",
+   "new": ". So \\enquote{globally hyperbolic}, \\enquote{there is a strict Cauchy time function} and \\enquote{there is no time loop, and a Cauchy surface} are then equivalent (Corollary \\ref{cor:three-forms}).",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "\\lean{Causal.Causality.geroch_of_isCausal, Causal.Causality.localLimitsLe_of_forall_exists_closedOn, Causal.minkowski_of_isCauchySurface}",
+   "new": "\\lean{Causal.Causality.geroch_of_isCausal, Causal.Causality.localLimitsLe_of_forall_exists_closedOn}",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "Without it (iii)$\\Rightarrow$(i) is false (Example \\ref{ex:chrono}), and you ruled that it is added.",
+   "new": "Without it (iii)$\\Rightarrow$(i) is false (Example \\ref{ex:chrono}). You ruled that \\enquote{$\\leq$ closed near each point} is added. For a spacetime as in Theorem \\ref{thm:geroch-converse}, with a Cauchy surface, the two conditions are equivalent.",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "\\item \\emph{One question is left.} May your",
+   "new": "\\item \\emph{One question is left on this theorem.} May your",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/04-geroch.tex",
+   "old": "In dimension at least $2$, the statement is proved for\na smooth metric with a time orientation, by Theorem \\ref{thm:geroch-converse}. Do",
+   "new": "In dimension at least $2$, the statement is true for\na smooth metric with a time orientation: a Cauchy surface then excludes time loops, and Theorem \\ref{thm:geroch-converse} applies. The whole statement was checked in Lean by an audit, and is not yet in the library. Do",
+   "severity": "minor"
+  },
+  {
+   "file": "lectures/ett/99-back.tex",
+   "old": " \\enquote{Waits on} means: proved in Lean, in files which are not yet in the main library, because a question to the author is open.",
+   "new": "",
+   "severity": "minor"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "With DEC-380 the statement of record is Causal.galileo_spacetime_not_strongly |",
+   "new": "In Lean, with DEC-380: Causal.galileo_spacetime_not_strongly |",
+   "severity": "minor"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "Causal/CauchyClosedOrder.lean and its Step, with the instances the audits prepared, and Causal/Remarks/SingularBTZMaximalPaper.lean, which rests on them. Not ruled:",
+   "new": "Causal/CauchyClosedOrder.lean and its Step. Not asked, a consequence drawn by Claude: the instances the audits prepared enter with them, and Causal/Remarks/SingularBTZMaximalPaper.lean, which waited on these files only. Not ruled:",
+   "severity": "minor"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "« without time loop » is enough in its place (Causal.Causality.geroch_of_isCausal). | theo:geroch, theo:geroch_sing, theo:geroch_mr | OPEN |",
+   "new": "« without time loop », said in (iii), is enough in its place (Causal.Causality.geroch_of_isCausal). theo:geroch_sing waits on OQ-210 now, and theo:geroch_mr on OQ-198 and OQ-209. | theo:geroch | OPEN |",
+   "severity": "minor"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "compiled by the audit of T-abs-cauchy-closed-order, on files that wait on OQ-202)",
+   "new": "compiled by the audit of T-abs-cauchy-closed-order, on files which are strict since DEC-384)",
+   "severity": "minor"
+  },
+  {
+   "file": "registers/DECISIONS.md",
+   "old": "still read (iii) and (ii), the mark waits on OQ-202, and DEC-18 stays",
+   "new": "still read (iii) and (ii), the mark waits on this question alone (since DEC-384), and DEC-18 stays",
+   "severity": "minor"
+  }
+ ]
+}

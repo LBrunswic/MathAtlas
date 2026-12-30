@@ -54,8 +54,9 @@ Examples: why one side at a time (a line without chronological past); the light-
 | `prop:levels` | every level of a strict Cauchy time function is a Cauchy surface | next, 9 |
 | `thm:geroch` | complete ⟺ a strict Cauchy time function (`Causal.GerochComplete`); its levels are Cauchy surfaces | next |
 | `cor:geroch` | the usual theorem: globally hyperbolic in place of complete | 5, 9, 7 |
-| `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (scaffold: OQ-202) | next, 5, 7 |
-| `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | 7 (proved, in the scaffold: OQ-202) |
+| `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (`Causal.GerochClosedOnly`) | next, 5, 7 |
+| `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | next, 7 (`Causal.CauchyClosedOrder`) |
+| `cor:three-forms` | globally hyperbolic ⟺ a strict Cauchy time function ⟺ no time loop and a Cauchy surface: the theorem of the paper | a goal of the course |
 | `thm:splitting` | a flow along causal curves and a Cauchy surface S: M ≃ S × ℝ | 9, 7 |
 
 ### 5. Maximal Cauchy extensions (S, L)
@@ -107,7 +108,7 @@ spacetime (`thm:completion`), which ideal points are BTZ-points (`prop:btz-ideal
 Chapter 5), `thm:connected` (it is connected if every solution is faster than a fixed causality, or if all are slower than one for which the first domain is hyperbolic), `thm:wave-max` (then there is a largest development). « Slower » alone is not enough: this is the point of the paper. After Eperon, Reall and Sbierski.
 
 ## Questions to the author, by chapter
-1: none left. 2: 200, 201, 136, 198. 3: 199, 205. 4: 202, 209. 5: 207, 219. 6: 199 (two rows). 7: 210. 8: 218, 202. 9: 180, 217. 10: 161, 188, 194. 4 also: 225.
+1: none left. 2: 200, 201, 136, 198. 3: 199, 205. 4: 202 (the mark only), 209. 5: 207, 219. 6: 199 (two rows). 7: 210. 8: 218. 9: 180, 217. 10: 161, 188, 194. 4 also: 225.
 
 ## State
 | ch. (first numbers) | text | audit |
