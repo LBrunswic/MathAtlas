@@ -1,0 +1,178 @@
+{
+ "chapter": "lectures/ett/09-adding-points.tex",
+ "auditor_round": 1,
+ "audited": {
+  "lectures/ett/09-adding-points.tex": "07bda30f68c8d8d5641bb40c0ee852782480ecf2cf944215d3a34ace9b519def"
+ },
+ "verdict": "major",
+ "verdict_note": "No definition, theorem, lemma or solution is false. Three passages of prose are: « nothing is known yet » (twice), and the formula for ideal points of a static spacetime, which is that of the other end of time. One step was missing in the proof of thm:btz-max.",
+ "closest_attention": {
+  "def_closure_thm_closure": "Right. (1) uses only that the relations ≤ agree on the open sets off S; Lean the same. (2) needs that ≪ agree there too, and arcs and push-up for both causalities; the text says all of it. The density of the complement of S is a consequence, not a hypothesis. No separation axiom is needed. Limits by sequences: right, since the topology has a countable basis; Lean uses the closure.",
+  "thm_particles_closure": "Right. The case of E_{2π} is covered by the same argument, as thm:branched needs. The turn around the apex costs at most αε/2.",
+  "thm_branched": "The branched maps of the text are a.e. morphisms in the sense of Lean, by hand: the points where f is a local isometry of regular points form an open set, whose complement is closed and contained near each point in one line of a chart. Such a complement does not disconnect a connected open set of dimension 3, so the open set is « portly »; it is the condition of IsAEMorphismOf (isAEMorphismOf_iff). A point where f sends a regular point off the line of the chart to a singular point is excluded by « local isometry ». Lean gives moreover that f is open. The printed proof is right.",
+  "thm_btz_points": "Right, both parts. That the lines are added in the past: a new point is on a BTZ line, a causal curve which arrives at such a point stays on BTZ lines, and the first new point after a point of M_0 would be a limit inside a compact interval of M_0. Lean asks global hyperbolicity of M_0 for (1), and of both for (2).",
+  "thm_btz_max": "Right, after the added step in 1 (b). Lean: (2) and the maximality for M_0 connected (exists_maximal_btzExtension), (1) for M_0 any (exists_btzMax). Both have the uniqueness of the map.",
+  "thm_three_steps": "Right; every inclusion of (a) to (d) redone. The printed proof uses thm:cauchy-closed, which is in the scaffold, while the Lean theorem is strict and does not: no circle, but the reader may ask.",
+  "prop_indecomposable": "Right, and the proof is complete. It is now also in Lean, in the scaffold and not audited: Causal.Causality.isIndecomposableFuture_Iplus_iff (IdealPoints.lean), where « I+(x) is not empty » is enough.",
+  "e0_without_its_line": {
+   "answer": "True; keep the sentence, with its reference.",
+   "paper": "arXiv 1605.05530, l.1248: « the regular part of E_0 … is a Cauchy-maximal GH manifold » (said, not proved there); 2108.12631, l.1566: the complement of the BTZ lines of a Cauchy-maximal spacetime is Cauchy-maximal, if it is Cauchy-complete.",
+   "lean": "GX.EGeZeroRegComplete.isCauchyMaximal_reg (lean-gx/GX/BTZ/EGeZeroRegComplete.lean l.171): M globally hyperbolic and Cauchy-maximal implies that M without its BTZ lines is Cauchy-maximal. With M = E_0, which is Cauchy-maximal (last part of Causal.SingularBTZExample.e0_example). lean-gx is not a library of the notes, so the gate would refuse the name; hence no entry.",
+   "proof": "By hand, for every globally hyperbolic extension N of M = E_0 minus its line with a common Cauchy surface S. Suppose N ≠ M. FUTURE. Let p in N∖M be after S. The set of the points of ∂M between S and p is compact; let q be a minimal one. A causal curve from S to q is in M before q; call it c. In M, τ → ∞ along c, since otherwise c converges in M. The past of q in M is that of c, because past and future sets are open. If c2 is a curve of M with no future end, contained in the past of c, it converges in N to a point of ∂M before q, so to q: c2 has the same past as c. Let m = τ - r/2, which does not decrease. If m → ∞ and r → R (perhaps ∞), the past of c is {r < R}; take c2 vertical at r2 < R: its past is {r < r2}. If m → m0, then r → ∞ and θ → θ0, and the past of c is {rδ² < 2(m0 - m)}, δ the angle with θ0; take c2 the light ray m = m1 < m0, θ = θ0. In both cases the pasts are different: a contradiction. PAST. The same with futures: c tends to a point (τ0,0) of the line, its future is {0 < r < 2(τ - τ0)}, and one takes c2 tending to (τ1,0), τ1 > τ0; or τ → -∞ and r → r0, its future is {r > r0}, and one takes c2 vertical at r1 > r0."
+  }
+ },
+ "mathematics": {
+  "definition_ideal": "The definition of [GKP], with futures. « In the past » is right.",
+  "lemmas": "lem:future-limit and lem:dense: right.",
+  "examples": "no-closure, avoiding, misner-two, tube (the four sets are those of Lean, exM₀ to E_0), penrose, cuts (the chain is maximal: a point related to all of it would be (1,0)): right, after the entries. In ex:avoiding, the causality of Mink2 in Lean is that of the text, since E_{2π} has no singular point.",
+  "exercises": "The five solutions redone: right. ex:e0-cover: B P_φ = P_{nφ} B and τ' computed again."
+ },
+ "attributions": {
+  "FHS1": "abstract and introduction: strongly causal spacetimes, agreement with the accessible conformal boundary under general assumptions: right.",
+  "FHS2": "right.",
+  "Min2": "Theorem 1.2 and Theorem 2.2: right.",
+  "GO": "Proposition 3.17, smooth globally hyperbolic spacetimes: right.",
+  "Bru2": "abstract: right.",
+  "Bru": "the conjecture is l.1455-1461, with the same three steps: right.",
+  "GKP_KP": "not opened; see errors for [KP]."
+ },
+ "lean": {
+  "verdict": "All the names exist, are strict, and use only propext, Classical.choice, Quot.sound. None is weaker than the text.",
+  "notes": [
+   "thm:particles-closure: for charts into all the models, any angles.",
+   "ex:cuts: the counter-example is static over C([0,1],ℝ): « of infinite dimension » is right, and it is not locally compact (the writer asked).",
+   "cor OQ-202: SingularBTZMaximalPaper.lean, no sorry, in the scaffold: the note says it."
+  ]
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "major",
+   "old": "For topological spacetimes, nothing is known yet: we do not know when the completed space is a\ntopological spacetime. In the case which follows,",
+   "new": "For topological spacetimes, these notes do not say when the completed space is a\ntopological spacetime. In the case which follows,",
+   "why": "Not true any more. lean-causal/campaign/T-abs-ideal-points/NOTES.md now exists: a condition which is necessary and an open set of a plane where it fails, both announced as proved in Lean (scaffold, IdealPoints.lean and Barrier.lean), and an answer by hand when M is globally hyperbolic. I have not audited these results, so the text should neither state them nor say that nothing is known."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "major",
+   "old": "\\item \\emph{What is not known.} (a) Whether the completion of a topological spacetime by its ideal points is a topological spacetime. (b) Which ideal points of $M_0$ are the points of $\\overline M$: Theorem \\ref{thm:btz-points} says only that they are ideal points. (c) Branched coverings of a general model.",
+   "new": "\\item \\emph{What is not said here.} (a) When the completion of a topological spacetime by its ideal points is a topological spacetime. (b) Which ideal points of $M_0$ are the points of $\\overline M$: Theorem \\ref{thm:btz-points} says only that they are ideal points. There are first answers to (a) and (b), partly in Lean, which have not been checked by a second reader yet. (c) Branched coverings of a general model: open.",
+   "why": "The same, in the note for the author."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "major",
+   "old": "On a static spacetime $\\R\\times X$ (Definition \\ref{def:static}), the boundary of a past or future set is the graph of a function on $X$. So ideal points are functions on $X$: for a curve $c$ in $X$, limits of $x\\mapsto s-d(x,c(s))$, as in the construction of Busemann.",
+   "new": "On a static spacetime $\\R\\times X$ (Definition \\ref{def:static}), a future set, if it is neither empty nor the whole space, is the set of the points above the graph of a function on $X$. So the ideal points are functions on $X$: for a curve $c$ in $X$ of speed at most $1$, the limit of $x\\mapsto s+d(x,c(s))$ when $s\\to-\\infty$, as in the construction of Busemann.",
+   "why": "The formula is that of the other end of time. In this chapter an ideal point is in the past, a future set: the future of (s,c(s)) is {t > s + d(x,c(s))}, and these sets increase when s decreases. The function s - d(x,c(s)), s → +∞, gives the pasts. The speed of c and the direction of the limit were not said, and the empty set and the whole space have no boundary."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "The next proposition says that the points of $M$ are among the indecomposable future sets, so that an ideal point can be seen as a new point $\\xi$ whose chronological future is $F$.",
+   "new": "The next proposition associates an indecomposable future set to a point of $M$. So an ideal point can be seen as a new point $\\xi$ whose chronological future is $F$.",
+   "why": "« Are among » needs that x is determined by I+(x), which is not proved here in general, and is false in general (light-like line: all I+(x) are empty). It is true for the spacetimes of Theorem 9.8, where it is said."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "So the causality of a flat spacetime with particles is determined by its metric, which exists at the regular points only. Nothing has to be chosen at the lines.",
+   "new": "So if one asks for continuity along the lines, the causality of a flat spacetime with particles is determined by its metric, which exists at the regular points only. Nothing else has to be chosen at the lines.",
+   "why": "Without this condition it is false: Example 9.14 gives another causality with the same relations off the lines. Continuity is the choice."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "This is the idea of Geroch, Kronheimer and Penrose \\cite{KP,GKP}.",
+   "new": "This is the idea of Geroch, Kronheimer and Penrose \\cite{GKP}; the axioms for the relations alone are in \\cite{KP}.",
+   "why": "FHS1, through which the writer quotes, gives [GKP] only for ideal points. [KP] (1967) is on spaces with two relations, five years before."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "Such lines appear at the cusps, when hyperbolic surfaces of finite area are replaced by flat spacetimes \\cite{Bru3}, and one wants to add them.",
+   "new": "The flat spacetime made from a hyperbolic surface of finite area lacks such a line at each cusp \\cite{Bru,Bru3}, and one wants to add it.",
+   "why": "A surface is not « replaced » by a spacetime. The example (the modular group) is in the introduction of [Bru]."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "So a point of a BTZ-extension, new or old, is an open set of $M_0$, and we can compare the points of two extensions which are not contained in a third one.",
+   "new": "So a point of a BTZ-extension, new or old, is an open set of $M_0$, and we can compare the points of two extensions before we know that they are contained in a third one.",
+   "why": "They are contained in a third one, by the next theorem."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "Near such a point, $\\theta$ is continuous, and it is a local isometry off the line. In charts into $\\mathbb E_0$, it is an element of $G$ off the line,",
+   "new": "Let $x'$ be such a point. If $x'\\in M_0$, then $\\theta$ is the identity near $x'$. If not, $\\theta(x')\\notin M_0$, since $\\theta(x')=m\\in M_0$ would give $F(x')=F(m)$ and $x'=m$. So $\\theta(x')$ is on a BTZ line, after $y$, and it is in the interior of $\\Jp{}(y)$. By (a) for $\\theta$ and for its inverse, $\\theta$ is a homeomorphism from a neighbourhood of $x'$ onto one of $\\theta(x')$, and it is a local isometry off the line. In charts into $\\mathbb E_0$, it is an element of $G$ off the line,",
+   "why": "A missing step. Proposition 7.8 is about a homeomorphism between open sets which sends the line to the line. The text had only « continuous », and did not say why the image of a point of the line is on a line."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "If $z'\\in O'$ was not in $O$, a causal curve",
+   "new": "If $z'\\in O'$ were not in $O$, a causal curve",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "The surface of the square root is a covering of $\\C\\wo\\{0\\}$ to which one point is added.",
+   "new": "The Riemann surface of the square root is a covering of $\\C\\wo\\{0\\}$ to which one point is added.",
+   "why": "English: « the surface of the square root » has no meaning by itself."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "It is not empty if and only if $s$ is bounded below on\n$\\Lambda$. These intersections are called \\emph{regular domains}.",
+   "new": "It is not empty if and only if $s$ is bounded below on\n$\\Lambda$. If it is not empty, and if $\\Lambda$ has at least two elements, it is called a \\emph{regular domain}.",
+   "why": "The empty set is not a regular domain, nor is Minkowski space (Λ empty). Barbot's definition asks for a non-empty open set, with Λ of at least two elements."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "In \\cite{FHS2}, the boundary of a stationary spacetime is described in this way, and compared with the completion of Cauchy and the compactification of Gromov for such distances.",
+   "new": "In \\cite{FHS2}, the boundary of a stationary spacetime is described in this way, and compared with the Cauchy completion and the Gromov compactification for such distances.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "\\item \\emph{What is new since your papers.} The maximal BTZ-extension exists for all angles together, and the proof uses no theorem on the ends of surfaces.",
+   "new": "\\item \\emph{What is new since your papers.} In Definition \\ref{def:btz-extension}, the new points are points of BTZ lines, as in \\cite{Bru3}. In \\cite{Bru} they form a union of BTZ lines; if this means whole lines, the maximal extension is not unique (Exercise \\ref{ex:half-line}). The maximal BTZ-extension exists for all angles together, and the proof uses no theorem on the ends of surfaces.",
+   "why": "The two papers do not have the same definition (1605.05530, l.1254; 2108.12631, l.325), and the exercise ex:half-line shows that the difference matters. The author is not told."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "The eight ruled points are structural or goals. def:ideal carries nothing which follows in the proofs: thm:btz-points and thm:btz-max use F(x) only. It is there for the story, and for the research which goes on; keep it ruled if that research enters the chapter. The proof of thm:three-steps is long, and there is no shorter one that I see.",
+  "notation": "F is used for a future set, for F_1, F_2, and F(x): no conflict."
+ },
+ "questions": "OQ-218 and OQ-202 are open, and asked, not decided. OQ-208 is ruled (DEC-341), and the text follows it.",
+ "cuts": [
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "old": "In a component of a BTZ-extension, the points which are not on BTZ lines form a dense connected set, and they are in $M_0$. So each component contains one component of $M_0$, and only one, and we may suppose that $M_0$ is connected.\n\n",
+   "new": "",
+   "why": "The reduction is true and is not used: none of the four steps uses that M_0 is connected. (The hypothesis stays in assertion (2), because the Lean name is for a connected M_0; the proof gives (2) in general.)"
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "old": "In \\cite{Bru} and \\cite{Bru3}, the countable basis is obtained from other theorems. Here it comes from the order, by Lemma \\ref{lem:dense}: one cannot add too many lines to a spacetime.",
+   "new": "The countable basis comes from the order, by Lemma \\ref{lem:dense}: one cannot add too many lines to a spacetime.",
+   "why": "The first sentence is a history of proofs; the note for the author says it."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "old": "Do they respect the relations? The question is only about the lines. In the next statement,",
+   "new": "Do they respect the relations? In the next statement,",
+   "why": "The two sentences before say it."
+  }
+ ],
+ "method": "Proofs by hand; Lean statements, axioms and definitions printed from the existing oleans (no build); the articles and the two papers of the author read at the places quoted; entries applied to a copy, compiled, and given to the gate.",
+ "not_checked": [
+  "GKP and KP themselves",
+  "the results of T-abs-ideal-points",
+  "that Definition 9.1 with tarentin is the right definition of a good singularity: it is the question OQ-218"
+ ]
+}

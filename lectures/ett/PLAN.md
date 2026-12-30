@@ -83,8 +83,10 @@ for semi-metrics) are constructions too. They add points, and the question is wh
 | label | point | Lean |
 |---|---|---|
 | `def:closure`, `thm:closure` | *by continuity*: near a closed set S, ≤ is the limit of ≤ outside S; then ≤ is determined by what is outside S; ≪ too, if both causalities are given by curves, have push-up, and each point is a limit of its future (the author's criterion, DEC-341) | `Causal.SingularClosure*` |
+| `thm:particles-closure` | flat spacetimes with particles are continuous along their singular lines: their causality is determined by the regular part | `Causal.SingularClosure*` |
 | `thm:branched` | the causality of a branched covering: the one of its (G,X_A)-structure, and it is given by the criterion | for flat spacetimes with particles: `SingularClosure.Manifolds`, `BranchedMorphisms`; for a general model (G,X), open |
 | `def:ideal` | *by its future*: a new point is an open set of M, its chronological future (Geroch, Kronheimer, Penrose) | what `thm:btz-max` needs is there (`SingularBTZExists`, `fut_injective`); ideal points in general: T-abs-ideal-points |
+| `thm:btz-points` | in a BTZ-extension, what is after an old point is old, and x ≤ y if and only if the future of y is contained in that of x | `SingularCBG.BTZExtension.fut_subset_iff` |
 | `def:btz-extension`, `thm:btz-max` | the maximal BTZ-extension is a completion of this kind, and has no arbitrary choice | `SingularBTZExists` |
 | `thm:three-steps` | Cauchy, then BTZ, then Cauchy | `SingularComponents` |
 Examples: the Penrose boundary of Minkowski space and the regular domains (`Causal.Flat.Penrose`); order completions: compact intervals and Dedekind completeness of maximal
@@ -108,4 +110,5 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 | 8 | written 2026-12-30, in the notes | `audit/08.json`: 20 corrections (5 major, all in the prose or on a missing step) and 6 cuts, applied |
 | 6 | written 2026-12-30, in the notes | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
 | 7 | written 2026-12-30, in the notes | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
-| 9, 10 | written 2026-12-30 | running: `audit/09.json`, `audit/10.json` |
+| 9 | written 2026-12-30, in the notes | `audit/09.json`: 14 corrections (3 major, in the prose) and 3 cuts, applied. The results on ideal points (T-abs-ideal-points) are being audited |
+| 10 | written 2026-12-30 | running: `audit/10.json` |
