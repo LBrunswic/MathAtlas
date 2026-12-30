@@ -25,7 +25,7 @@ causality of its time-increasing curves, `Causal.galileoCurve n`:
 
 It is **not** ETT's printed Galileo spacetime, item 4 of `ex:causalities_lines` (`ETT.tex:273`),
 `Causal.galileo n` (`Causal/Galileo.lean`), which is not absolutely minimal for `n ≥ 1`
-(`Causal.GluingModels.galileo_not_minimal`; OQ-108 is open):
+(`Causal.GluingModels.galileo_not_minimal`); since DEC-380 it is the Galileo spacetime of record:
 
 > Galileo's spacetime $(\RR^{n+1},\leq,\ll)$, where for every open $\U$,
 > $$(t,x_1,\cdots,x_n)\ll_{\U}  (t',x_1',\cdots,x_n')$$ if $t<t'$ and both points lie in the same
@@ -78,8 +78,7 @@ its curve form (not in Lean)") argued the model's properties, among them:
   `Causal.GluingModels.NonMinimal`. `tools/ladder.py`'s `model_path` is `None` for each (checked
   one at a time, in memory; kb/0247). No statement mentions a metric: `segment` and `Convex` are
   affine notions. Balls of the sup norm are used inside proofs only.
-* **No reading is decided.** OQ-108 asks whether item 4 is meant with the causality its small open
-  sets generate (reading (a)). This file and `Causal.NoGluing.GalileoCurveForm` prove facts about both and mark no label.
+* **The reading is ruled** (DEC-380, on OQ-155 and OQ-108): item 4 is this causality. This file and `Causal.NoGluing.GalileoCurveForm` prove facts about both and mark no label.
   `galileoCurve_lt_iff_transGen_convex` says the curve form is generated, by chains, from the
   printed relations of the convex open sets. The paper's own generation
   (`def:precausality_generated_notation_lemma`, `ETT.tex:393`, in which absolute minimality is

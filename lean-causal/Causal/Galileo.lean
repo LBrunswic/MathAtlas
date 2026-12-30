@@ -54,7 +54,7 @@ Galileo's spacetime is item 4 of `ex:causalities_lines` (`ETT.tex:265`):
   model spaces of `subsec:sing_spacetime_defi`, which the library does not have; it is not stated.
 * **As printed it does not glue** for `n ≥ 1` (`Causal.GluingModels.galileo_not_minimal`), so it is
   no topological spacetime under DEC-167: the remark is proved of a precausality. The curve form,
-  which glues, is `Causal.galileoCurve` (`Causal.GalileoCurveForm`; OQ-108).
+  which glues, is `Causal.galileoCurve` (`Causal.GalileoCurveForm`), the one of record (DEC-380).
 * Proved besides: Galileo's spacetime is a precausality with an open chronology (`galileoOn`), it is causal
   (`galileoOn_isCausal`, so the converse of `rem:topological_spacetime_strongly_causal` fails),
   the full diamond between points of distinct times is the slab plus its two vertices

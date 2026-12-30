@@ -48,9 +48,8 @@ metric notion is the unit circle, an instance. It restates, for the precausaliti
 
 ## SCOPE (disclosed)
 
-* **No reading is decided.** Whether item 4 of `ex:causalities_lines` means another causality is
-  OQ-108 and OQ-155, open; they concern the rows of ETT. `Causal.galileoCurve` is a candidate which
-  glues and stays a causality; its comparison with `galileo n` is
+* **The reading is ruled** (DEC-380, on OQ-155 and OQ-108): item 4 of `ex:causalities_lines` is
+  `Causal.galileoCurve`, which glues; this file is about the printed relations. The comparison with `galileo n` is
   `NoGluing.GalileoCurveForm`.
 * Between the two cases, gluing is not decided here: the spaces `X` with several points and no pair
   `f`, `g` as above.

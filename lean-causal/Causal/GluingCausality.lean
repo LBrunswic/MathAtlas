@@ -10,6 +10,8 @@ import Causal.Transport
 **`ex:open_subset`** — `ETT.tex:259`: first sentence in the reading of record (DEC-313),
 `GluedCausality.existsUnique_onOpen_localIsomorphism`; second sentence,
 `existsUnique_gluedCausality_localIsomorphism`.
+**`rem:deux_pushup`** — `ETT.tex:314`: `deux_pushup_glued`, in the form of DEC-379: causal plainness implies push-up, and not
+conversely.
 
 **Moved** (T-abs-gluing-field; DEC-167, DEC-309). A causality glues, so the objects which do not
 glue are precausalities, and what is proved of them is stated on precausalities. From this module,
@@ -19,7 +21,7 @@ under the same full names unless said: `deuxPushup_not_glues`, in `Causal.NoGlui
 `Causal.NoGluing.TransparentLine`. Where the text below calls one of them a causality, read a
 precausality with an open chronology.
 
-Also re-read here in the reading of DEC-167, and not marked here: `rem:deux_pushup` — `ETT.tex:314`,
+Also re-read here in the reading of DEC-167, and not marked here:
 `cexemple:point_transparent` — `ETT.tex:472`, marked in `Causal.NoGluing.TransparentLine` (DEC-378).
 Cited: `defi:causalite` — `ETT.tex:237`, `def:topological_space_causality_absolutely` —
 `ETT.tex:397`.

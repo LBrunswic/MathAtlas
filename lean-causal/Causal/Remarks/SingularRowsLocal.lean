@@ -7,9 +7,11 @@ import Causal.Remarks.Tarentin
 tarentin and strongly tarentin points, and the past of a BTZ point
 
 **`lem:J_int`** — `ETT.tex:1800`. **`lem:cup_cap_sing`** — `ETT.tex:1812`.
+**`rem:pas_plat`** — `ETT.tex:289`, in the form of its checked restatement (DEC-381, `papers/ett/certificate/RESTATED.md`):
+`pas_plat_ii` for (ii), with `Causality.IsCausalBubble.not_causallyPlain` and `.not_causallyPlain_past` (`Causal.Remarks.BTZPoints`) for (i).
 
 Target `T-ett-singular-rows-local`. Cited, **unmarked** (SCOPE): `rem:tarentin_exemples` — `ETT.tex:688`,
-`rem:lorentz_tarentin` — `ETT.tex:783`, `rem:pas_plat` — `ETT.tex:289`. For a singular
+`rem:lorentz_tarentin` — `ETT.tex:783`. For a singular
 `(Isom(𝐌³), 𝐌³)`-manifold `M` (DEC-25) and every absolutely minimal causality `C` with an
 isomorphic chart at each point over the family `E_{≥0}` (`IsoChartsCoverDEC25 … massAModelCausality`,
 the hypotheses of `Causal.SFALocal`; the natural causality is one, `SFALocal.of_isAtlasCausalityDEC25`),
@@ -53,7 +55,7 @@ no field `massive_line`, no second countability.
   assembled with the row's other halves in `tarentin_exemples_local`.
 * `rem:lorentz_tarentin` (unmarked), its `E_{≥0}` sentence: `compl_Zminus_eq`; assembled in
   `lorentz_tarentin_local`.
-* `rem:pas_plat` (ii) (unmarked): `Iminus_eq_empty` (every BTZ point, `M` causal or not),
+* `rem:pas_plat` (ii): `Iminus_eq_empty` (every BTZ point, `M` causal or not),
   `btz_past` (`M` causal and Hausdorff: `J⁻(p) = γ(]-∞, 0])`, `γ` a closed embedding onto the
   component of `sing₀(M)` through `p`), `btz_past_bounds` (no causality:
   `γ(]-∞, 0]) ⊆ J⁻(p) ⊆ range γ`), `Jminus_subset_sing`. The row's findings at `M`:
@@ -81,11 +83,12 @@ no field `massive_line`, no second countability.
 
 ## SCOPE (disclosed)
 
-* **Why three labels are unmarked.** The readings used here are ruled (DEC-25, DEC-150, DEC-151,
+* **Why two labels are unmarked.** The readings used here are ruled (DEC-25, DEC-150, DEC-151,
   DEC-152, DEC-167), but `rem:tarentin_exemples` and `rem:lorentz_tarentin` also speak of Lorentzian manifolds,
   which the library does not have (their Minkowski halves are the strict `Causal.tarentin_exemples`,
-  `Causal.lorentz_tarentin`); `rem:pas_plat` (i) speaks of the `C⁰` causal bubbles of
-  Chruściel–Grant and Sämann, not built.
+  `Causal.lorentz_tarentin`); `rem:pas_plat` is marked in the form of its
+  restatement (DEC-381), where (i) is the implication « a bubble ⇒ not causally plain ». `C⁰` metrics with a bubble are
+  in lean-lorentz (`Lorentz.CausalBubble.bubble_at_origin`); the restatement only cites them.
 * `rem:pas_plat` (ii) **needs `M` causal** for the half-line: in a non-causal `M` a component of
   `sing₀(M)` may be compact (`E₀` modulo a translation along the axis,
   `Causal.SingularCauchyCausal.exists_closedModel`),
@@ -248,7 +251,7 @@ theorem Jminus_subset_sing (hmin : C.AbsolutelyMinimal)
     (hp : p ∈ SFALocal.sing M 0) : C.Jminus ⊤ {p} ⊆ SFALocal.sing M 0 :=
   fun _ hq => SFABTZ.mem_sing_zero_of_le hmin hC hp (Precausality.mem_Jminus_singleton.1 hq)
 
-/-- **`rem:pas_plat` (ii) at every causal Hausdorff `E_{≥0}`-manifold** (unmarked): at a BTZ point
+/-- **`rem:pas_plat` (ii) at every causal Hausdorff `E_{≥0}`-manifold**: at a BTZ point
 `p`, `I⁻(p) = ∅` and `J⁻(p) = γ(]-∞, 0])` for the BTZ line `γ` through `p`, a closed embedding
 onto the component of `sing₀(M)` through `p`. -/
 theorem btz_past [T2Space M] (hmin : C.AbsolutelyMinimal)
@@ -305,7 +308,7 @@ theorem causallyPlain (hmin : C.AbsolutelyMinimal)
     C.CausallyPlain :=
   SFALocal.causallyPlain hmin hC
 
-/-- **`rem:pas_plat` (ii), assembled at every Hausdorff `E_{≥0}`-manifold** (unmarked): `I⁻(p) = ∅`
+/-- **`rem:pas_plat` (ii), assembled at every Hausdorff `E_{≥0}`-manifold**: `I⁻(p) = ∅`
 at every BTZ point; at a causal `M`, `J⁻(p)` is the half-line of the BTZ line below `p`; and the
 findings: `Int J⁻_U(A) = ∅` for `A ⊆ sing₀(M)`, and `M` is causally plain. -/
 theorem pas_plat_ii [T2Space M] (hmin : C.AbsolutelyMinimal)

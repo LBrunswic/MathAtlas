@@ -32,7 +32,7 @@ printed Galileo spacetime, now the precausality `galileo n`.
 
 ## SCOPE (disclosed)
 
-* **No reading is decided**: OQ-108 and OQ-155 are open. The theorems on the curve form alone stay in
+* **The reading is ruled** (DEC-380): item 4 is the curve form. The theorems on the curve form alone stay in
   `Causal.GalileoCurveForm` and are not restated.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
