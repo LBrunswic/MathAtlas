@@ -2,7 +2,7 @@
 
 \begin{spine}{What do we have to know of the relation \enquote{$x$ can act on $y$}, so that causal arguments are possible, and can be checked on small open sets?}
 \item A \emph{causality} is two relations on each open set, with four axioms (Definition \ref{def:causality}). The fourth one, \emph{gluing}, says that a relation can be cut into small ones.
-\item Causalities can be glued (Theorem \ref{thm:gluing}). Hence they pass, in one way only, to coverings, quotients, manifolds modelled on a space with a group of isomorphisms, and amalgams (Corollary \ref{cor:transport}).
+\item The causalities on the open sets of a space form a sheaf: they can be glued, in one way (Theorem \ref{thm:gluing}). Hence they pass, in one way only, to coverings, quotients, manifolds modelled on a space with a group of isomorphisms, and amalgams (Corollary \ref{cor:transport}).
 \item One property says how $\leq$ and $\ll$ go together, \emph{push-up} (Definition \ref{def:pushup}). It is not an axiom, but it is local (Theorem \ref{thm:local}).
 \end{spine}
 
@@ -30,8 +30,7 @@ A \defn{topological spacetime} is a pair $(M,\mathscr C)$, where $M$ is a Hausdo
 The points of a spacetime are also called \emph{events}. We read $x\leq_Uy$ as \enquote{$x$ can act on $y$ inside $U$}, and $x\ll_Uy$ as \enquote{$x$ can act on $y$ inside $U$, slower than light}. There is one relation for each open set because a signal may have to leave $U$ to go from $x$ to $y$, although both are in $U$ (Example \ref{ex:mink}). The relation $\ll$ is
 not asked to be reflexive, and usually is not.
 
-\emph{The fourth axiom makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover.\footnote{To an open set $U$ is associated the set $U$ with its two relations. The axiom says that this functor sends a
-union of open sets to the colimit of the pieces, in the category of sets with two such relations: a causality is a cosheaf.}
+\emph{The fourth axiom makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover.
 
 We call \emph{chain} from $x$ to $y$ the points $x_0,\dots,x_N$ of the fourth axiom, and \emph{steps} the relations between $x_{k-1}$ and $x_k$.
 
@@ -66,20 +65,22 @@ two. The set $\Ip U(A)$ is open, as the union of the sets $\Ip U(x)$, $x\in A$, 
 
 \subsection{Gluing}\label{sec:gluing}
 
-\begin{proposition}\label{prop:local-determined}\lean{Causal.Causality.eq_of_agreeOn_nhds}
-Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets. Two causalities on $M$ which induce the same causality on each $O_i$ are equal.
-\end{proposition}
-\begin{proof} Let $\leq$ and $\leq'$ be their first relations, and $x\leq_Uy$. By gluing there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$. Since $U\cap O_i\subset O_i$, these are also steps $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and
-$x\leq'_Uy$ by transitivity. The same proof works for $\ll$.
-\end{proof}
+For an open set $W$ of $M$, let $\mathcal C(W)$ be the set of the causalities on $W$. If $W'\subset W$ is open, the restriction $\mathscr C\mapsto\mathscr C_{|W'}$ (Definition \ref{def:induced}) is a map from $\mathcal C(W)$ to $\mathcal C(W')$. We have $\mathscr C_{|W}=\mathscr C$, and $(\mathscr C_{|W'})_{|W''}=\mathscr C_{|W''}$ if $W''\subset W'$ is open: so $\mathcal C$ is a presheaf of sets on
+$M$.
 
 \begin{structural}
-\begin{theorem}[Gluing of causalities]\label{thm:gluing}\lean{Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}
-Let $(O_i)_{i\in I}$ be a cover of $M$ by open sets and, for each $i$, let $\mathscr C_i$ be a causality on $O_i$. Assume that $\mathscr C_i$ and $\mathscr C_j$ induce the same causality on $O_i\cap O_j$, for all $i,j$. Then there is one and only one causality on $M$ which induces $\mathscr C_i$ on
-$O_i$ for every $i$.
+\begin{theorem}[Causalities form a sheaf]\label{thm:gluing}\lean{Causal.Causality.eq_of_agreeOn_nhds, Causal.existsUnique_absolutelyMinimalOn_all_of_agree_locally, Causal.LocalCausality.exists_extension}
+Let $M$ be a topological space. The presheaf $\mathcal C$ is a \defn[sheaf of causalities]{sheaf}: for every open set $W$ of $M$, and every family $(O_i)_{i\in I}$ of open sets of $M$ with $\bigcup_{i\in I}O_i=W$,
+\begin{assertions}
+\item \emph{(uniqueness)} if $\mathscr C,\mathscr C'\in\mathcal C(W)$ satisfy $\mathscr C_{|O_i}=\mathscr C'_{|O_i}$ for all $i\in I$, then $\mathscr C=\mathscr C'$;
+\item \emph{(gluing)} if $(\mathscr C_i)_{i\in I}$ is a family with $\mathscr C_i\in\mathcal C(O_i)$ for all $i\in I$, and $\mathscr C_{i|O_i\cap O_j}=\mathscr C_{j|O_i\cap O_j}$ for all $i,j\in I$, there is $\mathscr C\in\mathcal C(W)$ with $\mathscr C_{|O_i}=\mathscr C_i$ for all $i\in I$.
+\end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} Uniqueness is Proposition \ref{prop:local-determined}. Let $\leq^i$, $\ll^i$ be the relations of $\mathscr C_i$. The gluing axiom leaves no choice: we write $x\leq_Uy$ if there is a chain from $x$ to $y$ with steps $z\leq^i_{U\cap O_i}z'$, $i\in I$, and we define $\ll_U$ in the same way.
+\begin{proof} (1) Let $\leq$ and $\leq'$ be the first relations of $\mathscr C$ and $\mathscr C'$, and let $x\leq_Uy$, where $U\subset W$ is open. By the gluing axiom there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$. Since $U\cap O_i\subset O_i$, these are also steps $z\leq'_{U\cap O_i}z'$, hence $z\leq'_Uz'$ by monotonicity, and $x\leq'_Uy$ by transitivity. The proof for $\ll$ is the same, and we exchange
+$\mathscr C$ and $\mathscr C'$.
+
+(2) Let $\leq^i$, $\ll^i$ be the relations of $\mathscr C_i$. The gluing axiom leaves no choice: for $U\subset W$ open, we write $x\leq_Uy$ if there is a chain from $x$ to $y$ with steps $z\leq^i_{U\cap O_i}z'$, $i\in I$, and we define $\ll_U$ in the same way.
 
 \emph{Order, monotonicity.} Chains can be put end to end; each point of $U$ is in some $O_i$, which gives reflexivity. The other properties hold for the steps, hence for the chains.
 
@@ -89,6 +90,21 @@ $O_i$ for every $i$.
 $x\leq^j_Uy$. The same holds for $\ll$.
 
 \emph{Gluing.} Let $(W_a)_{a\in A}$ be a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$ and the cover of $U\cap O_i$ by the $W_a\cap O_i$ gives a chain with steps $w\leq^i_{U\cap O_i\cap W_a}w'$, and these are relations $w\leq_{U\cap W_a}w'$. The same holds for $\ll$.
+\end{proof}
+
+This theorem is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the triples $(X,\leq,\ll)$, where $X$ is a topological space, $\leq$ a reflexive and transitive
+relation on $X$, and $\ll$ a transitive relation on $X$ such that $x\ll y$ implies $x\leq y$, and that the sets $\{y:x\ll y\}$ and $\{y:y\ll x\}$ are open for every $x\in X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$ and $x\ll y$ implies $f(x)\ll f(y)$.
+
+\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\admitted{proved here; its Lean proof is being written}
+Let $(\leq_U,\ll_U)$ be a family, indexed by the open sets $U$ of $M$, of pairs of binary relations on $U$, which satisfies the first three axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U,\ll_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$ is the colimit in $\mathbf C$ of
+the objects $F(O_i)$ and $F(O_i\cap O_j)$, $i,j\in I$, with the inclusions $F(O_i\cap O_j)\to F(O_i)$ and $F(O_i\cap O_j)\to F(O_j)$.
+\end{proposition}
+\begin{proof} Order and openness say that $F(U)$ is an object of $\mathbf C$, and monotonicity that the inclusions are morphisms. Let $(O_i)_{i\in I}$ have the union $U$. Let $f_i:O_i\to X$ be continuous maps, for an object $X$ of $\mathbf C$, with $f_i=f_j$ on $O_i\cap O_j$. They are the restrictions of one continuous map $f:U\to X$. So $F(U)$ is the colimit if and only if, for all such $X$ and $f$,
+\begin{equation}\label{eq:cosheaf}
+\text{if }f_{|O_i}:F(O_i)\to X\text{ is a morphism for all }i\in I,\text{ then }f:F(U)\to X\text{ is a morphism.}
+\end{equation}
+If the family is a causality, a relation $x\leq_Uy$ is given by a chain with steps $z\leq_{O_i}z'$, so $f(x)\leq f(y)$, and the same holds for $\ll$: this is \eqref{eq:cosheaf}. Conversely, assume \eqref{eq:cosheaf}. For $x,y\in U$, let $x\leq'y$ if there is a chain from $x$ to $y$ with steps $z\leq_{O_i}z'$, $i\in I$, and let $x\ll'y$ if there is one with steps $z\ll_{O_i}z'$. As in the proof of Theorem \ref{thm:gluing} (2), $(U,\leq',\ll')$ is an object of $\mathbf C$.
+We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies $x\leq'y$, and $x\ll_Uy$ implies $x\ll'y$. This is the gluing axiom for a family with union $U$; if its union only contains $U$, we replace $O_i$ by $U\cap O_i$.
 \end{proof}
 
 \begin{structural}
@@ -104,7 +120,7 @@ an element of $G$. There is one and only one causality on $M$ for which the char
 \end{corollary}
 \end{structural}
 \begin{proof} In the first three cases the space is covered by open sets $O$ which are homeomorphic to an open set of a space with a causality: by $\varphi$ in (1), by a local section of the projection in (2), by a chart in (3). We give to $O$ the transported causality. Near a point of the intersection of two such open sets, the two homeomorphisms differ by the
-identity in (1), by an element of $\Gamma$ in (2), as the projection is injective on $O$, by an element of $G$ in (3). This is an isomorphism, so the two causalities agree near each point of the intersection, and on the intersection by Proposition \ref{prop:local-determined}. We apply Theorem \ref{thm:gluing}. Uniqueness follows from Proposition \ref{prop:local-determined}. In (4), $M_1$ and $M_2$ are open sets which cover the space, and their causalities agree on the intersection.
+identity in (1), by an element of $\Gamma$ in (2), as the projection is injective on $O$, by an element of $G$ in (3). This is an isomorphism, so the two causalities agree near each point of the intersection, and on the intersection by Theorem \ref{thm:gluing} (1). We apply Theorem \ref{thm:gluing}. Uniqueness follows from Theorem \ref{thm:gluing} (1). In (4), $M_1$ and $M_2$ are open sets which cover the space, and their causalities agree on the intersection.
 \end{proof}
 
 \subsection{How the two relations go together}\label{sec:pushup}

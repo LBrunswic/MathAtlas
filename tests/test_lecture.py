@@ -28,13 +28,13 @@ class Lecture(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_statement_without_lean(self):
-        self.refused("none of", r"\lean{Causal.Causality.eq_of_agreeOn_nhds}", "")
+        self.refused("none of", r"\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}", "")
 
     def test_unknown_name(self):
         self.refused("no strict file declares", "Causal.Causality.eq_of_agreeOn_nhds", "Causal.agreeOn_locally")
 
     def test_strict_name_as_scaffold(self):
-        self.refused("is strict now", r"\lean{Causal.Causality.eq_of_agreeOn_nhds}", r"\scaffold{Causal.Causality.eq_of_agreeOn_nhds}{OQ-1}")
+        self.refused("is strict now", r"\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}", r"\scaffold{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}{OQ-1}")
 
     def test_exercise_without_solution(self):
         self.refused("no solution", r"\solution{ex:discrete}", "")
@@ -51,8 +51,8 @@ class Lecture(unittest.TestCase):
         self.refused("shares", r"\subsection{Exercises}", words + "\n" + r"\subsection{Exercises}")
 
     def test_structure_resting_on_an_example(self):
-        self.refused("rests on ex:mink", r"\begin{theorem}[Gluing of causalities]\label{thm:gluing}",
-                     r"\begin{theorem}[Gluing of causalities]\label{thm:gluing} (See \ref{ex:mink}.)")
+        self.refused("rests on ex:mink", r"\begin{theorem}[Causalities form a sheaf]\label{thm:gluing}",
+                     r"\begin{theorem}[Causalities form a sheaf]\label{thm:gluing} (See \ref{ex:mink}.)")
 
     def test_structural_point_used_nowhere(self):
         self.refused("nothing rests on it", r"\begin{proposition}\label{prop:plain-pushup}",
