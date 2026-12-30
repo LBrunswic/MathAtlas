@@ -102,7 +102,7 @@ Let $M$ be a topological spacetime.
 (3) If $\Ip{}(y)\subset\Ip{}(x)$, then $y$ is a limit of points of $\Jp{}(x)$, and $x\leq y$. The converse is push-up. Let now $F\subset\Jp{}(x)$ be directed, and $w_0\in F$. The sets $F\cap\Ii{}(w)\cap\Ii{}(w_0)$, $w\in F$, are contained in the compact set $J(x,w_0)$, and any finite number of them have a common point. So their closures have a common point $y$. We have $y\leq w$ for all $w\in F$, hence $F\subset\Ip{}(y)$, as each point of $F$ has another one before it. If $y\ll z$, the open set $\Ii{}(z)$ contains $y$, so it contains a point of $F$, and $z\in F$.
 \end{proof}
 
-By (3), if $M$ is globally hyperbolic and tarentin, with push-up, and if no $\Ip{}(x)$ is empty, then nothing in $M$ is before an ideal point. The next theorem says that the points which we add by one method or by the other are the same, and that they do not depend on the extension.
+By (3), if $M$ is globally hyperbolic and tarentin, with push-up, and if no $\Ip{}(x)$ is empty, then nothing in $M$ is before an ideal point. The next theorem says that the points which we add by one method or by the other are the same.
 
 \begin{structural}
 \begin{theorem}[The points were already there]\label{thm:same-completion}\lean{Causal.idealFutureEquiv, Causal.idealFutureEquiv_le_iff, Causal.idealLt_idealFutureEquiv_iff, Causal.Causality.trace_injective, Causal.idealFutureEquiv_onOpen, Causal.SingularClosure.idealFutureEquiv_reg, Causal.SingularClosure.trace_reg_injective}
@@ -118,10 +118,10 @@ Let $N$ be a topological spacetime, and $M$ a dense open set of $N$ such that $x
 (2) Let $x\ll y$ in $N$ be regular points. We cut a chronological curve from $x$ to $y$ into small steps. As $\ll$ is open and the singular points have no interior, we can move the ends of these steps off the lines. Each step is then a relation $\ll$ of $M$, as we saw in the proof of Theorem \ref{thm:particles-closure}. Assume now that $N$ is strongly causal, and let $x,y\in N$ with $\Ip{}(x)=\Ip{}(y)$. Let $V$ be a causally convex neighbourhood of $x$, and $z\in V$ with $z\gg x$. Then $z\gg y$, and the points $w$ of $\Ip{}(y)=\Ip{}(x)$ which are close to $y$ satisfy $x\ll w\ll z$: they are in $V$. So $y\in\overline V$, and $V$ is as small as we want: $x=y$.
 \end{proof}
 
-\noindent\textbf{All the points at once.} Is $M^*$ a topological spacetime? In general no, whatever the topology: an ideal point can have one future and two pasts (Example \ref{ex:barrier}). One takes then pairs formed of a past and a future; the construction of \cite{FHS1} works for all the smooth strongly causal spacetimes, and agrees with Penrose's conformal boundary under general assumptions. If $M$ is globally hyperbolic, the futures are enough.
+\noindent\textbf{All the points at once.} The natural relation $\ll$ on $M^*$ is: $F\ll G$ if $G\subset\Ip{}(x)$ for some $x\in F$. In general, it is not that of a causality, whatever the topology: an ideal point can have one future and two pasts (Example \ref{ex:barrier}). One takes then pairs formed of a past and a future; the construction of \cite{FHS1} works for all the smooth strongly causal spacetimes, and agrees with Penrose's conformal boundary under general assumptions. If $M$ is globally hyperbolic, the futures are enough.
 
-\begin{theorem}[The completion]\label{thm:completion}\admitted{proved by hand, read by a second reader; not in Lean}
-Let $M$ be a topological spacetime, globally hyperbolic, tarentin, causally arc-connected, with the push-up property, and such that no $\Ip{}(x)$ is empty. We say that $F_n\to F$ in $M^*$ if the closed sets $\overline{F_n}$ converge to $\overline F$. For an open set $U$ of $M^*$, let $F\leq_UG$ if there is a continuous path in $U$ from $F$ to $G$ along which the future sets decrease, and $F\ll_UG$ if moreover this path is, after its first point, a chronological curve of $M$.
+\begin{theorem}[The completion]\label{thm:completion}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 2.5}
+Let $M$ be a topological spacetime, globally hyperbolic, tarentin, causally arc-connected, with the push-up property, and such that no $\Ip{}(x)$ is empty. We say that $F_n\to F$ in $M^*$ if the closed sets $\overline{F_n}$ converge to $\overline F$: each point of $\overline F$ is a limit of points $x_n\in\overline{F_n}$, and each cluster point of such a sequence is in $\overline F$. For an open set $U$ of $M^*$, let $F\leq_UG$ if there is a continuous path in $U$ from $F$ to $G$ along which the future sets decrease, and $F\ll_UG$ if moreover this path is, after its first point, a chronological curve of $M$.
 \begin{assertions}
 \item $M^*$ is a topological spacetime with the push-up property, and $x\mapsto\Ip{}(x)$ is an isomorphism from $M$ onto a dense open set of $M^*$.
 \item We have $F\ll G$ in $M^*$ if and only if $G\subset\Ip{}(x)$ for some $x\in F$. If $F\leq G$, then $G\subset F$; the converse is false in general.
@@ -145,7 +145,7 @@ Let $M$ be a BTZ-extension of $M_0$.
 \begin{assertions}
 \item If $x\in M_0$ and $x\leq y$ in $M$, then $y\in M_0$. The relations of $M$ between points of $M_0$ are those of $M_0$.
 \item For $x\in M$, let $F(x)=\Ip{}(x)$. This is an open set of $M_0$, and $x\leq y$ if and only if $F(y)\subset F(x)$. In particular $F(x)=F(y)$ implies $x=y$.
-\item $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\notin M_0$. An indecomposable future set of $M_0$ which is contained in $F(x)$ is $F(y)$ for some $y\geq x$.
+\item The set $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\notin M_0$. An indecomposable future set of $M_0$ which is contained in $F(x)$ is $F(y)$ for some $y\geq x$.
 \end{assertions}
 \end{theorem}
 \end{structural}
@@ -171,7 +171,7 @@ $q$ are related in $M_0$, and $c(t)$ stays in the interval of $M_0$ between $x$ 
 So a point of a BTZ-extension, new or old, is an open set of $M_0$, and we can compare the points of two extensions before we know that they are contained in a third one.
 
 \medskip
-\noindent\textbf{One construction.} Penrose adds to Minkowski space a boundary, whose points in the past are ideal points (Example \ref{ex:penrose}). A BTZ line is made in the same way, and the causality does not even see a difference: an automorphism of the causality of an open set of $\mathbb E_0$ exchanges the points of the BTZ line and points at infinity (Example \ref{ex:inversion}). The metric sees it: a BTZ line is at a finite distance, and one can put a chart there. So among all the ideal points, which exist in advance, a BTZ-extension takes those around which the metric goes on.
+\noindent\textbf{One construction.} Penrose adds to Minkowski space a boundary, whose points in the past are ideal points (Example \ref{ex:penrose}). A BTZ line is made in the same way, and the causality does not even see a difference: an automorphism of the causality of an open set of $\mathbb E_0$ exchanges the points of the BTZ line and points at infinity (Example \ref{ex:inversion}). The metric sees it: a BTZ line is at a finite distance, and one can put a chart there. So among all the ideal points, which exist in advance, a BTZ-extension takes some of those around which the metric goes on. Proposition \ref{prop:btz-ideal} says which ones.
 
 \subsection{The maximal BTZ-extension}\label{sec:btz-max}
 
@@ -220,7 +220,7 @@ Hausdorff: if a sequence of $E\cap E'$ has a limit $x$ in $E$ and a limit $y$ in
 
 The countable basis comes from the order, by Lemma \ref{lem:dense}: one cannot add too many lines to a spacetime. The points of $\widehat M$ can also be described without any extension.
 
-\begin{proposition}[Which ideal points are on BTZ lines?]\label{prop:btz-ideal}\admitted{proved by hand, read by a second reader; not in Lean}
+\begin{proposition}[Which ideal points are on BTZ lines?]\label{prop:btz-ideal}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 3.2}
 Let $M_0$ be a connected, globally hyperbolic flat spacetime with particles. We say that an ideal point $F$ of $M_0$ is \emph{fillable} if there is an isometry $\psi$ from $\{\abs{\tau-\tau_0}<\varepsilon,\ 0<r<\varepsilon\}\subset\mathbb E_0$ onto an open set of $M_0$, which preserves the future, such that $F$ is the chronological future of the points $\psi(y)$, $y\gg(\tau_0,0)$, and that the points $(\tau,0)$, $\abs{\tau-\tau_0}<\varepsilon$, give in this way different sets. Then $F$ is a point of $\widehat M$ if and only if all the ideal points of $M_0$ contained in $F$ are fillable.
 \end{proposition}
 
@@ -298,7 +298,7 @@ and all the inclusions are strict. A signal can come from the missing line into 
 \end{lecfigure}
 \end{illustration}
 
-\begin{illustration}[Two particles born at the end of a BTZ line]{In Proposition \ref{prop:btz-ideal}, it is not enough that $F$ is fillable.}\label{ex:two-born}\admitted{proved by hand, read by a second reader; not in Lean}
+\begin{illustration}[Two particles born at the end of a BTZ line]{In Proposition \ref{prop:btz-ideal}, it is not enough that $F$ is fillable.}\label{ex:two-born}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Example 3.3}
 In $\Mink2$, let $\xi$ be light-like, and $p_1$, $p_2$ time-like, independent and towards the future. Let $Q$ be the set of the $\alpha\xi+\beta p_1+\gamma p_2$ with $\alpha\leq0$ and $\beta,\gamma\geq0$. We glue two copies of $Q$ along their three faces. The edge $\{\beta=\gamma=0\}$ is a BTZ line which stops at $0$, and two massive particles start from there. Without this edge, we have a globally hyperbolic flat spacetime with two particles. The points of the edge other than $0$ are fillable. But the ideal point given by $0$ is after them, and it is not fillable, since there are massive particles as close to it as we want. So none of them can be added: the new points would form a line which stops at a missing point.
 \end{illustration}
 
@@ -308,19 +308,19 @@ $$P(u,s)=\{(t,x):\langle u,x\rangle-t<s\}.$$
 This open set contains its causal future, its boundary is a light-like hyperplane, and it determines $u$ and $s$. It is an ideal point, \enquote{at the beginning} of all the light rays of the hyperplane (Exercise \ref{ex:half-space}). These points form a product $\mathbb S^{n-1}\times\R$, the past part of Penrose's boundary. The whole space is another ideal point.
 \end{illustration}
 
-\begin{illustration}[A BTZ line at infinity]{For the causality, BTZ lines and Penrose's boundary are the same thing.}\label{ex:inversion}\admitted{proved here; not in Lean}
+\begin{illustration}[A BTZ line at infinity]{For the causality, a BTZ line and a line of points at infinity are the same thing.}\label{ex:inversion}\admitted{proved here; not in Lean}
 On $\mathbb E_0$ without its line, let $\sigma=\tau-\frac r2$ and $\rho=\frac1r$. The metric is
 $$-2\,d\tau\,dr+dr^2+r^2d\theta^2=r^2\,(2\,d\sigma\,d\rho+d\theta^2),$$
 and along a causal curve $\sigma$ does not decrease and $\rho$ does not increase. So the \emph{inversion}
 $$(\sigma,\rho,\theta)\longmapsto(-\rho,-\sigma,\theta)$$
-is an automorphism of the causality of $\{\sigma<0\}$, which is the $M_1$ of Example \ref{ex:tube}. The future of the point $(\tau,r)=(s,0)$ of the line, $s<0$, is $\{\sigma>s\}$. Its image is $\{r>-\frac1s\}$: this is an ideal point too, the beginning of the light rays $r=-\frac1s$. But the second point cannot be on a BTZ line added to this flat spacetime: near such a line, an isometry into $\mathbb E_0$ multiplies $r$ by a constant, so $r$ would tend to $0$.
+is an automorphism of the causality of $\{\sigma<0\}$, which is the $M_1$ of Example \ref{ex:tube}. In this open set, the future of the point $(\tau,r)=(s,0)$ of the line, $s<0$, is $\{\sigma>s\}$. Its image is $\{r>-\frac1s\}$: this is an ideal point too, the beginning of the light rays $r=-\frac1s$. But the second point cannot be on a BTZ line added to this flat spacetime: near such a line, a chart into $\mathbb E_0$ respects the rotation around the line, so its radius is the product of $r$ by a constant, as in the proof of Proposition \ref{prop:isometries}. So $r$ would tend to $0$, and here $r$ tends to $-\frac1s$.
 \end{illustration}
 
 \begin{illustration}[Cuts]{Compact intervals make the order complete, as $\R$ is.}\label{ex:cuts}\lean{Causal.Causality.CausallyCompact.causallyCompleteOrder, Causal.halfPlane_not_causallyCompleteOrder, Causal.not_causallyCompleteOrder_imp_causallyCompact}
 Dedekind adds to $\mathbb Q$ one number for each cut. In a Hausdorff spacetime with compact intervals, there is nothing to add: if a maximal totally ordered set is cut into two non-empty parts, one before the other, the first one has a greatest element or the second one a least element. In the half-plane $\{x>0\}$ of $\Mink1$, the half-lines $t+x=1$, $t<1$, and $t-x=1$, $t>1$, form a maximal totally ordered set, and the point $(1,0)$ is missing. For a smooth metric, conditions of this kind are equivalent to global hyperbolicity \cite{Min2}. For topological spacetimes they are not: there is a counter-example, of infinite dimension. Another completion, by directed sets, is compared with the ideal points in \cite{GO}.
 \end{illustration}
 
-\noindent\textbf{Distances.} On a static spacetime $\R\times X$ (Definition \ref{def:static}), a future set, if it is neither empty nor the whole space, is the set of the points above the graph of a function on $X$. The ideal points are given by limits of functions $x\mapsto s+d(x,c(s))$, $s\to-\infty$, where $c$ is a curve of $X$ of speed at most $1$, as in the construction of Busemann. For stationary spacetimes, see \cite{FHS2}.
+\noindent\textbf{Distances.} On a static spacetime $\R\times X$ (Definition \ref{def:static}), a future set, if it is neither empty nor the whole space, is the set of the points above the graph of a function on $X$. If the closed balls of $X$ are compact, the ideal points are given by the limits of the functions $x\mapsto s+d(x,c(s))$, $s\to-\infty$, where $c$ is a curve of $X$ of speed at most $1$, as in the construction of Busemann. For stationary spacetimes, see \cite{FHS2}.
 
 \subsection{Exercises}\label{sec:exo9}
 
@@ -380,7 +380,7 @@ its line is $\mathbb E_0$ again: there is no angle at a BTZ line.
 \item \emph{Branched coverings.} Theorem \ref{thm:branched} is your ruling on the remark of the paper: for flat spacetimes with particles only. For a general model $(G,X)$ the remark is false as it was written (Example \ref{ex:avoiding}), because the causality of the singular models can be badly chosen.
 \item \emph{\enquote{Globally hyperbolic} in \cite{Bru}} means \enquote{has a Cauchy surface}. Here it means \enquote{no time loop, compact intervals}. With your definition, Theorems \ref{thm:btz-max} and \ref{thm:three-steps} are proved in Lean too, but in files which wait for the answer to the question of Chapter~\ref{ch:geroch}. (\question{OQ-202})
 \item \emph{What is new since your papers.} In Definition \ref{def:btz-extension}, the new points are points of BTZ lines, as in \cite{Bru3}. In \cite{Bru} they form a union of BTZ lines; if this means whole lines, the maximal extension is not unique (Exercise \ref{ex:half-line}). The maximal BTZ-extension exists for all angles together, and the proof uses no theorem on the ends of surfaces. Theorem \ref{thm:three-steps}, a conjecture of \cite{Bru}, is proved.
-\item \emph{Your remark that all these are one construction.} Theorem \ref{thm:same-completion}, in Lean, says it for the points: branched coverings and BTZ-extensions both add indecomposable future sets of the regular part. Example \ref{ex:inversion} says it for the causality. Theorem \ref{thm:completion} gives relations to all the ideal points at once, and Proposition \ref{prop:btz-ideal} tells which of them are on BTZ lines. These two are proved by hand and read by a second reader: the proofs are in the file \texttt{NOTES.md} of the campaign \texttt{T-abs-ideal-points} (Theorems 2.5 and 3.2). They are not in Lean.
+\item \emph{Your remark that all these are one construction.} Theorem \ref{thm:same-completion}, in Lean, says it for the points: branched coverings and BTZ-extensions both add indecomposable future sets of the regular part. Example \ref{ex:inversion} says it for the causality. Theorem \ref{thm:completion} gives relations to all the ideal points at once, and Proposition \ref{prop:btz-ideal} tells which of them are on BTZ lines. These two, and Example \ref{ex:two-born}, are proved by hand and read by a second reader: the proofs are in the file \texttt{NOTES.md} of the campaign \texttt{T-abs-ideal-points} (Theorems 2.5 and 3.2, Example 3.3). They are not in Lean, nor is Example \ref{ex:inversion}, whose proof is in the text.
 \item \emph{What stays open.} (a) A completion with a causality on every open set, by pairs formed of a past and a future, if $M$ is not globally hyperbolic. (b) Whether \enquote{$F$ is fillable} is enough in Proposition \ref{prop:btz-ideal} when there is no massive particle. (c) Branched coverings of a general model.
 \end{itemize}
 \end{forauthor}

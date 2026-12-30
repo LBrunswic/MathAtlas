@@ -1,0 +1,252 @@
+{
+ "chapter": "lectures/ett/09-adding-points.tex",
+ "auditor_round": "d (what is new since 09.json)",
+ "audited": {
+  "lectures/ett/09-adding-points.tex": "310f53aa1b60aa7c38a7692c4624fe2ba3d28f260b8d4819dfeccb59b49f2df9"
+ },
+ "verdict": "major",
+ "verdict_note": "The statements are true and are those of NOTES.md after its audit. Two sentences of prose say more than what is proved: that M* is « in general » not a topological spacetime, and that a BTZ-extension takes « those » points around which the metric goes on. For thm:btz-points (3), three Lean names ask M_0 connected, which the text does not.",
+ "statements": [
+  {
+   "label": "prop:indecomposable",
+   "ok": true,
+   "note": "The three proofs redone. (2) uses that points are closed: true in a topological spacetime. (3): « no Ip(x) is empty » and closed J^- are where they are needed. Lean: the same, with fewer hypotheses."
+  },
+  {
+   "label": "thm:same-completion",
+   "ok": true,
+   "note": "(1): F ∩ M is a directed future set of M, because each relation of N has a point of M inside; the converse uses the hypothesis on ≪. (2): moving the ends of the steps off the lines is right, by openness; the strongly causal case is right (N is regular, being locally compact and Hausdorff)."
+  },
+  {
+   "label": "thm:btz-points (3)",
+   "ok": true,
+   "note": "Right, for every M_0. See lean."
+  },
+  {
+   "label": "One construction",
+   "ok": "after the entry"
+  },
+  {
+   "label": "thm:completion",
+   "ok": true,
+   "note": "Against NOTES 2.5. Hypotheses: « globally hyperbolic and tarentin » gives locally compact, strongly causal and ≤ closed, which the notes list: equivalent. F ≪_U G: the notes ask moreover that the path be chronological from its first point if F is a point; not needed, since push-up in M gives the same relation. (1), (2): the same. The idea is a fair summary."
+  },
+  {
+   "label": "prop:btz-ideal",
+   "ok": true,
+   "note": "Against NOTES 3.2: M_0 connected, the definition of « fillable » with the injectivity on the segment, « all the ideal points contained in F », F included: the same. « F is a point of the maximal extension » is « F is a new point », F being ideal."
+  },
+  {
+   "label": "ex:barrier",
+   "ok": true,
+   "note": "c ≪ c' with F in the future of c', so the time of c is negative; the wall covers [-1,0]. Right."
+  },
+  {
+   "label": "ex:two-born",
+   "ok": true,
+   "note": "Against NOTES 3.3: the same cone, the same edge taken away, 0 included. Right."
+  },
+  {
+   "label": "ex:inversion",
+   "ok": "after the entries",
+   "note": "Metric, sense of time, domain, images: computed again, right."
+  },
+  {
+   "label": "ex:ladder",
+   "ok": true,
+   "note": "(1): both e_n + s_n and e_n + 1 - s_n decrease, so e_n and s_n converge when e_n does not tend to -∞; the cost between two edges is min(s+s',2-s-s') and its sum is less than the decrease of e_n; the edges are changed infinitely often. (2): the two families are closed in M* without M, and disjoint. Right."
+  },
+  {
+   "label": "spine",
+   "ok": true
+  },
+  {
+   "label": "notes for the author",
+   "ok": "after the entry",
+   "note": "OQ-218 is stated as in the register and not decided; the row says that « E_0 with time reversed » was checked in Lean outside the library. The three open points are those marked open in the notes."
+  }
+ ],
+ "lean": {
+  "verdict": "The 56 names of the chapter exist, are strict, and use only propext, Classical.choice, Quot.sound.",
+  "weaker": {
+   "label": "thm:btz-points (3)",
+   "names": [
+    "Causal.SingularCBG.BTZExtension.isIndecomposableFuture_fut",
+    "…fut_ne_Iplus",
+    "…exists_fut_eq_of_subset",
+    "…idealFutureEquiv_btz"
+   ],
+   "what": "They ask IsMassSpacetime (Ici 0) C₀, which contains « M₀ connected ». The text, and the proofs, do not. This is Lean < text.",
+   "fix": "The edits of Causal/Remarks/IdealPoints/BTZ.lean below: IsMassManifold in place of IsMassSpacetime, and the import of SingularComponents.Pieces. Compiled in /tmp with warnings as errors. Nothing else in lean-causal or lean-gx uses these names. If you do not apply them, write « If M_0 is connected » at the head of assertion (3).",
+   "edits": [
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "import Causal.Remarks.SingularBTZExists\n",
+     "new": "import Causal.Remarks.SingularBTZExists\nimport Causal.Remarks.SingularComponents.Pieces\n"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "point `x` of `E` is read in `M₀` by `E.fut x = I⁺(x) ∩ M₀`.\n",
+     "new": "point `x` of `E` is read in `M₀` by `E.fut x = I⁺(x) ∩ M₀`. `M₀` is not asked to be connected\n(`SingularComponents.IsMassManifold`; an `IsMassSpacetime` is one).\n"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem lt_emb_iff (h₀ : IsMassSpacetime (Ici 0) C₀) (m m' : M₀) :",
+     "new": "theorem lt_emb_iff (h₀ : SingularComponents.IsMassManifold C₀) (m m' : M₀) :"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem Iplus_nonempty (x : E.carrier)",
+     "new": "/-- `fut_emb`, for `M₀` connected or not. -/\ntheorem fut_emb_of_manifold (h₀ : SingularComponents.IsMassManifold C₀) (m : M₀) :\n    E.fut (E.emb m) = {m' | C₀.lt ⊤ m m'} := ext fun m' => E.lt_emb_iff h₀ m m'\n\ntheorem Iplus_nonempty (x : E.carrier)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem isIndecomposableFuture_fut (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "theorem isIndecomposableFuture_fut (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem fut_ne_Iplus (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "theorem fut_ne_Iplus (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem commonPast_fut_eq_empty (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "theorem commonPast_fut_eq_empty (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "def idealFutureEquiv_btz (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "def idealFutureEquiv_btz (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem exists_fut_eq_of_subset (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "theorem exists_fut_eq_of_subset (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "theorem exists_new_of_subset (h₀ : IsMassSpacetime (Ici 0) C₀)",
+     "new": "theorem exists_new_of_subset (h₀ : SingularComponents.IsMassManifold C₀)"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "  rw [h, E.fut_emb h₀]; ext m'; simp)).symm⟩",
+     "new": "  rw [h, E.fut_emb_of_manifold h₀]; ext m'; simp)).symm⟩"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "  rw [E.fut_emb h₀]\n  exact fun m hm",
+     "new": "  rw [E.fut_emb_of_manifold h₀]\n  exact fun m hm"
+    },
+    {
+     "file": "lean-causal/Causal/Remarks/IdealPoints/BTZ.lean",
+     "old": "  exact hi m (by rw [E.fut_emb h₀]; ext m'; simp)",
+     "new": "  exact hi m (by rw [E.fut_emb_of_manifold h₀]; ext m'; simp)"
+    }
+   ]
+  }
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "major",
+   "old": "Is $M^*$ a topological spacetime? In general no, whatever the topology: an ideal point can have one future and two pasts (Example \\ref{ex:barrier}).",
+   "new": "The natural relation $\\ll$ on $M^*$ is: $F\\ll G$ if $G\\subset\\Ip{}(x)$ for some $x\\in F$. In general, it is not that of a causality, whatever the topology: an ideal point can have one future and two pasts (Example \\ref{ex:barrier}).",
+   "why": "As written it says more than what is proved. Theorem 2.1 of the notes and the Lean statement are about a causality whose relation ≪ is this one; without this condition, the discrete topology and equality make a topological spacetime of any countable set. The example says it, the text does not."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "\\item $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\\notin M_0$.",
+   "new": "\\item The set $F(x)$ is an indecomposable future set of $M_0$, and it is an ideal point of $M_0$ if $x\\notin M_0$.",
+   "why": "A sentence does not begin with a symbol. For the Lean of this assertion, see `lean`."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "\\label{thm:completion}\\admitted{proved by hand, read by a second reader; not in Lean}",
+   "new": "\\label{thm:completion}\\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \\texttt{T-abs-ideal-points} of \\texttt{lean-causal}, Theorem 2.5}",
+   "why": "The text says « the proof is not given here » and gives no reference; only the page for the author does, and it is removed from the notes. STYLE.md, rule 7: the proof, or a precise reference in its place."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "if the closed sets $\\overline{F_n}$ converge to $\\overline F$.",
+   "new": "if the closed sets $\\overline{F_n}$ converge to $\\overline F$: each point of $\\overline F$ is a limit of points $x_n\\in\\overline{F_n}$, and each cluster point of such a sequence is in $\\overline F$.",
+   "why": "The convergence of closed sets is not defined in the course, and the topology of the theorem is this convergence."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "\\label{prop:btz-ideal}\\admitted{proved by hand, read by a second reader; not in Lean}",
+   "new": "\\label{prop:btz-ideal}\\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \\texttt{T-abs-ideal-points} of \\texttt{lean-causal}, Theorem 3.2}",
+   "why": "The same."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "\\label{ex:two-born}\\admitted{proved by hand, read by a second reader; not in Lean}",
+   "new": "\\label{ex:two-born}\\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \\texttt{T-abs-ideal-points} of \\texttt{lean-causal}, Example 3.3}",
+   "why": "The same: that the spacetime is globally hyperbolic, that the points are fillable, and that they cannot be added, is said and not proved."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "major",
+   "old": "So among all the ideal points, which exist in advance, a BTZ-extension takes those around which the metric goes on.",
+   "new": "So among all the ideal points, which exist in advance, a BTZ-extension takes some of those around which the metric goes on. Proposition \\ref{prop:btz-ideal} says which ones.",
+   "why": "« Takes those » is contradicted by the proposition and by the example of the two particles: the points of the edge have a chart, and are in no BTZ-extension."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "{For the causality, BTZ lines and Penrose's boundary are the same thing.}",
+   "new": "{For the causality, a BTZ line and a line of points at infinity are the same thing.}",
+   "why": "The example is about one line of ideal points of E_0 without its line. Penrose's boundary of Minkowski space (the example before) is a product of a sphere and a line, and the inversion says nothing of it."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "The future of the point $(\\tau,r)=(s,0)$ of the line, $s<0$, is $\\{\\sigma>s\\}$. Its image is $\\{r>-\\frac1s\\}$:",
+   "new": "In this open set, the future of the point $(\\tau,r)=(s,0)$ of the line, $s<0$, is $\\{\\sigma>s\\}$. Its image is $\\{r>-\\frac1s\\}$:",
+   "why": "The future in E_0 also contains points with σ ≥ 0, on which the inversion is not defined."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "near such a line, an isometry into $\\mathbb E_0$ multiplies $r$ by a constant, so $r$ would tend to $0$.",
+   "new": "near such a line, a chart into $\\mathbb E_0$ respects the rotation around the line, so its radius is the product of $r$ by a constant, as in the proof of Proposition \\ref{prop:isometries}. So $r$ would tend to $0$, and here $r$ tends to $-\\frac1s$.",
+   "why": "« An isometry into E_0 multiplies r by a constant » is false for an isometry of a small open set; the reason is the turn around the line, and the contradiction was not said. The mark is « proved here »."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "The ideal points are given by limits of functions $x\\mapsto s+d(x,c(s))$, $s\\to-\\infty$, where",
+   "new": "If the closed balls of $X$ are compact, the ideal points are given by the limits of the functions $x\\mapsto s+d(x,c(s))$, $s\\to-\\infty$, where",
+   "why": "If X is not complete, a curve may stop at a finite s, at a missing point, and gives an ideal point which is not of this form."
+  },
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "severity": "minor",
+   "old": "and Proposition \\ref{prop:btz-ideal} tells which of them are on BTZ lines. These two are proved by hand and read by a second reader: the proofs are in the file \\texttt{NOTES.md} of the campaign \\texttt{T-abs-ideal-points} (Theorems 2.5 and 3.2). They are not in Lean.",
+   "new": "and Proposition \\ref{prop:btz-ideal} tells which of them are on BTZ lines. These two, and Example \\ref{ex:two-born}, are proved by hand and read by a second reader: the proofs are in the file \\texttt{NOTES.md} of the campaign \\texttt{T-abs-ideal-points} (Theorems 2.5 and 3.2, Example 3.3). They are not in Lean, nor is Example \\ref{ex:inversion}, whose proof is in the text.",
+   "why": "Four statements of the chapter are by hand; the author is told of two."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "thm:same-completion is structural, and is used in the proof of thm:btz-points. thm:completion and prop:btz-ideal are without rule, as they should be: by hand, and nothing rests on them. The two examples are where they belong."
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/09-adding-points.tex",
+   "old": "The next theorem says that the points which we add by one method or by the other are the same, and that they do not depend on the extension.",
+   "new": "The next theorem says that the points which we add by one method or by the other are the same.",
+   "why": "« They do not depend on the extension » is not clear before the theorem, and assertion (1) says it exactly."
+  }
+ ],
+ "method": "Proofs by hand, and the statements by hand compared with NOTES.md as it is now; Lean statements and axioms printed from the existing oleans (no build); entries applied to a copy of the current chapter and compiled.",
+ "not_checked": [
+  "the proofs of NOTES 2.5 and 3.2, which I read for the statements and did not redo: they have their own audit",
+  "GKP itself"
+ ]
+}
