@@ -1,0 +1,116 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-loc-common-development-component",
+ "roadmap": "asked by the coordinator; the row T-loc-common-development-component of programme/roadmap.toml was written after the work",
+ "files": [
+  "scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+  "scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean"
+ ],
+ "why_two_files": "the instance uses the uniqueness of the solutions (QuasilinearLocal, QuasilinearSlice), which imports QuasilinearFrontier. In Component.lean it would make a cycle.",
+ "probes": [
+  "campaign/T-loc-common-development-component/Probe.lean",
+  "campaign/T-loc-common-development-component/probe.log"
+ ],
+ "builds": "flock /tmp/lean-lorentz.build.lock taskset -c 0-11 lake build LorentzScaffold.QuasilinearFrontier.Component LorentzScaffold.QuasilinearUniqueness.AbstractForm: success, 3609 jobs, no warning. Nothing else was built.",
+ "sorry_count": 0,
+ "labels": [],
+ "axioms": "collectAxioms over the 38 constants of the two modules, and #print axioms of 13 theorems: propext, Classical.choice, Quot.sound",
+ "statements": [
+  {
+   "item": "1. FrontierStaysIn U1 S V (U1 n U2) for a common development V, from the agreement of <= on V only",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.frontierStaysIn_of_agree"
+   ],
+   "note": "FrontierTransfer.curve is not asked: the points after r and close to it are in V and in the compact set J+(q) n J-(S) of U2. The hypothesis hstay of the abstract theorems of ERS is a consequence of the others, for causalities with push-up and chronal neighbours."
+  },
+  {
+   "item": "2. thm:agree of the lecture notes: the component of U1 n U2 that contains S is a common development, and contains the others",
+   "status": "closed",
+   "decls": [
+    "Causal.Causality.maxCommonDevelopment_eq_connectedComponentIn",
+    "Causal.LocallyUnique.exists_component",
+    "Causal.LocallyUnique.eqOn"
+   ]
+  },
+  {
+   "item": "3. thm:wave-max (1): a largest development exists iff there is a development and any two domains meet in a connected set",
+   "status": "closed",
+   "decls": [
+    "Causal.LocallyUnique.exists_isLargestDevelopment_iff",
+    "Causal.LocallyUnique.exists_iSup",
+    "Causal.IsLargestDevelopment.unique"
+   ]
+  },
+  {
+   "item": "4. thm:wave-max (2): all developments are faster than T",
+   "status": "closed",
+   "decls": [
+    "Causal.LocallyUnique.exists_isLargestDevelopment_of_faster",
+    "Causal.Causality.localLimitsAt_of_small"
+   ]
+  },
+  {
+   "item": "5. thm:wave-max (3): all are slower than C' (not asked, a short assembly too)",
+   "status": "closed",
+   "decls": [
+    "Causal.LocallyUnique.exists_isLargest_of_slower"
+   ]
+  },
+  {
+   "item": "6. Instances, nothing cited",
+   "status": "closed",
+   "decls": [
+    "Lorentz.Quasilinear.WaveData.isCausalEquation",
+    "Lorentz.Quasilinear.WaveData.locallyUnique",
+    "Lorentz.Quasilinear.WaveData.exists_isMaximalMGHD",
+    "Lorentz.Quasilinear.waveData_exists_isLargestDevelopment",
+    "Lorentz.Quasilinear.BornInfeld.not_exists_isLargestDevelopment"
+   ],
+   "note": "each of the abstract theorems 3 to 5 has an instance with all its hypotheses proved. For Born-Infeld every hypothesis of 5 holds but the one on the Cauchy surface of the domains, and there is no largest development."
+  }
+ ],
+ "dictionary_with_the_lecture_notes": {
+  "def:solutions": "Causal.IsCausalEquation. A solution is a function on M of which only the values on U count.",
+  "def:development": "Causal.IsHyperbolicDevelopment",
+  "def:locally-unique": "Causal.LocallyUnique. The Lean common development does not ask global hyperbolicity: it follows (IsHyperbolicDevelopment.mono).",
+  "« larger than all the others »": "Causal.IsLargestDevelopment",
+  "def:nested": "CurveNestedOn, the inclusion of the causal curves, implied by the inclusion of the relations (LeNested.curveNestedOn for M)"
+ },
+ "graduation": {
+  "moves": [
+   "scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean -> Lorentz/QuasilinearFrontier/Component.lean",
+   "scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean -> Lorentz/QuasilinearUniqueness/AbstractForm.lean"
+  ],
+  "edits_in_the_moved_files": [
+   "AbstractForm.lean, line 1: import LorentzScaffold.QuasilinearFrontier.Component -> import Lorentz.QuasilinearFrontier.Component"
+  ],
+  "Lorentz/QuasilinearFrontier.lean": [
+   "add: import Lorentz.QuasilinearFrontier.Component",
+   "add to its docstring: * `Component`: the greatest common development is the component of `U₁ ∩ U₂` that contains `S`, and the criterion for a largest development; lean-causal imports only."
+  ],
+  "Lorentz.lean": [
+   "add after import Lorentz.QuasilinearUniqueness.Examples: import Lorentz.QuasilinearUniqueness.AbstractForm"
+  ],
+  "README.md": [
+   "row of `Lorentz.QuasilinearFrontier.*`, add at the end: ; for an abstract equation whose solutions have their own causality, `Component`: two developments agree on the component of `U₁ ∩ U₂` that contains `S`, and there is a largest development if and only if the domains of any two meet in a connected set",
+   "row of `Lorentz.QuasilinearUniqueness`, `.Examples`: add `.AbstractForm`, and at the end: ; the subluminal equations as an instance of the abstract theorems of `QuasilinearFrontier.Component`"
+  ],
+  "Lorentz/QuasilinearFrontier/Abstract.lean": "optional: a sentence in frontierStaysIn_of_transfer pointing to frontierStaysIn_of_agree. The first one keeps its use: L may be a union of components, and S need not be in V."
+ },
+ "after_graduation": {
+  "lectures/ett/10-waves.tex": "\\lean tags: thm:agree -> Causal.LocallyUnique.exists_component, Causal.LocallyUnique.eqOn; thm:wave-max -> Causal.LocallyUnique.exists_isLargestDevelopment_iff, Causal.LocallyUnique.exists_isLargestDevelopment_of_faster, Causal.LocallyUnique.exists_isLargest_of_slower; ex:born-infeld -> add Lorentz.Quasilinear.BornInfeld.not_exists_isLargestDevelopment. Not done: the chapter is under audit.",
+  "lectures/ett/audit/10-report.json": "the entries on thm:agree and thm:wave-max, and the field lean_checked_here, are then out of date"
+ },
+ "kb_proposals": [
+  {
+   "kind": "pattern",
+   "title": "The frontier of a common development stays in the second domain, without null geodesics",
+   "text": "For V a common development of (U1, C) and (U2, D), q in dV n U2 and q <= r in dV n J-(S): take z >> r close to r. Then z is in V, and v <= z in V for v in V close to q, hence q <= z for D, the relation of U2 being closed. So r is in the closure of J+(q) n J-(S) of U2, which is compact, and r is in U2. Only <= on V is compared; nothing is asked of the curves in dV."
+  }
+ ],
+ "layer": "Component.lean has no metric and imports lean-causal and Lorentz.QuasilinearFrontier.Abstract, itself without a metric. Both could move to lean-causal at a later bump. The predicate IsHyperbolicDevelopment is `sol U u` with Causal.Causality.IsGHDevelopment for `cau u`.",
+ "findings": [],
+ "questions": [],
+ "scope": "only the two scaffold files and this directory were written. No commit, no strict file edited."
+}

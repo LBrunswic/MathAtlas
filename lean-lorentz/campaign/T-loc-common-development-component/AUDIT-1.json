@@ -1,0 +1,194 @@
+{
+ "target": "T-loc-common-development-component",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "command": "No build in the hub. The two files were compiled in their strict places, with the edits below and warningAsError, against a copy (symbolic links) of the present oleans of lean-lorentz; then a file which imports Lorentz and both: no name clash, axioms propext, Classical.choice, Quot.sound. causal_import_gate: ok, 513 files. probe.log agrees (38 constants). Left to the master: lake build Lorentz, make audit, make check.",
+  "sha256": {
+   "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean": "e944794d323a2d86cb45652ee5dfa0cb47cc3e2792b484b4e508c3a3ce44c1d3",
+   "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean": "2e2b653e42103bb0a63130a25886e3a1170845f339d63f271e918f3ec7e79808"
+  }
+ },
+ "checks": {
+  "against the chapter": "def:solutions = IsCausalEquation, def:development = IsHyperbolicDevelopment, def:locally-unique = LocallyUnique (start, restart at a point of ∂V in U₁ ∩ U₂ for the causality of u₁, both time directions, conclusion a strictly larger common development; for every V, as in the text). thm:agree = LocallyUnique.exists_component and .eqOn. thm:wave-max as printed, its three assertions in one statement, « slower » written as in def:nested (inclusion of the relations ≤_U for the open U in W) and the small open V with ≤_V closed in V × V, was deduced in thirty lines from exists_isLargestDevelopment_iff, _of_faster, exists_isLargest_of_slower and localLimitsAt_of_small: compiled, standard axioms. Nothing is missing, and Lean asks a little less: ≪ need not follow the solution, and only the curves are compared.",
+  "hypotheses": "The chronal neighbours are condition (3) of def:solutions; the condition is asked of solutions only. S connected and not empty: the text. Hausdorff with a countable basis: the text. No hypothesis on the frontier, on a transfer of curves, or on compact slabs is left. The converse of the criterion uses the values too (IsLargestDevelopment asks u = u' on U'), as « larger » in the text.",
+  "not vacuous": "Each abstract theorem has an instance with every hypothesis proved: a subluminal equation (exists_isMaximalMGHD), the linear wave equation with T the causality of Minkowski space (developments exist, the largest one is found), and the data of Theorem 3.45, where local uniqueness, slowness and the existence of developments hold and there is no largest development.",
+  "duplicates": "frontierStaysIn_of_transfer is another theorem (it compares the curves in ∂V too; L any union of components): keep both, with a reference. IsHyperbolicDevelopment is `sol U u` and IsGHDevelopment of Causal.UnionGloballyHyperbolic: said in the docstring now. ers_theorem_4_77_globallyHyperbolic takes the agreement of the relations as a hypothesis: not the same. WaveData.exists_isUMGHD_iff is the criterion for one equation. ers_theorem_4_80_secondCountable has no global hyperbolicity in its conclusion, and asks more (tarentin, compact slabs, the frontier, global hyperbolicity of the elements of the class).",
+  "imports": "No cycle: Component imports QuasilinearFrontier.Abstract and lean-causal only; AbstractForm imports QuasilinearUniqueness and BornInfeldMghds.Theorems, and only the root imports it.",
+  "layer": "Component is layer 1 in lean-lorentz, as Abstract before it. It cannot go to lean-causal without Abstract. A later move of both is right; nothing waits for it.",
+  "scope": "Only the two files and the campaign directory are new in lean-lorentz. No mention of what the source paper leaves open."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean:118",
+   "what": "The docstring says that hstay is a consequence of the other hypotheses of ers_theorem_4_64. That theorem knows nothing of the second causality: one also needs U₂ globally hyperbolic for D, S a Cauchy surface of U₂, and D equal to C on V.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean:14",
+   "what": "« lean-causal imports only »: it imports Lorentz.QuasilinearFrontier.Abstract too.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean:14",
+   "what": "« the printed theorems have their marks in … SubluminalMughd »: the row of Theorem 4.80 has no mark, it waits on OQ-188.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean:52",
+   "what": "The private theorem natCast_le_infty is not used.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean:311",
+   "what": "A space at the end of a line.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/ladder.toml, note on frontier_stays_in",
+   "what": "« the supplier of frontier_stays_in needs g(u₁) = g(u₂) on closure R ∩ U₁ ∩ U₂, which is PDE content » is no longer true for R a common development and L = U₁ ∩ U₂.",
+   "fix": "roadmap_notes"
+  }
+ ],
+ "lean_written_by_auditor": [
+  "none in the library; the deduction of the printed thm:wave-max is a test outside the hub"
+ ],
+ "edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+   "old": "(asked by the coordinator of the lecture notes, `lectures/ett/10-waves.tex`;\nlean-causal imports only, no metric).",
+   "new": "(for the lecture notes, `lectures/ett/10-waves.tex`; no metric: the\nimports are lean-causal and `Lorentz.QuasilinearFrontier.Abstract`, which has none)."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+   "old": "/-- **The frontier of `V` below a point of `U₂` stays in `U₂`**, from the agreement of the relations on `V` only. The hypothesis `hstay` of\n`Causal.Causality.ers_theorem_4_64` is a consequence of its other ones, for causalities with push-up and chronal neighbours. -/",
+   "new": "/-- **The frontier of `V` below a point of `U₂` stays in `U₂`**, from the inclusion of the relations on `V` only. So the hypothesis `hstay`\nof `Causal.Causality.ers_theorem_4_64` can be dropped when `U₂` too is globally hyperbolic, for a causality `D` which agrees with `C` on the\ncommon developments, and both have push-up and chronal neighbours (`maxCommonDevelopment_eq_connectedComponentIn`).\n`Causal.Causality.frontierStaysIn_of_transfer` compares also the curves in `∂V`, but is for any union `L` of components, and `S ∩ L ⊆ V`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+   "old": "/-- **A globally hyperbolic development** of `S`. -/",
+   "new": "/-- **A globally hyperbolic development** of `S`: `sol U u`, and `(cau u).IsGHDevelopment S U` of `Causal.UnionGloballyHyperbolic`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+   "old": "_of_t1_secondCountable hS.isPreconnected hSV \n",
+   "new": "_of_t1_secondCountable hS.isPreconnected hSV\n"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean",
+   "old": "import LorentzScaffold.QuasilinearFrontier.Component",
+   "new": "import Lorentz.QuasilinearFrontier.Component"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean",
+   "old": "**No label is marked**: the printed\ntheorems have their marks in `Lorentz.QuasilinearUniqueness`, `Lorentz.SubluminalMughd` and `Lorentz.BornInfeldGHDs`.",
+   "new": "**No label is marked**: Theorems 4.64\nand 3.45 have their marks in `Lorentz.QuasilinearUniqueness` and `Lorentz.BornInfeldGHDs`; Theorem 4.80, whose row has no mark (OQ-188), is in\n`Lorentz.SubluminalMughd`."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean",
+   "old": "private theorem natCast_le_infty (n : ℕ) : (n : ℕ∞ω) ≤ ∞ := by exact_mod_cast le_top\n\n",
+   "new": ""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-common-development-component/REPORT.json",
+   "old": "\"roadmap\": \"no row in programme/roadmap.toml yet: the coordinator asked for it directly\"",
+   "new": "\"roadmap\": \"asked by the coordinator; the row T-loc-common-development-component of programme/roadmap.toml was written after the work\""
+  },
+  {
+   "file": "lean-lorentz/campaign/T-loc-common-development-component/REPORT.json",
+   "old": "\"Component.lean has no metric and imports lean-causal and Lorentz.QuasilinearFrontier.Abstract, itself without a metric. Both could move to lean-causal at a later bump.\"",
+   "new": "\"Component.lean has no metric and imports lean-causal and Lorentz.QuasilinearFrontier.Abstract, itself without a metric. Both could move to lean-causal at a later bump. The predicate IsHyperbolicDevelopment is `sol U u` with Causal.Causality.IsGHDevelopment for `cau u`.\""
+  }
+ ],
+ "graduation": [
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearFrontier.lean",
+   "old": "import Lorentz.QuasilinearFrontier.Abstract\n",
+   "new": "import Lorentz.QuasilinearFrontier.Abstract\nimport Lorentz.QuasilinearFrontier.Component\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz/QuasilinearFrontier.lean",
+   "old": "* `Abstract`: the causal argument, for two causalities. lean-causal imports only.\n",
+   "new": "* `Abstract`: the causal argument, for two causalities. lean-causal imports only.\n* `Component`: the greatest common development is the component of `U₁ ∩ U₂` that contains `S`, and the criterion for a largest development, for an abstract equation whose solutions have their own causality. No metric.\n"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "old": "import Lorentz.QuasilinearUniqueness.Examples\n",
+   "new": "import Lorentz.QuasilinearUniqueness.Examples\nimport Lorentz.QuasilinearUniqueness.AbstractForm\n"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "; Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71, 4.73 and the agreement in Theorem 4.75 with two named hypotheses left, local uniqueness and the restart |",
+   "new": "; Theorem 4.64, Remark 4.67, Corollaries 4.68, 4.69, 4.71, 4.73 and the agreement in Theorem 4.75 with two named hypotheses left, local uniqueness and the restart; `Component`, without a metric, for an abstract equation whose solutions have their own causality: two developments agree on the component of `U₁ ∩ U₂` that contains `S`, and there is a largest development if and only if there is one and the domains of any two meet in a connected set |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "| `Lorentz.QuasilinearUniqueness`, `.Examples` |",
+   "new": "| `Lorentz.QuasilinearUniqueness`, `.Examples`, `.AbstractForm` |"
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "old": "two globally hyperbolic developments of the same data on a logarithmic spiral that differ on their overlap |",
+   "new": "two globally hyperbolic developments of the same data on a logarithmic spiral that differ on their overlap; the subluminal equations as an instance of the abstract theorems of `QuasilinearFrontier.Component` |"
+  }
+ ],
+ "order": "Apply `edits` first (they name the scaffold paths, and change the import of AbstractForm to the strict name), then `moves`, then `graduation`.",
+ "moves": [
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearFrontier/Component.lean",
+   "to": "lean-lorentz/Lorentz/QuasilinearFrontier/Component.lean"
+  },
+  {
+   "from": "lean-lorentz/scaffold/LorentzScaffold/QuasilinearUniqueness/AbstractForm.lean",
+   "to": "lean-lorentz/Lorentz/QuasilinearUniqueness/AbstractForm.lean"
+  }
+ ],
+ "new_files": [],
+ "deletes": [],
+ "roadmap_notes": [
+  {
+   "target": "T-loc-common-development-component",
+   "note": "May be set to done once strict. Evidence: the names of `lean_names_for_the_chapter`, no hypothesis on the frontier, three instances with everything proved."
+  },
+  {
+   "target": "programme/ladder.toml, [[edge_hypothesis]] frontier_stays_in",
+   "note": "For the ladder keeper: with R a common development of two developments and L = U₁ ∩ U₂, the hypothesis is now a theorem of layer 1 (Causal.Causality.frontierStaysIn_of_agree): from arcs, push-up, chronal neighbours, global hyperbolicity on both sides, and ≤_V of the first causality contained in that of the second. The entry stays for the other uses: L a component, and Theorem 4.75."
+  },
+  {
+   "target": "papers/ers-predictability/certificate/binder.toml",
+   "note": "The rows of Theorem 4.64, Remark 4.67, Corollaries 4.71 and 4.73, Theorems 4.77 and 4.80 can cite the names of Component. No mark changes."
+  },
+  {
+   "target": "kb of lean-lorentz",
+   "note": "Take the entry proposed in REPORT.json (kb_proposals), at the next free number."
+  }
+ ],
+ "lean_names_for_the_chapter": {
+  "thm:agree": [
+   "Causal.LocallyUnique.exists_component",
+   "Causal.LocallyUnique.eqOn"
+  ],
+  "thm:wave-max": [
+   "Causal.LocallyUnique.exists_isLargestDevelopment_iff",
+   "Causal.LocallyUnique.exists_isLargestDevelopment_of_faster",
+   "Causal.LocallyUnique.exists_isLargest_of_slower",
+   "Causal.Causality.localLimitsAt_of_small",
+   "Causal.IsLargestDevelopment.unique"
+  ],
+  "ex:born-infeld": [
+   "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45",
+   "Lorentz.Quasilinear.BornInfeld.ers_theorem_3_45_not_isConnected",
+   "Lorentz.Quasilinear.BornInfeld.not_exists_isLargestDevelopment"
+  ]
+ }
+}

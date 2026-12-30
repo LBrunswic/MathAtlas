@@ -43,6 +43,7 @@ import Lorentz.SubluminalUniqueness
 import Lorentz.QuasilinearLocal
 import Lorentz.QuasilinearUniqueness
 import Lorentz.QuasilinearUniqueness.Examples
+import Lorentz.QuasilinearUniqueness.AbstractForm
 import Lorentz.GluedRestart
 import Lorentz.GluedRestart.Examples
 import Lorentz.HypersurfaceDevelopment
