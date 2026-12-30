@@ -1,0 +1,168 @@
+{
+ "chapter": "08-particles.tex",
+ "title": "Flat spacetimes with particles",
+ "date": "2026-12-30",
+ "pages": 10,
+ "compiled": "in /tmp with the present 00 to 07 (Chapters 3, 4 and 5 appeared while this one was written, and the proofs are adapted to their statements). For the build, the two keys CBG and Sbi of Chapter 5, missing in 99-back.tex, were added in the copy. No undefined reference, no overfull box; every page seen as an image.",
+ "gate": "tools/lecture.py check on that copy: all Lean names of Chapter 8 are found, strict except the one \\scaffold, no shared run of twelve words. The only failures of Chapter 8 are the two [later] entries below.",
+ "labels_defined": [
+  "def:singular",
+  "prop:singular-type",
+  "thm:singular-local",
+  "thm:singular-geroch",
+  "prop:no-loop",
+  "cor:singular-converse",
+  "prop:singular-restart",
+  "thm:singular-cbg",
+  "thm:singular-smooth",
+  "ex:two-kinds",
+  "ex:closed-line"
+ ],
+ "labels_needed": {
+  "chapter 1": [
+   "thm:gluing",
+   "def:pushup",
+   "thm:local",
+   "prop:plain-pushup"
+  ],
+  "chapter 2": [
+   "def:arc",
+   "thm:arc-local",
+   "def:hyperbolic",
+   "def:tarentin",
+   "def:nontrivial",
+   "thm:gh-consequences",
+   "thm:cauchy",
+   "ex:misner"
+  ],
+  "chapter 3": [
+   "def:admissible",
+   "thm:local-measures",
+   "prop:reach",
+   "lem:trace"
+  ],
+  "chapter 4": [
+   "def:cauchy-time",
+   "thm:geroch",
+   "thm:cauchy-closed",
+   "thm:geroch-converse",
+   "thm:splitting"
+  ],
+  "chapter 6": [
+   "def:conefield",
+   "thm:smooth-clock",
+   "cor:smooth-splitting"
+  ],
+  "chapter 7": [
+   "thm:models",
+   "prop:minkowski",
+   "prop:btz-past",
+   "prop:isometries",
+   "sec:isometries",
+   "eq:dev",
+   "eq:speed",
+   "ex:regular-cone"
+  ],
+  "chapter 5": [
+   "def:geometry",
+   "def:cauchy-extension",
+   "def:rigid",
+   "def:restart",
+   "lem:reach-monotone",
+   "prop:first",
+   "thm:cbg"
+  ]
+ },
+ "to_do_for_the_coordinator": {
+  "notes.tex": "add \\input{08-particles} after \\input{07-flat-models}; everything it refers to is now in Chapters 1 to 7",
+  "lecture.toml [later]": {
+   "thm:singular-cbg": "a goal of the course; Chapter 9: the maximal extension in three steps",
+   "thm:singular-smooth": "a goal of the course (used in an exercise only)"
+  },
+  "PLAN.md, spine of Chapter 8": [
+   "prop:singular-type: the type of a singular point, the causality, the smooth structure (used by all the rest)",
+   "prop:singular-restart: rigidity and restart for flat spacetimes with particles; the only geometry of the chapter; used by thm:singular-cbg",
+   "tools: prop:no-loop (a Cauchy surface excludes time loops), cor:singular-converse (scaffold, OQ-202)"
+  ]
+ },
+ "macros": "none needed",
+ "bibliography": "none needed for Chapter 8; Chapter 5 cites CBG and Sbi, which are not yet in 99-back.tex",
+ "statement_check": [
+  {
+   "label": "prop:singular-type",
+   "verdict": "Lean says it, through a reading",
+   "note": "Definition def:singular is by an atlas of regular and singular charts; Lean has SingularGXStructure (Flat.isom 2) (Minkowski 2) M with MassCovered M (Ici 0). That the two are the same is clear by hand and is not a Lean statement; it rests on the reading of « isometry » already reported for Chapter 7. (2): existence and uniqueness by EModelsBPrime.existsUnique_isAtlasCausalityDEC25, M not asked connected; an injective local isometry is an isomorphism by SingularCBG.isEMorphism_of_injective. (3): exists_smooth_structure (IsClosedLineSubmanifold)."
+  },
+  {
+   "label": "thm:singular-local",
+   "verdict": "Lean says it",
+   "note": "(1), (2), (4), (5) without Hausdorff or countable basis; (6) assumes StronglyCausal, as the text."
+  },
+  {
+   "label": "thm:singular-geroch",
+   "verdict": "Lean says it",
+   "note": "not connected. « Its levels are Cauchy surfaces » is Causality.IsCauchyTimeFunction.isCauchySurface applied to the T of geroch_sing_i_imp_ii, one step. (2) and (3) are proved in Lean without global hyperbolicity."
+  },
+  {
+   "label": "prop:no-loop",
+   "verdict": "Lean says it",
+   "note": ""
+  },
+  {
+   "label": "cor:singular-converse",
+   "verdict": "scaffold",
+   "note": "SingularBTZMaximalPaper.gh_iff; waits on OQ-202"
+  },
+  {
+   "label": "prop:singular-restart",
+   "verdict": "Lean says it",
+   "note": "« Form a geometry » (Definition def:geometry of Chapter 5) is massStr_geometry, a term of Causal.CBG.Geometry; the auditor should compare the four conditions of Chapter 5 with its fields. p in U' and the restart: exists_restart_future, exists_restart_past; Lean has q a cluster point, the text a limit along a sequence. « U' causally convex » is, in Lean, globally hyperbolic with S Cauchy: the same by Lemma lem:convex."
+  },
+  {
+   "label": "thm:singular-cbg",
+   "verdict": "Lean says it",
+   "note": "(1) exists_isUniversal, for connected M0. (2) exists_cauchyMax is « maximal and unique up to a unique isometry over M0 »; it does not state the universal property when M0 is not connected, so the text does not claim it. (3) exists_matching_of_cauchy, for an M0 in pieces; the pieces of M0 are its components by pieces_components."
+  },
+  {
+   "label": "thm:singular-smooth",
+   "verdict": "Lean says it",
+   "note": "« Transverse » is by charts in Lean (exists_chart_fst_eq_time, isClosedSurface_level). (3): exists_maximal_smooth, connected."
+  },
+  {
+   "label": "ex:two-kinds",
+   "verdict": "Lean says it",
+   "note": ""
+  },
+  {
+   "label": "ex:closed-line",
+   "verdict": "Lean says it",
+   "note": "for alpha = 0 as well (o = none)"
+  }
+ ],
+ "lean_lacks": [
+  "Exercises: the surface of a cube; the quotient of E_0 by a rotation of finite order is E_0; M without its BTZ lines is globally hyperbolic; counting the particles. All by hand.",
+  "the universal property of the maximal extension when M0 is not connected (it follows from the connected case and the matching of components)"
+ ],
+ "proofs_not_those_of_lean": [
+  "thm:singular-local (4): double cones in a static spacetime, boxes in E_0; (6): the monotony of K^- by the point where a curve leaves the BTZ line",
+  "prop:no-loop: the BTZ case uses the vertical circles near the closed line; the other two cases are as in Lean, shorter",
+  "prop:singular-restart (2): the enlarged open set is U with the points y of a small interval whose past above S is in U or in the interval; f and the isometry phi agree on it by causal curves from b, so no connected box is needed",
+  "thm:singular-cbg (3): the Cauchy surface of a component is connected, by the splitting"
+ ],
+ "sketched_not_proved": [
+  "prop:singular-restart, condition (4) (countable basis): short, by the regular part (theorem of Geroch on connected manifolds with a metric, quoted without reference; Lean: SingularRowsSecondCountable) and the countably many lines",
+  "prop:singular-restart (2), the other direction of time at a BTZ point: only the two changes are given",
+  "thm:singular-smooth (1): that the relation of the closed cone field is the one of M (Lean: hull_le_iff) is argued by the almost everywhere derivative, not in every detail"
+ ],
+ "doubts": [
+  "thm:singular-geroch (2) refers for a step to thm:cauchy-closed, whose Lean is in the scaffold (OQ-202). The statement of Chapter 8 is strict: its Lean proof does not go through it.",
+  "Section sec:no-metric on BBS1: from its Section 6 (approximation of the singular metric by smooth ones, AdS, massive particles without interaction). To be read by an auditor with the paper open.",
+  "« the light cones close up onto the line » when alpha < 2 pi: for alpha > 2 pi they open instead; the text says nothing of it.",
+  "The numbers of the exercises depend on those of the chapters before."
+ ],
+ "questions": [
+  "OQ-210",
+  "OQ-218",
+  "OQ-202 (by reference only)"
+ ]
+}

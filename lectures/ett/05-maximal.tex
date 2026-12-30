@@ -1,0 +1,353 @@
+\section{Maximal Cauchy extensions}\label{ch:maximal}
+
+\begin{spine}{How far can a spacetime be continued, if what happens at one time determines everything, and why is there only one answer?}
+\item A \emph{Cauchy extension} of $M_0$ is a larger spacetime in which a Cauchy surface of $M_0$ is still one. It is \emph{maximal} if every other one embeds in it, in one way (Definition \ref{def:cauchy-extension}).
+\item Two local properties are asked of the class of spacetimes. \emph{Rigidity}: a morphism is determined by its values on a small open set (Definition \ref{def:rigid}). \emph{Restart}: two extensions can be continued together at a corresponding boundary point (Definition \ref{def:restart}).
+\item By rigidity, two extensions have a \emph{greatest common part} (Theorem \ref{thm:common-part}).
+\item Gluing two extensions gives a Hausdorff space if and only if no boundary points \emph{correspond} (Definition \ref{def:corresponding}). By restart, there are none for the greatest common part. So two extensions are contained in a third one (Theorem \ref{thm:pushout}).
+\item Hence there is one maximal Cauchy extension: the limit of all (Theorem \ref{thm:cbg}).
+\end{spine}
+
+\noindent This chapter serves the first and the third reasons of the introduction: the theorem of Choquet-Bruhat and Geroch \cite{CBG} is a causal argument, where the geometry enters by two properties only, and its construction is an amalgam, then a limit. We follow the proof of Sbierski \cite{Sbi}, which does without Zorn's lemma.
+
+\subsection{The class of spacetimes, and its extensions}\label{sec:extensions}
+
+« Every other extension » has a meaning only if one says which spacetimes are allowed, and which maps between them: metrics which satisfy an equation, and isometries, for instance. We say what is needed of them.
+
+\begin{structural}
+\begin{definition}[Geometry]\label{def:geometry}
+A \defn{geometry} is a class of spaces with a structure, each of them having a causality, and of maps $f:W\to N$, called \defn[morphism]{morphisms}, where $W$ is an open set of a space of the class and $N$ a space of the class, such that:
+\begin{assertions}
+\item \emph{(morphisms)} a morphism is locally an isomorphism of the causalities. The identities, the restrictions and the composites of morphisms, and the inverses of the injective ones, are morphisms. A map which is a morphism near each point is a morphism.
+\item \emph{(gluing)} The structures on a given space form a set. They can be restricted to open sets, and transported by homeomorphisms. If a connected Hausdorff space is covered by open sets with structures, such that the identity of each intersection is a morphism from one structure to the other, then it has a structure which induces them.
+\item \emph{(causality)} Let $M$ be a connected, globally hyperbolic topological spacetime of the class. It is tarentin and arc-connected, and has the push-up property. Each $x\in M$ is a limit of points of $\Ip{}(x)$. It is also a limit of points of $\Ii{}(x)$, or it satisfies $\Ii{}(x)=\varnothing$ and $K^-(x)=\Jm{}(x)\wo\{x\}$. For each Cauchy surface $S$, the sets
+$\Jp{}(S)\cap\Jm{}(x)$ and $\Jm{}(S)\cap\Jp{}(x)$ are compact.
+\item \emph{(size)} A connected Hausdorff space of the class which is globally hyperbolic, and which has a Cauchy surface with a countable basis, has a countable basis.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+Conditions (1) and (2) are formal. In (3), the first properties are checked near each point; for the equality $K^-(x)=\Jm{}(x)\wo\{x\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \ref{thm:geroch-converse}. The second possibility for $\Ii{}(x)$ is that of the BTZ particles of Chapter 8. Condition (4) is a theorem of Geroch for metrics. From now on we fix a geometry, and « spacetime » means:
+\emph{connected topological spacetime of this geometry}. So it is Hausdorff, with a countable basis.
+
+\begin{structural}
+\begin{definition}[Cauchy extension]\label{def:cauchy-extension}
+Let $M_0$ be a globally hyperbolic spacetime which has a Cauchy surface. A \defn[Cauchy extension]{Cauchy extension} of $M_0$ is a globally hyperbolic spacetime $M$, with an injective morphism $\iota:M_0\to M$ which maps a Cauchy surface of $M_0$ onto a Cauchy surface of $M$.
+
+An \emph{embedding} of the extension $(M,\iota)$ in the extension $(M',\iota')$ is a morphism $f:M\to M'$ with $f\circ\iota=\iota'$.
+
+A Cauchy extension is \defn[Cauchy extension!maximal]{maximal} if there is one and only one embedding of each Cauchy extension in it.
+\end{definition}
+\end{structural}
+
+We identify $M_0$ with its image. The word « embedding » will be justified: $f$ is injective. In general relativity, $M_0$ is what is known near a present, and the maximal extension is all that this present determines.
+
+\medskip
+\noindent\textbf{Convexity.} Every argument below uses one fact: an open set which has the same Cauchy surface as $M$ is causally convex.
+
+\begin{lemma}[Convexity]\label{lem:convex}\lean{Causal.IsCauchyInclusion.causallyConvexIn, Causal.Causality.GloballyHyperbolicOn.of_causallyConvexIn, Causal.Causality.IsCauchySurfaceOn.of_causallyConvexIn, Causal.IsCauchyEmbedding.isCauchySurface_image, Causal.isCauchyInclusion_iSup, Causal.IsCauchyEmbedding.c_ext_connexe_of_connectedSpace}
+Let $M$ be a globally hyperbolic spacetime, $S$ a Cauchy surface of $M$, and $U$ an open set which contains $S$.
+\begin{assertions}
+\item If $U$ is globally hyperbolic and $S$ is a Cauchy surface of $U$, then $U$ is causally convex.
+\item Conversely, if $U$ is causally convex, then $U$ is globally hyperbolic, its relations are those of $M$ between its points, and every Cauchy surface of $U$ is a Cauchy surface of $M$. In particular $S$ is one of $U$.
+\item Unions, and finite intersections, of causally convex open sets which contain $S$ are causally convex. If they contain a connected open set $U_0\supset S$, they are connected.
+\end{assertions}
+\end{lemma}
+\begin{proof} (1) Assume that $x\leq y\leq z$ with $x,z\in U$ and $y\notin U$. Let $c:[0,1]\to M$ be a causal curve from $x$ to $z$ through $y$, let $s$ be the first time at which it is not in $U$, and $s'$ the last one. We prolong $c_{|[0,s[}$ in the past to a curve of $U$ which has no strict extension before its beginning (Theorem \ref{thm:extend} (2)). At its other end it tends to
+$c(s)\notin U$, so it is inextensible in $U$. It meets $S$ at a point $\sigma\leq c(s)$. In the same way, there is $\sigma'\in S$ with $c(s')\leq\sigma'$. So $\sigma\leq c(s)\leq c(s')\leq\sigma'$. As $S$ is acausal in $M$, $\sigma=\sigma'$, and $c(s)=\sigma\in U$: a contradiction.
+
+(2) If $x\leq y$ with $x,y\in U$, a causal curve from $x$ to $y$ stays in $J(x,y)\subset U$. So $x\leq_Uy$, and the same holds for $\ll$. The intervals of $U$ are those of $M$: $U$ is globally hyperbolic. Let $S'$ be a Cauchy surface of $U$, and let $c:I\to M$ be an inextensible causal curve. It meets $S\subset U$, and by convexity $I'=c^{-1}(U)$ is an interval. If $I'$ stops before the end of $I$, $c$ tends there to a point outside $U$. So $c_{|I'}$
+is inextensible in $U$, and it meets $S'$ in one point. Hence $S'$ is a Cauchy surface of $M$. Finally, an inextensible curve of $U$ is contained in an inextensible curve $c$ of $M$, so its image is $c(I')$, which meets $S$ in one point.
+
+(3) For intersections it is clear. Let $x\leq y\leq z$ with $x\in U$ and $z\in U'$. By Theorem \ref{thm:cauchy}, there is $\sigma\in S$ with $\sigma\leq y$ or $y\leq\sigma$. In the first case $y\in J(\sigma,z)\subset U'$, in the second one $y\in J(x,\sigma)\subset U$. Let $U\supset U_0$. By Theorem \ref{thm:cauchy} and by convexity, each point of $U$ is joined to a point of $S\subset U_0$ by a causal curve of $U$, so $U$ is connected.
+\end{proof}
+
+\begin{lemma}[Injectivity]\label{lem:injective}\lean{Causal.CBG.injOn_of_injOn_cauchy, Causal.CBG.IsCGHD.isCauchyInclusion_image, Causal.CBG.Dev.IsMorphism.injective}
+Let $M$ and $N$ be globally hyperbolic spacetimes, $S$ a Cauchy surface of $M$, $U$ a causally convex open set which contains $S$, and $f:U\to N$ a morphism which is injective on $S$ and such that $f(S)$ is a Cauchy surface of $N$. Then $f$ is injective, and $f(U)$ is a causally convex open set.
+\end{lemma}
+\begin{proof} The image of a causal curve by $f$ is a causal curve, and $f$ is locally injective.
+
+\emph{We have $f^{-1}(f(S))=S$.} Let $f(x)\in f(S)$, and let $\sigma\in S$ with $\sigma\leq x$, for instance. Let $c$ be a causal curve of $U$ from $\sigma$ to $x$. As $f(S)$ is acausal, $f(\sigma)=f(x)$, and $f\circ c$ is constant because $N$ has no time loop. As $f$ is locally injective, $c$ is constant, and $x=\sigma$.
+
+\emph{$f$ is injective.} Let $f(x)=f(y)$, with $x\in\Jp{}(S)$. If $y\in\Jm{}(S)$, then $f(y)$ is between two points of $f(S)$. So it is in $f(S)$, $x$ and $y$ are in $S$, and $x=y$. Otherwise $y\in\Jp{}(S)$. Let $c:[0,1]\to U$ be a causal curve from $\sigma\in S$ to $x$. We lift $f\circ c$ from its end: let $\tilde c$ be a curve with $\tilde c(1)=y$ and $f\circ\tilde c=f\circ c$, defined on a
+largest possible interval which ends at $1$. It is a causal curve, since $f$ is locally an isomorphism, and it is unique since $U$ is Hausdorff. If it is defined at $0$, then $f(\tilde c(0))\in f(S)$, so $\tilde c(0)\in S$. If it is not, it has no limit at its beginning, since it could be continued there. So it cannot be prolonged in the past. We prolong it after $y$ to an inextensible curve of $U$. This one meets $S$, at a point $\tilde c(t)$ or after $y$; in the second case $y\in\Jp{}(S)\cap\Jm{}(S)=S$, and we take $t=1$. In both cases there is
+$t$ with $\tilde c(t)\in S$. Then $f(c(t))\in f(S)$, so $c(t)\in S$, and $c(t)=\tilde c(t)$ since $f$ is injective on $S$. By uniqueness of the lift, $c=\tilde c$ after $t$, and $x=y$.
+
+So $f$ is an isomorphism from $U$ onto the open set $f(U)$. This set is globally hyperbolic with Cauchy surface $f(S)$, and we apply Lemma \ref{lem:convex}.
+\end{proof}
+
+With $U=M$, this shows that an embedding of extensions is injective: $M_0$ is causally convex in $M$ and in $M'$ by Lemma \ref{lem:convex} (1), so each Cauchy surface of $M_0$ is one of $M$ and of $M'$ by (2).
+
+\subsection{Rigidity, and the greatest common part}\label{sec:common}
+
+\begin{structural}
+\begin{definition}[Common part]\label{def:common-part}
+Let $M_1$ and $M_2$ be globally hyperbolic spacetimes. A \defn{common part} of $M_1$ and $M_2$ is an open set $U$ of $M_1$ with an injective morphism $f:U\to M_2$ such that $U$ is causally convex and contains a Cauchy surface $S$ of $M_1$, and that $f(S)$ is a Cauchy surface of $M_2$. If $M_1$ and $M_2$ are Cauchy extensions of $M_0$, we ask moreover that $M_0\subset U$ and $f\circ\iota_1=\iota_2$.
+\end{definition}
+\begin{definition}[Rigidity]\label{def:rigid}
+A geometry is \defn[rigid geometry]{rigid} if two morphisms $V\to N$ are equal as soon as $V$ is connected, $N$ is Hausdorff, and they agree on a non-empty open set.
+\end{definition}
+\begin{theorem}[Greatest common part]\label{thm:common-part}\lean{Causal.CBG.exists_mcghd, Causal.CBG.mcghd_unique, Causal.CBG.IsCGHD.eqOn, Causal.CBG.IsCGHD.injOn}
+Assume that the geometry is rigid. Let $M_1$ and $M_2$ be two Cauchy extensions of $M_0$. They have a common part $(U,f)$ which contains all the others: if $(U',f')$ is a common part, then $U'\subset U$, and $f'$ is the restriction of $f$.
+\end{theorem}
+\end{structural}
+\begin{proof} The open set $M_0$, with $\iota_2\circ\iota_1^{-1}$, is a common part, by Lemma \ref{lem:convex}. Let $(U_i,f_i)_{i\in I}$ be all of them. By Lemma \ref{lem:convex} (3), $U_i\cap U_j$ is connected, and $f_i$ and $f_j$ agree on the open set $M_0$. \emph{By rigidity}, they agree on $U_i\cap U_j$. So the $f_i$ define a morphism $f$ on $U=\bigcup U_i$. By Lemma \ref{lem:convex} (3), $U$ is causally convex,
+and by Lemma \ref{lem:injective}, $f$ is injective.
+\end{proof}
+
+Without rigidity the theorem is false (Example \ref{ex:kink}).
+
+\subsection{Restart, and the amalgam}\label{sec:amalgam}
+
+Let us glue two extensions along a common part. The space which we obtain (Definition \ref{def:corresponding}) has one causality which induces those of $M_1$ and $M_2$ (Corollary \ref{cor:transport}). Is it Hausdorff? Two different points can be separated, unless they are limits of the same points of $U$.
+
+\begin{structural}
+\begin{definition}[Amalgam, corresponding points]\label{def:corresponding}
+Let $(U,f)$ be a common part of $M_1$ and $M_2$. The \defn{amalgam} $M_1\cup_UM_2$ is the space obtained from $M_1$ and $M_2$ by identifying $x$ with $f(x)$, for $x\in U$.
+
+Two points $p\in\partial U$ and $q\in M_2$ are \defn{corresponding points} if there is a sequence $(u_n)$ in $U$ with $u_n\to p$ and $f(u_n)\to q$.
+\end{definition}
+\end{structural}
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.82]
+\begin{scope}
+\fill[blue!9] (-2.7,-1) -- (-2.7,1.9) .. controls (-1.6,1.3) and (-0.7,0.9) .. (0,0.9) .. controls (0.7,0.9) and (1.6,1.3) .. (2.7,1.9) -- (2.7,-1) -- cycle;
+\draw[blue!60!black] (-2.7,1.9) .. controls (-1.6,1.3) and (-0.7,0.9) .. (0,0.9) .. controls (0.7,0.9) and (1.6,1.3) .. (2.7,1.9) node[right]{$\partial U$};
+\draw[gray] (-1.15,-0.25)--(0,0.9)--(1.15,-0.3);
+\draw[thick] (-2.7,-0.35) .. controls (-1,0) and (1,-0.55) .. (2.7,-0.2) node[right]{$S$};
+\foreach \x/\y in {0.85/0.35,0.5/0.55,0.27/0.7,0.12/0.79}{\fill[red!70!black] (\x,\y) circle(1.2pt);}
+\node[red!70!black,font=\small] at (1.2,0.42){$u_n$};
+\fill (0,0.9) circle(1.8pt) node[above]{$p$}; \node at (-1.9,0.75){$U$}; \node at (-2.4,2.4){$M_1$};
+\end{scope}
+\draw[-{Stealth}] (3.6,0.4)--(4.8,0.4) node[midway,above]{$f$};
+\begin{scope}[xshift=8.3cm]
+\fill[blue!9] (-2.7,-1) -- (-2.7,1.6) .. controls (-1.6,1.5) and (-0.7,0.9) .. (0,0.9) .. controls (0.7,0.9) and (1.6,1.6) .. (2.7,1.7) -- (2.7,-1) -- cycle;
+\draw[blue!60!black] (-2.7,1.6) .. controls (-1.6,1.5) and (-0.7,0.9) .. (0,0.9) .. controls (0.7,0.9) and (1.6,1.6) .. (2.7,1.7);
+\draw[thick] (-2.7,-0.2) .. controls (-1,-0.5) and (1,0) .. (2.7,-0.35) node[right]{$f(S)$};
+\foreach \x/\y in {0.85/0.35,0.5/0.55,0.27/0.7,0.12/0.79}{\fill[red!70!black] (\x,\y) circle(1.2pt);}
+\node[red!70!black,font=\small] at (1.45,0.42){$f(u_n)$};
+\fill (0,0.9) circle(1.8pt) node[above]{$q$}; \node at (-1.9,0.75){$f(U)$}; \node at (-2.4,2.4){$M_2$};
+\end{scope}
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{proposition}\label{prop:hausdorff}\lean{Causal.CBG.CGHDData.t2Space_gluing_iff}
+The amalgam $M_1\cup_UM_2$ is Hausdorff if and only if there are no corresponding points.
+\end{proposition}
+\begin{proof} Two points of $M_1$, or of $M_2$, are separated, because $M_1$ and $M_2$ are Hausdorff open sets of the amalgam. Let $p\in M_1$ and $q\in M_2$. They are not separated if and only if, for all neighbourhoods $V$ of $p$ and $W$ of $q$, there is $u\in U\cap V$ with $f(u)\in W$; as the bases are countable, this means that $u_n\to p$ and $f(u_n)\to q$ for a sequence of $U$. If $p\in U$, then $q=f(p)$, and it
+is the same point of the amalgam. Otherwise $p\in\partial U$, and $p$ and $q$ are corresponding points.
+\end{proof}
+
+So $M_1$ and $M_2$ go on together at $p$, but $U$ stops there. We ask that this can be repaired, for the first such point only.
+
+\begin{structural}
+\begin{definition}[Restart]\label{def:restart}
+A geometry has the \defn[restart]{restart property} if the following holds, and also with past and future exchanged. Let $(U,f)$ be a common part of two globally hyperbolic spacetimes $M_1$ and $M_2$, with the Cauchy surface $S$ of $M_1$ in $U$. If there are corresponding points $p\in\partial U$ and $q\in M_2$ with
+\begin{equation}\label{eq:first}
+\Jm{}(p)\cap\partial U\cap\Jp{}(S)=\{p\},
+\end{equation}
+then there are a causally convex open set $U'\subset M_1$, strictly larger than $U$, and a morphism $U'\to M_2$ which is equal to $f$ on $U$.
+\end{definition}
+\end{structural}
+
+By \eqref{eq:first}, a causal curve from $S$ to $p$ is in $U$ until $p$. For a metric, there are then small space-like hypersurfaces through $p$ whose other points are in $U$ \cite{Sbi}. If the metric satisfies an equation, one solves it again from such a surface: this is the local uniqueness of the solutions. For flat metrics it is easier, since $f$ is near $p$ one isometry of the model (Chapter 8).
+
+It remains to find a first corresponding point. This is where global hyperbolicity is used.
+
+\begin{lemma}\label{lem:reach-monotone}\lean{Causal.CBG.Geometry.K_dense, Causal.CBG.Geometry.K_monotone}
+Let $M$ be a globally hyperbolic spacetime. Each $x\in M$ is a limit of points of $K^-(x)$, and $x\leq y$ implies $K^-(x)\subset K^-(y)$. The same holds for the opposite relations.
+\end{lemma}
+\begin{proof} Let $Z=\{x:\Ii{}(x)=\varnothing\}$. It is closed, as $\Ip{}(w)$ is open for every $w$. If $x\notin Z$, then $K^-(x)=\Ii{}(x)$ by Proposition \ref{prop:reach}, and $x$ is a limit of this set. If $x\in Z$, then $K^-(x)=\Jm{}(x)\wo\{x\}$. As $M$ is tarentin, there are points $a\leq x$ as close as we want to $x$, with $x\in\Int\Jp{}(a)$. If $a=x$, then $x\in K^-(x)$ by definition, which is
+false. So $a\in K^-(x)$.
+
+Let $z\in K^-(x)$ and $x\leq y$. If $x\notin Z$, then $z\ll x\leq y$, so $z\ll y$ by push-up, and $z\in K^-(y)$. Let $x\in Z$, so that $z\leq x$ and $z\neq x$. If $y\in Z$, then $z\leq y$, and $z\neq y$ because there is no time loop: $z\in K^-(y)$. If $y\notin Z$, let $c$ be a causal curve from $x$ to $y$, and $u$ its last point in $Z$. Then $z\leq u$ and $z\neq u$, so $z\in K^-(u)$, and $z\leq u'$ for all $u'$ close to
+$u$. A point $v$ of $c$ just after $u$ is not in $Z$. So it is a limit of points $u'\ll v$, and $z\leq u'\ll v\leq y$ for one of them. By push-up, $z\ll y$.
+
+For the opposite relations, the first case is the only one.
+\end{proof}
+
+\begin{proposition}[The first corresponding point]\label{prop:first}\lean{Causal.CBG.CGHDData.exists_spacelike_corresponding, Causal.CBG.CGHDData.exists_spacelike_corresponding_past}
+Let $(U,f)$ and $S$ be as in Definition \ref{def:restart}. If $\Jp{}(S)$ contains a point $p\in\partial U$ which has a corresponding point, it contains one for which \eqref{eq:first} holds too. The same holds with past and future exchanged.
+\end{proposition}
+\begin{proof} \emph{The sets $\Jp{}(S)$ and $\Jm{}(S)$ are closed.} If $x_n\to x$ with $x_n\in\Jm{}(S)$, there is $a$ with $x\in\Int\Jp{}(a)$. For $n$ large, $x_n$ is in the compact set $\Jm{}(S)\cap\Jp{}(a)$, and so is $x$. So the complement of $\Jm{}(S)$ is an open set, and it is $\Jp{}(S)\wo S$.
+
+\emph{What is before $p$ corresponds.} Let $q$ correspond to $p$, by a sequence $(u_n)$. Let $p'\in\partial U\cap\Jp{}(S)$ with $p'\leq p$. We show that $p'$ has a corresponding point $q'\leq q$. As $S\subset U$, $p'\notin S$. Let $a_k\in K^-(p')$ with $a_k\to p'$. For $k$ large, $a_k\in\Jp{}(S)$. By definition of $K^-(p')$, $a_k\leq u$ for some $u\in U$ close to $p'$; so $a_k\in U$ by convexity. By Lemma
+\ref{lem:reach-monotone}, $a_k\in K^-(p)$, so $a_k\leq u_n$ for $n$ large. This is a relation of $U$, and $f(a_k)\leq f(u_n)$. As $\leq$ is closed in $M_2$ (Theorem \ref{thm:gh-consequences}), $f(a_k)\leq q$. So the points $f(a_k)$ are in $\Jp{}(f(S))\cap\Jm{}(q)$, which is compact. A subsequence converges, to a point $q'\leq q$.
+
+\emph{There is a first point.} The set $A=\partial U\cap\Jp{}(S)\cap\Jm{}(p)$ is compact, and all its points have a corresponding point. As $\leq$ is closed, a totally ordered subset of $A$ has a lower bound in $A$, by compactness. By Zorn's lemma, $A$ has a minimal element $p_1$. By transitivity, $\Jm{}(p_1)\cap\partial U\cap\Jp{}(S)=\{p_1\}$.
+\end{proof}
+
+This is the only place where the proof uses Zorn's lemma, and a strict time function would avoid it, by its minimum on $A$. We can now glue.
+
+\begin{structural}
+\begin{theorem}[The amalgam]\label{thm:pushout}\lean{Causal.CBG.correspondingSet_mcghd_eq_empty, Causal.CBG.t2Space_gluing_mcghd, Causal.CBG.exists_ppcm}
+Assume that the geometry is rigid and has the restart property. Let $M_1$ and $M_2$ be two Cauchy extensions of $M_0$, and $(U,f)$ their greatest common part (Theorem \ref{thm:common-part}).
+\begin{assertions}
+\item There are no corresponding points. So the amalgam $P=M_1\cup_UM_2$ is Hausdorff.
+\item $P$ is a Cauchy extension of $M_0$, in which $M_1$ and $M_2$ embed.
+\item If $M_1$ and $M_2$ embed in a Cauchy extension $Q$, there is one and only one embedding of $P$ in $Q$ which induces these two.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) Let $S$ be a Cauchy surface of $M_0$, hence of $M_1$ and $M_2$. Assume that $p\in\partial U$ has a corresponding point (Definition \ref{def:corresponding}). We have $p\in\Jp{}(S)$ or $p\in\Jm{}(S)$. By Proposition \ref{prop:first}, we may assume that $p$ satisfies \eqref{eq:first}, or the opposite condition. By restart, there is a common part which is strictly larger than $U$. This is a contradiction. We conclude by Proposition
+\ref{prop:hausdorff}.
+
+(2) The space $P$ is connected and Hausdorff, and has a countable basis. By gluing, it has a structure. By Theorem \ref{thm:arc-local}, it is arc-connected. We denote by $M_j^\pm$ the sets $J^\pm(S)$ of $M_j$. As $U$ is causally convex in $M_1$ and in $M_2$, $M_1^\pm\cap U=M_2^\pm\cap U$. Let $P^\pm=M_1^\pm\cup M_2^\pm$. Then $P^\pm\cap M_j=M_j^\pm$, which is closed in $M_j$ as we have seen. So $P^+$ and $P^-$ are closed. They cover $P$, and $P^+\cap P^-=S$.
+
+\emph{Relations on one side of $S$.} We claim that
+\begin{equation}\label{eq:side}
+\text{if }x\leq y,\ x\in P^+\text{ and }y\in M_j,\text{ then }x\in M_j\text{ and }x\leq_{M_j}y.
+\end{equation}
+By gluing, $x\leq y$ is a chain of relations of $M_1$ or of $M_2$, and all its points are in $P^+$. It suffices to treat the last step $w\leq_{M_i}y$, with $i\neq j$. There $y\in M_1\cap M_2=U$, and there is $\sigma\in S$ with $\sigma\leq_{M_i}w\leq_{M_i}y$. By convexity $w\in U\subset M_j$, and $w\leq_Uy$. By time reversal, if $x\leq y$, $y\in P^-$ and $x\in M_j$, then $y\in M_j$ and $x\leq_{M_j}y$.
+
+\emph{$P$ is globally hyperbolic.} A time loop which meets $P^+$ is in $P^+$, hence in one of the $M_j$ by \eqref{eq:side}. This is impossible, and similarly for $P^-$. Let $x\leq y$. If $x\in P^+$ and $y\in M_j$, then $J(x,y)$ is an interval of $M_j$, by \eqref{eq:side}. So it is compact, and similarly if $y\in P^-$. Otherwise $x\in P^-$ and $y\in P^+$; let $x\in M_i$ and $y\in M_j$. A causal curve from $x$ to a point
+$z\in P^+$ meets $S$, at a point of $C=S\cap\Jp{M_i}(x)$. This set is compact, as $S$ is closed in the compact set $\Jm{M_i}(S)\cap\Jp{M_i}(x)$. By \eqref{eq:side},
+$$J(x,y)\cap P^+=\Jp{M_j}(C)\cap\Jm{M_j}(y),$$
+which is compact by Theorem \ref{thm:gh-consequences}. By time reversal, $J(x,y)\cap P^-$ is compact too.
+
+\emph{$S$ is a Cauchy surface of $P$.} If $\sigma\leq\sigma'$ with $\sigma,\sigma'\in S$, then $\sigma=\sigma'$ by \eqref{eq:side}. So a causal curve meets $S$ in at most one point. Assume that an inextensible one, $c$, does not meet $S$. It is contained in $P^+\wo S$, for instance. Let $c(t_0)\in M_j$. By \eqref{eq:side}, $c(t)\in M_j$ for $t\leq t_0$, and the part of $c$ before $t_0$ is a causal curve of $M_j$
+which cannot be prolonged before its beginning. We prolong it after $c(t_0)$ to an inextensible curve of $M_j$. This one meets $S$ after $c(t_0)$, so $c(t_0)\in\Jm{}(S)\cap\Jp{}(S)=S$: a contradiction.
+
+(3) Two embeddings $g_1$ and $g_2$ in $Q$ are such that $g_1=g_2\circ f$ on $M_0$. By rigidity, this holds on $U$, which is connected. So they define one map on $P$, and it is a morphism.
+\end{proof}
+
+\subsection{The maximal extension}\label{sec:cbg}
+
+\begin{structural}
+\begin{theorem}[Choquet-Bruhat, Geroch]\label{thm:cbg}\lean{Causal.CBG.cbg, Causal.CBG.Dev.IsUniversal.existsUnique_iso, Causal.CBG.isETTMaximal_iff_isUniversal}
+Assume that the geometry is rigid and has the restart property. Let $M_0$ be a globally hyperbolic spacetime which has a Cauchy surface.
+\begin{assertions}
+\item $M_0$ has a maximal Cauchy extension $\overline{M_0}$.
+\item If $M$ and $M'$ are two maximal Cauchy extensions, there is one and only one embedding of $M$ in $M'$, and it is an isomorphism.
+\item A Cauchy extension is maximal if and only if each of its embeddings in a Cauchy extension is bijective.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) \emph{There is at most one embedding of $M$ in $M'$.} Two of them agree on $M_0$, hence on $M$ by rigidity. They are injective, and $M$ is causally convex in $M'$ (Lemma \ref{lem:injective}). By Theorem \ref{thm:pushout}, any two extensions embed in a third one.
+
+\emph{The extensions form a set.} Let $M$ be an extension, and $(B_n)_{n\in\N}$ a countable basis of $M$. As $M$ is Hausdorff, the map $x\mapsto\{n:x\in B_n\}$ is injective, from $M$ to the set of the subsets of $\N$. By transport, $M$ is isomorphic to an extension whose points are subsets of $\N$. Let $\mathscr E$ be the set of these.
+
+\emph{The limit.} On the disjoint union of the $M\in\mathscr E$, we identify $x\in M$ and $y\in M'$ if they have the same image in an extension $Q$ in which $M$ and $M'$ embed. Then it is so in every such extension $Q'$: we embed $Q$ and $Q'$ in a third one, where $M$ has only one embedding. For the same reason this is an equivalence relation. Let $\overline{M_0}$ be the quotient. Each $M\in\mathscr E$ is an
+open set of $\overline{M_0}$, and finitely many points of $\overline{M_0}$ are in one $M\in\mathscr E$. So $\overline{M_0}$ is Hausdorff, and connected. By gluing, it has a structure. It is arc-connected by Theorem \ref{thm:arc-local}.
+
+\emph{$\overline{M_0}$ is globally hyperbolic.} Let $x\leq z\leq y$ with $x,y\in M\in\mathscr E$. The two relations are finite chains, so they take place in one $M'\in\mathscr E$ which contains $M$. As $M$ is causally convex in $M'$, $z\in M$. So $M$ is causally convex in $\overline{M_0}$, and its intervals are those of $\overline{M_0}$, which are thus compact. There is no time loop.
+
+\emph{$S$ is a Cauchy surface of $\overline{M_0}$.} The proof is that of Theorem \ref{thm:pushout}. In place of \eqref{eq:side} we use that each $M\in\mathscr E$ is causally convex and contains $S$: if $c(t_0)\in M$ and $c(t)\in\Jp{}(S)$ for $t\leq t_0$, then $c(t)\in M$.
+
+\emph{$\overline{M_0}$ has a countable basis}, by condition (4) of Definition \ref{def:geometry}, since $S\subset M_0$ has one. So it is a Cauchy extension. Each Cauchy extension is isomorphic to an element of $\mathscr E$, so it embeds in $\overline{M_0}$, in one way.
+
+(2) There are embeddings $g:M\to M'$ and $h:M'\to M$. By uniqueness $h\circ g$ is the identity, and so is $g\circ h$.
+
+(3) If $M$ is maximal, let $g$ be an embedding of $M$ in $M'$, and $h$ one of $M'$ in $M$. By uniqueness $h\circ g$ is the identity. As $h$ is injective, $g$ is bijective. Conversely, if the embedding of $M$ in $\overline{M_0}$ is bijective, it is an isomorphism, and $M$ is maximal.
+\end{proof}
+
+\needspace{9\baselineskip}
+\noindent\textbf{Where each hypothesis is used.}
+\begin{center}\small
+\begin{tabular}{@{}p{4.0cm}p{10.2cm}@{}}
+rigidity & the common parts agree, so there is a greatest one; an embedding is unique, so there is a limit\\
+restart & once: the greatest common part has no corresponding points\\
+global hyperbolicity & convexity; the compact set where the first corresponding point is found; the compact intervals of the amalgam and of the limit\\
+the extensions form a set & a Hausdorff space with a countable basis is in bijection with a set of subsets of $\N$\\
+$\overline{M_0}$ is Hausdorff & two of its points are in one extension; so all is in Theorem \ref{thm:pushout}\\
+$\overline{M_0}$ has a countable basis & condition (4).; it needs that $\overline{M_0}$ is globally hyperbolic
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Zorn's lemma.} The first proof \cite{CBG}, as it is described in \cite{Sbi}, uses it twice: for a maximal element in the set of the extensions, then for a maximal common part of this extension and of another one. Here, as in \cite{Sbi}, both are constructed: the greatest common part is the union of all the common parts, and the maximal extension is the limit of all the extensions. In \cite{Sbi} and in Lean this limit is
+taken in one step, by gluing all the extensions along their greatest common parts, two by two (Exercise \ref{ex:cocycle}). Zorn's lemma remains, here and in Lean, for the first corresponding point; \cite{Sbi} avoids it there too.
+
+\subsection{Examples, and what they show}\label{sec:examples5}
+
+\begin{illustration}[Vacuum spacetimes]{The theorem of Choquet-Bruhat and Geroch itself.}\label{ex:vacuum}\lean{Lorentz.vacuum_exists_isUniversal, Lorentz.vacuumLocalUniqueness}
+The smooth metrics with a time orientation and with zero Ricci curvature, and the local isometries which preserve the time orientation, are a geometry. It is rigid, because a local isometry is determined, on a connected open set, by its value and its differential at one point. It has the restart property, by the local uniqueness of the solutions of Einstein's equation. So each vacuum spacetime which is
+connected, globally hyperbolic and has a Cauchy surface has one maximal Cauchy extension among the vacuum spacetimes.
+\end{illustration}
+
+\begin{illustration}[Two copies of Minkowski space]{An amalgam along a common part which is not the greatest is not Hausdorff.}\label{ex:double}\lean{Lorentz.minkowskiHalfSpace_isUniversal, Causal.CBG.CGHDData.t2Space_gluing_iff, Causal.SingularCBG.exists_not_t2Space_gluing}
+Among the flat spacetimes, let $M_0$ be the half-space $\{t<1\}$ of $\Mink n$, and $M_1=M_2=\Mink n$. The surface $\{t=0\}$ is a Cauchy surface of the three. With the identity, $U=M_0$ is a common part, and each point $p$ of $\{t=1\}$ corresponds to itself. In the amalgam along $M_0$ there are two copies of $p$, which are not separated. The greatest common part is $\Mink n$, and the amalgam is then $\Mink n$, which is the
+maximal Cauchy extension of $M_0$. There are such common parts in every globally hyperbolic flat spacetime of dimension $3$. So rigidity is not enough: one has to use that $U$ is the greatest common part.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.8]
+\fill[blue!9] (-3,-0.8) rectangle (0,0.8); \draw[gray] (-3,0)--(0,0) node[left,xshift=-68pt,black]{$\{t=0\}$};
+\draw[thick] (-3,-0.8)--(-3,0.8) (0,-0.8)--(0,0.8);
+\draw[thick] (-3,0.8) .. controls (-3,1.3) and (-3.5,1.6) .. (-3.6,2.2); \draw[thick] (0,0.8) .. controls (0,1.3) and (-0.5,1.6) .. (-0.6,2.2);
+\draw[thick] (-3,0.8) .. controls (-3,1.3) and (-2.5,1.6) .. (-2.4,2.2); \draw[thick] (0,0.8) .. controls (0,1.3) and (0.5,1.6) .. (0.6,2.2);
+\draw[dashed] (-3,0.8)--(0,0.8); \node at (-1.5,-0.42){$M_0$}; \node at (-3.95,2.1){$M_1$}; \node at (0.98,2.1){$M_2$};
+\fill (-1.55,0.98) circle(1.6pt) (-1.35,0.98) circle(1.6pt); \node at (-1.45,1.4){$p$, twice};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[The time-like line]{Without rigidity, there is no greatest common part, and no maximal extension.}\label{ex:kink}\lean{Causal.timelikeLine_not_isRigid, Causal.CBG.causal_pgcd_not_unique, Causal.CBG.not_exists_isUniversal_halfLineDev}
+Let us take all the maps which are locally isomorphisms of the causalities as morphisms. On an interval of the time-like line (Example \ref{ex:lines}) these are the continuous, strictly increasing maps. Let $k(x)=x$ if $x\leq0$, and $k(x)=2x$ if $x\geq0$. It is an isomorphism, equal to the identity on $]-\infty,0[$: there is no rigidity. Let $M_0=\R$ be embedded in $M=\R$ by $\iota(x)=-e^{-x}$, whose image is $]-\infty,0[$. As
+each point is a Cauchy surface, $M$ is a Cauchy extension. The pairs $(M,\mathrm{id})$ and $(M,k)$ are two common parts of $M$ and $M$. Each is defined on the whole of $M$, and they are different. Nor is there a maximal extension: if $g$ were an embedding of $M$ in it, $g\circ k$ would be another one.
+\end{illustration}
+
+\begin{illustration}[Metrics without an equation]{Without restart, two extensions may have no common extension.}\label{ex:no-restart}\lean{Lorentz.not_localUniqueness_all}\admitted{The failure of the restart itself is proved in the text only.}
+Among all the smooth metrics, let $h:\R\to\R$ be smooth, with $h(t)=0$ if $t\leq0$ and $h(t)=e^{-1/t}$ if $t>0$. On $\R^2$ we consider
+$$g_1=-dt^2+dx^2\mean{and}g_2=e^{2h(t)}\,(-dt^2+dx^2),$$
+which give two spacetimes $M_1$ and $M_2$. They have the same light cones, so the same causality. Both are Cauchy extensions of $M_0=\{t<0\}$, with the surface $\{t=-1\}$. The curvature of $g_2$ is $\pm e^{-2h}h''$, which is not $0$ for $0<t<\frac12$.
+
+\emph{$M_0$ is the greatest common part.} Let $(U,f)$ be a common part with $U\neq M_0$. By convexity, there is $p\in U$ with $t(p)=0$. As $f$ is the identity on $M_0$, $f(p)=p$ by continuity. As $f$ is injective and open, it maps the points of $\{t>0\}$ close to $p$ to points of $\{t>0\}$ close to $p$. So a flat metric would be isometric to a curved one.
+
+So each point of $\{t=0\}$ corresponds to itself, it satisfies \eqref{eq:first}, and the restart fails there. No Cauchy extension $Q$ contains both $M_1$ and $M_2$: two embeddings $j_1:M_1\to Q$ and $j_2:M_2\to Q$ agree on $M_0$, hence at each $p$ with $t(p)=0$ because $Q$ is Hausdorff, and $j_2^{-1}\circ j_1$ would be, near $p$, the isometry which we have excluded. In particular $M_0$ has no maximal extension. This geometry is rigid:
+what is missing is an equation.
+
+What is proved in Lean is the reason: a smooth metric is not determined, near a surface, by its values and its first derivatives on this surface.
+\end{illustration}
+
+\subsection{Exercises}\label{sec:exo5}
+
+\begin{exercise}[Dimension two is not rigid]\label{ex:null} On $\Mink1$, let $u=t+x$ and $v=t-x$. Let $\varphi$ and $\psi$ be increasing homeomorphisms of $\R$. Show that the map which sends the point of coordinates $(u,v)$ to the one of coordinates $(\varphi(u),\psi(v))$ is an isomorphism of causalities. Deduce that, on $\Mink1$, the maps which are locally isomorphisms of the causality are not rigid.
+\end{exercise}
+
+\begin{exercise}[Corresponding points]\label{ex:symmetric} Let $(U,f)$ be a common part of $M_1$ and $M_2$, and $p\in\partial U$ and $q\in M_2$ corresponding points.
+\begin{assertions}
+\item Show that $q\in\partial f(U)$, and that $q$ and $p$ are corresponding points for $(f(U),f^{-1})$.
+\item Let $(U',f')$ be a larger common part, with $f'=f$ on $U$ and $p\in U'$. Show that $q=f'(p)$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[Three extensions]\label{ex:cocycle} Assume that the geometry is rigid. For $i,j\in\{1,2,3\}$, let $(U_{ij},f_{ij})$ be the greatest common part of the Cauchy extensions $M_i$ and $M_j$ of $M_0$, with $U_{ij}\subset M_i$. Let $x\in U_{12}$ be such that $f_{12}(x)\in U_{23}$. Show that $x\in U_{13}$ and $f_{13}(x)=f_{23}(f_{12}(x))$. (So all the extensions can be glued at once.)
+\end{exercise}
+
+\begin{exercise}[Why Cauchy surfaces]\label{ex:complete} We consider the flat spacetimes, that is the manifolds modelled on $\Mink n$ with its isometries which preserve the future.
+\begin{assertions}
+\item Let $Q$ be a connected Hausdorff flat spacetime, and $N\subset Q$ a non-empty open set which is isometric to $\Mink n$, or to its quotient by a translation $x\mapsto x+a$. Show that $N=Q$.
+\item Deduce that $\Mink n$ is its own maximal Cauchy extension.
+\item In $\Mink1$, let $D=\Ip{}(p)\cap\Ii{}(q)$ with $p=(-1,0)$ and $q=(1,0)$. Find two globally hyperbolic flat spacetimes, not isometric to each other, which contain $D$ and are not contained in a larger flat spacetime. Why is this not in contradiction with Theorem \ref{thm:cbg}?
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:null} In these coordinates, a map is $1$-Lipschitz if and only if $u$ and $v$ do not decrease along its graph. So the causal curves are the curves along which $u$ and $v$ do not decrease (Exercise \ref{ex:curves}), and this is preserved. If $p\ll_Uq$, there is a curve in $U$ from $p$ to $q$ along which $u$ and $v$ are strictly increasing. Conversely, given such a curve, we subdivide it: two
+consecutive points are the ends of a time-like segment in $U$, and $p\ll_Uq$. This is preserved too. With $\varphi=\psi=k$ (Example \ref{ex:kink}), we obtain the identity on $\{u<0,v<0\}$, but not everywhere.
+
+\solution{ex:symmetric} (1) The point $q$ is the limit of $f(u_n)\in f(U)$. If $q=f(u)$ with $u\in U$, then $u_n\to u$, because $f^{-1}$ is continuous on the open set $f(U)$. So $u=p\in U$, which is false. With $v_n=f(u_n)$, we have $v_n\to q$ and $f^{-1}(v_n)\to p$. (2) We have $f(u_n)=f'(u_n)\to f'(p)$, and $M_2$ is Hausdorff.
+
+\solution{ex:cocycle} Let $V$ be the set of these points $x$. It is open, and contains $M_0$. The sets $f_{12}(U_{12})$ and $U_{23}$ are causally convex in $M_2$, and so is their intersection. As $f_{12}$ is an isomorphism onto its image, $V$ is causally convex in $U_{12}$, hence in $M_1$. So $V$, with $f_{23}\circ f_{12}$, is a common part of $M_1$ and $M_3$. By Theorem \ref{thm:common-part}, $V\subset U_{13}$,
+and $f_{13}=f_{23}\circ f_{12}$ on $V$.
+
+\solution{ex:complete} (1) If $N\neq Q$, there is a point $p$ in $\partial N$. Let $O$ be a neighbourhood of $p$ which is isometric to a ball of $\Mink n$, and $w\in O\cap N$. Let $\gamma:[0,1]\to O$ be the segment from $w$ to $p$, and $s$ the first time at which $\gamma(s)\notin N$. Isometries are affine, so in $N$ the curve $\gamma_{|[0,s[}$ is the image of a segment of $\Mink n$ without its end. So it
+has a limit in $N$ at $s$. As $Q$ is Hausdorff, this limit is $\gamma(s)$: a contradiction. (2) The image of an embedding of $\Mink n$ in a Cauchy extension is the whole of it, by (1). (3) Take $\Mink1$ and its quotient by $x\mapsto x+2$; the projection is injective on $D$. By (1), neither is contained in a larger flat spacetime, and they are not homeomorphic. A Cauchy surface of $D$ is not one of
+$\Mink1$, nor of the quotient: what happens in $D$ does not determine what is outside.
+
+\subsection*{Notes for the author on Chapter 5}
+
+\begin{forauthor} This page is not part of the notes. Three questions depend on you; their mathematics is above.
+\begin{itemize}
+\item \emph{Which morphisms define a Cauchy extension?} (\question{OQ-207}) Section 4 of your paper defines Cauchy embeddings, common sub-extensions and common over-extensions for flat spacetimes with particles, with maps which are isometries in the charts. You had ruled before that such a map is read as a morphism of causalities which is locally an isomorphism. This class is wider: it contains the homothety
+$q\mapsto2q$ of $\Mink n$, and the maps of Exercise \ref{ex:null}. Two sets of definitions are in Lean. (a) \emph{All topological spacetimes, with the morphisms of causalities.} Then two maximal common sub-extensions may be different (Example \ref{ex:kink}), the over-extensions have to be asked Hausdorff at least, and the theorems of the section need another class of maps. (b) \emph{The printed ones}, on flat spacetimes with
+particles, with maps which are locally isometries; that they are morphisms of causalities is then a consequence. For the theorem on the maximal extension you have since asked for rigid morphisms, as in your thesis, that is for (b). The question is which definitions are of record for the section. The chapter does not choose: Definition \ref{def:geometry} contains (b), and what (a) lacks is Definition \ref{def:rigid}.
+\item \emph{The remark on what is missing.} (\question{OQ-219}, first part) The paper says that two points are not established: that the maximal extension has a countable basis, and that the extensions form a set up to isomorphism. Both are now proved, as in Theorem \ref{thm:cbg}. Do you want to rewrite the remark, so that it says that they hold, or to leave it out? The answer may depend on another one: a proof of
+the theorem by the limit, in four short paragraphs, is written and contains both points; if you take it, the remark says nothing more.
+\item \emph{The remark on analyticity.} (\question{OQ-219}, second part) The paper says that the glued space is Hausdorff because two morphisms which agree on an open set agree everywhere. In Example \ref{ex:double} this holds, and the glued space is not Hausdorff. The proof uses two more facts: the common part is the greatest one, and the restart (your proposition on corresponding points). May the sentence be completed in
+this way?
+\item \emph{For information, two corrections of the text:} the set of corresponding points is that of the pairs which are « distinct and not separated »; and in the proof on the first corresponding point, step (B) should read « not contained in ».
+\item \emph{No decision here:} (a) The word « geometry », and its list of conditions, are not in the paper. They are what the Lean proof asks; it is written once, and applied to flat spacetimes, to flat spacetimes with particles, and to vacuum metrics. (b) Your paper says « maximal Cauchy extension » without a definition; it defines the word for common sub-extensions only. The definition here is the one which you ruled: each extension embeds in it, in one way. By Theorem \ref{thm:cbg} (3), this is the same as: each embedding of it in another extension is an isomorphism.
+(c) The theorem asks that $M_0$ has a Cauchy surface. By Theorem \ref{thm:geroch}, this is so in all the geometries of these notes which have admissible measures.
+\end{itemize}
+\end{forauthor}

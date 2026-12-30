@@ -1,0 +1,269 @@
+{
+ "chapters": [
+  "lectures/ett/08-particles.tex"
+ ],
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "Every numbered statement is true and its strict Lean says at least as much. The proofs are right; four have a step to complete (tarentin, K^- on a BTZ line, the countable basis, the restart towards the past). What is false is in the prose: « So » in 8.1 (there are other particles), « the lines cannot be removed » (BTZ lines can: Exercise of the same chapter), « their hypotheses are local ». Definition of Cauchy extension: Chapter 5 asks connected, Theorem 8.8 (2) and (3) do not.",
+ "mathematics": {
+  "def:singular against Lean": "Same objects, by hand. Lean: a maximal a.e. atlas (SingularGXStructure over Flat.isom 2 = SO_0(1,2) ⋉ R^3, which is the G of the text) and MassCovered: each singular point is in the source of an IsAEChart into a model. IsAEChart: a homeomorphism between open sets which is a (G,X)-morphism between the regular parts, in both directions, hence exchanges them (mem_reg_iff). This is « isometry » of Section 7.4. From the atlas of the text to Lean: the flat charts of the regular points; the lines are closed, of empty interior, and do not separate locally, so the regular part is « portly ». Back: the charts of the a.e. atlas are the regular ones, the IsAEChart the singular ones. The angle 2π is allowed in Lean and gives no singular point (mem_sing_model_iff). MassCovered with Ici 0: all the angles. Not a Lean statement; nothing is lost.",
+  "prop:singular-type": "Right. (2): the changes of charts agree near each point with isomorphisms of the models, uniqueness by gluing. (3): r^{α/2π} never appears: the charts are (t, z) with the angle rescaled, not ζ; changes are (t+s, e^{iψ}z).",
+  "sec:no-metric": "The two forms of the metric of E_α: right (r = c|ζ|^{α/2π}).",
+  "thm:singular-local": "(1) (2) right. (3) a step (errors). (4) right: the two computations done again. (5) right: J closed, open in [0,1]. (6) right: B convex, U convex in M; condition (2) of admissible on B: q off the line, the open set I^-(q) without J^-(p) meets B; q on the line, a segment just before q. K^-(x) ⊂ K^-(y): three cases, right.",
+  "thm:singular-geroch": "Right. The field X: read in Mink2 a sum of future causal vectors; on a line, vertical, because a singular point is in singular charts only. Completeness by a positive factor. (2) uses the text proof of Theorem thm:cauchy-closed, which was read and is right.",
+  "prop:no-loop": "Right, all cases. (a): c stays in the BTZ line of s because all its points are ≤ s; the circle has a neighbourhood r < η kept by the vertical curves, whose time advances by the same amount at each turn, so they have no limit; m = (τ,z) is after (τ - r/2, 0). (b): the sentence in italics holds for every z ≠ s with z ≤ s ≤ z, and z is not on a BTZ line, else s would be. s ≪ s: a chronological curve comes back to s only finitely often, so « not in between » is allowed.",
+  "prop:singular-restart, geometry": "Field by field against def:geometry. (1): local isometries on open sets, by 8.2 (2). (2): atlases restrict, transport, and glue on a Hausdorff space. (3): tarentin, arcs, push-up, limits: 8.3; K^-: errors; the compact sets: last sentence of Theorem thm:geroch-converse, whose hypotheses hold for M globally hyperbolic (locally compact, no loop, closed on small open sets). (4): connected and Hausdorff are given, a countable basis is not: the regular part, then the lines, one point of S each, isolated in S, so countably many; each line is a countable union of compact sets. Lean: massStr_geometry has every field of Causal.CBG.Geometry, the seven laws, restriction, transport, gluing, the A2 facts (massStr_a2Facts), second countability, the two restarts.",
+  "prop:singular-restart (2), future": "Right. Checked: J^-(p) ∩ J^+(S) without p is in U; f(b) → q in both directions; the exchange of p and q, with (5.1) for q; φ defined near p; E open because F is compact; U' convex in the three cases; f = φ on U ∩ D through a causal curve from b; p ∈ E.",
+  "prop:singular-restart (2), past at a BTZ point": "Right, after one correction of words. p ≤ b ≪ w gives w ∈ I^+(p) = K^+(p), so u_n ≤ w for n large; the converse inequality is the mirror of the future one, by Lemma lem:reach-monotone for K^+. The exchange argument gives the same type, BTZ or not. p is in the interior of J^-(b') and of J^+(b_-).",
+  "thm:singular-cbg": "(1) right. (3) right: S ∩ C is a Cauchy surface of C, connected by the splitting. (2) right, a step added.",
+  "thm:singular-smooth": "Right. The constants: |dz| ≤ max(1, 2π/α) dt; |dz|^2 ≤ 2 dr dτ ≤ 4 dτ^2 on E_0. (2): the flow of X/dT(X) is complete because T is steep (Theorem thm:smooth-clock). (3): the map (x,s) ↦ φ_s(x) is a bijection, and a local diffeomorphism by the transversality at s = 0.",
+  "ex:two-kinds": "Right: D(Γ) = (τ,τ,0); the covering is trivial near the BTZ line, which is simply connected and does not link Γ; the sheets are the two copies.",
+  "ex:closed-line": "Right, for α = 0 too: (σ,0) ≤ (τ,z) as soon as r ≤ 2(τ-σ).",
+  "exercises": "All done again. ex:no-angle: 2τ' - r/n = n(2τ - r), with (r/n)(nθ)^2 = n rθ^2. ex:counting right.",
+  "lines are inextensible curves (used in (4) and in ex:counting)": "Right: a limit at an end would be a singular point, and its chart would continue the line."
+ },
+ "lean": {
+  "method": "Statements read in the sources; nothing built.",
+  "missing": [],
+  "strict": "All names found in the strict library, without sorry; the only scaffold name is that of cor:singular-converse, said so in the text (OQ-202). Gate run on Chapters 1 to 8.",
+  "thm:singular-geroch (2)": "Yes, the strict statement is that of the text. Causal.SingularSmooth.exists_splitting: M Hausdorff, second countable, with no time loop, S any Cauchy surface: a causal flow φ, a homeomorphism ψ : S × R → M with ψ(x,t) = φ_t(x), so ψ(x,0) = x and the lines are causal curves, J^+(S) = ψ(S × [0,∞[), J^-(S) = ψ(S × ]-∞,0]), both closed. The surface: isClosed_and_exists_chart. (3): nonempty_homeomorph. They use neither the scaffold nor thm:cauchy-closed: the closedness comes from the flow (SingularRowsSplitting). Only the proof printed in the notes passes by thm:cauchy-closed, whose Lean waits on OQ-202. Nothing to change; the \\lean mark is right.",
+  "thm:singular-geroch (1)": "isCauchySurface is for T^{-1}(0); the other levels by T - s, which is still a Cauchy time function.",
+  "prop:no-loop": "isCausal_of_isCauchySurface: the text, not connected.",
+  "prop:singular-restart": "massStr_geometry, IsMorOn.eqOn (V preconnected, target Hausdorff). exists_restart_future and _past: p ∈ U', no connectedness asked; a cluster point where the text has a sequence, the same with countable bases; « globally hyperbolic with Cauchy surface S » is « causally convex » by Lemma lem:convex. The compactness and the restart do not use the scaffold.",
+  "thm:singular-cbg": "(1) exists_isUniversal: IsMassSpacetime contains connected. (2) exists_cauchyMax: IsCauchyMax is « every Cauchy extension is onto », the unique isometry goes from N' to N, as in the text. (3) needs pieces_components (errors).",
+  "thm:singular-smooth": "exists_smooth_splitting gives one T with all the properties of (1) and (2), and every level; exists_maximal_smooth gives (3), for connected M.",
+  "thm:singular-local": "(1) to (5): the names say it without Hausdorff nor countable basis; (6) with both, under strongly causal.",
+  "dropped_hypotheses": "None."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "major",
+   "old": "In dimension $2+1$, a spacetime without matter is flat, and a particle at rest is seen only by the angle around it. So a spacetime whose matter consists of point particles is locally one of the models $\\Mink2$, $\\mathbb E_\\alpha$ and $\\mathbb E_0$. We take this as a definition.",
+   "new": "In dimension $2+1$, a spacetime without matter and without cosmological constant is flat, and a particle at rest is seen only by the angle around it. We consider the spacetimes which are locally one of the models $\\Mink2$, $\\mathbb E_\\alpha$ and $\\mathbb E_0$. There are other singular lines, as those of tachyons; they are classified in \\cite[Section 3]{BBS1}, for the anti-de Sitter space.",
+   "why": "« So » is false. The list of the paper cited, Proposition 3.1 of arXiv 1010.3602, has eight kinds of singular lines: massive particles, photons, tachyons, BTZ-like, extreme BTZ-like, Misner lines, lines of degree at least 4. A choice is made here; the next words, « as a definition », should not hide it. The vacuum is flat only without cosmological constant, and BBS1 has one."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "major",
+   "old": "\\emph{The lines cannot be removed.} A signal",
+   "new": "\\emph{A massive particle cannot be removed.} A signal",
+   "why": "False for the BTZ lines: Exercise ex:remove-btz (1) of this chapter proves that M without them is still globally hyperbolic (Remark 4.6 of Bru too). The two sentences which follow are right: the first is on massive particles, the second (Remark 6.11 of BBS1) holds for all the lines."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "the light cones close up onto the line \\cite[Section 6]{BBS1}. So none",
+   "new": "the light cones close up onto the line \\cite[Section 6]{BBS1}; when $\\alpha>2\\pi$, they open up to the plane $\\{dt=0\\}$. In the metric of $\\mathbb E_0$, the term $-2\\,d\\tau\\,dr$ has no limit at $z=0$ either, since $dr$ depends there on the direction. So none",
+   "why": "« None of the theorems of Chapter 6 on continuous metrics applies » is said of all the models, and only the angles below 2π are treated. |ζ'| ≤ const |ζ|^{1-α/2π}: to 0 below 2π, to infinity above."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "by comparing the singular metric with smooth ones; the existence of a maximal extension is proved again as well.",
+   "new": "by comparing the singular metric with a regular one whose cones are wider; the existence of a maximal extension is proved again as well, when there is a compact Cauchy surface.",
+   "why": "Paper read. Proposition 6.14: one metric g', with g_0 ≺ g', is constructed by interpolation, « in a continuous way », and Geroch's theorem is applied to it. Section 6.5 begins with « admitting a compact Cauchy surface »; Propositions 6.22 and 6.24 are under this hypothesis."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "a point of a BTZ line has no chronological past, and the classical arguments need more work there for this reason \\cite{Bru}.",
+   "new": "the past of a point of a BTZ line has no volume, and the measure of Geroch's proof has to be completed along these lines \\cite{Bru}.",
+   "why": "More exact, and it is what Section 2.1 of arXiv 1605.05530 says: « such a measure put a zero weight on the past of a BTZ point. The solution [...] is to put weight on the BTZ lines »."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "major",
+   "old": "In these notes, the theorems have been proved already, and their hypotheses are local. What has",
+   "new": "In these notes, the theorems have been proved already and, besides global hyperbolicity, their hypotheses are local. What has",
+   "why": "False as written: global hyperbolicity is a hypothesis of all of them, and is not local (Chapter 2 says so). Section 8.3 says it rightly."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "\\begin{proof} Each point has an open neighbourhood which is isomorphic to an open set of a model. Theorem \\ref{thm:models} gives the properties of the models.",
+   "new": "\\begin{proof} Each point has an open neighbourhood which is isomorphic to an open set of a model: $\\Mink2$ if the point is regular, by the flat coordinates of the model if need be, $\\mathbb E_\\alpha$ or $\\mathbb E_0$ if it is singular. Theorem \\ref{thm:models} gives the properties of the models.",
+   "why": "By Definition 8.1 a regular point may be known only by a singular chart. (4) then needs a set B around a point off the line of E_0, which is neither in a static spacetime nor on the line; in Mink2 it is static. The restart needs it too."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "(3) Let $x\\in M$ and let $U$ be the domain of a chart around it, contained in a given neighbourhood. Read in the chart, there are $p,q\\in U$ such that $x$ is in the interior of the interval of $U$ between $p$ and $q$. This interval is contained in $J(p,q)$. And there are points of $U$ before $x$ and after $x$, other than $x$.",
+   "new": "(3) By Theorem \\ref{thm:hyp-local}, it suffices to consider an open set $V$ of a model. Let $x\\in V$. As the model is globally hyperbolic and tarentin, $x$ is in the interior of an interval $J(p,q)$ contained in $V$, as small as we want, by Theorem \\ref{thm:gh-consequences}~(3). The curves between $p$ and $q$ stay in it, so it is also the interval of $V$. And there are points of $V$ before $x$ and after $x$, other than $x$, by Theorem \\ref{thm:models}.",
+   "why": "The relation of U is not that of the model: the interval of U between p and q may be smaller than that of the model. The interval has to be contained in U; Theorem thm:gh-consequences (3) gives it. Chapter 2 now has the theorem that both hypotheses are local, thm:hyp-local, and this is where it is used."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "If $x$ is on a BTZ line, $K^-(x)=\\Jm{}(x)\\wo\\{x\\}$ as in Proposition \\ref{prop:btz-past}~(3). This is contained in",
+   "new": "Let $x$ be on a BTZ line. Then $K^-(x)=\\Jm{}(x)\\wo\\{x\\}$. Indeed, let $z\\leq x$ with $z\\neq x$. By (5), a causal curve from $z$ to $x$ is in the BTZ lines. Let $m$ be a point of it, after $z$, and before $x$ in a chart around $x$. The points of $\\Jm{}(x)$ close to $z$ are on the same line, so they are before $m$, and $m$ is before all the points close to $x$ by Proposition \\ref{prop:btz-past}~(2). So $z\\in K^-(x)$. And $x\\notin K^-(x)$, since $x$ is not before the points of its line which are just before it. This set is contained in",
+   "why": "The proposition is on E_0, and K^- is not a local notion: a point z far below x is not in a chart around x. This equality is also a condition of Definition def:geometry, which the proof of Proposition 8.7 takes from here. Checked: true."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "By (5), the line of a massive particle looks like any other time-like line, and a BTZ line can be recognised from the causality alone. This is the only one of these properties for which the two kinds of particles differ. It is also why",
+   "new": "By (5), a BTZ line can be recognised from the causality alone. For the properties of this theorem, the line of a massive particle is like any other time-like line. This is why",
+   "why": "« Looks like any other time-like line » is not proved, and « the only one » is contradicted two lines below: with a BTZ line no measure serves for both sides, and in E_α one does."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "major",
+   "old": "The regular part is $M$ without lines, so it is connected, and it has a flat metric: by a theorem of Geroch, it has a countable basis.",
+   "new": "The regular part is $M$ without lines, so it is connected, and it is flat. So its universal covering has a local homeomorphism into $\\Mink2$, the developing map. A connected manifold with a local homeomorphism into $\\R^3$ has a countable basis, by the theorem of Poincaré and Volterra, and so has its image by the projection, which is open.",
+   "why": "A theorem quoted without reference (rule 7 of STYLE.md). This is the short proof. The reference would be: R. Geroch, Spinor structure of space-times in general relativity I, J. Math. Phys. 9 (1968) 1739-1744, appendix; it is not in 99-back.tex. In Lean: Causal.Flat.flat_secondCountableTopology, by SingularRowsSecondCountable.secondCountableTopology_reg."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "In a chart around $p$, let $L$ be the vertical segment which ends at $p$, without $p$.",
+   "new": "In a chart around $p$, into $\\Mink2$ if $p$ is regular, let $L$ be the vertical segment which ends at $p$, without $p$.",
+   "why": "In a chart into E_0, off the line, the vertical is light-like, and the points of L are not in K^-(p) = I^-(p). The proof uses it two lines below."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "So in the definition of $D$ we replace $b$ by a point $b'\\gg b$, so close to $b$ that $f=\\varphi$ near $b'$.",
+   "new": "So we take $D=\\Int J(b_-,b')$, with $b_-$ before $p$, and $b'\\gg b$ so close to $b$ that $b'\\in U$ and $f=\\varphi$ near $b'$. The rest is the same.",
+   "why": "With time reversed the roles of the ends change: D is between a point before p and b'. As written, « replace b by b' » in Int J(b,b_+) gives a set which does not contain p. The argument itself is right: p ≤ b ≪ b', so p is in the interior of J^-(b'); and w in I^+(b) is in K^+(p), so q ≤ f(w), and q ≤ f(b) at the limit."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "major",
+   "old": "We consider its Cauchy extensions (Definition \\ref{def:cauchy-extension}) which are flat spacetimes with particles, the embeddings being isometric.",
+   "new": "We consider its Cauchy extensions which are flat spacetimes with particles, the embeddings being isometric; if $M_0$ is not connected, they are defined as in Definition \\ref{def:cauchy-extension}, without asking that the spacetimes be connected.",
+   "why": "In Chapter 5 « spacetime » means « connected ». So Definition def:cauchy-extension does not speak of the M_0 of (2) and (3), and Definition 8.1 does not ask connected. Lean: IsMassManifold and IsMassCauchyEmbedding, which ask nothing on connectedness."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "it has a maximal Cauchy extension: every other one embeds in it, in one way and only one.",
+   "new": "it has a maximal Cauchy extension: every other one embeds in it, in one and only one way.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "So $M$ is the disjoint union of their maximal extensions, and (1) gives the uniqueness.",
+   "new": "We take for $M$ the disjoint union of the maximal extensions of the components. Let $M'$ have no other Cauchy extension than itself. The same holds for each of its components, which are thus maximal by Theorem \\ref{thm:cbg}~(3), and (1) gives the isometry and its uniqueness.",
+   "why": "The word « maximal » has two meanings here, and the step from one to the other is what the uniqueness needs."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "it is a causal curve of $M$. Conversely,",
+   "new": "it is a causal curve of $M$. Indeed, in $\\mathbb E_\\alpha$ its position is a $1$-Lipschitz function of $t$; in $\\mathbb E_0$, the radius does not decrease off the line, so the curve does not come back to the line once it has left it. Conversely,",
+   "why": "« For almost all time » is not enough by itself: the set of the times on the line could be a Cantor set. These two reasons are the proof (Lean: hull_le_iff)."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "(2) $\\mathbb E_\\alpha$ without its line is not globally hyperbolic (Example \\ref{ex:regular-cone}).",
+   "new": "(2) In a chart around a point $m$ of a massive particle, let $p$ and $q$ be at the same position off the line, one just before $m$ and the other just after. As in Example \\ref{ex:regular-cone}, if they are close enough to the line, the interval between them in the complement of the particle contains points which tend to $m$. So it is not compact.",
+   "why": "The exercise is on every massive particle, and the solution treated E_α only."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "Causal.SingularComponents.exists_matching_of_cauchy}",
+   "new": "Causal.SingularComponents.exists_matching_of_cauchy, Causal.SingularComponents.pieces_components}",
+   "why": "(3) speaks of the components of M_0; the theorem named is for an M_0 cut in pieces, and pieces_components says that the components are pieces."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "severity": "minor",
+   "old": "\\item The only thing left to geometry is that an isometry can be continued along a particle (Proposition \\ref{prop:singular-restart}).",
+   "new": "\\item Two things are left to geometry: an isometry is determined by a small open set, and it can be continued along a particle (Proposition \\ref{prop:singular-restart}).",
+   "why": "The proposition has two assertions, and rigidity is used twice in Chapter 5."
+  }
+ ],
+ "references": {
+  "BBS1": "arXiv 1010.3602, read: Section 3 (Proposition 3.1), 6 whole, 7 in part. The sentences on Section 6, on the collisions, and on negative masses (Section 1.3) are right after the corrections. Their « globally hyperbolic » is « has a Cauchy surface », and Proposition 6.14 is the way from the Cauchy surface to the time function.",
+  "Bru": "arXiv 1605.05530, Sections 1.4, 2.1, 2.2 read. It says that « the usual arguments apply » with a measure on the lines.",
+  "tHo": "Class. Quantum Grav. 10 (1993) 1023-1038: title, volume and pages checked in Crossref; the article is not on arXiv and was not read. Only « for the particles » rests on it. The pages are missing in 99-back.tex.",
+  "missing": "Geroch 1968, if the short proof is not taken."
+ },
+ "hierarchy": {
+  "verdict": "No structural statement or proof rests on an example or an exercise (gate). Every ruled passage passes the test.",
+  "each_ruled_passage": [
+   {
+    "point": "def:singular, prop:singular-type",
+    "structural": true
+   },
+   {
+    "point": "thm:singular-local",
+    "structural": true
+   },
+   {
+    "point": "thm:singular-geroch",
+    "structural": true
+   },
+   {
+    "point": "prop:singular-restart, thm:singular-cbg",
+    "structural": true,
+    "note": "PLAN.md lacks prop:singular-type and prop:singular-restart."
+   },
+   {
+    "point": "thm:singular-smooth",
+    "structural": true,
+    "note": "a goal; (3) is used nowhere, but it is the smooth form of 8.8."
+   }
+  ],
+  "rightly_unruled": [
+   "prop:no-loop, cor:singular-converse: tools"
+  ],
+  "lecture_toml": "[later] or goals for thm:singular-cbg and thm:singular-smooth, as the writer asks."
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": " Here is what happens at the lines.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": "Nothing in this proof distinguishes between the types. For the converse,",
+   "new": "For the converse,"
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": "At a massive particle, and at a BTZ line, the proof is the same: the line shows the way. For a metric",
+   "new": "For a metric",
+   "why": "The proof has just shown it, but for the past at a BTZ line, which is said there."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": "This ends what Part I says of particles. Two questions remain.",
+   "new": "Two questions remain."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": "Hence $N$ has a smooth clock and a maximal Cauchy extension. No theorem had to be proved again, although $N$ has particles of both kinds. The extensions can be strict:",
+   "new": "Hence $N$ has a smooth clock and a maximal Cauchy extension. The extensions can be strict:",
+   "why": "The title of the example says it."
+  },
+  {
+   "file": "lectures/ett/08-particles.tex",
+   "old": " The argument is the same for local isometries.",
+   "new": " The same holds for local isometries."
+  }
+ ],
+ "note_for_the_author": [
+  "No question is decided. Twice the text adds « the register recommends »: it reports the register rightly (OQ-210: (a), after OQ-202; OQ-218: yes). Chapter 5 gives no recommendation; the coordinator should choose one use for all the chapters.",
+  "OQ-210: checked against DEC-18 and the row. OQ-218: checked against the row and SingularClosure; for ≪, arcs and push-up are enough because ≪ off S is given (eq_of_isClosureAlong_of_lt)."
+ ],
+ "gaps": [
+  "The universal property when M_0 is not connected is not in Lean; the text does not claim it.",
+  "The equivalence of Definition 8.1 with SingularGXStructure and MassCovered is by hand."
+ ],
+ "version": "The working copy of 2026-12-30. sha256 in `audited`.",
+ "audited": {
+  "lectures/ett/08-particles.tex": "70f3ad7ce97493d85ee274ee8dc61f56cae62e34fa682c6843ed000f8ab447b7"
+ },
+ "method": "By hand first, then the Lean statements, then the two articles on arXiv. Each `old` occurs once; errors and cuts do not overlap and were applied together to a copy, which was compiled with Chapters 1 to 7.",
+ "not_checked": [
+  "the article tHo",
+  "the proofs of Chapter 7, audited in 07.json",
+  "the numbers of the exercises"
+ ]
+}

@@ -1,0 +1,235 @@
+{
+ "chapters": [
+  "lectures/ett/05-maximal.tex"
+ ],
+ "auditor_round": 1,
+ "verdict": "major (one condition missing in def:geometry), minor for the rest",
+ "verdict_note": "Every theorem, lemma, example and exercise was redone by hand and is right. The one gap: Definition def:geometry does not say that the structures on a given space form a set, and Theorem thm:cbg uses it. The three proofs which are not those of Lean hold. Attributions: Sbierski's proof uses Zorn's lemma nowhere, the first proof uses it twice. The journal data of the writer for CBG are right, those of the dispatch (12, 79-110) are not.",
+ "mathematics": {
+  "def:geometry": "One condition missing (major, corrected): the structures on a space form a set. « The compactness follows from the rest » is right: global hyperbolicity and tarentin give local compactness (thm:gh-consequences (3)) and ≤ closed, so thm:geroch-converse applies with U = M; that theorem is in the scaffold (OQ-202), which is why the compactness is a condition.",
+  "lem:convex": "Right. (1) uses the prolongation at one end; the global hyperbolicity of U is not used in it. (2) and (3) right.",
+  "lem:injective": "Right. The lift from the end: existence and uniqueness (Hausdorff), no limit at the beginning if it is not defined at 0. The case of a point of S after y was not said: corrected.",
+  "thm:common-part": "Right. Rigidity is used first exactly there: U_i ∩ U_j is connected because it contains the connected M_0, and it is causally convex. No choice.",
+  "prop:hausdorff": "Right, with the sequences given by the countable bases.",
+  "def:restart": "Right. With rigidity, or since f' = f on S, the larger U' is a common part, by lem:injective.",
+  "lem:reach-monotone": "Right, both cases. z ≠ y and z ≠ u because there is no time loop; the last point u of the closed set Z on the curve exists; the point v after u is a limit of points u' of its chronological past.",
+  "prop:first": "Right, on both sides. The compact set is J+(f(S)) ∩ J-(q), by condition (3). Minimal element by Zorn; a strict time function would do.",
+  "thm:pushout": "Right. (1): the larger common part contradicts thm:common-part. (2): eq:side redone by induction from the end of the chain; no loop; the three cases of an interval; compactness of C; the Cauchy surface. (3): U is connected, so rigidity applies.",
+  "thm:cbg": "Right with the added condition. The extensions form a set; the relation on the disjoint union does not depend on Q, by uniqueness of the embedding; Hausdorff because two points are in one extension; M is causally convex in the limit; countable basis last, by (4), which has global hyperbolicity as hypothesis. Uniqueness: rigidity on the connected M.",
+  "ex:vacuum": "Right.",
+  "ex:double": "Right. The title is true as a general statement under rigidity: the greatest common part is connected, so it meets the boundary of a smaller one.",
+  "ex:kink": "Right: k is the identity on the image of M_0, so g∘k is a second embedding.",
+  "ex:no-restart": "Right, by hand: h'' = e^{-1/t}(1-2t)/t^4, not 0 on ]0,1/2[. A common part larger than M_0 contains a p with t(p)=0, f(p)=p, and f sends the points above p to points above p, so a flat metric would be isometric to a curved one. No common extension Q. The restart fails at every p of {t=0}. The geometry is rigid. \\admitted is justified: Lean has only the failure of the local uniqueness, for another metric.",
+  "exercises": "The four, and their solutions, are right. In ex:complete (3) « larger flat spacetime » is connected and Hausdorff, as in (1)."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "major",
+   "old": "Structures can be restricted to open sets, and transported by homeomorphisms.",
+   "new": "The structures on a given space form a set. They can be restricted to open sets, and transported by homeomorphisms.",
+   "why": "Needed by « The extensions form a set » in Theorem thm:cbg: the points are subsets of N, but nothing in the definition bounds the structures on one space. In Lean it is a field: Str M is a type of the universe of M."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "In (3), the first properties are local, as we have seen, and the compactness follows from the rest, by Theorem \\ref{thm:geroch-converse}.",
+   "new": "In (3), the first properties are checked near each point; for the equality $K^-(x)=\\Jm{}(x)\\wo\\{x\\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \\ref{thm:geroch-converse}.",
+   "why": "K^-(x)=J^-(x) minus x is not local: near a time loop through x it can fail while the local equality holds. The second sentence is right: global hyperbolicity and tarentin give local compactness, and ≤ closed (thm:gh-consequences), so thm:geroch-converse applies with U=M."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "We follow the proof of Sbierski \\cite{Sbi}, which does not use Zorn's lemma to find the extension.",
+   "new": "We follow the proof of Sbierski \\cite{Sbi}, which does without Zorn's lemma.",
+   "why": "Sbierski: « does not appeal to Zorn's lemma at all ». The restriction « to find the extension » is true of this chapter, not of his article; the chapter says at Proposition prop:first where it uses the lemma."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "The first proof \\cite{CBG} takes a maximal element of the set of the extensions. This gives an extension which cannot be extended, and one has to show then that it contains the others. Here the maximal extension is constructed, by the union of all the common parts and by the limit of all the extensions. The Lean proof does the same: Zorn's lemma is used for the first\ncorresponding point and not for the extension. It takes the limit in one step, by gluing all the extensions along their greatest common parts, two by two (Exercise \\ref{ex:cocycle}).",
+   "new": "The first proof \\cite{CBG}, as it is described in \\cite{Sbi}, uses it twice: for a maximal element in the set of the extensions, then for a maximal common part of this extension and of another one. Here, as in \\cite{Sbi}, both are constructed: the greatest common part is the union of all the common parts, and the maximal extension is the limit of all the extensions. In \\cite{Sbi} and in Lean this limit is\ntaken in one step, by gluing all the extensions along their greatest common parts, two by two (Exercise \\ref{ex:cocycle}). Zorn's lemma remains, here and in Lean, for the first corresponding point; \\cite{Sbi} avoids it there too.",
+   "why": "Sbierski § 1.3: Zorn's lemma is used « once more » for the common development. The gluing in one step is his (§ 3.3), not only that of Lean. The article of 1969 was read by nobody here, so the source is named."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "If it is not, it has no limit at its beginning, since it could be continued there. So it cannot be prolonged in the past, and it meets $S$, because $y\\in\\Jp{}(S)$.",
+   "new": "If it is not, it has no limit at its beginning, since it could be continued there. So it cannot be prolonged in the past. We prolong it after $y$ to an inextensible curve of $U$. This one meets $S$, at a point $\\tilde c(t)$ or after $y$; in the second case $y\\in\\Jp{}(S)\\cap\\Jm{}(S)=S$, and we take $t=1$.",
+   "why": "« It meets S » is a statement on inextensible curves; the curve ends at y. The case of a point of S after y was not treated."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "a Cauchy surface of $M_0$ is one of $M$ and of $M'$ by Lemma \\ref{lem:convex}.",
+   "new": "$M_0$ is causally convex in $M$ and in $M'$ by Lemma \\ref{lem:convex} (1), so each Cauchy surface of $M_0$ is one of $M$ and of $M'$ by (2).",
+   "why": "The definition gives one Cauchy surface for each embedding of M_0, a priori not the same one. Two parts of the lemma are needed."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "By \\eqref{eq:first}, a causal curve from $S$ to $p$ is in $U$ until $p$. So there are small hypersurfaces through $p$ whose other points are in $U$, and the property can be checked near $p$. For a metric which satisfies an equation, one solves the equation again from such a surface: this is the local uniqueness of the solutions.",
+   "new": "By \\eqref{eq:first}, a causal curve from $S$ to $p$ is in $U$ until $p$. For a metric, there are then small space-like hypersurfaces through $p$ whose other points are in $U$ \\cite{Sbi}. If the metric satisfies an equation, one solves it again from such a surface: this is the local uniqueness of the solutions.",
+   "why": "A general geometry has no hypersurfaces, and the « so » is not a deduction. For metrics it is a step of Sbierski's proof of his Theorem 3.6."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "Is it Hausdorff? Two points can be separated, unless they are limits of the same points of $U$.",
+   "new": "Is it Hausdorff? Two different points can be separated, unless they are limits of the same points of $U$.",
+   "why": "Precision."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "Let $(U,f)$ be a common part of $M_1$ and $M_2$. The \\defn{amalgam} $M_1\\cup_UM_2$ is the space obtained from $M_1$ and $M_2$ by identifying $x$ with $f(x)$, for $x\\in U$. It has one causality",
+   "new": "Let us glue two extensions along a common part. The space which we obtain (Definition \\ref{def:corresponding}) has one causality",
+   "why": "Hierarchy: the word « amalgam » is used in the ruled Theorem thm:pushout, and was defined in the prose only. Goes with the next one."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "\\begin{definition}[Corresponding points]\\label{def:corresponding}\nLet $(U,f)$ be a common part of $M_1$ and $M_2$. Two points",
+   "new": "\\begin{definition}[Amalgam, corresponding points]\\label{def:corresponding}\nLet $(U,f)$ be a common part of $M_1$ and $M_2$. The \\defn{amalgam} $M_1\\cup_UM_2$ is the space obtained from $M_1$ and $M_2$ by identifying $x$ with $f(x)$, for $x\\in U$.\n\nTwo points",
+   "why": "See the preceding one."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "$\\overline{M_0}$ is a set & a Hausdorff space with a countable basis has at most as many points as there are subsets of $\\N$\\\\",
+   "new": "the extensions form a set & a Hausdorff space with a countable basis is in bijection with a set of subsets of $\\N$\\\\",
+   "why": "What has to be a set is the family over which the limit is taken."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "(b) Your paper defines « maximal » by: each embedding in another extension is an isomorphism. By Theorem \\ref{thm:cbg} (3) it is the same notion.",
+   "new": "(b) Your paper says « maximal Cauchy extension » without a definition; it defines the word for common sub-extensions only. The definition here is the one which you ruled: each extension embeds in it, in one way. By Theorem \\ref{thm:cbg} (3), this is the same as: each embedding of it in another extension is an isomorphism.",
+   "why": "ETT.tex defines « maximal » once, for a common sub-extension (line 1928 of the draft); Theorem theo:CBG and the limit use the word undefined. The ruling is DEC-59."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "severity": "minor",
+   "old": "Which ones are of record? The chapter does not choose: Definition \\ref{def:geometry} contains (b), and what (a) lacks is Definition \\ref{def:rigid}.",
+   "new": "For the theorem on the maximal extension you have since asked for rigid morphisms, as in your thesis, that is for (b). The question is which definitions are of record for the section. The chapter does not choose: Definition \\ref{def:geometry} contains (b), and what (a) lacks is Definition \\ref{def:rigid}.",
+   "why": "DEC-60 is a later ruling on the theorem; without it the author would think that all is open. OQ-207 itself is open, and stays so."
+  }
+ ],
+ "cuts": [
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "old": "Nothing is chosen in this proof, and nothing is maximal by Zorn's lemma: $U$ is the union. Without rigidity",
+   "new": "Without rigidity",
+   "why": "The paragraph « Zorn's lemma » says it."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "old": "What do two extensions have in common? One can compare them only from $M_0$.\n\n",
+   "new": "",
+   "why": "The title of the section and the definition say it."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "old": "So corresponding points say that $M_1$ and $M_2$ go on together at $p$, but that $U$ has forgotten to follow. We ask",
+   "new": "So $M_1$ and $M_2$ go on together at $p$, but $U$ stops there. We ask",
+   "why": "Shorter, and plain words."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "old": " It comes last, because it needs that $\\overline{M_0}$ is globally hyperbolic",
+   "new": "; it needs that $\\overline{M_0}$ is globally hyperbolic",
+   "why": "Shorter."
+  },
+  {
+   "file": "lectures/ett/05-maximal.tex",
+   "old": "In (2), nothing is used of the greatest common part, except that $P$ is Hausdorff.\n\n",
+   "new": "",
+   "why": "A remark on the proof; nothing uses it."
+  }
+ ],
+ "thm_extend": {
+  "proposed": "« Let c be a causal curve of a topological spacetime. (1) The image of c is contained in the image of an inextensible causal curve. (2) There is a causal curve which prolongs c after its end, and which has no strict extension after its end: no causal curve prolongs it after its end and takes there a new value. The same holds before the beginning. »",
+  "truth": "(2) is exactly what the paragraph « Reduction » and the construction of Chapter 2 prove. It does not follow from (1) for a curve in a spacetime with time loops, on a circle for instance: there one image can be all of the space.",
+  "lean_name": "None states (2). \\lean{Causal.Causality.exists_inextensible_of_t1_secondCountable} is (1) only. The definitions exist: Causal.Causality.FutureInextensible, PastInextensible, StrictlyExtendsFuture, StrictlyExtendsPast (lean-causal/Causal/Inextensible.lean). So with (2) added, the theorem needs \\admitted for (2), or a Lean statement: a target to open, for the coordinator to decide.",
+  "related_lean": "Causal.Causality.PastInextensible.exists_mem_of_mem_Jplus and FutureInextensible.exists_mem_of_mem_Jminus (lean-causal/Causal/PastInextensibleMeetsCauchy.lean): a curve which cannot be prolonged in the past and has a point in J+(S) meets S (T1, countable basis, arc-connected, no time loop). It is the fact used in lem:convex, lem:injective, thm:pushout and thm:cbg.",
+  "without_it": "Chapter 5 can stay with (1) only: in lem:convex (1), let d be an inextensible curve of U whose image contains that of c on [0,s[. As there is no time loop, d runs through the points c(t) in the same order; it has no limit in U after them, since c(s) is not in U; so its point on S is before some c(t). Less direct.",
+  "edits": [
+   {
+    "file": "lectures/ett/02-curves.tex",
+    "old": "In a topological spacetime, the image of every causal curve is contained in the image of an inextensible one.\n\\end{theorem}",
+    "new": "Let $c$ be a causal curve of a topological spacetime.\n\\begin{assertions}\n\\item The image of $c$ is contained in the image of an inextensible causal curve.\n\\item There is a causal curve which prolongs $c$ after its end, and which has no strict extension after its end: no causal curve prolongs it after its end and takes there a new value. The same holds before the beginning.\n\\end{assertions}\n\\end{theorem}",
+    "why": "(1) is the present statement. (2) is what the proof of Chapter 2 proves first."
+   },
+   {
+    "file": "lectures/ett/02-curves.tex",
+    "old": "\\emph{Reduction.} We cut the curve at one of its points. By time reversal, it suffices to prove that a causal curve $c$ defined on an interval which starts at $0\\in I$ can be prolonged after its end to a curve $\\gamma$ which has no strict extension after its end. We then put",
+    "new": "\\emph{Reduction.} We prove (2) first. By time reversal, and by cutting the curve at one of its points, it suffices to prove that a causal curve $c$ defined on an interval which starts at $0\\in I$ can be prolonged after its end to a curve $\\gamma$ which has no strict extension after its end. For (1), we then put",
+    "why": "The proof follows the new statement."
+   },
+   {
+    "file": "lectures/ett/05-maximal.tex",
+    "old": "which has no strict extension before its beginning (Theorem \\ref{thm:extend}).",
+    "new": "which has no strict extension before its beginning (Theorem \\ref{thm:extend} (2)).",
+    "why": "Exact reference."
+   }
+  ],
+  "edits_note": "Optional: apply the three together or none."
+ },
+ "lean": {
+  "method": "Statements read in the sources; nothing built. All names exist, in the strict libraries, no sorry in their files.",
+  "missing": [],
+  "against_text": [
+   "def:geometry against Causal.CBG.Geometry, reduction redone: every field follows from the text, once the structures form a set (Str M : Type u). isMor_* and isEMorphismOn_of_isMor from (1); absolutelyMinimalOn is the gluing axiom; restrict and isMor_corestrict_iff from restriction and the inverse of the inclusion; transport and glue from (2); sing 0 = {x : I^-(x) empty}, sing α empty otherwise, preserved by local isomorphisms since points are closed (one takes the class with T1 spaces, stable by restriction, transport and gluing); tarentin, push-up, density and kPast from (3); kPastDense is the first half of lem:reach-monotone; timeFunction from tarentin by Causality.GloballyHyperbolic.hasTimeFunction; compactness and countable basis from (3) and (4). restart_*: the additional hypotheses follow from lem:convex and lem:injective; MapClusterPt gives the sequences of the text by the countable bases. No Lean constructor from the short list exists: the reduction is by hand.",
+   "thm:cbg, limit against gluing: Causal.CBG.cbg concludes that there is an Mbar with Mbar.IsUniversal. This does not mention the construction, so it implies the statement of the text. The limit itself is in Lean for flat spacetimes with particles only (Causal.SingularCBG.CBG_of_hasOverExtensions); the chapter does not claim more.",
+   "def:common-part: IsCGHD asks U globally hyperbolic with a common Cauchy surface; equivalent to the text by lem:convex; injectivity is proved (IsCGHD.injOn).",
+   "ex:vacuum: vacuum_exists_isUniversal has the hypothesis VacuumLocalUniqueness, proved by vacuumLocalUniqueness; the two names are cited.",
+   "ex:double: exists_not_t2Space_gluing is for flat spacetimes with particles, dimension 3; the text claims it for dimension 3."
+  ],
+  "hypotheses_dropped": "None in the text against Lean, except the set of structures."
+ },
+ "references": {
+  "CBG": "Crossref, doi 10.1007/BF01645389: Comm. Math. Phys. 14 (1969) 329-335. « 12 (1969) 79-110 » of the dispatch is wrong; the report of the writer is right.",
+  "Sbi": "doi 10.1007/s00023-015-0401-5, Ann. Henri Poincaré 17 (2016) 301-329, arXiv:1309.7591 (v3 read): right.",
+  "attributions": [
+   "Sbierski § 1.3: the original proof uses Zorn's lemma twice. Corrected.",
+   "Sbierski: the greatest common part as the union of all, the corresponding boundary points, the first one with (eq:first), the space-like surface, the gluing of all the developments along the common parts two by two, the argument that the developments can be taken in a set: his. The intro says that the chapter follows him.",
+   "The article of 1969 was not read."
+  ],
+  "bibliography_edits": [
+   {
+    "file": "lectures/ett/99-back.tex",
+    "old": "\\bibitem[CG]{CG}",
+    "new": "\\bibitem[CBG]{CBG} Y. Choquet-Bruhat, R. Geroch, \\emph{Global aspects of the Cauchy problem in general relativity}, Comm. Math. Phys. \\textbf{14} (1969) 329--335.\n\\bibitem[CG]{CG}",
+    "why": "Cited, absent."
+   },
+   {
+    "file": "lectures/ett/99-back.tex",
+    "old": "\\bibitem[Sma]{Sma}",
+    "new": "\\bibitem[Sbi]{Sbi} J. Sbierski, \\emph{On the existence of a maximal Cauchy development for the Einstein equations: a dezornification}, Ann. Henri Poincaré \\textbf{17} (2016) 301--329, \\href{https://arxiv.org/abs/1309.7591}{arXiv:1309.7591}.\n\\bibitem[Sma]{Sma}",
+    "why": "Cited, absent."
+   }
+  ],
+  "lecture_toml": "thm:cbg = \"Chapters 8 and 9\" has to be put in [later]: without it the gate fails (seen on the copy; it is the only failure)."
+ },
+ "hierarchy": {
+  "verdict": "Good. The ruled passages alone give the theory. One word of a ruled theorem, « amalgam », was defined in the prose: corrected (two edits, together).",
+  "notes": [
+   "No proof of a ruled statement or of a tool uses an example or an exercise. The two mentions (Example ex:kink after thm:common-part, Exercise ex:cocycle in the paragraph on Zorn's lemma) are prose.",
+   "PLAN.md section 5 lacks def:geometry and def:common-part, two structural points which are justified."
+  ]
+ },
+ "english": "Read whole. Correct and plain; the few changes are in errors and cuts.",
+ "author_notes": "OQ-207 and OQ-219 are left open, as they must be. Two inaccurate sentences corrected: what the paper calls maximal, and the later ruling on rigid morphisms (DEC-60).",
+ "version": "Working copy of 2026-12-30.",
+ "audited": {
+  "lectures/ett/05-maximal.tex": "16ca2bf6f4dd9bc79a79f8522bb8f3fe76b607ac5555ccc88a21658adc90464a",
+  "lectures/ett/02-curves.tex": "a597bcd3b7fbe2bb35a40c85e752bd0c27c53409e556766d657dafaeef81ae9e",
+  "lectures/ett/99-back.tex": "a3f182d07c64486639971b1989e3d8aee640bd2b8558d7a65c28d35bf1e133b3"
+ },
+ "method": "By hand; Lean read, not built; Sbierski's article read; journal data on Crossref. Each `old` occurs once in the current file; corrections, cuts, the edits of thm_extend and of the bibliography do not overlap, and were applied together to a copy outside the hub, which compiles with Chapters 0 to 4 and without undefined reference.",
+ "not_checked": [
+  "The article of Choquet-Bruhat and Geroch itself.",
+  "\\ref to Chapters 8 and 9: they are named in words only.",
+  "Axioms of the Lean statements: not printed, as no build was allowed."
+ ]
+}

@@ -56,8 +56,10 @@ Examples: why one side at a time (a line without chronological past); the light-
 ### 5. Maximal Cauchy extensions (S, L)
 | label | point | used by |
 |---|---|---|
+| `def:geometry` | which spacetimes and which maps are allowed: without it « every other extension » has no meaning | 8 |
 | `def:cauchy-extension` | Cauchy extensions of M₀; *maximal*: every other one embeds in it, in one way | 8, 9 |
 | `def:rigid`, `def:restart` | the two local properties: isomorphisms are determined by an open set; an extension continues at a corresponding boundary point | 8 |
+| `def:common-part` | an open set of one extension with a Cauchy surface, embedded in the other | next |
 | `thm:common-part` | two extensions have a greatest common part (rigidity is used here first) | next |
 | `def:corresponding` | corresponding boundary points: limits of the same sequence of the common part; they are the failure of Hausdorff, and the restart is stated with them | next |
 | `thm:pushout` | the amalgam along the greatest common part is Hausdorff: there are no corresponding points | next |
@@ -73,7 +75,7 @@ Examples: why one side at a time (a line without chronological past); the light-
 `def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
 
 ### 8. Flat spacetimes with particles (L, B)
-`def:singular` , `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
+`def:singular`, `prop:singular-type` (the type of a particle, the causality, the smooth structure along the lines), `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `prop:singular-restart` (rigidity and restart), `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
 
 ### 9. Adding points: branched coverings, boundaries, BTZ extensions (L, S)
 The author, 2026-12-30: branched coverings of (G,X)-manifolds, the BTZ-extension, the Penrose boundary, completions (of Dedekind's kind; the boundaries of Sánchez
@@ -102,7 +104,8 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 | intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. The four assertions of `cor:transport` are proved (`Causal.Transport`, 3c76d0d8) |
 | 2 | written 2026-12-30, in the notes | `audit/02.json`: 20 corrections (2 major) and 10 cuts, applied; `thm:hyp-local` added, with its Lean |
 | 3, 4 | written 2026-12-30, in the notes | `audit/03.json`, `audit/04.json`: 20 corrections (one false sentence in each) and 7 cuts, applied. The example of a spacetime which does not split: T-abs-no-splitting |
-| 5, 8 | written 2026-12-30 | running: `audit/05.json`, `audit/08.json` |
-| 6 | written 2026-12-30; enters the notes after Chapter 4 | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
-| 7 | written 2026-12-30; enters the notes after Chapter 3 | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
-| 9, 10 | being written | |
+| 5 | written 2026-12-30, in the notes | `audit/05.json`: 18 edits to Chapter 5, 2 to Chapter 2 (`thm:extend` (2); its Lean: T-abs-extend-one-end), applied |
+| 8 | written 2026-12-30, in the notes | `audit/08.json`: 20 corrections (5 major, all in the prose or on a missing step) and 6 cuts, applied |
+| 6 | written 2026-12-30, in the notes | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
+| 7 | written 2026-12-30, in the notes | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
+| 9, 10 | written 2026-12-30 | running: `audit/09.json`, `audit/10.json` |

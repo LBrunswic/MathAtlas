@@ -1,0 +1,127 @@
+{
+ "chapter": "lectures/ett/05-maximal.tex",
+ "by": "the writer of the chapter (target-closer), 2026-12-30",
+ "pages": "10, notes for the author included (Chapters 1 to 4 before it, all present when it was compiled: no stub was needed)",
+ "lecture_toml": {
+  "later": {
+   "thm:cbg": "Chapter 8 (thm:singular-cbg) and Chapter 9 (Cauchy, then BTZ, then Cauchy)"
+  },
+  "note": "def:rigid, def:restart, def:cauchy-extension are used in Chapter 5 and named in Chapter 8. thm:geroch, thm:cauchy-closed, thm:splitting (Chapter 4) and thm:local-measures (Chapter 3) also need their entry as long as Chapters 6 and 8 are not in notes.tex; Chapter 5 uses thm:geroch-converse."
+ },
+ "macros_needed": [],
+ "bibliography_needed": [
+  "\\bibitem[CBG]{CBG} Y. Choquet-Bruhat, R. Geroch, \\emph{Global aspects of the Cauchy problem in general relativity}, Comm. Math. Phys. 14 (1969), 329--335.",
+  "\\bibitem[Sbi]{Sbi} J. Sbierski, \\emph{On the existence of a maximal Cauchy development for the Einstein equations: a dezornification}, Ann. Henri Poincaré 17 (2016), 301--329, \\href{https://arxiv.org/abs/1309.7591}{arXiv:1309.7591}.",
+  "Both cited in the text, both absent from 99-back.tex: without them the citations are undefined. Written from memory for the journal data: to be checked."
+ ],
+ "labels_defined": [
+  "ch:maximal",
+  "def:geometry",
+  "def:cauchy-extension",
+  "lem:convex",
+  "lem:injective",
+  "def:common-part",
+  "def:rigid",
+  "thm:common-part",
+  "def:corresponding",
+  "prop:hausdorff",
+  "def:restart",
+  "eq:first",
+  "lem:reach-monotone",
+  "prop:first",
+  "thm:pushout",
+  "eq:side",
+  "thm:cbg",
+  "ex:vacuum",
+  "ex:double",
+  "ex:kink",
+  "ex:no-restart",
+  "ex:null",
+  "ex:symmetric",
+  "ex:cocycle",
+  "ex:complete"
+ ],
+ "labels_used_from_other_chapters": [
+  "cor:transport",
+  "ex:lines",
+  "prop:reach",
+  "thm:arc-local",
+  "thm:gh-consequences",
+  "thm:extend",
+  "thm:cauchy",
+  "ex:curves",
+  "thm:geroch",
+  "thm:geroch-converse"
+ ],
+ "other_chapters": [
+  "PLAN.md: two structural points were added to the spine, def:geometry (without it « every other extension » has no meaning, and the hypotheses of thm:cbg cannot be stated) and def:common-part (def:corresponding and def:restart are stated with it).",
+  "Chapter 2, thm:extend: the text of Chapter 5 uses what its proof gives, namely that a causal curve can be prolonged after its end to one which has no strict extension after its end. The statement speaks of images only. One more assertion there would be cleaner.",
+  "Chapter 8, prop:singular-restart: consistent with def:restart (U' is only asked strictly larger here; there it contains p)."
+ ],
+ "gate": "tools/lecture.py, hierarchy(): the loop « a definition is used through the word it defines » is nested in « for x in REF.findall(body) », so a statement without any \\ref does not count as a use of a word. Two \\ref were added in thm:pushout for this reason. The loop probably should be one level out.",
+ "lean_against_text": [
+  {
+   "statement": "def:geometry",
+   "note": "The fields of Causal.CBG.Geometry, except rigid and restart_*, which are the next definitions. Lean asks more fields, all of which follow from the text: timeFunction (Levin, from tarentin: Causality.GloballyHyperbolic.hasTimeFunction), kPastDense (first part of lem:reach-monotone, from tarentin), sing and isMor_sing (take sing_0 = {I^- empty}, which a local isomorphism of causalities preserves; the points must be closed), absolutelyMinimalOn (the gluing axiom of Chapter 1). No Lean theorem builds a Geometry from exactly the list of the text: an auditor should check this reduction. The compactness in (3) is a field in Lean, and a condition in the text; the text says that it follows from Theorem 4.5, which is in the scaffold (OQ-202)."
+  },
+  {
+   "statement": "def:cauchy-extension",
+   "note": "Causal.CBG.Dev, Dev.IsMorphism, Dev.IsUniversal. « Maximal » in the text is IsUniversal; thm:cbg (3) says that it is IsETTMaximal."
+  },
+  {
+   "statement": "def:common-part, thm:common-part",
+   "note": "IsCGHD asks that U is globally hyperbolic with a common Cauchy surface; by lem:convex this is « causally convex, contains S ». IsCGHD does not ask that f is injective; it is proved (IsCGHD.injOn)."
+  },
+  {
+   "statement": "def:restart",
+   "note": "restart_future and restart_past. Lean also lists as hypotheses that U and f(U) are globally hyperbolic with S and f(S) as Cauchy surfaces: they follow from lem:convex and lem:injective. Its conclusion « U' globally hyperbolic with Cauchy surface S » is « U' causally convex »."
+  },
+  {
+   "statement": "def:corresponding",
+   "note": "Lean uses neighbourhoods or cluster points (Corresponds, MapClusterPt); with countable bases these are the sequences of the text."
+  },
+  {
+   "statement": "lem:injective",
+   "note": "The proof of the text lifts a curve from its end; Lean minimises with a time function. Read it as new."
+  },
+  {
+   "statement": "lem:convex (1)",
+   "note": "The text assumes U globally hyperbolic, as Lean does; its proof does not use it."
+  },
+  {
+   "statement": "thm:pushout (2)",
+   "note": "The proof of the text (relations on one side of S) was written for the text; Lean has its own two-piece argument (Ppcm.lean)."
+  },
+  {
+   "statement": "thm:cbg (1)",
+   "note": "The text takes the limit of all the extensions. The Lean theorem cbg glues them all at once along the greatest common parts, the cocycle being mcghd_cocycle. The limit is also in Lean, for flat spacetimes with particles only: Causal.SingularCBG.CBG_of_hasOverExtensions."
+  },
+  {
+   "statement": "ex:vacuum",
+   "note": "vacuum_exists_isUniversal has the local uniqueness as a hypothesis, and vacuumLocalUniqueness proves it: the two names together are the text. No single Lean theorem was found with the hypothesis discharged."
+  },
+  {
+   "statement": "ex:double",
+   "note": "exists_not_t2Space_gluing is for flat spacetimes with particles, of dimension 3, and does not name the half-space; the half-space comes from t2Space_gluing_iff and minkowskiHalfSpace_isUniversal."
+  },
+  {
+   "statement": "ex:no-restart",
+   "note": "Only the last sentence is in Lean, for another metric, e^{2t^2}(-dt^2+dx^2): local uniqueness is false for all the smooth metrics in dimension 2. That the restart fails, and that there is no common extension, is proved by hand in the text; hence \\admitted beside \\lean. The metric of the text is flat for t <= 0."
+  }
+ ],
+ "zorn": "What Lean does: no Zorn for the greatest common part (a union), none for the maximal extension (a gluing). Zorn is used for a minimal element of a compact set (exists_minimal_of_isCompact, first corresponding point). The compactness of the slabs, a condition here, is itself proved with Zorn elsewhere (CompactSlabsBase).",
+ "lean_lacks": [
+  "The failure of the restart for the smooth metrics (ex:no-restart).",
+  "A constructor of Causal.CBG.Geometry from the shorter list of def:geometry.",
+  "Exercises ex:null, ex:symmetric, ex:complete (3): by hand. ex:cocycle is mcghd_cocycle; ex:complete (2) is in Lorentz.classDev_isUniversal_of_isGeodesicallyComplete."
+ ],
+ "doubts": [
+  "To be read closely, as they are not the Lean proofs: lem:injective (the lift), lem:reach-monotone (second case, points without chronological past), thm:pushout (2).",
+  "The sentence on the first proof (it takes a maximal element by Zorn's lemma) follows what Sbierski says of it; the article of 1969 was not read.",
+  "The sentence after def:restart (small hypersurfaces through p whose other points are in U) is an explanation, not proved here."
+ ],
+ "questions": [
+  "OQ-207",
+  "OQ-219 (its two parts)"
+ ]
+}
