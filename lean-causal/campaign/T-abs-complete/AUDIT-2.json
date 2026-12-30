@@ -1,0 +1,121 @@
+{
+ "target": "T-abs-complete",
+ "auditor_round": 2,
+ "kind": "second reading of the eight statements written by the auditor of round 1, and of his lists",
+ "date": "2026-12-30",
+ "verdict": "minor",
+ "verdict_note": "The eight statements are right, and say what their docstrings say. The lists of AUDIT-1 apply in order, each old string once, and the eight modules compile at their strict places, warnings as errors. One import is missing from the note on the scaffold, and one docstring is to be made exact.",
+ "read": {
+  "audit_1": "86e12a8f8e649160e58753cb319e0a7ef4d974142396be988369e43e5e5b8d84"
+ },
+ "statements": [
+  {
+   "name": "Causality.FutureComplete.isCausal",
+   "ok": true
+  },
+  {
+   "name": "Causality.PastComplete.exists_tendsto_of_Kplus",
+   "ok": true,
+   "note": "u ∈ K⁺(x_n) and x_{n+1} ≤ x_n give u ∈ K⁺(x_{n+1}), so J⁻(u) is a neighbourhood of x_{n+1}: the next term exists below u. Right. Local compactness serves for a distance only."
+  },
+  {
+   "name": "Causality.PastComplete.isClosed_le_of_Kplus",
+   "ok": true,
+   "note": "Hypotheses: density of K⁺(x) at x, K⁺ decreasing along ≤, an interior point of some J⁺(q), local limits. No chronology in the statement. With push-up and Z⁺ = M it gives isClosed_le back, whose statement has not changed (the hypothesis on Z⁺ has a name now, the same by definition)."
+  },
+  {
+   "name": "Causality.FutureComplete.isClosed_le_of_Kminus",
+   "ok": true,
+   "note": "The mirror: K⁻ increases along ≤, and x is in the interior of some J⁻(q). Right."
+  },
+  {
+   "name": "Causality.complete_tfae_sides",
+   "ok": true,
+   "note": "S is any set: off S each point is a limit of I⁻(x); on S, I⁻(x) = ∅, and K⁻(x) = J⁻(x) minus x if there is no time loop. The condition is asked under IsCausal, which the proof has from the completeness: right, and it is what the flat spacetimes give. Not vacuous on either side: S = ∅ compiled for a causality with chronological pasts, and for the static spacetimes over a proper geodesic space; S not empty at E₀."
+  },
+  {
+   "name": "Causality.SingularFlatAxioms.complete_tfae",
+   "ok": true,
+   "note": "Uses sing 0 only. The local limits are a hypothesis: they are not in the axioms."
+  },
+  {
+   "name": "SingularComplete.complete_tfae",
+   "ok": true,
+   "note": "Every Hausdorff, second countable E_{≥0}-manifold; connected is not asked. This is the statement for the chapter on particles."
+  },
+  {
+   "name": "SingularComplete.e0_instance",
+   "ok": true,
+   "note": "The hypotheses of the theorem at E₀, sing 0 not empty, complete. A true witness for the points without chronological past."
+  }
+ ],
+ "asymmetry": "We agree. READING-1, item 6: on the other side of time one takes u_k ∈ K⁻(w_k), which increase because K⁻(w_k) ⊂ K⁻(w_{k+1}), and w_k is in the interior of the future of u_k; what is needed is that x is a limit of K⁻(x) and that K⁻ is monotone, and both hold at a BTZ point, where K⁻(x) = J⁻(x) minus x. This is isClosed_le_of_Kminus with hD and hM, word for word, and complete_tfae_sides derives hD and hM from the strict Causal.CBG.SingularPast. My condition (R) is his (hZ', hI, hK), with S the set of the points whose chronological past is empty.",
+ "lists": {
+  "edits": "35, each old string found once, in order",
+  "moves": "5, no target exists already",
+  "new_files": "3",
+  "deletes": "1, exists",
+  "root_imports": "8, all present after the moves",
+  "build": "Causal.Complete, .Compact, .Closed, .Order, .Ideal, Causal.Model.Complete, Causal.Model.Comb, Causal.Remarks.Complete: compiled in /tmp, warningAsError, autoImplicit false; then the four files of GerochComplete as they are on disk, with edits2.",
+  "axioms": "propext, Classical.choice, Quot.sound for the eight statements"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "AUDIT-1.json, graduation_note; scaffold/CausalScaffold/GerochComplete/Static.lean:2",
+   "what": "Static.lean imports CausalScaffold.Complete.Order and is not in the note. After the split it needs Causal.Model.Complete, not Causal.Complete.Order.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "minor",
+   "where": "Causal/Complete/Closed.lean, complete_tfae_sides",
+   "what": "« As complete_tfae »: the hypothesis on small open sets is a weaker one.",
+   "fix": "edits2"
+  },
+  {
+   "severity": "note",
+   "where": "readme_row",
+   "what": "« layer 1 » is said of Causal.Complete.Order too, which reaches a model through Causal.ChainsOrder, as its docstring says. Nothing to change in the files."
+  }
+ ],
+ "edits2": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete.lean",
+   "old": "import CausalScaffold.Complete.Compact\n",
+   "new": "import Causal.Complete.Compact\n",
+   "why": "Of a1586a4156e1b7c15: agree the moment with him; without it his file does not build once the modules have moved."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "import CausalScaffold.Complete\n",
+   "new": "import Causal.Complete\n",
+   "why": "Of a1586a4156e1b7c15: agree the moment with him; without it his file does not build once the modules have moved."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Curves.lean",
+   "old": "`Causality.Complete` is in `CausalScaffold.Complete`.",
+   "new": "`Causality.Complete` is in `Causal.Complete`.",
+   "why": "Of a1586a4156e1b7c15: agree the moment with him; without it his file does not build once the modules have moved."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/GerochComplete/Static.lean",
+   "old": "import CausalScaffold.Complete.Order\n",
+   "new": "import Causal.Model.Complete\n",
+   "why": "NOT in AUDIT-1, whose note names the two other files only. Renaming to Causal.Complete.Order is not enough: staticCausality.complete and isClosed_setOf_le leave Order.lean with the split (six errors); Causal.Model.Complete has them. Compiled."
+  },
+  {
+   "file": "lean-causal/Causal/Complete/Closed.lean",
+   "old": "/-- **The four forms, with points which may have no chronological past.** As `complete_tfae`; moreover each\npoint off `S`",
+   "new": "/-- **The four forms, with points which may have no chronological past.** As `complete_tfae`, with the weaker\nhypothesis on local limits of (C) (`localLimits_of_isClosed`); moreover each\npoint off `S`",
+   "why": "The two theorems do not ask the same thing of small open sets: IsClosed in U × U there, limits related in M here. « As complete_tfae » hides it."
+  }
+ ],
+ "order": [
+  "the lists of AUDIT-1, in its order",
+  "edits2, the three files of GerochComplete at the same moment as the moves"
+ ],
+ "not_run": [
+  "lake build Causal in the hub",
+  "make -C lean-causal check"
+ ]
+}

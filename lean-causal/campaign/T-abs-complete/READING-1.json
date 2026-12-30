@@ -1,0 +1,176 @@
+{
+ "target": "T-abs-complete, T-abs-geroch-complete",
+ "kind": "second reading of NOTES.md, by hand",
+ "date": "2026-12-30",
+ "read": {
+  "NOTES.md": "f246584bdd72d51e052915ba2186ffc3d2d8d004ccdac6aa75c9dea833103c72"
+ },
+ "summary": "No item is wrong. 2, 3, 4 hold with fewer hypotheses. In 4, « locally closed » or « strongly causal » can be dropped if M has push-up and the usual limits (geometries, flat spacetimes with particles). 8 (a): NO, with a counter-example which satisfies every local hypothesis, and ≤ closed; the same space shows that DEC-21 does not give completeness without local compactness. 8 (c): yes, without local compactness, if M is strongly causal.",
+ "vocabulary": "« Z⁺ = M »: each x is a limit of points of I⁺(x). « Arcs »: causally arc-connected. (R): each x is a limit of points of I⁻(x), or I⁻(x) = ∅ and K⁻(x) = J⁻(x) minus x (condition (3) of def:geometry).",
+ "items": [
+  {
+   "n": 1,
+   "verdict": "right",
+   "note": "One side of time is enough."
+  },
+  {
+   "n": 2,
+   "verdict": "repaired: stronger",
+   "repair": "« Closed » is not needed, nor tarentin. In a Hausdorff space compact diamonds are closed. Let x_n decrease, q ≤ x_n. A cluster point x of the sequence is in J(q,x_m) for every m, since x_n is there for n ≥ m: so x ≤ x_m for every m. Then all the x_m are in J(x,x_0), which is closed, so another cluster point x' satisfies x ≤ x'. By symmetry and « no loop », x = x'. A sequence in the compact set J(q,x_0) with one cluster point converges. So: globally hyperbolic ⇒ complete, with no other hypothesis.",
+   "lean": "I compiled it (/tmp, standard axioms); CausalScaffold.Complete.Compact has it too (GloballyHyperbolic.complete)."
+  },
+  {
+   "n": 3,
+   "verdict": "right, and with less",
+   "note": "(a) « Strict » is not used: if x ≤ y ≤ x, x ≠ y, the periodic curve has no beginning, so T → -∞ along it, and T is constant on the loop: a contradiction. What is used of T: it does not decrease along ≤, and tends to ±∞ at the ends. Neither its continuity nor « open ». (b) Def. of a Cauchy time function speaks of curves on ℝ. The curve prolonged after its end may have a last point (M may have end points): then continue it by a constant on ℝ; it is still inextensible. (c) If the curve has a strict extension before its beginning, the new curve is continuous at the infimum of the image of the old one, and the x_n tend to its value there. One side: T → -∞ gives completeness towards the past.",
+   "used": "arcs, countable basis (extension of curves)"
+  },
+  {
+   "n": 4,
+   "verdict": "right; hypotheses to change",
+   "not_used": "TARENTIN is not used: the continuity of the volumes uses ≤ closed only; T is open by one causal curve through x (proof in 04-geroch.tex); x ≪ y ⇒ x ≠ y as there. (The Lean of gerochTime uses tarentin for « open »: isOpenMap_gerochTime; the proof has to be changed.)",
+   "locally_closed": "What is needed is: if c(t) → x and x ≤ c(t), then x ≤_V c(t) for t near the end, for every neighbourhood V. (The relations c(s) ≤_V c(t) are free: c is in V near its end.) Each of these is enough: (i) locally closed, as in the notes, that is for arbitrarily small V (one V at each point, or limits related only in M, would not be enough for this argument); (ii) M strongly causal, with arcs and ≤ closed; (iii) M locally compact, ≤ closed, arcs: strongly causal follows (stronglyCausal_of_isClosed_le), so NOTHING IS TO BE ASKED in the locally compact case; (iv) the lemma below: push-up, Z⁺ = M and (R), M regular (as a topological space, for instance metrizable). So for the geometries of Chapter 5 and for all the spacetimes of Part II both conditions can be dropped.",
+   "lemma": {
+    "statement": "Let M be regular, complete towards the past, with push-up and Z⁺ = M. For each x and each neighbourhood V of x there is q ≫ x with J(x,q) ⊂ V. (Neither closed, nor locally compact, nor tarentin.)",
+    "proof": "Take q_k ≫ x, q_k → x, q_{k+1} ≪ q_k (possible: x is a limit of points of the open set I⁺(x) ∩ I⁻(q_k)). Suppose J(x,q_k) ⊄ V for all k, and let F ⊂ V be a closed neighbourhood of x. Let z_k ∈ J(x,q_k) ∖ V. As z_k ≤ q_k ≪ q_{k-1} and z_k is a limit of I⁺(z_k), there is z'_k ∉ F with z_k ≪ z'_k ≪ q_{k-1}. By push-up x ≪ z'_k, so q_j ≪ z'_k for j large. We get a decreasing sequence z'_{k1} ≥ q_{k2 - 1} ≥ z'_{k2} ≥ q_{k3 - 1} ≥ …, bounded below by x. It converges; its limit is that of the q_k, which is x; but the z'_k are not in F. Contradiction.",
+    "use": "In 4, at the past end: x ≤ c(t) ≪ q for t near the end, so a causal curve from x to c(t) is in J(x,q) ⊂ V.",
+    "other_side": "At the future end, x is approached by c(t) ≤ x. If x is a limit of I⁻(x), it is the lemma with time reversed. If K⁻(x) = J⁻(x) minus x (a BTZ point): let z_k ∈ J(c(t_k),x) ∖ V; then z_k ∈ K⁻(x), so x is in the interior of J⁺(z_k), and c(t_j) ≥ z_k for j large. The increasing sequence c(t), z, c(t'), z', … is bounded by x and converges to x: contradiction. Here neither push-up nor « regular » is used."
+   },
+   "both_dropped_without_iv": "I have no proof without (i)-(iv), and no counter-example with all the hypotheses of the notes. Without tarentin and without measures there is one: a line A up to x; a line D from x; a line c above x with c(s) → x when s ↓ 0; disjoint arcs H_k, going at a distance ≥ 1, from points d_k → x of D to c(s_k), s_k → 0; ≪ empty. It is complete, ≤ is closed, there are arcs, no end point, x ≤ c(s) for all s; and c has no beginning, since x ≰_V c(s). So a hypothesis of this kind is needed in a general statement. (This space has no admissible measure: the points c(s_k), where two lines meet, forbid it.)",
+   "closed": "Not necessary (item 7 (b)), and not a consequence of completeness when M is not locally compact, even with every local hypothesis. Example: X = two points joined by arcs of length 1 + 1/n, n ≥ 1; ℝ × X. X is complete and separable, ≤_V is closed for small V, M is tarentin, with push-up, and complete; (-1,x) ≤ (s,w) for s > 0 and not for s = 0. The time t is a clock there. So « closed » is a hypothesis of the proof by volumes, not of the theorem one would like.",
+   "sides": "Complete towards the past gives T → -∞, towards the future T → +∞.",
+   "bookkeeping": "The limit x of c(t) exists for the curve, not only for one sequence: interlace two sequences (PastComplete.exists_tendsto_nhdsGT in the draft). The set of the common lower bounds of the c(-n) has positive measure because the J⁻(c(-n)) are closed and decrease, and μ₋ is finite."
+  },
+  {
+   "n": 5,
+   "verdict": "right",
+   "used": "locally compact, countable basis, arcs, ≤ closed, complete TOWARDS THE PAST only. So, ≤ being closed, each side of completeness gives the other.",
+   "simpler": "No lemma from the scaffold is needed. Let K_1 ⊂ Int K_2 ⊂ … be compact sets which cover M. If y ∈ P ∩ Int K_n, part 2 of the proof gives z ∈ P ∩ ∂K_n with z ≤ y. Choose n' > n with z ∈ Int K_n', and go on: the points are on ∂K_{n_j}, n_j → ∞, so they leave every compact set, and do not converge. They are bounded below by p. Or, as in the draft of Lean: P is closed under limits of decreasing sequences, so it has a minimal element, against part 2."
+  },
+  {
+   "n": 6,
+   "verdict": "right",
+   "w_k": "Exist as said. Part 1 uses, at a bad w, a compact N with w ∈ Int N ⊂ N ⊂ U, U good, arcs, and the last exit from N. The sequence must not converge: the lemma lem:stuck, with 𝒢 the compact subsets of good open sets. A proof without distances: let N_i be countably many good compact sets and C_i ⊂ N_i open sets which cover M with closure in Int N_i; from w ∈ C_i, i least, go to a bad point of ∂N_i. If the points converged to y ∈ C_j, one i ≤ j would be used infinitely often, y would be in the closure of C_i, inside Int N_i, and on ∂N_i. Or minimal bad points, as in the draft.",
+   "u_k": "Exist as said: w_{k+1} ≤ w_k ≪ u_k gives w_{k+1} ≪ u_k by push-up; w_{k+1} is in the open set I⁻(u_k) and is a limit of its I⁺. d(u_k,w_k) → 0 makes the two sequences converge together. x' ≤ a_n ≤ b_n ≪ u_k: right.",
+   "used": "complete towards the past only; push-up in the form w' ≤ w ≪ u ⇒ w' ≪ u; Z⁺ = M; of tarentin, only « x is in the interior of some J⁺(x') »; locally closed, which cannot be dropped (7 (b)); locally compact, which cannot be dropped (example in item 4, closed).",
+   "btz": "Right at BTZ points, on this side of time: Z⁺ = M there. The other side (complete towards the future ⇒ closed) is not the mirror, since I⁻ is empty at these points; it holds with (R): take u_k ∈ K⁻(w_k) close to w_k; K⁻(w_k) ⊂ K⁻(w_{k+1}) (lem:reach-monotone) makes them increase, and w_k is in the interior of the future of u_k. So for flat spacetimes with particles each side of completeness is equivalent to globally hyperbolic.",
+   "conclusion": "Complete ⇔ complete towards the past ⇔ globally hyperbolic, under: locally compact, arcs, tarentin, push-up, Z⁺ = M, locally closed. The direction ⇐ needs none of them (item 2). And with 3 and 4: ⇔ a (strict) Cauchy time function, if there are measures and no end point. This gives (ii) ⇒ (i) of the paper's theorem WITHOUT the files of OQ-202; only (iii) ⇒ (i) needs them."
+  },
+  {
+   "n": 7,
+   "verdict": "right",
+   "a": "Complete ⇔ X complete: along a bounded monotone sequence Σ d(x_n,x_{n+1}) is finite; conversely, from a Cauchy sequence take a subsequence with Σ d < ∞ and t_n = Σ_{m≥n} d(x_m,x_{m+1}); it is bounded below by (-Σ d, x_0). Diamonds: J((-r,x),(r,x)) contains {0} × the closed ball of radius r. X must be geodesic and separable; a Hilbert space is not needed. Hypotheses of 4: ≤ is closed, because d is continuous; locally closed and strongly causal by the open sets |t - t_0| + d(x,x_0) < η, which are causally convex; tarentin, push-up, no end point. Measure μ = f(t)dt ⊗ ν, f > 0 integrable, ν a probability with full support (Σ 2^{-n} δ_{x_n}, (x_n) dense, or a Gaussian measure). It is regular: a finite Borel measure on a complete separable metric space is. (1): K⁻(A) = I⁻(A) by push-up; if (t,x) is in the closure of I⁻(A) then (s,x) ∈ I⁻(A) for s < t, so each line ℝ × {x} meets ∂I⁻(A) in one point at most, and dt has no atoms: Fubini, for any ν. (2): I⁻(q) ∖ J⁻(p) is open and not empty, and μ has full support. So μ is admissible for both sides.",
+   "a_remark": "In this example t is already a clock. To show what the theorem gives, change the cones: speed bounded by a continuous function a(t,x) with 1/C ≤ a ≤ C on ℝ × H. It is complete; ≤ closed is then to be checked, limits of curves being no longer free.",
+   "b": "Complete: a monotone sequence for « equal or ≪ » is monotone for Minkowski's ≤. t is a strict clock. ≤ is not closed; ≤_V neither. Right."
+  },
+  {
+   "n": "8 (a)",
+   "verdict": "answered: NO",
+   "counterexample": {
+    "space": "Let J be countably many half-lines [0,∞[ glued at 0, called o, with the length distance (complete, separable, geodesic, not locally compact at o); a_n is the point at distance 1 on the n-th one. Let t_n = 1/n and δ_n = t_n - t_{n+1}. To ℝ × J, with speeds ≤ 1, add for each n a sheet R_n between the lines of a_{n+1} and of a_n, for t_{n+1} ≤ t ≤ t_n: R_n = {(t,z) : max(0, ℓ_n - (t_n - t)/2) ≤ z ≤ min(ℓ_n, (t - t_{n+1})/2)}, ℓ_n = δ_n/8, where (t,0) is glued to (t,a_{n+1}) and (t,ℓ_n) to (t,a_n). The sides of the sheets move at speed 1/2.",
+    "not_complete": "q = (-1,o) is before c_n = (t_n,a_n), since d(o,a_n) = 1. A path along R_n goes from c_{n+1} to c_n, because ℓ_n < δ_n. So (c_n) is decreasing, and bounded below by q. It has no limit: t_n → 0, and the a_n are at mutual distance 2 in J.",
+    "cauchy": "S = {t = 2}. The time t increases strictly along the curves which are not constant. Towards the future a curve of bounded time converges: it is 1-Lipschitz, near t < 0 it is in ℝ × J, which is complete, and for t ≥ ε > 0 only finitely many sheets occur. So an inextensible curve has t → +∞. Towards the past, t → -∞ or t → 0⁺. In both cases it meets {t = 2}, and once.",
+    "local": "Hausdorff, metrizable, separable; causally arc-connected; no end point; tarentin, push-up, each point a limit of its I⁺ and of its I⁻, strongly causal, ≤_V closed for V small: near each point the space is an open set of ℝ × J, or a sheet or two glued along a time-like half-line, with sides slower than light. An area on the sheets, and a length on J times dt, made finite, are admissible for both sides.",
+    "closed": "≤ is closed: if a_k ≤ b_k use sheets R_{n_k} with n_k → ∞, a_k → a = (t,x), b_k → b, then t + 1 + |x| ≤ 0, so a ≤ (0,a_n) for all n but one at most; and b is after a point (t_i,a_i), or t(b) ≥ 1 + |y|; in both cases a ≤ b. If the n_k are bounded, only finitely many sheets occur.",
+    "consequence": "A Cauchy surface, with every hypothesis of 4 but completeness: no clock (item 3). So without local compactness: complete ⇔ clock ⇒ Cauchy surface, and the last arrow has no converse. It is complete towards the future.",
+    "status": "By hand; to be read, and it would be a good Lean target if it enters the notes."
+   },
+   "why": "Below S only the decreasing sequences are free. In the locally compact case a hole which can be reached from above can be reached from the side, or from below; here not."
+  },
+  {
+   "n": "8 (b)",
+   "verdict": "answered, and in the draft of Lean (Complete/Order.lean)",
+   "forward": "Complete ⇒ DEC-21, if the J^±(x) are closed; countable basis; nothing else (no arcs, no local compactness). A part A of a chain with no greatest element has a cofinal increasing sequence: take a countable dense subset of A; if a ∈ A were after all of it, a would be after A, J⁻(a) being closed. The sequence converges to p, A ≤ p ≤ B, and p is in the maximal chain.",
+   "converse": "DEC-21 ⇒ complete, if M is locally compact, causal, with arcs and J^±(x) closed: put a causal curve through the x_n, and q, in a maximal chain; its lower part has a greatest element p; if the x_n do not tend to p, they cross the boundary of a compact neighbourhood of p, at points with a limit z ≥ p, z ≠ p, before all the x_n: z is in the chain, against the choice of p.",
+   "without_local_compactness": "The converse is false: the space of 8 (a) satisfies DEC-21. (The set of the common lower bounds of the c_n is {t + 1 + |x| ≤ 0} up to one line; increasing sequences converge in it, so every cut has a greatest or a least element.) A supremum is not a limit. The draft has another example, the comb, which is not tarentin; this one has all the local properties."
+  },
+  {
+   "n": "8 (c)",
+   "verdict": "right, with hypotheses",
+   "statement": "M with push-up, Z⁺ = M, J⁻(x) closed for all x, separable. If M is complete towards the past, every indecomposable future set F ⊂ J⁺(x) is an I⁺(y). Conversely, if this holds and M is strongly causal, M is complete towards the past. No local compactness.",
+   "proof": "⇒: F is the future of a sequence x_{n+1} ≪ x_n (separable), which is bounded by x and tends to y; y ≤ x_n; then F = I⁺(y) by push-up and openness. ⇐: let x_n decrease, q ≤ x_n; choose u_n ≫ x_n, u_{n+1} ≪ u_n, d(u_n,x_n) → 0 (push-up, Z⁺). The future of the u_n is indecomposable and is I⁺(y). For z ≫ y, z ≫ u_n for n large, and u_n ≫ y: so u_n ∈ J(y,z). By strong causality J(y,z) is small if z is close to y. So u_n → y, and x_n → y.",
+   "note": "The draft of Lean assumes locally compact, causal and J⁺ closed in place of strongly causal: both are good. For smooth spacetimes this is Theorem 2.1 of Minguzzi. One side of time gives one half: right."
+  }
+ ],
+ "references": {
+  "minguzzi": {
+   "ref": "E. Minguzzi, Global hyperbolicity meets order completeness, arXiv 2608.03476v3; Class. Quantum Grav. 43 (2026) 205022",
+   "spacetimes": "connected manifold (Hausdorff, second countable), C² metric, C^{1,1} enough; Finsler by Remark 1.3; « We did not investigate » Lorentzian metric spaces",
+   "statements": [
+    "Definition 1.1: future chronocomplete (x_n ≪ x_{n+1} ≪ x⁺ converges); causalcomplete with ≤.",
+    "Theorem 2.1: globally hyperbolic ⇔ no future-inextendible time-like curve γ with I⁻(γ) ⊂ I⁻(p) ⇔ the same for the past. No causality condition.",
+    "Theorem 2.2: globally hyperbolic ⇔ future (or past) chronocompleteness ⇔ future (or past) causalcompleteness. No closedness.",
+    "Theorem 1.2, 3.1, 3.2, 3.5: the same with suprema for K (closed directed or increasing), K antisymmetric.",
+    "Theorem 3.3 and Corollary 3.4: in a closed ordered space with compact diamonds a bounded directed set has a supremum, and converges to it."
+   ]
+  },
+  "ohanyan_salamo": {
+   "ref": "A. Ohanyan, M. Sálamo Candal, arXiv 2604.22538v2, Appendix A",
+   "statements": [
+    "Definition A.1: causally forward / backward complete.",
+    "Lemma A.2: chronological ⇔ causal completeness.",
+    "Lemma A.3: complete ⇒ causal (our item 1).",
+    "Theorem A.4: smooth spacetime, causal relation closed: globally hyperbolic ⇔ each of the four completenesses. They ask if « closed » can be removed; Minguzzi does it.",
+    "Remark A.5: also for Lorentzian pre-length spaces, causally closed, localisable, with a proper metric: compact diamonds ⇔ completeness."
+   ]
+  },
+  "martin_panangaden": {
+   "ref": "K. Martin, P. Panangaden, A domain of spacetime intervals in general relativity, Commun. Math. Phys. 267 (2006) 563-586, arXiv gr-qc/0407094 (opened)",
+   "statements": [
+    "Theorem 3.5: on a globally hyperbolic spacetime (M,≤) is a bicontinuous poset, whose interval topology is that of the manifold.",
+    "Theorem 4.1 of the arXiv version: a globally hyperbolic poset (bicontinuous, compact intervals) is locally compact Hausdorff, its order is closed, (iii) a directed set with an upper bound has a supremum, (iv) a filtered set with a lower bound has an infimum."
+   ],
+   "caution": "Minguzzi quotes it as Theorem 6.1 (iv) of the published version, which I have not seen. Quote « Theorem 4.1 of the arXiv version ». It gives suprema, and convergence for the interval topology; only « globally hyperbolic ⇒ complete »."
+  },
+  "burtscher_garcia": {
+   "ref": "A. Burtscher, L. García-Heveling, Time functions on Lorentzian length spaces, arXiv 2108.02693 (not in your list; to be cited)",
+   "statements": [
+    "Theorem 1.3: X a second countable Lorentzian length space with a PROPER metric: globally hyperbolic ⇔ a Cauchy set ⇔ a Cauchy time function. By averaged volumes.",
+    "Theorem 1.2: averaged volumes are time functions ⇔ causally continuous, X locally compact; they say that local compactness can be removed with a weaker causal continuity."
+   ]
+  },
+  "known_and_new": {
+   "known": "1 (A.3). 2 (Minguzzi, Introduction; A.4; with a closed order, Theorem 3.3). 5 for smooth metrics with ≤ closed (A.4), and for pre-length spaces (A.5). 6 for smooth metrics, without any hypothesis (Theorem 2.2): there « locally closed » is a theorem. 3 and 4 for locally compact spaces, with global hyperbolicity in place of completeness (Geroch; 2108.02693, Theorem 1.3). 8 (c) for smooth metrics (Theorem 2.1).",
+   "new_as_far_as_I_know": "2 with neither ≤ closed nor anything else. 5 and 6 for a relation given by axioms, with local hypotheses, BTZ points included. 3 and 4 without local compactness: complete ⇔ a clock. The lemma of item 4. The counter-example of 8 (a). I looked at the titles which arXiv gives for « globally hyperbolic » with « infinite-dimensional » or « Hilbert manifold », and for order completeness, and found nothing on this; it is not a survey.",
+   "say_in_the_notes": "« For smooth metrics, completeness is equivalent to global hyperbolicity: Minguzzi, Theorem 2.2; before, with ≤ closed, Ohanyan and Sálamo Candal, Theorem A.4; one direction is in Martin and Panangaden. »"
+  }
+ },
+ "chapters": {
+  "principle": "Completeness is structural: the ends of the clock, no loop, and the converse stand on it. Compact intervals are structural too, but later: Chapters 5, 6, 8 and 9 use compact sets (the first corresponding point, limits, J⁺(K) ∩ J⁻(K')). So « globally hyperbolic » keeps its word and its definition, and changes its place: it is what completeness becomes in a locally compact spacetime.",
+  "chapter_2": [
+   "1. Curves: unchanged.",
+   "2. RULED def:complete: every bounded monotone sequence converges. One line: it excludes time loops (def of « time loop » stays, in prose with this line). RULED def:tarentin, def:nontrivial, thm:hyp-local, def:convex: unchanged. def:hyperbolic leaves this section.",
+   "3. Inextensible curves: def:inextensible, thm:extend, unchanged. RULED thm:escape becomes: « Let M be causally arc-connected, without end point, ≤ closed near each point. M is complete if and only if no causal curve without beginning (end) is bounded below (above) by an event. » This is the form which Geroch uses, and it answers the question of the spine: a history neither comes back nor stops on the way. The present thm:escape (compact sets) becomes a corollary in section 5.",
+   "4. Cauchy surfaces: unchanged.",
+   "5. NEW section « Locally compact spacetimes »: RULED def:hyperbolic (no time loop, compact intervals); proposition: globally hyperbolic ⇒ complete, always; RULED theorem (Hopf-Rinow): locally compact, causally arc-connected, tarentin, push-up, each point a limit of its future, ≤ closed near each point: complete ⇔ complete towards the past ⇔ globally hyperbolic. Tool: the lemma on bad points (one lemma, which serves here and for the converse of Geroch; take it out of Chapter 4). Then thm:gh-consequences, and « no inextensible curve stays in a compact set » as its corollary.",
+   "Can it be removed? The Hopf-Rinow theorem: no, Chapters 5 to 9 would lose compactness, or completeness would be a second hypothesis beside the first. thm:hyp-local, def:convex: no change of rank.",
+   "Examples: ℝ × X (complete ⇔ X complete; globally hyperbolic ⇔ closed balls compact), for « why two words »; Minkowski space without the light moves here from Chapter 4 (complete, not globally hyperbolic: « closed near each point » is needed). The half-plane stays. The loop fan and the fork: globally hyperbolic, hence complete, not tarentin."
+  ],
+  "chapter_3": "thm:volume: hypothesis « ≤ closed » in place of « globally hyperbolic, tarentin ». Nothing else.",
+  "chapter_4": [
+   "1. def:cauchy-time; prop:levels (hypotheses: causally arc-connected, no end point; no time loop follows from « strict », and strongly causal is not used by the printed proof).",
+   "2. RULED thm:geroch: M causally arc-connected, without end point, ≤ closed, and closed near each point (or strongly causal), with admissible measures. M is complete if and only if it has a strict Cauchy time function; then T = log(…) is one, and its levels are Cauchy surfaces. No « tarentin », no « locally compact ». The direction « clock ⇒ complete » in five lines, by thm:extend; it needs arcs only.",
+   "3. COROLLARY: if M is as in Hopf-Rinow, « complete » can be read « globally hyperbolic ». This is the usual theorem, and the form which Chapters 5 to 10 quote.",
+   "4. The table: « compact intervals » disappears; « complete: a bounded curve has a limit »; « ≤ closed: the volumes are continuous, a limit of c(t) is before c(t) ».",
+   "5. thm:cauchy-closed, lem:chain: unchanged, still used by the splitting.",
+   "6. thm:geroch-converse: a Cauchy surface ⇒ complete, M locally compact, tarentin, ≤ closed near each point, no time loop. Rank: structural (Chapter 8 uses it), but no longer needed for « clock ⇒ globally hyperbolic »; so only this theorem and what is under it wait on OQ-202. « Moreover J⁻(q) ∩ J⁺(S) is compact » stays: Chapter 5 uses it.",
+   "7. thm:splitting: unchanged.",
+   "Examples: ℝ × H, H a Hilbert space (a clock, no compact interval): in Theorem Geroch, locally compact is not needed. The space of 8 (a) (a Cauchy surface, no clock): in the converse it is needed. If it is judged too long, one sentence and a reference to the campaign, not a half-example."
+  ],
+  "chapter_8": [
+   "thm:singular-geroch: « Let M be a flat spacetime with particles. The following are equivalent: complete; complete towards the past (or the future); globally hyperbolic; there is a strict Cauchy time function; there is a Cauchy surface. » The first four by Chapter 4 and thm:singular-local, without OQ-202; the last one is the present corollary, which keeps its mark « waits on OQ-202 », apart, so that the theorem is not held back by it. Then the splitting, for M globally hyperbolic.",
+   "thm:singular-local needs nothing new: (1), (2), (3), (4), (5) are the hypotheses of Hopf-Rinow.",
+   "The sentence « global hyperbolicity is the only hypothesis which is left » stays true with « completeness ». The word « globally hyperbolic » stays everywhere else in the chapter.",
+   "One sentence on BTZ lines: one side of time is enough, although the two sides are not alike at these lines."
+  ],
+  "words": "« Globally hyperbolic » keeps the meaning of the paper (DEC-376 rules nothing on theo:geroch): no time loop, compact intervals. « Complete » is for Chapters 2 and 4, and the theorems of Chapter 8. Do not write « hyperbolic » for complete. Say once that « complete » is not geodesic completeness: Minkowski space without a point is neither, but an open diamond of Minkowski space is complete and not geodesically complete. For cone fields (Chapter 6) nothing changes. The spine of Chapter 2 and that of Chapter 4 change their second line.",
+  "other_chapters": "5, 6, 7, 9, 10: only references to def:hyperbolic and thm:escape. Chapter 9: 8 (c) is a remark after prop:indecomposable (3): « complete towards the past ⇔ nothing is before an ideal point », and it can replace « if the intervals are compact » there."
+ },
+ "to_the_writers": "I have no tool to write to a1083aeba7abbc6f1 or a1586a4156e1b7c15: please pass on. No error found in the notes which would stop them. Useful to them: tarentin can go from 4 (prove that T is open with one curve); « strict » can go from 3; the exhaustion proof of 5, if the minimal-point proof of the draft gives trouble; the lemma of item 4, which removes LocalLimitsAt when push-up, Z⁺ = M and (R) hold; 8 (c) without local compactness, with strongly causal.",
+ "seen_in_lean": "I read the drafts Complete/{Compact,Closed,Ideal,Order}.lean and GerochComplete/Curves.lean as they were at this time, for the statements only: they agree with this reading.",
+ "not_checked": [
+  "the published version of Martin and Panangaden",
+  "the space of 8 (a) in Lean, and its admissible measure beyond the argument given",
+  "Chapters 5 to 10 line by line for the change of hypotheses"
+ ]
+}

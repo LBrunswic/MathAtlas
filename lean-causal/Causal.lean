@@ -237,6 +237,14 @@ import Causal.CurveComponents
 import Causal.DependenceDomain
 import Causal.ErsUniqueness
 import Causal.LocalHypotheses
+import Causal.Complete
+import Causal.Complete.Compact
+import Causal.Complete.Closed
+import Causal.Complete.Order
+import Causal.Complete.Ideal
+import Causal.Model.Complete
+import Causal.Model.Comb
+import Causal.Remarks.Complete
 import Causal.CauchyLevels
 import Causal.Retract
 import Causal.Model.NoSplitting
