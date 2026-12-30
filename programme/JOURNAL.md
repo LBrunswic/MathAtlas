@@ -2152,3 +2152,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - lectures/STYLE.md (from four of his courses), lectures/style/lectures.sty, tools/lecture.py (gate, with a fixture and tests), lectures/ett/PLAN.md (ten chapters; the open questions are asked where their mathematics is explained).
 - pilot: preamble and Chapter 1, 16 pages. Audit: no false statement, two false sentences of prose and fifteen smaller corrections, all applied; the proof of Proposition 1.10 for exponents below 1 was added after the audit and is still to be read by someone else. Corollary 1.9 has its parts in Lean and not its assembly.
 - asked of the author: the language (written in English) and the reader (second-year master, topology, no relativity), before the other chapters.
+
+## 2026-12-30 · in session with the author · lectures/, and the Lean it asked for
+- the author read the first 17 pages: the style is mostly right; asked for a hierarchy (can this point be removed? if not it is structural and comes first), a story (his three reasons: causal arguments apart from geometric ones, theorems which do not break, constructions and localisation), and less prose. Then: constructions also add points (branched coverings, BTZ-extensions, Penrose's boundary, completions).
+- the introduction and Chapter 1 rewritten on this; Chapters 2 to 10 written, each by one agent and audited by another (lectures/ett/audit/), then the whole read once (whole.json). No false theorem was found; false sentences of prose and a few missing steps were, all corrected. The state is in lectures/ett/PLAN.md.
+- Lean asked for by the text, each audited: Causal.Transport (one causality on quotients, (G,X)-manifolds, amalgams), LocalHypotheses, CurvesExtendOneEnd, CBG.ShortGeometry, Retract and CauchyLevels, Model.NoSplitting (a globally hyperbolic spacetime with a clock which does not split), IdealPoints (directed futures, same completion for a dense part, an obstruction); in lean-lorentz, QuasilinearFrontier.Component (developments of an abstract causal equation).
+- by hand only, read by two: the completion of a globally hyperbolic spacetime by its ideal points is a topological spacetime; which ideal points are BTZ-points; an automorphism of the causality of a part of E₀ exchanges the BTZ line and a line of past null infinity (lean-causal/campaign/T-abs-ideal-points/NOTES.md).
+- new question: OQ-225 (the example of l.1313–1316). OQ-202 has one more use.
+- closed statements: ett 108 of 136, the others unchanged
+- asked of the author: the questions are now in the notes for the author at the end of each chapter; OQ-202 first
+- next: the structure of the course (order of Part II, headings), Chapter 9 with the ideal points, then the hub gate and the push
