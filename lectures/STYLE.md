@@ -24,6 +24,10 @@ an *example*, and it goes after what it illustrates, or later. The definition of
   chapter, or as a goal of the course.
 * **The story** is told once, in the general introduction: the ambition, and the three reasons of the theory (separate the causal arguments
   from the geometric ones; theorems which are not brittle; constructions by gluing, hence localisation). Each chapter says in one sentence which of the three it serves.
+* **A definition is formal** (the author, 2026-12-30: « It leaves room for interpretation which is not acceptable for a core definition »). It says on which
+  objects it bears, and quantifies every variable; each symbol and each word in it is defined before, in a numbered definition, or is standard in topology; a map
+  has a source and a target; an equality or an equivalence replaces « preserves », « consists of », « is determined by », « in both directions », « near », « small ».
+  One notion per definition. What it means is said after it, in the prose. Test: could two readers write two different Lean definitions from it?
 * **Short.** One idea, one sentence. No sentence announces what the next one says. A remark is there only if a reader would go wrong without it.
 
 ## Sources read

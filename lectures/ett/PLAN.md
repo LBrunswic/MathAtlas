@@ -13,7 +13,7 @@ starts from it. A point is there because something later collapses without it (l
 | label | point | used by |
 |---|---|---|
 | `def:causality`, `def:spacetime` | two relations on each open set, four axioms | everything |
-| `def:vocabulary` | futures, induced causality, isomorphism, locally an isomorphism | everything |
+| `def:future`, `def:induced`, `def:isomorphism` | futures and pasts; induced and opposite causalities; isomorphisms and local isomorphisms | everything |
 | `thm:gluing`, `cor:transport` | causalities glue; they pass to coverings, quotients, (G,X)-manifolds, amalgams | 5, 6, 7 |
 | `def:pushup`, `thm:local` | the two relations together; it is local | 3, 5, 8 |
 Causal plainness is a tool (it is how push-up is recognised): no main theorem uses it in Lean. The author is asked to agree.

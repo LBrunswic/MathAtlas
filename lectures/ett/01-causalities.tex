@@ -12,16 +12,18 @@
 
 \begin{structural}
 \begin{definition}[Causality]\label{def:causality}
-Let $M$ be a topological space. A \defn{causality} on $M$ is the data, for each open set $U$ of $M$, of two relations $\leq_U$ and $\ll_U$ on $U$, such that for every open set $U$:
+Let $M$ be a topological space. A \defn{causality} $\mathscr C$ on $M$ is a family $(\leq_U,\ll_U)$, indexed by the open sets $U$ of $M$, where $\leq_U$ and $\ll_U$ are two binary relations on the set $U$, such that, for every open set $U$ of $M$:
 \begin{itemize}
-\item \textbf{(order)} $\leq_U$ is reflexive and transitive, $\ll_U$ is transitive, and $x\ll_Uy$ implies $x\leq_Uy$;
-\item \textbf{(openness)} for every $x\in U$, the sets $\{y:x\ll_Uy\}$ and $\{y:y\ll_Ux\}$ are open;
-\item \textbf{(monotonicity)} if $V\subset U$ is open, $x\leq_Vy$ implies $x\leq_Uy$, and $x\ll_Vy$ implies $x\ll_Uy$;
-\item \textbf{(gluing)} if $(O_i)_{i\in I}$ is a cover of $U$ by open sets, and if $x\leq_Uy$, there is a chain from $x$ to $y$ whose steps are of the form $z\leq_{U\cap O_i}z'$, with $i\in I$. The same holds for $\ll$.
+\item \textbf{(order)} $\leq_U$ is reflexive and transitive, $\ll_U$ is transitive, and for all $x,y\in U$, if $x\ll_Uy$ then $x\leq_Uy$;
+\item \textbf{(openness)} for every $x\in U$, the sets $\{y\in U:x\ll_Uy\}$ and $\{y\in U:y\ll_Ux\}$ are open;
+\item \textbf{(monotonicity)} for every open set $V\subset U$ and all $x,y\in V$, if $x\leq_Vy$ then $x\leq_Uy$, and if $x\ll_Vy$ then $x\ll_Uy$;
+\item \textbf{(gluing)} for every family $(O_i)_{i\in I}$ of open sets of $M$ with $U\subset\bigcup_{i\in I}O_i$, and all $x,y\in U$ with $x\leq_Uy$, there are an integer $N\geq1$, points $x_0,\dots,x_N$ of $U$ and indices $i_1,\dots,i_N\in I$ such that
+$$x_0=x,\qquad x_N=y\mean{and}x_{k-1}\leq_{U\cap O_{i_k}}x_k\quad\text{for }k=1,\dots,N;$$
+and the same holds with $\ll$ in place of $\leq$, in the hypothesis and in the conclusion.
 \end{itemize}
 \end{definition}
 \begin{definition}[Topological spacetime]\label{def:spacetime}
-A \defn{topological spacetime} is a Hausdorff space with a countable basis of open sets, endowed with a causality.
+A \defn{topological spacetime} is a pair $(M,\mathscr C)$, where $M$ is a Hausdorff topological space with a countable basis of open sets, and $\mathscr C$ is a causality on $M$. We often write $M$ for $(M,\mathscr C)$.
 \end{definition}
 \end{structural}
 
@@ -31,20 +33,36 @@ not asked to be reflexive, and usually is not.
 \emph{The fourth axiom makes the theory local}: with the other axioms, it says that the relations of $U$ are exactly the chains of relations of the $U\cap O_i$, however fine the cover.\footnote{To an open set $U$ is associated the set $U$ with its two relations. The axiom says that this functor sends a
 union of open sets to the colimit of the pieces, in the category of sets with two such relations: a causality is a cosheaf.}
 
+We call \emph{chain} from $x$ to $y$ the points $x_0,\dots,x_N$ of the fourth axiom, and \emph{steps} the relations between $x_{k-1}$ and $x_k$.
+
 \begin{structural}
-\begin{definition}[Vocabulary]\label{def:vocabulary}
-Let $M$ have a causality.
+\begin{definition}[Futures and pasts]\label{def:future}
+Let $\mathscr C=(\leq_U,\ll_U)$ be a causality on $M$, let $U$ be an open set of $M$, and $A\subset U$. The \defn[future!causal]{causal future}, the \defn[future!chronological]{chronological future}, the \defn[past!causal]{causal past} and the \defn[past!chronological]{chronological past} of $A$ in $U$ are
+$$\begin{aligned}
+\Jp U(A)&=\{y\in U:\exists\,x\in A,\ x\leq_Uy\},&\qquad\Ip U(A)&=\{y\in U:\exists\,x\in A,\ x\ll_Uy\},\\
+\Jm U(A)&=\{y\in U:\exists\,x\in A,\ y\leq_Ux\},&\Ii U(A)&=\{y\in U:\exists\,x\in A,\ y\ll_Ux\}.
+\end{aligned}$$
+For $x\in U$ we write $\Jp U(x)$ for $\Jp U(\{x\})$, and in the same way for the three others. For $U=M$ we write $\leq$, $\ll$, $\Jp{}$, $\Ip{}$, $\Jm{}$, $\Ii{}$ for $\leq_M$, $\ll_M$, $\Jp M$, $\Ip M$, $\Jm M$, $\Ii M$.
+\end{definition}
+\begin{definition}[Induced causality, opposite causality]\label{def:induced}
+Let $\mathscr C=(\leq_U,\ll_U)$ be a causality on $M$.
 \begin{assertions}
-\item The \defn[future!causal]{causal future} and the \defn[future!chronological]{chronological future} of a subset $A$ of an open set $U$ are
-$$\Jp U(A)=\{y\in U:\exists\,x\in A,\ x\leq_Uy\},\qquad \Ip U(A)=\{y\in U:\exists\,x\in A,\ x\ll_Uy\}.$$
-The \defn[past]{pasts} $\Jm U(A)$ and $\Ii U(A)$ are those of the opposite relations. We omit $U$ when $U=M$.
-\item The causality \emph{induced} on an open set $W$ consists of the relations of the open sets contained in $W$.
-\item An \defn[isomorphism of causalities]{isomorphism} is a homeomorphism which preserves the relations of all open sets, in both directions. A map is \emph{locally an isomorphism} if each point has an open neighbourhood on which it is an isomorphism onto an open set.
+\item Let $W$ be an open set of $M$. The causality \defn[causality!induced]{induced} by $\mathscr C$ on $W$ is the family $\mathscr C_{|W}=(\leq_V,\ll_V)$ indexed by the open sets $V$ of $W$, that is, by the open sets $V$ of $M$ with $V\subset W$.
+\item The \defn[causality!opposite]{opposite} causality of $\mathscr C$ is the family $(\leq^{op}_U,\ll^{op}_U)$ indexed by the open sets $U$ of $M$, where, for all $x,y\in U$, $x\leq^{op}_Uy$ if and only if $y\leq_Ux$, and $x\ll^{op}_Uy$ if and only if $y\ll_Ux$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Isomorphisms]\label{def:isomorphism}
+Let $(\leq_U,\ll_U)$ be a causality on $M$, and $(\leq'_{U'},\ll'_{U'})$ a causality on a topological space $M'$.
+\begin{assertions}
+\item An \defn[isomorphism of causalities]{isomorphism} from $M$ to $M'$ is a homeomorphism $f:M\to M'$ such that, for every open set $U$ of $M$ and all $x,y\in U$,
+$$x\leq_Uy\iff f(x)\leq'_{f(U)}f(y)\mean{and}x\ll_Uy\iff f(x)\ll'_{f(U)}f(y).$$
+\item A \defn[isomorphism of causalities!local]{local isomorphism} from $M$ to $M'$ is a map $f:M\to M'$ such that each point of $M$ has an open neighbourhood $V$ for which $f(V)$ is an open set of $M'$, and the map $V\to f(V)$, $x\mapsto f(x)$, is an isomorphism, for the causalities induced on $V$ and on $f(V)$.
 \end{assertions}
 \end{definition}
 \end{structural}
 
-The set $\Ip U(A)$ is open, and contained in $\Jp U(A)$. The opposite relations form a causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the two.
+The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the
+two. The set $\Ip U(A)$ is open, as the union of the sets $\Ip U(x)$, $x\in A$, and it is contained in $\Jp U(A)$.
 
 \subsection{Gluing}\label{sec:gluing}
 
@@ -76,9 +94,9 @@ $x\leq^j_Uy$. The same holds for $\ll$.
 \begin{structural}
 \begin{corollary}[Transport]\label{cor:transport}\lean{Causal.existsUnique_gluedCausality_localIsomorphism, Causal.existsUnique_causality_quotient, Causal.existsUnique_causality_GX_atlas, Causal.Gluing.existsUnique_isGluingCausality}
 \begin{assertions}
-\item \emph{(Coverings)} Let $\varphi:N\to M$ be a local homeomorphism, and let $M$ have a causality. There is one and only one causality on $N$ for which $\varphi$ is locally an isomorphism.
+\item \emph{(Coverings)} Let $\varphi:N\to M$ be a local homeomorphism, and let $M$ have a causality. There is one and only one causality on $N$ for which $\varphi$ is a local isomorphism.
 \item \emph{(Quotients)} Let $N$ have a causality, and let $\Gamma$ be a group acting on $N$ by isomorphisms, such that each point of $N$ has an open neighbourhood $O$ with $\gamma O\cap O=\varnothing$ for all $\gamma\neq1$. There is one and only one causality on $\Gamma\backslash N$ for which the
-projection is locally an isomorphism. (The quotient may fail to be Hausdorff.)
+projection is a local isomorphism. (The quotient may fail to be Hausdorff.)
 \item \emph{($(G,X)$-manifolds)} Let $X$ have a causality, and let the group $G$ act on $X$ by isomorphisms. Let $M$ be a \defn[manifold!(G,X)@$(G,X)$-]{$(G,X)$-manifold}: a topological space with an atlas of homeomorphisms from open sets of $M$ onto open sets of $X$, whose changes of charts coincide near each point with
 an element of $G$. There is one and only one causality on $M$ for which the charts are isomorphisms onto their images.
 \item \emph{(Amalgams)} Let $M_1$ and $M_2$ have causalities, and let $f$ be an isomorphism from an open set of $M_1$ onto an open set of $M_2$. On the space obtained by identifying $x$ with $f(x)$, there is one and only one causality which induces those of $M_1$ and $M_2$. (It may fail to be Hausdorff.)
@@ -231,7 +249,7 @@ gives a causality.
 
 (2) We have $-1\leq_U1$. Let us cover $U$ by $]-\infty,0[$ and $]0,+\infty[$: a step does not change sign, so there is no chain from $-1$ to $1$. If gluing was asked for $M$ only, an open set of a spacetime would not always be a spacetime.
 
-\solution{ex:loop} Let $x$ and $y$ be the images of $p$ and $q$. For $N$ large, $p\ll q+(N,0)$ in $\Mink1$. Cut this relation into steps in small open sets: their images are relations of $M$, so $x\ll y$. As $M$ is locally isomorphic to $\Mink1$, it is causally plain by Proposition \ref{prop:plain-pushup}.
+\solution{ex:loop} Let $x$ and $y$ be the images of $p$ and $q$. For $N$ large, $p\ll q+(N,0)$ in $\Mink1$. Cut this relation into steps in small open sets: their images are relations of $M$, so $x\ll y$. As the projection is a local isomorphism, $M$ is causally plain by Proposition \ref{prop:plain-pushup}.
 
 \solution{ex:nopast} (1) If $y\leq x$ and $z\ll y$, push-up gives $z\ll x$. If $x\notin S$, there is $z\ll x$, and $\Ip{}(z)$ is an open neighbourhood of $x$ which does not meet $S$. (2) $\Int\Jm{}(x)\subset\overline{\Ii{}(x)}=\varnothing$.
 
