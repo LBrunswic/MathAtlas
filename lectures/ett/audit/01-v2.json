@@ -1,0 +1,525 @@
+{
+ "chapters": [
+  "lectures/ett/00-introduction.tex",
+  "lectures/ett/01-causalities.tex",
+  "lectures/ett/PLAN.md"
+ ],
+ "auditor_round": "v2",
+ "verdict": "minor for Chapter 1, major for the introduction",
+ "verdict_note": "The mathematics of Chapter 1 is right: every statement, proof, example, exercise and solution was done again. The introduction has four false claims (the volume in the theorem of Geroch; the waves, twice; BTZ lines « at the end ») and the bibliography a wrong arXiv number. Corollary 1.5 (2) and (3) are not yet strict Lean as printed.",
+ "mathematics": {
+  "thm:gluing": "Right, all five steps. The cover by the empty set, chains of one step, U inside one O_j: checked.",
+  "cor:transport": "Right in the three cases. Needed: nothing on N, Γ, the quotient, nor connected overlaps, since the causalities have to agree near each point only. Not Hausdorff in general. (1) uniqueness: two such causalities are induced by φ on a common small open set. (3) G acting by isomorphisms is what is used, not arcs.",
+  "lem:interpolation": "Right; the chain has at least two steps since its first one does not end at z.",
+  "prop:plain-pushup": "Right.",
+  "thm:local": "Right, both; closed points are used in (1), and cannot be dropped in (2) (a space with five points, scaffold Transport/PlainNotLocal.lean).",
+  "plainness in words": "« what can be reached at the speed of light, and not slower, has no interior » is equivalent to the definition, all U and A being allowed.",
+  "examples": "ex:mink, ex:lines, ex:bubble right. ex:galileo right for n = 1 (errors).",
+  "exercises": "E.1 to E.5 right, with their solutions.",
+  "footnote on cosheaves": "Right.",
+  "references": "Abstracts read on arXiv for Ros, Sma, Has, ERS, CG, GKSS, Sam, BS, Min, BBS1, Min2, GO, FHS1, FHS2, Bru2. GKSS: the chronological futures which may be not open are those defined with Lipschitz curves; the sentence is right."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "major",
+   "old": "One is about the order: the volume of the past of an event increases along every\ncausal curve, and tends to $0$ or to its maximum at the ends.",
+   "new": "One is about the order: along every causal curve, the volume of the past of an event increases and that of its future decreases; the first tends to $0$ if the curve goes to the past without end, the second if it goes to the future without end.",
+   "why": "False as written. The volume of the past need not tend to its maximum at the future end: in the Minkowski plane, along a light-like line the pasts fill a half-plane only. This is why Geroch's clock uses the two volumes, log(vol past / vol future) (Causal/Geroch.lean, gerochTime)."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "But they are stated, and proved, for smooth metrics.",
+   "new": "But they were first stated, and proved, for smooth metrics.",
+   "why": "The next page says that they have been proved again for cones, continuous metrics, conformally flat spacetimes."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "The theorems are proved from the axioms and from a few properties which can be checked in small open sets.",
+   "new": "The theorems are proved from the axioms, from global hypotheses, as the absence of time loops, and from a few properties which can be checked in small open sets.",
+   "why": "Causality and the compactness of the intervals are not local; Chapter 1 says so in its caution."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "A theorem on smooth metrics says nothing when the metric is slightly less than smooth. This happens in at least four directions.",
+   "new": "A theorem on smooth metrics says nothing when the hypothesis is slightly changed. This happens in at least four directions; Part II treats the last three.",
+   "why": "The first and the fourth directions are not a lack of smoothness. And no chapter treats conformal or projective spacetimes: the reader must not wait for them."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "Conformally flat spacetimes have maximal extensions \\cite{Ros,Sma}, and\nrich groups of symmetries \\cite{Has}, without a preferred metric.",
+   "new": "Globally hyperbolic conformally flat spacetimes have maximal extensions \\cite{Ros,Sma}, and groups act on the Einstein universe \\cite{Has}, without a preferred metric.",
+   "why": "Attribution. Rossi and Smaï assume globally hyperbolic. Hassani describes the orbits of one action of PSL(2,R) on the Einstein universe of dimension 3; it says nothing of « rich groups of symmetries » of conformally flat spacetimes. (Abstracts read.)"
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "some of the lines have a causal past and no\nchronological past.",
+   "new": "the points of some of these lines have a causal past and no chronological past.",
+   "why": "It is said of the points, not of the lines."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "and global hyperbolicity has to be defined again \\cite{Sam}.",
+   "new": "and the equivalent forms of global hyperbolicity have to be proved again \\cite{Sam}.",
+   "why": "The abstract says the contrary of « defined again »: the definition by compact diamonds is extended and keeps all its equivalences."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "major",
+   "old": "\\item \\emph{No Lorentzian metric at all.} Clocks exist for fields of cones \\cite{FS,BS,Min}. For a non-linear hyperbolic equation, information propagates along cones which depend on the solution: two solutions with the same initial\ndata give two causalities on the same open set, and it is their comparison which decides whether they agree \\cite{ERS}.",
+   "new": "\\item \\emph{Other cones.} Clocks exist for fields of cones \\cite{FS,BS,Min}. For a non-linear wave equation, information propagates along cones which depend on the solution. Each solution has its own causality, and it is the comparison with a fixed one, independent of the solution, which tells whether two solutions\nwith the same initial data agree \\cite{ERS}.",
+   "why": "Two errors. The equations of ERS have a Lorentzian metric, g(u,du). And ERS do not compare the two solutions with each other: they compare each with a fixed causality (a vector field time-like for all solutions, or the Minkowski metric). In Lean too: Causal.Causality.ers_lemma_4_70 (Cτ), ers_lemma_4_72 (Cm)."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "In these works the classical theorems are proved again, one geometry after the other, and a large part of each proof is the same causal argument. Here it is given once.",
+   "new": "In many of these works the classical theorems are proved again, and a large part of the proof is the same causal argument. Here it is given once.",
+   "why": "« In these works » is false of [tHo] and [Has] at least."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "each event is inside small intervals; causal relations are given by curves; a measure for which boundaries of pasts are negligible\\\\[3pt]",
+   "new": "each event is inside small intervals, and is neither the first nor the last of its past and future; causal relations are given by curves; a measure for which boundaries of pasts are negligible\\\\[3pt]",
+   "why": "Two hypotheses of the theorem were missing in the table: J^±(p) ≠ {p} (Causal.Causality.geroch_i_imp_ii, hJm and hJp). The proof uses it to have positive volumes and to continue a curve beyond a limit point."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "Largest Cauchy extension & no time loop, compact intervals & isomorphisms are determined by their values on an open set; an extension can be continued at a boundary point\\\\[3pt]",
+   "new": "Largest Cauchy extension & no time loop, compact intervals, a Cauchy surface & push-up and the local properties of Chapters 2 and 3; isomorphisms are determined by their values on an open set; an extension can be continued at a boundary point\\\\[3pt]",
+   "why": "In Lean the theorem asks a Cauchy surface (cbg) and the facts A2 of Causal.CBG.Geometry: arcs, tarentin, push-up, density of K^-, a time function, compact slabs, besides rigidity and the restart."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "major",
+   "old": "Two solutions of a wave equation agree & the initial surface determines each of them & the propagation of one is slower than that of the other, so that their common domain is connected\\\\",
+   "new": "Two solutions of a wave equation agree & the initial surface is a Cauchy surface for each of them & each is determined near the initial surface; and every solution propagates faster than a fixed causality, or every solution propagates slower than a fixed one, for which the initial surface is a Cauchy surface of one of the two domains too: so their common domain is connected\\\\",
+   "why": "The heart of [ERS] is that « slower » is not enough: subluminal equations can have several maximal developments with the same data, superluminal ones have only one. The table suggested the opposite. Lemma 4.70: every solution faster than a fixed field T. Lemma 4.72: solutions slower than m, and one of the two globally hyperbolic for m as well."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "An open set\nof a space $M$ is an open set \\emph{of $M$}; a cover of $U$ is a family of open sets of $M$ whose union contains $U$.",
+   "new": "A cover of an open set $U$ of $M$ is a family of open sets of $M$ whose union contains $U$.",
+   "why": "The first half says nothing."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "major",
+   "old": "The numbered statements are proved in the proof assistant Lean.",
+   "new": "The theorems, propositions, lemmas and corollaries are proved in the proof assistant Lean.",
+   "why": "The examples are numbered too, and their \\lean names do not cover all their sentences (Galileo for n ≥ 2 by the bell, « both locally Lipschitz and … »). And it is not true today of Corollary 1.5 as printed: assertion (2) has no strict Lean, and the name given for (3), existsUnique_gluedCausality_GX, asks X causally arc-connected. The target T-abs-transport-of-causality has both, without sorry, in the scaffold (existsUnique_causality_quotient, existsUnique_causality_GX_atlas): do not print before it is strict, and change the names in \\lean then."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "major",
+   "old": "A BTZ-extension adds lines at the end of a spacetime, as one adds the cusps to a hyperbolic surface \\cite{Bru,Bru3}.",
+   "new": "A BTZ-extension adds lines at the beginning of a spacetime, as one adds the cusps to a hyperbolic surface \\cite{Bru,Bru3}.",
+   "why": "The added points have an empty chronological past: they are on the past side, and curves reach them backwards in time (Reg(E_0) and its line). « At the end » says the opposite of Chapters 7 and 9."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "severity": "minor",
+   "old": "the completions of the order in the manner of Dedekind \\cite{Min2,GO}, add a boundary to a spacetime which has none.",
+   "new": "the directed completion of the order, in the manner of Dedekind \\cite{GO}, add a boundary to a spacetime which has none.\\footnote{A smooth spacetime is globally hyperbolic if and only if its order is already complete, in a suitable sense \\cite{Min2}.}",
+   "why": "Attribution. Minguzzi adds no boundary: he proves that order completeness is equivalent to global hyperbolicity in smooth Lorentzian geometry (abstract). Gigli and his co-authors study the directed completion and compare it with that of Geroch, Kronheimer and Penrose."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "\\item Causalities can be glued (Theorem \\ref{thm:gluing}). Hence coverings, quotients, and the manifolds modelled on a homogeneous space have one, and only one (Corollary \\ref{cor:transport}).",
+   "new": "\\item Causalities can be glued (Theorem \\ref{thm:gluing}). Hence they pass, in one way only, to coverings, quotients, and manifolds modelled on a space with a group of isomorphisms (Corollary \\ref{cor:transport}).",
+   "why": "« have one, and only one » is false: a covering has many causalities, one of them compatible with the projection. The model need not be homogeneous."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "An \\defn[isomorphism of causalities]{isomorphism} is a homeomorphism which preserves the relations of all the open sets, in both directions.",
+   "new": "An \\defn[isomorphism of causalities]{isomorphism} is a homeomorphism which preserves the relations of all the open sets, in both directions. A map $\\varphi:N\\to M$ is \\emph{locally an isomorphism} if each point of $N$ has an open neighbourhood $O$ such that $\\varphi$ is an isomorphism from $O$ onto an open set of $M$, for the induced causalities.",
+   "why": "« locally an isomorphism » is used three times in the structural Corollary 1.5 and was never defined."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "projection is locally an isomorphism.",
+   "new": "projection is locally an isomorphism. (The quotient may fail to be Hausdorff.)",
+   "why": "Nothing is needed on N, Γ or the overlaps for the causality; but the hypothesis does not make Γ\\N a topological spacetime. Example, by hand: the powers of a boost acting on Mink 1 without the origin have such neighbourhoods O, and the images of (1,1) and of (1,-1) are not separated. A reader takes Γ\\N for a spacetime."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "\\item \\emph{(Locally homogeneous spaces)} Let $X$ have a causality,",
+   "new": "\\item \\emph{($(G,X)$-manifolds)} Let $X$ have a causality,",
+   "why": "G is not asked transitive on X, and in the course it is not: E_0 and E_α have points of two kinds."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "by $\\varphi$ in (1), by a section of the projection in (2), by a chart in (3).",
+   "new": "by $\\varphi$ in (1), by a local section of the projection in (2), by a chart in (3).",
+   "why": "A section exists over π(O) only."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "by an element of $\\Gamma$ in (2), by an element of $G$ in (3). This is an isomorphism,",
+   "new": "by an element of $\\Gamma$ in (2), as the projection is injective on $O$, by an element of $G$ in (3). This is an isomorphism,",
+   "why": "The one step to justify. Two local sections s, s' with s'(y) = γ s(y) at one point y satisfy s' = γ s near y because the projection is injective on a neighbourhood of s'(y). It is near the point only, and Proposition 1.3 asks no more: no connected overlap is needed."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "Both hold for smooth metrics, and are often used without being mentioned. We do not take them as axioms, because",
+   "new": "Both hold for smooth metrics. We do not take them as axioms, because",
+   "why": "The second claim has no source; push-up is a named lemma in the literature."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "Let us remove a bell from the plane, as in the figure:",
+   "new": "For $n=1$, let us remove a bell from the plane, as in the figure, and let $q$ be above it:",
+   "why": "The statement is for n ≥ 1, the argument for n = 1 (for n ≥ 2, use the first coordinate of the position); q was not placed."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "along which $t$ is strictly increasing. This is a causality,",
+   "new": "along which $t$ is strictly increasing, and $p\\leq_Uq$ if $p=q$ or $p\\ll_Uq$. This is a causality,",
+   "why": "≤ was not defined for the corrected relations."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "by the curve $u=\\bigl((1-\\alpha)(x-x_0)\\bigr)^{1/(1-\\alpha)}$. So light starting from the origin reaches every point of the open set $B$ of\nthe figure:",
+   "new": "by the curve $u=\\bigl((1-\\alpha)(x-x_0)\\bigr)^{1/(1-\\alpha)}$, $x\\geq x_0$. So light starting from the origin reaches every point of the open set $B$ between the axis $u=0$ and the curve which leaves it at $x_0=0$\n(see the figure, for $\\alpha=\\frac12$):",
+   "why": "B was defined by the figure only, which is drawn for one α and in a scaled ordinate; the formula has no meaning for x < x_0."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "severity": "minor",
+   "old": "What fails is that the point is not a limit of its chronological past.",
+   "new": "What fails is another property: the point is a limit of points of its chronological past.",
+   "why": "« What fails is that p is not a limit » says that p is a limit. The same correction was asked in audit/01b.json."
+  },
+  {
+   "file": "lectures/ett/99-back.tex",
+   "severity": "major",
+   "old": "\\href{https://arxiv.org/abs/1110.0400}{arXiv:1110.0400}",
+   "new": "\\href{https://arxiv.org/abs/1111.0400}{arXiv:1111.0400}",
+   "why": "Wrong number: 1110.0400 is a paper on Jordan-Banach algebras; Chruściel and Grant is 1111.0400 (both checked on arXiv). The same wrong number is in lean-lorentz/Lorentz/{CausalBubble,MetricCone,CausalBubble/Metric}.lean."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "No proof rests on an example, and no structural statement either. Two structural points are missing from the ruled passages, and one ruled notion does not pass the author's test.",
+  "missing": [
+   {
+    "what": "The vocabulary of the ruled statements",
+    "why": "« Reading only the ruled passages must give the whole theory » is false today. J^±_U, I^±_U (used in Definition 1.7), « induced causality » (Theorem 1.4), « isomorphism », « locally an isomorphism », « (G,X)-manifold » (Corollary 1.5) are defined in unruled prose.",
+    "text": "\\begin{structural}\\begin{definition}[Vocabulary]\\label{def:vocabulary} Let $M$ have a causality. (1) $\\Jp U(A)=\\{y\\in U:\\exists\\,x\\in A,\\ x\\leq_Uy\\}$ and $\\Ip U(A)=\\{y\\in U:\\exists\\,x\\in A,\\ x\\ll_Uy\\}$ are the causal and the chronological future of $A\\subset U$; the pasts $\\Jm U(A)$, $\\Ii U(A)$ are those of the opposite relations. (2) The causality \\emph{induced} on an open set $W$ consists of the relations of the open sets contained in $W$. (3) An \\emph{isomorphism} is a homeomorphism which preserves the relations of all open sets, in both directions; a map is \\emph{locally an isomorphism} if each point has an open neighbourhood on which it is an isomorphism onto an open set.\\end{definition}\\end{structural} The definition of a $(G,X)$-manifold goes into the statement of Corollary 1.5 (3)."
+   },
+   {
+    "what": "Amalgams: two spacetimes glued along an open part",
+    "why": "It is one of the three constructions of the introduction (« putting two spacetimes together along a common part ») and Chapter 5 stands on it (thm:pushout). Corollary 1.5 does not contain it. The proof is one line: the two spaces are open in the result, and Theorem 1.4 applies.",
+    "text": "\\item \\emph{(Amalgams)} Let $M_1$, $M_2$ have causalities, and let $f$ be an isomorphism from an open set of $M_1$ onto an open set of $M_2$. On the space obtained by identifying $x$ with $f(x)$ there is one and only one causality which induces those of $M_1$ and $M_2$. (It may fail to be Hausdorff.)",
+    "lean": "existence: Causal.Gluing.exists_isGluingCausality_iff (Causal/PushoutCausal.lean); uniqueness: Causal.eq_of_agreeOn_locally"
+   }
+  ],
+  "each_ruled_passage": [
+   {
+    "point": "def:causality",
+    "structural": true
+   },
+   {
+    "point": "def:spacetime",
+    "structural": true,
+    "note": "What later rests on it: curves extend to inextensible ones (Causality.curvesExtend_of_t1_secondCountable, Chapter 2), and a measure is a countable sum of local ones (exists_admissiblePast_of_local, Lindelöf). lecture.toml names the volumes only."
+   },
+   {
+    "point": "thm:gluing, cor:transport",
+    "structural": true
+   },
+   {
+    "point": "def:pushup, thm:local (1)",
+    "structural": true,
+    "note": "Push-up is asked by the geometry of Chapter 5 (field pushUp), by CausalFlow.lean, and gives K^- = I^- (PushUp.Kminus_eq_Iminus) in Chapter 3."
+   },
+   {
+    "point": "def:plain, thm:local (2)",
+    "structural": "doubtful",
+    "note": "« Can this point be removed? » In the Lean, yes: Geroch.lean, Measure.lean, MeasureLocal.lean, CausalFlow.lean, GlobalHyperbolicity.lean, SingularGeroch.lean, BTZCauchyMaximal.lean and the whole of CBG/ never use CausallyPlain. Where the paper uses it, K^- = I^- at a limit of the chronological past, push-up is enough. Its real use is as a criterion which can be read on the topology and implies push-up. By the author's test it is a tool: unrule Definition 1.7 and Theorem 1.10 (2), or keep them and say in one sentence what is lost without them. The author has to say, since plainness is a notion of his paper."
+   },
+   {
+    "point": "prop:local-determined",
+    "structural": false,
+    "note": "Rightly a tool: its content is the uniqueness in Theorem 1.4."
+   },
+   {
+    "point": "prop:plain-pushup",
+    "structural": false,
+    "note": "If plainness stays structural, this must be ruled too: the proof of Theorem 1.10 (2) needs it."
+   }
+  ],
+  "examples_which_hide_a_fact": [
+   {
+    "example": "ex:mink",
+    "fact": "That Minkowski space is a causality, has push-up and is plain is used by Exercise E.4 and by every flat chapter. It is announced for Chapter 7 (prop:minkowski): right."
+   },
+   {
+    "example": "ex:bubble",
+    "fact": "« For α ≥ 1 the metric is locally Lipschitz, and it has both »: the general theorem (a locally Lipschitz metric has push-up) is structural, and is in no spine: see `spine`, Chapter 6. The word « causal bubble » is defined here only; it is not used by a structural statement."
+   }
+  ],
+  "proofs_which_rest_on_an_example_without_citing_it": "None. The proofs of 1.8, 1.9 and 1.10 use the axioms only. The solution of E.4 uses the plainness of Minkowski space without citing Example 1.11."
+ },
+ "spine": {
+  "verdict": "The order is right. Four structural points are missing (one in Chapter 3, two in 5, one in 6) and one is wrong (Chapter 10).",
+  "chapters": [
+   {
+    "chapter": 1,
+    "point": "cor:transport",
+    "what": "« coverings, quotients, (G,X)-manifolds »: add amalgams, used by 5. thm:local is « used by 3, 5, 9 » here and « 3 and 5, checked in 6 and 7 » in lecture.toml: 9 uses push-up only."
+   },
+   {
+    "chapter": 2,
+    "point": "thm:arc-local, def:tarentin, thm:extend, def:cauchy",
+    "what": "Right (LocallyCausallyArcConnected.causallyArcConnected with gluing; curvesExtend_of_t1_secondCountable; IsCauchySurface.cover_of_t1_secondCountable). « Local » for tarentin: true in the direction which serves, from small open sets to M."
+   },
+   {
+    "chapter": 2,
+    "point": "thm:gh-consequences",
+    "what": "Right; « no curve stays in a compact set » is for inextensible curves, and needs arcs (Inextensible.exists_notMem_of_isCompact)."
+   },
+   {
+    "chapter": 2,
+    "point": "missing: « each event has others before and after it », J^±(p) ≠ {p}",
+    "severity": "minor",
+    "what": "A hypothesis of (i)⇒(ii)⇒(iii) in Geroch.lean, and local."
+   },
+   {
+    "chapter": 3,
+    "point": "def:reach",
+    "what": "« ... and the causality is plain »: push-up is enough (PushUp.Kminus_eq_Iminus). Used by 4, 5 and 8: Chapter 5 has it in its hypotheses (kPast, kPastDense)."
+   },
+   {
+    "chapter": 3,
+    "point": "def:admissible",
+    "what": "« boundaries of pasts are negligible » is half of the definition. The other half: the measure is finite, and J^-(q) without J^-(p) has positive measure when p < q (Measure.lean, AdmissiblePast.pos). Without it the clock is not strictly increasing."
+   },
+   {
+    "chapter": 3,
+    "point": "MISSING: admissible measures exist, and can be made from local ones",
+    "severity": "major",
+    "what": "Causal.Causality.exists_admissiblePast_of_local (MeasureLocal.lean): each point has an open causally convex neighbourhood with an admissible measure, countable basis, arcs, K^- monotone; then M has one. Without it Geroch's theorem has a hypothesis that nobody can check, and Chapters 6 and 8 cannot apply it. It is also the best example of reason 3. Suggested label `thm:local-measures`, used by 4, 6, 8."
+   },
+   {
+    "chapter": 3,
+    "point": "thm:volume",
+    "what": "« continuous, strictly increasing »: on a globally hyperbolic and tarentin spacetime. Say it."
+   },
+   {
+    "chapter": 4,
+    "point": "thm:geroch, thm:geroch-converse",
+    "what": "Right. The converse is scaffold (OQ-202)."
+   },
+   {
+    "chapter": 4,
+    "point": "thm:splitting",
+    "what": "The past and the future of S have to be closed for the hitting time to be continuous (IsCausalFlow.exists_isCauchySplitting, hJp and hJm); it follows from global hyperbolicity in the cases used."
+   },
+   {
+    "chapter": 5,
+    "point": "MISSING: the greatest common part of two extensions exists",
+    "severity": "major",
+    "what": "thm:pushout is « glued along their greatest common part »: its existence and its uniqueness are a theorem (prop:Cauchy_pgcd; Causal.SingularCBG.cauchy_pgcd, CBG/Pgcd.lean), and rigidity is used there first. Suggested `thm:common-part`."
+   },
+   {
+    "chapter": 5,
+    "point": "MISSING: corresponding boundary points",
+    "severity": "major",
+    "what": "def:restart cannot be stated without them: two boundary points which are limits of the same sequence of the common part. The failure of Hausdorff is their existence. Suggested `def:corresponding`; the restart is asked only at a point whose past above S is in the common part."
+   },
+   {
+    "chapter": 5,
+    "point": "thm:cbg",
+    "what": "« the limit of all »: the proof also needs that the extensions form a set and that the limit has a countable basis (Bound.lean, secondCountable_of_cauchy). One line in the spine or the reader will ask."
+   },
+   {
+    "chapter": 6,
+    "point": "MISSING: a locally Lipschitz metric has push-up",
+    "severity": "major",
+    "what": "Chapter 1 sends there twice (« Both hold for smooth metrics », Example 1.14). Lorentz.TimeOrientation.causality_pushUp, causality_causallyPlain (LipschitzPushUp.lean). Without it Chapter 5 cannot be applied to any metric. Suggested `thm:lipschitz`."
+   },
+   {
+    "chapter": 6,
+    "point": "thm:conefield-causality, thm:conefield-stability, thm:smooth-clock, cor:smooth-splitting",
+    "what": "Right (Cone/Causality.lean, Cone/Stable.lean, Cone/Time/Theorem.lean, ConePair.exists_smooth_splitting). The causality of a cone field has no push-up in general (Causal.wideMinkowski): to be said there."
+   },
+   {
+    "chapter": 7,
+    "point": "all",
+    "what": "Right. It uses cor:transport for the quotients."
+   },
+   {
+    "chapter": 8,
+    "point": "thm:singular-geroch",
+    "what": "It needs the local measures of Chapter 3."
+   },
+   {
+    "chapter": 9,
+    "point": "def:closure, thm:closure",
+    "what": "« ≤ is determined by what is outside S »: right for ≤ (Causality.le_iff_of_isClosureAlong). ≪ is not determined (Causality.hollow), unless both causalities have arcs, push-up and chronal futures at each point (eq_of_isClosureAlong). Put it in the row: a causality is two relations."
+   },
+   {
+    "chapter": 9,
+    "point": "thm:branched",
+    "what": "« the general statement to be proved »: for the singular flat spacetimes it is done. The criterion holds along the singular lines of every E_{≥0}-manifold (Causal.Remarks.SingularClosure.Manifolds, isClosureAlong_sing), a branched covering of one is one, and the projection respects the relations (Causal.Remarks.BranchedMorphisms, remark_massA). What is open is the statement for a model (G,X) in general."
+   },
+   {
+    "chapter": 9,
+    "point": "def:ideal, thm:btz-max",
+    "what": "Right: the maximal BTZ-extension is built in Lean as the set of the futures I^+(x) in M_0 of the points x of all the BTZ-extensions (Total, fut_injective, Causal/Remarks/SingularBTZExists.lean), with no gluing of extensions two by two and no limit. So def:ideal is structural, used by thm:btz-max: say so in the row, « to be written » is only for the ideal points of Geroch, Kronheimer and Penrose in general. The definition needed here is the small one: a new point is an open set of M_0."
+   },
+   {
+    "chapter": 9,
+    "point": "thm:btz-max, thm:three-steps",
+    "what": "Right, for « globally hyperbolic » by compact intervals; with « a Cauchy surface », OQ-202."
+   },
+   {
+    "chapter": 10,
+    "point": "WRONG: thm:connected « slower propagation makes the common domain connected »",
+    "severity": "major",
+    "what": "False as it reads: subluminal equations are those for which uniqueness fails (ERS, abstract). Two theorems: (a) if a fixed causality is contained in that of every solution, and its curves meet S at most once, the common domain is connected (ers_lemma_4_70, superluminal); (b) if a fixed causality contains that of every solution, S acausal for it, and S is a Cauchy surface of U_1 for the fixed one too, it is connected (ers_lemma_4_72, subluminal). def:nested: « contained in a fixed one », not « one solution slower than another ».",
+    "text": "`def:nested` (a causality contained in another), `thm:agree` (two developments whose common domain is connected agree on it), `thm:connected` (it is connected if every solution is faster than a fixed causality, or if all are slower than one for which the first domain is hyperbolic), `thm:wave-max` (then there is a largest one)"
+   },
+   {
+    "chapter": 10,
+    "point": "thm:agree",
+    "what": "It asks local uniqueness: the restart at a boundary point, and that the frontier stays in the second domain (SliceRestart, FrontierStaysIn, named hypotheses in ers_theorem_4_64). « used by » 5: the same argument as the restart; say it, it is the best proof that reason 1 is right."
+   }
+  ]
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "Once the two are separated, one can change the geometry without touching the theorem.",
+   "new": "So one can change the geometry without touching the theorem."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "Most spacetimes are not given by a metric in coordinates: they are constructed, in one of two ways.",
+   "new": "Most spacetimes are constructed, in one of two ways."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "The points and the relations are there from the start, in small open sets. A property is then\nuseful if it can be read on the pieces: so we ask of each property whether it is",
+   "new": "A property is then\nuseful if it can be read on the pieces: so we ask of each property whether it is"
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "Every main theorem of the course has the same form, and the figure below is its plan: a global argument, which knows the relations only; the local properties which it uses; and, for each family of spacetimes, the geometry which proves these\nproperties.",
+   "new": "Every main theorem of the course has the form shown in the figure.",
+   "why": "The figure says the rest, in the same words."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "The second part (Chapters 6 to 10) is where it is used. Here is what the main theorems use, in words; each word will be defined.",
+   "new": "The second part (Chapters 6 to 10) is where it is used. In words that will be defined, the main theorems use:"
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "What has a rule in the left margin is \\emph{structural}: it cannot be removed without something later collapsing. Read alone, these passages contain the theory. \\emph{Lemmas and propositions} without a rule serve a proof. \\emph{Examples} can\nall be removed; they show why a hypothesis is there, and come at the end of the chapters. Each chapter opens with its question and its structural points.",
+   "new": "A rule in the left margin marks what is \\emph{structural}: these passages alone contain the theory. \\emph{Lemmas and propositions} without a rule serve a proof. \\emph{Examples}, at the end of the chapters, can all be removed; they show why a hypothesis is there.",
+   "why": "True only once the notation is ruled too: see `hierarchy`."
+  },
+  {
+   "file": "lectures/ett/00-introduction.tex",
+   "old": "We assume general topology: compactness, connectedness, covers of a compact interval.",
+   "new": "We assume general topology."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "\\noindent This chapter is the basis of the third reason of the introduction: everything in it is about passing from small open sets to large ones. References:",
+   "new": "\\noindent This chapter serves the third reason of the introduction. References:"
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "The first three axioms are what everybody would write. \\emph{The fourth one makes the theory local}:",
+   "new": "\\emph{The fourth axiom makes the theory local}:"
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "A causality is determined by what it is in small open sets.\n\n",
+   "new": "",
+   "why": "The proposition says it."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "Conversely, it can be constructed from small open sets.\n\n",
+   "new": "",
+   "why": "The title of the theorem says it."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "The constructions of the introduction are now immediate. Let $X$",
+   "new": "Let $X$"
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "Two properties do. The first is on the relations, the second on the topology.",
+   "new": "Two properties do."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "Plainness is the stronger one. The reason is that a chronological relation can be interrupted.",
+   "new": "Plainness is the stronger one, because a chronological relation can be interrupted."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "A causality which has been glued is known on small open sets only. The next theorem says that this is enough.\n\n",
+   "new": "",
+   "why": "The title of the theorem says it, and the reason 3 of the introduction says why."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "The set $A$ may be far away, so we replace it by $B=\\Jp U(A)\\cap O$.",
+   "new": "Let $B=\\Jp U(A)\\cap O$."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "The axiom also says what to write instead: an influence can be followed step by step. We set",
+   "new": "The axiom also says what to write instead. We set"
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": " In particular $x\\ll x$, and plainness does not prevent time loops.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": " In Chapter 7, $S$ will be the line of a particle.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "This page is not part of the notes. It says where Chapter 1 differs from Section 2 of your paper, and asks what depends on you.",
+   "new": "Where Chapter 1 differs from Section 2 of your paper, and what depends on you."
+  }
+ ],
+ "version": "The working copy of 2026-12-30 with the second way of constructing, « by adding points » (commit 4506e865). sha256 in `audited`.",
+ "audited": {
+  "lectures/ett/00-introduction.tex": "b8bb0e9d0233ff9593e65ea5c8df6cfc581fa5139ce707eb8ab84649d404531a",
+  "lectures/ett/01-causalities.tex": "e189350c62e312fb86ec6016f3bc14d21fc3530f6bc4effc96feb9dd5d858ea6",
+  "lectures/ett/99-back.tex": "2794d4a8748d5b3b7573a30b07509cd66a2d951fd63e40cc85c826f8184e6480",
+  "lectures/ett/PLAN.md": "d9cdc4b42000c76452ed1de99117f3d5ecead599fd72e5a862d79899f11bf285"
+ },
+ "method": "By hand; Lean read, not built. `old` occurs once each; errors and cuts do not overlap and were applied together to a copy.",
+ "not_checked": "Titles, volumes and pages of the references without arXiv number (BEE, FS, HE, KP, ONe, tHo)."
+}

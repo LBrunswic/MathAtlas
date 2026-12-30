@@ -13,8 +13,10 @@ starts from it. A point is there because something later collapses without it (l
 | label | point | used by |
 |---|---|---|
 | `def:causality`, `def:spacetime` | two relations on each open set, four axioms | everything |
-| `thm:gluing`, `cor:transport` | causalities glue; coverings, quotients, (G,X)-manifolds have one | 5, 7, 8 |
-| `def:pushup`, `def:plain`, `thm:local` | the two relations together; it is local | 3, 5, 9 |
+| `def:vocabulary` | futures, induced causality, isomorphism, locally an isomorphism | everything |
+| `thm:gluing`, `cor:transport` | causalities glue; they pass to coverings, quotients, (G,X)-manifolds, amalgams | 5, 7, 8 |
+| `def:pushup`, `thm:local` | the two relations together; it is local | 3, 5, 9 |
+Causal plainness is a tool (it is how push-up is recognised): no main theorem uses it in Lean. The author is asked to agree.
 
 ### 2. Curves, and the global hypotheses (S)
 | label | point | used by |
@@ -23,7 +25,8 @@ starts from it. A point is there because something later collapses without it (l
 | `thm:arc-local` | arc-connectedness is local, by gluing | 6, 7 |
 | `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4, 5 |
 | `def:tarentin` | each point is inside small intervals (local) | 3, 4 |
-| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, small causally convex neighbourhoods exist, no curve stays in a compact set | 4, 5 |
+| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, small causally convex neighbourhoods exist, no inextensible curve stays in a compact set | 4, 5 |
+| `def:nontrivial` | each event has another one before it and another one after it (a hypothesis of Geroch; local) | 3, 4 |
 | `def:inextensible`, `thm:extend` | inextensible curves; every curve extends to one (points closed, countable basis) | 4 |
 | `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve; it is acausal, and cuts M into past and future | 4, 5 |
 Examples: the ladder of conditions, one counter-example for each step that fails (Galileo; the half-plane; Misner's cone).
@@ -31,9 +34,10 @@ Examples: the ladder of conditions, one counter-example for each step that fails
 ### 3. Clocks (S)
 | label | point | used by |
 |---|---|---|
-| `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and the causality is plain | 4, 8 |
-| `def:admissible` | a measure for which the boundaries of pasts are negligible: *one-sided* | 4 |
-| `thm:volume` | the volume of the past is a continuous function, strictly increasing along ≤ | 4 |
+| `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and push-up holds | 4, 5, 8 |
+| `def:admissible` | a finite measure for which boundaries of pasts are negligible, and J⁻(q) without J⁻(p) has positive measure when p < q: *one-sided* | 4 |
+| `thm:local-measures` | such a measure can be made from local ones (countable basis): without it nobody can check the hypothesis of Geroch; the best example of localisation (`Causal.Causality.exists_admissiblePast_of_local`) | 4, 6, 8 |
+| `thm:volume` | on a globally hyperbolic, tarentin spacetime the volume of the past is continuous, and strictly increasing along ≤ | 4 |
 Examples: why one side at a time (a line without chronological past); the light-like line.
 
 ### 4. The theorem of Geroch (S, B)
@@ -48,14 +52,16 @@ Examples: why one side at a time (a line without chronological past); the light-
 |---|---|---|
 | `def:cauchy-extension` | Cauchy extensions of M₀; *maximal*: every other one embeds in it, in one way | 8, 9 |
 | `def:rigid`, `def:restart` | the two local properties: isomorphisms are determined by an open set; an extension continues at a corresponding boundary point | 8 |
-| `thm:pushout` | two extensions glued along their greatest common part: a spacetime, Hausdorff | next |
-| `thm:cbg` | there is one maximal Cauchy extension: the limit of all | 8, 9 |
+| `thm:common-part` | two extensions have a greatest common part (rigidity is used here first) | next |
+| `def:corresponding` | corresponding boundary points: limits of the same sequence of the common part; they are the failure of Hausdorff, and the restart is stated with them | next |
+| `thm:pushout` | the amalgam along the greatest common part is Hausdorff: there are no corresponding points | next |
+| `thm:cbg` | there is one maximal Cauchy extension: the limit of all; the extensions form a set, and the limit has a countable basis | 8, 9 |
 
 ## Part II. Where the theory is used
 
 ### 6. Cone fields and continuous metrics (B)
 `thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
-`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`; the bubble of Chapter 1, with its proof (reserve: `parts/`).
+`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
 
 ### 7. The flat models (L)
 `prop:minkowski` (the axioms, push-up, plainness for Minkowski space; reserve: `parts/`), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past).
@@ -68,17 +74,18 @@ The author, 2026-12-30: branched coverings of (G,X)-manifolds, the BTZ-extension
 for semi-metrics) are constructions too. They add points, and the question is what the relations are there. Two answers, two structural points.
 | label | point | Lean |
 |---|---|---|
-| `def:closure`, `thm:closure` | *by continuity*: near a closed set S, ≤ is the limit of ≤ outside S; then it is determined by what is outside S (the author's criterion, DEC-341) | `Causal.SingularClosure*` |
-| `thm:branched` | the causality of a branched covering: the one of its (G,X_A)-structure, and it is given by the criterion | `SingularTwoLines` is a case; the general statement to be proved |
-| `def:ideal` | *by its future*: a new point is the set of the events in its chronological future (Geroch, Kronheimer, Penrose) | to be written |
+| `def:closure`, `thm:closure` | *by continuity*: near a closed set S, ≤ is the limit of ≤ outside S; then ≤ is determined by what is outside S; ≪ too, if both causalities are given by curves, have push-up, and each point is a limit of its future (the author's criterion, DEC-341) | `Causal.SingularClosure*` |
+| `thm:branched` | the causality of a branched covering: the one of its (G,X_A)-structure, and it is given by the criterion | for flat spacetimes with particles: `SingularClosure.Manifolds`, `BranchedMorphisms`; for a general model (G,X), open |
+| `def:ideal` | *by its future*: a new point is an open set of M, its chronological future (Geroch, Kronheimer, Penrose) | what `thm:btz-max` needs is there (`SingularBTZExists`, `fut_injective`); ideal points in general: T-abs-ideal-points |
 | `def:btz-extension`, `thm:btz-max` | the maximal BTZ-extension is a completion of this kind, and has no arbitrary choice | `SingularBTZExists` |
 | `thm:three-steps` | Cauchy, then BTZ, then Cauchy | `SingularComponents` |
 Examples: the Penrose boundary of Minkowski space and the regular domains (`Causal.Flat.Penrose`); order completions: compact intervals and Dedekind completeness of maximal
 chains (`Causal.ChainsOrder`), after Minguzzi 2608.03476 for smooth spacetimes. Research, not in Lean: is the past or future completion of a topological spacetime a topological spacetime,
 and are the points of the maximal BTZ-extension exactly some of its ideal points?
 
-### 10. Non-linear waves: two causalities on one open set (B)
-`def:nested` (one propagation slower than another), `thm:agree` (two developments whose common domain is connected agree on it), `thm:connected` (slower propagation makes the common domain connected). After Eperon, Reall and Sbierski.
+### 10. Non-linear waves: a causality for each solution (B)
+`def:nested` (a causality contained in another one), `thm:agree` (two developments whose common domain is connected agree on it, if solutions are locally unique: the same argument as the restart of
+Chapter 5), `thm:connected` (it is connected if every solution is faster than a fixed causality, or if all are slower than one for which the first domain is hyperbolic), `thm:wave-max` (then there is a largest development). « Slower » alone is not enough: this is the point of the paper. After Eperon, Reall and Sbierski.
 
 ## Questions to the author, by chapter
 1: 195, 196, 197, 155 (108), 199 (BTZ points). 2: 200, 201, 136, 198. 3: 199, 205. 4: 202, 209. 5: 207, 219. 6: 180, 217. 7: 199 (the definition on E₀). 8: 210, 218. 9: 202.
@@ -86,5 +93,5 @@ and are the points of the maximal BTZ-extension exactly some of its ideal points
 ## State
 | ch. | text | audit |
 |---|---|---|
-| intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | first version: `audit/01.json`, `audit/01b.json`; the present one: to do. Lean of `cor:transport` (2) and (3): target T-abs-transport-of-causality |
+| intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. Lean of `cor:transport` (2) and (3): T-abs-transport-of-causality, to graduate before the text is right to say that it is proved |
 | 2-10 | | |

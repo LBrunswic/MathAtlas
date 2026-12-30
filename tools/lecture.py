@@ -2,7 +2,10 @@
 """The gate of the lecture notes (lectures/<course>/, style in lectures/STYLE.md).
 
     python3 tools/lecture.py check lectures/ett     # exit 1 on any failure
+    python3 tools/lecture.py check lectures/ett 02-curves.tex     # with a draft which notes.tex does not input yet
     python3 tools/lecture.py names lectures/ett     # statement -> Lean files, for the auditor
+
+Only the chapters that notes.tex inputs are read: a draft beside them breaks nothing.
 
 What it refuses:
   - a theorem, proposition, lemma or corollary with none of \\lean{...}, \\scaffold{...}{OQ-n}, \\admitted{...};
@@ -137,11 +140,13 @@ def names_of(body, mac="lean"):
 
 
 def main(argv):
-    if len(argv) != 2 or argv[0] not in ("check", "names"):
+    if len(argv) < 2 or argv[0] not in ("check", "names"):
         print(__doc__); return 2
     course = os.path.abspath(argv[1])
+    inputs = re.findall(r"\\input\{([^}]*)\}", uncomment(open(os.path.join(course, "notes.tex"), encoding="utf-8").read()))
     files = [(os.path.basename(p), uncomment(open(p, encoding="utf-8").read()))
-             for p in sorted(glob.glob(os.path.join(course, "[0-9]*.tex")))]
+             for p in sorted(glob.glob(os.path.join(course, "[0-9]*.tex")))
+             if os.path.basename(p) in argv[2:] or os.path.basename(p)[:-4] in inputs]
     if not files:
         print("lecture: FAIL no chapter in %s" % course); return 1
     conf = tomllib.load(open(os.path.join(course, "lecture.toml"), "rb"))
