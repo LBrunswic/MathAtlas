@@ -2184,3 +2184,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 ## 2026-12-30 · answers of the author on Chapter 1
 - OQ-197 (DEC-377): the definition of a causality in the lecture notes is the form of record. OQ-196 (DEC-378): a causality is local; the line with a transparent point was a test for non-local ones, and is said of a precausality. cexemple:point_transparent is marked.
 - left on Chapter 1: OQ-195, OQ-155 (and 108), one row of OQ-199, the rank of plainness; and « sheaf » or « cosheaf » in the paper
+
+## 2026-12-30 · four more answers on Chapter 1, and the extension of curves
+- OQ-195 (DEC-379), OQ-155 and OQ-108 (DEC-380), one row of OQ-199 (DEC-381), « cosheaf » (DEC-382). rem:deux_pushup and rem:pas_plat are marked. Nothing is left on Chapter 1.
+- the author, on Theorem 2.12: the statement was unclear, and why not Zorn's lemma. Rewritten: « inextensible after its end » is a definition; the proof measures a curve by the basic open sets which it visits, and not by its oscillations; a paragraph says where the countable basis enters. By hand, read by a second reader (lectures/ett/audit/extend.json); the statement is in Lean.
+- asked of the author: « for n ≥ 1 » in rem:galileo_spacetime_not_strongly

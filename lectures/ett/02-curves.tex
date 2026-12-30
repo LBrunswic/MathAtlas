@@ -103,45 +103,47 @@ spacetime has no time loop.
 
 \subsection{Inextensible curves}\label{sec:inextensible}
 
-Any curve can be prolonged by a constant one. So a strict extension has to reach a new point. An extension after the end adds nothing before the beginning. No length measures how far a curve has been prolonged; the proof counts oscillations instead.
+Any curve can be prolonged by a constant one. So a strict extension has to reach a new point.
 
 \begin{structural}
 \begin{definition}[Inextensible curve]\label{def:inextensible}
 Let $c:I\to M$ and $c':I'\to M$ be causal curves of $M$.
 \begin{assertions}
-\item $c'$ \emph{extends} $c$, or \emph{prolongs} it, if there is a strictly increasing map $\varphi:I\to I'$ such that $\varphi(I)$ is an interval and $c=c'\circ\varphi$. It extends $c$ \emph{strictly} if moreover $c'(I')\not\subset c(I)$.
-\item $c$ is \defn[curve!inextensible]{inextensible} if no causal curve of $M$ extends it strictly.
-\item $c'$ extends $c$ \emph{after its end} if there is $\varphi$ as in \assertion{1} for which $\varphi(I)$ contains every $t'\in I'$ with $t'\leq\varphi(t)$ for some $t\in I$. It extends $c$ \emph{before its beginning} if there is $\varphi$ as in \assertion{1} for which $\varphi(I)$ contains every $t'\in I'$ with $t'\geq\varphi(t)$ for some $t\in I$. It extends $c$ \emph{strictly after its end} if it does so strictly and after its end, and \emph{strictly before its beginning} if it does so strictly and before its beginning.
+\item $c'$ \emph{extends} $c$, or \emph{prolongs} it, if there is a strictly increasing map $\varphi:I\to I'$ such that $\varphi(I)$ is an interval and $c=c'\circ\varphi$. It extends $c$ \emph{after its end} if moreover $\varphi$ can be chosen such that $\varphi(I)$ contains every $t'\in I'$ with $t'\leq\varphi(t)$ for some $t\in I$; and \emph{before its beginning} if $\varphi$ can be chosen such that $\varphi(I)$ contains every $t'\in I'$ with $t'\geq\varphi(t)$ for some $t\in I$.
+\item An extension $c'$ of $c$ is \emph{strict} if $c'(I')\not\subset c(I)$.
+\item $c$ is \defn[curve!inextensible]{inextensible} if it has no strict extension. It is \emph{inextensible after its end} if it has no strict extension after its end, and \emph{inextensible before its beginning} if it has no strict extension before its beginning.
 \end{assertions}
 \end{definition}
 \begin{theorem}[Extension of curves]\label{thm:extend}\lean{Causal.Causality.exists_inextensible_subArc_of_t1_secondCountable, Causal.Causality.exists_inextensible_of_t1_secondCountable, Causal.Causality.exists_futureInextensible_of_t1_secondCountable, Causal.Causality.exists_pastInextensible_of_t1_secondCountable}
 Let $c$ be a causal curve of a topological spacetime.
 \begin{assertions}
-\item There is an inextensible causal curve which extends $c$.
-\item There is a causal curve $\gamma$ which extends $c$ after its end, and such that no causal curve extends $\gamma$ strictly after its end. There is a causal curve $\gamma$ which extends $c$ before its beginning, and such that no causal curve extends $\gamma$ strictly before its beginning.
+\item $c$ has an extension which is inextensible.
+\item $c$ has an extension after its end which is inextensible after its end, and an extension before its beginning which is inextensible before its beginning.
 \end{assertions}
 \end{theorem}
 \end{structural}
 
-\begin{proof} We consider intervals of $\R$ up to an increasing change of parameter. So they are bounded, and an extension of a curve is a prolongation of it to a larger interval.
+An extension which takes a new value takes one at some $t'\notin\varphi(I)$, that is, after $\varphi(I)$ or before it; so its restriction to the points which are not before $\varphi(I)$, or to those which are not after it, is still strict. Hence \emph{a curve is inextensible if and only if it is inextensible after its end and before its beginning}. In the same way, if $c$ is inextensible before its beginning, so are its extensions after its end.
 
-\emph{Reduction.} We prove (2) first. By time reversal, and by cutting the curve at one of its points, it suffices to prove that a causal curve $c$ defined on an interval which starts at $0\in I$ can be prolonged after its end to a curve $\gamma$ which has no strict extension after its end. For (1), we then put $\gamma$ after the curve obtained in the same way in the past: a new value of an extension would be taken after one or before the other.
+\medskip
+\noindent\textbf{Zorn's lemma, and the countable basis.} The theorem says that there are maximal extensions, and one thinks of Zorn's lemma. It asks for an upper bound of each totally ordered family of extensions. The union of such a family is a map defined on a totally ordered set, but this set is an interval of $\R$, up to an increasing bijection, only if a \emph{sequence} of the family is cofinal in it. There may be none, and the theorem is false without a countable basis: on the long half-line,\footnote{The set $\omega_1\times[0,1[$ with the lexicographic order and the topology of this order, where $\omega_1$ is the first uncountable ordinal. It is Hausdorff, a segment $[x,y]$ with $x<y$ is homeomorphic to $[0,1]$, and every sequence is bounded. We write $x\leq_Uy$ if $x\leq y$ and $[x,y]\subset U$, and $\ll_U$ is empty.} each causal curve
+stays below some point, and none is inextensible after its end. With a countable basis we construct one sequence, and do not need Zorn's lemma: we choose the extensions one after the other, each of them almost as large as possible. The size of a curve is measured by the open sets of the basis which it visits.
 
-\emph{The oscillations of a curve.} Let $(B_n)_{n\geq1}$ be a countable basis of open sets of $M$. Let $N_{nm}(c)\in\N\cup\{\infty\}$ be the supremum of the integers $N$ such that there are times $t_1<\dots<t_N$ at which $c$ is alternately in $B_n$ and in $B_m$. Let
-$$F(c)=\sum_{n,m\geq1}2^{-n-m}\,\frac{N_{nm}(c)}{1+N_{nm}(c)}\ \leq1,$$
-where the quotient is $1$ if $N_{nm}(c)=\infty$. If $c'$ prolongs $c$, then $F(c)\leq F(c')$. We claim that
-\begin{equation}\label{eq:oscillation}
-F(c'_{|[0,b]})<F(c')\quad\text{if }c':[0,b']\to M\text{ is not constant on }[b,b'].
-\end{equation}
-Indeed, let $z=c'(u)$ and $z'=c'(u')$ be different, with $b\leq u<u'\leq b'$. The image $K$ of $c'$ is compact and Hausdorff, so there are disjoint sets $B_n\ni z$ and $B_m\ni z'$ such that the closures of $B_n\cap K$ and $B_m\cap K$ in $K$ are disjoint. Their inverse images by $c'$ are disjoint compact sets of $[0,b']$, at a positive
-distance of each other. So $N_{nm}(c')$ is finite. A longest alternate sequence of times in $[0,b]$ can be continued, by $u$ if its last value is in $B_m$ or if it is empty, by $u'$ if its last value is in $B_n$. Hence $N_{nm}(c')>N_{nm}(c'_{|[0,b]})$.
+\begin{proof} We consider intervals of $\R$ up to an increasing change of parameter. So we may suppose that they are bounded, and that an extension of a curve is a prolongation of it to a larger interval.
 
-\emph{Construction.} Let $S(c)$ be the supremum of $F$ on the prolongations of $c$ after its end. We set $c_0=c$, and we choose a prolongation $c_{k+1}$ of $c_k$ with $F(c_{k+1})\geq S(c_k)-2^{-k}$. The changes of parameter are chosen so that all the intervals are contained in one bounded interval. Let $\gamma$ be the common prolongation of the $c_k$ to the union $J$ of
-their intervals, and $b=\sup J$. It is a causal curve, because the definition is local.
+\emph{Reduction.} We prove (2) first. By time reversal, it suffices to extend $c$ after its end. We cut $c$ at a point of $I$, extend the part after this point, and put the part before it back: this adds no strict extension after the end. So we may suppose that $I$ has a least element, which is $0$. For (1), we extend $c$ after its end, then the result before its beginning; it is inextensible at both ends, by the remarks which follow the theorem.
 
-Let $c':[0,b']\to M$ be a prolongation of $\gamma$, with $b'>b$. For every $k$, it is a prolongation of $c_k$ and of $c_{k+1}$, so
-$$F(c')\leq S(c_k)\leq F(c_{k+1})+2^{-k}\leq F(c'_{|[0,b]})+2^{-k}.$$
-By \eqref{eq:oscillation}, $c'$ is constant on $[b,b']$. So a strict extension of $\gamma$ after its end has only one new value, the value at $b$, and $b\notin J$. If there is one, we replace $\gamma$ by its prolongation to $J\cup\{b\}$, and this curve has no strict extension after its end.
+\emph{The size of a curve.} Let $(B_n)_{n\geq1}$ be a countable basis of open sets of $M$. For a curve $c:I\to M$, let
+$$F(c)=\sum_{n\geq1,\ c(I)\cap B_n\neq\varnothing}2^{-n}\ \leq1.$$
+If $c'$ extends $c$, then $F(c)\leq F(c')$. Let $S(c)$ be the supremum of $F(c')$, for all the extensions $c'$ of $c$ after its end.
+
+\emph{Construction.} Let $c_0=c$, and let $c_{k+1}$ be an extension of $c_k$ after its end with $F(c_{k+1})\geq S(c_k)-2^{-k}$. The changes of parameter are chosen so that the intervals of the $c_k$ are contained in one bounded interval. Let $J$ be their union, $b=\sup J$, and $\gamma:J\to M$ the common extension of the $c_k$. It is a causal curve, because the definition is local.
+
+\emph{An extension $c':I'\to M$ of $\gamma$ after its end takes at most one new value, at $b$.} Otherwise there is $u\in I'$ with $u>b$, such that $z=c'(u)$ is not in $K=c'([0,b])$. As $K$ is compact and $M$ is Hausdorff, there is $n$ with $z\in B_n$ and $B_n\cap K=\varnothing$. As $\gamma(J)\subset K$, we have $F(c')\geq F(\gamma)+2^{-n}$. But $c'$ extends each $c_k$ after its end, so
+$$F(c')\leq S(c_k)\leq F(c_{k+1})+2^{-k}\leq F(\gamma)+2^{-k}\quad\text{for all }k,$$
+a contradiction.
+
+\emph{Conclusion.} If $\gamma$ is inextensible after its end, we are done. If not, a strict extension of $\gamma$ after its end takes a new value at $b$. So $b\notin J$, and the restriction $\gamma_b$ of this extension to $J\cup\{b\}$ is an extension of $\gamma$ after its end. An extension of $\gamma_b$ after its end is also one of $\gamma$. So its values are those of $\gamma$ and its value at $b$, which is $\gamma_b(b)$: $\gamma_b$ is inextensible after its end.
 \end{proof}
 
 \begin{structural}
@@ -149,7 +151,7 @@ By \eqref{eq:oscillation}, $c'$ is constant on $[b,b']$. So a strict extension o
 Let $M$ be causally arc-connected and without end point. Assume that each point has arbitrarily small open neighbourhoods $V$ such that $\leq_V$ is closed in $V\times V$. Then the following are equivalent:
 \begin{assertions}
 \item $M$ is complete;
-\item for every causal curve $c:I\to M$: if no causal curve extends $c$ strictly before its beginning, there is no $q\in M$ with $q\leq c(t)$ for all $t\in I$; and if no causal curve extends $c$ strictly after its end, there is no $q\in M$ with $c(t)\leq q$ for all $t\in I$.
+\item for every causal curve $c:I\to M$: if $c$ is inextensible before its beginning, there is no $q\in M$ with $q\leq c(t)$ for all $t\in I$; and if $c$ is inextensible after its end, there is no $q\in M$ with $c(t)\leq q$ for all $t\in I$.
 \end{assertions}
 \end{theorem}
 \end{structural}
