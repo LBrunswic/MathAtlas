@@ -37,6 +37,7 @@ Examples: the ladder of conditions, one counter-example for each step that fails
 ### 3. Clocks (S)
 | label | point | used by |
 |---|---|---|
+| `def:time-function` | continuous, open, increasing along ≤, strictly along ≪; *strict* if strictly along ≤ | 4, 6 |
 | `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and push-up holds | 4, 5, 8 |
 | `def:admissible` | a finite measure for which boundaries of pasts are negligible, and J⁻(q) without J⁻(p) has positive measure when p < q: *one-sided* | 4 |
 | `thm:local-measures` | such a measure can be made from local ones (countable basis): without it nobody can check the hypothesis of Geroch; the best example of localisation (`Causal.Causality.exists_admissiblePast_of_local`) | 4, 6, 8 |
@@ -46,7 +47,9 @@ Examples: why one side at a time (a line without chronological past); the light-
 ### 4. The theorem of Geroch (S, B)
 | label | point | used by |
 |---|---|---|
+| `def:cauchy-time` | a time function from −∞ to +∞ along each inextensible curve | 6, 8 |
 | `thm:geroch` | globally hyperbolic ⟹ a Cauchy time function ⟹ a Cauchy surface | 5, 6, 8 |
+| `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (scaffold: OQ-202) | next, 5, 8 |
 | `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | 8 (proved, in the scaffold: OQ-202) |
 | `thm:splitting` | a flow along causal curves and a Cauchy surface S: M ≃ S × ℝ | 6, 8 |
 
@@ -64,10 +67,10 @@ Examples: why one side at a time (a line without chronological past); the light-
 
 ### 6. Cone fields and continuous metrics (B)
 `def:conefield`, `thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-limits` (limits of causal curves), `def:conefield-hyperbolic`, `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
-`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `cor:metric` (the three for continuous metrics), `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
+`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `def:metric`, `cor:metric` (the three for continuous metrics), `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
 
 ### 7. The flat models (L)
-`prop:minkowski` (the axioms, push-up, plainness for Minkowski space; reserve: `parts/`), `def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
+`def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
 
 ### 8. Flat spacetimes with particles (L, B)
 `def:singular` , `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
@@ -98,7 +101,8 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 |---|---|---|
 | intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. The four assertions of `cor:transport` are proved (`Causal.Transport`, 3c76d0d8) |
 | 2 | written 2026-12-30, in the notes | `audit/02.json`: 20 corrections (2 major) and 10 cuts, applied; `thm:hyp-local` added, with its Lean |
-| 3, 4, 5, 8 | being written | |
-| 6 | written 2026-12-30 | running: `audit/06.json` |
-| 7 | written 2026-12-30 | to do |
-| 9, 10 | | |
+| 3, 4 | written 2026-12-30 | running: `audit/03.json`, `audit/04.json` |
+| 5, 8 | being written | |
+| 6 | written 2026-12-30; enters the notes after Chapter 4 | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
+| 7 | written 2026-12-30; enters the notes after Chapter 3 | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
+| 9, 10 | being written | |

@@ -1,0 +1,375 @@
+{
+ "chapters": [
+  "lectures/ett/06-cone-fields.tex"
+ ],
+ "auditor_round": 1,
+ "verdict": "minor for the mathematics, major for the attributions and the hierarchy",
+ "verdict_note": "Every theorem is right. One step of a proof is false as written (lem:enlarge, part (b)) and repaired in one line; the three new proofs, that of the Lipschitz theorem, the closedness by induction in the stability theorem and Peano's argument in the smooth clock, hold, with small gaps. The deformation used for Lipschitz metrics is in Chruściel-Grant, and stability for continuous cones is in Fathi-Siconolfi. The definitions of the relations and of the causality of a metric were drowned in the prose.",
+ "mathematics": {
+  "def:conefield": "Right. Differs from Bernard-Suhr, who allow C(x) = T_xM; Lean too.",
+  "thm:conefield-causality": "Right: openness by the last segment, gluing by a subdivision, arcs. Curves of the cones are causal curves in the sense of Chapter 2.",
+  "lem:form": "Right, C(x) empty included: then l is any form, and in (2) the forms l_i exclude every direction.",
+  "lem:segment": "Right.",
+  "thm:conefield-limits": "Right. (1) at a point of differentiability; (2) U is « convex » for the curves of B by the two inequalities. The change of parameter is bi-Lipschitz on one side only, which is enough: a null set of times is sent to a null set.",
+  "prop:hyperbolic": "Right. (1) gives also that the forward sets are closed; (3) by Chapter 2.",
+  "lem:enlarge": "(a) right: the sets V_a are open for the closed field and closed for the open one. (b) FALSE as written, corrected. (2) right.",
+  "thm:conefield-stability": "Right. Parts 1 to 3: the balls and forms chosen for C_0 serve for all C_n. Part 4 redone: for the largest j with a point outside Int K_{j+1}, the curve is in K_{j+2} and its part between two passages in K_j is outside Int K_j, so is a curve of C_{n_j}. Closedness of R_j by induction, R_1 empty: the first and last points in K_j cut the curve in S_j, R_{j+1}, S_j; compositions through the compact K_j are closed; the converse inclusion holds. Last sentence: holds, one step added.",
+  "lem:step": "Right. In 3 the choice of c is possible since w(x) tends to 1; h vanishes near x because x is not in N; the case x in J^-(K) is the opposite one. Attack tried: ψ∘h is glued to 1 along ∂A when A is not open: h > 1 there, right.",
+  "thm:smooth-clock": "Right. Part 3: attack tried on the added limit p (c constant from some time on) and on empty Ω: right. The new point must not be on c: added.",
+  "cor:smooth-splitting": "Right; T is steep for D, hence for C: added.",
+  "prop:metric, cor:metric": "Right. In (2) T works for g itself, C_g being in Ω'.",
+  "thm:lipschitz": "Right, a.e. in s, u = 0 allowed. Attacks tried: κ large depending on A only; U not relatively compact (only the compact curve matters); at most one ε gives γ_ε(1) = x; the cones g ≤ -η|v|² are convex because they are those of a Lorentzian metric (added). The plainness obtained is stronger than Definition: J^+(A) is in the closure of I^+(A), without interior.",
+  "ex:bubble-proof": "Right; the last paragraph used holds for every continuous metric.",
+  "ex:wide, ex:forked": "Right.",
+  "ex:spiral": "Right: q θ'(q) = -1/((2q+1) log(2+1/q)) tends to 0 and is bounded, so the metric is continuous and the curves are equi-Lipschitz on compact sets. A half-tangent excludes C^1 arcs with a junction at 0. The end of the proof was missing.",
+  "exercises": "All six right, with their solutions. ex:torus (by hand): the lines are injective, each half-line is dense, J({x},K') is not closed; right. ex:order (2) (by hand): T is constant on the segment, dT is never 0, and T tends to ±∞ since 2t is the sum of two non-decreasing functions; right, wrong reference at the end.",
+  "notes for the author": "The facts under OQ-180 are those of the register and of Lean. OQ-217: right; « the cones around have only one direction in common » is what Causal.SingularCone proves (no open cone field has a vector on the line)."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "\\emph{(b)} A vector $(x,v)$ which is not in $C$ has a neighbourhood disjoint from an open cone field which contains $C$: near $x$ the vectors with $m>0$, elsewhere all vectors, where $m$ is a form positive on $C(x)$ with $m(v)\\leq0$. By Lindelöf's theorem countably many open cone fields $\\Omega'_n$ have the intersection $C$. We construct $C_n$ by (a), in the intersection of $\\Omega'_n$ with an\nopen field between $C$ and $C_{n-1}$. This is (1).",
+   "new": "\\emph{(b)} A vector $(x,v)$, $v\\neq0$, which is not in $C$ has a neighbourhood disjoint from an open cone field which contains $C$: near $x$ the vectors with $m>0$, elsewhere all vectors, where $m$ is a form positive on $C(x)$ with $m(v)<0$, as in the proof of Lemma \\ref{lem:form} (2). By Lindelöf's theorem there are open cone fields $\\Omega'_0,\\Omega'_1,\\dots$ which contain $C$ and have no other common vector $v\\neq0$. We construct $C_n$ by (a), in the intersection of $\\Omega'_n$ with an\nopen field between $C$ and $C_{n-1}$, or with the given field if $n=0$. As $0$ is not in the $C_n$, their intersection is $C$. This is (1).",
+   "why": "False as written. If m(v) = 0, every neighbourhood of (x,v) meets {m > 0}. And no open cone field with C(x) not empty is disjoint from a neighbourhood of (x,0), so the zero vectors have to be treated apart: the closed cone fields C_n do not contain them."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "This is due to Chruściel and Grant \\cite[Theorem 1.20]{CG}. The proof below gives push-up first.",
+   "new": "This is due to Chruściel and Grant \\cite[Lemma 1.15, Theorem 1.20]{CG}, and so is the idea of the proof: to push a causal curve along a time-like vector, more and more.",
+   "why": "Attribution. Their Lemma 1.15 is this very deformation, Γ(s) = γ(s) + ε f(s) ∂_t with f(0) = 0 and f chosen so that A f' - B f = 1, and it gives push-up first too. What is ours is the choice of f, an exponential which does not depend on the curve."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "As $\\gamma_\\varepsilon'$ is bounded, $\\gamma_\\varepsilon$ is a causal curve of the closed cone field $\\{v\\in C_g:g(v,v)\\leq-\\eta\\abs v^2\\}$ of $U$, for some small $\\eta>0$ and a Euclidean norm, and this field is contained in $\\Omega_g$.",
+   "new": "Moreover $g(\\gamma_\\varepsilon',e)<0$, so $\\gamma_\\varepsilon'$ is in the future. As it is bounded, there is a small $\\eta>0$ such that $\\gamma_\\varepsilon$ is a causal curve of the metric $g+\\eta\\abs\\cdot^2$. This metric is Lorentzian on $O$ if $\\eta\\abs e^2<c$, so its cones form a closed cone field, and they are contained in $\\Omega_g$.",
+   "why": "Two steps were missing: the velocity is in the future, not only time-like; and the set {g(v,v) ≤ -η|v|²} is a field of convex cones, which is true because it is the cone field of a Lorentzian metric (prop:metric)."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "the coefficients of $g$ change by at most $A\\varepsilon\\varphi$, with a constant $A$.",
+   "new": "the coefficients of $g$ change by at most $A\\varepsilon\\varphi$, where $A$ does not depend on $\\kappa$.",
+   "why": "κ is chosen after A (cκ ≥ AΛ): the order has to be visible."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "By 2 for the constant sequence $D$, the causal curves of $D$ in a compact set have a bounded number of steps, hence those of $C'$ too, and the relation of $C'$ is closed.",
+   "new": "Its causal curves from $K$ to $K'$ are curves of $D$ in the compact set $J_D(K,K')$. By 2 for the constant sequence $D$, they have a bounded number of steps, and limits of steps of $C'$ are steps of $C'$. So the relation of $C'$ is closed, and $J_{C'}(K,K')$ is compact.",
+   "why": "The last sentence of the theorem, which Lean gets from steep functions. The argument by steps is right, but it needs that the curves stay in one compact set, and the conclusion was not written. Redone: part 2 uses prop:hyperbolic (2), available since D is hyperbolic; the forms of lem:form for D serve for C'."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "There is an open cone field $\\Omega'$ which contains $C$ and is contained in a hyperbolic one, and every closed cone field contained in $\\Omega'$ is hyperbolic.",
+   "new": "There is an open cone field $\\Omega'$ which contains $C$ and is contained in a hyperbolic closed cone field. Every closed cone field contained in $\\Omega'$ is hyperbolic.",
+   "why": "« a hyperbolic one » refers to an open cone field, and hyperbolic is defined for closed ones."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "converges, to a causal curve of $C$ on which $l$ is not constant. Thus $c$ can be\nextended, a contradiction.",
+   "new": "converges, to a causal curve of $C$ on which $l$ is not constant. Its end $p'\\neq p$ is not on $c$, since there is no loop. Thus $c$ can be\nextended, a contradiction.",
+   "why": "def:inextensible asks a new value. The rest of the argument (Peano) is right: the constant 1/δ is common to all n, and only « enlargement » is used, not hyperbolicity."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "Its closure contains $q$, since $\\Omega'(q)$ is not empty.",
+   "new": "Its closure contains $q$, since $\\Omega'(q)$ is not empty if $q$ is close to $x$.",
+   "why": "It is so because Ω' is open; C, and Ω', may be empty at other points."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "Let $T$ be given by Theorem \\ref{thm:smooth-clock} for $D$ and a proper function\n$\\rho$.",
+   "new": "Let $T$ be given by Theorem \\ref{thm:smooth-clock} for $D$ and a proper function\n$\\rho$. As $C\\subset D$, it is steep for $C$ too, so it is a Cauchy time function of $C$, by parts 2 to 4 of the proof of this theorem.",
+   "why": "The statement is about C, and the theorem was applied to D."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "The points $\\gamma(\\pm\\varepsilon)$ are limits of points joined by the images by $\\Phi^{-1}$ of segments which avoid the axis; these are $C^1$ causal arcs. With Lipschitz curves,",
+   "new": "The points $\\gamma(\\pm\\varepsilon)$ are limits of points joined by the images by $\\Phi^{-1}$ of segments which avoid the axis; these are $C^1$ causal arcs. As above, no chain of such arcs goes from $\\gamma(-\\varepsilon)$ to $\\gamma(\\varepsilon)$. So, with $C^1$ arcs, the relation is not closed near the origin, and this spacetime, which is tarentin, is not globally hyperbolic by Theorem \\ref{thm:gh-consequences} (1). With Lipschitz curves,",
+   "why": "The conclusion « not globally hyperbolic » was not proved."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "outside the axis because $\\Phi$ is an isometry, and through the axis because $\\abs\\zeta=\\abs z$.",
+   "new": "outside the axis because $\\Phi$ is an isometry, and through the axis because $\\zeta$ is continuous and vanishes there.",
+   "why": "This is the reason: between two times on both sides of a zero, |ζ(s)-ζ(t)| ≤ |ζ(s)|+|ζ(t)|."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "it is contained in the constant cones $\\abs{x'}<2t'$, and we argue as in the last lines of the proof of Theorem \\ref{thm:conefield-stability}.",
+   "new": "it is contained in the open cones $\\abs{x'}<2t'$, which are contained in the hyperbolic ones $\\abs{x'}\\leq2t'$, $t'>0$ (Exercise \\ref{ex:constant}), and the end of the proof of Theorem \\ref{thm:conefield-stability} applies.",
+   "why": "That the constant cones are hyperbolic was not said."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "There is one for each open cone field\nwhich contains $C$.",
+   "new": "But for each open cone field\nwhich contains $C$, there is one with all its lines in it.",
+   "why": "« There is one » had no clear antecedent, after « no diffeomorphism »."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "This is impossible if $dT>0$ on the cones, by\nTheorem \\ref{thm:smooth-clock}.",
+   "new": "This is impossible if $dT>0$ on the cones, by\npart 2 of the proof of Theorem \\ref{thm:smooth-clock}.",
+   "why": "The theorem speaks of the function that it constructs, not of every T with dT > 0. Part 2 uses dT > 0 only, on a compact set."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "where $T$ has increased by $1/2a$.",
+   "new": "where $T$ has increased by $1/(2a)$.",
+   "why": "Ambiguous."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "\\draw[thick,red!65!black] (-1.75,1.9) .. controls (-0.75,0.5) and (-0.42,-0.22) .. (0,-0.22) .. controls (0.42,-0.22) and (0.75,0.5) .. (1.75,1.9);",
+   "new": "\\draw[thick,red!65!black] (-1.75,1.9) .. controls (-0.5,0.5) and (-0.2,-0.22) .. (0,-0.22) .. controls (0.2,-0.22) and (0.5,0.5) .. (1.75,1.9);",
+   "why": "The figure contradicts the text: between the two circles the set w > 0 must be inside q + Ω' (dashed). As drawn, it leaves the dashed cone from the radius 0.75 to about 1.1."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "This is \\cite[Corollary 1.7]{BS}. There it is deduced from the smooth clock, and curves are measured by their length for a complete Riemannian metric. Here it comes first, and we \\emph{count steps}.",
+   "new": "This is \\cite[Theorem 1.2]{FS} for continuous cone fields, and \\cite[Corollary 1.7]{BS}. In \\cite{BS} it is deduced from the smooth clock, and curves are measured by their length for a complete Riemannian metric. Here it comes first, and we \\emph{count steps}.",
+   "why": "Attribution. Read in the article (HAL hal-00660452): Theorem 1.2, « if the cone structure C is globally hyperbolic then there exists some C' ≻ C which is also globally hyperbolic »."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "The theorem is due to Fathi and Siconolfi \\cite{FS} for continuous cone fields, and to Bernard and Suhr \\cite[Theorem 3]{BS} in this generality.",
+   "new": "The theorem is due to Fathi and Siconolfi \\cite[Theorem 1.3]{FS} for continuous fields of cones with an interior, which they also assume stably causal, and to Bernard and Suhr \\cite[Theorem 3]{BS} in this generality, with the inequality \\eqref{eq:steep}.",
+   "why": "Checked in both. FS: cones closed, convex, without line, with non-empty interior, continuous for the Hausdorff distance; « globally hyperbolic » is stably causal, and the curves between two points stay in a compact set. Their Cauchy time function is smooth with df > 0; « steep » is in BS only, for the norm of a complete metric."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "such that $T$ is the first component of $\\Psi$, and that the velocity of each line $t\\mapsto\\Psi^{-1}(t,s)$ is in $\\Omega'$.\n\\end{corollary}\n\\end{structural}\n",
+   "new": "such that $T$ is the first component of $\\Psi$, and that the velocity of each line $t\\mapsto\\Psi^{-1}(t,s)$ is in $\\Omega'$.\n\\end{corollary}\n\\end{structural}\nThe product is \\cite[Corollary 1.8]{BS}, where nothing is said of the lines.\n",
+   "why": "Attribution. In BS the lines follow the gradient of T for an auxiliary metric."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "\\cite{BS} for closed ones, from which we take the definitions, the statements on limits and stability, and the theorem on smooth functions;",
+   "new": "\\cite{BS} for closed ones, which are also allowed there to be equal to $T_xM$, and from which we take the definitions, the statements on limits and stability, and the theorem on smooth functions;",
+   "why": "Their closed cones are « singular or regular » (Definition 1.1); ours are the regular ones. In their Theorem 3 hyperbolic excludes the singular points, so nothing changes."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "\\item An \\defn[cone field!open]{open cone field} $\\Omega$ is an open subset of $TM$ whose fibres $\\Omega(x)$ are convex cones.\n\\end{assertions}",
+   "new": "\\item An \\defn[cone field!open]{open cone field} $\\Omega$ is an open subset of $TM$ whose fibres $\\Omega(x)$ are convex cones.\n\\item Let $\\Omega\\subset C$. A \\defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\\gamma:[a,b]\\to M$, $a\\leq b$, Lipschitz in the charts, such that $\\gamma'(t)\\in C(\\gamma(t))\\cup\\{0\\}$ for almost every $t$. We write $x\\leq_Uy$ if there is one from $x$ to $y$ with values in $U$. A \\defn{time-like arc} is a map $\\gamma:[a,b]\\to M$ of class $C^1$, $a<b$, with $\\gamma'(t)\\in\\Omega$ for every $t$. We write $x\\ll_Uy$ if there is a chain of time-like arcs in $U$ from $x$ to $y$.\n\\end{assertions}",
+   "why": "Hierarchy. The two relations and the two kinds of curves are used in every ruled statement of the chapter, and were in unruled prose. To be applied with the next one."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "signal goes through $x$. Now let $\\Omega\\subset C$.\n\\begin{itemize}\n\\item A \\defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\\gamma:[a,b]\\to M$, $a\\leq b$, Lipschitz in the charts, such that $\\gamma'(t)\\in C(\\gamma(t))\\cup\\{0\\}$ for almost every $t$.\\footnote{In a chart, a Lipschitz map is differentiable almost everywhere, by Rademacher's theorem, and is the integral of its derivative.} We write $x\\leq_Uy$ if there is one from $x$ to $y$ with values in $U$.\n\\item A \\emph{time-like arc} is a map $\\gamma:[a,b]\\to M$ of class $C^1$, $a<b$, with $\\gamma'(t)\\in\\Omega$ for every $t$. We write $x\\ll_Uy$ if there is a chain of time-like arcs in $U$ from $x$ to $y$.\n\\end{itemize}\n",
+   "new": "signal goes through $x$. In a chart, a Lipschitz map is differentiable almost everywhere, by Rademacher's theorem, and is the integral of its derivative.\n",
+   "why": "With the previous one."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "Let $g$ be a Lorentzian metric on $M$ which is only \\emph{continuous}, and let $X$ be a continuous vector field with $g(X,X)<0$, which says what the future is. We set\n$$C_g=\\{v\\neq0:g(v,v)\\leq0,\\ g(X,v)<0\\},\\qquad\\Omega_g=\\{v:g(v,v)<0,\\ g(X,v)<0\\}.$$\n",
+   "new": "\\begin{structural}\n\\begin{definition}[Causality of a metric]\\label{def:metric}\nLet $g$ be a \\emph{continuous} Lorentzian metric on $M$, with a \\defn{time orientation}: a continuous vector field $X$ with $g(X,X)<0$, which says what the future is. We set\n$$C_g=\\{v\\neq0:g(v,v)\\leq0,\\ g(X,v)<0\\},\\qquad\\Omega_g=\\{v:g(v,v)<0,\\ g(X,v)<0\\}.$$\nThe \\emph{causality of $g$} is that of $\\Omega_g\\subset C_g$.\n\\end{definition}\n\\end{structural}\n",
+   "why": "Hierarchy. C_g, Ω_g and « the causality of g » are used in the ruled cor:metric and thm:lipschitz, and were defined in unruled prose and in a proposition; « time orientation » was not defined at all. To be applied with the next one."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "major",
+   "old": "$C_g$ is a closed cone field, and $\\Omega_g\\subset C_g$ is an open one, with no empty fibre. The causality that they define is called the \\emph{causality of $g$}. For it, every point",
+   "new": "$C_g$ is a closed cone field, and $\\Omega_g\\subset C_g$ is an open one, with no empty fibre. So the causality of $g$ is defined. For it, every point",
+   "why": "With the previous one."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "with a time orientation, whose causality is globally hyperbolic.",
+   "new": "with a time orientation, whose causality (Definition \\ref{def:metric}) is globally hyperbolic.",
+   "why": "A link to the definition, for the reader and for the gate."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "\\item \\emph{Hyperbolic} cone fields (Definition \\ref{def:conefield-hyperbolic}) are the globally hyperbolic ones, and they remain so when the cones are opened a little (Theorem \\ref{thm:conefield-stability}).\n\\item A hyperbolic cone field has a smooth Cauchy time function (Theorem \\ref{thm:smooth-clock}). Hence the manifold is a smooth product (Corollary \\ref{cor:smooth-splitting}).\n\\item A continuous Lorentzian metric is a cone field, so it has all this (Corollary \\ref{cor:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \\ref{thm:lipschitz}).",
+   "new": "\\item \\emph{Hyperbolic} cone fields (Definition \\ref{def:conefield-hyperbolic}): global hyperbolicity, read on the closed cones. They remain hyperbolic when the cones are opened a little (Theorem \\ref{thm:conefield-stability}).\n\\item If no cone is empty, a hyperbolic cone field has a smooth Cauchy time function (Theorem \\ref{thm:smooth-clock}). Hence the manifold is a smooth product (Corollary \\ref{cor:smooth-splitting}).\n\\item A continuous Lorentzian metric gives a cone field (Definition \\ref{def:metric}). If it is globally hyperbolic, it has all this (Corollary \\ref{cor:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \\ref{thm:lipschitz}).",
+   "why": "The spine says too much three times: hyperbolic is stronger than globally hyperbolic when the open cones may be empty (Exercise « Why compact is asked »); the clock needs cones which are not empty; a metric has to be globally hyperbolic."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "the causality of $\\Omega\\subset C$ is tarentin (Definition \\ref{def:tarentin}), and $C$ is hyperbolic if and only if it is globally hyperbolic (Definition \\ref{def:hyperbolic}).",
+   "new": "the causality of $\\Omega\\subset C$ is tarentin (Definition \\ref{def:tarentin}), and $C$ is hyperbolic if and only if this causality is globally hyperbolic (Definition \\ref{def:hyperbolic}).",
+   "why": "« it » was read as C."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "{Below Lipschitz regularity, push-up and plainness fail.}",
+   "new": "{Below Lipschitz regularity, push-up and plainness may fail.}",
+   "why": "A metric which is not Lipschitz may have both: a conformal factor changes nothing."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "If the claim was false for $\\delta$,",
+   "new": "If the claim were false for $\\delta$,",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "severity": "minor",
+   "old": "We write $J$ for $C$.",
+   "new": "We write $J$ for $J_C$.",
+   "why": "English: $J$ is a set of the relation, not the cone field."
+  }
+ ],
+ "lean": {
+  "method": "Statements read in the sources; nothing built. No sorry in the files that contain them. All are in the strict libraries Causal and Lorentz.",
+  "missing": [],
+  "against_text": [
+   "Every name of the chapter exists. Causal.ConePair.exists_smooth_splitting_timelike is declared with _root_ in Lorentz/ConeSplitting/Theorem.lean: a search in lean-causal does not find it.",
+   "def:conefield: Lean allows the full cone and asks « regular » where needed (IsHyperbolic.regular, hypothesis hreg of exists_opens_closure_le). The text excludes it, so drops nothing.",
+   "thm:conefield-limits (1): the Lean conclusion is for any closed C which contains the intersection. Stronger.",
+   "lem:enlarge: Lean asks of the K_j only that the complements of their interiors are locally finite. Stronger.",
+   "lem:step: no single Lean statement; exists_step_off_past and _future, with isOpen_setOf_incAt. They ask Ω'(x) not empty, a consequence of C(x) not empty, and closedness and no loop at x for D, which hyperbolic gives.",
+   "thm:conefield-stability: two names for the two sentences. exists_enlargement gives an Ω' whose closed hull is hyperbolic, and this is what of_enlargement asks.",
+   "thm:smooth-clock: Lean for every arc-connected causality with this ≤, M of class C^n, ρ of class C^1. Stronger.",
+   "cor:smooth-splitting: in the case Ω' ⊂ C the Lean statement has the open field of the pair; the pair being arbitrary, it is the text. Both ask dim K + 1 = dim M, the model of S: no loss.",
+   "thm:lipschitz: coneCausality_* are for the causality of the text; causality_* for piecewise C^1 curves.",
+   "ex:bubble-proof: bubble_at_origin, causallyPlain_iff, pushUp_iff are for C^1 curves; causality_eq_coneCausality carries them. Said by the writer; right.",
+   "Hypotheses dropped by the text: none."
+  ],
+  "worth_quoting": [
+   "Causal.ClosedConeField.IsHyperbolic.le_iff_forall_cauchyTimeFunction (Exercise « The clocks know the order » (1)), Causal.originless_globallyHyperbolic_not_isHyperbolic, Causal.constPair_le_iff_of_convex: the gate has no mark for exercises."
+  ]
+ },
+ "references": {
+  "checked": [
+   "Bernard-Suhr, arXiv 1512.08410v3, read: Definitions 1.1, 1.2 (closed cone fields), (GH1)-(GH2) hyperbolic, Theorem 3 (steep), Corollaries 1.7 and 1.8, Lemma 2.13 (limits), section 4.2 (de Rham), Proposition 5.1 (collar), Lemma 5.12 (length). The sentences of the chapter on their proofs are right.",
+   "Fathi-Siconolfi, Math. Proc. Cambridge Philos. Soc. 152 (2012) 303-339, read on HAL (hal-00660452, version of August 2011): continuous cone structures, closed convex cones with non-empty interior and no line; globally hyperbolic = stably causal and curves between two points in a compact set; Theorems 1.1 (stably causal: smooth time function), 1.2 (stability), 1.3 (smooth Cauchy time function).",
+   "Chruściel-Grant: arXiv 1111.0400 is right (downloaded and read); Example 1.11, Lemma 1.15, Theorem 1.20 are the right numbers. Some Lean files and kb entries say 1110.0400: to correct there."
+  ],
+  "bibliography": "FS: add the pages 303--339."
+ },
+ "hierarchy": {
+  "verdict": "Every ruled statement passes the test. Two groups of definitions were drowned: corrected (two pairs of edits).",
+  "each_ruled_passage": [
+   {
+    "point": "def:conefield, thm:conefield-causality",
+    "structural": true
+   },
+   {
+    "point": "thm:conefield-limits",
+    "structural": true,
+    "note": "(2) is the hypothesis of the converse of Geroch (Chapter 4); (1) is used by the three theorems which follow."
+   },
+   {
+    "point": "def:conefield-hyperbolic, thm:conefield-stability",
+    "structural": true
+   },
+   {
+    "point": "thm:smooth-clock, cor:smooth-splitting",
+    "structural": true
+   },
+   {
+    "point": "cor:metric",
+    "structural": true,
+    "note": "a goal: reason B."
+   },
+   {
+    "point": "thm:lipschitz",
+    "structural": true,
+    "note": "Chapter 5 applies to no metric without it."
+   }
+  ],
+  "rightly_unruled": [
+   "lem:form, lem:segment, lem:enlarge, lem:step, prop:hyperbolic, prop:metric: tools",
+   "« enlargement », « steep »: words of the proofs; steep is defined after the theorem, whose statement does not need it"
+  ],
+  "examples": "No proof of a ruled statement rests on an example or an exercise.",
+  "plan": "PLAN.md, Chapter 6, to complete: def:conefield, thm:conefield-limits, def:conefield-hyperbolic, def:metric, cor:metric. lecture.toml: cor:metric and thm:lipschitz as the writer proposes."
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "\nWe say where our proofs differ. In the whole chapter,",
+   "new": "\nIn the whole chapter,",
+   "why": "The text says it where it happens."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "\\noindent The closedness of $C$ was not used. It gives limits. The tool is a linear form, which plays the role of a clock near a point.",
+   "new": "\\noindent The closedness of $C$ was not used. It serves for limits.",
+   "why": "The title of the lemma says the rest."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "Theorem \\ref{thm:conefield-limits} (2) is local. For the whole of $M$, we need the global hypotheses. The definition reads $C$ only.",
+   "new": "Here are the global hypotheses. They read $C$ only."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "\\noindent We now open the cones. An",
+   "new": "\\noindent An"
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "Theorem \\ref{thm:geroch} gives a continuous time function, by the volume of the past. It needs a measure adapted to the cones, and a volume is not smooth. For cone fields there is another way, by the cones themselves.",
+   "new": "Theorem \\ref{thm:geroch} gives a time function by the volume of the past, which is continuous, and not smooth in general. For cone fields there is another way.",
+   "why": "Also: a volume may be smooth."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "If $\\Omega$ has no empty fibre, $c$ leaves every compact set by Theorem \\ref{thm:escape}. Here is a proof which asks nothing of $\\Omega$. The function",
+   "new": "(If $\\Omega$ has no empty fibre, $c$ leaves every compact set by Theorem \\ref{thm:escape}; what follows asks nothing of $\\Omega$.) The function"
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "All this is without push-up, which a cone field does not have in general (Example \\ref{ex:wide}), even if it is that of a continuous metric (Example \\ref{ex:bubble-proof}). A little more regularity gives it.",
+   "new": "None of this uses push-up, which a continuous metric may not have (Example \\ref{ex:bubble-proof}). A little more regularity gives it."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": " Nothing links $\\Omega$ and $C$ except the inclusion.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "This page is not part of the notes. Two questions depend on you; their mathematics is above.",
+   "new": "Two questions depend on you."
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "We propose the Lipschitz curves below the class $C^2$. Do you agree?",
+   "new": "May we take the Lipschitz curves below the class $C^2$?"
+  },
+  {
+   "file": "lectures/ett/06-cone-fields.tex",
+   "old": "\\emph{Limits of steps are steps}: if the $k$-th curve",
+   "new": "\\emph{Limits of steps:} if the $k$-th curve",
+   "why": "« Limits of steps are steps » is also not exact: the limit of full steps is a causal curve whose ends are at distance at least r_i, not a full step for the rule of cutting."
+  }
+ ],
+ "version": "The working copy of 2026-12-30.",
+ "audited": {
+  "lectures/ett/06-cone-fields.tex": "ecf7aa2509d3ed0cb22c9d027a35650b7bb68eb07678cb60f84e79e6c1b228cf"
+ },
+ "method": "By hand; Lean read, not built; the three articles read. Each `old` occurs once; corrections and cuts do not overlap, and were applied together to a copy which compiles.",
+ "not_checked": [
+  "The statement of thm:geroch and the definition of a Cauchy time function: Chapters 3 and 4 are not written; the chapter uses « continuous, open, increasing along ≤, strictly along ≪, with limits ±∞ along each inextensible curve »."
+ ]
+}

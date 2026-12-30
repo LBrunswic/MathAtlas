@@ -1,0 +1,398 @@
+\section{Cone fields and continuous metrics}\label{ch:cones}
+
+\begin{spine}{Suppose that we only know, at each point, in which directions a signal may go, and that these cones vary badly. What is left of the theory, and is there still a \emph{smooth} clock?}
+\item A closed cone field, with an open one inside it, gives a causality (Theorem \ref{thm:conefield-causality}). A limit of causal curves is causal, and the relation is closed on small open sets (Theorem \ref{thm:conefield-limits}).
+\item \emph{Hyperbolic} cone fields (Definition \ref{def:conefield-hyperbolic}): global hyperbolicity, read on the closed cones. They remain hyperbolic when the cones are opened a little (Theorem \ref{thm:conefield-stability}).
+\item If no cone is empty, a hyperbolic cone field has a smooth Cauchy time function (Theorem \ref{thm:smooth-clock}). Hence the manifold is a smooth product (Corollary \ref{cor:smooth-splitting}).
+\item A continuous Lorentzian metric gives a cone field (Definition \ref{def:metric}). If it is globally hyperbolic, it has all this (Corollary \ref{cor:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \ref{thm:lipschitz}).
+\end{spine}
+
+\noindent This chapter serves the second reason of the introduction: theorems which do not break. References: \cite{FS} for continuous cone fields, \cite{BS} for closed ones, which are also allowed there to be equal to $T_xM$, and from which we take the definitions, the statements on limits and stability, and the theorem on smooth functions; \cite{Min} for more.
+In the whole chapter, $M$ is a manifold of class $C^\infty$, of dimension $d\geq1$, Hausdorff, with a countable basis.
+
+\subsection{The causality of a cone field}\label{sec:conefields}
+
+A \emph{convex cone} of a vector space is a subset stable under sums and under multiplication by positive numbers. It may be empty.
+
+\begin{structural}
+\begin{definition}[Cone fields]\label{def:conefield}
+\begin{assertions}
+\item A \defn[cone field!closed]{closed cone field} $C$ is the data of a convex cone $C(x)\subset T_xM$ for each $x\in M$, contained in $\{l>0\}$ for some linear form $l$ on $T_xM$, such that $\{(x,v):v\in C(x)\text{ or }v=0\}$ is closed in $TM$.
+\item An \defn[cone field!open]{open cone field} $\Omega$ is an open subset of $TM$ whose fibres $\Omega(x)$ are convex cones.
+\item Let $\Omega\subset C$. A \defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\gamma:[a,b]\to M$, $a\leq b$, Lipschitz in the charts, such that $\gamma'(t)\in C(\gamma(t))\cup\{0\}$ for almost every $t$. We write $x\leq_Uy$ if there is one from $x$ to $y$ with values in $U$. A \defn{time-like arc} is a map $\gamma:[a,b]\to M$ of class $C^1$, $a<b$, with $\gamma'(t)\in\Omega$ for every $t$. We write $x\ll_Uy$ if there is a chain of time-like arcs in $U$ from $x$ to $y$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+\noindent The vectors of $C$ are the velocities allowed to a signal, those of $\Omega$ the velocities smaller than that of light. Closed means that a limit of allowed velocities is allowed or zero: \emph{the cones may jump, but only by becoming larger at the limit}. We have $0\notin C(x)$, and $C(x)$ may be empty: no
+signal goes through $x$. In a chart, a Lipschitz map is differentiable almost everywhere, by Rademacher's theorem, and is the integral of its derivative.
+
+\begin{structural}
+\begin{theorem}\label{thm:conefield-causality}\lean{Causal.ConePair.causality, Causal.ConePair.causality_causallyArcConnected}
+Let $\Omega\subset C$ be an open and a closed cone field. The relations $\leq_U$ and $\ll_U$ form a causality on $M$, and it is arc-connected (Definition \ref{def:arc}).
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{Order, monotonicity.} Curves can be put end to end, constant curves are causal, and time-like arcs are causal curves.
+
+\emph{Openness.} Let $\gamma:[a,b]\to U$ be the last arc of a chain from $x$ to $y$, and $v=\gamma'(b)$. We work in a chart at $y$. As $\Omega$ is open, there is $\varepsilon>0$ such that $w\in\Omega(z)$ and $z\in U$ if $\abs{z-y}<\varepsilon$ and $\abs{w-v}<\varepsilon$. For $s<b$ close to $b$, $\gamma(s)$ is at distance less than $\varepsilon$ from $y$, and
+$(y-\gamma(s))/(b-s)$ at distance less than $\varepsilon$ from $v$. This remains true if $y$ is replaced by a point $y'$ near $y$. So the segment from $\gamma(s)$ to $y'$, travelled in the time $b-s$, is a time-like arc in $U$, and $x\ll_Uy'$. The other half follows by time reversal, which replaces the cones by their opposites.
+
+\emph{Gluing, arcs.} Let $\gamma:[a,b]\to U$ be a causal curve, and $(O_i)$ a cover of $U$. By compactness we can cut $[a,b]$ into intervals which are sent by $\gamma$ into one of the $O_i$. This gives the chain. The same holds for time-like arcs. Moreover each piece of $\gamma$ is a causal curve, so $\gamma$ is locally increasing for $\leq$.
+\end{proof}
+
+\noindent The closedness of $C$ was not used. It serves for limits.
+
+\begin{lemma}[A clock near a point]\label{lem:form}\lean{Causal.ClosedConeField.exists_norm_le_form, Causal.IsLipCurve.norm_sub_le_form, Causal.exists_forms_margin}
+Let $C$ be a closed cone field and $x\in M$. We work in a chart at $x$, with a norm.
+\begin{assertions}
+\item There are a linear form $l$, $\delta>0$ and a neighbourhood $B$ of $x$ such that $l(v)\geq\delta\abs v$ for all $y\in B$ and $v\in C(y)$. So, along a causal curve $\gamma$ of $C$ in $B$,
+\begin{equation}\label{eq:form}
+\delta\,\abs{\gamma(t)-\gamma(s)}\leq l(\gamma(t))-l(\gamma(s))\mean{if}s\leq t.
+\end{equation}
+\item Let $\Omega'$ be an open cone field with $C(x)\subset\Omega'(x)$. There are linear forms $l_1,\dots,l_N$, $N\geq1$, which are positive on $C(x)$, such that every $v$ with $\abs v=1$ and $l_i(v)\geq-1$ for all $i$ is in $\Omega'(x)$.
+\end{assertions}
+\end{lemma}
+\begin{proof} (1) Let $l$ be positive on $C(x)$. The set of unit vectors of $C(x)$ is compact, so $l\geq2\delta$ on it for some $\delta>0$. If the claim were false for $\delta$, there would be $y_n\to x$ and unit vectors $v_n\in C(y_n)$ with $l(v_n)<\delta$. A limit $v$ of a subsequence is a unit vector, in $C(x)$ since $C$ is closed, and $l(v)\leq\delta$: a
+contradiction. For \eqref{eq:form}, $\abs{\gamma(t)-\gamma(s)}\leq\int_s^t\abs{\gamma'}\leq\frac1\delta\int_s^tl(\gamma')$.
+
+(2) Let $v$ be a unit vector which is not in $\Omega'(x)$, hence not in $C(x)$. As $C(x)\cup\{0\}$ is a closed convex cone, there is a linear form $m\geq0$ on $C(x)$ with $m(v)<0$. Adding a small multiple of $l$ and multiplying by a constant, we obtain a form positive on $C(x)$ and less than $-1$ at $v$, hence near $v$. Finitely many of these
+neighbourhoods cover the compact set of unit vectors which are not in $\Omega'(x)$. We add $l$ to the list if it is empty.
+\end{proof}
+
+\begin{lemma}\label{lem:segment}\lean{Causal.ClosedConeField.eq_or_coneLt_of_coneLe}
+Let $C$ be a closed cone field contained in an open one $\Omega'$. If a causal curve of $C$ goes from $x$ to $y\neq x$, there is a chain of time-like arcs of $\Omega'$ from $x$ to $y$.
+\end{lemma}
+\begin{proof} Let $z\in M$, and let $l_i$ be the forms of Lemma \ref{lem:form} (2) at $z$. By compactness, there is a ball $B$ around $z$ such that, for $z'\in B$, the $l_i$ are positive on $C(z')$, and the unit vectors on which all the $l_i$ are $\geq0$ are in $\Omega'(z')$. Along a causal curve of $C$ in $B$, from $p$ to $q\neq p$, the $l_i$ do not decrease, so
+$l_i(q-p)\geq0$, and the segment from $p$ to $q$ is a time-like arc of $\Omega'$. It remains to cut the curve from $x$ to $y$ into pieces contained in such balls, and to forget the pieces with equal ends.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Limits of causal curves]\label{thm:conefield-limits}\lean{Causal.IsLipCurve.of_tendsto_of_equiLipschitz, Causal.ConePair.exists_opens_closure_le}
+\begin{assertions}
+\item Let $C_0\supset C_1\supset\cdots$ be closed cone fields with intersection $C$, and let $\gamma_n:[0,1]\to M$ be a causal curve of $C_n$. If the $\gamma_n$ converge uniformly to $\gamma$ and are Lipschitz with the same constant in the charts, then $\gamma$ is a causal curve of $C$.
+\item Every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed in $U\times U$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) The curve $\gamma$ is Lipschitz. Let $t$ be a point where it has a derivative $v$, and assume that $v\notin C(\gamma(t))\cup\{0\}$. As in the proof of Lemma \ref{lem:form} (2), there is a linear form $l$, in a chart at $\gamma(t)$, positive on $C(\gamma(t))$ and with $l(v)<0$. Then $l\geq0$ on $C_n(y)$ for $n$ large and $y$ near
+$\gamma(t)$: otherwise there are unit vectors $v_n\in C_n(y_n)$ with $y_n\to\gamma(t)$ and $l(v_n)<0$; a limit is in all the $C_m(\gamma(t))$, hence in $C(\gamma(t))$, and $l\leq0$ on it. So $l\circ\gamma_n$ does not decrease near $t$, for $n$ large, and neither does $l\circ\gamma$. Hence $l(v)\geq0$, a contradiction.
+
+(2) Let $l$, $\delta$, $B$ be as in Lemma \ref{lem:form} (1), and let $x$ be the origin of the chart. For $r$ small, the closure of
+$$U=\{y:\delta\abs y+\abs{l(y)}<r\}$$
+is in $B$. \emph{A causal curve in $B$ with both ends in $U$ stays in $U$}: by \eqref{eq:form} the inequality $\delta\abs y<r+l(y)$ passes from a point of the curve to the later ones, and $\delta\abs y<r-l(y)$ to the earlier ones. Let $x_n\leq_Uy_n$ with $x_n\to x_\infty\in U$ and $y_n\to y_\infty\in U$, and let $\gamma_n:[0,1]\to U$ be causal curves from $x_n$ to $y_n$.
+We take as a new parameter $l(\gamma_n(t))-l(x_n)+t$, divided by its value at $t=1$, which is in $[1,1+2r]$. By \eqref{eq:form}, the new curves are Lipschitz with the constant $(1+2r)/\delta$; they are still causal, since the change of parameter has a Lipschitz inverse. By Ascoli's theorem a subsequence converges uniformly, and by (1), with $C_n=C$, its limit is a causal
+curve from $x_\infty$ to $y_\infty$. It is in $\overline U\subset B$, so in $U$.
+\end{proof}
+
+\subsection{Hyperbolic cone fields}\label{sec:conefield-hyperbolic}
+
+Here are the global hypotheses. They read $C$ only.
+
+\begin{structural}
+\begin{definition}[Hyperbolic]\label{def:conefield-hyperbolic}
+A closed cone field $C$ is \defn[hyperbolic cone field]{hyperbolic} if $\leq$ has no time loop, and if $J(K,K')=\Jp{}(K)\cap\Jm{}(K')$ is compact for all compact subsets $K,K'$ of $M$.
+\end{definition}
+\end{structural}
+
+\begin{proposition}\label{prop:hyperbolic}\lean{Causal.ClosedConeField.IsHyperbolic.isClosed_le, Causal.ClosedConeField.IsHyperbolic.exists_tendsto_of_chain, Causal.ConePair.tarentin, Causal.ConePair.isHyperbolic_iff}
+Let $C$ be a closed cone field.
+\begin{assertions}
+\item If $C$ is hyperbolic, the relation $\leq$ is closed in $M\times M$.
+\item If $C$ is hyperbolic, a sequence $x_0\leq x_1\leq x_2\leq\cdots$ in a compact set converges.
+\item If $C$ contains an open cone field $\Omega$ with no empty fibre, the causality of $\Omega\subset C$ is tarentin (Definition \ref{def:tarentin}), and $C$ is hyperbolic if and only if this causality is globally hyperbolic (Definition \ref{def:hyperbolic}).
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Let $x_n\leq y_n$, $x_n\to x$, $y_n\to y$. Let $K$ be the set of the $x_n$ and of $x$, and $L$ a compact neighbourhood of $y$. For $n$ large $x_n$ is in the compact set $J(K,L)$, so $x$ is too, and there is $y'\in L$ with $x\leq y'$. As $L$ is arbitrarily small, $y$ is in the closure of $\Jp{}(x)$, and even of $J(x,L)$, which is compact. So $x\leq y$.
+
+(2) Let $y$ and $z$ be limits of subsequences. By (1), $x_n\leq z$ for all $n$, hence $y\leq z$. In the same way $z\leq y$, so $y=z$.
+
+(3) There is a small time-like arc through each point $x$, from $p$ to $q$, and $x$ is in the open set $\Ip{}(p)\cap\Ii{}(q)$: this is tarentin. If $C$ is hyperbolic, the intervals $J(p,q)$ are compact. Conversely, if the causality is globally hyperbolic, $J(K,K')$ is compact by Theorem \ref{thm:gh-consequences} (2).
+\end{proof}
+
+\noindent An \defn[enlargement]{enlargement} of $C$ is a closed cone field $D$ such that $C\subset\Omega'\subset D$ for some open cone field $\Omega'$. We write $J_D$ for the relation of $D$, and $\Ip{\Omega'}$ for that of $\Omega'$.
+
+\begin{lemma}[Enlargements]\label{lem:enlarge}\lean{Causal.ClosedConeField.exists_isEnlarging, Causal.ClosedConeField.exists_patched_enlargement}
+Let $C$ be a closed cone field.
+\begin{assertions}
+\item There are enlargements $C_0\supset C_1\supset\cdots$ of $C$ with intersection $C$, with $C_0$ in any given open cone field which contains $C$.
+\item Let $(K_j)$ be an exhaustion of $M$ by compact sets, $K_j\subset\Int K_{j+1}$, and let $(E_j)$ be enlargements of $C$. There is an enlargement $D$ with $D(x)\subset E_j(x)$ for all $j$ and all $x\notin\Int K_j$.
+\end{assertions}
+\end{lemma}
+\begin{proof} \emph{(a) If $C\subset\Omega'$, there is an enlargement $D\subset\Omega'$.} Let $x\in M$. Let $l$ be positive on $C(x)$, and apply Lemma \ref{lem:form} (2) to $\Omega'\cap\{l>0\}$. As in the proof of Lemma \ref{lem:segment}, near $x$ the forms $l_i$ are positive on $C$, and the vectors $v\neq0$ with $l_i(v)\geq0$ for all $i$ are in $\Omega'\cap\{l>0\}$. Take a locally finite cover
+$(V_a)$ of $M$ by open sets whose closures lie in such neighbourhoods, with forms $l_i^a$. Let $D(y)$ be the set of the $v\neq0$ such that $l^a_i(v)\geq0$ for all $i$ and all $a$ with $y\in V_a$. This is a closed cone field in $\Omega'$. It contains the open one given by $l_i^a(v)>0$ for all $i$ and all $a$ with $y\in\overline{V_a}$, which contains $C$.
+
+\emph{(b)} A vector $(x,v)$, $v\neq0$, which is not in $C$ has a neighbourhood disjoint from an open cone field which contains $C$: near $x$ the vectors with $m>0$, elsewhere all vectors, where $m$ is a form positive on $C(x)$ with $m(v)<0$, as in the proof of Lemma \ref{lem:form} (2). By Lindelöf's theorem there are open cone fields $\Omega'_0,\Omega'_1,\dots$ which contain $C$ and have no other common vector $v\neq0$. We construct $C_n$ by (a), in the intersection of $\Omega'_n$ with an
+open field between $C$ and $C_{n-1}$, or with the given field if $n=0$. As $0$ is not in the $C_n$, their intersection is $C$. This is (1).
+
+For (2), let $C\subset\Omega'_j\subset E_j$. The $(x,v)$ with $v\in\Omega'_j(x)$ for all $j$ such that $x\notin\Int K_j$ form an open cone field, since a compact set meets finitely many of the closed sets $M\wo\Int K_j$. It contains $C$, and we apply (a).
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Hyperbolicity is stable]\label{thm:conefield-stability}\lean{Causal.ClosedConeField.IsHyperbolic.exists_enlargement, Causal.ClosedConeField.IsHyperbolic.of_enlargement}
+Let $C$ be a hyperbolic closed cone field. There is an open cone field $\Omega'$ which contains $C$ and is contained in a hyperbolic closed cone field. Every closed cone field contained in $\Omega'$ is hyperbolic.
+\end{theorem}
+\end{structural}
+
+This is \cite[Theorem 1.2]{FS} for continuous cone fields, and \cite[Corollary 1.7]{BS}. In \cite{BS} it is deduced from the smooth clock, and curves are measured by their length for a complete Riemannian metric. Here it comes first, and we \emph{count steps}. \emph{The idea:} in a compact set, the causal curves of narrow enlargements have a bounded number of steps of a fixed size. Otherwise there would be, at the limit, an endless chain of $C$ in a compact
+set. It converges, by Proposition \ref{prop:hyperbolic} (2), and this is impossible for steps of a fixed size.
+
+\begin{proof} Let $(C_n)$ be the sequence of Lemma \ref{lem:enlarge} (1). We write $J$ for $J_C$.
+
+\emph{1. Steps.} Let $K$ be compact. By Lemma \ref{lem:form} (1) for $C_0$, we cover $K$ by finitely many balls $b_i$, in charts, of radius $r_i$, such that \eqref{eq:form} holds for $C_0$, hence for all the $C_n$, in the closed ball $2b_i$ of radius $2r_i$. We cut a causal curve of $C_n$ in $K$ as follows. It starts in some $b_i$. If it leaves the interior of $2b_i$, we cut it when it does so for the first
+time: this is a \emph{full step}, its ends are at distance at least $r_i$ in the chart. We go on from there. Every piece lies in one of the $2b_i$, and all are full steps, except perhaps the last one.
+
+\emph{Limits of steps:} if the $k$-th curve is a step of $C_{n_k}$ in $K\cap2b_i$, with $n_k\to\infty$, and if its ends converge, then the limits are the ends of a causal curve of $C$ in $K\cap2b_i$. Indeed, the steps can be parametrised with the same Lipschitz constant, as in the proof of Theorem \ref{thm:conefield-limits} (2), and we apply Theorem \ref{thm:conefield-limits} (1).
+
+\emph{2. There is $N$ such that, for $n\geq N$, no causal curve of $C_n$ in $K$ has $N$ full steps.} Otherwise, for each $k$, there are $n_k\geq k$ and a chain $x^k_0,\dots,x^k_k$ of full steps of $C_{n_k}$ in $K$. After a diagonal extraction, $x^k_m\to x_m$ for each $m$, and the $m$-th step is in the same ball $2b_{i(m)}$ for all large $k$. So $x_0\leq x_1\leq\cdots$, and $x_m$, $x_{m+1}$ are at distance at least $r_{i(m)}$ in the
+chart of $b_{i(m)}$. By Proposition \ref{prop:hyperbolic} (2), the $x_m$ converge. One of the balls occurs for infinitely many $m$, and in its chart the distance from $x_m$ to $x_{m+1}$ tends to $0$: a contradiction.
+
+\emph{3. Consequences.} Let $x_k$ and $y_k$ be joined in $K$ by a causal curve of $C_{n_k}$, $n_k\to\infty$. If $x_k\to x$ and $y_k\to y$, then $x\leq y$ for $C$, since there are at most $N$ steps. Let $K_0=K_1=\varnothing$ and let $(K_j)$ be an exhaustion by compact sets with $J(K_j,K_j)\subset\Int K_{j+1}$, which exists since $J(K_j,K_j)$ is compact. For each $j$ there is a rank $n_j$ such that the causal
+curves of $C_{n_j}$ in $K_{j+2}$
+\begin{itemize}
+\item[(i)] stay in $\Int K_{j+1}$ if their ends are in $K_j$;
+\item[(ii)] are constant if they are closed;
+\item[(iii)] have a bounded number of steps.
+\end{itemize}
+For (i): otherwise there are $x_k\leq z_k\leq y_k$ for enlargements $C_{n_k}$, $n_k\to\infty$, with $x_k,y_k\in K_j$ and $z_k\in K_{j+2}\wo\Int K_{j+1}$. At the limit $z\in J(K_j,K_j)$, and $z\notin\Int K_{j+1}$. For (ii): a closed curve which is not constant has a full step, by \eqref{eq:form}. At the limit we obtain $x\leq x'\leq x$ with $x\neq x'$.
+
+\emph{4. Patching.} Let $D$ be the enlargement given by Lemma \ref{lem:enlarge} (2) for the $C_{n_j}$. Outside $K_j$, a causal curve of $D$ is one of $C_{n_j}$.
+
+\emph{A causal curve of $D$ with ends in $K_i$ stays in $\Int K_{i+1}$.} Otherwise, let $j\geq i$ be the largest integer such that the curve has a point $z\notin\Int K_{j+1}$. The curve is in $K_{j+2}$. Its part between the last point in $K_j$ before $z$ and the first one after $z$ is a curve of $C_{n_j}$ which contradicts (i).
+
+\emph{A closed causal curve of $D$ is constant.} Let $K_{j+1}$ be the first $K_i$ that it meets. We may start it there, so it is in $K_{j+2}$. It avoids $K_j$, so it is a curve of $C_{n_j}$, and we apply (ii).
+
+\emph{The relation $\leq$ of $D$ is closed.} Let $R_j$ be the relation « joined by a causal curve of $D$ in $K_j$ », and let $S_j$ be the same relation for the compact set $K_{j+2}\wo\Int K_j$, where $D\subset C_{n_j}$. By (iii), and by the limits of steps for the constant sequence $D$, $S_j$ is closed. Now a curve of $D$ in $K_{j+2}$ avoids $K_j$; or it goes to its first point $p$ in $K_j$, then to its last point $q$ in $K_j$, staying in $K_{j+1}$
+in between, then to its end. So $R_{j+2}$ is the union of $S_j$ and of the relations composed of $S_j$ or nothing up to $p\in K_j$, $R_{j+1}$ from $p$ to $q\in K_j$, and $S_j$ or nothing. As $K_j$ is compact, compositions of closed relations through $K_j$ are closed. By induction, all the $R_j$ are closed. If $x_k\leq y_k$ converge for $D$, all these points are in some $K_i$, so $(x_k,y_k)\in R_{i+1}$ and the limit is in $R_{i+1}$.
+
+So $J_D(K,K')$ is closed, and contained in $K_{i+1}$ if $K,K'\subset K_i$: $D$ is hyperbolic. Let $C\subset\Omega'\subset D$, and let $C'$ be a closed cone field in $\Omega'$. It has no loop, and $J_{C'}(K,K')\subset J_D(K,K')$. Its causal curves from $K$ to $K'$ are curves of $D$ in the compact set $J_D(K,K')$. By 2 for the constant sequence $D$, they have a bounded number of steps, and limits of steps of $C'$ are steps of $C'$. So the relation of $C'$ is closed, and $J_{C'}(K,K')$ is compact.
+\end{proof}
+
+\subsection{The smooth clock}\label{sec:smooth}
+
+Theorem \ref{thm:geroch} gives a time function by the volume of the past, which is continuous, and not smooth in general. For cone fields there is another way.
+
+\begin{structural}
+\begin{theorem}[Smooth clock]\label{thm:smooth-clock}\lean{Causal.ClosedConeField.IsHyperbolic.exists_smooth_cauchyTimeFunction, Causal.exists_contMDiff_isProperMap}
+Let $C$ be a hyperbolic closed cone field with no empty fibre, $\Omega\subset C$ an open cone field, and $\rho:M\to\R$ a proper function of class $C^\infty$. There is a function $T:M\to\R$ of class $C^\infty$ such that
+\begin{equation}\label{eq:steep}
+dT(v)>0\mean{and}dT(v)\geq\abs{d\rho(v)}\mean{for all}v\in C.
+\end{equation}
+It satisfies $T(x)<T(y)$ if $x\leq y$ and $x\neq y$. It is a Cauchy time function of the causality of $\Omega\subset C$, and each level $T^{-1}(s)$ is a Cauchy surface (Definition \ref{def:cauchy}).
+\end{theorem}
+\end{structural}
+
+The theorem is due to Fathi and Siconolfi \cite[Theorem 1.3]{FS} for continuous fields of cones with an interior, which they also assume stably causal, and to Bernard and Suhr \cite[Theorem 3]{BS} in this generality, with the inequality \eqref{eq:steep}. A function $\rho$ exists: with $(K_j)$ an exhaustion, take $\rho=\sum_j(1-\chi_j)$, where $\chi_j$ is $1$ on $K_j$ and has its support in $K_{j+1}$. We say that $T$ is \defn[steep function]{steep} for $\rho$ if \eqref{eq:steep} holds.
+
+\medskip
+\noindent\textbf{The idea.} \emph{(a)} Let $D$ be a hyperbolic enlargement of $C$, and let $A$ be a future for $D$. A signal of $C$ can enter $A$, and cannot leave it. So « being in $A$ » is a clock with two values, $0$ and $1$. The wider cones leave some room at the boundary of $A$, and in this room the passage from $0$ to $1$ can be made smooth. \emph{(b)} Such a step is constant far from $\partial A$, so it is a good clock only near one point. We add steps,
+one compact layer after the other, in such a way that the sum is finite near each point. \emph{(c)} With large coefficients, the sum controls $\rho$. So a signal which goes to infinity sees $T$ go to infinity.
+
+Bernard and Suhr smooth the boundary of $A$ by the method of de Rham, and use a collar of it. Our steps are given by a formula, a sum of exponentials, and the function $\rho$ replaces their complete Riemannian metric.
+
+\begin{lemma}[Step functions]\label{lem:step}\lean{Causal.exists_cap, Causal.IsFutureSet.exists_step, Causal.exists_step_off_past, Causal.exists_step_off_future, Causal.isOpen_setOf_incAt}
+Let $D$ be a hyperbolic enlargement of $C$, $K$ a compact set, and $x$ a point which is not in $J_D(K,K)$, with $C(x)\neq\varnothing$. There is a function $f:M\to\R$ of class $C^\infty$ such that $df(v)\geq0$ for all $v\in C$, $f=0$ on $K$, and $df(v)>0$ for all $v\in C(y)$ and all $y$ near $x$.
+\end{lemma}
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.15]
+\fill[blue!8] (-3.1,1.9) .. controls (-1.6,0.9) and (-0.6,0.15) .. (0,0) .. controls (0.6,0.15) and (1.6,0.9) .. (3.1,1.9) -- cycle;
+\draw[dashed,gray] (0,0)--(-2.9,2.2) (0,0)--(2.9,2.2);
+\draw[thick,red!65!black] (-1.75,1.9) .. controls (-0.5,0.5) and (-0.2,-0.22) .. (0,-0.22) .. controls (0.2,-0.22) and (0.5,0.5) .. (1.75,1.9);
+\draw[gray] (0,0) circle (0.75); \draw[gray] (0,0) circle (1.45);
+\fill (0,0) circle (1.3pt) node[above=1pt]{$q$};
+\node[red!65!black] at (0,1.62){$w>0$}; \node at (2.05,1.62){$A$}; \node[gray,font=\small] at (0.93,-0.42){$\frac r2$}; \node[gray,font=\small] at (1.55,-0.55){$r$};
+\node[gray,font=\small] at (-3.25,1.35){$q+\Omega'$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{proof} Let $C\subset\Omega'\subset D$. We say that $A\subset M$ is a \emph{future set} if it contains the chronological future of its points for $\Omega'$. Then a point of $\Ip{\Omega'}(q)$ is in $A$ as soon as $q\in\overline A$, since its past is open. Let $g:\R\to\R$ be of class $C^\infty$, zero on $]-\infty,0]$, with $g>0$ and $g'>0$ on $]0,+\infty[$.
+
+\emph{1. A cap.} Let $p\in M$. In a chart at $p$, let $l_1,\dots,l_N$ be the forms of Lemma \ref{lem:form} (2). By compactness, there is $r>0$, as small as we want, such that for $y$ in the ball of radius $r$ around $p$ the $l_i$ are positive on $C(y)$, and the vectors $v\neq0$ with $l_i(v)\geq-\abs v$ for all $i$ are in $\Omega'(y)$. For $q$ near $p$, let
+$$w(y)=N+1-\sum_{i=1}^Ne^{-k\,l_i(y-q)}\mean{and}f_q=\chi\cdot(g\circ w),$$
+where $\chi\geq0$ is of class $C^\infty$, equal to $1$ if $\abs{y-p}\leq r/2$ and to $0$ if $\abs{y-p}\geq r$. We have $w(q)=1$, and $dw=k\sum_ie^{-kl_i(y-q)}l_i$ is positive on $C$. The set $w>0$ is a cone with a rounded tip, just below $q$. Indeed $w(y)>0$ implies $l_i(y-q)>-\log(N+1)/k$. Let $k$ be such that $\log(N+1)/k\leq r/4$. If $\abs{q-p}\leq r/4$ and $r/2\leq\abs{y-p}\leq r$, then $\abs{y-q}\geq r/4$, so $w(y)>0$ implies $y-q\in\Omega'$ and
+$y\in\Ip{\Omega'}(q)$. Hence:
+\begin{equation}\label{eq:cap}
+\text{if $A$ is a future set and $q\in\overline A$, then $df_q\geq0$ on $C(y)$ for all $y\notin A$.}
+\end{equation}
+If $\abs{y-p}<r/2$, then $\chi=1$ near $y$, and $df_q=g'(w)\,dw$. If $r/2\leq\abs{y-p}\leq r$, then $w(y)\leq0$, so $g(w)$ and $g'(w)$ are zero at $y$, and $df_q=0$. Farther away, $f_q=0$.
+
+\emph{2. A step.} Let $A$ be a future set and $\mathcal N$ an open set with $\overline A\subset\mathcal N$. Each $p\in\partial A$ has a cap $f_p$ with vertex $p$ and support in $\mathcal N$, and a multiple of it is larger than $1$ near $p$. A locally finite sum $h$ of such multiples is larger than $1$ on $\partial A$, has its support in $\mathcal N$, and satisfies $dh\geq0$ on $C$ outside $A$. Let $\psi:\R\to[0,1]$ be of class $C^\infty$, equal to $0$ on
+$]-\infty,0]$ and to $1$ on $[1,+\infty[$, with $\psi'>0$ on $]0,1[$. The function
+$$f=1\ \text{ on }A,\qquad f=\psi\circ h\ \text{ on }M\wo A$$
+is equal to $1$ near $\partial A$, so it is of class $C^\infty$. It is $0$ outside $\mathcal N$, and $df\geq0$ on $C$.
+
+\emph{3. Strict at $x$.} Assume first that $x\notin\Jm D(K)$. As $\Omega'(x)\supset C(x)$ is not empty, there are points $q\in\Ip{\Omega'}(x)$ as close to $x$ as we want, and $q\neq x$ since $D$ has no loop. Let $A=\Ip{\Omega'}(q)$. Its closure contains $q$, since $\Omega'(q)$ is not empty if $q$ is close to $x$. It is contained in $\Jp D(q)$, which is closed. So it does not meet $K$, since $x\leq q$ and $x\notin\Jm D(K)$, and it does not contain $x$, since $D$ has no loop. We take $h$ as in 2, with
+$\mathcal N=M\wo(K\cup\{x\})$, and we add to it $c\,f_q$, where $f_q$ is a cap in a chart at $p=x$ with support disjoint from $K$, and $c=1/(2f_q(x))$. This is possible: when $q$ tends to $x$, with $k$ and $r$ fixed, $w(x)$ tends to $1$. By \eqref{eq:cap}, 2 applies to $h+cf_q$. The function $f$ is $0$ on $K$, and at $x$
+$$df=\psi'(\tfrac12)\,c\,g'(w(x))\,dw>0\mean{on}C(x).$$
+It is positive on $C(y)$ for $y$ near $x$, by compactness, as in Lemma \ref{lem:form} (1). If $x\in\Jm D(K)$, then $x\notin\Jp D(K)$. We apply what precedes to the opposite cones, and change the sign of $f$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:smooth-clock}] \emph{1. The sum.} Let $D$ be a hyperbolic enlargement of $C$ (Theorem \ref{thm:conefield-stability}), and $(K_i)_{i\geq0}$ an exhaustion by compact sets with $J_D(K_i,K_i)\subset\Int K_{i+1}$. We set $K_i=\varnothing$ for $i<0$. The layers $L_i=K_i\wo\Int K_{i-1}$ are compact and cover $M$. A point of $L_i$ is not in $J_D(K_{i-2},K_{i-2})$. By Lemma \ref{lem:step} and compactness, a finite sum of
+step functions gives $f_i$ of class $C^\infty$ with $df_i\geq0$ on $C$, $f_i=0$ on $K_{i-2}$, and $df_i>0$ on the $C(x)$, $x\in L_i$. By compactness of the set of unit vectors of $C$ over $L_i$, there is $a_i>0$ with $a_i\,df_i\geq\abs{d\rho}$ on $C$ over $L_i$. We set $T=\sum_ia_if_i$. On $\Int K_m$ the terms with $i\geq m+2$ are zero, so $T$ is of class $C^\infty$. At a point of $L_i$, the $i$-th term gives \eqref{eq:steep}, and the others are $\geq0$ on $C$.
+
+\emph{2. Along the relation.} Let $\gamma$ be a causal curve from $x$ to $y$. Integrating \eqref{eq:steep} along $\gamma$,
+\begin{equation}\label{eq:rho}
+\abs{\rho(y)-\rho(x)}\leq T(y)-T(x).
+\end{equation}
+This holds with a multiple of $T$ for any function of class $C^\infty$ in place of $\rho$, since the image of $\gamma$ is compact. If $x\neq y$, we choose one with different values at $x$ and $y$, and obtain $T(x)<T(y)$. In particular, $T$ increases strictly along $\ll$, because $x\ll x$ is impossible: the arc would not be constant, and $C$ has no loop.
+
+\emph{3. At the ends of a curve.} Let $c$ be an inextensible causal curve (Definition \ref{def:inextensible}), defined on $\R$ after a change of parameter (by the argument below, it has no last point). (If $\Omega$ has no empty fibre, $c$ leaves every compact set by Theorem \ref{thm:escape}; what follows asks nothing of $\Omega$.) The function $T\circ c$ does not decrease. Assume that it is bounded on $[0,+\infty[$. By \eqref{eq:rho}, $\rho\circ c$ is bounded there. As $\rho$ is proper, $c([0,+\infty[)$ is in a compact set, and by Proposition \ref{prop:hyperbolic} (2) $c(t)$ has a limit $p$ when $t\to+\infty$. We may add $p$ to the curve: if $U$ is a small
+neighbourhood of $p$ for which $\leq_U$ is closed (Theorem \ref{thm:conefield-limits}), then $c(t)\leq_Uc(s)$ for $s\geq t$ large, hence $c(t)\leq_Up$. \emph{And there is a causal curve from $p$ to some $p'\neq p$}, by Peano's argument. Let $(C_n)$ be enlargements with intersection $C$, and $l$, $\delta$ and $B$ as in Lemma \ref{lem:form} (1), for $C_0$. From a point $y\in B$ we follow a segment, with a velocity
+$v\in C(y)$ such that $l(v)=1$, during a time $\eta$; then we start again from its end. The $(y,v)$ with $y$ in a compact ball, $v\in C(y)$ and $l(v)=1$ form a compact set, so if $\eta$ is small this broken line is a causal curve of $C_n$. It goes from $p$ to a point where $l$ has increased by a fixed amount. Its velocities are bounded by $1/\delta$; so for $n\to\infty$ a subsequence converges, to a causal curve of $C$ on which $l$ is not constant. Its end $p'\neq p$ is not on $c$, since there is no loop. Thus $c$ can be
+extended, a contradiction. So $T(c(t))\to+\infty$ when $t\to+\infty$, and in the same way $T(c(t))\to-\infty$ when $t\to-\infty$.
+
+\emph{4. Conclusion.} $T$ is continuous, and it is open since $dT\neq0$; so it is a Cauchy time function. By 3, $c$ meets $T^{-1}(s)$. If $T(c(t))=T(c(t'))=s$, with $t\leq t'$, then $c(t)\leq c(t')$ and $c(t)=c(t')$ by 2. So $T^{-1}(s)$ is a Cauchy surface.
+\end{proof}
+
+\noindent Conversely, a cone field which has a function steep for a proper function is hyperbolic (Exercise \ref{ex:steep}).
+
+\begin{structural}
+\begin{corollary}[Smooth splitting]\label{cor:smooth-splitting}\lean{Causal.ConePair.exists_smooth_splitting, Causal.ConePair.exists_smooth_splitting_timelike}
+Let $C$ be a hyperbolic closed cone field with no empty fibre, and let $\Omega'$ be an open cone field with no empty fibre, which contains $C$ or is contained in $C$. There are a smooth Cauchy time function $T$ of $C$, and a diffeomorphism $\Psi$ from $M$ onto $\R\times S$, $S=T^{-1}(0)$, such that $T$ is the first component of $\Psi$, and that the velocity of each line $t\mapsto\Psi^{-1}(t,s)$ is in $\Omega'$.
+\end{corollary}
+\end{structural}
+The product is \cite[Corollary 1.8]{BS}, where nothing is said of the lines.
+\begin{proof} Let $\Omega''$ and $D$ be an open and a closed cone field with $D$ hyperbolic, $C\subset D$, and $\Omega''\subset D\cap\Omega'$ without empty fibre: if $\Omega'\subset C$, we take $D=C$ and $\Omega''=\Omega'$; if $C\subset\Omega'$, we take $D$ given by Theorem \ref{thm:conefield-stability}, and for $\Omega''$ the intersection of $\Omega'$ with an open field between $C$ and $D$. Let $T$ be given by Theorem \ref{thm:smooth-clock} for $D$ and a proper function
+$\rho$. As $C\subset D$, it is steep for $C$ too, so it is a Cauchy time function of $C$, by parts 2 to 4 of the proof of this theorem. The set of the $v\in\Omega''(x)$ with $dT(v)=1$ is convex and not empty. A partition of unity gives a vector field $V$ of class $C^\infty$ with $V\in\Omega''$ and $dT(V)=1$. By \eqref{eq:steep}, $\abs{d\rho(V)}\leq1$. So on a bounded interval of time an integral curve of $V$ stays in a compact set, and the flow $(\Phi_t)$ of $V$ is defined for all times. As $T(\Phi_t(x))=T(x)+t$, the map $\Psi(x)=(T(x),\Phi_{-T(x)}(x))$ is the diffeomorphism
+that we want; its inverse is $(t,s)\mapsto\Phi_t(s)$, and $S$ is a hypersurface since $dT\neq0$.
+\end{proof}
+
+\subsection{Continuous Lorentzian metrics}\label{sec:metrics}
+
+\begin{structural}
+\begin{definition}[Causality of a metric]\label{def:metric}
+Let $g$ be a \emph{continuous} Lorentzian metric on $M$, with a \defn{time orientation}: a continuous vector field $X$ with $g(X,X)<0$, which says what the future is. We set
+$$C_g=\{v\neq0:g(v,v)\leq0,\ g(X,v)<0\},\qquad\Omega_g=\{v:g(v,v)<0,\ g(X,v)<0\}.$$
+The \emph{causality of $g$} is that of $\Omega_g\subset C_g$.
+\end{definition}
+\end{structural}
+
+\begin{proposition}\label{prop:metric}\lean{Lorentz.TimeOrientation.conePair, Lorentz.TimeOrientation.conePair_isRegularCone, Lorentz.TimeOrientation.conePair_nonempty, Lorentz.TimeOrientation.coneCausality_exists_closed, Lorentz.TimeOrientation.coneCausality_globallyHyperbolic_iff}
+$C_g$ is a closed cone field, and $\Omega_g\subset C_g$ is an open one, with no empty fibre. So the causality of $g$ is defined. For it, every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed, and it is globally hyperbolic if and only if $C_g$ is hyperbolic.
+\end{proposition}
+\begin{proof} A vector $v\neq0$ with $g(v,v)\leq0$ is not orthogonal to $X$. So $C_g\cup\{0\}$ is given by $g(v,v)\leq0$ and $g(X,v)\leq0$, which are closed conditions. That the fibres are convex cones is the reversed Cauchy-Schwarz inequality at one point, and $C_g(x)$ is in $\{v:-g(X,v)>0\}$. Finally $X\in\Omega_g$. So Theorem \ref{thm:conefield-causality} applies, and the rest is Theorem \ref{thm:conefield-limits} (2) and Proposition \ref{prop:hyperbolic} (3).
+\end{proof}
+
+\begin{structural}
+\begin{corollary}\label{cor:metric}\lean{Lorentz.TimeOrientation.exists_isSmoothCauchyTime_cone, Lorentz.TimeOrientation.IsSmoothCauchyTime.val_pos_of_mfderiv_eq_zero, Lorentz.TimeOrientation.exists_smooth_splitting, Lorentz.TimeOrientation.exists_stable}
+Let $g$ be a continuous Lorentzian metric with a time orientation, whose causality (Definition \ref{def:metric}) is globally hyperbolic.
+\begin{assertions}
+\item There is a Cauchy time function $T$ of class $C^\infty$ with $dT>0$ on $C_g$. Its levels are Cauchy surfaces, and the vectors tangent to them are space-like. There is a diffeomorphism from $M$ onto $\R\times S$, where $S$ is a level of such a function, for which the lines $\R\times\{s\}$ are time-like.
+\item There are an open cone field $\Omega'$ which contains $C_g$, and a function $T$ as in \assertion{1}, such that every time-oriented continuous metric $g'$ with $C_{g'}\subset\Omega'$ is globally hyperbolic, with $T$ as a Cauchy time function.
+\end{assertions}
+\end{corollary}
+\end{structural}
+\begin{proof} (1) By Proposition \ref{prop:metric}, we can apply Theorem \ref{thm:smooth-clock}, and Corollary \ref{cor:smooth-splitting} with $\Omega'=\Omega_g$. If $v\neq0$ and $dT(v)=0$, neither $v$ nor $-v$ is in $C_g$, so $g(v,v)>0$.
+
+(2) Let $C_g\subset\Omega'\subset D$ be given by Theorem \ref{thm:conefield-stability}, with $D$ hyperbolic, and let $T$ be steep for $D$ and for a proper function. If $C_{g'}\subset\Omega'$, then $C_{g'}$ is hyperbolic by the same theorem, and $T$ is steep for it. The parts 2 to 4 of the proof of Theorem \ref{thm:smooth-clock} apply.
+\end{proof}
+
+None of this uses push-up, which a continuous metric may not have (Example \ref{ex:bubble-proof}). A little more regularity gives it.
+
+\begin{structural}
+\begin{theorem}[Locally Lipschitz metrics]\label{thm:lipschitz}\lean{Lorentz.TimeOrientation.coneCausality_causallyPlain, Lorentz.TimeOrientation.coneCausality_pushUp, Lorentz.TimeOrientation.causality_causallyPlain, Lorentz.TimeOrientation.causality_pushUp}
+Let $g$ be a Lorentzian metric with a time orientation, whose coefficients in the charts are locally Lipschitz functions. Its causality is causally plain, hence has the push-up property.
+\end{theorem}
+\end{structural}
+This is due to Chruściel and Grant \cite[Lemma 1.15, Theorem 1.20]{CG}, and so is the idea of the proof: to push a causal curve along a time-like vector, more and more.
+
+\begin{proof} By Theorem \ref{thm:local}, it suffices to show the push-up property in a small open set $O$. We take $O$ in a chart, such that a constant vector $e$ is time-like, future, and $g_y(e,e)\leq-c$, $g_y(u,e)\leq-c\abs u$ for all $y\in O$ and $u\in C_g(y)$, with $c>0$ (Lemma \ref{lem:form} (1)). Let $U\subset O$ and $x\leq_Uy\ll_Uz$; the other case follows by time reversal. Let $\gamma:[0,1]\to U$ be a causal curve from $x$ to $y$, Lipschitz with the constant
+$\Lambda$. \emph{We push it to the future, more and more:}
+$$\gamma_\varepsilon(s)=\gamma(s)+\varepsilon\varphi(s)\,e,\qquad\varphi(s)=e^{\kappa s}-1.$$
+Let $u=\gamma'(s)$. From $\gamma(s)$ to $\gamma_\varepsilon(s)$ the coefficients of $g$ change by at most $A\varepsilon\varphi$, where $A$ does not depend on $\kappa$. So, at $\gamma_\varepsilon(s)$, for $\varepsilon$ small, $g(u,u)\leq A\varepsilon\varphi\abs u^2\leq A\Lambda\varepsilon\varphi\abs u$ and $g(u,e)\leq-\frac c2\abs u$. Hence
+$$g(\gamma_\varepsilon',\gamma_\varepsilon')=g(u,u)+2\varepsilon\varphi'g(u,e)+\varepsilon^2\varphi'^2g(e,e)\leq\varepsilon\,(A\Lambda\varphi-c\varphi')\abs u-c\,\varepsilon^2\varphi'^2\leq-c\,\varepsilon^2\kappa^2,$$
+if $c\kappa\geq A\Lambda$, since $\varphi'\geq\kappa\varphi$ and $\varphi'\geq\kappa$. Moreover $g(\gamma_\varepsilon',e)<0$, so $\gamma_\varepsilon'$ is in the future. As it is bounded, there is a small $\eta>0$ such that $\gamma_\varepsilon$ is a causal curve of the metric $g+\eta\abs\cdot^2$. This metric is Lorentzian on $O$ if $\eta\abs e^2<c$, so its cones form a closed cone field, and they are contained in $\Omega_g$. It is in $U$ for $\varepsilon$ small. By Lemma \ref{lem:segment}, $x\ll_U\gamma_\varepsilon(1)$, except for at most one $\varepsilon$. But $\gamma_\varepsilon(1)$ tends to $y$, so it is in the open set $\Ii U(z)$ for
+$\varepsilon$ small, and $x\ll_Uz$.
+
+Plainness: every $y\in\Jp U(A)$ is the limit of points $y'$ with $y\ll_Uy'$. By push-up they are in $\Ip U(A)$. So $\Jp U(A)\subset\overline{\Ip U(A)}$.
+\end{proof}
+
+\subsection{Examples, and what they show}\label{sec:examples6}
+
+\begin{illustration}[The bubble of Example \ref{ex:bubble}]{Below Lipschitz regularity, push-up and plainness may fail.}\label{ex:bubble-proof}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff, Lorentz.CausalBubble.causality_eq_coneCausality}
+Let $\alpha>0$ and $g=-\bigl(du+(1-\abs u^\alpha)dx\bigr)^2+dx^2$ on $\R^2$, the future being the side of $\partial_u$. For $0<\alpha<1$, the set
+$$B=\bigl\{(u,x):x>0,\ 0<u<\bigl((1-\alpha)x\bigr)^{1/(1-\alpha)}\bigr\}$$
+is contained in $\Jp{}(0)$ and does not meet $\Ip{}(0)$. The causality of $g$ is causally plain if and only if $\alpha\geq1$, and has the push-up property if and only if $\alpha\geq1$.
+\end{illustration}
+\begin{proof} If $\alpha\geq1$, $g$ is locally Lipschitz, and we apply Theorem \ref{thm:lipschitz}. Let $\alpha<1$. A vector $(u',x')\neq0$ is in $C_g$ if and only if $u'+(1-\abs u^\alpha)x'\geq\abs{x'}$, and in $\Omega_g$ if the inequality is strict. So the curves $u'=\abs u^\alpha$, $x'=1$ are causal. To go from the origin to $(u,x)\in B$, we follow the axis $u=0$ until $x_0=x-u^{1-\alpha}/(1-\alpha)$, which is in $]0,x[$, and then the curve
+$u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$.
+
+Let us find a function which increases along the time-like arcs and is negative on $B$. Let $w(u,x)=\int_0^u\abs s^{-\alpha}ds-x$, which is continuous since $\alpha<1$. On a time-like arc, $u'>\abs{x'}-x'+\abs u^\alpha x'\geq\abs u^\alpha x'$. When $u=0$ this gives $u'>0$, so the arc crosses the axis at most once; elsewhere it gives $(w\circ\gamma)'=\abs u^{-\alpha}u'-x'>0$. By continuity, $w$ is strictly increasing along the arc. As $w(0)=0$, we have $w>0$ on $\Ip{}(0)$, whereas $w<0$ on $B$.
+
+So the causality is not plain. If it had the push-up property it would be, by the last paragraph of the proof of Theorem \ref{thm:lipschitz}.
+\end{proof}
+
+\begin{illustration}[Wide cones]{The causality of a cone field may have no push-up, with constant cones.}\label{ex:wide}\lean{Causal.wideMinkowski, Causal.slopePair_one_two_causality, Causal.slopePair_one_two_not_pushUp}
+On $\R^2$ with coordinates $(t,x)$, let $\Omega=\{\abs{x'}<t'\}$ and $C=\{t'>0,\ \abs{x'}\leq2t'\}$. Then $(0,0)\leq(1,2)\ll(2,2)$, but not $(0,0)\ll(2,2)$.
+\end{illustration}
+
+\begin{illustration}[The slow spiral]{For a continuous metric, two natural definitions of $\leq$ differ.}\label{ex:spiral}\lean{Lorentz.Spiral.spiral_coneLe, Lorentz.Spiral.spiral_not_le, Lorentz.Spiral.spiral_not_closed, Lorentz.Spiral.spiral_isSmoothCauchyTime, Lorentz.Spiral.spiral_not_globallyHyperbolic}
+On $\R\times\C$, let $\Phi(t,z)=(t,z\,e^{i\theta(\abs z^2)})$ with $\theta(q)=\log\log(2+\frac1q)$, and $\Phi(t,0)=(t,0)$. It turns more and more when $z$ tends to $0$, but so slowly that the metric $g=\Phi^*(-dt^2+\abs{dz}^2)$, defined for $z\neq0$, extends by $-dt^2+\abs{dz}^2$ to a continuous metric on $\R\times\C$. The light-like line $\{(t,t)\}$ is the image by $\Phi$ of the spiral
+$$\gamma(t)=\bigl(t,\,t\,e^{-i\theta(t^2)}\bigr),$$
+which is Lipschitz and has no tangent at $t=0$. It is a causal curve: $\gamma(-1)\leq\gamma(1)$. But \emph{no chain of arcs of class $C^1$ with a velocity in $C_g$ at each point goes from $\gamma(-1)$ to $\gamma(1)$}. If one takes such arcs in the definition of $\leq$, the relation is not closed on any neighbourhood of the origin, and this spacetime is not globally hyperbolic; with Lipschitz curves it is.
+\end{illustration}
+\begin{proof} \emph{Continuity.} We have $\Phi^*\abs{dz}^2=\abs{dz+2\theta'(\abs z^2)\langle z,dz\rangle\,iz}^2$, and $\abs z^2\theta'(\abs z^2)$ tends to $0$ with $z$, like $1/\log\abs z$.
+
+\emph{Uniqueness of the curve.} Along a chain of $C^1$ causal arcs, let us use the parameter $t$, and write $\Phi(t,z(t))=(t,\zeta(t))$. Then $\zeta$ is $1$-Lipschitz: outside the axis because $\Phi$ is an isometry, and through the axis because $\zeta$ is continuous and vanishes there. If the chain goes from $\gamma(-1)$ to $\gamma(1)$, then $\zeta$ goes from $-1$ to $1$ in the time $2$, so $\zeta(t)=t$ and the chain follows $\gamma$. But an arc of class $C^1$
+with $t'>0$ has a half-tangent at the origin, and $\gamma$ has none.
+
+\emph{Closedness.} The points $\gamma(\pm\varepsilon)$ are limits of points joined by the images by $\Phi^{-1}$ of segments which avoid the axis; these are $C^1$ causal arcs. As above, no chain of such arcs goes from $\gamma(-\varepsilon)$ to $\gamma(\varepsilon)$. So, with $C^1$ arcs, the relation is not closed near the origin, and this spacetime, which is tarentin, is not globally hyperbolic by Theorem \ref{thm:gh-consequences} (1). With Lipschitz curves, $\Phi$ sends causal curves to curves $(t,\zeta)$ with $\zeta$ $1$-Lipschitz, as above. So $J(K,K')$ is bounded, and it is closed, by the argument of Theorem \ref{thm:conefield-limits}: these curves have a common Lipschitz constant.
+\end{proof}
+
+\begin{illustration}[A fork]{In Corollary \ref{cor:smooth-splitting}, the lines cannot be asked to be in $C$.}\label{ex:forked}\lean{Lorentz.forkField, Lorentz.forkField_isHyperbolic, Lorentz.fork_no_field, Lorentz.fork_no_causal_splitting}
+On $\R^2$ with coordinates $(t,x)$, let $C$ be the half-line of $(1,1)$ if $x>0$, the half-line of $(1,-1)$ if $x<0$, and the cone $\{t'>0,\abs{x'}\leq t'\}$ if $x=0$. This is a closed cone field, and it is hyperbolic: it is contained in the open cones $\abs{x'}<2t'$, which are contained in the hyperbolic ones $\abs{x'}\leq2t'$, $t'>0$ (Exercise \ref{ex:constant}), and the end of the proof of Theorem \ref{thm:conefield-stability} applies. A continuous vector field in $C$ would be at $x=0$ a multiple of $(1,1)$ and of $(1,-1)$. So there is none, and no diffeomorphism from $\R^2$ onto a product has all its lines in $C$. But for each open cone field
+which contains $C$, there is one with all its lines in it.
+\end{illustration}
+
+\subsection{Exercises}\label{sec:exo6}
+
+\begin{exercise}[Constant cones]\label{ex:constant} Let $C\subset\R^d$ be a convex cone in an open half-space, with $C\cup\{0\}$ closed, and $\Omega\subset C$ an open convex cone. For the constant cone fields $C$ and $\Omega$, show that $x\leq y$ if and only if $y-x\in C\cup\{0\}$, that $x\ll y$ if and only if $y-x\in\Omega$, and that $C$ is hyperbolic.
+\end{exercise}
+
+\begin{exercise}[Why « compact » is asked for $K$ and $K'$]\label{ex:originless} On $\R^2\wo\{0\}$, let $C(x)$ be the half-line of $(1,0)$. Show that $\leq$ has no loop and that $J(p,q)$ is compact for all points $p$, $q$, but that $C$ is not hyperbolic.
+\end{exercise}
+
+\begin{exercise}[Without loop is not enough]\label{ex:torus} On the torus $\R^2/\Z^2$, let $C(x)$ be the half-line of a vector $(1,\lambda)$, $\lambda$ irrational. Show that $x\leq y\leq x$ implies $x=y$, and that the closure of $\leq$ contains all the pairs. Which step of the proof of Theorem \ref{thm:conefield-stability} fails?
+\end{exercise}
+
+\begin{exercise}[Steep functions]\label{ex:steep} Let $T$ be steep for a proper function $\rho$, for a closed cone field $C$. Show that $\leq$ has no loop, that $J(K,K')$ is contained in a compact set if $K$ and $K'$ are compact, and that $C$ is hyperbolic. \emph{Hint for the last point: if $b$ is a function of class $C^\infty$ with compact support, $\abs{db}\leq a\,dT$ on $C$ for some $a$.}
+\end{exercise}
+
+\begin{exercise}[The clocks know the order]\label{ex:order} Let $C$ be hyperbolic, with no empty fibre.
+\begin{assertions}
+\item Show that $x\leq y$ if and only if $T(x)\leq T(y)$ for every Cauchy time function $T$ of class $C^\infty$.
+\item On $\R^2$ with the cones $\abs{x'}\leq t'$, find a Cauchy time function of class $C^\infty$ and two points $p\leq q$, $p\neq q$, with $T(p)=T(q)$. Which condition on $T$ forbids this?
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:constant} Let $\gamma$ be a causal curve from $x$ to $y$. If $l$ is a linear form with $l\geq0$ on $C$, then $l(y-x)=\int l(\gamma')\geq0$. As $C\cup\{0\}$ is a closed convex cone, it is the intersection of the half-spaces $\{l\geq0\}$ which contain it, so $y-x\in C\cup\{0\}$. Conversely, a segment is a causal curve. For $\Omega$, the average of the continuous function $\gamma'$, with values in the open convex set $\Omega$, is in $\Omega$. There is no loop
+since $C$ is in a half-space $\{l>0\}$. The relation is closed, and by Lemma \ref{lem:form} (1) $\delta\abs{z-x}\leq l(z)-l(x)\leq l(y)-l(x)$ if $x\leq z\leq y$, so $J(K,K')$ is closed and bounded.
+
+\solution{ex:originless} Here $p\leq q$ if and only if $q$ is on the right of $p$ on the same horizontal line, or equal to it, and the segment from $p$ to $q$ avoids the origin. So $J(p,q)$ is empty or is this segment. For $K=\{-1\}\times[0,1]$ and $K'=\{1\}\times[0,1]$, $J(K,K')$ contains $(0,\varepsilon)$ for all $\varepsilon\in\,]0,1]$, and these points have no limit in $\R^2\wo\{0\}$. This does not contradict Proposition \ref{prop:hyperbolic} (3): $C$ contains no open cone
+field without empty fibre.
+
+\solution{ex:torus} The causal curves follow the lines of slope $\lambda$ in one direction, and these lines are injective in the torus. So there is no loop. A half-line is dense, so $\Jp{}(x)$ is dense for every $x$, and the closure of $\leq$ contains all the pairs. As $M$ is compact, curves may have as many full steps as we want in $M$. In part 2 of the proof the chain $x_0\leq x_1\leq\cdots$ exists, and does not converge: Proposition \ref{prop:hyperbolic} (2) uses that $\leq$ is closed.
+
+\solution{ex:steep} \emph{Loops.} If $x\leq y\leq x$ and $x\neq y$, then $T(x)<T(y)<T(x)$, by part 2 of the proof of Theorem \ref{thm:smooth-clock}, which uses \eqref{eq:steep} only. \emph{Compactness.} If $x\leq z\leq y$ with $x\in K$, $y\in K'$, then \eqref{eq:rho} gives $\abs{\rho(z)-\rho(x)}\leq T(y)-T(x)$. So $\rho(z)$ is bounded, and $z$ is in a compact set.
+
+\emph{Closedness.} Let $p\in M$ and let $U$ be a neighbourhood of $p$ for which $\leq_U$ is closed. Let $b$ be equal to $1$ on a neighbourhood $W$ of $p$, with compact support in $U$, and $\abs{db}\leq a\,dT$ on $C$. If $y\in W$, $y\leq z$ and $T(z)-T(y)<1/a$, then $b>0$ on every causal curve from $y$ to $z$, so $y\leq_Uz$, and $z$ is in the support of $b$. Hence a limit of such pairs is a pair of $\leq$. Now let $x_n\leq y_n$ converge to $(x,y)$. The curves
+stay in a compact set, by the second point. We cover it by finitely many sets $W$, with constants at most $a$, and we cut the curves at the points where $T$ has increased by $1/(2a)$. The number of pieces is bounded, so after an extraction the ends of the pieces converge, and we have a chain from $x$ to $y$. We conclude as at the end of the proof of Theorem \ref{thm:conefield-stability}.
+
+\solution{ex:order} (1) If $x\leq y$, then $T(x)\leq T(y)$. Assume that $x\not\leq y$. Let $(C_n)$ be enlargements of $C$ with intersection $C$, contained in $\Omega'$, where $C\subset\Omega'\subset D$ are given by Theorem \ref{thm:conefield-stability}, with $D$ hyperbolic. Then $x\not\leq y$ for some $C_n$: otherwise there are curves of $C_n$ from $x$ to $y$ for all $n$, in the compact set $J_D(x,y)$, and by part 3 of the proof of that theorem $x\leq y$ for $C$. The field $C_n$ is hyperbolic. Let
+$C\subset\Omega''\subset C_n$, and let $A$ be the union of $\{x\}$ and of the chronological future of $x$ for $\Omega''$. It is a future set, and its closure does not contain $y$. Part 2 of the proof of Lemma \ref{lem:step} gives $f$ with $df\geq0$ on $C$, $f(x)=1$ and $f(y)=0$. If $T$ is given by Theorem \ref{thm:smooth-clock}, $T+\lambda f$ is also steep for $\lambda\geq0$, so it is a Cauchy time function, and for $\lambda$ large it is larger at $x$ than at $y$.
+
+(2) Let $h:\R\to\R$ be of class $C^\infty$, non-decreasing, constant on $[0,2]$, with $h(v)=v$ if $\abs v$ is large, and $T=(t-x)+h(t+x)$. Both $t-x$ and $t+x$ are non-decreasing along causal curves, strictly along time-like ones, and one of them at least tends to $\pm\infty$ at the ends of an inextensible curve. So $T$ is a Cauchy time function. It is constant on the light-like segment from $(0,0)$ to $(1,1)$. This is impossible if $dT>0$ on the cones, by
+part 2 of the proof of Theorem \ref{thm:smooth-clock}.
+
+\subsection*{Notes for the author on Chapter 6}
+
+\begin{forauthor} Two questions depend on you.
+\begin{itemize}
+\item \emph{Which curves define $\leq$ for a metric which is not smooth?} Lipschitz curves, as here and in \cite{CG}, or curves which are piecewise of class $C^1$, as for smooth metrics? The relation $\ll$ is the same, and so is $\leq$ when $g$ is of class $C^2$. For a locally Lipschitz metric, the two are equal if it is globally hyperbolic for the $C^1$ curves. For a continuous one they may differ (Example \ref{ex:spiral}), and with $C^1$ curves one loses Theorem \ref{thm:conefield-limits}
+(2), and global hyperbolicity may depend on the choice. May we take the Lipschitz curves below the class $C^2$? (\question{OQ-180})
+\item \emph{Which $\ll$ where no open cone fits?} At a point where $\Omega(x)$ is empty, our $\ll$ is empty. On the line of a BTZ particle no open cone fits, because the cones of the points around it have only one direction in common; and your paper has a non-empty $\ll$ there. Two definitions give it back. (A) $x\ll_Uy$ if $(x,y)$ is in the interior of the relation $\leq_U$. (B) Chains of causal curves which are time-like, except perhaps at an end where $\Omega$ is empty. On the light-like line, (A) gives $x<y$, and (B) gives the empty relation of your
+paper. Neither is a causality for every cone field. We propose (B), to be checked in each model. Nothing in this chapter depends on it: Theorem \ref{thm:smooth-clock} asks nothing of $\Omega$, and this is how it will apply to the spacetimes of Chapter 8. (\question{OQ-217})
+\end{itemize}
+\end{forauthor}

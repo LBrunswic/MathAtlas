@@ -1,0 +1,290 @@
+{
+ "chapter": "lectures/ett/07-flat-models.tex",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "verdict_note": "No statement is false: every proof, sign, picture, table entry and exercise was redone. One step is missing in the proof on admissible measures for the past of E_0, and the exclusion of 2π is not explained; both are marked major because a reader stops there. The rest is wording.",
+ "mathematics": {
+  "prop:minkowski": "Right, in every geodesic space. Openness: the shortest path from m to q' stays at distance < 3η of q. Push-up by slowing down: φ has slope 1-ε then (b-c)/(b-c_ε), φ(c_ε) = c, constants 1-ε and k(b-c)/(b-c_ε) < 1 for ε small, ends kept, the graph tends uniformly to that of ξ; a = c is allowed. It uses no geodesic, as the report says. (4): proper gives compact and complete; a limit can be added and a vertical segment put after it.",
+  "def:cones and the distance": "Right for all α > 0; geodesic and proper, also for α > 2π. Picture: 3π/2, angle 3π/4 between p and q, two paths: right.",
+  "signs of E_0": "Derived before opening the Lean: P_φ is an isometry for -da db + dy², P_φP_ψ = P_{φ+ψ}, θ = -y/b goes to θ+φ; D = P_θ(2τ-r, r, 0) = (2τ-r+rθ², r, -rθ); the metric is -2dτdr + dr² + r²dθ². Lean (btzPaperDev, btzPaperNull): the same.",
+  "lem:btz-cone": "Right. AB - Y² = (r'-r)(2Δτ-(r'-r)) - rr'δ², redone. (2) at a point q off the line by P_{2πk}, on the line by 0 ≤ r(m) ≤ 2Δτ. (3) The segment keeps θ constant when it starts on Δ.",
+  "the bound (speed)": "Right with the constant 2: |z'-z|² ≤ (r'-r)² + rr'δ² ≤ 2(r'-r)Δτ ≤ 4Δτ². Lean has 3 (Causal.E0.Le.norm_sub_le), and 2 for r (calculus_le). It is proved in the text and is no numbered statement: nothing to change.",
+  "prop:btz-past": "Right, all three. The interior of J⁺(p) is {r < 2(τ-τ_0)}, which contains the points of the line after p. (3) for the definition of Kminus in Lean: y ∈ J⁻(p) such that for every u_n → p a neighbourhood of y in J⁻(p) is in J⁻(u_n) for n large. Chapter 3 must take this one.",
+  "table": {
+   "curves": "yes/yes, right",
+   "x limit of I⁺_U(x)": "right; the ray (τ+s, (r+s)e^{iθ})",
+   "x limit of I⁻_U(x)": "right, off the line only",
+   "push-up": "right; proof (c) redone, both cases",
+   "causally plain": "right; the past uses that the line has no interior",
+   "tarentin": "right on the line too: x is interior to J⁺ of (τ-ε, 0)",
+   "without end point": "right",
+   "globally hyperbolic": "right; δ² is continuous where |δ| = π, and rr'δ² at r = 0",
+   "Cauchy surfaces": "right",
+   "admissible": "right; the proof for the past in E_0 lacks a step (errors)"
+  },
+  "no measure for both sides": "Right: J⁺(p) ∖ K⁺(p) contains the closed half-line after p.",
+  "prop:isometries": "Right. The only delicate step, r'θ'² bounded so (r'θ')² → 0, is right. One turn goes to k turns by continuity and k = 1 by injectivity. True also for 2π with the definition of the text (errors).",
+  "ex:regular-cone": "Right for every α.",
+  "exercises": "All six right, with their solutions. Behind: the shadow is the sector of angle α - 2π. Round: 2τ ≥ u + π²r²/u + π²r, minimum at u = πr. E_0 without its line: r does not decrease, so the intervals are the same; the curve (a+s, s) has no limit in M. Local past: right, closed in U. Limit: αH_λNH_λ^{-1} redone with αλ = 4π; the limit is 2πN_0, and exp(φN_0) = P_φ.",
+  "pictures": "Three right: E_0 in the plane y = 0 (b ≥ 0 is t ≥ x; r constant is t = x + r; τ - r/2 constant is t + x constant); futures and pasts, the curve for θ = π being -(1-r)/2 - (π²/2) r/(1-r)."
+ },
+ "lean": {
+  "names": "Every name exists, in the strict library. The Transport names are not used in this chapter.",
+  "prop:minkowski": "At least the text: GeodesicSpace; ProperSpace for hyperbolic; CompleteSpace only for the slices.",
+  "lem:btz-cone": "At least the text, by le_iff_btzPaperDev (the same D), le_iff_closed, of_polar.",
+  "prop:btz-past": "Yes.",
+  "thm:models": "Yes. Lean's admissible asks besides that the measure be regular: stronger. ChronalNeighbours, LocZplus, LocZminus are in every open set, as the table says.",
+  "prop:isometries": "Yes, for the Lean's a.e. charts (IsAEChart), under α ≠ 2π only: α' = α is a conclusion. The equality with the isometries of the text for angles other than 2π is by hand.",
+  "ex:regular-cone, ex:one-sided": "Yes.",
+  "dropped_hypotheses": "None in the numbered statements. By Definition 1.2 a topological spacetime has a countable basis: R × X has one if X is separable, which compact balls give. Nothing in Proposition 7.2 needs it, but the words « static spacetime » for any geodesic X go beyond Definition 1.2."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "\\item A massive particle is the line of a \\emph{cone} $\\mathbb E_\\alpha$. This is a static spacetime (Definition \\ref{def:cones}).",
+   "new": "\\item A massive particle is the line of $\\mathbb E_\\alpha=\\R\\times C_\\alpha$, where $C_\\alpha$ is a \\emph{cone} of angle $\\alpha$. This is a static spacetime (Definition \\ref{def:cones}).",
+   "why": "Definition 7.3 calls cone the surface C_α, and E_α the model of angle α. The spine and the theorem call E_α a cone."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "\\item All these models have all the properties, but one: a point of the line of $\\mathbb E_0$ has no chronological past, and its causal past is a half-line (Proposition \\ref{prop:btz-past}, Theorem \\ref{thm:models}).",
+   "new": "\\item All these models satisfy what the theorems of Part I ask. What $\\mathbb E_0$ does not have is a chronological past at the points of its line: the causal past of such a point is a half-line (Proposition \\ref{prop:btz-past}, Theorem \\ref{thm:models}).",
+   "why": "« All the properties, but one » is contradicted by the table: on E_0 no measure is admissible for both sides either (Example 7.10)."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "\\item Near a point of its line, a model has no other isometries than rotations about the line and translations along it",
+   "new": "\\item Near a point of its line, a model has no isometries other than the rotations about the line and the translations along it",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "for the distance $\\max(\\abs{s-s'},d)$, and let $m\\in B(q,\\eta)$ be a point of the graph before $q$.",
+   "new": "for the distance $\\max(\\abs{s-s'},d)$, and let $m\\in B(q,\\eta)$ be a point of the graph strictly between $p$ and $q$.",
+   "why": "p ≪_U m, used two lines below, needs m ≠ p."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "If the time was bounded above,",
+   "new": "If the time were bounded above,",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "but the angle around the origin is now some $\\alpha\\neq2\\pi$. In dimension $2+1$, this is the space around a massive particle at rest.",
+   "new": "but the angle around the origin is now some $\\alpha<2\\pi$. One may also insert a sector, and then $\\alpha>2\\pi$. In dimension $2+1$, this is the space around a massive particle at rest; its mass is positive if $\\alpha<2\\pi$.",
+   "why": "Cutting a sector out gives only α < 2π, and the definition takes every α > 0."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "the points with $r=0$ being identified to one, the \\emph{apex}.",
+   "new": "the points with $r=0$ being identified to one point, the \\emph{apex}.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "and a point of the line has a chronological past: nothing distinguishes it from the point of view of Part I.",
+   "new": "and a point of the line has a chronological past, as any other point.",
+   "why": "Too strong, and not proved: the causality does distinguish the line, for instance by the shadow of Exercise « Behind a particle ». What is meant is in Theorem 7.7."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "The first thing to do is to eliminate $D$.",
+   "new": "Off the line, this is the causality of $\\Mink2$ read by $D$, hence that of the metric. On the line, the metric has no continuous extension, and the definition says which curves are causal. Let us eliminate $D$.",
+   "why": "The link between Definition 7.4 and the metric written before it is said nowhere. Off the line it is right: D is locally an isometry, and near a point p ≼ q is D(p) ≤ D(q) for the close angles. On the line dr has no limit, so « the causal curves of the metric » has no meaning there: the definition decides, and the only curves which end on the line are in it."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "This gives the statement when $r<r'$, for then $AB\\geq Y^2$ implies $A\\geq0$, and $\\tau\\leq\\tau'$.",
+   "new": "This gives the statement when $r<r'$: then $AB\\geq Y^2$ implies $A\\geq0$, and also $2(\\tau'-\\tau)\\geq r'-r>0$.",
+   "why": "As written, τ ≤ τ' seems to come from A ≥ 0, which does not give it: A contains r'δ². It comes from the inequality itself."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "on the cones $\\mathbb E_\\alpha$, $\\alpha>0$, and on $\\mathbb E_0$.",
+   "new": "on the models $\\mathbb E_\\alpha$, $\\alpha>0$, and on $\\mathbb E_0$.",
+   "why": "Vocabulary, as above."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "(a) Order and monotonicity are clear, and gluing is obtained by a subdivision, as in Proposition~\\ref{prop:minkowski}.",
+   "new": "(a) Two curves can be put end to end by Lemma~\\ref{lem:btz-cone}~(2), which gives the order. Monotonicity is clear, and gluing is obtained by a subdivision, as in Proposition~\\ref{prop:minkowski}.",
+   "why": "Transitivity is not clear at a junction on or off the line: it is the content of Lemma 7.5 (2), the angles having to be matched."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "we are in $\\Mink2$, and $w'=w+(\\varepsilon,0)$ is suitable.",
+   "new": "we are in $\\Mink2$, and $w'$ is obtained from $w$ by adding $\\varepsilon$ to its time $t$.",
+   "why": "w is written (τ, re^{iθ}) in the next line; w + (ε,0) is meant in the coordinates (t,x,y). (In the coordinates (τ,z) it would be wrong if w_0 and w are on one ray with r constant: (τ+ε, z) is then only light-like after w_0.)"
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "major",
+   "old": "For the first one, there is only the line to consider.",
+   "new": "For the first one, the points of $A$ off the line are treated as before, with the same rays as for the future, which start on the line; the past of a point of the line is in the line. So there is only the line to consider.",
+   "why": "A step is missing. That the volume of J⁻(A) ∖ K⁻(A) is zero off the line is neither proved nor referred to: the paragraph on the future deals with I⁺, and E_0 is not symmetric under time reversal. The proof is the same: if c(s) is in the closure of I⁻(A') then c(s') ∈ I⁻(A') for s' < s, on each ray s ↦ (τ+s, se^{iθ}), and J⁻(A') ∖ I⁻(A') is in the boundary of I⁻(A'), A' being the part of A off the line."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "major",
+   "old": "and if off the line $f$ coincides in these charts, near each point, with an element of $G$.",
+   "new": "and if off the line $f$ coincides in these charts, near each point, with an element of $G$. For $\\alpha=2\\pi$ there is no particle: $\\mathbb E_{2\\pi}$ is $\\Mink2$, its line is a line like the others, and the first condition would be a convention. So we exclude this angle.",
+   "why": "The statement excludes 2π and the text does not say why. With the definition of the text the proposition is true for 2π too, by the same proof; it is the Lean definition (IsAEChart, which knows the singular points only) for which it is false at 2π, a translation of Minkowski space moving the line. For α, β ≠ 2π the two definitions agree, since the singular points of the Lean structure are then those of the line."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "Show that a signal from $q$ needs the time $\\tau=r\\bigl(\\pi+\\frac{\\pi^2}2\\bigr)$ to reach",
+   "new": "Show that a signal from $q$ needs at least the time $\\tau=r\\bigl(\\pi+\\frac{\\pi^2}2\\bigr)$ to reach",
+   "why": "It is the minimum over the points of arrival."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "severity": "minor",
+   "old": "This page is not part of the notes. One question depends on you.\n\\begin{itemize}\n\\item \\emph{The chronological future of a BTZ point.}",
+   "new": "This page is not part of the notes. One question depends on you. (The metric of $\\mathbb E_0$ printed in the paper, $-d\\tau^2+dr^2+r^2d\\theta^2$, would make its line time-like. You have ruled that it is a misprint; the metric here is the one that you gave, DEC-150.)\n\\begin{itemize}\n\\item \\emph{The chronological future of a BTZ point.}",
+   "why": "STYLE.md: what differs from the paper is said in this paragraph. ETT.tex:1330; ruled, so no question."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "No structural statement or proof rests on an example. The chapter is short for what it does. One ruled statement is a tool, one fact is drowned.",
+  "each_ruled_passage": [
+   {
+    "point": "def:static",
+    "structural": true
+   },
+   {
+    "point": "prop:minkowski",
+    "structural": false,
+    "note": "Theorem 7.7 states all of it for Minkowski space and the E_α, and nothing after 7.7 uses it but (2), in an exercise. It is the proof of the first column: a tool, by the test of STYLE.md. PLAN.md has it in the spine: the master's choice. Edits below."
+   },
+   {
+    "point": "def:cones, def:btz",
+    "structural": true
+   },
+   {
+    "point": "prop:btz-past",
+    "structural": true,
+    "note": "Chapters 8 and 9."
+   },
+   {
+    "point": "thm:models",
+    "structural": true
+   },
+   {
+    "point": "prop:isometries",
+    "structural": true,
+    "note": "The type of a singular point in Chapter 8. (3) is part of it."
+   }
+  ],
+  "drowned": [
+   "« r never decreases: no signal can come closer to the line » is in the prose after a tool. The boxes, (a), (c), Exercise 3 and « none reaches it from outside » rest on it, and it is what makes the line a beginning. It should be an assertion of Proposition 7.6. Lean: Causal.E0.calculus_le. Edits below."
+  ],
+  "edits": [
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "prop:minkowski becomes a tool, 1 of 2",
+    "old": "For $X=\\R^n$ it is \\defn{Minkowski space} $\\Mink n$.\n\\end{definition}\n",
+    "new": "For $X=\\R^n$ it is \\defn{Minkowski space} $\\Mink n$.\n\\end{definition}\n\\end{structural}\n\n"
+   },
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "prop:minkowski becomes a tool, 2 of 2",
+    "old": "\\end{proposition}\n\\end{structural}\n\\begin{proof} (2) If $p\\leq q$, the position",
+    "new": "\\end{proposition}\n\\begin{proof} (2) If $p\\leq q$, the position"
+   },
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "r does not decrease, into prop:btz-past, 1 of 4",
+    "old": "Causal.E0.Iplus_axis_eq_interior_diff, Causal.E0.Kminus_axis}",
+    "new": "Causal.E0.Iplus_axis_eq_interior_diff, Causal.E0.Kminus_axis, Causal.E0.calculus_le}"
+   },
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "2 of 4",
+    "old": "is $K^-(p)=\\Jm{}(p)\\wo\\{p\\}$.\n\\end{assertions}",
+    "new": "is $K^-(p)=\\Jm{}(p)\\wo\\{p\\}$.\n\\item On $\\mathbb E_0$, the radius $r$ does not decrease along a causal curve: no signal can come closer to the line.\n\\end{assertions}"
+   },
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "3 of 4",
+    "old": "\\begin{proof} This is Lemma \\ref{lem:btz-cone} (1) and (3).",
+    "new": "\\begin{proof} \\assertion{4} is \\eqref{eq:speed}. The rest is Lemma \\ref{lem:btz-cone} (1) and (3)."
+   },
+   {
+    "file": "lectures/ett/07-flat-models.tex",
+    "what": "4 of 4",
+    "old": " And $r$ never decreases: \\emph{no signal can come closer to the line.}",
+    "new": ""
+   }
+  ]
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": " We check on them, by hand, what the theorems of Part I ask.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": " This is why the theorems of Part I treat one side of time after the other.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": " Which maps are allowed?",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": " When the line is put back, the\ntheorems of Part I apply.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": " The same holds from $\\mathbb E_0$ to $\\mathbb E_0$.",
+   "new": " The same holds in $\\mathbb E_0$."
+  },
+  {
+   "file": "lectures/ett/07-flat-models.tex",
+   "old": "So the hypotheses of Geroch's theorem hold on $\\mathbb E_0$, with its line of light.",
+   "new": "So the hypotheses of Geroch's theorem hold on $\\mathbb E_0$."
+  }
+ ],
+ "note_for_the_author": {
+  "verdict": "It asks and does not decide. The sentence of the paper is quoted rightly (ETT.tex:1353-1355), the two true forms are in Lean (Causal.E0.Iplus_axis_eq_interior_diff; Causal.SFABTZ.Iplus_of_lt_e0), the falsity too (Causal.E0.not_btzIplusAsPrinted), and OQ-199, fifth row, is open. The metric is missing (errors)."
+ },
+ "gaps": [
+  {
+   "what": "Definition 7.4 is credited to Bañados, Teitelboim and Zanelli without a reference",
+   "todo": "In 99-back.tex: M. Bañados, C. Teitelboim, J. Zanelli, The black hole in three-dimensional spacetime, Phys. Rev. Lett. 69 (1992) 1849-1851; not checked on the journal."
+  },
+  {
+   "what": "(h) repeats the definition of an admissible measure",
+   "todo": "Cut its first sentence when Chapter 3 has def:admissible, and check that K^-(A) is there the union of the K^-(a)."
+  },
+  {
+   "what": "Chapter 3 is not written: def:reach and def:admissible are undefined references",
+   "todo": "The definition of K^- must be that of Causal.Causality.Kminus, by sequences."
+  }
+ ],
+ "method": "By hand first, then the Lean statements; no build of Lean. The chapter compiled in /tmp after Chapters 1 and 2, pages seen; with all corrections, edits and cuts applied, compiled again.",
+ "not_checked": [
+  "the references tHo, BBS1, Bru against their texts",
+  "Chapters 3 to 6, 8, 9, to which the chapter refers"
+ ],
+ "order": "errors, then hierarchy.edits, then cuts"
+}

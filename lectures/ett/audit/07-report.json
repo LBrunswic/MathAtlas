@@ -1,0 +1,103 @@
+{
+ "chapter": "07-flat-models.tex",
+ "title": "The flat models",
+ "date": "2026-12-30",
+ "pages": 9,
+ "compiled": "in /tmp with the present 00, 01 and 02, and a stub for the two labels of Chapter 3 (def:reach, def:admissible). No undefined reference, no overfull box after the last change; every page seen as an image.",
+ "gate": "tools/lecture.py check on that copy: all Lean names of Chapter 7 are found and strict, no shared run of twelve words. The only failures of Chapter 7 are the two [later] entries below.",
+ "labels_defined": [
+  "def:static",
+  "prop:minkowski",
+  "def:cones",
+  "def:btz",
+  "lem:btz-cone",
+  "prop:btz-past",
+  "thm:models",
+  "prop:isometries",
+  "ex:regular-cone",
+  "ex:one-sided"
+ ],
+ "labels_needed": {
+  "chapter 1": [
+   "cor:transport"
+  ],
+  "chapter 2": [
+   "def:arc",
+   "def:tarentin",
+   "def:hyperbolic",
+   "def:cauchy",
+   "def:inextensible",
+   "def:nontrivial"
+  ],
+  "chapter 3, not written yet": [
+   "def:reach",
+   "def:admissible"
+  ]
+ },
+ "to_do_for_the_coordinator": {
+  "notes.tex": "add \\input{07-flat-models}; the build fails on undefined references until Chapter 3 has def:reach and def:admissible",
+  "lecture.toml [later]": {
+   "thm:models": "Chapter 8: the local properties of the flat spacetimes with particles are those of their models",
+   "prop:isometries": "Chapter 8: the changes of charts at a singular point; the type of a singular point"
+  },
+  "PLAN.md, spine of Chapter 7": [
+   "def:static: a static spacetime R x X (prop:minkowski is stated for it: one proof for Minkowski space and the cones)",
+   "prop:isometries: near a point of its line, a model has no other isometries than rotations and translations (used by 8)"
+  ]
+ },
+ "macros": "none needed; \\mathbb E_\\alpha and \\mathbb E_0 are written out. A short macro would help if Chapters 8 and 9 use them often.",
+ "bibliography": "none needed: tHo, BBS1, Bru are there. An entry for Banados, Teitelboim and Zanelli (The black hole in three-dimensional spacetime, Phys. Rev. Lett. 69 (1992)) would suit Definition def:btz; not added, 99-back.tex is not mine.",
+ "statement_check": [
+  {
+   "label": "prop:minkowski",
+   "verdict": "Lean says it",
+   "note": "X geodesic; (4): ProperSpace X for hyperbolic, CompleteSpace X for the Cauchy surfaces (proper implies complete)."
+  },
+  {
+   "label": "lem:btz-cone",
+   "verdict": "Lean says it",
+   "note": "(1) with the angles of the statement: definition for one way, Le.of_polar and Lt.of_polar for the other. Transitivity of the strict relation follows from (2)."
+  },
+  {
+   "label": "prop:btz-past",
+   "verdict": "Lean says it",
+   "note": "(3) is for Causal.Causality.Kminus; the definition of Chapter 3 must be the same: y in J-(p) such that, for each sequence u_n -> p, J-(u_n) contains for n large a neighbourhood of y in J-(p)."
+  },
+  {
+   "label": "thm:models",
+   "verdict": "Lean says it",
+   "note": "the two rows on limits: staticCausality.chronalNeighbours, E0LM.e0_locZplus, E0LM.e0_locZminus, in every open set. « Without end point »: staticCausality.noCausalEndpoint, E0.Jplus_ne_singleton, E0.Jminus_ne_singleton. Admissible: AdmissiblePast and AdmissibleFuture ask also that the measure be regular, which every finite Borel measure is here."
+  },
+  {
+   "label": "prop:isometries",
+   "verdict": "Lean says it, through a reading",
+   "note": "« isometry » of the text (homeomorphism between open sets, line to line, an element of G near each point off it) is IsAEChart for the groups SO0(1,2) x R^3, when no angle is 2 pi. That the two are the same is clear by hand, and is not a Lean statement. This is why 2 pi is excluded for beta too. (3) is notMem_axis_of_isAEChart, applied to the inverse."
+  },
+  {
+   "label": "ex:regular-cone",
+   "verdict": "Lean says it",
+   "note": "alpha = 2 pi included."
+  },
+  {
+   "label": "ex:one-sided",
+   "verdict": "Lean says it",
+   "note": ""
+  }
+ ],
+ "lean_lacks": [
+  "Exercise ex:regular-btz: E0 without its line is globally hyperbolic (by hand, short: r does not decrease, so the intervals are those of E0)",
+  "Exercises ex:round, ex:limit, ex:reversal: by hand",
+  "the bound |z'-z| <= 2(tau'-tau): Lean has the constant 3 (E0.Le.norm_sub_le). It is an equation of the text, proved there, not a numbered statement"
+ ],
+ "proofs_not_those_of_lean": [
+  "push-up for static spacetimes: by slowing the particle down (no convexity, valid in every metric space); the first version used the affine map in R^n",
+  "push-up on E0: by going back along the curve, with the openness of the chronological past"
+ ],
+ "doubts": [
+  "def:btz defines the causal curves of E0 by the developing map, as in Lean; that they are the causal curves of the metric -2 dtau dr + dr^2 + r^2 dtheta^2 is said, not proved",
+  "« after Banados, Teitelboim and Zanelli » has no reference",
+  "Definition def:cones: that the formula is a distance is not proved in detail (« the length of the shortest path »); Lean: the metric space, geodesic and proper instances of Causal.Cone",
+  "the numbers of the exercises depend on those of Chapters 2 to 6"
+ ],
+ "question": "OQ-199, fifth row only (the last sentence of the definition on E0)."
+}
