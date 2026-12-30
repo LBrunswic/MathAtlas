@@ -1,0 +1,133 @@
+{
+ "chapter": "10-waves.tex",
+ "title": "Non-linear waves",
+ "date": "2026-12-30",
+ "pages": 8.5,
+ "compiled": "in /tmp/waves with the present 00 to 08 and 99-back, without 09. No undefined label, no overfull box, no stub needed (Chapter 5 is there). Every page seen as an image. The only undefined citations of that build are CBG and Sbi, used by Chapter 5.",
+ "gate": "tools/lecture.py check on that copy: all Lean names of Chapter 10 are strict, no shared run of twelve words. The only failure of Chapter 10 is the missing entry for cor:waves below.",
+ "labels_defined": [
+  "def:solutions",
+  "def:development",
+  "def:locally-unique",
+  "thm:agree",
+  "prop:above",
+  "def:nested",
+  "lem:nested-curves",
+  "thm:connected",
+  "lem:union",
+  "thm:wave-max",
+  "cor:waves",
+  "ex:angle",
+  "ex:born-infeld",
+  "ex:branching",
+  "ex:nested-gh",
+  "ex:semilinear",
+  "ex:two-pieces"
+ ],
+ "labels_needed": [
+  "def:geometry",
+  "def:restart",
+  "lem:convex",
+  "prop:first",
+  "prop:hausdorff",
+  "thm:cauchy",
+  "thm:cauchy-closed",
+  "thm:extend",
+  "thm:geroch-converse",
+  "thm:gh-consequences",
+  "thm:lipschitz"
+ ],
+ "to_do_for_the_coordinator": {
+  "notes.tex": "add \\input{10-waves} after Chapter 9",
+  "lecture.toml": {
+   "goals": "cor:waves (the end of the chapter: nothing rests on it)",
+   "[later]": {
+    "thm:lipschitz": "Chapter 10: the causality of g(u,du) has the push-up property (cited in the text, not in a proof)"
+   }
+  },
+  "99-back.tex": "CBG and Sbi are cited by Chapter 5 and were not in the bibliography when this chapter was compiled",
+  "PLAN.md, spine of Chapter 10": [
+   "def:solutions, def:development, def:locally-unique: the setting, displayed first",
+   "def:nested comes third: the definitions of the setting do not need it",
+   "thm:agree is stated for the component of U1 n U2 which contains S, so it contains the case where the intersection is connected",
+   "thm:wave-max has a criterion as its first assertion: largest development iff the intersections are connected",
+   "cor:waves: the quasilinear equations"
+  ],
+  "Lean to add (lean-causal, layer 1)": "the two theorems of the field lean_checked_here. They make thm:agree a strict statement, and remove the hypothesis FrontierStaysIn from the abstract theorems."
+ },
+ "macros": "none needed",
+ "bibliography": "ERS and ONe, both there",
+ "statement_check": [
+  {
+   "label": "thm:agree",
+   "verdict": "the strict library says it with one more hypothesis; the exact statement is proved in lean_checked_here",
+   "note": "The strict abstract theorems ask FrontierStaysIn (boundary points below a boundary point of U2 are in U2). It is a consequence of the other hypotheses, by the argument of prop:first; this is the proof of the text. ers_theorem_4_64_in has the component, under its own named hypotheses. For wave equations the strict library has the exact form: WaveData.ers_theorem_4_64_component_smooth. Lean's common development does not ask global hyperbolicity; it follows from lem:convex."
+  },
+  {
+   "label": "prop:above",
+   "verdict": "Lean says it",
+   "note": "with A a common development closed in U1 n U2, which thm:agree gives."
+  },
+  {
+   "label": "lem:nested-curves",
+   "verdict": "Lean says it",
+   "note": "small open sets with a closed relation: LocalLimitsAt. Lean asks the inclusion of curves only, the text the inclusion of the relations, which implies it (LeNested.curveNestedOn)."
+  },
+  {
+   "label": "thm:connected",
+   "verdict": "Lean says it",
+   "note": "(1) ers_lemma_4_70_secondCountable with the inextensible nesting given by lem:nested-curves; (2) ers_lemma_4_72_secondCountable."
+  },
+  {
+   "label": "lem:union",
+   "verdict": "Lean says it",
+   "note": "globallyHyperbolicOn_iSup."
+  },
+  {
+   "label": "thm:wave-max",
+   "verdict": "Lean says it for wave equations; for the abstract setting it is an assembly",
+   "note": "(1) WaveData.exists_isUMGHD_iff is for wave equations. The abstract form is thm:agree + globallyHyperbolicOn_iSup, and lem:convex for the converse; there is no single abstract theorem. (2) the same with thm:connected (1). (3) ers_remark_4_78, isCauchySurfaceOn_sSup_of_isCausal, globallyHyperbolicOn_iSup; ers_theorem_4_80_secondCountable has the same conclusion without global hyperbolicity, from a development instead of an element of the set D."
+  },
+  {
+   "label": "cor:waves",
+   "verdict": "Lean says it",
+   "note": "ers_theorem_4_77_of_exists and ers_theorem_4_80_of_exists; the data have to be space-like and g(u,du) Lorentzian along S, said in the text (fields of WaveData). In (2) the Lean asks also U globally hyperbolic for Minkowski space, which follows from the Cauchy surface (thm:geroch-converse; D.isMGHD_iff). The agreement with every development is ers_corollary_4_73, whose hypothesis (achronal) is weaker."
+  },
+  {
+   "label": "ex:angle",
+   "verdict": "Lean says it",
+   "note": "the two developments, the two values and the intersection which is not connected. That there are exactly two components, and that the curves x = const meet S infinitely many times, is by hand, in the text."
+  },
+  {
+   "label": "ex:born-infeld",
+   "verdict": "Lean says it",
+   "note": "and it is a published theorem of the paper. The last sentence (no largest development) follows at once. The sentence on two waves which cross and on the parameters is a description, without proof."
+  }
+ ],
+ "lean_lacks": [
+  "a single abstract theorem for thm:wave-max (1) and (2)",
+  "Exercises ex:branching, ex:semilinear, ex:two-pieces: by hand (ex:nested-gh is in Causal.NestedClosed)"
+ ],
+ "readings_by_hand": [
+  "Lean has a causality for each total function on M, with CausalityFollows (it depends only on the values on U); the text has a causality on U for each solution on U. The two are the same data.",
+  "the restriction of solutions is asked in the text; in Lean it is not in ers_remark_4_78, and it is solves_solutionRestricts for wave equations"
+ ],
+ "proofs_not_those_of_lean": [
+  "thm:agree: by prop:first of Chapter 5, applied to the inclusion",
+  "lem:union (c): by sequences, with a point of S on each curve"
+ ],
+ "not_proved_in_the_text": [
+  "local uniqueness for wave equations: a sketch, with the reference; it is proved in Lean",
+  "existence of a development: quoted, and assumed in cor:waves",
+  "in cor:waves (2), that the interior of the domain of dependence has S as a Cauchy surface: O'Neill, Chapter 14"
+ ],
+ "doubts": [
+  "def:solutions uses the words « causal equation », which are not in the paper",
+  "the figure is schematic: it is not computed from the Born-Infeld solutions"
+ ],
+ "question": "OQ-161, OQ-188, OQ-194, and one word",
+ "lean_checked_here": {
+  "how": "lake env lean, from lean-lorentz, nothing built; axioms propext, Classical.choice, Quot.sound",
+  "code": "import Lorentz.QuasilinearFrontier.Abstract\nimport Causal.Ers464WithoutArc\nimport Causal.UnionGloballyHyperbolic\nopen Set Topology TopologicalSpace Filter\nnamespace Causal.Causality\nuniverse u\nvariable {M : Type u} [TopologicalSpace M] {C D : Causality M} {U₁ U₂ V : Opens M} {S : Set M}\nvariable [T2Space M] [SecondCountableTopology M]\n\ntheorem stay_aux (hle : ∀ x y, C.le V x y → D.le V x y) (hG₁ : C.GloballyHyperbolicOn U₁)\n    (hC₁ : C.CausallyArcConnectedOn U₁) (hP₁ : C.PushUpOn U₁) (hN₁ : C.ChronalNeighboursOn U₁)\n    (hS₁ : C.IsCauchySurfaceOn U₁ S) (hG₂ : D.GloballyHyperbolicOn U₂) (hT₂ : D.TarentinOn U₂)\n    (hK₂ : D.CompactSlabs U₂ S) (hVU : V ≤ U₁ ⊓ U₂) (hSV : S ⊆ V)\n    (hS : C.IsCauchySurfaceOn V S) {q r : M} (hq : q ∈ frontier (V : Set M)) (hq2 : q ∈ U₂)\n    (hqr : C.le U₁ q r) (hr : r ∈ frontier (V : Set M)) (hrJ : r ∈ C.Jminus U₁ S) : r ∈ U₂ := by\n  have hV₁ := hVU.trans inf_le_left\n  have hV₂ := hVU.trans inf_le_right\n  have hrS : r ∉ S := fun h ↦ (V.isOpen.frontier_eq ▸ hr).2 (hSV h)\n  obtain ⟨N, hrN, hNU, hNJ⟩ := exists_nhds_subset_Jminus hG₁ hC₁ hN₁ hS₁ hrJ hrS\n  have hac := hS₁.isAcausalOn_of_t1_secondCountable hC₁\n  have hcl : r ∈ closure (D.Jplus U₂ {q} ∩ D.Jminus U₂ S) := by\n    refine mem_closure_iff.2 fun O hO hrO ↦ ?_\n    obtain ⟨z, hz, hrz⟩ := (hN₁ (N ⊓ ⟨O, hO⟩) (inf_le_left.trans hNU) r ⟨hrN, hrO⟩).2\n    have hrz' : C.lt U₁ r z := C.lt_mono (inf_le_left.trans hNU) hrz\n    have hzJ := hNJ hz.1\n    have hqz : C.lt U₁ q z := (hP₁ U₁ le_rfl).2 hqr hrz'\n    obtain ⟨x', hx', hx'V⟩ := mem_closure_iff.1 hr.1 _ (C.isOpen_lt_left U₁ z) hrz'\n    have hzV := C.le_mem_right (le_of_mem_Jminus hG₁.1 hC₁ hS₁ hV₁ hS hx'V (C.le_of_lt hx') hzJ)\n    refine ⟨z, hz.2, ?_, ?_⟩\n    · -- closedness in `U₂`\n      have : q ∈ closure (D.Jminus U₂ {z}) := by\n        refine mem_closure_iff.2 fun O' hO' hqO' ↦ ?_\n        obtain ⟨v, ⟨hv1, hv2⟩, hvV⟩ := mem_closure_iff.1 hq.1 _ (hO'.inter (C.isOpen_lt_left U₁ z)) ⟨hqO', hqz⟩\n        exact ⟨v, hv1, z, rfl, D.le_mono hV₂ (hle _ _ (le_of_mem_Jminus hG₁.1 hC₁ hS₁ hV₁ hS hvV (C.le_of_lt hv2) hzJ))⟩\n      obtain ⟨z', rfl, h⟩ := hG₂.closure_Jminus_inter_subset hT₂ z (hV₂ hzV) ⟨this, hq2⟩\n      exact ⟨q, rfl, h⟩\n    · rcases splitBy_of_t1_secondCountable hS z hzV with ⟨s, hs, h⟩ | ⟨s, hs, h⟩\n      · obtain ⟨s', hs', h'⟩ := hzJ\n        have h1 := C.le_mono hV₁ h\n        have h2 := hac s hs s' hs' (C.le_trans h1 h')\n        subst h2\n        have := hG₁.1 h1 h'\n        subst this\n        exact ⟨s, hs, D.le_refl (hV₂ hzV)⟩\n      · exact ⟨s, hs, D.le_mono hV₂ (hle _ _ h)⟩\n  have := (hK₂ q).2.isClosed.closure_subset hcl\n  obtain ⟨⟨_, _, h⟩, _⟩ := this\n  exact D.le_mem_right h\n\ntheorem frontierStaysIn_of_agree (hle : ∀ x y, C.le V x y → D.le V x y) (hG₁ : C.GloballyHyperbolicOn U₁)\n    (hC₁ : C.CausallyArcConnectedOn U₁) (hP₁ : C.PushUpOn U₁) (hN₁ : C.ChronalNeighboursOn U₁)\n    (hS₁ : C.IsCauchySurfaceOn U₁ S) (hG₂ : D.GloballyHyperbolicOn U₂) (hT₂ : D.TarentinOn U₂)\n    (hK₂ : D.CompactSlabs U₂ S) (hVU : V ≤ U₁ ⊓ U₂) (hSV : S ⊆ V)\n    (hS : C.IsCauchySurfaceOn V S) : C.FrontierStaysIn U₁ S V ((U₁ ⊓ U₂ : Opens M) : Set M) := by\n  refine fun q hq ↦ ⟨?_, ?_⟩\n  · rintro - r ⟨⟨⟨q', rfl, hrq⟩, hrJ⟩, hr⟩\n    refine ⟨C.le_mem_left hrq, ?_⟩\n    exact stay_aux (C := C.dual) (D := D.dual) (fun x y h ↦ hle y x h) (dual_globallyHyperbolicOn.2 hG₁)\n      (dual_causallyArcConnectedOn.2 hC₁) (dual_pushUpOn.2 hP₁) (fun O hO v hv ↦ (hN₁ O hO v hv).symm)\n      (dual_isCauchySurfaceOn.2 hS₁) (dual_globallyHyperbolicOn.2 hG₂) (dual_tarentinOn.2 hT₂)\n      (fun x ↦ (hK₂ x).symm) hVU hSV (dual_isCauchySurfaceOn.2 hS) hq.1 hq.2.2 hrq hr hrJ\n  · rintro - r ⟨⟨⟨q', rfl, hqr⟩, hrJ⟩, hr⟩\n    exact ⟨C.le_mem_right hqr, stay_aux hle hG₁ hC₁ hP₁ hN₁ hS₁ hG₂ hT₂ hK₂ hVU hSV hS hq.1 hq.2.2 hqr hr hrJ⟩\n\n/-- Theorem thm:agree of the lecture notes, Chapter 10. -/\ntheorem maxCommonDevelopment_eq_component {agree : Opens M → Prop} (hglue : AgreementGlues agree)\n    (hle : ∀ V : Opens M, V ≤ U₁ ⊓ U₂ → agree V → ∀ x y, C.le V x y → D.le V x y)\n    (hG₁ : C.GloballyHyperbolicOn U₁) (hC₁ : C.CausallyArcConnectedOn U₁) (hP₁ : C.PushUpOn U₁)\n    (hN₁ : C.ChronalNeighboursOn U₁) (hS₁ : C.IsCauchySurfaceOn U₁ S)\n    (hG₂ : D.GloballyHyperbolicOn U₂) (hC₂ : D.CausallyArcConnectedOn U₂) (hP₂ : D.PushUpOn U₂)\n    (hN₂ : D.ChronalNeighboursOn U₂) (hS₂ : D.IsCauchySurfaceOn U₂ S) (hSc : IsPreconnected S)\n    {s : M} (hs : s ∈ S) (hlocal : ∃ V, C.IsCommonDevelopment S U₁ U₂ agree V)\n    (hstep : ∀ V, C.IsCommonDevelopment S U₁ U₂ agree V →\n      C.SliceRestart U₁ S V ((U₁ ⊓ U₂ : Opens M) : Set M)\n        (fun _ => ∃ V', C.IsCommonDevelopment S U₁ U₂ agree V' ∧ V < V')) :\n    C.IsCommonDevelopment S U₁ U₂ agree (C.maxCommonDevelopment S U₁ U₂ agree) ∧\n      (C.maxCommonDevelopment S U₁ U₂ agree : Set M) =\n        connectedComponentIn ((U₁ ⊓ U₂ : Opens M) : Set M) s := by\n  have hV₀ := isCommonDevelopment_maxCommonDevelopment_of_isCauchySurfaceOn_secondCountable hglue hG₁.1 hS₁ hlocal\n  set V₀ := C.maxCommonDevelopment S U₁ U₂ agree\n  refine ⟨hV₀, ?_⟩\n  have hK₁ := compactSlabs_of_isCauchySurfaceOn hG₁ hC₁ hP₁ hN₁ hS₁\n  have hK₂ := compactSlabs_of_isCauchySurfaceOn hG₂ hC₂ hP₂ hN₂ hS₂\n  have hstay := frontierStaysIn_of_agree (hle _ hV₀.le hV₀.agree) hG₁ hC₁ hP₁ hN₁ hS₁ hG₂ (ChronalNeighboursOn.tarentinOn hN₂) hK₂\n    hV₀.le hV₀.subset hV₀.cauchy\n  have hfr : frontier (V₀ : Set M) ∩ ((U₁ ⊓ U₂ : Opens M) : Set M) = ∅ := by\n    by_contra hne\n    obtain ⟨q, hq⟩ := nonempty_iff_ne_empty.2 hne\n    obtain ⟨p, hp, hsp⟩ := exists_isSpacelikeBoundaryPoint hG₁ (ChronalNeighboursOn.tarentinOn hN₁)\n      (splitBy_of_t1_secondCountable hS₁) hK₁ (fun x hx => hx.1) hstay hq\n    obtain ⟨V', hV', hlt⟩ := hstep _ hV₀ p hp hsp\n    exact lt_irrefl _ (hlt.trans_le (le_sSup hV'))\n  refine Subset.antisymm ((isPreconnected_of_isCauchySurfaceOn_of_t1_secondCountable hSc hV₀.subset\n    hV₀.cauchy).subset_connectedComponentIn (hV₀.subset hs) hV₀.le) ?_\n  by_contra hnot\n  obtain ⟨x, hx, hxV⟩ := not_subset.1 hnot\n  have hsub := connectedComponentIn_subset ((U₁ ⊓ U₂ : Opens M) : Set M) s\n  obtain ⟨z, hz, hz1, hz2⟩ := isPreconnected_connectedComponentIn (V₀ : Set M) (closure (V₀ : Set M))ᶜ V₀.isOpen\n    isClosed_closure.isOpen_compl (fun y hy ↦ by\n      by_cases h : y ∈ closure (V₀ : Set M)\n      · by_cases h' : y ∈ (V₀ : Set M)\n        · exact Or.inl h'\n        · exact absurd (show y ∈ frontier (V₀ : Set M) ∩ _ from ⟨V₀.isOpen.frontier_eq ▸ ⟨h, h'⟩, hsub hy⟩)\n            (hfr ▸ notMem_empty y)\n      · exact Or.inr h)\n    ⟨s, mem_connectedComponentIn (hV₀.le (hV₀.subset hs)), hV₀.subset hs⟩\n    ⟨x, hx, fun h ↦ (hfr ▸ notMem_empty x : x ∉ frontier (V₀ : Set M) ∩ _)\n      ⟨V₀.isOpen.frontier_eq ▸ ⟨h, hxV⟩, hsub hx⟩⟩\n  exact hz2 (subset_closure hz1)\nend Causal.Causality\n#print axioms Causal.Causality.frontierStaysIn_of_agree\n#print axioms Causal.Causality.maxCommonDevelopment_eq_component\n"
+ }
+}

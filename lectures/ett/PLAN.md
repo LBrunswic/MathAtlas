@@ -111,4 +111,5 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 | 6 | written 2026-12-30, in the notes | `audit/06.json`: 30 corrections (one false step in a proof, attributions to Fathi-Siconolfi and Chruściel-Grant) and 11 cuts, applied |
 | 7 | written 2026-12-30, in the notes | `audit/07.json`: 23 edits and 6 cuts (no false statement; one missing step in a proof), applied |
 | 9 | written 2026-12-30, in the notes | `audit/09.json`: 14 corrections (3 major, in the prose) and 3 cuts, applied. The results on ideal points (T-abs-ideal-points) are being audited |
-| 10 | written 2026-12-30 | running: `audit/10.json` |
+| 10 | written 2026-12-30, in the notes | `audit/10.json`: 13 corrections (2 major, in the prose) and 3 cuts, applied |
+| all | one reading of the whole (`audit/whole.json`): 37 corrections applied. Its structure proposals 1 to 10 are accepted, to be done together after the last audits (order of Part II: models, particles, adding points, cone fields, waves) | |
