@@ -2164,3 +2164,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the structure: two parts, concrete spacetimes before cone fields; read again by a second reader. First complete version, 109 pages.
 - hub gate: green at 2c3f9567, no exception, pushed.
 - next: the author's reading; his answers to OQ-202, OQ-225, OQ-218 first
+
+## 2026-12-30 · in session with the author · completeness (DEC-376)
+- the author: in the introduction, « Here it is given once » goes; the claim is that the theorems need not be proved again. And the right context for the theorem of Geroch is completeness, not compact diamonds.
+- T-abs-complete, audited twice: every bounded monotone sequence converges. It excludes time loops; it follows from globally hyperbolic in every Hausdorff spacetime; with local compactness and the local hypotheses the two are equivalent (Hopf-Rinow), one side of time being enough, BTZ lines included; it agrees there with the maximal chains of DEC-21, and not in general.
+- T-abs-geroch-complete, audited twice: complete if and only if there is a strict Cauchy time function, with neither tarentin nor local compactness nor compact diamonds; ℝ × ℓ² has a clock and no compact diamonds. The usual theorem is a corollary.
+- by hand, read by two, not in the notes: a Cauchy surface alone does not give completeness without local compactness (T-abs-geroch-complete, REPORT, hand_proofs, 3).
+- credits: Minguzzi 2608.03476, Theorem 2.2, for smooth metrics; Ohanyan and Sálamo Candal 2604.22538, Theorem A.4, with ≤ closed; Martin and Panangaden.
+- the course: Chapter 2 is « Curves and completeness », Chapter 4 states Geroch for complete spacetimes; audit lectures/ett/audit/complete.json.
+- closed statements: ett 108 of 136, the others unchanged
+- asked of the author: OQ-202 (smaller now), OQ-225, OQ-218; whether the example by hand may enter Chapter 4
