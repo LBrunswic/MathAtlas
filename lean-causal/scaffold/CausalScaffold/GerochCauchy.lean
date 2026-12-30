@@ -1,4 +1,6 @@
+import Causal.Flat.CBGCompact
 import Causal.LimitCurves
+import Causal.Static
 import Causal.Minkowski
 import Causal.Flat.GerochFlat
 import Causal.SingularGeroch
