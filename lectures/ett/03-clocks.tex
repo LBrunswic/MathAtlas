@@ -4,7 +4,7 @@
 \item A \emph{time function} increases along $\leq$, strictly along $\ll$ (Definition \ref{def:time-function}). The candidate is the \emph{volume of the past}.
 \item It is continuous if the measure does not see the part of the past of $x$ which disappears when $x$ moves a little. What remains is \emph{reached continuously} from $x$ (Definition \ref{def:reach}). A measure with this property, and which sees that the past grows, is \emph{admissible} (Definition \ref{def:admissible}).
 \item An admissible measure can be made from local ones (Theorem \ref{thm:local-measures}).
-\item On a globally hyperbolic, tarentin spacetime, the volume of the past is continuous, and strictly increasing (Theorem \ref{thm:volume}).
+\item If the relation is closed, the volume of the past is continuous, and strictly increasing (Theorem \ref{thm:volume}).
 \end{spine}
 
 \noindent We do not know yet that a spacetime has a Cauchy surface. In Chapter~\ref{ch:geroch} it will be a level of a clock, and here we make the clock. This chapter serves the first reason of the introduction, and Theorem \ref{thm:local-measures} the third one: it is where the geometry enters, near each point. References: \cite{HE}, \cite{ONe} for the volume of the past, \cite{Min} for other constructions.
@@ -118,23 +118,23 @@ The set $B$ is not a point, even if $A$ is one. This is why condition (1) is ask
 \subsection{The volume of the past}\label{sec:volume}
 
 \begin{structural}
-\begin{theorem}[Volume of the past]\label{thm:volume}\lean{Causal.Causality.AdmissiblePast.continuous_measure_Jminus, Causal.Causality.AdmissiblePast.lt_of_le_of_ne, Causal.Causality.AdmissibleFuture.continuous_measure_Jplus, Causal.Causality.AdmissibleFuture.lt_of_le_of_ne}
-Let $M$ be a globally hyperbolic, tarentin topological spacetime.
+\begin{theorem}[Volume of the past]\label{thm:volume}\lean{Causal.Causality.AdmissiblePast.continuous_measure_Jminus_of_isClosed_le, Causal.Causality.AdmissiblePast.lt_of_le_of_ne_of_isClosed_le}
+Let $M$ be a topological spacetime such that $\leq$ is closed in $M\times M$.
 \begin{assertions}
 \item If $\mu$ is admissible for the past, the function $x\mapsto\mu(\Jm{}(x))$ is continuous, and strictly increasing: if $x\leq y$ and $x\neq y$, then $\mu(\Jm{}(x))<\mu(\Jm{}(y))$.
 \item If $\mu$ is admissible for the future, the function $x\mapsto\mu(\Jp{}(x))$ is continuous, and strictly decreasing.
 \end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} By time reversal, it suffices to prove (1). By Theorem \ref{thm:gh-consequences}, $\Jm{}(x)$ is closed, hence measurable. If $x\leq y$ and $x\neq y$, then $\mu(\Jm{}(y))=\mu(\Jm{}(x))+\mu(\Jm{}(y)\wo\Jm{}(x))$, and the last term is positive. Let us show the continuity at $x$. Let $\varepsilon>0$.
+\begin{proof} By time reversal, it suffices to prove (1). The set $\Jm{}(x)$ is closed, hence measurable. If $x\leq y$ and $x\neq y$, then $\mu(\Jm{}(y))=\mu(\Jm{}(x))+\mu(\Jm{}(y)\wo\Jm{}(x))$, and the last term is positive. Let us show the continuity at $x$. Let $\varepsilon>0$.
 
 \emph{The past does not lose much.} As $\Jm{}(x)\wo K^-(x)$ is negligible and $\mu$ is regular, there is a compact set $C\subset K^-(x)$ with $\mu(C)>\mu(\Jm{}(x))-\varepsilon$. Each $y\in C$ has a neighbourhood $V_y$, and $x$ has a neighbourhood $W_y$, such that $y'\leq x'$ for all $y'\in V_y\cap\Jm{}(x)$ and $x'\in W_y$. We cover $C$ by finitely many
 $V_y$, and take for $W$ the intersection of the corresponding $W_y$. If $x'\in W$, then $C\subset\Jm{}(x')$, so $\mu(\Jm{}(x'))>\mu(\Jm{}(x))-\varepsilon$.
 
-\emph{The past does not gain much.} There is a compact set $C$ disjoint from $\Jm{}(x)$ with $\mu(C)>\mu(M\wo\Jm{}(x))-\varepsilon$. The set $\Jp{}(C)$ is closed by Theorem \ref{thm:gh-consequences}, and does not contain $x$. If $x'\notin\Jp{}(C)$, then $\Jm{}(x')$ does not meet $C$, so $\mu(\Jm{}(x'))\leq\mu(M)-\mu(C)<\mu(\Jm{}(x))+\varepsilon$.
+\emph{The past does not gain much.} There is a compact set $C$ disjoint from $\Jm{}(x)$ with $\mu(C)>\mu(M\wo\Jm{}(x))-\varepsilon$. The set $\Jp{}(C)$ is closed by \eqref{eq:closed-futures}, and does not contain $x$. If $x'\notin\Jp{}(C)$, then $\Jm{}(x')$ does not meet $C$, so $\mu(\Jm{}(x'))\leq\mu(M)-\mu(C)<\mu(\Jm{}(x))+\varepsilon$.
 \end{proof}
 
-The measure gives the first half, and global hyperbolicity the second one, by the closedness of $\Jp{}(C)$. Without it, the past of $x'$ may be much larger than that of $x$, however close $x'$ is to $x$ (Exercise \ref{ex:slit}).
+The measure gives the first half, and the closed relation the second one. The relation is closed if $M$ is globally hyperbolic and tarentin (Theorem \ref{thm:gh-consequences}). If it is not closed, the past of $x'$ may be much larger than that of $x$, however close $x'$ is to $x$ (Exercise \ref{ex:slit}).
 
 \begin{remark}\lean{Causal.Causality.GloballyHyperbolic.hasTimeFunction} A globally hyperbolic, tarentin spacetime always has a continuous function which increases strictly along $\leq$, without any measure. This is a theorem of Levin on closed orders, and it is in the Lean library. What it does not give is the behaviour of the function at the ends of the curves. For this we shall need the two volumes, in Chapter~\ref{ch:geroch}.
 \end{remark}
@@ -199,7 +199,7 @@ The line of the spacetime $\mathbb E_0$ of Chapter~\ref{ch:models} is of this ki
 contradiction.
 
 \solution{ex:slit} A signal arriving at $p$ is at a position in $[-2,0]$ at the time $0$, so it cannot come from before the time $0$: $\Jm{}(p)$ is the triangle of the figure. For $\varepsilon>0$, the past of $(1+\varepsilon,-1)$ contains $(0,\varepsilon)$, hence all the points of the cone $\{\abs{x-\varepsilon}\leq-t\}$. The measure of this cone tends to that of $\{\abs x\leq-t\}$,
-which is positive. So the past gains too much. For a non-empty compact set $C$ in the interior of the cone $\{\abs x\leq-t\}$, $\Jp{}(C)$ is not closed: $p$ is in its closure, and not in it. The spacetime $M$ is not globally hyperbolic.
+which is positive. So the past gains too much. For a non-empty compact set $C$ in the interior of the cone $\{\abs x\leq-t\}$, $\Jp{}(C)$ is not closed: $p$ is in its closure, and not in it. So $\leq$ is not closed.
 
 \solution{ex:order-from-reach} (1) We have $x\in\Jm{}(x)\subset\overline{K^-(x)}\subset\overline{K^-(y)}\subset\Jm{}(y)$, since $\Jm{}(y)$ is closed. If there is no time loop, $K^-(x)=K^-(y)$ implies $x=y$. (2) Let $y\leq x$. There are points $z\ll y$ as close as we want to $y$, and $z\ll x$ by push-up. So $z\in K^-(x)$, by
 Proposition \ref{prop:reach}.

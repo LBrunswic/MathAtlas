@@ -18,21 +18,24 @@ starts from it. A point is there because something later collapses without it (l
 | `def:pushup`, `thm:local` | the two relations together; it is local | 3, 5, 8 |
 Causal plainness is a tool (it is how push-up is recognised): no main theorem uses it in Lean. The author is asked to agree.
 
-### 2. Curves, and the global hypotheses (S)
+### 2. Curves and completeness (S) — rewritten on DEC-376 (completeness in place of compact intervals)
 | label | point | used by |
 |---|---|---|
 | `def:curve`, `def:arc` | a causal curve is a continuous map which is locally increasing; *arc-connected*: the relations are given by curves | 3, 4 |
 | `thm:arc-local` | arc-connectedness is local, by gluing | 9, 6 |
-| `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4, 5 |
+| `def:complete` | every bounded monotone sequence converges; it excludes time loops | 4, 8 |
 | `def:tarentin` | each point is inside small intervals (local) | 3, 4 |
-| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, J⁺(K) ∩ J⁻(K') is compact, small causally convex neighbourhoods exist | 4, 5, 9 |
 | `def:nontrivial` | each event has another one before it and another one after it: *without end point* (a hypothesis of Geroch) | 3, 4 |
 | `thm:hyp-local` | tarentin and without end point are local | 6, 7 |
 | `def:inextensible`, `thm:extend` | inextensible curves; every curve extends to one (points closed, countable basis) | 4 |
-| `thm:escape` | with arcs and without end point, no inextensible curve stays in a compact set | 4, 9 |
+| `thm:escape` | with arcs, without end point, ≤ closed on small open sets: complete ⟺ no inextensible curve is bounded, end by end | 4 |
 | `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve | 4, 5 |
 | `thm:cauchy` | with arcs it is acausal; without time loop it cuts M into past and future | 4, 5 |
-Examples: the ladder of conditions, one counter-example for each step that fails (Galileo; the half-plane; Misner's cone).
+| `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4 to 10 |
+| `thm:hopf-rinow` | globally hyperbolic ⟹ complete; the converse if M is locally compact, with ≤ closed or local hypotheses (`Causal.Complete.*`) | 4, 7 |
+| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, J⁺(K) ∩ J⁻(K') is compact, small causally convex neighbourhoods exist | 4, 5, 9 |
+Tools: `lem:minimal` (going down), `cor:escape` (no inextensible curve stays in a compact set).
+Examples: ℝ × X (complete and not compact); Minkowski space without the light; Galileo; the half-plane; the loop fan; Misner's cone.
 
 ### 3. Clocks (S)
 | label | point | used by |
@@ -41,7 +44,7 @@ Examples: the ladder of conditions, one counter-example for each step that fails
 | `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and push-up holds | 4, 5, 7 |
 | `def:admissible` | a finite measure for which boundaries of pasts are negligible, and J⁻(q) without J⁻(p) has positive measure when p < q: *one-sided* | 4 |
 | `thm:local-measures` | such a measure can be made from local ones (countable basis): without it nobody can check the hypothesis of Geroch; the best example of localisation (`Causal.Causality.exists_admissiblePast_of_local`) | 4, 9, 7 |
-| `thm:volume` | on a globally hyperbolic, tarentin spacetime the volume of the past is continuous, and strictly increasing along ≤ | 4 |
+| `thm:volume` | if ≤ is closed the volume of the past is continuous, and strictly increasing along ≤ | 4 |
 Examples: why one side at a time (a line without chronological past); the light-like line.
 
 ### 4. The theorem of Geroch (S, B)
@@ -49,7 +52,8 @@ Examples: why one side at a time (a line without chronological past); the light-
 |---|---|---|
 | `def:cauchy-time` | a time function from −∞ to +∞ along each inextensible curve | 9, 7 |
 | `prop:levels` | every level of a strict Cauchy time function is a Cauchy surface | next, 9 |
-| `thm:geroch` | globally hyperbolic ⟹ a Cauchy time function ⟹ a Cauchy surface | 5, 9, 7 |
+| `thm:geroch` | complete ⟺ a strict Cauchy time function (`Causal.GerochComplete`); its levels are Cauchy surfaces | next |
+| `cor:geroch` | the usual theorem: globally hyperbolic in place of complete | 5, 9, 7 |
 | `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (scaffold: OQ-202) | next, 5, 7 |
 | `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | 7 (proved, in the scaffold: OQ-202) |
 | `thm:splitting` | a flow along causal curves and a Cauchy surface S: M ≃ S × ℝ | 9, 7 |
@@ -75,7 +79,7 @@ Order since 2026-12-30 (`audit/structure-report.json`): concrete spacetimes firs
 `def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
 
 ### 7. Flat spacetimes with particles (L, B)
-`def:singular`, `prop:singular-type` (the type of a particle, the causality, the smooth structure along the lines), `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `prop:singular-restart` (rigidity and restart), `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
+`def:singular`, `prop:singular-type` (the type of a particle, the causality, the smooth structure along the lines), `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch` (complete, on each side of time, globally hyperbolic, a clock: equivalent), `prop:singular-restart` (rigidity and restart), `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
 
 ### 8. Adding points: branched coverings, boundaries, BTZ extensions (L, S)
 The author, 2026-12-30: branched coverings of (G,X)-manifolds, the BTZ-extension, the Penrose boundary, completions (of Dedekind's kind; the boundaries of Sánchez

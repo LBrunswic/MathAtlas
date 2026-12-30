@@ -85,12 +85,12 @@ Let $M$ have a causality. A subset $F$ of $M$ is a \defn{future set} if $F=\Ip{}
 
 So an ideal point is a new point whose chronological future is $F$. The old points are in $M^*$ too:
 
-\begin{proposition}\label{prop:indecomposable}\lean{Causal.Causality.isIndecomposableFuture_iff, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.Causality.Iplus_subset_Iplus_iff, Causal.Causality.Iplus_injective, Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus}
+\begin{proposition}\label{prop:indecomposable}\lean{Causal.Causality.isIndecomposableFuture_iff, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.Causality.Iplus_subset_Iplus_iff, Causal.Causality.Iplus_injective, Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus_of_pastComplete}
 Let $M$ be a topological spacetime.
 \begin{assertions}
 \item A non-empty future set $F$ is indecomposable if and only if it is \defn[directed future set]{directed}: for all $x,y\in F$, there is $z\in F$ with $z\ll x$ and $z\ll y$.
 \item $\Ip{}(x)$ is an indecomposable future set as soon as it is not empty.
-\item Assume that $M$ has the push-up property and no time loop, that the sets $J^\pm(x)$ are closed, and that no $\Ip{}(x)$ is empty. Then $x\leq y$ if and only if $\Ip{}(y)\subset\Ip{}(x)$, so $x$ is determined by $\Ip{}(x)$. If moreover the intervals are compact, an indecomposable future set contained in $\Jp{}(x)$ is $\Ip{}(y)$ for some $y\geq x$.
+\item Assume that $M$ has the push-up property and no time loop, that the sets $J^\pm(x)$ are closed, and that no $\Ip{}(x)$ is empty. Then $x\leq y$ if and only if $\Ip{}(y)\subset\Ip{}(x)$, so $x$ is determined by $\Ip{}(x)$. If moreover $M$ is complete towards the past, an indecomposable future set contained in $\Jp{}(x)$ is $\Ip{}(y)$ for some $y\geq x$.
 \end{assertions}
 \end{proposition}
 \begin{proof} By Lemma \ref{lem:interpolation}, the chronological future of any set is a future set.
@@ -99,10 +99,15 @@ Let $M$ be a topological spacetime.
 
 (2) We apply the gluing axiom to the cover of $M$ by $M\wo\{x\}$ and by a neighbourhood of $x$: the first step of a chain from $x$ is in this neighbourhood. So $x$ is a limit of points of $\Ip{}(x)$. If $y,z\in\Ip{}(x)$, one of these points is in the open set $\Ii{}(y)\cap\Ii{}(z)$.
 
-(3) If $\Ip{}(y)\subset\Ip{}(x)$, then $y$ is a limit of points of $\Jp{}(x)$, and $x\leq y$. The converse is push-up. Let now $F\subset\Jp{}(x)$ be directed, and $w_0\in F$. The sets $F\cap\Ii{}(w)\cap\Ii{}(w_0)$, $w\in F$, are contained in the compact set $J(x,w_0)$, and any finite number of them have a common point. So their closures have a common point $y$. We have $y\leq w$ for all $w\in F$, hence $F\subset\Ip{}(y)$, as each point of $F$ has another one before it. If $y\ll z$, the open set $\Ii{}(z)$ contains $y$, so it contains a point of $F$, and $z\in F$.
+(3) If $\Ip{}(y)\subset\Ip{}(x)$, then $y$ is a limit of points of $\Jp{}(x)$, and $x\leq y$. The converse is push-up. Let now $F\subset\Jp{}(x)$ be directed, and let $(d_n)$ be a dense sequence in $M$. We choose $x_{n+1}\in F$ with $x_{n+1}\ll x_n$, and moreover $x_{n+1}\ll d_n$ if $d_n\in F$. If $w\in F$, the open set $F\cap\Ii{}(w)$ is not empty, so it contains some $d_n$, and $x_{n+1}\ll w$. The sequence $(x_n)$ is bounded below by $x$, so it converges to a point $y\geq x$, and $y\leq x_n$ for all $n$. So $F\subset\Ip{}(y)$. If $y\ll z$, then $x_n\ll z$ for $n$ large, and $z\in F$.
 \end{proof}
 
-By (3), if $M$ is globally hyperbolic and tarentin, with push-up, and if no $\Ip{}(x)$ is empty, then nothing in $M$ is before an ideal point. The next theorem says that the points which we add by one method or by the other are the same.
+So in a complete spacetime, under the hypotheses of (3), nothing is before an ideal point: a hole which has an event before it is filled already.
+
+\begin{remark}\lean{Causal.Causality.pastComplete_iff_forall_exists_eq_Iplus} This is another form of completeness. Let $M$ be locally compact, causally arc-connected, with the hypotheses of (3). Then $M$ is complete towards the past if and only if every indecomposable future set contained in some $\Jp{}(x)$ is a $\Ip{}(y)$. For smooth metrics, see \cite[Theorem 2.1]{Min2}.
+\end{remark}
+
+The next theorem says that the points which we add by one method or by the other are the same.
 
 \begin{structural}
 \begin{theorem}[The points were already there]\label{thm:same-completion}\lean{Causal.idealFutureEquiv, Causal.idealFutureEquiv_le_iff, Causal.idealLt_idealFutureEquiv_iff, Causal.Causality.trace_injective, Causal.idealFutureEquiv_onOpen, Causal.SingularClosure.idealFutureEquiv_reg, Causal.SingularClosure.trace_reg_injective}
