@@ -1,0 +1,60 @@
+{
+ "chapter": "lectures/ett/02-curves.tex",
+ "date": "2026-12-30",
+ "pages": 8,
+ "compiled": "in a copy under /tmp, with \\input{02-curves} after 01-causalities; no undefined reference; every page seen as an image",
+ "needed": {
+  "notes.tex": "\\input{02-curves} after \\input{01-causalities}; the date line says « Chapter 1 »",
+  "macros": [],
+  "bibliography": [],
+  "lecture.toml [later]": {
+   "thm:arc-local": "Chapters 6 and 7: the causality of a cone field and of a flat model are given by curves; Chapter 8",
+   "thm:escape": "Chapter 4: along an inextensible curve, the volume of the past tends to 0",
+   "thm:cauchy": "Chapter 4 (splitting) and Chapter 5 (Cauchy extensions)"
+  }
+ },
+ "gate": "python3 tools/lecture.py check passes on a copy with \\input{02-curves} and the three [later] entries; on lectures/ett itself the gate does not read the chapter until notes.tex includes it",
+ "spine": [
+  "thm:gh-consequences announced « no inextensible curve stays in a compact set ». It needs three things which are not in this theorem: inextensible curves (defined after it), arcs, and J^+-(x) != {x}. Without the last it is false: [0,1] with <= and an empty <<, is globally hyperbolic, tarentin, arc-connected, compact (Exercise ex:endpoints). It is a theorem of its own, thm:escape, after def:inextensible and def:nontrivial.",
+  "thm:cauchy is a new label: the properties of a Cauchy surface which the spine put in def:cauchy. Acausal needs arcs; J^+(S) ∩ J^-(S) = S needs arcs and no time loop; M = J^+(S) ∪ J^-(S) needs nothing.",
+  "« Tarentin is local » and « def:nontrivial is local » hold in one direction, which is the useful one: if it holds in an open neighbourhood of each point, it holds on M. The text says only this. The converse is not claimed.",
+  "Compact J^+(K) ∩ J^-(K') is added to thm:gh-consequences (2), for Chapters 4 and 6."
+ ],
+ "lean": {
+  "one_declaration_per_statement_missing": [
+   "thm:arc-local: Lean asks small arc-connected neighbourhoods (LocallyCausallyArcConnected) and absolute minimality; the statement follows with CausallyArcConnectedOn.mono and Causality.absolutelyMinimal. Checked by a term in /tmp, no error.",
+   "thm:escape: Lean takes strongly causal and closed J^+-(x) as hypotheses; they come from GloballyHyperbolic and Tarentin. The statement as printed was checked by a term in /tmp, no error. A named corollary would be better: GloballyHyperbolic.forall_notMem_of_isCompact.",
+   "def:tarentin, def:nontrivial: « enough near each point » has no Lean theorem (TarentinOn on a cover gives Tarentin). Two lines by monotonicity."
+  ],
+  "notes_proof_differs": [
+   "thm:extend: the notes count oscillations and choose extensions greedily (Hausdorff, countable basis). Lean uses Zorn and chains of length omega_1, and asks only that points are closed. The proof of the notes is not in Lean; the statement is, and is stronger."
+  ],
+  "exercises": {
+   "ex:curves (1)": "half: Causal.timelikeLine_causalCurveOn_of_monotone",
+   "ex:curves (2)": "I did not find it stated in this form for Causal.minkowski",
+   "ex:endpoints": "not found",
+   "ex:sequences": "(1) Causal.Causality.IsCausal.exists_tendsto_of_chain; (2) follows",
+   "ex:comb": "Causal.fork_separates, Causal.fork_not_isClosed_le, Causal.fork_not_hasTimeFunction (with 1/(n+1), n >= 0)",
+   "ex:criterion": "Causal.Causality.stronglyCausal_of_isClosed_le",
+   "ex:cauchy (1)": "{t=0}: Lorentz.minkowskiTime_isCauchySurface_slice, for the causality of the metric in lean-lorentz; the hyperboloid: not found",
+   "ex:cauchy (2)": "Causal.timelikeCircle_isCauchySurface; that the causality is the one of cor:transport was not checked"
+  },
+  "in_prose_without_mark": [
+   "a continuous metric with a time orientation is tarentin: Lorentz.TimeOrientation.causality_tarentin (lean-lorentz)",
+   "strongly causal implies no time loop: Causal.Causality.StronglyCausal.isCausal"
+  ]
+ },
+ "questions": {
+  "asked": [
+   "OQ-200",
+   "OQ-198",
+   "OQ-201 (the two remarks which belong here)"
+  ],
+  "not_asked": "OQ-136: its mathematics is K = I and plainness for Lipschitz metrics. Nothing of it is in Chapter 2; it belongs to Chapter 3 or 6."
+ },
+ "doubts": [
+  "In thm:cauchy, « cuts M into past and future » is the partition only. That J^+-(S) and S are closed is not said: in the strict library it asks global hyperbolicity, tarentin, arcs and non-empty chronological futures (Causal.Causality.isClosed_Jplus_of_isCauchySurface). To decide in Chapter 4.",
+  "ex:misner describes the gluing in words; the Lean theorem is for every half-plane of type (1,1) in the future of its edge, and the notes take the one x = 0, t >= 0.",
+  "Chapter 6 has the label ex:fork; the exercise here is ex:comb, to avoid a collision."
+ ]
+}

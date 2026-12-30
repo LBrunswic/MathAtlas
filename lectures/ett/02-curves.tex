@@ -1,0 +1,315 @@
+\section{Curves, and the global hypotheses}\label{ch:curves}
+
+\begin{spine}{What has to be asked of a whole spacetime, so that every history crosses the present once, and only once?}
+\item A \emph{causal curve} is a map which is locally increasing (Definition \ref{def:curve}). A spacetime is \emph{arc-connected} if its relations are given by curves; this is a local property (Theorem \ref{thm:arc-local}).
+\item \emph{Globally hyperbolic} means: no time loop, and compact intervals. \emph{Tarentin} means: each point is inside small intervals (Definitions \ref{def:hyperbolic} and \ref{def:tarentin}). The first is global, the second is local (Theorem \ref{thm:hyp-local}). Together, they make the relation closed and give small causally convex neighbourhoods (Theorem \ref{thm:gh-consequences}).
+\item Every causal curve extends to an \emph{inextensible} one (Theorem \ref{thm:extend}). Under these hypotheses, if $M$ is arc-connected and has no end point (Definition \ref{def:nontrivial}), such a curve stays in no compact set (Theorem \ref{thm:escape}).
+\item A \emph{Cauchy surface} is met exactly once by each inextensible causal curve (Definition \ref{def:cauchy}). It cuts $M$ into a past and a future (Theorem \ref{thm:cauchy}).
+\end{spine}
+
+\noindent This chapter serves the first reason of the introduction: the proofs use the relations and compactness, and never a metric. References: \cite{HE}, \cite{ONe} for smooth metrics, \cite{Min} for cone fields. In this chapter, $M$ is a topological spacetime.
+
+\subsection{Curves}\label{sec:curves}
+
+\begin{structural}
+\begin{definition}[Causal curve]\label{def:curve}
+Let $U$ be an open set of $M$, and $I$ a non-empty interval of $\R$. A \defn[curve!causal]{causal curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open neighbourhood $V\subset U$ of $c(t)$, we have
+$$c(s)\leq_Vc(s')\quad\text{for all }s<s'\text{ in }I\text{ close enough to }t.$$
+It is a \defn[curve!chronological]{chronological curve} if the same holds with $\ll_V$.
+\end{definition}
+\begin{definition}[Arc-connectedness]\label{def:arc}
+$M$ is \defn[arc-connected]{arc-connected} if, for every open set $U$, each relation $x\leq_Uy$ is given by a causal curve $[0,1]\to U$ from $x$ to $y$, and each relation $x\ll_Uy$ by a chronological curve $[0,1]\to U$ from $x$ to $y$.
+\end{definition}
+\end{structural}
+
+A constant map is a causal curve.
+
+\begin{proposition}\label{prop:curve}\lean{Causal.CurveOn.continuousOn, Causal.Causality.CausalCurveOn.le_of_le, Causal.Causality.ChronalCurveOn.lt_of_lt}
+Let $c:I\to U$ be a causal curve.
+\begin{assertions}
+\item $c$ is continuous.
+\item If $s\leq s'$ are in $I$, then $c(s)\leq_Uc(s')$. If $c$ is chronological and $s<s'$, then $c(s)\ll_Uc(s')$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Let $V$ be an open neighbourhood of $c(t)$. For $s$ close to $t$, we have $c(s)\leq_Vc(t)$ or $c(t)\leq_Vc(s)$, and in both cases $c(s)\in V$.
+
+(2) Each point of $[s,s']$ has a neighbourhood on which $c$ is increasing for $\leq_U$. By compactness, there is a subdivision of $[s,s']$ such that each of its pieces is contained in one of them, and we conclude by transitivity. The proof for $\ll$ is the same.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Arc-connectedness is local]\label{thm:arc-local}\lean{Causal.Causality.LocallyCausallyArcConnected.causallyArcConnected, Causal.Causality.CausallyArcConnectedOn.mono, Causal.Causality.absolutelyMinimal}
+If each point of $M$ has an open neighbourhood which is arc-connected, then $M$ is arc-connected.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $(O_i)$ be a cover of $M$ by arc-connected open sets, and $x\leq_Uy$. By gluing, there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$, and each step is given by a causal curve of $U\cap O_i$. Let us put these curves end to end. At a junction $c(t)$, if $V$ is an open neighbourhood of
+$c(t)$ and $s<t<s'$ are close to $t$, then $c(s)\leq_Vc(t)\leq_Vc(s')$. So the result is a causal curve. The proof for $\ll$ is the same.
+\end{proof}
+
+\subsection{Three hypotheses, one global and two local}\label{sec:intervals}
+
+\begin{structural}
+\begin{definition}[Global hyperbolicity]\label{def:hyperbolic}
+The \defn{interval} between $p$ and $q$ is $J(p,q)=\Jp{}(p)\cap\Jm{}(q)$. A spacetime has no \defn{time loop} if $x\leq y\leq x$ implies $x=y$. It is \defn{globally hyperbolic} if it has no time loop and if $J(p,q)$ is compact for all $p,q\in M$.
+\end{definition}
+\begin{definition}[Tarentin]\label{def:tarentin}
+A spacetime is \defn{tarentin} if each neighbourhood $U$ of a point $x$ contains two points $p,q$ with $x\in\Int J(p,q)$.
+\end{definition}
+\begin{definition}[Without end point]\label{def:nontrivial}
+A spacetime is \defn{without end point} if each event has another one before it and another one after it: for every $x\in M$, we have $\Jm{}(x)\neq\{x\}$ and $\Jp{}(x)\neq\{x\}$.
+\end{definition}
+\begin{theorem}[Two hypotheses are local]\label{thm:hyp-local}\lean{Causal.Causality.tarentin_of_forall_tarentinOn, Causal.Causality.noCausalEndpoint_of_forall_exists_ne}
+If each point of $M$ has an open neighbourhood which is tarentin (respectively without end point), then $M$ is tarentin (respectively without end point).
+\end{theorem}
+\end{structural}
+\begin{proof} Let $O$ be such a neighbourhood of $x$. A relation of $O$ is a relation of $M$, so an event before or after $x$ in $O$ is before or after $x$ in $M$. The interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, hence its interior too, since an open set of $O$ is open in $M$.
+\end{proof}
+
+Global hyperbolicity is not local (Exercise \ref{ex:loop}). A spacetime is tarentin if each point $x$ is a limit of points $p\ll x$ and of points $q\gg x$, because $\Ip{}(p)\cap\Ii{}(q)$ is open. So this is the case for every
+continuous metric with a time orientation. We ask less than this, because the points of some particles of Chapter 8 have no chronological past.\footnote{Archytas of Tarentum asked if one could stretch out a hand at the edge of the world.}
+
+\begin{structural}
+\begin{definition}[Causally convex sets]\label{def:convex}
+A set $V\subset M$ is \defn[causally convex]{causally convex} if $J(p,q)\subset V$ for all $p,q\in V$. A spacetime is \defn{strongly causal} if each neighbourhood of a point contains a causally convex neighbourhood of this point.
+\end{definition}
+\end{structural}
+
+By transitivity, an interval is causally convex. If $x\leq y\leq x$, then $y$ is in all the causally convex neighbourhoods of $x$: hence a strongly causal
+spacetime has no time loop.
+
+\begin{structural}
+\begin{theorem}\label{thm:gh-consequences}\lean{Causal.Causality.GloballyHyperbolic.isClosed_le_and_isClosed_J, Causal.Causality.CausallyCompact.compactJ, Causal.Causality.GloballyHyperbolic.exists_diamond_subset, Causal.Causality.GloballyHyperbolic.stronglyCausal}
+Let $M$ be a topological spacetime which is globally hyperbolic and tarentin.
+\begin{assertions}
+\item The relation $\leq$ is closed in $M\times M$, and $J^\pm(K)$ is closed for every compact set $K$.
+\item $\Jp{}(K)\cap\Jm{}(K')$ is compact for all compact sets $K,K'$.
+\item Each neighbourhood of a point $x$ contains an interval $J(a,b)$ with $x\in\Int J(a,b)$. In particular, $M$ is strongly causal (Definition \ref{def:convex}).
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) \emph{$\Jp{}(p)$ is closed.} Let $y$ be in its closure, and let $a,b$ be such that $y\in\Int J(a,b)$. The points of $\Jp{}(p)$ close to $y$ are $\leq b$, so $y$ is in the closure of $J(p,b)$. This set is compact, hence closed, and $y\in J(p,b)\subset\Jp{}(p)$. By time reversal, $\Jm{}(p)$ is closed.
+
+\emph{$\leq$ is closed.} Let $(x,y)$ be in the closure of $\leq$. If $x\in\Int J(a,b)$, there are pairs $x'\leq y'$ as close as we want to $(x,y)$, and $a\leq x'\leq y'$. As $\Jp{}(a)$ is closed, $a\leq y$. As $M$ is tarentin, there are such points $a$ as close as we want to $x$. As $\Jm{}(y)$ is closed,
+$x\leq y$.
+
+\emph{$\Jp{}(K)$ is closed.} It is the image of the closed set $\{(x,y)\in K\times M:x\leq y\}$ by the projection $K\times M\to M$, which is a closed map since $K$ is compact.
+
+(2) We cover $K$ by finitely many $\Int J(a_i,b_i)$ and $K'$ by finitely many $\Int J(a'_j,b'_j)$. Then $\Jp{}(K)\cap\Jm{}(K')$ is a closed set, contained in the union of the compact sets $J(a_i,b'_j)$.
+
+(3) Let $U$ be an open neighbourhood of $x$, and $\mathscr F$ the family of the intervals $J(a,b)$ such that $x\in\Int J(a,b)$. These sets are compact. If $J(a,b)$ and $J(a',b')$ are in $\mathscr F$, there are $p,q$ in the open set $\Int J(a,b)\cap\Int J(a',b')$ with $x\in\Int J(p,q)$, because $M$ is tarentin. So $J(p,q)$ is in $\mathscr F$, and it is contained in both. Let $z$ be in all
+the elements of $\mathscr F$. Then $a\leq z\leq b$ with $a$ and $b$ as close to $x$ as we want, so $x\leq z\leq x$ by (1), and $z=x$. So the compact sets $J(a,b)\wo U$ have an empty intersection. By compactness, finitely many of them do too, and since any two of them contain a third one, one of them is empty. As $J(a,b)$ is causally convex, $M$ is strongly causal.
+\end{proof}
+
+\subsection{Inextensible curves}\label{sec:inextensible}
+
+Any curve can be prolonged by a constant one. So a strict extension has to reach a new point.
+
+\begin{structural}
+\begin{definition}[Inextensible curve]\label{def:inextensible}
+Let $c:I\to M$ and $c':I'\to M$ be causal curves. We say that $c'$ \emph{extends} $c$ if $c=c'\circ\varphi$, where $\varphi:I\to I'$ is strictly increasing and $\varphi(I)$ is an interval, and that it extends $c$ \emph{strictly} if moreover $c'$ takes a value that $c$ does not take. The curve $c$ is \defn[curve!inextensible]{inextensible} if
+no causal curve extends it strictly.
+\end{definition}
+\begin{theorem}[Extension of curves]\label{thm:extend}\lean{Causal.Causality.exists_inextensible_of_t1_secondCountable}
+In a topological spacetime, the image of every causal curve is contained in the image of an inextensible one.
+\end{theorem}
+\end{structural}
+
+There is no length to measure how far a curve has been prolonged; the proof counts oscillations instead.
+
+\begin{proof} We consider intervals of $\R$ up to an increasing change of parameter. So they are bounded, and an extension of a curve is a prolongation of it to a larger interval.
+
+\emph{Reduction.} We cut the curve at one of its points. By time reversal, it suffices to prove that a causal curve $c$ defined on an interval which starts at $0\in I$ can be prolonged after its end to a curve $\gamma$ which has no strict extension after its end. We then put $\gamma$ after the curve obtained in the same way in the past: a new value of an extension would be taken after one or before the other.
+
+\emph{The oscillations of a curve.} Let $(B_n)_{n\geq1}$ be a countable basis of open sets of $M$. Let $N_{nm}(c)\in\N\cup\{\infty\}$ be the supremum of the integers $N$ such that there are times $t_1<\dots<t_N$ at which $c$ is alternately in $B_n$ and in $B_m$. Let
+$$F(c)=\sum_{n,m\geq1}2^{-n-m}\,\frac{N_{nm}(c)}{1+N_{nm}(c)}\ \leq1,$$
+where the quotient is $1$ if $N_{nm}(c)=\infty$. If $c'$ prolongs $c$, then $F(c)\leq F(c')$. We claim that
+\begin{equation}\label{eq:oscillation}
+F(c'_{|[0,b]})<F(c')\quad\text{if }c':[0,b']\to M\text{ is not constant on }[b,b'].
+\end{equation}
+Indeed, let $z=c'(u)$ and $z'=c'(u')$ be different, with $b\leq u<u'\leq b'$. The image $K$ of $c'$ is compact and Hausdorff, so there are disjoint sets $B_n\ni z$ and $B_m\ni z'$ such that the closures of $B_n\cap K$ and $B_m\cap K$ in $K$ are disjoint. Their inverse images by $c'$ are disjoint compact sets of $[0,b']$, at a positive
+distance of each other. So $N_{nm}(c')$ is finite. A longest alternate sequence of times in $[0,b]$ can be continued, by $u$ if its last value is in $B_m$ or if it is empty, by $u'$ if its last value is in $B_n$. Hence $N_{nm}(c')>N_{nm}(c'_{|[0,b]})$.
+
+\emph{Construction.} Let $S(c)$ be the supremum of $F$ on the prolongations of $c$ after its end. We set $c_0=c$, and we choose a prolongation $c_{k+1}$ of $c_k$ with $F(c_{k+1})\geq S(c_k)-2^{-k}$. The changes of parameter are chosen so that all the intervals are contained in one bounded interval. Let $\gamma$ be the common prolongation of the $c_k$ to the union $J$ of
+their intervals, and $b=\sup J$. It is a causal curve, because the definition is local.
+
+Let $c':[0,b']\to M$ be a prolongation of $\gamma$, with $b'>b$. For every $k$, it is a prolongation of $c_k$ and of $c_{k+1}$, so
+$$F(c')\leq S(c_k)\leq F(c_{k+1})+2^{-k}\leq F(c'_{|[0,b]})+2^{-k}.$$
+By \eqref{eq:oscillation}, $c'$ is constant on $[b,b']$. So a strict extension of $\gamma$ after its end has only one new value, the value at $b$, and $b\notin J$. If there is one, we replace $\gamma$ by its prolongation to $J\cup\{b\}$, and this curve has no strict extension after its end.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[No inextensible curve stays in a compact set]\label{thm:escape}\lean{Causal.Causality.Inextensible.forall_notMem_of_isCompact, Causal.Causality.Inextensible.no_least, Causal.Causality.Inextensible.no_greatest, Causal.Causality.GloballyHyperbolic.isClosed_le_and_isClosed_J, Causal.Causality.GloballyHyperbolic.stronglyCausal}
+Let $M$ be a topological spacetime which is globally hyperbolic, tarentin, arc-connected and without end point. Let $c:I\to M$ be an inextensible causal curve.
+\begin{assertions}
+\item The interval $I$ is open.
+\item For every compact set $K$ of $M$, there are $t_0,t_1\in I$ such that $c(t)\notin K$ for all $t\leq t_0$ and all $t\geq t_1$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} By Theorem \ref{thm:gh-consequences}, the sets $\Jp{}(x)$ are closed and $M$ is strongly causal. By time reversal, we only consider the upper end of $I$.
+
+(1) Assume that $I$ has a greatest element $b$. By Definition \ref{def:nontrivial}, there is $q\neq c(b)$ with $c(b)\leq q$. By arc-connectedness, there is a causal curve from $c(b)$ to $q$, and we put it after $c$. If $q=c(t)$, then $q\leq c(b)\leq q$, which is excluded because there is no time loop. So $q$ is a new value, and $c$ is not inextensible.
+
+(2) Assume that $c(t)\in K$ for arbitrarily large $t\in I$. As $K$ is compact, there is $x\in K$ such that $c$ comes back in each neighbourhood of $x$ for arbitrarily large $t$. Let us show that $c$ can be prolonged by $x$.
+
+For $t\in I$, the closed set $\Jp{}(c(t))$ contains $c(t')$ for all $t'\geq t$, so $c(t)\leq x$. Let $V$ be an open neighbourhood of $x$, let $W\subset V$ be a causally convex neighbourhood of $x$, and $t_0\in I$ with $c(t_0)\in W$. If $t\geq t_0$, then $c(t)\in J(c(t_0),x)\subset W$. If moreover $t<t'$, there are causal curves from
+$c(t)$ to $c(t')$ and from $c(t)$ to $x$. By Proposition \ref{prop:curve}, their points are in $J(c(t),x)\subset W\subset V$. So $c(t)\leq_Vc(t')$ and $c(t)\leq_Vx$.
+
+This shows that $c$, with the value $x$ at $b=\sup I$, is a causal curve on $I\cup\{b\}$ (we may suppose that $b<\infty$). As in (1), we prolong it to a point $q\neq x$ with $x\leq q$. If $q=c(t)$, then $q\leq x\leq q$, which is excluded. So $c$ is not inextensible.
+\end{proof}
+
+By (1), we may take $I=\R$ after a change of parameter.
+
+\subsection{Cauchy surfaces}\label{sec:cauchy}
+
+\begin{structural}
+\begin{definition}[Cauchy surface]\label{def:cauchy}
+A \defn{Cauchy surface} of $M$ is a subset $S$ such that the image of every inextensible causal curve meets $S$ in one point, and only one.
+\end{definition}
+\begin{theorem}\label{thm:cauchy}\lean{Causal.Causality.IsCauchySurface.cover_of_t1_secondCountable, Causal.Causality.IsCauchySurface.isAcausal_of_t1_secondCountable, Causal.Causality.IsAcausal.Jplus_inter_Jminus}
+Let $S$ be a Cauchy surface of a topological spacetime $M$.
+\begin{assertions}
+\item $M=\Jp{}(S)\cup\Jm{}(S)$.
+\item If $M$ is arc-connected, then $S$ is \defn{acausal}: if $x,y\in S$ and $x\leq y$, then $x=y$.
+\item If $M$ is arc-connected and has no time loop, then $\Jp{}(S)\cap\Jm{}(S)=S$. So $M$ is the disjoint union of $S$, of its strict past $\Jm{}(S)\wo S$ and of its strict future $\Jp{}(S)\wo S$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) Let $x\in M$. By Theorem \ref{thm:extend}, applied to a constant curve, there is an inextensible causal curve through $x$. It meets $S$ at a point $y$, and $y\leq x$ or $x\leq y$ by Proposition \ref{prop:curve}.
+
+(2) There is a causal curve from $x$ to $y$, and it is contained in an inextensible one. This curve meets $S$ at $x$ and at $y$, so $x=y$.
+
+(3) If $s\leq x\leq s'$ with $s,s'\in S$, then $s=s'$ by (2), and $x=s$ because there is no time loop.
+\end{proof}
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!8] (-3,1.7)--(-3,0.15) .. controls (-1.5,-0.35) and (0,0.65) .. (3,0.1)--(3,1.7)--cycle;
+\fill[orange!12] (-3,-1.4)--(-3,0.15) .. controls (-1.5,-0.35) and (0,0.65) .. (3,0.1)--(3,-1.4)--cycle;
+\draw[thick] (-3,0.15) .. controls (-1.5,-0.35) and (0,0.65) .. (3,0.1) node[right]{$S$};
+\draw[-{Stealth},thick,red!70!black] (-1,-1.4) .. controls (-1.2,-0.5) and (-0.3,0.5) .. (-0.6,1.7);
+\draw[-{Stealth},thick,red!70!black] (1.5,-1.4) .. controls (1.2,-0.5) and (1.9,0.6) .. (1.6,1.7);
+\node at (-2.2,1.3){$\Jp{}(S)$}; \node at (-2.3,-1){$\Jm{}(S)$};
+\end{tikzpicture}
+\end{lecfigure}
+
+Assertion (3) is false with time loops (Exercise \ref{ex:cauchy}).
+
+\subsection{Examples, and what they show}\label{sec:examples2}
+
+For a tarentin spacetime, we have proved
+$$\text{globally hyperbolic}\ \Longrightarrow\ \text{strongly causal}\ \Longrightarrow\ \text{no time loop}.$$
+The converse implications are false.
+
+\begin{illustration}[Galileo's spacetime]{No time loop, and no small causally convex neighbourhood.}\label{ex:galileo-convex}\lean{Causal.galileoCurve_separates, Causal.galileoCurve_diamond_top}
+In the spacetime of Example \ref{ex:galileo}, time increases along the curves, so there is no time loop. It is arc-connected by definition, and tarentin. If $p$ is before $q$, then $J(p,q)$ consists of $p$, $q$ and all the events whose time is strictly between those of $p$ and $q$. So a causally convex
+neighbourhood of a point contains all the events between two times.
+\end{illustration}
+
+\begin{illustration}[A half-plane]{Small causally convex neighbourhoods, and an interval which is not compact.}\label{ex:halfplane}\lean{Causal.halfPlane_separates}
+Let $M=\{(t,x)\in\Mink1:x>0\}$, with the induced causality. It is tarentin, arc-connected, strongly causal, and the time $t$ increases along the curves. The interval $J(p,q)$ of the figure is not compact, because the points of the edge are missing.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.62]
+\begin{scope}\clip (0,-0.6) rectangle (4.2,4.6);\fill[blue!12] (1.1,0)--(3.1,2)--(1.1,4)--(-0.9,2)--cycle;
+\draw[blue!50!black] (1.1,0)--(3.1,2)--(1.1,4)--(-0.9,2)--cycle;\end{scope}
+\draw[dashed,thick] (0,-0.6)--(0,4.6) node[left]{$x=0$};
+\draw[dashed,gray] (0,1.1)--(-0.9,2)--(0,2.9);
+\fill (1.1,0) circle(2.2pt) node[right]{$p$}; \fill (1.1,4) circle(2.2pt) node[right]{$q$}; \node at (1.4,2){$J(p,q)$};
+\draw[-{Stealth}] (5,0)--(5,3.6) node[right]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[The loop fan]{Globally hyperbolic, not tarentin, and not strongly causal.}\label{ex:fan}\lean{Causal.loopFan_separates}
+Let $M\subset\R^2$ be the union of the point $a$ and of the arcs of the figure. The arc $\gamma_n$ goes from $p_n$ to $q_n$, passing at a height more than $1$, and $p_n,q_n\to a$. Let $x\leq_Uy$ mean that $x=y$, or that $y$ comes after $x$ on an arc whose part between $x$ and $y$ is in $U$; let $\ll_U$ be empty. The intervals are empty, points or pieces of
+arcs, so $M$ is globally hyperbolic. But each neighbourhood of $a$ contains $p_n$ and $q_n$ for $n$ large, and does not contain $J(p_n,q_n)$ if it is small. The point $a$ is comparable to itself only, so the only interval which contains it is $J(a,a)=\{a\}$, which is not a neighbourhood of $a$: $M$ is not tarentin.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.75]
+\foreach \e in {1,0.62,0.4,0.26,0.17,0.11,0.07} {\draw[blue!55!black] (\e,0)--(0,1+0.55*\e)--(-\e,0);}
+\draw[blue!55!black,-{Stealth}] (1,0)--(0.5,0.775); \draw[blue!55!black,-{Stealth}] (0,1.55)--(-0.55,0.6975);
+\fill (0,0) circle(1.1pt) node[below]{$a$};
+\fill (1,0) circle(1.1pt) node[below]{$p_1$}; \fill (0.62,0) circle(1.1pt) node[below]{$p_2$}; \fill (-1,0) circle(1.1pt) node[below]{$q_1$}; \fill (-0.62,0) circle(1.1pt) node[below]{$q_2$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[Misner's cone]{A flat spacetime with a singular line, which is not tarentin.}\label{ex:misner}\lean{Causal.Misner.thesis_misner}
+In $\Mink2$ with coordinates $(t,x,y)$, let $\gamma$ be a boost in the plane $(t,x)$, different from the identity; it fixes the line $\Delta=\{t=x=0\}$ pointwise. Let us glue the two faces $\{x=0,\,t\geq0\}$ and $\gamma\{x=0,\,t\geq0\}$ of the wedge between them, by $\gamma$. The result is a flat
+spacetime outside the line $\Delta$. Its causality extends to $\Delta$ by the curves which start from $\Delta$. Nothing arrives at a point $d\in\Delta$, so $\Jm{}(d)=\{d\}$, and $\Jp{}(d)$ is not a neighbourhood of $d$, since it contains no other point of $\Delta$. If $d$ were in the interior of $J(p,q)$, we would have $p=d$, and $\Jp{}(d)$ would be a neighbourhood of $d$.
+\end{illustration}
+
+\begin{illustration}[A point without chronology]{Relations which no curve realises.}\label{ex:punctured}\lean{Causal.puncturedChronology_separates, Causal.puncturedChronology_chronalCurveOn_iff}
+On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$, and $x\ll_Uy$ mean moreover $x<y$, $x\neq0$ and $y\neq0$. Gluing holds: a chain from $-1$ to $1$ steps over $0$. But a chronological curve cannot pass through $0$, although $-1\ll1$. This spacetime is globally hyperbolic and tarentin, but not arc-connected.
+\end{illustration}
+
+\subsection{Exercises}\label{sec:exo2}
+
+\begin{exercise}\label{ex:curves} \begin{assertions}
+\item Determine the causal curves of the light-like line, and the chronological curves of the time-like line.
+\item Show that a continuous map $c=(\tau,\xi):I\to\R\times\R^n$ is a causal curve of $\Mink n$ if and only if $\norm{\xi(s')-\xi(s)}\leq\tau(s')-\tau(s)$ for all $s<s'$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[End points]\label{ex:endpoints} Let $M=[0,1]$, with $x\leq_Uy$ if $x\leq y$ and $[x,y]\subset U$, and $\ll_U$ empty. Show that $M$ is globally hyperbolic, tarentin and arc-connected. Determine its inextensible causal curves and its Cauchy surfaces. Why is this not in contradiction with Theorem \ref{thm:escape}?
+\end{exercise}
+
+\begin{exercise}[Increasing sequences]\label{ex:sequences} Let $M$ be a topological spacetime without time loop, such that $\leq$ is closed.
+\begin{assertions}
+\item Show that a sequence $x_1\leq x_2\leq\cdots$ contained in a compact set converges.
+\item If $M$ is globally hyperbolic and tarentin, show that every increasing sequence which is bounded above converges.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[The fork]\label{ex:comb} In the plane, let $a=(0,0)$, $w=(\frac12,1)$, $b=(1,1)$, $x_n=(1,1+\frac1n)$, $y_n=(0,-\frac1n)$. Let $M$ be the union of the broken lines $awx_n$ and of the segments $by_n$, $n\geq1$, oriented from $a$ to $x_n$ and from $b$ to $y_n$, with the causality defined as in Example \ref{ex:fan}.
+\begin{assertions}
+\item Show that $M$ is globally hyperbolic, and that $\leq$ is not closed.
+\item Show that there is no continuous function $T:M\to\R$ such that $T(x)<T(y)$ if $x\leq y$ and $x\neq y$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[A criterion]\label{ex:criterion} Let $M$ be a topological spacetime, locally compact, arc-connected, without time loop, and such that $\leq$ is closed. Show that $M$ is strongly causal. (If a curve starts from near $x$, comes back near $x$ and leaves a compact neighbourhood of $x$, consider where it leaves it.)
+\end{exercise}
+
+\begin{exercise}[Cauchy surfaces]\label{ex:cauchy} \begin{assertions}
+\item Show that $\{t=0\}$ is a Cauchy surface of $\Mink n$, and that $\{t=\sqrt{1+\norm x^2}\}$ is not one if $n\geq1$.
+\item On $\R/\Z$, let us take the causality of the time-like line, by Corollary \ref{cor:transport}. Show that $S=\{0\}$ is a Cauchy surface, and determine $\Jp{}(S)\cap\Jm{}(S)$.
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:curves} (1) By Proposition \ref{prop:curve}, they are continuous, and non-decreasing (respectively strictly increasing). Conversely, if $c$ is such a function and $V$ is an open neighbourhood of $c(t)$, then $[c(s),c(s')]\subset V$ for $s<s'$ close to $t$.
+
+(2) If $c$ is a causal curve, then $c(s)\leq c(s')$, which is the inequality. Conversely, let $V$ be an open neighbourhood of $c(t)$, and $B\subset V$ a ball with centre $c(t)$. For $s<s'$ close to $t$, the segment from $c(s)$ to $c(s')$ is in $B$. If $\tau(s)<\tau(s')$, it is the graph of a $1$-Lipschitz map; otherwise $c(s)=c(s')$. In both
+cases, $c(s)\leq_Vc(s')$.
+
+\solution{ex:endpoints} There is no time loop, $J(p,q)$ is $[p,q]$ or empty, and $x$ is in the interior of $J(p,q)$ for $p=\max(x-\varepsilon,0)$ and $q=\min(x+\varepsilon,1)$. If $x\leq_Uy$, a causal curve is $s\mapsto x+s(y-x)$. As in Exercise \ref{ex:curves}, the causal curves are the continuous non-decreasing functions. If the image is not
+$[0,1]$, the curve can be prolonged to a new value (after a limit is added to it, if need be). So the inextensible curves are those which are surjective, and the Cauchy surfaces are the sets with one point. An inextensible curve stays in the compact set $M$, but no other event is before $0$, nor after $1$.
+
+\solution{ex:sequences} (1) Let $x$ and $x'$ be two cluster points. As $x_n\leq x_m$ for $m\geq n$ and $\leq$ is closed, we have $x_n\leq x$ for every $n$, hence $x'\leq x$. In the same way $x\leq x'$, so $x=x'$. A sequence in a compact set, with only one cluster point, converges to it. (2) If $x_n\leq y$ for every $n$, the sequence is in the
+compact set $J(x_1,y)$, and $\leq$ is closed by Theorem \ref{thm:gh-consequences}.
+
+\solution{ex:comb} (1) On $M$, $x\leq y$ if and only if $x=y$ or $y$ comes after $x$ on one of the lines. So there is no time loop, and the intervals are empty, points, or pieces of lines. We have $w\leq x_n$ and $x_n\to b$, but not $w\leq b$. (2) We would have $T(a)<T(w)<T(x_n)$, so $T(a)<T(w)\leq T(b)$; and $T(b)<T(y_n)$ with $y_n\to a$, so
+$T(b)\leq T(a)$. So the clocks of Chapter 3 need more than global hyperbolicity: $M$ is not tarentin.
+
+\solution{ex:criterion} Let $K$ be a compact neighbourhood of $x$, contained in a given one. Assume first that there are $a_n,b_n\to x$ and $z_n\in J(a_n,b_n)\wo K$. A causal curve from $a_n$ to $z_n$ meets the boundary of $K$ at a point $w_n$, and $a_n\leq w_n\leq b_n$. A cluster point $w$ of $(w_n)$ is in the boundary of $K$, and satisfies
+$x\leq w\leq x$. So $w=x$, which is in the interior of $K$: this is a contradiction. Hence $x$ has a neighbourhood $V$ such that $J(a,b)\subset K$ for all $a,b\in V$. The union $W$ of these intervals contains $V$ and is contained in $K$. If $z,z'\in W$ and $z\leq u\leq z'$, there are $a,b\in V$ with $a\leq z\leq u\leq z'\leq b$, so $u\in W$.
+
+\solution{ex:cauchy} (1) Let $c=(\tau,\xi)$ be an inextensible causal curve. If $\tau$ is bounded above, it has a limit at the upper end; by Exercise \ref{ex:curves} and the Cauchy criterion, $\xi$ has one too. We may add the limit $p$ to the curve, then a vertical segment above $p$, whose values are new because their times are greater: a contradiction.
+So $\tau$ takes all the real values. If $\tau(s)=\tau(s')=0$, then $\xi(s)=\xi(s')$, and $c$ meets $\{t=0\}$ in one point. The curve $s\mapsto(s,se)$, with $s\in\R$ and $\norm e=1$, is inextensible, because its time takes all the real values, and it does not meet the second set.
+
+(2) A causal curve lifts to a continuous non-decreasing function with values in $\R$, whose image is an interval. If the image of the curve is not the whole circle, this interval can be prolonged until the curve takes a new value. Hence an inextensible curve is surjective, and it meets $S$, which has only one point. As the points are all comparable, $\Jp{}(S)\cap\Jm{}(S)$
+is the circle, and not $S$.
+
+\subsection*{Notes for the author on Chapter 2}
+
+\begin{forauthor} This page is not part of the notes.
+\begin{itemize}
+\item \emph{Curves and chains.} The paper defines a causal curve as a connected causal chain, and a chain by the words « causal morphism », which it does not define. We have taken: increasing for $\leq$ on small open sets, constant pieces allowed, as you ruled. For a chain, this is Definition \ref{def:curve} with a totally ordered space in place of $I$. Is
+this the meaning you want? (\question{OQ-200})
+\item \emph{Lorentzian manifolds are tarentin.} The paper says it in a remark. It is proved for a continuous metric with a time orientation, in the second library, \texttt{lean-lorentz}. May this library count for the paper too, with « time-oriented » added to the remark? (\question{OQ-198})
+\item \emph{Two remarks of the paper on its own text.} One says that the proof that $\leq$ is closed uses neither curves nor $I^\pm$: it is so in the proof of Theorem \ref{thm:gh-consequences}, which applies to the light-like line, where the sets $I^\pm$ are empty. The other one is on Archytas. No theorem can say that a proof does not use something, nor where a word
+comes from. May they be counted as comments? (\question{OQ-201}, with two other remarks, for Chapter 3)
+\item \emph{No decision here:} (a) Theorems \ref{thm:extend} and \ref{thm:escape} are not stated in the paper, whose sketch of the theorem of Geroch uses them. Definition \ref{def:nontrivial} is your hypothesis $J^\pm(p)\neq\{p\}$, and the second theorem needs it (Exercise \ref{ex:endpoints}). (b) The paper says that the interior of an interval is causally convex. We use the interval itself, which is
+enough with your definition. (c) The definitions of a Cauchy surface and of an inextensible curve are those you ruled; the sentence printed in the paper, with every causal curve, is satisfied by no set as soon as one curve is not constant.
+\end{itemize}
+\end{forauthor}

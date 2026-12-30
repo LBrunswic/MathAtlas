@@ -25,10 +25,13 @@ Causal plainness is a tool (it is how push-up is recognised): no main theorem us
 | `thm:arc-local` | arc-connectedness is local, by gluing | 6, 7 |
 | `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4, 5 |
 | `def:tarentin` | each point is inside small intervals (local) | 3, 4 |
-| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, small causally convex neighbourhoods exist, no inextensible curve stays in a compact set | 4, 5 |
-| `def:nontrivial` | each event has another one before it and another one after it (a hypothesis of Geroch; local) | 3, 4 |
+| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, J⁺(K) ∩ J⁻(K') is compact, small causally convex neighbourhoods exist | 4, 5, 6 |
+| `def:nontrivial` | each event has another one before it and another one after it: *without end point* (a hypothesis of Geroch) | 3, 4 |
+| `thm:hyp-local` | tarentin and without end point are local | 7, 8 |
 | `def:inextensible`, `thm:extend` | inextensible curves; every curve extends to one (points closed, countable basis) | 4 |
-| `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve; it is acausal, and cuts M into past and future | 4, 5 |
+| `thm:escape` | with arcs and without end point, no inextensible curve stays in a compact set | 4, 6 |
+| `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve | 4, 5 |
+| `thm:cauchy` | with arcs it is acausal; without time loop it cuts M into past and future | 4, 5 |
 Examples: the ladder of conditions, one counter-example for each step that fails (Galileo; the half-plane; Misner's cone).
 
 ### 3. Clocks (S)
@@ -60,11 +63,11 @@ Examples: why one side at a time (a line without chronological past); the light-
 ## Part II. Where the theory is used
 
 ### 6. Cone fields and continuous metrics (B)
-`thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
-`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
+`def:conefield`, `thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-limits` (limits of causal curves), `def:conefield-hyperbolic`, `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
+`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `cor:metric` (the three for continuous metrics), `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
 
 ### 7. The flat models (L)
-`prop:minkowski` (the axioms, push-up, plainness for Minkowski space; reserve: `parts/`), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past).
+`prop:minkowski` (the axioms, push-up, plainness for Minkowski space; reserve: `parts/`), `def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
 
 ### 8. Flat spacetimes with particles (L, B)
 `def:singular` , `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch`, `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
@@ -93,5 +96,9 @@ Chapter 5), `thm:connected` (it is connected if every solution is faster than a 
 ## State
 | ch. | text | audit |
 |---|---|---|
-| intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. Lean of `cor:transport` (2) and (3): T-abs-transport-of-causality, to graduate before the text is right to say that it is proved |
-| 2-10 | | |
+| intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. The four assertions of `cor:transport` are proved (`Causal.Transport`, 3c76d0d8) |
+| 2 | written 2026-12-30, in the notes | `audit/02.json`: 20 corrections (2 major) and 10 cuts, applied; `thm:hyp-local` added, with its Lean |
+| 3, 4, 5, 8 | being written | |
+| 6 | written 2026-12-30 | running: `audit/06.json` |
+| 7 | written 2026-12-30 | to do |
+| 9, 10 | | |

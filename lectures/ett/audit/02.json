@@ -1,0 +1,326 @@
+{
+ "chapter": "lectures/ett/02-curves.tex",
+ "auditor_round": 1,
+ "audited": {
+  "lectures/ett/02-curves.tex": "23b0920e7f360971586f5d8c43d946cbbacb4b16c8462c9859dfb50d547e9126"
+ },
+ "verdict": "minor",
+ "verdict_note": "The new proof of the extension of curves is right, and every other proof too. Two sentences are false as written and short to repair: the transformation of Misner's cone, and « all the intervals remain bounded » in the proof of 2.9. Three structural words are defined in prose.",
+ "mathematics": {
+  "prop:curve": "Right. (1) uses the pair (s,t) itself, which the definition allows.",
+  "thm:arc-local": "Right, junctions included, for ≤ and for ≪.",
+  "thm:gh-consequences (1)": "Right in the order given: J^+(p) closed, then ≤ closed (a ≤ y for a as near x as one wants, then J^-(y) closed), then J^+(K) by the closed projection.",
+  "thm:gh-consequences (2)": "Right: x ≤ z ≤ y, a_i ≤ x, y ≤ b'_j.",
+  "thm:gh-consequences (3)": "Right. The intersection of the family is {x} by (1) and the absence of loops; the family is directed by tarentin.",
+  "thm:extend, finiteness": "Right. N_nm(c') is finite on a compact interval for this pair (n,m) only, which is enough: the other terms of the series do not decrease.",
+  "thm:extend, strictness": "Right. Two cases to look at: the last time equal to b = u (its value is z, in B_n, so u' is used, and u' > u); the empty sequence (errors).",
+  "thm:extend, junction": "Right. γ is a causal curve at each t in J: either t is the last point of J and of some J_k, or some J_k contains a neighbourhood of t in J.",
+  "thm:extend, J with or without its supremum": "Right in both cases. If b is in J, a prolongation is constant after b and gives nothing. If not, it gives at most the value at b; adding it gives a curve whose prolongations are prolongations of γ, so constant after b.",
+  "thm:extend, past and future": "Right. An extension of the junction, restricted to the times after 0, prolongs the future part; a new value outside the image is before or after, since φ(I) is an interval.",
+  "def:inextensible composes": "Yes: φ is continuous because its image is an interval; the composite of two extensions is one, and is strict if one of them is.",
+  "thm:escape (1)": "Right; q is new because q = c(t) gives q ≤ c(b) ≤ q.",
+  "thm:escape (2)": "Right. c(t) ≤ x needs J^+(c(t)) closed; the relations inside V come from curves in W, so arcs are really used; W need not be open.",
+  "thm:cauchy": "Right.",
+  "ex:galileo-convex": "Right for n ≥ 1.",
+  "ex:halfplane": "Right.",
+  "ex:fan": "Right. The arcs are disjoint, and they accumulate on {0}×[0,1], of which only a is in M; so each point other than a has a neighbourhood in its arc. The picture and the arrows are right.",
+  "ex:misner": "Right for a boost (errors).",
+  "ex:punctured": "Right.",
+  "ex:curves, ex:endpoints, ex:sequences": "Right.",
+  "ex:comb": "Right. The segments by_n meet the broken lines nowhere; w x_n accumulates on the segment from w to b, of which only the ends are in M.",
+  "ex:criterion": "Right: the set of the pairs (a,b) near x whose interval leaves K is excluded by a countable basis of neighbourhoods; W contains V because each point is in its own interval.",
+  "ex:cauchy": "Right, the hyperboloid and the circle too. An interval as [0,1[ of the lift already covers the circle."
+ },
+ "lean": {
+  "verdict": "All 24 names exist and are strict. None is weaker than the text.",
+  "gate": "python3 tools/lecture.py check lectures/ett 02-curves.tex: only the three [later] entries are missing.",
+  "statements": [
+   {
+    "n": "2.3",
+    "ok": true,
+    "note": "No hypothesis on the topology."
+   },
+   {
+    "n": "2.4",
+    "ok": true,
+    "note": "Lean asks arc-connected neighbourhoods as small as one wants; one is enough by CausallyArcConnectedOn.mono, which is named. No separation, no countable basis."
+   },
+   {
+    "n": "2.7",
+    "ok": true,
+    "note": "Lean: T2 only. compactJ needs compact intervals and tarentin, not the absence of loops."
+   },
+   {
+    "n": "2.9",
+    "ok": true,
+    "note": "Lean: T1 and a countable basis; for the curves of any open set W. The proof of the notes uses Hausdorff (compact images are normal): covered by Definition 1.2. It is another proof than the Lean one, and it is right."
+   },
+   {
+    "n": "2.11",
+    "ok": true,
+    "note": "Lean has closed J^±(x), strongly causal, no loop, arcs and J^±(x) ≠ {x} as hypotheses; the two names of Theorem 2.7 give them. A named corollary would be cleaner."
+   },
+   {
+    "n": "2.13",
+    "ok": true,
+    "note": "T1 and a countable basis, from Definition 1.2. The text drops nothing: (1) needs no arcs in Lean either."
+   },
+   {
+    "n": "2.14-2.18",
+    "ok": true,
+    "note": "galileoCurve_separates: n ≥ 1. loopFan_separates: also strongly causal false, tarentin false. thesis_misner is for every such half-plane, which is more than the text; that the wedge is « between » the two faces is the polytope of the thesis."
+   }
+  ],
+  "dropped_hypotheses": "None."
+ },
+ "errors": [
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "major",
+   "old": "let $\\gamma$ be a Lorentz transformation of the plane $(t,x)$, different from the identity, which preserves the future and fixes the line $\\Delta=\\{t=x=0\\}$ pointwise.",
+   "new": "let $\\gamma$ be a boost in the plane $(t,x)$, different from the identity; it fixes the line $\\Delta=\\{t=x=0\\}$ pointwise.",
+   "why": "False as written: x ↦ -x preserves the future, fixes Δ, is not the identity, and maps the face {x=0, t≥0} to itself, so there is no wedge. In Lean γ is in SO_0(1,2) ⋉ R^3, which excludes it."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "major",
+   "old": "The changes of parameter are chosen so that all the intervals remain bounded.",
+   "new": "The changes of parameter are chosen so that all the intervals are contained in one bounded interval.",
+   "why": "« All remain bounded » does not give b = sup J < ∞, which is used in the next paragraph (b' > b). It is possible: the part added at the step k can be given a length at most 2^{-k}."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "be the upper bound of the integers $N$ such that",
+   "new": "be the supremum of the integers $N$ such that",
+   "why": "An upper bound is any majorant; « borne supérieure » is supremum."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "Let $S(c)$ be the upper bound of $F$ on the prolongations of $c$.",
+   "new": "Let $S(c)$ be the supremum of $F$ on the prolongations of $c$ after its end.",
+   "why": "The same; and the prolongations have to start at 0, as N_nm is compared on [0,b']."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "can be continued, by $u$ if its last value is in $B_m$, by $u'$ if it is in $B_n$.",
+   "new": "can be continued, by $u$ if its last value is in $B_m$ or if it is empty, by $u'$ if its last value is in $B_n$.",
+   "why": "The curve may avoid B_n and B_m on [0,b]: then N_nm = 0 there. When the last time is b = u, its value z is in B_n and not in B_m, so u' is used: right."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "Any curve can be prolonged, by a constant one for instance. So an extension has to reach a new point.",
+   "new": "Any curve can be prolonged by a constant one. So a strict extension has to reach a new point.",
+   "why": "In the definition which follows, « extends » does not ask a new point; « extends strictly » does."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "The point $a$ is comparable to itself only, so it is not inside an interval.",
+   "new": "The point $a$ is comparable to itself only, so the only interval which contains it is $J(a,a)=\\{a\\}$, which is not a neighbourhood of $a$: $M$ is not tarentin.",
+   "why": "a is in the interval J(a,a). What has to be said is that its interior is empty, since p_n → a."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "This spacetime is globally hyperbolic and tarentin, and it is not arc-connected.",
+   "new": "This spacetime is globally hyperbolic and tarentin, but not arc-connected.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "A flat metric with a singular line, which is not tarentin.",
+   "new": "A flat spacetime with a singular line, which is not tarentin.",
+   "why": "A metric is not tarentin; and « which » refers to the line."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "If $d$ was in the interior of $J(p,q)$, we would have $p=d$,",
+   "new": "If $d$ were in the interior of $J(p,q)$, we would have $p=d$,",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "So the clocks of Chapter 3 need more than global hyperbolicity.",
+   "new": "So the clocks of Chapter 3 need more than global hyperbolicity: $M$ is not tarentin.",
+   "why": "The reason is one word long (Lean: fork_separates), and it links the exercise to Theorem 2.7."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "If $J(a,b)$ and $J(a',b')$ are in $\\mathscr F$, there is an element of $\\mathscr F$ between two points of the open set $\\Int J(a,b)\\cap\\Int J(a',b')$, because $M$ is tarentin, and it is contained in both.",
+   "new": "If $J(a,b)$ and $J(a',b')$ are in $\\mathscr F$, there are $p,q$ in the open set $\\Int J(a,b)\\cap\\Int J(a',b')$ with $x\\in\\Int J(p,q)$, because $M$ is tarentin. So $J(p,q)$ is in $\\mathscr F$, and it is contained in both.",
+   "why": "« An element of F between two points of an open set » cannot be parsed at a first reading."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "finitely many of them do too, and one of them is empty since each two of them contain a third one.",
+   "new": "finitely many of them do too, and since any two of them contain a third one, one of them is empty.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "References: \\cite{HE}, \\cite{ONe} for smooth metrics, \\cite{Min} for cone fields.",
+   "new": "References: \\cite{HE}, \\cite{ONe} for smooth metrics, \\cite{Min} for cone fields. In this chapter, $M$ is a topological spacetime.",
+   "why": "M is used from the first definition on and is introduced nowhere in the chapter. The phrases « Let M be a topological spacetime which is » of Theorems 2.7 and 2.11 can then become « Assume that M is »."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "The \\defn{interval} between $p$ and $q$ is $J(p,q)=\\Jp{}(p)\\cap\\Jm{}(q)$. By transitivity, $J(p',q')\\subset J(p,q)$ for all $p',q'\\in J(p,q)$.\n\n",
+   "new": "",
+   "why": "Structural vocabulary in prose: J(p,q) is used in the ruled Definitions 2.5 and 2.6 and defined outside. The definition goes into 2.5 (next entry), the inclusion into the paragraph on convex sets."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "A spacetime has no \\defn{time loop} if $x\\leq y\\leq x$ implies $x=y$. It is",
+   "new": "The \\defn{interval} between $p$ and $q$ is $J(p,q)=\\Jp{}(p)\\cap\\Jm{}(q)$. A spacetime has no \\defn{time loop} if $x\\leq y\\leq x$ implies $x=y$. It is",
+   "why": "See the entry before."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "A set $V\\subset M$ is \\defn[causally convex]{causally convex} if $J(p,q)\\subset V$ for all $p,q\\in V$. A spacetime is \\defn{strongly causal} if each neighbourhood of a point contains a causally convex neighbourhood of this point. If $x\\leq y\\leq x$,",
+   "new": "\\begin{structural}\n\\begin{definition}[Causally convex sets]\\label{def:convex}\nA set $V\\subset M$ is \\defn[causally convex]{causally convex} if $J(p,q)\\subset V$ for all $p,q\\in V$. A spacetime is \\defn{strongly causal} if each neighbourhood of a point contains a causally convex neighbourhood of this point.\n\\end{definition}\n\\end{structural}\n\nBy transitivity, an interval is causally convex. If $x\\leq y\\leq x$,",
+   "why": "Both words are used in the ruled Theorem 2.7 (3), in the proof of 2.11, and in Chapter 4; they were defined in prose. (The gate wants a reference: next entry.)"
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "In particular, $M$ is strongly causal.\n",
+   "new": "In particular, $M$ is strongly causal (Definition \\ref{def:convex}).\n",
+   "why": "See the entry before."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "it is so in the proof of Theorem \\ref{thm:gh-consequences}, and the mathematics behind it is proved for the light-like line.",
+   "new": "it is so in the proof of Theorem \\ref{thm:gh-consequences}, which applies to the light-like line, where the sets $I^\\pm$ are empty.",
+   "why": "« The mathematics behind it is proved for the light-like line » cannot be understood without the register."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "May the table of the paper read this library too, with « time-oriented » written?",
+   "new": "May this library count for the paper too, with « time-oriented » added to the remark?",
+   "why": "« The table of the paper » is an object of ours; the author has not seen it under this name."
+  }
+ ],
+ "hierarchy": {
+  "verdict": "Every ruled point is structural. Vocabulary is drowned in prose (three words, in `errors`), and one structural fact has neither label nor Lean.",
+  "ruled": [
+   {
+    "point": "def:curve, def:arc, thm:arc-local",
+    "structural": true,
+    "note": "Chapters 4, 6, 7. Proposition 2.3 (continuity and monotonicity) is rightly a tool, though every later proof uses it."
+   },
+   {
+    "point": "def:hyperbolic, def:tarentin, thm:gh-consequences",
+    "structural": true,
+    "note": "(2) is Lean's CompactJ, used for slabs."
+   },
+   {
+    "point": "def:inextensible, thm:extend",
+    "structural": true
+   },
+   {
+    "point": "def:nontrivial, thm:escape",
+    "structural": true,
+    "note": "Geroch.lean uses it in another form: a curve which stays after a point q has an end in the past (pastExtensible_of_forall_le). It follows from 2.11: the curve would stay in J(q, c(t_0)). One sentence after the theorem would prepare Chapter 4."
+   },
+   {
+    "point": "def:cauchy, thm:cauchy",
+    "structural": true
+   }
+  ],
+  "drowned": [
+   {
+    "what": "J(p,q); causally convex; strongly causal",
+    "where": "prose of Section 2.2",
+    "fix": "errors: into Definition 2.5, and a ruled Definition def:convex"
+   },
+   {
+    "what": "Tarentin and « without end point » are local",
+    "where": "two sentences, after Definition 2.6 and after Theorem 2.11",
+    "why": "It is the reason 3 of the introduction, and what makes Theorems 2.7 and 2.11 usable for a spacetime which has been glued; the figure of the introduction lists it. Today it is prose, with no Lean.",
+    "fix": "Extend Theorem 2.4 after the two definitions, or add: « Theorem (These hypotheses are local). If each point of M has an open neighbourhood which is arc-connected (resp. tarentin, resp. without end point), so is M. » Proof of the last two: J_O(p,q) ⊂ J(p,q), and a set open in O is open in M. Lean to write: TarentinOn on a cover gives Tarentin; two lines."
+   }
+  ],
+  "rests_on_an_example": "No. Theorem 2.13 and 2.11 send to exercises only to show that a hypothesis is needed, in prose.",
+  "plan": "PLAN.md: the row thm:gh-consequences still promises « no inextensible curve stays in a compact set », which is now thm:escape; thm:cauchy and thm:escape have no row. lecture.toml: three [later] entries, as the writer says (the gate fails without them)."
+ },
+ "questions": {
+  "verdict": "The four items are questions on the paper, asked where their mathematics is explained. What is said to be ruled is ruled: constant pieces (DEC-6), inextensible (DEC-11, DEC-13), Cauchy surface (DEC-14). What is open is not said to be decided. Nothing private appears.",
+  "notes": [
+   "OQ-200: the definition of the notes is Lean's (a weak morphism from the ordered space): the sentence is right.",
+   "OQ-201 has four remarks in the register: two here, two for Chapter 3. Right.",
+   "(b) « the paper says that the interior of an interval is causally convex » (ETT.tex:1215): true of the text; it needs more than the axioms, and the notes avoid it."
+  ]
+ },
+ "cuts": [
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "A constant map is a causal curve. It has to be one, since $x\\leq x$.\n",
+   "new": "A constant map is a causal curve.\n"
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "So the converse implications of Definition \\ref{def:arc} always hold: arc-connectedness is the existence of curves.\n\n",
+   "new": "",
+   "why": "Proposition 2.3 (2) says it."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "The first definition is about the whole of $M$. The second one can be checked near each point $x$: a small interval of an open set is contained in an interval of $M$. It is clear if $x$ is a limit",
+   "new": "The second definition can be checked near each point $x$, since an interval of an open set is contained in an interval of $M$. It holds if $x$ is a limit"
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "Nothing is asked of the causality. There is no length to measure how far a curve has been prolonged; the proof counts oscillations instead.",
+   "new": "There is no length to measure how far a curve has been prolonged; the proof counts oscillations instead.",
+   "why": "The statement shows that nothing is asked."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": " We shall do it in Chapter 4.",
+   "new": ""
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "In (1), nothing is asked of the relation. Assertion (3) needs that there is no time loop (Exercise \\ref{ex:cauchy}).",
+   "new": "Assertion (3) is false with time loops (Exercise \\ref{ex:cauchy})."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "The first two examples show that the converse implications are false, the third one that tarentin cannot be removed, the fourth one that it is not always true in geometry, the last one that arc-connectedness is a hypothesis.",
+   "new": "The converse implications are false.",
+   "why": "Each example says in its title what it shows."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "\\item Every causal curve extends to an \\emph{inextensible} one (Theorem \\ref{thm:extend}). Under the hypotheses above, if moreover $M$ is arc-connected and each event has another one before it and another one after it (Definition \\ref{def:nontrivial}), no inextensible curve stays in a compact set (Theorem \\ref{thm:escape}).",
+   "new": "\\item Every causal curve extends to an \\emph{inextensible} one (Theorem \\ref{thm:extend}). Under these hypotheses, if $M$ is arc-connected and has no end point (Definition \\ref{def:nontrivial}), such a curve stays in no compact set (Theorem \\ref{thm:escape})."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "and Assertion (3) of Theorem \\ref{thm:cauchy} is false with time loops.",
+   "new": "and not $S$."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "In particular they are bounded, and an extension of a curve is a prolongation of it to a larger interval.",
+   "new": "So they are bounded, and an extension of a curve is a prolongation of it to a larger interval."
+  }
+ ],
+ "method": "By hand; Lean statements read, not built. The chapter was compiled in a copy under /tmp to read the numbers. errors and cuts were applied together to a copy: each old text occurs once, and they do not overlap.",
+ "not_checked": "The books cited. That Lean's circle in timelikeCircle_isCauchySurface is the quotient of Corollary 1.5."
+}

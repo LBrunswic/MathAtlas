@@ -1,0 +1,95 @@
+{
+ "chapter": "lectures/ett/02-curves.tex",
+ "also": "lectures/ett/01-causalities.tex",
+ "auditor_round": "2b",
+ "audited": {
+  "lectures/ett/02-curves.tex": "f007ec93a2080b19374138b93068ca824fe385f4d86ed4e54bc9509109d274f9",
+  "lectures/ett/01-causalities.tex": "cb6801874951a9063cdf94dd92f8f843f746fbec3f2a0edb5758de82067b8320"
+ },
+ "verdict": "minor",
+ "verdict_note": "The two Lean statements are at least the theorem, the new section is right, and the changed names are the statements. One proof in the text forgets half of its theorem.",
+ "lean_local_hypotheses": {
+  "file": "lean-causal/Causal/LocalHypotheses.lean",
+  "at_least_the_text": true,
+  "tarentin": "TarentinOn O is « O with its induced causality is tarentin » (OpenSetDictionary.tarentinOn_iff_toSubtype). Same hypothesis, same conclusion.",
+  "without_end_point": "The hypothesis is weaker than that of the text: for each x, one neighbourhood with one event before and one after x; the text asks it for all the points of O. If J^-_O(x) ≠ {x}, there is such a y, since x is in J^-_O(x). The conclusion NoCausalEndpoint is J^±(x) ≠ {x} for every x.",
+  "hypotheses_not_used": "Hausdorff, countable basis, gluing.",
+  "instance": "The time-like line, checked by two terms in /tmp with O = ]x-2, x+2[, not the whole line: timelikeLine_tarentinOn (Causal/ErsWitnesses.lean) for the first; x-1 and x+1 for the second. By hand, one where the theorem is of use: the circle R/Z with the causality of Corollary 1.5 (Causal/Transport/Circle.lean), whose small arcs are intervals of the time-like line.",
+  "axioms": "propext, Classical.choice, Quot.sound",
+  "suggestion": "The file has no witness. The two terms can be added as examples; Causal.ErsWitnesses then has to be imported, or the first one put there.",
+  "example_terms": "import Causal.LocalHypotheses\nimport Causal.ErsWitnesses\nimport Causal.Transport.Amalgam\nopen Set TopologicalSpace Causal\nexample : timelikeLine.Tarentin :=\n  Causality.tarentin_of_forall_tarentinOn fun x => ⟨⟨Ioo (x - 2) (x + 2), isOpen_Ioo⟩, ⟨by linarith, by linarith⟩, timelikeLine_tarentinOn _⟩\nexample : timelikeLine.NoCausalEndpoint :=\n  Causality.noCausalEndpoint_of_forall_exists_ne fun x => ⟨⟨Ioo (x - 2) (x + 2), isOpen_Ioo⟩,\n    ⟨x - 1, (sub_one_lt x).ne, show x - 1 ≤ x ∧ _ from ⟨by linarith, fun z hz => ⟨by linarith [hz.1], by linarith [hz.2]⟩⟩⟩,\n    ⟨x + 1, (lt_add_one x).ne', show x ≤ x + 1 ∧ _ from ⟨by linarith, fun z hz => ⟨by linarith [hz.1], by linarith [hz.2]⟩⟩⟩⟩\n"
+ },
+ "section_2_2": "Right. The three definitions and the theorem are structural and in the right order. « Global hyperbolicity is not local (Exercise E.4) » is right: the quotient of the Minkowski plane by a translation in time has loops, and each of its points has a small globally hyperbolic neighbourhood. def:convex is ruled and cited in Theorem 2.10 (3).",
+ "end_of_2_3": "Right. Definition def:nontrivial is cited in the proof of thm:escape, now from Section 2.2.",
+ "names_in_chapter_1": [
+  {
+   "label": "prop:local-determined",
+   "name": "Causal.Causality.eq_of_agreeOn_nhds",
+   "ok": true,
+   "note": "Agreement on an open set around each point, for the relations of all the open sets inside it: this is the cover of the text. Conclusion C_1 = C_2. No other hypothesis."
+  },
+  {
+   "label": "cor:transport (1)",
+   "name": "Causal.existsUnique_gluedCausality_localIsomorphism",
+   "ok": true,
+   "note": "LocalIsomorphism is the definition of the vocabulary: each point has an open neighbourhood on which φ is injective and matches the relations of all the open sets."
+  },
+  {
+   "label": "cor:transport (2)",
+   "name": "Causal.existsUnique_causality_quotient",
+   "ok": true,
+   "note": "hΓ is « Γ acts by isomorphisms », hdisc is the hypothesis on O word for word. Nothing on separation."
+  },
+  {
+   "label": "cor:transport (3)",
+   "name": "Causal.existsUnique_causality_GX_atlas",
+   "ok": true,
+   "note": "G acts by strong morphisms, which isomorphisms are; no arc-connectedness any more. The charts are those of the given atlas. Same strength as the text."
+  },
+  {
+   "label": "cor:transport (4)",
+   "name": "Causal.Gluing.existsUnique_isGluingCausality",
+   "ok": true,
+   "note": "With W the open set of M_1, j_1 the inclusion and j_2 = f, CompatibleAlong is « f is an isomorphism ». Existence and uniqueness."
+  }
+ ],
+ "gate": "python3 tools/lecture.py check lectures/ett passes: 4 chapters, 22 statements, 52 names.",
+ "errors": [
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "A relation of $O$ is a relation of $M$. So the interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, and its interior too.",
+   "new": "A relation of $O$ is a relation of $M$, so an event before or after $x$ in $O$ is before or after $x$ in $M$. The interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, hence its interior too, since an open set of $O$ is open in $M$.",
+   "why": "The proof treated tarentin only; « without end point » was not mentioned. And the last step uses that O is open."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "So it is the case for every\ncontinuous metric with a time orientation.",
+   "new": "So this is the case for every\ncontinuous metric with a time orientation.",
+   "why": "English."
+  },
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "severity": "minor",
+   "old": "\\subsection{The hypotheses: one global, two local}\\label{sec:intervals}",
+   "new": "\\subsection{Three hypotheses, one global and two local}\\label{sec:intervals}",
+   "why": "« The hypotheses » suggests that these are all; arc-connectedness, in the section before, is a fourth one, and local."
+  }
+ ],
+ "cuts": [
+  {
+   "file": "lectures/ett/02-curves.tex",
+   "old": "Finally, $J(a,b)$ is causally convex by transitivity.",
+   "new": "As $J(a,b)$ is causally convex, $M$ is strongly causal.",
+   "why": "The convexity is now said after Definition 2.9; the conclusion of (3) was not."
+  },
+  {
+   "file": "lectures/ett/01-causalities.tex",
+   "old": "Causal.existsUnique_causality_GX_atlas, Causal.existsUnique_causality_GX_of_strongMorphism, Causal.Gluing",
+   "new": "Causal.existsUnique_causality_GX_atlas, Causal.Gluing",
+   "why": "One name is enough: the statement is on the charts of the atlas, and existsUnique_causality_GX_atlas is this statement. The other one is for the maximal atlas."
+  }
+ ],
+ "method": "Lean read, and the instance and the axioms checked with lake env lean on a file of /tmp, against the present build; nothing built in the hub. errors and cuts apply together to the files as they are."
+}
