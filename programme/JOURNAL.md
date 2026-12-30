@@ -2180,3 +2180,7 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the author: the gluing theorem could be formulated as a sheaf property, the initial intent of the thesis. Theorem 1.6: W ↦ the causalities on W is a sheaf; Proposition 1.7: with the first three axioms, gluing is that U ↦ (U, ≤_U, ≪_U) is a cosheaf with values in 𝐂. In Lean in mathlib's words, audited (T-abs-causality-sheaf: Causal.Sheaf, .Sheaf.Cosheaf, .NoGluing.Cosheaf: the line with a transparent point is not a cosheaf).
 - asked of the author: « sheaf » or « cosheaf » in defi:causalite of the paper (it bears on OQ-197)
 - closed statements: ett 108 of 136, the others unchanged
+
+## 2026-12-30 · answers of the author on Chapter 1
+- OQ-197 (DEC-377): the definition of a causality in the lecture notes is the form of record. OQ-196 (DEC-378): a causality is local; the line with a transparent point was a test for non-local ones, and is said of a precausality. cexemple:point_transparent is marked.
+- left on Chapter 1: OQ-195, OQ-155 (and 108), one row of OQ-199, the rank of plainness; and « sheaf » or « cosheaf » in the paper

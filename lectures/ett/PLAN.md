@@ -107,7 +107,7 @@ spacetime (`thm:completion`), which ideal points are BTZ-points (`prop:btz-ideal
 Chapter 5), `thm:connected` (it is connected if every solution is faster than a fixed causality, or if all are slower than one for which the first domain is hyperbolic), `thm:wave-max` (then there is a largest development). « Slower » alone is not enough: this is the point of the paper. After Eperon, Reall and Sbierski.
 
 ## Questions to the author, by chapter
-1: 195, 196, 197, 155 (108), 199 (BTZ points). 2: 200, 201, 136, 198. 3: 199, 205. 4: 202, 209. 5: 207, 219. 6: 199 (two rows). 7: 210. 8: 218, 202. 9: 180, 217. 10: 161, 188, 194. 4 also: 225.
+1: 195, 155 (108), 199 (BTZ points). 2: 200, 201, 136, 198. 3: 199, 205. 4: 202, 209. 5: 207, 219. 6: 199 (two rows). 7: 210. 8: 218, 202. 9: 180, 217. 10: 161, 188, 194. 4 also: 225.
 
 ## State
 | ch. (first numbers) | text | audit |
