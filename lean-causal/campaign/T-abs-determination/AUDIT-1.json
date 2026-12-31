@@ -1,0 +1,244 @@
+{
+ "target": "T-abs-determination",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:equation",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same. The gluing field is over a set of open sets; glue_family gives the family of the text."
+  },
+  {
+   "label": "def:dependence",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same, for W = top. PastInextensible is « no strict extension before the beginning » of def:inextensible, clause by clause."
+  },
+  {
+   "label": "def:determined",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same; u need not be a solution."
+  },
+  {
+   "label": "thm:determination",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Implied, no hypothesis added (Hausdorff and countable basis are those of a topological spacetime). The proof in the text, without « locally closed », was reread step by step: right and complete; one use of the restriction axiom is not said (edit)."
+  },
+  {
+   "label": "prop:faster",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both assertions implied, for W = top. I checked in a probe that the second one has an instance: static causality and speed c <= 1 on R x R, by futureDomain_subset_of_leNested."
+  },
+  {
+   "label": "ex:triangle",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Implied; the hypothesis of the text on x0 gives the one of Lean (checked in a probe, l = max(R,0)). R^n and Hilbert spaces are speed_futureDomain_ball_normed (tag to add)."
+  },
+  {
+   "label": "ex:heat",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The domain is implied. The solution of Tychonoff is a citation in the text."
+  },
+  {
+   "label": "thm:two",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) implied but for « with the same clock »: hasTimeFunction only gives one clock (edit: LeNested.strictClock). (2) implied, SmallClosedLe is def:locally-closed."
+  },
+  {
+   "label": "ex:slow",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "What is said of D, S and the light is implied. « The solution is determined on D » is not a Lean statement: it uses thm:linear-waves, quoted, and thm:determination for closed parts of S (edits)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound: collectAxioms over every constant of each module",
+  "how": "lake env lean -DwarningAsError=true on both files, before and after the edits; a probe which imports Causal and both files together shows no clash of names"
+ },
+ "layer_1": "Determination.lean imports 5 modules of Causal, 115 with their imports: none on a model.",
+ "scope": "git status shows only the dispatched files, the campaign directories, and the .tex and roadmap edits of the master session.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lectures/ett/17-two-causalities.tex:27",
+   "what": "« with the same clock » is not in LeNested.hasTimeFunction.",
+   "fix": "edit: LeNested.strictClock, three lines (compiled), and its name in \\lean."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/17-two-causalities.tex:40",
+   "what": "ex:slow says that the solution is determined on D. S is not closed in Minkowski space, so thm:determination does not apply to S as it is; and the equation is not in Lean. r is not introduced.",
+   "fix": "edits: closed segments S' of S, an \\admitted for the equation, « and r > 0 »."
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/15-determination.tex:66",
+   "what": "« Hence w is good » uses that v restricted to U is a solution.",
+   "fix": "edit"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Determination.lean:40,43",
+   "what": "Two rows of the checklist compare with hypotheses which the text no longer has (« locally closed »; arcs and no time loop for M = D+ u D-).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Determination.lean:495",
+   "what": "SmallClosedLe is the hypothesis of limitsAttach_of_isClosed_small, and has nearly the name of LocallyClosedLe (Causal.GerochClosedOnly), which is another notion.",
+   "fix": "edit of the docstring"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Determination.lean:318",
+   "what": "exists_causalCurveIn_of_antitone_on copies the proof of exists_causalCurveIn_of_antitone (Causal.GerochComplete.Curves), which is its case W = top. Disclosed.",
+   "fix": "After graduation: state the strict lemma for an open W (hC W le_top in place of hC top le_rfl), keep the old name as its case, import Causal.GerochComplete.Curves here (108 modules, no model), and drop the copy. It rebuilds what is above Curves; not needed for the graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/Determination.lean:70",
+   "what": "There are three causalities of speed L: slopeCone (strict, normed spaces; equality proved here), speedCausality (this file, geodesic spaces), and Causal.Ode.speedCausality (Ode/Speed.lean of T-loc-ode-events). I checked that the relations <=_U of the last two are the same.",
+   "fix": "Keep this one, since it is over every geodesic space; before Ode/Speed.lean graduates, define Causal.Ode.speedCausality by it, or remove it."
+  }
+ ],
+ "claims_checked": [
+  "The counter-example of REPORT.json for S not closed (segment with branches B_k) was read: the maps form an equation, 0 is determined by the past, p is in D+(S), v = 0 near each s_k and v = 1 at y_k -> p. It is right. It stays outside of Lean, as said in SCOPE."
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "| — `≤` locally closed | ⚠ weakened: not used |\n",
+   "new": "",
+   "why": "the text no longer has this hypothesis: the row is stale"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "| `M = D⁺(S) ∪ D⁻(S)`: arcs, no time loop | ⚠ weakened: neither is used |",
+   "new": "| `M = D⁺(S) ∪ D⁻(S)` for a Cauchy surface `S`, with no other hypothesis | ✓ carried, in any open `W` |",
+   "why": "the text no longer has these two hypotheses"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "The step which replaces « `≤` locally closed » is `PastExtensible.exists_first`",
+   "new": "No closedness of `≤` is asked. The step where one could expect it is `PastExtensible.exists_first`",
+   "why": "same"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "are in `CausalScaffold.Model.Determination`.",
+   "new": "are in `Causal.Model.Determination`.",
+   "why": "module name after graduation"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "`≤_V` is closed in `V × V`. -/",
+   "new": "`≤_V` is closed in `V × V`. It is the hypothesis which `limitsAttach_of_isClosed_small` (`Causal.GerochComplete.Attach`) writes out. It is not\n`LocallyClosedLe` (`Causal.GerochClosedOnly`), which speaks of the relation of `M` near each point; both give `LocalLimitsLe`. -/",
+   "why": "two near names for two different notions"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "* `isCauchySurface_of_leNested`, `globallyHyperbolic_of_leNested` [`thm:two`, (2)]. Part (1) is `LeNested.isCausal`,\n  `.stronglyCausal`, `.hasTimeFunction`.",
+   "new": "* `isCauchySurface_of_leNested`, `globallyHyperbolic_of_leNested` [`thm:two`, (2)]. Part (1) is `LeNested.isCausal`,\n  `.stronglyCausal`, `.hasTimeFunction` (`Causal.NestedTransfer`), and `LeNested.strictClock` for « with the same clock ».",
+   "why": "see the next edit"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+   "old": "/-- **A Cauchy surface of a faster causality is one of the slower** (`thm:two`, (2)). -/",
+   "new": "/-- **A strict clock of a faster causality is one of the slower**, the same function (`thm:two`, (1)). -/\ntheorem LeNested.strictClock (h : C.LeNested C') {T : M → ℝ} (hT : ∀ x y, C'.le ⊤ x y → x ≠ y → T x < T y) :\n    ∀ x y, C.le ⊤ x y → x ≠ y → T x < T y := fun x y hxy hne => hT x y (h hxy) hne\n\n/-- **A Cauchy surface of a faster causality is one of the slower** (`thm:two`, (2)). -/",
+   "why": "thm:two (1) says « with the same clock »; LeNested.hasTimeFunction only says that there is one"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Model/Determination.lean",
+   "old": "| — « the solution is determined on `D` » | ✓ as `D ⊆ D⁺(S) ∪ D⁻(S)` in Minkowski space |",
+   "new": "| — « the solution is determined on `D` » | ⚠ the domains only: `D ⊆ D⁺(S) ∪ D⁻(S)` in Minkowski space, each event of `D` being in `D^±` of a closed ball of `S`; that the wave equation is determined by the past is quoted in the text |",
+   "why": "S is not closed in M, and thm:determination asks it; the equation is not in Lean"
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "old": "so $y\\notin P$: it is good. Hence $w$ is good: a contradiction.",
+   "new": "so $y\\notin P$: it is good. As $v_{|U}\\in\\mathrm{Sol}(U)$, it follows that $w$ is good: a contradiction.",
+   "why": "the restriction axiom of def:equation is used here, and only here"
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "old": "\\lean{Causal.Causality.static_futureDomain_ball, Causal.Causality.speed_futureDomain_ball}",
+   "new": "\\lean{Causal.Causality.static_futureDomain_ball, Causal.Causality.speed_futureDomain_ball, Causal.Causality.speed_futureDomain_ball_normed}",
+   "why": "« this holds for R^n and for a Hilbert space » is the third theorem"
+  },
+  {
+   "file": "lectures/ett/17-two-causalities.tex",
+   "old": "Causal.Causality.LeNested.hasTimeFunction, Causal",
+   "new": "Causal.Causality.LeNested.hasTimeFunction, Causal.Causality.LeNested.strictClock, Causal",
+   "why": "« with the same clock »"
+  },
+  {
+   "file": "lectures/ett/17-two-causalities.tex",
+   "old": "Let $0<c<1$. On $\\Mink1$",
+   "new": "Let $0<c<1$ and $r>0$. On $\\Mink1$",
+   "why": "r is not introduced; Lean asks r > 0"
+  },
+  {
+   "file": "lectures/ett/17-two-causalities.tex",
+   "old": "\\lean{Causal.slow_diamond_example}",
+   "new": "\\lean{Causal.slow_diamond_example}\\admitted{the domains are in Lean; that the equation is determined by the past and by the future for $\\mathscr C_c$ is Theorem \\ref{thm:linear-waves}}",
+   "why": "the example says « the solution is determined on D »"
+  },
+  {
+   "file": "lectures/ett/17-two-causalities.tex",
+   "old": "which is globally hyperbolic, with the Cauchy surface $S$. For the light",
+   "new": "which is globally hyperbolic, with the Cauchy surface $S$. (The set $S$ is not closed in $\\Mink1$. But each event of $D$ is in $D^+(S')\\cup D^-(S')$ for a segment $S'=\\{0\\}\\times[-r',r']$ with $r'<r$, and Theorem \\ref{thm:determination} applies to $S'$.) For the light",
+   "why": "thm:determination asks S closed"
+  }
+ ],
+ "graduation": {
+  "order": "apply the edits on the scaffold paths, then move",
+  "moves": [
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Determination.lean",
+    "to": "lean-causal/Causal/Determination.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Model/Determination.lean",
+    "to": "lean-causal/Causal/Model/Determination.lean",
+    "namespaces": "unchanged"
+   }
+  ],
+  "imports": [
+   {
+    "file": "lean-causal/Causal/Model/Determination.lean",
+    "old": "import CausalScaffold.Determination\n",
+    "new": "import Causal.Determination\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/Ode/Transport.lean",
+    "old": "import CausalScaffold.Determination\n",
+    "new": "import Causal.Determination\n",
+    "note": "file of T-loc-ode-events: only if it is still in the scaffold, and with its closer told"
+   }
+  ],
+  "causal_lean_add": {
+   "file": "lean-causal/Causal.lean",
+   "after": "import Causal.Remarks.SingularCauchyCausal\n",
+   "lines": [
+    "import Causal.Determination",
+    "import Causal.Model.Determination"
+   ]
+  },
+  "scaffold_lean_remove": [],
+  "scaffold_lean_note": "nothing to remove: these modules were never imported by scaffold/CausalScaffold.lean",
+  "readme_rows": [
+   "| `Causal.Determination` | — | ETT programme, layer 1 (T-abs-determination, DEC-385), for the lecture notes (`15-determination.tex`, `17-two-causalities.tex`): an equation is a sheaf of sets of maps (`Equation`); the one-sided domains of dependence `futureDomain`, `pastDomain`, with `D(S) ⊆ D⁺(S) ∪ D⁻(S)` and `M = D⁺(S) ∪ D⁻(S)` for a Cauchy surface; if `u` is determined by the past near each event, a solution equal to `u` near a closed `S` is equal to it near each point of `D⁺(S)` (`DeterminedByPast.eventuallyEq_of_mem_futureDomain`; Hausdorff, second countable, causally arc-connected, no closedness of `≤`); a faster causality has smaller domains; a Cauchy surface, a strict clock, global hyperbolicity pass to a slower causality (`isCauchySurface_of_leNested`, `LeNested.strictClock`, `globallyHyperbolic_of_leNested`); nothing marked; 2026-12-31 |",
+   "| `Causal.Model.Determination` | — | ETT programme, layer 3 (T-abs-determination): the static causality of speed `L` over a geodesic space (`speedCausality`, equal to `slopeCone` on a normed space); `D⁺` of a ball is the triangle `d(x, x₀) + L t ≤ r` (`speed_futureDomain_ball`); in Galileo's spacetime `D⁺({t = 0}) = {t = 0}` (`galileoCurve_futureDomain_slice`); a slow diamond, globally hyperbolic for its speed and not for the light (`slow_diamond_example`); instances of the theorems of `Causal.Determination` (`determination_example`, `speedCausality_two_causalities`); nothing marked; 2026-12-31 |"
+  ]
+ }
+}

@@ -661,6 +661,20 @@ import Causal.Remarks.SingularCauchyCausal.Radius
 import Causal.Remarks.SingularCauchyCausal.ClosedLine
 import Causal.Remarks.SingularCauchyCausal.ClosedLineModel
 import Causal.Remarks.SingularCauchyCausal
+import Causal.Determination
+import Causal.Model.Determination
+import Causal.Ode.Basic
+import Causal.Ode.Solutions
+import Causal.Ode.Events
+import Causal.Ode.Domain
+import Causal.Ode.Clock
+import Causal.Ode.Examples
+import Causal.Ode.Speed
+import Causal.Ode.Transport
+import Causal.Ode.GeometryStructure
+import Causal.Ode.Geometry
+import Causal.Ode.Maximal
+import Causal.Ode.MaximalBlowup
 
 /-!
 # Causal — topological spacetimes

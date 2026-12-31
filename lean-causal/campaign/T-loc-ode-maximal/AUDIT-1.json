@@ -1,0 +1,217 @@
+{
+ "target": "T-loc-ode-maximal",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "thm:cauchy-lipschitz",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) implied: that N is in the domain follows from the solution through each (b,y) of N (probe). (2), (3) implied, with b anywhere in the segment. C^1 follows from the equation. File owned by T-loc-ode-events."
+  },
+  {
+   "label": "def:ode-geometry",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Same: exists_chart is the condition of the text, and gives the local homeomorphism; the causality is the pull-back, unique by causality_unique; IsMor is the morphism."
+  },
+  {
+   "label": "lem:ode-interval",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Implied: injectivity, isomorphism by a homeomorphism which is a morphism both ways, countable basis; no countable basis assumed."
+  },
+  {
+   "label": "thm:ode-maximal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) geometry is a ShortGeometry (def:geometry), rigid, with both restarts. (2) implied, for every interval which contains a, {a} included. The maximal solution comes from Causal.CBG.cbg: exists_maximalExtension applies CBG.cbg to cbgGeometry F, which is ShortGeometry.toGeometry of the rigidity and restart theorems; no union of solutions is taken; confirmed on the constants of the proof term."
+  },
+  {
+   "label": "prop:ode-end",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both assertions implied (beta finite, t -> beta from below); the past forms are proved too."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "propext, Classical.choice, Quot.sound: collectAxioms over every constant of each module",
+  "how": "lake env lean -DwarningAsError=true on the six files; the three edited files again after the edits"
+ },
+ "scope": "git status shows only the dispatched files, the campaign directories, and the .tex and roadmap edits of the master session.",
+ "non_vacuity": "maximal_blowup and blowup_not_bounded instantiate Field, Maximal and the end of a maximal solution; ofSolution gives a structure on every open interval with a solution.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean:15",
+   "what": "The docstring names Field.isSolution_rev, which does not exist.",
+   "fix": "edit"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/GeometryStructure.lean:29",
+   "what": "The docstring names Structure.le_iff_image, which does not exist; it is Structure.rel_iff_image.",
+   "fix": "edit"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean:26",
+   "what": "The docstring refers to a lemma of CausalScaffold.Ode.Domain, which stays in the scaffold.",
+   "fix": "edit; put the name back when Ode.Domain graduates"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/Basic.lean:5",
+   "what": "No hypothesis checklist and no provenance (kb/0006).",
+   "fix": "edit"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean:21",
+   "what": "blowupField and squareField (Ode/Examples.lean, T-loc-ode-events) are the same field, by rfl.",
+   "fix": "Keep blowupField; in Ode/Examples.lean, before it graduates, replace squareField by it."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Ode/GeometryStructure.lean:58",
+   "what": "LocalIsomorphism.isEMorphism speaks of no equation; the half on the relations is LocalIso.strongMorphism (Causal.Flat.FlatSpacetime).",
+   "fix": "edit of the docstring; it can move beside IsEMorphism later"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+   "old": "and `Field.isSolution_rev`.",
+   "new": "and `Field.IsSolution.rev`, `Field.IsSolution.of_rev`.",
+   "why": "Field.isSolution_rev does not exist"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+   "old": "which is continuous (`Field.IsSolution.continuousOn_deriv`, `CausalScaffold.Ode.Domain`) |",
+   "new": "which is continuous on `I`, as `F` is on its domain and `ξ` on `I` |",
+   "why": "a strict module must not cite a scaffold module; restore the name when Ode.Domain graduates"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Basic.lean",
+   "old": "* `Ode.Field.IsSolution F I ξ`: on the set `I` (an interval in the statements), `ξ' = F (t, ξ t)`, with the graph in `dom`.\n",
+   "new": "* `Ode.Field.IsSolution F I ξ`: on the set `I` (an interval in the statements), `ξ' = F (t, ξ t)`, with the graph in `dom`.\n\n## Hypothesis checklist\n\n| the notes | here |\n|---|---|\n| `f : Ω → E` | ✓ a map on `ℝ × E`, of which only the values on `dom` are read |\n| `Ω` not empty; `E` a separable Banach space | ⚠ weakened: not asked in the definitions |\n| locally Lipschitz in `x`, with `L ≥ 0` | ✓ `L : ℝ`, which is the same: one can take `max L 0` |\n| a solution is of class `C¹` | ✓ its derivative on `I` is `F (t, ξ t)`, which is continuous |\n\nProvenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.\n",
+   "why": "kb/0006: the checklist and the provenance are missing"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/GeometryStructure.lean",
+   "old": "small ones. -/\ntheorem LocalIsomorphism.isEMorphism",
+   "new": "small ones. The half on the relations is also `LocalIso.strongMorphism` (`Causal.Flat.FlatSpacetime`, a module on a model). -/\ntheorem LocalIsomorphism.isEMorphism",
+   "why": "the duplicate is named in REPORT.json only"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/GeometryStructure.lean",
+   "old": "`Structure.le_iff_image`",
+   "new": "`Structure.rel_iff_image`",
+   "why": "Structure.le_iff_image does not exist"
+  }
+ ],
+ "graduation": {
+  "order": "apply the edits on the scaffold paths, then move, in the order Basic, Solutions, GeometryStructure, Geometry, Maximal, MaximalBlowup. Basic and Solutions are shared with T-loc-ode-events, whose closer is to be told.",
+  "moves": [
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/Basic.lean",
+    "to": "lean-causal/Causal/Ode/Basic.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+    "to": "lean-causal/Causal/Ode/Solutions.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/GeometryStructure.lean",
+    "to": "lean-causal/Causal/Ode/GeometryStructure.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/Geometry.lean",
+    "to": "lean-causal/Causal/Ode/Geometry.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/Maximal.lean",
+    "to": "lean-causal/Causal/Ode/Maximal.lean",
+    "namespaces": "unchanged"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+    "to": "lean-causal/Causal/Ode/MaximalBlowup.lean",
+    "namespaces": "unchanged"
+   }
+  ],
+  "imports": [
+   {
+    "file": "lean-causal/Causal/Ode/Solutions.lean",
+    "old": "import CausalScaffold.Ode.Basic\n",
+    "new": "import Causal.Ode.Basic\n"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/GeometryStructure.lean",
+    "old": "import CausalScaffold.Ode.Basic\n",
+    "new": "import Causal.Ode.Basic\n"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Geometry.lean",
+    "old": "import CausalScaffold.Ode.GeometryStructure\n",
+    "new": "import Causal.Ode.GeometryStructure\n"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Geometry.lean",
+    "old": "import CausalScaffold.Ode.Solutions\n",
+    "new": "import Causal.Ode.Solutions\n"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Maximal.lean",
+    "old": "import CausalScaffold.Ode.Geometry\n",
+    "new": "import Causal.Ode.Geometry\n"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/MaximalBlowup.lean",
+    "old": "import CausalScaffold.Ode.Maximal\n",
+    "new": "import Causal.Ode.Maximal\n"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+    "old": "import CausalScaffold.Ode.Solutions\n",
+    "new": "import Causal.Ode.Solutions\n",
+    "note": "file of T-loc-ode-events: only if it is still in the scaffold, and with its closer told"
+   },
+   {
+    "file": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+    "old": "import CausalScaffold.Ode.Maximal\n",
+    "new": "import Causal.Ode.Maximal\n",
+    "note": "file of T-loc-ode-events: only if it is still in the scaffold, and with its closer told"
+   }
+  ],
+  "causal_lean_add": {
+   "file": "lean-causal/Causal.lean",
+   "after": "import Causal.Remarks.SingularCauchyCausal\n",
+   "lines": [
+    "import Causal.Ode.Basic",
+    "import Causal.Ode.Solutions",
+    "import Causal.Ode.GeometryStructure",
+    "import Causal.Ode.Geometry",
+    "import Causal.Ode.Maximal",
+    "import Causal.Ode.MaximalBlowup"
+   ]
+  },
+  "scaffold_lean_remove": [],
+  "scaffold_lean_note": "nothing to remove: these modules were never imported by scaffold/CausalScaffold.lean",
+  "readme_rows": [
+   "| `Causal.Ode.Basic` | — | ETT programme, layer 3, model ode (T-loc-ode-maximal, T-loc-ode-events, DEC-385), for the lecture notes (`14-ode.tex`): `Ode.Field`, a map continuous on an open set of `ℝ × E` and locally Lipschitz in `x`, and `Ode.Field.IsSolution`; nothing marked; 2026-12-31 |",
+   "| `Causal.Ode.Solutions` | — | ETT programme, layer 3, model ode (T-loc-ode-events): Cauchy and Lipschitz in a Banach space: existence with one `ε` near an event (`exists_solution`), uniqueness on an interval (`Solution.eqOn`), continuous dependence on a segment (`exists_solution_near`), time reversal `Field.rev`; nothing marked; 2026-12-31 |",
+   "| `Causal.Ode.GeometryStructure` | — | ETT programme, layer 3, model ode (T-loc-ode-maximal): a solution as a structure on a space of dimension one, a time and a value (`Ode.Structure`), its causality pulled back from the timelike line, its morphisms; the time of a connected Hausdorff space is injective, and the space is an open interval with a solution (`Structure.injective_time`, `Structure.exists_interval`, `Structure.secondCountable`); a local isomorphism is an `IsEMorphism` (`LocalIsomorphism.isEMorphism`, no model); nothing marked; 2026-12-31 |",
+   "| `Causal.Ode.Geometry` | — | ETT programme, layer 3, model ode (T-loc-ode-maximal): the solutions of `x' = f(t, x)` are a `CBG.ShortGeometry` (`Ode.geometry`), rigid by the time alone (`geometry_rigid`), with the restart property by the uniqueness of Cauchy and Lipschitz (`geometry_restartFuture`, `geometry_restartPast`); nothing marked; 2026-12-31 |",
+   "| `Causal.Ode.Maximal` | — | ETT programme, layer 3, model ode (T-loc-ode-maximal): the maximal solution (`Ode.Maximal`, `exists_maximal_solution`) from the theorem of Choquet-Bruhat and Geroch `Causal.CBG.cbg` (`exists_maximalExtension`), unique; at a finite end it has no limit in the domain, and if its speed is bounded it has a limit out of it (`Maximal.not_tendsto`, `Maximal.exists_tendsto_of_bounded`, and `…_past`); nothing marked; 2026-12-31 |",
+   "| `Causal.Ode.MaximalBlowup` | — | ETT programme, layer 3, model ode (T-loc-ode-maximal): the witness, `x' = x²` from `1` at the time `0`: `1 / (1 - t)` on `]-∞, 1[` is maximal, and its speed is not bounded near `1` (`maximal_blowup`, `blowup_not_bounded`); nothing marked; 2026-12-31 |"
+  ],
+  "remaining": "tools/lecture.py still refuses chapters 14 and 15 after this, for the names of T-loc-ode-events (events, domain, clock, speed, transport)."
+ }
+}

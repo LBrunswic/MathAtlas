@@ -1,0 +1,451 @@
+{
+ "target": "T-loc-ode-events",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "thm:cauchy-lipschitz",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) N ⊂ Ω follows, since q ∈ N is on a solution. (3) for every point b of the segment, so for both ends. (2) on order-connected sets. Class C¹: Field.IsSolution.continuousOn_deriv. L ∈ ℝ in Field.lipschitz is equivalent to L ≥ 0. The proof of the notes is correct (tube around a compact graph, a uniform ε)."
+  },
+  {
+   "label": "def:ode-causality",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "causality_le_iff is the printed definition; ≪ is False. Openness, order, monotonicity and gluing are fields of Causality."
+  },
+  {
+   "label": "thm:ode-events",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "(1) CausallyArcConnected is an iff on every open set; NoCausalEndpoint is J±(x) ≠ {x}. (2) no time loop and compact J(p,q); Complete on both sides. (3) inextensible_iff, with constant curves, for F.orbit p, which is the graph of the maximal solution (maximal_sol). The proof of the notes is correct."
+  },
+  {
+   "label": "ex:ode-hole",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "For the closedness in Ω × Ω. The events of the text are hole_le and hole_not_le."
+  },
+  {
+   "label": "thm:ode-domain",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "D_a = {p : a ∈ life p}. (1) dependenceDomain ⊤ is the sentence of the notes. (2) IsCauchySurfaceOn for curves of D_a; ≤ of D_a is ≤ of Ω (le_domainOpens_iff). (3) IsCauchyTimeFunction (open map included), strict, zero exactly on S_a; IsCausalFlow asks inextensible orbits, more than the notes; T(φ_t p) = T(p) + t. The Lean proof is that of the notes, with δ on Ω × ℝ. Proof of (3) reread: w is continuous on O because O is open; 1/δ(r,y) ≥ 1/(β-r) diverges; the inverse is continuous because T is continuous in y and strictly increasing in s: correct, three steps to complete (findings 6)."
+  },
+  {
+   "label": "ex:ode-square",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "square_domain is the set of the notes; square_life and square_sol give the solution."
+  },
+  {
+   "label": "prop:ode-speed",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "C_L is staticCausality for the metric ‖x-y‖/L, as printed; for every open U of Ω, read in ℝ × E (imageOpens). The second part: a ∈ life p and ‖sol p a - x‖ ≤ L|t-a|. The past end is by exists_tendsto_of_bounded_past."
+  },
+  {
+   "label": "ex:transport",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Sol(U) as printed (mem_transport_iff), restriction and gluing proved. For u differentiable at the events of U: ∂_t u + f·∇u = 0. DeterminedByPast and DeterminedByFuture are def:determined, at every solution u on Ω."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "details": "The oleans of the seven modules are newer than the sources and were built by lake; every constant of the eight modules swept (275), and #print axioms on the 23 declarations of the \\lean{...}. No lake build was run; the edited files were compiled with lean in /tmp."
+ },
+ "vacuity": "Field is inhabited by holeField, squareField, uniformField; every theorem of ex/thm:ode-events and thm:ode-domain has no hypothesis on F; those of prop:ode-speed are met by uniformField v.",
+ "scope": "The closer wrote its files and its campaign directory only; the other changes of git status are the master's (lectures, roadmap).",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/Events.lean:17-18, 28-29, 37, 494-495; Transport.lean:11",
+   "what": "The docstrings quote the notes before their last correction (« which is not constant »; « by the past » without « and by the future »).",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/Events.lean:267 and Maximal.lean:120",
+   "what": "Duplicate: exists_extend and exists_extension are the same lemma with the same proof.",
+   "fix": "edits: exists_extension goes to Solutions.lean, both copies are removed. Touches Maximal.lean (T-loc-ode-maximal)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/Examples.lean:73 and MaximalBlowup.lean:21",
+   "what": "Duplicate: squareField = blowupField by rfl.",
+   "fix": "edits: MaximalBlowup uses squareField. Touches a file of T-loc-ode-maximal."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/Speed.lean:69",
+   "what": "C_L is defined a third time: Causal.slopeCone (strict library) and Causal.speedCausality (CausalScaffold/Model/Determination.lean, T-abs-determination, with the bridge speedCausality_eq_slopeCone) are the same causality.",
+   "fix": "edits: the definition as printed is kept, and Causal.Ode.speedCausality_eq_slopeCone is proved (compiled)."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/{Solutions,Domain,Speed,Transport,Examples}.lean",
+   "what": "kb/0006: no SCOPE section; Examples has no hypothesis checklist either.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/14-ode.tex:139-141",
+   "what": "Proof of thm:ode-domain (3), correct but incomplete: T → -∞ at the beginning of the interval is not said, and the bijection needs it; T ≥ s-a holds for s ≥ a only; O open, the homeomorphism O → D_a and the continuity of T are asserted without a reason.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/14-ode.tex:135",
+   "what": "« there is one such curve, up to the parameter » is not exact: an inextensible curve may stay at a point. The image is unique, and is enough.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/14-ode.tex:147",
+   "what": "« come from infinity after the time 0, or have gone to infinity before »: on 1+tx = 0 it is exactly at the time 0.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "lectures/ett/14-ode.tex:97, 117, 146",
+   "what": "\\lean: the definition points to nothing, and the examples miss the theorems of their sentences.",
+   "fix": "edits"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold.lean",
+   "what": "None of the Ode files (nor Determination) is imported there, so the axiom sweep of the gate has not seen them. The sweep was run here on the 8 modules: 275 constants, standard axioms.",
+   "fix": "nothing to remove; the lines in Causal.lean put them under the sweep"
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Ode/Basic.lean",
+   "what": "Basic.lean is common to two targets and in neither list of files as such; it is read here and is faithful.",
+   "fix": "it moves with the first of the two targets"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+   "old": "/-- `Near F ξ a c`: the continuous dependence from `a` to `c`. -/",
+   "new": "/-- A solution on a segment goes on, at both ends. -/\ntheorem exists_extension {b c : ℝ} (hbc : b ≤ c) {ξ : ℝ → E} (h : F.IsSolution (Icc b c) ξ) :\n    ∃ ε > 0, ∃ ζ : ℝ → E, F.IsSolution (Icc (b - ε) (c + ε)) ζ ∧ EqOn ζ ξ (Icc b c) := by\n  obtain ⟨N₁, hN₁, ε₁, hε₁, h₁⟩ := exists_solution (h c ⟨hbc, le_rfl⟩).1\n  obtain ⟨N₂, hN₂, ε₂, hε₂, h₂⟩ := exists_solution (h b ⟨le_rfl, hbc⟩).1\n  obtain ⟨η₁, k₁, hη₁⟩ := h₁ _ (mem_of_mem_nhds hN₁)\n  obtain ⟨η₂, k₂, hη₂⟩ := h₂ _ (mem_of_mem_nhds hN₂)\n  simp only at k₁ hη₁ k₂ hη₂\n  have h3 := h.piecewise hbc (by linarith : c ≤ c + ε₁) (hη₁.mono (Icc_subset_Icc (by linarith) le_rfl)) k₁.symm\n  set θ : ℝ → E := fun t => if t ≤ c then ξ t else η₁ t with hθ\n  have hθξ : EqOn θ ξ (Icc b c) := fun t ht => if_pos ht.2\n  have h4 := (hη₂.mono (Icc_subset_Icc le_rfl (by linarith : b ≤ b + ε₂))).piecewise (by linarith) (by linarith : b ≤ c + ε₁) h3\n    (k₂.trans (hθξ ⟨le_rfl, hbc⟩).symm)\n  refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, _, h4.mono (Icc_subset_Icc (by linarith [min_le_right ε₁ ε₂]) (by linarith [min_le_left ε₁ ε₂])),\n    fun t ht => ?_⟩\n  rcases ht.1.eq_or_lt with rfl | hlt\n  · simp [k₂]\n  · simp only [not_le.2 hlt, if_false]; exact hθξ ht\n\n/-- `Near F ξ a c`: the continuous dependence from `a` to `c`. -/",
+   "why": "Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are one lemma: kept once, under the name of Maximal, in Solutions."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+   "old": "* `exists_solution`, `Solution.eqOn`, `exists_solution_near`: existence, uniqueness, continuous dependence.\n",
+   "new": "* `exists_solution`, `Solution.eqOn`, `exists_solution_near`: existence, uniqueness, continuous dependence.\n* `exists_extension`: a solution on a segment goes on, at both ends.\n",
+   "why": "Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are one lemma: kept once, under the name of Maximal, in Solutions."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Maximal.lean",
+   "old": "/-- A solution on a segment goes on, at both ends. -/\ntheorem exists_extension [CompleteSpace E] {b c : ℝ} (hbc : b ≤ c) {ξ : ℝ → E} (h : F.IsSolution (Icc b c) ξ) :\n    ∃ ε > 0, ∃ ζ : ℝ → E, F.IsSolution (Icc (b - ε) (c + ε)) ζ ∧ EqOn ζ ξ (Icc b c) := by\n  obtain ⟨N₁, hN₁, ε₁, hε₁, h₁⟩ := exists_solution (h c ⟨hbc, le_rfl⟩).1\n  obtain ⟨N₂, hN₂, ε₂, hε₂, h₂⟩ := exists_solution (h b ⟨le_rfl, hbc⟩).1\n  obtain ⟨η₁, k₁, hη₁⟩ := h₁ _ (mem_of_mem_nhds hN₁)\n  obtain ⟨η₂, k₂, hη₂⟩ := h₂ _ (mem_of_mem_nhds hN₂)\n  simp only at k₁ hη₁ k₂ hη₂\n  have h3 := h.piecewise hbc (by linarith : c ≤ c + ε₁) (hη₁.mono (Icc_subset_Icc (by linarith) le_rfl)) k₁.symm\n  set θ : ℝ → E := fun t => if t ≤ c then ξ t else η₁ t with hθ\n  have hθξ : EqOn θ ξ (Icc b c) := fun t ht => if_pos ht.2\n  have h4 := (hη₂.mono (Icc_subset_Icc le_rfl (by linarith : b ≤ b + ε₂))).piecewise (by linarith) (by linarith : b ≤ c + ε₁) h3\n    (k₂.trans (hθξ ⟨le_rfl, hbc⟩).symm)\n  refine ⟨min ε₁ ε₂, lt_min hε₁ hε₂, _, h4.mono (Icc_subset_Icc (by linarith [min_le_right ε₁ ε₂]) (by linarith [min_le_left ε₁ ε₂])),\n    fun t ht => ?_⟩\n  rcases ht.1.eq_or_lt with rfl | hlt\n  · simp [k₂]\n  · simp only [not_le.2 hlt, if_false]; exact hθξ ht\n\n",
+   "new": "",
+   "why": "Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are one lemma: kept once, under the name of Maximal, in Solutions. (File of T-loc-ode-maximal: apply once, if its auditor gives the same edit.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "/-- A solution on a segment goes on at both ends. -/\ntheorem exists_extend {a b : ℝ} (hab : a ≤ b) {ξ : ℝ → E} (h : F.IsSolution (Icc a b) ξ) :\n    ∃ ε > 0, ∃ ζ : ℝ → E, EqOn ζ ξ (Icc a b) ∧ F.IsSolution (Icc (a - ε) (b + ε)) ζ := by\n  obtain ⟨N, hN, ε, hε, H⟩ := exists_solution (h b ⟨hab, le_rfl⟩).1\n  obtain ⟨N', hN', ε', hε', H'⟩ := exists_solution (h a ⟨le_rfl, hab⟩).1\n  obtain ⟨ζ, h1, h2⟩ := H _ (mem_of_mem_nhds hN)\n  obtain ⟨ζ', k1, k2⟩ := H' _ (mem_of_mem_nhds hN')\n  dsimp only at h1 h2 k1 k2\n  have A := h.piecewise hab (by linarith : b ≤ b + ε) (h2.mono (Icc_subset_Icc_left (by linarith))) h1.symm\n  have B := (k2.mono (Icc_subset_Icc_right (by linarith))).piecewise (by linarith : a - ε' ≤ a) (by linarith : a ≤ b + ε) A\n    (by simp [hab, k1])\n  refine ⟨min ε ε', lt_min hε hε', _, fun t ht => ?_, B.mono (Icc_subset_Icc ?_ ?_)⟩\n  · rcases ht.1.eq_or_lt with rfl | hlt\n    · simp [k1]\n    · simp [not_le.2 hlt, ht.2]\n  · linarith [min_le_right ε ε']\n  · linarith [min_le_left ε ε']\n\n",
+   "new": "",
+   "why": "Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are one lemma: kept once, under the name of Maximal, in Solutions."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "  obtain ⟨ε, hε, ζ, k1, k2⟩ := exists_extend min_le_max h2\n",
+   "new": "  obtain ⟨ε, hε, ζ, k2, k1⟩ := exists_extension min_le_max h2\n",
+   "why": "Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are one lemma: kept once, under the name of Maximal, in Solutions."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "import CausalScaffold.Ode.Maximal\n",
+   "new": "import CausalScaffold.Ode.Examples\nimport CausalScaffold.Ode.Maximal\n",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "* `Ode.blowupField`, `Ode.maximal_blowup`;",
+   "new": "* `Ode.maximal_blowup`, for the equation `Ode.squareField` of `Ode.Examples`;",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "/-- The equation `x' = x²` on `ℝ × ℝ`. -/\ndef blowupField : Field ℝ where\n  dom := ⊤\n  toFun p := p.2 ^ 2\n  continuousOn := by fun_prop\n  lipschitz p _ := by\n    refine ⟨univ ×ˢ Metric.ball p.2 1, prod_mem_nhds univ_mem (Metric.ball_mem_nhds _ one_pos), fun _ _ => trivial,\n      2 * (|p.2| + 1), fun t x y hx hy => ?_⟩\n    have h1 : ∀ z ∈ Metric.ball p.2 1, |z| ≤ |p.2| + 1 := fun z hz => by\n      rw [Metric.mem_ball, Real.dist_eq] at hz\n      linarith [abs_sub_abs_le_abs_sub z p.2]\n    have h2 : x ^ 2 - y ^ 2 = (x + y) * (x - y) := by ring\n    rw [h2, norm_mul]\n    refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)\n    rw [Real.norm_eq_abs]\n    linarith [abs_add_le x y, h1 x hx.2, h1 y hy.2]\n\n",
+   "new": "",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "theorem blowup_isSolution : blowupField.",
+   "new": "theorem blowup_isSolution : squareField.",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "(1 - t) ^ 2 = blowupField (t, ",
+   "new": "(1 - t) ^ 2 = squareField (t, ",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "Maximal blowupField 0 1",
+   "new": "Maximal squareField 0 1",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "(F := blowupField)",
+   "new": "(F := squareField)",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/MaximalBlowup.lean",
+   "old": "‖blowupField (t, ",
+   "new": "‖squareField (t, ",
+   "why": "blowupField and squareField are the same term: one equation x' = x² for the two examples. (File of T-loc-ode-maximal: apply once.)"
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+   "old": "import Causal.Static\n",
+   "new": "import Causal.Static\nimport Causal.Model.QuasilinearOneSided\n",
+   "why": "The causality C_L is in the library already (Causal.slopeCone; and Causal.speedCausality of T-abs-determination, equal to slopeCone by its own bridge). The definition of the notes is kept, with the equality."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+   "old": "end Static\n",
+   "new": "/-- **`𝒞_L` is the cone `slopeCone` of the library**, defined there by a change of the unit of length. -/\ntheorem speedCausality_eq_slopeCone {L : ℝ} (hL : 0 < L) : speedCausality E hL = slopeCone E L hL := by\n  have key : ∀ (U : Opens (ℝ × E)) (p q : ℝ × E) (k : ℝ),\n      (∃ γ : ℝ → E, γ p.1 = p.2 ∧ γ q.1 = q.2 ∧ @StaticCurve E (speedMetric E hL) k U γ p.1 q.1) ↔\n      ∃ γ : ℝ → E, γ p.1 = L⁻¹ • p.2 ∧ γ q.1 = L⁻¹ • q.2 ∧\n        StaticCurve k ((slopeScale E L hL).symm.opensCongr U : Opens (ℝ × E)) γ p.1 q.1 := by\n    intro U p q k\n    have hmem : ∀ (t : ℝ) (x : E), (t, L⁻¹ • x) ∈ ((slopeScale E L hL).symm.opensCongr U : Opens (ℝ × E)) ↔ (t, x) ∈ U :=\n      fun t x => by rw [← mem_opensCongr (slopeScale E L hL).symm (U := U), slopeScale_symm_apply]\n    constructor\n    · rintro ⟨γ, h1, h2, h3⟩\n      exact ⟨fun t => L⁻¹ • γ t, by simp only [h1], by simp only [h2], @StaticCurve.lip E (speedMetric E hL) _ _ _ _ _ h3,\n        fun t ht => (hmem _ _).2 (@StaticCurve.mem E (speedMetric E hL) _ _ _ _ _ h3 t ht)⟩\n    · rintro ⟨γ, h1, h2, h3⟩\n      have e : ∀ t, L⁻¹ • L • γ t = γ t := fun t => inv_smul_smul₀ hL.ne' _\n      refine ⟨fun t => L • γ t, by simp [h1, hL.ne'], by simp [h2, hL.ne'],\n        @StaticCurve.mk E (speedMetric E hL) _ _ _ _ _ (fun s hs t ht => ?_) fun t ht => ?_⟩\n      · show dist (L⁻¹ • L • γ s) (L⁻¹ • L • γ t) ≤ _\n        rw [e, e]; exact h3.lip s hs t ht\n      · exact (hmem _ _).1 (by rw [e]; exact h3.mem t ht)\n  refine Causality.ext ?_ ?_\n  · funext U p q\n    exact propext (and_congr Iff.rfl (key U p q 1))\n  · funext U p q\n    exact propext (and_congr Iff.rfl (exists_congr fun k => and_congr Iff.rfl (key U p q k)))\n\nend Static\n",
+   "why": "The causality C_L is in the library already (Causal.slopeCone; and Causal.speedCausality of T-abs-determination, equal to slopeCone by its own bridge). The definition of the notes is kept, with the equality."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+   "old": "  this distance (`staticCausality`), a causality on `ℝ × E`. `speedCausality_le_iff` gives its relation with `L`-Lipschitz maps.\n",
+   "new": "  this distance (`staticCausality`), a causality on `ℝ × E`. `speedCausality_le_iff` gives its relation with `L`-Lipschitz maps;\n  `speedCausality_eq_slopeCone`: it is the cone `slopeCone E L` of `Causal.Model.QuasilinearOneSided`.\n",
+   "why": "The causality C_L is in the library already (Causal.slopeCone; and Causal.speedCausality of T-abs-determination, equal to slopeCone by its own bridge). The definition of the notes is kept, with the equality."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "(2) It is globally hyperbolic, hence complete. (3) A causal curve $c:I\\to\\Omega$ which is not constant is inextensible if and only if its image is the\n> graph of a maximal solution. (`thm:ode-events`)",
+   "new": "(2) It is globally hyperbolic, hence complete. (3) A causal curve $c:I\\to\\Omega$ is inextensible if and only if its image is the graph of a maximal\n> solution. (`thm:ode-events`)",
+   "why": "The docstring quotes the notes as they were: « which is not constant » is no longer in thm:ode-events (3)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "is the graph of a maximal solution. The hypothesis\n  « not constant » of the notes is not used.",
+   "new": "is the graph of a maximal solution. The constant\n  curves are included: they are extensible.",
+   "why": "The docstring quotes the notes as they were: « which is not constant » is no longer in thm:ode-events (3)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "| (3) `c` not constant | ⚠ weakened: not used; the graph of a maximal solution is never one point |",
+   "new": "| (3) any causal curve, a constant one included | ✓ carried; the graph of a maximal solution is never one point |",
+   "why": "The docstring quotes the notes as they were: « which is not constant » is no longer in thm:ode-events (3)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+   "old": "is the graph of a maximal solution.** « Not\nconstant » is not asked. -/",
+   "new": "is the graph of a maximal solution.** -/",
+   "why": "The docstring quotes the notes as they were: « which is not constant » is no longer in thm:ode-events (3)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Transport.lean",
+   "old": "Its solutions are determined by the past, for the causality of Definition\n> `def:ode-causality`:",
+   "new": "Its solutions are determined by the past, and by the future, for the causality of\n> Definition `def:ode-causality`:",
+   "why": "The notes now say « and by the future »: the quotation is brought up to date."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+   "old": "\nProvenance: mathlib `fabf563a`",
+   "new": "\n## SCOPE (disclosed)\n\nNothing of the statement is left out. Only the continuity in the initial condition is here; that the flow of an autonomous field of class `C^n`, `n ≥ 1`,\nis of class `C^n` is `Causal.OdeDependence.Flow` (namespace `Causal.ODE`), with another definition of the solutions.\n\nProvenance: mathlib `fabf563a`",
+   "why": "kb/0006: the SCOPE section of the docstring contract is missing (and the checklist, in Examples)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Domain.lean",
+   "old": "\nProvenance: mathlib `fabf563a`",
+   "new": "\n## SCOPE (disclosed)\n\nAssertion (3) of the theorem is `Ode.Clock`. Here `S_a` and `D_a` are sets of events of `Ω`, and « Cauchy surface of `D_a` » is\n`IsCauchySurfaceOn`, for the curves of the open set `D_a`; `D_a` as a spacetime of its own is `domainCausality`, in `Ode.Clock`.\n\nProvenance: mathlib `fabf563a`",
+   "why": "kb/0006: the SCOPE section of the docstring contract is missing (and the checklist, in Examples)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Examples.lean",
+   "old": "\nProvenance: mathlib `fabf563a`",
+   "new": "\n## Hypothesis checklist\n\n| the notes | here |\n|---|---|\n| the events `(±1, 1/n)` | ✓ `holeLeft`, `holeRight`, at every `x ≠ 0`; the sequence is `1/(n+1)` |\n| `D_0` for `x' = x²` | ✓ `Field.domain 0`, as a set of events of `ℝ²` |\n\n## SCOPE (disclosed)\n\nWhat the notes say of the events which are not in `D_0` (their solutions come from infinity, or go to infinity) is read on `square_life`, and is not a\nstatement here.\n\nProvenance: mathlib `fabf563a`",
+   "why": "kb/0006: the SCOPE section of the docstring contract is missing (and the checklist, in Examples)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+   "old": "\nProvenance: mathlib `fabf563a`",
+   "new": "\n## SCOPE (disclosed)\n\n« Determine what happens », in the text after the proposition, is `norm_sol_le_of_norm_le`: the solution through the event meets `{t = a}` in the ball.\nIt is not a statement on `Causality.futureDomain` for `𝒞_L`.\n\nProvenance: mathlib `fabf563a`",
+   "why": "kb/0006: the SCOPE section of the docstring contract is missing (and the checklist, in Examples)."
+  },
+  {
+   "file": "lean-causal/scaffold/CausalScaffold/Ode/Transport.lean",
+   "old": "\nProvenance: mathlib `fabf563a`",
+   "new": "\n## SCOPE (disclosed)\n\n`U` is any small open neighbourhood in the definition of « determined »; the proof takes the interior of the given one. Nothing is said of the slowest\ncausality for which the solutions are determined.\n\nProvenance: mathlib `fabf563a`",
+   "why": "kb/0006: the SCOPE section of the docstring contract is missing (and the checklist, in Examples)."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "\\label{def:ode-causality}\n",
+   "new": "\\label{def:ode-causality}\\lean{Causal.Ode.causality, Causal.Ode.causality_le_iff}\n",
+   "why": "causality_le_iff is the definition as printed, and nothing in the notes points to it."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "\\lean{Causal.Ode.hole_not_isClosed_le}",
+   "new": "\\lean{Causal.Ode.hole_le, Causal.Ode.hole_not_le, Causal.Ode.hole_not_isClosed_le}",
+   "why": "The sentences on (±1, 1/n) and (±1, 0) are these two theorems."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "\\lean{Causal.Ode.square_domain}",
+   "new": "\\lean{Causal.Ode.square_life, Causal.Ode.square_sol, Causal.Ode.square_domain}",
+   "why": "The formula of the solution is square_sol, its interval square_life."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "The other events are on solutions which come from infinity after the time $0$, or have gone to infinity before.",
+   "new": "The other events are on solutions which come from infinity at the time $0$ or later, or have gone to infinity at the time $0$ or before.",
+   "why": "On the curve 1+tx=0 the solution comes from infinity exactly at the time 0: « after » and « before » leave it out."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "(1) This is Theorem \\ref{thm:ode-events} (3): there is one such curve, up to the parameter.",
+   "new": "(1) By Theorem \\ref{thm:ode-events} (3), the image of such a curve is the graph of the maximal solution through $p$. It meets $S_a$ if and only if this solution is defined at the time $a$.",
+   "why": "« up to the parameter » is not exact: an inextensible curve may stay at a point for a while. The image is what (3) gives, and what is needed."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "The map $(s,y)\\mapsto(s,\\xi_y(s))$ is a homeomorphism from $O$ onto $D_a$, and $O$ is open in $\\R\\times E$.",
+   "new": "By Theorem \\ref{thm:cauchy-lipschitz} (3), $O$ is open in $\\R\\times E$, and the map $(s,y)\\mapsto(s,\\xi_y(s))$ from $O$ to $D_a$ is continuous. It is a homeomorphism: its inverse sends $p=(t,x)$ to $(t,y)$, where $\\pi(p)=(a,y)$.",
+   "why": "Both facts were asserted without a reason; they are the continuity theorem, and the continuity of π from (2)."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "It is continuous, zero for $s=a$, and strictly increasing in $s$. If the interval ends at $\\beta<+\\infty$, then $\\delta(r,y)\\leq\\beta-r$, so $T(s,y)\\to+\\infty$ when $s\\to\\beta$; if $\\beta=+\\infty$, $T(s,y)\\geq s-a$. So",
+   "new": "It is continuous, since $w$ is continuous on $O$, which contains the compact segment between $(a,y)$ and $(s,y)$. It is zero for $s=a$, and strictly increasing in $s$. If the interval ends at $\\beta<+\\infty$, then $(\\beta,y)\\notin O$, so $\\delta(r,y)\\leq\\beta-r$, and $T(s,y)\\to+\\infty$ when $s\\to\\beta$; if $\\beta=+\\infty$, $T(s,y)\\geq s-a$ for $s\\geq a$. In the same way, $T(s,y)\\to-\\infty$ at the beginning of the interval. So",
+   "why": "The bijection needs both ends, and only the end towards the future was treated; the inequality T ≥ s-a holds for s ≥ a only; the continuity of T gets its reason."
+  }
+ ],
+ "graduation": {
+  "order": "T-loc-ode-maximal and T-abs-determination first, or the three in one commit: Speed imports Ode.Maximal, Transport imports Determination, and after the edits MaximalBlowup imports Ode.Examples. One commit is simplest.",
+  "moves": [
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Basic.lean",
+    "new": "lean-causal/Causal/Ode/Basic.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Solutions.lean",
+    "new": "lean-causal/Causal/Ode/Solutions.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Events.lean",
+    "new": "lean-causal/Causal/Ode/Events.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Domain.lean",
+    "new": "lean-causal/Causal/Ode/Domain.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Clock.lean",
+    "new": "lean-causal/Causal/Ode/Clock.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Examples.lean",
+    "new": "lean-causal/Causal/Ode/Examples.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Speed.lean",
+    "new": "lean-causal/Causal/Ode/Speed.lean"
+   },
+   {
+    "old": "lean-causal/scaffold/CausalScaffold/Ode/Transport.lean",
+    "new": "lean-causal/Causal/Ode/Transport.lean"
+   }
+  ],
+  "moves_of_other_targets": [
+   "Ode/GeometryStructure",
+   "Ode/Geometry",
+   "Ode/Maximal",
+   "Ode/MaximalBlowup",
+   "Determination"
+  ],
+  "namespaces": "unchanged (Causal.Ode)",
+  "imports": [
+   {
+    "file": "lean-causal/Causal/Ode/Solutions.lean",
+    "old": "import CausalScaffold.Ode.Basic",
+    "new": "import Causal.Ode.Basic"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Events.lean",
+    "old": "import CausalScaffold.Ode.Solutions",
+    "new": "import Causal.Ode.Solutions"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Domain.lean",
+    "old": "import CausalScaffold.Ode.Events",
+    "new": "import Causal.Ode.Events"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Clock.lean",
+    "old": "import CausalScaffold.Ode.Domain",
+    "new": "import Causal.Ode.Domain"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Examples.lean",
+    "old": "import CausalScaffold.Ode.Domain",
+    "new": "import Causal.Ode.Domain"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Speed.lean",
+    "old": "import CausalScaffold.Ode.Domain",
+    "new": "import Causal.Ode.Domain"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Speed.lean",
+    "old": "import CausalScaffold.Ode.Maximal",
+    "new": "import Causal.Ode.Maximal"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Transport.lean",
+    "old": "import CausalScaffold.Determination",
+    "new": "import Causal.Determination"
+   },
+   {
+    "file": "lean-causal/Causal/Ode/Transport.lean",
+    "old": "import CausalScaffold.Ode.Domain",
+    "new": "import Causal.Ode.Domain"
+   }
+  ],
+  "rename_rule": "after the edits, replace `CausalScaffold.` by `Causal.` everywhere in the moved files: it covers the imports and the four module paths of the docstrings (Solutions:26, Events:38, Speed:17, Transport:26).",
+  "causal_lean": {
+   "after": "import Causal.Remarks.SingularCauchyCausal",
+   "lines": [
+    "import Causal.Ode.Basic",
+    "import Causal.Ode.Solutions",
+    "import Causal.Ode.Events",
+    "import Causal.Ode.Domain",
+    "import Causal.Ode.Clock",
+    "import Causal.Ode.Examples",
+    "import Causal.Ode.Speed",
+    "import Causal.Ode.Transport"
+   ],
+   "lines_of_other_targets": [
+    "import Causal.Determination",
+    "import Causal.Ode.GeometryStructure",
+    "import Causal.Ode.Geometry",
+    "import Causal.Ode.Maximal",
+    "import Causal.Ode.MaximalBlowup"
+   ]
+  },
+  "causal_scaffold_lean": {
+   "remove": [],
+   "add": [],
+   "note": "no Ode line is there"
+  },
+  "readme_row": "| `Causal.Ode.Basic`, `.Ode.Solutions`, `.Ode.Events`, `.Ode.Domain`, `.Ode.Clock`, `.Ode.Examples`, `.Ode.Speed`, `.Ode.Transport` | — | ETT programme, layer 3 (T-loc-ode-events, DEC-385), for the lecture notes (`lectures/ett/14-ode.tex`, `ex:transport` of `15-determination.tex`): `x' = f(t, x)`, `f` continuous and locally Lipschitz in `x` on an open set `Ω` of `ℝ × E`, `E` a real Banach space, not asked to be separable. Existence, uniqueness, continuous dependence (`exists_solution`, `Solution.eqOn`, `exists_solution_near`); the spacetime of events, `≤` along the solutions and `≪` empty (`causality`): causally arc-connected, without end point, globally hyperbolic, complete, and its inextensible curves are the graphs of the maximal solutions (`inextensible_iff`); the domain of the flow is the domain of dependence of `{t = a}`, open, with `≤` closed, a strict Cauchy time function, a causal flow, and homeomorphic to `S_a × ℝ` (`domain_eq_dependenceDomain`, `exists_clock`, `exists_causalFlow`, `domainHomeomorph`); a globally hyperbolic spacetime whose `≤` is not closed (`hole_not_isClosed_le`); `x' = x²`; a bound `L` on the speed puts it in the static causality of speed `L` (`le_static_of_norm_le`; `speedCausality_eq_slopeCone`); the equation of transport is determined by the past and by the future (`transport_determinedByPast`); nothing marked; 2026-12-31 |",
+  "checked": "The edits, the moves and the import changes were applied to a copy in /tmp, with the files of the two other targets: the 13 modules compile as Causal.* with warningAsError = true, and the axioms are standard."
+ }
+}

@@ -1,0 +1,350 @@
+{
+ "target": "T-loc-ode-events",
+ "package": "T-loc-ode-events",
+ "files": [
+  "scaffold/CausalScaffold/Ode/Solutions.lean",
+  "scaffold/CausalScaffold/Ode/Events.lean",
+  "scaffold/CausalScaffold/Ode/Domain.lean",
+  "scaffold/CausalScaffold/Ode/Clock.lean",
+  "scaffold/CausalScaffold/Ode/Examples.lean",
+  "scaffold/CausalScaffold/Ode/Speed.lean",
+  "scaffold/CausalScaffold/Ode/Transport.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "labels": [
+  {
+   "label": "thm:cauchy-lipschitz",
+   "tex_lines": [
+    15,
+    21
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.exists_solution",
+    "Causal.Ode.Solution.eqOn",
+    "Causal.Ode.exists_solution_near"
+   ],
+   "statements": {
+    "exists_solution": "Each event of the domain has a neighbourhood N and an ε > 0 such that through every (b, y) of N there is a solution on [b - ε, b + ε].",
+    "Solution.eqOn": "Two solutions on the same order-connected set which are equal at one of its points are equal on it.",
+    "exists_solution_near": "For a solution ξ on a segment, a point b of it and η > 0, there is δ > 0 such that every y at distance less than δ from ξ(b) is the value at b of a solution on the same segment which stays at distance less than η from ξ."
+   },
+   "hypotheses": [
+    {
+     "paper": "E separable",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "b is an end of the segment",
+     "here": "weakened",
+     "note": "b is any point of the segment"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "def:ode-causality",
+   "tex_lines": [
+    97,
+    99
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.causality",
+    "Causal.Ode.causality_le_iff",
+    "Causal.Ode.causality_not_lt",
+    "Causal.Ode.le_iff_orbit"
+   ],
+   "statements": {
+    "causality": "The causality on the subtype F.dom of ℝ × E: p ≤_U q if a solution on [t, t'] goes from p to q inside U; ≪_U is empty; gluing is proved.",
+    "causality_le_iff": "For p in U, p ≤_U q iff p = q, or t < t' and there is a solution on [t, t'] from p to q with its graph in U: the definition as printed.",
+    "le_iff_orbit": "p ≤_U q iff t ≤ t', q is on the maximal solution through p, and the piece between them is in U."
+   },
+   "hypotheses": [
+    {
+     "paper": "E separable",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "thm:ode-events",
+   "tex_lines": [
+    100,
+    106
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.causality",
+    "Causal.Ode.causallyArcConnected",
+    "Causal.Ode.noCausalEndpoint",
+    "Causal.Ode.globallyHyperbolic",
+    "Causal.Ode.complete",
+    "Causal.Ode.inextensible_iff"
+   ],
+   "statements": {
+    "causallyArcConnected": "In every open set, two events are related iff a causal curve of the open set joins them (and the same for ≪, empty on both sides).",
+    "noCausalEndpoint": "Every event has another event before it, and another one after it.",
+    "globallyHyperbolic": "There is no time loop, and every J(p, q) is compact.",
+    "complete": "Every bounded monotone sequence of events converges.",
+    "inextensible_iff": "A causal curve of the spacetime is inextensible iff its image is the graph (F.orbit p) of a maximal solution."
+   },
+   "hypotheses": [
+    {
+     "paper": "E separable",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "(3) c is not constant",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "thm:ode-events (3): the hypothesis « which is not constant » is superfluous (see notes_edits)."
+   ],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "thm:ode-domain",
+   "tex_lines": [
+    126,
+    133
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.domain_eq_dependenceDomain",
+    "Causal.Ode.isOpen_domain",
+    "Causal.Ode.isCauchySurfaceOn_domain",
+    "Causal.Ode.isClosed_le_domain",
+    "Causal.Ode.exists_clock",
+    "Causal.Ode.exists_causalFlow",
+    "Causal.Ode.nonempty_homeomorph_prod",
+    "Causal.Ode.domainHomeomorph"
+   ],
+   "statements": {
+    "domain_eq_dependenceDomain": "D_a, the events whose maximal solution is defined at the time a, is the domain of dependence (Causality.dependenceDomain ⊤) of S_a.",
+    "isOpen_domain": "D_a is open.",
+    "isCauchySurfaceOn_domain": "Every inextensible causal curve of the open set D_a meets S_a in exactly one point (IsCauchySurfaceOn).",
+    "isClosed_le_domain": "The relation ≤ of D_a, which is that of Ω (le_domainOpens_iff), is closed in D_a × D_a.",
+    "exists_clock": "D_a, with the restricted causality, has a Cauchy time function which is strictly increasing along ≤ and is 0 exactly on S_a.",
+    "exists_causalFlow": "D_a has a Cauchy time function T and a causal flow φ (IsCausalFlow) with T(φ_t p) = T(p) + t.",
+    "nonempty_homeomorph_prod": "D_a is homeomorphic to S_a × ℝ."
+   },
+   "hypotheses": [
+    {
+     "paper": "E separable",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "S_a is not empty",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "ex:ode-hole",
+   "tex_lines": [
+    117,
+    119
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.hole_not_isClosed_le",
+    "Causal.Ode.hole_le",
+    "Causal.Ode.hole_not_le"
+   ],
+   "statements": {
+    "hole_not_isClosed_le": "For x' = 0 on the plane without the origin, the set of the pairs p ≤ q is not closed.",
+    "hole_le": "(-1, x) ≤ (1, x) if x ≠ 0.",
+    "hole_not_le": "(-1, 0) and (1, 0) are not related."
+   },
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "ex:ode-square",
+   "tex_lines": [
+    146,
+    164
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.square_domain",
+    "Causal.Ode.square_life",
+    "Causal.Ode.square_sol",
+    "Causal.Ode.square_domain_ne_univ"
+   ],
+   "statements": {
+    "square_domain": "For x' = x² on the plane, D_0 is the set of the (t, x) with 1 + t x > 0.",
+    "square_life": "The maximal solution through (t, x) is defined exactly at the times s with 1 - (s - t) x > 0.",
+    "square_sol": "Its value at s is x / (1 - (s - t) x)."
+   },
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "prop:ode-speed",
+   "tex_lines": [
+    170,
+    172
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.le_static_of_norm_le",
+    "Causal.Ode.mem_domain_of_norm_le",
+    "Causal.Ode.domain_eq_univ_of_norm_le",
+    "Causal.Ode.norm_sol_le_of_norm_le",
+    "Causal.Ode.speedCausality_le_iff",
+    "Causal.Ode.maximal_sol"
+   ],
+   "statements": {
+    "le_static_of_norm_le": "If ‖f‖ ≤ L on Ω, then p ≤_U q for the equation implies p ≤_U q for the static causality of speed L, for every open set U of events.",
+    "mem_domain_of_norm_le": "If moreover Ω = ℝ × E, every event (t, x) is in D_a, and the value at a of its solution is at distance at most L|t - a| from x.",
+    "norm_sol_le_of_norm_le": "If moreover ‖x‖ + L|t - a| ≤ r, this value is in the ball of radius r (the text after the proposition).",
+    "speedCausality_le_iff": "The relation of speedCausality is the existence of an L-Lipschitz map with its graph in U.",
+    "maximal_sol": "(F.life p, F.sol p) is the maximal solution (Causal.Ode.Maximal) of T-loc-ode-maximal."
+   },
+   "hypotheses": [
+    {
+     "paper": "E separable",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "the static spacetime over E with the distance ‖x - y‖/L",
+     "here": "as printed",
+     "note": "speedCausality is Causal.staticCausality for the metric speedMetric L on E, whose topology is that of E by definition; no rescaled copy is needed"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/14-ode.tex"
+  },
+  {
+   "label": "ex:transport",
+   "tex_lines": [
+    81,
+    83
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.Ode.transport",
+    "Causal.Ode.mem_transport_iff",
+    "Causal.Ode.mem_transport_iff_fderiv",
+    "Causal.Ode.transport_determinedByPast",
+    "Causal.Ode.transport_determinedByFuture"
+   ],
+   "statements": {
+    "transport": "The equation (Equation, T-abs-determination) whose solutions on U are the continuous functions which take the same value at x and y if x ≤_U y; restriction and gluing are proved.",
+    "mem_transport_iff": "These are the continuous functions which are constant along the solutions of x' = f(t, x) in U.",
+    "mem_transport_iff_fderiv": "If u is differentiable at the events of U, it is a solution on U iff its derivative in the direction (1, f) is 0 at each event of U.",
+    "transport_determinedByPast": "Every solution on Ω is determined by the past for the causality of the ordinary differential equation.",
+    "transport_determinedByFuture": "The same for the future."
+   },
+   "hypotheses": [
+    {
+     "paper": "E = ℝⁿ and u of class C¹",
+     "here": "weakened",
+     "note": "E a real Banach space, u differentiable"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [],
+   "tex_file": "lectures/ett/15-determination.tex"
+  }
+ ],
+ "notes_edits": [
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "\\item A causal curve $c:I\\to\\Omega$ which is not constant is inextensible if and only if its image is the graph of a maximal solution.",
+   "new": "\\item A causal curve $c:I\\to\\Omega$ is inextensible if and only if its image is the graph of a maximal solution.",
+   "why": "« not constant » is not needed: a constant curve is extensible, since there is a solution through each event, and the graph of a maximal solution is not one point. Causal.Ode.inextensible_iff does not ask it."
+  },
+  {
+   "file": "lectures/ett/14-ode.tex",
+   "old": "Causal.Ode.exists_clock, Causal.Ode.nonempty_homeomorph_prod}",
+   "new": "Causal.Ode.exists_clock, Causal.Ode.exists_causalFlow, Causal.Ode.nonempty_homeomorph_prod}",
+   "why": "the causal flow of (3) is a separate declaration"
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "old": "\\lean{Causal.Ode.transport_determinedByPast}",
+   "new": "\\lean{Causal.Ode.transport_determinedByPast, Causal.Ode.transport_determinedByFuture, Causal.Ode.mem_transport_iff_fderiv}",
+   "why": "the equivalence with the partial differential equation is proved too (E any Banach space, u differentiable), and the determination by the future"
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "old": "Its solutions are determined by the past, for the causality of Definition \\ref{def:ode-causality}:",
+   "new": "Its solutions are determined by the past, and by the future, for the causality of Definition \\ref{def:ode-causality}:",
+   "why": "optional: the same proof, and it is in Lean"
+  }
+ ],
+ "findings": [
+  "Separability of E, assumed in the whole of Chapter 14, is used in none of these statements.",
+  "No statement of the notes was found false."
+ ],
+ "questions": [
+  "The spacetime is Ω as a subtype (F.dom), and D_a is an open set of it; as a spacetime of its own it is the type F.domainOpens a with GluedCausality.onOpen. S_a is a subset of F.dom.",
+  "« Maximal solution through p » is read as F.life p, F.sol p, defined directly by the solutions through p; maximal_sol identifies it with the one that T-loc-ode-maximal obtains from the theorem of Choquet-Bruhat and Geroch."
+ ],
+ "extra_decls": [
+  "Causal.Ode.Field.exists_box",
+  "Causal.Ode.Field.rev",
+  "Causal.Ode.Field.IsSolution.piecewise",
+  "Causal.Ode.exists_solution_of_box",
+  "Causal.Ode.eventually_sol",
+  "Causal.Ode.continuousAt_sol",
+  "Causal.Ode.isOpen_lifeSet",
+  "Causal.Ode.le_domainOpens_iff",
+  "Causal.Ode.inextensible_top_of_domain",
+  "Causal.Ode.exists_le_integral",
+  "Causal.Ode.speedCausality",
+  "Causal.Ode.transport_eventually"
+ ],
+ "kb_proposals": [
+  "A distance rescaled on a normed space: IsEmbedding.comapMetricSpace keeps the topology by definition, so staticCausality for it is a causality on the usual ℝ × E.",
+  "To prove a curve extensible when it lies on a longer one: Causality.extensible_of_eq_comp_monotoneOn, and Extensible.of_dual_reverse for the other end."
+ ],
+ "notes": "Speed.lean imports CausalScaffold.Ode.Maximal (T-loc-ode-maximal) for the end of a solution, and Transport.lean imports CausalScaffold.Determination (T-abs-determination): graduate those first. Basic.lean and Solutions.lean before all. Causal.Ode.exists_extend (Events) and Causal.Ode.exists_extension (Maximal) are the same lemma: one can be removed at graduation. No label of ETT.tex is marked."
+}
