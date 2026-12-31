@@ -7098,7 +7098,7 @@ status = "done"
 commit = "d061f11e"
 owner = "closer"
 priority = 1
-evidence = "lectures/ett/15-determination.tex and 17-two-causalities.tex, DEC-385. The proof by hand is in the text of thm:determination: the minimal lemma (Causal.exists_minimal_of_seq) in the open set M minus S."
+evidence = "lectures/ett/15-determination.tex and 18-two-causalities.tex, DEC-385. The proof by hand is in the text of thm:determination: the minimal lemma (Causal.exists_minimal_of_seq) in the open set M minus S."
 added = "2026-12-31"
 proposed_by = "Claude, in session with the author (DEC-385)"
 
@@ -7133,3 +7133,65 @@ priority = 1
 evidence = "lectures/ett/14-ode.tex, thm:ode-maximal, DEC-385. Interface: Causal.CBG.ShortGeometry; the instances are in Causal.Model.ShortGeometry."
 added = "2026-12-31"
 proposed_by = "Claude, in session with the author (DEC-385)"
+
+[[target]]
+id = "T-abs-dominating"
+title = "Dominating causalities: a causality for which a solution is determined by the past and by the future; stable under faster causalities; the equation du = 0 has no slowest one, and the equation of heat has none along which time increases"
+stream = "abstract"
+kind = "abstract"
+uses = ["causally_arc_connected"]
+package = "lean-causal"
+status = "ready"
+owner = "closer"
+priority = 1
+evidence = "lectures/ett/16-dominating.tex, def:dominating, ex:no-slowest, ex:heat-dominated, DEC-386. Causal.Determination has DeterminedByPast, DeterminedByFuture and of_faster. The definition and du = 0 first; the solution of Tychonoff may stay a hypothesis (a smooth solution, zero for t ≤ 0 and not near the origin), disclosed. Layer 1 for the definition; the examples import models, so they go in a Model file."
+added = "2026-12-31"
+proposed_by = "Claude, in session with the author (DEC-386)"
+
+[[target]]
+id = "T-loc-dominating-bridge"
+title = "From hypersurfaces to order: if a solution is unique across the hypersurfaces of a closed cone field with no empty fibre, the causality of the cone field dominates the equation at this solution"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = ["causally_arc_connected"]
+package = "lean-causal"
+status = "planned"
+owner = "closer"
+priority = 1
+depends = ["T-abs-dominating"]
+evidence = "lectures/ett/16-dominating.tex, thm:bridge, DEC-386: the proof by hand is complete. It uses the enlargements (Causal.ClosedConeField.exists_isEnlarging), the limits of causal curves (Causal.IsLipCurve.of_tendsto_of_equiLipschitz) and the smooth steps (Causal.IsFutureSet.exists_step)."
+added = "2026-12-31"
+proposed_by = "Claude, in session with the author (DEC-386)"
+
+[[target]]
+id = "T-loc-dominating-energy"
+title = "The energy current is causal: for a symmetric system, quasilinear included, a closed cone field which contains the energy currents of a solution dominates the system at this solution; linear waves; a set of states"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = ["causally_arc_connected"]
+package = "lean-lorentz"
+status = "planned"
+owner = "closer"
+priority = 2
+depends = ["T-loc-dominating-bridge"]
+evidence = "lectures/ett/16-dominating.tex, thm:energy, cor:states, prop:several and the proof of thm:linear-waves, DEC-386. SymmetricHyperbolic.eventuallyEq_zero_of_norm_le is strict in lean-lorentz. Needs the pin of lean-causal in lean-lorentz moved to a commit which has Causal.Determination and the bridge."
+added = "2026-12-31"
+proposed_by = "Claude, in session with the author (DEC-386)"
+
+[[target]]
+id = "T-loc-dominating-slab"
+title = "Domination on a slab: a cone field whose speed is at most λ(t) ω(ρ(x)), the integral of 1/ω being infinite, is slower than a static causality; its slices are Cauchy surfaces, and a slice determines the solutions"
+stream = "localisation"
+kind = "localisation"
+model = "conefield"
+provides = ["causally_arc_connected"]
+package = "lean-causal"
+status = "planned"
+owner = "closer"
+priority = 2
+depends = ["T-abs-dominating"]
+evidence = "lectures/ett/16-dominating.tex, thm:slab (1) and (2), DEC-386. First N = ℝⁿ with ω constant (Causal.speedCausality), then the distance of the metric ω(ρ)⁻² h. Assertion (3) follows from the two other targets."
+added = "2026-12-31"
+proposed_by = "Claude, in session with the author (DEC-386)"

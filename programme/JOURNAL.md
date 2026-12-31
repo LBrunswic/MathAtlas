@@ -2201,3 +2201,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - found on the way: « locally closed » is not needed for the domain of dependence to be determined; a strict clock does not give stable causality in Galileo's spacetime; the bubble metric has no measure admissible for the past.
 - by hand, read by a second reader, not in Lean: polyhedra with a correspondence of facets (thm:polyhedra).
 - next: the ladder (a node stably causal), and the answers of the author.
+
+## 2026-12-31 · in session with the author · dominating causalities (DEC-386)
+- the author: introduce « dominating causality », and build from differential criteria a dominating causality on a slab. The definition is made from the equation, because there may be no slowest causality (du = 0).
+- the course: new Chapter 16, « Dominating causalities »; waves and metrics are now 17 and 18. By hand, read by a second reader (lectures/ett/audit/dominating.json: minor, 9 corrections, applied): unique across the hypersurfaces of a cone field ⟹ its causality dominates; the energy current in the cones ⟹ the same, quasilinear systems included; a bound on the speed on a slab ⟹ a static dominating causality. The theorem on linear waves (Chapter 15) is proved, and no longer quoted.
+- in Lean: only the energy lemma (SymmetricHyperbolic.eventuallyEq_zero_of_norm_le). Four targets added: T-abs-dominating (ready), T-loc-dominating-bridge, -energy, -slab (planned).
+- to do with the next Lean commit: the docstrings of Causal.Determination name the old file 17-two-causalities.tex.
+- next: T-abs-dominating, then the bridge.

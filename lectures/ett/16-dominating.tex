@@ -1,0 +1,235 @@
+\section{Dominating causalities}\label{ch:dominating}
+
+\begin{spine}{The solutions of an equation are not known, nor its slowest causality. How can one find, from its coefficients, a causality which is fast enough?}
+\item A causality \emph{dominates} an equation if the solutions are determined by the past and by the future for it (Definition \ref{def:dominating}). All the faster ones dominate too. There may be no slowest one.
+\item For a cone field, it suffices to have uniqueness across the hypersurfaces on which all the cones point to the same side (Theorem \ref{thm:bridge}). This is where analysis stops and where order begins.
+\item For a first order system, there is a criterion on the coefficients: \emph{the energy current is in the cones} (Theorem \ref{thm:energy}).
+\item On a slab $I\times N$, a bound on the speed gives a dominating causality which is static after a change of clock and of distance. So each slice determines the solution on the whole slab (Theorem \ref{thm:slab}).
+\end{spine}
+
+\noindent This chapter serves the first two reasons of the introduction. The static spacetimes of Chapter~\ref{ch:causalities} are now used as a measure for all the equations of a class. References: \cite{HE} for the energy; \cite{JMR} for hyperbolic systems. In this chapter, $M$ is a manifold of class $C^\infty$, Hausdorff and with a countable basis.
+
+\subsection{Domination}\label{sec:domination}
+
+\begin{structural}
+\begin{definition}[Dominating causality]\label{def:dominating}
+Let an equation on $M$ be given (Definition \ref{def:equation}), and let $u\in\mathrm{Sol}(M)$. A causality $\mathscr C$ on $M$ \defn[dominating causality]{dominates} the equation at $u$ if $u$ is determined by the past and determined by the future for $\mathscr C$ (Definition \ref{def:determined}). It dominates the equation if it does so at every $u\in\mathrm{Sol}(M)$.
+\end{definition}
+\end{structural}
+
+By Proposition \ref{prop:faster}, applied to $\mathscr C$ and to the opposite causality, \emph{a causality which is faster than a dominating one is dominating}. If $\mathscr C$ is causally arc-connected and dominates the equation at $u$, Theorem \ref{thm:determination} applies: near a closed set $S$, the values of $u$ determine it on the domains $D^+(S)$ and $D^-(S)$ of $\mathscr C$. This holds for each dominating causality, hence on the union of all their domains.
+
+One would like to define domination in another way: take \emph{the} causality of the equation, and ask for a faster one. This is not possible in general.
+
+\begin{illustration}[Constant functions]{There may be no slowest dominating causality.}\label{ex:no-slowest}\admitted{proved here; not in Lean}
+On $\R^2$, with coordinates $(t,x)$, let $\mathrm{Sol}(U)$ be the set of the locally constant functions $U\to\R$: this is the equation $du=0$. Let $e_1=(1,0)$ and $e_2=(1,1)$, and let $\mathscr C_i$ be the causality of the constant cone field $\{\lambda e_i:\lambda>0\}$, with $\ll$ empty: a signal goes in the direction $e_i$. \emph{Both dominate the equation}: if $U$ is a convex open set and $v=u$ near one point of $U$, then $v=u$ on $U$, and $U$ contains points $p-\varepsilon e_i$ and $p+\varepsilon e_i$. A causality which is slower than both has $x\leq_Uy$ only if $x=y$. It does not dominate: nothing is before $p$, so Definition \ref{def:determined} would give $v=u$ near $p$ for all solutions $u$ and $v$.
+\end{illustration}
+
+This equation is overdetermined, and even so, time goes forward for both causalities. So the slowest causality is not a tool that one can count on, and Definition \ref{def:dominating} does not need it. Some equations are dominated by nothing useful:
+
+\begin{illustration}[Heat again]{No causality along which time increases dominates the equation of heat.}\label{ex:heat-dominated}\admitted{proved here from the solution of Tychonoff \cite{Tyc}; not in Lean}
+Let $\mathscr C$ be a causality on $\R^2$ such that $y\leq_Up$ and $y\neq p$ imply $t(y)<t(p)$; Galileo's one, for instance. Let $h$ be a solution of $\partial_th=\partial_x^2h$ of class $C^\infty$, with $h=0$ for $t\leq0$ and $h(t,0)=e^{-1/t^2}$ for $t>0$ \cite{Tyc}. Let $p=(0,0)$, and let $U$ be any open set which contains $p$. If $y\leq_Up$ and $y\neq p$, then $h=0$ near $y$. But $h$ is not zero near $p$. So $\mathscr C$ does not dominate the equation at the solution $0$. In Example \ref{ex:heat}, the signal came from infinity. Here we see what this means near one event: it comes from nowhere in the past.
+\end{illustration}
+
+\subsection{From hypersurfaces to order}\label{sec:bridge}
+
+Analysis does not speak of pasts. It proves that a solution is unique on both sides of a hypersurface. Here is what we ask of it. For a closed cone field $C$, \emph{the causality of $C$} is that of $\Omega\subset C$ (Theorem \ref{thm:conefield-causality}) for any open cone field $\Omega\subset C$, for instance the empty one: the relations $\leq_U$, the causal curves, the Cauchy surfaces, the domains $D^\pm$ and domination do not depend on $\Omega$.
+
+\begin{structural}
+\begin{definition}[Unique across]\label{def:unique-across}
+Let an equation on $M$ be given, let $u\in\mathrm{Sol}(M)$, and let $C$ be a closed cone field on $M$ (Definition \ref{def:conefield}) with no empty fibre. The solution $u$ is \defn{unique across} the hypersurfaces of $C$ if, for every open set $V$ of $M$, every $p\in V$, every $v\in\mathrm{Sol}(V)$ and every function $\varphi:V\to\R$ of class $C^\infty$ such that $d\varphi_p(z)>0$ for all $z\in C(p)$:
+\begin{assertions}
+\item if $v=u$ on $\{y\in V:\varphi(y)<\varphi(p)\}$, then $p$ has a neighbourhood on which $v=u$;
+\item if $v=u$ on $\{y\in V:\varphi(y)>\varphi(p)\}$, then $p$ has a neighbourhood on which $v=u$.
+\end{assertions}
+\end{definition}
+\begin{theorem}[From hypersurfaces to order]\label{thm:bridge}\admitted{proved here; not in Lean}
+Let $C$ be a closed cone field on $M$ with no empty fibre, and $\Omega\subset C$ an open cone field, which may be empty. If $u\in\mathrm{Sol}(M)$ is unique across the hypersurfaces of $C$, the causality of $\Omega\subset C$ (Theorem \ref{thm:conefield-causality}) dominates the equation at $u$.
+\end{theorem}
+\end{structural}
+
+No continuity of $C$ is asked, beyond \enquote{closed}. \emph{The idea:} assume that $v=u$ on the past of $p$, without $p$. We cover this past by a smooth hump, which is a little wider, and which decreases along $C$. At its foot $v=u$, by compactness. We subtract the hump from a multiple of the clock $l$, and raise the level of this function, starting from the foot inside the hump. At the first level where a bad point appears, the level is a hypersurface of $C$, and on its lower side all is good: so the point is good.
+
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.15]
+\fill[blue!10] (0,0) -- (-1.5,-2) -- (1.5,-2) -- cycle;
+\draw[blue!60!black] (0,0) -- (-1.5,-2) (0,0) -- (1.5,-2);
+\draw[thick,red!65!black] (-1.95,-2) .. controls (-1.2,-0.9) and (-0.5,0.38) .. (0,0.38) .. controls (0.5,0.38) and (1.2,-0.9) .. (1.95,-2);
+\draw[thick] (-3,-2) -- (3,-2) node[right]{$l=-s$};
+\fill (0,0) circle (1.4pt) node[below=2pt]{$p$};
+\fill (1.12,-0.78) circle (1.4pt) node[right=2pt]{$b$};
+\node[blue!60!black] at (0,-1.45){$\Jm U(p)$}; \node[red!65!black] at (-1.75,-0.75){$\mathcal N$};
+\draw[-{Stealth}] (-3.2,-2) -- (-3.2,0.4) node[left]{$l$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{proof} By time reversal, which exchanges the two assertions of Definition \ref{def:unique-across}, it suffices to show that $u$ is determined by the past. Let $p\in M$, and $N$ a neighbourhood of $p$.
+
+\emph{1. The set $U$.} Let $C_0\supset C_1\supset\cdots$ be enlargements of $C$ with intersection $C$ (Lemma \ref{lem:enlarge} (1)), and $\Omega_n$ an open cone field with $C\subset\Omega_n\subset C_n$. We work in a chart at $p$, with $p=0$. Let $l$, $\delta$ and $B$ be given by Lemma \ref{lem:form} (1) for $C_0$; they are suitable for all the $C_n$. Let $q(y)=\delta\abs y+\abs{l(y)}$, and
+$$U=\{y:q(y)<r\},$$
+with $r$ so small that the closure of $U$ is a compact subset of $B\cap N$. By the proof of Theorem \ref{thm:conefield-limits} (2), a causal curve of $C_n$ in $B$ with both ends in $U$ stays in $U$, and the relation $\leq^n_U$ of $C_n$ is closed in $U\times U$. Let $v\in\mathrm{Sol}(U)$ be such that $v=u$ near each $y\neq p$ with $y\leq_Up$. We say that $y\in U$ is \emph{good} if $v=u$ near $y$. The good points form an open set. We assume that $p$ is not good.
+
+\emph{2. The foot.} Let $0<s<r/8$. Let $p_n\in U$ tend to $p$, with a chain of time-like arcs of $\Omega_n$ in $U$ from $p$ to $p_n$; it exists since $\Omega_n(p)\supset C(p)$ is not empty. Let $J_n$ be the set of the $y\in U$ with $y\leq^n_Up_n$. It is closed in $U$. By \eqref{eq:form}, if $y\in J_n$ and $l(y)\geq-s$, then $\delta\abs{y-p_n}\leq l(p_n)-l(y)$, so $q(y)<r/2$ for $n$ large. \emph{For $n$ large, each $y\in J_n$ with $l(y)=-s$ is good.} Otherwise, there are such points $y_n$ which are not good, for infinitely many $n$. A subsequence converges to a point $y\in U$ with $l(y)=-s$, which is not good. The curves of $C_n$ from $y_n$ to $p_n$, with a parameter as in the proof of Theorem \ref{thm:conefield-limits} (2), have the same Lipschitz constant. By Ascoli's theorem and Theorem \ref{thm:conefield-limits} (1), a subsequence converges to a causal curve of $C$ from $y$ to $p$. It is in $B$, so in $U$. Hence $y\leq_Up$, and $y\neq p$: so $y$ is good, a contradiction. We fix such an $n$, for which also $q(y)<r/2$ if $y\in J_n$ and $l(y)\geq-s$.
+
+\emph{3. The hump.} Let $A$ be the set of the $y\in U$ from which a chain of time-like arcs of $\Omega_n$ in $U$ goes to $p_n$. We have $p\in A$, and the closure of $A$ in $U$ is contained in $J_n$. Let
+$$\begin{gathered}
+Z=\{y\in U:y\text{ is not good},\ l(y)=-s\},\qquad H=\{y\in U:l(y)\geq-s,\ q(y)\geq r/2\},\\
+\mathcal N=U\wo(Z\cup H).
+\end{gathered}$$
+The sets $Z$ and $H$ are closed in $U$ and do not meet $J_n$, by 2. So $\mathcal N$ is an open set which contains the closure of $A$. The step 2 of the proof of Lemma \ref{lem:step}, for the manifold $U$ and the opposite cones, uses only that $A$ contains the past of its points for $\Omega_n$. It gives a function $F:U\to[0,1]$ of class $C^\infty$, equal to $1$ on $A$ and to $0$ outside $\mathcal N$, with $dF(z)\leq0$ for all $z\in C$. We set
+$$\varphi=\frac1{4s}\,l-F.$$
+For $y\in U$ and $z\in C(y)$, $d\varphi(z)\geq\frac1{4s}\,l(z)>0$.
+
+\emph{4. The first bad point.} Let $G$ be the set of the $y\in U$ which are not good, with $l(y)\geq-s$ and $q(y)\leq r/2$. It is compact, and contains $p$, where $\varphi(p)=-1$. Let $b\in G$ be a point where $\varphi$ is the smallest on $G$. If $b\notin\mathcal N$, then $\varphi(b)=\frac1{4s}l(b)\geq-\frac14$, which is false. So $b\in\mathcal N$. As $b\notin Z$, we have $l(b)>-s$; as $b\notin H$, we have $q(b)<r/2$. So $b$ has a neighbourhood $V$ in which all the points which are not good are in $G$. In $V$, the points where $\varphi<\varphi(b)$ are good. By Definition \ref{def:unique-across} (1), $b$ is good: a contradiction.
+\end{proof}
+
+\subsection{The energy current}\label{sec:energy}
+
+Let $W\neq\{0\}$ be a vector space of finite dimension with a scalar product, and let $S$ be a map of class $C^1$ which associates to $x\in M$, $z\in W$ and $\sigma\in T_x^*M$ a symmetric endomorphism $S_{x,z}(\sigma)$ of $W$, linear in $\sigma$. Let $f:M\times W\to W$ be a map of class $C^1$. For a map $u:U\to W$ of class $C^1$ and $x\in U$, we write, in a chart,
+$$S_{x,z}(du)=\sum_iS_{x,z}(dx^i)\,\partial_iu(x).$$
+It does not depend on the chart.
+
+\begin{structural}
+\begin{definition}[Symmetric system, energy current]\label{def:energy-current}
+\begin{assertions}
+\item The \defn{symmetric system} of $S$ and $f$ is the equation for which $\mathrm{Sol}(U)$ is the set of the maps $u:U\to W$ of class $C^1$ such that $S_{x,u(x)}(du)=f(x,u(x))$ for every $x\in U$.
+\item For $x\in M$ and $z,w\in W$, the \defn{energy current} $E_{x,z}(w)$ is the vector of $T_xM$ such that $\sigma(E_{x,z}(w))=\langle S_{x,z}(\sigma)w,w\rangle$ for every $\sigma\in T_x^*M$.
+\end{assertions}
+\end{definition}
+\begin{theorem}[The energy current is causal]\label{thm:energy}\admitted{proved here, from Lemma \ref{lem:energy} which is in Lean and Theorem \ref{thm:bridge} which is not}
+Let $u\in\mathrm{Sol}(M)$ be a solution of a symmetric system, and $C$ a closed cone field on $M$ such that
+\begin{equation}\label{eq:energy-causal}
+E_{x,u(x)}(w)\in C(x)\mean{for all}x\in M\text{ and all }w\in W\wo\{0\}.
+\end{equation}
+The causality of $\Omega\subset C$, for every open cone field $\Omega\subset C$, dominates the system at $u$.
+\end{theorem}
+\end{structural}
+
+So one looks at the energy, and no longer at the solutions: \emph{if energy does not go faster than a signal of $\mathscr C$, nothing does}. In general relativity, a condition of this form is asked of the energy of matter; it is called the \emph{dominant energy condition}. The condition \eqref{eq:energy-causal} is pointwise and algebraic. We recall that $0\notin C(x)$: the energy current is not allowed to be zero.
+
+\begin{lemma}[Energy]\label{lem:energy}\lean{SymmetricHyperbolic.eventuallyEq_zero_of_norm_le}
+Let $O$ be an open set of $\R^m$, $p\in O$, let $S_x(\sigma)$ be a symmetric endomorphism of $W$, linear in $\sigma\in(\R^m)^*$ and of class $C^1$ in $x\in O$, let $\varphi:O\to\R$ be of class $C^1$, and $w:O\to W$ of class $C^1$. Assume that $S_p(d\varphi_p)$ is positive definite, that there is $K$ with $\norm{S_x(dw)}\leq K\norm{w(x)}$ for all $x\in O$, and that $w=0$ on $\{\varphi=\varphi(p)\}$. Then $w=0$ on a neighbourhood of $p$.
+\end{lemma}
+\begin{proof} Let $p=0$ and $\varphi(p)=0$. We reduce $O$, so that $S_x(d\varphi)$ is positive definite on $O$. At a point where $\varphi=0$, we have $dw=d\varphi\otimes a$ with $a\in W$, and $0=S_x(dw)=S_x(d\varphi)a$, so $a=0$ and $dw=0$. So the map $w_1$ which is equal to $w$ where $\varphi>0$ and to $0$ elsewhere is of class $C^1$, and satisfies the same inequality. Let $s=\varphi+\abs x^2$. For $\varepsilon\in]0,1]$ small, the part of the support of $w_1$ where $s\leq\varepsilon$ is in the ball $\abs x^2\leq\varepsilon$, which is contained in $O$, and there $\langle S_x(ds)w,w\rangle\geq c\norm w^2$ with $c>0$. Let $k\geq2$. The vector field $Y=(\varepsilon-s)_+^k\,E$, where $\sigma(E)=\langle S_x(\sigma)w_1,w_1\rangle$, is of class $C^1$ with compact support near $0$, so the integral of its divergence is zero. As $S$ is symmetric,
+$$\begin{aligned}
+\operatorname{div}Y&=-k(\varepsilon-s)_+^{k-1}\langle S_x(ds)w_1,w_1\rangle+(\varepsilon-s)_+^k\bigl(2\langle S_x(dw_1),w_1\rangle+\langle(\operatorname{div}S)w_1,w_1\rangle\bigr)\\
+&\leq(K'\varepsilon-kc)(\varepsilon-s)_+^{k-1}\norm{w_1}^2,
+\end{aligned}$$
+where $K'$ does not depend on $k$. For $k$ large this is possible only if $w_1=0$ where $s<\varepsilon$. So $w=0$ near $0$ where $\varphi>0$. For $\varphi<0$, we apply this to $-S$ and $-\varphi$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:energy}] As $W\neq\{0\}$, no fibre of $C$ is empty. By Theorem \ref{thm:bridge}, we have to show that $u$ is unique across the hypersurfaces of $C$. Let $V$, $p$, $v$ and $\varphi$ be as in Definition \ref{def:unique-across}, with $v=u$ where $\varphi<\varphi(p)$; the other case is the same. As $d\varphi_p\neq0$, near $p$ the points where $\varphi=\varphi(p)$ are limits of points where $\varphi<\varphi(p)$, so $v=u$ there. Let $w=v-u$. We subtract the two equations:
+$$S_{x,u}(dw)=f(x,v)-f(x,u)-\bigl(S_{x,v}-S_{x,u}\bigr)(dv).$$
+Near $p$, the right-hand side is bounded by $K\norm w$, since $f$ and $S$ are of class $C^1$ and $dv$ is bounded. The coefficients $S_{x,u(x)}$ are of class $C^1$ in $x$. For $w_0\in W\wo\{0\}$, $\langle S_{p,u(p)}(d\varphi_p)w_0,w_0\rangle=d\varphi_p(E_{p,u(p)}(w_0))>0$ by \eqref{eq:energy-causal}. So Lemma \ref{lem:energy} applies, and $w=0$ near $p$.
+\end{proof}
+
+The cones are those of $u$ only: nothing is asked of $v$. If $\langle\cdot,\cdot\rangle$ depends on $x$, or if the system becomes symmetric after a multiplication, one changes $S$ accordingly.
+
+\begin{illustration}[Transport and waves]{The criterion finds the exact cones.}\label{ex:energy-cones}\admitted{proved here; not in Lean}
+(a) For $\partial_tu+g\cdot\nabla_xu=0$, with $g:\R\times\R^n\to\R^n$ of class $C^1$ and $W=\R$, we have $E(w)=w^2(1,g)$. The cone is the half-line of $(1,g)$: this is the causality of the ordinary differential equation.
+
+(b) Let $\partial_t^2u=\Delta u$ on $\R\times\R^n$, with $u$ of class $C^2$. For $(a,b,z)=(\partial_tu,\nabla_xu,u)$, this gives the symmetric system $\partial_ta=\operatorname{div}b$, $\partial_tb=\nabla_xa$, $\partial_tz=a$. The energy current is
+$$E(a,b,z)=\bigl(a^2+\abs b^2+z^2,\,-2ab\bigr).$$
+As $2\abs a\abs b\leq a^2+\abs b^2$, it is in the light cone. With $z=0$ and $\abs a=\abs b$, it takes all the light-like directions. So the light cone is the smallest one which the criterion allows.
+\end{illustration}
+
+The same computation gives the theorem which was only quoted in Chapter~\ref{ch:determination}.
+
+\begin{proof}[Proof of Theorem \ref{thm:linear-waves}] Let $C_g$ be the cone field of the metric. By Theorem \ref{thm:bridge}, we have to show that $u$ is unique across its hypersurfaces, and this is a question near one point $p$. Near $p$, let $e_0,\dots,e_n$ be vector fields of class $C^\infty$, orthonormal for $g$, with $e_0$ time-like towards the future. We take the unknown $(a,b,z)=(e_0u,(e_iu)_{i\geq1},u)$. The equation, and the brackets $[e_0,e_i]$, give the system
+$$e_0a-\sum_ie_ib_i=\cdots,\qquad e_0b_i-e_ia=\cdots,\qquad e_0z=a,$$
+where the dots are affine functions of $(a,b,z)$ with coefficients of class $C^\infty$. It is symmetric, and its energy current is $(a^2+\abs b^2+z^2)\,e_0-2a\sum_ib_ie_i$. It is in $C_g$ if $(a,b,z)\neq0$. If $v=u$ on an open set, then $(a,b,z)$ is the same for both. So we conclude as in the proof of Theorem \ref{thm:energy}.
+\end{proof}
+
+\begin{proposition}[Several unknowns]\label{prop:several}\admitted{proved here; not in Lean}
+Let $W=W_1\oplus W_2$ be an orthogonal sum, with $W_1$ and $W_2$ different from $\{0\}$, such that each $S_{x,z}(\sigma)$ sends $W_1$ into $W_1$ and $W_2$ into $W_2$. Let $u\in\mathrm{Sol}(M)$. If a closed cone field $C$ satisfies \eqref{eq:energy-causal} for the $w\in W_1\wo\{0\}$ and for the $w\in W_2\wo\{0\}$, it satisfies it for all $w\in W\wo\{0\}$.
+\end{proposition}
+\begin{proof} $E(w_1+w_2)=E(w_1)+E(w_2)$, since $W_1$ and $W_2$ are orthogonal and preserved. And $C(x)$ is a convex cone.
+\end{proof}
+
+So for two fields which act on each other only by the terms without derivative, or by the coefficients, the causality of the \emph{convex hull} of their cones dominates the whole, as soon as these hulls form a closed cone field. We shall find this hull again in Section \ref{sec:several}.
+
+\subsection{On a slab}\label{sec:slab}
+
+The criterion is local. We now ask for a whole domain which is known in advance. Let $N$ be a connected manifold of class $C^\infty$ with a complete Riemannian metric $h$ of class $C^\infty$, let $x_0\in N$, and let $\rho(x)$ be the distance from $x_0$ to $x$. Let $I\subset\R$ be an open interval. The \emph{slab} is $M=I\times N$. For a tangent vector $z$ of $M$, $dt(z)$ is its component on $\R$, and $\abs{dx(z)}_h$ the norm of its component on $N$. Let $\lambda:I\to\,]0,+\infty[$ and $\omega:[0,+\infty[\,\to\,]0,+\infty[$ be continuous.
+
+\begin{structural}
+\begin{definition}[Cones of bounded speed]\label{def:speed-cones}
+The cone field $C_{\lambda,\omega}$ on $I\times N$ is given by
+$$C_{\lambda,\omega}(t,x)=\bigl\{z:dt(z)>0,\ \abs{dx(z)}_h\leq\lambda(t)\,\omega(\rho(x))\,dt(z)\bigr\}.$$
+\end{definition}
+\begin{theorem}[Domination on a slab]\label{thm:slab}\admitted{proved here; not in Lean}
+Assume that $\displaystyle\int_0^{+\infty}\frac{dr}{\omega(r)}=+\infty$.
+\begin{assertions}
+\item There are a homeomorphism $\tau$ of $I$ onto an open interval $I'$, strictly increasing, and a distance $d'$ on $N$, which defines its topology and for which it is complete and geodesic, such that the causality of $C_{\lambda,\omega}$ (Definition \ref{def:speed-cones}) is slower than the one of the static spacetime over $(N,d')$, restricted to $I'\times N$ and transported by $(t,x)\mapsto(\tau(t),x)$.
+\item Let $C\subset C_{\lambda,\omega}$ be a closed cone field, and assume that there is a continuous vector field $X$ on $M$ with $X(y)\in C(y)$ for every $y\in M$. Then each slice $\{a\}\times N$, $a\in I$, is a Cauchy surface for the causality of $C$.
+\item Consider a symmetric system on $M$, and a solution $u\in\mathrm{Sol}(M)$ such that, for all $y=(t,x)\in M$ and $w\in W\wo\{0\}$, the energy current $E=E_{y,u(y)}(w)$ satisfies
+\begin{equation}\label{eq:speed-bound}
+dt(E)>0\mean{and}\abs{dx(E)}_h\leq\lambda(t)\,\omega(\rho(x))\,dt(E).
+\end{equation}
+Let $a\in I$. If $v\in\mathrm{Sol}(M)$ is equal to $u$ on a neighbourhood of $\{a\}\times N$, then $v=u$ on $M$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+
+So the static spacetimes are more than examples: each equation of bounded speed is compared with one of them. On $N=\R^n$, let $S^0=S(dt)$ and $S(\xi)=\sum_i\xi_iS(dx^i)$. The condition \eqref{eq:speed-bound} says that $S^0$ is positive definite, and that $\abs{\langle S(\xi)w,w\rangle}\leq\lambda\,\omega\,\langle S^0w,w\rangle$ for all $w\in W$ and $\xi\in\R^n$ with $\abs\xi=1$: the eigenvalues of $(S^0)^{-1}S(\xi)$ are the speeds in the direction $\xi$, and they are at most $\lambda\,\omega$. The speed may grow like $1+\abs x$, and not like $1+\abs x^2$.
+
+\begin{proof} (1) We choose $a\in I$ and set $\tau(t)=\int_a^t\lambda$. Let $h'=\omega(\rho)^{-2}h$, a continuous Riemannian metric, and $d'(x,y)$ the infimum of the lengths, for $h'$, of the curves from $x$ to $y$ which are piecewise of class $C^1$. It is a distance which defines the topology of $N$. As $\rho$ is $1$-Lipschitz for $h$, the length for $h'$ of a curve from $x_0$ to $y$ is at least
+$$\int_0^{\rho(y)}\frac{dr}{\omega(r)}.$$
+So $\rho$ is bounded on each ball of $d'$, by the hypothesis on $\omega$. As $h$ is complete, the closed balls of $h$ are compact, hence those of $d'$ too. So $d'$ is complete, and two points are joined by a shortest path: this is the theorem of Hopf and Rinow, for length spaces.
+
+Let $\gamma=(t,x)$ be a causal curve of $C_{\lambda,\omega}$ in an open set $U$. Almost everywhere, $\abs{x'}_{h'}\leq\lambda(t)\,t'=(\tau\circ t)'$. As $h'$ is continuous, at a point where $x$ has a derivative, $d'(x(s),x(s+\varepsilon))\leq\abs{x'(s)}_{h'}\abs\varepsilon+o(\varepsilon)$; and $s'\mapsto d'(x(s),x(s'))$ is Lipschitz, so it is the integral of its derivative, which is at most $\abs{x'}_{h'}$. By integration, $d'(x(s),x(s'))\leq\tau(t(s'))-\tau(t(s))$ for $s\leq s'$. So the position is a function of the time $\tau$ along $\gamma$, it is $1$-Lipschitz for $d'$, and its graph is in $U$. This is the relation of a static spacetime (Definition \ref{def:static}).
+
+(2) Let $\mathscr C'$ be the static causality of (1), on $M$. It has no time loop, by Proposition \ref{prop:static}. \emph{The slice is a Cauchy surface for $\mathscr C'$}: along an inextensible causal curve, the position is a Lipschitz function of the time. If the time had a limit in $I'$ at one end of the curve, the position would converge too, since $d'$ is complete, and the curve could be continued by a vertical one. So the time takes all the values of $I'$, each of them at one position. The causality of $C$ is slower than $\mathscr C'$. It is causally arc-connected (Theorem \ref{thm:conefield-causality}), and its relation is locally closed (Theorem \ref{thm:conefield-limits}). By Peano's theorem, there is an integral curve of $X$ through each point, and it is a causal curve of $C$ which is not constant, since $dt(X)>0$: so $C$ is without end point. By Lemma \ref{lem:nested-curves}, an inextensible causal curve of $C$ is inextensible for $\mathscr C'$, and it meets the slice exactly once.
+
+(3) The set $C_{\lambda,\omega}\cup\{0\}$ is given by $\abs{dx(z)}_h\leq\lambda(t)\omega(\rho(x))\,dt(z)$, and is closed. So $C_{\lambda,\omega}$ is a closed cone field, and it contains the vector field $\partial_t$. By \eqref{eq:speed-bound} and Theorem \ref{thm:energy}, its causality dominates the system at $u$. By (2), the closed set $\{a\}\times N$ is a Cauchy surface, so $M$ is the union of its domains $D^+$ and $D^-$ (Section \ref{sec:equations}). Theorem \ref{thm:determination}, for the causality and for the opposite one, gives $v=u$.
+\end{proof}
+
+The condition on $\omega$ cannot be removed.
+
+\begin{illustration}[Too fast at infinity]{With a speed $x^2$, a signal comes from infinity in a finite time.}\label{ex:too-fast}\admitted{proved here; not in Lean}
+On $\R^2$, let us consider the equation $\partial_tu+x^2\partial_xu=0$. Along its curves, $t+1/x$ is constant. An event $(t,x)$ with $t>0$ and $x<-1/t$ is on the curve $x(s)=-1/(s-c)$, $c=t+1/x\in\,]0,t[$, which comes from $x=-\infty$ after the time $c>0$: it does not meet $\{t=0\}$. Let $\psi:\R\to\R$ be of class $C^\infty$, zero on $]-\infty,0]$ and positive on $]0,+\infty[$. The function $v$ which is equal to $\psi(t+1/x)$ if $x<0$, and to $0$ if $x\geq0$, is a solution of class $C^\infty$ on $\R^2$. It is $0$ for $t\leq0$, and even near each point of $\{t=0\}$, and it is not $0$. Locally the equation is dominated by the half-lines of $(1,x^2)$, as every equation of transport. What fails is global: the slice is not a Cauchy surface.
+\end{illustration}
+
+\subsection{Unknown solutions}\label{sec:unknown}
+
+For a non-linear system the energy current depends on the solution. A bound on the solution is then enough, and gives \emph{one} causality for all the solutions which satisfy it.
+
+\begin{corollary}[A set of states]\label{cor:states}\admitted{proved here; not in Lean}
+Consider a symmetric system on $M$. Let $G\subset M\times W$, and let $C$ be a closed cone field on $M$ with $E_{x,z}(w)\in C(x)$ for all $(x,z)\in G$ and $w\in W\wo\{0\}$. The causality of $C$ dominates the system at every $u\in\mathrm{Sol}(M)$ such that $(x,u(x))\in G$ for all $x\in M$.
+\end{corollary}
+\begin{proof} This is Theorem \ref{thm:energy} for each $u$.
+\end{proof}
+
+On a slab, if \eqref{eq:speed-bound} holds for all the states of $G$, we can take $C=C_{\lambda,\omega}$. Three uses follow.
+\begin{itemize}
+\item \emph{To compare two solutions.} If the causality of each solution $u$ is that of a closed cone field $C_u\subset C$, it is slower than that of $C$, which is then a candidate for the fixed causality $\mathscr C'$ which Theorem \ref{thm:connected} (2) asks for.
+\item \emph{Two causalities for one solution.} If $C$ and $C'$ are two closed cone fields contained in $C_{\lambda,\omega}$, each with a continuous vector field, then every slice is a Cauchy surface for both, by Theorem \ref{thm:slab} (2), and it is not necessary to know which one is slower.
+\item \emph{To know the domain before the solution.} The domains of dependence of $C$ are computed once. If the causality of a closed cone field $C_u\subset C$ dominates the system at $u$, and if $C_u$ contains a continuous vector field, the domains of $C$ are contained in those of $C_u$ (Proposition \ref{prop:faster}, and the proof of Lemma \ref{lem:nested-curves}).
+\end{itemize}
+
+\noindent\textbf{What domination does not give.} It says that there is \emph{at most} one solution, and where. It does not say that there is one, not even near $S$: this is another theorem of analysis (Exercise \ref{ex:holomorphic}). And, under the second hypothesis of Proposition \ref{prop:faster}, a faster causality gives a smaller domain: the domains obtained here are correct, and may not be the largest ones.
+
+\subsection{Exercises}\label{sec:exo-dominating}
+
+\begin{exercise}[Holomorphic functions]\label{ex:holomorphic} On $\mathbb C=\R^2$, let $\mathrm{Sol}(U)$ be the set of the holomorphic functions on $U$. Show that the causality $\mathscr C_1$ of Example \ref{ex:no-slowest} dominates this equation. Is every function of class $C^\infty$ on $\{t=0\}$ the restriction of a solution?
+\end{exercise}
+
+\begin{exercise}[A speed which grows]\label{ex:growing} In Theorem \ref{thm:slab} (3), let $I=\R$, $N=\R^n$, $x_0=0$, $\lambda=1$ and $\omega(r)=1+r$. Let $R>0$, and assume that $v=u$ on a neighbourhood of $\{0\}\times\{\abs x\leq R\}$. Show that $v=u$ on the set of the $(t,x)$ with $t\geq0$ and $1+\abs x\leq e^{-t}(1+R)$.
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:holomorphic} Let $U$ be a disc of centre $p$. If $v=u$ near one point $p-\varepsilon e_1$ of $U$, then $v=u$ on $U$, since the zeros of a holomorphic function on a connected open set which is not zero are isolated. The same holds with $p+\varepsilon e_1$. The answer to the question is no: the restriction to $\{t=0\}$ of a function which is holomorphic near this line is analytic. So the equation is dominated, its solutions are determined by $\{t=0\}$, and most initial conditions have no solution.
+
+\solution{ex:growing} For $h'=(1+\abs x)^{-2}h$, the distance from $0$ to $x$ is $\log(1+\abs x)$: the length of a curve is at least that, as in the proof of Theorem \ref{thm:slab} (1), and a segment gives the equality. Let $(t,x)$ be in the given set, and consider a causal curve which ends there and is inextensible before its beginning, for the causality of $C_{1,\omega}$. We extend it after its end to a curve which is inextensible after its end (Theorem \ref{thm:extend}). The result is inextensible, hence, as in (2), inextensible for the static causality, and it has an event $(0,y)$. The time does not decrease along it, and $t\geq0$: so this event is before $(t,x)$, or $t=0$ and it is $(t,x)$. In both cases it is on the given curve. We have $\log(1+\abs y)\leq\log(1+\abs x)+t\leq\log(1+R)$. So $(t,x)$ is in the domain $D^+$ of $\{0\}\times\{\abs y\leq R\}$, which is closed, and Theorem \ref{thm:determination} applies.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:dominating}}
+
+\begin{forauthor} This page is not part of the notes. You asked for this chapter on 2026-12-31: \enquote{the concept of dominating causality}, and \enquote{a theory of PDE based on differential criteria that allow to build a dominating causality on a slab}.
+\begin{itemize}
+\item \emph{The definition.} You had proposed: a causality for which all the causal curves of the causality of the equation are causal. You agreed to define it from the equation, because of Example \ref{ex:no-slowest}. If there is a slowest dominating causality, and if it is causally arc-connected, a causality is dominating if and only if it is faster than it, and your definition is the same.
+\item \emph{What is new here.} To our knowledge, the form of Theorem \ref{thm:bridge}, with a cone field which is only closed; no search of the literature has been made. The energy estimate is classical. Theorem \ref{thm:linear-waves} is now proved, and no longer quoted.
+\item \emph{What is in Lean.} Lemma \ref{lem:energy}, Theorem \ref{thm:determination} and Lemma \ref{lem:nested-curves}. The theorems of this chapter are proved by hand, and were read by a second reader (\texttt{audit/dominating.json}).
+\item \emph{What would come next:} equations on metrics, where all this has to be done after a choice of coordinates.
+\end{itemize}
+\end{forauthor}

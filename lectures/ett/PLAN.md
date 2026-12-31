@@ -55,14 +55,15 @@ Its theme, the opposite one: **ordinary points, difficult restart.** The points 
 | ch. | file | structural points |
 |---|---|---|
 | 14. Ordinary differential equations | `14-ode` | `thm:ode-maximal`: the maximal solution is an instance of Choquet-Bruhat and Geroch; `thm:ode-events`: the events form a globally hyperbolic spacetime; `thm:ode-domain`: the domain of the flow is the domain of dependence, and a product. In Lean (`Causal.Ode.*`) |
-| 15. What an initial condition determines | `15-determination` | `def:equation`, `def:dependence`, `def:determined`, `thm:determination`: determined near each event ⟹ determined on D⁺(S); only curves are needed. In Lean (`Causal.Determination`). `thm:linear-waves` is quoted |
-| 16. Non-linear waves | `16-waves` | Eperon, Reall, Sbierski |
-| 17. Equations on metrics | `17-two-causalities` | `thm:two`: what passes from a faster causality to a slower one. Cases: vacuum, f(R) (LeFloch, Ma: conformal metrics, one causality), fluids, Lovelock and Horndeski, extensions of low regularity |
+| 15. What an initial condition determines | `15-determination` | `def:equation`, `def:dependence`, `def:determined`, `thm:determination`: determined near each event ⟹ determined on D⁺(S); only curves are needed. In Lean (`Causal.Determination`). `thm:linear-waves` is proved in 16, by hand |
+| 16. Dominating causalities | `16-dominating` | `def:dominating`: the solution is determined by the past and by the future (DEC-386); `thm:bridge`: unique across the hypersurfaces of a cone field ⟹ its causality dominates; `thm:energy`: the energy current is in the cones; `thm:slab`: a bound on the speed ⟹ a static dominating causality, and each slice is a Cauchy surface. By hand, except `lem:energy`; targets T-abs-dominating, T-loc-dominating-* |
+| 17. Non-linear waves | `17-waves` | Eperon, Reall, Sbierski |
+| 18. Equations on metrics | `18-two-causalities` | `thm:two`: what passes from a faster causality to a slower one. Cases: vacuum, f(R) (LeFloch, Ma: conformal metrics, one causality), fluids, Lovelock and Horndeski, extensions of low regularity |
 
-« The causality of the equation is the slowest one which controls it » was proposed and given up: no slowest one is known to exist, even for transport. Instead: a faster causality determines less (`prop:faster`).
+« The causality of the equation is the slowest one which controls it » was proposed and given up: there may be no slowest one (du = 0, `ex:no-slowest`). Instead: the causalities which dominate the equation (`def:dominating`), and a faster causality determines less (`prop:faster`).
 
 ### What could come next
-(a) `thm:polyhedra` in Lean; (b) `thm:linear-waves` in Lean, from `SymmetricHyperbolic`; (c) a maximal extension for a theory whose causality is not that of the light cones; (d) the ladder (`programme/ladder.toml`): a node « stably causal », and the arrows of `Causal.StablyCausal`.
+(a) `thm:polyhedra` in Lean; (b) Chapter 16 in Lean, `thm:linear-waves` with it, from `SymmetricHyperbolic`; (c) a maximal extension for a theory whose causality is not that of the light cones; (d) the ladder (`programme/ladder.toml`): a node « stably causal », and the arrows of `Causal.StablyCausal`.
 
 ## Questions to the author, by chapter
 1: none left. 2: 200, 201. 3: 180, 136, 198. 4: 201. 6: 199, 205, 201. 7: 202 (the mark only), 209. 8: 225. 9: 207, 219. 11: 199 (two rows). 12: 210, 217. 13: 218. Waves: 161, 188, 194.
