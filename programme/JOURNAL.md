@@ -2238,3 +2238,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - pushed before: 6c234a52 (T-loc-dominating-energy; hub gate, no new red)
 - commits: fb57e728
 - next: the determination theorem for unknowns up to gauge (Q7), the smaller causality of the limits of time-like curves (R6), the node « stably causal » of the ladder
+
+## 2026-12-31 · wave of 4 · T-abs-determination-gauge, T-loc-timelike-limits, T-abs-stably-causal-separations, T-lad-stably-causal
+- T-abs-determination-gauge (abstract, layer 1): the statement of Q7 is false as asked; true under three hypotheses, each with a counterexample without it; for a free action none is needed, and this contains thm:determination. Audits minor, minor (prose, applied). By hand only: the weaker conclusion fails too when S is reached again.
+- T-loc-timelike-limits (localisation, layer 3): audits major (one sentence of the title, false: « strictly slower where there is a causal bubble »), clean. « J is needed for discontinuous solutions » is withdrawn from the catalogue.
+- T-abs-stably-causal-separations: audits minor, clean. A stably causal space with no strict clock (Baire), and one which is not locally strongly causal.
+- ladder: node stably_causal; 564 of 564 pairs, 34 implications, 112 counterexamples, 190 consequences; emit-lean run.
+- pushed before: 748daec1. commits: 221983a3
+- asked of the author: a separated presheaf in def:equation? « dominates the past » as a definition? up to gauge: the extension of a given equivalence (as now), or the existence of one?
+- next: what the ladder and the catalogue leave; R4 (smooth waves of variable coefficients: the light cones are the slowest); heat and the horizontal half-line (analyticity in x)
