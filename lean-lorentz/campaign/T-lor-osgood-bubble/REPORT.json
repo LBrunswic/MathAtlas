@@ -1,0 +1,122 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-osgood-bubble",
+ "files": [
+  "scaffold/LorentzScaffold/Osgood.lean",
+  "scaffold/LorentzScaffold/Osgood/Modulus.lean",
+  "scaffold/LorentzScaffold/Osgood/Chord.lean",
+  "scaffold/LorentzScaffold/Osgood/PushUp.lean",
+  "scaffold/LorentzScaffold/Osgood/Bubble.lean",
+  "scaffold/LorentzScaffold/Osgood/Equivalence.lean"
+ ],
+ "probes": [
+  "campaign/T-lor-osgood-bubble/Probe.lean",
+  "campaign/T-lor-osgood-bubble/probe.log"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound only (17 declarations, probe.log). Each file compiles with -DwarningAsError=true.",
+ "labels": [],
+ "items": {
+  "1 Osgood's lemma": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.IsModulus",
+    "Lorentz.IsConcaveModulus",
+    "Lorentz.IsConcaveModulus.isModulus",
+    "Lorentz.Osgood",
+    "Lorentz.IsModulus.osgood_iff_lintegral",
+    "Lorentz.IsModulus.osgood_iff_tendsto",
+    "Lorentz.IsModulus.osgood_iff_of_pos",
+    "Lorentz.Osgood.solutions_tendsto"
+   ],
+   "note": "For K, L, r > 0 there is eps0 such that for 0 < eps <= eps0: f' = K w(f) + eps, f(0) = 0 has a solution on [0,L], and every solution on [0,L] has values in [0,r]. Existence by the inverse of r -> int_0^r ds/(K w + eps). Any L, not only 1."
+  },
+  "2 Osgood implies no bubble": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.Metric.HasTimeModulusAt",
+    "Lorentz.Metric.HasLocalModulus",
+    "Lorentz.Metric.isLocallyLipschitz_iff_hasLocalModulus",
+    "Lorentz.transGen_timeSegment",
+    "Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood",
+    "Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood",
+    "Lorentz.TimeOrientation.mem_closure_Iplus_of_osgood",
+    "Lorentz.TimeOrientation.causality_pushUp_of_osgood",
+    "Lorentz.TimeOrientation.causality_causallyPlain_of_osgood",
+    "Lorentz.TimeOrientation.coneCausality_of_hasLocalModulus",
+    "Lorentz.TimeOrientation.coneCausality_of_isLocallyLipschitz",
+    "Lorentz.TimeOrientation.coneCausality_of_logLipschitz"
+   ],
+   "note": "C1 manifold of finite dimension, not assumed Hausdorff or second countable. The chart is any chart of the C1 maximal atlas; w, C, T may depend on the point; nothing is asked across T. For both notions of causal curves."
+  },
+  "3 failure implies a bubble": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.OsgoodBubble.modulusMetric",
+    "Lorentz.OsgoodBubble.modulusTime",
+    "Lorentz.OsgoodBubble.modulusMetric_form_sub_le",
+    "Lorentz.OsgoodBubble.hasDerivAt_climbOf",
+    "Lorentz.OsgoodBubble.wave_lt_of_lt",
+    "Lorentz.OsgoodBubble.isCausalBubble",
+    "Lorentz.OsgoodBubble.isCausalBubble_cone",
+    "Lorentz.OsgoodBubble.not_causallyPlain",
+    "Lorentz.OsgoodBubble.not_pushUp",
+    "Lorentz.OsgoodBubble.modulusMetric_not_isLocallyLipschitz",
+    "Lorentz.OsgoodBubble.modulusMetric_rpow_form"
+   ],
+   "note": "The modulus C w is global on R^2 (w concave, profile capped at 1). The bubble itself needs no concavity."
+  },
+  "4 equivalence": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.osgood_tfae",
+    "Lorentz.forall_causallyPlain_iff_osgood",
+    "Lorentz.modulusTime_iff_osgood"
+   ],
+   "note": "Eight equivalent clauses: the implication from Osgood is for the weak hypothesis (one timelike direction, any manifold), the converse uses only the metrics on R^2 of global modulus C w. Manifolds in universe Type in these clauses."
+  },
+  "instances": {
+   "status": "closed",
+   "decls": [
+    "Lorentz.rpowTime_causallyPlain_iff",
+    "Lorentz.osgood_rpow_iff",
+    "Lorentz.osgood_logModulus",
+    "Lorentz.tendsto_logModulus_div",
+    "Lorentz.logTime",
+    "Lorentz.rootMetric_hasTimeModulusAt",
+    "Lorentz.rootTime_causallyPlain"
+   ],
+   "note": "s^a, 0 < a <= 1: plain iff a = 1. logTime: a log-Lipschitz metric, not locally Lipschitz, with push-up and plain. rootTime: -(1+sqrt|x|)dt^2+dx^2, not locally Lipschitz, with push-up and plain since it does not depend on t."
+  }
+ },
+ "findings": [
+  "programme/pde/atlas.toml, R5 (1): the inequality « g(g_e',g_e') <= C'w(f_e) - 2c f_e' <= -2c eps » supposes |gamma'| = 1. For a Lipschitz parametrisation the terms are C'w(f)|gamma'|^2 - 2c f'|gamma'| + f'^2 g(T,T): where gamma' is small or 0 (allowed by the causal curves of the library) the margin comes from the last term only, and it is -c2 eps^2, not -2c eps. The conclusion is unchanged: the proof here keeps the three terms, with K >= C Lambda / c1, Lambda a Lipschitz constant.",
+  "R5 (1): one must also ask f small enough that T stays paired with gamma' at the pushed point (C w(f)|T| <= c1/2). The note does not say it; Osgood's condition gives it, since f -> 0.",
+  "R5 (2): 1 - w(|u|) need not be bounded for the metric to be Lorentzian and time-oriented by d_u: -(du+(1-F)dx)^2+dx^2 has determinant -1 and g(d_u,d_u) = -1 for every real F. The cap min(w,1) serves only to make the modulus C w global, because the coefficient F(2-F) is quadratic in F; with a local modulus no cap is needed. The cap also makes u increasing on every timelike curve, which shortens the proof of ex:bubble.",
+  "R5 (2): concavity is used only for the modulus of the metric (|w(|s|)-w(|t|)| <= w(|s-t|)). The bubble exists for every nondecreasing w with a finite integral.",
+  "R5 (1): « increasing » can be « nondecreasing »."
+ ],
+ "questions": [
+  "Which causal curves (OQ-180, open): the main statements are for the locally Lipschitz ones (coneCausality), as in the dispatch; push-up, plainness and the bubble are proved for the piecewise C1 ones too. That the two causalities are equal under Osgood's condition is not claimed.",
+  "« Modulus C w in the charts »: read in the preferred charts for HasLocalModulus (as IsLocallyLipschitz), and in one chart of the C1 maximal atlas near each point for HasTimeModulusAt."
+ ],
+ "extra_decls": [
+  "Lorentz.IsLorentzForm.pairing_nonpos",
+  "Lorentz.IsLorentzForm.inCone_of_forall",
+  "Lorentz.IsLorentzForm.increment",
+  "Lorentz.exists_pairing_le",
+  "Lorentz.Metric.isLorentzForm_coordIn",
+  "Lorentz.Metric.continuousOn_coordIn",
+  "Lorentz.TimeOrientation.eventually_isFutureIn",
+  "Lorentz.TimeOrientation.lt_of_timeSegment",
+  "Lorentz.TimeOrientation.exists_chart_reading"
+ ],
+ "kb_proposals": [
+  "A Lipschitz curve whose velocity is timelike with a margin gives x << y for a merely continuous metric: transGen_timeSegment (chart level), then TimeOrientation.lt_of_timeSegment. No smoothing and no enlargement of cones.",
+  "The cone {B(v,v) <= 0, B(v,T) <= 0} of a Lorentzian form is its own dual in any normed space (IsLorentzForm.pairing_nonpos, inCone_of_forall): integrate velocities against its elements with Causal.monotoneOn_of_ae_deriv_nonneg.",
+  "Do not `open scoped ContDiff` in a file which uses ω as a variable: ω is then a token.",
+  "continuousOn_coordIn: the coefficients of a continuous metric are continuous in every chart of the C1 maximal atlas (the library had only the centre of a preferred chart)."
+ ],
+ "notes": "The three imports of the scaffold modules are LorentzScaffold.Osgood.*; graduation is a file move plus these imports. lectures/ett/03-constructions.tex, table of the constructions: « continuous metric: to be asked: push-up » may now cite the condition."
+}

@@ -1,0 +1,112 @@
+{
+ "target": "T-lor-osgood-bubble",
+ "auditor_round": 1,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "none (programme target); R5 (1)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "coneCausality_pushUp_of_osgood, coneCausality_causallyPlain_of_osgood, mem_closure_Iplus_of_osgood, and both conclusions for the piecewise C1 curves. Per point: a chart of the C1 maximal atlas, a constant T timelike at the point, some omega and C; nothing across T; no Hausdorff nor countability instance in the elaborated types. The conclusions are Causal.Causality.PushUp and CausallyPlain (all U, all A, both time directions). Satisfiable: rootMetric (C = 0), modulusMetric of logModulus, every locally Lipschitz metric. A hypothesis C < 0 is harmless. Margin derived by hand: B(v+f'T, v+f'T) <= (C L w(f) - c1 f')|v| - c2 f'^2 <= -c2 eps^2, and it is the last term which gives it when v is small or 0; the pairing at the pushed point needs C w(f)|T| <= c1/2, given by f -> 0."
+  },
+  {
+   "label": "R5 (2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "modulusMetric is Lorentzian (determinant -1 for every value of the profile), continuous, of modulus C omega on all of R^2 for omega concave (operator norm, max norm). bubbleSet = {u > 0, x > int_0^u ds/phi} is a Causal.Causality.IsCausalBubble of J+(0), U = R^2: open, non-empty, in J+, disjoint from I+ (the definition of ex:bubble), for both kinds of curves. Not plain, no push-up. No concavity used for the bubble."
+  },
+  {
+   "label": "the equivalence",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "osgood_tfae: 8 clauses; 1 implies the strong ones, and 6, 7, 8 imply 1 by one metric on R^2, so no direction is vacuous. forall_causallyPlain_iff_osgood: quantifier over all finite-dimensional C1 manifolds of universe Type, C depending on the point. The converse is by dimension 1+1 only: nothing is claimed for a fixed dimension n >= 3 (the statement asked does not claim it either). Osgood = int^- 1/omega = infinity is proved, and int_eta^1 -> infinity. Osgood's lemma: existence, and every solution on [0,L] in [0,r]."
+  },
+  {
+   "label": "instances",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "rpowTime: plain iff a = 1, for modulusMetric with omega = s^a, 0 < a <= 1, not for every metric of Holder exponent a; the docstring says so. osgood_rpow_iff: iff a >= 1, for every real a. logTime: not IsLocallyLipschitz, push-up, plain. rootTime: the same."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "each of the 6 files with lean -DwarningAsError=true, oleans in /tmp; 200 constants of the modules swept: propext, Classical.choice, Quot.sound only. import Lorentz together with LorentzScaffold.Osgood: no clash. Graduation rehearsed in /tmp under the names Lorentz.Osgood.*, beside the strict library with Lorentz.Dominating: compiles with warnings as errors. No lake build (as dispatched)."
+ },
+ "findings": [],
+ "checks_of_the_reported_findings": "All five are right. The first is a remark, not an error of R5: its margin -2c eps is correct for a parametrisation by arc length, where |gamma'| = 1 almost everywhere, and which may be chosen.",
+ "scope": "git status: the dispatched files and the campaign directory only.",
+ "notes": [
+  "REPORT.json, notes: « three imports » to change at graduation; there are 10 import lines (5 in Osgood.lean, 2 in PushUp, 1 in Bubble, 2 in Equivalence). campaign Probe.lean: a tracked practice of the package; its import is to be changed too.",
+  "Duplicates, not required to change: coneCausality_pushUp, coneCausality_causallyPlain, causality_pushUp, causality_causallyPlain (C2 manifold, locally Lipschitz) are instances of the new theorems. Osgood.PushUp imports Lorentz.MetricCone.Lipschitz for coneCausality_chronalNeighbours, so that lemma would have to move first. CausalBubble.pushUp_iff and causallyPlain_iff are not literal instances (no cap; a > 1 too), and Lorentz.CausalBubble proves more (each point, K+-)."
+ ],
+ "graduation": {
+  "moves": [
+   "scaffold/LorentzScaffold/Osgood.lean -> Lorentz/Osgood.lean",
+   "scaffold/LorentzScaffold/Osgood/Modulus.lean -> Lorentz/Osgood/Modulus.lean",
+   "scaffold/LorentzScaffold/Osgood/Chord.lean -> Lorentz/Osgood/Chord.lean",
+   "scaffold/LorentzScaffold/Osgood/PushUp.lean -> Lorentz/Osgood/PushUp.lean",
+   "scaffold/LorentzScaffold/Osgood/Bubble.lean -> Lorentz/Osgood/Bubble.lean",
+   "scaffold/LorentzScaffold/Osgood/Equivalence.lean -> Lorentz/Osgood/Equivalence.lean"
+  ],
+  "imports": "LorentzScaffold.Osgood -> Lorentz.Osgood in the 10 lines and in campaign/T-lor-osgood-bubble/Probe.lean; add « import Lorentz.Osgood » to Lorentz.lean",
+  "lean_names": {
+   "thm:osgood (1)": [
+    "Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood",
+    "Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood"
+   ],
+   "thm:osgood (2)": [
+    "Lorentz.OsgoodBubble.modulusMetric_form_sub_le",
+    "Lorentz.OsgoodBubble.not_causallyPlain",
+    "Lorentz.OsgoodBubble.not_pushUp"
+   ],
+   "both": [
+    "Lorentz.osgood_tfae"
+   ],
+   "ex:osgood": [
+    "Lorentz.rpowTime_causallyPlain_iff",
+    "Lorentz.osgood_logModulus",
+    "Lorentz.logTime",
+    "Lorentz.rootTime_causallyPlain"
+   ]
+  }
+ },
+ "text_edits": [
+  {
+   "file": "lectures/ett/03-constructions.tex",
+   "replace": "\\subsection{What each construction gives}\\label{sec:table}",
+   "by": "Between the two there is an exact limit. It is a classical condition on the equation $u'=\\omega(u)$, due to Osgood: the integral of $1/\\omega$ at $0$ diverges if and only if no solution leaves the solution $u=0$.\n\n\\begin{theorem}[Osgood's condition]\\label{thm:osgood}\\lean{Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood, Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood, Lorentz.OsgoodBubble.modulusMetric_form_sub_le, Lorentz.OsgoodBubble.not_causallyPlain, Lorentz.OsgoodBubble.not_pushUp, Lorentz.osgood_tfae}\nLet $\\omega:[0,\\infty[\\,\\to[0,\\infty[$ be a continuous and nondecreasing function, with $\\omega(0)=0$ and $\\omega(s)>0$ for $s>0$.\n\\begin{assertions}\n\\item Let $g$ be a continuous Lorentzian metric on $M$ with a time orientation. Assume that for each $x\\in M$ there are a chart at $x$, a constant vector $e$ of this chart with $g_x(e,e)<0$, a neighbourhood $V$ of $x$ in the chart and $A>0$ such that\n$$\\abs{g_{y+re}(v,w)-g_y(v,w)}\\leq A\\,\\omega(\\abs r)\\,\\abs v\\abs w$$\nfor all $r\\in\\R$, all $y\\in V$ with $y+re\\in V$, and all vectors $v,w$. If $\\int_0^1\\frac{ds}{\\omega(s)}=\\infty$, the causality of $g$ is causally plain and has the push-up property.\n\\item Assume that $\\omega$ is concave and that $\\int_0^1\\frac{ds}{\\omega(s)}<\\infty$. There are on $\\R^2$ a Lorentzian metric $g$ with a time orientation, and $A>0$, such that $\\abs{g_p(v,w)-g_q(v,w)}\\leq A\\,\\omega(\\abs{p-q})\\,\\abs v\\abs w$ for all $p,q,v,w\\in\\R^2$, and that the causality of $g$ is not causally plain and does not have the push-up property.\n\\end{assertions}\n\\end{theorem}\n\n\\begin{proof} (1) We follow the proof of Theorem \\ref{thm:lipschitz}, with the same $O$, $e$, $c$, $U$, $\\gamma$ and $\\Lambda$, and $O\\subset V$; we may replace $e$ by $-e$, and the hypothesis is unchanged by time reversal. Only the push is different: $\\gamma_\\varepsilon=\\gamma+f_\\varepsilon e$, where\n$$f_\\varepsilon'=\\kappa\\,\\omega(f_\\varepsilon)+\\varepsilon,\\qquad f_\\varepsilon(0)=0.$$\n\\emph{These functions tend to $0$.} The solution $f_\\varepsilon$ is the inverse of $F_\\varepsilon(r)=\\int_0^r\\frac{ds}{\\kappa\\omega(s)+\\varepsilon}$. Let $0<\\eta<r$. When $\\varepsilon\\to0$, the lower limit of $F_\\varepsilon(r)$ is at least $\\frac1\\kappa\\int_\\eta^r\\frac{ds}{\\omega(s)}$, which is as large as we want for $\\eta$ small. So $F_\\varepsilon(r)>1$ for $\\varepsilon$ small: $f_\\varepsilon$ is defined on $[0,1]$, with values in $[0,r]$.\n\n\\emph{The pushed curves are time-like, with a margin.} Let $u=\\gamma'(s)$ and $f=f_\\varepsilon(s)$. At $\\gamma_\\varepsilon(s)$, $g(u,u)\\leq A\\,\\omega(f)\\abs u^2\\leq A\\Lambda\\,\\omega(f)\\abs u$, and $g(u,e)\\leq-c\\abs u+A\\,\\omega(f)\\abs e\\abs u\\leq-\\frac c2\\abs u$ if $\\varepsilon$ is small, since $f$ is then small. Hence\n$$g(\\gamma_\\varepsilon',\\gamma_\\varepsilon')=g(u,u)+2f'g(u,e)+f'^2g(e,e)\\leq\\bigl(A\\Lambda\\,\\omega(f)-c f'\\bigr)\\abs u-c f'^2\\leq-c\\,\\varepsilon^2,$$\nif $c\\kappa\\geq A\\Lambda$, since $f'\\geq\\kappa\\,\\omega(f)$ and $f'\\geq\\varepsilon$. The margin comes from the last term, because $u$ may be small, or $0$. Moreover $g(\\gamma_\\varepsilon',e)\\leq-c\\,\\varepsilon$. The end is that of the proof of Theorem \\ref{thm:lipschitz}: $\\gamma_\\varepsilon(1)$ tends to $y$, and is equal to $x$ for at most one $\\varepsilon$, since $f_\\varepsilon(1)$ increases strictly with $\\varepsilon$.\n\n(2) Let $\\varphi(u)=\\min(\\omega(\\abs u),1)$ and\n$$g=-\\bigl(du+(1-\\varphi(u))\\,dx\\bigr)^2+dx^2,$$\nthe future being the side of $\\partial_u$. As $\\omega$ is concave and $\\omega(0)=0$, we have $\\omega(s+t)\\leq\\omega(s)+\\omega(t)$, hence $\\abs{\\varphi(u)-\\varphi(v)}\\leq\\omega(\\abs{u-v})$. The coefficients of $g$ are polynomials in $\\varphi$, and $0\\leq\\varphi\\leq1$: this gives $A$.\n\nLet $w(u,x)=\\int_0^u\\frac{ds}{\\varphi(s)}-x$, which is continuous since the integral converges, and $B=\\{(u,x):u>0,\\ w(u,x)<0\\}$, a non-empty open set. A vector $(u',x')\\neq0$ is in $C_g$ if and only if $u'+(1-\\varphi(u))x'\\geq\\abs{x'}$, and in $\\Omega_g$ if the inequality is strict. So the curves with $u'=\\varphi(u)$, $x'=1$ are causal. Such are the axis $u=0$, and the curves on which $w$ is constant. To go from the origin to $(u,x)\\in B$, we follow the axis until $(0,x_0)$ with $x_0=-w(u,x)>0$, and then the curve $w=-x_0$. So $B\\subset\\Jp{}(0)$.\n\nOn a time-like arc, $u'>\\abs{x'}-(1-\\varphi(u))x'$. The right-hand side is at least $0$ and at least $\\varphi(u)x'$. So $u$ increases strictly, the arc crosses the axis at most once, and elsewhere $(w\\circ\\gamma)'=\\frac{u'}{\\varphi(u)}-x'>0$. By continuity $w$ increases strictly along the arc. As $w(0)=0$, no point of $B$ is in $\\Ip{}(0)$, and the causality is not plain. It is strongly tarentin (Proposition \\ref{prop:metric}), so it does not have the push-up property, by Proposition \\ref{prop:local-arrows}.\n\\end{proof}\n\nFor $\\omega(s)=s$, assertion (1) gives Theorem \\ref{thm:lipschitz} again. For $\\omega(s)=s^\\alpha$ with $\\alpha<1$, the metric of (2) is that of Example \\ref{ex:bubble} where $\\abs u\\leq1$, and there $B$ is its bubble: a bubble opens exactly when light can leave the axis.\n\n\\begin{illustration}[On both sides of the limit]{A metric may be plain without being locally Lipschitz.}\\label{ex:osgood}\\lean{Lorentz.rpowTime_causallyPlain_iff, Lorentz.osgood_logModulus, Lorentz.logTime, Lorentz.rootTime_causallyPlain}\nLet $g=-\\bigl(du+(1-\\varphi(u))\\,dx\\bigr)^2+dx^2$ with $\\varphi(u)=\\min(\\omega(\\abs u),1)$, as in Theorem \\ref{thm:osgood} (2).\n\\begin{assertions}\n\\item If $\\omega(s)=s^\\alpha$ with $0<\\alpha\\leq1$, the causality of $g$ is plain if and only if $\\alpha=1$.\n\\item If $\\omega(s)=s\\log\\frac1s$ for $0<s\\leq\\frac1{\\mathrm e}$, and $\\omega(s)=\\frac1{\\mathrm e}$ after, then $\\int_0^1\\frac{ds}{\\omega(s)}=\\infty$: the causality of $g$ is plain, and $g$ is not locally Lipschitz.\n\\item The metric $-(1+\\sqrt{\\abs x})\\,dt^2+dx^2$ is not locally Lipschitz, but it does not depend on $t$. Its causality is plain, by Theorem \\ref{thm:osgood} (1) with $e=\\partial_t$: nothing is asked of the coefficients in the other directions.\n\\end{assertions}\n\\end{illustration}\n\n\\subsection{What each construction gives}\\label{sec:table}"
+  },
+  {
+   "file": "lectures/ett/03-constructions.tex",
+   "replace": "continuous metric & curves, locally closed, strongly tarentin & push-up\\\\[3pt]",
+   "by": "continuous metric & curves, locally closed, strongly tarentin & push-up; Osgood's condition gives it (Theorem \\ref{thm:osgood})\\\\[3pt]"
+  },
+  {
+   "file": "lectures/ett/03-constructions.tex",
+   "replace": "A metric with locally Lipschitz coefficients keeps it (Theorem \\ref{thm:lipschitz}).",
+   "by": "A metric with locally Lipschitz coefficients keeps it (Theorem \\ref{thm:lipschitz}), and the exact limit is Osgood's condition (Theorem \\ref{thm:osgood})."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "id = \"R5\"\nstatement = \"A metric whose modulus of continuity in one constant time-like direction satisfies Osgood's condition has no causal bubble; for each concave modulus which fails it, there is a metric in dimension 1+1 with a bubble.\"\nargument = '''\n(1) For a causal curve γ from p, let γ_ε = γ + f_ε T, with f_ε(0) = 0 and f_ε' = K ω(f_ε) + ε, ω continuous and increasing. Then g(γ_ε',γ_ε') ≤ C'ω(f_ε) − 2c f_ε' ≤ −2cε if K ≥ C'/2c: γ_ε is time-like, with a margin, and it can be smoothed. By Osgood's condition f_ε → 0.\n(2) Chruściel and Grant's metric with ω(|u|) in place of |u|^λ [CG, Examples 1.11, 1.12].\nMetrics which are Lipschitz in time are included in (1), whatever the regularity in x; [GP, Theorem 1.3] has push-up under this condition for some products.\n'''\nchecked_by = \"second reader\"\nlean = \"no\"\n",
+   "by": "id = \"R5\"\nstatement = \"A continuous metric whose modulus of continuity in one constant time-like direction near each point satisfies Osgood's condition has push-up and is causally plain, so it has no causal bubble; for each concave modulus which fails it, there is a metric of this modulus in dimension 1+1 with a bubble.\"\nargument = '''\nω is continuous and nondecreasing, ω(0) = 0, ω > 0 after; Osgood's condition is ∫₀ ds/ω = ∞.\n(1) In a chart, let T be the constant time-like vector, future, and γ a causal curve from p, Lipschitz with the constant Λ. Near p, g(T,T) ≤ −c and g(v,T) ≤ −c|v| for v causal and future. Let γ_ε = γ + f_ε T, with f_ε(0) = 0 and f_ε' = K ω(f_ε) + ε. By Osgood's condition f_ε → 0, uniformly. So, at the pushed point, g(γ',T) ≤ −(c/2)|γ'| for ε small, and g(γ_ε',γ_ε') ≤ (CΛ ω(f_ε) − c f_ε')|γ'| − c f_ε'² ≤ −cε² if cK ≥ CΛ, C the constant of the modulus. The margin comes from the last term: γ' may be small, or 0. Also g(γ_ε',T) ≤ −cε. So γ_ε is time-like with a margin, and short pieces of it can be replaced by time-like segments. This is push-up, for x ≤ y ≪ z; the other half is the same with −f_ε(s_1 − s), s_1 the end of the interval.\n(2) Chruściel and Grant's metric with φ(u) = min(ω(|u|),1) in place of |u|^λ [CG, Examples 1.11, 1.12]: −(du + (1 − φ(u))dx)² + dx². The bubble of the origin is {u > 0, x > ∫₀^u ds/φ}: light waits on the axis, then leaves it. Concavity serves only for the modulus of the metric, |ω(|s|) − ω(|t|)| ≤ ω(|s−t|); the cap 1 makes this modulus global.\nMetrics which are Lipschitz in time are included in (1), whatever the regularity in x; [GP, Theorem 1.3] has push-up under this condition for some products.\n'''\nchecked_by = \"lean\"\nlean = '''Lorentz.osgood_tfae (the equivalence, for ω concave), Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood, Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood, Lorentz.OsgoodBubble.isCausalBubble; for the locally Lipschitz causal curves and for the piecewise C^1 ones. Instances: Lorentz.rpowTime_causallyPlain_iff, Lorentz.logTime, Lorentz.rootTime_causallyPlain'''\n"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = '''within reach: the elementary counterexample, then R5'''",
+   "by": "lean = '''the cones: R5, Lorentz.osgood_tfae. Within reach: the elementary counterexample'''"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "with ∫₀ ds/ω = ∞, ω continuous and increasing. Then locally J⁺(p) is in the closure of I⁺(p).",
+   "by": "with ∫₀ ds/ω = ∞, ω continuous and nondecreasing, ω(0) = 0, ω > 0 after. Then locally J⁺(p) is in the closure of I⁺(p)."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "[GP, Theorem 1.3] has push-up under this condition for some products.\n**checked_by: second reader.**",
+   "by": "[GP, Theorem 1.3] has push-up under this condition for some products.\n**checked_by: lean.** `Lorentz.osgood_tfae`, `Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood`, `Lorentz.OsgoodBubble.isCausalBubble`."
+  }
+ ]
+}

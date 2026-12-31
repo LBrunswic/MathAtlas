@@ -4,7 +4,7 @@
 \item \emph{From another one.} A causality passes to coverings, quotients and amalgams, in one way only, with its local properties (Corollary \ref{cor:transport}).
 \item \emph{By continuity.} If a causality is given outside a closed set $S$, the relation $\leq$ along $S$ can be asked to be the limit of the relation outside $S$ (Definition \ref{def:closure}). There is at most one such causality (Theorem \ref{thm:closure}).
 \item \emph{From velocities.} A closed cone field, with an open one inside it, gives a causality (Theorem \ref{thm:conefield-causality}). A limit of causal curves is causal, and the relation is locally closed (Theorem \ref{thm:conefield-limits}).
-\item \emph{From a metric.} A continuous Lorentzian metric is a case of the third one (Definition \ref{def:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \ref{thm:lipschitz}).
+\item \emph{From a metric.} A continuous Lorentzian metric is a case of the third one (Definition \ref{def:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \ref{thm:lipschitz}), and the exact limit is Osgood's condition (Theorem \ref{thm:osgood}).
 \end{spine}
 
 \noindent This chapter serves the third reason of the introduction, and the second one: what depends on the regularity of a metric is said here, once. A last construction, the completion, needs a global hypothesis: it is in Chapter~\ref{ch:completion}. References: \cite{BS}, \cite{FS} and \cite{Min} for cone fields, \cite{CG} for metrics.
@@ -220,6 +220,46 @@ $\varepsilon$ small, and $x\ll_Uz$.
 Plainness: every $y\in\Jp U(A)$ is the limit of points $y'$ with $y\ll_Uy'$. By push-up they are in $\Ip U(A)$. So $\Jp U(A)\subset\overline{\Ip U(A)}$.
 \end{proof}
 
+Between the two there is an exact limit. It is a classical condition on the equation $u'=\omega(u)$, due to Osgood: the integral of $1/\omega$ at $0$ diverges if and only if no solution leaves the solution $u=0$.
+
+\begin{theorem}[Osgood's condition]\label{thm:osgood}\lean{Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood, Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood, Lorentz.OsgoodBubble.modulusMetric_form_sub_le, Lorentz.OsgoodBubble.not_causallyPlain, Lorentz.OsgoodBubble.not_pushUp, Lorentz.osgood_tfae}
+Let $\omega:[0,\infty[\,\to[0,\infty[$ be a continuous and nondecreasing function, with $\omega(0)=0$ and $\omega(s)>0$ for $s>0$.
+\begin{assertions}
+\item Let $g$ be a continuous Lorentzian metric on $M$ with a time orientation. Assume that for each $x\in M$ there are a chart at $x$, a constant vector $e$ of this chart with $g_x(e,e)<0$, a neighbourhood $V$ of $x$ in the chart and $A>0$ such that
+$$\abs{g_{y+re}(v,w)-g_y(v,w)}\leq A\,\omega(\abs r)\,\abs v\abs w$$
+for all $r\in\R$, all $y\in V$ with $y+re\in V$, and all vectors $v,w$. If $\int_0^1\frac{ds}{\omega(s)}=\infty$, the causality of $g$ is causally plain and has the push-up property.
+\item Assume that $\omega$ is concave and that $\int_0^1\frac{ds}{\omega(s)}<\infty$. There are on $\R^2$ a Lorentzian metric $g$ with a time orientation, and $A>0$, such that $\abs{g_p(v,w)-g_q(v,w)}\leq A\,\omega(\abs{p-q})\,\abs v\abs w$ for all $p,q,v,w\in\R^2$, and that the causality of $g$ is not causally plain and does not have the push-up property.
+\end{assertions}
+\end{theorem}
+
+\begin{proof} (1) We follow the proof of Theorem \ref{thm:lipschitz}, with the same $O$, $e$, $c$, $U$, $\gamma$ and $\Lambda$, and $O\subset V$; we may replace $e$ by $-e$, and the hypothesis is unchanged by time reversal. Only the push is different: $\gamma_\varepsilon=\gamma+f_\varepsilon e$, where
+$$f_\varepsilon'=\kappa\,\omega(f_\varepsilon)+\varepsilon,\qquad f_\varepsilon(0)=0.$$
+\emph{These functions tend to $0$.} The solution $f_\varepsilon$ is the inverse of $F_\varepsilon(r)=\int_0^r\frac{ds}{\kappa\omega(s)+\varepsilon}$. Let $0<\eta<r$. When $\varepsilon\to0$, the lower limit of $F_\varepsilon(r)$ is at least $\frac1\kappa\int_\eta^r\frac{ds}{\omega(s)}$, which is as large as we want for $\eta$ small. So $F_\varepsilon(r)>1$ for $\varepsilon$ small: $f_\varepsilon$ is defined on $[0,1]$, with values in $[0,r]$.
+
+\emph{The pushed curves are time-like, with a margin.} Let $u=\gamma'(s)$ and $f=f_\varepsilon(s)$. At $\gamma_\varepsilon(s)$, $g(u,u)\leq A\,\omega(f)\abs u^2\leq A\Lambda\,\omega(f)\abs u$, and $g(u,e)\leq-c\abs u+A\,\omega(f)\abs e\abs u\leq-\frac c2\abs u$ if $\varepsilon$ is small, since $f$ is then small. Hence
+$$g(\gamma_\varepsilon',\gamma_\varepsilon')=g(u,u)+2f'g(u,e)+f'^2g(e,e)\leq\bigl(A\Lambda\,\omega(f)-c f'\bigr)\abs u-c f'^2\leq-c\,\varepsilon^2,$$
+if $c\kappa\geq A\Lambda$, since $f'\geq\kappa\,\omega(f)$ and $f'\geq\varepsilon$. The margin comes from the last term, because $u$ may be small, or $0$. Moreover $g(\gamma_\varepsilon',e)\leq-c\,\varepsilon$. The end is that of the proof of Theorem \ref{thm:lipschitz}: $\gamma_\varepsilon(1)$ tends to $y$, and is equal to $x$ for at most one $\varepsilon$, since $f_\varepsilon(1)$ increases strictly with $\varepsilon$.
+
+(2) Let $\varphi(u)=\min(\omega(\abs u),1)$ and
+$$g=-\bigl(du+(1-\varphi(u))\,dx\bigr)^2+dx^2,$$
+the future being the side of $\partial_u$. As $\omega$ is concave and $\omega(0)=0$, we have $\omega(s+t)\leq\omega(s)+\omega(t)$, hence $\abs{\varphi(u)-\varphi(v)}\leq\omega(\abs{u-v})$. The coefficients of $g$ are polynomials in $\varphi$, and $0\leq\varphi\leq1$: this gives $A$.
+
+Let $w(u,x)=\int_0^u\frac{ds}{\varphi(s)}-x$, which is continuous since the integral converges, and $B=\{(u,x):u>0,\ w(u,x)<0\}$, a non-empty open set. A vector $(u',x')\neq0$ is in $C_g$ if and only if $u'+(1-\varphi(u))x'\geq\abs{x'}$, and in $\Omega_g$ if the inequality is strict. So the curves with $u'=\varphi(u)$, $x'=1$ are causal. Such are the axis $u=0$, and the curves on which $w$ is constant. To go from the origin to $(u,x)\in B$, we follow the axis until $(0,x_0)$ with $x_0=-w(u,x)>0$, and then the curve $w=-x_0$. So $B\subset\Jp{}(0)$.
+
+On a time-like arc, $u'>\abs{x'}-(1-\varphi(u))x'$. The right-hand side is at least $0$ and at least $\varphi(u)x'$. So $u$ increases strictly, the arc crosses the axis at most once, and elsewhere $(w\circ\gamma)'=\frac{u'}{\varphi(u)}-x'>0$. By continuity $w$ increases strictly along the arc. As $w(0)=0$, no point of $B$ is in $\Ip{}(0)$, and the causality is not plain. It is strongly tarentin (Proposition \ref{prop:metric}), so it does not have the push-up property, by Proposition \ref{prop:local-arrows}.
+\end{proof}
+
+For $\omega(s)=s$, assertion (1) gives Theorem \ref{thm:lipschitz} again. For $\omega(s)=s^\alpha$ with $\alpha<1$, the metric of (2) is that of Example \ref{ex:bubble} where $\abs u\leq1$, and there $B$ is its bubble: a bubble opens exactly when light can leave the axis.
+
+\begin{illustration}[On both sides of the limit]{A metric may be plain without being locally Lipschitz.}\label{ex:osgood}\lean{Lorentz.rpowTime_causallyPlain_iff, Lorentz.osgood_logModulus, Lorentz.logTime, Lorentz.rootTime_causallyPlain}
+Let $g=-\bigl(du+(1-\varphi(u))\,dx\bigr)^2+dx^2$ with $\varphi(u)=\min(\omega(\abs u),1)$, as in Theorem \ref{thm:osgood} (2).
+\begin{assertions}
+\item If $\omega(s)=s^\alpha$ with $0<\alpha\leq1$, the causality of $g$ is plain if and only if $\alpha=1$.
+\item If $\omega(s)=s\log\frac1s$ for $0<s\leq\frac1{\mathrm e}$, and $\omega(s)=\frac1{\mathrm e}$ after, then $\int_0^1\frac{ds}{\omega(s)}=\infty$: the causality of $g$ is plain, and $g$ is not locally Lipschitz.
+\item The metric $-(1+\sqrt{\abs x})\,dt^2+dx^2$ is not locally Lipschitz, but it does not depend on $t$. Its causality is plain, by Theorem \ref{thm:osgood} (1) with $e=\partial_t$: nothing is asked of the coefficients in the other directions.
+\end{assertions}
+\end{illustration}
+
 \subsection{What each construction gives}\label{sec:table}
 
 \begin{center}\small
@@ -229,7 +269,7 @@ static spacetime over $X$ & all the local properties & a shortest path between t
 covering, quotient, amalgam & those of the pieces & that the space be Hausdorff\\[3pt]
 continuity along $S$ & uniqueness & existence; curves and push-up, for the uniqueness of $\ll$\\[3pt]
 cone fields $\Omega\subset C$ & curves, locally closed & $\Omega$ without empty fibre, for strongly tarentin; push-up\\[3pt]
-continuous metric & curves, locally closed, strongly tarentin & push-up\\[3pt]
+continuous metric & curves, locally closed, strongly tarentin & push-up; Osgood's condition gives it (Theorem \ref{thm:osgood})\\[3pt]
 locally Lipschitz metric & all the local properties & nothing
 \end{tabular}
 \end{center}
