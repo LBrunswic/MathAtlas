@@ -15,6 +15,7 @@ import Causal.LadderLocal
 import Causal.LevinTimeFunction
 import Causal.Properties
 import Causal.PushUpOfMinimalLocal
+import Causal.StablyCausal
 import Causal.StrongCausality
 import Causal.StrongCausalityHull
 import Causal.StronglyCausalOpen
@@ -107,6 +108,12 @@ attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.Ha
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.HasTimeFunction.isCausal
 -- globally_hyperbolic ∧ tarentin ⇒ time_function (standing: T2, second_countable)
 attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.GloballyHyperbolic.hasTimeFunction
+-- stably_causal ⇒ is_causal
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.StablyCausal.isCausal
+-- globally_hyperbolic ∧ tarentin ⇒ stably_causal (standing: T2)
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.GloballyHyperbolic.stablyCausal
+-- stably_causal ⇒ time_function (standing: T2, second_countable, locally_compact)
+attribute [aesop safe forward (rule_sets := [CausalLadder])] Causal.Causality.StablyCausal.hasTimeFunction
 -- fact: absolutely_minimal, a premise above: also forward
 attribute [aesop safe apply (rule_sets := [CausalLadder])] Causal.Causality.absolutelyMinimal
 attribute [aesop safe forward (pattern := C) (rule_sets := [CausalLadder])] Causal.Causality.absolutelyMinimal

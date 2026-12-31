@@ -27,7 +27,10 @@ antisymmetric. For smooth metrics the two agree (Minguzzi, arXiv 0809.1214); not
 ## SCOPE (disclosed)
 
 * The converse of `StablyCausal.hasTimeFunction` is false in general: Galileo's spacetime has the clock `t`, and its hull relates all the
-  events of one time (by hand). `HasTimeFunction.stablyCausal` proves it when the relation is locally closed.
+  events of one time (`Causal.galileoCurve_hull_iff`, `Causal.Model.StablyCausal`). `HasTimeFunction.stablyCausal` proves it when the
+  relation is locally closed.
+* Local compactness cannot be dropped in `StablyCausal.hasTimeFunction`: `Causal.clockless_separates`. The time reversal is
+  `Causal.Causality.dual_stablyCausal` (`Causal.StablyCausalDual`).
 * No `sorry`.
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.

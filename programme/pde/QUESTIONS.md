@@ -40,15 +40,15 @@ Hence dominating cones are the duals of convex cones of « good » covectors. Co
 *Idea*: push a causal curve along T by f_ε, with f' = Kω(f) + ε; Osgood's condition gives f_ε → 0. Metrics which are Lipschitz in time are included, whatever the regularity in x; [GP, Theorem 1.3] has push-up under this condition for some products.
 **checked_by: lean.** `Lorentz.osgood_tfae`, `Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood`, `Lorentz.OsgoodBubble.isCausalBubble`.
 
-### R6. « J or I? » depends on the class of solutions
-*Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w continuous and constant along all the integral curves of V. Let C_lim be the causality whose curves are the finite chains of uniform limits of time-like curves. If w = 0 near each y ≠ p before p for C_lim, then w = 0 near p.*
+### R6. « J or I? » depends on the equation
+*Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w constant along all the integral curves of V, continuous or not. Let C_lim be the causality whose curves are the finite chains of uniform limits of time-like curves. If w = 0 near each y ≠ p before p for C_lim, then w = 0 near p.*
 
 *Idea*: the integral curves of V + εT are time-like and converge to integral curves of V, on which w is constant.
 
 For the closed cones themselves, in Lean: `Causal.ConePair.dominatesEquation_invariants`; for a continuous velocity, `Causal.dominatesEquation_halfLine_annihilated`.
 
-C_lim may be strictly slower than J: [CG, Example 1.11]. There 1_{u>0} is a discontinuous solution of a transport for which C_lim fails, so J is needed for such solutions.
-**checked_by: second reader.**
+C_lim may be strictly slower than J: [CG, Example 1.11]. A bubble alone does not imply it: with max(u,0) in place of |u| there is a bubble, and C_lim = J. In the same example, for the wider class of the solutions in the sense of distributions, C_lim fails (1_{u>0}), and J fails too (the indicator of the bubble): J is not a remedy. J is needed, and enough, for the equation ∂_x v = 0 everywhere, ∂_u v = 0 off the axis {u = 0}.
+**checked_by: lean**: `Causal.ConePair.limCausality_dominatesEquation_transportAlong`, `Causal.TimelikeLimits.limCausality_strictly_slower`, `Causal.TimelikeLimits.offAxis_not_dominated`, `Causal.TimelikeLimits.flatOff_separates`; `Causal.TimelikeLimits.half_bubble` and `half_axis` for the second bubble, whose points and those of the axis are after 0 for C_lim. Second reader for the distributions, and for the equality C_lim = J there.
 
 ### R7. Equations without maps
 `thm:determination` compares germs only: a **presheaf of sets** is enough. The bridge passes from « good points » to « v = u on an open set »: it needs a **separated** presheaf. So classes modulo null sets, distributions and entropy solutions are allowed. *Proposed for* `def:equation`.
@@ -160,12 +160,15 @@ The difference of two solutions satisfies a linear equation with a real smooth p
 *First step*: a metric with bubbles at a Cantor set of points.
 **checked_by: second reader.**
 
-### Q7. One theorem of determination for unknowns up to isomorphism
-*For a stack of groupoids: if isomorphisms between u and v near the points before p extend near p, does an isomorphism near a closed S extend to D⁺(S)?*
+### Q7. One theorem of determination for unknowns up to gauge
+*An equivalence between u and v is given near a closed S. Does it extend to D⁺(S), if it extends near each p from the events before p?*
 
-It would contain Maxwell's potential, Yang-Mills fields and metrics. *Order*: `thm:determination` with isomorphisms in place of equality; the difficulty is to keep one isomorphism while the good set grows. *Known*: a stack of Yang-Mills fields and a « stacky Cauchy problem » [BSS]; metrics, in the course. Probably a matter of writing.
-*First step*: Maxwell: if A' = A + dχ near S, then the same on D⁺(S). *Lean*: within reach.
-**checked_by: author.**
+**Answered, when the changes of gauge are the sections of a sheaf of groups of maps.** *M locally compact, causally arc-connected, ≤ locally closed; u determined by the past up to gauge. If (R) the stabilisers of u are determined by the past, and (A) S is not reached again from D⁺(S), the equivalence extends to a neighbourhood of D⁺(S), in one way.* With a Cauchy surface S, J⁺(S) and J⁻(S) closed, no time loop, and both directions: to M. None of (R), (A), « ≤ locally closed » can be left out. If the action is free, none of them is needed, nor local compactness: this contains `thm:determination`, for a solution u.
+*Maxwell*: for dA = F with F given, A is determined up to A ↦ A + dχ if and only if the causality is connected just before each point; every constant closed cone in an open half-space, not empty, is suitable. For d*dA = 0 one needs also that the field be determined by the past; proved in ℝ × ℝ, a hypothesis in Lean for n ≥ 2, where it is the energy lemma.
+**checked_by: lean**: `Causal.GaugeAction.DeterminedByPast.exists_equiv`, `.exists_equiv_of_isCauchySurface`; `Causal.PotentialGauge.field_determinedByPast_iff`, `.maxwell_one_exists_gauge`; `.not_exists_gauge_two_slices`, `.not_exists_equiv_winding`, `.not_exists_gauge_leaves`. The free case: `Causal.GaugeAction.DeterminedByPast.exists_equiv_of_free`.
+
+*Open.* (1) **Metrics**: the changes of gauge are diffeomorphisms; they move the points, and are not maps U → G. One needs a stack, and the restart (Definition `def:restart`) in place of « extends near p ». (2) **Yang-Mills**: the theorem applies to connections on a trivial bundle, and (R) holds if there are events just before each p, as an equivalence from A to A is parallel (by hand). What is missing is the hypothesis of local determination up to gauge. [BSS] states the Cauchy problem for the stack. (3) **The weaker conclusion**: u and v are equivalent near D⁺(S), by some equivalence. It is false without (R) (`not_exists_equiv_winding`), and without (A) (by hand: ℝ × (ℝ² minus a disc), A = 0, A' = dθ, S a closed ring with a gap at t = 0, and a piece which covers the gap at t = 1/2; there is an angle near each piece, and none near D⁺(S), which goes round the disc). Without « ≤ locally closed »: not known. (4) Is « locally compact » needed?
+*First step*: (2), Maxwell for n ≥ 2 in `lean-lorentz`, then Yang-Mills by a gauge in which the equation is hyperbolic.
 
 ### Q8. When is there a slowest cone field, for variable coefficients?
 Let N(p) be the set of the covectors across which uniqueness holds. Assume (S): if K is an open convex cone in N(p) and K' is compactly inside K, then K' ⊂ N(q) for q near p. *Is there a slowest dominating cone field with t increasing if and only if each N(p) has a largest open convex cone around dt?*

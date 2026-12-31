@@ -23,6 +23,8 @@ label of `ETT.tex`. The statements are those of the lecture notes, `lectures/ett
 * `Causality.DeterminedByPast C E u`, `DeterminedByFuture` [`def:determined`].
 * **`DeterminedByPast.eventuallyEq_of_mem_futureDomain`** [`thm:determination`], and `DeterminedByFuture.eventuallyEq_of_mem_pastDomain` by
   time reversal; `IsCauchySurface.eq_of_determined`: with a closed Cauchy surface, `v = u`.
+* `exists_first_of_mem_futureDomain`: a closed set, in an open `V` which does not meet `S`, has a first point for `≤_V` before each of its points
+  which is in `D⁺(S)`. The theorem is the case of the points near which `v` is not `u`.
 * `DeterminedByPast.of_faster`, `futureDomain_subset_of_nested` [`prop:faster`]; `futureDomain_subset_of_leNested` is the second one
   with its hypothesis on curves proved.
 * `isCauchySurface_of_leNested`, `globallyHyperbolic_of_leNested` [`thm:two`, (2)]. Part (1) is `LeNested.isCausal`,
@@ -352,24 +354,18 @@ theorem exists_causalCurveIn_of_antitone_on (hC : C.CausallyArcConnected) {x : �
   exact CurveOn.restrict (hcurve n) (by linarith) hb le_rfl fun t ht =>
     (hcurve n).mem t ⟨by linarith [ht.1], ht.2.trans hb⟩
 
-/-- **The domain of dependence is determined** (`thm:determination`). Let `M` be Hausdorff with a countable basis, and
-causally arc-connected. Let `u` be determined by the past, `S` closed, and `v` a solution equal to `u` near `S`. Then `v = u`
-near each point of `D⁺(S)`. That `≤` is locally closed is not used, nor that `u` is a solution. -/
-theorem DeterminedByPast.eventuallyEq_of_mem_futureDomain [T2Space M] [SecondCountableTopology M]
-    (hC : C.CausallyArcConnected) {u v : M → B} (hu : C.DeterminedByPast E u) (hS : IsClosed S) (hv : E.IsSolution v)
-    (huv : ∀ x ∈ S, v =ᶠ[𝓝 x] u) {p : M} (hp : p ∈ C.futureDomain ⊤ S) : v =ᶠ[𝓝 p] u := by
-  by_contra hbad
-  set M' : Opens M := ⟨Sᶜ, hS.isOpen_compl⟩ with hM'
-  have hmem : ∀ {x : M}, ¬ (v =ᶠ[𝓝 x] u) → x ∈ M' := fun h hx => h (huv _ hx)
-  set P : Set M := {z | C.le M' z p ∧ ¬ (v =ᶠ[𝓝 z] u)} with hP
-  have hpP : p ∈ P := ⟨C.le_refl (hmem hbad), hbad⟩
-  have hseq : ∀ y : ℕ → M, (∀ n, y n ∈ P) → (∀ n, y (n + 1) = y n ∨ C.le M' (y (n + 1)) (y n)) →
-      ∃ l ∈ P, Tendsto y atTop (𝓝 l) ∧ ∀ n, l = y n ∨ C.le M' l (y n) := by
+/-- **The first point**: a closed set `B`, in an open set `V` which does not meet `S`, has a first point for `≤_V` before each of its points
+which is in `D⁺(S)`. -/
+theorem exists_first_of_mem_futureDomain [T2Space M] [SecondCountableTopology M] (hC : C.CausallyArcConnected) {V : Opens M}
+    (hVS : ∀ x ∈ V, x ∉ S) {B : Set M} (hB : IsClosed B) (hBV : B ⊆ V) {p : M} (hp : p ∈ C.futureDomain ⊤ S) (hpB : p ∈ B) :
+    ∃ w ∈ B, C.le V w p ∧ ∀ y ∈ B, C.le V y w → y = w := by
+  set P : Set M := {z | C.le V z p ∧ z ∈ B} with hP
+  have hpP : p ∈ P := ⟨C.le_refl (hBV hpB), hpB⟩
+  have hseq : ∀ y : ℕ → M, (∀ n, y n ∈ P) → (∀ n, y (n + 1) = y n ∨ C.le V (y (n + 1)) (y n)) →
+      ∃ l ∈ P, Tendsto y atTop (𝓝 l) ∧ ∀ n, l = y n ∨ C.le V l (y n) := by
     intro y hyP hy
-    -- a decreasing sequence of points which are not good converges to such a point
-    have hy' : ∀ n, C.le M' (y (n + 1)) (y n) := fun n => (hy n).elim
-      (fun h => h ▸ C.le_refl (hmem (hyP _).2)) id
-    obtain ⟨c, hc, hcn⟩ := exists_causalCurveIn_of_antitone_on (W := M') hC
+    have hy' : ∀ n, C.le V (y (n + 1)) (y n) := fun n => (hy n).elim (fun h => h ▸ C.le_refl (hBV (hyP _).2)) id
+    obtain ⟨c, hc, hcn⟩ := exists_causalCurveIn_of_antitone_on (W := V) hC
       (x := fun n => Nat.casesOn n p y) (fun n => by
         cases n with
         | zero => exact (hyP 0).1
@@ -381,7 +377,7 @@ theorem DeterminedByPast.eventuallyEq_of_mem_futureDomain [T2Space M] [SecondCou
     have hext : C.PastExtensible ⊤ (Iic 0) c := by
       by_contra h
       obtain ⟨_, ⟨t, ht, rfl⟩, hS'⟩ := hp.2 (Iic 0) c 0 ⟨hcT, h⟩ isGreatest_Iic hcp
-      exact hc.mem ht hS'
+      exact hVS _ (hc.mem ht) hS'
     obtain ⟨x, -, hx⟩ := hext.exists_first ⟨0, mem_Iic.2 le_rfl⟩
     have hneg : ∀ n : ℕ, -((n + 1 : ℕ) : ℝ) ≤ 0 := fun n => neg_nonpos.2 (Nat.cast_nonneg _)
     have hlim : Tendsto y atTop (𝓝 x) := fun O hO => by
@@ -392,31 +388,40 @@ theorem DeterminedByPast.eventuallyEq_of_mem_futureDomain [T2Space M] [SecondCou
       have h2 := C.le_mem_right (ht _ (hneg n) (by push_cast; linarith))
       rw [hcy] at h2
       exact show y n ∈ O from interior_subset h2
-    have hxbad : ¬ (v =ᶠ[𝓝 x] u) := fun h => by
-      obtain ⟨n, hn⟩ := (hlim.eventually h.eventually_nhds).exists
-      exact (hyP n).2 hn
-    obtain ⟨t, ht0, ht⟩ := hx M' le_top (hmem hxbad)
-    have hxy : ∀ n, C.le M' x (y n) := fun n => by
+    have hxB : x ∈ B := hB.mem_of_tendsto hlim (Eventually.of_forall fun n => (hyP n).2)
+    obtain ⟨t, ht0, ht⟩ := hx V le_top (hBV hxB)
+    have hxy : ∀ n, C.le V x (y n) := fun n => by
       have h1 : min t (-((n + 1 : ℕ) : ℝ)) ∈ Iic (0 : ℝ) := mem_Iic.2 ((min_le_left _ _).trans (mem_Iic.1 ht0))
       have h2 := hc.le_of_le h1 (hneg n) (min_le_right _ _)
       rw [hcy] at h2
       exact C.le_trans (ht _ h1 (min_le_left _ _)) h2
-    exact ⟨x, ⟨C.le_trans (hxy 0) (hyP 0).1, hxbad⟩, hlim, fun n => Or.inr (hxy n)⟩
-  obtain ⟨w, hwP, -, hmin⟩ := exists_minimal_of_seq (r := fun a b => a = b ∨ C.le M' a b) (P := P)
+    exact ⟨x, ⟨C.le_trans (hxy 0) (hyP 0).1, hxB⟩, hlim, fun n => Or.inr (hxy n)⟩
+  obtain ⟨w, hwP, -, hmin⟩ := exists_minimal_of_seq (r := fun a b => a = b ∨ C.le V a b) (P := P)
     (fun _ => Or.inl rfl) (by
       rintro a b d (rfl | h1) (rfl | h2)
       · exact Or.inl rfl
       · exact Or.inr h2
       · exact Or.inr h1
       · exact Or.inr (C.le_trans h1 h2)) hseq hpP
-  -- a minimal point which is not good
-  obtain ⟨U, hwU, hUM, hU⟩ := hu w M' (M'.isOpen.mem_nhds (hmem hwP.2))
-  refine hwP.2 ?_
+  exact ⟨w, hwP.2, hwP.1, fun y hy hyw => hmin y ⟨C.le_trans hyw hwP.1, hy⟩ (Or.inr hyw)⟩
+
+/-- **The domain of dependence is determined** (`thm:determination`). Let `M` be Hausdorff with a countable basis, and
+causally arc-connected. Let `u` be determined by the past, `S` closed, and `v` a solution equal to `u` near `S`. Then `v = u`
+near each point of `D⁺(S)`. That `≤` is locally closed is not used, nor that `u` is a solution. -/
+theorem DeterminedByPast.eventuallyEq_of_mem_futureDomain [T2Space M] [SecondCountableTopology M]
+    (hC : C.CausallyArcConnected) {u v : M → B} (hu : C.DeterminedByPast E u) (hS : IsClosed S) (hv : E.IsSolution v)
+    (huv : ∀ x ∈ S, v =ᶠ[𝓝 x] u) {p : M} (hp : p ∈ C.futureDomain ⊤ S) : v =ᶠ[𝓝 p] u := by
+  by_contra hbad
+  set M' : Opens M := ⟨Sᶜ, hS.isOpen_compl⟩
+  have hop : IsOpen {w | v =ᶠ[𝓝 w] u} := isOpen_setOf_eventually_nhds
+  obtain ⟨w, hwB, hwp, hmin⟩ := exists_first_of_mem_futureDomain hC (V := M') (S := S) (fun _ h => h)
+    (B := {w | v =ᶠ[𝓝 w] u}ᶜ) hop.isClosed_compl (fun w hw hwS => hw (huv w hwS)) hp hbad
+  obtain ⟨U, hwU, hUM, hU⟩ := hu w M' (M'.isOpen.mem_nhds (C.le_mem_left hwp))
+  refine hwB ?_
   have h1 := hU (fun x : U => v x) (hv.restrict U) fun y hy hne => by
-    have hle : C.le M' y w := C.le_mono hUM hy
     have hgood : v =ᶠ[𝓝 y] u := by
       by_contra h
-      exact hne (hmin y ⟨C.le_trans hle hwP.1, h⟩ (Or.inr hle))
+      exact hne (hmin y h (C.le_mono hUM hy))
     filter_upwards [hgood] with z hz _ using hz
   filter_upwards [h1, U.isOpen.mem_nhds hwU] with z hz hzU using hz hzU
 

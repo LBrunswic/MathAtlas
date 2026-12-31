@@ -11,6 +11,7 @@ import Causal.Generated
 import Causal.LadderLocal
 import Causal.NestedCausalities
 import Causal.Properties
+import Causal.StablyCausal
 import Causal.TimelikeHomotopy
 
 /-!
@@ -20,11 +21,11 @@ For `C` a causality on a topological space, `causal_ladder` with the rules of
 `Causal.Ladder.Rules` and of `Causal.Ladder.Dual` (generated with this file from the `dual` keys
 of `programme/ladder.toml` by `python3 tools/ladder.py emit-lean`) closes a goal about `C.dual`
 from hypotheses about `C`, and conversely. `Derived`: every single-property pair
-`P(C) ⊢ Q(C.dual)` and `P(C.dual) ⊢ Q(C)` of the closure of the rules on a bare space (120
+`P(C) ⊢ Q(C.dual)` and `P(C.dual) ⊢ Q(C)` of the closure of the rules on a bare space (126
 examples), each conjunctive rule used on `C.dual` with its two-sided premises given on `C` (7),
 each introduction of a two-sided node from a one-sided one and its past form, of `C` and of
 `C.dual` (6), and each pair node both ways (6). `Not derived`: the pairs across time reversal
-that a counterexample of the ladder, or its time reversal, refutes (561 examples: every
+that a counterexample of the ladder, or its time reversal, refutes (610 examples: every
 `P(C) ⇏ Q(C.dual)`, and every `P(C.dual) ⇏ Q(C)` with a one-sided end). A refuted pair stays
 underived however the ladder grows; a derived one goes with a withdrawn rule, and emit-lean
 writes this file again. The first command fails if a model module is imported, directly or
@@ -202,6 +203,18 @@ example (_h0 : Causal.Causality.HasTimeFunction C.dual) : Causal.Precausality.Ab
 example (_h0 : Causal.Causality.HasTimeFunction C.dual) : Causal.Causality.HasTimeFunction C := by causal_ladder
 -- time_function(C.dual) ⇒ curves_extend(C)
 example (_h0 : Causal.Causality.HasTimeFunction C.dual) : Causal.Causality.CurvesExtend C := by causal_ladder
+-- stably_causal(C) ⇒ is_causal(C.dual)
+example (_h0 : Causal.Causality.StablyCausal C) : Causal.Causality.IsCausal C.dual := by causal_ladder
+-- stably_causal(C) ⇒ absolutely_minimal(C.dual)
+example (_h0 : Causal.Causality.StablyCausal C) : Causal.Precausality.AbsolutelyMinimal C.dual.toPrecausality := by causal_ladder
+-- stably_causal(C) ⇒ stably_causal(C.dual)
+example (_h0 : Causal.Causality.StablyCausal C) : Causal.Causality.StablyCausal C.dual := by causal_ladder
+-- stably_causal(C.dual) ⇒ is_causal(C)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : Causal.Causality.IsCausal C := by causal_ladder
+-- stably_causal(C.dual) ⇒ absolutely_minimal(C)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : Causal.Precausality.AbsolutelyMinimal C.toPrecausality := by causal_ladder
+-- stably_causal(C.dual) ⇒ stably_causal(C)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : Causal.Causality.StablyCausal C := by causal_ladder
 -- curves_extend(C) ⇒ absolutely_minimal(C.dual)
 example (_h0 : Causal.Causality.CurvesExtend C) : Causal.Precausality.AbsolutelyMinimal C.dual.toPrecausality := by causal_ladder
 -- curves_extend(C) ⇒ curves_extend(C.dual)
@@ -396,6 +409,10 @@ example (_h0 : Causal.Causality.IsCausal C) : True := by
 example (_h0 : Causal.Causality.IsCausal C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- is_causal(C) ⇏ stably_causal(C.dual) (refuted: Causal.galileoCurve_separates_stablyCausal)
+example (_h0 : Causal.Causality.IsCausal C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- is_causal(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.IsCausal C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -484,6 +501,10 @@ example (_h0 : Causal.Causality.StronglyCausal C) : True := by
 example (_h0 : Causal.Causality.StronglyCausal C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- strongly_causal(C) ⇏ stably_causal(C.dual) (refuted: Causal.fork_separates_stablyCausal)
+example (_h0 : Causal.Causality.StronglyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- strongly_causal(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.StronglyCausal C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -564,6 +585,10 @@ example (_h0 : Causal.Causality.StronglyCausalOpen C) : True := by
 example (_h0 : Causal.Causality.StronglyCausalOpen C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- strongly_causal_open(C) ⇏ stably_causal(C.dual) (refuted: Causal.fork_separates_stablyCausal)
+example (_h0 : Causal.Causality.StronglyCausalOpen C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- strongly_causal_open(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.StronglyCausalOpen C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -643,6 +668,10 @@ example (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
 -- globally_hyperbolic(C) ⇏ time_function(C.dual) (refuted: Causal.fork_separates)
 example (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- globally_hyperbolic(C) ⇏ stably_causal(C.dual) (refuted: Causal.fork_separates_stablyCausal)
+example (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- globally_hyperbolic(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.GloballyHyperbolic C) : True := by
@@ -736,6 +765,10 @@ example (_h0 : Causal.Causality.CausallyCompact C) : True := by
 example (_h0 : Causal.Causality.CausallyCompact C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- causally_compact(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_zero_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyCompact C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- causally_compact(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CausallyCompact C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -828,6 +861,10 @@ example (_h0 : Causal.Causality.PushUp C) : True := by
 example (_h0 : Causal.Causality.PushUp C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- push_up(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.PushUp C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- push_up(C) ⇏ locally_causally_open_future(C.dual) (refuted: Causal.rationalLine_separates, time-reversed)
 example (_h0 : Causal.Causality.PushUp C) : True := by
   fail_if_success have : Causal.Causality.LocallyCausallyOpenFuture C.dual := by causal_ladder
@@ -912,6 +949,10 @@ example (_h0 : Causal.Causality.CausallyOpen C) : True := by
 example (_h0 : Causal.Causality.CausallyOpen C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- causally_open(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyOpen C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- causally_open(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CausallyOpen C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -991,6 +1032,10 @@ example (_h0 : Causal.Causality.CausallyOpenFuture C) : True := by
 -- causally_open_future(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.CausallyOpenFuture C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- causally_open_future(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyOpenFuture C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- causally_open_future(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CausallyOpenFuture C) : True := by
@@ -1076,6 +1121,10 @@ example (_h0 : Causal.Causality.CausallyOpenFuture C.dual) : True := by
 example (_h0 : Causal.Causality.CausallyOpenFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C := by causal_ladder
   trivial
+-- causally_open_future(C.dual) ⇏ stably_causal(C) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyOpenFuture C.dual) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C := by causal_ladder
+  trivial
 -- causally_open_future(C.dual) ⇏ locally_push_up(C) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CausallyOpenFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C := by causal_ladder
@@ -1159,6 +1208,10 @@ example (_h0 : Causal.Precausality.AbsolutelyMinimal C.toPrecausality) : True :=
 -- absolutely_minimal(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Precausality.AbsolutelyMinimal C.toPrecausality) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- absolutely_minimal(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Precausality.AbsolutelyMinimal C.toPrecausality) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- absolutely_minimal(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Precausality.AbsolutelyMinimal C.toPrecausality) : True := by
@@ -1252,6 +1305,10 @@ example (_h0 : Causal.Causality.CausallyArcConnected C) : True := by
 example (_h0 : Causal.Causality.CausallyArcConnected C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- causally_arc_connected(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyArcConnected C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- causally_arc_connected(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CausallyArcConnected C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -1339,6 +1396,10 @@ example (_h0 : Causal.Causality.CausallyPlain C) : True := by
 -- causally_plain(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.CausallyPlain C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- causally_plain(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CausallyPlain C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- causally_plain(C) ⇏ locally_causally_open_future(C.dual) (refuted: Causal.notchedCausality_separates_hasChronalNeighbour)
 example (_h0 : Causal.Causality.CausallyPlain C) : True := by
@@ -1428,6 +1489,10 @@ example (_h0 : Causal.Causality.Tarentin C) : True := by
 example (_h0 : Causal.Causality.Tarentin C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- tarentin(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.Tarentin C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- tarentin(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.Tarentin C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -1516,6 +1581,10 @@ example (_h0 : Causal.Causality.HasTimeFunction C) : True := by
 example (_h0 : Causal.Causality.HasTimeFunction C) : True := by
   fail_if_success have : Causal.Causality.Tarentin C.dual := by causal_ladder
   trivial
+-- time_function(C) ⇏ stably_causal(C.dual) (refuted: Causal.galileoCurve_separates_stablyCausal)
+example (_h0 : Causal.Causality.HasTimeFunction C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- time_function(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.HasTimeFunction C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -1562,6 +1631,98 @@ example (_h0 : Causal.Causality.HasTimeFunction C.dual) : True := by
   trivial
 -- time_function(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.isolatedLine_separates)
 example (_h0 : Causal.Causality.HasTimeFunction C.dual) : True := by
+  fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ strongly_causal(C.dual) (refuted: Causal.loopFan_separates_stablyCausal)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausal C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ strongly_causal_open(C.dual) (refuted: Causal.loopFan_separates_stablyCausal)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StronglyCausalOpen C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ globally_hyperbolic(C.dual) (refuted: Causal.halfPlane_separates_stablyCausal)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.GloballyHyperbolic C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ causally_compact(C.dual) (refuted: Causal.halfPlane_separates_stablyCausal)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.CausallyCompact C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.PushUp C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ causally_open(C.dual) (refuted: Causal.bubblePair_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.CausallyOpen C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ causally_open_future(C.dual) (refuted: Causal.bubblePair_separates, time-reversed)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.CausallyOpenFuture C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ causally_arc_connected(C.dual) (refuted: Causal.puncturedChronology_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.CausallyArcConnected C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ causally_plain(C.dual) (refuted: Causal.lightlikeLine_not_causallyPlain)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.CausallyPlain C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ tarentin(C.dual) (refuted: Causal.spacelikeLine_separates_stablyCausal)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.Tarentin C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ time_function(C.dual) (refuted: Causal.clockless_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ locally_causally_open_future(C.dual) (refuted: Causal.bubblePair_separates, time-reversed)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.LocallyCausallyOpenFuture C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ locally_causally_open(C.dual) (refuted: Causal.bubblePair_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.LocallyCausallyOpen C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ chronal_neighbours(C.dual) (refuted: Causal.lightlikeLine_separates_Z)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.ChronalNeighbours C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ has_chronal_neighbour(C.dual) (refuted: Causal.lightlikeLine_separates_hasChronalNeighbour)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.HasChronalNeighbourEverywhere C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ future_one_connected(C.dual) (refuted: Causal.Flat.spaceCylinder_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.FutureOneConnected C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ locally_strongly_causal(C.dual) (refuted: Causal.stableFan_separates)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.LocallyStronglyCausal C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ strongly_tarentin_future(C.dual) (refuted: Causal.lightlikeLine_separates_hasChronalNeighbour)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StronglyTarentinFuture C.dual := by causal_ladder
+  trivial
+-- stably_causal(C) ⇏ no_null_cut(C.dual) (refuted: Causal.cylinder_separates_noNullCut)
+example (_h0 : Causal.Causality.StablyCausal C) : True := by
+  fail_if_success have : Causal.Causality.NoNullCut C.dual := by causal_ladder
+  trivial
+-- stably_causal(C.dual) ⇏ causally_open_future(C) (refuted: Causal.bubblePair_separates)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : True := by
+  fail_if_success have : Causal.Causality.CausallyOpenFuture C := by causal_ladder
+  trivial
+-- stably_causal(C.dual) ⇏ locally_causally_open_future(C) (refuted: Causal.bubblePair_separates)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : True := by
+  fail_if_success have : Causal.Causality.LocallyCausallyOpenFuture C := by causal_ladder
+  trivial
+-- stably_causal(C.dual) ⇏ strongly_tarentin_future(C) (refuted: Causal.lightlikeLine_separates_hasChronalNeighbour)
+example (_h0 : Causal.Causality.StablyCausal C.dual) : True := by
   fail_if_success have : Causal.Causality.StronglyTarentinFuture C := by causal_ladder
   trivial
 -- curves_extend(C) ⇏ is_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
@@ -1611,6 +1772,10 @@ example (_h0 : Causal.Causality.CurvesExtend C) : True := by
 -- curves_extend(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.CurvesExtend C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- curves_extend(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.CurvesExtend C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- curves_extend(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.CurvesExtend C) : True := by
@@ -1708,6 +1873,10 @@ example (_h0 : Causal.Causality.LocallyPushUp C) : True := by
 example (_h0 : Causal.Causality.LocallyPushUp C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- locally_push_up(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.LocallyPushUp C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- locally_push_up(C) ⇏ locally_causally_open_future(C.dual) (refuted: Causal.rationalLine_separates, time-reversed)
 example (_h0 : Causal.Causality.LocallyPushUp C) : True := by
   fail_if_success have : Causal.Causality.LocallyCausallyOpenFuture C.dual := by causal_ladder
@@ -1800,6 +1969,10 @@ example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C) : True := by
 example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- locally_causally_open_future(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- locally_causally_open_future(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -1884,6 +2057,10 @@ example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C.dual) : True := by
 example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C := by causal_ladder
   trivial
+-- locally_causally_open_future(C.dual) ⇏ stably_causal(C) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C.dual) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C := by causal_ladder
+  trivial
 -- locally_causally_open_future(C.dual) ⇏ locally_push_up(C) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.LocallyCausallyOpenFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C := by causal_ladder
@@ -1960,6 +2137,10 @@ example (_h0 : Causal.Causality.LocallyCausallyOpen C) : True := by
 example (_h0 : Causal.Causality.LocallyCausallyOpen C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- locally_causally_open(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.LocallyCausallyOpen C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- locally_causally_open(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.LocallyCausallyOpen C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -2035,6 +2216,10 @@ example (_h0 : Causal.Causality.ChronalNeighbours C) : True := by
 -- chronal_neighbours(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.ChronalNeighbours C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- chronal_neighbours(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.ChronalNeighbours C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- chronal_neighbours(C) ⇏ locally_push_up(C.dual) (refuted: Causal.chronalMembrane_separates)
 example (_h0 : Causal.Causality.ChronalNeighbours C) : True := by
@@ -2115,6 +2300,10 @@ example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
 -- has_chronal_neighbour(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- has_chronal_neighbour(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- has_chronal_neighbour(C) ⇏ locally_push_up(C.dual) (refuted: Causal.chronalMembrane_separates)
 example (_h0 : Causal.Causality.HasChronalNeighbourEverywhere C) : True := by
@@ -2208,6 +2397,10 @@ example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- future_one_connected(C) ⇏ stably_causal(C.dual) (refuted: Causal.symmRationalLine_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- future_one_connected(C) ⇏ locally_push_up(C.dual) (refuted: Causal.rationalJumpPlane_separates_futureOneConnected)
 example (_h0 : Causal.Causality.FutureOneConnected C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -2299,6 +2492,10 @@ example (_h0 : Causal.Causality.LocallyStronglyCausal C) : True := by
 -- locally_strongly_causal(C) ⇏ time_function(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
 example (_h0 : Causal.Causality.LocallyStronglyCausal C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- locally_strongly_causal(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.LocallyStronglyCausal C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- locally_strongly_causal(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_pushUp)
 example (_h0 : Causal.Causality.LocallyStronglyCausal C) : True := by
@@ -2392,6 +2589,10 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
   trivial
+-- strongly_tarentin_future(C) ⇏ stably_causal(C.dual) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
+  trivial
 -- strongly_tarentin_future(C) ⇏ locally_push_up(C.dual) (refuted: Causal.chronalMembrane_separates)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C.dual := by causal_ladder
@@ -2472,6 +2673,10 @@ example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C := by causal_ladder
   trivial
+-- strongly_tarentin_future(C.dual) ⇏ stably_causal(C) (refuted: Causal.Flat.timeCylinder_separates_locallyStronglyCausal)
+example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C := by causal_ladder
+  trivial
 -- strongly_tarentin_future(C.dual) ⇏ locally_push_up(C) (refuted: Causal.chronalMembrane_separates)
 example (_h0 : Causal.Causality.StronglyTarentinFuture C.dual) : True := by
   fail_if_success have : Causal.Causality.LocallyPushUp C := by causal_ladder
@@ -2551,6 +2756,10 @@ example (_h0 : Causal.Causality.NoNullCut C) : True := by
 -- no_null_cut(C) ⇏ time_function(C.dual) (refuted: Causal.symmRationalLine_separates_noNullCut)
 example (_h0 : Causal.Causality.NoNullCut C) : True := by
   fail_if_success have : Causal.Causality.HasTimeFunction C.dual := by causal_ladder
+  trivial
+-- no_null_cut(C) ⇏ stably_causal(C.dual) (refuted: Causal.symmRationalLine_separates_noNullCut)
+example (_h0 : Causal.Causality.NoNullCut C) : True := by
+  fail_if_success have : Causal.Causality.StablyCausal C.dual := by causal_ladder
   trivial
 -- no_null_cut(C) ⇏ locally_push_up(C.dual) (refuted: Causal.halfChronoLine_separates_noNullCut)
 example (_h0 : Causal.Causality.NoNullCut C) : True := by

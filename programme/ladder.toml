@@ -1386,6 +1386,11 @@ label = "def:causal_arc_connectedness"
 what = "in every open U, p ≤_U q (resp. p ≪_U q) iff a causal (resp. chronal) curve in U joins p to q"
 dual = "Causal.Causality.dual_causallyArcConnectedOn"
 
+# Layer 3, no entry (the witnesses are in lean-lorentz; T-lor-osgood-bubble): a continuous Lorentzian metric whose modulus along
+# one timelike direction satisfies Osgood's condition ∫₀ ds/ω = ∞, near each point, has push_up and causally_plain, for the locally
+# Lipschitz causal curves (Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood, ..._causallyPlain_of_osgood) and for the
+# piecewise C¹ ones. For each modulus without it a metric on ℝ² has neither (Lorentz.OsgoodBubble.not_pushUp, not_causallyPlain).
+# No pair of the ladder moves.
 [[property]]
 id = "causally_plain"
 lean = "Causal.Causality.CausallyPlain"
@@ -1415,6 +1420,14 @@ id = "time_function"
 lean = "Causal.Causality.HasTimeFunction"
 what = "there is a continuous T : M → ℝ with T x < T y whenever x ≤_M y and x ≠ y (Sbierski Lemma 3.3's hypothesis; not ETT's defi:fonction_temps, which asks a morphism to the timelike line)"
 dual = "Causal.Causality.dual_hasTimeFunction"
+
+# Defined in Causal/StablyCausal.lean (ETT layer; T-lad-stably-causal). No ETT label. « The cones can be opened a little » said with no
+# cones: the relation of Sorkin and Woolgar. For smooth metrics the two agree (Minguzzi, arXiv 0809.1214); not in Lean.
+[[property]]
+id = "stably_causal"
+lean = "Causal.Causality.StablyCausal"
+what = "the smallest closed, reflexive and transitive relation which contains ≤_M (Causal.Causality.hull) is antisymmetric"
+dual = "Causal.Causality.dual_stablyCausal"
 
 # Defined in Causal/CauchyExtension.lean; no ETT label. Carried until 7923138 as a named model fact
 # (kb/0012: "the library does not prove it for topological spacetimes"), it is a theorem since
@@ -2611,6 +2624,31 @@ from = ["globally_hyperbolic", "tarentin"]
 to = "time_function"
 witness = "Causal.Causality.GloballyHyperbolic.hasTimeFunction"
 standing = ["T2", "second_countable"]
+status = "checked"
+
+# ---- stably_causal (T-lad-stably-causal). Read from the source, no build. The first takes no instance; the second goes through ≤_M closed
+# (prop:GH_Jferme); the third is Levin's theorem for the closed hull of ≤_M, with no measure and no curve. Its word locally_compact is
+# beyond the ambient and cannot be dropped: stably_causal → time_function is a [[fails]] on the ambient (Causal.clockless_separates). The converse
+# (Causal.Causality.HasTimeFunction.stablyCausal) and the arrow to strongly_causal ask « locally closed », which is no node: they are
+# consequences and no edges.
+[[implies]]
+from = ["stably_causal"]
+to = "is_causal"
+witness = "Causal.Causality.StablyCausal.isCausal"
+status = "checked"
+
+[[implies]]
+from = ["globally_hyperbolic", "tarentin"]
+to = "stably_causal"
+witness = "Causal.Causality.GloballyHyperbolic.stablyCausal"
+standing = ["T2"]
+status = "checked"
+
+[[implies]]
+from = ["stably_causal"]
+to = "time_function"
+witness = "Causal.Causality.StablyCausal.hasTimeFunction"
+standing = ["T2", "second_countable", "locally_compact"]
 status = "checked"
 
 # ---- implications of the pair sort (header): C and C' fixed.
@@ -5694,6 +5732,80 @@ witness = "Causal.CBG.injOn_of_injOn_cauchy"
 under = "time_function of the source M; the target N causal (is_causal, of N); M, N Hausdorff"
 status = "checked"
 
+# ---- the clock and stable causality (T-lad-stably-causal, 2026-12-31; Causal/StablyCausal.lean, ETT layer). Read from
+# the source, no build. Causal.Causality.StablyCausal: the smallest closed preorder which contains ≤_M (Causal.Causality.hull)
+# is antisymmetric: the node stably_causal.
+# In the first two, « locally closed » is no node and is written in `under`; the second asks more than the first (the limit is
+# related in U, not only in M). It cannot be dropped in the first: Galileo's spacetime in its curve form, on ℝ × ℝⁿ, is locally
+# compact and causally arc-connected with a strict clock, and is not strongly causal (Causal.galileoCurve_separates).
+[[consequence]]
+at = ["time_function", "causally_arc_connected"]
+statement = "a strict clock makes a locally closed M strongly causal (strongly_causal)"
+witness = "Causal.Causality.HasTimeFunction.stronglyCausal"
+under = "M locally closed, in words, no node: every point is in an open U such that a limit in U × U of pairs ≤_U is a pair ≤_M (Causal.Causality.LocalLimitsLe)"
+standing = ["T2", "locally_compact"]
+status = "checked"
+
+[[consequence]]
+at = ["time_function", "causally_arc_connected"]
+statement = "a strict clock makes a locally closed M stably causal (stably_causal)"
+witness = "Causal.Causality.HasTimeFunction.stablyCausal"
+under = "M locally closed, in words, no node: every point is in an open U such that a limit in U × U of pairs ≤_U is a pair ≤_U"
+standing = ["T2", "locally_compact"]
+status = "checked"
+
+# The direction stably causal ⇒ strict clock is Causal.Causality.StablyCausal.hasTimeFunction: the three instances of `standing`, and
+# neither arc-connectedness nor local closedness. No measure is taken: Levin's theorem is applied to the closed hull.
+[[consequence]]
+at = "causally_arc_connected"
+statement = "on a locally closed M, stably_causal ⟺ there is a strict clock (time_function); no measure"
+witness = "Causal.Causality.stablyCausal_iff_hasTimeFunction"
+under = "M locally closed, in words, no node: every point is in an open U such that a limit in U × U of pairs ≤_U is a pair ≤_U"
+standing = ["T2", "second_countable", "locally_compact"]
+status = "checked"
+
+[[consequence]]
+at = "is_causal"
+statement = "if ≤_M is closed in M × M, M is stably causal (stably_causal)"
+witness = "Causal.Causality.stablyCausal_of_isClosed_le"
+under = "≤_M closed in M × M"
+status = "checked"
+
+# ---- domination (T-lad-stably-causal, 2026-12-31; Causal/Dominating.lean, ETT layer; T-abs-dominating). Read from the source,
+# no build. Causal.Causality.Dominates C E u: the map u is determined by the past and by the future, for C and the equation E (a sheaf
+# of solutions, Causal.Equation). It has an equation and a map as parameters, so it is no node.
+# Nothing else of the recent results enters the ladder: Causal/TransportContinuous.lean and lean-lorentz's Lorentz/Dominating.lean
+# show that given causalities dominate given equations, and state no node; Osgood's condition is said at causally_plain.
+[[consequence]]
+at = "causally_arc_connected"
+statement = "if C dominates E at u, a solution v equal to u near each point of a closed S is equal to u near each point of D⁺(S) ∪ D⁻(S)"
+witness = "Causal.Causality.Dominates.eventuallyEq_of_mem_union"
+under = "C dominates the equation E at u (Causal.Causality.Dominates, no node); S closed; v a solution on M"
+standing = ["T2", "second_countable"]
+status = "checked"
+
+[[consequence]]
+at = "causally_arc_connected"
+statement = "if C dominates E at u, a solution v equal to u near each point of a closed Cauchy surface S is equal to u"
+witness = "Causal.Causality.IsCauchySurface.eq_of_dominates"
+under = "C dominates the equation E at u (Causal.Causality.Dominates, no node); S a closed Cauchy surface of C; v a solution on M"
+standing = ["T2", "second_countable"]
+status = "checked"
+
+[[consequence]]
+at = "le_nested"
+statement = "domination passes to the wider: if C dominates E at u, so does C'"
+witness = "Causal.Causality.Dominates.of_faster"
+under = "C dominates the equation E at u (Causal.Causality.Dominates, no node); u any map M → B"
+status = "checked"
+
+[[consequence]]
+at = "is_causal"
+statement = "if a causal C' dominates E at u, no causality which dominates E at u is nested in all of them: there is no slowest one"
+witness = "Causal.Causality.not_exists_slowest_of_isCausal"
+under = "is_causal of one causality C' which dominates E at u (Causal.Causality.Dominates, no node); a solution v on M which is not equal to u near some point"
+status = "checked"
+
 # ---- consequences at curves_extend. Since T-lad-record-curves-fact (2026-11-21) the node holds on
 # every T1, second countable space (the [[fact]] curves_extend), so on ETT's spacetimes each of these
 # holds from its other hypotheses alone: the curves_extend hypothesis (the `hext` of kb/0012, once a
@@ -8256,3 +8368,63 @@ note = "Geometry sort, Level B: every local model is rigid (Causal.CBG.eqOn_of_l
 # (an existential on ℝ, whose witness Causal.twoWayLine glues, stating no other node; the node's comment)
 # and Causal.timelikeLineTop, which does not glue (argued locally strongly causal, any bounded open
 # interval being strongly causal as a spacetime; not strongly causal and not absolutely minimal in Lean).
+
+# ---- stably_causal (T-lad-stably-causal; the witnesses, T-abs-stably-causal-separations, in Causal/Model/StablyCausal.lean): the 12 pairs
+# which were open are all refuted; the other pairs of the node are implied or refuted through the closure. Each witness states both halves.
+# In Galileo's spacetime (curve form) the closed hull is t ≤ t' (Causal.galileoCurve_hull_iff). Causal.stableFan and Causal.clockless are
+# not locally compact (Causal.stableFan_not_locallyCompactSpace, Causal.clockless_not_locallyCompactSpace): on a locally compact M
+# stably_causal gives time_function, the edge above.
+
+[[fails]]
+from = ["is_causal", "time_function"]
+to = "stably_causal"
+witness = "Causal.galileoCurve_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = ["strongly_causal", "strongly_causal_open", "globally_hyperbolic"]
+to = "stably_causal"
+witness = "Causal.fork_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "time_function"
+witness = "Causal.clockless_separates"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "strongly_causal"
+witness = "Causal.loopFan_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "strongly_causal_open"
+witness = "Causal.loopFan_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "locally_strongly_causal"
+witness = "Causal.stableFan_separates"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "tarentin"
+witness = "Causal.spacelikeLine_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "causally_compact"
+witness = "Causal.halfPlane_separates_stablyCausal"
+status = "checked"
+
+[[fails]]
+from = "stably_causal"
+to = "globally_hyperbolic"
+witness = "Causal.halfPlane_separates_stablyCausal"
+status = "checked"

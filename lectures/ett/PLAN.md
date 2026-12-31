@@ -37,7 +37,8 @@ On LeFloch: his paper with Ma on f(R) gravity is the one.
   « Stably causal » is then: this preorder is an order (for smooth metrics it is equivalent: Minguzzi, arXiv 0809.1214; for closed cone structures, arXiv 1709.06494).
 * *Then a strict clock exists with no measure*: Levin's theorem (a closed preorder on a locally compact space with a countable basis has a continuous strictly increasing function). So the clock
   of this rung needs neither curves nor admissible measures, and Geroch's theorem is the next rung (a *Cauchy* clock). Levin's theorem was already in our library (`Causal.Levin.exists_utility`); `Causal.StablyCausal`
-  has the rung, and: a strict clock ⟹ strongly causal, if the relation is locally closed. A strict clock ⟹ stably causal: false in general (Galileo's spacetime), true under the same hypotheses (`HasTimeFunction.stablyCausal`).
+  has the rung, and: a strict clock ⟹ strongly causal, if the relation is locally closed. A strict clock ⟹ stably causal: false in general (Galileo's spacetime, whose closed hull is t ≤ t': `Causal.galileoCurve_hull_iff`, `Causal.galileoCurve_not_stablyCausal`), true under the same hypotheses (`HasTimeFunction.stablyCausal`).
+  « Locally compact » is needed for the clock: `Causal.clockless_separates` is stably causal, metrizable with a countable basis, and has no strict clock (`ex:clockless`).
 
 ### Part II. Geometrical constructions
 | ch. | file | state |
@@ -63,7 +64,7 @@ Its theme, the opposite one: **ordinary points, difficult restart.** The points 
 « The causality of the equation is the slowest one which controls it » was proposed and given up: there may be no slowest one (du = 0, `ex:no-slowest`). Instead: the causalities which dominate the equation (`def:dominating`), and a faster causality determines less (`prop:faster`).
 
 ### What could come next
-(a) `thm:polyhedra` in Lean; (b) a maximal extension for a theory whose causality is not that of the light cones; (c) the ladder (`programme/ladder.toml`): a node « stably causal », and the arrows of `Causal.StablyCausal`.
+(a) `thm:polyhedra` in Lean; (b) a maximal extension for a theory whose causality is not that of the light cones; (c) the ladder (`programme/ladder.toml`): the node « stably causal » and its arrows are written; its separations are in `Causal.Model.StablyCausal`.
 
 ## Questions to the author, by chapter
 1: none left. 2: 200, 201. 3: 180, 136, 198. 4: 201. 6: 199, 205, 201. 7: 202 (the mark only), 209. 8: 225. 9: 207, 219. 11: 199 (two rows). 12: 210, 217. 13: 218. Waves: 161, 188, 194.

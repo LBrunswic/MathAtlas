@@ -96,6 +96,84 @@ So $D^+(S)$ is determined by the values of $u$ near $S$, in the sense of the lig
 In Galileo's spacetime (Example \ref{ex:galileo}), let $S=\{t=0\}$. A causal curve from $p$ towards the past may go to infinity in space before it reaches the time $0$: it is inextensible before its beginning, and does not meet $S$. So $D^+(S)=S$. This is what happens for the equation $\partial_tu=\partial_x^2u$: Tychonoff has given a solution of class $C^\infty$ on $\R^2$ which is $0$ for $t\leq0$, and is not $0$ for $t>0$ \cite{Tyc}. Something has come from infinity. To have uniqueness, one adds a condition at infinity, and this is not local.
 \end{illustration}
 
+\subsection{Up to gauge}\label{sec:gauge}
+
+Let $A$ be a one-form on $\R^{1+n}$, and $F=dA$ the electromagnetic field. For each function $\chi$ of class $C^\infty$, the potentials $A$ and $A+d\chi$ have the same field. With $\chi=0$ just before $p$, and not near $p$, we see that $A$ is not determined by the past. What can be determined is $A$ \emph{up to} such a change.
+
+\begin{structural}
+\begin{definition}[Changes of gauge]\label{def:gauge}\lean{Causal.GaugeAction, Causal.GaugeAction.IsEquiv}
+Let an equation on $M$ with values in $B$ be given, and let $G$ be a group. A \defn{gauge action} of $G$ on this equation is the data, for each open set $U$ of $M$, of a subgroup $\mathcal G(U)$ of the group of the maps $U\to G$, and of an action of the group $\mathcal G(U)$ on the set $\mathrm{Sol}(U)$, such that:
+\begin{assertions}
+\item the sets $\mathcal G(U)$ are an equation on $M$ with values in $G$ (Definition \ref{def:equation});
+\item for all open sets $V\subset U$, all $\chi\in\mathcal G(U)$ and all $u\in\mathrm{Sol}(U)$, we have $(\chi\cdot u)_{|V}=\chi_{|V}\cdot u_{|V}$.
+\end{assertions}
+Let $u$ and $v$ be solutions on open sets which contain the open set $V$. An \defn[equivalence of solutions]{equivalence} from $u$ to $v$ on $V$ is an element $\chi$ of $\mathcal G(V)$ such that $\chi\cdot u_{|V}=v_{|V}$.
+\end{definition}
+\begin{definition}[Determined up to gauge]\label{def:determined-gauge}\lean{Causal.GaugeAction.DeterminedByPast, Causal.GaugeAction.StabiliserDeterminedByPast}
+Let a gauge action on an equation on $M$ be given, and let $u\in\mathrm{Sol}(M)$.
+\begin{assertions}
+\item The solution $u$ is \defn[determined by the past!up to gauge]{determined by the past up to gauge} if every $p\in M$ and every neighbourhood $N$ of $p$ have an open set $U$ with $p\in U\subset N$ and the following property. Let $v\in\mathrm{Sol}(U)$, let $O\subset U$ be an open set which contains every $y\neq p$ with $y\leq_Up$, and let $\chi$ be an equivalence from $u$ to $v$ on $O$. Then there are an open set $N'$ with $p\in N'\subset U$ and an equivalence $\chi'$ from $u$ to $v$ on $N'$, such that every $y\neq p$ with $y\leq_{N'}p$ has a neighbourhood on which $\chi'=\chi$.
+\item The \emph{stabilisers of $u$ are determined by the past} if every $p\in M$ and every neighbourhood $N$ of $p$ have an open set $U$ with $p\in U\subset N$ and the following property. Let $\chi$ be an equivalence from $u$ to $u$ on $U$, such that every $y\neq p$ with $y\leq_Up$ has a neighbourhood on which $\chi=1$. Then $p$ has a neighbourhood on which $\chi=1$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Not reached again]\label{def:not-reached-again}\lean{Causal.Causality.NotReachedAgain}
+A subset $S$ of $M$ is \defn{not reached again} if every $s\in S$ is in an open set $U$ such that, for every $y$ in the closure of $D^+(S)\wo S$, the relation $y\leq_Us$ implies $y=s$.
+\end{definition}
+\begin{theorem}[Up to gauge]\label{thm:gauge}\lean{Causal.GaugeAction.DeterminedByPast.exists_equiv, Causal.GaugeAction.StabiliserDeterminedByPast.eventuallyEq, Causal.GaugeAction.DeterminedByPast.exists_equiv_of_isCauchySurface, Causal.Causality.IsCauchySurface.notReachedAgain}
+Let $M$ be locally compact and causally arc-connected, with $\leq$ locally closed (Definition \ref{def:locally-closed}). Let a gauge action on an equation on $M$ be given. Let $u\in\mathrm{Sol}(M)$ be determined by the past up to gauge, with stabilisers determined by the past, and let $v\in\mathrm{Sol}(M)$. Let $S$ be a closed subset of $M$ which is not reached again, and $\chi_0$ an equivalence from $u$ to $v$ on an open set which contains $S$.
+\begin{assertions}
+\item There is an equivalence $\chi$ from $u$ to $v$ on an open set which contains $D^+(S)$, such that every point of $S$ has a neighbourhood on which $\chi=\chi_0$.
+\item If $\chi'$ is another one, every point of $D^+(S)$ has a neighbourhood on which $\chi'=\chi$.
+\item Assume that $M$ has no time loop, that $S$ is a Cauchy surface with $J^+(S)$ and $J^-(S)$ closed, and that $u$ satisfies the same two hypotheses for the opposite causality. Then there is an equivalence from $u$ to $v$ on $M$, which is equal to $\chi_0$ on a neighbourhood of every point of $S$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+
+The difficulty is not to go one step further, but to keep \emph{one} equivalence on the way. The hypothesis on the stabilisers makes it unique, and the two others say that two pieces of it never meet with different values.
+
+\begin{proof} Let $M'=M\wo S$ and $D=D^+(S)$. We use two facts on the order.
+
+\emph{(a)} If $p\in D$ and $q\leq_{M'}p$, then $q\in D$: to a curve which ends at $q$ and is inextensible before its beginning, we add a curve of $M'$ from $q$ to $p$. It meets $S$, and not after $q$.
+
+\emph{(b)} Let $V\subset M'$ be open and let $F\subset V$ be closed in $M$. For every $p\in F\cap D$ there is $w\in F$ with $w\leq_Vp$, which has no other point of $F$ before it for $\leq_V$. We call it a \emph{first point} of $F$. The proof is that of Theorem \ref{thm:determination}, which is the case where $F$ is the set of the points which are not good.
+
+\emph{Uniqueness.} Let $\chi$ and $\chi'$ be equivalences from $u$ to $v$ on open sets $O$ and $O'$, equal near each point of $S$, and let $p\in D$ be such that $O\cap O'$ contains every $y\leq_{M'}p$. Then $\chi=\chi'$ near $p$. If not, let $w\leq_{M'}p$ be a first point of the closed set of the points near which they are not equal. Then $\chi'^{-1}\chi$ is an equivalence from $u$ to $u$ near $w$, and it is $1$ near each $y\neq w$ which is before $w$. So it is $1$ near $w$: a contradiction. This proves (2).
+
+\emph{The controlled points.} For an open set $O$ which contains $S$, let $Z_O$ be the set of the $p\in D$ such that $p\in S$ or every $y\leq_{M'}p$ is in $O$. \emph{It is open in $D$.} If not, a point $x\in Z_O$ is in the closure of $D\wo Z_O$. Let $U\subset O$ be a neighbourhood of $x$ with $\leq_U$ closed, and $W$ an open neighbourhood of $x$ whose closure is compact and contained in $U$. For $w\in D\wo Z_O$ near $x$, a causal curve of $M'$ goes from a point outside $O$ to $w$. Let $z$ be the last point of this curve on the boundary of $W$: we have $z\in D\wo Z_O$ and $z\leq_Uw$. When $w\to x$, the points $z$ have a cluster point $z'\neq x$ in the compact boundary of $W$, and $z'\leq_Ux$, since $\leq_U$ is closed. If $x\in S$, this is impossible for $U$ small, because $S$ is not reached again. So the closure of $D\wo Z_O$ does not meet $S$, and we can take for $x$ a first point of it, by (b): this is a contradiction too.
+
+\emph{Existence.} Let $Z$ be the union of the sets $Z_O$, for all the equivalences from $u$ to $v$ on an open set $O$ which contains $S$, equal to $\chi_0$ near each point of $S$. Each point of $Z$ has the germ of one of them, and only one, by uniqueness; and near a point of $Z_O$ all these germs are those of the equivalence on $O$, because $Z_O$ is open in $D$. As $M$ is metrizable, such a family of germs along $Z$ is given by one equivalence $\chi$ on an open set which contains $Z$: we take a locally finite closed refinement of the cover by the sets $O$, and we keep the points where all the equivalences whose closed set contains the point have the same germ.
+
+Assume that $Z\neq D$. As $Z$ is open in $D$ and contains $S$, the closure of $D\wo Z$ does not meet $S$, and has a first point $w$. Every $y\neq w$ with $y\leq_{M'}w$ is in $Z$. So there is an equivalence $\chi'$ from $u$ to $v$ near $w$, equal to $\chi$ near each $y\neq w$ which is just before $w$. It is equal to $\chi$ near each $q\in Z$ which is close to $w$. Indeed, let $W$ be a small neighbourhood of $w$ as above. The points of the boundary of $W$ which are before $w$ are good, that is, $\chi'=\chi$ near them; so those which are before $q$ are good, as $\leq_U$ is closed and the boundary is compact. If $q$ were not good, there would be before it a first point of $\overline W$ which is not good. It would be in $W$, and good by the hypothesis on the stabilisers. So $\chi$ and $\chi'$ give one equivalence on a neighbourhood of $Z\cup\{w\}$, which contains $S$ and every $y\leq_{M'}w$: hence $w\in Z$, a contradiction. This proves (1).
+
+(3) We have $D^+(S)=J^+(S)$ and $D^-(S)=J^-(S)$, and $S$ is not reached again: if $y\in J^+(S)$ and $y\leq s\in S$, there is $s'\in S$ with $s'\leq y\leq s$, so $s'=s$, since a Cauchy surface is acausal, and $y=s$. By (1), in the two directions, there are two equivalences. They are equal near each point of $S=J^+(S)\cap J^-(S)$, and $M=J^+(S)\cup J^-(S)$; we glue them as above.
+\end{proof}
+
+If $\mathcal G(U)=\{1\}$ for every $U$, Definition \ref{def:determined-gauge} (1) is Definition \ref{def:determined}. More generally, \emph{when the action is free, Theorem \ref{thm:gauge} (1) holds for every closed set $S$, without local compactness and without \enquote{locally closed}}: two equivalences are then equal where both are defined, and the proof of Theorem \ref{thm:determination} is enough. So the new hypotheses are the price of the stabilisers.
+
+\begin{proposition}[Potentials]\label{prop:potential}\lean{Causal.PotentialGauge.field_determinedByPast_iff, Causal.PotentialGauge.stabiliserDeterminedByPast, Causal.Causality.connectedBefore_of_isPreconnected, Causal.PotentialGauge.exists_gauge_of_futureDomain}
+Let $M=\R^d$ with a causality, let $F$ be a two-form on $M$, and let the functions $\chi$ of class $C^\infty$ act by $A\mapsto A+d\chi$ on the one-forms $A$ of class $C^\infty$ with $dA=F$. Assume that every $p\in M$ and every neighbourhood of $p$ have an open set $U$ with $p\in U$, contained in this neighbourhood, for which the set of the $y\neq p$ with $y\leq_Up$ is connected and not empty. Then every solution $A$ is determined by the past up to gauge, and its stabilisers are determined by the past.
+\end{proposition}
+\begin{proof} Let $A'=A+d\chi$ near the events $y\neq p$ which are before $p$ in $U$. In a ball around $p$, the form $A'-A$ is closed, so $A'-A=d\psi$, by the lemma of Poincaré. Then $\chi-\psi$ is locally constant near these events, for $U$ in the ball. They are a connected set: so it is a constant $k$, and $\chi'=\psi+k$ is suitable. An equivalence from $A$ to $A$ is a locally constant function; on a ball it is constant, and it is $1$, that is, the function $0$, if it is so near one event of the ball.
+\end{proof}
+
+A constant closed cone field whose fibre $C$ is not empty has this property, since $p-C$ is convex; a half-line is enough. For the potential itself, no such cone field is suitable. For Maxwell's equation $d{*}dA=0$, the field is not given; the same proof holds if the field of each solution is determined by the past, and in $\R\times\R$ it is, because it is locally constant.
+
+\begin{illustration}[Two slices]{The hypothesis \enquote{not reached again} is needed.}\label{ex:two-slices}\lean{Causal.PotentialGauge.not_exists_gauge_two_slices}
+On $\Mink1$, let $S=\{t=0\}\cup\{t=1\}$ and $A=A'=0$. Let $\chi_0=0$ near $\{t=0\}$ and $\chi_0=1$ near $\{t=1\}$. This is an equivalence from $A$ to $A'$ near $S$. An equivalence on a neighbourhood of $D^+(S)=\{t\geq0\}$ is locally constant, hence constant on this connected set: it cannot be equal to $\chi_0$ near $S$. The initial condition on the second slice repeats what the first one has already determined, with another choice of gauge.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!12] (-2.5,0) rectangle (2.5,1.9);
+\draw[line width=1.8pt] (-2.5,0)--(2.5,0) node[right]{$t=0$,\enspace $\chi_0=0$};
+\draw[line width=1.8pt] (-2.5,1.1)--(2.5,1.1) node[right]{$t=1$,\enspace $\chi_0=1$};
+\draw[-{Stealth}] (0,0.1)--(0,1); \node[right] at (0,0.55){$\chi=0$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[A circle to unroll]{Without the hypothesis on the stabilisers, to extend at each step is not enough.}\label{ex:unroll}\lean{Causal.PotentialGauge.not_exists_equiv_winding}
+On $\Mink1$, let $\mathcal G(U)$ be the set of the $\chi:U\to\R$ which are $0$ where $t<0$, $x\leq0$ or $x\geq1$, and whose restriction to $\{t\geq0\}$ is continuous. They act by $w\mapsto w+(\chi\bmod1)$ on the maps $w$ to $\R/\Z$ which are, near each point, the class of such a function. Let $u=0$, and let $v=x\bmod1$ for $t\geq0$ and $0<x<1$, and $v=0$ elsewhere: near $x=1$, it is the class of $x-1$. Then $u$ is determined by the past up to gauge, and $u=v$ near the Cauchy surface $\{t=-1\}$. But an equivalence on $\{t=1\}$ would be a continuous function of $x\in[0,1]$, equal to $x$ up to an integer, and $0$ at both ends. There is one near each event, and none on $D^+(S)$.
+\end{illustration}
+
 \subsection{When the causality depends on the solution}\label{sec:depends-on-solution}
 
 For a non-linear equation, the speed of a signal depends on the solution. Definition \ref{def:determined} is about \emph{one} solution $u$ and one causality, and so is Theorem \ref{thm:determination}. So they apply as they are: with the causality $\mathscr C_u$ of $u$, every other solution $v$ which is equal to $u$ near $S$ is equal to $u$ on the domain $D^+(S)$ of $\mathscr C_u$. But two solutions with the same initial condition have two causalities, two domains of definition, and two domains of dependence. To compare them is the subject of Chapter~\ref{ch:waves}. And when the unknown is a metric, which has light cones of its own, there are two causalities for one solution: this is Chapter~\ref{ch:two}.

@@ -53,14 +53,16 @@ checked_by = "lean"
 lean = '''Lorentz.osgood_tfae (the equivalence, for ω concave), Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood, Lorentz.TimeOrientation.coneCausality_causallyPlain_of_osgood, Lorentz.OsgoodBubble.isCausalBubble; for the locally Lipschitz causal curves and for the piecewise C^1 ones. Instances: Lorentz.rpowTime_causallyPlain_iff, Lorentz.logTime, Lorentz.rootTime_causallyPlain'''
 [[result]]
 id = "R6"
-statement = "Continuous functions constant along all the integral curves of a continuous causal vector field are dominated by the causality of the limits of time-like curves."
+statement = "The functions constant along all the integral curves of a continuous causal vector field, continuous or not, are dominated by the causality of the limits of time-like curves."
 argument = '''
-By continuity w(p) = 0. Let q_n → p with w(q_n) ≠ 0. The integral curves of V + εT which arrive at q_n, T time-like, are time-like. For ε → 0 a subsequence converges to an integral curve z_n of V, on which w = w(q_n). For n → ∞, a subsequence of z_n converges to a curve z which arrives at p; it is a limit of time-like curves. So w = 0 near z(−s), but w(z_n(−s)) = w(q_n) ≠ 0. Contradiction. By time reversal, the same holds for the future.
+Let w = v − u be the difference of two such functions, and let q_n → p with w(q_n) ≠ 0. The integral curves of V + εT which arrive at q_n, T time-like, are time-like, on an interval which depends neither on ε nor on n. For ε → 0 a subsequence converges to an integral curve z_n of V, on which w = w(q_n). For n → ∞, a subsequence of z_n converges to a curve z which arrives at p; it is a limit of time-like curves (take for each n one at a distance 1/n from z_n). The continuity of w is not used. So w = 0 near z(−s), but w(z_n(−s)) = w(q_n) ≠ 0. Contradiction. By time reversal, the same holds for the future.
 
-C_lim may be strictly slower than J: in [CG, Example 1.11] the axis {u = 0} is null, and each time-like curve crosses it at once. There 1_{u>0} is a discontinuous solution of the transport along the right null field, and C_lim fails for it.
+C_lim may be strictly slower than J: in [CG, Example 1.11] the axis {u = 0} is null, and the function G(u) − x, G' = |u|^{−l}, does not decrease along time-like curves, so along their limits; it decreases along the axis. A bubble is not enough for that: with max(u,0)^{1/2} in place of |u|^{1/2} there is the same bubble after 0, but the axis is the limit of the time-like curves (−ε + ε²s, s), and C_lim = J.
+
+In [CG, Example 1.11], 1_{u>0} is not constant along all the integral curves of the right null field, which may leave the axis. It is a solution only in the wider sense of distributions; for this class C_lim fails, and J fails too: the indicator of the bubble is a solution, 0 near each point before 0 for J, and not near 0. An equation for which J is needed: ∂_x v = 0 everywhere, ∂_u v = 0 off the axis.
 '''
-checked_by = "second reader"
-lean = '''for J, that is for the closed cones, and maps constant along all their causal curves: Causal.ConePair.dominatesEquation_invariants. For C_lim: no; within reach, short.'''
+checked_by = "lean"
+lean = '''Causal.ConePair.limCausality (the causality C_lim, for any closed and open cone field), Causal.ConePair.limCausality_dominatesEquation_transportAlong (V continuous, not 0, in the closure of the open cones; no continuity of the maps), Causal.ConePair.limCausality_dominatesEquation_transportAlong_of_isMatched (V in the closed cones), Causal.TimelikeLimits.limCausality_strictly_slower, Causal.TimelikeLimits.right_isSolution_iff, Causal.TimelikeLimits.offAxis_not_dominated, Causal.TimelikeLimits.flatOff_separates (the example, l = 1/2), Causal.TimelikeLimits.half_bubble, Causal.TimelikeLimits.half_axis (a bubble whose points, and those of the axis, are after 0 for C_lim). For J and the maps constant along all the causal curves of a closed cone field: Causal.ConePair.dominatesEquation_invariants. Not in Lean, read by a second reader: the solutions in the sense of distributions, and the equality C_lim = J for this second bubble.'''
 [[result]]
 id = "R7"
 statement = "`Equation' may mean a presheaf of sets for the theorem of determination, and a separated presheaf for the bridge."
@@ -345,7 +347,7 @@ equation = '''\partial_t u + f(t,x).\nabla u = 0, f : \R\times\R^n -> \R^n conti
 solutions = "C^1; more generally the functions constant along all the curves x' = f(t,x)"
 dominated_by = '''The half-line of (1,f). Its causal curves are all the curves of Peano, and several may arrive at p.'''
 not_dominated_by = '''For discontinuous solutions (locally of bounded variation, the product f D_x u being that of a continuous function and a measure): no t-increasing causality, for f(x) = |x|^b, 0 < b < 1, n = 1.'''
-slowest = '''open in general. If (1,f) is causal for a continuous metric, C_lim dominates the continuous functions constant along the curves too, in every dimension (R6).'''
+slowest = '''open in general. If (1,f) is causal for a continuous metric, C_lim dominates the functions constant along the curves too, continuous or not, in every dimension (R6).'''
 directions = "past and future"
 proof = "here"
 argument = '''The cone field is closed because f is continuous. A C^1 solution is constant along each Peano curve (chain rule). Let w = v - u be 0 near each y != p of the past of p in a small box U. Peano curves which end near p exist down to { t = t(p) - s }, and by Ascoli they converge to Peano curves which end at p: so for q near p, they reach the slice near the compact section of the past of p, where w = 0. As w is constant along them, w(q) = 0.
@@ -412,18 +414,18 @@ lesson = '''The causal side has a sharp threshold, Osgood (R5). In dimension 1+1
 id = "null-transport-bubble"
 name = '''Transport along a causal vector field of a continuous metric; the two null transports in dimension 1+1'''
 equation = '''V w = 0, V a continuous causal vector field of a continuous Lorentzian metric; for n = 1: (\partial_t + f_+\partial_x) w_+ = 0, (\partial_t + f_-\partial_x) w_- = 0, f_- < f_+ continuous'''
-solutions = '''w continuous, constant along all the integral curves of V; for n = 1 the pair (w_+,w_-), each constant along all the null curves of its family'''
+solutions = '''w constant along all the integral curves of V, continuous or not; for n = 1 the pair (w_+,w_-), each constant along all the null curves of its family'''
 dominated_by = '''The closed light cones; and also the slower causality C_lim, whose causal curves are the finite chains of uniform limits of time-like curves, in every dimension (R6).'''
-not_dominated_by = '''In the class of discontinuous solutions, C_lim fails in Chrusciel and Grant's example: the function 1_{u>0} is a solution.'''
-slowest = "open. C_lim is strictly slower than the closed cones when there is a causal bubble."
+not_dominated_by = '''In the wider class of the discontinuous solutions in the sense of distributions, neither C_lim nor the closed light cones dominate in Chrusciel and Grant's example: 1_{u>0} and the indicator of the bubble are solutions.'''
+slowest = "open. C_lim is strictly slower than the closed cones in the example of Chrusciel and Grant; it may be equal to them though there is a causal bubble (R6, Causal.TimelikeLimits.half_bubble)."
 directions = "past and future"
 proof = "here"
-argument = '''See R6. Bubble: for the metric -(du+(1-|u|^l)dx)^2 + dx^2, 0 < l < 1 [CG, Example 1.11], the axis u = 0 is a null curve, but near it the time-like curves cross it upwards at once; so the axis is not a limit of time-like curves, and it is not causal for C_lim. (There u + c x, c > 0 small, is a time function; x is the parameter of the null curves.)
+argument = '''See R6. Bubble: for the metric -(du+(1-|u|^l)dx)^2 + dx^2, 0 < l < 1 [CG, Example 1.11], the axis u = 0 is a null curve, and w = sgn(u)|u|^{1-l}/(1-l) - x does not decrease along the time-like curves, nor along their limits; it decreases along the axis, which is not causal for C_lim. (Near the axis, where |u|^l < 2 - c, the function u + c x, 0 < c < 2, increases along the causal curves; it does not everywhere: for |u|^l > 2 some causal vectors have u' < 0 and x' < 0. x is the parameter of the null curves.)
 For the wave equation of this metric in H^1, see question Q6: C_lim dominates too.
-Discontinuous solutions: the right-going null field is d_x + |u|^l d_u; it sends 1_{u>0} to |u|^l times the Dirac measure of { u = 0 }, that is 0. At a point p of the axis the past of p for C_lim is in { u < 0 }, p excepted; the function is 0 near it, and not near p.'''
-checked_by = "second reader"
-lean = '''the closed cones: by Causal.dominatesEquation_halfLine for each family. C_lim: no; within reach, short (Peano and Ascoli).'''
-lesson = "It answers « J or I? » in one case: for continuous solutions the smaller relation, close to I, is enough; for discontinuous ones J is needed. So the answer is in the class of solutions, not in the metric."
+Discontinuous solutions: the right-going null field is d_x + |u|^l d_u; it sends 1_{u>0} to |u|^l times the Dirac measure of { u = 0 }, that is 0. At a point p of the axis the past of p for C_lim is in { u < 0 } near the axis, p excepted; the function is 0 near it, and not near p. The indicator of the bubble { x > 0, 0 < u < ((1-l)x)^{1/(1-l)} } is a solution for the same reason, its other side being a null curve. It is 0 near each point before 0 for the closed cones, 0 excepted, and not near 0: so J fails too. Neither function is constant along all the integral curves of the field; for l = 1/2 those which are so on the whole plane are the constants.'''
+checked_by = "lean, but for the distributions: second reader"
+lean = '''C_lim and the closed cones: Causal.ConePair.limCausality_dominatesEquation_transportAlong, Causal.ConePair.dominatesEquation_transportAlong. The example, l = 1/2: Causal.TimelikeLimits.right_dominates, Causal.TimelikeLimits.limCausality_strictly_slower; with the maps constant along the integral curves which avoid the axis, in place of the distributions: Causal.TimelikeLimits.offAxis_not_dominated.'''
+lesson = "It answers « J or I? » in one case: for the functions constant along all the integral curves the smaller relation, close to I, is enough, without continuity; for the solutions in the sense of distributions J itself is not enough. So the answer is in the equation and its class of solutions, not in the metric."
 
 [[pde]]
 id = "cohen"
@@ -462,7 +464,7 @@ id = "maxwell"
 name = "Maxwell: the field and the potential"
 equation = '''dF = 0, d*F = 0; or d*dA = 0 with F = dA, on a Lorentzian manifold'''
 solutions = "smooth"
-dominated_by = "F: the light cones (and, in Minkowski space, the sideways cones). A: no closed cone field; nothing for which small balls tending to p can avoid the past of p. A with the condition d*A = 0: the light cones."
+dominated_by = "F: the light cones (and, in Minkowski space, the sideways cones). A: no closed cone field; nothing for which small balls tending to p can avoid the past of p. A up to A + dchi: the light cones too, since they are connected before each point and determine F. A with the condition d*A = 0: the light cones."
 not_dominated_by = "A: see above."
 slowest = "F: known, the light cone (plane waves in Minkowski space, R3)"
 directions = "past and future"
@@ -471,8 +473,8 @@ argument = '''F: the system is symmetric hyperbolic with constraints, and in Min
 A: let p, and closed balls B_k tending to p which do not meet the past of p in U. Let chi be smooth, with support in p and the union of the B_k, and dchi != 0 in each B_k (one chooses the sizes so that chi is smooth at p). A + dchi is a solution, equal to A near each y != p of the past, and not near p.
 With d*A = 0, A satisfies wave equations.'''
 checked_by = "second reader"
-lean = '''The field: SymmetricHyperbolic.maxwell_eventuallyEq (local uniqueness). The potential, at every solution of d*dA = 0 on R x R^n: Causal.PdeNegative.not_dominates_maxwell, for every closed cone field with regular fibres, and Causal.PdeNegative.not_dominates_maxwell_of_fst_lt, for every causality with t increasing; for dA = F, Causal.PdeNegative.not_dominates_field; for any equation invariant by gauge, Causal.PdeNegative.IsGaugeInvariant.not_determined_of_cone.'''
-lesson = "The unknown must be what the equation determines. If it is « a potential up to gauge », it is a groupoid on each open set and not a set: this is the model for metrics up to isometry."
+lean = '''The field: SymmetricHyperbolic.maxwell_eventuallyEq (local uniqueness). The potential, at every solution of d*dA = 0 on R x R^n: Causal.PdeNegative.not_dominates_maxwell, for every closed cone field with regular fibres, and Causal.PdeNegative.not_dominates_maxwell_of_fst_lt, for every causality with t increasing; for dA = F, Causal.PdeNegative.not_dominates_field; for any equation invariant by gauge, Causal.PdeNegative.IsGaugeInvariant.not_determined_of_cone. The potential up to gauge: for dA = F, Causal.PotentialGauge.field_determinedByPast_iff (if and only if the causality is connected before each point); an equivalence near S extends to D+(S): Causal.PotentialGauge.exists_gauge_of_futureDomain; for d*dA = 0 on R x R, Causal.PotentialGauge.maxwell_one_exists_gauge, and on R x R^n Causal.PotentialGauge.maxwell_exists_gauge, where « the field is determined by the past » is a hypothesis.'''
+lesson = "The unknown must be what the equation determines. If it is « a potential up to gauge », the equivalences between two solutions form a sheaf, and one of them extends from S to D+(S) if the stabilisers are determined by the past and S is not reached again (Q7). For metrics up to isometry the changes of gauge are not maps to a group, and this theorem does not apply."
 
 [[pde]]
 id = "einstein"
@@ -488,7 +490,7 @@ argument = '''Failure: Section sec:which of the course, with a diffeomorphism su
 A stack of solutions is studied for Yang-Mills fields in [BSS]; its Cauchy problem is stated there up to equivalence.'''
 checked_by = "author"
 lean = "Lorentz.vacuum_exists_isUniversal. Within reach: the negative statement."
-lesson = "The theorem of determination should be stated once for equations whose solutions form groupoids: Maxwell's potential, Yang-Mills and Einstein would be three instances (question Q7)."
+lesson = "The theorem of determination up to gauge (Causal.GaugeAction.DeterminedByPast.exists_equiv, question Q7) is for sheaves of groups of maps: Maxwell's potential is an instance, Yang-Mills would be one, and Einstein is not, because diffeomorphisms move the points."
 
 [[pde]]
 id = "several-cones"

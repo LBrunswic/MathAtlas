@@ -1,0 +1,221 @@
+{
+ "target": "T-abs-stably-causal-separations",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "item 1: time reversal",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: r ↦ r^op is a bijection between the closed preorders containing ≤ and those containing ≥ (the swap of M × M is a homeomorphism). Any topological space, any causality, no added hypothesis. Layer 1: the imports, transitively, contain no Causal.Model file."
+  },
+  {
+   "label": "item 2: Galileo",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Causality: galileoCurve n on ℝ × ℝⁿ, the curve form (p ≪_U q iff a path of U with t strictly increasing), not the printed one. ⊆: t ≤ t' is a closed preorder containing ≤. ⊇: (t,x) ≪ (t'+1/(k+1),x') → ((t,x),(t',x')). Every n, n = 0 included. For n ≥ 1, (0,0) and (0,1) are each before the other. That n = 0 is stably causal is said in REPORT only; I proved it from galileoCurve_hull_iff in a probe."
+  },
+  {
+   "label": "item 3: the fork",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: a ≤ w, w ≤ x_n → b, b ≤ y_n → a, so a and b are each before the other in the hull, a ≠ b. Agrees."
+  },
+  {
+   "label": "item 4: stably causal models",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Loop fan: outside a only finitely many tents pass near a point, so a limit of related distinct pairs with distinct limits is on one compact arc: ≤ closed. Static: ≤ is dist ≤ Δt, closed; X is any geodesic metric space. Half-plane is the static case X = ]0,∞[. Space-like line: ≤ is equality."
+  },
+  {
+   "label": "item 5a: stable fan",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Subspace of ℝ³ (a and the loops (εu, σ(1−|u|), ε)). All nine conjuncts read: T2, second countable, StablyCausal, CausallyArcConnected, AbsolutelyMinimal, PushUp, GloballyHyperbolic (the library's: causal and every J_M(p,q) compact; NOT tarentin, by the edge GH ∧ tarentin ⇒ strongly causal), HasTimeFunction (x, strictly increasing), ¬ LocallyStronglyCausal, which is the declaration that the ladder's node cites (∀ p, ∃ open W ∋ p with StronglyCausalOn W). The closed order « same e, x ≤ x' » contains ≤ and is antisymmetric, since (x, e) determines the point. In any W ∋ a all loops of one size σ and large index lie, their ends tend to a, their tops stay at height σ. Correct."
+  },
+  {
+   "label": "item 5b: clockless space",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Subspace of ℝ⁵, T2, second countable, metrizable, arcs, stably causal, ¬ HasTimeFunction (the ladder's definition). Baire redone: E_N = {t irrational, T y(t,k) < T m for k ≥ N}; ℚ ∪ ⋃ E_N = ℝ, a point has empty interior, so closure E_N contains an interval; s rational in it; T x(s,k) > T m for k ≥ K; k = max(K,N); t ∈ E_N with |s−t| < 1/(k+1); T m < T x(s,k) < T y(t,k) < T m. All the points used are in the space. The order clRel: at z = 0 the first clause asks |s−t|αβ' ≤ 0, impossible for s rational and t irrational, which is what keeps it antisymmetric at the limit. Correct. « Not locally compact » was in words; it is one line in Lean (finding 1)."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of the two modules, one at a time: success. lake env lean -DwarningAsError=true on both files: 0 warning. #print axioms on the 19 declarations named in REPORT.json and the auxiliary ones: propext, Classical.choice, Quot.sound only. Probe deleted. No name clash with Causal, CausalScaffold or the other lean-* packages; no duplicate definition."
+ },
+ "scope": "Of the closer's: the two files, and the campaign directory. DeterminationGauge.lean, TimelikeLimits/ and Model/TimelikeLimits.lean are another target's; programme/*.toml are the loop's.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/StablyCausal.lean:40-41",
+   "what": "SCOPE: « resp. » is in the wrong order. The first of the two new spaces, the stable fan, contradicts HasTimeFunction.stronglyCausal; the second, the clockless space, contradicts StablyCausal.hasTimeFunction. For the stable fan the argument also needs that limits are related in small open sets (LocalLimitsLe), which is not said. Both statements are true, and are proved in `lean_to_add`.",
+   "fix": "Add `lean_to_add` before the final `end Causal`, and replace the two lines by: « * The two new spaces are not locally compact: `stableFan_not_locallyCompactSpace` (its `≤` is closed, `stableFan_isClosed_le`, so `HasTimeFunction.stronglyCausal` would apply) and `clockless_not_locallyCompactSpace` (`StablyCausal.hasTimeFunction` would apply). »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/StablyCausal.lean",
+   "what": "For 10 of the 12 pairs no single statement has both halves: galileoCurve_not_stablyCausal, fork_not_stablyCausal, loopFan_stablyCausal, halfPlane_stablyCausal, spacelikeLine_stablyCausal state one half (REPORT discloses it; the other halves exist and are strict). The ladder's practice since T-lad-record-direct-witnesses is one conjunction.",
+   "fix": "Add the five theorems *_separates_stablyCausal of `lean_to_add`, with `import Causal.NestedTransfer`. I checked the whole file with them with -DwarningAsError=true: 0 error, standard axioms."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/StablyCausal.lean:29-30",
+   "what": "The strict file's SCOPE says « by hand » for Galileo's spacetime, and does not say that LocallyCompactSpace is needed. Out of date once this target is strict.",
+   "fix": "« The converse of `StablyCausal.hasTimeFunction` is false in general: Galileo's spacetime has the clock `t`, and its hull is `t ≤ t'` (`Causal.galileoCurve_hull_iff`, `Causal.galileoCurve_not_stablyCausal`). `HasTimeFunction.stablyCausal` proves it when the relation is locally closed. Locally compact is needed in `StablyCausal.hasTimeFunction` (`Causal.clockless_separates`), and in `HasTimeFunction.stronglyCausal` (`Causal.loopFan_isClosed_le`, `Causal.loopFan_separates`). »"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/campaign/T-abs-stably-causal-separations/ladder-node.patch",
+   "what": "Out of date (disclosed in REPORT): 12 [[open]] entries, two of them « not known », and a comment which calls stably_causal → time_function open.",
+   "fix": "See `ladder`."
+  }
+ ],
+ "ladder": {
+  "pairs": [
+   {
+    "from": "is_causal",
+    "to": "stably_causal",
+    "witness": "Causal.galileoCurve_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.galileoCurve_not_stablyCausal (this target); other half: Causal.galileoCurve_separates (strict)"
+   },
+   {
+    "from": "time_function",
+    "to": "stably_causal",
+    "witness": "Causal.galileoCurve_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.galileoCurve_not_stablyCausal (this target); other half: Causal.galileoCurve_separates (strict)"
+   },
+   {
+    "from": "strongly_causal",
+    "to": "stably_causal",
+    "witness": "Causal.fork_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.fork_not_stablyCausal (this target); other half: Causal.fork_separates (strict)"
+   },
+   {
+    "from": "strongly_causal_open",
+    "to": "stably_causal",
+    "witness": "Causal.fork_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.fork_not_stablyCausal (this target); other half: Causal.fork_separates (strict)"
+   },
+   {
+    "from": "globally_hyperbolic",
+    "to": "stably_causal",
+    "witness": "Causal.fork_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.fork_not_stablyCausal (this target); other half: Causal.fork_separates (strict)"
+   },
+   {
+    "from": "stably_causal",
+    "to": "time_function",
+    "witness": "Causal.clockless_separates",
+    "both_halves_in_the_closers_file": true,
+    "today": "Causal.clockless_separates"
+   },
+   {
+    "from": "stably_causal",
+    "to": "strongly_causal",
+    "witness": "Causal.loopFan_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.loopFan_stablyCausal (this target); other half: Causal.loopFan_separates (strict)"
+   },
+   {
+    "from": "stably_causal",
+    "to": "strongly_causal_open",
+    "witness": "Causal.loopFan_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.loopFan_stablyCausal (this target); other half: Causal.loopFan_separates (strict)"
+   },
+   {
+    "from": "stably_causal",
+    "to": "locally_strongly_causal",
+    "witness": "Causal.stableFan_separates",
+    "both_halves_in_the_closers_file": true,
+    "today": "Causal.stableFan_separates"
+   },
+   {
+    "from": "stably_causal",
+    "to": "tarentin",
+    "witness": "Causal.spacelikeLine_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.spacelikeLine_stablyCausal (this target); other half: Causal.spacelikeLine_separates_tarentin_full (strict)"
+   },
+   {
+    "from": "stably_causal",
+    "to": "causally_compact",
+    "witness": "Causal.halfPlane_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.halfPlane_stablyCausal (this target); other half: Causal.halfPlane_separates (strict)"
+   },
+   {
+    "from": "stably_causal",
+    "to": "globally_hyperbolic",
+    "witness": "Causal.halfPlane_separates_stablyCausal",
+    "both_halves_in_the_closers_file": false,
+    "today": "half on stably_causal: Causal.halfPlane_stablyCausal (this target); other half: Causal.halfPlane_separates (strict)"
+   }
+  ],
+  "checked": "On a temporary copy (ladder.toml of today + the patch + the block below): `ladder.py check` reports only names which are not strict yet, no contradiction; `matrix`: every pair of stably_causal is classified (43 fails, 3 implied), and no other pair moves.",
+  "patch_change": [
+   {
+    "replace": "the whole block from « # ---- stably_causal (T-lad-stably-causal): 12 [[open]] pairs. » to the end of the file",
+    "by": "# ---- stably_causal (T-lad-stably-causal; the witnesses, T-abs-stably-causal-separations, in Causal/Model/StablyCausal.lean): the 12 pairs\n# which were open are all refuted; the other pairs of the node are implied or refuted through the closure. Each witness states both halves.\n# In Galileo's spacetime (curve form) the closed hull is t ≤ t' (Causal.galileoCurve_hull_iff). Causal.stableFan and Causal.clockless are\n# not locally compact (Causal.stableFan_not_locallyCompactSpace, Causal.clockless_not_locallyCompactSpace): on a locally compact M\n# stably_causal gives time_function, the edge above.\n\n[[fails]]\nfrom = [\"is_causal\", \"time_function\"]\nto = \"stably_causal\"\nwitness = \"Causal.galileoCurve_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = [\"strongly_causal\", \"strongly_causal_open\", \"globally_hyperbolic\"]\nto = \"stably_causal\"\nwitness = \"Causal.fork_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"time_function\"\nwitness = \"Causal.clockless_separates\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"strongly_causal\"\nwitness = \"Causal.loopFan_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"strongly_causal_open\"\nwitness = \"Causal.loopFan_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"locally_strongly_causal\"\nwitness = \"Causal.stableFan_separates\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"tarentin\"\nwitness = \"Causal.spacelikeLine_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"causally_compact\"\nwitness = \"Causal.halfPlane_separates_stablyCausal\"\nstatus = \"checked\"\n\n[[fails]]\nfrom = \"stably_causal\"\nto = \"globally_hyperbolic\"\nwitness = \"Causal.halfPlane_separates_stablyCausal\"\nstatus = \"checked\"\n"
+   },
+   {
+    "replace": "Its word locally_compact is\n# beyond the ambient, so stably_causal → time_function is an [[open]] pair on the ambient.",
+    "by": "Its word locally_compact is\n# beyond the ambient and cannot be dropped: stably_causal → time_function is a [[fails]] on the ambient (Causal.clockless_separates)."
+   }
+  ],
+  "after": "emit-lean once the names are strict (Rules, Test, Dual, DualTest). Without the five new theorems, the witness is the « half on stably_causal » of each pair, and the other half goes in a comment."
+ },
+ "graduation": {
+  "StablyCausalDual": "Merge into Causal/StablyCausal.lean, just before the docstring of StablyCausal.hasTimeFunction (same namespace, opens and variables; only Causal.lean imports that file). The merged file compiles with -DwarningAsError=true. Delete the scaffold file. Add to its docstring list: `Causality.hull_dual_iff`, `Causality.dual_stablyCausal`, `StablyCausal.of_closed_order`.",
+  "Model/StablyCausal": "git mv to lean-causal/Causal/Model/StablyCausal.lean; first import becomes `import Causal.StablyCausal`; add `import Causal.NestedTransfer`; add `import Causal.Model.StablyCausal` to Causal.lean; a row in lean-causal/README.md after `Causal.StablyCausal`."
+ },
+ "lean_to_add": "/-! ## The two halves of each separation, in one statement -/\n\n/-- **A strict clock does not give stably causal**: Galileo's spacetime. -/\ntheorem galileoCurve_separates_stablyCausal :\n    (galileoCurve 1).IsCausal ∧ (galileoCurve 1).HasTimeFunction ∧ (galileoCurve 1).CausallyArcConnected ∧\n      (galileoCurve 1).Tarentin ∧ ¬ (galileoCurve 1).StablyCausal :=\n  ⟨galileoCurve_hasTimeFunction.isCausal, galileoCurve_hasTimeFunction, galileoCurve_causallyArcConnected,\n    (galileoCurve_separates le_rfl).2.2.2.2.2.2.2.2.2.1, galileoCurve_not_stablyCausal le_rfl⟩\n\n/-- **Globally hyperbolic and strongly causal do not give stably causal**: the fork. -/\ntheorem fork_separates_stablyCausal :\n    T2Space forkSet ∧ SecondCountableTopology forkSet ∧ forkCausality.CausallyArcConnected ∧ forkCausality.GloballyHyperbolic ∧\n      forkCausality.StronglyCausalOpen ∧ forkCausality.StronglyCausal ∧ ¬ forkCausality.StablyCausal :=\n  ⟨inferInstance, inferInstance, fork_causallyArcConnected, fork_globallyHyperbolic, fork_stronglyCausalOpen,\n    fork_stronglyCausalOpen.stronglyCausal, fork_not_stablyCausal⟩\n\n/-- **Stably causal does not give strongly causal**: the loop fan. -/\ntheorem loopFan_separates_stablyCausal :\n    T2Space loopSet ∧ SecondCountableTopology loopSet ∧ loopFan.StablyCausal ∧ loopFan.CausallyArcConnected ∧\n      loopFan.GloballyHyperbolic ∧ loopFan.HasTimeFunction ∧ ¬ loopFan.StronglyCausal ∧ ¬ loopFan.StronglyCausalOpen :=\n  ⟨inferInstance, inferInstance, loopFan_stablyCausal, loopFan_causallyArcConnected, loopFan_globallyHyperbolic,\n    loopFan_hasTimeFunction, loopFan_not_stronglyCausal, fun h ↦ loopFan_not_stronglyCausal h.stronglyCausal⟩\n\n/-- **Stably causal and tarentin do not give causally compact**: the half-plane. -/\ntheorem halfPlane_separates_stablyCausal :\n    (staticCausality (Ioi (0 : ℝ))).StablyCausal ∧ (staticCausality (Ioi (0 : ℝ))).Tarentin ∧\n      ¬ (staticCausality (Ioi (0 : ℝ))).CausallyCompact ∧ ¬ (staticCausality (Ioi (0 : ℝ))).GloballyHyperbolic :=\n  ⟨halfPlane_stablyCausal, halfPlane_hypotheses.1, halfPlane_hypotheses.2.2.2.2.2, fun h ↦ halfPlane_hypotheses.2.2.2.2.2 h.2⟩\n\n/-- **Stably causal does not give tarentin**: the space-like line. -/\ntheorem spacelikeLine_separates_stablyCausal :\n    spacelikeLine.StablyCausal ∧ spacelikeLine.GloballyHyperbolic ∧ spacelikeLine.StronglyCausalOpen ∧ ¬ spacelikeLine.Tarentin :=\n  ⟨spacelikeLine_stablyCausal, spacelikeLine_globallyHyperbolic, spacelikeLine_stronglyCausalOpen, spacelikeLine_not_tarentin⟩\n\n/-! ## The two new spaces are not locally compact -/\n\n/-- The clockless space is not locally compact: it would have a strict clock (`Causality.StablyCausal.hasTimeFunction`). -/\ntheorem clockless_not_locallyCompactSpace : ¬ LocallyCompactSpace clocklessSet := fun _ ↦\n  clockless_not_hasTimeFunction clockless_stablyCausal.hasTimeFunction\n\n/-- Away from `a` only finitely many loops pass. -/\nprivate theorem stable_finite {x : stableFanSet} (hx : x ≠ stableFanA) :\n    ∃ N ∈ 𝓝 x, {i | ∃ s ∈ Icc (0 : ℝ) 1, stableFanγ i s ∈ N}.Finite := by\n  have hpos : 0 < x.val.2.2 := by\n    obtain ⟨x, h | h⟩ := x\n    · exact absurd (Subtype.ext h) hx\n    · obtain ⟨i, t, rfl⟩ := mem_iUnion.1 h\n      exact combEps_pos i\n  refine ⟨{z | x.val.2.2 / 2 < z.val.2.2}, (isOpen_lt continuous_const (by fun_prop)).mem_nhds (half_lt_self hpos), ?_⟩\n  obtain ⟨K, hK⟩ := (tendsto_combEps.eventually (gt_mem_nhds (half_pos hpos))).exists_forall_of_atTop\n  refine (finite_lt_nat K).subset ?_\n  rintro i ⟨s, -, hi⟩\n  by_contra hle\n  exact absurd (show x.val.2.2 / 2 < combEps i from hi) (not_lt.2 (hK i (not_lt.1 hle)).le)\n\n/-- **The stable fan's `≤` is closed.** -/\ntheorem stableFan_isClosed_le : IsClosed {z : stableFanSet × stableFanSet | stableFan.le ⊤ z.1 z.2} := by\n  refine stableFanγ_coherent.isClosed_le continuous_stableFanγ fun z hz ↦ ?_\n  by_cases h : z.1 = stableFanA\n  · obtain ⟨N, hN, hf⟩ := stable_finite (x := z.2) (fun e ↦ hz (h.trans e.symm))\n    exact ⟨Prod.snd ⁻¹' N, continuous_snd.continuousAt hN, hf.subset fun n ⟨_, _, t, ht, hn⟩ ↦ ⟨t, ht, hn⟩⟩\n  · obtain ⟨N, hN, hf⟩ := stable_finite h\n    exact ⟨Prod.fst ⁻¹' N, continuous_fst.continuousAt hN, hf.subset fun n ⟨s, hs, _, _, hn⟩ ↦ ⟨s, hs, hn⟩⟩\n\n/-- The stable fan is not locally compact: it would be strongly causal (`Causality.HasTimeFunction.stronglyCausal`). -/\ntheorem stableFan_not_locallyCompactSpace : ¬ LocallyCompactSpace stableFanSet := fun _ ↦ by\n  have hL : stableFan.LocalLimitsLe := fun p ↦ ⟨⊤, trivial, inter_subset_left.trans stableFan_isClosed_le.closure_eq.subset⟩\n  obtain ⟨-, -, -, hA, -, -, -, hT, hn⟩ := stableFan_separates\n  refine hn fun p ↦ ⟨⊤, trivial, Causality.stronglyCausalOn_top.2 (hT.stronglyCausal hA hL)⟩\n",
+ "lecture_edits": {
+  "checked": "Each `replace` occurs once. On a copy, `lecture.py check` refuses only the names which are not strict yet, and notes.pdf compiles. To apply after graduation. Locally closed for the loop fan, in the sense of def:locally-closed (arbitrarily small open sets), is by hand; in Lean its ≤ is closed.",
+  "edits": [
+   {
+    "file": "lectures/ett/04-global.tex",
+    "replace": "\\lean{Causal.galileoCurve_separates, Causal.galileoCurve_diamond_top}",
+    "by": "\\lean{Causal.galileoCurve_separates, Causal.galileoCurve_diamond_top, Causal.galileoCurve_hull_iff, Causal.galileoCurve_not_stablyCausal}"
+   },
+   {
+    "file": "lectures/ett/04-global.tex",
+    "replace": "neighbourhood of a point contains all the events between two times.",
+    "by": "neighbourhood of a point contains all the events between two times. It is not stably causal either, as we shall see in Section \\ref{sec:stable}."
+   },
+   {
+    "file": "lectures/ett/04-global.tex",
+    "replace": "But $(0,x)\\leq(\\varepsilon,x')$ for all $\\varepsilon>0$, so $((0,x),(0,x'))$ is in the closed hull for all $x$ and $x'$. This spacetime is causally arc-connected. So \\assertion{2} needs that $\\leq$ is locally closed.",
+    "by": "But $(0,x)\\leq(\\varepsilon,x')$ for all $\\varepsilon>0$, so $((0,x),(0,x'))$ is in the closed hull for all $x$ and $x'$: the closed hull is the relation $t\\leq t'$. This spacetime is causally arc-connected. So \\assertion{2} needs that $\\leq$ is locally closed. Both assertions need that $M$ is locally compact. For \\assertion{1}, a stably causal spacetime which has no such function is given in Example \\ref{ex:clockless}. For \\assertion{2}, in the loop fan (Example \\ref{ex:fan}) $\\leq$ is closed, and locally closed, and the abscissa with the opposite sign is such a function; but the loop fan is not strongly causal."
+   },
+   {
+    "file": "lectures/ett/04-global.tex",
+    "replace": "\\begin{illustration}[The loop fan]{Globally hyperbolic, not tarentin, and not strongly causal.}\\label{ex:fan}\\lean{Causal.loopFan_separates}",
+    "by": "\\begin{illustration}[A stably causal spacetime without clock]{Not locally compact: there is no strict clock.}\\label{ex:clockless}\\lean{Causal.clockless_separates}\nIn $\\R^5$, let $m=0$ and, for $s\\in\\mathbb Q$, $t\\in\\R\\wo\\mathbb Q$ and $k\\geq1$,\n\\[a_s=(s,0,1,0,0),\\quad b_t=(0,t,0,1,0),\\quad x_{s,k}=\\bigl(s,0,1,0,\\tfrac1k\\bigr),\\quad y_{t,k}=\\bigl(0,t,0,1,\\tfrac1k\\bigr).\\]\nLet $M$ be the union of the segments from $b_t$ to $m$, from $m$ to $a_s$, and from $x_{s,k}$ to $y_{t,k}$ if $\\abs{s-t}\\leq\\frac1k$. Let $x\\leq_Uy$ mean that $x=y\\in U$, or that one goes from $x$ to $y$ in $U$ along finitely many pieces of these segments, in this direction; let $\\ll_U$ be empty. The relation $\\leq$ is contained in a closed order, so $M$ is stably causal. Assume that $T:M\\to\\R$ is continuous and increases strictly along the segments. Then $T(b_t)<T(m)<T(a_s)$ for all $s$ and $t$. As $y_{t,k}\\to b_t$, there is for each irrational $t$ an integer $N$ with $T(y_{t,k})<T(m)$ for all $k\\geq N$. By Baire's theorem, one integer $N$ is suitable for a set $E$ of irrational numbers which is dense in an interval. Let $s$ be a rational number of this interval. As $x_{s,k}\\to a_s$, there is $k\\geq N$ with $T(x_{s,k})>T(m)$; let $t\\in E$ with $\\abs{s-t}\\leq\\frac1k$. Then $T(m)<T(x_{s,k})<T(y_{t,k})<T(m)$: a contradiction.\n\\end{illustration}\n\n\\begin{illustration}[The loop fan]{Globally hyperbolic, not tarentin, and not strongly causal.}\\label{ex:fan}\\lean{Causal.loopFan_separates, Causal.loopFan_isClosed_le, Causal.loopFan_stablyCausal}"
+   },
+   {
+    "file": "lectures/ett/04-global.tex",
+    "replace": "Theorem \\ref{thm:stable} is in Lean. Two steps",
+    "by": "Theorem \\ref{thm:stable} is in Lean, with the examples which show that its hypotheses \\enquote{locally compact} and \\enquote{locally closed} are needed. Two steps"
+   },
+   {
+    "file": "lectures/ett/PLAN.md",
+    "replace": "A strict clock ⟹ stably causal: false in general (Galileo's spacetime), true under the same hypotheses (`HasTimeFunction.stablyCausal`).",
+    "by": "A strict clock ⟹ stably causal: false in general (Galileo's spacetime, whose closed hull is t ≤ t': `Causal.galileoCurve_hull_iff`, `Causal.galileoCurve_not_stablyCausal`), true under the same hypotheses (`HasTimeFunction.stablyCausal`).\n  « Locally compact » is needed for the clock: `Causal.clockless_separates` is stably causal, metrizable with a countable basis, and has no strict clock (`ex:clockless`)."
+   },
+   {
+    "file": "lectures/ett/PLAN.md",
+    "replace": "a node « stably causal », and the arrows of `Causal.StablyCausal`.",
+    "by": "the node « stably causal » and its arrows are written; its separations are in `Causal.Model.StablyCausal`."
+   }
+  ]
+ }
+}

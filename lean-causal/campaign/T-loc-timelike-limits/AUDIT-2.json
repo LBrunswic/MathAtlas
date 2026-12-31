@@ -1,0 +1,155 @@
+{
+ "target": "T-loc-timelike-limits",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "(1) the causality of the limits of time-like curves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "File with the same statements as in round 1."
+  },
+  {
+   "label": "(2) domination of the transport along V",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Statements unchanged. New: Causality.mem_invariants_iff_isLocallyConstant (each point has a point before it for << in every open set => constant along <= iff locally constant), and its two cases limCausality_mem_invariants_iff and ConePair.mem_invariants_iff_isLocallyConstant, which only ask that no open cone is empty. Both directions proved. left_dominates and leftWave_solution: an instance on the root bubble, with a solution on the strip {|u|<1} which takes different values at 0 and (0,1); checked by hand, d(x)+du/(2-sqrt|u|)=0 along (2-sqrt|u|,-1)."
+  },
+  {
+   "label": "(3) strictness on an example, and the role of the class of solutions",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Now claimed for rootBubblePair only. half_bubble: {0<u, 2sqrt u<x} is open, not empty, in J+(0), disjoint from I+(0), and all its points are after 0 for limCausality; half_axis: so is (0,l), l>0. This is the counterexample to the general clause. The equality of the two causalities of halfBubblePair is said to be by hand; the argument in SCOPE is right."
+  }
+ ],
+ "closed_from_audit_1": [
+  "major: general clause on bubbles removed from the docstring, the SCOPE, the REPORT and the title of the target; counterexample in Lean",
+  "minor 1: locally constant maps, said and proved",
+  "minor 2: instance with a solution which is not constant",
+  "minor 3: bubblePair renamed rootBubblePair",
+  "minor 4: Causal.Cone.Viability quoted",
+  "minor 5: Lipschitz curves almost everywhere time-like, by hand, in SCOPE and REPORT"
+ ],
+ "refactoring": "tiltPair g with g(u)=u is definitionally the old root pair: both carriers were compared by Iff.rfl with the formulas |x'| < u'+(1-sqrt|u|)x' and (nonzero, <=). not_axis_limLe, limCausality_strictly_slower, offAxis_not_dominated, flatOff_separates, right_dominates have the statements of round 1 with the new name of the pair.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard (every name of the REPORT)",
+  "notes": "Four module builds one at a time; -DwarningAsError=true: exit 0 on each file, no output. Imported together with the whole of Causal: no clash."
+ },
+ "scope": "Nothing of this target outside its files; the title in programme/roadmap.toml is the master's.",
+ "findings": [],
+ "graduation": {
+  "moves": [
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/TimelikeLimits/Causality.lean",
+    "to": "lean-causal/Causal/Cone/TimelikeLimits/Causality.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/TimelikeLimits/Approx.lean",
+    "to": "lean-causal/Causal/Cone/TimelikeLimits/Approx.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/TimelikeLimits/Dominating.lean",
+    "to": "lean-causal/Causal/Cone/TimelikeLimits/Dominating.lean"
+   },
+   {
+    "from": "lean-causal/scaffold/CausalScaffold/Model/TimelikeLimits.lean",
+    "to": "lean-causal/Causal/Model/TimelikeLimits.lean"
+   }
+  ],
+  "text": [
+   "imports: CausalScaffold.TimelikeLimits.X -> Causal.Cone.TimelikeLimits.X (Dominating, lines 3-4; model, line 3)",
+   "Dominating, line 52: CausalScaffold.Model.TimelikeLimits -> Causal.Model.TimelikeLimits",
+   "model, line 8: CausalScaffold.TimelikeLimits -> Causal.TimelikeLimits (the namespace)",
+   "the quotations of R6 at the head of Dominating and of the model are those of the text before `corrections`: add « (text of 2026-12-31, before its correction) », or quote the new one"
+  ]
+ },
+ "corrections": [
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "statement = \"Continuous functions constant along all the integral curves of a continuous causal vector field are dominated by the causality of the limits of time-like curves.\"",
+   "by": "statement = \"The functions constant along all the integral curves of a continuous causal vector field, continuous or not, are dominated by the causality of the limits of time-like curves.\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "By continuity w(p) = 0. Let q_n → p with w(q_n) ≠ 0. The integral curves of V + εT which arrive at q_n, T time-like, are time-like. For ε → 0 a subsequence converges to an integral curve z_n of V, on which w = w(q_n). For n → ∞, a subsequence of z_n converges to a curve z which arrives at p; it is a limit of time-like curves.",
+   "by": "Let w = v − u be the difference of two such functions, and let q_n → p with w(q_n) ≠ 0. The integral curves of V + εT which arrive at q_n, T time-like, are time-like, on an interval which depends neither on ε nor on n. For ε → 0 a subsequence converges to an integral curve z_n of V, on which w = w(q_n). For n → ∞, a subsequence of z_n converges to a curve z which arrives at p; it is a limit of time-like curves (take for each n one at a distance 1/n from z_n). The continuity of w is not used."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "C_lim may be strictly slower than J: in [CG, Example 1.11] the axis {u = 0} is null, and each time-like curve crosses it at once. There 1_{u>0} is a discontinuous solution of the transport along the right null field, and C_lim fails for it.",
+   "by": "C_lim may be strictly slower than J: in [CG, Example 1.11] the axis {u = 0} is null, and the function G(u) − x, G' = |u|^{−l}, does not decrease along time-like curves, so along their limits; it decreases along the axis. A bubble is not enough for that: with max(u,0)^{1/2} in place of |u|^{1/2} there is the same bubble after 0, but the axis is the limit of the time-like curves (−ε + ε²s, s), and C_lim = J.\n\nIn [CG, Example 1.11], 1_{u>0} is not constant along all the integral curves of the right null field, which may leave the axis. It is a solution only in the wider sense of distributions; for this class C_lim fails, and J fails too: the indicator of the bubble is a solution, 0 near each point before 0 for J, and not near 0. An equation for which J is needed: ∂_x v = 0 everywhere, ∂_u v = 0 off the axis."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "checked_by = \"second reader\"\nlean = '''for J, that is for the closed cones, and maps constant along all their causal curves: Causal.ConePair.dominatesEquation_invariants. For C_lim: no; within reach, short.'''",
+   "by": "checked_by = \"lean\"\nlean = '''Causal.ConePair.limCausality (the causality C_lim, for any closed and open cone field), Causal.ConePair.limCausality_dominatesEquation_transportAlong (V continuous, not 0, in the closure of the open cones; no continuity of the maps), Causal.ConePair.limCausality_dominatesEquation_transportAlong_of_isMatched (V in the closed cones), Causal.TimelikeLimits.limCausality_strictly_slower, Causal.TimelikeLimits.right_isSolution_iff, Causal.TimelikeLimits.offAxis_not_dominated, Causal.TimelikeLimits.flatOff_separates (the example, l = 1/2), Causal.TimelikeLimits.half_bubble, Causal.TimelikeLimits.half_axis (a bubble whose points, and those of the axis, are after 0 for C_lim). For J and the maps constant along all the causal curves of a closed cone field: Causal.ConePair.dominatesEquation_invariants. Not in Lean, read by a second reader: the solutions in the sense of distributions, and the equality C_lim = J for this second bubble.'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "C_lim dominates the continuous functions constant along the curves too, in every dimension (R6).'''",
+   "by": "C_lim dominates the functions constant along the curves too, continuous or not, in every dimension (R6).'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "solutions = '''w continuous, constant along all the integral curves of V; for n = 1",
+   "by": "solutions = '''w constant along all the integral curves of V, continuous or not; for n = 1"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "not_dominated_by = '''In the class of discontinuous solutions, C_lim fails in Chrusciel and Grant's example: the function 1_{u>0} is a solution.'''",
+   "by": "not_dominated_by = '''In the wider class of the discontinuous solutions in the sense of distributions, neither C_lim nor the closed light cones dominate in Chrusciel and Grant's example: 1_{u>0} and the indicator of the bubble are solutions.'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "slowest = \"open. C_lim is strictly slower than the closed cones when there is a causal bubble.\"",
+   "by": "slowest = \"open. C_lim is strictly slower than the closed cones in the example of Chrusciel and Grant; it may be equal to them though there is a causal bubble (R6, Causal.TimelikeLimits.half_bubble).\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "the axis u = 0 is a null curve, but near it the time-like curves cross it upwards at once; so the axis is not a limit of time-like curves, and it is not causal for C_lim. (There u + c x, c > 0 small, is a time function; x is the parameter of the null curves.)",
+   "by": "the axis u = 0 is a null curve, and w = sgn(u)|u|^{1-l}/(1-l) - x does not decrease along the time-like curves, nor along their limits; it decreases along the axis, which is not causal for C_lim. (Near the axis, where |u|^l < 2 - c, the function u + c x, 0 < c < 2, increases along the causal curves; it does not everywhere: for |u|^l > 2 some causal vectors have u' < 0 and x' < 0. x is the parameter of the null curves.)"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "Discontinuous solutions: the right-going null field is d_x + |u|^l d_u; it sends 1_{u>0} to |u|^l times the Dirac measure of { u = 0 }, that is 0. At a point p of the axis the past of p for C_lim is in { u < 0 }, p excepted; the function is 0 near it, and not near p.'''\nchecked_by = \"second reader\"",
+   "by": "Discontinuous solutions: the right-going null field is d_x + |u|^l d_u; it sends 1_{u>0} to |u|^l times the Dirac measure of { u = 0 }, that is 0. At a point p of the axis the past of p for C_lim is in { u < 0 } near the axis, p excepted; the function is 0 near it, and not near p. The indicator of the bubble { x > 0, 0 < u < ((1-l)x)^{1/(1-l)} } is a solution for the same reason, its other side being a null curve. It is 0 near each point before 0 for the closed cones, 0 excepted, and not near 0: so J fails too. Neither function is constant along all the integral curves of the field; for l = 1/2 those which are so on the whole plane are the constants.'''\nchecked_by = \"lean, but for the distributions: second reader\""
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lean = '''the closed cones: by Causal.dominatesEquation_halfLine for each family. C_lim: no; within reach, short (Peano and Ascoli).'''",
+   "by": "lean = '''C_lim and the closed cones: Causal.ConePair.limCausality_dominatesEquation_transportAlong, Causal.ConePair.dominatesEquation_transportAlong. The example, l = 1/2: Causal.TimelikeLimits.right_dominates, Causal.TimelikeLimits.limCausality_strictly_slower; with the maps constant along the integral curves which avoid the axis, in place of the distributions: Causal.TimelikeLimits.offAxis_not_dominated.'''"
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "lesson = \"It answers « J or I? » in one case: for continuous solutions the smaller relation, close to I, is enough; for discontinuous ones J is needed. So the answer is in the class of solutions, not in the metric.\"",
+   "by": "lesson = \"It answers « J or I? » in one case: for the functions constant along all the integral curves the smaller relation, close to I, is enough, without continuity; for the solutions in the sense of distributions J itself is not enough. So the answer is in the equation and its class of solutions, not in the metric.\""
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "### R6. « J or I? » depends on the class of solutions\n*Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w continuous and constant along all the integral curves of V.",
+   "by": "### R6. « J or I? » depends on the equation\n*Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w constant along all the integral curves of V, continuous or not."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "C_lim may be strictly slower than J: [CG, Example 1.11]. There 1_{u>0} is a discontinuous solution of a transport for which C_lim fails, so J is needed for such solutions.\n**checked_by: second reader.**",
+   "by": "C_lim may be strictly slower than J: [CG, Example 1.11]. A bubble alone does not imply it: with max(u,0) in place of |u| there is a bubble, and C_lim = J. In the same example, for the wider class of the solutions in the sense of distributions, C_lim fails (1_{u>0}), and J fails too (the indicator of the bubble): J is not a remedy. J is needed, and enough, for the equation ∂_x v = 0 everywhere, ∂_u v = 0 off the axis {u = 0}.\n**checked_by: lean**: `Causal.ConePair.limCausality_dominatesEquation_transportAlong`, `Causal.TimelikeLimits.limCausality_strictly_slower`, `Causal.TimelikeLimits.offAxis_not_dominated`, `Causal.TimelikeLimits.flatOff_separates`; `Causal.TimelikeLimits.half_bubble` and `half_axis` for the second bubble, whose points and those of the axis are after 0 for C_lim. Second reader for the distributions, and for the equality C_lim = J there."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\begin{proposition}[Several unknowns]\\label{prop:several}",
+   "by": "\\begin{illustration}[$\\leq$ or $\\ll$?]{For the transport along a vector field, the limits of time-like curves are enough.}\\label{ex:timelike-limits}\\lean{Causal.ConePair.limCausality, Causal.ConePair.limCausality_causallyArcConnected, Causal.ConePair.limCausality_leNested, Causal.ConePair.limCausality_dominatesEquation_transportAlong, Causal.TimelikeLimits.limCausality_strictly_slower, Causal.TimelikeLimits.right_isSolution_iff, Causal.TimelikeLimits.flatOff_separates, Causal.TimelikeLimits.half_bubble, Causal.TimelikeLimits.half_axis}\nLet $\\Omega\\subset C$ be an open and a closed cone field on $M$. A \\emph{limit of time-like curves} in an open set $U$ is a curve $\\gamma:[a,b]\\to U$, $a<b$, which is the uniform limit of continuous curves $\\gamma_k:[a,b]\\to M$, piecewise of class $C^1$ with velocity in $\\Omega$, and with the common Lipschitz constants of Theorem \\ref{thm:conefield-limits} (1). Let $x\\leq^{\\lim}_Uy$ if $x\\in U$ and if a finite chain, perhaps empty, of limits of time-like curves in $U$ goes from $x$ to $y$. With the relation $\\ll$ of $\\Omega$, this is a causality $\\mathscr C_{\\lim}$; it is causally arc-connected, and slower than that of $(\\Omega,C)$, by Theorem \\ref{thm:conefield-limits} (1).\n\nLet $V$ be a continuous vector field without zero, with $V(x)$ in the closure of $\\Omega(x)$ for all $x$, and let $\\mathrm{Sol}(U)$ be the set of the maps on $U$ which are constant along each integral curve of $V$ in $U$. Then \\emph{$\\mathscr C_{\\lim}$ dominates the equation}. Indeed let $u\\in\\mathrm{Sol}(M)$ and $v\\in\\mathrm{Sol}(U)$, with $v=u$ near each $y\\neq p$ such that $y\\leq^{\\lim}_Up$, and assume that there are points $q_k\\to p$ with $v(q_k)\\neq u(q_k)$. Near $p$, the field $V$ is bounded, and it is a uniform limit of fields of class $C^1$ with values in $\\Omega$, by a partition of unity, since the fibres of $\\Omega$ are convex. By Ascoli's theorem, their integral curves which end at $q_k$ give at the limit, for $k$ large, an integral curve $\\xi_k:[-s,0]\\to U$ of $V$ which ends at $q_k$, with $s>0$ independent of $k$. Let $\\gamma_k$ be one of these time-like curves, at a distance at most $\\frac1k$ from $\\xi_k$. A subsequence of $(\\gamma_k)$ converges to a limit of time-like curves, from an event $y$ to $p$, and $y\\neq p$ if $s$ is small, since $V(p)\\neq0$. So $v=u$ near $y$, hence at $\\xi_k(-s)$ for some $k$, hence at $q_k$: a contradiction. The future is similar.\n\nIn Example \\ref{ex:bubble} with $\\alpha=\\frac12$, $\\mathscr C_{\\lim}$ is strictly slower than the causality of the metric: the function $w$ of its proof does not decrease along the limits of time-like curves, and it decreases along the axis $\\{u=0\\}$, which is light-like. For $V=\\sqrt{\\abs u}\\,\\partial_u+\\partial_x$ the solutions on $\\R^2$ are the constants, since an integral curve may leave the axis at any event.\n\nA causal bubble is not enough for this. Replace $\\sqrt{\\abs u}$ by $\\sqrt{\\max(u,0)}$ in the metric. The set $\\{(u,x):0<2\\sqrt u<x\\}$ is still a causal bubble of $\\Jp{}(0)$, for the same reason. But the cones are constant on $\\{u<0\\}$, and the axis is the limit of the time-like curves $s\\mapsto(-\\frac1k+\\frac s{2k},s)$, $0\\leq s\\leq1$. The light rays which leave the axis are limits of time-like curves too. So every event of the bubble, and every $(0,x)$ with $x>0$, is after the origin for $\\leq^{\\lim}$.\n\nWe come back to the cones of Example \\ref{ex:bubble}. Let $\\mathrm{Sol}(U)$ be the set of the functions which are constant along the segments $u=\\mathrm{const}$ of $U$, and along the segments $x=\\mathrm{const}$ of $U$ which do not meet the axis. The causality of the metric dominates this equation: on the axis, one goes back along the axis, and elsewhere the solutions are locally constant. But $\\mathscr C_{\\lim}$ does not: the function equal to $1$ on $\\{u>0\\}$ and to $0$ elsewhere is a solution, and it is $0$ near each $y\\neq0$ such that $y\\leq^{\\lim}_U0$, for $U\\subset\\{\\abs u<1\\}$. So the choice between $\\leq$ and its slower version depends on the equation, and not only on the metric.\n\\end{illustration}\n\n\\begin{proposition}[Several unknowns]\\label{prop:several}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "for Theorem \\ref{thm:energy} and what follows from it, that of the target \\texttt{T-loc-dominating-energy})",
+   "by": "for Theorem \\ref{thm:energy} and what follows from it, that of the target \\texttt{T-loc-dominating-energy}; for Example \\ref{ex:timelike-limits}, that of the target \\texttt{T-loc-timelike-limits})"
+  }
+ ],
+ "corrections_notes": "To be applied after graduation. Each `replace` occurs exactly once in the present file, also after the preceding edits; atlas.toml still parses. Supersedes the list of AUDIT-1. Q6 needs no change.",
+ "course": {
+  "where": "last two edits of `corrections`: ex:timelike-limits before prop:several, and the sentence on the second reader",
+  "test": "On a copy of the hub with the four files at their final place: tools/lecture.py check passes (20 chapters, 173 statements, 555 Lean names, all strict); notes.pdf compiles, no undefined reference, no new overfull box. Read against the Lean, sentence by sentence. That the bubble is one « for the same reason » is half_bubble; that the light rays which leave the axis are limits is half_leave."
+ }
+}

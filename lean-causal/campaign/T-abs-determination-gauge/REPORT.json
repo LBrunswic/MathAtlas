@@ -1,0 +1,159 @@
+{
+ "package": "T-abs-determination-gauge",
+ "target": "T-abs-determination-gauge",
+ "files": [
+  "scaffold/CausalScaffold/DeterminationGauge.lean",
+  "scaffold/CausalScaffold/Model/DeterminationGauge.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "propext, Classical.choice, Quot.sound; both files compile with -DwarningAsError=true. Layer 1 checked: ladder.model_path is None for CausalScaffold.DeterminationGauge.",
+ "labels": [
+  {
+   "label": "Q7, the theorem (programme/pde/QUESTIONS.md; extends thm:determination, lectures/ett/15-determination.tex)",
+   "tex_lines": [],
+   "status": "partial",
+   "marked": false,
+   "decls": [
+    "Causal.GaugeAction.DeterminedByPast.exists_equiv",
+    "Causal.GaugeAction.DeterminedByPast.exists_equiv_pastDomain",
+    "Causal.GaugeAction.DeterminedByPast.exists_equiv_of_isCauchySurface",
+    "Causal.GaugeAction.DeterminedByPast.exists_equiv_of_free",
+    "Causal.GaugeAction.IsEquiv.eq_of_free",
+    "Causal.GaugeAction.determination_of_trivial",
+    "Causal.GaugeAction.StabiliserDeterminedByPast.eventuallyEq",
+    "Causal.Causality.ExtendsFromPast.exists_section",
+    "Causal.Causality.IsCauchySurface.exists_section",
+    "Causal.GaugeAction",
+    "Causal.GaugeAction.DeterminedByPast",
+    "Causal.GaugeAction.StabiliserDeterminedByPast",
+    "Causal.GaugeAction.trivialAction_determinedByPast_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "the target: S closed, u determined by the past up to gauge",
+     "here": "added",
+     "note": "the stabilisers of u are determined by the past (StabiliserDeterminedByPast): necessary for an equivalence prescribed near S, not_exists_equiv_winding"
+    },
+    {
+     "paper": "",
+     "here": "added",
+     "note": "S is not reached again (NotReachedAgain): necessary for an equivalence prescribed near S, not_exists_gauge_two_slices; proved for an acausal S with D+(S) closed, without time loop, and for a Cauchy surface with J+(S) closed"
+    },
+    {
+     "paper": "",
+     "here": "added",
+     "note": "<= is locally closed (SmallClosedLe): necessary for an equivalence prescribed near S, not_exists_gauge_leaves"
+    },
+    {
+     "paper": "",
+     "here": "added",
+     "note": "M locally compact: used, necessity not known"
+    },
+    {
+     "paper": "M Hausdorff, countable basis, causally arc-connected; S closed; u, v solutions",
+     "here": "carried",
+     "note": ""
+    },
+    {
+     "paper": "the new equivalence agrees with the old one near the events before p",
+     "here": "weakened",
+     "note": "near those which are before p in the smaller neighbourhood"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The statement of Q7, with an equivalence prescribed near S and without more hypotheses, is false, in three independent ways, each one proved in Lean.",
+    "Danger (a) occurs for Maxwell's potential: S = {t = 0} u {t = 1}, chi_0 = 0 and 1. It does not occur for a Cauchy surface.",
+    "Existence at each step is not enough when the stabilisers are not determined by the past: a torsor under them may have no section on D+(S), even when S is a Cauchy surface of R x R with the light cones.",
+    "Danger (b): no Zorn is needed; uniqueness makes the union of all the extensions coherent. Danger (c): a coherent family of germs along any subset of a metrizable space is a section on a neighbourhood.",
+    "For a free action, none of the added hypotheses is needed, nor local compactness: exists_equiv_of_free. For the trivial group it is thm:determination, for a solution u (determination_of_trivial).",
+    "By hand, not in Lean (the audit, checked again): « S closed and acausal » does not give D+(S) closed: S = {t = -sqrt(1+x^2)} in R x R, (0,0) is in the closure of D+(S) and not in it. So IsAcausal.notReachedAgain is a sufficient condition only; this S is not reached again."
+   ],
+   "questions": [
+    "« Up to gauge » is read with one equivalence given near S, which has to be extended. For the weaker conclusion, « u and v are equivalent near D+(S) by some equivalence »: the hypothesis on the stabilisers is still necessary (not_exists_equiv_winding, in Lean); NotReachedAgain too, by hand only (dA = 0 on R x (R^2 minus a closed disc), A = 0, A' = d(theta), S a ring with a gap at t = 0 and a piece which covers the gap at t = 1/2; HAND.md, section 3); SmallClosedLe: not known. In not_exists_gauge_two_slices and not_exists_gauge_leaves v = u, so they say nothing on it."
+   ]
+  },
+  {
+   "label": "Maxwell's potential",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.PotentialGauge.field_determinedByPast_iff",
+    "Causal.PotentialGauge.determinedByPast_of_connectedBefore",
+    "Causal.PotentialGauge.connectedBefore_of_determinedByPast",
+    "Causal.PotentialGauge.stabiliserDeterminedByPast",
+    "Causal.PotentialGauge.exists_gauge_of_futureDomain",
+    "Causal.PotentialGauge.exists_gauge_of_isCauchySurface",
+    "Causal.PotentialGauge.constPair_connectedBefore",
+    "Causal.PotentialGauge.static_hypotheses",
+    "Causal.PotentialGauge.static_field_exists_gauge",
+    "Causal.PotentialGauge.maxwell_exists_gauge",
+    "Causal.PotentialGauge.maxwell_one_exists_gauge"
+   ],
+   "hypotheses": [
+    {
+     "paper": "the past minus p is connected near p",
+     "here": "weakened",
+     "note": "ConnectedBefore, necessary and sufficient"
+    },
+    {
+     "paper": "the field of a solution of Maxwell's equation is determined by the past, n >= 2",
+     "here": "added",
+     "note": "a hypothesis of maxwell_exists_gauge (FieldDeterminedByPast); proved for n = 1; the energy lemma is in lean-lorentz"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "For a given field, the causalities for which the potential is determined up to gauge are exactly those which are connected before each point; every constant regular cone is one, also a half-line. For the potential itself there is none with regular fibres.",
+    "static_field_exists_gauge (field given, R x F) can also be had directly from the lemma of Poincare on the whole space: it shows that the hypotheses hold together, not more. In maxwell_one_exists_gauge the two fields are equal near {t = 0} only, by hypothesis."
+   ],
+   "questions": []
+  },
+  {
+   "label": "the counter-examples",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.PotentialGauge.not_exists_gauge_two_slices",
+    "Causal.PotentialGauge.not_exists_equiv_winding",
+    "Causal.PotentialGauge.not_exists_gauge_leaves",
+    "Causal.PotentialGauge.leafCausality"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "In not_exists_gauge_leaves the relation << is empty. The equation of not_exists_equiv_winding is made for the example."
+   ],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.Equation.exists_isSectionOn_of_germs",
+  "Causal.Causality.mem_futureDomain_of_le",
+  "Causal.Causality.exists_first_of_mem_futureDomain",
+  "Causal.Causality.exists_frontier_le",
+  "Causal.Causality.eventually_forall_not_le",
+  "Causal.Causality.exists_pastInextensible_to",
+  "Causal.Causality.futureDomain_subset_Jplus",
+  "Causal.Causality.IsCauchySurface.futureDomain_eq",
+  "Causal.Causality.SmallClosedLe.dual",
+  "Causal.PotentialGauge.slopePair_causality_eq_static",
+  "Causal.PotentialGauge.exists_primitive",
+  "Causal.PotentialGauge.leaf_mem_futureDomain"
+ ],
+ "kb_proposals": [
+  "To extend a section over a domain of dependence: controlled sets Z_O are open in D+(S) by last exit from a small compact neighbourhood and the tube lemma for a closed <=_U; no sequences, no Zorn.",
+  "exists_first_of_mem_futureDomain gives a first point of any closed set B contained in an open V off S, for <=_V: use it in a small V as well as in M minus S.",
+  "Causality.IsCauchySurface.futureDomain_eq: D+(S) = J+(S).",
+  "To put a point in D+(S) for a causality where curves lie on known leaves: show it is in the two-sided dependenceDomain by extensible_of_eq_comp_monotoneOn, then exclude D-(S)."
+ ],
+ "notes": [
+  "exists_first_of_mem_futureDomain contains the first part of the proof of DeterminedByPast.eventuallyEq_of_mem_futureDomain (Causal.Determination), for any closed set; on graduation the latter can be deduced from it.",
+  "The unconditional form of maxwell_exists_gauge for all n belongs to lean-lorentz: it needs FieldDeterminedByPast (maxwellEquation n) from the energy lemma.",
+  "The proof by hand is campaign/T-abs-determination-gauge/HAND.md; the claim on Yang-Mills in its section 5 is by hand only.",
+  "Round 2, after AUDIT-1: away renamed offClosed (clash with Causal.Causality.away of Causal.SingularClosure); the free case added; docstrings and reading of « necessary » corrected. The merge of exists_first_of_mem_futureDomain into Causal/Determination.lean (finding 4) is left to the graduation."
+ ]
+}

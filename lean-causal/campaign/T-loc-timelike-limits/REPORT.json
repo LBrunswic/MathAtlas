@@ -1,0 +1,160 @@
+{
+ "package": "T-loc-timelike-limits",
+ "target": "T-loc-timelike-limits",
+ "files": [
+  "scaffold/CausalScaffold/TimelikeLimits/Causality.lean",
+  "scaffold/CausalScaffold/TimelikeLimits/Approx.lean",
+  "scaffold/CausalScaffold/TimelikeLimits/Dominating.lean",
+  "scaffold/CausalScaffold/Model/TimelikeLimits.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "(1) the causality of the limits of timelike curves",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.IsTimePath",
+    "Causal.coneLt_iff_exists_timePath",
+    "Causal.IsTimeLimit",
+    "Causal.IsTimeLimit.exists_seq_mem",
+    "Causal.LimLe",
+    "Causal.ConePair.limCausality",
+    "Causal.ConePair.limCausality_le_iff",
+    "Causal.ConePair.limCausality_lt_iff",
+    "Causal.ConePair.limCausality_causallyArcConnected",
+    "Causal.ConePair.limCausality_leNested",
+    "Causal.ConePair.limCausality_reverse"
+   ],
+   "hypotheses": [
+    {
+     "paper": "regular fibres",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "finite dimension",
+     "here": "weakened",
+     "note": "only for limCausality_leNested"
+    }
+   ],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "What is a timelike curve in « uniform limit of time-like curves »? Reading taken: a continuous piecewise C^1 curve with velocity in the open cones, the curves of the library's << (coneLt_iff_exists_timePath). The other reading, locally Lipschitz curves with velocity in the open cones almost everywhere, has more curves, so perhaps more limits; the two are not compared. The domination theorem holds a fortiori for the larger relation; the strictness (not_axis_limLe) is proved in Lean for the piecewise C^1 reading; by hand it holds in the example for the other reading too: near the axis u increases strictly along such a curve, so it meets the axis once, and w increases on both sides.",
+    "The << of limCausality is that of the pair. The empty one satisfies the axioms too; it was not taken because a timelike arc is the limit of the constant sequence, so the << of the pair is inside the <=, and nothing is lost."
+   ]
+  },
+  {
+   "label": "(2) domination of the transport along V",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.transportAlong",
+    "Causal.continuousTransportAlong",
+    "Causal.OpenConeField.exists_opens_eq_near",
+    "Causal.ConePair.limCausality_determinedByPast_transportAlong",
+    "Causal.ConePair.limCausality_dominatesEquation_transportAlong",
+    "Causal.ConePair.limCausality_dominatesEquation_continuousTransportAlong",
+    "Causal.ConePair.limCausality_dominatesEquation_transportAlong_of_add_smul",
+    "Causal.IsCone.add_smul_mem_interior",
+    "Causal.ConePair.limCausality_dominatesEquation_transportAlong_of_interior",
+    "Causal.ConePair.limCausality_dominatesEquation_transportAlong_of_isMatched",
+    "Causal.ConePair.limCausality_dominatesEquation_invariants",
+    "Causal.ConePair.limCausality_dominatesEquation_invariants_causality",
+    "Causal.ConePair.dominatesEquation_transportAlong",
+    "Causal.Causality.mem_invariants_iff_isLocallyConstant",
+    "Causal.ConePair.mem_invariants_iff_isLocallyConstant",
+    "Causal.ConePair.limCausality_mem_invariants_iff"
+   ],
+   "hypotheses": [
+    {
+     "paper": "g a continuous Lorentzian metric",
+     "here": "weakened",
+     "note": "any cone pair on a C^1 manifold of finite dimension; neither Hausdorff nor sigma-compact"
+    },
+    {
+     "paper": "T continuous, V + eps T in Omega for eps > 0",
+     "here": "weakened",
+     "note": "only V x != 0 and V x in the closure of Omega_x, pointwise; T need not be continuous. V + eps T in Omega is derived when Omega_x is the interior of C_x and is not empty, or when the cones match"
+    },
+    {
+     "paper": "u continuous",
+     "here": "weakened",
+     "note": "not used"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The hand proof of R6 is correct, and proves more than it says: the continuity of w is not used. « w = 0 near y » and the constancy of w along the integral curve z_n which starts near y are enough. So R6 holds for all the maps constant along ALL the integral curves of V, continuous or not (programme/pde/QUESTIONS.md:44, atlas.toml:56).",
+    "Two steps of the text are short. (a) The integral curves of V + eps T need Peano's theorem and a time interval independent of eps and n; in Lean the perturbed field is taken C^1 (partition of unity), so Picard-Lindelof suffices, and Peano's theorem comes out as the limit. (b) « z is a limit of time-like curves » is a limit of limits: for each n one chooses a timelike curve at a distance 1/n from z_n.",
+    "limCausality_dominatesEquation_invariants and _invariants_causality say little: they ask that no open cone is empty, and then the maps constant along the limits, or along all the causal curves of C, are the locally constant ones (proved). They do not improve ConePair.dominatesEquation_invariants, whose content is for thin cones, with empty open ones."
+   ],
+   "questions": []
+  },
+  {
+   "label": "(3) strictness, and the role of continuity",
+   "tex_lines": [],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.TimelikeLimits.rootBubblePair",
+    "Causal.TimelikeLimits.rootBubblePair_isMatched",
+    "Causal.TimelikeLimits.wave_mono",
+    "Causal.TimelikeLimits.axis_le",
+    "Causal.TimelikeLimits.not_axis_limLe",
+    "Causal.TimelikeLimits.limCausality_strictly_slower",
+    "Causal.TimelikeLimits.right_dominates",
+    "Causal.TimelikeLimits.right_isSolution_iff",
+    "Causal.TimelikeLimits.not_isSolution_jump",
+    "Causal.TimelikeLimits.offAxis",
+    "Causal.TimelikeLimits.offAxis_jump",
+    "Causal.TimelikeLimits.offAxis_bubble",
+    "Causal.TimelikeLimits.offAxis_not_dominated",
+    "Causal.TimelikeLimits.flatOff",
+    "Causal.TimelikeLimits.flatOff_separates",
+    "Causal.TimelikeLimits.minkowski_dominates",
+    "Causal.TimelikeLimits.minkowski_solution",
+    "Causal.TimelikeLimits.tiltPair",
+    "Causal.TimelikeLimits.left_dominates",
+    "Causal.TimelikeLimits.leftWave_solution",
+    "Causal.TimelikeLimits.halfBubblePair",
+    "Causal.TimelikeLimits.half_wave_nonneg",
+    "Causal.TimelikeLimits.half_axis",
+    "Causal.TimelikeLimits.half_leave",
+    "Causal.TimelikeLimits.half_bubble"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [
+    "The clause of the target « strictly slower where there is a causal bubble » is proved for ONE example, rootBubblePair (ex:bubble, alpha = 1/2), and is FALSE in general. With sqrt(max(u,0)) in place of sqrt|u| (halfBubblePair) the set {0 < u, 2 sqrt u < x} is a causal bubble of J^+(0), but its points and those of the axis are after 0 for the limits of timelike curves too (Lean: half_bubble, half_axis). By hand, not in Lean: the two causalities of halfBubblePair are equal. The title of the target in programme/roadmap.toml and atlas.toml (null-transport-bubble, slowest) have the false general form.",
+    "The counterexample 1_{u>0} does not show that continuity is needed in R6: 1_{u>0} is NOT constant along all the integral curves of the right null field, since they may leave the axis (not_isSolution_jump). In this example every map constant along all of them is constant (right_isSolution_iff). It is a solution only in a wider class: nothing asked of the curves which meet the axis (offAxis), or, by hand, solutions in the sense of distributions.",
+    "programme/pde/QUESTIONS.md:50 and atlas.toml:426, « J is needed for such solutions », « for discontinuous ones J is needed », are misleading: in the wider class J fails too. The indicator of the bubble {0 < u, 2 sqrt u < x} is a solution of the same kind, is 0 near each point which is before (0,0) for the closed cones in {|u| < 1}, and is not 0 near (0,0) (offAxis_not_dominated). For the solutions in the sense of distributions the same function works by hand (its jumps are on the axis, where the speed is 0, and on a null curve); this is the failure which atlas.toml:347 already records for x' = |x|^b. So for this class no answer « J » exists.",
+    "An equation for which the closed cones are really needed exists: flatOff, d_x v = 0 everywhere and d_u v = 0 off the axis. The causality of the closed cones dominates it, that of the limits does not (flatOff_separates). It is a smaller class than offAxis, still with 1_{u>0}.",
+    "What differs, precisely: (i) constant along all the integral curves of one causal field V: the limits are enough, without continuity; the same for all the causal curves of the closed cones, but if no open cone is empty these maps are only the locally constant ones; (ii) constant along the integral curves off the axis: neither causality dominates; (iii) flatOff: only the closed cones.",
+    "atlas.toml:421: « u + c x is a time function » is true near the axis only: for |u| > 4 the closed cones of -(du+(1-sqrt|u|)dx)^2+dx^2 contain vectors with u' < 0 and x' < 0 (by hand). The proofs here work in {|u| < 1}."
+   ],
+   "questions": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.exists_field_near",
+  "Causal.exists_solution_of_contDiff",
+  "Causal.hasDerivWithinAt_of_tendsto",
+  "Causal.exists_solution_tendsto (contains Peano's theorem)",
+  "Causal.isTimeLimit_of_chart",
+  "Causal.isMIntegralCurveOn_of_chart",
+  "Causal.mem_closure_of_add_smul_mem",
+  "Causal.IsCone.add_smul_mem_interior",
+  "Causal.Equation.over",
+  "Causal.Equation.inf"
+ ],
+ "kb_proposals": [
+  "To perturb a continuous field inside an open set with convex fibres, use exists_contMDiffMap_forall_mem_convex_of_local_const with the set {w | near F q and in the fibre}: the perturbed field is C^1 at once, and Picard-Lindelof replaces Peano.",
+  "Causal.exists_solution_to and Causal.Ode.exists_solution_near exist: a new general lemma on solutions needs another name, and the clash shows only when both files are imported."
+ ],
+ "notes": "No sorry; axioms propext, Classical.choice, Quot.sound only. Import order: Causality, Approx, Dominating, then Model/TimelikeLimits. Instances of each bundle of hypotheses: rootBubblePair (regular, matched, right null field) and Minkowski's plane with V = (1,1), T = (1,0), whose solution 1_{t>x} is discontinuous and not constant. Equation.over and Equation.inf are in the model file and could go to Causal/Determination.lean. Fix round after AUDIT-1: the general clause on bubbles removed and its counterexample added; mem_invariants lemmas; left null field with a non-constant solution on {|u| < 1}; bubblePair renamed rootBubblePair (Causal.bubblePair is another pair). No statement weakened. The four modules pass with -DwarningAsError=true."
+}

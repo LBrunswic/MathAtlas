@@ -1,0 +1,122 @@
+{
+ "target": "T-abs-determination-gauge",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The Lean code is clean: statements, proofs and names need no change. Four sentences of text are to be corrected, two of them in docstrings.",
+ "audit_1_findings": [
+  {
+   "n": 1,
+   "closed": true,
+   "how": "away is now offClosed"
+  },
+  {
+   "n": 2,
+   "closed": true,
+   "how": "exists_equiv_of_free, determination_of_trivial"
+  },
+  {
+   "n": 3,
+   "closed": true,
+   "how": "SCOPE of both files"
+  },
+  {
+   "n": 4,
+   "closed": true,
+   "how": "merge applied; the lemma is in Causal/Determination.lean only"
+  },
+  {
+   "n": 5,
+   "closed": true,
+   "how": "docstring of NotReachedAgain"
+  },
+  {
+   "n": 6,
+   "closed": true,
+   "how": "table and SCOPE of the model file"
+  }
+ ],
+ "labels": [
+  {
+   "label": "Q7, the theorem",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Compared with the scaffold file of the first audit: only the rename, the docstrings, the lemma removed, and the three new theorems differ. exists_equiv_of_free asks arcs, T2, second countable, S closed, u and v solutions; no NotReachedAgain, SmallClosedLe, local compactness. The new equivalence is chi_0 at every common point, which is more than near S."
+  },
+  {
+   "label": "thm:determination",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "the statement of DeterminedByPast.eventuallyEq_of_mem_futureDomain is unchanged, character for character in the diff; only its proof is new"
+  },
+  {
+   "label": "counter-examples and Maxwell",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "statements read again, the same"
+  },
+  {
+   "label": "texts: course, Q7, maxwell, einstein",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "identical to the texts of AUDIT-1, read again against the Lean; two sentences of mine are corrected here"
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "how": "lake env lean -DwarningAsError=true on the three files; no lake build, since the master's gate was running, and its result is not part of this audit"
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lectures/ett/15-determination.tex, after prop:potential",
+   "what": "with an empty fibre there is no event before p, and the set is empty (Lean: hP, constPair_exists_past asks K.Nonempty); « in an open half-space » is in def:conefield",
+   "fix": "edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "programme/pde/QUESTIONS.md, Q7, open (3)",
+   "what": "« open » reads as topologically open; S has to be closed. My wording of AUDIT-1",
+   "fix": "edits[1]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Determination.lean, What is proved",
+   "what": "the merged lemma is not in the docstring",
+   "fix": "edits[2]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/DeterminationGauge.lean:46",
+   "what": "the lemma has moved",
+   "fix": "edits[3]"
+  }
+ ],
+ "edits": [
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "replace": "A constant closed cone field with values in an open half-space has this property, since",
+   "by": "A constant closed cone field whose fibre $C$ is not empty has this property, since",
+   "why": "with an empty fibre there is no event before p, and the set is empty (Lean: hP, constPair_exists_past asks K.Nonempty); « in an open half-space » is in def:conefield"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "S an open ring at t = 0 and a piece which closes it at t = 1/2;",
+   "by": "S a closed ring with a gap at t = 0, and a piece which covers the gap at t = 1/2;",
+   "why": "« open » reads as topologically open; S has to be closed. My wording of AUDIT-1"
+  },
+  {
+   "file": "lean-causal/Causal/Determination.lean",
+   "replace": "  time reversal; `IsCauchySurface.eq_of_determined`: with a closed Cauchy surface, `v = u`.",
+   "by": "  time reversal; `IsCauchySurface.eq_of_determined`: with a closed Cauchy surface, `v = u`.\n* `exists_first_of_mem_futureDomain`: a closed set, in an open `V` which does not meet `S`, has a first point for `≤_V` before each of its points\n  which is in `D⁺(S)`. The theorem is the case of the points near which `v` is not `u`.",
+   "why": "the merged lemma is not in the docstring"
+  },
+  {
+   "file": "lean-causal/Causal/DeterminationGauge.lean",
+   "replace": "`exists_first_of_mem_futureDomain` (a first point),",
+   "by": "`exists_first_of_mem_futureDomain` (a first point; in `Causal.Determination`),",
+   "why": "the lemma has moved"
+  }
+ ]
+}
