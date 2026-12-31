@@ -2206,5 +2206,12 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the author: introduce « dominating causality », and build from differential criteria a dominating causality on a slab. The definition is made from the equation, because there may be no slowest causality (du = 0).
 - the course: new Chapter 16, « Dominating causalities »; waves and metrics are now 17 and 18. By hand, read by a second reader (lectures/ett/audit/dominating.json: minor, 9 corrections, applied): unique across the hypersurfaces of a cone field ⟹ its causality dominates; the energy current in the cones ⟹ the same, quasilinear systems included; a bound on the speed on a slab ⟹ a static dominating causality. The theorem on linear waves (Chapter 15) is proved, and no longer quoted.
 - in Lean: only the energy lemma (SymmetricHyperbolic.eventuallyEq_zero_of_norm_le). Four targets added: T-abs-dominating (ready), T-loc-dominating-bridge, -energy, -slab (planned).
-- to do with the next Lean commit: the docstrings of Causal.Determination name the old file 17-two-causalities.tex.
 - next: T-abs-dominating, then the bridge.
+
+## 2026-12-31 · wave of 3 · T-abs-dominating, T-loc-dominating-bridge, T-loc-dominating-slab
+- T-abs-dominating (abstract, layer 1, with its examples): closed; audits minor, minor (one docstring sentence, fixed at graduation). Among all causalities there is no slowest dominating one, by time reversal; for du = 0 none even with the direction of time fixed. Tychonoff's solution is constructed, so the statement on heat has no hypothesis, and holds at every solution.
+- T-loc-dominating-bridge (localisation, layer 3): closed; audits minor, clean. Neither « no empty fibre » nor « u is a solution » is needed.
+- T-loc-dominating-slab (localisation, layer 3): (1) and (2) closed for a complete Riemannian manifold, with « no empty fibre » in place of a vector field; (3) from the domination; audits minor, clean. Hopf-Rinow proved, mathlib has none at the pin.
+- the course: Chapters 15 and 16 corrected accordingly, and cite the Lean. By hand there: thm:energy, and what follows from it.
+- commits: 612a3929
+- next: T-loc-dominating-energy (lean-lorentz; its pin of lean-causal has to move to a commit which has Causal.Cone.DominatingBridge)
