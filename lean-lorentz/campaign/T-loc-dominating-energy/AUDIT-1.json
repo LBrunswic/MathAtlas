@@ -1,0 +1,123 @@
+{
+ "target": "T-loc-dominating-energy",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:energy-current",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Symbol, SymmetricSystem, equation, energyCurrent. Symmetric, linear in the covector, coefficients depend on z = u(x). The principal part is the sum over any basis (principal_eq_sum). The equation is a localEquation, so restriction and gluing hold; solutions are C1. energyCurrent is the only vector with sigma(E) = <S(sigma)w,w> (eq_energyCurrent_iff): the sign of the text. « C1 in (x,z) » is asked in the preferred charts only; a probe proves that this gives it in every chart of the maximal C2 atlas (axioms standard), and the preferred charts are such charts, so on a C-infinity manifold it is exactly « C1 »: neither weaker nor stronger."
+  },
+  {
+   "label": "thm:energy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "SymmetricSystem.dominates. Only hypothesis beyond the solution and E in C(x) for w != 0: hreg, which is in the text's definition of a closed cone field (a linear form positive on C(x)). Hausdorff and sigma-compact are the text's standing hypotheses. Any open field in C, perhaps empty. The difference argument was read: the coefficients are those of u, the term (S_v - S_u)(dv) is bounded by the Lipschitz constant of S and the bound of dv; nothing is asked of the currents of v."
+  },
+  {
+   "label": "remark after thm:energy (symmetrizer)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "dominates_of_isSymmetrization: right as stated; b need not be definite nor continuous, only the energy form is C1. The package's only instance has b constant; a probe instantiates it with b depending on the point and on the state, not continuous (Burgers' equation divided by c(p,z) in {1,2})."
+  },
+  {
+   "label": "cor:states",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "dominates_of_states: any G. Instance: Burgers, |u| <= 1."
+  },
+  {
+   "label": "prop:several",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "energyCurrent_mem_of_isCompl, dominates_of_isCompl. Instance: twoWay_dominates."
+  },
+  {
+   "label": "ex:energy-cones (a)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "E(w) = |w|^2 (1,g), flow_dominates, transport_mem_iff. The last clause (« the causality of the ODE ») is not stated, and this is disclosed. A probe closes it with Causal.halfLinePair_causality_eq, after the pin."
+  },
+  {
+   "label": "ex:energy-cones (b)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Hand computation: S(dt) = id, S(dx^i)(a,b,z) = (-b_i, -a e_i, 0), E = (a^2+|b|^2+z^2, -2ab); waveForm agrees. Second derivatives are iteratedDeriv 2 and mathlib's Laplacian, for C^k functions, k >= 2, so without junk values; Schwarz's symmetry is used where needed. minkowski_dominates_waveEquation is for Causal.minkowski n. waveForm_mem_iff is « contains the currents iff contains the light cones »."
+  },
+  {
+   "label": "thm:slab (3)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "eq_of_speed_le_manifoldSlab: the bound is on the currents of u only, v is any solution on M, one slice, I an open interval (OrdConnected), N a complete Riemannian manifold with its own distance, h only continuous. « No empty fibre » is derived (speedCone_nonempty). No extra hypothesis. eq_of_speed_le_normedSlab: any norm."
+  },
+  {
+   "label": "thm:linear-waves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "linearWaveEquation is Box_g u + X(u) + a u = h with Box_g u = g^{ij}(d_i d_j u - Gamma^k_{ij} d_k u), Gamma the Levi-Civita symbols (Koszul identity in the package), signature (-,+,..,+); independent of the chart (dAlembert_eq); -d_t^2 + Laplacian on Minkowski space. The text's causality of g (def:metric, locally Lipschitz curves) is coneCausality: g of class C1, X and a continuous, h any function. This is right: the principal coefficients g^{ij} have to be C1 in the energy estimate, the terms of order one and zero only bounded, and h disappears in the difference."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Each of the 8 files with lake env lean -DwarningAsError=true: exit 0, no message. Axioms collected on the 191 declarations: propext, Classical.choice, Quot.sound at most. No lake build, as dispatched. causal_import_gate: ok. git status: only the two dispatched directories. A probe imports the root Lorentz with the new files: no name collision."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/LinearWave.lean:20-22,34-37,411-422",
+   "what": "The causality of g of the text (def:metric: that of the cones, causal curves locally Lipschitz) is coneCausality. So coneCausality_dominates_linearWaveEquation is the statement of thm:linear-waves, and g of class C1 is enough. The docstring and the REPORT give the bracketed label first to the C2 theorem, and the REPORT's finding says « for g of class C2 », which is less than what is proved.",
+   "fix": "Put coneCausality_dominates_linearWaveEquation first in bold as [thm:linear-waves]; causality_dominates_linearWaveEquation is the variant for piecewise C1 curves, which needs C2. Checklist: « g of class C1 »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Wave.lean:24-26,343",
+   "what": "Out of date: CausalScaffold.Model.DominatingConverse does not exist any more; the file is strict, Causal.Model.DominatingConverse (f0a06c1c), after the pin 2bc19307. WaveAt and waveEquation are duplicates, equal by rfl to those of Causal (probe).",
+   "fix": "Move the pin to f0a06c1c or later, import Causal.Model.DominatingConverse, delete WaveAt, WaveAt.congr, waveEquation, waveEquation_isSolution_iff, use those of Causal, and add dominates_waveEquation_iff (proved in a probe, any finite dimension, 2 <= k <= infinity)."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/System.lean (dominates_of_isSymmetrization)",
+   "what": "No instance with a symmetrizer which is not constant.",
+   "fix": "Add to Examples.lean the instance of the probe: symbol c(p,z)^-1 * burgersSystem.symbol, b = c(p,z) <.,.>."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Form.lean:39 (SCOPE), REPORT questions[0]",
+   "what": "That the regularity does not depend on the atlas is left open. It holds on a C2 manifold, and was proved in a probe.",
+   "fix": "Add the lemma to System.lean, or say in SCOPE: « on a C2 manifold it is equivalent in every chart of the maximal atlas »."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Transport.lean:33 (SCOPE)",
+   "what": "The last clause of ex:energy-cones (a) is not stated. After the pin, Causal.halfLinePair_causality_eq gives it (probe: Ode.causality dominates transportSystemOn on the domain of the field).",
+   "fix": "Add flowOn_dominates_ode after the pin; or keep the scope and cite the Causal theorem in the text."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/LinearWave.lean (Metric.hessIn)",
+   "what": "Lorentz.hessIn exists already in SecondFundamentalForm/Basic.lean, for the Hessian of an embedding. In a later file with the namespaces Lorentz and Metric open the name would be ambiguous.",
+   "fix": "Rename Metric.hessIn and hessIn_change, for instance Metric.hessianIn and Metric.hessianIn_change."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Form.lean:141-144, Wave.lean:206, Transport.lean (rayFieldPair), LinearWave.lean:346",
+   "what": "Near duplicates: chartD, symmD are Metric.dchart, Metric.dsymm at a preferred chart; iteratedDeriv_two_slice is a case of Causal.iteratedDeriv_two_line (after the pin); rayFieldPair for (1,g) is Causal.halfLinePair (after the pin, on an open set); eventually_frequently_lt_of_dAt_pos repeats the start of FormSystem.eq_of_forall_lt.",
+   "fix": "Not blocking. Derive iteratedDeriv_two_slice from the Causal lemma when the pin moves; say in the docstrings what the others repeat."
+  }
+ ],
+ "probes": {
+  "dir": "/tmp/audit_dom/AuditP",
+  "Chart.lean": "independence of the chart",
+  "Sym.lean": "symmetrizer",
+  "Iff.lean": "merge with Causal, the iff, and linearWaveEquation of Minkowski space has the same solutions as Causal.waveEquation",
+  "Ode.lean": "ex:energy-cones (a), last clause",
+  "note": "The probes with files newer than the pin compile copies of the live lean-causal files against the present pin; the pin itself was not moved."
+ },
+ "graduation": {
+  "to": "lean-lorentz/Lorentz/Dominating/{Form,System,Normed,Transport,Examples,Wave,Slab,LinearWave}.lean, in this order",
+  "root": "lean-lorentz/Lorentz/Dominating.lean, imported in Lorentz.lean"
+ }
+}

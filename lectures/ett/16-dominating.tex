@@ -113,10 +113,10 @@ Let $C$ be a closed cone field on $M$ with no empty fibre, $\Omega\subset C$ an 
 
 So a question of uniqueness has two halves. Across which hypersurfaces is a solution unique? This is analysis. Which cones have only such hypersurfaces, and what do they determine? This is order.
 
-\begin{illustration}[The wave equation]{A causality of cones which dominates the wave equation, and along which time increases, contains the light cones.}\label{ex:waves-slowest}\lean{Causal.waveEquation_not_dominates, Causal.rayCausality_not_dominates_waveEquation_euclidean, Causal.slopeClosed_subset_of_determinedByPast_waveEquation, Causal.lightCone_leNested_of_dominates, Causal.dominates_waveEquation_real_iff}
+\begin{illustration}[The wave equation]{A causality of cones along which time increases dominates the wave equation if and only if it contains the light cones.}\label{ex:waves-slowest}\lean{Causal.waveEquation_not_dominates, Causal.rayCausality_not_dominates_waveEquation_euclidean, Causal.slopeClosed_subset_of_determinedByPast_waveEquation, Causal.lightCone_leNested_of_dominates, Causal.dominates_waveEquation_real_iff, SymmetricHyperbolic.dominates_waveEquation_iff}
 Let $\partial_t^2u=\Delta u$ on $\R\times\R^n$, $n\geq1$, with $u$ of class $C^2$. Let $\sigma=a\,dt+\langle b,dx\rangle$ with $a^2=\abs b^2$, and $f:\R\to\R$ of class $C^\infty$, zero on $]-\infty,\sigma(p)]$ and positive after. Then $f(\sigma)$ is a solution. If $\sigma>0$ on $C(p)$, then $u+f(\sigma)$ is equal to $u$ for $\sigma<\sigma(p)$, and not near $p$. By Theorem \ref{thm:bridge-converse}, the causality of $C$ dominates the equation at no solution. So no half-line dominates it: some $\sigma$ of this form is positive on it.
 
-Assume now that $dt>0$ on $C$, and that some $z$ of the light cone is not in $C(p)$. There is a linear form $q$ with $q>0$ on $C(p)$ and $q(z)<0$. The segment from $dt$ to $q$ contains a form $\sigma$ as above, and $\sigma>0$ on $C(p)$. So \emph{if the causality of $C$ dominates the equation at one solution, $C$ contains the light cones}. On $\R\times\R$ the converse is true: the light cones dominate, by d'Alembert's formula and Theorem \ref{thm:bridge}. For $n\geq2$ they dominate by Example \ref{ex:energy-cones} (b), which is not in Lean.
+Assume now that $dt>0$ on $C$, and that some $z$ of the light cone is not in $C(p)$. There is a linear form $q$ with $q>0$ on $C(p)$ and $q(z)<0$. The segment from $dt$ to $q$ contains a form $\sigma$ as above, and $\sigma>0$ on $C(p)$. So \emph{if the causality of $C$ dominates the equation at one solution, $C$ contains the light cones}. The converse is true: the light cones dominate, by Example \ref{ex:energy-cones} (b), and so does every faster causality. So \emph{the causality of a closed cone field $C$ with $dt>0$ on $C$ dominates the equation at a given solution if and only if $C$ contains the light cones}. On $\R\times\R$, d'Alembert's formula and Theorem \ref{thm:bridge} are enough.
 \end{illustration}
 
 \subsection{The energy current}\label{sec:energy}
@@ -126,13 +126,13 @@ $$S_{x,z}(du)=\sum_iS_{x,z}(dx^i)\,\partial_iu(x).$$
 It does not depend on the chart.
 
 \begin{structural}
-\begin{definition}[Symmetric system, energy current]\label{def:energy-current}
+\begin{definition}[Symmetric system, energy current]\label{def:energy-current}\lean{SymmetricHyperbolic.SymmetricSystem, SymmetricHyperbolic.SymmetricSystem.equation, SymmetricHyperbolic.SymmetricSystem.isSolution_iff, SymmetricHyperbolic.SymmetricSystem.energyCurrent, SymmetricHyperbolic.SymmetricSystem.eq_energyCurrent_iff}
 \begin{assertions}
 \item The \defn{symmetric system} of $S$ and $f$ is the equation for which $\mathrm{Sol}(U)$ is the set of the maps $u:U\to W$ of class $C^1$ such that $S_{x,u(x)}(du)=f(x,u(x))$ for every $x\in U$.
 \item For $x\in M$ and $z,w\in W$, the \defn{energy current} $E_{x,z}(w)$ is the vector of $T_xM$ such that $\sigma(E_{x,z}(w))=\langle S_{x,z}(\sigma)w,w\rangle$ for every $\sigma\in T_x^*M$.
 \end{assertions}
 \end{definition}
-\begin{theorem}[The energy current is causal]\label{thm:energy}\admitted{proved here, from Lemma \ref{lem:energy} and Theorem \ref{thm:bridge}, which are in Lean}
+\begin{theorem}[The energy current is causal]\label{thm:energy}\lean{SymmetricHyperbolic.SymmetricSystem.dominates, SymmetricHyperbolic.SymmetricSystem.uniqueAcross, SymmetricHyperbolic.dominates_of_isSymmetrization}
 Let $u\in\mathrm{Sol}(M)$ be a solution of a symmetric system, and $C$ a closed cone field on $M$ such that
 \begin{equation}\label{eq:energy-causal}
 E_{x,u(x)}(w)\in C(x)\mean{for all}x\in M\text{ and all }w\in W\wo\{0\}.
@@ -161,19 +161,19 @@ Near $p$, the right-hand side is bounded by $K\norm w$, since $f$ and $S$ are of
 
 The cones are those of $u$ only: nothing is asked of $v$. If $\langle\cdot,\cdot\rangle$ depends on $x$, or if the system becomes symmetric after a multiplication, one changes $S$ accordingly.
 
-\begin{illustration}[Transport and waves]{The criterion finds the exact cones.}\label{ex:energy-cones}\admitted{proved here; not in Lean}
+\begin{illustration}[Transport and waves]{The criterion finds the exact cones.}\label{ex:energy-cones}\lean{SymmetricHyperbolic.transportSystem_energyCurrent, SymmetricHyperbolic.flow_dominates, SymmetricHyperbolic.transport_mem_iff, SymmetricHyperbolic.flowOn_dominates_ode, SymmetricHyperbolic.waveForm_self, SymmetricHyperbolic.image_waveForm, SymmetricHyperbolic.waveForm_mem_iff, SymmetricHyperbolic.lightCone_dominates_waveEquation, SymmetricHyperbolic.minkowski_dominates_waveEquation}
 (a) For $\partial_tu+g\cdot\nabla_xu=0$, with $g:\R\times\R^n\to\R^n$ of class $C^1$ and $W=\R$, we have $E(w)=w^2(1,g)$. The cone is the half-line of $(1,g)$: this is the causality of the ordinary differential equation.
 
 (b) Let $\partial_t^2u=\Delta u$ on $\R\times\R^n$, with $u$ of class $C^2$. For $(a,b,z)=(\partial_tu,\nabla_xu,u)$, this gives the symmetric system $\partial_ta=\operatorname{div}b$, $\partial_tb=\nabla_xa$, $\partial_tz=a$. The energy current is
 $$E(a,b,z)=\bigl(a^2+\abs b^2+z^2,\,-2ab\bigr).$$
-As $2\abs a\abs b\leq a^2+\abs b^2$, it is in the light cone. With $z=0$ and $\abs a=\abs b$, it takes all the light-like directions. So the light cone is the smallest one which the criterion allows.
+As $2\abs a\abs b\leq a^2+\abs b^2$, it is in the light cone. With $z=0$ and $\abs a=\abs b$, it takes all the light-like directions, and with any $z$ it takes all the values of the light cone. So the light cone is the smallest one which the criterion allows.
 \end{illustration}
 
 The same computation gives the theorem which was only quoted in Chapter~\ref{ch:determination}.
 
-\begin{proof}[Proof of Theorem \ref{thm:linear-waves}] Let $C_g$ be the cone field of the metric. By Theorem \ref{thm:bridge}, we have to show that $u$ is unique across its hypersurfaces, and this is a question near one point $p$. Near $p$, let $e_0,\dots,e_n$ be vector fields of class $C^\infty$, orthonormal for $g$, with $e_0$ time-like towards the future. We take the unknown $(a,b,z)=(e_0u,(e_iu)_{i\geq1},u)$. The equation, and the brackets $[e_0,e_i]$, give the system
+\begin{proof}[Proof of Theorem \ref{thm:linear-waves}] Let $C_g$ be the cone field of the metric. By Theorem \ref{thm:bridge}, we have to show that $u$ is unique across its hypersurfaces, and this is a question near one point $p$. Near $p$, let $e_0,\dots,e_n$ be vector fields of class $C^1$, orthonormal for $g$, with $e_0$ time-like towards the future. We take the unknown $(a,b,z)=(e_0u,(e_iu)_{i\geq1},u)$. The equation, and the brackets $[e_0,e_i]$, give the system
 $$e_0a-\sum_ie_ib_i=\cdots,\qquad e_0b_i-e_ia=\cdots,\qquad e_0z=a,$$
-where the dots are affine functions of $(a,b,z)$ with coefficients of class $C^\infty$. It is symmetric, and its energy current is $(a^2+\abs b^2+z^2)\,e_0-2a\sum_ib_ie_i$. It is in $C_g$ if $(a,b,z)\neq0$. If $v=u$ on an open set, then $(a,b,z)$ is the same for both. So we conclude as in the proof of Theorem \ref{thm:energy}.
+where the dots are linear functions of $(a,b,z)$ with continuous coefficients, plus a multiple of $h$, which disappears in the difference of two solutions. It is symmetric, and its energy current is $(a^2+\abs b^2+z^2)\,e_0-2a\sum_ib_ie_i$. It is in $C_g$ if $(a,b,z)\neq0$. If $v=u$ on an open set, then $(a,b,z)$ is the same for both. The proof of Theorem \ref{thm:energy} uses of $f$ only that it is Lipschitz in the unknown, locally uniformly in $x$. So we conclude in the same way.
 \end{proof}
 
 The criterion asks for coefficients of class $C^1$. For an equation of transport, its curves are enough, even if they are not unique.
@@ -186,7 +186,7 @@ The same argument shows that the causality of every closed cone field $C$ on $M$
 For $n=2$ and $g(t,x,y)=(2\sqrt{\abs x},0)$, the two curves $(0,0)$ and $(t\abs t,0)$ arrive at the event $(0,0,0)$ from two different events, and leave it towards two different events. The function $u=y$ is a solution. For $n=1$ and $g(t,x)=2\sqrt{\abs x}$, the solutions on $\R^2$ are the constants: the axis $\{x=0\}$ is a curve, and another curve joins each event to it.
 \end{illustration}
 
-\begin{proposition}[Several unknowns]\label{prop:several}\admitted{proved here; not in Lean}
+\begin{proposition}[Several unknowns]\label{prop:several}\lean{SymmetricHyperbolic.SymmetricSystem.energyCurrent_mem_of_isCompl, SymmetricHyperbolic.SymmetricSystem.dominates_of_isCompl}
 Let $W=W_1\oplus W_2$ be an orthogonal sum, with $W_1$ and $W_2$ different from $\{0\}$, such that each $S_{x,z}(\sigma)$ sends $W_1$ into $W_1$ and $W_2$ into $W_2$. Let $u\in\mathrm{Sol}(M)$. If a closed cone field $C$ satisfies \eqref{eq:energy-causal} for the $w\in W_1\wo\{0\}$ and for the $w\in W_2\wo\{0\}$, it satisfies it for all $w\in W\wo\{0\}$.
 \end{proposition}
 \begin{proof} $E(w_1+w_2)=E(w_1)+E(w_2)$, since $W_1$ and $W_2$ are orthogonal and preserved. And $C(x)$ is a convex cone.
@@ -203,7 +203,7 @@ The criterion is local. We now ask for a whole domain which is known in advance.
 The cone field $C_{\lambda,\omega}$ on $I\times N$ is given by
 $$C_{\lambda,\omega}(t,x)=\bigl\{z:dt(z)>0,\ \abs{dx(z)}_h\leq\lambda(t)\,\omega(\rho(x))\,dt(z)\bigr\}.$$
 \end{definition}
-\begin{theorem}[Domination on a slab]\label{thm:slab}\lean{Causal.exists_static_leNested_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab}\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\lambda,\omega}$ dominates the system, and that \eqref{eq:speed-bound} gives this is Theorem \ref{thm:energy}}
+\begin{theorem}[Domination on a slab]\label{thm:slab}\lean{Causal.exists_static_leNested_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab, SymmetricHyperbolic.eq_of_speed_le_manifoldSlab}
 Assume that $\displaystyle\int_0^{+\infty}\frac{dr}{\omega(r)}=+\infty$.
 \begin{assertions}
 \item There are a homeomorphism $\tau$ of $I$ onto an open interval $I'$, strictly increasing, and a distance $d'$ on $N$, which defines its topology and for which it is complete and geodesic, such that the causality of $C_{\lambda,\omega}$ (Definition \ref{def:speed-cones}) is slower than the one of the static spacetime over $(N,d')$, restricted to $I'\times N$ and transported by $(t,x)\mapsto(\tau(t),x)$.
@@ -240,7 +240,7 @@ On $\R^2$, let us consider the equation $\partial_tu+x^2\partial_xu=0$. Along it
 
 For a non-linear system the energy current depends on the solution. A bound on the solution is then enough, and gives \emph{one} causality for all the solutions which satisfy it.
 
-\begin{corollary}[A set of states]\label{cor:states}\admitted{proved here; not in Lean}
+\begin{corollary}[A set of states]\label{cor:states}\lean{SymmetricHyperbolic.SymmetricSystem.dominates_of_states}
 Consider a symmetric system on $M$. Let $G\subset M\times W$, and let $C$ be a closed cone field on $M$ with $E_{x,z}(w)\in C(x)$ for all $(x,z)\in G$ and $w\in W\wo\{0\}$. The causality of $C$ dominates the system at every $u\in\mathrm{Sol}(M)$ such that $(x,u(x))\in G$ for all $x\in M$.
 \end{corollary}
 \begin{proof} This is Theorem \ref{thm:energy} for each $u$.
@@ -274,8 +274,8 @@ On a slab, if \eqref{eq:speed-bound} holds for all the states of $G$, we can tak
 \begin{forauthor} This page is not part of the notes. You asked for this chapter on 2026-12-31: \enquote{the concept of dominating causality}, and \enquote{a theory of PDE based on differential criteria that allow to build a dominating causality on a slab}.
 \begin{itemize}
 \item \emph{The definition.} You had proposed: a causality for which all the causal curves of the causality of the equation are causal. You agreed to define it from the equation, because of Example \ref{ex:no-slowest}. Among all the causalities, there is usually no slowest dominating one, because the opposite of a dominating one dominates. Consider a class which fixes the direction of time, for instance the causalities along which a given function increases strictly. If there is a slowest dominating causality in this class, and if it is causally arc-connected, a causality of the class is dominating if and only if it is faster than it, and your definition is the same.
-\item \emph{What is new here.} To our knowledge, the form of Theorem \ref{thm:bridge}, with a cone field which is only closed; no search of the literature has been made. The energy estimate is classical. Theorem \ref{thm:linear-waves} is now proved, and no longer quoted.
-\item \emph{What is in Lean.} Everything on domination, with the solution of Tychonoff; Theorems \ref{thm:bridge} and \ref{thm:bridge-converse}; the examples on fluids, on Burgers' equation and on transport; Example \ref{ex:waves-slowest}, except that the light cones dominate for $n\geq2$; Lemma \ref{lem:energy}; Theorem \ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, and (3) from the domination; Example \ref{ex:too-fast}. By hand: Theorem \ref{thm:energy} and what follows from it. The whole was read by a second reader (\texttt{audit/dominating.json}; for Theorem \ref{thm:bridge-converse} and the examples on fluids, Burgers' equation, waves and transport, the file \texttt{AUDIT-2.json} of the target \texttt{T-loc-pde-negative-examples}).
+\item \emph{What is new here.} To our knowledge, the form of Theorem \ref{thm:bridge}, with a cone field which is only closed; no search of the literature has been made. The energy estimate is classical. Theorem \ref{thm:linear-waves} is now proved, and in Lean, and no longer quoted.
+\item \emph{What is in Lean.} Everything on domination, with the solution of Tychonoff; Theorems \ref{thm:bridge} and \ref{thm:bridge-converse}; the examples on fluids, on Burgers' equation and on transport; Example \ref{ex:waves-slowest}; Lemma \ref{lem:energy}; Theorem \ref{thm:energy}, for quasilinear systems and with a symmetrizer, and what follows from it: Example \ref{ex:energy-cones}, Proposition \ref{prop:several}, Corollary \ref{cor:states}, and Theorem \ref{thm:linear-waves} for a metric of class $C^1$; Theorem \ref{thm:slab}, with the theorem of Hopf and Rinow for Riemannian manifolds; Example \ref{ex:too-fast}. The whole was read by a second reader (\texttt{audit/dominating.json}; for Theorem \ref{thm:bridge-converse} and the examples on fluids, Burgers' equation, waves and transport, the file \texttt{AUDIT-2.json} of the target \texttt{T-loc-pde-negative-examples}; for Theorem \ref{thm:energy} and what follows from it, that of the target \texttt{T-loc-dominating-energy}).
 \item \emph{What would come next:} equations on metrics, where all this has to be done after a choice of coordinates.
 \end{itemize}
 \end{forauthor}

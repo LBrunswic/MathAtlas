@@ -1,0 +1,226 @@
+{
+ "target": "T-loc-dominating-energy",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "summary": "The seven findings of AUDIT-1 are closed and no statement is weakened. One false docstring is left, on an example. The exact correction is in docstring_changes[0]; it touches no statement and no proof.",
+ "labels": [
+  {
+   "label": "def:energy-current",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged; contDiffOn_readSymbolIn: the regularity asked in the preferred charts holds in every chart of the maximal C2 atlas."
+  },
+  {
+   "label": "thm:energy",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged (elaborated type equal to that of AUDIT-1)."
+  },
+  {
+   "label": "prop:several",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged."
+  },
+  {
+   "label": "cor:states",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged."
+  },
+  {
+   "label": "ex:energy-cones",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "now complete: flowOn_dominates_ode is the last clause of (a), for Causal.Ode.causality of a field of class C1 on an open set (the whole space is dom = the whole space); (b) is for Causal.waveEquation."
+  },
+  {
+   "label": "ex:waves-slowest",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "dominates_waveEquation_iff: F Euclidean of any finite dimension, 2 <= k <= infinity, one solution, t increasing along the closed field: dominates iff each fibre contains the light cone. Any open field in P."
+  },
+  {
+   "label": "thm:slab (3)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged."
+  },
+  {
+   "label": "thm:linear-waves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "unchanged; the anchor is coneCausality_dominates_linearWaveEquation, g of class C1. linearWaveEquation_minkowski_sol: on Minkowski space, with X = a = h = 0, the same set of solutions as Causal.waveEquation on every open set."
+  }
+ ],
+ "audit_1_findings": {
+  "1": "closed",
+  "2": "closed (pin 5790d9cf, Causal.waveEquation)",
+  "3": "closed: scaledBurgers_dominates, symmetrizer in {1,2} depending on (p,z), not continuous, constants |c| <= 1",
+  "4": "closed: contDiffOn_readSymbolIn, contDiffOn_readFormIn",
+  "5": "closed: flowOn_dominates_ode",
+  "6": "closed: Metric.hessianIn",
+  "7": "closed: two derived or moved, three kept and said so in the docstrings, as far as chartD, symmD and rayFieldPair are concerned"
+ },
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build LorentzScaffold.Dominating: ok. The 9 files with -DwarningAsError=true: exit 0, no message. 202 declarations: propext, Classical.choice, Quot.sound at most. Import gate ok."
+ },
+ "comparison": "Source: the statements of all the declarations of AUDIT-1 are unchanged, except the four removed duplicates of Causal (WaveAt, WaveAt.congr, waveEquation, waveEquation_isSolution_iff), the renaming hessIn -> hessianIn, and the move of eventually_frequently_lt_of_dAt_pos to the namespace SymmetricHyperbolic. Elaborated types: 42 of the declarations of the REPORT compared with the output kept from AUDIT-1; the only differences are the two where SymmetricHyperbolic.waveEquation became Causal.waveEquation, equal to it by rfl.",
+ "name_clashes": "None: the root Lorentz, the 366 built modules of Causal and LorentzScaffold.Dominating are imported together. The 343 other modules of Causal were not imported; no file of Causal declares in the namespaces SymmetricHyperbolic or _root_.Lorentz (there is Causal.Lorentz, which is another one).",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Examples.lean, docstring of scaledBurgers_dominates",
+   "what": "The docstring says that the light cones dominate the divided equation « at its solutions with |u| <= 1, for instance at the constants ». The theorem is for the constants only.",
+   "fix": "docstring_changes[0]."
+  }
+ ],
+ "docstring_changes": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Dominating/Examples.lean",
+   "replace": "the light cones dominate Burgers' equation divided by `c(p, u)` at its solutions with `|u| ≤ 1`, for\ninstance at the constants `c`, `|c| ≤ 1`. -/",
+   "by": "the light cones dominate Burgers' equation divided by `c(p, u)` at its\nconstant solutions `c`, `|c| ≤ 1`. -/"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Dominating/LinearWave.lean",
+   "replace": "> Let $M$ be a manifold of class $C^\\infty$, $g$ a Lorentzian metric of class $C^\\infty$ on $M$ with a time orientation, and let $\\mathrm{Sol}(U)$ be the set of the functions\n> $u:U\\to\\R$ of class $C^2$ such that $\\Box_gu+X(u)+au=h$, where $X$ is a vector field and $a$, $h$ are functions of class $C^\\infty$ on $M$. All the solutions are determined by\n> the past and by the future, for the causality of $g$. (`thm:linear-waves`)",
+   "by": "> Let $M$ be a manifold of class $C^\\infty$, $g$ a Lorentzian metric of class $C^1$ on $M$ with a time orientation, $X$ a continuous vector field, $a$ a continuous function and $h$\n> any function on $M$. Let $\\mathrm{Sol}(U)$ be the set of the functions $u:U\\to\\R$ of class $C^2$ such that $\\Box_gu+X(u)+au=h$ […]. All the solutions are determined by the past\n> and by the future, for the causality of $g$. (`thm:linear-waves`)"
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/Dominating/LinearWave.lean",
+   "replace": "| `g` of class `C^∞`, time-oriented | ⚠ weakened: of class `C¹`; `C²` in the variant for piecewise `C¹` curves |\n| `X`, `a`, `h` of class `C^∞` | ⚠ weakened: `X`, `a` continuous, `h` any function |",
+   "by": "| `g` of class `C¹`, time-oriented | ✓ carried; `C²` in the variant for piecewise `C¹` curves |\n| `X`, `a` continuous, `h` any function | ✓ carried |"
+  }
+ ],
+ "docstring_changes_note": "The first closes the finding. The two others only follow the new text of thm:linear-waves: apply them with text_changes. Both files typecheck with these changes, -DwarningAsError=true.",
+ "text_changes": [
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "replace": "\\label{thm:linear-waves}\\admitted{classical, \\cite[Section 7.4]{HE}; proved in Section \\ref{sec:energy}. The local uniqueness across a space-like hypersurface is in Lean, for symmetric hyperbolic systems (\\texttt{SymmetricHyperbolic}); its application to Definition \\ref{def:determined} is not}",
+   "by": "\\label{thm:linear-waves}\\lean{Lorentz.coneCausality_dominates_linearWaveEquation, Lorentz.causality_dominates_linearWaveEquation, Lorentz.linearWaveEquation_isSolution_iff, Lorentz.Metric.dAlembert_eq}"
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "replace": "Let $M$ be a manifold of class $C^\\infty$, $g$ a Lorentzian metric of class $C^\\infty$ on $M$ with a time orientation, and let $\\mathrm{Sol}(U)$ be the set of the functions $u:U\\to\\R$ of class $C^2$ such that $\\Box_gu+X(u)+au=h$, where $X$ is a vector field and $a$, $h$ are functions of class $C^\\infty$ on $M$.",
+   "by": "Let $M$ be a manifold of class $C^\\infty$, $g$ a Lorentzian metric of class $C^1$ on $M$ with a time orientation, $X$ a continuous vector field, $a$ a continuous function and $h$ any function on $M$. Let $\\mathrm{Sol}(U)$ be the set of the functions $u:U\\to\\R$ of class $C^2$ such that $\\Box_gu+X(u)+au=h$, where, in a chart, $\\Box_gu=\\sum_{i,j}g^{ij}\\bigl(\\partial_i\\partial_ju-\\sum_k\\Gamma^k_{ij}\\partial_ku\\bigr)$."
+  },
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "replace": "\\item \\emph{Theorem \\ref{thm:linear-waves}} is proved in Chapter~\\ref{ch:dominating}, by hand.",
+   "by": "\\item \\emph{Theorem \\ref{thm:linear-waves}} is proved in Chapter~\\ref{ch:dominating}, and is in Lean, for a metric of class $C^1$. The Lean proof uses the energy of the scalar equation in a chart, and not an orthonormal frame."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "{A causality of cones which dominates the wave equation, and along which time increases, contains the light cones.}",
+   "by": "{A causality of cones along which time increases dominates the wave equation if and only if it contains the light cones.}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Causal.lightCone_leNested_of_dominates, Causal.dominates_waveEquation_real_iff}",
+   "by": "Causal.lightCone_leNested_of_dominates, Causal.dominates_waveEquation_real_iff, SymmetricHyperbolic.dominates_waveEquation_iff}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "On $\\R\\times\\R$ the converse is true: the light cones dominate, by d'Alembert's formula and Theorem \\ref{thm:bridge}. For $n\\geq2$ they dominate by Example \\ref{ex:energy-cones} (b), which is not in Lean.",
+   "by": "The converse is true: the light cones dominate, by Example \\ref{ex:energy-cones} (b), and so does every faster causality. So \\emph{the causality of a closed cone field $C$ with $dt>0$ on $C$ dominates the equation at a given solution if and only if $C$ contains the light cones}. On $\\R\\times\\R$, d'Alembert's formula and Theorem \\ref{thm:bridge} are enough."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\label{def:energy-current}",
+   "by": "\\label{def:energy-current}\\lean{SymmetricHyperbolic.SymmetricSystem, SymmetricHyperbolic.SymmetricSystem.equation, SymmetricHyperbolic.SymmetricSystem.isSolution_iff, SymmetricHyperbolic.SymmetricSystem.energyCurrent, SymmetricHyperbolic.SymmetricSystem.eq_energyCurrent_iff}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\label{thm:energy}\\admitted{proved here, from Lemma \\ref{lem:energy} and Theorem \\ref{thm:bridge}, which are in Lean}",
+   "by": "\\label{thm:energy}\\lean{SymmetricHyperbolic.SymmetricSystem.dominates, SymmetricHyperbolic.SymmetricSystem.uniqueAcross, SymmetricHyperbolic.dominates_of_isSymmetrization}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\label{ex:energy-cones}\\admitted{proved here; not in Lean}",
+   "by": "\\label{ex:energy-cones}\\lean{SymmetricHyperbolic.transportSystem_energyCurrent, SymmetricHyperbolic.flow_dominates, SymmetricHyperbolic.transport_mem_iff, SymmetricHyperbolic.flowOn_dominates_ode, SymmetricHyperbolic.waveForm_self, SymmetricHyperbolic.image_waveForm, SymmetricHyperbolic.waveForm_mem_iff, SymmetricHyperbolic.lightCone_dominates_waveEquation, SymmetricHyperbolic.minkowski_dominates_waveEquation}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "With $z=0$ and $\\abs a=\\abs b$, it takes all the light-like directions. So the light cone",
+   "by": "With $z=0$ and $\\abs a=\\abs b$, it takes all the light-like directions, and with any $z$ it takes all the values of the light cone. So the light cone"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "let $e_0,\\dots,e_n$ be vector fields of class $C^\\infty$, orthonormal for $g$",
+   "by": "let $e_0,\\dots,e_n$ be vector fields of class $C^1$, orthonormal for $g$"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "where the dots are affine functions of $(a,b,z)$ with coefficients of class $C^\\infty$.",
+   "by": "where the dots are linear functions of $(a,b,z)$ with continuous coefficients, plus a multiple of $h$, which disappears in the difference of two solutions."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "then $(a,b,z)$ is the same for both. So we conclude as in the proof of Theorem \\ref{thm:energy}.",
+   "by": "then $(a,b,z)$ is the same for both. The proof of Theorem \\ref{thm:energy} uses of $f$ only that it is Lipschitz in the unknown, locally uniformly in $x$. So we conclude in the same way."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\label{prop:several}\\admitted{proved here; not in Lean}",
+   "by": "\\label{prop:several}\\lean{SymmetricHyperbolic.SymmetricSystem.energyCurrent_mem_of_isCompl, SymmetricHyperbolic.SymmetricSystem.dominates_of_isCompl}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Causal.eq_of_determined_manifoldSlab}\\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\\lambda,\\omega}$ dominates the system, and that \\eqref{eq:speed-bound} gives this is Theorem \\ref{thm:energy}}",
+   "by": "Causal.eq_of_determined_manifoldSlab, SymmetricHyperbolic.eq_of_speed_le_manifoldSlab}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "\\label{cor:states}\\admitted{proved here; not in Lean}",
+   "by": "\\label{cor:states}\\lean{SymmetricHyperbolic.SymmetricSystem.dominates_of_states}"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Theorem \\ref{thm:linear-waves} is now proved, and no longer quoted.",
+   "by": "Theorem \\ref{thm:linear-waves} is now proved, and in Lean, and no longer quoted."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Example \\ref{ex:waves-slowest}, except that the light cones dominate for $n\\geq2$; Lemma \\ref{lem:energy};",
+   "by": "Example \\ref{ex:waves-slowest}; Lemma \\ref{lem:energy}; Theorem \\ref{thm:energy}, for quasilinear systems and with a symmetrizer, and what follows from it: Example \\ref{ex:energy-cones}, Proposition \\ref{prop:several}, Corollary \\ref{cor:states}, and Theorem \\ref{thm:linear-waves} for a metric of class $C^1$;"
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "Theorem \\ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, and (3) from the domination; Example \\ref{ex:too-fast}. By hand: Theorem \\ref{thm:energy} and what follows from it.",
+   "by": "Theorem \\ref{thm:slab}, with the theorem of Hopf and Rinow for Riemannian manifolds; Example \\ref{ex:too-fast}."
+  },
+  {
+   "file": "lectures/ett/16-dominating.tex",
+   "replace": "the file \\texttt{AUDIT-2.json} of the target \\texttt{T-loc-pde-negative-examples}).",
+   "by": "the file \\texttt{AUDIT-2.json} of the target \\texttt{T-loc-pde-negative-examples}; for Theorem \\ref{thm:energy} and what follows from it, that of the target \\texttt{T-loc-dominating-energy})."
+  },
+  {
+   "file": "lectures/ett/18-two-causalities.tex",
+   "replace": "\\admitted{the domains are in Lean; that the equation is determined by the past and by the future for $\\mathscr C_c$ is Theorem \\ref{thm:linear-waves}}",
+   "by": "\\admitted{the domains are in Lean, and so is Theorem \\ref{thm:linear-waves}, which gives that the equation is determined by the past and by the future for $\\mathscr C_c$; its application to this equation is not written}"
+  },
+  {
+   "file": "lectures/ett/PLAN.md",
+   "replace": "`thm:linear-waves` is proved in 16, by hand |",
+   "by": "`thm:linear-waves` is proved in 16, and in Lean for a metric of class C¹ (`Lorentz.Dominating.LinearWave`) |"
+  },
+  {
+   "file": "lectures/ett/PLAN.md",
+   "replace": "`Causal.DominatingSlab`, 2026-12-31), except `thm:energy` and what follows from it: target T-loc-dominating-energy |",
+   "by": "`Causal.DominatingSlab`, and in lean-lorentz `Lorentz.Dominating` for `thm:energy` and what follows from it, 2026-12-31) |"
+  },
+  {
+   "file": "lectures/ett/PLAN.md",
+   "replace": "(b) Chapter 16 in Lean, `thm:linear-waves` with it, from `SymmetricHyperbolic`; (c) a maximal extension for a theory whose causality is not that of the light cones; (d) the ladder",
+   "by": "(b) a maximal extension for a theory whose causality is not that of the light cones; (c) the ladder"
+  }
+ ],
+ "text_changes_note": "Each « replace » occurs exactly once in the present files (checked by script). On a copy with all of them applied, the lecture gate passes with the scaffold files counted as strict, and the notes compile with no undefined reference. Apply after the graduation: tools/lecture.py accepts strict names only.",
+ "graduation": {
+  "to": "lean-lorentz/Lorentz/Dominating.lean and lean-lorentz/Lorentz/Dominating/{Form,System,Normed,Transport,Examples,Wave,Slab,LinearWave}.lean",
+  "steps": "LorentzScaffold. -> Lorentz. in the imports; import Lorentz.Dominating in Lorentz.lean"
+ }
+}
