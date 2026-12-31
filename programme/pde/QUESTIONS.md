@@ -26,7 +26,7 @@ Hence dominating cones are the duals of convex cones of « good » covectors. Co
 *P hyperbolic in the direction dt, Γ the component of dt in {P_m ≠ 0}, Γ\* its dual. Γ\* dominates. Each causality which dominates, along which t increases, invariant by translation, causally arc-connected and with ≤ closed, is faster than that of Γ\*.*
 
 *Idea*: the covectors positive on a dominating cone form a convex set, which contains dt and no characteristic covector; so it is in Γ. A closed semigroup whose elements can be cut into small ones is a convex cone. The part on cones follows also from a classical fact: the hull of the support of the fundamental solution is Γ\* [JMR, p. V-4].
-**checked_by: second reader.** Lean, for the wave equation in every dimension: `Causal.lightCone_leNested_of_dominates`; on R × R the light cones dominate, `Causal.lightCone_dominates_waveEquation_real`.
+**checked_by: second reader.** Lean, for the wave equation in every dimension: `Causal.lightCone_leNested_of_dominates`; the converse, in every dimension: `SymmetricHyperbolic.dominates_waveEquation_iff`.
 
 ### R4. Smooth linear waves: the light cones are the slowest
 *Let Pu = □_g u + X(u) + au, g smooth, dt time-like, C a closed cone field with dt > 0 on C and no empty fibre, which dominates P. Then C contains the light cones.*

@@ -2225,3 +2225,9 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - commits: 76036dae, f0a06c1c
 - asked of the author: may an equation be a separated presheaf of sets (distributions, entropy solutions), in place of maps? May « dominates the past » be a definition of its own?
 - next: T-loc-dominating-energy; then Osgood ⟺ no bubble (R5) and the theorem in dimension 1+1 (R13)
+
+## 2026-12-31 · T-loc-dominating-energy
+- closed in lean-lorentz, more than the text: on manifolds, with a symmetrizer; linear waves for a metric of class C¹; the wave equation in every dimension, « dominates with t increasing ⟺ contains the light cones ». Audits minor, minor (one docstring, fixed).
+- the answer to the author's question of 2026-12-31 is in Lean: a bound on the speed of the energy current on a slab gives a static dominating causality, and one slice determines the solution.
+- commits: b8a95a57 (pin), 18edef7b
+- in progress: T-lor-osgood-bubble. Not pushed yet: the hub gate waits for it.
