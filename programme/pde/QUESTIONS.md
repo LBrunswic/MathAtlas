@@ -192,4 +192,4 @@ n ≥ 4, where the fundamental solutions are not positive; and whether an except
 - **Transport for 1 − b < 2a**: R15.
 - **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
 - **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].
-- **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it.
+- **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it (Lean, one space dimension: `Causal.HeatHorizontal.rayCausality_dominates_heat_iff`).

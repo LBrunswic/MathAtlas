@@ -22,8 +22,8 @@ No text. The hypothesis on the causality is asked for the points before `p` in o
 ## SCOPE (disclosed)
 
 * The solutions of `verticalEquation` have no regularity; the solutions added here are of class `C^∞`.
-* For the equation of heat the horizontal half-line is expected to dominate, since its smooth solutions are analytic in `x`. This analyticity
-  is not in mathlib, and nothing is stated here.
+* By contrast, the horizontal half-lines dominate the equation of heat, since its solutions of class `C^∞` are analytic in `x`:
+  `Causal.HeatHorizontal.horizontal_dominates_heat` (`Causal.Model.HeatHorizontal.Dominates`).
 
 Provenance: mathlib `fabf563a` (tag `v4.31.0`), pinned via `lakefile.toml`.
 -/
