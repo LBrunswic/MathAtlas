@@ -12,7 +12,7 @@ import Causal.Model.StaticCauchy
 
 Target `T-abs-determination` (`programme/roadmap.toml`, DEC-385); layer 3: models are imported. **No label is marked**: no
 label of `ETT.tex`. The examples are those of the lecture notes, `lectures/ett/15-determination.tex` and
-`lectures/ett/17-two-causalities.tex`.
+`lectures/ett/18-two-causalities.tex`.
 
 | the text | theorem |
 |---|---|
@@ -39,7 +39,8 @@ normed space it is the library's `slopeCone` (`speedCausality_eq_slopeCone`).
 
 ## SCOPE (disclosed)
 
-* The equation of `ex:slow`, `∂ₜ²u = c² ∂ₓ²u`, is not in Lean, nor the solution of Tychonoff quoted in `ex:heat`: only the domains are.
+* The equation of `ex:slow`, `∂ₜ²u = c² ∂ₓ²u`, is not in Lean: only the domains are. The solution of Tychonoff quoted in `ex:heat` is
+  `Causal.exists_tychonoff` (`Causal.Model.Dominating`).
 * `determination_example` is about the equation « `u` does not depend on `t` » (`verticalEquation`), whose solutions are determined
   by the past for the static causality of any geodesic space (`verticalEquation_determinedByPast`).
 * `Causal.Flat.CBG` is imported for the diamonds of Minkowski space (`mdiamond`).

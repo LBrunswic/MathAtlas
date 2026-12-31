@@ -1,0 +1,181 @@
+{
+ "target": "T-loc-dominating-slab",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:speed-cones",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "speedCone: 0 < dt(z) and |dx(z)| <= lam(t) om(dist x x0) dt(z), with dt, dx the differentials of the time and of the position. manifoldSlab with SpeedNorm.ofRiemannian: the norm is that of T_xN given by the RiemannianBundle, dist is the infimum of the lengths (IsRiemannianManifold.out). normedSlab: mem_speedCone_normedSlab gives the vectors (t',x'), any norm. No empty fibre: speedCone_nonempty."
+  },
+  {
+   "label": "thm:slab (1)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exists_static_leNested is the text: tau strictly increasing and continuous on I, image open and order-connected (so a homeomorphism onto an open interval), e : N ≃ₜ X with X a complete GeodesicSpace, stripCausality = pullback of the library's staticCausality by (tau(t), e(x)), the image being tau(I) x X, and LeNested, which is <= on every open set, the text's « slower » (def:nested, <= only). It is for every closed cone field contained in C_{lam,om}. SlowGrowth is continuity and positivity on [0,oo[ and Tendsto (int_0^R 1/om) atTop atTop, equivalent to the integral being infinite since 1/om > 0; satisfied by constants and 1+r, refuted for 1+r^2. I non-empty is implicit in the text. def:static asks X separable: checked by a probe, X is homeomorphic to a proper space. The probe also derived this existence statement for manifoldSlab under the Riemannian hypotheses. d': see readings."
+  },
+  {
+   "label": "thm:slab (2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "IsCauchySurface (each inextensible causal curve meets the slice in exactly one point) for P.causality, every a in I, for any ConePair whose closed field is in C_{lam,om}. The only hypothesis on C beyond the inclusion is that no fibre is empty, weaker than a continuous vector field in C. Regularity of the fibres is derived from the inclusion."
+  },
+  {
+   "label": "thm:slab (3)",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, disclosed, as dispatched: DeterminedByPast and DeterminedByFuture are hypotheses, in place of the symmetric system and eq:speed-bound. A probe composed it with UniqueAcross.dominates of the bridge on R x E: from UniqueAcross for C_{lam,om} one gets v = u. So only thm:energy is left."
+  },
+  {
+   "label": "ex:too-fast",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Signs rederived from the text: x' = x^2 along x = -1/(s-c), t+1/x constant, 0 < c < t. Every assertion is in Lean, for psi = expNegInvGlue: escape inextensible, no slice is Cauchy, v is C^oo and a solution, 0 for t <= 0, 0 near each point of {t=0}, not 0; determined by the past and the future at every solution. The equation at class C^oo is the text's (isSolution_iff). Only « the event (t,x) is on escape (t+1/x) » is not stated; it was checked by a probe in five lines."
+  },
+  {
+   "label": "ex:growing",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Partial, disclosed: u is DeterminedByPast in place of the symmetric system. Otherwise at least the text: R >= 0, any norm, v = u near each point of the set. growing_example satisfies all the hypotheses, with v different from u. dist_zero is the log(1+|x|) of the solution."
+  }
+ ],
+ "product_manifold": "ok: prodSelfChartedSpace is by definition mathlib's prodChartedSpace; its chart at p is (t,x) -> (t, chartAt p.2 x) (rfl). The topology of slabOpens N I is the subspace topology of the product, with the topology of N's distance. Its instances appear only through the named definitions; there is no second atlas on R x N for a generic N. The case N = E is left to normedSlab, disclosed.",
+ "riemannian": "ok: elaborated types show MetricSpace, ChartedSpace, IsManifold 1, RiemannianBundle, IsContinuousRiemannianBundle, IsRiemannianManifold, FiniteDimensional, CompleteSpace, nothing else. A probe started from the text's hypotheses (Hausdorff, countable basis, connected, class C^oo with IsContMDiffRiemannianBundle, complete for riemannianMetricSpace): T3, IsManifold 1 and the continuity of h follow, and (2) follows with the cones written with mfderiv, the norm of T_xN and riemannianEDist. properSpace_of_riemannian and geodesicSpace_of_riemannian are the two parts of Hopf-Rinow (closed balls compact; a shortest path between any two points), without geodesics as solutions of an equation. grep: mathlib at the pin has no such theorem. The strict libraries have relatives, not this one: Causality.PastComplete.causallyCompact (Causal/Complete/Compact.lean) is a causal form, for complete causalities; its static case needs a geodesic space, so it does not give the case of lengths. Causal.Flat has induced length distances (LocalLengthSpace) without such a theorem. lean-lorentz only mentions it. lean-gx, outside the two libraries, has the case of hyperbolic surfaces (GX/Hyperbolic/Plane.lean). So properSpace_of_riemannian and geodesicSpace_of_riemannian are not duplicates.",
+ "readings": [
+  {
+   "what": "d'(x,y) = smallest time of a path at speed om(rho) (runDist)",
+   "ruling": "legitimate: the statement (1) names no distance, and the two distances are equal. A piecewise C^1 path of h'-length L, reparametrized by h'-length, is a run of time L. Conversely, near a point d' <= (1+eps) d/om(rho), so along a run of time T the h'-distance has derivative at most 1, and d' <= T. One sentence in the proof of (1) makes the link, see text_changes."
+  }
+ ],
+ "instances": "SpeedNorm (normed, Riemannian), Slab (three), SlowGrowth (constant, 1+r), LengthMetric, SpeedFn: all inhabited. isCauchySurface_linear, isCauchySurface_strip (I = ]0,1[, lam = 1/t), isCauchySurface_flat (Riemannian), growing_example. Not vacuous.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "nine modules built one at a time; each compiles with -DwarningAsError=true without a warning; axioms collected for all 387 constants: propext, Classical.choice, Quot.sound."
+ },
+ "scope": "git status: only the dispatched files, the campaign directories of the wave, the audited files of the two other targets, and programme/roadmap.toml (dispatch). No strict file changed.",
+ "duplicates": "No declared name of these files is declared in the strict libraries nor in the five other files of the wave. By content: findings 3 and 4. lineField and rayPair overlap only for a constant field; both are kept.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/DominatingSlab/{Strip,Growth,Length,Normed}.lean, lean-causal/scaffold/CausalScaffold/DominatingSlab.lean",
+   "what": "kb 0006 asks for a SCOPE section, and these five docstrings have none; the last one has no hypothesis checklist either. Nothing they say is false.",
+   "fix": "Add « ## SCOPE (disclosed) » (for instance: « Nothing else is claimed », and in Normed and DominatingSlab.lean: « (3) for a symmetric system needs thm:energy, not in Lean »), and in DominatingSlab.lean a checklist which points to that of Slab and Riemannian."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/DominatingSlab/RunDist.lean:32-34",
+   "what": "The hand argument that runDist is the infimum of the h'-lengths speaks of paths of class C^1 only; a run is only Lipschitz, so it proves one inequality.",
+   "fix": "Add the second inequality: near a point d' <= (1+eps) d/w, so the h'-distance along a run has derivative at most 1."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/DominatingSlab.lean:635",
+   "what": "verticalEquation_determined (45 lines) follows from verticalEquation_dominates of Model/DominatingBridge.lean, by Dominates.of_faster and ConePair.leNested_of_subset; checked by a probe, six lines. TooFast.equation (l. 219) likewise rewrites localEquation of Dominating.lean.",
+   "fix": "At graduation, after the five files of the wave: replace the proof, and define TooFast.equation by localEquation if it stays short. Optional."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/DominatingSlab.lean:603",
+   "what": "The type Causal.Flat has the name of the namespace Causal.Flat of about a hundred strict files. It is legal, and confusing.",
+   "fix": "Rename, for instance EuclideanManifold; also the name in SCOPE and in kb_proposals."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/DominatingSlab/Riemannian.lean:408",
+   "what": "The existence statement of (1) is given for a Slab with ProperSpace and GeodesicSpace; for a Riemannian manifold only leNested_static_manifoldSlab, where the properties of tau and d' are spread over other declarations.",
+   "fix": "Optional: add exists_static_leNested_manifoldSlab (two haveI and exists_static_leNested); then it can replace the first two names of the \\lean of thm:slab."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/DominatingSlab.lean:39",
+   "what": "SCOPE does not say that « the event (t,x), t > 0, x < -1/t, is on the curve with c = t+1/x in ]0,t[ » is not stated.",
+   "fix": "Add the five-line lemma (escape (t+1/x) t = (t,x)), or the sentence in SCOPE."
+  }
+ ],
+ "lean_names": {
+  "def:speed-cones": "\\lean{Causal.Slab.speedCone, Causal.Slab.mem_speedCone_iff, Causal.manifoldSlab}",
+  "thm:slab": "\\lean{Causal.Slab.exists_static_leNested, Causal.leNested_static_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab}\\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\\lambda,\\omega}$ dominates the system, and that \\eqref{eq:speed-bound} gives this is Theorem \\ref{thm:energy}}",
+  "ex:too-fast": "\\lean{Causal.TooFast.too_fast, Causal.TooFast.inextensible_escape, Causal.TooFast.isSolution_iff, Causal.TooFast.wave_eq_zero_of_nonpos}",
+  "ex:growing": "\\lean{Causal.Growing.eventuallyEq, Causal.Growing.dist_zero}"
+ },
+ "text_changes": [
+  {
+   "where": "lectures/ett/16-dominating.tex:157",
+   "replace": "\\label{def:speed-cones}",
+   "by": "\\label{def:speed-cones}\\lean{Causal.Slab.speedCone, Causal.Slab.mem_speedCone_iff, Causal.manifoldSlab}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:160",
+   "replace": "\\label{thm:slab}\\admitted{proved here; not in Lean}",
+   "by": "\\label{thm:slab}\\lean{Causal.Slab.exists_static_leNested, Causal.leNested_static_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab}\\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\\lambda,\\omega}$ dominates the system, and that \\eqref{eq:speed-bound} gives this is Theorem \\ref{thm:energy}}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:164",
+   "replace": "Let $C\\subset C_{\\lambda,\\omega}$ be a closed cone field, and assume that there is a continuous vector field $X$ on $M$ with $X(y)\\in C(y)$ for every $y\\in M$. Then each slice",
+   "by": "Let $C\\subset C_{\\lambda,\\omega}$ be a closed cone field with no empty fibre. Then each slice"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:178, at the end of the paragraph",
+   "insert": "So $d'(x,y)$ is also the smallest time in which one goes from $x$ to $y$ with a speed, for $h$, which is at most $\\omega(\\rho)$ at each point.",
+   "note": "Links the text's d' to the Lean's (SpeedFn.runDist), and is the only sentence needed for the reading of d'."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:182",
+   "replace": "By Peano's theorem, there is an integral curve of $X$ through each point, and it is a causal curve of $C$ which is not constant, since $dt(X)>0$: so $C$ is without end point.",
+   "by": "As no fibre of $C$ is empty, for each $p\\in M$ there is a causal curve of $C$ from $p$ to a point different from $p$: this is Peano's argument, in part 3 of the proof of Theorem \\ref{thm:smooth-clock}. For the opposite cones, it gives a causal curve of $C$ which ends at $p$ and comes from another point. So $C$ is without end point.",
+   "lean": "Causal.ClosedConeField.exists_ne_coneLe, Causal.ClosedConeField.exists_ne_coneLe_left"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:184",
+   "replace": "So $C_{\\lambda,\\omega}$ is a closed cone field, and it contains the vector field $\\partial_t$.",
+   "by": "So $C_{\\lambda,\\omega}$ is a closed cone field, and none of its fibres is empty, since they contain $\\partial_t$."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:189",
+   "replace": "\\label{ex:too-fast}\\admitted{proved here; not in Lean}",
+   "by": "\\label{ex:too-fast}\\lean{Causal.TooFast.too_fast, Causal.TooFast.inextensible_escape, Causal.TooFast.isSolution_iff, Causal.TooFast.wave_eq_zero_of_nonpos}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:206",
+   "replace": "contained in $C_{\\lambda,\\omega}$, each with a continuous vector field, then",
+   "by": "contained in $C_{\\lambda,\\omega}$, with no empty fibre, then"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:207",
+   "replace": "and if $C_u$ contains a continuous vector field, the domains",
+   "by": "and if no fibre of $C_u$ is empty, the domains"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:217",
+   "replace": "\\label{ex:growing}",
+   "by": "\\label{ex:growing}\\lean{Causal.Growing.eventuallyEq, Causal.Growing.dist_zero}",
+   "note": "The Lean asks u to be determined by the past, in place of the symmetric system; the link is thm:energy, as for (3)."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:232",
+   "insert": "Also in the list of what is in Lean: Theorem \\ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, assertion (3) from the domination, and Example \\ref{ex:too-fast}. What is left by hand for (3) is Theorem \\ref{thm:energy}.",
+   "note": "To be merged with the sentence of T-abs-dominating/AUDIT-2.json."
+  }
+ ],
+ "graduation": {
+  "order": [
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/RunDist.lean -> lean-causal/Causal/DominatingSlab/RunDist.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Growth.lean -> lean-causal/Causal/DominatingSlab/Growth.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Length.lean -> lean-causal/Causal/DominatingSlab/Length.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Strip.lean -> lean-causal/Causal/DominatingSlab/Strip.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Slab.lean -> lean-causal/Causal/DominatingSlab/Slab.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Normed.lean -> lean-causal/Causal/DominatingSlab/Normed.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Riemannian.lean -> lean-causal/Causal/DominatingSlab/Riemannian.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab.lean -> lean-causal/Causal/DominatingSlab.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/DominatingSlab.lean -> lean-causal/Causal/Model/DominatingSlab.lean"
+  ],
+  "master": [
+   "After the five files of the two other targets, if finding 3 is applied.",
+   "Change the imports and the module names in the docstrings.",
+   "Strip, and so Slab, Normed, Riemannian and DominatingSlab.lean, import Causal.Model.{Complete,Determination,StaticCauchy}: they are layer 3 outside Causal/Model, as Causal/Ode/Speed.lean is. No layer 1 module may import them. RunDist, Growth and Length import no model."
+  ]
+ }
+}

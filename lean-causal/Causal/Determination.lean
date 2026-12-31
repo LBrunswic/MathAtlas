@@ -9,7 +9,7 @@ import Causal.NestedClosed
 
 Target `T-abs-determination` (`programme/roadmap.toml`, DEC-385); layer 1: no model is imported. **No label is marked**: no
 label of `ETT.tex`. The statements are those of the lecture notes, `lectures/ett/15-determination.tex` and
-`lectures/ett/17-two-causalities.tex`; their labels are given between brackets.
+`lectures/ett/18-two-causalities.tex`; their labels are given between brackets.
 
 > Let $u\in\mathrm{Sol}(M)$ be determined by the past, let $S$ be a closed subset of $M$, and let $v\in\mathrm{Sol}(M)$ be equal
 > to $u$ on a neighbourhood of $S$. Then every point of $D^+(S)$ has a neighbourhood on which $v=u$. (`thm:determination`)

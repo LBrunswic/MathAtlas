@@ -1,0 +1,51 @@
+{
+  "target": "T-loc-dominating-bridge",
+  "auditor_round": 1,
+  "verdict": "minor",
+  "labels": [
+    {
+      "label": "def:unique-across (lectures/ett/16-dominating.tex:39-45; not a ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "UniqueAcross is the conjunction of the two assertions, with the signs of the text: Up has v = u where phi < phi(p), Down where phi > phi(p). V, p in V, v in Sol(V), phi are all quantified inside, V being any open set; dphi_p > 0 on C(p) is asked at p only (IncAt), and phi is C^infinity on V, not C^1, so the hypothesis is not stronger than the text's. phi : M -> R with ContMDiffOn on V is equivalent to phi : V -> R: extend by 0 in one direction, restrict in the other; V is open and contains p, so dphi_p and all the values used are the same. By hand, not in Lean; the REPORT discloses it. The definition itself asks neither u in Sol(M) nor non-empty fibres; both are extra generality."
+    },
+    {
+      "label": "thm:bridge (lectures/ett/16-dominating.tex:46-48; not a ledger label)",
+      "faithful": true,
+      "marked_correctly": true,
+      "notes": "The conclusion is DeterminedByPast and DeterminedByFuture of Causal.Determination for P.causality, P any ConePair, so any open field inside C, the empty one included. Hypotheses, from the elaborated type: normed space E of finite dimension, IsManifold of class infinity (and 1, for the type ConePair; it follows from the other), T2, sigma-compact, hreg. Nothing hidden: no Nonempty, no hypothesis on B, on the equation or on the dimension. hreg is the half-space condition of def:conefield, which the library's ClosedConeField does not contain since it allows full fibres. It is needed: on R with the full field and Sol(U) all the maps, UniqueAcross is void and the conclusion is false. Dropping 'no empty fibre' is right: if C(p) is empty, phi constant satisfies the condition on dphi_p, and v = u on the empty set {phi < phi(p)}, so v = u near p. Dropping u in Sol(M) is right: the proof restricts v only."
+    }
+  ],
+  "build": {
+    "ok": true,
+    "sorry": 0,
+    "axioms": "standard"
+  },
+  "instance": {
+    "ok": true,
+    "notes": "bridge_example puts together, on R x R: regular fibres, non-empty fibres, u = x a solution, UniqueAcross proved for it, and v = 0 another solution equal to u near no point. The remaining hypotheses are instances of R x R, checked by the application of UniqueAcross.determined. UniqueAcross is not void: with C(p) = the half line of (1,0), phi = t satisfies IncAt. The conclusion is not void either: by halfLinePair_le_iff the points below p on its vertical line are before p in every convex open set."
+  },
+  "scope": "git status shows the two Lean files and the campaign directory of this target; the other entries are the files of the two parallel closers and the dispatch edits of programme/roadmap.toml. No strict file is changed.",
+  "report_findings_checked": "The four findings of the REPORT are right. The hand proof was read again: no gap.",
+  "findings": [
+    {
+      "severity": "minor",
+      "where": "lean-causal/scaffold/CausalScaffold/Model/DominatingBridge.lean:5-27",
+      "what": "The docstring contract (kb 0006) is incomplete in the instance file: it has no quoted sentence of the text and no '## Hypothesis checklist'. What it does say is true.",
+      "fix": "Quote thm:bridge, and add a table which says where each hypothesis of the theorem is satisfied (manifold: R x F; regular fibres: halfLinePair_regular; non-empty fibres and u in Sol(M): bridge_example; UniqueAcross: verticalEquation_uniqueAcross; open field: empty)."
+    }
+  ],
+  "graduation": {
+    "paths": {
+      "scaffold/CausalScaffold/DominatingBridge.lean": "Causal/Cone/DominatingBridge.lean",
+      "scaffold/CausalScaffold/Model/DominatingBridge.lean": "Causal/Model/DominatingBridge.lean"
+    },
+    "notes": [
+      "Neither file imports the files of the parallel closers. The first needs only Causal.*, the second Causal.Model.* and the first: graduate the first before.",
+      "Causal.Causality.Dominates (CausalScaffold/Dominating.lean, T-abs-dominating) is by definition the conjunction of the conclusion. If it graduates first, state UniqueAcross.determined with it, or add a one-line corollary, and correct the first SCOPE item.",
+      "No strict declaration is duplicated. dAt_form is a special case computed from dAt_chartVec, not in Causal.Cone.Step.Slope; it would fit there. OpenConeField.over and ClosedConeField.over have no strict counterpart; they are of general use.",
+      "Duplicate between two scaffold files: halfLine F is rayCone (1,0) of CausalScaffold/Model/Dominating.lean, and isCone_halfLine, isRegularCone_halfLine, isClosed_halfLine, halfLinePair, halfLinePair_le_iff repeat rayCone_isCone, rayCone_isRegular, isClosed_rayCone_union_zero, the pair in rayCausality, rayCausality_le_iff_of_convex. No name clashes. Keep one version when the second of the two files graduates.",
+      "The status command \\admitted{proved here; not in Lean} of thm:bridge, lectures/ett/16-dominating.tex:46, and the words 'Theorem thm:bridge which is not' at thm:energy, become false at graduation."
+    ]
+  }
+}

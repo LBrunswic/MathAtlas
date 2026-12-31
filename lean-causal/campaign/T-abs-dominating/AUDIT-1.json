@@ -1,0 +1,183 @@
+{
+ "target": "T-abs-dominating",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:dominating (lectures/ett/16-dominating.tex:15-17; not a ledger label)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Dominates is DeterminedByPast and DeterminedByFuture of Causal.Determination, which are def:determined word for word; DominatesEquation quantifies over E.IsSolution. u is any map in Dominates: weaker hypothesis, disclosed."
+  },
+  {
+   "label": "prose after def:dominating (lectures/ett/16-dominating.tex:20)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "of_faster is prop:faster applied to C and its opposite. dominatedDomain is the union over the causally arc-connected causalities on M which dominate E at u, of D+(S) and D-(S) in M. eventuallyEq_of_mem_dominatedDomain asks S closed, T2, second countable, v a solution on M, v = u near each point of S. The text's last sentence omits 'causally arc-connected' for the union; the Lean has it, and Theorem thm:determination needs it."
+  },
+  {
+   "label": "ex:no-slowest (lectures/ett/16-dominating.tex:24-26)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "constEquation is IsLocallyConstant on every open set, gluing proved; it is df = 0 (mem_constEquation_iff_hasFDerivAt). rayOne, rayTwo are the constant cone fields of (1,0), (1,1) with an empty chronology. 'No slowest' for the equation, among all the causalities: not_exists_slowest_dominatesEquation. In the class 'causally arc-connected, t increases strictly', at each u: not_exists_slowest_dominates; there C is any dominating causality slower than the members of the class, which is stronger than 'no slowest one in the class'."
+  },
+  {
+   "label": "ex:heat-dominated (lectures/ett/16-dominating.tex:30-32)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "HeatAt: ContDiffAt of order infinity (not analytic) and d/dt f = d/dx d/dx f at p; on an open U this is class C^infinity on U, so the deriv are true derivatives. Read at points of U only, through the extension by 0; restriction and gluing come from the invariance on germs. exists_tychonoff has the four properties of the text, with no hypothesis. The hypothesis on time is the text's; one point p and U = R^2 suffice. Any solution u: u + h(. - p), by linearity. galileoPlane satisfies the hypothesis."
+  },
+  {
+   "label": "ex:holomorphic (lectures/ett/16-dominating.tex:214, 222)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Complex differentiability at each point of U, on C itself with t = Re; C_1 is rayCausality 1. 'Restriction of a solution' is read as a solution on some open set containing the line: the negative answer is then stronger than for solutions on C, and it is the reading of the printed solution ('holomorphic near this line'). The counterexample is expNegInvGlue, real valued."
+  },
+  {
+   "label": "notes for the author, 'The definition' (lectures/ett/16-dominating.tex:230)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Both equivalences are proved relative to a class P; with P always true they are the note's."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of both modules; both compile with -DwarningAsError=true, no warning; #print axioms on 34 declarations: propext, Classical.choice, Quot.sound."
+ },
+ "layer": "CausalScaffold.Dominating: ladder.model_path is None; its transitive closure has 172 modules, none with Minkowski, Static, Flat, Model, Port or Cone in its name. No metric notion in a statement; hypotheses: causally_arc_connected, causal, closed Cauchy surface, all declared.",
+ "instances": "Not vacuous. dominatedDomain_example: v differs from u, the union contains a square and is not the plane. cauchySurface_dominates_example. not_exists_slowest_dominates' for not_exists_slowest_of_isCausal. rayLine_dominates_iff with rayLine_mem for the slowest one. galileoPlane for the heat.",
+ "time_reversal": {
+  "correct": true,
+  "argument": "Let C be slowest among all the causalities which dominate at u. Its opposite dominates, so x <= y for C implies y <= x for C. C is slower than C', which has no time loop, so C has none, and x = y. But u is determined by the past for C and some solution v differs from u near p, so some y different from p is before p. Contradiction.",
+  "limits": "It needs a dominating causality without time loop and a solution on M which is not u near some point. The Lean is at one u; the version for the equation has the same proof (checked, see findings)."
+ },
+ "text_changes": [
+  {
+   "where": "lectures/ett/16-dominating.tex:4",
+   "replace": "There may be no slowest one.",
+   "by": "There may be no slowest one, even when the direction of time is fixed."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:22",
+   "replace": "This is not possible in general.",
+   "by": "This is not possible in general. First, domination does not distinguish a causality from the opposite one. Assume that a causality without time loop dominates the equation, and that two solutions are not equal near some point $p$. A slowest dominating causality, among all of them, would be slower than its opposite and without time loop: so $x\\leq_Uy$ only if $x=y$. Then nothing is before $p$, and Definition \\ref{def:determined} would give the equality near $p$. So one has to fix the direction of time. Even then, there may be no slowest one."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:24",
+   "replace": "{There may be no slowest dominating causality.}\\label{ex:no-slowest}\\admitted{proved here; not in Lean}",
+   "by": "{There may be no slowest dominating causality, even among those along which time increases.}\\label{ex:no-slowest}\\lean{Causal.not_exists_slowest_dominates, Causal.not_exists_slowest_dominatesEquation, Causal.Causality.not_exists_slowest_of_isCausal}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:25, after 'and $U$ contains points $p-\\varepsilon e_i$ and $p+\\varepsilon e_i$.'",
+   "insert": "Both are causally arc-connected, and $t$ increases strictly along both."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:25, at the end",
+   "insert": "So there is no slowest dominating causality, even among those which are causally arc-connected and along which $t$ increases strictly."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:28",
+   "replace": "This equation is overdetermined, and even so, time goes forward for both causalities. So the slowest causality is not a tool that one can count on, and Definition \\ref{def:dominating} does not need it.",
+   "by": "This equation is overdetermined. On $\\R$, the same equation has a slowest dominating causality among those which are causally arc-connected and along which $t$ increases strictly. So the slowest causality is not a tool that one can count on, and Definition \\ref{def:dominating} does not need it."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:20",
+   "replace": "This holds for each dominating causality, hence on the union of all their domains.",
+   "by": "This holds for each dominating causality which is causally arc-connected, hence on the union of all their domains."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:230",
+   "replace": "If there is a slowest dominating causality, and if it is causally arc-connected, a causality is dominating if and only if it is faster than it, and your definition is the same.",
+   "by": "Among all the causalities, there is usually no slowest dominating one, because the opposite of a dominating one dominates. Consider a class which fixes the direction of time, for instance the causalities along which a given function increases strictly. If there is a slowest dominating causality in this class, and if it is causally arc-connected, a causality of the class is dominating if and only if it is faster than it, and your definition is the same."
+  },
+  {
+   "where": "lectures/ett/15-determination.tex:77",
+   "replace": "The most precise information is given by the slowest one, if there is a slowest one; there may be none (Example \\ref{ex:no-slowest}).",
+   "by": "Among those which have the same direction of time, the most precise information is given by the slowest one, if there is a slowest one; there may be none (Example \\ref{ex:no-slowest})."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:30",
+   "replace": "\\admitted{proved here from the solution of Tychonoff \\cite{Tyc}; not in Lean}",
+   "by": "\\lean{Causal.not_dominates_heat_zero, Causal.exists_tychonoff}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:31",
+   "replace": "So $\\mathscr C$ does not dominate the equation at the solution $0$.",
+   "by": "So $\\mathscr C$ does not dominate the equation at the solution $0$, nor at any other solution of class $C^\\infty$, since the equation is linear."
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex:232",
+   "replace": "Lemma \\ref{lem:energy}, Theorem \\ref{thm:determination} and Lemma \\ref{lem:nested-curves}.",
+   "by": "Definition \\ref{def:dominating}, Examples \\ref{ex:no-slowest} and \\ref{ex:heat-dominated} with the solution of Tychonoff, Lemma \\ref{lem:energy}, Theorem \\ref{thm:determination} and Lemma \\ref{lem:nested-curves}."
+  }
+ ],
+ "duplicates": [
+  {
+   "what": "rayCone (1,0) / halfLine F",
+   "keep": "rayCone and rayCausality: any direction e of any normed space",
+   "edit": "In the ray section, add `rayPair e he : ConePair V V := constPair ...` and set `rayCausality e he := (rayPair e he).causality` (rfl). In Model/DominatingBridge delete halfLine, isCone_halfLine, isRegularCone_halfLine, isClosed_halfLine; add `one_zero_ne_zero F : ((1,0) : R x F) != 0` and `mem_rayCone_one_zero : w in rayCone (1,0) <-> 0 < w.1 and w.2 = 0`; set `abbrev halfLinePair := rayPair (1,0) (one_zero_ne_zero F)`. halfLinePair_le_iff follows from rayCausality_le_iff_of_convex (he := one_zero_ne_zero F); the two membership proofs become mem_rayCone_one_zero.2 <one_pos, rfl>, and halfLinePair_regular is rayCone_isRegular.",
+   "checked": "On a temporary copy the rest of the file elaborates unchanged; the one error left there was the missing explicit he, and halfLinePair_le_iff was proved in a separate probe."
+  },
+  {
+   "what": "localEquation, zeroExt",
+   "keep": "this version: no counterpart in the strict library, the bridge or the slab files",
+   "edit": "They import no model. Move the section LocalEquation to the layer 1 file, so that T-loc-dominating-energy can use it without a model."
+  },
+  {
+   "what": "verticalEquation (Causal.Model.Determination), transport (Causal.Ode.Transport), constEquation",
+   "keep": "all three: different equations. verticalEquation has values in a type without zero, transport is a condition on pairs of points; neither is an instance of localEquation as it is",
+   "edit": "none"
+  },
+  {
+   "what": "verticalEquation_determinedByFuture",
+   "keep": "this version; it is the missing half of the strict verticalEquation_determinedByPast",
+   "edit": "may move to Causal/Model/Determination.lean"
+  }
+ ],
+ "scope": "git status: the two dispatched files and the campaign directory; the other untracked entries belong to the parallel closers. programme/roadmap.toml is modified by the dispatch. No strict file is changed.",
+ "graduation": {
+  "paths": {
+   "scaffold/CausalScaffold/Dominating.lean": "Causal/Dominating.lean",
+   "scaffold/CausalScaffold/Model/Dominating.lean": "Causal/Model/Dominating.lean"
+  },
+  "notes": [
+   "Graduate Dominating first; change the import and the module names in both docstrings.",
+   "Recommended: move the section Ray to Causal/Model/Ray.lean, imported by Causal/Model/Dominating.lean and Causal/Model/DominatingBridge.lean, so that the bridge instance does not import the complex analysis.",
+   "Then state UniqueAcross.determined of the bridge with Dominates, or add the corollary."
+  ]
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Dominating.lean:181",
+   "what": "not_exists_slowest_of_isCausal is at one solution u. The text speaks of the equation, and this version does not follow formally: the slowest causality is there compared only with those which dominate at every solution.",
+   "fix": "Add the version with DominatesEquation (hypotheses: u, v solutions which differ near p, C' dominates the equation, C' causal). The same proof compiles, with dual_dominatesEquation_iff."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/Dominating.lean:315",
+   "what": "not_exists_slowest_dominates (the class where time increases) is at one solution u, for the same reason; the sentence proposed for the text is about the equation.",
+   "fix": "Add the version with DominatesEquation in the class. Checked: rayOne_rayTwo_dominate, rayCausality_causallyArcConnected and not_dominates_of_slower at u = 0 give it. Then add its name to \\lean of ex:no-slowest."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/Dominating.lean:57-66",
+   "what": "SCOPE does not say that two sentences of the solution of ex:holomorphic are not formalized: 'its solutions are determined by {t=0}' and 'most initial conditions have no solution'. The first needs that {t=0} is a Cauchy surface of C_1.",
+   "fix": "Disclose both; or prove the first with IsCauchySurface.eq_of_dominates."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/Dominating.lean:17-24",
+   "what": "Docstring contract: ex:holomorphic is certified but not quoted, and the reading of 'restriction of a solution' (a solution on an open set which contains the line) is in the REPORT and not in SCOPE.",
+   "fix": "Quote the exercise; add the reading to SCOPE."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/Causal/Model/Determination.lean:42",
+   "what": "'nor the solution of Tychonoff quoted in ex:heat' (not in Lean) becomes false at graduation. Not the closer's file.",
+   "fix": "At graduation: 'the solution of Tychonoff quoted in ex:heat is Causal.exists_tychonoff, in Causal.Model.Dominating'."
+  }
+ ]
+}

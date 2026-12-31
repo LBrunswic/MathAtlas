@@ -1,0 +1,78 @@
+{
+ "target": "T-abs-dominating",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "def:dominating and the prose after it",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged since AUDIT-1."
+  },
+  {
+   "label": "ex:no-slowest",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "not_exists_slowest_dominatesEquation_of_fst_lt is the sentence of the text changes for line 25, for the equation: no dominating causality is slower than all those which dominate, are causally arc-connected, and along which t increases strictly. This is stronger than 'no slowest one in the class', since C itself need not be in the class. not_exists_slowest_dominatesEquation_of_isCausal is the sentence for line 22: u, v solutions which differ near p, C' dominates the equation and has no time loop. Its hypotheses hold for du = 0 and rayOne (example in the Model file)."
+  },
+  {
+   "label": "ex:heat-dominated",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged; heatEquation now uses localEquation of the layer 1 file, with the same definition."
+  },
+  {
+   "label": "ex:holomorphic",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged; quoted, the reading and the two sentences not formalized are in SCOPE."
+  }
+ ],
+ "previous_findings": {
+  "1": "closed: not_exists_slowest_dominatesEquation_of_isCausal",
+  "2": "closed: not_exists_slowest_dominatesEquation_of_fst_lt",
+  "3": "closed: SCOPE names both sentences",
+  "4": "closed: exercise quoted, reading in SCOPE",
+  "5": "for the master, at graduation"
+ },
+ "layer": "Dominating.lean: ladder.model_path is None; its three imports are unchanged, and localEquation, zeroExt need only a topology and a zero. Model/Ray.lean imports only Causal.Model.ConeFieldConstant. It duplicates nothing there: that file has constPair for any cone and the slope cones, no half-line; rayPair is an instance of constPair, and its lemmas are read off constPair_le_iff_of_convex, constPair_lt_iff_of_convex and sub_mem_of_isLipCurve.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of the five modules; each compiles with -DwarningAsError=true, no warning; the axioms of every constant of the five modules were collected: propext, Classical.choice, Quot.sound only."
+ },
+ "scope": "git status: the five Lean files and the two campaign directories; DominatingSlab/ belongs to a parallel closer; programme/roadmap.toml is the dispatch's. No strict file is changed.",
+ "lean_names": {
+  "def:dominating": "\\lean{Causal.Causality.Dominates, Causal.Causality.DominatesEquation}",
+  "ex:no-slowest": "\\lean{Causal.rayOne_rayTwo_dominate, Causal.not_exists_slowest_dominatesEquation_of_fst_lt, Causal.Causality.not_exists_slowest_dominatesEquation_of_isCausal}; replaces the list of AUDIT-1. The third is the sentence proposed for line 22.",
+  "ex:heat-dominated": "\\lean{Causal.not_dominates_heat_zero, Causal.not_dominates_heat, Causal.exists_tychonoff}",
+  "ex:holomorphic": "\\lean{Causal.rayCausality_dominates_holomorphic, Causal.exists_smooth_not_restrict_holomorphic}, after the \\label of the exercise. tools/lecture.py checks the names of the statement environments; check these two by hand if it does not read exercises. The two sentences of the solution named in SCOPE are not covered.",
+  "thm:bridge": "\\lean{Causal.UniqueAcross.dominates}, in place of \\admitted{proved here; not in Lean}",
+  "def:unique-across": "\\lean{Causal.UniqueAcross}",
+  "thm:energy (line 99)": "\\admitted{proved here, from Lemma \\ref{lem:energy} and Theorem \\ref{thm:bridge}, which are in Lean}",
+  "note, line 232": "« Definition \\ref{def:dominating}, Examples \\ref{ex:no-slowest} and \\ref{ex:heat-dominated} with the solution of Tychonoff, Theorem \\ref{thm:bridge}, Lemma \\ref{lem:energy}, Theorem \\ref{thm:determination} and Lemma \\ref{lem:nested-curves}. The other theorems of this chapter are proved by hand »"
+ },
+ "text_changes": "Those of AUDIT-1 stand, with the \\lean lists above.",
+ "graduation": {
+  "order": [
+   "scaffold/CausalScaffold/Dominating.lean -> Causal/Dominating.lean",
+   "scaffold/CausalScaffold/Model/Ray.lean -> Causal/Model/Ray.lean",
+   "scaffold/CausalScaffold/DominatingBridge.lean -> Causal/Cone/DominatingBridge.lean",
+   "scaffold/CausalScaffold/Model/Dominating.lean -> Causal/Model/Dominating.lean",
+   "scaffold/CausalScaffold/Model/DominatingBridge.lean -> Causal/Model/DominatingBridge.lean"
+  ],
+  "master": [
+   "Change the imports and the module names in the docstrings.",
+   "Causal/Model/Determination.lean:42: the solution of Tychonoff is now Causal.exists_tychonoff, in Causal.Model.Dominating (finding 5 of AUDIT-1)."
+  ]
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/Model/Ray.lean:28",
+   "what": "The SCOPE sentence 'Nothing is said of the relation on an open set which is not convex, beyond rayCausality_sub_mem' is not true: rayCausality_exists_ball holds on every open set, as the list above it says. It says too little, not too much; no statement is concerned.",
+   "fix": "Replace by: '* On an open set which is not convex, the relation is not computed: only `rayCausality_sub_mem` and `rayCausality_exists_ball` are given.' It can be done with the edits of the docstrings at graduation."
+  }
+ ]
+}

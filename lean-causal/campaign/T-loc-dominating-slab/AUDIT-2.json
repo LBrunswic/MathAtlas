@@ -1,0 +1,86 @@
+{
+ "target": "T-loc-dominating-slab",
+ "auditor_round": 2,
+ "verdict": "clean",
+ "labels": [
+  {
+   "label": "def:speed-cones",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged."
+  },
+  {
+   "label": "thm:slab (1)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "exists_static_leNested_manifoldSlab is the text's statement under the Riemannian hypotheses: tau, X complete, geodesic and separable (as def:static asks), e : N ≃ₜ X, the image tau(I) x N, LeNested for every closed cone field in C_{lam,om}. Slab.exists_static_leNested has the same hypotheses as before and one more conclusion, SeparableSpace X."
+  },
+  {
+   "label": "thm:slab (2)",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Unchanged."
+  },
+  {
+   "label": "thm:slab (3)",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unchanged: partial, disclosed (thm:energy)."
+  },
+  {
+   "label": "ex:too-fast",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "escape_through: 0 < t and x < -1/t give 0 < c < t with c = t+1/x, the event (t,x) is the point of parameter t of the curve, and the curve, defined for s > c, has no point with time 0. TooFast.equation, now a localEquation, has on every open set the same solutions as the definition of round 1 (proved in a probe), and isSolution_iff is unchanged: class C^oo and d_t u + x^2 d_x u = 0."
+  },
+  {
+   "label": "ex:growing",
+   "faithful": false,
+   "marked_correctly": true,
+   "notes": "Unchanged: partial, disclosed."
+  }
+ ],
+ "previous_findings": {
+  "1": "closed: SCOPE in the five docstrings, checklist in DominatingSlab.lean, all true",
+  "2": "closed: both inequalities, by hand; the argument was read and is correct",
+  "3": "closed: TooFast.equation is a localEquation. verticalEquation_determined has the same statement, proved from rayCausality and Dominates.of_faster. The closer is right not to call verticalEquation_dominates: its elaborated type asks FiniteDimensional ℝ F, and verticalEquation_determined has no such hypothesis. The proposal of AUDIT-1 would have added it.",
+  "4": "closed: EuclideanManifold, isCauchySurface_euclideanManifold; no Causal.Flat type is left",
+  "5": "closed: exists_static_leNested_manifoldSlab",
+  "6": "closed: escape_through"
+ },
+ "statements": "Nothing weakened: the elaborated types of the main theorems of the slab, of ex:too-fast, of ex:growing and of the instances were compared with those of round 1.",
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "nine modules built one at a time; each compiles with -DwarningAsError=true, no warning; axioms of all 389 constants: propext, Classical.choice, Quot.sound."
+ },
+ "scope": "git status as in round 1. Since AUDIT-1 only the nine dispatched Lean files, among scaffold and strict files, and REPORT.json have changed.",
+ "lean_names": {
+  "def:speed-cones": "\\lean{Causal.Slab.speedCone, Causal.Slab.mem_speedCone_iff, Causal.manifoldSlab}",
+  "thm:slab": "\\lean{Causal.exists_static_leNested_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab}\\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\\lambda,\\omega}$ dominates the system, and that \\eqref{eq:speed-bound} gives this is Theorem \\ref{thm:energy}}",
+  "ex:too-fast": "\\lean{Causal.TooFast.too_fast, Causal.TooFast.escape_through, Causal.TooFast.inextensible_escape, Causal.TooFast.isSolution_iff, Causal.TooFast.wave_eq_zero_of_nonpos}",
+  "ex:growing": "\\lean{Causal.Growing.eventuallyEq, Causal.Growing.dist_zero}"
+ },
+ "lean_names_notes": "All the names of AUDIT-1 still exist. Amended: thm:slab, the first name replaces Slab.exists_static_leNested and leNested_static_manifoldSlab; ex:too-fast, escape_through added.",
+ "text_changes": "Those of AUDIT-1 stand, with the lists above.",
+ "graduation": {
+  "order": [
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/RunDist.lean -> lean-causal/Causal/DominatingSlab/RunDist.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Growth.lean -> lean-causal/Causal/DominatingSlab/Growth.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Length.lean -> lean-causal/Causal/DominatingSlab/Length.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Strip.lean -> lean-causal/Causal/DominatingSlab/Strip.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Slab.lean -> lean-causal/Causal/DominatingSlab/Slab.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Normed.lean -> lean-causal/Causal/DominatingSlab/Normed.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab/Riemannian.lean -> lean-causal/Causal/DominatingSlab/Riemannian.lean",
+   "lean-causal/scaffold/CausalScaffold/DominatingSlab.lean -> lean-causal/Causal/DominatingSlab.lean",
+   "lean-causal/scaffold/CausalScaffold/Model/DominatingSlab.lean -> lean-causal/Causal/Model/DominatingSlab.lean"
+  ],
+  "master": [
+   "After the five files of the two other targets: Model/DominatingSlab.lean now imports Dominating and Model/DominatingBridge, so this is required and no longer optional.",
+   "Change the imports and the module names in the docstrings.",
+   "Strip, and so Slab, Normed, Riemannian and DominatingSlab.lean, import Causal.Model.{Complete,Determination,StaticCauchy}: they are layer 3 outside Causal/Model, as Causal/Ode/Speed.lean is. No layer 1 module may import them. RunDist, Growth and Length import no model."
+  ]
+ },
+ "findings": []
+}

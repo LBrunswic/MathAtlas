@@ -1,7 +1,7 @@
 \section{Dominating causalities}\label{ch:dominating}
 
 \begin{spine}{The solutions of an equation are not known, nor its slowest causality. How can one find, from its coefficients, a causality which is fast enough?}
-\item A causality \emph{dominates} an equation if the solutions are determined by the past and by the future for it (Definition \ref{def:dominating}). All the faster ones dominate too. There may be no slowest one.
+\item A causality \emph{dominates} an equation if the solutions are determined by the past and by the future for it (Definition \ref{def:dominating}). All the faster ones dominate too. There may be no slowest one, even when the direction of time is fixed.
 \item For a cone field, it suffices to have uniqueness across the hypersurfaces on which all the cones point to the same side (Theorem \ref{thm:bridge}). This is where analysis stops and where order begins.
 \item For a first order system, there is a criterion on the coefficients: \emph{the energy current is in the cones} (Theorem \ref{thm:energy}).
 \item On a slab $I\times N$, a bound on the speed gives a dominating causality which is static after a change of clock and of distance. So each slice determines the solution on the whole slab (Theorem \ref{thm:slab}).
@@ -12,23 +12,23 @@
 \subsection{Domination}\label{sec:domination}
 
 \begin{structural}
-\begin{definition}[Dominating causality]\label{def:dominating}
+\begin{definition}[Dominating causality]\label{def:dominating}\lean{Causal.Causality.Dominates, Causal.Causality.DominatesEquation}
 Let an equation on $M$ be given (Definition \ref{def:equation}), and let $u\in\mathrm{Sol}(M)$. A causality $\mathscr C$ on $M$ \defn[dominating causality]{dominates} the equation at $u$ if $u$ is determined by the past and determined by the future for $\mathscr C$ (Definition \ref{def:determined}). It dominates the equation if it does so at every $u\in\mathrm{Sol}(M)$.
 \end{definition}
 \end{structural}
 
-By Proposition \ref{prop:faster}, applied to $\mathscr C$ and to the opposite causality, \emph{a causality which is faster than a dominating one is dominating}. If $\mathscr C$ is causally arc-connected and dominates the equation at $u$, Theorem \ref{thm:determination} applies: near a closed set $S$, the values of $u$ determine it on the domains $D^+(S)$ and $D^-(S)$ of $\mathscr C$. This holds for each dominating causality, hence on the union of all their domains.
+By Proposition \ref{prop:faster}, applied to $\mathscr C$ and to the opposite causality, \emph{a causality which is faster than a dominating one is dominating}. If $\mathscr C$ is causally arc-connected and dominates the equation at $u$, Theorem \ref{thm:determination} applies: near a closed set $S$, the values of $u$ determine it on the domains $D^+(S)$ and $D^-(S)$ of $\mathscr C$. This holds for each dominating causality which is causally arc-connected, hence on the union of all their domains.
 
-One would like to define domination in another way: take \emph{the} causality of the equation, and ask for a faster one. This is not possible in general.
+One would like to define domination in another way: take \emph{the} causality of the equation, and ask for a faster one. This is not possible in general. First, domination does not distinguish a causality from the opposite one. Assume that a causality without time loop dominates the equation, and that two solutions are not equal near some point $p$. A slowest dominating causality, among all of them, would be slower than its opposite and without time loop: so $x\leq_Uy$ only if $x=y$. Then nothing is before $p$, and Definition \ref{def:determined} would give the equality near $p$. So one has to fix the direction of time. Even then, there may be no slowest one.
 
-\begin{illustration}[Constant functions]{There may be no slowest dominating causality.}\label{ex:no-slowest}\admitted{proved here; not in Lean}
-On $\R^2$, with coordinates $(t,x)$, let $\mathrm{Sol}(U)$ be the set of the locally constant functions $U\to\R$: this is the equation $du=0$. Let $e_1=(1,0)$ and $e_2=(1,1)$, and let $\mathscr C_i$ be the causality of the constant cone field $\{\lambda e_i:\lambda>0\}$, with $\ll$ empty: a signal goes in the direction $e_i$. \emph{Both dominate the equation}: if $U$ is a convex open set and $v=u$ near one point of $U$, then $v=u$ on $U$, and $U$ contains points $p-\varepsilon e_i$ and $p+\varepsilon e_i$. A causality which is slower than both has $x\leq_Uy$ only if $x=y$. It does not dominate: nothing is before $p$, so Definition \ref{def:determined} would give $v=u$ near $p$ for all solutions $u$ and $v$.
+\begin{illustration}[Constant functions]{There may be no slowest dominating causality, even among those along which time increases.}\label{ex:no-slowest}\lean{Causal.rayOne_rayTwo_dominate, Causal.not_exists_slowest_dominatesEquation_of_fst_lt, Causal.Causality.not_exists_slowest_dominatesEquation_of_isCausal}
+On $\R^2$, with coordinates $(t,x)$, let $\mathrm{Sol}(U)$ be the set of the locally constant functions $U\to\R$: this is the equation $du=0$. Let $e_1=(1,0)$ and $e_2=(1,1)$, and let $\mathscr C_i$ be the causality of the constant cone field $\{\lambda e_i:\lambda>0\}$, with $\ll$ empty: a signal goes in the direction $e_i$. \emph{Both dominate the equation}: if $U$ is a convex open set and $v=u$ near one point of $U$, then $v=u$ on $U$, and $U$ contains points $p-\varepsilon e_i$ and $p+\varepsilon e_i$. Both are causally arc-connected, and $t$ increases strictly along both. A causality which is slower than both has $x\leq_Uy$ only if $x=y$. It does not dominate: nothing is before $p$, so Definition \ref{def:determined} would give $v=u$ near $p$ for all solutions $u$ and $v$. So there is no slowest dominating causality, even among those which are causally arc-connected and along which $t$ increases strictly.
 \end{illustration}
 
-This equation is overdetermined, and even so, time goes forward for both causalities. So the slowest causality is not a tool that one can count on, and Definition \ref{def:dominating} does not need it. Some equations are dominated by nothing useful:
+This equation is overdetermined. On $\R$, the same equation has a slowest dominating causality among those which are causally arc-connected and along which $t$ increases strictly. So the slowest causality is not a tool that one can count on, and Definition \ref{def:dominating} does not need it. Some equations are dominated by nothing useful:
 
-\begin{illustration}[Heat again]{No causality along which time increases dominates the equation of heat.}\label{ex:heat-dominated}\admitted{proved here from the solution of Tychonoff \cite{Tyc}; not in Lean}
-Let $\mathscr C$ be a causality on $\R^2$ such that $y\leq_Up$ and $y\neq p$ imply $t(y)<t(p)$; Galileo's one, for instance. Let $h$ be a solution of $\partial_th=\partial_x^2h$ of class $C^\infty$, with $h=0$ for $t\leq0$ and $h(t,0)=e^{-1/t^2}$ for $t>0$ \cite{Tyc}. Let $p=(0,0)$, and let $U$ be any open set which contains $p$. If $y\leq_Up$ and $y\neq p$, then $h=0$ near $y$. But $h$ is not zero near $p$. So $\mathscr C$ does not dominate the equation at the solution $0$. In Example \ref{ex:heat}, the signal came from infinity. Here we see what this means near one event: it comes from nowhere in the past.
+\begin{illustration}[Heat again]{No causality along which time increases dominates the equation of heat.}\label{ex:heat-dominated}\lean{Causal.not_dominates_heat_zero, Causal.not_dominates_heat, Causal.exists_tychonoff}
+Let $\mathscr C$ be a causality on $\R^2$ such that $y\leq_Up$ and $y\neq p$ imply $t(y)<t(p)$; Galileo's one, for instance. Let $h$ be a solution of $\partial_th=\partial_x^2h$ of class $C^\infty$, with $h=0$ for $t\leq0$ and $h(t,0)=e^{-1/t^2}$ for $t>0$ \cite{Tyc}. Let $p=(0,0)$, and let $U$ be any open set which contains $p$. If $y\leq_Up$ and $y\neq p$, then $h=0$ near $y$. But $h$ is not zero near $p$. So $\mathscr C$ does not dominate the equation at the solution $0$, nor at any other solution of class $C^\infty$, since the equation is linear. In Example \ref{ex:heat}, the signal came from infinity. Here we see what this means near one event: it comes from nowhere in the past.
 \end{illustration}
 
 \subsection{From hypersurfaces to order}\label{sec:bridge}
@@ -36,14 +36,14 @@ Let $\mathscr C$ be a causality on $\R^2$ such that $y\leq_Up$ and $y\neq p$ imp
 Analysis does not speak of pasts. It proves that a solution is unique on both sides of a hypersurface. Here is what we ask of it. For a closed cone field $C$, \emph{the causality of $C$} is that of $\Omega\subset C$ (Theorem \ref{thm:conefield-causality}) for any open cone field $\Omega\subset C$, for instance the empty one: the relations $\leq_U$, the causal curves, the Cauchy surfaces, the domains $D^\pm$ and domination do not depend on $\Omega$.
 
 \begin{structural}
-\begin{definition}[Unique across]\label{def:unique-across}
+\begin{definition}[Unique across]\label{def:unique-across}\lean{Causal.UniqueAcross}
 Let an equation on $M$ be given, let $u\in\mathrm{Sol}(M)$, and let $C$ be a closed cone field on $M$ (Definition \ref{def:conefield}) with no empty fibre. The solution $u$ is \defn{unique across} the hypersurfaces of $C$ if, for every open set $V$ of $M$, every $p\in V$, every $v\in\mathrm{Sol}(V)$ and every function $\varphi:V\to\R$ of class $C^\infty$ such that $d\varphi_p(z)>0$ for all $z\in C(p)$:
 \begin{assertions}
 \item if $v=u$ on $\{y\in V:\varphi(y)<\varphi(p)\}$, then $p$ has a neighbourhood on which $v=u$;
 \item if $v=u$ on $\{y\in V:\varphi(y)>\varphi(p)\}$, then $p$ has a neighbourhood on which $v=u$.
 \end{assertions}
 \end{definition}
-\begin{theorem}[From hypersurfaces to order]\label{thm:bridge}\admitted{proved here; not in Lean}
+\begin{theorem}[From hypersurfaces to order]\label{thm:bridge}\lean{Causal.UniqueAcross.dominates}
 Let $C$ be a closed cone field on $M$ with no empty fibre, and $\Omega\subset C$ an open cone field, which may be empty. If $u\in\mathrm{Sol}(M)$ is unique across the hypersurfaces of $C$, the causality of $\Omega\subset C$ (Theorem \ref{thm:conefield-causality}) dominates the equation at $u$.
 \end{theorem}
 \end{structural}
@@ -96,7 +96,7 @@ It does not depend on the chart.
 \item For $x\in M$ and $z,w\in W$, the \defn{energy current} $E_{x,z}(w)$ is the vector of $T_xM$ such that $\sigma(E_{x,z}(w))=\langle S_{x,z}(\sigma)w,w\rangle$ for every $\sigma\in T_x^*M$.
 \end{assertions}
 \end{definition}
-\begin{theorem}[The energy current is causal]\label{thm:energy}\admitted{proved here, from Lemma \ref{lem:energy} which is in Lean and Theorem \ref{thm:bridge} which is not}
+\begin{theorem}[The energy current is causal]\label{thm:energy}\admitted{proved here, from Lemma \ref{lem:energy} and Theorem \ref{thm:bridge}, which are in Lean}
 Let $u\in\mathrm{Sol}(M)$ be a solution of a symmetric system, and $C$ a closed cone field on $M$ such that
 \begin{equation}\label{eq:energy-causal}
 E_{x,u(x)}(w)\in C(x)\mean{for all}x\in M\text{ and all }w\in W\wo\{0\}.
@@ -153,15 +153,15 @@ So for two fields which act on each other only by the terms without derivative, 
 The criterion is local. We now ask for a whole domain which is known in advance. Let $N$ be a connected manifold of class $C^\infty$ with a complete Riemannian metric $h$ of class $C^\infty$, let $x_0\in N$, and let $\rho(x)$ be the distance from $x_0$ to $x$. Let $I\subset\R$ be an open interval. The \emph{slab} is $M=I\times N$. For a tangent vector $z$ of $M$, $dt(z)$ is its component on $\R$, and $\abs{dx(z)}_h$ the norm of its component on $N$. Let $\lambda:I\to\,]0,+\infty[$ and $\omega:[0,+\infty[\,\to\,]0,+\infty[$ be continuous.
 
 \begin{structural}
-\begin{definition}[Cones of bounded speed]\label{def:speed-cones}
+\begin{definition}[Cones of bounded speed]\label{def:speed-cones}\lean{Causal.Slab.speedCone, Causal.Slab.mem_speedCone_iff, Causal.manifoldSlab}
 The cone field $C_{\lambda,\omega}$ on $I\times N$ is given by
 $$C_{\lambda,\omega}(t,x)=\bigl\{z:dt(z)>0,\ \abs{dx(z)}_h\leq\lambda(t)\,\omega(\rho(x))\,dt(z)\bigr\}.$$
 \end{definition}
-\begin{theorem}[Domination on a slab]\label{thm:slab}\admitted{proved here; not in Lean}
+\begin{theorem}[Domination on a slab]\label{thm:slab}\lean{Causal.exists_static_leNested_manifoldSlab, Causal.isCauchySurface_slice_manifoldSlab, Causal.eq_of_determined_manifoldSlab}\admitted{(1) and (2) are in Lean; (3) is in Lean for a solution $u$ at which the causality of $C_{\lambda,\omega}$ dominates the system, and that \eqref{eq:speed-bound} gives this is Theorem \ref{thm:energy}}
 Assume that $\displaystyle\int_0^{+\infty}\frac{dr}{\omega(r)}=+\infty$.
 \begin{assertions}
 \item There are a homeomorphism $\tau$ of $I$ onto an open interval $I'$, strictly increasing, and a distance $d'$ on $N$, which defines its topology and for which it is complete and geodesic, such that the causality of $C_{\lambda,\omega}$ (Definition \ref{def:speed-cones}) is slower than the one of the static spacetime over $(N,d')$, restricted to $I'\times N$ and transported by $(t,x)\mapsto(\tau(t),x)$.
-\item Let $C\subset C_{\lambda,\omega}$ be a closed cone field, and assume that there is a continuous vector field $X$ on $M$ with $X(y)\in C(y)$ for every $y\in M$. Then each slice $\{a\}\times N$, $a\in I$, is a Cauchy surface for the causality of $C$.
+\item Let $C\subset C_{\lambda,\omega}$ be a closed cone field with no empty fibre. Then each slice $\{a\}\times N$, $a\in I$, is a Cauchy surface for the causality of $C$.
 \item Consider a symmetric system on $M$, and a solution $u\in\mathrm{Sol}(M)$ such that, for all $y=(t,x)\in M$ and $w\in W\wo\{0\}$, the energy current $E=E_{y,u(y)}(w)$ satisfies
 \begin{equation}\label{eq:speed-bound}
 dt(E)>0\mean{and}\abs{dx(E)}_h\leq\lambda(t)\,\omega(\rho(x))\,dt(E).
@@ -175,18 +175,18 @@ So the static spacetimes are more than examples: each equation of bounded speed 
 
 \begin{proof} (1) We choose $a\in I$ and set $\tau(t)=\int_a^t\lambda$. Let $h'=\omega(\rho)^{-2}h$, a continuous Riemannian metric, and $d'(x,y)$ the infimum of the lengths, for $h'$, of the curves from $x$ to $y$ which are piecewise of class $C^1$. It is a distance which defines the topology of $N$. As $\rho$ is $1$-Lipschitz for $h$, the length for $h'$ of a curve from $x_0$ to $y$ is at least
 $$\int_0^{\rho(y)}\frac{dr}{\omega(r)}.$$
-So $\rho$ is bounded on each ball of $d'$, by the hypothesis on $\omega$. As $h$ is complete, the closed balls of $h$ are compact, hence those of $d'$ too. So $d'$ is complete, and two points are joined by a shortest path: this is the theorem of Hopf and Rinow, for length spaces.
+So $\rho$ is bounded on each ball of $d'$, by the hypothesis on $\omega$. As $h$ is complete, the closed balls of $h$ are compact, hence those of $d'$ too. So $d'$ is complete, and two points are joined by a shortest path: this is the theorem of Hopf and Rinow, for length spaces. So $d'(x,y)$ is also the smallest time in which one goes from $x$ to $y$ with a speed, for $h$, which is at most $\omega(\rho)$ at each point.
 
 Let $\gamma=(t,x)$ be a causal curve of $C_{\lambda,\omega}$ in an open set $U$. Almost everywhere, $\abs{x'}_{h'}\leq\lambda(t)\,t'=(\tau\circ t)'$. As $h'$ is continuous, at a point where $x$ has a derivative, $d'(x(s),x(s+\varepsilon))\leq\abs{x'(s)}_{h'}\abs\varepsilon+o(\varepsilon)$; and $s'\mapsto d'(x(s),x(s'))$ is Lipschitz, so it is the integral of its derivative, which is at most $\abs{x'}_{h'}$. By integration, $d'(x(s),x(s'))\leq\tau(t(s'))-\tau(t(s))$ for $s\leq s'$. So the position is a function of the time $\tau$ along $\gamma$, it is $1$-Lipschitz for $d'$, and its graph is in $U$. This is the relation of a static spacetime (Definition \ref{def:static}).
 
-(2) Let $\mathscr C'$ be the static causality of (1), on $M$. It has no time loop, by Proposition \ref{prop:static}. \emph{The slice is a Cauchy surface for $\mathscr C'$}: along an inextensible causal curve, the position is a Lipschitz function of the time. If the time had a limit in $I'$ at one end of the curve, the position would converge too, since $d'$ is complete, and the curve could be continued by a vertical one. So the time takes all the values of $I'$, each of them at one position. The causality of $C$ is slower than $\mathscr C'$. It is causally arc-connected (Theorem \ref{thm:conefield-causality}), and its relation is locally closed (Theorem \ref{thm:conefield-limits}). By Peano's theorem, there is an integral curve of $X$ through each point, and it is a causal curve of $C$ which is not constant, since $dt(X)>0$: so $C$ is without end point. By Lemma \ref{lem:nested-curves}, an inextensible causal curve of $C$ is inextensible for $\mathscr C'$, and it meets the slice exactly once.
+(2) Let $\mathscr C'$ be the static causality of (1), on $M$. It has no time loop, by Proposition \ref{prop:static}. \emph{The slice is a Cauchy surface for $\mathscr C'$}: along an inextensible causal curve, the position is a Lipschitz function of the time. If the time had a limit in $I'$ at one end of the curve, the position would converge too, since $d'$ is complete, and the curve could be continued by a vertical one. So the time takes all the values of $I'$, each of them at one position. The causality of $C$ is slower than $\mathscr C'$. It is causally arc-connected (Theorem \ref{thm:conefield-causality}), and its relation is locally closed (Theorem \ref{thm:conefield-limits}). As no fibre of $C$ is empty, for each $p\in M$ there is a causal curve of $C$ from $p$ to a point different from $p$: this is Peano's argument, in part 3 of the proof of Theorem \ref{thm:smooth-clock}. For the opposite cones, it gives a causal curve of $C$ which ends at $p$ and comes from another point. So $C$ is without end point. By Lemma \ref{lem:nested-curves}, an inextensible causal curve of $C$ is inextensible for $\mathscr C'$, and it meets the slice exactly once.
 
-(3) The set $C_{\lambda,\omega}\cup\{0\}$ is given by $\abs{dx(z)}_h\leq\lambda(t)\omega(\rho(x))\,dt(z)$, and is closed. So $C_{\lambda,\omega}$ is a closed cone field, and it contains the vector field $\partial_t$. By \eqref{eq:speed-bound} and Theorem \ref{thm:energy}, its causality dominates the system at $u$. By (2), the closed set $\{a\}\times N$ is a Cauchy surface, so $M$ is the union of its domains $D^+$ and $D^-$ (Section \ref{sec:equations}). Theorem \ref{thm:determination}, for the causality and for the opposite one, gives $v=u$.
+(3) The set $C_{\lambda,\omega}\cup\{0\}$ is given by $\abs{dx(z)}_h\leq\lambda(t)\omega(\rho(x))\,dt(z)$, and is closed. So $C_{\lambda,\omega}$ is a closed cone field, and none of its fibres is empty, since they contain $\partial_t$. By \eqref{eq:speed-bound} and Theorem \ref{thm:energy}, its causality dominates the system at $u$. By (2), the closed set $\{a\}\times N$ is a Cauchy surface, so $M$ is the union of its domains $D^+$ and $D^-$ (Section \ref{sec:equations}). Theorem \ref{thm:determination}, for the causality and for the opposite one, gives $v=u$.
 \end{proof}
 
 The condition on $\omega$ cannot be removed.
 
-\begin{illustration}[Too fast at infinity]{With a speed $x^2$, a signal comes from infinity in a finite time.}\label{ex:too-fast}\admitted{proved here; not in Lean}
+\begin{illustration}[Too fast at infinity]{With a speed $x^2$, a signal comes from infinity in a finite time.}\label{ex:too-fast}\lean{Causal.TooFast.too_fast, Causal.TooFast.escape_through, Causal.TooFast.inextensible_escape, Causal.TooFast.isSolution_iff, Causal.TooFast.wave_eq_zero_of_nonpos}
 On $\R^2$, let us consider the equation $\partial_tu+x^2\partial_xu=0$. Along its curves, $t+1/x$ is constant. An event $(t,x)$ with $t>0$ and $x<-1/t$ is on the curve $x(s)=-1/(s-c)$, $c=t+1/x\in\,]0,t[$, which comes from $x=-\infty$ after the time $c>0$: it does not meet $\{t=0\}$. Let $\psi:\R\to\R$ be of class $C^\infty$, zero on $]-\infty,0]$ and positive on $]0,+\infty[$. The function $v$ which is equal to $\psi(t+1/x)$ if $x<0$, and to $0$ if $x\geq0$, is a solution of class $C^\infty$ on $\R^2$. It is $0$ for $t\leq0$, and even near each point of $\{t=0\}$, and it is not $0$. Locally the equation is dominated by the half-lines of $(1,x^2)$, as every equation of transport. What fails is global: the slice is not a Cauchy surface.
 \end{illustration}
 
@@ -203,18 +203,18 @@ Consider a symmetric system on $M$. Let $G\subset M\times W$, and let $C$ be a c
 On a slab, if \eqref{eq:speed-bound} holds for all the states of $G$, we can take $C=C_{\lambda,\omega}$. Three uses follow.
 \begin{itemize}
 \item \emph{To compare two solutions.} If the causality of each solution $u$ is that of a closed cone field $C_u\subset C$, it is slower than that of $C$, which is then a candidate for the fixed causality $\mathscr C'$ which Theorem \ref{thm:connected} (2) asks for.
-\item \emph{Two causalities for one solution.} If $C$ and $C'$ are two closed cone fields contained in $C_{\lambda,\omega}$, each with a continuous vector field, then every slice is a Cauchy surface for both, by Theorem \ref{thm:slab} (2), and it is not necessary to know which one is slower.
-\item \emph{To know the domain before the solution.} The domains of dependence of $C$ are computed once. If the causality of a closed cone field $C_u\subset C$ dominates the system at $u$, and if $C_u$ contains a continuous vector field, the domains of $C$ are contained in those of $C_u$ (Proposition \ref{prop:faster}, and the proof of Lemma \ref{lem:nested-curves}).
+\item \emph{Two causalities for one solution.} If $C$ and $C'$ are two closed cone fields contained in $C_{\lambda,\omega}$, with no empty fibre, then every slice is a Cauchy surface for both, by Theorem \ref{thm:slab} (2), and it is not necessary to know which one is slower.
+\item \emph{To know the domain before the solution.} The domains of dependence of $C$ are computed once. If the causality of a closed cone field $C_u\subset C$ dominates the system at $u$, and if no fibre of $C_u$ is empty, the domains of $C$ are contained in those of $C_u$ (Proposition \ref{prop:faster}, and the proof of Lemma \ref{lem:nested-curves}).
 \end{itemize}
 
 \noindent\textbf{What domination does not give.} It says that there is \emph{at most} one solution, and where. It does not say that there is one, not even near $S$: this is another theorem of analysis (Exercise \ref{ex:holomorphic}). And, under the second hypothesis of Proposition \ref{prop:faster}, a faster causality gives a smaller domain: the domains obtained here are correct, and may not be the largest ones.
 
 \subsection{Exercises}\label{sec:exo-dominating}
 
-\begin{exercise}[Holomorphic functions]\label{ex:holomorphic} On $\mathbb C=\R^2$, let $\mathrm{Sol}(U)$ be the set of the holomorphic functions on $U$. Show that the causality $\mathscr C_1$ of Example \ref{ex:no-slowest} dominates this equation. Is every function of class $C^\infty$ on $\{t=0\}$ the restriction of a solution?
+\begin{exercise}[Holomorphic functions]\label{ex:holomorphic}\lean{Causal.rayCausality_dominates_holomorphic, Causal.exists_smooth_not_restrict_holomorphic} On $\mathbb C=\R^2$, let $\mathrm{Sol}(U)$ be the set of the holomorphic functions on $U$. Show that the causality $\mathscr C_1$ of Example \ref{ex:no-slowest} dominates this equation. Is every function of class $C^\infty$ on $\{t=0\}$ the restriction of a solution?
 \end{exercise}
 
-\begin{exercise}[A speed which grows]\label{ex:growing} In Theorem \ref{thm:slab} (3), let $I=\R$, $N=\R^n$, $x_0=0$, $\lambda=1$ and $\omega(r)=1+r$. Let $R>0$, and assume that $v=u$ on a neighbourhood of $\{0\}\times\{\abs x\leq R\}$. Show that $v=u$ on the set of the $(t,x)$ with $t\geq0$ and $1+\abs x\leq e^{-t}(1+R)$.
+\begin{exercise}[A speed which grows]\label{ex:growing}\lean{Causal.Growing.eventuallyEq, Causal.Growing.dist_zero} In Theorem \ref{thm:slab} (3), let $I=\R$, $N=\R^n$, $x_0=0$, $\lambda=1$ and $\omega(r)=1+r$. Let $R>0$, and assume that $v=u$ on a neighbourhood of $\{0\}\times\{\abs x\leq R\}$. Show that $v=u$ on the set of the $(t,x)$ with $t\geq0$ and $1+\abs x\leq e^{-t}(1+R)$.
 \end{exercise}
 
 \subsection{Solutions of the exercises}
@@ -227,9 +227,9 @@ On a slab, if \eqref{eq:speed-bound} holds for all the states of $G$, we can tak
 
 \begin{forauthor} This page is not part of the notes. You asked for this chapter on 2026-12-31: \enquote{the concept of dominating causality}, and \enquote{a theory of PDE based on differential criteria that allow to build a dominating causality on a slab}.
 \begin{itemize}
-\item \emph{The definition.} You had proposed: a causality for which all the causal curves of the causality of the equation are causal. You agreed to define it from the equation, because of Example \ref{ex:no-slowest}. If there is a slowest dominating causality, and if it is causally arc-connected, a causality is dominating if and only if it is faster than it, and your definition is the same.
+\item \emph{The definition.} You had proposed: a causality for which all the causal curves of the causality of the equation are causal. You agreed to define it from the equation, because of Example \ref{ex:no-slowest}. Among all the causalities, there is usually no slowest dominating one, because the opposite of a dominating one dominates. Consider a class which fixes the direction of time, for instance the causalities along which a given function increases strictly. If there is a slowest dominating causality in this class, and if it is causally arc-connected, a causality of the class is dominating if and only if it is faster than it, and your definition is the same.
 \item \emph{What is new here.} To our knowledge, the form of Theorem \ref{thm:bridge}, with a cone field which is only closed; no search of the literature has been made. The energy estimate is classical. Theorem \ref{thm:linear-waves} is now proved, and no longer quoted.
-\item \emph{What is in Lean.} Lemma \ref{lem:energy}, Theorem \ref{thm:determination} and Lemma \ref{lem:nested-curves}. The theorems of this chapter are proved by hand, and were read by a second reader (\texttt{audit/dominating.json}).
+\item \emph{What is in Lean.} Everything on domination, with the solution of Tychonoff; Theorem \ref{thm:bridge}; Lemma \ref{lem:energy}; Theorem \ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, and (3) from the domination; Example \ref{ex:too-fast}. By hand: Theorem \ref{thm:energy} and what follows from it. The whole was read by a second reader (\texttt{audit/dominating.json}).
 \item \emph{What would come next:} equations on metrics, where all this has to be done after a choice of coordinates.
 \end{itemize}
 \end{forauthor}

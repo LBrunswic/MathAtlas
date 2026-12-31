@@ -1,0 +1,106 @@
+{
+ "target": "T-loc-dominating-bridge",
+ "package": "lean-causal",
+ "files": [
+  "scaffold/CausalScaffold/DominatingBridge.lean",
+  "scaffold/CausalScaffold/Model/DominatingBridge.lean",
+  "scaffold/CausalScaffold/Model/Ray.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "labels": [
+  {
+   "label": "thm:bridge (lectures/ett/16-dominating.tex; not a ledger label)",
+   "tex_lines": [
+    46,
+    48
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.UniqueAcross.dominates",
+    "Causal.UniqueAcross.determined",
+    "Causal.UniqueAcrossUp.determinedByPast",
+    "Causal.UniqueAcrossDown.determinedByFuture"
+   ],
+   "hypotheses": [
+    {
+     "paper": "M of class C^infinity, Hausdorff, countable basis",
+     "here": "carried",
+     "note": "IsManifold of class infinity (and 1, for the type ConePair), FiniteDimensional, T2, sigma-compact"
+    },
+    {
+     "paper": "C closed cone field, fibres in an open half space",
+     "here": "carried",
+     "note": "ClosedConeField plus hreg : every fibre IsRegularCone, since the library's fields may have a full fibre"
+    },
+    {
+     "paper": "no empty fibre",
+     "here": "weakened",
+     "note": "not used: where C(p) is empty, unique across with phi constant already gives v = u near p"
+    },
+    {
+     "paper": "u in Sol(M)",
+     "here": "weakened",
+     "note": "not used"
+    },
+    {
+     "paper": "Omega in C open, perhaps empty",
+     "here": "carried",
+     "note": "any ConePair P with C = P.causal"
+    },
+    {
+     "paper": "both assertions of def:unique-across",
+     "here": "weakened",
+     "note": "the past half uses (1) only, the future half (2) only"
+    }
+   ],
+   "sorries": [],
+   "findings": [
+    "The hand proof is correct: no gap found.",
+    "Line 47: 'with no empty fibre' is not needed. If C(p) is empty, any function, a constant one included, satisfies the condition on d phi_p, and the condition on {phi < phi(p)} is void.",
+    "Step 2: the points p_n can be avoided. p is in the closure of its own strict past for Omega_n in U, and the step function is 1 on the closure of A.",
+    "Step 3: the step lemma is not needed on the submanifold U. On M, take the open cone field Omega_n over U and the closed one C over the compact set {l >= -s, q <= r/2}, both empty elsewhere."
+   ],
+   "questions": []
+  },
+  {
+   "label": "def:unique-across (lectures/ett/16-dominating.tex; not a ledger label)",
+   "tex_lines": [
+    39,
+    45
+   ],
+   "status": "closed",
+   "marked": false,
+   "decls": [
+    "Causal.UniqueAcross",
+    "Causal.UniqueAcrossUp",
+    "Causal.UniqueAcrossDown"
+   ],
+   "hypotheses": [],
+   "sorries": [],
+   "findings": [],
+   "questions": [
+    "phi : V -> R of the text is phi : M -> R with ContMDiffOn of class infinity on V; the values off V play no role. The equivalence with functions on the subtype V is not stated in Lean."
+   ]
+  }
+ ],
+ "extra_decls": [
+  "Causal.OpenConeField.over",
+  "Causal.OpenConeField.coneLt_over_iff",
+  "Causal.ClosedConeField.over",
+  "Causal.UniqueAcrossUp.reverse",
+  "Causal.dAt_form",
+  "Causal.rayPair",
+  "Causal.rayCausality_one_zero_le_iff",
+  "Causal.verticalEquation_uniqueAcross",
+  "Causal.verticalEquation_dominates",
+  "Causal.bridge_example"
+ ],
+ "kb_proposals": [
+  "A lemma on future sets of the whole manifold is localised in an open U by cutting the cones, not the manifold: OpenConeField.over U, whose timelike relation is that of U, and ClosedConeField.over K, K closed in U.",
+  "Limits of causal curves of enlargements in one chart: StepChart.coneLe_of_mem_closure (Causal.Cone.Count.Step) contains the reparametrisation and Arzela-Ascoli."
+ ],
+ "notes": "Axioms: propext, Classical.choice, Quot.sound. Round 2, after AUDIT-1: the conclusion is Causality.Dominates (UniqueAcross.dominates; UniqueAcross.determined is the same, unfolded), so DominatingBridge.lean imports CausalScaffold.Dominating, which graduates first. The half line is rayPair (1, 0) of Model/Ray.lean, shared with T-abs-dominating. The instance (Model/DominatingBridge.lean) is on R x F, F normed of finite dimension: the empty open field, the equation d_t u = 0 (Causal.verticalEquation), every solution; bridge_example is on R x R with u = x.",
+ "round": 2
+}
