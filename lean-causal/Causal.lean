@@ -540,6 +540,7 @@ import Causal.GerochClosedOnly.Chains
 import Causal.GerochClosedOnly
 import Causal.CauchyClosedOrder.Step
 import Causal.CauchyClosedOrder
+import Causal.StablyCausal
 import Causal.CompactSlabs
 import Causal.CauchySliceCausal
 import Causal.CauchySliceOrder
