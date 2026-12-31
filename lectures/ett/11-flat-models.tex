@@ -1,7 +1,6 @@
 \section{The flat models}\label{ch:models}
 
 \begin{spine}{What are the simplest spacetimes with a particle, and which properties of Part I do they have?}
-\item Minkowski space has all of them, and so has every \emph{static} spacetime $\R\times X$ if the closed balls of $X$ are compact (Definition \ref{def:static}, Proposition \ref{prop:minkowski}).
 \item A massive particle is the line of $\mathbb E_\alpha=\R\times C_\alpha$, where $C_\alpha$ is a \emph{cone} of angle $\alpha$. This is a static spacetime (Definition \ref{def:cones}).
 \item A particle which goes at the speed of light is the line of $\mathbb E_0$. It is given by its developing map (Definition \ref{def:btz}).
 \item All these models satisfy what the theorems of Part I ask. What $\mathbb E_0$ does not have is a chronological past at the points of its line: the causal past of such a point is a half-line (Proposition \ref{prop:btz-past}, Theorem \ref{thm:models}).
@@ -9,59 +8,6 @@
 \end{spine}
 
 \noindent This chapter serves the third reason of the introduction: the models are the pieces with which Chapter~\ref{ch:particles} glues. References: \cite{tHo} for massive particles, \cite{BBS1,Bru} for the other lines.
-
-\subsection{Static spacetimes}\label{sec:static}
-
-The proofs for Minkowski space use the space $\R^n$ in one way only: two points are joined by a shortest path.
-
-\begin{definition}[Geodesic space]\label{def:geodesic}
-A metric space $X$ is \defn[metric space!geodesic]{geodesic} if, for all $x,x'\in X$, there is a map $\gamma:[0,1]\to X$ with $\gamma(0)=x$, $\gamma(1)=x'$ and $d(\gamma(u),\gamma(v))=\abs{u-v}\,d(x,x')$ for all $u,v\in[0,1]$.
-\end{definition}
-
-\noindent The points of $\R\times X$ are written $(t,x)$, the \emph{time} and the \emph{position}.
-
-\begin{structural}
-\begin{definition}[Static spacetime]\label{def:static}
-Let $X$ be a separable geodesic metric space, and let $\R\times X$ have the product topology. For an open set $U$ of $\R\times X$, and $p=(t,x)$ and $q=(t',x')$ in $U$:
-\begin{assertions}
-\item $p\leq_Uq$ if $t\leq t'$ and if there is a $1$-Lipschitz map $\xi:[t,t']\to X$ with $\xi(t)=x$, $\xi(t')=x'$, and $(s,\xi(s))\in U$ for all $s\in[t,t']$;
-\item $p\ll_Uq$ if $t<t'$ and if there are $k\in[0,1[$ and a $k$-Lipschitz map $\xi:[t,t']\to X$ with the same three properties.
-\end{assertions}
-The space $\R\times X$ with the family $(\leq_U,\ll_U)$ is a \defn[spacetime!static]{static spacetime}. For $X=\R^n$, with the Euclidean distance, it is \defn{Minkowski space} $\Mink n$.
-\end{definition}
-\end{structural}
-
-\begin{proposition}[Minkowski space, static spacetimes]\label{prop:minkowski}\lean{Causal.staticCausality, Causal.staticCausality.causallyArcConnected, Causal.staticCausality.le_top_iff, Causal.staticCausality.lt_top_iff, Causal.staticCausality.pushUp, Causal.staticCausality.causallyPlain, Causal.staticCausality.tarentin, Causal.staticCausality.globallyHyperbolic, Causal.staticCausality.isCauchySurface_slice, Causal.minkowski}
-Let $X$ be a separable geodesic metric space.
-\begin{assertions}
-\item The relations $\leq_U$ and $\ll_U$ form a causality on $\R\times X$, and they are given by curves (Definition \ref{def:arc}).
-\item On the whole space, $(t,x)\leq(t',x')$ if and only if $d(x,x')\leq t'-t$, and $(t,x)\ll(t',x')$ if and only if $d(x,x')<t'-t$.
-\item It has the push-up property, and it is causally plain. It is tarentin (Definition \ref{def:tarentin}).
-\item If the closed balls of $X$ are compact, $\R\times X$ is globally hyperbolic (Definition \ref{def:hyperbolic}), and $\{t=a\}$ is a Cauchy surface (Definition \ref{def:cauchy}) for every $a\in\R$.
-\end{assertions}
-\end{proposition}
-\begin{proof} (2) If $p\leq q$, the position is a $1$-Lipschitz function of the time, so it moves by at most $t'-t$; if $p\ll q$, by at most $k(t'-t)<t'-t$. Conversely, if $t<t'$, a shortest path run at constant speed from $x$ to $x'$ is a map with Lipschitz constant $d(x,x')/(t'-t)$. If $t=t'$, then $x=x'$.
-
-(1) \emph{Order} and \emph{monotonicity} are clear: we put two graphs end to end, and the constant is the larger of the two.
-
-\emph{Gluing.} Let $(O_i)_{i\in I}$ be a cover of $U$, and let $c:s\mapsto(s,\xi(s))$ go from $p$ to $q$ in $U$. The open sets $c^{-1}(O_i)$ cover the compact interval $[t,t']$. So there is a subdivision of $[t,t']$ such that $c$ sends each of its intervals into one of the $U\cap O_i$, and the images of its points form the chain.
-
-\emph{Openness.} Let $p\ll_Uq$, let $B(q,3\eta)\subset U$, for the distance $\max(\abs{s-s'},d)$, and let $m\in B(q,\eta)$ be a point of the graph strictly between $p$ and $q$. By (2) $m\ll q'$ for all $q'$ close to $q$. The shortest path which joins them stays in $B(q,3\eta)$ if $q'\in B(q,\eta)$. Hence $p\ll_Um\ll_Uq'$. The past is similar.
-
-\emph{Curves.} A graph as above is locally increasing, since its pieces are relations. Conversely, by compactness, a curve in $U$ which is locally increasing for $\leq$ is a chain of relations $\leq_U$, and in the same way for $\ll$.
-
-(3) \emph{Push-up.} By time reversal it suffices to show that $p\leq_Uq\ll_Ur$ implies $p\ll_Ur$. Let $\xi:[a,b]\to X$ be a map whose graph goes from $p$ to $r$ in $U$, $1$-Lipschitz on $[a,c]$ and $k$-Lipschitz on $[c,b]$, with $k<1$ and $c<b$. The idea is to slow the particle down before $c$, and to make up for the delay after. For
-$\varepsilon>0$ small, let $\varphi:[a,b]\to[a,b]$ be affine with slope $1-\varepsilon$ from $a$ to the time $c_\varepsilon=a+\frac{c-a}{1-\varepsilon}$ at which it takes the value $c$, and then affine from $c$ to $b$, with slope $\frac{b-c}{b-c_\varepsilon}$. The map $\xi\circ\varphi$ has the ends of $\xi$, and its Lipschitz constant is at most
-$$\max\Bigl(1-\varepsilon,\ k\,\tfrac{b-c}{b-c_\varepsilon}\Bigr)<1 .$$
-When $\varepsilon\to0$, $\varphi$ tends to the identity uniformly. The graph of $\xi$ is compact and $U$ is open, so the graph of $\xi\circ\varphi$ is in $U$ for $\varepsilon$ small enough.
-
-\emph{Plainness.} Let $y=(s,z)\in\Jp U(A)$. For $\varepsilon>0$ small, $(s+\varepsilon,z)\in\Ip U(y)$, hence $(s+\varepsilon,z)\in\Ip U(A)$ by push-up. So $\Jp U(A)\subset\overline{\Ip U(A)}$. The past is similar.
-
-\emph{Tarentin.} By (2), the interval between $(t-\varepsilon,x)$ and $(t+\varepsilon,x)$ contains $(t,x)$ in its interior, and is contained in the closed ball of radius $\varepsilon$.
-
-(4) If $p\leq q\leq p$, then $t=t'$ and $x=x'$ by (2). The interval $J(p,q)$ is closed by (2), and contained in $[t,t']\times\{z:d(x,z)\leq t'-t\}$; so it is compact. Let $c$ be an inextensible causal curve (Definition \ref{def:inextensible}). By (2) its position is a $1$-Lipschitz function of its time. If the time were bounded above,
-the position would converge, as $X$ is complete; $c$ would have an end point, and could be continued. The same holds below. So the time takes the value $a$, and at one position only.
-\end{proof}
 
 \subsection{Massive particles: the cones}\label{sec:cones}
 
@@ -88,7 +34,7 @@ where $\abs{\theta-\theta'}$ is the length of the shortest arc of $\R/\alpha\Z$ 
 \end{lecfigure}
 
 \noindent This is the length of the shortest path. If the angle between the two points is less than $\pi$, we unroll in the plane the sector between them, and the shortest path is the segment. If not, it goes through the apex, and its length is $r+r'$. So $C_\alpha$ is geodesic, and its closed balls are compact. For $\alpha=2\pi$ it is the
-plane, and $\mathbb E_{2\pi}=\Mink2$. The metric of $\mathbb E_\alpha$ off its line is $-dt^2+dr^2+r^2d\theta^2$. By Proposition \ref{prop:minkowski} the line is met by every surface $\{t=a\}$, and a point of the line has a chronological past, like every other point.
+plane, and $\mathbb E_{2\pi}=\Mink2$. The metric of $\mathbb E_\alpha$ off its line is $-dt^2+dr^2+r^2d\theta^2$. By Proposition \ref{prop:static-global} the line is met by every surface $\{t=a\}$, and a point of the line has a chronological past, like every other point.
 
 \subsection{Particles at the speed of light: the line of $\mathbb E_0$}\label{sec:btz}
 
@@ -114,7 +60,6 @@ The spacetime $\mathbb E_0$ is obtained from $\{b>0\}$ by identifying $\theta$ a
 \node[right,font=\small,align=left] at (2.7,0.9) {full: $r$ constant\\ dashed: $\tau-\frac r2$ constant};
 \end{tikzpicture}
 \end{lecfigure}
-
 
 \begin{structural}
 \begin{definition}[The model with a BTZ line]\label{def:btz}
@@ -204,27 +149,27 @@ The relations of Definitions \ref{def:static} and \ref{def:btz} are causalities 
 \begin{tabular}{@{}llll@{}}
  & $\Mink n$, $\mathbb E_\alpha$ & $\mathbb E_0$ & proof\\[2pt]\hline\\[-9pt]
 \emph{local properties} & & &\\
-the relations are given by curves & yes & yes & \ref{prop:minkowski} (1); (a)\\
+the relations are given by curves & yes & yes & \ref{prop:static-local}; (a)\\
 $x\in\overline{\Ip U(x)}$ for all open $U\ni x$ & yes & yes & (b)\\
 $x\in\overline{\Ii U(x)}$ for all open $U\ni x$ & yes & \textbf{off the line only} & (b), \ref{prop:btz-past}\\
-push-up property & yes & yes & \ref{prop:minkowski} (3); (c)\\
-causally plain & yes & yes & \ref{prop:minkowski} (3); (d)\\
-tarentin & yes & yes & \ref{prop:minkowski} (3); (e)\\
+push-up property & yes & yes & \ref{prop:static-local}; (c)\\
+causally plain & yes & yes & \ref{prop:static-local}; (d)\\
+tarentin & yes & yes & \ref{prop:static-local}; (e)\\
 without end point (Def. \ref{def:nontrivial}) & yes & yes & (b)\\[3pt]
 \emph{global properties} & & &\\
-globally hyperbolic & yes & yes & \ref{prop:minkowski} (4); (f)\\
-Cauchy surfaces & $\{t=a\}$ & $\{\tau=a\}$ & \ref{prop:minkowski} (4); (g)\\
-admissible measure (Def. \ref{def:admissible}) & one for both sides & one for each side & (h)
+globally hyperbolic & yes & yes & \ref{prop:static-global}; (f)\\
+Cauchy surfaces & $\{t=a\}$ & $\{\tau=a\}$ & \ref{prop:static-global}; (g)\\
+admissible measure (Def. \ref{def:admissible}) & one for both sides & one for each side & \ref{prop:static-measure}; (h)
 \end{tabular}
 \end{center}
 \end{theorem}
 \end{structural}
 \noindent So the hypotheses of Geroch's theorem hold on $\mathbb E_0$. But a proof which approaches a point by its chronological past will not work on $\mathbb E_0$.
 
-\begin{proof} The first column is Proposition \ref{prop:minkowski} for $X=\R^n$ and $X=C_\alpha$; for the rows without a reference, the points $(t\pm\varepsilon,x)$ are after and before $(t,x)$, and tend to it. Let us treat $\mathbb E_0$. Two remarks will be used. \emph{Off the line}, a small open set is identified by $D$ with an open set of $\Mink2$, with the same
+\begin{proof} The first column is Propositions \ref{prop:static-local}, \ref{prop:static-global} and \ref{prop:static-measure}, for $X=\R^n$ and $X=C_\alpha$. Let us treat $\mathbb E_0$. Two remarks will be used. \emph{Off the line}, a small open set is identified by $D$ with an open set of $\Mink2$, with the same
 relations. \emph{On the line}, we use the \emph{boxes} $\{\abs{\tau-\tau_0}<\eta,\ r<\eta\}$: as $\tau$ and $r$ do not decrease along a causal curve, a causal curve between two points of a box $B$ stays in $B$. So $\leq_B$ is $\preccurlyeq$, and $\ll_B$ is $\prec$, by Lemma~\ref{lem:btz-cone}~(3).
 
-(a) Two curves can be put end to end by Lemma~\ref{lem:btz-cone}~(2), which gives the order. Monotonicity is clear, and gluing is obtained by a subdivision, as in Proposition~\ref{prop:minkowski}. The relations are given by curves: if $V\subset U$ is an open neighbourhood of $c(t)$, the pieces of $c$ near $t$ are curves in $V$, so $c(s)\leq_Vc(s')$ for $s<s'$ close to $t$, and the same for $\ll$. \emph{Openness.} Let $c$ be a curve which gives $x\ll_Uy$. We have $r(y)>0$, as $r$ increases strictly. Let $V$ be a small open set around $y$, as in $\Mink2$, and
+(a) Two curves can be put end to end by Lemma~\ref{lem:btz-cone}~(2), which gives the order. Monotonicity is clear, and gluing is obtained by a subdivision, as in Proposition~\ref{prop:static}. The relations are given by curves: if $V\subset U$ is an open neighbourhood of $c(t)$, the pieces of $c$ near $t$ are curves in $V$, so $c(s)\leq_Vc(s')$ for $s<s'$ close to $t$, and the same for $\ll$. \emph{Openness.} Let $c$ be a curve which gives $x\ll_Uy$. We have $r(y)>0$, as $r$ increases strictly. Let $V$ be a small open set around $y$, as in $\Mink2$, and
 $m\in V$ a point of $c$ before $y$; then $x\ll_Um\ll_Vy'$ for $y'$ close to $y$. For the past, this works if $r(x)>0$. If $r(x)=0$, let $B\subset U$ be a box around $x$, and $m\in B$ a point of $c$ after $x$. By Lemma~\ref{lem:btz-cone}~(1), $x\prec m$ is a strict inequality between continuous functions of $x$, since $\abs\delta\leq\pi$ and $r(x)\delta^2$ tends to $0$. So
 $x'\prec m$, that is $x'\ll_Bm$, for $x'$ close to $x$.
 
@@ -243,14 +188,11 @@ It is in the interior of $\Jp{}(p)$: by (b) if $r>0$, by Proposition~\ref{prop:b
 
 (f) If $p\preccurlyeq q\preccurlyeq p$, then $\tau=\tau'$, and $z=z'$ by \eqref{eq:speed}. An interval is bounded by \eqref{eq:speed}. It is closed, because $rr'\delta^2$ is a continuous function of $(z,z')$ when $\abs\delta\leq\pi$, so that the conditions of Lemma~\ref{lem:btz-cone}~(1) are closed.
 
-(g) By \eqref{eq:speed}, along a causal curve $z$ is a $2$-Lipschitz function of $\tau$. The proof of Proposition~\ref{prop:minkowski}~(4) applies.
+(g) By \eqref{eq:speed}, along a causal curve $z$ is a $2$-Lipschitz function of $\tau$. The proof of Proposition~\ref{prop:static-global}~(2) applies.
 
 (h) A measure is admissible for the past if it is finite, if $\Jm{}(A)\wo K^-(A)$ is negligible for all $A$, and if $\Jm{}(q)\wo\Jm{}(p)$ is not when $p<q$. Where $x$ is a limit of $\Ii{}(x)$, we have $K^-(x)=\Ii{}(x)$ (Chapter~\ref{ch:clocks}).
 
-\emph{Static case.} Let $\mu$ be the volume, multiplied by a positive function which makes it finite. If $(t,x)\in\overline{\Ii{}(A)}$, then $(s,x)\in\Ii{}(A)$ for all $s<t$. So each line $\{x=\text{constant}\}$ meets $\partial\Ii{}(A)$, which contains $\Jm{}(A)\wo\Ii{}(A)$, in one point at most, and $\mu(\partial\Ii{}(A))=0$ by Fubini's
-theorem. If $p<q$, then $q\notin\Jm{}(p)$, which is closed; so $\Ii{}(q)\wo\Jm{}(p)$ is open, not empty. The same measure is suitable for the future.
-
-\emph{The future in $\mathbb E_0$.} Let $\mu$ be the volume $d\tau\,dx\,dy$, $z=x+iy$, made finite. The proof is the same, the vertical lines being replaced by the chronological rays $s\mapsto(\tau+s,se^{i\theta})$.
+\emph{The future in $\mathbb E_0$.} Let $\mu$ be the volume $d\tau\,dx\,dy$, $z=x+iy$, multiplied by a positive function which makes it finite. The proof is that of Proposition \ref{prop:static-measure}, the vertical lines being replaced by the chronological rays $s\mapsto(\tau+s,se^{i\theta})$.
 
 \emph{The past in $\mathbb E_0$.} Here the volume is not suitable: if $p<q$ are on the line, $\Jm{}(q)\wo\Jm{}(p)$ is a segment. Let us add to it the length of the line, also made finite. The second condition holds. For the first one, the points of $A$ off the line are treated as before, with the same rays as for the future, which start on the line; the past of a point of the line is in the line. So there is only the line to consider. Let $m(a)=\tau-\frac r2$ for $a=(\tau,re^{i\theta})$. A point $(\sigma,0)$ is in $\Jm{}(a)$ if and only if
 $\sigma\leq m(a)$, and it is in $K^-(a)$ if $\sigma<m(a)$, by Lemma~\ref{lem:btz-cone} if $a$ is off the line, by Proposition~\ref{prop:btz-past} if it is on it. So if $(\sigma,0)\in\Jm{}(A)\wo K^-(A)$, then $\sigma$ is the maximum of $m$ on $A$: there is one such point at most.
@@ -270,7 +212,7 @@ In this definition and in the next chapter, a \emph{model} is $\Mink2$, or $\mat
 \end{definition}
 \end{structural}
 
-So off its line, a model is a $(G,\Mink2)$-manifold, with the flat charts which are homeomorphisms onto open sets of $\Mink2$; and its causality is that of Corollary \ref{cor:transport} (3).
+So off its line, a model is a $(G,\Mink2)$-manifold, with the flat charts which are homeomorphisms onto open sets of $\Mink2$; and its causality is that of Corollary \ref{cor:gx}.
 
 \begin{structural}
 \begin{proposition}[Isometries near the line]\label{prop:isometries}\lean{Causal.BPrimeEAlpha.chartIso_rotShift, Causal.BPrimeEAlpha.isAEChart_rotShift, Causal.BPrimeEAlpha.prop_isom_local, Causal.BPrimeEAlpha.exists_eqOn_rotShift, Causal.BPrimeE0.chartIso_rotE0_tauShift, Causal.BPrimeE0.isAEChart_rotE0_tauShift, Causal.BPrimeE0.exists_eqOn_rotE0_tauShift, Causal.MassAModelsInstance.notMem_axis_of_isAEChart}
@@ -336,7 +278,7 @@ particle which moves in the direction of $x$, and that it tends to $P_{2\pi}$ wh
 
 \subsection{Solutions of the exercises}
 
-\solution{ex:behind} It arrives at the time $d=d((r,0),(r',\frac\alpha2))$, by Proposition \ref{prop:minkowski} (2). If $\alpha<2\pi$, the angle $\frac\alpha2$ is less than $\pi$, and $d^2=r^2+r'^2-2rr'\cos\frac\alpha2$. On each side of the apex there is a sector of angle $\frac\alpha2$ between the two positions, and a segment in it. If $\alpha>2\pi$, the shortest
+\solution{ex:behind} It arrives at the time $d=d((r,0),(r',\frac\alpha2))$, by Proposition \ref{prop:static} (2). If $\alpha<2\pi$, the angle $\frac\alpha2$ is less than $\pi$, and $d^2=r^2+r'^2-2rr'\cos\frac\alpha2$. On each side of the apex there is a sector of angle $\frac\alpha2$ between the two positions, and a segment in it. If $\alpha>2\pi$, the shortest
 path goes through the apex when the angle $\abs\theta$ is at least $\pi$. These positions form a sector of angle $\alpha-2\pi$, the shadow of the particle, and $d=r+r'$.
 
 \solution{ex:round} Let the signal arrive at $(\tau,-(r+u))$, $u\geq0$. By Lemma \ref{lem:btz-cone} (1) with $\abs\delta=\pi$, this is possible if and only if $u>0$ and $2\tau\geq u+\pi^2\frac{r(r+u)}u=u+\frac{\pi^2r^2}u+\pi^2r$. The smallest value is $2\pi r+\pi^2r$, for $u=\pi r$. It arrives at the distance $(1+\pi)r$.

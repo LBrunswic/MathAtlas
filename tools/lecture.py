@@ -17,6 +17,8 @@ What it refuses:
   - a hierarchy which does not hold (first rule of STYLE.md): the statement or the proof of anything but an illustration
     which refers to an illustration or an exercise; a structural point which no later statement or proof refers to, and
     which lecture.toml announces neither in [later] (label = the chapter which uses it) nor in `goals`;
+  - in the chapters which lecture.toml lists in [theory] (the general theory, raw: the author, 2026-12-31), outside the notes for the
+    author: a reference to a statement of a later part, or one of the `later_words`;
   - a run of twelve words shared with papers/<paper>/legacy/orig (tools/no_legacy_prose.py).
 It does not judge that the Lean says what the notes say: an auditor does, statement by statement.
 """
@@ -135,6 +137,28 @@ def hierarchy(files, conf):
     return bad
 
 
+def theory(files, conf):
+    """The general theory does not use what comes in the parts on constructions."""
+    th = conf.get("theory")
+    if not th:
+        return []
+    bad, last = [], th["last"]
+    if last not in [f for f, _ in files]:
+        return ["lecture.toml: [theory] last = %s is not a chapter of the notes" % last]
+    label = {x: f for f, t in files for x in re.findall(r"\\label\{([^}]*)\}", t) if not x.startswith("ch:")}
+    for f, t in files:
+        if f > last or f.startswith("00"):
+            continue
+        t = re.sub(r"\\begin\{forauthor\}.*?\\end\{forauthor\}", "", t, flags=re.S)
+        for x in sorted(set(REF.findall(t))):
+            if label.get(x, "") > last:
+                bad.append("%s: the general theory refers to %s, of %s" % (f, x, label[x]))
+        for w in th["later_words"]:
+            if w in t:
+                bad.append("%s: the general theory speaks of « %s »" % (f, w))
+    return bad
+
+
 def names_of(body, mac="lean"):
     k = 1 if mac == "lean" else 2
     return [(n.strip(), a) for a in macro(body, mac, k) for n in a[0].split(",") if n.strip()]
@@ -179,7 +203,7 @@ def main(argv):
                 bad.append("%s: no scaffold file declares %s" % (where, n))
             if oq.get(a[1]) != "OPEN":
                 bad.append("%s: %s is not an open question" % (where, a[1]))
-    bad += hierarchy(files, conf)
+    bad += hierarchy(files, conf) + theory(files, conf)
     for f, t in files:
         for (q,) in macro(t, "question", 1):
             if oq.get(q) != "OPEN":

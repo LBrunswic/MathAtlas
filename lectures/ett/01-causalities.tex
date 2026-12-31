@@ -2,11 +2,10 @@
 
 \begin{spine}{What do we have to know of the relation \enquote{$x$ can act on $y$}, so that causal arguments are possible, and can be checked on small open sets?}
 \item A \emph{causality} is two relations on each open set, with four axioms (Definition \ref{def:causality}). The fourth one, \emph{gluing}, says that a relation can be cut into small ones.
-\item The causalities on the open sets of a space form a sheaf: they can be glued, in one way (Theorem \ref{thm:gluing}). Hence they pass, in one way only, to coverings, quotients, manifolds modelled on a space with a group of isomorphisms, and amalgams (Corollary \ref{cor:transport}).
-\item One property says how $\leq$ and $\ll$ go together, \emph{push-up} (Definition \ref{def:pushup}). It is not an axiom, but it is local (Theorem \ref{thm:local}).
+\item The causalities on the open sets of a space form a sheaf: they can be glued, in one way (Theorem \ref{thm:gluing}).
 \end{spine}
 
-\noindent This chapter serves the third reason of the introduction. References: \cite{KP} for relations taken as primitive, \cite{CG} for what a metric which is only continuous may do.
+\noindent This chapter serves the third reason of the introduction. A first family of examples, the \emph{static} spacetimes, comes just after the axioms (Definition \ref{def:static}). Reference: \cite{KP} for relations taken as primitive.
 
 \subsection{The axioms}\label{sec:axioms}
 
@@ -63,6 +62,55 @@ $$x\leq_Uy\iff f(x)\leq'_{f(U)}f(y)\mean{and}x\ll_Uy\iff f(x)\ll'_{f(U)}f(y).$$
 The induced and the opposite families are causalities: each axiom for them is the same axiom for $\mathscr C$, on the open sets contained in $W$, or with the roles of $x$ and $y$ exchanged. An injective local isomorphism is an isomorphism onto its image, which is open: by the gluing axiom, the relations of an open set are the chains of relations of its small open sets. When we speak of a property of an open set $W$ of $M$, it is for the induced causality. The past for $\mathscr C$ is the future for the opposite causality: by \defn{time reversal}, a statement on the future gives one on the past, and we prove only one of the
 two. The set $\Ip U(A)$ is open, as the union of the sets $\Ip U(x)$, $x\in A$, and it is contained in $\Jp U(A)$.
 
+\subsection{A first family: static spacetimes}\label{sec:static}
+
+The causality of Minkowski space says that a signal has a speed at most $1$. This makes sense on $\R\times X$ as soon as $X$ is a metric space, and only one property of $\R^n$ is needed: two points are joined by a shortest path. So we may take a Hilbert space for $X$ at the same price.
+
+\begin{definition}[Geodesic space]\label{def:geodesic}
+A metric space $X$ is \defn[metric space!geodesic]{geodesic} if, for all $x,x'\in X$, there is a map $\gamma:[0,1]\to X$ with $\gamma(0)=x$, $\gamma(1)=x'$ and $d(\gamma(u),\gamma(v))=\abs{u-v}\,d(x,x')$ for all $u,v\in[0,1]$.
+\end{definition}
+\begin{definition}[Static spacetime]\label{def:static}
+Let $X$ be a separable geodesic metric space, and let $\R\times X$ have the product topology. Its points are written $(t,x)$, the \emph{time} and the \emph{position}. For an open set $U$ of $\R\times X$, and $p=(t,x)$ and $q=(t',x')$ in $U$:
+\begin{assertions}
+\item $p\leq_Uq$ if $t\leq t'$ and if there is a $1$-Lipschitz map $\xi:[t,t']\to X$ with $\xi(t)=x$, $\xi(t')=x'$, and $(s,\xi(s))\in U$ for all $s\in[t,t']$;
+\item $p\ll_Uq$ if $t<t'$ and if there are $k\in[0,1[$ and a $k$-Lipschitz map $\xi:[t,t']\to X$ with the same three properties.
+\end{assertions}
+The space $\R\times X$ with the family $(\leq_U,\ll_U)$ is a \defn[spacetime!static]{static spacetime}. For $X=\R^n$, with the Euclidean distance, it is \defn{Minkowski space} $\Mink n$.
+\end{definition}
+
+\begin{proposition}\label{prop:static}\lean{Causal.staticCausality, Causal.staticCausality.le_top_iff, Causal.staticCausality.lt_top_iff, Causal.minkowski}
+Let $X$ be a separable geodesic metric space.
+\begin{assertions}
+\item The relations $\leq_U$ and $\ll_U$ form a causality on $\R\times X$.
+\item On the whole space, $(t,x)\leq(t',x')$ if and only if $d(x,x')\leq t'-t$, and $(t,x)\ll(t',x')$ if and only if $d(x,x')<t'-t$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (2) If $p\leq q$, the position is a $1$-Lipschitz function of the time, so it moves by at most $t'-t$; if $p\ll q$, by at most $k(t'-t)<t'-t$. Conversely, if $t<t'$, a shortest path run at constant speed from $x$ to $x'$ is a map with Lipschitz constant $d(x,x')/(t'-t)$. If $t=t'$, then $x=x'$.
+
+(1) \emph{Order} and \emph{monotonicity} are clear: we put two graphs end to end, and the constant is the larger of the two.
+
+\emph{Gluing.} Let $(O_i)_{i\in I}$ be a cover of $U$, and let $c:s\mapsto(s,\xi(s))$ go from $p$ to $q$ in $U$. The open sets $c^{-1}(O_i)$ cover the compact interval $[t,t']$. So there is a subdivision of $[t,t']$ such that $c$ sends each of its intervals into one of the $U\cap O_i$, and the images of its points form the chain.
+
+\emph{Openness.} Let $p\ll_Uq$, let $B(q,3\eta)\subset U$, for the distance $\max(\abs{s-s'},d)$, and let $m\in B(q,\eta)$ be a point of the graph strictly between $p$ and $q$. By (2) $m\ll q'$ for all $q'$ close to $q$. The shortest path which joins them stays in $B(q,3\eta)$ if $q'\in B(q,\eta)$. Hence $p\ll_Um\ll_Uq'$. The past is similar.
+\end{proof}
+
+\begin{illustration}[A wall]{Why there is one relation for each open set.}\label{ex:mink}\lean{Causal.minkowski, Causal.minkowski_le_top_iff, Causal.minkowski_lt_top_iff}
+On $\Mink n$, $(t,x)\leq(t',x')$ means $\norm{x'-x}\leq t'-t$: the future of $p$ is a cone. If a wall is removed, as in the figure, $q$ is still in the cone of $p$, but no signal can go from $p$ to $q$ in the open set $U$ which is left. So $p\leq q$, and not $p\leq_Uq$.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.85]
+\fill[blue!8] (0,0)--(-1,1)--(1,1)--cycle;
+\draw[dashed,gray] (0,0)--(-2.3,2.3) (0,0)--(2.3,2.3);
+\draw[line width=2.2pt] (-2,1)--(2,1) node[right,font=\small]{wall};
+\fill (0,0) circle(1.6pt) node[below]{$p$}; \fill (0,2) circle(1.6pt) node[above]{$q$};
+\draw[-{Stealth}] (-3,-0.2)--(-3,2.4) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{illustration}[Two lines]{The smallest spacetimes.}\label{ex:lines}\lean{Causal.timelikeLine, Causal.lightlikeLine}
+On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$. With $x\ll_Uy$ if moreover $x<y$, we obtain the \defn[line!time-like]{time-like line}: this is the static spacetime over a point. With $\ll_U$ empty, we obtain the \defn[line!light-like]{light-like line}: a ray of light, along which nothing goes slower than light. In both, gluing comes from the compactness of $[x,y]$.
+\end{illustration}
+
 \subsection{Gluing}\label{sec:gluing}
 
 For an open set $W$ of $M$, let $\mathcal C(W)$ be the set of the causalities on $W$. If $W'\subset W$ is open, the restriction $\mathscr C\mapsto\mathscr C_{|W'}$ (Definition \ref{def:induced}) is a map from $\mathcal C(W)$ to $\mathcal C(W')$. We have $\mathscr C_{|W}=\mathscr C$, and $(\mathscr C_{|W'})_{|W''}=\mathscr C_{|W''}$ if $W''\subset W'$ is open: so $\mathcal C$ is a presheaf of sets on
@@ -92,119 +140,6 @@ $x\leq^j_Uy$. The same holds for $\ll$.
 \emph{Gluing.} Let $(W_a)_{a\in A}$ be a cover of $U$. It suffices to cut one step $z\leq^i_{U\cap O_i}z'$. The gluing axiom for $\mathscr C_i$ and the cover of $U\cap O_i$ by the $W_a\cap O_i$ gives a chain with steps $w\leq^i_{U\cap O_i\cap W_a}w'$, and these are relations $w\leq_{U\cap W_a}w'$. The same holds for $\ll$.
 \end{proof}
 
-This theorem is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the triples $(X,\leq,\ll)$, where $X$ is a topological space, $\leq$ a reflexive and transitive
-relation on $X$, and $\ll$ a transitive relation on $X$ such that $x\ll y$ implies $x\leq y$, and that the sets $\{y:x\ll y\}$ and $\{y:y\ll x\}$ are open for every $x\in X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$ and $x\ll y$ implies $f(x)\ll f(y)$.
-
-\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\lean{Causal.Precausality.exists_causality_iff_isColimit, Causal.Precausality.functor, Causal.Precausality.glues_iff_isSheaf_op, Causal.Precausality.glues_iff_morphismsGlue}
-Let $(\leq_U,\ll_U)$ be a family, indexed by the open sets $U$ of $M$, of pairs of binary relations on $U$, which satisfies the first three axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U,\ll_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$, with the inclusions $F(O_i)\to F(U)$, is the colimit in $\mathbf C$ of the diagram formed of
-the objects $F(O_i)$ and $F(O_i\cap O_j)$, $i,j\in I$, and of the inclusions $F(O_i\cap O_j)\to F(O_i)$ and $F(O_i\cap O_j)\to F(O_j)$.
-\end{proposition}
-\begin{proof} Order and openness say that $F(U)$ is an object of $\mathbf C$, and monotonicity that the inclusions are morphisms. Let $(O_i)_{i\in I}$ have the union $U$. Let $f_i:O_i\to X$ be continuous maps, for an object $X$ of $\mathbf C$, with $f_i=f_j$ on $O_i\cap O_j$. They are the restrictions of one continuous map $f:U\to X$. So $F(U)$ is the colimit if and only if, for all such $X$ and $f$,
-\begin{equation}\label{eq:cosheaf}
-\text{if }f_{|O_i}:F(O_i)\to X\text{ is a morphism for all }i\in I,\text{ then }f:F(U)\to X\text{ is a morphism.}
-\end{equation}
-If the family is a causality, a relation $x\leq_Uy$ is given by a chain with steps $z\leq_{O_i}z'$, so $f(x)\leq f(y)$, and the same holds for $\ll$: this is \eqref{eq:cosheaf}. Conversely, assume \eqref{eq:cosheaf}. For $x,y\in U$, let $x\leq'y$ if there is a chain from $x$ to $y$ with steps $z\leq_{O_i}z'$, $i\in I$, and let $x\ll'y$ if there is one with steps $z\ll_{O_i}z'$. As in the proof of Theorem \ref{thm:gluing} (2), $(U,\leq',\ll')$ is an object of $\mathbf C$.
-We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies $x\leq'y$, and $x\ll_Uy$ implies $x\ll'y$. This is the gluing axiom for a family with union $U$; if its union only contains $U$, we replace $O_i$ by $U\cap O_i$.
-\end{proof}
-
-\begin{structural}
-\begin{definition}[$(G,X)$-manifold]\label{def:gx}
-Let $X$ be a topological space with a causality, and $G$ a group.
-\begin{assertions}
-\item The group $G$ \emph{acts on $X$ by isomorphisms} if it acts on the set $X$ and if, for every $g\in G$, the map $X\to X$, $x\mapsto gx$, is an isomorphism (Definition \ref{def:isomorphism}).
-\item Assume that it does. A \defn[manifold!(G,X)@$(G,X)$-]{$(G,X)$-manifold} is a topological space $M$ with a set $\mathcal A$ of homeomorphisms $\varphi:O_\varphi\to\varphi(O_\varphi)$, where $O_\varphi$ is an open set of $M$ and $\varphi(O_\varphi)$ an open set of $X$, such that $M=\bigcup_{\varphi\in\mathcal A}O_\varphi$ and that, for all $\varphi,\psi\in\mathcal A$ and $x\in O_\varphi\cap O_\psi$, there are $g\in G$ and an open neighbourhood $V\subset O_\varphi\cap O_\psi$ of $x$ with $\psi(y)=g\,\varphi(y)$ for all $y\in V$. The elements of $\mathcal A$ are its \emph{charts}.
-\end{assertions}
-\end{definition}
-\begin{definition}[Amalgam]\label{def:amalgam}
-Let $M_1$ and $M_2$ be topological spaces with causalities, $U_1\subset M_1$ and $U_2\subset M_2$ open sets, and $f:U_1\to U_2$ an isomorphism for the induced causalities. The \defn{amalgam} $M_1\cup_fM_2$ is the quotient of the disjoint union $M_1\sqcup M_2$ by the smallest equivalence relation for which $x$ is equivalent to $f(x)$ for every $x\in U_1$, with the quotient topology. For $i=1,2$, we denote by $\iota_i:M_i\to M_1\cup_fM_2$ the composite of the inclusion and of the projection.
-\end{definition}
-\begin{corollary}[Transport]\label{cor:transport}\lean{Causal.existsUnique_gluedCausality_localIsomorphism, Causal.existsUnique_causality_quotient, Causal.existsUnique_causality_GX_atlas, Causal.Gluing.existsUnique_isGluingCausality}
-\begin{assertions}
-\item \emph{(Coverings)} Let $N$ and $M$ be topological spaces, $\varphi:N\to M$ a local homeomorphism, and let $M$ have a causality. There is one and only one causality on $N$ for which $\varphi$ is a local isomorphism.
-\item \emph{(Quotients)} Let $N$ be a topological space with a causality, and let $\Gamma$ be a group which acts on $N$ by isomorphisms, such that each point of $N$ has an open neighbourhood $O$ with $\gamma O\cap O=\varnothing$ for all $\gamma\in\Gamma\wo\{1\}$. Let $\Gamma\backslash N$ have the quotient topology. There is one and only one causality on $\Gamma\backslash N$ for which the
-projection $N\to\Gamma\backslash N$ is a local isomorphism. (The quotient may fail to be Hausdorff.)
-\item \emph{($(G,X)$-manifolds)} Let $M$ be a $(G,X)$-manifold (Definition \ref{def:gx}). There is one and only one causality on $M$ such that every chart $\varphi:O_\varphi\to\varphi(O_\varphi)$ is an isomorphism, for the causalities induced on $O_\varphi$ and on $\varphi(O_\varphi)$.
-\item \emph{(Amalgams)} With the notation of Definition \ref{def:amalgam}, the maps $\iota_i$ are homeomorphisms onto open sets, and there is one and only one causality on $M_1\cup_fM_2$ such that $\iota_i:M_i\to\iota_i(M_i)$ is an isomorphism for $i=1,2$. (The amalgam may fail to be Hausdorff.)
-\end{assertions}
-\end{corollary}
-\end{structural}
-\begin{proof} In the first three cases the space is covered by open sets $O$ which are homeomorphic to an open set of a space with a causality: by $\varphi$ in (1), by a local section of the projection in (2), by a chart in (3). We give to $O$ the transported causality. Near a point of the intersection of two such open sets, the two homeomorphisms differ by the
-identity in (1), by an element of $\Gamma$ in (2), as the projection is injective on $O$, by an element of $G$ in (3). This is an isomorphism, so the two causalities agree near each point of the intersection, and on the intersection by Theorem \ref{thm:gluing} (1). We apply Theorem \ref{thm:gluing}. Uniqueness follows from Theorem \ref{thm:gluing} (1). In (4), $\iota_1$ and $\iota_2$ are injective, continuous and open, so their images are open sets which cover the space, and they are homeomorphisms onto them. The transported causalities agree on the intersection $\iota_1(U_1)$, since $f$ is an isomorphism.
-\end{proof}
-
-\subsection{How the two relations go together}\label{sec:pushup}
-
-The axioms do not say how $\leq$ and $\ll$ compose.
-
-\begin{structural}
-\begin{definition}[Push-up]\label{def:pushup}
-A causality $(\leq_U,\ll_U)$ on $M$ has the \defn{push-up property} if, for every open set $U$ of $M$ and all $x,y,z\in U$: if $x\leq_Uy$ and $y\ll_Uz$, then $x\ll_Uz$; and if $x\ll_Uy$ and $y\leq_Uz$, then $x\ll_Uz$.
-\end{definition}
-\begin{theorem}[Push-up is local]\label{thm:local}\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}
-Assume that the points of $M$ are closed. If each point of $M$ has an open neighbourhood with the push-up property, then $M$ has the push-up property.
-\end{theorem}
-\end{structural}
-
-A signal which is slower than light on a part of its way can be made slower than light all the way. This holds for smooth metrics. It is not an axiom, because the spacetimes of the introduction do not all have it (Example \ref{ex:bubble}).
-
-\begin{proof} By time reversal, it suffices to show that $x\ll_Uy\leq_Uz$ implies $x\ll_Uz$. Cutting $y\leq_Uz$ by the gluing axiom, and by induction on the number of steps, we may assume that $y\leq_{U\cap O}z$ where $O$ has the push-up property. Let us cut $x\ll_Uy$ along the cover of $U$ by $O$ and $M\wo\{y\}$. The last step ends at $y$,
-so it is $r\ll_{U\cap O}y$, with $r=x$ or $x\ll_Ur$. The push-up property of $O$ gives $r\ll_{U\cap O}z$, hence $x\ll_Uz$.
-\end{proof}
-
-\noindent\textbf{How to recognise push-up.}
-
-\begin{definition}[Causally plain]\label{def:plain}
-A causality on $M$ is \defn[causally plain]{causally plain} if, for every open set $U$ of $M$ and every $A\subset U$, with interiors and closures in $M$,
-$$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
-\end{definition}
-
-\noindent In other words, what can be reached at the speed of light, and not slower, has no interior: the light cones are thin. This can be read on the topology, and it implies push-up, because a chronological relation can be interrupted.
-
-\begin{lemma}[Interpolation]\label{lem:interpolation}\lean{Causal.Causality.interpolatesOn_of_absolutelyMinimalOn}
-Assume that the points of $M$ are closed. If $x\ll_Uz$, there is $w$ with $x\ll_Uw\ll_Uz$.
-\end{lemma}
-\begin{proof} If $x=z$, take $w=x$. Otherwise, $U$ is covered by $M\wo\{x\}$ and $M\wo\{z\}$. In a chain given by the gluing axiom, the first step starts at $x$, so it is in $M\wo\{z\}$, and it ends at a point $w\neq z$. The chain goes on from $w$ to $z$.
-\end{proof}
-
-\begin{proposition}\label{prop:plain-pushup}\lean{Causal.GluedCausality.pushUp_of_causallyPlain, Causal.Causality.causallyPlain_iff_forall_plainAround}
-Assume that the points of $M$ are closed.
-\begin{assertions}
-\item A causally plain causality has the push-up property.
-\item If each point of $M$ has an open neighbourhood which is causally plain, then $M$ is causally plain.
-\end{assertions}
-\end{proposition}
-\begin{proof} (1) Let $x\leq_Uy\ll_Uz$, and let $w$ be such that $y\ll_Uw\ll_Uz$. The set $O=\Ip U(y)\cap\Ii U(z)$ is an open neighbourhood of $w$, contained in $\Jp U(x)$. So $w\in\Int\Jp U(x)$, and by plainness there is a point $v\in O$ with $x\ll_Uv$. As $v\ll_Uz$, we have $x\ll_Uz$. The other case follows by time reversal.
-
-(2) By (1) and Theorem \ref{thm:local}, $M$ has the push-up property. Let $y\in\Int\Jp U(A)$, let $W$ be a neighbourhood of $y$, and let $O$ be a causally plain open neighbourhood of $y$. Let $B=\Jp U(A)\cap O$. The open set $O\cap\Int\Jp U(A)$ contains $y$ and is contained in $B\subset\Jp{U\cap O}(B)$. As $O$ is causally plain, there are $z\in W$ and
-$b\in B$ with $b\ll_{U\cap O}z$. There is $a\in A$ with $a\leq_Ub$. By push-up, $a\ll_Uz$, so $z\in\Ip U(A)\cap W$.
-\end{proof}
-
-The converse of (1) is false (Example \ref{ex:lines}).
-
-\begin{caution} Not everything is local. A quotient of a spacetime without time loops may have some, although it is the same in small open sets (Exercise \ref{ex:loop}). The global hypothesis of the theorems to come is completeness, which excludes the loops (Definition \ref{def:complete}).
-\end{caution}
-
-\subsection{Examples, and what they show}\label{sec:examples}
-
-\begin{illustration}[Minkowski space]{Why there is one relation for each open set.}\label{ex:mink}\lean{Causal.minkowski, Causal.minkowski_le_top_iff, Causal.minkowski_lt_top_iff, Causal.minkowski_pushUp, Causal.minkowski_causallyPlain}
-On $\Mink n=\R\times\R^n$, let us write $p\leq_Uq$ if a particle can go from $p$ to $q$ in $U$ with a speed at most $1$: there is a $1$-Lipschitz map $x:[a,b]\to\R^n$ whose graph is in $U$ and goes from $p$ to $q$. We write $p\ll_Uq$ if moreover $a<b$ and $x$ is $k$-Lipschitz for some $k<1$. This is a causality; it has the
-push-up property, and it is causally plain (Chapter~\ref{ch:models}). On the whole space, $(t,x)\leq(t',x')$ means $\norm{x'-x}\leq t'-t$. If a wall is removed, as in the figure, $q$ is still in the cone of $p$, but no signal can go from $p$ to $q$ in what is left.
-\begin{lecfigure}
-\begin{tikzpicture}[scale=0.85]
-\fill[blue!8] (0,0)--(-1,1)--(1,1)--cycle;
-\draw[dashed,gray] (0,0)--(-2.3,2.3) (0,0)--(2.3,2.3);
-\draw[line width=2.2pt] (-2,1)--(2,1) node[right,font=\small]{wall};
-\fill (0,0) circle(1.6pt) node[below]{$p$}; \fill (0,2) circle(1.6pt) node[above]{$q$};
-\draw[-{Stealth}] (-3,-0.2)--(-3,2.4) node[left]{$t$};
-\end{tikzpicture}
-\end{lecfigure}
-\end{illustration}
-
-\begin{illustration}[Two lines]{Push-up does not imply plainness.}\label{ex:lines}\lean{Causal.timelikeLine, Causal.lightlikeLine, Causal.lightlike_pushUp_not_plain}
-On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$. With $x\ll_Uy$ if moreover $x<y$, we obtain the \defn[line!time-like]{time-like line}. With $\ll_U$ empty, we obtain the \defn[line!light-like]{light-like line}: it has the push-up property, and $\Int\Jp{}(0)=\,]0,+\infty[$ while $\Ip{}(0)=\varnothing$. In both, gluing comes from the
-compactness of $[x,y]$.
-\end{illustration}
-
 \begin{illustration}[Galileo's spacetime]{What the gluing axiom forbids.}\label{ex:galileo}\lean{Causal.galileoCurve, Causal.galileoCurve_lt_iff_galileo_of_convex, Causal.galileo_not_glues}
 When speed is not bounded, an event acts on all later events. On $\R\times\R^n$, $n\geq1$, one may think of
 \begin{equation}\label{eq:galileo-wrong}
@@ -225,22 +160,20 @@ in $\{t>\frac14\}$, where the component of $p$ is under the bell; so its next po
 The axiom also says what to write instead. We set $p\ll_Uq$ if there is a continuous map $c:[0,1]\to U$ with $c(0)=p$, $c(1)=q$ and $t\circ c$ strictly increasing, and $p\leq_Uq$ if $p=q$ or $p\ll_Uq$. This is a causality, \defn{Galileo's spacetime}. It is given by \eqref{eq:galileo-wrong} when $U$ is convex.
 \end{illustration}
 
-\begin{illustration}[Light cones with an interior]{Continuous metrics may have neither property.}\label{ex:bubble}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff}
-On $\R^2$ with coordinates $(u,x)$, Chruściel and Grant \cite[Example 1.11]{CG} consider, for $0<\alpha<1$,
-$$g=-\bigl(du+(1-\abs u^{\alpha})\,dx\bigr)^2+dx^2,$$
-the future being the side of $\partial_u$. One family of light-like curves is given by the equation $du=\abs u^\alpha dx$, $x$ increasing. It has the solution $u=0$, and one may leave this solution at any $x_0$, by the curve $u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$, $x\geq x_0$. So light starting from the origin reaches every point of the open set $B$ between the axis $u=0$ and the curve which leaves it at $x_0=0$
-(see the figure, for $\alpha=\frac12$): it waits on the axis for the right moment to leave. No point of $B$ can be reached from the origin slower than light. For $U$ open and $A\subset U$, a non-empty open set which is contained in $\Jp U(A)$ and disjoint from $\Ip U(A)$ is called a \defn{causal bubble} of $\Jp U(A)$; here $U=\R^2$ and $A=\{(0,0)\}$. This spacetime is not causally plain, and does not have the push-up property. For $\alpha\geq1$ the metric is locally Lipschitz, and it
-has both. (Proof in Chapter~\ref{ch:cones}.)
-\begin{lecfigure}
-\begin{tikzpicture}[scale=1.15]
-\fill[blue!10] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6}) -- (4,0) -- cycle;
-\foreach \a in {0.8,1.6,2.4} \draw[blue!60!black] plot[domain=\a:4,samples=30] (\x,{((\x-\a)/2)^2/1.6});
-\draw[thick] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6});
-\draw[thick] (0,0)--(4,0); \draw[-{Stealth}] (4,0)--(4.6,0) node[right]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,2.4) node[left]{$u$};
-\fill (0,0) circle(1.4pt) node[below left]{$0$}; \node at (3.25,0.62){$B$}; \node at (1.6,1.5){$I^{+}(0)$};
-\end{tikzpicture}
-\end{lecfigure}
-\end{illustration}
+This theorem is about all the causalities of the open sets of $M$. A causality is itself a \enquote{sheaf of relations}, as in \cite{Bru0}, where this notion comes from. The relations of $V\subset U$ go to those of $U$, so the arrows are reversed, and the exact word is \emph{cosheaf}. Let $\mathbf C$ be the category whose objects are the triples $(X,\leq,\ll)$, where $X$ is a topological space, $\leq$ a reflexive and transitive
+relation on $X$, and $\ll$ a transitive relation on $X$ such that $x\ll y$ implies $x\leq y$, and that the sets $\{y:x\ll y\}$ and $\{y:y\ll x\}$ are open for every $x\in X$. Its morphisms are the continuous maps $f$ such that $x\leq y$ implies $f(x)\leq f(y)$ and $x\ll y$ implies $f(x)\ll f(y)$.
+
+\begin{proposition}[A causality is a cosheaf]\label{prop:cosheaf}\lean{Causal.Precausality.exists_causality_iff_isColimit, Causal.Precausality.functor, Causal.Precausality.glues_iff_isSheaf_op, Causal.Precausality.glues_iff_morphismsGlue}
+Let $(\leq_U,\ll_U)$ be a family, indexed by the open sets $U$ of $M$, of pairs of binary relations on $U$, which satisfies the first three axioms of Definition \ref{def:causality}. Then $F(U)=(U,\leq_U,\ll_U)$ defines a functor $F$ from the open sets of $M$, with the inclusions as morphisms, to $\mathbf C$. The family is a causality if and only if, for every family $(O_i)_{i\in I}$ of open sets of $M$, with union $U$, $F(U)$, with the inclusions $F(O_i)\to F(U)$, is the colimit in $\mathbf C$ of the diagram formed of
+the objects $F(O_i)$ and $F(O_i\cap O_j)$, $i,j\in I$, and of the inclusions $F(O_i\cap O_j)\to F(O_i)$ and $F(O_i\cap O_j)\to F(O_j)$.
+\end{proposition}
+\begin{proof} Order and openness say that $F(U)$ is an object of $\mathbf C$, and monotonicity that the inclusions are morphisms. Let $(O_i)_{i\in I}$ have the union $U$. Let $f_i:O_i\to X$ be continuous maps, for an object $X$ of $\mathbf C$, with $f_i=f_j$ on $O_i\cap O_j$. They are the restrictions of one continuous map $f:U\to X$. So $F(U)$ is the colimit if and only if, for all such $X$ and $f$,
+\begin{equation}\label{eq:cosheaf}
+\text{if }f_{|O_i}:F(O_i)\to X\text{ is a morphism for all }i\in I,\text{ then }f:F(U)\to X\text{ is a morphism.}
+\end{equation}
+If the family is a causality, a relation $x\leq_Uy$ is given by a chain with steps $z\leq_{O_i}z'$, so $f(x)\leq f(y)$, and the same holds for $\ll$: this is \eqref{eq:cosheaf}. Conversely, assume \eqref{eq:cosheaf}. For $x,y\in U$, let $x\leq'y$ if there is a chain from $x$ to $y$ with steps $z\leq_{O_i}z'$, $i\in I$, and let $x\ll'y$ if there is one with steps $z\ll_{O_i}z'$. As in the proof of Theorem \ref{thm:gluing} (2), $(U,\leq',\ll')$ is an object of $\mathbf C$.
+We apply \eqref{eq:cosheaf} to it and to the identity of $U$: $x\leq_Uy$ implies $x\leq'y$, and $x\ll_Uy$ implies $x\ll'y$. This is the gluing axiom for a family with union $U$; if its union only contains $U$, we replace $O_i$ by $U\cap O_i$.
+\end{proof}
 
 \subsection{Exercises}\label{sec:exo1}
 
@@ -257,16 +190,6 @@ has both. (Proof in Chapter~\ref{ch:cones}.)
 \end{assertions}
 \end{exercise}
 
-\begin{exercise}[A time loop]\label{ex:loop} Let $M$ be the quotient of $\Mink1$ by the translation $(t,x)\mapsto(t+1,x)$, with the causality of Corollary \ref{cor:transport}. Show that $x\ll y$ for all $x,y\in M$, and that $M$ is causally plain.
-\end{exercise}
-
-\begin{exercise}[Points without a chronological past]\label{ex:nopast} Let $M$ have the push-up property, and let $S=\{x\in M:\Ii{}(x)=\varnothing\}$.
-\begin{assertions}
-\item Show that $\Jm{}(x)\subset S$ for every $x\in S$, and that $S$ is closed.
-\item If $M$ is causally plain and $x\in S$, show that $\Jm{}(x)$ has empty interior.
-\end{assertions}
-\end{exercise}
-
 \subsection{Solutions of the exercises}
 
 \solution{ex:hole} Before the time $1$, $\Jp V(p)$ is $\{\abs x\leq t<1\}$. At the time $1$, a causal curve from $p$ in $V$ can be at any position $s$ with $\frac12<\abs s\leq1$, and then all causal curves are allowed. So $(t,x)$ with $t\geq1$ is in $\Jp V(p)$ if and only if $\abs{x-s}\leq t-1$ for such an $s$, that is $\abs x\leq t$ and
@@ -279,17 +202,11 @@ gives a causality.
 
 (2) We have $-1\leq_U1$. Let us cover $U$ by $]-\infty,0[$ and $]0,+\infty[$: a step does not change sign, so there is no chain from $-1$ to $1$. If gluing was asked for $M$ only, an open set of a spacetime would not always be a spacetime.
 
-\solution{ex:loop} Let $x$ and $y$ be the images of $p$ and $q$. For $N$ large, $p\ll q+(N,0)$ in $\Mink1$. Cut this relation into steps in small open sets: their images are relations of $M$, so $x\ll y$. As the projection is a local isomorphism, $M$ is causally plain by Proposition \ref{prop:plain-pushup}.
-
-\solution{ex:nopast} (1) If $y\leq x$ and $z\ll y$, push-up gives $z\ll x$. If $x\notin S$, there is $z\ll x$, and $\Ip{}(z)$ is an open neighbourhood of $x$ which does not meet $S$. (2) $\Int\Jm{}(x)\subset\overline{\Ii{}(x)}=\varnothing$.
-
 \subsection*{Notes for the author on Chapter~\ref{ch:causalities}}
 
-\begin{forauthor} This page is not part of the notes. It says where Chapter~\ref{ch:causalities} differs from Section 2 of your paper, and what depends on you.
+\begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{Settled on 2026-12-30.} (a) Definition \ref{def:causality} is the form of record, so the list (a), (b), (c) of the paper is to be completed by the openness of $\ll$ and by gluing; and the paper says \enquote{cosheaf} (Proposition \ref{prop:cosheaf}). (b) A causality is local: the line with a transparent point, a test for causalities which are not, is not a topological spacetime (Exercise \ref{ex:transparent}). (c) Plainness implies push-up, and not conversely (Proposition
-\ref{prop:plain-pushup}, Example \ref{ex:lines}). (d) Galileo's spacetime is given by the curves along which time increases (Example \ref{ex:galileo}). (e) A BTZ point does not violate plainness; it is not a limit of points of its chronological past.
-\item \emph{Rank of plainness.} By your test it is not structural: in Lean, the theorems of Geroch and of Choquet-Bruhat and Geroch use push-up only. It is here as a way to recognise push-up.
-\item \emph{No decision here:} the paper's theorem on generated causalities assumes a Baire space, and that the boundary of a future has no interior, which is not always so. Theorem \ref{thm:gluing} and Proposition \ref{prop:plain-pushup} need neither.
+\item \emph{Settled on 2026-12-30.} (a) Definition \ref{def:causality} is the form of record, so the list (a), (b), (c) of the paper is to be completed by the openness of $\ll$ and by gluing; and the paper says \enquote{cosheaf} (Proposition \ref{prop:cosheaf}). (b) A causality is local: the line with a transparent point, a test for causalities which are not, is not a topological spacetime (Exercise \ref{ex:transparent}). (c) Galileo's spacetime is given by the curves along which time increases (Example \ref{ex:galileo}).
+\item \emph{Asked on 2026-12-31.} The static spacetimes come first, over a Hilbert space too. $(G,X)$-manifolds, and the spacetimes with particles, are now in Part II: nothing of Part I refers to them.
 \end{itemize}
 \end{forauthor}

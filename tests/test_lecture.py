@@ -4,13 +4,14 @@ import glob, os, re, shutil, subprocess, sys, tempfile, unittest
 HUB = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def _name():
-    """A Lean name which stands alone in its \\lean, once in Chapter 1: read there, because the notes change."""
+def _names():
+    """The first \\lean of Chapter 1: read there, because the notes change."""
     t = open(os.path.join(HUB, "lectures", "ett", "01-causalities.tex"), encoding="utf-8").read()
-    return next(n for n in re.findall(r"\\lean\{([\w.]+)\}", t) if t.count(n) == 1)
+    return re.search(r"\\lean\{([^}]+)\}", t).group(1)
 
 
-NAME = _name()
+LEAN = _names()
+NAME = LEAN.split(",")[0].strip()
 
 
 class Lecture(unittest.TestCase):
@@ -37,13 +38,13 @@ class Lecture(unittest.TestCase):
         self.assertEqual(code, 0, out)
 
     def test_statement_without_lean(self):
-        self.refused("none of", r"\lean{%s}" % NAME, "")
+        self.refused("none of", r"\lean{%s}" % LEAN, "")
 
     def test_unknown_name(self):
         self.refused("no strict file declares", NAME, "Causal.pushUp_of_wishful_thinking")
 
     def test_strict_name_as_scaffold(self):
-        self.refused("is strict now", r"\lean{%s}" % NAME, r"\scaffold{%s}{OQ-1}" % NAME)
+        self.refused("is strict now", r"\lean{%s}" % LEAN, r"\scaffold{%s}{OQ-1}" % LEAN)
 
     def test_exercise_without_solution(self):
         self.refused("no solution", r"\solution{ex:discrete}", "")
@@ -64,9 +65,13 @@ class Lecture(unittest.TestCase):
                      r"\begin{theorem}[Causalities form a sheaf]\label{thm:gluing} (See \ref{ex:mink}.)")
 
     def test_structural_point_used_nowhere(self):
-        self.refused("nothing rests on it", r"\begin{proposition}\label{prop:plain-pushup}",
+        self.refused("nothing rests on it", r"\begin{proposition}\label{prop:static}",
                      "\\begin{structural}\n\\begin{definition}\\label{def:idle}A \\defn{quux}.\\end{definition}\n\\end{structural}\n"
-                     r"\begin{proposition}\label{prop:plain-pushup}")
+                     r"\begin{proposition}\label{prop:static}")
+
+    def test_general_theory_is_raw(self):
+        self.refused("the general theory refers to def:gx", r"\subsection{Exercises}", "By Definition \\ref{def:gx}.\n" + r"\subsection{Exercises}")
+        self.refused("the general theory speaks of", r"\subsection{Exercises}", "On a BTZ line.\n" + r"\subsection{Exercises}")
 
 
 if __name__ == "__main__":

@@ -4,113 +4,97 @@
 ones; (B) theorems which are not brittle: conformal and projective spacetimes, particles, low regularity, non-linear waves; (L) constructions: from pieces
 (gluing, fibred coproducts, quotients), which need properties that can be localised, and by adding points (branched coverings, BTZ-extensions, boundaries and completions).
 
-**The hierarchy.** What follows is the *spine*: the structural points of each chapter, in order, with the label they have in the text. Writing
-starts from it. A point is there because something later collapses without it (last column). Everything else is a tool or an example.
+**The hierarchy.** The *spine* of each chapter gives its structural points: a point is there because something later collapses without it. Everything else is a tool or an example.
 
-## Part I. The theory: no metric, no model
+## The global structure (the author, 2026-12-31; DEC-385)
 
-### 1. Causalities (L) — `01-causalities.tex`, written
-| label | point | used by |
+The author: a global structure is missing. (1) ETT in general: the causal hierarchy, and the three fundamental theorems (clock, splitting, maximal extension). The hierarchy is both
+the global one (Penrose, Sánchez) and the local structure of a causality: its topologico-causal properties, and its construction by gluing, quotient, completion, cone fields,
+metrics and their regularity. (2) The applications, with two views: *geometrical constructions* (quotients, simplicial complexes with facet correspondence, coverings) and *differential
+constructions* (Banach-valued ODE first; hyperbolic PDE, whose causality is what an initial condition determines; PDE on metrics, where the causality of the metric and that of the equation may differ).
+
+The author on the proposal: « The plan fits. One thing is that examples of structure should be introduced in a timely manner. General theory is better raw than mixed with definition of GX manifolds.
+Minkowski or static (Hilbert space times R) can be defined fairly cheaply and give rise to many examples. The particle will have to wait for the Geometrical theory. » On « complicated points, easy restart »: « Exactly ».
+On LeFloch: his paper with Ma on f(R) gravity is the one.
+
+### Part I. General theory (raw: `[theory]` in `lecture.toml`; done 2026-12-31)
+| ch. | file | structural points |
 |---|---|---|
-| `def:causality`, `def:spacetime` | two relations on each open set, four axioms | everything |
-| `def:future`, `def:induced`, `def:isomorphism` | futures and pasts; induced and opposite causalities; isomorphisms and local isomorphisms | everything |
-| `thm:gluing`, `cor:transport` | the causalities on the open sets of M form a sheaf (the author, 2026-12-30: the intent of the thesis; `prop:cosheaf`: one causality is a cosheaf); they pass to coverings, quotients, (G,X)-manifolds, amalgams | 5, 6, 7 |
-| `def:pushup`, `thm:local` | the two relations together; it is local | 3, 5, 8 |
-Causal plainness is a tool (it is how push-up is recognised): no main theorem uses it in Lean. The author is asked to agree.
+| 1. Causalities | `01-causalities` | `def:causality`, `def:spacetime`, `thm:gluing` (sheaf). Static spacetimes just after the axioms: `def:static`, `prop:static` |
+| 2. The local hierarchy | `02-local` | `def:curve`, `def:arc`, `thm:arc-local`; `def:pushup`, `thm:local`; `def:tarentin`, `def:nontrivial`, `thm:hyp-local`; `def:strongly-tarentin`, `prop:local-arrows` |
+| 3. How a causality is made | `03-constructions` | `cor:transport`; `def:closure`, `thm:closure`; `def:conefield`, `thm:conefield-causality`, `thm:conefield-limits`; `def:metric`, `thm:lipschitz`; the table construction → local properties |
+| 4. The global hierarchy | `04-global` | `def:loop`, `def:convex`; `thm:extend`, `def:complete`, `thm:escape`; `def:cauchy`, `thm:cauchy`; `def:hyperbolic`, `thm:hopf-rinow`, `thm:gh-consequences`; `def:stable`, `thm:stable`; the figure of the arrows |
+| 5. Completion | `05-completion` | `def:ideal`, `thm:same-completion`. After Chapter 4 because it needs « complete » and « globally hyperbolic » |
+| 6. Clocks | `06-clocks` | `def:time-function`, `def:reach`, `def:admissible`, `thm:local-measures`, `thm:volume` |
+| 7. Geroch | `07-geroch` | `def:cauchy-time`, `prop:levels`, `thm:geroch`, `cor:geroch`, `thm:cauchy-closed`, `thm:geroch-converse`, `cor:three-forms` |
+| 8. The splitting | `08-splitting` | `thm:splitting`; `def:conefield-hyperbolic`, `thm:conefield-stability`, `thm:smooth-clock`, `cor:smooth-splitting`, `cor:metric` |
+| 9. The maximal extension | `09-maximal` | `def:geometry`, `def:cauchy-extension`, `def:rigid`, `def:restart`, `thm:common-part`, `thm:pushout`, `thm:cbg` |
 
-### 2. Curves and completeness (S) — rewritten on DEC-376 (completeness in place of compact intervals)
-| label | point | used by |
+**The global hierarchy is not a list of definitions copied from the smooth case.** Three facts.
+* *It is not a line.* E₀ is globally hyperbolic and not past-distinguishing: the points of its line all have the same chronological past, the empty set (`Causal.E0.not_pastDistinguishing`). In Part I, where there is no particle, the light-like line says the same.
+  So the arrow « globally hyperbolic ⟹ distinguishing » uses a local property (each point is a limit of its past, and push-up). This is why the two hierarchies have to be drawn together.
+* *Stable causality has a topological form.* One cannot « open the cones » without cones. But Sorkin and Woolgar's relation is topological: the smallest closed preorder which contains ≤.
+  « Stably causal » is then: this preorder is an order (for smooth metrics it is equivalent: Minguzzi, arXiv 0809.1214; for closed cone structures, arXiv 1709.06494).
+* *Then a strict clock exists with no measure*: Levin's theorem (a closed preorder on a locally compact space with a countable basis has a continuous strictly increasing function). So the clock
+  of this rung needs neither curves nor admissible measures, and Geroch's theorem is the next rung (a *Cauchy* clock). Levin's theorem was already in our library (`Causal.Levin.exists_utility`); `Causal.StablyCausal`
+  has the rung, and: a strict clock ⟹ strongly causal, if the relation is locally closed. Open: a strict clock ⟹ stably causal.
+
+### Part II. Geometrical constructions
+| ch. | file | state |
 |---|---|---|
-| `def:curve`, `def:arc` | a causal curve is a continuous map which is locally increasing; *arc-connected*: the relations are given by curves | 3, 4 |
-| `thm:arc-local` | arc-connectedness is local, by gluing | 9, 6 |
-| `def:complete` | every bounded monotone sequence converges; it excludes time loops | 4, 8 |
-| `def:tarentin` | each point is inside small intervals (local) | 3, 4 |
-| `def:nontrivial` | each event has another one before it and another one after it: *without end point* (a hypothesis of Geroch) | 3, 4 |
-| `thm:hyp-local` | tarentin and without end point are local | 6, 7 |
-| `def:inextensible`, `thm:extend` | inextensible curves; every curve extends to one (points closed, countable basis) | 4 |
-| `thm:escape` | with arcs, without end point, ≤ closed on small open sets: complete ⟺ no inextensible curve is bounded, end by end | 4 |
-| `def:cauchy` | *Cauchy surface*: met exactly once by each inextensible causal curve | 4, 5 |
-| `thm:cauchy` | with arcs it is acausal; without time loop it cuts M into past and future | 4, 5 |
-| `def:hyperbolic` | no time loop; intervals compact: *globally hyperbolic* | 4 to 10 |
-| `thm:hopf-rinow` | globally hyperbolic ⟹ complete; the converse if M is locally compact, with ≤ closed or local hypotheses (`Causal.Complete.*`) | 4, 7 |
-| `thm:gh-consequences` | globally hyperbolic and tarentin: the relation is closed, J⁺(K) ∩ J⁻(K') is compact, small causally convex neighbourhoods exist | 4, 5, 9 |
-Tools: `lem:minimal` (going down), `cor:escape` (no inextensible curve stays in a compact set).
-Examples: ℝ × X (complete and not compact); Minkowski space without the light; Galileo; the half-plane; the loop fan; Misner's cone.
+| 10. Manifolds modelled on a spacetime | `10-quotients` | `def:gx`, `cor:gx`, flat spacetimes, Misner's cone. To write: polyhedra with a correspondence of facets: when the result is a spacetime, and which local structure appears along the edges (the holonomy around an edge gives the type of the particle) |
+| 11. The flat models | `11-flat-models` | E_α, E₀ |
+| 12. Particles | `12-particles` | the local properties, Geroch, maximal extension, a smooth clock |
+| 13. Adding lines | `13-adding-lines` | the regular part determines the causality, branched coverings, BTZ-extensions, three steps |
 
-### 3. Clocks (S)
-| label | point | used by |
-|---|---|---|
-| `def:time-function` | continuous, open, increasing along ≤, strictly along ≪; *strict* if strictly along ≤ | 4, 9 |
-| `def:reach` | K⁻(x), what is reached continuously from the past; it is I⁻(x) where x is a limit of its chronological past and push-up holds | 4, 5, 7 |
-| `def:admissible` | a finite measure for which boundaries of pasts are negligible, and J⁻(q) without J⁻(p) has positive measure when p < q: *one-sided* | 4 |
-| `thm:local-measures` | such a measure can be made from local ones (countable basis): without it nobody can check the hypothesis of Geroch; the best example of localisation (`Causal.Causality.exists_admissiblePast_of_local`) | 4, 9, 7 |
-| `thm:volume` | if ≤ is closed the volume of the past is continuous, and strictly increasing along ≤ | 4 |
-Examples: why one side at a time (a line without chronological past); the light-like line.
+Its theme: **complicated points, easy restart.** The local structure can be bad (a point without chronological past), but a morphism is an isometry of a model: it is determined by a small open set, and
+continued by hand (`prop:singular-restart`).
 
-### 4. The theorem of Geroch (S, B)
-| label | point | used by |
-|---|---|---|
-| `def:cauchy-time` | a time function from −∞ to +∞ along each inextensible curve | 9, 7 |
-| `prop:levels` | every level of a strict Cauchy time function is a Cauchy surface | next, 9 |
-| `thm:geroch` | complete ⟺ a strict Cauchy time function (`Causal.GerochComplete`); its levels are Cauchy surfaces | next |
-| `cor:geroch` | the usual theorem: globally hyperbolic in place of complete | 5, 9, 7 |
-| `thm:cauchy-closed` | S, J⁺(S), J⁻(S) are closed: tarentin, arcs, no time loop are enough (`Causal.GerochClosedOnly`) | next, 5, 7 |
-| `thm:geroch-converse` | a Cauchy surface ⟹ globally hyperbolic, if ≤ is closed on small open sets | next, 7 (`Causal.CauchyClosedOrder`) |
-| `cor:three-forms` | globally hyperbolic ⟺ a strict Cauchy time function ⟺ no time loop and a Cauchy surface: the theorem of the paper | a goal of the course |
-| `thm:splitting` | a flow along causal curves and a Cauchy surface S: M ≃ S × ℝ | 9, 7 |
+### Part III. Differential constructions
+Its theme, the opposite one: **ordinary points, difficult restart.** The points are those of a manifold; rigidity and restart are the local uniqueness and the local existence of an equation.
 
-### 5. Maximal Cauchy extensions (S, L)
-| label | point | used by |
-|---|---|---|
-| `def:geometry` | which spacetimes and which maps are allowed: without it « every other extension » has no meaning | 7 |
-| `def:cauchy-extension` | Cauchy extensions of M₀; *maximal*: every other one embeds in it, in one way | 7, 8 |
-| `def:rigid`, `def:restart` | the two local properties: isomorphisms are determined by an open set; an extension continues at a corresponding boundary point | 7 |
-| `def:common-part` | an open set of one extension with a Cauchy surface, embedded in the other | next |
-| `thm:common-part` | two extensions have a greatest common part (rigidity is used here first) | next |
-| `def:corresponding` | corresponding boundary points: limits of the same sequence of the common part; they are the failure of Hausdorff, and the restart is stated with them | next |
-| `thm:pushout` | the amalgam along the greatest common part is Hausdorff: there are no corresponding points | next |
-| `thm:cbg` | there is one maximal Cauchy extension: the limit of all; the extensions form a set, and the limit has a countable basis | 7, 8 |
+**12. Ordinary differential equations in a Banach space.** [new] x' = f(t,x), x in a Banach space E, f continuous and locally Lipschitz in x. Two causalities, each of which shows one half of the course.
+* *On the line of time.* M = ℝ, the time-like line; a solution on U is a map U → E; S = {0}. This is a causal equation in the sense of `def:solutions`. The developments are the solutions on the intervals which
+  contain 0. Local uniqueness and restart are the theorem of Cauchy and Lipschitz. Two such intervals have a connected intersection, so `thm:wave-max` gives *the maximal solution*. It is the maximal extension
+  theorem in dimension 1, and the reader sees each hypothesis at work before any PDE.
+* *On the space of events ℝ × E.* (t,x) ≤_U (t',x') if t ≤ t' and the solution through (t,x) goes to (t',x') in U; ≪ is empty. This is a causality; its inextensible curves are the maximal solutions. It is complete, and globally
+  hyperbolic, for every f. {t = 0} is a Cauchy surface of the open set of the events whose solution is defined at time 0, which is the domain of the flow: *the domain which the initial condition determines*, in its simplest case. The flow,
+  with its time changed, gives the splitting. What fails: it is not tarentin (E ≠ 0), and ≤ need not be closed when solutions blow up. If E has infinite dimension, the space is not locally compact: this is a reason to have put *complete* first.
+* If the norm of f is at most L, this causality is slower than the static one of ℝ × E with speed L (Ch. 8): the first example of two causalities on one space.
+Mathlib has the theorem of Picard and Lindelöf and Grönwall's lemma in Banach spaces.
 
-## Part II. Where the theory is used
+**13. The causality of a hyperbolic equation.** [new] The author's definition: what the data on S determine is the set of the points p such that every past curve from p meets S. To be made formal in both directions:
+* *from a causality to a domain*: D(S) (`Causal.Causality.dependenceDomain`, in Lean, two-sided; D⁺(S) to be added);
+* *from an equation to a causality*: a causality 𝒞 on M **controls** the equation if, for every open set U, every S ⊂ U, and all solutions u, v on U which are equal near S, u = v on D_{𝒞,U}(S). A faster causality has smaller domains (`dependenceDomainOn_subset_of_nested`,
+  if inextensible curves are nested), so it controls too. *The* causality of the equation is the slowest one which controls it. Whether there is a slowest one, for a given class of equations, is a theorem to prove or to quote, not a definition.
+* For which equations is it known? Linear hyperbolic systems with local uniqueness at space-like surfaces: the points which no influence curve reaches from outside Ω ⊂ {t = 0} form a domain of determinacy (Joly, Métivier, Rauch, Séminaire Goulaouic-Schwartz
+  2004-2005, exposé 5; « nearly optimal », in their words). Influence curves are curves tangent to a field of closed convex cones: so this is the causality of a *cone field* (Ch. 2). For second order equations: the light cones; see also Le Rousseau and Rauch, arXiv 2602.03715.
+* The causality may be given in advance (linear), or depend on the solution (`def:solutions`, now Ch. 10).
 
-Order since 2026-12-30 (`audit/structure-report.json`): concrete spacetimes first. The files and the audits keep their first numbers: `07-flat-models` is Chapter 6,
-`08-particles` 7, `09-adding-points` 8, `06-cone-fields` 9.
+**14. Non-linear waves.** [have] Ch. 10: developments, slower and faster, the largest development (Eperon, Reall, Sbierski).
 
-### 6. The flat models (L)
-`def:static` (R × X: one proof for Minkowski space and the cones), `def:cones` (E_α), `def:btz` (E₀), `thm:models` (what each satisfies: table), `prop:btz-past` (a point of the line of E₀ has no chronological past), `prop:isometries` (near a point of its line a model has only rotations and translations: the angle, and the kind of particle, can be read locally).
+**15. Equations on metrics: two causalities on one spacetime.** [new] A solution g gives the causality 𝒞_g of its light cones, and the equation, at this solution, its own, 𝒞_eq.
+| case | 𝒞_g and 𝒞_eq |
+|---|---|
+| Einstein in vacuum | the same (Choquet-Bruhat, Geroch; Sbierski without Zorn; `Lorentz.vacuum_exists_isUniversal`) |
+| f(R) gravity (LeFloch, Ma, arXiv 1412.8151: one maximal development) | the same: the second metric is conformal to g |
+| matter with its own cones (fluids: sound; non-linear electrodynamics) | the cones of matter differ from the light cones |
+| Lovelock, Horndeski, effective theories (Reall, PRD 103 (2021)) | different, and no nesting with the cones of g is claimed there; the causal cone is the dual of a convex cone, and may be a convex hull of several sheets |
+| coordinates chosen by an equation (Kovács, Reall, arXiv 2003.08398) | auxiliary cones, which carry no physical signal |
+What the theory says, once the two are separated:
+* the maximal development is for 𝒞_eq: « Cauchy surface », « globally hyperbolic », restart are those of the equation. `thm:cbg` applies with 𝒞_eq as the causality, and g is one more structure carried by the morphisms;
+* what passes from one to the other is the nesting: global hyperbolicity and Cauchy surfaces go to the slower one, if inextensible curves are nested and its intervals are closed (`Causal.NestedCausalities`). So if 𝒞_eq is slower than 𝒞_g, a maximal
+  development may fail to be globally hyperbolic for its own metric.
+* Sbierski on extensions which are only continuous or Lipschitz: the causality of the metric continues where the equation no longer has a meaning.
 
-### 7. Flat spacetimes with particles (L, B)
-`def:singular`, `prop:singular-type` (the type of a particle, the causality, the smooth structure along the lines), `thm:singular-local` (the local properties of Part I hold), `thm:singular-geroch` (complete, on each side of time, globally hyperbolic, a clock: equivalent), `prop:singular-restart` (rigidity and restart), `thm:singular-cbg`, `thm:singular-smooth`; the example with two kinds of lines.
-
-### 8. Adding points: branched coverings, boundaries, BTZ extensions (L, S)
-The author, 2026-12-30: branched coverings of (G,X)-manifolds, the BTZ-extension, the Penrose boundary, completions (of Dedekind's kind; the boundaries of Sánchez
-for semi-metrics) are constructions too. They add points, and the question is what the relations are there. Two answers, two structural points.
-| label | point | Lean |
-|---|---|---|
-| `def:closure`, `thm:closure` | *by continuity*: near a closed set S, ≤ is the limit of ≤ outside S; then ≤ is determined by what is outside S; ≪ too, if both causalities are given by curves, have push-up, and each point is a limit of its future (the author's criterion, DEC-341) | `Causal.SingularClosure*` |
-| `thm:particles-closure` | flat spacetimes with particles are continuous along their singular lines: their causality is determined by the regular part | `Causal.SingularClosure*` |
-| `thm:branched` | the causality of a branched covering: the one of its (G,X_A)-structure, and it is given by the criterion | for flat spacetimes with particles: `SingularClosure.Manifolds`, `BranchedMorphisms`; for a general model (G,X), open |
-| `def:ideal` | *by its future*: a new point is an open set of M, its chronological future (Geroch, Kronheimer, Penrose) | what `thm:btz-max` needs is there (`SingularBTZExists`, `fut_injective`); ideal points in general: T-abs-ideal-points |
-| `thm:btz-points` | in a BTZ-extension, what is after an old point is old, and x ≤ y if and only if the future of y is contained in that of x | `SingularCBG.BTZExtension.fut_subset_iff` |
-| `thm:same-completion` | a spacetime and a dense part with the same ≪ have the same indecomposable futures: the points were already there | `Causal.IdealPoints*` |
-| `def:btz-extension`, `thm:btz-max` | the maximal BTZ-extension is a completion of this kind, and has no arbitrary choice | `SingularBTZExists` |
-| `thm:three-steps` | Cauchy, then BTZ, then Cauchy | `SingularComponents` |
-Examples: the Penrose boundary of Minkowski space (`Causal.Flat.Penrose`); order completions: compact intervals and Dedekind completeness of maximal
-chains (`Causal.ChainsOrder`), after Minguzzi 2608.03476 for smooth spacetimes. Not in Lean, by hand: the completion of a globally hyperbolic
-spacetime (`thm:completion`), which ideal points are BTZ-points (`prop:btz-ideal`), the inversion which exchanges a BTZ line and Penrose's boundary (`ex:inversion`).
-
-### 9. Cone fields and continuous metrics (B)
-`def:conefield`, `thm:conefield-causality` (curves of a closed cone field and of an open one inside it: a causality), `thm:conefield-limits` (limits of causal curves), `def:conefield-hyperbolic`, `thm:conefield-stability` (hyperbolicity is stable under a small opening of the cones),
-`thm:smooth-clock` (a smooth clock, after Fathi-Siconolfi and Bernard-Suhr), `cor:smooth-splitting`, `def:metric`, `cor:metric` (the three for continuous metrics), `thm:lipschitz` (a locally Lipschitz metric is causally plain, hence has push-up: without it Chapter 5 applies to no metric; `Lorentz.TimeOrientation.causality_pushUp`); the bubble of Chapter 1, with its proof (reserve: `parts/`).
-
-### 10. Non-linear waves: a causality for each solution (B)
-`def:nested` (a causality contained in another one), `thm:agree` (two developments whose common domain is connected agree on it, if solutions are locally unique: the same argument as the restart of
-Chapter 5), `thm:connected` (it is connected if every solution is faster than a fixed causality, or if all are slower than one for which the first domain is hyperbolic), `thm:wave-max` (then there is a largest development). « Slower » alone is not enough: this is the point of the paper. After Eperon, Reall and Sbierski.
+### Order of work
+(a) move, with the introduction rewritten for three parts: done; (b) Ch. 12, which is short and can be proved in Lean; (c) Ch. 4, with Levin's theorem; (d) Ch. 13 and 15; (e) Ch. 9.
 
 ## Questions to the author, by chapter
-1: none left. 2: 200, 201, 136, 198. 3: 199, 205. 4: 202 (the mark only), 209. 5: 207, 219. 6: 199 (two rows). 7: 210. 8: 218. 9: 180, 217. 10: 161, 188, 194. 4 also: 225.
+1: none left. 2: 200, 201. 3: 180, 136, 198. 4: 201. 6: 199, 205, 201. 7: 202 (the mark only), 209. 8: 225. 9: 207, 219. 11: 199 (two rows). 12: 210, 217. 13: 218. Waves: 161, 188, 194.
 
 ## State
+The chapter numbers in this table and in `audit/` are those of before 2026-12-31: 1 causalities, 2 curves, 3 clocks, 4 Geroch, 5 maximal, 6 cone fields, 7 models, 8 particles, 9 adding points, 10 waves.
 | ch. (first numbers) | text | audit |
 |---|---|---|
 | intro, 1 | rewritten 2026-12-30 on the author's comments (structure first, Minkowski space an example) | `audit/01-v2.json`: 28 corrections (6 major, all in the introduction or on what Lean has) and 20 cuts, applied. The four assertions of `cor:transport` are proved (`Causal.Transport`, 3c76d0d8) |

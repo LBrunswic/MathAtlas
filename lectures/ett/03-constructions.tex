@@ -1,0 +1,258 @@
+\section{How a causality is made}\label{ch:constructions}
+
+\begin{spine}{From what can one make a causality, and which properties does it then have?}
+\item \emph{From another one.} A causality passes to coverings, quotients and amalgams, in one way only, with its local properties (Corollary \ref{cor:transport}).
+\item \emph{By continuity.} If a causality is given outside a closed set $S$, the relation $\leq$ along $S$ can be asked to be the limit of the relation outside $S$ (Definition \ref{def:closure}). There is at most one such causality (Theorem \ref{thm:closure}).
+\item \emph{From velocities.} A closed cone field, with an open one inside it, gives a causality (Theorem \ref{thm:conefield-causality}). A limit of causal curves is causal, and the relation is locally closed (Theorem \ref{thm:conefield-limits}).
+\item \emph{From a metric.} A continuous Lorentzian metric is a case of the third one (Definition \ref{def:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \ref{thm:lipschitz}).
+\end{spine}
+
+\noindent This chapter serves the third reason of the introduction, and the second one: what depends on the regularity of a metric is said here, once. A last construction, the completion, needs a global hypothesis: it is in Chapter~\ref{ch:completion}. References: \cite{BS}, \cite{FS} and \cite{Min} for cone fields, \cite{CG} for metrics.
+
+\subsection{From another causality}\label{sec:transport}
+
+\begin{structural}
+\begin{definition}[Amalgam]\label{def:amalgam}
+Let $M_1$ and $M_2$ be topological spaces with causalities, $U_1\subset M_1$ and $U_2\subset M_2$ open sets, and $f:U_1\to U_2$ an isomorphism for the induced causalities. The \defn{amalgam} $M_1\cup_fM_2$ is the quotient of the disjoint union $M_1\sqcup M_2$ by the smallest equivalence relation for which $x$ is equivalent to $f(x)$ for every $x\in U_1$, with the quotient topology. For $i=1,2$, we denote by $\iota_i:M_i\to M_1\cup_fM_2$ the composite of the inclusion and of the projection.
+\end{definition}
+\begin{corollary}[Transport]\label{cor:transport}\lean{Causal.existsUnique_gluedCausality_localIsomorphism, Causal.existsUnique_causality_quotient, Causal.Gluing.existsUnique_isGluingCausality}
+\begin{assertions}
+\item \emph{(Coverings)} Let $N$ and $M$ be topological spaces, $\varphi:N\to M$ a local homeomorphism, and let $M$ have a causality. There is one and only one causality on $N$ for which $\varphi$ is a local isomorphism.
+\item \emph{(Quotients)} Let $N$ be a topological space with a causality, and let $\Gamma$ be a group which acts on $N$ by isomorphisms, such that each point of $N$ has an open neighbourhood $O$ with $\gamma O\cap O=\varnothing$ for all $\gamma\in\Gamma\wo\{1\}$. Let $\Gamma\backslash N$ have the quotient topology. There is one and only one causality on $\Gamma\backslash N$ for which the
+projection $N\to\Gamma\backslash N$ is a local isomorphism. (The quotient may fail to be Hausdorff.)
+\item \emph{(Amalgams)} With the notation of Definition \ref{def:amalgam}, the maps $\iota_i$ are homeomorphisms onto open sets, and there is one and only one causality on $M_1\cup_fM_2$ such that $\iota_i:M_i\to\iota_i(M_i)$ is an isomorphism for $i=1,2$. (The amalgam may fail to be Hausdorff.)
+\end{assertions}
+\end{corollary}
+\end{structural}
+
+\begin{proof} In (1) and (2) the space is covered by open sets $O$ which are homeomorphic to an open set of a space with a causality: by $\varphi$ in (1), by a local section of the projection in (2). We give to $O$ the transported causality. Near a point of the intersection of two such open sets, the two homeomorphisms differ by the identity in (1), and in (2) by an element of $\Gamma$, as the projection is injective on $O$. This is an isomorphism, so the two causalities agree near each point of the intersection, and on the intersection by Theorem \ref{thm:gluing} (1). We apply Theorem \ref{thm:gluing}. Uniqueness follows from Theorem \ref{thm:gluing} (1). In (3), $\iota_1$ and $\iota_2$ are injective, continuous and open, so their images are open sets which cover the space, and they are homeomorphisms onto them. The transported causalities agree on the intersection $\iota_1(U_1)$, since $f$ is an isomorphism.
+\end{proof}
+
+\noindent\emph{The local properties pass too.} Each point of a quotient or of an amalgam has an open neighbourhood which is isomorphic to an open set of the spacetime from which it is made. So if this one is causally arc-connected, strongly tarentin, with the push-up property, or if its relation is locally closed, the same holds for the new one, by the theorems of Chapter~\ref{ch:local}. Nothing has to be checked again.
+
+\begin{caution} Not everything is local. A quotient of a spacetime without time loops may have some, although it is the same in small open sets (Exercise \ref{ex:loop}). This is the subject of Chapter~\ref{ch:global}.
+\end{caution}
+
+\subsection{By continuity along a closed set}\label{sec:continuity}
+
+A causality is known outside a closed set $S$. What should the relations be at the points of $S$? One answer is to ask for continuity.
+
+\begin{structural}
+\begin{definition}[Continuity along a closed set]\label{def:closure}
+Let $M$ be a topological space with a causality, and let $S$ be a closed subset of $M$.
+\begin{assertions}
+\item Let $U$ be an open set of $M$. A pair $(a,b)\in U\times U$ is a \defn[limit from outside]{limit from outside} $S$ in $U$ if it is in the closure, in $U\times U$, of the set of the $(a',b')\in(U\wo S)\times(U\wo S)$ with $a'\leq_{U\wo S}b'$.
+\item The causality of $M$ is \defn[continuous along a closed set]{continuous along} $S$ if, for every $x\in S$ and every neighbourhood $N$ of $x$, there is an open set $U$ with $x\in U\subset N$ such that, for all $a,b\in U$, $a\leq_Ub$ if and only if $(a,b)$ is a limit from outside $S$ in $U$.
+\end{assertions}
+\end{definition}
+\begin{theorem}[Uniqueness]\label{thm:closure}\lean{Causal.Causality.le_iff_of_isClosureAlong, Causal.Causality.eq_of_isClosureAlong_of_lt, Causal.Causality.lt_iff_through_away, Causal.Causality.dense_compl_of_isDenseAlong}
+Let $M$ be a topological space with a countable basis, and let $S\subset M$ be closed. Let two causalities on $M$ have the same relations on the open sets which do not meet $S$, and be both continuous along $S$.
+\begin{assertions}
+\item Their relations $\leq_U$ are the same, for every open set $U$.
+\item If moreover both are causally arc-connected and have the push-up property, they are equal.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} We denote by $\leq^i$, $\ll^i$ the relations of the two causalities, $i=1,2$.
+
+(1) By symmetry, let $x\leq^1_Uy$, and let us show that $x\leq^2_Uy$. Let $z\in S\cap U$. By Definition \ref{def:closure} for the second causality, there is an open set $V_2\subset U$ which contains $z$ and has the property for $\leq^2$; then there is an open set $V_1\subset V_2$ which contains $z$ and has the property for $\leq^1$. We cut $x\leq^1_Uy$ along the cover of $U$ by these sets $V_1$ and by $U\wo S$. A step $a\leq^1_{V_1}b$ is a limit
+of relations of $V_1\wo S$, which are the same for both causalities, and are relations of $V_2\wo S$. So $a\leq^2_{V_2}b$. A step in $U\wo S$ is a step for both.
+
+(2) \emph{The complement of $S$ is dense}: if $z\in S$, then $z\leq_Uz$ is a limit from outside $S$. We claim that
+\begin{equation}\label{eq:through}
+x\ll_Uy\quad\text{if and only if there are }a,b\text{ with }x\leq_Ua\ll_{U\wo S}b\leq_Uy.
+\end{equation}
+With (1), this gives the result. One way is push-up. Conversely, let $x\ll_Uy$, and let $c:[0,1]\to U$ be a chronological curve from $x$ to $y$. The open set $\Ip U(x)\cap\Ii U(y)$ contains $c(\frac12)$, so it contains a point $a\notin S$. A chronological curve in $U$ from $a$ to $y$ is outside $S$ at the beginning. Let $b$ be a point of it just after $a$. Then $x\leq_Ua\ll_{U\wo S}b\leq_Uy$.
+\end{proof}
+
+The theorem says that there is at most one causality of this kind. There may be none: the limits have to form a transitive relation, and this can fail (Example \ref{ex:no-closure}).
+
+\begin{illustration}[A point which cannot be put back]{There may be no causality which is continuous along $S$.}\label{ex:no-closure}\lean{Causal.timelikeLine_no_closure}
+On the time-like line, let $S=\{0\}$. Outside $S$, a relation $x\leq y$ stays on one side of $0$. So $(-1,0)$ and $(0,1)$ are limits from outside $S$, and $(-1,1)$ is not: the limits do not form a transitive relation. No causality with the same relations outside $0$ is continuous along $\{0\}$. A line in a space of dimension $3$ can be avoided; a point on a line cannot.
+\end{illustration}
+
+\subsection{From velocities: cone fields}\label{sec:conefields}
+
+Suppose that we know, at each point, in which directions a signal may go. In this section and in the next one, $M$ is a manifold of class $C^\infty$, of dimension $d\geq1$, Hausdorff, with a countable basis. The definitions are those of \cite{BS}, where a cone may moreover be the whole of $T_xM$, and so is the theorem on limits.
+
+A \emph{convex cone} of a real vector space $E$ is a subset $C$ of $E$ such that $v+w\in C$ and $\lambda v\in C$ for all $v,w\in C$ and all $\lambda>0$. It may be empty.
+
+\begin{structural}
+\begin{definition}[Cone fields]\label{def:conefield}
+\begin{assertions}
+\item A \defn[cone field!closed]{closed cone field} $C$ on $M$ is a family $(C(x))_{x\in M}$, where $C(x)$ is a convex cone of $T_xM$, such that, for every $x\in M$, there is a linear form $l$ on $T_xM$ with $l(v)>0$ for all $v\in C(x)$, and that the set $\{(x,v)\in TM:v\in C(x)\text{ or }v=0\}$ is closed in $TM$. We write $v\in C$ if $v\in C(x)$ for some $x\in M$.
+\item An \defn[cone field!open]{open cone field} $\Omega$ on $M$ is an open subset of $TM$ such that $\Omega(x)=\{v\in T_xM:(x,v)\in\Omega\}$ is a convex cone for every $x\in M$. The sets $C(x)$ and $\Omega(x)$ are the \emph{fibres} of $C$ and of $\Omega$. Inclusions and intersections of cone fields, closed or open, are taken fibre by fibre: $\Omega\subset C$ means that $\Omega(x)\subset C(x)$ for every $x\in M$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Relations of cone fields]\label{def:conefield-relations}
+Let $C$ be a closed cone field on $M$, and $\Omega\subset C$ an open cone field.
+\begin{assertions}
+\item A \defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\gamma:[a,b]\to M$, $a\leq b$, such that each $t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ which $\gamma$ sends into the domain of a chart $\chi$ of $M$ for which $\chi\circ\gamma_{|J}$ is Lipschitz, and that $\gamma'(t)\in C(\gamma(t))\cup\{0\}$ for almost every $t\in[a,b]$.
+\item A \defn{time-like arc} of $\Omega$ is a map $\gamma:[a,b]\to M$ of class $C^1$, $a<b$, with $\gamma'(t)\in\Omega(\gamma(t))$ for every $t\in[a,b]$.
+\item Let $U$ be an open set of $M$, and $x,y\in U$. We write $x\leq_Uy$ if there is a causal curve $\gamma:[a,b]\to M$ of $C$ with $\gamma([a,b])\subset U$, $\gamma(a)=x$ and $\gamma(b)=y$. We write $x\ll_Uy$ if there are $N\geq1$ and points $x_0=x,x_1,\dots,x_N=y$ such that, for $k=1,\dots,N$, there is a time-like arc of $\Omega$ from $x_{k-1}$ to $x_k$ with values in $U$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+\noindent The vectors of $C$ are the velocities allowed to a signal, those of $\Omega$ the velocities smaller than that of light. Closed means that a limit of allowed velocities is allowed or zero: \emph{the cones may jump, but only by becoming larger at the limit}. We have $0\notin C(x)$, and $C(x)$ may be empty: no
+signal goes through $x$. In a chart, a Lipschitz map is differentiable almost everywhere, by Rademacher's theorem, and is the integral of its derivative.
+
+\begin{structural}
+\begin{theorem}\label{thm:conefield-causality}\lean{Causal.ConePair.causality, Causal.ConePair.causality_causallyArcConnected}
+Let $\Omega\subset C$ be an open and a closed cone field. The relations $\leq_U$ and $\ll_U$ of Definition \ref{def:conefield-relations} form a causality on $M$, and it is causally arc-connected (Definition \ref{def:arc}).
+\end{theorem}
+\end{structural}
+\begin{proof} \emph{Order, monotonicity.} Curves can be put end to end, constant curves are causal, and time-like arcs are causal curves.
+
+\emph{Openness.} Let $\gamma:[a,b]\to U$ be the last arc of a chain from $x$ to $y$, and $v=\gamma'(b)$. We work in a chart at $y$. As $\Omega$ is open, there is $\varepsilon>0$ such that $w\in\Omega(z)$ and $z\in U$ if $\abs{z-y}<\varepsilon$ and $\abs{w-v}<\varepsilon$. For $s<b$ close to $b$, $\gamma(s)$ is at distance less than $\varepsilon$ from $y$, and
+$(y-\gamma(s))/(b-s)$ at distance less than $\varepsilon$ from $v$. This remains true if $y$ is replaced by a point $y'$ near $y$. So the segment from $\gamma(s)$ to $y'$, travelled in the time $b-s$, is a time-like arc in $U$, and $x\ll_Uy'$. The other half follows by time reversal, which replaces the cones by their opposites.
+
+\emph{Gluing, arcs.} Let $\gamma:[a,b]\to U$ be a causal curve, and $(O_i)$ a cover of $U$. By compactness we can cut $[a,b]$ into intervals which are sent by $\gamma$ into one of the $O_i$. This gives the chain. The same holds for time-like arcs. Moreover each piece of $\gamma$ is a causal curve, so $\gamma$ is locally increasing for $\leq$.
+\end{proof}
+
+\noindent The closedness of $C$ was not used. It serves for limits.
+
+\begin{lemma}[A clock near a point]\label{lem:form}\lean{Causal.ClosedConeField.exists_norm_le_form, Causal.IsLipCurve.norm_sub_le_form, Causal.exists_forms_margin}
+Let $C$ be a closed cone field and $x\in M$. We work in a chart at $x$, with a norm.
+\begin{assertions}
+\item There are a linear form $l$, $\delta>0$ and a neighbourhood $B$ of $x$ such that $l(v)\geq\delta\abs v$ for all $y\in B$ and $v\in C(y)$. So, along a causal curve $\gamma$ of $C$ in $B$,
+\begin{equation}\label{eq:form}
+\delta\,\abs{\gamma(t)-\gamma(s)}\leq l(\gamma(t))-l(\gamma(s))\mean{if}s\leq t.
+\end{equation}
+\item Let $\Omega'$ be an open cone field with $C(x)\subset\Omega'(x)$. There are linear forms $l_1,\dots,l_N$, $N\geq1$, which are positive on $C(x)$, such that every $v$ with $\abs v=1$ and $l_i(v)\geq-1$ for all $i$ is in $\Omega'(x)$.
+\end{assertions}
+\end{lemma}
+\begin{proof} (1) Let $l$ be positive on $C(x)$. The set of unit vectors of $C(x)$ is compact, so $l\geq2\delta$ on it for some $\delta>0$. If the claim were false for $\delta$, there would be $y_n\to x$ and unit vectors $v_n\in C(y_n)$ with $l(v_n)<\delta$. A limit $v$ of a subsequence is a unit vector, in $C(x)$ since $C$ is closed, and $l(v)\leq\delta$: a
+contradiction. For \eqref{eq:form}, $\abs{\gamma(t)-\gamma(s)}\leq\int_s^t\abs{\gamma'}\leq\frac1\delta\int_s^tl(\gamma')$.
+
+(2) Let $v$ be a unit vector which is not in $\Omega'(x)$, hence not in $C(x)$. As $C(x)\cup\{0\}$ is a closed convex cone, there is a linear form $m\geq0$ on $C(x)$ with $m(v)<0$. Adding a small multiple of $l$ and multiplying by a constant, we obtain a form positive on $C(x)$ and less than $-1$ at $v$, hence near $v$. Finitely many of these
+neighbourhoods cover the compact set of unit vectors which are not in $\Omega'(x)$. We add $l$ to the list if it is empty.
+\end{proof}
+
+\begin{lemma}\label{lem:segment}\lean{Causal.ClosedConeField.eq_or_coneLt_of_coneLe}
+Let $C$ be a closed cone field contained in an open one $\Omega'$. If a causal curve of $C$ goes from $x$ to $y\neq x$, there is a chain of time-like arcs of $\Omega'$ from $x$ to $y$.
+\end{lemma}
+\begin{proof} Let $z\in M$, and let $l_i$ be the forms of Lemma \ref{lem:form} (2) at $z$. By compactness, there is a ball $B$ around $z$ such that, for $z'\in B$, the $l_i$ are positive on $C(z')$, and the unit vectors on which all the $l_i$ are $\geq0$ are in $\Omega'(z')$. Along a causal curve of $C$ in $B$, from $p$ to $q\neq p$, the $l_i$ do not decrease, so
+$l_i(q-p)\geq0$, and the segment from $p$ to $q$ is a time-like arc of $\Omega'$. It remains to cut the curve from $x$ to $y$ into pieces contained in such balls, and to forget the pieces with equal ends.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Limits of causal curves]\label{thm:conefield-limits}\lean{Causal.IsLipCurve.of_tendsto_of_equiLipschitz, Causal.ConePair.exists_opens_closure_le}
+\begin{assertions}
+\item Let $C_0\supset C_1\supset\cdots$ be closed cone fields with intersection $C$, let $\gamma_n:[0,1]\to M$ be a causal curve of $C_n$ for each $n\in\N$, and $\gamma:[0,1]\to M$ a continuous map to which $(\gamma_n)$ converges uniformly, for a distance which defines the topology of $M$. Assume that each $t\in[0,1]$ has a neighbourhood $J$ in $[0,1]$ for which there are a chart $\chi$ of $M$, $K>0$ and $n_0\in\N$ such that, for all $n\geq n_0$, $\gamma_n(J)$ is in the domain of $\chi$ and $\chi\circ\gamma_{n|J}$ is $K$-Lipschitz. Then $\gamma$ is a causal curve of $C$.
+\item The relation $\leq$ is locally closed (Definition \ref{def:locally-closed}): every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed in $U\times U$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) The curve $\gamma$ is Lipschitz. Let $t$ be a point where it has a derivative $v$, and assume that $v\notin C(\gamma(t))\cup\{0\}$. As in the proof of Lemma \ref{lem:form} (2), there is a linear form $l$, in a chart at $\gamma(t)$, positive on $C(\gamma(t))$ and with $l(v)<0$. Then $l\geq0$ on $C_n(y)$ for $n$ large and $y$ near
+$\gamma(t)$: otherwise there are unit vectors $v_n\in C_n(y_n)$ with $y_n\to\gamma(t)$ and $l(v_n)<0$; a limit is in all the $C_m(\gamma(t))$, hence in $C(\gamma(t))$, and $l\leq0$ on it. So $l\circ\gamma_n$ does not decrease near $t$, for $n$ large, and neither does $l\circ\gamma$. Hence $l(v)\geq0$, a contradiction.
+
+(2) Let $l$, $\delta$, $B$ be as in Lemma \ref{lem:form} (1), and let $x$ be the origin of the chart. For $r$ small, the closure of
+$$U=\{y:\delta\abs y+\abs{l(y)}<r\}$$
+is in $B$. \emph{A causal curve in $B$ with both ends in $U$ stays in $U$}: by \eqref{eq:form} the inequality $\delta\abs y<r+l(y)$ passes from a point of the curve to the later ones, and $\delta\abs y<r-l(y)$ to the earlier ones. Let $x_n\leq_Uy_n$ with $x_n\to x_\infty\in U$ and $y_n\to y_\infty\in U$, and let $\gamma_n:[0,1]\to U$ be causal curves from $x_n$ to $y_n$.
+We take as a new parameter $l(\gamma_n(t))-l(x_n)+t$, divided by its value at $t=1$, which is in $[1,1+2r]$. By \eqref{eq:form}, the new curves are Lipschitz with the constant $(1+2r)/\delta$; they are still causal, since the change of parameter has a Lipschitz inverse. By Ascoli's theorem a subsequence converges uniformly, and by (1), with $C_n=C$, its limit is a causal
+curve from $x_\infty$ to $y_\infty$. It is in $\overline U\subset B$, so in $U$.
+\end{proof}
+
+\subsection{From a metric, and its regularity}\label{sec:metrics}
+
+\begin{structural}
+\begin{definition}[Causality of a metric]\label{def:metric}
+A \emph{continuous Lorentzian metric} on $M$ is a family $g=(g_x)_{x\in M}$, where $g_x$ is a symmetric bilinear form of signature $(-,+,\dots,+)$ on $T_xM$, whose coefficients in the charts of $M$ are continuous functions. A \defn{time orientation} of $g$ is a continuous vector field $X$ on $M$ with $g_x(X(x),X(x))<0$ for every $x\in M$. Let $g$ be a continuous Lorentzian metric with a time orientation $X$. For $x\in M$, we set
+$$\begin{aligned}
+C_g(x)&=\{v\in T_xM:v\neq0,\ g_x(v,v)\leq0,\ g_x(X(x),v)<0\},\\
+\Omega_g(x)&=\{v\in T_xM:g_x(v,v)<0,\ g_x(X(x),v)<0\}.
+\end{aligned}$$
+The \emph{causality of $g$}, for the time orientation $X$, is that of $\Omega_g\subset C_g$ (Theorem \ref{thm:conefield-causality}).
+\end{definition}
+\end{structural}
+
+\begin{proposition}\label{prop:metric}\lean{Lorentz.TimeOrientation.conePair, Lorentz.TimeOrientation.conePair_isRegularCone, Lorentz.TimeOrientation.conePair_nonempty, Lorentz.TimeOrientation.coneCausality_exists_closed, Lorentz.TimeOrientation.causality_tarentin}
+$C_g$ is a closed cone field, and $\Omega_g\subset C_g$ is an open one, with no empty fibre. So the causality of $g$ is defined. It is causally arc-connected and strongly tarentin, and $\leq$ is locally closed.
+\end{proposition}
+\begin{proof} A vector $v\neq0$ with $g(v,v)\leq0$ is not orthogonal to $X$. So $C_g\cup\{0\}$ is given by $g(v,v)\leq0$ and $g(X,v)\leq0$, which are closed conditions. That the fibres are convex cones is the reversed Cauchy-Schwarz inequality at one point, and $C_g(x)$ is in $\{v:-g(X,v)>0\}$. Finally $X\in\Omega_g$, so there is a small time-like arc through each point, in each open set which contains it. The rest is Theorems \ref{thm:conefield-causality} and \ref{thm:conefield-limits} (2).
+\end{proof}
+
+What is missing is push-up, and for a continuous metric it may fail.
+
+\begin{illustration}[Light cones with an interior]{Below Lipschitz regularity, push-up and plainness may fail.}\label{ex:bubble}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff, Lorentz.CausalBubble.causality_eq_coneCausality}
+On $\R^2$ with coordinates $(u,x)$, Chruściel and Grant \cite[Example 1.11]{CG} consider, for $0<\alpha<1$,
+$$g=-\bigl(du+(1-\abs u^{\alpha})\,dx\bigr)^2+dx^2,$$
+the future being the side of $\partial_u$. One family of light-like curves is given by the equation $du=\abs u^\alpha dx$, $x$ increasing. It has the solution $u=0$, and one may leave this solution at any $x_0$, by the curve $u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$, $x\geq x_0$. So light starting from the origin reaches every point of the open set $B$ between the axis $u=0$ and the curve which leaves it at $x_0=0$
+(see the figure, for $\alpha=\frac12$): it waits on the axis for the right moment to leave. No point of $B$ can be reached from the origin slower than light. For $U$ open and $A\subset U$, a non-empty open set which is contained in $\Jp U(A)$ and disjoint from $\Ip U(A)$ is called a \defn{causal bubble} of $\Jp U(A)$; here $U=\R^2$ and $A=\{(0,0)\}$. This spacetime is not causally plain, and does not have the push-up property. For $\alpha\geq1$ the metric is locally Lipschitz, and it
+has both. Here is the proof.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=1.15]
+\fill[blue!10] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6}) -- (4,0) -- cycle;
+\foreach \a in {0.8,1.6,2.4} \draw[blue!60!black] plot[domain=\a:4,samples=30] (\x,{((\x-\a)/2)^2/1.6});
+\draw[thick] plot[domain=0:4,samples=40] (\x,{(\x/2)^2/1.6});
+\draw[thick] (0,0)--(4,0); \draw[-{Stealth}] (4,0)--(4.6,0) node[right]{$x$}; \draw[-{Stealth}] (0,-0.3)--(0,2.4) node[left]{$u$};
+\fill (0,0) circle(1.4pt) node[below left]{$0$}; \node at (3.25,0.62){$B$}; \node at (1.6,1.5){$I^{+}(0)$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\begin{proof} If $\alpha\geq1$, $g$ is locally Lipschitz, and we apply Theorem \ref{thm:lipschitz}. Let $0<\alpha<1$; then $B=\{(u,x):x>0,\ 0<u<((1-\alpha)x)^{1/(1-\alpha)}\}$. A vector $(u',x')\neq0$ is in $C_g$ if and only if $u'+(1-\abs u^\alpha)x'\geq\abs{x'}$, and in $\Omega_g$ if the inequality is strict. So the curves $u'=\abs u^\alpha$, $x'=1$ are causal. To go from the origin to $(u,x)\in B$, we follow the axis $u=0$ until $x_0=x-u^{1-\alpha}/(1-\alpha)$, which is in $]0,x[$, and then the curve
+$u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$.
+
+Let us find a function which increases along the time-like arcs and is negative on $B$. Let $w(u,x)=\int_0^u\abs s^{-\alpha}ds-x$, which is continuous since $\alpha<1$. On a time-like arc, $u'>\abs{x'}-x'+\abs u^\alpha x'\geq\abs u^\alpha x'$. When $u=0$ this gives $u'>0$, so the arc crosses the axis at most once; elsewhere it gives $(w\circ\gamma)'=\abs u^{-\alpha}u'-x'>0$. By continuity, $w$ is strictly increasing along the arc. As $w(0)=0$, we have $w>0$ on $\Ip{}(0)$, whereas $w<0$ on $B$.
+
+So the causality is not plain. If it had the push-up property it would be, by the last paragraph of the proof of Theorem \ref{thm:lipschitz}.
+\end{proof}
+
+A little more regularity gives push-up.
+
+\begin{structural}
+\begin{theorem}[Locally Lipschitz metrics]\label{thm:lipschitz}\lean{Lorentz.TimeOrientation.coneCausality_causallyPlain, Lorentz.TimeOrientation.coneCausality_pushUp, Lorentz.TimeOrientation.causality_causallyPlain, Lorentz.TimeOrientation.causality_pushUp}
+Let $g$ be a Lorentzian metric with a time orientation, whose coefficients in the charts are locally Lipschitz functions. Its causality is causally plain, hence has the push-up property.
+\end{theorem}
+\end{structural}
+This is due to Chruściel and Grant \cite[Lemma 1.15, Theorem 1.20]{CG}, and so is the idea of the proof: to push a causal curve along a time-like vector, more and more.
+
+\begin{proof} By Theorem \ref{thm:local}, it suffices to show the push-up property in a small open set $O$. We take $O$ in a chart, such that a constant vector $e$ is time-like, future, and $g_y(e,e)\leq-c$, $g_y(u,e)\leq-c\abs u$ for all $y\in O$ and $u\in C_g(y)$, with $c>0$ (Lemma \ref{lem:form} (1)). Let $U\subset O$ and $x\leq_Uy\ll_Uz$; the other case follows by time reversal. Let $\gamma:[0,1]\to U$ be a causal curve from $x$ to $y$, Lipschitz with the constant
+$\Lambda$. \emph{We push it to the future, more and more:}
+$$\gamma_\varepsilon(s)=\gamma(s)+\varepsilon\varphi(s)\,e,\qquad\varphi(s)=e^{\kappa s}-1.$$
+Let $u=\gamma'(s)$. From $\gamma(s)$ to $\gamma_\varepsilon(s)$ the coefficients of $g$ change by at most $A\varepsilon\varphi$, where $A$ does not depend on $\kappa$. So, at $\gamma_\varepsilon(s)$, for $\varepsilon$ small, $g(u,u)\leq A\varepsilon\varphi\abs u^2\leq A\Lambda\varepsilon\varphi\abs u$ and $g(u,e)\leq-\frac c2\abs u$. Hence
+$$g(\gamma_\varepsilon',\gamma_\varepsilon')=g(u,u)+2\varepsilon\varphi'g(u,e)+\varepsilon^2\varphi'^2g(e,e)\leq\varepsilon\,(A\Lambda\varphi-c\varphi')\abs u-c\,\varepsilon^2\varphi'^2\leq-c\,\varepsilon^2\kappa^2,$$
+if $c\kappa\geq A\Lambda$, since $\varphi'\geq\kappa\varphi$ and $\varphi'\geq\kappa$. Moreover $g(\gamma_\varepsilon',e)<0$, so $\gamma_\varepsilon'$ is in the future. As it is bounded, there is a small $\eta>0$ such that $\gamma_\varepsilon$ is a causal curve of the metric $g+\eta\abs\cdot^2$. This metric is Lorentzian on $O$ if $\eta\abs e^2<c$, so its cones form a closed cone field, and they are contained in $\Omega_g$. It is in $U$ for $\varepsilon$ small. By Lemma \ref{lem:segment}, $x\ll_U\gamma_\varepsilon(1)$, except for at most one $\varepsilon$. But $\gamma_\varepsilon(1)$ tends to $y$, so it is in the open set $\Ii U(z)$ for
+$\varepsilon$ small, and $x\ll_Uz$.
+
+Plainness: every $y\in\Jp U(A)$ is the limit of points $y'$ with $y\ll_Uy'$. By push-up they are in $\Ip U(A)$. So $\Jp U(A)\subset\overline{\Ip U(A)}$.
+\end{proof}
+
+\subsection{What each construction gives}\label{sec:table}
+
+\begin{center}\small
+\begin{tabular}{@{}p{4.9cm}p{4.2cm}p{4.9cm}@{}}
+\textbf{construction} & \textbf{it always gives} & \textbf{to be asked, or checked}\\[2pt]\hline\\[-8pt]
+static spacetime over $X$ & all the local properties & a shortest path between two points of $X$\\[3pt]
+covering, quotient, amalgam & those of the pieces & that the space be Hausdorff\\[3pt]
+continuity along $S$ & uniqueness & existence; curves and push-up, for the uniqueness of $\ll$\\[3pt]
+cone fields $\Omega\subset C$ & curves, locally closed & $\Omega$ without empty fibre, for strongly tarentin; push-up\\[3pt]
+continuous metric & curves, locally closed, strongly tarentin & push-up\\[3pt]
+locally Lipschitz metric & all the local properties & nothing
+\end{tabular}
+\end{center}
+
+\noindent So the regularity of a metric is seen by the causality in one place, and it is push-up. The theorem of Geroch does not use push-up. The theorem on the maximal extension does.
+
+\subsection{Exercises}\label{sec:exo-constructions}
+
+\begin{exercise}[A time loop]\label{ex:loop} Let $M$ be the quotient of $\Mink1$ by the translation $(t,x)\mapsto(t+1,x)$, with the causality of Corollary \ref{cor:transport}. Show that $x\ll y$ for all $x,y\in M$, and that $M$ is causally plain.
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:loop} Let $x$ and $y$ be the images of $p$ and $q$. For $N$ large, $p\ll q+(N,0)$ in $\Mink1$. Cut this relation into steps in small open sets: their images are relations of $M$, so $x\ll y$. As the projection is a local isomorphism, $M$ is causally plain by Proposition \ref{prop:plain-pushup}.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:constructions}}
+
+\begin{forauthor} This page is not part of the notes. Three questions depend on you.
+\begin{itemize}
+\item \emph{Which curves define $\leq$ for a metric which is not smooth?} Lipschitz curves, as here and in \cite{CG}, or curves which are piecewise of class $C^1$, as for smooth metrics? The relation $\ll$ is the same, and so is $\leq$ when $g$ is of class $C^2$. For a locally Lipschitz metric, the two are equal if it is globally hyperbolic for the $C^1$ curves. For a continuous one they may differ (Example \ref{ex:spiral}), and with $C^1$ curves one loses Theorem \ref{thm:conefield-limits}
+(2), and global hyperbolicity may depend on the choice. May we take the Lipschitz curves below the class $C^2$? (\question{OQ-180})
+\item \emph{What is a Lorentzian manifold?} A corollary of the paper says that $K^\pm(p)=I^\pm(p)$ for each point $p$ of a Lorentzian manifold. By Proposition \ref{prop:reach}, it follows from push-up, which a continuous metric may not have (Example \ref{ex:bubble}), and which a locally Lipschitz one has (Theorem \ref{thm:lipschitz}). May we read \enquote{Lorentzian manifold} as: with a time orientation, and a locally Lipschitz metric? (\question{OQ-136})
+\item \emph{Lorentzian manifolds are tarentin.} The paper says it in a remark. It is proved for a continuous metric with a time orientation, in the second library, \texttt{lean-lorentz}. May this library count for the paper too, with \enquote{time-oriented} added to the remark? (\question{OQ-198})
+\item \emph{No decision here:} the paper's theorem on generated causalities assumes a Baire space, and that the boundary of a future has no interior, which is not always so. Theorem \ref{thm:gluing} and Proposition \ref{prop:plain-pushup} need neither.
+\end{itemize}
+\end{forauthor}

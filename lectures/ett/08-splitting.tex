@@ -1,98 +1,65 @@
-\section{Cone fields and continuous metrics}\label{ch:cones}
+\section{The splitting}\label{ch:splitting}
 
-\begin{spine}{Suppose that we only know, at each point, in which directions a signal may go, and that these cones vary badly. What is left of the theory, and is there still a \emph{smooth} clock?}
-\item A closed cone field, with an open one inside it, gives a causality (Theorem \ref{thm:conefield-causality}). A limit of causal curves is causal, and the relation is closed on small open sets (Theorem \ref{thm:conefield-limits}).
-\item \emph{Hyperbolic} cone fields (Definition \ref{def:conefield-hyperbolic}): global hyperbolicity, read on the closed cones. They remain hyperbolic when the cones are opened a little (Theorem \ref{thm:conefield-stability}).
+\begin{spine}{A Cauchy surface is a present. Is the whole spacetime the product of this present and of time?}
+\item A flow along causal curves identifies the spacetime with $S\times\R$, for each Cauchy surface $S$ (Theorem \ref{thm:splitting}). This is a theorem on the order.
+\item With velocities, one can ask for more: a \emph{smooth} clock, and a flow made from it. Global hyperbolicity is read on the closed cones (Definition \ref{def:conefield-hyperbolic}). It is stable: the cones can be opened a little (Theorem \ref{thm:conefield-stability}).
 \item If no cone is empty, a hyperbolic cone field has a smooth Cauchy time function (Theorem \ref{thm:smooth-clock}). Hence the manifold is a smooth product (Corollary \ref{cor:smooth-splitting}).
-\item A continuous Lorentzian metric gives a cone field (Definition \ref{def:metric}). If it is globally hyperbolic, it has all this (Corollary \ref{cor:metric}). What it may lose is push-up. A metric with locally Lipschitz coefficients keeps it (Theorem \ref{thm:lipschitz}).
-\item The method also gives a smooth clock on a flat spacetime with particles, for coordinates chosen along the lines (Theorem \ref{thm:singular-smooth}).
+\item This applies to every continuous metric which is globally hyperbolic (Corollary \ref{cor:metric}).
 \end{spine}
 
-\noindent Until now the spacetimes of this part were made of a few models. Here the cones change from point to point. This chapter serves the second reason of the introduction: theorems which do not break. References: \cite{FS} for continuous cone fields, \cite{BS} for closed ones, which are also allowed there to be equal to $T_xM$, and from which we take the definitions, the statements on limits and stability, and the theorem on smooth functions; \cite{Min} for more.
-In the whole chapter, $M$ is a manifold of class $C^\infty$, of dimension $d\geq1$, Hausdorff, with a countable basis.
+\noindent This chapter serves the first two reasons of the introduction. The first section is about the relations; the others use the differential calculus of Chapter~\ref{ch:constructions}, and no metric before the last one. References: \cite{FS} for continuous cone fields; \cite{BS} for closed ones, from which we take the statement on stability and the theorem on smooth functions; \cite{Min} for more.
 
-\subsection{The causality of a cone field}\label{sec:conefields}
-
-A \emph{convex cone} of a real vector space $E$ is a subset $C$ of $E$ such that $v+w\in C$ and $\lambda v\in C$ for all $v,w\in C$ and all $\lambda>0$. It may be empty.
+\subsection{The topological product}\label{sec:splitting}
 
 \begin{structural}
-\begin{definition}[Cone fields]\label{def:conefield}
-\begin{assertions}
-\item A \defn[cone field!closed]{closed cone field} $C$ on $M$ is a family $(C(x))_{x\in M}$, where $C(x)$ is a convex cone of $T_xM$, such that, for every $x\in M$, there is a linear form $l$ on $T_xM$ with $l(v)>0$ for all $v\in C(x)$, and that the set $\{(x,v)\in TM:v\in C(x)\text{ or }v=0\}$ is closed in $TM$. We write $v\in C$ if $v\in C(x)$ for some $x\in M$.
-\item An \defn[cone field!open]{open cone field} $\Omega$ on $M$ is an open subset of $TM$ such that $\Omega(x)=\{v\in T_xM:(x,v)\in\Omega\}$ is a convex cone for every $x\in M$. The sets $C(x)$ and $\Omega(x)$ are the \emph{fibres} of $C$ and of $\Omega$. Inclusions and intersections of cone fields, closed or open, are taken fibre by fibre: $\Omega\subset C$ means that $\Omega(x)\subset C(x)$ for every $x\in M$.
-\end{assertions}
+\begin{definition}[Causal flow]\label{def:flow}
+A \defn{causal flow} on $M$ is a continuous map $\R\times M\to M$, $(t,x)\mapsto\varphi_t(x)$, such that $\varphi_0(x)=x$ and $\varphi_s(\varphi_t(x))=\varphi_{s+t}(x)$ for all $s,t\in\R$ and $x\in M$, and that, for every $x\in M$, the map $\R\to M$, $t\mapsto\varphi_t(x)$, called the \emph{orbit} of $x$, is a causal curve of $M$ and is not constant.
 \end{definition}
-\begin{definition}[Relations of cone fields]\label{def:conefield-relations}
-Let $C$ be a closed cone field on $M$, and $\Omega\subset C$ an open cone field.
+\begin{theorem}[Splitting]\label{thm:splitting}\lean{Causal.Causality.inextensible_of_flow, Causal.Causality.IsCausalFlow.exists_isCauchySplitting, Causal.Causality.IsCauchySplitting.Jplus_eq, Causal.Causality.IsCauchySurface.isAcausal_of_t1_secondCountable, Causal.Causality.IsCauchySurface.nonempty_homeomorph_of_flow_of_t1_secondCountable}
+Let $M$ be a topological spacetime, causally arc-connected and without time loop, with a causal flow $(\varphi_t)$. Let $S$ be a Cauchy surface such that $\Jp{}(S)$ and $\Jm{}(S)$ are closed.
 \begin{assertions}
-\item A \defn[causal curve!of a cone field]{causal curve} of $C$ is a map $\gamma:[a,b]\to M$, $a\leq b$, such that each $t\in[a,b]$ has a neighbourhood $J$ in $[a,b]$ which $\gamma$ sends into the domain of a chart $\chi$ of $M$ for which $\chi\circ\gamma_{|J}$ is Lipschitz, and that $\gamma'(t)\in C(\gamma(t))\cup\{0\}$ for almost every $t\in[a,b]$.
-\item A \defn{time-like arc} of $\Omega$ is a map $\gamma:[a,b]\to M$ of class $C^1$, $a<b$, with $\gamma'(t)\in\Omega(\gamma(t))$ for every $t\in[a,b]$.
-\item Let $U$ be an open set of $M$, and $x,y\in U$. We write $x\leq_Uy$ if there is a causal curve $\gamma:[a,b]\to M$ of $C$ with $\gamma([a,b])\subset U$, $\gamma(a)=x$ and $\gamma(b)=y$. We write $x\ll_Uy$ if there are $N\geq1$ and points $x_0=x,x_1,\dots,x_N=y$ such that, for $k=1,\dots,N$, there is a time-like arc of $\Omega$ from $x_{k-1}$ to $x_k$ with values in $U$.
-\end{assertions}
-\end{definition}
-\end{structural}
-
-\noindent The vectors of $C$ are the velocities allowed to a signal, those of $\Omega$ the velocities smaller than that of light. Closed means that a limit of allowed velocities is allowed or zero: \emph{the cones may jump, but only by becoming larger at the limit}. We have $0\notin C(x)$, and $C(x)$ may be empty: no
-signal goes through $x$. In a chart, a Lipschitz map is differentiable almost everywhere, by Rademacher's theorem, and is the integral of its derivative.
-
-\begin{structural}
-\begin{theorem}\label{thm:conefield-causality}\lean{Causal.ConePair.causality, Causal.ConePair.causality_causallyArcConnected}
-Let $\Omega\subset C$ be an open and a closed cone field. The relations $\leq_U$ and $\ll_U$ of Definition \ref{def:conefield-relations} form a causality on $M$, and it is causally arc-connected (Definition \ref{def:arc}).
-\end{theorem}
-\end{structural}
-\begin{proof} \emph{Order, monotonicity.} Curves can be put end to end, constant curves are causal, and time-like arcs are causal curves.
-
-\emph{Openness.} Let $\gamma:[a,b]\to U$ be the last arc of a chain from $x$ to $y$, and $v=\gamma'(b)$. We work in a chart at $y$. As $\Omega$ is open, there is $\varepsilon>0$ such that $w\in\Omega(z)$ and $z\in U$ if $\abs{z-y}<\varepsilon$ and $\abs{w-v}<\varepsilon$. For $s<b$ close to $b$, $\gamma(s)$ is at distance less than $\varepsilon$ from $y$, and
-$(y-\gamma(s))/(b-s)$ at distance less than $\varepsilon$ from $v$. This remains true if $y$ is replaced by a point $y'$ near $y$. So the segment from $\gamma(s)$ to $y'$, travelled in the time $b-s$, is a time-like arc in $U$, and $x\ll_Uy'$. The other half follows by time reversal, which replaces the cones by their opposites.
-
-\emph{Gluing, arcs.} Let $\gamma:[a,b]\to U$ be a causal curve, and $(O_i)$ a cover of $U$. By compactness we can cut $[a,b]$ into intervals which are sent by $\gamma$ into one of the $O_i$. This gives the chain. The same holds for time-like arcs. Moreover each piece of $\gamma$ is a causal curve, so $\gamma$ is locally increasing for $\leq$.
-\end{proof}
-
-\noindent The closedness of $C$ was not used. It serves for limits.
-
-\begin{lemma}[A clock near a point]\label{lem:form}\lean{Causal.ClosedConeField.exists_norm_le_form, Causal.IsLipCurve.norm_sub_le_form, Causal.exists_forms_margin}
-Let $C$ be a closed cone field and $x\in M$. We work in a chart at $x$, with a norm.
-\begin{assertions}
-\item There are a linear form $l$, $\delta>0$ and a neighbourhood $B$ of $x$ such that $l(v)\geq\delta\abs v$ for all $y\in B$ and $v\in C(y)$. So, along a causal curve $\gamma$ of $C$ in $B$,
-\begin{equation}\label{eq:form}
-\delta\,\abs{\gamma(t)-\gamma(s)}\leq l(\gamma(t))-l(\gamma(s))\mean{if}s\leq t.
-\end{equation}
-\item Let $\Omega'$ be an open cone field with $C(x)\subset\Omega'(x)$. There are linear forms $l_1,\dots,l_N$, $N\geq1$, which are positive on $C(x)$, such that every $v$ with $\abs v=1$ and $l_i(v)\geq-1$ for all $i$ is in $\Omega'(x)$.
-\end{assertions}
-\end{lemma}
-\begin{proof} (1) Let $l$ be positive on $C(x)$. The set of unit vectors of $C(x)$ is compact, so $l\geq2\delta$ on it for some $\delta>0$. If the claim were false for $\delta$, there would be $y_n\to x$ and unit vectors $v_n\in C(y_n)$ with $l(v_n)<\delta$. A limit $v$ of a subsequence is a unit vector, in $C(x)$ since $C$ is closed, and $l(v)\leq\delta$: a
-contradiction. For \eqref{eq:form}, $\abs{\gamma(t)-\gamma(s)}\leq\int_s^t\abs{\gamma'}\leq\frac1\delta\int_s^tl(\gamma')$.
-
-(2) Let $v$ be a unit vector which is not in $\Omega'(x)$, hence not in $C(x)$. As $C(x)\cup\{0\}$ is a closed convex cone, there is a linear form $m\geq0$ on $C(x)$ with $m(v)<0$. Adding a small multiple of $l$ and multiplying by a constant, we obtain a form positive on $C(x)$ and less than $-1$ at $v$, hence near $v$. Finitely many of these
-neighbourhoods cover the compact set of unit vectors which are not in $\Omega'(x)$. We add $l$ to the list if it is empty.
-\end{proof}
-
-\begin{lemma}\label{lem:segment}\lean{Causal.ClosedConeField.eq_or_coneLt_of_coneLe}
-Let $C$ be a closed cone field contained in an open one $\Omega'$. If a causal curve of $C$ goes from $x$ to $y\neq x$, there is a chain of time-like arcs of $\Omega'$ from $x$ to $y$.
-\end{lemma}
-\begin{proof} Let $z\in M$, and let $l_i$ be the forms of Lemma \ref{lem:form} (2) at $z$. By compactness, there is a ball $B$ around $z$ such that, for $z'\in B$, the $l_i$ are positive on $C(z')$, and the unit vectors on which all the $l_i$ are $\geq0$ are in $\Omega'(z')$. Along a causal curve of $C$ in $B$, from $p$ to $q\neq p$, the $l_i$ do not decrease, so
-$l_i(q-p)\geq0$, and the segment from $p$ to $q$ is a time-like arc of $\Omega'$. It remains to cut the curve from $x$ to $y$ into pieces contained in such balls, and to forget the pieces with equal ends.
-\end{proof}
-
-\begin{structural}
-\begin{theorem}[Limits of causal curves]\label{thm:conefield-limits}\lean{Causal.IsLipCurve.of_tendsto_of_equiLipschitz, Causal.ConePair.exists_opens_closure_le}
-\begin{assertions}
-\item Let $C_0\supset C_1\supset\cdots$ be closed cone fields with intersection $C$, let $\gamma_n:[0,1]\to M$ be a causal curve of $C_n$ for each $n\in\N$, and $\gamma:[0,1]\to M$ a continuous map to which $(\gamma_n)$ converges uniformly, for a distance which defines the topology of $M$. Assume that each $t\in[0,1]$ has a neighbourhood $J$ in $[0,1]$ for which there are a chart $\chi$ of $M$, $K>0$ and $n_0\in\N$ such that, for all $n\geq n_0$, $\gamma_n(J)$ is in the domain of $\chi$ and $\chi\circ\gamma_{n|J}$ is $K$-Lipschitz. Then $\gamma$ is a causal curve of $C$.
-\item Every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed in $U\times U$.
+\item The map $\Psi:S\times\R\to M$, $(x,t)\mapsto\varphi_t(x)$, is a homeomorphism, and $\Jp{}(S)=\Psi(S\times[0,+\infty[)$.
+\item If $S'$ is another Cauchy surface such that $\Jp{}(S')$ and $\Jm{}(S')$ are closed, then $S$ and $S'$ are homeomorphic.
 \end{assertions}
 \end{theorem}
 \end{structural}
-\begin{proof} (1) The curve $\gamma$ is Lipschitz. Let $t$ be a point where it has a derivative $v$, and assume that $v\notin C(\gamma(t))\cup\{0\}$. As in the proof of Lemma \ref{lem:form} (2), there is a linear form $l$, in a chart at $\gamma(t)$, positive on $C(\gamma(t))$ and with $l(v)<0$. Then $l\geq0$ on $C_n(y)$ for $n$ large and $y$ near
-$\gamma(t)$: otherwise there are unit vectors $v_n\in C_n(y_n)$ with $y_n\to\gamma(t)$ and $l(v_n)<0$; a limit is in all the $C_m(\gamma(t))$, hence in $C(\gamma(t))$, and $l\leq0$ on it. So $l\circ\gamma_n$ does not decrease near $t$, for $n$ large, and neither does $l\circ\gamma$. Hence $l(v)\geq0$, a contradiction.
 
-(2) Let $l$, $\delta$, $B$ be as in Lemma \ref{lem:form} (1), and let $x$ be the origin of the chart. For $r$ small, the closure of
-$$U=\{y:\delta\abs y+\abs{l(y)}<r\}$$
-is in $B$. \emph{A causal curve in $B$ with both ends in $U$ stays in $U$}: by \eqref{eq:form} the inequality $\delta\abs y<r+l(y)$ passes from a point of the curve to the later ones, and $\delta\abs y<r-l(y)$ to the earlier ones. Let $x_n\leq_Uy_n$ with $x_n\to x_\infty\in U$ and $y_n\to y_\infty\in U$, and let $\gamma_n:[0,1]\to U$ be causal curves from $x_n$ to $y_n$.
-We take as a new parameter $l(\gamma_n(t))-l(x_n)+t$, divided by its value at $t=1$, which is in $[1,1+2r]$. By \eqref{eq:form}, the new curves are Lipschitz with the constant $(1+2r)/\delta$; they are still causal, since the change of parameter has a Lipschitz inverse. By Ascoli's theorem a subsequence converges uniformly, and by (1), with $C_n=C$, its limit is a causal
-curve from $x_\infty$ to $y_\infty$. It is in $\overline U\subset B$, so in $U$.
+The hypothesis on $S$ holds for the levels of Proposition \ref{prop:levels}, and for every Cauchy surface if $M$ is tarentin, by Theorem \ref{thm:cauchy-closed}. On a static spacetime, $\varphi_s(t,x)=(t+s,x)$ is a causal flow. On a manifold, a causal flow is given by a vector field in the cones, and there is one if the cones are hyperbolic (Corollary \ref{cor:smooth-splitting}).
+
+\begin{proof} \emph{The orbits are inextensible.} Assume that an extension of the orbit of $x$ takes a new value after its end. Then $\varphi_t(x)$ has a limit $y$ when $t\to+\infty$, and $\varphi_s(y)=\lim\varphi_{s+t}(x)=y$ for all $s$. The orbit of $y$ is constant: a contradiction.
+
+\emph{$\Psi$ is bijective.} The orbit of $x$ meets $S$ in one point. If $\varphi_t(x)=\varphi_{t'}(x)$ with $t<t'$, then $\varphi_t(x)$ is constant between $t$ and $t'$ because there is no time loop, hence for all $t$, which is excluded. So there is one and only one time $\tau(x)$ with $\varphi_{\tau(x)}(x)\in S$. The inverse of $\Psi$ is
+$x\mapsto(\varphi_{\tau(x)}(x),-\tau(x))$, and it remains to show that $\tau$ is continuous.
+
+\emph{$\tau$ is continuous.} We have $\varphi_t(x)\in\Jp{}(S)$ if and only if $t\geq\tau(x)$. Indeed, if $t<\tau(x)$ and $s\leq\varphi_t(x)$ with $s\in S$, then $s\leq\varphi_t(x)\leq\varphi_{\tau(x)}(x)\in S$. As $S$ is acausal and there is no time loop, $\varphi_t(x)=\varphi_{\tau(x)}(x)$, and $t=\tau(x)$. So $\{x:\tau(x)\leq t\}=\varphi_t^{-1}(\Jp{}(S))$ is closed. By time reversal,
+$\{x:\tau(x)\geq t\}$ is closed. The case $t=0$ gives the description of $\Jp{}(S)$.
+
+(2) Let $\tau'$ be the function $\tau$ of $S'$. The map $x\mapsto\varphi_{\tau'(x)}(x)$ from $S$ to $S'$ is continuous, and its inverse is $x\mapsto\varphi_{\tau(x)}(x)$.
 \end{proof}
+
+If one of these Cauchy surfaces is compact, they all are.
+
+\begin{illustration}[A flow with an uneven speed]{In Theorem \ref{thm:splitting}, the slices $\Psi(S\times\{t\})$ need not be Cauchy surfaces.}\label{ex:skew}\lean{Causal.minkowski_skew_slice_not_isCauchySurface}
+On $\Mink n$, $n\geq1$, let $\varphi_t(s,x)=(s+t(1+\norm x),x)$, and $S=\{s=0\}$. The slice $\Psi(S\times\{1\})$ is the graph of $1+\norm x$. For $\norm e=1$, the light-like line $r\mapsto(r,(r-1)e)$ meets it at $(1,0)$ and at $(2,e)$.
+\end{illustration}
+
+\begin{illustration}[A time-like line which opens into a sector]{Theorem \ref{thm:splitting} needs the flow: the hypotheses of Corollary \ref{cor:geroch} do not give a product.}\label{ex:no-splitting}\lean{Causal.NoSplitting.exists_not_split}
+Let $M=\{(t,x)\in\R^2:2\abs x\leq\max(t,0)\}$, with the relations of $\Mink1$, for the curves drawn in $M$. The hypotheses of Corollary \ref{cor:geroch} (1) hold, with one measure for both sides, and $t$ is a strict Cauchy time function. The Cauchy surface $\{t=-1\}$ is a point, and $\{t=1\}$ is a segment. By Theorem \ref{thm:splitting} (2), $M$ has no causal flow. Nor is it
+homeomorphic to a product $S\times\R$: the point $(-1,0)$ cuts $M$, and a point cuts $S\times\R$ only if $S$ is a point; but $M$ is not a line.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!10] (0,0)--(-1.1,2.2)--(1.1,2.2)--cycle;
+\draw[thick] (0,-1.7)--(0,0) (-1.1,2.2)--(0,0)--(1.1,2.2);
+\draw[line width=1.8pt,red!70!black] (-0.6,1.2)--(0.6,1.2) node[right=3pt]{$\{t=1\}$, a segment};
+\fill[red!70!black] (0,-1.2) circle(2.2pt) node[right=3pt]{$\{t=-1\}$, a point};
+\draw[-{Stealth},gray] (-2.4,-1.7)--(-2.4,2.2) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
 
 \subsection{Hyperbolic cone fields}\label{sec:conefield-hyperbolic}
+
+In the rest of the chapter, $M$ is a manifold of class $C^\infty$, Hausdorff, with a countable basis, and we use the cone fields of Section \ref{sec:conefields}.
 
 Here are the global hypotheses. They read $C$ only.
 
@@ -269,27 +236,12 @@ $\rho$. As $C\subset D$, it is steep for $C$ too, so it is a Cauchy time functio
 that we want; its inverse is $x\mapsto(\Phi_{-T(x)}(x),T(x))$, and $S$ is a hypersurface since $dT\neq0$.
 \end{proof}
 
-\subsection{Continuous Lorentzian metrics}\label{sec:metrics}
+\subsection{Continuous Lorentzian metrics}\label{sec:metrics-gh}
+
+For a continuous metric with a time orientation, no cone is empty (Proposition \ref{prop:metric}). So its causality is globally hyperbolic if and only if the closed cone field $C_g$ is hyperbolic (Proposition \ref{prop:hyperbolic}~(3)), and the theorems of this chapter apply.
 
 \begin{structural}
-\begin{definition}[Causality of a metric]\label{def:metric}
-A \emph{continuous Lorentzian metric} on $M$ is a family $g=(g_x)_{x\in M}$, where $g_x$ is a symmetric bilinear form of signature $(-,+,\dots,+)$ on $T_xM$, whose coefficients in the charts of $M$ are continuous functions. A \defn{time orientation} of $g$ is a continuous vector field $X$ on $M$ with $g_x(X(x),X(x))<0$ for every $x\in M$. Let $g$ be a continuous Lorentzian metric with a time orientation $X$. For $x\in M$, we set
-$$\begin{aligned}
-C_g(x)&=\{v\in T_xM:v\neq0,\ g_x(v,v)\leq0,\ g_x(X(x),v)<0\},\\
-\Omega_g(x)&=\{v\in T_xM:g_x(v,v)<0,\ g_x(X(x),v)<0\}.
-\end{aligned}$$
-The \emph{causality of $g$}, for the time orientation $X$, is that of $\Omega_g\subset C_g$ (Theorem \ref{thm:conefield-causality}).
-\end{definition}
-\end{structural}
-
-\begin{proposition}\label{prop:metric}\lean{Lorentz.TimeOrientation.conePair, Lorentz.TimeOrientation.conePair_isRegularCone, Lorentz.TimeOrientation.conePair_nonempty, Lorentz.TimeOrientation.coneCausality_exists_closed, Lorentz.TimeOrientation.coneCausality_globallyHyperbolic_iff}
-$C_g$ is a closed cone field, and $\Omega_g\subset C_g$ is an open one, with no empty fibre. So the causality of $g$ is defined. For it, every point has arbitrarily small open neighbourhoods $U$ for which $\leq_U$ is closed, and it is globally hyperbolic if and only if $C_g$ is hyperbolic.
-\end{proposition}
-\begin{proof} A vector $v\neq0$ with $g(v,v)\leq0$ is not orthogonal to $X$. So $C_g\cup\{0\}$ is given by $g(v,v)\leq0$ and $g(X,v)\leq0$, which are closed conditions. That the fibres are convex cones is the reversed Cauchy-Schwarz inequality at one point, and $C_g(x)$ is in $\{v:-g(X,v)>0\}$. Finally $X\in\Omega_g$. So Theorem \ref{thm:conefield-causality} applies, and the rest is Theorem \ref{thm:conefield-limits} (2) and Proposition \ref{prop:hyperbolic} (3).
-\end{proof}
-
-\begin{structural}
-\begin{corollary}\label{cor:metric}\lean{Lorentz.TimeOrientation.exists_isSmoothCauchyTime_cone, Lorentz.TimeOrientation.IsSmoothCauchyTime.val_pos_of_mfderiv_eq_zero, Lorentz.TimeOrientation.exists_smooth_splitting, Lorentz.TimeOrientation.exists_stable}
+\begin{corollary}\label{cor:metric}\lean{Lorentz.TimeOrientation.exists_isSmoothCauchyTime_cone, Lorentz.TimeOrientation.IsSmoothCauchyTime.val_pos_of_mfderiv_eq_zero, Lorentz.TimeOrientation.exists_smooth_splitting, Lorentz.TimeOrientation.exists_stable, Lorentz.TimeOrientation.coneCausality_globallyHyperbolic_iff}
 Let $g$ be a continuous Lorentzian metric with a time orientation, whose causality (Definition \ref{def:metric}) is globally hyperbolic.
 \begin{assertions}
 \item There is a Cauchy time function $T$ of class $C^\infty$ with $dT>0$ on $C_g$. Its levels are Cauchy surfaces, and the vectors tangent to them are space-like. There is a diffeomorphism from $S\times\R$ onto $M$, where $S$ is a level of such a function, for which the lines $\{s\}\times\R$ are time-like.
@@ -297,77 +249,12 @@ Let $g$ be a continuous Lorentzian metric with a time orientation, whose causali
 \end{assertions}
 \end{corollary}
 \end{structural}
-\begin{proof} (1) By Proposition \ref{prop:metric}, we can apply Theorem \ref{thm:smooth-clock}, and Corollary \ref{cor:smooth-splitting} with $\Omega'=\Omega_g$. If $v\neq0$ and $dT(v)=0$, neither $v$ nor $-v$ is in $C_g$, so $g(v,v)>0$.
+\begin{proof} (1) As we have just seen, we can apply Theorem \ref{thm:smooth-clock}, and Corollary \ref{cor:smooth-splitting} with $\Omega'=\Omega_g$. If $v\neq0$ and $dT(v)=0$, neither $v$ nor $-v$ is in $C_g$, so $g(v,v)>0$.
 
 (2) Let $C_g\subset\Omega'\subset D$ be given by Theorem \ref{thm:conefield-stability}, with $D$ hyperbolic, and let $T$ be steep for $D$ and for a proper function. If $C_{g'}\subset\Omega'$, then $C_{g'}$ is hyperbolic by the same theorem, and $T$ is steep for it. The parts 2 to 4 of the proof of Theorem \ref{thm:smooth-clock} apply.
 \end{proof}
 
-None of this uses push-up, which a continuous metric may not have (Example \ref{ex:bubble-proof}). A little more regularity gives it.
-
-\begin{structural}
-\begin{theorem}[Locally Lipschitz metrics]\label{thm:lipschitz}\lean{Lorentz.TimeOrientation.coneCausality_causallyPlain, Lorentz.TimeOrientation.coneCausality_pushUp, Lorentz.TimeOrientation.causality_causallyPlain, Lorentz.TimeOrientation.causality_pushUp}
-Let $g$ be a Lorentzian metric with a time orientation, whose coefficients in the charts are locally Lipschitz functions. Its causality is causally plain, hence has the push-up property.
-\end{theorem}
-\end{structural}
-This is due to Chruściel and Grant \cite[Lemma 1.15, Theorem 1.20]{CG}, and so is the idea of the proof: to push a causal curve along a time-like vector, more and more.
-
-\begin{proof} By Theorem \ref{thm:local}, it suffices to show the push-up property in a small open set $O$. We take $O$ in a chart, such that a constant vector $e$ is time-like, future, and $g_y(e,e)\leq-c$, $g_y(u,e)\leq-c\abs u$ for all $y\in O$ and $u\in C_g(y)$, with $c>0$ (Lemma \ref{lem:form} (1)). Let $U\subset O$ and $x\leq_Uy\ll_Uz$; the other case follows by time reversal. Let $\gamma:[0,1]\to U$ be a causal curve from $x$ to $y$, Lipschitz with the constant
-$\Lambda$. \emph{We push it to the future, more and more:}
-$$\gamma_\varepsilon(s)=\gamma(s)+\varepsilon\varphi(s)\,e,\qquad\varphi(s)=e^{\kappa s}-1.$$
-Let $u=\gamma'(s)$. From $\gamma(s)$ to $\gamma_\varepsilon(s)$ the coefficients of $g$ change by at most $A\varepsilon\varphi$, where $A$ does not depend on $\kappa$. So, at $\gamma_\varepsilon(s)$, for $\varepsilon$ small, $g(u,u)\leq A\varepsilon\varphi\abs u^2\leq A\Lambda\varepsilon\varphi\abs u$ and $g(u,e)\leq-\frac c2\abs u$. Hence
-$$g(\gamma_\varepsilon',\gamma_\varepsilon')=g(u,u)+2\varepsilon\varphi'g(u,e)+\varepsilon^2\varphi'^2g(e,e)\leq\varepsilon\,(A\Lambda\varphi-c\varphi')\abs u-c\,\varepsilon^2\varphi'^2\leq-c\,\varepsilon^2\kappa^2,$$
-if $c\kappa\geq A\Lambda$, since $\varphi'\geq\kappa\varphi$ and $\varphi'\geq\kappa$. Moreover $g(\gamma_\varepsilon',e)<0$, so $\gamma_\varepsilon'$ is in the future. As it is bounded, there is a small $\eta>0$ such that $\gamma_\varepsilon$ is a causal curve of the metric $g+\eta\abs\cdot^2$. This metric is Lorentzian on $O$ if $\eta\abs e^2<c$, so its cones form a closed cone field, and they are contained in $\Omega_g$. It is in $U$ for $\varepsilon$ small. By Lemma \ref{lem:segment}, $x\ll_U\gamma_\varepsilon(1)$, except for at most one $\varepsilon$. But $\gamma_\varepsilon(1)$ tends to $y$, so it is in the open set $\Ii U(z)$ for
-$\varepsilon$ small, and $x\ll_Uz$.
-
-Plainness: every $y\in\Jp U(A)$ is the limit of points $y'$ with $y\ll_Uy'$. By push-up they are in $\Ip U(A)$. So $\Jp U(A)\subset\overline{\Ip U(A)}$.
-\end{proof}
-
-\subsection{The lines of particles}\label{sec:singular-smooth}
-
-On a flat spacetime with particles, the metric has no limit at the lines (Section \ref{sec:no-metric}), but in well chosen coordinates the cones stay bounded there. This is all that the method needs. What does \enquote{smooth} mean at a particle? The flat metric does not say it: the coordinates $(t,z)$ and $(t+\abs z,z)$ are both compatible with the flat charts off the line, and they define two different structures of manifold. We \emph{choose} the first
-ones, those of Proposition \ref{prop:singular-type}~(3).
-
-\begin{structural}
-\begin{theorem}[Smooth clocks with particles]\label{thm:singular-smooth}\lean{Causal.SingularSmoothTime.exists_smooth_cauchyTimeFunction, Causal.SingularSmoothTime.isClosedSurface_level, Causal.SingularSplit.exists_smooth_splitting, Causal.SingularSmooth.exists_two_smooth_structures, Causal.SingularCBG.exists_maximal_smooth}
-Let $M$ be a flat spacetime with particles, globally hyperbolic, with the smooth structure of Proposition \ref{prop:singular-type} (3).
-\begin{assertions}
-\item There is a function $T:M\to\R$ of class $C^\infty$, without critical point and strictly increasing along $\leq$, whose levels are all Cauchy surfaces. These are closed surfaces of class $C^\infty$, transverse to the singular lines.
-\item Let $\Sigma=T^{-1}(s_0)$. There is a diffeomorphism $\psi:\Sigma\times\R\to M$ such that $\psi(x,0)=x$, $T(\psi(x,s))=s_0+s$, the curves $\psi(x,\cdot)$ are causal, and the set of the singular points is the image of $(\Sigma\cap\operatorname{Sing}(M))\times\R$, where $\operatorname{Sing}(M)=\bigcup_\alpha\operatorname{Sing}_\alpha(M)$.
-\item Assume that $M$ is connected. Its embedding into its maximal Cauchy extension $\overline M$ is an analytic diffeomorphism onto an open set, and $\overline M$ is diffeomorphic to $M$.
-\end{assertions}
-\end{theorem}
-\end{structural}
-\begin{proof} (1) Let $C$ be the smallest closed cone field on $M$ (Definition \ref{def:conefield}) which contains the causal vectors of the regular points. In the coordinates $(t,z)$ of $\mathbb E_\alpha$, a causal vector satisfies $\abs{dz}\leq k\,dt$ with $k=\max(1,\frac{2\pi}\alpha)$, and in those of $\mathbb E_0$ it satisfies $\abs{dz}\leq2\,d\tau$ by \eqref{eq:speed}. So, near each point,
-the fibres of $C$ are contained in a constant closed cone, which is in the half-space $\{dt>0\}$ up to its apex. Thus $C$ is a closed cone field on the whole of $M$. Its fibres are not empty, since they contain the vertical direction.
-
-\emph{The relation of $C$ is $\leq$.} On a line, $C$ may contain more vectors than those of the line. But a Lipschitz curve $s\mapsto(t(s),z(s))$ has $z'(s)=0$ at almost every $s$ with $z(s)=0$. So a Lipschitz curve of $C$ is, for almost all time, tangent to the line or outside it and causal there: it is a causal curve of $M$. Indeed, in $\mathbb E_\alpha$ its position is a $1$-Lipschitz function of $t$; in $\mathbb E_0$, the radius does not decrease off the line, so the curve does not come back to the line once it has left it. Conversely, in these charts a causal curve can be parametrised by $t$ or $\tau$, and is then Lipschitz, with derivatives in $C$. Thus $C$ is hyperbolic, and Theorem
-\ref{thm:smooth-clock} gives $T$. As $dT>0$ on $C$, and $C$ contains the direction of the lines, the levels are transverse to them.
-
-(2) The field $X$ of the proof of Theorem \ref{thm:singular-geroch} is in $C$. We divide it by $dT(X)>0$, and take its flow, as in Corollary \ref{cor:smooth-splitting}. It preserves the lines.
-
-(3) Isometries are analytic by Proposition \ref{prop:singular-type}. Let $\Sigma$ be as in (2). Its image is a Cauchy surface of $\overline M$. The flow of a field on $\overline M$ made as in the proof of Theorem \ref{thm:singular-geroch} meets it once, and transversally, since $dT>0$ on the causal vectors at the points of $\Sigma$. So $\overline M$ is diffeomorphic to $\Sigma\times\R$, as $M$ is by (2).
-\end{proof}
-
-The clock $T$ is smooth for the chosen structure. That it is a clock, and that its levels are Cauchy surfaces, does not depend on the choice.
-
-\subsection{Examples, and what they show}\label{sec:examples6}
-
-\begin{illustration}[The bubble of Example \ref{ex:bubble}]{Below Lipschitz regularity, push-up and plainness may fail.}\label{ex:bubble-proof}\lean{Lorentz.CausalBubble.bubble_at_origin, Lorentz.CausalBubble.causallyPlain_iff, Lorentz.CausalBubble.pushUp_iff, Lorentz.CausalBubble.causality_eq_coneCausality}
-Let $\alpha>0$ and $g=-\bigl(du+(1-\abs u^\alpha)dx\bigr)^2+dx^2$ on $\R^2$, the future being the side of $\partial_u$. For $0<\alpha<1$, the set
-$$B=\bigl\{(u,x):x>0,\ 0<u<\bigl((1-\alpha)x\bigr)^{1/(1-\alpha)}\bigr\}$$
-is contained in $\Jp{}(0)$ and does not meet $\Ip{}(0)$. The causality of $g$ is causally plain if and only if $\alpha\geq1$, and has the push-up property if and only if $\alpha\geq1$.
-\end{illustration}
-\begin{proof} If $\alpha\geq1$, $g$ is locally Lipschitz, and we apply Theorem \ref{thm:lipschitz}. Let $\alpha<1$. A vector $(u',x')\neq0$ is in $C_g$ if and only if $u'+(1-\abs u^\alpha)x'\geq\abs{x'}$, and in $\Omega_g$ if the inequality is strict. So the curves $u'=\abs u^\alpha$, $x'=1$ are causal. To go from the origin to $(u,x)\in B$, we follow the axis $u=0$ until $x_0=x-u^{1-\alpha}/(1-\alpha)$, which is in $]0,x[$, and then the curve
-$u=\bigl((1-\alpha)(x-x_0)\bigr)^{1/(1-\alpha)}$.
-
-Let us find a function which increases along the time-like arcs and is negative on $B$. Let $w(u,x)=\int_0^u\abs s^{-\alpha}ds-x$, which is continuous since $\alpha<1$. On a time-like arc, $u'>\abs{x'}-x'+\abs u^\alpha x'\geq\abs u^\alpha x'$. When $u=0$ this gives $u'>0$, so the arc crosses the axis at most once; elsewhere it gives $(w\circ\gamma)'=\abs u^{-\alpha}u'-x'>0$. By continuity, $w$ is strictly increasing along the arc. As $w(0)=0$, we have $w>0$ on $\Ip{}(0)$, whereas $w<0$ on $B$.
-
-So the causality is not plain. If it had the push-up property it would be, by the last paragraph of the proof of Theorem \ref{thm:lipschitz}.
-\end{proof}
-
-\begin{illustration}[Wide cones]{The causality of a cone field may have no push-up, with constant cones.}\label{ex:wide}\lean{Causal.wideMinkowski, Causal.slopePair_one_two_causality, Causal.slopePair_one_two_not_pushUp}
-On $\R^2$ with coordinates $(t,x)$, let $\Omega=\{\abs{x'}<t'\}$ and $C=\{t'>0,\ \abs{x'}\leq2t'\}$. Then $(0,0)\leq(1,2)\ll(2,2)$, but not $(0,0)\ll(2,2)$.
-\end{illustration}
+None of this uses push-up, which a continuous metric may not have (Example \ref{ex:bubble}).
 
 \begin{illustration}[The slow spiral]{For a continuous metric, two natural definitions of $\leq$ differ.}\label{ex:spiral}\lean{Lorentz.Spiral.spiral_coneLe, Lorentz.Spiral.spiral_not_le, Lorentz.Spiral.spiral_not_closed, Lorentz.Spiral.spiral_isSmoothCauchyTime, Lorentz.Spiral.spiral_not_globallyHyperbolic}
 On $\R\times\C$, let $\Phi(t,z)=(t,z\,e^{i\theta(\abs z^2)})$ with $\theta(q)=\log\log(2+\frac1q)$, and $\Phi(t,0)=(t,0)$. It turns more and more when $z$ tends to $0$, but so slowly that the metric $g=\Phi^*(-dt^2+\abs{dz}^2)$, defined for $z\neq0$, extends by $-dt^2+\abs{dz}^2$ to a continuous metric on $\R\times\C$. The light-like line $\{(t,t)\}$ is the image by $\Phi$ of the spiral
@@ -387,7 +274,14 @@ On $\R^2$ with coordinates $(t,x)$, let $C$ be the half-line of $(1,1)$ if $x>0$
 which contains $C$, there is one with all its lines in it.
 \end{illustration}
 
-\subsection{Exercises}\label{sec:exo6}
+\subsection{Exercises}\label{sec:exo-splitting}
+
+\begin{exercise}[A torus]\label{ex:winding} On $M=\R^2/\Z^2$, let $\varphi_t(x)=x+t(1,\alpha)$ with $\alpha$ irrational. Let $x\leq_Uy$ mean that there is $t\geq0$ with $y=\varphi_t(x)$ and $\varphi_s(x)\in U$ for $0\leq s\leq t$; let $\ll_U$ be empty.
+\begin{assertions}
+\item Show that $M$ is globally hyperbolic, causally arc-connected, and that $(\varphi_t)$ is a causal flow.
+\item Show that a set $S$ which contains exactly one point of each orbit is a Cauchy surface. Can $\Jp{}(S)$ and $\Jm{}(S)$ be closed? Which hypothesis of Theorem \ref{thm:cauchy-closed} is not satisfied?
+\end{assertions}
+\end{exercise}
 
 \begin{exercise}[Constant cones]\label{ex:constant} Let $C\subset\R^d$ be a convex cone in an open half-space, with $C\cup\{0\}$ closed, and $\Omega\subset C$ an open convex cone. For the constant cone fields $C$ and $\Omega$, show that $x\leq y$ if and only if $y-x\in C\cup\{0\}$, that $x\ll y$ if and only if $y-x\in\Omega$, and that $C$ is hyperbolic.
 \end{exercise}
@@ -408,10 +302,10 @@ which contains $C$, there is one with all its lines in it.
 \end{assertions}
 \end{exercise}
 
-\begin{exercise}[Two smooth structures]\label{ex:two-structures} On $\mathbb E_\alpha$, show that the clock $t$ is of class $C^\infty$ for the coordinates $(t,z)$, and not for the coordinates $(u,z)=(t+\abs z,z)$, although both are compatible with the flat charts off the line.
-\end{exercise}
-
 \subsection{Solutions of the exercises}
+
+\solution{ex:winding} (1) As $\alpha$ is irrational, $\varphi_t(x)=x$ implies $t=0$. So there is no time loop, and the intervals are empty or segments of orbits, which are compact. The curves $s\mapsto\varphi_s(x)$ give the relations, and the orbits of the flow. (2) A causal curve stays in one orbit, and goes along it without coming back; if its image is not the whole orbit, it can be
+prolonged. So the image of an inextensible curve is an orbit, and it meets $S$ once. If $\Jp{}(S)$ and $\Jm{}(S)$ were closed, $M$ would be homeomorphic to $S\times\R$ by Theorem \ref{thm:splitting}, and this is not compact. Hence one of them is not closed. The interior of a segment is empty, so $M$ is not tarentin.
 
 \solution{ex:constant} Let $\gamma$ be a causal curve from $x$ to $y$. If $l$ is a linear form with $l\geq0$ on $C$, then $l(y-x)=\int l(\gamma')\geq0$. As $C\cup\{0\}$ is a closed convex cone, it is the intersection of the half-spaces $\{l\geq0\}$ which contain it, so $y-x\in C\cup\{0\}$. Conversely, a segment is a causal curve. For $\Omega$, the average of the continuous function $\gamma'$, with values in the open convex set $\Omega$, is in $\Omega$. There is no loop
 since $C$ is in a half-space $\{l>0\}$. The relation is closed, and by Lemma \ref{lem:form} (1) $\delta\abs{z-x}\leq l(z)-l(x)\leq l(y)-l(x)$ if $x\leq z\leq y$, so $J(K,K')$ is closed and bounded.
@@ -432,16 +326,10 @@ $C\subset\Omega''\subset C_n$, and let $A$ be the union of $\{x\}$ and of the ch
 (2) Let $h:\R\to\R$ be of class $C^\infty$, non-decreasing, constant on $[0,2]$, with $h(v)=v$ if $\abs v$ is large, and $T=(t-x)+h(t+x)$. Both $t-x$ and $t+x$ are non-decreasing along causal curves, strictly along time-like ones, and one of them at least tends to $\pm\infty$ at the ends of an inextensible curve. So $T$ is a Cauchy time function. It is constant on the light-like segment from $(0,0)$ to $(1,1)$. This is impossible if $dT>0$ on the cones, by
 part 2 of the proof of Theorem \ref{thm:smooth-clock}.
 
-\solution{ex:two-structures} For the first coordinates, $t$ is a coordinate. For the second ones, $t=u-\abs z$, which is not differentiable at $z=0$. Off the line, $(t,z)\mapsto(t+\abs z,z)$ is a diffeomorphism.
+\subsection*{Notes for the author on Chapter~\ref{ch:splitting}}
 
-\subsection*{Notes for the author on Chapter~\ref{ch:cones}}
-
-\begin{forauthor} This page is not part of the notes. Three questions depend on you.
+\begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{Which curves define $\leq$ for a metric which is not smooth?} Lipschitz curves, as here and in \cite{CG}, or curves which are piecewise of class $C^1$, as for smooth metrics? The relation $\ll$ is the same, and so is $\leq$ when $g$ is of class $C^2$. For a locally Lipschitz metric, the two are equal if it is globally hyperbolic for the $C^1$ curves. For a continuous one they may differ (Example \ref{ex:spiral}), and with $C^1$ curves one loses Theorem \ref{thm:conefield-limits}
-(2), and global hyperbolicity may depend on the choice. May we take the Lipschitz curves below the class $C^2$? (\question{OQ-180})
-\item \emph{Which $\ll$ where no open cone fits?} At a point where $\Omega(x)$ is empty, our $\ll$ is empty. On the line of a BTZ particle no open cone fits, because the cones of the points around it have only one direction in common; and your paper has a non-empty $\ll$ there. Two definitions give it back. (A) $x\ll_Uy$ if $(x,y)$ is in the interior of the relation $\leq_U$. (B) Chains of causal curves which are time-like, except perhaps at an end where $\Omega$ is empty. On the light-like line, (A) gives $x<y$, and (B) gives the empty relation of your
-paper. Neither is a causality for every cone field. We propose (B), to be checked in each model. Nothing in this chapter depends on it: Theorem \ref{thm:smooth-clock} asks nothing of $\Omega$, and this is how it applies to the spacetimes with particles (Theorem \ref{thm:singular-smooth}). (\question{OQ-217})
-\item \emph{What is a Lorentzian manifold?} A corollary of the paper says that $K^\pm(p)=I^\pm(p)$ for each point $p$ of a Lorentzian manifold. By Proposition \ref{prop:reach}, it follows from push-up, which a continuous metric may not have (Example \ref{ex:bubble-proof}), and which a locally Lipschitz one has (Theorem \ref{thm:lipschitz}). May we read \enquote{Lorentzian manifold} as: with a time orientation, and a locally Lipschitz metric? (\question{OQ-136})
+\item \emph{A spacetime which does not split} (l.\,1313--1316). Your claim is true, but the example, two copies of the line glued along the negative half-line, does not satisfy the hypotheses. If one glues along $]-\infty,0[$, the space is not Hausdorff. If one glues along $]-\infty,0]$, the point $0$ is inside no interval, so the space is not tarentin, whatever $\ll$ is. Example \ref{ex:no-splitting} satisfies them all, and is proved in Lean; it can take the place of the printed one.
 \end{itemize}
 \end{forauthor}

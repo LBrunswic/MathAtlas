@@ -1,0 +1,240 @@
+\section{The local hierarchy}\label{ch:local}
+
+\begin{spine}{Which properties of a causality can be checked near each point, and how do they depend on each other?}
+\item \emph{The relations are given by curves}: a causal curve is a map which is locally increasing (Definition \ref{def:curve}), and a spacetime is \emph{causally arc-connected} if related events are joined by one (Definition \ref{def:arc}). This is local (Theorem \ref{thm:arc-local}).
+\item \emph{The two relations go together}: this is \emph{push-up} (Definition \ref{def:pushup}). It is local (Theorem \ref{thm:local}).
+\item \emph{Each event is inside small intervals}, and has events before it and after it: \emph{tarentin}, \emph{without end point} (Definitions \ref{def:tarentin} and \ref{def:nontrivial}). They are local (Theorem \ref{thm:hyp-local}).
+\item \emph{Each event is a limit of its chronological past and future}: \emph{strongly tarentin} (Definition \ref{def:strongly-tarentin}). With push-up, it gives the others (Proposition \ref{prop:local-arrows}).
+\end{spine}
+
+\noindent This chapter serves the first and the third reasons of the introduction. These properties are what a theorem will ask, and what a construction will have to give (Chapter~\ref{ch:constructions}). Those which can be seen only on the whole space are in Chapter~\ref{ch:global}. References: \cite{CG}, \cite{Min}. In this chapter, $M$ is a topological spacetime.
+
+\subsection{Curves}\label{sec:curves}
+
+\begin{structural}
+\begin{definition}[Causal curve]\label{def:curve}
+Let $U$ be an open set of $M$, and $I$ a non-empty interval of $\R$; it may be reduced to a point.
+\begin{assertions}
+\item A \defn[curve!causal]{causal curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with
+$$c(s)\leq_Vc(s')\quad\text{for all }s,s'\in I\text{ such that }t-\varepsilon<s<s'<t+\varepsilon.$$
+\item A \defn[curve!chronological]{chronological curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with $c(s)\ll_Vc(s')$ for all $s,s'\in I$ such that $t-\varepsilon<s<s'<t+\varepsilon$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Causal arc-connectedness]\label{def:arc}
+$M$ is \defn[causally arc-connected]{causally arc-connected} if, for every open set $U$ of $M$ and all $x,y\in U$:
+\begin{assertions}
+\item if $x\leq_Uy$, there is a causal curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$;
+\item if $x\ll_Uy$, there is a chronological curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+A constant map is a causal curve.
+
+\begin{proposition}\label{prop:curve}\lean{Causal.CurveOn.continuousOn, Causal.Causality.CausalCurveOn.le_of_le, Causal.Causality.ChronalCurveOn.lt_of_lt}
+Let $c:I\to U$ be a causal curve.
+\begin{assertions}
+\item $c$ is continuous.
+\item If $s\leq s'$ are in $I$, then $c(s)\leq_Uc(s')$. If $c$ is chronological and $s<s'$, then $c(s)\ll_Uc(s')$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Let $V$ be an open neighbourhood of $c(t)$. For $s$ close to $t$, we have $c(s)\leq_Vc(t)$ or $c(t)\leq_Vc(s)$, and in both cases $c(s)\in V$.
+
+(2) Each point of $[s,s']$ has a neighbourhood on which $c$ is increasing for $\leq_U$. By compactness, there is a subdivision of $[s,s']$ such that each of its pieces is contained in one of them, and we conclude by transitivity. The proof for $\ll$ is the same.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[Causal arc-connectedness is local]\label{thm:arc-local}\lean{Causal.Causality.LocallyCausallyArcConnected.causallyArcConnected, Causal.Causality.CausallyArcConnectedOn.mono, Causal.Causality.absolutelyMinimal}
+If each point of $M$ has an open neighbourhood which is causally arc-connected, then $M$ is causally arc-connected.
+\end{theorem}
+\end{structural}
+\begin{proof} Let $(O_i)$ be a cover of $M$ by causally arc-connected open sets, and $x\leq_Uy$. By gluing, there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$, and each step is given by a causal curve of $U\cap O_i$. Let us put these curves end to end. At a junction $c(t)$, if $V$ is an open neighbourhood of
+$c(t)$ and $s<t<s'$ are close to $t$, then $c(s)\leq_Vc(t)\leq_Vc(s')$. So the result is a causal curve. The proof for $\ll$ is the same.
+\end{proof}
+
+\subsection{How the two relations go together}\label{sec:pushup}
+
+The axioms do not say how $\leq$ and $\ll$ compose.
+
+\begin{structural}
+\begin{definition}[Push-up]\label{def:pushup}
+A causality $(\leq_U,\ll_U)$ on $M$ has the \defn{push-up property} if, for every open set $U$ of $M$ and all $x,y,z\in U$: if $x\leq_Uy$ and $y\ll_Uz$, then $x\ll_Uz$; and if $x\ll_Uy$ and $y\leq_Uz$, then $x\ll_Uz$.
+\end{definition}
+\begin{theorem}[Push-up is local]\label{thm:local}\lean{Causal.Causality.AbsolutelyMinimal.pushUp_of_locallyPushUp}
+Assume that the points of $M$ are closed. If each point of $M$ has an open neighbourhood with the push-up property, then $M$ has the push-up property.
+\end{theorem}
+\end{structural}
+
+A signal which is slower than light on a part of its way can be made slower than light all the way. This holds for smooth metrics. It is not an axiom, because the causality of a metric which is only continuous may not have it (Chapter~\ref{ch:constructions}).
+
+\begin{proof} By time reversal, it suffices to show that $x\ll_Uy\leq_Uz$ implies $x\ll_Uz$. Cutting $y\leq_Uz$ by the gluing axiom, and by induction on the number of steps, we may assume that $y\leq_{U\cap O}z$ where $O$ has the push-up property. Let us cut $x\ll_Uy$ along the cover of $U$ by $O$ and $M\wo\{y\}$. The last step ends at $y$,
+so it is $r\ll_{U\cap O}y$, with $r=x$ or $x\ll_Ur$. The push-up property of $O$ gives $r\ll_{U\cap O}z$, hence $x\ll_Uz$.
+\end{proof}
+
+\noindent\textbf{How to recognise push-up.}
+
+\begin{definition}[Causally plain]\label{def:plain}
+A causality on $M$ is \defn[causally plain]{causally plain} if, for every open set $U$ of $M$ and every $A\subset U$, with interiors and closures in $M$,
+$$\Int\Jp U(A)\subset\overline{\Ip U(A)}\mean{and}\Int\Jm U(A)\subset\overline{\Ii U(A)}.$$
+\end{definition}
+
+\noindent In other words, what can be reached at the speed of light, and not slower, has no interior: the light cones are thin. This can be read on the topology, and it implies push-up, because a chronological relation can be interrupted.
+
+\begin{lemma}[Interpolation]\label{lem:interpolation}\lean{Causal.Causality.interpolatesOn_of_absolutelyMinimalOn}
+Assume that the points of $M$ are closed. If $x\ll_Uz$, there is $w$ with $x\ll_Uw\ll_Uz$.
+\end{lemma}
+\begin{proof} If $x=z$, take $w=x$. Otherwise, $U$ is covered by $M\wo\{x\}$ and $M\wo\{z\}$. In a chain given by the gluing axiom, the first step starts at $x$, so it is in $M\wo\{z\}$, and it ends at a point $w\neq z$. The chain goes on from $w$ to $z$.
+\end{proof}
+
+\begin{proposition}\label{prop:plain-pushup}\lean{Causal.GluedCausality.pushUp_of_causallyPlain, Causal.Causality.causallyPlain_iff_forall_plainAround}
+Assume that the points of $M$ are closed.
+\begin{assertions}
+\item A causally plain causality has the push-up property.
+\item If each point of $M$ has an open neighbourhood which is causally plain, then $M$ is causally plain.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) Let $x\leq_Uy\ll_Uz$, and let $w$ be such that $y\ll_Uw\ll_Uz$. The set $O=\Ip U(y)\cap\Ii U(z)$ is an open neighbourhood of $w$, contained in $\Jp U(x)$. So $w\in\Int\Jp U(x)$, and by plainness there is a point $v\in O$ with $x\ll_Uv$. As $v\ll_Uz$, we have $x\ll_Uz$. The other case follows by time reversal.
+
+(2) By (1) and Theorem \ref{thm:local}, $M$ has the push-up property. Let $y\in\Int\Jp U(A)$, let $W$ be a neighbourhood of $y$, and let $O$ be a causally plain open neighbourhood of $y$. Let $B=\Jp U(A)\cap O$. The open set $O\cap\Int\Jp U(A)$ contains $y$ and is contained in $B\subset\Jp{U\cap O}(B)$. As $O$ is causally plain, there are $z\in W$ and
+$b\in B$ with $b\ll_{U\cap O}z$. There is $a\in A$ with $a\leq_Ub$. By push-up, $a\ll_Uz$, so $z\in\Ip U(A)\cap W$.
+\end{proof}
+
+The converse of (1) is false. On the light-like line (Example \ref{ex:lines}), no event is slower than light from another one, so push-up holds and says nothing; and $\Int\Jp{}(0)=\,]0,+\infty[$, while $\Ip{}(0)=\varnothing$.
+
+\subsection{What is around an event}\label{sec:around}
+
+\begin{structural}
+\begin{definition}[Tarentin]\label{def:tarentin}
+\begin{assertions}
+\item For $p,q\in M$, the \defn{interval} between $p$ and $q$ is $J(p,q)=\Jp{}(p)\cap\Jm{}(q)$, that is, the set of the $m\in M$ with $p\leq m\leq q$.
+\item $M$ is \defn{tarentin} if, for every $x\in M$ and every neighbourhood $U$ of $x$, there are $p,q\in U$ with $x\in\Int J(p,q)$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Without end point]\label{def:nontrivial}
+A spacetime is \defn{without end point} if each event has another one before it and another one after it: for every $x\in M$, we have $\Jm{}(x)\neq\{x\}$ and $\Jp{}(x)\neq\{x\}$.
+\end{definition}
+\begin{theorem}[Two hypotheses are local]\label{thm:hyp-local}\lean{Causal.Causality.tarentin_of_forall_tarentinOn, Causal.Causality.noCausalEndpoint_of_forall_exists_ne}
+If each point of $M$ has an open neighbourhood which is tarentin (respectively without end point), then $M$ is tarentin (respectively without end point).
+\end{theorem}
+\end{structural}
+\begin{proof} Let $O$ be such a neighbourhood of $x$. A relation of $O$ is a relation of $M$, so an event before or after $x$ in $O$ is before or after $x$ in $M$. The interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, hence its interior too, since an open set of $O$ is open in $M$.
+\end{proof}
+
+The interval $J(p,q)$ may be a neighbourhood of $x$ although $x$ has no chronological past. This is so on the light-like line, which is tarentin.\footnote{Archytas of Tarentum asked if one could stretch out a hand at the edge of the world.} The theorems of this part ask for tarentin only. The usual situation is stronger.
+
+\begin{structural}
+\begin{definition}[Strongly tarentin]\label{def:strongly-tarentin}
+$M$ is \defn[strongly tarentin]{strongly tarentin} if, for every open set $U$ of $M$ and every $x\in U$, $x$ is in the closure of $\Ii U(x)$ and in the closure of $\Ip U(x)$.
+\end{definition}
+\end{structural}
+
+It suffices to look at the whole space: \emph{if $\Ip{}(x)\neq\varnothing$, then $x$ is in the closure of $\Ip U(x)$ for every open set $U$ which contains $x$.} Indeed, let $N\subset U$ be an open neighbourhood of $x$. We apply the gluing axiom to the cover of $M$ by $N$ and $M\wo\{x\}$: the first step of a chain from $x$ starts at $x$, so it is $x\ll_Ny$. So $M$ is strongly tarentin if and only if no $\Ip{}(x)$ and no $\Ii{}(x)$ is empty.
+
+\begin{structural}
+\begin{proposition}[Arrows]\label{prop:local-arrows}\lean{Causal.Causality.ChronalNeighbours.tarentin, Causal.Causality.PushUp.causallyPlain_of_chronalNeighbours, Causal.Causality.AbsolutelyMinimal.mem_Zplus_iff}
+Let $M$ be strongly tarentin. Then $M$ is tarentin. If moreover $M$ has the push-up property, it is causally plain.
+\end{proposition}
+\end{structural}
+\begin{proof} Let $U$ be a neighbourhood of $x$, which we may suppose open. There are $p,q\in U$ with $p\ll x\ll q$, and $x$ is in the open set $\Ip{}(p)\cap\Ii{}(q)$, which is contained in $J(p,q)$. Assume push-up, and let $y\in\Jp U(A)$. Then $y$ is a limit of points of $\Ip U(y)$, which are in $\Ip U(A)$ by push-up. So $\Jp U(A)\subset\overline{\Ip U(A)}$. The past is similar.
+\end{proof}
+
+So for a strongly tarentin spacetime, \enquote{push-up} and \enquote{causally plain} say the same thing (Proposition \ref{prop:plain-pushup}). If $M$ is strongly tarentin and has no isolated point, it is also without end point: if $\Jp{}(x)=\{x\}$, then $\Ip{}(x)=\{x\}$ is open.
+
+\subsection{A closed relation}\label{sec:closed-relation}
+
+A limit of signals should be a signal. This can be asked near each point.
+
+\begin{definition}[Locally closed]\label{def:locally-closed}
+The relation $\leq$ is \defn[relation!locally closed]{locally closed} if, for every $x\in M$ and every neighbourhood $N$ of $x$, there is an open set $V$ with $x\in V\subset N$ such that $\leq_V$ is closed in $V\times V$.
+\end{definition}
+
+\noindent This does not say that $\leq$ is closed in $M\times M$: a hole in the space may stop the limit of a sequence of signals (Exercise \ref{ex:hole}).
+
+\subsection{The local hierarchy}\label{sec:local-hierarchy}
+
+\begin{proposition}[Static spacetimes]\label{prop:static-local}\lean{Causal.staticCausality.causallyArcConnected, Causal.staticCausality.pushUp, Causal.staticCausality.causallyPlain, Causal.staticCausality.tarentin, Causal.staticCausality.chronalNeighbours, Causal.staticCausality.noCausalEndpoint, Causal.staticCausality.isClosed_setOf_le, Causal.staticCausality.stronglyCausalOpen}
+A static spacetime $\R\times X$ (Definition \ref{def:static}) is causally arc-connected and strongly tarentin, it has the push-up property, and $\leq$ is locally closed. So it is also causally plain, tarentin, and without end point.
+\end{proposition}
+\begin{proof} \emph{Curves.} A graph as in Definition \ref{def:static} is locally increasing, since its pieces are relations.
+
+\emph{Push-up.} By time reversal it suffices to show that $p\leq_Uq\ll_Ur$ implies $p\ll_Ur$. Let $\xi:[a,b]\to X$ be a map whose graph goes from $p$ to $r$ in $U$, $1$-Lipschitz on $[a,c]$ and $k$-Lipschitz on $[c,b]$, with $k<1$ and $c<b$. The idea is to slow the particle down before $c$, and to make up for the delay after. For
+$\varepsilon>0$ small, let $\varphi:[a,b]\to[a,b]$ be affine with slope $1-\varepsilon$ from $a$ to the time $c_\varepsilon=a+\frac{c-a}{1-\varepsilon}$ at which it takes the value $c$, and then affine from $c$ to $b$, with slope $\frac{b-c}{b-c_\varepsilon}$. The map $\xi\circ\varphi$ has the ends of $\xi$, and its Lipschitz constant is at most
+$$\max\Bigl(1-\varepsilon,\ k\,\tfrac{b-c}{b-c_\varepsilon}\Bigr)<1 .$$
+When $\varepsilon\to0$, $\varphi$ tends to the identity uniformly. The graph of $\xi$ is compact and $U$ is open, so the graph of $\xi\circ\varphi$ is in $U$ for $\varepsilon$ small enough.
+
+\emph{Strongly tarentin.} The points $(t\pm\varepsilon,x)$ are after and before $(t,x)$ in every open set which contains the segment between them, and tend to it.
+
+\emph{Locally closed.} By Proposition \ref{prop:static} (2), $\leq$ is closed. Let $V=\Ip{}(p)\cap\Ii{}(q)$ with $p=(t-\varepsilon,x)$ and $q=(t+\varepsilon,x)$. This open set is contained in the ball of centre $x$ and radius $\varepsilon$, at times between $t-\varepsilon$ and $t+\varepsilon$. A causal curve between two points of $V$ stays in $V$ by push-up. So $\leq_V$ is the restriction of $\leq$ to $V$. The rest is Proposition \ref{prop:local-arrows}, and the remark after it.
+\end{proof}
+
+\begin{lecfigure}[The local hierarchy. An arrow is an implication; where two arrows meet, both properties are needed.]
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt},>={Stealth}]
+\node[box] (st) at (0,0) {strongly tarentin}; \node[box] (pu) at (5,0) {push-up};
+\node[box] (ta) at (0,-1.7) {tarentin}; \node[box] (pl) at (5,-1.7) {causally plain};
+\node[box] (ar) at (9.2,0) {given by curves}; \node[box] (cl) at (9.2,-1.7) {locally closed};
+\coordinate (m) at (2.6,-0.85);
+\draw[->] (st)--(ta); \draw (st.south east)--(m); \draw (pu.south west)--(m); \draw[->] (m)--(pl.west);
+\draw[->] ([xshift=10pt]pl.north)--([xshift=10pt]pu.south);
+\end{tikzpicture}
+\end{lecfigure}
+
+\noindent The following examples show how independent these properties are.
+
+\begin{illustration}[A wide cone]{Push-up is independent of the others.}\label{ex:wide}\lean{Causal.wideMinkowski, Causal.slopePair_one_two_causality, Causal.slopePair_one_two_not_pushUp}
+On $\R\times\R$, let us allow the speed $2$ for $\leq$, and keep the speed $1$ for $\ll$: in Definition \ref{def:static}, $\xi$ is $2$-Lipschitz in \assertion{1}, and nothing changes in \assertion{2}. This is a causality, for the same reasons. It is causally arc-connected and strongly tarentin, and $\leq$ is locally closed. But $(0,0)\leq(1,2)\ll(2,2)$, and not $(0,0)\ll(2,2)$.
+\end{illustration}
+
+\begin{illustration}[A point without chronology]{Relations which no curve realises.}\label{ex:punctured}\lean{Causal.puncturedChronology_separates, Causal.puncturedChronology_chronalCurveOn_iff}
+On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$, and $x\ll_Uy$ mean moreover $x<y$, $x\neq0$ and $y\neq0$. Gluing holds: a chain from $-1$ to $1$ steps over $0$. But a chronological curve cannot pass through $0$, although $-1\ll1$. This spacetime is tarentin and $\leq$ is closed, but it is not causally arc-connected.
+\end{illustration}
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.6cm}ccccc@{}}
+ & curves & push-up & str. tarentin & tarentin & loc. closed\\[2pt]\hline\\[-8pt]
+static spacetimes & yes & yes & yes & yes & yes\\
+light-like line (Example \ref{ex:lines}) & yes & yes & no & yes & yes\\
+space-like line & yes & yes & no & no & yes\\
+a wide cone (Example \ref{ex:wide}) & yes & no & yes & yes & yes\\
+Galileo's spacetime (Example \ref{ex:galileo}) & yes & yes & yes & yes & no\\
+a missing chronology (Example \ref{ex:punctured}) & no & no & no & yes & yes
+\end{tabular}
+\end{center}
+
+\noindent The space-like line is $\R$, where $x\leq_Uy$ means $x=y$, and $\ll_U$ is empty. In Galileo's spacetime, $(0,x)$ is before $(\varepsilon,x')$ for every $\varepsilon>0$, and not before $(0,x')$ if $x\neq x'$.
+
+\subsection{Exercises}\label{sec:exo-local}
+
+\begin{exercise}\label{ex:curves} \begin{assertions}
+\item Determine the causal curves of the light-like line, and the chronological curves of the time-like line.
+\item Show that a continuous map $c=(\tau,\xi):I\to\R\times\R^n$ is a causal curve of $\Mink n$ if and only if $\norm{\xi(s')-\xi(s)}\leq\tau(s')-\tau(s)$ for all $s<s'$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[Points without a chronological past]\label{ex:nopast} Let $M$ have the push-up property, and let $S=\{x\in M:\Ii{}(x)=\varnothing\}$.
+\begin{assertions}
+\item Show that $\Jm{}(x)\subset S$ for every $x\in S$, and that $S$ is closed.
+\item If $M$ is causally plain and $x\in S$, show that $\Jm{}(x)$ has empty interior.
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:curves} (1) By Proposition \ref{prop:curve}, they are continuous, and non-decreasing (respectively strictly increasing). Conversely, if $c$ is such a function and $V$ is an open neighbourhood of $c(t)$, then $[c(s),c(s')]\subset V$ for $s<s'$ close to $t$.
+
+(2) If $c$ is a causal curve, then $c(s)\leq c(s')$, which is the inequality. Conversely, let $V$ be an open neighbourhood of $c(t)$, and $B\subset V$ a ball with centre $c(t)$. For $s<s'$ close to $t$, the segment from $c(s)$ to $c(s')$ is in $B$. If $\tau(s)<\tau(s')$, it is the graph of a $1$-Lipschitz map; otherwise $c(s)=c(s')$. In both
+cases, $c(s)\leq_Vc(s')$.
+
+\solution{ex:nopast} (1) If $y\leq x$ and $z\ll y$, push-up gives $z\ll x$. If $x\notin S$, there is $z\ll x$, and $\Ip{}(z)$ is an open neighbourhood of $x$ which does not meet $S$. (2) $\Int\Jm{}(x)\subset\overline{\Ii{}(x)}=\varnothing$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:local}}
+
+\begin{forauthor} This page is not part of the notes.
+\begin{itemize}
+\item \emph{Curves and chains.} The paper defines a causal curve as a connected causal chain, and a chain by the words \enquote{causal morphism}, which it does not define. We have taken: increasing for $\leq$ on small open sets, constant pieces allowed, as you ruled. For a chain, this is Definition \ref{def:curve} with a totally ordered space in place of $I$. Is
+this the meaning you want? (\question{OQ-200})
+\item \emph{Settled on 2026-12-30.} Plainness implies push-up, and not conversely (Proposition \ref{prop:plain-pushup}).
+\item \emph{Rank of plainness.} By your test it is not structural: in Lean, the theorems of Geroch and of Choquet-Bruhat and Geroch use push-up only. It is here as a way to recognise push-up. For a strongly tarentin spacetime, the two are the same (Proposition \ref{prop:local-arrows}).
+\item \emph{The word \enquote{strongly tarentin}} is that of your paper, for all the points at once and in every open set; the paper has it point by point, in the future or in the past. Definition \ref{def:nontrivial} is your hypothesis $J^\pm(p)\neq\{p\}$.
+\item \emph{A remark of the paper on Archytas.} No theorem can say where a word comes from. May it be counted as a comment? (\question{OQ-201}, with other remarks, for Chapters~\ref{ch:global} and~\ref{ch:clocks})
+\end{itemize}
+\end{forauthor}

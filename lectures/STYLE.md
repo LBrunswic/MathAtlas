@@ -9,13 +9,13 @@ After reading the first chapter: « there is a lack of structural points and sto
 drowned in the text ». This rule comes before those taken from Paulin, and changes two of them (4 and 13 below).
 
 **The test: can this point be removed?** If something later collapses without it, it is *structural*. If the text only becomes less concrete, it is
-an *example*, and it goes after what it illustrates, or later. The definition of a causality is structural; Minkowski space is an example.
+an *example*, and it goes just after what it illustrates. The definition of a causality is structural; Minkowski space is an example.
 
 | rank | what | how it looks | removable? |
 |---|---|---|---|
 | structural | definitions, theorems and corollaries that the rest stands on | `structural` environment: a rule in the left margin; displayed definitions | no |
 | tool | a lemma or proposition which serves a proof | ordinary statement | yes, with the proof it serves |
-| example | what makes the theory concrete, or shows that a hypothesis is needed | `illustration`, numbered, with what it shows in its title; in the last section of the chapter | yes |
+| example | what makes the theory concrete, or shows that a hypothesis is needed | `illustration`, numbered, with what it shows in its title; as soon as it can be understood | yes |
 
 * Reading only the ruled passages must give the whole theory. Each chapter opens with a `spine`: the question it answers, then its structural
   points in one line each. No chapter opens on an example.
@@ -28,6 +28,10 @@ an *example*, and it goes after what it illustrates, or later. The definition of
   objects it bears, and quantifies every variable; each symbol and each word in it is defined before, in a numbered definition, or is standard in topology; a map
   has a source and a target; an equality or an equivalence replaces « preserves », « consists of », « is determined by », « in both directions », « near », « small ».
   One notion per definition. What it means is said after it, in the prose. Test: could two readers write two different Lean definitions from it?
+* **Examples come in time** (the author, 2026-12-31: « examples of structure should be introduced in a timely manner »). A cheap family is defined just after the axioms
+  (the static spacetimes, over a Hilbert space or ℝⁿ), and each new notion is tried on it at once. A counter-example follows the statement which it bounds.
+* **The general theory is raw** (the author, 2026-12-31): « General theory is better raw than mixed with definition of GX manifolds. The particle will have to wait for the
+  Geometrical theory. » The chapters listed in `[theory]` of `lecture.toml` neither refer to a later part nor use its words; `tools/lecture.py` checks it.
 * **Short.** One idea, one sentence. No sentence announces what the next one says. A remark is there only if a reader would go wrong without it.
 
 ## Sources read

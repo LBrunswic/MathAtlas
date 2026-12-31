@@ -1,95 +1,21 @@
-\section{Curves and completeness}\label{ch:curves}
+\section{The global hierarchy}\label{ch:global}
 
 \begin{spine}{What has to be asked of a whole spacetime, so that a history neither comes back nor stops on the way? What is then \enquote{the present}?}
-\item A \emph{causal curve} is a map which is locally increasing (Definition \ref{def:curve}). A spacetime is \emph{causally arc-connected} if its relations are given by curves; this is a local property (Theorem \ref{thm:arc-local}).
-\item \emph{Complete} means: a monotone sequence of events which is bounded has a limit (Definition \ref{def:complete}). Two more hypotheses are local: \emph{tarentin}, which means that each event is inside small intervals, and \emph{without end point} (Definitions \ref{def:tarentin} and \ref{def:nontrivial}, Theorem \ref{thm:hyp-local}).
-\item Every causal curve extends to an \emph{inextensible} one (Theorem \ref{thm:extend}). If the relation is closed on small open sets, a spacetime is complete if and only if an inextensible curve has no event before all its points, and none after all of them (Theorem \ref{thm:escape}).
+\item \emph{No history comes back}: no \emph{time loop}, and more strongly, small neighbourhoods which no signal leaves and enters again (Definitions \ref{def:loop} and \ref{def:convex}).
+\item \emph{No history stops on the way.} Every causal curve extends to an \emph{inextensible} one (Theorem \ref{thm:extend}). \emph{Complete} means that a bounded monotone sequence of events has a limit (Definition \ref{def:complete}). If the relation is locally closed, this says that an inextensible curve has no event before all its points, and none after all of them (Theorem \ref{thm:escape}).
 \item A \emph{Cauchy surface} is met exactly once by each inextensible causal curve (Definition \ref{def:cauchy}). It cuts $M$ into a past and a future (Theorem \ref{thm:cauchy}).
-\item On a locally compact spacetime, complete becomes \emph{globally hyperbolic}: no time loop, and compact intervals (Definition \ref{def:hyperbolic}, Theorem \ref{thm:hopf-rinow}). Then the relation is closed, and there are small causally convex neighbourhoods (Theorem \ref{thm:gh-consequences}).
+\item On a locally compact spacetime, complete becomes \emph{globally hyperbolic}: no time loop, and compact intervals (Definition \ref{def:hyperbolic}, Theorem \ref{thm:hopf-rinow}). Then the relation is closed, and the spacetime is strongly causal (Theorem \ref{thm:gh-consequences}).
+\item \emph{Stably causal}, which for a metric means that the cones can be opened, has a definition without cones. It gives a clock, without any measure (Definition \ref{def:stable}, Theorem \ref{thm:stable}).
 \end{spine}
 
-\noindent This chapter serves the first reason of the introduction: the proofs use the relations and the topology, and never a metric. References: \cite{HE}, \cite{ONe} for smooth metrics, \cite{Min} for cone fields. In this chapter, $M$ is a topological spacetime.
+\noindent This chapter serves the first reason of the introduction: the proofs use the relations and the topology, and never a metric. The steps of the hierarchy are those of Penrose, Hawking, Minguzzi and Sánchez for smooth metrics \cite{MS}. The implications between them use the local properties of Chapter~\ref{ch:local}, and Section \ref{sec:global-hierarchy} says which ones. In this chapter, $M$ is a topological spacetime.
 
-\subsection{Curves}\label{sec:curves}
-
-\begin{structural}
-\begin{definition}[Causal curve]\label{def:curve}
-Let $U$ be an open set of $M$, and $I$ a non-empty interval of $\R$; it may be reduced to a point.
-\begin{assertions}
-\item A \defn[curve!causal]{causal curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with
-$$c(s)\leq_Vc(s')\quad\text{for all }s,s'\in I\text{ such that }t-\varepsilon<s<s'<t+\varepsilon.$$
-\item A \defn[curve!chronological]{chronological curve} of $U$ is a map $c:I\to U$ such that, for every $t\in I$ and every open set $V\subset U$ with $c(t)\in V$, there is $\varepsilon>0$ with $c(s)\ll_Vc(s')$ for all $s,s'\in I$ such that $t-\varepsilon<s<s'<t+\varepsilon$.
-\end{assertions}
-\end{definition}
-\begin{definition}[Causal arc-connectedness]\label{def:arc}
-$M$ is \defn[causally arc-connected]{causally arc-connected} if, for every open set $U$ of $M$ and all $x,y\in U$:
-\begin{assertions}
-\item if $x\leq_Uy$, there is a causal curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$;
-\item if $x\ll_Uy$, there is a chronological curve $c:[0,1]\to U$ of $U$ with $c(0)=x$ and $c(1)=y$.
-\end{assertions}
-\end{definition}
-\end{structural}
-
-A constant map is a causal curve.
-
-\begin{proposition}\label{prop:curve}\lean{Causal.CurveOn.continuousOn, Causal.Causality.CausalCurveOn.le_of_le, Causal.Causality.ChronalCurveOn.lt_of_lt}
-Let $c:I\to U$ be a causal curve.
-\begin{assertions}
-\item $c$ is continuous.
-\item If $s\leq s'$ are in $I$, then $c(s)\leq_Uc(s')$. If $c$ is chronological and $s<s'$, then $c(s)\ll_Uc(s')$.
-\end{assertions}
-\end{proposition}
-\begin{proof} (1) Let $V$ be an open neighbourhood of $c(t)$. For $s$ close to $t$, we have $c(s)\leq_Vc(t)$ or $c(t)\leq_Vc(s)$, and in both cases $c(s)\in V$.
-
-(2) Each point of $[s,s']$ has a neighbourhood on which $c$ is increasing for $\leq_U$. By compactness, there is a subdivision of $[s,s']$ such that each of its pieces is contained in one of them, and we conclude by transitivity. The proof for $\ll$ is the same.
-\end{proof}
+\subsection{Histories which come back}\label{sec:loops}
 
 \begin{structural}
-\begin{theorem}[Causal arc-connectedness is local]\label{thm:arc-local}\lean{Causal.Causality.LocallyCausallyArcConnected.causallyArcConnected, Causal.Causality.CausallyArcConnectedOn.mono, Causal.Causality.absolutelyMinimal}
-If each point of $M$ has an open neighbourhood which is causally arc-connected, then $M$ is causally arc-connected.
-\end{theorem}
-\end{structural}
-\begin{proof} Let $(O_i)$ be a cover of $M$ by causally arc-connected open sets, and $x\leq_Uy$. By gluing, there is a chain from $x$ to $y$ with steps $z\leq_{U\cap O_i}z'$, and each step is given by a causal curve of $U\cap O_i$. Let us put these curves end to end. At a junction $c(t)$, if $V$ is an open neighbourhood of
-$c(t)$ and $s<t<s'$ are close to $t$, then $c(s)\leq_Vc(t)\leq_Vc(s')$. So the result is a causal curve. The proof for $\ll$ is the same.
-\end{proof}
-
-\subsection{Completeness, and two local hypotheses}\label{sec:complete}
-
-On the real line, a bounded monotone sequence has a limit: there is no hole. For a Riemannian manifold, Hopf and Rinow proved that it has no hole, that is, is complete, if and only if its closed balls are compact. So compactness is what completeness becomes in finite dimension. A spacetime has monotone sequences too, those of $\leq$, and hence its own completeness.
-
-\begin{structural}
-\begin{definition}[Complete spacetime]\label{def:complete}
-Let $(x_n)_{n\in\N}$ be a sequence of points of $M$.
-\begin{assertions}
-\item It is \emph{decreasing} if $x_{n+1}\leq x_n$ for all $n\in\N$, and \emph{bounded below} if there is $q\in M$ with $q\leq x_n$ for all $n\in\N$. It is \emph{increasing} if $x_n\leq x_{n+1}$ for all $n\in\N$, and \emph{bounded above} if there is $q\in M$ with $x_n\leq q$ for all $n\in\N$.
-\item $M$ is \emph{complete towards the past} if every decreasing sequence which is bounded below has a limit in $M$, and \emph{complete towards the future} if every increasing sequence which is bounded above has a limit in $M$. It is \defn{complete} if it is both.
-\end{assertions}
-\end{definition}
-\begin{definition}[Tarentin]\label{def:tarentin}
-\begin{assertions}
-\item For $p,q\in M$, the \defn{interval} between $p$ and $q$ is $J(p,q)=\Jp{}(p)\cap\Jm{}(q)$, that is, the set of the $m\in M$ with $p\leq m\leq q$.
-\item $M$ is \defn{tarentin} if, for every $x\in M$ and every neighbourhood $U$ of $x$, there are $p,q\in U$ with $x\in\Int J(p,q)$.
-\end{assertions}
-\end{definition}
-\begin{definition}[Without end point]\label{def:nontrivial}
-A spacetime is \defn{without end point} if each event has another one before it and another one after it: for every $x\in M$, we have $\Jm{}(x)\neq\{x\}$ and $\Jp{}(x)\neq\{x\}$.
-\end{definition}
 \begin{definition}[Time loop]\label{def:loop}
 A \defn{time loop} of $M$ is a pair $(x,y)$ of points of $M$ with $x\neq y$, $x\leq y$ and $y\leq x$. So $M$ has no time loop if and only if, for all $x,y\in M$, $x\leq y$ and $y\leq x$ imply $x=y$.
 \end{definition}
-\begin{theorem}[Two hypotheses are local]\label{thm:hyp-local}\lean{Causal.Causality.tarentin_of_forall_tarentinOn, Causal.Causality.noCausalEndpoint_of_forall_exists_ne}
-If each point of $M$ has an open neighbourhood which is tarentin (respectively without end point), then $M$ is tarentin (respectively without end point).
-\end{theorem}
-\end{structural}
-\begin{proof} Let $O$ be such a neighbourhood of $x$. A relation of $O$ is a relation of $M$, so an event before or after $x$ in $O$ is before or after $x$ in $M$. The interval of $O$ between $p$ and $q$ is contained in $J(p,q)$, hence its interior too, since an open set of $O$ is open in $M$.
-\end{proof}
-
-\emph{A complete spacetime has no time loop}: if $x\leq y\leq x$, the sequence $x,y,x,y,\dots$ is decreasing and bounded below by $x$; it converges, so $x=y$. Completeness is not local (Exercise \ref{ex:loop}). It is not the completeness of geodesics either: an open interval $\Ip{}(p)\cap\Ii{}(q)$ of Minkowski space is complete.
-
-A spacetime is tarentin if each point $x$ is a limit of points $p\ll x$ and of points $q\gg x$, because $\Ip{}(p)\cap\Ii{}(q)$ is open. So this is the case for every
-continuous metric with a time orientation. We ask less, because some particles of Chapter~\ref{ch:particles} have no chronological past.\footnote{Archytas of Tarentum asked if one could stretch out a hand at the edge of the world.}
-
-\begin{structural}
 \begin{definition}[Causally convex sets]\label{def:convex}
 \begin{assertions}
 \item A subset $V$ of $M$ is \defn[causally convex]{causally convex} if $J(p,q)\subset V$ for all $p,q\in V$.
@@ -98,8 +24,12 @@ continuous metric with a time orientation. We ask less, because some particles o
 \end{definition}
 \end{structural}
 
-By transitivity, an interval is causally convex. If $x\leq y\leq x$, then $y$ is in all the causally convex neighbourhoods of $x$: hence a strongly causal
-spacetime has no time loop.
+By transitivity, an interval is causally convex. If $x\leq y\leq x$, then $y$ is in all the causally convex neighbourhoods of $x$: hence a strongly causal spacetime has no time loop. The converse is false, and nothing of this is local: the quotient of $\Mink1$ by a translation in time has loops (Exercise \ref{ex:loop}).
+
+\begin{illustration}[Galileo's spacetime]{No time loop, and no small causally convex neighbourhood.}\label{ex:galileo-convex}\lean{Causal.galileoCurve_separates, Causal.galileoCurve_diamond_top}
+In the spacetime of Example \ref{ex:galileo}, time increases along the curves, so there is no time loop. It is causally arc-connected by definition, and tarentin. If $p$ is before $q$, then $J(p,q)$ consists of $p$, $q$ and all the events whose time is strictly between those of $p$ and $q$. So a causally convex
+neighbourhood of a point contains all the events between two times.
+\end{illustration}
 
 \subsection{Inextensible curves}\label{sec:inextensible}
 
@@ -146,9 +76,25 @@ a contradiction.
 \emph{Conclusion.} If $\gamma$ is inextensible after its end, we are done. If not, a strict extension of $\gamma$ after its end takes a new value at $b$. So $b\notin J$, and the restriction $\gamma_b$ of this extension to $J\cup\{b\}$ is an extension of $\gamma$ after its end. An extension of $\gamma_b$ after its end is also one of $\gamma$. So its values are those of $\gamma$ and its value at $b$, which is $\gamma_b(b)$: $\gamma_b$ is inextensible after its end.
 \end{proof}
 
+\subsection{Completeness}\label{sec:complete}
+
+On the real line, a bounded monotone sequence has a limit: there is no hole. For a Riemannian manifold, Hopf and Rinow proved that it has no hole, that is, is complete, if and only if its closed balls are compact. So compactness is what completeness becomes in finite dimension. A spacetime has monotone sequences too, those of $\leq$, and hence its own completeness.
+
+\begin{structural}
+\begin{definition}[Complete spacetime]\label{def:complete}
+Let $(x_n)_{n\in\N}$ be a sequence of points of $M$.
+\begin{assertions}
+\item It is \emph{decreasing} if $x_{n+1}\leq x_n$ for all $n\in\N$, and \emph{bounded below} if there is $q\in M$ with $q\leq x_n$ for all $n\in\N$. It is \emph{increasing} if $x_n\leq x_{n+1}$ for all $n\in\N$, and \emph{bounded above} if there is $q\in M$ with $x_n\leq q$ for all $n\in\N$.
+\item $M$ is \emph{complete towards the past} if every decreasing sequence which is bounded below has a limit in $M$, and \emph{complete towards the future} if every increasing sequence which is bounded above has a limit in $M$. It is \defn{complete} if it is both.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+\emph{A complete spacetime has no time loop}: if $x\leq y\leq x$, the sequence $x,y,x,y,\dots$ is decreasing and bounded below by $x$; it converges, so $x=y$. Completeness is not local, since it excludes loops. It is not the completeness of geodesics either: an open interval $\Ip{}(p)\cap\Ii{}(q)$ of Minkowski space is complete.
+
 \begin{structural}
 \begin{theorem}[No history stops on the way]\label{thm:escape}\lean{Causal.Causality.complete_iff, Causal.Causality.pastComplete_iff, Causal.Causality.futureComplete_iff, Causal.Causality.limitsAttach_of_isClosed_small, Causal.Causality.StronglyCausal.limitsAttach, Causal.Causality.limitsAttach_of_locallyCompact}
-Let $M$ be causally arc-connected and without end point. Assume that each point has arbitrarily small open neighbourhoods $V$ such that $\leq_V$ is closed in $V\times V$. Then the following are equivalent:
+Let $M$ be causally arc-connected and without end point. Assume that $\leq$ is locally closed (Definition \ref{def:locally-closed}). Then the following are equivalent:
 \begin{assertions}
 \item $M$ is complete;
 \item for every causal curve $c:I\to M$: if $c$ is inextensible before its beginning, there is no $q\in M$ with $q\leq c(t)$ for all $t\in I$; and if $c$ is inextensible after its end, there is no $q\in M$ with $c(t)\leq q$ for all $t\in I$.
@@ -159,12 +105,12 @@ Let $M$ be causally arc-connected and without end point. Assume that each point 
 
 (1)$\Rightarrow$(2) Let $c:I\to M$ be a causal curve, with $q\leq c(t)$ for all $t\in I$. We show that it has a strict extension before its beginning. If $I$ has a least element $a$, there is $z\neq c(a)$ with $z\leq c(a)$, since $M$ is without end point, and we put a causal curve from $z$ to $c(a)$ before $c$. If $z=c(t)$, then $z\leq c(a)\leq z$, which is excluded because there is no time loop. So $z$ is a new value.
 
-Otherwise, let $t_n\in I$ decrease to $\inf I$. The sequence $(c(t_n))$ is decreasing and bounded below, so it converges. The limit $x$ does not depend on $(t_n)$, since two such sequences can be interlaced. So $c(t)\to x$ when $t\to\inf I$. Let $V$ be a neighbourhood of $x$ as in the statement. For $s<t$ close to $\inf I$ we have $c(s)\leq_Vc(t)$. When $s\to\inf I$, we obtain $x\leq_Vc(t)$. So $c$, with the value $x$ at $\inf I$, is a causal curve (we may suppose that $\inf I>-\infty$), and we continue it before $x$ as in the first case.
+Otherwise, let $t_n\in I$ decrease to $\inf I$. The sequence $(c(t_n))$ is decreasing and bounded below, so it converges. The limit $x$ does not depend on $(t_n)$, since two such sequences can be interlaced. So $c(t)\to x$ when $t\to\inf I$. Let $V$ be a small open neighbourhood of $x$ such that $\leq_V$ is closed in $V\times V$. For $s<t$ close to $\inf I$ we have $c(s)\leq_Vc(t)$. When $s\to\inf I$, we obtain $x\leq_Vc(t)$. So $c$, with the value $x$ at $\inf I$, is a causal curve (we may suppose that $\inf I>-\infty$), and we continue it before $x$ as in the first case.
 
 (2)$\Rightarrow$(1) Let $x_{n+1}\leq x_n$ and $q\leq x_n$ for all $n$. We put end to end causal curves from $x_{n+1}$ to $x_n$. We obtain a causal curve on $]-\infty,0]$, which is bounded below by $q$. By (2), it has a strict extension before its beginning. An extension is continuous, so the curve has a limit when $t\to-\infty$, and $(x_n)$ converges to it.
 \end{proof}
 
-The condition on $V$ is used in one place, for $x\leq_Vc(t)$. It can be replaced by: \emph{$\leq$ is closed and $M$ is strongly causal}. Then $x\leq c(t)$, and for $t$ close to $\inf I$ a causal curve from $x$ to $c(t)$ stays in a causally convex set contained in $V$. If $M$ is locally compact and $\leq$ is closed, there is nothing to ask (Exercise \ref{ex:criterion}).
+That $\leq$ is locally closed is used in one place, for $x\leq_Vc(t)$. It can be replaced by: \emph{$\leq$ is closed and $M$ is strongly causal}. Then $x\leq c(t)$, and for $t$ close to $\inf I$ a causal curve from $x$ to $c(t)$ stays in a causally convex set contained in a given neighbourhood $V$ of $x$. If $M$ is locally compact and $\leq$ is closed, there is nothing to ask (Proposition \ref{prop:criterion}).
 
 \subsection{Cauchy surfaces}\label{sec:cauchy}
 
@@ -282,20 +228,88 @@ Let $M$ be globally hyperbolic, tarentin, causally arc-connected and without end
 \begin{remark}\lean{Causal.Causality.complete_tfae_order, Causal.not_causallyCompleteOrder_imp_complete} One can also ask, as Dedekind for the numbers, that a maximal totally ordered set of events, when it is cut in two, has a greatest element before the cut or a least one after it. This is equivalent to \enquote{complete} if $M$ is locally compact, causally arc-connected, without time loop, and with $J^\pm(x)$ closed for all $x$. If $M$ is not locally compact, it is weaker: a supremum need not be a limit.
 \end{remark}
 
-\subsection{Examples, and what they show}\label{sec:examples2}
+\begin{proposition}[A criterion]\label{prop:criterion}\lean{Causal.Causality.stronglyCausal_of_isClosed_le}
+Let $M$ be locally compact, causally arc-connected and without time loop, with $\leq$ closed. Then $M$ is strongly causal.
+\end{proposition}
+\begin{proof} Let $K$ be a compact neighbourhood of $x$, contained in a given one. Assume first that there are $a_n,b_n\to x$ and $z_n\in J(a_n,b_n)\wo K$. A causal curve from $a_n$ to $z_n$ meets the boundary of $K$ at a point $w_n$, and $a_n\leq w_n\leq b_n$. A cluster point $w$ of $(w_n)$ is in the boundary of $K$, and satisfies
+$x\leq w\leq x$. So $w=x$, which is in the interior of $K$: this is a contradiction. Hence $x$ has a neighbourhood $V$ such that $J(a,b)\subset K$ for all $a,b\in V$. The union $W$ of these intervals contains $V$ and is contained in $K$. If $z,z'\in W$ and $z\leq u\leq z'$, there are $a,b\in V$ with $a\leq z\leq u\leq z'\leq b$, so $u\in W$.
+\end{proof}
 
-For a tarentin spacetime, \enquote{globally hyperbolic} implies \enquote{strongly causal}, which implies \enquote{no time loop}. The converses are false, and a complete spacetime need not be globally hyperbolic.
+\begin{proposition}[Static spacetimes]\label{prop:static-global}\lean{Causal.static_complete_iff, Causal.static_causallyCompact_iff, Causal.staticCausality.isCausal, Causal.staticCausality.globallyHyperbolic, Causal.staticCausality.stronglyCausal, Causal.staticCausality.isCauchySurface_slice, Causal.staticCausality.isClosed_setOf_le, Causal.static_ell2}
+Let $\R\times X$ be a static spacetime (Definition \ref{def:static}).
+\begin{assertions}
+\item It has no time loop, it is strongly causal, and $\leq$ is closed.
+\item It is complete if and only if $X$ is complete. Then $\{t=a\}$ is a Cauchy surface for every $a\in\R$.
+\item It is globally hyperbolic if and only if the closed balls of $X$ are compact.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) By Proposition \ref{prop:static}, $p\leq q\leq p$ implies $t=t'$ and $x=x'$, and $\leq$ is closed. An interval between $(t-\varepsilon,x)$ and $(t+\varepsilon,x)$ is small, and causally convex.
 
-\begin{illustration}[A Hilbert space]{Complete, without compact intervals.}\label{ex:hilbert}\lean{Causal.static_complete_iff, Causal.static_causallyCompact_iff, Causal.static_ell2}
-Let $X$ be a separable metric space in which two points are joined by a shortest path, and on $\R\times X$ let $(t,x)\leq(t',x')$ if $d(x,x')\leq t'-t$. (These are the static spacetimes of Definition \ref{def:static}.) Along a decreasing sequence which is bounded below, the times converge, and they bound the sum of the distances between the successive positions. So $\R\times X$ is complete if $X$ is complete, and only then. The interval between $(-r,x)$ and $(r,x)$ contains $\{0\}\times\{y:d(x,y)\leq r\}$; so $\R\times X$ is globally hyperbolic if and only if the closed balls of $X$ are compact. For the Hilbert space $X=\ell^2$ it is not, and every hypothesis of Theorem \ref{thm:geroch} holds.
-\end{illustration}
+(2) Along a decreasing sequence which is bounded below, the times converge, and they bound the sum of the distances between the successive positions. So it converges if $X$ is complete. Conversely, let $(x_n)$ be a Cauchy sequence of $X$; we may suppose that $\sum d(x_n,x_{n+1})<\infty$. With $t_n=\sum_{k<n}d(x_k,x_{k+1})$, the sequence $(t_n,x_n)$ is increasing, and bounded above by $(t,x_0)$ for $t$ large. If it converges, so does $(x_n)$.
+
+Let $X$ be complete, and let $c$ be an inextensible causal curve. Its position is a $1$-Lipschitz function of its time. If the time were bounded above, the position would converge; $c$ would have an end point, and could be continued. The same holds below. So the time takes the value $a$, and at one position only.
+
+(3) The interval between $(-r,x)$ and $(r,x)$ contains $\{0\}\times\{y:d(x,y)\leq r\}$, and an interval $J(p,q)$ is closed and contained in $[t,t']\times\{z:d(x,z)\leq t'-t\}$.
+\end{proof}
+
+So for $X=\R^n$, Minkowski space is globally hyperbolic. For a Hilbert space of infinite dimension, $\R\times X$ is complete, has Cauchy surfaces, and is not globally hyperbolic: this is the reason to put \enquote{complete} first.
+
+\subsection{Stably causal, without cones}\label{sec:stable}
+
+For a metric, a spacetime is stably causal if there is no time loop even when the cones are opened a little. Here there are no cones. But there is another way to say that loops are far: no loop appears when one adds to $\leq$ all the limits of its pairs, and the chains of such limits, and again the limits, without end. This is the relation of Sorkin and Woolgar \cite{SW}.
+
+\begin{structural}
+\begin{definition}[Stably causal]\label{def:stable}
+The \defn[closed hull of $\leq$]{closed hull} of $\leq$ is the intersection of all the relations $R$ on $M$ which are reflexive, transitive and closed in $M\times M$, and such that $x\leq y$ implies $x\mathrel Ry$ for all $x,y\in M$. The spacetime $M$ is \defn{stably causal} if, for all $x,y\in M$ such that $(x,y)$ and $(y,x)$ are in the closed hull of $\leq$, we have $x=y$.
+\end{definition}
+\begin{theorem}[A clock without measure]\label{thm:stable}\lean{Causal.Causality.StablyCausal.hasTimeFunction, Causal.Levin.exists_utility, Causal.Causality.HasTimeFunction.stronglyCausal, Causal.Causality.stablyCausal_of_isClosed_le, Causal.Causality.GloballyHyperbolic.stablyCausal, Causal.Causality.StablyCausal.isCausal}
+Let $M$ be locally compact.
+\begin{assertions}
+\item If $M$ is stably causal, there is a continuous function $T:M\to\R$ such that $T(x)<T(y)$ for all $x,y\in M$ with $x\leq y$ and $x\neq y$.
+\item If there is such a function, if $M$ is causally arc-connected and if $\leq$ is locally closed, then $M$ is strongly causal.
+\end{assertions}
+\end{theorem}
+\end{structural}
+
+The closed hull is itself reflexive, transitive and closed. If $\leq$ is closed, it is its own closed hull: so \emph{$M$ is stably causal if $\leq$ is closed and if there is no time loop}, in particular if $M$ is globally hyperbolic and tarentin. For a smooth metric, and more generally for closed cone fields, Minguzzi has proved that $M$ is stably causal in this sense if and only if the cones can be opened without making a loop, and if and only if there is a function as in \assertion{1} \cite{Min3,Min}. For topological spacetimes, we do not know whether \assertion{1} has a converse.
+
+\begin{proof} (1) This is a theorem of Levin on closed orders \cite{Lev}, applied to the closed hull $\preccurlyeq$. We give the idea; every step is in the Lean library. \emph{A separation.} Let $A$ and $B$ be disjoint closed sets, such that $A$ contains the future of each of its points for $\preccurlyeq$, and $B$ the past of each of its points. If $M$ is compact, there are disjoint closed sets $A'$ and $B'$ of the same kind which are neighbourhoods of $A$ and of $B$ and cover $M$ but for an open set: the future of a compact set is closed, by \eqref{eq:closed-futures}. For $M$ locally compact, one goes along an exhaustion by compact sets. As in Urysohn's lemma, this gives a continuous function which does not decrease along $\preccurlyeq$, equal to $0$ on $B$ and to $1$ on $A$. \emph{Conclusion.} If $y\not\preccurlyeq x$, we take for $A$ the future of $y$ and for $B$ the past of $x$, and obtain a function $f$ with $f(x)<f(y)$. The open sets $\{(x',y'):f(x')<f(y')\}$ cover the set of these pairs; as $M\times M$ has a countable basis, countably many functions $f_n$ with values in $[0,1]$ are enough. We take $T=\sum_n2^{-n}f_n$. If $x\leq y$ and $x\neq y$, then $y\not\preccurlyeq x$, and $T(x)<T(y)$.
+
+(2) Let $K$ be a compact neighbourhood of $x$, contained in an open set $O$ such that $\leq_O$ is closed. Assume that there are $a_n,b_n\to x$ and $z_n\in J(a_n,b_n)\wo K$. A causal curve from $a_n$ to $z_n$ leaves $K$, for the first time at a point $w_n\in\partial K$, and $a_n\leq_Ow_n\leq b_n$. A cluster point $w$ of $(w_n)$ is in $\partial K$, and $x\leq_Ow$. So $T(x)<T(w)$. But $T(w_n)\leq T(b_n)$, and at the limit $T(w)\leq T(x)$: a contradiction. We conclude as in the proof of Proposition \ref{prop:criterion}.
+\end{proof}
+
+\subsection{The global hierarchy}\label{sec:global-hierarchy}
+
+Each arrow below is a theorem of this chapter. On its right is what it uses, besides the step from which it starts.
+
+\begin{lecfigure}
+\begin{tikzpicture}[every node/.style={font=\small},box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,minimum width=4.4cm},>={Stealth},u/.style={right,align=left,font=\footnotesize}]
+\node[box] (gh) at (0,0) {globally hyperbolic};
+\node[box] (cl) at (0,-1.5) {$\leq$ closed, no time loop};
+\node[box] (st) at (0,-3) {stably causal};
+\node[box] (ck) at (0,-4.5) {a strict clock};
+\node[box] (sc) at (0,-6) {strongly causal};
+\node[box] (ca) at (0,-7.5) {no time loop};
+\draw[->] (gh)--node[u]{tarentin (Theorem \ref{thm:gh-consequences})}(cl);
+\draw[->] (cl)--node[u]{nothing}(st);
+\draw[->] (st)--node[u]{locally compact (Theorem \ref{thm:stable})}(ck);
+\draw[->] (ck)--node[u]{locally compact, curves, locally closed (Theorem \ref{thm:stable})}(sc);
+\draw[->] (sc)--node[u]{nothing}(ca);
+\node[box,minimum width=2.6cm] (co) at (-5.2,-3) {complete};
+\draw[->] (gh.west) to[out=180,in=90] node[left,font=\footnotesize]{nothing} (co.north);
+\draw[->] (co.south) to[out=-90,in=180] node[left,font=\footnotesize]{nothing} (ca.west);
+\end{tikzpicture}
+\end{lecfigure}
+
+\noindent In the other direction, a complete spacetime is globally hyperbolic if it is locally compact, with the local properties of Theorem \ref{thm:hopf-rinow}; and \enquote{globally hyperbolic} will be equivalent to the existence of a clock of a better kind, which goes from $-\infty$ to $+\infty$ along each inextensible curve (Chapter~\ref{ch:geroch}).
+
+\medskip
+\noindent\textbf{Two hierarchies, and not one.} For a smooth metric, these arrows are written without their right-hand side, because a smooth metric has all the local properties. One more step is then usual, \emph{distinguishing}: an event is determined by its chronological past, or by its chronological future. It is implied by strongly causal \emph{for a strongly tarentin spacetime}, and it has no meaning without: on the light-like line, which is globally hyperbolic with a closed relation, all the chronological pasts are empty. So a step of the global hierarchy is never above another one by itself; it is so for a class of local properties.
+
+Here are examples which separate these steps, and which show that the local properties cannot be forgotten.
 
 \begin{illustration}[Minkowski space without the light]{Complete, and $\leq$ is not closed.}\label{ex:chrono}\lean{Causal.staticWithoutLight_example}
 On $\Mink n$, $n\geq1$, let us keep $\ll$, and replace $x\leq_Uy$ by \enquote{$x=y\in U$ or $x\ll_Uy$}. This spacetime is complete, since a decreasing sequence for the new relation is one for the old one. It is tarentin, causally arc-connected, strongly causal and without end point. The time $t$ is a strict Cauchy time function (Definition \ref{def:cauchy-time}): along a causal curve on which $t$ is bounded, the position converges in $\Mink n$, and by push-up the curve is prolonged by its limit. So $\{t=0\}$ is a Cauchy surface. But two events on a light ray are limits of related ones, and are not related any more. If $p\ll q$, the interval $J(p,q)$ consists of $p$, $q$ and an open set, so it is not compact.
-\end{illustration}
-\begin{illustration}[Galileo's spacetime]{No time loop, and no small causally convex neighbourhood.}\label{ex:galileo-convex}\lean{Causal.galileoCurve_separates, Causal.galileoCurve_diamond_top}
-In the spacetime of Example \ref{ex:galileo}, time increases along the curves, so there is no time loop. It is causally arc-connected by definition, and tarentin. If $p$ is before $q$, then $J(p,q)$ consists of $p$, $q$ and all the events whose time is strictly between those of $p$ and $q$. So a causally convex
-neighbourhood of a point contains all the events between two times.
 \end{illustration}
 
 \begin{illustration}[A half-plane]{Strongly causal, and not complete.}\label{ex:halfplane}\lean{Causal.halfPlane_separates}
@@ -325,22 +339,7 @@ arcs, so $M$ is globally hyperbolic. But each neighbourhood of $a$ contains $p_n
 \end{lecfigure}
 \end{illustration}
 
-\begin{illustration}[Misner's cone]{A flat spacetime with a singular line, which is not tarentin.}\label{ex:misner}\lean{Causal.Misner.thesis_misner}
-In $\Mink2$ with coordinates $(t,x,y)$, let $\gamma$ be a boost in the plane $(t,x)$, different from the identity; it fixes the line $\Delta=\{t=x=0\}$ pointwise. Let us glue the two faces $\{x=0,\,t\geq0\}$ and $\gamma\{x=0,\,t\geq0\}$ of the wedge between them, by $\gamma$. The result is a flat
-spacetime outside the line $\Delta$. Its causality extends to $\Delta$ by the curves which start from $\Delta$. Nothing arrives at a point $d\in\Delta$, so $\Jm{}(d)=\{d\}$, and $\Jp{}(d)$ is not a neighbourhood of $d$, since it contains no other point of $\Delta$. If $d$ were in the interior of $J(p,q)$, we would have $p=d$, and $\Jp{}(d)$ would be a neighbourhood of $d$.
-\end{illustration}
-
-\begin{illustration}[A point without chronology]{Relations which no curve realises.}\label{ex:punctured}\lean{Causal.puncturedChronology_separates, Causal.puncturedChronology_chronalCurveOn_iff}
-On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$, and $x\ll_Uy$ mean moreover $x<y$, $x\neq0$ and $y\neq0$. Gluing holds: a chain from $-1$ to $1$ steps over $0$. But a chronological curve cannot pass through $0$, although $-1\ll1$. This spacetime is globally hyperbolic and tarentin, but not causally arc-connected.
-\end{illustration}
-
-\subsection{Exercises}\label{sec:exo2}
-
-\begin{exercise}\label{ex:curves} \begin{assertions}
-\item Determine the causal curves of the light-like line, and the chronological curves of the time-like line.
-\item Show that a continuous map $c=(\tau,\xi):I\to\R\times\R^n$ is a causal curve of $\Mink n$ if and only if $\norm{\xi(s')-\xi(s)}\leq\tau(s')-\tau(s)$ for all $s<s'$.
-\end{assertions}
-\end{exercise}
+\subsection{Exercises}\label{sec:exo-global}
 
 \begin{exercise}[End points]\label{ex:endpoints} Let $M=[0,1]$, with $x\leq_Uy$ if $x\leq y$ and $[x,y]\subset U$, and $\ll_U$ empty. Show that $M$ is globally hyperbolic, tarentin and causally arc-connected. Determine its inextensible causal curves and its Cauchy surfaces. Why is this not in contradiction with Corollary \ref{cor:escape}?
 \end{exercise}
@@ -352,46 +351,37 @@ On $\R$, let $x\leq_Uy$ mean $x\leq y$ and $[x,y]\subset U$, and $x\ll_Uy$ mean 
 \end{assertions}
 \end{exercise}
 
-\begin{exercise}[A criterion]\label{ex:criterion} Let $M$ be a topological spacetime, locally compact, causally arc-connected, without time loop, and such that $\leq$ is closed. Show that $M$ is strongly causal. (If a curve starts from near $x$, comes back near $x$ and leaves a compact neighbourhood of $x$, consider where it leaves it.)
-\end{exercise}
-
 \begin{exercise}[Cauchy surfaces]\label{ex:cauchy} \begin{assertions}
-\item On $\Mink n$, the surface $\{t=0\}$ is a Cauchy surface (Proposition \ref{prop:minkowski}). Show that $\{t=\sqrt{1+\norm x^2}\}$ is not one if $n\geq1$.
+\item On $\Mink n$, the surface $\{t=0\}$ is a Cauchy surface (Proposition \ref{prop:static-global}). Show that $\{t=\sqrt{1+\norm x^2}\}$ is not one if $n\geq1$.
 \item On $\R/\Z$, let us take the causality of the time-like line, by Corollary \ref{cor:transport}. Show that $S=\{0\}$ is a Cauchy surface, and determine $\Jp{}(S)\cap\Jm{}(S)$.
 \end{assertions}
 \end{exercise}
 
+\begin{exercise}[A spacetime without a point]\label{ex:hole-closed} Let $M$ be $\Mink1$ without the point $(1,1)$, with the induced causality. Show that $\leq$ is not closed, that $M$ is stably causal, and that it is neither complete nor globally hyperbolic.
+\end{exercise}
+
 \subsection{Solutions of the exercises}
-
-\solution{ex:curves} (1) By Proposition \ref{prop:curve}, they are continuous, and non-decreasing (respectively strictly increasing). Conversely, if $c$ is such a function and $V$ is an open neighbourhood of $c(t)$, then $[c(s),c(s')]\subset V$ for $s<s'$ close to $t$.
-
-(2) If $c$ is a causal curve, then $c(s)\leq c(s')$, which is the inequality. Conversely, let $V$ be an open neighbourhood of $c(t)$, and $B\subset V$ a ball with centre $c(t)$. For $s<s'$ close to $t$, the segment from $c(s)$ to $c(s')$ is in $B$. If $\tau(s)<\tau(s')$, it is the graph of a $1$-Lipschitz map; otherwise $c(s)=c(s')$. In both
-cases, $c(s)\leq_Vc(s')$.
 
 \solution{ex:endpoints} There is no time loop, $J(p,q)$ is $[p,q]$ or empty, and $x$ is in the interior of $J(p,q)$ for $p=\max(x-\varepsilon,0)$ and $q=\min(x+\varepsilon,1)$. If $x\leq_Uy$, a causal curve is $s\mapsto x+s(y-x)$. As in Exercise \ref{ex:curves}, the causal curves are the continuous non-decreasing functions. If the image is not
 $[0,1]$, the curve can be prolonged to a new value (after a limit is added to it, if need be). So the inextensible curves are those which are surjective, and the Cauchy surfaces are the sets with one point. No other event is before $0$, nor after $1$.
 
 \solution{ex:comb} (1) On $M$, $x\leq y$ if and only if $x=y$ or $y$ comes after $x$ on one of the lines. So there is no time loop, and the intervals are empty, points, or pieces of lines. We have $w\leq x_n$ and $x_n\to b$, but not $w\leq b$. (2) We would have $T(a)<T(w)<T(x_n)$, so $T(a)<T(w)\leq T(b)$; and $T(b)<T(y_n)$ with $y_n\to a$, so
-$T(b)\leq T(a)$. So $M$ is complete (Theorem \ref{thm:hopf-rinow}), and the clocks of Chapter~\ref{ch:clocks} need more: that $\leq$ is closed. Here $M$ is not tarentin.
-
-\solution{ex:criterion} Let $K$ be a compact neighbourhood of $x$, contained in a given one. Assume first that there are $a_n,b_n\to x$ and $z_n\in J(a_n,b_n)\wo K$. A causal curve from $a_n$ to $z_n$ meets the boundary of $K$ at a point $w_n$, and $a_n\leq w_n\leq b_n$. A cluster point $w$ of $(w_n)$ is in the boundary of $K$, and satisfies
-$x\leq w\leq x$. So $w=x$, which is in the interior of $K$: this is a contradiction. Hence $x$ has a neighbourhood $V$ such that $J(a,b)\subset K$ for all $a,b\in V$. The union $W$ of these intervals contains $V$ and is contained in $K$. If $z,z'\in W$ and $z\leq u\leq z'$, there are $a,b\in V$ with $a\leq z\leq u\leq z'\leq b$, so $u\in W$.
+$T(b)\leq T(a)$. So $M$ is complete (Theorem \ref{thm:hopf-rinow}), and a clock needs more. Here $M$ is not tarentin.
 
 \solution{ex:cauchy} (1) The curve $s\mapsto(s,se)$, with $s\in\R$ and $\norm e=1$, is inextensible, because its time takes all the real values, and it does not meet this surface.
 
 (2) A causal curve lifts to a continuous non-decreasing function with values in $\R$, whose image is an interval. If the image of the curve is not the whole circle, this interval can be prolonged until the curve takes a new value. Hence an inextensible curve is surjective, and it meets $S$, which has only one point. As the points are all comparable, $\Jp{}(S)\cap\Jm{}(S)$
 is the circle, and not $S$.
 
-\subsection*{Notes for the author on Chapter~\ref{ch:curves}}
+\solution{ex:hole-closed} The points $(1+s,1+s)$ and $(0,0)$ are on a light ray through the missing point, for $s>0$: they are not related, and they are limits of related points. The closed hull of $\leq$ is contained in the relation of $\Mink1$, which is closed; so $M$ is stably causal. The sequence $(1+\frac1n,1)$ is decreasing and bounded below by $(0,1)$, and it has no limit in $M$. By Theorem \ref{thm:hopf-rinow} (1), $M$ is not globally hyperbolic.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:global}}
 
 \begin{forauthor} This page is not part of the notes.
 \begin{itemize}
-\item \emph{Curves and chains.} The paper defines a causal curve as a connected causal chain, and a chain by the words \enquote{causal morphism}, which it does not define. We have taken: increasing for $\leq$ on small open sets, constant pieces allowed, as you ruled. For a chain, this is Definition \ref{def:curve} with a totally ordered space in place of $I$. Is
-this the meaning you want? (\question{OQ-200})
-\item \emph{Lorentzian manifolds are tarentin.} The paper says it in a remark. It is proved for a continuous metric with a time orientation, in the second library, \texttt{lean-lorentz}. May this library count for the paper too, with \enquote{time-oriented} added to the remark? (\question{OQ-198})
-\item \emph{Two remarks of the paper on its own text.} One says that the proof that $\leq$ is closed uses neither curves nor $I^\pm$: it is so in the proof of Theorem \ref{thm:gh-consequences}, which applies to the light-like line, where the sets $I^\pm$ are empty. The other one is on Archytas. No theorem can say that a proof does not use something, nor where a word
-comes from. May they be counted as comments? (\question{OQ-201}, with two other remarks, for Chapter~\ref{ch:clocks})
+\item \emph{What is new, on your remark that the hierarchy is both global and local.} The figure of Section \ref{sec:global-hierarchy} writes the ladder of Penrose, Minguzzi and Sánchez with the local property which each arrow needs. Definition \ref{def:stable} is not in your paper: it is the relation of Sorkin and Woolgar, which uses the topology only. Theorem \ref{thm:stable} is in Lean. Two steps of the classical ladder are missing: \enquote{causally continuous}, which is about the chronological futures, and \enquote{distinguishing}, for the reason given there. Do you want them, for strongly tarentin spacetimes?
+\item \emph{A remark of the paper on its own text} says that the proof that $\leq$ is closed uses neither curves nor $I^\pm$: it is so in the proof of Theorem \ref{thm:gh-consequences}, which applies to the light-like line. No theorem can say that a proof does not use something. May it be counted as a comment? (\question{OQ-201})
 \item \emph{Two words for two notions.} The paper has \enquote{causally complete}: every maximal totally ordered set of events is complete in the sense of Dedekind, as you ruled. \enquote{Complete} is here the definition by sequences which you chose for these notes. They agree on the spacetimes of the last remark of Section \ref{sec:compact}, and not in general: yours allows time loops, and a supremum which is not a limit. The two words are kept apart, and nothing is changed in the paper.
-\item \emph{For information.} Theorem \ref{thm:extend} and Corollary \ref{cor:escape} are used, and not stated, in the paper. Definition \ref{def:nontrivial} is your hypothesis $J^\pm(p)\neq\{p\}$.
+\item \emph{For information.} Theorem \ref{thm:extend} and Corollary \ref{cor:escape} are used, and not stated, in the paper.
 \end{itemize}
 \end{forauthor}

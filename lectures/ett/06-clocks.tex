@@ -7,7 +7,7 @@
 \item If the relation is closed, the volume of the past is continuous, and strictly increasing (Theorem \ref{thm:volume}).
 \end{spine}
 
-\noindent We do not know yet that a spacetime has a Cauchy surface. In Chapter~\ref{ch:geroch} it will be a level of a clock, and here we make the clock. This chapter serves the first reason of the introduction, and Theorem \ref{thm:local-measures} the third one: it is where the geometry enters, near each point. References: \cite{HE}, \cite{ONe} for the volume of the past, \cite{Min} for other constructions.
+\noindent A stably causal spacetime has a clock (Theorem \ref{thm:stable}), but nothing says how this clock behaves at the ends of the curves, and we want one whose levels are Cauchy surfaces. It will be the ratio of two volumes in Chapter~\ref{ch:geroch}. Here we study the volume of the past. This chapter serves the first reason of the introduction, and Theorem \ref{thm:local-measures} the third one: it is where the geometry enters, near each point. References: \cite{HE}, \cite{ONe} for the volume of the past, \cite{Min} for other constructions.
 
 \subsection{What has to be constructed}\label{sec:time}
 
@@ -49,7 +49,16 @@ If the causality has the push-up property, and if $x$ is a limit of points of $\
 $y\leq w\ll x$, and $y\ll x$ by push-up.
 \end{proof}
 
-This is the case of an ordinary event. But $\Ii{}(x)$ may be empty, for a particle of Chapter~\ref{ch:particles}, whereas $K^-(x)$ is not (Example \ref{ex:reach-line}). This is why we use $K^-$.
+This is the case of every event if $M$ is strongly tarentin (Definition \ref{def:strongly-tarentin}). But $\Ii{}(x)$ may be empty, whereas $K^-(x)$ is not (Example \ref{ex:reach-line}). This is why we use $K^-$.
+
+\begin{illustration}[The light-like line]{$K^-$ replaces a chronological past which is empty.}\label{ex:reach-line}\lean{Causal.lightlikeLine_admissible_past_and_future}
+On the light-like line (Example \ref{ex:lines}), $\Ii{}(x)=\varnothing$, and $K^-(x)=\,]-\infty,x[$: if $y<x$, take $V=\,]-\infty,m[$ and $W=\,]m,+\infty[$ with $y<m<x$. A Gaussian measure is admissible for the past and for the future, since $\Jm{}(A)\wo K^-(A)$ has at most one point, the maximum of $A$.
+\end{illustration}
+
+\begin{illustration}[Half a chronology]{In Proposition \ref{prop:reach}, push-up near $x$ is not enough.}\label{ex:half-chronology}\lean{Causal.halfChronoLine_refutes_around, Causal.halfChronoLine_separates_pushUp}
+On $\R$, let $\leq$ be that of the light-like line, and let $x\ll_Uy$ mean $-1<x<y$ and $[x,y]\subset U$. The point $0$ is a limit of points of $\Ii{}(0)=\,]-1,0[$, and on the open set $]-1,+\infty[$ the causality is that of the time-like line, which has the push-up property and is causally plain. But $K^-(0)=\,]-\infty,0[$, which is larger than $\Ii{}(0)$. Push-up fails far from
+$0$: $-2\leq-\frac12\ll0$, and not $-2\ll0$.
+\end{illustration}
 
 \begin{lemma}[Convex open sets]\label{lem:trace}\lean{Causal.Causality.restriction_convexe_past}
 Let $M$ be causally arc-connected, and let $U$ be a causally convex open set. For every $A\subset U$, we have $\Jm U(A)=\Jm{}(A)\cap U$ and $K^-_U(A)=K^-(A)\cap U$.
@@ -82,10 +91,32 @@ It is \emph{admissible for the future} if it is admissible for the past for the 
 \end{definition}
 \end{structural}
 
-Condition (1) will give the continuity, and (2) the strict increase. A volume satisfies both on Minkowski space (Theorem \ref{thm:models}).
+Condition (1) will give the continuity, and (2) the strict increase. A volume satisfies both on Minkowski space:
+
+\begin{proposition}\label{prop:static-measure}\lean{Causal.MeasuresEAlpha.minkowski_exists_admissible_past_future, Causal.MeasuresEAlpha.static_exists_admissible_past_future, Causal.static_exists_admissible_of_separable}
+Let $\R\times X$ be a static spacetime, with $X$ complete. There is a measure on it which is admissible for the past and for the future.
+\end{proposition}
+\begin{proof} Let $\mu$ be the product of a finite measure on $\R$ with a positive density, and of a finite measure $\nu$ on $X$ such that $\nu(O)>0$ for every non-empty open set $O$; for instance $\nu=\sum_n2^{-n}\delta_{x_n}$, where $(x_n)$ is dense. It is regular, since $\R\times X$ is a complete separable metric space. By Propositions \ref{prop:static-local} and \ref{prop:reach}, $K^-(A)=\Ii{}(A)$. If $(t,x)\in\overline{\Ii{}(A)}$, then $(s,x)\in\Ii{}(A)$ for all $s<t$. So each line $\{x=\text{constant}\}$ meets $\partial\Ii{}(A)$, which contains $\Jm{}(A)\wo\Ii{}(A)$, in one point at most, and $\mu(\partial\Ii{}(A))=0$ by Fubini's theorem. If $p\leq q$ and $p\neq q$, then $q\notin\Jm{}(p)$, which is closed; so $\Ii{}(q)\wo\Jm{}(p)$ is open and not empty. The future is similar.
+\end{proof}
 
 \medskip
-\noindent\textbf{One side at a time.} On Minkowski space the same measure serves for the past and for the future. This is not so in general, and the obstruction is a line of events without chronological past. Condition (2) for the past asks that the segments of this line have a positive measure. Condition (1) for the future asks that they are negligible, if each point $x$ of the line is a limit of points of $\Ip{}(x)$, because $\Ip{}(x)$ does not meet the line (Example \ref{ex:two-sides}). So we use two measures, one for each side, and each statement below is proved for the past; the future follows by time reversal.
+\noindent\textbf{One side at a time.} On a static spacetime the same measure serves for the past and for the future. This is not so in general, and the obstruction is a line of events without chronological past. Condition (2) for the past asks that the segments of this line have a positive measure. Condition (1) for the future asks that they are negligible, if each point $x$ of the line is a limit of points of $\Ip{}(x)$, because $\Ip{}(x)$ does not meet the line (Example \ref{ex:two-sides}). So we use two measures, one for each side, and each statement below is proved for the past; the future follows by time reversal.
+
+\begin{illustration}[A line without chronological past]{Why one side at a time.}\label{ex:two-sides}\lean{Causal.Causality.not_admissiblePast_and_admissibleFuture_of_pushUp}
+Let $M$ have the push-up property. Let $x\leq y$ with $x\neq y$, and $D=\Jm{}(y)\wo\Jm{}(x)$. Assume that $x$ is a limit of points of $\Ip{}(x)$, that all the points of $D$ are after $x$, and that they have no chronological past. Then no measure is admissible for the past and for the future.
+
+Indeed, let $\mu$ be such a measure. By condition (2) for the past, $D$ is not negligible. By Proposition \ref{prop:reach}, $K^+(x)=\Ip{}(x)$, and no point of $D$ is in it. So $D\subset\Jp{}(x)\wo K^+(x)$, which is negligible by condition (1) for the future.
+
+This is the case of one kind of particles, which Part~II will introduce: there is a measure for each side, and none for both. On the light-like line there is one for both: there $x$ is not a limit of points of $\Ip{}(x)$.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!9] (0,0)--(2.4,1.2)--(2.4,2.5)--(0,2.5)--cycle; \draw[gray,dashed] (0,0)--(2.4,1.2);
+\draw[very thick] (0,-0.9)--(0,2.6) node[above]{\small the line};
+\draw[line width=2.6pt,red!70!black] (0,0.02)--(0,1.3);
+\fill (0,0) circle(1.7pt) node[left]{$x$}; \fill (0,1.3) circle(1.7pt) node[left]{$y$}; \node[red!70!black] at (-0.35,0.65){$D$}; \node at (1.25,1.6){$\Ip{}(x)$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
 
 \begin{structural}
 \begin{theorem}[From local measures to global ones]\label{thm:local-measures}\lean{Causal.Causality.exists_admissiblePast_of_local, Causal.Causality.exists_admissibleFuture_of_local}
@@ -136,36 +167,6 @@ $V_y$, and take for $W$ the intersection of the corresponding $W_y$. If $x'\in W
 
 The measure gives the first half, and the closed relation the second one. The relation is closed if $M$ is globally hyperbolic and tarentin (Theorem \ref{thm:gh-consequences}). If it is not closed, the past of $x'$ may be much larger than that of $x$, however close $x'$ is to $x$ (Exercise \ref{ex:slit}).
 
-\begin{remark}\lean{Causal.Causality.GloballyHyperbolic.hasTimeFunction} A globally hyperbolic, tarentin spacetime always has a continuous function which increases strictly along $\leq$, without any measure. This is a theorem of Levin on closed orders, and it is in the Lean library. What it does not give is the behaviour of the function at the ends of the curves. For this we shall need the two volumes, in Chapter~\ref{ch:geroch}.
-\end{remark}
-
-\subsection{Examples, and what they show}\label{sec:examples3}
-
-\begin{illustration}[The light-like line]{$K^-$ replaces a chronological past which is empty.}\label{ex:reach-line}\lean{Causal.lightlikeLine_admissible_past_and_future}
-On the light-like line (Example \ref{ex:lines}), $\Ii{}(x)=\varnothing$, and $K^-(x)=\,]-\infty,x[$: if $y<x$, take $V=\,]-\infty,m[$ and $W=\,]m,+\infty[$ with $y<m<x$. A Gaussian measure is admissible for the past and for the future, since $\Jm{}(A)\wo K^-(A)$ has at most one point, the maximum of $A$.
-\end{illustration}
-
-\begin{illustration}[Half a chronology]{In Proposition \ref{prop:reach}, push-up near $x$ is not enough.}\label{ex:half-chronology}\lean{Causal.halfChronoLine_refutes_around, Causal.halfChronoLine_separates_pushUp}
-On $\R$, let $\leq$ be that of the light-like line, and let $x\ll_Uy$ mean $-1<x<y$ and $[x,y]\subset U$. The point $0$ is a limit of points of $\Ii{}(0)=\,]-1,0[$, and on the open set $]-1,+\infty[$ the causality is that of the time-like line, which has the push-up property and is causally plain. But $K^-(0)=\,]-\infty,0[$, which is larger than $\Ii{}(0)$. Push-up fails far from
-$0$: $-2\leq-\frac12\ll0$, and not $-2\ll0$.
-\end{illustration}
-
-\begin{illustration}[A line without chronological past]{Why one side at a time.}\label{ex:two-sides}\lean{Causal.Causality.not_admissiblePast_and_admissibleFuture_of_pushUp}
-Let $M$ have the push-up property. Let $x\leq y$ with $x\neq y$, and $D=\Jm{}(y)\wo\Jm{}(x)$. Assume that $x$ is a limit of points of $\Ip{}(x)$, that all the points of $D$ are after $x$, and that they have no chronological past. Then no measure is admissible for the past and for the future.
-
-Indeed, let $\mu$ be such a measure. By condition (2) for the past, $D$ is not negligible. By Proposition \ref{prop:reach}, $K^+(x)=\Ip{}(x)$, and no point of $D$ is in it. So $D\subset\Jp{}(x)\wo K^+(x)$, which is negligible by condition (1) for the future.
-
-The line of the spacetime $\mathbb E_0$ of Chapter~\ref{ch:models} is of this kind. There is on $\mathbb E_0$ a measure for each side, and none for both. On the light-like line there is one for both: there $x$ is not a limit of points of $\Ip{}(x)$.
-\begin{lecfigure}
-\begin{tikzpicture}[scale=0.95]
-\fill[blue!9] (0,0)--(2.4,1.2)--(2.4,2.5)--(0,2.5)--cycle; \draw[gray,dashed] (0,0)--(2.4,1.2);
-\draw[very thick] (0,-0.9)--(0,2.6) node[above]{\small the line};
-\draw[line width=2.6pt,red!70!black] (0,0.02)--(0,1.3);
-\fill (0,0) circle(1.7pt) node[left]{$x$}; \fill (0,1.3) circle(1.7pt) node[left]{$y$}; \node[red!70!black] at (-0.35,0.65){$D$}; \node at (1.25,1.6){$\Ip{}(x)$};
-\end{tikzpicture}
-\end{lecfigure}
-\end{illustration}
-
 \subsection{Exercises}\label{sec:exo3}
 
 \begin{exercise}\label{ex:clock-line} On the time-like line, let $\mu$ be a finite measure with a positive density. Show that $\mu$ is admissible for the past, and compute the volume of the past. Let $\mu'=\mu+\delta_0$, where $\delta_0$ is the mass $1$ at $0$. Which condition fails, and what happens to the volume of the past?
@@ -211,8 +212,8 @@ Proposition \ref{prop:reach}.
 \item \emph{$K^-=I^-$ and plainness.} A remark of the paper says that $K^-(x)=\Ii{}(x)$ if $x$ is a limit of its chronological past and if $M$ is causally plain \enquote{around} $x$. Example \ref{ex:half-chronology} shows that plainness near $x$ is not enough. The sentence is true with one of these: (a) $M$ is causally plain; (b) $M$ is causally plain around each point of
 $\overline{\Jm{}(x)}$; (c) $y\leq w\ll x$ implies $y\ll x$, for this $x$. Which one do you want in the paper? (\question{OQ-205}) Proposition \ref{prop:reach} assumes the push-up property, which contains (c) for every $x$, and follows from (a).
 \item \emph{Two remarks to correct.} (i) \enquote{$K^-(x)$ is a Borel set if $M$ is tarentin}: this is false in general, and true if $\Jm{}(x)$ is a Borel set, for instance closed. It is not needed here, because condition (1) speaks of negligible sets. (ii) \enquote{No measure is admissible for both sides as soon as there is a line of events without chronological past}: the light-like line is a
-counter-example (Example \ref{ex:reach-line}). It is true with $K^+(x)=\Ip{}(x)$ on the line (Example \ref{ex:two-sides}), as on $\mathbb E_0$. The corrected remarks are written and checked. Are they those of record? (\question{OQ-199}, with three others, for Chapters~\ref{ch:causalities} and~\ref{ch:models})
-\item \emph{Two more remarks on your own proofs.} One says that the construction of the measure does not use the recursion of the thesis, the other that all that follows is built on $K^\pm$ and not on $I^\pm$. Their mathematical part is proved. May the rest be counted as a comment? (\question{OQ-201}, as in Chapter~\ref{ch:curves})
+counter-example (Example \ref{ex:reach-line}). It is true with $K^+(x)=\Ip{}(x)$ on the line (Example \ref{ex:two-sides}), as on $\mathbb E_0$ (Chapter~\ref{ch:models}). The corrected remarks are written and checked. Are they those of record? (\question{OQ-199}, with three others, for Chapter~\ref{ch:models})
+\item \emph{Two more remarks on your own proofs.} One says that the construction of the measure does not use the recursion of the thesis, the other that all that follows is built on $K^\pm$ and not on $I^\pm$. Their mathematical part is proved. May the rest be counted as a comment? (\question{OQ-201}, as in Chapter~\ref{ch:global})
 \item \emph{No decision here:} (a) The paper defines $K^-(x)$ by all the sequences which converge to $x$. With a countable basis, Definition \ref{def:reach} is the same set. (b) In Theorem \ref{thm:local-measures}, the paper also assumes that $M$ is strongly causal; it is not used. The local measures cannot always be normalised to $\mu_n(U_n)=1$, because one of them may be $0$; hence the
 denominator. (c) As you ruled, a time function is an open map. The volume of the past alone is not claimed to be open; this is done for the clock of Chapter~\ref{ch:geroch}.
 \end{itemize}

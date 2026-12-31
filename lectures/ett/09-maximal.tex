@@ -34,7 +34,7 @@ $\Jp{}(S)\cap\Jm{}(x)$ and $\Jm{}(S)\cap\Jp{}(x)$ are compact.
 \end{definition}
 \end{structural}
 
-Conditions (1) and (2) are formal. In (3), the first properties are checked near each point; for the equality $K^-(x)=\Jm{}(x)\wo\{x\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \ref{thm:geroch-converse}. The second possibility for $\Ii{}(x)$ is that of the BTZ particles of Chapter~\ref{ch:particles}. Condition (4) is a theorem of Geroch for metrics. From now on we fix a geometry, and a \emph{spacetime} is a connected Hausdorff space with a countable basis of open sets and with a structure; its causality is that of the structure.
+Conditions (1) and (2) are formal. In (3), the first properties are checked near each point; for the equality $K^-(x)=\Jm{}(x)\wo\{x\}$ one uses also that there is no time loop. The compactness follows from the rest, by Theorem \ref{thm:geroch-converse}. The second possibility for $\Ii{}(x)$ will be that of some particles in Part~II. Condition (4) is a theorem of Geroch for metrics. From now on we fix a geometry, and a \emph{spacetime} is a connected Hausdorff space with a countable basis of open sets and with a structure; its causality is that of the structure.
 
 \begin{structural}
 \begin{definition}[Cauchy extension]\label{def:cauchy-extension}
@@ -107,6 +107,11 @@ and by Lemma \ref{lem:injective}, $f$ is injective.
 
 Without rigidity the theorem is false (Example \ref{ex:kink}).
 
+\begin{illustration}[The time-like line]{Without rigidity, there is no greatest common part, and no maximal extension.}\label{ex:kink}\lean{Causal.timelikeLine_not_isRigid, Causal.CBG.causal_pgcd_not_unique, Causal.CBG.not_exists_isUniversal_halfLineDev}
+Let us take all the maps which are locally isomorphisms of the causalities as morphisms. On an interval of the time-like line (Example \ref{ex:lines}) these are the continuous, strictly increasing maps. Let $k(x)=x$ if $x\leq0$, and $k(x)=2x$ if $x\geq0$. It is an isomorphism, equal to the identity on $]-\infty,0[$: there is no rigidity. Let $M_0=\R$ be embedded in $M=\R$ by $\iota(x)=-e^{-x}$, whose image is $]-\infty,0[$. As
+each point is a Cauchy surface, $M$ is a Cauchy extension. The pairs $(M,\mathrm{id})$ and $(M,k)$ are two common parts of $M$ and $M$. Each is defined on the whole of $M$, and they are different. Nor is there a maximal extension: if $g$ were an embedding of $M$ in it, $g\circ k$ would be another one.
+\end{illustration}
+
 \subsection{Restart, and the amalgam}\label{sec:amalgam}
 
 Let us glue two extensions along a common part. The space which we obtain (Definition \ref{def:corresponding}) has one causality which induces those of $M_1$ and $M_2$ (Corollary \ref{cor:transport}). Is it Hausdorff? Two different points can be separated, unless they are limits of the same points of $U$.
@@ -163,7 +168,20 @@ or if $\Jp{}(p)\cap\partial U\cap\Jm{}(S)=\{p\}$, then there are a causally conv
 \end{definition}
 \end{structural}
 
-By \eqref{eq:first}, a causal curve from $S$ to $p$ is in $U$ until $p$. For a metric, there are then, near $p$, small space-like hypersurfaces contained in $\overline U$ which meet $\partial U$ \cite{Sbi}. If the metric satisfies an equation, one solves it again from such a surface: this is the local uniqueness of the solutions. For flat metrics it is easier, since $f$ is near $p$ one isometry of the model (Chapter~\ref{ch:particles}).
+By \eqref{eq:first}, a causal curve from $S$ to $p$ is in $U$ until $p$. For a metric, there are then, near $p$, small space-like hypersurfaces contained in $\overline U$ which meet $\partial U$ \cite{Sbi}. If the metric satisfies an equation, one solves it again from such a surface: this is the local uniqueness of the solutions. These are the \emph{differential} spacetimes, of Part~III. For flat metrics it is easier, since $f$ is near $p$ one isometry of Minkowski space, and an isometry is defined everywhere: these are the \emph{geometrical} ones, of Part~II.
+
+\begin{illustration}[Metrics without an equation]{Without restart, two extensions may have no common extension.}\label{ex:no-restart}\lean{Lorentz.not_localUniqueness_all}\admitted{The failure of the restart itself is proved in the text only.}
+Among all the smooth metrics, let $h:\R\to\R$ be smooth, with $h(t)=0$ if $t\leq0$ and $h(t)=e^{-1/t}$ if $t>0$. On $\R^2$ we consider
+$$g_1=-dt^2+dx^2\mean{and}g_2=e^{2h(t)}\,(-dt^2+dx^2),$$
+which give two spacetimes $M_1$ and $M_2$. They have the same light cones, so the same causality. Both are Cauchy extensions of $M_0=\{t<0\}$, with the surface $\{t=-1\}$. The curvature of $g_2$ is $\pm e^{-2h}h''$, which is not $0$ for $0<t<\frac12$.
+
+\emph{$M_0$ is the greatest common part.} Let $(U,f)$ be a common part with $U\neq M_0$. By convexity, there is $p\in U$ with $t(p)=0$. As $f$ is the identity on $M_0$, $f(p)=p$ by continuity. As $f$ is injective and open, it maps the points of $\{t>0\}$ close to $p$ to points of $\{t>0\}$ close to $p$. So a flat metric would be isometric to a curved one.
+
+So each point of $\{t=0\}$ corresponds to itself, it satisfies \eqref{eq:first}, and the restart fails there. No Cauchy extension $Q$ contains both $M_1$ and $M_2$: two embeddings $j_1:M_1\to Q$ and $j_2:M_2\to Q$ agree on $M_0$, hence at each $p$ with $t(p)=0$ because $Q$ is Hausdorff, and $j_2^{-1}\circ j_1$ would be, near $p$, the isometry which we have excluded. In particular $M_0$ has no maximal extension. This geometry is rigid:
+what is missing is an equation.
+
+What is proved in Lean is the reason: a smooth metric is not determined, near a surface, by its values and its first derivatives on this surface.
+\end{illustration}
 
 It remains to find a first corresponding point. This is where global hyperbolicity is used. By the condition (3) of Definition \ref{def:geometry}, Lemma \ref{lem:reach-monotone} applies to every globally hyperbolic spacetime $M$, and to the opposite relations: each $x\in M$ is a limit of points of $K^-(x)$, and $x\leq y$ implies $K^-(x)\subset K^-(y)$.
 
@@ -258,8 +276,6 @@ $\overline{M_0}$ has a countable basis & condition (4); it needs that $\overline
 \noindent\textbf{Zorn's lemma.} The first proof \cite{CBG}, as it is described in \cite{Sbi}, uses it twice: for a maximal element in the set of the extensions, then for a maximal common part of this extension and of another one. Here, as in \cite{Sbi}, both are constructed: the greatest common part is the union of all the common parts, and the maximal extension is the limit of all the extensions. In \cite{Sbi} and in Lean this limit is
 taken in one step, by gluing all the extensions along their greatest common parts, two by two (Exercise \ref{ex:cocycle}). Zorn's lemma remains, here and in Lean, for the first corresponding point; \cite{Sbi} avoids it there too.
 
-\subsection{Examples, and what they show}\label{sec:examples5}
-
 \begin{illustration}[Vacuum spacetimes]{The theorem of Choquet-Bruhat and Geroch itself.}\label{ex:vacuum}\lean{Lorentz.vacuum_exists_isUniversal, Lorentz.vacuumLocalUniqueness}
 The smooth metrics with a time orientation and with zero Ricci curvature, and the local isometries which preserve the time orientation, are a geometry. It is rigid, because a local isometry is determined, on a connected open set, by its value and its differential at one point. It has the restart property, by the local uniqueness of the solutions of Einstein's equation. So each vacuum spacetime which is
 connected, globally hyperbolic and has a Cauchy surface has one maximal Cauchy extension among the vacuum spacetimes.
@@ -278,24 +294,6 @@ maximal Cauchy extension of $M_0$. There are such common parts in every globally
 \fill (-1.55,0.98) circle(1.6pt) (-1.35,0.98) circle(1.6pt); \node at (-1.45,1.4){$p$, twice};
 \end{tikzpicture}
 \end{lecfigure}
-\end{illustration}
-
-\begin{illustration}[The time-like line]{Without rigidity, there is no greatest common part, and no maximal extension.}\label{ex:kink}\lean{Causal.timelikeLine_not_isRigid, Causal.CBG.causal_pgcd_not_unique, Causal.CBG.not_exists_isUniversal_halfLineDev}
-Let us take all the maps which are locally isomorphisms of the causalities as morphisms. On an interval of the time-like line (Example \ref{ex:lines}) these are the continuous, strictly increasing maps. Let $k(x)=x$ if $x\leq0$, and $k(x)=2x$ if $x\geq0$. It is an isomorphism, equal to the identity on $]-\infty,0[$: there is no rigidity. Let $M_0=\R$ be embedded in $M=\R$ by $\iota(x)=-e^{-x}$, whose image is $]-\infty,0[$. As
-each point is a Cauchy surface, $M$ is a Cauchy extension. The pairs $(M,\mathrm{id})$ and $(M,k)$ are two common parts of $M$ and $M$. Each is defined on the whole of $M$, and they are different. Nor is there a maximal extension: if $g$ were an embedding of $M$ in it, $g\circ k$ would be another one.
-\end{illustration}
-
-\begin{illustration}[Metrics without an equation]{Without restart, two extensions may have no common extension.}\label{ex:no-restart}\lean{Lorentz.not_localUniqueness_all}\admitted{The failure of the restart itself is proved in the text only.}
-Among all the smooth metrics, let $h:\R\to\R$ be smooth, with $h(t)=0$ if $t\leq0$ and $h(t)=e^{-1/t}$ if $t>0$. On $\R^2$ we consider
-$$g_1=-dt^2+dx^2\mean{and}g_2=e^{2h(t)}\,(-dt^2+dx^2),$$
-which give two spacetimes $M_1$ and $M_2$. They have the same light cones, so the same causality. Both are Cauchy extensions of $M_0=\{t<0\}$, with the surface $\{t=-1\}$. The curvature of $g_2$ is $\pm e^{-2h}h''$, which is not $0$ for $0<t<\frac12$.
-
-\emph{$M_0$ is the greatest common part.} Let $(U,f)$ be a common part with $U\neq M_0$. By convexity, there is $p\in U$ with $t(p)=0$. As $f$ is the identity on $M_0$, $f(p)=p$ by continuity. As $f$ is injective and open, it maps the points of $\{t>0\}$ close to $p$ to points of $\{t>0\}$ close to $p$. So a flat metric would be isometric to a curved one.
-
-So each point of $\{t=0\}$ corresponds to itself, it satisfies \eqref{eq:first}, and the restart fails there. No Cauchy extension $Q$ contains both $M_1$ and $M_2$: two embeddings $j_1:M_1\to Q$ and $j_2:M_2\to Q$ agree on $M_0$, hence at each $p$ with $t(p)=0$ because $Q$ is Hausdorff, and $j_2^{-1}\circ j_1$ would be, near $p$, the isometry which we have excluded. In particular $M_0$ has no maximal extension. This geometry is rigid:
-what is missing is an equation.
-
-What is proved in Lean is the reason: a smooth metric is not determined, near a surface, by its values and its first derivatives on this surface.
 \end{illustration}
 
 \subsection{Exercises}\label{sec:exo5}

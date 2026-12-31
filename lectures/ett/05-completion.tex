@@ -1,0 +1,145 @@
+\section{Completion}\label{ch:completion}
+
+\begin{spine}{A spacetime lacks some points. Can it say itself which ones, and what they act on?}
+\item A missing point is known by its future: an \emph{ideal point} is an open set of $M$, which would be the chronological future of the missing point (Definition \ref{def:ideal}). Every event is known in this way, if it has a chronological future (Proposition \ref{prop:indecomposable}).
+\item If points are added to a spacetime, and the relation $\ll$ between the old events does not change, the new points were already there, as ideal points (Theorem \ref{thm:same-completion}).
+\end{spine}
+
+\noindent A metric space has one completion. A spacetime has completeness (Definition \ref{def:complete}), so one may ask for the same. This chapter serves the third reason of the introduction: it is the last construction of Part~I, and the only one which needs a global hypothesis. References: \cite{GKP}, \cite{FHS1}. We describe the past; the future is obtained by time reversal.
+
+\subsection{Ideal points}\label{sec:future}
+
+The idea is that of Geroch, Kronheimer and Penrose \cite{GKP}: to say which events a new point acts on. The axioms for the relations alone are in \cite{KP}.
+
+\begin{structural}
+\begin{definition}[Ideal point]\label{def:ideal}
+Let $M$ be a topological spacetime.
+\begin{assertions}
+\item A subset $F$ of $M$ is a \defn{future set} if $F=\Ip{}(F)$, and it is \defn[directed future set]{directed} if, for all $x,y\in F$, there is $z\in F$ with $z\ll x$ and $z\ll y$.
+\item A future set $F$ is \defn[indecomposable future set]{indecomposable} if $F\neq\varnothing$ and if, for all future sets $A$ and $B$ with $A\cup B=F$, we have $A=F$ or $B=F$. We denote by $M^*$ the set of the indecomposable future sets of $M$.
+\item An \defn[ideal point]{ideal point} of $M$, in the past, is an $F\in M^*$ such that $F\neq\Ip{}(x)$ for every $x\in M$.
+\end{assertions}
+\end{definition}
+\end{structural}
+
+A future set is open. An ideal point $F$ is thought of as a new point whose chronological future is $F$. The old points are in $M^*$ too:
+
+\begin{proposition}\label{prop:indecomposable}\lean{Causal.Causality.isIndecomposableFuture_iff, Causal.Causality.isIndecomposableFuture_Iplus_iff, Causal.Causality.Iplus_subset_Iplus_iff, Causal.Causality.Iplus_injective, Causal.Causality.IsIndecomposableFuture.exists_eq_Iplus_of_pastComplete}
+Let $M$ be a topological spacetime.
+\begin{assertions}
+\item A non-empty future set is indecomposable if and only if it is directed.
+\item $\Ip{}(x)$ is an indecomposable future set as soon as it is not empty.
+\item Assume that $M$ has the push-up property and no time loop, that the sets $J^\pm(x)$ are closed, and that no $\Ip{}(x)$ is empty. Then $x\leq y$ if and only if $\Ip{}(y)\subset\Ip{}(x)$, so $x$ is determined by $\Ip{}(x)$. If moreover $M$ is complete towards the past, an indecomposable future set contained in $\Jp{}(x)$ is $\Ip{}(y)$ for some $y\geq x$.
+\end{assertions}
+\end{proposition}
+\begin{proof} By Lemma \ref{lem:interpolation}, the chronological future of any set is a future set.
+
+(1) Let $F$ be indecomposable, and $x,y\in F$. Let $A$ be the chronological future of $F\cap\Ii{}(x)$, and $B$ that of $F\wo\Ii{}(x)$. Then $F=A\cup B$. If $x\in B$, there is a point of $F\wo\Ii{}(x)$ before $x$: a contradiction. So $A=F$, and $y\in A$. Conversely, let $F$ be directed and $F=A\cup B$, with $a\in F\wo A$ and $b\in F\wo B$. A point $z\in F$ which is before both is in neither.
+
+(2) We apply the gluing axiom to the cover of $M$ by $M\wo\{x\}$ and by a neighbourhood of $x$: the first step of a chain from $x$ is in this neighbourhood. So $x$ is a limit of points of $\Ip{}(x)$. If $y,z\in\Ip{}(x)$, one of these points is in the open set $\Ii{}(y)\cap\Ii{}(z)$.
+
+(3) If $\Ip{}(y)\subset\Ip{}(x)$, then $y$ is a limit of points of $\Jp{}(x)$, and $x\leq y$. The converse is push-up. Let now $F\subset\Jp{}(x)$ be directed, and let $(d_n)$ be a dense sequence in $M$. We choose $x_{n+1}\in F$ with $x_{n+1}\ll x_n$, and moreover $x_{n+1}\ll d_n$ if $d_n\in F$. If $w\in F$, the open set $F\cap\Ii{}(w)$ is not empty, so it contains some $d_n$, and $x_{n+1}\ll w$. The sequence $(x_n)$ is bounded below by $x$, so it converges to a point $y\geq x$, and $y\leq x_n$ for all $n$. So $F\subset\Ip{}(y)$. If $y\ll z$, then $x_n\ll z$ for $n$ large, and $z\in F$.
+\end{proof}
+
+So in a complete spacetime, under the hypotheses of (3), nothing is before an ideal point: a hole which has an event before it is filled already.
+
+\begin{remark}\lean{Causal.Causality.pastComplete_iff_forall_exists_eq_Iplus} This is another form of completeness. Let $M$ be locally compact, causally arc-connected, with the hypotheses of (3). Then $M$ is complete towards the past if and only if every indecomposable future set contained in some $\Jp{}(x)$ is a $\Ip{}(y)$. For smooth metrics, see \cite[Theorem 2.1]{Min2}.
+\end{remark}
+
+The next theorem compares this with the construction by continuity (Definition \ref{def:closure}), or with any other which adds points where a spacetime has a hole.
+
+\begin{structural}
+\begin{theorem}[The points were already there]\label{thm:same-completion}\lean{Causal.idealFutureEquiv, Causal.idealFutureEquiv_le_iff, Causal.idealLt_idealFutureEquiv_iff, Causal.Causality.trace_injective, Causal.idealFutureEquiv_onOpen}
+Let $N$ be a topological spacetime, and $M$ a dense open set of $N$ such that $x\ll y$ in $N$ implies $x\ll y$ in $M$, for all $x,y\in M$. The map $F\mapsto F\cap M$ is a bijection from $N^*$ onto $M^*$, and $F\subset F'$ if and only if $F\cap M\subset F'\cap M$. So a point $x\in N$ with a chronological future gives an element $\Ip{}(x)\cap M$ of $M^*$.
+\end{theorem}
+\end{structural}
+
+\begin{proof} If $x\ll y$ in $N$, the open set $\Ip{}(x)\cap\Ii{}(y)$ is not empty (Lemma \ref{lem:interpolation}), so it contains a point of $M$. Hence, if $F\in N^*$, the set $F\cap M$ is a directed future set of $M$, and $F$ is the chronological future of $F\cap M$ in $N$. Conversely, let $G\in M^*$, and let $F$ be its chronological future in $N$. It is directed, and $F\cap M=G$ by the hypothesis.
+\end{proof}
+
+\begin{proposition}[An event is determined by its future]\label{prop:distinguishing}\lean{Causal.Causality.Iplus_injOn_Zplus}
+Let $M$ be strongly causal, such that no $\Ip{}(x)$ is empty. If $\Ip{}(x)=\Ip{}(y)$, then $x=y$.
+\end{proposition}
+\begin{proof} Let $V$ be a causally convex neighbourhood of $x$, and $z\in V$ with $z\gg x$. Then $z\gg y$, and the points $w$ of $\Ip{}(y)=\Ip{}(x)$ which are close to $y$ satisfy $x\ll w\ll z$: they are in $V$. So $y\in\overline V$, and $V$ is as small as we want: $x=y$.
+\end{proof}
+
+\subsection{All the points at once}\label{sec:all-points}
+
+The natural relation $\ll$ on $M^*$ is: $F\ll G$ if $G\subset\Ip{}(x)$ for some $x\in F$. In general, it is not that of a causality, whatever the topology: an ideal point can have one future and two pasts (Example \ref{ex:barrier}). One takes then pairs formed of a past and a future; the construction of \cite{FHS1} works for all the smooth strongly causal spacetimes, and agrees with Penrose's conformal boundary under general assumptions. If $M$ is globally hyperbolic, the futures are enough.
+
+\begin{definition}[Topology and relations of $M^*$]\label{def:completion}
+Let $M$ be a topological spacetime, globally hyperbolic, tarentin, causally arc-connected, with the push-up property, and such that no $\Ip{}(x)$ is empty.
+\begin{assertions}
+\item The topology of $M^*$ is generated by the sets $\{F\in M^*:\overline F\cap O\neq\varnothing\}$, $O$ an open set of $M$, and $\{F\in M^*:\overline F\cap K=\varnothing\}$, $K$ a compact set of $M$.
+\item Let $U$ be an open set of $M^*$, and $F,G\in U$. We write $F\leq_UG$ if there is a continuous map $c:[0,1]\to U$ with $c(0)=F$, $c(1)=G$, and $c(s')\subset c(s)$ for all $s<s'$ in $[0,1]$. We write $F\ll_UG$ if there are such a map $c$ and a chronological curve $m:\,]0,1]\to M$ of $M$ with $c(s)=\Ip{}(m(s))$ for all $s\in\,]0,1]$.
+\end{assertions}
+\end{definition}
+
+\noindent So $F_n\to F$ if and only if each point of $\overline F$ is the limit of a sequence $(x_n)$ with $x_n\in\overline{F_n}$ for all $n$, and each cluster point of such a sequence is in $\overline F$. And $F\leq_UG$ if one can go from $F$ to $G$ by losing events only, in a continuous way.
+
+\begin{theorem}[The completion]\label{thm:completion}\admitted{proved by hand, read by a second reader; not in Lean. The proof: campaign \texttt{T-abs-ideal-points} of \texttt{lean-causal}, Theorem 2.5}
+Let $M$, and the topology and the relations of $M^*$, be as in Definition \ref{def:completion}.
+\begin{assertions}
+\item $M^*$ is a topological spacetime with the push-up property, and $x\mapsto\Ip{}(x)$ is an isomorphism from $M$ onto a dense open set of $M^*$.
+\item We have $F\ll G$ in $M^*$ if and only if $G\subset\Ip{}(x)$ for some $x\in F$. If $F\leq G$, then $G\subset F$; the converse is false in general.
+\end{assertions}
+\end{theorem}
+
+\noindent\emph{The idea; the proof is not given here.} The closed sets of $M$ form a compact metrizable space, so $M^*$ is Hausdorff with a countable basis. By Proposition \ref{prop:indecomposable} (3), a path which enters $M$ stays there; so the relations can be composed, and gluing is the compactness of $[0,1]$. Openness and push-up come from a squeezing: a set which is between $F_n$ and $G_n$ tends to $F$ if both do. The converse in (2) fails because inclusion does not glue: a ladder is an example (Exercise \ref{ex:ladder}).
+
+\begin{illustration}[A wall]{One future with two pasts: the futures alone may have no causality.}\label{ex:barrier}\lean{Causal.IdealFuture.exists_common_of_causality, Causal.IdealPoints.Barrier.not_exists_causality}
+Take the segment $[-1,0]\times\{0\}$, which is time-like, away from $\Mink1$. The missing point $(0,0)$ is one ideal point $F=\{t>\abs x\}$, and there are events before it on each side of the wall. Suppose that the set of the indecomposable future sets has a topology with closed points, and a causality in which $F'\ll F''$ if and only if $F''\subset\Ip{}(x)$ for some $x\in F'$. Then $F$ is a limit of its past, by gluing. So there is an event $c$ after $(-\frac12,-\frac18)$ and after $(-\frac12,\frac18)$, and before $F$. But $c$ is at a time $t<0$, and until then no curve goes from one side to the other. This space is not globally hyperbolic.
+\end{illustration}
+
+\begin{illustration}[Penrose's boundary of Minkowski space]{Light-like hyperplanes are ideal points.}\label{ex:penrose}\lean{Causal.Flat.isOpen_halfPlus, Causal.Flat.Jplus_halfPlus_subset, Causal.Flat.frontier_halfPlus, Causal.Flat.lightHyperplane_injective}
+On $\Mink n$, $n\geq1$, for a unit vector $u$ of $\R^n$ and $s\in\R$, let
+$$P(u,s)=\{(t,x):\langle u,x\rangle-t<s\}.$$
+This open set contains its causal future, its boundary is a light-like hyperplane, and it determines $u$ and $s$. It is an ideal point, \enquote{at the beginning} of all the light rays of the hyperplane (Exercise \ref{ex:half-space}). These points form a product $\mathbb S^{n-1}\times\R$, the past part of Penrose's boundary. The whole space is another ideal point.
+\end{illustration}
+
+\begin{illustration}[Cuts]{Compact intervals make the order complete, as $\R$ is.}\label{ex:cuts}\lean{Causal.Causality.CausallyCompact.causallyCompleteOrder, Causal.halfPlane_not_causallyCompleteOrder, Causal.not_causallyCompleteOrder_imp_causallyCompact}
+Dedekind adds to $\mathbb Q$ one number for each cut. In a Hausdorff spacetime with compact intervals, there is nothing to add: if a maximal totally ordered set is cut into two non-empty parts, one before the other, the first one has a greatest element or the second one a least element. In the half-plane $\{x>0\}$ of $\Mink1$, the half-lines $t+x=1$, $t<1$, and $t-x=1$, $t>1$, form a maximal totally ordered set, and the point $(1,0)$ is missing. For a smooth metric, conditions of this kind are equivalent to global hyperbolicity \cite{Min2}. For topological spacetimes they are not: there is a counter-example, of infinite dimension. Another completion, by directed sets, is compared with the ideal points in \cite{GO}.
+\end{illustration}
+
+\noindent\textbf{Distances.} On a static spacetime $\R\times X$ (Definition \ref{def:static}), a future set, if it is neither empty nor the whole space, is the set of the points above the graph of a function on $X$. If the closed balls of $X$ are compact, the ideal points are given by the limits of the functions $x\mapsto s+d(x,c(s))$, $s\to-\infty$, where $c$ is a curve of $X$ of speed at most $1$, as in the construction of Busemann. For stationary spacetimes, see \cite{FHS2}.
+
+\subsection{Exercises}\label{sec:exo-completion}
+
+\begin{exercise}[Ideal points of the lines]\label{ex:line-ideal} Determine the indecomposable future sets and the ideal points, in the past, of the time-like line and of the light-like line.
+\end{exercise}
+
+\begin{exercise}[A half-space]\label{ex:half-space} With the notation of Example \ref{ex:penrose}, let $q_k=(-s,0)-k(1,u)$, $k\in\N$.
+\begin{assertions}
+\item Show that $P(u,s)$ is the union of the $\Ip{}(q_k)$.
+\item Show that it is an ideal point of $\Mink n$.
+\end{assertions}
+\end{exercise}
+
+\begin{exercise}[A ladder]\label{ex:ladder} Let $X$ be made of two half-lines $r_1$ and $r_2$, whose points of same abscissa $m=0,1,2,\dots$ are joined by an edge of length $1$. Let $b_i:X\to\R$ be equal to $-m$ at the point of $r_i$ of abscissa $m$, to $1-m$ on the other half-line, and affine on the edges.
+\begin{assertions}
+\item Show that the ideal points of $\R\times X$ are $\R\times X$ and the sets $F_i(c)=\{t>b_i+c\}$, $c\in\R$.
+\item Show that $F_2(1)\subset F_1(0)$, but that $F_1(0)\leq F_2(1)$ is false for the causality of Theorem \ref{thm:completion}.
+\end{assertions}
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:line-ideal} On the time-like line, the non-empty future sets are the $]a,+\infty[\,=\Ip{}(a)$ and $\R$. They are indecomposable, and $\R$ is the only ideal point: it is $-\infty$. On the light-like line, the relation $\ll$ is empty, and there is no non-empty future set. A point without chronological future cannot be seen in this way.
+
+\solution{ex:half-space} Let $\ell(t,x)=\langle u,x\rangle-t$. (1) We have $\ell(q_k)=s$. If $q\ll z$, then $\ell(z)<\ell(q)$. So $\Ip{}(q_k)\subset P(u,s)$. Let $z=(t,x)$ with $\ell(z)<s$. Then $z-q_k=(t+s+k,x+ku)$, and $\norm{x+ku}=k+\langle u,x\rangle+o(1)$ when $k\to\infty$. As $\langle u,x\rangle<t+s$, we have $q_k\ll z$ for $k$ large.
+
+(2) By (1), $F=P(u,s)$ is a future set. If $z_1,z_2\in F$, then $q_k\ll z_1$ and $q_k\ll z_2$ for $k$ large, and so does a point $y\gg q_k$ close to $q_k$, which is in $F$. So $F$ is directed, hence indecomposable (Proposition \ref{prop:indecomposable}). It is not some $\Ip{}(p)$, because it is invariant by the translations of vector $(1,u)$.
+
+\solution{ex:ladder} (1) An indecomposable future set is the future of a sequence $(t_n,x_n)$ with $(t_{n+1},x_{n+1})\ll(t_n,x_n)$: one takes a dense sequence and uses that $F$ is directed. So it is $\{t>f\}$, where $f(x)$ is the decreasing limit of $t_n+d(x,x_n)$. If $(x_n)$ has a bounded subsequence, either $t_n\to-\infty$ and $f=-\infty$, or $(t_n,x_n)$ converges, and $F$ is the future of its limit. Otherwise, let $m_n$ be the abscissa of $x_n$, and $s_n\in[0,1]$ its distance to $r_1$ on its edge, or $0$ or $1$ if it is on $r_1$ or $r_2$. For $n$ large, $t_n+d(x,x_n)$ is $e_n+s_n-m$ at the point $x$ of $r_1$ of abscissa $m$, and $e_n+1-s_n-m$ at that of $r_2$, with $e_n=t_n+m_n$. If $e_n\to-\infty$, then
+$f=-\infty$. If not, $e_n$ and $s_n$ converge. To go from an edge to another one costs $\min(s_n+s_{n+1},2-s_n-s_{n+1})$ more than $m_{n+1}-m_n$, and the sum of these costs is finite. So $s_n$ tends to $0$ or to $1$, and $f=b_1+c$ or $f=b_2+c$. These sets are obtained, along $r_1$ and $r_2$, and they are not futures of points, as $b_i$ has no minimum.
+
+(2) We have $b_1\leq b_2+1$. On a path from $F_1(0)$ to $F_2(1)$ along which the sets decrease, all the sets contain $F_2(1)$, which is in no $\Jp{}(x)$, and are contained in $F_1(0)$. So they are sets $F_i(c)$. As $b_1-b_2$ is not constant, the $F_1(c)$ on one side and the $F_2(c)$ on the other side form two closed sets of $M^*\wo\{M\}$, where $M=\R\times X$. A path does not go from one to the other.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:completion}}
+
+\begin{forauthor} This page is not part of the notes.
+\begin{itemize}
+\item \emph{What is not in Lean.} Theorem \ref{thm:completion} is proved by hand and read by a second reader: the proof is in the file \texttt{NOTES.md} of the campaign \texttt{T-abs-ideal-points} (Theorem 2.5).
+\item \emph{What stays open.} A completion with a causality on every open set, by pairs formed of a past and a future, if $M$ is not globally hyperbolic.
+\end{itemize}
+\end{forauthor}
