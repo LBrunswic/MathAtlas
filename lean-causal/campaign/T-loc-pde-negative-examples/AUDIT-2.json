@@ -1,0 +1,48 @@
+{
+ "target": "T-loc-pde-negative-examples",
+ "auditor_round": 2,
+ "verdict": "minor",
+ "labels": [
+  {"label": "(no ledger label) items 1 to 4", "faithful": true, "marked_correctly": true,
+   "notes": "No statement changed since AUDIT-1. The six files were compared line by line with the text read in round 1: the only differences are the imports, the SCOPE and the proof of exists_opens_lt in Criterion.lean, and the docstring of velocityEquation_boost. The Lean is clean; the findings below are about the prose which goes with it."}
+ ],
+ "closed_from_audit_1": [
+  "1: the sentence of REPORT.json now says « along which the time increases »",
+  "2: exists_opens_lt is proved from IncAt.exists_nhds_lt; import and SCOPE adapted",
+  "4: docstring of velocityEquation_boost"
+ ],
+ "left_open": ["3 (optional): not_determinedByPast_of_nhds stays in Criterion.lean"],
+ "build": {"ok": true, "sorry": 0, "axioms": "standard (AUDIT-1, not run again)",
+  "notes": "No lake build, on request. lake env lean -DwarningAsError=true on the new Criterion.lean, the only file with a changed proof: exit 0, no output. The full build and the axioms in the final place are those of the master's gate."},
+ "moves": {
+  "DominatingConverse (both files)": "same text as the scaffold version read in round 1, but for the import and one module name",
+  "mfderiv_subtype_val_apply": "same statement and proof, same namespace Causal; Normed.lean imports Cone/Pullback.lean",
+  "module names": "no moved file names a scaffold module"
+ },
+ "course": {
+  "gate": "tools/lecture.py check lectures/ett passes; it does not read the \\lean of a remark, so the three names of 14-ode.tex were checked by hand",
+  "thm:bridge-converse": "right, and it is dominates_iff_uniqueAcross; the definition of the course excludes full fibres, as hreg does. One imprecise sentence in the proof.",
+  "ex:waves-slowest": "right. Checked: a null form positive on any half-line exists for n >= 1; the segment from dt to q leaves the dual of the light cone at a null form; the Lean has the past half, for every C^k, 2 <= k <= infinity.",
+  "ex:incompressible": "right",
+  "ex:burgers": "right; one ambiguous reference",
+  "ex:transport-continuous": "right: the compactness argument, the two curves t|t| and 0, and the constants for n = 1",
+  "14-ode.tex, remark": "right, and it is what the three Lean names say"
+ },
+ "findings": [
+  {"severity": "minor", "where": "lectures/ett/16-dominating.tex, notes for the author, « What is in Lean »",
+   "what": "The list omits the example on the wave equation, of which one part is not in Lean. « The whole was read by a second reader (audit/dominating.json) » is no longer true: that file is older than the five new texts.",
+   "fix": "Replace « the examples on fluids, on Burgers' equation and on transport; » by « the examples on fluids, on Burgers' equation and on transport; Example \\ref{ex:waves-slowest}, except that the light cones dominate for $n\\geq2$; ». Replace the last sentence by « The whole was read by a second reader (\\texttt{audit/dominating.json}; for Theorem \\ref{thm:bridge-converse} and the examples on fluids, Burgers' equation, waves and transport, the file \\texttt{AUDIT-2.json} of the target \\texttt{T-loc-pde-negative-examples}). »"},
+  {"severity": "minor", "where": "lectures/ett/16-dominating.tex, proof of thm:bridge-converse",
+   "what": "« $\\varphi$ increases strictly along the causal curves in $N$ which are not constant »: a causal curve may wait at a point and is then not constant, and phi is constant on that interval. Only the values at different points are strictly ordered.",
+   "fix": "« So $\\varphi(x)<\\varphi(y)$ if a causal curve in $N$ goes from $x$ to $y\\neq x$. »"},
+  {"severity": "minor", "where": "lectures/ett/16-dominating.tex, last sentence of ex:burgers",
+   "what": "« The same holds » can be read as including (a), which is not claimed for the entropy solutions.",
+   "fix": "« The assertions (b) and (c) also hold for the bounded entropy solutions of Kru\\v zkov \\cite{Kru}, if \\enquote{equal on a neighbourhood} is read modulo null sets. »"},
+  {"severity": "minor", "where": "lectures/ett/16-dominating.tex, after the proof of thm:bridge-converse",
+   "what": "« Which hypersurfaces can stop a solution? » does not say what is meant: across which hypersurfaces is a solution unique.",
+   "fix": "« Across which hypersurfaces is a solution unique? This is analysis. »"},
+  {"severity": "minor", "where": "lean-causal/README.md, row Causal.Model.PdeNegative",
+   "what": "« no cone field dominates the potential of Maxwell » is false for a full cone field, which ClosedConeField allows.",
+   "fix": "« no closed cone field with a regular fibre dominates the potential of Maxwell »"}
+ ]
+}

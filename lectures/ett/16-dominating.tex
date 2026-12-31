@@ -25,10 +25,30 @@ One would like to define domination in another way: take \emph{the} causality of
 On $\R^2$, with coordinates $(t,x)$, let $\mathrm{Sol}(U)$ be the set of the locally constant functions $U\to\R$: this is the equation $du=0$. Let $e_1=(1,0)$ and $e_2=(1,1)$, and let $\mathscr C_i$ be the causality of the constant cone field $\{\lambda e_i:\lambda>0\}$, with $\ll$ empty: a signal goes in the direction $e_i$. \emph{Both dominate the equation}: if $U$ is a convex open set and $v=u$ near one point of $U$, then $v=u$ on $U$, and $U$ contains points $p-\varepsilon e_i$ and $p+\varepsilon e_i$. Both are causally arc-connected, and $t$ increases strictly along both. A causality which is slower than both has $x\leq_Uy$ only if $x=y$. It does not dominate: nothing is before $p$, so Definition \ref{def:determined} would give $v=u$ near $p$ for all solutions $u$ and $v$. So there is no slowest dominating causality, even among those which are causally arc-connected and along which $t$ increases strictly.
 \end{illustration}
 
-This equation is overdetermined. On $\R$, the same equation has a slowest dominating causality among those which are causally arc-connected and along which $t$ increases strictly. So the slowest causality is not a tool that one can count on, and Definition \ref{def:dominating} does not need it. Some equations are dominated by nothing useful:
+This equation is overdetermined. On $\R$, the same equation has a slowest dominating causality among those which are causally arc-connected and along which $t$ increases strictly. So the slowest causality is not a tool that one can count on, and Definition \ref{def:dominating} does not need it. For some equations, no causality along which time increases dominates:
 
 \begin{illustration}[Heat again]{No causality along which time increases dominates the equation of heat.}\label{ex:heat-dominated}\lean{Causal.not_dominates_heat_zero, Causal.not_dominates_heat, Causal.exists_tychonoff}
 Let $\mathscr C$ be a causality on $\R^2$ such that $y\leq_Up$ and $y\neq p$ imply $t(y)<t(p)$; Galileo's one, for instance. Let $h$ be a solution of $\partial_th=\partial_x^2h$ of class $C^\infty$, with $h=0$ for $t\leq0$ and $h(t,0)=e^{-1/t^2}$ for $t>0$ \cite{Tyc}. Let $p=(0,0)$, and let $U$ be any open set which contains $p$. If $y\leq_Up$ and $y\neq p$, then $h=0$ near $y$. But $h$ is not zero near $p$. So $\mathscr C$ does not dominate the equation at the solution $0$, nor at any other solution of class $C^\infty$, since the equation is linear. In Example \ref{ex:heat}, the signal came from infinity. Here we see what this means near one event: it comes from nowhere in the past.
+\end{illustration}
+
+\begin{illustration}[Incompressible fluids]{The pressure acts at once: no causality along which time increases dominates the equations of Euler and of Navier--Stokes.}\label{ex:incompressible}\lean{Causal.PdeNegative.not_dominates_euler, Causal.PdeNegative.not_dominates_navierStokes, Causal.PdeNegative.NavierStokesAt.boost, Causal.PdeNegative.not_determined_velocity_of_cone}
+Let $n\geq1$ and $\nu\geq0$. On $\R\times\R^n$, let $\mathrm{Sol}(U)$ be the set of the maps $u:U\to\R^n$ of class $C^\infty$ such that each point of $U$ has a neighbourhood on which there is a function $q$ of class $C^\infty$, the pressure, with
+$$\partial_tu+(u\cdot\nabla)u+\nabla q=\nu\Delta u,\qquad\operatorname{div}u=0.$$
+For $\nu=0$ this is the equation of Euler. Let $\mathscr C$ be a causality such that $y\leq_Up$ and $y\neq p$ imply $t(y)<t(p)$. Let $u\in\mathrm{Sol}(\R\times\R^n)$, $e\in\R^n\wo\{0\}$, and $b(t)=e^{-1/t}$ for $t>0$, $b(t)=0$ for $t\leq0$. We look at the fluid from a frame which moves along $b(t)e$:
+$$v(t,x)=u(t,x-b(t)e)+b'(t)e.$$
+This is a solution: its pressure is $q(t,x-b(t)e)-b''(t)\,e\cdot x$, and the new term balances the acceleration of the frame. Let $p=(0,0)$. If $y\leq_Up$ and $y\neq p$, then $t(y)<0$, and $v=u$ near $y$. But $v$ is not equal to $u$ near $p$: otherwise $\abs{b'(t)}\leq K\abs{b(t)}$ for $t$ near $0$, with a Lipschitz constant $K$ of $u$ near $p$, and $b=0$ near $0$ by Grönwall's lemma. So $\mathscr C$ dominates at no solution. For $u=0$, we have $v=b'(t)e$: the whole space begins to move at the same time.
+\end{illustration}
+
+\begin{illustration}[Burgers' equation, with shocks]{The curves of a solution may be enough among the solutions of class $C^1$, and not among those which have shocks.}\label{ex:burgers}\lean{Causal.PdeNegative.rayCausality_dominates_burgers, Causal.PdeNegative.shock_isSolution, Causal.PdeNegative.rayCausality_not_determinedByPast_shock, Causal.PdeNegative.not_determinedByPast_shock_of_cone, Causal.PdeNegative.rayCausality_not_determinedByPastAE_entropy, Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone}
+On $\R^2$, let us consider the equation $\partial_tu+\partial_x(u^2/2)=0$ at the solution $u=0$. A signal of this solution does not move: its causality is the causality $\mathscr C_1$ of Example \ref{ex:no-slowest}, with the half-line of $(1,0)$.
+
+(a) \emph{Among the solutions of class $C^1$, $\mathscr C_1$ dominates at $0$.} Such a solution $v$ satisfies $\partial_tv=-(\partial_xv)\,v$ on each vertical line. So if $v=0$ near one point of a small vertical segment, then $v=0$ near the whole segment.
+
+(b) \emph{With shocks, it does not.} We also allow the maps which, near some points, are equal to a solution $l$ of class $C^1$ for $x\leq s(t)$, and to another one $r$ for $x>s(t)$, where $s$ is of class $C^1$, and $s'=(l+r)/2$ and $l>r$ on the curve $x=s(t)$. Let $a>0$, and let $v=2a$ for $x\leq at$, $v=0$ for $x>at$: this is a shock of speed $a$. Let $p=(0,0)$. The points before $p$ for $\mathscr C_1$ are the $(t,0)$ with $t<0$, and $v=0$ near them. But $v$ is not $0$ near $p$. So $0$ is not determined by the past.
+
+(c) \emph{A larger cone does not help.} Let $C$ be a closed cone field with $dt>0$ on $C(p)$. As $C$ is closed, there is $a>0$ with $dx(z)<a\,dt(z)$ for all $z\in C(p)$. So $at-x$ increases along the causal curves of $C$ near $p$, and the shock of speed $a$ is $0$ near each point which is just before $p$. If the values of the solutions are asked to be in a fixed interval, the speeds of the shocks are bounded, and this argument stops.
+
+The assertions (b) and (c) also hold for the bounded entropy solutions of Kru\v zkov \cite{Kru}, if \enquote{equal on a neighbourhood} is read modulo null sets.
 \end{illustration}
 
 \subsection{From hypersurfaces to order}\label{sec:bridge}
@@ -82,6 +102,22 @@ For $y\in U$ and $z\in C(y)$, $d\varphi(z)\geq\frac1{4s}\,l(z)>0$.
 
 \emph{4. The first bad point.} Let $G$ be the set of the $y\in U$ which are not good, with $l(y)\geq-s$ and $q(y)\leq r/2$. It is compact, and contains $p$, where $\varphi(p)=-1$. Let $b\in G$ be a point where $\varphi$ is the smallest on $G$. If $b\notin\mathcal N$, then $\varphi(b)=\frac1{4s}l(b)\geq-\frac14$, which is false. So $b\in\mathcal N$. As $b\notin Z$, we have $l(b)>-s$; as $b\notin H$, we have $q(b)<r/2$. So $b$ has a neighbourhood $V$ in which all the points which are not good are in $G$. In $V$, the points where $\varphi<\varphi(b)$ are good. By Definition \ref{def:unique-across} (1), $b$ is good: a contradiction.
 \end{proof}
+
+\begin{structural}
+\begin{theorem}[The bridge is an equivalence]\label{thm:bridge-converse}\lean{Causal.dominates_iff_uniqueAcross, Causal.uniqueAcross_of_dominates, Causal.IncAt.exists_nhds_lt}
+Let $C$ be a closed cone field on $M$ with no empty fibre, $\Omega\subset C$ an open cone field, which may be empty, and $u\in\mathrm{Sol}(M)$. The causality of $\Omega\subset C$ dominates the equation at $u$ if and only if $u$ is unique across the hypersurfaces of $C$.
+\end{theorem}
+\end{structural}
+\begin{proof} One direction is Theorem \ref{thm:bridge}. For the other one, let $V$, $p$, $v$ and $\varphi$ be as in Definition \ref{def:unique-across}, with $v=u$ on $\{\varphi<\varphi(p)\}$. As $C$ is closed and $d\varphi_p>0$ on $C(p)$, there are, in a chart, a neighbourhood $N\subset V$ of $p$ and $c>0$ such that $d\varphi(z)\geq c\abs z$ for all $z\in C$ over $N$. So $\varphi(x)<\varphi(y)$ if a causal curve in $N$ goes from $x$ to $y\neq x$. Let $U\subset N$ be given by Definition \ref{def:determined}. If $y\leq_Up$ and $y\neq p$, then $\varphi(y)<\varphi(p)$, so $v=u$ near $y$. Hence $v=u$ near $p$. The second assertion is the same, with the future.
+\end{proof}
+
+So a question of uniqueness has two halves. Across which hypersurfaces is a solution unique? This is analysis. Which cones have only such hypersurfaces, and what do they determine? This is order.
+
+\begin{illustration}[The wave equation]{A causality of cones which dominates the wave equation, and along which time increases, contains the light cones.}\label{ex:waves-slowest}\lean{Causal.waveEquation_not_dominates, Causal.rayCausality_not_dominates_waveEquation_euclidean, Causal.slopeClosed_subset_of_determinedByPast_waveEquation, Causal.lightCone_leNested_of_dominates, Causal.dominates_waveEquation_real_iff}
+Let $\partial_t^2u=\Delta u$ on $\R\times\R^n$, $n\geq1$, with $u$ of class $C^2$. Let $\sigma=a\,dt+\langle b,dx\rangle$ with $a^2=\abs b^2$, and $f:\R\to\R$ of class $C^\infty$, zero on $]-\infty,\sigma(p)]$ and positive after. Then $f(\sigma)$ is a solution. If $\sigma>0$ on $C(p)$, then $u+f(\sigma)$ is equal to $u$ for $\sigma<\sigma(p)$, and not near $p$. By Theorem \ref{thm:bridge-converse}, the causality of $C$ dominates the equation at no solution. So no half-line dominates it: some $\sigma$ of this form is positive on it.
+
+Assume now that $dt>0$ on $C$, and that some $z$ of the light cone is not in $C(p)$. There is a linear form $q$ with $q>0$ on $C(p)$ and $q(z)<0$. The segment from $dt$ to $q$ contains a form $\sigma$ as above, and $\sigma>0$ on $C(p)$. So \emph{if the causality of $C$ dominates the equation at one solution, $C$ contains the light cones}. On $\R\times\R$ the converse is true: the light cones dominate, by d'Alembert's formula and Theorem \ref{thm:bridge}. For $n\geq2$ they dominate by Example \ref{ex:energy-cones} (b), which is not in Lean.
+\end{illustration}
 
 \subsection{The energy current}\label{sec:energy}
 
@@ -139,6 +175,16 @@ The same computation gives the theorem which was only quoted in Chapter~\ref{ch:
 $$e_0a-\sum_ie_ib_i=\cdots,\qquad e_0b_i-e_ia=\cdots,\qquad e_0z=a,$$
 where the dots are affine functions of $(a,b,z)$ with coefficients of class $C^\infty$. It is symmetric, and its energy current is $(a^2+\abs b^2+z^2)\,e_0-2a\sum_ib_ie_i$. It is in $C_g$ if $(a,b,z)\neq0$. If $v=u$ on an open set, then $(a,b,z)$ is the same for both. So we conclude as in the proof of Theorem \ref{thm:energy}.
 \end{proof}
+
+The criterion asks for coefficients of class $C^1$. For an equation of transport, its curves are enough, even if they are not unique.
+
+\begin{illustration}[Transport with a continuous velocity]{A causality may dominate an equation though its curves are not unique.}\label{ex:transport-continuous}\lean{Causal.dominatesEquation_halfLine_annihilated, Causal.mem_annihilated_halfLine_iff, Causal.ConePair.dominatesEquation_invariants, Causal.TransportContinuous.Plane.two_arrive, Causal.TransportContinuous.Plane.two_leave, Causal.TransportContinuous.Plane.isSolution_y, Causal.TransportContinuous.Line.eq_of_annihilated}
+Let $M$ be an open set of $\R\times\R^n$, let $g:M\to\R^n$ be continuous, and let $\mathrm{Sol}(U)$ be the set of the functions $u:U\to\R$ of class $C^1$ such that $\partial_tu+g\cdot\nabla_xu=0$. If $g$ is not of class $C^1$, Theorem \ref{thm:energy} does not apply. But \emph{the causality of the half-lines of $(1,g)$, with $\ll$ empty, dominates the equation}. Indeed, a solution of the equation is constant along each solution of $x'=g(t,x)$. Let $u\in\mathrm{Sol}(M)$ and $v\in\mathrm{Sol}(U)$, with $v=u$ near each $y\neq p$ such that $y\leq_Up$, and assume that there are points $q_k\to p$ with $v(q_k)\neq u(q_k)$. By Peano's theorem, a solution $\xi_k$ of $x'=g(t,x)$ ends at $q_k$. As $g$ is bounded near $p$, there is $s>0$ such that, for $k$ large, $\xi_k$ can be chosen on an interval which begins at the time $t(p)-s$, with its graph in a fixed compact subset of $U$. By Ascoli's theorem, a subsequence converges to a solution of $x'=g(t,x)$, which goes from an event $y\neq p$ to $p$ in $U$. We have $v=u$ near $y$, so at the first event of $\xi_k$ for infinitely many $k$, hence at $q_k$: a contradiction. The future is similar.
+
+The same argument shows that the causality of every closed cone field $C$ on $M$ with no empty fibre dominates the equation \enquote{$u$ is constant along the causal curves of $C$}, where nothing else is asked of $u$, not even continuity.
+
+For $n=2$ and $g(t,x,y)=(2\sqrt{\abs x},0)$, the two curves $(0,0)$ and $(t\abs t,0)$ arrive at the event $(0,0,0)$ from two different events, and leave it towards two different events. The function $u=y$ is a solution. For $n=1$ and $g(t,x)=2\sqrt{\abs x}$, the solutions on $\R^2$ are the constants: the axis $\{x=0\}$ is a curve, and another curve joins each event to it.
+\end{illustration}
 
 \begin{proposition}[Several unknowns]\label{prop:several}\admitted{proved here; not in Lean}
 Let $W=W_1\oplus W_2$ be an orthogonal sum, with $W_1$ and $W_2$ different from $\{0\}$, such that each $S_{x,z}(\sigma)$ sends $W_1$ into $W_1$ and $W_2$ into $W_2$. Let $u\in\mathrm{Sol}(M)$. If a closed cone field $C$ satisfies \eqref{eq:energy-causal} for the $w\in W_1\wo\{0\}$ and for the $w\in W_2\wo\{0\}$, it satisfies it for all $w\in W\wo\{0\}$.
@@ -229,7 +275,7 @@ On a slab, if \eqref{eq:speed-bound} holds for all the states of $G$, we can tak
 \begin{itemize}
 \item \emph{The definition.} You had proposed: a causality for which all the causal curves of the causality of the equation are causal. You agreed to define it from the equation, because of Example \ref{ex:no-slowest}. Among all the causalities, there is usually no slowest dominating one, because the opposite of a dominating one dominates. Consider a class which fixes the direction of time, for instance the causalities along which a given function increases strictly. If there is a slowest dominating causality in this class, and if it is causally arc-connected, a causality of the class is dominating if and only if it is faster than it, and your definition is the same.
 \item \emph{What is new here.} To our knowledge, the form of Theorem \ref{thm:bridge}, with a cone field which is only closed; no search of the literature has been made. The energy estimate is classical. Theorem \ref{thm:linear-waves} is now proved, and no longer quoted.
-\item \emph{What is in Lean.} Everything on domination, with the solution of Tychonoff; Theorem \ref{thm:bridge}; Lemma \ref{lem:energy}; Theorem \ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, and (3) from the domination; Example \ref{ex:too-fast}. By hand: Theorem \ref{thm:energy} and what follows from it. The whole was read by a second reader (\texttt{audit/dominating.json}).
+\item \emph{What is in Lean.} Everything on domination, with the solution of Tychonoff; Theorems \ref{thm:bridge} and \ref{thm:bridge-converse}; the examples on fluids, on Burgers' equation and on transport; Example \ref{ex:waves-slowest}, except that the light cones dominate for $n\geq2$; Lemma \ref{lem:energy}; Theorem \ref{thm:slab} (1) and (2), with the theorem of Hopf and Rinow for Riemannian manifolds, and (3) from the domination; Example \ref{ex:too-fast}. By hand: Theorem \ref{thm:energy} and what follows from it. The whole was read by a second reader (\texttt{audit/dominating.json}; for Theorem \ref{thm:bridge-converse} and the examples on fluids, Burgers' equation, waves and transport, the file \texttt{AUDIT-2.json} of the target \texttt{T-loc-pde-negative-examples}).
 \item \emph{What would come next:} equations on metrics, where all this has to be done after a choice of coordinates.
 \end{itemize}
 \end{forauthor}

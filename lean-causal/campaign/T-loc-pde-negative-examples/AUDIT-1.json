@@ -1,0 +1,76 @@
+{
+ "target": "T-loc-pde-negative-examples",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(no ledger label) item 1: Euler, Navier-Stokes",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Derived by hand: for v = u(t,x-be)+b'e, d_t v + v.grad v = (u_t + u.grad u)(shifted) + b''e, so the pressure is q(shifted) - b'' e.x, as in the Lean; the Laplacian and the divergence do not change. Pressure with +grad q on the left, viscosity nu Lap u on the right, every real nu, u and q C^infinity, a pressure near each point: a sheaf. Past and future, one point p and one open N, every solution, n >= 1. Gronwall is applied to b on the vertical line of p, with a local Lipschitz constant of u and b(t(p)) = 0. Instances: Galileo's causality, slopePair, u = 0."
+  },
+  {
+   "label": "(no ledger label) item 2: the potential of Maxwell",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "curvature(v,w) = D_v A(w) - D_w A(v) = extDeriv. fieldDivergence is the divergence for the signature (-,+,...,+), equal to -d*F. One regular fibre is enough. Empty fibre: the statement is right; then nothing but p is before or after p in a small N, and `determined' would make all the solutions equal near p. A full fibre is excluded by the regularity, as it must be."
+  },
+  {
+   "label": "(no ledger label) item 3: Burgers, C^1 and shocks",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Rankine-Hugoniot s'(l-r) = l^2/2 - r^2/2, Lax r < l, left value on the curve; a condition on the germ, so it is local and it glues (localEquation). Shock 2a/0 of speed a. C^1 domination at u = 0 by d_t v = -(d_x v) v on vertical lines, past and future. For the cone fields: C(p) with dt > 0 is closed with 0, so its speeds are bounded, and a faster shock is 0 near the past of p."
+  },
+  {
+   "label": "(no ledger label) item 3: Burgers, entropy solutions",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Kruzkov's inequality has the right signs, every real k, test functions >= 0, C^infinity with compact support. Checked by hand: the integral is (Q - aA) I, equal to k(2a-k) I for 0 < k < 2a and to 0 otherwise. DeterminedByPastAE is the definition for the separated presheaf Sol(U)/a.e.: proved in a probe (deleted) that, for y in U, `v = u eventually for nhds y meet ae mu' iff there is an open W with y in W, W <= U, and v = u a.e. for mu restricted to W. The members are locally bounded; the shock is bounded, so the negative theorem also holds for the globally bounded ones."
+  },
+  {
+   "label": "(no ledger label) item 4: the horizontal half-line and d_t u = 0",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "The negation is proved for the past, for the future and for domination, at every solution. The finding is right."
+  },
+  {
+   "label": "(no ledger label) item 4: heat with the horizontal half-line",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Not attempted, disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Each of the six modules built alone; lake env lean -DwarningAsError=true on each file: exit 0, no output. The 75 names of the REPORT exist. collectAxioms on every non-internal constant of the namespace Causal.PdeNegative (170): propext, Classical.choice, Quot.sound at most."
+ },
+ "scope": "git status: nothing of this target outside its files. The other new files (DominatingConverse, DominatingInvariants, TransportContinuous, lean-lorentz/.../Dominating) and the change of programme/roadmap.toml are not in this dispatch; who wrote them was not checked.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "campaign/T-loc-pde-negative-examples/REPORT.json, item 3 (C^1 but for shocks), findings, last sentence",
+   "what": "`The equation ... without a fixed interval has no dominating cone field for the past' drops the condition of the first sentence, and is false as it is written: a ClosedConeField may have full fibres, and then the past of p contains punctured neighbourhoods, so u = 0 is determined modulo null sets. The Lean has `dt > 0 on the cone at one point', and is right.",
+   "fix": "« ... has no closed cone field along which the time increases which determines u = 0 by the past ». Do not pass the unqualified sentence to the author."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/PdeNegative/Criterion.lean:59",
+   "what": "exists_opens_lt is the case of a linear form of IncAt.exists_nhds_lt (DominatingConverse.lean:68), proved again by another way.",
+   "fix": "After DominatingConverse graduates: import Causal.Cone.DominatingConverse in place of Causal.Cone.Step.Strict, keep the statement, and replace the proof by: have hinc : IncAt P.causal (l : V -> R) p := fun v hv => by { have h := hl v hv; unfold dAt; rw [mfderiv_eq_fderiv, l.fderiv]; exact h }; obtain <N, hN, h> := hinc.exists_nhds_lt l.contDiff.contMDiff.contMDiffAt; obtain <O, hON, hO, hp> := mem_nhds_iff.1 hN; exact <<O, hO>, hp, fun x y hxy => h x y (ConeLe.mono hxy Subset.rfl hON)>. Compiled in a probe. Adapt the SCOPE of Criterion.lean: the statement on a manifold is IncAt.exists_nhds_lt."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/PdeNegative/Criterion.lean:44",
+   "what": "not_determinedByPast_of_nhds is layer 1 (no model), and contains Causal.Causality.not_determinedByPast_of_eventuallyEq (Causal/Dominating.lean), which is its case N = top.",
+   "fix": "Optional: move it to Causal/Dominating.lean, and prove the old one by `not_determinedByPast_of_nhds hv ⊤ trivial h hp' (compiled in a probe). It is not a duplicate of not_determinedByPast_of_eq_of_lt, which is for cone fields and one function phi; both stay."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/PdeNegative/Fluid.lean:320",
+   "what": "The docstring of velocityEquation_boost says that the velocity is of class C^infinity; the theorem says only that the change of frame gives a solution.",
+   "fix": "« The change of frame takes a velocity to a velocity. »"
+  }
+ ]
+}

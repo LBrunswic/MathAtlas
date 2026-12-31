@@ -677,6 +677,17 @@ import Causal.DominatingSlab.Normed
 import Causal.DominatingSlab.Riemannian
 import Causal.DominatingSlab
 import Causal.Model.DominatingSlab
+import Causal.Cone.DominatingConverse
+import Causal.Model.DominatingConverse
+import Causal.Cone.DominatingInvariants
+import Causal.TransportContinuous
+import Causal.Model.TransportContinuous
+import Causal.Model.PdeNegative.Criterion
+import Causal.Model.PdeNegative.Fluid
+import Causal.Model.PdeNegative.Potential
+import Causal.Model.PdeNegative.Burgers
+import Causal.Model.PdeNegative.BurgersEntropy
+import Causal.Model.PdeNegative.Horizontal
 import Causal.Ode.Basic
 import Causal.Ode.Solutions
 import Causal.Ode.Events

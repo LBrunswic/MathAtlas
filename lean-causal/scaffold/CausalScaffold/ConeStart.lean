@@ -168,7 +168,7 @@ theorem lightlikePair_not_startLt {U : Opens ℝ} {x y : ℝ} : ¬ lightlikePair
 
 /-- **The half line**: on `ℝ`, the cone `v > 0` at the points `x ≥ 0` and the empty cone at `x < 0`; the open cone is
 `v > 0` at `x > 0`. -/
-def halfLinePair : ConePair ℝ ℝ where
+def positiveHalfLinePair : ConePair ℝ ℝ where
   timelike :=
     { carrier := {p | 0 < p.1 ∧ (p.2 : ℝ) ∈ Ioi (0 : ℝ)}
       isCone := fun _ ↦ ⟨fun _ _ hk hv ↦ ⟨hv.1, isCone_Ioi.smul hk hv.2⟩, fun _ _ hv hw ↦ ⟨hv.1, isCone_Ioi.add hv.2 hw.2⟩⟩
@@ -197,17 +197,17 @@ def halfLinePair : ConePair ℝ ℝ where
   subset := fun _ h ↦ ⟨h.1.le, h.2⟩
 
 /-- `0 ≪ 1`: the curve `t ↦ t` is timelike except at `0`. -/
-theorem halfLine_startLt : halfLinePair.startPrecausality.lt ⊤ 0 1 := by
+theorem halfLine_startLt : positiveHalfLinePair.startPrecausality.lt ⊤ 0 1 := by
   have h1 : (1 : ℝ) ∈ Ioi (0 : ℝ) := mem_Ioi.2 one_pos
   have hv : ∀ t : ℝ, vel ℝ (fun t : ℝ ↦ t) t = ⟨t, (1 : ℝ)⟩ := fun t ↦ vel_eq_of_hasDerivAt (hasDerivAt_id t)
   have hc : ∀ t : ℝ, ContMDiffAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) 1 (fun t : ℝ ↦ t) t := fun t ↦ contMDiffAt_id
-  have h2 : IsTimeArc halfLinePair.causal.withZero ((⊤ : Opens ℝ) : Set ℝ) (fun t : ℝ ↦ t) 0 1 :=
+  have h2 : IsTimeArc positiveHalfLinePair.causal.withZero ((⊤ : Opens ℝ) : Set ℝ) (fun t : ℝ ↦ t) 0 1 :=
     ⟨one_pos, fun _ _ ↦ trivial, fun t _ ↦ hc t, fun t ht ↦ by rw [hv]; exact Or.inl ⟨ht.1, h1⟩⟩
   exact .single ⟨fun t ↦ t, 0, 1, ⟨one_pos, h2.isLipCurve, fun c hc' ↦
     ⟨hc'.2, fun _ _ ↦ trivial, fun t _ ↦ hc t, fun t ht ↦ by rw [hv]; exact ⟨hc'.1.trans_le ht.1, h1⟩⟩⟩, rfl, rfl⟩
 
 /-- No causal curve of the half line goes from `x < 0` to `1`. -/
-theorem halfLine_not_le {x : ℝ} (hx : x < 0) : ¬ halfLinePair.causality.le ⊤ x 1 := by
+theorem halfLine_not_le {x : ℝ} (hx : x < 0) : ¬ positiveHalfLinePair.causality.le ⊤ x 1 := by
   rintro ⟨γ, a, b, hγ, rfl, h1⟩
   set m : ℝ → ℝ := fun t ↦ min (γ t) 0 with hm
   have hd : ∀ᵐ t : ℝ, t ∈ Ioo a b → deriv m t = 0 := by
@@ -245,9 +245,9 @@ theorem halfLine_not_le {x : ℝ} (hx : x < 0) : ¬ halfLinePair.causality.le �
 
 /-- **The chronological pasts need not be open**: on the half line, `0 ≪ 1` and no `x < 0` is in the past of
 `1`. So it is not a causality for every cone pair. -/
-theorem halfLine_not_isOpen_start_left : ¬ IsOpen {x : ℝ | halfLinePair.startPrecausality.lt ⊤ x 1} := by
+theorem halfLine_not_isOpen_start_left : ¬ IsOpen {x : ℝ | positiveHalfLinePair.startPrecausality.lt ⊤ x 1} := by
   intro h
-  have h0 : {x : ℝ | halfLinePair.startPrecausality.lt ⊤ x 1} ∈ 𝓝[<] (0 : ℝ) :=
+  have h0 : {x : ℝ | positiveHalfLinePair.startPrecausality.lt ⊤ x 1} ∈ 𝓝[<] (0 : ℝ) :=
     nhdsWithin_le_nhds (h.mem_nhds halfLine_startLt)
   obtain ⟨x, hx, hx0⟩ := Filter.nonempty_of_mem (inter_mem h0 self_mem_nhdsWithin)
   exact halfLine_not_le hx0 (ConePair.le_of_startLt hx)

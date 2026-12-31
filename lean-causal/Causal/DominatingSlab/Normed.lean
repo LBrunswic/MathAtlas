@@ -81,20 +81,6 @@ variable {E}
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem mem_slabOpens {N : Type*} [TopologicalSpace N] {I : Opens ℝ} {p : ℝ × N} : p ∈ slabOpens N I ↔ p.1 ∈ I := ⟨fun h => h.1, fun h => ⟨h, trivial⟩⟩
 
-/-- On an open set of a normed space, the inclusion does not change the tangent vectors. -/
-theorem mfderiv_subtype_val_apply {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] (W : Opens V) (p : W) (z : V) :
-    (mfderiv 𝓘(ℝ, V) 𝓘(ℝ, V) (Subtype.val : W → V) p z : V) = z := by
-  have hd := (contMDiff_subtype_val (I := 𝓘(ℝ, V)) (n := 1) (U := W)).mdifferentiable one_ne_zero p
-  rw [mfderiv, if_pos hd]
-  have h1 : writtenInExtChartAt 𝓘(ℝ, V) 𝓘(ℝ, V) p (Subtype.val : W → V) =ᶠ[𝓝 (extChartAt 𝓘(ℝ, V) p p)] id := by
-    have h2 : (extChartAt 𝓘(ℝ, V) p).target ∈ 𝓝 (extChartAt 𝓘(ℝ, V) p p) := extChartAt_target_mem_nhds p
-    filter_upwards [h2] with q hq
-    have h3 := (extChartAt 𝓘(ℝ, V) p).right_inv hq
-    exact h3
-  have h4 : range 𝓘(ℝ, V) = univ := by simp
-  rw [h4, fderivWithin_univ, h1.fderiv_eq, fderiv_id]
-  rfl
-
 theorem mfderiv_fst_slabOpens {I : Opens ℝ} (p : slabOpens E I) (z : ℝ × E) :
     (mfderiv 𝓘(ℝ, ℝ × E) 𝓘(ℝ, ℝ) (fun p : slabOpens E I => p.1.1) p z : ℝ) = z.1 := by
   have hv := (contMDiff_subtype_val (I := 𝓘(ℝ, ℝ × E)) (n := 1) (U := slabOpens E I)).mdifferentiable one_ne_zero p

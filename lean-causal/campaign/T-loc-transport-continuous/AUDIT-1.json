@@ -1,0 +1,83 @@
+{
+ "target": "T-loc-transport-continuous",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(1) half-lines and their causal curves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: with x' = τ' f and f bounded on the curve, |Δx| ≤ K Δτ, so x is a function ξ of τ, with derivative f by the ε-estimate; conversely the chain rule where τ has a derivative. So the characterisation holds, constant pieces included: withZero allows the velocity 0, τ is only non-decreasing and locally Lipschitz, a = b is allowed, and an interval of times reduced to a point asks nothing of ξ. No completeness nor finite dimension is needed, since IsLipCurve asks the derivative almost everywhere. halfLinePair_le_iff: p = q in U is the case of equal times. halfLinePair_causality_eq is an equality of causalities on every open set; ≪ is False in Ode.precausality, and empty for ConePair.ofClosed: both sides empty. halfLineField is closed with the zero vector in the tangent bundle of Ω, for f only ContinuousOn Ω."
+  },
+  {
+   "label": "(2) domination",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "By hand: v on the ball U, v = u near each y ≠ p before p. From q near p one goes back in U to y on the level l(p) - s; the pairs joined in the closed ball form a closed set, and the bad points of the level form a compact set, so for q near p the point y is good; v(q) = v(y) = u(y) = u(q). Only the constancy of u and v is used: no topology on B, and v = u near y is an equality on a neighbourhood, given by the definition. So continuity is really unnecessary, and the elaborated type has none (B : Type). Not vacuous: half-lines, with u = y non-constant (Plane.isSolution_y). With an open cone inside the fibres the solutions are locally constant and the statement is true but weak: this is the equation, not a defect. No open cone field is constrained: P is any ConePair."
+  },
+  {
+   "label": "(3) C^1 solutions",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "annihilated is a localEquation, so restriction and gluing are those of germs; mem_annihilated_halfLine_iff gives ContDiffAt 1 and fderiv u (1, f) = 0 at each event of U. invariants glues by the gluing axiom of the causality (chains), continuousInvariants by the local character of continuity. The equivalence for differentiable u is right: a solution of Peano arrives at each event, and the one-sided derivative on [p.t, q.t], p.t < q.t, gives the equation there."
+  },
+  {
+   "label": "(4) examples",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "2√|s|s|| = 2|s| is the derivative of s|s|. Plane.not_unique states two solutions on ℝ equal at 0 and different at every t ≠ 0; two_arrive, two_leave give distinct events at the times -1 and 1. Line: every event with x < 0 reaches the axis at the time t + √(-x), every one with x > 0 leaves it at t - √x, and the axis is a curve, so the finding of the REPORT is true: on ℝ × ℝ the solutions are the constants (on a small open set off the axis they are not). Half: min(x,0)² is of class C¹, zero where the velocity is not. not_dominatesEquation_empty: the empty field is regular; 0 and 1 are solutions on ℝ, nothing is before 0."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "Both modules built, one at a time; both files compile with -DwarningAsError=true. #print axioms on the 51 declarations which the REPORT names (39 in the four labels, 12 in extra_decls): within propext, Classical.choice, Quot.sound."
+ },
+ "scope": "git status: outside the dispatched files, only the parallel targets (DominatingConverse), and lean-lorentz/{lakefile.toml,lake-manifest.json} and programme/roadmap.toml, which another session was changing. Nothing attributable to the closer.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportContinuous.lean:829",
+   "what": "instSigmaCompactSpaceOpensProd is a global instance of a strict library to be, not disclosed as such. It is safe: SigmaCompactSpace is a Prop, so no diamond; mathlib does not find SigmaCompactSpace, nor LocallyCompactSpace, for an open set (probed). But every search of SigmaCompactSpace on an Opens of a product would try it, and it is used only in this section.",
+   "fix": "Replace `instance instSigmaCompactSpaceOpensProd` by a docstring and `local instance sigmaCompactSpace_opens_prod`. Tested: the file compiles with -DwarningAsError=true and the instance does not leave the section. Update extra_decls of the REPORT."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportContinuous.lean:4",
+   "what": "The import of Causal.DominatingSlab.Normed, for mfderiv_subtype_val_apply alone, brings Strip and with it Causal.Model.{Complete,Determination,StaticCauchy} below a general theorem on cone fields.",
+   "fix": "Move mfderiv_subtype_val_apply from Causal/DominatingSlab/Normed.lean to the end of Causal/Cone/Pullback.lean (Normed imports it already), and import Causal.Cone.Pullback here. Move, do not copy: the model file imports both. Tested: this file compiles with that import and the lemma. It rebuilds what depends on Cone.Pullback."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportContinuous.lean:74-419",
+   "what": "The general theorem (any closed cone field) sits in a file on ordinary differential equations, which imports Causal.Ode.Transport. Its neighbour thm:bridge is in Causal/Cone/DominatingBridge.lean.",
+   "fix": "Optional: put lines 74-419 in Causal/Cone/DominatingInvariants.lean, with the imports Causal.Cone.Count.Step, Causal.Cone.Viability, Causal.Dominating. Tested: these three are enough."
+  },
+  {
+   "severity": "minor",
+   "where": "lean-causal/scaffold/CausalScaffold/TransportContinuous.lean:14",
+   "what": "The quotation of the notes drops « (Definition \\ref{def:conefield-relations}) » without a mark.",
+   "fix": "Write […] there; and requote if the remark is changed as below."
+  }
+ ],
+ "duplicates": "Disclosed or acceptable: lineField and tvec (Causal.Model.DominatingSlab) are the case Ω = ℝ × E on ℝ × E itself (dominates_lineField); Ode.transport F is continuousInvariants of the half-lines (continuousInvariants_halfLine_eq). The strict isClosed_coneLe_* theorems are for a hyperbolic field or a covering by steps, not for one ball.",
+ "graduation": [
+  "lean-causal/scaffold/CausalScaffold/TransportContinuous.lean -> lean-causal/Causal/TransportContinuous.lean",
+  "lean-causal/scaffold/CausalScaffold/Model/TransportContinuous.lean -> lean-causal/Causal/Model/TransportContinuous.lean (change its import and the module names in both docstrings)"
+ ],
+ "lean_names": {
+  "remark of 14-ode.tex": "\\lean{Causal.halfLinePair_causality_eq, Causal.isLipCurve_halfLine_iff, Causal.halfLinePair_le_iff}",
+  "ex:transport-continuous": "\\lean{Causal.dominatesEquation_halfLine_annihilated, Causal.mem_annihilated_halfLine_iff, Causal.ConePair.dominatesEquation_invariants, Causal.TransportContinuous.Plane.two_arrive, Causal.TransportContinuous.Plane.two_leave, Causal.TransportContinuous.Plane.isSolution_y, Causal.TransportContinuous.Line.eq_of_annihilated}"
+ },
+ "text_changes": [
+  {
+   "where": "lectures/ett/14-ode.tex, replaces the remark at the end of the section « A bound on the speed »",
+   "text": "\\begin{remark}\\lean{Causal.halfLinePair_causality_eq, Causal.isLipCurve_halfLine_iff, Causal.halfLinePair_le_iff} For $E=\\R^n$, the causality of the equation is that of the closed cone field $C(t,x)=\\{\\lambda(1,f(t,x)):\\lambda>0\\}$, with the empty open cone field inside it (Definition \\ref{def:conefield-relations}). This has a meaning if $f$ is only continuous, when there may be several solutions with the same initial condition. The causal curves are then the curves $s\\mapsto(\\tau(s),\\xi(\\tau(s)))$, where $\\xi$ is a solution and $\\tau$ is locally Lipschitz and non-decreasing; $\\tau$ may be constant on an interval. So, for $p\\neq q$, $p\\leq_Uq$ if and only if one of the solutions goes from $p$ to $q$ in $U$. We come back to this case in Section \\ref{sec:energy}.\n\\end{remark}"
+  },
+  {
+   "where": "lectures/ett/16-dominating.tex, just before prop:several",
+   "text": "The criterion asks for coefficients of class $C^1$. For an equation of transport, its curves are enough, even if they are not unique.\n\n\\begin{illustration}[Transport with a continuous velocity]{A causality may dominate an equation though its curves are not unique.}\\label{ex:transport-continuous}\\lean{Causal.dominatesEquation_halfLine_annihilated, Causal.mem_annihilated_halfLine_iff, Causal.ConePair.dominatesEquation_invariants, Causal.TransportContinuous.Plane.two_arrive, Causal.TransportContinuous.Plane.two_leave, Causal.TransportContinuous.Plane.isSolution_y, Causal.TransportContinuous.Line.eq_of_annihilated}\nLet $M$ be an open set of $\\R\\times\\R^n$, let $g:M\\to\\R^n$ be continuous, and let $\\mathrm{Sol}(U)$ be the set of the functions $u:U\\to\\R$ of class $C^1$ such that $\\partial_tu+g\\cdot\\nabla_xu=0$. If $g$ is not of class $C^1$, Theorem \\ref{thm:energy} does not apply. But \\emph{the causality of the half-lines of $(1,g)$, with $\\ll$ empty, dominates the equation}. Indeed, a solution of the equation is constant along each solution of $x'=g(t,x)$. Let $u\\in\\mathrm{Sol}(M)$ and $v\\in\\mathrm{Sol}(U)$, with $v=u$ near each $y\\neq p$ such that $y\\leq_Up$, and assume that there are points $q_k\\to p$ with $v(q_k)\\neq u(q_k)$. By Peano's theorem, a solution $\\xi_k$ of $x'=g(t,x)$ ends at $q_k$. As $g$ is bounded near $p$, there is $s>0$ such that, for $k$ large, $\\xi_k$ can be chosen on an interval which begins at the time $t(p)-s$, with its graph in a fixed compact subset of $U$. By Ascoli's theorem, a subsequence converges to a solution of $x'=g(t,x)$, which goes from an event $y\\neq p$ to $p$ in $U$. We have $v=u$ near $y$, so at the first event of $\\xi_k$ for infinitely many $k$, hence at $q_k$: a contradiction. The future is similar.\n\nThe same argument shows that the causality of every closed cone field $C$ on $M$ with no empty fibre dominates the equation \\enquote{$u$ is constant along the causal curves of $C$}, where nothing else is asked of $u$, not even continuity.\n\nFor $n=2$ and $g(t,x,y)=(2\\sqrt{\\abs x},0)$, the two curves $(0,0)$ and $(t\\abs t,0)$ arrive at the event $(0,0,0)$ from two different events, and leave it towards two different events. The function $u=y$ is a solution. For $n=1$ and $g(t,x)=2\\sqrt{\\abs x}$, the solutions on $\\R^2$ are the constants: the axis $\\{x=0\\}$ is a curve, and another curve joins each event to it.\n\\end{illustration}"
+  }
+ ]
+}

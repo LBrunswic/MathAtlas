@@ -1,0 +1,77 @@
+{
+ "target": "T-loc-dominating-converse",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(no ledger label) R1, converse of thm:bridge, and the equivalence",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Derived by hand, then compared with the elaborated types. Past half: IncAt C φ p and v = u on {φ < φ p} in V give v = u near p; future half with >. V is any open set, v is a solution on V only, φ is continuous on V and C^1 at p (C^∞ on V in UniqueAcross). dominates_iff_uniqueAcross has the hypotheses of UniqueAcross.dominates and no other (both directions checked by a probe). The converse alone needs only class C^1 and finite dimension. fullCone_uniqueAcross_not_dominates is honest: with the full cone 0 is in the fibre, so IncAt never holds and UniqueAcross is empty, and `all the maps` is not determined on R."
+  },
+  {
+   "label": "(no ledger label) negative criterion",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "v is a solution on V only. Past, future, and Dominates from either side. The hypotheses are satisfied together: negative_criterion_example lists them all, with exp(-1/(t+x))."
+  },
+  {
+   "label": "(no ledger label) R2 only-if, plane waves",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "P(D) is not defined; the hypothesis is that f(σ) r is a solution for every f of class C^∞. Disclosed, row partial. σ = 0 is treated in the proof (f = 1) and then the fibre is empty: true."
+  },
+  {
+   "label": "(no ledger label) R3 for the wave equation",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "waveEquation F k: at each point of U, ContDiffAt k and iteratedDeriv 2 in t = mathlib's Laplacian in x (probe: membership in Sol U unfolds to this). All the theorems on domination have 2 <= k, so no derivative is a junk value. Light-like: σ(1,0)^2 = |σ restricted to F|^2, operator norm = Euclidean norm; the sup norm of R x F plays no role. No half-line dominates for F nontrivial. The light cone is contained in C(p) from the past half alone, and from the future half alone. dominates_waveEquation_real_iff: both directions, for every solution u; domination of the light cones on R x R is proved, from d'Alembert's argument on a ball for C^2 solutions, then the bridge. Probes: the slope 1/2 cones do not dominate on R x R^3 with k = ∞; the slope 2 cones dominate on R x R. In dimension n >= 2 the domination by the light cones is not in Lean: disclosed."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "notes": "lake build of each module, one at a time; lake env lean -DwarningAsError=true on each file: exit 0, no output. #print axioms on every declaration of the REPORT, extra_decls, waveEquation_real_uniqueAcross and wave_eventuallyEq: propext, Classical.choice, Quot.sound at most."
+ },
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/DominatingConverse.lean:65",
+   "what": "IncAt.exists_nhds_lt does not mention the strict lemmas isOpen_setOf_incAt (Causal/Cone/Step/Slope.lean:251) and lt_of_coneLe_of_incAt (Causal/Cone/Step/Strict.lean:75), which give the same conclusion when φ is C^1 on all of M. It is not a duplicate: here φ is C^1 at p only, and M is not asked to be Hausdorff.",
+   "fix": "One sentence in the docstring: what the strict lemmas give, and what is weaker here."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/DominatingConverse.lean:197",
+   "what": "waveEquation F k is defined for every k. For k < 2 the second derivatives may be junk values, and the docstring does not say that k >= 2 is needed for the name.",
+   "fix": "Add to the docstring: « meant for 2 <= k; the theorems on domination ask it »."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/DominatingConverse.lean:184",
+   "what": "The docstring of WaveAt says « of class C^k near p »; for k = ∞, ContDiffAt at one point says only: of class C^m near p for each finite m. No effect on the equation, where it is asked at each point of an open set.",
+   "fix": "« ContDiffAt k at p »."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/DominatingConverse.lean:71",
+   "what": "Public helpers with general names in the namespace Causal: two_le_infty, form_apply, allMaps, hasDerivAt_clm_apply. No collision today.",
+   "fix": "Make them private, or name them after the wave equation, at graduation."
+  },
+  {
+   "severity": "minor",
+   "where": "scaffold/CausalScaffold/Model/PdeNegative/Criterion.lean:59",
+   "what": "The parallel target has exists_opens_lt, the case of a linear form of IncAt.exists_nhds_lt. It is outside this dispatch.",
+   "fix": "When both have graduated, derive it from this target's lemma. Nothing to do here."
+  }
+ ],
+ "scope": "Only the two files and the campaign directory for this target. Other changes seen, not attributed to it: PdeNegative/*, TransportContinuous*, T-loc-transport-continuous (parallel closers), programme/roadmap.toml, and lean-lorentz/lakefile.toml + lake-manifest.json (the pin of Causal moved to 2bc19307 at 19:49, which is what T-loc-dominating-energy asks for).",
+ "graduation": {
+  "paths": [
+   "Causal/Cone/DominatingConverse.lean",
+   "Causal/Model/DominatingConverse.lean"
+  ],
+  "with": "import Causal.Cone.DominatingConverse in the second; the module name in the last SCOPE item of the first; Causal.lean; the README table."
+ }
+}
