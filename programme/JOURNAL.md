@@ -2247,3 +2247,8 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - pushed before: 748daec1. commits: 221983a3
 - asked of the author: a separated presheaf in def:equation? « dominates the past » as a definition? up to gauge: the extension of a given equivalence (as now), or the existence of one?
 - next: what the ladder and the catalogue leave; R4 (smooth waves of variable coefficients: the light cones are the slowest); heat and the horizontal half-line (analyticity in x)
+
+## 2026-12-31 · T-loc-heat-horizontal
+- closed, audit minor (one statement added, written and compiled by the auditor): the half-line of e dominates the equation of heat iff e is horizontal; the analyticity in x is proved by the maximum principle, with no integral.
+- pushed before: 572c0eee. commits: 0c4bc8e7
+- in progress: T-lor-waves-slowest
