@@ -1,0 +1,192 @@
+# Uniqueness questions seen by causality
+
+Vocabulary of `15-determination.tex` and `16-dominating.tex`. Keys [XX]: `SOURCES.md`; a star means « not opened ». Examples, and the full proofs of R3 to R6 and R11 to R15 (field `argument` of each `[[result]]`): `atlas.toml`. « checked_by » says who has checked the mathematics: the author of this file, a second reader, or Lean. Lean names are in the strict libraries.
+
+Domination by a cone field is a statement on *covectors*: which hypersurfaces can stop a solution (R1). So each question of uniqueness has two halves: *order and convexity* (which cones, which domains) and *analysis* (which covectors are bad, for a given class of solutions).
+
+---
+
+## 1. Theorems of the catalogue
+
+### R1. The bridge is an equivalence
+*C a closed cone field with no empty fibre. Its causality dominates at u if and only if u is unique across the hypersurfaces of C.*
+
+One direction is `thm:bridge`. Conversely let v = u on {φ < φ(p)}, with dφ_p > 0 on C(p). As C is closed, dφ(z) ≥ c|z| on C near p, so φ increases strictly along causal curves near p. In a small U, y ≤_U p and y ≠ p give φ(y) < φ(p). So v = u near y, and v = u near p.
+
+Hence dominating cones are the duals of convex cones of « good » covectors. Conditions on the second derivatives of φ (pseudo-convexity) are not seen by a cone field.
+**checked_by: lean**: `Causal.dominates_iff_uniqueAcross`.
+
+### R2. Constant coefficients
+*C a constant closed cone, not empty. It dominates P(D)u = 0 (smooth solutions, or distributions) if and only if no real characteristic covector is positive on C.*
+
+*If*: Holmgren [LL, Theorem 1.6] and R1. *Only if*: for σ characteristic there is a smooth solution of support {σ ≥ 0} (Hörmander, Theorem 8.6.7, quoted in [Kal]); for P homogeneous it is f(σ). If σ > 0 on C it is 0 near each y ≠ 0 before 0, and not near 0.
+**checked_by: second reader.** Lean for equations with plane waves: `Causal.Equation.IsLinear.not_dominates_of_planeWave`.
+
+### R3. A hyperbolic operator has a slowest causality
+*P hyperbolic in the direction dt, Γ the component of dt in {P_m ≠ 0}, Γ\* its dual. Γ\* dominates. Each causality which dominates, along which t increases, invariant by translation, causally arc-connected and with ≤ closed, is faster than that of Γ\*.*
+
+*Idea*: the covectors positive on a dominating cone form a convex set, which contains dt and no characteristic covector; so it is in Γ. A closed semigroup whose elements can be cut into small ones is a convex cone. The part on cones follows also from a classical fact: the hull of the support of the fundamental solution is Γ\* [JMR, p. V-4].
+**checked_by: second reader.** Lean, for the wave equation in every dimension: `Causal.lightCone_leNested_of_dominates`; on R × R the light cones dominate, `Causal.lightCone_dominates_waveEquation_real`.
+
+### R4. Smooth linear waves: the light cones are the slowest
+*Let Pu = □_g u + X(u) + au, g smooth, dt time-like, C a closed cone field with dt > 0 on C and no empty fibre, which dominates P. Then C contains the light cones.*
+
+*Idea*: on a null hypersurface, a progressing wave gives a smooth solution which is 0 on one side, and not on the other near p.
+**checked_by: second reader.**
+
+### R5. No bubble if and only if Osgood
+*(1) Let g be continuous, T a constant time-like vector in a chart, and |g_{y+sT} − g_y| ≤ C ω(s) locally, with ∫₀ ds/ω = ∞, ω continuous and increasing. Then locally J⁺(p) is in the closure of I⁺(p). (2) If ω is concave and the integral converges, a metric of modulus ω in dimension 1+1 has a bubble.*
+
+*Idea*: push a causal curve along T by f_ε, with f' = Kω(f) + ε; Osgood's condition gives f_ε → 0. Metrics which are Lipschitz in time are included, whatever the regularity in x; [GP, Theorem 1.3] has push-up under this condition for some products.
+**checked_by: second reader.**
+
+### R6. « J or I? » depends on the class of solutions
+*Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w continuous and constant along all the integral curves of V. Let C_lim be the causality whose curves are the finite chains of uniform limits of time-like curves. If w = 0 near each y ≠ p before p for C_lim, then w = 0 near p.*
+
+*Idea*: the integral curves of V + εT are time-like and converge to integral curves of V, on which w is constant.
+
+For the closed cones themselves, in Lean: `Causal.ConePair.dominatesEquation_invariants`; for a continuous velocity, `Causal.dominatesEquation_halfLine_annihilated`.
+
+C_lim may be strictly slower than J: [CG, Example 1.11]. There 1_{u>0} is a discontinuous solution of a transport for which C_lim fails, so J is needed for such solutions.
+**checked_by: second reader.**
+
+### R7. Equations without maps
+`thm:determination` compares germs only: a **presheaf of sets** is enough. The bridge passes from « good points » to « v = u on an open set »: it needs a **separated** presheaf. So classes modulo null sets, distributions and entropy solutions are allowed. *Proposed for* `def:equation`.
+**checked_by: second reader.**
+
+### R8. The segment and the double cone
+In Minkowski space the domains of the sideways causalities of {(t,0) : |t| ≤ T} cover {|t| + |x| ≤ T}, and the segment determines nothing more. This is the classical form of the timelike tube theorem [SW]; [LRR, Example 1.17]. Proof: entry `wave-constant`. **checked_by: second reader.**
+
+### R9. Smooth incompressible Euler has no causality
+No closed cone field with non-empty fibres dominates it, lateral or not. Two families of solutions are enough: a change to an accelerated frame, and moving vortices. The first one works at every smooth solution, for every causality with t increasing: Lean, `Causal.PdeNegative.not_dominates_euler`. Navier-Stokes is dominated by the horizontal half-lines. Entries `euler-incompressible`, `navier-stokes`. **checked_by: second reader.**
+
+### R10. Two halves
+Entropy and viscosity solutions are determined by the past, not by the future (entries `burgers`, `hamilton-jacobi`). `thm:determination` uses one half. *Proposed*: « dominates the past ». **checked_by: second reader.**
+
+### R11. The dominating cone fields generate Strohmaier's envelope
+*Let M be time-oriented, P a wave operator with analytic coefficients on M, and O open. For A open, let c(A) be the union of A and of the domains D^±(S) in W, for all open W, all S ⊂ A ∩ W closed in W, and all closed cone fields on W, with non-empty fibres, which dominate P on W. Let Y be the union of the iterates cⁿ(O). Then Y is the smallest open set Z ⊃ O with the two properties: (h) if a homotopy of time-like arcs has its first curve and its ends in Z, it stays in Z ([LRR, Definition 1.9]); (d) the domains D^±(S) of the light cones in W are in Z, for S ⊂ Z ∩ W closed in W. This set is the envelope E(O) of Strohmaier.*
+
+*Idea*: ⊃, small double cones for the sideways cones. ⊂, let Sol be the maps equal locally to 0 or to the indicator of the complement of Z: it is an equation; `thm:bridge` and `thm:determination` apply to it as they are. No step of the proof is left open. Analyticity is used for uniqueness across space-like conormals only: coefficients analytic in t are enough [LRR, Theorem 1.14].
+*Credit*: the envelope, and the uniqueness on it for metrics analytic in time, are in [Str, Section 2.4 and Theorem 3.2], after Araki in Minkowski space. His two properties are the domain of a Cauchy surface, and time-like curves with fixed ends; they generate the same set as (h) and (d) (proof in `atlas.toml`). What we add, as far as found, is that this set is made of the domains of the dominating cone fields.
+**checked_by: second reader**; the author for the text on the equality of the two sets.
+
+### R12. Coupling fills the convex hull, n ≤ 3
+*P₁u = αv, P₂v = βu: two wave operators with constant coefficients on R^{1+n}, homogeneous of order 2, solid future cones Γ₁, Γ₂ on which t increases, α, β constants, (α,β) ≠ (0,0), n ≤ 3. The domain of influence of the origin is the whole convex hull Γ of Γ₁ ∪ Γ₂, if αβ ≥ 0, and for all αβ < 0 except a countable set.*
+
+*Idea*: the fundamental solutions are positive measures, so the support of E₁\*E₂ is the sum of the supports, which is Γ; the dependence on αβ is entire.
+
+*For data on a set S of {t = 0}*, without coupling, the pair is determined on D₁ ∩ D₂. If S is convex this is the domain of the hull. For some S which are not convex it is larger.
+**checked_by: second reader.**
+
+### R13. Dimension 1+1: Osgood's condition is sharp for the wave equation of a metric
+*Let ω be a concave modulus. These are equivalent: (i) ∫₀ ds/ω = ∞; (ii) for every continuous Lorentzian metric with a time orientation, of local modulus Cω, on an open set of R², the closed light cones dominate d\*du = 0 among the weak solutions in W^{1,1}_loc.*
+
+What is sharp is the condition on the modulus, not on one metric. (i) ⇒ (ii) needs no concavity, and contains H¹_loc. The counterexample is in H¹ only if ∫₀ ds/ω² < ∞. No lower order term and no density.
+
+*Idea*: (i) ⇒ (ii): the equation is exactly two transports; their derivatives are signed measures, and Ambrosio and Bernard's theorem [AB, Theorem 1] applies after a cut-off along the null curves. The converse: f(x) = sgn(x)ω(|x|), null directions (1,f), (1,f−2), Φ(r) = ∫₀^r ds/ω, h(s) = e^{−1/s} for s > 0 and 0 for s ≤ 0: u = h(t − Φ(|x|)) is a solution, 0 for t ≤ 0 and not after.
+**checked_by: second reader.**
+
+### R14. Metrics independent of t
+*g continuous, independent of t, with ∂_t time-like. The light cones dominate □_g u = 0 for u ∈ H¹ (weak solutions).*
+
+*Idea*: mollify in t, and use the current of energy of ∂_t. Lower order terms are not treated.
+**checked_by: second reader.**
+
+### R15. Transport: 2a + b > 1
+*f continuous, div f = 0, f bounded in time with values in C^{0,b}, u bounded in time with values in C^{0,a}, ∂_t u + div(fu) = 0. If 2a + b > 1, the half-line (1,f) dominates.*
+
+*Idea*: the commutator of Constantin, E and Titi gives the conservation of w²; so uniqueness across the hypersurfaces of (1,f), and R1. The flow is not used, and w may not be constant along the curves of f. For w bounded, renormalisation gives the same if f is continuous and W^{1,1} in x. The threshold is that of Obukhov and Corrsin [CCS].
+**checked_by: second reader.**
+
+---
+
+## 2. Open questions, ranked
+
+« Open » means: called so in a source, or not found in the searches listed in `SOURCES.md`.
+
+### Q1. Does the wave equation follow its light cones under Osgood's condition, for n ≥ 2?
+*g of modulus ω in all the variables, ∫₀ ds/ω = ∞, u ∈ H¹. Do the light cones dominate □_g u = 0?*
+
+| case | answer | proof or source |
+|---|---|---|
+| ω(s) = s log(1/s), all n, lower order terms of [CM] | yes | [CM, Theorem 1.4, Remark 1.6], b_j, c_j ∈ C^α, 1/2 < α < 1 |
+| n = 1, wave equation of a metric, Osgood | yes | R13, (i) ⇒ (ii) |
+| n = 1, ∂_j(a_jk ∂_k u) with det(a) not constant | open | does not split into two transports |
+| independent of t, ∂_t time-like, all n | yes, without Osgood | R14 |
+| depending on t only, Hölder | expected yes, without Osgood | duality with the Gevrey theory [CM, p. 2, on Colombini, De Giorgi, Spagnolo]; finite speed for the dual problem to be verified |
+| n ≥ 2, depending on t and rough in x, Osgood | **open** | « an open problem » in [DSP1, Remark 3] (2004) |
+| Osgood fails, all n, class W^{1,1} | no | R13, the counterexample, with flat variables |
+| Osgood fails, ∫₀ ds/ω² < ∞, all n, H¹ | no | the same |
+
+*Order*: everything else; under Osgood the cones have no bubble (R5). *Analysis*: uniqueness across one space-like hypersurface.
+*First step*: n = 1 with det(a) = −ρ², ρ of modulus ω: two transports coupled by dρ, which is not a function. Then n = 2 with one rough space variable.
+**checked_by: second reader** for the statement; the rows as in R13, R14.
+
+### Q2. Is there a sideways causality for analytic semilinear waves?
+*F analytic, n ≥ 2, □u = F(u), smooth solutions. Do the sideways cones dominate?*
+
+The difference of two solutions satisfies a linear equation with a real smooth potential q = ∫₀¹F'(su + (1−s)v)ds. Real potentials do not help by themselves (section 3). So a proof must use where q comes from.
+*Known*: Holmgren's theorem has no general non-linear form [Met\*]; the counterexamples are not for wave operators, and no non-linear Holmgren theorem was known except at order 1 [LLe, p. 5].
+*First step*: F(u) = −u³, second solution 0: is there v ≠ 0 with v = 0 for x₁ < 0? It is the potential q = v² for v itself. Try to build it as in [LQZ].
+**checked_by: second reader.**
+
+### Q3. Dimension 1+1, finite energy: between Osgood and ∫ds/ω² < ∞
+*Let Osgood fail and ∫₀ ds/ω² = ∞, for example ω(s) = s^b with 1/2 ≤ b < 1. Do the light cones dominate d\*du = 0 for u ∈ H¹?*
+
+*Order*: the null curves branch, there are bubbles. *Analysis*: signed densities in L² for a velocity in C^{0,b}, dimension 1. One point from which the curves leave gives a density 1/ω, which is not in L². So the example of R13 does not work.
+*First step*: a set of points of emission of positive dimension, which moves with time; or a proof that a solution in L² cannot be created.
+*Status*: not found; this precise range was not searched separately.
+**checked_by: author.**
+
+### Q4. Transport below the threshold, bounded in time
+*0 < a, 2a + b < 1, f ∈ L^∞(C^{0,b}), div f = 0, u ∈ L^∞(C^{0,a}). Is there a solution which no t-increasing causality dominates?*
+
+*Known*: yes for a = 0, that is u bounded, for each concave modulus of f which fails Osgood [LLT, Theorem 2]. For a > 0, anomalous dissipation with exponents in time tied by 1/p + 2/p° = 1 [CCS, Theorem A].
+*First step*: read which of these constructions gives two solutions, and not only dissipation, and follow the norm in C^{0,a}.
+**checked_by: second reader** for the statement.
+
+### Q5. At which entropy solutions is there a past?
+*Isentropic Euler, dimension 2, bounded admissible solutions with values in a compact set of states without vacuum. At which u does a closed cone field with t increasing dominate the past?*
+
+*Order*: domination is a property of one solution. *Known*: yes at Lipschitz solutions, by relative entropy [Daf\*]; no at some solutions born of compression waves [CDK, Corollary 1.2].
+*First step*: one planar shock. The literature after 2015 has to be read first; it was not searched.
+**checked_by: author.**
+
+### Q6. Is the smaller causality C_lim always enough for finite energy, n = 1?
+*Assume that the closed light cones dominate d\*du = 0 in H¹. Does C_lim dominate?*
+
+*Known*: yes for the metric of [CG, Example 1.11], 0 < λ < 1. On each side of the axis w₊ = G(sgn(u)|u|^{1−λ}/(1−λ) − x), with the same G since a function of H¹ has no jump, and w₊ is constant if λ ≥ 1/2. If w₊ = 0 near the null curve which arrives at a point of the axis, then G = 0 near the corresponding value, and w₊ = 0 near this point. This null curve is a limit of time-like curves. So both causalities dominate. Yes also for solutions constant along all the null curves (R6).
+*The hypothesis is needed*: it fails for f₊ = sgn(x)|x|^b, b < 1/2.
+*First step*: a metric with bubbles at a Cantor set of points.
+**checked_by: second reader.**
+
+### Q7. One theorem of determination for unknowns up to isomorphism
+*For a stack of groupoids: if isomorphisms between u and v near the points before p extend near p, does an isomorphism near a closed S extend to D⁺(S)?*
+
+It would contain Maxwell's potential, Yang-Mills fields and metrics. *Order*: `thm:determination` with isomorphisms in place of equality; the difficulty is to keep one isomorphism while the good set grows. *Known*: a stack of Yang-Mills fields and a « stacky Cauchy problem » [BSS]; metrics, in the course. Probably a matter of writing.
+*First step*: Maxwell: if A' = A + dχ near S, then the same on D⁺(S). *Lean*: within reach.
+**checked_by: author.**
+
+### Q8. When is there a slowest cone field, for variable coefficients?
+Let N(p) be the set of the covectors across which uniqueness holds. Assume (S): if K is an open convex cone in N(p) and K' is compactly inside K, then K' ⊂ N(q) for q near p. *Is there a slowest dominating cone field with t increasing if and only if each N(p) has a largest open convex cone around dt?*
+
+Both directions use (S): « if », to have a closed cone field; « only if », to extend a cone at p to a dominating field near p. *Known*: yes for constant coefficients and for waves; no slowest one for two times and for elliptic equations.
+*First step*: ∂_t² − t²∂_x² with lower order terms, where the cone degenerates at t = 0. (S) may fail there.
+**checked_by: second reader** for the role of (S).
+
+### Q9. What R12 leaves
+n ≥ 4, where the fundamental solutions are not positive; and whether an exceptional αβ < 0 exists for n ≤ 3.
+*First step*: n = 1, αβ < 0: the support of the fundamental solution of an explicit operator of order 4. **checked_by: author.**
+
+---
+
+## 3. Thought open, and not open
+
+- **Do the sideways cones resist real potentials?** Called « a challenging open problem » in [LRR, p. 6], and an « open question » in [Ler]. A preprint gives a negative answer; its proof has not been checked by us: [LQZ, v1, Theorem 2.2], and [LQZ, v3, Proposition 4.1] in each Gevrey class s > 1. If it is right, analyticity in t is what matters, not reality. For potentials independent of t the answer is yes, by [LRR, Theorem 1.14].
+- **Does causality explain the envelope of an open set?** Yes, for the envelope of Strohmaier: R11. It contains the « timelike envelope » of [SW], which is made of homotopies only, in one step. The holes and the « doldrums » of [LRR] do no harm, since R11 describes both sides by the same local moves.
+- **Does a ball distinguish coupled and uncoupled waves?** No: for a convex S the domain of the hull is the intersection of the domains. The right question is on the influence of a point: R12.
+- **First steps under Osgood**: n = 1 is R13; coefficients independent of t, R14.
+- **Transport for 1 − b < 2a**: R15.
+- **Is the dual of the hyperbolicity cone the slowest causality?** Yes: R3.
+- **Do the cones of a smooth solution of Burgers' equation control its entropy competitors?** No: u = 0 and a shock. Without a common bound on the values, no cone field with dt > 0 determines u = 0 by the past (Lean: `Causal.PdeNegative.not_determinedByPastAE_entropy_of_cone`). At a constant c, for states in [a,b], the smallest cone is given by the speeds [(a+c)/2, (b+c)/2].
+- **Is heat dominated by nothing useful?** No: the horizontal half-lines dominate it.

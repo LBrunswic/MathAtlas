@@ -2215,3 +2215,13 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the course: Chapters 15 and 16 corrected accordingly, and cite the Lean. By hand there: thm:energy, and what follows from it.
 - commits: 612a3929
 - next: T-loc-dominating-energy (lean-lorentz; its pin of lean-causal has to move to a commit which has Causal.Cone.DominatingBridge)
+
+## 2026-12-31 · wave of 3 · T-loc-dominating-converse, T-loc-pde-negative-examples, T-loc-transport-continuous · the catalogue of equations
+- the author: « It would be nice to build a library of examples of PDE and conjecture and isolate uniqueness question that would be enlightened by causality viewpoint. » First version in programme/pde/ (atlas.toml: 25 equations, 15 results; QUESTIONS.md; SOURCES.md), read twice by a second reader, each item with checked_by.
+- T-loc-dominating-converse: closed, audits minor, clean. The bridge is an equivalence; the wave equation: dominating with t increasing ⟹ contains the light cones, and the converse on ℝ × ℝ.
+- T-loc-transport-continuous: closed, audits minor, clean. More than was asked: every closed cone field with no full and no empty fibre dominates « constant along its causal curves ».
+- T-loc-pde-negative-examples: closed but heat with the horizontal half-line (analyticity in x, not found in mathlib); audits minor, minor (prose, applied). At every solution, not only at 0.
+- lean-lorentz: Causal pinned at 2bc19307; T-loc-dominating-energy is being closed there.
+- commits: 76036dae, f0a06c1c
+- asked of the author: may an equation be a separated presheaf of sets (distributions, entropy solutions), in place of maps? May « dominates the past » be a definition of its own?
+- next: T-loc-dominating-energy; then Osgood ⟺ no bubble (R5) and the theorem in dimension 1+1 (R13)
