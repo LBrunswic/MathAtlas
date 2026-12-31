@@ -2194,3 +2194,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - « for n ≥ 1 » is added (DEC-383): rem:galileo_spacetime_not_strongly is marked, by one theorem (Causal.galileo_spacetime_not_strongly).
 - « Include it » (DEC-384): GerochClosedOnly, CauchyClosedOrder and SingularBTZMaximalPaper graduated, with the lists of the audits of 2026-12-24. The last exit from a compact set is now proved once (Causal.Complete.Closed). In Chapter 4, Corollary cor:three-forms is the theorem of the paper; the converse with particles (Chapter 7) is strict too.
 - asked of the author: the mark of theo:geroch (what stays of OQ-202). Then OQ-210 (theo:geroch_sing), OQ-209 (dimension 1), and a pin bump of lean-lorentz for theo:geroch_mr.
+
+## 2026-12-31 · the ETT course in three parts (DEC-385)
+- the author: a global structure is missing; then « the plan fits », with a raw general theory and examples in time. Part I general theory (Chapters 1-9, two hierarchies), Part II geometrical constructions (10-13), Part III differential constructions (14-17). `tools/lecture.py` checks that Part I refers to nothing of the parts after it.
+- new in lean-causal, strict: Causal.StablyCausal (stable causality without cones; on a locally compact, causally arc-connected, locally closed spacetime it is equivalent to a strict clock, which also gives strong causality); T-abs-determination, T-loc-ode-events, T-loc-ode-maximal: audits minor, edits applied.
+- found on the way: « locally closed » is not needed for the domain of dependence to be determined; a strict clock does not give stable causality in Galileo's spacetime; the bubble metric has no measure admissible for the past.
+- by hand, read by a second reader, not in Lean: polyhedra with a correspondence of facets (thm:polyhedra).
+- next: the ladder (a node stably causal), and the answers of the author.

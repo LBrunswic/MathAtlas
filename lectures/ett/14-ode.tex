@@ -1,0 +1,202 @@
+\section{Ordinary differential equations}\label{ch:ode}
+
+\begin{spine}{What do the theorems of Part I say of the simplest equation, $x'=f(t,x)$?}
+\item A solution is a spacetime of dimension one. The theorem of Choquet-Bruhat and Geroch is then the theorem on the maximal solution, and what it asks of the equation is the uniqueness of Cauchy and Lipschitz (Theorem \ref{thm:ode-maximal}).
+\item The events $(t,x)$ form another spacetime, whose causal curves are the solutions. It is globally hyperbolic for every $f$ (Theorem \ref{thm:ode-events}).
+\item What the initial conditions at the time $a$ determine is an open set of events. The initial surface is a Cauchy surface of it, and it is a product (Theorem \ref{thm:ode-domain}).
+\end{spine}
+
+\noindent This chapter serves the first reason of the introduction: every hypothesis of Part I is seen here at work, before any partial differential equation. The unknown has values in a Banach space: the proofs are the same as in $\R^n$, and one sees which of them need compactness. In the whole chapter, $E$ is a separable real Banach space, $\Omega$ is a non-empty open set of $\R\times E$, and $f:\Omega\to E$ is a continuous map which is \emph{locally Lipschitz in $x$}: each point of $\Omega$ has a neighbourhood $V\subset\Omega$ for which there is $L\geq0$ with $\norm{f(t,x)-f(t,y)}\leq L\norm{x-y}$ for all $(t,x),(t,y)\in V$.
+
+\subsection{What analysis gives}\label{sec:ode-analysis}
+
+Let $I$ be an interval of $\R$ which is not reduced to a point. A \defn[solution!of an ordinary differential equation]{solution} on $I$ is a map $\xi:I\to E$ of class $C^1$ such that $(t,\xi(t))\in\Omega$ and $\xi'(t)=f(t,\xi(t))$ for all $t\in I$. Its \emph{graph} is the set of the $(t,\xi(t))$, $t\in I$.
+
+\begin{theorem}[Cauchy, Lipschitz]\label{thm:cauchy-lipschitz}\lean{Causal.Ode.exists_solution, Causal.Ode.Solution.eqOn, Causal.Ode.exists_solution_near}
+\begin{assertions}
+\item \emph{(existence)} Each point of $\Omega$ has a neighbourhood $N\subset\Omega$ for which there is $\varepsilon>0$ such that, for every $(b,y)\in N$, there is a solution $\xi$ on $[b-\varepsilon,b+\varepsilon]$ with $\xi(b)=y$.
+\item \emph{(uniqueness)} Two solutions on the same interval which are equal at one point are equal.
+\item \emph{(continuity)} Let $\xi$ be a solution on $[b,c]$, or on $[c,b]$, and $\eta>0$. There is $\delta>0$ such that, for every $y\in E$ with $\norm{y-\xi(b)}<\delta$, there is a solution $\zeta$ on the same interval, with $\zeta(b)=y$ and $\norm{\zeta(t)-\xi(t)}<\eta$ for all $t$ in it.
+\end{assertions}
+\end{theorem}
+\begin{proof} (1) is the fixed point theorem for the map $\xi\mapsto y+\int_bf(s,\xi(s))\,ds$, on a ball where $f$ is bounded and Lipschitz in $x$; the size of the interval depends only on the ball and on the two constants.
+
+(2) The set where the two solutions are equal is closed. Near a point $t_0$ where they are equal, $h=\norm{\xi-\zeta}$ satisfies $h(t)\leq L\abs{\int_{t_0}^th}$, so $h=0$ by the lemma of Grönwall. So this set is open too.
+
+(3) The graph of $\xi$ is compact. So there are $L$ and $\eta'\leq\eta$ such that $f$ is defined and Lipschitz in $x$ with the constant $L$ at distance less than $\eta'$ from the graph, for a fixed time. As long as the solution $\zeta$ with $\zeta(b)=y$ is in this tube, $\norm{\zeta(t)-\xi(t)}\leq e^{L\abs{t-b}}\norm{y-\xi(b)}$ by Grönwall. If $\delta$ is small, it does not leave the tube, and by (1) it goes on until $c$: the numbers $\varepsilon$ of (1) are bounded below near the compact graph.
+\end{proof}
+
+\subsection{On the line of time: the maximal solution}\label{sec:ode-maximal}
+
+A solution lives on an interval, that is, on an open set of the time-like line (Example \ref{ex:lines}). We want to apply Theorem \ref{thm:cbg} to it. So we say what a spacetime with a solution is, without choosing an interval.
+
+\begin{definition}[Solutions as a geometry]\label{def:ode-geometry}\lean{Causal.Ode.Structure, Causal.Ode.Structure.causality, Causal.Ode.Structure.IsMor}
+\begin{assertions}
+\item Let $M$ be a topological space. An \emph{$f$-structure} on $M$ is a pair $(\tau,u)$, where $\tau:M\to\R$ is a local homeomorphism and $u:M\to E$ a map, such that each point of $M$ has an open neighbourhood $V$ which $\tau$ maps homeomorphically onto an open interval $J$, and for which the map $J\to E$, $t\mapsto u((\tau_{|V})^{-1}(t))$, is a solution. Its causality is the one for which $\tau$ is a local isomorphism to the time-like line (Corollary \ref{cor:transport} (1)).
+\item Let $(\tau,u)$ and $(\tau',u')$ be $f$-structures on $M$ and $N$, and let $W$ be an open set of $M$. A morphism $W\to N$ is a continuous map $\varphi:W\to N$ with $\tau'(\varphi(x))=\tau(x)$ and $u'(\varphi(x))=u(x)$ for all $x\in W$.
+\end{assertions}
+\end{definition}
+
+\noindent An open interval $J$ with a solution $\xi$ is an example, with $\tau(t)=t$ and $u=\xi$. There is no other one, if $M$ is connected and Hausdorff.
+
+\begin{lemma}\label{lem:ode-interval}\lean{Causal.Ode.Structure.injective_time, Causal.Ode.Structure.exists_interval, Causal.Ode.Structure.secondCountable}
+Let $M$ be a connected non-empty Hausdorff space with an $f$-structure $(\tau,u)$. Then $\tau$ is injective, and $M$ is isomorphic to an open interval with a solution. In particular $M$ has a countable basis.
+\end{lemma}
+\begin{proof} We cannot use Theorem \ref{thm:extend}, because a countable basis is not given. A \emph{section} is a continuous map $s:J\to M$, where $J$ is an open interval and $\tau(s(t))=t$ for all $t\in J$. Its image is open, since $\tau$ is a local homeomorphism. If two sections $s:J\to M$ and $s':J'\to M$ are equal at a point, they are equal on the interval $J\cap J'$: the set where they are equal is closed since $M$ is Hausdorff, and open since $\tau$ is locally injective. So they form a section on $J\cup J'$.
+
+Let $x_0\in M$. By what precedes, the sections which take the value $x_0$ at $\tau(x_0)$ form one section $s:J\to M$, the largest one. Its image $C$ is open. It is closed: if $y\in\overline C$, a neighbourhood $V$ of $y$ is the image of a section $s'$, and $V$ contains a point $z\in C$. As $s$ and $s'$ are equal at $\tau(z)$, they form one section. Since $s$ is the largest one, $V\subset C$. So $C=M$. Hence $\tau$ is injective, with the inverse $s$, and $u\circ s$ is a solution on $J$.
+\end{proof}
+
+\begin{structural}
+\begin{theorem}[The maximal solution]\label{thm:ode-maximal}\lean{Causal.Ode.geometry, Causal.Ode.geometry_rigid, Causal.Ode.geometry_restartFuture, Causal.Ode.geometry_restartPast, Causal.Ode.exists_maximalExtension, Causal.Ode.exists_maximal_solution}
+\begin{assertions}
+\item The $f$-structures and their morphisms (Definition \ref{def:ode-geometry}) are a geometry (Definition \ref{def:geometry}). It is rigid (Definition \ref{def:rigid}) and has the restart property (Definition \ref{def:restart}).
+\item Let $(a,x_0)\in\Omega$. There are an open interval $\hat I$ which contains $a$, and a solution $\hat\xi$ on $\hat I$ with $\hat\xi(a)=x_0$, such that every solution $\xi$ on an interval $I$ which contains $a$, with $\xi(a)=x_0$, is the restriction of $\hat\xi$ to $I\subset\hat I$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) \emph{The conditions of Definition \ref{def:geometry}.} A morphism is continuous and commutes with the times, which are local homeomorphisms; so it is a local homeomorphism, and a local isomorphism of causalities. The rest of (1) and (2) is clear: an $f$-structure is a local datum. The time-like line has the local properties of (3), and by Lemma \ref{lem:ode-interval} a connected Hausdorff $M$ is an interval, in which a Cauchy surface is a point $s$. So $\Jp{}(s)\cap\Jm{}(x)$ is a segment, or is empty. By the same lemma $M$ has a countable basis, which is (4).
+
+\emph{Rigidity.} Let $\varphi,\psi:W\to N$ be two morphisms, with $W$ connected and $N$ Hausdorff, which are equal at one point. The set $\{\varphi=\psi\}$ is closed since $N$ is Hausdorff, and open since the time of $N$ is locally injective. So $\varphi=\psi$. The equation is not used: \emph{it is time that makes the maps rigid.}
+
+\emph{Restart.} Let $(U,\varphi)$ be a common part of $M_1$ and $M_2$, and let $p\in\partial U$ correspond to $q\in M_2$: there are $v_n\in U$ with $v_n\to p$ and $\varphi(v_n)\to q$. By continuity, $\tau_1(p)=\tau_2(q)$ and $u_1(p)=u_2(q)$. So $M_1$ near $p$ and $M_2$ near $q$ are two solutions which are equal at the time $\tau_1(p)$. By uniqueness they are equal on a small interval $J$ around it. Let $V$ and $V'$ be the intervals of $M_1$ and $M_2$ over $J$, and $\psi=(\tau_{2|V'})^{-1}\circ\tau_{1|V}$. It is a morphism, equal to $\varphi$ at $v_n$ for $n$ large, hence on the interval $U\cap V$. So $\varphi$ and $\psi$ give a morphism on $U\cup V$, which is larger than $U$ and causally convex.
+
+(2) By Theorem \ref{thm:cauchy-lipschitz} (1) there is a solution on an open interval $I_0$ around $a$, with the value $x_0$ at $a$. The point $a$ is a Cauchy surface of $I_0$. For every open interval $I'\subset I_0$ which contains $a$, let $\hat M(I')$ be the maximal Cauchy extension of $I'$ (Theorem \ref{thm:cbg}): it is an open interval with a solution (Lemma \ref{lem:ode-interval}). It is a Cauchy extension of $I_0$ too, since $I_0$ is one of $I'$ and is contained in it. So $\hat M(I')=\hat M(I_0)$. We take this interval for $\hat I$. Let $\xi$ be a solution on an open interval $I$, as in the statement, and $I'\subset I\cap I_0$. By uniqueness $\xi$ is a Cauchy extension of $I'$, so it is contained in $\hat M(I')$. If $I$ is not open, $\xi$ is the restriction of a solution on a larger open interval, by Theorem \ref{thm:cauchy-lipschitz}~(1).
+\end{proof}
+
+\noindent This is the shortest instance of the theorem of Choquet-Bruhat and Geroch, and nothing in it is trivial:
+\begin{center}\small
+\begin{tabular}{@{}p{4.4cm}p{4.4cm}p{5.2cm}@{}}
+\textbf{Chapter \ref{ch:maximal}} & \textbf{here} & \textbf{for Einstein's equation}\\[2pt]\hline\\[-8pt]
+a Cauchy surface & the time $a$ & a space-like hypersurface\\
+rigidity & a common time & an isometry is known by its values near a point\\
+restart & uniqueness of Cauchy and Lipschitz & uniqueness for a hyperbolic system\\
+existence of $M_0$ & existence of Cauchy and Lipschitz & existence for a hyperbolic system
+\end{tabular}
+\end{center}
+
+\noindent \emph{Uniqueness gives the restart. Existence gives a solution to start from, and it says what happens at the end of the maximal one:}
+
+\begin{proposition}[The end of a solution]\label{prop:ode-end}\lean{Causal.Ode.Maximal.not_tendsto, Causal.Ode.Maximal.exists_tendsto_of_bounded}
+With the notation of Theorem \ref{thm:ode-maximal} (2), let $\beta=\sup\hat I$, and assume that $\beta<+\infty$.
+\begin{assertions}
+\item When $t\to\beta$, $(t,\hat\xi(t))$ has no limit in $\Omega$.
+\item If $f(t,\hat\xi(t))$ is bounded for $t$ close to $\beta$, then $\hat\xi(t)$ has a limit $y\in E$, and $(\beta,y)\notin\Omega$.
+\end{assertions}
+\end{proposition}
+\begin{proof} (1) If the limit is $(\beta,y)\in\Omega$, Theorem \ref{thm:cauchy-lipschitz} (1) near this point gives a solution which goes beyond $\beta$ and agrees with $\hat\xi$. (2) If $\norm{f(t,\hat\xi(t))}\leq K$, then $\hat\xi$ is $K$-Lipschitz near $\beta$, so it has a limit, since $E$ is complete.
+\end{proof}
+
+So if $\Omega=\R\times E$, a solution which stops goes through larger and larger velocities. In all cases it leaves every compact set $K$ of $\Omega$: otherwise $(t,\hat\xi(t))$ would have a cluster point $(\beta,y)$ in $K$, and Theorem \ref{thm:cauchy-lipschitz} (1) near this point would give a solution which goes beyond $\beta$. This is the conclusion of Corollary \ref{cor:escape}, but we cannot apply this corollary to the spacetime of the next section, which is not tarentin. If $\Omega=\R\times E$ with $E$ of finite dimension, the norm of the solution tends to infinity. In infinite dimension, a solution may stop and be bounded, because a continuous map need not be bounded on a bounded set.
+
+\subsection{The spacetime of events}\label{sec:ode-events}
+
+Now we look at all the solutions at once. An event is a point $(t,x)$ of $\Omega$, and it acts on the events through which its solution goes.
+
+\begin{structural}
+\begin{definition}[Causality of an ordinary differential equation]\label{def:ode-causality}\lean{Causal.Ode.causality, Causal.Ode.causality_le_iff}
+For an open set $U$ of $\Omega$, and $p=(t,x)$ and $q=(t',x')$ in $U$, we write $p\leq_Uq$ if $p=q$, or if $t<t'$ and if there is a solution $\xi$ on $[t,t']$ with $\xi(t)=x$, $\xi(t')=x'$, and $(s,\xi(s))\in U$ for all $s\in[t,t']$. The relation $\ll_U$ is empty.
+\end{definition}
+\begin{theorem}[The spacetime of events]\label{thm:ode-events}\lean{Causal.Ode.causality, Causal.Ode.causallyArcConnected, Causal.Ode.noCausalEndpoint, Causal.Ode.globallyHyperbolic, Causal.Ode.complete, Causal.Ode.inextensible_iff}
+\begin{assertions}
+\item The relations $\leq_U$ and $\ll_U$ form a causality on $\Omega$. The spacetime $\Omega$ is causally arc-connected and without end point.
+\item It is globally hyperbolic, hence complete.
+\item A causal curve $c:I\to\Omega$ is inextensible if and only if its image is the graph of a maximal solution.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) If a solution on $[t,t']$ and a solution on $[t',t'']$ have the same value at $t'$, they form a solution on $[t,t'']$: at $t'$, both one-sided derivatives are $f(t',\cdot)$. This gives the order. Monotonicity is clear, and there is nothing to say of $\ll$. For gluing, a graph is compact, and we cut $[t,t']$ into small intervals whose graphs are in one of the open sets. A graph is a causal curve. By existence, there are events before and after each event.
+
+(2) Time increases, so there is no time loop. If $p\leq m\leq q$, then $m$ is on the solution which goes from $p$ to $q$, by uniqueness. So $J(p,q)$ is empty, or is the graph of a solution on a segment, which is compact. The rest is Theorem \ref{thm:hopf-rinow} (1).
+
+(3) By uniqueness, a causal curve goes along one solution, without going back. So its image is a graph over an interval, contained in that of the maximal solution, and the curve can be prolonged to a new value if and only if it is not the whole.
+\end{proof}
+
+If $E\neq\{0\}$, this spacetime is not tarentin, since a graph has an empty interior: an event acts on a curve, not on an open set. In infinite dimension, $\Omega$ is not locally compact. For these two reasons one cannot read the closedness of $\leq$ on global hyperbolicity, and it may fail.
+
+\begin{illustration}[A missing event]{Globally hyperbolic, and $\leq$ is not closed.}\label{ex:ode-hole}\lean{Causal.Ode.hole_le, Causal.Ode.hole_not_le, Causal.Ode.hole_not_isClosed_le}
+Let $E=\R$, $\Omega=\R^2\wo\{(0,0)\}$ and $f=0$. The solutions are constant. The events $(-1,\frac1n)$ and $(1,\frac1n)$ are related, and their limits $(-1,0)$ and $(1,0)$ are not: the solution $0$ is cut in two.
+\end{illustration}
+
+\subsection{What an initial condition determines}\label{sec:ode-domain}
+
+Let $a\in\R$ be such that $S_a=\{(t,x)\in\Omega:t=a\}$ is not empty. To give an initial condition at each point of $S_a$ determines what happens at an event $p$ if the solution which goes through $p$ was, or will be, at the time $a$.
+
+\begin{structural}
+\begin{theorem}[The domain of the initial surface]\label{thm:ode-domain}\lean{Causal.Ode.isOpen_domain, Causal.Ode.isCauchySurfaceOn_domain, Causal.Ode.domain_eq_dependenceDomain, Causal.Ode.isClosed_le_domain, Causal.Ode.exists_clock, Causal.Ode.exists_causalFlow, Causal.Ode.nonempty_homeomorph_prod}
+Let $D_a$ be the set of the $p\in\Omega$ such that the maximal solution whose graph contains $p$ is defined at the time $a$.
+\begin{assertions}
+\item $D_a$ is the set of the $p\in\Omega$ such that every inextensible causal curve of $\Omega$ through $p$ meets $S_a$.
+\item $D_a$ is open, $S_a$ is a Cauchy surface of $D_a$, and $\leq$ is closed in $D_a\times D_a$.
+\item $D_a$ has a strict Cauchy time function which is $0$ on $S_a$, and a causal flow (Definition \ref{def:flow}). So $D_a$ is homeomorphic to $S_a\times\R$.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) By Theorem \ref{thm:ode-events} (3), the image of such a curve is the graph of the maximal solution through $p$. It meets $S_a$ if and only if this solution is defined at the time $a$.
+
+(2) If $\xi$ goes from $p=(t,x)$ to $S_a$, the solutions which go through the events close to $p$ exist on the same interval and reach $S_a$: for a change of $x$ this is Theorem \ref{thm:cauchy-lipschitz} (3), and a small change of $t$ amounts to a small change of $x$, by moving along the solutions. So $D_a$ is open. It contains the whole graph of a maximal solution as soon as it contains one point of it. So its inextensible curves are those of $\Omega$ which it meets, and each of them meets $S_a$, once. For $p\in D_a$, let $\pi(p)\in S_a$ be the point where its solution meets $S_a$. By Theorem \ref{thm:cauchy-lipschitz} (3), $\pi$ is continuous. For $p=(t,x)$ and $p'=(t',x')$ in $D_a$, $p\leq p'$ if and only if $\pi(p)=\pi(p')$ and $t\leq t'$, and this is a closed condition.
+
+(3) Let $O$ be the set of the $(s,y)\in\R\times E$ such that $(a,y)\in S_a$ and that the maximal solution $\xi_y$ with $\xi_y(a)=y$ is defined at the time $s$. By Theorem \ref{thm:cauchy-lipschitz} (3), $O$ is open in $\R\times E$, and the map $(s,y)\mapsto(s,\xi_y(s))$ from $O$ to $D_a$ is continuous. It is a homeomorphism: its inverse sends $p=(t,x)$ to $(t,y)$, where $\pi(p)=(a,y)$. We look for a clock on $O$ which goes to $\pm\infty$ at the ends of each interval $\{s:(s,y)\in O\}$. Let $\delta(s,y)$ be the distance from $(s,y)$ to the complement of $O$, for the distance $\max(\abs{s-s'},\norm{y-y'})$, let $w=\max(1,\frac1\delta)$, and $w=1$ if $O=\R\times E$. This is a continuous function on $O$. Let
+$$T(s,y)=\int_a^sw(r,y)\,dr .$$
+It is continuous, since $w$ is continuous on $O$, which contains the compact segment between $(a,y)$ and $(s,y)$. It is zero for $s=a$, and strictly increasing in $s$. If the interval ends at $\beta<+\infty$, then $(\beta,y)\notin O$, so $\delta(r,y)\leq\beta-r$, and $T(s,y)\to+\infty$ when $s\to\beta$; if $\beta=+\infty$, $T(s,y)\geq s-a$ for $s\geq a$. In the same way, $T(s,y)\to-\infty$ at the beginning of the interval. So $(s,y)\mapsto(y,T(s,y))$ is a bijection from $O$ onto $\{y:(a,y)\in S_a\}\times\R$. It is continuous, and its inverse too, since $T$ is strictly increasing in $s$. Read on $D_a$, the function $T$ is a strict Cauchy time function, and the translations of $T$ are a causal flow. This gives the product, or Theorem \ref{thm:splitting}.
+\end{proof}
+
+So the domain of the flow of an equation, which is a classical object, is the domain which the initial surface determines in the sense of causality. This is the pattern of the next chapter.
+
+\begin{illustration}[A solution which goes to infinity in a finite time]{The domain of $\{t=0\}$ need not be everything.}\label{ex:ode-square}\lean{Causal.Ode.square_life, Causal.Ode.square_sol, Causal.Ode.square_domain}
+Let $E=\R$, $\Omega=\R^2$ and $f(t,x)=x^2$. The solution with the value $y$ at the time $0$ is $\frac y{1-ty}$. An event $(t,x)$ is on it for $y=\frac x{1+tx}$, if $1+tx>0$. So $D_0=\{(t,x):1+tx>0\}$. The other events are on solutions which come from infinity at the time $0$ or later, or have gone to infinity at the time $0$ or before.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.85]
+\begin{scope}\clip (-3,-2) rectangle (3,2);
+\fill[blue!10] (-3,-2) rectangle (3,2);
+\fill[white] plot[domain=0.33:3,samples=50] ({\x},{-1/\x}) -- (3,-3) -- (0.33,-3) -- cycle;
+\fill[white] plot[domain=-3:-0.33,samples=50] ({\x},{-1/\x}) -- (-0.33,3) -- (-3,3) -- cycle;
+\draw[dashed] plot[domain=0.33:3,samples=50] ({\x},{-1/\x}); \draw[dashed] plot[domain=-3:-0.33,samples=50] ({\x},{-1/\x});
+\foreach \y in {0.45,0.9,1.5} \draw[red!70!black,-{Stealth}] plot[domain=-3:{1/\y-0.52},samples=40] ({\x},{\y/(1-\x*\y)});
+\foreach \y in {-0.45,-0.9,-1.5} \draw[red!70!black] plot[domain={1/\y+0.52}:3,samples=40] ({\x},{\y/(1-\x*\y)});
+\draw[red!70!black] (-3,0)--(3,0);
+\end{scope}
+\draw[thick] (0,-2)--(0,2) node[above]{$S_0$}; \node at (1.5,0.35){$D_0$};
+\draw[-{Stealth}] (-3.3,-2.35)--(3.3,-2.35) node[right]{$t$}; \draw[-{Stealth}] (-3.3,-2.35)--(-3.3,2.2) node[left]{$x$};
+\end{tikzpicture}
+\end{lecfigure}
+(Here time goes to the right, as is usual for the graph of a function.)
+\end{illustration}
+
+\subsection{A bound on the speed}\label{sec:ode-speed}
+
+Let $L>0$. We denote by $\mathscr C_L$ the causality on $\R\times E$ of the static spacetime over $E$ with the distance $\frac1L\norm{x-y}$ (Definition \ref{def:static}): a signal has a speed at most $L$.
+
+\begin{proposition}\label{prop:ode-speed}\lean{Causal.Ode.le_static_of_norm_le, Causal.Ode.mem_domain_of_norm_le}
+Assume that $\norm{f(t,x)}\leq L$ for all $(t,x)\in\Omega$. For every open set $U$ of $\Omega$ and all $p,q\in U$, if $p\leq_Uq$ for the causality of the equation, then $p\leq_Uq$ for $\mathscr C_L$. If $\Omega=\R\times E$, then $D_a=\Omega$ for every $a$, and the value at the time $a$ of the solution which goes through $(t,x)$ is at distance at most $L\abs{t-a}$ from $x$.
+\end{proposition}
+\begin{proof} A solution is $L$-Lipschitz. If $\Omega=\R\times E$, it cannot stop, by Proposition \ref{prop:ode-end} (2).
+\end{proof}
+
+Here is the first example of \emph{two causalities on the same space}. The one of the equation is exact, but one has to solve the equation to know it. $\mathscr C_L$ is \emph{faster}: it allows more signals than there are. In exchange it is the same for all the equations whose speed is at most $L$, and it says without computation, if $\Omega=\R\times E$, that the initial conditions in the ball of centre $0$ and radius $r$ determine what happens at each event $(t,x)$ with $\norm x+L\abs{t-a}\leq r$. A faster causality determines less, but it may be known in advance. We shall use this again.
+
+\begin{remark} For $E=\R^n$, the causality of the equation is that of the closed cone field $C(t,x)=\{\lambda(1,f(t,x)):\lambda>0\}$, with the empty open cone field inside it (Definition \ref{def:conefield-relations}). This has a meaning if $f$ is only continuous, when there may be several solutions with the same initial condition. Then $\leq$ says that one can go from an event to another by one of them.
+\end{remark}
+
+\subsection{Exercises}\label{sec:exo-ode}
+
+\begin{exercise}[Linear growth]\label{ex:ode-linear} Let $\Omega=\R\times E$, and assume that there is a continuous function $k:\R\to[0,+\infty[$ with $\norm{f(t,x)}\leq k(t)(1+\norm x)$ for all $(t,x)$. Show that $D_a=\Omega$ for every $a$. (This is so for $f(t,x)=A(t)x$, where $A(t)$ is a bounded operator which depends continuously on $t$.)
+\end{exercise}
+
+\begin{exercise}[Two times]\label{ex:ode-two} Let $\Omega=\R\times E$ and $a<b$. Show that the flow from $S_a\cap D_b$ to $S_b\cap D_a$ is a homeomorphism. Compute it for $f(t,x)=x^2$, $E=\R$, $a=0$ and $b=1$.
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:ode-linear} Assume that a maximal solution $\hat\xi$ stops at $\beta<+\infty$. Near $\beta$, $k\leq K$, and $\norm{\hat\xi(t)}\leq\norm{\hat\xi(b)}+K\int_b^t(1+\norm{\hat\xi})$. By Grönwall, $\hat\xi$ is bounded, so $f(t,\hat\xi(t))$ is bounded. By Proposition \ref{prop:ode-end} (2), $\hat\xi(t)$ has a limit $y$, and $(\beta,y)\notin\Omega$: this is absurd. The same holds towards the past.
+
+\solution{ex:ode-two} $S_a\cap D_b$ and $S_b\cap D_a$ are Cauchy surfaces of $D_a\cap D_b$, which is open, and contains the graph of each maximal solution that it meets. The map $\pi$ of the proof of Theorem \ref{thm:ode-domain}, for $a$ and for $b$, gives the two maps, which are continuous and inverse to each other. For $x'=x^2$, the solution $\frac y{1-ty}$ is defined on $[0,1]$ if and only if $y<1$. The map is $y\mapsto\frac y{1-y}$, from $]-\infty,1[$ onto $]-1,+\infty[$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:ode}}
+
+\begin{forauthor} This page is not part of the notes. You asked for this chapter on 2026-12-31, to open the differential constructions.
+\begin{itemize}
+\item \emph{Two spacetimes for one equation.} On the line of time, one solution is a spacetime, and the maximal solution is the theorem of Choquet-Bruhat and Geroch. On $\R\times E$, all the solutions together are a spacetime, and the domain of the flow is the domain of dependence. Is the second one what you had in mind?
+\item \emph{$\ll$ is empty} in the second one, as on the light-like line: an event acts on one curve. So this spacetime is not tarentin. It is globally hyperbolic in every dimension, but this says little here: the relation need not be closed (Example \ref{ex:ode-hole}). The example which shows why completeness is the right word in infinite dimension is another one, the static spacetime over a Hilbert space (Proposition \ref{prop:static-global}).
+\end{itemize}
+\end{forauthor}

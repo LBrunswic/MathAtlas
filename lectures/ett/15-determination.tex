@@ -1,0 +1,125 @@
+\section{What an initial condition determines}\label{ch:determination}
+
+\begin{spine}{An equation is given, and an initial condition on $S$. Where is the solution determined?}
+\item Given a causality, the \emph{domain of dependence} of $S$ is the set of the events from which all the curves towards the past meet $S$ (Definition \ref{def:dependence}).
+\item An equation is \emph{determined by the past} if, near each event, what happens there follows from what happened just before (Definition \ref{def:determined}). This is local, and it is what analysis proves.
+\item Then the values of the solution near $S$ determine it on the whole domain of dependence (Theorem \ref{thm:determination}). The passage from local to global is an argument on the order.
+\item A faster causality determines less, but it may be known in advance (Proposition \ref{prop:faster}).
+\end{spine}
+
+\noindent This chapter serves the first two reasons of the introduction. The causality of a hyperbolic equation is given by its solutions: it says which events have to be known to know another one. References: \cite{HE} for second order equations; \cite{JMR} for the influence curves of hyperbolic systems. In this chapter, $M$ is a topological spacetime, with the causality $\mathscr C=(\leq_U,\ll_U)$.
+
+\subsection{Equations, and domains of dependence}\label{sec:equations}
+
+\begin{structural}
+\begin{definition}[Equation]\label{def:equation}
+Let $B$ be a set. An \defn{equation} on a topological space $M$, with values in $B$, is the data, for each open set $U$ of $M$, of a set $\mathrm{Sol}(U)$ of maps $U\to B$, whose elements are called the \emph{solutions} on $U$, such that, for every open set $U$ of $M$:
+\begin{assertions}
+\item \emph{(restriction)} for every $u\in\mathrm{Sol}(U)$ and every open set $V\subset U$, we have $u_{|V}\in\mathrm{Sol}(V)$;
+\item \emph{(gluing)} for every family $(U_i)_{i\in I}$ of open sets of $M$ with union $U$, and every map $u:U\to B$, if $u_{|U_i}\in\mathrm{Sol}(U_i)$ for all $i\in I$, then $u\in\mathrm{Sol}(U)$.
+\end{assertions}
+\end{definition}
+\begin{definition}[Domain of dependence]\label{def:dependence}
+Let $S\subset M$.
+\begin{assertions}
+\item The \defn[domain of dependence]{future domain of dependence} $D^+(S)$ of $S$ is the set of the $p\in M$ such that, for every causal curve $c:I\to M$ which is inextensible before its beginning (Definition \ref{def:inextensible}) and for which $I$ has a greatest element $b$ and $c(b)=p$, the set $c(I)\cap S$ is not empty.
+\item The \emph{past domain of dependence} $D^-(S)$ is the same set for the opposite causality (Definition \ref{def:induced}).
+\end{assertions}
+\end{definition}
+\end{structural}
+
+So the solutions form a sheaf of sets, as the causalities do. A differential equation is one, whatever its order: that a map of class $C^k$ satisfies it can be checked near each point. We have $S\subset D^+(S)$. If $S$ is a Cauchy surface of $M$, then $M=D^+(S)\cup D^-(S)$: if a curve which ends at $p$ and is inextensible before its beginning, and one which begins at $p$ and is inextensible after its end, do not meet $S$, we put them end to end, and obtain an inextensible curve which does not meet $S$.
+
+\begin{illustration}[A segment]{The domain of dependence is a triangle, and its slope is the speed.}\label{ex:triangle}\lean{Causal.Causality.static_futureDomain_ball, Causal.Causality.speed_futureDomain_ball, Causal.Causality.speed_futureDomain_ball_normed}
+In a static spacetime $\R\times X$ with $X$ complete, let $x_0\in X$, $r\geq0$ and $S=\{0\}\times\{x:d(x,x_0)\leq r\}$. Assume that, for every $x\in X$ and every $\ell\geq0$, there is $y\in X$ with $d(x,y)=\ell$ and $d(x_0,y)=d(x_0,x)+\ell$: the shortest path from $x_0$ to $x$ can be continued. This holds for $\R^n$, $n\geq1$, and for a separable Hilbert space which is not $\{0\}$. Then $D^+(S)=\{(t,x):t\geq0,\ d(x,x_0)+t\leq r\}$. If the speed is at most $L$ in place of $1$, we have $d(x,x_0)+Lt\leq r$: the slower the signals, the larger the domain.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.9]
+\fill[blue!8] (-2,0)--(0,3)--(2,0)--cycle; \fill[blue!22] (-2,0)--(0,2)--(2,0)--cycle;
+\draw[blue!60!black] (-2,0)--(0,2)--(2,0); \draw[blue!60!black,dashed] (-2,0)--(0,3)--(2,0);
+\draw[line width=1.8pt] (-2,0)--(2,0); \draw (-3,0)--(3,0); \node[below] at (0,0){$S$};
+\node at (0,0.75){speed $1$}; \node[right] at (0.75,2){slower};
+\draw[red!70!black,-{Stealth}] (1.55,1.35) .. controls (1.7,0.9) and (2.3,0.6) .. (2.5,0); \fill (1.55,1.35) circle(1.4pt);
+\draw[-{Stealth}] (-3.2,0)--(-3.2,2) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+\subsection{From local to global}\label{sec:determination}
+
+What does \enquote{the causality of an equation} mean? Not that a signal goes along each causal curve, but that nothing arrives in another way. This can be said near an event: if two solutions are equal just before $p$, they are equal at $p$.
+
+\begin{structural}
+\begin{definition}[Determined by the past]\label{def:determined}
+Let an equation on $M$ be given. A solution $u\in\mathrm{Sol}(M)$ is \defn[determined by the past]{determined by the past}, for the causality $\mathscr C$, if every $p\in M$ and every neighbourhood $N$ of $p$ have an open set $U$ with $p\in U\subset N$ and the following property. Let $v\in\mathrm{Sol}(U)$ be such that every $y\in U$ with $y\leq_Up$ and $y\neq p$ has a neighbourhood on which $v=u$. Then $p$ has a neighbourhood on which $v=u$. The solution is \emph{determined by the future} if it is determined by the past for the opposite causality.
+\end{definition}
+\begin{theorem}[The domain of dependence is determined]\label{thm:determination}\lean{Causal.Causality.DeterminedByPast.eventuallyEq_of_mem_futureDomain}
+Let $M$ be causally arc-connected. Let $u\in\mathrm{Sol}(M)$ be determined by the past, let $S$ be a closed subset of $M$, and let $v\in\mathrm{Sol}(M)$ be equal to $u$ on a neighbourhood of $S$. Then every point of $D^+(S)$ has a neighbourhood on which $v=u$.
+\end{theorem}
+\end{structural}
+
+Nothing is said of the equation, nor of global hyperbolicity: the domain $D^+(S)$ contains what is needed.
+
+\begin{proof} We say that a point is \emph{good} if $v=u$ on a neighbourhood of it. The set of the good points is open and contains $S$. Assume that a point $p\in D^+(S)$ is not good. We work in the open set $M'=M\wo S$, with its relation $\leq_{M'}$, and we let $P$ be the set of the $z\in M'$ which are not good and satisfy $z\leq_{M'}p$. It contains $p$.
+
+\emph{A sequence $(z_k)$ of $P$ which is decreasing for $\leq_{M'}$ converges, to a point of $P$ which is before all of them.} This is clear if it is constant after some rank. Otherwise we put end to end causal curves of $M'$ from $z_{k+1}$ to $z_k$ and from $z_0$ to $p$. We obtain a causal curve $c:\,]-\infty,0]\to M'$ with $c(0)=p$, which does not meet $S$. As $p\in D^+(S)$, it is not inextensible before its beginning. So there are a causal curve $c':I'\to M$ and a strictly increasing map $\varphi:\,]-\infty,0]\to I'$ with $c=c'\circ\varphi$, such that $I'$ has a point before the interval $\varphi(]-\infty,0])$. Hence $a=\inf\varphi$ is in $I'$. Let $x=c'(a)$. As $c'$ is continuous, $c(t)\to x$ when $t\to-\infty$, and $z_k\to x$. The point $x$ is not good, since the good points form an open set; in particular $x\notin S$. So $c'$ is in $M'$ on each interval $[a,\varphi(t)]$, and $x=c'(a)\leq_{M'}c(t)$ for all $t\leq0$. So $x$ is before all the $z_k$ in $M'$, and $x\in P$.
+
+By Lemma \ref{lem:minimal}, applied to the spacetime $M'$, there is $w\in P$ which has no other point of $P$ before it for $\leq_{M'}$. Let $U\subset M'$ be an open neighbourhood of $w$ as in Definition \ref{def:determined}. If $y\leq_Uw$ and $y\neq w$, then $y\leq_{M'}w\leq_{M'}p$, so $y\notin P$: it is good. As $v_{|U}\in\mathrm{Sol}(U)$, it follows that $w$ is good: a contradiction.
+\end{proof}
+
+The same holds for $D^-(S)$, if $u$ is determined by the future. The proof looks for a first event at which the two solutions differ, as in Proposition \ref{prop:first}. For a wave, one usually looks for it with a time function; here the order is enough.
+
+\begin{proposition}[A faster causality]\label{prop:faster}\lean{Causal.Causality.DeterminedByPast.of_faster, Causal.Causality.futureDomain_subset_of_nested}
+Let $\mathscr C'=(\leq'_U,\ll'_U)$ be a causality on $M$ such that $x\leq_Uy$ implies $x\leq'_Uy$, for every open set $U$ of $M$ and all $x,y\in U$. A solution which is determined by the past for $\mathscr C$ is determined by the past for $\mathscr C'$. If moreover every causal curve which is inextensible before its beginning for $\mathscr C$ is so for $\mathscr C'$, then the domain $D^+(S)$ for $\mathscr C'$ is contained in the one for $\mathscr C$.
+\end{proposition}
+\begin{proof} A point which is before $p$ for $\mathscr C$ is before $p$ for $\mathscr C'$: so the hypothesis on $v$ in Definition \ref{def:determined} is stronger for $\mathscr C'$, and the same sets $U$ are suitable. A causal curve for $\mathscr C$ is one for $\mathscr C'$, so the second assertion is the definition.
+\end{proof}
+
+So an equation does not have one causality, but all those which are fast enough. The most precise information is given by the slowest one, if there is a slowest one: for each class of equations, that is a theorem to be proved, and not a definition. One can always use a faster one which is easier to know, as $\mathscr C_L$ in Section \ref{sec:ode-speed}. And the domain which the initial condition determines may be larger than $D^+(S)$, for instance by continuity at its boundary.
+
+\subsection{Three equations}\label{sec:three-equations}
+
+\begin{illustration}[Transport]{The causality of an ordinary differential equation is that of a partial differential equation.}\label{ex:transport}\lean{Causal.Ode.transport_determinedByPast, Causal.Ode.transport_determinedByFuture, Causal.Ode.mem_transport_iff_fderiv}
+Let $f:\Omega\to E$ be as in Chapter~\ref{ch:ode}. Let $\mathrm{Sol}(U)$ be the set of the continuous functions $u:U\to\R$ which are constant along the solutions of $x'=f(t,x)$ in $U$. If $E=\R^n$ and $u$ is of class $C^1$, this is the equation $\partial_tu+f\cdot\nabla_xu=0$. Its solutions are determined by the past, and by the future, for the causality of Definition \ref{def:ode-causality}: if $v=u$ near an event $y$ which is just before $p$ on its solution, then $v=u$ near $p$, because the solutions which pass near $p$ have passed near $y$.
+\end{illustration}
+
+\begin{structural}
+\begin{theorem}[Linear waves]\label{thm:linear-waves}\admitted{classical: the energy estimate, \cite[Section 7.4]{HE}. The local uniqueness across a space-like hypersurface is in Lean, for symmetric hyperbolic systems (\texttt{SymmetricHyperbolic}); its application to Definition \ref{def:determined} is not}
+Let $M$ be a manifold of class $C^\infty$, $g$ a Lorentzian metric of class $C^\infty$ on $M$ with a time orientation, and let $\mathrm{Sol}(U)$ be the set of the functions $u:U\to\R$ of class $C^2$ such that $\Box_gu+X(u)+au=h$, where $X$ is a vector field and $a$, $h$ are functions of class $C^\infty$ on $M$. All the solutions are determined by the past and by the future, for the causality of $g$ (Definition \ref{def:metric}).
+\end{theorem}
+\end{structural}
+\begin{proof}[Idea] The difference $w$ of two solutions satisfies the equation with $h=0$. Let $w=0$ near each $y\neq p$ of $\Jm U(p)$, where $U$ is small, and let $\Sigma$ be a small space-like hypersurface just before $p$. The set $\Jm U(p)\cap\Sigma$ is compact, so $w$ is zero on a neighbourhood $\Sigma'$ of it in $\Sigma$, with its first derivatives. The energy of $w$ on the later slices is controlled by the energy on $\Sigma'$, as long as the light cones towards the past fall in $\Sigma'$. This is so for all the events near $p$.
+\end{proof}
+
+So $D^+(S)$ is determined by the values of $u$ near $S$, in the sense of the light cones: this is the usual theorem, and what is specific to the equation is only the \enquote{Idea} above. For a linear hyperbolic system, the velocities allowed at a point form a closed convex cone, which is given by the terms of highest order. The curves along these cones are the \emph{influence curves} of \cite{JMR}, that is, the causal curves of a cone field (Definition \ref{def:conefield-relations}); and, if local uniqueness at space-like hypersurfaces is known, the points which no influence curve reaches from outside an open set of the initial surface $\{t=0\}$ are determined by the initial condition on it. The authors say \enquote{nearly optimal}: more may be determined. For the wave equation in dimension $3+1$, for instance, a signal from a point stays on the light cone, and does not enter it.
+
+\begin{illustration}[Heat]{With an unbounded speed, an initial condition determines nothing.}\label{ex:heat}\lean{Causal.galileoCurve_futureDomain_slice}
+In Galileo's spacetime (Example \ref{ex:galileo}), let $S=\{t=0\}$. A causal curve from $p$ towards the past may go to infinity in space before it reaches the time $0$: it is inextensible before its beginning, and does not meet $S$. So $D^+(S)=S$. This is what happens for the equation $\partial_tu=\partial_x^2u$: Tychonoff has given a solution of class $C^\infty$ on $\R^2$ which is $0$ for $t\leq0$, and is not $0$ for $t>0$ \cite{Tyc}. Something has come from infinity. To have uniqueness, one adds a condition at infinity, and this is not local.
+\end{illustration}
+
+\subsection{When the causality depends on the solution}\label{sec:depends-on-solution}
+
+For a non-linear equation, the speed of a signal depends on the solution. Definition \ref{def:determined} is about \emph{one} solution $u$ and one causality, and so is Theorem \ref{thm:determination}. So they apply as they are: with the causality $\mathscr C_u$ of $u$, every other solution $v$ which is equal to $u$ near $S$ is equal to $u$ on the domain $D^+(S)$ of $\mathscr C_u$. But two solutions with the same initial condition have two causalities, two domains of definition, and two domains of dependence. To compare them is the subject of the next chapter. And when the unknown is a metric, which has light cones of its own, there are two causalities for one solution: this is Chapter~\ref{ch:two}.
+
+\subsection{Exercises}\label{sec:exo-determination}
+
+\begin{exercise}[Not closed]\label{ex:not-closed} On $\Mink1$, let $S$ be the set of the $(0,x)$ with $x$ rational. Determine $D^+(S)$. Does Theorem \ref{thm:determination} say something interesting for the closed set $\overline S$?
+\end{exercise}
+
+\begin{exercise}[Two speeds]\label{ex:two-speeds} On $\R^2$, let $(u,v)$ satisfy $\partial_t^2u=\partial_x^2u$ and $\partial_t^2v=4\,\partial_x^2v+u$. For which static causalities are the solutions determined by the past? Is $u$ alone determined on a larger domain than $(u,v)$?
+\end{exercise}
+
+\subsection{Solutions of the exercises}
+
+\solution{ex:not-closed} A vertical curve above $(0,x)$, $x$ irrational, does not meet $S$, and one goes from each $(t,x)$ with $t>0$ to such a point. So $D^+(S)=S$. For $\overline S=\{t=0\}$, $D^+(\overline S)=\{t\geq0\}$, but the hypothesis is that $v=u$ on a neighbourhood of $\overline S$, in $\R^2$, and not only near the rational points of the axis with neighbourhoods as small as we want. For continuous solutions, to be equal on neighbourhoods of all the points of $S$ gives the equality on the axis, and not near it.
+
+\solution{ex:two-speeds} For the speed $2$, and for all the faster ones. Indeed if $(u,v)=(u',v')$ just before $p$ in the cone of slope $2$, it is so in the cone of slope $1$, so $u=u'$ near $p$ by Theorem \ref{thm:linear-waves}; then $v-v'$ satisfies a wave equation without second member, for the metric $-4\,dt^2+dx^2$. For $u$ alone, the speed $1$ is enough, and its domain is larger. The speed $1$ is not enough for the pair: $v$ may be a wave which goes at the speed $2$, with $u=0$.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:determination}}
+
+\begin{forauthor} This page is not part of the notes. You asked for it on 2026-12-31: \enquote{the domain an initial condition fully determines is the set of point from which all past curves intersect the initial condition surface}.
+\begin{itemize}
+\item \emph{This is Theorem \ref{thm:determination}}, in one direction: the domain of dependence is determined. What it needs is local (Definition \ref{def:determined}), and the rest is order. The other direction, that nothing more is determined, depends on the equation: a solution which is continuous is determined on the closure too, and the causality has to be the slowest one.
+\item \emph{I had proposed to define the causality of an equation as the slowest one which controls it.} I do not do it: I do not know that there is a slowest one, even for the equation of transport. What replaces it is Proposition \ref{prop:faster}. Is this right for you?
+\item \emph{Theorem \ref{thm:linear-waves}} is the only statement of the chapter which is quoted, and not proved.
+\end{itemize}
+\end{forauthor}

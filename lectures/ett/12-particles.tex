@@ -4,6 +4,7 @@
 \item A flat spacetime with particles is made of open sets of the models of Chapter~\ref{ch:models}, glued by isometries (Definition \ref{def:singular}). Each particle has a type, and the causality comes with the gluing (Proposition \ref{prop:singular-type}).
 \item It has all the local properties which Part I asks for, massive particles and BTZ lines together (Theorem \ref{thm:singular-local}).
 \item Hence Geroch's theorem holds (Theorem \ref{thm:singular-geroch}).
+\item They can be made with polyhedra and a correspondence of their facets. The particles are along the edges. The type of a massive one is a sum of angles (Theorem \ref{thm:polyhedra}).
 \item The method of cone fields gives a smooth clock, for coordinates chosen along the lines (Theorem \ref{thm:singular-smooth}).
 \item Two things are left to geometry: an isometry is determined by a small open set, and it can be continued along a particle (Proposition \ref{prop:singular-restart}). Hence there is one maximal Cauchy extension (Theorem \ref{thm:singular-cbg}).
 \end{spine}
@@ -261,6 +262,76 @@ the fibres of $C$ are contained in a constant closed cone, which is in the half-
 \end{proof}
 
 The clock $T$ is smooth for the chosen structure. That it is a clock, and that its levels are Cauchy surfaces, does not depend on the choice.
+
+\subsection{Polyhedra, and what appears along their edges}\label{sec:polyhedra}
+
+Here is how such spacetimes are made in practice. One takes polyhedra in $\Mink2$, and says which facet is glued to which one, and how. Across a facet, the result is flat. Along an edge, a particle appears, and its type is read on the polyhedra.
+
+\begin{definition}[Polyhedra with a correspondence of facets]\label{def:polyhedra}
+Let $G$ be the group of Definition \ref{def:model-isometry}.
+\begin{assertions}
+\item A \emph{polyhedron} is the intersection $P$ of finitely many closed affine half-spaces of $\Mink2$, with a non-empty interior. A \emph{facet} of $P$ is a set $P\cap\Pi$, where $\Pi$ is the boundary plane of one of these half-spaces, if it is not contained in a line. An \emph{edge} of $P$ is the intersection of two different facets, if it has at least two points: it is a segment, a half-line or a line. A \emph{vertex} is an end of an edge.
+\item A \defn{correspondence of facets} on a finite family $(P_i)_{i\in I}$ of polyhedra is the data, for each facet $F$ of each $P_i$, of a facet $F'$ of a polyhedron $P_{j}$ and of $g_F\in G$, such that $(j,F')\neq(i,F)$, that $g_F(F)=F'$, that $(F')'=F$ and $g_{F'}=g_F^{-1}$, and that $g_F(P_i)$ and $P_j$ are on the two sides of the plane of $F'$.
+\item The space $M$ of the correspondence is the quotient of the disjoint union of the $P_i$ by the smallest equivalence relation for which $x\in F$ is equivalent to $g_F(x)$ for every facet $F$. The image in $M$ of the union of the edges is denoted by $\operatorname{Sk}(M)$.
+\end{assertions}
+\end{definition}
+
+In \assertion{2}, a facet is not glued to itself. Indeed, if $g_F(F)=F$ and $g_F=g_F^{-1}$, and if $g_F$ exchanges the two sides of the plane of $F$, then $g_F$ is the rotation of angle $\pi$ about a time-like line of this plane, which meets $F$. This line would be a particle of type $\pi$ in the middle of a facet. To obtain it, one first cuts the polyhedron by another plane which contains the line: then it is an edge.
+
+Let $e$ be an edge of $P_{i_1}$, between the facets $E_1$ and $F_1$. We glue $F_1$ to $F_1'$, a facet of $P_{i_2}$; the edge $g_{F_1}(e)$ of $P_{i_2}$ is between $F'_1$ and another facet $F_2$; we glue $F_2$ to $F_2'$, and so on. There are finitely many facets and edges, and each step can be undone. So we come back to the edge $e$, by the facet $F'_k=E_1$; let $k$ be the number of steps, the first time. The \emph{turn} around $e$ is the element $h_e=g_{F_k}\cdots g_{F_1}$ of $G$, with $h_e(e)=e$. If we carry back the polyhedra by the $g$'s, we see $k$ wedges around the line of $e$, one after the other: $P_{i_1}$, $g_{F_1}^{-1}(P_{i_2})$, $g_{F_1}^{-1}g_{F_2}^{-1}(P_{i_3})$, \dots
+
+\begin{lecfigure}[Around a time-like edge, seen from above: the wedges, one after the other, and the last facet, which is glued to the first one.]
+\begin{tikzpicture}[scale=0.95]
+\fill[blue!8] (0,0)--(0:2) arc (0:70:2)--cycle; \fill[blue!16] (0,0)--(70:2) arc (70:150:2)--cycle; \fill[blue!24] (0,0)--(150:2) arc (150:250:2)--cycle;
+\draw[thick] (0,0)--(0:2.1) (0,0)--(250:2.1); \draw (0,0)--(70:2.1) (0,0)--(150:2.1);
+\fill (0,0) circle(1.7pt) node[below right]{$e$};
+\node at (35:1.25){$P_{i_1}$}; \node at (110:1.3){$P_{i_2}$}; \node at (200:1.25){$P_{i_3}$};
+\draw[-{Stealth},red!70!black] (245:2.3) arc (245:355:2.3) node[midway,below right]{$h_e$};
+\end{tikzpicture}
+\end{lecfigure}
+
+\begin{structural}
+\begin{theorem}[Gluing polyhedra]\label{thm:polyhedra}\admitted{proved here; not in Lean}
+Let $M$ be the space of a correspondence of facets on a finite family of polyhedra of $\Mink2$.
+\begin{assertions}
+\item $M\wo\operatorname{Sk}(M)$ is a flat spacetime of dimension $3$.
+\item Let $M^*$ be the space $M$ without the images of the vertices. Assume that, for every edge $e$, the turn $h_e$ is the identity on $e$, and that $e$ is of one of the following kinds.
+\begin{itemize}
+\item \emph{Time-like.} Let $\alpha$ be the sum of the angles of the wedges around $e$, each of them being measured in a plane orthogonal to $e$.
+\item \emph{Light-like, at the beginning.} The $k$ wedges, carried back around the line of $e$ as above, are in the closed half-space of the points which are not chronologically before a point of this line, that is, in $\{b\geq0\}$ if the line is $\Delta=\{b=y=0\}$ (Section \ref{sec:btz}).
+\end{itemize}
+Then $M^*$ is Hausdorff with a countable basis, and it is a flat spacetime with particles. In $M^*$, the points of a time-like edge are singular of type $\alpha$ if $\alpha\neq2\pi$, and regular if $\alpha=2\pi$. The points of a light-like edge are on a BTZ line.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) A point of a facet $F$ which is on no edge is identified with one point only, $g_F(x)$. Let $B$ be a small ball around $x$. The sets $B\cap P_i$ and $g_F(B)\cap P_j$ are glued along $F$; the identity on the first one and $g_F^{-1}$ on the second one give a homeomorphism onto $B$. So we have charts with values in $\Mink2$, whose changes are the $g_F$ and the identity. Two different points of $M\wo\operatorname{Sk}(M)$ have disjoint neighbourhoods, of the same form.
+
+(2) The maps $g_F$ send edges to edges and vertices to vertices. Let $X$ be the disjoint union of the polyhedra without their vertices; its image is $M^*$. Let us go around the edges. As the turns fix each point of the edges, a point of an edge is identified with finitely many ones. So the equivalence relation on $X$ is made of finitely many homeomorphisms between closed sets of $X$, the $g_F$ and their composites along the edges: it is closed, its classes are finite, and the projection $X\to M^*$ is a closed map. Hence $M^*$ is Hausdorff, with a countable basis.
+
+Let $x$ be on an edge $e$, not at an end of it, and let us carry the wedges around the line $L$ of $e$, as above. Near $x$, $M^*$ is the union of the wedges, where the last facet is glued to the first one by $h_e$, which fixes each point of $L$.
+
+\emph{Time-like case.} We may suppose that $L$ is the time axis. With the coordinates $(t,r,\theta)$, $\theta\in\R$, the $k$ wedges are the sectors between the angles $0=\theta_0<\theta_1<\dots<\theta_k=\alpha$. The elements of $G$ which fix each point of $L$ are the rotations about $L$. So $h_e$ glues $\theta=0$ to $\theta=\alpha$ with the same $t$ and the same $r$, and a neighbourhood of $x$ is isometric to a neighbourhood of a point of the line of $\mathbb E_\alpha$. If $\alpha=2\pi$, this is $\Mink2$.
+
+\emph{Light-like case.} We may suppose that $L=\Delta$. The elements of $G$ which fix each point of $\Delta$ are the $P_\varphi$, and they preserve $\{b\geq0\}$. No facet of a wedge is in the plane $\{b=0\}$: the wedges on its two sides would not be both in $\{b\geq0\}$. On $\{b>0\}$ we have the coordinates $(\tau,r,\theta)$ of \eqref{eq:dev}, $\theta\in\R$, in which a half-plane which starts from $\Delta$ is $\{\theta=\text{constant}\}$. If we go around $e$ in the right direction, the wedges are the sectors between $0=\theta_0<\dots<\theta_k=\ell$. As $\theta$ is bounded on them, a point tends to a point of $\Delta$ if and only if $r\to0$ and $\tau$ converges, as in $\mathbb E_0$. And $h_e$, which is one of the $P_\varphi$, glues $\theta=0$ to $\theta=\ell$ with the same $\tau$ and the same $r$. This is $\mathbb E_0$ with the period $\ell$ in place of $2\pi$, and the isometry $(a,b,y)\mapsto(\lambda a,b/\lambda,y)$ of $\Mink2$, with $\lambda=2\pi/\ell$, brings it back to $\mathbb E_0$, since it sends $\Delta$ to itself and $\theta=-y/b$ to $\lambda\theta$.
+
+These charts are compatible with those of (1) off the edges, hence compatible with each other.
+\end{proof}
+
+\noindent\emph{Complicated points, and nothing to solve}: the type of a massive particle is a sum of angles, and there is no angle at all to compute along a light-like edge. The hypotheses cannot be forgotten.
+\begin{itemize}
+\item \emph{The turn is the identity on $e$.} This is automatic if $e$ is a time-like or light-like segment, or a time-like half-line, since $h_e$ preserves the direction of time. On a line, $h_e$ can be a translation, and the edge becomes a circle. On a light-like line or half-line, it can also be a dilation. Then each orbit has the fixed point as a limit, and $M$ is not Hausdorff.
+\item \emph{The side of a light-like edge.} If the wedges are in $\{b\leq0\}$, one obtains $\mathbb E_0$ with time reversed, which is not one of our models. If they are on both sides of $\{b=0\}$, the points of $e$ are regular if the wedges make exactly one turn and $h_e$ is the identity of $\Mink2$. If not, this is another singular line.
+\item \emph{Space-like edges.} If $h_e$ is the identity on $e$, it is a boost, or the identity of $\Mink2$. If it is the identity and the wedges make one turn, the points of $e$ are regular. If the wedges are all in the future of $e$, one obtains Misner's cone (Example \ref{ex:misner}), which is not tarentin. There are other cases, as the lines of tachyons \cite[Section 3]{BBS1}.
+\item \emph{The vertices.} Several particles can meet at a vertex, or begin there. This needs other models \cite{BBS1}, and we have taken these points out.
+\end{itemize}
+
+\begin{illustration}[Prisms]{Every closed oriented polyhedral surface gives a static spacetime with massive particles.}\label{ex:prisms}\admitted{Theorem \ref{thm:polyhedra} and Proposition \ref{prop:static-global}}
+Let us glue Euclidean triangles $T_i$ along their sides, two by two and preserving the orientation: we obtain a closed surface $X$ with a flat metric and conical points. The prisms $\R\times T_i$ are polyhedra without vertex, whose edges are time-like, with the turn equal to the identity. The result is $\R\times X$, where the distance of $X$ is the length of the shortest path, with one particle at each vertex of the triangulation around which the sum of the angles is not $2\pi$. As $X$ is compact, it is globally hyperbolic. The surface of a cube (Exercise \ref{ex:cube}) is of this kind.
+\end{illustration}
+
+\begin{illustration}[Cones over hyperbolic triangles]{A cusp gives a BTZ line.}\label{ex:radiant}\admitted{Theorem \ref{thm:polyhedra}}
+The hyperbolic plane is the surface $\{t^2=x^2+y^2+1,\ t>0\}$ of $\Mink2$. Let $T$ be a hyperbolic triangle, and let $P$ be the union of the closed half-lines which start from the origin $0$ and meet $T$. It is a polyhedron with one vertex, $0$. Its facets are in the planes which contain $0$ and the sides of $T$. At a vertex of $T$ in the plane, the edge is time-like, and its angle is that of $T$. If $T$ is \emph{ideal}, its three vertices are at infinity, and the edges of $P$ are light-like half-lines, which we add. As $P$ is in the closed future cone of $0$, it is in the half-space $\{b\geq0\}$ of each of them. Let us glue finitely many ideal triangles along their sides by hyperbolic isometries which preserve the orientation, so as to obtain a complete surface $\Sigma$. It has finite area. That $\Sigma$ is complete says that the turn around each cusp is parabolic: it fixes the edge pointwise. (If not, one of the turns is a dilation of its edge.) So the $P$'s, without their vertex $0$, give a flat spacetime with particles, which is $]0,+\infty[\,\times\Sigma$ with one BTZ line for each cusp. If one takes out the lines, one has the flat spacetime which is made from $\Sigma$, and Chapter~\ref{ch:adding} explains why the lines can be added.
+\end{illustration}
 
 \subsection{Examples, and what they show}\label{sec:examples8}
 

@@ -1,0 +1,115 @@
+\section{Equations on metrics: two causalities}\label{ch:two}
+
+\begin{spine}{The unknown is a metric, which has its light cones. The equation has its own causality. Which one do the theorems speak of?}
+\item The maximal Cauchy extension is that of the \emph{equation}: \enquote{Cauchy surface}, \enquote{globally hyperbolic} and \enquote{restart} are for its causality (Section \ref{sec:which}).
+\item What passes from a faster causality to a slower one: no time loop, a clock, a Cauchy surface, global hyperbolicity (Theorem \ref{thm:two}). Nothing passes in the other direction.
+\item For Einstein's equation in vacuum, and for the $f(R)$ theory, the two causalities are the same. For matter, and for the generalisations of Einstein's equation, they may differ (Section \ref{sec:cases}).
+\end{spine}
+
+\noindent This chapter serves the second reason of the introduction. It contains no new theorem on an equation: it says how the known ones fit in Part I. References: \cite{CBG,Sbi} for Einstein's equation; \cite{LM} for the $f(R)$ theory; \cite{Rea} for theories with several cones; \cite{ERS} for equations on a fixed space.
+
+\subsection{Which causality?}\label{sec:which}
+
+Let $M$ be a manifold with a solution $s$ of an equation, which contains a metric $g$ with a time orientation: $s$ may be $g$ alone, or $g$ with matter fields. There are two causalities on $M$.
+\begin{itemize}
+\item $\mathscr C_g$ is that of the light cones of $g$ (Definition \ref{def:metric}). It says where an observer can go.
+\item $\mathscr C_s$ is one for which $s$ is determined by the past and by the future. It says what has to be known in order to know the solution. For an equation on a fixed space, this is Definition \ref{def:determined}. An equation which determines $g$ only up to a change of coordinates, as Einstein's equation, never satisfies this definition: the image of $g$ by a diffeomorphism which is the identity just before $p$, and not near $p$, is another solution. For such an equation, the definition is applied after a choice of coordinates which makes it hyperbolic (Example \ref{ex:einstein}); without coordinates, it is replaced by the restart (Definition \ref{def:restart}), where the solutions are compared by isometries.
+\end{itemize}
+
+The theorem of Choquet-Bruhat and Geroch (Theorem \ref{thm:cbg}) is about a geometry (Definition \ref{def:geometry}): each structure $s$ comes with one causality. \emph{This has to be $\mathscr C_s$}, because the restart is the uniqueness of the solution near a first boundary point, where all the curves towards the past which matter for the equation are already in the common part. The metric $g$ is then a part of the structure, which the morphisms preserve, and $\mathscr C_g$ is one more causality which they preserve. The geometry is rigid, since a morphism is a local isometry of $g$. So if $\mathscr C_s$ satisfies the condition \assertion{3} of Definition \ref{def:geometry}, and if solutions restart, there is one maximal Cauchy extension \emph{for $\mathscr C_s$}. Whether it is globally hyperbolic for its own light cones is another question.
+
+\subsection{What passes from one causality to another}\label{sec:passes}
+
+\begin{structural}
+\begin{theorem}[Two causalities]\label{thm:two}\lean{Causal.Causality.LeNested.isCausal, Causal.Causality.LeNested.stronglyCausal, Causal.Causality.LeNested.hasTimeFunction, Causal.Causality.LeNested.strictClock, Causal.Causality.isCauchySurface_of_leNested, Causal.Causality.globallyHyperbolic_of_leNested}
+Let $\mathscr C$ and $\mathscr C'$ be two causalities on a topological spacetime $M$, with $\mathscr C$ slower than $\mathscr C'$ on $M$ (Definition \ref{def:nested}).
+\begin{assertions}
+\item If $\mathscr C'$ has no time loop, or is strongly causal, or has a strict clock, the same holds for $\mathscr C$, with the same clock.
+\item Assume that $\mathscr C$ is causally arc-connected and without end point, that its relation is locally closed, and that $\mathscr C'$ has no time loop. If $S$ is a Cauchy surface for $\mathscr C'$, it is one for $\mathscr C$. If moreover $M$ is locally compact and $\mathscr C$ is tarentin, then $\mathscr C$ is globally hyperbolic.
+\end{assertions}
+\end{theorem}
+\end{structural}
+\begin{proof} (1) A time loop for $\mathscr C$ is one for $\mathscr C'$; an interval for $\mathscr C$ is contained in the interval for $\mathscr C'$ with the same ends, so a causally convex set for $\mathscr C'$ is one for $\mathscr C$; and a function which increases along $\leq'$ increases along $\leq$.
+
+(2) By (1), $\mathscr C$ has no time loop. By Lemma \ref{lem:nested-curves}, a curve which is inextensible for $\mathscr C$ is so for $\mathscr C'$. So it meets $S$ exactly once. Theorem \ref{thm:geroch-converse} gives the last assertion.
+\end{proof}
+
+So if the equation is \emph{faster} than light, or as fast, a maximal Cauchy extension is globally hyperbolic for its light cones too, and each Cauchy surface for the equation is one for the light. (The light may have others.) If the equation is \emph{slower}, this may fail:
+
+\begin{illustration}[A slow wave]{A maximal domain for the equation, which is not globally hyperbolic for the light.}\label{ex:slow}\lean{Causal.slow_diamond_example}\admitted{the domains are in Lean; that the equation is determined by the past and by the future for $\mathscr C_c$ is Theorem \ref{thm:linear-waves}}
+Let $0<c<1$ and $r>0$. On $\Mink1$, with its metric $-dt^2+dx^2$ which is given, let us consider the equation $\partial_t^2u=c^2\partial_x^2u$, with an initial condition on $S=\{0\}\times\,]-r,r[$. For the causality $\mathscr C_c$ of the speed $c$, the solution is determined on
+$$D=\{(t,x):\abs x+c\,\abs t<r\},$$
+which is globally hyperbolic, with the Cauchy surface $S$. (The set $S$ is not closed in $\Mink1$. But each event of $D$ is in $D^+(S')\cup D^-(S')$ for a segment $S'=\{0\}\times[-r',r']$ with $r'<r$, and Theorem \ref{thm:determination} applies to $S'$.) For the light, both are false: a light ray enters $D$ by its side and does not meet $S$, and the interval between two events of $D$ near its lower and upper ends is not compact, since light can leave $D$ and come back.
+\begin{lecfigure}
+\begin{tikzpicture}[scale=0.8]
+\fill[blue!12] (-1.6,0)--(0,2.6)--(1.6,0)--(0,-2.6)--cycle; \draw[blue!60!black] (-1.6,0)--(0,2.6)--(1.6,0)--(0,-2.6)--cycle;
+\draw[line width=1.8pt] (-1.6,0)--(1.6,0) node[right]{$S$}; \node at (-0.45,0.55){$D$};
+\draw[dashed,orange!80!black] (0,-2.1)--(2.1,0)--(0,2.1)--(-2.1,0)--cycle;
+\fill (0,2.1) circle(1.6pt) (0,-2.1) circle(1.6pt);
+\draw[orange!80!black,-{Stealth}] (1.25,0.55)--(0,1.8);
+\draw[-{Stealth}] (-3,-1)--(-3,1.4) node[left]{$t$};
+\end{tikzpicture}
+\end{lecfigure}
+\end{illustration}
+
+For the light, one would keep only the smaller domain $\{\abs x+\abs t<r\}$, and lose a part of what the initial condition determines. This is why the theorem is to be stated for the causality of the equation.
+
+\subsection{Several equations at the same time}\label{sec:several}
+
+A solution may have several parts, each with its speed: a gravitational field and a fluid. In the usual cases, the solution as a whole is determined by the past for a causality which is faster than all of them, as in Exercise \ref{ex:two-speeds}. (This has to be proved for each system: Proposition \ref{prop:faster} does not give it, because each part is determined by the past only if the others are known.) The slowest candidate is made of the chains of relations of one or of the other, and of their limits. For cones, this makes the cones \emph{convex}:
+
+\begin{illustration}[Two cones make a third one]{The causality made of two others is that of the convex hull.}\label{ex:hull}\admitted{proved here; not in Lean}
+On $\R^d$, let $C_1$ and $C_2$ be constant closed cone fields, contained in the same open half-space. By Exercise \ref{ex:constant}, $x\leq_iy$ if and only if $y-x\in C_i\cup\{0\}$. A chain of relations $\leq_1$ and $\leq_2$ goes from $x$ to $y$ if and only if $y-x$ is a sum of vectors of $C_1$ and of $C_2$, that is, if $y-x=0$ or $y-x$ is in the convex cone $C$ which is generated by $C_1$ and $C_2$; two steps are enough. If the two cones cross, $C$ is larger than their union: a signal which changes its carrier on the way goes where neither of the two carriers goes.
+\end{illustration}
+
+Reall finds this for theories of gravity whose equations are of second order. He defines the causal cone at a point as the dual of a convex cone given by the equation; in general it is \emph{not} the light cone of the metric. When the equation splits into two factors, each with the cones of an effective metric, and these cones cross, the causal cone is the convex hull of their union \cite[Section 4.6]{Rea}.
+
+\subsection{The known cases}\label{sec:cases}
+
+\begin{illustration}[Einstein's equation in vacuum]{One causality.}\label{ex:einstein}\lean{Lorentz.vacuum_exists_isUniversal}
+In well-chosen coordinates, the equation $\operatorname{Ric}(g)=0$ is a system of wave equations for the metric $g$ itself. So $\mathscr C_s=\mathscr C_g$, and Example \ref{ex:vacuum} gives the maximal Cauchy extension. For the coordinates themselves one is free. One may choose them by an equation which has other cones, as in \cite{KR}: these cones are those of the choice, and carry no signal.
+\end{illustration}
+
+\begin{illustration}[The $f(R)$ theory]{Two metrics, and one causality.}\label{ex:fR}\admitted{the theorem quoted is \cite[Theorem 1.1]{LM}; that conformal metrics have the same causality is Definition \ref{def:metric}}
+In the $f(R)$ theory, the scalar curvature $R$ of the metric in Einstein's action is replaced by $f(R)$, where $f$ is a function with $f'>0$ and $f''>0$ near $0$. The equation is of fourth order in $g$. LeFloch and Ma study it with the metric $g^\dagger=f'(R)\,g$, for which it becomes a system of wave equations of second order, with $f'(R)$ as one more unknown. As $g^\dagger$ is a positive multiple of $g$, the two metrics have the same light cones: $\mathscr C_{g^\dagger}=\mathscr C_g$, and it is that of the equation. They prove that asymptotically flat initial data, with a scalar field as matter, have one maximal globally hyperbolic development. For the causality, one does not have to ask which of the two metrics is the physical one. For the matter one has to: the theorem is for matter coupled to $g$, and they say that with the coupling to $g^\dagger$ the initial value problem is ill-defined.
+\end{illustration}
+
+\begin{illustration}[A fluid]{Slower than light.}\label{ex:fluid}\admitted{a description; no theorem}
+In a perfect fluid of velocity $v$, with $g(v,v)=-1$, sound goes along the cones of the metric $g+(1-c_s^2)\,v^\flat\otimes v^\flat$, where $c_s\in\,]0,1]$ is the speed of sound: in the direction of $v$ this is $-c_s^2$, and orthogonally to $v$ nothing changes. These cones are contained in the light cones. So for a fluid on a given spacetime, the situation is that of Example \ref{ex:slow}. For the fluid and the metric together, one takes the light cones.
+\end{illustration}
+
+\begin{illustration}[Lovelock, Horndeski]{Neither faster nor slower is known.}\label{ex:horndeski}\admitted{a summary of \cite{Rea}; no theorem is claimed}
+In these theories the equations are still of second order, and have several cones, which depend on the curvature. At weak coupling they are close to the light cones of $g$; but it is not claimed in \cite{Rea} that they contain them, nor that they are contained in them. So Theorem \ref{thm:two} cannot be applied: one has two causalities, and it is not known which one is slower, if one of them is.
+\end{illustration}
+
+\begin{illustration}[Beyond the maximal extension]{The causality of the metric may go on where the equation has no meaning.}\label{ex:beyond}\lean{Lorentz.Schwarzschild.sbierski_theorem_4_9, Lorentz.minkowski_isCkInextendible_zero}
+A metric which is only continuous has a causality (Chapter~\ref{ch:constructions}), and no curvature. So one can ask if a maximal Cauchy extension is contained in a larger spacetime, whose metric is continuous and satisfies no equation. The larger spacetime is not a Cauchy extension: a causal curve enters by the boundary. For the maximal Schwarzschild spacetime, Sbierski has proved that there is none \cite{Sbi2}, and a part of the proof is about causality: how a time-like curve could leave the spacetime. The other part is geometric: near the singularity, the space-like diameter is infinite.
+\end{illustration}
+
+\begin{center}\small
+\begin{tabular}{@{}p{5.1cm}p{3.6cm}p{5.3cm}@{}}
+\textbf{equation} & \textbf{$\mathscr C_s$ and $\mathscr C_g$} & \textbf{the maximal Cauchy extension is globally hyperbolic for its light cones}\\[2pt]\hline\\[-8pt]
+Einstein in vacuum & the same & yes\\
+$f(R)$ & the same & yes\\
+a wave faster than light & $\mathscr C_g$ is slower & yes (Theorem \ref{thm:two})\\
+a fluid on a given spacetime & $\mathscr C_s$ is slower & not always (Example \ref{ex:slow})\\
+Lovelock, Horndeski & no comparison is known & not known
+\end{tabular}
+\end{center}
+
+\subsection{Exercises and solutions}\label{sec:exo-two}
+
+\begin{exercise}[Time functions of two causalities]\label{ex:two-clocks} Let $\mathscr C$ be slower than $\mathscr C'$ on $M$. Is a strict Cauchy time function for $\mathscr C'$ one for $\mathscr C$? And conversely? Why \enquote{strict}?
+\end{exercise}
+
+\solution{ex:two-clocks} Under the hypotheses of Lemma \ref{lem:nested-curves}, yes: it is strict for $\mathscr C$ by Theorem \ref{thm:two} (1), and an inextensible curve for $\mathscr C$ is one for $\mathscr C'$. If it is not strict, it may be constant between $x$ and $y$ with $x\ll y$ for $\mathscr C$, because \enquote{slower} says nothing of $\ll$. The converse is false. In Example \ref{ex:slow}, $D$ has a Cauchy time function for $\mathscr C_c$, by Corollary \ref{cor:geroch}. For the light it has none, since it is not globally hyperbolic, and Corollary \ref{cor:geroch} (2) applies to $\Mink1$ and its open sets.
+
+\subsection*{Notes for the author on Chapter~\ref{ch:two}}
+
+\begin{forauthor} This page is not part of the notes. You asked for it on 2026-12-31.
+\begin{itemize}
+\item \emph{What is proved.} Theorem \ref{thm:two} and Example \ref{ex:slow}. The cases of Section \ref{sec:cases} are quoted, or described.
+\item \emph{LeFloch and Ma.} In the $f(R)$ theory the two causalities coincide, because the two metrics are conformal. Their theorem is stated for $g$, and proved with $g^\dagger$. Did you think of another point in this paper, where the causalities would differ?
+\item \emph{What would be new:} a maximal extension for a theory with two causalities which one does not know how to compare, by Theorem \ref{thm:cbg} for $\mathscr C_s$. What is missing is the local uniqueness, which is analysis.
+\end{itemize}
+\end{forauthor}
