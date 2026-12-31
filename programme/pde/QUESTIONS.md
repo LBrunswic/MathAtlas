@@ -35,10 +35,10 @@ Hence dominating cones are the duals of convex cones of « good » covectors. Co
 **checked_by: second reader.**
 
 ### R5. No bubble if and only if Osgood
-*(1) Let g be continuous, T a constant time-like vector in a chart, and |g_{y+sT} − g_y| ≤ C ω(s) locally, with ∫₀ ds/ω = ∞, ω continuous and increasing. Then locally J⁺(p) is in the closure of I⁺(p). (2) If ω is concave and the integral converges, a metric of modulus ω in dimension 1+1 has a bubble.*
+*(1) Let g be continuous, T a constant time-like vector in a chart, and |g_{y+sT} − g_y| ≤ C ω(s) locally, with ∫₀ ds/ω = ∞, ω continuous and nondecreasing, ω(0) = 0, ω > 0 after. Then locally J⁺(p) is in the closure of I⁺(p). (2) If ω is concave and the integral converges, a metric of modulus ω in dimension 1+1 has a bubble.*
 
 *Idea*: push a causal curve along T by f_ε, with f' = Kω(f) + ε; Osgood's condition gives f_ε → 0. Metrics which are Lipschitz in time are included, whatever the regularity in x; [GP, Theorem 1.3] has push-up under this condition for some products.
-**checked_by: second reader.**
+**checked_by: lean.** `Lorentz.osgood_tfae`, `Lorentz.TimeOrientation.coneCausality_pushUp_of_osgood`, `Lorentz.OsgoodBubble.isCausalBubble`.
 
 ### R6. « J or I? » depends on the class of solutions
 *Let g be a continuous Lorentzian metric, V a continuous causal vector field towards the future, w continuous and constant along all the integral curves of V. Let C_lim be the causality whose curves are the finite chains of uniform limits of time-like curves. If w = 0 near each y ≠ p before p for C_lim, then w = 0 near p.*

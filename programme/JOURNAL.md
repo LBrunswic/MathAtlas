@@ -2231,3 +2231,10 @@ One entry per iteration, appended by the loop (`.claude/skills/ett-programme/SKI
 - the answer to the author's question of 2026-12-31 is in Lean: a bound on the speed of the energy current on a slab gives a static dominating causality, and one slice determines the solution.
 - commits: b8a95a57 (pin), 18edef7b
 - in progress: T-lor-osgood-bubble. Not pushed yet: the hub gate waits for it.
+
+## 2026-12-31 · T-lor-osgood-bubble
+- closed, audit clean at the first round: for ω concave, every continuous Lorentzian metric of modulus Cω is causally plain if and only if ∫₀ ds/ω = ∞; the condition is needed along one time-like direction only. The bubbles are in dimension 1+1: nothing is claimed for a fixed higher dimension.
+- the course: Theorem thm:osgood in Chapter 3. The catalogue: R5 is checked by Lean.
+- pushed before: 6c234a52 (T-loc-dominating-energy; hub gate, no new red)
+- commits: fb57e728
+- next: the determination theorem for unknowns up to gauge (Q7), the smaller causality of the limits of time-like curves (R6), the node « stably causal » of the ladder
