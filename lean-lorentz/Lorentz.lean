@@ -118,3 +118,4 @@ import Lorentz.SmoothCauchyTime
 import Lorentz.Dominating
 import Lorentz.Osgood
 import Lorentz.WavesSlowest
+import Lorentz.MaxwellGauge

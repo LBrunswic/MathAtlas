@@ -1,0 +1,107 @@
+{
+ "package": "lean-lorentz",
+ "target": "T-lor-maxwell-gauge",
+ "files": [
+  "scaffold/LorentzScaffold/MaxwellGauge.lean",
+  "scaffold/LorentzScaffold/MaxwellGauge/System.lean",
+  "scaffold/LorentzScaffold/MaxwellGauge/Field.lean",
+  "scaffold/LorentzScaffold/MaxwellGauge/Gauge.lean",
+  "scaffold/LorentzScaffold/MaxwellGauge/Examples.lean"
+ ],
+ "builds": true,
+ "sorry_count": 0,
+ "axioms": "the 198 constants of the modules: propext, Classical.choice, Quot.sound only. Each file typechecks with -DwarningAsError=true.",
+ "labels": [],
+ "statements": [
+  {
+   "part": "1",
+   "text": "dF = 0 and d*F = 0 contain a symmetric hyperbolic system whose energy current is in the light cone; the field is dominated by the light cones",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.Maxwell.system",
+    "SymmetricHyperbolic.Maxwell.systemAt_iff",
+    "SymmetricHyperbolic.Maxwell.symbol_fst",
+    "SymmetricHyperbolic.Maxwell.energyCurrent_eq",
+    "SymmetricHyperbolic.Maxwell.energyCurrent_mem",
+    "SymmetricHyperbolic.Maxwell.lightPair_dominates_system",
+    "SymmetricHyperbolic.Maxwell.SolvesAt.systemAt",
+    "SymmetricHyperbolic.Maxwell.lightPair_dominates_field",
+    "SymmetricHyperbolic.Maxwell.fieldForm_isSolution",
+    "SymmetricHyperbolic.Maxwell.lightPair_dominates_fieldForm"
+   ],
+   "hypotheses": [
+    {"paper": "n >= 1, R x R^n", "here": "weakened", "note": "every n; R x F, F a normed space of finite dimension with a basis b taken as orthonormal. R^n with the sup norm of Causal and every Euclidean F are both cases"},
+    {"paper": "the field has a potential", "here": "weakened", "note": "the domination is for all the two-forms of class C^k, k >= 1, with d beta = 0 and d* beta = J"},
+    {"paper": "class of A", "here": "carried", "note": "A of class C^{k+1}, k >= 1, gives dA of class C^k"}
+   ]
+  },
+  {
+   "part": "2",
+   "text": "the hypothesis of maxwell_exists_gauge holds; two potentials equivalent near S are equivalent near D+(S); from the slice, on the whole space",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast",
+    "SymmetricHyperbolic.Maxwell.minkowski_leNested_static",
+    "SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_light",
+    "SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_of_slice",
+    "SymmetricHyperbolic.Maxwell.exists_gauge_of_subset_slice",
+    "SymmetricHyperbolic.Maxwell.light_isCauchySurface_slice",
+    "SymmetricHyperbolic.Maxwell.exists_gauge_ball"
+   ],
+   "hypotheses": [
+    {"paper": "the hypotheses of the theorem on S: closed, not reached again", "here": "carried", "note": "proved for the closed subsets of a slice {t = t0}, and then not asked"},
+    {"paper": "slice {t = 0}", "here": "weakened", "note": "every slice {t = t0}"}
+   ]
+  },
+  {
+   "part": "3",
+   "text": "with a source d*dA = J",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.Maxwell.maxwellPotentialEquation",
+    "SymmetricHyperbolic.Maxwell.fieldDeterminedByPast",
+    "SymmetricHyperbolic.Maxwell.exists_gauge_futureDomain",
+    "SymmetricHyperbolic.Maxwell.exists_gauge_pastDomain",
+    "SymmetricHyperbolic.Maxwell.exists_gauge_of_slice"
+   ],
+   "hypotheses": [
+    {"paper": "J given", "here": "weakened", "note": "J : V -> V -> R any function, no regularity and no linearity: the system is applied to the difference of two fields"}
+   ]
+  },
+  {
+   "part": "instances",
+   "text": "two potentials which differ by d chi near the slice, with a field which is not 0",
+   "status": "closed",
+   "decls": [
+    "SymmetricHyperbolic.Maxwell.planeWave_example",
+    "SymmetricHyperbolic.Maxwell.curvature_eq_planeWave",
+    "SymmetricHyperbolic.Maxwell.ramp_example"
+   ],
+   "hypotheses": []
+  }
+ ],
+ "extra_decls": [
+  "Causal.PotentialGauge.constPair_smallClosedLe",
+  "Causal.PotentialGauge.constPair_le_top_iff",
+  "Causal.PotentialGauge.slopePair_causality_eq_speed",
+  "Causal.PotentialGauge.speed_isCauchySurface_slice",
+  "SymmetricHyperbolic.Maxwell.light_hypotheses",
+  "SymmetricHyperbolic.Maxwell.light_notReachedAgain",
+  "SymmetricHyperbolic.Maxwell.lightPair_orthonormal",
+  "SymmetricHyperbolic.Maxwell.maxwellPotentialEquation_orthonormal"
+ ],
+ "findings": [
+  "The SCOPE of Causal.Model.DeterminationGauge (« for n >= 2 it is a hypothesis of maxwell_exists_gauge ») can now refer to maxwell_fieldDeterminedByPast.",
+  "The roadmap proposes the scalar wave equation for each component, which needs dF of class C^2; the first order system needs only the field of class C^1."
+ ],
+ "questions": [
+  "Causal.PdeNegative.maxwellEquation n is on R x (Fin n -> R) with the norm of the maximum, where static_hypotheses has the cones max |dx_i| <= dt. Reading taken: « the light cones » are the Euclidean ones, sum dx_i^2 <= dt^2 (minkowskiPair n, mem_minkowskiPair), defined on the same space. The larger cones determine the field too (minkowski_leNested_static)."
+ ],
+ "kb_proposals": [
+  "A two-form as unknown of a symmetric system: take all the pairs (i, j), with the weight 1/sqrt 2, so that no order on the indices is needed; the energy current is in the cone by the square of C + s ^ E / sqrt 2.",
+  "An equation with a source: apply the domination to the difference of two solutions, at the solution 0 of the equation without source; no regularity of the source is needed.",
+  "Light cones on R x F for a basis b: pull back slopeClosed by a linear equivalence; it covers Fin n -> R and the Euclidean spaces.",
+  "The letter omega is a token under `open scoped ContDiff`: do not name a form with it."
+ ],
+ "notes": "Four general lemmas are in the namespace Causal.PotentialGauge; they could move to lean-causal. Only uniqueness. Potentials and gauge functions are of class C^infinity, as in Causal.Model.DeterminationGauge."
+}

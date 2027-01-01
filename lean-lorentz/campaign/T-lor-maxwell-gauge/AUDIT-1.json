@@ -1,0 +1,143 @@
+{
+ "target": "T-lor-maxwell-gauge",
+ "auditor_round": 1,
+ "verdict": "minor",
+ "labels": [
+  {
+   "label": "(no label) 1: the system and the field",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Derived by hand first. With F(v,w) = ∂_v A(w) - ∂_w A(v): dF(∂t,e_i,e_j) = 0 gives ∂t F_ij = ∂_i E_j - ∂_j E_i; div F(e_j) = J_j gives ∂t E_j = ∑ ∂_i F_ij - J_j. With C = F/√2 over all pairs the symbol is symmetric, S(dt) = 1, the current is (|E|²+|C|², -2 ∑_j F_ij E_j); |flux| ≤ 2|E| |F|_op ≤ |E|² + ½|F|²_HS. systemAt_iff, symbol_fst, inner_symbol, energyCurrent_eq and energyCurrent_mem say this. maxwellFieldEquation: β of class C^k, extDeriv β = 0, div β = J, J any function; lightPair_dominates_field asks only 1 ≤ k; past and future; every dimension."
+  },
+  {
+   "label": "(no label) 2: the hypothesis of maxwell_exists_gauge, and the gauge function",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "Elaborated types read. maxwell_fieldDeterminedByPast gives FieldDeterminedByPast for C and for C.dual, for every C with (minkowskiPair n).causality.LeNested C; its first half was passed as hF to maxwell_exists_gauge for an arbitrary such C. maxwell_exists_gauge_light: S closed, NotReachedAgain; one χ on an open O ⊇ D⁺(S), equal to χ₀ near each s ∈ S. maxwell_exists_gauge_of_slice: χ of class C^∞ on the whole space, any t₀. exists_gauge_of_subset_slice: S closed in a slice, nothing else. exists_gauge_ball: F Euclidean and not 0. The light cones are ∑ v_i² ≤ t² (mem_minkowskiPair), not those of the norm of the maximum: said in the docstrings and in the REPORT; minkowski_leNested_static is the comparison."
+  },
+  {
+   "label": "(no label) 3: a source",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "the same J for both potentials; J arbitrary"
+  },
+  {
+   "label": "(no label) instances",
+   "faithful": true,
+   "marked_correctly": true,
+   "notes": "planeWave: F = cos(x₀-t)(dx₀-dt)∧dx₁, checked by hand, F(∂t,∂₁) = -1 at 0; fieldForm (planeWave n) 0 ≠ 0 checked by a probe. rampPotential: F = 2t dt∧dx₀, div F = -2dx₀ ≠ 0. NotReachedAgain has concrete instances (light_notReachedAgain). Not vacuous."
+  }
+ ],
+ "build": {
+  "ok": true,
+  "sorry": 0,
+  "axioms": "standard",
+  "detail": "lake build LorentzScaffold.MaxwellGauge; the five files with -DwarningAsError=true; 198 constants swept. The five files with imports renamed to Lorentz.MaxwellGauge.* compile with -DwarningAsError=true in a copy outside the hub. causal_import_gate: ok."
+ },
+ "scope": "git status: only the dispatched files and the campaign directory are the closer's; programme/roadmap.toml, lectures/ett/* and RoughWaves/ belong to other sessions.",
+ "findings": [
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/Field.lean, SCOPE",
+   "what": "« if J is not linear in w, the equation has no solution » is false for maxwellFieldEquation with k = 0, which the definition allows: fderiv is 0 where a component is not differentiable. By hand, n ≥ 2: β(∂t,e₁) = g, β(∂t,e₂) = t - g, g continuous and nowhere differentiable in t and x, the other components 0: extDeriv β = 0 and div β is not additive in w. No theorem is affected: all ask 1 ≤ k.",
+   "fix": "proposed_docstring_edits[0]"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge.lean and Field.lean",
+   "what": "SymmetricHyperbolic.maxwell_eventuallyEq (Lorentz.HyperbolicSystem.Maxwell) treats the same evolution system and is cited nowhere. It is not a duplicate: uniqueness across {t = t₀} only, no cone.",
+   "fix": "proposed_docstring_edits[0], second item"
+  },
+  {
+   "severity": "minor",
+   "where": "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge.lean, checklist",
+   "what": "« n = 0 too » does not say that the statement on the field is empty there, and that for n = 1 without source the field is constant.",
+   "fix": "proposed_docstring_edits[1]"
+  }
+ ],
+ "remarks": [
+  "No name clash today. The namespace Causal.PotentialGauge is extended from lean-lorentz; no rule forbids it, and seven strict files of Lorentz already reopen Causal. If the four lemmas (constPair_smallClosedLe, constPair_le_top_iff, slopePair_causality_eq_speed, speed_isCauchySurface_slice) move to lean-causal, delete them here in the commit which moves the pin.",
+  "lean-causal, optional, for the holder of that lease: the SCOPE of Causal.Model.DeterminationGauge. The text to replace occurs once: {\"file\": \"lean-causal/Causal/Model/DeterminationGauge.lean\", \"replace\": \"is a hypothesis of `maxwell_exists_gauge`; it is the energy lemma, which is in `lean-lorentz` (`T-loc-dominating-energy`) and cannot be imported here.\", \"by\": \"is a hypothesis of `maxwell_exists_gauge`; it is proved in `lean-lorentz`, which cannot be imported here (`SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast`, `Lorentz.MaxwellGauge`).\"}"
+ ],
+ "proposed_docstring_edits": [
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/Field.lean",
+   "replace": "* `J z w` is not asked to be linear in `w`; if it is not, the equation has no solution.",
+   "by": "* `J z w` is not asked to be linear in `w`; if it is not, the equation has no solution, for `k ≥ 1` and for the potentials. `maxwellFieldEquation b J 0` has no meaning: `fderiv` is `0` where `β` is not differentiable. Every theorem asks `1 ≤ k`.\n* Uniqueness across a slice, for the components `E`, `B` of class `C¹`, is `SymmetricHyperbolic.maxwell_eventuallyEq` (`Lorentz.HyperbolicSystem.Maxwell`), by the same system; here the domination is for the light cones."
+  },
+  {
+   "file": "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge.lean",
+   "replace": "Each file has its own. Every `n` is allowed, `n = 0` too.",
+   "by": "Each file has its own. Every `n` is allowed. For `n = 0` every two-form is `0`; for `n = 1` the field without source is constant, and the new content is for `n ≥ 2`, or with a source."
+  }
+ ],
+ "graduation": {
+  "moves": [
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge.lean",
+    "lean-lorentz/Lorentz/MaxwellGauge.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/System.lean",
+    "lean-lorentz/Lorentz/MaxwellGauge/System.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/Field.lean",
+    "lean-lorentz/Lorentz/MaxwellGauge/Field.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/Gauge.lean",
+    "lean-lorentz/Lorentz/MaxwellGauge/Gauge.lean"
+   ],
+   [
+    "lean-lorentz/scaffold/LorentzScaffold/MaxwellGauge/Examples.lean",
+    "lean-lorentz/Lorentz/MaxwellGauge/Examples.lean"
+   ]
+  ],
+  "sed": "LorentzScaffold.MaxwellGauge -> Lorentz.MaxwellGauge in the import lines",
+  "order": "graduate before the edits of lectures and programme/pde: both gates resolve the names in the strict library"
+ },
+ "proposed_edits": [
+  {
+   "file": "lectures/ett/15-determination.tex",
+   "replace": "For Maxwell's equation $d{*}dA=0$, the field is not given; the same proof holds if the field of each solution is determined by the past, and in $\\R\\times\\R$ it is, because it is locally constant.",
+   "by": "For Maxwell's equation $d{*}dA=0$, the field is not given, but the light cones determine it.\n\n\\begin{proposition}[Maxwell's potential]\\label{prop:maxwell}\\lean{SymmetricHyperbolic.Maxwell.exists_gauge_of_subset_slice, SymmetricHyperbolic.Maxwell.exists_gauge_of_slice, SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_of_slice, SymmetricHyperbolic.Maxwell.fieldDeterminedByPast, SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast}\nLet $A$ and $A'$ be two one-forms of class $C^\\infty$ on $\\R\\times\\R^n$, with $d{*}dA=d{*}dA'$ for the metric $-dt^2+\\sum_idx_i^2$. Let $S$ be a closed subset of a slice $\\{t=t_0\\}$, and $\\chi_0$ a function of class $C^\\infty$ on an open set which contains $S$, where $A'=A+d\\chi_0$. We take the causality of the light cones.\n\\begin{assertions}\n\\item There is a function $\\chi$ of class $C^\\infty$ on an open set which contains $D^+(S)$, such that $A'=A+d\\chi$ there, and such that every point of $S$ has a neighbourhood on which $\\chi=\\chi_0$.\n\\item If $S=\\{t=t_0\\}$, there is such a function $\\chi$ on $\\R\\times\\R^n$.\n\\end{assertions}\n\\end{proposition}\n\\begin{proof} The one-forms $A$ of class $C^\\infty$ with $d{*}dA=J$, for the given $J$, are the solutions of an equation on which the functions $\\chi$ act. We show that they are determined by the past up to gauge. Let $A'$ be a solution on a small open set $U$ around $p$, with $A'=A+d\\chi$ near the events $y\\neq p$ which are before $p$ in $U$. The form $G=dA'-dA$ satisfies $dG=0$ and $d{*}G=0$. So each of its components in the coordinates satisfies the wave equation $\\Box w=0$, and it is zero near these events $y$. By Theorem \\ref{thm:linear-waves}, at the solution $0$, we have $G=0$ near $p$, that is, $dA'=dA$. The end is the proof of Proposition \\ref{prop:potential}. The set $S$ is not reached again, because $t$ increases on the causal curves; and, if $S=\\{t=t_0\\}$, it is a Cauchy surface. Then (1) is Theorem \\ref{thm:gauge} (1). By symmetry we have the same for the opposite causality, and (2) is Theorem \\ref{thm:gauge} (3).\n\\end{proof}\n\nHere $J=d{*}dA$ is a source, and nothing is asked of it: only the difference of the two fields is used. In Lean, the field is treated by a symmetric system of the first order for its components, and not by the wave equation. This shows also that the light cones determine the field among all the two-forms $F$ of class $C^1$ with $dF=0$ and $d{*}F=J$."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "The field: SymmetricHyperbolic.maxwell_eventuallyEq (local uniqueness).",
+   "by": "The field, in R x R^n, for every n: SymmetricHyperbolic.Maxwell.lightPair_dominates_field (the light cones dominate dF = 0, d*F = J, among the two-forms of class C^k, k >= 1, for any J), by the symmetric system SymmetricHyperbolic.Maxwell.system and its energy current SymmetricHyperbolic.Maxwell.energyCurrent_mem; SymmetricHyperbolic.maxwell_eventuallyEq (local uniqueness across a slice). Not in Lean: the field on a curved manifold, the sideways cones, and that the light cone is the slowest."
+  },
+  {
+   "file": "programme/pde/atlas.toml",
+   "replace": "for d*dA = 0 on R x R, Causal.PotentialGauge.maxwell_one_exists_gauge, and on R x R^n Causal.PotentialGauge.maxwell_exists_gauge, where « the field is determined by the past » is a hypothesis.",
+   "by": "for d*dA = 0 on R x R^n, Causal.PotentialGauge.maxwell_exists_gauge, where « the field is determined by the past » is a hypothesis, which holds for the light cones and every faster causality: SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast. So, without this hypothesis, near D+(S): SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_light; from a slice, on the whole of R x R^n: SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_of_slice; with a source, SymmetricHyperbolic.Maxwell.exists_gauge_of_slice."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "For d*dA = 0 one needs also that the field be determined by the past; proved in ℝ × ℝ, a hypothesis in Lean for n ≥ 2, where it is the energy lemma.",
+   "by": "For d*dA = J in ℝ × ℝⁿ one needs also that the field be determined by the past: the light cones do it, and so does every faster causality, for every n and every J, because dF = 0 and d*F = J contain a symmetric hyperbolic system whose energy current is in the light cone. So, if A' = A + dχ₀ near a slice {t = t₀}, then A' = A + dχ on ℝ × ℝⁿ, with χ = χ₀ near the slice; and near D⁺(S), for a closed S which is not reached again."
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "`.not_exists_gauge_two_slices`, `.not_exists_equiv_winding`, `.not_exists_gauge_leaves`. The free case:",
+   "by": "`.not_exists_gauge_two_slices`, `.not_exists_equiv_winding`, `.not_exists_gauge_leaves`. Maxwell, for every n: `SymmetricHyperbolic.Maxwell.lightPair_dominates_field`, `SymmetricHyperbolic.Maxwell.maxwell_fieldDeterminedByPast`, `SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_light`, `SymmetricHyperbolic.Maxwell.maxwell_exists_gauge_of_slice`. The free case:"
+  },
+  {
+   "file": "programme/pde/QUESTIONS.md",
+   "replace": "*First step*: (2), Maxwell for n ≥ 2 in `lean-lorentz`, then Yang-Mills by a gauge in which the equation is hyperbolic.",
+   "by": "*First step*: (2), Yang-Mills by a gauge in which the equation is hyperbolic. Maxwell is done for every n (`T-lor-maxwell-gauge`)."
+  },
+  {
+   "file": "lean-lorentz/README.md",
+   "replace": "| `Lorentz.WavesSlowest.*` |",
+   "by": "| `Lorentz.MaxwellGauge.*` | Maxwell's equations in `ℝ × F`, `F` of finite dimension with a basis taken as orthonormal, every dimension and every source `J` (T-lor-maxwell-gauge, Q7 of `programme/pde/QUESTIONS.md`), namespace `SymmetricHyperbolic.Maxwell`, for `lectures/ett/15-determination.tex`: `dF = 0`, `d*F = J` contain a symmetric system whose energy current is in the light cone (`system`, `energyCurrent_mem`), so the light cones dominate the field among the two-forms of class `C^k`, `k ≥ 1` (`lightPair_dominates_field`); the hypothesis of `Causal.PotentialGauge.maxwell_exists_gauge` holds for the light cones and every faster causality (`maxwell_fieldDeterminedByPast`); two smooth potentials which differ by `dχ₀` near a closed `S`, not reached again, differ by `dχ` near `D⁺(S)` (`maxwell_exists_gauge_light`, `exists_gauge_of_subset_slice`, `exists_gauge_ball`), and on the whole space if `S` is a slice (`maxwell_exists_gauge_of_slice`, `exists_gauge_of_slice`); a plane wave, and a potential with a source, as instances; 2027-01-01 |\n| `Lorentz.WavesSlowest.*` |"
+  },
+  {
+   "file": "lean-lorentz/Lorentz.lean",
+   "replace": "import Lorentz.WavesSlowest",
+   "by": "import Lorentz.WavesSlowest\nimport Lorentz.MaxwellGauge"
+  }
+ ],
+ "edits_tested": "each replace occurs once in the present files; on a copy with the files graduated: tools/lecture.py check ok (183 statements, 602 names), tools/pde_atlas.py check ok (81 names), make notes.pdf ok."
+}
